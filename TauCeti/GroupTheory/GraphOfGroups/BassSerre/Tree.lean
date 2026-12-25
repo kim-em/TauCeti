@@ -8,82 +8,95 @@ module
 public import TauCeti.GroupTheory.GraphOfGroups.NormalForm
 public import TauCeti.GroupTheory.GTree.Basic
 public import Mathlib.Algebra.Group.Action.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bass–Serre tree of a graph of groups
 
-Let `𝔸` be a graph of groups over a Serre graph `Γ` and let `a` be a vertex of `Γ`. The
-Bass–Serre tree `X(𝔸, a)` has
+Let $`\mathbb{A}` be a graph of groups over a Serre graph $`\Gamma` and let $`a` be a vertex of
+$`\Gamma`. The Bass–Serre tree $`X(\mathbb{A}, a)` has
 
-* a vertex `p A_b` for every `𝔸`-path `p` from `a` to a vertex `b`, two paths `p` and `q` giving
-  the same vertex when `q` is homotopic to `p g` for some `g ∈ A_b`;
-* a dart `p α_e(A_e)` from `p A_b` to `p e A_c` for every `𝔸`-path `p` from `a` to `b` and every
-  dart `e : b ⟶ c` of `Γ`, two paths `p` and `q` giving the same dart when `q` is homotopic to
-  `p α_e(c₀)` for some `c₀ ∈ A_e`. Its reverse is the dart `p e ω_e(A_e)` of `rev e`.
+* a vertex $`p A_b` for every $`\mathbb{A}`-path $`p` from $`a` to a vertex $`b`, two paths $`p` and
+  $`q` giving the same vertex when $`q` is homotopic to $`p g` for some $`g \in A_b`;
+* a dart $`p \alpha_e(A_e)` from $`p A_b` to $`p e A_c` for every $`\mathbb{A}`-path $`p` from $`a`
+  to $`b` and every dart $`e : b \longrightarrow c` of $`\Gamma`, two paths $`p` and $`q` giving the
+  same dart when $`q` is homotopic to $`p \alpha_e(c_0)` for some $`c_0 \in A_e`. Its reverse is the
+  dart $`p e \omega_e(A_e)` of $`\operatorname{rev}(e)`.
 
-The fundamental group `π₁(𝔸, a)` of closed `𝔸`-paths at `a` acts on it by concatenation on the
-left. The action has no inversions, since it does not change the dart of `Γ` underlying a dart.
+The fundamental group $`\pi_1(\mathbb{A}, a)` of closed $`\mathbb{A}`-paths at $`a` acts on it by
+concatenation on the left. The action has no inversions, since it does not change the dart of
+$`\Gamma` underlying a dart.
 
-The graph `X(𝔸, a)` is a tree. It is connected because an `𝔸`-path from `a` is read letter by
-letter as a path of `X(𝔸, a)` from the vertex `A_a` of the empty path. It has no reduced closed
-paths because a reduced path of length `k` in `X(𝔸, a)` starting at `p A_b` is read off a reduced
-alternating `𝔸`-path `g₀, e₁, g₁, …, e_k, g_k` from `b`: the darts of `X(𝔸, a)` along it are the
-`p g₀ e₁ ⋯ g_{i-1} α_{e_i}(A_{e_i})`. For a closed path this alternating path is homotopic to a
-vertex group element, which by the normal form theorem forces `k = 0`.
+The graph $`X(\mathbb{A}, a)` is a tree. It is connected because an $`\mathbb{A}`-path from $`a` is
+read letter by letter as a path of $`X(\mathbb{A}, a)` from the vertex $`A_a` of the empty path. It
+has no reduced closed paths because a reduced path of length $`k` in $`X(\mathbb{A}, a)` starting at
+$`p A_b` is read off a reduced alternating $`\mathbb{A}`-path $`g_0, e_1, g_1, \ldots, e_k, g_k`
+from $`b`: the darts of $`X(\mathbb{A}, a)` along it are the
+$`p g_0 e_1 \cdots g_{i-1} \alpha_{e_i}(A_{e_i})`. For a closed path this alternating path is
+homotopic to a vertex group element, which by the normal form theorem forces $`k = 0`.
 
-The stabilizer of the vertex `p A_b` is the conjugate `p A_b p⁻¹` of the vertex group, and the
-stabilizer of the dart `p α_e(A_e)` is the conjugate `p α_e(A_e) p⁻¹` of the edge group. Over a
-graph without edges, every `𝔸`-path from `a` is homotopic to an element of `A_a`, so `X(𝔸, a)` is a
-single vertex.
+The stabilizer of the vertex $`p A_b` is the conjugate $`p A_b p^{-1}` of the vertex group, and the
+stabilizer of the dart $`p \alpha_e(A_e)` is the conjugate $`p \alpha_e(A_e) p^{-1}` of the edge
+group. Over a graph without edges, every $`\mathbb{A}`-path from $`a` is homotopic to an element of
+$`A_a`, so $`X(\mathbb{A}, a)` is a single vertex.
 
-Sending `p A_b` to `b` and `p α_e(A_e)` to `e` projects `X(𝔸, a)` onto `Γ`, and `π₁(𝔸, a)` acts
-transitively on each fibre: `q p⁻¹` carries `p A_b` to `q A_b`. Hence the quotient graph
-`X(𝔸, a) / π₁(𝔸, a)` maps injectively to `Γ`, onto the connected component of `a`; when `Γ` is
-connected, the quotient graph is `Γ`.
+Sending $`p A_b` to $`b` and $`p \alpha_e(A_e)` to $`e` projects $`X(\mathbb{A}, a)` onto $`\Gamma`,
+and $`\pi_1(\mathbb{A}, a)` acts transitively on each fibre: $`q p^{-1}` carries $`p A_b` to
+$`q A_b`. Hence the quotient graph $`X(\mathbb{A}, a) / \pi_1(\mathbb{A}, a)` maps injectively to
+$`\Gamma`, onto the connected component of $`a`; when $`\Gamma` is connected, the quotient graph is
+$`\Gamma`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.bassSerreTree`: the Bass–Serre tree `X(𝔸, a)`, a tree for `π₁(𝔸, a)`.
-* `TauCeti.GraphOfGroups.bassSerreVertex`: the vertex `p A_b` of an `𝔸`-path `p`.
-* `TauCeti.GraphOfGroups.bassSerreDart`: the dart `p α_e(A_e)` of an `𝔸`-path `p` and a dart `e`.
-* `TauCeti.GraphOfGroups.bassSerreProjection`: the projection of `X(𝔸, a)` onto `Γ`.
-* `TauCeti.GraphOfGroups.bassSerreQuotientHom`: the induced morphism from the quotient graph to
-  `Γ`.
-* `TauCeti.GraphOfGroups.bassSerreQuotientIso`: for connected `Γ`, the quotient graph is `Γ`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreTree`: the Bass–Serre tree $`X(\mathbb{A}, a)`, a tree
+  for $`\pi_1(\mathbb{A}, a)`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreVertex`: the vertex $`p A_b` of an $`\mathbb{A}`-path
+  $`p`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreDart`: the dart $`p \alpha_e(A_e)` of an
+  $`\mathbb{A}`-path $`p` and a dart $`e`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreProjection`: the projection of $`X(\mathbb{A}, a)` onto
+  $`\Gamma`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreQuotientHom`: the induced morphism from the quotient
+  graph to $`\Gamma`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreQuotientIso`: for connected $`\Gamma`, the quotient graph
+  is $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.bassSerreVertex_eq_bassSerreVertex_iff`,
-  `TauCeti.GraphOfGroups.bassSerreDart_eq_bassSerreDart_iff`: when two paths give the same vertex
-  or dart.
-* `TauCeti.GraphOfGroups.src_bassSerreDart`, `TauCeti.GraphOfGroups.rev_bassSerreDart`,
-  `TauCeti.GraphOfGroups.tgt_bassSerreDart`: the incidence of the tree.
-* `TauCeti.GraphOfGroups.smul_bassSerreVertex`, `TauCeti.GraphOfGroups.smul_bassSerreDart`: the
-  action of `π₁(𝔸, a)`.
-* `TauCeti.GraphOfGroups.stabilizer_bassSerreVertex`,
-  `TauCeti.GraphOfGroups.stabilizer_bassSerreDart`: the vertex and dart stabilizers are the
+* {forward}`TauCeti.GraphOfGroups.bassSerreVertex_eq_bassSerreVertex_iff`,
+  {forward}`TauCeti.GraphOfGroups.bassSerreDart_eq_bassSerreDart_iff`: when two paths give the same
+  vertex or dart.
+* {forward}`TauCeti.GraphOfGroups.src_bassSerreDart`,
+  {forward}`TauCeti.GraphOfGroups.rev_bassSerreDart`,
+  {forward}`TauCeti.GraphOfGroups.tgt_bassSerreDart`: the incidence of the tree.
+* {forward}`TauCeti.GraphOfGroups.smul_bassSerreVertex`,
+  {forward}`TauCeti.GraphOfGroups.smul_bassSerreDart`: the action of $`\pi_1(\mathbb{A}, a)`.
+* {forward}`TauCeti.GraphOfGroups.stabilizer_bassSerreVertex`,
+  {forward}`TauCeti.GraphOfGroups.stabilizer_bassSerreDart`: the vertex and dart stabilizers are the
   conjugates of the vertex groups and of the edge group images.
-* `TauCeti.GraphOfGroups.stabilizer_bassSerreVertex_eq_bot`,
-  `TauCeti.GraphOfGroups.stabilizer_bassSerreTree_dart_eq_bot`: trivial vertex groups give
+* {forward}`TauCeti.GraphOfGroups.stabilizer_bassSerreVertex_eq_bot`,
+  {forward}`TauCeti.GraphOfGroups.stabilizer_bassSerreTree_dart_eq_bot`: trivial vertex groups give
   trivial vertex stabilizers, and trivial edge groups give trivial dart stabilizers.
-* `TauCeti.GraphOfGroups.vertexHom_smul_bassSerreDart_eq_self_iff`,
-  `TauCeti.GraphOfGroups.vertexHom_cons_smul_bassSerreDart_eq_self_iff`: which elements of the
-  stabilizers of the endpoints of a dart fix the dart.
-* `TauCeti.GraphOfGroups.instUniqueVBassSerreTreeOfIsEmptyE`: over a graph without edges, the
-  Bass–Serre tree has exactly one vertex.
-* `TauCeti.GraphOfGroups.exists_smul_bassSerreVertex_eq`,
-  `TauCeti.GraphOfGroups.exists_smul_bassSerreDart_eq`: the action is transitive on the fibres of
-  the projection to `Γ`.
-* `TauCeti.GraphOfGroups.bassSerreQuotientHom_mapV_injective`,
-  `TauCeti.GraphOfGroups.bassSerreQuotientHom_mapE_injective`,
-  `TauCeti.GraphOfGroups.range_bassSerreQuotientHom_mapV`,
-  `TauCeti.GraphOfGroups.range_bassSerreQuotientHom_mapE`: the quotient graph is the connected
-  component of `a` in `Γ`.
+* {forward}`TauCeti.GraphOfGroups.vertexHom_smul_bassSerreDart_eq_self_iff`,
+  {forward}`TauCeti.GraphOfGroups.vertexHom_cons_smul_bassSerreDart_eq_self_iff`: which elements of
+  the stabilizers of the endpoints of a dart fix the dart.
+* {forward}`TauCeti.GraphOfGroups.instUniqueVBassSerreTreeOfIsEmptyE`: over a graph without edges,
+  the Bass–Serre tree has exactly one vertex.
+* {forward}`TauCeti.GraphOfGroups.exists_smul_bassSerreVertex_eq`,
+  {forward}`TauCeti.GraphOfGroups.exists_smul_bassSerreDart_eq`: the action is transitive on the
+  fibres of the projection to $`\Gamma`.
+* {forward}`TauCeti.GraphOfGroups.bassSerreQuotientHom_mapV_injective`,
+  {forward}`TauCeti.GraphOfGroups.bassSerreQuotientHom_mapE_injective`,
+  {forward}`TauCeti.GraphOfGroups.range_bassSerreQuotientHom_mapV`,
+  {forward}`TauCeti.GraphOfGroups.range_bassSerreQuotientHom_mapE`: the quotient graph is the
+  connected component of $`a` in $`\Gamma`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §5.3, Theorem 12.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J.-P. Serre, _Trees_, Chapter I, §5.3, Theorem 12.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definition 2.5.
 -/
 
@@ -105,8 +118,8 @@ section PathCoset
 
 variable (𝔸) (a : Γ.V) {b : Γ.V} (H : Subgroup (𝔸.vertexGroup b))
 
-/-- Two `𝔸`-paths `p` and `q` from `a` to `b` are related when `q` is homotopic to `p h` for some
-element `h` of a subgroup `H` of `A_b`. -/
+/-- Two {lean}`𝔸`-paths $`p` and $`q` from {lean}`a` to {lean}`b` are related when $`q` is homotopic
+to $`p h` for some element $`h` of a subgroup {lean}`H` of $`A_b`. -/
 private def pathCosetSetoid : Setoid (𝔸.Path ⟨a⟩ ⟨b⟩) where
   r p q := ∃ h ∈ H, q.Homotopic (p.cons (.vertex h))
   iseqv := {
@@ -121,15 +134,15 @@ private def pathCosetSetoid : Setoid (𝔸.Path ⟨a⟩ ⟨b⟩) where
       rintro p q r ⟨h, hH, hq⟩ ⟨k, hK, hr⟩
       exact ⟨h * k, H.mul_mem hH hK, hr.trans ((hq.cons _).trans (Path.Homotopic.mul p h k))⟩ }
 
-/-- The `𝔸`-paths from `a` to `b` modulo homotopy and right multiplication by a subgroup `H` of
-`A_b`: the cosets `p H`. -/
+/-- The {lean}`𝔸`-paths from {lean}`a` to {lean}`b` modulo homotopy and right multiplication by a
+subgroup {lean}`H` of $`A_b`: the cosets $`p H`. -/
 private def PathCoset : Type (max u v w) := Quotient (pathCosetSetoid 𝔸 a H)
 
 namespace PathCoset
 
 variable {𝔸 a H}
 
-/-- The coset `p H` of an `𝔸`-path `p`. -/
+/-- The coset $`p H` of an {lean}`𝔸`-path {lean}`p`. -/
 private def mk (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : PathCoset 𝔸 a H := Quotient.mk _ p
 
 private theorem mk_surjective : Function.Surjective (mk : 𝔸.Path ⟨a⟩ ⟨b⟩ → PathCoset 𝔸 a H) :=
@@ -143,7 +156,7 @@ private theorem mk_eq_mk_of_homotopic {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} (hpq : p
     (mk p : PathCoset 𝔸 a H) = mk q :=
   mk_eq_mk_iff.2 ⟨1, H.one_mem, hpq.symm.trans (Path.Homotopic.one p).symm⟩
 
-/-- Enlarging the subgroup: `p H ↦ p K` for `H ≤ K`. -/
+/-- Enlarging the subgroup: $`p H \mapsto p K` for $`H \le K`. -/
 private def map {K : Subgroup (𝔸.vertexGroup b)} (hHK : H ≤ K) :
     PathCoset 𝔸 a H → PathCoset 𝔸 a K :=
   Quotient.map id fun _ _ ⟨h, hH, hq⟩ ↦ ⟨h, hHK hH, hq⟩
@@ -152,7 +165,8 @@ private theorem map_mk {K : Subgroup (𝔸.vertexGroup b)} (hHK : H ≤ K) (p : 
     map hHK (mk p : PathCoset 𝔸 a H) = mk p :=
   (rfl)
 
-/-- Crossing a dart `e : b ⟶ c`: `p α_e(A_e) ↦ p e ω_e(A_e)`, where `ω_e(A_e) = α_{rev e}(A_e)`. -/
+/-- Crossing a dart $`e : b \longrightarrow c`: $`p \alpha_e(A_e) \mapsto p e \omega_e(A_e)`, where
+$`\omega_e(A_e) = \alpha_{\operatorname{rev}(e)}(A_e)`. -/
 private def consDart {c : Γ.V} (e : b ⟶ c) :
     PathCoset 𝔸 a (𝔸.αArrow e).range → PathCoset 𝔸 a (𝔸.αArrow (Quiver.reverse e)).range :=
   Quotient.map (fun p ↦ p.cons (.dart e)) fun p q ⟨_, ⟨c₀, hc₀⟩, hq⟩ ↦ by
@@ -194,7 +208,7 @@ private theorem consDart_smul {c : Γ.V} (e : b ⟶ c) (g : π₁ 𝔸 a)
     obtain ⟨p, rfl⟩ := mk_surjective y
     rw [smul_mk, consDart_mk, consDart_mk, smul_mk, Quiver.Path.comp_cons]
 
-/-- The stabilizer of the coset `p H` is the conjugate `p H p⁻¹`. -/
+/-- The stabilizer of the coset $`p H` is the conjugate $`p H p^{-1}`. -/
 private theorem stabilizer_mk (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     stabilizer (π₁ 𝔸 a) (mk p : PathCoset 𝔸 a H) = H.map (π₁.vertexHom p) := by
   ext g
@@ -218,20 +232,20 @@ section Graph
 
 variable (𝔸) (a : Γ.V)
 
-/-- The vertices of the Bass–Serre graph: the cosets `p A_b`. -/
+/-- The vertices of the Bass–Serre graph: the cosets $`p A_b`. -/
 private abbrev BSVertex : Type (max u v w) :=
   Σ b : Γ.V, PathCoset 𝔸 a (⊤ : Subgroup (𝔸.vertexGroup b))
 
-/-- The darts of the Bass–Serre graph: the cosets `p α_e(A_e)`. -/
+/-- The darts of the Bass–Serre graph: the cosets $`p \alpha_e(A_e)`. -/
 private abbrev BSDart : Type (max u v w) :=
   Σ (b c : Γ.V) (e : b ⟶ c), PathCoset 𝔸 a (𝔸.αArrow e).range
 
 variable {𝔸 a}
 
-/-- The source `p A_b` of the dart `p α_e(A_e)`. -/
+/-- The source $`p A_b` of the dart $`p \alpha_e(A_e)`. -/
 private def BSDart.src (d : BSDart 𝔸 a) : BSVertex 𝔸 a := ⟨d.1, d.2.2.2.map le_top⟩
 
-/-- The reverse `p e ω_e(A_e)` of the dart `p α_e(A_e)`. -/
+/-- The reverse $`p e \omega_e(A_e)` of the dart $`p \alpha_e(A_e)`. -/
 private def BSDart.rev (d : BSDart 𝔸 a) : BSDart 𝔸 a :=
   ⟨d.2.1, d.1, Quiver.reverse d.2.2.1, d.2.2.2.consDart d.2.2.1⟩
 
@@ -249,7 +263,8 @@ private theorem BSDart.rev_rev (d : BSDart 𝔸 a) : d.rev.rev = d := by
 
 variable (𝔸 a)
 
-/-- The Bass–Serre graph: vertices are the cosets `p A_b` and darts the cosets `p α_e(A_e)`. -/
+/-- The Bass–Serre graph: vertices are the cosets $`p A_b` and darts the cosets $`p \alpha_e(A_e)`.
+-/
 private def bassSerreGraph : SerreGraph.{max u v w, max u v w} where
   V := BSVertex 𝔸 a
   E := BSDart 𝔸 a
@@ -261,10 +276,11 @@ private def bassSerreGraph : SerreGraph.{max u v w, max u v w} where
 
 variable {𝔸 a}
 
-/-- The vertex `p A_b` of an `𝔸`-path `p` from `a` to `b`. -/
+/-- The vertex $`p A_b` of an {lean}`𝔸`-path {lean}`p` from {lean}`a` to {lean}`b`. -/
 private def bsVertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : BSVertex 𝔸 a := ⟨b, PathCoset.mk p⟩
 
-/-- The dart `p α_e(A_e)` of an `𝔸`-path `p` from `a` to `b` and a dart `e : b ⟶ c`. -/
+/-- The dart $`p \alpha_e(A_e)` of an {lean}`𝔸`-path {lean}`p` from {lean}`a` to {lean}`b` and a
+dart $`e : b \longrightarrow c`. -/
 private def bsDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) : BSDart 𝔸 a :=
   ⟨b, c, e, PathCoset.mk p⟩
 
@@ -319,8 +335,8 @@ private theorem bsVertex_cons_vertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) 
 
 /-! ### Connectedness -/
 
-/-- Every vertex `p A_b` is joined to the vertex `A_a` of the empty path, by the path of darts read
-off the darts of `p`. -/
+/-- Every vertex $`p A_b` is joined to the vertex $`A_a` of the empty path, by the path of darts
+read off the darts of {lean}`p`. -/
 private theorem nonempty_path_bsVertex :
     ∀ {y : 𝔸.LetterVertex} (p : 𝔸.Path ⟨a⟩ y),
       Nonempty ((bassSerreGraph 𝔸 a).Path (bsVertex (Quiver.Path.nil : 𝔸.Path ⟨a⟩ ⟨a⟩))
@@ -340,9 +356,10 @@ private theorem bassSerreGraph_connected : (bassSerreGraph 𝔸 a).Connected := 
 
 /-! ### Acyclicity -/
 
-/-- If `S ~ q`, `e' : d ⟶ c` and `g' ∈ α_{e'}(A_{e'})`, then the dart `q α_{rev e'}(A_{e'})` is
-the reverse of the dart `S (rev e') g' α_{e'}(A_{e'})`: crossing `rev e'`, then `g'`, then `e'`
-backtracks. -/
+/-- If {lean}`S.Homotopic q`, $`e' : d \longrightarrow c` and $`g' \in \alpha_{e'}(A_{e'})`, then
+the dart $`q \alpha_{\operatorname{rev}(e')}(A_{e'})` is the reverse of the dart
+$`S \, \operatorname{rev}(e') \, g' \, \alpha_{e'}(A_{e'})`: crossing $`\operatorname{rev}(e')`,
+then {lean}`g'`, then {lean}`e'` backtracks. -/
 private theorem bsDart_reverse_eq_rev {c d : Γ.V} {q S : 𝔸.Path ⟨a⟩ ⟨c⟩} (hS : S.Homotopic q)
     (e' : d ⟶ c) {g' : 𝔸.vertexGroup d} (hg' : g' ∈ (𝔸.αArrow e').range) :
     bsDart q (Quiver.reverse e') =
@@ -359,10 +376,10 @@ private theorem bsDart_reverse_eq_rev {c d : Γ.V} {q S : 𝔸.Path ⟨a⟩ ⟨c
   rw [← hω]
   exact (((Path.Homotopic.dart_ωArrow S _ c').cons _).trans hback).trans (hS.cons _)
 
-/-- A reduced path of the Bass–Serre graph of length `k` from `p A_b` is read off a reduced
-alternating path `r` of length `k` from `b`: it ends at `p r A_c`. Moreover, if appending to `r`
-the elements `g` and `e` would backtrack, then the path ends with the reverse of the dart
-`p r g α_e(A_e)`. -/
+/-- A reduced path of the Bass–Serre graph of length $`k` from $`p A_b` is read off a reduced
+alternating path $`r` of length $`k` from {lean}`b`: it ends at $`p r A_c`. Moreover, if appending
+to $`r` the elements $`g` and $`e` would backtrack, then the path ends with the reverse of the dart
+$`p r g \alpha_e(A_e)`. -/
 private theorem exists_alternatingPath_of_isReduced {x y : (bassSerreGraph 𝔸 a).V}
     (P : (bassSerreGraph 𝔸 a).Path x y) (hP : SerreGraph.Path.IsReduced _ P) {b : Γ.V}
     (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (hx : x = bsVertex p) :
@@ -432,7 +449,7 @@ private theorem BSDart.rev_smul (g : π₁ 𝔸 a) (d : BSDart 𝔸 a) : (g • 
 
 variable (𝔸 a)
 
-/-- The action of `π₁(𝔸, a)` on the Bass–Serre graph by concatenation on the left. -/
+/-- The action of $`\pi_1(\mathbb{A}, a)` on the Bass–Serre graph by concatenation on the left. -/
 private def bassSerreAction : π₁ 𝔸 a →* (bassSerreGraph 𝔸 a).Aut where
   toFun g :=
     { equivV := MulAction.toPerm (β := BSVertex 𝔸 a) g
@@ -446,7 +463,7 @@ private def bassSerreAction : π₁ 𝔸 a →* (bassSerreGraph 𝔸 a).Aut wher
 
 variable {𝔸 a}
 
-/-- `bassSerreAction g` moves the coset `p A_b` to `(g p) A_b`. -/
+/-- {lean}`bassSerreAction 𝔸 a g` moves the coset $`p A_b` to $`(g p) A_b`. -/
 private theorem bassSerreAction_equivV (g : π₁ 𝔸 a) (y : BSVertex 𝔸 a) :
     (bassSerreAction 𝔸 a g).equivV y = ⟨y.1, g • y.2⟩ := by
   -- By definition, `bassSerreAction g` permutes vertices by `toPerm g`.
@@ -454,7 +471,8 @@ private theorem bassSerreAction_equivV (g : π₁ 𝔸 a) (y : BSVertex 𝔸 a) 
   obtain ⟨b, y⟩ := y
   rw [Sigma.smul_mk]
 
-/-- `bassSerreAction g` moves the coset `p α_e(A_e)` to `(g p) α_e(A_e)`, over the same dart `e`. -/
+/-- {lean}`bassSerreAction 𝔸 a g` moves the coset $`p \alpha_e(A_e)` to $`(g p) \alpha_e(A_e)`, over
+the same dart $`e`. -/
 private theorem bassSerreAction_equivE (g : π₁ 𝔸 a) (d : BSDart 𝔸 a) :
     (bassSerreAction 𝔸 a g).equivE d = ⟨d.1, d.2.1, d.2.2.1, g • d.2.2.2⟩ := by
   -- By definition, `bassSerreAction g` permutes darts by `toPerm g`.
@@ -466,10 +484,11 @@ variable (𝔸 a)
 
 /-! ### The Bass–Serre tree -/
 
-/-- The Bass–Serre tree `X(𝔸, a)` of a graph of groups `𝔸` at a vertex `a`, a tree for the
-fundamental group `π₁(𝔸, a)`. Its vertices are the cosets `p A_b` of `𝔸`-paths `p` from `a` to
-`b` (`bassSerreVertex`), its darts the cosets `p α_e(A_e)` for darts `e : b ⟶ c`
-(`bassSerreDart`), from `p A_b` to `p e A_c`, and `π₁(𝔸, a)` acts by concatenation on the left. -/
+/-- The Bass–Serre tree $`X(\mathbb{A}, a)` of a graph of groups {lean}`𝔸` at a vertex {lean}`a`, a
+tree for the fundamental group $`\pi_1(\mathbb{A}, a)`. Its vertices are the cosets $`p A_b` of
+{lean}`𝔸`-paths $`p` from {lean}`a` to $`b` ({forward}`bassSerreVertex`), its darts the cosets
+$`p \alpha_e(A_e)` for darts $`e : b \longrightarrow c` ({forward}`bassSerreDart`), from $`p A_b` to
+$`p e A_c`, and $`\pi_1(\mathbb{A}, a)` acts by concatenation on the left. -/
 def bassSerreTree : GTree.{max u v w, max u v w} (π₁ 𝔸 a) where
   toSerreGraph := bassSerreGraph 𝔸 a
   isTree := (SerreGraph.isTree_iff _).2 ⟨bassSerreGraph_connected, bassSerreGraph_isAcyclic⟩
@@ -484,52 +503,56 @@ def bassSerreTree : GTree.{max u v w, max u v w} (π₁ 𝔸 a) where
 
 variable {𝔸 a}
 
-/-- The action of `π₁(𝔸, a)` on the vertices of the Bass–Serre tree is its action on the cosets
-`p A_b`. -/
+/-- The action of $`\pi_1(\mathbb{A}, a)` on the vertices of the Bass–Serre tree is its action on
+the cosets $`p A_b`. -/
 private theorem bassSerreTree_smul_vertex (g : π₁ 𝔸 a) (y : (bassSerreTree 𝔸 a).V) :
     g • y = (⟨y.1, g • y.2⟩ : BSVertex 𝔸 a) := by
   rw [GTree.smul_vertex_def, SerreGraph.Aut.smul_vertex_def]
   -- The action of `bassSerreTree` is `bassSerreAction`.
   exact bassSerreAction_equivV g y
 
-/-- The action of `π₁(𝔸, a)` on the darts of the Bass–Serre tree is its action on the cosets
-`p α_e(A_e)`. -/
+/-- The action of $`\pi_1(\mathbb{A}, a)` on the darts of the Bass–Serre tree is its action on the
+cosets $`p \alpha_e(A_e)`. -/
 private theorem bassSerreTree_smul_dart (g : π₁ 𝔸 a) (d : (bassSerreTree 𝔸 a).E) :
     g • d = (⟨d.1, d.2.1, d.2.2.1, g • d.2.2.2⟩ : BSDart 𝔸 a) := by
   rw [GTree.smul_dart_def, SerreGraph.Aut.smul_dart_def]
   -- The action of `bassSerreTree` is `bassSerreAction`.
   exact bassSerreAction_equivE g d
 
-/-- The vertex `p A_b` of the Bass–Serre tree given by an `𝔸`-path `p` from `a` to `b`. -/
+/-- The vertex $`p A_b` of the Bass–Serre tree given by an {lean}`𝔸`-path {lean}`p` from {lean}`a`
+to {lean}`b`. -/
 -- The definitions below are `noncomputable` because the vertex and dart types of `bassSerreTree`,
 -- whose body is not exposed, cannot be compiled in importing modules.
 noncomputable def bassSerreVertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : (bassSerreTree 𝔸 a).V :=
   bsVertex p
 
-/-- The dart `p α_e(A_e)` of the Bass–Serre tree given by an `𝔸`-path `p` from `a` to `b` and a
-dart `e : b ⟶ c` of `Γ`. It goes from `p A_b` to `p e A_c`. -/
+/-- The dart $`p \alpha_e(A_e)` of the Bass–Serre tree given by an {lean}`𝔸`-path {lean}`p` from
+{lean}`a` to {lean}`b` and a dart $`e : b \longrightarrow c` of {lean}`Γ`. It goes from $`p A_b` to
+$`p e A_c`. -/
 noncomputable def bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     (bassSerreTree 𝔸 a).E :=
   bsDart p e
 
-/-- Every vertex of the Bass–Serre tree is the coset `p A_b` of an `𝔸`-path. -/
+/-- Every vertex of the Bass–Serre tree is the coset $`p A_b` of an {lean}`𝔸`-path. -/
 theorem bassSerreVertex_surjective (y : (bassSerreTree 𝔸 a).V) :
     ∃ (b : Γ.V) (p : 𝔸.Path ⟨a⟩ ⟨b⟩), bassSerreVertex p = y :=
   bsVertex_surjective y
 
-/-- Every dart of the Bass–Serre tree is the coset `p α_e(A_e)` of an `𝔸`-path and a dart. -/
+/-- Every dart of the Bass–Serre tree is the coset $`p \alpha_e(A_e)` of an {lean}`𝔸`-path and a
+dart. -/
 theorem bassSerreDart_surjective (d : (bassSerreTree 𝔸 a).E) :
     ∃ (b c : Γ.V) (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c), bassSerreDart p e = d :=
   bsDart_surjective d
 
-/-- Two `𝔸`-paths `p` and `q` from `a` to `b` give the same vertex exactly when `q` is homotopic
-to `p g` for some `g ∈ A_b`. -/
+/-- Two {lean}`𝔸`-paths {lean}`p` and {lean}`q` from {lean}`a` to {lean}`b` give the same vertex
+exactly when {lean}`q` is homotopic to $`p g` for some $`g \in A_b`. -/
 theorem bassSerreVertex_eq_bassSerreVertex_iff {b : Γ.V} {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} :
     bassSerreVertex p = bassSerreVertex q ↔ ∃ g, q.Homotopic (p.cons (.vertex g)) :=
   bsVertex_eq_bsVertex_iff
 
-/-- Two `𝔸`-paths `p` and `q` from `a` to `b` give the same dart over `e : b ⟶ c` exactly when
-`q` is homotopic to `p α_e(c₀)` for some `c₀ ∈ A_e`. -/
+/-- Two {lean}`𝔸`-paths {lean}`p` and {lean}`q` from {lean}`a` to {lean}`b` give the same dart over
+$`e : b \longrightarrow c` exactly when {lean}`q` is homotopic to $`p \alpha_e(c_0)` for some
+$`c_0 \in A_e`. -/
 theorem bassSerreDart_eq_bassSerreDart_iff {b c : Γ.V} {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} {e : b ⟶ c} :
     bassSerreDart p e = bassSerreDart q e ↔
       ∃ c₀, q.Homotopic (p.cons (.vertex (𝔸.αArrow e c₀))) :=
@@ -545,29 +568,31 @@ theorem bassSerreDart_congr {b c : Γ.V} {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} (h : 
     (e : b ⟶ c) : bassSerreDart p e = bassSerreDart q e :=
   bsDart_congr h e
 
-/-- Right multiplication by an element of `A_b` does not change the vertex `p A_b`. -/
+/-- Right multiplication by an element of $`A_b` does not change the vertex $`p A_b`. -/
 @[simp] theorem bassSerreVertex_cons_vertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩)
     (g : 𝔸.vertexGroup b) : bassSerreVertex (p.cons (.vertex g)) = bassSerreVertex p :=
   bsVertex_cons_vertex p g
 
-/-- Right multiplication by an element of `α_e(A_e)` does not change the dart `p α_e(A_e)`. -/
+/-- Right multiplication by an element of $`\alpha_e(A_e)` does not change the dart
+$`p \alpha_e(A_e)`. -/
 @[simp] theorem bassSerreDart_cons_vertex_αArrow {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c)
     (c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val)) :
     bassSerreDart (p.cons (.vertex (𝔸.αArrow e c₀))) e = bassSerreDart p e :=
   (bassSerreDart_eq_bassSerreDart_iff.2 ⟨c₀, .refl _⟩).symm
 
-/-- The dart `p α_e(A_e)` starts at `p A_b`. -/
+/-- The dart $`p \alpha_e(A_e)` starts at $`p A_b`. -/
 @[simp] theorem src_bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     (bassSerreTree 𝔸 a).src (bassSerreDart p e) = bassSerreVertex p :=
   src_bsDart p e
 
-/-- The reverse of the dart `p α_e(A_e)` is the dart `p e α_{rev e}(A_e)`. -/
+/-- The reverse of the dart $`p \alpha_e(A_e)` is the dart
+$`p e \alpha_{\operatorname{rev}(e)}(A_e)`. -/
 @[simp] theorem rev_bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     (bassSerreTree 𝔸 a).rev (bassSerreDart p e) =
       bassSerreDart (p.cons (.dart e)) (Quiver.reverse e) :=
   rev_bsDart p e
 
-/-- The dart `p α_e(A_e)` ends at `p e A_c`. -/
+/-- The dart $`p \alpha_e(A_e)` ends at $`p e A_c`. -/
 @[simp] theorem tgt_bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     (bassSerreTree 𝔸 a).tgt (bassSerreDart p e) = bassSerreVertex (p.cons (.dart e)) :=
   tgt_bsDart p e
@@ -584,7 +609,7 @@ theorem bassSerreDart_congr {b c : Γ.V} {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} (h : 
   rw [bassSerreTree_smul_dart]
   exact congrArg (fun y ↦ (⟨b, c, e, y⟩ : BSDart 𝔸 a)) (PathCoset.smul_mk γ p)
 
-/-- The stabilizer of the vertex `p A_b` is the conjugate `p A_b p⁻¹` of the vertex group. -/
+/-- The stabilizer of the vertex $`p A_b` is the conjugate $`p A_b p^{-1}` of the vertex group. -/
 theorem stabilizer_bassSerreVertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     stabilizer (π₁ 𝔸 a) (bassSerreVertex p) = (π₁.vertexHom p).range := by
   rw [MonoidHom.range_eq_map, ← PathCoset.stabilizer_mk (H := ⊤)]
@@ -592,8 +617,8 @@ theorem stabilizer_bassSerreVertex {b : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
   rw [mem_stabilizer_iff, mem_stabilizer_iff, bassSerreTree_smul_vertex]
   exact sigma_mk_injective.eq_iff
 
-/-- The stabilizer of the dart `p α_e(A_e)` is the conjugate `p α_e(A_e) p⁻¹` of the image of the
-edge group. -/
+/-- The stabilizer of the dart $`p \alpha_e(A_e)` is the conjugate $`p \alpha_e(A_e) p^{-1}` of the
+image of the edge group. -/
 theorem stabilizer_bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     stabilizer (π₁ 𝔸 a) (bassSerreDart p e) = (𝔸.αArrow e).range.map (π₁.vertexHom p) := by
   rw [← PathCoset.stabilizer_mk]
@@ -602,7 +627,7 @@ theorem stabilizer_bassSerreDart {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e
   exact sigma_mk_injective.eq_iff.trans <| sigma_mk_injective.eq_iff.trans
     sigma_mk_injective.eq_iff
 
-/-- A vertex `p A_b` with trivial vertex group `A_b` has trivial stabilizer. -/
+/-- A vertex $`p A_b` with trivial vertex group $`A_b` has trivial stabilizer. -/
 theorem stabilizer_bassSerreVertex_eq_bot {b : Γ.V} [Subsingleton (𝔸.vertexGroup b)]
     (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : stabilizer (π₁ 𝔸 a) (bassSerreVertex p) = ⊥ := by
   rw [stabilizer_bassSerreVertex, MonoidHom.range_eq_bot_iff]
@@ -616,8 +641,8 @@ theorem stabilizer_bassSerreTree_dart_eq_bot [∀ z, Subsingleton (𝔸.edgeGrou
   rw [stabilizer_bassSerreDart, MonoidHom.range_eq_bot_iff.2 (Subsingleton.elim _ _),
     Subgroup.map_bot]
 
-/-- The element `p g p⁻¹` with `g ∈ A_b` fixes the dart `p α_e(A_e)` exactly when
-`g ∈ α_e(A_e)`. -/
+/-- The element $`p g p^{-1}` with $`g \in A_b` fixes the dart $`p \alpha_e(A_e)` exactly when
+$`g \in \alpha_e(A_e)`. -/
 @[simp]
 theorem vertexHom_smul_bassSerreDart_eq_self_iff {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c)
     (g : 𝔸.vertexGroup b) :
@@ -625,9 +650,9 @@ theorem vertexHom_smul_bassSerreDart_eq_self_iff {b c : Γ.V} (p : 𝔸.Path ⟨
   rw [← mem_stabilizer_iff, stabilizer_bassSerreDart,
     Subgroup.mem_map_iff_mem (π₁.vertexHom_injective p)]
 
-/-- The element `(p e) h (p e)⁻¹` with `h ∈ A_c` fixes the dart `p α_e(A_e)` exactly when
-`h ∈ ω_e(A_e)`: it fixes the reverse dart `(p e) α_{rev e}(A_e)`, and
-`α_{rev e}(A_e) = ω_e(A_e)`. -/
+/-- The element $`(p e) h (p e)^{-1}` with $`h \in A_c` fixes the dart $`p \alpha_e(A_e)` exactly
+when $`h \in \omega_e(A_e)`: it fixes the reverse dart $`(p e) \alpha_{\operatorname{rev}(e)}(A_e)`,
+and $`\alpha_{\operatorname{rev}(e)}(A_e) = \omega_e(A_e)`. -/
 @[simp]
 theorem vertexHom_cons_smul_bassSerreDart_eq_self_iff {b c : Γ.V} (p : 𝔸.Path ⟨a⟩ ⟨b⟩)
     (e : b ⟶ c) (h : 𝔸.vertexGroup c) :
@@ -636,19 +661,20 @@ theorem vertexHom_cons_smul_bassSerreDart_eq_self_iff {b c : Γ.V} (p : 𝔸.Pat
   rw [← mem_stabilizer_iff, ← GTree.stabilizer_rev, rev_bassSerreDart, stabilizer_bassSerreDart,
     range_αArrow_reverse, Subgroup.mem_map_iff_mem (π₁.vertexHom_injective _)]
 
-/-- The class of `q p⁻¹` carries the vertex `p A_b` to the vertex `q A_b`. -/
+/-- The class of $`q p^{-1}` carries the vertex $`p A_b` to the vertex $`q A_b`. -/
 theorem mk_comp_reverse_smul_bassSerreVertex {b : Γ.V} (p q : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     π₁.mk (q.comp p.reverse) • bassSerreVertex p = bassSerreVertex q := by
   rw [smul_bassSerreVertex]
   exact bassSerreVertex_congr (Path.Homotopic.comp_reverse_comp q p)
 
-/-- `π₁(𝔸, a)` acts transitively on the vertices `p A_b` over a vertex `b` of `Γ`: the class of
-`q p⁻¹` carries `p A_b` to `q A_b`. -/
+/-- $`\pi_1(\mathbb{A}, a)` acts transitively on the vertices $`p A_b` over a vertex {lean}`b` of
+{lean}`Γ`: the class of $`q p^{-1}` carries $`p A_b` to $`q A_b`. -/
 theorem exists_smul_bassSerreVertex_eq {b : Γ.V} (p q : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     ∃ g : π₁ 𝔸 a, g • bassSerreVertex p = bassSerreVertex q :=
   ⟨_, mk_comp_reverse_smul_bassSerreVertex p q⟩
 
-/-- `π₁(𝔸, a)` acts transitively on the darts `p α_e(A_e)` over a dart `e` of `Γ`. -/
+/-- $`\pi_1(\mathbb{A}, a)` acts transitively on the darts $`p \alpha_e(A_e)` over a dart {lean}`e`
+of {lean}`Γ`. -/
 theorem exists_smul_bassSerreDart_eq {b c : Γ.V} (p q : 𝔸.Path ⟨a⟩ ⟨b⟩) (e : b ⟶ c) :
     ∃ g : π₁ 𝔸 a, g • bassSerreDart p e = bassSerreDart q e :=
   ⟨π₁.mk (q.comp p.reverse), by
@@ -657,9 +683,9 @@ theorem exists_smul_bassSerreDart_eq {b c : Γ.V} (p q : 𝔸.Path ⟨a⟩ ⟨b�
 
 /-! ### Graphs without edges -/
 
-/-- Over a graph without edges, for instance for the trivial splitting of a group as a single
-vertex group, the Bass–Serre tree is a point: every `𝔸`-path from `a` stays at `a` and is homotopic
-to a single element of `A_a`. -/
+/-- Over a graph without edges, for instance for the trivial splitting of a group as a single vertex
+group, the Bass–Serre tree is a point: every {lean}`𝔸`-path from {lean}`a` stays at {lean}`a` and is
+homotopic to a single element of $`A_a`. -/
 noncomputable instance [IsEmpty Γ.E] : Unique (bassSerreTree 𝔸 a).V where
   default := bassSerreVertex (Quiver.Path.nil : 𝔸.Path ⟨a⟩ ⟨a⟩)
   uniq y := by
@@ -672,8 +698,8 @@ noncomputable instance [IsEmpty Γ.E] : Unique (bassSerreTree 𝔸 a).V where
 
 variable (𝔸 a)
 
-/-- The projection of the Bass–Serre tree to `Γ`, sending the vertex `p A_b` to `b` and the dart
-`p α_e(A_e)` to `e`. -/
+/-- The projection of the Bass–Serre tree to {lean}`Γ`, sending the vertex $`p A_b` to $`b` and the
+dart $`p \alpha_e(A_e)` to $`e`. -/
 noncomputable def bassSerreProjection : (bassSerreTree 𝔸 a).Hom Γ where
   mapV y := y.1
   mapE d := d.2.2.1.val
@@ -690,21 +716,21 @@ variable {𝔸 a}
     (e : b ⟶ c) : (bassSerreProjection 𝔸 a).mapE (bassSerreDart p e) = e.val :=
   (rfl)
 
-/-- The projection to `Γ` is invariant under the action on vertices. -/
+/-- The projection to {lean}`Γ` is invariant under the action on vertices. -/
 @[simp] theorem bassSerreProjection_mapV_smul (g : π₁ 𝔸 a) (y : (bassSerreTree 𝔸 a).V) :
     (bassSerreProjection 𝔸 a).mapV (g • y) = (bassSerreProjection 𝔸 a).mapV y := by
   obtain ⟨b, p, rfl⟩ := bassSerreVertex_surjective y
   induction g using π₁.induction_on with | h γ => ?_
   simp
 
-/-- The projection to `Γ` is invariant under the action on darts. -/
+/-- The projection to {lean}`Γ` is invariant under the action on darts. -/
 @[simp] theorem bassSerreProjection_mapE_smul (g : π₁ 𝔸 a) (d : (bassSerreTree 𝔸 a).E) :
     (bassSerreProjection 𝔸 a).mapE (g • d) = (bassSerreProjection 𝔸 a).mapE d := by
   obtain ⟨b, c, p, e, rfl⟩ := bassSerreDart_surjective d
   induction g using π₁.induction_on with | h γ => ?_
   simp
 
-/-- The projection to `Γ` is invariant under the action of `π₁(𝔸, a)`. -/
+/-- The projection to {lean}`Γ` is invariant under the action of $`\pi_1(\mathbb{A}, a)`. -/
 theorem bassSerreProjection_comp_toHom (g : π₁ 𝔸 a) :
     (bassSerreProjection 𝔸 a).comp ((bassSerreTree 𝔸 a).action g).toHom =
       bassSerreProjection 𝔸 a :=
@@ -716,10 +742,10 @@ theorem bassSerreProjection_comp_toHom (g : π₁ 𝔸 a) :
 
 variable (𝔸 a)
 
-/-- The morphism from the quotient graph `X(𝔸, a) / π₁(𝔸, a)` to `Γ` induced by the projection.
-It is injective, with image the connected component of `a`
-(`bassSerreQuotientHom_mapV_injective`, `range_bassSerreQuotientHom_mapV`), so it is an isomorphism
-when `Γ` is connected (`bassSerreQuotientIso`). -/
+/-- The morphism from the quotient graph $`X(\mathbb{A}, a) / \pi_1(\mathbb{A}, a)` to {lean}`Γ`
+induced by the projection. It is injective, with image the connected component of {lean}`a`
+({forward}`bassSerreQuotientHom_mapV_injective`, {forward}`range_bassSerreQuotientHom_mapV`), so it
+is an isomorphism when {lean}`Γ` is connected ({forward}`bassSerreQuotientIso`). -/
 noncomputable def bassSerreQuotientHom : (bassSerreTree 𝔸 a).quotient.Hom Γ :=
   SerreGraph.quotientLift _ (bassSerreProjection 𝔸 a) bassSerreProjection_comp_toHom
 
@@ -735,7 +761,7 @@ variable {𝔸 a}
       (bassSerreProjection 𝔸 a).mapE d :=
   SerreGraph.quotientLift_mapE_quotientMap _ _ d
 
-/-- Vertices of the Bass–Serre tree over the same vertex of `Γ` lie in one orbit. -/
+/-- Vertices of the Bass–Serre tree over the same vertex of {lean}`Γ` lie in one orbit. -/
 theorem bassSerreQuotientHom_mapV_injective :
     Function.Injective (bassSerreQuotientHom 𝔸 a).mapV := by
   intro y₁ y₂ h
@@ -746,7 +772,7 @@ theorem bassSerreQuotientHom_mapV_injective :
   obtain rfl : b = b' := by simpa using h
   exact GTree.quotientMap_mapV_eq_iff.2 (exists_smul_bassSerreVertex_eq p q)
 
-/-- Darts of the Bass–Serre tree over the same dart of `Γ` lie in one orbit. -/
+/-- Darts of the Bass–Serre tree over the same dart of {lean}`Γ` lie in one orbit. -/
 theorem bassSerreQuotientHom_mapE_injective :
     Function.Injective (bassSerreQuotientHom 𝔸 a).mapE := by
   intro d₁ d₂ h
@@ -757,7 +783,8 @@ theorem bassSerreQuotientHom_mapE_injective :
   obtain rfl : e = e' := by simpa using h
   exact GTree.quotientMap_mapE_eq_iff.2 (exists_smul_bassSerreDart_eq p q _)
 
-/-- The vertices of `Γ` under vertices of the Bass–Serre tree are those joined to `a` by a path. -/
+/-- The vertices of {lean}`Γ` under vertices of the Bass–Serre tree are those joined to {lean}`a` by
+a path. -/
 theorem range_bassSerreQuotientHom_mapV :
     Set.range (bassSerreQuotientHom 𝔸 a).mapV = {b | Nonempty (Γ.Path a b)} := by
   ext b
@@ -770,8 +797,8 @@ theorem range_bassSerreQuotientHom_mapV :
       (bassSerreVertex ((dartPrefunctor 𝔸).mapPath q)), ?_⟩
     simp
 
-/-- The darts of `Γ` under darts of the Bass–Serre tree are those whose source is joined to `a`
-by a path. -/
+/-- The darts of {lean}`Γ` under darts of the Bass–Serre tree are those whose source is joined to
+{lean}`a` by a path. -/
 theorem range_bassSerreQuotientHom_mapE :
     Set.range (bassSerreQuotientHom 𝔸 a).mapE = {e | Nonempty (Γ.Path a (Γ.src e))} := by
   ext e
@@ -786,7 +813,8 @@ theorem range_bassSerreQuotientHom_mapE :
 
 variable (𝔸 a)
 
-/-- For a connected graph `Γ`, the quotient of the Bass–Serre tree by `π₁(𝔸, a)` is `Γ`. -/
+/-- For a connected graph {lean}`Γ`, the quotient of the Bass–Serre tree by $`\pi_1(\mathbb{A}, a)`
+is {lean}`Γ`. -/
 noncomputable def bassSerreQuotientIso (hΓ : Γ.Preconnected) :
     (bassSerreTree 𝔸 a).quotient.Iso Γ :=
   (bassSerreQuotientHom 𝔸 a).toIso
@@ -796,7 +824,8 @@ noncomputable def bassSerreQuotientIso (hΓ : Γ.Preconnected) :
       (Set.ext_iff.1 range_bassSerreQuotientHom_mapE e).2 ((Γ.preconnected_iff.1 hΓ) a _)⟩
 
 variable {𝔸 a} in
-/-- The isomorphism from the quotient graph to `Γ` is the morphism `bassSerreQuotientHom`. -/
+/-- The isomorphism from the quotient graph to {lean}`Γ` is the morphism
+{name}`bassSerreQuotientHom`. -/
 @[simp] theorem bassSerreQuotientIso_toHom (hΓ : Γ.Preconnected) :
     (bassSerreQuotientIso 𝔸 a hΓ).toHom = bassSerreQuotientHom 𝔸 a :=
   SerreGraph.Hom.toIso_toHom _ _ _

@@ -9,35 +9,39 @@ public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the centralizer of a subgroup
 
-Let a group `G` act on `Ω`, and let `K` be a subgroup of `G` with centralizer `C` in `G`. The
-actions of `K` and of `C` on `Ω` commute, so Mathlib's lemmas on commuting actions apply to them:
-for instance `MulAction.stabilizer_smul_eq_right` says that a translate `c • a` of a point by
-`c ∈ C` has the same stabilizer in `K` as `a`. So do the actions of `K` and of any subgroup of
-`C`.
+Let a group $`G` act on $`\Omega`, and let $`K` be a subgroup of $`G` with centralizer $`C` in $`G`.
+The actions of $`K` and of $`C` on $`\Omega` commute, so Mathlib's lemmas on commuting actions apply
+to them: for instance {name}`MulAction.stabilizer_smul_eq_right` says that a translate $`c \cdot a`
+of a point by $`c \in C` has the same stabilizer in $`K` as $`a`. So do the actions of $`K` and of
+any subgroup of $`C`.
 
-Suppose that `C` acts faithfully, as it does when `G` acts faithfully, and that `K` is transitive.
-Then `C` acts freely, because an element of `C` fixing one point fixes every translate of that
-point by `K`, which is every point. If moreover `K` is commutative, then `K` is a transitive
-subgroup of the freely acting group `C`, so `C = K`.
+Suppose that $`C` acts faithfully, as it does when $`G` acts faithfully, and that $`K` is
+transitive. Then $`C` acts freely, because an element of $`C` fixing one point fixes every translate
+of that point by $`K`, which is every point. If moreover $`K` is commutative, then $`K` is a
+transitive subgroup of the freely acting group $`C`, so $`C = K`.
 
 ## Main results
 
-* `Subgroup.smulCommClass_centralizer_right`, `Subgroup.smulCommClass_centralizer_left`: the
-  actions of a subgroup and of its centralizer commute.
-* `Subgroup.smulCommClass_of_le_centralizer`: the actions of a subgroup and of a subgroup of its
+* {forward}`Subgroup.smulCommClass_centralizer_right`,
+  {forward}`Subgroup.smulCommClass_centralizer_left`: the actions of a subgroup and of its
   centralizer commute.
-* `Subgroup.isCancelSMul_centralizer_of_faithfulSMul_of_isPretransitive`: the centralizer of a
-  transitive subgroup acts freely, if it acts faithfully.
-* `Subgroup.centralizer_eq_self_of_isPretransitive_of_isMulCommutative`: a transitive commutative
-  subgroup is its own centralizer, if the centralizer acts faithfully.
+* {forward}`Subgroup.smulCommClass_of_le_centralizer`: the actions of a subgroup and of a subgroup
+  of its centralizer commute.
+* {forward}`Subgroup.isCancelSMul_centralizer_of_faithfulSMul_of_isPretransitive`: the centralizer
+  of a transitive subgroup acts freely, if it acts faithfully.
+* {forward}`Subgroup.centralizer_eq_self_of_isPretransitive_of_isMulCommutative`: a transitive
+  commutative subgroup is its own centralizer, if the centralizer acts faithfully.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §4.2, Theorem 4.2A, p. 109.
 -/
 
@@ -49,7 +53,7 @@ open MulAction
 
 variable {G Ω : Type*} [Group G] [MulAction G Ω] (K : Subgroup G)
 
-/-- The actions of a subgroup `K` and of a subgroup contained in the centralizer of `K`
+/-- The actions of a subgroup {lean}`K` and of a subgroup contained in the centralizer of {lean}`K`
 commute. -/
 theorem smulCommClass_of_le_centralizer {L : Subgroup G} (h : L ≤ centralizer (K : Set G)) :
     SMulCommClass K L Ω where
@@ -72,9 +76,9 @@ instance isCancelSMul_centralizer_of_faithfulSMul_of_isPretransitive
   TauCeti.isCancelSMul_of_smulCommClass_of_isPretransitive K
 
 variable (Ω) in
-/-- A transitive commutative subgroup `K` of a group acting on `Ω` is its own centralizer, if the
-centralizer acts faithfully on `Ω`. When the whole group acts faithfully, so does the
-centralizer. -/
+/-- A transitive commutative subgroup {lean}`K` of a group acting on {lean}`Ω` is its own
+centralizer, if the centralizer acts faithfully on {lean}`Ω`. When the whole group acts faithfully,
+so does the centralizer. -/
 theorem centralizer_eq_self_of_isPretransitive_of_isMulCommutative
     [FaithfulSMul (centralizer (K : Set G)) Ω]
     [IsPretransitive K Ω] [IsMulCommutative K] : centralizer (K : Set G) = K :=

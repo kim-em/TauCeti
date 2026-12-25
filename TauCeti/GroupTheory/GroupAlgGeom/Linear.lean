@@ -14,57 +14,61 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import TauCeti.GroupTheory.FreeGroup.Basic
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Algebra.EuclideanDomain.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear groups and free groups are equationally Noetherian
 
-Let `R` be a commutative Noetherian ring. Every subgroup of `GL n R`, and more generally every
-group `H` with an injective homomorphism into `GL n R`, is equationally Noetherian over any
-coefficients `ι : G →* H`: every system of equations in finitely many variables over `G` has a
-finite subsystem with the same solutions in `H`. This is Theorem B1 of Baumslag, Myasnikov and
-Remeslennikov, going back to Bryant and to Guba. Free groups of countable rank embed in
-`SL(2, ℤ)` (Sanov), so they are equationally Noetherian over any coefficients; for free groups of
-finite rank this is Guba's theorem.
+Let $`R` be a commutative Noetherian ring. Every subgroup of $`\operatorname{GL}(n, R)`, and more
+generally every group $`H` with an injective homomorphism into $`\operatorname{GL}(n, R)`, is
+equationally Noetherian over any coefficients $`\iota` given by a group homomorphism from $`G` to
+$`H`: every system of equations in finitely many variables over $`G` has a finite subsystem with the
+same solutions in $`H`. This is Theorem B1 of Baumslag, Myasnikov and Remeslennikov, going back to
+Bryant and to Guba. Free groups of countable rank embed in $`\operatorname{SL}(2, \mathbb{Z})`
+(Sanov), so they are equationally Noetherian over any coefficients; for free groups of finite rank
+this is Guba's theorem.
 
-Free groups of every rank are equationally Noetherian. A system over `F(α)` with no equivalent
-finite subsystem gives an increasing sequence of finite subsystems `T k`, solutions `v k` of `T k`
-and equations `s k ∈ T (k + 1)` failing at `v k`. The countably many values `s k (v k) ≠ 1` lie in
-a free factor `F(β)` of countable rank, and the retraction of `F(α)` onto `F(β)` keeps them
-nontrivial. So the algebraic sets of the systems `T k` over `F(β)` never stabilize, contradicting
-the countable case.
+Free groups of every rank are equationally Noetherian. A system over $`F(\alpha)` with no equivalent
+finite subsystem gives an increasing sequence of finite subsystems $`T(k)`, solutions $`v(k)` of
+$`T(k)` and equations $`s k \in T (k + 1)` failing at $`v(k)`. The countably many values
+$`s(k)(v(k)) \ne 1` lie in a free factor $`F(\beta)` of countable rank, and the retraction of
+$`F(\alpha)` onto $`F(\beta)` keeps them nontrivial. So the algebraic sets of the systems $`T(k)`
+over $`F(\beta)` never stabilize, contradicting the countable case.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_generalLinearGroup`: `GL n R` is equationally
-  Noetherian over any coefficients.
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_injective_generalLinearGroup`: so is every
-  group with an injective homomorphism into `GL n R`.
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_specialLinearGroup`: in particular so is
-  `SL n R`.
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_freeGroup`,
-  `TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_isFreeGroup`: free groups of any rank are
-  equationally Noetherian over any coefficients.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_generalLinearGroup`:
+  $`\operatorname{GL}(n, R)` is equationally Noetherian over any coefficients.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_injective_generalLinearGroup`: so is
+  every group with an injective homomorphism into $`\operatorname{GL}(n, R)`.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_specialLinearGroup`: in particular so is
+  $`\operatorname{SL}(n, R)`.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_freeGroup`,
+  {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_isFreeGroup`: free groups of any rank
+  are equationally Noetherian over any coefficients.
 
 ## Implementation notes
 
-The proof turns equations over `GL n R` into polynomial equations over `R`. Fix a finite type of
-variables `X`. The coordinate ring of `(GL n)^X` is the quotient `B` of the polynomial ring over
-`R` in the entries of two matrices `Mₓ` and `Nₓ` per variable `x` by the entries of
-`Mₓ Nₓ - 1`. It is Noetherian by the Hilbert basis theorem, and the images of the `Mₓ` are
-invertible matrices over `B`. Evaluating an equation `w` at this generic point gives an
-invertible matrix `w(M)` over `B`. A point `v : X → GL n R` specializes `B` to `R`, and
-`w(v) = 1` exactly when the specialization kills the entries of `w(M) - 1`. The ideal generated
-by these entries for all `w ∈ S` is finitely generated, so finitely many equations of `S`
-already generate it, and they form the required finite subsystem.
+The proof turns equations over $`\operatorname{GL}(n, R)` into polynomial equations over $`R`. Fix a
+finite type of variables $`X`. The coordinate ring of $`(\operatorname{GL} n)^X` is the quotient
+$`B` of the polynomial ring over $`R` in the entries of two matrices $`M_x` and $`N_x` per variable
+$`x` by the entries of $`M_x N_x - 1`. It is Noetherian by the Hilbert basis theorem, and the images
+of the $`M_x` are invertible matrices over $`B`. Evaluating an equation $`w` at this generic point
+gives an invertible matrix $`w(M)` over $`B`. A point $`v : X \to \operatorname{GL} n R` specializes
+$`B` to $`R`, and $`w(v) = 1` exactly when the specialization kills the entries of $`w(M) - 1`. The
+ideal generated by these entries for all $`w \in S` is finitely generated, so finitely many
+equations of $`S` already generate it, and they form the required finite subsystem.
 
 ## References
 
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §2.2, Theorem B1.
-* R. M. Bryant, *The verbal topology of a group*, J. Algebra 48 (1977).
+* R. M. Bryant, _The verbal topology of a group_, J. Algebra 48 (1977).
 * V. Guba, *Equivalence of infinite systems of equations in free groups and semigroups to finite
   subsystems*, Mat. Zametki 40 (1986).
-* I. N. Sanov, *A property of a representation of a free group*, Doklady Akad. Nauk SSSR 57
+* I. N. Sanov, _A property of a representation of a free group_, Doklady Akad. Nauk SSSR 57
   (1947), 657–659.
 -/
 
@@ -76,10 +80,11 @@ open Matrix
 
 variable {G H X : Type*} [Group G] [Group H]
 
-/-- If the equations `w` over `G` are recorded by sets `ψ w` in a Noetherian ring, in such a way
-that the solutions of `w` are the points whose ideal contains `ψ w`, then every system `S` is
-equivalent to a finite subsystem. Among the ideals generated by the sets `ψ w` for `w` in finite
-subsystems of `S`, a maximal one already contains every `ψ w` with `w ∈ S`. -/
+/-- If the equations $`w` over {lean}`G` are recorded by sets $`\psi w` in a Noetherian ring, in
+such a way that the solutions of $`w` are the points whose ideal contains $`\psi w`, then every
+system {lean}`S` is equivalent to a finite subsystem. Among the ideals generated by the sets
+$`\psi w` for $`w` in finite subsystems of {lean}`S`, a maximal one already contains every $`\psi w`
+with $`w \in S`. -/
 private theorem exists_finite_V_eq_of_isNoetherianRing {ι : G →* H} {B : Type*} [Semiring B]
     [IsNoetherianRing B] (ψ : GX G X → Set B)
     (hψ : ∀ v : X → H, ∃ J : Ideal B, ∀ w, eval ι v w = 1 ↔ ψ w ⊆ J) (S : Set (GX G X)) :
@@ -102,26 +107,29 @@ private theorem exists_finite_V_eq_of_isNoetherianRing {ι : G →* H} {B : Type
     _ = gen T := heq
     _ ≤ J := iSup₂_le fun u hu => Ideal.span_le.2 ((hJ u).1 (mem_V.1 hv u hu))
 
-/-! ### The generic point of `(GL n)^X` -/
+/-! ### The generic point of $`(\operatorname{GL} n)^X` -/
 
 section GenericMatrix
 
 variable (R n X : Type*) [CommSemiring R] [Fintype n] [DecidableEq n]
 
-/-- The generic matrix with entries the variables `(b, x, i, j)`. Those with `b = true` are the
-entries of a point of `(GL n)^X` and those with `b = false` the entries of its inverse. -/
+/-- The generic matrix with entries the variables $`(b, x, i, j)`. Those with {lean}`b = true` are
+the entries of a point of $`(\operatorname{GL} n)^X` and those with {lean}`b = false` the entries of
+its inverse. -/
 private noncomputable abbrev genMatrix (b : Bool) (x : X) :
     Matrix n n (MvPolynomial (Bool × X × n × n) R) :=
   of fun i j => MvPolynomial.X (b, x, i, j)
 
 variable {R n X}
 
-/-- The coordinates of a point `v : X → GL n R`: the variable `(b, x, i, j)` is the entry `(i, j)`
-of `v x` if `b = true`, and of its inverse if `b = false`. -/
+/-- The coordinates of a point {lean}`v : X → GL n R`: the variable $`(b, x, i, j)` is the entry
+$`(i, j)` of $`v(x)` if {forward_lean}`b = true`, and of its inverse if {forward_lean}`b = false`.
+-/
 private def coords (v : X → GL n R) (s : Bool × X × n × n) : R :=
   ((cond s.1 (v s.2.1) (v s.2.1)⁻¹ : GL n R) : Matrix n n R) s.2.2.1 s.2.2.2
 
-/-- Evaluating the generic matrices at the coordinates of `v` gives `v x` and its inverse. -/
+/-- Evaluating the generic matrices at the coordinates of {lean}`v` gives {lean}`v x` and its
+inverse. -/
 private theorem mapMatrix_eval_coords_genMatrix (v : X → GL n R) (b : Bool) (x : X) :
     (MvPolynomial.eval (coords v)).mapMatrix (genMatrix R n X b x) =
       ((cond b (v x) (v x)⁻¹ : GL n R) : Matrix n n R) := by
@@ -134,17 +142,17 @@ section Generic
 
 variable (R n X : Type*) [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- The ideal of relations of the coordinate ring of `(GL n)^X`, generated by the entries of
-`Mₓ Nₓ - 1`, for the generic matrices `Mₓ` and `Nₓ`. -/
+/-- The ideal of relations of the coordinate ring of $`(\operatorname{GL} n)^X`, generated by the
+entries of $`M_x N_x - 1`, for the generic matrices $`M_x` and $`N_x`. -/
 private noncomputable abbrev relIdeal : Ideal (MvPolynomial (Bool × X × n × n) R) :=
   Ideal.span (Set.range fun p : X × n × n =>
     (genMatrix R n X true p.1 * genMatrix R n X false p.1 - 1) p.2.1 p.2.2)
 
-/-- The coordinate ring of `(GL n)^X`. -/
+/-- The coordinate ring of $`(\operatorname{GL} n)^X`. -/
 private abbrev CoordRing : Type _ :=
   MvPolynomial (Bool × X × n × n) R ⧸ relIdeal R n X
 
-/-- The generic point of `(GL n)^X`, with coordinates in its coordinate ring. -/
+/-- The generic point of $`(\operatorname{GL} n)^X`, with coordinates in its coordinate ring. -/
 private noncomputable def genPoint (x : X) : GL n (CoordRing R n X) :=
   have h : (Ideal.Quotient.mk _).mapMatrix (genMatrix R n X true x) *
       (Ideal.Quotient.mk _).mapMatrix (genMatrix R n X false x) = 1 := by
@@ -157,7 +165,7 @@ private noncomputable def genPoint (x : X) : GL n (CoordRing R n X) :=
 
 variable {R n X}
 
-/-- The relations of the coordinate ring of `(GL n)^X` vanish at every point. -/
+/-- The relations of the coordinate ring of $`(\operatorname{GL} n)^X` vanish at every point. -/
 private theorem relIdeal_le_ker (v : X → GL n R) :
     relIdeal R n X ≤ RingHom.ker (MvPolynomial.eval (coords v)) := by
   refine Ideal.span_le.2 ?_
@@ -167,18 +175,18 @@ private theorem relIdeal_le_ker (v : X → GL n R) :
     simp [-RingHom.mapMatrix_apply, mapMatrix_eval_coords_genMatrix]
   simpa using congrFun₂ key i j
 
-/-- The specialization of the coordinate ring of `(GL n)^X` at a point `v : X → GL n R`, which
-sends the generic point to `v`. -/
+/-- The specialization of the coordinate ring of $`(\operatorname{GL} n)^X` at a point
+{lean}`v : X → GL n R`, which sends the generic point to {lean}`v`. -/
 private noncomputable def specialize (v : X → GL n R) : CoordRing R n X →+* R :=
   Ideal.Quotient.lift _ (MvPolynomial.eval (coords v)) fun _ ha =>
     RingHom.mem_ker.1 (relIdeal_le_ker v ha)
 
-/-- The specialization at `v` evaluates polynomials at the coordinates of `v`. -/
+/-- The specialization at {lean}`v` evaluates polynomials at the coordinates of {lean}`v`. -/
 private theorem specialize_mk (v : X → GL n R) (p : MvPolynomial (Bool × X × n × n) R) :
     specialize v (Ideal.Quotient.mk _ p) = MvPolynomial.eval (coords v) p :=
   Ideal.Quotient.lift_mk _ _ _
 
-/-- Specializing the generic point at `v` gives `v`. -/
+/-- Specializing the generic point at {lean}`v` gives {lean}`v`. -/
 private theorem map_specialize_comp_eval (ι : G →* GL n R) (v : X → GL n R) :
     (GeneralLinearGroup.map (specialize v)).comp
         (eval ((GeneralLinearGroup.map (algebraMap R (CoordRing R n X))).comp ι)
@@ -198,10 +206,10 @@ end Generic
 
 variable {R n : Type*} [CommRing R] [IsNoetherianRing R] [Fintype n] [DecidableEq n]
 
-/-- **Linear groups are equationally Noetherian.** Over a commutative Noetherian ring `R`, the
-general linear group `GL n R` is equationally Noetherian over any coefficients: every system of
-equations in finitely many variables has a finite subsystem with the same solutions in
-`GL n R`. -/
+/-- *Linear groups are equationally Noetherian.* Over a commutative Noetherian ring {lean}`R`, the
+general linear group $`\operatorname{GL}(n, R)` is equationally Noetherian over any coefficients:
+every system of equations in finitely many variables has a finite subsystem with the same solutions
+in $`\operatorname{GL}(n, R)`. -/
 theorem isEquationallyNoetherian_generalLinearGroup (ι : G →* GL n R) :
     IsEquationallyNoetherian ι := by
   refine isEquationallyNoetherian_iff.2 fun (Y : Type) _ S => ?_
@@ -216,14 +224,14 @@ theorem isEquationallyNoetherian_generalLinearGroup (ι : G →* GL n R) :
   rw [← hΦ, ← Units.val_eq_one, ← Matrix.ext_iff]
   simp [Set.range_subset_iff, Matrix.one_apply, apply_ite (specialize v), sub_eq_zero]
 
-/-- A group with an injective homomorphism into `GL n R`, for a commutative Noetherian ring `R`,
-is equationally Noetherian over any coefficients. -/
+/-- A group with an injective homomorphism into $`\operatorname{GL}(n, R)`, for a commutative
+Noetherian ring {lean}`R`, is equationally Noetherian over any coefficients. -/
 theorem isEquationallyNoetherian_of_injective_generalLinearGroup (ι : G →* H)
     (ρ : H →* GL n R) (hρ : Function.Injective ρ) : IsEquationallyNoetherian ι :=
   (isEquationallyNoetherian_generalLinearGroup (ρ.comp ι)).of_injective ⟨ρ, fun _ => rfl⟩ hρ
 
-/-- Over a commutative Noetherian ring `R`, the special linear group `SL n R` is equationally
-Noetherian over any coefficients. -/
+/-- Over a commutative Noetherian ring {lean}`R`, the special linear group
+$`\operatorname{SL}(n, R)` is equationally Noetherian over any coefficients. -/
 theorem isEquationallyNoetherian_specialLinearGroup (ι : G →* SpecialLinearGroup n R) :
     IsEquationallyNoetherian ι :=
   isEquationallyNoetherian_of_injective_generalLinearGroup ι SpecialLinearGroup.toGL
@@ -231,9 +239,9 @@ theorem isEquationallyNoetherian_specialLinearGroup (ι : G →* SpecialLinearGr
 
 /-! ### Free groups -/
 
-/-- The free group on any type is equationally Noetherian over any coefficients. In particular,
-so is every free group `FreeGroup (Fin n)` of finite rank. The general case reduces to free groups
-of countable rank by a retraction, see the module docstring. -/
+/-- The free group on any type is equationally Noetherian over any coefficients. In particular, so
+is every free group {lean}`FreeGroup (Fin n)` of finite rank. The general case reduces to free
+groups of countable rank by a retraction, see the module docstring. -/
 theorem isEquationallyNoetherian_freeGroup {α : Type*} (ι : G →* FreeGroup α) :
     IsEquationallyNoetherian ι := by
   suffices h : IsEquationallyNoetherian (MonoidHom.id (FreeGroup α)) from h.comp ι
@@ -259,9 +267,9 @@ theorem isEquationallyNoetherian_freeGroup {α : Type*} (ι : G →* FreeGroup �
   have hrm : r (eval (.id _) (v m) (s m)) = 1 := (map_eval φ (s m)).trans (mem_V.1 hvm _ hsT)
   exact hvs (by rw [← hr m, hrm, map_one])
 
-/-- **Free groups are equationally Noetherian.** A free group `H`, of any rank, is equationally
-Noetherian over any coefficients `ι : G →* H`; for free groups of finite rank this is Guba's
-theorem. A group with a free basis `b` is free by `FreeGroupBasis.isFreeGroup`. -/
+/-- *Free groups are equationally Noetherian.* A free group {lean}`H`, of any rank, is equationally
+Noetherian over any coefficients {lean}`ι : G →* H`; for free groups of finite rank this is Guba's
+theorem. A group with a free basis $`b` is free by {name}`FreeGroupBasis.isFreeGroup`. -/
 theorem isEquationallyNoetherian_of_isFreeGroup [IsFreeGroup H] (ι : G →* H) :
     IsEquationallyNoetherian ι :=
   let e := (IsFreeGroup.toFreeGroup H).toMonoidHom

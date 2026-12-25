@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.GroupTheory.MonoidLocalization.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative primality and squarefreeness in localizations of monoids
 
 In a commutative decomposition monoid, both relatively prime elements
-(`Submonoid.LocalizationMap.map_isRelPrime`) and squarefree elements
-(`Submonoid.LocalizationMap.map_squarefree`) retain their property in every localization. No zero
-element or cancellation hypothesis is needed.
+({forward}`Submonoid.LocalizationMap.map_isRelPrime`) and squarefree elements
+({forward}`Submonoid.LocalizationMap.map_squarefree`) retain their property in every localization.
+No zero element or cancellation hypothesis is needed.
 
-Localizing a commutative semiring `R` also localizes the multiplicative monoid of its polynomial
-ring `R[X]` (Mathlib's `Polynomial.isLocalization`), so whenever `R[X]` is a decomposition monoid
-(for instance, when `R` is a GCD domain), these results transfer relative primality and
-squarefreeness of polynomials from `R[X]` to `S[X]` for every localization `S` of `R`, such as the
-fraction field (`IsRelPrime.map_localization_map`, `Squarefree.map_localization_map`).
+Localizing a commutative semiring $`R` also localizes the multiplicative monoid of its polynomial
+ring $`R[X]` (Mathlib's `Polynomial.isLocalization`), so whenever $`R[X]` is a decomposition monoid
+(for instance, when $`R` is a GCD domain), these results transfer relative primality and
+squarefreeness of polynomials from $`R[X]` to $`S[X]` for every localization $`S` of $`R`, such as
+the fraction field (`IsRelPrime.map_localization_map`, `Squarefree.map_localization_map`).
 
 ## Implementation notes
 
 Both proofs rest on Mathlib's description of divisibility and units in a localization,
-`Submonoid.LocalizationMap.map_dvd_map` and `Submonoid.LocalizationMap.map_isUnit_iff`, together
-with `exists_dvd_and_dvd_of_dvd_mul` and `IsRelPrime.dvd_of_dvd_mul_left` /
-`IsRelPrime.dvd_of_dvd_mul_right` in a decomposition monoid. For `map_squarefree`, avoiding
-cancellation uses `IsRelPrime.of_squarefree_mul` to show that if `a * a ∣ m * x` with `x`
-squarefree, then `a ∣ m * m` (rather than `a ∣ m`, which fails without cancellation).
+{name}`Submonoid.LocalizationMap.map_dvd_map` and {name}`Submonoid.LocalizationMap.map_isUnit_iff`,
+together with {name}`exists_dvd_and_dvd_of_dvd_mul` and {name}`IsRelPrime.dvd_of_dvd_mul_left` /
+{name}`IsRelPrime.dvd_of_dvd_mul_right` in a decomposition monoid. For
+{forward (full := Submonoid.LocalizationMap.map_squarefree)}`map_squarefree`, avoiding cancellation
+uses {name}`IsRelPrime.of_squarefree_mul` to show that if $`a \cdot a \mid m \cdot x` with $`x`
+squarefree, then $`a \mid m \cdot m` (rather than $`a \mid m`, which fails without cancellation).
 -/
 
 public section

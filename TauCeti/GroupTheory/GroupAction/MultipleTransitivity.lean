@@ -10,6 +10,9 @@ public import TauCeti.GroupTheory.GroupAction.Transitive
 import Mathlib.GroupTheory.GroupAction.Blocks
 import TauCeti.Algebra.Group.Subgroup.Finite
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Criteria for multiple transitivity
@@ -18,47 +21,50 @@ This file collects two criteria for an action to be multiply transitive, the ele
 triple transitivity, a consequence of double transitivity for the translates of a set, and one for
 the point stabilizers of a normal subgroup.
 
-The full permutation group of a type is `n`-pretransitive for every `n`
-(`Equiv.Perm.isMultiplyPretransitive`). Hence so is every action whose permutation representation
-`MulAction.toPermHom G α : G →* Equiv.Perm α` is surjective, that is, every action inducing all
-permutations of `α`. For a Galois group acting on the embeddings of a field, this is the condition
-that the Galois group is the full symmetric group on the embeddings.
+The full permutation group of a type is $`n`-pretransitive for every $`n`
+({name}`Equiv.Perm.isMultiplyPretransitive`). Hence so is every action whose permutation
+representation {name}`MulAction.toPermHom`, the monoid homomorphism
+$`G \to \operatorname{Perm}(\alpha)`, is surjective, that is, every action inducing all
+permutations of $`\alpha`. For a Galois group acting on the embeddings of a field, this is the
+condition that the Galois group is the full symmetric group on the embeddings.
 
 A transitive action is doubly transitive as soon as the stabilizer of one point is transitive on
-the other points. On `p + 1` points, `p` prime, a single element suffices: if it moves a point
-that its `p`-th power fixes, then the orbit of that point under its powers has `p` points, which
+the other points. On $`p + 1` points, $`p` prime, a single element suffices: if it moves a point
+that its $`p`-th power fixes, then the orbit of that point under its powers has $`p` points, which
 are all the points but one. The remaining point is fixed, and its stabilizer is transitive on the
 other points.
 
-An action is `3`-pretransitive exactly when it carries any three distinct points to any three
-distinct points, as Mathlib's `MulAction.is_two_pretransitive_iff` says for two points.
+An action is $`3`-pretransitive exactly when it carries any three distinct points to any three
+distinct points, as Mathlib's {name}`MulAction.is_two_pretransitive_iff` says for two points.
 
-Let `G` act doubly transitively on `Ω`, let `N` be a normal subgroup of `G` and `a` a point. The
-elements of `N` fixing `a` form a normal subgroup of the stabilizer of `a` in `G`, which is
-transitive on the points other than `a`. So the orbits of the stabilizer of `a` in `N` on these
-points are blocks of a transitive action, and their size divides the number `Nat.card Ω - 1` of
-these points. It also divides the order of the stabilizer of `a` in `N`. If these two numbers are
-coprime, the orbits are points, and the stabilizer of `a` in `N` fixes every point.
+Let $`G` act doubly transitively on $`\Omega`, let $`N` be a normal subgroup of $`G` and $`a` a
+point. The elements of $`N` fixing $`a` form a normal subgroup of the stabilizer of $`a` in $`G`,
+which is transitive on the points other than $`a`. So the orbits of the stabilizer of $`a` in $`N`
+on these points are blocks of a transitive action, and their size divides the number
+{forward_lean}`Nat.card Ω - 1` of these points. It also divides the order of the stabilizer of $`a`
+in $`N`. If these two numbers are coprime, the orbits are points, and the stabilizer of $`a` in $`N`
+fixes every point.
 
 ## Main results
 
-* `MulAction.isMultiplyPretransitive_of_surjective_toPermHom`: an action inducing every
-  permutation is `n`-pretransitive for every `n`.
-* `MulAction.is_three_pretransitive_iff`: an action is `3`-pretransitive if and only if it moves
-  any three distinct points to any three distinct points.
-* `MulAction.exists_mem_smul_set_and_mem_smul_set`: in a `2`-pretransitive action, any two points
-  lie in a common translate of any set with at least two points.
-* `Subgroup.smul_eq_self_of_normal_of_coprime_natCard_stabilizer`: in a `2`-pretransitive action,
-  if the order of the stabilizer of a point `a` in a normal subgroup is coprime to
-  `Nat.card Ω - 1`, then an element of that subgroup fixing `a` fixes every point.
-* `TauCeti.is_two_pretransitive_of_card_eq_succ_of_smul_ne`: a transitive action on `p + 1`
-  points, `p` prime, is doubly transitive if some element `a` moves a point that `a ^ p` fixes.
+* {forward}`MulAction.isMultiplyPretransitive_of_surjective_toPermHom`: an action inducing every
+  permutation is $`n`-pretransitive for every $`n`.
+* {forward}`MulAction.is_three_pretransitive_iff`: an action is $`3`-pretransitive if and only if it
+  moves any three distinct points to any three distinct points.
+* {forward}`MulAction.exists_mem_smul_set_and_mem_smul_set`: in a $`2`-pretransitive action, any two
+  points lie in a common translate of any set with at least two points.
+* {forward}`Subgroup.smul_eq_self_of_normal_of_coprime_natCard_stabilizer`: in a $`2`-pretransitive
+  action, if the order of the stabilizer of a point $`a` in a normal subgroup is coprime to
+  {forward_lean}`Nat.card Ω - 1`, then an element of that subgroup fixing $`a` fixes every point.
+* {forward}`TauCeti.is_two_pretransitive_of_card_eq_succ_of_smul_ne`: a transitive action on
+  $`p + 1` points, $`p` prime, is doubly transitive if some element $`a` moves a point that $`a^p`
+  fixes.
 
 ## References
 
-* H. Wielandt, *Finite Permutation Groups*, Academic Press, 1964, Theorem 9.1, for double
+* H. Wielandt, _Finite Permutation Groups_, Academic Press, 1964, Theorem 9.1, for double
   transitivity through a point stabilizer.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, proof of Theorem 7.2E, for the orbits of the point stabilizers of a normal subgroup.
 -/
 
@@ -68,7 +74,8 @@ namespace MulAction
 
 variable {G α : Type*} [Group G] [MulAction G α]
 
-/-- An action inducing every permutation of `α` is `n`-pretransitive for every `n`. -/
+/-- An action inducing every permutation of {lean}`α` is {lean}`n`-pretransitive for every
+{lean}`n`. -/
 theorem isMultiplyPretransitive_of_surjective_toPermHom
     (h : Function.Surjective (toPermHom G α)) (n : ℕ) : IsMultiplyPretransitive G α n := by
   rw [isMultiplyPretransitive_iff]
@@ -78,9 +85,9 @@ theorem isMultiplyPretransitive_of_surjective_toPermHom
   exact ⟨g, Function.Embedding.ext fun i ↦ by
     simpa [smul_apply] using DFunLike.congr_fun hπ i⟩
 
-/-- An action is `3`-pretransitive if and only if it can move any three distinct elements to any
+/-- An action is $`3`-pretransitive if and only if it can move any three distinct elements to any
 three distinct elements. -/
-@[to_additive /-- An additive action is `3`-pretransitive if and only if it can move any three
+@[to_additive /-- An additive action is $`3`-pretransitive if and only if it can move any three
 distinct elements to any three distinct elements. -/]
 theorem is_three_pretransitive_iff :
     IsMultiplyPretransitive G α 3 ↔
@@ -104,9 +111,9 @@ theorem is_three_pretransitive_iff :
     exacts [h0, h1, h2]
 
 open scoped Pointwise in
-/-- In a `2`-pretransitive action, any two points lie in a common translate of any set with at
+/-- In a $`2`-pretransitive action, any two points lie in a common translate of any set with at
 least two points. -/
-@[to_additive /-- In a `2`-pretransitive additive action, any two points lie in a common translate
+@[to_additive /-- In a $`2`-pretransitive additive action, any two points lie in a common translate
 of any set with at least two points. -/]
 theorem exists_mem_smul_set_and_mem_smul_set [IsMultiplyPretransitive G α 2] {s : Set α}
     (hs : s.Nontrivial) (x y : α) : ∃ g : G, x ∈ g • s ∧ y ∈ g • s := by
@@ -124,11 +131,12 @@ namespace Subgroup
 
 open MulAction
 
-/-- Let `G` act doubly transitively on `Ω`, let `N` be a normal subgroup of `G` and `a` a point,
-and suppose that the order of the stabilizer of `a` in `N` is coprime to `Nat.card Ω - 1`. Then
-an element of `N` fixing `a` fixes every point. Indeed, the orbits of the stabilizer of `a` in `N`
-on the other points are permuted transitively by the stabilizer of `a` in `G`, so their common
-size divides the number `Nat.card Ω - 1` of these points. -/
+/-- Let {lean}`G` act doubly transitively on {lean}`Ω`, let {lean}`N` be a normal subgroup of
+{lean}`G` and {lean}`a` a point, and suppose that the order of the stabilizer of {lean}`a` in
+{lean}`N` is coprime to {lean}`Nat.card Ω - 1`. Then an element of {lean}`N` fixing {lean}`a` fixes
+every point. Indeed, the orbits of the stabilizer of {lean}`a` in {lean}`N` on the other points are
+permuted transitively by the stabilizer of {lean}`a` in {lean}`G`, so their common size divides the
+number {lean}`Nat.card Ω - 1` of these points. -/
 theorem smul_eq_self_of_normal_of_coprime_natCard_stabilizer {G Ω : Type*} [Group G]
     [MulAction G Ω] {N : Subgroup G} [N.Normal] [IsMultiplyPretransitive G Ω 2] {a : Ω}
     (h : (Nat.card (stabilizer N a)).Coprime (Nat.card Ω - 1)) {n : N} (hn : n • a = a) (w : Ω) :
@@ -170,14 +178,14 @@ namespace TauCeti
 
 open _root_.MulAction
 
-/-- **Double transitivity in degree `p + 1`.** Let a group `G` act transitively on `p + 1` points,
-`p` prime. If some element `a` of `G` moves a point `y` that `a ^ p` fixes, then the action of `G`
-is doubly transitive.
+/-- *Double transitivity in degree $`p + 1`.* Let a group {lean}`G` act transitively on $`p + 1`
+points, {lean}`p` prime. If some element {lean}`a` of {lean}`G` moves a point {lean}`y` that $`a^p`
+fixes, then the action of {lean}`G` is doubly transitive.
 
 For a group of permutations containing a cycle with a unique fixed point, of any length, see
-`TauCeti.is_two_pretransitive_of_isCycle_mem_of_existsUnique_fixedPoint`. The present statement
-is about an arbitrary action, which need not be faithful, and asks only for the period of one
-moved point. -/
+{name (scope := "TauCeti.GroupTheory.Perm.MultipleTransitivity")}`TauCeti.is_two_pretransitive_of_isCycle_mem_of_existsUnique_fixedPoint`.
+The present statement is about an arbitrary action, which need not be faithful, and asks only for
+the period of one moved point. -/
 theorem is_two_pretransitive_of_card_eq_succ_of_smul_ne
     {G X : Type*} [Group G] [MulAction G X] [IsPretransitive G X]
     {p : ℕ} (hp : p.Prime) (hcard : Nat.card X = p + 1)

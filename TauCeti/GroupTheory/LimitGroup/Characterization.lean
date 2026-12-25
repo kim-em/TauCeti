@@ -9,44 +9,48 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Linear
 public import TauCeti.GroupTheory.LimitGroup.MarkedGroup
 public import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limit groups are the finitely generated fully residually free groups
 
 A finitely generated group is a limit group, that is, some (equivalently every) finite generating
-tuple marks a limit of markings of free groups in the space `𝒢ₙ` of marked groups, if and only if
-it is fully residually free. This is the equivalence of conditions (1) and (2) in Theorem 1.1 of
-Champetier and Guirardel.
+tuple marks a limit of markings of free groups in the space $`\mathcal{G}_n` of marked groups, if
+and only if it is fully residually free. This is the equivalence of conditions (1) and (2) in
+Theorem 1.1 of Champetier and Guirardel.
 
-* If `G` is fully residually free and `S : Fin n → G`, then for each finite set `W` of words a
-  homomorphism `φ_W : G →* F₂` keeping the nontrivial values `S(w)`, `w ∈ W`, nontrivial gives a
-  marking `φ_W ∘ S` of a free group. As `W` grows these markings converge to the marking of `S`.
-* Conversely, the free group `F₂` is equationally Noetherian (Guba's theorem), so the relators of
-  any marked group `N` are, over `F₂`, consequences of finitely many of them. These finitely many
-  relators define an open neighbourhood of `N` in `𝒢ₙ`, and every marking of a free group in it is
-  a quotient of `N`, because every free group is fully residually `F₂`
-  (`TauCeti.LimitGroup.MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`). If the marking of a
-  limit group `G` is approximated by markings of free groups, finitely many nontrivial elements of
-  `G` therefore stay nontrivial under a homomorphism from `G` onto a free group.
+* If $`G` is fully residually free and $`S \colon \operatorname{Fin}(n) \to G`, then for each finite
+  set $`W` of words a homomorphism $`\varphi_W` from $`G` to $`F_2` keeping the nontrivial values
+  $`S(w)`, $`w \in W`, nontrivial gives a marking $`\varphi_W \circ S` of a free group. As $`W`
+  grows these markings converge to the marking of $`S`.
+* Conversely, the free group $`F_2` is equationally Noetherian (Guba's theorem), so the relators of
+  any marked group $`N` are, over $`F_2`, consequences of finitely many of them. These finitely many
+  relators define an open neighbourhood of $`N` in $`\mathcal{G}_n`, and every marking of a free
+  group in it is a quotient of $`N`, because every free group is fully residually $`F_2`
+  ({forward}`TauCeti.LimitGroup.MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`). If the
+  marking of a limit group $`G` is approximated by markings of free groups, finitely many nontrivial
+  elements of $`G` therefore stay nontrivial under a homomorphism from $`G` onto a free group.
 
 ## Main results
 
-* `TauCeti.LimitGroup.MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`: near a marked group,
-  every marking of a free group is a quotient of it.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.ofMarking_mem_closure_freeMarkings`: every finite
-  tuple of a fully residually free group marks a limit of markings of free groups.
-* `TauCeti.LimitGroup.IsLimitGroup.isFullyResiduallyFree`: limit groups are fully residually
-  free.
-* `TauCeti.LimitGroup.isLimitGroup_iff_isFullyResiduallyFree`: a group is a limit group if and
-  only if it is finitely generated and fully residually free.
-* `TauCeti.LimitGroup.IsLimitGroup.of_injective`: finitely generated subgroups of limit groups
-  are limit groups.
-* `TauCeti.LimitGroup.not_isLimitGroup_freeGroup_prod_int`: `F₂ × ℤ` is not a limit group,
-  although it is finitely generated and residually free.
+* {forward}`TauCeti.LimitGroup.MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`: near a marked
+  group, every marking of a free group is a quotient of it.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.ofMarking_mem_closure_freeMarkings`: every
+  finite tuple of a fully residually free group marks a limit of markings of free groups.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.isFullyResiduallyFree`: limit groups are fully
+  residually free.
+* {forward}`TauCeti.LimitGroup.isLimitGroup_iff_isFullyResiduallyFree`: a group is a limit group if
+  and only if it is finitely generated and fully residually free.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.of_injective`: finitely generated subgroups of limit
+  groups are limit groups.
+* {forward}`TauCeti.LimitGroup.not_isLimitGroup_freeGroup_prod_int`: $`F_2 \times \mathbb{Z}` is not
+  a limit group, although it is finitely generated and residually free.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), Theorem 1.1, Proposition 3.1 and §5.
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §2.2.
@@ -64,11 +68,11 @@ namespace MarkedGroup
 
 variable {n : ℕ}
 
-/-- Near a marked group `N`, every marking of a free group is a quotient of `N`: its kernel
-contains that of `N`. By equational Noetherianity of `F₂`, finitely many relators of `N` have,
-over `F₂`, all relators of `N` as consequences; containing these finitely many relators is an open
-condition, and a marking of a free group satisfying it is a quotient of `N` because free groups are
-fully residually `F₂`. -/
+/-- Near a marked group {lean}`N`, every marking of a free group is a quotient of {lean}`N`: its
+kernel contains that of {lean}`N`. By equational Noetherianity of $`F_2`, finitely many relators of
+{lean}`N` have, over $`F_2`, all relators of {lean}`N` as consequences; containing these finitely
+many relators is an open condition, and a marking of a free group satisfying it is a quotient of
+{lean}`N` because free groups are fully residually $`F_2`. -/
 theorem eventually_nhdsWithin_freeMarkings_ker_le (N : MarkedGroup n) :
     ∀ᶠ N' in 𝓝[freeMarkings n] N, N.ker ≤ N'.ker := by
   obtain ⟨R, hRN, hRfin, hV⟩ := (Set.exists_subset_image_finite_and
@@ -107,9 +111,9 @@ open MarkedGroup
 
 variable {G : Type*} [Group G]
 
-/-- Every finite tuple `S` of a fully residually free group marks a limit of markings of free
-groups: the markings `φ_W ∘ S`, where `φ_W` keeps nontrivial the nontrivial values of the words
-in a finite set `W`, converge to the marking of `S` as `W` grows. -/
+/-- Every finite tuple {lean}`S` of a fully residually free group marks a limit of markings of free
+groups: the markings $`\varphi_W \circ S`, where $`\varphi_W` keeps nontrivial the nontrivial values
+of the words in a finite set $`W`, converge to the marking of {lean}`S` as $`W` grows. -/
 theorem IsFullyResiduallyFree.ofMarking_mem_closure_freeMarkings (h : IsFullyResiduallyFree G)
     {n : ℕ} (S : Fin n → G) : ofMarking S ∈ closure (freeMarkings n) := by
   classical
@@ -134,7 +138,7 @@ theorem IsFullyResiduallyFree.isLimitGroup [Group.FG G] (h : IsFullyResiduallyFr
 
 /-- Limit groups are fully residually free. Given finitely many nontrivial elements, a marking of
 a free group close enough to a generating marking of the limit group is a quotient of it
-(`MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`) in which the chosen elements stay
+({name}`MarkedGroup.eventually_nhdsWithin_freeMarkings_ker_le`) in which the chosen elements stay
 nontrivial. -/
 theorem IsLimitGroup.isFullyResiduallyFree (h : IsLimitGroup G) : IsFullyResiduallyFree G := by
   classical
@@ -165,7 +169,7 @@ theorem IsLimitGroup.isFullyResiduallyFree (h : IsLimitGroup G) : IsFullyResidua
       exact hN g hg
   exact ⟨ψ.comp π, fun g hg => hψ _ (Finset.mem_image_of_mem π hg)⟩
 
-/-- **Limit groups are the finitely generated fully residually free groups** (Champetier and
+/-- *Limit groups are the finitely generated fully residually free groups* (Champetier and
 Guirardel, Theorem 1.1). -/
 theorem isLimitGroup_iff_isFullyResiduallyFree :
     IsLimitGroup G ↔ Group.FG G ∧ IsFullyResiduallyFree G :=
@@ -177,8 +181,8 @@ theorem IsLimitGroup.of_injective {H : Type*} [Group H] [Group.FG H] (h : IsLimi
     {f : H →* G} (hf : Function.Injective f) : IsLimitGroup H :=
   (h.isFullyResiduallyFree.of_injective hf).isLimitGroup
 
-/-- `F₂ × ℤ` is not a limit group: it is finitely generated and residually free, but not fully
-residually free. In particular limit groups are not closed under direct products. -/
+/-- $`F_2 \times \mathbb{Z}` is not a limit group: it is finitely generated and residually free, but
+not fully residually free. In particular limit groups are not closed under direct products. -/
 theorem not_isLimitGroup_freeGroup_prod_int :
     ¬IsLimitGroup (FreeGroup (Fin 2) × Multiplicative ℤ) := fun h =>
   not_isFullyResiduallyFree_freeGroup_prod_int h.isFullyResiduallyFree

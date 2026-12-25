@@ -8,60 +8,68 @@ module
 public import Mathlib.GroupTheory.PushoutI
 public import TauCeti.GroupTheory.GTree.Basic
 import TauCeti.GroupTheory.PushoutI.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A group acting on a tree with an edge as fundamental domain is an amalgam
 
-Let a group `G` act on a tree `T` without inversions, and let `e` be a dart of `T` with endpoints
-`P = src e` and `Q = tgt e`. The stabilizer `G_e` of `e` lies in the stabilizers `G_P` and `G_Q`,
-and the inclusions of `G_P` and `G_Q` into `G` agree on `G_e`, so they induce a homomorphism
+Let a group $`G` act on a tree $`T` without inversions, and let $`e` be a dart of $`T` with
+endpoints $`P = \operatorname{src}(e)` and $`Q = \operatorname{tgt}(e)`. The stabilizer $`G_e` of
+$`e` lies in the stabilizers $`G_P` and $`G_Q`, and the inclusions of $`G_P` and $`G_Q` into $`G`
+agree on $`G_e`, so they induce a homomorphism
 
-  `G_P ∗_{G_e} G_Q → G`
+  $`G_P *_{G_e} G_Q \to G`
 
-from the amalgamated product (Mathlib's `Monoid.PushoutI`, indexed by `Bool` with `false` the
-source and `true` the target; `TauCeti.GTree.amalgamToGroup`).
+from the amalgamated product (Mathlib's {name}`Monoid.PushoutI`, indexed by {name}`Bool` with
+{name}`false` the source and {name}`true` the target; {forward}`TauCeti.GTree.amalgamToGroup`).
 
-*Injectivity.* This homomorphism is always injective. By the normal form theorem every element of
-the amalgam is `h * g₁ ⋯ gₙ` with `h ∈ G_e` and a reduced word `g₁, …, gₙ`: consecutive letters
-lie in different factors and no letter lies in `G_e`. If `gₖ` lies in the stabilizer of the
-endpoint `v_k` of `e`, the darts `(g₁ ⋯ gₖ) • e_k`, where `e_k` is the dart of the edge of `e`
-issuing from `v_k`, form a path of length `n` in `T` starting at `v₁`. Two consecutive darts of
-it are mutually reverse only if `g_{k+1}` fixes `e`, so the path is reduced, and in a tree its
-length is the distance between its endpoints. If the word maps to `h⁻¹ ∈ G_e`, the path ends at
-an endpoint of `e`, at distance at most one from `v₁`; hence `n ≤ 1`, and `n = 1` would put `g₁`
-in `G_e`. So `n = 0`, and the element is `h = 1`.
+_Injectivity._ This homomorphism is always injective. By the normal form theorem every element of
+the amalgam is $`h \cdot g_1 \cdots g_n` with $`h \in G_e` and a reduced word $`g_1, \ldots, g_n`:
+consecutive letters lie in different factors and no letter lies in $`G_e`. If $`g_k` lies in the
+stabilizer of the endpoint $`v_k` of $`e`, the darts $`(g_1 \cdots g_k) \cdot e_k`, where $`e_k` is
+the dart of the edge of $`e` issuing from $`v_k`, form a path of length $`n` in $`T` starting at
+$`v_1`. Two consecutive darts of it are mutually reverse only if $`g_{k+1}` fixes $`e`, so the path
+is reduced, and in a tree its length is the distance between its endpoints. If the word maps to
+$`h^{-1} \in G_e`, the path ends at an endpoint of $`e`, at distance at most one from $`v_1`; hence
+$`n \le 1`, and $`n = 1` would put $`g_1` in $`G_e`. So $`n = 0`, and the element is $`h = 1`.
 
-*Surjectivity.* Suppose that `G_P` acts transitively on the darts issuing from `P` and `G_Q` on the
-darts issuing from `Q`. The vertices `h • P` and `h • Q` with `h` in the image `H` of the amalgam
-are then closed under passing to neighbours, so, `T` being connected, every vertex is of this
-form. The endpoints `P` and `Q` are not in the same orbit: if `g • P = Q`, the dart `g • e` issues
-from `Q`, so it is `k • rev e` with `k ∈ G_Q`, and `(g⁻¹ * k) • rev e = e` would be an inversion.
-Hence for every `g ∈ G` the vertex `g • P` is `h • P` with `h ∈ H`, and `g ∈ h G_P ⊆ H`.
+_Surjectivity._ Suppose that $`G_P` acts transitively on the darts issuing from $`P` and $`G_Q` on
+the darts issuing from $`Q`. The vertices $`h \cdot P` and $`h \cdot Q` with $`h` in the image $`H`
+of the amalgam are then closed under passing to neighbours, so, $`T` being connected, every vertex
+is of this form. The endpoints $`P` and $`Q` are not in the same orbit: if $`g \cdot P = Q`, the
+dart $`g \cdot e` issues from $`Q`, so it is $`k \cdot \operatorname{rev}(e)` with $`k \in G_Q`, and
+$`(g^{-1} \cdot k) \cdot \operatorname{rev}(e) = e` would be an inversion. Hence for every
+$`g \in G` the vertex $`g \cdot P` is $`h \cdot P` with $`h \in H`, and $`g \in h G_P \subseteq H`.
 
-The two transitivity hypotheses say exactly that the edge of `e` is a fundamental domain for the
-action: every vertex is in the orbit of `P` or of `Q` but not both, and every dart is in the orbit
-of `e` or of `rev e`. Under them `G` is the amalgam `G_P ∗_{G_e} G_Q`
-(`TauCeti.GTree.amalgamEquiv`). This is how amalgams such as Ihara's decomposition of `SL₂` over a
-field with a discrete valuation are recognised from an action on a tree.
+The two transitivity hypotheses say exactly that the edge of $`e` is a fundamental domain for the
+action: every vertex is in the orbit of $`P` or of $`Q` but not both, and every dart is in the orbit
+of $`e` or of $`\operatorname{rev}(e)`. Under them $`G` is the amalgam $`G_P *_{G_e} G_Q`
+({forward}`TauCeti.GTree.amalgamEquiv`). This is how amalgams such as Ihara's decomposition of
+$`\operatorname{SL}_2` over a field with a discrete valuation are recognised from an action on a
+tree.
 
 ## Main definitions
 
-* `TauCeti.GTree.endpoint`: the endpoints of a dart, indexed by `Bool`.
-* `TauCeti.GTree.stabilizerInclusion`: the inclusions `G_e → G_P` and `G_e → G_Q`.
-* `TauCeti.GTree.amalgamToGroup`: the homomorphism `G_P ∗_{G_e} G_Q → G`.
-* `TauCeti.GTree.amalgamEquiv`: the isomorphism `G_P ∗_{G_e} G_Q ≃* G` when the edge of `e` is a
-  fundamental domain.
+* {forward}`TauCeti.GTree.endpoint`: the endpoints of a dart, indexed by {name}`Bool`.
+* {forward}`TauCeti.GTree.stabilizerInclusion`: the inclusions $`G_e \to G_P` and $`G_e \to G_Q`.
+* {forward}`TauCeti.GTree.amalgamToGroup`: the homomorphism $`G_P *_{G_e} G_Q \to G`.
+* {forward}`TauCeti.GTree.amalgamEquiv`: the isomorphism $`G_P *_{G_e} G_Q \simeq_{*} G` when the
+  edge of $`e` is a fundamental domain.
 
 ## Main results
 
-* `TauCeti.GTree.amalgamToGroup_injective`: the homomorphism `G_P ∗_{G_e} G_Q → G` is injective.
-* `TauCeti.GTree.range_amalgamToGroup`: its image is the subgroup generated by `G_P` and `G_Q`.
-* `TauCeti.GTree.amalgamToGroup_surjective`: it is surjective when `G_P` and `G_Q` act transitively
-  on the darts issuing from `P` and from `Q`.
+* {forward}`TauCeti.GTree.amalgamToGroup_injective`: the homomorphism $`G_P *_{G_e} G_Q \to G` is
+  injective.
+* {forward}`TauCeti.GTree.range_amalgamToGroup`: its image is the subgroup generated by $`G_P` and
+  $`G_Q`.
+* {forward}`TauCeti.GTree.amalgamToGroup_surjective`: it is surjective when $`G_P` and $`G_Q` act
+  transitively on the darts issuing from $`P` and from $`Q`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §4.1, Theorem 6 and its proof.
+* J.-P. Serre, _Trees_, Chapter I, §4.1, Theorem 6 and its proof.
 -/
 
 public section
@@ -76,10 +84,11 @@ namespace GTree
 
 variable {G : Type w} [Group G] (T : GTree.{u, v} G) (e : T.E)
 
-/-- The endpoints of a dart `e`, indexed by `Bool`: `false` gives the source and `true` the
-target. The body is exposed so that `T.endpoint e false` and `T.endpoint e true` unfold to
-`T.src e` and `T.tgt e`, and elements of their stabilizers can be used as letters of the factors
-of the amalgam `GTree.amalgamToGroup` without a cast. -/
+/-- The endpoints of a dart {lean}`e`, indexed by {name}`Bool`: {name}`false` gives the source and
+{name}`true` the target. The body is exposed so that {lean}`T.endpoint e false` and
+{lean}`T.endpoint e true` unfold to {lean}`T.src e` and {lean}`T.tgt e`, and elements of their
+stabilizers can be used as letters of the factors of the amalgam {forward}`GTree.amalgamToGroup`
+without a cast. -/
 @[expose] def endpoint (b : Bool) : T.V := cond b (T.tgt e) (T.src e)
 
 @[simp] theorem endpoint_false : T.endpoint e false = T.src e := (rfl)
@@ -92,8 +101,8 @@ theorem stabilizer_dart_le_stabilizer_endpoint (b : Bool) :
   cases b
   exacts [T.stabilizer_dart_le_stabilizer_src e, T.stabilizer_dart_le_stabilizer_tgt e]
 
-/-- The inclusion of the stabilizer of a dart `e` into the stabilizer of an endpoint of `e`. These
-are the two homomorphisms amalgamated in `GTree.amalgamToGroup`. -/
+/-- The inclusion of the stabilizer of a dart {lean}`e` into the stabilizer of an endpoint of
+{lean}`e`. These are the two homomorphisms amalgamated in {forward}`GTree.amalgamToGroup`. -/
 def stabilizerInclusion (b : Bool) : stabilizer G e →* stabilizer G (T.endpoint e b) :=
   Subgroup.inclusion (T.stabilizer_dart_le_stabilizer_endpoint e b)
 
@@ -105,16 +114,17 @@ theorem stabilizerInclusion_injective (b : Bool) :
     Function.Injective (T.stabilizerInclusion e b) :=
   Subgroup.inclusion_injective _
 
-/-- An element of the stabilizer of an endpoint of `e` comes from the stabilizer of `e` exactly
-when it fixes `e`. -/
+/-- An element of the stabilizer of an endpoint of {lean}`e` comes from the stabilizer of {lean}`e`
+exactly when it fixes {lean}`e`. -/
 theorem mem_range_stabilizerInclusion_iff {b : Bool} {g : stabilizer G (T.endpoint e b)} :
     g ∈ (T.stabilizerInclusion e b).range ↔ (g : G) ∈ stabilizer G e := by
   rw [stabilizerInclusion, Subgroup.inclusion_range, Subgroup.mem_subgroupOf]
 
-/-- The homomorphism `G_P ∗_{G_e} G_Q → G` from the amalgamated product of the stabilizers of the
-endpoints `P = src e` and `Q = tgt e` of a dart `e` over the stabilizer of `e`, which includes
-each factor into `G`. It is injective (`GTree.amalgamToGroup_injective`), and bijective when the
-edge of `e` is a fundamental domain (`GTree.amalgamToGroup_surjective`). -/
+/-- The homomorphism $`G_P *_{G_e} G_Q \to G` from the amalgamated product of the stabilizers of the
+endpoints $`P = \operatorname{src}(e)` and $`Q = \operatorname{tgt}(e)` of a dart {lean}`e` over the
+stabilizer of {lean}`e`, which includes each factor into {lean}`G`. It is injective
+({forward}`GTree.amalgamToGroup_injective`), and bijective when the edge of {lean}`e` is a
+fundamental domain ({forward}`GTree.amalgamToGroup_surjective`). -/
 def amalgamToGroup : Monoid.PushoutI (T.stabilizerInclusion e) →* G :=
   Monoid.PushoutI.lift (fun b => (stabilizer G (T.endpoint e b)).subtype) (stabilizer G e).subtype
     fun b => Subgroup.subtype_comp_inclusion (T.stabilizer_dart_le_stabilizer_endpoint e b)
@@ -129,8 +139,8 @@ def amalgamToGroup : Monoid.PushoutI (T.stabilizerInclusion e) →* G :=
 
 /-! ### Injectivity -/
 
-/-- The dart of the edge of `e` ending at `T.endpoint e b`: `e` itself for `b = true` and its
-reverse for `b = false`. -/
+/-- The dart of the edge of {lean}`e` ending at {lean}`T.endpoint e b`: {lean}`e` itself for
+{lean}`b = true` and its reverse for {lean}`b = false`. -/
 private def toward (b : Bool) : T.E := cond b e (T.rev e)
 
 private theorem src_toward (b : Bool) : T.src (T.toward e b) = T.endpoint e (!b) := by
@@ -154,25 +164,27 @@ private theorem dist_endpoint_le_one (a b : Bool) : T.dist (T.endpoint e a) (T.e
   · exact T.dist_comm _ _ ▸ T.dist_src_tgt_le_one e
   · exact (T.dist_eq_zero_iff ⟨.nil⟩).2 rfl ▸ zero_le_one
 
-/-- The one-dart path from the endpoint `T.endpoint e i` of `e` along the translate by an element
-`g` fixing that endpoint of the dart of the edge of `e` issuing from it. -/
+/-- The one-dart path from the endpoint {lean}`T.endpoint e i` of {lean}`e` along the translate by
+an element {lean}`g` fixing that endpoint of the dart of the edge of {lean}`e` issuing from it. -/
 private def letterHom (i : Bool) (g : stabilizer G (T.endpoint e i)) :
     Quiver.Hom (T.endpoint e i) ((g : G) • T.endpoint e (!i)) :=
   ⟨(g : G) • T.toward e (!i),
     by rw [src_smul, src_toward, Bool.not_not, mem_stabilizer_iff.mp g.property],
     by rw [tgt_smul, tgt_toward]⟩
 
-/-- The dart `g • g' • toward i` is the reverse of `g • toward (!i)` only if `g'` fixes
-`toward i`, that is `e`: this is why a reduced word of the amalgam traces a reduced path. -/
+/-- The dart $`g \cdot g' \cdot \operatorname{toward}(i)` is the reverse of
+$`g \cdot \operatorname{toward}(\lnot i)` only if {lean}`g'` fixes $`\operatorname{toward}(i)`, that
+is {lean}`e`: this is why a reduced word of the amalgam traces a reduced path. -/
 private theorem smul_smul_toward_ne_rev {i : Bool} (g g' : G) (hg' : g' ∉ stabilizer G e) :
     g • g' • T.toward e i ≠ T.rev (g • T.toward e (!i)) := by
   rw [rev_smul, rev_toward, Bool.not_not, ne_eq, smul_left_cancel_iff]
   exact fun h => hg' (T.stabilizer_toward e i ▸ mem_stabilizer_iff.mpr h)
 
-/-- A reduced word `g₀, g₁, …, gₙ` of the amalgam, with `g₀` in the stabilizer of
-`T.endpoint e i`, traces a reduced path of length `n + 1` in `T` from `T.endpoint e i` to a
-translate of an endpoint of `e` by `g₀ g₁ ⋯ gₙ`, starting with the dart `g₀ • toward (!i)`. Only
-the letters after the first one need to avoid the stabilizer of `e`. -/
+/-- A reduced word $`g_0, g_1, \ldots, g_n` of the amalgam, with $`g_0` in the stabilizer of
+{lean}`T.endpoint e i`, traces a reduced path of length $`n + 1` in {lean}`T` from
+{lean}`T.endpoint e i` to a translate of an endpoint of {lean}`e` by $`g_0 g_1 \cdots g_n`, starting
+with the dart $`g_0 \cdot \operatorname{toward}(\lnot i)`. Only the letters after the first one need
+to avoid the stabilizer of {lean}`e`. -/
 private theorem exists_isReduced_path (L : List (Σ b, stabilizer G (T.endpoint e b))) :
     ∀ (i : Bool) (g : stabilizer G (T.endpoint e i)),
       (⟨i, g⟩ :: L).IsChain (fun l l' => l.1 ≠ l'.1) → (∀ l ∈ L, (l.2 : G) ∉ stabilizer G e) →
@@ -203,9 +215,9 @@ private theorem exists_isReduced_path (L : List (Σ b, stabilizer G (T.endpoint 
       omega
     · simp [letterHom]
 
-/-- The homomorphism `G_P ∗_{G_e} G_Q → G` is injective: the subgroup of `G` generated by the
-stabilizers of the endpoints of a dart `e` is their amalgamated product over the stabilizer of
-`e`. -/
+/-- The homomorphism $`G_P *_{G_e} G_Q \to G` is injective: the subgroup of {lean}`G` generated by
+the stabilizers of the endpoints of a dart {lean}`e` is their amalgamated product over the
+stabilizer of {lean}`e`. -/
 theorem amalgamToGroup_injective : Function.Injective (T.amalgamToGroup e) := by
   rw [injective_iff_map_eq_one]
   intro z hz
@@ -238,9 +250,9 @@ theorem amalgamToGroup_injective : Function.Injective (T.amalgamToGroup e) := by
     obtain rfl : L = [] := List.eq_nil_of_length_eq_zero (by omega)
     exact hred l List.mem_cons_self (by simpa using hx)
 
-/-- The image of `G_P ∗_{G_e} G_Q → G` is the subgroup generated by the stabilizers of the
-endpoints `P` and `Q` of `e`; with `GTree.amalgamToGroup_injective`, that subgroup is the
-amalgamated product. -/
+/-- The image of $`G_P *_{G_e} G_Q \to G` is the subgroup generated by the stabilizers of the
+endpoints $`P` and $`Q` of {lean}`e`; with {name}`GTree.amalgamToGroup_injective`, that subgroup is
+the amalgamated product. -/
 theorem range_amalgamToGroup :
     (T.amalgamToGroup e).range = stabilizer G (T.src e) ⊔ stabilizer G (T.tgt e) := by
   refine le_antisymm ?_ (sup_le (fun g hg => ⟨Monoid.PushoutI.of false ⟨g, hg⟩, by simp⟩)
@@ -257,8 +269,8 @@ theorem range_amalgamToGroup :
 
 /-! ### Surjectivity -/
 
-/-- The homomorphism `G_P ∗_{G_e} G_Q → G` is surjective when the stabilizer of each endpoint of
-`e` acts transitively on the darts issuing from it. -/
+/-- The homomorphism $`G_P *_{G_e} G_Q \to G` is surjective when the stabilizer of each endpoint of
+{lean}`e` acts transitively on the darts issuing from it. -/
 theorem amalgamToGroup_surjective
     (hsrc : ∀ d : T.E, T.src d = T.src e → ∃ g ∈ stabilizer G (T.src e), g • e = d)
     (htgt : ∀ d : T.E, T.src d = T.tgt e → ∃ g ∈ stabilizer G (T.tgt e), g • T.rev e = d) :
@@ -296,18 +308,18 @@ theorem amalgamToGroup_surjective
     refine T.smul_ne_rev ((h⁻¹ * g)⁻¹ * k) (T.rev e) ?_
     rw [mul_smul, hk, inv_smul_smul, T.rev_rev]
 
-/-- The homomorphism `G_P ∗_{G_e} G_Q → G` is bijective when the stabilizer of each endpoint of
-`e` acts transitively on the darts issuing from it. -/
+/-- The homomorphism $`G_P *_{G_e} G_Q \to G` is bijective when the stabilizer of each endpoint of
+{lean}`e` acts transitively on the darts issuing from it. -/
 theorem amalgamToGroup_bijective
     (hsrc : ∀ d : T.E, T.src d = T.src e → ∃ g ∈ stabilizer G (T.src e), g • e = d)
     (htgt : ∀ d : T.E, T.src d = T.tgt e → ∃ g ∈ stabilizer G (T.tgt e), g • T.rev e = d) :
     Function.Bijective (T.amalgamToGroup e) :=
   ⟨T.amalgamToGroup_injective e, T.amalgamToGroup_surjective e hsrc htgt⟩
 
-/-- **Serre's theorem.** If the stabilizer of each endpoint of a dart `e` of a `G`-tree acts
-transitively on the darts issuing from it, so that the edge of `e` is a fundamental domain for the
-action, then `G` is the amalgamated product `G_P ∗_{G_e} G_Q` of the stabilizers of the endpoints
-`P` and `Q` of `e` over the stabilizer of `e`. -/
+/-- *Serre's theorem.* If the stabilizer of each endpoint of a dart {lean}`e` of a {lean}`G`-tree
+acts transitively on the darts issuing from it, so that the edge of {lean}`e` is a fundamental
+domain for the action, then {lean}`G` is the amalgamated product $`G_P *_{G_e} G_Q` of the
+stabilizers of the endpoints $`P` and $`Q` of {lean}`e` over the stabilizer of {lean}`e`. -/
 noncomputable def amalgamEquiv
     (hsrc : ∀ d : T.E, T.src d = T.src e → ∃ g ∈ stabilizer G (T.src e), g • e = d)
     (htgt : ∀ d : T.E, T.src d = T.tgt e → ∃ g ∈ stabilizer G (T.tgt e), g • T.rev e = d) :
@@ -320,8 +332,8 @@ noncomputable def amalgamEquiv
     ⇑(T.amalgamEquiv e hsrc htgt) = T.amalgamToGroup e :=
   (rfl)
 
-/-- The inverse of `GTree.amalgamEquiv` sends an element of the stabilizer of an endpoint of `e`
-to the corresponding letter of the amalgam. -/
+/-- The inverse of {name}`GTree.amalgamEquiv` sends an element of the stabilizer of an endpoint of
+{lean}`e` to the corresponding letter of the amalgam. -/
 theorem amalgamEquiv_symm_apply_of_mem
     (hsrc : ∀ d : T.E, T.src d = T.src e → ∃ g ∈ stabilizer G (T.src e), g • e = d)
     (htgt : ∀ d : T.E, T.src d = T.tgt e → ∃ g ∈ stabilizer G (T.tgt e), g • T.rev e = d)
@@ -329,7 +341,7 @@ theorem amalgamEquiv_symm_apply_of_mem
     (T.amalgamEquiv e hsrc htgt).symm g = Monoid.PushoutI.of b ⟨g, hg⟩ :=
   (MulEquiv.symm_apply_eq _).2 (by simp)
 
-/-- The inverse of `GTree.amalgamEquiv` sends an element of the stabilizer of `e` to the
+/-- The inverse of {name}`GTree.amalgamEquiv` sends an element of the stabilizer of {lean}`e` to the
 corresponding element of the amalgamated subgroup. -/
 @[simp] theorem amalgamEquiv_symm_apply_of_mem_stabilizer_dart
     (hsrc : ∀ d : T.E, T.src d = T.src e → ∃ g ∈ stabilizer G (T.src e), g • e = d)

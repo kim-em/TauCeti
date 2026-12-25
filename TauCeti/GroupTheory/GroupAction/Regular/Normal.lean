@@ -7,30 +7,34 @@ module
 
 public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 public import TauCeti.GroupTheory.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excluding regular normal subgroups of quasi-primitive groups
 
 Several simplicity criteria for a group acting faithfully and quasi-primitively ask that no normal
-subgroup act regularly, in the form `stabilizer N x ≠ ⊥` for every transitive normal subgroup `N`
-(for instance `TauCeti.isSimpleGroup_of_isSimpleGroup_stabilizer_of_forall_stabilizer_ne_bot`).
+subgroup act regularly, in the form $`\operatorname{stabilizer}(N, x) \ne \bot` for every transitive
+normal subgroup $`N` (for instance
+{name (scope := "TauCeti.GroupTheory.GroupAction.Simple.Stabilizer")}`TauCeti.isSimpleGroup_of_isSimpleGroup_stabilizer_of_forall_stabilizer_ne_bot`).
 This file supplies that hypothesis from the degree alone.
 
-A regular normal subgroup `N` of a quasi-primitive group has no characteristic subgroups other
-than `⊥` and `⊤` (`TauCeti.MulAction.eq_top_of_characteristic_of_stabilizer_eq_bot`), and its
-order is the degree. A unique Sylow subgroup is characteristic, so Sylow's counting theorem
-excludes regular normal subgroups for degrees such as `100`: a group of order `100` has a unique
-Sylow `5`-subgroup, of order `25`.
+A regular normal subgroup $`N` of a quasi-primitive group has no characteristic subgroups other than
+$`\bot` and $`\top` ({name}`TauCeti.MulAction.eq_top_of_characteristic_of_stabilizer_eq_bot`), and
+its order is the degree. A unique Sylow subgroup is characteristic, so Sylow's counting theorem
+excludes regular normal subgroups for degrees such as $`100`: a group of order $`100` has a unique
+Sylow $`5`-subgroup, of order $`25`.
 
 ## Main results
 
-* `TauCeti.stabilizer_ne_bot_of_forall_dvd_natCard_modEq_one`: no normal subgroup acts
-  regularly when two distinct primes divide the degree and, for one of them, `q`, the only divisor
-  of the degree congruent to `1` modulo `q` is `1`.
+* {forward}`TauCeti.stabilizer_ne_bot_of_forall_dvd_natCard_modEq_one`: no normal subgroup acts
+  regularly when two distinct primes divide the degree and, for one of them, $`q`, the only divisor
+  of the degree congruent to $`1` modulo $`q` is $`1`.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Chapter 4, for the normal subgroups of a
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Chapter 4, for the normal subgroups of a
   primitive group.
 -/
 
@@ -42,9 +46,9 @@ open _root_.MulAction TauCeti.MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X] [IsQuasiPreprimitive G X]
 
-/-- In a quasi-primitive action, no normal subgroup acts regularly when two distinct primes `q`
-and `r` divide the degree and `1` is the only divisor of the degree congruent to `1` modulo
-`q`. -/
+/-- In a quasi-primitive action, no normal subgroup acts regularly when two distinct primes
+{lean}`q` and {lean}`r` divide the degree and $`1` is the only divisor of the degree congruent to
+$`1` modulo {lean}`q`. -/
 theorem stabilizer_ne_bot_of_forall_dvd_natCard_modEq_one {q r : ℕ}
     (hq : q.Prime) (hr : r.Prime) (hqr : q ≠ r)
     (hqdvd : q ∣ Nat.card X) (hrdvd : r ∣ Nat.card X)

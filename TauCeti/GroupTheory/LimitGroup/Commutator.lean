@@ -7,13 +7,16 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators in residually free groups
 
 A nontrivial commutator of a free group is not a proper power (Schützenberger,
-`IsFreeGroup.not_isProperPower_commutator`). The same holds in every residually free group, since
-a homomorphism to a free group keeping the commutator nontrivial keeps it from being a proper
+{name}`IsFreeGroup.not_isProperPower_commutator`). The same holds in every residually free group,
+since a homomorphism to a free group keeping the commutator nontrivial keeps it from being a proper
 power.
 
 Two commuting nontrivial commutators of a free group are therefore equal or inverse to each other:
@@ -22,16 +25,17 @@ discrimination of the two commutators, their product and their quotient.
 
 ## Main results
 
-* `TauCeti.LimitGroup.IsResiduallyFree.not_isProperPower_commutator`: a nontrivial commutator of a
-  residually free group is not a proper power.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.commutator_eq_or_eq_inv_of_commute`: two commuting
-  nontrivial commutators of a fully residually free group are equal or inverse to each other.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.not_isProperPower_commutator`: a nontrivial
+  commutator of a residually free group is not a proper power.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.commutator_eq_or_eq_inv_of_commute`: two
+  commuting nontrivial commutators of a fully residually free group are equal or inverse to each
+  other.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*,
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_,
   J. Algebra 200 (1998), §2, Lemma 12, and §3, Form 1.
-* M. P. Schützenberger, *Sur l'équation `a^{2+n} = b^{2+m} c^{2+p}` dans un groupe libre*,
+* M. P. Schützenberger, _Sur l'équation $`a^{2+n} = b^{2+m} c^{2+p}` dans un groupe libre_,
   C. R. Acad. Sci. Paris 248 (1959), 2435–2436.
 -/
 

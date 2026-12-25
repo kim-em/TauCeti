@@ -8,32 +8,38 @@ module
 public import Mathlib.GroupTheory.GroupExtension.Basic
 public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient extensions, splittings, and semidirect products
 
-A complement `D` of a normal subgroup `N` in `G` determines two semidirect-product models of `G`:
-`SemidirectProduct.mulEquivSubgroup` on `N ⋊ D` and
-`GroupExtension.Splitting.semidirectProductMulEquiv` on `N ⋊ (G ⧸ N)` attached to
-`Subgroup.IsComplement'.quotientSplitting`. Their identification along `G ⧸ N ≃* D` is
-`Subgroup.IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup` in
-`TauCeti.GroupTheory.GroupExtension.Quotient.Basic`. This file promotes
-`SemidirectProduct.mulEquivSubgroup` to an equivalence of group extensions onto the quotient
-extension `N.quotientExtension`.
+A complement $`D` of a normal subgroup $`N` in $`G` determines two semidirect-product models of
+$`G`: {name}`SemidirectProduct.mulEquivSubgroup` on $`N \rtimes D` and
+{name}`GroupExtension.Splitting.semidirectProductMulEquiv` on $`N \rtimes (G / N)` attached to
+{name}`Subgroup.IsComplement'.quotientSplitting`. Their identification along $`G / N \simeq_{*} D`
+is {name}`Subgroup.IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup`
+in {module}`TauCeti.GroupTheory.GroupExtension.Quotient.Basic`. This file promotes
+{name}`SemidirectProduct.mulEquivSubgroup` to an equivalence of group extensions onto the quotient
+extension {name}`Subgroup.quotientExtension` of $`N`.
 
 ## Main definitions
 
-* `Subgroup.IsComplement'.toGroupExtensionEquiv`: `SemidirectProduct.mulEquivSubgroup` promoted to
-  an equivalence of group extensions from `SemidirectProduct.toGroupExtension` to
-  `N.quotientExtension` relabelled along `G ⧸ N ≃* D`.
+* {forward}`Subgroup.IsComplement'.toGroupExtensionEquiv`:
+  {name}`SemidirectProduct.mulEquivSubgroup` promoted to an equivalence of group extensions from
+  {name}`SemidirectProduct.toGroupExtension` to {name}`Subgroup.quotientExtension` of $`N`
+  relabelled along $`G / N \simeq_{*} D`.
 
 ## Main results
 
-* `Subgroup.IsComplement'.subtype_comp_rightHom_comp_mulEquivSubgroup_symm`: projecting
-  `(SemidirectProduct.mulEquivSubgroup h).symm` to `D` is `Subgroup.IsComplement'.quotientSplitting`
-  after the quotient map.
-* `Subgroup.IsComplement'.toMonoidHom_splittingEquiv_toGroupExtensionEquiv_inr_splitting`:
-  transporting `SemidirectProduct.inr_splitting` along `toGroupExtensionEquiv` yields `D.subtype`.
+* {forward}`Subgroup.IsComplement'.subtype_comp_rightHom_comp_mulEquivSubgroup_symm`: projecting
+  {name}`MulEquiv.symm` of {name}`SemidirectProduct.mulEquivSubgroup` $`h` to $`D` is
+  {name}`Subgroup.IsComplement'.quotientSplitting` after the quotient map.
+* {forward}`Subgroup.IsComplement'.toMonoidHom_splittingEquiv_toGroupExtensionEquiv_inr_splitting`:
+  transporting {name}`SemidirectProduct.inr_splitting` along
+  {forward (full := Subgroup.IsComplement'.toGroupExtensionEquiv)}`toGroupExtensionEquiv` yields
+  {name}`Subgroup.subtype` of $`D`.
 -/
 
 public section
@@ -42,8 +48,9 @@ namespace Subgroup.IsComplement'
 
 variable {G : Type*} [Group G] {N D : Subgroup G} [N.Normal] (h : N.IsComplement' D)
 
-/-- Projecting `(SemidirectProduct.mulEquivSubgroup h).symm` to `D` and including into `G` agrees
-with `Subgroup.IsComplement'.quotientSplitting` composed with the quotient map `G →* G ⧸ N`. -/
+/-- Projecting {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` to {lean}`D` and including into
+{lean}`G` agrees with {name}`Subgroup.IsComplement'.quotientSplitting` composed with the quotient
+map {lean}`G →* G ⧸ N`. -/
 theorem subtype_comp_rightHom_comp_mulEquivSubgroup_symm :
     D.subtype.comp (SemidirectProduct.rightHom.comp
         (SemidirectProduct.mulEquivSubgroup h).symm.toMonoidHom) =
@@ -51,8 +58,9 @@ theorem subtype_comp_rightHom_comp_mulEquivSubgroup_symm :
   ext g
   exact h.coe_mulEquivSubgroup_symm_right g
 
-/-- `SemidirectProduct.mulEquivSubgroup` as an equivalence from the semidirect-product extension
-`1 → N → N ⋊ D → D → 1` to `N.quotientExtension` with quotient relabelled along `G ⧸ N ≃* D`. -/
+/-- {name}`SemidirectProduct.mulEquivSubgroup` as an equivalence from the semidirect-product
+extension $`1 \to N \to N \rtimes D \to D \to 1` to {lean}`N.quotientExtension` with quotient
+relabelled along {lean}`G ⧸ N ≃* D`. -/
 noncomputable def toGroupExtensionEquiv :
     (SemidirectProduct.toGroupExtension
       ((N.normalizerMonoidHom).comp (inclusion (N.normalizer_eq_top ▸ le_top)))).Equiv
@@ -69,29 +77,29 @@ noncomputable def toGroupExtensionEquiv :
       (DFunLike.congr_fun (SemidirectProduct.rightHom_comp_mulEquivSubgroup_symm h)
         (SemidirectProduct.mulEquivSubgroup h x)).symm
 
-/-- The underlying isomorphism of `Subgroup.IsComplement'.toGroupExtensionEquiv` is
-`SemidirectProduct.mulEquivSubgroup`. -/
+/-- The underlying isomorphism of {name}`Subgroup.IsComplement'.toGroupExtensionEquiv` is
+{name}`SemidirectProduct.mulEquivSubgroup`. -/
 theorem toMulEquiv_toGroupExtensionEquiv :
     h.toGroupExtensionEquiv.toMulEquiv = SemidirectProduct.mulEquivSubgroup h :=
   (rfl)
 
-/-- Evaluating `Subgroup.IsComplement'.toGroupExtensionEquiv` applies
-`SemidirectProduct.mulEquivSubgroup`. -/
+/-- Evaluating {name}`Subgroup.IsComplement'.toGroupExtensionEquiv` applies
+{name}`SemidirectProduct.mulEquivSubgroup`. -/
 @[simp]
 theorem toGroupExtensionEquiv_apply
     (x : N ⋊[(N.normalizerMonoidHom).comp (inclusion (N.normalizer_eq_top ▸ le_top))] D) :
     h.toGroupExtensionEquiv x = SemidirectProduct.mulEquivSubgroup h x :=
   (rfl)
 
-/-- Evaluating the inverse of `Subgroup.IsComplement'.toGroupExtensionEquiv` applies the inverse of
-`SemidirectProduct.mulEquivSubgroup`. -/
+/-- Evaluating the inverse of {name}`Subgroup.IsComplement'.toGroupExtensionEquiv` applies the
+inverse of {name}`SemidirectProduct.mulEquivSubgroup`. -/
 @[simp]
 theorem toGroupExtensionEquiv_symm_apply (g : G) :
     h.toGroupExtensionEquiv.symm g = (SemidirectProduct.mulEquivSubgroup h).symm g :=
   (rfl)
 
-/-- Transporting the canonical splitting `SemidirectProduct.inr_splitting` along
-`Subgroup.IsComplement'.toGroupExtensionEquiv` gives the subgroup inclusion `D →* G`. -/
+/-- Transporting the canonical splitting {name}`SemidirectProduct.inr_splitting` along
+{name}`Subgroup.IsComplement'.toGroupExtensionEquiv` gives the subgroup inclusion {lean}`D →* G`. -/
 @[simp]
 theorem toMonoidHom_splittingEquiv_toGroupExtensionEquiv_inr_splitting :
     (h.toGroupExtensionEquiv.splittingEquiv

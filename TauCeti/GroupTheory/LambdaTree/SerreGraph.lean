@@ -9,61 +9,70 @@ public import TauCeti.Combinatorics.Graph.Serre.Line
 public import TauCeti.Combinatorics.Quiver.Vertices
 public import TauCeti.GroupTheory.LambdaTree.GromovProduct
 public import Mathlib.Data.List.GetD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicial trees and `ℤ`-trees
+# Simplicial trees and $`\mathbb{Z}`-trees
 
-The distance between two vertices of a preconnected Serre graph, the least length of a path
-joining them, is a `ℤ`-valued metric on the set of vertices: the *path metric* of the graph. Its
-segments are exactly the sets of vertices of the shortest paths, a shortest path being
-parametrised by the positions of its vertices. In particular the path metric is geodesic.
+The distance between two vertices of a preconnected Serre graph, the least length of a path joining
+them, is a $`\mathbb{Z}`-valued metric on the set of vertices: the _path metric_ of the graph. Its
+segments are exactly the sets of vertices of the shortest paths, a shortest path being parametrised
+by the positions of its vertices. In particular the path metric is geodesic.
 
 In a graph without circuits the reduced paths are the shortest paths, so the set of vertices of a
 reduced path is the unique segment between its endpoints, and when the graph is a tree its path
-metric makes the set of vertices a `ℤ`-tree (`TauCeti.SerreGraph.IsTree.isTree_pathMetric`).
+metric makes the set of vertices a $`\mathbb{Z}`-tree
+({forward}`TauCeti.SerreGraph.IsTree.isTree_pathMetric`).
 
-Conversely, every `ℤ`-metric `d` on `X` defines a Serre graph `d.toSerreGraph` on `X` whose darts
-are the ordered pairs of points at distance `1`. When `d` is geodesic, `d.toSerreGraph` is
-preconnected and its path metric recovers `d`; when `d` makes `X` a `ℤ`-tree, every reduced path of
-`d.toSerreGraph` realises the distance between its endpoints, so `d.toSerreGraph` is a simplicial
-tree (`TauCeti.LambdaMetric.IsTree.isTree_toSerreGraph`). Thus `ℤ`-trees are up to bijection the
-vertex sets of simplicial trees with their path metric
-(`TauCeti.LambdaMetric.isTree_iff_exists_serreGraph`).
+Conversely, every $`\mathbb{Z}`-metric $`d` on $`X` defines a Serre graph
+{forward}`TauCeti.LambdaMetric.toSerreGraph` of $`d` on $`X` whose darts are the ordered pairs of
+points at distance $`1`. When $`d` is geodesic, {forward}`TauCeti.LambdaMetric.toSerreGraph` of $`d`
+is preconnected and its path metric recovers $`d`; when $`d` makes $`X` a $`\mathbb{Z}`-tree, every
+reduced path of {forward_lean (ns := TauCeti)}`(d : LambdaMetric ℤ X).toSerreGraph` realises the
+distance between its endpoints, so {forward}`TauCeti.LambdaMetric.toSerreGraph` of $`d` is a
+simplicial tree ({forward}`TauCeti.LambdaMetric.IsTree.isTree_toSerreGraph`). Thus
+$`\mathbb{Z}`-trees are up to bijection the vertex sets of simplicial trees with their path metric
+({forward}`TauCeti.LambdaMetric.isTree_iff_exists_serreGraph`).
 
-The path metric of the line, whose vertices are the integers, is the metric `|a - b|`.
+The path metric of the line, whose vertices are the integers, is the metric $`|a - b|`.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.Preconnected.pathMetric`: the path metric of a preconnected Serre graph.
-* `TauCeti.LambdaMetric.toSerreGraph`: the Serre graph on `X` with darts the pairs at distance `1`
-  for a `ℤ`-metric `d`, with coordinate equivalences `TauCeti.LambdaMetric.toSerreGraphVertexEquiv`
-  and `TauCeti.LambdaMetric.toSerreGraphDartEquiv`.
+* {forward}`TauCeti.SerreGraph.Preconnected.pathMetric`: the path metric of a preconnected Serre
+  graph.
+* {forward}`TauCeti.LambdaMetric.toSerreGraph`: the Serre graph on $`X` with darts the pairs at
+  distance $`1` for a $`\mathbb{Z}`-metric $`d`, with coordinate equivalences
+  {forward}`TauCeti.LambdaMetric.toSerreGraphVertexEquiv` and
+  {forward}`TauCeti.LambdaMetric.toSerreGraphDartEquiv`.
 
 ## Main results
 
-* `TauCeti.SerreGraph.Preconnected.isSegment_pathMetric_iff`: the segments of the path metric are
-  the sets of vertices of the shortest paths.
-* `TauCeti.SerreGraph.Preconnected.isGeodesic_pathMetric`: the path metric is geodesic.
-* `TauCeti.SerreGraph.IsAcyclic.isSegment_setOf_mem_vertices`,
-  `TauCeti.SerreGraph.IsAcyclic.isSegment_pathMetric_unique`: in a graph without circuits, the set
-  of vertices of a reduced path is the unique segment between its endpoints.
-* `TauCeti.SerreGraph.IsTree.isTree_pathMetric`: the path metric of a simplicial tree makes its
-  vertex set a `ℤ`-tree.
-* `TauCeti.LambdaMetric.IsGeodesic.toSerreGraph_dist`,
-  `TauCeti.LambdaMetric.IsGeodesic.comap_pathMetric_toSerreGraph`: for a geodesic `ℤ`-metric `d`,
-  the path metric of `d.toSerreGraph` recovers `d`.
-* `TauCeti.LambdaMetric.IsTree.isTree_toSerreGraph`,
-  `TauCeti.LambdaMetric.isTree_iff_toSerreGraph`,
-  `TauCeti.LambdaMetric.isTree_iff_exists_serreGraph`: characterisation of `ℤ`-trees as simplicial
-  trees with their path metrics.
-* `TauCeti.SerreGraph.pathMetric_line`: the path metric of the line is `|a - b|`.
+* {forward}`TauCeti.SerreGraph.Preconnected.isSegment_pathMetric_iff`: the segments of the path
+  metric are the sets of vertices of the shortest paths.
+* {forward}`TauCeti.SerreGraph.Preconnected.isGeodesic_pathMetric`: the path metric is geodesic.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.isSegment_setOf_mem_vertices`,
+  {forward}`TauCeti.SerreGraph.IsAcyclic.isSegment_pathMetric_unique`: in a graph without circuits,
+  the set of vertices of a reduced path is the unique segment between its endpoints.
+* {forward}`TauCeti.SerreGraph.IsTree.isTree_pathMetric`: the path metric of a simplicial tree makes
+  its vertex set a $`\mathbb{Z}`-tree.
+* {forward}`TauCeti.LambdaMetric.IsGeodesic.toSerreGraph_dist`,
+  {forward}`TauCeti.LambdaMetric.IsGeodesic.comap_pathMetric_toSerreGraph`: for a geodesic
+  $`\mathbb{Z}`-metric $`d`, the path metric of
+  {forward_lean (ns := TauCeti)}`(d : LambdaMetric ℤ X).toSerreGraph` recovers $`d`.
+* {forward}`TauCeti.LambdaMetric.IsTree.isTree_toSerreGraph`,
+  {forward}`TauCeti.LambdaMetric.isTree_iff_toSerreGraph`,
+  {forward}`TauCeti.LambdaMetric.isTree_iff_exists_serreGraph`: characterisation of
+  $`\mathbb{Z}`-trees as simplicial trees with their path metrics.
+* {forward}`TauCeti.SerreGraph.pathMetric_line`: the path metric of the line is $`|a - b|`.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §4.2, Example 10.
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §2.1, Example 2.1.2.
-* J.-P. Serre, *Trees*, Chapter I, §2.2.
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §2.1, Example 2.1.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.2.
 -/
 
 public section
@@ -75,8 +84,8 @@ open Set
 
 variable {Γ : SerreGraph}
 
-/-- The path metric of a preconnected Serre graph: the `ℤ`-valued metric on its vertices whose
-value at two vertices is the least length of a path joining them. -/
+/-- The path metric of a preconnected Serre graph: the $`\mathbb{Z}`-valued metric on its vertices
+whose value at two vertices is the least length of a path joining them. -/
 noncomputable def Preconnected.pathMetric (h : Γ.Preconnected) : LambdaMetric ℤ Γ.V where
   toFun a b := Γ.dist a b
   refl' a := by simp
@@ -106,8 +115,8 @@ private theorem dist_getD_vertices {p : Γ.Path a b} (hp : p.length = Γ.dist a 
     dist_getElem_vertices hp hij (by omega), abs_sub_comm, abs_of_nonneg (by omega)]
   omega
 
-/-- The vertices of a shortest path from `a` to `b` form a segment from `a` to `b` for the path
-metric. -/
+/-- The vertices of a shortest path from {lean}`a` to {lean}`b` form a segment from {lean}`a` to
+{lean}`b` for the path metric. -/
 theorem isSegment_setOf_mem_vertices {p : Γ.Path a b} (hp : p.length = Γ.dist a b) :
     h.pathMetric.IsSegment {v | v ∈ p.vertices} a b := by
   have hlen := p.vertices_length
@@ -135,9 +144,9 @@ theorem isSegment_setOf_mem_vertices {p : Γ.Path a b} (hp : p.length = Γ.dist 
       exact ⟨i, ⟨by omega, by omega⟩, by
         simpa only [Int.toNat_natCast] using List.getD_eq_getElem _ _ hi⟩
 
-/-- An isometric map `f` of the interval `[0, n]` of `ℤ` into the vertices of a graph, for its
-path metric, runs along a path: for `k ≤ n` the vertices `f 0, …, f k` are those of a path of
-length `k`. -/
+/-- An isometric map {lean}`f` of the interval $`[0, n]` of $`\mathbb{Z}` into the vertices of a
+graph, for its path metric, runs along a path: for $`k \le n` the vertices $`f 0, \ldots, f k` are
+those of a path of length {lean}`k`. -/
 private theorem exists_path_of_isometricOn {f : ℤ → Γ.V} {n : ℕ}
     (hf : h.pathMetric.IsometricOn f (Icc 0 n)) (k : ℕ) (hk : k ≤ n) (c : Γ.V) (hc : f k = c) :
     ∃ p : Γ.Path (f 0) c, p.length = k ∧ {v | v ∈ p.vertices} = f '' Icc 0 (k : ℤ) := by
@@ -172,8 +181,8 @@ private theorem exists_path_of_isometricOn {f : ℤ → Γ.V} {n : ℕ}
         · exact .inr hc
         · exact .inl ⟨t, ⟨ht₀, by omega⟩, rfl⟩
 
-/-- The segments of the path metric from `a` to `b` are the sets of vertices of the shortest paths
-from `a` to `b`. -/
+/-- The segments of the path metric from {lean}`a` to {lean}`b` are the sets of vertices of the
+shortest paths from {lean}`a` to {lean}`b`. -/
 theorem isSegment_pathMetric_iff {σ : Set Γ.V} :
     h.pathMetric.IsSegment σ a b ↔
       ∃ p : Γ.Path a b, p.length = Γ.dist a b ∧ {v | v ∈ p.vertices} = σ := by
@@ -193,8 +202,8 @@ end Preconnected
 
 /-! ### Path metrics of acyclic graphs and trees -/
 
-/-- In a graph without circuits, the vertices of a reduced path from `a` to `b` form a segment
-from `a` to `b` for the path metric. -/
+/-- In a graph without circuits, the vertices of a reduced path from {lean}`a` to {lean}`b` form a
+segment from {lean}`a` to {lean}`b` for the path metric. -/
 theorem IsAcyclic.isSegment_setOf_mem_vertices (hΓ : Γ.IsAcyclic) (h : Γ.Preconnected) {a b : Γ.V}
     {p : Γ.Path a b} (hp : Path.IsReduced Γ p) :
     h.pathMetric.IsSegment {v | v ∈ p.vertices} a b :=
@@ -211,7 +220,7 @@ theorem IsAcyclic.isSegment_pathMetric_unique (hΓ : Γ.IsAcyclic) (h : Γ.Preco
     (Path.isReduced_of_length_le_dist hq.le)]
 
 /-- In a nonempty preconnected graph without circuits, the path metric makes the vertex set a
-`ℤ`-tree. -/
+$`\mathbb{Z}`-tree. -/
 theorem IsAcyclic.isTree_pathMetric [Nonempty Γ.V] (hΓ : Γ.IsAcyclic) (h : Γ.Preconnected) :
     h.pathMetric.IsTree where
   nonempty := ‹_›
@@ -264,20 +273,20 @@ theorem IsAcyclic.isTree_pathMetric [Nonempty Γ.V] (hΓ : Γ.IsAcyclic) (h : Γ
       exact hu
     exact ⟨hu.1, hu₂.1⟩
 
-/-- The path metric of a simplicial tree makes its set of vertices a `ℤ`-tree. -/
+/-- The path metric of a simplicial tree makes its set of vertices a $`\mathbb{Z}`-tree. -/
 theorem IsTree.isTree_pathMetric (hΓ : Γ.IsTree) {h : Γ.Preconnected} :
     h.pathMetric.IsTree :=
   have : Nonempty Γ.V := (Γ.connected_iff.1 hΓ.connected).1
   hΓ.isAcyclic.isTree_pathMetric h
 
-/-- The path metric of the line is the metric `|a - b|` on the integers. -/
+/-- The path metric of the line is the metric $`|a - b|` on the integers. -/
 theorem pathMetric_line (h : line.Preconnected) (a b : line.V) :
     h.pathMetric a b = |lineVertexEquiv a - lineVertexEquiv b| := by
   rw [h.pathMetric_apply, line_dist]
 
 end SerreGraph
 
-/-! ### The Serre graph of a `ℤ`-metric space -/
+/-! ### The Serre graph of a $`\mathbb{Z}`-metric space -/
 
 namespace LambdaMetric
 
@@ -285,9 +294,10 @@ open Set
 
 variable {X : Type*}
 
-/-- The Serre graph attached to a `ℤ`-metric `d` on `X`: its vertices are the points of `X`, and
-its darts are the ordered pairs `(x, y)` at distance `1`, with reversal swapping the endpoints.
-Access its vertices and darts through `toSerreGraphVertexEquiv` and `toSerreGraphDartEquiv`. -/
+/-- The Serre graph attached to a $`\mathbb{Z}`-metric {lean}`d` on {lean}`X`: its vertices are the
+points of {lean}`X`, and its darts are the ordered pairs $`(x, y)` at distance $`1`, with reversal
+swapping the endpoints. Access its vertices and darts through {forward}`toSerreGraphVertexEquiv` and
+{forward}`toSerreGraphDartEquiv`. -/
 def toSerreGraph (d : LambdaMetric ℤ X) : SerreGraph where
   V := X
   E := { p : X × X // d p.1 p.2 = 1 }
@@ -300,11 +310,11 @@ def toSerreGraph (d : LambdaMetric ℤ X) : SerreGraph where
     rw [hxy, d.refl] at h1
     omega
 
-/-- The vertices of `d.toSerreGraph` are the points of `X`. -/
+/-- The vertices of {lean}`d.toSerreGraph` are the points of {lean}`X`. -/
 noncomputable def toSerreGraphVertexEquiv (d : LambdaMetric ℤ X) : d.toSerreGraph.V ≃ X :=
   Equiv.refl X
 
-/-- The darts of `d.toSerreGraph` are the ordered pairs of points at distance `1`. -/
+/-- The darts of {lean}`d.toSerreGraph` are the ordered pairs of points at distance $`1`. -/
 noncomputable def toSerreGraphDartEquiv (d : LambdaMetric ℤ X) :
     d.toSerreGraph.E ≃ { p : X × X // d p.1 p.2 = 1 } :=
   Equiv.refl _
@@ -327,7 +337,7 @@ theorem toSerreGraphDartEquiv_rev (e : d.toSerreGraph.E) :
       (d.toSerreGraphDartEquiv e).val.swap :=
   (rfl)
 
-/-- Two darts of `d.toSerreGraph` with the same source and the same target are equal. -/
+/-- Two darts of {lean}`d.toSerreGraph` with the same source and the same target are equal. -/
 theorem toSerreGraph_dart_eq_of_src_eq_of_tgt_eq {e₁ e₂ : d.toSerreGraph.E}
     (hsrc : d.toSerreGraph.src e₁ = d.toSerreGraph.src e₂)
     (htgt : d.toSerreGraph.tgt e₁ = d.toSerreGraph.tgt e₂) : e₁ = e₂ := by
@@ -343,7 +353,8 @@ private theorem toSerreGraph_hom_dist {a b : d.toSerreGraph.V} (e : Quiver.Hom a
   rw [toSerreGraphVertexEquiv_src, toSerreGraphVertexEquiv_tgt]
   exact (d.toSerreGraphDartEquiv e).property
 
-/-- Every path in `d.toSerreGraph` has length at least the `d`-distance between its endpoints. -/
+/-- Every path in {lean}`d.toSerreGraph` has length at least the {lean}`d`-distance between its
+endpoints. -/
 theorem dist_le_toSerreGraph_length {u v : d.toSerreGraph.V} (p : d.toSerreGraph.Path u v) :
     d (d.toSerreGraphVertexEquiv u) (d.toSerreGraphVertexEquiv v) ≤ p.length := by
   induction p with
@@ -377,8 +388,8 @@ private theorem exists_toSerreGraph_path_of_isometricOn {f : ℤ → X} {n : ℕ
         d.toSerreGraphVertexEquiv.injective (by simp)⟩
     exact ⟨p.cons e, by rw [Quiver.Path.length_cons, hp]⟩
 
-/-- For a geodesic `ℤ`-metric `d`, any two vertices of `d.toSerreGraph` are joined by a path whose
-length is their `d`-distance. -/
+/-- For a geodesic $`\mathbb{Z}`-metric {lean}`d`, any two vertices of {lean}`d.toSerreGraph` are
+joined by a path whose length is their {lean}`d`-distance. -/
 theorem IsGeodesic.exists_toSerreGraph_path (hgeo : d.IsGeodesic) (u v : d.toSerreGraph.V) :
     ∃ p : d.toSerreGraph.Path u v,
       (p.length : ℤ) = d (d.toSerreGraphVertexEquiv u) (d.toSerreGraphVertexEquiv v) := by
@@ -394,13 +405,14 @@ theorem IsGeodesic.exists_toSerreGraph_path (hgeo : d.IsGeodesic) (u v : d.toSer
     rw [hfD, Equiv.symm_apply_apply]
   exact ⟨p.cast hu hv, mod_cast (Quiver.Path.length_cast hu hv p).trans hp⟩
 
-/-- For a geodesic `ℤ`-metric `d`, the graph `d.toSerreGraph` is preconnected. -/
+/-- For a geodesic $`\mathbb{Z}`-metric {lean}`d`, the graph {lean}`d.toSerreGraph` is preconnected.
+-/
 theorem IsGeodesic.preconnected_toSerreGraph (hgeo : d.IsGeodesic) :
     d.toSerreGraph.Preconnected :=
   (d.toSerreGraph.preconnected_iff).2 fun u v => ⟨(hgeo.exists_toSerreGraph_path u v).choose⟩
 
-/-- For a geodesic `ℤ`-metric `d`, the graph distance in `d.toSerreGraph` agrees with `d` along
-`d.toSerreGraphVertexEquiv`. -/
+/-- For a geodesic $`\mathbb{Z}`-metric {lean}`d`, the graph distance in {lean}`d.toSerreGraph`
+agrees with {lean}`d` along {lean}`d.toSerreGraphVertexEquiv`. -/
 @[simp]
 theorem IsGeodesic.toSerreGraph_dist (hgeo : d.IsGeodesic) (u v : d.toSerreGraph.V) :
     (d.toSerreGraph.dist u v : ℤ) =
@@ -411,8 +423,8 @@ theorem IsGeodesic.toSerreGraph_dist (hgeo : d.IsGeodesic) (u v : d.toSerreGraph
   have hge := dist_le_toSerreGraph_length q
   omega
 
-/-- For a geodesic `ℤ`-metric `d`, pulling back the path metric of `d.toSerreGraph` along
-`d.toSerreGraphVertexEquiv.symm` recovers `d`. -/
+/-- For a geodesic $`\mathbb{Z}`-metric {lean}`d`, pulling back the path metric of
+{lean}`d.toSerreGraph` along {lean}`d.toSerreGraphVertexEquiv.symm` recovers {lean}`d`. -/
 @[simp]
 theorem IsGeodesic.comap_pathMetric_toSerreGraph (hgeo : d.IsGeodesic) :
     hgeo.preconnected_toSerreGraph.pathMetric.comap d.toSerreGraphVertexEquiv.symm
@@ -420,8 +432,8 @@ theorem IsGeodesic.comap_pathMetric_toSerreGraph (hgeo : d.IsGeodesic) :
   ext x y
   simp [hgeo.toSerreGraph_dist]
 
-/-- In a `ℤ`-tree, every reduced path of `d.toSerreGraph` has length equal to the distance between
-its endpoints. -/
+/-- In a $`\mathbb{Z}`-tree, every reduced path of {lean}`d.toSerreGraph` has length equal to the
+distance between its endpoints. -/
 theorem IsTree.dist_eq_toSerreGraph_length (hd : d.IsTree) {u v : d.toSerreGraph.V}
     {p : d.toSerreGraph.Path u v} (hp : SerreGraph.Path.IsReduced d.toSerreGraph p) :
     d (d.toSerreGraphVertexEquiv u) (d.toSerreGraphVertexEquiv v) = p.length := by
@@ -475,7 +487,7 @@ theorem IsTree.dist_eq_toSerreGraph_length (hd : d.IsTree) {u v : d.toSerreGraph
         push_cast
         grind
 
-/-- For a `ℤ`-tree `(X, d)`, the graph `d.toSerreGraph` is a simplicial tree. -/
+/-- For a $`\mathbb{Z}`-tree $`(X, d)`, the graph {lean}`d.toSerreGraph` is a simplicial tree. -/
 theorem IsTree.isTree_toSerreGraph (hd : d.IsTree) : d.toSerreGraph.IsTree := by
   refine d.toSerreGraph.isTree_iff.2
     ⟨d.toSerreGraph.connected_iff.2 ⟨⟨d.toSerreGraphVertexEquiv.symm hd.nonempty.some⟩,
@@ -485,8 +497,8 @@ theorem IsTree.isTree_toSerreGraph (hd : d.IsTree) : d.toSerreGraph.IsTree := by
   have h0 := d.refl (d.toSerreGraphVertexEquiv u)
   omega
 
-/-- A `ℤ`-metric `d` makes `X` a `ℤ`-tree if and only if `d` is geodesic and `d.toSerreGraph` is a
-simplicial tree. -/
+/-- A $`\mathbb{Z}`-metric {lean}`d` makes {lean}`X` a $`\mathbb{Z}`-tree if and only if {lean}`d`
+is geodesic and {lean}`d.toSerreGraph` is a simplicial tree. -/
 theorem isTree_iff_toSerreGraph : d.IsTree ↔ d.IsGeodesic ∧ d.toSerreGraph.IsTree := by
   refine ⟨fun hd => ⟨hd.isGeodesic, hd.isTree_toSerreGraph⟩, fun ⟨hgeo, hΓ⟩ => ?_⟩
   rw [← hgeo.comap_pathMetric_toSerreGraph]
@@ -495,8 +507,9 @@ theorem isTree_iff_toSerreGraph : d.IsTree ↔ d.IsGeodesic ∧ d.toSerreGraph.I
   exact hΓ.isTree_pathMetric.isTree_comap_iff.2
     ⟨hX, fun x y => by simp [d.toSerreGraphVertexEquiv.symm.range_eq_univ]⟩
 
-/-- A `ℤ`-metric `d` on `X` makes `X` a `ℤ`-tree if and only if `(X, d)` is isometric via a
-bijection to the vertex set of a simplicial tree equipped with its path metric. -/
+/-- A $`\mathbb{Z}`-metric {lean}`d` on {lean}`X` makes {lean}`X` a $`\mathbb{Z}`-tree if and only
+if $`(X, d)` is isometric via a bijection to the vertex set of a simplicial tree equipped with its
+path metric. -/
 theorem isTree_iff_exists_serreGraph {X : Type u} {d : LambdaMetric ℤ X} :
     d.IsTree ↔ ∃ (Γ : SerreGraph.{u, u}) (hΓ : Γ.IsTree) (e : X ≃ Γ.V),
       d = (Γ.connected_iff.1 hΓ.connected).2.pathMetric.comap e e.injective := by

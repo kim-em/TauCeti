@@ -7,28 +7,36 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators acting on a map by scalars
 
-Let a group `G` act on a type `X`, and let `K` act on a type `Y` by commuting scalar actions,
-`a • b • y = b • a • y`. If `g` and `h` transform a map `L : X → Y` by scalars,
-`L (g • x) = z_g • L x` and `L (h • x) = z_h • L x`, then their commutator fixes it:
-`L (⁅g, h⁆ • x) = L x`. Applying the two laws to `g h g⁻¹ h⁻¹ • x` gives
-`z_g • z_h • L (g⁻¹ • h⁻¹ • x)`; swapping the two scalars and applying the laws backwards to
-`g • g⁻¹` and `h • h⁻¹` returns `L x`. No inverse scalars are needed.
+Let a group $`G` act on a type $`X`, and let $`K` act on a type $`Y` by commuting scalar actions,
+$`a \cdot b \cdot y = b \cdot a \cdot y`. If $`g` and $`h` transform a map $`L : X \to Y` by
+scalars, $`L (g \cdot x) = z_g \cdot L x` and $`L (h \cdot x) = z_h \cdot L x`, then their
+commutator fixes it: $`L (\lbrack g, h \rbrack \cdot x) = L x`. Applying the two laws to
+$`g h g^{-1} h^{-1} \cdot x` gives $`z_g \cdot z_h \cdot L (g^{-1} \cdot h^{-1} \cdot x)`; swapping
+the two scalars and applying the laws backwards to $`g \cdot g^{-1}` and $`h \cdot h^{-1}` returns
+$`L x`. No inverse scalars are needed.
 
 ## Main results
 
-* `TauCeti.apply_commutatorElement_smul_of_eq_smul`: a commutator of elements transforming a map by
-  scalars fixes it.
+* {forward}`TauCeti.apply_commutatorElement_smul_of_eq_smul`: a commutator of elements transforming
+  a map by scalars fixes it.
 
 ## References
 
-Extracted from the proof of `New.Space.Splitting.zeroTerm_omega` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Extracted from the proof of the source's auxiliary lemma on the zero term at omega in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -39,9 +47,10 @@ namespace TauCeti
 
 variable {G X Y K : Type*} [Group G] [MulAction G X] [SMul K Y] [SMulCommClass K K Y]
 
-/-- Let `K` act on `Y` by commuting scalar actions. If `g` and `h` transform a map `L : X → Y` by
-scalars, `L (g • x) = z_g • L x` and `L (h • x) = z_h • L x`, then the commutator `⁅g, h⁆` fixes
-it: `L (⁅g, h⁆ • x) = L x`. -/
+/-- Let {lean}`K` act on {lean}`Y` by commuting scalar actions. If {lean}`g` and {lean}`h` transform
+a map $`L : X \to Y` by scalars, $`L (g \cdot x) = z_g \cdot L x` and
+$`L (h \cdot x) = z_h \cdot L x`, then the commutator {lean}`⁅g, h⁆` fixes it:
+{lean}`L (⁅g, h⁆ • x) = L x`. -/
 theorem apply_commutatorElement_smul_of_eq_smul {L : X → Y} {g h : G} {zg zh : K}
     (hg : ∀ x, L (g • x) = zg • L x) (hh : ∀ x, L (h • x) = zh • L x) (x : X) :
     L (⁅g, h⁆ • x) = L x := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.HaagerupProperty.Basic
 public import TauCeti.GroupTheory.PropertyT.KazhdanPair
 public import TauCeti.RepresentationTheory.Continuous.Unitary.PositiveDefinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Property (T) obstructs the Haagerup property
@@ -17,30 +20,31 @@ with the Haagerup property, every subgroup with relative property (T) is finite.
 infinite group with property (T) does not have the Haagerup property, and neither does a group
 containing an infinite subgroup with relative property (T).
 
-Given a Kazhdan pair `(F, δ)` for `Λ`, the Haagerup property supplies a positive-definite function
-`φ` vanishing at infinity with `φ 1 = 1` and `φ` close to `1` on `F`. The GNS vector of `φ` is then
-an `(F, δ)`-invariant unit vector, so the GNS representation has a nonzero `Λ`-invariant vector
-`v`. Its coefficient `g ↦ ⟪v, π g v⟫` vanishes at infinity, because `φ` does, but equals `‖v‖ ^ 2`
-on `Λ`; hence `Λ` is finite.
+Given a Kazhdan pair $`(F, \delta)` for $`\Lambda`, the Haagerup property supplies a
+positive-definite function $`\varphi` vanishing at infinity with $`\varphi 1 = 1` and $`\varphi`
+close to $`1` on $`F`. The GNS vector of $`\varphi` is then an $`(F, \delta)`-invariant unit vector,
+so the GNS representation has a nonzero $`\Lambda`-invariant vector $`v`. Its coefficient
+$`g \mapsto \langle v, \pi(g) v \rangle` vanishes at infinity, because $`\varphi` does, but equals
+$`\|v\|^2` on $`\Lambda`; hence $`\Lambda` is finite.
 
 Relative property (T) is used with Hilbert spaces in the universe of the group, which contains
 the GNS spaces of positive-definite functions on it.
 
 ## Main statements
 
-* `TauCeti.HasHaagerupProperty.finite_of_relativePropertyT`: in a group with the Haagerup property,
-  a subgroup with relative property (T) is finite.
-* `TauCeti.not_hasHaagerupProperty_of_relativePropertyT`: a group containing an infinite subgroup
-  with relative property (T) does not have the Haagerup property.
-* `TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top`: an infinite group with property (T)
-  does not have the Haagerup property.
+* {forward}`TauCeti.HasHaagerupProperty.finite_of_relativePropertyT`: in a group with the Haagerup
+  property, a subgroup with relative property (T) is finite.
+* {forward}`TauCeti.not_hasHaagerupProperty_of_relativePropertyT`: a group containing an infinite
+  subgroup with relative property (T) does not have the Haagerup property.
+* {forward}`TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top`: an infinite group with
+  property (T) does not have the Haagerup property.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §16.1.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §16.1.
 * P.-A. Cherix, M. Cowling, P. Jolissaint, P. Julg and A. Valette, *Groups with the Haagerup
   property*, Progress in Mathematics 197, Birkhäuser (2001), §1.1.
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Theorem 2.12.4.
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Theorem 2.12.4.
 -/
 
 public section

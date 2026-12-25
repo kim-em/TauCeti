@@ -9,42 +9,56 @@ public import TauCeti.GroupTheory.GraphOfGroups.Pre.Basic
 public import TauCeti.GroupTheory.GraphOfGroups.Presentation
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a pre-graph of groups relative to a set of edges
 
-For a pre-graph of groups `𝔸` over a Serre graph `Γ` and a set `T` of darts of `Γ`, the group
-`π₁(𝔸, T)` is defined by the same presentation as `TauCeti.GraphOfGroups.π₁Tree`: the quotient
-of the free product of the vertex groups `A_v` and the free group on the darts of `Γ` by the
-relations `rev e = e⁻¹`, `e ω_e(c) e⁻¹ = α_e(c)`, and `e = 1` for `e ∈ T`, with no injectivity
-assumption on `ω_e` or `α_e`.
+For a pre-graph of groups $`\mathbb{A}` over a Serre graph $`\Gamma` and a set $`T` of darts of
+$`\Gamma`, the group $`\pi_1(\mathbb{A}, T)` is defined by the same presentation as
+{name}`TauCeti.GraphOfGroups.π₁Tree`: the quotient of the free product of the vertex groups $`A_v`
+and the free group on the darts of $`\Gamma` by the relations $`\operatorname{rev}(e) = e^{-1}`,
+$`e \omega_e(c) e^{-1} = \alpha_e(c)`, and $`e = 1` for $`e \in T`, with no injectivity assumption
+on $`\omega_e` or $`\alpha_e`.
 
-This file provides the full universal property (`lift`, `conjLift`, `homEquiv`), untwisted and
-twisted functoriality (`map`, `mapEquiv`, `twistedMap`, `twistedMapEquiv` for Bass's morphisms
-over the identity of `Γ`), the canonical identification `equivOfGraphOfGroups` with
-`TauCeti.GraphOfGroups.π₁Tree` when `𝔸` comes from a `GraphOfGroups`, and the degenerate cases
+This file provides the full universal property
+({forward (full := TauCeti.PreGraphOfGroups.π₁Tree.lift)}`lift`,
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.conjLift)}`conjLift`,
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.homEquiv)}`homEquiv`), untwisted and twisted
+functoriality ({forward (full := TauCeti.PreGraphOfGroups.π₁Tree.map)}`map`,
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.mapEquiv)}`mapEquiv`,
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.twistedMap)}`twistedMap`,
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.twistedMapEquiv)}`twistedMapEquiv` for Bass's
+morphisms over the identity of $`\Gamma`), the canonical identification
+{forward (full := TauCeti.PreGraphOfGroups.π₁Tree.equivOfGraphOfGroups)}`equivOfGraphOfGroups` with
+{name}`TauCeti.GraphOfGroups.π₁Tree` when $`\mathbb{A}` comes from a
+{forward_lean (ns := TauCeti.PreGraphOfGroups.π₁Tree)}`GraphOfGroups`, and the degenerate cases
 (one-vertex graphs without edges, trivial vertex groups, trivial edge groups, and generation by
-vertex groups when every geometric edge meets `T`).
+vertex groups when every geometric edge meets $`T`).
 
 ## Main definitions
 
-* `TauCeti.PreGraphOfGroups.π₁Tree`: the group `π₁(𝔸, T)`.
-* `TauCeti.PreGraphOfGroups.π₁Tree.of`, `TauCeti.PreGraphOfGroups.π₁Tree.edge`: the canonical
-  homomorphisms from vertex groups and dart generators.
-* `TauCeti.PreGraphOfGroups.π₁Tree.lift`, `TauCeti.PreGraphOfGroups.π₁Tree.conjLift`,
-  `TauCeti.PreGraphOfGroups.π₁Tree.homEquiv`: the universal property.
-* `TauCeti.PreGraphOfGroups.π₁Tree.map`, `TauCeti.PreGraphOfGroups.π₁Tree.mapEquiv`:
-  functoriality for morphisms and isomorphisms over the identity of `Γ`.
-* `TauCeti.PreGraphOfGroups.π₁Tree.twistedMap`,
-  `TauCeti.PreGraphOfGroups.π₁Tree.twistedMapEquiv`: functoriality for twisted morphisms and
-  twisted isomorphisms at a spanning tree and base vertex.
-* `TauCeti.PreGraphOfGroups.π₁Tree.equivOfGraphOfGroups`: identification with
-  `TauCeti.GraphOfGroups.π₁Tree`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree`: the group $`\pi_1(\mathbb{A}, T)`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.of`, {forward}`TauCeti.PreGraphOfGroups.π₁Tree.edge`:
+  the canonical homomorphisms from vertex groups and dart generators.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.lift`,
+  {forward}`TauCeti.PreGraphOfGroups.π₁Tree.conjLift`,
+  {forward}`TauCeti.PreGraphOfGroups.π₁Tree.homEquiv`: the universal property.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.map`,
+  {forward}`TauCeti.PreGraphOfGroups.π₁Tree.mapEquiv`: functoriality for morphisms and isomorphisms
+  over the identity of $`\Gamma`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.twistedMap`,
+  {forward}`TauCeti.PreGraphOfGroups.π₁Tree.twistedMapEquiv`: functoriality for twisted morphisms
+  and twisted isomorphisms at a spanning tree and base vertex.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.equivOfGraphOfGroups`: identification with
+  {name}`TauCeti.GraphOfGroups.π₁Tree`.
 
 ## References
 
-* H. Bass, *Covering theory for graphs of groups*, J. Pure Appl. Algebra 89 (1993), §2.
-* R. Geoghegan, *Topological Methods in Group Theory*, Graduate Texts in Mathematics 243,
+* H. Bass, _Covering theory for graphs of groups_, J. Pure Appl. Algebra 89 (1993), §2.
+* R. Geoghegan, _Topological Methods in Group Theory_, Graduate Texts in Mathematics 243,
   Springer, 2008, Appendix to Section 6.2.
 -/
 
@@ -56,12 +70,14 @@ namespace TauCeti.PreGraphOfGroups
 
 variable {Γ : SerreGraph.{u, v}} (𝔸 : PreGraphOfGroups.{u, v, w, x} Γ)
 
-/-- The free product of the vertex groups of `𝔸` with the free group on the darts of `Γ`. -/
+/-- The free product of the vertex groups of {lean}`𝔸` with the free group on the darts of
+{lean}`Γ`. -/
 abbrev π₁TreeCover : Type (max u v w) :=
   Monoid.Coprod (Monoid.CoprodI 𝔸.vertexGroup) (FreeGroup Γ.E)
 
-/-- The defining relators of `π₁(𝔸, T)` in `π₁TreeCover 𝔸`: `rev e * e`,
-`e ω_e(c) e⁻¹ α_e(c)⁻¹`, and `e` for `e ∈ T`. -/
+/-- The defining relators of $`\pi_1(\mathbb{A}, T)` in {lean}`π₁TreeCover 𝔸`:
+$`\operatorname{rev}(e) \cdot e`, $`e \omega_e(c) e^{-1} \alpha_e(c)^{-1}`, and $`e` for $`e \in T`.
+-/
 def π₁TreeRels (T : Set Γ.E) : Set 𝔸.π₁TreeCover :=
   Set.range (fun e : Γ.E =>
       Monoid.Coprod.inr (FreeGroup.of (Γ.rev e)) * Monoid.Coprod.inr (FreeGroup.of e)) ∪
@@ -72,8 +88,8 @@ def π₁TreeRels (T : Set Γ.E) : Set 𝔸.π₁TreeCover :=
         (Monoid.Coprod.inl (Monoid.CoprodI.of (𝔸.α p.1 p.2)))⁻¹) ∪
     (fun e => Monoid.Coprod.inr (FreeGroup.of e)) '' T
 
-/-- The fundamental group `π₁(𝔸, T)` of a pre-graph of groups `𝔸` relative to a set `T` of
-darts. -/
+/-- The fundamental group $`\pi_1(\mathbb{A}, T)` of a pre-graph of groups {lean}`𝔸` relative to a
+set {lean}`T` of darts. -/
 def π₁Tree (T : Set Γ.E) : Type (max u v w) :=
   𝔸.π₁TreeCover ⧸ Subgroup.normalClosure (𝔸.π₁TreeRels T)
 deriving Group
@@ -82,7 +98,7 @@ namespace π₁Tree
 
 variable {𝔸} {T : Set Γ.E}
 
-/-- The quotient map from the free product onto `π₁(𝔸, T)`. -/
+/-- The quotient map from the free product onto $`\pi_1(\mathbb{A}, T)`. -/
 def mk : 𝔸.π₁TreeCover →* π₁Tree 𝔸 T :=
   QuotientGroup.mk' _
 
@@ -98,50 +114,51 @@ theorem mk_eq_one_of_mem {r : 𝔸.π₁TreeCover} (hr : r ∈ 𝔸.π₁TreeRel
   mk_eq_one_iff.2 (Subgroup.subset_normalClosure hr)
 
 variable (T) in
-/-- The homomorphism from the vertex group `A_v` to `π₁(𝔸, T)`. -/
+/-- The homomorphism from the vertex group $`A_v` to $`\pi_1(\mathbb{A}, T)`. -/
 def of (v : Γ.V) : 𝔸.vertexGroup v →* π₁Tree 𝔸 T :=
   mk.comp (Monoid.Coprod.inl.comp Monoid.CoprodI.of)
 
 variable (T) in
-/-- The element of `π₁(𝔸, T)` given by a dart `e`. -/
+/-- The element of $`\pi_1(\mathbb{A}, T)` given by a dart {lean}`e`. -/
 def edge (e : Γ.E) : π₁Tree 𝔸 T :=
   mk (Monoid.Coprod.inr (FreeGroup.of e))
 
-/-- The homomorphisms `A_v →* π₁(𝔸, T)` do not see transport along an equality of vertices. -/
+/-- The homomorphisms from $`A_v` to $`\pi_1(\mathbb{A}, T)` do not see transport along an equality
+of vertices. -/
 theorem of_cast {v v' : Γ.V} (h : v = v') (a : 𝔸.vertexGroup v) :
     of T v' (MulEquiv.cast (M := 𝔸.vertexGroup) h a) = of T v a := by
   subst h
   rfl
 
-/-- Reversing a dart inverts its element: `rev e = e⁻¹`. -/
+/-- Reversing a dart inverts its element: $`\operatorname{rev}(e) = e^{-1}`. -/
 @[simp] theorem edge_rev (e : Γ.E) : (edge T (Γ.rev e) : π₁Tree 𝔸 T) = (edge T e)⁻¹ :=
   eq_inv_of_mul_eq_one_left <| by
     simpa only [edge, map_mul] using
       mk_eq_one_of_mem (T := T) (Or.inl (Or.inl ⟨e, rfl⟩))
 
-/-- The defining relation of an edge: `e ω_e(c) e⁻¹ = α_e(c)`. -/
+/-- The defining relation of an edge: $`e \omega_e(c) e^{-1} = \alpha_e(c)`. -/
 theorem edge_mul_of_ω_mul_edge_inv (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     edge T e * of T (Γ.tgt e) (𝔸.ω e c) * (edge T e)⁻¹ = of T (Γ.src e) (𝔸.α e c) :=
   mul_inv_eq_one.1 <| by
     simpa only [edge, of, MonoidHom.comp_apply, map_mul, map_inv] using
       mk_eq_one_of_mem (T := T) (Or.inl (Or.inr ⟨⟨e, c⟩, rfl⟩))
 
-/-- The defining relation of an edge, in the form `e ω_e(c) = α_e(c) e`. -/
+/-- The defining relation of an edge, in the form $`e \omega_e(c) = \alpha_e(c) e`. -/
 theorem edge_mul_of_ω (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     edge T e * of T (Γ.tgt e) (𝔸.ω e c) = of T (Γ.src e) (𝔸.α e c) * edge T e := by
   rw [← edge_mul_of_ω_mul_edge_inv, inv_mul_cancel_right]
 
-/-- The darts of `T` are trivial in `π₁(𝔸, T)`. -/
+/-- The darts of {lean}`T` are trivial in $`\pi_1(\mathbb{A}, T)`. -/
 @[simp] theorem edge_eq_one {e : Γ.E} (he : e ∈ T) : (edge T e : π₁Tree 𝔸 T) = 1 :=
   mk_eq_one_of_mem (Or.inr ⟨e, he, rfl⟩)
 
-/-- A dart whose reverse lies in `T` is trivial in `π₁(𝔸, T)`. -/
+/-- A dart whose reverse lies in {lean}`T` is trivial in $`\pi_1(\mathbb{A}, T)`. -/
 @[simp] theorem edge_eq_one_of_rev_mem {e : Γ.E} (he : Γ.rev e ∈ T) :
     (edge T e : π₁Tree 𝔸 T) = 1 := by
   rw [← inv_inv (edge T e), ← edge_rev, edge_eq_one he, inv_one]
 
-/-- Two homomorphisms out of `π₁(𝔸, T)` agree when they agree on every vertex group and on every
-dart. -/
+/-- Two homomorphisms out of $`\pi_1(\mathbb{A}, T)` agree when they agree on every vertex group and
+on every dart. -/
 @[ext high]
 theorem hom_ext {M : Type*} [Monoid M] {f g : π₁Tree 𝔸 T →* M}
     (hof : ∀ v, f.comp (of T v) = g.comp (of T v)) (hedge : ∀ e, f (edge T e) = g (edge T e)) :
@@ -149,15 +166,17 @@ theorem hom_ext {M : Type*} [Monoid M] {f g : π₁Tree 𝔸 T →* M}
   (MonoidHom.cancel_right mk_surjective).1 <|
     Monoid.Coprod.hom_ext (Monoid.CoprodI.ext_hom _ _ hof) (FreeGroup.ext_hom _ _ hedge)
 
-/-! ### Universal property: `lift`, `conjLift`, and `homEquiv` -/
+/-! ### Universal property: {forward}`lift`, {forward}`conjLift`, and {forward}`homEquiv` -/
 
 section Lift
 
 variable {H : Type*} [Group H]
 
-/-- The universal property of `π₁(𝔸, T)`: homomorphisms `φ_v : A_v →* H` and elements
-`h_e ∈ H` with `h_e = 1` for `e ∈ T`, `h_{rev e} = h_e⁻¹` and `h_e φ(ω_e c) h_e⁻¹ = φ(α_e c)`
-define a homomorphism `π₁(𝔸, T) →* H`. -/
+/-- The universal property of $`\pi_1(\mathbb{A}, T)`: homomorphisms $`\varphi_v` from $`A_v` to
+$`H` and elements $`h_e \in H` with $`h_e = 1` for $`e \in T`,
+$`h_{\operatorname{rev}(e)} = h_e^{-1}` and
+$`h_e \varphi(\omega_e c) h_e^{-1} = \varphi(\alpha_e c)` define a homomorphism from
+$`\pi_1(\mathbb{A}, T)` to $`H`. -/
 def lift (φ : ∀ v, 𝔸.vertexGroup v →* H) (h : Γ.E → H) (hT : ∀ e ∈ T, h e = 1)
     (hrev : ∀ e, h (Γ.rev e) = (h e)⁻¹)
     (hrel : ∀ e c, h e * φ (Γ.tgt e) (𝔸.ω e c) * (h e)⁻¹ = φ (Γ.src e) (𝔸.α e c)) :
@@ -190,7 +209,8 @@ variable (φ : ∀ v, 𝔸.vertexGroup v →* H) (h : Γ.E → H) (hT : ∀ e �
 @[simp] theorem lift_edge (e : Γ.E) : lift φ h hT hrev hrel (edge T e) = h e := by
   simp [edge]
 
-/-- The range of `lift φ h` is generated by the ranges of the `φ_v` and the elements `h_e`. -/
+/-- The range of {lean}`lift φ h` is generated by the ranges of the $`\varphi_v` and the elements
+$`h_e`. -/
 @[simp] theorem range_lift :
     (lift φ h hT hrev hrel).range = (⨆ v, (φ v).range) ⊔ Subgroup.closure (Set.range h) := by
   refine le_antisymm ?_ (sup_le (iSup_le fun v => ?_) (Subgroup.closure_le _ |>.2 ?_))
@@ -208,9 +228,11 @@ end lift
 
 section conjLift
 
-/-- Conjugating a family `(φ_v, h_e)` that satisfies the reversal and edge relations by elements
-`g_v ∈ H` gives a homomorphism `π₁(𝔸, T) →* H` sending `a ∈ A_v` to `g_v φ_v(a) g_v⁻¹` and the dart
-`e` to `g_{src e} h_e g_{tgt e}⁻¹`, as soon as these conjugated dart elements are trivial on `T`. -/
+/-- Conjugating a family $`(\varphi_v, h_e)` that satisfies the reversal and edge relations by
+elements $`g_v \in H` gives a homomorphism from $`\pi_1(\mathbb{A}, T)` to $`H` sending $`a \in A_v`
+to $`g_v \varphi_v(a) g_v^{-1}` and the dart $`e` to
+$`g_{\operatorname{src}(e)} h_e g_{\operatorname{tgt}(e)}^{-1}`, as soon as these conjugated dart
+elements are trivial on {lean}`T`. -/
 def conjLift (g : Γ.V → H) (φ : ∀ v, 𝔸.vertexGroup v →* H) (h : Γ.E → H)
     (hT : ∀ e ∈ T, g (Γ.src e) * h e * (g (Γ.tgt e))⁻¹ = 1) (hrev : ∀ e, h (Γ.rev e) = (h e)⁻¹)
     (hrel : ∀ e c, h e * φ (Γ.tgt e) (𝔸.ω e c) * (h e)⁻¹ = φ (Γ.src e) (𝔸.α e c)) :
@@ -239,9 +261,10 @@ variable (g : Γ.V → H) (φ : ∀ v, 𝔸.vertexGroup v →* H) (h : Γ.E → 
 end conjLift
 
 variable (𝔸 T H) in
-/-- Homomorphisms `π₁(𝔸, T) →* H` correspond to families of homomorphisms `φ_v : A_v →* H`
-together with elements `h_e ∈ H` such that `h_e = 1` for `e ∈ T`, `h_{rev e} = h_e⁻¹` and
-`h_e φ(ω_e c) h_e⁻¹ = φ(α_e c)`. -/
+/-- Homomorphisms from $`\pi_1(\mathbb{A}, T)` to $`H` correspond to families of homomorphisms
+$`\varphi_v` from $`A_v` to $`H` together with elements $`h_e \in H` such that $`h_e = 1` for
+$`e \in T`, $`h_{\operatorname{rev}(e)} = h_e^{-1}` and
+$`h_e \varphi(\omega_e c) h_e^{-1} = \varphi(\alpha_e c)`. -/
 def homEquiv :
     (π₁Tree 𝔸 T →* H) ≃
       { p : (∀ v, 𝔸.vertexGroup v →* H) × (Γ.E → H) //
@@ -270,7 +293,7 @@ def homEquiv :
 end Lift
 
 variable (𝔸 T) in
-/-- The group `π₁(𝔸, T)` is generated by the vertex groups and the darts. -/
+/-- The group $`\pi_1(\mathbb{A}, T)` is generated by the vertex groups and the darts. -/
 theorem iSup_range_of_sup_closure_range_edge :
     (⨆ v, (of (𝔸 := 𝔸) T v).range) ⊔ Subgroup.closure (Set.range (edge T)) = ⊤ := by
   have hid : lift (of T) (edge T) (fun _ => edge_eq_one) edge_rev edge_mul_of_ω_mul_edge_inv =
@@ -278,11 +301,12 @@ theorem iSup_range_of_sup_closure_range_edge :
     hom_ext (fun _ => lift_comp_of ..) fun _ => lift_edge ..
   rw [← (MonoidHom.id _).range_eq_top_of_surjective Function.surjective_id, ← hid, range_lift]
 
-/-! ### Comparison with `TauCeti.GraphOfGroups.π₁Tree` -/
+/-! ### Comparison with {name}`TauCeti.GraphOfGroups.π₁Tree` -/
 
 omit 𝔸 T in
-/-- For a `GraphOfGroups`, the tree presentation of `ofGraphOfGroups 𝔸'` is canonically isomorphic
-to `TauCeti.GraphOfGroups.π₁Tree 𝔸' T`, preserving every vertex group and every dart generator. -/
+/-- For a {name}`GraphOfGroups`, the tree presentation of {lean}`ofGraphOfGroups 𝔸'` is canonically
+isomorphic to {lean}`TauCeti.GraphOfGroups.π₁Tree 𝔸' T`, preserving every vertex group and every
+dart generator. -/
 def equivOfGraphOfGroups (𝔸' : GraphOfGroups.{u, v, w, x} Γ) (T : Set Γ.E) :
     𝔸'.π₁Tree T ≃* (ofGraphOfGroups 𝔸').π₁Tree T :=
   MonoidHom.toMulEquiv
@@ -345,8 +369,10 @@ section Map
 
 variable {𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ} {ℂ : PreGraphOfGroups.{u, v, w₃, x₃} Γ}
 
-/-- A morphism `F : 𝔸 → 𝔹` over the identity of `Γ` induces `π₁(𝔸, T) →* π₁(𝔹, T)` sending
-`of T v a` to `of T v (F.vertexHom v a)` and `edge T e` to `edge T e`. -/
+/-- A morphism $`F : \mathbb{A} \to \mathbb{B}` over the identity of {lean}`Γ` induces a
+homomorphism from $`\pi_1(\mathbb{A}, T)` to $`\pi_1(\mathbb{B}, T)` sending
+{forward_lean}`of T v a` to {forward_lean}`of T v (Hom.vertexHom F v a)` and
+{forward_lean}`edge T e` to {forward_lean}`edge T e`. -/
 def map (F : Hom 𝔸 𝔹) : 𝔸.π₁Tree T →* 𝔹.π₁Tree T :=
   lift (fun v => (of T v).comp (F.vertexHom v)) (edge T) (fun _ => edge_eq_one) edge_rev
     fun e c => by
@@ -375,8 +401,8 @@ def map (F : Hom 𝔸 𝔹) : 𝔸.π₁Tree T →* 𝔹.π₁Tree T :=
     map G (map F z) = map (G.comp F) z :=
   DFunLike.congr_fun (map_comp_map G F) z
 
-/-- An isomorphism of pre-graphs of groups over the identity of `Γ` induces an isomorphism
-`π₁(𝔸, T) ≃* π₁(𝔹, T)`. -/
+/-- An isomorphism of pre-graphs of groups over the identity of {lean}`Γ` induces an isomorphism
+$`\pi_1(\mathbb{A}, T) \simeq_{*} \pi_1(\mathbb{B}, T)`. -/
 def mapEquiv (F : Iso 𝔸 𝔹) : 𝔸.π₁Tree T ≃* 𝔹.π₁Tree T :=
   MonoidHom.toMulEquiv (map F.toHom) (map F.symm.toHom)
     (by rw [map_comp_map, F.symm_comp_toHom, map_id])
@@ -413,8 +439,9 @@ section TwistedMap
 
 variable {𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ} {ℂ : PreGraphOfGroups.{u, v, w₃, x₃} Γ}
 
-/-- The local edge element `of (src e) γ_{rev e} * edge e * (of (tgt e) γ_e)⁻¹` of a twisted
-morphism `F : 𝔸 → 𝔹`. -/
+/-- The local edge element
+$`\operatorname{of}(\operatorname{src}(e), \gamma_{\operatorname{rev}(e)}) \cdot \operatorname{edge}(e) \cdot \operatorname{of}(\operatorname{tgt}(e), \gamma_e)^{-1}`
+of a twisted morphism $`F : \mathbb{A} \to \mathbb{B}`. -/
 def twistedEdge (F : TwistedHom 𝔸 𝔹) (T : Set Γ.E) (e : Γ.E) : 𝔹.π₁Tree T :=
   of T (Γ.tgt (Γ.rev e)) (F.twist (Γ.rev e)) * edge T e * (of T (Γ.tgt e) (F.twist e))⁻¹
 
@@ -441,8 +468,8 @@ theorem twistedEdge_mul_of_ω_mul_twistedEdge_inv (F : TwistedHom 𝔸 𝔹) (T 
     twistedEdge F.toTwistedHom T e = edge T e := by
   simp [twistedEdge_def]
 
-/-- The vertex conjugator `k_v ∈ π₁(𝔹, T.darts)` obtained by multiplying `twistedEdge` along the
-tree path `T.path v₀ v`. -/
+/-- The vertex conjugator $`k_v` in {lean}`𝔹.π₁Tree T.darts` obtained by multiplying
+{name}`twistedEdge` along the tree path {lean}`T.path v₀ v`. -/
 noncomputable def treeTwist (F : TwistedHom 𝔸 𝔹) (T : Γ.SpanningTree) (v₀ v : Γ.V) :
     𝔹.π₁Tree T.darts :=
   (T.path v₀ v).weight fun {a b : Γ.V} (e : a ⟶ b) => twistedEdge F T.darts e.val
@@ -460,10 +487,12 @@ theorem treeTwist_tgt (F : TwistedHom 𝔸 𝔹) (T : Γ.SpanningTree) (v₀ : �
     treeTwist F.toTwistedHom T v₀ v = 1 :=
   T.weight_path_eq_one (fun e he => by simp [he]) v₀ v
 
-/-- The homomorphism `π₁(𝔸, T.darts) →* π₁(𝔹, T.darts)` induced by a twisted morphism
-`F : 𝔸 → 𝔹` at a spanning tree `T` and base vertex `v₀`: it sends `of v a` to
-`k_v * of v (φ_v a) * k_v⁻¹` and `edge e` to `k_{src e} * twistedEdge F e * k_{tgt e}⁻¹`, which
-kills every dart of `T`. -/
+/-- The homomorphism from {lean}`𝔸.π₁Tree T.darts` to {lean}`𝔹.π₁Tree T.darts` induced by a twisted
+morphism $`F : \mathbb{A} \to \mathbb{B}` at a spanning tree {lean}`T` and base vertex {lean}`v₀`:
+it sends {forward_lean}`of v a` to $`k_v \cdot of(v, \varphi_v(a)) \cdot k_v^{-1}` and
+{forward_lean}`edge e` to
+$`k_{\operatorname{src}(e)} \cdot \operatorname{twistedEdge}(F, e) \cdot k_{\operatorname{tgt}(e)}^{-1}`,
+which kills every dart of {lean}`T`. -/
 noncomputable def twistedMap (F : TwistedHom 𝔸 𝔹) (T : Γ.SpanningTree) (v₀ : Γ.V) :
     𝔸.π₁Tree T.darts →* 𝔹.π₁Tree T.darts :=
   conjLift (treeTwist F T v₀) (fun v => (of T.darts v).comp (F.vertexHom v))
@@ -522,8 +551,8 @@ private theorem twistedMap_weight_path (G : TwistedHom 𝔹 ℂ) (F : TwistedHom
     rw [f.property.1, f.property.2]
     group
 
-/-- Applying `twistedMap G` to the vertex conjugator `treeTwist F` and multiplying by `treeTwist G`
-gives the vertex conjugator `treeTwist (G.comp F)` of the composite. -/
+/-- Applying {lean}`twistedMap G` to the vertex conjugator {lean}`treeTwist F` and multiplying by
+{lean}`treeTwist G` gives the vertex conjugator {lean}`treeTwist (G.comp F)` of the composite. -/
 theorem twistedMap_treeTwist (G : TwistedHom 𝔹 ℂ) (F : TwistedHom 𝔸 𝔹) (T : Γ.SpanningTree)
     (v₀ v : Γ.V) :
     twistedMap G T v₀ (treeTwist F T v₀ v) * treeTwist G T v₀ v = treeTwist (G.comp F) T v₀ v := by
@@ -550,8 +579,9 @@ theorem twistedMap_treeTwist (G : TwistedHom 𝔹 ℂ) (F : TwistedHom 𝔸 𝔹
     twistedMap G T v₀ (twistedMap F T v₀ z) = twistedMap (G.comp F) T v₀ z :=
   DFunLike.congr_fun (twistedMap_comp_twistedMap G F T v₀) z
 
-/-- A twisted isomorphism of pre-graphs of groups over the identity of `Γ` induces an isomorphism
-`π₁(𝔸, T.darts) ≃* π₁(𝔹, T.darts)` for any spanning tree `T` and base vertex `v₀`. -/
+/-- A twisted isomorphism of pre-graphs of groups over the identity of {lean}`Γ` induces an
+isomorphism between {lean}`𝔸.π₁Tree T.darts` and {lean}`𝔹.π₁Tree T.darts` for any spanning tree
+{lean}`T` and base vertex {lean}`v₀`. -/
 noncomputable def twistedMapEquiv (F : TwistedIso 𝔸 𝔹) (T : Γ.SpanningTree) (v₀ : Γ.V) :
     𝔸.π₁Tree T.darts ≃* 𝔹.π₁Tree T.darts :=
   MonoidHom.toMulEquiv (twistedMap F.toTwistedHom T v₀) (twistedMap F.symm.toTwistedHom T v₀)
@@ -597,7 +627,7 @@ section Degenerate
 
 variable (𝔸 T)
 
-/-- Over a graph with a single vertex and no edges, `π₁(𝔸, T)` is the vertex group. -/
+/-- Over a graph with a single vertex and no edges, $`\pi_1(\mathbb{A}, T)` is the vertex group. -/
 def vertexEquivOfIsEmpty [Unique Γ.V] [IsEmpty Γ.E] : 𝔸.vertexGroup default ≃* π₁Tree 𝔸 T :=
   (GraphOfGroups.π₁Tree.vertexEquivOfIsEmpty (𝔸.toGraphOfGroups isEmptyElim) T).trans
     (equivOfGraphOfGroups (𝔸.toGraphOfGroups isEmptyElim) T)
@@ -614,9 +644,9 @@ def vertexEquivOfIsEmpty [Unique Γ.V] [IsEmpty Γ.E] : 𝔸.vertexGroup default
     (vertexEquivOfIsEmpty 𝔸 T).symm (of T default a) = a :=
   (MulEquiv.symm_apply_eq _).2 (vertexEquivOfIsEmpty_apply 𝔸 T a).symm
 
-/-- With trivial edge groups and a reversal-closed set `T` of darts, `π₁(𝔸, T)` is the free
-product of the vertex groups and of the free group on the darts of an orientation `O` outside
-`T`. -/
+/-- With trivial edge groups and a reversal-closed set {lean}`T` of darts, $`\pi_1(\mathbb{A}, T)`
+is the free product of the vertex groups and of the free group on the darts of an orientation
+{lean}`O` outside {lean}`T`. -/
 noncomputable def equivCoprodFreeGroup [∀ y, Subsingleton (𝔸.edgeGroup y)] {O : Set Γ.E}
     (hO : Γ.IsOrientation O) (hT : ∀ e ∈ T, Γ.rev e ∈ T) :
     π₁Tree 𝔸 T ≃* Monoid.Coprod (Monoid.CoprodI 𝔸.vertexGroup) (FreeGroup ↥(O \ T)) :=
@@ -658,8 +688,8 @@ theorem equivCoprodFreeGroup_edge_eq_dartWord [∀ y, Subsingleton (𝔸.edgeGro
   rw [MulEquiv.symm_apply_eq]
   exact (equivCoprodFreeGroup_edge 𝔸 T hO hT e.property).symm
 
-/-- When all vertex groups of `𝔸` are trivial, `π₁(𝔸, T)` is isomorphic to the fundamental group
-of the trivial graph of groups `GraphOfGroups.trivial Γ`. -/
+/-- When all vertex groups of {lean}`𝔸` are trivial, $`\pi_1(\mathbb{A}, T)` is isomorphic to the
+fundamental group of the trivial graph of groups {lean}`GraphOfGroups.trivial Γ`. -/
 private def equivTrivial [∀ v, Subsingleton (𝔸.vertexGroup v)] :
     π₁Tree 𝔸 T ≃* (GraphOfGroups.trivial Γ).π₁Tree T :=
   MonoidHom.toMulEquiv
@@ -678,8 +708,8 @@ private def equivTrivial [∀ v, Subsingleton (𝔸.vertexGroup v)] :
       GraphOfGroups.π₁Tree.edge (𝔸 := GraphOfGroups.trivial Γ) T e := by
   simp [equivTrivial]
 
-/-- A pre-graph of groups with trivial vertex groups, relative to a reversal-closed set `T` of
-darts, has fundamental group free on the darts of `O \ T` for any orientation `O`. -/
+/-- A pre-graph of groups with trivial vertex groups, relative to a reversal-closed set {lean}`T` of
+darts, has fundamental group free on the darts of {lean}`O \ T` for any orientation {lean}`O`. -/
 noncomputable def equivFreeGroup [∀ v, Subsingleton (𝔸.vertexGroup v)] {O : Set Γ.E}
     (hO : Γ.IsOrientation O) (hT : ∀ e ∈ T, Γ.rev e ∈ T) :
     π₁Tree 𝔸 T ≃* FreeGroup ↥(O \ T) :=
@@ -703,8 +733,9 @@ theorem equivFreeGroup_edge_eq_dartWord [∀ v, Subsingleton (𝔸.vertexGroup v
   rw [MulEquiv.symm_apply_eq]
   exact (equivFreeGroup_edge 𝔸 T hO hT x.property).symm
 
-/-- When every geometric edge meets `T` (in particular, when `Γ` is a tree and `T` is the set of
-all darts), `π₁(𝔸, T)` is generated by the images of the vertex groups. -/
+/-- When every geometric edge meets {lean}`T` (in particular, when {lean}`Γ` is a tree and {lean}`T`
+is the set of all darts), $`\pi_1(\mathbb{A}, T)` is generated by the images of the vertex groups.
+-/
 theorem iSup_range_of_eq_top (hT : ∀ e, e ∈ T ∨ Γ.rev e ∈ T) :
     (⨆ v, (of (𝔸 := 𝔸) T v).range) = ⊤ := by
   have hedge : ∀ e : Γ.E, (edge (𝔸 := 𝔸) T e) = 1 := fun e =>

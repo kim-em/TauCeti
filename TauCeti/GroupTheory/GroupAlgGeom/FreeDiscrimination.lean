@@ -11,63 +11,67 @@ public import TauCeti.GroupTheory.FreeGroup.CSA
 public import TauCeti.GroupTheory.GroupAlgGeom.AlgebraicSet
 import Mathlib.GroupTheory.CoprodI
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free `G`-groups are discriminated by `G`
+# Free $`G`-groups are discriminated by $`G`
 
-Let `G` be a nonabelian CSA group with the big powers property, for instance a nonabelian free
-group or, more generally, a nonabelian fully residually free group. Then the free `G`-group
-`G[X] = G ∗ F(X)` is discriminated by `G` over `G`: any finitely many nonidentity elements of
-`G[X]` survive under one homomorphism `G[X] →* G` fixing `G`. This complements the
-discrimination of extensions of centralizers of `G` by their retractions onto `G`.
+Let $`G` be a nonabelian CSA group with the big powers property, for instance a nonabelian free
+group or, more generally, a nonabelian fully residually free group. Then the free $`G`-group
+$`G[X] = G * F(X)` is discriminated by $`G` over $`G`: any finitely many nonidentity elements of
+$`G[X]` survive under one homomorphism from $`G[X]` to $`G` fixing $`G`. This complements the
+discrimination of extensions of centralizers of $`G` by their retractions onto $`G`.
 
-The discriminating homomorphisms send each variable `x` to a conjugate `c x * u ^ k * (c x)⁻¹`
-of a large power of one fixed element `u ≠ 1`. For nonempty `X` the group `G` must be
-nonabelian: a homomorphism to the trivial group kills the variables, and a homomorphism to a
-nontrivial commutative group kills the commutator of a variable with a nontrivial coefficient,
-which is nontrivial in `G[X]`. (For empty `X`, `G[X] ≅ G` is discriminated by any `G`.) More
-generally, the coefficient group may embed into a
-nonabelian CSA BP target `H`, and the same construction discriminates `G[X]` by `H` over that
-embedding.
+The discriminating homomorphisms send each variable $`x` to a conjugate
+$`c(x) \cdot u^k \cdot c(x)^{-1}` of a large power of one fixed element $`u \ne 1`. For nonempty
+$`X` the group $`G` must be nonabelian: a homomorphism to the trivial group kills the variables, and
+a homomorphism to a nontrivial commutative group kills the commutator of a variable with a
+nontrivial coefficient, which is nontrivial in $`G[X]`. (For empty $`X`, $`G[X] \cong G` is
+discriminated by any $`G`.) More generally, the coefficient group may embed into a nonabelian CSA BP
+target $`H`, and the same construction discriminates $`G[X]` by $`H` over that embedding.
 
 Discrimination implies separation, so in all these cases the radical of the empty system is
-trivial: no nontrivial equation of `G[X]` vanishes at every point of `G^X` (of `H^X` for an
-embedding into `H`).
+trivial: no nontrivial equation of $`G[X]` vanishes at every point of $`G^X` (of $`H^X` for an
+embedding into $`H`).
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_injective`: `G[X]` is discriminated over `G` by
-  any nonabelian CSA BP target receiving an injective coefficient map from `G`.
-* `TauCeti.GroupAlgGeom.GX.I_univ_eq_bot_of_injective`,
-  `TauCeti.GroupAlgGeom.GX.I_univ_eq_bot_of_isFreeGroup`: hence the radical `Rad_H(∅) = I_H(H^X)`
-  of the empty system over such a target `H` is trivial; in particular `Rad_F(∅) = I_F(F^X)` is
-  trivial over a nonabelian free group `F`.
-* `TauCeti.GroupAlgGeom.GX.isDiscriminatedBy`: for a nonabelian CSA group `G` with the big
-  powers property, `G[X]` is discriminated by `G` over `G`.
-* `TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_isFreeGroup`: for a nonabelian free group `F`,
-  `F[X]` is discriminated by `F` over `F`.
-* `TauCeti.GroupAlgGeom.isDiscriminatedBy_freeGroupMap`: a free group `F(A)` is discriminated by
-  a free factor `F(s)` of rank at least two over `F(s)`, being the free `F(s)`-group on the
-  letters outside `s`.
+* {forward}`TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_injective`: $`G[X]` is discriminated over
+  $`G` by any nonabelian CSA BP target receiving an injective coefficient map from $`G`.
+* {forward}`TauCeti.GroupAlgGeom.GX.I_univ_eq_bot_of_injective`,
+  {forward}`TauCeti.GroupAlgGeom.GX.I_univ_eq_bot_of_isFreeGroup`: hence the radical
+  $`\operatorname{Rad}_H(\emptyset) = I_H(H^X)` of the empty system over such a target $`H` is
+  trivial; in particular $`\operatorname{Rad}_F(\emptyset) = I_F(F^X)` is trivial over a nonabelian
+  free group $`F`.
+* {forward}`TauCeti.GroupAlgGeom.GX.isDiscriminatedBy`: for a nonabelian CSA group $`G` with the big
+  powers property, $`G[X]` is discriminated by $`G` over $`G`.
+* {forward}`TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_isFreeGroup`: for a nonabelian free group
+  $`F`, $`F[X]` is discriminated by $`F` over $`F`.
+* {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_freeGroupMap`: a free group $`F(A)` is
+  discriminated by a free factor $`F(s)` of rank at least two over $`F(s)`, being the free
+  $`F(s)`-group on the letters outside $`s`.
 
 ## Implementation notes
 
-An element of `G[X]` is the product of a reduced word in the free product of `G` with one
-infinite cyclic factor for each variable (Mathlib's `Monoid.CoprodI.Word`). Under
-`x ↦ c x * u ^ k * (c x)⁻¹` the word becomes an alternating product
-`g * u ^ (k * e₁) * s₁ * ⋯ * u ^ (k * eₙ) * sₙ` whose separators are
-`sᵢ = (c xᵢ)⁻¹ * hᵢ * c xᵢ₊₁` for `i < n`, with final separator
-`sₙ = (c xₙ)⁻¹ * hₙ`. For `i < n`, `hᵢ` is the coefficient letter between the `i`-th and the
-`(i + 1)`-th variable letters, or `1` if they are adjacent; `hₙ` is the trailing coefficient or `1`.
-The conjugators `c x` are chosen among the powers of an element `v` outside the centralizer
-`C_G(u)` so that no separator except possibly the last lies in `C_G(u)`. This is possible because
-each condition excludes at most one left coset of `C_G(u)`, while distinct powers of `v` lie in
-distinct cosets. The big powers property for alternating products
-(`Group.IsBP.exists_forall_mul_prod_ne_one`) then keeps the product nontrivial for all large `k`.
+An element of $`G[X]` is the product of a reduced word in the free product of $`G` with one infinite
+cyclic factor for each variable (Mathlib's {name}`Monoid.CoprodI.Word`). Under
+$`x \mapsto c(x) \cdot u^k \cdot c(x)^{-1}` the word becomes an alternating product
+$`g \cdot u^{k \cdot e_1} \cdot s_1 \cdot \cdots \cdot u^{k \cdot e_n} \cdot s_n` whose separators
+are $`s_i = c(x_i)^{-1} \cdot h_i \cdot c(x_{i+1})` for $`i < n`, with final separator
+$`s_n = c(x_n)^{-1} \cdot h_n`. For $`i < n`, $`h_i` is the coefficient letter between the $`i`-th
+and the $`(i + 1)`-th variable letters, or $`1` if they are adjacent; $`h_n` is the trailing
+coefficient or $`1`. The conjugators $`c(x)` are chosen among the powers of an element $`v` outside
+the centralizer $`C_G(u)` so that no separator except possibly the last lies in $`C_G(u)`. This is
+possible because each condition excludes at most one left coset of $`C_G(u)`, while distinct powers
+of $`v` lie in distinct cosets. The big powers property for alternating products
+({name}`Group.IsBP.exists_forall_mul_prod_ne_one`) then keeps the product nontrivial for all large
+$`k`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.4 (the radical) and §2.5.
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §1.10 and §2.
@@ -85,10 +89,10 @@ universe u v t
 
 variable {G : Type u} {X : Type v} [Group G]
 
-/-! ### `G[X]` as a free product of `G` and one infinite cyclic group per variable -/
+/-! ### $`G[X]` as a free product of $`G` and one infinite cyclic group per variable -/
 
-/-- The factors of `G[X]` as an indexed free product: `G` at `none`, and an infinite cyclic group
-at `some x` for each variable `x`. -/
+/-- The factors of $`G[X]` as an indexed free product: {lean}`G` at {name}`none`, and an infinite
+cyclic group at {forward_lean}`some x` for each variable $`x`. -/
 private abbrev Factor (G : Type u) (X : Type v) : Option X → Type u
   | none => G
   | some _ => ULift.{u} (Multiplicative ℤ)
@@ -100,14 +104,14 @@ private instance instGroupFactor : ∀ o, Group (Factor G X o)
 /-- A letter of a reduced word in the free product of the factors. -/
 private abbrev Letter (G : Type u) (X : Type v) : Type (max u v) := Σ o, Factor G X o
 
-/-- The homomorphism from the indexed free product onto `G[X]`. -/
+/-- The homomorphism from the indexed free product onto $`G[X]`. -/
 private def ofCoprodI : CoprodI (Factor G X) →* GX G X :=
   CoprodI.lift fun
     | none => Coprod.inl
     | some x => Coprod.inr.comp
         ((zpowersHom (FreeGroup X) (FreeGroup.of x)).comp MulEquiv.ulift.toMonoidHom)
 
-/-- The inverse of `ofCoprodI`. -/
+/-- The inverse of {name}`ofCoprodI`. -/
 private def toCoprodI : GX G X →* CoprodI (Factor G X) :=
   Coprod.lift (CoprodI.of (M := Factor G X) (i := none) : G →* CoprodI (Factor G X))
     (FreeGroup.lift fun x => CoprodI.of (i := some x) (ULift.up (Multiplicative.ofAdd 1)))
@@ -135,7 +139,7 @@ private theorem ofCoprodI_toCoprodI (w : GX G X) : ofCoprodI (toCoprodI w) = w :
 private def wordProd (L : List (Letter G X)) : CoprodI (Factor G X) :=
   (L.map fun l => CoprodI.of l.2).prod
 
-/-! ### Evaluating a word at conjugates of powers of `u` -/
+/-! ### Evaluating a word at conjugates of powers of $`u` -/
 
 /-- The product of the coefficient letters at the start of a list, up to its first variable
 letter. -/
@@ -146,15 +150,15 @@ private def lead : List (Letter G X) → G
 
 variable {H : Type t} [Group H] (c : X → H)
 
-/-- The conjugator `c x` of the first variable letter `x` of a list, or `1` if there is none. -/
+/-- The conjugator $`c(x)` of the first variable letter $`x` of a list, or $`1` if there is none. -/
 private def nextConj : List (Letter G X) → H
   | [] => 1
   | ⟨none, _⟩ :: L => nextConj L
   | ⟨some x, _⟩ :: _ => c x
 
-/-- The exponents of the variable letters of a list, paired with the separators that follow
-after evaluation at `x ↦ c x * u ^ k * (c x)⁻¹`: `(c x)⁻¹ * ι h * c x'` between variable
-letters, and `(c x)⁻¹ * ι h` after the last variable letter. -/
+/-- The exponents of the variable letters of a list, paired with the separators that follow after
+evaluation at $`x \mapsto c(x) \cdot u^k \cdot c(x)^{-1}`: $`c(x)^{-1} \cdot \iota(h) \cdot c(x')`
+between variable letters, and $`c(x)^{-1} \cdot \iota(h)` after the last variable letter. -/
 private def pairs (ι : G →* H) : List (Letter G X) → List (ℤ × H)
   | [] => []
   | ⟨none, _⟩ :: L => pairs ι L
@@ -162,8 +166,8 @@ private def pairs (ι : G →* H) : List (Letter G X) → List (ℤ × H)
 
 variable (ι : G →* H) (u : H)
 
-/-- Evaluation of a word at the conjugates `c x * u ^ k * (c x)⁻¹` is an alternating product of
-powers of `u ^ k` and separators. -/
+/-- Evaluation of a word at the conjugates $`c(x) \cdot u^k \cdot c(x)^{-1}` is an alternating
+product of powers of $`u^k` and separators. -/
 private theorem eval_ofCoprodI_wordProd (k : ℕ) (L : List (Letter G X)) :
     eval ι (fun x => c x * u ^ k * (c x)⁻¹) (ofCoprodI (wordProd L)) =
       ι (lead L) * nextConj c L *
@@ -207,7 +211,7 @@ private theorem exists_of_mem_pairs {L : List (Letter G X)} {p : ℤ × H} (hp :
         exact ⟨x, m, List.mem_cons_of_mem _ hm, h⟩
 
 /-- In a reduced word whose conjugators separate distinct variable letters and conjugate the
-coefficient letters out of `C_H(u)`, no separator except possibly the last lies in `C_H(u)`. -/
+coefficient letters out of $`C_H(u)`, no separator except possibly the last lies in $`C_H(u)`. -/
 private theorem isChain_pairs {L : List (Letter G X)} (hL : L.IsChain fun l l' => l.1 ≠ l'.1)
     (hc : ∀ (x x' : X) (m : Factor G X (some x)) (m' : Factor G X (some x')) (h : G),
       (⟨some x, m⟩ : Letter G X) ∈ L → (⟨some x', m'⟩ : Letter G X) ∈ L →
@@ -236,7 +240,7 @@ private theorem isChain_pairs {L : List (Letter G X)} (hL : L.IsChain fun l l' =
 /-! ### Discrimination -/
 
 open scoped Classical in
-/-- The reduced word of an element of `G[X]` in the free product of the factors. -/
+/-- The reduced word of an element of $`G[X]` in the free product of the factors. -/
 private noncomputable def word (w : GX G X) : CoprodI.Word (Factor G X) :=
   CoprodI.Word.equiv (toCoprodI w)
 
@@ -247,8 +251,9 @@ private theorem ofCoprodI_wordProd_word (w : GX G X) :
   have : wordProd (word w).toList = CoprodI.Word.equiv.symm (word w) := rfl
   rw [this, word, Equiv.symm_apply_apply, ofCoprodI_toCoprodI]
 
-/-- A nonidentity element of `G[X]` survives under `x ↦ c x * u ^ k * (c x)⁻¹` for all large `k`,
-provided the conjugators satisfy the separation conditions on the letters of its reduced word. -/
+/-- A nonidentity element of $`G[X]` survives under $`x \mapsto c(x) \cdot u^k \cdot c(x)^{-1}` for
+all large $`k`, provided the conjugators satisfy the separation conditions on the letters of its
+reduced word. -/
 private theorem exists_forall_eval_ne_one (hι : Function.Injective ι) (hBP : IsBP H)
     (hH : IsCSA H) (hu : u ≠ 1)
     {w : GX G X} (hw : w ≠ 1)
@@ -275,8 +280,9 @@ private theorem exists_forall_eval_ne_one (hι : Function.Injective ι) (hBP : I
       ((isChain_pairs c ι u (word w).chain_ne hc).imp fun p _ hp h => absurd h hp)
     exact ⟨N, fun k hk => by rw [← hW, eval_ofCoprodI_wordProd]; exact hN k hk⟩
 
-/-- If the coefficient group embeds into a nonabelian CSA group `H` with the big powers
-property, the free `G`-group `G[X]` is discriminated by `H` over that coefficient embedding. -/
+/-- If the coefficient group embeds into a nonabelian CSA group {lean}`H` with the big powers
+property, the free {lean}`G`-group $`G[X]` is discriminated by {lean}`H` over that coefficient
+embedding. -/
 theorem isDiscriminatedBy_of_injective (hι : Function.Injective ι)
     (hBP : IsBP H) (hH : IsCSA H) (hab : ¬IsMulCommutative H) :
     IsDiscriminatedBy (Coprod.inl : G →* GX G X) ι := by
@@ -304,42 +310,45 @@ theorem isDiscriminatedBy_of_injective (hι : Function.Injective ι)
   exact ⟨evalGHom ι fun x => c x * u ^ (S.sup N) * (c x)⁻¹,
     fun w hw => by rw [coe_evalGHom]; exact hN w hw _ (Finset.le_sup hw)⟩
 
-/-- **Free `G`-groups are discriminated by `G`.** Let `G` be a nonabelian CSA group with the big
-powers property. Then `G[X]` is discriminated by `G` over `G`: any finitely many nonidentity
-elements of `G[X]` survive under one homomorphism `G[X] →* G` fixing `G`. -/
+/-- *Free {lean}`G`-groups are discriminated by {lean}`G`.* Let {lean}`G` be a nonabelian CSA group
+with the big powers property. Then $`G[X]` is discriminated by {lean}`G` over {lean}`G`: any
+finitely many nonidentity elements of $`G[X]` survive under one homomorphism from $`G[X]` to $`G`
+fixing {lean}`G`. -/
 theorem isDiscriminatedBy (hBP : IsBP G) (hG : IsCSA G) (hab : ¬IsMulCommutative G) :
     IsDiscriminatedBy (Coprod.inl : G →* GX G X) (.id G) :=
   isDiscriminatedBy_of_injective (.id G) Function.injective_id hBP hG hab
 
-/-- **Free `F`-groups over a nonabelian free group are discriminated by it.** For a nonabelian
-free group `F`, the free `F`-group `F[X]` is discriminated by `F` over `F`. -/
+/-- *Free {lean}`F`-groups over a nonabelian free group are discriminated by it.* For a nonabelian
+free group {lean}`F`, the free {lean}`F`-group $`F[X]` is discriminated by {lean}`F` over {lean}`F`.
+-/
 theorem isDiscriminatedBy_of_isFreeGroup {F : Type u} [Group F] [IsFreeGroup F]
     (hF : ¬IsMulCommutative F) :
     IsDiscriminatedBy (Coprod.inl : F →* GX F X) (.id F) :=
   isDiscriminatedBy IsFreeGroup.isBP IsFreeGroup.isCSA hF
 
-/-- **The radical of the empty system is trivial.** If the coefficient group embeds into a
-nonabelian CSA group `H` with the big powers property, the only equation of `G[X]` satisfied by
-every point of `H^X` is `1`: the ideal of all of `H^X`, which is the radical `Rad_H(∅)` of the
-empty system (`TauCeti.GroupAlgGeom.Rad_empty`), is trivial. -/
+/-- *The radical of the empty system is trivial.* If the coefficient group embeds into a nonabelian
+CSA group {lean}`H` with the big powers property, the only equation of $`G[X]` satisfied by every
+point of $`H^X` is $`1`: the ideal of all of $`H^X`, which is the radical
+$`\operatorname{Rad}_H(\emptyset)` of the empty system ({name}`TauCeti.GroupAlgGeom.Rad_empty`), is
+trivial. -/
 theorem I_univ_eq_bot_of_injective (hι : Function.Injective ι) (hBP : IsBP H) (hH : IsCSA H)
     (hab : ¬IsMulCommutative H) : I ι (Set.univ : Set (X → H)) = ⊥ :=
   isSeparatedBy_inl_iff_I_univ_eq_bot.1
     (isDiscriminatedBy_of_injective ι hι hBP hH hab).isSeparatedBy
 
-/-- **The radical of the empty system over a nonabelian free group is trivial.** For a nonabelian
-free group `F` and any set of variables `X`, the only equation of `F[X]` satisfied by every point
-of `F^X` is `1`, so `Rad(∅) = I(F^X)` is trivial. -/
+/-- *The radical of the empty system over a nonabelian free group is trivial.* For a nonabelian free
+group {lean}`F` and any set of variables {lean}`X`, the only equation of $`F[X]` satisfied by every
+point of $`F^X` is $`1`, so $`\operatorname{Rad}(\emptyset) = I(F^X)` is trivial. -/
 theorem I_univ_eq_bot_of_isFreeGroup {F : Type u} [Group F] [IsFreeGroup F]
     (hF : ¬IsMulCommutative F) : I (.id F) (Set.univ : Set (X → F)) = ⊥ :=
   I_univ_eq_bot_of_injective (.id F) Function.injective_id IsFreeGroup.isBP IsFreeGroup.isCSA hF
 
 end GX
 
-/-- **A free group is discriminated by a free factor of rank at least two.** For a set `s` of at
-least two letters of `A`, the free group `F(A)` is discriminated by its free factor `F(s)` over
-`F(s)`. Rank two is needed: for `A = {a, b}` and `s = {a}`, the commutator `[a, b]` dies under
-every homomorphism to `F(s) ≅ ℤ`. -/
+/-- *A free group is discriminated by a free factor of rank at least two.* For a set {lean}`s` of at
+least two letters of {lean}`A`, the free group $`F(A)` is discriminated by its free factor $`F(s)`
+over $`F(s)`. Rank two is needed: for $`A = \{a, b\}` and $`s = \{a\}`, the commutator $`[a, b]`
+dies under every homomorphism to $`F(s) \cong \mathbb{Z}`. -/
 theorem isDiscriminatedBy_freeGroupMap {A : Type*} {s : Set A} (hs : s.Nontrivial) :
     IsDiscriminatedBy (FreeGroup.map ((↑) : s → A)) (.id (FreeGroup s)) := by
   classical

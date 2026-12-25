@@ -15,6 +15,9 @@ public import TauCeti.Algebra.GroupAction.Trivial
 import TauCeti.Algebra.BigOperators.GroupWithZero.Finset
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.GroupTheory.FiniteAbelian.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of equivariant characters
@@ -22,14 +25,14 @@ import Mathlib.GroupTheory.FiniteAbelian.Duality
 Equivariant characters into a commutative group form a subgroup of ordinary monoid
 homomorphisms under pointwise multiplication. This supplies the domain of character
 transgression, whose kernel describes which characters extend to a group extension.
-The subgroup needs only a `MulOneClass` source with scalar multiplication. Identifying it
-with the bundled equivariant homomorphisms `M →*[G] A` needs a monoid source with a
-distributive action.
+The subgroup needs only a {name}`MulOneClass` source with scalar multiplication. Identifying it
+with the bundled equivariant homomorphisms {name}`MulDistribMulActionHom` needs a monoid source
+with a distributive action.
 
-We use a subgroup because Mathlib's `One` on equivariant endomorphisms is the
+We use a subgroup because Mathlib's {name}`One` on equivariant endomorphisms is the
 identity map, rather than the constant character required by pointwise multiplication.
 
-Finally, `TauCeti.natCard_additive_equivariantCharacterSubgroup_rootsOfUnity` counts the
+Finally, {forward}`TauCeti.natCard_additive_equivariantCharacterSubgroup_rootsOfUnity` counts the
 equivariant characters of a product of groups of roots of unity under the trivial action, over a
 commutative monoid with enough roots of unity.
 -/
@@ -44,7 +47,7 @@ section SMul
 
 variable [MulOneClass M] [SMul G M]
 
-/-- The pointwise group of equivariant characters into `A`. -/
+/-- The pointwise group of equivariant characters into {lean}`A`. -/
 def equivariantCharacterSubgroup : Subgroup (M →* A) where
   carrier := {χ | ∀ (g : G) (m : M), χ (g • m) = g • χ m}
   one_mem' := by simp
@@ -84,8 +87,9 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable (k G : Type) [CommMonoid k] [Monoid G]
 
-/-- When each `n i` is nonzero and `k` has enough `∏ i, n i`-th roots of unity, the group
-of equivariant `kˣ`-valued characters of `∏ i, μ_{n i}` has `∏ i, n i` elements. -/
+/-- When each $`n(i)` is nonzero and {lean}`k` has enough {lean}`∏ i, n i`-th roots of unity, the
+group of equivariant $`k^x`-valued characters of $`\prod_i \mu_{n(i)}` has {lean}`∏ i, n i`
+elements. -/
 theorem natCard_additive_equivariantCharacterSubgroup_rootsOfUnity {ι : Type} [Fintype ι]
     (n : ι → ℕ) [∀ i, NeZero (n i)] [HasEnoughRootsOfUnity k (∏ i, n i)] :
     Nat.card (Additive (equivariantCharacterSubgroup G (∀ i, rootsOfUnity (n i) k) kˣ)) =

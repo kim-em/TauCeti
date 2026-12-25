@@ -8,22 +8,26 @@ module
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
 import TauCeti.Algebra.Group.Subgroup.TupleInduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction on tuples of words by triple products
 
 This file proves an induction principle for finite tuples of elements of a free group. A property
-holds for all tuples if it holds for the tuples whose entries are `1` or a generator, and if it
-passes from the concatenation of three tuples `a`, `b`, `c` of the same length to the tuple
-`a * b⁻¹ * c`. It is the case of the generators in `Subgroup.closure_tuple_induction`.
+holds for all tuples if it holds for the tuples whose entries are $`1` or a generator, and if it
+passes from the concatenation of three tuples $`a`, $`b`, $`c` of the same length to the tuple
+$`a \cdot b^{-1} \cdot c`. It is the case of the generators in
+{name}`Subgroup.closure_tuple_induction`.
 
 ## Main declarations
 
-* `FreeGroup.tuple_induction`: the induction principle.
+* {forward}`FreeGroup.tuple_induction`: the induction principle.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   Theorem VIII.4.1.
 -/
 
@@ -31,9 +35,9 @@ public section
 
 namespace FreeGroup
 
-/-- **Induction on tuples of words by triple products.** A property of finite tuples of words holds
-for all tuples if it holds for the tuples whose entries are `1` or a generator, and if it passes
-from the concatenation of `a`, `b` and `c` to `a * b⁻¹ * c`. -/
+/-- *Induction on tuples of words by triple products.* A property of finite tuples of words holds
+for all tuples if it holds for the tuples whose entries are $`1` or a generator, and if it passes
+from the concatenation of $`a`, $`b` and $`c` to $`a \cdot b^{-1} \cdot c`. -/
 @[elab_as_elim]
 theorem tuple_induction {α : Type*} {P : ∀ {m : ℕ}, (Fin m → FreeGroup α) → Prop}
     (base : ∀ {m : ℕ} (g : Fin m → Option α), P fun i ↦ (g i).elim 1 of)

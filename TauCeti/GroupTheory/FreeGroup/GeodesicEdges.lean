@@ -14,44 +14,52 @@ set_option doc.verso true
 /-!
 # Geodesic edges in the Cayley tree of a free group
 
-The Cayley graph of `FreeGroup α` with respect to the free generators is a tree. We record an
-edge as a pair `(y, a) : FreeGroup α × α`, standing for the edge joining `y` and `y * of a`; left
-multiplication by `g` acts on edges by `(y, a) ↦ (g * y, a)`. The finite set
-`FreeGroup.geodesicEdges g` consists of the edges of the geodesic from `1` to `g`; reading the
-reduced word of `g` letter by letter traverses them in order.
+The Cayley graph of the free group {name}`FreeGroup` on $`\alpha` with respect to the free
+generators is a tree. We record an edge as a pair
+$`(y, a) \in \operatorname{FreeGroup}(\alpha) \times \alpha`, standing for the edge joining $`y` and
+$`y \cdot \operatorname{of}(a)`; left multiplication by $`g` acts on edges by
+$`(y, a) \mapsto (g y, a)`. The finite set {forward}`FreeGroup.geodesicEdges` of $`g` consists of
+the edges of the geodesic from $`1` to $`g`; reading the reduced word of $`g` letter by letter
+traverses them in order.
 
-The assignment `g ↦ geodesicEdges g` is Haagerup's cocycle with values in the finite sets of
-edges under symmetric difference:
+The assignment $`g \mapsto \operatorname{geodesicEdges}(g)` is Haagerup's cocycle with values in
+the finite sets of edges under symmetric difference:
 
-`geodesicEdges (g * h) = geodesicEdges g ∆ g • geodesicEdges h`.
+$`\operatorname{geodesicEdges}(g h) = \operatorname{geodesicEdges}(g) \mathbin{\triangle} g \cdot \operatorname{geodesicEdges}(h)`.
 
-Consequently `geodesicEdges (g⁻¹ * h)` is the translate by `g⁻¹` of
-`geodesicEdges g ∆ geodesicEdges h`, so the word metric of the free group is a symmetric-difference
-metric, and any multiplicative weight on letters is a product over a symmetric difference. With
-the Schur product theorem this gives Haagerup's positive-definite functions on free groups: for
-real weights `ρ a ∈ [-1, 1]`, the function sending `g` to the product of `ρ` over the letters of
-the reduced word of `g` is positive definite, and in particular so is `g ↦ r ^ ‖g‖` for
-`|r| ≤ 1`, where `‖g‖` is the word length `FreeGroup.norm g`.
+Consequently $`\operatorname{geodesicEdges}(g^{-1} h)` is the translate by $`g^{-1}` of
+$`\operatorname{geodesicEdges}(g) \mathbin{\triangle} \operatorname{geodesicEdges}(h)`, so the word
+metric of the free group is a symmetric-difference metric, and any multiplicative weight on
+letters is a product over a symmetric difference. With the Schur product theorem this gives
+Haagerup's positive-definite functions on free groups: for real weights $`\rho(a) \in [-1, 1]`,
+the function sending $`g` to the product of $`\rho` over the letters of the reduced word of $`g`
+is positive definite, and in particular so is $`g \mapsto r^{\|g\|}` for $`|r| \le 1`, where
+$`\|g\|` is the word length {name}`FreeGroup.norm` of $`g`.
 
 ## Main declarations
 
-* `FreeGroup.geodesicEdges`: the edges of the geodesic from `1` to `g` in the Cayley tree.
-* `FreeGroup.geodesicEdges_mul_of`: multiplying by a generator toggles one edge.
-* `FreeGroup.geodesicEdges_mul`: the cocycle identity.
-* `FreeGroup.geodesicEdges_inv_mul`: the edges of the geodesic from `g` to `h`, moved to `1`.
-* `FreeGroup.prod_geodesicEdges` and `FreeGroup.card_geodesicEdges`: products over geodesic
-  edges are products over the letters of the reduced word, and `#(geodesicEdges g) = norm g`.
-* `FreeGroup.card_symmDiff_geodesicEdges`: `#(geodesicEdges g ∆ geodesicEdges h) = norm (g⁻¹ * h)`.
-* `FreeGroup.geodesicEdges_subset_iff` and `FreeGroup.mem_geodesicEdges_iff`: a vertex, or an
-  edge, lies on the geodesic from `1` to `g` exactly when it (each endpoint) satisfies the
-  equality case of the triangle inequality for the word metric.
-* `FreeGroup.posSemidef_prod_map_toWord_inv_mul` and `FreeGroup.posSemidef_pow_norm_inv_mul`:
-  Haagerup's positive-definite functions on free groups.
+* {forward}`FreeGroup.geodesicEdges`: the edges of the geodesic from $`1` to $`g` in the Cayley
+  tree.
+* {forward}`FreeGroup.geodesicEdges_mul_of`: multiplying by a generator toggles one edge.
+* {forward}`FreeGroup.geodesicEdges_mul`: the cocycle identity.
+* {forward}`FreeGroup.geodesicEdges_inv_mul`: the edges of the geodesic from $`g` to $`h`, moved
+  to $`1`.
+* {forward}`FreeGroup.prod_geodesicEdges` and {forward}`FreeGroup.card_geodesicEdges`: products
+  over geodesic edges are products over the letters of the reduced word, and
+  $`\#\operatorname{geodesicEdges}(g) = \operatorname{norm}(g)`.
+* {forward}`FreeGroup.card_symmDiff_geodesicEdges`:
+  $`\#(\operatorname{geodesicEdges}(g) \mathbin{\triangle} \operatorname{geodesicEdges}(h)) = \operatorname{norm}(g^{-1} h)`.
+* {forward}`FreeGroup.geodesicEdges_subset_iff` and {forward}`FreeGroup.mem_geodesicEdges_iff`: a
+  vertex, or an edge, lies on the geodesic from $`1` to $`g` exactly when it (each endpoint)
+  satisfies the equality case of the triangle inequality for the word metric.
+* {forward}`FreeGroup.posSemidef_prod_map_toWord_inv_mul` and
+  {forward}`FreeGroup.posSemidef_pow_norm_inv_mul`: Haagerup's positive-definite functions on free
+  groups.
 
 ## References
 
-* U. Haagerup, _An example of a non nuclear C_-algebra, which has the metric approximation
-  property*, Invent. Math. 50 (1979), 279–293.
+* U. Haagerup, _An example of a non nuclear C\*-algebra, which has the metric approximation
+  property_, Invent. Math. 50 (1979), 279–293.
 * C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Examples 16.1.2.
 -/
 

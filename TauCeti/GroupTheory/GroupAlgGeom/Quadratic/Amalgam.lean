@@ -10,54 +10,64 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Surface
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Sum
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of a standard quadratic equation with coefficients as a surface amalgam
 
-Let `S` be the standard quadratic equation
-`[x₁, y₁] ⋯ [xₙ, yₙ] z₁⁻¹ c₁ z₁ ⋯ z_m⁻¹ c_m z_m d = 1` of type (2) over a group `G`, all of whose
-variables occur. Its group `G_S = G[X] ⧸ ncl(S)` is obtained from the free product of `G` with the
-orientable surface group `S⁺(n, m + 1)` by adding stable letters `z₁, …, z_m` conjugating `cⱼ` to
-the peripheral element `pⱼ`, and identifying the last peripheral element `p_{m+1}` with `d`. The
-same holds for the equation `x₁² ⋯ xₙ² z₁⁻¹ c₁ z₁ ⋯ z_m⁻¹ c_m z_m d = 1` of type (4) with the
-nonorientable surface group `S⁻(n, m + 1)`. When `c₁, …, c_m, d` have infinite order (for instance
-when `G` is torsion-free), this is the presentation, relative to the maximal tree consisting of the
-edge of `d`, of the fundamental group of the graph of groups with vertex groups `G` and the surface
-group and `m + 1` infinite cyclic edge groups, one for each of `c₁, …, c_m, d`; this
-identification is not made here.
+Let $`S` be the standard quadratic equation
+$`[x_1, y_1] \cdots [x_n, y_n] z_1^{-1} c_1 z_1 \cdots z_m^{-1} c_m z_m d = 1` of type (2) over a
+group $`G`, all of whose variables occur. Its group $`G_S = G[X] / \operatorname{ncl}(S)` is
+obtained from the free product of $`G` with the orientable surface group $`S^+(n, m + 1)` by adding
+stable letters $`z_1, \ldots, z_m` conjugating $`c_j` to the peripheral element $`p_j`, and
+identifying the last peripheral element $`p_{m+1}` with $`d`. The same holds for the equation
+$`x_1^2 \cdots x_n^2 z_1^{-1} c_1 z_1 \cdots z_m^{-1} c_m z_m d = 1` of type (4) with the
+nonorientable surface group $`S^-(n, m + 1)`. When $`c_1, \ldots, c_m, d` have infinite order (for
+instance when $`G` is torsion-free), this is the presentation, relative to the maximal tree
+consisting of the edge of $`d`, of the fundamental group of the graph of groups with vertex groups
+$`G` and the surface group and $`m + 1` infinite cyclic edge groups, one for each of
+$`c_1, \ldots, c_m, d`; this identification is not made here.
 
-The presentation is written as the group of a system of equations over `G ∗ L`, for a group `L`
-with distinguished elements `p₁, …, p_{m+1}`: the boundary system `zⱼ⁻¹ cⱼ zⱼ = pⱼ` (`j ≤ m`),
-`d = p_{m+1}` in the variables `z₁, …, z_m`. The isomorphisms are Tietze transformations: the
-relator of `S` is the surface relator in which the peripheral elements are replaced by
-`zⱼ⁻¹ cⱼ zⱼ` and `d`. They hold over every group `G`; no consistency or regularity of `S` is
-needed.
+The presentation is written as the group of a system of equations over $`G * L`, for a group $`L`
+with distinguished elements $`p_1, \ldots, p_{m+1}`: the boundary system $`z_j^{-1} c_j z_j = p_j`
+($`j \le m`), $`d = p_{m+1}` in the variables $`z_1, \ldots, z_m`. The isomorphisms are Tietze
+transformations: the relator of $`S` is the surface relator in which the peripheral elements are
+replaced by $`z_j^{-1} c_j z_j` and $`d`. They hold over every group $`G`; no consistency or
+regularity of $`S` is needed.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.boundarySystem c d p`: the boundary system over `G ∗ L`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.orientableCoeffSystemGroupEquiv`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableCoeffSystemGroupEquiv`: the isomorphisms of
-  the groups of the standard equations of types (2) and (4), all of whose variables occur, with the
-  groups of the boundary systems over `G ∗ S⁺(n, m + 1)` and `G ∗ S⁻(n, m + 1)`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.boundarySystem` applied to $`c`, $`d` and $`p`: the
+  boundary system over $`G * L`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orientableCoeffSystemGroupEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableCoeffSystemGroupEquiv`: the
+  isomorphisms of the groups of the standard equations of types (2) and (4), all of whose variables
+  occur, with the groups of the boundary systems over $`G * S^+(n, m + 1)` and $`G * S^-(n, m + 1)`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.mem_V_boundarySystem_iff`: the solutions of the boundary system;
-  `TauCeti.GroupAlgGeom.Quadratic.boundarySystem_conj` and
-  `TauCeti.GroupAlgGeom.Quadratic.boundarySystem_constant`: its relations in the group of the
-  system.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.orientableCoeffSystemGroupEquiv_mk_inr_of_x` and the
-  other `_mk_…` and `_symm_mk_…` lemmas: the values of the isomorphisms on generators; in
-  particular the peripheral element `pⱼ` corresponds to `zⱼ⁻¹ cⱼ zⱼ` and `p_{m+1}` to `d`.
-* `TauCeti.GroupAlgGeom.Quadratic.exists_mulEquiv_amalgam_commutator`: over `F(a, b)`, the group of
-  `[x, y][a, b]⁻¹ = 1` is the amalgamated product `F(a, b) ∗_{[a, b]⁻¹ = p} S⁺(1, 1)`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.mem_V_boundarySystem_iff`: the solutions of the boundary
+  system; {forward}`TauCeti.GroupAlgGeom.Quadratic.boundarySystem_conj` and
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.boundarySystem_constant`: its relations in the group of
+  the system.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orientableCoeffSystemGroupEquiv_mk_inr_of_x` and
+  the other lemmas evaluating
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orientableCoeffSystemGroupEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableCoeffSystemGroupEquiv` and their
+  inverses: the values of the isomorphisms on generators; in
+  particular the peripheral element $`p_j` corresponds to $`z_j^{-1} c_j z_j` and $`p_{m+1}` to
+  $`d`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_mulEquiv_amalgam_commutator`: over $`F(a, b)`, the
+  group of $`[x, y][a, b]^{-1} = 1` is the amalgamated product
+  $`F(a, b) *_{[a, b]^{-1} = p} S^+(1, 1)`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definition 3 (the standard quadratic equations).
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1,
   Proposition 1 and its proof (groups of standard quadratic equations identified through their
   presentations).
@@ -80,9 +90,10 @@ section BoundarySystem
 
 variable {L : Type*} [Group L] {m : ℕ}
 
-/-- The boundary system: the equations `zⱼ⁻¹ cⱼ zⱼ = pⱼ` (`j ≤ m`) and `d = p_{m+1}` over the
-free product `G ∗ L`, in the variables `z₁, …, z_m`, attaching a group `L` with distinguished
-elements `p₁, …, p_{m+1}` to `G` along the elements `c₁, …, c_m, d`. -/
+/-- The boundary system: the equations $`z_j^{-1} c_j z_j = p_j` ($`j \le m`) and $`d = p_{m+1}`
+over the free product $`G * L`, in the variables $`z_1, \ldots, z_m`, attaching a group {lean}`L`
+with distinguished elements $`p_1, \ldots, p_{m+1}` to {lean}`G` along the elements
+$`c_1, \ldots, c_m, d`. -/
 def boundarySystem (c : Fin m → G) (d : G) (p : Fin (m + 1) → L) :
     Set (GX (Monoid.Coprod G L) (Fin m)) :=
   (Set.range fun j : Fin m ↦
@@ -91,8 +102,8 @@ def boundarySystem (c : Fin m → G) (d : G) (p : Fin (m + 1) → L) :
     {(inl (inl d) : GX (Monoid.Coprod G L) (Fin m)) *
       (inl (inr (p (Fin.last m))) : GX (Monoid.Coprod G L) (Fin m))⁻¹}
 
-/-- A point `t` solves the boundary system when `tⱼ` conjugates `cⱼ` to `pⱼ` for every `j ≤ m`
-and `d = p_{m+1}`. -/
+/-- A point {lean}`t` solves the boundary system when $`t_j` conjugates $`c_j` to $`p_j` for every
+$`j \le m` and $`d = p_{m+1}`. -/
 theorem mem_V_boundarySystem_iff {H : Type*} [Group H] {c : Fin m → G} {d : G}
     {p : Fin (m + 1) → L} {ι : Monoid.Coprod G L →* H} {t : Fin m → H} :
     t ∈ V ι (boundarySystem c d p) ↔
@@ -105,7 +116,7 @@ theorem mem_V_boundarySystem_iff {H : Type*} [Group H] {c : Fin m → G} {d : G}
 
 variable (c : Fin m → G) (d : G) (p : Fin (m + 1) → L)
 
-/-- In the group of the boundary system, the variable `zⱼ` conjugates `cⱼ` to `pⱼ`. -/
+/-- In the group of the boundary system, the variable $`z_j` conjugates $`c_j` to $`p_j`. -/
 theorem boundarySystem_conj (j : Fin m) :
     ((inr (FreeGroup.of j) : GX (Monoid.Coprod G L) (Fin m)) :
         SystemGroup _ (boundarySystem c d p))⁻¹ *
@@ -114,7 +125,8 @@ theorem boundarySystem_conj (j : Fin m) :
       ((inl (inr (p j.castSucc)) : GX (Monoid.Coprod G L) (Fin m)) : SystemGroup _ _) := by
   simpa using (mem_V_boundarySystem_iff.1 (SystemGroup.homEquiv _ _ (GHom.id _)).property).1 j
 
-/-- In the group of the boundary system, the constant `d` is the last distinguished element. -/
+/-- In the group of the boundary system, the constant {lean}`d` is the last distinguished element.
+-/
 theorem boundarySystem_constant :
     ((inl (inl d) : GX (Monoid.Coprod G L) (Fin m)) : SystemGroup _ (boundarySystem c d p)) =
       ((inl (inr (p (Fin.last m))) : GX (Monoid.Coprod G L) (Fin m)) : SystemGroup _ _) := by
@@ -140,7 +152,7 @@ namespace Standard
 
 variable {n m : ℕ} {x y : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d : G}
 
-/-! ### Type (2): `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` -/
+/-! ### Type (2): $`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d = 1` -/
 
 section OrientableCoeff
 
@@ -240,11 +252,12 @@ private theorem orientableCoeffToBoundary_comp_ofBoundary :
         boundarySystem_conj c d (Orientable.peripheral n (m + 1)) j
   · simp [orientableCoeffOfBoundary, orientableCoeffToBoundary, orientableCoeffPoint_z inj]
 
-/-- The group of the standard quadratic equation `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of type (2), all
-of whose variables occur, is the group of the boundary system over `G ∗ S⁺(n, m + 1)`: the
-isomorphism is the identity on `G` and sends `xᵢ`, `yᵢ` to the generators `aᵢ`, `bᵢ` of the
-surface group and `zⱼ` to the variable `zⱼ` of the boundary system. Its inverse sends the
-peripheral elements `pⱼ` to `zⱼ⁻¹ cⱼ zⱼ` and the last one to `d`. -/
+/-- The group of the standard quadratic equation
+$`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d = 1` of type (2), all of whose variables occur, is
+the group of the boundary system over $`G * S^+(n, m + 1)`: the isomorphism is the identity on
+{lean}`G` and sends $`x_i`, $`y_i` to the generators $`a_i`, $`b_i` of the surface group and $`z_j`
+to the variable $`z_j` of the boundary system. Its inverse sends the peripheral elements $`p_j` to
+$`z_j^{-1} c_j z_j` and the last one to {lean}`d`. -/
 noncomputable def orientableCoeffSystemGroupEquiv :
     SystemGroup G {(orientableCoeff n m hnm x y z inj c hc d hd).toWord} ≃*
       SystemGroup (Monoid.Coprod G (Orientable n (m + 1)))
@@ -334,7 +347,7 @@ theorem orientableCoeffSystemGroupEquiv_symm_mk_inr_of (j : Fin m) :
 
 end OrientableCoeff
 
-/-! ### Type (4): `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` -/
+/-! ### Type (4): $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d = 1` -/
 
 section NonorientableCoeff
 
@@ -425,11 +438,12 @@ private theorem nonorientableCoeffToBoundary_comp_ofBoundary :
         boundarySystem_conj c d (Nonorientable.peripheral n (m + 1)) j
   · simp [nonorientableCoeffOfBoundary, nonorientableCoeffToBoundary, nonorientableCoeffPoint_z inj]
 
-/-- The group of the standard quadratic equation `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of type (4), all of
-whose variables occur, is the group of the boundary system over `G ∗ S⁻(n, m + 1)`: the isomorphism
-is the identity on `G` and sends `xᵢ` to the crosscap generator of index `i` of the surface group
-and `zⱼ` to the variable `zⱼ` of the boundary system. Its inverse sends the peripheral elements
-`pⱼ` to `zⱼ⁻¹ cⱼ zⱼ` and the last one to `d`. -/
+/-- The group of the standard quadratic equation $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d = 1` of
+type (4), all of whose variables occur, is the group of the boundary system over
+$`G * S^-(n, m + 1)`: the isomorphism is the identity on {lean}`G` and sends $`x_i` to the crosscap
+generator of index $`i` of the surface group and $`z_j` to the variable $`z_j` of the boundary
+system. Its inverse sends the peripheral elements $`p_j` to $`z_j^{-1} c_j z_j` and the last one to
+{lean}`d`. -/
 noncomputable def nonorientableCoeffSystemGroupEquiv :
     SystemGroup G {(nonorientableCoeff n m hn x z inj c hc d hd).toWord} ≃*
       SystemGroup (Monoid.Coprod G (Nonorientable n (m + 1)))
@@ -515,10 +529,11 @@ section Example
 
 open FreeGroup
 
-/-- Over `F(a, b)`, the group of the equation `[x, y][a, b]⁻¹ = 1` is the amalgamated product
-`F(a, b) ∗_{[a, b]⁻¹ = p} S⁺(1, 1)` of `F(a, b)` and the one-holed torus group, by an isomorphism
-which is the identity on `F(a, b)` and sends `x`, `y` to the generators `a₁`, `b₁` of `S⁺(1, 1)`.
-Here `[u, v] = u⁻¹ v⁻¹ u v`, Mathlib's `⁅u⁻¹, v⁻¹⁆`. -/
+/-- Over $`F(a, b)`, the group of the equation $`[x, y][a, b]^{-1} = 1` is the amalgamated product
+$`F(a, b) *_{[a, b]^{-1} = p} S^+(1, 1)` of $`F(a, b)` and the one-holed torus group, by an
+isomorphism which is the identity on $`F(a, b)` and sends $`x`, $`y` to the generators $`a_1`,
+$`b_1` of $`S^+(1, 1)`. Here $`[u, v] = u^{-1} v^{-1} u v`, Mathlib's
+{lean}`fun u v : FreeGroup (Fin 2) => ⁅u⁻¹, v⁻¹⁆`. -/
 theorem exists_mulEquiv_amalgam_commutator :
     ∃ e : SystemGroup (FreeGroup (Fin 2))
         {⁅(inr (of 0) : GX (FreeGroup (Fin 2)) (Fin 2))⁻¹,

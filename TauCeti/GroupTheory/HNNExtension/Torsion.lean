@@ -8,26 +8,31 @@ module
 public import Mathlib.GroupTheory.HNNExtension
 import TauCeti.GroupTheory.GraphOfGroups.BassSerre.Torsion
 import TauCeti.GroupTheory.GraphOfGroups.OneEdge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # HNN extensions of torsion-free groups are torsion-free
 
-The HNN extension `⟨G, t | t a t⁻¹ = φ a⟩` of a group `G` along an isomorphism `φ : A ≃* B` of two
-subgroups is the fundamental group of the loop of groups with vertex group `G` and edge maps the
-inclusion of `A` and `a ↦ φ a` (`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtensionOfMulEquiv`).
-The fundamental group of a graph of torsion-free groups is torsion-free
-(`TauCeti.GraphOfGroups.π₁Tree.isMulTorsionFree`), since its elements of finite order are
-conjugate into vertex groups, so an HNN extension of a torsion-free group is torsion-free.
+The HNN extension $`\langle G, t | t a t^{-1} = \varphi a\rangle` of a group $`G` along an
+isomorphism $`\varphi : A \simeq_{*} B` of two subgroups is the fundamental group of the loop of
+groups with vertex group $`G` and edge maps the inclusion of $`A` and $`a \mapsto \varphi a`
+({name}`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtensionOfMulEquiv`). The fundamental group of a graph
+of torsion-free groups is torsion-free ({name}`TauCeti.GraphOfGroups.π₁Tree.isMulTorsionFree`),
+since its elements of finite order are conjugate into vertex groups, so an HNN extension of a
+torsion-free group is torsion-free.
 
 ## Main results
 
-* `HNNExtension.instIsMulTorsionFree`: an HNN extension of a torsion-free group is torsion-free.
+* {forward}`HNNExtension.instIsMulTorsionFree`: an HNN extension of a torsion-free group is
+  torsion-free.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §5.3, Theorem 12 (the Bass–Serre tree and its vertex
+* J.-P. Serre, _Trees_, Chapter I, §5.3, Theorem 12 (the Bass–Serre tree and its vertex
   stabilizers).
-* R. C. Lyndon, P. E. Schupp, *Combinatorial Group Theory*, Chapter IV, Theorem 2.4 (elements of
+* R. C. Lyndon, P. E. Schupp, _Combinatorial Group Theory_, Chapter IV, Theorem 2.4 (elements of
   finite order of an HNN extension are conjugate into the base group).
 -/
 
@@ -39,9 +44,9 @@ open TauCeti GraphOfGroups
 
 variable {G : Type*} [Group G] {A B : Subgroup G} {φ : A ≃* B}
 
-/-- **HNN extensions of torsion-free groups are torsion-free.** The HNN extension
-`⟨G, t | t a t⁻¹ = φ a⟩` of a torsion-free group `G` along an isomorphism `φ : A ≃* B` of two
-subgroups is torsion-free. -/
+/-- *HNN extensions of torsion-free groups are torsion-free.* The HNN extension
+$`\langle G, t | t a t^{-1} = \varphi a\rangle` of a torsion-free group {lean}`G` along an
+isomorphism {lean}`φ : A ≃* B` of two subgroups is torsion-free. -/
 instance instIsMulTorsionFree [IsMulTorsionFree G] : IsMulTorsionFree (HNNExtension G A B φ) := by
   let 𝔸 := loop A.subtype (B.subtype.comp (φ : A →* B)) A.subtype_injective
     (B.subtype_injective.comp φ.injective)

@@ -8,22 +8,25 @@ module
 public import TauCeti.GroupTheory.FreeGroup.Computability
 public import TauCeti.GroupTheory.FreeGroup.Reduce
 import Mathlib.Algebra.Order.BigOperators.Group.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive-recursive substitution of free-group words
 
 A substitution specified by a primitive-recursive table of words is primitive recursive on
 the standard signed-letter list codes. The result is reduced after substitution, so it is
-the canonical representative of the value of `FreeGroup.lift`. This supplies the word
+the canonical representative of the value of {name}`FreeGroup.lift`. This supplies the word
 substitutions used when evaluating finite systems of equations over free groups.
 
-Substitution without free reduction is also recorded, for words in variables and constant
-letters (`FreeGroup.substituteVars`): it is the substitution in Makanin's generalised equations,
-where both sides must agree letter by letter. It is primitive recursive jointly in the word
-and a finite table of the substituted words (`FreeGroup.primrec₂_substituteVars_getD`). It only
+Substitution without free reduction is also recorded, for words in variables and constant letters
+({forward}`FreeGroup.substituteVars`): it is the substitution in Makanin's generalised equations,
+where both sides must agree letter by letter. It is primitive recursive jointly in the word and a
+finite table of the substituted words ({forward}`FreeGroup.primrec₂_substituteVars_getD`). It only
 depends on the words assigned to the generators that occur, so changing the word of one generator
 changes the substitution only at the letters of that generator, and substituting words of length at
-most `k` multiplies the length of a word by at most `k`.
+most $`k` multiplies the length of a word by at most $`k`.
 -/
 
 public section
@@ -52,8 +55,8 @@ theorem flatMap_substituteLetter_congr {f g : α → List (β × Bool)} {w : Lis
     w.flatMap (substituteLetter f) = w.flatMap (substituteLetter g) :=
   List.flatMap_congr fun a ha => by simp [substituteLetter, h a ha]
 
-/-- Renaming the generators of a word along `g` and then substituting `f` is substituting
-`f ∘ g`. -/
+/-- Renaming the generators of a word along {lean}`g` and then substituting {lean}`f` is
+substituting $`f \circ g`. -/
 @[simp]
 theorem flatMap_substituteLetter_map {γ : Type*} (f : α → List (β × Bool)) (g : γ → α)
     (w : List (γ × Bool)) :
@@ -99,8 +102,8 @@ theorem flatMap_substituteLetter_invRev (f : α → List (β × Bool)) (w : List
     have hs : invRev [a] = [(a.1, !a.2)] := by simp [invRev]
     obtain ⟨x, _ | _⟩ := a <;> simp [hs, invRev_invRev]
 
-/-- If the generators occurring in a word are assigned words of length at most `k`, substitution
-without free reduction multiplies the length of the word by at most `k`. -/
+/-- If the generators occurring in a word are assigned words of length at most {lean}`k`,
+substitution without free reduction multiplies the length of the word by at most {lean}`k`. -/
 theorem length_flatMap_substituteLetter_le {f : α → List (β × Bool)} {k : ℕ} {w : List (α × Bool)}
     (hf : ∀ a ∈ w, (f a.1).length ≤ k) :
     (w.flatMap (substituteLetter f)).length ≤ k * w.length := by
@@ -180,9 +183,9 @@ section Vars
 
 variable {X A : Type*}
 
-/-- Substitute words over `A^{±1}` for the variables of a word in variables `X` and letters of
-`A`, without free reduction: a variable `x` becomes `U x`, its inverse becomes the formal inverse
-of `U x`, and a letter of `A^{±1}` is kept. -/
+/-- Substitute words over $`A^{\pm1}` for the variables of a word in variables {lean}`X` and letters
+of {lean}`A`, without free reduction: a variable $`x` becomes $`U(x)`, its inverse becomes the
+formal inverse of $`U(x)`, and a letter of $`A^{\pm1}` is kept. -/
 @[expose] def substituteVars (U : X → List (A × Bool)) (w : List ((X ⊕ A) × Bool)) :
     List (A × Bool) :=
   w.flatMap (substituteLetter (Sum.elim U fun a => [(a, true)]))
@@ -214,7 +217,7 @@ theorem substituteVars_singleton_inl_false (U : X → List (A × Bool)) (x : X) 
     substituteVars U [(Sum.inl x, false)] = invRev (U x) := by
   simp [substituteVars]
 
-/-- A letter of `A^{±1}` is kept. -/
+/-- A letter of $`A^{\pm1}` is kept. -/
 @[simp]
 theorem substituteVars_singleton_inr (U : X → List (A × Bool)) (a : A) (b : Bool) :
     substituteVars U [(Sum.inr a, b)] = [(a, b)] := by
@@ -234,8 +237,8 @@ theorem substituteVars_congr {U U' : X → List (A × Bool)} {w : List ((X ⊕ A
   · exact h x b hy
   · rfl
 
-/-- Renaming the variables of a word along `g` and then substituting `U` is substituting
-`U ∘ g`. -/
+/-- Renaming the variables of a word along {lean}`g` and then substituting {lean}`U` is substituting
+$`U \circ g`. -/
 @[simp]
 theorem substituteVars_map {Y : Type*} (U : X → List (A × Bool)) (g : Y → X)
     (w : List ((Y ⊕ A) × Bool)) :
@@ -261,7 +264,7 @@ theorem isReduced_substituteVars_cond (U : X → List (A × Bool)) (s : Bool)
     IsReduced (substituteVars U (cond s w (invRev w))) := by
   cases s <;> simpa
 
-/-- Substituting into a single letter gives a reduced word if the letter is in `A^{±1}` or its
+/-- Substituting into a single letter gives a reduced word if the letter is in $`A^{\pm1}` or its
 variable is assigned a reduced word. -/
 theorem isReduced_substituteVars_singleton {U : X → List (A × Bool)} {y : (X ⊕ A) × Bool}
     (hU : ∀ x, y.1 = Sum.inl x → IsReduced (U x)) : IsReduced (substituteVars U [y]) := by

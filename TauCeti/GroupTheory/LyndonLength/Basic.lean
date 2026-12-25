@@ -10,96 +10,104 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.DivisibleHull
 import Mathlib.Algebra.Order.Group.PiLex
 import TauCeti.Algebra.Order.Group.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyndon length functions
 
-Let `Λ` be a linearly ordered abelian group and `G` a group. A *Lyndon length function* is a map
-`l : G → Λ` with
+Let $`\Lambda` be a linearly ordered abelian group and $`G` a group. A _Lyndon length function_ is a
+map $`l : G \to \Lambda` with
 
-* (L1) `l 1 = 0` (and `l g ≥ 0`, which follows from the other axioms);
-* (L2) `l g⁻¹ = l g`;
-* (L3) `c(g, f) > c(g, h) → c(g, h) = c(f, h)`,
+* (L1) $`l(1) = 0` (and $`l g \ge 0`, which follows from the other axioms);
+* (L2) $`l g^{-1} = l g`;
+* (L3) $`c(g, f) > c(g, h) \to c(g, h) = c(f, h)`,
 
-where `c(g, f) = (l g + l f - l (g⁻¹ * f)) / 2` is the *Gromov product*. It lies in the
-divisible hull of `Λ`, Mathlib's `DivisibleHull Λ`, which is again a linearly ordered abelian
-group. A Lyndon length function is *free* when moreover (L4) every Gromov product lies in `Λ` and
-(L5) `l (g ^ 2) > l g` for `g ≠ 1`, and *regular* when (L6) any two elements `g`, `f` have a
-common initial segment `u` of length `c(g, f)`: `g = u * g₁` and `f = u * f₁` with
-`l g = l u + l g₁` and `l f = l u + l f₁`.
+where $`c(g, f) = (l(g) + l(f) - l(g^{-1} \cdot f)) / 2` is the _Gromov product_. It lies in the
+divisible hull of $`\Lambda`, Mathlib's $`\operatorname{DivisibleHull}(\Lambda)`, which is again a
+linearly ordered abelian group. A Lyndon length function is _free_ when moreover (L4) every Gromov
+product lies in $`\Lambda` and (L5) $`l (g^2) > l g` for $`g \ne 1`, and _regular_ when (L6) any two
+elements $`g`, $`f` have a common initial segment $`u` of length $`c(g, f)`: $`g = u \cdot g_1` and
+$`f = u \cdot f_1` with $`l g = l u + l g_1` and $`l f = l u + l f_1`.
 
-The based length function `g ↦ d(x, g • x)` of an isometric action on a `Λ`-tree is a Lyndon
-length function. Conversely, by Chiswell's theorem every Lyndon length function whose Gromov
-products lie in `Λ`, i.e. which satisfies (L4), arises in this way; in general the Gromov products
-lie in `½Λ ⊆ DivisibleHull Λ`, and the length function arises from an action on a `½Λ`-tree. Free
-Lyndon length functions are those of free actions without inversions. Freeness and regularity are
-independent properties; the main example of a free regular length function is the word length
-on a free group (`TauCeti.LyndonLength.freeGroupNorm`).
+The based length function $`g \mapsto d(x, g \cdot x)` of an isometric action on a $`\Lambda`-tree
+is a Lyndon length function. Conversely, by Chiswell's theorem every Lyndon length function whose
+Gromov products lie in $`\Lambda`, i.e. which satisfies (L4), arises in this way; in general the
+Gromov products lie in $`\tfrac{1}{2}\Lambda \subseteq \operatorname{DivisibleHull}(\Lambda)`, and
+the length function arises from an action on a $`\tfrac{1}{2}\Lambda`-tree. Free Lyndon length
+functions are those of free actions without inversions. Freeness and regularity are independent
+properties; the main example of a free regular length function is the word length on a free group
+({name (scope := "TauCeti.GroupTheory.LyndonLength.FreeGroup")}`TauCeti.LyndonLength.freeGroupNorm`).
 
-Axiom (L3) is equivalent to the ultrametric (`0`-hyperbolicity) inequality
-`min (c(g, f), c(f, h)) ≤ c(g, h)` (`TauCeti.LyndonLength.min_gromovProduct_le`), and it implies the
-triangle inequality `l (g * f) ≤ l g + l f`. Thus Lyndon length functions are `Λ`-valued group
-seminorms in the sense of Mathlib's `GroupSeminormClass`, and `map_mul_le_add`, `apply_nonneg`,
-`map_one_eq_zero` and `map_inv_eq_map` apply to them.
+Axiom (L3) is equivalent to the ultrametric ($`0`-hyperbolicity) inequality
+$`\min (c(g, f), c(f, h)) \le c(g, h)` ({forward}`TauCeti.LyndonLength.min_gromovProduct_le`), and
+it implies the triangle inequality $`l(g \cdot f) \le l(g) + l(f)`. Thus Lyndon length functions are
+$`\Lambda`-valued group seminorms in the sense of Mathlib's {name}`GroupSeminormClass`, and
+{name}`map_mul_le_add`, {name}`apply_nonneg`, {name}`map_one_eq_zero` and {name}`map_inv_eq_map`
+apply to them.
 
 ## Main definitions
 
-* `TauCeti.LyndonLength G Λ`: Lyndon length functions `G → Λ`.
-* `TauCeti.LyndonLength.gromovProduct`: the Gromov product `c(g, f)` in `DivisibleHull Λ`.
-* `TauCeti.LyndonLength.IsFree`: axioms (L4) and (L5).
-* `TauCeti.LyndonLength.IsRegular`: axiom (L6).
-* `TauCeti.LyndonLength.comap`: restriction along a group homomorphism.
-* `TauCeti.LyndonLength.absLength`: the absolute value of a linearly ordered abelian group, a free
-  regular Lyndon length function, the length function of the action of `Λ` on itself by
-  translations.
-* `TauCeti.LyndonLength.discrete`: the length function that is `1` off the identity.
+* `TauCeti.LyndonLength G Λ`: Lyndon length functions $`G \to \Lambda`.
+* {forward}`TauCeti.LyndonLength.gromovProduct`: the Gromov product $`c(g, f)` in
+  $`\operatorname{DivisibleHull}(\Lambda)`.
+* {forward}`TauCeti.LyndonLength.IsFree`: axioms (L4) and (L5).
+* {forward}`TauCeti.LyndonLength.IsRegular`: axiom (L6).
+* {forward}`TauCeti.LyndonLength.comap`: restriction along a group homomorphism.
+* {forward}`TauCeti.LyndonLength.absLength`: the absolute value of a linearly ordered abelian group,
+  a free regular Lyndon length function, the length function of the action of $`\Lambda` on itself
+  by translations.
+* {forward}`TauCeti.LyndonLength.discrete`: the length function that is $`1` off the identity.
 
 ## Main results
 
-* `TauCeti.LyndonLength.gromovProduct_eq_of_lt`: axiom (L3) for the Gromov product.
-* `TauCeti.LyndonLength.min_gromovProduct_le`: Gromov products are `0`-hyperbolic.
-* `TauCeti.LyndonLength.gromovProduct_nonneg`, `TauCeti.LyndonLength.gromovProduct_le_left`,
-  `TauCeti.LyndonLength.gromovProduct_le_right`: `0 ≤ c(g, f) ≤ min (l g) (l f)`.
-* `TauCeti.LyndonLength.IsFree.eq_one_of_map_eq_zero`: for a free Lyndon length function only
-  the identity has length zero. In particular a group with a free Lyndon length function with
-  values in the trivial group `ℤ⁰` is trivial.
-* `TauCeti.LyndonLength.IsFree.comap`: restriction along an injective homomorphism preserves
-  freeness. Conversely, by `TauCeti.LyndonLength.injective_of_isFree_comap`, a homomorphism along
-  which the restriction is free is injective.
-* `TauCeti.LyndonLength.IsRegular.comap`,
-  `TauCeti.LyndonLength.isRegular_comap_iff_of_surjective`: restriction along a surjective
+* {forward}`TauCeti.LyndonLength.gromovProduct_eq_of_lt`: axiom (L3) for the Gromov product.
+* {forward}`TauCeti.LyndonLength.min_gromovProduct_le`: Gromov products are $`0`-hyperbolic.
+* {forward}`TauCeti.LyndonLength.gromovProduct_nonneg`,
+  {forward}`TauCeti.LyndonLength.gromovProduct_le_left`,
+  {forward}`TauCeti.LyndonLength.gromovProduct_le_right`: $`0 \le c(g, f) \le \min(l(g), l(f))`.
+* {forward}`TauCeti.LyndonLength.IsFree.eq_one_of_map_eq_zero`: for a free Lyndon length function
+  only the identity has length zero. In particular a group with a free Lyndon length function with
+  values in the trivial group $`\mathbb{Z}^0` is trivial.
+* {forward}`TauCeti.LyndonLength.IsFree.comap`: restriction along an injective homomorphism
+  preserves freeness. Conversely, by {forward}`TauCeti.LyndonLength.injective_of_isFree_comap`, a
+  homomorphism along which the restriction is free is injective.
+* {forward}`TauCeti.LyndonLength.IsRegular.comap`,
+  {forward}`TauCeti.LyndonLength.isRegular_comap_iff_of_surjective`: restriction along a surjective
   homomorphism preserves and reflects regularity.
-* `TauCeti.LyndonLength.isFree_zero_iff`: the zero length function is free only on the trivial
-  group.
-* `TauCeti.LyndonLength.isRegular_zero`: the zero length function is regular.
-* `TauCeti.LyndonLength.IsFree.sq_ne_one`: a group with a free Lyndon length function has no
-  elements of order two. In particular `TauCeti.LyndonLength.discrete` is not free on `ℤ/2`.
-* `TauCeti.LyndonLength.isFree_absLength`, `TauCeti.LyndonLength.isRegular_absLength`: the
-  absolute value of a linearly ordered abelian group, for instance of `Lex (Fin 2 → ℤ)`, is free
-  and regular.
+* {forward}`TauCeti.LyndonLength.isFree_zero_iff`: the zero length function is free only on the
+  trivial group.
+* {forward}`TauCeti.LyndonLength.isRegular_zero`: the zero length function is regular.
+* {forward}`TauCeti.LyndonLength.IsFree.sq_ne_one`: a group with a free Lyndon length function has
+  no elements of order two. In particular {forward}`TauCeti.LyndonLength.discrete` is not free on
+  $`\mathbb{Z}/2`.
+* {forward}`TauCeti.LyndonLength.isFree_absLength`,
+  {forward}`TauCeti.LyndonLength.isRegular_absLength`: the absolute value of a linearly ordered
+  abelian group, for instance of {lean}`Lex (Fin 2 → ℤ)`, is free and regular.
 
 ## References
 
-* R. C. Lyndon, *Length functions in groups*, Math. Scand. 12 (1963), 209–234.
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, Chapter 2.
+* R. C. Lyndon, _Length functions in groups_, Math. Scand. 12 (1963), 209–234.
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, Chapter 2.
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Groups with free regular length
-  functions in `ℤⁿ`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §2.1–§2.2.
+  functions in $`\mathbb{Z}^n`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §2.1–§2.2.
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), §2.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), §2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A *Lyndon length function* on a group `G` with values in a linearly ordered abelian group `Λ`:
-a map `l : G → Λ` with `l 1 = 0`, `l g⁻¹ = l g` and the axiom (L3)
-`c(g, f) > c(g, h) → c(g, h) = c(f, h)` on the Gromov products
-`c(g, f) = (l g + l f - l (g⁻¹ * f)) / 2`. Since halving is strictly monotone, (L3) is stated
-for the doubled Gromov products, which lie in `Λ`; see
-`TauCeti.LyndonLength.gromovProduct_eq_of_lt` for the statement in terms of
-`TauCeti.LyndonLength.gromovProduct`. Nonnegativity of `l` follows from these axioms
-(`apply_nonneg`). -/
+/-- A _Lyndon length function_ on a group {lean}`G` with values in a linearly ordered abelian group
+{lean}`Λ`: a map $`l : G \to \Lambda` with $`l(1) = 0`, $`l g^{-1} = l g` and the axiom (L3)
+$`c(g, f) > c(g, h) \to c(g, h) = c(f, h)` on the Gromov products
+$`c(g, f) = (l(g) + l(f) - l(g^{-1} \cdot f)) / 2`. Since halving is strictly monotone, (L3) is
+stated for the doubled Gromov products, which lie in {lean}`Λ`; see
+{forward}`TauCeti.LyndonLength.gromovProduct_eq_of_lt` for the statement in terms of
+{forward}`TauCeti.LyndonLength.gromovProduct`. Nonnegativity of $`l` follows from these axioms
+({name}`apply_nonneg`). -/
 structure LyndonLength (G Λ : Type*) [Group G] [AddCommGroup Λ] [LinearOrder Λ] where
   /-- The length function. -/
   toFun : G → Λ
@@ -135,8 +143,8 @@ theorem toFun_eq_coe (l : LyndonLength G Λ) : l.toFun = l :=
 theorem coe_mk (l : G → Λ) (h₁ h₂ h₃) : ⇑(⟨l, h₁, h₂, h₃⟩ : LyndonLength G Λ) = l :=
   (rfl)
 
-/-- The Gromov product `c(g, f) = (l g + l f - l (g⁻¹ * f)) / 2` of a Lyndon length function, in
-the divisible hull of `Λ`. -/
+/-- The Gromov product $`c(g, f) = (l(g) + l(f) - l(g^{-1} \cdot f)) / 2` of a Lyndon length
+function, in the divisible hull of {lean}`Λ`. -/
 def gromovProduct (l : LyndonLength G Λ) (g f : G) : DivisibleHull Λ :=
   DivisibleHull.mk (l g + l f - l (g⁻¹ * f)) 2
 
@@ -154,9 +162,9 @@ theorem coe_zero : ⇑(0 : LyndonLength G Λ) = 0 :=
 
 variable [IsOrderedAddMonoid Λ]
 
-/-- Lyndon length functions are `Λ`-valued group seminorms. The triangle inequality
-`l (g * f) ≤ l g + l f` is nonnegativity of the Gromov product `c(g⁻¹, f)`, which follows from
-(L3) because `c(g⁻¹, 1) = c(1, f) = 0`. -/
+/-- Lyndon length functions are {lean}`Λ`-valued group seminorms. The triangle inequality
+$`l(g \cdot f) \le l(g) + l(f)` is nonnegativity of the Gromov product $`c(g^{-1}, f)`, which
+follows from (L3) because $`c(g^{-1}, 1) = c(1, f) = 0`. -/
 instance : GroupSeminormClass (LyndonLength G Λ) G Λ where
   map_mul_le_add l g f := by
     by_contra! hlt
@@ -170,48 +178,49 @@ instance : GroupSeminormClass (LyndonLength G Λ) G Λ where
 
 variable (l : LyndonLength G Λ) {g f h g' f' : G}
 
-/-- Twice the Gromov product is `l g + l f - l (g⁻¹ * f)`, an element of `Λ`. -/
+/-- Twice the Gromov product is {lean}`l g + l f - l (g⁻¹ * f)`, an element of {lean}`Λ`. -/
 theorem two_nsmul_gromovProduct (g f : G) :
     2 • l.gromovProduct g f = ((l g + l f - l (g⁻¹ * f) : Λ) : DivisibleHull Λ) := by
   simp only [gromovProduct, DivisibleHull.nsmul_mk, DivisibleHull.mk_eq_mk_iff_smul_eq_smul]
   simp
 
-/-- Gromov products compare as their doubles in `Λ`. -/
+/-- Gromov products compare as their doubles in {lean}`Λ`. -/
 theorem gromovProduct_le_gromovProduct_iff :
     l.gromovProduct g f ≤ l.gromovProduct g' f' ↔
       l g + l f - l (g⁻¹ * f) ≤ l g' + l f' - l (g'⁻¹ * f') := by
   simp [gromovProduct]
 
-/-- Gromov products compare strictly as their doubles in `Λ`. -/
+/-- Gromov products compare strictly as their doubles in {lean}`Λ`. -/
 theorem gromovProduct_lt_gromovProduct_iff :
     l.gromovProduct g f < l.gromovProduct g' f' ↔
       l g + l f - l (g⁻¹ * f) < l g' + l f' - l (g'⁻¹ * f') := by
   simp only [lt_iff_le_not_ge, gromovProduct_le_gromovProduct_iff]
 
-/-- Two Gromov products are equal exactly when their doubles in `Λ` are. -/
+/-- Two Gromov products are equal exactly when their doubles in {lean}`Λ` are. -/
 theorem gromovProduct_eq_gromovProduct_iff :
     l.gromovProduct g f = l.gromovProduct g' f' ↔
       l g + l f - l (g⁻¹ * f) = l g' + l f' - l (g'⁻¹ * f') := by
   simp only [le_antisymm_iff, gromovProduct_le_gromovProduct_iff]
 
-/-- An element `c` of `Λ` is the Gromov product `c(g, f)` exactly when
-`2 • c = l g + l f - l (g⁻¹ * f)`. -/
+/-- An element {lean}`c` of {lean}`Λ` is the Gromov product $`c(g, f)` exactly when
+{lean}`2 • c = l g + l f - l (g⁻¹ * f)`. -/
 theorem coe_eq_gromovProduct_iff {c : Λ} :
     (c : DivisibleHull Λ) = l.gromovProduct g f ↔ 2 • c = l g + l f - l (g⁻¹ * f) := by
   simp [gromovProduct, DivisibleHull.mk_eq_mk_iff_smul_eq_smul]
 
-/-- An element `c` of `Λ` is at most `c(g, f)` exactly when `2 • c ≤ l g + l f - l (g⁻¹ * f)`. -/
+/-- An element {lean}`c` of {lean}`Λ` is at most $`c(g, f)` exactly when
+{lean}`2 • c ≤ l g + l f - l (g⁻¹ * f)`. -/
 theorem coe_le_gromovProduct_iff {c : Λ} :
     (c : DivisibleHull Λ) ≤ l.gromovProduct g f ↔ 2 • c ≤ l g + l f - l (g⁻¹ * f) := by
   simp [gromovProduct]
 
-/-- The Gromov product `c(g, f)` is at most an element `c` of `Λ` exactly when
-`l g + l f - l (g⁻¹ * f) ≤ 2 • c`. -/
+/-- The Gromov product $`c(g, f)` is at most an element {lean}`c` of {lean}`Λ` exactly when
+{lean}`l g + l f - l (g⁻¹ * f) ≤ 2 • c`. -/
 theorem gromovProduct_le_coe_iff {c : Λ} :
     l.gromovProduct g f ≤ (c : DivisibleHull Λ) ↔ l g + l f - l (g⁻¹ * f) ≤ 2 • c := by
   simp [gromovProduct]
 
-/-- Axiom (L3): if `c(g, f) > c(g, h)` then `c(g, h) = c(f, h)`. -/
+/-- Axiom (L3): if $`c(g, f) > c(g, h)` then $`c(g, h) = c(f, h)`. -/
 theorem gromovProduct_eq_of_lt (hlt : l.gromovProduct g h < l.gromovProduct g f) :
     l.gromovProduct g h = l.gromovProduct f h := by
   rw [gromovProduct_lt_gromovProduct_iff] at hlt
@@ -236,48 +245,49 @@ theorem gromovProduct_comm (g f : G) : l.gromovProduct g f = l.gromovProduct f g
   rw [gromovProduct_eq_gromovProduct_iff, ← map_inv_eq_map l (g⁻¹ * f), mul_inv_rev, inv_inv,
     add_comm (l g)]
 
-/-- Gromov products are nonnegative. This is the triangle inequality for `g⁻¹` and `f`. -/
+/-- Gromov products are nonnegative. This is the triangle inequality for $`g^{-1}` and {lean}`f`. -/
 theorem gromovProduct_nonneg (g f : G) : 0 ≤ l.gromovProduct g f := by
   rw [← DivisibleHull.mk_zero 1]
   refine (l.coe_le_gromovProduct_iff (c := 0)).2 ?_
   simpa [sub_nonneg] using map_mul_le_add l g⁻¹ f
 
-/-- The Gromov product `c(g, f)` is at most `l g`. -/
+/-- The Gromov product $`c(g, f)` is at most {lean}`l g`. -/
 theorem gromovProduct_le_left (g f : G) : l.gromovProduct g f ≤ l g := by
   rw [gromovProduct_le_coe_iff, two_nsmul, sub_le_iff_le_add, add_assoc, add_le_add_iff_left]
   simpa using map_mul_le_add l g (g⁻¹ * f)
 
-/-- The Gromov product `c(g, f)` is at most `l f`. -/
+/-- The Gromov product $`c(g, f)` is at most {lean}`l f`. -/
 theorem gromovProduct_le_right (g f : G) : l.gromovProduct g f ≤ l f := by
   rw [gromovProduct_comm]
   exact l.gromovProduct_le_left f g
 
-/-- Gromov products of a Lyndon length function are `0`-hyperbolic:
-`min (c(g, f), c(f, h)) ≤ c(g, h)`. Given (L1) and (L2), this inequality is equivalent to (L3). -/
+/-- Gromov products of a Lyndon length function are $`0`-hyperbolic:
+$`\min (c(g, f), c(f, h)) \le c(g, h)`. Given (L1) and (L2), this inequality is equivalent to (L3).
+-/
 theorem min_gromovProduct_le (g f h : G) :
     min (l.gromovProduct g f) (l.gromovProduct f h) ≤ l.gromovProduct g h := by
   by_contra! hlt
   exact (lt_min_iff.1 hlt).2.ne (l.gromovProduct_eq_of_lt (lt_min_iff.1 hlt).1)
 
-/-- Gromov products of a Lyndon length function are `0`-hyperbolic; this is
-`TauCeti.LyndonLength.min_gromovProduct_le` for their doubles, which lie in `Λ`. -/
+/-- Gromov products of a Lyndon length function are $`0`-hyperbolic; this is
+{name}`TauCeti.LyndonLength.min_gromovProduct_le` for their doubles, which lie in {lean}`Λ`. -/
 theorem min_map_add_map_sub_map_le (g f h : G) :
     min (l g + l f - l (g⁻¹ * f)) (l f + l h - l (f⁻¹ * h)) ≤ l g + l h - l (g⁻¹ * h) := by
   simpa only [min_le_iff, gromovProduct_le_gromovProduct_iff] using l.min_gromovProduct_le g f h
 
 /-! ### Free and regular length functions -/
 
-/-- A Lyndon length function is *free* when (L4) every Gromov product lies in `Λ` and (L5)
-`l g < l (g ^ 2)` for every `g ≠ 1`. -/
+/-- A Lyndon length function is _free_ when (L4) every Gromov product lies in {lean}`Λ` and (L5)
+$`l g < l (g^2)` for every $`g \ne 1`. -/
 structure IsFree (l : LyndonLength G Λ) : Prop where
-  /-- (L4) Gromov products lie in `Λ`. -/
+  /-- (L4) Gromov products lie in {lean}`Λ`. -/
   exists_coe_eq_gromovProduct : ∀ g f, ∃ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f
   /-- (L5) Squaring increases the length of every nontrivial element. -/
   lt_map_sq : ∀ g, g ≠ 1 → l g < l (g ^ 2)
 
-/-- A Lyndon length function is *regular* when (L6) any two elements `g`, `f` have a common
-initial segment of length `c(g, f)`: there are `u`, `g₁`, `f₁` with `g = u * g₁`,
-`f = u * f₁`, `l g = l u + l g₁`, `l f = l u + l f₁` and `l u = c(g, f)`. -/
+/-- A Lyndon length function is _regular_ when (L6) any two elements $`g`, $`f` have a common
+initial segment of length $`c(g, f)`: there are $`u`, $`g_1`, $`f_1` with $`g = u \cdot g_1`,
+$`f = u \cdot f_1`, $`l g = l u + l g_1`, $`l f = l u + l f_1` and $`l u = c(g, f)`. -/
 def IsRegular (l : LyndonLength G Λ) : Prop :=
   ∀ g f, ∃ u g₁ f₁, g = u * g₁ ∧ f = u * f₁ ∧ l g = l u + l g₁ ∧ l f = l u + l f₁ ∧
     (l u : DivisibleHull Λ) = l.gromovProduct g f
@@ -296,8 +306,8 @@ theorem IsFree.sq_ne_one {l : LyndonLength G Λ} (hl : l.IsFree) (hg : g ≠ 1) 
 
 omit [IsOrderedAddMonoid Λ] in
 /-- For a free Lyndon length function, only the identity has length zero. This is the axiom
-`eq_one_of_map_eq_zero` of Mathlib's group norms: a free Lyndon length function is a `Λ`-valued
-group norm. -/
+{name}`eq_one_of_map_eq_zero` of Mathlib's group norms: a free Lyndon length function is a
+{lean}`Λ`-valued group norm. -/
 theorem IsFree.eq_one_of_map_eq_zero {l : LyndonLength G Λ} (hl : l.IsFree) (hg : l g = 0) :
     g = 1 := by
   by_contra h
@@ -315,7 +325,8 @@ example {l : LyndonLength G (Lex (Fin 0 → ℤ))} (hl : l.IsFree) : Subsingleto
 
 /-! ### Restriction along a homomorphism -/
 
-/-- The restriction `h ↦ l (φ h)` of a Lyndon length function along a group homomorphism. -/
+/-- The restriction {lean}`fun h => l (φ h)` of a Lyndon length function along a group homomorphism.
+-/
 def comap (φ : H →* G) : LyndonLength H Λ where
   toFun h := l (φ h)
   map_one' := by simp
@@ -352,8 +363,8 @@ theorem IsFree.comap {l : LyndonLength G Λ} (hl : l.IsFree) {φ : H →* G}
     simpa using hl.lt_map_sq (φ g) ((map_ne_one_iff φ hφ).2 hg)
 
 /-- A homomorphism along which the restriction of a Lyndon length function is free is injective.
-In particular, a length-preserving homomorphism `φ` (that is, `l.comap φ = l₀`) out of a group
-with a free length function `l₀` is injective. -/
+In particular, a length-preserving homomorphism {lean}`φ` (that is, `l.comap φ = l₀`) out of a group
+with a free length function $`l_0` is injective. -/
 theorem injective_of_isFree_comap {l : LyndonLength G Λ} {φ : H →* G} (h : (l.comap φ).IsFree) :
     Function.Injective φ :=
   (injective_iff_map_eq_one φ).2 fun _ hg => h.eq_one_of_map_eq_zero (by simp [hg])
@@ -395,14 +406,14 @@ theorem isFree_zero_iff : (0 : LyndonLength G Λ).IsFree ↔ Subsingleton G := b
   · exact absurd (Subsingleton.elim g 1) hg
 
 omit [IsOrderedAddMonoid Λ] in
-/-- The zero length function is regular. Together with `TauCeti.LyndonLength.isFree_zero_iff`, it
-is a regular Lyndon length function that is not free on any nontrivial group. -/
+/-- The zero length function is regular. Together with {name}`TauCeti.LyndonLength.isFree_zero_iff`,
+it is a regular Lyndon length function that is not free on any nontrivial group. -/
 @[simp]
 theorem isRegular_zero : (0 : LyndonLength G Λ).IsRegular := fun g f =>
   ⟨1, g, f, by simp, by simp, by simp, by simp, by simp [gromovProduct]⟩
 
 variable (G) in
-/-- The length function on `G` that is `0` at the identity and `1` elsewhere. -/
+/-- The length function on {lean}`G` that is $`0` at the identity and $`1` elsewhere. -/
 def discrete [DecidableEq G] : LyndonLength G ℤ where
   toFun g := if g = 1 then 0 else 1
   map_one' := by simp
@@ -418,15 +429,15 @@ def discrete [DecidableEq G] : LyndonLength G ℤ where
 theorem discrete_apply [DecidableEq G] (g : G) : discrete G g = if g = 1 then 0 else 1 :=
   (rfl)
 
-/-- On `ℤ/2`, the length function that is `1` off the identity is not free: (L5) fails for the
-generator, whose square is trivial. -/
+/-- On $`\mathbb{Z}/2`, the length function that is $`1` off the identity is not free: (L5) fails
+for the generator, whose square is trivial. -/
 theorem not_isFree_discrete_zmod_two : ¬(discrete (Multiplicative (ZMod 2))).IsFree := fun h =>
   h.sq_ne_one (g := Multiplicative.ofAdd 1) (by decide) (by decide)
 
 variable (Λ) in
-/-- The absolute value `|a|` on a linearly ordered abelian group `Λ`, written multiplicatively,
-as a Lyndon length function. It is the based length function, at `0`, of the action of `Λ` on
-the `Λ`-tree `Λ` by translations. -/
+/-- The absolute value $`|a|` on a linearly ordered abelian group {lean}`Λ`, written
+multiplicatively, as a Lyndon length function. It is the based length function, at $`0`, of the
+action of {lean}`Λ` on the {lean}`Λ`-tree {lean}`Λ` by translations. -/
 def absLength : LyndonLength (Multiplicative Λ) Λ where
   toFun a := |a.toAdd|
   map_one' := by simp
@@ -461,9 +472,9 @@ theorem isFree_absLength : (absLength Λ).IsFree where
     · rw [abs_of_pos h, abs_of_pos (by grind)]
       grind
 
-/-- The absolute value of a linearly ordered abelian group is a regular Lyndon length function:
-`a` and `b` have the common initial segment `min a b` if both are nonnegative, `max a b` if both
-are nonpositive, and `0` otherwise. -/
+/-- The absolute value of a linearly ordered abelian group is a regular Lyndon length function: $`a`
+and $`b` have the common initial segment $`\min(a, b)` if both are nonnegative, $`\max(a, b)` if
+both are nonpositive, and $`0` otherwise. -/
 theorem isRegular_absLength : (absLength Λ).IsRegular := by
   intro a b
   have ha := abs_max_zero_min_add_min_zero_max_add_abs_sub a.toAdd b.toAdd

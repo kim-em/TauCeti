@@ -17,66 +17,72 @@ import Mathlib.Algebra.Group.Action.Sum
 import Mathlib.GroupTheory.GroupAction.Blocks
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Logic.Embedding.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary equivariant maps and the existence of equivariant maps
 
-Two elementary equivariant maps which `Mathlib/GroupTheory/GroupAction/Hom.lean` leaves
-unrecorded: the unique equivariant map to the one-point space `PUnit`, and the constant equivariant
-map whose value is a fixed point. The range of an equivariant map is an invariant subset of the
-target. Equivariant maps along equal maps of scalars are equivalent (`MulActionHom.ofEqEquiv`).
-For a group action, translation by `g` is equivariant along conjugation by `g`
-(`MulActionHom.conjSMul`).
+Two elementary equivariant maps which {module}`Mathlib.GroupTheory.GroupAction.Hom` leaves
+unrecorded: the unique equivariant map to the one-point space {name}`PUnit`, and the constant
+equivariant map whose value is a fixed point. The range of an equivariant map is an invariant subset
+of the target. Equivariant maps along equal maps of scalars are equivalent
+({forward}`MulActionHom.ofEqEquiv`). For a group action, translation by $`g` is equivariant along
+conjugation by $`g` ({forward}`MulActionHom.conjSMul`).
 
 For group actions, the stabilizer of the preimage of a set of values of an equivariant map is the
-stabilizer of the set; in particular the stabilizer of the image of a point is the stabilizer of
-the fibre through that point. An injective equivariant map preserves and reflects the orbit
-relation. An injective map, equivariant at a point, preserves its stabilizer and, already for
-monoid actions, whether it is fixed; no `MulActionHom` structure is needed. Injectivity on a set
-containing the orbit of the point is enough for the stabilizer.
+stabilizer of the set; in particular the stabilizer of the image of a point is the stabilizer of the
+fibre through that point. An injective equivariant map preserves and reflects the orbit relation. An
+injective map, equivariant at a point, preserves its stabilizer and, already for monoid actions,
+whether it is fixed; no {name}`MulActionHom` structure is needed. Injectivity on a set containing
+the orbit of the point is enough for the stabilizer.
 
-An equivariant map `X →[G] Y` sends each point to a point whose stabilizer contains the
-stabilizer of the first. Conversely, if every point of `X` has such a point in `Y`, an equivariant
-map exists: choose a representative of each orbit of `X`, send it to a point of `Y` fixed by its
-stabilizer, and extend along the orbit. More generally, an equivariant map `f : X →[G] Z` lifts
-along an equivariant map `π : Y →[G] Z` exactly when every point `x` of `X` has a point over `f x`
-whose stabilizer contains the stabilizer of `x`; the existence of an equivariant map `X →[G] Y` is
-the case where `Z` is the point.
+An equivariant map $`X \to[G] Y` sends each point to a point whose stabilizer contains the
+stabilizer of the first. Conversely, if every point of $`X` has such a point in $`Y`, an equivariant
+map exists: choose a representative of each orbit of $`X`, send it to a point of $`Y` fixed by its
+stabilizer, and extend along the orbit. More generally, an equivariant map $`f` from $`X` to $`Z`
+lifts along an equivariant map $`\pi` from $`Y` to $`Z` exactly when every point $`x` of $`X` has a
+point over $`f(x)` whose stabilizer contains the stabilizer of $`x`; the existence of an equivariant
+map $`X \to[G] Y` is the case where $`Z` is the point.
 
 Evaluation at orbit representatives classifies equivariant maps by the fixed points of their
-stabilizers (`MulActionHom.equivPiFixedPoints`). Its inverse extends each prescribed value
+stabilizers ({forward}`MulActionHom.equivPiFixedPoints`). Its inverse extends each prescribed value
 equivariantly along its orbit.
 
 Two points have the same stabilizer exactly when an equivariant permutation of the whole space
-carries one to the other: `g • a ↦ g • b` is then a bijection between the two orbits, which is
-extended by its inverse on the orbit of `b` when the orbits differ, and by the identity elsewhere.
+carries one to the other: $`g \cdot a \mapsto g \cdot b` is then a bijection between the two orbits,
+which is extended by its inverse on the orbit of $`b` when the orbits differ, and by the identity
+elsewhere.
 
 ## Main declarations
 
-* `MulActionHom.toPUnit`: the equivariant map from any space to the point.
-* `MulActionHom.constOfMemFixedPoints`: the constant equivariant map at a fixed point.
-* `MulActionHom.range`: the range of an equivariant map, as an invariant subset.
-* `MulActionHom.ofEqEquiv`: equivariant maps along equal maps of scalars, as an equivalence.
-* `MulActionHom.conjSMul`: translation by `g`, equivariant along conjugation by `g`.
-* `TauCeti.MulAction.stabilizer_preimage_of_subset_range`: the stabilizer of the preimage of a set
-  of values is the stabilizer of the set.
-* `TauCeti.MulAction.stabilizer_eq_of_injective`, `TauCeti.MulAction.stabilizer_eq_of_injOn`,
-  `TauCeti.MulAction.image_fixedPoints_of_bijective`: an equivariant map injective on an orbit
-  preserves stabilizers, and a bijective one carries the fixed points onto the fixed points.
-* `TauCeti.MulAction.orbitRel_apply_iff_of_injective`: an injective equivariant map preserves and
-  reflects the orbit relation.
-* `MulActionHom.exists_comp_eq_iff`: an equivariant map lifts along an equivariant map exactly
-  when every stabilizer of `X` is contained in the stabilizer of a point over the image.
-* `TauCeti.MulAction.nonempty_mulActionHom_iff`: an equivariant map exists exactly when every
-  stabilizer of `X` is contained in a stabilizer of `Y`.
-* `MulActionHom.equivPiFixedPoints`: equivariant maps as stabilizer-fixed values at orbit
+* {forward}`MulActionHom.toPUnit`: the equivariant map from any space to the point.
+* {forward}`MulActionHom.constOfMemFixedPoints`: the constant equivariant map at a fixed point.
+* {forward}`MulActionHom.range`: the range of an equivariant map, as an invariant subset.
+* {forward}`MulActionHom.ofEqEquiv`: equivariant maps along equal maps of scalars, as an
+  equivalence.
+* {forward}`MulActionHom.conjSMul`: translation by $`g`, equivariant along conjugation by $`g`.
+* {forward}`TauCeti.MulAction.stabilizer_preimage_of_subset_range`: the stabilizer of the preimage
+  of a set of values is the stabilizer of the set.
+* {forward}`TauCeti.MulAction.stabilizer_eq_of_injective`,
+  {forward}`TauCeti.MulAction.stabilizer_eq_of_injOn`,
+  {forward}`TauCeti.MulAction.image_fixedPoints_of_bijective`: an equivariant map injective on an
+  orbit preserves stabilizers, and a bijective one carries the fixed points onto the fixed points.
+* {forward}`TauCeti.MulAction.orbitRel_apply_iff_of_injective`: an injective equivariant map
+  preserves and reflects the orbit relation.
+* {forward}`MulActionHom.exists_comp_eq_iff`: an equivariant map lifts along an equivariant map
+  exactly when every stabilizer of $`X` is contained in the stabilizer of a point over the image.
+* {forward}`TauCeti.MulAction.nonempty_mulActionHom_iff`: an equivariant map exists exactly when
+  every stabilizer of $`X` is contained in a stabilizer of $`Y`.
+* {forward}`MulActionHom.equivPiFixedPoints`: equivariant maps as stabilizer-fixed values at orbit
   representatives.
-* `Equiv.Perm.viaEmbedding_smul`: an equivariant permutation, extended along an equivariant
+* {forward}`Equiv.Perm.viaEmbedding_smul`: an equivariant permutation, extended along an equivariant
   embedding, is equivariant.
-* `TauCeti.MulAction.orbitEquivOfStabilizerEq`: for points `a` and `b` with the same stabilizer,
-  the equivariant bijection `g • a ↦ g • b` between their orbits.
-* `TauCeti.MulAction.exists_perm_map_smul_apply_eq_iff`: an equivariant permutation carries `a` to
-  `b` exactly when `a` and `b` have the same stabilizer.
+* {forward}`TauCeti.MulAction.orbitEquivOfStabilizerEq`: for points $`a` and $`b` with the same
+  stabilizer, the equivariant bijection $`g \cdot a \mapsto g \cdot b` between their orbits.
+* {forward}`TauCeti.MulAction.exists_perm_map_smul_apply_eq_iff`: an equivariant permutation carries
+  $`a` to $`b` exactly when $`a` and $`b` have the same stabilizer.
 -/
 
 public section
@@ -90,7 +96,7 @@ namespace MulActionHom
 variable {M N X Y : Type*} [SMul M X] {φ : M → N}
 
 variable (X φ) in
-/-- The equivariant map from `X` to the point. -/
+/-- The equivariant map from {lean}`X` to the point. -/
 def toPUnit : X →ₑ[φ] PUnit.{w + 1} :=
   ⟨fun _ ↦ PUnit.unit, fun _ _ ↦ rfl⟩
 
@@ -100,7 +106,7 @@ theorem coe_toPUnit : ⇑(toPUnit.{w} X φ) = Function.const X PUnit.unit :=
 
 variable [Monoid N] [MulAction N Y]
 
-/-- The equivariant map from `X` with constant value a fixed point `y` of `Y`. -/
+/-- The equivariant map from {lean}`X` with constant value a fixed point {lean}`y` of {lean}`Y`. -/
 def constOfMemFixedPoints {y : Y} (hy : y ∈ fixedPoints N Y) : X →ₑ[φ] Y :=
   ⟨fun _ ↦ y, fun m _ ↦ (hy (φ m)).symm⟩
 
@@ -140,8 +146,8 @@ namespace MulActionHom
 
 variable {M N X Y : Type*} [SMul M X] [SMul N Y] {φ φ' : M → N}
 
-/-- Equivariant maps along equal maps of scalars are the same: Mathlib's `MulActionHom.ofEq` as an
-equivalence. -/
+/-- Equivariant maps along equal maps of scalars are the same: Mathlib's {name}`MulActionHom.ofEq`
+as an equivalence. -/
 def ofEqEquiv (h : φ = φ') : (X →ₑ[φ] Y) ≃ (X →ₑ[φ'] Y) where
   toFun := ofEq h
   invFun := ofEq h.symm
@@ -161,8 +167,8 @@ section Conj
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- Translation by `g` is equivariant along conjugation by `g`:
-`g • (h • x) = (g * h * g⁻¹) • (g • x)`. -/
+/-- Translation by {lean}`g` is equivariant along conjugation by {lean}`g`:
+$`g \cdot (h \cdot x) = (g \cdot h \cdot g^{-1}) \cdot (g \cdot x)`. -/
 def conjSMul (g : G) : X →ₑ[(MulAut.conj g).toMonoidHom] X where
   toFun x := g • x
   map_smul' h x := by simp [mul_smul]
@@ -175,8 +181,8 @@ end Conj
 
 end MulActionHom
 
-/-- An equivariant permutation of `Y`, extended along an equivariant embedding of `Y` in `X` by
-the identity outside its range, is an equivariant permutation of `X`. -/
+/-- An equivariant permutation of {lean}`Y`, extended along an equivariant embedding of {lean}`Y` in
+{lean}`X` by the identity outside its range, is an equivariant permutation of {lean}`X`. -/
 theorem Equiv.Perm.viaEmbedding_smul {G X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]
     (p : Equiv.Perm Y) (ι : Y ↪ X) (hp : ∀ (g : G) (y : Y), p (g • y) = g • p y)
     (hι : ∀ (g : G) (y : Y), ι (g • y) = g • ι y) (g : G) (x : X) :
@@ -211,8 +217,8 @@ theorem iterate_map_smul {R F M : Type*} [SMul R M] [FunLike F M M]
     (f : F) (n : ℕ) (r : R) (x : M) : f^[n] (r • x) = r • f^[n] x := by
   simpa only [Function.iterate_id, id_eq] using iterate_map_smulₛₗ (σ := id) f n r x
 
-/-- If the iterate `f^[n]` of a map compatible with a twisted scalar action acts on `x` as a scalar
-`c` fixed by the twist, then `f^[n * m]` acts on `x` as `c ^ m`. -/
+/-- If the iterate $`f^n` of a map compatible with a twisted scalar action acts on {lean}`x` as a
+scalar {lean}`c` fixed by the twist, then {lean}`f^[n * m]` acts on {lean}`x` as $`c^m`. -/
 theorem iterate_mul_apply_eq_pow_smul {R F M : Type*} {σ : R → R} [Monoid R] [MulAction R M]
     [FunLike F M M] [MulActionSemiHomClass F σ M M] (f : F) {n : ℕ} {c : R} {x : M}
     (hc : σ c = c) (hx : f^[n] x = c • x) (m : ℕ) : f^[n * m] x = c ^ m • x := by
@@ -271,9 +277,9 @@ end OrbitRel
 
 section Injective
 
-/-- A map injective on a set `s` containing the orbit of `x`, and equivariant at `x`, sends `x` to
-a point with the same stabilizer. This applies to an equivariant partial homeomorphism whose source
-is invariant. -/
+/-- A map injective on a set {lean}`s` containing the orbit of {lean}`x`, and equivariant at
+{lean}`x`, sends {lean}`x` to a point with the same stabilizer. This applies to an equivariant
+partial homeomorphism whose source is invariant. -/
 theorem MulAction.stabilizer_eq_of_injOn (f : X → Y) {s : Set X} (hf : Set.InjOn f s) {x : X}
     (hs : ∀ g : G, g • x ∈ s) (he : ∀ g : G, f (g • x) = g • f x) :
     stabilizer G (f x) = stabilizer G x := by
@@ -282,7 +288,8 @@ theorem MulAction.stabilizer_eq_of_injOn (f : X → Y) {s : Set X} (hf : Set.Inj
   rw [mem_stabilizer_iff, mem_stabilizer_iff, ← he g]
   exact ⟨fun h ↦ hf (hs g) hx h, fun h ↦ by rw [h]⟩
 
-/-- An injective map that is equivariant at `x` sends `x` to a point with the same stabilizer. -/
+/-- An injective map that is equivariant at {lean}`x` sends {lean}`x` to a point with the same
+stabilizer. -/
 theorem MulAction.stabilizer_eq_of_injective (f : X → Y) (hf : Function.Injective f) {x : X}
     (he : ∀ g : G, f (g • x) = g • f x) : stabilizer G (f x) = stabilizer G x :=
   stabilizer_eq_of_injOn f hf.injOn (fun _ ↦ Set.mem_univ _) he
@@ -293,8 +300,8 @@ section FixedPoints
 
 variable {M : Type*} [Monoid M] [MulAction M X] [MulAction M Y]
 
-/-- An injective map that is equivariant at `x` sends `x` to a fixed point exactly when `x` is a
-fixed point. -/
+/-- An injective map that is equivariant at {lean}`x` sends {lean}`x` to a fixed point exactly when
+{lean}`x` is a fixed point. -/
 theorem MulAction.apply_mem_fixedPoints_iff_of_injective {f : X → Y} (hf : Function.Injective f)
     {x : X} (hx : ∀ m : M, f (m • x) = m • f x) :
     f x ∈ fixedPoints M Y ↔ x ∈ fixedPoints M X := by
@@ -397,8 +404,9 @@ namespace TauCeti
 
 variable {G X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]
 
-/-- An equivariant map `f : X →[G] Z` lifts along an equivariant map `π : Y →[G] Z` exactly when
-every point `x` of `X` has a point over `f x` whose stabilizer contains the stabilizer of `x`. -/
+/-- An equivariant map {lean}`f : X →[G] Z` lifts along an equivariant map {lean}`π : Y →[G] Z`
+exactly when every point $`x` of {lean}`X` has a point over $`f(x)` whose stabilizer contains the
+stabilizer of $`x`. -/
 theorem _root_.MulActionHom.exists_comp_eq_iff {Z : Type*} [MulAction G Z] (π : Y →[G] Z)
     (f : X →[G] Z) : (∃ f' : X →[G] Y, π.comp f' = f) ↔
       ∀ x : X, ∃ y : Y, stabilizer G x ≤ stabilizer G y ∧ π y = f x := by
@@ -428,8 +436,8 @@ theorem _root_.MulActionHom.exists_comp_eq_iff {Z : Type*} [MulAction G Z] (π :
     simpa only [MulActionHom.coe_evalFixedPoints] using congrArg (fun v ↦ (v q : Y)) hf'
   simp only [MulActionHom.coe_evalFixedPoints, MulActionHom.comp_apply, hval, hπw]
 
-/-- There is an equivariant map `X →[G] Y` exactly when the stabilizer of every point of `X` is
-contained in the stabilizer of some point of `Y`. -/
+/-- There is an equivariant map {lean}`X →[G] Y` exactly when the stabilizer of every point of
+{lean}`X` is contained in the stabilizer of some point of {lean}`Y`. -/
 theorem MulAction.nonempty_mulActionHom_iff :
     Nonempty (X →[G] Y) ↔ ∀ x : X, ∃ y : Y, stabilizer G x ≤ stabilizer G y := by
   -- An equivariant map to `Y` is the same as a lift of the map from `X` to the point.
@@ -441,15 +449,18 @@ section EquivariantPerm
 
 variable {a b : X}
 
-/-- For points `a` and `b` with the same stabilizer, the bijection `g • a ↦ g • b` between their
-orbits. Without the hypothesis the assignment is not well defined. The bijection is equivariant,
-by `orbitEquivOfStabilizerEq_smul`. -/
+/-- For points {lean}`a` and {lean}`b` with the same stabilizer, the bijection
+$`g \cdot a \mapsto g \cdot b` between their orbits. Without the hypothesis the assignment is not
+well defined. The bijection is equivariant, by
+{forward (full := TauCeti.MulAction.orbitEquivOfStabilizerEq_smul)}`orbitEquivOfStabilizerEq_smul`.
+-/
 noncomputable def MulAction.orbitEquivOfStabilizerEq (h : stabilizer G a = stabilizer G b) :
     orbit G a ≃ orbit G b :=
   (orbitEquivQuotientStabilizer G a).trans
     ((Subgroup.quotientEquivOfEq h).trans (orbitEquivQuotientStabilizer G b).symm)
 
-/-- `orbitEquivOfStabilizerEq` sends `g • a` to `g • b`. -/
+/-- {name (full := TauCeti.MulAction.orbitEquivOfStabilizerEq)}`orbitEquivOfStabilizerEq` sends
+$`g \cdot a` to $`g \cdot b`. -/
 @[simp]
 theorem MulAction.orbitEquivOfStabilizerEq_mk (h : stabilizer G a = stabilizer G b) (g : G) :
     orbitEquivOfStabilizerEq h ⟨g • a, mem_orbit a g⟩ = ⟨g • b, mem_orbit b g⟩ := by
@@ -459,7 +470,8 @@ theorem MulAction.orbitEquivOfStabilizerEq_mk (h : stabilizer G a = stabilizer G
     Subgroup.quotientEquivOfEq_mk]
   exact Subtype.ext (orbitEquivQuotientStabilizer_symm_apply G b g)
 
-/-- `orbitEquivOfStabilizerEq` is equivariant. -/
+/-- {name (full := TauCeti.MulAction.orbitEquivOfStabilizerEq)}`orbitEquivOfStabilizerEq` is
+equivariant. -/
 @[simp]
 theorem MulAction.orbitEquivOfStabilizerEq_smul (h : stabilizer G a = stabilizer G b) (g : G)
     (x : orbit G a) :
@@ -470,7 +482,9 @@ theorem MulAction.orbitEquivOfStabilizerEq_smul (h : stabilizer G a = stabilizer
       ⟨(g * k) • c, mem_orbit c (g * k)⟩ := Subtype.ext (mul_smul g k c).symm
   rw [hk a, orbitEquivOfStabilizerEq_mk, orbitEquivOfStabilizerEq_mk, hk b]
 
-/-- The inverse of `orbitEquivOfStabilizerEq` is the bijection `g • b ↦ g • a`. -/
+/-- The inverse of
+{name (full := TauCeti.MulAction.orbitEquivOfStabilizerEq)}`orbitEquivOfStabilizerEq` is the
+bijection $`g \cdot b \mapsto g \cdot a`. -/
 @[simp]
 theorem MulAction.orbitEquivOfStabilizerEq_symm (h : stabilizer G a = stabilizer G b) :
     (orbitEquivOfStabilizerEq h).symm = orbitEquivOfStabilizerEq h.symm := by
@@ -478,8 +492,8 @@ theorem MulAction.orbitEquivOfStabilizerEq_symm (h : stabilizer G a = stabilizer
   obtain ⟨k, rfl⟩ := mem_orbit_iff.mp hx
   rw [Equiv.symm_apply_eq, orbitEquivOfStabilizerEq_mk, orbitEquivOfStabilizerEq_mk]
 
-/-- An equivariant permutation carries `a` to `b` exactly when `a` and `b` have the same
-stabilizer. The two points need not lie in one orbit. -/
+/-- An equivariant permutation carries {lean}`a` to {lean}`b` exactly when {lean}`a` and {lean}`b`
+have the same stabilizer. The two points need not lie in one orbit. -/
 theorem MulAction.exists_perm_map_smul_apply_eq_iff :
     (∃ σ : Equiv.Perm X, (∀ (g : G) (x : X), σ (g • x) = g • σ x) ∧ σ a = b) ↔
       stabilizer G a = stabilizer G b := by
@@ -517,7 +531,7 @@ namespace TauCeti
 
 open MulAction
 
-/-- A point has the same stabilizer in its orbit as in `X`. -/
+/-- A point has the same stabilizer in its orbit as in {lean}`X`. -/
 @[simp]
 theorem stabilizer_orbit_coe {G : Type*} {X : Type*} [Group G] [MulAction G X] {x : X}
     (y : orbit G x) : stabilizer G y = stabilizer G (y : X) :=

@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions parametrized by the homomorphisms of a group over the coefficients
 
-Let `K` and `H` be groups over `G` and `p : X → K` a tuple of elements of `K`. Composing with the
-homomorphisms `K → H` over `G` gives a set of points `{ψ ∘ p}` of `H^X`, the *image* of `p`. This
-file relates the image to the algebraic geometry of `H`.
+Let $`K` and $`H` be groups over $`G` and $`p : X \to K` a tuple of elements of $`K`. Composing with
+the homomorphisms $`K \to H` over $`G` gives a set of points $`\{\psi \circ p\}` of $`H^X`, the
+_image_ of $`p`. This file relates the image to the algebraic geometry of $`H`.
 
-* If an algebraic set `V(S)` is the union of the images of tuples `p j : X → K j` in groups
-  separated by `H`, the radical of `S` is the intersection of the kernels of the evaluations at the
-  `p j`, because an equation vanishes on the image of `p j` exactly when it vanishes at `p j`.
-* If `K` is discriminated by `H` over `G`, the image of `p` is irreducible in the Zariski
+* If an algebraic set $`V(S)` is the union of the images of tuples $`p j : X \to K j` in groups
+  separated by $`H`, the radical of $`S` is the intersection of the kernels of the evaluations at
+  the $`p(j)`, because an equation vanishes on the image of $`p(j)` exactly when it vanishes at
+  $`p(j)`.
+* If $`K` is discriminated by $`H` over $`G`, the image of $`p` is irreducible in the Zariski
   topology.
 
 These statements are the interface between a cover of a solution set by the images of tuples in
-groups discriminated by `H` (over a free group, groups given by triangular quasi-quadratic
+groups discriminated by $`H` (over a free group, groups given by triangular quasi-quadratic
 systems) and the radical and the irreducible components of that solution set.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Rad_eq_iInf_ker_eval`: the radical of a system whose algebraic set is a
-  union of images of tuples in groups separated by `H`.
-* `TauCeti.GroupAlgGeom.IsDiscriminatedBy.isIrreducible_range_comp`: the image of a tuple in a
-  group discriminated by `H` is irreducible.
+* {forward}`TauCeti.GroupAlgGeom.Rad_eq_iInf_ker_eval`: the radical of a system whose algebraic set
+  is a union of images of tuples in groups separated by $`H`.
+* {forward}`TauCeti.GroupAlgGeom.IsDiscriminatedBy.isIrreducible_range_comp`: the image of a tuple
+  in a group discriminated by $`H` is irreducible.
 
 ## References
 
@@ -64,8 +68,9 @@ private theorem V_ker_subset_range_comp (π : GHom (inl : G →* GX G Y) κ)
   refine ⟨(GX.quotientEvalGHom v hv).comp (χ.symmOfBijective hχ), funext fun y => ?_⟩
   simp [← hχm]
 
-/-- If `K` is discriminated by `H` over `G`, the image in `H^X` of a tuple of elements of `K`
-under all homomorphisms `K → H` over `G` is irreducible in the Zariski topology. -/
+/-- If {lean}`K` is discriminated by {lean}`H` over {lean}`G`, the image in $`H^X` of a tuple of
+elements of {lean}`K` under all homomorphisms $`K \to H` over {lean}`G` is irreducible in the
+Zariski topology. -/
 theorem IsDiscriminatedBy.isIrreducible_range_comp (h : IsDiscriminatedBy κ ι) (p : X → K) :
     @IsIrreducible (X → H) (zariskiTopology ι X) (Set.range fun ψ : GHom κ ι => ψ ∘ p) := by
   let := zariskiTopology ι X
@@ -85,9 +90,9 @@ theorem IsDiscriminatedBy.isIrreducible_range_comp (h : IsDiscriminatedBy κ ι)
   ext ψ x
   simp
 
-/-- If the algebraic set of `S` over `H` is the union of the images of tuples `p j` of elements of
-groups `K j` separated by `H`, then the radical of `S` is the intersection of the kernels of the
-evaluations at the `p j`. -/
+/-- If the algebraic set of {lean}`S` over {lean}`H` is the union of the images of tuples $`p(j)` of
+elements of groups $`K(j)` separated by {lean}`H`, then the radical of {lean}`S` is the intersection
+of the kernels of the evaluations at the $`p(j)`. -/
 theorem Rad_eq_iInf_ker_eval {J : Type*} {K : J → Type*} [∀ j, Group (K j)] {κ : ∀ j, G →* K j}
     (h : ∀ j, IsSeparatedBy (κ j) ι) (p : ∀ j, X → K j) {S : Set (GX G X)}
     (hS : V ι S = ⋃ j, Set.range fun ψ : GHom (κ j) ι => ψ ∘ p j) :

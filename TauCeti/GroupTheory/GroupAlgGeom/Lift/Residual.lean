@@ -6,48 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual systems and reconstruction words
 
-Let `S₂ ⊆ G[P]` be a system in lower variables `P` and `S ⊆ G[Q ⊔ P]` a system in top variables
-`Q` and the lower variables, every solution of which restricts to a solution of `S₂`; for the
-equations of a triangular quasi-quadratic system, `S₂` is the system of its lower levels. Let
-`T(Q, P, Z) = 1 ∧ W(Q, P, Z) ≠ 1` be a system with an inequation in further variables `Z`.
+Let $`S_2 \subseteq G[P]` be a system in lower variables $`P` and $`S \subseteq G[Q \sqcup P]` a
+system in top variables $`Q` and the lower variables, every solution of which restricts to a
+solution of $`S_2`; for the equations of a triangular quasi-quadratic system, $`S_2` is the system
+of its lower levels. Let $`T(Q, P, Z) = 1 \land W(Q, P, Z) \ne 1` be a system with an inequation in
+further variables $`Z`.
 
-A *residual system* of `T ∧ W ≠ 1` over `S` relative to `S₂` is a system `Δ(P, M) = 1` with an
-inequation `ω(P, M) ≠ 1` in the lower variables and new variables `M`, together with
-*reconstruction words* `q(Q, P, M)` for the variables `Z`, such that
+A _residual system_ of $`T \land W \ne 1` over $`S` relative to $`S_2` is a system
+$`\Delta(P, M) = 1` with an inequation $`\omega(P, M) \ne 1` in the lower variables and new
+variables $`M`, together with _reconstruction words_ $`q(Q, P, M)` for the variables $`Z`, such that
 
-* the reconstruction words solve `T` at every point `θ` of a family of solutions of `S` that
-  separates the coordinate group of `S`, for every solution `m` of `Δ(θ|_P, M) = 1`;
-* the residual inequation forces the reconstructed inequation: if `(v, m)` solves `Δ` with
-  `ω(v, m) ≠ 1` and `v` solves `S₂`, then some solution `(x, v)` of `S` over `v` has
-  `W(x, v, q(x, v, m)) ≠ 1`.
+* the reconstruction words solve $`T` at every point $`\theta` of a family of solutions of $`S` that
+  separates the coordinate group of $`S`, for every solution $`m` of $`\Delta(\theta|_P, M) = 1`;
+* the residual inequation forces the reconstructed inequation: if $`(v, m)` solves $`\Delta` with
+  $`\omega(v, m) \ne 1` and $`v` solves $`S_2`, then some solution $`(x, v)` of $`S` over $`v` has
+  $`W(x, v, q(x, v, m)) \ne 1`.
 
-Then a lift of the residual system to the generic point of `S₂` gives a lift of `T ∧ W ≠ 1` to
-the generic point of `S`: the residual values found in the coordinate group of `S₂` are carried
-into the coordinate group of `S`, and the reconstruction words evaluated there solve `T` and keep
-`W` nontrivial. This is the step "variables `M` can be found as elements of `G₂`, and variables
-`Y` as elements of `G₁`" of the induction on levels in the implicit function theorem for regular
-NTQ systems ([IFT], §7.6, proof of Theorem 11). Only the separation of coordinate groups by their
-points is used: no discrimination property of the coordinate group of `S₂` is needed.
+Then a lift of the residual system to the generic point of $`S_2` gives a lift of $`T \land W \ne 1`
+to the generic point of $`S`: the residual values found in the coordinate group of $`S_2` are
+carried into the coordinate group of $`S`, and the reconstruction words evaluated there solve $`T`
+and keep $`W` nontrivial. This is the step "variables $`M` can be found as elements of $`G_2`, and
+variables $`Y` as elements of $`G_1`" of the induction on levels in the implicit function theorem
+for regular NTQ systems (\[IFT\], §7.6, proof of Theorem 11). Only the separation of coordinate
+groups by their points is used: no discrimination property of the coordinate group of $`S_2` is
+needed.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.IsResidual`: `(Δ, ω, q)` is a residual system of `T ∧ W ≠ 1` over
-  `S` relative to `S₂`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.IsResidual`: $`(\Delta, \omega, q)` is a residual system of
+  $`T \land W \ne 1` over $`S` relative to $`S_2`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.IsResidual.hasLiftNe`: a lift of a residual system to the generic
-  point of `S₂` gives a lift of `T ∧ W ≠ 1` to the generic point of `S`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.IsResidual.hasLiftNe`: a lift of a residual system to the
+  generic point of $`S_2` gives a lift of $`T \land W \ne 1` to the generic point of $`S`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.6, Theorem 11 and its proof; §7.4, the end of the proof of Theorem 9.
-* [LIFT] O. Kharlampovich, A. Myasnikov, *Algebraic geometry over free groups: lifting solutions
+* \[LIFT\] O. Kharlampovich, A. Myasnikov, *Algebraic geometry over free groups: lifting solutions
   into generic points*, Contemp. Math. 378 (2005), §8, proof of Theorem B.
 -/
 
@@ -59,29 +64,31 @@ open Monoid.Coprod
 
 variable {G H P Q M Z : Type*} [Group G] [Group H]
 
-/-- `(Δ, ω, q)` is a *residual system* of `T(Q, P, Z) = 1 ∧ W(Q, P, Z) ≠ 1` over `S ⊆ G[Q ⊔ P]`
-relative to the lower system `S₂ ⊆ G[P]`: the reconstruction words `q(Q, P, M)` for the variables
-`Z` solve `T` at every point of a family of solutions of `S` separating its coordinate group,
-whenever the new variables `M` solve the residual system `Δ(P, M) = 1` over the lower part of the
-point; and whenever `v` solves `S₂` and `m` solves `Δ(v, M) = 1` with `ω(v, m) ≠ 1`, the
-reconstructed inequation `W ≠ 1` holds at some solution `(x, v)` of `S` over `v`. -/
+/-- $`(\Delta, \omega, q)` is a _residual system_ of $`T(Q, P, Z) = 1 \land W(Q, P, Z) \ne 1` over
+$`S \subseteq G[Q \sqcup P]` relative to the lower system $`S_2 \subseteq G[P]`: the reconstruction
+words $`q(Q, P, M)` for the variables {lean}`Z` solve {lean}`T` at every point of a family of
+solutions of {lean}`S` separating its coordinate group, whenever the new variables {lean}`M` solve
+the residual system $`\Delta(P, M) = 1` over the lower part of the point; and whenever $`v` solves
+{lean}`S₂` and $`m` solves $`\Delta(v, M) = 1` with $`\omega(v, m) \ne 1`, the reconstructed
+inequation $`W \ne 1` holds at some solution $`(x, v)` of {lean}`S` over $`v`. -/
 structure IsResidual (ι : G →* H) (S₂ : Set (GX G P)) (S : Set (GX G (Q ⊕ P)))
     (T : Set (GX G ((Q ⊕ P) ⊕ Z))) (W : GX G ((Q ⊕ P) ⊕ Z)) (Δ : Set (GX G (P ⊕ M)))
     (ω : GX G (P ⊕ M)) (q : Z → GX G ((Q ⊕ P) ⊕ M)) : Prop where
-  /-- The reconstruction words solve `T` on a family of solutions of `S` separating its coordinate
-  group, for every solution of the residual system over the lower part of the point. -/
+  /-- The reconstruction words solve {lean}`T` on a family of solutions of {lean}`S` separating its
+  coordinate group, for every solution of the residual system over the lower part of the point. -/
   exists_family : ∃ Θ ⊆ V ι S, I ι Θ ≤ Rad ι S ∧ ∀ θ ∈ Θ, ∀ m : M → H,
     Sum.elim (θ ∘ Sum.inr) m ∈ V ι Δ → Sum.elim θ (wordMap ι q (Sum.elim θ m)) ∈ V ι T
-  /-- The residual inequation forces the reconstructed inequation at a solution of `S` over the
-  same lower point. -/
+  /-- The residual inequation forces the reconstructed inequation at a solution of {lean}`S` over
+  the same lower point. -/
   exists_ne : ∀ v ∈ V ι S₂, ∀ m : M → H, Sum.elim v m ∈ V ι Δ → eval ι (Sum.elim v m) ω ≠ 1 →
     ∃ x : Q → H, Sum.elim x v ∈ V ι S ∧
       eval ι (Sum.elim (Sum.elim x v) (wordMap ι q (Sum.elim (Sum.elim x v) m))) W ≠ 1
 
-/-- **Reconstruction from a residual system** ([IFT], §7.6, proof of Theorem 11). If every
-solution of `S` restricts to a solution of the lower system `S₂`, and `(Δ, ω, q)` is a residual
-system of `T ∧ W ≠ 1` over `S` relative to `S₂`, then a lift of `Δ ∧ ω ≠ 1` to the generic point
-of `S₂` gives a lift of `T ∧ W ≠ 1` to the generic point of `S`. -/
+/-- *Reconstruction from a residual system* (\[IFT\], §7.6, proof of Theorem 11). If every solution
+of {lean}`S` restricts to a solution of the lower system {lean}`S₂`, and $`(\Delta, \omega, q)` is a
+residual system of $`T \land W \ne 1` over {lean}`S` relative to {lean}`S₂`, then a lift of
+$`\Delta \land \omega \ne 1` to the generic point of {lean}`S₂` gives a lift of $`T \land W \ne 1`
+to the generic point of {lean}`S`. -/
 theorem IsResidual.hasLiftNe {ι : G →* H} {S₂ : Set (GX G P)} {S : Set (GX G (Q ⊕ P))}
     {T : Set (GX G ((Q ⊕ P) ⊕ Z))} {W : GX G ((Q ⊕ P) ⊕ Z)} {Δ : Set (GX G (P ⊕ M))}
     {ω : GX G (P ⊕ M)} {q : Z → GX G ((Q ⊕ P) ⊕ M)} (hS : ∀ v ∈ V ι S, v ∘ Sum.inr ∈ V ι S₂)

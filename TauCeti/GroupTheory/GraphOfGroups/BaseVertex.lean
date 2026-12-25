@@ -6,47 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GraphOfGroups.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of base vertex for the fundamental group of a graph of groups
 
-An `𝔸`-path `p` from `a` to `b` in a graph of groups `𝔸` conjugates closed paths at `a` into
-closed paths at `b`, `q ↦ p⁻¹ q p`, and so gives an isomorphism
-`π₁.mulEquivOfPath p : π₁(𝔸, a) ≃* π₁(𝔸, b)`. It depends only on the homotopy class of `p`, the
-empty path gives the identity, concatenation of paths gives composition, and for a closed path
-`p` it is the inner automorphism by `p⁻¹`. Over a preconnected graph any two vertices are joined
-by an `𝔸`-path, so the fundamental groups at any two vertices are isomorphic.
+An $`\mathbb{A}`-path $`p` from $`a` to $`b` in a graph of groups $`\mathbb{A}` conjugates closed
+paths at $`a` into closed paths at $`b`, $`q \mapsto p^{-1} q p`, and so gives an isomorphism
+{forward_lean (ns := TauCeti.GraphOfGroups)}`(π₁.mulEquivOfPath p : π₁ 𝔸 a ≃* π₁ 𝔸 b)`. It depends
+only on the homotopy class of $`p`, the empty path gives the identity, concatenation of paths gives
+composition, and for a closed path $`p` it is the inner automorphism by $`p^{-1}`. Over a
+preconnected graph any two vertices are joined by an $`\mathbb{A}`-path, so the fundamental groups
+at any two vertices are isomorphic.
 
 The isomorphism is compatible with the embeddings of vertex groups: it sends the conjugate
-`q g q⁻¹` of `g ∈ A_c` along a path `q` from `a` to `c` to the conjugate of `g` along `p⁻¹ q`.
-The images of a subgroup of `A_c` along two paths from the same vertex are conjugate, so the
-change of base vertex carries the image of any subgroup of a vertex group (the vertex group
-itself, or an edge group image `α_e(A_e)` or `ω_e(A_e)`) to a conjugate of its image along any
-chosen path from `b`. Read in `π₁(𝔸, T)`, the change of base vertex is conjugation by the inverse
-of the image of `p`, `x ↦ p⁻¹ x p`.
+$`q g q^{-1}` of $`g \in A_c` along a path $`q` from $`a` to $`c` to the conjugate of $`g` along
+$`p^{-1} q`. The images of a subgroup of $`A_c` along two paths from the same vertex are conjugate,
+so the change of base vertex carries the image of any subgroup of a vertex group (the vertex group
+itself, or an edge group image $`\alpha_e(A_e)` or $`\omega_e(A_e)`) to a conjugate of its image
+along any chosen path from $`b`. Read in $`\pi_1(\mathbb{A}, T)`, the change of base vertex is
+conjugation by the inverse of the image of $`p`, $`x \mapsto p^{-1} x p`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.π₁.mulEquivOfPath`: the isomorphism `π₁(𝔸, a) ≃* π₁(𝔸, b)` given by
-  an `𝔸`-path from `a` to `b`.
+* {forward}`TauCeti.GraphOfGroups.π₁.mulEquivOfPath`: the isomorphism
+  $`\pi_1(\mathbb{A}, a) \simeq_* \pi_1(\mathbb{A}, b)` given by an $`\mathbb{A}`-path from $`a` to
+  $`b`.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.π₁.mulEquivOfPath_comp`, `π₁.mulEquivOfPath_symm`,
-  `π₁.mulEquivOfPath_congr`: change of base vertex is functorial in homotopy classes of paths.
-* `TauCeti.GraphOfGroups.π₁.mulEquivOfPath_eq_conj`: along a closed path it is an inner
+* {forward}`TauCeti.GraphOfGroups.π₁.mulEquivOfPath_comp`,
+  {forward (full := TauCeti.GraphOfGroups.π₁.mulEquivOfPath_symm)}`π₁.mulEquivOfPath_symm`,
+  {forward (full := TauCeti.GraphOfGroups.π₁.mulEquivOfPath_congr)}`π₁.mulEquivOfPath_congr`: change
+  of base vertex is functorial in homotopy classes of paths.
+* {forward}`TauCeti.GraphOfGroups.π₁.mulEquivOfPath_eq_conj`: along a closed path it is an inner
   automorphism.
-* `TauCeti.GraphOfGroups.π₁.mulEquivOfPath_comp_vertexHom`, `π₁.mulEquivOfPath_vertexHom`: its
-  effect on `π₁.vertexHom`.
-* `TauCeti.GraphOfGroups.π₁.map_mulEquivOfPath_map_vertexHom`: it carries the image of a
+* {forward}`TauCeti.GraphOfGroups.π₁.mulEquivOfPath_comp_vertexHom`,
+  {forward (full := TauCeti.GraphOfGroups.π₁.mulEquivOfPath_vertexHom)}`π₁.mulEquivOfPath_vertexHom`:
+  its effect on {name (full := TauCeti.GraphOfGroups.π₁.vertexHom)}`π₁.vertexHom`.
+* {forward}`TauCeti.GraphOfGroups.π₁.map_mulEquivOfPath_map_vertexHom`: it carries the image of a
   subgroup of a vertex group to a conjugate of its image.
-* `TauCeti.GraphOfGroups.π₁.nonempty_mulEquiv_of_preconnected`: over a preconnected graph,
-  `π₁(𝔸, a) ≃* π₁(𝔸, b)` for all vertices `a`, `b`.
+* {forward}`TauCeti.GraphOfGroups.π₁.nonempty_mulEquiv_of_preconnected`: over a preconnected graph,
+  $`\pi_1(\mathbb{A}, a) \simeq_* \pi_1(\mathbb{A}, b)` for all vertices $`a`, $`b`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §5.1, Proposition 20.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J.-P. Serre, _Trees_, Chapter I, §5.1, Proposition 20.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definitions 2.2–2.3.
 -/
 
@@ -97,9 +105,10 @@ private theorem conjHom_conjHom {p : 𝔸.Path ⟨a⟩ ⟨b⟩} {p' : 𝔸.Path 
     (h : Path.Homotopic (p.comp p') .nil) (x : π₁ 𝔸 a) : conjHom p' (conjHom p x) = x := by
   rw [← conjHom_comp, conjHom_congr h, conjHom_nil]
 
-/-- Change of base vertex: an `𝔸`-path `p` from `a` to `b` gives the isomorphism
-`π₁(𝔸, a) ≃* π₁(𝔸, b)` sending the class of a closed path `q` at `a` to the class of `p⁻¹ q p`.
-Its inverse is the change of base vertex along the reverse path. -/
+/-- Change of base vertex: an {lean}`𝔸`-path {lean}`p` from {lean}`a` to {lean}`b` gives the
+isomorphism $`\pi_1(\mathbb{A}, a) \simeq_* \pi_1(\mathbb{A}, b)` sending the class of a closed path
+$`q` at {lean}`a` to the class of $`p^{-1} q p`. Its inverse is the change of base vertex along the
+reverse path. -/
 def mulEquivOfPath (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : π₁ 𝔸 a ≃* π₁ 𝔸 b :=
   MonoidHom.toMulEquiv (conjHom p) (conjHom p.reverse)
     (MonoidHom.ext (conjHom_conjHom (Path.Homotopic.comp_reverse p)))
@@ -109,7 +118,7 @@ def mulEquivOfPath (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : π₁ 𝔸 a ≃* π₁ �
     mulEquivOfPath p (mk q) = mk ((p.reverse.comp q).comp p) :=
   conjHom_mk p q
 
-/-- The inverse of the change of base vertex along `p` is the change along `p⁻¹`. -/
+/-- The inverse of the change of base vertex along {lean}`p` is the change along $`p^{-1}`. -/
 theorem mulEquivOfPath_symm (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     (mulEquivOfPath p).symm = mulEquivOfPath p.reverse :=
   MulEquiv.ext fun _ ↦ rfl
@@ -141,13 +150,13 @@ theorem mulEquivOfPath_congr {p p' : 𝔸.Path ⟨a⟩ ⟨b⟩} (h : p.Homotopic
     mulEquivOfPath p = mulEquivOfPath p' :=
   MulEquiv.ext (conjHom_congr h)
 
-/-- Along a closed path `s`, the change of base vertex is conjugation by `s⁻¹`. -/
+/-- Along a closed path {lean}`s`, the change of base vertex is conjugation by $`s^{-1}`. -/
 theorem mulEquivOfPath_eq_conj (s : 𝔸.Path ⟨a⟩ ⟨a⟩) : mulEquivOfPath s = MulAut.conj (mk s)⁻¹ :=
   MulEquiv.ext fun x ↦ induction_on x fun q ↦ by
     simp [← mk_reverse, ← mk_comp]
 
-/-- The change of base vertex along `p` sends the conjugate of `g ∈ A_c` along a path `q` to its
-conjugate along `p⁻¹ q`. -/
+/-- The change of base vertex along {lean}`p` sends the conjugate of $`g \in A_c` along a path
+{lean}`q` to its conjugate along $`p^{-1} q`. -/
 @[simp] theorem mulEquivOfPath_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (q : 𝔸.Path ⟨a⟩ ⟨c⟩)
     (g : 𝔸.vertexGroup c) : mulEquivOfPath p (vertexHom q g) = vertexHom (p.reverse.comp q) g := by
   simp only [vertexHom_apply, mulEquivOfPath_mk, Quiver.Path.reverse_comp,
@@ -157,8 +166,8 @@ conjugate along `p⁻¹ q`. -/
     (mulEquivOfPath p : π₁ 𝔸 a →* π₁ 𝔸 b).comp (vertexHom q) = vertexHom (p.reverse.comp q) :=
   MonoidHom.ext (mulEquivOfPath_vertexHom p q)
 
-/-- The inverse of the change of base vertex along `p` sends the conjugate of `g ∈ A_c` along a
-path `q` from `b` to its conjugate along `p q`. -/
+/-- The inverse of the change of base vertex along {lean}`p` sends the conjugate of $`g \in A_c`
+along a path {lean}`q` from {lean}`b` to its conjugate along $`p q`. -/
 @[simp] theorem mulEquivOfPath_symm_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (q : 𝔸.Path ⟨b⟩ ⟨c⟩)
     (g : 𝔸.vertexGroup c) : (mulEquivOfPath p).symm (vertexHom q g) = vertexHom (p.comp q) g := by
   simp [mulEquivOfPath_symm]
@@ -167,10 +176,11 @@ path `q` from `b` to its conjugate along `p q`. -/
     ((mulEquivOfPath p).symm : π₁ 𝔸 b →* π₁ 𝔸 a).comp (vertexHom q) = vertexHom (p.comp q) :=
   MonoidHom.ext (mulEquivOfPath_symm_vertexHom p q)
 
-/-- The change of base vertex along `p` carries the image of a subgroup `H` of a vertex group
-`A_c` along a path `q` from `a` to a conjugate of its image along any path `r` from `b`: the
-conjugate by the class of `p⁻¹ q r⁻¹`. With `H = ⊤` this is the image of the vertex group, and
-with `H` the image of an edge group under `α_e` or `ω_e` it is an edge group image. -/
+/-- The change of base vertex along {lean}`p` carries the image of a subgroup {lean}`H` of a vertex
+group $`A_c` along a path {lean}`q` from {lean}`a` to a conjugate of its image along any path
+{lean}`r` from {lean}`b`: the conjugate by the class of $`p^{-1} q r^{-1}`. With $`H = \top` this is
+the image of the vertex group, and with {lean}`H` the image of an edge group under $`\alpha_e` or
+$`\omega_e` it is an edge group image. -/
 theorem map_mulEquivOfPath_map_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (q : 𝔸.Path ⟨a⟩ ⟨c⟩)
     (r : 𝔸.Path ⟨b⟩ ⟨c⟩) (H : Subgroup (𝔸.vertexGroup c)) :
     (H.map (vertexHom q)).map (mulEquivOfPath p : π₁ 𝔸 a →* π₁ 𝔸 b) =
@@ -178,14 +188,14 @@ theorem map_mulEquivOfPath_map_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (q : �
         (MulAut.conj (mk ((p.reverse.comp q).comp r.reverse)) : π₁ 𝔸 b →* π₁ 𝔸 b) := by
   rw [Subgroup.map_map, mulEquivOfPath_comp_vertexHom, map_vertexHom_eq_map_conj r]
 
-/-- Reading letters in `π₁(𝔸, T)` turns the change of base vertex along `p` into conjugation by
-the inverse of the image of `p`, `x ↦ p⁻¹ x p`. -/
+/-- Reading letters in $`\pi_1(\mathbb{A}, T)` turns the change of base vertex along {lean}`p` into
+conjugation by the inverse of the image of {lean}`p`, $`x \mapsto p^{-1} x p`. -/
 @[simp] theorem toπ₁Tree_mulEquivOfPath (T : Set Γ.E) (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (x : π₁ 𝔸 a) :
     toπ₁Tree 𝔸 b T (mulEquivOfPath p x) = (p.toπ₁Tree T)⁻¹ * toπ₁Tree 𝔸 a T x * p.toπ₁Tree T :=
   induction_on x fun q ↦ by simp [mul_assoc]
 
-/-- Reading letters in `π₁(𝔸, T)` turns the inverse of the change of base vertex along `p` into
-conjugation by the image of `p`, `x ↦ p x p⁻¹`. -/
+/-- Reading letters in $`\pi_1(\mathbb{A}, T)` turns the inverse of the change of base vertex along
+{lean}`p` into conjugation by the image of {lean}`p`, $`x \mapsto p x p^{-1}`. -/
 @[simp] theorem toπ₁Tree_mulEquivOfPath_symm (T : Set Γ.E) (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (x : π₁ 𝔸 b) :
     toπ₁Tree 𝔸 a T ((mulEquivOfPath p).symm x) =
       p.toπ₁Tree T * toπ₁Tree 𝔸 b T x * (p.toπ₁Tree T)⁻¹ := by

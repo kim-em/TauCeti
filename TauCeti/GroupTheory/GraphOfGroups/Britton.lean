@@ -7,31 +7,38 @@ module
 
 public import TauCeti.GroupTheory.GraphOfGroups.NormalForm
 public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Britton's lemma for one-edge graphs of groups
 
 Britton's lemma for graphs of groups,
-`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toπ₁Tree_toPath_mem_range_of_iff`, says that a
-reduced closed alternating path at a vertex `a` spells an element of `π₁(𝔸, T)` in the image of
-the vertex group `A_a` exactly when it has length zero. For the two graphs of groups with one
-geometric edge it recovers the classical normal forms.
+{name}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toπ₁Tree_toPath_mem_range_of_iff`, says that
+a reduced closed alternating path at a vertex $`a` spells an element of $`\pi_1(\mathbb{A}, T)` in
+the image of the vertex group $`A_a` exactly when it has length zero. For the two graphs of groups
+with one geometric edge it recovers the classical normal forms.
 
-* For the segment `A ← C → B`, whose fundamental group is the amalgamated product `A ∗_C B`
-  (Mathlib's `Monoid.PushoutI`), a word in the letters of `A` and `B` spells a closed
-  alternating path at a vertex `v`, `segmentPath`, and the path spells the product of the word.
-  The path is reduced when the letters alternate between the two factors, every letter of the
-  vertex group at the other vertex `!v` avoids the image of `C`, including a first or a last
-  letter, and every letter of `A_v` other than the first and the last avoids it too. Together
-  with Britton's lemma this gives Mathlib's normal form theorem for amalgams,
-  `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`, for the segment.
-* For the loop with monomorphisms `f g : C →* G`, whose fundamental group is the HNN extension
-  `HNNExtension G (range f) (range g) φ`, a word `h t^{u₁} g₁ ⋯ t^{u_k} g_k` spells the
-  alternating path `h, t^{u₁}, g₁, …` of the loop, `loopPath`. A pinch `t g t⁻¹`, `g ∈ range f`,
-  or `t⁻¹ g t`, `g ∈ range g`, is exactly a backtracking of the path, so the reduced words of
-  Mathlib's `HNNExtension.NormalWord.ReducedWord` are the reduced paths. With the form of
-  Britton's lemma for the loop this gives Britton's lemma for HNN extensions,
-  `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`.
+* For the segment $`A \leftarrow C \to B`, whose fundamental group is the amalgamated product
+  $`A \ast_C B` (Mathlib's {name}`Monoid.PushoutI`), a word in the letters of $`A` and $`B` spells a
+  closed alternating path at a vertex $`v`,
+  {forward (full := TauCeti.GraphOfGroups.segmentPath)}`segmentPath`, and the path spells the
+  product of the word. The path is reduced when the letters alternate between the two factors, every
+  letter of the vertex group at the other vertex {forward_lean}`!v` avoids the image of $`C`,
+  including a first or a last letter, and every letter of $`A_v` other than the first and the last
+  avoids it too. Together with Britton's lemma this gives Mathlib's normal form theorem for
+  amalgams, {name}`Monoid.PushoutI.Reduced.eq_empty_of_mem_range`, for the segment.
+* For the loop with monomorphisms $`f` and $`g` from $`C` to $`G`, whose fundamental group is the
+  HNN extension
+  $`\operatorname{HNNExtension}(G, \operatorname{range}(f), \operatorname{range}(g), \varphi)`, a
+  word $`h t^{u_1} g_1 \cdots t^{u_k} g_k` spells the alternating path $`h, t^{u_1}, g_1, \ldots` of
+  the loop, {forward (full := TauCeti.GraphOfGroups.loopPath)}`loopPath`. A pinch $`t g t^{-1}`,
+  $`g \in \operatorname{range}(f)`, or $`t^{-1} g t`, $`g \in \operatorname{range}(g)`, is exactly a
+  backtracking of the path, so the reduced words of Mathlib's
+  {name}`HNNExtension.NormalWord.ReducedWord` are the reduced paths. With the form of Britton's
+  lemma for the loop this gives Britton's lemma for HNN extensions,
+  {name}`HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`.
 
 Both recovered statements are checked as examples, together with the examples: for a segment
 whose edge maps are isomorphisms there is no reduced closed path of positive length and the
@@ -40,31 +47,34 @@ of length one.
 
 ## Main definitions
 
-* `segmentPath`: the closed alternating path of the segment spelled by a
-  word in the letters of the two vertex groups.
-* `loopArrow`: the dart of the loop read as `t ^ u`, `u = ±1`.
-* `loopPath`: the closed alternating path of the loop spelled by a word
-  `h t^{u₁} g₁ ⋯ t^{u_k} g_k`.
+* {forward (full := TauCeti.GraphOfGroups.segmentPath)}`segmentPath`: the closed alternating path of
+  the segment spelled by a word in the letters of the two vertex groups.
+* {forward (full := TauCeti.GraphOfGroups.loopArrow)}`loopArrow`: the dart of the loop read as
+  $`t^u`, $`u = \pm1`.
+* {forward (full := TauCeti.GraphOfGroups.loopPath)}`loopPath`: the closed alternating path of the
+  loop spelled by a word $`h t^{u_1} g_1 \cdots t^{u_k} g_k`.
 
 ## Main results
 
-* `AlternatingPath.IsReduced.equivPushoutI_toπ₁Tree_toPath_mem_range_of_iff`:
+* {forward (full := TauCeti.GraphOfGroups.AlternatingPath.IsReduced.equivPushoutI_toπ₁Tree_toPath_mem_range_of_iff)}`AlternatingPath.IsReduced.equivPushoutI_toπ₁Tree_toPath_mem_range_of_iff`:
   the normal form theorem for the amalgamated product of the segment.
-* `AlternatingPath.IsReduced.equivHNNExtension_toπ₁Tree_toPath_mem_range_of_iff`:
+* {forward (full := TauCeti.GraphOfGroups.AlternatingPath.IsReduced.equivHNNExtension_toπ₁Tree_toPath_mem_range_of_iff)}`AlternatingPath.IsReduced.equivHNNExtension_toπ₁Tree_toPath_mem_range_of_iff`:
   Britton's lemma for the HNN extension of the loop.
-* `isReduced_segmentPath`, `isReduced_loopPath_iff`:
-  reduced words spell reduced paths.
-* `AlternatingPath.IsReduced.length_eq_zero_of_surjective_segmentMaps`,
-  `π₁.vertexHom_bijective_of_surjective_segmentMaps`: when the edge group of
-  a segment maps onto the vertex group at the vertex `!v`, every reduced closed path based at `v`
-  has length zero, and the vertex group `A_v` is the fundamental group `π₁(𝔸, v)`.
+* {forward (full := TauCeti.GraphOfGroups.isReduced_segmentPath)}`isReduced_segmentPath`,
+  {forward (full := TauCeti.GraphOfGroups.isReduced_loopPath_iff)}`isReduced_loopPath_iff`: reduced
+  words spell reduced paths.
+* {forward (full := TauCeti.GraphOfGroups.AlternatingPath.IsReduced.length_eq_zero_of_surjective_segmentMaps)}`AlternatingPath.IsReduced.length_eq_zero_of_surjective_segmentMaps`,
+  {forward (full := TauCeti.GraphOfGroups.π₁.vertexHom_bijective_of_surjective_segmentMaps)}`π₁.vertexHom_bijective_of_surjective_segmentMaps`:
+  when the edge group of a segment maps onto the vertex group at the vertex {forward_lean}`!v`,
+  every reduced closed path based at $`v` has length zero, and the vertex group $`A_v` is the
+  fundamental group $`\pi_1(\mathbb{A}, v)`.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Proposition 2.4.
-* J.-P. Serre, *Trees*, Chapter I, §1 and §5.2, Theorem 11.
-* J. L. Britton, *The word problem*, Ann. of Math. 77 (1963).
+* J.-P. Serre, _Trees_, Chapter I, §1 and §5.2, Theorem 11.
+* J. L. Britton, _The word problem_, Ann. of Math. 77 (1963).
 -/
 
 public section
@@ -82,10 +92,10 @@ section segment
 variable {A B : Type w} {C : Type x} [Group A] [Group B] [Group C] {f : C →* A} {g : C →* B}
   {hf : Function.Injective f} {hg : Function.Injective g}
 
-/-- **The normal form theorem for amalgamated products.** A reduced closed alternating path at a
-vertex `v` of the segment, that is a word `a₀ b₁ a₁ ⋯ b_k a_k` alternating between the vertex
-group `A_v` and the other vertex group whose interior letters avoid the edge group, spells an
-element of `A ∗_C B` in `A_v` exactly when it has length zero. -/
+/-- *The normal form theorem for amalgamated products.* A reduced closed alternating path at a
+vertex {lean}`v` of the segment, that is a word $`a_0 b_1 a_1 \cdots b_k a_k` alternating between
+the vertex group $`A_v` and the other vertex group whose interior letters avoid the edge group,
+spells an element of $`A \ast_C B` in $`A_v` exactly when it has length zero. -/
 theorem AlternatingPath.IsReduced.equivPushoutI_toπ₁Tree_toPath_mem_range_of_iff
     {v : SerreGraph.segment.V} {p : (segment f g hf hg).AlternatingPath v v} (hp : p.IsReduced)
     {T : Set SerreGraph.segment.E} (hT : T.Nonempty) :
@@ -101,10 +111,10 @@ theorem AlternatingPath.IsReduced.equivPushoutI_toπ₁Tree_toPath_mem_range_of_
   exact Subgroup.mem_map_iff_mem (π₁Tree.equivPushoutI f g hf hg hT).injective
 
 open scoped Classical in
-/-- Reading a list of letters of the vertex groups along an alternating path `p` of the segment
-from `v` to `b`: a letter of the vertex group at the current end is multiplied onto the last
-element, a letter of the other vertex group is appended after crossing the edge, and at the end
-the path crosses back to `v` with the element `1` if it ended at the other vertex. -/
+/-- Reading a list of letters of the vertex groups along an alternating path $`p` of the segment
+from {lean}`v` to {lean}`b`: a letter of the vertex group at the current end is multiplied onto the
+last element, a letter of the other vertex group is appended after crossing the edge, and at the end
+the path crosses back to {lean}`v` with the element $`1` if it ended at the other vertex. -/
 private noncomputable def segmentPathAux {v : SerreGraph.segment.V} :
     ∀ {b : SerreGraph.segment.V}, (segment f g hf hg).AlternatingPath v b →
       List (Σ i : SerreGraph.segment.V, (segment f g hf hg).vertexGroup i) →
@@ -160,20 +170,20 @@ private theorem segmentPathAux_nil_reverse {v : SerreGraph.segment.V}
       (congrArg (p.cons · 1) (Subtype.ext ((SerreGraph.segmentArrow_val false).trans h.symm)))
 
 variable (f g hf hg) in
-/-- The closed alternating path of the segment at the vertex `v` spelled by a word in the letters
-of the two vertex groups, as in Mathlib's `Monoid.CoprodI.Word`: starting from `1`, a letter of
-the vertex group at the current vertex is multiplied onto the last element, a letter of the other
-vertex group is appended after crossing the edge, and the path crosses back to `v` with `1` at
-the end if needed. Its element of `A ∗_C B` is the product of the word
-(`equivPushoutI_toπ₁Tree_toPath_segmentPath`). The equations `segmentPath_nil`,
-`segmentPath_append_singleton_self`, `segmentPath_append_singleton_tgt` and
-`segmentPath_append_cons_cons_self` compute it on every word. -/
+/-- The closed alternating path of the segment at the vertex {lean}`v` spelled by a word in the
+letters of the two vertex groups, as in Mathlib's {name}`Monoid.CoprodI.Word`: starting from $`1`, a
+letter of the vertex group at the current vertex is multiplied onto the last element, a letter of
+the other vertex group is appended after crossing the edge, and the path crosses back to {lean}`v`
+with $`1` at the end if needed. Its element of $`A \ast_C B` is the product of the word
+({forward}`equivPushoutI_toπ₁Tree_toPath_segmentPath`). The equations {forward}`segmentPath_nil`,
+{forward}`segmentPath_append_singleton_self`, {forward}`segmentPath_append_singleton_tgt` and
+{forward}`segmentPath_append_cons_cons_self` compute it on every word. -/
 noncomputable def segmentPath (v : SerreGraph.segment.V)
     (l : List (Σ i : SerreGraph.segment.V, (segment f g hf hg).vertexGroup i)) :
     (segment f g hf hg).AlternatingPath v v :=
   segmentPathAux (.single 1) l
 
-/-- The empty word spells the path `1`. -/
+/-- The empty word spells the path $`1`. -/
 @[simp] theorem segmentPath_nil (v : SerreGraph.segment.V) :
     segmentPath f g hf hg v [] = .single 1 :=
   segmentPathAux_nil_self _
@@ -234,9 +244,9 @@ private theorem segmentPathAux_append_singleton_tgt {v : SerreGraph.segment.V}
     · obtain rfl := SerreGraph.segment_tgt_eq_of_ne (Ne.symm h)
       simpa [segmentPathAux_cons_tgt] using segmentPathAux_append_singleton_tgt x _ l hl' hi
 
-/-- Appending a letter of the vertex group at the other vertex `segment.tgt v` to a word that is
-empty or ends with a letter of the vertex group at the base vertex `v` crosses the edge with that
-letter and crosses back with `1`. -/
+/-- Appending a letter of the vertex group at the other vertex {lean}`SerreGraph.segment.tgt v` to a
+word that is empty or ends with a letter of the vertex group at the base vertex {lean}`v` crosses
+the edge with that letter and crosses back with $`1`. -/
 theorem segmentPath_append_singleton_tgt (v : SerreGraph.segment.V)
     {l : List (Σ i : SerreGraph.segment.V, (segment f g hf hg).vertexGroup i)}
     (hl : ∀ y ∈ l.getLast?, y.1 = v)
@@ -246,8 +256,8 @@ theorem segmentPath_append_singleton_tgt (v : SerreGraph.segment.V)
         (Quiver.reverse (SerreGraph.segmentArrow v)) 1 :=
   segmentPathAux_append_singleton_tgt x _ l hl fun _ => rfl
 
-/-- A word with a single letter of the vertex group at the other vertex `segment.tgt v` crosses
-the edge with that letter and crosses back with `1`. -/
+/-- A word with a single letter of the vertex group at the other vertex
+{lean}`SerreGraph.segment.tgt v` crosses the edge with that letter and crosses back with $`1`. -/
 @[simp] theorem segmentPath_singleton_tgt (v : SerreGraph.segment.V)
     (x : (segment f g hf hg).vertexGroup (SerreGraph.segment.tgt v)) :
     segmentPath f g hf hg v [⟨SerreGraph.segment.tgt v, x⟩] =
@@ -308,7 +318,7 @@ private theorem toπ₁Tree_toPath_segmentPathAux {T : Set SerreGraph.segment.E}
       rw [segmentPathAux_cons_tgt, toπ₁Tree_toPath_segmentPathAux hT]
       simp [hT, mul_assoc]
 
-/-- A word spells the element of `A ∗_C B` given by its product. -/
+/-- A word spells the element of $`A \ast_C B` given by its product. -/
 @[simp] theorem equivPushoutI_toπ₁Tree_toPath_segmentPath {T : Set SerreGraph.segment.E}
     (hT : T.Nonempty) (v : SerreGraph.segment.V)
     (l : List (Σ i : SerreGraph.segment.V, (segment f g hf hg).vertexGroup i)) :
@@ -373,8 +383,8 @@ private theorem isReduced_segmentPathAux {v : SerreGraph.segment.V} :
 
 /-- A word whose letters alternate between the two vertex groups spells a reduced path when its
 letters of the other vertex group, and its letters other than the first and the last, avoid the
-image of the edge group. In particular the reduced words of Mathlib's `Monoid.PushoutI.Reduced`
-spell reduced paths. -/
+image of the edge group. In particular the reduced words of Mathlib's
+{name}`Monoid.PushoutI.Reduced` spell reduced paths. -/
 theorem isReduced_segmentPath {v : SerreGraph.segment.V}
     {l : List (Σ i : SerreGraph.segment.V, (segment f g hf hg).vertexGroup i)}
     (hc : l.IsChain fun x y => x.1 ≠ y.1)
@@ -431,7 +441,7 @@ the base vertex. -/
     (segmentPath f g hf hg v l).length = 0 ↔ ∀ x ∈ l, x.1 = v := by
   simp [segmentPath, length_segmentPathAux_eq_zero_iff]
 
-/-- **Mathlib's normal form theorem for amalgams, recovered for the segment**: a reduced word of
+/-- *Mathlib's normal form theorem for amalgams, recovered for the segment*: a reduced word of
 the free product of the two vertex groups whose product lies in the image of the edge group is
 empty. This is `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`, derived here from Britton's lemma
 for the segment and the path spelled by the word. -/
@@ -465,10 +475,11 @@ example (w : Monoid.CoprodI.Word (segment f g hf hg).vertexGroup)
     rw [hl, List.isChain_cons_cons] at hc
     exact (hc.1 ((h0 ⟨i, a⟩ (by simp [hl])).trans (h0 y (by simp [hl])).symm)).elim
 
-/-- If the edge group of the segment maps onto the vertex group at the vertex `!v` other than
-`v`, then every reduced closed alternating path at `v` has length zero: a closed path of positive
-length ends with `e', x, e` where `e` returns to `v` and `x ∈ A_{!v} = α_e(A_e)`, a backtracking.
-This is the case of the segment whose edge maps are the identity maps of a common group. -/
+/-- If the edge group of the segment maps onto the vertex group at the vertex {lean}`!v` other than
+{lean}`v`, then every reduced closed alternating path at {lean}`v` has length zero: a closed path of
+positive length ends with $`e', x, e` where $`e` returns to {lean}`v` and
+$`x \in A_{!v} = \alpha_e(A_e)`, a backtracking. This is the case of the segment whose edge maps are
+the identity maps of a common group. -/
 theorem AlternatingPath.IsReduced.length_eq_zero_of_surjective_segmentMaps
     {v : SerreGraph.segment.V} {p : (segment f g hf hg).AlternatingPath v v} (hp : p.IsReduced)
     (hv : Function.Surjective (segmentMaps f g hf hg (!v))) : p.length = 0 := by
@@ -494,9 +505,9 @@ theorem AlternatingPath.IsReduced.length_eq_zero_of_surjective_segmentMaps
     exact ⟨c₀, (DFunLike.congr_fun ((segment f g hf hg).αArrow_mk e) c₀).trans
       ((DFunLike.congr_fun (segment_α_eq_segmentMaps f g hf hg e) c₀).trans hc₀)⟩
 
-/-- If the edge group of the segment maps onto the vertex group at the vertex `!v` other than
-`v`, then the vertex group `A_v` is the fundamental group `π₁(𝔸, v)`: for the segment of
-`C → A`, `C → B` with `C → B` onto, `A ∗_C B = A`. -/
+/-- If the edge group of the segment maps onto the vertex group at the vertex {lean}`!v` other than
+{lean}`v`, then the vertex group $`A_v` is the fundamental group $`\pi_1(\mathbb{A}, v)`: for the
+segment of $`C \to A`, $`C \to B` with $`C \to B` onto, $`A \ast_C B = A`. -/
 theorem π₁.vertexHom_bijective_of_surjective_segmentMaps {v : SerreGraph.segment.V}
     (hv : Function.Surjective (segmentMaps f g hf hg (!v))) :
     Function.Bijective
@@ -514,9 +525,9 @@ variable {G : Type w} {C : Type x} [Group G] [Group C] {f g : C →* G}
 
 open MonoidHom (ker_eq_ker_of_injective)
 
-/-- The dart of the loop read as `t ^ u` in the HNN extension of the loop, for `u = ±1`: the dart
-`((), false)` is `t` and `((), true)` is `t⁻¹`, as for `π₁Tree.equivHNNExtension`. The loop has a
-single vertex `v`. -/
+/-- The dart of the loop read as $`t^u` in the HNN extension of the loop, for $`u = \pm1`: the dart
+{lean}`((), false)` is $`t` and {lean}`((), true)` is $`t^{-1}`, as for
+{name}`π₁Tree.equivHNNExtension`. The loop has a single vertex {lean}`v`. -/
 def loopArrow (u : ℤˣ) : v ⟶ v :=
   ⟨((), decide (u = -1)), rfl, rfl⟩
 
@@ -524,34 +535,34 @@ theorem loopArrow_val (u : ℤˣ) : (loopArrow (v := v) u).val = ((), decide (u 
   (rfl)
 
 variable (f g hf hg) in
-/-- The group `G` as the vertex group of the loop at its vertex `v`. -/
+/-- The group {lean}`G` as the vertex group of the loop at its vertex {lean}`v`. -/
 def loopVertexEquiv : G ≃* (loop f g hf hg).vertexGroup v :=
   MulEquiv.refl G
 
 variable (f g hf hg) in
-/-- The closed alternating path `h, t^{u₁}, g₁, …, t^{u_k}, g_k` of the loop spelled by the word
-`h t^{u₁} g₁ ⋯ t^{u_k} g_k` of the HNN extension of the loop, as in Mathlib's
-`HNNExtension.NormalWord.ReducedWord` (head `h`, list `(u₁, g₁), …`): the letter `t^{u_i}` is the
-dart `loopArrow u_i`. Its element of the HNN extension is the product of the word
-(`equivHNNExtension_toπ₁Tree_toPath_loopPath`). -/
+/-- The closed alternating path $`h, t^{u_1}, g_1, \ldots, t^{u_k}, g_k` of the loop spelled by the
+word $`h t^{u_1} g_1 \cdots t^{u_k} g_k` of the HNN extension of the loop, as in Mathlib's
+{name}`HNNExtension.NormalWord.ReducedWord` (head {lean}`h`, list $`(u_1, g_1), \ldots`): the letter
+$`t^{u_i}` is the dart {name}`loopArrow` $`u_i`. Its element of the HNN extension is the product of
+the word ({forward}`equivHNNExtension_toπ₁Tree_toPath_loopPath`). -/
 def loopPath (h : G) (l : List (ℤˣ × G)) : (loop f g hf hg).AlternatingPath v v :=
   l.foldl (fun p x => p.cons (loopArrow x.1) (loopVertexEquiv f g hf hg x.2))
     (.single (loopVertexEquiv f g hf hg h))
 
-/-- The word `h` without letters `t^{±1}` spells the path `h`. -/
+/-- The word {lean}`h` without letters $`t^{\pm1}` spells the path {lean}`h`. -/
 @[simp] theorem loopPath_nil (h : G) :
     (loopPath f g hf hg h [] : (loop f g hf hg).AlternatingPath v v) =
       .single (loopVertexEquiv f g hf hg h) :=
   (rfl)
 
-/-- Appending `t^u x` to a word appends the dart `loopArrow u` and the element `x` to its
-path. -/
+/-- Appending $`t^u x` to a word appends the dart {lean}`loopArrow u` and the element {lean}`x` to
+its path. -/
 @[simp] theorem loopPath_append_singleton (h : G) (l : List (ℤˣ × G)) (u : ℤˣ) (x : G) :
     (loopPath f g hf hg h (l ++ [(u, x)]) : (loop f g hf hg).AlternatingPath v v) =
       (loopPath f g hf hg h l).cons (loopArrow u) (loopVertexEquiv f g hf hg x) :=
   List.foldl_append ..
 
-/-- The path spelled by a word has one dart for each letter `t^{u_i}`. -/
+/-- The path spelled by a word has one dart for each letter $`t^{u_i}`. -/
 @[simp] theorem length_loopPath (h : G) (l : List (ℤˣ × G)) :
     (loopPath f g hf hg h l : (loop f g hf hg).AlternatingPath v v).length = l.length := by
   induction l using List.reverseRecOn with
@@ -568,7 +579,7 @@ private theorem equivHNNExtension_edge_loopArrow (u : ℤˣ) :
   · exact (π₁Tree.equivHNNExtension_edge_true f g hf hg).trans (zpow_neg_one _).symm
 
 /-- A word spells the element of the HNN extension of the loop given by its product, Mathlib's
-`HNNExtension.NormalWord.ReducedWord.prod`. -/
+{name}`HNNExtension.NormalWord.ReducedWord.prod`. -/
 @[simp] theorem equivHNNExtension_toπ₁Tree_toPath_loopPath (h : G) (l : List (ℤˣ × G)) :
     π₁Tree.equivHNNExtension f g hf hg
         ((loopPath f g hf hg h l : (loop f g hf hg).AlternatingPath v v).toPath.toπ₁Tree ∅) =
@@ -632,21 +643,23 @@ private theorem isReduced_foldl_loopArrow_iff (p : (loop f g hf hg).AlternatingP
       Option.some.injEq, forall_eq']
     tauto
 
-/-- **A word without pinches spells a reduced path.** The path spelled by `h t^{u₁} g₁ ⋯` is
-reduced exactly when the word has no pinch `t g t⁻¹` with `g ∈ range f` and no pinch `t⁻¹ g t`
-with `g ∈ range g`: the condition on the right is the `chain` field of Mathlib's
-`HNNExtension.NormalWord.ReducedWord`. -/
+/-- *A word without pinches spells a reduced path.* The path spelled by $`h t^{u_1} g_1 \cdots` is
+reduced exactly when the word has no pinch $`t g t^{-1}` with $`g \in \operatorname{range}(f)` and
+no pinch $`t^{-1} g t` with $`g \in \operatorname{range}(g)`: the condition on the right is the
+{name (full := HNNExtension.NormalWord.ReducedWord.chain)}`chain` field of Mathlib's
+{name}`HNNExtension.NormalWord.ReducedWord`. -/
 @[simp] theorem isReduced_loopPath_iff (h : G) (l : List (ℤˣ × G)) :
     (loopPath f g hf hg h l : (loop f g hf hg).AlternatingPath v v).IsReduced ↔
       l.IsChain fun x y => x.2 ∈ HNNExtension.toSubgroup f.range g.range x.1 → x.1 = y.1 := by
   rw [loopPath, isReduced_foldl_loopArrow_iff]
   simp
 
-/-- **Britton's lemma for the loop.** A reduced closed alternating path of the loop spells an
-element of the HNN extension `HNNExtension G (range f) (range g) φ` in `G` exactly when it has
-length zero. With `isReduced_loopPath_iff` this is Britton's lemma for HNN extensions: a word
-`t^{ε₁} g₁ ⋯` with a letter `t^{±1}` and no pinch does not lie in `G`, in particular is
-nontrivial. -/
+/-- *Britton's lemma for the loop.* A reduced closed alternating path of the loop spells an element
+of the HNN extension
+$`\operatorname{HNNExtension}(G, \operatorname{range}(f), \operatorname{range}(g), \varphi)` in
+{lean}`G` exactly when it has length zero. With {name}`isReduced_loopPath_iff` this is Britton's
+lemma for HNN extensions: a word $`t^{\varepsilon_1} g_1 \cdots` with a letter $`t^{\pm1}` and no
+pinch does not lie in {lean}`G`, in particular is nontrivial. -/
 theorem AlternatingPath.IsReduced.equivHNNExtension_toπ₁Tree_toPath_mem_range_of_iff
     {p : (loop f g hf hg).AlternatingPath v v} (hp : p.IsReduced) :
     π₁Tree.equivHNNExtension f g hf hg (p.toPath.toπ₁Tree ∅) ∈
@@ -662,7 +675,7 @@ theorem AlternatingPath.IsReduced.equivHNNExtension_toπ₁Tree_toPath_mem_range
     exact ⟨(loopVertexEquiv f g hf hg).symm y,
       (π₁Tree.equivHNNExtension_of f g hf hg _).symm.trans (congrArg _ hy)⟩
 
-/-- **Britton's lemma for HNN extensions, recovered for the loop**: a reduced word of the HNN
+/-- *Britton's lemma for HNN extensions, recovered for the loop*: a reduced word of the HNN
 extension of the loop whose product lies in `G` has no letter `t^{±1}`. This is
 `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`, derived here from Britton's lemma for
 the loop and the path spelled by the word. -/

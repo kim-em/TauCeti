@@ -181,11 +181,11 @@ private theorem primrec_rootWord [Primcodable α] :
 
 end Algorithm
 
-/-- *Maximal roots are primitive recursive.* Over a primitively encodable alphabet there is
-a primitive-recursive function on signed-letter lists that sends every word representing the
-identity to $`([], 0)`, and every word representing a nontrivial $`x` to `(r.toWord, k)` for the
-unique pair with $`k \ne 0`, $`r^k = x` and $`r` not a proper power. The input need not be
-reduced. -/
+/-- *Maximal roots are primitive recursive.* Over a primitively encodable alphabet there is a
+primitive-recursive function on signed-letter lists that sends every word representing the identity
+to $`([], 0)`, and every word representing a nontrivial $`x` to the pair of {name}`FreeGroup.toWord`
+of $`r` and $`k` for the unique pair with $`k \ne 0`, $`r^k = x` and $`r` not a proper power. The
+input need not be reduced. -/
 theorem exists_primrec_maximalRoot [Primcodable α] [DecidableEq α] :
     ∃ f : List (α × Bool) → List (α × Bool) × ℕ, Primrec f ∧
       (∀ w, mk w = 1 → f w = ([], 0)) ∧

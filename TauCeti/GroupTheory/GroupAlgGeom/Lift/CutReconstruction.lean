@@ -7,33 +7,37 @@ module
 
 public import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable windows in the cut-equation reconstruction
 
 In the proof of the implicit function theorem for a regular orientable quadratic equation
-(Kharlampovich–Myasnikov, §7.4, the proof of Theorem 9), a cut equation `Π_L` is transformed rank
-by rank into a sequence `Π_L → Π_{L-1} → ⋯ → Π_1`. The complexity `Comp(Π_j)` of these cut equations
-is monotone in `j` (Claim 5) and takes at most `κ(Π)` values (Claim 7), and the pigeonhole principle
-then gives three consecutive blocks of `K` ranks on which it is constant (Claim 9): the sequence
-*stabilizes* at `K (r + 2)`, and the pieces of the stabilized cut equations are then split and
-reconstructed.
+(Kharlampovich–Myasnikov, §7.4, the proof of Theorem 9), a cut equation $`\Pi_L` is transformed rank
+by rank into a sequence $`\Pi_L \to \Pi_{L-1} \to \cdots \to \Pi_1`. The complexity
+$`\operatorname{Comp}(\Pi_j)` of these cut equations is monotone in $`j` (Claim 5) and takes at most
+$`\kappa(\Pi)` values (Claim 7), and the pigeonhole principle then gives three consecutive blocks of
+$`K` ranks on which it is constant (Claim 9): the sequence _stabilizes_ at $`K(r + 2)`, and the
+pieces of the stabilized cut equations are then split and reconstructed.
 
-This file contains this pigeonhole step, for an arbitrary sequence `c : ℕ → α` with values in a
-partial order. The source's alternative `Comp(Π_{K (r + 1)}) = 0` is not needed: a monotone sequence
-with few values always has a stable window, provided the depth `L` is large compared with the number
-of values. The depth cannot be fixed before the sequence: the identity of `ℕ`, which takes `L + 1`
-values on `[0, L]`, is constant on no window `[K (r - 1), K (r + 2)]` with `K > 0`.
+This file contains this pigeonhole step, for an arbitrary sequence $`c : \mathbb{N} \to \alpha` with
+values in a partial order. The source's alternative $`\operatorname{Comp}(\Pi_{K(r + 1)}) = 0` is
+not needed: a monotone sequence with few values always has a stable window, provided the depth $`L`
+is large compared with the number of values. The depth cannot be fixed before the sequence: the
+identity of $`\mathbb{N}`, which takes $`L + 1` values on $`[0, L]`, is constant on no window
+$`[K(r - 1), K(r + 2)]` with $`K > 0`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.exists_stable_window`: a monotone sequence with values in a finite set
-  `s` is constant on a window `[K (r - 1), K (r + 2)]` with `r ≥ r₀` and `K (r + 2) ≤ L`, as soon as
-  `K (r₀ + 3 |s|) ≤ L + K` (Claim 9).
+* {forward}`TauCeti.GroupAlgGeom.Lift.exists_stable_window`: a monotone sequence with values in a
+  finite set $`s` is constant on a window $`[K(r - 1), K(r + 2)]` with $`r \ge r_0` and
+  $`K (r + 2) \le L`, as soon as $`K (r_0 + 3 |s|) \le L + K` (Claim 9).
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §7.4: Definition 42, Claims 5, 7 and 9.
 -/
 
@@ -45,10 +49,11 @@ section Window
 
 variable {α : Type*} [PartialOrder α] {c : ℕ → α} {K r₀ L : ℕ}
 
-/-- **Stabilization** (Kharlampovich–Myasnikov, Claim 9). Let `c` be monotone on
-`[K (r₀ - 1), L]`, with values in a finite set `s`. If `K (r₀ + 3 |s|) ≤ L + K`, then for some
-`r ≥ r₀` with `K (r + 2) ≤ L` the sequence is constant on `[K (r - 1), K (r + 2)]` (three blocks
-of `K` steps, or two when `r = 0`). The source's bound `K r₀ + 4 K |s| ≤ L` implies this one. -/
+/-- *Stabilization* (Kharlampovich–Myasnikov, Claim 9). Let {lean}`c` be monotone on
+$`[K (r_0 - 1), L]`, with values in a finite set {lean}`s`. If $`K (r_0 + 3 |s|) \le L + K`, then
+for some $`r \ge r_0` with $`K (r + 2) \le L` the sequence is constant on $`[K(r - 1), K(r + 2)]`
+(three blocks of {lean}`K` steps, or two when $`r = 0`). The source's bound $`K r_0 + 4 K |s| \le L`
+implies this one. -/
 theorem exists_stable_window {s : Finset α} (hc : MonotoneOn c (Set.Icc (K * (r₀ - 1)) L))
     (hs : ∀ j ∈ Set.Icc (K * (r₀ - 1)) L, c j ∈ s) (hL : K * (r₀ + 3 * s.card) ≤ L + K) :
     ∃ r, r₀ ≤ r ∧ K * (r + 2) ≤ L ∧

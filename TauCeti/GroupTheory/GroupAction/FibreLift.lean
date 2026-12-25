@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Algebra.Group.Action.TransferInstance
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting an action along a map whose fibres are equivalent
 
-Let a group `Q` act on `Y` and let `f : X → Y` be any map. An action of `Q` on `X` making `f`
-equivariant carries each fibre `f ⁻¹' {y}` bijectively onto `f ⁻¹' {q • y}`. Conversely, if for
-every `q` and `y` the two fibres are equivalent, such an action exists: identify each fibre over an
-orbit with the fibre over a chosen point of that orbit, and let `Q` move the base point while
-keeping the point of that chosen fibre.
+Let a group $`Q` act on $`Y` and let $`f : X \to Y` be any map. An action of $`Q` on $`X` making
+$`f` equivariant carries each fibre {forward_lean}`f ⁻¹' {y}` bijectively onto
+$`f^{-1}(\{q \cdot y\})`. Conversely, if for every $`q` and $`y` the two fibres are equivalent, such
+an action exists: identify each fibre over an orbit with the fibre over a chosen point of that
+orbit, and let $`Q` move the base point while keeping the point of that chosen fibre.
 
 So an action on a set of classes lifts to the set of representatives, as an action on sets,
 exactly when the fibres over each orbit are pairwise equivalent. No compatibility with any
-other structure on `X` is claimed.
+other structure on $`X` is claimed.
 
 ## Main results
 
-* `TauCeti.exists_hom_perm_apply_eq_smul_iff`: an action of `Q` on `X` lifting the action on `Y`
-  along `f` exists exactly when the fibres of `f` over `y` and over `q • y` are equivalent for all
-  `q` and `y`.
-* `TauCeti.nonempty_preimage_equiv_preimage_smul`: the fibres of an equivariant map over `y` and
-  over `q • y` are equivalent.
+* {forward}`TauCeti.exists_hom_perm_apply_eq_smul_iff`: an action of $`Q` on $`X` lifting the action
+  on $`Y` along $`f` exists exactly when the fibres of $`f` over $`y` and over $`q \cdot y` are
+  equivalent for all $`q` and $`y`.
+* {forward}`TauCeti.nonempty_preimage_equiv_preimage_smul`: the fibres of an equivariant map over
+  $`y` and over $`q \cdot y` are equivalent.
 -/
 
 public section
@@ -38,22 +41,22 @@ open MulAction
 
 variable {Q X Y : Type*} [Group Q] [MulAction Q Y] {f : X → Y}
 
-/-- If `a` lifts the action on `Y` along `f`, it carries the fibre over `y` onto the fibre over
-`q • y`. -/
+/-- If {lean}`a` lifts the action on {lean}`Y` along {lean}`f`, it carries the fibre over {lean}`y`
+onto the fibre over $`q \cdot y`. -/
 theorem nonempty_preimage_equiv_preimage_smul_of_hom (a : Q →* Equiv.Perm X)
     (ha : ∀ (q : Q) (x : X), f (a q x) = q • f x) (q : Q) (y : Y) :
     Nonempty (f ⁻¹' {y} ≃ f ⁻¹' {q • y}) :=
   ⟨(a q).subtypeEquiv fun x ↦ by simp [ha]⟩
 
-/-- **The fibres of an equivariant map over one orbit are equivalent.** -/
+/-- *The fibres of an equivariant map over one orbit are equivalent.* -/
 theorem nonempty_preimage_equiv_preimage_smul [MulAction Q X]
     (hf : ∀ (q : Q) (x : X), f (q • x) = q • f x) (q : Q) (y : Y) :
     Nonempty (f ⁻¹' {y} ≃ f ⁻¹' {q • y}) :=
   nonempty_preimage_equiv_preimage_smul_of_hom (MulAction.toPermHom Q X) hf q y
 
-/-- **Lifting an action along a map with equivalent fibres.** If the fibres of `f` over `y` and
-over `q • y` are equivalent for all `q` and `y`, the action of `Q` on `Y` lifts along `f`: some
-`a : Q →* Equiv.Perm X` makes `f` equivariant. -/
+/-- *Lifting an action along a map with equivalent fibres.* If the fibres of {lean}`f` over $`y` and
+over $`q \cdot y` are equivalent for all $`q` and $`y`, the action of {lean}`Q` on {lean}`Y` lifts
+along {lean}`f`: some $`a` of type {lean}`Q →* Equiv.Perm X` makes {lean}`f` equivariant. -/
 theorem exists_hom_perm_apply_eq_smul_of_nonempty_equiv
     (h : ∀ (q : Q) (y : Y), Nonempty (f ⁻¹' {y} ≃ f ⁻¹' {q • y})) :
     ∃ a : Q →* Equiv.Perm X, ∀ (q : Q) (x : X), f (a q x) = q • f x := by
@@ -83,9 +86,10 @@ theorem exists_hom_perm_apply_eq_smul_of_nonempty_equiv
   rw [MulAction.toPermHom_apply, MulAction.toPerm_apply, Equiv.smul_def, hE, ← hE' x]
   rfl
 
-/-- **An action lifts along `f` exactly when the fibres over each orbit are equivalent.** The
-action of `Q` on `Y` lifts to an action on `X` making `f` equivariant if and only if the fibres of
-`f` over `y` and over `q • y` are equivalent for all `q` and `y`. -/
+/-- *An action lifts along {lean}`f` exactly when the fibres over each orbit are equivalent.* The
+action of {lean}`Q` on {lean}`Y` lifts to an action on {lean}`X` making {lean}`f` equivariant if and
+only if the fibres of {lean}`f` over $`y` and over $`q \cdot y` are equivalent for all $`q` and
+$`y`. -/
 theorem exists_hom_perm_apply_eq_smul_iff :
     (∃ a : Q →* Equiv.Perm X, ∀ (q : Q) (x : X), f (a q x) = q • f x) ↔
       ∀ (q : Q) (y : Y), Nonempty (f ⁻¹' {y} ≃ f ⁻¹' {q • y}) :=

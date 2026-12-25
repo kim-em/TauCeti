@@ -8,17 +8,19 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Subgroup.Center
 
+set_option doc.verso true
+
 /-!
 # Ordered factorization across a central kernel
 
-Suppose three subgroups of `G` have images under `f : G →* H` whose ordered product gives
-unique factorizations in `H`. If `f` has central kernel, the three subgroups give unique
-factorizations in `G` exactly when their intersections with the kernel give unique factorizations
-there. This allows induction on central truncations: the quotient determines the images of the
-factors, and the kernel accounts for the remaining freedom.
+Suppose three subgroups of $`G` have images under a group homomorphism $`f` from $`G` to $`H` whose
+ordered product gives unique factorizations in $`H`. If $`f` has central kernel, the three subgroups
+give unique factorizations in $`G` exactly when their intersections with the kernel give unique
+factorizations there. This allows induction on central truncations: the quotient determines the
+images of the factors, and the kernel accounts for the remaining freedom.
 
 The application to sign subgroups of a graded nilpotent group is the induction step in
-T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3
+T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3
 (arXiv:1603.00416).
 -/
 
@@ -135,10 +137,10 @@ private theorem bijective_orderedMul_of_bijective_kernel
     rw [orderedMul_ofKernel_mul f A B C hc k x, congrArg Subtype.val hkg]
     exact div_mul_cancel g _
 
-/-- If the images of three subgroups under `f` multiply bijectively onto the codomain and
-`f` has central kernel, the original subgroups multiply bijectively onto the domain exactly
+/-- If the images of three subgroups under {lean}`f` multiply bijectively onto the codomain and
+{lean}`f` has central kernel, the original subgroups multiply bijectively onto the domain exactly
 when their intersections with the kernel multiply bijectively onto the kernel.
-The ordered products are `a * b * c`; the subgroups need not be normal or commute. -/
+The ordered products are $`a \cdot b \cdot c`; the subgroups need not be normal or commute. -/
 theorem bijective_mul_mul_iff_of_ker_le_center
     (hc : f.ker ≤ Subgroup.center G)
     (himage : Function.Bijective

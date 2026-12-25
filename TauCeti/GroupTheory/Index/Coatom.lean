@@ -7,20 +7,23 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Order.Atoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal subgroups above a subgroup of finite index
 
 Every proper subgroup of finite index lies in a maximal subgroup. Finite index cannot be dropped:
-the additive group `ℚ` has no maximal subgroup at all.
+the additive group $`\mathbb{Q}` has no maximal subgroup at all.
 
 This is the algebraic input for maximal open subgroups of a topological group: a maximal subgroup
 above an open subgroup is open.
 
 ## Main results
 
-* `Subgroup.exists_isCoatom_le_of_finiteIndex`: a proper subgroup of finite index lies in a
-  maximal subgroup, with additive form `AddSubgroup.exists_isCoatom_le_of_finiteIndex`.
+* {forward}`Subgroup.exists_isCoatom_le_of_finiteIndex`: a proper subgroup of finite index lies in a
+  maximal subgroup, with additive form {forward}`AddSubgroup.exists_isCoatom_le_of_finiteIndex`.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- **A proper subgroup of finite index lies in a maximal subgroup.** -/
-@[to_additive /-- **A proper additive subgroup of finite index lies in a maximal additive
-subgroup.** -/]
+/-- *A proper subgroup of finite index lies in a maximal subgroup.* -/
+@[to_additive /-- *A proper additive subgroup of finite index lies in a maximal additive
+subgroup.* -/]
 theorem exists_isCoatom_le_of_finiteIndex {K : Subgroup G} [K.FiniteIndex] (hK : K ≠ ⊤) :
     ∃ M : Subgroup G, IsCoatom M ∧ K ≤ M := by
   -- A proper subgroup above `K` of least index is maximal, because a strictly larger subgroup

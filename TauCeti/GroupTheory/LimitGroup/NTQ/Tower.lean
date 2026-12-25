@@ -10,67 +10,78 @@ public import TauCeti.GroupTheory.FreeGroup.Coprod
 import TauCeti.Algebra.Group.Subgroup.Closure
 import TauCeti.GroupTheory.Coprod.Finiteness
 import TauCeti.GroupTheory.FreeGroup.MaximalRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized towers
 
-A *normalized tower* over a group `G` is built from the bottom up: its bottom carrier is `G`, and
-over a carrier `H` the next carrier is one of
+A _normalized tower_ over a group $`G` is built from the bottom up: its bottom carrier is $`G`, and
+over a carrier $`H` the next carrier is one of
 
-1. the coordinate group `H[X] ⧸ Rad_H(Q)` of a standard quadratic equation `Q` over `H` with a
-   specified solution in `H`, the radical being taken over the fixed group `H`;
-2. the extension `H ∗_{C_H(u)} (C_H(u) × ℤⁿ)` of the full centralizer of `u`, for admissible
-   centralizer data `(u, U, n)`;
-3. the free product `H ∗ ℤⁿ`;
-4. the free product `H ∗ F(X)`.
+1. the coordinate group $`H[X] / \operatorname{Rad}_H(Q)` of a standard quadratic equation $`Q` over
+   $`H` with a specified solution in $`H`, the radical being taken over the fixed group $`H`;
+2. the extension $`H *_{C_H(u)} (C_H(u) \times \mathbb{Z}^n)` of the full centralizer of $`u`, for
+   admissible centralizer data $`(u, U, n)`;
+3. the free product $`H * \mathbb{Z}^n`;
+4. the free product $`H * F(X)`.
 
-Each level comes with the coefficient homomorphism `H →* T` and a retraction `T →* H`: evaluation
-at the specified solution for a quadratic level, and the map killing the new generators for the
-other levels. The radical of a quadratic level is taken over the carrier below it, not over `G`:
-the coordinate group over `G` of the raw system of equations of a tower is a different group in
-general.
+Each level comes with the coefficient homomorphism from $`H` to $`T` and a retraction from $`T` to
+$`H`: evaluation at the specified solution for a quadratic level, and the map killing the new
+generators for the other levels. The radical of a quadratic level is taken over the carrier below
+it, not over $`G`: the coordinate group over $`G` of the raw system of equations of a tower is a
+different group in general.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.TowerLevel H`: the data of one level over the carrier `H`, with its
-  carrier `TowerLevel.Carrier`, `TowerLevel.inclusion` and `TowerLevel.retraction`.
-* `TauCeti.LimitGroup.NTQ.Tower G T ι`: a normalized tower over `G` with top carrier `T` and
-  coefficient homomorphism `ι : G →* T`, with `Tower.height` and `Tower.retraction`;
-  `Tower.single L` is the tower with the single level `L`, and `Tower.append` concatenates a
-  tower over `G` with a tower over its top carrier.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerLevel` over $`H`: the data of one level over the carrier
+  $`H`, with its carrier
+  {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.Carrier)}`TowerLevel.Carrier`,
+  {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.inclusion)}`TowerLevel.inclusion` and
+  {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.retraction)}`TowerLevel.retraction`.
+* `TauCeti.LimitGroup.NTQ.Tower G T ι`: a normalized tower over $`G` with top carrier $`T` and
+  coefficient homomorphism $`\iota` from $`G` to $`T`, with
+  {forward (full := TauCeti.LimitGroup.NTQ.Tower.height)}`Tower.height` and
+  {forward (full := TauCeti.LimitGroup.NTQ.Tower.retraction)}`Tower.retraction`;
+  {forward (full := TauCeti.LimitGroup.NTQ.Tower.single)}`Tower.single` $`L` is the tower with the
+  single level $`L`, and {forward (full := TauCeti.LimitGroup.NTQ.Tower.append)}`Tower.append`
+  concatenates a tower over $`G` with a tower over its top carrier.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.TowerLevel.retraction_comp_inclusion`,
-  `TauCeti.LimitGroup.NTQ.TowerLevel.inclusion_injective`: the level maps are injective, with the
-  specified retractions.
-* `TauCeti.LimitGroup.NTQ.Tower.retraction_comp`,
-  `TauCeti.LimitGroup.NTQ.Tower.retraction_apply_coeff`, `TauCeti.LimitGroup.NTQ.Tower.injective`:
-  the coefficient homomorphism of a tower is injective, with a retraction.
-* `TauCeti.LimitGroup.NTQ.Tower.exists_surjective_gHom`, `TauCeti.LimitGroup.NTQ.Tower.fg`: the
-  top carrier is finitely generated over `G`, hence finitely generated when `G` is.
-* `TauCeti.LimitGroup.NTQ.TowerLevel.inclusion_bijective_sq_iff`: the quadratic level `x² = 1`
-  adds nothing exactly when the carrier below has no element of order two.
-* `TauCeti.LimitGroup.NTQ.isAdmissibleCentralizerLevel_inr_of`: over a free group `G`, a variable
-  of `G[X]` with its own singleton is admissible centralizer data in every positive rank.
-* `TauCeti.LimitGroup.NTQ.map_gHom_t_eq_one_of_map_inr_of_eq_one`,
-  `TauCeti.LimitGroup.NTQ.exists_gHom_centralizerExt_inr_of_eq_one_and_t_eq`: over a free group
-  `G`, let `K` be the top carrier of the tower `H = G ∗ ⟨z⟩` followed by the extension of the
-  centralizer of `z` by a new letter `x`. Every homomorphism `K → H` over `H` followed by a
-  homomorphism killing `z` kills `x`, whereas for every `g ∈ G` there is a `G`-homomorphism
-  `K → G` with `z ↦ 1` and `x ↦ g`.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerLevel.retraction_comp_inclusion`,
+  {forward}`TauCeti.LimitGroup.NTQ.TowerLevel.inclusion_injective`: the level maps are injective,
+  with the specified retractions.
+* {forward}`TauCeti.LimitGroup.NTQ.Tower.retraction_comp`,
+  {forward}`TauCeti.LimitGroup.NTQ.Tower.retraction_apply_coeff`,
+  {forward}`TauCeti.LimitGroup.NTQ.Tower.injective`: the coefficient homomorphism of a tower is
+  injective, with a retraction.
+* {forward}`TauCeti.LimitGroup.NTQ.Tower.exists_surjective_gHom`,
+  {forward}`TauCeti.LimitGroup.NTQ.Tower.fg`: the top carrier is finitely generated over $`G`, hence
+  finitely generated when $`G` is.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerLevel.inclusion_bijective_sq_iff`: the quadratic level
+  $`x^2 = 1` adds nothing exactly when the carrier below has no element of order two.
+* {forward}`TauCeti.LimitGroup.NTQ.isAdmissibleCentralizerLevel_inr_of`: over a free group $`G`, a
+  variable of $`G[X]` with its own singleton is admissible centralizer data in every positive rank.
+* {forward}`TauCeti.LimitGroup.NTQ.map_gHom_t_eq_one_of_map_inr_of_eq_one`,
+  {forward}`TauCeti.LimitGroup.NTQ.exists_gHom_centralizerExt_inr_of_eq_one_and_t_eq`: over a free
+  group $`G`, let $`K` be the top carrier of the tower $`H = G * \langle z\rangle` followed by the
+  extension of the centralizer of $`z` by a new letter $`x`. Every homomorphism $`K \to H` over $`H`
+  followed by a homomorphism killing $`z` kills $`x`, whereas for every $`g \in G` there is a
+  $`G`-homomorphism $`K \to G` with $`z \mapsto 1` and $`x \mapsto g`.
 
 ## References
 
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1,
   Theorem 1 (the coordinate groups of quadratic equations over a fixed coefficient group), and
-  §3, Form 2 (the full-centralizer relations in the radical of `z⁻¹ c z = d`) and Form 3 (the
-  radical of `x² = d`).
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+  §3, Form 2 (the full-centralizer relations in the radical of $`z^{-1} c z = d`) and Form 3 (the
+  radical of $`x^2 = d`).
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §0, Definition 8.
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.6, Definition 43.
 -/
 
@@ -82,27 +93,27 @@ universe u
 
 namespace TauCeti.LimitGroup.NTQ
 
-/-- The data of one level of a normalized tower over the carrier `H`. -/
+/-- The data of one level of a normalized tower over the carrier {lean}`H`. -/
 inductive TowerLevel (H : Type u) [Group H] : Type (u + 1)
-  /-- A quadratic level: a standard quadratic equation `Q` over `H` in the variables `X`, with a
-  specified solution `v` in `H`. -/
+  /-- A quadratic level: a standard quadratic equation {lean}`Q` over {lean}`H` in the variables
+  {lean}`X`, with a specified solution {lean}`v` in {lean}`H`. -/
   | quadratic (X : Type u) [Finite X] (Q : Quadratic.Standard H X) (v : X → H)
       (hv : v ∈ V (MonoidHom.id H) {Q.toWord})
-  /-- A centralizer level: admissible data `(u, U, n)` for extending the full centralizer of `u`
-  by `ℤⁿ`. -/
+  /-- A centralizer level: admissible data $`(u, U, n)` for extending the full centralizer of
+  {lean}`u` by $`\mathbb{Z}^n`. -/
   | centralizer (u : H) (U : Finset H) (n : ℕ) (h : IsAdmissibleCentralizerLevel u U n)
-  /-- An abelian level: a free factor `ℤⁿ`. -/
+  /-- An abelian level: a free factor $`\mathbb{Z}^n`. -/
   | abelian (n : ℕ)
-  /-- A free level: a free factor `F(X)`. -/
+  /-- A free level: a free factor $`F(X)`. -/
   | free (X : Type u) [Finite X]
 
 namespace TowerLevel
 
 variable {H : Type u} [Group H]
 
-/-- The carrier of a level over `H`: the coordinate group over `H` of a quadratic level, the
-extension of the centralizer for a centralizer level, `H ∗ ℤⁿ` and `H ∗ F(X)` for abelian and free
-levels. -/
+/-- The carrier of a level over {lean}`H`: the coordinate group over {lean}`H` of a quadratic level,
+the extension of the centralizer for a centralizer level, $`H * \mathbb{Z}^n` and $`H * F(X)` for
+abelian and free levels. -/
 @[expose] def Carrier : TowerLevel H → Type u
   | quadratic _ Q _ _ => CoordGroup (MonoidHom.id H) {Q.toWord}
   | centralizer u _ n _ => CentralizerExt u n
@@ -116,15 +127,16 @@ instance : (L : TowerLevel H) → Group L.Carrier
   | abelian n => inferInstanceAs (Group (Monoid.Coprod H (Fin n → Multiplicative ℤ)))
   | free X => inferInstanceAs (Group (GX H X))
 
-/-- The coefficient homomorphism `H →* T` of a level with carrier `T`. -/
+/-- The coefficient homomorphism from $`H` to $`T` of a level with carrier $`T`. -/
 @[expose] def inclusion : (L : TowerLevel H) → H →* L.Carrier
   | quadratic _ Q _ _ => CoordGroup.coeff (MonoidHom.id H) {Q.toWord}
   | centralizer _ _ _ _ => CentralizerExt.of
   | abelian _ => inl
   | free _ => inl
 
-/-- The retraction `T →* H` of a level with carrier `T`: evaluation at the specified solution of a
-quadratic level, and the homomorphism killing the new generators of the other levels. -/
+/-- The retraction from $`T` to $`H` of a level with carrier $`T`: evaluation at the specified
+solution of a quadratic level, and the homomorphism killing the new generators of the other levels.
+-/
 def retraction : (L : TowerLevel H) → L.Carrier →* H
   | quadratic _ _ v hv => (CoordGroup.evalGHom v hv).toMonoidHom
   | centralizer _ _ _ _ => CentralizerExt.retraction 0
@@ -133,12 +145,12 @@ def retraction : (L : TowerLevel H) → L.Carrier →* H
 
 section Equations
 
-/-! The defining equations of `inclusion` and `retraction` on the four kinds of level, for rewriting
-after a case split, as homomorphisms and as functions. Rewrite an applied map with the function
-forms `coe_…`: they replace the whole coercion, so that the result is an application of a
-homomorphism between the underlying groups. They are not `simp` lemmas: their right-hand sides
-live on the underlying groups, where the `simp` lemmas about elements of the carrier no longer
-apply. -/
+/-! The defining equations of {forward}`inclusion` and {forward}`retraction` on the four kinds of
+level, for rewriting after a case split, as homomorphisms and as functions. Rewrite an applied map
+with the function forms `coe_…`: they replace the whole coercion, so that the result is an
+application of a homomorphism between the underlying groups. They are not {tactic}`simp` lemmas:
+their right-hand sides live on the underlying groups, where the {tactic}`simp` lemmas about elements
+of the carrier no longer apply. -/
 
 variable {X : Type u} [Finite X]
 
@@ -236,7 +248,7 @@ theorem retraction_abelian_inl (n : ℕ) (x : H) :
     (abelian n : TowerLevel H).retraction (inl x) = x :=
   fst_apply_inl x
 
-/-- The retraction of an abelian level kills the new free factor `ℤⁿ`. -/
+/-- The retraction of an abelian level kills the new free factor $`\mathbb{Z}^n`. -/
 @[simp]
 theorem retraction_abelian_inr {n : ℕ} (w : Fin n → Multiplicative ℤ) :
     (abelian n : TowerLevel H).retraction (inr w) = 1 :=
@@ -247,7 +259,7 @@ theorem retraction_abelian_inr {n : ℕ} (w : Fin n → Multiplicative ℤ) :
 theorem retraction_free_inl (x : H) : (free X : TowerLevel H).retraction (inl x) = x :=
   fst_apply_inl x
 
-/-- The retraction of a free level kills the new free factor `F(X)`. -/
+/-- The retraction of a free level kills the new free factor $`F(X)`. -/
 @[simp]
 theorem retraction_free_inr (w : FreeGroup X) : (free X : TowerLevel H).retraction (inr w) = 1 :=
   fst_apply_inr w
@@ -297,9 +309,9 @@ instance [Group.FG H] : (L : TowerLevel H) → Group.FG L.Carrier
   | abelian n => inferInstanceAs (Group.FG (Monoid.Coprod H (Fin n → Multiplicative ℤ)))
   | free X => inferInstanceAs (Group.FG (GX H X))
 
-/-- The quadratic level `x² = 1`, with any of its solutions, adds nothing to the carrier `H` below
-it, the coefficient map onto its carrier `H[x] ⧸ Rad_H(x²)` being bijective, exactly when `H` has
-no element of order two; for instance, when `H` is torsion-free. -/
+/-- The quadratic level $`x^2 = 1`, with any of its solutions, adds nothing to the carrier {lean}`H`
+below it, the coefficient map onto its carrier $`H[x] / \operatorname{Rad}_H(x^2)` being bijective,
+exactly when {lean}`H` has no element of order two; for instance, when {lean}`H` is torsion-free. -/
 theorem inclusion_bijective_sq_iff :
     let Q : Quadratic.Standard H PUnit.{u + 1} :=
       .nonorientable 1 one_pos (fun _ ↦ .unit) (Function.injective_of_subsingleton _)
@@ -326,13 +338,13 @@ theorem inclusion_bijective_sq_iff :
 
 end TowerLevel
 
-/-- A *normalized tower* over `G` with top carrier `T` and coefficient homomorphism `ι : G →* T`:
-the bottom carrier is `G`, and each further carrier is the carrier of a level over the previous
-one. -/
+/-- A _normalized tower_ over {lean}`G` with top carrier {lean}`T` and coefficient homomorphism
+$`\iota` from $`G` to $`T`: the bottom carrier is {lean}`G`, and each further carrier is the carrier
+of a level over the previous one. -/
 inductive Tower (G : Type u) [Group G] : (T : Type u) → [Group T] → (G →* T) → Type (u + 1)
-  /-- The tower with no levels: `G` over itself. -/
+  /-- The tower with no levels: {lean}`G` over itself. -/
   | base : Tower G G (MonoidHom.id G)
-  /-- Put a level `L` over the top carrier `H` of a tower. -/
+  /-- Put a level {lean}`L` over the top carrier {lean}`H` of a tower. -/
   | cons {H : Type u} [Group H] {ι : G →* H} (t : Tower G H ι) (L : TowerLevel H) :
       Tower G L.Carrier (L.inclusion.comp ι)
 
@@ -350,7 +362,7 @@ def height {T : Type u} [Group T] {ι : G →* T} : Tower G T ι → ℕ
 @[simp] theorem height_cons (t : Tower G T ι) (L : TowerLevel T) :
     (cons t L).height = t.height + 1 := (rfl)
 
-/-- The retraction `T →* G` of a tower: the composite of the retractions of its levels. -/
+/-- The retraction {lean}`T →* G` of a tower: the composite of the retractions of its levels. -/
 def retraction {T : Type u} [Group T] {ι : G →* T} : Tower G T ι → T →* G
   | base => MonoidHom.id G
   | cons t L => t.retraction.comp L.retraction
@@ -363,7 +375,7 @@ theorem retraction_cons (t : Tower G T ι) (L : TowerLevel T) :
 @[simp] theorem retraction_cons_apply (t : Tower G T ι) (L : TowerLevel T) (x : L.Carrier) :
     (cons t L).retraction x = t.retraction (L.retraction x) := (rfl)
 
-/-- The tower with the single level `L` over `G`. -/
+/-- The tower with the single level {lean}`L` over {lean}`G`. -/
 def single (L : TowerLevel G) : Tower G L.Carrier L.inclusion :=
   cons base L
 
@@ -388,7 +400,7 @@ theorem retraction_comp (t : Tower G T ι) : t.retraction.comp ι = MonoidHom.id
 theorem retraction_apply_coeff (t : Tower G T ι) (g : G) : t.retraction (ι g) = g :=
   DFunLike.congr_fun t.retraction_comp g
 
-/-- The retraction of a tower, as a homomorphism over `G`. -/
+/-- The retraction of a tower, as a homomorphism over {lean}`G`. -/
 def retractionGHom (t : Tower G T ι) : GHom ι (MonoidHom.id G) where
   toMonoidHom := t.retraction
   map_coeff' := t.retraction_apply_coeff
@@ -417,8 +429,8 @@ private theorem exists_finite_closure_range_union (t : Tower G T ι) :
 theorem injective (t : Tower G T ι) : Function.Injective ι :=
   Function.LeftInverse.injective t.retraction_apply_coeff
 
-/-- The top carrier of a tower over `G` is finitely generated over `G`: it is a quotient of
-`G[Y]`, over `G`, for a finite set `Y` of variables. -/
+/-- The top carrier of a tower over {lean}`G` is finitely generated over {lean}`G`: it is a quotient
+of $`G[Y]`, over {lean}`G`, for a finite set $`Y` of variables. -/
 theorem exists_surjective_gHom (t : Tower G T ι) :
     ∃ (n : ℕ) (π : GHom (inl : G →* GX G (Fin n)) ι), Function.Surjective π := by
   obtain ⟨s, hs, hcl⟩ := t.exists_finite_closure_range_union
@@ -441,8 +453,9 @@ section Append
 
 variable {H : Type u} [Group H] {ι : G →* H}
 
-/-- The concatenation of a tower `t` over `G` with top carrier `H` and a tower `s` over `H`: the
-tower over `G` with the levels of `t` followed by those of `s`. -/
+/-- The concatenation of a tower {lean}`t` over {lean}`G` with top carrier {lean}`H` and a tower
+$`s` over {lean}`H`: the tower over {lean}`G` with the levels of {lean}`t` followed by those of
+$`s`. -/
 def append (t : Tower G H ι) : {T : Type u} → [Group T] → {j : H →* T} → Tower H T j →
     Tower G T (j.comp ι)
   | _, _, _, base => t
@@ -483,8 +496,9 @@ section Free
 
 variable {G : Type u} [Group G]
 
-/-- Over a free group `G`, a variable `x` of `G[X] = G ∗ F(X)`, with its own singleton, is
-admissible centralizer data in every positive rank: `G[X]` is free and `x` is primitive. -/
+/-- Over a free group {lean}`G`, a variable {lean}`x` of $`G[X] = G * F(X)`, with its own singleton,
+is admissible centralizer data in every positive rank: $`G[X]` is free and {lean}`x` is primitive.
+-/
 theorem isAdmissibleCentralizerLevel_inr_of [IsFreeGroup G] {X : Type*} (x : X) {n : ℕ}
     (hn : 0 < n) :
     IsAdmissibleCentralizerLevel (inr (FreeGroup.of x) : GX G X) {inr (FreeGroup.of x)} n :=
@@ -501,11 +515,14 @@ example [IsFreeGroup G] :
   (Tower.single (.free PUnit)).cons
     (.centralizer _ _ 1 (isAdmissibleCentralizerLevel_inr_of PUnit.unit one_pos))
 
-/-- Over a free group `G`, let `H = G ∗ ⟨z⟩` be the carrier of a free level and
-`K = H ∗_{⟨z⟩} (⟨z⟩ × ⟨x⟩)` the carrier of the level above it extending the centralizer of `z`: the
-top carrier of the tower `(Tower.single (.free PUnit)).cons (.centralizer z {z} 1 _)`. Every
-homomorphism `ρ : K → H` over `H`, in particular every retraction of the upper level, sends `x`
-into the centralizer `⟨z⟩` of `z`; so every homomorphism of `H` killing `z` kills `ρ x`. -/
+/-- Over a free group {lean}`G`, let $`H = G * \langle z\rangle` be the carrier of a free level and
+$`K = H *_{\langle z\rangle} (\langle z\rangle \times \langle x\rangle)` the carrier of the level
+above it extending the centralizer of $`z`: the top carrier of the tower obtained by
+{name}`Tower.cons` from {name}`Tower.single` of the level {name}`TowerLevel.free` over
+{name}`PUnit`, with the level {name}`TowerLevel.centralizer` given by $`z`, $`\{z\}` and $`1`. Every
+homomorphism $`\rho : K \to H` over $`H`, in particular every retraction of the upper level, sends
+$`x` into the centralizer $`\langle z\rangle` of $`z`; so every homomorphism of $`H` killing $`z`
+kills $`\rho x`. -/
 theorem map_gHom_t_eq_one_of_map_inr_of_eq_one [IsFreeGroup G] {M : Type*} [Group M]
     (ρ : GHom (CentralizerExt.of : GX G PUnit.{u + 1} →* CentralizerExt
       (inr (FreeGroup.of .unit) : GX G PUnit) 1) (MonoidHom.id (GX G PUnit)))
@@ -519,12 +536,14 @@ theorem map_gHom_t_eq_one_of_map_inr_of_eq_one [IsFreeGroup G] {M : Type*} [Grou
     (isPrimitive_inr (by simp)).not_isProperPower).le hz
   rw [← hk, map_zpow, hψ, one_zpow]
 
-/-- Over a free group `G`, let `H = G ∗ ⟨z⟩` and `K = H ∗_{⟨z⟩} (⟨z⟩ × ⟨x⟩)` be the carriers of the
-tower `(Tower.single (.free PUnit)).cons (.centralizer z {z} 1 _)`. For every `g ∈ G` there is a
-`G`-homomorphism `K → G` with `z ↦ 1` and `x ↦ g`. For `g ≠ 1` it is not the retraction of the
-tower, which sends `x` to `1` (`TowerLevel.retraction_centralizer_t`), nor any homomorphism
-`K → H` over `H` followed by a homomorphism `H → G` killing `z`
-(`map_gHom_t_eq_one_of_map_inr_of_eq_one`). -/
+/-- Over a free group {lean}`G`, let $`H = G * \langle z\rangle` and
+$`K = H *_{\langle z\rangle} (\langle z\rangle \times \langle x\rangle)` be the carriers of the
+tower obtained by {name}`Tower.cons` from {name}`Tower.single` of the level {name}`TowerLevel.free`
+over {name}`PUnit`, with the level {name}`TowerLevel.centralizer` given by $`z`, $`\{z\}` and $`1`.
+For every $`g \in G` there is a {lean}`G`-homomorphism $`K \to G` with $`z \mapsto 1` and
+$`x \mapsto g`. For $`g \ne 1` it is not the retraction of the tower, which sends $`x` to $`1`
+({name}`TowerLevel.retraction_centralizer_t`), nor any homomorphism $`K \to H` over $`H` followed by
+a homomorphism $`H \to G` killing $`z` ({name}`map_gHom_t_eq_one_of_map_inr_of_eq_one`). -/
 theorem exists_gHom_centralizerExt_inr_of_eq_one_and_t_eq [IsFreeGroup G] (g : G) :
     ∃ φ : GHom ((CentralizerExt.of : GX G PUnit.{u + 1} →* CentralizerExt
         (inr (FreeGroup.of .unit) : GX G PUnit) 1).comp inl) (MonoidHom.id G),

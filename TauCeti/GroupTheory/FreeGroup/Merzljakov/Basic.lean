@@ -14,16 +14,17 @@ set_option doc.verso true
 /-!
 # Merzljakov tuples
 
-Merzljakov's theorem concerns a sentence `∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1} (s = 1)` which holds in a
-free group $`F(A)`. Its proof substitutes for the universally quantified variables a tuple of
-_Merzljakov words_ $`g i = b a^{m_1} b \cdots a^{m_n} b`, where $`a \ne b` are two letters of $`A`,
-chosen one after the other together with witnesses `h i` for the existentially quantified variables.
-They are chosen so that a block $`b a^m b` of `g i` occurs in no other word `g j`, and neither the
-block nor its formal inverse occurs in a witness `h j` chosen before `g i`, that is with $`j < i`.
+Merzljakov's theorem concerns a sentence
+$`\forall x_0 \exists y_0 \ldots \forall x_{k-1} \exists y_{k-1} (s = 1)` which holds in a free
+group $`F(A)`. Its proof substitutes for the universally quantified variables a tuple of _Merzljakov
+words_ $`g i = b a^{m_1} b \cdots a^{m_n} b`, where $`a \ne b` are two letters of $`A`, chosen one
+after the other together with witnesses $`h(i)` for the existentially quantified variables. They are
+chosen so that a block $`b a^m b` of $`g(i)` occurs in no other word $`g(j)`, and neither the block
+nor its formal inverse occurs in a witness $`h(j)` chosen before $`g(i)`, that is with $`j < i`.
 
 This file defines the conditions on such a tuple and proves that tuples satisfying them exist.
-The witnesses are the values `h = f g` of Skolem functions $`f` of the sentence: a function from
-tuples to tuples such that `f x i` depends only on the `x j` with $`j \le i`.
+The witnesses are the values $`h = f(g)` of Skolem functions $`f` of the sentence: a function from
+tuples to tuples such that $`f(x)(i)` depends only on the $`x(j)` with $`j \le i`.
 
 Besides the blocks themselves, their formal inverses are excluded from the earlier witnesses as
 well; this is not among the conditions stated in the reference, but its argument uses it, since
@@ -31,8 +32,9 @@ a witness is an arbitrary element of the free group and may contain the inverse 
 
 ## Main definitions
 
-* `FreeGroup.IsMerzljakovTuple a b ms h`: Merzljakov's conditions on the exponent lists
-  $`\operatorname{ms}(i)` of the words `g i`, relative to the witnesses `h i`.
+* {forward}`FreeGroup.IsMerzljakovTuple` $`a` $`b` $`\operatorname{ms}` $`h`: Merzljakov's
+  conditions on the exponent lists $`\operatorname{ms}(i)` of the words $`g(i)`, relative to the
+  witnesses $`h(i)`.
 
 ## Main results
 
@@ -62,10 +64,10 @@ variable {α : Type*} {k : ℕ} {a b : α}
 /-- Merzljakov's conditions on a tuple of exponent lists {lean}`ms`, relative to elements
 $`h_0, \ldots, h_{k-1}` of the free group: the exponents of each list are pairwise distinct, lists
 with different indices are disjoint, and for $`j < i` no block $`b a^m b` with $`m` in
-$`\operatorname{ms}(i)`, and no formal inverse of such a block, occurs in the reduced word of `h j`.
-The reduced word is given as any reduced $`w` with `mk w = h j`, so that no decidable equality on
-{lean}`α` is needed; see {forward}`FreeGroup.isMerzljakovTuple_iff_toWord` for the formulation with
-{name}`FreeGroup.toWord`.
+$`\operatorname{ms}(i)`, and no formal inverse of such a block, occurs in the reduced word of
+$`h(j)`. The reduced word is given as any reduced $`w` with $`\operatorname{mk}(w) = h(j)`, so that
+no decidable equality on {lean}`α` is needed; see {forward}`FreeGroup.isMerzljakovTuple_iff_toWord`
+for the formulation with {name}`FreeGroup.toWord`.
 
 When $`a \ne b`, disjointness of the lists $`\operatorname{ms}(i)` and $`\operatorname{ms}(j)` says
 that no block of the Merzljakov word with exponents $`\operatorname{ms}(i)` occurs in the one with
@@ -129,9 +131,9 @@ theorem isMerzljakovTuple_iff_toWord [DecidableEq α] {ms : Fin k → List ℕ}
   rw [hw.eq_of_mk_eq isReduced_toWord (hwh.trans mk_toWord.symm)]
   exacts [hinf hij _ hm, hinv hij _ hm]
 
-/-- For given exponent lists $`\operatorname{ms}(j)` and elements `h j` of the free group there are
-{lean}`N` pairwise distinct exponents which occur in no $`\operatorname{ms}(j)` and whose blocks and
-inverse blocks occur in no reduced word of an `h j`. -/
+/-- For given exponent lists $`\operatorname{ms}(j)` and elements $`h(j)` of the free group there
+are {lean}`N` pairwise distinct exponents which occur in no $`\operatorname{ms}(j)` and whose blocks
+and inverse blocks occur in no reduced word of an $`h(j)`. -/
 private theorem exists_nodup_forall_not_isInfix (a b : α) (N : ℕ) (ms : Fin k → List ℕ)
     (h : Fin k → FreeGroup α) :
     ∃ l : List ℕ, l.length = N ∧ l.Nodup ∧ ∀ m ∈ l, ∀ j, m ∉ ms j ∧
@@ -152,8 +154,8 @@ private theorem exists_nodup_forall_not_isInfix (a b : α) (N : ℕ) (ms : Fin k
       (by rwa [← invRev_isInfix_invRev, invRev_invRev])
 
 /-- For Skolem functions {lean}`f` respecting the order of the quantifiers and every {lean}`N`,
-there are exponent lists of length {lean}`N` whose Merzljakov words `g i`, together with the
-witnesses `f g i`, satisfy Merzljakov's conditions. -/
+there are exponent lists of length {lean}`N` whose Merzljakov words $`g(i)`, together with the
+witnesses $`f(g)(i)`, satisfy Merzljakov's conditions. -/
 theorem exists_isMerzljakovTuple (a b : α) (N : ℕ) (f : (Fin k → FreeGroup α) → Fin k → FreeGroup α)
     (hf : ∀ i x x', (∀ j ≤ i, x j = x' j) → f x i = f x' i) :
     ∃ ms : Fin k → List ℕ, (∀ i, (ms i).length = N) ∧

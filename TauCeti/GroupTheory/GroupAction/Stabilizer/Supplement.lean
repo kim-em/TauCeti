@@ -7,23 +7,28 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Basic
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitive subgroups supplement point stabilizers
 
-A subgroup `T` of `G` acting transitively on `Ω` supplements every point stabilizer,
-`T ⊔ stabilizer G a = ⊤` (`Subgroup.sup_stabilizer_eq_top`): each `g` is the product of an element
-`t` of `T` with `t • a = g • a` and the element `t⁻¹ * g`, which fixes `a`. This is the case of
-`Subgroup.eq_top_of_stabilizer_le` for the subgroup `T ⊔ stabilizer G a`. Neither normality of
-`T` nor faithfulness of the action is assumed.
+A subgroup $`T` of $`G` acting transitively on $`\Omega` supplements every point stabilizer,
+$`T \sqcup \operatorname{stabilizer}(G, a) = \top` ({forward}`Subgroup.sup_stabilizer_eq_top`): each
+$`g` is the product of an element $`t` of $`T` with $`t \cdot a = g \cdot a` and the element
+$`t^{-1} \cdot g`, which fixes $`a`. This is the case of {name}`Subgroup.eq_top_of_stabilizer_le`
+for the subgroup $`T \sqcup \operatorname{stabilizer}(G, a)`. Neither normality of $`T` nor
+faithfulness of the action is assumed.
 
 ## Main results
 
-* `Subgroup.sup_stabilizer_eq_top`: a transitive subgroup supplements every point stabilizer.
+* {forward}`Subgroup.sup_stabilizer_eq_top`: a transitive subgroup supplements every point
+  stabilizer.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §4.3.
 -/
 
@@ -35,9 +40,9 @@ namespace Subgroup
 
 variable {G Ω : Type*} [Group G] [MulAction G Ω]
 
-/-- A subgroup `T` acting transitively supplements every point stabilizer: each `g` is the
-product of an element `t` of `T` with `t • a = g • a` and the element `t⁻¹ * g`, which fixes
-`a`. -/
+/-- A subgroup {lean}`T` acting transitively supplements every point stabilizer: each $`g` is the
+product of an element $`t` of {lean}`T` with $`t \cdot a = g \cdot a` and the element
+$`t^{-1} \cdot g`, which fixes {lean}`a`. -/
 theorem sup_stabilizer_eq_top (T : Subgroup G) [IsPretransitive T Ω] (a : Ω) :
     T ⊔ stabilizer G a = ⊤ :=
   eq_top_of_stabilizer_le le_sup_right fun g ↦

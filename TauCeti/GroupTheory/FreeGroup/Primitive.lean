@@ -11,6 +11,8 @@ public import TauCeti.GroupTheory.FreeGroup.Nielsen.Basic
 import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
 public import TauCeti.GroupTheory.FreeGroup.ProperPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive elements of free groups
 
@@ -19,8 +21,8 @@ and the basis witness ensures that the group is free. Primitive elements cannot 
 powers or lie in the commutator subgroup: a basis coordinate maps them to the generator
 of the infinite cyclic group. Primitivity is preserved by group isomorphisms.
 
-The Nielsen move replacing one free generator `a` by `a b ^ n` for a distinct generator
-`b` and any `n : ℤ` shows that `a b ^ n`, in particular `a b`, is primitive.
+The Nielsen move replacing one free generator $`a` by $`a b^n` for a distinct generator
+$`b` and any $`n : \mathbb{Z}` shows that $`a b^n`, in particular $`a b`, is primitive.
 -/
 
 public section
@@ -90,7 +92,7 @@ theorem ne_one {G : Type u} [Group G] {x : G} (hx : IsPrimitive x) : x ≠ 1 :=
   TauCeti.ne_one_of_not_isProperPower hx.not_isProperPower
 
 /-- Some homomorphism sends a primitive element to the generator
-`Multiplicative.ofAdd 1` of the infinite cyclic group. -/
+{lean}`Multiplicative.ofAdd 1` of the infinite cyclic group. -/
 theorem exists_monoidHom_apply_eq_ofAdd_one {G : Type u} [Group G] {x : G}
     (hx : IsPrimitive x) :
     ∃ f : G →* Multiplicative ℤ, f x = Multiplicative.ofAdd 1 := by

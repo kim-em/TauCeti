@@ -9,54 +9,59 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Data.Nat.Pairing
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.GroupTheory.FreeGroup.Merzljakov.Block.InsertAll
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merzljakov's theorem for one block of quantifiers, and the values of the formal solution
 
-Let `w` be an element of `FreeGroup ((X ⊕ Y) ⊕ A)`, viewed as the left-hand side of an equation
-`w(x, y) = 1` with constants in `FreeGroup A`, universally quantified variables
-`x = Sum.inl (Sum.inl i)` and existentially quantified variables `y = Sum.inl (Sum.inr j)`, all of
-them after the universal ones. Suppose that `f` chooses witnesses: `w(x, f x) = 1` holds in
-`FreeGroup A` for all `x`. If `A` has two distinct letters, the equation has a formal solution:
-words `y j ∈ FreeGroup (X ⊕ A)` such that `w(x, y) = 1` holds in `FreeGroup (X ⊕ A)`. Moreover,
-the formal solution takes, at some point `g : X → FreeGroup A`, the values of the chosen
-witnesses: `y j (g) = f g j`.
+Let $`w` be an element of {forward_lean}`FreeGroup ((X ⊕ Y) ⊕ A)`, viewed as the left-hand side of
+an equation $`w(x, y) = 1` with constants in {forward_lean}`FreeGroup A`, universally quantified
+variables {forward_lean}`x = Sum.inl (Sum.inl i)` and existentially quantified variables
+{forward_lean}`y = Sum.inl (Sum.inr j)`, all of them after the universal ones. Suppose that $`f`
+chooses witnesses: $`w(x, f(x)) = 1` holds in {forward_lean}`FreeGroup A` for all $`x`. If $`A` has
+two distinct letters, the equation has a formal solution: words $`y(j)` in
+{forward_lean}`FreeGroup (X ⊕ A)` such that $`w(x, y) = 1` holds in
+{forward_lean}`FreeGroup (X ⊕ A)`. Moreover, the formal solution takes, at some point $`g` in
+{forward_lean}`X → FreeGroup A`, the values of the chosen witnesses: $`y(j)(g) = f(g)(j)`.
 
 The last property is what turns Merzljakov's theorem into its form with an inequation: if the
-witnesses `f x` also satisfy `u(x, f x) ≠ 1`, then `u(x, y) ≠ 1` in `FreeGroup (X ⊕ A)`, since its
-specialisation at `g` is `u(g, f g) ≠ 1`.
+witnesses $`f(x)` also satisfy $`u(x, f x) \ne 1`, then $`u(x, y) \ne 1` in
+{forward_lean}`FreeGroup (X ⊕ A)`, since its specialisation at $`g` is $`u(g, f g) \ne 1`.
 
 ## Proof outline
 
-Represent `w` by a word `W` of length `L` and give each variable `x` occurring in `W` a list of
-`L² + 1` exponents, the lists of distinct variables being disjoint; `g x` is the Merzljakov word
-with these exponents. Substituting `g` and the witnesses `f g` into `W` gives the identity of
-`FreeGroup A`. Inserting each `x` into a block `b a^{m x} b` of `g x` that no factorisation into
-cancellation pieces splits keeps the identity (`FreeGroup.exists_lift_mk_blockInsertAll_eq_one`)
-and turns `g x = u x * v x` into `u x * x * v x`
-(`FreeGroup.exists_mk_blockInsertAll_merzljakovWord`). The endomorphism `x ↦ (u x)⁻¹ x (v x)⁻¹`
-then gives the formal solution (`FreeGroup.lift_eq_one_of_translate`), and erasing the variables
-shows that its values at `g` are the witnesses `f g`.
+Represent $`w` by a word $`W` of length $`L` and give each variable $`x` occurring in $`W` a list of
+$`L^2 + 1` exponents, the lists of distinct variables being disjoint; $`g(x)` is the Merzljakov word
+with these exponents. Substituting $`g` and the witnesses $`f(g)` into $`W` gives the identity of
+{forward_lean}`FreeGroup A`. Inserting each $`x` into a block $`b a^{m x} b` of $`g(x)` that no
+factorisation into cancellation pieces splits keeps the identity
+({name}`FreeGroup.exists_lift_mk_blockInsertAll_eq_one`) and turns $`g(x) = u(x) \cdot v(x)` into
+$`u(x) \cdot x \cdot v(x)` ({name}`FreeGroup.exists_mk_blockInsertAll_merzljakovWord`). The
+endomorphism $`x \mapsto u(x)^{-1} \, x \, v(x)^{-1}` then gives the formal solution
+({name}`FreeGroup.lift_eq_one_of_translate`), and erasing the variables shows that its values at
+$`g` are the witnesses $`f(g)`.
 
 ## Implementation notes
 
-The construction is that of the proof of Merzljakov's theorem for alternating blocks of
-quantifiers, `FreeGroup.exists_formalSolution_of_skolem` in
-`TauCeti.GroupTheory.FreeGroup.Merzljakov.FormalSolution`, whose shared steps are in
-`TauCeti.GroupTheory.FreeGroup.Merzljakov.Block.InsertAll`, specialised to one block of quantifiers
-and extended by the values at the point `g`. With one block, the Merzljakov words only need
-disjoint exponent lists, with no condition on the witnesses, and only the variables occurring in
-`w` are inserted, so `X` and `Y` may be infinite.
+The construction is that of the proof of Merzljakov's theorem for alternating blocks of quantifiers,
+{name (scope := "TauCeti.GroupTheory.FreeGroup.Merzljakov.FormalSolution")}`FreeGroup.exists_formalSolution_of_skolem`
+in {module -checked}`TauCeti.GroupTheory.FreeGroup.Merzljakov.FormalSolution`, whose shared steps
+are in {module}`TauCeti.GroupTheory.FreeGroup.Merzljakov.Block.InsertAll`, specialised to one block
+of quantifiers and extended by the values at the point $`g`. With one block, the Merzljakov words
+only need disjoint exponent lists, with no condition on the witnesses, and only the variables
+occurring in $`w` are inserted, so $`X` and $`Y` may be infinite.
 
 ## Main results
 
-* `FreeGroup.exists_formalSolution_lift_eq_of_skolem`: a formal solution of `w(x, y) = 1` whose
-  values at one point are the chosen witnesses.
+* {forward}`FreeGroup.exists_formalSolution_lift_eq_of_skolem`: a formal solution of $`w(x, y) = 1`
+  whose values at one point are the chosen witnesses.
 
 ## References
 
-* Yu. I. Merzljakov, *Positive formulae on free groups*, Algebra i Logika 5 (1966), 25–42.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* Yu. I. Merzljakov, _Positive formulae on free groups_, Algebra i Logika 5 (1966), 25–42.
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.4, Merzljakov's Theorem and the proof of Theorem 4.
 -/
 
@@ -66,8 +71,9 @@ namespace FreeGroup
 
 open List
 
-/-- For every list `l` of variables there are nodup exponent lists of a given length, one for each
-variable, such that the list of a variable of `l` is disjoint from the lists of the others. -/
+/-- For every list {lean}`l` of variables there are nodup exponent lists of a given length, one for
+each variable, such that the list of a variable of {lean}`l` is disjoint from the lists of the
+others. -/
 private theorem exists_exponentLists {X : Type*} (l : List X) (N : ℕ) : ∃ ms : X → List ℕ,
     (∀ x, (ms x).Nodup ∧ (ms x).length = N) ∧ ∀ x ∈ l, ∀ x', ∀ n ∈ ms x, n ∈ ms x' → x = x' := by
   classical
@@ -77,9 +83,10 @@ private theorem exists_exponentLists {X : Type*} (l : List X) (N : ℕ) : ∃ ms
   obtain ⟨r', -, hr'⟩ := mem_map.1 h'
   exact (idxOf_inj hx).1 (Nat.pair_eq_pair.1 hr').1.symm
 
-/-- Composing a solution `(x₀, y₀)` in which each `x₀ x` is a two-sided translate `u x * x * v x`
-of `x` by constants with the endomorphism `x ↦ (u x)⁻¹ * x * (v x)⁻¹` gives a formal solution,
-whose values at the point `x ↦ u x * v x` are the values of `y₀` with the variables erased. -/
+/-- Composing a solution $`(x_0, y_0)` in which each $`x_0 x` is a two-sided translate
+$`u(x) \cdot x \cdot v(x)` of $`x` by constants with the endomorphism
+$`x \mapsto u(x)^{-1} \cdot x \cdot v(x)^{-1}` gives a formal solution, whose values at the point
+{lean}`fun x ↦ u x * v x` are the values of {lean}`y₀` with the variables erased. -/
 private theorem exists_formalSolution_of_mul {A X Y : Type*} (w : FreeGroup ((X ⊕ Y) ⊕ A))
     {y₀ : Y → FreeGroup (X ⊕ A)} {u v : X → FreeGroup A}
     (hw : lift (Sum.elim (Sum.elim (fun x ↦ map Sum.inr (u x) * of (Sum.inl x) * map Sum.inr (v x))
@@ -94,10 +101,10 @@ private theorem exists_formalSolution_of_mul {A X Y : Type*} (w : FreeGroup ((X 
     ext_hom _ _ fun z ↦ by rcases z with x | c <;> simp [ψ, Function.comp_def]
   exact DFunLike.congr_fun hcomp (y₀ j)
 
-/-- **Merzljakov's theorem** for one block of quantifiers `∀ x ∃ y`, with the values of the formal
-solution: if `a ≠ b` are letters of `A` and `w(x, f x) = 1` holds in `FreeGroup A` for all `x`,
-then `w(x, y) = 1` has a solution `y` in `FreeGroup (X ⊕ A)` whose values at some point `g` are
-the witnesses `f g`. -/
+/-- *Merzljakov's theorem* for one block of quantifiers $`\forall x \, \exists y`, with the values
+of the formal solution: if $`a \ne b` are letters of {lean}`A` and $`w(x, f(x)) = 1` holds in
+{lean}`FreeGroup A` for all $`x`, then $`w(x, y) = 1` has a solution $`y` in
+{lean}`FreeGroup (X ⊕ A)` whose values at some point $`g` are the witnesses $`f(g)`. -/
 theorem exists_formalSolution_lift_eq_of_skolem {A X Y : Type*} {a b : A} (hab : a ≠ b)
     (w : FreeGroup ((X ⊕ Y) ⊕ A)) (f : (X → FreeGroup A) → Y → FreeGroup A)
     (hw : ∀ x, lift (Sum.elim (Sum.elim x (f x)) of) w = 1) :

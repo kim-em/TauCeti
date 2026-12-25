@@ -8,28 +8,32 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Line
 public import TauCeti.GroupTheory.GTree.Hom
 public import TauCeti.GroupTheory.GTree.OrbitHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The line as a `G`-tree
+# The line as a $`G`-tree
 
-The integers act on the line by translation without inversions, so the line is a `G`-tree for
+The integers act on the line by translation without inversions, so the line is a $`G`-tree for
 the infinite cyclic group, the free group of rank one; it is the Cayley tree of that group. It is
 a minimal tree, so the convex hull of every orbit of the integers is the whole line. The
-translation by `k` moves every vertex by `|k|`, so that it has translation length `|k|` and is
-hyperbolic when `k ≠ 0`. The integers act freely on its darts, and the line is not dominated by
+translation by $`k` moves every vertex by $`|k|`, so that it has translation length $`|k|` and is
+hyperbolic when $`k \ne 0`. The integers act freely on its darts, and the line is not dominated by
 the one-vertex tree, although it dominates it. Its identity is unfolded at every vertex, so it
 has at most one parallel class of edges.
 
 ## Main declarations
 
-* `TauCeti.GTree.line`: the line as a tree for `Multiplicative ℤ`.
-* `TauCeti.GTree.line_dist_smul`, `TauCeti.GTree.line_translationLength`,
-  `TauCeti.GTree.line_isMinimal`, `TauCeti.GTree.line_orbitHull_top`,
-  `TauCeti.GTree.not_point_dominates_line`, `TauCeti.GTree.Hom.isUnfoldedAt_id_line`.
+* {forward}`TauCeti.GTree.line`: the line as a tree for {lean}`Multiplicative ℤ`.
+* {forward}`TauCeti.GTree.line_dist_smul`, {forward}`TauCeti.GTree.line_translationLength`,
+  {forward}`TauCeti.GTree.line_isMinimal`, {forward}`TauCeti.GTree.line_orbitHull_top`,
+  {forward}`TauCeti.GTree.not_point_dominates_line`,
+  {forward}`TauCeti.GTree.Hom.isUnfoldedAt_id_line`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.4.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.4.
 -/
 
 public section
@@ -79,13 +83,13 @@ theorem line_isHyperbolic {k : Multiplicative ℤ} (hk : k ≠ 1) : line.IsHyper
   rw [lineVertexEquiv_line_smul] at this
   omega
 
-/-- The translation by `k` moves every vertex of the line by `|k|`. -/
+/-- The translation by {lean}`k` moves every vertex of the line by $`|k|`. -/
 theorem line_dist_smul (k : Multiplicative ℤ) (v : line.V) :
     line.dist v (k • v) = k.toAdd.natAbs :=
   Int.ofNat_inj.mp <| (line_dist _ _).trans <| by
     rw [lineVertexEquiv_line_smul, Int.natCast_natAbs, sub_add_cancel_right, abs_neg]
 
-/-- The translation of the line by `k` has translation length `|k|`. -/
+/-- The translation of the line by {lean}`k` has translation length $`|k|`. -/
 @[simp] theorem line_translationLength (k : Multiplicative ℤ) :
     line.translationLength k = k.toAdd.natAbs := by
   obtain ⟨v, hv⟩ := exists_dist_eq_translationLength (T := line) k
@@ -129,7 +133,7 @@ theorem not_point_dominates_line : ¬(point.{u, v} (Multiplicative ℤ)).Dominat
 
 /-- The identity of the line is unfolded at every vertex: exactly two darts start at each
 vertex, one in each direction. So the identity of the line has at most one parallel class, by
-`GTree.Hom.subsingleton_parallelClass_of_forall_isUnfoldedAt`. -/
+{name}`GTree.Hom.subsingleton_parallelClass_of_forall_isUnfoldedAt`. -/
 theorem Hom.isUnfoldedAt_id_line (x : line.V) : (Hom.id line).IsUnfoldedAt x := by
   -- The darts from `x` are `(x, true)`, to `x + 1`, and `(x - 1, false)`, back to `x - 1`.
   refine (Hom.id line).isUnfoldedAt_iff.mpr ⟨(lineVertexEquiv x, true),

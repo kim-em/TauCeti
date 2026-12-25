@@ -10,43 +10,48 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.DoubleCoset
 import TauCeti.GroupTheory.DoubleCoset.Inv
 import TauCeti.GroupTheory.DoubleCoset.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double cosets and double transitivity on cosets
 
-Let `H` be a subgroup of a group `G`. The orbits of the stabilizer `H` of the coset `H` on `G ⧸ H`
-are the images of the double cosets `H g H`, so `G` is doubly transitive on `G ⧸ H` exactly when
-the elements outside `H` form a single double coset: any two `g, g' ∉ H` satisfy
-`g' = h₁ * g * h₂` with `h₁, h₂ ∈ H`, or equivalently `G = H ∪ H g H` for every `g ∉ H`.
+Let $`H` be a subgroup of a group $`G`. The orbits of the stabilizer $`H` of the coset $`H` on
+$`G / H` are the images of the double cosets $`H g H`, so $`G` is doubly transitive on $`G / H`
+exactly when the elements outside $`H` form a single double coset: any two $`g, g' \notin H` satisfy
+$`g' = h_1 \cdot g \cdot h_2` with $`h_1, h_2 \in H`, or equivalently $`G = H \cup H g H` for every
+$`g \notin H`.
 
-This is how the doubly transitive actions of the groups of Lie rank one (`SL₂(q)`, the unitary
-groups `SU₃(q)`, the Suzuki and the Ree groups) are recognised from their Bruhat decompositions.
-Tits's rank-one criterion refines it. Let `U ≤ B` be subgroups and `n ∉ B` an element with
-`G = B ∪ U n B`. Then `G` is doubly transitive on `G ⧸ B`, and `U` is transitive on the cosets
-other than `B`: they form the `U`-orbit of the coset `n B`. If moreover the factor `u` of a
-product `u * n * b` with `u ∈ U`, `b ∈ B` is unique, then `U` is regular on these cosets, and
-`G ⧸ B` has `1 + Nat.card U` elements when `U` is finite.
+This is how the doubly transitive actions of the groups of Lie rank one ($`\operatorname{SL}_2(q)`,
+the unitary groups $`\operatorname{SU}_3(q)`, the Suzuki and the Ree groups) are recognised from
+their Bruhat decompositions. Tits's rank-one criterion refines it. Let $`U \le B` be subgroups and
+$`n \notin B` an element with $`G = B \cup U n B`. Then $`G` is doubly transitive on $`G / B`, and
+$`U` is transitive on the cosets other than $`B`: they form the $`U`-orbit of the coset $`n B`. If
+moreover the factor $`u` of a product $`u \cdot n \cdot b` with $`u \in U`, $`b \in B` is unique,
+then $`U` is regular on these cosets, and $`G / B` has {forward_lean}`1 + Nat.card U` elements when
+$`U` is finite.
 
 ## Main results
 
-* `Subgroup.isMultiplyPretransitive_two_quotient_iff`: `G` is doubly transitive on `G ⧸ H` if and
-  only if any two elements outside `H` lie in one double coset of `H`.
-* `Subgroup.isMultiplyPretransitive_two_quotient_iff_union_doubleCoset_eq_univ`: the same, as
-  `G = H ∪ H g H` for every `g ∉ H`.
-* `Subgroup.isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset`: a decomposition
-  `G = B ∪ U n B` with `U ≤ B` makes `G` doubly transitive on `G ⧸ B`.
-* `Subgroup.orbit_mk_eq_compl_of_mem_or_mem_doubleCoset`: the cosets other than `B` form the
-  `U`-orbit of `n B`.
-* `Subgroup.existsUnique_smul_eq_of_mem_or_mem_doubleCoset`: with unique factors `u`, the group
-  `U` is regular on the cosets other than `B`.
-* `Subgroup.natCard_quotient_eq_one_add_natCard_of_mem_or_mem_doubleCoset`: in that case
-  `Nat.card (G ⧸ B) = 1 + Nat.card U` for finite `U`.
-* `Subgroup.mem_or_mem_doubleCoset_inv_of_mem_or_mem_doubleCoset`: a decomposition
-  `G = B ∪ B n U` gives `G = B ∪ U n⁻¹ B`.
+* {forward}`Subgroup.isMultiplyPretransitive_two_quotient_iff`: $`G` is doubly transitive on
+  $`G / H` if and only if any two elements outside $`H` lie in one double coset of $`H`.
+* {forward}`Subgroup.isMultiplyPretransitive_two_quotient_iff_union_doubleCoset_eq_univ`: the same,
+  as $`G = H \cup H g H` for every $`g \notin H`.
+* {forward}`Subgroup.isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset`: a
+  decomposition $`G = B \cup U n B` with $`U \le B` makes $`G` doubly transitive on $`G / B`.
+* {forward}`Subgroup.orbit_mk_eq_compl_of_mem_or_mem_doubleCoset`: the cosets other than $`B` form
+  the $`U`-orbit of $`n B`.
+* {forward}`Subgroup.existsUnique_smul_eq_of_mem_or_mem_doubleCoset`: with unique factors $`u`, the
+  group $`U` is regular on the cosets other than $`B`.
+* {forward}`Subgroup.natCard_quotient_eq_one_add_natCard_of_mem_or_mem_doubleCoset`: in that case
+  $`|G / B| = 1 + |U|` for finite $`U`.
+* {forward}`Subgroup.mem_or_mem_doubleCoset_inv_of_mem_or_mem_doubleCoset`: a decomposition
+  $`G = B \cup B n U` gives $`G = B \cup U n^{-1} B`.
 
 ## References
 
-* J. Tits, *Les groupes simples de Suzuki et de Ree*, Séminaire Bourbaki 210 (1960), §2, after
+* J. Tits, _Les groupes simples de Suzuki et de Ree_, Séminaire Bourbaki 210 (1960), §2, after
   Théorème 3.
 -/
 
@@ -58,9 +63,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- **The double coset criterion.** `G` is doubly transitive on the left cosets of `H` if and
-only if any two elements `g, g'` outside `H` lie in the same double coset of `H`, that is,
-`g' = h₁ * g * h₂` for some `h₁, h₂ ∈ H`. -/
+/-- *The double coset criterion.* {lean}`G` is doubly transitive on the left cosets of {lean}`H` if
+and only if any two elements $`g, g'` outside {lean}`H` lie in the same double coset of {lean}`H`,
+that is, $`g' = h_1 \cdot g \cdot h_2` for some $`h_1, h_2 \in H`. -/
 theorem isMultiplyPretransitive_two_quotient_iff (H : Subgroup G) :
     IsMultiplyPretransitive G (G ⧸ H) 2 ↔
       ∀ g g' : G, g ∉ H → g' ∉ H → ∃ h₁ ∈ H, ∃ h₂ ∈ H, g' = h₁ * g * h₂ := by
@@ -88,8 +93,8 @@ theorem isMultiplyPretransitive_two_quotient_iff (H : Subgroup G) :
     rw [hw]
     simpa [QuotientGroup.eq, mul_assoc] using hh₂
 
-/-- **The double coset criterion**, in terms of double cosets: `G` is doubly transitive on the left
-cosets of `H` if and only if `G = H ∪ H g H` for every `g ∉ H`. -/
+/-- *The double coset criterion*, in terms of double cosets: {lean}`G` is doubly transitive on the
+left cosets of {lean}`H` if and only if $`G = H \cup H g H` for every $`g \notin H`. -/
 theorem isMultiplyPretransitive_two_quotient_iff_union_doubleCoset_eq_univ (H : Subgroup G) :
     IsMultiplyPretransitive G (G ⧸ H) 2 ↔
       ∀ g ∉ H, (H : Set G) ∪ DoubleCoset.doubleCoset g (H : Set G) H = Set.univ := by
@@ -100,8 +105,8 @@ theorem isMultiplyPretransitive_two_quotient_iff_union_doubleCoset_eq_univ (H : 
 
 variable {B U : Subgroup G} {n : G}
 
-/-- **Tits's rank-one criterion, transitivity.** If `U ≤ B` and every element of `G` lies in `B`
-or in `U n B`, then `G` is doubly transitive on the left cosets of `B`. -/
+/-- *Tits's rank-one criterion, transitivity.* If $`U \le B` and every element of {lean}`G` lies in
+{lean}`B` or in $`U n B`, then {lean}`G` is doubly transitive on the left cosets of {lean}`B`. -/
 theorem isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset (hUB : U ≤ B)
     (h : ∀ g : G, g ∈ B ∨ g ∈ DoubleCoset.doubleCoset n (U : Set G) B) :
     IsMultiplyPretransitive G (G ⧸ B) 2 := by
@@ -112,8 +117,9 @@ theorem isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset (hUB : U 
   exact ⟨u' * u⁻¹, mul_mem (hUB hu') (inv_mem (hUB hu)), b⁻¹ * b', mul_mem (inv_mem hb) hb',
     by group⟩
 
-/-- **Tits's rank-one criterion, the orbit of `U`.** If `U ≤ B`, `n ∉ B` and every element of `G`
-lies in `B` or in `U n B`, then the cosets other than `B` form the `U`-orbit of `n B`. -/
+/-- *Tits's rank-one criterion, the orbit of {lean}`U`.* If $`U \le B`, $`n \notin B` and every
+element of {lean}`G` lies in {lean}`B` or in $`U n B`, then the cosets other than {lean}`B` form the
+{lean}`U`-orbit of $`n B`. -/
 theorem orbit_mk_eq_compl_of_mem_or_mem_doubleCoset (hUB : U ≤ B) (hn : n ∉ B)
     (h : ∀ g : G, g ∈ B ∨ g ∈ DoubleCoset.doubleCoset n (U : Set G) B) :
     orbit U (n : G ⧸ B) = {((1 : G) : G ⧸ B)}ᶜ := by
@@ -126,8 +132,8 @@ theorem orbit_mk_eq_compl_of_mem_or_mem_doubleCoset (hUB : U ≤ B) (hn : n ∉ 
   obtain ⟨u, hu, b, hb, rfl⟩ := DoubleCoset.mem_doubleCoset.mp hg
   simpa [mul_assoc] using mul_mem (inv_mem (hUB hu)) (mul_mem hgB (inv_mem hb))
 
-/-- If the factor `u` of a product `u * n * b` with `u ∈ U`, `b ∈ B` is unique, then `U` acts
-freely on the coset `n B`. -/
+/-- If the factor $`u` of a product $`u \cdot n \cdot b` with $`u \in U`, $`b \in B` is unique, then
+{lean}`U` acts freely on the coset $`n B`. -/
 private theorem injective_smul_mk_of_unique_factor
     (huniq : ∀ u ∈ U, ∀ u' ∈ U, ∀ b ∈ B, ∀ b' ∈ B, u * n * b = u' * n * b' → u = u') :
     Function.Injective fun u : U ↦ u • (n : G ⧸ B) := by
@@ -137,9 +143,10 @@ private theorem injective_smul_mk_of_unique_factor
   refine Subtype.ext (huniq _ u.property _ u'.property _ huu' 1 B.one_mem ?_)
   group
 
-/-- **Tits's rank-one criterion, regularity.** Suppose that `U ≤ B`, `n ∉ B`, every element of `G`
-lies in `B` or in `U n B`, and the factor `u` of a product `u * n * b` with `u ∈ U`, `b ∈ B` is
-unique. Then `U` is regular on the cosets other than `B`. -/
+/-- *Tits's rank-one criterion, regularity.* Suppose that $`U \le B`, $`n \notin B`, every element
+of {lean}`G` lies in {lean}`B` or in $`U n B`, and the factor $`u` of a product $`u \cdot n \cdot b`
+with $`u \in U`, $`b \in B` is unique. Then {lean}`U` is regular on the cosets other than {lean}`B`.
+-/
 theorem existsUnique_smul_eq_of_mem_or_mem_doubleCoset (hUB : U ≤ B) (hn : n ∉ B)
     (h : ∀ g : G, g ∈ B ∨ g ∈ DoubleCoset.doubleCoset n (U : Set G) B)
     (huniq : ∀ u ∈ U, ∀ u' ∈ U, ∀ b ∈ B, ∀ b' ∈ B, u * n * b = u' * n * b' → u = u')
@@ -153,9 +160,10 @@ theorem existsUnique_smul_eq_of_mem_or_mem_doubleCoset (hUB : U ≤ B) (hn : n �
   rw [← mul_smul] at hu
   simpa using congrArg (· * v⁻¹) (injective_smul_mk_of_unique_factor huniq hu)
 
-/-- **Tits's rank-one criterion, the number of points.** Suppose that `U ≤ B`, `n ∉ B`, every
-element of `G` lies in `B` or in `U n B`, and the factor `u` of a product `u * n * b` with `u ∈ U`,
-`b ∈ B` is unique. If `U` is finite, then `G ⧸ B` has `1 + Nat.card U` elements. -/
+/-- *Tits's rank-one criterion, the number of points.* Suppose that $`U \le B`, $`n \notin B`, every
+element of {lean}`G` lies in {lean}`B` or in $`U n B`, and the factor $`u` of a product
+$`u \cdot n \cdot b` with $`u \in U`, $`b \in B` is unique. If {lean}`U` is finite, then $`G / B`
+has {lean}`1 + Nat.card U` elements. -/
 theorem natCard_quotient_eq_one_add_natCard_of_mem_or_mem_doubleCoset [Finite U] (hUB : U ≤ B)
     (hn : n ∉ B) (h : ∀ g : G, g ∈ B ∨ g ∈ DoubleCoset.doubleCoset n (U : Set G) B)
     (huniq : ∀ u ∈ U, ∀ u' ∈ U, ∀ b ∈ B, ∀ b' ∈ B, u * n * b = u' * n * b' → u = u') :
@@ -175,8 +183,8 @@ theorem natCard_quotient_eq_one_add_natCard_of_mem_or_mem_doubleCoset [Finite U]
   rw [← Nat.card_congr (Equiv.optionSubtypeNe ((1 : G) : G ⧸ B)), Finite.card_option,
     ← Nat.card_congr e, add_comm]
 
-/-- A decomposition `G = B ∪ B n U` gives `G = B ∪ U n⁻¹ B`, by inversion. This turns a Bruhat
-decomposition with the factor from `U` on the right into the form used by the rank-one
+/-- A decomposition $`G = B \cup B n U` gives $`G = B \cup U n^{-1} B`, by inversion. This turns a
+Bruhat decomposition with the factor from {lean}`U` on the right into the form used by the rank-one
 criterion. -/
 theorem mem_or_mem_doubleCoset_inv_of_mem_or_mem_doubleCoset
     (h : ∀ g : G, g ∈ B ∨ g ∈ DoubleCoset.doubleCoset n (B : Set G) U) (g : G) :

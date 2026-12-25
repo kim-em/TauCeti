@@ -16,90 +16,100 @@ import Mathlib.Tactic.Group
 import TauCeti.Data.List.Count
 import TauCeti.Data.List.Flatten
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduced and cyclically reduced words in the free `G`-group `G[X]`
+# Reduced and cyclically reduced words in the free $`G`-group $`G[X]`
 
-An element of the free `G`-group `G[X] = G ∗ F(X)` is a product of letters: coefficients `g ∈ G`
-and variable letters `x` and `x⁻¹`. Following [IFT, §2.2], a word in these letters is *reduced*
-when its coefficients are nontrivial, no two coefficients are adjacent and no variable letter is
-adjacent to its inverse. Its maximal runs of variable letters are then reduced words of `F(X)`,
-separated by single nontrivial coefficients, so that it is the reduced form of a free-product
-element in which every syllable from `F(X)` is written out letter by letter.
+An element of the free $`G`-group $`G[X] = G * F(X)` is a product of letters: coefficients
+$`g \in G` and variable letters $`x` and $`x^{-1}`. Following \[IFT, §2.2\], a word in these letters
+is _reduced_ when its coefficients are nontrivial, no two coefficients are adjacent and no variable
+letter is adjacent to its inverse. Its maximal runs of variable letters are then reduced words of
+$`F(X)`, separated by single nontrivial coefficients, so that it is the reduced form of a
+free-product element in which every syllable from $`F(X)` is written out letter by letter.
 
-The normal form theorem for the free product `G ∗ F(X)` says that every element of `G[X]` is the
-product of exactly one reduced word, `reducedWord w`. It is proved here by letting `G[X]` act on
-reduced words: a coefficient multiplies into the first letter or is prepended, and a variable
-letter cancels against the first letter or is prepended.
+The normal form theorem for the free product $`G * F(X)` says that every element of $`G[X]` is the
+product of exactly one reduced word, {forward}`TauCeti.GroupAlgGeom.GX.reducedWord` of $`w`. It is
+proved here by letting $`G[X]` act on reduced words: a coefficient multiplies into the first letter
+or is prepended, and a variable letter cancels against the first letter or is prepended.
 
-A reduced word is *cyclically reduced* when moreover, if it has at least two letters, its last and
-first letters do not combine: they are not both coefficients, and they are not a variable letter
-and its inverse. Cyclic reduction relative to `G` writes the product of a reduced word `l` as the
-conjugate of the product of a cyclically reduced word `m` by the product of an initial segment `u`
-of `l`, and for every variable `x` the word `l` has as many letters `x^{±1}` as `m` plus twice as
-many as `u`. When the first and last letters of `l` combine, they are removed into the conjugator:
-a variable letter at the start cancels against its inverse at the end, as do coefficients `g` at
-the start and `h` at the end with `h * g = 1`; if `h * g ≠ 1`, then `g m' h` is the conjugate of
-`m' (h * g)` by `g`, so `g` merges into the coefficient at the end.
+A reduced word is _cyclically reduced_ when moreover, if it has at least two letters, its last and
+first letters do not combine: they are not both coefficients, and they are not a variable letter and
+its inverse. Cyclic reduction relative to $`G` writes the product of a reduced word $`l` as the
+conjugate of the product of a cyclically reduced word $`m` by the product of an initial segment $`u`
+of $`l`, and for every variable $`x` the word $`l` has as many letters $`x^{\pm1}` as $`m` plus
+twice as many as $`u`. When the first and last letters of $`l` combine, they are removed into the
+conjugator: a variable letter at the start cancels against its inverse at the end, as do
+coefficients $`g` at the start and $`h` at the end with $`h \cdot g = 1`; if $`h \cdot g \ne 1`,
+then $`g m' h` is the conjugate of $`m'(h \cdot g)` by $`g`, so $`g` merges into the coefficient at
+the end.
 
-Counting the letters `x^{±1}` of the reduced word gives the number of occurrences
-`GX.occurrences x w` of a variable `x` in an element `w ∈ G[X]`, and its finite set of occurring
-variables `GX.occVars w`; a word without letters `x^{±1}` spells an element of the subgroup
-`GX.avoiding x` of the words in which `x` does not occur. Cyclic reduction replaces an equation
-`w = 1` over `G` by an equation with the same solutions whose left side is cyclically reduced; in a
-quadratic equation, the variables of the conjugator disappear from it. This is a step towards the
-standard form of strictly quadratic words [IFT, §2.7, Lemma 1].
+Counting the letters $`x^{\pm1}` of the reduced word gives the number of occurrences
+{forward_lean (ns := TauCeti.GroupAlgGeom)}`GX.occurrences x w` of a variable $`x` in an element
+$`w \in G[X]`, and its finite set of occurring variables
+{forward}`TauCeti.GroupAlgGeom.GX.occVars` of $`w`; a word without letters $`x^{\pm1}` spells an
+element of the subgroup {name (full := TauCeti.GroupAlgGeom.GX.avoiding)}`GX.avoiding` applied to
+$`x` of the words in which $`x` does not occur. Cyclic reduction replaces an equation $`w = 1` over
+$`G` by an equation with the same solutions whose left side is cyclically reduced; in a quadratic
+equation, the variables of the conjugator disappear from it. This is a step towards the standard
+form of strictly quadratic words \[IFT, §2.7, Lemma 1\].
 
-Mathlib has no normal form for the binary free product `Monoid.Coprod`, and the source's reduced
-forms write each syllable from `F(X)` as a reduced word of `F(X)`, so the normal form is proved
-directly for words in letters.
+Mathlib has no normal form for the binary free product {name}`Monoid.Coprod`, and the source's
+reduced forms write each syllable from $`F(X)` as a reduced word of $`F(X)`, so the normal form is
+proved directly for words in letters.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.GX.letter`: the element of `G[X]` spelled by a letter.
-* `TauCeti.GroupAlgGeom.GX.countVar x l`: the number of letters `x^{±1}` in a word.
-* `TauCeti.GroupAlgGeom.GX.Combines`: adjacent letters that combine: two coefficients, or a
+* {forward}`TauCeti.GroupAlgGeom.GX.letter`: the element of $`G[X]` spelled by a letter.
+* {forward_lean}`TauCeti.GroupAlgGeom.GX.countVar x l`: the number of letters $`x^{\pm1}` in a word.
+* {forward}`TauCeti.GroupAlgGeom.GX.Combines`: adjacent letters that combine: two coefficients, or a
   variable letter and its inverse.
-* `TauCeti.GroupAlgGeom.GX.IsReduced`, `TauCeti.GroupAlgGeom.GX.IsCyclicallyReduced`: reduced and
-  cyclically reduced words.
-* `TauCeti.GroupAlgGeom.GX.invRev`: the formal inverse of a word.
-* `TauCeti.GroupAlgGeom.GX.reducedWord w`: the reduced word of `w ∈ G[X]`.
-* `TauCeti.GroupAlgGeom.GX.occurrences x w`, `TauCeti.GroupAlgGeom.GX.occVars w`: the number of
-  occurrences of `x` in `w`, and the finite set of variables occurring in `w`.
+* {forward}`TauCeti.GroupAlgGeom.GX.IsReduced`,
+  {forward}`TauCeti.GroupAlgGeom.GX.IsCyclicallyReduced`: reduced and cyclically reduced words.
+* {forward}`TauCeti.GroupAlgGeom.GX.invRev`: the formal inverse of a word.
+* {forward}`TauCeti.GroupAlgGeom.GX.reducedWord` of $`w`: the reduced word of $`w \in G[X]`.
+* {forward_lean}`TauCeti.GroupAlgGeom.GX.occurrences x w`,
+  {forward_lean}`TauCeti.GroupAlgGeom.GX.occVars w`: the number of occurrences of $`x` in $`w`,
+  and the finite set of variables occurring in $`w`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.GX.prod_reducedWord`, `TauCeti.GroupAlgGeom.GX.reducedWord_eq_iff`: the
-  normal form theorem: `w` is the product of `reducedWord w`, which is the only reduced word with
-  product `w`.
-* `TauCeti.GroupAlgGeom.GX.reducedWord_inv`, `TauCeti.GroupAlgGeom.GX.reducedWord_inr`: the
-  reduced words of `w⁻¹` and of the elements of `F(X)`.
-* `TauCeti.GroupAlgGeom.GX.mem_range_inl_iff`, `TauCeti.GroupAlgGeom.GX.mem_range_inr_iff`: the
-  elements of `G` and of `F(X)` are those whose reduced word has no variable letter, respectively
-  no coefficient.
-* `TauCeti.GroupAlgGeom.GX.exists_countVar_eq_add_two_mul`,
-  `TauCeti.GroupAlgGeom.GX.countVar_reducedWord_le`: reduction removes letters `x^{±1}` in pairs,
-  so it does not increase their number.
-* `TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_append_comm`,
-  `TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_flatten_iff`,
-  `TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_invRev`: cyclically reduced words are closed under
-  cyclic permutation and formal inversion, and a block-level characterization of cyclic
+* {forward}`TauCeti.GroupAlgGeom.GX.prod_reducedWord`,
+  {forward}`TauCeti.GroupAlgGeom.GX.reducedWord_eq_iff`: the normal form theorem: $`w` is the
+  product of {forward_lean}`TauCeti.GroupAlgGeom.GX.reducedWord w`, which is the only reduced
+  word with product $`w`.
+* {forward}`TauCeti.GroupAlgGeom.GX.reducedWord_inv`,
+  {forward}`TauCeti.GroupAlgGeom.GX.reducedWord_inr`: the reduced words of $`w^{-1}` and of the
+  elements of $`F(X)`.
+* {forward}`TauCeti.GroupAlgGeom.GX.mem_range_inl_iff`,
+  {forward}`TauCeti.GroupAlgGeom.GX.mem_range_inr_iff`: the elements of $`G` and of $`F(X)` are
+  those whose reduced word has no variable letter, respectively no coefficient.
+* {forward}`TauCeti.GroupAlgGeom.GX.exists_countVar_eq_add_two_mul`,
+  {forward}`TauCeti.GroupAlgGeom.GX.countVar_reducedWord_le`: reduction removes letters $`x^{\pm1}`
+  in pairs, so it does not increase their number.
+* {forward}`TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_append_comm`,
+  {forward}`TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_flatten_iff`,
+  {forward}`TauCeti.GroupAlgGeom.GX.isCyclicallyReduced_invRev`: cyclically reduced words are closed
+  under cyclic permutation and formal inversion, and a block-level characterization of cyclic
   reducedness.
-* `TauCeti.GroupAlgGeom.GX.IsReduced.exists_isCyclicallyReduced`: cyclic reduction relative to
-  `G` of reduced words.
-* `TauCeti.GroupAlgGeom.GX.le_occurrences`,
-  `TauCeti.GroupAlgGeom.GX.exists_occurrences_add_occurrences_eq_add_two_mul`,
-  `TauCeti.GroupAlgGeom.GX.occurrences_map_le`,
-  `TauCeti.GroupAlgGeom.GX.occurrences_map_eq_zero`,
-  `TauCeti.GroupAlgGeom.GX.mem_avoiding_iff_occurrences_eq_zero`: the extremal characterization,
-  pair cancellation, homomorphism bounds, and `GX.avoiding` characterization for variable
+* {forward}`TauCeti.GroupAlgGeom.GX.IsReduced.exists_isCyclicallyReduced`: cyclic reduction relative
+  to $`G` of reduced words.
+* {forward}`TauCeti.GroupAlgGeom.GX.le_occurrences`,
+  {forward}`TauCeti.GroupAlgGeom.GX.exists_occurrences_add_occurrences_eq_add_two_mul`,
+  {forward}`TauCeti.GroupAlgGeom.GX.occurrences_map_le`,
+  {forward}`TauCeti.GroupAlgGeom.GX.occurrences_map_eq_zero`,
+  {forward}`TauCeti.GroupAlgGeom.GX.mem_avoiding_iff_occurrences_eq_zero`: the extremal
+  characterization, pair cancellation, homomorphism bounds, and
+  {name (full := TauCeti.GroupAlgGeom.GX.avoiding)}`GX.avoiding` characterization for variable
   occurrences.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.2 and §2.7.
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter IV, §1.
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter IV, §1.
 -/
 
 public section
@@ -116,8 +126,8 @@ section Letter
 
 variable [Group G]
 
-/-- The element of `G[X]` spelled by a letter: a coefficient `g`, or a variable letter `(y, true)`
-standing for `y` or `(y, false)` standing for `y⁻¹`. -/
+/-- The element of $`G[X]` spelled by a letter: a coefficient $`g`, or a variable letter
+{forward_lean}`(y, true)` standing for $`y` or {forward_lean}`(y, false)` standing for $`y^{-1}`. -/
 def letter : G ⊕ X × Bool → GX G X
   | .inl g => inl g
   | .inr (y, true) => inr (FreeGroup.of y)
@@ -134,20 +144,20 @@ theorem letter_inr_true (y : X) : letter (.inr (y, true) : G ⊕ X × Bool) = in
 theorem letter_inr_false (y : X) :
     letter (.inr (y, false) : G ⊕ X × Bool) = (inr (FreeGroup.of y))⁻¹ := (rfl)
 
-/-- Flipping the sign of a variable letter inverts the element of `G[X]` it spells. -/
+/-- Flipping the sign of a variable letter inverts the element of $`G[X]` it spells. -/
 @[simp]
 theorem letter_inr_not (x : X) (b : Bool) :
     (letter (.inr (x, !b)) : GX G X) = (letter (.inr (x, b)))⁻¹ := by
   cases b <;> simp
 
-/-- The product of a word in variable letters is the image in `G[X]` of the element of the free
-group `F(X)` that the word spells. -/
+/-- The product of a word in variable letters is the image in $`G[X]` of the element of the free
+group $`F(X)` that the word spells. -/
 theorem prod_map_letter_map_inr (L : List (X × Bool)) :
     ((L.map Sum.inr).map (letter (G := G))).prod = inr (FreeGroup.mk L) := by
   rw [MonoidHom.apply_freeGroup_mk (inr : FreeGroup X →* GX G X), List.map_map]
   exact congrArg List.prod <| List.map_congr_left fun ⟨_, b⟩ _ => by cases b <;> rfl
 
-/-- The product of a word in coefficients is the image in `G[X]` of the product of the
+/-- The product of a word in coefficients is the image in $`G[X]` of the product of the
 coefficients. -/
 theorem prod_map_letter_map_inl (L : List G) :
     ((L.map Sum.inl : List (G ⊕ X × Bool)).map letter).prod = inl L.prod := by
@@ -175,7 +185,7 @@ end Letter
 section CountVar
 
 open Classical in
-/-- The number of letters `x` and `x⁻¹` in a word in coefficients and variable letters. -/
+/-- The number of letters {lean}`x` and $`x^{-1}` in a word in coefficients and variable letters. -/
 noncomputable def countVar (x : X) (l : List (G ⊕ X × Bool)) : ℕ :=
   l.countP fun a => a.elim (fun _ => false) (fun p => p.1 = x)
 
@@ -234,7 +244,7 @@ theorem countVar_flatten (x : X) (L : List (List (G ⊕ X × Bool))) :
   rw [countVar_eq_countP, List.countP_flatten]
   exact congrArg List.sum (List.map_congr_left fun l _ => (countVar_eq_countP x l).symm)
 
-/-- A word in which `x` occurs splits at its first letter `x^{±1}`. -/
+/-- A word in which {lean}`x` occurs splits at its first letter $`x^{\pm1}`. -/
 theorem exists_split_of_countVar_pos {x : X} {l : List (G ⊕ X × Bool)} (h : 0 < countVar x l) :
     ∃ l₁ b l₂, l = l₁ ++ .inr (x, b) :: l₂ ∧ countVar x l₁ = 0 := by
   classical
@@ -245,7 +255,7 @@ theorem exists_split_of_countVar_pos {x : X} {l : List (G ⊕ X × Bool)} (h : 0
   · obtain rfl : y = x := by simpa using ha
     exact ⟨l₁, b, l₂, rfl, by simpa [countVar_eq_countP] using h₁⟩
 
-/-- A word in which `x` occurs at least twice splits at its first two letters `x^{±1}`. -/
+/-- A word in which {lean}`x` occurs at least twice splits at its first two letters $`x^{\pm1}`. -/
 theorem exists_two_split_of_two_le_countVar {x : X} {l : List (G ⊕ X × Bool)}
     (h : 2 ≤ countVar x l) :
     ∃ l₁ b₁ l₂ b₂ l₃, l = l₁ ++ .inr (x, b₁) :: (l₂ ++ .inr (x, b₂) :: l₃) ∧
@@ -272,7 +282,7 @@ theorem exists_eq_map_inl {l : List (G ⊕ X × Bool)} (h : ∀ x, countVar x l 
       exact ⟨g :: L, rfl⟩
     · simpa using h x
 
-/-- A signed variable letter `y^{±1}` does not involve `x` if and only if `y ≠ x`. -/
+/-- A signed variable letter $`y^{\pm1}` does not involve {lean}`x` if and only if $`y \ne x`. -/
 @[simp]
 theorem letter_inr_mem_avoiding_iff [Group G] [DecidableEq X] {x y : X} {b : Bool} :
     letter (G := G) (.inr (y, b)) ∈ avoiding x ↔ y ≠ x := by
@@ -292,8 +302,9 @@ end CountVar
 
 section Reduced
 
-/-- Two adjacent letters combine when they are both coefficients, or a variable letter `x^ε` and its
-inverse `x^{-ε}`. A reduced word has no two adjacent letters that combine. -/
+/-- Two adjacent letters combine when they are both coefficients, or a variable letter
+$`x^{\varepsilon}` and its inverse $`x^{-\varepsilon}`. A reduced word has no two adjacent letters
+that combine. -/
 def Combines : G ⊕ X × Bool → G ⊕ X × Bool → Prop
   | .inl _, .inl _ => True
   | .inr p, .inr q => p.1 = q.1 ∧ p.2 ≠ q.2
@@ -382,7 +393,7 @@ theorem IsReduced.exists_eq_singleton_of_inr_map_inl {z : X} {b : Bool} {L : Lis
   · simp at h
 
 /-- A word in variable letters is reduced exactly when it is a reduced word of the free group
-`F(X)`. -/
+$`F(X)`. -/
 @[simp]
 theorem isReduced_map_inr {L : List (X × Bool)} :
     IsReduced (L.map Sum.inr : List (G ⊕ X × Bool)) ↔ FreeGroup.IsReduced L := by
@@ -404,9 +415,9 @@ end Reduced
 
 section InvRev
 
-/-- The formal inverse of a word in coefficients and variable letters: the inverse letters `g⁻¹`
-and `x^{-ε}` in reverse order. On words in variable letters it is `FreeGroup.invRev`
-(`invRev_map_inr`). -/
+/-- The formal inverse of a word in coefficients and variable letters: the inverse letters $`g^{-1}`
+and $`x^{-\varepsilon}` in reverse order. On words in variable letters it is
+{name}`FreeGroup.invRev` ({forward}`invRev_map_inr`). -/
 def invRev [Inv G] (l : List (G ⊕ X × Bool)) : List (G ⊕ X × Bool) :=
   (l.map (Sum.map (·⁻¹) fun p => (p.1, !p.2))).reverse
 
@@ -505,7 +516,7 @@ section NormalForm
 variable [Group G]
 
 open Classical in
-/-- The reduced word of `a * w` from the reduced word of `w`, for a letter `a`. -/
+/-- The reduced word of $`a \cdot w` from the reduced word of $`w`, for a letter $`a`. -/
 private noncomputable def letterMul : G ⊕ X × Bool → List (G ⊕ X × Bool) → List (G ⊕ X × Bool)
   | .inl g, [] => if g = 1 then [] else [.inl g]
   | .inl g, .inl h :: l => if g * h = 1 then l else .inl (g * h) :: l
@@ -589,12 +600,12 @@ private noncomputable def varPerm (x : X) :
   left_inv l := Subtype.ext (letterMul_inr_letterMul_inr l.property (x, true))
   right_inv l := Subtype.ext (letterMul_inr_letterMul_inr l.property (x, false))
 
-/-- The action of `G[X]` on reduced words, by left multiplication followed by reduction. -/
+/-- The action of $`G[X]` on reduced words, by left multiplication followed by reduction. -/
 private noncomputable def act : GX G X →* Equiv.Perm {l : List (G ⊕ X × Bool) // IsReduced l} :=
   Monoid.Coprod.lift coeffPerm (FreeGroup.lift varPerm)
 
-/-- The reduced word of an element `w` of `G[X]`: the unique reduced word in coefficients and
-variable letters whose product is `w` (`reducedWord_eq_iff`). -/
+/-- The reduced word of an element {lean}`w` of $`G[X]`: the unique reduced word in coefficients and
+variable letters whose product is {lean}`w` ({forward}`reducedWord_eq_iff`). -/
 noncomputable def reducedWord (w : GX G X) : List (G ⊕ X × Bool) :=
   (act w ⟨[], by simp⟩).val
 
@@ -652,12 +663,12 @@ private theorem letterMul_of_isReduced_cons {a : G ⊕ X × Bool} {l : List (G �
     simp only [combines_inr_inr] at this
     simp [this]
 
-/-- The reduced word of `w` is reduced. -/
+/-- The reduced word of {lean}`w` is reduced. -/
 @[simp]
 theorem isReduced_reducedWord (w : GX G X) : IsReduced (reducedWord w) :=
   (act w _).property
 
-/-- The product of the letters of the reduced word of `w` is `w`. -/
+/-- The product of the letters of the reduced word of {lean}`w` is {lean}`w`. -/
 @[simp]
 theorem prod_reducedWord (w : GX G X) : ((reducedWord w).map letter).prod = w := by
   obtain ⟨l, rfl⟩ := exists_map_letter_prod_eq w
@@ -673,7 +684,8 @@ theorem IsReduced.reducedWord_prod {l : List (G ⊕ X × Bool)} (hl : IsReduced 
   | cons a l ih =>
     rw [List.foldr_cons, ih (isReduced_cons.1 hl).2.2, letterMul_of_isReduced_cons hl]
 
-/-- The normal form theorem: the reduced word of `w` is the only reduced word with product `w`. -/
+/-- The normal form theorem: the reduced word of {lean}`w` is the only reduced word with product
+{lean}`w`. -/
 theorem reducedWord_eq_iff {w : GX G X} {l : List (G ⊕ X × Bool)} (hl : IsReduced l) :
     reducedWord w = l ↔ (l.map letter).prod = w :=
   ⟨fun h => h ▸ prod_reducedWord w, fun h => h ▸ hl.reducedWord_prod⟩
@@ -697,8 +709,8 @@ theorem reducedWord_one : reducedWord (1 : GX G X) = [] :=
 theorem reducedWord_inl_of_ne_one {g : G} (hg : g ≠ 1) : reducedWord (inl g : GX G X) = [.inl g] :=
   (reducedWord_eq_iff (by simpa using hg)).2 (by simp)
 
-/-- The reduced word of a variable word `inr f` consists of the letters of the reduced word of `f`
-in the free group `F(X)`. -/
+/-- The reduced word of a variable word {lean}`(inr f : GX G X)` consists of the letters of the
+reduced word of {lean}`f` in the free group $`F(X)`. -/
 theorem reducedWord_inr [DecidableEq X] (f : FreeGroup X) :
     reducedWord (inr f : GX G X) = f.toWord.map Sum.inr :=
   (reducedWord_eq_iff (isReduced_map_inr.2 FreeGroup.isReduced_toWord)).2 <| by
@@ -709,7 +721,7 @@ theorem reducedWord_inr_of (y : X) :
     reducedWord (inr (FreeGroup.of y) : GX G X) = [.inr (y, true)] :=
   (reducedWord_eq_iff (isReduced_singleton_inr _)).2 (by simp)
 
-/-- The coefficients are the elements of `G[X]` whose reduced word has no variable letter. -/
+/-- The coefficients are the elements of $`G[X]` whose reduced word has no variable letter. -/
 theorem mem_range_inl_iff {w : GX G X} :
     w ∈ Set.range (inl : G →* GX G X) ↔ ∀ x, countVar x (reducedWord w) = 0 := by
   refine ⟨?_, fun h => ?_⟩
@@ -726,7 +738,7 @@ theorem mem_range_inl_iff {w : GX G X} :
     · simpa using h z
     all_goals simpa using h y
 
-/-- The elements of `F(X)` are the elements of `G[X]` whose reduced word has no coefficient. -/
+/-- The elements of $`F(X)` are the elements of $`G[X]` whose reduced word has no coefficient. -/
 theorem mem_range_inr_iff {w : GX G X} :
     w ∈ Set.range (inr : FreeGroup X →* GX G X) ↔ ∀ g, .inl g ∉ reducedWord w := by
   classical
@@ -743,14 +755,14 @@ theorem mem_range_inr_iff {w : GX G X} :
       · exact absurd List.mem_cons_self (h g)
       · exact ⟨FreeGroup.mk [p] * f, by simp [hf, letter_inr]⟩
 
-/-- The reduced word of `w⁻¹` is the formal inverse of the reduced word of `w`. -/
+/-- The reduced word of $`w^{-1}` is the formal inverse of the reduced word of {lean}`w`. -/
 @[simp]
 theorem reducedWord_inv (w : GX G X) : reducedWord w⁻¹ = invRev (reducedWord w) :=
   (reducedWord_eq_iff (isReduced_invRev.2 (isReduced_reducedWord w))).2 <| by
     rw [prod_map_letter_invRev, prod_reducedWord]
 
-/-- Reduction removes letters `x^{±1}` in pairs: a word `l` has as many letters `x^{±1}` as the
-reduced word of its product plus an even number. -/
+/-- Reduction removes letters $`x^{\pm1}` in pairs: a word {lean}`l` has as many letters $`x^{\pm1}`
+as the reduced word of its product plus an even number. -/
 theorem exists_countVar_eq_add_two_mul (x : X) (l : List (G ⊕ X × Bool)) :
     ∃ k, countVar x l = countVar x (reducedWord (l.map letter).prod) + 2 * k := by
   rw [reducedWord_prod_eq_foldr]
@@ -762,8 +774,8 @@ theorem exists_countVar_eq_add_two_mul (x : X) (l : List (G ⊕ X × Bool)) :
     rcases countVar_letterMul x a (l.foldr letterMul []) with h | h
     exacts [⟨k, by omega⟩, ⟨k + 1, by omega⟩]
 
-/-- Reduction does not increase the number of letters `x^{±1}`: the reduced word of the product of
-a word `l` has at most as many letters `x^{±1}` as `l`. -/
+/-- Reduction does not increase the number of letters $`x^{\pm1}`: the reduced word of the product
+of a word {lean}`l` has at most as many letters $`x^{\pm1}` as {lean}`l`. -/
 theorem countVar_reducedWord_le (x : X) (l : List (G ⊕ X × Bool)) :
     countVar x (reducedWord (l.map letter).prod) ≤ countVar x l := by
   obtain ⟨k, hk⟩ := exists_countVar_eq_add_two_mul x l
@@ -778,12 +790,12 @@ section Cyclic
 variable [One G]
 
 /-- A word is cyclically reduced when it is reduced and, if it has at least two letters, its last
-and first letters do not combine: no letter of the cyclic word it spells combines with the next
-one. This condition is on letters: on words without coefficients it is
-`FreeGroup.IsCyclicallyReduced` (`isCyclicallyReduced_map_inr`). It differs from the condition of
-[IFT, §2.2] on syllables, that the first and last syllables lie in different factors of
-`G ∗ F(X)`: `x g y` is cyclically reduced here but not there, and `z⁻¹ y z` (one syllable of
-`F(X)`) is not cyclically reduced here. -/
+and first letters do not combine: no letter of the cyclic word it spells combines with the next one.
+This condition is on letters: on words without coefficients it is
+{name}`FreeGroup.IsCyclicallyReduced` ({forward}`isCyclicallyReduced_map_inr`). It differs from the
+condition of \[IFT, §2.2\] on syllables, that the first and last syllables lie in different factors
+of $`G * F(X)`: $`x g y` is cyclically reduced here but not there, and $`z^{-1} y z` (one syllable
+of $`F(X)`) is not cyclically reduced here. -/
 def IsCyclicallyReduced (l : List (G ⊕ X × Bool)) : Prop :=
   IsReduced l ∧ ∀ a b m, l = a :: (m ++ [b]) → ¬Combines b a
 
@@ -819,7 +831,7 @@ theorem isCyclicallyReduced_cons_cons {a b : G ⊕ X × Bool} {l : List (G ⊕ X
   rw [isCyclicallyReduced_cons_append, List.dropLast_append_getLast]
 
 /-- A word in variable letters is cyclically reduced exactly when it is a cyclically reduced word of
-the free group `F(X)`. -/
+the free group $`F(X)`. -/
 @[simp]
 theorem isCyclicallyReduced_map_inr {L : List (X × Bool)} :
     IsCyclicallyReduced (L.map Sum.inr : List (G ⊕ X × Bool)) ↔
@@ -832,8 +844,8 @@ theorem isCyclicallyReduced_map_inr {L : List (X × Bool)} :
       ← isReduced_map_inr (G := G)]
     simp [isCyclicallyReduced_cons_append]
 
-/-- The word `z⁻¹ a z` is not cyclically reduced: its last letter `z` cancels against its first
-letter `z⁻¹`. -/
+/-- The word $`z^{-1} a z` is not cyclically reduced: its last letter {lean}`z` cancels against its
+first letter $`z^{-1}`. -/
 theorem not_isCyclicallyReduced_inv_inl_self {a : G} {z : X} :
     ¬IsCyclicallyReduced ([.inr (z, false), .inl a, .inr (z, true)] : List (G ⊕ X × Bool)) := by
   simp
@@ -891,9 +903,9 @@ theorem isCyclicallyReduced_flatten_iff {blocks : List (List (G ⊕ X × Bool))}
   exact ⟨fun h hlen l₁ hl₁ l₂ hl₂ a ha b hb => h hlen a ⟨l₁, hl₁, ha⟩ b ⟨l₂, hl₂, hb⟩,
     fun h hlen a ⟨l₁, hl₁, ha⟩ b ⟨l₂, hl₂, hb⟩ => h hlen l₁ hl₁ l₂ hl₂ a ha b hb⟩
 
-/-- Appending a reduced letter `a` to a flatten of nonempty reduced words whose boundaries do not
-combine, and such that `a` combines with neither the last letter of the last block nor the first
-letter of the first block, yields a cyclically reduced word. -/
+/-- Appending a reduced letter {lean}`a` to a flatten of nonempty reduced words whose boundaries do
+not combine, and such that {lean}`a` combines with neither the last letter of the last block nor the
+first letter of the first block, yields a cyclically reduced word. -/
 theorem isCyclicallyReduced_flatten_append_singleton {blocks : List (List (G ⊕ X × Bool))}
     {a : G ⊕ X × Bool} (hne : ∀ l ∈ blocks, l ≠ []) (hred : ∀ l ∈ blocks, IsReduced l)
     (hchain : blocks.IsChain fun l₁ l₂ => ∀ x ∈ l₁.getLast?, ∀ y ∈ l₂.head?, ¬Combines x y)
@@ -949,9 +961,9 @@ section CyclicReduction
 
 variable [Group G]
 
-/-- The product of `l` is the conjugate of the product of a cyclically reduced word `m` by the
-product of an initial segment `u` of `l`, and each variable has as many letters in `l` as in `m`
-plus twice as many as in `u`. -/
+/-- The product of {lean}`l` is the conjugate of the product of a cyclically reduced word $`m` by
+the product of an initial segment $`u` of {lean}`l`, and each variable has as many letters in
+{lean}`l` as in $`m` plus twice as many as in $`u`. -/
 private def HasCyclicReduction (l : List (G ⊕ X × Bool)) : Prop :=
   ∃ u m : List (G ⊕ X × Bool), u <+: l ∧ IsCyclicallyReduced m ∧
     (u.map letter).prod * (m.map letter).prod * ((u.map letter).prod)⁻¹ = (l.map letter).prod ∧
@@ -990,9 +1002,10 @@ private theorem hasCyclicReduction_inl_inl {g h : G} {m : List (G ⊕ X × Bool)
   subst hb
   exact (combines_inl_right_iff (h := h)).not.2 (hl''.2.2 a ha (.inl h) rfl)
 
-/-- Cyclic reduction relative to `G`: the product of a reduced word `l` is the conjugate of the
-product of a cyclically reduced word `m` by the product of an initial segment `u` of `l`, and
-`countVar x l = countVar x m + 2 * countVar x u` for every variable `x`. -/
+/-- Cyclic reduction relative to {lean}`G`: the product of a reduced word {lean}`l` is the conjugate
+of the product of a cyclically reduced word $`m` by the product of an initial segment $`u` of
+{lean}`l`, and {forward_lean}`countVar x l = countVar x m + 2 * countVar x u` for every variable
+$`x`. -/
 theorem IsReduced.exists_isCyclicallyReduced {l : List (G ⊕ X × Bool)} (hl : IsReduced l) :
     ∃ u m : List (G ⊕ X × Bool), u <+: l ∧ IsCyclicallyReduced m ∧
       (u.map letter).prod * (m.map letter).prod * ((u.map letter).prod)⁻¹ = (l.map letter).prod ∧
@@ -1018,7 +1031,7 @@ theorem IsReduced.exists_isCyclicallyReduced {l : List (G ⊕ X × Bool)} (hl : 
       · subst hx; simp
       · simp [hx]
 
-/-- A cyclically reduced word whose product in `G[X]` is conjugate to a coefficient has no
+/-- A cyclically reduced word whose product in $`G[X]` is conjugate to a coefficient has no
 variable letters. -/
 theorem IsCyclicallyReduced.countVar_eq_zero_of_eq_conj_inl {l : List (G ⊕ X × Bool)}
     (hl : IsCyclicallyReduced l) {v : GX G X} {c : G}
@@ -1080,9 +1093,10 @@ open scoped commutatorElement
 
 variable [Group G]
 
-/-- The number of occurrences of the variable `x` in `w ∈ G[X]`: the number of letters `x^{±1}` in
-the reduced word of `w`. By `GX.countVar_reducedWord_le` it is the least number of letters `x^{±1}`
-in an expression of `w` as a product of coefficients and letters `y^{±1}`. -/
+/-- The number of occurrences of the variable {lean}`x` in $`w \in G[X]`: the number of letters
+$`x^{\pm1}` in the reduced word of {lean}`w`. By {name}`GX.countVar_reducedWord_le` it is the least
+number of letters $`x^{\pm1}` in an expression of {lean}`w` as a product of coefficients and letters
+$`y^{\pm1}`. -/
 noncomputable def occurrences (x : X) (w : GX G X) : ℕ :=
   countVar x (reducedWord w)
 
@@ -1090,14 +1104,15 @@ theorem occurrences_eq_countVar_reducedWord (x : X) (w : GX G X) :
     occurrences x w = countVar x (reducedWord w) :=
   (rfl)
 
-/-- The number of occurrences of `x` in the product of a reduced word is its number of letters
-`x^{±1}`. -/
+/-- The number of occurrences of {lean}`x` in the product of a reduced word is its number of letters
+$`x^{\pm1}`. -/
 theorem IsReduced.occurrences_prod {l : List (G ⊕ X × Bool)} (hl : IsReduced l) (x : X) :
     occurrences x (l.map letter).prod = countVar x l := by
   rw [occurrences_eq_countVar_reducedWord, hl.reducedWord_prod]
 
-/-- `occurrences x` is the largest subadditive function on `G[X]` vanishing on coefficients and
-on the letters `y^{±1}` with `y ≠ x`, and bounded by `1` on the letters `x^{±1}`. -/
+/-- {lean}`(occurrences x : GX G X → ℕ)` is the largest subadditive function on $`G[X]` vanishing on
+coefficients and on the letters $`y^{\pm1}` with $`y \ne x`, and bounded by $`1` on the letters
+$`x^{\pm1}`. -/
 theorem le_occurrences (x : X) (f : GX G X → ℕ) (hmul : ∀ u v, f (u * v) ≤ f u + f v)
     (hcoeff : ∀ g, f (inl g) = 0) (hx : f (inr (FreeGroup.of x)) ≤ 1)
     (hx' : f (inr (FreeGroup.of x))⁻¹ ≤ 1)
@@ -1122,8 +1137,8 @@ theorem le_occurrences (x : X) (f : GX G X → ℕ) (hmul : ∀ u v, f (u * v) �
       · rw [countVar_cons_inr_of_ne h]
         cases b <;> simpa [hy y h] using ih
 
-/-- Variables cancel in pairs: `x` occurs in `u` and `v` together as often as in `u * v` plus an
-even number. -/
+/-- Variables cancel in pairs: {lean}`x` occurs in {lean}`u` and {lean}`v` together as often as in
+$`u \cdot v` plus an even number. -/
 theorem exists_occurrences_add_occurrences_eq_add_two_mul (x : X) (u v : GX G X) :
     ∃ k, occurrences x u + occurrences x v = occurrences x (u * v) + 2 * k := by
   simpa [occurrences_eq_countVar_reducedWord] using
@@ -1178,8 +1193,9 @@ theorem occurrences_conj_le (x : X) (u w : GX G X) :
   simp only [occurrences_inv] at h₂
   omega
 
-/-- The number of letters `x^{±1}` in the reduced word of the image of `w` in `F(X)`, where the
-coefficients are deleted, is a lower bound for the number of occurrences of `x` in `w`. -/
+/-- The number of letters $`x^{\pm1}` in the reduced word of the image of {lean}`w` in $`F(X)`,
+where the coefficients are deleted, is a lower bound for the number of occurrences of {lean}`x` in
+{lean}`w`. -/
 theorem countP_toWord_snd_le_occurrences [DecidableEq X] (x : X) (w : GX G X) :
     ((snd w).toWord.countP fun p => p.1 = x) ≤ occurrences x w := by
   refine le_occurrences x (fun u => (snd u).toWord.countP fun p => p.1 = x) (fun u v => ?_)
@@ -1205,15 +1221,15 @@ theorem occurrences_inr_of [DecidableEq X] (x y : X) :
   · subst h; exact occurrences_inr_of_self y
   · exact occurrences_inr_of_of_ne h
 
-/-- The number of occurrences of `x` in an element `f` of `F(X)` is the number of letters `x^{±1}`
-in the reduced word of `f`. -/
+/-- The number of occurrences of {lean}`x` in an element {lean}`f` of $`F(X)` is the number of
+letters $`x^{\pm1}` in the reduced word of {lean}`f`. -/
 theorem occurrences_inr [DecidableEq X] (x : X) (f : FreeGroup X) :
     occurrences x (inr f : GX G X) = f.toWord.countP fun p => p.1 = x := by
   rw [occurrences_eq_countVar_reducedWord, reducedWord_inr, countVar_map_inr]
 
-/-- A homomorphism `φ : G[X] → H[Y]` does not increase occurrence counts from `x` to `y` when
-`y` does not occur in the images of the coefficients and of the variables other than `x`, and
-occurs at most once in the image of `x`. -/
+/-- A homomorphism $`\varphi : G[X] \to H[Y]` does not increase occurrence counts from {lean}`x` to
+{lean}`y` when {lean}`y` does not occur in the images of the coefficients and of the variables other
+than {lean}`x`, and occurs at most once in the image of {lean}`x`. -/
 theorem occurrences_map_le {H Y F : Type*} [Group H] [FunLike F (GX G X) (GX H Y)]
     [MonoidHomClass F (GX G X) (GX H Y)] (φ : F) (x : X) (y : Y)
     (hcoeff : ∀ g, occurrences y (φ (inl g)) = 0)
@@ -1224,8 +1240,8 @@ theorem occurrences_map_le {H Y F : Type*} [Group H] [FunLike F (GX G X) (GX H Y
     (fun u v => by simpa using occurrences_mul_le y (φ u) (φ v)) hcoeff hx (by simpa using hx)
     (fun z hz => ⟨hne z hz, by simpa using hne z hz⟩) w
 
-/-- A variable `y` occurs in no image under a homomorphism `φ : G[X] → H[Y]` when it occurs
-neither in the images of the coefficients nor in the images of the variables. -/
+/-- A variable {lean}`y` occurs in no image under a homomorphism $`\varphi : G[X] \to H[Y]` when it
+occurs neither in the images of the coefficients nor in the images of the variables. -/
 theorem occurrences_map_eq_zero {H Y F : Type*} [Group H] [FunLike F (GX G X) (GX H Y)]
     [MonoidHomClass F (GX G X) (GX H Y)] (φ : F) (y : Y)
     (hcoeff : ∀ g, occurrences y (φ (inl g)) = 0)
@@ -1245,7 +1261,7 @@ theorem occurrences_map_eq_zero {H Y F : Type*} [Group H] [FunLike F (GX G X) (G
   | mul u v hu hv => exact hmul u v hu hv
 
 open Classical in
-/-- The finite set of variables occurring in `w ∈ G[X]`. -/
+/-- The finite set of variables occurring in $`w \in G[X]`. -/
 noncomputable def occVars (w : GX G X) : Finset X :=
   ((reducedWord w).filterMap fun | .inl _ => none | .inr p => some p.1).toFinset
 
@@ -1269,24 +1285,24 @@ noncomputable def occVars (w : GX G X) : Finset X :=
 @[simp] theorem occVars_inr_of (x : X) : occVars (inr (FreeGroup.of x) : GX G X) = {x} := by
   ext y; rcases eq_or_ne x y with rfl | h <;> [simp; simp [h, h.symm]]
 
-/-- Every variable occurring in a product `u * v` occurs in `u` or in `v`. -/
+/-- Every variable occurring in a product $`u \cdot v` occurs in {lean}`u` or in {lean}`v`. -/
 theorem occVars_mul_subset (u v : GX G X) :
     (occVars (u * v) : Set X) ⊆ (occVars u : Set X) ∪ (occVars v : Set X) := fun x hx => by
   have hle := occurrences_mul_le x u v
   simp only [Set.mem_union, Finset.mem_coe, mem_occVars_iff] at hx ⊢
   omega
 
-/-- No variable occurs in `w` if and only if `w` is a coefficient. -/
+/-- No variable occurs in {lean}`w` if and only if {lean}`w` is a coefficient. -/
 theorem occVars_eq_empty_iff {w : GX G X} :
     occVars w = ∅ ↔ w ∈ Set.range (inl : G →* GX G X) := by
   rw [mem_range_inl_iff]
   simp [Finset.eq_empty_iff_forall_notMem, occurrences_eq_countVar_reducedWord]
 
-/-- Only finitely many variables occur in any word of `G[X]`. -/
+/-- Only finitely many variables occur in any word of $`G[X]`. -/
 theorem finite_setOf_occurrences_ne_zero (w : GX G X) : {x | occurrences x w ≠ 0}.Finite :=
   coe_occVars w ▸ (occVars w).finite_toSet
 
-/-- The variable `x` does not occur in a word after the substitution `x ↦ 1`. -/
+/-- The variable {lean}`x` does not occur in a word after the substitution $`x \mapsto 1`. -/
 @[simp]
 theorem occurrences_eval_update_one [DecidableEq X] (x : X) (w : GX G X) :
     occurrences x (eval inl (Function.update (fun y => inr (FreeGroup.of y)) x 1) w) = 0 := by
@@ -1295,7 +1311,8 @@ theorem occurrences_eval_update_one [DecidableEq X] (x : X) (w : GX G X) :
   · subst h; simp
   · simp [h]
 
-/-- The words of `GX.avoiding x` are the words in which `x` does not occur. -/
+/-- The words of {name (full := TauCeti.GroupAlgGeom.GX.avoiding)}`GX.avoiding` applied to $`x` are
+the words in which {lean}`x` does not occur. -/
 theorem mem_avoiding_iff_occurrences_eq_zero [DecidableEq X] {x : X} {a : GX G X} :
     a ∈ avoiding x ↔ occurrences x a = 0 := by
   classical
@@ -1322,7 +1339,7 @@ section Examples
 
 variable [Group G] {a : G} {z : X}
 
-/-- For a nontrivial coefficient `a`, the conjugate `z⁻¹ a z` is reduced as written. -/
+/-- For a nontrivial coefficient {lean}`a`, the conjugate $`z^{-1} a z` is reduced as written. -/
 theorem reducedWord_inv_mul_inl_mul (ha : a ≠ 1) :
     reducedWord ((inr (FreeGroup.of z))⁻¹ * inl a * inr (FreeGroup.of z) : GX G X) =
       [.inr (z, false), .inl a, .inr (z, true)] :=

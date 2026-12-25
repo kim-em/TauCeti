@@ -12,14 +12,16 @@ public import Mathlib.GroupTheory.FiniteAbelian.Duality
 public import Mathlib.GroupTheory.Divisible
 import Mathlib.Algebra.Category.Grp.Injective
 
+set_option doc.verso true
+
 /-!
 # Characters of factor-set extensions
 
-Pushing a factor set forward along an invariant character of its kernel gives a
-second-cohomology class. This is the character transgression, with the convention
-that it sends `χ` to the class of `χ ∘ α`. It is bundled as an additive homomorphism
-from the additive type tag of the pointwise group of equivariant characters, so its
-kernel and range are available as additive subgroups.
+Pushing a factor set forward along an invariant character of its kernel gives a second-cohomology
+class. This is the character transgression, with the convention that it sends $`\chi` to the class
+of $`\chi \circ \alpha`. It is bundled as an additive homomorphism from the additive type tag of the
+pointwise group of equivariant characters, so its kernel and range are available as additive
+subgroups.
 
 The class vanishes exactly when the character extends to the whole extension.
 Consequently, if the kernel lies in the commutator subgroup, transgression is
@@ -37,9 +39,10 @@ on the kernel need not be trivial, provided its characters are equivariant.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
-* Mathlib's `Module.Baer.of_isDivisibleBy` and `Module.Baer.extension_property_addMonoidHom`
-  extend characters from the kernel image in the abelianization.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
+* Mathlib's {name}`Module.Baer.of_isDivisibleBy` and
+  {name}`Module.Baer.extension_property_addMonoidHom` extend characters from the kernel image in the
+  abelianization.
 -/
 
 public section
@@ -52,8 +55,8 @@ variable {G M A : Type} [Group G] [CommGroup M] [CommGroup A]
   [MulDistribMulAction G M] [MulDistribMulAction G A]
   (α : FactorSet G M) (hA : ∀ (g : G) (a : A), g • a = a)
 
-/-- Character transgression sends an equivariant kernel character `χ` to the class of
-`χ ∘ α`, as an additive homomorphism on the pointwise character group.
+/-- Character transgression sends an equivariant kernel character $`\chi` to the class of
+$`\chi \circ \alpha`, as an additive homomorphism on the pointwise character group.
 For a trivial coefficient action, its kernel consists of the characters
 extending to the whole factor-set extension. -/
 noncomputable def characterTransgression :
@@ -141,13 +144,13 @@ theorem characterTransgression_injective_of_range_inl_le_commutator
 
 section StemCriterion
 
-/-- **Injective character transgression detects stem factor-set extensions.** Suppose characters
-from the abelianization of the extension to `A` separate the image of its kernel. Then
-transgression on `A`-valued kernel characters is injective exactly when the kernel lies in the
+/-- *Injective character transgression detects stem factor-set extensions.* Suppose characters
+from the abelianization of the extension to {lean}`A` separate the image of its kernel. Then
+transgression on {lean}`A`-valued kernel characters is injective exactly when the kernel lies in the
 commutator subgroup.
 
-The separation hypothesis cannot simply be omitted: in characteristic `p`, the multiplicative
-group of a field has no nontrivial `p`-torsion, so it cannot detect a `p`-primary quotient of the
+The separation hypothesis cannot simply be omitted: in characteristic $`p`, the multiplicative
+group of a field has no nontrivial $`p`-torsion, so it cannot detect a $`p`-primary quotient of the
 abelianization. -/
 theorem characterTransgression_injective_iff_range_inl_le_commutator_of_separates
     (hseparates : ∀ a : M, Group.Abelianization.of (inl α a) ≠ 1 →
@@ -180,9 +183,9 @@ theorem characterTransgression_injective_iff_range_inl_le_commutator_of_separate
   exact hψ haone
 
 omit hA in
-/-- Character transgression into the units of a commutative monoid `k` with trivial action is
-injective exactly when the extension kernel lies in the commutator subgroup, provided `kˣ` is
-divisible and the finite kernel has enough roots of unity in `k`. This applies over any
+/-- Character transgression into the units of a commutative monoid {lean}`k` with trivial action is
+injective exactly when the extension kernel lies in the commutator subgroup, provided $`k^x` is
+divisible and the finite kernel has enough roots of unity in {lean}`k`. This applies over any
 algebraically closed field: the ambient extension need not be finite, and the characteristic may
 divide the order of the quotient. For central extensions, this detects the stem condition. -/
 theorem characterTransgression_injective_iff_range_inl_le_commutator_of_isRootableBy

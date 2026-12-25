@@ -7,19 +7,22 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disjoint union of the orbits of a family of points
 
-Let a group `G` act on `X`, and let `x i` be a family of points of `X`. The disjoint union of the
-orbits of the points `x i` maps bijectively to `X` exactly when the family contains one point of
-each orbit. Mathlib's `MulAction.selfEquivSigmaOrbits` is the decomposition for the representatives
-that `Quotient.out` chooses. Here the representatives are arbitrary.
+Let a group $`G` act on $`X`, and let $`x(i)` be a family of points of $`X`. The disjoint union of
+the orbits of the points $`x(i)` maps bijectively to $`X` exactly when the family contains one point
+of each orbit. Mathlib's {name}`MulAction.selfEquivSigmaOrbits` is the decomposition for the
+representatives that {name}`Quotient.out` chooses. Here the representatives are arbitrary.
 
 ## Main definitions and results
 
-* `TauCeti.MulAction.orbitInclusion`: the inclusion of an orbit, as an equivariant map.
-* `TauCeti.MulAction.bijective_sigma_orbit_iff`: the criterion above.
+* {forward}`TauCeti.MulAction.orbitInclusion`: the inclusion of an orbit, as an equivariant map.
+* {forward}`TauCeti.MulAction.bijective_sigma_orbit_iff`: the criterion above.
 -/
 
 public section
@@ -34,7 +37,7 @@ section Monoid
 
 variable [Monoid G] [MulAction G X]
 
-/-- The inclusion of the orbit of `x`, as an equivariant map. -/
+/-- The inclusion of the orbit of {lean}`x`, as an equivariant map. -/
 @[to_additive TauCeti.AddAction.orbitInclusion
   /-- The inclusion of the orbit of `x`, as an equivariant map. -/]
 def orbitInclusion (x : X) : orbit G x →[G] X where
@@ -47,8 +50,8 @@ theorem orbitInclusion_apply (x : X) (y : orbit G x) : orbitInclusion G x y = y 
 
 end Monoid
 
-/-- The disjoint union of the orbits of the points `x i` maps bijectively to `X` if and only if the
-family `x` contains exactly one point of each orbit. -/
+/-- The disjoint union of the orbits of the points $`x(i)` maps bijectively to {lean}`X` if and only
+if the family {lean}`x` contains exactly one point of each orbit. -/
 @[to_additive TauCeti.AddAction.bijective_sigma_orbit_iff
   /-- The disjoint union of the orbits of the points `x i` maps bijectively to `X` if and only if
   the family `x` contains exactly one point of each orbit. -/]

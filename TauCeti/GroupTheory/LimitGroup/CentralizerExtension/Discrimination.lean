@@ -10,68 +10,77 @@ public import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 public import Mathlib.Data.Matrix.Mul
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.GroupTheory.GroupAlgGeom.FreeDiscrimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of centralizers are discriminated by the base group
 
-Let `G` be a CSA group with the big powers property, for instance a fully residually free group,
-and let `u ≠ 1`. The retractions `G(u, ℤⁿ) →* G`, `tᵢ ↦ u ^ kᵢ`, of the extension
-`G(u, ℤⁿ) = G ∗_{C_G(u)} (C_G(u) × ℤⁿ)` of the centralizer of `u` discriminate it by `G`. More
-precisely, a nonidentity element of `G(u, ℤⁿ)` survives under `tᵢ ↦ u ^ (m * wᵢ)` for all large
-`m`, along every direction `w ∈ ℤⁿ` off finitely many hyperplanes. Since finitely many hyperplanes
-never cover `ℤⁿ`, any finite family of nonidentity elements survives under a single such
-retraction. In particular `G(u, ℤⁿ)` is fully residually free whenever `G` is. For nonabelian
-fully residually free `G`, the free product `G(u, ℤⁿ)[X] = G(u, ℤⁿ) ∗ F(X)` with a free group is
-then discriminated by `G` over `G` as well.
+Let $`G` be a CSA group with the big powers property, for instance a fully residually free group,
+and let $`u \ne 1`. The retractions from $`G(u, \mathbb{Z}^n)` to $`G`, $`t_i \mapsto u^k_i`, of the
+extension $`G(u, \mathbb{Z}^n) = G *_{C_G(u)} (C_G(u) \times \mathbb{Z}^n)` of the centralizer of
+$`u` discriminate it by $`G`. More precisely, a nonidentity element of $`G(u, \mathbb{Z}^n)`
+survives under $`t_i \mapsto u^{m \cdot w_i}` for all large $`m`, along every direction
+$`w \in \mathbb{Z}^n` off finitely many hyperplanes. Since finitely many hyperplanes never cover
+$`\mathbb{Z}^n`, any finite family of nonidentity elements survives under a single such retraction.
+In particular $`G(u, \mathbb{Z}^n)` is fully residually free whenever $`G` is. For nonabelian fully
+residually free $`G`, the free product $`G(u, \mathbb{Z}^n)[X] = G(u, \mathbb{Z}^n) * F(X)` with a
+free group is then discriminated by $`G` over $`G` as well.
 
-For `n = 1` every nonzero direction qualifies, so a nonidentity element of `G(u, ℤ)` survives
-under `t ↦ u ^ k` for every large `k`. For `n ≥ 2` the directions matter: the retractions with all
-exponents equal kill `t₀ * t₁⁻¹ ≠ 1`.
+For $`n = 1` every nonzero direction qualifies, so a nonidentity element of $`G(u, \mathbb{Z})`
+survives under $`t \mapsto u^k` for every large $`k`. For $`n \ge 2` the directions matter: the
+retractions with all exponents equal kill $`t_0 \cdot t_1^{-1} \ne 1`.
 
-The hypothesis `u ≠ 1` cannot be dropped. For central `u`, for instance `u = 1`, the new letters
-commute with all of `G`. So a retraction onto a group `G` with trivial centre, such as a nonabelian
-free group, kills them (`CentralizerExt.map_t_eq_one_of_center_eq_bot`), and a homomorphism to a
-free group that keeps a new letter nontrivial kills every commutator of `G`. For nonabelian `G`,
-such an extension is therefore not fully residually free.
+The hypothesis $`u \ne 1` cannot be dropped. For central $`u`, for instance $`u = 1`, the new
+letters commute with all of $`G`. So a retraction onto a group $`G` with trivial centre, such as a
+nonabelian free group, kills them
+({name (full := TauCeti.LimitGroup.CentralizerExt.map_t_eq_one_of_center_eq_bot)}`CentralizerExt.map_t_eq_one_of_center_eq_bot`),
+and a homomorphism to a free group that keeps a new letter nontrivial kills every commutator of
+$`G`. For nonabelian $`G`, such an extension is therefore not fully residually free.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.exists_finset_forall_retraction_smul_ne_one`: a nonidentity
-  element of `G(u, ℤⁿ)` survives under `tᵢ ↦ u ^ (m * wᵢ)` for all large `m`, whenever `w` avoids
-  finitely many hyperplanes.
-* `TauCeti.LimitGroup.CentralizerExt.exists_forall_retraction_ne_one`: a nonidentity element of
-  `G(u, ℤ)` survives under the retraction `t ↦ u ^ k` for every large `k`.
-* `TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`: `G(u, ℤⁿ)` is discriminated by `G` over
-  `G`.
-* `TauCeti.LimitGroup.isFullyResiduallyFree_centralizerExt`: an extension of the centralizer of a
-  nonidentity element of a fully residually free group is fully residually free.
-* `TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy_inl_comp_of`: for nonabelian fully
-  residually free `G`, the free product `G(u, ℤⁿ)[X]` is discriminated by `G` over `G`.
-* `TauCeti.LimitGroup.CentralizerExt.exists_ne_one_forall_retraction_const_eq_one`: in rank at
-  least two, the retractions with one common exponent do not separate `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.commute_map_of_of_map_t_ne_one`: a homomorphism to a
-  commutative transitive group keeping a new letter nontrivial makes the image of `C_G(u)`
+* {forward}`TauCeti.LimitGroup.CentralizerExt.exists_finset_forall_retraction_smul_ne_one`: a
+  nonidentity element of $`G(u, \mathbb{Z}^n)` survives under $`t_i \mapsto u^{m \cdot w_i}` for all
+  large $`m`, whenever $`w` avoids finitely many hyperplanes.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.exists_forall_retraction_ne_one`: a nonidentity
+  element of $`G(u, \mathbb{Z})` survives under the retraction $`t \mapsto u^k` for every large
+  $`k`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`: $`G(u, \mathbb{Z}^n)` is
+  discriminated by $`G` over $`G`.
+* {forward}`TauCeti.LimitGroup.isFullyResiduallyFree_centralizerExt`: an extension of the
+  centralizer of a nonidentity element of a fully residually free group is fully residually free.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy_inl_comp_of`: for nonabelian fully
+  residually free $`G`, the free product $`G(u, \mathbb{Z}^n)[X]` is discriminated by $`G` over
+  $`G`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.exists_ne_one_forall_retraction_const_eq_one`: in rank
+  at least two, the retractions with one common exponent do not separate $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.commute_map_of_of_map_t_ne_one`: a homomorphism to a
+  commutative transitive group keeping a new letter nontrivial makes the image of $`C_G(u)`
   commutative.
-* `TauCeti.LimitGroup.not_isFullyResiduallyFree_centralizerExt_of_mem_center`: for central `u`
-  and nonabelian `G`, the extension `G(u, ℤⁿ)` of positive rank is not fully residually free.
+* {forward}`TauCeti.LimitGroup.not_isFullyResiduallyFree_centralizerExt_of_mem_center`: for central
+  $`u` and nonabelian $`G`, the extension $`G(u, \mathbb{Z}^n)` of positive rank is not fully
+  residually free.
 
 ## Implementation notes
 
-An element of the amalgam `G(u, ℤⁿ)` is `h * a₁ * ⋯ * aᵣ` with `h ∈ G` and letters `aⱼ`
-alternately in `(C_G(u) × ℤⁿ) ∖ C_G(u)` and in `G ∖ C_G(u)`
-(`TauCeti.LimitGroup.CentralizerExt.exists_eq_of_mul_list_prod`). A letter `(c, v)` of the second
-factor, with `v ≠ 0`, maps to `c * u ^ (m * (w ⬝ᵥ v))`. Since `c` commutes with `u`, the image of
-the element is an alternating product `g * u ^ (m * e₁) * g₁ * ⋯ * u ^ (m * eₛ) * gₛ` with
-`eⱼ = w ⬝ᵥ vⱼ` and separators `gⱼ` outside `C_G(u)`, except possibly the last. It is nontrivial
-for all large `m` by the big powers property (`Group.IsBP.exists_forall_mul_prod_ne_one`) as soon
-as every `eⱼ` is nonzero. When no letter of the second factor occurs, the element lies in `G` and
-is fixed by every retraction.
+An element of the amalgam $`G(u, \mathbb{Z}^n)` is $`h \cdot a_1 \cdot \cdots \cdot a_r` with
+$`h \in G` and letters $`a_j` alternately in $`(C_G(u) \times \mathbb{Z}^n) \setminus C_G(u)` and in
+$`G \setminus C_G(u)` ({name}`TauCeti.LimitGroup.CentralizerExt.exists_eq_of_mul_list_prod`). A
+letter $`(c, v)` of the second factor, with $`v \ne 0`, maps to $`c \cdot u^{m \cdot (w \cdot v)}`.
+Since $`c` commutes with $`u`, the image of the element is an alternating product
+$`g \cdot u^{m \cdot e_1} \cdot g_1 \cdot \cdots \cdot u^{m \cdot e_s} \cdot g_s` with
+$`e_j = w \cdot v_j` and separators $`g_j` outside $`C_G(u)`, except possibly the last. It is
+nontrivial for all large $`m` by the big powers property
+({name}`Group.IsBP.exists_forall_mul_prod_ne_one`) as soon as every $`e_j` is nonzero. When no
+letter of the second factor occurs, the element lies in $`G` and is fixed by every retraction.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II*,
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. II_,
   J. Algebra 200 (1998), §0, Lemma 2 and Theorem 1.
 -/
 
@@ -87,7 +96,7 @@ namespace CentralizerExt
 
 variable {G : Type*} [Group G] {u : G} {n : ℕ}
 
-/-- The retraction `tᵢ ↦ u ^ kᵢ` sends `∏ tᵢ ^ vᵢ` to `u ^ (k ⬝ᵥ v)`. -/
+/-- The retraction $`t_i \mapsto u^k_i` sends $`\prod_i t_i^{v_i}` to {lean}`u ^ (k ⬝ᵥ v)`. -/
 private theorem retraction_zpowersPiHom (k : Fin n → ℤ) (v : Fin n → Multiplicative ℤ) :
     retraction k (zpowersPiHom t commute_t_t v : CentralizerExt u n) =
       u ^ (k ⬝ᵥ fun i => (v i).toAdd) := by
@@ -104,12 +113,13 @@ private theorem retraction_zpowersPiHom (k : Fin n → ℤ) (v : Fin n → Multi
     simp [f, hi]
   exact DFunLike.congr_fun hf v
 
-/-- The retraction `tᵢ ↦ u ^ kᵢ` fixes the letters of the factor `G`. -/
+/-- The retraction $`t_i \mapsto u^k_i` fixes the letters of the factor {lean}`G`. -/
 private theorem retraction_pushoutI_of_false (k : Fin n → ℤ) (g : G) :
     retraction k (Monoid.PushoutI.of (φ := centralizerExtMap u n) false g) = g := by
   rw [← of_def, retraction_of]
 
-/-- The image of a letter `(c, v)` of the factor `C_G(u) × ℤⁿ` under `tᵢ ↦ u ^ kᵢ`. -/
+/-- The image of a letter $`(c, v)` of the factor $`C_G(u) \times \mathbb{Z}^n` under
+$`t_i \mapsto u^k_i`. -/
 private theorem retraction_pushoutI_of_true (k : Fin n → ℤ)
     (p : centralizer {u} × (Fin n → Multiplicative ℤ)) :
     retraction k (Monoid.PushoutI.of (φ := centralizerExtMap u n) true p) =
@@ -117,9 +127,10 @@ private theorem retraction_pushoutI_of_true (k : Fin n → ℤ)
   obtain ⟨c, v⟩ := p
   rw [← ofProd_def, ofProd_apply, map_mul, retraction_of, retraction_zpowersPiHom]
 
-/-- The data fed to the big powers property by a list of letters of `G(u, ℤⁿ)`: a leading factor,
-and for every letter `(c, v)` of `C_G(u) × ℤⁿ` its exponent vector `v` together with the separator
-`c * g`, where `g` is the product of the letters of `G` up to the next letter of `C_G(u) × ℤⁿ`. -/
+/-- The data fed to the big powers property by a list of letters of $`G(u, \mathbb{Z}^n)`: a leading
+factor, and for every letter $`(c, v)` of $`C_G(u) \times \mathbb{Z}^n` its exponent vector $`v`
+together with the separator $`c \cdot g`, where $`g` is the product of the letters of {lean}`G` up
+to the next letter of $`C_G(u) \times \mathbb{Z}^n`. -/
 private def bpData : List (Σ b, CentralizerExtFactor u n b) → G × List ((Fin n → ℤ) × G)
   | [] => (1, [])
   -- `show` retypes the letter `g : CentralizerExtFactor u n false` as `G`: the binop elaborator
@@ -128,7 +139,7 @@ private def bpData : List (Σ b, CentralizerExtFactor u n b) → G × List ((Fin
   | ⟨true, p⟩ :: L =>
     (1, ((fun i => (p.2 i).toAdd), (p.1 : G) * (bpData L).1) :: (bpData L).2)
 
-/-- The image of a product of letters under `tᵢ ↦ u ^ kᵢ`, in terms of `bpData`. -/
+/-- The image of a product of letters under $`t_i \mapsto u^k_i`, in terms of {name}`bpData`. -/
 private theorem prod_map_retraction_eq (k : Fin n → ℤ)
     (L : List (Σ b, CentralizerExtFactor u n b)) :
     (L.map fun l => retraction k (Monoid.PushoutI.of (φ := centralizerExtMap u n) l.1 l.2)).prod =
@@ -144,7 +155,8 @@ private theorem prod_map_retraction_eq (k : Fin n → ℤ)
       simp only [List.map_cons, List.prod_cons, ih, bpData, retraction_pushoutI_of_true, one_mul,
         mul_assoc, (hc.zpow_right _).eq]
 
-/-- If `bpData` records no letter of `C_G(u) × ℤⁿ`, then every letter lies in `G`. -/
+/-- If {name}`bpData` records no letter of $`C_G(u) \times \mathbb{Z}^n`, then every letter lies in
+{lean}`G`. -/
 private theorem fst_eq_false_of_bpData_snd_eq_nil {L : List (Σ b, CentralizerExtFactor u n b)}
     (h : (bpData L).2 = []) : ∀ l ∈ L, l.1 = false := by
   induction L with
@@ -154,8 +166,8 @@ private theorem fst_eq_false_of_bpData_snd_eq_nil {L : List (Σ b, CentralizerEx
     · simpa [bpData, ih h] using ih h
     · simp [bpData] at h
 
-/-- The exponent vectors recorded by `bpData` are nonzero when no letter of `C_G(u) × ℤⁿ` lies in
-`C_G(u)`. -/
+/-- The exponent vectors recorded by {name}`bpData` are nonzero when no letter of
+$`C_G(u) \times \mathbb{Z}^n` lies in $`C_G(u)`. -/
 private theorem ne_zero_of_mem_bpData_snd {L : List (Σ b, CentralizerExtFactor u n b)}
     (hL : ∀ l ∈ L, l.2 ∉ (centralizerExtMap u n l.1).range) :
     ∀ q ∈ (bpData L).2, q.1 ≠ 0 := by
@@ -170,8 +182,8 @@ private theorem ne_zero_of_mem_bpData_snd {L : List (Σ b, CentralizerExtFactor 
       rw [centralizerExtMap_true, MonoidHom.inl_apply]
       exact Prod.ext rfl (funext fun i => (toAdd_eq_zero.1 (congrFun h i)).symm)
 
-/-- In a reduced alternating word of `G(u, ℤⁿ)`, every separator recorded by `bpData`, except
-possibly the last, lies outside `C_G(u)`. -/
+/-- In a reduced alternating word of $`G(u, \mathbb{Z}^n)`, every separator recorded by
+{name}`bpData`, except possibly the last, lies outside $`C_G(u)`. -/
 private theorem isChain_bpData_snd {L : List (Σ b, CentralizerExtFactor u n b)}
     (hc : L.IsChain fun l l' => l.1 ≠ l'.1)
     (hL : ∀ l ∈ L, l.2 ∉ (centralizerExtMap u n l.1).range) :
@@ -202,7 +214,7 @@ private theorem isChain_bpData_snd {L : List (Σ b, CentralizerExtFactor u n b)}
         exact fun h => ha (by simpa using mul_mem (inv_mem p.1.property) h)
       · exact absurd (List.isChain_cons_cons.1 hc).1 (by simp)
 
-/-- A product of letters of the factor `G` lies in `G`. -/
+/-- A product of letters of the factor {lean}`G` lies in {lean}`G`. -/
 private theorem prod_mem_range_of {L : List (Σ b, CentralizerExtFactor u n b)}
     (hL : ∀ l ∈ L, l.1 = false) :
     (L.map fun l => Monoid.PushoutI.of (φ := centralizerExtMap u n) l.1 l.2).prod ∈
@@ -212,9 +224,10 @@ private theorem prod_mem_range_of {L : List (Σ b, CentralizerExtFactor u n b)}
   obtain rfl : b = false := hL _ ha
   exact ⟨a, by simp [of_def]⟩
 
-/-- In a CSA group `G` with the big powers property, a nonidentity element of the extension
-`G(u, ℤⁿ)` of the centralizer of `u ≠ 1` survives under the retractions `tᵢ ↦ u ^ (m * wᵢ)` for
-all large `m`, for every direction `w` off finitely many hyperplanes `w ⬝ᵥ v = 0` with `v ≠ 0`. -/
+/-- In a CSA group {lean}`G` with the big powers property, a nonidentity element of the extension
+$`G(u, \mathbb{Z}^n)` of the centralizer of $`u \ne 1` survives under the retractions
+$`t_i \mapsto u^{m \cdot w_i}` for all large $`m`, for every direction $`w` off finitely many
+hyperplanes $`w \cdot v = 0` with $`v \ne 0`. -/
 theorem exists_finset_forall_retraction_smul_ne_one (hBP : IsBP G) (hG : IsCSA G) (hu : u ≠ 1)
     {x : CentralizerExt u n} (hx : x ≠ 1) :
     ∃ V : Finset (Fin n → ℤ), (∀ v ∈ V, v ≠ 0) ∧ ∀ w : Fin n → ℤ, (∀ v ∈ V, w ⬝ᵥ v ≠ 0) →
@@ -248,9 +261,9 @@ theorem exists_finset_forall_retraction_smul_ne_one (hBP : IsBP G) (hG : IsCSA G
   simp only [smul_dotProduct, smul_eq_mul]
   simpa [Function.comp_def, mul_assoc] using hN m hm
 
-/-- In a CSA group `G` with the big powers property, a nonidentity element of the extension
-`G(u, ℤ)` of the centralizer of `u ≠ 1` survives under the retraction `t ↦ u ^ k` for every large
-`k`. -/
+/-- In a CSA group {lean}`G` with the big powers property, a nonidentity element of the extension
+$`G(u, \mathbb{Z})` of the centralizer of $`u \ne 1` survives under the retraction $`t \mapsto u^k`
+for every large $`k`. -/
 theorem exists_forall_retraction_ne_one (hBP : IsBP G) (hG : IsCSA G) (hu : u ≠ 1)
     {x : CentralizerExt u 1} (hx : x ≠ 1) :
     ∃ N : ℕ, ∀ k : ℕ, N ≤ k → retraction (fun _ => (k : ℤ)) x ≠ 1 := by
@@ -263,10 +276,10 @@ theorem exists_forall_retraction_ne_one (hBP : IsBP G) (hG : IsCSA G) (hu : u �
     simp
   exact hk1 ▸ hN k hk
 
-/-- **Extensions of centralizers are discriminated by the base group.** In a CSA group `G` with
-the big powers property, the extension `G(u, ℤⁿ)` of the centralizer of `u ≠ 1` is discriminated
-by `G` over `G`: any finite family of nonidentity elements survives under one retraction
-`tᵢ ↦ u ^ kᵢ`. -/
+/-- *Extensions of centralizers are discriminated by the base group.* In a CSA group {lean}`G` with
+the big powers property, the extension $`G(u, \mathbb{Z}^n)` of the centralizer of $`u \ne 1` is
+discriminated by {lean}`G` over {lean}`G`: any finite family of nonidentity elements survives under
+one retraction $`t_i \mapsto u^k_i`. -/
 theorem isDiscriminatedBy (hBP : IsBP G) (hG : IsCSA G) (hu : u ≠ 1) :
     IsDiscriminatedBy (of : G →* CentralizerExt u n) (.id G) := by
   classical
@@ -281,17 +294,18 @@ theorem isDiscriminatedBy (hBP : IsBP G) (hG : IsCSA G) (hu : u ≠ 1) :
   exact ⟨retractionGHom (((s.sup N : ℕ) : ℤ) • w), fun x hx => by
     simpa using hN x hx _ (Finset.le_sup hx)⟩
 
-/-- In rank at least two, the retractions `tᵢ ↦ u ^ k` with one common exponent `k` do not
-separate `G(u, ℤⁿ)`: all of them kill `t₀ * t₁⁻¹ ≠ 1`. So discriminating finite families requires
-retractions along directions avoiding finitely many hyperplanes, as in `isDiscriminatedBy`. -/
+/-- In rank at least two, the retractions $`t_i \mapsto u^k` with one common exponent $`k` do not
+separate $`G(u, \mathbb{Z}^n)`: all of them kill $`t_0 \cdot t_1^{-1} \ne 1`. So discriminating
+finite families requires retractions along directions avoiding finitely many hyperplanes, as in
+{name}`isDiscriminatedBy`. -/
 theorem exists_ne_one_forall_retraction_const_eq_one (hn : 1 < n) :
     ∃ x : CentralizerExt u n, x ≠ 1 ∧ ∀ k : ℤ, retraction (fun _ => k) x = 1 :=
   ⟨t ⟨0, by lia⟩ * (t ⟨1, hn⟩)⁻¹, by simp [mul_inv_eq_one], fun k => by simp⟩
 
-/-- The new letters of `G(u, ℤⁿ)` commute with `C_G(u)`. So a homomorphism to a commutative
-transitive group, such as a free group, that keeps a new letter nontrivial makes the images of any
-two elements of `C_G(u)` commute. For central `u`, for instance `u = 1`, this is all of `G`: such a
-homomorphism kills the commutators of `G`. -/
+/-- The new letters of $`G(u, \mathbb{Z}^n)` commute with $`C_G(u)`. So a homomorphism to a
+commutative transitive group, such as a free group, that keeps a new letter nontrivial makes the
+images of any two elements of $`C_G(u)` commute. For central {lean}`u`, for instance $`u = 1`, this
+is all of {lean}`G`: such a homomorphism kills the commutators of {lean}`G`. -/
 theorem commute_map_of_of_map_t_ne_one {K : Type*} [Group K] (hK : IsCommTransitive K)
     {φ : CentralizerExt u n →* K} {i : Fin n} (hi : φ (t i) ≠ 1) {g h : G}
     (hg : g ∈ centralizer {u}) (hh : h ∈ centralizer {u}) : Commute (φ (of g)) (φ (of h)) :=
@@ -300,17 +314,17 @@ theorem commute_map_of_of_map_t_ne_one {K : Type*} [Group K] (hK : IsCommTransit
 
 end CentralizerExt
 
-/-- An extension `G(u, ℤⁿ)` of the centralizer of a nonidentity element `u` of a fully residually
-free group `G` is fully residually free. -/
+/-- An extension $`G(u, \mathbb{Z}^n)` of the centralizer of a nonidentity element {lean}`u` of a
+fully residually free group {lean}`G` is fully residually free. -/
 theorem isFullyResiduallyFree_centralizerExt {G : Type*} [Group G] (h : IsFullyResiduallyFree G)
     {u : G} (hu : u ≠ 1) {n : ℕ} : IsFullyResiduallyFree (CentralizerExt u n) :=
   h.of_isDiscriminatedBy (CentralizerExt.isDiscriminatedBy h.isBP h.isCSA hu)
 
-/-- The free product `G(u, ℤⁿ)[X] = G(u, ℤⁿ) ∗ F(X)` of an extension of the centralizer of a
-nonidentity element `u` of a nonabelian fully residually free group `G` with a free group is
-discriminated by `G` over `G`. For nonempty `X` the hypothesis that `G` is nonabelian cannot be
-dropped: for abelian `G` every retraction to `G` kills the commutator of `u` with a letter of `X`,
-which is not trivial. -/
+/-- The free product $`G(u, \mathbb{Z}^n)[X] = G(u, \mathbb{Z}^n) * F(X)` of an extension of the
+centralizer of a nonidentity element {lean}`u` of a nonabelian fully residually free group {lean}`G`
+with a free group is discriminated by {lean}`G` over {lean}`G`. For nonempty {lean}`X` the
+hypothesis that {lean}`G` is nonabelian cannot be dropped: for abelian {lean}`G` every retraction to
+{lean}`G` kills the commutator of {lean}`u` with a letter of {lean}`X`, which is not trivial. -/
 theorem CentralizerExt.isDiscriminatedBy_inl_comp_of {G : Type*} [Group G]
     (hG : IsFullyResiduallyFree G) (hna : ¬IsMulCommutative G) {u : G} (hu : u ≠ 1) {n : ℕ}
     {X : Type*} :
@@ -322,11 +336,12 @@ theorem CentralizerExt.isDiscriminatedBy_inl_comp_of {G : Type*} [Group G]
   exact ((GX.isDiscriminatedBy hK.isBP hK.isCSA hKna).comp of).trans
     (isDiscriminatedBy hG.isBP hG.isCSA hu)
 
-/-- Extending, in positive rank, the centralizer of a central element `u` of a nonabelian group `G`
-(for instance `u = 1`) never gives a fully residually free group: for noncommuting `a, b ∈ G`, a
-homomorphism to a free group keeps the new letter `t₀` nontrivial only if it kills `[a, b]`. As
-iterated extensions of centralizers over a free group are fully residually free
-(`ICE.isFullyResiduallyFree`), such an extension embeds in none of them. -/
+/-- Extending, in positive rank, the centralizer of a central element {lean}`u` of a nonabelian
+group {lean}`G` (for instance $`u = 1`) never gives a fully residually free group: for noncommuting
+$`a, b \in G`, a homomorphism to a free group keeps the new letter $`t_0` nontrivial only if it
+kills $`[a, b]`. As iterated extensions of centralizers over a free group are fully residually free
+({name (scope := "TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Iterated")}`TauCeti.LimitGroup.ICE.isFullyResiduallyFree`),
+such an extension embeds in none of them. -/
 theorem not_isFullyResiduallyFree_centralizerExt_of_mem_center {G : Type*} [Group G]
     (hG : ¬IsMulCommutative G) {u : G} (hu : u ∈ center G) {n : ℕ} (hn : 0 < n) :
     ¬IsFullyResiduallyFree (CentralizerExt u n) := fun h => by

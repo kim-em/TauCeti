@@ -8,55 +8,67 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.Twist.Tower
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Map
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of stages of twist towers
 
-A morphism `P → Q` of stages (`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom`) is a `G`-homomorphism
-of their groups carrying the point of `P` to the point of `Q`; it carries the value of a word at
-the point of `P` to its value at the point of `Q`. A morphism lifts to the lifts of the stages
-along a twist datum (`TowerStage.Hom.lift`): it is the homomorphism of extensions of centralizers
-that it induces (`TauCeti.LimitGroup.CentralizerExt.map`). So it induces homomorphisms of the towers
-along any list of twist data (`TowerStage.Hom.tower`), compatibly with identities and composition,
-and these commute with the inclusions of the bases into the towers
-(`TowerStage.Hom.tower_towerInclusion`) and with the retractions of the towers onto their bases
-(`TowerStage.Hom.towerRetraction_tower`).
+A morphism $`P \to Q` of stages ({forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom`) is a
+$`G`-homomorphism of their groups carrying the point of $`P` to the point of $`Q`; it carries the
+value of a word at the point of $`P` to its value at the point of $`Q`. A morphism lifts to the
+lifts of the stages along a twist datum
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.lift)}`TowerStage.Hom.lift`): it is the
+homomorphism of extensions of centralizers that it induces
+({name}`TauCeti.LimitGroup.CentralizerExt.map`). So it induces homomorphisms of the towers along any
+list of twist data
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower)}`TowerStage.Hom.tower`),
+compatibly with identities and composition, and these commute with the inclusions of the bases into
+the towers
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_towerInclusion)}`TowerStage.Hom.tower_towerInclusion`)
+and with the retractions of the towers onto their bases
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.towerRetraction_tower)}`TowerStage.Hom.towerRetraction_tower`).
 
-If morphisms `fᵢ : P → Qᵢ` eventually keep every nonidentity element of the base along a filter,
-so do the induced homomorphisms of towers on the towers (`TowerStage.Hom.eventually_tower_ne_one`):
+If morphisms $`f_i : P \to Q_i` eventually keep every nonidentity element of the base along a
+filter, so do the induced homomorphisms of towers on the towers
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_tower_ne_one)}`TowerStage.Hom.eventually_tower_ne_one`):
 for one step this is the normal form theorem for the amalgams
-(`TauCeti.LimitGroup.CentralizerExt.eventually_map_ne_one`). In particular the towers over the `Qᵢ`
-along a list along which the tower over `P` is nondegenerate are eventually nondegenerate
-(`TowerStage.Hom.eventually_isNondegenerate`).
+({name}`TauCeti.LimitGroup.CentralizerExt.eventually_map_ne_one`). In particular the towers over the
+$`Q_i` along a list along which the tower over $`P` is nondegenerate are eventually nondegenerate
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_isNondegenerate)}`TowerStage.Hom.eventually_isNondegenerate`).
 
-The retraction `t ↦ u ^ k` of the lift along a twist datum `d` is a morphism from the lift to the
-stage twisted `k` times along `d` (`TowerStage.liftRetraction`, [IFT], §7.2, (84)–(85)).
+The retraction $`t \mapsto u^k` of the lift along a twist datum $`d` is a morphism from the lift to
+the stage twisted $`k` times along $`d`
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.liftRetraction)}`TowerStage.liftRetraction`,
+\[IFT\], §7.2, (84)–(85)).
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom`: morphisms of stages.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.lift`: the lift of a morphism along a twist datum.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower`: the induced homomorphism of towers.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.liftRetraction`: the retraction `t ↦ u ^ k` of one step,
-  as a morphism to the twisted stage.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom`: morphisms of stages.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.lift`: the lift of a morphism along a twist
+  datum.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower`: the induced homomorphism of towers.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.liftRetraction`: the retraction $`t \mapsto u^k` of
+  one step, as a morphism to the twisted stage.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_id`,
-  `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_comp`: the induced homomorphisms of towers
-  respect identities and composition.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_towerInclusion`,
-  `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.towerRetraction_tower`: they commute with the
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_id`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_comp`: the induced homomorphisms of
+  towers respect identities and composition.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.tower_towerInclusion`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.towerRetraction_tower`: they commute with the
   inclusions of the bases and with the retractions of the towers onto their bases.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_tower_ne_one`: morphisms that eventually
-  keep every nonidentity element of the base induce homomorphisms of towers that eventually keep
-  every nonidentity element of the tower.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_isNondegenerate`: the towers over their
-  targets are eventually nondegenerate.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_tower_ne_one`: morphisms that
+  eventually keep every nonidentity element of the base induce homomorphisms of towers that
+  eventually keep every nonidentity element of the tower.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.Hom.eventually_isNondegenerate`: the towers over
+  their targets are eventually nondegenerate.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.2, (84)–(85) and Proposition 4.
 -/
 
@@ -72,8 +84,8 @@ variable {G : Type u} [Group G] {X : Type v}
 
 namespace TowerStage
 
-/-- A morphism of stages: a `G`-homomorphism of the groups (`TauCeti.GroupAlgGeom.GHom`) carrying
-the point of the first stage to the point of the second. -/
+/-- A morphism of stages: a {lean}`G`-homomorphism of the groups ({name}`TauCeti.GroupAlgGeom.GHom`)
+carrying the point of the first stage to the point of the second. -/
 structure Hom (P Q : TowerStage.{u, v, w} G X) extends GHom P.coeff Q.coeff where
   /-- The homomorphism carries the point of the first stage to the point of the second. -/
   comp_point : toFun ∘ P.point = Q.point
@@ -155,9 +167,9 @@ theorem comp_id (f : P.Hom Q) : f.comp (Hom.id P) = f :=
   ext fun _ => by simp
 
 /-- A morphism of stages lifts to their lifts along a twist datum: the homomorphism of extensions
-of centralizers induced by it (`TauCeti.LimitGroup.CentralizerExt.map`), followed by the
-identification of the extensions of the centralizers of the equal elements `f (A(v))` and
-`A(f ∘ v)`. -/
+of centralizers induced by it ({name}`TauCeti.LimitGroup.CentralizerExt.map`), followed by the
+identification of the extensions of the centralizers of the equal elements $`f(A(v))` and
+$`A(f \circ v)`. -/
 noncomputable def lift (f : P.Hom Q) (d : TwistData G X) : (P.lift d).Hom (Q.lift d) where
   toMonoidHom :=
     (CentralizerExt.congr (n := 1) (u := f.toMonoidHom (eval P.coeff P.point d.A))
@@ -272,7 +284,7 @@ theorem tower_towerInclusion (f : P.Hom Q) (l : List (TwistData G X)) (x : P.car
     rw [tower_cons, towerInclusion_cons_apply, towerInclusion_cons_apply]
     exact (ih (f.lift d) _).trans (congrArg _ (lift_of f d x))
 
-/-- The lift of a morphism of stages commutes with the retractions `t ↦ u ^ k` of the lifts. -/
+/-- The lift of a morphism of stages commutes with the retractions $`t \mapsto u^k` of the lifts. -/
 @[simp]
 theorem retraction_lift (f : P.Hom Q) (d : TwistData G X) (k : ℤ) (x : (P.lift d).carrier) :
     CentralizerExt.retraction (fun _ => k) (f.lift d x) =
@@ -306,7 +318,7 @@ theorem towerRetraction_tower (f : P.Hom Q) (l : List (TwistData G X)) (p : List
     rw [tower_cons, towerRetraction_cons_apply, towerRetraction_cons_apply]
     exact (congrArg _ (ih (f.lift d) p.tail x)).trans (retraction_lift f d _ _)
 
-/-- If morphisms of stages `fᵢ : P → Qᵢ` eventually keep every nonidentity element of the base
+/-- If morphisms of stages $`f_i : P \to Q_i` eventually keep every nonidentity element of the base
 along a filter, the induced homomorphisms of the towers along any list of twist data eventually
 keep every nonidentity element of the tower. -/
 theorem eventually_tower_ne_one {ι : Type*} {F : Filter ι} {Q : ι → TowerStage.{u, v, w} G X}
@@ -325,8 +337,8 @@ theorem eventually_tower_ne_one {ι : Type*} {F : Filter ι} {Q : ι → TowerSt
     rw [lift_apply]
     exact (MulEquiv.map_ne_one_iff _).2 hi
 
-/-- If morphisms of stages `fᵢ : P → Qᵢ` eventually keep every nonidentity element of the base
-along a filter, the towers over the `Qᵢ` along a list along which the tower over `P` is
+/-- If morphisms of stages $`f_i : P \to Q_i` eventually keep every nonidentity element of the base
+along a filter, the towers over the $`Q_i` along a list along which the tower over {lean}`P` is
 nondegenerate are eventually nondegenerate. -/
 theorem eventually_isNondegenerate {ι : Type*} {F : Filter ι} {Q : ι → TowerStage.{u, v, w} G X}
     (f : ∀ i, P.Hom (Q i)) (hf : ∀ g : P.carrier, g ≠ 1 → ∀ᶠ i in F, f i g ≠ 1)
@@ -339,9 +351,9 @@ theorem eventually_isNondegenerate {ι : Type*} {F : Filter ι} {Q : ι → Towe
 
 end Hom
 
-/-- The retraction `t ↦ u ^ k` of the lift along `d`, as a morphism to the stage twisted `k`
-times along `d` ([IFT], §7.2: the transformation (84) is the specialisation `t ↦ u ^ q` of
-(85)). -/
+/-- The retraction $`t \mapsto u^k` of the lift along {lean}`d`, as a morphism to the stage twisted
+{lean}`k` times along {lean}`d` (\[IFT\], §7.2: the transformation (84) is the specialisation
+$`t \mapsto u^q` of (85)). -/
 noncomputable def liftRetraction (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : ℤ) :
     (P.lift d).Hom (P.twisted d k) where
   toMonoidHom := CentralizerExt.retraction fun _ => k

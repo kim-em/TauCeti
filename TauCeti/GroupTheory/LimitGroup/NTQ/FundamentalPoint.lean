@@ -7,54 +7,60 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.NTQ.Basic
 import TauCeti.GroupTheory.FreeGroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental points of triangular quasi-quadratic systems
 
-Let `S = S₁ ∪ ⋯ ∪ Sₙ` be a raw triangular quasi-quadratic system over a group `G`, with raw lower
-groups `Gᵢ₊₁ = G_{R(Sᵢ₊₁, …, Sₙ)}` and `Gₙ₊₁ = G`. A *fundamental point* of `S` is a solution in
-`G` obtained level by level: a fundamental point `w` of the lower system, together with the values
-at `w` of a solution of the top level in the raw lower group. Equivalently, it is the point of a
-composite `G₁ → G₂ → ⋯ → Gₙ₊₁ = G` of `Gᵢ₊₁`-homomorphisms `Gᵢ → Gᵢ₊₁`; Kharlampovich and
-Myasnikov's fundamental sequences `σ₁ π₁ ⋯ σₙ πₙ`, with `σᵢ` a `Gᵢ₊₁`-automorphism of `Gᵢ` and `πᵢ`
-a `Gᵢ₊₁`-homomorphism, consist of such composites.
+Let $`S = S_1 \cup \cdots \cup S_n` be a raw triangular quasi-quadratic system over a group $`G`,
+with raw lower groups $`G_{i+1} = G_{R(S_{i+1}, \ldots, S_n)}` and $`G_{n+1} = G`. A _fundamental
+point_ of $`S` is a solution in $`G` obtained level by level: a fundamental point $`w` of the lower
+system, together with the values at $`w` of a solution of the top level in the raw lower group.
+Equivalently, it is the point of a composite $`G_1 \to G_2 \to \cdots \to G_{n+1} = G` of
+$`G_{i+1}`-homomorphisms $`G_i \to G_{i+1}`; Kharlampovich and Myasnikov's fundamental sequences
+$`\sigma_1 \pi_1 \cdots \sigma_n \pi_n`, with $`\sigma_i` a $`G_{i+1}`-automorphism of $`G_i` and
+$`\pi_i` a $`G_{i+1}`-homomorphism, consist of such composites.
 
 Fundamental points are solutions, but a solution need not be fundamental. Over a free group with
-distinct basis elements `a` and `b`, the point `(x, u, v) = (b, 1, a)` of the system
-`TauCeti.LimitGroup.NTQ.System.conjOverCommute`, with lower level `[u, v] = 1` and upper level
-`x⁻¹ u x u⁻¹ = 1`, is a solution but not a fundamental point. Indeed the class of a solution `x`
-of the upper level in the raw lower group commutes with the class of `u`, so its value at the
-solution `(u, v) = (a, 1)` of the lower level commutes with `a` and is a power of `a`. The number
-of occurrences of `b`, counted with signs, is the same in this value and in the value at
-`(u, v) = (1, a)`, so it is zero, whereas it is one in `b`. A cover of all solutions by fundamental
-points has to reach such a point through another system, for instance one in which `u = 1` and
-`v`, `x` are free.
+distinct basis elements $`a` and $`b`, the point $`(x, u, v) = (b, 1, a)` of the system
+{name}`TauCeti.LimitGroup.NTQ.System.conjOverCommute`, with lower level $`[u, v] = 1` and upper
+level $`x^{-1} u x u^{-1} = 1`, is a solution but not a fundamental point. Indeed the class of a
+solution $`x` of the upper level in the raw lower group commutes with the class of $`u`, so its
+value at the solution $`(u, v) = (a, 1)` of the lower level commutes with $`a` and is a power of
+$`a`. The number of occurrences of $`b`, counted with signs, is the same in this value and in the
+value at $`(u, v) = (1, a)`, so it is zero, whereas it is one in $`b`. A cover of all solutions by
+fundamental points has to reach such a point through another system, for instance one in which
+$`u = 1` and $`v`, $`x` are free.
 
-A *raw cover* of a set `P` of solutions of a system `S` over `G` is a finite family of raw TQ
-systems `Uᵢ` with word maps `pᵢ` that send the solutions of `Uᵢ` to solutions of `S`, such that
-every point of `P` is the image of a fundamental point of some `Uᵢ`.
+A _raw cover_ of a set $`P` of solutions of a system $`S` over $`G` is a finite family of raw TQ
+systems $`U_i` with word maps $`p_i` that send the solutions of $`U_i` to solutions of $`S`, such
+that every point of $`P` is the image of a fundamental point of some $`U_i`.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.System.fundPoints`: the fundamental points of a raw TQ system.
-* `TauCeti.LimitGroup.NTQ.RawCover`: a finite raw cover by fundamental points.
+* {forward}`TauCeti.LimitGroup.NTQ.System.fundPoints`: the fundamental points of a raw TQ system.
+* {forward}`TauCeti.LimitGroup.NTQ.RawCover`: a finite raw cover by fundamental points.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.System.fundPoints_subset_V`: fundamental points are solutions.
-* `TauCeti.LimitGroup.NTQ.System.fundPoints_cons_nil`: for a system of one level, the fundamental
-  points are all the solutions.
-* `TauCeti.LimitGroup.NTQ.System.notMem_fundPoints_conjOverCommute`: for distinct basis elements
-  `a`, `b` of a free group, the solution `(b, 1, a)` of `conjOverCommute` is not fundamental.
-* `TauCeti.LimitGroup.NTQ.RawCover.nonempty_of_subset_iUnion`: raw covers compose with word maps.
+* {forward}`TauCeti.LimitGroup.NTQ.System.fundPoints_subset_V`: fundamental points are solutions.
+* {forward}`TauCeti.LimitGroup.NTQ.System.fundPoints_cons_nil`: for a system of one level, the
+  fundamental points are all the solutions.
+* {forward}`TauCeti.LimitGroup.NTQ.System.notMem_fundPoints_conjOverCommute`: for distinct basis
+  elements $`a`, $`b` of a free group, the solution $`(b, 1, a)` of
+  {forward_lean (ns := TauCeti.LimitGroup.NTQ.System)}`conjOverCommute` is not fundamental.
+* {forward}`TauCeti.LimitGroup.NTQ.RawCover.nonempty_of_subset_iUnion`: raw covers compose with word
+  maps.
 
 ## References
 
-* [KM06] O. Kharlampovich, A. Myasnikov, *Elementary theory of free non-abelian groups*,
+* \[KM06\] O. Kharlampovich, A. Myasnikov, _Elementary theory of free non-abelian groups_,
   J. Algebra 302 (2006), §2.3 (fundamental sequences of NTQ systems).
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.6, Theorems 5–6.
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §7, Lemma 17.
 -/
@@ -71,10 +77,11 @@ variable {G : Type u} [Group G]
 
 namespace System
 
-/-- The *fundamental points* of a raw TQ system: the unique point of `nil`, and for `cons S X L`
-the points `v` such that `v ∘ Sum.inr` is a fundamental point of `S` and `v ∘ Sum.inl` is the value
-at `v ∘ Sum.inr` of a solution `s` of the top level `L` in the raw lower group `S.CoordGroup`
-(given by representatives in `G[Y]`). -/
+/-- The _fundamental points_ of a raw TQ system: the unique point of {name}`nil`, and for
+{name}`cons` $`S` $`X` $`L` the points $`v` such that {forward_lean}`v ∘ Sum.inr` is a fundamental
+point of $`S` and {forward_lean}`v ∘ Sum.inl` is the value at {forward_lean}`v ∘ Sum.inr` of a
+solution $`s` of the top level $`L` in the raw lower group
+{name}`TauCeti.LimitGroup.NTQ.System.CoordGroup` of $`S` (given by representatives in $`G[Y]`). -/
 def fundPoints : {Y : Type v} → System G Y → Set (Y → G)
   | _, nil => Set.univ
   | _, cons (Y := Y) S X L => {v | v ∘ Sum.inr ∈ fundPoints S ∧
@@ -112,8 +119,8 @@ theorem fundPoints_subset_V {Y : Type v} (S : System G Y) :
     rintro v ⟨hw, s, hs, hv⟩
     exact mem_V_cons.2 ⟨ih hw, hv ▸ eval_mem_V_of_mk_mem_V (ih hw) hs⟩
 
-/-- For a system of one level, over `nil`, every solution is a fundamental point: the raw lower
-group of the level is `G` itself. -/
+/-- For a system of one level, over {name}`nil`, every solution is a fundamental point: the raw
+lower group of the level is {lean}`G` itself. -/
 theorem fundPoints_cons_nil {X : Type v} [Finite X] (L : Level (GX G PEmpty) X) :
     (cons nil X L).fundPoints = V (MonoidHom.id G) (cons nil X L).equations := by
   refine (fundPoints_subset_V _).antisymm fun v hv ↦ ⟨trivial, fun x ↦ inl (v (Sum.inl x)),
@@ -127,8 +134,8 @@ theorem fundPoints_cons_nil {X : Type v} [Finite X] (L : Level (GX G PEmpty) X) 
   ext
   simp
 
-/-- Over a free group, the solution `(x, u, v) = (b, 1, a)` of `conjOverCommute`, for distinct
-basis letters `a`, `b`, is not a fundamental point. -/
+/-- Over a free group, the solution $`(x, u, v) = (b, 1, a)` of {name}`conjOverCommute`, for
+distinct basis letters {lean}`a`, {lean}`b`, is not a fundamental point. -/
 theorem notMem_fundPoints_conjOverCommute {α : Type u} {a b : α} (hab : a ≠ b) :
     Sum.elim (fun _ ↦ FreeGroup.of b) (Sum.elim ![1, FreeGroup.of a] PEmpty.elim) ∉
       (conjOverCommute (FreeGroup α)).fundPoints := by
@@ -172,23 +179,23 @@ example {α : Type u} {a b : α} (hab : a ≠ b) :
 
 end System
 
-/-- A *raw cover* of a set `P` of solutions of a system `S` over `G`, in the variables `X`: finitely
-many raw TQ systems over `G`, in variables of the universe of `G`, with word maps sending their
-solutions to solutions of `S`, such that every point of `P` is the image of a fundamental point of
-one of them. -/
+/-- A _raw cover_ of a set {lean}`P` of solutions of a system {lean}`S` over {lean}`G`, in the
+variables {lean}`X`: finitely many raw TQ systems over {lean}`G`, in variables of the universe of
+{lean}`G`, with word maps sending their solutions to solutions of {lean}`S`, such that every point
+of {lean}`P` is the image of a fundamental point of one of them. -/
 structure RawCover {X : Type w} (S : Set (GX G X)) (P : Set (X → G)) where
   /-- The number of systems. -/
   n : ℕ
-  /-- The variables of the `i`-th system. -/
+  /-- The variables of the $`i`-th system. -/
   vars : Fin n → Type u
-  /-- The `i`-th system. -/
+  /-- The {lean}`i`-th system. -/
   system : ∀ i, System G (vars i)
-  /-- The word map of the `i`-th system: the value of each variable of `S`. -/
+  /-- The word map of the {lean}`i`-th system: the value of each variable of {lean}`S`. -/
   wordMap : ∀ i, X → GX G (vars i)
-  /-- The word maps send solutions of the systems to solutions of `S`. -/
+  /-- The word maps send solutions of the systems to solutions of {lean}`S`. -/
   mapsTo : ∀ i, Set.MapsTo (GroupAlgGeom.wordMap (MonoidHom.id G) (wordMap i))
     (V (MonoidHom.id G) (system i).equations) (V (MonoidHom.id G) S)
-  /-- Every point of `P` is the image of a fundamental point. -/
+  /-- Every point of {lean}`P` is the image of a fundamental point. -/
   subset_iUnion :
     P ⊆ ⋃ i, GroupAlgGeom.wordMap (MonoidHom.id G) (wordMap i) '' (system i).fundPoints
 
@@ -204,9 +211,9 @@ private theorem RawCover.nonempty_of_finite {X : Type w} {S : Set (GX G X)} {P :
   exact ⟨⟨n, fun j ↦ vars (e.symm j), fun j ↦ system (e.symm j), fun j ↦ wordMap (e.symm j),
     fun j ↦ mapsTo (e.symm j), subset_iUnion.trans_eq e.symm.iSup_comp.symm⟩⟩
 
-/-- Raw covers compose with word maps: if `P` is covered by the images under finitely many word
-maps `w k`, sending solutions of systems `S' k` to solutions of `S`, of sets `P' k` with raw covers,
-then `P` has a raw cover. -/
+/-- Raw covers compose with word maps: if {lean}`P` is covered by the images under finitely many
+word maps $`w(k)`, sending solutions of systems $`S'(k)` to solutions of {lean}`S`, of sets $`P'(k)`
+with raw covers, then {lean}`P` has a raw cover. -/
 theorem RawCover.nonempty_of_subset_iUnion {X : Type w} {S : Set (GX G X)} {P : Set (X → G)}
     {κ : Type*} [Finite κ] {Z : κ → Type*} {S' : ∀ k, Set (GX G (Z k))} {P' : ∀ k, Set (Z k → G)}
     (w : ∀ k, X → GX G (Z k)) (hw : ∀ k, Set.MapsTo (GroupAlgGeom.wordMap (MonoidHom.id G) (w k))

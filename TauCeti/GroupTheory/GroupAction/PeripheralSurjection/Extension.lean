@@ -6,18 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupAction.PeripheralSurjection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the source action on peripheral surjections
 
-Let `p : Γ →* N` be a surjection onto a normal subgroup of `Δ`. Suppose conjugation by
-`Δ` preserves the image of the peripheral set `c`. For a centre-free target `G`, if the
-source action on peripheral surjections kills the kernel of `p`, there is a unique
-action of `Δ` extending the source action and commuting with changes of marking.
+Let a group homomorphism $`p` from $`\Gamma` to $`N` be a surjection onto a normal subgroup of
+$`\Delta`. Suppose conjugation by $`\Delta` preserves the image of the peripheral set $`c`. For a
+centre-free target $`G`, if the source action on peripheral surjections kills the kernel of $`p`,
+there is a unique action of $`\Delta` extending the source action and commuting with changes of
+marking.
 
-* `overgroupPerm` acts on surjections out of `N` by inverse conjugation on arguments.
-* `extension` transports this action back to surjections out of `Γ` along pullback.
-* `eq_extension_iff` characterizes the resulting permutation representation.
+* {forward (full := TauCeti.PeripheralSurjection.overgroupPerm)}`overgroupPerm` acts on surjections
+  out of $`N` by inverse conjugation on arguments.
+* {forward (full := TauCeti.PeripheralSurjection.extension)}`extension` transports this action back
+  to surjections out of $`\Gamma` along pullback.
+* {forward (full := TauCeti.PeripheralSurjection.eq_extension_iff)}`eq_extension_iff` characterizes
+  the resulting permutation representation.
 
 For a family of branched covers, the fibre fundamental group maps onto a normal subgroup
 of the fundamental group of the configuration space. Uniqueness identifies the action of
@@ -25,7 +32,7 @@ the latter group from its restriction to the fibre.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §7.3, proof of Lemma 7.4.
 -/
 
@@ -88,7 +95,7 @@ variable {c : Set Γ} (p : Γ →* N) (hp : Function.Surjective p) (hG : Subgrou
 include hp hG in
 /-- An extension commuting with changes of marking is determined on any marking-stable
 family of peripheral surjections, including the continuous ones. Two such actions agree
-as soon as they both induce the source action along the surjection `p`. -/
+as soon as they both induce the source action along the surjection {lean}`p`. -/
 theorem eq_of_extends {X : Type*} [SMul Gᵐᵒᵖ X]
     (ι : X →[Gᵐᵒᵖ] PeripheralSurjection c G) (hι : Function.Injective ι)
     {A B : Δ →* Equiv.Perm X}
@@ -126,7 +133,7 @@ variable (hk : ∀ γ ∈ p.ker, ∀ φ : PeripheralSurjection c G, toConjAct γ
   (hc : ∀ δ : Δ, Set.MapsTo (MulAut.conjNormal δ) (p '' c) (p '' c))
 
 /-- The permutation representation on peripheral surjections obtained by descending
-along `p`, acting on the normal subgroup and pulling back. -/
+along {lean}`p`, acting on the normal subgroup and pulling back. -/
 noncomputable def extension : Δ →* Equiv.Perm (PeripheralSurjection c G) :=
   (Equiv.ofBijective _ ((pullback_bijective_iff p hp hG).mpr hk)).permCongrHom.toMonoidHom.comp
     (overgroupPerm hc)
@@ -151,7 +158,7 @@ theorem extension_op_smul (δ : Δ) (g : Gᵐᵒᵖ) (φ : PeripheralSurjection 
   obtain ⟨ψ, rfl⟩ := ((pullback_bijective_iff p hp hG).mpr hk).surjective φ
   rw [← map_smul, extension_pullback, overgroupPerm_op_smul, map_smul, extension_pullback]
 
-/-- The extension is the unique action inducing the original source action along `p`
+/-- The extension is the unique action inducing the original source action along {lean}`p`
 and commuting with the marking action. -/
 theorem eq_extension_iff (A : Δ →* Equiv.Perm (PeripheralSurjection c G)) :
     A = extension p hp hG hk hc ↔

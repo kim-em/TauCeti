@@ -7,49 +7,54 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 import all TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word maps and coordinate-group homomorphisms
 
-A map `V_H(S) → V_H(T)` between algebraic sets is a *morphism* if it is given at every point by a
+A map $`V_H(S) \to V_H(T)` between algebraic sets is a _morphism_ if it is given at every point by a
 tuple of coefficient words. A tuple of words that maps one algebraic set into another induces a
 coefficient-preserving homomorphism in the opposite direction between their coordinate groups,
-`CoordGroup.homOfMapsToWordMap`, contravariantly functorially. Conversely, every such
-homomorphism is represented by a tuple of words, and two tuples represent the same homomorphism
-precisely when their word maps agree at every point of the source algebraic set. This describes
-polynomial maps without choosing presentations of coordinate functions.
+{name (full := TauCeti.GroupAlgGeom.CoordGroup.homOfMapsToWordMap)}`CoordGroup.homOfMapsToWordMap`,
+contravariantly functorially. Conversely, every such homomorphism is represented by a tuple of
+words, and two tuples represent the same homomorphism precisely when their word maps agree at every
+point of the source algebraic set. This describes polynomial maps without choosing presentations of
+coordinate functions.
 
-In the other direction, a coefficient-preserving homomorphism `φ : Γ(T) → Γ(S)` of coordinate
-groups induces the map `CoordGroup.comap φ : V_H(S) → V_H(T)`: a solution of `S`, viewed as a
-homomorphism `Γ(S) → H`, is precomposed with `φ`. This is again functorial, and the morphisms
-`V_H(S) → V_H(T)` correspond bijectively to the homomorphisms `Γ(T) → Γ(S)`. Consequently two
-algebraic sets are isomorphic through mutually inverse morphisms exactly when their coordinate
-groups are isomorphic by an isomorphism fixing the coefficients.
+In the other direction, a coefficient-preserving homomorphism $`\varphi : \Gamma(T) \to \Gamma(S)`
+of coordinate groups induces the map $`\operatorname{comap}\varphi : V_H(S) \to V_H(T)`
+({forward}`TauCeti.GroupAlgGeom.CoordGroup.comap`): a solution of $`S`, viewed as a homomorphism
+$`\Gamma(S) \to H`, is precomposed with $`\varphi`. This is again functorial, and the morphisms
+$`V_H(S) \to V_H(T)` correspond bijectively to the homomorphisms $`\Gamma(T) \to \Gamma(S)`.
+Consequently two algebraic sets are isomorphic through mutually inverse morphisms exactly when
+their coordinate groups are isomorphic by an isomorphism fixing the coefficients.
 
-Everything holds for an arbitrary coefficient homomorphism `ι : G →* H`, including systems
-without solutions, whose coordinate groups are trivial.
+Everything holds for an arbitrary coefficient homomorphism $`\iota` from $`G` to $`H` (a
+{name}`MonoidHom`), including systems without solutions, whose coordinate groups are trivial.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.IsWordMap`: a map between algebraic sets given by a tuple of words.
-* `TauCeti.GroupAlgGeom.CoordGroup.comap`: the map of algebraic sets induced by a
+* {forward}`TauCeti.GroupAlgGeom.IsWordMap`: a map between algebraic sets given by a tuple of words.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.comap`: the map of algebraic sets induced by a
   coordinate-group homomorphism.
-* `TauCeti.GroupAlgGeom.CoordGroup.gHomEquivWordMap`: coefficient-preserving homomorphisms
-  `Γ(T) → Γ(S)` correspond to morphisms `V_H(S) → V_H(T)`.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.gHomEquivWordMap`: coefficient-preserving homomorphisms
+  $`\Gamma(T) \to \Gamma(S)` correspond to morphisms $`V_H(S) \to V_H(T)`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.isWordMap_id`, `TauCeti.GroupAlgGeom.IsWordMap.comp`: morphisms of
-  algebraic sets contain the identities and are closed under composition.
-* `TauCeti.GroupAlgGeom.CoordGroup.comap_id`, `TauCeti.GroupAlgGeom.CoordGroup.comap_comp`:
-  the map of algebraic sets induced by a coordinate-group homomorphism is contravariantly
-  functorial.
-* `TauCeti.GroupAlgGeom.CoordGroup.exists_wordMap_representation`,
-  `TauCeti.GroupAlgGeom.CoordGroup.homOfMapsToWordMap_eq_iff`: every coordinate-group
+* {forward}`TauCeti.GroupAlgGeom.isWordMap_id`, {forward}`TauCeti.GroupAlgGeom.IsWordMap.comp`:
+  morphisms of algebraic sets contain the identities and are closed under composition.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.comap_id`,
+  {forward}`TauCeti.GroupAlgGeom.CoordGroup.comap_comp`: the map of algebraic sets induced by a
+  coordinate-group homomorphism is contravariantly functorial.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.exists_wordMap_representation`,
+  {forward}`TauCeti.GroupAlgGeom.CoordGroup.homOfMapsToWordMap_eq_iff`: every coordinate-group
   homomorphism comes from a word map, unique up to agreement on the algebraic set.
-* `TauCeti.GroupAlgGeom.CoordGroup.exists_mulEquiv_iff_exists_equiv_isWordMap`: algebraic sets
-  are isomorphic if and only if their coordinate groups are isomorphic over the coefficients;
-  `TauCeti.GroupAlgGeom.coordGroup_iso_iff_wordMap_iso` is the same criterion with the two
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.exists_mulEquiv_iff_exists_equiv_isWordMap`: algebraic
+  sets are isomorphic if and only if their coordinate groups are isomorphic over the coefficients;
+  {forward}`TauCeti.GroupAlgGeom.coordGroup_iso_iff_wordMap_iso` is the same criterion with the two
   morphisms given by tuples of words.
 
 ## References
@@ -73,8 +78,9 @@ section IsWordMap
 
 variable {ι : G →* H} {S : Set (GX G X)} {T : Set (GX G Y)} {U : Set (GX G Z)}
 
-/-- A map `V_H(S) → V_H(T)` between algebraic sets is a *morphism* if there is a tuple of
-coefficient words `w : Y → G[X]` such that `f v = (w_y(v))_y` at every solution `v` of `S`. -/
+/-- A map $`V_H(S) \to V_H(T)` between algebraic sets is a _morphism_ if there is a tuple of
+coefficient words $`w : Y \to G[X]` such that $`f v = (w_y(v))_y` at every solution $`v` of
+{lean}`S`. -/
 def IsWordMap (f : V ι S → V ι T) : Prop :=
   ∃ w : Y → GX G X, ∀ v : V ι S, (f v : Y → H) = wordMap ι w v
 
@@ -159,19 +165,20 @@ theorem homOfMapsToWordMap_eq_iff (w w' : Y → GX G X)
 
 variable {ι S T U}
 
-/-- A coefficient-preserving homomorphism `φ : Γ(T) → Γ(S)` maps solutions of `S` to solutions
-of `T`: a solution of `S`, viewed as a homomorphism `Γ(S) → H`, is precomposed with `φ`. -/
+/-- A coefficient-preserving homomorphism $`\varphi : \Gamma(T) \to \Gamma(S)` maps solutions of
+{lean}`S` to solutions of {lean}`T`: a solution of {lean}`S`, viewed as a homomorphism
+$`\Gamma(S) \to H`, is precomposed with {lean}`φ`. -/
 def comap (φ : GHom (coeff ι T) (coeff ι S)) (v : V ι S) : V ι T :=
   homEquiv ι T ((evalGHom v.val v.property).comp φ)
 
-/-- Evaluation at `comap φ v` is evaluation at `v` precomposed with `φ`. -/
+/-- Evaluation at {lean}`comap φ v` is evaluation at {lean}`v` precomposed with {lean}`φ`. -/
 @[simp]
 theorem evalGHom_comap (φ : GHom (coeff ι T) (coeff ι S)) (v : V ι S) :
     evalGHom (comap φ v : Y → H) (comap φ v).property = (evalGHom v.val v.property).comp φ :=
   (homEquiv ι T).symm_apply_apply _
 
-/-- The coordinates of `comap φ v` are the values at `v` of the images of the variables
-under `φ`. -/
+/-- The coordinates of {lean}`comap φ v` are the values at {lean}`v` of the images of the variables
+under {lean}`φ`. -/
 @[simp]
 theorem comap_apply_coe (φ : GHom (coeff ι T) (coeff ι S)) (v : V ι S) (y : Y) :
     (comap φ v : Y → H) y =
@@ -184,7 +191,7 @@ theorem comap_id : comap (GHom.id (coeff ι S)) = id := by
   ext v x
   simp
 
-/-- Pointwise form of `comap_comp`. -/
+/-- Pointwise form of {forward}`comap_comp`. -/
 theorem comap_comp_apply (φ : GHom (coeff ι T) (coeff ι S)) (ψ : GHom (coeff ι U) (coeff ι T))
     (v : V ι S) : comap (φ.comp ψ) v = comap ψ (comap φ v) := by
   apply (homEquiv ι U).symm.injective
@@ -197,7 +204,7 @@ theorem comap_comp (φ : GHom (coeff ι T) (coeff ι S)) (ψ : GHom (coeff ι U)
     comap (φ.comp ψ) = comap ψ ∘ comap φ :=
   funext (comap_comp_apply φ ψ)
 
-/-- On a word map, `comap` of the induced homomorphism is that word map. -/
+/-- On a word map, {name}`comap` of the induced homomorphism is that word map. -/
 @[simp]
 theorem comap_homOfMapsToWordMap (w : Y → GX G X) (hw : Set.MapsTo (wordMap ι w) (V ι S) (V ι T))
     (v : V ι S) :
@@ -218,8 +225,8 @@ theorem comap_injective :
   refine (homOfMapsToWordMap_eq_iff ι S T w w' hw hw').2 fun v hv => ?_
   simpa using congrArg Subtype.val (congrFun h ⟨v, hv⟩)
 
-/-- The morphisms `V_H(S) → V_H(T)` are exactly the maps induced by coefficient-preserving
-homomorphisms `Γ(T) → Γ(S)`. -/
+/-- The morphisms $`V_H(S) \to V_H(T)` are exactly the maps induced by coefficient-preserving
+homomorphisms $`\Gamma(T) \to \Gamma(S)`. -/
 theorem isWordMap_iff_exists_comap_eq {f : V ι S → V ι T} :
     IsWordMap f ↔ ∃ φ : GHom (coeff ι T) (coeff ι S), comap φ = f := by
   refine ⟨fun ⟨w, hf⟩ => ?_, fun ⟨φ, hφ⟩ => hφ ▸ isWordMap_comap φ⟩
@@ -230,8 +237,8 @@ theorem isWordMap_iff_exists_comap_eq {f : V ι S → V ι T} :
     Subtype.ext ((comap_homOfMapsToWordMap w hw v).trans (hf v).symm)⟩
 
 variable (ι S T) in
-/-- Coefficient-preserving homomorphisms `Γ(T) → Γ(S)` of coordinate groups correspond to
-morphisms `V_H(S) → V_H(T)` of algebraic sets, by `comap`. -/
+/-- Coefficient-preserving homomorphisms $`\Gamma(T) \to \Gamma(S)` of coordinate groups correspond
+to morphisms $`V_H(S) \to V_H(T)` of algebraic sets, by {name}`comap`. -/
 noncomputable def gHomEquivWordMap :
     GHom (coeff ι T) (coeff ι S) ≃ {f : V ι S → V ι T // IsWordMap f} :=
   Equiv.ofBijective (fun φ => ⟨comap φ, isWordMap_comap φ⟩)
@@ -278,12 +285,12 @@ theorem exists_mulEquiv_iff_exists_equiv_isWordMap :
 
 end CoordGroup
 
-/-- **Isomorphism of algebraic sets is isomorphism of coordinate groups**, in terms of words: the
-coordinate groups of `S ⊆ G[X]` and `T ⊆ G[Y]` are isomorphic under `G` exactly when there are
-tuples of words `w : Y → G[X]` and `w' : X → G[Y]` whose word maps carry `V_H(S)` and `V_H(T)`
-into each other and are mutually inverse on them. This holds for an arbitrary coefficient
-homomorphism `ι`, empty algebraic sets included. It is
-`CoordGroup.exists_mulEquiv_iff_exists_equiv_isWordMap` with the two morphisms written out by
+/-- *Isomorphism of algebraic sets is isomorphism of coordinate groups*, in terms of words: the
+coordinate groups of $`S \subseteq G[X]` and $`T \subseteq G[Y]` are isomorphic under {lean}`G`
+exactly when there are tuples of words $`w : Y \to G[X]` and $`w' : X \to G[Y]` whose word maps
+carry $`V_H(S)` and $`V_H(T)` into each other and are mutually inverse on them. This holds for an
+arbitrary coefficient homomorphism {lean}`ι`, empty algebraic sets included. It is
+{name}`CoordGroup.exists_mulEquiv_iff_exists_equiv_isWordMap` with the two morphisms written out by
 their representing words. -/
 theorem coordGroup_iso_iff_wordMap_iso (ι : G →* H) (S : Set (GX G X)) (T : Set (GX G Y)) :
     (∃ e : CoordGroup ι T ≃* CoordGroup ι S,

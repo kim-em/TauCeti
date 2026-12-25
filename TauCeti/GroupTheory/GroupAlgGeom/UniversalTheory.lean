@@ -13,77 +13,81 @@ import Mathlib.Data.Int.Cast.Lemmas
 import TauCeti.GroupTheory.FiniteAbelian.TorsionFree
 import TauCeti.GroupTheory.FreeGroup.Basis
 import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrimination and universal sentences
 
-Let `K` and `H` receive coefficients from `G`, and read the group language with coefficient names
-`A` in both through a map `c : A → G`. If `K` is discriminated by `H` over `G`, then every
-universal sentence that holds in `H` also holds in `K`.
+Let $`K` and $`H` receive coefficients from $`G`, and read the group language with coefficient names
+$`A` in both through a map $`c : A \to G`. If $`K` is discriminated by $`H` over $`G`, then every
+universal sentence that holds in $`H` also holds in $`K`.
 
-A quantifier-free formula evaluated at a tuple of `K` keeps its truth value under every
-coefficient-preserving homomorphism `K →* H` that keeps finitely many nontrivial elements of `K`,
-determined by the tuple, nontrivial; discrimination provides such a homomorphism. A
-counterexample in `K` to a universal sentence is therefore carried to a counterexample in `H`.
+A quantifier-free formula evaluated at a tuple of $`K` keeps its truth value under every
+coefficient-preserving homomorphism from $`K` to $`H` that keeps finitely many nontrivial elements
+of $`K`, determined by the tuple, nontrivial; discrimination provides such a homomorphism. A
+counterexample in $`K` to a universal sentence is therefore carried to a counterexample in $`H`.
 
 With trivial coefficients this says that a fully residually free group satisfies every universal
 sentence true in the free group of rank two
-(`TauCeti.LimitGroup.IsFullyResiduallyFree.realize_of_isUniversal`).
+({name (scope := "TauCeti.GroupTheory.LimitGroup.UniversalTheory")}`TauCeti.LimitGroup.IsFullyResiduallyFree.realize_of_isUniversal`).
 
-Conversely, let `H` be equationally Noetherian over `G`, let `K` be generated over `G` by
-finitely many elements, and let the names `c` generate `G`. If every universal sentence true in
-`H` holds in `K`, then `K` is discriminated by `H` over `G`. Given nontrivial elements
-`k₁, …, k_m` of `K`, a finite part `S₀` of the relations of `K` has the same solutions in `H` as
-all of them. The generators of `K` solve the equations `S₀` and the inequations `k_j ≠ 1`, so the
-universal sentence saying that this system has no solution fails in `K`, hence in `H`. A
-solution in `H` solves every relation of `K`, so it defines a coefficient-preserving
-homomorphism `K →* H` that keeps every `k_j` nontrivial.
+Conversely, let $`H` be equationally Noetherian over $`G`, let $`K` be generated over $`G` by
+finitely many elements, and let the names $`c` generate $`G`. If every universal sentence true in
+$`H` holds in $`K`, then $`K` is discriminated by $`H` over $`G`. Given nontrivial elements
+$`k_1, \ldots, k_m` of $`K`, a finite part $`S_0` of the relations of $`K` has the same solutions in
+$`H` as all of them. The generators of $`K` solve the equations $`S_0` and the inequations
+$`k_j \ne 1`, so the universal sentence saying that this system has no solution fails in $`K`, hence
+in $`H`. A solution in $`H` solves every relation of $`K`, so it defines a coefficient-preserving
+homomorphism from $`K` to $`H` that keeps every $`k_j` nontrivial.
 
-Taking `H = G`, a group discriminated by `G` over `G` contains `G`, so it satisfies the same
-universal sentences with coefficient names as `G`. Conversely, a finitely generated group `K` over
-an equationally Noetherian group `G` that satisfies the same universal sentences as `G` is
-discriminated by `G` over `G`. This applies to free groups of any rank, with their bases as
-names: a finitely generated group over such a free group `F` is discriminated by `F` over `F` if
-and only if it is universally equivalent to `F` in the language with constants for a basis.
+Taking $`H = G`, a group discriminated by $`G` over $`G` contains $`G`, so it satisfies the same
+universal sentences with coefficient names as $`G`. Conversely, a finitely generated group $`K` over
+an equationally Noetherian group $`G` that satisfies the same universal sentences as $`G` is
+discriminated by $`G` over $`G`. This applies to free groups of any rank, with their bases as
+names: a finitely generated group over such a free group $`F` is discriminated by $`F` over $`F` if
+and only if it is universally equivalent to $`F` in the language with constants for a basis.
 
 Every nontrivial torsion-free abelian group has the universal theory of the infinite cyclic group
-`ℤ`, in the group language without coefficients. It contains `ℤ`, and universal sentences pass to
-subgroups. Conversely, each of its finitely generated subgroups is a free abelian group of finite
-rank, hence discriminated by `ℤ`, and a universal sentence holds in a group as soon as it holds
-in its finitely generated subgroups.
+$`\mathbb{Z}`, in the group language without coefficients. It contains $`\mathbb{Z}`, and universal
+sentences pass to subgroups. Conversely, each of its finitely generated subgroups is a free abelian
+group of finite rank, hence discriminated by $`\mathbb{Z}`, and a universal sentence holds in a
+group as soon as it holds in its finitely generated subgroups.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_coeff_of_isUniversal`: universal sentences with
-  coefficients from `G` pass from `H` to `K`.
-* `TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_of_isUniversal`: universal sentences without
-  coefficients pass from `H` to `K`.
-* `TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_coeff_iff_of_isUniversal`: a group
-  discriminated by `G` over `G` satisfies the same universal sentences with coefficients from
-  `G` as `G`.
-* `TauCeti.GroupAlgGeom.isDiscriminatedBy_of_forall_isUniversal`: conversely, over an
-  equationally Noetherian `H`, a group finitely generated over `G` that satisfies every universal
-  sentence true in `H` is discriminated by `H`.
-* `TauCeti.GroupAlgGeom.isDiscriminatedBy_iff_forall_isUniversal`: the two statements combined.
-* `TauCeti.GroupAlgGeom.isDiscriminatedBy_id_iff_forall_realize_iff`: over an equationally
-  Noetherian `G`, a group finitely generated over `G` is discriminated by `G` if and only if it
-  satisfies the same universal sentences as `G`.
-* `TauCeti.GroupAlgGeom.isDiscriminatedBy_id_iff_forall_realize_iff_of_freeGroupBasis` and
-  `TauCeti.GroupAlgGeom.isDiscriminatedBy_freeGroup_iff_forall_realize_iff`: the same for a group
-  with a free basis, with constants for the basis, and for `FreeGroup α`.
-* `realize_iff_multiplicative_int_of_isMulCommutative_of_isMulTorsionFree_of_isUniversal`, in
-  `TauCeti.GroupAlgGeom`: a nontrivial torsion-free abelian group has the universal theory of
-  `ℤ`.
+* {forward}`TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_coeff_of_isUniversal`: universal
+  sentences with coefficients from $`G` pass from $`H` to $`K`.
+* {forward}`TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_of_isUniversal`: universal sentences
+  without coefficients pass from $`H` to $`K`.
+* {forward}`TauCeti.GroupAlgGeom.IsDiscriminatedBy.realize_coeff_iff_of_isUniversal`: a group
+  discriminated by $`G` over $`G` satisfies the same universal sentences with coefficients from
+  $`G` as $`G`.
+* {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_of_forall_isUniversal`: conversely, over an
+  equationally Noetherian $`H`, a group finitely generated over $`G` that satisfies every universal
+  sentence true in $`H` is discriminated by $`H`.
+* {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_iff_forall_isUniversal`: the two statements
+  combined.
+* {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_id_iff_forall_realize_iff`: over an equationally
+  Noetherian $`G`, a group finitely generated over $`G` is discriminated by $`G` if and only if it
+  satisfies the same universal sentences as $`G`.
+* {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_id_iff_forall_realize_iff_of_freeGroupBasis` and
+  {forward}`TauCeti.GroupAlgGeom.isDiscriminatedBy_freeGroup_iff_forall_realize_iff`: the same for a
+  group with a free basis, with constants for the basis, and for {forward_lean}`FreeGroup α`.
+* {forward (full := TauCeti.GroupAlgGeom.realize_iff_multiplicative_int_of_isMulCommutative_of_isMulTorsionFree_of_isUniversal)}`realize_iff_multiplicative_int_of_isMulCommutative_of_isMulTorsionFree_of_isUniversal`,
+  in the namespace TauCeti.GroupAlgGeom: a nontrivial torsion-free abelian group has the universal
+  theory of $`\mathbb{Z}`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.3 and §2.6 (the theorem attributed to Remeslennikov).
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), Theorem 5.1.
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §2.3, Theorem C2.
-* V. N. Remeslennikov, *∃-free groups*, Siberian Math. J. 30 (1989).
+* V. N. Remeslennikov, _∃-free groups_, Siberian Math. J. 30 (1989).
 -/
 
 public section
@@ -96,7 +100,7 @@ variable {G K H : Type*} [Group G] [Group K] [Group H] {ιK : G →* K} {ιH : G
   {A : Type*} {α : Type*} {n : ℕ}
 
 /-- A coefficient-preserving homomorphism commutes with evaluation of group terms with
-coefficient names `A`, read through `c : A → G`. -/
+coefficient names {lean}`A`, read through $`c : A \to G`. -/
 private theorem realize_term_comp (f : GHom ιK ιH) (c : A → G)
     {β : Type*} (t : Language.group[[A]].Term β) (w : β → K) :
     letI : Language.group.Structure K := TauCeti.Group.structureOfGroup K
@@ -151,8 +155,9 @@ private theorem exists_finset_realize_comp_iff (c : A → G)
       h₁ f fun k hk => hf k (Finset.mem_union_left _ hk),
       h₂ f fun k hk => hf k (Finset.mem_union_right _ hk)]
 
-/-- If `K` is discriminated by `H` over `G`, a universal formula holds at an assignment in `K`
-as soon as it holds at its image under every coefficient-preserving homomorphism to `H`. -/
+/-- If {lean}`K` is discriminated by {lean}`H` over {lean}`G`, a universal formula holds at an
+assignment in {lean}`K` as soon as it holds at its image under every coefficient-preserving
+homomorphism to {lean}`H`. -/
 private theorem realize_of_forall_realize_comp (h : IsDiscriminatedBy ιK ιH) (c : A → G)
     {φ : Language.group[[A]].BoundedFormula α n} (hφ : φ.IsUniversal) (v : α → K)
     (xs : Fin n → K) :
@@ -181,8 +186,9 @@ private theorem realize_of_forall_realize_comp (h : IsDiscriminatedBy ιK ιH) (
 
 namespace IsDiscriminatedBy
 
-/-- If `K` is discriminated by `H` over `G`, every universal sentence of the group language with
-coefficient names `A`, read through `c : A → G`, that holds in `H` also holds in `K`. -/
+/-- If {lean}`K` is discriminated by {lean}`H` over {lean}`G`, every universal sentence of the group
+language with coefficient names {lean}`A`, read through $`c : A \to G`, that holds in {lean}`H` also
+holds in {lean}`K`. -/
 theorem realize_coeff_of_isUniversal (h : IsDiscriminatedBy ιK ιH) (c : A → G)
     {σ : Language.group[[A]].Sentence} (hσ : σ.IsUniversal) :
     letI : Language.group.Structure K := TauCeti.Group.structureOfGroup K
@@ -199,8 +205,8 @@ theorem realize_coeff_of_isUniversal (h : IsDiscriminatedBy ιK ιH) (c : A → 
   -- A sentence has no free or bound variables, so every assignment is the default one.
   rwa [Subsingleton.elim (f ∘ default) default, Subsingleton.elim (f ∘ default) default]
 
-/-- If `K` is discriminated by `H` over `G`, every universal sentence of the group language
-without coefficients that holds in `H` also holds in `K`. -/
+/-- If {lean}`K` is discriminated by {lean}`H` over {lean}`G`, every universal sentence of the group
+language without coefficients that holds in {lean}`H` also holds in {lean}`K`. -/
 theorem realize_of_isUniversal (h : IsDiscriminatedBy ιK ιH)
     {σ : Language.group.Sentence} (hσ : σ.IsUniversal) :
     letI : Language.group.Structure K := TauCeti.Group.structureOfGroup K
@@ -216,8 +222,9 @@ theorem realize_of_isUniversal (h : IsDiscriminatedBy ιK ιH)
     (σ := (Language.group.lhomWithConstants Empty).onSentence σ) c (hσ.onBoundedFormula _)
   rwa [LHom.realize_onSentence, LHom.realize_onSentence] at this
 
-/-- If `K` is discriminated by `G` over `G`, then `K` and `G` satisfy the same universal sentences
-of the group language with coefficient names `A`, read through `c : A → G`. -/
+/-- If {lean}`K` is discriminated by {lean}`G` over {lean}`G`, then {lean}`K` and {lean}`G` satisfy
+the same universal sentences of the group language with coefficient names {lean}`A`, read through
+$`c : A \to G`. -/
 theorem realize_coeff_iff_of_isUniversal (h : IsDiscriminatedBy ιK (MonoidHom.id G)) (c : A → G)
     {σ : Language.group[[A]].Sentence} (hσ : σ.IsUniversal) :
     letI : Language.group.Structure K := TauCeti.Group.structureOfGroup K
@@ -238,11 +245,12 @@ open Monoid.Coprod
 
 variable {X : Type*}
 
-/-- **Discrimination from universal sentences.** Let `H` be equationally Noetherian over `G`,
-let `K` be generated over `G` by the images of finitely many variables `X` through
-`π : G[X] →* K`, and let the coefficient names `c : A → G` generate `G`. If every universal
-sentence of the group language with coefficient names `A` that holds in `H` also holds in `K`,
-then `K` is discriminated by `H` over `G`. -/
+/-- *Discrimination from universal sentences.* Let {lean}`H` be equationally Noetherian over
+{lean}`G`, let {lean}`K` be generated over {lean}`G` by the images of finitely many variables
+{lean}`X` through {lean}`π`, a homomorphism from $`G[X]` to $`K`, and let the coefficient names
+$`c : A \to G` generate {lean}`G`. If every universal sentence of the group language with
+coefficient names {lean}`A` that holds in {lean}`H` also holds in {lean}`K`, then {lean}`K` is
+discriminated by {lean}`H` over {lean}`G`. -/
 theorem isDiscriminatedBy_of_forall_isUniversal [Finite X] (hH : IsEquationallyNoetherian ιH)
     (π : GHom (inl : G →* GX G X) ιK) (hπ : Function.Surjective π) {c : A → G}
     (hc : Subgroup.closure (Set.range c) = ⊤)
@@ -276,10 +284,10 @@ theorem isDiscriminatedBy_of_forall_isUniversal [Finite X] (hH : IsEquationallyN
   rw [← Function.surjInv_eq hπ k, hφ]
   exact hu.2 k hk
 
-/-- Over an equationally Noetherian group `H`, a group `K` generated over `G` by the images of
-finitely many variables is discriminated by `H` if and only if every universal sentence of the
-group language with coefficient names `A` that holds in `H` also holds in `K`; here the names
-`c : A → G` generate `G`. -/
+/-- Over an equationally Noetherian group {lean}`H`, a group {lean}`K` generated over {lean}`G` by
+the images of finitely many variables is discriminated by {lean}`H` if and only if every universal
+sentence of the group language with coefficient names {lean}`A` that holds in {lean}`H` also holds
+in {lean}`K`; here the names $`c : A \to G` generate {lean}`G`. -/
 theorem isDiscriminatedBy_iff_forall_isUniversal [Finite X] (hH : IsEquationallyNoetherian ιH)
     (π : GHom (inl : G →* GX G X) ιK) (hπ : Function.Surjective π) {c : A → G}
     (hc : Subgroup.closure (Set.range c) = ⊤) : IsDiscriminatedBy ιK ιH ↔
@@ -291,10 +299,11 @@ theorem isDiscriminatedBy_iff_forall_isUniversal [Finite X] (hH : IsEquationally
   ⟨fun h _ hσ => h.realize_coeff_of_isUniversal c hσ,
     isDiscriminatedBy_of_forall_isUniversal hH π hπ hc⟩
 
-/-- **Universal equivalence with the coefficient group.** Over a group `G` that is equationally
-Noetherian over itself, a group `K` generated over `G` by the images of finitely many variables is
-discriminated by `G` over `G` if and only if `K` and `G` satisfy the same universal sentences of
-the group language with coefficient names `A`; here the names `c : A → G` generate `G`. -/
+/-- *Universal equivalence with the coefficient group.* Over a group {lean}`G` that is equationally
+Noetherian over itself, a group {lean}`K` generated over {lean}`G` by the images of finitely many
+variables is discriminated by {lean}`G` over {lean}`G` if and only if {lean}`K` and {lean}`G`
+satisfy the same universal sentences of the group language with coefficient names {lean}`A`; here
+the names $`c : A \to G` generate {lean}`G`. -/
 theorem isDiscriminatedBy_id_iff_forall_realize_iff [Finite X]
     (hG : IsEquationallyNoetherian (MonoidHom.id G)) (π : GHom (inl : G →* GX G X) ιK)
     (hπ : Function.Surjective π) {c : A → G} (hc : Subgroup.closure (Set.range c) = ⊤) :
@@ -307,10 +316,11 @@ theorem isDiscriminatedBy_id_iff_forall_realize_iff [Finite X]
   ⟨fun h _ hσ => h.realize_coeff_iff_of_isUniversal c hσ,
     fun h => isDiscriminatedBy_of_forall_isUniversal hG π hπ hc fun σ hσ => (h σ hσ).2⟩
 
-/-- **Remeslennikov's theorem.** Let `F` be a group with a free basis `b : α → F`, of any rank,
-and let `K` be generated over `F` by the images of finitely many variables. Then `K` is
-discriminated by `F` over `F` if and only if `K` and `F` satisfy the same universal sentences of
-the group language with constants for the basis `b`. -/
+/-- *Remeslennikov's theorem.* Let {lean}`F` be a group with a free basis $`b : \alpha \to F`, of
+any rank, and let {lean}`K` be generated over {lean}`F` by the images of finitely many variables.
+Then {lean}`K` is discriminated by {lean}`F` over {lean}`F` if and only if {lean}`K` and {lean}`F`
+satisfy the same universal sentences of the group language with constants for the basis {lean}`b`.
+-/
 theorem isDiscriminatedBy_id_iff_forall_realize_iff_of_freeGroupBasis {F : Type*} [Group F]
     (b : FreeGroupBasis α F) {ιK : F →* K} [Finite X]
     (π : GHom (inl : F →* GX F X) ιK) (hπ : Function.Surjective π) :
@@ -324,10 +334,10 @@ theorem isDiscriminatedBy_id_iff_forall_realize_iff_of_freeGroupBasis {F : Type*
   isDiscriminatedBy_id_iff_forall_realize_iff (isEquationallyNoetherian_of_isFreeGroup _) π hπ
     b.closure_range_eq_top
 
-/-- **Remeslennikov's theorem** for the free group on a type `α`, with constants for its basis: a
-group `K` generated over `F(α)` by the images of finitely many variables is discriminated by `F(α)`
-over `F(α)` if and only if `K` and `F(α)` satisfy the same universal sentences of the group
-language with constants for `α`. -/
+/-- *Remeslennikov's theorem* for the free group on a type {lean}`α`, with constants for its basis:
+a group {lean}`K` generated over $`F(\alpha)` by the images of finitely many variables is
+discriminated by $`F(\alpha)` over $`F(\alpha)` if and only if {lean}`K` and $`F(\alpha)` satisfy
+the same universal sentences of the group language with constants for {lean}`α`. -/
 theorem isDiscriminatedBy_freeGroup_iff_forall_realize_iff
     {ιK : FreeGroup α →* K} [Finite X] (π : GHom (inl : FreeGroup α →* GX (FreeGroup α) X) ιK)
     (hπ : Function.Surjective π) : IsDiscriminatedBy ιK (MonoidHom.id (FreeGroup α)) ↔
@@ -345,7 +355,7 @@ section TorsionFree
 attribute [local instance] TauCeti.Group.structureOfGroup
 
 /-- A nontrivial torsion-free abelian group has the universal theory of the infinite cyclic group
-`ℤ`. -/
+$`\mathbb{Z}`. -/
 theorem realize_iff_multiplicative_int_of_isMulCommutative_of_isMulTorsionFree_of_isUniversal
     [IsMulCommutative G] [IsMulTorsionFree G] [Nontrivial G] {σ : Language.group.Sentence}
     (hσ : σ.IsUniversal) : G ⊨ σ ↔ Multiplicative ℤ ⊨ σ := by

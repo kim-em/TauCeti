@@ -9,58 +9,68 @@ public import TauCeti.GroupTheory.GeneratingVector.SurfaceKernel
 public import TauCeti.GroupTheory.TriangleGroup.PermutationRepresentation
 public import TauCeti.Combinatorics.PermutationTriple.GeometryType
 import TauCeti.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangle case of generating vectors
 
-For a signature `σ = (0; m₁, m₂, m₃)` with three branch points and quotient genus `0`, the
-signature group `Γ(σ)` is a triangle group, and a generating vector of `G` is a generating triple
-`(c₁, c₂, c₃)` of elements of orders `m₁, m₂, m₃` with `c₁ * c₂ * c₃ = 1`.
+For a signature $`\sigma = (0; m_1, m_2, m_3)` with three branch points and quotient genus $`0`, the
+signature group $`\Gamma(\sigma)` is a triangle group, and a generating vector of $`G` is a
+generating triple $`(c_1, c_2, c_3)` of elements of orders $`m_1, m_2, m_3` with
+$`c_1 \cdot c_2 \cdot c_3 = 1`.
 
-The product relator of `Γ(σ)` is `C₁ * C₂ * C₃`, while that of `TauCeti.TriangleGroup a b c` is
-`z * y * x`. The two are matched by reversing the generators: `Γ(0; m₁, m₂, m₃)` is isomorphic to
-`TriangleGroup m₃ m₂ m₁` by `C₁ ↦ z`, `C₂ ↦ y`, `C₃ ↦ x`. The unreversed assignment `C₁ ↦ x` is in
-general not even a homomorphism, since `x` has order dividing `m₃` and not `m₁`.
+The product relator of $`\Gamma(\sigma)` is $`C_1 \cdot C_2 \cdot C_3`, while that of
+{forward_lean}`TauCeti.TriangleGroup a b c` is $`z \cdot y \cdot x`. The two are matched by
+reversing the generators: $`\Gamma(0; m_1, m_2, m_3)` is isomorphic to
+{forward_lean (ns := TauCeti.PermutationTriple)}`TriangleGroup m₃ m₂ m₁` by $`C_1 \mapsto z`,
+$`C_2 \mapsto y`, $`C_3 \mapsto x`. The unreversed assignment $`C_1 \mapsto x` is in general not
+even a homomorphism, since $`x` has order dividing $`m_3` and not $`m_1`.
 
 The same reversal identifies generating vectors in a permutation group with permutation triples,
-whose relation is `σinf * σ1 * σ0 = 1`: the triple of a vector `(c₁, c₂, c₃)` is
-`(σ0, σ1, σinf) = (c₃, c₂, c₁)`, so the branch points `0, 1, ∞` of a three-point cover carry the
-periods `m₃, m₂, m₁`.
+whose relation is {forward_lean (ns := TauCeti.PermutationTriple)}`σinf * σ1 * σ0 = 1`: the triple
+of a vector $`(c_1, c_2, c_3)` is
+{forward_lean (ns := TauCeti.PermutationTriple)}`(σ0, σ1, σinf) = (c₃, c₂, c₁)`, so the branch
+points $`0, 1, \infty` of a three-point cover carry the periods $`m_3, m_2, m_1`.
 
-Throughout, the triangle signature is given by the hypotheses `σ.h = 0` and
-`σ.periods = [a, b, c]`, as in `TauCeti.Signature.mu_eq_neg_orbifoldEulerChar`; the branch point
-`j : Fin 3` of `(0; a, b, c)` is the index `Fin.cast _ j : Fin σ.r`.
+Throughout, the triangle signature is given by the hypotheses
+{forward_lean (ns := TauCeti)}`(σ : Signature).h = 0` and
+{forward_lean (ns := TauCeti)}`(σ : Signature).periods = [a, b, c]`, as in
+{name}`TauCeti.Signature.mu_eq_neg_orbifoldEulerChar`; the branch point {forward_lean}`(j : Fin 3)`
+of $`(0; a, b, c)` is the index
+{forward_lean (ns := TauCeti)}`(Fin.cast _ (j : Fin 3) : Fin (σ : Signature).r)`.
 
 ## Main definitions
 
-* `TauCeti.SignatureGroup.triangleEquiv`: the isomorphism
-  `Γ(0; a, b, c) ≃* TriangleGroup c b a` sending `C₁, C₂, C₃` to `z, y, x`.
-* `TauCeti.GenVector.triangleEquiv`: generating vectors of signature `(0; a, b, c)` are the
-  generating triples of exact orders `a, b, c` with product one.
-* `TauCeti.GenVector.toPermutationTriple`: the permutation triple `(c₃, c₂, c₁)` of a generating
-  vector of signature `(0; a, b, c)` under a permutation representation.
-* `TauCeti.PermutationTriple.toGenVector`: a permutation triple with order triple `(c, b, a)` is
-  a generating vector of signature `(0; a, b, c)` of its monodromy group.
+* {forward}`TauCeti.SignatureGroup.triangleEquiv`: the isomorphism $`\Gamma(0; a, b, c) \simeq_{*}`
+  {forward_lean (ns := TauCeti)}`TriangleGroup c b a` sending $`C_1, C_2, C_3` to $`z, y, x`.
+* {forward}`TauCeti.GenVector.triangleEquiv`: generating vectors of signature $`(0; a, b, c)` are
+  the generating triples of exact orders $`a, b, c` with product one.
+* {forward}`TauCeti.GenVector.toPermutationTriple`: the permutation triple $`(c_3, c_2, c_1)` of a
+  generating vector of signature $`(0; a, b, c)` under a permutation representation.
+* {forward}`TauCeti.PermutationTriple.toGenVector`: a permutation triple with order triple
+  $`(c, b, a)` is a generating vector of signature $`(0; a, b, c)` of its monodromy group.
 
 ## Main results
 
-* `TauCeti.GenVector.homEquiv_surfaceKernelHomEquiv_comp_triangleEquiv_symm`: through
-  `TauCeti.SignatureGroup.triangleEquiv`, the surface-kernel epimorphism of a generating vector
-  `(c₁, c₂, c₃)` sends `x, y, z` to `c₃, c₂, c₁`.
-* `TauCeti.GenVector.monodromyGroup_toPermutationTriple`: the monodromy group of the triple is
-  the image of the permutation representation; in particular it is `G` for `G ≤ S_n`.
-* `TauCeti.GenVector.isConnected_toPermutationTriple_iff`: the triple is connected exactly when
-  `n ≠ 0` and the image of the representation acts transitively.
-* `TauCeti.GenVector.orderTriple_toPermutationTriple`: for a faithful representation the order
-  triple is the reversed period triple `(c, b, a)`.
-* `TauCeti.PermutationTriple.toPermutationTriple_toGenVector`: going from a triple to a vector of
-  its monodromy group and back recovers the triple.
+* {forward}`TauCeti.GenVector.homEquiv_surfaceKernelHomEquiv_comp_triangleEquiv_symm`: through
+  {forward}`TauCeti.SignatureGroup.triangleEquiv`, the surface-kernel epimorphism of a generating
+  vector $`(c_1, c_2, c_3)` sends $`x, y, z` to $`c_3, c_2, c_1`.
+* {forward}`TauCeti.GenVector.monodromyGroup_toPermutationTriple`: the monodromy group of the triple
+  is the image of the permutation representation; in particular it is $`G` for $`G \le S_n`.
+* {forward}`TauCeti.GenVector.isConnected_toPermutationTriple_iff`: the triple is connected exactly
+  when $`n \ne 0` and the image of the representation acts transitively.
+* {forward}`TauCeti.GenVector.orderTriple_toPermutationTriple`: for a faithful representation the
+  order triple is the reversed period triple $`(c, b, a)`.
+* {forward}`TauCeti.PermutationTriple.toPermutationTriple_toGenVector`: going from a triple to a
+  vector of its monodromy group and back recovers the triple.
 
 ## References
 
-* T. Breuer, *Characters and Automorphism Groups of Compact Riemann Surfaces*, LMS Lecture Note
+* T. Breuer, _Characters and Automorphism Groups of Compact Riemann Surfaces_, LMS Lecture Note
   Series 280, Cambridge University Press, 2000, Theorem 3.2 and §3.3.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   LMS Student Texts 79, Cambridge University Press, 2012, §2.4 and §4.
 -/
 
@@ -69,8 +79,9 @@ public section
 namespace TauCeti
 
 open scoped commutatorElement in
-/-- For a signature of quotient genus `0` with three branch points, the left-hand side
-`⁅a₁, b₁⁆ ⋯ ⁅a_h, b_h⁆ · c₁ ⋯ c_r` of the product relation is `c₁ * c₂ * c₃`. -/
+/-- For a signature of quotient genus $`0` with three branch points, the left-hand side
+$`[a_1, b_1] \cdots [a_h, b_h] \cdot c_1 \cdots c_r` of the product relation is
+$`c_1 \cdot c_2 \cdot c_3`. -/
 private theorem rel_prod_of_h_eq_zero_of_r_eq_three {G : Type*} [Group G] {σ : Signature}
     (hh : σ.h = 0) (hr : σ.r = 3) (a b : Fin σ.h → G) (c : Fin σ.r → G) :
     (List.ofFn fun i ↦ ⁅a i, b i⁆).prod * (List.ofFn c).prod =
@@ -79,7 +90,8 @@ private theorem rel_prod_of_h_eq_zero_of_r_eq_three {G : Type*} [Group G] {σ : 
   simp [List.ofFn_succ, mul_assoc]
 
 /-- A property of the branch points of a signature with three branch points holds at every branch
-point once it holds at the three branch points `Fin.cast _ 0`, `Fin.cast _ 1`, `Fin.cast _ 2`. -/
+point once it holds at the three branch points {lean}`Fin.cast _ (0 : Fin 3)`,
+{lean}`Fin.cast _ (1 : Fin 3)` and {lean}`Fin.cast _ (2 : Fin 3)`. -/
 private theorem forall_of_r_eq_three {σ : Signature} (hr : σ.r = 3) {P : Fin σ.r → Prop}
     (h₀ : P (Fin.cast hr.symm 0)) (h₁ : P (Fin.cast hr.symm 1)) (h₂ : P (Fin.cast hr.symm 2)) :
     ∀ j, P j := by
@@ -107,9 +119,10 @@ open TriangleGroup
 
 variable {σ : Signature} {a b c : ℕ}
 
-/-- The signature group `Γ(0; a, b, c)` is the triangle group `TriangleGroup c b a`, by the
-isomorphism sending the peripheral generators `C₁, C₂, C₃` to `z, y, x`. The reversal matches the
-product relator `C₁ * C₂ * C₃` of `Γ(σ)` with the relator `z * y * x` of the triangle group. -/
+/-- The signature group $`\Gamma(0; a, b, c)` is the triangle group {lean}`TriangleGroup c b a`, by
+the isomorphism sending the peripheral generators $`C_1, C_2, C_3` to $`z, y, x`. The reversal
+matches the product relator $`C_1 \cdot C_2 \cdot C_3` of $`\Gamma(\sigma)` with the relator
+$`z \cdot y \cdot x` of the triangle group. -/
 def triangleEquiv (hh : σ.h = 0) (hp : σ.periods = [a, b, c]) :
     SignatureGroup σ ≃* TriangleGroup c b a :=
   have hr := σ.r_eq_three_of_periods_eq hp
@@ -136,26 +149,29 @@ def triangleEquiv (hh : σ.h = 0) (hp : σ.periods = [a, b, c]) :
 
 variable (hh : σ.h = 0) (hp : σ.periods = [a, b, c])
 
-/-- `triangleEquiv` sends the peripheral generators `C₁, C₂, C₃` to `z, y, x`. -/
+/-- {name}`triangleEquiv` sends the peripheral generators $`C_1, C_2, C_3` to $`z, y, x`. -/
 @[simp]
 theorem triangleEquiv_C (j : Fin σ.r) :
     triangleEquiv hh hp (C j) =
       ![z c b a, y c b a, x c b a] (Fin.cast (σ.r_eq_three_of_periods_eq hp) j) :=
   homEquiv_symm_apply_C _ j
 
-/-- The inverse of `triangleEquiv` sends `x` to the third peripheral generator `C₃`. -/
+/-- The inverse of {name}`triangleEquiv` sends {name}`x` to the third peripheral generator $`C_3`.
+-/
 @[simp]
 theorem triangleEquiv_symm_x :
     (triangleEquiv hh hp).symm (x c b a) = C (Fin.cast (σ.r_eq_three_of_periods_eq hp).symm 2) :=
   lift_x ..
 
-/-- The inverse of `triangleEquiv` sends `y` to the second peripheral generator `C₂`. -/
+/-- The inverse of {name}`triangleEquiv` sends {name}`y` to the second peripheral generator $`C_2`.
+-/
 @[simp]
 theorem triangleEquiv_symm_y :
     (triangleEquiv hh hp).symm (y c b a) = C (Fin.cast (σ.r_eq_three_of_periods_eq hp).symm 1) :=
   lift_y ..
 
-/-- The inverse of `triangleEquiv` sends `z` to the first peripheral generator `C₁`. -/
+/-- The inverse of {name}`triangleEquiv` sends {name}`z` to the first peripheral generator $`C_1`.
+-/
 @[simp]
 theorem triangleEquiv_symm_z :
     (triangleEquiv hh hp).symm (z c b a) = C (Fin.cast (σ.r_eq_three_of_periods_eq hp).symm 0) :=
@@ -169,9 +185,9 @@ namespace GenVector
 
 variable {G : Type*} [Group G] {σ : Signature} {a b c : ℕ}
 
-/-- The generating vectors of signature `(0; a, b, c)` are the generating triples `(c₁, c₂, c₃)`
-of elements of orders exactly `a`, `b`, `c` with `c₁ * c₂ * c₃ = 1`, by reading off the branch
-entries. -/
+/-- The generating vectors of signature $`(0; a, b, c)` are the generating triples
+$`(c_1, c_2, c_3)` of elements of orders exactly {name}`a`, {name}`b`, {name}`c` with
+$`c_1 \cdot c_2 \cdot c_3 = 1`, by reading off the branch entries. -/
 def triangleEquiv (hh : σ.h = 0) (hp : σ.periods = [a, b, c]) :
     GenVector G σ ≃
       {t : G × G × G // orderOf t.1 = a ∧ orderOf t.2.1 = b ∧ orderOf t.2.2 = c ∧
@@ -210,8 +226,8 @@ def triangleEquiv (hh : σ.h = 0) (hp : σ.periods = [a, b, c]) :
 
 variable (hh : σ.h = 0) (hp : σ.periods = [a, b, c])
 
-/-- The triple of a generating vector of signature `(0; a, b, c)` is its tuple of branch
-entries `(c₁, c₂, c₃)`. -/
+/-- The triple of a generating vector of signature $`(0; a, b, c)` is its tuple of branch
+entries $`(c_1, c_2, c_3)`. -/
 @[simp]
 theorem triangleEquiv_apply (v : GenVector G σ) :
     (triangleEquiv hh hp v : G × G × G) =
@@ -227,10 +243,10 @@ theorem triangleEquiv_symm_apply_c
     ((triangleEquiv hh hp).symm t).c j =
       ![t.val.1, t.val.2.1, t.val.2.2] (Fin.cast (σ.r_eq_three_of_periods_eq hp) j) := (rfl)
 
-/-- Through `TauCeti.SignatureGroup.triangleEquiv`, the surface-kernel epimorphism of a
-generating vector `(c₁, c₂, c₃)` of signature `(0; a, b, c)` is the homomorphism
-`TriangleGroup c b a →* G` sending `x, y, z` to `c₃, c₂, c₁`: its triple under
-`TauCeti.TriangleGroup.homEquiv` is the reversed branch triple. -/
+/-- Through {name}`TauCeti.SignatureGroup.triangleEquiv`, the surface-kernel epimorphism of a
+generating vector $`(c_1, c_2, c_3)` of signature $`(0; a, b, c)` is the homomorphism
+{lean}`TriangleGroup c b a →* G` sending $`x, y, z` to $`c_3, c_2, c_1`: its triple under
+{name}`TauCeti.TriangleGroup.homEquiv` is the reversed branch triple. -/
 theorem homEquiv_surfaceKernelHomEquiv_comp_triangleEquiv_symm (v : GenVector G σ) :
     (TriangleGroup.homEquiv ((surfaceKernelHomEquiv v).val.comp
         (SignatureGroup.triangleEquiv hh hp).symm.toMonoidHom) : G × G × G) =
@@ -245,11 +261,13 @@ open Equiv TriangleGroup
 
 variable {n : ℕ} (ρ : G →* Perm (Fin n))
 
-/-- The permutation triple `(σ0, σ1, σinf) = (c₃, c₂, c₁)` of a generating vector `(c₁, c₂, c₃)`
-of signature `(0; a, b, c)`, under a permutation representation `ρ` of `G`: the triple of the
-representation of `TriangleGroup c b a` obtained by composing `ρ` with the surface-kernel
-epimorphism of the vector through `TauCeti.SignatureGroup.triangleEquiv`. For a permutation
-group `G ≤ S_n`, take `ρ = G.subtype`. -/
+/-- The permutation triple
+{forward_lean (ns := TauCeti.PermutationTriple)}`(σ0, σ1, σinf) = (c₃, c₂, c₁)` of a generating
+vector $`(c_1, c_2, c_3)` of signature $`(0; a, b, c)`, under a permutation representation {lean}`ρ`
+of {lean}`G`: the triple of the representation of {lean}`TriangleGroup c b a` obtained by composing
+{lean}`ρ` with the surface-kernel epimorphism of the vector through
+{name}`TauCeti.SignatureGroup.triangleEquiv`. For a permutation group $`G \le S_n`, take
+$`\rho` to be the inclusion {name}`Subgroup.subtype` of $`G`. -/
 def toPermutationTriple (v : GenVector G σ) : PermutationTriple n :=
   (permutationTripleEquiv (ρ.comp ((surfaceKernelHomEquiv v).val.comp
     (SignatureGroup.triangleEquiv hh hp).symm.toMonoidHom))).val
@@ -257,30 +275,31 @@ def toPermutationTriple (v : GenVector G σ) : PermutationTriple n :=
 variable (v : GenVector G σ)
 
 /-- Composing a permutation representation with the surface-kernel epimorphism of a generating
-vector, read through `TauCeti.SignatureGroup.triangleEquiv`, does not change its range. -/
+vector, read through {name}`TauCeti.SignatureGroup.triangleEquiv`, does not change its range. -/
 private theorem range_comp_surfaceKernelHomEquiv_comp_triangleEquiv_symm :
     (ρ.comp ((surfaceKernelHomEquiv v).val.comp
       (SignatureGroup.triangleEquiv hh hp).symm.toMonoidHom)).range = ρ.range :=
   MonoidHom.range_comp_of_surjective _ _ <|
     (surfaceKernelHomEquiv v).surjective.comp (SignatureGroup.triangleEquiv hh hp).symm.surjective
 
-/-- The first component `σ0` of the permutation triple is the image of the third branch entry. -/
+/-- The first component {forward_lean}`σ0` of the permutation triple is the image of the third
+branch entry. -/
 @[simp]
 theorem toPermutationTriple_σ0 :
     (v.toPermutationTriple hh hp ρ).σ0 =
       ρ (v.c (Fin.cast (σ.r_eq_three_of_periods_eq hp).symm 2)) := by
   simp [toPermutationTriple]
 
-/-- The second component `σ1` of the permutation triple is the image of the second branch
-entry. -/
+/-- The second component {forward_lean}`σ1` of the permutation triple is the image of the second
+branch entry. -/
 @[simp]
 theorem toPermutationTriple_σ1 :
     (v.toPermutationTriple hh hp ρ).σ1 =
       ρ (v.c (Fin.cast (σ.r_eq_three_of_periods_eq hp).symm 1)) := by
   simp [toPermutationTriple]
 
-/-- The third component `σinf` of the permutation triple is the image of the first branch
-entry. -/
+/-- The third component {forward_lean (ns := TauCeti.PermutationTriple)}`σinf` of the permutation
+triple is the image of the first branch entry. -/
 @[simp]
 theorem toPermutationTriple_σinf :
     (v.toPermutationTriple hh hp ρ).σinf =
@@ -288,7 +307,7 @@ theorem toPermutationTriple_σinf :
   simp [toPermutationTriple]
 
 /-- The monodromy group of the permutation triple of a generating vector is the image of the
-permutation representation, since the branch entries generate `G`. -/
+permutation representation, since the branch entries generate {lean}`G`. -/
 @[simp]
 theorem monodromyGroup_toPermutationTriple :
     (v.toPermutationTriple hh hp ρ).monodromyGroup = ρ.range := by
@@ -304,8 +323,8 @@ theorem isConnected_toPermutationTriple_iff :
     range_comp_surfaceKernelHomEquiv_comp_triangleEquiv_symm]
 
 /-- Under a faithful permutation representation, the order triple of the permutation triple of a
-generating vector of signature `(0; a, b, c)` is the reversed period triple `(c, b, a)`: the
-branch points `0, 1, ∞` carry the periods `c, b, a`. -/
+generating vector of signature $`(0; a, b, c)` is the reversed period triple $`(c, b, a)`: the
+branch points $`0, 1, \infty` carry the periods $`c, b, a`. -/
 theorem orderTriple_toPermutationTriple (hρ : Function.Injective ρ) :
     (v.toPermutationTriple hh hp ρ).orderTriple = (c, b, a) := by
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>
@@ -319,8 +338,8 @@ open Equiv
 
 variable {n : ℕ} {σ : Signature} {a b c : ℕ}
 
-/-- A permutation triple `(σ0, σ1, σinf)` with order triple `(c, b, a)` gives the generating
-vector `(σinf, σ1, σ0)` of its monodromy group with signature `(0; a, b, c)`. -/
+/-- A permutation triple {lean}`(σ0, σ1, σinf)` with order triple $`(c, b, a)` gives the generating
+vector {lean}`(σinf, σ1, σ0)` of its monodromy group with signature $`(0; a, b, c)`. -/
 def toGenVector (t : PermutationTriple n) (hh : σ.h = 0) (hp : σ.periods = [a, b, c])
     (ht : t.orderTriple = (c, b, a)) : GenVector t.monodromyGroup σ :=
   (GenVector.triangleEquiv hh hp).symm
@@ -336,7 +355,8 @@ def toGenVector (t : PermutationTriple n) (hh : σ.h = 0) (hp : σ.periods = [a,
 variable (t : PermutationTriple n) (hh : σ.h = 0) (hp : σ.periods = [a, b, c])
   (ht : t.orderTriple = (c, b, a))
 
-/-- The branch entries of the generating vector of a permutation triple are `σinf, σ1, σ0`. -/
+/-- The branch entries of the generating vector of a permutation triple are {lean}`t.σinf`,
+{lean}`t.σ1`, {lean}`t.σ0`. -/
 @[simp]
 theorem coe_toGenVector_c (j : Fin σ.r) :
     ((t.toGenVector hh hp ht).c j : Perm (Fin n)) =

@@ -10,46 +10,52 @@ public import Mathlib.Algebra.Group.Commutator
 import TauCeti.GroupTheory.Coprod.NormalForm
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.GroupTheory.FreeGroup.CSA
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Systems of equations with free variables
 
-Let `S ⊆ G[X]` be a system of equations and `Y` a set of further variables, which do not occur in
-`S`. Regarded as a system `S'` in the variables `X ⊕ Y` (`TauCeti.GroupAlgGeom.addFreeVars`), its
-solutions in a group `H` receiving the coefficients are the solutions of `S` together with
-arbitrary values of the variables of `Y` (`TauCeti.GroupAlgGeom.V_addFreeVars`).
+Let $`S \subseteq G[X]` be a system of equations and $`Y` a set of further variables, which do not
+occur in $`S`. Regarded as a system $`S'` in the variables $`X \oplus Y`
+({forward}`TauCeti.GroupAlgGeom.addFreeVars`), its solutions in a group $`H` receiving the
+coefficients are the solutions of $`S` together with arbitrary values of the variables of $`Y`
+({forward}`TauCeti.GroupAlgGeom.V_addFreeVars`).
 
-* The group presented by `S'` is the free product of the group presented by `S` with the free
-  group on `Y` (`TauCeti.GroupAlgGeom.SystemGroup.addFreeVarsEquiv`).
-* The coordinate group `G_{R(S)}` embeds in `G_{R(S')}`
-  (`TauCeti.GroupAlgGeom.CoordGroup.inclFreeVarsHom_injective`), since an equation in the
-  variables `X` lies in the radical of `S'` exactly when it lies in the radical of `S`
-  (`TauCeti.GroupAlgGeom.inclFreeVars_mem_Rad_addFreeVars`).
-* For coordinate groups there is only a surjective `G`-homomorphism
-  `G_{R(S)} ∗ F(Y) → G_{R(S')}` (`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom`,
-  `TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_surjective`). Its kernel consists of the elements
-  killed by every homomorphism `G_{R(S)} ∗ F(Y) → H` given by a solution of `S` and values of `Y`
-  (`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_eq_one_iff`), so it is injective exactly when
-  these homomorphisms separate the elements of the free product
-  (`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_injective_iff`), that is, when `G_{R(S)} ∗ F(Y)`
-  is separated by `H` (`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_injective_iff_isSeparatedBy`).
-* It is not injective when `Y` is nonempty and every solution of `S` kills one of two nontrivial
-  elements `a`, `b` of `G_{R(S)}`
-  (`TauCeti.GroupAlgGeom.CoordGroup.not_injective_freeVarsHom_of_forall_eq_one_or_eq_one`): the
-  commutator `[a, z b z⁻¹]`, `z ∈ Y`, vanishes at every solution but is not trivial in
-  `G_{R(S)} ∗ F(Y)`. This happens for `S = {[x, a], [y, b], [x, y]}` over the free group `F(a, b)`
-  and one free variable `z`
-  (`TauCeti.GroupAlgGeom.CoordGroup.not_injective_freeVarsHom_commutator`): every solution has
-  `x = 1` or `y = 1`.
-* More generally, a `G`-homomorphism `G_S ∗ F(Y) → G_T` of presented groups induces a
-  `G`-homomorphism `G_{R(S)} ∗ F(Y) → G_{R(T)}` of coordinate groups
-  (`TauCeti.GroupAlgGeom.CoordGroup.freeProdMap`), surjective if the first one is; `freeVarsHom` is
-  the one induced by the isomorphism `G_S ∗ F(Y) ≃ G_{S'}`. This gives the coordinate groups along
-  a Tietze isomorphism that adds free generators.
+* The group presented by $`S'` is the free product of the group presented by $`S` with the free
+  group on $`Y` ({forward}`TauCeti.GroupAlgGeom.SystemGroup.addFreeVarsEquiv`).
+* The coordinate group $`G_{R(S)}` embeds in $`G_{R(S')}`
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.inclFreeVarsHom_injective`), since an equation in the
+  variables $`X` lies in the radical of $`S'` exactly when it lies in the radical of $`S`
+  ({forward}`TauCeti.GroupAlgGeom.inclFreeVars_mem_Rad_addFreeVars`).
+* For coordinate groups there is only a surjective $`G`-homomorphism
+  $`G_{R(S)} * F(Y) \to G_{R(S')}` ({forward}`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom`,
+  {forward}`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_surjective`). Its kernel consists of the
+  elements killed by every homomorphism $`G_{R(S)} * F(Y) \to H` given by a solution of $`S` and
+  values of $`Y` ({forward}`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_eq_one_iff`), so it is
+  injective exactly when these homomorphisms separate the elements of the free product
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_injective_iff`), that is, when
+  $`G_{R(S)} * F(Y)` is separated by $`H`
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom_injective_iff_isSeparatedBy`).
+* It is not injective when $`Y` is nonempty and every solution of $`S` kills one of two nontrivial
+  elements $`a`, $`b` of $`G_{R(S)}`
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.not_injective_freeVarsHom_of_forall_eq_one_or_eq_one`):
+  the commutator $`[a, z b z^{-1}]`, $`z \in Y`, vanishes at every solution but is not trivial in
+  $`G_{R(S)} * F(Y)`. This happens for $`S = \{[x, a], [y, b], [x, y]\}` over the free group
+  $`F(a, b)` and one free variable $`z`
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.not_injective_freeVarsHom_commutator`): every solution
+  has $`x = 1` or $`y = 1`.
+* More generally, a $`G`-homomorphism $`G_S * F(Y) \to G_T` of presented groups induces a
+  $`G`-homomorphism $`G_{R(S)} * F(Y) \to G_{R(T)}` of coordinate groups
+  ({forward}`TauCeti.GroupAlgGeom.CoordGroup.freeProdMap`), surjective if the first one is;
+  {forward (full := TauCeti.GroupAlgGeom.CoordGroup.freeVarsHom)}`freeVarsHom` is the one induced by
+  the isomorphism $`G_S * F(Y) \simeq G_{S'}`. This gives the coordinate groups along a Tietze
+  isomorphism that adds free generators.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.2 (the derived transformation D4 and Lemma 16).
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999).
@@ -65,12 +71,13 @@ variable {G H X Y : Type*} [Group G] [Group H] {ι : G →* H}
 
 /-! ### Adding free variables to a system -/
 
-/-- The inclusion `G[X] → G[X ⊕ Y]` of the equations in the variables `X` into the equations in
-the variables `X` and `Y`. -/
+/-- The inclusion $`G[X] \to G[X \oplus Y]` of the equations in the variables {lean}`X` into the
+equations in the variables {lean}`X` and {lean}`Y`. -/
 def inclFreeVars (G X Y : Type*) [Group G] : GX G X →* GX G (X ⊕ Y) :=
   eval (inl : G →* GX G (X ⊕ Y)) fun x => inr (FreeGroup.of (Sum.inl x))
 
-/-- The inclusion `G[X] → G[X ⊕ Y]` is the renaming of the variables along `Sum.inl`. -/
+/-- The inclusion $`G[X] \to G[X \oplus Y]` is the renaming of the variables along {name}`Sum.inl`.
+-/
 theorem inclFreeVars_eq_map (G X Y : Type*) [Group G] :
     inclFreeVars G X Y = Monoid.Coprod.map (.id G) (FreeGroup.map Sum.inl) :=
   hom_ext (MonoidHom.ext fun _ => by simp [inclFreeVars])
@@ -89,26 +96,27 @@ theorem inclFreeVars_inr_of (x : X) :
     inclFreeVars G X Y (inr (FreeGroup.of x)) = inr (FreeGroup.of (Sum.inl x)) := by
   simp
 
-/-- Evaluating an equation in the variables `X` at a point of `H^(X ⊕ Y)` only uses the
-coordinates of `X`. -/
+/-- Evaluating an equation in the variables {lean}`X` at a point of $`H^{X \oplus Y}` only uses the
+coordinates of {lean}`X`. -/
 @[simp]
 theorem eval_inclFreeVars (v : X ⊕ Y → H) (w : GX G X) :
     eval ι v (inclFreeVars G X Y w) = eval ι (v ∘ Sum.inl) w := by
   rw [inclFreeVars_eq_map, eval_map, MonoidHom.comp_id]
 
-/-- The inclusion `G[X] → G[X ⊕ Y]` is injective. -/
+/-- The inclusion $`G[X] \to G[X \oplus Y]` is injective. -/
 theorem inclFreeVars_injective : Function.Injective (inclFreeVars G X Y) :=
   Function.LeftInverse.injective (g := eval inl (Sum.elim (fun x => inr (FreeGroup.of x)) 1))
     fun _ => by simp
 
-/-- The inclusion `G[Y] → G[X ⊕ Y]`, renaming the variables along `Sum.inr`, is injective. -/
+/-- The inclusion $`G[Y] \to G[X \oplus Y]`, renaming the variables along {name}`Sum.inr`, is
+injective. -/
 theorem map_inr_injective :
     Function.Injective (Monoid.Coprod.map (.id G) (FreeGroup.map (Sum.inr : Y → X ⊕ Y))) :=
   Function.LeftInverse.injective (g := eval inl (Sum.elim 1 fun y => inr (FreeGroup.of y)))
     fun _ => by simp [eval_map]
 
-/-- A system of equations in the variables `X`, regarded as a system in the variables `X` and
-`Y`. -/
+/-- A system of equations in the variables {lean}`X`, regarded as a system in the variables
+{lean}`X` and {lean}`Y`. -/
 def addFreeVars (Y : Type*) (S : Set (GX G X)) : Set (GX G (X ⊕ Y)) :=
   inclFreeVars G X Y '' S
 
@@ -125,8 +133,8 @@ theorem inclFreeVars_mem_addFreeVars {w : GX G X} :
     inclFreeVars G X Y w ∈ addFreeVars Y S ↔ w ∈ S :=
   inclFreeVars_injective.mem_set_image
 
-/-- The solutions of a system with free variables `Y` are the solutions of the system with
-arbitrary values of the variables of `Y`. -/
+/-- The solutions of a system with free variables {lean}`Y` are the solutions of the system with
+arbitrary values of the variables of {lean}`Y`. -/
 @[simp]
 theorem V_addFreeVars (Y : Type*) (S : Set (GX G X)) :
     V ι (addFreeVars Y S) = (· ∘ Sum.inl) ⁻¹' V ι S := by
@@ -137,25 +145,25 @@ theorem mem_V_addFreeVars {v : X ⊕ Y → H} :
     v ∈ V ι (addFreeVars Y S) ↔ v ∘ Sum.inl ∈ V ι S := by
   simp
 
-/-- An equation in the variables `X` lies in the radical of the system with free variables `Y`
-exactly when it lies in the radical of the system. -/
+/-- An equation in the variables {lean}`X` lies in the radical of the system with free variables
+{lean}`Y` exactly when it lies in the radical of the system. -/
 theorem inclFreeVars_mem_Rad_addFreeVars {w : GX G X} :
     inclFreeVars G X Y w ∈ Rad ι (addFreeVars Y S) ↔ w ∈ Rad ι S := by
   simp only [mem_Rad, V_addFreeVars, Set.mem_preimage, eval_inclFreeVars]
   refine ⟨fun h v hv => ?_, fun h v hv => h _ hv⟩
   simpa using h (Sum.elim v 1) (by simpa using hv)
 
-/-- The radical of the system with free variables `Y` pulls back along `G[X] → G[X ⊕ Y]` to the
-radical of the system. -/
+/-- The radical of the system with free variables {lean}`Y` pulls back along
+$`G[X] \to G[X \oplus Y]` to the radical of the system. -/
 @[simp]
 theorem comap_inclFreeVars_Rad (Y : Type*) (S : Set (GX G X)) :
     (Rad ι (addFreeVars Y S)).comap (inclFreeVars G X Y) = Rad ι S :=
   Subgroup.ext fun _ => inclFreeVars_mem_Rad_addFreeVars
 
-/-! ### The quotient of `G[X]` by a normal subgroup, with free variables -/
+/-! ### The quotient of $`G[X]` by a normal subgroup, with free variables -/
 
-/-- The homomorphism `G[X ⊕ Y] → (G[X] ⧸ N) ∗ F(Y)` sending the variables of `X` to their classes
-and the variables of `Y` to the free generators. -/
+/-- The homomorphism $`G[X \oplus Y] \to (G[X] / N) * F(Y)` sending the variables of {lean}`X` to
+their classes and the variables of {lean}`Y` to the free generators. -/
 private def toQuotientFreeVars (Y : Type*) (N : Subgroup (GX G X)) [N.Normal] :
     GX G (X ⊕ Y) →* GX (GX G X ⧸ N) Y :=
   eval ((inl : GX G X ⧸ N →* GX (GX G X ⧸ N) Y).comp (GX.quotientCoeff N))
@@ -180,7 +188,7 @@ private theorem toQuotientFreeVars_inr_map (N : Subgroup (GX G X)) [N.Normal] (w
 
 namespace SystemGroup
 
-/-- The homomorphism `G_{S'} → G_S ∗ F(Y)` induced by `G[X ⊕ Y] → G_S ∗ F(Y)`. -/
+/-- The homomorphism $`G_{S'} \to G_S * F(Y)` induced by $`G[X \oplus Y] \to G_S * F(Y)`. -/
 private def toFreeProd (Y : Type*) (S : Set (GX G X)) :
     SystemGroup G (addFreeVars Y S) →* GX (SystemGroup G S) Y :=
   QuotientGroup.lift _ (toQuotientFreeVars Y (normalClosure S)) <| normalClosure_le_normal <| by
@@ -188,8 +196,8 @@ private def toFreeProd (Y : Type*) (S : Set (GX G X)) :
     rw [SetLike.mem_coe, MonoidHom.mem_ker, toQuotientFreeVars_inclFreeVars,
       (QuotientGroup.eq_one_iff s).2 (subset_normalClosure hs), map_one]
 
-/-- The homomorphism `G_S ∗ F(Y) → G_{S'}` induced by the inclusion of the variables of `X` and
-of `Y`. -/
+/-- The homomorphism $`G_S * F(Y) \to G_{S'}` induced by the inclusion of the variables of {lean}`X`
+and of {lean}`Y`. -/
 private def ofFreeProd (Y : Type*) (S : Set (GX G X)) :
     GX (SystemGroup G S) Y →* SystemGroup G (addFreeVars Y S) :=
   lift (QuotientGroup.map _ _ (inclFreeVars G X Y)
@@ -197,10 +205,10 @@ private def ofFreeProd (Y : Type*) (S : Set (GX G X)) :
     (FreeGroup.lift fun y => ((inr (FreeGroup.of (Sum.inr y)) : GX G (X ⊕ Y)) :
       SystemGroup G (addFreeVars Y S)))
 
-/-- The group presented by a system with free variables `Y` is the free product of the group
-presented by the system with the free group on `Y`: the class of a word in the variables of `X`
-goes to its class in the first factor, and each variable of `Y` to the corresponding free
-generator. -/
+/-- The group presented by a system with free variables {lean}`Y` is the free product of the group
+presented by the system with the free group on {lean}`Y`: the class of a word in the variables of
+{lean}`X` goes to its class in the first factor, and each variable of {lean}`Y` to the corresponding
+free generator. -/
 def addFreeVarsEquiv (Y : Type*) (S : Set (GX G X)) :
     SystemGroup G (addFreeVars Y S) ≃* GX (SystemGroup G S) Y :=
   (toFreeProd Y S).toMulEquiv (ofFreeProd Y S)
@@ -262,9 +270,9 @@ theorem addFreeVarsEquiv_symm_inr (w : FreeGroup Y) :
       ((inr (FreeGroup.map Sum.inr w) : GX G (X ⊕ Y)) : SystemGroup G (addFreeVars Y S)) :=
   (MulEquiv.symm_apply_eq _).2 (addFreeVarsEquiv_mk_inr_map_inr w).symm
 
-/-- Under `G_S ∗ F(Y) ≃ G_{S'}`, evaluation at a solution `v` of the system with free
-variables `Y` is evaluation at the restriction of `v` to `X` on `G_S` and at the values of `v`
-on `Y`. -/
+/-- Under $`G_S * F(Y) \simeq G_{S'}`, evaluation at a solution {lean}`v` of the system with free
+variables {lean}`Y` is evaluation at the restriction of {lean}`v` to {lean}`X` on $`G_S` and at the
+values of {lean}`v` on {lean}`Y`. -/
 @[simp]
 theorem evalGHom_addFreeVarsEquiv_symm {v : X ⊕ Y → H} (hv : v ∈ V ι (addFreeVars Y S))
     (w : GX (SystemGroup G S) Y) :
@@ -287,17 +295,17 @@ variable {X' : Type*} {S : Set (GX G X)} {T : Set (GX G X')}
     (SystemGroup.coeff T))
 
 variable (ι) in
-/-- The homomorphism `G_{R(S)} → G_{R(T)}` induced by `G_S → G_S ∗ F(Y) → G_T`: evaluation at the
-solution of `S` in `G_{R(T)}` given by `G_S → G_S ∗ F(Y) → G_T → G_{R(T)}`, since `G_{R(T)}` is
-separated by `H`. -/
+/-- The homomorphism $`G_{R(S)} \to G_{R(T)}` induced by $`G_S \to G_S * F(Y) \to G_T`: evaluation
+at the solution of {lean}`S` in $`G_{R(T)}` given by $`G_S \to G_S * F(Y) \to G_T \to G_{R(T)}`,
+since $`G_{R(T)}` is separated by {lean}`H`. -/
 private def inlCoordMap : GHom (coeff ι S) (coeff ι T) :=
   evalGHomOfIsSeparatedBy (isSeparatedBy_coeff T) _ (SystemGroup.homEquiv _ S
     ((SystemGroup.toCoordGroup ι T).comp (ψ.comp ⟨inl, fun _ => rfl⟩))).property
 
 variable (ι) in
-/-- A `G`-homomorphism `ψ : G_S ∗ F(Y) → G_T` of presented groups induces a `G`-homomorphism
-`G_{R(S)} ∗ F(Y) → G_{R(T)}` of coordinate groups, compatible with the projections
-`G_S → G_{R(S)}` and `G_T → G_{R(T)}`. -/
+/-- A {lean}`G`-homomorphism $`\psi : G_S * F(Y) \to G_T` of presented groups induces a
+{lean}`G`-homomorphism $`G_{R(S)} * F(Y) \to G_{R(T)}` of coordinate groups, compatible with the
+projections $`G_S \to G_{R(S)}` and $`G_T \to G_{R(T)}`. -/
 def freeProdMap :
     GHom ((inl : CoordGroup ι S →* GX (CoordGroup ι S) Y).comp (coeff ι S)) (coeff ι T) where
   toMonoidHom := lift (inlCoordMap ι ψ : CoordGroup ι S →* CoordGroup ι T)
@@ -305,21 +313,21 @@ def freeProdMap :
       (ψ : GX (SystemGroup G S) Y →* SystemGroup G T)).comp inr)
   map_coeff' g := by simp
 
-/-- On `G_{R(S)}`, the induced homomorphism is `G_S → G_S ∗ F(Y) → G_T → G_{R(T)}`. -/
+/-- On $`G_{R(S)}`, the induced homomorphism is $`G_S \to G_S * F(Y) \to G_T \to G_{R(T)}`. -/
 @[simp]
 theorem freeProdMap_inl (w : GX G X) :
     freeProdMap ι ψ (inl (w : CoordGroup ι S)) =
       SystemGroup.toCoordGroup ι T (ψ (inl (w : SystemGroup G S))) := by
   simp [freeProdMap, inlCoordMap, GHom.coe_comp]
 
-/-- On `F(Y)`, the induced homomorphism is `F(Y) → G_S ∗ F(Y) → G_T → G_{R(T)}`. -/
+/-- On $`F(Y)`, the induced homomorphism is $`F(Y) \to G_S * F(Y) \to G_T \to G_{R(T)}`. -/
 @[simp]
 theorem freeProdMap_inr (w : FreeGroup Y) :
     freeProdMap ι ψ (inr w) = SystemGroup.toCoordGroup ι T (ψ (inr w)) := by
   simp [freeProdMap]
 
-/-- The homomorphism of coordinate groups induced by `ψ : G_S ∗ F(Y) → G_T` is `ψ` on the classes
-of the elements of `G_S ∗ F(Y)`. -/
+/-- The homomorphism of coordinate groups induced by $`\psi : G_S * F(Y) \to G_T` is {lean}`ψ` on
+the classes of the elements of $`G_S * F(Y)`. -/
 @[simp]
 theorem freeProdMap_map_toCoordGroup (w : GX (SystemGroup G S) Y) :
     freeProdMap ι ψ
@@ -349,9 +357,10 @@ end CoordGroup
 
 namespace CoordGroup
 
-/-- The `G`-homomorphism `G_{R(S)} ∗ F(Y) → G_{R(S')}` from the free product of the coordinate
-group of a system `S` with the free group on `Y` to the coordinate group of `S` with free
-variables `Y`, induced by the isomorphism `G_S ∗ F(Y) ≃ G_{S'}` of presented groups. -/
+/-- The {lean}`G`-homomorphism $`G_{R(S)} * F(Y) \to G_{R(S')}` from the free product of the
+coordinate group of a system {lean}`S` with the free group on {lean}`Y` to the coordinate group of
+{lean}`S` with free variables {lean}`Y`, induced by the isomorphism $`G_S * F(Y) \simeq G_{S'}` of
+presented groups. -/
 def freeVarsHom (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
     GHom ((inl : CoordGroup ι S →* GX (CoordGroup ι S) Y).comp (coeff ι S))
       (coeff ι (addFreeVars Y S)) :=
@@ -359,7 +368,7 @@ def freeVarsHom (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
 
 /-- The inclusion of the variables induces a homomorphism from the coordinate group of a system
 to the coordinate group of the system with free variables: the restriction of
-`G_{R(S)} ∗ F(Y) → G_{R(S')}` to the first factor. -/
+$`G_{R(S)} * F(Y) \to G_{R(S')}` to the first factor. -/
 def inclFreeVarsHom (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
     GHom (coeff ι S) (coeff ι (addFreeVars Y S)) where
   toMonoidHom := (freeVarsHom ι Y S : GX (CoordGroup ι S) Y →* CoordGroup ι (addFreeVars Y S)).comp
@@ -386,8 +395,8 @@ theorem inclFreeVarsHom_injective (ι : G →* H) (Y : Type*) (S : Set (GX G X))
   rw [inclFreeVarsHom_mk, QuotientGroup.eq_one_iff, inclFreeVars_mem_Rad_addFreeVars] at hq
   exact (QuotientGroup.eq_one_iff w).2 hq
 
-/-- Evaluation at a solution `v` of the system with free variables `Y` restricts, on the
-coordinate group of the system, to evaluation at the restriction of `v` to `X`. -/
+/-- Evaluation at a solution {lean}`v` of the system with free variables {lean}`Y` restricts, on the
+coordinate group of the system, to evaluation at the restriction of {lean}`v` to {lean}`X`. -/
 @[simp]
 theorem evalGHom_inclFreeVarsHom {v : X ⊕ Y → H} (hv : v ∈ V ι (addFreeVars Y S))
     (q : CoordGroup ι S) :
@@ -413,14 +422,14 @@ theorem freeVarsHom_inr_of (y : Y) :
       ((inr (FreeGroup.of (Sum.inr y)) : GX G (X ⊕ Y)) : CoordGroup ι (addFreeVars Y S)) := by
   simp
 
-/-- The homomorphism `G_{R(S)} ∗ F(Y) → G_{R(S')}` is surjective. -/
+/-- The homomorphism $`G_{R(S)} * F(Y) \to G_{R(S')}` is surjective. -/
 theorem freeVarsHom_surjective (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
     Function.Surjective (freeVarsHom ι Y S) :=
   freeProdMap_surjective (GHom.ofMulEquiv_bijective _ _).2
 
-/-- Evaluation at a solution `v` of the system with free variables `Y` is, on
-`G_{R(S)} ∗ F(Y)`, evaluation at the restriction of `v` to `X` on `G_{R(S)}` and at the values of
-`v` on `Y`. -/
+/-- Evaluation at a solution {lean}`v` of the system with free variables {lean}`Y` is, on
+$`G_{R(S)} * F(Y)`, evaluation at the restriction of {lean}`v` to {lean}`X` on $`G_{R(S)}` and at
+the values of {lean}`v` on {lean}`Y`. -/
 @[simp]
 theorem evalGHom_freeVarsHom {v : X ⊕ Y → H} (hv : v ∈ V ι (addFreeVars Y S))
     (w : GX (CoordGroup ι S) Y) :
@@ -432,8 +441,9 @@ theorem evalGHom_freeVarsHom {v : X ⊕ Y → H} (hv : v ∈ V ι (addFreeVars Y
   | inr w => simp
   | mul x y hx hy => simp [hx, hy]
 
-/-- The homomorphism `G_{R(S)} ∗ F(Y) → G_{R(S')}` is compatible, through `G_S ∗ F(Y) ≃ G_{S'}`,
-with the projections `G_S → G_{R(S)}` and `G_{S'} → G_{R(S')}`. -/
+/-- The homomorphism $`G_{R(S)} * F(Y) \to G_{R(S')}` is compatible, through
+$`G_S * F(Y) \simeq G_{S'}`, with the projections $`G_S \to G_{R(S)}` and $`G_{S'} \to G_{R(S')}`.
+-/
 @[simp]
 theorem freeVarsHom_map_toCoordGroup (w : GX (SystemGroup G S) Y) :
     freeVarsHom ι Y S
@@ -443,8 +453,9 @@ theorem freeVarsHom_map_toCoordGroup (w : GX (SystemGroup G S) Y) :
         ((SystemGroup.addFreeVarsEquiv Y S).symm w) := by
   simp [freeVarsHom]
 
-/-- The embedding `G_{R(S)} → G_{R(S')}` is compatible, through `G_S → G_S ∗ F(Y) ≃ G_{S'}`, with
-the projections `G_S → G_{R(S)}` and `G_{S'} → G_{R(S')}`. -/
+/-- The embedding $`G_{R(S)} \to G_{R(S')}` is compatible, through
+$`G_S \to G_S * F(Y) \simeq G_{S'}`, with the projections $`G_S \to G_{R(S)}` and
+$`G_{S'} \to G_{R(S')}`. -/
 @[simp]
 theorem inclFreeVarsHom_toCoordGroup (q : SystemGroup G S) :
     inclFreeVarsHom ι Y S (SystemGroup.toCoordGroup ι S q) =
@@ -452,8 +463,9 @@ theorem inclFreeVarsHom_toCoordGroup (q : SystemGroup G S) :
         ((SystemGroup.addFreeVarsEquiv Y S).symm (inl q)) := by
   simpa using freeVarsHom_map_toCoordGroup (ι := ι) (inl q)
 
-/-- The kernel of `G_{R(S)} ∗ F(Y) → G_{R(S')}` consists of the elements killed by every
-homomorphism `G_{R(S)} ∗ F(Y) → H` given by a solution of `S` in `H` and values of `Y` in `H`. -/
+/-- The kernel of $`G_{R(S)} * F(Y) \to G_{R(S')}` consists of the elements killed by every
+homomorphism $`G_{R(S)} * F(Y) \to H` given by a solution of {lean}`S` in {lean}`H` and values of
+{lean}`Y` in {lean}`H`. -/
 theorem freeVarsHom_eq_one_iff {w : GX (CoordGroup ι S) Y} :
     freeVarsHom ι Y S w = 1 ↔
       ∀ (v : X → H) (hv : v ∈ V ι S) (u : Y → H),
@@ -465,9 +477,9 @@ theorem freeVarsHom_eq_one_iff {w : GX (CoordGroup ι S) Y} :
     simpa [← evalGHom_mk hv', ht] using h _ hv'
   · simpa [← evalGHom_mk hv, ht] using h _ (mem_V_addFreeVars.1 hv) (v ∘ Sum.inr)
 
-/-- The homomorphism `G_{R(S)} ∗ F(Y) → G_{R(S')}` is injective exactly when the homomorphisms
-`G_{R(S)} ∗ F(Y) → H` given by a solution of `S` in `H` and values of `Y` in `H` separate the
-nontrivial elements from `1`. -/
+/-- The homomorphism $`G_{R(S)} * F(Y) \to G_{R(S')}` is injective exactly when the homomorphisms
+$`G_{R(S)} * F(Y) \to H` given by a solution of {lean}`S` in {lean}`H` and values of {lean}`Y` in
+{lean}`H` separate the nontrivial elements from $`1`. -/
 theorem freeVarsHom_injective_iff (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
     Function.Injective (freeVarsHom ι Y S) ↔
       ∀ w : GX (CoordGroup ι S) Y, w ≠ 1 → ∃ (v : X → H) (hv : v ∈ V ι S) (u : Y → H),
@@ -475,8 +487,8 @@ theorem freeVarsHom_injective_iff (ι : G →* H) (Y : Type*) (S : Set (GX G X))
   simp only [injective_iff_map_eq_one, freeVarsHom_eq_one_iff, ne_eq, ← not_forall]
   exact forall_congr' fun _ => not_imp_not.symm
 
-/-- The homomorphism `G_{R(S)} ∗ F(Y) → G_{R(S')}` is injective exactly when the free product
-`G_{R(S)} ∗ F(Y)` is separated by `H` over `G`. -/
+/-- The homomorphism $`G_{R(S)} * F(Y) \to G_{R(S')}` is injective exactly when the free product
+$`G_{R(S)} * F(Y)` is separated by {lean}`H` over {lean}`G`. -/
 theorem freeVarsHom_injective_iff_isSeparatedBy (ι : G →* H) (Y : Type*) (S : Set (GX G X)) :
     Function.Injective (freeVarsHom ι Y S) ↔
       IsSeparatedBy ((inl : CoordGroup ι S →* GX (CoordGroup ι S) Y).comp (coeff ι S)) ι := by
@@ -492,9 +504,10 @@ theorem freeVarsHom_injective_iff_isSeparatedBy (ι : G →* H) (Y : Type*) (S :
     refine ⟨_, (homEquiv ι S ψ).property, fun y => φ (inr (FreeGroup.of y)), ?_⟩
     rwa [hψ, hφ]
 
-/-- If every solution of `S` in `H` kills one of two nontrivial elements `a`, `b` of `G_{R(S)}`,
-then for nonempty `Y` the surjection `G_{R(S)} ∗ F(Y) → G_{R(S')}` is not injective: it kills the
-commutator `[a, z b z⁻¹]`, `z ∈ Y`, which is not trivial in the free product. -/
+/-- If every solution of {lean}`S` in {lean}`H` kills one of two nontrivial elements {lean}`a`,
+{lean}`b` of $`G_{R(S)}`, then for nonempty {lean}`Y` the surjection
+$`G_{R(S)} * F(Y) \to G_{R(S')}` is not injective: it kills the commutator $`[a, z b z^{-1}]`,
+$`z \in Y`, which is not trivial in the free product. -/
 theorem not_injective_freeVarsHom_of_forall_eq_one_or_eq_one [Nonempty Y] {a b : CoordGroup ι S}
     (ha : a ≠ 1) (hb : b ≠ 1)
     (h : ∀ (v : X → H) (hv : v ∈ V ι S), evalGHom v hv a = 1 ∨ evalGHom v hv b = 1) :
@@ -513,7 +526,7 @@ section Commutator
 open FreeGroup
 open scoped commutatorElement
 
-/-- The system `[x, a] = [y, b] = [x, y] = 1` over the free group `F(a, b)`. -/
+/-- The system $`[x, a] = [y, b] = [x, y] = 1` over the free group $`F(a, b)`. -/
 private abbrev commutatorSystem : Set (GX (FreeGroup (Fin 2)) (Fin 2)) :=
   let x : GX (FreeGroup (Fin 2)) (Fin 2) := inr (of 0)
   let y : GX (FreeGroup (Fin 2)) (Fin 2) := inr (of 1)
@@ -524,17 +537,17 @@ private theorem mem_V_commutatorSystem {v : Fin 2 → FreeGroup (Fin 2)} :
       Commute (v 0) (of 0) ∧ Commute (v 1) (of 1) ∧ Commute (v 0) (v 1) := by
   simp [commutatorSystem, commutatorElement_eq_one_iff_commute]
 
-/-- Every solution of `[x, a] = [y, b] = [x, y] = 1` in `F(a, b)` has `x = 1` or `y = 1`. -/
+/-- Every solution of $`[x, a] = [y, b] = [x, y] = 1` in $`F(a, b)` has $`x = 1` or $`y = 1`. -/
 private theorem eq_one_or_eq_one_of_mem_V_commutatorSystem {v : Fin 2 → FreeGroup (Fin 2)}
     (hv : v ∈ V (.id _) commutatorSystem) : v 0 = 1 ∨ v 1 = 1 := by
   obtain ⟨h₀, h₁, h⟩ := mem_V_commutatorSystem.1 hv
   exact IsFreeGroup.isCommTransitive.eq_one_or_eq_one_of_not_commute
     (fun hab => absurd hab.eq (by decide)) h₀.symm h h₁
 
-/-- For the system `S = {[x, a], [y, b], [x, y]}` over the free group `F(a, b)` and one free
-variable `z`, the surjection `F_{R(S)} ∗ ⟨z⟩ → F_{R(S')}` is not injective: every solution has
-`x = 1` or `y = 1`, and the solutions `(a, 1)` and `(1, b)` show that `x` and `y` are not trivial
-in `F_{R(S)}`. -/
+/-- For the system $`S = \{[x, a], [y, b], [x, y]\}` over the free group $`F(a, b)` and one free
+variable $`z`, the surjection $`F_{R(S)} * \langle z\rangle \to F_{R(S')}` is not injective: every
+solution has $`x = 1` or $`y = 1`, and the solutions $`(a, 1)` and $`(1, b)` show that $`x` and $`y`
+are not trivial in $`F_{R(S)}`. -/
 theorem CoordGroup.not_injective_freeVarsHom_commutator :
     let x : GX (FreeGroup (Fin 2)) (Fin 2) := inr (of 0)
     let y : GX (FreeGroup (Fin 2)) (Fin 2) := inr (of 1)

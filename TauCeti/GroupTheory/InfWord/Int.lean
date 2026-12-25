@@ -9,38 +9,45 @@ public import Mathlib.Algebra.Order.Group.Int
 public import Mathlib.Order.SuccPred.Int
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import TauCeti.GroupTheory.InfWord.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℤ`-words are finite words
+# $`\mathbb{Z}`-words are finite words
 
-For `Λ = ℤ` an infinite word `w : [1, n] → X^{±1}` is a finite word in the letters `X^{±1}`. This
-file identifies `TauCeti.InfWord ℤ X` with `List (X × Bool)`, the type of words used by Mathlib's
-`FreeGroup X`, and shows that the identification matches concatenation with `++`, inversion with
-`FreeGroup.invRev`, and reducedness with `FreeGroup.IsReduced`. Hence the reduced `ℤ`-words are
-exactly the normal forms `FreeGroup.toWord g` of the elements `g` of the free group on `X`.
+For $`\Lambda = \mathbb{Z}` an infinite word $`w : [1, n] \to X^{\pm1}` is a finite word in the
+letters $`X^{\pm1}`. This file identifies {forward_lean}`TauCeti.InfWord ℤ X` with
+{forward_lean}`List (X × Bool)`, the type of words used by Mathlib's {forward_lean}`FreeGroup X`,
+and shows that the identification matches concatenation with {name}`List.append`, inversion with
+{name}`FreeGroup.invRev`, and reducedness with {name}`FreeGroup.IsReduced`. Hence the reduced
+$`\mathbb{Z}`-words are exactly the normal forms {name}`FreeGroup.toWord` $`g` of the elements $`g`
+of the free group on $`X`.
 
 ## Main definitions
 
-* `TauCeti.InfWord.ofList`, `TauCeti.InfWord.toList`: the `ℤ`-word spelled by a list, and the list
-  of letters of a `ℤ`-word.
-* `TauCeti.InfWord.equivList`: the bijection `InfWord ℤ X ≃ List (X × Bool)`.
+* {forward}`TauCeti.InfWord.ofList`, {forward}`TauCeti.InfWord.toList`: the $`\mathbb{Z}`-word
+  spelled by a list, and the list of letters of a $`\mathbb{Z}`-word.
+* {forward}`TauCeti.InfWord.equivList`: the bijection
+  {forward_lean (ns := TauCeti.InfWord)}`InfWord ℤ X ≃ List (X × Bool)`.
 
 ## Main results
 
-* `TauCeti.InfWord.ofList_append`, `TauCeti.InfWord.ofList_invRev`: the bijection is compatible
-  with concatenation and inversion.
-* `TauCeti.InfWord.ofList_take`, `TauCeti.InfWord.ofList_drop`: it is compatible with initial and
-  final segments.
-* `TauCeti.InfWord.isReduced_ofList`: a list is a reduced `ℤ`-word iff it is reduced in the sense
-  of `FreeGroup.IsReduced`.
-* `TauCeti.InfWord.isReduced_toList`: a `ℤ`-word is reduced iff its list of letters is reduced.
-* `TauCeti.InfWord.isReduced_iff_toList_mem_range_toWord`: the reduced `ℤ`-words are the words
-  `FreeGroup.toWord g`.
+* {forward}`TauCeti.InfWord.ofList_append`, {forward}`TauCeti.InfWord.ofList_invRev`: the bijection
+  is compatible with concatenation and inversion.
+* {forward}`TauCeti.InfWord.ofList_take`, {forward}`TauCeti.InfWord.ofList_drop`: it is compatible
+  with initial and final segments.
+* {forward}`TauCeti.InfWord.isReduced_ofList`: a list is a reduced $`\mathbb{Z}`-word iff it is
+  reduced in the sense of {name}`FreeGroup.IsReduced`.
+* {forward}`TauCeti.InfWord.isReduced_toList`: a $`\mathbb{Z}`-word is reduced iff its list of
+  letters is reduced.
+* {forward}`TauCeti.InfWord.isReduced_iff_toList_mem_range_toWord`: the reduced $`\mathbb{Z}`-words
+  are the words {name}`FreeGroup.toWord` $`g`.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.1.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.1.
 -/
 
 public section
@@ -51,8 +58,8 @@ namespace InfWord
 
 variable {X : Type*}
 
-/-- The `ℤ`-word spelled by a list of letters: its letter at the position `i + 1` is the `i`-th
-entry of the list. -/
+/-- The $`\mathbb{Z}`-word spelled by a list of letters: its letter at the position $`i + 1` is the
+$`i`-th entry of the list. -/
 def ofList (L : List (X × Bool)) : InfWord ℤ X where
   length := L.length
   letter n := if 0 < n then L[n.toNat - 1]? else none
@@ -77,7 +84,7 @@ theorem letter_ofList_natCast_add_one (L : List (X × Bool)) (i : ℕ) :
 theorem letter_ofList_one (L : List (X × Bool)) : (ofList L).letter 1 = L[0]? := by
   simpa using letter_ofList_natCast_add_one L 0
 
-/-- The list of letters of a `ℤ`-word. -/
+/-- The list of letters of a $`\mathbb{Z}`-word. -/
 def toList (w : InfWord ℤ X) : List (X × Bool) :=
   List.ofFn fun i : Fin w.length.toNat =>
     (w.letter (i + 1)).get ((w.isSome_letter _).2 (by omega))
@@ -106,7 +113,8 @@ theorem ofList_toList (w : InfWord ℤ X) : ofList w.toList = w := by
 theorem toList_ofList (L : List (X × Bool)) : (ofList L).toList = L :=
   List.ext_getElem? fun i => by rw [getElem?_toList, letter_ofList_natCast_add_one]
 
-/-- Words over `ℤ` are finite words: a `ℤ`-word is the same thing as the list of its letters. -/
+/-- Words over $`\mathbb{Z}` are finite words: a $`\mathbb{Z}`-word is the same thing as the list of
+its letters. -/
 def equivList : InfWord ℤ X ≃ List (X × Bool) where
   toFun := toList
   invFun := ofList
@@ -200,8 +208,8 @@ theorem ofList_take (L : List (X × Bool)) (k : ℕ) : ofList (L.take k) = (ofLi
 theorem ofList_drop (L : List (X × Bool)) (k : ℕ) : ofList (L.drop k) = (ofList L).drop k :=
   equivList.injective (by simp)
 
-/-- A list of letters is reduced as a `ℤ`-word exactly when it is a reduced word of the free
-group. -/
+/-- A list of letters is reduced as a $`\mathbb{Z}`-word exactly when it is a reduced word of the
+free group. -/
 @[simp]
 theorem isReduced_ofList {L : List (X × Bool)} : (ofList L).IsReduced ↔ FreeGroup.IsReduced L := by
   rw [FreeGroup.IsReduced, List.isChain_iff_getElem, isReduced_iff]
@@ -221,14 +229,14 @@ theorem isReduced_ofList {L : List (X × Bool)} : (ofList L).IsReduced ↔ FreeG
   obtain ⟨i, rfl⟩ : ∃ i : ℕ, n = i + 1 := ⟨(n - 1).toNat, by omega⟩
   exact (key i (by simp at hn; omega)).2 (h i (by simp at hn; omega))
 
-/-- The list of letters of a `ℤ`-word is a reduced word of the free group exactly when the
-`ℤ`-word is reduced. -/
+/-- The list of letters of a $`\mathbb{Z}`-word is a reduced word of the free group exactly when the
+$`\mathbb{Z}`-word is reduced. -/
 @[simp]
 theorem isReduced_toList {w : InfWord ℤ X} : FreeGroup.IsReduced w.toList ↔ w.IsReduced := by
   rw [← isReduced_ofList, ofList_toList]
 
-/-- For `Λ = ℤ` the reduced words are exactly the normal forms `FreeGroup.toWord` of the elements
-of the free group. -/
+/-- For $`\Lambda = \mathbb{Z}` the reduced words are exactly the normal forms
+{name}`FreeGroup.toWord` of the elements of the free group. -/
 theorem isReduced_iff_toList_mem_range_toWord [DecidableEq X] {w : InfWord ℤ X} :
     w.IsReduced ↔ w.toList ∈ Set.range (FreeGroup.toWord (α := X)) := by
   rw [← isReduced_toList]

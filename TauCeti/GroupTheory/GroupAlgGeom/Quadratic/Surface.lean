@@ -8,52 +8,56 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
 public import TauCeti.GroupTheory.SurfaceGroup.Basic
 import TauCeti.GroupTheory.SurfaceGroup.LowGenus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of standard quadratic equations as homomorphisms of surface groups
 
-The left side of a standard quadratic equation over a group `G` is a surface word. With the
-commutator convention `[x, y] = x⁻¹ y⁻¹ x y`, the words `∏ᵢ [xᵢ, yᵢ]` and `∏ᵢ xᵢ²` of the
-equations of types (1) and (3) are the relators of the closed surface groups `S⁺(n, 0)` and
-`S⁻(n, 0)` at the variables, and the words `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` and
-`∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` of the types (2) and (4) are the relators of `S⁺(n, m + 1)` and
-`S⁻(n, m + 1)` in which the peripheral generators are replaced by the conjugates `zⱼ⁻¹ cⱼ zⱼ` of
-the coefficients and by the constant `d`: the surface of the equation has one boundary component
-for each coefficient.
+The left side of a standard quadratic equation over a group $`G` is a surface word. With the
+commutator convention $`[x, y] = x^{-1} y^{-1} x y`, the words $`\prod_i [x_i, y_i]` and
+$`\prod_i x_i^2` of the equations of types (1) and (3) are the relators of the closed surface groups
+$`S^+(n, 0)` and $`S^-(n, 0)` at the variables, and the words
+$`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d` and $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d` of
+the types (2) and (4) are the relators of $`S^+(n, m + 1)` and $`S^-(n, m + 1)` in which the
+peripheral generators are replaced by the conjugates $`z_j^{-1} c_j z_j` of the coefficients and by
+the constant $`d`: the surface of the equation has one boundary component for each coefficient.
 
-Consequently a solution of a standard quadratic equation in a group `H` over `ι : G →* H` is a
-homomorphism from the surface group of the equation to `H`. For the types (1) and (3) every
-homomorphism `S⁺(n, 0) →* H`, respectively `S⁻(n, 0) →* H`, arises from a solution. For the types
-(2) and (4) the homomorphisms arising from solutions are those sending the first `m` peripheral
-elements to conjugates of the coefficients `ι (cⱼ)` and the last one to `ι d`.
+Consequently a solution of a standard quadratic equation in a group $`H` over a monoid homomorphism
+$`\iota` from $`G` to $`H` is a homomorphism from the surface group of the equation to $`H`. For the
+types (1) and (3) every homomorphism from $`S^+(n, 0)` to $`H`, respectively from $`S^-(n, 0)` to
+$`H`, arises from a solution. For the types (2) and (4) the homomorphisms arising from solutions are
+those sending the first $`m` peripheral elements to conjugates of the coefficients $`\iota (c_j)`
+and the last one to $`\iota d`.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomOrientable`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomNonorientable`: the homomorphism
-  `S⁺(n, 0) →* H`, respectively `S⁻(n, 0) →* H`, of a solution of an equation of type (1),
-  respectively (3).
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomOrientableCoeff`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomNonorientableCoeff`: the homomorphism
-  `S⁺(n, m + 1) →* H`, respectively `S⁻(n, m + 1) →* H`, of a solution of an equation of type (2),
-  respectively (4).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomOrientable`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomNonorientable`: the homomorphism from
+  $`S^+(n, 0)` to $`H`, respectively from $`S^-(n, 0)` to $`H`, of a solution of an equation of type
+  (1), respectively (3).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomOrientableCoeff`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.surfaceHomNonorientableCoeff`: the homomorphism
+  from $`S^+(n, m + 1)` to $`H`, respectively from $`S^-(n, m + 1)` to $`H`, of a solution of an
+  equation of type (2), respectively (4).
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_orientable` and its three analogues: the left
-  side of a standard quadratic equation is a surface word in `G[X]`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.eval_toWord_orientable` and its three analogues: the
-  value of a standard quadratic equation at a point is a surface word.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_surfaceHomOrientable_eq` and its three
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_orientable` and its three analogues: the
+  left side of a standard quadratic equation is a surface word in $`G[X]`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.eval_toWord_orientable` and its three analogues:
+  the value of a standard quadratic equation at a point is a surface word.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_surfaceHomOrientable_eq` and its three
   analogues: the homomorphisms of surface groups that arise from solutions.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.mem_V_orientable_one_iff`: the solutions of the torus
-  equation `[x, y] = 1` are the commuting pairs.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.mem_V_orientable_one_iff`: the solutions of the
+  torus equation $`[x, y] = 1` are the commuting pairs.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definitions 3 and 4.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1.
 -/
 
@@ -72,17 +76,17 @@ variable {n m : ℕ} {x y : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d 
 
 section Words
 
-/-- The left side `∏ᵢ [xᵢ, yᵢ]` of a standard quadratic equation of type (1) is the relator of
-the closed orientable surface group `S⁺(n, 0)` at the variables. -/
+/-- The left side $`\prod_i [x_i, y_i]` of a standard quadratic equation of type (1) is the relator
+of the closed orientable surface group $`S^+(n, 0)` at the variables. -/
 theorem toWord_orientable (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     (orientable (G := G) n hn x y inj).toWord =
       orientableWord (fun i => inr (FreeGroup.of (x i))) (fun i => inr (FreeGroup.of (y i)))
         Fin.elim0 := by
   simp [toWord_def, orientableWord_def, commutatorElement_def]
 
-/-- The left side `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` of a standard quadratic equation of type (2) is
-the relator of the orientable surface group `S⁺(n, m + 1)` at the variables, the conjugates
-`zⱼ⁻¹ cⱼ zⱼ` of the coefficients and the constant `d`. -/
+/-- The left side $`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d` of a standard quadratic equation
+of type (2) is the relator of the orientable surface group $`S^+(n, m + 1)` at the variables, the
+conjugates $`z_j^{-1} c_j z_j` of the coefficients and the constant {lean}`d`. -/
 theorem toWord_orientableCoeff (hnm : 0 < n + m) (inj : (Sum.elim (Sum.elim x y) z).Injective)
     (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
     (orientableCoeff n m hnm x y z inj c hc d hd).toWord =
@@ -93,16 +97,16 @@ theorem toWord_orientableCoeff (hnm : 0 < n + m) (inj : (Sum.elim (Sum.elim x y)
   rw [toWord_def, orientableWord_def, List.ofFn_succ', List.prod_concat]
   simp [commutatorElement_def, mul_assoc]
 
-/-- The left side `∏ᵢ xᵢ²` of a standard quadratic equation of type (3) is the relator of the
-closed nonorientable surface group `S⁻(n, 0)` at the variables. -/
+/-- The left side $`\prod_i x_i^2` of a standard quadratic equation of type (3) is the relator of
+the closed nonorientable surface group $`S^-(n, 0)` at the variables. -/
 theorem toWord_nonorientable {x : Fin n → X} (hn : 0 < n) (inj : x.Injective) :
     (nonorientable (G := G) n hn x inj).toWord =
       nonorientableWord (fun i => inr (FreeGroup.of (x i))) Fin.elim0 := by
   simp [toWord_def, nonorientableWord_def]
 
-/-- The left side `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` of a standard quadratic equation of type (4) is the
-relator of the nonorientable surface group `S⁻(n, m + 1)` at the variables, the conjugates
-`zⱼ⁻¹ cⱼ zⱼ` of the coefficients and the constant `d`. -/
+/-- The left side $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d` of a standard quadratic equation of
+type (4) is the relator of the nonorientable surface group $`S^-(n, m + 1)` at the variables, the
+conjugates $`z_j^{-1} c_j z_j` of the coefficients and the constant {lean}`d`. -/
 theorem toWord_nonorientableCoeff {x : Fin n → X} (hn : 0 < n) (inj : (Sum.elim x z).Injective)
     (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
     (nonorientableCoeff n m hn x z inj c hc d hd).toWord =
@@ -115,8 +119,8 @@ theorem toWord_nonorientableCoeff {x : Fin n → X} (hn : 0 < n) (inj : (Sum.eli
 
 variable (ι : G →* H) (v : X → H)
 
-/-- The value of `∏ᵢ [xᵢ, yᵢ]` at a point `v` is the surface word of `S⁺(n, 0)` at the values of
-the variables. -/
+/-- The value of $`\prod_i [x_i, y_i]` at a point {lean}`v` is the surface word of $`S^+(n, 0)` at
+the values of the variables. -/
 @[simp]
 theorem eval_toWord_orientable (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     eval ι v (orientable n hn x y inj).toWord =
@@ -124,9 +128,9 @@ theorem eval_toWord_orientable (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
   rw [toWord_orientable, map_orientableWord]
   simp [Subsingleton.elim (fun j : Fin 0 => eval ι v (Fin.elim0 j)) Fin.elim0]
 
-/-- The value of `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` at a point `v` is the surface word of
-`S⁺(n, m + 1)` at the values of the variables, the conjugates of the coefficients and the
-constant. -/
+/-- The value of $`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d` at a point {lean}`v` is the
+surface word of $`S^+(n, m + 1)` at the values of the variables, the conjugates of the coefficients
+and the constant. -/
 @[simp]
 theorem eval_toWord_orientableCoeff (hnm : 0 < n + m)
     (inj : (Sum.elim (Sum.elim x y) z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
@@ -139,8 +143,8 @@ theorem eval_toWord_orientableCoeff (hnm : 0 < n + m)
   ext j
   induction j using Fin.lastCases <;> simp
 
-/-- The value of `∏ᵢ xᵢ²` at a point `v` is the surface word of `S⁻(n, 0)` at the values of the
-variables. -/
+/-- The value of $`\prod_i x_i^2` at a point {lean}`v` is the surface word of $`S^-(n, 0)` at the
+values of the variables. -/
 @[simp]
 theorem eval_toWord_nonorientable {x : Fin n → X} (hn : 0 < n) (inj : x.Injective) :
     eval ι v (nonorientable n hn x inj).toWord =
@@ -148,8 +152,9 @@ theorem eval_toWord_nonorientable {x : Fin n → X} (hn : 0 < n) (inj : x.Inject
   rw [toWord_nonorientable, map_nonorientableWord]
   simp [Subsingleton.elim (fun j : Fin 0 => eval ι v (Fin.elim0 j)) Fin.elim0]
 
-/-- The value of `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d` at a point `v` is the surface word of `S⁻(n, m + 1)` at
-the values of the variables, the conjugates of the coefficients and the constant. -/
+/-- The value of $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d` at a point {lean}`v` is the surface
+word of $`S^-(n, m + 1)` at the values of the variables, the conjugates of the coefficients and the
+constant. -/
 @[simp]
 theorem eval_toWord_nonorientableCoeff {x : Fin n → X} (hn : 0 < n)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
@@ -174,9 +179,9 @@ section Orientable
 
 variable {hn : 0 < n} {inj : (Sum.elim x y).Injective}
 
-/-- A solution `v` of the standard quadratic equation `∏ᵢ [xᵢ, yᵢ] = 1` of type (1) is a
-homomorphism from the closed orientable surface group `S⁺(n, 0)`, sending `aᵢ` and `bᵢ` to the
-values of `xᵢ` and `yᵢ`. -/
+/-- A solution {lean}`v` of the standard quadratic equation $`\prod_i [x_i, y_i] = 1` of type (1) is
+a homomorphism from the closed orientable surface group $`S^+(n, 0)`, sending $`a_i` and $`b_i` to
+the values of $`x_i` and $`y_i`. -/
 def surfaceHomOrientable (hv : v ∈ V ι {(orientable n hn x y inj).toWord}) :
     Orientable n 0 →* H :=
   Orientable.lift (fun i => v (x i)) (fun i => v (y i)) Fin.elim0 (by simpa using hv)
@@ -192,8 +197,8 @@ theorem surfaceHomOrientable_b (hv : v ∈ V ι {(orientable n hn x y inj).toWor
   Orientable.lift_b ..
 
 variable (ι hn inj) in
-/-- Every homomorphism from the closed orientable surface group `S⁺(n, 0)` is the homomorphism of
-a solution of the standard quadratic equation `∏ᵢ [xᵢ, yᵢ] = 1`. -/
+/-- Every homomorphism from the closed orientable surface group $`S^+(n, 0)` is the homomorphism of
+a solution of the standard quadratic equation $`\prod_i [x_i, y_i] = 1`. -/
 theorem exists_surfaceHomOrientable_eq (f : Orientable n 0 →* H) :
     ∃ (v : X → H) (hv : v ∈ V ι {(orientable n hn x y inj).toWord}),
       surfaceHomOrientable hv = f := by
@@ -210,7 +215,7 @@ theorem exists_surfaceHomOrientable_eq (f : Orientable n 0 →* H) :
     · simp [hy]
     · exact i.elim0
 
-/-- The solutions of the torus equation `[x, y] = 1` are the commuting pairs. -/
+/-- The solutions of the torus equation $`[x, y] = 1` are the commuting pairs. -/
 theorem mem_V_orientable_one_iff {x y : Fin 1 → X} {inj : (Sum.elim x y).Injective} :
     v ∈ V ι {(orientable 1 one_pos x y inj).toWord} ↔ Commute (v (x 0)) (v (y 0)) := by
   refine ⟨fun hv => ?_, fun h => ?_⟩
@@ -225,10 +230,12 @@ section OrientableCoeff
 variable {hnm : 0 < n + m} {inj : (Sum.elim (Sum.elim x y) z).Injective} {hc : ∀ j, c j ≠ 1}
   {hd : d ≠ 1}
 
-/-- A solution `v` of the standard quadratic equation `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of
-type (2) is a homomorphism from the orientable surface group `S⁺(n, m + 1)`, sending `aᵢ` and `bᵢ`
-to the values of `xᵢ` and `yᵢ`, the first `m` peripheral elements to the conjugates
-`zⱼ⁻¹ cⱼ zⱼ` of the coefficients and the last peripheral element to the constant `d`. -/
+/-- A solution {lean}`v` of the standard quadratic equation
+$`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d = 1` of type (2) is a homomorphism from the
+orientable surface group $`S^+(n, m + 1)`, sending $`a_i` and $`b_i` to the values of $`x_i` and
+$`y_i`, the first {lean}`m` peripheral elements to the conjugates $`z_j^{-1} c_j z_j` of the
+coefficients and the last peripheral element to the constant {lean}`d`.
+-/
 def surfaceHomOrientableCoeff
     (hv : v ∈ V ι {(orientableCoeff n m hnm x y z inj c hc d hd).toWord}) :
     Orientable n (m + 1) →* H :=
@@ -262,10 +269,10 @@ theorem surfaceHomOrientableCoeff_peripheral_last
   simp [surfaceHomOrientableCoeff]
 
 variable (hnm inj hc hd) in
-/-- A homomorphism from the orientable surface group `S⁺(n, m + 1)` is the homomorphism of a
-solution of the standard quadratic equation `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` as soon as it sends
-the first `m` peripheral elements to conjugates of the coefficients `cⱼ` and the last one to the
-constant `d`. -/
+/-- A homomorphism from the orientable surface group $`S^+(n, m + 1)` is the homomorphism of a
+solution of the standard quadratic equation $`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d = 1` as
+soon as it sends the first {lean}`m` peripheral elements to conjugates of the coefficients $`c_j`
+and the last one to the constant {lean}`d`. -/
 theorem exists_surfaceHomOrientableCoeff_eq (f : Orientable n (m + 1) →* H) (t : Fin m → H)
     (ht : ∀ j, f (Orientable.peripheral n (m + 1) j.castSucc) = (t j)⁻¹ * ι (c j) * t j)
     (hf : f (Orientable.peripheral n (m + 1) (Fin.last m)) = ι d) :
@@ -298,8 +305,9 @@ section Nonorientable
 
 variable {x : Fin n → X} {hn : 0 < n} {inj : x.Injective}
 
-/-- A solution `v` of the standard quadratic equation `∏ᵢ xᵢ² = 1` of type (3) is a homomorphism
-from the closed nonorientable surface group `S⁻(n, 0)`, sending `cᵢ` to the value of `xᵢ`. -/
+/-- A solution {lean}`v` of the standard quadratic equation $`\prod_i x_i^2 = 1` of type (3) is a
+homomorphism from the closed nonorientable surface group $`S^-(n, 0)`, sending $`c_i` to the value
+of $`x_i`. -/
 def surfaceHomNonorientable (hv : v ∈ V ι {(nonorientable n hn x inj).toWord}) :
     Nonorientable n 0 →* H :=
   Nonorientable.lift (fun i => v (x i)) Fin.elim0 (by simpa using hv)
@@ -310,8 +318,8 @@ theorem surfaceHomNonorientable_c (hv : v ∈ V ι {(nonorientable n hn x inj).t
   Nonorientable.lift_c ..
 
 variable (ι hn inj) in
-/-- Every homomorphism from the closed nonorientable surface group `S⁻(n, 0)` is the homomorphism
-of a solution of the standard quadratic equation `∏ᵢ xᵢ² = 1`. -/
+/-- Every homomorphism from the closed nonorientable surface group $`S^-(n, 0)` is the homomorphism
+of a solution of the standard quadratic equation $`\prod_i x_i^2 = 1`. -/
 theorem exists_surfaceHomNonorientable_eq (f : Nonorientable n 0 →* H) :
     ∃ (v : X → H) (hv : v ∈ V ι {(nonorientable n hn x inj).toWord}),
       surfaceHomNonorientable hv = f := by
@@ -332,10 +340,11 @@ section NonorientableCoeff
 variable {x : Fin n → X} {hn : 0 < n} {inj : (Sum.elim x z).Injective} {hc : ∀ j, c j ≠ 1}
   {hd : d ≠ 1}
 
-/-- A solution `v` of the standard quadratic equation `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of type (4) is
-a homomorphism from the nonorientable surface group `S⁻(n, m + 1)`, sending `cᵢ` to the value of
-`xᵢ`, the first `m` peripheral elements to the conjugates `zⱼ⁻¹ cⱼ zⱼ` of the coefficients and the
-last peripheral element to the constant `d`. -/
+/-- A solution {lean}`v` of the standard quadratic equation
+$`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d = 1` of type (4) is a homomorphism from the nonorientable
+surface group $`S^-(n, m + 1)`, sending $`c_i` to the value of $`x_i`, the first {lean}`m`
+peripheral elements to the conjugates $`z_j^{-1} c_j z_j` of the coefficients and the last
+peripheral element to the constant {lean}`d`. -/
 def surfaceHomNonorientableCoeff
     (hv : v ∈ V ι {(nonorientableCoeff n m hn x z inj c hc d hd).toWord}) :
     Nonorientable n (m + 1) →* H :=
@@ -363,10 +372,10 @@ theorem surfaceHomNonorientableCoeff_peripheral_last
   simp [surfaceHomNonorientableCoeff]
 
 variable (hn inj hc hd) in
-/-- A homomorphism from the nonorientable surface group `S⁻(n, m + 1)` is the homomorphism of a
-solution of the standard quadratic equation `∏ᵢ xᵢ² ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` as soon as it sends the
-first `m` peripheral elements to conjugates of the coefficients `cⱼ` and the last one to the
-constant `d`. -/
+/-- A homomorphism from the nonorientable surface group $`S^-(n, m + 1)` is the homomorphism of a
+solution of the standard quadratic equation $`\prod_i x_i^2 \prod_j z_j^{-1} c_j z_j d = 1` as soon
+as it sends the first {lean}`m` peripheral elements to conjugates of the coefficients $`c_j` and the
+last one to the constant {lean}`d`. -/
 theorem exists_surfaceHomNonorientableCoeff_eq (f : Nonorientable n (m + 1) →* H) (t : Fin m → H)
     (ht : ∀ j, f (Nonorientable.peripheral n (m + 1) j.castSucc) = (t j)⁻¹ * ι (c j) * t j)
     (hf : f (Nonorientable.peripheral n (m + 1) (Fin.last m)) = ι d) :

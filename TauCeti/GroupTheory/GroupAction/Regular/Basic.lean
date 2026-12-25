@@ -11,56 +11,64 @@ public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Algebra.Group.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular actions
 
-An action is *regular* when it is transitive and free: `MulAction.IsPretransitive N Ω` together
-with `IsCancelSMul N Ω`. For a regular action and a base point `a`, the orbit map `n ↦ n • a` is a
-bijection from `N` to `Ω`, which identifies the action with `N` acting on itself by left
-multiplication. Every action on the empty type is regular, which is why the bijection takes a base
+An action is _regular_ when it is transitive and free: {name}`MulAction.IsPretransitive` for N
+acting on Ω together with $`\operatorname{IsCancelSMul}(N, \Omega)`. For a regular action and a base
+point $`a`, the orbit map $`n \mapsto n \cdot a` is a bijection from $`N` to $`\Omega`, which
+identifies the action with $`N` acting on itself by left multiplication. Every action on the empty
+type is regular, which is why the bijection takes a base point.
+
+A regular subgroup $`N` of a group $`G` acting on $`\Omega` is a complement of every point
+stabilizer: each $`g : G` is a unique product $`n \cdot h` with $`n \in N` and $`h` fixing the base
 point.
 
-A regular subgroup `N` of a group `G` acting on `Ω` is a complement of every point stabilizer: each
-`g : G` is a unique product `n * h` with `n ∈ N` and `h` fixing the base point.
-
 The order of a group acting freely divides the degree by
-`MulAction.natCard_dvd_natCard_of_isCancelSMul`, freeness passes to subgroups by
-`IsCancelSMul.of_le`, and transitivity ascends along group inclusions by
-`MulAction.IsPretransitive.of_compHom`.
+{name (scope := "TauCeti.GroupTheory.GroupAction.Free")}`MulAction.natCard_dvd_natCard_of_isCancelSMul`,
+freeness passes to subgroups by
+{name (scope := "TauCeti.GroupTheory.GroupAction.Free")}`IsCancelSMul.of_le`, and transitivity
+ascends along group inclusions by {name}`MulAction.IsPretransitive.of_compHom`.
 
 ## Main definitions
 
-* `MulAction.regularEquiv`: the base-point bijection `N ≃ Ω`, `n ↦ n • a`, of a regular action.
+* {forward}`MulAction.regularEquiv`: the base-point bijection $`N \simeq \Omega`,
+  $`n \mapsto n \cdot a`, of a regular action.
 
 ## Main results
 
-* `MulAction.regularEquiv_apply`, `MulAction.regularEquiv_symm_apply_eq_iff`: the base-point
-  bijection is the orbit map, and its inverse sends `b` to the unique `n` with `n • a = b`.
-* `MulAction.regularEquiv_mul`, `MulAction.regularEquiv_symm_apply_smul_eq_mul`: the bijection and
-  its inverse intertwine left multiplication with the action.
-* `MulAction.regularEquiv_smul_base`, `MulAction.regularEquiv_smul_base_symm_apply`: moving the
-  base point by `m` multiplies coordinates on the right by `m⁻¹`.
-* `MulAction.smul_regularEquiv_of_mem_stabilizer`,
-  `MulAction.regularEquiv_symm_apply_smul_of_mem_stabilizer`: an element `g` fixing the base point
-  of a regular normal subgroup acts on coordinates by conjugation.
-* `MulAction.natCard_eq_of_regular`, `MulAction.enatCard_eq_of_regular`: the order of a group
-  acting regularly on a nonempty set is the degree, as a natural number and as an extended natural
-  number.
-* `MulAction.isPretransitive_of_natCard_eq`, `MulAction.isCancelSMul_of_natCard_eq`: for a finite
-  set acted on by a monoid of the same order, freeness gives transitivity and transitivity gives
-  freeness.
-* `MulAction.isCancelSMul_of_isMulCommutative`: a faithful transitive action of a commutative
-  semigroup is regular.
-* `Subgroup.isComplement'_stabilizer_of_regular`,
-  `Subgroup.natCard_mul_natCard_stabilizer_of_regular`: a regular subgroup is a complement of each
-  point stabilizer, so the product of their orders is the order of the group.
+* {forward}`MulAction.regularEquiv_apply`, {forward}`MulAction.regularEquiv_symm_apply_eq_iff`: the
+  base-point bijection is the orbit map, and its inverse sends $`b` to the unique $`n` with
+  $`n \cdot a = b`.
+* {forward}`MulAction.regularEquiv_mul`, {forward}`MulAction.regularEquiv_symm_apply_smul_eq_mul`:
+  the bijection and its inverse intertwine left multiplication with the action.
+* {forward}`MulAction.regularEquiv_smul_base`,
+  {forward}`MulAction.regularEquiv_smul_base_symm_apply`: moving the base point by $`m` multiplies
+  coordinates on the right by $`m^{-1}`.
+* {forward}`MulAction.smul_regularEquiv_of_mem_stabilizer`,
+  {forward}`MulAction.regularEquiv_symm_apply_smul_of_mem_stabilizer`: an element $`g` fixing the
+  base point of a regular normal subgroup acts on coordinates by conjugation.
+* {forward}`MulAction.natCard_eq_of_regular`, {forward}`MulAction.enatCard_eq_of_regular`: the order
+  of a group acting regularly on a nonempty set is the degree, as a natural number and as an
+  extended natural number.
+* {forward}`MulAction.isPretransitive_of_natCard_eq`,
+  {forward}`MulAction.isCancelSMul_of_natCard_eq`: for a finite set acted on by a monoid of the same
+  order, freeness gives transitivity and transitivity gives freeness.
+* {forward}`MulAction.isCancelSMul_of_isMulCommutative`: a faithful transitive action of a
+  commutative semigroup is regular.
+* {forward}`Subgroup.isComplement'_stabilizer_of_regular`,
+  {forward}`Subgroup.natCard_mul_natCard_stabilizer_of_regular`: a regular subgroup is a complement
+  of each point stabilizer, so the product of their orders is the order of the group.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7, for regular normal subgroups and their complements.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16 and §7.2, for the complement of a regular normal subgroup.
 -/
 
@@ -72,7 +80,7 @@ section BasePoint
 
 variable (N : Type*) {Ω : Type*} [SMul N Ω] [IsPretransitive N Ω] [IsCancelSMul N Ω]
 
-/-- The base-point bijection of a regular action sends `n` to `n • a`. -/
+/-- The base-point bijection of a regular action sends $`n` to $`n \cdot a`. -/
 noncomputable def regularEquiv (a : Ω) : N ≃ Ω :=
   Equiv.ofBijective (· • a)
     ⟨fun m n ↦ IsCancelSMul.right_cancel m n a, exists_smul_eq N a⟩
@@ -82,7 +90,8 @@ variable {N}
 /-- The base-point bijection is the orbit map. -/
 @[simp] theorem regularEquiv_apply (a : Ω) (n : N) : regularEquiv N a n = n • a := (rfl)
 
-/-- The inverse of the base-point bijection selects the unique element carrying `a` to `b`. -/
+/-- The inverse of the base-point bijection selects the unique element carrying {lean}`a` to
+{lean}`b`. -/
 theorem regularEquiv_symm_apply_eq_iff {a b : Ω} {n : N} :
     (regularEquiv N a).symm b = n ↔ n • a = b := by
   rw [Equiv.symm_apply_eq, regularEquiv_apply, eq_comm]
@@ -103,7 +112,7 @@ theorem natCard_eq_of_regular (a : Ω) : Nat.card N = Nat.card Ω :=
   Nat.card_congr (regularEquiv N a)
 
 /-- In a regular action with a base point the order equals the degree, as extended natural numbers:
-this includes the infinite case, where `natCard_eq_of_regular` says `0 = 0`. -/
+this includes the infinite case, where {name}`natCard_eq_of_regular` says $`0 = 0`. -/
 theorem enatCard_eq_of_regular (a : Ω) : ENat.card N = ENat.card Ω :=
   ENat.card_congr (regularEquiv N a)
 
@@ -181,15 +190,15 @@ theorem isCancelSMul_of_isMulCommutative [Semigroup G] [SemigroupAction G Ω]
 
 variable [Group G] [MulAction G Ω]
 
-/-- Translating the base point by `m` multiplies the coordinate of a point on the right by
-`m⁻¹`. -/
+/-- Translating the base point by {lean}`m` multiplies the coordinate of a point on the right by
+$`m^{-1}`. -/
 theorem regularEquiv_smul_base_symm_apply [IsPretransitive G Ω] [IsCancelSMul G Ω] (a b : Ω)
     (m : G) : (regularEquiv G (m • a)).symm b = (regularEquiv G a).symm b * m⁻¹ := by
   rw [regularEquiv_symm_apply_eq_iff, mul_smul, inv_smul_smul, regularEquiv_symm_smul]
 
-/-- For a normal subgroup `N` of `G` acting regularly on `Ω`, an element `g` of `G` fixing the
-base point `a` acts on the coordinates of a point by conjugation: it sends `n • a` to
-`(g * n * g⁻¹) • a`. -/
+/-- For a normal subgroup {lean}`N` of {lean}`G` acting regularly on {lean}`Ω`, an element {lean}`g`
+of {lean}`G` fixing the base point {lean}`a` acts on the coordinates of a point by conjugation: it
+sends $`n \cdot a` to $`(g \cdot n \cdot g^{-1}) \cdot a`. -/
 theorem smul_regularEquiv_of_mem_stabilizer {N : Subgroup G} [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] {a : Ω} {g : G} (hg : g ∈ stabilizer G a) (n : N) :
     g • regularEquiv N a n = regularEquiv N a (MulAut.conjNormal g n) := by
@@ -197,17 +206,18 @@ theorem smul_regularEquiv_of_mem_stabilizer {N : Subgroup G} [N.Normal] [IsPretr
     MulAut.conjNormal_apply, TauCeti.smul_smul_eq_mul_mul_inv_smul_smul,
     mem_stabilizer_iff.mp hg]
 
-/-- For a normal subgroup `N` of `G` acting regularly on `Ω`, an element `g` of `G` fixing the
-base point `a` conjugates the coordinate of a point: the coordinate of `g • b` is `g * n * g⁻¹`,
-where `n` is the coordinate of `b`. -/
+/-- For a normal subgroup {lean}`N` of {lean}`G` acting regularly on {lean}`Ω`, an element {lean}`g`
+of {lean}`G` fixing the base point {lean}`a` conjugates the coordinate of a point: the coordinate of
+$`g \cdot b` is $`g \cdot n \cdot g^{-1}`, where $`n` is the coordinate of {lean}`b`. -/
 theorem regularEquiv_symm_apply_smul_of_mem_stabilizer {N : Subgroup G} [N.Normal]
     [IsPretransitive N Ω] [IsCancelSMul N Ω] {a : Ω} {g : G} (hg : g ∈ stabilizer G a) (b : Ω) :
     (regularEquiv N a).symm (g • b) = MulAut.conjNormal g ((regularEquiv N a).symm b) := by
   rw [Equiv.symm_apply_eq, ← smul_regularEquiv_of_mem_stabilizer hg, Equiv.apply_symm_apply]
 
-/-- For a normal subgroup `N` of `G` acting regularly on `Ω`, every element `g` of `G` carries
-`n • b` to `(g * n * g⁻¹) • g • b`: the coordinate of `g • n • b` is `g * n * g⁻¹` times the
-coordinate of `g • b`. -/
+/-- For a normal subgroup {lean}`N` of {lean}`G` acting regularly on {lean}`Ω`, every element
+{lean}`g` of {lean}`G` carries $`n \cdot b` to $`(g \cdot n \cdot g^{-1}) \cdot g \cdot b`: the
+coordinate of $`g \cdot n \cdot b` is $`g \cdot n \cdot g^{-1}` times the coordinate of
+$`g \cdot b`. -/
 theorem regularEquiv_symm_apply_smul_smul {N : Subgroup G} [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] (a b : Ω) (g : G) (n : N) :
     (regularEquiv N a).symm (g • n • b) =

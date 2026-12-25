@@ -8,23 +8,27 @@ module
 public import TauCeti.GroupTheory.GeneratingVector.Signature
 public import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presented signature groups
 
-The standard orbifold group `SignatureGroup σ` has presentation
-`⟨a_i, b_i, c_j | c_j ^ m_j, ∏ ⁅a_i, b_i⁆ ∏ c_j⟩`. Its universal property
-`SignatureGroup.homEquiv` identifies homomorphisms to any group with tuples satisfying those
-relations. For finite targets, the surjective maps whose peripheral images have the prescribed
-exact orders give generating vectors for surface actions of signature `σ`.
-In genus zero, `SignatureGroup.lift_C_castLE_surjective_of_h_eq_zero` drops the last peripheral
-generator.
+The standard orbifold group {forward_lean (ns := TauCeti.SignatureGroup.HomTuple)}`SignatureGroup σ`
+has presentation $`\langle a_i, b_i, c_j \mid c_j^{m_j}, \prod_i [a_i, b_i] \prod_j c_j \rangle`.
+Its universal property {forward (full := TauCeti.SignatureGroup.homEquiv)}`SignatureGroup.homEquiv`
+identifies homomorphisms to any group with tuples satisfying those relations. For finite targets,
+the surjective maps whose peripheral images have the prescribed exact orders give generating vectors
+for surface actions of signature $`\sigma`. In genus zero,
+{forward (full := TauCeti.SignatureGroup.lift_C_castLE_surjective_of_h_eq_zero)}`SignatureGroup.lift_C_castLE_surjective_of_h_eq_zero`
+drops the last peripheral generator.
 
 ## References
 
-* T. Breuer, *Characters and Automorphism Groups of Compact Riemann Surfaces*,
+* T. Breuer, _Characters and Automorphism Groups of Compact Riemann Surfaces_,
   Theorem 3.2 and §3.3.
-* S. A. Broughton, *Classifying finite group actions on surfaces of low genus*, §§1–2.
+* S. A. Broughton, _Classifying finite group actions on surfaces of low genus_, §§1–2.
 -/
 
 public section
@@ -53,36 +57,37 @@ def signatureRelators (σ : Signature) : Set (FreeGroup (Fin σ.h ⊕ Fin σ.h �
         (List.ofFn fun j : Fin σ.r ↦ FreeGroup.of (Sum.inr (Sum.inr j))).prod :=
   Iff.rfl
 
-/-- The group presented by the handle and peripheral generators of `σ` and
-the relations in `signatureRelators σ`. -/
+/-- The group presented by the handle and peripheral generators of {lean}`σ` and
+the relations in {lean}`signatureRelators σ`. -/
 abbrev SignatureGroup (σ : Signature) : Type := PresentedGroup (signatureRelators σ)
 
 namespace SignatureGroup
 
 variable {σ : Signature}
 
-/-- The first generator of handle `i` in the signature group. -/
+/-- The first generator of handle {lean}`i` in the signature group. -/
 def A (i : Fin σ.h) : SignatureGroup σ := PresentedGroup.of (Sum.inl i)
 
-/-- The second generator of handle `i` in the signature group. -/
+/-- The second generator of handle {lean}`i` in the signature group. -/
 def B (i : Fin σ.h) : SignatureGroup σ := PresentedGroup.of (Sum.inr (Sum.inl i))
 
-/-- The peripheral generator at branch point `j` in the signature group. -/
+/-- The peripheral generator at branch point {lean}`j` in the signature group. -/
 def C (j : Fin σ.r) : SignatureGroup σ := PresentedGroup.of (Sum.inr (Sum.inr j))
 
-/-- The generator from the first handle summand is `A i`. -/
+/-- The generator from the first handle summand is {lean}`A i`. -/
 @[simp] theorem of_inl (i : Fin σ.h) :
     PresentedGroup.of (rels := signatureRelators σ) (Sum.inl i) = A i := (rfl)
 
-/-- The generator from the second handle summand is `B i`. -/
+/-- The generator from the second handle summand is {lean}`B i`. -/
 @[simp] theorem of_inr_inl (i : Fin σ.h) :
     PresentedGroup.of (rels := signatureRelators σ) (Sum.inr (Sum.inl i)) = B i := (rfl)
 
-/-- The generator from the peripheral summand is `C j`. -/
+/-- The generator from the peripheral summand is {lean}`C j`. -/
 @[simp] theorem of_inr_inr (j : Fin σ.r) :
     PresentedGroup.of (rels := signatureRelators σ) (Sum.inr (Sum.inr j)) = C j := (rfl)
 
-/-- The peripheral generator `C j` satisfies the power relation prescribed by `σ.m j`. -/
+/-- The peripheral generator {lean}`C j` satisfies the power relation prescribed by {lean}`σ.m j`.
+-/
 @[simp] theorem C_pow (j : Fin σ.r) : C j ^ σ.m j = 1 := by
   have h := PresentedGroup.one_of_mem (rels := signatureRelators σ)
     (mem_signatureRelators_iff.mpr (Or.inl ⟨j, rfl⟩))
@@ -97,7 +102,7 @@ trivial in the signature group. -/
   simpa only [map_mul, map_list_prod, List.map_ofFn, Function.comp_def,
     map_commutatorElement, ← PresentedGroup.of.eq_def, of_inl, of_inr_inl, of_inr_inr] using h
 
-/-- Possible images of the signature generators in `G`, subject to the surface and power
+/-- Possible images of the signature generators in {lean}`G`, subject to the surface and power
 relations, with no generation or exact order condition. -/
 @[ext] structure HomTuple (σ : Signature) (G : Type*) [Group G] where
   /-- Images of the first handle generators. -/
@@ -124,8 +129,8 @@ variable {G : Type*} [Group G]
   · simpa only [of_inr_inl] using hb i
   · simpa only [of_inr_inr] using hc j
 
-/-- Evaluation on `A`, `B`, and `C` identifies homomorphisms from the signature group to `G`
-with tuples satisfying its defining relations. -/
+/-- Evaluation on {name}`A`, {name}`B`, and {name}`C` identifies homomorphisms from the signature
+group to {lean}`G` with tuples satisfying its defining relations. -/
 def homEquiv : (SignatureGroup σ →* G) ≃ HomTuple σ G where
   toFun f :=
     { a i := f (A i)
@@ -153,29 +158,29 @@ def homEquiv : (SignatureGroup σ →* G) ≃ HomTuple σ G where
       simp only [← of_inl, ← of_inr_inl, ← of_inr_inr, PresentedGroup.toGroup.of,
         Sum.elim_inl, Sum.elim_inr]
 
-/-- The first handle entry of `homEquiv f` is the image of `A i`. -/
+/-- The first handle entry of {lean}`homEquiv f` is the image of {lean}`A i`. -/
 @[simp] theorem homEquiv_apply_a (f : SignatureGroup σ →* G) (i : Fin σ.h) :
     (homEquiv f).a i = f (A i) := (rfl)
 
-/-- The second handle entry of `homEquiv f` is the image of `B i`. -/
+/-- The second handle entry of {lean}`homEquiv f` is the image of {lean}`B i`. -/
 @[simp] theorem homEquiv_apply_b (f : SignatureGroup σ →* G) (i : Fin σ.h) :
     (homEquiv f).b i = f (B i) := (rfl)
 
-/-- The peripheral entry of `homEquiv f` is the image of `C j`. -/
+/-- The peripheral entry of {lean}`homEquiv f` is the image of {lean}`C j`. -/
 @[simp] theorem homEquiv_apply_c (f : SignatureGroup σ →* G) (j : Fin σ.r) :
     (homEquiv f).c j = f (C j) := (rfl)
 
-/-- The homomorphism induced by `t` sends `A i` to `t.a i`. -/
+/-- The homomorphism induced by {lean}`t` sends {lean}`A i` to {lean}`t.a i`. -/
 @[simp] theorem homEquiv_symm_apply_A (t : HomTuple σ G) (i : Fin σ.h) :
     homEquiv.symm t (A i) = t.a i := by
   rw [← homEquiv_apply_a, Equiv.apply_symm_apply]
 
-/-- The homomorphism induced by `t` sends `B i` to `t.b i`. -/
+/-- The homomorphism induced by {lean}`t` sends {lean}`B i` to {lean}`t.b i`. -/
 @[simp] theorem homEquiv_symm_apply_B (t : HomTuple σ G) (i : Fin σ.h) :
     homEquiv.symm t (B i) = t.b i := by
   rw [← homEquiv_apply_b, Equiv.apply_symm_apply]
 
-/-- The homomorphism induced by `t` sends `C j` to `t.c j`. -/
+/-- The homomorphism induced by {lean}`t` sends {lean}`C j` to {lean}`t.c j`. -/
 @[simp] theorem homEquiv_symm_apply_C (t : HomTuple σ G) (j : Fin σ.r) :
     homEquiv.symm t (C j) = t.c j := by
   rw [← homEquiv_apply_c, Equiv.apply_symm_apply]
@@ -201,8 +206,8 @@ theorem range_eq_closure {G : Type*} [Group G] (f : SignatureGroup σ →* G) :
   simp only [MonoidHom.range_eq_map, ← closure_range_generators, MonoidHom.map_closure,
     Set.image_union, ← Set.range_comp, Function.comp_def]
 
-/-- In genus zero with `n + 1` peripheral generators, the last is the inverse of the ordered
-product of the first `n`. -/
+/-- In genus zero with $`n + 1` peripheral generators, the last is the inverse of the ordered
+product of the first {lean}`n`. -/
 theorem C_last_of_h_eq_zero (h : σ.h = 0) {n : ℕ} (hr : σ.r = n + 1) :
     C (σ := σ) (Fin.cast hr.symm (Fin.last n)) =
       (List.ofFn fun j : Fin n ↦ C (σ := σ) (Fin.cast hr.symm j.castSucc)).prod⁻¹ := by
@@ -212,7 +217,7 @@ theorem C_last_of_h_eq_zero (h : σ.h = 0) {n : ℕ} (hr : σ.r = n + 1) :
   rw [List.ofFn_congr hr, List.ofFn_succ', List.prod_concat] at hprod
   exact eq_inv_of_mul_eq_one_right hprod
 
-/-- In genus zero, the free group on `σ.r - 1` generators surjects onto the signature group
+/-- In genus zero, the free group on {lean}`σ.r - 1` generators surjects onto the signature group
 by mapping them to the initial peripheral generators. -/
 theorem lift_C_castLE_surjective_of_h_eq_zero (h : σ.h = 0) :
     Function.Surjective (FreeGroup.lift fun j : Fin (σ.r - 1) ↦

@@ -9,29 +9,34 @@ public import Mathlib.Algebra.BigOperators.Associated
 public import Mathlib.GroupTheory.MonoidLocalization.Away
 import Mathlib.GroupTheory.MonoidLocalization.Divisibility
 import TauCeti.Algebra.BigOperators.Associated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of monoid localizations away from primes and products of primes
 
 In a commutative monoid with zero, the units of a localization away from a regular prime element
-`p` are precisely the products `u * p ^ k` with `u ∈ Mˣ` and `k ∈ ℤ`. More generally, when `f` is
-regular and associated to a finite product `∏ i ∈ s, p i` of primes (not necessarily distinct), an
-element `x` of a monoid localization `F : Submonoid.LocalizationMap.AwayMap f N` is a unit if and
-only if clearing a power `f ^ n` yields `u * ∏ i ∈ s, p i ^ k i` for some unit `u ∈ Mˣ` and
-exponents `k : ι → ℕ`.
+$`p` are precisely the products $`u \cdot p^k` with $`u \in M^x` and $`k \in \mathbb{Z}`. More
+generally, when $`f` is regular and associated to a finite product `∏ i ∈ s, p i` of primes (not
+necessarily distinct), an element $`x` of a monoid localization
+`F : Submonoid.LocalizationMap.AwayMap f N` is a unit if and only if clearing a power $`f^n` yields
+`u * ∏ i ∈ s, p i ^ k i` for some unit $`u \in M^x` and exponents $`k : \iota \to \mathbb{N}`.
 
-In particular, for a regular prime `p`, an element not divisible by `p` is already a unit if it
-becomes a unit after localizing away from `p`.
+In particular, for a regular prime $`p`, an element not divisible by $`p` is already a unit if it
+becomes a unit after localizing away from $`p`.
 
 ## Main results
 
-* `Prime.isUnit_of_isUnit_awayMap_of_not_dvd`: inverting a regular prime only turns its multiples
-  into new units.
-* `Submonoid.LocalizationMap.AwayMap.isUnit_iff_exists_mul_pow_eq_finsetProd`: unit criterion in a
-  monoid localization away from a regular element associated to a finite product of primes.
-* `Submonoid.LocalizationMap.AwayMap.exists_unit_mul_zpow_of_prime` and
-  `Submonoid.LocalizationMap.AwayMap.isUnit_iff_exists_unit_mul_zpow_of_prime`: the units of a
-  monoid localization away from a regular prime `p` are the `u * p ^ k` with `u ∈ Mˣ` and `k ∈ ℤ`.
+* {forward}`Prime.isUnit_of_isUnit_awayMap_of_not_dvd`: inverting a regular prime only turns its
+  multiples into new units.
+* {forward}`Submonoid.LocalizationMap.AwayMap.isUnit_iff_exists_mul_pow_eq_finsetProd`: unit
+  criterion in a monoid localization away from a regular element associated to a finite product of
+  primes.
+* {forward}`Submonoid.LocalizationMap.AwayMap.exists_unit_mul_zpow_of_prime` and
+  {forward}`Submonoid.LocalizationMap.AwayMap.isUnit_iff_exists_unit_mul_zpow_of_prime`: the units
+  of a monoid localization away from a regular prime $`p` are the $`u \cdot p^k` with $`u \in M^x`
+  and $`k \in \mathbb{Z}`.
 -/
 
 public section
@@ -59,9 +64,10 @@ namespace Submonoid.LocalizationMap.AwayMap
 
 variable {ι M N : Type*} [CommMonoidWithZero M] [CommMonoid N]
 
-/-- In a monoid localization away from a regular element `f` associated to a finite product
-`∏ i ∈ s, p i` of primes, an element `x` is a unit if and only if multiplying by some power
-`f ^ n` produces `u * ∏ i ∈ s, p i ^ k i` for a unit `u ∈ Mˣ` and exponents `k : ι → ℕ`. -/
+/-- In a monoid localization away from a regular element {lean}`f` associated to a finite product
+{lean}`∏ i ∈ s, p i` of primes, an element {lean}`x` is a unit if and only if multiplying by some
+power $`f^n` produces `u * ∏ i ∈ s, p i ^ k i` for a unit $`u \in M^x` and exponents
+$`k : \iota \to \mathbb{N}`. -/
 theorem isUnit_iff_exists_mul_pow_eq_finsetProd {f : M} (F : AwayMap f N)
     {s : Finset ι} {p : ι → M} (hp : ∀ i ∈ s, Prime (p i))
     (hf : Associated f (∏ i ∈ s, p i)) (hreg : IsLeftRegular f) {x : N} :
@@ -92,8 +98,8 @@ theorem isUnit_iff_exists_mul_pow_eq_finsetProd {f : M} (F : AwayMap f N)
       exact hpi.pow (k i)
     exact isUnit_of_mul_isUnit_left (h.symm ▸ hrhs)
 
-/-- Every unit of a monoid localization away from a regular prime element `p` is the image of a
-unit of `M` multiplied by an integer power of `p`. -/
+/-- Every unit of a monoid localization away from a regular prime element {lean}`p` is the image of
+a unit of {lean}`M` multiplied by an integer power of {lean}`p`. -/
 theorem exists_unit_mul_zpow_of_prime {p : M} (F : AwayMap p N) (hp : Prime p)
     (hreg : IsLeftRegular p) (x : Nˣ) :
     ∃ (u : Mˣ) (k : ℤ),
@@ -109,8 +115,8 @@ theorem exists_unit_mul_zpow_of_prime {p : M} (F : AwayMap p N) (hp : Prime p)
       Finset.prod_singleton] using h
   rw [eq_mul_inv_iff_mul_eq.mpr hunit, mul_assoc, ← zpow_sub]
 
-/-- An element of a monoid localization away from a regular prime `p` is a unit if and only if it
-is the image of a unit of `M` multiplied by an integer power of `p`. -/
+/-- An element of a monoid localization away from a regular prime {lean}`p` is a unit if and only if
+it is the image of a unit of {lean}`M` multiplied by an integer power of {lean}`p`. -/
 theorem isUnit_iff_exists_unit_mul_zpow_of_prime {p : M} (F : AwayMap p N) (hp : Prime p)
     (hreg : IsLeftRegular p) {x : N} :
     IsUnit x ↔ ∃ (u : Mˣ) (k : ℤ),

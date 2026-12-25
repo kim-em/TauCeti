@@ -13,100 +13,104 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Domain
 public import TauCeti.GroupTheory.MalcevEquation
 import TauCeti.GroupTheory.FreeGroup.MaximalExponent
 import TauCeti.GroupTheory.FreeGroup.Vaught
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residually free and fully residually free groups
 
-A group `G` is *residually free* when every nonidentity element survives under some homomorphism
-from `G` to a free group, and *fully residually free* (freely discriminated, `ω`-residually free)
-when every finite family of nonidentity elements survives simultaneously under one such
+A group $`G` is _residually free_ when every nonidentity element survives under some homomorphism
+from $`G` to a free group, and _fully residually free_ (freely discriminated, $`\omega`-residually
+free) when every finite family of nonidentity elements survives simultaneously under one such
 homomorphism. By a theorem of Sela and of Champetier and Guirardel, the finitely generated fully
 residually free groups are exactly the limit groups; this file develops only the definitions and
 their elementary properties.
 
-The free target in the definitions is a `FreeGroup ι` with `ι` in the universe of `G`. By
-`FreeGroup.exists_monoidHom_fin_two_forall_ne_one` the free group of rank two always suffices, so
-both properties are separation, respectively discrimination, by `FreeGroup (Fin 2)` with trivial
-coefficients in the sense of `TauCeti.GroupAlgGeom`. This makes both properties independent of
-universes and gives their inheritance by subgroups.
+The free target in the definitions is a {forward_lean}`FreeGroup ι` with $`\iota` in the universe of
+$`G`. By {name}`FreeGroup.exists_monoidHom_fin_two_forall_ne_one` the free group of rank two always
+suffices, so both properties are separation, respectively discrimination, by
+{lean}`FreeGroup (Fin 2)` with trivial coefficients in the sense of algebraic geometry over groups
+(the namespace TauCeti.GroupAlgGeom). This makes both properties independent of universes and gives
+their inheritance by subgroups.
 
 Free groups are fully residually free, and residually free groups have unique roots, hence are
-torsion-free; in particular a nontrivial finite group is not residually free. Residually free
-groups satisfy Vaught's condition: if `x ^ 2 * y ^ 2 * z ^ 2 = 1` and two of `x`, `y`, `z` did not
+torsion-free; in particular a nontrivial finite group is not residually free. Residually free groups
+satisfy Vaught's condition: if $`x^2 \cdot y^2 \cdot z^2 = 1` and two of $`x`, $`y`, $`z` did not
 commute, their commutator would survive in a free group where the equation holds, contradicting
-Lyndon's theorem there (`IsFreeGroup.isVaught`). Every nonidentity
-element of a residually free group is a positive power of an element that is not a proper power,
-because its root exponents are bounded by those of a nonidentity image in a free group. With unique
-roots, that root has the same centralizer as the element (`Subgroup.centralizer_pow_eq`), so an
-extension of the centralizer of a nonidentity element is also one of a non-proper-power. In
-particular a nonabelian residually free group has an element that is not a proper power and does
-not lie in the center.
+Lyndon's theorem there ({name}`IsFreeGroup.isVaught`). Every nonidentity element of a residually
+free group is a positive power of an element that is not a proper power, because its root exponents
+are bounded by those of a nonidentity image in a free group. With unique roots, that root has the
+same centralizer as the element ({name}`Subgroup.centralizer_pow_eq`), so an extension of the
+centralizer of a nonidentity element is also one of a non-proper-power. In particular a nonabelian
+residually free group has an element that is not a proper power and does not lie in the center.
 Fully residually free groups are CSA, hence commutative transitive with abelian centralizers of
 nonidentity elements: one homomorphism to a free group can keep any two nonidentity elements
-nontrivial, and the CSA property is witnessed by pairs of elements. Consequently a nonabelian
-fully residually free group is a domain in the sense of algebraic geometry over groups.
-Every power `ℤ^ι` of the infinite cyclic group, in particular the free abelian group `ℤⁿ`, is
-discriminated by `ℤ` with trivial coefficients, since it is separated by its coordinate
-projections and `ℤ` is torsion-free abelian (`TauCeti.GroupAlgGeom.isDiscriminatedBy_pi`), hence
-fully residually free.
-Residual freeness passes to arbitrary products, so `FreeGroup (Fin 2) × Multiplicative ℤ` is
-residually free; like every product of a nonabelian group and a nontrivial group it is not
-commutative transitive, hence not fully residually free. Thus the two notions differ. For the
-same reason `FreeGroup (Fin 2) × FreeGroup (Fin 2)`, a product of two fully residually free
-groups, is residually free but not fully residually free. Fully residually free groups also
-inherit the big powers property from free groups, since one homomorphism to a free group can keep
-every entry of a tuple and every commutator of consecutive entries nontrivial.
+nontrivial, and the CSA property is witnessed by pairs of elements. Consequently a nonabelian fully
+residually free group is a domain in the sense of algebraic geometry over groups. Every power
+$`\mathbb{Z}^{\iota}` of the infinite cyclic group, in particular the free abelian group
+$`\mathbb{Z}^n`, is discriminated by $`\mathbb{Z}` with trivial coefficients, since it is separated
+by its coordinate projections and $`\mathbb{Z}` is torsion-free abelian
+({name}`TauCeti.GroupAlgGeom.isDiscriminatedBy_pi`), hence fully residually free. Residual freeness
+passes to arbitrary products, so {lean}`FreeGroup (Fin 2) × Multiplicative ℤ` is residually free;
+like every product of a nonabelian group and a nontrivial group it is not commutative transitive,
+hence not fully residually free. Thus the two notions differ. For the same reason
+{lean}`FreeGroup (Fin 2) × FreeGroup (Fin 2)`, a product of two fully residually free groups, is
+residually free but not fully residually free. Fully residually free groups also inherit the big
+powers property from free groups, since one homomorphism to a free group can keep every entry of a
+tuple and every commutator of consecutive entries nontrivial.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.IsResiduallyFree`: residually free groups.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree`: fully residually free groups.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree`: residually free groups.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree`: fully residually free groups.
 
 ## Main results
 
-* `TauCeti.LimitGroup.isFullyResiduallyFree_iff_isDiscriminatedBy`: full residual freeness is
-  discrimination by `FreeGroup (Fin 2)` with trivial coefficients.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.of_injective`: subgroups of fully residually free
-  groups are fully residually free.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.of_isDiscriminatedBy`: a group discriminated by a fully
-  residually free group is fully residually free.
-* `TauCeti.LimitGroup.IsResiduallyFree.pi`: products of residually free groups are residually
-  free.
-* `TauCeti.LimitGroup.IsResiduallyFree.hasUniqueRoots`: residually free groups have unique roots.
-* `TauCeti.LimitGroup.IsResiduallyFree.isMulTorsionFree`: residually free groups are
+* {forward}`TauCeti.LimitGroup.isFullyResiduallyFree_iff_isDiscriminatedBy`: full residual freeness
+  is discrimination by {lean}`FreeGroup (Fin 2)` with trivial coefficients.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.of_injective`: subgroups of fully residually
+  free groups are fully residually free.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.of_isDiscriminatedBy`: a group discriminated by
+  a fully residually free group is fully residually free.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.pi`: products of residually free groups are
+  residually free.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.hasUniqueRoots`: residually free groups have unique
+  roots.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.isMulTorsionFree`: residually free groups are
   torsion-free.
-* `TauCeti.LimitGroup.IsResiduallyFree.isVaught`: residually free groups satisfy Vaught's
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.isVaught`: residually free groups satisfy Vaught's
   condition.
-* `TauCeti.LimitGroup.IsResiduallyFree.exists_maximalRoot`: in a residually free group every
-  nonidentity element is `r ^ k` with `k ≠ 0`, `r` not a proper power, and `k` the greatest root
-  exponent of the element.
-* `TauCeti.LimitGroup.IsResiduallyFree.centralizerExt_root_reduction`: in a residually free group
-  every nonidentity element `u` is `r ^ d` with `d ≠ 0`, `r` not a proper power, and
-  `C_G(u) = C_G(r)`.
-* `TauCeti.LimitGroup.IsResiduallyFree.exists_not_isProperPower_notMem_centralizer`: a nonabelian
-  residually free group has an element `u` that is not a proper power and an element outside
-  `C_G(u)`.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.isCSA`: fully residually free groups are CSA.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.isCommTransitive`: fully residually free groups are
-  commutative transitive.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.isGDomain_id`: nonabelian fully residually free
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.exists_maximalRoot`: in a residually free group
+  every nonidentity element is $`r^k` with $`k \ne 0`, $`r` not a proper power, and $`k` the
+  greatest root exponent of the element.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.centralizerExt_root_reduction`: in a residually free
+  group every nonidentity element $`u` is $`r^d` with $`d \ne 0`, $`r` not a proper power, and
+  $`C_G(u) = C_G(r)`.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.exists_not_isProperPower_notMem_centralizer`: a
+  nonabelian residually free group has an element $`u` that is not a proper power and an element
+  outside $`C_G(u)`.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.isCSA`: fully residually free groups are CSA.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.isCommTransitive`: fully residually free groups
+  are commutative transitive.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.isGDomain_id`: nonabelian fully residually free
   groups are domains.
-* `TauCeti.LimitGroup.IsFullyResiduallyFree.isBP`: fully residually free groups have the big
-  powers property.
-* `TauCeti.LimitGroup.isFullyResiduallyFree_multiplicative_pi_int`: every power `ℤ^ι` of `ℤ`, in
-  particular `ℤⁿ`, is fully residually free.
-* `TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_int`: `F₂ × ℤ` is residually free
-  but not fully residually free.
-* `TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_freeGroup`: `F₂ × F₂` is
-  residually free but not fully residually free.
+* {forward}`TauCeti.LimitGroup.IsFullyResiduallyFree.isBP`: fully residually free groups have the
+  big powers property.
+* {forward}`TauCeti.LimitGroup.isFullyResiduallyFree_multiplicative_pi_int`: every power
+  $`\mathbb{Z}^{\iota}` of $`\mathbb{Z}`, in particular $`\mathbb{Z}^n`, is fully residually free.
+* {forward}`TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_int`:
+  $`F_2 \times \mathbb{Z}` is residually free but not fully residually free.
+* {forward}`TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_freeGroup`:
+  $`F_2 \times F_2` is residually free but not fully residually free.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), §2.3 (Definition 2.5) and Proposition 3.1.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.6 and §3.1 (Lemma 2).
-* R. C. Lyndon, *The equation `a²b² = c²` in free groups*, Michigan Math. J. 6 (1959).
+* R. C. Lyndon, _The equation $`a^2b^2 = c^2` in free groups_, Michigan Math. J. 6 (1959).
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §2.1.
 -/
@@ -125,26 +129,26 @@ open GroupAlgGeom
 variable {G : Type u} [Group G] {H : Type v} [Group H]
 
 variable (G) in
-/-- A group is *residually free* when every nonidentity element survives under some homomorphism
-to a free group `FreeGroup ι`, with `ι` in the universe of the group. -/
+/-- A group is _residually free_ when every nonidentity element survives under some homomorphism
+to a free group {forward_lean}`FreeGroup ι`, with $`\iota` in the universe of the group. -/
 def IsResiduallyFree : Prop :=
   ∀ g : G, g ≠ 1 → ∃ (ι : Type u) (φ : G →* FreeGroup ι), φ g ≠ 1
 
 variable (G) in
-/-- A group is *fully residually free* when every finite family of nonidentity elements survives
-simultaneously under one homomorphism to a free group `FreeGroup ι`, with `ι` in the universe of
-the group. -/
+/-- A group is _fully residually free_ when every finite family of nonidentity elements survives
+simultaneously under one homomorphism to a free group {forward_lean}`FreeGroup ι`, with $`\iota` in
+the universe of the group. -/
 def IsFullyResiduallyFree : Prop :=
   ∀ s : Finset G, (∀ g ∈ s, g ≠ 1) → ∃ (ι : Type u) (φ : G →* FreeGroup ι), ∀ g ∈ s, φ g ≠ 1
 
-/-- Characterization of residual freeness by homomorphisms to free groups `FreeGroup ι`, with `ι`
-in the universe of the group. -/
+/-- Characterization of residual freeness by homomorphisms to free groups
+{forward_lean}`FreeGroup ι`, with $`\iota` in the universe of the group. -/
 theorem isResiduallyFree_def :
     IsResiduallyFree G ↔ ∀ g : G, g ≠ 1 → ∃ (ι : Type u) (φ : G →* FreeGroup ι), φ g ≠ 1 :=
   Iff.rfl
 
-/-- Characterization of full residual freeness by homomorphisms to free groups `FreeGroup ι`, with
-`ι` in the universe of the group. -/
+/-- Characterization of full residual freeness by homomorphisms to free groups
+{forward_lean}`FreeGroup ι`, with $`\iota` in the universe of the group. -/
 theorem isFullyResiduallyFree_def :
     IsFullyResiduallyFree G ↔
       ∀ s : Finset G, (∀ g ∈ s, g ≠ 1) →
@@ -263,8 +267,8 @@ theorem IsResiduallyFree.pi {κ : Type*} {K : κ → Type*} [∀ i, Group (K i)]
   obtain ⟨φ, hφ⟩ := isResiduallyFree_iff_fin_two.1 (h i) (g i) hi
   exact ⟨φ.comp (Pi.evalMonoidHom K i), hφ⟩
 
-/-- A residually free group has unique roots: if `x ^ n = y ^ n` with `n ≠ 0` and `x ≠ y`, then
-`x * y⁻¹ ≠ 1` survives in some free group, where roots are unique. -/
+/-- A residually free group has unique roots: if $`x^n = y^n` with $`n \ne 0` and $`x \ne y`, then
+$`x \cdot y^{-1} \ne 1` survives in some free group, where roots are unique. -/
 theorem IsResiduallyFree.hasUniqueRoots (h : IsResiduallyFree G) : HasUniqueRoots G where
   pow_left_injective n hn x y hxy := by
     by_contra hne
@@ -277,9 +281,9 @@ theorem IsResiduallyFree.isMulTorsionFree (h : IsResiduallyFree G) : IsMulTorsio
   have := h.hasUniqueRoots
   inferInstance
 
-/-- A residually free group satisfies Vaught's condition: `x ^ 2 * y ^ 2 * z ^ 2 = 1` forces `x`,
-`y` and `z` to commute pairwise. For a fully residually free group, apply it to
-`IsFullyResiduallyFree.isResiduallyFree`. -/
+/-- A residually free group satisfies Vaught's condition: $`x^2 \cdot y^2 \cdot z^2 = 1` forces
+{lean}`x`, {lean}`y` and {lean}`z` to commute pairwise. For a fully residually free group, apply it
+to {name}`IsFullyResiduallyFree.isResiduallyFree`. -/
 theorem IsResiduallyFree.isVaught (h : IsResiduallyFree G) : IsVaught G := by
   refine (isVaught_iff G).2 fun x y z hxyz => ?_
   -- Two elements whose images commute in every free group commute: otherwise their commutator
@@ -294,9 +298,10 @@ theorem IsResiduallyFree.isVaught (h : IsResiduallyFree G) : IsVaught G := by
     (isVaught_iff _).1 IsFreeGroup.isVaught (φ x) (φ y) (φ z) (by simpa using congrArg φ hxyz)
   exact ⟨key fun ι φ => (hφ ι φ).1, key fun ι φ => (hφ ι φ).2.1, key fun ι φ => (hφ ι φ).2.2⟩
 
-/-- Every nonidentity element `u` of a residually free group is `r ^ k` for some `k ≠ 0` and some
-`r` that is not a proper power, with `k` the greatest exponent of a root of `u`: root exponents of
-`u` are bounded by the reduced-word length of a nonidentity image of `u` in a free group. -/
+/-- Every nonidentity element {lean}`u` of a residually free group is $`r^k` for some $`k \ne 0` and
+some $`r` that is not a proper power, with $`k` the greatest exponent of a root of {lean}`u`: root
+exponents of {lean}`u` are bounded by the reduced-word length of a nonidentity image of {lean}`u` in
+a free group. -/
 theorem IsResiduallyFree.exists_maximalRoot (h : IsResiduallyFree G) {u : G} (hu : u ≠ 1) :
     ∃ (r : G) (k : ℕ), k ≠ 0 ∧ r ^ k = u ∧ ¬IsProperPower r ∧
       ∀ (y : G) (n : ℕ), y ^ n = u → n ≤ k := by
@@ -306,10 +311,12 @@ theorem IsResiduallyFree.exists_maximalRoot (h : IsResiduallyFree G) {u : G} (hu
   exact ⟨FreeGroup.norm (φ u), fun n ⟨y, hy⟩ =>
     FreeGroup.le_norm_of_pow_eq (y := φ y) hφ (by rw [← map_pow, hy])⟩
 
-/-- Root reduction for extensions of centralizers: every nonidentity element `u` of a residually
-free group is `r ^ d` for some `d ≠ 0` and some `r` that is not a proper power with
-`C_G(u) = C_G(r)`. Hence an extension of the centralizer of `u` is one of the centralizer of `r`
-(`CentralizerExt.congr`), an admissible step when the rank is positive. -/
+/-- Root reduction for extensions of centralizers: every nonidentity element {lean}`u` of a
+residually free group is $`r^d` for some $`d \ne 0` and some $`r` that is not a proper power with
+$`C_G(u) = C_G(r)`. Hence an extension of the centralizer of {lean}`u` is one of the centralizer of
+$`r`
+({name (scope := "TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Basic")}`TauCeti.LimitGroup.CentralizerExt.congr`),
+an admissible step when the rank is positive. -/
 theorem IsResiduallyFree.centralizerExt_root_reduction (h : IsResiduallyFree G) {u : G}
     (hu : u ≠ 1) :
     ∃ (r : G) (d : ℕ), d ≠ 0 ∧ r ^ d = u ∧ ¬IsProperPower r ∧
@@ -318,8 +325,8 @@ theorem IsResiduallyFree.centralizerExt_root_reduction (h : IsResiduallyFree G) 
   have := h.hasUniqueRoots
   exact ⟨r, d, hd, rfl, hr, Subgroup.centralizer_pow_eq r hd⟩
 
-/-- A nonabelian residually free group has an element `u` that is not a proper power and an
-element `g` outside `C_G(u)`. -/
+/-- A nonabelian residually free group has an element $`u` that is not a proper power and an
+element $`g` outside $`C_G(u)`. -/
 theorem IsResiduallyFree.exists_not_isProperPower_notMem_centralizer (h : IsResiduallyFree G)
     (hG : ¬IsMulCommutative G) : ∃ u g : G, ¬IsProperPower u ∧ g ∉ Subgroup.centralizer {u} := by
   obtain ⟨a, b, hab⟩ : ∃ a b : G, b * a ≠ a * b := by
@@ -330,7 +337,7 @@ theorem IsResiduallyFree.exists_not_isProperPower_notMem_centralizer (h : IsResi
     (by rintro rfl; simp at hab)
   exact ⟨r, b, hr, by rwa [← hC, Subgroup.mem_centralizer_singleton_iff]⟩
 
-/-- A nontrivial finite group, such as `ℤ/2`, is not residually free. -/
+/-- A nontrivial finite group, such as $`\mathbb{Z}/2`, is not residually free. -/
 theorem not_isResiduallyFree_of_finite [Finite G] [Nontrivial G] : ¬IsResiduallyFree G := by
   intro h
   have := h.isMulTorsionFree
@@ -345,14 +352,14 @@ theorem IsFullyResiduallyFree.isCSA (h : IsFullyResiduallyFree G) : IsCSA G := b
   obtain ⟨φ, hφ⟩ := isFullyResiduallyFree_iff_fin_two.1 h {a, b} (by simp [ha, hb])
   exact ⟨φ, hφ a (by simp), hφ b (by simp)⟩
 
-/-- A fully residually free group is commutative transitive: if `y ≠ 1`, `Commute x y`, and
-`Commute y z`, then `Commute x z`. -/
+/-- A fully residually free group is commutative transitive: if $`y \ne 1`, {lean}`Commute x y`, and
+{lean}`Commute y z`, then {lean}`Commute x z`. -/
 theorem IsFullyResiduallyFree.isCommTransitive (h : IsFullyResiduallyFree G) :
     IsCommTransitive G :=
   h.isCSA.isCommTransitive
 
-/-- A nonabelian fully residually free group is a domain: for any two nonidentity elements `x`
-and `y`, some conjugate of `y` does not commute with `x`. -/
+/-- A nonabelian fully residually free group is a domain: for any two nonidentity elements {lean}`x`
+and $`y`, some conjugate of $`y` does not commute with {lean}`x`. -/
 theorem IsFullyResiduallyFree.isGDomain_id (h : IsFullyResiduallyFree G)
     (hG : ¬IsMulCommutative G) : IsGDomain (MonoidHom.id G) :=
   IsGDomain.of_isCSA_of_injective h.isCSA Function.injective_id hG
@@ -363,14 +370,15 @@ consecutive entries nontrivial. -/
 theorem IsFullyResiduallyFree.isBP (h : IsFullyResiduallyFree G) : IsBP G :=
   FreeGroup.isBP.of_forall_finset_exists_monoidHom (isFullyResiduallyFree_iff_fin_two.1 h)
 
-/-- The infinite cyclic group `ℤ` is fully residually free: it is the free group of rank one. -/
+/-- The infinite cyclic group $`\mathbb{Z}` is fully residually free: it is the free group of rank
+one. -/
 theorem isFullyResiduallyFree_multiplicative_int : IsFullyResiduallyFree (Multiplicative ℤ) :=
   (isFullyResiduallyFree_of_isFreeGroup (G := FreeGroup Unit)).of_injective
     (f := FreeGroup.mulEquivIntOfUnique.symm.toMonoidHom)
     FreeGroup.mulEquivIntOfUnique.symm.injective
 
-/-- Every power `ℤ^ι` of the infinite cyclic group, in particular the free abelian group `ℤⁿ` of
-rank `n`, is fully residually free. -/
+/-- Every power $`\mathbb{Z}^{\iota}` of the infinite cyclic group, in particular the free abelian
+group $`\mathbb{Z}^n` of rank $`n`, is fully residually free. -/
 theorem isFullyResiduallyFree_multiplicative_pi_int (ι : Type*) :
     IsFullyResiduallyFree (Multiplicative (ι → ℤ)) :=
   (isFullyResiduallyFree_multiplicative_int.of_isDiscriminatedBy
@@ -383,27 +391,27 @@ theorem not_isFullyResiduallyFree_prod_of_nontrivial [Nontrivial H] (hG : ¬IsMu
     ¬IsFullyResiduallyFree (G × H) := fun h =>
   not_isCommTransitive_prod_of_nontrivial hG h.isCommTransitive
 
-/-- `F₂ × ℤ` is residually free, through its projections to the factors. -/
+/-- $`F_2 \times \mathbb{Z}` is residually free, through its projections to the factors. -/
 theorem isResiduallyFree_freeGroup_prod_int :
     IsResiduallyFree (FreeGroup (Fin 2) × Multiplicative ℤ) :=
   isFullyResiduallyFree_of_isFreeGroup.isResiduallyFree.prod
     isFullyResiduallyFree_multiplicative_int.isResiduallyFree
 
-/-- `F₂ × ℤ` is not fully residually free, since it is not commutative transitive. Together with
-`isResiduallyFree_freeGroup_prod_int` this separates the two notions. -/
+/-- $`F_2 \times \mathbb{Z}` is not fully residually free, since it is not commutative transitive.
+Together with {name}`isResiduallyFree_freeGroup_prod_int` this separates the two notions. -/
 theorem not_isFullyResiduallyFree_freeGroup_prod_int :
     ¬IsFullyResiduallyFree (FreeGroup (Fin 2) × Multiplicative ℤ) :=
   not_isFullyResiduallyFree_prod_of_nontrivial fun hcomm =>
     not_subsingleton (Fin 2) (FreeGroup.isMulCommutative_iff_subsingleton.mp hcomm)
 
-/-- `F₂ × F₂` is residually free, through its projections to the factors. -/
+/-- $`F_2 \times F_2` is residually free, through its projections to the factors. -/
 theorem isResiduallyFree_freeGroup_prod_freeGroup :
     IsResiduallyFree (FreeGroup (Fin 2) × FreeGroup (Fin 2)) :=
   isFullyResiduallyFree_of_isFreeGroup.isResiduallyFree.prod
     isFullyResiduallyFree_of_isFreeGroup.isResiduallyFree
 
-/-- `F₂ × F₂` is not fully residually free, although both factors are: a product of two fully
-residually free groups need not be fully residually free. -/
+/-- $`F_2 \times F_2` is not fully residually free, although both factors are: a product of two
+fully residually free groups need not be fully residually free. -/
 theorem not_isFullyResiduallyFree_freeGroup_prod_freeGroup :
     ¬IsFullyResiduallyFree (FreeGroup (Fin 2) × FreeGroup (Fin 2)) :=
   not_isFullyResiduallyFree_prod_of_nontrivial fun hcomm =>

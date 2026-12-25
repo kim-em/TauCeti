@@ -8,39 +8,44 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Linear
 public import TauCeti.GroupTheory.GroupAlgGeom.Separated
 public import TauCeti.GroupTheory.LimitGroup.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending chains of residually free groups stabilise
 
-In a sequence of epimorphisms `G 0 ↠ G 1 ↠ G 2 ↠ ⋯` of residually free groups, with `G 0` finitely
-generated, all but finitely many of the epimorphisms are isomorphisms. In particular this holds
-for sequences of epimorphisms of limit groups, so a proper quotient of a limit group which is a
-limit group is strictly simpler, and a finitely generated residually free group is Hopfian: every
-surjective endomorphism is injective.
+In a sequence of epimorphisms
+$`G 0 \twoheadrightarrow G 1 \twoheadrightarrow G 2 \twoheadrightarrow \cdots` of residually free
+groups, with $`G 0` finitely generated, all but finitely many of the epimorphisms are isomorphisms.
+In particular this holds for sequences of epimorphisms of limit groups, so a proper quotient of a
+limit group which is a limit group is strictly simpler, and a finitely generated residually free
+group is Hopfian: every surjective endomorphism is injective.
 
 The proof is the one of Champetier and Guirardel which avoids finite presentability. A finite
-generating tuple of `G 0` marks every `G k`, and the tuples in the free group `F₂` satisfying the
-relations of `G k` form a decreasing sequence of algebraic sets. Since `F₂` is equationally
-Noetherian the sequence is eventually constant, and since `G k` is residually free its relations
+generating tuple of $`G 0` marks every $`G k`, and the tuples in the free group $`F_2` satisfying
+the relations of $`G k` form a decreasing sequence of algebraic sets. Since $`F_2` is equationally
+Noetherian the sequence is eventually constant, and since $`G k` is residually free its relations
 are exactly the words vanishing on its algebraic set, so the relations are eventually constant.
-Champetier and Guirardel use representations in `SL₂(ℂ)` and the Noetherianity of affine space;
-the equational Noetherianity of `F₂` is that argument applied through an embedding of `F₂` in
-`SL₂`. The general statement, for groups separated by an equationally Noetherian group over a
-group of coefficients, is
-`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_injective`.
+Champetier and Guirardel use representations in $`\operatorname{SL}_2(\mathbb{C})` and the
+Noetherianity of affine space; the equational Noetherianity of $`F_2` is that argument applied
+through an embedding of $`F_2` in $`\operatorname{SL}_2`. The general statement, for groups
+separated by an equationally Noetherian group over a group of coefficients, is
+{name}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_injective`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.exists_forall_ge_bijective_of_isResiduallyFree`: a sequence of epimorphisms
-  of residually free groups starting from a finitely generated group consists of isomorphisms from
-  some index on.
-* `TauCeti.LimitGroup.exists_forall_ge_bijective_of_isLimitGroup`: the same for limit groups.
-* `TauCeti.LimitGroup.IsResiduallyFree.injective_of_surjective`: finitely generated residually
-  free groups are Hopfian.
+* {forward}`TauCeti.LimitGroup.exists_forall_ge_bijective_of_isResiduallyFree`: a sequence of
+  epimorphisms of residually free groups starting from a finitely generated group consists of
+  isomorphisms from some index on.
+* {forward}`TauCeti.LimitGroup.exists_forall_ge_bijective_of_isLimitGroup`: the same for limit
+  groups.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.injective_of_surjective`: finitely generated
+  residually free groups are Hopfian.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), §3.3, Proposition 3.13, and §6.4, Proposition 6.8.
 -/
 
@@ -54,9 +59,9 @@ universe u
 
 variable {G : ℕ → Type u} [∀ k, Group (G k)]
 
-/-- **Descending chain condition for residually free groups.** In a sequence of epimorphisms
-`G 0 ↠ G 1 ↠ ⋯` of residually free groups, with `G 0` finitely generated, all but finitely many
-of the epimorphisms are isomorphisms. -/
+/-- *Descending chain condition for residually free groups.* In a sequence of epimorphisms
+$`G 0 \twoheadrightarrow G 1 \twoheadrightarrow \cdots` of residually free groups, with {lean}`G 0`
+finitely generated, all but finitely many of the epimorphisms are isomorphisms. -/
 theorem exists_forall_ge_bijective_of_isResiduallyFree [Group.FG (G 0)]
     (f : ∀ k, G k →* G (k + 1)) (hf : ∀ k, Function.Surjective (f k))
     (hG : ∀ k, IsResiduallyFree (G k)) : ∃ m, ∀ k, m ≤ k → Function.Bijective (f k) := by
@@ -70,8 +75,9 @@ theorem exists_forall_ge_bijective_of_isResiduallyFree [Group.FG (G 0)]
       fun k => isResiduallyFree_iff_isSeparatedBy.1 (hG k)
   exact ⟨m, fun k hk => ⟨hm k hk, hf k⟩⟩
 
-/-- **Descending chain condition for limit groups.** In a sequence of epimorphisms
-`G 0 ↠ G 1 ↠ ⋯` of limit groups, all but finitely many of the epimorphisms are isomorphisms. -/
+/-- *Descending chain condition for limit groups.* In a sequence of epimorphisms
+$`G 0 \twoheadrightarrow G 1 \twoheadrightarrow \cdots` of limit groups, all but finitely many of
+the epimorphisms are isomorphisms. -/
 theorem exists_forall_ge_bijective_of_isLimitGroup (f : ∀ k, G k →* G (k + 1))
     (hf : ∀ k, Function.Surjective (f k)) (hG : ∀ k, IsLimitGroup (G k)) :
     ∃ m, ∀ k, m ≤ k → Function.Bijective (f k) :=

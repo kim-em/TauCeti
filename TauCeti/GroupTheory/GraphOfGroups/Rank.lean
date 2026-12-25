@@ -11,6 +11,9 @@ public import TauCeti.GroupTheory.Coprod.Finiteness
 public import TauCeti.GroupTheory.GraphOfGroups.GraphPresentation
 public import TauCeti.GroupTheory.GraphOfGroups.SpanningTree
 public import TauCeti.GroupTheory.FreeGroup.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank of graph path groups in spanning-tree coordinates
@@ -19,10 +22,10 @@ For a spanning tree and an orientation of a Serre graph, the positive non-tree d
 index a free basis of the reduced closed-path group. This group is finitely generated
 exactly when there are finitely many such darts, and then its rank is their cardinality.
 The graph itself need not be finite: an infinite tree with finitely many extra edges is
-included. The same holds, with the positive darts outside `T`, for the tree presentation of a
+included. The same holds, with the positive darts outside $`T`, for the tree presentation of a
 graph of groups with trivial vertex groups and for the presentation of a graph by its darts,
-both killing a dart set `T` that need only be closed under reversal, not a tree. These
-presentations give the fundamental group of the graph when `T` is the set of darts of a spanning
+both killing a dart set $`T` that need only be closed under reversal, not a tree. These
+presentations give the fundamental group of the graph when $`T` is the set of darts of a spanning
 tree.
 
 These statements use the minimum number of group generators, not merely the size of a
@@ -32,31 +35,31 @@ For a connected graph with finitely many vertices whose path group is finitely g
 spanning tree has one positive dart fewer than there are vertices, which gives the Euler form
 of the rank: the rank plus the number of vertices is the number of geometric edges plus one.
 In particular the path group of a rose has rank its number of petals, and the fundamental group of
-`n` parallel edges, `0 < n`, has rank `n - 1`, both as a reduced path group and in the
+$`n` parallel edges, $`0 < n`, has rank $`n - 1`, both as a reduced path group and in the
 presentation relative to any spanning tree.
 
 The fundamental group of a graph of groups with finitely many vertices and geometric edges and
-finitely generated vertex groups is finitely generated, relative to any set of darts. For a
-graph of groups with trivial vertex groups over a rose, relative to its maximal tree, the
-fundamental group is free on the petals (`TauCeti.GraphOfGroups.π₁Tree.roseEquivFreeGroup`), so it
-is finitely generated exactly when there are finitely many petals
-(`TauCeti.GraphOfGroups.π₁Tree.fg_rose_iff_finite`), and then its rank is their number
-(`TauCeti.GraphOfGroups.π₁Tree.rank_rose`).
+finitely generated vertex groups is finitely generated, relative to any set of darts. For a graph of
+groups with trivial vertex groups over a rose, relative to its maximal tree, the fundamental group
+is free on the petals ({name}`TauCeti.GraphOfGroups.π₁Tree.roseEquivFreeGroup`), so it is finitely
+generated exactly when there are finitely many petals
+({forward}`TauCeti.GraphOfGroups.π₁Tree.fg_rose_iff_finite`), and then its rank is their number
+({forward}`TauCeti.GraphOfGroups.π₁Tree.rank_rose`).
 
-The same holds for the fundamental group `π₁(𝔸, v)` of closed `𝔸`-paths at the vertex of the
-rose. With trivial vertex group it is free on the petals
-(`TauCeti.GraphOfGroups.π₁.roseEquivFreeGroup`), so when finitely generated its rank is the number
-of petals (`TauCeti.GraphOfGroups.π₁.rank_rose`). With finitely generated vertex group it is
-finitely generated exactly when there are finitely many petals
-(`TauCeti.GraphOfGroups.π₁.fg_rose_iff_finite`): it maps onto the free group on the petals by
-killing the vertex group.
+The same holds for the fundamental group $`\pi_1(\mathbb{A}, v)` of closed $`\mathbb{A}`-paths at
+the vertex of the rose. With trivial vertex group it is free on the petals
+({name}`TauCeti.GraphOfGroups.π₁.roseEquivFreeGroup`), so when finitely generated its rank is the
+number of petals ({forward}`TauCeti.GraphOfGroups.π₁.rank_rose`). With finitely generated vertex
+group it is finitely generated exactly when there are finitely many petals
+({forward}`TauCeti.GraphOfGroups.π₁.fg_rose_iff_finite`): it maps onto the free group on the petals
+by killing the vertex group.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, §8, Lemma 8.2.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, §8, Lemma 8.2.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Proposition 2.4(3).
 -/
 
@@ -112,7 +115,7 @@ theorem IsOrientation.rank_pathGroup_add_card {O : Set Γ.E} (hO : Γ.IsOrientat
 
 /-- The Euler form of the rank of the reduced closed-path group of a connected graph with
 finitely many vertices, when that group is finitely generated (for instance when there are
-finitely many geometric edges, see `Connected.fg_pathGroup`): the rank plus the number of
+finitely many geometric edges, see {name}`Connected.fg_pathGroup`): the rank plus the number of
 vertices is the number of geometric edges plus one. -/
 theorem Connected.rank_pathGroup_add_card (h : Γ.Connected) (v : Γ.V) [Finite Γ.V]
     [Group.FG (PathGroup Γ v)] :
@@ -127,7 +130,7 @@ theorem rank_pathGroup_rose (α : Type*) (v : (rose α).V) [Group.FG (PathGroup 
   have h := (rose_connected α).rank_pathGroup_add_card v
   rwa [Nat.card_congr (roseGeomEdgeEquiv α), Nat.card_unique, add_left_inj] at h
 
-/-- The reduced path group of `n` parallel edges, `0 < n`, has rank `n - 1`. -/
+/-- The reduced path group of $`n` parallel edges, $`0 < n`, has rank $`n - 1`. -/
 theorem rank_pathGroup_parallelGraph_add_one {α : Type*} [Nonempty α] (v : (parallelGraph α).V)
     [Group.FG (PathGroup (parallelGraph α) v)] :
     Group.rank (PathGroup (parallelGraph α) v) + 1 = Nat.card α := by
@@ -136,8 +139,8 @@ theorem rank_pathGroup_parallelGraph_add_one {α : Type*} [Nonempty α] (v : (pa
   rw [hV, Nat.card_congr (parallelGraphGeomEdgeEquiv α)] at h
   omega
 
-/-- Relative to any spanning tree, the presentation of the fundamental group of `n` parallel
-edges has rank `n - 1`. -/
+/-- Relative to any spanning tree, the presentation of the fundamental group of $`n` parallel
+edges has rank $`n - 1`. -/
 theorem rank_graphPresentation_parallelGraph_add_one {α : Type*}
     (T : (parallelGraph α).SpanningTree)
     [Group.FG ((parallelGraph α).GraphPresentation T.darts)] :
@@ -183,13 +186,13 @@ variable {Γ : SerreGraph.{u, w}} {O T : Set Γ.E} (hO : Γ.IsOrientation O)
 
 include hO hT
 
-/-- The presentation of a graph by its darts killing a reversal-closed dart set `T` is finitely
-generated exactly when finitely many positive darts lie outside `T`. -/
+/-- The presentation of a graph by its darts killing a reversal-closed dart set {lean}`T` is
+finitely generated exactly when finitely many positive darts lie outside {lean}`T`. -/
 theorem fg_iff_finite : Group.FG (Γ.GraphPresentation T) ↔ Finite ↥(O \ T) :=
   (FreeGroupBasis.ofRepr (equivFreeGroup hO hT)).fg_iff_finite
 
-/-- The rank of the presentation of a graph by its darts killing a reversal-closed dart set `T`
-is the number of positive darts outside `T`. -/
+/-- The rank of the presentation of a graph by its darts killing a reversal-closed dart set
+{lean}`T` is the number of positive darts outside {lean}`T`. -/
 theorem rank_eq_nat_card [Group.FG (Γ.GraphPresentation T)] :
     Group.rank (Γ.GraphPresentation T) = Nat.card ↥(O \ T) :=
   (FreeGroupBasis.ofRepr (equivFreeGroup hO hT)).rank_eq_nat_card
@@ -217,8 +220,8 @@ theorem fg_rose_iff_finite : Group.FG (π₁Tree 𝔸 T) ↔ Finite α :=
   (FreeGroupBasis.ofRepr (roseEquivFreeGroup 𝔸 T)).fg_iff_finite
 
 /-- The fundamental group of a graph of groups with trivial vertex groups over a rose, when
-finitely generated, has rank the number of petals: for the rose with `n` petals it is free of
-rank `n`. -/
+finitely generated, has rank the number of petals: for the rose with $`n` petals it is free of
+rank $`n`. -/
 theorem rank_rose [Group.FG (π₁Tree 𝔸 T)] : Group.rank (π₁Tree 𝔸 T) = Nat.card α :=
   (FreeGroupBasis.ofRepr (roseEquivFreeGroup 𝔸 T)).rank_eq_nat_card
 
@@ -232,15 +235,15 @@ variable {α : Type v} (𝔸 : GraphOfGroups.{0, v, w, x} (SerreGraph.rose α))
   (v₀ : (SerreGraph.rose α).V)
 
 /-- The fundamental group at the vertex of a graph of groups with trivial vertex groups over a
-rose, when finitely generated, has rank the number of petals: for the rose with `n` petals it is
-free of rank `n`. -/
+rose, when finitely generated, has rank the number of petals: for the rose with $`n` petals it is
+free of rank $`n`. -/
 theorem rank_rose [∀ a, Subsingleton (𝔸.vertexGroup a)] [Group.FG (π₁ 𝔸 v₀)] :
     Group.rank (π₁ 𝔸 v₀) = Nat.card α :=
   (FreeGroupBasis.ofRepr (roseEquivFreeGroup 𝔸 v₀)).rank_eq_nat_card
 
 /-- The homomorphism from the fundamental group at the vertex of a graph of groups over a rose to
-the free group on the petals that kills the vertex group and sends the class of the dart `(a, b)`
-to `a` or `a⁻¹` according to `b`. -/
+the free group on the petals that kills the vertex group and sends the class of the dart $`(a, b)`
+to $`a` or $`a^{-1}` according to $`b`. -/
 private noncomputable def roseToFreeGroup : π₁ 𝔸 v₀ →* FreeGroup α :=
   (π₁Tree.lift (T := (SerreGraph.roseTree α).darts) (fun _ => 1)
       (fun e => cond e.2 (FreeGroup.of e.1) (FreeGroup.of e.1)⁻¹)

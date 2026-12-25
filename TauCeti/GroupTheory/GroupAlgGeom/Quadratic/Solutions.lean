@@ -11,53 +11,59 @@ import Mathlib.Algebra.Group.Commute.Hom
 import TauCeti.Data.List.Forall2
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of standard quadratic equations
 
-The atoms of a standard quadratic equation `r₁ ⋯ r_k d = 1` are words in pairwise disjoint sets of
-variables, so their values can be prescribed independently, and the values of each atom are closed
-under conjugation: standard equations are *separable* and their atoms have *complete spectrum*
-([VAR-I], §2).
+The atoms of a standard quadratic equation $`r_1 \cdots r_k d = 1` are words in pairwise disjoint
+sets of variables, so their values can be prescribed independently, and the values of each atom are
+closed under conjugation: standard equations are _separable_ and their atoms have _complete
+spectrum_ (\[VAR-I\], §2).
 
 This file proves separability and complete spectrum for standard quadratic equations, defines
 degenerate, commutative and general-position points, treats solutions of the orientable commutator
 equations (including the genus-two obstruction to general position), records the genus-one equation
-`[x, y] = [a, b]` and its solutions, and gives concrete examples of solutions in general position.
+$`[x, y] = [a, b]` and its solutions, and gives concrete examples of solutions in general position.
 
 ## Main definitions
 
-* `Standard.IsDegenerate`, `Standard.IsCommutative`, `Standard.IsGeneralPosition`: a point at
-  which some atom vanishes, at which consecutive atoms commute, at which no two consecutive atoms
-  commute.
-* `TauCeti.GroupAlgGeom.Quadratic.oneCommutatorEquation a b`: the equation `[x, y] = [a, b]` over
-  `G`.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.IsDegenerate)}`Standard.IsDegenerate`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.IsCommutative)}`Standard.IsCommutative`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.IsGeneralPosition)}`Standard.IsGeneralPosition`:
+  a point at which some atom vanishes, at which consecutive atoms commute, at which no two
+  consecutive atoms commute.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.oneCommutatorEquation` applied to $`a` and $`b`: the
+  equation $`[x, y] = [a, b]` over $`G`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_map_eval_atoms_eq`: separability, values that
-  each atom takes at some point are taken by all the atoms at one point.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_eval_eq_of_mem_atoms_of_isConj`: complete
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_map_eval_atoms_eq`: separability, values
+  that each atom takes at some point are taken by all the atoms at one point.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_eval_eq_of_mem_atoms_of_isConj`: complete
   spectrum, the values of an atom are closed under conjugation. This holds for every word in the
-  variables alone (`FreeGroup.exists_lift_eq_of_isConj`) and for every conjugate `z⁻¹ c z` of a
-  coefficient by a variable, whose values are exactly the conjugates of the image of `c`
-  (`TauCeti.GroupAlgGeom.exists_eval_inv_mul_inl_mul_eq_iff_isConj`).
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isDegenerate_iff_of_genus_eq_zero`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.not_isDegenerate_of_genus_eq_zero_of_injective`: a
-  point is degenerate for an equation of genus `0` exactly when a coefficient `cⱼ` is mapped to
-  `1`, so never when the coefficients embed.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isCommutative_of_mem_V_genusTwo`: every solution of
-  `[x₁, y₁][x₂, y₂] = 1` is commutative, so this equation has no solution in general position.
-* `TauCeti.GroupAlgGeom.Quadratic.isStandard_oneCommutatorEquation`: `[x, y] = [a, b]` is a
-  standard orientable quadratic equation of genus one.
-* `TauCeti.GroupAlgGeom.Quadratic.isGeneralPosition_genusThree`: `[x₁, y₁][x₂, y₂][x₃, y₃] = 1`
-  has a solution in general position in `F(a, b)`.
+  variables alone ({name}`FreeGroup.exists_lift_eq_of_isConj`) and for every conjugate $`z^{-1} c z`
+  of a coefficient by a variable, whose values are exactly the conjugates of the image of $`c`
+  ({name}`TauCeti.GroupAlgGeom.exists_eval_inv_mul_inl_mul_eq_iff_isConj`).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isDegenerate_iff_of_genus_eq_zero`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.not_isDegenerate_of_genus_eq_zero_of_injective`:
+  a point is degenerate for an equation of genus $`0` exactly when a coefficient $`c_j` is mapped to
+  $`1`, so never when the coefficients embed.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isCommutative_of_mem_V_genusTwo`: every solution
+  of $`[x_1, y_1][x_2, y_2] = 1` is commutative, so this equation has no solution in general
+  position.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.isStandard_oneCommutatorEquation`: $`[x, y] = [a, b]` is
+  a standard orientable quadratic equation of genus one.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.isGeneralPosition_genusThree`:
+  $`[x_1, y_1][x_2, y_2][x_3, y_3] = 1` has a solution in general position in $`F(a, b)`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definitions 3–5.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §2,
   Definitions 14–16 and the proof of Proposition 5.
 -/
@@ -93,7 +99,7 @@ private theorem exists_map_eval_ofFn_eq {k : ℕ} {K : Type*} {e : K → X} (he 
   funext i
   exact ((he.factorsThrough _).apply_extend_eq_apply 1 (hF i)).trans (hV i)
 
-/-- **Separability.** The atoms of a standard quadratic equation are words in pairwise disjoint
+/-- *Separability.* The atoms of a standard quadratic equation are words in pairwise disjoint
 sets of variables, so values that each atom takes at some point are taken by all the atoms at one
 point. -/
 theorem exists_map_eval_atoms_eq {l : List H}
@@ -134,7 +140,7 @@ private theorem exists_inr_eq_or_exists_conj_eq_of_mem_atoms :
   · exact fun i => .inl ⟨_, map_pow ..⟩
   · exact ⟨fun i => .inl ⟨_, map_pow ..⟩, fun j => .inr ⟨_, _, rfl⟩⟩
 
-/-- **Complete spectrum.** The values of an atom of a standard quadratic equation are closed under
+/-- *Complete spectrum.* The values of an atom of a standard quadratic equation are closed under
 conjugation. -/
 theorem exists_eval_eq_of_mem_atoms_of_isConj {r : GX G X} (hr : r ∈ S.atoms) (v : X → H) {a : H}
     (ha : IsConj (eval ι v r) a) : ∃ w : X → H, eval ι w r = a := by
@@ -152,18 +158,19 @@ section Solutions
 
 variable (S : Standard G X) (ι : G →* H) (v : X → H)
 
-/-- A point `v` is degenerate for a standard quadratic equation `r₁ ⋯ r_k d = 1` when some atom
-`rᵢ` vanishes at `v`. -/
+/-- A point {lean}`v` is degenerate for a standard quadratic equation $`r_1 \cdots r_k d = 1` when
+some atom $`r_i` vanishes at {lean}`v`. -/
 def IsDegenerate : Prop :=
   ∃ r ∈ S.atoms, eval ι v r = 1
 
-/-- A point `v` is commutative for a standard quadratic equation `r₁ ⋯ r_k d = 1` when the values
-of consecutive atoms `rᵢ` and `rᵢ₊₁` at `v` commute. -/
+/-- A point {lean}`v` is commutative for a standard quadratic equation $`r_1 \cdots r_k d = 1` when
+the values of consecutive atoms $`r_i` and $`r_{i+1}` at {lean}`v` commute. -/
 def IsCommutative : Prop :=
   (S.atoms.map (eval ι v)).IsChain Commute
 
-/-- A point `v` is in general position for a standard quadratic equation `r₁ ⋯ r_k d = 1` when
-the values of no two consecutive atoms `rᵢ` and `rᵢ₊₁` at `v` commute. -/
+/-- A point {lean}`v` is in general position for a standard quadratic equation
+$`r_1 \cdots r_k d = 1` when the values of no two consecutive atoms $`r_i` and $`r_{i+1}` at
+{lean}`v` commute. -/
 def IsGeneralPosition : Prop :=
   (S.atoms.map (eval ι v)).IsChain fun a b => ¬Commute a b
 
@@ -178,16 +185,16 @@ theorem isGeneralPosition_iff :
 
 variable {S ι v}
 
-/-- A standard quadratic equation of genus `0` is `∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1`, so a point is degenerate
-for it exactly when some coefficient `cⱼ` is mapped to `1`. -/
+/-- A standard quadratic equation of genus $`0` is $`\prod_j z_j^{-1} c_j z_j d = 1`, so a point is
+degenerate for it exactly when some coefficient $`c_j` is mapped to $`1`. -/
 theorem isDegenerate_iff_of_genus_eq_zero (hg : S.genus = 0) :
     S.IsDegenerate ι v ↔ ∃ c ∈ S.coeffs.tail, ι c = 1 := by
   cases S <;> simp only [genus_orientable, genus_orientableCoeff, genus_nonorientable,
     genus_nonorientableCoeff] at hg <;> subst hg <;>
     simp_all [isDegenerate_iff, List.mem_ofFn, mul_assoc, inv_mul_eq_one]
 
-/-- When the coefficients embed into `H`, a standard quadratic equation of genus `0` has no
-degenerate point, since its atoms are conjugates of the nontrivial coefficients `cⱼ`. -/
+/-- When the coefficients embed into {lean}`H`, a standard quadratic equation of genus $`0` has no
+degenerate point, since its atoms are conjugates of the nontrivial coefficients $`c_j`. -/
 theorem not_isDegenerate_of_genus_eq_zero_of_injective (hg : S.genus = 0)
     (hι : Function.Injective ι) : ¬S.IsDegenerate ι v := by
   rw [isDegenerate_iff_of_genus_eq_zero hg]
@@ -206,7 +213,7 @@ theorem IsGeneralPosition.not_isCommutative (h : S.IsGeneralPosition ι v)
   rw [hl, List.isChain_cons_cons] at h ⊢
   exact fun h' => h.1 h'.1
 
-/-- Composing a point with an injective `G`-homomorphism neither creates nor destroys
+/-- Composing a point with an injective {lean}`G`-homomorphism neither creates nor destroys
 commutativity. -/
 theorem isCommutative_comp_iff {K : Type*} [Group K] {ιK : G →* K} (f : GHom ι ιK)
     (hf : Function.Injective f) : S.IsCommutative ιK (f ∘ v) ↔ S.IsCommutative ι v := by
@@ -224,7 +231,7 @@ section Commutators
 variable {n : ℕ} {x y : Fin n → X}
 
 /-- A point at which the two variables of each commutator take commuting values is a solution of
-`∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1`. -/
+$`\prod_{i=1}^{n} [x_i, y_i] = 1`. -/
 theorem mem_V_orientable_of_commute (ι : G →* H) (hn : 0 < n) (inj : (Sum.elim x y).Injective)
     {v : X → H} (hv : ∀ i, Commute (v (x i)) (v (y i))) :
     v ∈ V ι {(orientable n hn x y inj).toWord} := by
@@ -232,18 +239,18 @@ theorem mem_V_orientable_of_commute (ι : G →* H) (hn : 0 < n) (inj : (Sum.eli
   exact List.prod_eq_one <| by
     simp [map_commutatorElement, commutatorElement_eq_one_iff_commute, hv]
 
-/-- The trivial point is a solution of `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1`. -/
+/-- The trivial point is a solution of $`\prod_{i=1}^{n} [x_i, y_i] = 1`. -/
 theorem one_mem_V_orientable (ι : G →* H) (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     1 ∈ V ι {(orientable n hn x y inj).toWord} :=
   mem_V_orientable_of_commute ι hn inj fun _ => .one_left 1
 
-/-- The trivial solution of `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1` is degenerate. -/
+/-- The trivial solution of $`\prod_{i=1}^{n} [x_i, y_i] = 1` is degenerate. -/
 theorem isDegenerate_one_orientable (ι : G →* H) (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     (orientable n hn x y inj).IsDegenerate ι 1 :=
   ⟨_, (atoms_orientable (G := G) hn inj).symm ▸ List.mem_ofFn.2 ⟨⟨0, hn⟩, rfl⟩,
     by simp [map_commutatorElement]⟩
 
-/-- The trivial solution of `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1` is commutative. -/
+/-- The trivial solution of $`\prod_{i=1}^{n} [x_i, y_i] = 1` is commutative. -/
 theorem isCommutative_one_orientable (ι : G →* H) (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     (orientable n hn x y inj).IsCommutative ι 1 := by
   have h : ∀ r ∈ (orientable (G := G) n hn x y inj).atoms, eval ι 1 r = 1 := by
@@ -251,8 +258,8 @@ theorem isCommutative_one_orientable (ι : G →* H) (hn : 0 < n) (inj : (Sum.el
   rw [isCommutative_iff, List.map_congr_left h, List.map_const']
   exact List.isChain_replicate_of_rel _ (Commute.refl 1)
 
-/-- Every solution of the genus-two equation `[x₁, y₁][x₂, y₂] = 1` is commutative: the values of
-its two atoms are inverse to each other. -/
+/-- Every solution of the genus-two equation $`[x_1, y_1][x_2, y_2] = 1` is commutative: the values
+of its two atoms are inverse to each other. -/
 theorem isCommutative_of_mem_V_genusTwo {ι : G →* H} {v : X → H} {x y : Fin 2 → X}
     (inj : (Sum.elim x y).Injective) (hv : v ∈ V ι {(orientable 2 two_pos x y inj).toWord}) :
     (orientable 2 two_pos x y inj).IsCommutative ι v := by
@@ -264,7 +271,7 @@ theorem isCommutative_of_mem_V_genusTwo {ι : G →* H} {v : X → H} {x y : Fin
   rw [mul_eq_one_iff_eq_inv.1 hv]
   exact (Commute.refl _).inv_left
 
-/-- The genus-two equation `[x₁, y₁][x₂, y₂] = 1` has no solution in general position. -/
+/-- The genus-two equation $`[x_1, y_1][x_2, y_2] = 1` has no solution in general position. -/
 theorem not_isGeneralPosition_of_mem_V_genusTwo {ι : G →* H} {v : X → H} {x y : Fin 2 → X}
     (inj : (Sum.elim x y).Injective) (hv : v ∈ V ι {(orientable 2 two_pos x y inj).toWord}) :
     ¬(orientable 2 two_pos x y inj).IsGeneralPosition ι v := fun h =>
@@ -274,23 +281,23 @@ end Commutators
 
 end Standard
 
-/-! ### The equation `[x, y] = [a, b]` -/
+/-! ### The equation $`[x, y] = [a, b]` -/
 
 section OneCommutator
 
 variable (a b : G)
 
-/-- The equation `[x, y] = [a, b]` over `G`, where `[x, y] = x⁻¹ y⁻¹ x y`: the element
-`[x, y] [a, b]⁻¹` of `G[x, y]`. -/
+/-- The equation $`[x, y] = [a, b]` over {lean}`G`, where $`[x, y] = x^{-1} y^{-1} x y`: the element
+$`[x, y] [a, b]^{-1}` of $`G[x, y]`. -/
 def oneCommutatorEquation : GX G (Fin 2) :=
   ⁅(inr (FreeGroup.of 0) : GX G (Fin 2))⁻¹, (inr (FreeGroup.of 1))⁻¹⁆ * inl ⁅a⁻¹, b⁻¹⁆⁻¹
 
-/-- The left side `[x, y] [a, b]⁻¹` of the equation `[x, y] = [a, b]`. -/
+/-- The left side $`[x, y] [a, b]^{-1}` of the equation $`[x, y] = [a, b]`. -/
 theorem oneCommutatorEquation_def : oneCommutatorEquation a b =
     ⁅(inr (FreeGroup.of 0) : GX G (Fin 2))⁻¹, (inr (FreeGroup.of 1))⁻¹⁆ * inl ⁅a⁻¹, b⁻¹⁆⁻¹ := (rfl)
 
-/-- The equation `[x, y] = [a, b]` is a standard orientable quadratic equation of genus one: it
-has a nontrivial constant if `a` and `b` do not commute, and is `[x, y] = 1` otherwise. -/
+/-- The equation $`[x, y] = [a, b]` is a standard orientable quadratic equation of genus one: it has
+a nontrivial constant if {lean}`a` and {lean}`b` do not commute, and is $`[x, y] = 1` otherwise. -/
 theorem isStandard_oneCommutatorEquation :
     ∃ S : Standard G (Fin 2),
       S.toWord = oneCommutatorEquation a b ∧ S.IsOrientable ∧ S.genus = 1 := by
@@ -303,13 +310,13 @@ theorem isStandard_oneCommutatorEquation :
 
 variable {a b} {ι : G →* H} {v : Fin 2 → H}
 
-/-- The value of the left side of `[x, y] = [a, b]` at a pair. -/
+/-- The value of the left side of $`[x, y] = [a, b]` at a pair. -/
 @[simp]
 theorem eval_oneCommutatorEquation : eval ι v (oneCommutatorEquation a b) =
     ⁅(v 0)⁻¹, (v 1)⁻¹⁆ * ⁅(ι a)⁻¹, (ι b)⁻¹⁆⁻¹ := by
   simp [oneCommutatorEquation_def, map_commutatorElement]
 
-/-- The solutions of `[x, y] = [a, b]` are the pairs with the commutator of `(a, b)`. -/
+/-- The solutions of $`[x, y] = [a, b]` are the pairs with the commutator of $`(a, b)`. -/
 theorem mem_V_oneCommutatorEquation :
     v ∈ V ι {oneCommutatorEquation a b} ↔ ⁅(v 0)⁻¹, (v 1)⁻¹⁆ = ⁅(ι a)⁻¹, (ι b)⁻¹⁆ := by
   simp [mul_eq_one_iff_eq_inv]
@@ -320,8 +327,9 @@ end OneCommutator
 
 section Examples
 
-/-- In `F(a, b)`, the point `x₁ = a`, `y₁ = b`, `x₂ = b`, `y₂ = a²`, `x₃ = a`, `y₃ = a⁻¹ b a` is a
-solution of the genus-three equation `[x₁, y₁][x₂, y₂][x₃, y₃] = 1` in general position. -/
+/-- In $`F(a, b)`, the point $`x_1 = a`, $`y_1 = b`, $`x_2 = b`, $`y_2 = a^2`, $`x_3 = a`,
+$`y_3 = a^{-1} b a` is a solution of the genus-three equation $`[x_1, y_1][x_2, y_2][x_3, y_3] = 1`
+in general position. -/
 theorem isGeneralPosition_genusThree :
     let S : Standard (FreeGroup (Fin 2)) (Fin 3 ⊕ Fin 3) :=
       .orientable 3 (by omega) Sum.inl Sum.inr (by simp [Function.injective_id])
@@ -341,10 +349,11 @@ theorem isGeneralPosition_genusThree :
       SemiconjBy, and_true]
     decide
 
-/-- Over `F(a, b)`, `z₁⁻¹ a z₁ · z₂⁻¹ b z₂ · z₃⁻¹ a z₃ · (a b a)⁻¹ = 1` is a standard quadratic
-equation of type (2), orientable of genus `0` with atomic rank `3` and Euler characteristic `-2`.
-The trivial point is a solution in general position: the adjacent atom values are `a`, `b`,
-`a`. -/
+/-- Over $`F(a, b)`,
+$`z_1^{-1} a z_1 \cdot z_2^{-1} b z_2 \cdot z_3^{-1} a z_3 \cdot (a b a)^{-1} = 1` is a standard
+quadratic equation of type (2), orientable of genus $`0` with atomic rank $`3` and Euler
+characteristic $`-2`. The trivial point is a solution in general position: the adjacent atom values
+are $`a`, $`b`, $`a`. -/
 theorem isGeneralPosition_conjugates :
     let S : Standard (FreeGroup (Fin 2)) (Fin 3) :=
       .orientableCoeff 0 3 (by omega) Fin.elim0 Fin.elim0 id (by decide) ![.of 0, .of 1, .of 0]

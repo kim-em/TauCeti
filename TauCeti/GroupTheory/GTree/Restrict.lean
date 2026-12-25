@@ -7,48 +7,53 @@ module
 
 public import TauCeti.GroupTheory.GTree.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Induce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a tree with a group action
 
-A `G`-tree restricts along a homomorphism `H →* G` to an `H`-tree on the same tree
-(`GTree.comap`), and to a nonempty convex `G`-invariant set of vertices, with the darts joining
-them (`GTree.subtree`, on the subgraph induced on the set, which is a tree by
-`SerreGraph.IsTree.induce`). Together they give the action of a subgroup on an invariant subtree,
-the setting of induced splittings.
+A $`G`-tree restricts along a group homomorphism from $`H` to $`G` to an $`H`-tree on the same tree
+({forward (full := TauCeti.GTree.comap)}`GTree.comap`), and to a nonempty convex $`G`-invariant set
+of vertices, with the darts joining them ({forward (full := TauCeti.GTree.subtree)}`GTree.subtree`,
+on the subgraph induced on the set, which is a tree by
+{name (full := TauCeti.SerreGraph.IsTree.induce)}`SerreGraph.IsTree.induce`). Together they give the
+action of a subgroup on an invariant subtree, the setting of induced splittings.
 
-Stabilizers for the restriction along `f : H →* G` are preimages under `f`, an element of `H`
-is elliptic exactly when its image is, and its translation length is that of its image. Restricting
-along a surjective homomorphism, for instance precomposing the action with an automorphism of `G`,
-keeps the quotient graph and keeps a minimal tree minimal; restricting a minimal tree to a subgroup
-need not give a minimal tree. Stabilizers and distances in an invariant subtree are those of the
-tree.
+Stabilizers for the restriction along a homomorphism $`f` from $`H` to $`G` are preimages under
+$`f`, an element of $`H` is elliptic exactly when its image is, and its translation length is that
+of its image. Restricting along a surjective homomorphism, for instance precomposing the action with
+an automorphism of $`G`, keeps the quotient graph and keeps a minimal tree minimal; restricting a
+minimal tree to a subgroup need not give a minimal tree. Stabilizers and distances in an invariant
+subtree are those of the tree.
 
-For a subgroup `H` and a nonempty convex `H`-invariant set `C` of vertices, `GTree.restrict` is
-the action of `H` on the subtree spanned by `C`: an element of `H` moves a vertex or a dart of the
-subtree as it does in `T`, so the stabilizer in `H` of a vertex or a dart is its stabilizer in `G`
-intersected with `H`, and distances in the subtree are those of `T`. By the structure theorem for
-groups acting on trees, the quotient graph of this action carries the splitting of `H` induced by
-`C`.
+For a subgroup $`H` and a nonempty convex $`H`-invariant set $`C` of vertices,
+{forward (full := TauCeti.GTree.restrict)}`GTree.restrict` is the action of $`H` on the subtree
+spanned by $`C`: an element of $`H` moves a vertex or a dart of the subtree as it does in $`T`, so
+the stabilizer in $`H` of a vertex or a dart is its stabilizer in $`G` intersected with $`H`, and
+distances in the subtree are those of $`T`. By the structure theorem for groups acting on trees, the
+quotient graph of this action carries the splitting of $`H` induced by $`C`.
 
 ## Main declarations
 
-* `TauCeti.GTree.comap`: the restriction of a `G`-tree along a homomorphism `H →* G`.
-* `TauCeti.GTree.comapQuotientIso`: along a surjective homomorphism, the restriction has the same
-  quotient graph.
-* `TauCeti.GTree.subtree`: the restriction of a `G`-tree to a nonempty convex invariant set of
-  vertices.
-* `TauCeti.GTree.restrict`: the action of a subgroup on an invariant subtree.
-* `TauCeti.GTree.stabilizer_restrict_vertex`, `TauCeti.GTree.map_stabilizer_restrict_vertex`
-  (and the `_dart` versions): its stabilizers are the intersections of the subgroup with the
-  stabilizers in `G`.
-* `TauCeti.GTree.dist_restrict`: its distances are those of the tree.
+* {forward}`TauCeti.GTree.comap`: the restriction of a $`G`-tree along a homomorphism from $`H` to
+  $`G`.
+* {forward}`TauCeti.GTree.comapQuotientIso`: along a surjective homomorphism, the restriction has
+  the same quotient graph.
+* {forward}`TauCeti.GTree.subtree`: the restriction of a $`G`-tree to a nonempty convex invariant
+  set of vertices.
+* {forward}`TauCeti.GTree.restrict`: the action of a subgroup on an invariant subtree.
+* {forward}`TauCeti.GTree.stabilizer_restrict_vertex`,
+  {forward}`TauCeti.GTree.map_stabilizer_restrict_vertex` (and the dart versions): its
+  stabilizers are the intersections of the subgroup with the stabilizers in $`G`.
+* {forward}`TauCeti.GTree.dist_restrict`: its distances are those of the tree.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definition 2.8.
-* J.-P. Serre, *Trees*, Chapter I, §5.5.
+* J.-P. Serre, _Trees_, Chapter I, §5.5.
 -/
 
 public section
@@ -64,8 +69,8 @@ namespace GTree
 
 variable {G : Type w} [Group G] {H : Type w'} [Group H] (T : GTree.{u, v} G)
 
-/-- The restriction of a `G`-tree along a homomorphism `H →* G`: the same tree, on which `H`
-acts through `G`. -/
+/-- The restriction of a {lean}`G`-tree along a homomorphism {lean}`H →* G`: the same tree, on which
+{lean}`H` acts through {lean}`G`. -/
 @[expose] def comap (f : H →* G) : GTree.{u, v} H where
   toSerreGraph := T.toSerreGraph
   isTree := T.isTree
@@ -75,16 +80,18 @@ acts through `G`. -/
 @[simp] theorem comap_toSerreGraph (f : H →* G) : (T.comap f).toSerreGraph = T.toSerreGraph :=
   (rfl)
 
-/-! A vertex or dart of `T.comap f` is one of `T`: `comap` keeps the graph of `T`
-(`comap_toSerreGraph`), so `(T.comap f).V` and `(T.comap f).E` are `T.V` and `T.E` by definition.
-In the statements below, `show` gives a vertex or dart of `T.comap f` the type `T.V` or `T.E`, on
-which `G` acts. -/
+/-! A vertex or dart of the restriction of $`T` along $`f` is one of $`T`: {forward}`comap` keeps
+the graph of $`T` ({forward}`comap_toSerreGraph`), so the vertices of the restriction of $`T` along
+$`f` and the darts of the restriction of $`T` along $`f` are {lean}`T.V` and {lean}`T.E` by
+definition. In the statements below, {tactic}`show` gives a vertex or dart of the restriction the
+type {lean}`T.V` or {lean}`T.E`, on which $`G` acts. -/
 
-/-- An element of `H` acts on the restricted tree through its image in `G`. -/
+/-- An element of {lean}`H` acts on the restricted tree through its image in {lean}`G`. -/
 @[simp] theorem comap_smul_vertex (f : H →* G) (h : H) (v : (T.comap f).V) :
     h • v = f h • (show T.V from v) := (rfl)
 
-/-- An element of `H` acts on the darts of the restricted tree through its image in `G`. -/
+/-- An element of {lean}`H` acts on the darts of the restricted tree through its image in {lean}`G`.
+-/
 @[simp] theorem comap_smul_dart (f : H →* G) (h : H) (e : (T.comap f).E) :
     h • e = f h • (show T.E from e) := (rfl)
 
@@ -104,14 +111,15 @@ which `G` acts. -/
   -- Both sides say `f h • e = e`, with `e` read in `(T.comap f).E` and in `T.E`.
   exact Iff.rfl
 
-/-- An element acts elliptically on the restricted tree exactly when its image does on `T`. -/
+/-- An element acts elliptically on the restricted tree exactly when its image does on {lean}`T`. -/
 @[simp] theorem isElliptic_comap_iff (f : H →* G) (h : H) :
     (T.comap f).IsElliptic h ↔ T.IsElliptic (f h) := by
   simp only [isElliptic_iff, comap_smul_vertex]
   -- Both sides say that `f h` fixes a vertex, ranging over `(T.comap f).V` and over `T.V`.
   exact Iff.rfl
 
-/-- The translation length of an element on the restricted tree is that of its image on `T`. -/
+/-- The translation length of an element on the restricted tree is that of its image on {lean}`T`.
+-/
 @[simp] theorem translationLength_comap (f : H →* G) (h : H) :
     (T.comap f).translationLength h = T.translationLength (f h) := by
   -- The restricted tree has the vertices and distances of `T`, and `h` moves them as `f h` does.
@@ -129,7 +137,7 @@ theorem IsMinimal.comap (hT : T.IsMinimal) {f : H →* G} (hf : Function.Surject
     exact hinv h v hv
 
 /-- Restricting a tree along a surjective homomorphism does not change its quotient graph: the
-orbits of `H` are those of `G`. -/
+orbits of {lean}`H` are those of {lean}`G`. -/
 noncomputable def comapQuotientIso (f : H →* G) (hf : Function.Surjective f) :
     (T.comap f).quotient.Iso T.quotient :=
   (SerreGraph.quotientLift (T.comap f).smul_ne_rev T.quotientMap
@@ -157,14 +165,16 @@ noncomputable def comapQuotientIso (f : H →* G) (hf : Function.Surjective f) :
       obtain ⟨y, rfl⟩ := T.quotientMap_mapE_surjective y
       exact ⟨(T.comap f).quotientMap.mapE y, SerreGraph.quotientLift_mapE_quotientMap ..⟩⟩
 
-/-- `comapQuotientIso` sends the orbit of a vertex under `H` to its orbit under `G`. -/
+/-- {name}`comapQuotientIso` sends the orbit of a vertex under {lean}`H` to its orbit under
+{lean}`G`. -/
 @[simp] theorem comapQuotientIso_equivV_quotientMap (f : H →* G) (hf : Function.Surjective f)
     (v : T.V) :
     (T.comapQuotientIso f hf).equivV ((T.comap f).quotientMap.mapV v) = T.quotientMap.mapV v :=
   (SerreGraph.Hom.toIso_equivV_apply ..).trans
     (SerreGraph.quotientLift_mapV_quotientMap (Γ := T.toSerreGraph) ..)
 
-/-- `comapQuotientIso` sends the orbit of a dart under `H` to its orbit under `G`. -/
+/-- {name}`comapQuotientIso` sends the orbit of a dart under {lean}`H` to its orbit under {lean}`G`.
+-/
 @[simp] theorem comapQuotientIso_equivE_quotientMap (f : H →* G) (hf : Function.Surjective f)
     (e : T.E) :
     (T.comapQuotientIso f hf).equivE ((T.comap f).quotientMap.mapE e) = T.quotientMap.mapE e :=
@@ -191,18 +201,20 @@ def induceAut (hinv : ∀ g : G, ∀ v ∈ C, g • v ∈ C) (g : G) :
   map_rev e := Subtype.ext (T.rev_smul g e.val).symm
 
 variable {C} in
-/-- The automorphism given by `g` moves a vertex `v` of the induced subgraph to `g • v`. -/
+/-- The automorphism given by {lean}`g` moves a vertex {lean}`v` of the induced subgraph to
+$`g \cdot v`. -/
 @[simp] theorem induceAut_equivV_apply_val (hinv : ∀ g : G, ∀ v ∈ C, g • v ∈ C) (g : G)
     (v : (T.toSerreGraph.induce C).V) :
     ((T.induceAut C hinv g).equivV v).val = g • (Subtype.val v : T.V) := (rfl)
 
 variable {C} in
-/-- The automorphism given by `g` moves a dart `e` of the induced subgraph to `g • e`. -/
+/-- The automorphism given by {lean}`g` moves a dart {lean}`e` of the induced subgraph to
+$`g \cdot e`. -/
 @[simp] theorem induceAut_equivE_apply_val (hinv : ∀ g : G, ∀ v ∈ C, g • v ∈ C) (g : G)
     (e : (T.toSerreGraph.induce C).E) :
     ((T.induceAut C hinv g).equivE e).val = g • (Subtype.val e : T.E) := (rfl)
 
-/-- The restriction of a `G`-tree to a nonempty convex invariant set of vertices: the subtree
+/-- The restriction of a {lean}`G`-tree to a nonempty convex invariant set of vertices: the subtree
 induced on the set, with the restricted action. -/
 @[expose] def subtree (hC : T.IsConvex C) (hne : C.Nonempty) (hinv : ∀ g : G, ∀ v ∈ C, g • v ∈ C) :
     GTree.{u, v} G where
@@ -257,8 +269,8 @@ namespace GTree
 
 variable {G : Type w} [Group G] (T : GTree.{u, v} G) (H : Subgroup G)
 
-/-- The action of a subgroup `H` on the subtree spanned by a nonempty convex `H`-invariant set of
-vertices. -/
+/-- The action of a subgroup {lean}`H` on the subtree spanned by a nonempty convex
+{lean}`H`-invariant set of vertices. -/
 @[expose] def restrict (C : Set T.V) (hC : T.IsConvex C) (hne : C.Nonempty)
     (hinv : ∀ h ∈ H, ∀ v ∈ C, h • v ∈ C) : GTree.{u, v} H :=
   (T.comap H.subtype).subtree C hC hne fun h v hv => hinv h h.property v hv
@@ -281,36 +293,36 @@ theorem restrict_dart_val_mem (e : (T.restrict H C hC hne hinv).E) :
     (Subtype.val e : T.E) ∈ T.inducedDarts C :=
   e.property
 
-/-- An element of `H` moves a vertex of an invariant subtree as it moves it in the tree. -/
+/-- An element of {lean}`H` moves a vertex of an invariant subtree as it moves it in the tree. -/
 @[simp] theorem restrict_smul_vertex_val (h : H) (v : (T.restrict H C hC hne hinv).V) :
     Subtype.val (h • v) = (h : G) • (Subtype.val v : T.V) :=
   (T.comap H.subtype).subtree_smul_vertex_val hC hne _ h v
 
-/-- An element of `H` moves a dart of an invariant subtree as it moves it in the tree. -/
+/-- An element of {lean}`H` moves a dart of an invariant subtree as it moves it in the tree. -/
 @[simp] theorem restrict_smul_dart_val (h : H) (e : (T.restrict H C hC hne hinv).E) :
     Subtype.val (h • e) = (h : G) • (Subtype.val e : T.E) :=
   (T.comap H.subtype).subtree_smul_dart_val hC hne _ h e
 
-/-- The stabilizer in `H` of a vertex of an invariant subtree is the preimage of its stabilizer
-in `G`. -/
+/-- The stabilizer in {lean}`H` of a vertex of an invariant subtree is the preimage of its
+stabilizer in {lean}`G`. -/
 @[simp] theorem stabilizer_restrict_vertex (v : (T.restrict H C hC hne hinv).V) :
     stabilizer H v = (stabilizer G (Subtype.val v : T.V)).comap H.subtype :=
   ((T.comap H.subtype).stabilizer_subtree_vertex hC hne _ v).trans (stabilizer_comap_vertex _ _ _)
 
-/-- The stabilizer in `H` of a dart of an invariant subtree is the preimage of its stabilizer
-in `G`. -/
+/-- The stabilizer in {lean}`H` of a dart of an invariant subtree is the preimage of its stabilizer
+in {lean}`G`. -/
 @[simp] theorem stabilizer_restrict_dart (e : (T.restrict H C hC hne hinv).E) :
     stabilizer H e = (stabilizer G (Subtype.val e : T.E)).comap H.subtype :=
   ((T.comap H.subtype).stabilizer_subtree_dart hC hne _ e).trans (stabilizer_comap_dart _ _ _)
 
-/-- The stabilizer in `H` of a vertex of an invariant subtree is the intersection of `H` with its
-stabilizer in `G`. -/
+/-- The stabilizer in {lean}`H` of a vertex of an invariant subtree is the intersection of {lean}`H`
+with its stabilizer in {lean}`G`. -/
 theorem map_stabilizer_restrict_vertex (v : (T.restrict H C hC hne hinv).V) :
     (stabilizer H v).map H.subtype = H ⊓ stabilizer G (Subtype.val v : T.V) := by
   rw [stabilizer_restrict_vertex, Subgroup.map_comap_eq, Subgroup.range_subtype]
 
-/-- The stabilizer in `H` of a dart of an invariant subtree is the intersection of `H` with its
-stabilizer in `G`. -/
+/-- The stabilizer in {lean}`H` of a dart of an invariant subtree is the intersection of {lean}`H`
+with its stabilizer in {lean}`G`. -/
 theorem map_stabilizer_restrict_dart (e : (T.restrict H C hC hne hinv).E) :
     (stabilizer H e).map H.subtype = H ⊓ stabilizer G (Subtype.val e : T.E) := by
   rw [stabilizer_restrict_dart, Subgroup.map_comap_eq, Subgroup.range_subtype]

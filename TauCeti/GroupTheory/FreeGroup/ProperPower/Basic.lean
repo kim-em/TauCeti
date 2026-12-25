@@ -10,15 +10,18 @@ public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 public import TauCeti.GroupTheory.ProperPower
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Commutator
 
+set_option doc.verso true
+
 /-!
 # Proper powers in free groups
 
-Free generators and commutators of distinct generators are not proper powers; in particular, a
-free generator is not a square. For the commutator this is the case of distinct, hence
-non-commuting, generators in Schützenberger's theorem (`IsFreeGroup.not_isProperPower_commutator`).
-The same holds for the commutator `a⁻¹ b⁻¹ a b` in the convention of surface groups, a conjugate of
-`⁅a, b⁆ = a b a⁻¹ b⁻¹`. A word that is a power `uⁿ`, `n ≥ 2`, of a word represents a proper power,
-so the words representing elements that are not proper powers are not such powers of words.
+Free generators and commutators of distinct generators are not proper powers; in particular, a free
+generator is not a square. For the commutator this is the case of distinct, hence non-commuting,
+generators in Schützenberger's theorem ({name}`IsFreeGroup.not_isProperPower_commutator`). The same
+holds for the commutator $`a^{-1} b^{-1} a b` in the convention of surface groups, a conjugate of
+$`[a, b] = a b a^{-1} b^{-1}`. A word that is a power $`u^n`, $`n \ge 2`, of a word represents a
+proper power, so the words representing elements that are not proper powers are not such powers of
+words.
 -/
 
 public section
@@ -33,14 +36,14 @@ theorem isProperPower_of_sq (a : α) : TauCeti.IsProperPower (of a ^ 2) :=
   TauCeti.isProperPower_pow (of a) (by omega)
 
 /-- A word representing an element of the free group that is not a proper power is not itself a
-power `uⁿ` of a word `u` with `n ≥ 2`. -/
+power $`u^n` of a word $`u` with $`n \ge 2`. -/
 theorem not_exists_eq_flatten_replicate_of_not_isProperPower {w : List (α × Bool)}
     (hw : ¬TauCeti.IsProperPower (mk w)) : ¬∃ u n, 2 ≤ n ∧ w = (List.replicate n u).flatten := by
   rintro ⟨u, n, hn, rfl⟩
   exact hw (TauCeti.isProperPower_iff.2 ⟨mk u, n, hn, by rw [pow_mk]⟩)
 
 /-- A coordinate homomorphism sending a chosen free generator to the generator of
-`Multiplicative ℤ`. -/
+{lean}`Multiplicative ℤ`. -/
 theorem exists_monoidHom_apply_eq_ofAdd_one (a : α) :
     ∃ f : FreeGroup α →* Multiplicative ℤ, f (of a) = Multiplicative.ofAdd 1 := by
   classical
@@ -57,7 +60,7 @@ theorem exists_monoidHom_apply_eq_ofAdd_one (a : α) :
 @[simp] theorem not_isSquare_of (a : α) : ¬IsSquare (of a) := fun ⟨r, hr⟩ =>
   not_isProperPower_of a (hr ▸ sq r ▸ TauCeti.isProperPower_pow r le_rfl)
 
-/-- If a generator of a free group is the `m`-th power of some element, then `m = ±1`. -/
+/-- If a generator of a free group is the {lean}`m`-th power of some element, then $`m = \pm1`. -/
 theorem natAbs_eq_one_of_of_eq_zpow {a : α} {r : FreeGroup α} {m : ℤ} (h : of a = r ^ m) :
     m.natAbs = 1 :=
   TauCeti.natAbs_eq_one_of_not_isProperPower_zpow (h ▸ FreeGroup.not_isProperPower_of a)
@@ -68,8 +71,8 @@ theorem not_isProperPower_commutator {a b : α} (hab : a ≠ b) :
   IsFreeGroup.not_isProperPower_commutator fun h =>
     hab (eq_of_commute_of_of (commutatorElement_eq_one_iff_commute.1 h))
 
-/-- The commutator `a⁻¹ b⁻¹ a b` of two distinct free generators, in the convention
-`[x, y] = x⁻¹ y⁻¹ x y` of surface groups, is not a proper power. -/
+/-- The commutator $`a^{-1} b^{-1} a b` of two distinct free generators, in the convention
+$`[x, y] = x^{-1} y^{-1} x y` of surface groups, is not a proper power. -/
 theorem not_isProperPower_inv_mul_inv_mul_mul {a b : α} (hab : a ≠ b) :
     ¬ TauCeti.IsProperPower ((of a)⁻¹ * (of b)⁻¹ * of a * of b) := by
   -- It is the conjugate of `⁅a, b⁆` by `(b a)⁻¹`.

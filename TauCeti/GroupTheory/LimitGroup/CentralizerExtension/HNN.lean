@@ -8,47 +8,59 @@ module
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Basic
 import TauCeti.GroupTheory.HNNExtension.Map
 import TauCeti.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # HNN extensions along centralizers mapped to an extension of a centralizer
 
-Let `B` be a group and `α, β ∈ B`, and let `φ : C_B(α) ≃* C_B(β)` be an isomorphism of their
-centralizers sending `α` to `β`. The HNN extension `HNNExtension B (C_B(α)) (C_B(β)) φ`, with
-`t a t⁻¹ = φ a`, maps to an extension of a centralizer: given an embedding `θ : B →* K` and
-`k ∈ K` with `θ (φ a) = k⁻¹ θ(a) k`, send `B` by `θ` and `t` to `(k s)⁻¹`, where `s` is the new
-letter of `K(θ β, ℤ)` (`TauCeti.LimitGroup.CentralizerExt.hnnLift`). This homomorphism is injective
-(`TauCeti.LimitGroup.CentralizerExt.hnnLift_injective`): by Britton's lemma, a reduced word of the
-HNN extension goes to a reduced word of `K(θ β, ℤ)` of the same length in the new letter, since a
-pinch `s⁻¹ (k⁻¹ θ(b) k) s` or `s θ(b) s⁻¹` occurs exactly when `θ(b)` commutes with `θ(α)` or with
-`θ(β)`, that is, when `b` lies in an associated subgroup.
+Let $`B` be a group and $`\alpha, \beta \in B`, and let
+$`\varphi \colon C_B(\alpha) \simeq_{*} C_B(\beta)` be an isomorphism of their centralizers sending
+$`\alpha` to $`\beta`. The HNN extension
+$`\operatorname{HNNExtension}(B, C_B(\alpha), C_B(\beta), \varphi)`, with $`t a t^{-1} = \varphi a`,
+maps to an extension of a centralizer: given an embedding $`\theta`, a group homomorphism from $`B`
+to $`K`, and $`k \in K` with $`\theta(\varphi(a)) = k^{-1} \theta(a) k`, send $`B` by $`\theta` and
+$`t` to $`(k s)^{-1}`, where $`s` is the new letter of $`K(\theta \beta, \mathbb{Z})`
+({forward}`TauCeti.LimitGroup.CentralizerExt.hnnLift`). This homomorphism is injective
+({forward}`TauCeti.LimitGroup.CentralizerExt.hnnLift_injective`): by Britton's lemma, a reduced word
+of the HNN extension goes to a reduced word of $`K(\theta \beta, \mathbb{Z})` of the same length in
+the new letter, since a pinch $`s^{-1} (k^{-1} \theta(b) k) s` or $`s \theta(b) s^{-1}` occurs
+exactly when $`\theta(b)` commutes with $`\theta(\alpha)` or with $`\theta(\beta)`, that is, when
+$`b` lies in an associated subgroup.
 
-This gives each conjugate atom `z⁻¹ c z` of a standard quadratic equation its own letter of an
-extension of a centralizer, as in the pinch argument of [VAR-I], Propositions 10–14. There the
-associated subgroups are the cyclic groups `⟨c⟩`; here they are the full centralizers, which is
-what makes the pinches of the HNN extension and of the extension of a centralizer correspond.
+This gives each conjugate atom $`z^{-1} c z` of a standard quadratic equation its own letter of an
+extension of a centralizer, as in the pinch argument of \[VAR-I\], Propositions 10–14. There the
+associated subgroups are the cyclic groups $`\langle c\rangle`; here they are the full centralizers,
+which is what makes the pinches of the HNN extension and of the extension of a centralizer
+correspond.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.CentralizerExt.hnnLift`: the homomorphism
-  `HNNExtension B (C_B(α)) (C_B(β)) φ →* K(θ β, ℤ)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.hnnLift`: the homomorphism from
+  $`\operatorname{HNNExtension}(B, C_B(\alpha), C_B(\beta), \varphi)` to
+  $`K(\theta \beta, \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.hnnLift_injective`: it is injective.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.hnnLift_injective`: it is injective.
 
 ## Implementation notes
 
-Conjugation by `k⁻¹` maps `C_K(θ α)` onto `C_K(θ β)`. The homomorphism `K(θ β, ℤ)` to the HNN
-extension of `K` along it that is the identity on `K` and sends `s` to `k⁻¹ t⁻¹`, composed with
-`hnnLift`, is the homomorphism of HNN extensions induced by `θ`. That one is injective by the
-Britton transfer `HNNExtension.map_injective`, since `θ` pulls `C_K(θ α)` and `C_K(θ β)` back to
-`C_B(α)` and `C_B(β)`; hence so is `hnnLift`.
+Conjugation by $`k^{-1}` maps $`C_K(\theta \alpha)` onto $`C_K(\theta \beta)`. The homomorphism
+$`K(\theta \beta, \mathbb{Z})` to the HNN extension of $`K` along it that is the identity on $`K`
+and sends $`s` to $`k^{-1} t^{-1}`, composed with
+{forward (full := TauCeti.LimitGroup.CentralizerExt.hnnLift)}`hnnLift`, is the homomorphism of HNN
+extensions induced by $`\theta`. That one is injective by the Britton transfer
+{name}`HNNExtension.map_injective`, since $`\theta` pulls $`C_K(\theta \alpha)` and
+$`C_K(\theta \beta)` back to $`C_B(\alpha)` and $`C_B(\beta)`; hence so is
+{forward (full := TauCeti.LimitGroup.CentralizerExt.hnnLift)}`hnnLift`.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter IV, §2
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter IV, §2
   (Britton's lemma).
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §5,
   Propositions 10–14.
 -/
@@ -61,9 +73,10 @@ namespace TauCeti.LimitGroup.CentralizerExt
 
 variable {B K : Type*} [Group B] [Group K] {α β : B}
 
-/-- The homomorphism `HNNExtension B (C_B(α)) (C_B(β)) φ →* K(θ β, ℤ)` that is `θ` on `B` and
-sends the stable letter `t` to `(k s)⁻¹`, where `s = t 0` is the new letter of `K(θ β, ℤ)`. It is
-well defined when `θ (φ a) = k⁻¹ θ(a) k` for `a ∈ C_B(α)`. -/
+/-- The homomorphism from $`\operatorname{HNNExtension}(B, C_B(\alpha), C_B(\beta), \varphi)` to
+$`K(\theta \beta, \mathbb{Z})` that is {lean}`θ` on {lean}`B` and sends the stable letter {name}`t`
+to $`(k s)^{-1}`, where $`s = t(0)` is the new letter of $`K(\theta \beta, \mathbb{Z})`. It is well
+defined when $`\theta(\varphi(a)) = k^{-1} \theta(a) k` for $`a \in C_B(\alpha)`. -/
 def hnnLift (φ : centralizer {α} ≃* centralizer {β}) (θ : B →* K) (k : K)
     (hφ : ∀ a : centralizer {α}, θ (φ a) = k⁻¹ * θ a * k) :
     HNNExtension B (centralizer {α}) (centralizer {β}) φ →* CentralizerExt (θ β) 1 :=
@@ -86,9 +99,11 @@ def hnnLift (φ : centralizer {α} ≃* centralizer {β}) (θ : B →* K) (k : K
     hnnLift φ θ k hφ HNNExtension.t = (of k * t 0)⁻¹ :=
   HNNExtension.lift_t _ _ _
 
-/-- **Britton transfer.** If `θ : B →* K` is injective and `φ : C_B(α) ≃* C_B(β)` sends `α` to
-`β` and is conjugation by `k` after `θ`, the homomorphism
-`HNNExtension B (C_B(α)) (C_B(β)) φ →* K(θ β, ℤ)` that is `θ` on `B` and sends `t` to `(k s)⁻¹`
+/-- *Britton transfer.* If {lean}`θ : B →* K` is injective and
+$`\varphi \colon C_B(\alpha) \simeq_{*} C_B(\beta)` sends {lean}`α` to {lean}`β` and is conjugation
+by {lean}`k` after {lean}`θ`, the homomorphism from
+$`\operatorname{HNNExtension}(B, C_B(\alpha), C_B(\beta), \varphi)` to
+$`K(\theta \beta, \mathbb{Z})` that is {lean}`θ` on {lean}`B` and sends {name}`t` to $`(k s)^{-1}`
 is injective. -/
 theorem hnnLift_injective (φ : centralizer {α} ≃* centralizer {β})
     (hφβ : (φ ⟨α, mem_centralizer_singleton_iff.2 rfl⟩ : B) = β) {θ : B →* K}

@@ -7,24 +7,28 @@ module
 
 public import Mathlib.GroupTheory.Index
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index three from three covering cosets
 
-Let `H` be a subgroup of a group `G`. If some `g` has `g² ∉ H` and every element of `G` lies in
-one of the left cosets `H`, `g H` and `g⁻¹ H`, then `H` has index three: the hypothesis `g² ∉ H`
-rules out each coincidence `H = g H`, `H = g⁻¹ H` and `g H = g⁻¹ H`, so the classes of `1`, `g`
-and `g⁻¹` enumerate `G ⧸ H` without repetition.
+Let $`H` be a subgroup of a group $`G`. If some $`g` has $`g^2 \notin H` and every element of $`G`
+lies in one of the left cosets $`H`, $`g H` and $`g^{-1} H`, then $`H` has index three: the
+hypothesis $`g^2 \notin H` rules out each coincidence $`H = g H`, $`H = g^{-1} H` and
+$`g H = g^{-1} H`, so the classes of $`1`, $`g` and $`g^{-1}` enumerate $`G / H` without repetition.
 
-For example, at Tate's reduction symbol `IV*` the points of an elliptic curve with singular
-reduction fall into two classes, one for each root of a residue quadratic, and negation exchanges
-the classes. So if some point has singular reduction, the subgroup of points with nonsingular
-reduction has index three; otherwise it is the whole group.
+For example, at Tate's reduction symbol $`\mathrm{IV}^*` the points of an elliptic curve with
+singular reduction fall into two classes, one for each root of a residue quadratic, and negation
+exchanges the classes. So if some point has singular reduction, the subgroup of points with
+nonsingular reduction has index three; otherwise it is the whole group.
 
 ## Main results
 
-* `Subgroup.index_eq_three_of_sq_notMem` and `AddSubgroup.index_eq_three_of_two_nsmul_notMem`: if
-  `g² ∉ H` and every element lies in `H`, `g H` or `g⁻¹ H`, then `H.index = 3`.
+* {forward}`Subgroup.index_eq_three_of_sq_notMem` and
+  {forward}`AddSubgroup.index_eq_three_of_two_nsmul_notMem`: if $`g^2 \notin H` and every element
+  lies in $`H`, $`g H` or $`g^{-1} H`, then $`\operatorname{index}(H) = 3`.
 -/
 
 public section
@@ -33,11 +37,12 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-/-- **Three covering cosets give index three.** If `g² ∉ H` and every `a` satisfies `a ∈ H`,
-`g⁻¹ a ∈ H` or `g a ∈ H` (that is, `a` lies in `H`, `g H` or `g⁻¹ H`), then `H.index = 3`. -/
-@[to_additive index_eq_three_of_two_nsmul_notMem /-- **Three covering cosets give index three.**
-If `2 • g ∉ H` and every `a` satisfies `a ∈ H`, `-g + a ∈ H` or `g + a ∈ H` (that is, `a` lies in
-`H`, `g + H` or `-g + H`), then `H.index = 3`. -/]
+/-- *Three covering cosets give index three.* If $`g^2 \notin H` and every $`a` satisfies
+$`a \in H`, $`g^{-1} a \in H` or $`g a \in H` (that is, $`a` lies in {lean}`H`, $`g H` or
+$`g^{-1} H`), then {lean}`H.index = 3`. -/
+@[to_additive index_eq_three_of_two_nsmul_notMem /-- *Three covering cosets give index three.* If
+$`2 \cdot g \notin H` and every $`a` satisfies $`a \in H`, $`-g + a \in H` or $`g + a \in H` (that
+is, $`a` lies in {lean}`H`, $`g + H` or $`-g + H`), then {lean}`H.index = 3`. -/]
 theorem index_eq_three_of_sq_notMem {g : G} (hg : g ^ 2 ∉ H)
     (h : ∀ a, a ∈ H ∨ g⁻¹ * a ∈ H ∨ g * a ∈ H) : H.index = 3 := by
   have hg₁ : g ∉ H := fun hg₁ ↦ hg (H.pow_mem hg₁ 2)

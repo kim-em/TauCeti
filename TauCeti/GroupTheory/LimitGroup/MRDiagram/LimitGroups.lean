@@ -8,37 +8,40 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Discrimination
 public import TauCeti.GroupTheory.LimitGroup.MRDiagram.Basic
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Makanin–Razborov diagrams with limit vertex groups
 
 In the canonical diagrams of the homomorphisms from a finitely generated group to a free group
-`F`, the group at every vertex other than the root is a limit group: a finitely generated fully
-residually free group. In the version with coefficients the vertex groups receive `F`, and fully
-residually free means discriminated by `F` through homomorphisms fixing the coefficients.
+$`F`, the group at every vertex other than the root is a limit group: a finitely generated fully
+residually free group. In the version with coefficients the vertex groups receive $`F`, and fully
+residually free means discriminated by $`F` through homomorphisms fixing the coefficients.
 
-This file states the condition for a diagram over an arbitrary group `A` of coefficients and an
-arbitrary target `L` receiving `A`. Finite generation is that of the vertex group itself, not
+This file states the condition for a diagram over an arbitrary group $`A` of coefficients and an
+arbitrary target $`L` receiving $`A`. Finite generation is that of the vertex group itself, not
 finite generation over the coefficients. A group which is finitely generated and discriminated by
-`A` over `A` retracts onto `A`, so with target `A` over a group of coefficients which is not
+$`A` over $`A` retracts onto $`A`, so with target $`A` over a group of coefficients which is not
 finitely generated no diagram has limit groups.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.MRDiagram.HasLimitGroups`: every vertex group is finitely generated and
-  discriminated by the target through homomorphisms fixing the coefficients.
-* `TauCeti.LimitGroup.MRDiagram.HasLimitQuotients`: this holds at every vertex other than the
-  root, of whose group nothing is asked.
+* {forward}`TauCeti.LimitGroup.MRDiagram.HasLimitGroups`: every vertex group is finitely generated
+  and discriminated by the target through homomorphisms fixing the coefficients.
+* {forward}`TauCeti.LimitGroup.MRDiagram.HasLimitQuotients`: this holds at every vertex other than
+  the root, of whose group nothing is asked.
 
 ## Main results
 
-* `TauCeti.LimitGroup.MRDiagram.hasLimitGroups_iff`: a diagram has limit groups exactly when its
-  root group is finitely generated and discriminated by the target and the diagram has limit
-  quotients.
+* {forward}`TauCeti.LimitGroup.MRDiagram.hasLimitGroups_iff`: a diagram has limit groups exactly
+  when its root group is finitely generated and discriminated by the target and the diagram has
+  limit quotients.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, in: Groups, Languages,
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, in: Groups, Languages,
   Algorithms, Contemp. Math. 378 (2005), §11.1 (canonical hom-diagrams, condition 1).
 -/
 
@@ -142,8 +145,8 @@ theorem hasLimitGroups_empty :
     (MRDiagram.empty ι).HasLimitGroups ιL ↔ Group.FG H ∧ IsDiscriminatedBy ι ιL := by
   simp [hasLimitGroups_iff]
 
-/-- The one-edge diagram of a free `A`-group has limit quotients exactly when its root group is
-finitely generated and discriminated by the target: the vertex below the root carries the root
+/-- The one-edge diagram of a free {lean}`A`-group has limit quotients exactly when its root group
+is finitely generated and discriminated by the target: the vertex below the root carries the root
 group again. -/
 @[simp]
 theorem hasLimitQuotients_freeRoot {free : IsFreeGGroup ι} :

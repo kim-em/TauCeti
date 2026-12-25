@@ -10,52 +10,62 @@ public import TauCeti.GroupTheory.GroupAlgGeom.ReducedWord
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Commutator
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic words, cyclic reduction, and quadratic atoms
 
-An equation over a group `G` in the variables `X` is an element of `G[X] = G ∗ F(X)`. It is
-quadratic when every variable occurs in it at most twice, as `x` or as `x⁻¹`, and strictly
+An equation over a group $`G` in the variables $`X` is an element of $`G[X] = G * F(X)`. It is
+quadratic when every variable occurs in it at most twice, as $`x` or as $`x^{-1}`, and strictly
 quadratic when every variable occurring in it occurs exactly twice. Quadratic equations are the
-equations whose solution theory is governed by surfaces: an automorphism of `G[X]` fixing `G`
-followed by a conjugation in `G[X]` brings every strictly quadratic word either to a coefficient
-or to a standard quadratic word (`TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic`);
-see `TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Reduction` for the precise statement. For instance
-the coefficients themselves and their conjugates `x c x⁻¹` are strictly quadratic but are not
-standard. This file does not prove that reduction; it proves its first step, cyclic reduction
-relative to `G`: every strictly quadratic word is conjugate to a cyclically reduced strictly
-quadratic word, from which the variables of the conjugator have disappeared.
+equations whose solution theory is governed by surfaces: an automorphism of $`G[X]` fixing $`G`
+followed by a conjugation in $`G[X]` brings every strictly quadratic word either to a coefficient or
+to a standard quadratic word
+({module -checked}`TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic`); see
+{module -checked}`TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Reduction` for the precise statement.
+For instance the coefficients themselves and their conjugates $`x c x^{-1}` are strictly quadratic
+but are not standard. This file does not prove that reduction; it proves its first step, cyclic
+reduction relative to $`G`: every strictly quadratic word is conjugate to a cyclically reduced
+strictly quadratic word, from which the variables of the conjugator have disappeared.
 
-This file defines quadratic and strictly quadratic finite systems using `GX.occurrences`, proves
-cyclic reduction relative to `G`, and defines the three quadratic atoms `commWord`
-(`[x, y] = x⁻¹ y⁻¹ x y`), `sqWord` (`x²`) and `conjWord` (`z⁻¹ c z`).
+This file defines quadratic and strictly quadratic finite systems using
+{name (full := TauCeti.GroupAlgGeom.GX.occurrences)}`GX.occurrences`, proves cyclic reduction
+relative to $`G`, and defines the three quadratic atoms
+{forward (full := TauCeti.GroupAlgGeom.Quadratic.commWord)}`commWord`
+($`[x, y] = x^{-1} y^{-1} x y`), {forward (full := TauCeti.GroupAlgGeom.Quadratic.sqWord)}`sqWord`
+($`x^2`) and {forward (full := TauCeti.GroupAlgGeom.Quadratic.conjWord)}`conjWord` ($`z^{-1} c z`).
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.IsQuadratic`,
-  `TauCeti.GroupAlgGeom.Quadratic.IsStrictlyQuadratic`: every variable occurs in a finite system
-  at most twice, respectively zero times or exactly twice.
-* `TauCeti.GroupAlgGeom.Quadratic.commWord`, `TauCeti.GroupAlgGeom.Quadratic.sqWord`,
-  `TauCeti.GroupAlgGeom.Quadratic.conjWord`: the commutator, square and conjugate atoms of a
-  standard quadratic equation.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.IsQuadratic`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.IsStrictlyQuadratic`: every variable occurs in a finite
+  system at most twice, respectively zero times or exactly twice.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.commWord`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.sqWord`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.conjWord`: the commutator, square and conjugate atoms of
+  a standard quadratic equation.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.isQuadratic_map_iff`,
-  `TauCeti.GroupAlgGeom.Quadratic.isStrictlyQuadratic_map_iff`: an injective map transporting
-  occurrence counts along a bijection of the variables preserves (strictly) quadratic systems.
-* `TauCeti.GroupAlgGeom.Quadratic.IsQuadratic.image_map`: every change of coefficients
-  `G →* H`, injective or not, keeps a system quadratic.
-* `TauCeti.GroupAlgGeom.Quadratic.exists_isCyclicallyReduced_conj`,
-  `TauCeti.GroupAlgGeom.Quadratic.IsStrictlyQuadratic.exists_isCyclicallyReduced_conj`: cyclic
-  reduction relative to `G`, and of strictly quadratic words.
-* `TauCeti.GroupAlgGeom.Quadratic.not_isQuadratic_cubic`: `x y x⁻¹ y⁻¹ x` is not quadratic.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.isQuadratic_map_iff`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.isStrictlyQuadratic_map_iff`: an injective map
+  transporting occurrence counts along a bijection of the variables preserves (strictly) quadratic
+  systems.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.IsQuadratic.image_map`: every change of coefficients
+  a monoid homomorphism from $`G` to $`H`, injective or not, keeps a system quadratic.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_isCyclicallyReduced_conj`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.IsStrictlyQuadratic.exists_isCyclicallyReduced_conj`:
+  cyclic reduction relative to $`G`, and of strictly quadratic words.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.not_isQuadratic_cubic`: $`x y x^{-1} y^{-1} x` is not
+  quadratic.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.2 and §2.7, Definitions 2–6 and Lemma 1.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1 and §2,
   Definitions 14–16.
 -/
@@ -73,12 +83,12 @@ variable {G H X : Type*} [Group G] [Group H]
 
 section IsQuadratic
 
-/-- A finite system `S ⊆ G[X]` is quadratic when every variable occurs in `S`, counted over all
-its elements, at most twice. -/
+/-- A finite system $`S \subseteq G[X]` is quadratic when every variable occurs in {lean}`S`,
+counted over all its elements, at most twice. -/
 def IsQuadratic (S : Finset (GX G X)) : Prop := ∀ x, ∑ w ∈ S, GX.occurrences x w ≤ 2
 
-/-- A finite system `S ⊆ G[X]` is strictly quadratic when every variable occurring in `S` occurs
-in it, counted over all its elements, exactly twice. -/
+/-- A finite system $`S \subseteq G[X]` is strictly quadratic when every variable occurring in
+{lean}`S` occurs in it, counted over all its elements, exactly twice. -/
 def IsStrictlyQuadratic (S : Finset (GX G X)) : Prop :=
   ∀ x, ∑ w ∈ S, GX.occurrences x w = 0 ∨ ∑ w ∈ S, GX.occurrences x w = 2
 
@@ -106,7 +116,7 @@ theorem IsStrictlyQuadratic.isQuadratic {S : Finset (GX G X)} (h : IsStrictlyQua
 theorem IsQuadratic.mono {S T : Finset (GX G X)} (hT : IsQuadratic T) (h : S ⊆ T) :
     IsQuadratic S := fun x => (Finset.sum_le_sum_of_subset h).trans (hT x)
 
-/-- A change of coefficients `f : G →* H` keeps a system quadratic: it does not increase the
+/-- A change of coefficients {lean}`f : G →* H` keeps a system quadratic: it does not increase the
 number of occurrences of a variable in a word, and identifying words only lowers the counts. -/
 theorem IsQuadratic.image_map [DecidableEq (GX H X)] {S : Finset (GX G X)} (hS : IsQuadratic S)
     (f : G →* H) : IsQuadratic (S.image (Monoid.Coprod.map f (FreeGroup.map id))) := fun x =>
@@ -129,7 +139,7 @@ private theorem sum_occurrences_map
   rw [Finset.sum_map]
   exact Finset.sum_congr rfl fun w hw => by simpa using h (σ.symm y) w hw
 
-/-- An injective map `G[X] → H[Y]` transporting the occurrence counts in the words of a system
+/-- An injective map $`G[X] \to H[Y]` transporting the occurrence counts in the words of a system
 along a bijection of the variables preserves quadratic systems. -/
 theorem isQuadratic_map_iff
     (h : ∀ x, ∀ w ∈ S, GX.occurrences (σ x) (φ w) = GX.occurrences x w) :
@@ -137,7 +147,7 @@ theorem isQuadratic_map_iff
   simp only [isQuadratic_iff, sum_occurrences_map φ σ h]
   exact σ.symm.forall_congr_right (q := fun x => ∑ w ∈ S, GX.occurrences x w ≤ 2)
 
-/-- An injective map `G[X] → H[Y]` transporting the occurrence counts in the words of a system
+/-- An injective map $`G[X] \to H[Y]` transporting the occurrence counts in the words of a system
 along a bijection of the variables preserves strictly quadratic systems. -/
 theorem isStrictlyQuadratic_map_iff
     (h : ∀ x, ∀ w ∈ S, GX.occurrences (σ x) (φ w) = GX.occurrences x w) :
@@ -156,9 +166,9 @@ section CyclicReduction
 
 open GX
 
-/-- Cyclic reduction relative to `G`: every `w ∈ G[X]` is a conjugate `u l u⁻¹` of the product of
-a cyclically reduced word `l`, and every variable occurs in `w` as often as in `l` plus twice as
-often as in `u`. -/
+/-- Cyclic reduction relative to {lean}`G`: every $`w \in G[X]` is a conjugate $`u l u^{-1}` of the
+product of a cyclically reduced word $`l`, and every variable occurs in {lean}`w` as often as in
+$`l` plus twice as often as in $`u`. -/
 theorem exists_isCyclicallyReduced_conj (w : GX G X) :
     ∃ (u : GX G X) (l : List (G ⊕ X × Bool)), IsCyclicallyReduced l ∧
       u * (l.map letter).prod * u⁻¹ = w ∧
@@ -168,10 +178,10 @@ theorem exists_isCyclicallyReduced_conj (w : GX G X) :
   rw [occurrences_eq_countVar_reducedWord, hcount, hl.isReduced.occurrences_prod,
     ((isReduced_reducedWord w).infix hu.isInfix).occurrences_prod]
 
-/-- Cyclic reduction of a strictly quadratic word `w`: it is a conjugate `u l u⁻¹` of the product
-of a cyclically reduced word `l` which is again strictly quadratic. Every variable either occurs in
-`l` as often as in `w` and not in the conjugator `u`, or occurs twice in `w`, once in `u` and not
-in `l`. -/
+/-- Cyclic reduction of a strictly quadratic word {lean}`w`: it is a conjugate $`u l u^{-1}` of the
+product of a cyclically reduced word $`l` which is again strictly quadratic. Every variable either
+occurs in $`l` as often as in {lean}`w` and not in the conjugator $`u`, or occurs twice in
+{lean}`w`, once in $`u` and not in $`l`. -/
 theorem IsStrictlyQuadratic.exists_isCyclicallyReduced_conj {w : GX G X}
     (hw : IsStrictlyQuadratic {w}) :
     ∃ (u : GX G X) (l : List (G ⊕ X × Bool)), IsCyclicallyReduced l ∧
@@ -183,13 +193,13 @@ theorem IsStrictlyQuadratic.exists_isCyclicallyReduced_conj {w : GX G X}
   refine ⟨u, l, hl, hprod, isStrictlyQuadratic_singleton.2 fun x => ?_, fun x => ?_⟩ <;>
     have := hocc x <;> rcases hw x with h | h <;> omega
 
-/-- For a nontrivial coefficient `a`, the variable `z` occurs exactly twice in the conjugate
-`z⁻¹ a z`. -/
+/-- For a nontrivial coefficient {lean}`a`, the variable {lean}`z` occurs exactly twice in the
+conjugate $`z^{-1} a z`. -/
 theorem occurrences_inv_mul_inl_mul_self {a : G} (ha : a ≠ 1) (z : X) :
     occurrences z ((inr (FreeGroup.of z))⁻¹ * inl a * inr (FreeGroup.of z) : GX G X) = 2 := by
   simp [occurrences_eq_countVar_reducedWord, reducedWord_inv_mul_inl_mul ha]
 
-/-- The conjugate `z⁻¹ c z` of a coefficient by a variable is strictly quadratic. -/
+/-- The conjugate $`z^{-1} c z` of a coefficient by a variable is strictly quadratic. -/
 theorem isStrictlyQuadratic_inv_mul_inl_mul_self (c : G) (z : X) :
     IsStrictlyQuadratic {((inr (FreeGroup.of z) : GX G X)⁻¹ * inl c * inr (FreeGroup.of z))} := by
   by_cases hc : c = 1
@@ -215,7 +225,8 @@ private theorem isReduced_commLetters {x y : X} (h : x ≠ y) :
 private theorem isReduced_sqLetters (x : X) :
     GX.IsReduced (sqLetters (G := G) x) := by simp [sqLetters]
 
-/-- The commutator atom `x⁻¹ y⁻¹ x y` (Mathlib's `⁅x⁻¹, y⁻¹⁆`) associated to a pair `(x, y)`. -/
+/-- The commutator atom $`x^{-1} y^{-1} x y` (Mathlib's $`[x^{-1}, y^{-1}]`) associated to a pair
+$`(x, y)`. -/
 def commWord (p : X × X) : GX G X :=
   ⁅(inr (FreeGroup.of p.1) : GX G X)⁻¹, (inr (FreeGroup.of p.2))⁻¹⁆
 
@@ -232,7 +243,7 @@ theorem commWord_def (p : X × X) :
     rw [← hprod, (isReduced_commLetters hp).occurrences_prod]
     by_cases h1 : p.1 = v <;> by_cases h2 : p.2 = v <;> simp [commLetters, h1, h2, Ne.symm]
 
-/-- The square atom `x²` associated to a variable `x`. -/
+/-- The square atom $`x^2` associated to a variable {lean}`x`. -/
 def sqWord (x : X) : GX G X := (inr (FreeGroup.of x) : GX G X) ^ 2
 
 theorem sqWord_def (x : X) : sqWord (G := G) x = (inr (FreeGroup.of x) : GX G X) ^ 2 := (rfl)
@@ -244,7 +255,7 @@ theorem sqWord_def (x : X) : sqWord (G := G) x = (inr (FreeGroup.of x) : GX G X)
   rw [← hprod, (isReduced_sqLetters x).occurrences_prod]
   by_cases hv : x = v <;> simp [sqLetters, hv, Ne.symm]
 
-/-- The conjugate atom `z⁻¹ c z` associated to a pair `(z, c)`. -/
+/-- The conjugate atom $`z^{-1} c z` associated to a pair $`(z, c)`. -/
 def conjWord (p : X × G) : GX G X :=
   (inr (FreeGroup.of p.1) : GX G X)⁻¹ * inl p.2 * inr (FreeGroup.of p.1)
 
@@ -262,7 +273,8 @@ theorem conjWord_def (p : X × G) :
       GX.occurrences_eq_countVar_reducedWord, conjWord_def, GX.reducedWord_inv_mul_inl_mul hp]
     by_cases hv : p.1 = v <;> simp [hv, Ne.symm]
 
-/-- A commutator atom `commWord p` avoids a variable `v` when neither `p.1` nor `p.2` is `v`. -/
+/-- A commutator atom {lean}`commWord (G := G) p` avoids a variable {lean}`v` when neither
+{lean}`p.1` nor {lean}`p.2` is {lean}`v`. -/
 theorem commWord_mem_avoiding [DecidableEq X] {p : X × X} {v : X}
     (h₁ : p.1 ≠ v) (h₂ : p.2 ≠ v) : commWord (G := G) p ∈ GX.avoiding v := by
   have ha : (inr (FreeGroup.of p.1) : GX G X) ∈ GX.avoiding v := GX.inr_of_mem_avoiding h₁
@@ -270,12 +282,12 @@ theorem commWord_mem_avoiding [DecidableEq X] {p : X × X} {v : X}
   rw [commWord_def, commutatorElement_def, inv_inv, inv_inv]
   exact mul_mem (mul_mem (mul_mem (inv_mem ha) (inv_mem hb)) ha) hb
 
-/-- A square atom `sqWord x` avoids a variable `v` when `x ≠ v`. -/
+/-- A square atom {lean}`sqWord (G := G) x` avoids a variable {lean}`v` when $`x \ne v`. -/
 theorem sqWord_mem_avoiding [DecidableEq X] {x v : X} (hx : x ≠ v) :
     sqWord (G := G) x ∈ GX.avoiding v := by
   rw [sqWord_def]; exact pow_mem (GX.inr_of_mem_avoiding hx) 2
 
-/-- A conjugate atom `conjWord p` avoids a variable `v` when `p.1 ≠ v`. -/
+/-- A conjugate atom {lean}`conjWord p` avoids a variable {lean}`v` when {lean}`p.1 ≠ v`. -/
 theorem conjWord_mem_avoiding [DecidableEq X] {p : X × G} {v : X} (hp : p.1 ≠ v) :
     conjWord p ∈ GX.avoiding v := by
   rw [conjWord_def]
@@ -309,7 +321,7 @@ end Atoms
 
 section Examples
 
-/-- `x y x⁻¹ y⁻¹ x` is not quadratic: the variable `x` occurs three times. -/
+/-- $`x y x^{-1} y^{-1} x` is not quadratic: the variable $`x` occurs three times. -/
 theorem not_isQuadratic_cubic :
     ¬IsQuadratic {(inr (.of 0) * inr (.of 1) * (inr (.of 0))⁻¹ * (inr (.of 1))⁻¹ * inr (.of 0) :
       GX G (Fin 2))} := by

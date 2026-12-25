@@ -7,18 +7,21 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 
+set_option doc.verso true
+
 /-!
 # Restricting a group extension to a subgroup
 
-For an extension `S : GroupExtension N E G` and `H ≤ G`, the inverse image of `H`
-is an extension of `H` by the same kernel `N`. A section of `S` restricts to this
-extension: its value at an element of `H` lies in the inverse image because it
-projects to that element. Normalization, kernel conjugation and the noncommutative
-factor set are preserved.
+For an extension
+{lean}`∀ (N E G : Type) [Group N] [Group E] [Group G] (S : GroupExtension N E G), S = S` and
+$`H \le G`, the inverse image of $`H` is an extension of $`H` by the same kernel $`N`. A section of
+$`S` restricts to this extension: its value at an element of $`H` lies in the inverse image because
+it projects to that element. Normalization, kernel conjugation and the noncommutative factor set are
+preserved.
 
 These comparisons allow crossed systems presented by sections to be restricted
 without choosing new lifts or replacing a noncentral kernel by an abelian one.
-In particular they apply to Clifford extensions with kernel `End_N(A)ˣ`, the unit
+In particular they apply to Clifford extensions with kernel $`\operatorname{End}_N(A)^x`, the unit
 group of the equivariant endomorphism algebra (the commutant).
 -/
 
@@ -28,7 +31,7 @@ namespace GroupExtension
 
 variable {N E G : Type*} [Group N] [Group E] [Group G]
 
-/-- The extension over `H` with middle group the inverse image of `H` under the
+/-- The extension over {lean}`H` with middle group the inverse image of {lean}`H` under the
 original projection. The kernel group and its inclusion are unchanged in ambient coordinates. -/
 def restrict (S : GroupExtension N E G) (H : Subgroup G) :
     GroupExtension N (H.comap S.rightHom) H where
@@ -56,7 +59,7 @@ def restrict (S : GroupExtension N E G) (H : Subgroup G) :
 theorem restrict_inl (S : GroupExtension N E G) (H : Subgroup G) (n : N) :
     ((S.restrict H).inl n : E) = S.inl n := (rfl)
 
-/-- The restricted projection is the original projection, with codomain `H`. -/
+/-- The restricted projection is the original projection, with codomain {lean}`H`. -/
 @[simp]
 theorem restrict_rightHom (S : GroupExtension N E G) (H : Subgroup G)
     (e : H.comap S.rightHom) :

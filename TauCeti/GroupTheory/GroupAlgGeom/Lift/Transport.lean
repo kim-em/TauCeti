@@ -7,34 +7,40 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.ChangeOfCoordinates
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts under changes of coordinates
 
-A change of coordinates, a bijective `G`-homomorphism `σ : G[X'] → G[X]`, transforms a system
-`S ⊆ G[X]` into `σ ⁻¹' S ⊆ G[X']` and, extended by the identity on further variables `Y`
-(`TauCeti.GroupAlgGeom.sumExtend`), a system `T ⊆ G[X ⊔ Y]` into `sumExtend Y σ ⁻¹' T` in
-`G[X' ⊔ Y]`. Compatibility, lifts and complete lifts are invariant under this transformation, and
-the solutions at the generic points correspond under the induced isomorphism of coordinate groups
-`G_{R(σ⁻¹S)} ≃ G_{R(S)}` (`TauCeti.GroupAlgGeom.CoordGroup.equivOfCoordinateChange`). A family of
-solutions of `S` is generic exactly when its image under the word map of `σ` is generic for
-`σ ⁻¹' S`.
+A change of coordinates, a bijective $`G`-homomorphism $`\sigma : G[X'] \to G[X]`, transforms a
+system $`S \subseteq G[X]` into $`\sigma^{-1}(S) \subseteq G[X']` and, extended by the identity on
+further variables $`Y` ({name}`TauCeti.GroupAlgGeom.sumExtend`), a system
+$`T \subseteq G[X \sqcup Y]` into $`\operatorname{sumExtend}(Y, \sigma)^{-1}(T)` in
+$`G[X' \sqcup Y]`. Compatibility, lifts and complete lifts are invariant under this transformation,
+and the solutions at the generic points correspond under the induced isomorphism of coordinate
+groups $`G_{R(\sigma^{-1}S)} \simeq G_{R(S)}`
+({name}`TauCeti.GroupAlgGeom.CoordGroup.equivOfCoordinateChange`). A family of solutions of $`S` is
+generic exactly when its image under the word map of $`\sigma` is generic for
+{forward_lean}`σ ⁻¹' S`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.isCompatible_preimage_iff`,
-  `TauCeti.GroupAlgGeom.Lift.isCompatibleNe_preimage_iff`: invariance of compatibility.
-* `TauCeti.GroupAlgGeom.Lift.sumElim_genericPoint_mem_V_preimage_iff`: the formal solutions
+* {forward}`TauCeti.GroupAlgGeom.Lift.isCompatible_preimage_iff`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.isCompatibleNe_preimage_iff`: invariance of compatibility.
+* {forward}`TauCeti.GroupAlgGeom.Lift.sumElim_genericPoint_mem_V_preimage_iff`: the formal solutions
   correspond under the induced isomorphism of coordinate groups.
-* `TauCeti.GroupAlgGeom.Lift.hasLift_preimage_iff`,
-  `TauCeti.GroupAlgGeom.Lift.hasLiftNe_preimage_iff`,
-  `TauCeti.GroupAlgGeom.Lift.hasCompleteLift_preimage_iff`: invariance of lifts and complete
-  lifts.
-* `TauCeti.GroupAlgGeom.Lift.isGenericFamily_preimage_image_iff`: invariance of generic families.
+* {forward}`TauCeti.GroupAlgGeom.Lift.hasLift_preimage_iff`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.hasLiftNe_preimage_iff`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.hasCompleteLift_preimage_iff`: invariance of lifts and
+  complete lifts.
+* {forward}`TauCeti.GroupAlgGeom.Lift.isGenericFamily_preimage_image_iff`: invariance of generic
+  families.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §6, Definitions 24–27.
 -/
 
@@ -66,7 +72,7 @@ theorem isCompatibleNe_preimage_iff {W : GX G (X' ⊕ Y)} :
 
 /-- The isomorphism of coordinate groups induced by a change of coordinates carries the value of
 a word at a point over the generic point of the transformed system to the value of its image
-under `sumExtend Y σ` at the corresponding point over the generic point of the system. -/
+under {lean}`sumExtend Y σ` at the corresponding point over the generic point of the system. -/
 theorem eval_sumElim_genericPoint_sumExtend (w : Y → CoordGroup ι (σ ⁻¹' S)) (u : GX G (X' ⊕ Y)) :
     eval (CoordGroup.coeff ι S)
         (Sum.elim (CoordGroup.genericPoint ι S) (CoordGroup.equivOfCoordinateChange ι σ hσ S ∘ w))
@@ -81,9 +87,10 @@ theorem eval_sumElim_genericPoint_sumExtend (w : Y → CoordGroup ι (σ ⁻¹' 
   rw [hom_eval, he, Sum.comp_elim, CoordGroup.equivOfCoordinateChange_comp_genericPoint,
     eval_sumExtend]
 
-/-- Under a change of coordinates, the solutions of the transformed system `sumExtend Y σ ⁻¹' T`
-over the generic point of `σ ⁻¹' S` correspond to the solutions of `T` over the generic point of
-`S`, under the induced isomorphism of coordinate groups. -/
+/-- Under a change of coordinates, the solutions of the transformed system
+{lean}`sumExtend Y σ ⁻¹' T` over the generic point of {lean}`σ ⁻¹' S` correspond to the solutions of
+{lean}`T` over the generic point of {lean}`S`, under the induced isomorphism of coordinate groups.
+-/
 theorem sumElim_genericPoint_mem_V_preimage_iff {w : Y → CoordGroup ι (σ ⁻¹' S)} :
     Sum.elim (CoordGroup.genericPoint ι (σ ⁻¹' S)) w ∈
         V (CoordGroup.coeff ι (σ ⁻¹' S)) (sumExtend Y σ ⁻¹' T) ↔
@@ -119,7 +126,8 @@ theorem hasCompleteLift_preimage_iff : HasCompleteLift ι (σ ⁻¹' S) (sumExte
   simp [isCompatibleNe_preimage_iff hσ, hasLiftNe_preimage_iff hσ]
 
 /-- Genericity of a family of solutions is invariant under a change of coordinates: the image of
-`Θ` under the word map of `σ` is generic for `σ ⁻¹' S` exactly when `Θ` is generic for `S`. -/
+{lean}`Θ` under the word map of {lean}`σ` is generic for {lean}`σ ⁻¹' S` exactly when {lean}`Θ` is
+generic for {lean}`S`. -/
 theorem isGenericFamily_preimage_image_iff {Θ : Set (X → H)} :
     IsGenericFamily ι (σ ⁻¹' S) (coordinateChangeEquiv ι σ hσ '' Θ) ↔ IsGenericFamily ι S Θ := by
   rw [isGenericFamily_iff, isGenericFamily_iff, ← image_coordinateChangeEquiv_V ι σ hσ,
@@ -130,8 +138,8 @@ theorem isGenericFamily_preimage_image_iff {Θ : Set (X → H)} :
   rw [← hasCompleteLift_preimage_iff hσ, ← Set.image_singleton,
     (sumExtend_bijective hσ).1.preimage_image]
 
-/-- The family of all solutions of the transformed system `σ ⁻¹' S` is generic exactly when the
-family of all solutions of `S` is. -/
+/-- The family of all solutions of the transformed system {lean}`σ ⁻¹' S` is generic exactly when
+the family of all solutions of {lean}`S` is. -/
 theorem isGenericFamily_preimage_V_iff :
     IsGenericFamily ι (σ ⁻¹' S) (V ι (σ ⁻¹' S)) ↔ IsGenericFamily ι S (V ι S) := by
   rw [← image_coordinateChangeEquiv_V ι σ hσ, isGenericFamily_preimage_image_iff hσ]

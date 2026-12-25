@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Blocks
 
+set_option doc.verso true
+
 /-!
 # Invariance and saturation under a group action
 

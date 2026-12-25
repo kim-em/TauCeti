@@ -10,20 +10,25 @@ public import TauCeti.GroupTheory.GroupExtension.Cohomology
 public import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 public import TauCeti.RepresentationTheory.Rep.OfMulDistribMulAction
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing factor sets forward along a coefficient map
 
-An equivariant homomorphism `f : M →*[G] N` of `G`-modules pushes a factor set `α` of `G` with
-values in `M` forward to the factor set `TauCeti.FactorSet.map α f` with values in `N`. On
-cohomology classes this is Mathlib's map `groupCohomology.map (MonoidHom.id G) φ 2`, for `f` read as
-the morphism of representations `φ = MulDistribMulActionHom.toRepHom f`
-(`TauCeti.FactorSet.cohomologyClass_map`).
+An equivariant homomorphism $`f` from $`M` to $`N` of $`G`-modules pushes a factor set $`\alpha` of
+$`G` with values in $`M` forward to the factor set {name}`TauCeti.FactorSet.map` of $`\alpha` and
+$`f`, with values in $`N`. On cohomology classes this is Mathlib's map {name}`groupCohomology.map`
+applied to {name}`MonoidHom.id` of $`G`, to $`\varphi` and to $`2`, for $`f` read as the morphism
+of representations $`\varphi`, which is {name}`MulDistribMulActionHom.toRepHom` of $`f`
+({forward}`TauCeti.FactorSet.cohomologyClass_map`).
 
 ## Main results
 
-* `TauCeti.FactorSet.cohomologyClass_map`: **the class of the pushforward is the image of the class
-  under `groupCohomology.map (MonoidHom.id G) f.toRepHom 2`.**
+* {forward}`TauCeti.FactorSet.cohomologyClass_map`: *the class of the pushforward is the image of
+  the class under {name}`groupCohomology.map` applied to {name}`MonoidHom.id` of $`G`, to
+  {name}`MulDistribMulActionHom.toRepHom` of $`f` and to $`2`.*
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace FactorSet
 variable {G M N : Type} [Group G] [CommGroup M] [CommGroup N] [MulDistribMulAction G M]
   [MulDistribMulAction G N] (f : M →*[G] N)
 
-/-- **Naturality of the class of a factor set in the coefficients**: the class of the pushforward
-of `α` along `f` is the image of the class of `α` under the map `H²(G, M) → H²(G, N)` induced by
-`f`. -/
+/-- *Naturality of the class of a factor set in the coefficients*: the class of the pushforward of
+{lean}`α` along {lean}`f` is the image of the class of {lean}`α` under the map
+$`H^2(G, M) \to H^2(G, N)` induced by {lean}`f`. -/
 theorem cohomologyClass_map (α : FactorSet G M) :
     (α.map f).cohomologyClass =
       groupCohomology.map (MonoidHom.id G) f.toRepHom 2 α.cohomologyClass := by

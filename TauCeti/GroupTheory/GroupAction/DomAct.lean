@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domain actions on function semirings
@@ -19,7 +22,7 @@ on functions on a monoid. The action is opt-in, to avoid ambiguity with the poin
 on the codomain.
 
 The domain action of a group on functions on a finite type permutes the arguments, so it does not
-change the product of the values (`DomMulAct.prod_smul_apply`).
+change the product of the values ({forward}`DomMulAct.prod_smul_apply`).
 -/
 
 public section
@@ -32,8 +35,8 @@ instance instMulSemiringAction {M X R : Type*} [Monoid M] [MulAction M X] [Semir
   { (inferInstance : DistribMulAction (DomMulAct M) (X → R)),
     (inferInstance : MulDistribMulAction (DomMulAct M) (X → R)) with }
 
-/-- **The domain action of a group permutes the arguments**, so it does not change a product over
-them: `∏ₐ φ ((c • f) a) = ∏ₐ φ (f a)`. -/
+/-- *The domain action of a group permutes the arguments*, so it does not change a product over
+them: $`\prod_a \varphi((c \cdot f)(a)) = \prod_a \varphi(f(a))`. -/
 theorem prod_smul_apply {G α β M : Type*} [Group G] [MulAction G α] [Fintype α] [CommMonoid M]
     (c : Gᵈᵐᵃ) (f : α → β) (φ : β → M) : ∏ a, φ ((c • f) a) = ∏ a, φ (f a) := by
   simp only [smul_apply]
@@ -44,10 +47,10 @@ end DomMulAct
 
 namespace TauCeti
 
-/-- Right translation on functions: `(h • f) g = f (g * h)`.
+/-- Right translation on functions: $`(h \cdot f)(g) = f(g \cdot h)`.
 
-Enable this with `attribute [local instance] rightRegularMulSemiringAction`; it is not a
-global instance because functions also carry the pointwise action on their values. -/
+Enable this with {syntax command}`attribute [local instance] rightRegularMulSemiringAction`;
+it is not a global instance because functions also carry the pointwise action on their values. -/
 abbrev rightRegularMulSemiringAction (M R : Type*) [Monoid M] [Semiring R] :
     MulSemiringAction M (M → R) :=
   MulSemiringAction.compHom (M → R)

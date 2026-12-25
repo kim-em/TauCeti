@@ -7,36 +7,44 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Automorphism
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic words under elementary automorphisms
 
-Up to conjugation in `G[X]`, a product of elementary `G`-automorphisms of `G[X]` brings a strictly
-quadratic word over a group `G` either to a coefficient or to a standard quadratic word ([IFT],
-§2.7, Lemma 1). This file records how the elementary `G`-automorphisms of `G[X]` act on the number
-of occurrences of a variable, and hence on quadratic and strictly quadratic systems.
+Up to conjugation in $`G[X]`, a product of elementary $`G`-automorphisms of $`G[X]` brings a
+strictly quadratic word over a group $`G` either to a coefficient or to a standard quadratic word
+(\[IFT\], §2.7, Lemma 1). This file records how the elementary $`G`-automorphisms of $`G[X]` act on
+the number of occurrences of a variable, and hence on quadratic and strictly quadratic systems.
 
-Renaming the variables, inverting a variable and multiplying a variable by coefficients preserve
-all occurrence counts, so they preserve quadratic and strictly quadratic systems. A transvection
-`x ↦ a x b` preserves the number of occurrences of `x`, and of every variable occurring neither
-in `a` nor in `b`, but it may increase the other counts: `x ↦ x y` sends the quadratic word
-`x² y²` to `(x y)² y²`, in which `y` occurs four times (`not_isQuadratic_transvection`). The
-reduction to standard form therefore uses transvections only in combinations that keep the word
-quadratic. For instance the transvection `x ↦ x y⁻¹` followed by the inversion of `y` carries the
-Klein bottle word `x y x y⁻¹` to the standard word `x² y²` of the same length
-(`exists_standard_kleinBottle`).
+Renaming the variables, inverting a variable and multiplying a variable by coefficients preserve all
+occurrence counts, so they preserve quadratic and strictly quadratic systems. A transvection
+$`x \mapsto a x b` preserves the number of occurrences of $`x`, and of every variable occurring
+neither in $`a` nor in $`b`, but it may increase the other counts: $`x \mapsto x y` sends the
+quadratic word $`x^2 y^2` to $`(x y)^2 y^2`, in which $`y` occurs four times
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.not_isQuadratic_transvection)}`not_isQuadratic_transvection`).
+The reduction to standard form therefore uses transvections only in combinations that keep the word
+quadratic. For instance the transvection $`x \mapsto x y^{-1}` followed by the inversion of $`y`
+carries the Klein bottle word $`x y x y^{-1}` to the standard word $`x^2 y^2` of the same length
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.exists_standard_kleinBottle)}`exists_standard_kleinBottle`).
 
 ## Main results
 
-* `occurrences_renameEquiv`, `occurrences_invertVar`, `occurrences_transvection`: the occurrence
-  counts preserved by the elementary automorphisms.
-* `isQuadratic_map_renameEquiv`, `isQuadratic_map_invertVar`, `isQuadratic_map_transvection` and
-  their strictly quadratic analogues: renaming, inverting a variable and multiplying a variable by
-  coefficients preserve (strictly) quadratic systems.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.occurrences_renameEquiv)}`occurrences_renameEquiv`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.occurrences_invertVar)}`occurrences_invertVar`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.occurrences_transvection)}`occurrences_transvection`:
+  the occurrence counts preserved by the elementary automorphisms.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.isQuadratic_map_renameEquiv)}`isQuadratic_map_renameEquiv`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.isQuadratic_map_invertVar)}`isQuadratic_map_invertVar`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.isQuadratic_map_transvection)}`isQuadratic_map_transvection`
+  and their strictly quadratic analogues: renaming, inverting a variable and multiplying a variable
+  by coefficients preserve (strictly) quadratic systems.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definition 2 and Lemma 1.
 -/
 
@@ -101,8 +109,8 @@ private theorem occurrences_transvection_le (ha : a ∈ GX.avoiding x) (hb : b �
     · subst h; simpa [GX.occurrences_inr_of_of_ne hz] using key (inr (FreeGroup.of z))
     · simp [h, GX.occurrences_inr_of_of_ne hz]
 
-/-- The transvection `x ↦ a x b` preserves the number of occurrences of every variable occurring
-neither in `a` nor in `b`. -/
+/-- The transvection $`x \mapsto a x b` preserves the number of occurrences of every variable
+occurring neither in {lean}`a` nor in {lean}`b`. -/
 @[simp]
 theorem occurrences_transvection (ha : a ∈ GX.avoiding x) (hb : b ∈ GX.avoiding x) {y : X}
     (hya : GX.occurrences y a = 0) (hyb : GX.occurrences y b = 0) (w : GX G X) :
@@ -112,7 +120,7 @@ theorem occurrences_transvection (ha : a ∈ GX.avoiding x) (hb : b ∈ GX.avoid
     (GX.transvection x a b ha hb w)
   rwa [← GX.transvection_inv, ← MulAut.mul_apply, inv_mul_cancel, MulAut.one_apply] at h
 
-/-- The transvection `x ↦ a x b` preserves the number of occurrences of `x`. -/
+/-- The transvection $`x \mapsto a x b` preserves the number of occurrences of {lean}`x`. -/
 @[simp]
 theorem occurrences_transvection_self (ha : a ∈ GX.avoiding x) (hb : b ∈ GX.avoiding x)
     (w : GX G X) : GX.occurrences x (GX.transvection x a b ha hb w) = GX.occurrences x w :=
@@ -180,9 +188,9 @@ end IsQuadratic
 
 section Examples
 
-/-- The Klein bottle word `x y x y⁻¹` is equivalent to the standard non-orientable word `x² y²`
-of genus `2`: the transvection `x ↦ x y⁻¹` followed by the inversion of `y` carries the one to
-the other. -/
+/-- The Klein bottle word $`x y x y^{-1}` is equivalent to the standard non-orientable word
+$`x^2 y^2` of genus $`2`: the transvection $`x \mapsto x y^{-1}` followed by the inversion of $`y`
+carries the one to the other. -/
 theorem exists_standard_kleinBottle :
     ∃ S : Standard G (Fin 2), ¬S.IsOrientable ∧ S.genus = 2 ∧
       (GX.invertVar G 1 * GX.transvection 0 1 (inr (.of 1))⁻¹ (one_mem _) (by simp) :
@@ -191,8 +199,8 @@ theorem exists_standard_kleinBottle :
   ⟨.nonorientable 2 Nat.two_pos id injective_id, by simp, by simp, by
     simp [Standard.toWord_def, List.ofFn_succ, mul_assoc, pow_two]⟩
 
-/-- Transvections do not preserve quadratic words in general: `x ↦ x y` sends the quadratic word
-`x² y²` to `(x y)² y²`, in which `y` occurs four times. -/
+/-- Transvections do not preserve quadratic words in general: $`x \mapsto x y` sends the quadratic
+word $`x^2 y^2` to $`(x y)^2 y^2`, in which $`y` occurs four times. -/
 theorem not_isQuadratic_transvection :
     ¬IsQuadratic {(GX.transvection (0 : Fin 2) 1 (inr (.of 1)) (one_mem _) (by simp)
       (inr (.of 0) ^ 2 * inr (.of 1) ^ 2) : GX G (Fin 2))} := by

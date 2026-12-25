@@ -8,35 +8,40 @@ module
 public import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.Schreier
 import Mathlib.GroupTheory.Sylow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Indices dividing a power of `q`
+# Indices dividing a power of $`q`
 
-If every element of a group has a power `g ^ q ^ n` in a subgroup of finite index, then every
-prime factor of the index divides `q`, so the index divides a power of `q`
-(`Subgroup.exists_index_dvd_pow_of_forall_exists_pow_pow_mem`). For a normal subgroup this says
-that a finite quotient in which every element is killed by some power of `q` (its order divides a
-power of `q`) has order dividing a power of `q` (`isPGroup_iff_card_dvd_pow`); the subgroup need
-not be normal here, and `q` need not be prime. This bounds the indices of stabilisers, and with
-them the cover multiplicities of `Subgroup.coverMultiplicity`, when conjugates of a level have
-`q`-power powers in a larger level.
+If every element of a group has a power $`g^{q^n}` in a subgroup of finite index, then every prime
+factor of the index divides $`q`, so the index divides a power of $`q`
+({forward}`Subgroup.exists_index_dvd_pow_of_forall_exists_pow_pow_mem`). For a normal subgroup this
+says that a finite quotient in which every element is killed by some power of $`q` (its order
+divides a power of $`q`) has order dividing a power of $`q` ({name}`isPGroup_iff_card_dvd_pow`); the
+subgroup need not be normal here, and $`q` need not be prime. This bounds the indices of
+stabilisers, and with them the cover multiplicities of
+{name (scope := "TauCeti.GroupTheory.Coset.CoverMultiplicity")}`Subgroup.coverMultiplicity`, when
+conjugates of a level have $`q`-power powers in a larger level.
 
-In a commutative group a relative index splits along every coprime factorization: if `H ≤ K` and
-`[K : H] = a * b` with `a` and `b` coprime, the elements of `K` whose `b`-th power lies in `H` form
-a subgroup `L` with `[L : H] = b` and `[K : L] = a`
-(`Subgroup.exists_relIndex_eq_and_relIndex_eq_of_coprime`). For a finite cover of a torus, given by
-a sublattice of finite index, this factors the cover into a cover of odd degree followed by one of
-degree a power of two.
+In a commutative group a relative index splits along every coprime factorization: if $`H \le K` and
+$`[K : H] = a \cdot b` with $`a` and $`b` coprime, the elements of $`K` whose $`b`-th power lies in
+$`H` form a subgroup $`L` with $`[L : H] = b` and $`[K : L] = a`
+({forward}`Subgroup.exists_relIndex_eq_and_relIndex_eq_of_coprime`). For a finite cover of a torus,
+given by a sublattice of finite index, this factors the cover into a cover of odd degree followed by
+one of degree a power of two.
 -/
 
 public section
 
 namespace Subgroup
 
-/-- If every element `g` of `G` has a power `g ^ q ^ n` in a subgroup `H` of finite index, then
-every prime factor of the index of `H` divides `q`, so the index divides a power of `q`. Neither
-primality of `q` nor a bound on `n` independent of `g` is needed. When `G` is a `p`-group for a
-prime `p`, the powers `g ^ p ^ n` can be taken to be `1` and this is `IsPGroup.index`. -/
+/-- If every element $`g` of {lean}`G` has a power $`g^{q^n}` in a subgroup {lean}`H` of finite
+index, then every prime factor of the index of {lean}`H` divides {lean}`q`, so the index divides a
+power of {lean}`q`. Neither primality of {lean}`q` nor a bound on $`n` independent of $`g` is
+needed. When {lean}`G` is a $`p`-group for a prime $`p`, the powers $`g^{p^n}` can be taken to be
+$`1` and this is {name}`IsPGroup.index`. -/
 theorem exists_index_dvd_pow_of_forall_exists_pow_pow_mem {G : Type*} [Group G] (H : Subgroup G)
     [H.FiniteIndex] {q : ℕ} (h : ∀ g : G, ∃ n : ℕ, g ^ q ^ n ∈ H) :
     ∃ n : ℕ, H.index ∣ q ^ n := by
@@ -70,12 +75,14 @@ section CommGroup
 
 variable {G : Type*} [CommGroup G] {H K : Subgroup G}
 
-/-- **Splitting a relative index along a coprime factorization.** In a commutative group, if
-`H ≤ K` and `[K : H] = a * b` with `a` and `b` coprime, the elements of `K` whose `b`-th power
-lies in `H` form a subgroup `L` between `H` and `K` with `[L : H] = b` and `[K : L] = a`. -/
-@[to_additive /-- **Splitting a relative index along a coprime factorization.** In a commutative
-additive group, if `H ≤ K` and `[K : H] = a * b` with `a` and `b` coprime, the elements `g` of `K`
-with `b • g ∈ H` form a subgroup `L` between `H` and `K` with `[L : H] = b` and `[K : L] = a`. -/]
+/-- *Splitting a relative index along a coprime factorization.* In a commutative group, if
+$`H \le K` and $`[K : H] = a \cdot b` with {lean}`a` and {lean}`b` coprime, the elements of
+{lean}`K` whose {lean}`b`-th power lies in {lean}`H` form a subgroup $`L` between {lean}`H` and
+{lean}`K` with $`[L : H] = b` and $`[K : L] = a`. -/
+@[to_additive /-- *Splitting a relative index along a coprime factorization.* In a commutative
+additive group, if $`H \le K` and $`[K : H] = a \cdot b` with {lean}`a` and {lean}`b` coprime, the
+elements $`g` of {lean}`K` with $`b \cdot g \in H` form a subgroup $`L` between {lean}`H` and
+{lean}`K` with $`[L : H] = b` and $`[K : L] = a`. -/]
 theorem exists_relIndex_eq_and_relIndex_eq_of_coprime (hHK : H ≤ K) {a b : ℕ}
     (hab : H.relIndex K = a * b) (hcop : a.Coprime b) :
     ∃ L : Subgroup G, H ≤ L ∧ L ≤ K ∧ H.relIndex L = b ∧ L.relIndex K = a := by

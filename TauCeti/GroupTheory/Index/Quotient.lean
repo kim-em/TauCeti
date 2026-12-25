@@ -9,21 +9,23 @@ public import TauCeti.GroupTheory.QuotientGroup.Index
 import TauCeti.GroupTheory.Index.Comap
 import TauCeti.GroupTheory.Index.Map
 
+set_option doc.verso true
+
 /-!
 # The image index before and after quotienting
 
-For a homomorphism `f : A →* B` and a normal subgroup `S ≤ B`, the order-index formula
-relates the image index to its index after quotienting the target by `S`:
+For a homomorphism $`f` from $`A` to $`B` and a normal subgroup $`S \le B`, the order-index formula
+relates the image index to its index after quotienting the target by $`S`:
 
-`[B : f(A)] · #f⁻¹(S) = [B/S : image(f)] · #S · #ker(f)`.
+$`[B : f(A)] \cdot \#f^{-1}(S) = [B/S : \operatorname{image}(f)] \cdot \#S \cdot \#\ker(f)`.
 
-In particular, when `f` reflects torsion and the source torsion is finite, this computes the
+In particular, when $`f` reflects torsion and the source torsion is finite, this computes the
 correction between the cokernel on the whole group and the cokernel modulo torsion. The latter
 is the index of the image on the free quotients of finitely generated abelian groups.
 
-The proof uses Tau Ceti's preimage count `Subgroup.natCard_comap`, which comes from Mathlib's
-order-index formula `Subgroup.card_ker_mul_card_range`, and Tau Ceti's image-index factorization
-`Subgroup.index_map_mul_relIndex_ker`.
+The proof uses Tau Ceti's preimage count {name}`Subgroup.natCard_comap`, which comes from Mathlib's
+order-index formula {name}`Subgroup.card_ker_mul_card_range`, and Tau Ceti's image-index
+factorization {name}`Subgroup.index_map_mul_relIndex_ker`.
 -/
 
 public section
@@ -34,7 +36,7 @@ variable {A B : Type*} [Group A] [Group B]
 
 /-- The order-index formula relating a homomorphism's image index to its image after quotienting
 the target by a normal subgroup. No finiteness is required for this cross-multiplied identity:
-infinite orders and indices are read as `0`. -/
+infinite orders and indices are read as $`0`. -/
 @[to_additive TauCeti.index_range_mul_card_comap
   /-- The order-index formula relating an additive homomorphism's image index to its image after
   quotienting the target by a normal subgroup. No finiteness is required:

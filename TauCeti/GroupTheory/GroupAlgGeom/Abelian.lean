@@ -8,44 +8,48 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Iterated
 import TauCeti.GroupTheory.FiniteAbelian.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate groups over abelian groups
 
-Over an abelian group `G` the coordinate group of a consistent system of equations is as simple
-as it can be. Let `G` be torsion-free, `X` finite and `S ⊆ G[X]` a system with a solution `v₀` in
-`G`. For a solution `v`, evaluating an equation at `v` is evaluating it at `v₀` times evaluating
-it, with all coefficients replaced by `1`, at `v / v₀`. Recording these quotients at all solutions
-maps `G[X]` onto a finitely generated subgroup of the torsion-free abelian group `G^{V(S)}`, a free
-abelian group `ℤᵏ`, and together with evaluation at `v₀` this identifies the coordinate group
-`G_{R(S)}` with `G × ℤᵏ` over `G`
-(`TauCeti.GroupAlgGeom.CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative`). Compare
-[Shev], §17.1, where the coordinate groups over finitely generated abelian groups are described.
+Over an abelian group $`G` the coordinate group of a consistent system of equations is as simple as
+it can be. Let $`G` be torsion-free, $`X` finite and $`S \subseteq G[X]` a system with a solution
+$`v_0` in $`G`. For a solution $`v`, evaluating an equation at $`v` is evaluating it at $`v_0` times
+evaluating it, with all coefficients replaced by $`1`, at $`v / v_0`. Recording these quotients at
+all solutions maps $`G[X]` onto a finitely generated subgroup of the torsion-free abelian group
+$`G^{V(S)}`, a free abelian group $`\mathbb{Z}^k`, and together with evaluation at $`v_0` this
+identifies the coordinate group $`G_{R(S)}` with $`G \times \mathbb{Z}^k` over $`G`
+({forward}`TauCeti.GroupAlgGeom.CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative`). Compare
+\[Shev\], §17.1, where the coordinate groups over finitely generated abelian groups are described.
 
-If moreover `G` is residually free and `k > 0`, then `G` is nontrivial, so it contains an element
-`u` that is not a proper power, and `G × ℤᵏ` is the extension `G(u, ℤᵏ)` of the centralizer `G`
-of `u`. So the coordinate group embeds, over `G`, in an iterated extension of centralizers of `G`
-(`TauCeti.GroupAlgGeom.exists_ice_embedding_coordGroup_of_isMulCommutative`). This is the abelian
-case of the theorem of Kharlampovich and Myasnikov that the coordinate group of a consistent
+If moreover $`G` is residually free and $`k > 0`, then $`G` is nontrivial, so it contains an element
+$`u` that is not a proper power, and $`G \times \mathbb{Z}^k` is the extension $`G(u, \mathbb{Z}^k)`
+of the centralizer $`G` of $`u`. So the coordinate group embeds, over $`G`, in an iterated extension
+of centralizers of $`G`
+({forward}`TauCeti.GroupAlgGeom.exists_ice_embedding_coordGroup_of_isMulCommutative`). This is the
+abelian case of the theorem of Kharlampovich and Myasnikov that the coordinate group of a consistent
 quadratic equation over a fully residually free group embeds in an iterated extension of
-centralizers ([VAR-I], Theorem 1); for abelian `G` it holds for every consistent system in finitely
-many variables.
+centralizers (\[VAR-I\], Theorem 1); for abelian $`G` it holds for every consistent system in
+finitely many variables.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative`: over an
-  abelian torsion-free group `G`, the coordinate group of a consistent system in finitely many
-  variables is `G`-isomorphic to `G × ℤᵏ` for some `k`.
-* `TauCeti.GroupAlgGeom.exists_ice_embedding_coordGroup_of_isMulCommutative`: over an abelian
-  residually free group `G`, the coordinate group of a consistent system in finitely many
-  variables embeds, over `G`, in an iterated extension of centralizers of `G`.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative`: over an
+  abelian torsion-free group $`G`, the coordinate group of a consistent system in finitely many
+  variables is $`G`-isomorphic to $`G \times \mathbb{Z}^k` for some $`k`.
+* {forward}`TauCeti.GroupAlgGeom.exists_ice_embedding_coordGroup_of_isMulCommutative`: over an
+  abelian residually free group $`G`, the coordinate group of a consistent system in finitely many
+  variables embeds, over $`G`, in an iterated extension of centralizers of $`G`.
 
 ## References
 
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1,
   Theorem 1.
-* [Shev] A. Shevlyakov, *Lectures notes in universal algebraic geometry*, arXiv:1601.02743
+* \[Shev\] A. Shevlyakov, _Lectures notes in universal algebraic geometry_, arXiv:1601.02743
   (2016), §17.1, Proposition 17.5 and Corollary 17.7.
 -/
 
@@ -82,9 +86,10 @@ private theorem Rad_eq_ker_inf_ker [IsMulCommutative G] {S : Set (GX G X)} {v₀
   · simpa [eval_eq_eval_mul_eval_one_div (.id G) v₀ v w, h₀, hp] using congr_fun h₁ ⟨v, hv⟩
 
 open scoped IsMulCommutative in
-/-- Over an abelian torsion-free group `G`, the coordinate group of a consistent system of
-equations in finitely many variables is `G × ℤᵏ` over `G`, for some `k`: some `G`-homomorphism
-from the coordinate group to `G × ℤᵏ`, with `G` included as the first factor, is bijective. -/
+/-- Over an abelian torsion-free group {lean}`G`, the coordinate group of a consistent system of
+equations in finitely many variables is $`G \times \mathbb{Z}^k` over {lean}`G`, for some $`k`: some
+{lean}`G`-homomorphism from the coordinate group to $`G \times \mathbb{Z}^k`, with {lean}`G`
+included as the first factor, is bijective. -/
 theorem CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative [IsMulCommutative G]
     [IsMulTorsionFree G] [Finite X] {S : Set (GX G X)} (hS : (V (.id G) S).Nonempty) :
     ∃ (k : ℕ) (f : GHom (CoordGroup.coeff (.id G) S) (.inl G (Fin k → Multiplicative ℤ))),
@@ -121,9 +126,9 @@ theorem CoordGroup.exists_bijective_gHom_prod_of_isMulCommutative [IsMulCommutat
   exact ⟨k, f, hf⟩
 
 open scoped IsMulCommutative in
-/-- Over an abelian residually free group `G`, the coordinate group of a consistent system of
-equations in finitely many variables embeds, over `G`, in an iterated extension of centralizers of
-`G`. -/
+/-- Over an abelian residually free group {lean}`G`, the coordinate group of a consistent system of
+equations in finitely many variables embeds, over {lean}`G`, in an iterated extension of
+centralizers of {lean}`G`. -/
 theorem exists_ice_embedding_coordGroup_of_isMulCommutative (hG : IsResiduallyFree G)
     [IsMulCommutative G] [Finite X] (S : Set (GX G X)) (hS : (V (MonoidHom.id G) S).Nonempty) :
     ∃ (E : Type u) (_ : Group E) (j : G →* E) (_ : ICE G E j)

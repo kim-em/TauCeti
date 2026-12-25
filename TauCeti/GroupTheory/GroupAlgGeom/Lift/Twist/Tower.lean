@@ -7,77 +7,95 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.BasicSeq
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.Twist.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of extensions of centralizers along a sequence of twists
 
-Let `v : X → H` be a point of the free `G`-group `G[X]` in a group `H`, with coefficient map
-`ι : G →* H`, and let `d₁, …, d_L` be twist data (`TauCeti.GroupAlgGeom.TwistData`): words `Aᵢ`
-of `G[X]` with exponents `eᵢ` such that the substitution `x ↦ Aᵢ ^ l * x * Aᵢ ^ r` fixes `Aᵢ`.
-Following [IFT], §7.2, Proposition 4, the point is lifted along the twists one after the other:
-the first step is the extension `H(u₁, t₁)` of the centralizer of `u₁ = A₁(v)` with the point
-`x ↦ t₁ ^ l * v x * t₁ ^ r` (`TauCeti.GroupAlgGeom.Lift.twistLift`), and each further step lifts
-the point of the previous stage along the next twist. The stages are bundled as
-`TowerStage G X`: a group, a coefficient map and a point. The result is the tower
-`H = Z₀ ≤ Z₁ ≤ ⋯ ≤ Z_L` of [IFT], p. 104, with its point `λ` (`twistTower`); the base `H`
-embeds in `Z_L` through the inclusions of the steps (`towerInclusion`).
+Let $`v : X \to H` be a point of the free $`G`-group $`G[X]` in a group $`H`, with coefficient map
+$`\iota`, a monoid homomorphism from $`G` to $`H`, and let $`d_1, \ldots, d_L` be twist data
+({name}`TauCeti.GroupAlgGeom.TwistData`): words $`A_i` of $`G[X]` with exponents $`e_i` such that
+the substitution $`x \mapsto A_i^l \cdot x \cdot A_i^r` fixes $`A_i`. Following \[IFT\], §7.2,
+Proposition 4, the point is lifted along the twists one after the other: the first step is the
+extension $`H(u_1, t_1)` of the centralizer of $`u_1 = A_1(v)` with the point
+$`x \mapsto t_1^l \cdot v(x) \cdot t_1^r` ({name}`TauCeti.GroupAlgGeom.Lift.twistLift`), and each
+further step lifts the point of the previous stage along the next twist. The stages are bundled as
+{forward}`TauCeti.GroupAlgGeom.Lift.TowerStage` $`G` $`X`: a group, a coefficient map and a point.
+The result is the tower $`H = Z_0 \le Z_1 \le \cdots \le Z_L` of \[IFT\], p. 104, with its point
+$`\lambda` ({forward (full := TauCeti.GroupAlgGeom.Lift.twistTower)}`twistTower`); the base $`H`
+embeds in $`Z_L` through the inclusions of the steps
+({forward (full := TauCeti.GroupAlgGeom.Lift.towerInclusion)}`towerInclusion`).
 
-Retracting the letters from the top, `t_L ↦ u_L ^ {p_L}`, then `t_{L-1} ↦ u_{L-1} ^ {p_{L-1}}`
-and so on (`towerRetraction`), gives a left inverse of the inclusion of the base. For exponents
-`p = (p₁, …, p_m)` with `m ≤ L` (the steps above the `m`-th getting the exponent `0`), it
-sends `λ` to the point `φ_{m,p} v` obtained from `v` by the twists with exponents `p` ([IFT],
-p. 104: `λ_β ξ_p = φ_{2K,p} β`, the case `m = L`; `eval_towerRetraction`). The bound `m ≤ L` is
-needed: the retraction ignores the exponents beyond the `L`-th, whereas `φ_{m,p}` (`phi`)
-continues the sequence of twists periodically. The retraction `t ↦ u ^ k` of one step sends the
-lifted point to the point twisted `k` times (`TowerStage.twisted`,
-`TowerStage.retraction_comp_lift_point`; [IFT], §7.2: (84) is the specialisation of (85)), at
-which a word takes the value of its image under the `k`-th power of the twist
-(`TowerStage.eval_twisted`).
+Retracting the letters from the top, $`t_L \mapsto u_L^{p_L}`, then
+$`t_{L-1} \mapsto u_{L-1}^{p_{L-1}}` and so on
+({forward (full := TauCeti.GroupAlgGeom.Lift.towerRetraction)}`towerRetraction`), gives a left
+inverse of the inclusion of the base. For exponents $`p = (p_1, \ldots, p_m)` with $`m \le L` (the
+steps above the $`m`-th getting the exponent $`0`), it sends $`\lambda` to the point
+$`\varphi_{m,p} v` obtained from $`v` by the twists with exponents $`p` (\[IFT\], p. 104:
+$`\lambda_\beta \xi_p = \varphi_{2K,p} \beta`, the case $`m = L`;
+{forward (full := TauCeti.GroupAlgGeom.Lift.eval_towerRetraction)}`eval_towerRetraction`). The bound
+$`m \le L` is needed: the retraction ignores the exponents beyond the $`L`-th, whereas
+$`\varphi_{m,p}` ({name (full := TauCeti.GroupAlgGeom.Lift.phi)}`phi`) continues the sequence of
+twists periodically. The retraction $`t \mapsto u^k` of one step sends the lifted point to the point
+twisted $`k` times
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.twisted)}`TowerStage.twisted`,
+{forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.retraction_comp_lift_point)}`TowerStage.retraction_comp_lift_point`;
+\[IFT\], §7.2: (84) is the specialisation of (85)), at which a word takes the value of its image
+under the $`k`-th power of the twist
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.eval_twisted)}`TowerStage.eval_twisted`).
 
-A tower is nondegenerate (`TowerStage.IsNondegenerate`) when every step extends the centralizer
-of a nonidentity element; this holds, for example, when every twisting word has nontrivial value
-at the base point (`TowerStage.isNondegenerate_of_forall_ne_one`). [IFT] does not state this
-condition, but it is needed: if the twisting word vanishes at the current point, the step is the
-extension of the centralizer of `1`, a direct product `H × ℤ`, which is not fully residually free
-when `H` is nonabelian. A nondegenerate tower over a fully residually free group is fully
-residually free, and its point solves every system that the twists fix and the base point
-solves. For the equation `[x, y] = [a, b]` over `F(a, b)` and its
-basic sequence this is the tower of [IFT], p. 102 (`twistTower_mem_V_oneCommutatorEquation`).
+A tower is nondegenerate
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.IsNondegenerate)}`TowerStage.IsNondegenerate`)
+when every step extends the centralizer of a nonidentity element; this holds, for example, when
+every twisting word has nontrivial value at the base point
+({forward (full := TauCeti.GroupAlgGeom.Lift.TowerStage.isNondegenerate_of_forall_ne_one)}`TowerStage.isNondegenerate_of_forall_ne_one`).
+\[IFT\] does not state this condition, but it is needed: if the twisting word vanishes at the
+current point, the step is the extension of the centralizer of $`1`, a direct product
+$`H \times \mathbb{Z}`, which is not fully residually free when $`H` is nonabelian. A nondegenerate
+tower over a fully residually free group is fully residually free, and its point solves every system
+that the twists fix and the base point solves. For the equation $`[x, y] = [a, b]` over $`F(a, b)`
+and its basic sequence this is the tower of \[IFT\], p. 102
+({forward (full := TauCeti.GroupAlgGeom.Lift.twistTower_mem_V_oneCommutatorEquation)}`twistTower_mem_V_oneCommutatorEquation`).
 
-For a standard orientable quadratic equation `S = 1` and a point `β`, lifting `β` along `J` rounds
-of the twist data of the basic sequence of `S` gives the tower of [IFT], §7.2, Proposition 4
-(`basicTower`, the case `J = 2`).
+For a standard orientable quadratic equation $`S = 1` and a point $`\beta`, lifting $`\beta` along
+$`J` rounds of the twist data of the basic sequence of $`S` gives the tower of \[IFT\], §7.2,
+Proposition 4 ({forward (full := TauCeti.GroupAlgGeom.Lift.basicTower)}`basicTower`, the case
+$`J = 2`).
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.TowerStage`: a point of `G[X]` in a group, with the group and the
-  coefficient map.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.lift`: one step of the tower.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.twisted`: the stage with its point twisted `k` times.
-* `TauCeti.GroupAlgGeom.Lift.twistTower`: the tower along a list of twist data.
-* `TauCeti.GroupAlgGeom.Lift.towerInclusion`: the inclusion of the base into the tower.
-* `TauCeti.GroupAlgGeom.Lift.towerRetraction`: the retraction of the tower with given exponents.
-* `TauCeti.GroupAlgGeom.Lift.TowerStage.IsNondegenerate`: every step extends the centralizer of
-  a nonidentity element.
-* `TauCeti.GroupAlgGeom.Lift.basicTower`: the tower of `J` rounds of the basic sequence over a
-  point.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage`: a point of $`G[X]` in a group, with the group and
+  the coefficient map.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.lift`: one step of the tower.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.twisted`: the stage with its point twisted $`k`
+  times.
+* {forward}`TauCeti.GroupAlgGeom.Lift.twistTower`: the tower along a list of twist data.
+* {forward}`TauCeti.GroupAlgGeom.Lift.towerInclusion`: the inclusion of the base into the tower.
+* {forward}`TauCeti.GroupAlgGeom.Lift.towerRetraction`: the retraction of the tower with given
+  exponents.
+* {forward}`TauCeti.GroupAlgGeom.Lift.TowerStage.IsNondegenerate`: every step extends the
+  centralizer of a nonidentity element.
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicTower`: the tower of $`J` rounds of the basic sequence
+  over a point.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.towerRetraction_towerInclusion`: every retraction of the tower is a
-  left inverse of the inclusion of the base.
-* `TauCeti.GroupAlgGeom.Lift.eval_towerRetraction`: the retraction with exponents
-  `p = (p₁, …, p_m)`, `m ≤ L`, sends the top point to `φ_{m,p} v`.
-* `TauCeti.GroupAlgGeom.Lift.isFullyResiduallyFree_twistTower`,
-  `TauCeti.GroupAlgGeom.Lift.twistTower_mem_V`: a nondegenerate tower over a fully residually free
-  group is fully residually free, and its point solves every system the twists fix.
-* `TauCeti.GroupAlgGeom.Lift.twistTower_mem_V_oneCommutatorEquation`: the point of the tower of the
-  solution `(a, b)` of `[x, y] = [a, b]` along any number of rounds of its basic sequence is a
-  solution.
+* {forward}`TauCeti.GroupAlgGeom.Lift.towerRetraction_towerInclusion`: every retraction of the tower
+  is a left inverse of the inclusion of the base.
+* {forward}`TauCeti.GroupAlgGeom.Lift.eval_towerRetraction`: the retraction with exponents
+  $`p = (p_1, \ldots, p_m)`, $`m \le L`, sends the top point to $`\varphi_{m,p} v`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.isFullyResiduallyFree_twistTower`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.twistTower_mem_V`: a nondegenerate tower over a fully
+  residually free group is fully residually free, and its point solves every system the twists fix.
+* {forward}`TauCeti.GroupAlgGeom.Lift.twistTower_mem_V_oneCommutatorEquation`: the point of the
+  tower of the solution $`(a, b)` of $`[x, y] = [a, b]` along any number of rounds of its basic
+  sequence is a solution.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.2, (84)–(85), Propositions 4 and 5, and p. 104.
 -/
 
@@ -92,9 +110,9 @@ namespace TauCeti.GroupAlgGeom.Lift
 
 variable {G : Type u} [Group G] {X : Type v}
 
-/-- A point of the free `G`-group `G[X]` in a group, bundled with the group and the coefficient
-map: a stage of a tower of extensions of centralizers. Unlike for `TauCeti.GroupAlgGeom.GGroup`,
-the coefficient map need not be injective. -/
+/-- A point of the free {lean}`G`-group $`G[X]` in a group, bundled with the group and the
+coefficient map: a stage of a tower of extensions of centralizers. Unlike for
+{name}`TauCeti.GroupAlgGeom.GGroup`, the coefficient map need not be injective. -/
 structure TowerStage (G : Type u) [Group G] (X : Type v) where
   /-- The group of the stage. -/
   carrier : Type w
@@ -108,8 +126,8 @@ attribute [instance] TowerStage.instGroup
 
 namespace TowerStage
 
-/-- Lifting a stage along a twist datum `d = (A, e)`: the extension `H(u, t)` of the centralizer of
-`u = A(v)`, with the point `x ↦ t ^ l * v x * t ^ r` ([IFT], §7.2, (85)). -/
+/-- Lifting a stage along a twist datum $`d = (A, e)`: the extension $`H(u, t)` of the centralizer
+of $`u = A(v)`, with the point $`x \mapsto t^l \cdot v(x) \cdot t^r` (\[IFT\], §7.2, (85)). -/
 @[expose] noncomputable def lift (P : TowerStage.{u, v, w} G X) (d : TwistData G X) :
     TowerStage.{u, v, w} G X where
   carrier := CentralizerExt (eval P.coeff P.point d.A) 1
@@ -124,8 +142,8 @@ theorem lift_coeff (P : TowerStage.{u, v, w} G X) (d : TwistData G X) :
 theorem lift_point (P : TowerStage.{u, v, w} G X) (d : TwistData G X) :
     (P.lift d).point = twistLift (eval P.coeff P.point d.A) P.point d.e := (rfl)
 
-/-- The stage with the same group and the point `x ↦ (γ ^ k x)(v)` twisted `k` times along the
-twist `γ` of a datum, for an integer `k` ([IFT], §7.2, (84)). -/
+/-- The stage with the same group and the point $`x \mapsto (\gamma^k x)(v)` twisted {lean}`k` times
+along the twist $`\gamma` of a datum, for an integer {lean}`k` (\[IFT\], §7.2, (84)). -/
 @[expose] noncomputable def twisted (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : ℤ) :
     TowerStage.{u, v, w} G X where
   carrier := P.carrier
@@ -141,8 +159,8 @@ theorem twisted_point (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : �
     (P.twisted d k).point = wordMap P.coeff (fun x => (d.toMulAut ^ k) (inr (.of x))) P.point :=
   (rfl)
 
-/-- Evaluating at the stage twisted `k` times along a twist datum is evaluating at the stage after
-applying the `k`-th power of the twist. -/
+/-- Evaluating at the stage twisted {lean}`k` times along a twist datum is evaluating at the stage
+after applying the {lean}`k`-th power of the twist. -/
 theorem eval_twisted (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : ℤ) (w : GX G X) :
     eval (P.twisted d k).coeff (P.twisted d k).point w =
       eval P.coeff P.point ((d.toMulAut ^ k) w) :=
@@ -150,9 +168,9 @@ theorem eval_twisted (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : ℤ
   -- (`TowerStage.twisted_point`).
   eval_wordMap_mulEquiv (d.toMulAut ^ k) (fun g => by simp) P.point w
 
-/-- The retraction `t ↦ u ^ k` of the lift along a twist datum, `u = A(v)`, sends the lifted point
-to the point twisted `k` times, for every integer `k` ([IFT], §7.2: in the extension of the
-centralizer, the solution (84) is (85) with `t` in place of the power `u ^ q`). -/
+/-- The retraction $`t \mapsto u^k` of the lift along a twist datum, $`u = A(v)`, sends the lifted
+point to the point twisted {lean}`k` times, for every integer {lean}`k` (\[IFT\], §7.2: in the
+extension of the centralizer, the solution (84) is (85) with $`t` in place of the power $`u^q`). -/
 theorem retraction_comp_lift_point (P : TowerStage.{u, v, w} G X) (d : TwistData G X) (k : ℤ) :
     ⇑(CentralizerExt.retraction fun _ => k) ∘ (P.lift d).point = (P.twisted d k).point := by
   rw [lift_point, retraction_comp_twistLift d.e _ (B := d.A ^ k) (map_zpow _ _ _).symm]
@@ -205,10 +223,10 @@ theorem towerInclusion_comp_coeff (l : List (TwistData G X)) (P : TowerStage.{u,
     (towerInclusion l P).comp P.coeff = (twistTower l P).coeff :=
   MonoidHom.ext (towerInclusion_coeff l P)
 
-/-- The retraction of the tower onto its base with exponents `p`: the letter of the top step is
+/-- The retraction of the tower onto its base with exponents $`p`: the letter of the top step is
 sent to a power of the element whose centralizer it extends, then the letter of the step below,
-and so on. The exponent of the `i`-th step (from the bottom) is the `i`-th entry of `p`, and `0`
-when `p` is shorter; the entries of `p` beyond the length of the tower are ignored. -/
+and so on. The exponent of the $`i`-th step (from the bottom) is the $`i`-th entry of $`p`, and $`0`
+when $`p` is shorter; the entries of $`p` beyond the length of the tower are ignored. -/
 noncomputable def towerRetraction : (l : List (TwistData G X)) → (P : TowerStage.{u, v, w} G X) →
     List ℕ → (twistTower l P).carrier →* P.carrier
   | [], P, _ => MonoidHom.id P.carrier
@@ -260,11 +278,12 @@ theorem towerInclusion_injective (l : List (TwistData G X)) (P : TowerStage.{u, 
     Function.Injective (towerInclusion l P) :=
   Function.LeftInverse.injective (towerRetraction_towerInclusion l P [])
 
-/-- For a tower of `L` steps and exponents `p = (p₁, …, p_m)` with `m ≤ L`, the retraction with
-exponents `p` sends the value of a word at the top point of the tower to its value at the point
-`φ_{m,p} v` ([IFT], p. 104, `λ_β ξ_p = φ_{2K,p} β`, the case `m = L`). The bound `m ≤ L` is
-needed: the retraction ignores the entries of `p` beyond the `L`-th, whereas `phi` continues the
-sequence of twists periodically. -/
+/-- For a tower of $`L` steps and exponents $`p = (p_1, \ldots, p_m)` with $`m \le L`, the
+retraction with exponents {lean}`p` sends the value of a word at the top point of the tower to its
+value at the point $`\varphi_{m,p} v` (\[IFT\], p. 104,
+$`\lambda_\beta \xi_p = \varphi_{2K,p} \beta`, the case $`m = L`). The bound $`m \le L` is needed:
+the retraction ignores the entries of {lean}`p` beyond the $`L`-th, whereas {name}`phi` continues
+the sequence of twists periodically. -/
 theorem eval_towerRetraction (l : List (TwistData G X)) (P : TowerStage.{u, v, w} G X) {p : List ℕ}
     (hp : p.length ≤ l.length) (w : GX G X) :
     towerRetraction l P p (eval (twistTower l P).coeff (twistTower l P).point w) =
@@ -324,7 +343,7 @@ theorem isNondegenerate_of_forall_ne_one {P : TowerStage.{u, v, w} G X} {l : Lis
 
 end TowerStage
 
-/-- A nondegenerate tower over a fully residually free group is fully residually free ([IFT],
+/-- A nondegenerate tower over a fully residually free group is fully residually free (\[IFT\],
 §7.2, proof of Proposition 5: the intermediate groups are fully residually free). -/
 theorem isFullyResiduallyFree_twistTower {P : TowerStage.{u, v, w} G X}
     (hP : IsFullyResiduallyFree P.carrier) {l : List (TwistData G X)} (hl : P.IsNondegenerate l) :
@@ -336,8 +355,8 @@ theorem isFullyResiduallyFree_twistTower {P : TowerStage.{u, v, w} G X}
     exact ih (isFullyResiduallyFree_centralizerExt hP hd) hl
 
 /-- The point of a nondegenerate tower over a fully residually free group solves every system that
-the twists fix and that the base point solves ([IFT], §7.2, proof of Proposition 4: the mapping
-`α_{4n-1}` gives rise to a `G`-homomorphism `G_S → G_{4n-1}`). -/
+the twists fix and that the base point solves (\[IFT\], §7.2, proof of Proposition 4: the mapping
+$`\alpha_{4n-1}` gives rise to a {lean}`G`-homomorphism $`G_S \to G_{4n-1}`). -/
 theorem twistTower_mem_V {P : TowerStage.{u, v, w} G X} (hP : IsFullyResiduallyFree P.carrier)
     {l : List (TwistData G X)} (hl : P.IsNondegenerate l) {S : Set (GX G X)}
     (hS : ∀ d ∈ l, ∀ s ∈ S, twistHom d.A d.e s = s) (hv : P.point ∈ V P.coeff S) :
@@ -353,9 +372,9 @@ theorem twistTower_mem_V {P : TowerStage.{u, v, w} G X} (hP : IsFullyResiduallyF
 
 /-! ### The tower of the basic sequence -/
 
-/-- The tower of extensions of centralizers obtained by lifting a point `β` of `G[X]` in `G` along
-`J` rounds of the twist data of the basic sequence of a standard orientable quadratic equation
-([IFT], §7.2, Proposition 4, for `J = 2`). -/
+/-- The tower of extensions of centralizers obtained by lifting a point {lean}`β` of $`G[X]` in
+{lean}`G` along {lean}`J` rounds of the twist data of the basic sequence of a standard orientable
+quadratic equation (\[IFT\], §7.2, Proposition 4, for $`J = 2`). -/
 noncomputable def basicTower (S : Quadratic.Standard G X) (hS : S.IsOrientable) (β : X → G)
     (J : ℕ) : TowerStage.{u, v, u} G X :=
   twistTower (List.replicate J (basicSeqData S hS)).flatten ⟨G, .id G, β⟩
@@ -366,10 +385,11 @@ theorem basicTower_def (S : Quadratic.Standard G X) (hS : S.IsOrientable) (β : 
 
 /-! ### The one-commutator equation -/
 
-/-- For the equation `x⁻¹ y⁻¹ x y = a⁻¹ b⁻¹ a b` over the free group `F(a, b)`
-(`TauCeti.GroupAlgGeom.Quadratic.oneCommutatorEquation`), the point of the tower of the solution
-`(a, b)` along `J` rounds of the twist data of the basic sequence `y ↦ x y`, `x ↦ y x`, `y ↦ x y`
-is a solution ([IFT], §7.2, p. 102, for `n = 1`; the point `λ_β` there is the case `J = 2`). -/
+/-- For the equation $`x^{-1} y^{-1} x y = a^{-1} b^{-1} a b` over the free group $`F(a, b)`
+({name}`TauCeti.GroupAlgGeom.Quadratic.oneCommutatorEquation`), the point of the tower of the
+solution $`(a, b)` along {lean}`J` rounds of the twist data of the basic sequence $`y \mapsto x y`,
+$`x \mapsto y x`, $`y \mapsto x y` is a solution (\[IFT\], §7.2, p. 102, for $`n = 1`; the point
+$`\lambda_\beta` there is the case $`J = 2`). -/
 theorem twistTower_mem_V_oneCommutatorEquation (J : ℕ) :
     (twistTower (List.replicate J (basicWordSeqData (G := FreeGroup (Fin 2)) (x := ![0])
         (y := ![1]) (z := Fin.elim0) (by decide) Fin.elim0)).flatten

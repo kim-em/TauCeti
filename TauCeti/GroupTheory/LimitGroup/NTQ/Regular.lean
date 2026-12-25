@@ -7,48 +7,53 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Regular
 public import TauCeti.GroupTheory.LimitGroup.NTQ.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular NTQ systems
 
-A raw triangular quasi-quadratic system is *regular* when each of its levels is either empty or a
+A raw triangular quasi-quadratic system is _regular_ when each of its levels is either empty or a
 standard quadratic equation in all the variables of the level which is regular, in the sense of
-`TauCeti.GroupAlgGeom.Quadratic.Standard.IsRegular`, over the coordinate group of the lower levels,
-its coefficients being read there through the quotient map. Regular quadratic equations have
+{name}`TauCeti.GroupAlgGeom.Quadratic.Standard.IsRegular`, over the coordinate group of the lower
+levels, its coefficients being read there through the quotient map. Regular quadratic equations have
 solutions, so a regular system is nondegenerate: it is an NTQ system. In the examples, commutators
-are `[a, b] = a⁻¹ b⁻¹ a b`, as in [IFT]; in Lean this is `⁅a⁻¹, b⁻¹⁆`.
+are $`[a, b] = a^{-1} b^{-1} a b`, as in \[IFT\]; in Lean this is $`[a^{-1}, b^{-1}]` (Lean's
+commutator bracket applied to $`a^{-1}` and $`b^{-1}`).
 
-This is the notion of [IFT], Definition 43, under which the implicit function theorem for NTQ
-systems is proved there. [KM06], §2, calls an NTQ system regular already when each of its non-empty
-quadratic levels is regular, so that levels of types (2) and (3) are allowed as well; that wider
-notion is not the one defined here.
+This is the notion of \[IFT\], Definition 43, under which the implicit function theorem for NTQ
+systems is proved there. \[KM06\], §2, calls an NTQ system regular already when each of its
+non-empty quadratic levels is regular, so that levels of types (2) and (3) are allowed as well; that
+wider notion is not the one defined here.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.System.IsRegular`: regular raw TQ systems.
+* {forward}`TauCeti.LimitGroup.NTQ.System.IsRegular`: regular raw TQ systems.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.System.IsRegular.isNondegenerate`: a regular system is nondegenerate.
-* `TauCeti.LimitGroup.NTQ.System.isRegular_cons_genusTwo`: a genus-two level
-  `[x₁, y₁][x₂, y₂] = 1` in all its variables keeps a system regular.
-* `TauCeti.LimitGroup.NTQ.isRegular_two_genusTwo_levels`: two disjoint genus-two levels form a
-  regular system.
-* `TauCeti.LimitGroup.NTQ.isRegular_commutator_eq_commutator_over_genusTwo_iff`: the level
-  `[x, y] = [u₁, v₁]` over the genus-two level `[u₁, v₁][u₂, v₂] = 1` gives a regular system
+* {forward}`TauCeti.LimitGroup.NTQ.System.IsRegular.isNondegenerate`: a regular system is
+  nondegenerate.
+* {forward}`TauCeti.LimitGroup.NTQ.System.isRegular_cons_genusTwo`: a genus-two level
+  $`[x_1, y_1][x_2, y_2] = 1` in all its variables keeps a system regular.
+* {forward}`TauCeti.LimitGroup.NTQ.isRegular_two_genusTwo_levels`: two disjoint genus-two levels
+  form a regular system.
+* {forward}`TauCeti.LimitGroup.NTQ.isRegular_commutator_eq_commutator_over_genusTwo_iff`: the level
+  $`[x, y] = [u_1, v_1]` over the genus-two level $`[u_1, v_1][u_2, v_2] = 1` gives a regular system
   exactly when the base group is not commutative.
-* `TauCeti.LimitGroup.NTQ.not_isRegular_relator_coeff_over_genusTwo`: a level whose coefficient is
-  the relator `[u₁, v₁][u₂, v₂]` of the lower level is not regular, since the coefficient vanishes
-  in the lower coordinate group.
-* `TauCeti.LimitGroup.NTQ.isNondegenerate_nonorientable_three_level`,
-  `TauCeti.LimitGroup.NTQ.not_isRegular_nonorientable_three_level`: the one-level system
-  `x₁² x₂² x₃² = 1` is nondegenerate but not regular.
+* {forward}`TauCeti.LimitGroup.NTQ.not_isRegular_relator_coeff_over_genusTwo`: a level whose
+  coefficient is the relator $`[u_1, v_1][u_2, v_2]` of the lower level is not regular, since the
+  coefficient vanishes in the lower coordinate group.
+* {forward}`TauCeti.LimitGroup.NTQ.isNondegenerate_nonorientable_three_level`,
+  {forward}`TauCeti.LimitGroup.NTQ.not_isRegular_nonorientable_three_level`: the one-level system
+  $`x_1^2 x_2^2 x_3^2 = 1` is nondegenerate but not regular.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.6, Definition 43, and §2.7, Definitions 3 and 6.
-* [KM06] O. Kharlampovich, A. Myasnikov, *Elementary theory of free non-abelian groups*,
+* \[KM06\] O. Kharlampovich, A. Myasnikov, _Elementary theory of free non-abelian groups_,
   J. Algebra 302 (2006), §2.
 -/
 
@@ -65,7 +70,7 @@ variable {G : Type u} [Group G]
 
 namespace System
 
-/-- A raw TQ system is *regular* when each level is either an empty level (of type (4)) or a
+/-- A raw TQ system is _regular_ when each level is either an empty level (of type (4)) or a
 standard quadratic equation in all the variables of the level which is regular over the coordinate
 group of the lower levels. Levels of types (2) and (3) are not regular, even without variables. -/
 def IsRegular : {Y : Type v} → System G Y → Prop
@@ -120,7 +125,7 @@ theorem IsRegular.isNondegenerate (h : S.IsRegular) : S.IsNondegenerate := by
     | empty => simp
     | centralizer | abelian => exact h.elim
 
-/-- A genus-two level `[x₁, y₁][x₂, y₂] = 1` in all its variables keeps a system regular. -/
+/-- A genus-two level $`[x_1, y_1][x_2, y_2] = 1` in all its variables keeps a system regular. -/
 theorem isRegular_cons_genusTwo {x y : Fin 2 → X} (inj : (Sum.elim x y).Injective)
     (hxy : Function.Surjective (Sum.elim x y)) :
     (cons S X (.quadratic (.orientable 2 two_pos x y inj))).IsRegular ↔ S.IsRegular :=
@@ -134,15 +139,15 @@ end System
 
 section Examples
 
-/-- The one-level system `[x₁, y₁][x₂, y₂] = 1` is regular. -/
+/-- The one-level system $`[x_1, y_1][x_2, y_2] = 1` is regular. -/
 theorem isRegular_genusTwo_level :
     (System.cons (G := G) .nil (Fin 2 ⊕ Fin 2)
       (.quadratic (.orientable 2 two_pos Sum.inl Sum.inr
         (by simp [Function.injective_id])))).IsRegular :=
   (System.isRegular_cons_genusTwo _ (by simp [Function.surjective_id])).2 System.isRegular_nil
 
-/-- The two-level system with the genus-two levels `[x₁, y₁][x₂, y₂] = 1` and
-`[u₁, v₁][u₂, v₂] = 1` in disjoint variables is regular. -/
+/-- The two-level system with the genus-two levels $`[x_1, y_1][x_2, y_2] = 1` and
+$`[u_1, v_1][u_2, v_2] = 1` in disjoint variables is regular. -/
 theorem isRegular_two_genusTwo_levels :
     (System.cons (System.cons (G := G) .nil (Fin 2 ⊕ Fin 2)
       (.quadratic (.orientable 2 two_pos Sum.inl Sum.inr
@@ -151,24 +156,24 @@ theorem isRegular_two_genusTwo_levels :
         (by simp [Function.injective_id])))).IsRegular :=
   (System.isRegular_cons_genusTwo _ (by simp [Function.surjective_id])).2 isRegular_genusTwo_level
 
-/-- The one-level system `x₁² x₂² x₃² = 1` is nondegenerate: the trivial point solves it. -/
+/-- The one-level system $`x_1^2 x_2^2 x_3^2 = 1` is nondegenerate: the trivial point solves it. -/
 theorem isNondegenerate_nonorientable_three_level :
     (System.cons (G := G) .nil (Fin 3)
       (.quadratic (.nonorientable 3 three_pos id Function.injective_id))).IsNondegenerate :=
   System.isNondegenerate_cons.2 ⟨System.isNondegenerate_nil, 1, by
     simp [Quadratic.Standard.toWord_def, List.ofFn_succ]⟩
 
-/-- The one-level system `x₁² x₂² x₃² = 1`, with `κ = 3`, is not regular. -/
+/-- The one-level system $`x_1^2 x_2^2 x_3^2 = 1`, with $`\kappa = 3`, is not regular. -/
 theorem not_isRegular_nonorientable_three_level :
     ¬(System.cons (G := G) .nil (Fin 3)
       (.quadratic (.nonorientable 3 three_pos id Function.injective_id))).IsRegular := by
   simp
 
-/-- The two-level system with lower level `[u₁, v₁][u₂, v₂] = 1` and upper level
-`[x, y] = [u₁, v₁]`, that is the standard equation `[x, y] [u₁, v₁]⁻¹ = 1`, is regular exactly when
-the base group is not commutative: the coefficient `[u₁, v₁]⁻¹` of the upper level stays
-nontrivial in the coordinate group of the lower level exactly then, and `x = u₁`, `y = v₁` always
-solves the upper level there. -/
+/-- The two-level system with lower level $`[u_1, v_1][u_2, v_2] = 1` and upper level
+$`[x, y] = [u_1, v_1]`, that is the standard equation $`[x, y] [u_1, v_1]^{-1} = 1`, is regular
+exactly when the base group is not commutative: the coefficient $`[u_1, v_1]^{-1}` of the upper
+level stays nontrivial in the coordinate group of the lower level exactly then, and $`x = u_1`,
+$`y = v_1` always solves the upper level there. -/
 theorem isRegular_commutator_eq_commutator_over_genusTwo_iff :
     (System.cons (System.cons (G := G) .nil (Fin 2 ⊕ Fin 2)
       (.quadratic (.orientable 2 two_pos Sum.inl Sum.inr
@@ -199,10 +204,10 @@ theorem isRegular_commutator_eq_commutator_over_genusTwo_iff :
     · simp [Quadratic.Standard.toWord_def, List.ofFn_succ, commutatorElement_def, mul_assoc]
     · simpa [commutatorElement_eq_one_iff_commute] using hgh ∘ Commute.symm
 
-/-- The two-level system with lower level `[u₁, v₁][u₂, v₂] = 1` and upper level
-`[x, y] [u₁, v₁][u₂, v₂] = 1` is not regular: the coefficient `[u₁, v₁][u₂, v₂]` of the upper
-level is a nontrivial word, but it vanishes in the coordinate group of the lower level, over which
-the upper level is the equation `[x, y] = 1`. -/
+/-- The two-level system with lower level $`[u_1, v_1][u_2, v_2] = 1` and upper level
+$`[x, y] [u_1, v_1][u_2, v_2] = 1` is not regular: the coefficient $`[u_1, v_1][u_2, v_2]` of the
+upper level is a nontrivial word, but it vanishes in the coordinate group of the lower level, over
+which the upper level is the equation $`[x, y] = 1`. -/
 theorem not_isRegular_relator_coeff_over_genusTwo :
     ¬(System.cons (System.cons (G := G) .nil (Fin 2 ⊕ Fin 2)
       (.quadratic (.orientable 2 two_pos Sum.inl Sum.inr

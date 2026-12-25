@@ -7,56 +7,65 @@ module
 
 public import TauCeti.GroupTheory.LambdaTree.GromovProduct
 public import TauCeti.GroupTheory.LyndonLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isometric actions on `Λ`-trees and their based length functions
+# Isometric actions on $`\Lambda`-trees and their based length functions
 
-An element `g` of a group acting on a set `X` is *elliptic* when it fixes a point, an
-*inversion* when it fixes no point but `g ^ 2` does, and *hyperbolic* when neither `g` nor
-`g ^ 2` fixes a point. The action is *free* when every nontrivial element is hyperbolic. For an
-action on a `Λ`-tree by isometries these are the three kinds of isometries of a `Λ`-tree, and the
-groups acting freely on `Λ`-trees are those studied through their free Lyndon length functions.
+An element $`g` of a group acting on a set $`X` is _elliptic_ when it fixes a point, an _inversion_
+when it fixes no point but $`g^2` does, and _hyperbolic_ when neither $`g` nor $`g^2` fixes a point.
+The action is _free_ when every nontrivial element is hyperbolic. For an action on a $`\Lambda`-tree
+by isometries these are the three kinds of isometries of a $`\Lambda`-tree, and the groups acting
+freely on $`\Lambda`-trees are those studied through their free Lyndon length functions.
 
-For an isometric action of `G` on a `Λ`-tree `X` with metric `d` and a base point `x`, the
-*based length function* `g ↦ d x (g • x)` is a Lyndon length function on `G`
-(`TauCeti.LambdaMetric.IsTree.basedLength`). Since `d x ((g⁻¹ * f) • x) = d (g • x) (f • x)`,
-its Gromov products are the Gromov products `(g • x · f • x)_x` of the tree, so axiom (L3) is the
-`0`-hyperbolicity of `Λ`-trees and (L4) is the fact that these Gromov products lie in `Λ`.
+For an isometric action of $`G` on a $`\Lambda`-tree $`X` with metric $`d` and a base point $`x`,
+the _based length function_ $`g \mapsto d x (g \cdot x)` is a Lyndon length function on $`G`
+({forward}`TauCeti.LambdaMetric.IsTree.basedLength`). Since
+$`d(x, (g^{-1} \cdot f) \cdot x) = d(g \cdot x, f \cdot x)`, its Gromov products are the Gromov
+products $`(g \cdot x \cdot f \cdot x)_x` of the tree, so axiom (L3) is the $`0`-hyperbolicity of
+$`\Lambda`-trees and (L4) is the fact that these Gromov products lie in $`\Lambda`.
 
-Squaring an isometry detects hyperbolicity:
-`d x (g • x) < d x (g ^ 2 • x)` holds exactly when `g` is hyperbolic, whatever the base point
-(`TauCeti.LambdaMetric.IsTree.dist_smul_lt_dist_sq_smul_iff`). If `d x (g ^ 2 • x) ≤ d x (g • x)`
-then the branch point `w` of `[x, g⁻¹ • x]` and `[x, g • x]` is fixed by `g ^ 2`; conversely a
-fixed point of `g ^ 2` bounds `d x (g ^ 2 • x)` by `0`-hyperbolicity. Consequently the based
-length function is free, meaning it also satisfies (L5), exactly when the action is free
-(`TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff`). This is the easy half of Chiswell's
-correspondence between free Lyndon length functions and free actions on `Λ`-trees.
+Squaring an isometry detects hyperbolicity: $`d x (g \cdot x) < d x (g^2 \cdot x)` holds exactly
+when $`g` is hyperbolic, whatever the base point
+({forward}`TauCeti.LambdaMetric.IsTree.dist_smul_lt_dist_sq_smul_iff`). If
+$`d x (g^2 \cdot x) \le d x (g \cdot x)` then the branch point $`w` of $`[x, g^{-1} \cdot x]` and
+$`[x, g \cdot x]` is fixed by $`g^2`; conversely a fixed point of $`g^2` bounds $`d x (g^2 \cdot x)`
+by $`0`-hyperbolicity. Consequently the based length function is free, meaning it also satisfies
+(L5), exactly when the action is free
+({forward}`TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff`). This is the easy half of Chiswell's
+correspondence between free Lyndon length functions and free actions on $`\Lambda`-trees.
 
-The translation action of `Λ` on the `Λ`-tree `Λ` is free, with based length function at `0` the
-absolute value. On `ℤ` the reflection `n ↦ 1 - n` is an inversion, and on a one-point space every
-element is elliptic, so only the trivial group acts freely there.
+The translation action of $`\Lambda` on the $`\Lambda`-tree $`\Lambda` is free, with based length
+function at $`0` the absolute value. On $`\mathbb{Z}` the reflection $`n \mapsto 1 - n` is an
+inversion, and on a one-point space every element is elliptic, so only the trivial group acts freely
+there.
 
 ## Main definitions
 
-* `TauCeti.LambdaMetric.IsElliptic`, `TauCeti.LambdaMetric.IsInversion`,
-  `TauCeti.LambdaMetric.IsHyperbolic`: elliptic elements, inversions and hyperbolic elements.
-* `TauCeti.LambdaMetric.IsFreeAction`: every nontrivial element acts hyperbolically.
-* `TauCeti.LambdaMetric.IsTree.basedLength`: the based length function `g ↦ d x (g • x)`.
+* {forward}`TauCeti.LambdaMetric.IsElliptic`, {forward}`TauCeti.LambdaMetric.IsInversion`,
+  {forward}`TauCeti.LambdaMetric.IsHyperbolic`: elliptic elements, inversions and hyperbolic
+  elements.
+* {forward}`TauCeti.LambdaMetric.IsFreeAction`: every nontrivial element acts hyperbolically.
+* {forward}`TauCeti.LambdaMetric.IsTree.basedLength`: the based length function
+  $`g \mapsto d x (g \cdot x)`.
 
 ## Main results
 
-* `TauCeti.LambdaMetric.IsTree.exists_coe_eq_gromovProduct_basedLength`: the Gromov products of a
-  based length function lie in `Λ`.
-* `TauCeti.LambdaMetric.IsTree.dist_smul_lt_dist_sq_smul_iff`: `d x (g • x) < d x (g ^ 2 • x)` if
-  and only if `g` is hyperbolic.
-* `TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff`: a based length function is free if and
-  only if the action is free.
-* `TauCeti.LambdaMetric.basedLength_self_zero`, `TauCeti.LambdaMetric.isFreeAction_self`: the
-  translation action of `Λ` on itself is free, with based length function the absolute value.
+* {forward}`TauCeti.LambdaMetric.IsTree.exists_coe_eq_gromovProduct_basedLength`: the Gromov
+  products of a based length function lie in $`\Lambda`.
+* {forward}`TauCeti.LambdaMetric.IsTree.dist_smul_lt_dist_sq_smul_iff`:
+  $`d x (g \cdot x) < d x (g^2 \cdot x)` if and only if $`g` is hyperbolic.
+* {forward}`TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff`: a based length function is free if
+  and only if the action is free.
+* {forward}`TauCeti.LambdaMetric.basedLength_self_zero`,
+  {forward}`TauCeti.LambdaMetric.isFreeAction_self`: the translation action of $`\Lambda` on itself
+  is free, with based length function the absolute value.
 
 ## References
 
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §§2.1 and 3.1.
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §§2.1 and 3.1.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §§4.3–4.4 and §5.
 -/
@@ -74,23 +83,23 @@ section Classification
 variable [Monoid G] [MulAction G X] {g : G}
 
 variable (X) in
-/-- `g` is *elliptic* when it fixes a point of `X`. -/
+/-- {lean}`g` is _elliptic_ when it fixes a point of {lean}`X`. -/
 def IsElliptic (g : G) : Prop :=
   ∃ x : X, g • x = x
 
 variable (X) in
-/-- `g` is an *inversion* when it fixes no point of `X` but `g ^ 2` does. -/
+/-- {lean}`g` is an _inversion_ when it fixes no point of {lean}`X` but $`g^2` does. -/
 def IsInversion (g : G) : Prop :=
   ¬IsElliptic X g ∧ IsElliptic X (g ^ 2)
 
 variable (X) in
-/-- `g` is *hyperbolic* when neither `g` nor `g ^ 2` fixes a point of `X`. -/
+/-- {lean}`g` is _hyperbolic_ when neither {lean}`g` nor $`g^2` fixes a point of {lean}`X`. -/
 def IsHyperbolic (g : G) : Prop :=
   ¬IsElliptic X g ∧ ¬IsElliptic X (g ^ 2)
 
 variable (G X) in
-/-- The action of `G` on `X` is *free* (and without inversions) when every nontrivial element is
-hyperbolic. -/
+/-- The action of {lean}`G` on {lean}`X` is _free_ (and without inversions) when every nontrivial
+element is hyperbolic. -/
 def IsFreeAction : Prop :=
   ∀ g : G, g ≠ 1 → IsHyperbolic X g
 
@@ -110,7 +119,7 @@ theorem isHyperbolic_iff : IsHyperbolic X g ↔ ¬IsElliptic X g ∧ ¬IsEllipti
 theorem isFreeAction_iff : IsFreeAction G X ↔ ∀ g : G, g ≠ 1 → IsHyperbolic X g :=
   Iff.rfl
 
-/-- A point fixed by `g` is fixed by every power of `g`. -/
+/-- A point fixed by {lean}`g` is fixed by every power of {lean}`g`. -/
 theorem IsElliptic.pow (h : IsElliptic X g) (n : ℕ) : IsElliptic X (g ^ n) := by
   obtain ⟨x, hx⟩ := h
   refine ⟨x, ?_⟩
@@ -154,8 +163,8 @@ theorem IsFreeAction.not_isInversion (hfree : IsFreeAction G X) (g : G) :
 
 end Classification
 
-/-- The reflection `n ↦ 1 - n` of `ℤ` is an inversion: it fixes no integer, and its square is the
-identity. -/
+/-- The reflection $`n \mapsto 1 - n` of $`\mathbb{Z}` is an inversion: it fixes no integer, and its
+square is the identity. -/
 theorem isInversion_subLeft_one : IsInversion ℤ (Equiv.subLeft (1 : ℤ)) := by
   refine ⟨fun ⟨n, hn⟩ => ?_, ⟨0, by simp [pow_two, Equiv.Perm.smul_def]⟩⟩
   rw [Equiv.Perm.smul_def, Equiv.subLeft_apply] at hn
@@ -169,9 +178,10 @@ variable [Group G] [MulAction G X] {d : LambdaMetric Λ X} (hd : d.IsTree)
   (hG : d.IsIsometricAction G)
 include hd hG
 
-/-- The *based length function* `g ↦ d x (g • x)` of an isometric action on a `Λ`-tree, at the
-base point `x`. Its Gromov products are the Gromov products of the translates of `x`, so it is a
-Lyndon length function because `Λ`-trees are `0`-hyperbolic. -/
+/-- The _based length function_ $`g \mapsto d x (g \cdot x)` of an isometric action on a
+{lean}`Λ`-tree, at the base point {lean}`x`. Its Gromov products are the Gromov products of the
+translates of {lean}`x`, so it is a Lyndon length function because {lean}`Λ`-trees are
+$`0`-hyperbolic. -/
 def basedLength (x : X) : LyndonLength G Λ where
   toFun g := d x (g • x)
   map_one' := by simp
@@ -189,14 +199,14 @@ theorem basedLength_apply (x : X) (g : G) :
     hd.basedLength hG x g = d x (g • x) :=
   (rfl)
 
-/-- The Gromov products of a based length function lie in `Λ`: this is axiom (L4). -/
+/-- The Gromov products of a based length function lie in {lean}`Λ`: this is axiom (L4). -/
 theorem exists_coe_eq_gromovProduct_basedLength (x : X) (g f : G) :
     ∃ c : Λ, (c : DivisibleHull Λ) = (hd.basedLength hG x).gromovProduct g f := by
   obtain ⟨c, hc⟩ := hd.even_dist_add_dist_sub_dist x (g • x) (f • x)
   refine ⟨c, (LyndonLength.coe_eq_gromovProduct_iff _).2 ?_⟩
   simp only [basedLength_apply, hG.dist_inv_mul_smul, hc, two_nsmul]
 
-/-- If `g ^ 2` fixes a point, then `g ^ 2` moves every point at most as far as `g` does. -/
+/-- If $`g^2` fixes a point, then $`g^2` moves every point at most as far as {lean}`g` does. -/
 theorem dist_sq_smul_le_of_isElliptic_sq {g : G} (hg : IsElliptic X (g ^ 2)) (x : X) :
     d x (g ^ 2 • x) ≤ d x (g • x) := by
   -- For a point `q` fixed by `g ^ 2` with `d x (g • q) ≤ d x q`, compare the Gromov products of
@@ -222,8 +232,8 @@ theorem dist_sq_smul_le_of_isElliptic_sq {g : G} (hg : IsElliptic X (g ^ 2)) (x 
   rw [smul_smul, ← pow_two, hp]
   exact (not_le.1 hle).le
 
-/-- If `g ^ 2` moves a point `x` at most as far as `g` does, then `g ^ 2` fixes the point where
-the segments `[x, g⁻¹ • x]` and `[x, g • x]` branch. -/
+/-- If $`g^2` moves a point {lean}`x` at most as far as {lean}`g` does, then $`g^2` fixes the point
+where the segments $`[x, g^{-1} \cdot x]` and $`[x, g \cdot x]` branch. -/
 theorem isElliptic_sq_of_dist_sq_smul_le {g : G} {x : X} (h : d x (g ^ 2 • x) ≤ d x (g • x)) :
     IsElliptic X (g ^ 2) := by
   obtain ⟨w, hw, hinter⟩ := hd.exists_segment_inter_segment_eq x (g⁻¹ • x) (g • x)
@@ -262,8 +272,8 @@ theorem isElliptic_sq_of_dist_sq_smul_le {g : G} {x : X} (h : d x (g ^ 2 • x) 
     grind
   exact ⟨w, by rw [pow_two, mul_smul, ← d.eq_zero_iff.1 hfix]⟩
 
-/-- `g ^ 2` moves a point strictly farther than `g` does exactly when `g` is hyperbolic. In
-particular the comparison does not depend on the point. -/
+/-- $`g^2` moves a point strictly farther than {lean}`g` does exactly when {lean}`g` is hyperbolic.
+In particular the comparison does not depend on the point. -/
 theorem dist_smul_lt_dist_sq_smul_iff {g : G} (x : X) :
     d x (g • x) < d x (g ^ 2 • x) ↔ IsHyperbolic X g := by
   rw [isHyperbolic_iff_not_isElliptic_sq, ← not_le]
@@ -271,7 +281,7 @@ theorem dist_smul_lt_dist_sq_smul_iff {g : G} (x : X) :
     fun h => hd.dist_sq_smul_le_of_isElliptic_sq hG h x⟩
 
 /-- A based length function is free exactly when the action is free: axiom (L5) for
-`g ↦ d x (g • x)` says that every nontrivial element is hyperbolic. -/
+$`g \mapsto d x (g \cdot x)` says that every nontrivial element is hyperbolic. -/
 theorem isFree_basedLength_iff (x : X) : (hd.basedLength hG x).IsFree ↔ IsFreeAction G X := by
   refine ⟨fun hl g hg => ?_, fun h => ⟨hd.exists_coe_eq_gromovProduct_basedLength hG x,
     fun g hg => ?_⟩⟩
@@ -280,9 +290,10 @@ theorem isFree_basedLength_iff (x : X) : (hd.basedLength hG x).IsFree ↔ IsFree
   · rw [basedLength_apply, basedLength_apply, hd.dist_smul_lt_dist_sq_smul_iff hG]
     exact h g hg
 
-/-- If an isometry `g` of a `Λ`-tree `(X, d)` satisfies `g ^ 2 • x = x` and `f : Λ → X`
-isometrically parametrises `[x, g • x]` on `[0, d x (g • x)]`, then `g` reverses `f`:
-`g • f t = f (d x (g • x) - t)` for every `t ∈ [0, d x (g • x)]`. -/
+/-- If an isometry {lean}`g` of a {lean}`Λ`-tree $`(X, d)` satisfies $`g^2 \cdot x = x` and
+$`f : \Lambda \to X` isometrically parametrises $`[x, g \cdot x]` on {lean}`[0, d x (g • x)]`, then
+{lean}`g` reverses {lean}`f`: {lean}`g • f t = f (d x (g • x) - t)` for every
+{lean}`t ∈ [0, d x (g • x)]`. -/
 theorem smul_apply_of_sq_smul_eq {g : G} {x : X} (hx : g ^ 2 • x = x) {f : Λ → X}
     (hf0 : f 0 = x) (hfD : f (d x (g • x)) = g • x)
     (hf : d.IsometricOn f (Set.Icc 0 (d x (g • x))))
@@ -308,8 +319,9 @@ theorem smul_apply_of_sq_smul_eq {g : G} {x : X} (hx : g ^ 2 • x = x) {f : Λ 
     rw [← hf0, hf.dist_eq ⟨le_rfl, ht0.trans htD⟩ ht', zero_sub, abs_neg, abs_of_nonneg ht'.1]
   exact hd.eq_of_mem_segment_of_dist_eq hmem₁ hmem₂ (hgx_dist.trans hf_dist.symm)
 
-/-- If `g` fixes no point of a `Λ`-tree `(X, d)` while `g ^ 2 • x = x`, then the displacement
-`d x (g • x)` is not even in `Λ` (otherwise `g` would fix the midpoint of `[x, g • x]`). -/
+/-- If {lean}`g` fixes no point of a {lean}`Λ`-tree $`(X, d)` while $`g^2 \cdot x = x`, then the
+displacement {lean}`d x (g • x)` is not even in {lean}`Λ` (otherwise {lean}`g` would fix the
+midpoint of $`[x, g \cdot x]`). -/
 theorem not_even_dist_smul_of_sq_smul_eq {g : G} {x : X} (hne : ¬IsElliptic X g)
     (hx : g ^ 2 • x = x) : ¬Even (d x (g • x)) := by
   rintro ⟨m, hm⟩
@@ -324,17 +336,17 @@ theorem not_even_dist_smul_of_sq_smul_eq {g : G} {x : X} (hne : ¬IsElliptic X g
 
 end IsTree
 
-/-! ### The translation action of `Λ` on itself -/
+/-! ### The translation action of $`\Lambda` on itself -/
 
-/-- The based length function of the translation action of `Λ` on itself, at `0`, is the absolute
-value. -/
+/-- The based length function of the translation action of {lean}`Λ` on itself, at $`0`, is the
+absolute value. -/
 theorem basedLength_self_zero :
     (isTree_self (Λ := Λ)).basedLength isIsometricAction_self 0 = LyndonLength.absLength Λ := by
   ext a
   obtain ⟨a, rfl⟩ := Multiplicative.ofAdd.surjective a
   simp [self_apply]
 
-/-- `Λ` acts freely on the `Λ`-tree `Λ` by translations. -/
+/-- {lean}`Λ` acts freely on the {lean}`Λ`-tree {lean}`Λ` by translations. -/
 theorem isFreeAction_self : IsFreeAction (Multiplicative Λ) Λ := by
   rw [← isTree_self.isFree_basedLength_iff isIsometricAction_self 0, basedLength_self_zero]
   exact LyndonLength.isFree_absLength

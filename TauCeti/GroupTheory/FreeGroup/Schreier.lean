@@ -9,37 +9,41 @@ public import TauCeti.Combinatorics.Graph.Stallings.Basis
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Basic
 public import Mathlib.GroupTheory.Schreier
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schreier index formula for subgroups of free groups
 
-Let `H` be a subgroup of finite index `i` of a free group `G` of finite rank. Then `H` is finitely
-generated (Mathlib's `Subgroup.fg_of_index_ne_zero`) and its rank satisfies the exact Schreier
-formula `rank H - 1 = i * (rank G - 1)` as integers. For the trivial free group both sides are
-`-1`. For arbitrary finitely generated groups Mathlib's `Subgroup.rank_le_index_mul_rank` and
-Tau Ceti's `Subgroup.rank_le_one_add_index_mul_rank_sub_one` are only inequalities; for a free
-group of positive finite rank the latter is attained.
+Let $`H` be a subgroup of finite index $`i` of a free group $`G` of finite rank. Then $`H` is
+finitely generated (Mathlib's {name}`Subgroup.fg_of_index_ne_zero`) and its rank satisfies the exact
+Schreier formula $`\operatorname{rank} H - 1 = i \cdot (\operatorname{rank} G - 1)` as integers. For
+the trivial free group both sides are $`-1`. For arbitrary finitely generated groups Mathlib's
+{name}`Subgroup.rank_le_index_mul_rank` and Tau Ceti's
+{name (scope := "TauCeti.GroupTheory.Schreier")}`Subgroup.rank_le_one_add_index_mul_rank_sub_one`
+are only inequalities; for a free group of positive finite rank the latter is attained.
 
-The formula is first read off the coset graph of a subgroup `H` of the free group on a finite
-alphabet `α`. Its vertices are the `i` cosets of `H`, and its darts labelled by a basis letter,
-rather than by the inverse of one, form an orientation with exactly `i * |α|` darts. The coset
-graph is folded and connected and accepts `H`, so the Euler form of the rank of an accepted
-subgroup gives `rank H + i = i * |α| + 1`. A free group of finite rank is isomorphic to the free
-group on a finite basis, whose cardinality is the rank.
+The formula is first read off the coset graph of a subgroup $`H` of the free group on a finite
+alphabet $`\alpha`. Its vertices are the $`i` cosets of $`H`, and its darts labelled by a basis
+letter, rather than by the inverse of one, form an orientation with exactly $`i \cdot |\alpha|`
+darts. The coset graph is folded and connected and accepts $`H`, so the Euler form of the rank of an
+accepted subgroup gives $`\operatorname{rank} H + i = i \cdot |\alpha| + 1`. A free group of finite
+rank is isomorphic to the free group on a finite basis, whose cardinality is the rank.
 
 ## Main results
 
-* `Subgroup.rank_add_index_eq_index_mul_natCard_add_one`: the formula in natural numbers for the
-  free group on `α`, `rank H + i = i * |α| + 1`.
-* `Subgroup.rank_sub_one_eq_index_mul_natCard_sub_one`: the same formula as integers,
-  `rank H - 1 = i * (|α| - 1)`.
-* `Subgroup.rank_add_index_eq_index_mul_rank_add_one` and
-  `Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`: the two forms for a finitely generated free
-  group `G`, with `rank G` in place of `|α|`.
+* {forward}`Subgroup.rank_add_index_eq_index_mul_natCard_add_one`: the formula in natural numbers
+  for the free group on $`\alpha`, $`\operatorname{rank} H + i = i \cdot |\alpha| + 1`.
+* {forward}`Subgroup.rank_sub_one_eq_index_mul_natCard_sub_one`: the same formula as integers,
+  $`\operatorname{rank} H - 1 = i \cdot (|\alpha| - 1)`.
+* {forward}`Subgroup.rank_add_index_eq_index_mul_rank_add_one` and
+  {forward}`Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`: the two forms for a finitely generated
+  free group $`G`, with $`\operatorname{rank} G` in place of $`|\alpha|`.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 8, Lemma 8.2, Proposition 8.3 and Corollary 8.4.
 -/
 
@@ -53,8 +57,9 @@ section FreeGroup
 
 variable {α : Type*} (H : Subgroup (FreeGroup α)) [Finite α] [H.FiniteIndex]
 
-/-- **Schreier's index formula** for a subgroup `H` of finite index `i` of the free group on a
-finite alphabet `α`, in natural numbers: `rank H + i = i * |α| + 1`. -/
+/-- *Schreier's index formula* for a subgroup {lean}`H` of finite index $`i` of the free group on a
+finite alphabet {lean}`α`, in natural numbers: $`\operatorname{rank} H + i = i \cdot |\alpha| + 1`.
+-/
 theorem rank_add_index_eq_index_mul_natCard_add_one :
     Group.rank H + H.index = H.index * Nat.card α + 1 := by
   have h := (cosetGraph H).rank_subgroup_add_card (cosetGraph H).base (cosetGraph_isFolded H)
@@ -62,8 +67,9 @@ theorem rank_add_index_eq_index_mul_natCard_add_one :
   rwa [rank_congr (cosetGraph_subgroup H),
     (cosetGraph_isComplete H).natCard_setOf_label_snd (cosetGraph_isFolded H), ← index_eq_card] at h
 
-/-- **Schreier's index formula**: a subgroup `H` of finite index `i` of the free group on a
-finite alphabet `α` satisfies `rank H - 1 = i * (|α| - 1)` as integers. -/
+/-- *Schreier's index formula*: a subgroup {lean}`H` of finite index $`i` of the free group on a
+finite alphabet {lean}`α` satisfies $`\operatorname{rank} H - 1 = i \cdot (|\alpha| - 1)` as
+integers. -/
 theorem rank_sub_one_eq_index_mul_natCard_sub_one :
     (Group.rank H : ℤ) - 1 = H.index * (Nat.card α - 1) := by
   have h := H.rank_add_index_eq_index_mul_natCard_add_one
@@ -76,8 +82,9 @@ section IsFreeGroup
 
 variable {G : Type*} [Group G] [IsFreeGroup G] [Group.FG G] (H : Subgroup G) [H.FiniteIndex]
 
-/-- **Schreier's index formula** for a subgroup `H` of finite index `i` of a finitely generated
-free group `G`, in natural numbers: `rank H + i = i * rank G + 1`. -/
+/-- *Schreier's index formula* for a subgroup {lean}`H` of finite index $`i` of a finitely generated
+free group {lean}`G`, in natural numbers:
+$`\operatorname{rank} H + i = i \cdot \operatorname{rank} G + 1`. -/
 theorem rank_add_index_eq_index_mul_rank_add_one :
     Group.rank H + H.index = H.index * Group.rank G + 1 := by
   let b := IsFreeGroup.basis G
@@ -88,8 +95,9 @@ theorem rank_add_index_eq_index_mul_rank_add_one :
   rwa [index_map_equiv, ← b.rank_eq_nat_card,
     ← Group.rank_congr (H.equivMapOfInjective f b.repr.injective)] at h
 
-/-- **Schreier's index formula**: a subgroup `H` of finite index `i` of a finitely generated free
-group `G` satisfies `rank H - 1 = i * (rank G - 1)` as integers. -/
+/-- *Schreier's index formula*: a subgroup {lean}`H` of finite index $`i` of a finitely generated
+free group {lean}`G` satisfies $`\operatorname{rank} H - 1 = i \cdot (\operatorname{rank} G - 1)` as
+integers. -/
 theorem rank_sub_one_eq_index_mul_rank_sub_one :
     (Group.rank H : ℤ) - 1 = H.index * (Group.rank G - 1) := by
   have h := H.rank_add_index_eq_index_mul_rank_add_one

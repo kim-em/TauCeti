@@ -7,33 +7,41 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 import TauCeti.GroupTheory.PushoutI.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of a system of equations under an extension of the coefficients
 
-Let `S` be a system of equations over a group `G` in the variables `X`, and `G_S = G[X] ⧸ ncl(S)`
-its group. A homomorphism `f : G →* H` induces `G[X] →* H[X]`, and the image `f(S)` of `S` is a
-system over `H`. For a system `T` over `H` such that `f(S)` is a consequence of `T`, this induces
-`G_S →* H_T`. If `f` is injective, `G` embeds in `G_S` and `T` is in turn a consequence of `f(S)`,
-the induced homomorphism is injective: `H_{f(S)}` maps to the amalgamated product `H ∗_G G_S`, in
-which `G_S` embeds, and the composite `G_S →* H_{f(S)} →* H ∗_G G_S` is that embedding.
+Let $`S` be a system of equations over a group $`G` in the variables $`X`, and
+$`G_S = G[X] / \operatorname{ncl}(S)` its group. A homomorphism $`f` from $`G` to $`H` induces a
+homomorphism from $`G[X]` to $`H[X]`, and the image $`f(S)` of $`S` is a system over $`H`. For a
+system $`T` over $`H` such that $`f(S)` is a consequence of $`T`, this induces $`G_S \to H_T`. If
+$`f` is injective, $`G` embeds in $`G_S` and $`T` is in turn a consequence of $`f(S)`, the induced
+homomorphism is injective: $`H_{f(S)}` maps to the amalgamated product $`H *_G G_S`, in which $`G_S`
+embeds, and the composite $`G_S \to H_{f(S)} \to H *_G G_S` is that embedding.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.SystemGroup.map`: the homomorphism `G_S →* H_T` induced by `f : G →* H`.
-  It is functorial: the identity of `G` induces the identity (`map_id`), and `g ∘ f` induces the
-  composite of the homomorphisms induced by `f` and `g` (`map_comp_map`, `map_map`).
+* {forward}`TauCeti.GroupAlgGeom.SystemGroup.map`: the homomorphism $`G_S \to H_T` induced by
+  $`f` from $`G` to $`H`. It is functorial: the identity of $`G` induces the identity
+  ({forward (full := TauCeti.GroupAlgGeom.SystemGroup.map_id)}`map_id`), and $`g \circ f` induces
+  the composite of the homomorphisms induced by $`f` and $`g`
+  ({forward (full := TauCeti.GroupAlgGeom.SystemGroup.map_comp_map)}`map_comp_map`,
+  {forward (full := TauCeti.GroupAlgGeom.SystemGroup.map_map)}`map_map`).
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.SystemGroup.comap_normalClosure_image`: if `f` is injective and `G` embeds
-  in `G_S`, a word whose image lies in the normal closure of `f(S)` lies in that of `S`.
-* `TauCeti.GroupAlgGeom.SystemGroup.map_injective`: if moreover `T` and `f(S)` are consequences of
-  each other, the homomorphism `G_S →* H_T` induced by `f` is injective.
+* {forward}`TauCeti.GroupAlgGeom.SystemGroup.comap_normalClosure_image`: if $`f` is injective and
+  $`G` embeds in $`G_S`, a word whose image lies in the normal closure of $`f(S)` lies in that of
+  $`S`.
+* {forward}`TauCeti.GroupAlgGeom.SystemGroup.map_injective`: if moreover $`T` and $`f(S)` are
+  consequences of each other, the homomorphism $`G_S \to H_T` induced by $`f` is injective.
 
 ## References
 
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1,
   Proposition 2, where this is shown for quadratic equations.
 -/
@@ -46,37 +54,39 @@ namespace TauCeti.GroupAlgGeom.SystemGroup
 
 variable {G H X : Type*} [Group G] [Group H] {S : Set (GX G X)} {T : Set (GX H X)}
 
-/-- The homomorphism `G_S →* H_T` induced by `f : G →* H`, for systems `S` over `G` and `T` over
-`H` such that the image under `f` of each equation of `S` is a consequence of `T`. -/
+/-- The homomorphism $`G_S \to H_T` induced by {lean}`f : G →* H`, for systems {lean}`S` over
+{lean}`G` and {lean}`T` over {lean}`H` such that the image under {lean}`f` of each equation of
+{lean}`S` is a consequence of {lean}`T`. -/
 def map (f : G →* H) (h : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T) :
     SystemGroup G S →* SystemGroup H T :=
   QuotientGroup.map _ _ (Monoid.Coprod.map f (FreeGroup.map id))
     (normalClosure_le_normal (Set.image_subset_iff.1 h))
 
-/-- The homomorphism `G_S →* H_T` induced by `f` sends the class of a word `w` to the class of its
-image, in which each coefficient `g` is replaced by `f g` and the variables are unchanged. -/
+/-- The homomorphism $`G_S \to H_T` induced by {lean}`f` sends the class of a word {lean}`w` to the
+class of its image, in which each coefficient $`g` is replaced by $`f(g)` and the variables are
+unchanged. -/
 @[simp]
 theorem map_mk (f : G →* H) (h : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T)
     (w : GX G X) :
     map f h (w : SystemGroup G S) = (Monoid.Coprod.map f (FreeGroup.map id) w : SystemGroup H T) :=
   (rfl)
 
-/-- The homomorphism `G_S →* H_T` induced by `f` is compatible with the coefficients: it sends
-`g ∈ G` to `f g`. -/
+/-- The homomorphism $`G_S \to H_T` induced by {lean}`f` is compatible with the coefficients: it
+sends $`g \in G` to $`f(g)`. -/
 theorem map_comp_coeff (f : G →* H)
     (h : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T) :
     (map f h).comp (coeff S) = (coeff T).comp f := by
   ext
   simp
 
-/-- Changing the coefficients along the identity of `G` induces the identity of `G_S`. -/
+/-- Changing the coefficients along the identity of {lean}`G` induces the identity of $`G_S`. -/
 @[simp]
 theorem map_id (h : Monoid.Coprod.map (.id G) (FreeGroup.map id) '' S ⊆ normalClosure S) :
     map (.id G) h = .id (SystemGroup G S) := by
   ext <;> simp
 
-/-- If `f(S)` is a consequence of `T` and `g(T)` is a consequence of `U`, then `(g ∘ f)(S)` is a
-consequence of `U`. -/
+/-- If $`f(S)` is a consequence of {lean}`T` and $`g(T)` is a consequence of {lean}`U`, then
+$`(g \circ f)(S)` is a consequence of {lean}`U`. -/
 theorem image_comp_subset_normalClosure {K : Type*} [Group K] {U : Set (GX K X)} {f : G →* H}
     {g : H →* K} (hf : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T)
     (hg : Monoid.Coprod.map g (FreeGroup.map id) '' T ⊆ normalClosure U) :
@@ -85,8 +95,8 @@ theorem image_comp_subset_normalClosure {K : Type*} [Group K] {U : Set (GX K X)}
   simpa [Monoid.Coprod.map_map, FreeGroup.map_eq_lift, FreeGroup.lift_of_eq_id] using
     congrArg (map g hg) ((QuotientGroup.eq_one_iff _).2 (hf ⟨s, hs, rfl⟩))
 
-/-- Changing the coefficients along `f` and then along `g` induces the same homomorphism
-`G_S →* K_U` as changing them along `g ∘ f`. -/
+/-- Changing the coefficients along {lean}`f` and then along {lean}`g` induces the same homomorphism
+$`G_S \to K_U` as changing them along $`g \circ f`. -/
 @[simp]
 theorem map_comp_map {K : Type*} [Group K] {U : Set (GX K X)} (f : G →* H) (g : H →* K)
     (hf : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T)
@@ -94,7 +104,8 @@ theorem map_comp_map {K : Type*} [Group K] {U : Set (GX K X)} (f : G →* H) (g 
     (map g hg).comp (map f hf) = map (g.comp f) (image_comp_subset_normalClosure hf hg) := by
   ext <;> simp
 
-/-- Changing the coefficients along `f` and then along `g` is changing them along `g ∘ f`. -/
+/-- Changing the coefficients along {lean}`f` and then along {lean}`g` is changing them along
+$`g \circ f`. -/
 @[simp]
 theorem map_map {K : Type*} [Group K] {U : Set (GX K X)} (f : G →* H) (g : H →* K)
     (hf : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T)
@@ -102,10 +113,10 @@ theorem map_map {K : Type*} [Group K] {U : Set (GX K X)} (f : G →* H) (g : H �
     map g hg (map f hf x) = map (g.comp f) (image_comp_subset_normalClosure hf hg) x :=
   DFunLike.congr_fun (map_comp_map f g hf hg) x
 
-/-- **Change of coefficients.** Let `f : G →* H` be injective and `S` a system of equations over
-`G` such that `G` embeds in `G_S`. A word of `G[X]` whose image under `f` lies in the normal
-closure of the image of `S` lies in the normal closure of `S`; that is, the homomorphism
-`G_S →* H_{f(S)}` induced by `f` is injective. -/
+/-- *Change of coefficients.* Let {lean}`f : G →* H` be injective and {lean}`S` a system of
+equations over {lean}`G` such that {lean}`G` embeds in $`G_S`. A word of $`G[X]` whose image under
+{lean}`f` lies in the normal closure of the image of {lean}`S` lies in the normal closure of
+{lean}`S`; that is, the homomorphism $`G_S \to H_{f(S)}` induced by {lean}`f` is injective. -/
 theorem comap_normalClosure_image {f : G →* H} (hf : Injective f) (hS : Injective (coeff S)) :
     (normalClosure (Monoid.Coprod.map f (FreeGroup.map id) '' S)).comap
       (Monoid.Coprod.map f (FreeGroup.map id)) = normalClosure S := by
@@ -127,9 +138,10 @@ theorem comap_normalClosure_image {f : G →* H} (hf : Injective f) (hS : Inject
   rw [← QuotientGroup.eq_one_iff, ← map_eq_one_iff β hβ]
   simpa [MonoidHom.mem_ker.1 (hker hw)] using (DFunLike.congr_fun hθ w).symm
 
-/-- **Change of coefficients for system groups.** Let `f : G →* H` be injective, `S` a system over
-`G` such that `G` embeds in `G_S`, and `T` a system over `H` such that `f(S)` and `T` are
-consequences of each other. Then the homomorphism `G_S →* H_T` induced by `f` is injective. -/
+/-- *Change of coefficients for system groups.* Let {lean}`f : G →* H` be injective, {lean}`S` a
+system over {lean}`G` such that {lean}`G` embeds in $`G_S`, and {lean}`T` a system over {lean}`H`
+such that $`f(S)` and {lean}`T` are consequences of each other. Then the homomorphism $`G_S \to H_T`
+induced by {lean}`f` is injective. -/
 theorem map_injective {f : G →* H} (hf : Injective f) (hS : Injective (coeff S))
     (h : Monoid.Coprod.map f (FreeGroup.map id) '' S ⊆ normalClosure T)
     (hT : T ⊆ normalClosure (Monoid.Coprod.map f (FreeGroup.map id) '' S)) :

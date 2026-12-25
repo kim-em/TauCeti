@@ -13,109 +13,128 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting homomorphisms to subgroups of finite index
 
-Let `H` be a subgroup of a commutative group `G`, and let `A` be a commutative group. Every
-element `g` of `G` has its power `g ^ [G : H]` in `H`. When raising to the power `[G : H]` is a
-bijection of `A`, a homomorphism `G →* A` is therefore determined by its restriction to `H`, and
-every homomorphism `H →* A` extends: restriction `(G →* A) → (H →* A)` is a bijection
-(`MonoidHom.domRestrictHom_bijective_of_bijective_pow`). For `A = ℤ/n` this applies as soon as
-`[G : H]` is prime to `n` (`AddMonoidHom.domRestrictHom_zmod_bijective_of_coprime`), and
-relative to a subgroup `K ≥ H`, every homomorphism `H →+ ℤ/n` is the composite with the inclusion
-of exactly one homomorphism `K →+ ℤ/n` when `[K : H]` is prime to `n`
-(`AddMonoidHom.comp_inclusion_zmod_bijective_of_coprime`).
+Let $`H` be a subgroup of a commutative group $`G`, and let $`A` be a commutative group. Every
+element $`g` of $`G` has its power $`g^{[G : H]}` in $`H`. When raising to the power $`[G : H]` is a
+bijection of $`A`, a homomorphism $`G \to A` is therefore determined by its restriction to $`H`, and
+every homomorphism $`H \to A` extends: restriction
+$`\operatorname{Hom}(G, A) \to \operatorname{Hom}(H, A)` is a bijection
+({forward}`MonoidHom.domRestrictHom_bijective_of_bijective_pow`). For $`A = \mathbb{Z}/n` this
+applies as soon as $`[G : H]` is prime to $`n`
+({forward}`AddMonoidHom.domRestrictHom_zmod_bijective_of_coprime`), and relative to a subgroup
+$`K \ge H`, every homomorphism $`H \to \mathbb{Z}/n` is the composite with the inclusion of exactly
+one homomorphism $`K \to \mathbb{Z}/n` when $`[K : H]` is prime to $`n`
+({forward}`AddMonoidHom.comp_inclusion_zmod_bijective_of_coprime`).
 
-For a prime `p`, a nonzero homomorphism `χ : G → ℤ/p` from any group `G` has kernel of index `p`,
-so for `H` of index `p` it vanishes on `H` exactly when its kernel is `H`
-(`AddMonoidHom.domRestrict_eq_zero_iff_of_index_eq`). For `p = 2` a homomorphism is determined
-by its kernel (`AddMonoidHom.eq_of_ker_eq_zmod_two`), so restriction to a subgroup of index two
-kills exactly two homomorphisms `G → ℤ/2`: zero and the one with kernel `H`.
+For a prime $`p`, a nonzero homomorphism $`\chi : G \to \mathbb{Z}/p` from any group $`G` has kernel
+of index $`p`, so for $`H` of index $`p` it vanishes on $`H` exactly when its kernel is $`H`
+({forward}`AddMonoidHom.domRestrict_eq_zero_iff_of_index_eq`). For $`p = 2` a homomorphism is
+determined by its kernel ({forward}`AddMonoidHom.eq_of_ker_eq_zmod_two`), so restriction to a
+subgroup of index two kills exactly two homomorphisms $`G \to \mathbb{Z}/2`: zero and the one with
+kernel $`H`.
 
-With `G = H₁(C; ℤ)` of a torus `C`, the homomorphisms `G → ℤ/2` are the real flat sign lines on
-`C`. A finite connected cover of `C` is again a torus, and its `H₁` maps isomorphically onto a
-subgroup `H` of finite index, so the homomorphisms `H → ℤ/2` are the sign lines of the cover.
-These statements then describe the pullback of sign lines along such covers: covers of odd degree
-pull them back bijectively, and the double cover defined by a sign line `ι` trivializes exactly
-`0` and `ι`. When `G` has rank two, the other two sign lines `χ` and `χ + ι` are exactly those
-not trivialized, and they have the same pullback
-(`TauCeti.setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two`). More generally, the sign lines
-that an arbitrary subgroup `H` of a lattice of rank two trivializes are only `0`, or `0` and one
-nonzero `ι`, or all four (`TauCeti.domRestrictHom_injective_or_exists_or_forall_eq_zero`).
+With $`G = H_1(C; \mathbb{Z})` of a torus $`C`, the homomorphisms $`G \to \mathbb{Z}/2` are the real
+flat sign lines on $`C`. A finite connected cover of $`C` is again a torus, and its $`H_1` maps
+isomorphically onto a subgroup $`H` of finite index, so the homomorphisms $`H \to \mathbb{Z}/2` are
+the sign lines of the cover. These statements then describe the pullback of sign lines along such
+covers: covers of odd degree pull them back bijectively, and the double cover defined by a sign line
+$`\iota` trivializes exactly $`0` and $`\iota`. When $`G` has rank two, the other two sign lines
+$`\chi` and $`\chi + \iota` are exactly those not trivialized, and they have the same pullback
+({forward}`TauCeti.setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two`). More generally, the sign
+lines that an arbitrary subgroup $`H` of a lattice of rank two trivializes are only $`0`, or $`0`
+and one nonzero $`\iota`, or all four
+({forward}`TauCeti.domRestrictHom_injective_or_exists_or_forall_eq_zero`).
 
-A homomorphism `φ : ker ι → ℤ/2` on the double cover is pulled back from `G` exactly when it
-vanishes at `g₀ + g₀` for some, equivalently every, `g₀` with `ι g₀ = 1`
-(`AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`). The sign lines of the double cover not
-pulled back from `C` are those with `φ (g₀ + g₀) = 1`
-(`AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`).
+A homomorphism $`\varphi : \ker \iota \to \mathbb{Z}/2` on the double cover is pulled back from $`G`
+exactly when it vanishes at $`g_0 + g_0` for some, equivalently every, $`g_0` with $`\iota g_0 = 1`
+({forward}`AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`). The sign lines of the double cover
+not pulled back from $`C` are those with $`\varphi (g_0 + g_0) = 1`
+({forward}`AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`).
 
-For a homomorphism `f : G' →+ G` with image of finite index and a finite target `B`, only finitely
-many homomorphisms `G →+ B` have a given pullback along `f`
-(`AddMonoidHom.finite_setOf_comp_eq`): for a finite cover of `C`, finitely many sign lines of `C`
-pull back to a given sign line of the cover. A subgroup whose finite index is divisible by a prime
-`p` lies in the kernel of a nonzero homomorphism to `ℤ/p`
-(`AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`); for `p = 2`, a cover of even degree
-factors through a double cover. The same holds relative to a subgroup `L ≥ H`, as for towers of
-covers: when `p` divides the finite relative index of `H` in `L`, some nonzero `ι : L →+ ℤ/p` has
-kernel, read in the ambient group, containing `H` and of index `p` in `L`
-(`AddMonoidHom.exists_ne_zero_le_map_ker_zmod_of_dvd_relIndex`). A homomorphism on `L` vanishes on
-an image `H = N.map L.subtype` exactly when it vanishes on `N`
-(`AddMonoidHom.comp_inclusion_eq_zero_iff_of_eq_map`).
+For a homomorphism $`f : G' \to G` with image of finite index and a finite target $`B`, only
+finitely many homomorphisms $`G \to B` have a given pullback along $`f`
+({forward}`AddMonoidHom.finite_setOf_comp_eq`): for a finite cover of $`C`, finitely many sign lines
+of $`C` pull back to a given sign line of the cover. A subgroup whose finite index is divisible by a
+prime $`p` lies in the kernel of a nonzero homomorphism to $`\mathbb{Z}/p`
+({forward}`AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`); for $`p = 2`, a cover of even
+degree factors through a double cover. The same holds relative to a subgroup $`L \ge H`, as for
+towers of covers: when $`p` divides the finite relative index of $`H` in $`L`, some nonzero
+$`\iota : L \to \mathbb{Z}/p` has kernel, read in the ambient group, containing $`H` and of index
+$`p` in $`L` ({forward}`AddMonoidHom.exists_ne_zero_le_map_ker_zmod_of_dvd_relIndex`). A
+homomorphism on $`L` vanishes on a subgroup $`N \le L` exactly when it vanishes on the image $`H`
+of $`N` under the inclusion of $`L` into the ambient group
+({forward}`AddMonoidHom.comp_inclusion_eq_zero_iff_of_eq_map`).
 
 ## Main results
 
-* `MonoidHom.domRestrict_eq_comp_subtype`, `MonoidHom.domRestrict_comp_codRestrict`: restriction
-  to a subgroup is composition with its inclusion, and undoes a corestriction.
-* `MonoidHom.domRestrictHom_bijective_of_bijective_pow`,
-  `AddMonoidHom.domRestrictHom_bijective_of_bijective_nsmul`: restriction to `H` is bijective
-  when raising to the power `[G : H]` is bijective on the target.
-* `AddMonoidHom.domRestrictHom_zmod_bijective_of_coprime`: restriction of homomorphisms to `ℤ/n`
-  is bijective when `[G : H]` is prime to `n`.
-* `AddMonoidHom.comp_inclusion_zmod_bijective_of_coprime`: the same for composition with the
-  inclusion `H → K`, when `[K : H]` is prime to `n`.
-* `AddMonoidHom.finite_setOf_comp_eq`: finitely many homomorphisms to a finite group have a given
-  pullback along a homomorphism with image of finite index.
-* `AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`: a subgroup of finite index divisible by
-  a prime `p` lies in the kernel of a nonzero homomorphism to `ℤ/p`.
-* `AddMonoidHom.exists_ne_zero_le_map_ker_zmod_of_dvd_relIndex`: for `H ≤ L` of finite relative
-  index divisible by a prime `p`, a kernel of index `p` in `L` containing `H`.
-* `AddMonoidHom.comp_inclusion_eq_zero_iff_of_eq_map`: a homomorphism on `L` vanishes on
-  `N.map L.subtype` iff its restriction to `N` vanishes.
-* `AddMonoidHom.domRestrict_ker_add_self`: adding `ι` does not change restrictions to `ker ι`.
-* `AddMonoidHom.index_ker_zmod`: a nonzero homomorphism to `ℤ/p` has kernel of index `p`.
-* `AddMonoidHom.domRestrict_eq_zero_iff_of_index_eq`: for `H` of index `p`, a homomorphism to
-  `ℤ/p` vanishes on `H` iff it is zero or has kernel `H`.
-* `AddMonoidHom.eq_of_ker_eq_zmod_two`: homomorphisms to `ℤ/2` with equal kernels are equal.
-* `AddMonoidHom.domRestrict_ker_eq_zero_iff_zmod_two`: the homomorphisms to `ℤ/2` vanishing on the
-  kernel of a nonzero `ι` are `0` and `ι`.
-* `AddMonoidHom.domRestrict_ker_eq_domRestrict_ker_iff_zmod_two`: the homomorphisms to `ℤ/2`
-  restricting to the kernel of a nonzero `ι` like `χ₀` are `χ₀` and `χ₀ + ι`.
-* `AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`: a homomorphism `ker ι → ℤ/2` is a
-  restriction exactly when it vanishes at `g₀ + g₀`, for `ι g₀ = 1`.
-* `AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`: a
-  homomorphism `ker ι → ℤ/2` that is not a restriction is `1` at `g₀ + g₀` for some `ι g₀ = 1`.
-* `TauCeti.setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two`: on a lattice of rank two, the
-  homomorphisms to `ℤ/2` not vanishing on the kernel of a nonzero `ι` are `χ` and `χ + ι`.
-* `TauCeti.domRestrictHom_injective_or_exists_or_forall_eq_zero`: on a lattice of rank two, the
-  homomorphisms to `ℤ/2` vanishing on a subgroup are `0` alone, `0` and one nonzero `ι`, or all
-  of them.
+* {forward}`MonoidHom.domRestrict_eq_comp_subtype`,
+  {forward}`MonoidHom.domRestrict_comp_codRestrict`: restriction to a subgroup is composition with
+  its inclusion, and undoes a corestriction.
+* {forward}`MonoidHom.domRestrictHom_bijective_of_bijective_pow`,
+  {forward}`AddMonoidHom.domRestrictHom_bijective_of_bijective_nsmul`: restriction to $`H` is
+  bijective when raising to the power $`[G : H]` is bijective on the target.
+* {forward}`AddMonoidHom.domRestrictHom_zmod_bijective_of_coprime`: restriction of homomorphisms to
+  $`\mathbb{Z}/n` is bijective when $`[G : H]` is prime to $`n`.
+* {forward}`AddMonoidHom.comp_inclusion_zmod_bijective_of_coprime`: the same for composition with
+  the inclusion $`H \to K`, when $`[K : H]` is prime to $`n`.
+* {forward}`AddMonoidHom.finite_setOf_comp_eq`: finitely many homomorphisms to a finite group have a
+  given pullback along a homomorphism with image of finite index.
+* {forward}`AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`: a subgroup of finite index
+  divisible by a prime $`p` lies in the kernel of a nonzero homomorphism to $`\mathbb{Z}/p`.
+* {forward}`AddMonoidHom.exists_ne_zero_le_map_ker_zmod_of_dvd_relIndex`: for $`H \le L` of finite
+  relative index divisible by a prime $`p`, a kernel of index $`p` in $`L` containing $`H`.
+* {forward}`AddMonoidHom.comp_inclusion_eq_zero_iff_of_eq_map`: a homomorphism on $`L` vanishes on
+  the image ({name}`AddSubgroup.map`) of $`N` under {name}`AddSubgroup.subtype` of $`L` iff its
+  restriction to $`N` vanishes.
+* {forward}`AddMonoidHom.domRestrict_ker_add_self`: adding $`\iota` does not change restrictions to
+  $`\ker \iota`.
+* {forward}`AddMonoidHom.index_ker_zmod`: a nonzero homomorphism to $`\mathbb{Z}/p` has kernel of
+  index $`p`.
+* {forward}`AddMonoidHom.domRestrict_eq_zero_iff_of_index_eq`: for $`H` of index $`p`, a
+  homomorphism to $`\mathbb{Z}/p` vanishes on $`H` iff it is zero or has kernel $`H`.
+* {forward}`AddMonoidHom.eq_of_ker_eq_zmod_two`: homomorphisms to $`\mathbb{Z}/2` with equal kernels
+  are equal.
+* {forward}`AddMonoidHom.domRestrict_ker_eq_zero_iff_zmod_two`: the homomorphisms to $`\mathbb{Z}/2`
+  vanishing on the kernel of a nonzero $`\iota` are $`0` and $`\iota`.
+* {forward}`AddMonoidHom.domRestrict_ker_eq_domRestrict_ker_iff_zmod_two`: the homomorphisms to
+  $`\mathbb{Z}/2` restricting to the kernel of a nonzero $`\iota` like $`\chi_0` are $`\chi_0` and
+  $`\chi_0 + \iota`.
+* {forward}`AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`: a homomorphism
+  $`\ker \iota \to \mathbb{Z}/2` is a restriction exactly when it vanishes at $`g_0 + g_0`, for
+  $`\iota g_0 = 1`.
+* {forward}`AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`: a
+  homomorphism $`\ker \iota \to \mathbb{Z}/2` that is not a restriction is $`1` at $`g_0 + g_0` for
+  some $`\iota g_0 = 1`.
+* {forward}`TauCeti.setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two`: on a lattice of rank two,
+  the homomorphisms to $`\mathbb{Z}/2` not vanishing on the kernel of a nonzero $`\iota` are $`\chi`
+  and $`\chi + \iota`.
+* {forward}`TauCeti.domRestrictHom_injective_or_exists_or_forall_eq_zero`: on a lattice of rank two,
+  the homomorphisms to $`\mathbb{Z}/2` vanishing on a subgroup are $`0` alone, $`0` and one nonzero
+  $`\iota`, or all of them.
 -/
 
 public section
 
 namespace MonoidHom
 
-/-- Restricting a homomorphism to a subgroup `H` is composing it with the inclusion of `H`. -/
-@[to_additive /-- Restricting a homomorphism to an additive subgroup `H` is composing it with the
-inclusion of `H`. -/]
+/-- Restricting a homomorphism to a subgroup {lean}`H` is composing it with the inclusion of
+{lean}`H`. -/
+@[to_additive /-- Restricting a homomorphism to an additive subgroup {lean}`H` is composing it with
+the inclusion of {lean}`H`. -/]
 theorem domRestrict_eq_comp_subtype {G N : Type*} [Group G] [MulOneClass N] (f : G →* N)
     (H : Subgroup G) : f.domRestrict H = f.comp H.subtype :=
   rfl
 
-/-- Restricting `g` to `s` after corestricting `f` to `s` gives back the composite `g ∘ f`. -/
-@[to_additive (attr := simp) /-- Restricting `g` to `s` after corestricting `f` to `s` gives back
-the composite `g ∘ f`. -/]
+/-- Restricting {lean}`g` to {lean}`s` after corestricting {lean}`f` to {lean}`s` gives back the
+composite $`g \circ f`. -/
+@[to_additive (attr := simp) /-- Restricting {lean}`g` to {lean}`s` after corestricting {lean}`f` to
+{lean}`s` gives back the composite $`g \circ f`. -/]
 theorem domRestrict_comp_codRestrict {M N P S : Type*} [MulOneClass M] [MulOneClass N]
     [MulOneClass P] [SetLike S N] [SubmonoidClass S N] (g : N →* P) (f : M →* N) (s : S)
     (h : ∀ x, f x ∈ s) : (g.domRestrict s).comp (f.codRestrict s h) = g.comp f :=
@@ -123,10 +142,10 @@ theorem domRestrict_comp_codRestrict {M N P S : Type*} [MulOneClass M] [MulOneCl
 
 variable {G A : Type*} [CommGroup G] [CommGroup A]
 
-/-- If raising to the power `[G : H]` is a bijection of the commutative group `A`, then
-restriction of homomorphisms `G →* A` to the subgroup `H` is a bijection. -/
-@[to_additive /-- If multiplication by `[G : H]` is a bijection of the commutative group `A`, then
-restriction of homomorphisms `G →+ A` to the subgroup `H` is a bijection. -/]
+/-- If raising to the power $`[G : H]` is a bijection of the commutative group {lean}`A`, then
+restriction of homomorphisms {lean}`G →* A` to the subgroup {lean}`H` is a bijection. -/
+@[to_additive /-- If multiplication by $`[G : H]` is a bijection of the commutative group {lean}`A`,
+then restriction of homomorphisms {lean}`G →+ A` to the subgroup {lean}`H` is a bijection. -/]
 theorem domRestrictHom_bijective_of_bijective_pow (H : Subgroup G)
     (hA : Function.Bijective (powMonoidHom (α := A) H.index)) :
     Function.Bijective (domRestrictHom H A) := by
@@ -151,8 +170,8 @@ section Comm
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- If the index of `H` is prime to `n`, restriction of homomorphisms `G →+ ℤ/n` to `H` is a
-bijection. -/
+/-- If the index of {lean}`H` is prime to {lean}`n`, restriction of homomorphisms
+$`G \to \mathbb{Z}/n` to {lean}`H` is a bijection. -/
 theorem domRestrictHom_zmod_bijective_of_coprime {n : ℕ} (H : AddSubgroup G)
     (h : H.index.Coprime n) : Function.Bijective (domRestrictHom H (ZMod n)) := by
   refine domRestrictHom_bijective_of_bijective_nsmul H ?_
@@ -163,8 +182,9 @@ theorem domRestrictHom_zmod_bijective_of_coprime {n : ℕ} (H : AddSubgroup G)
   rw [this]
   exact (Units.mulLeft _).bijective
 
-/-- If `H ≤ K` and the relative index `[K : H]` is prime to `n`, every homomorphism `H →+ ℤ/n` is
-the composite with the inclusion `H → K` of exactly one homomorphism `K →+ ℤ/n`. -/
+/-- If $`H \le K` and the relative index $`[K : H]` is prime to {lean}`n`, every homomorphism
+$`H \to \mathbb{Z}/n` is the composite with the inclusion $`H \to K` of exactly one homomorphism
+$`K \to \mathbb{Z}/n`. -/
 theorem comp_inclusion_zmod_bijective_of_coprime {n : ℕ} {H K : AddSubgroup G} (h : H ≤ K)
     (hc : (H.relIndex K).Coprime n) :
     Function.Bijective fun ψ : K →+ ZMod n ↦ ψ.comp (AddSubgroup.inclusion h) := by
@@ -178,10 +198,10 @@ theorem comp_inclusion_zmod_bijective_of_coprime {n : ℕ} {H K : AddSubgroup G}
     fun φ ↦ by ext; simp, fun φ ↦ by ext; simp⟩).comp
     (domRestrictHom_zmod_bijective_of_coprime _ hc)
 
-/-- **Homomorphisms on a double cover pulled back from the base.** Let `ι : G →+ ℤ/2` and
-`g₀ : G` with `ι g₀ = 1`, so that `ker ι` has index two and `g₀ + g₀ ∈ ker ι`. A homomorphism
-`φ : ker ι →+ ℤ/2` is the restriction of a homomorphism `G →+ ℤ/2` if and only if it vanishes at
-`g₀ + g₀`. -/
+/-- *Homomorphisms on a double cover pulled back from the base.* Let {lean}`ι : G →+ ℤ/2` and
+$`g_0 : G` with {lean}`ι g₀ = 1`, so that {lean}`ker ι` has index two and {lean}`g₀ + g₀ ∈ ker ι`. A
+homomorphism {lean}`φ : ker ι →+ ℤ/2` is the restriction of a homomorphism $`G \to \mathbb{Z}/2` if
+and only if it vanishes at $`g_0 + g_0`. -/
 theorem exists_domRestrict_ker_eq_iff_zmod_two {ι : G →+ ZMod 2} {g₀ : G} (hg₀ : ι g₀ = 1)
     {φ : ι.ker →+ ZMod 2} :
     (∃ χ : G →+ ZMod 2, χ.domRestrict ι.ker = φ) ↔
@@ -211,10 +231,10 @@ theorem exists_domRestrict_ker_eq_iff_zmod_two {ι : G →+ ZMod 2} {g₀ : G} (
   · ext ⟨g, hg⟩
     simp [mem_ker.1 hg]
 
-/-- **Homomorphisms on a double cover not pulled back from the base.** If `φ : ker ι →+ ℤ/2` is not
-the restriction of any homomorphism `G →+ ℤ/2`, then `ι` is nonzero (otherwise `φ` is the
-restriction of itself), so `ι g₀ = 1` for some `g₀`, and `φ (g₀ + g₀) = 1`
-(`AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`). -/
+/-- *Homomorphisms on a double cover not pulled back from the base.* If {lean}`φ : ker ι →+ ℤ/2` is
+not the restriction of any homomorphism $`G \to \mathbb{Z}/2`, then {lean}`ι` is nonzero (otherwise
+{lean}`φ` is the restriction of itself), so $`\iota g_0 = 1` for some $`g_0`, and
+$`\varphi (g_0 + g_0) = 1` ({name}`AddMonoidHom.exists_domRestrict_ker_eq_iff_zmod_two`). -/
 theorem exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne {ι : G →+ ZMod 2}
     {φ : ι.ker →+ ZMod 2} (hφ : ∀ χ : G →+ ZMod 2, χ.domRestrict ι.ker ≠ φ) :
     ∃ g₀ : G, ι g₀ = 1 ∧ φ ⟨g₀ + g₀, add_self_mem_ker_zmod_two ι g₀⟩ = 1 := by
@@ -224,9 +244,10 @@ theorem exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne {ι : G
   exact ⟨g₀, hg₀, ZMod.ne_zero_iff_eq_one.1 fun h ↦
     ((exists_domRestrict_ker_eq_iff_zmod_two hg₀).2 h).elim fun χ hχ ↦ hφ χ hχ⟩
 
-/-- **A character to `ℤ/p` for a subgroup of index divisible by `p`.** For a prime `p` dividing the
-finite index of `H`, the subgroup `H` lies in the kernel of a nonzero homomorphism
-`ι : G →+ ℤ/p`. For `p = 2`, a cover of even degree factors through a double cover. -/
+/-- *A character to $`\mathbb{Z}/p` for a subgroup of index divisible by {lean}`p`.* For a prime
+{lean}`p` dividing the finite index of {lean}`H`, the subgroup {lean}`H` lies in the kernel of a
+nonzero homomorphism $`\iota : G \to \mathbb{Z}/p`. For $`p = 2`, a cover of even degree factors
+through a double cover. -/
 theorem exists_ne_zero_le_ker_zmod_of_dvd_index {p : ℕ} [Fact p.Prime] {H : AddSubgroup G}
     [H.FiniteIndex] (h : p ∣ H.index) : ∃ ι : G →+ ZMod p, ι ≠ 0 ∧ H ≤ ι.ker := by
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
@@ -259,10 +280,11 @@ end Comm
 
 variable {G : Type*} [AddGroup G]
 
-/-- **Finitely many homomorphisms with a given pullback.** Let `f : G' →+ G` have image of finite
-index and let `B` be finite. Then only finitely many homomorphisms `χ : G →+ B` have a given
-pullback `χ ∘ f = φ`. For a finite cover of a torus, with `f` the inclusion of the lattice of
-the cover and `B = ℤ/2`, these are the sign characters of the torus restricting to `φ`. -/
+/-- *Finitely many homomorphisms with a given pullback.* Let {lean}`f : G' →+ G` have image of
+finite index and let {lean}`B` be finite. Then only finitely many homomorphisms $`\chi : G \to B`
+have a given pullback $`\chi \circ f = \varphi`. For a finite cover of a torus, with {lean}`f` the
+inclusion of the lattice of the cover and $`B = \mathbb{Z}/2`, these are the sign characters of the
+torus restricting to {lean}`φ`. -/
 theorem finite_setOf_comp_eq {G' B : Type*} [AddGroup G'] [AddMonoid B] [Finite B]
     (f : G' →+ G) [f.range.FiniteIndex] (φ : G' →+ B) :
     {χ : G →+ B | χ.comp f = φ}.Finite := by
@@ -278,15 +300,16 @@ theorem finite_setOf_comp_eq {G' B : Type*} [AddGroup G'] [AddMonoid B] [Finite 
   have hout : χ (g : G ⧸ f.range).out = χ' (g : G ⧸ f.range).out := congrFun h _
   rw [hg, map_add, map_add, hfx, hout]
 
-/-- Adding a homomorphism `ι` does not change the restriction of a homomorphism to the kernel of
-`ι`. -/
+/-- Adding a homomorphism {lean}`ι` does not change the restriction of a homomorphism to the kernel
+of {lean}`ι`. -/
 @[simp]
 theorem domRestrict_ker_add_self {A : Type*} [AddCommGroup A] (χ ι : G →+ A) :
     (χ + ι).domRestrict ι.ker = χ.domRestrict ι.ker := by
   ext x
   simp [mem_ker.1 x.property]
 
-/-- A nonzero homomorphism to `ℤ/p`, for a prime `p`, has kernel of index `p`. -/
+/-- A nonzero homomorphism to $`\mathbb{Z}/p`, for a prime {lean}`p`, has kernel of index {lean}`p`.
+-/
 theorem index_ker_zmod {p : ℕ} [Fact p.Prime] {χ : G →+ ZMod p} (hχ : χ ≠ 0) :
     χ.ker.index = p := by
   rw [AddSubgroup.index_ker]
@@ -295,8 +318,8 @@ theorem index_ker_zmod {p : ℕ} [Fact p.Prime] {χ : G →+ ZMod p} (hχ : χ �
   refine ((Fact.out : p.Prime).eq_one_or_self_of_dvd _ hdvd).resolve_left fun h ↦ hχ ?_
   exact range_eq_bot_iff.1 (AddSubgroup.card_eq_one.1 h)
 
-/-- For a subgroup `H` of prime index `p`, a homomorphism to `ℤ/p` vanishes on `H` if and only if
-it is zero or its kernel is `H`. -/
+/-- For a subgroup {lean}`H` of prime index {lean}`p`, a homomorphism to $`\mathbb{Z}/p` vanishes on
+{lean}`H` if and only if it is zero or its kernel is {lean}`H`. -/
 theorem domRestrict_eq_zero_iff_of_index_eq {p : ℕ} [Fact p.Prime] {H : AddSubgroup G}
     (hH : H.index = p) {χ : G →+ ZMod p} : χ.domRestrict H = 0 ↔ χ = 0 ∨ χ.ker = H := by
   have hle : χ.domRestrict H = 0 ↔ H ≤ χ.ker := by
@@ -311,7 +334,7 @@ theorem domRestrict_eq_zero_iff_of_index_eq {p : ℕ} [Fact p.Prime] {H : AddSub
     · simp
     · exact h.ge
 
-/-- Two homomorphisms to `ℤ/2` with the same kernel are equal. -/
+/-- Two homomorphisms to $`\mathbb{Z}/2` with the same kernel are equal. -/
 theorem eq_of_ker_eq_zmod_two {χ ψ : G →+ ZMod 2} (h : χ.ker = ψ.ker) : χ = ψ := by
   ext g
   have hg : χ g = 0 ↔ ψ g = 0 := by simpa using SetLike.ext_iff.1 h g
@@ -321,23 +344,23 @@ theorem eq_of_ker_eq_zmod_two {χ ψ : G →+ ZMod 2} (h : χ.ker = ψ.ker) : χ
   revert a b
   decide
 
-/-- The homomorphisms to `ℤ/2` that vanish on the kernel of a nonzero homomorphism `ι : G → ℤ/2`
-are `0` and `ι`. -/
+/-- The homomorphisms to $`\mathbb{Z}/2` that vanish on the kernel of a nonzero homomorphism
+$`\iota : G \to \mathbb{Z}/2` are $`0` and {lean}`ι`. -/
 theorem domRestrict_ker_eq_zero_iff_zmod_two {ι χ : G →+ ZMod 2} (hι : ι ≠ 0) :
     χ.domRestrict ι.ker = 0 ↔ χ = 0 ∨ χ = ι := by
   rw [domRestrict_eq_zero_iff_of_index_eq (index_ker_zmod hι)]
   exact or_congr_right ⟨eq_of_ker_eq_zmod_two, fun h ↦ h ▸ rfl⟩
 
-/-- The homomorphisms to `ℤ/2` with the same restriction as `χ₀` to the kernel of a nonzero
-`ι : G → ℤ/2` are `χ₀` and `χ₀ + ι`. -/
+/-- The homomorphisms to $`\mathbb{Z}/2` with the same restriction as {lean}`χ₀` to the kernel of a
+nonzero $`\iota : G \to \mathbb{Z}/2` are {lean}`χ₀` and $`\chi_0 + \iota`. -/
 theorem domRestrict_ker_eq_domRestrict_ker_iff_zmod_two {ι χ χ₀ : G →+ ZMod 2} (hι : ι ≠ 0) :
     χ.domRestrict ι.ker = χ₀.domRestrict ι.ker ↔ χ = χ₀ ∨ χ = χ₀ + ι := by
   rw [← sub_eq_zero, ← domRestrictHom_apply, ← domRestrictHom_apply, ← map_sub,
     domRestrictHom_apply, domRestrict_ker_eq_zero_iff_zmod_two hι, sub_eq_zero,
     sub_eq_iff_eq_add']
 
-/-- A homomorphism on `L` vanishes on a subgroup `H ≤ L` of the ambient group that is the image of a
-subgroup `N` of `L` exactly when its restriction to `N` vanishes. -/
+/-- A homomorphism on {lean}`L` vanishes on a subgroup $`H \le L` of the ambient group that is the
+image of a subgroup {lean}`N` of {lean}`L` exactly when its restriction to {lean}`N` vanishes. -/
 theorem comp_inclusion_eq_zero_iff_of_eq_map {A : Type*} [AddZeroClass A] {H L : AddSubgroup G}
     {N : AddSubgroup L} (hH : H = N.map L.subtype) (hHL : H ≤ L) (ψ : L →+ A) :
     ψ.comp (AddSubgroup.inclusion hHL) = 0 ↔ ψ.domRestrict N = 0 := by
@@ -350,10 +373,11 @@ theorem comp_inclusion_eq_zero_iff_of_eq_map {A : Type*} [AddZeroClass A] {H L :
     obtain ⟨g', hg', rfl⟩ := AddSubgroup.mem_map.1 (hH ▸ hg)
     exact DFunLike.congr_fun h ⟨g', hg'⟩
 
-/-- **A subgroup of index `p` between `H` and `L`.** For subgroups `H ≤ L` of a commutative group
-with finite relative index divisible by a prime `p`, there is a nonzero `ι : L →+ ℤ/p` whose
-kernel, read as a subgroup of the ambient group, contains `H` and has index `p` in `L`. For
-`p = 2`, a cover of even degree factors through the double cover cut out by `ι`. -/
+/-- *A subgroup of index {lean}`p` between {lean}`H` and {lean}`L`.* For subgroups $`H \le L` of a
+commutative group with finite relative index divisible by a prime {lean}`p`, there is a nonzero
+$`\iota : L \to \mathbb{Z}/p` whose kernel, read as a subgroup of the ambient group, contains
+{lean}`H` and has index {lean}`p` in {lean}`L`. For $`p = 2`, a cover of even degree factors through
+the double cover cut out by $`\iota`. -/
 theorem exists_ne_zero_le_map_ker_zmod_of_dvd_relIndex {G : Type*} [AddCommGroup G] {p : ℕ}
     [Fact p.Prime] {H L : AddSubgroup G} (hHL : H ≤ L) (hH : H.relIndex L ≠ 0)
     (h : p ∣ H.relIndex L) :
@@ -376,10 +400,11 @@ open Module
 
 variable {Λ : Type*} [AddCommGroup Λ]
 
-/-- **Pullback to the double cover.** On a lattice of rank two, let `ι` be a nonzero homomorphism
-to `ℤ/2` and `χ` one that does not vanish on `ker ι`. Then the homomorphisms to `ℤ/2` that do not
-vanish on `ker ι` are exactly `χ` and `χ + ι`, which have the same restriction to `ker ι` by
-`AddMonoidHom.domRestrict_ker_add_self`. -/
+/-- *Pullback to the double cover.* On a lattice of rank two, let {lean}`ι` be a nonzero
+homomorphism to $`\mathbb{Z}/2` and {lean}`χ` one that does not vanish on $`\ker \iota`. Then the
+homomorphisms to $`\mathbb{Z}/2` that do not vanish on $`\ker \iota` are exactly {lean}`χ` and
+$`\chi + \iota`, which have the same restriction to $`\ker \iota` by
+{name}`AddMonoidHom.domRestrict_ker_add_self`. -/
 theorem setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     (h : finrank ℤ Λ = 2) {ι χ : Λ →+ ZMod 2} (hι : ι ≠ 0) (hχ : χ.domRestrict ι.ker ≠ 0) :
     {ψ : Λ →+ ZMod 2 | ψ.domRestrict ι.ker ≠ 0} = {χ, χ + ι} := by
@@ -392,13 +417,14 @@ theorem setOf_domRestrict_ker_ne_zero_eq_of_finrank_eq_two [Module.Free ℤ Λ] 
     simp_all [AddMonoidHom.domRestrict_ker_eq_zero_iff_zmod_two hι,
       eq_comm (a := (0 : Λ →+ ZMod 2))]
 
-/-- **The homomorphisms to `ℤ/2` vanishing on a subgroup of a lattice of rank two.** For a
-subgroup `H` of a lattice `Λ` of rank two, the homomorphisms `Λ → ℤ/2` vanishing on `H` form a
-subgroup of the four homomorphisms `Λ → ℤ/2`, so they are
+/-- *The homomorphisms to $`\mathbb{Z}/2` vanishing on a subgroup of a lattice of rank two.* For a
+subgroup {lean}`H` of a lattice {lean}`Λ` of rank two, the homomorphisms $`\Lambda \to \mathbb{Z}/2`
+vanishing on {lean}`H` form a subgroup of the four homomorphisms $`\Lambda \to \mathbb{Z}/2`, so
+they are
 
-* only `0`, and restriction to `H` is injective: this is the case `H + 2Λ = Λ`;
-* exactly `0` and one nonzero `ι`: the case `H + 2Λ = ker ι`; or
-* all four: the case `H ≤ 2Λ`. -/
+* only $`0`, and restriction to {lean}`H` is injective: this is the case $`H + 2\Lambda = \Lambda`;
+* exactly $`0` and one nonzero $`\iota`: the case $`H + 2\Lambda = \ker \iota`; or
+* all four: the case $`H \le 2\Lambda`. -/
 theorem domRestrictHom_injective_or_exists_or_forall_eq_zero [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     (h : finrank ℤ Λ = 2) (H : AddSubgroup Λ) :
     Function.Injective (AddMonoidHom.domRestrictHom H (ZMod 2)) ∨

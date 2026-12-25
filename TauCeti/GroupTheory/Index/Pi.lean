@@ -8,42 +8,53 @@ module
 public import Mathlib.GroupTheory.Index
 import TauCeti.Algebra.Group.Subgroup.Pi
 import TauCeti.GroupTheory.Coset.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index of product subgroups
 
-For a family of subgroups `H : ∀ i, Subgroup (G i)` of a dependent family of groups `G : ι → Type*`
-and a finite set of coordinates `I : Set ι`, if each `H i` (`i ∈ I`) has finite index then
-`Subgroup.pi I H` has finite index (`Subgroup.instFiniteIndexPi`). More precisely, for any
-`s : Finset ι`, the index of `Subgroup.pi s H` is the product `∏ i ∈ s, (H i).index` (with infinite
-index read as `0`, `Finset.subgroup_index_pi`), generalizing Mathlib's `Subgroup.index_pi` from
-constant to dependent families of groups and to arbitrary finite index subsets.
+For a family of subgroups $`H : \forall i, \operatorname{Subgroup}(G(i))` of a dependent family of
+groups $`G : \iota \to \operatorname{Type}^*` and a finite set of coordinates
+{forward_lean}`(I : Set ι)`, if each $`H(i)` ($`i \in I`) has finite index then {name}`Subgroup.pi`
+of $`I` and $`H` has finite index ({forward}`Subgroup.instFiniteIndexPi`). More precisely, for any
+{forward_lean}`(s : Finset ι)`, the index of {name}`Subgroup.pi` of $`s` and $`H` is the product
+$`\prod_{i \in s} \operatorname{index}(H(i))` (with infinite index read as $`0`,
+{forward}`Finset.subgroup_index_pi`), generalizing Mathlib's {name}`Subgroup.index_pi` from constant
+to dependent families of groups and to arbitrary finite index subsets.
 
-For the underlying coordinate-restriction coset equivalence `Set.quotientPiEquiv`, see
-`TauCeti/GroupTheory/Coset/Pi.lean`. For the reduction
-`Subgroup.pi Set.univ H = Subgroup.pi I H` when `H i = ⊤` outside `I`, see
-`TauCeti/Algebra/Group/Subgroup/Pi.lean`.
+For the underlying coordinate-restriction coset equivalence {name}`Set.quotientPiEquiv`, see
+{module}`TauCeti.GroupTheory.Coset.Pi`. For the reduction
+$`\operatorname{Subgroup.pi}(\operatorname{univ}, H) = \operatorname{Subgroup.pi}(I, H)` when
+$`H i = \top` outside $`I` ({name}`Set.subgroup_pi_univ_eq_pi`), see
+{module}`TauCeti.Algebra.Group.Subgroup.Pi`.
 
 ## Main results
 
-* `Subgroup.instFiniteIndexPi`, `AddSubgroup.instFiniteIndexPi`: `Subgroup.pi I H` has finite index
-  whenever `I` is finite and `H i` has finite index for each `i ∈ I`.
-* `Finset.subgroup_index_pi`, `Finset.addSubgroup_index_pi`: for `s : Finset ι`,
-  `(Subgroup.pi (s : Set ι) H).index = ∏ i ∈ s, (H i).index`.
-* `TauCeti.subgroup_index_pi_univ`, `TauCeti.addSubgroup_index_pi_univ`: for `[Fintype ι]`,
-  `(Subgroup.pi Set.univ H).index = ∏ i, (H i).index`.
-* `TauCeti.subgroup_relIndex_pi_univ`, `TauCeti.addSubgroup_relIndex_pi_univ`: relative indices
-  of two coordinatewise subgroups also multiply over a finite product.
-* `Subgroup.relIndex_prod`, `AddSubgroup.relIndex_prod`: the same for a product of two groups,
-  `[K₁ × K₂ : H₁ × H₂] = [K₁ : H₁] [K₂ : H₂]`.
+* {forward}`Subgroup.instFiniteIndexPi`, {forward}`AddSubgroup.instFiniteIndexPi`:
+  {name}`Subgroup.pi` of $`I` and $`H` has finite index whenever $`I` is finite and $`H(i)` has
+  finite index for each $`i \in I`.
+* {forward}`Finset.subgroup_index_pi`, {forward}`Finset.addSubgroup_index_pi`: for
+  {forward_lean}`(s : Finset ι)`, the index of {name}`Subgroup.pi` of $`s` and $`H` is
+  $`\prod_{i \in s} \operatorname{index}(H(i))`.
+* {forward}`TauCeti.subgroup_index_pi_univ`, {forward}`TauCeti.addSubgroup_index_pi_univ`: for
+  {forward_lean}`[Fintype ι]`, the index of {name}`Subgroup.pi` of {name}`Set.univ` and $`H` is
+  $`\prod_i \operatorname{index}(H(i))`.
+* {forward}`TauCeti.subgroup_relIndex_pi_univ`, {forward}`TauCeti.addSubgroup_relIndex_pi_univ`:
+  relative indices of two coordinatewise subgroups also multiply over a finite product.
+* {forward}`Subgroup.relIndex_prod`, {forward}`AddSubgroup.relIndex_prod`: the same for a product of
+  two groups, $`[K_1 \times K_2 : H_1 \times H_2] = [K_1 : H_1] [K_2 : H_2]`.
 
 ## Provenance
 
-`TauCeti.subgroup_index_pi_univ` is adapted from `New.Seesaw.index_pi_univ` in
-`grh/src/Lib/General/Groups/IndexOfProduct.lean`
-(https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Groups/IndexOfProduct.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary `s : Finset ι`
-(`Finset.subgroup_index_pi`, without `[Fintype ι]`), paired with `@[to_additive]`.
+{forward}`TauCeti.subgroup_index_pi_univ` is adapted from the source's lemma
+New.Seesaw.index_pi_univ in [grh/src/Lib/General/Groups/IndexOfProduct.lean][grh-IndexOfProduct]
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to arbitrary {forward_lean}`(s : Finset ι)` ({forward}`Finset.subgroup_index_pi`,
+without {forward_lean}`[Fintype ι]`), paired with {attr}`@[to_additive]`.
+
+[grh-IndexOfProduct]: https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Groups/IndexOfProduct.lean
 -/
 
 public section
@@ -65,8 +76,8 @@ instance instFiniteIndexPi (I : Set ι) [Finite I] (H : ∀ i, Subgroup (G i))
   rw [hpi]
   exact finiteIndex_iInf fun i ↦ inferInstance
 
-/-- Relative indices of product subgroups multiply: `[K₁ × K₂ : H₁ × H₂] = [K₁ : H₁] [K₂ : H₂]`,
-with infinite index read as `0`. -/
+/-- Relative indices of product subgroups multiply:
+$`[K_1 \times K_2 : H_1 \times H_2] = [K_1 : H_1] [K_2 : H_2]`, with infinite index read as $`0`. -/
 @[to_additive (attr := simp) relIndex_prod
 /-- Relative indices of product additive subgroups multiply:
 `[K₁ × K₂ : H₁ × H₂] = [K₁ : H₁] [K₂ : H₂]`, with infinite index read as `0`. -/]
@@ -83,8 +94,9 @@ theorem relIndex_prod {G₁ G₂ : Type*} [Group G₁] [Group G₂] (H₁ K₁ :
 
 end Subgroup
 
-/-- The index of a product subgroup `Subgroup.pi (s : Set ι) H` constrained on a finite set `s` of
-coordinates is the product `∏ i ∈ s, (H i).index` (with infinite index read as `0`). -/
+/-- The index of a product subgroup {lean}`Subgroup.pi (s : Set ι) H` constrained on a finite set
+{lean}`s` of coordinates is the product {lean}`∏ i ∈ s, (H i).index` (with infinite index read as
+$`0`). -/
 @[to_additive (attr := simp)
 /-- The index of an additive product subgroup `AddSubgroup.pi (s : Set ι) H` constrained on a
 finite set `s` of coordinates is the product `∏ i ∈ s, (H i).index` (with infinite index read as
@@ -97,8 +109,8 @@ theorem Finset.subgroup_index_pi (s : Finset ι) (H : ∀ i, Subgroup (G i)) :
 
 namespace TauCeti
 
-/-- In a finite product of groups `G i`, the index of `Subgroup.pi Set.univ H` is the product of
-the indices `∏ i, (H i).index` (with infinite index read as `0`). -/
+/-- In a finite product of groups $`G(i)`, the index of {lean}`Subgroup.pi Set.univ H` is the
+product of the indices {lean}`∏ i, (H i).index` (with infinite index read as $`0`). -/
 @[to_additive (attr := simp)
 /-- In a finite product of additive groups `G i`, the index of `AddSubgroup.pi Set.univ H` is the
 product of the indices `∏ i, (H i).index` (with infinite index read as `0`). -/]

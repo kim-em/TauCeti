@@ -16,48 +16,54 @@ import TauCeti.GroupTheory.HNNExtension.Map
 import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.HNN
 import TauCeti.GroupTheory.LimitGroup.TwoGenerator
 import TauCeti.GroupTheory.PushoutI.FreeFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A free letter in two extensions of centralizers
 
-Let `G` be a fully residually free group and `ρ`, `δ` two elements of `G` that do not commute.
-Extend the centralizer of `ρ` by a letter `s`, and then the centralizer of `δ` in `G(ρ, s)` by a
-letter `u`. The product `s u` is free over `G`: the homomorphism `G[z] → G(ρ, s)(δ, u)` sending
-the variable `z` to `s u` is injective (`CentralizerExt.twoLetterHom_injective`). Its image is
-therefore a free product of `G` with `⟨s u⟩`, and it contains the second copy `(s u)⁻¹ G (s u)` of
-`G`, in which `ρ` becomes `(s u)⁻¹ ρ (s u) = u⁻¹ ρ u` since `s` commutes with `ρ`; this is the
-device by which Kharlampovich and Myasnikov replace, one atom at a time, a solution of a quadratic
-equation by a generic one. The same holds when the two centralizers are extended by free abelian
-groups `ℤᵐ` and `ℤⁿ` of higher rank, for the product `sᵢ uⱼ` of any letter `sᵢ` of the first and
-any letter `uⱼ` of the second extension.
+Let $`G` be a fully residually free group and $`\rho`, $`\delta` two elements of $`G` that do not
+commute. Extend the centralizer of $`\rho` by a letter $`s`, and then the centralizer of $`\delta`
+in $`G(\rho, s)` by a letter $`u`. The product $`s u` is free over $`G`: the homomorphism
+$`G[z] \to G(\rho, s)(\delta, u)` sending the variable $`z` to $`s u` is injective
+({forward (full := TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective)}`CentralizerExt.twoLetterHom_injective`).
+Its image is therefore a free product of $`G` with $`\langle s u\rangle`, and it contains the second
+copy $`(s u)^{-1} G (s u)` of $`G`, in which $`\rho` becomes
+$`(s u)^{-1} \rho (s u) = u^{-1} \rho u` since $`s` commutes with $`\rho`; this is the device by
+which Kharlampovich and Myasnikov replace, one atom at a time, a solution of a quadratic equation by
+a generic one. The same holds when the two centralizers are extended by free abelian groups
+$`\mathbb{Z}^m` and $`\mathbb{Z}^n` of higher rank, for the product $`s_i u_j` of any letter $`s_i`
+of the first and any letter $`u_j` of the second extension.
 
-The second letter extends the full centralizer of `δ` in `G(ρ, s)`, as an extension of a
-centralizer of that group must. It is larger than `C_G(δ)` when `δ` is conjugate into `C_G(ρ)`; in
-[VAR-I] the second letter extends `C_G(δ)` and that case is excluded by an assumption on the
-conjugates of `C_G(δ)`, which is not needed here. The only input from full residual freeness is
-that the centralizers of `ρ` and `δ` generate their free product
-(`IsFullyResiduallyFree.coprodLift_subtype_centralizer_injective`, [VAR-I] Lemma 21), and the
-injectivity holds for every group with that property
-(`CentralizerExt.twoLetterHom_injective_of_injective`).
+The second letter extends the full centralizer of $`\delta` in $`G(\rho, s)`, as an extension of a
+centralizer of that group must. It is larger than $`C_G(\delta)` when $`\delta` is conjugate into
+$`C_G(\rho)`; in \[VAR-I\] the second letter extends $`C_G(\delta)` and that case is excluded by an
+assumption on the conjugates of $`C_G(\delta)`, which is not needed here. The only input from full
+residual freeness is that the centralizers of $`\rho` and $`\delta` generate their free product
+({name (full := TauCeti.LimitGroup.IsFullyResiduallyFree.coprodLift_subtype_centralizer_injective)}`IsFullyResiduallyFree.coprodLift_subtype_centralizer_injective`,
+\[VAR-I\] Lemma 21), and the injectivity holds for every group with that property
+({forward (full := TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective_of_injective)}`CentralizerExt.twoLetterHom_injective_of_injective`).
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.CentralizerExt.twoLetterHom ρ δ i j`: the homomorphism
-  `G[z] →* G(ρ, s)(δ, u)` over `G` sending `z` to `sᵢ uⱼ`.
+* {forward_lean}`TauCeti.LimitGroup.CentralizerExt.twoLetterHom ρ δ i j`: the homomorphism
+  from $`G[z]` to $`G(\rho, s)(\delta, u)` over $`G` sending $`z` to $`s_i u_j`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.twoLetterHom_conj_inv_apply`: for `g` commuting with `ρ`,
-  the image of `z⁻¹ g z` is `(sᵢ uⱼ)⁻¹ g (sᵢ uⱼ) = uⱼ⁻¹ g uⱼ`.
-* `TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective_of_injective`: if the centralizers of
-  `ρ` and `δ` generate their free product in `G`, the homomorphism `twoLetterHom ρ δ i j` is
-  injective.
-* `TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective`: if `ρ` and `δ` do not commute in the
-  fully residually free group `G`, the homomorphism `twoLetterHom ρ δ i j` is injective.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.twoLetterHom_conj_inv_apply`: for $`g` commuting with
+  $`\rho`, the image of $`z^{-1} g z` is $`(s_i u_j)^{-1} g (s_i u_j) = u_j^{-1} g u_j`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective_of_injective`: if the
+  centralizers of $`\rho` and $`\delta` generate their free product in $`G`, the homomorphism
+  $`\operatorname{twoLetterHom}(\rho, \delta, i, j)` is injective.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.twoLetterHom_injective`: if $`\rho` and $`\delta` do
+  not commute in the fully residually free group $`G`, the homomorphism
+  $`\operatorname{twoLetterHom}(\rho, \delta, i, j)` is injective.
 
 ## References
 
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §5,
   Propositions 10–12 and Lemma 21.
 -/
@@ -74,10 +80,10 @@ namespace CentralizerExt
 
 variable {G : Type u} [Group G] {m n : ℕ}
 
-/-- The homomorphism `G[z] → G(ρ, s)(δ, u)` over `G` sending the variable `z` to `sᵢ uⱼ`, where
-`G(ρ, s)` extends the centralizer of `ρ` by `ℤᵐ` with new letters `s₀, …, s_{m-1}` and
-`G(ρ, s)(δ, u)` extends the centralizer of `δ` in `G(ρ, s)` by `ℤⁿ` with new letters
-`u₀, …, u_{n-1}`. -/
+/-- The homomorphism $`G[z] \to G(\rho, s)(\delta, u)` over {lean}`G` sending the variable $`z` to
+$`s_i u_j`, where $`G(\rho, s)` extends the centralizer of {lean}`ρ` by $`\mathbb{Z}^m` with new
+letters $`s_0, \ldots, s_{m-1}` and $`G(\rho, s)(\delta, u)` extends the centralizer of {lean}`δ` in
+$`G(\rho, s)` by $`\mathbb{Z}^n` with new letters $`u_0, \ldots, u_{n-1}`. -/
 def twoLetterHom (ρ δ : G) (i : Fin m) (j : Fin n) :
     GX G Unit →* CentralizerExt (of δ : CentralizerExt ρ m) n :=
   eval (of.comp of) fun _ => of (t i) * t j
@@ -106,8 +112,9 @@ theorem twoLetterHom_inr_of (ρ δ : G) (i : Fin m) (j : Fin n) (x : Unit) :
     twoLetterHom ρ δ i j (inr (FreeGroup.of x)) = of (t i) * t j := by
   simp [twoLetterHom]
 
-/-- For `g` commuting with `ρ`, for instance `g = ρ`, the image of the conjugate `z⁻¹ g z` is
-`(sᵢ uⱼ)⁻¹ g (sᵢ uⱼ) = uⱼ⁻¹ g uⱼ`: the letter `sᵢ` commutes with `g`. -/
+/-- For {lean}`g` commuting with {lean}`ρ`, for instance $`g = \rho`, the image of the conjugate
+$`z^{-1} g z` is $`(s_i u_j)^{-1} g (s_i u_j) = u_j^{-1} g u_j`: the letter $`s_i` commutes with
+{lean}`g`. -/
 @[simp]
 theorem twoLetterHom_conj_inv_apply (ρ δ : G) (i : Fin m) (j : Fin n) {g : G}
     (hg : Commute g ρ) :
@@ -128,24 +135,29 @@ example (ρ δ : G) (i : Fin m) (j : Fin n) :
 
 /-! ### Injectivity
 
-Write `C = C_G(ρ)`, `Q = C_G(δ)` and `K = G(ρ, s)`. The homomorphism `θ : G ∗ Q →* K` that is the
-inclusion on `G` and `q ↦ s q s⁻¹` on `Q` is injective when `C` and `Q` generate their free product
-in `G` ([VAR-I] Lemma 21): `G ∗ Q` is the amalgam `G ∗_C (C ∗ Q)`
-(`Monoid.PushoutI.freeFactorEquiv`), which embeds in the double `G ∗_C G`
-(`Monoid.PushoutI.freeFactorToDouble_injective`), and the double embeds in `K`. In `G ∗ Q` the
-centralizer of `δ` in the free factor `Q` is that factor, and the centralizer of `δ ∈ G` is the
-copy of `Q` in `G` (`Monoid.Coprod.centralizer_inr_eq_map`, `Monoid.Coprod.centralizer_inl_eq_map`);
-this needs `δ ≠ 1`, and for `δ = 1` the hypothesis forces `G = 1`, where `twoLetterHom` is
-`ℤ → ℤ²`, `z ↦ (1, 1)`. The HNN extension of `G ∗ Q` along
-`inr q ↦ inl q`, with relations `t q t⁻¹ = q` from the free factor to `G`, is `G[z]` with
-`t = z⁻¹` (`HNNExtension.equivCoprodFreeGroup`). After `θ`, the identification `inr q ↦ inl q`
-becomes `x ↦ s⁻¹ x s` from the image `s q s⁻¹` of the free factor to the image `q` of `G`, so the
-HNN extension embeds in `K(θ δ, ℤ) = K(δ, ℤ)` by `θ` and `t ↦ (s u)⁻¹`
-(`CentralizerExt.hnnLift_injective`). The composite `G[z] → K(δ, ℤ)` is `twoLetterHom ρ δ 0 0`.
+Write $`C = C_G(\rho)`, $`Q = C_G(\delta)` and $`K = G(\rho, s)`. The homomorphism $`\theta` from
+$`G * Q` to $`K` that is the inclusion on $`G` and $`q \mapsto s q s^{-1}` on $`Q` is injective when
+$`C` and $`Q` generate their free product in $`G` (\[VAR-I\] Lemma 21): $`G * Q` is the amalgam
+$`G *_C (C * Q)` ({name}`Monoid.PushoutI.freeFactorEquiv`), which embeds in the double $`G *_C G`
+({name}`Monoid.PushoutI.freeFactorToDouble_injective`), and the double embeds in $`K`. In $`G * Q`
+the centralizer of $`\delta` in the free factor $`Q` is that factor, and the centralizer of
+$`\delta \in G` is the copy of $`Q` in $`G` ({name}`Monoid.Coprod.centralizer_inr_eq_map`,
+{name}`Monoid.Coprod.centralizer_inl_eq_map`); this needs $`\delta \ne 1`, and for $`\delta = 1` the
+hypothesis forces $`G = 1`, where {forward}`twoLetterHom` is $`\mathbb{Z} \to \mathbb{Z}^2`,
+$`z \mapsto (1, 1)`. The HNN extension of $`G * Q` along
+$`\operatorname{inr}(q) \mapsto \operatorname{inl}(q)`, with relations $`t q t^{-1} = q` from the
+free factor to $`G`, is $`G[z]` with $`t = z^{-1}` ({name}`HNNExtension.equivCoprodFreeGroup`).
+After $`\theta`, the identification $`\operatorname{inr}(q) \mapsto \operatorname{inl}(q)` becomes
+$`x \mapsto s^{-1} x s` from the image $`s q s^{-1}` of the free factor to the image $`q` of $`G`,
+so the HNN extension embeds in $`K(\theta \delta, \mathbb{Z}) = K(\delta, \mathbb{Z})` by $`\theta`
+and $`t \mapsto (s u)^{-1}` ({name}`CentralizerExt.hnnLift_injective`). The composite
+$`G[z] \to K(\delta, \mathbb{Z})` is $`\operatorname{twoLetterHom}(\rho, \delta, 0, 0)`.
 
-For extensions by `ℤᵐ` and `ℤⁿ`, keeping the letters `sᵢ` and `uⱼ` and killing the others is a
-homomorphism `G(ρ, ℤᵐ)(δ, ℤⁿ) → G(ρ, ℤ)(δ, ℤ)` over `G` that carries `twoLetterHom ρ δ i j` to
-`twoLetterHom ρ δ 0 0`, so injectivity reduces to the rank-one case. -/
+For extensions by $`\mathbb{Z}^m` and $`\mathbb{Z}^n`, keeping the letters $`s_i` and $`u_j` and
+killing the others is a homomorphism
+$`G(\rho, \mathbb{Z}^m)(\delta, \mathbb{Z}^n) \to G(\rho, \mathbb{Z})(\delta, \mathbb{Z})` over $`G`
+that carries $`\operatorname{twoLetterHom}(\rho, \delta, i, j)` to
+$`\operatorname{twoLetterHom}(\rho, \delta, 0, 0)`, so injectivity reduces to the rank-one case. -/
 
 section Injective
 
@@ -153,8 +165,8 @@ open Monoid.PushoutI
 
 variable (ρ δ : G)
 
-/-- The homomorphism `θ : G ∗ C_G(δ) →* G(ρ, s)` that is the inclusion on `G` and `q ↦ s q s⁻¹` on
-`C_G(δ)`. -/
+/-- The homomorphism $`\theta` from $`G * C_G(\delta)` to $`G(\rho, s)` that is the inclusion on
+{lean}`G` and $`q \mapsto s q s^{-1}` on $`C_G(\delta)`. -/
 private noncomputable def baseHom : G ∗ centralizer {δ} →* CentralizerExt ρ 1 :=
   (equivHNNExtension (u := ρ)).symm.toMonoidHom.comp <| (HNNExtension.ofDouble _).comp <|
     (freeFactorToDouble (centralizer {ρ}).subtype (centralizer {δ}).subtype).comp
@@ -174,14 +186,14 @@ private theorem baseHom_injective
   (equivHNNExtension (u := ρ)).symm.injective.comp <| (HNNExtension.ofDouble_injective _).comp <|
     (freeFactorToDouble_injective hinj).comp (freeFactorEquiv _).symm.injective
 
-/-- The element `δ` of its centralizer `C_G(δ)`. -/
+/-- The element {lean}`δ` of its centralizer $`C_G(\delta)`. -/
 private abbrev deltaQ : centralizer {δ} :=
   ⟨δ, mem_centralizer_singleton_iff.2 (.refl δ)⟩
 
 variable {δ}
 
-/-- For `δ ≠ 1`, the centralizer in the free product `G ∗ C_G(δ)` of the copy `inr δ` of `δ` in the
-free factor `C_G(δ)` is that free factor. -/
+/-- For $`\delta \ne 1`, the centralizer in the free product $`G * C_G(\delta)` of the copy
+$`\operatorname{inr}(\delta)` of {lean}`δ` in the free factor $`C_G(\delta)` is that free factor. -/
 private theorem centralizer_inr_deltaQ (hδ : δ ≠ 1) :
     centralizer {(inr (deltaQ δ) : G ∗ centralizer {δ})} =
       (inr : centralizer {δ} →* G ∗ centralizer {δ}).range := by
@@ -190,15 +202,17 @@ private theorem centralizer_inr_deltaQ (hδ : δ ≠ 1) :
   exact congrArg _ <| eq_top_iff.2 fun (q : centralizer {δ}) _ =>
     mem_centralizer_singleton_iff.2 (Subtype.ext (mem_centralizer_singleton_iff.1 q.property))
 
-/-- For `δ ≠ 1`, the centralizer in the free product `G ∗ C_G(δ)` of the copy `inl δ` of `δ` in `G`
-is the copy of `C_G(δ)` in `G`. -/
+/-- For $`\delta \ne 1`, the centralizer in the free product $`G * C_G(\delta)` of the copy
+{lean}`(inl δ : G ∗ centralizer {δ})` of {lean}`δ` in {lean}`G` is the copy of $`C_G(\delta)` in
+{lean}`G`. -/
 private theorem centralizer_inl_delta (hδ : δ ≠ 1) :
     centralizer {(inl δ : G ∗ centralizer {δ})} = (inl.comp (centralizer {δ}).subtype).range := by
   rw [centralizer_inl_eq_map hδ, MonoidHom.range_comp, range_subtype]
 
-/-- For `δ ≠ 1`, the isomorphism `inr q ↦ inl q` from the centralizer of `inr δ` in `G ∗ C_G(δ)`,
-which is the free factor `C_G(δ)`, onto the centralizer of `inl δ` in `G ∗ C_G(δ)`, which is the
-copy of `C_G(δ)` in `G`. -/
+/-- For $`\delta \ne 1`, the isomorphism $`\operatorname{inr}(q) \mapsto \operatorname{inl}(q)` from
+the centralizer of $`\operatorname{inr}(\delta)` in $`G * C_G(\delta)`, which is the free factor
+$`C_G(\delta)`, onto the centralizer of {lean}`(inl δ : G ∗ centralizer {δ})` in $`G * C_G(\delta)`,
+which is the copy of $`C_G(\delta)` in {lean}`G`. -/
 private noncomputable def hnnEquiv (hδ : δ ≠ 1) :
     centralizer {(inr (deltaQ δ) : G ∗ centralizer {δ})} ≃*
       centralizer {(inl δ : G ∗ centralizer {δ})} :=
@@ -208,7 +222,8 @@ private noncomputable def hnnEquiv (hδ : δ ≠ 1) :
         (inl_injective.comp (centralizer {δ}).subtype_injective))).trans
       (MulEquiv.subgroupCongr (centralizer_inl_delta hδ).symm)
 
-/-- `hnnEquiv` sends `inr q` to `inl q`. -/
+/-- {name}`hnnEquiv` sends {lean}`(inr q : G ∗ centralizer {δ})` to
+{lean}`(inl (q : G) : G ∗ centralizer {δ})`. -/
 private theorem coe_hnnEquiv_inr (hδ : δ ≠ 1) (q : centralizer {δ})
     (hq : inr q ∈ centralizer {(inr (deltaQ δ) : G ∗ centralizer {δ})}) :
     (hnnEquiv hδ ⟨inr q, hq⟩ : G ∗ centralizer {δ}) = inl (q : G) := by
@@ -218,7 +233,8 @@ private theorem coe_hnnEquiv_inr (hδ : δ ≠ 1) (q : centralizer {δ})
     Subtype.ext (by simp)
   simp [hnnEquiv, h]
 
-/-- After `baseHom`, the identification of the two copies of `C_G(δ)` is `x ↦ s⁻¹ x s`. -/
+/-- After {name}`baseHom`, the identification of the two copies of $`C_G(\delta)` is
+$`x \mapsto s^{-1} x s`. -/
 private theorem baseHom_hnnEquiv (hδ : δ ≠ 1)
     (a : centralizer {(inr (deltaQ δ) : G ∗ centralizer {δ})}) :
     baseHom ρ δ (hnnEquiv hδ a) = (t 0)⁻¹ * baseHom ρ δ a * t 0 := by
@@ -227,8 +243,8 @@ private theorem baseHom_hnnEquiv (hδ : δ ≠ 1)
   rw [coe_hnnEquiv_inr, Subgroup.coe_mk, baseHom_inl, baseHom_inr]
   group
 
-/-- The homomorphism from `G[z]` to the HNN extension of `G ∗ C_G(δ)` along `hnnEquiv`, with
-stable letter `t`, that is the inclusion on `G` and sends `z` to `t⁻¹`. -/
+/-- The homomorphism from $`G[z]` to the HNN extension of $`G * C_G(\delta)` along {name}`hnnEquiv`,
+with stable letter {name}`t`, that is the inclusion on {lean}`G` and sends $`z` to $`t^{-1}`. -/
 private noncomputable def toHNN (hδ : δ ≠ 1) :
     GX G Unit →* HNNExtension (G ∗ centralizer {δ}) _ _ (hnnEquiv hδ) :=
   (HNNExtension.map (.id _) (by rw [comap_id, centralizer_inr_deltaQ hδ])
@@ -244,8 +260,8 @@ private theorem toHNN_injective (hδ : δ ≠ 1) : Function.Injective (toHNN hδ
 
 end Injective
 
-/-- Over the trivial group, `twoLetterHom ρ δ 0 0` is the homomorphism `ℤ → ℤ²`, `z ↦ (1, 1)`, which
-is injective. -/
+/-- Over the trivial group, {lean}`twoLetterHom ρ δ (0 : Fin 1) (0 : Fin 1)` is the homomorphism
+$`\mathbb{Z} \to \mathbb{Z}^2`, $`z \mapsto (1, 1)`, which is injective. -/
 private theorem twoLetterHom_zero_injective_of_subsingleton [Subsingleton G] (ρ δ : G) :
     Function.Injective (twoLetterHom ρ δ (0 : Fin 1) (0 : Fin 1)) := by
   -- The homomorphism `G(ρ, s)(δ, u) →* ⟨z⟩` sending `u` to `z` and killing `G(ρ, s)` is a left
@@ -257,7 +273,7 @@ private theorem twoLetterHom_zero_injective_of_subsingleton [Subsingleton G] (ρ
   exact (Function.Injective.of_comp_iff' _ inr_bijective).1
     (Function.LeftInverse.injective (DFunLike.congr_fun hψ))
 
-/-- The rank-one case of `twoLetterHom_injective_of_injective`. -/
+/-- The rank-one case of {forward}`twoLetterHom_injective_of_injective`. -/
 private theorem twoLetterHom_zero_injective_of_injective {ρ δ : G}
     (hinj : Function.Injective (Monoid.Coprod.lift (centralizer {ρ}).subtype
       (centralizer {δ}).subtype)) :
@@ -284,9 +300,9 @@ private theorem twoLetterHom_zero_injective_of_injective {ρ δ : G}
     (hnnLift_injective _ (coe_hnnEquiv_inr hδ _ _) (baseHom_injective ρ δ hinj) _).comp
       (toHNN_injective hδ)
 
-/-- **The product of two new letters is free over the base.** If the centralizers of `ρ` and `δ`
-generate their free product in `G`, the homomorphism `G[z] → G(ρ, s)(δ, u)`, `z ↦ sᵢ uⱼ`, is
-injective. -/
+/-- *The product of two new letters is free over the base.* If the centralizers of {lean}`ρ` and
+{lean}`δ` generate their free product in {lean}`G`, the homomorphism
+$`G[z] \to G(\rho, s)(\delta, u)`, $`z \mapsto s_i u_j`, is injective. -/
 theorem twoLetterHom_injective_of_injective {ρ δ : G}
     (hinj : Function.Injective (Monoid.Coprod.lift (centralizer {ρ}).subtype
       (centralizer {δ}).subtype)) (i : Fin m) (j : Fin n) :
@@ -309,9 +325,9 @@ theorem twoLetterHom_injective_of_injective {ρ δ : G}
   rw [← MonoidHom.coe_comp, hr]
   exact twoLetterHom_zero_injective_of_injective hinj
 
-/-- **The product of two new letters is free over the base** ([VAR-I] Proposition 12). If `ρ` and
-`δ` do not commute in the fully residually free group `G`, the homomorphism
-`G[z] → G(ρ, s)(δ, u)`, `z ↦ sᵢ uⱼ`, is injective. -/
+/-- *The product of two new letters is free over the base* (\[VAR-I\] Proposition 12). If {lean}`ρ`
+and {lean}`δ` do not commute in the fully residually free group {lean}`G`, the homomorphism
+$`G[z] \to G(\rho, s)(\delta, u)`, $`z \mapsto s_i u_j`, is injective. -/
 theorem twoLetterHom_injective (hG : IsFullyResiduallyFree G) {ρ δ : G} (h : ¬Commute ρ δ)
     (i : Fin m) (j : Fin n) : Function.Injective (twoLetterHom ρ δ i j) :=
   twoLetterHom_injective_of_injective (hG.coprodLift_subtype_centralizer_injective h) i j

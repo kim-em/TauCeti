@@ -7,38 +7,41 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant maps out of a coset space
 
-For a subgroup `H` of a group `G` and a `G`-set `S`, an equivariant map `G ⧸ H →[G] S` is
-determined by the image of the base coset, and this image is a point of `S` fixed by `H`. This
-describes the `G`-set maps out of a transitive `G`-set by their evaluation at one point, and it
-computes the effect of a change of base point between two coset spaces.
+For a subgroup $`H` of a group $`G` and a $`G`-set $`S`, an equivariant map $`G / H \to S`
+($`G`-equivariant) is determined by the image of the base coset, and this image is a point of $`S`
+fixed by $`H`. This describes the $`G`-set maps out of a transitive $`G`-set by their evaluation at
+one point, and it computes the effect of a change of base point between two coset spaces.
 
 ## Main definitions
 
-* `Subgroup.quotientLift`: the equivariant map `G ⧸ H →[G] S` sending the coset of `x` to `x • s`,
-  for a point `s` fixed by `H`.
-* `Subgroup.quotientHomEquivFixedPoints`: evaluation at the base coset is a bijection between
-  `G ⧸ H →[G] S` and the fixed points of `H` in `S`.
+* {forward}`Subgroup.quotientLift`: the equivariant map $`G / H \to S` ($`G`-equivariant) sending
+  the coset of $`x` to $`x \cdot s`, for a point $`s` fixed by $`H`.
+* {forward}`Subgroup.quotientHomEquivFixedPoints`: evaluation at the base coset is a bijection
+  between $`G / H \to S` ($`G`-equivariant) and the fixed points of $`H` in $`S`.
 
 ## Main results
 
-* `Subgroup.quotientHom_ext`: equivariant maps out of `G ⧸ H` that agree at the base coset are
-  equal.
-* `Subgroup.quotientHomEquivFixedPoints_symm_apply_mk`: the inverse of the evaluation sends a
-  fixed point `s` to the map `x H ↦ x • s`.
-* `Subgroup.quotientHomEquivFixedPoints_comp`: the evaluation is natural in `S`.
-* `Subgroup.mk_mem_fixedPoints_quotient_iff`: the coset of `g` is fixed by `K` in `G ⧸ H` exactly
-  when `g⁻¹ k g ∈ H` for every `k ∈ K`.
-* `Subgroup.quotientHomEquivFixedPoints_comp_quotientLift`: if `K` fixes the coset of `g` in
-  `G ⧸ H`, then precomposing with the map `x K ↦ x g H` and evaluating at `K` is the same as
-  evaluating at `H` and applying `g`.
+* {forward}`Subgroup.quotientHom_ext`: equivariant maps out of $`G / H` that agree at the base coset
+  are equal.
+* {forward}`Subgroup.quotientHomEquivFixedPoints_symm_apply_mk`: the inverse of the evaluation sends
+  a fixed point $`s` to the map $`x H \mapsto x \cdot s`.
+* {forward}`Subgroup.quotientHomEquivFixedPoints_comp`: the evaluation is natural in $`S`.
+* {forward}`Subgroup.mk_mem_fixedPoints_quotient_iff`: the coset of $`g` is fixed by $`K` in
+  $`G / H` exactly when $`g^{-1} k g \in H` for every $`k \in K`.
+* {forward}`Subgroup.quotientHomEquivFixedPoints_comp_quotientLift`: if $`K` fixes the coset of $`g`
+  in $`G / H`, then precomposing with the map $`x K \mapsto x g H` and evaluating at $`K` is the
+  same as evaluating at $`H` and applying $`g`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), Section V.1.
 -/
 
@@ -48,8 +51,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] (H K : Subgroup G) {S : Type*} [MulAction G S]
 
-/-- The equivariant map `G ⧸ H →[G] S` sending the coset of `x` to `x • s`, for a point `s` of `S`
-fixed by `H`. -/
+/-- The equivariant map {lean}`G ⧸ H →[G] S` sending the coset of $`x` to $`x \cdot s`, for a point
+{lean}`s` of {lean}`S` fixed by {lean}`H`. -/
 def quotientLift (s : S) (hs : s ∈ MulAction.fixedPoints H S) : G ⧸ H →[G] S where
   toFun q := Quotient.liftOn' q (· • s) fun a b hab => by
     have hab' : a⁻¹ * b ∈ H := QuotientGroup.leftRel_apply.mp hab
@@ -60,12 +63,12 @@ def quotientLift (s : S) (hs : s ∈ MulAction.fixedPoints H S) : G ⧸ H →[G]
 
 variable {H} {s : S} {hs : s ∈ MulAction.fixedPoints H S}
 
-/-- The map `quotientLift` sends the coset of `x` to `x • s`. -/
+/-- The map {name}`quotientLift` sends the coset of {lean}`x` to $`x \cdot s`. -/
 @[simp]
 theorem quotientLift_mk (x : G) : H.quotientLift s hs (QuotientGroup.mk x) = x • s :=
   (rfl)
 
-/-- Two equivariant maps out of `G ⧸ H` are equal if they agree at the base coset. -/
+/-- Two equivariant maps out of $`G / H` are equal if they agree at the base coset. -/
 @[ext high]
 theorem quotientHom_ext {f f' : G ⧸ H →[G] S}
     (h : f (QuotientGroup.mk 1) = f' (QuotientGroup.mk 1)) : f = f' :=
@@ -76,7 +79,8 @@ theorem quotientHom_ext {f f' : G ⧸ H →[G] S}
 
 variable (H)
 
-/-- The coset of `g` in `G ⧸ H` is fixed by `K` exactly when `g⁻¹ * k * g ∈ H` for each `k ∈ K`. -/
+/-- The coset of {lean}`g` in $`G / H` is fixed by {lean}`K` exactly when
+$`g^{-1} \cdot k \cdot g \in H` for each $`k \in K`. -/
 theorem mk_mem_fixedPoints_quotient_iff (g : G) :
     (QuotientGroup.mk g : G ⧸ H) ∈ MulAction.fixedPoints K (G ⧸ H) ↔
       ∀ k ∈ K, g⁻¹ * k * g ∈ H := by
@@ -88,8 +92,8 @@ theorem mk_mem_fixedPoints_quotient_iff (g : G) :
 
 variable (S)
 
-/-- **Equivariant maps out of a coset space**: evaluation at the base coset is a bijection from
-the equivariant maps `G ⧸ H →[G] S` to the points of `S` fixed by `H`. -/
+/-- *Equivariant maps out of a coset space*: evaluation at the base coset is a bijection from
+the equivariant maps {lean}`G ⧸ H →[G] S` to the points of {lean}`S` fixed by {lean}`H`. -/
 def quotientHomEquivFixedPoints : (G ⧸ H →[G] S) ≃ MulAction.fixedPoints H S where
   toFun f := ⟨f (QuotientGroup.mk 1), fun h => by
     rw [Subgroup.smul_def, ← f.map_smul, ← Subgroup.smul_def,
@@ -110,20 +114,22 @@ theorem quotientHomEquivFixedPoints_symm_apply_mk (s : MulAction.fixedPoints H S
     (H.quotientHomEquivFixedPoints S).symm s (QuotientGroup.mk x) = x • (s : S) :=
   (rfl)
 
-/-- The inverse of the evaluation sends a fixed point `s` to `quotientLift s`. -/
+/-- The inverse of the evaluation sends a fixed point {lean}`s` to
+{lean}`H.quotientLift s.val s.property`. -/
 theorem quotientHomEquivFixedPoints_symm_apply (s : MulAction.fixedPoints H S) :
     (H.quotientHomEquivFixedPoints S).symm s = H.quotientLift s.val s.property :=
   (rfl)
 
-/-- The evaluation `quotientHomEquivFixedPoints` is natural in the `G`-set `S`. -/
+/-- The evaluation {name}`quotientHomEquivFixedPoints` is natural in the {lean}`G`-set {lean}`S`. -/
 theorem quotientHomEquivFixedPoints_comp {T : Type*} [MulAction G T] (φ : S →[G] T)
     (f : G ⧸ H →[G] S) :
     (H.quotientHomEquivFixedPoints T (φ.comp f) : T) = φ (H.quotientHomEquivFixedPoints S f : S) :=
   (rfl)
 
-/-- **Change of base point**: let `K` fix the coset of `g` in `G ⧸ H`, so that `x K ↦ x g H` is an
-equivariant map `G ⧸ K →[G] G ⧸ H`. For an equivariant map `f : G ⧸ H →[G] S`, the value at `K`
-of the composite is `g` applied to the value of `f` at `H`. -/
+/-- *Change of base point*: let {lean}`K` fix the coset of {lean}`g` in $`G / H`, so that
+$`x K \mapsto x g H` is an equivariant map {lean}`G ⧸ K →[G] G ⧸ H`. For an equivariant map
+{lean}`f : G ⧸ H →[G] S`, the value at {lean}`K` of the composite is {lean}`g` applied to the value
+of {lean}`f` at {lean}`H`. -/
 theorem quotientHomEquivFixedPoints_comp_quotientLift (g : G)
     (hg : (QuotientGroup.mk g : G ⧸ H) ∈ MulAction.fixedPoints K (G ⧸ H)) (f : G ⧸ H →[G] S) :
     (K.quotientHomEquivFixedPoints S (f.comp (K.quotientLift _ hg)) : S) =

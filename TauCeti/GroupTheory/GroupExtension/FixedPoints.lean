@@ -7,38 +7,43 @@ module
 
 public import TauCeti.GroupTheory.FixedSubgroup
 public import TauCeti.GroupTheory.GroupExtension.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of a group extension under compatible endomorphisms
 
-Let `1 → N → E → G → 1` be a group extension `S`, and let `FN`, `FE`, `FG` be endomorphisms of
-the three groups that commute with the inclusion `S.inl` and the projection `S.rightHom`. Taking
-fixed points is left exact: the sequence
+Let $`1 \to N \to E \to G \to 1` be a group extension $`S`, and let $`FN`, $`FE`, $`FG` be
+endomorphisms of the three groups that commute with the inclusion {name}`GroupExtension.inl` of $`S`
+and the projection {name}`GroupExtension.rightHom` of $`S`. Taking fixed points is left exact: the
+sequence
 
-```text
-1 → N^FN → E^FE → G^FG
-```
+$$`1 \to N^{FN} \to E^{FE} \to G^{FG}`
 
-is exact, which is `GroupExtension.range_fixedSubgroupMap_inl`. The last map need not be
-surjective: for a lift `e` of a fixed point of `G`, the element `e⁻¹ * FE e` of the kernel
-measures the failure of `e` to be fixed. When every fixed point of `G` does lift to a fixed point
-of `E`, the fixed points form an extension `GroupExtension.fixedPoints` of `G^FG` by `N^FN`.
+is exact, which is {forward}`GroupExtension.range_fixedSubgroupMap_inl`. The last map need not be
+surjective: for a lift $`e` of a fixed point of $`G`, the element $`e^{-1} \cdot FE(e)` of the
+kernel measures the failure of $`e` to be fixed. When every fixed point of $`G` does lift to a fixed
+point of $`E`, the fixed points form an extension {forward}`GroupExtension.fixedPoints` of $`G^{FG}`
+by $`N^{FN}`.
 
-This is the case when the extension has a splitting `s` compatible with the endomorphisms
-(`GroupExtension.fixedSubgroupMap_rightHom_surjective_of_splitting`). Then `s` restricts to a
-splitting `GroupExtension.Splitting.fixedPoints` of the extension of fixed points, so Mathlib's
-`GroupExtension.Splitting.semidirectProductMulEquiv` identifies `E^FE` with the semidirect product
-`N^FN ⋊ G^FG`. The coordinates are those of `E`: a product `S.inl n * s g` is fixed exactly when
-`n` and `g` are, `GroupExtension.Splitting.inl_mul_mem_fixedSubgroup_iff`.
+This is the case when the extension has a splitting $`s` compatible with the endomorphisms
+({forward}`GroupExtension.fixedSubgroupMap_rightHom_surjective_of_splitting`). Then $`s` restricts
+to a splitting {forward}`GroupExtension.Splitting.fixedPoints` of the extension of fixed points, so
+Mathlib's {name}`GroupExtension.Splitting.semidirectProductMulEquiv` identifies $`E^{FE}` with the
+semidirect product $`N^{FN} \rtimes G^{FG}`. The coordinates are those of $`E`: a product
+$`\operatorname{inl}_S(n) \cdot s(g)` is fixed exactly when $`n` and $`g` are,
+{forward}`GroupExtension.Splitting.inl_mul_mem_fixedSubgroup_iff`.
 
 ## Main definitions and results
 
-* `GroupExtension.range_fixedSubgroupMap_inl`: left exactness of fixed points.
-* `GroupExtension.fixedPoints`: the extension of fixed subgroups, given surjectivity on fixed
-  points.
-* `GroupExtension.Splitting.inl_mul_mem_fixedSubgroup_iff`: fixedness is tested on coordinates.
-* `GroupExtension.Splitting.fixedPoints`: the restricted splitting.
-* `GroupExtension.Splitting.coe_fixedPoints_conjAct_apply`: the conjugation action of the
+* {forward}`GroupExtension.range_fixedSubgroupMap_inl`: left exactness of fixed points.
+* {forward}`GroupExtension.fixedPoints`: the extension of fixed subgroups, given surjectivity on
+  fixed points.
+* {forward}`GroupExtension.Splitting.inl_mul_mem_fixedSubgroup_iff`: fixedness is tested on
+  coordinates.
+* {forward}`GroupExtension.Splitting.fixedPoints`: the restricted splitting.
+* {forward}`GroupExtension.Splitting.coe_fixedPoints_conjAct_apply`: the conjugation action of the
   restricted splitting is the restriction of the original one.
 -/
 
@@ -51,7 +56,7 @@ open TauCeti
 variable {N E G : Type*} [Group N] [Group E] [Group G] (S : GroupExtension N E G)
   {FN : N →* N} {FE : E →* E} {FG : G →* G}
 
-/-- **Left exactness of fixed points.** For endomorphisms compatible with a group extension, the
+/-- *Left exactness of fixed points.* For endomorphisms compatible with a group extension, the
 fixed points of the kernel are the kernel of the projection on fixed points. -/
 theorem range_fixedSubgroupMap_inl (hinl : S.inl.comp FN = FE.comp S.inl)
     (hright : S.rightHom.comp FE = FG.comp S.rightHom) :
@@ -69,9 +74,9 @@ theorem fixedSubgroupMap_rightHom_surjective_of_splitting
     rw [MonoidHom.coe_fixedSubgroupMap_apply, MonoidHom.coe_fixedSubgroupMap_apply,
       s.toMonoidHom_apply, s.rightHom_splitting]⟩
 
-/-- The extension of fixed subgroups `1 → N^FN → E^FE → G^FG → 1` cut out by endomorphisms
-compatible with a group extension, when every fixed point of the quotient lifts to a fixed
-point. -/
+/-- The extension of fixed subgroups $`1 \to N^{FN} \to E^{FE} \to G^{FG} \to 1` cut out by
+endomorphisms compatible with a group extension, when every fixed point of the quotient lifts to a
+fixed point. -/
 def fixedPoints (hinl : S.inl.comp FN = FE.comp S.inl)
     (hright : S.rightHom.comp FE = FG.comp S.rightHom)
     (hsurj : Function.Surjective (S.rightHom.fixedSubgroupMap hright)) :
@@ -113,9 +118,9 @@ namespace Splitting
 
 variable {S}
 
-/-- **Fixedness is tested on coordinates.** For an endomorphism compatible with the inclusion of
-the kernel and with a splitting `s`, the product `S.inl n * s g` is fixed exactly when `n` and
-`g` are fixed. -/
+/-- *Fixedness is tested on coordinates.* For an endomorphism compatible with the inclusion of the
+kernel and with a splitting {lean}`s`, the product {lean}`S.inl n * s g` is fixed exactly when
+{lean}`n` and {lean}`g` are fixed. -/
 theorem inl_mul_mem_fixedSubgroup_iff (s : S.Splitting) (hinl : S.inl.comp FN = FE.comp S.inl)
     (hs : s.toMonoidHom.comp FG = FE.comp s.toMonoidHom) {n : N} {g : G} :
     S.inl n * s g ∈ fixedSubgroup FE ↔ n ∈ fixedSubgroup FN ∧ g ∈ fixedSubgroup FG := by

@@ -7,50 +7,57 @@ module
 
 public import TauCeti.GroupTheory.GTree.Bridge
 public import TauCeti.GroupTheory.GTree.OrbitHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal invariant subtree of a subgroup
 
-Let `G` act on a tree `T` without inversions and let `H` be a subgroup of `G`. The *minimal
-subtree* `μ_T(H)` (`GTree.minimalSubtree`) is the union of the axes of the hyperbolic elements of
-`H`. If `H` contains a hyperbolic element, then `μ_T(H)` is the smallest nonempty convex set of
-vertices invariant under `H`; in particular it is the unique minimal `H`-invariant subtree of `T`.
-If every element of `H` is elliptic, then `μ_T(H)` is empty.
+Let $`G` act on a tree $`T` without inversions and let $`H` be a subgroup of $`G`. The *minimal
+subtree* $`\mu_T(H)` ({forward (full := TauCeti.GTree.minimalSubtree)}`GTree.minimalSubtree`) is the
+union of the axes of the hyperbolic elements of $`H`. If $`H` contains a hyperbolic element, then
+$`\mu_T(H)` is the smallest nonempty convex set of vertices invariant under $`H`; in particular it
+is the unique minimal $`H`-invariant subtree of $`T`. If every element of $`H` is elliptic, then
+$`\mu_T(H)` is empty.
 
-The key step is convexity, which rests on the following computation. Let `g` and `h` have
-disjoint characteristic sets `A_g` and `A_h` (axes, or sets of fixed vertices), and let `p ∈ A_g`
-and `q ∈ A_h` be at minimal distance. Going from `h⁻¹ q` along `A_h` to `q`, across to `p`, along
-`A_g` to `g p` and back to `g q` is a reduced path from `h⁻¹ q` to `(g h) (h⁻¹ q)` which is followed
-by its translate under `g h` without backtracking. Hence `g h` is hyperbolic, with translation
-length `ℓ(g h) = ℓ(g) + ℓ(h) + 2 d(p, q)`, and its axis passes through `p` and `q`. So two axes of
-hyperbolic elements of `H` are either joined directly, or through the axis of their product, and
-in both cases the union of the axes involved is convex. Minimality holds because the axis of a
-hyperbolic element lies in every nonempty convex set invariant under it
-(`GTree.IsHyperbolic.axis_subset`).
+The key step is convexity, which rests on the following computation. Let $`g` and $`h` have disjoint
+characteristic sets $`A_g` and $`A_h` (axes, or sets of fixed vertices), and let $`p \in A_g` and
+$`q \in A_h` be at minimal distance. Going from $`h^{-1} q` along $`A_h` to $`q`, across to $`p`,
+along $`A_g` to $`g p` and back to $`g q` is a reduced path from $`h^{-1} q` to $`(g h) (h^{-1} q)`
+which is followed by its translate under $`g h` without backtracking. Hence $`g h` is hyperbolic,
+with translation length $`\mathcal{l}(g h) = \mathcal{l}(g) + \mathcal{l}(h) + 2 d(p, q)`, and its
+axis passes through $`p` and $`q`. So two axes of hyperbolic elements of $`H` are either joined
+directly, or through the axis of their product, and in both cases the union of the axes involved is
+convex. Minimality holds because the axis of a hyperbolic element lies in every nonempty convex set
+invariant under it
+({name (full := TauCeti.GTree.IsHyperbolic.axis_subset)}`GTree.IsHyperbolic.axis_subset`).
 
 ## Main declarations
 
-* `TauCeti.GTree.translationLength_mul_of_disjoint_axis`: if `g` and `h` have disjoint
-  characteristic sets at distance `d`, then `g h`, which is hyperbolic
-  (`TauCeti.GTree.isHyperbolic_mul_of_disjoint_axis`), has translation length `ℓ(g) + ℓ(h) + 2 d`.
-* `TauCeti.GTree.mem_axis_mul_of_disjoint_axis_left`,
-  `TauCeti.GTree.mem_axis_mul_of_disjoint_axis_right`: its axis passes through the two ends of a
-  shortest path between the characteristic sets.
-* `TauCeti.GTree.minimalSubtree`: the union of the axes of the hyperbolic elements of `H`.
-* `TauCeti.GTree.isConvex_minimalSubtree`, `TauCeti.GTree.smul_mem_minimalSubtree_iff`,
-  `TauCeti.GTree.minimalSubtree_subset`: it is convex, invariant under `H`, and contained in every
-  nonempty convex set invariant under `H`.
-* `TauCeti.GTree.eq_minimalSubtree_iff`: when `H` contains a hyperbolic element, a nonempty convex
-  `H`-invariant set is minimal among such sets exactly when it is `μ_T(H)`.
-* `TauCeti.GTree.isMinimal_iff_minimalSubtree_eq_univ`: a tree with a hyperbolic element is
+* {forward}`TauCeti.GTree.translationLength_mul_of_disjoint_axis`: if $`g` and $`h` have disjoint
+  characteristic sets at distance $`d`, then $`g h`, which is hyperbolic
+  ({name}`TauCeti.GTree.isHyperbolic_mul_of_disjoint_axis`), has translation length
+  $`\mathcal{l}(g) + \mathcal{l}(h) + 2 d`.
+* {forward}`TauCeti.GTree.mem_axis_mul_of_disjoint_axis_left`,
+  {forward}`TauCeti.GTree.mem_axis_mul_of_disjoint_axis_right`: its axis passes through the two ends
+  of a shortest path between the characteristic sets.
+* {forward}`TauCeti.GTree.minimalSubtree`: the union of the axes of the hyperbolic elements of $`H`.
+* {forward}`TauCeti.GTree.isConvex_minimalSubtree`,
+  {forward}`TauCeti.GTree.smul_mem_minimalSubtree_iff`,
+  {forward}`TauCeti.GTree.minimalSubtree_subset`: it is convex, invariant under $`H`, and contained
+  in every nonempty convex set invariant under $`H`.
+* {forward}`TauCeti.GTree.eq_minimalSubtree_iff`: when $`H` contains a hyperbolic element, a
+  nonempty convex $`H`-invariant set is minimal among such sets exactly when it is $`\mu_T(H)`.
+* {forward}`TauCeti.GTree.isMinimal_iff_minimalSubtree_eq_univ`: a tree with a hyperbolic element is
   minimal exactly when it is the union of the axes of all hyperbolic elements.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §6.4 and §6.5.
-* M. Culler and J. W. Morgan, *Group actions on ℝ-trees*, Proc. London Math. Soc. (3) 55 (1987),
+* J.-P. Serre, _Trees_, Chapter I, §6.4 and §6.5.
+* M. Culler and J. W. Morgan, _Group actions on ℝ-trees_, Proc. London Math. Soc. (3) 55 (1987),
   §1.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.1,
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.1,
   Proposition 1.1.
 -/
 
@@ -68,9 +75,10 @@ variable {G : Type w} [Group G] {T : GTree.{u, v} G}
 
 /-! ### Products of elements with disjoint characteristic sets -/
 
-/-- Let `p` be a vertex of the characteristic set of `g` nearest to `q`. Then the reduced path from
-`q` to `p`, followed by the reduced path from `p` to `g • p` and by the translate of the first path
-reversed, is a reduced path from `q` to `g • q`. -/
+/-- Let {lean}`p` be a vertex of the characteristic set of {lean}`g` nearest to {lean}`q`. Then the
+reduced path from {lean}`q` to {lean}`p`, followed by the reduced path from {lean}`p` to
+$`g \cdot p` and by the translate of the first path reversed, is a reduced path from {lean}`q` to
+$`g \cdot q`. -/
 private theorem isReduced_comp_comp_smulPath_reverse {g : G} {p q : T.V} (hp : p ∈ T.axis g)
     (hmin : ∀ p' ∈ T.axis g, T.dist q p ≤ T.dist q p') {r : T.Path q p}
     (hr : Path.IsReduced T.toSerreGraph r) {b : T.Path p (g • p)}
@@ -86,10 +94,11 @@ private theorem isReduced_comp_comp_smulPath_reverse {g : G} {p q : T.V} (hp : p
   simp only [Quiver.Path.length_comp, Quiver.Path.length_reverse, length_smulPath]
   omega
 
-/-- Let `q` be a vertex of the characteristic set of `h`, and let `s` be a reduced path from `q` to
-`g • q` whose first dart `f` ends outside that set and whose last dart is the reverse of `g • f`.
-Then the reduced path from `h⁻¹ • q` to `q` followed by `s` is reduced, and `h⁻¹ • q` lies in the
-characteristic set of `g * h`. -/
+/-- Let {lean}`q` be a vertex of the characteristic set of {lean}`h`, and let {lean}`s` be a reduced
+path from {lean}`q` to $`g \cdot q` whose first dart {lean}`f` ends outside that set and whose last
+dart is the reverse of $`g \cdot f`. Then the reduced path from $`h^{-1} \cdot q` to {lean}`q`
+followed by {lean}`s` is reduced, and $`h^{-1} \cdot q` lies in the characteristic set of
+$`g \cdot h`. -/
 private theorem mem_axis_mul_of_isReduced {g h : G} {q : T.V} (hq : q ∈ T.axis h)
     {s : T.Path q (g • q)} (hs : Path.IsReduced T.toSerreGraph s) {f : T.E}
     (hhead : (Path.darts T.toSerreGraph s).head? = some f)
@@ -130,9 +139,10 @@ private theorem mem_axis_mul_of_isReduced {g h : G} {q : T.V} (hq : q ∈ T.axis
     subst hf'
     exact hf (mem_axis_of_smul_eq (by rw [← tgt_smul, hfe]))
 
-/-- Let `g` and `h` have disjoint characteristic sets, and let `p` and `q` be vertices of these
-at minimal distance. Then `h⁻¹ • q` lies in the characteristic set of `g * h` and is moved by
-`ℓ(g) + ℓ(h) + 2 d(p, q)`, and `p` and `q` lie in the characteristic set of `g * h`. -/
+/-- Let {lean}`g` and {lean}`h` have disjoint characteristic sets, and let {lean}`p` and {lean}`q`
+be vertices of these at minimal distance. Then $`h^{-1} \cdot q` lies in the characteristic set of
+$`g \cdot h` and is moved by $`\mathcal{l}(g) + \mathcal{l}(h) + 2 d(p, q)`, and {lean}`p` and
+{lean}`q` lie in the characteristic set of $`g \cdot h`. -/
 private theorem exists_mem_axis_mul_of_disjoint_axis {g h : G}
     (hd : Disjoint (T.axis g) (T.axis h)) {p q : T.V} (hp : p ∈ T.axis g) (hq : q ∈ T.axis h)
     (hmin : ∀ p' ∈ T.axis g, ∀ q' ∈ T.axis h, T.dist p q ≤ T.dist p' q') :
@@ -183,9 +193,9 @@ private theorem exists_mem_axis_mul_of_disjoint_axis {g h : G}
   · rw [← Path.src_eq_of_mem_head?_darts _ r hf]
     exact (T.isConvex_axis _).src_mem hxA hgxA has (hmem f (List.mem_of_mem_head? hf))
 
-/-- **The translation length of a product.** If `g` and `h` have disjoint characteristic sets,
-and `p` and `q` are vertices of these at minimal distance, then
-`ℓ(g * h) = ℓ(g) + ℓ(h) + 2 d(p, q)`. -/
+/-- *The translation length of a product.* If {lean}`g` and {lean}`h` have disjoint characteristic
+sets, and {lean}`p` and {lean}`q` are vertices of these at minimal distance, then
+$`\mathcal{l}(g h) = \mathcal{l}(g) + \mathcal{l}(h) + 2 d(p, q)`. -/
 theorem translationLength_mul_of_disjoint_axis {g h : G} (hd : Disjoint (T.axis g) (T.axis h))
     {p q : T.V} (hp : p ∈ T.axis g) (hq : q ∈ T.axis h)
     (hmin : ∀ p' ∈ T.axis g, ∀ q' ∈ T.axis h, T.dist p q ≤ T.dist p' q') :
@@ -194,16 +204,18 @@ theorem translationLength_mul_of_disjoint_axis {g h : G} (hd : Disjoint (T.axis 
   obtain ⟨⟨x, hx, hdist⟩, -, -⟩ := exists_mem_axis_mul_of_disjoint_axis hd hp hq hmin
   rw [← mem_axis_iff.mp hx, hdist]
 
-/-- If `g` and `h` have disjoint characteristic sets, then the characteristic set of `g * h`
-contains the vertex `p` of the characteristic set of `g` nearest to that of `h`. -/
+/-- If {lean}`g` and {lean}`h` have disjoint characteristic sets, then the characteristic set of
+$`g \cdot h` contains the vertex {lean}`p` of the characteristic set of {lean}`g` nearest to that of
+{lean}`h`. -/
 theorem mem_axis_mul_of_disjoint_axis_left {g h : G} (hd : Disjoint (T.axis g) (T.axis h))
     {p q : T.V} (hp : p ∈ T.axis g) (hq : q ∈ T.axis h)
     (hmin : ∀ p' ∈ T.axis g, ∀ q' ∈ T.axis h, T.dist p q ≤ T.dist p' q') :
     p ∈ T.axis (g * h) :=
   (exists_mem_axis_mul_of_disjoint_axis hd hp hq hmin).2.1
 
-/-- If `g` and `h` have disjoint characteristic sets, then the characteristic set of `g * h`
-contains the vertex `q` of the characteristic set of `h` nearest to that of `g`. -/
+/-- If {lean}`g` and {lean}`h` have disjoint characteristic sets, then the characteristic set of
+$`g \cdot h` contains the vertex {lean}`q` of the characteristic set of {lean}`h` nearest to that of
+{lean}`g`. -/
 theorem mem_axis_mul_of_disjoint_axis_right {g h : G} (hd : Disjoint (T.axis g) (T.axis h))
     {p q : T.V} (hp : p ∈ T.axis g) (hq : q ∈ T.axis h)
     (hmin : ∀ p' ∈ T.axis g, ∀ q' ∈ T.axis h, T.dist p q ≤ T.dist p' q') :
@@ -223,10 +235,10 @@ private theorem exists_mem_axis_forall_dist_le (g h : G) :
 /-! ### The minimal subtree -/
 
 variable (T) in
-/-- The minimal subtree `μ_T(H)` of a subgroup `H`: the union of the axes of the hyperbolic
-elements of `H`. When `H` contains a hyperbolic element, it is the smallest nonempty convex set of
-vertices invariant under `H` (`GTree.minimalSubtree_subset`); when every element of `H` is
-elliptic, it is empty. -/
+/-- The minimal subtree $`\mu_T(H)` of a subgroup {lean}`H`: the union of the axes of the hyperbolic
+elements of {lean}`H`. When {lean}`H` contains a hyperbolic element, it is the smallest nonempty
+convex set of vertices invariant under {lean}`H` ({forward}`GTree.minimalSubtree_subset`); when
+every element of {lean}`H` is elliptic, it is empty. -/
 def minimalSubtree (H : Subgroup G) : Set T.V :=
   ⋃ g ∈ H, ⋃ (_ : T.IsHyperbolic g), T.axis g
 
@@ -236,12 +248,13 @@ theorem mem_minimalSubtree_iff {v : T.V} :
     v ∈ T.minimalSubtree H ↔ ∃ g ∈ H, T.IsHyperbolic g ∧ v ∈ T.axis g := by
   simp only [minimalSubtree, Set.mem_iUnion, exists_prop]
 
-/-- The axis of a hyperbolic element of `H` lies in the minimal subtree of `H`. -/
+/-- The axis of a hyperbolic element of {lean}`H` lies in the minimal subtree of {lean}`H`. -/
 theorem IsHyperbolic.axis_subset_minimalSubtree {g : G} (hg : T.IsHyperbolic g) (hgH : g ∈ H) :
     T.axis g ⊆ T.minimalSubtree H :=
   fun _ hv => mem_minimalSubtree_iff.mpr ⟨g, hgH, hg, hv⟩
 
-/-- The minimal subtree of `H` is nonempty exactly when `H` contains a hyperbolic element. -/
+/-- The minimal subtree of {lean}`H` is nonempty exactly when {lean}`H` contains a hyperbolic
+element. -/
 theorem minimalSubtree_nonempty_iff :
     (T.minimalSubtree H).Nonempty ↔ ∃ g ∈ H, T.IsHyperbolic g := by
   refine ⟨fun ⟨v, hv⟩ => ?_, fun ⟨g, hgH, hg⟩ => ?_⟩
@@ -249,7 +262,8 @@ theorem minimalSubtree_nonempty_iff :
     exact ⟨g, hgH, hg⟩
   · exact (T.axis_nonempty g).mono (hg.axis_subset_minimalSubtree hgH)
 
-/-- The minimal subtree of `H` is empty exactly when every element of `H` is elliptic. -/
+/-- The minimal subtree of {lean}`H` is empty exactly when every element of {lean}`H` is elliptic.
+-/
 theorem minimalSubtree_eq_empty_iff : T.minimalSubtree H = ∅ ↔ ∀ g ∈ H, T.IsElliptic g := by
   rw [← Set.not_nonempty_iff_eq_empty, minimalSubtree_nonempty_iff]
   simp only [not_exists, not_and, ← not_isHyperbolic_iff]
@@ -267,8 +281,8 @@ variable (T) in
     exact T.isElliptic_one
 
 variable (T H) in
-/-- The translate by `g` of the minimal subtree of `H` is the minimal subtree of the conjugate
-subgroup `g H g⁻¹`. -/
+/-- The translate by {lean}`g` of the minimal subtree of {lean}`H` is the minimal subtree of the
+conjugate subgroup $`g H g^{-1}`. -/
 theorem minimalSubtree_map_conj (g : G) :
     T.minimalSubtree (H.map (MulAut.conj g : G →* G)) = g • T.minimalSubtree H := by
   ext v
@@ -276,7 +290,7 @@ theorem minimalSubtree_map_conj (g : G) :
     exists_exists_and_eq_and, isHyperbolic_conj_iff, mem_axis_conj_iff,
     Set.mem_smul_set_iff_inv_smul_mem]
 
-/-- The minimal subtree of `H` is invariant under `H`. -/
+/-- The minimal subtree of {lean}`H` is invariant under {lean}`H`. -/
 @[simp] theorem smul_mem_minimalSubtree_iff {g : G} (hg : g ∈ H) {v : T.V} :
     g • v ∈ T.minimalSubtree H ↔ v ∈ T.minimalSubtree H := by
   have key : ∀ g ∈ H, ∀ v, v ∈ T.minimalSubtree H → g • v ∈ T.minimalSubtree H := by
@@ -287,14 +301,14 @@ theorem minimalSubtree_map_conj (g : G) :
     rwa [mem_axis_conj_iff, inv_smul_smul]
   exact ⟨fun h => by simpa using key g⁻¹ (H.inv_mem hg) _ h, key g hg v⟩
 
-/-- The minimal subtree of `H` is invariant under `H`. -/
+/-- The minimal subtree of {lean}`H` is invariant under {lean}`H`. -/
 @[simp] theorem smul_set_minimalSubtree {g : G} (hg : g ∈ H) :
     g • T.minimalSubtree H = T.minimalSubtree H := by
   ext v
   rw [Set.mem_smul_set_iff_inv_smul_mem, smul_mem_minimalSubtree_iff (H.inv_mem hg)]
 
 variable (T H) in
-/-- **The minimal subtree is a subtree.** The union of the axes of the hyperbolic elements of a
+/-- *The minimal subtree is a subtree.* The union of the axes of the hyperbolic elements of a
 subgroup is convex. -/
 theorem isConvex_minimalSubtree : T.IsConvex (T.minimalSubtree H) := by
   rw [isConvex_iff]
@@ -322,8 +336,8 @@ theorem isConvex_minimalSubtree : T.IsConvex (T.minimalSubtree H) := by
       ⟨q, Or.inr (mem_axis_mul_of_disjoint_axis_right hd hp hq hmin), hq⟩,
       Set.union_subset (Set.union_subset hgμ hghμ) hhμ, Or.inl (Or.inl hag), Or.inr hbh⟩
 
-/-- **Minimality of the minimal subtree.** The minimal subtree of `H` is contained in every
-nonempty convex set of vertices invariant under `H`. -/
+/-- *Minimality of the minimal subtree.* The minimal subtree of {lean}`H` is contained in every
+nonempty convex set of vertices invariant under {lean}`H`. -/
 theorem minimalSubtree_subset {C : Set T.V} (hC : T.IsConvex C)
     (hHC : ∀ h ∈ H, ∀ v ∈ C, h • v ∈ C) (hne : C.Nonempty) : T.minimalSubtree H ⊆ C := by
   intro v hv
@@ -332,14 +346,14 @@ theorem minimalSubtree_subset {C : Set T.V} (hC : T.IsConvex C)
   simpa using hHC g⁻¹ (H.inv_mem hgH) _ hx
 
 variable (T H) in
-/-- The minimal subtree of `H` is contained in the convex hull of every orbit of `H`. -/
+/-- The minimal subtree of {lean}`H` is contained in the convex hull of every orbit of {lean}`H`. -/
 theorem minimalSubtree_subset_orbitHull (x : T.V) : T.minimalSubtree H ⊆ T.orbitHull H x :=
   minimalSubtree_subset (isConvex_orbitHull T H x)
     (fun _ hh _ hv => (smul_mem_orbitHull_iff hh).mpr hv) (orbitHull_nonempty T H x)
 
-/-- **Uniqueness of the minimal subtree.** If `H` contains a hyperbolic element, then a nonempty
-convex set of vertices invariant under `H` contains no smaller such set exactly when it is the
-minimal subtree of `H`. -/
+/-- *Uniqueness of the minimal subtree.* If {lean}`H` contains a hyperbolic element, then a nonempty
+convex set of vertices invariant under {lean}`H` contains no smaller such set exactly when it is the
+minimal subtree of {lean}`H`. -/
 theorem eq_minimalSubtree_iff (hH : ∃ g ∈ H, T.IsHyperbolic g) {C : Set T.V}
     (hC : T.IsConvex C) (hHC : ∀ h ∈ H, ∀ v ∈ C, h • v ∈ C) (hne : C.Nonempty) :
     C = T.minimalSubtree H ↔ ∀ C' ⊆ C, C'.Nonempty → T.IsConvex C' →
@@ -351,8 +365,8 @@ theorem eq_minimalSubtree_iff (hH : ∃ g ∈ H, T.IsHyperbolic g) {C : Set T.V}
   rintro rfl C' hC'C hne' hC' hHC'
   exact hC'C.antisymm (minimalSubtree_subset hC' hHC' hne')
 
-/-- A `G`-tree in which some element is hyperbolic is minimal exactly when it is the union of the
-axes of the hyperbolic elements of `G`. -/
+/-- A {lean}`G`-tree in which some element is hyperbolic is minimal exactly when it is the union of
+the axes of the hyperbolic elements of {lean}`G`. -/
 theorem isMinimal_iff_minimalSubtree_eq_univ (hT : ∃ g : G, T.IsHyperbolic g) :
     T.IsMinimal ↔ T.minimalSubtree ⊤ = Set.univ := by
   obtain ⟨g, hg⟩ := hT

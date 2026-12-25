@@ -8,36 +8,44 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.StarRose
 public import TauCeti.GroupTheory.GraphOfGroups.Presentation
 public import TauCeti.GroupTheory.CoprodI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph of groups of a free product
 
-For a family of groups `M : ι → Type*` and a type `X`, the free product `(∗ᵢ Mᵢ) ∗ F(X)` is the
-fundamental group of a graph of groups with trivial edge groups over the star of a rose: the
-central vertex carries the trivial group, the vertex `tip i` carries `Mᵢ`, and there is one loop
-at the center for each `x : X`.
+For a family of groups $`M : \iota \to \operatorname{Type}` and a type $`X`, the free product
+$`(\ast_i M_i) \ast F(X)` is the fundamental group of a graph of groups with trivial edge groups
+over the star of a rose: the central vertex carries the trivial group, the vertex
+$`\operatorname{tip}(i)` carries $`M_i`, and there is one loop at the center for each $`x : X`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.freeProduct`: the graph of groups.
-* `TauCeti.GraphOfGroups.freeProductHom`: the homomorphism from `(∗ᵢ Mᵢ) ∗ F(X)` to the
-  fundamental group of `freeProduct` with respect to the spokes.
+* {forward}`TauCeti.GraphOfGroups.freeProduct`: the graph of groups.
+* {forward}`TauCeti.GraphOfGroups.freeProductHom`: the homomorphism from $`(\ast_i M_i) \ast F(X)`
+  to the fundamental group of {forward (full := TauCeti.GraphOfGroups.freeProduct)}`freeProduct`
+  with respect to the spokes.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.freeProductHom_bijective`: `freeProductHom` is bijective.
+* {forward}`TauCeti.GraphOfGroups.freeProductHom_bijective`:
+  {forward (full := TauCeti.GraphOfGroups.freeProductHom)}`freeProductHom` is bijective.
 
 ## Implementation notes
 
-The vertex groups are defined by cases on `Option ι`, the vertices of `starRose ι X`, and
-`freeProduct` and `freeProductVertexGroup` are exposed, so that the vertex group at `tip i` reduces
-to `M i` and an element of `M i` can be used directly in it.
+The vertex groups are defined by cases on {forward_lean}`Option ι`, the vertices of
+$`\operatorname{starRose}(\iota, X)`, and
+{forward (full := TauCeti.GraphOfGroups.freeProduct)}`freeProduct` and
+{forward (full := TauCeti.GraphOfGroups.freeProductVertexGroup)}`freeProductVertexGroup` are
+exposed, so that the vertex group at $`\operatorname{tip}(i)` reduces to $`M(i)` and an element of
+$`M(i)` can be used directly in it.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), Introduction,
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), Introduction,
   Figure 1, and §3.2.
-* J.-P. Serre, *Trees*, Chapter I, §5.1.
+* J.-P. Serre, _Trees_, Chapter I, §5.1.
 -/
 
 public section
@@ -51,7 +59,7 @@ open SerreGraph
 variable {ι : Type u} (M : ι → Type w) [∀ i, Group (M i)] (X : Type v)
 
 /-- The vertex groups of the graph of groups of a free product: the trivial group at the center
-`none` and `M i` at the vertex `some i`. -/
+{name}`none` and $`M(i)` at the vertex {forward_lean}`some i`. -/
 @[expose] def freeProductVertexGroup : Option ι → Type w
   | none => PUnit
   | some i => M i
@@ -61,8 +69,9 @@ instance freeProductVertexGroup.instGroup : ∀ o, Group (freeProductVertexGroup
   | none => inferInstanceAs (Group PUnit)
   | some i => inferInstanceAs (Group (M i))
 
-/-- The graph of groups of the free product `(∗ᵢ Mᵢ) ∗ F(X)`, over the star of a rose: the group
-`M i` at the vertex `tip i`, the trivial group at the center, and trivial edge groups. -/
+/-- The graph of groups of the free product $`(\ast_i M_i) \ast F(X)`, over the star of a rose: the
+group $`M(i)` at the vertex $`\operatorname{tip}(i)`, the trivial group at the center, and trivial
+edge groups. -/
 @[expose] def freeProduct : GraphOfGroups.{u, max u v, w, 0} (starRose ι X) where
   vertexGroup := freeProductVertexGroup M
   instGroupVertexGroup := freeProductVertexGroup.instGroup M
@@ -80,9 +89,9 @@ instance freeProduct.subsingleton_vertexGroup_center :
     Subsingleton ((freeProduct M X).vertexGroup (starRose.center ι X)) :=
   inferInstanceAs (Subsingleton PUnit)
 
-/-- The homomorphism from the free product `(∗ᵢ Mᵢ) ∗ F(X)` to the fundamental group of its graph
-of groups with respect to the spokes: `M i` goes to the vertex group at `tip i` and the
-generator `x` to the dart of its petal. -/
+/-- The homomorphism from the free product $`(\ast_i M_i) \ast F(X)` to the fundamental group of its
+graph of groups with respect to the spokes: $`M(i)` goes to the vertex group at
+$`\operatorname{tip}(i)` and the generator $`x` to the dart of its petal. -/
 def freeProductHom : Monoid.Coprod (Monoid.CoprodI M) (FreeGroup X) →*
     π₁Tree (freeProduct M X) (starRoseTree ι X).darts :=
   Monoid.Coprod.lift
@@ -101,8 +110,8 @@ def freeProductHom : Monoid.Coprod (Monoid.CoprodI M) (FreeGroup X) →*
       π₁Tree.edge (𝔸 := freeProduct M X) (starRoseTree ι X).darts (starRose.petal ι x) :=
   (Monoid.Coprod.lift_apply_inr ..).trans (FreeGroup.lift_apply_of ..)
 
-/-- The homomorphism `freeProductHom` is bijective: the free product `(∗ᵢ Mᵢ) ∗ F(X)` is the
-fundamental group of its graph of groups. -/
+/-- The homomorphism {name}`freeProductHom` is bijective: the free product $`(\ast_i M_i) \ast F(X)`
+is the fundamental group of its graph of groups. -/
 theorem freeProductHom_bijective : Function.Bijective (freeProductHom M X) := by
   have : Subsingleton (freeProductVertexGroup M none) :=
     freeProduct.subsingleton_vertexGroup_center M X

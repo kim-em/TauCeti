@@ -11,65 +11,72 @@ public import Mathlib.Algebra.Order.Group.PiLex
 public import TauCeti.Algebra.Order.Group.PiLex
 public import TauCeti.Algebra.Order.Monoid.Submonoid
 public import TauCeti.GroupTheory.LyndonLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of value group for Lyndon length functions
 
-A Lyndon length function `l : G → Λ` can be composed with a homomorphism of ordered abelian groups
-`φ : Λ → Λ'`: the composite `φ ∘ l` is again a Lyndon length function
-(`TauCeti.LyndonLength.map`). Regularity is preserved by every `φ`, and freeness by every
-injective `φ`. For injective `φ` the length function `l` is regular exactly when `φ ∘ l` is, and
-`l` is free exactly when `φ ∘ l` is free and all its Gromov products lie in the image of `φ`.
+A Lyndon length function $`l : G \to \Lambda` can be composed with a homomorphism of ordered abelian
+groups $`\varphi : \Lambda \to \Lambda'`: the composite $`\varphi \circ l` is again a Lyndon length
+function ({forward}`TauCeti.LyndonLength.map`). Regularity is preserved by every $`\varphi`, and
+freeness by every injective $`\varphi`. For injective $`\varphi` the length function $`l` is regular
+exactly when $`\varphi \circ l` is, and $`l` is free exactly when $`\varphi \circ l` is free and all
+its Gromov products lie in the image of $`\varphi`.
 
-In the other direction, a Lyndon length function `l : G → Λ` all of whose values lie in a subgroup
-`S` of `Λ` (of any type of subgroups, such as a submodule) is a Lyndon length function with values
-in `S` (`TauCeti.LyndonLength.codRestrict`). It is regular exactly when `l` is, and free exactly
-when `l` is free and all Gromov products of `l` lie in `S`. The last condition cannot be dropped:
-(L4) asks for the Gromov products to lie in the value group, and a Gromov product is only half of
-an element of `S`.
+In the other direction, a Lyndon length function $`l : G \to \Lambda` all of whose values lie in a
+subgroup $`S` of $`\Lambda` (of any type of subgroups, such as a submodule) is a Lyndon length
+function with values in $`S` ({forward}`TauCeti.LyndonLength.codRestrict`). It is regular exactly
+when $`l` is, and free exactly when $`l` is free and all Gromov products of $`l` lie in $`S`. The
+last condition cannot be dropped: (L4) asks for the Gromov products to lie in the value group, and a
+Gromov product is only half of an element of $`S`.
 
 These two operations are how a length function with values in a large ordered group, such as the
-additive group of `ℤ[t]`, becomes one with values in a small one, such as `ℤⁿ` with the
-lexicographic order: a finitely generated group whose length function takes values in `ℤ[t]` has
-all its lengths in the subgroup of polynomials of bounded degree, which is `ℤⁿ` ordered
-lexicographically.
+additive group of $`\mathbb{Z}[t]`, becomes one with values in a small one, such as $`\mathbb{Z}^n`
+with the lexicographic order: a finitely generated group whose length function takes values in
+$`\mathbb{Z}[t]` has all its lengths in the subgroup of polynomials of bounded degree, which is
+$`\mathbb{Z}^n` ordered lexicographically.
 
-As an example, the length function `k ↦ (0, …, 0, |k|, 0, …, 0)` on a factor of a lexicographic
-product of linearly ordered abelian groups, with values in that product, is free and regular. For
-`Lex (Fin 3 → ℤ)` this is the length function `k ↦ (0, 0, |k|)` on `ℤ`, whose values lie in a single
-convex subgroup of `ℤ³`.
+As an example, the length function $`k \mapsto (0, \ldots, 0, |k|, 0, \ldots, 0)` on a factor of a
+lexicographic product of linearly ordered abelian groups, with values in that product, is free and
+regular. For {lean}`Lex (Fin 3 → ℤ)` this is the length function $`k \mapsto (0, 0, |k|)` on
+$`\mathbb{Z}`, whose values lie in a single convex subgroup of $`\mathbb{Z}^3`.
 
 ## Main definitions
 
-* `TauCeti.LyndonLength.map`: the composite of a Lyndon length function with a homomorphism of
-  ordered abelian groups.
-* `TauCeti.LyndonLength.codRestrict`: a Lyndon length function with values in a subgroup `S`, as
-  a length function with values in `S`.
+* {forward}`TauCeti.LyndonLength.map`: the composite of a Lyndon length function with a homomorphism
+  of ordered abelian groups.
+* {forward}`TauCeti.LyndonLength.codRestrict`: a Lyndon length function with values in a subgroup
+  $`S`, as a length function with values in $`S`.
 
 ## Main results
 
-* `TauCeti.LyndonLength.IsRegular.map`, `TauCeti.LyndonLength.isRegular_map_iff`: regularity under
-  change of value group.
-* `TauCeti.LyndonLength.IsFree.map`, `TauCeti.LyndonLength.isFree_iff_isFree_map_and_mem_range`:
-  freeness under change of value group along an injective homomorphism.
-* `TauCeti.LyndonLength.map_codRestrict`: `l.codRestrict S h` composed with the inclusion
-  `AddSubmonoidClass.orderedSubtype S` of `S` is `l`.
-* `TauCeti.LyndonLength.coe_eq_gromovProduct_codRestrict_iff`: the Gromov products of the
-  restriction to a subgroup are those of `l`.
-* `TauCeti.LyndonLength.isRegular_codRestrict_iff`, `TauCeti.LyndonLength.isFree_codRestrict_iff`:
-  regularity and freeness of the restriction to a subgroup.
-* `TauCeti.LyndonLength.isFree_map_absLength_singleOrderAddMonoidHom`,
-  `TauCeti.LyndonLength.isRegular_map_absLength_singleOrderAddMonoidHom`: the absolute value in
-  one coordinate of a lexicographic product is free and regular.
+* {forward}`TauCeti.LyndonLength.IsRegular.map`, {forward}`TauCeti.LyndonLength.isRegular_map_iff`:
+  regularity under change of value group.
+* {forward}`TauCeti.LyndonLength.IsFree.map`,
+  {forward}`TauCeti.LyndonLength.isFree_iff_isFree_map_and_mem_range`: freeness under change of
+  value group along an injective homomorphism.
+* {forward}`TauCeti.LyndonLength.map_codRestrict`: {forward}`TauCeti.LyndonLength.codRestrict`
+  applied to $`l`, $`S` and $`h` composed with the inclusion $`\operatorname{orderedSubtype}(S)` of
+  $`S` is $`l`.
+* {forward}`TauCeti.LyndonLength.coe_eq_gromovProduct_codRestrict_iff`: the Gromov products of the
+  restriction to a subgroup are those of $`l`.
+* {forward}`TauCeti.LyndonLength.isRegular_codRestrict_iff`,
+  {forward}`TauCeti.LyndonLength.isFree_codRestrict_iff`: regularity and freeness of the restriction
+  to a subgroup.
+* {forward}`TauCeti.LyndonLength.isFree_map_absLength_singleOrderAddMonoidHom`,
+  {forward}`TauCeti.LyndonLength.isRegular_map_absLength_singleOrderAddMonoidHom`: the absolute
+  value in one coordinate of a lexicographic product is free and regular.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Groups with free regular length
-  functions in `ℤⁿ`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §4.
+  functions in $`\mathbb{Z}^n`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §4.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), 325–455, §9 and §10.2.
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), §1.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), §1.
 -/
 
 public section
@@ -84,8 +91,8 @@ variable {G H Λ Λ' Λ'' A : Type*} [Group G] [Group H] [AddCommGroup Λ] [Line
 
 /-! ### Composition with a homomorphism of ordered groups -/
 
-/-- The composite `g ↦ φ (l g)` of a Lyndon length function with a homomorphism `φ` of ordered
-abelian groups. -/
+/-- The composite {lean}`fun g ↦ φ (l g)` of a Lyndon length function with a homomorphism {lean}`φ`
+of ordered abelian groups. -/
 def map (l : LyndonLength G Λ) (φ : Λ →+o Λ') : LyndonLength G Λ' where
   toFun g := φ (l g)
   map_one' := (congrArg φ l.map_one').trans (map_zero φ)
@@ -114,8 +121,8 @@ theorem map_zero (φ : Λ →+o Λ') : (0 : LyndonLength G Λ).map φ = 0 :=
 
 section codRestrict
 
-/-- A Lyndon length function all of whose values lie in a subgroup `S` of the value group, as a
-Lyndon length function with values in `S`. -/
+/-- A Lyndon length function all of whose values lie in a subgroup {lean}`S` of the value group, as
+a Lyndon length function with values in {lean}`S`. -/
 def codRestrict (l : LyndonLength G Λ) (S : A) (h : ∀ g, l g ∈ S) :
     LyndonLength G S where
   toFun g := ⟨l g, h g⟩
@@ -129,7 +136,8 @@ variable {l : LyndonLength G Λ} {S : A} {h : ∀ g, l g ∈ S}
 theorem coe_codRestrict_apply (g : G) : (l.codRestrict S h g : Λ) = l g :=
   (rfl)
 
-/-- The restriction `l.codRestrict S h` composed with the inclusion of `S` is `l`. -/
+/-- The restriction {lean}`l.codRestrict S h` composed with the inclusion of {lean}`S` is {lean}`l`.
+-/
 @[simp]
 theorem map_codRestrict : (l.codRestrict S h).map (AddSubmonoidClass.orderedSubtype S) = l :=
   ext fun _ => by simp
@@ -144,15 +152,16 @@ variable [IsOrderedAddMonoid Λ] [IsOrderedAddMonoid Λ'] (l : LyndonLength G Λ
 theorem comap_map (φ : Λ →+o Λ') (ψ : H →* G) : (l.map φ).comap ψ = (l.comap ψ).map φ :=
   ext fun _ => by simp
 
-/-- If `c` is the Gromov product `c(g, f)` of `l`, then `φ c` is that of `l.map φ`. -/
+/-- If {lean}`c` is the Gromov product $`c(g, f)` of {lean}`l`, then {lean}`φ c` is that of
+{lean}`l.map φ`. -/
 theorem coe_map_eq_gromovProduct_map (φ : Λ →+o Λ')
     (hc : (c : DivisibleHull Λ) = l.gromovProduct g f) :
     (φ c : DivisibleHull Λ') = (l.map φ).gromovProduct g f := by
   rw [coe_eq_gromovProduct_iff] at hc ⊢
   simp [← map_nsmul, hc]
 
-/-- For injective `φ`, the element `φ c` is the Gromov product `c(g, f)` of `l.map φ` exactly
-when `c` is that of `l`. -/
+/-- For injective {lean}`φ`, the element {lean}`φ c` is the Gromov product $`c(g, f)` of
+{lean}`l.map φ` exactly when {lean}`c` is that of {lean}`l`. -/
 theorem coe_map_eq_gromovProduct_map_iff (hφ : Function.Injective φ) :
     (φ c : DivisibleHull Λ') = (l.map φ).gromovProduct g f ↔
       (c : DivisibleHull Λ) = l.gromovProduct g f := by
@@ -186,8 +195,9 @@ theorem IsFree.map (hl : l.IsFree) (hφ : Function.Injective φ) : (l.map φ).Is
     exact ⟨φ c, l.coe_map_eq_gromovProduct_map φ hc⟩
   lt_map_sq g hg := ((OrderHomClass.mono φ).strictMono_of_injective hφ) (hl.lt_map_sq g hg)
 
-/-- For an injective homomorphism `φ` of ordered groups, a Lyndon length function `l` is free
-exactly when `l.map φ` is free and all Gromov products of `l.map φ` lie in the image of `φ`. -/
+/-- For an injective homomorphism {lean}`φ` of ordered groups, a Lyndon length function {lean}`l` is
+free exactly when {lean}`l.map φ` is free and all Gromov products of {lean}`l.map φ` lie in the
+image of {lean}`φ`. -/
 theorem isFree_iff_isFree_map_and_mem_range (hφ : Function.Injective φ) :
     l.IsFree ↔ (l.map φ).IsFree ∧ ∀ g f, ∀ c' : Λ',
       (c' : DivisibleHull Λ') = (l.map φ).gromovProduct g f → c' ∈ Set.range φ := by
@@ -205,8 +215,8 @@ theorem comap_codRestrict (ψ : H →* G) :
     (l.codRestrict S h).comap ψ = (l.comap ψ).codRestrict S fun g => by simpa using h (ψ g) :=
   ext fun _ => Subtype.ext (by simp)
 
-/-- An element `c` of `S` is the Gromov product `c(g, f)` of `l.codRestrict S h` exactly when it is
-that of `l`. -/
+/-- An element {lean}`c` of {lean}`S` is the Gromov product $`c(g, f)` of {lean}`l.codRestrict S h`
+exactly when it is that of {lean}`l`. -/
 theorem coe_eq_gromovProduct_codRestrict_iff {c : S} :
     (c : DivisibleHull S) = (l.codRestrict S h).gromovProduct g f ↔
       ((c : Λ) : DivisibleHull Λ) = l.gromovProduct g f := by
@@ -214,15 +224,15 @@ theorem coe_eq_gromovProduct_codRestrict_iff {c : S} :
     (coe_map_eq_gromovProduct_map_iff (l.codRestrict S h)
       (AddSubmonoidClass.orderedSubtype_injective S)).symm
 
-/-- A Lyndon length function with values in a subgroup `S` is regular as a length function with
-values in `S` exactly when it is regular. -/
+/-- A Lyndon length function with values in a subgroup {lean}`S` is regular as a length function
+with values in {lean}`S` exactly when it is regular. -/
 @[simp]
 theorem isRegular_codRestrict_iff : (l.codRestrict S h).IsRegular ↔ l.IsRegular := by
   simpa only [map_codRestrict] using (isRegular_map_iff (l := l.codRestrict S h)
     (AddSubmonoidClass.orderedSubtype_injective S)).symm
 
-/-- A Lyndon length function with values in a subgroup `S` is free as a length function with
-values in `S` exactly when it is free and all its Gromov products lie in `S`. -/
+/-- A Lyndon length function with values in a subgroup {lean}`S` is free as a length function with
+values in {lean}`S` exactly when it is free and all its Gromov products lie in {lean}`S`. -/
 theorem isFree_codRestrict_iff :
     (l.codRestrict S h).IsFree ↔ l.IsFree ∧ ∀ g f, ∀ c : Λ,
       (c : DivisibleHull Λ) = l.gromovProduct g f → c ∈ S := by
@@ -230,8 +240,8 @@ theorem isFree_codRestrict_iff :
     map_codRestrict]
   simp
 
-/-- A free Lyndon length function whose values and Gromov products lie in a subgroup `S` is free
-as a length function with values in `S`. -/
+/-- A free Lyndon length function whose values and Gromov products lie in a subgroup {lean}`S` is
+free as a length function with values in {lean}`S`. -/
 theorem IsFree.codRestrict (hl : l.IsFree) (h : ∀ g, l g ∈ S)
     (hc : ∀ g f, ∀ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f → c ∈ S) :
     (l.codRestrict S h).IsFree :=
@@ -244,17 +254,18 @@ section Lex
 variable {ι : Type*} (α : ι → Type*) [LinearOrder ι] [DecidableEq ι] [WellFoundedLT ι]
   [∀ j, AddCommGroup (α j)] [∀ j, LinearOrder (α j)] [∀ j, IsOrderedAddMonoid (α j)] (i : ι)
 
-/-- The length function `a ↦ (0, …, 0, |a|, 0, …, 0)` on the factor `α i` of a family of linearly
-ordered abelian groups, with values in the lexicographic product `Lex (∀ j, α j)` and with `|a|` in
-the coordinate `i`, is free. For `α = fun _ => ℤ` and `i = 2` in `Lex (Fin 3 → ℤ)` this is
-`k ↦ (0, 0, |k|)`. -/
+/-- The length function $`a \mapsto (0, \ldots, 0, |a|, 0, \ldots, 0)` on the factor {lean}`α i` of
+a family of linearly ordered abelian groups, with values in the lexicographic product
+{lean}`Lex (∀ j, α j)` and with $`|a|` in the coordinate {lean}`i`, is free. For
+{forward_lean}`α = fun _ => ℤ` and $`i = 2` in {lean}`Lex (Fin 3 → ℤ)` this is
+$`k \mapsto (0, 0, |k|)`. -/
 theorem isFree_map_absLength_singleOrderAddMonoidHom :
     ((absLength (α i)).map (Pi.Lex.singleOrderAddMonoidHom α i)).IsFree :=
   isFree_absLength.map (Pi.Lex.singleOrderAddMonoidHom_injective i)
 
-/-- The length function `a ↦ (0, …, 0, |a|, 0, …, 0)` on the factor `α i` of a family of linearly
-ordered abelian groups, with values in the lexicographic product `Lex (∀ j, α j)` and with `|a|` in
-the coordinate `i`, is regular. -/
+/-- The length function $`a \mapsto (0, \ldots, 0, |a|, 0, \ldots, 0)` on the factor {lean}`α i` of
+a family of linearly ordered abelian groups, with values in the lexicographic product
+{lean}`Lex (∀ j, α j)` and with $`|a|` in the coordinate {lean}`i`, is regular. -/
 theorem isRegular_map_absLength_singleOrderAddMonoidHom :
     ((absLength (α i)).map (Pi.Lex.singleOrderAddMonoidHom α i)).IsRegular :=
   isRegular_absLength.map _

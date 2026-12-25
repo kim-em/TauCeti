@@ -10,30 +10,33 @@ import TauCeti.GroupTheory.FreeGroup.Commuting
 import TauCeti.GroupTheory.FreeGroup.Vaught
 import TauCeti.GroupTheory.GroupAlgGeom.Irreducible.FreeGroup
 import TauCeti.GroupTheory.GroupAlgGeom.SingleEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrimination does not give lifts: the commutator equation
 
-Over a free group `F`, the coordinate group `F_{R(S)}` of the commutator equation
-`S : [x, y] = 1`, which is `F ∗ ℤ²` in rank at least two, is discriminated by `F`
-(`TauCeti.GroupAlgGeom.isDiscriminatedBy_coordGroup_singleton_commutatorElement`). Nevertheless,
-when `F` is nonabelian, the disjunction `x = z² ∨ y = z² ∨ x y = z²`, which is a single equation
-`T(x, y, z) = 1` over `F` by Malcev's disjunction word, is compatible with `S`, since for
-commuting `x = uᵐ`, `y = uⁿ` one of `m`, `n`, `m + n` is even, but has no lift to the generic
-point of `S`: by discrimination, a lift would make one of `x`, `y`, `x y` a square in `F_{R(S)}`,
-and none is. So the family of all solutions of `S` is not generic, and a lifting theorem needs
-more than the discrimination of the coordinate group.
+Over a free group $`F`, the coordinate group $`F_{R(S)}` of the commutator equation
+$`S : [x, y] = 1`, which is $`F * \mathbb{Z}^2` in rank at least two, is discriminated by $`F`
+({name}`TauCeti.GroupAlgGeom.isDiscriminatedBy_coordGroup_singleton_commutatorElement`).
+Nevertheless, when $`F` is nonabelian, the disjunction $`x = z^2 \lor y = z^2 \lor x y = z^2`, which
+is a single equation $`T(x, y, z) = 1` over $`F` by Malcev's disjunction word, is compatible with
+$`S`, since for commuting $`x = u^m`, $`y = u^n` one of $`m`, $`n`, $`m + n` is even, but has no
+lift to the generic point of $`S`: by discrimination, a lift would make one of $`x`, $`y`, $`x y` a
+square in $`F_{R(S)}`, and none is. So the family of all solutions of $`S` is not generic, and a
+lifting theorem needs more than the discrimination of the coordinate group.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.exists_isCompatible_not_hasLift_commutator`: the square disjunction
-  as one equation, compatible with `[x, y] = 1` without a lift.
-* `TauCeti.GroupAlgGeom.Lift.not_isGenericFamily_V_commutator`: the family of all solutions of
-  `[x, y] = 1` is not generic.
+* {forward}`TauCeti.GroupAlgGeom.Lift.exists_isCompatible_not_hasLift_commutator`: the square
+  disjunction as one equation, compatible with $`[x, y] = 1` without a lift.
+* {forward}`TauCeti.GroupAlgGeom.Lift.not_isGenericFamily_V_commutator`: the family of all solutions
+  of $`[x, y] = 1` is not generic.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §3.1 (single equations), §6 (compatibility and lifts) and §7.6 (the coordinate group
   of a commutation system, and Definition 44).
 -/
@@ -91,9 +94,10 @@ private theorem not_hasLift_of_V_eq_sq_or [Nonempty α] {t : GX (FreeGroup α) (
   simp [mul_inv_eq_one] at hφ hp
   tauto
 
-/-- **A compatible equation without a lift.** Over a free group `F(α)` of rank at least two there
-is a single equation `T(x, y, z) = 1` with the solutions of `x = z² ∨ y = z² ∨ x y = z²` which is
-compatible with `[x, y] = 1` but does not lift to its generic point. -/
+/-- *A compatible equation without a lift.* Over a free group $`F(\alpha)` of rank at least two
+there is a single equation $`T(x, y, z) = 1` with the solutions of
+$`x = z^2 \lor y = z^2 \lor x y = z^2` which is compatible with $`[x, y] = 1` but does not lift to
+its generic point. -/
 theorem exists_isCompatible_not_hasLift_commutator [Nontrivial α] :
     ∃ t : GX (FreeGroup α) (Bool ⊕ Fin 1),
       V (.id (FreeGroup α)) {t} = {v | v (.inl false) = v (.inr 0) ^ 2 ∨
@@ -108,8 +112,8 @@ theorem exists_isCompatible_not_hasLift_commutator [Nontrivial α] :
   obtain ⟨r, hr⟩ := IsFreeGroup.exists_eq_sq_of_commute (mem_V_commutator_iff.1 hv)
   exact ⟨fun _ => r, by simpa [ht] using hr⟩
 
-/-- **The solutions of `[x, y] = 1` are not a generic family.** Over a free group of rank at least
-two, the family of all solutions of `[x, y] = 1` is not generic, although the coordinate group is
+/-- *The solutions of $`[x, y] = 1` are not a generic family.* Over a free group of rank at least
+two, the family of all solutions of $`[x, y] = 1` is not generic, although the coordinate group is
 discriminated by the free group. -/
 theorem not_isGenericFamily_V_commutator [Nontrivial α] :
     ¬IsGenericFamily (.id (FreeGroup α))

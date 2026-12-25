@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Path.Functoriality
 public import TauCeti.Combinatorics.Quiver.Path.Weight
 public import TauCeti.GroupTheory.GraphOfGroups.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tree-loop presentations of reduced path groups
@@ -22,11 +25,12 @@ This comparison retains signed loop directions and distinct parallel edges and a
 infinite graphs as well as finite ones.
 
 The presentation-side free-group equivalence is
-`GraphOfGroups.π₁Tree.equivFreeGroup`; the new comparison supplies its path interpretation.
+{name (full := TauCeti.GraphOfGroups.π₁Tree.equivFreeGroup)}`GraphOfGroups.π₁Tree.equivFreeGroup`;
+the new comparison supplies its path interpretation.
 
 For the rose, whose spanning tree has no darts, this gives
-`TauCeti.SerreGraph.rosePathGroupEquivFreeGroup`: the reduced path group of the rose is free on
-its petals, the petal loop giving the generator and its reverse the inverse.
+{forward}`TauCeti.SerreGraph.rosePathGroupEquivFreeGroup`: the reduced path group of the rose is
+free on its petals, the petal loop giving the generator and its reverse the inverse.
 
 These free coordinates are compatible with the functoriality of the reduced path group:
 
@@ -38,9 +42,9 @@ These free coordinates are compatible with the functoriality of the reduced path
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, §6, Lemma 6.1.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, §6, Lemma 6.1.
 -/
 
 public section
@@ -181,9 +185,9 @@ the base vertex along a tree path. -/
     simp
   simpa using DFunLike.congr_fun key (T.pathGroupEquivFreeGroup v hO g)
 
-/-- A morphism of Serre graphs carrying a spanning tree `T` into a spanning tree `T'`, and the
-positive darts outside `T` to positive darts outside `T'`, acts on free coordinates by the
-induced map of free generators. -/
+/-- A morphism of Serre graphs carrying a spanning tree {lean}`T` into a spanning tree {lean}`T'`,
+and the positive darts outside {lean}`T` to positive darts outside {lean}`T'`, acts on free
+coordinates by the induced map of free generators. -/
 theorem pathGroupEquivFreeGroup_map (f : Γ.Hom Δ) (T' : Δ.SpanningTree) {O' : Set Δ.E}
     (hO' : Δ.IsOrientation O') (hT : ∀ e ∈ T.darts, f.mapE e ∈ T'.darts)
     (hf : Set.MapsTo f.mapE (O \ T.darts) (O' \ T'.darts)) {w : Δ.V} (h : f.mapV v = w)
@@ -222,9 +226,9 @@ end TauCeti.SerreGraph.SpanningTree
 
 namespace TauCeti.SerreGraph
 
-/-- The reduced path group of a rose is free on its petals: the petal loop `rosePetal a`, which
-crosses the dart `(a, true)`, is the free generator `a`, and the loop crossing the reverse dart
-`(a, false)` is its inverse. -/
+/-- The reduced path group of a rose is free on its petals: the petal loop
+{forward_lean}`rosePetal a`, which crosses the dart {forward_lean}`(a, true)`, is the free generator
+$`a`, and the loop crossing the reverse dart {forward_lean}`(a, false)` is its inverse. -/
 noncomputable def rosePathGroupEquivFreeGroup (α : Type*) (v : (rose α).V) :
     PathGroup (rose α) v ≃* FreeGroup α :=
   haveI : IsEmpty (roseTree α).darts := Set.isEmpty_coe_sort.mpr (roseTree_darts α)
@@ -243,8 +247,8 @@ noncomputable def rosePathGroupEquivFreeGroup (α : Type*) (v : (rose α).V) :
   exact (congrArg _ ((roseTree α).pathGroupEquivTreePresentation_loop v _ (a, true))).trans
     (GraphOfGroups.π₁Tree.roseEquivFreeGroup_edge_true _ _ a)
 
-/-- The petal loop of `a` traversed backwards, crossing the dart `(a, false)`, is the inverse of
-the free generator `a`. -/
+/-- The petal loop of {lean}`a` traversed backwards, crossing the dart {lean}`(a, false)`, is the
+inverse of the free generator {lean}`a`. -/
 @[simp] theorem rosePathGroupEquivFreeGroup_ofPath_reverse_rosePetal {α : Type*} (v : (rose α).V)
     (a : α) : rosePathGroupEquivFreeGroup α v (PathGroup.ofPath (rosePetal a).reverse) =
       (FreeGroup.of a)⁻¹ :=

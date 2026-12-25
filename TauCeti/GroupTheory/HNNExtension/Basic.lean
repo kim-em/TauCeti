@@ -9,74 +9,84 @@ public import Mathlib.GroupTheory.HNNExtension
 public import TauCeti.GroupTheory.CSA
 public import TauCeti.GroupTheory.ProperPower
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating the base group by the stable letter of an HNN extension
 
-Let `HNNExtension G A B φ` be the HNN extension of `G` along an isomorphism `φ : A ≃* B` of
-subgroups, with stable letter `t`, so that `t * a * t⁻¹ = φ a` for `a ∈ A`. For `u = ±1` write
-`toSubgroup A B u` for the associated subgroup of `t ^ u`, which is `A` for `u = 1` and `B` for
-`u = -1`; then `x ↦ t ^ (-u) * x * t ^ u` maps `toSubgroup A B (-u)` onto `toSubgroup A B u`.
-Britton's lemma (Mathlib's `HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`) shows that a
-reduced word starting with the letter `t ^ u` conjugates an element `c` of `G` back into `G` only
-if its head conjugates `c` into `toSubgroup A B (-u)`. In particular `t * g * t⁻¹` lies in `G`
-exactly when `g ∈ A`, and `t⁻¹ * g * t` lies in `G` exactly when `g ∈ B`. Consequently `g ∈ G`
-commutes with `t` exactly when `g ∈ A` and `φ g = g`; for the HNN extension along the identity of
-`A`, exactly when `g ∈ A`. Since `G` and `t` generate the HNN extension, `g` is central in it
-exactly when it is moreover central in `G`.
+Let $`\operatorname{HNNExtension}(G, A, B, \varphi)` be the HNN extension of $`G` along an
+isomorphism $`\varphi : A \simeq_{*} B` of subgroups, with stable letter $`t`, so that
+$`t \cdot a \cdot t^{-1} = \varphi(a)` for $`a \in A`. For $`u = \pm1` write
+$`\operatorname{toSubgroup}(A, B, u)` for the associated subgroup of $`t^u`, which is $`A` for
+$`u = 1` and $`B` for $`u = -1`; then $`x \mapsto t^{-u} \cdot x \cdot t^u` maps
+$`\operatorname{toSubgroup}(A, B, -u)` onto $`\operatorname{toSubgroup}(A, B, u)`. Britton's lemma
+(Mathlib's {name}`HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`) shows that a reduced word
+starting with the letter $`t^u` conjugates an element $`c` of $`G` back into $`G` only if its head
+conjugates $`c` into $`\operatorname{toSubgroup}(A, B, -u)`. In particular $`t \cdot g \cdot t^{-1}`
+lies in $`G` exactly when $`g \in A`, and $`t^{-1} \cdot g \cdot t` lies in $`G` exactly when
+$`g \in B`. Consequently $`g \in G` commutes with $`t` exactly when $`g \in A` and $`\varphi g = g`;
+for the HNN extension along the identity of $`A`, exactly when $`g \in A`. Since $`G` and $`t`
+generate the HNN extension, $`g` is central in it exactly when it is moreover central in $`G`.
 
-This controls commutation transitivity in an HNN extension along the identity of `A`. If `c ∈ A`
-is nontrivial then `t` commutes with `c`, so if commutation is transitive through `c` then every
-element of `G` commuting with `c` commutes with `t` and therefore lies in `A`. Extensions of
-centralizers `⟨G, t | [c, t] = 1, c ∈ C_G(u)⟩` therefore have to use the full centralizer
-`C_G(u)`: for `u ≠ 1`, replacing it by a smaller subgroup `A ∋ u` with `C_G(u) ⊄ A` produces a
-group that is not commutative transitive, hence not CSA. In a torsion-free group this happens
-for `A = zpowers u` whenever `u` is a nontrivial proper power, since a root of `u` commutes with
-`u` without lying in `zpowers u`.
+This controls commutation transitivity in an HNN extension along the identity of $`A`. If $`c \in A`
+is nontrivial then $`t` commutes with $`c`, so if commutation is transitive through $`c` then every
+element of $`G` commuting with $`c` commutes with $`t` and therefore lies in $`A`. Extensions of
+centralizers $`\langle G, t | [c, t] = 1, c \in C_G(u)\rangle` therefore have to use the full
+centralizer $`C_G(u)`: for $`u \ne 1`, replacing it by a smaller subgroup $`A \ni u` with
+$`C_G(u) \not\subseteq A` produces a group that is not commutative transitive, hence not CSA. In a
+torsion-free group this happens for $`A = \operatorname{zpowers}(u)` whenever $`u` is a nontrivial
+proper power, since a root of $`u` commutes with $`u` without lying in $`\operatorname{zpowers}(u)`.
 
-Conversely, the stable letter can be used to make two elements conjugate: if `a, b ∈ G` have the
-same order, the HNN extension of `G` along the isomorphism `⟨a⟩ ≃* ⟨b⟩`, `a ↦ b`, is a group
-containing `G` in which `a` and `b` are conjugate. In a torsion-free group all nontrivial elements
-have infinite order, so any two of them become conjugate, and at most two such extensions make a
-given element a product of a conjugate of `c` and a conjugate of `c'`, for any nontrivial `c` and
-`c'`.
+Conversely, the stable letter can be used to make two elements conjugate: if $`a, b \in G` have the
+same order, the HNN extension of $`G` along the isomorphism
+$`\langle a\rangle \simeq_{*} \langle b\rangle`, $`a \mapsto b`, is a group containing $`G` in which
+$`a` and $`b` are conjugate. In a torsion-free group all nontrivial elements have infinite order, so
+any two of them become conjugate, and at most two such extensions make a given element a product of
+a conjugate of $`c` and a conjugate of $`c'`, for any nontrivial $`c` and $`c'`.
 
 ## Main results
 
-* `HNNExtension.exists_reducedWord_head_eq_prod_mul`: multiplying the product of a nonempty reduced
-  word on the right by an element of `G` gives the product of a reduced word with the same head.
-* `HNNExtension.head_inv_mul_mul_head_mem_toSubgroup`: a reduced word starting with `t ^ u`
-  conjugates `c ∈ G` back into `G` only if its head conjugates `c` into the associated subgroup of
-  `t ^ (-u)`.
-* `HNNExtension.exists_t_zpow_conj_eq_of`: `t ^ u` conjugates the associated subgroup of
-  `t ^ (-u)` into that of `t ^ u`.
-* `HNNExtension.t_mul_of_mul_inv_t_mem_range_iff`: `t * g * t⁻¹ ∈ G ↔ g ∈ A`.
-* `HNNExtension.inv_t_mul_of_mul_t_mem_range_iff`: `t⁻¹ * g * t ∈ G ↔ g ∈ B`.
-* `HNNExtension.commute_of_t_iff`: `g` commutes with `t` iff `g ∈ A` and `φ g = g`.
-* `HNNExtension.commute_of_t_iff_mem`: along the identity of `A`, `g` commutes with `t` iff
-  `g ∈ A`.
-* `HNNExtension.of_mem_center_iff`: `g` is central in the HNN extension iff it is central in `G`,
-  lies in `A` and is fixed by `φ`; for instance the generator of `⟨a, t | t a t⁻¹ = a⟩` is
-  central (`HNNExtension.of_ofAdd_one_mem_center`).
-* `HNNExtension.centralizer_le_of_isCommTransitive`: if the HNN extension along the identity of
-  `A` is commutative transitive, then `A` contains the centralizer in `G` of each of its
-  nontrivial elements.
-* `HNNExtension.not_isCommTransitive_zpowers_of_isProperPower`: the HNN extension along the
+* {forward}`HNNExtension.exists_reducedWord_head_eq_prod_mul`: multiplying the product of a nonempty
+  reduced word on the right by an element of $`G` gives the product of a reduced word with the same
+  head.
+* {forward}`HNNExtension.head_inv_mul_mul_head_mem_toSubgroup`: a reduced word starting with $`t^u`
+  conjugates $`c \in G` back into $`G` only if its head conjugates $`c` into the associated subgroup
+  of $`t^{-u}`.
+* {forward}`HNNExtension.exists_t_zpow_conj_eq_of`: $`t^u` conjugates the associated subgroup of
+  $`t^{-u}` into that of $`t^u`.
+* {forward}`HNNExtension.t_mul_of_mul_inv_t_mem_range_iff`:
+  $`t \cdot g \cdot t^{-1} \in G \leftrightarrow g \in A`.
+* {forward}`HNNExtension.inv_t_mul_of_mul_t_mem_range_iff`:
+  $`t^{-1} \cdot g \cdot t \in G \leftrightarrow g \in B`.
+* {forward}`HNNExtension.commute_of_t_iff`: $`g` commutes with $`t` iff $`g \in A` and
+  $`\varphi g = g`.
+* {forward}`HNNExtension.commute_of_t_iff_mem`: along the identity of $`A`, $`g` commutes with $`t`
+  iff $`g \in A`.
+* {forward}`HNNExtension.of_mem_center_iff`: $`g` is central in the HNN extension iff it is central
+  in $`G`, lies in $`A` and is fixed by $`\varphi`; for instance the generator of
+  $`\langle a, t | t a t^{-1} = a\rangle` is central
+  ({forward}`HNNExtension.of_ofAdd_one_mem_center`).
+* {forward}`HNNExtension.centralizer_le_of_isCommTransitive`: if the HNN extension along the
+  identity of $`A` is commutative transitive, then $`A` contains the centralizer in $`G` of each of
+  its nontrivial elements.
+* {forward}`HNNExtension.not_isCommTransitive_zpowers_of_isProperPower`: the HNN extension along the
   identity of the cyclic subgroup generated by a proper power of infinite order is not commutative
   transitive.
-* `HNNExtension.exists_injective_isConj_of_orderOf_eq`: two elements of the same order become
-  conjugate in a group containing `G`.
-* `HNNExtension.exists_injective_isConj_of_ne_one`: two nontrivial elements of a torsion-free
-  group `G` become conjugate in some group containing `G`.
-* `HNNExtension.exists_injective_conj_mul_conj_eq`: for nontrivial `c` and `c'` in a torsion-free
-  group `G`, each element of `G` is a product of a conjugate of `c` and a conjugate of `c'` in some
-  group containing `G`.
+* {forward}`HNNExtension.exists_injective_isConj_of_orderOf_eq`: two elements of the same order
+  become conjugate in a group containing $`G`.
+* {forward}`HNNExtension.exists_injective_isConj_of_ne_one`: two nontrivial elements of a
+  torsion-free group $`G` become conjugate in some group containing $`G`.
+* {forward}`HNNExtension.exists_injective_conj_mul_conj_eq`: for nontrivial $`c` and $`c'` in a
+  torsion-free group $`G`, each element of $`G` is a product of a conjugate of $`c` and a conjugate
+  of $`c'` in some group containing $`G`.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial Group Theory*, Springer (1977), Chapter IV, §2
+* R. C. Lyndon, P. E. Schupp, _Combinatorial Group Theory_, Springer (1977), Chapter IV, §2
   (Britton's lemma) and Theorem 2.1 (the base group embeds in an HNN extension).
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*,
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_,
   J. Algebra 200 (1998), §1, Definition 5 (free extensions of centralizers).
 -/
 
@@ -102,9 +112,9 @@ theorem exists_reducedWord_head_eq_prod_mul (w : NormalWord.ReducedWord G A B)
     exact hchain.2.2 a ha p (by simp)
   · simp [NormalWord.ReducedWord.prod, hL, mul_assoc]
 
-/-- If a reduced word starts with the letter `t ^ u`, its product conjugates an element `c` of the
-base group back into the base group only if its head conjugates `c` into the associated subgroup
-of `t ^ (-u)`. -/
+/-- If a reduced word starts with the letter $`t^u`, its product conjugates an element {lean}`c` of
+the base group back into the base group only if its head conjugates {lean}`c` into the associated
+subgroup of $`t^{-u}`. -/
 theorem head_inv_mul_mul_head_mem_toSubgroup {w : NormalWord.ReducedWord G A B} {u : ℤˣ} {g : G}
     {L : List (ℤˣ × G)} (hw : w.toList = (u, g) :: L) {c : G}
     (hc : (w.prod φ)⁻¹ * of c * w.prod φ ∈ (of : G →* HNNExtension G A B φ).range) :
@@ -118,8 +128,8 @@ theorem head_inv_mul_mul_head_mem_toSubgroup {w : NormalWord.ReducedWord G A B} 
     simp only [NormalWord.ReducedWord.prod, map_mul]
     group
 
-/-- Conjugating by `t ^ u` carries the associated subgroup of `t ^ (-u)` into the associated
-subgroup of `t ^ u`. -/
+/-- Conjugating by $`t^u` carries the associated subgroup of $`t^{-u}` into the associated
+subgroup of $`t^u`. -/
 theorem exists_t_zpow_conj_eq_of (u : ℤˣ) {x : G} (hx : x ∈ toSubgroup A B (-u)) :
     ∃ y ∈ toSubgroup A B u,
       (t : HNNExtension G A B φ) ^ (-(u : ℤ)) * of x * t ^ (u : ℤ) = of y := by
@@ -128,7 +138,7 @@ theorem exists_t_zpow_conj_eq_of (u : ℤˣ) {x : G} (hx : x ∈ toSubgroup A B 
   · have hx' : x ∈ A := by simpa using hx
     exact ⟨φ ⟨x, hx'⟩, (φ ⟨x, hx'⟩).property, by simp [equiv_eq_conj]⟩
 
-/-- The stable letter conjugates `g` into the base group exactly when `g ∈ A`. -/
+/-- The stable letter conjugates {lean}`g` into the base group exactly when $`g \in A`. -/
 theorem t_mul_of_mul_inv_t_mem_range_iff {g : G} :
     t * of g * t⁻¹ ∈ (of : G →* HNNExtension G A B φ).range ↔ g ∈ A := by
   refine ⟨fun h => ?_, fun hg => ⟨φ ⟨g, hg⟩, equiv_eq_conj (φ := φ) ⟨g, hg⟩⟩⟩
@@ -137,7 +147,8 @@ theorem t_mul_of_mul_inv_t_mem_range_iff {g : G} :
     (w := ⟨1, [(-1, 1)], List.isChain_singleton _⟩) rfl
     (by simpa [NormalWord.ReducedWord.prod] using h)
 
-/-- The inverse of the stable letter conjugates `g` into the base group exactly when `g ∈ B`. -/
+/-- The inverse of the stable letter conjugates {lean}`g` into the base group exactly when
+$`g \in B`. -/
 theorem inv_t_mul_of_mul_t_mem_range_iff {g : G} :
     t⁻¹ * of g * t ∈ (of : G →* HNNExtension G A B φ).range ↔ g ∈ B := by
   refine ⟨fun h => ?_, fun hg => ⟨φ.symm ⟨g, hg⟩, equiv_symm_eq_conj (φ := φ) ⟨g, hg⟩⟩⟩
@@ -146,8 +157,8 @@ theorem inv_t_mul_of_mul_t_mem_range_iff {g : G} :
     (w := ⟨1, [(1, 1)], List.isChain_singleton _⟩) rfl
     (by simpa [NormalWord.ReducedWord.prod] using h)
 
-/-- An element of the base group commutes with the stable letter exactly when it lies in `A`
-and is fixed by `φ`. -/
+/-- An element of the base group commutes with the stable letter exactly when it lies in {lean}`A`
+and is fixed by {lean}`φ`. -/
 theorem commute_of_t_iff {g : G} :
     Commute (of g : HNNExtension G A B φ) t ↔ ∃ hg : g ∈ A, (φ ⟨g, hg⟩ : G) = g := by
   have key : Commute (of g : HNNExtension G A B φ) t ↔
@@ -162,15 +173,15 @@ theorem commute_of_t_iff {g : G} :
   · rintro ⟨hg, hφ⟩
     rw [← equiv_eq_conj (φ := φ) ⟨g, hg⟩, hφ]
 
-/-- In the HNN extension along the identity of `A`, an element of the base group commutes with
-the stable letter exactly when it lies in `A`. -/
+/-- In the HNN extension along the identity of {lean}`A`, an element of the base group commutes with
+the stable letter exactly when it lies in {lean}`A`. -/
 @[simp]
 theorem commute_of_t_iff_mem {g : G} :
     Commute (of g : HNNExtension G A A (MulEquiv.refl A)) t ↔ g ∈ A := by
   simp [commute_of_t_iff]
 
 /-- An element of the base group is central in the HNN extension exactly when it is central in
-the base group, lies in `A` and is fixed by `φ`. -/
+the base group, lies in {lean}`A` and is fixed by {lean}`φ`. -/
 theorem of_mem_center_iff {z : G} :
     of z ∈ center (HNNExtension G A B φ) ↔ z ∈ center G ∧ ∃ hz : z ∈ A, (φ ⟨z, hz⟩ : G) = z := by
   refine ⟨fun h => ⟨mem_center_iff.2 fun g => of_injective (φ := φ) ?_,
@@ -182,15 +193,15 @@ theorem of_mem_center_iff {z : G} :
     | mul x y hx hy => exact (Commute.mul_left hx hy).eq
     | inv x hx => exact (Commute.inv_left hx).eq
 
-/-- In the HNN extension `⟨a, t | t a t⁻¹ = a⟩` of an infinite cyclic group `⟨a⟩` along the
-identity of `⟨a⟩`, the generator `a` is central. -/
+/-- In the HNN extension $`\langle a, t | t a t^{-1} = a\rangle` of an infinite cyclic group
+$`\langle a\rangle` along the identity of $`\langle a\rangle`, the generator $`a` is central. -/
 theorem of_ofAdd_one_mem_center :
     of (Multiplicative.ofAdd (1 : ℤ)) ∈ center
       (HNNExtension (Multiplicative ℤ) ⊤ ⊤ (MulEquiv.refl _)) :=
   of_mem_center_iff.2 ⟨mem_center_iff.2 fun g => mul_comm g _, mem_top _, rfl⟩
 
-/-- If the HNN extension along the identity of `A` is commutative transitive, then `A` contains
-the centralizer in `G` of each of its nontrivial elements. -/
+/-- If the HNN extension along the identity of {lean}`A` is commutative transitive, then {lean}`A`
+contains the centralizer in {lean}`G` of each of its nontrivial elements. -/
 theorem centralizer_le_of_isCommTransitive
     (h : Group.IsCommTransitive (HNNExtension G A A (MulEquiv.refl A))) {c : G} (hcA : c ∈ A)
     (hc : c ≠ 1) : centralizer {c} ≤ A := by
@@ -201,10 +212,10 @@ theorem centralizer_le_of_isCommTransitive
   · rwa [Ne, map_eq_one_iff _ (of_injective (φ := MulEquiv.refl A))]
   · exact ((commute_iff_eq x c).2 (mem_centralizer_singleton_iff.1 hx)).map of
 
-/-- The HNN extension along the identity of `zpowers u` for a proper power `u` of infinite order
-is not commutative transitive: a root of `u` commutes with `u`, and `u` with the stable letter,
-but the root does not commute with the stable letter. In a torsion-free group, every nontrivial
-element has infinite order. -/
+/-- The HNN extension along the identity of {lean}`zpowers u` for a proper power {lean}`u` of
+infinite order is not commutative transitive: a root of {lean}`u` commutes with {lean}`u`, and
+{lean}`u` with the stable letter, but the root does not commute with the stable letter. In a
+torsion-free group, every nontrivial element has infinite order. -/
 theorem not_isCommTransitive_zpowers_of_isProperPower {u : G}
     (hu : TauCeti.IsProperPower u) (hfin : ¬IsOfFinOrder u) :
     ¬ Group.IsCommTransitive
@@ -219,9 +230,10 @@ universe u
 
 variable {G : Type u} [Group G]
 
-/-- Two elements of the same order of a group `G` are conjugate in a group containing `G`: the HNN
-extension of `G` along the isomorphism `⟨a⟩ ≃* ⟨b⟩`, `a ↦ b`, whose stable letter conjugates `a`
-to `b`. -/
+/-- Two elements of the same order of a group {lean}`G` are conjugate in a group containing
+{lean}`G`: the HNN extension of {lean}`G` along the isomorphism
+$`\langle a\rangle \simeq_{*} \langle b\rangle`, $`a \mapsto b`, whose stable letter conjugates
+{lean}`a` to {lean}`b`. -/
 theorem exists_injective_isConj_of_orderOf_eq {a b : G} (h : orderOf a = orderOf b) :
     ∃ (P : Type u) (_ : Group P) (ι : G →* P), Function.Injective ι ∧ IsConj (ι a) (ι b) := by
   refine ⟨HNNExtension G _ _ (zpowersMulEquivOfOrderOfEq h), inferInstance, of, of_injective _,
@@ -230,16 +242,17 @@ theorem exists_injective_isConj_of_orderOf_eq {a b : G} (h : orderOf a = orderOf
 
 variable [IsMulTorsionFree G]
 
-/-- Two nontrivial elements of a torsion-free group `G` are conjugate in a group containing `G`,
-since both have infinite order. -/
+/-- Two nontrivial elements of a torsion-free group {lean}`G` are conjugate in a group containing
+{lean}`G`, since both have infinite order. -/
 theorem exists_injective_isConj_of_ne_one {a b : G} (ha : a ≠ 1) (hb : b ≠ 1) :
     ∃ (P : Type u) (_ : Group P) (ι : G →* P), Function.Injective ι ∧ IsConj (ι a) (ι b) :=
   exists_injective_isConj_of_orderOf_eq <| by
     rw [orderOf_eq_zero (not_isOfFinOrder_of_isMulTorsionFree ha),
       orderOf_eq_zero (not_isOfFinOrder_of_isMulTorsionFree hb)]
 
-/-- For nontrivial elements `c`, `c'` of a torsion-free group `G`, each `g ∈ G` is the product of
-a conjugate of `c` and a conjugate of `c'` in some group containing `G` (depending on `g`). -/
+/-- For nontrivial elements {lean}`c`, {lean}`c'` of a torsion-free group {lean}`G`, each $`g \in G`
+is the product of a conjugate of {lean}`c` and a conjugate of {lean}`c'` in some group containing
+{lean}`G` (depending on {lean}`g`). -/
 theorem exists_injective_conj_mul_conj_eq {c c' : G} (hc : c ≠ 1) (hc' : c' ≠ 1) (g : G) :
     ∃ (P : Type u) (_ : Group P) (ι : G →* P), Function.Injective ι ∧
       ∃ k k' : P, k * ι c * k⁻¹ * (k' * ι c' * k'⁻¹) = ι g := by

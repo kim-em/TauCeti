@@ -10,6 +10,8 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Lift.BasicSeq
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.MixedForm
 import TauCeti.Data.List.ProdOfFn
 
+set_option doc.verso true
+
 /-!
 # The basic sequence of automorphisms of a non-orientable quadratic equation
 
@@ -22,11 +24,11 @@ square (`basicCommSq` if there is a commutator, `basicLinkSq` if there is none),
 at least two squares, by the two automorphisms `basicSqMul` and `basicSqConj` of the first two
 squares.
 
-[IFT], §7.5, presents both mixed forms, with one square (113) and with two squares (114), and
+\[IFT\], §7.5, presents both mixed forms, with one square (113) and with two squares (114), and
 constructs the basic sequence `Γ = (γ₁, …, γ_K)` for (114) only. For two squares `basicMixedWordSeq`
 is that sequence, with `K = m + 2` when `n = 0` and `K = m + 4n + 2` when `n ≥ 1`. For one square
-it is an extension of [IFT]: the same construction without the automorphisms of two squares. It has
-`K = m + 4n` terms, ends with the linking automorphism when `S₀` has an atom, and is empty for
+it is an extension of \[IFT\]: the same construction without the automorphisms of two squares. It
+has `K = m + 4n` terms, ends with the linking automorphism when `S₀` has an atom, and is empty for
 `S₁ = u₁²`.
 
 For a non-orientable standard quadratic equation `S = 1`, `mixedBasicSeq S` is the basic sequence
@@ -70,7 +72,7 @@ conjugates `f γ f⁻¹` fix the left side of `S` (`conj_apply_toWord_of_mem_mix
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.1, Notation 42, and §7.5.
 -/
 
@@ -82,37 +84,38 @@ namespace TauCeti.GroupAlgGeom.Lift
 
 variable {G X : Type*} [Group G] {n m r : ℕ}
 
-/-! ### The basic sequence of the word `S₁` -/
+/-! # The basic sequence of the word $`S_1` -/
 
 section Seq
 
 variable {x y : Fin n → X} {z : Fin m → X} {u : Fin r → X}
   (inj : (Sum.elim (Sum.elim (Sum.elim x y) z) u).Injective) (c : Fin m → G)
 
-/-- The automorphism linking `S₀` with the first square of `S₁`, if there is a square and `S₀`
+/-- The automorphism linking $`S_0` with the first square of $`S_1`, if there is a square and $`S_0`
 has an atom. -/
 private noncomputable def linkSqSeq : List (MulAut (GX G X)) :=
   if h : 0 < n ∧ 0 < r then [basicCommSq inj ⟨n - 1, by lia⟩ ⟨0, h.2⟩]
   else if h : 0 < m ∧ 0 < r then [basicLinkSq inj c ⟨m - 1, by lia⟩ ⟨0, h.2⟩] else []
 
-/-- The two automorphisms of the first two squares of `S₁`, if there are at least two squares. -/
+/-- The two automorphisms of the first two squares of $`S_1`, if there are at least two squares. -/
 private noncomputable def sqSeq : List (MulAut (GX G X)) :=
   if h : 1 < r then [basicSqMul inj ⟨0, by lia⟩ ⟨1, h⟩, basicSqConj inj ⟨0, by lia⟩ ⟨1, h⟩] else []
 
-/-- The basic sequence of automorphisms of `G[X]` fixing `S₁ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ] ∏ₖ uₖ²`:
-the orientable basic sequence of `S₀ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ]`; then, if there is a square and
-`S₀` has an atom, the automorphism of the first square and the last commutator (or, if there is no
-commutator, the last coefficient atom); then, if there are at least two squares, the two
-automorphisms of the first two squares. For two squares this is the basic sequence of [IFT], §7.5,
-for (114). For one square, (113), [IFT] gives no sequence, and this one extends its construction
-by leaving out the automorphisms of two squares. The mixed form of a standard equation has one or
-two squares; for three or more squares only the first two get automorphisms of their own. -/
+/-- The basic sequence of automorphisms of $`G[X]` fixing
+$`S_1 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i] \prod_k u_k^2`: the orientable basic sequence of
+$`S_0 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i]`; then, if there is a square and $`S_0` has an
+atom, the automorphism of the first square and the last commutator (or, if there is no commutator,
+the last coefficient atom); then, if there are at least two squares, the two automorphisms of the
+first two squares. For two squares this is the basic sequence of \[IFT\], §7.5, for (114). For one
+square, (113), \[IFT\] gives no sequence, and this one extends its construction by leaving out the
+automorphisms of two squares. The mixed form of a standard equation has one or two squares; for
+three or more squares only the first two get automorphisms of their own. -/
 noncomputable def basicMixedWordSeq : List (MulAut (GX G X)) :=
   basicWordSeq (Sum.elim_injective.1 inj).1 c ++ linkSqSeq inj c ++ sqSeq inj
 
-/-- The basic sequence of `S₁` written out in order: the orientable basic sequence of `S₀`, then
+/-- The basic sequence of $`S_1` written out in order: the orientable basic sequence of $`S_0`, then
 the optional linking automorphism, then the optional automorphisms of the first two squares. The
-order matters for the products `φ_{j,p}`. -/
+order matters for the products $`\varphi_{j,p}`. -/
 theorem basicMixedWordSeq_def :
     basicMixedWordSeq inj c =
       basicWordSeq (Sum.elim_injective.1 inj).1 c ++
@@ -123,9 +126,10 @@ theorem basicMixedWordSeq_def :
           [basicSqMul inj ⟨0, by lia⟩ ⟨1, h⟩, basicSqConj inj ⟨0, by lia⟩ ⟨1, h⟩] else []) :=
   (rfl)
 
-/-- The length of the basic sequence of `S₁`: the length `K(m, n)` of the orientable basic sequence
-of `S₀`, plus one linking automorphism when there is a square and `S₀` has an atom, plus two when
-there are at least two squares. With two squares and an atom in `S₀` this is `K(m, n) + 3`. -/
+/-- The length of the basic sequence of $`S_1`: the length $`K(m, n)` of the orientable basic
+sequence of $`S_0`, plus one linking automorphism when there is a square and $`S_0` has an atom,
+plus two when there are at least two squares. With two squares and an atom in $`S_0` this is
+$`K(m, n) + 3`. -/
 @[simp]
 theorem length_basicMixedWordSeq :
     (basicMixedWordSeq inj c).length =
@@ -170,8 +174,8 @@ private theorem mem_sqSeq_iff {γ : MulAut (GX G X)} :
     · exact List.mem_cons.2 (.inl (congrArg₂ (basicSqMul inj) (Fin.ext hk) (Fin.ext hk')))
     · exact List.mem_pair.2 (.inr (congrArg₂ (basicSqConj inj) (Fin.ext hk) (Fin.ext hk')))
 
-/-- The members of the basic sequence of `S₁`: the members of the orientable basic sequence of
-`S₀`; the automorphism of the last commutator and the first square, if there are a commutator and
+/-- The members of the basic sequence of $`S_1`: the members of the orientable basic sequence of
+$`S_0`; the automorphism of the last commutator and the first square, if there are a commutator and
 a square; the automorphism of the last coefficient atom and the first square, if there is no
 commutator but a coefficient atom and a square; and the two automorphisms of the first two
 squares, if there are at least two squares. -/
@@ -187,8 +191,8 @@ theorem mem_basicMixedWordSeq_iff {γ : MulAut (GX G X)} :
 
 variable {inj c} {γ : MulAut (GX G X)}
 
-/-- The automorphisms of the orientable basic sequence of `S₀` fix `S₁` when the square variables
-are distinct from the variables of `S₀`: they fix `S₀` and the square variables. -/
+/-- The automorphisms of the orientable basic sequence of $`S_0` fix $`S_1` when the square
+variables are distinct from the variables of $`S_0`: they fix $`S_0` and the square variables. -/
 theorem apply_basicMixedWord_of_mem_basicWordSeq_of_ne
     {inj : (Sum.elim (Sum.elim x y) z).Injective} (hγ : γ ∈ basicWordSeq inj c)
     (hu : ∀ a k, Sum.elim (Sum.elim x y) z a ≠ u k) :
@@ -198,7 +202,7 @@ theorem apply_basicMixedWord_of_mem_basicWordSeq_of_ne
   rw [basicMixedWord_def, map_mul, apply_basicWord_of_mem_basicWordSeq _ c hγ,
     List.map_prod_ofFn_of_forall _ _ hsq]
 
-/-- Every automorphism of the basic sequence of `S₁` fixes `S₁`. -/
+/-- Every automorphism of the basic sequence of $`S_1` fixes $`S_1`. -/
 theorem apply_basicMixedWord_of_mem_basicMixedWordSeq (hγ : γ ∈ basicMixedWordSeq inj c) :
     γ (basicMixedWord x y z u c) = basicMixedWord x y z u c := by
   obtain hγ | ⟨i, k, hi, hk, rfl⟩ | ⟨j, k, hn, hj, hk, rfl⟩ | ⟨k, k', hk, hk', rfl⟩ |
@@ -209,7 +213,7 @@ theorem apply_basicMixedWord_of_mem_basicMixedWordSeq (hγ : γ ∈ basicMixedWo
   · exact basicSqMul_basicMixedWord inj c k k' (by lia)
   · exact basicSqConj_basicMixedWord inj c k k' (by lia)
 
-/-- Every automorphism of the basic sequence of `S₁` fixes the coefficients. -/
+/-- Every automorphism of the basic sequence of $`S_1` fixes the coefficients. -/
 theorem apply_inl_of_mem_basicMixedWordSeq (hγ : γ ∈ basicMixedWordSeq inj c) (g : G) :
     γ (inl g) = inl g := by
   obtain hγ | ⟨i, k, -, -, rfl⟩ | ⟨j, k, -, -, -, rfl⟩ | ⟨k, k', -, -, rfl⟩ |
@@ -220,8 +224,8 @@ theorem apply_inl_of_mem_basicMixedWordSeq (hγ : γ ∈ basicMixedWordSeq inj c
   · exact basicSqMul_inl inj k k' g
   · exact basicSqConj_inl inj k k' g
 
-/-- Every automorphism of the basic sequence of `S₁` fixes the variables other than the `xᵢ`,
-`yᵢ`, `zⱼ` and `uₖ`. -/
+/-- Every automorphism of the basic sequence of $`S_1` fixes the variables other than the $`x_i`,
+$`y_i`, $`z_j` and $`u_k`. -/
 theorem apply_inr_of_of_mem_basicMixedWordSeq_of_ne (hγ : γ ∈ basicMixedWordSeq inj c) {v : X}
     (hv : ∀ a, Sum.elim (Sum.elim (Sum.elim x y) z) u a ≠ v) : γ (inr (.of v)) = inr (.of v) := by
   obtain hγ | ⟨i, k, -, -, rfl⟩ | ⟨j, k, -, -, -, rfl⟩ | ⟨k, k', -, -, rfl⟩ |
@@ -233,25 +237,26 @@ theorem apply_inr_of_of_mem_basicMixedWordSeq_of_ne (hγ : γ ∈ basicMixedWord
   · exact basicSqMul_inr_of_of_ne inj k k' (hv (.inr k)).symm (hv (.inr k')).symm
   · exact basicSqConj_inr_of_of_ne inj k k' (hv (.inr k)).symm (hv (.inr k')).symm
 
-/-- The products `φ_{j,p}` of the basic sequence of `S₁` fix `S₁`. -/
+/-- The products $`\varphi_{j,p}` of the basic sequence of $`S_1` fix $`S_1`. -/
 @[simp]
 theorem phi_basicMixedWordSeq_basicMixedWord (p : List ℕ) :
     phi (basicMixedWordSeq inj c) p (basicMixedWord x y z u c) = basicMixedWord x y z u c :=
   phi_apply_of_forall_mem (fun _ hγ ↦ apply_basicMixedWord_of_mem_basicMixedWordSeq hγ) p
 
-/-- The products `φ_{j,p}` of the basic sequence of `S₁` fix the coefficients. -/
+/-- The products $`\varphi_{j,p}` of the basic sequence of $`S_1` fix the coefficients. -/
 @[simp]
 theorem phi_basicMixedWordSeq_inl (p : List ℕ) (g : G) :
     phi (basicMixedWordSeq inj c) p (inl g) = inl g :=
   phi_apply_of_forall_mem (fun _ hγ ↦ apply_inl_of_mem_basicMixedWordSeq hγ g) p
 
-/-- The inverses of the products `φ_{j,p}` of the basic sequence of `S₁` fix `S₁`. -/
+/-- The inverses of the products $`\varphi_{j,p}` of the basic sequence of $`S_1` fix $`S_1`. -/
 @[simp]
 theorem phi_basicMixedWordSeq_symm_basicMixedWord (p : List ℕ) :
     (phi (basicMixedWordSeq inj c) p).symm (basicMixedWord x y z u c) = basicMixedWord x y z u c :=
   phi_symm_apply_of_forall_mem (fun _ hγ ↦ apply_basicMixedWord_of_mem_basicMixedWordSeq hγ) p
 
-/-- The inverses of the products `φ_{j,p}` of the basic sequence of `S₁` fix the coefficients. -/
+/-- The inverses of the products $`\varphi_{j,p}` of the basic sequence of $`S_1` fix the
+coefficients. -/
 @[simp]
 theorem phi_basicMixedWordSeq_symm_inl (p : List ℕ) (g : G) :
     (phi (basicMixedWordSeq inj c) p).symm (inl g) = inl g :=
@@ -259,17 +264,17 @@ theorem phi_basicMixedWordSeq_symm_inl (p : List ℕ) (g : G) :
 
 end Seq
 
-/-! ### Non-orientable standard quadratic equations -/
+/-! # Non-orientable standard quadratic equations -/
 
 section Standard
 
 open Quadratic Quadratic.Standard
 
-/-- The basic sequence of automorphisms of `G[X]` of a non-orientable standard quadratic equation
-`S = 1`: the basic sequence of the word `S₁` of its mixed form. For even genus the mixed form has
-two squares, and this is the basic sequence of [IFT], §7.5, for (114). For odd genus it has one
-square, (113), for which [IFT] gives no sequence, and this is the extension `basicMixedWordSeq`
-of its construction to one square. -/
+/-- The basic sequence of automorphisms of $`G[X]` of a non-orientable standard quadratic equation
+$`S = 1`: the basic sequence of the word $`S_1` of its mixed form. For even genus the mixed form has
+two squares, and this is the basic sequence of \[IFT\], §7.5, for (114). For odd genus it has one
+square, (113), for which \[IFT\] gives no sequence, and this is the extension
+{name}`basicMixedWordSeq` of its construction to one square. -/
 noncomputable def mixedBasicSeq : (S : Standard G X) → ¬S.IsOrientable → List (MulAut (GX G X))
   | .orientable _ hn _ _ inj, h => (h (isOrientable_orientable hn inj)).elim
   | .orientableCoeff _ _ hnm _ _ _ inj _ hc _ hd, h =>
@@ -281,15 +286,15 @@ noncomputable def mixedBasicSeq : (S : Standard G X) → ¬S.IsOrientable → Li
 
 variable {N : ℕ} {x : Fin N → X} {z : Fin m → X} {c : Fin m → G} {d : G}
 
-/-- The basic sequence of `x₀² ⋯ x²_{N-1} = 1` is that of the word `S₁` of its mixed variables,
-without coefficients. -/
+/-- The basic sequence of $`x_0^2 \cdots x^2_{N-1} = 1` is that of the word $`S_1` of its mixed
+variables, without coefficients. -/
 theorem mixedBasicSeq_nonorientable (hN : 0 < N) (inj : x.Injective) :
     mixedBasicSeq (nonorientable (G := G) N hN x inj) (not_isOrientable_nonorientable hN inj) =
       basicMixedWordSeq (injective_sumElim_mixed (inj.sumElim_of_isEmpty Fin.elim0))
         Fin.elim0 := (rfl)
 
-/-- The basic sequence of `x₀² ⋯ x²_{N-1} ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` is that of the word `S₁` of its
-mixed variables and its conjugated coefficients `cⱼ`. -/
+/-- The basic sequence of $`x_0^2 \cdots x_{N-1}^2 \prod_j z_j^{-1} c_j z_j d = 1` is that of the
+word $`S_1` of its mixed variables and its conjugated coefficients $`c_j`. -/
 theorem mixedBasicSeq_nonorientableCoeff (hN : 0 < N) (inj : (Sum.elim x z).Injective)
     (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
     mixedBasicSeq (nonorientableCoeff N m hN x z inj c hc d hd)
@@ -297,8 +302,9 @@ theorem mixedBasicSeq_nonorientableCoeff (hN : 0 < N) (inj : (Sum.elim x z).Inje
       basicMixedWordSeq (injective_sumElim_mixed inj) c := (rfl)
 
 open scoped commutatorElement in
-/-- The word `S₁` of the mixed variables of `x` and of `z`, `c` is the product of its conjugated
-coefficients, its commutators and its squares, written as in `mixedAtoms`. -/
+/-- The word $`S_1` of the mixed variables of {lean}`x` and of {lean}`z`, {lean}`c` is the product
+of its conjugated coefficients, its commutators and its squares, written as in {name}`mixedAtoms`.
+-/
 private theorem basicMixedWord_mixed_eq_prod (x : Fin N → X) (z : Fin m → X) (c : Fin m → G) :
     basicMixedWord (mixedFst x) (mixedSnd x) z (mixedSq x) c =
       (List.ofFn (fun j => (inr (FreeGroup.of (z j)) : GX G X)⁻¹ * inl (c j) *
@@ -310,15 +316,15 @@ private theorem basicMixedWord_mixed_eq_prod (x : Fin N → X) (z : Fin m → X)
     funext (coeffAtom_def z c), funext (commAtom_def (G := G) (mixedFst x) (mixedSnd x)),
     funext (sqAtom_def (G := G) (mixedSq x))]
 
-/-- The product of the mixed atoms of `x₀² ⋯ x²_{N-1} = 1` is the word `S₁` of its mixed
+/-- The product of the mixed atoms of $`x_0^2 \cdots x^2_{N-1} = 1` is the word $`S_1` of its mixed
 variables. -/
 private theorem basicMixedWord_eq_prod_mixedAtoms_nonorientable (hN : 0 < N) (inj : x.Injective) :
     basicMixedWord (mixedFst x) (mixedSnd x) Fin.elim0 (mixedSq x) (Fin.elim0 : Fin 0 → G) =
       ((nonorientable N hN x inj).mixedAtoms (not_isOrientable_nonorientable hN inj)).prod := by
   simp [basicMixedWord_mixed_eq_prod]
 
-/-- The product of the mixed atoms of `x₀² ⋯ x²_{N-1} ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` is the word `S₁` of its
-mixed variables and coefficients. -/
+/-- The product of the mixed atoms of $`x_0^2 \cdots x_{N-1}^2 \prod_j z_j^{-1} c_j z_j d = 1` is
+the word $`S_1` of its mixed variables and coefficients. -/
 private theorem basicMixedWord_eq_prod_mixedAtoms_nonorientableCoeff (hN : 0 < N)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
     basicMixedWord (mixedFst x) (mixedSnd x) z (mixedSq x) c =
@@ -362,29 +368,29 @@ theorem apply_mixedWord_of_mem_mixedBasicSeq (hγ : γ ∈ mixedBasicSeq S ho) :
     rw [← basicMixedWord_eq_prod_mixedAtoms_nonorientableCoeff hN inj hc hd]
     exact apply_basicMixedWord_of_mem_basicMixedWordSeq hγ
 
-/-- The automorphisms `φ_{j,p}` of a non-orientable standard quadratic equation fix the left side
-of its mixed form. -/
+/-- The automorphisms $`\varphi_{j,p}` of a non-orientable standard quadratic equation fix the left
+side of its mixed form. -/
 @[simp]
 theorem phi_mixedBasicSeq_mixedWord (p : List ℕ) :
     phi (mixedBasicSeq S ho) p (S.mixedWord ho) = S.mixedWord ho :=
   phi_apply_of_forall_mem (fun _ hγ ↦ apply_mixedWord_of_mem_mixedBasicSeq ho hγ) p
 
-/-- The automorphisms `φ_{j,p}` of a non-orientable standard quadratic equation fix the
+/-- The automorphisms $`\varphi_{j,p}` of a non-orientable standard quadratic equation fix the
 coefficients. -/
 @[simp]
 theorem phi_mixedBasicSeq_inl (p : List ℕ) (g : G) :
     phi (mixedBasicSeq S ho) p (inl g) = inl g :=
   phi_apply_of_forall_mem (fun _ hγ ↦ apply_inl_of_mem_mixedBasicSeq ho hγ g) p
 
-/-- The inverses of the automorphisms `φ_{j,p}` of a non-orientable standard quadratic equation fix
-the left side of its mixed form. -/
+/-- The inverses of the automorphisms $`\varphi_{j,p}` of a non-orientable standard quadratic
+equation fix the left side of its mixed form. -/
 @[simp]
 theorem phi_mixedBasicSeq_symm_mixedWord (p : List ℕ) :
     (phi (mixedBasicSeq S ho) p).symm (S.mixedWord ho) = S.mixedWord ho :=
   phi_symm_apply_of_forall_mem (fun _ hγ ↦ apply_mixedWord_of_mem_mixedBasicSeq ho hγ) p
 
-/-- The inverses of the automorphisms `φ_{j,p}` of a non-orientable standard quadratic equation fix
-the coefficients. -/
+/-- The inverses of the automorphisms $`\varphi_{j,p}` of a non-orientable standard quadratic
+equation fix the coefficients. -/
 @[simp]
 theorem phi_mixedBasicSeq_symm_inl (p : List ℕ) (g : G) :
     (phi (mixedBasicSeq S ho) p).symm (inl g) = inl g :=
@@ -392,50 +398,52 @@ theorem phi_mixedBasicSeq_symm_inl (p : List ℕ) (g : G) :
 
 variable {f : MulAut (GX G X)}
 
-/-- **Transport to the standard form.** If `f` carries the left side of the mixed form of a
-non-orientable standard quadratic equation `S = 1` to the left side of `S` (for example the
-elementary automorphism of `Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`), then
-`f γ f⁻¹` fixes the left side of `S` for every automorphism `γ` of the basic sequence. -/
+/-- *Transport to the standard form.* If {lean}`f` carries the left side of the mixed form of a
+non-orientable standard quadratic equation $`S = 1` to the left side of {lean}`S` (for example the
+elementary automorphism of {name}`Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`),
+then $`f \gamma f^{-1}` fixes the left side of {lean}`S` for every automorphism {lean}`γ` of the
+basic sequence. -/
 theorem conj_apply_toWord_of_mem_mixedBasicSeq (hf : f (S.mixedWord ho) = S.toWord)
     (hγ : γ ∈ mixedBasicSeq S ho) : (f * γ * f⁻¹) S.toWord = S.toWord := by
   rw [← hf, MulAut.mul_apply, MulAut.mul_apply, MulAut.inv_apply_self,
     apply_mixedWord_of_mem_mixedBasicSeq ho hγ]
 
-/-- If `f` fixes the coefficients, then so does `f γ f⁻¹` for every automorphism `γ` of the basic
-sequence of a non-orientable standard quadratic equation. -/
+/-- If {lean}`f` fixes the coefficients, then so does $`f \gamma f^{-1}` for every automorphism
+{lean}`γ` of the basic sequence of a non-orientable standard quadratic equation. -/
 theorem conj_apply_inl_of_mem_mixedBasicSeq (hf : ∀ g, f (inl g) = inl g)
     (hγ : γ ∈ mixedBasicSeq S ho) (g : G) : (f * γ * f⁻¹) (inl g) = inl g := by
   conv_lhs => rw [← hf g]
   rw [MulAut.mul_apply, MulAut.mul_apply, MulAut.inv_apply_self,
     apply_inl_of_mem_mixedBasicSeq ho hγ, hf]
 
-/-- **Transport to the standard form.** If `f` carries the left side of the mixed form of a
-non-orientable standard quadratic equation `S = 1` to the left side of `S`, then the conjugates
-`f φ_{j,p} f⁻¹` of the products `φ_{j,p}` fix the left side of `S`. -/
+/-- *Transport to the standard form.* If {lean}`f` carries the left side of the mixed form of a
+non-orientable standard quadratic equation $`S = 1` to the left side of {lean}`S`, then the
+conjugates $`f \varphi_{j,p} f^{-1}` of the products $`\varphi_{j,p}` fix the left side of
+{lean}`S`. -/
 theorem conj_phi_mixedBasicSeq_toWord (hf : f (S.mixedWord ho) = S.toWord) (p : List ℕ) :
     (f * phi (mixedBasicSeq S ho) p * f⁻¹) S.toWord = S.toWord := by
   rw [← hf, MulAut.mul_apply, MulAut.mul_apply, MulAut.inv_apply_self,
     phi_mixedBasicSeq_mixedWord]
 
-/-- If `f` fixes the coefficients, then so do the conjugates `f φ_{j,p} f⁻¹` of the products
-`φ_{j,p}` of the basic sequence of a non-orientable standard quadratic equation. -/
+/-- If {lean}`f` fixes the coefficients, then so do the conjugates $`f \varphi_{j,p} f^{-1}` of the
+products $`\varphi_{j,p}` of the basic sequence of a non-orientable standard quadratic equation. -/
 theorem conj_phi_mixedBasicSeq_inl (hf : ∀ g, f (inl g) = inl g) (p : List ℕ) (g : G) :
     (f * phi (mixedBasicSeq S ho) p * f⁻¹) (inl g) = inl g := by
   conv_lhs => rw [← hf g]
   rw [MulAut.mul_apply, MulAut.mul_apply, MulAut.inv_apply_self, phi_mixedBasicSeq_inl, hf]
 
-/-- The basic sequence of the word `S₁` of the mixed variables of genus `N`, with `m` conjugated
-coefficients, has `m + 2N - 2` terms. -/
+/-- The basic sequence of the word $`S_1` of the mixed variables of genus {lean}`N`, with {lean}`m`
+conjugated coefficients, has $`m + 2N - 2` terms. -/
 private theorem length_basicMixedWordSeq_mixed {x : Fin N → X} (hN : 0 < N)
     (inj : (Sum.elim (Sum.elim (Sum.elim (mixedFst x) (mixedSnd x)) z) (mixedSq x)).Injective) :
     (basicMixedWordSeq inj c).length = m + 2 * N - 2 := by
   rw [length_basicMixedWordSeq]
   split_ifs <;> lia
 
-/-- **The length of the basic sequence.** The basic sequence of a non-orientable standard quadratic
-equation of genus `N` with `m` conjugated coefficients has `m + 2N - 2` terms: `m + 4n + 2` for
-`N = 2n + 2` (two squares; [IFT], §7.5, `K(m, 0) = m + 2` and `K(m, n) = m + 4n + 2` for `n ≥ 1`)
-and `m + 4n` for `N = 2n + 1` (one square). -/
+/-- *The length of the basic sequence.* The basic sequence of a non-orientable standard quadratic
+equation of genus $`N` with $`m` conjugated coefficients has $`m + 2N - 2` terms: $`m + 4n + 2` for
+$`N = 2n + 2` (two squares; \[IFT\], §7.5, $`K(m, 0) = m + 2` and $`K(m, n) = m + 4n + 2` for
+$`n \ge 1`) and $`m + 4n` for $`N = 2n + 1` (one square). -/
 @[simp]
 theorem length_mixedBasicSeq : (mixedBasicSeq S ho).length = S.atomicRank + S.genus - 2 := by
   cases S with

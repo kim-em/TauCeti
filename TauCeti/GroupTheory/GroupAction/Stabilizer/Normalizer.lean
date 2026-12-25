@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
 import TauCeti.GroupTheory.GroupAction.FixedPoints
 
+set_option doc.verso true
+
 /-!
 # Normalizers from fixed points
 

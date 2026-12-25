@@ -9,53 +9,59 @@ public import Mathlib.Data.List.Sort
 public import Mathlib.Data.Set.Finite.Lattice
 public import TauCeti.Data.List.Infix
 public import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merzljakov words
 
-For two letters `a`, `b` and a list of exponents `m₁, …, m_n`, the *Merzljakov word* is the
-positive word `b a^{m₁} b a^{m₂} b ⋯ a^{m_n} b`, and its *blocks* are the subwords `b a^{m_i} b`;
-consecutive blocks overlap in one letter `b`. These words are the test values substituted for the
-universally quantified variables in the proof of Merzljakov's theorem on positive sentences of
-free groups: their blocks can be recognised inside any factorisation of the word.
+For two letters $`a`, $`b` and a list of exponents $`m_1, \ldots, m_n`, the _Merzljakov word_ is the
+positive word $`b a^{m_1} b a^{m_2} b \cdots a^{m_n} b`, and its _blocks_ are the subwords
+$`b a^{m_i} b`; consecutive blocks overlap in one letter $`b`. These words are the test values
+substituted for the universally quantified variables in the proof of Merzljakov's theorem on
+positive sentences of free groups: their blocks can be recognised inside any factorisation of the
+word.
 
 This file records the combinatorics of these words which that proof uses. Here a word is a list
-of signed letters `α × Bool` and a subword is an infix, `List.IsInfix`.
+of signed letters {forward_lean}`α × Bool` and a subword is an infix, {name}`List.IsInfix`.
 
 ## Main definitions
 
-* `FreeGroup.merzljakovBlock a b m`: the block `b a^m b`.
-* `FreeGroup.merzljakovWord a b ms`: the word `b a^{m₁} b ⋯ a^{m_n} b` with exponent list `ms`.
+* {forward_lean}`FreeGroup.merzljakovBlock a b m`: the block $`b a^m b`.
+* {forward}`FreeGroup.merzljakovWord` applied to $`a`, $`b` and $`ms`: the word
+  $`b a^{m_1} b \cdots a^{m_n} b` with exponent list $`ms`.
 
 ## Main results
 
-* `FreeGroup.isCyclicallyReduced_merzljakovWord`: a Merzljakov word is cyclically reduced.
-* `FreeGroup.append_merzljakovBlock_append_eq_merzljakovWord_iff`: for `a ≠ b`, the occurrences
-  of a block `b a^m b` in a Merzljakov word are exactly the splittings of its exponent list at an
-  entry `m`.
-* `FreeGroup.merzljakovBlock_isInfix_merzljakovWord_iff`: for `a ≠ b`, the block `b a^m b` occurs
-  in a Merzljakov word exactly when `m` is one of its exponents.
-* `FreeGroup.existsUnique_append_merzljakovBlock_append_eq`: for `a ≠ b` and pairwise distinct
-  exponents, each block occurs exactly once.
-* `FreeGroup.not_merzljakovBlock_isInfix_invRev_merzljakovWord`: no block occurs in the inverse
-  of a Merzljakov word.
-* `FreeGroup.exists_merzljakovBlock_isInfix_of_isInfix_flatten`: if a Merzljakov word with `n`
-  exponents occurs in a concatenation of at most `n` words, then one of these words contains a
+* {forward}`FreeGroup.isCyclicallyReduced_merzljakovWord`: a Merzljakov word is cyclically reduced.
+* {forward}`FreeGroup.append_merzljakovBlock_append_eq_merzljakovWord_iff`: for $`a \ne b`, the
+  occurrences of a block $`b a^m b` in a Merzljakov word are exactly the splittings of its exponent
+  list at an entry $`m`.
+* {forward}`FreeGroup.merzljakovBlock_isInfix_merzljakovWord_iff`: for $`a \ne b`, the block
+  $`b a^m b` occurs in a Merzljakov word exactly when $`m` is one of its exponents.
+* {forward}`FreeGroup.existsUnique_append_merzljakovBlock_append_eq`: for $`a \ne b` and pairwise
+  distinct exponents, each block occurs exactly once.
+* {forward}`FreeGroup.not_merzljakovBlock_isInfix_invRev_merzljakovWord`: no block occurs in the
+  inverse of a Merzljakov word.
+* {forward}`FreeGroup.exists_merzljakovBlock_isInfix_of_isInfix_flatten`: if a Merzljakov word with
+  $`n` exponents occurs in a concatenation of at most $`n` words, then one of these words contains a
   whole block.
-* `FreeGroup.subsingleton_not_isUnsplit_merzljakovBlock_or_invRev_pair`,
-  `FreeGroup.exists_mem_forall_isUnsplit_merzljakovBlock`: over distinct letters `a ≠ b`, a single
-  cut point between two words splits `b a^m b` or `b⁻¹ a^{-m} b⁻¹` for at most one exponent `m`,
-  so a duplicate-free list with more exponents than the total number of cuts across a family of
-  factorisations contains an exponent whose block and inverse block are unsplit in every member.
-* `FreeGroup.exists_sortedLT_forall_not_merzljakovBlock_isInfix`: for finitely many given words
-  and every `n` there are `n` strictly increasing exponents none of whose blocks occurs in a
+* {forward}`FreeGroup.subsingleton_not_isUnsplit_merzljakovBlock_or_invRev_pair`,
+  {forward}`FreeGroup.exists_mem_forall_isUnsplit_merzljakovBlock`: over distinct letters
+  $`a \ne b`, a single cut point between two words splits $`b a^m b` or $`b^{-1} a^{-m} b^{-1}` for
+  at most one exponent $`m`, so a duplicate-free list with more exponents than the total number of
+  cuts across a family of factorisations contains an exponent whose block and inverse block are
+  unsplit in every member.
+* {forward}`FreeGroup.exists_sortedLT_forall_not_merzljakovBlock_isInfix`: for finitely many given
+  words and every $`n` there are $`n` strictly increasing exponents none of whose blocks occurs in a
   given word.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), 1–203, Section 4.4, proof of Merzljakov's Theorem.
-* Yu. I. Merzljakov, *Positive formulae on free groups*, Algebra i Logika 5 (1966), 25–42.
+* Yu. I. Merzljakov, _Positive formulae on free groups_, Algebra i Logika 5 (1966), 25–42.
 -/
 
 public section
@@ -66,62 +72,64 @@ open List
 
 variable {α : Type*} {a b : α} {m : ℕ} {ms : List ℕ}
 
-/-- The block `b a^m b`, as a positive word. -/
+/-- The block $`b a^m b`, as a positive word. -/
 def merzljakovBlock (a b : α) (m : ℕ) : List (α × Bool) :=
   (b, true) :: (replicate m (a, true) ++ [(b, true)])
 
-/-- The Merzljakov word `b a^{m₁} b a^{m₂} b ⋯ a^{m_n} b` with exponent list
-`ms = [m₁, …, m_n]`, as a positive word. For the empty exponent list it is the letter `b`. -/
+/-- The Merzljakov word $`b a^{m_1} b a^{m_2} b \cdots a^{m_n} b` with exponent list
+$`ms = [m_1, \ldots, m_n]`, as a positive word. For the empty exponent list it is the letter
+{lean}`b`. -/
 def merzljakovWord (a b : α) (ms : List ℕ) : List (α × Bool) :=
   (b, true) :: ms.flatMap fun m ↦ replicate m (a, true) ++ [(b, true)]
 
-/-- The block `b a^m b` consists of the letter `b`, then `m` letters `a`, then the letter `b`. -/
+/-- The block $`b a^m b` consists of the letter {lean}`b`, then {lean}`m` letters {lean}`a`, then
+the letter {lean}`b`. -/
 theorem merzljakovBlock_eq (a b : α) (m : ℕ) :
     merzljakovBlock a b m = (b, true) :: (replicate m (a, true) ++ [(b, true)]) :=
   (rfl)
 
-/-- The Merzljakov word with no exponents is the letter `b`. -/
+/-- The Merzljakov word with no exponents is the letter {lean}`b`. -/
 @[simp]
 theorem merzljakovWord_nil (a b : α) : merzljakovWord a b [] = [(b, true)] :=
   (rfl)
 
-/-- A Merzljakov word with first exponent `m` is `b a^m` followed by the Merzljakov word of the
-remaining exponents. -/
+/-- A Merzljakov word with first exponent {lean}`m` is $`b a^m` followed by the Merzljakov word of
+the remaining exponents. -/
 theorem merzljakovWord_cons (a b : α) (m : ℕ) (ms : List ℕ) :
     merzljakovWord a b (m :: ms) =
       (b, true) :: (replicate m (a, true) ++ merzljakovWord a b ms) := by
   simp [merzljakovWord]
 
-/-- The Merzljakov word with a single exponent `m` is the block `b a^m b`. -/
+/-- The Merzljakov word with a single exponent {lean}`m` is the block $`b a^m b`. -/
 @[simp]
 theorem merzljakovWord_singleton (a b : α) (m : ℕ) :
     merzljakovWord a b [m] = merzljakovBlock a b m := by
   simp [merzljakovWord, merzljakovBlock]
 
-/-- Splitting the exponent list at an entry `m` splits the Merzljakov word into the Merzljakov
-words of the two parts, joined by `a^m`. -/
+/-- Splitting the exponent list at an entry {lean}`m` splits the Merzljakov word into the Merzljakov
+words of the two parts, joined by $`a^m`. -/
 theorem merzljakovWord_append_cons (a b : α) (ms₁ : List ℕ) (m : ℕ) (ms₂ : List ℕ) :
     merzljakovWord a b (ms₁ ++ m :: ms₂) =
       merzljakovWord a b ms₁ ++ (replicate m (a, true) ++ merzljakovWord a b ms₂) := by
   simp [merzljakovWord]
 
-/-- A Merzljakov word begins with the letter `b`. -/
+/-- A Merzljakov word begins with the letter {lean}`b`. -/
 @[simp]
 theorem head?_merzljakovWord (a b : α) (ms : List ℕ) :
     (merzljakovWord a b ms).head? = some (b, true) :=
   (rfl)
 
-/-- The block `b a^m b` has `m + 2` letters. -/
+/-- The block $`b a^m b` has $`m + 2` letters. -/
 @[simp]
 theorem length_merzljakovBlock (a b : α) (m : ℕ) : (merzljakovBlock a b m).length = m + 2 := by
   simp [merzljakovBlock]
 
-/-- The formal inverse of the block `b a^m b` is `b⁻¹ a^{-m} b⁻¹`. -/
+/-- The formal inverse of the block $`b a^m b` is $`b^{-1} a^{-m} b^{-1}`. -/
 theorem invRev_merzljakovBlock (a b : α) (m : ℕ) :
     invRev (merzljakovBlock a b m) = (b, false) :: (replicate m (a, false) ++ [(b, false)]) := by
   simp [invRev, merzljakovBlock_eq]
 
-/-- Mapping the generators of the block `b a^m b` gives the block of the mapped generators. -/
+/-- Mapping the generators of the block $`b a^m b` gives the block of the mapped generators. -/
 @[simp]
 theorem map_prodMap_merzljakovBlock {β : Type*} (f : α → β) (a b : α) (m : ℕ) :
     (merzljakovBlock a b m).map (Prod.map f id) = merzljakovBlock (f a) (f b) m := by
@@ -136,7 +144,7 @@ theorem map_prodMap_merzljakovWord {β : Type*} (f : α → β) (a b : α) (ms :
   | nil => rfl
   | cons m ms ih => simp [merzljakovWord_cons, ih]
 
-/-- Every letter of the block `b a^m b` has generator `a` or `b`. -/
+/-- Every letter of the block $`b a^m b` has generator {lean}`a` or {lean}`b`. -/
 theorem fst_eq_or_eq_of_mem_merzljakovBlock {c : α × Bool} (hc : c ∈ merzljakovBlock a b m) :
     c.1 = a ∨ c.1 = b := by
   rcases mem_cons.1 hc with rfl | hc
@@ -145,7 +153,8 @@ theorem fst_eq_or_eq_of_mem_merzljakovBlock {c : α × Bool} (hc : c ∈ merzlja
     · exact .inl (congrArg Prod.fst (eq_of_mem_replicate hc))
     · exact .inr (congrArg Prod.fst (mem_singleton.1 hc))
 
-/-- The Merzljakov word with exponents `m₁, …, m_n` has `m₁ + ⋯ + m_n + n + 1` letters. -/
+/-- The Merzljakov word with exponents $`m_1, \ldots, m_n` has $`m_1 + \cdots + m_n + n + 1`
+letters. -/
 @[simp]
 theorem length_merzljakovWord (a b : α) (ms : List ℕ) :
     (merzljakovWord a b ms).length = ms.sum + ms.length + 1 := by
@@ -183,8 +192,8 @@ theorem reduce_merzljakovWord [DecidableEq α] (a b : α) (ms : List ℕ) :
     reduce (merzljakovWord a b ms) = merzljakovWord a b ms :=
   (isReduced_merzljakovWord a b ms).reduce_eq
 
-/-- The Merzljakov word with exponents `m₁, …, m_n` represents the element
-`b a^{m₁} b ⋯ a^{m_n} b` of the free group. -/
+/-- The Merzljakov word with exponents $`m_1, \ldots, m_n` represents the element
+$`b a^{m_1} b \cdots a^{m_n} b` of the free group. -/
 theorem mk_merzljakovWord (a b : α) (ms : List ℕ) :
     mk (merzljakovWord a b ms) = of b * (ms.map fun m ↦ of a ^ m * of b).prod := by
   induction ms with
@@ -230,10 +239,11 @@ private theorem exists_of_append_merzljakovBlock_append_eq (hab : a ≠ b) :
       (ms := ms) (s := s') (by simpa [merzljakovBlock_eq] using h')
     exact ⟨k :: ms₁, ms₂, rfl, by simp [merzljakovWord_cons, ← h₁], h₂⟩
 
-/-- The occurrences of the block `b a^m b` in a Merzljakov word over distinct letters `a ≠ b` are
-exactly the splittings of its exponent list at an entry `m`: the part of the word before the
-occurrence, followed by `b`, is the Merzljakov word of the exponents before that entry, and `b`
-followed by the part after the occurrence is the Merzljakov word of the exponents after it. -/
+/-- The occurrences of the block $`b a^m b` in a Merzljakov word over distinct letters $`a \ne b`
+are exactly the splittings of its exponent list at an entry {lean}`m`: the part of the word before
+the occurrence, followed by {lean}`b`, is the Merzljakov word of the exponents before that entry,
+and {lean}`b` followed by the part after the occurrence is the Merzljakov word of the exponents
+after it. -/
 theorem append_merzljakovBlock_append_eq_merzljakovWord_iff (hab : a ≠ b) :
     s ++ merzljakovBlock a b m ++ t = merzljakovWord a b ms ↔
       ∃ ms₁ ms₂, ms = ms₁ ++ m :: ms₂ ∧ s ++ [(b, true)] = merzljakovWord a b ms₁ ∧
@@ -242,7 +252,7 @@ theorem append_merzljakovBlock_append_eq_merzljakovWord_iff (hab : a ≠ b) :
   rintro ⟨ms₁, ms₂, rfl, h₁, h₂⟩
   simp [merzljakovWord_append_cons, ← h₁, ← h₂, merzljakovBlock_eq]
 
-/-- Each block `b a^m b` with `m` among the exponents occurs in the Merzljakov word. -/
+/-- Each block $`b a^m b` with {lean}`m` among the exponents occurs in the Merzljakov word. -/
 theorem merzljakovBlock_isInfix_merzljakovWord (a b : α) (hm : m ∈ ms) :
     merzljakovBlock a b m <:+: merzljakovWord a b ms := by
   induction ms with
@@ -253,8 +263,8 @@ theorem merzljakovBlock_isInfix_merzljakovWord (a b : α) (hm : m ∈ ms) :
     · exact ⟨[], tl, by simp [merzljakovWord_cons, merzljakovBlock_eq, htl]⟩
     · exact (ih hm).trans ⟨(b, true) :: replicate k (a, true), [], by simp [merzljakovWord_cons]⟩
 
-/-- Over distinct letters `a ≠ b`, the block `b a^m b` occurs in a Merzljakov word exactly when
-`m` is one of its exponents. -/
+/-- Over distinct letters $`a \ne b`, the block $`b a^m b` occurs in a Merzljakov word exactly when
+{lean}`m` is one of its exponents. -/
 @[simp]
 theorem merzljakovBlock_isInfix_merzljakovWord_iff (hab : a ≠ b) :
     merzljakovBlock a b m <:+: merzljakovWord a b ms ↔ m ∈ ms := by
@@ -263,8 +273,8 @@ theorem merzljakovBlock_isInfix_merzljakovWord_iff (hab : a ≠ b) :
   obtain ⟨ms₁, ms₂, rfl, -, -⟩ := (append_merzljakovBlock_append_eq_merzljakovWord_iff hab).1 h
   simp
 
-/-- In a Merzljakov word over distinct letters `a ≠ b` with pairwise distinct exponents, two
-occurrences of a block `b a^m b` begin at the same position. -/
+/-- In a Merzljakov word over distinct letters $`a \ne b` with pairwise distinct exponents, two
+occurrences of a block $`b a^m b` begin at the same position. -/
 theorem eq_of_append_merzljakovBlock_append_eq_merzljakovWord (hab : a ≠ b) (hms : ms.Nodup)
     {s' t' : List (α × Bool)} (h : s ++ merzljakovBlock a b m ++ t = merzljakovWord a b ms)
     (h' : s' ++ merzljakovBlock a b m ++ t' = merzljakovWord a b ms) : s = s' := by
@@ -275,8 +285,8 @@ theorem eq_of_append_merzljakovBlock_append_eq_merzljakovWord (hab : a ≠ b) (h
   obtain ⟨rfl, -, -⟩ := (append_cons_inj_of_notMem hm.1 hm.2).1 e
   exact append_cancel_right (h₁.trans h₁'.symm)
 
-/-- In a Merzljakov word over distinct letters `a ≠ b` with pairwise distinct exponents, each
-block `b a^m b` with `m` among the exponents occurs exactly once. -/
+/-- In a Merzljakov word over distinct letters $`a \ne b` with pairwise distinct exponents, each
+block $`b a^m b` with {lean}`m` among the exponents occurs exactly once. -/
 theorem existsUnique_append_merzljakovBlock_append_eq (hab : a ≠ b) (hms : ms.Nodup)
     (hm : m ∈ ms) :
     ∃! p : List (α × Bool) × List (α × Bool),
@@ -287,7 +297,7 @@ theorem existsUnique_append_merzljakovBlock_append_eq (hab : a ≠ b) (hms : ms.
   obtain rfl := eq_of_append_merzljakovBlock_append_eq_merzljakovWord hab hms h h'
   simpa using (append_cancel_left (h'.trans h.symm))
 
-/-- No block `b a^m b` occurs in the formal inverse of a Merzljakov word. -/
+/-- No block $`b a^m b` occurs in the formal inverse of a Merzljakov word. -/
 @[simp]
 theorem not_merzljakovBlock_isInfix_invRev_merzljakovWord (a b : α) (m : ℕ) (ms : List ℕ) :
     ¬ merzljakovBlock a b m <:+: invRev (merzljakovWord a b ms) := by
@@ -297,7 +307,7 @@ theorem not_merzljakovBlock_isInfix_invRev_merzljakovWord (a b : α) (m : ℕ) (
     simpa [invRev] using hb
   simp [snd_eq_true_of_mem_merzljakovWord hx] at hxb
 
-/-- The formal inverse of a block `b a^m b` does not occur in a Merzljakov word. -/
+/-- The formal inverse of a block $`b a^m b` does not occur in a Merzljakov word. -/
 @[simp]
 theorem not_invRev_merzljakovBlock_isInfix_merzljakovWord (a b : α) (m : ℕ) (ms : List ℕ) :
     ¬ invRev (merzljakovBlock a b m) <:+: merzljakovWord a b ms := by
@@ -336,9 +346,9 @@ private theorem exists_merzljakovBlock_isInfix_of_append_eq_flatten {s : List (�
         exact ⟨k, mem_cons_self, u, mem_cons_self, p, c, by simp [hc, merzljakovBlock_eq]⟩
     · exact ih c (by simpa using hc'.symm)
 
-/-- If a Merzljakov word with `n` exponents occurs in the concatenation of at most `n` words,
-then one of these words contains a whole block `b a^m b` of the Merzljakov word: the `n` blocks
-overlap only in single letters, so each of the fewer than `n` cuts between consecutive words
+/-- If a Merzljakov word with $`n` exponents occurs in the concatenation of at most $`n` words,
+then one of these words contains a whole block $`b a^m b` of the Merzljakov word: the $`n` blocks
+overlap only in single letters, so each of the fewer than $`n` cuts between consecutive words
 destroys at most one block. -/
 theorem exists_merzljakovBlock_isInfix_of_isInfix_flatten {L : List (List (α × Bool))}
     (h : merzljakovWord a b ms <:+: L.flatten) (hL : L.length ≤ ms.length) :
@@ -346,8 +356,8 @@ theorem exists_merzljakovBlock_isInfix_of_isInfix_flatten {L : List (List (α ×
   obtain ⟨p, s, h⟩ := h
   exact exists_merzljakovBlock_isInfix_of_append_eq_flatten L h hL
 
-/-- If `[u, v]` splits an occurrence of the block `b a^m b`, then `u` ends with `b a^d` and `v`
-begins with `a^{d'} b` for some `d + d' = m`. -/
+/-- If $`[u, v]` splits an occurrence of the block $`b a^m b`, then {lean}`u` ends with $`b a^d` and
+{lean}`v` begins with $`a^{d'} b` for some $`d + d' = m`. -/
 private theorem exists_eq_of_not_isUnsplit_merzljakovBlock_pair {u v : List (α × Bool)}
     (h : ¬ (merzljakovBlock a b m).IsUnsplit [u, v]) :
     ∃ s t d d', d + d' = m ∧ u = s ++ (b, true) :: replicate d (a, true) ∧
@@ -392,10 +402,10 @@ private theorem eq_of_not_isUnsplit_merzljakovBlock_pair (hab : a ≠ b) {u v : 
   simp only [length_replicate] at hle₁ hle₂ hle₁' hle₂'
   omega
 
-/-- Over distinct letters `a ≠ b`, at most one exponent `m` has its block `b a^m b` or its formal
-inverse `b⁻¹ a^{-m} b⁻¹` split by a two-word factorisation `[u, v]`: `u` ends with a positive
-letter in the first case and a negative letter in the second, and the runs of `a^{±1}` adjacent to
-the cut determine `m`. -/
+/-- Over distinct letters $`a \ne b`, at most one exponent $`m` has its block $`b a^m b` or its
+formal inverse $`b^{-1} a^{-m} b^{-1}` split by a two-word factorisation $`[u, v]`: {lean}`u` ends
+with a positive letter in the first case and a negative letter in the second, and the runs of
+$`a^{\pm1}` adjacent to the cut determine $`m`. -/
 theorem subsingleton_not_isUnsplit_merzljakovBlock_or_invRev_pair (hab : a ≠ b)
     (u v : List (α × Bool)) :
     {m : ℕ | ¬ (merzljakovBlock a b m).IsUnsplit [u, v] ∨
@@ -455,9 +465,10 @@ private theorem exists_list_not_isUnsplit_list (hab : a ≠ b)
     rcases mem_cons.1 hM with rfl | hM
     exacts [.inl (h₁ m hm), .inr (h₂ m ⟨M, hM, hm⟩)]
 
-/-- Over distinct letters `a ≠ b`, a duplicate-free list `ms` with strictly more exponents than the
-total number of cut points across a family `Ls` of factorisations contains an exponent `m` whose
-block `b a^m b` and formal inverse `b⁻¹ a^{-m} b⁻¹` are unsplit in every factorisation of `Ls`. -/
+/-- Over distinct letters $`a \ne b`, a duplicate-free list {lean}`ms` with strictly more exponents
+than the total number of cut points across a family {lean}`Ls` of factorisations contains an
+exponent $`m` whose block $`b a^m b` and formal inverse $`b^{-1} a^{-m} b^{-1}` are unsplit in every
+factorisation of {lean}`Ls`. -/
 theorem exists_mem_forall_isUnsplit_merzljakovBlock (hab : a ≠ b)
     {Ls : List (List (List (α × Bool)))} {ms : List ℕ} (hms : ms.Nodup)
     (hlen : (Ls.map fun L ↦ L.length - 1).sum < ms.length) :
@@ -478,9 +489,9 @@ example : ¬ (merzljakovBlock a b 0).IsUnsplit [[(b, true)], [(b, true)]] := fun
 
 end Factorisations
 
-/-- For finitely many given words and every `n` there are `n` strictly increasing exponents such
-that no block `b a^m b` of the corresponding Merzljakov word occurs in a given word: it suffices
-to take the exponents at least as large as the lengths of the given words. -/
+/-- For finitely many given words and every {lean}`n` there are {lean}`n` strictly increasing
+exponents such that no block $`b a^m b` of the corresponding Merzljakov word occurs in a given word:
+it suffices to take the exponents at least as large as the lengths of the given words. -/
 theorem exists_sortedLT_forall_not_merzljakovBlock_isInfix (a b : α) (n : ℕ)
     {S : Set (List (α × Bool))} (hS : S.Finite) :
     ∃ ms : List ℕ, ms.length = n ∧ ms.SortedLT ∧

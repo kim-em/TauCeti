@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Group.ProperPower
 import TauCeti.Computability.Primrec.List
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Word
 
+set_option doc.verso true
+
 /-!
 # Primitive-recursive proper-power membership
 
@@ -17,14 +19,14 @@ Proper-power membership is primitive recursive on signed-letter lists over any p
 encodable alphabet, including unreduced inputs. No encoding of free-group elements is needed.
 
 The test searches, as in the bounded word criterion
-`FreeGroup.isProperPower_mk_iff_exists_bounded_replicate`, for a conjugating prefix, a repeating
-block immediately after it, and an exponent. All three lengths are bounded by the reduced input
-length. The identity is treated separately, since it is a proper power but has no nonempty
+{name}`FreeGroup.isProperPower_mk_iff_exists_bounded_replicate`, for a conjugating prefix, a
+repeating block immediately after it, and an exponent. All three lengths are bounded by the reduced
+input length. The identity is treated separately, since it is a proper power but has no nonempty
 repeating block. This supplies a finite-word test suitable for coding equations and maximal-root
 data.
 
 The mathematical background is the cyclic reduction and power normal form in Lyndon and Schupp,
-*Combinatorial Group Theory*, Chapter I. No second cyclic-reduction procedure is introduced.
+_Combinatorial Group Theory_, Chapter I. No second cyclic-reduction procedure is introduced.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace FreeGroup
 
 variable {α : Type*}
 
-/-- The relation saying that a word is a conjugate of a block repeated `n ≥ 2` times, with
+/-- The relation saying that a word is a conjugate of a block repeated $`n \ge 2` times, with
 the conjugator and block given by two lengths, is primitive recursive. Once all three indices
 are fixed, the test uses only primitive-recursive list operations. -/
 private theorem primrecRel_repeatedBlock [Primcodable α] :

@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal syllable lists for free groups
 
-A syllable list `[(x₁, e₁), …, (x_k, e_k)]` represents the free group element
-`syllableProd s = x₁ ^ e₁ ⋯ x_k ^ e_k`; it is `IsSyllableNormal` when every exponent is nonzero
-and consecutive generators are distinct. `exists_isSyllableNormal` writes any free group element
-as the product of a normal syllable list.
+A syllable list $`[(x_1, e_1), \ldots, (x_k, e_k)]` represents the free group element
+$`\operatorname{syllableProd}(s) = x_1^{e_1} \cdots x_k^{e_k}`; it is
+{forward (full := FreeGroup.IsSyllableNormal)}`IsSyllableNormal` when every exponent is nonzero and
+consecutive generators are distinct.
+{forward (full := FreeGroup.exists_isSyllableNormal)}`exists_isSyllableNormal` writes any free group
+element as the product of a normal syllable list.
 -/
 
 public section
@@ -24,7 +29,7 @@ variable {X : Type*}
 
 section Syllables
 
-/-- The product `x₁ ^ e₁ ⋯ x_k ^ e_k` of a list of syllables. -/
+/-- The product $`x_1^{e_1} \cdots x_k^{e_k}` of a list of syllables. -/
 def syllableProd (s : List (X × ℤ)) : FreeGroup X :=
   (s.map fun a ↦ of a.1 ^ a.2).prod
 

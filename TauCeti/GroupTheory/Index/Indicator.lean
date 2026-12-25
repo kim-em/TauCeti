@@ -15,17 +15,20 @@ import Mathlib.Data.Nat.Prime.Basic
 import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
 import TauCeti.GroupTheory.QuotientGroup.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign indicator of a subgroup
 
-For a subgroup `H` of a group `G`, its sign indicator is the function which is `1` on `H` and
-`-1` off `H`.  This function is multiplicative exactly when the index of `H` divides two.  For a
+For a subgroup $`H` of a group $`G`, its sign indicator is the function which is $`1` on $`H` and
+$`-1` off $`H`.  This function is multiplicative exactly when the index of $`H` divides two.  For a
 finite quotient, this is the familiar criterion that the index is at most two.
 
 The divisibility formulation is the unrestricted one because Mathlib defines the index of an
 infinite-index subgroup to be zero.  It therefore excludes infinite index without an additional
-finiteness assumption, while the numerical bound `H.index ≤ 2` does not.
+finiteness assumption, while the numerical bound $`[G : H] \le 2` does not.
 
 This elementary character packages the last group-theoretic step in arguments where a subgroup
 is proved to have index two.  In particular, it turns a norm subgroup of index two into the
@@ -33,21 +36,21 @@ sign-valued character used to prove bimultiplicativity of the Hilbert symbol.
 
 ## Main declarations
 
-* `Subgroup.signIndicator`: the function equal to `1` on a subgroup and `-1` off it.
-* `Subgroup.signIndicator_mul_iff_index_dvd_two`: the unrestricted multiplicativity
+* {forward}`Subgroup.signIndicator`: the function equal to $`1` on a subgroup and $`-1` off it.
+* {forward}`Subgroup.signIndicator_mul_iff_index_dvd_two`: the unrestricted multiplicativity
   criterion.
-* `Subgroup.signIndicator_mul_iff_index_le_two`: the finite-index form of the criterion.
-* `Subgroup.signIndicatorHom`: the resulting homomorphism when the index divides two.
-* `Subgroup.quotientSign`: the sign of the permutation action of `G` on `G ⧸ H` for a
-  finite-index subgroup `H`, with `Subgroup.quotientSign_apply` (it is `Equiv.Perm.sign` of
-  `MulAction.toPermHom G (G ⧸ H) g` for any instances), `Subgroup.quotientSign_apply_of_mem` (it
-  is `1` on a normal `H`) and `Subgroup.quotientSign_apply_of_notMem_of_index_prime` (it is
-  `(-1) ^ (l - 1)` off a normal `H` of prime index `l`, where `G` permutes the `l` cosets in a
-  single cycle).
+* {forward}`Subgroup.signIndicator_mul_iff_index_le_two`: the finite-index form of the criterion.
+* {forward}`Subgroup.signIndicatorHom`: the resulting homomorphism when the index divides two.
+* {forward}`Subgroup.quotientSign`: the sign of the permutation action of $`G` on $`G / H` for a
+  finite-index subgroup $`H`, with {forward}`Subgroup.quotientSign_apply` (it is
+  {name}`Equiv.Perm.sign` of {name}`MulAction.toPermHom` applied to $`G`, $`G / H` and $`g` for any
+  instances), {forward}`Subgroup.quotientSign_apply_of_mem` (it is $`1` on a normal $`H`) and
+  {forward}`Subgroup.quotientSign_apply_of_notMem_of_index_prime` (it is $`(-1)^{l - 1}` off a
+  normal $`H` of prime index $`l`, where $`G` permutes the $`l` cosets in a single cycle).
 
 ## References
 
-* Mathlib's `Subgroup.mul_mem_iff_of_index_two` and `Subgroup.index_ker` provide the two
+* Mathlib's {name}`Subgroup.mul_mem_iff_of_index_two` and {name}`Subgroup.index_ker` provide the two
   directions of the multiplicativity criterion.
 -/
 
@@ -58,38 +61,38 @@ namespace Subgroup
 variable {G : Type*} [Group G]
 
 open scoped Classical in
-/-- The sign indicator of a subgroup: it is `1` on the subgroup and `-1` off it. -/
+/-- The sign indicator of a subgroup: it is $`1` on the subgroup and $`-1` off it. -/
 noncomputable def signIndicator (H : Subgroup G) (x : G) : ℤˣ :=
   (H : Set G)ᶜ.mulIndicator (fun _ ↦ (-1 : ℤˣ)) x
 
-/-- The sign indicator is `1` on its subgroup. -/
+/-- The sign indicator is $`1` on its subgroup. -/
 @[simp]
 theorem signIndicator_of_mem (H : Subgroup G) {x : G} (hx : x ∈ H) :
     H.signIndicator x = 1 := by
   simp [signIndicator, hx]
 
-/-- The sign indicator is `-1` outside its subgroup. -/
+/-- The sign indicator is $`-1` outside its subgroup. -/
 @[simp]
 theorem signIndicator_of_notMem (H : Subgroup G) {x : G} (hx : x ∉ H) :
     H.signIndicator x = -1 := by
   simp [signIndicator, hx]
 
-/-- The sign indicator detects membership by taking the value `1`. -/
+/-- The sign indicator detects membership by taking the value $`1`. -/
 @[simp]
 theorem signIndicator_eq_one_iff (H : Subgroup G) {x : G} :
     H.signIndicator x = 1 ↔ x ∈ H := by
   by_cases hx : x ∈ H <;> simp [hx, Units.ext_iff]
 
-/-- The sign indicator detects nonmembership by taking the value `-1`. -/
+/-- The sign indicator detects nonmembership by taking the value $`-1`. -/
 @[simp]
 theorem signIndicator_eq_neg_one_iff (H : Subgroup G) {x : G} :
     H.signIndicator x = -1 ↔ x ∉ H := by
   by_cases hx : x ∈ H <;> simp [hx, Units.ext_iff]
 
-/-- **The sign indicator is multiplicative exactly when the subgroup index divides two.**
+/-- *The sign indicator is multiplicative exactly when the subgroup index divides two.*
 
 This is the version without a finiteness assumption.  The divisibility condition is essential:
-Mathlib records an infinite index as zero, which satisfies `H.index ≤ 2` but does not divide
+Mathlib records an infinite index as zero, which satisfies {lean}`H.index ≤ 2` but does not divide
 two. -/
 theorem signIndicator_mul_iff_index_dvd_two (H : Subgroup G) :
     (∀ x y : G, H.signIndicator (x * y) = H.signIndicator x * H.signIndicator y) ↔
@@ -157,22 +160,24 @@ theorem signIndicatorHom_surjective_iff_index_eq_two (H : Subgroup G)
   rw [H.signIndicatorHom_surjective_iff hindex, Ne, ← index_eq_one]
   rcases (Nat.dvd_prime Nat.prime_two).mp hindex with hindex | hindex <;> simp [hindex]
 
-/-- **The sign of the coset action.** For a finite-index subgroup `H ≤ G`, the sign of the
-permutation by which `g` acts on the cosets `G ⧸ H`. -/
+/-- *The sign of the coset action.* For a finite-index subgroup $`H \le G`, the sign of the
+permutation by which $`g` acts on the cosets $`G / H`. -/
 noncomputable def quotientSign (H : Subgroup G) [H.FiniteIndex] : G →* ℤˣ :=
   letI := H.fintypeQuotientOfFiniteIndex
   letI := Classical.decEq (G ⧸ H)
   Equiv.Perm.sign.comp (MulAction.toPermHom G (G ⧸ H))
 
-/-- The sign of the coset action is the sign of the permutation `MulAction.toPermHom G (G ⧸ H) g`
-of the cosets, for any choice of `Fintype` and `DecidableEq` instances on `G ⧸ H`. -/
+/-- The sign of the coset action is the sign of the permutation
+{lean}`MulAction.toPermHom G (G ⧸ H) g` of the cosets, for any choice of {name}`Fintype` and
+{name}`DecidableEq` instances on $`G / H`. -/
 theorem quotientSign_apply (H : Subgroup G) [H.FiniteIndex] [Fintype (G ⧸ H)]
     [DecidableEq (G ⧸ H)] (g : G) :
     H.quotientSign g = Equiv.Perm.sign (MulAction.toPermHom G (G ⧸ H) g) := by
   rw [quotientSign, MonoidHom.comp_apply]
   congr <;> exact Subsingleton.elim _ _
 
-/-- The sign of the coset action is `1` on a normal subgroup, which acts trivially on the cosets. -/
+/-- The sign of the coset action is $`1` on a normal subgroup, which acts trivially on the cosets.
+-/
 @[simp]
 theorem quotientSign_apply_of_mem (H : Subgroup G) [H.Normal] [H.FiniteIndex] {g : G}
     (hg : g ∈ H) : H.quotientSign g = 1 := by
@@ -182,8 +187,8 @@ theorem quotientSign_apply_of_mem (H : Subgroup G) [H.Normal] [H.FiniteIndex] {g
     Equiv.ext fun q ↦ TauCeti.smul_quotient_eq_self_of_mem hg q
   rw [quotientSign_apply, h1, map_one]
 
-/-- Off a normal subgroup `H` of prime index `l`, the sign of the coset action is `(-1) ^ (l - 1)`:
-the element permutes the `l` cosets in a single cycle. -/
+/-- Off a normal subgroup {lean}`H` of prime index {lean}`l`, the sign of the coset action is
+$`(-1)^{l - 1}`: the element permutes the {lean}`l` cosets in a single cycle. -/
 theorem quotientSign_apply_of_notMem_of_index_prime (H : Subgroup G) [H.Normal] [H.FiniteIndex]
     {l : ℕ} (hl : l.Prime) (hH : H.index = l) {g : G} (hg : g ∉ H) :
     H.quotientSign g = (-1) ^ (l - 1) := by

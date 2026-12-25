@@ -6,65 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GraphOfGroups.AGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparing the subgroups represented by two `𝔸`-graphs
+# Comparing the subgroups represented by two $`\mathbb{A}`-graphs
 
-Let `B` and `B'` be two `𝔸`-graphs with base vertices of type `v₀`, and let `φ : B → B'` be a
-type-preserving graph morphism respecting the base vertices. Suppose that the labels of `B` are
-those of `B'` up to the vertex groups of `B'` and up to a conjugation: there are elements
-`g_z ∈ A_[z]` such that
+Let $`B` and $`B'` be two $`\mathbb{A}`-graphs with base vertices of type $`v_0`, and let
+$`\varphi : B \to B'` be a type-preserving graph morphism respecting the base vertices. Suppose that
+the labels of $`B` are those of $`B'` up to the vertex groups of $`B'` and up to a conjugation:
+there are elements $`g_z \in A_z` such that
 
-* `g_z B_z g_z⁻¹ ≤ B'_{φ(z)}` for every vertex `z` of `B`, and
-* `f_α = g_{o(f)}⁻¹ b' φ(f)_α` with `b' ∈ B'_{φ(o(f))}` for every dart `f` of `B`.
+* $`g_z B_z g_z^{-1} \le B'_{\varphi(z)}` for every vertex $`z` of $`B`, and
+* $`f_{\alpha} = g_{o(f)}^{-1} b' \varphi(f)_{\alpha}` with $`b' \in B'_{\varphi(o(f))}` for every
+  dart $`f` of $`B`.
 
-Then every `𝔹`-path `p` from `u₀` to `z` lifts to a `𝔹'`-path from `u₀'` to `φ(z)` reading
-`g_{u₀} μ(p) g_z⁻¹` up to homotopy, so that `g_{u₀} L(B, u₀) g_{u₀}⁻¹ ≤ L(B', u₀')`. When moreover
-`g_{u₀}` normalizes `L(B', u₀')`, for instance when `g_{u₀} ∈ B'_{u₀'}` or `g_{u₀} = 1`, this is an
-inclusion `L(B, u₀) ≤ L(B', u₀')`.
-This inclusion generalises the consequence `im ν ≤ im ν'` of the factorisation `ν = ν' ∘ γ` in
-Kapovich, Weidmann and Myasnikov, Proposition 4.15, given there for a folding map with equal labels
-and `g = 1`; the generalisation applies to the auxiliary moves A0 and A2 as well, which change only
-the vertex groups and the labels.
+Then every $`\mathbb{B}`-path $`p` from $`u_0` to $`z` lifts to a $`\mathbb{B}'`-path from $`u_0'`
+to $`\varphi(z)` reading $`g_{u_0} \mu(p) g_z^{-1}` up to homotopy, so that
+$`g_{u_0} L(B, u_0) g_{u_0}^{-1} \le L(B', u_0')`. When moreover $`g_{u_0}` normalizes
+$`L(B', u_0')`, for instance when $`g_{u_0} \in B'_{u_0'}` or $`g_{u_0} = 1`, this is an inclusion
+$`L(B, u_0) \le L(B', u_0')`. This inclusion generalises the consequence $`im \nu \le im \nu'` of
+the factorisation $`\nu = \nu' \circ \gamma` in Kapovich, Weidmann and Myasnikov, Proposition 4.15,
+given there for a folding map with equal labels and $`g = 1`; the generalisation applies to the
+auxiliary moves A0 and A2 as well, which change only the vertex groups and the labels.
 
-In the other direction, the vertex groups `B_z` may be enlarged without changing `L(B, u₀)` by
-elements of `A_[z]` read along closed `𝔹`-paths at `z`, as a fold does at the vertex where it closes
-a cycle.
+In the other direction, the vertex groups $`B_z` may be enlarged without changing $`L(B, u_0)` by
+elements of $`A_z` read along closed $`\mathbb{B}`-paths at $`z`, as a fold does at the vertex where
+it closes a cycle.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.AGraph.loopSubgroup`: the subgroup of `A_[z]` read along the closed
-  `𝔹`-paths at a vertex `z`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.loopSubgroup`: the subgroup of $`A_z` read along the closed
+  $`\mathbb{B}`-paths at a vertex $`z`.
 
 ## Main statements
 
-* `TauCeti.GraphOfGroups.AGraph.subgroup_map_conj_le_mk`: the inclusion
-  `g_{u₀} L(B, u₀) g_{u₀}⁻¹ ≤ L(B', u₀)` when `B'` is `B` with other vertex groups and labels, as
-  after the auxiliary moves A0 and A2.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_map_conj_le_of_serreGraphHom`: the inclusion
-  `g_{u₀} L(B, u₀) g_{u₀}⁻¹ ≤ L(B', u₀')`.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom_of_mem_normalizer`: the inclusion
-  `L(B, u₀) ≤ L(B', u₀')` when `g_{u₀}` normalizes `L(B', u₀')`.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom_of_mem_grp_base`: the inclusion
-  `L(B, u₀) ≤ L(B', u₀')` when `g_{u₀}` lies in the vertex group `B'_{u₀'}` at the base vertex.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_le_mk`, `AGraph.subgroup_le_of_serreGraphHom`: the cases
-  `g = 1` of these inclusions.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_mk_eq_of_le`: enlarging the vertex groups of `B` within
-  the subgroups `AGraph.loopSubgroup` does not change `L(B, u₀)`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_map_conj_le_mk`: the inclusion
+  $`g_{u_0} L(B, u_0) g_{u_0}^{-1} \le L(B', u_0)` when $`B'` is $`B` with other vertex groups and
+  labels, as after the auxiliary moves A0 and A2.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_map_conj_le_of_serreGraphHom`: the inclusion
+  $`g_{u_0} L(B, u_0) g_{u_0}^{-1} \le L(B', u_0')`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom_of_mem_normalizer`: the
+  inclusion $`L(B, u_0) \le L(B', u_0')` when $`g_{u_0}` normalizes $`L(B', u_0')`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom_of_mem_grp_base`: the
+  inclusion $`L(B, u_0) \le L(B', u_0')` when $`g_{u_0}` lies in the vertex group $`B'_{u_0'}` at
+  the base vertex.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_le_mk`,
+  {forward (full := TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom)}`AGraph.subgroup_le_of_serreGraphHom`:
+  the cases $`g = 1` of these inclusions.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_mk_eq_of_le`: enlarging the vertex groups of $`B`
+  within the subgroups
+  {forward (full := TauCeti.GraphOfGroups.AGraph.loopSubgroup)}`AGraph.loopSubgroup` does not change
+  $`L(B, u_0)`.
 
 ## Implementation notes
 
-The two `𝔸`-paths compared have the endpoints `[φ(z)]` and `[z]`, which are only propositionally
-equal. The proof therefore first replaces the vertex groups and labels of `B` by those of `B'`,
-read through the types of `B` (the paths of `B` are then lifted up to homotopy, with no transport),
-and identifies the result with the pullback of `B'` along `φ`, whose type map is `[φ(·)]` by
-definition. The morphism of graphs of groups defined by the pullback is the composite of
-`AGraph.toHom` for `B'` with the morphism given by `φ`, the identities of the vertex groups and
-trivial twisting elements, so the pullback's `ν` factors through `π₁(𝔹', u₀')` (`π₁.map_map`).
+The two $`\mathbb{A}`-paths compared have the endpoints $`[\varphi(z)]` and $`[z]`, which are only
+propositionally equal. The proof therefore first replaces the vertex groups and labels of $`B` by
+those of $`B'`, read through the types of $`B` (the paths of $`B` are then lifted up to homotopy,
+with no transport), and identifies the result with the pullback of $`B'` along $`\varphi`, whose
+type map is $`[\varphi(\cdot)]` by definition. The morphism of graphs of groups defined by the
+pullback is the composite of {name (full := TauCeti.GraphOfGroups.AGraph.toHom)}`AGraph.toHom` for
+$`B'` with the morphism given by $`\varphi`, the identities of the vertex groups and trivial
+twisting elements, so the pullback's $`\nu` factors through $`\pi_1(\mathbb{B}', u_0')`
+({name (full := TauCeti.GraphOfGroups.π₁.map_map)}`π₁.map_map`).
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §4, Proposition 4.15.
 -/
 
@@ -88,8 +98,8 @@ variable (B : AGraph.{u, v, w, x, u', v'} 𝔸 v₀)
   (grp : ∀ z : B.graph.V, Subgroup (𝔸.vertexGroup (B.typ.mapV z)))
   (lab : ∀ f : B.graph.E, 𝔸.vertexGroup (Γ.src (B.typ.mapE f)))
 
-/-- The `𝔸`-graph with the underlying graph, the type map and the base vertex of `B`, and with the
-vertex groups `grp` and the labels `lab`. -/
+/-- The {lean}`𝔸`-graph with the underlying graph, the type map and the base vertex of {lean}`B`,
+and with the vertex groups {name}`grp` and the labels {lean}`lab`. -/
 private abbrev relabel : AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
   graph := B.graph
   typ := B.typ
@@ -106,7 +116,7 @@ variable {B grp lab} (g : ∀ z : B.graph.V, 𝔸.vertexGroup (B.typ.mapV z))
       (g (B.graph.src f)))⁻¹ * (b * lab f))
 
 include hgrp in
-/-- The vertex step of `exists_relabel_path`. -/
+/-- The vertex step of {forward}`TauCeti.GraphOfGroups.AGraph.exists_relabel_path`. -/
 private theorem homotopic_relabel_vertex {y : 𝔸.LetterVertex} {a : B.graph.V}
     {P : 𝔸.Path y ⟨B.typ.mapV a⟩} {P₁ : 𝔸.Path y ⟨B.typ.mapV a⟩}
     (h : Path.Homotopic P₁ (P.comp (Path.ofVertex (g a)⁻¹))) (b : B.grp a) :
@@ -121,8 +131,10 @@ private theorem homotopic_relabel_vertex {y : 𝔸.LetterVertex} {a : B.graph.V}
   rw [e]
   exact (Path.Homotopic.mul _ _ _).symm
 
-/-- The end-label step of `homotopic_relabel_dart`: if `(e⁻¹)_α = g_{t(e)}⁻¹ b (e⁻¹)'_α`, then
-`e'_ω b⁻¹ = e_ω g_{t(e)}⁻¹`, where `e'_ω` is the end label of `e` after relabelling. -/
+/-- The end-label step of {forward}`TauCeti.GraphOfGroups.AGraph.homotopic_relabel_dart`: if
+$`(e^{-1})_{\alpha} = g_{t(e)}^{-1} b (e^{-1})'_{\alpha}`, then
+$`e'_{\omega} b^{-1} = e_{\omega} g_{t(e)}^{-1}`, where $`e'_{\omega}` is the end label of {lean}`e`
+after relabelling. -/
 private theorem cast_labelω_relabel_mul_inv (e : B.graph.E)
     {b : 𝔸.vertexGroup (Γ.src (B.typ.mapE (B.graph.rev e)))}
     (h : B.labelα (B.graph.rev e) = (MulEquiv.cast (M := 𝔸.vertexGroup)
@@ -142,7 +154,7 @@ private theorem cast_labelω_relabel_mul_inv (e : B.graph.E)
   exact (mul_inv_cancel_right _ (g (B.graph.tgt e))).symm
 
 include hlab in
-/-- The dart step of `exists_relabel_path`. -/
+/-- The dart step of {forward}`TauCeti.GraphOfGroups.AGraph.exists_relabel_path`. -/
 private theorem homotopic_relabel_dart {y : 𝔸.LetterVertex} (e : B.graph.E)
     {P P₁ : 𝔸.Path y ⟨B.typ.mapV (B.graph.src e)⟩}
     (h : Path.Homotopic P₁ (P.comp (Path.ofVertex (g (B.graph.src e))⁻¹))) :
@@ -178,8 +190,8 @@ private theorem homotopic_relabel_dart {y : 𝔸.LetterVertex} (e : B.graph.E)
   exact (Path.Homotopic.mul _ _ _).symm
 
 include hgrp hlab in
-/-- A `𝔹`-path `p` from the base vertex to `y` lifts to a path of the relabelled graph that reads
-`g_{u₀} μ(p) g_y⁻¹` up to homotopy. -/
+/-- A $`\mathbb{B}`-path {lean}`p` from the base vertex to {lean}`y` lifts to a path of the
+relabelled graph that reads $`g_{u_0} \mu(p) g_y^{-1}` up to homotopy. -/
 private theorem exists_relabel_path {y : B.toGraphOfGroups.LetterVertex}
     (p : B.toGraphOfGroups.Path ⟨B.base⟩ y) :
     ∃ p₁ : (B.relabel grp lab).toGraphOfGroups.Path ⟨B.base⟩ ⟨y.as⟩,
@@ -212,11 +224,12 @@ private theorem exists_relabel_path {y : B.toGraphOfGroups.LetterVertex}
         Quiver.Path.comp_assoc] using hc
 
 include hgrp hlab in
-/-- Let `B'` be the `𝔸`-graph `B` with the vertex groups `grp` and the labels `lab`, and let
-`g_z ∈ A_[z]` be elements with `g_z B_z g_z⁻¹ ≤ B'_z` for every vertex `z` and
-`f_α = g_{o(f)}⁻¹ b f'_α` with `b ∈ B'_{o(f)}` for every dart `f`, where `f'_α` is the label of `f`
-in `B'`. Then the conjugate `g_{u₀} L(B, u₀) g_{u₀}⁻¹` of the represented subgroup lies in
-`L(B', u₀)`, with `g_{u₀}` read in `π₁(𝔸, v₀)`. -/
+/-- Let $`B'` be the {lean}`𝔸`-graph {lean}`B` with the vertex groups {name}`grp` and the labels
+{lean}`lab`, and let $`g_z \in A_z` be elements with $`g_z B_z g_z^{-1} \le B'_z` for every vertex
+$`z` and $`f_{\alpha} = g_{o(f)}^{-1} b f'_{\alpha}` with $`b \in B'_{o(f)}` for every dart $`f`,
+where $`f'_{\alpha}` is the label of $`f` in $`B'`. Then the conjugate
+$`g_{u_0} L(B, u_0) g_{u_0}^{-1}` of the represented subgroup lies in $`L(B', u_0)`, with $`g_{u_0}`
+read in $`\pi_1(\mathbb{A}, v_0)`. -/
 theorem subgroup_map_conj_le_mk :
     B.subgroup.map (MulAut.conj (MulEquiv.cast (M := π₁ 𝔸) B.typ_base
       (π₁.vertexHom Quiver.Path.nil (g B.base)))).toMonoidHom ≤
@@ -230,9 +243,10 @@ theorem subgroup_map_conj_le_mk :
   simp only [π₁.mk_comp, ← π₁.vertexHom_nil_apply, map_mul, map_inv, MulEquiv.coe_toMonoidHom,
     MulAut.conj_apply]
 
-/-- The case `g = 1` of `AGraph.subgroup_map_conj_le_mk`: if `B_z ≤ B'_z` for every vertex `z` and
-`f_α = b f'_α` with `b ∈ B'_{o(f)}` for every dart `f`, where `B'` is the `𝔸`-graph `B` with the
-vertex groups `grp` and the labels `lab`, then `L(B, u₀) ≤ L(B', u₀)`. -/
+/-- The case $`g = 1` of {name}`AGraph.subgroup_map_conj_le_mk`: if $`B_z \le B'_z` for every vertex
+$`z` and $`f_{\alpha} = b f'_{\alpha}` with $`b \in B'_{o(f)}` for every dart $`f`, where $`B'` is
+the {lean}`𝔸`-graph {lean}`B` with the vertex groups {name}`grp` and the labels {lean}`lab`, then
+$`L(B, u_0) \le L(B', u_0)`. -/
 theorem subgroup_le_mk (hgrp : ∀ z, B.grp z ≤ grp z)
     (hlab : ∀ f, ∃ b ∈ (grp (B.graph.src f)).comap
       (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src f)).toMonoidHom, B.labelα f = b * lab f) :
@@ -251,10 +265,10 @@ section loopSubgroup
 
 variable (B : AGraph.{u, v, w, x, u', v'} 𝔸 v₀)
 
-/-- The elements of the vertex group `A_[z]` read, up to homotopy, along the closed `𝔹`-paths at a
-vertex `z`. It contains the vertex group `B_z` (`AGraph.grp_le_loopSubgroup`), and the vertex groups
-of `B` may be enlarged up to it without changing the represented subgroup
-(`AGraph.subgroup_mk_eq_of_le`). -/
+/-- The elements of the vertex group $`A_z` read, up to homotopy, along the closed
+$`\mathbb{B}`-paths at a vertex {lean}`z`. It contains the vertex group $`B_z`
+({forward}`AGraph.grp_le_loopSubgroup`), and the vertex groups of {lean}`B` may be enlarged up to it
+without changing the represented subgroup ({forward}`AGraph.subgroup_mk_eq_of_le`). -/
 def loopSubgroup (z : B.graph.V) : Subgroup (𝔸.vertexGroup (B.typ.mapV z)) where
   carrier := {c | ∃ q : B.toGraphOfGroups.Path ⟨z⟩ ⟨z⟩,
     (B.toHom.mapPath q).Homotopic (Path.ofVertex c)}
@@ -273,23 +287,23 @@ def loopSubgroup (z : B.graph.V) : Subgroup (𝔸.vertexGroup (B.typ.mapV z)) wh
     exact h.reverse
 
 variable {B} in
-/-- An element of `A_[z]` lies in `AGraph.loopSubgroup B z` exactly when some closed `𝔹`-path at `z`
-reads it up to homotopy. -/
+/-- An element of $`A_z` lies in {lean}`AGraph.loopSubgroup B z` exactly when some closed
+$`\mathbb{B}`-path at {lean}`z` reads it up to homotopy. -/
 theorem mem_loopSubgroup {z : B.graph.V} {c : 𝔸.vertexGroup (B.typ.mapV z)} :
     c ∈ B.loopSubgroup z ↔ ∃ q : B.toGraphOfGroups.Path ⟨z⟩ ⟨z⟩,
       (B.toHom.mapPath q).Homotopic (Path.ofVertex c) :=
   Iff.rfl
 
-/-- Every element of the vertex group `B_z` is read along the closed `𝔹`-path of length one at `z`
-given by that element. -/
+/-- Every element of the vertex group $`B_z` is read along the closed $`\mathbb{B}`-path of length
+one at {lean}`z` given by that element. -/
 theorem grp_le_loopSubgroup (z : B.graph.V) : B.grp z ≤ B.loopSubgroup z := fun c hc =>
   ⟨Path.ofVertex ⟨c, hc⟩, by rw [Hom.mapPath_ofVertex]; exact .refl _⟩
 
 variable {B} {grp : ∀ z : B.graph.V, Subgroup (𝔸.vertexGroup (B.typ.mapV z))}
 
-/-- When every element of the new vertex groups `grp z` is read along a closed `𝔹`-path at `z`,
-every path of `B` with the vertex groups `grp` from the base vertex lifts to a `𝔹`-path reading
-the same `𝔸`-path up to homotopy. -/
+/-- When every element of the new vertex groups {forward_lean}`grp z` is read along a closed
+$`\mathbb{B}`-path at $`z`, every path of {lean}`B` with the vertex groups {name}`grp` from the base
+vertex lifts to a $`\mathbb{B}`-path reading the same {lean}`𝔸`-path up to homotopy. -/
 private theorem exists_path_of_le_loopSubgroup (hgrp : ∀ z, grp z ≤ B.loopSubgroup z)
     {y : (B.relabel grp B.labelα).toGraphOfGroups.LetterVertex}
     (p : (B.relabel grp B.labelα).toGraphOfGroups.Path ⟨B.base⟩ y) :
@@ -316,10 +330,11 @@ private theorem exists_path_of_le_loopSubgroup (hgrp : ∀ z, grp z ≤ B.loopSu
       -- groups.
       exact h.comp_right _
 
-/-- Enlarging the vertex groups of an `𝔸`-graph by elements read along closed `𝔹`-paths does not
-change the represented subgroup: if `B_z ≤ B'_z ≤` `AGraph.loopSubgroup B z` for every vertex `z`,
-then the `𝔸`-graph `B'` with the underlying graph, the type map, the base vertex and the labels of
-`B`, and with the vertex groups `B'_z`, represents `L(B, u₀)`. -/
+/-- Enlarging the vertex groups of an {lean}`𝔸`-graph by elements read along closed
+$`\mathbb{B}`-paths does not change the represented subgroup: if $`B_z \le B'_z \le`
+{forward_lean}`AGraph.loopSubgroup B z` for every vertex $`z`, then the {lean}`𝔸`-graph $`B'` with
+the underlying graph, the type map, the base vertex and the labels of {lean}`B`, and with the vertex
+groups $`B'_z`, represents $`L(B, u_0)`. -/
 theorem subgroup_mk_eq_of_le (hle : ∀ z, B.grp z ≤ grp z) (hgrp : ∀ z, grp z ≤ B.loopSubgroup z) :
     (⟨B.graph, B.typ, B.base, B.typ_base, grp, B.labelα⟩ :
       AGraph.{u, v, w, x, u', v'} 𝔸 v₀).subgroup = B.subgroup := by
@@ -331,15 +346,15 @@ theorem subgroup_mk_eq_of_le (hle : ∀ z, B.grp z ≤ grp z) (hgrp : ∀ z, grp
 
 end loopSubgroup
 
-/-! ### Pulling an `𝔸`-graph back along a graph morphism -/
+/-! ### Pulling an $`\mathbb{A}`-graph back along a graph morphism -/
 
 section pullback
 
 variable (B' : AGraph.{u, v, w, x, u'', v''} 𝔸 v₀) {G : SerreGraph.{u', v'}} (φ : G.Hom B'.graph)
   (base : G.V) (hbase : φ.mapV base = B'.base)
 
-/-- The pullback of `B'` along `φ`: the graph `G` with the vertex groups and labels of the images
-under `φ`. -/
+/-- The pullback of {lean}`B'` along {lean}`φ`: the graph {lean}`G` with the vertex groups and
+labels of the images under {lean}`φ`. -/
 private abbrev pullback : AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
   graph := G
   typ := B'.typ.comp φ
@@ -348,8 +363,9 @@ private abbrev pullback : AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
   grp z := B'.grp (φ.mapV z)
   labelα f := B'.labelα (φ.mapE f)
 
-/-- The morphism from the graph of groups of the pullback to that of `B'`: the graph morphism `φ`,
-with the identities of the vertex groups `B'_{φ(z)}` and trivial twisting elements. -/
+/-- The morphism from the graph of groups of the pullback to that of {lean}`B'`: the graph morphism
+{lean}`φ`, with the identities of the vertex groups $`B'_{\varphi(z)}` and trivial twisting
+elements. -/
 private abbrev pullbackHom : Hom (pullback B' φ base hbase).toGraphOfGroups B'.toGraphOfGroups where
   graph := φ
   vertexHom _ := MonoidHom.id _
@@ -363,7 +379,7 @@ private abbrev pullbackHom : Hom (pullback B' φ base hbase).toGraphOfGroups B'.
     -- groups, sends `1` to `1`.
     rfl
 
-/-- The morphism of graphs of groups defined by the pullback factors through `B'`. -/
+/-- The morphism of graphs of groups defined by the pullback factors through {lean}`B'`. -/
 private theorem toHom_pullback :
     (pullback B' φ base hbase).toHom = B'.toHom.comp (pullbackHom B' φ base hbase) :=
   Hom.ext rfl (fun _ _ => .rfl) fun _ => heq_of_eq <| by
@@ -372,8 +388,9 @@ private theorem toHom_pullback :
     -- once `SerreGraph.Hom.comp` is unfolded.
     rfl
 
-/-- The homomorphism `ν` of the pullback factors through `π₁(𝔹', u₀')`: it is the homomorphism
-induced by `pullbackHom`, transported along `φ(u) = u₀'`, followed by `ν` of `B'`. -/
+/-- The homomorphism $`\nu` of the pullback factors through $`\pi_1(\mathbb{B}', u_0')`: it is the
+homomorphism induced by {name}`pullbackHom`, transported along $`\varphi(u) = u_0'`, followed by
+$`\nu` of {lean}`B'`. -/
 private theorem π₁Hom_pullback : (pullback B' φ base hbase).π₁Hom = B'.π₁Hom.comp
     ((MulEquiv.cast (M := π₁ B'.toGraphOfGroups) hbase).toMonoidHom.comp
       (π₁.map (pullbackHom B' φ base hbase) base)) := by
@@ -391,8 +408,8 @@ private theorem subgroup_pullback_le : (pullback B' φ base hbase).subgroup ≤ 
 
 end pullback
 
-/-- Changing the type map of an `𝔸`-graph to an equal one, transporting the vertex groups and the
-labels, does not change the represented subgroup. -/
+/-- Changing the type map of an {lean}`𝔸`-graph to an equal one, transporting the vertex groups and
+the labels, does not change the represented subgroup. -/
 private theorem subgroup_retype {G : SerreGraph.{u', v'}} {t₁ t₂ : G.Hom Γ}
     (hV : ∀ z, t₂.mapV z = t₁.mapV z) (hE : ∀ f, t₂.mapE f = t₁.mapE f) (base : G.V)
     (h₁ : t₁.mapV base = v₀) (h₂ : t₂.mapV base = v₀)
@@ -415,8 +432,8 @@ private theorem subgroup_retype {G : SerreGraph.{u', v'}} {t₁ t₂ : G.Hom Γ}
     simp [MulEquiv.cast_apply]
   rw [hgrp, hlab]
 
-/-- An element of the vertex group at a vertex equal to the base vertex, read in `π₁(𝔸, v₀)`,
-lies in `L(B')`. -/
+/-- An element of the vertex group at a vertex equal to the base vertex, read in
+$`\pi_1(\mathbb{A}, v_0)`, lies in $`L(B')`. -/
 private theorem cast_vertexHom_nil_mem (B' : AGraph.{u, v, w, x, u', v'} 𝔸 v₀) {a : Γ.V}
     {z : B'.graph.V} (hz : z = B'.base) (ha : B'.typ.mapV z = a) (h : a = v₀)
     {b : 𝔸.vertexGroup a}
@@ -436,11 +453,12 @@ variable {B : AGraph.{u, v, w, x, u', v'} 𝔸 v₀} {B' : AGraph.{u, v, w, x, u
       MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) (hE f) (b' * B'.labelα (φ.mapE f)))
 
 include hbase hgrp hlab in
-/-- Let `φ : B → B'` be a type-preserving graph morphism of `𝔸`-graphs respecting the base
-vertices, and let `g_z ∈ A_[z]` be elements with `g_z B_z g_z⁻¹ ≤ B'_{φ(z)}` for every vertex `z`
-and `f_α = g_{o(f)}⁻¹ b' φ(f)_α` with `b' ∈ B'_{φ(o(f))}` for every dart `f`. Then the conjugate
-`g_{u₀} L(B, u₀) g_{u₀}⁻¹` of the represented subgroup lies in `L(B', u₀')`, with `g_{u₀}` read in
-`π₁(𝔸, v₀)`. -/
+/-- Let $`\varphi : B \to B'` be a type-preserving graph morphism of {lean}`𝔸`-graphs respecting the
+base vertices, and let $`g_z \in A_z` be elements with $`g_z B_z g_z^{-1} \le B'_{\varphi(z)}` for
+every vertex $`z` and $`f_{\alpha} = g_{o(f)}^{-1} b' \varphi(f)_{\alpha}` with
+$`b' \in B'_{\varphi(o(f))}` for every dart $`f`. Then the conjugate
+$`g_{u_0} L(B, u_0) g_{u_0}^{-1}` of the represented subgroup lies in $`L(B', u_0')`, with
+$`g_{u_0}` read in $`\pi_1(\mathbb{A}, v_0)`. -/
 theorem subgroup_map_conj_le_of_serreGraphHom :
     B.subgroup.map (MulAut.conj (MulEquiv.cast (M := π₁ 𝔸) B.typ_base
       (π₁.vertexHom Quiver.Path.nil (g B.base)))).toMonoidHom ≤ B'.subgroup := by
@@ -460,10 +478,11 @@ theorem subgroup_map_conj_le_of_serreGraphHom :
       _).le.trans (subgroup_pullback_le B' φ B.base hbase)
 
 include hbase hgrp hlab in
-/-- Let `φ : B → B'` be a type-preserving graph morphism of `𝔸`-graphs respecting the base
-vertices, and let `g_z ∈ A_[z]` be elements with `g_z B_z g_z⁻¹ ≤ B'_{φ(z)}` for every vertex `z`
-and `f_α = g_{o(f)}⁻¹ b' φ(f)_α` with `b' ∈ B'_{φ(o(f))}` for every dart `f`. If moreover `g_{u₀}`,
-read in `π₁(𝔸, v₀)`, normalizes `L(B', u₀')`, then `L(B, u₀) ≤ L(B', u₀')`. -/
+/-- Let $`\varphi : B \to B'` be a type-preserving graph morphism of {lean}`𝔸`-graphs respecting the
+base vertices, and let $`g_z \in A_z` be elements with $`g_z B_z g_z^{-1} \le B'_{\varphi(z)}` for
+every vertex $`z` and $`f_{\alpha} = g_{o(f)}^{-1} b' \varphi(f)_{\alpha}` with
+$`b' \in B'_{\varphi(o(f))}` for every dart $`f`. If moreover $`g_{u_0}`, read in
+$`\pi_1(\mathbb{A}, v_0)`, normalizes $`L(B', u_0')`, then $`L(B, u_0) \le L(B', u_0')`. -/
 theorem subgroup_le_of_serreGraphHom_of_mem_normalizer
     (hg : MulEquiv.cast (M := π₁ 𝔸) B.typ_base (π₁.vertexHom Quiver.Path.nil (g B.base)) ∈
       Subgroup.normalizer (B'.subgroup : Set (π₁ 𝔸 v₀))) :
@@ -474,12 +493,13 @@ theorem subgroup_le_of_serreGraphHom_of_mem_normalizer
       (Subgroup.mem_normalizer_iff_map_conj_eq.mp hg).ge)
 
 include hbase hgrp hlab in
-/-- Let `φ : B → B'` be a type-preserving graph morphism of `𝔸`-graphs respecting the base
-vertices, and let `g_z ∈ A_[z]` be elements with `g_z B_z g_z⁻¹ ≤ B'_{φ(z)}` for every vertex `z`
-and `f_α = g_{o(f)}⁻¹ b' φ(f)_α` with `b' ∈ B'_{φ(o(f))}` for every dart `f`. If moreover `g_{u₀}`
-lies in `B'_{u₀'}`, for instance if `g_{u₀} = 1`, then `L(B, u₀) ≤ L(B', u₀')`. For a folding map,
-with equal labels and `g = 1`, this is the consequence `im ν ≤ im ν'` of the factorisation
-`ν = ν' ∘ γ` of Kapovich, Weidmann and Myasnikov, Proposition 4.15. -/
+/-- Let $`\varphi : B \to B'` be a type-preserving graph morphism of {lean}`𝔸`-graphs respecting the
+base vertices, and let $`g_z \in A_z` be elements with $`g_z B_z g_z^{-1} \le B'_{\varphi(z)}` for
+every vertex $`z` and $`f_{\alpha} = g_{o(f)}^{-1} b' \varphi(f)_{\alpha}` with
+$`b' \in B'_{\varphi(o(f))}` for every dart $`f`. If moreover $`g_{u_0}` lies in $`B'_{u_0'}`, for
+instance if $`g_{u_0} = 1`, then $`L(B, u_0) \le L(B', u_0')`. For a folding map, with equal labels
+and $`g = 1`, this is the consequence $`im \nu \le im \nu'` of the factorisation
+$`\nu = \nu' \circ \gamma` of Kapovich, Weidmann and Myasnikov, Proposition 4.15. -/
 theorem subgroup_le_of_serreGraphHom_of_mem_grp_base
     (hg : g B.base ∈ (B'.grp (φ.mapV B.base)).comap
       (MulEquiv.cast (M := 𝔸.vertexGroup) (hV B.base).symm).toMonoidHom) :
@@ -488,10 +508,11 @@ theorem subgroup_le_of_serreGraphHom_of_mem_grp_base
     (Subgroup.le_normalizer (cast_vertexHom_nil_mem B' hbase (hV B.base) B.typ_base hg))
 
 include hbase in
-/-- The case `g = 1` of `AGraph.subgroup_le_of_serreGraphHom_of_mem_grp_base`: let `φ : B → B'` be
-a type-preserving graph morphism of `𝔸`-graphs respecting the base vertices, with
-`B_z ≤ B'_{φ(z)}` for every vertex `z` and `f_α = b' φ(f)_α` with `b' ∈ B'_{φ(o(f))}` for every
-dart `f`. Then `L(B, u₀) ≤ L(B', u₀')`. -/
+/-- The case $`g = 1` of {name}`AGraph.subgroup_le_of_serreGraphHom_of_mem_grp_base`: let
+$`\varphi : B \to B'` be a type-preserving graph morphism of {lean}`𝔸`-graphs respecting the base
+vertices, with $`B_z \le B'_{\varphi(z)}` for every vertex $`z` and
+$`f_{\alpha} = b' \varphi(f)_{\alpha}` with $`b' \in B'_{\varphi(o(f))}` for every dart $`f`. Then
+$`L(B, u_0) \le L(B', u_0')`. -/
 theorem subgroup_le_of_serreGraphHom
     (hgrp : ∀ z : B.graph.V, B.grp z ≤
       (B'.grp (φ.mapV z)).comap (MulEquiv.cast (M := 𝔸.vertexGroup) (hV z).symm).toMonoidHom)

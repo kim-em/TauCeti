@@ -10,15 +10,20 @@ public import TauCeti.Algebra.Group.Action.TransportSquare
 public import TauCeti.GroupTheory.FreeGroup.Abelianization.Finsupp
 public import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.Algebra.Group.Action.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-valued transport along free words
 
 Transport along words in a family of permutations factors through
-`(X → H) ⋊[mulAutArrow] Equiv.Perm X`. Two words have equal images there exactly when
-they induce the same permutation and transport (`generatorSemidirectHom_eq_iff`). The kernel is
-controlled by the transport square for commuting generator permutations, which therefore gives word
-independence for words with the same displacement (`freeWordTransport_eq_of_commute`).
+$`(X \to H) \rtimes_{\operatorname{mulAutArrow}} \operatorname{Perm}(X)`. Two words have equal
+images there exactly when they induce the same permutation and transport
+({forward (full := TauCeti.generatorSemidirectHom_eq_iff)}`generatorSemidirectHom_eq_iff`). The
+kernel is controlled by the transport square for commuting generator permutations, which therefore
+gives word independence for words with the same displacement
+({forward (full := TauCeti.freeWordTransport_eq_of_commute)}`freeWordTransport_eq_of_commute`).
 -/
 
 public section
@@ -32,7 +37,7 @@ section FreeWord
 
 variable {ι X H : Type*} [Group H] (T : ι → Equiv.Perm X) (B : ι → X → H)
 
-/-- The semidirect-product homomorphism encoding transport along words in `FreeGroup ι`. -/
+/-- The semidirect-product homomorphism encoding transport along words in {lean}`FreeGroup ι`. -/
 noncomputable def generatorSemidirectHom :
     FreeGroup ι →* (X → H) ⋊[mulAutArrow] Equiv.Perm X :=
   FreeGroup.lift fun i ↦ ⟨fun b ↦ B i ((T i)⁻¹ b), T i⟩
@@ -47,7 +52,7 @@ theorem generatorSemidirectHom_of (i : ι) :
   FreeGroup.lift_unique (f := T) (SemidirectProduct.rightHom.comp (generatorSemidirectHom T B))
     (fun i ↦ by simp) (x := w)
 
-/-- Transport along a free-group word `w`, starting at `x`. -/
+/-- Transport along a free-group word {lean}`w`, starting at {lean}`x`. -/
 noncomputable def freeWordTransport (w : FreeGroup ι) (x : X) : H :=
   (generatorSemidirectHom T B w).left (FreeGroup.lift T w x)
 
@@ -87,8 +92,8 @@ theorem freeWordTransport_of_inv (i : ι) (x : X) :
     freeWordTransport T B (FreeGroup.of i)⁻¹ x = (B i ((T i)⁻¹ x))⁻¹ := by
   rw [freeWordTransport_inv, FreeGroup.lift_apply_of, freeWordTransport_of]
 
-/-- Two words have the same image under `generatorSemidirectHom T B` exactly when they induce the
-same permutation and the same transport from every point. -/
+/-- Two words have the same image under {lean}`generatorSemidirectHom T B` exactly when they induce
+the same permutation and the same transport from every point. -/
 theorem generatorSemidirectHom_eq_iff (w₁ w₂ : FreeGroup ι) :
     generatorSemidirectHom T B w₁ = generatorSemidirectHom T B w₂ ↔
       FreeGroup.lift T w₁ = FreeGroup.lift T w₂ ∧
@@ -114,9 +119,9 @@ theorem mem_ker_generatorSemidirectHom_iff (T : ι → Equiv.Perm X) (B : ι →
     map_one]
   simp only [freeWordTransport_one]
 
-/-- For commuting generator permutations `T`, the commutator subgroup of `FreeGroup ι` lies in
-the kernel of `generatorSemidirectHom T B` iff `B` satisfies the commuting transport square
-condition for all generator pairs. -/
+/-- For commuting generator permutations {lean}`T`, the commutator subgroup of {lean}`FreeGroup ι`
+lies in the kernel of {lean}`generatorSemidirectHom T B` iff {lean}`B` satisfies the commuting
+transport square condition for all generator pairs. -/
 theorem commutator_le_ker_generatorSemidirectHom_iff
     (T : ι → Equiv.Perm X) (hT : ∀ i j, Commute (T i) (T j))
     (B : ι → X → H) :
@@ -134,8 +139,8 @@ theorem commutator_le_ker_generatorSemidirectHom_iff
     fun h ↦ (FreeGroup.commutator_le_ker_iff_commute φ).mpr fun i j ↦ (hcomm i j).mpr (h i j)⟩
   exact (FreeGroup.commutator_le_ker_iff_commute φ).mp h i j
 
-/-- **Word independence** for pairwise commuting generator permutations: under the transport
-squares, words with the same displacement in `ι →₀ ℤ` have the same transport. -/
+/-- *Word independence* for pairwise commuting generator permutations: under the transport
+squares, words with the same displacement in {lean}`ι →₀ ℤ` have the same transport. -/
 theorem freeWordTransport_eq_of_commute (T : ι → Equiv.Perm X)
     (hT : ∀ i j, Commute (T i) (T j)) (B : ι → X → H)
     (hsq : ∀ i j x, TransportSquare (B i x) (B j x) (B j (T i x)) (B i (T j x)))

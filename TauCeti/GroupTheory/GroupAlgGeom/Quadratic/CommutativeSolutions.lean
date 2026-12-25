@@ -12,6 +12,9 @@ public import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
 import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radicals of standard quadratic equations all of whose solutions are commutative
@@ -26,7 +29,7 @@ closure of the system `commutativeSystem x z c a`. With `uⱼ = a(zⱼ)⁻¹ z�
 of the elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)` (`commutativeSystemCentralizer x z c a`), this
 system consists of `x₁ ⋯ xₙ = a(x₁) ⋯ a(xₙ)` and of the commutators of the `x_k` and the `uⱼ` with
 each other and with the elements of `C`
-([IFT], Theorem 2 (7); [VAR-I], Corollary 3 and Proposition 8 (4)). The proof follows [VAR-I]:
+(\[IFT\], Theorem 2 (7); \[VAR-I\], Corollary 3 and Proposition 8 (4)). The proof follows \[VAR-I\]:
 
 * At every solution all atoms commute with each other, so they lie in the abelian centralizer
   `C_G(d)`, and `C = C_G(d)` (`Group.IsCommTransitive.centralizer_eq_centralizer_singleton`;
@@ -67,7 +70,7 @@ the variables of `S`. Over `G = ℤ`, the commutator `⁅y, g⁆` with a variabl
 
 * `TauCeti.GroupAlgGeom.Quadratic.commutativeSystemCentralizer`: the centralizer `C` of the
   elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)`.
-* `TauCeti.GroupAlgGeom.Quadratic.commutativeSystem`: the system of [IFT], Theorem 2 (7), of a
+* `TauCeti.GroupAlgGeom.Quadratic.commutativeSystem`: the system of \[IFT\], Theorem 2 (7), of a
   point `a`.
 * `TauCeti.GroupAlgGeom.Quadratic.commutativeSystemEmbedding`: when `C = C_G(d)`, the
   `G`-homomorphism from the group of the system to `G(d, ℤ^{m + n}) ∗ F(X)` given by
@@ -101,9 +104,9 @@ the variables of `S`. Over `G = ℤ`, the commutator `⁅y, g⁆` with a variabl
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Theorem 2 (7).
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1,
   Theorem 3 (2), and §2, Propositions 6–8 and Corollary 3.
 -/
@@ -121,18 +124,19 @@ variable {G X : Type*} [Group G]
 
 /-! ### The system -/
 
-/-- The centralizer `C` of the elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)`, built from variables `x_k`,
-`zⱼ`, coefficients `cⱼ` and a point `a`. It is the centralizer appearing in the commutators of
-`commutativeSystem x z c a`; for a standard equation all of whose solutions are commutative it is
-the centralizer of `d`
-(`Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff`,
-`Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`). -/
+/-- The centralizer $`C` of the elements $`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)`, built from
+variables $`x_k`, $`z_j`, coefficients $`c_j` and a point {lean}`a`. It is the centralizer appearing
+in the commutators of {lean}`commutativeSystem x z c a`; for a standard equation all of whose
+solutions are commutative it is the centralizer of $`d`
+({forward}`Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff`,
+{forward}`Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`).
+-/
 def commutativeSystemCentralizer {n m : ℕ} (x : Fin n → X) (z : Fin m → X) (c : Fin m → G)
     (a : X → G) : Subgroup G :=
   centralizer (Set.range (fun j ↦ (a (z j))⁻¹ * c j * a (z j)) ∪ Set.range fun k ↦ a (x k))
 
-/-- An element lies in `commutativeSystemCentralizer x z c a` exactly when it commutes with the
-elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)`. -/
+/-- An element lies in {lean}`commutativeSystemCentralizer x z c a` exactly when it commutes with
+the elements $`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)`. -/
 theorem mem_commutativeSystemCentralizer_iff {n m : ℕ} {x : Fin n → X} {z : Fin m → X}
     {c : Fin m → G} {a : X → G} {g : G} :
     g ∈ commutativeSystemCentralizer x z c a ↔
@@ -140,19 +144,21 @@ theorem mem_commutativeSystemCentralizer_iff {n m : ℕ} {x : Fin n → X} {z : 
   simp only [commutativeSystemCentralizer, mem_centralizer_iff, Set.mem_union, or_imp, forall_and,
     Commute, SemiconjBy, Set.mem_range, forall_exists_index, forall_apply_eq_imp_iff]
 
-/-- The system of relators built from variables `x_k`, `zⱼ`, coefficients `cⱼ` and a point `a`:
-with `uⱼ = a(zⱼ)⁻¹ zⱼ` and `C = commutativeSystemCentralizer x z c a` the centralizer of the
-elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)`, it consists of the relator `x₁ ⋯ xₙ (a(x₁) ⋯ a(xₙ))⁻¹`
-and of the commutators of the `x_k` and the `uⱼ` with each other and with the elements of `C`.
+/-- The system of relators built from variables $`x_k`, $`z_j`, coefficients $`c_j` and a point
+{lean}`a`: with $`u_j = a(z_j)^{-1} z_j` and
+$`C = \operatorname{commutativeSystemCentralizer}(x, z, c, a)` the centralizer of the elements
+$`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)`, it consists of the relator
+$`x_1 \cdots x_n (a(x_1) \cdots a(x_n))^{-1}` and of the commutators of the $`x_k` and the $`u_j`
+with each other and with the elements of $`C`.
 
-Let `x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (distinct variables, `cⱼ ≠ 1` and
-`d ≠ 1`) over a nonabelian fully residually free group, all of whose solutions are commutative,
-and let `a` be a solution. Then the equation and this system have the same solutions
-(`Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative`), and the normal closure of this
-system is the radical of the equation
-(`Standard.Rad_toWord_nonorientableCoeff_of_forall_isCommutative`; for `n = 0`, `m > 0`,
-`Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative` and
-`Standard.Rad_toWord_orientableCoeff_zero_of_forall_isCommutative`). -/
+Let $`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation (distinct
+variables, $`c_j \ne 1` and $`d \ne 1`) over a nonabelian fully residually free group, all of whose
+solutions are commutative, and let {lean}`a` be a solution. Then the equation and this system have
+the same solutions ({forward}`Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative`), and
+the normal closure of this system is the radical of the equation
+({forward}`Standard.Rad_toWord_nonorientableCoeff_of_forall_isCommutative`; for $`n = 0`, $`m > 0`,
+{forward}`Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative` and
+{forward}`Standard.Rad_toWord_orientableCoeff_zero_of_forall_isCommutative`). -/
 def commutativeSystem {n m : ℕ} (x : Fin n → X) (z : Fin m → X) (c : Fin m → G) (a : X → G) :
     Set (GX G X) :=
   let ξ : Fin n → GX G X := fun k ↦ inr (FreeGroup.of (x k))
@@ -165,8 +171,8 @@ def commutativeSystem {n m : ℕ} (x : Fin n → X) (z : Fin m → X) (c : Fin m
     Set.image2 (fun k h ↦ ⁅ξ k, inl h⁆) Set.univ C ∪
     Set.image2 (fun j h ↦ ⁅υ j, inl h⁆) Set.univ C
 
-/-- `commutativeSystem x z c a` unfolded: the relator `x₁ ⋯ xₙ a(xₙ)⁻¹ ⋯ a(x₁)⁻¹` and the five
-families of commutators. -/
+/-- {lean}`commutativeSystem x z c a` unfolded: the relator
+$`x_1 \cdots x_n a(x_n)^{-1} \cdots a(x_1)^{-1}` and the five families of commutators. -/
 theorem commutativeSystem_def {n m : ℕ} (x : Fin n → X) (z : Fin m → X) (c : Fin m → G)
     (a : X → G) :
     commutativeSystem x z c a =
@@ -184,9 +190,9 @@ theorem commutativeSystem_def {n m : ℕ} (x : Fin n → X) (z : Fin m → X) (c
           Set.univ (commutativeSystemCentralizer x z c a : Set G) :=
   (rfl)
 
-/-- The relators of `commutativeSystem x z c a`: `x₁ ⋯ xₙ a(xₙ)⁻¹ ⋯ a(x₁)⁻¹` and the commutators
-of the `x_k` and the `uⱼ = a(zⱼ)⁻¹ zⱼ` with each other and with the elements of the centralizer
-`C`. -/
+/-- The relators of {lean}`commutativeSystem x z c a`:
+$`x_1 \cdots x_n a(x_n)^{-1} \cdots a(x_1)^{-1}` and the commutators of the $`x_k` and the
+$`u_j = a(z_j)^{-1} z_j` with each other and with the elements of the centralizer $`C`. -/
 theorem mem_commutativeSystem_iff {n m : ℕ} {x : Fin n → X} {z : Fin m → X} {c : Fin m → G}
     {a : X → G} {w : GX G X} :
     w ∈ commutativeSystem x z c a ↔
@@ -203,9 +209,10 @@ theorem mem_commutativeSystem_iff {n m : ℕ} {x : Fin n → X} {z : Fin m → X
   simp only [commutativeSystem_def, Set.mem_union, Set.mem_singleton_iff, Set.mem_range,
     Prod.exists, Set.mem_image2, Set.mem_univ, true_and, SetLike.mem_coe, or_assoc]
 
-/-- Over a coefficient map `ι : G →* H`, a point `v : X → H` solves `commutativeSystem x z c a`
-exactly when `v(x₁) ⋯ v(xₙ) = ι(a(x₁) ⋯ a(xₙ))` and the `v(x_k)` and the `ι(a(zⱼ))⁻¹ v(zⱼ)`
-commute with each other and with the images `ι(h)` of the elements `h` of the centralizer `C`. -/
+/-- Over a coefficient map {lean}`ι : G →* H`, a point $`v : X \to H` solves
+{lean}`commutativeSystem x z c a` exactly when $`v(x_1) \cdots v(x_n) = \iota(a(x_1) \cdots a(x_n))`
+and the $`v(x_k)` and the $`\iota(a(z_j))^{-1} v(z_j)` commute with each other and with the images
+$`\iota(h)` of the elements $`h` of the centralizer $`C`. -/
 theorem mem_V_commutativeSystem_iff {H : Type*} [Group H] (ι : G →* H) {n m : ℕ}
     (x : Fin n → X) (z : Fin m → X) (c : Fin m → G) (a : X → G) (v : X → H) :
     v ∈ V ι (commutativeSystem x z c a) ↔
@@ -226,13 +233,14 @@ variable {n m : ℕ} {x : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d : 
 
 /-! ### Commutation of the atoms of a solution -/
 
-/-- The word `x₁² ⋯ xₙ² z₁⁻¹ c₁ z₁ ⋯ z_m⁻¹ c_m z_m d`. -/
+/-- The word $`x_1^2 \cdots x_n^2 z_1^{-1} c_1 z_1 \cdots z_m^{-1} c_m z_m d`. -/
 private def sqConjWord (x : Fin n → X) (z : Fin m → X) (c : Fin m → G) (d : G) : GX G X :=
   (List.ofFn (fun k ↦ (inr (FreeGroup.of (x k)) : GX G X) ^ 2) ++
     List.ofFn fun j ↦ (inr (FreeGroup.of (z j)) : GX G X)⁻¹ * inl (c j) *
       inr (FreeGroup.of (z j))).prod * inl d
 
-/-- The values of the atoms of `sqConjWord x z c d` at a point `v`. -/
+/-- The values of the atoms of {name}`sqConjWord` applied to $`x`, $`z`, $`c` and $`d` at a point
+{lean}`v`. -/
 private def atomVals (x : Fin n → X) (z : Fin m → X) (c : Fin m → G) (v : X → G) : List G :=
   List.ofFn (fun k ↦ v (x k) ^ 2) ++ List.ofFn fun j ↦ (v (z j))⁻¹ * c j * v (z j)
 
@@ -240,8 +248,9 @@ private theorem mem_V_sqConjWord_iff {v : X → G} :
     v ∈ V (.id G) {sqConjWord x z c d} ↔ (atomVals x z c v).prod * d = 1 := by
   simp [sqConjWord, atomVals, map_list_prod, Function.comp_def]
 
-/-- Reordering the values of the `xₖ`, those selected by `p` first, gives a point whose atoms are
-the squares of the selected values, then those of the others, then the conjugates of `v`. -/
+/-- Reordering the values of the $`x_k`, those selected by {lean}`p` first, gives a point whose
+atoms are the squares of the selected values, then those of the others, then the conjugates of
+{lean}`v`. -/
 private theorem exists_atomVals_eq_filter (inj : (Sum.elim x z).Injective) (v : X → G)
     (p : G → Bool) : ∃ w : X → G, atomVals x z c w =
       ((List.ofFn fun k ↦ v (x k)).filter p).map (· ^ 2) ++
@@ -262,8 +271,8 @@ private theorem exists_atomVals_eq_filter (inj : (Sum.elim x z).Injective) (v : 
   rw [atomVals, hwx, List.map_append, List.append_assoc]
   simp [hwz]
 
-/-- If all solutions of `sqConjWord x z c d = 1` are commutative, then at every solution every
-atom commutes with `d`. -/
+/-- If all solutions of {lean}`sqConjWord x z c d = 1` are commutative, then at every solution every
+atom commutes with {lean}`d`. -/
 private theorem commute_of_mem_atomVals (hG : IsCommTransitive G)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1)
     (hall : ∀ v ∈ V (.id G) {sqConjWord x z c d}, (atomVals x z c v).IsChain Commute)
@@ -306,7 +315,7 @@ private theorem commute_of_mem_atomVals (hG : IsCommTransitive G)
   · exact .inl ⟨v (x k), ⟨⟨k, rfl⟩, by simpa [hp] using hr1⟩, rfl⟩
   · exact .inr ⟨j, rfl⟩
 
-/-- If all solutions are commutative, every solution sends the `xₖ` into `C_G(d)`. -/
+/-- If all solutions are commutative, every solution sends the $`x_k` into $`C_G(d)`. -/
 private theorem mem_centralizer_of_mem_V [IsMulTorsionFree G] (hG : IsCommTransitive G)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1)
     (hall : ∀ v ∈ V (.id G) {sqConjWord x z c d}, (atomVals x z c v).IsChain Commute)
@@ -319,7 +328,8 @@ private theorem mem_centralizer_of_mem_V [IsMulTorsionFree G] (hG : IsCommTransi
   · simp [sq_eq_one.1 h1]
   · exact ((isCommTransitive_iff G).1 hG _ _ _ h1 (Commute.self_pow _ 2) hk).eq
 
-/-- If all solutions are commutative, every solution sends the `zⱼ⁻¹ cⱼ zⱼ` into `C_G(d)`. -/
+/-- If all solutions are commutative, every solution sends the $`z_j^{-1} c_j z_j` into $`C_G(d)`.
+-/
 private theorem conj_mem_centralizer_of_mem_V (hG : IsCommTransitive G)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1)
     (hall : ∀ v ∈ V (.id G) {sqConjWord x z c d}, (atomVals x z c v).IsChain Commute)
@@ -328,7 +338,8 @@ private theorem conj_mem_centralizer_of_mem_V (hG : IsCommTransitive G)
   mem_centralizer_singleton_iff.2 (commute_of_mem_atomVals hG inj hc hall hv
     (List.mem_append_right _ (List.mem_ofFn.2 ⟨j, rfl⟩))).eq
 
-/-- The centralizer `C` of the system of a solution `a` whose atoms lie in `C_G(d)` is `C_G(d)`. -/
+/-- The centralizer $`C` of the system of a solution {lean}`a` whose atoms lie in $`C_G(d)` is
+$`C_G(d)`. -/
 private theorem centralizer_eq_of_mem_V (hG : IsCommTransitive G) (hd : d ≠ 1)
     (ha : a ∈ V (.id G) {sqConjWord x z c d}) (hs : ∀ k, a (x k) ∈ centralizer {d})
     (hb : ∀ j, (a (z j))⁻¹ * c j * a (z j) ∈ centralizer {d}) :
@@ -350,8 +361,9 @@ private theorem centralizer_eq_of_mem_V (hG : IsCommTransitive G) (hd : d ≠ 1)
 
 /-! ### The equation and the system have the same solutions -/
 
-/-- By malnormality of `C_G(d)`, a point `v` whose conjugates `v(zⱼ)⁻¹ cⱼ v(zⱼ)` lie in `C_G(d)`
-sends `uⱼ = a(zⱼ)⁻¹ zⱼ` into `C_G(d)`, if the `a(zⱼ)⁻¹ cⱼ a(zⱼ)` lie in `C_G(d)`. -/
+/-- By malnormality of $`C_G(d)`, a point {lean}`v` whose conjugates $`v(z_j)^{-1} c_j v(z_j)` lie
+in $`C_G(d)` sends $`u_j = a(z_j)^{-1} z_j` into $`C_G(d)`, if the $`a(z_j)^{-1} c_j a(z_j)` lie in
+$`C_G(d)`. -/
 private theorem inv_mul_mem_centralizer (hG : IsCSA G) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1)
     (hb : ∀ j, (a (z j))⁻¹ * c j * a (z j) ∈ centralizer {d}) {v : X → G}
     (hvz : ∀ j, (v (z j))⁻¹ * c j * v (z j) ∈ centralizer {d}) (j : Fin m) :
@@ -361,8 +373,8 @@ private theorem inv_mul_mem_centralizer (hG : IsCSA G) (hc : ∀ j, c j ≠ 1) (
   convert hG.isCommTransitive.commute_of_mem_centralizer_singleton hd (hb j) (hvz j) using 1
   group
 
-/-- A point whose atoms lie in `C_G(d)`, with `v(x₁) ⋯ v(xₙ) = a(x₁) ⋯ a(xₙ)`, solves the system
-of a solution `a` whose atoms lie in `C_G(d)`. -/
+/-- A point whose atoms lie in $`C_G(d)`, with $`v(x_1) \cdots v(x_n) = a(x_1) \cdots a(x_n)`,
+solves the system of a solution {lean}`a` whose atoms lie in $`C_G(d)`. -/
 private theorem mem_V_commutativeSystem_of_prod_eq (hG : IsCSA G) (hc : ∀ j, c j ≠ 1)
     (hd : d ≠ 1) (ha : a ∈ V (.id G) {sqConjWord x z c d}) (hs : ∀ k, a (x k) ∈ centralizer {d})
     (hb : ∀ j, (a (z j))⁻¹ * c j * a (z j) ∈ centralizer {d}) {v : X → G}
@@ -377,9 +389,9 @@ private theorem mem_V_commutativeSystem_of_prod_eq (hG : IsCSA G) (hc : ∀ j, c
   exact ⟨hprod, fun k l ↦ hA (hvx k) (hvx l), fun j k ↦ hA (hu j) (hvx k),
     fun i j ↦ hA (hu i) (hu j), fun k h hh ↦ hA (hvx k) hh, fun j h hh ↦ hA (hu j) hh⟩
 
-/-- At a solution `v` of the equation whose atoms lie in `C_G(d)`, `v(x₁) ⋯ v(xₙ)` and
-`a(x₁) ⋯ a(xₙ)` have the same square in the abelian group `C_G(d)`, so they are equal when `G` is
-torsion-free. -/
+/-- At a solution {lean}`v` of the equation whose atoms lie in $`C_G(d)`, $`v(x_1) \cdots v(x_n)`
+and $`a(x_1) \cdots a(x_n)` have the same square in the abelian group $`C_G(d)`, so they are equal
+when {lean}`G` is torsion-free. -/
 private theorem prod_eq_of_mem_V [IsMulTorsionFree G] (hG : IsCSA G) (hc : ∀ j, c j ≠ 1)
     (hd : d ≠ 1) (ha : a ∈ V (.id G) {sqConjWord x z c d}) (hs : ∀ k, a (x k) ∈ centralizer {d})
     (hb : ∀ j, (a (z j))⁻¹ * c j * a (z j) ∈ centralizer {d}) {v : X → G}
@@ -400,7 +412,7 @@ private theorem prod_eq_of_mem_V [IsMulTorsionFree G] (hG : IsCSA G) (hc : ∀ j
     List.prod_map_pow_of_pairwise_commute (List.pairwise_of_forall fun k l ↦ hA (hs k) (hs l))] at h
   simpa only [List.ofFn_eq_map] using mul_right_cancel (mul_right_cancel h)
 
-/-- A solution of the system of a solution `a` whose atoms lie in `C_G(d)` solves the
+/-- A solution of the system of a solution {lean}`a` whose atoms lie in $`C_G(d)` solves the
 equation. -/
 private theorem mem_V_of_mem_V_commutativeSystem (hG : IsCommTransitive G) (hd : d ≠ 1)
     (ha : a ∈ V (.id G) {sqConjWord x z c d}) (hs : ∀ k, a (x k) ∈ centralizer {d})
@@ -423,21 +435,22 @@ private theorem mem_V_of_mem_V_commutativeSystem (hG : IsCommTransitive G) (hd :
 
 /-! ### The group of the system embeds in an extension of a centralizer -/
 
-/-- If the centralizer `C` of the system is `C_G(d)`, the `a(x_k)` commute with `C_G(d)`. -/
+/-- If the centralizer $`C` of the system is $`C_G(d)`, the $`a(x_k)` commute with $`C_G(d)`. -/
 private theorem commute_of_centralizer_eq
     (hC : commutativeSystemCentralizer x z c a = centralizer {d})
     (k : Fin n) {h : G} (hh : h ∈ centralizer {d}) : Commute (a (x k)) h :=
   mem_centralizer_iff.1 (hC.ge hh) _ (.inr ⟨k, rfl⟩)
 
-/-- If the centralizer `C` of the system is `C_G(d)`, the `a(x_k)` lie in `C_G(d)`. -/
+/-- If the centralizer $`C` of the system is $`C_G(d)`, the $`a(x_k)` lie in $`C_G(d)`. -/
 private theorem mem_centralizer_of_centralizer_eq
     (hC : commutativeSystemCentralizer x z c a = centralizer {d})
     (k : Fin n) : a (x k) ∈ centralizer {d} :=
   mem_centralizer_singleton_iff.2 <|
     commute_of_centralizer_eq hC k (mem_centralizer_singleton_iff.2 (.refl d))
 
-/-- The exponents in `ℤ^{m + n}` of the new letters in the image of `x_k`: the letter `t_{m+k}`,
-and for `k = 0` also the inverse of the product of all of them, so that they add up to `0`. -/
+/-- The exponents in $`\mathbb{Z}^{m + n}` of the new letters in the image of $`x_k`: the letter
+$`t_{m+k}`, and for $`k = 0` also the inverse of the product of all of them, so that they add up to
+$`0`. -/
 private def xExp (m n : ℕ) (k : Fin n) : Fin (m + n) → Multiplicative ℤ :=
   Pi.mulSingle (Fin.natAdd m k) (.ofAdd 1) *
     if (k : ℕ) = 0 then (∏ l : Fin n, Pi.mulSingle (Fin.natAdd m l) (.ofAdd 1))⁻¹ else 1
@@ -447,9 +460,9 @@ private theorem prod_xExp : ∏ k, xExp m n k = 1 := by
   · simp
   · simp [xExp, Fin.prod_univ_succ]
 
-/-- The solution of the system in `G(d, ℤ^{m + n}) ∗ F(X)` through which every solution
-factors: `x_k ↦ a(x_k) t_{m+k}` (corrected at `k = 0`), `zⱼ ↦ a(zⱼ) tⱼ`, and every other variable
-to itself. -/
+/-- The solution of the system in $`G(d, \mathbb{Z}^{m + n}) * F(X)` through which every solution
+factors: $`x_k \mapsto a(x_k) t_{m+k}` (corrected at $`k = 0`), $`z_j \mapsto a(z_j) t_j`, and every
+other variable to itself. -/
 private noncomputable def extPoint (x : Fin n → X) (z : Fin m → X) (a : X → G)
     (hs : ∀ k, a (x k) ∈ centralizer {d}) : X → GX (CentralizerExt d (m + n)) X :=
   Function.extend (Sum.elim x z)
@@ -467,7 +480,7 @@ private theorem extPoint_z (inj : (Sum.elim x z).Injective) (hs : ∀ k, a (x k)
       inl (CentralizerExt.of (a (z j)) * CentralizerExt.t (Fin.castAdd n j)) :=
   inj.extend_apply _ _ (.inr j)
 
-/-- `extPoint` solves the system. -/
+/-- {name}`extPoint` solves the system. -/
 private theorem mem_V_extPoint (inj : (Sum.elim x z).Injective)
     (hs : ∀ k, a (x k) ∈ centralizer {d})
     (hC : commutativeSystemCentralizer x z c a = centralizer {d}) :
@@ -498,13 +511,13 @@ private theorem mem_V_extPoint (inj : (Sum.elim x z).Injective)
   · rw [extPoint_x inj, hι hh]; exact hcomm (commute_of_centralizer_eq hC k hh)
   · rw [hz, hι hh]; exact hcomm (.one_left _)
 
-/-- The images of the new letters under the homomorphism `G(d, ℤ^{m + n}) → H` given by a solution
-`v` of the system: the `a(zⱼ)⁻¹ v(zⱼ)`, then the `a(x_k)⁻¹ v(x_k)`. -/
+/-- The images of the new letters under the homomorphism $`G(d, \mathbb{Z}^{m + n}) \to H` given by
+a solution {lean}`v` of the system: the $`a(z_j)^{-1} v(z_j)`, then the $`a(x_k)^{-1} v(x_k)`. -/
 private def letterVals {H : Type*} [Group H] (ι : G →* H) (x : Fin n → X) (z : Fin m → X)
     (a : X → G) (v : X → H) : Fin (m + n) → H :=
   Fin.append (fun j ↦ (ι (a (z j)))⁻¹ * v (z j)) fun k ↦ (ι (a (x k)))⁻¹ * v (x k)
 
-/-- At a solution of the system, the elements `letterVals` commute with `C_G(d)`. -/
+/-- At a solution of the system, the elements {name}`letterVals` commute with $`C_G(d)`. -/
 private theorem commute_letterVals {H : Type*} [Group H] {ι : G →* H} {v : X → H}
     (hv : v ∈ V ι (commutativeSystem x z c a))
     (hC : commutativeSystemCentralizer x z c a = centralizer {d})
@@ -517,7 +530,7 @@ private theorem commute_letterVals {H : Type*} [Group H] {ι : G →* H} {v : X 
       ((commute_of_centralizer_eq hC k hh).symm.map ι).inv_right.mul_right
         (hv.2.2.2.2.1 k h hh).symm
 
-/-- At a solution of the system, the elements `letterVals` commute with each other. -/
+/-- At a solution of the system, the elements {name}`letterVals` commute with each other. -/
 private theorem commute_letterVals_letterVals {H : Type*} [Group H] {ι : G →* H} {v : X → H}
     (hv : v ∈ V ι (commutativeSystem x z c a))
     (hC : commutativeSystemCentralizer x z c a = centralizer {d})
@@ -536,7 +549,7 @@ private theorem commute_letterVals_letterVals {H : Type*} [Group H] {ι : G →*
       · simpa [letterVals] using (h5 k _ (hs l)).inv_right.mul_right (h2 k l)
     simpa [letterVals] using (hι (hs k) i').inv_left.mul_left hx
 
-/-- Every solution `v` of the system in a group `H` factors through `extPoint`. -/
+/-- Every solution {lean}`v` of the system in a group {lean}`H` factors through {name}`extPoint`. -/
 private theorem exists_comp_eval_extPoint {H : Type*} [Group H] (inj : (Sum.elim x z).Injective)
     (hs : ∀ k, a (x k) ∈ centralizer {d})
     (hC : commutativeSystemCentralizer x z c a = centralizer {d})
@@ -575,8 +588,8 @@ private theorem exists_comp_eval_extPoint {H : Type*} [Group H] (inj : (Sum.elim
       simp [τ, letterVals]
   · simp [extPoint, Function.extend_apply' _ _ _ hy]
 
-/-- The element `(g, xExp m n k)` of `C_G(d) × ℤ^{m + n}` is `g t_{m+k}` in `G(d, ℤ^{m + n})`,
-times `(t_{m+1} ⋯ t_{m+n})⁻¹` for the first variable. -/
+/-- The element {lean}`(g, xExp m n k)` of $`C_G(d) \times \mathbb{Z}^{m + n}` is $`g t_{m+k}` in
+$`G(d, \mathbb{Z}^{m + n})`, times $`(t_{m+1} \cdots t_{m+n})^{-1}` for the first variable. -/
 private theorem ofProd_xExp {g : G} (hg : g ∈ centralizer {d}) (k : Fin n) :
     (CentralizerExt.ofProd (⟨g, hg⟩, xExp m n k) : CentralizerExt d (m + n)) =
       CentralizerExt.of g * CentralizerExt.t (Fin.natAdd m k) *
@@ -588,13 +601,13 @@ private theorem ofProd_xExp {g : G} (hg : g ∈ centralizer {d}) (k : Fin n) :
     simp [Function.comp_def]
   · simp
 
-/-- The `G`-homomorphism from the group of `commutativeSystem x z c a` to the free product
-`G(d, ℤ^{m + n}) ∗ F(X)` of the extension of the centralizer of `d` with the free group on the
-variables given by `zⱼ ↦ a(zⱼ) tⱼ`, `x_k ↦ a(x_k) t_{m+k}` for `k > 1`,
-`x₁ ↦ a(x₁) t_{m+1} (t_{m+1} ⋯ t_{m+n})⁻¹`, and every other variable to itself. It is defined when
-the variables `x_k`, `zⱼ` are distinct and the centralizer `C` of the system is the centralizer of
-`d`. It has a left inverse over `G` (`exists_leftInverse_commutativeSystemEmbedding`), so it embeds
-the group of the system. -/
+/-- The {lean}`G`-homomorphism from the group of {lean}`commutativeSystem x z c a` to the free
+product $`G(d, \mathbb{Z}^{m + n}) * F(X)` of the extension of the centralizer of {lean}`d` with the
+free group on the variables given by $`z_j \mapsto a(z_j) t_j`, $`x_k \mapsto a(x_k) t_{m+k}` for
+$`k > 1`, $`x_1 \mapsto a(x_1) t_{m+1} (t_{m+1} \cdots t_{m+n})^{-1}`, and every other variable to
+itself. It is defined when the variables $`x_k`, $`z_j` are distinct and the centralizer $`C` of the
+system is the centralizer of {lean}`d`. It has a left inverse over {lean}`G`
+({forward}`exists_leftInverse_commutativeSystemEmbedding`), so it embeds the group of the system. -/
 noncomputable def commutativeSystemEmbedding (inj : (Sum.elim x z).Injective)
     (hC : commutativeSystemCentralizer x z c a = centralizer {d}) :
     GHom (SystemGroup.coeff (commutativeSystem x z c a))
@@ -606,8 +619,9 @@ section Generators
 variable {inj : (Sum.elim x z).Injective}
   {hC : commutativeSystemCentralizer x z c a = centralizer {d}}
 
-/-- `commutativeSystemEmbedding` sends `x_k` to `a(x_k) t_{m+k}`, times `(t_{m+1} ⋯ t_{m+n})⁻¹` for
-the first variable (the index `k : Fin n` starts at `0`). -/
+/-- {name}`commutativeSystemEmbedding` sends $`x_k` to $`a(x_k) t_{m+k}`, times
+$`(t_{m+1} \cdots t_{m+n})^{-1}` for the first variable (the index {lean}`k : Fin n` starts at
+$`0`). -/
 @[simp]
 theorem commutativeSystemEmbedding_mk_inr_of_x (k : Fin n) :
     commutativeSystemEmbedding inj hC
@@ -617,7 +631,7 @@ theorem commutativeSystemEmbedding_mk_inr_of_x (k : Fin n) :
         else 1) := by
   rw [commutativeSystemEmbedding, SystemGroup.evalGHom_mk, eval_inr_of, extPoint_x inj, ofProd_xExp]
 
-/-- `commutativeSystemEmbedding` sends `zⱼ` to `a(zⱼ) tⱼ`. -/
+/-- {name}`commutativeSystemEmbedding` sends $`z_j` to $`a(z_j) t_j`. -/
 @[simp]
 theorem commutativeSystemEmbedding_mk_inr_of_z (j : Fin m) :
     commutativeSystemEmbedding inj hC
@@ -625,7 +639,7 @@ theorem commutativeSystemEmbedding_mk_inr_of_z (j : Fin m) :
       inl (CentralizerExt.of (a (z j)) * CentralizerExt.t (Fin.castAdd n j)) := by
   rw [commutativeSystemEmbedding, SystemGroup.evalGHom_mk, eval_inr_of, extPoint_z inj]
 
-/-- `commutativeSystemEmbedding` fixes every variable other than the `x_k` and the `zⱼ`. -/
+/-- {name}`commutativeSystemEmbedding` fixes every variable other than the $`x_k` and the $`z_j`. -/
 @[simp]
 theorem commutativeSystemEmbedding_mk_inr_of_of_forall_ne {y : X} (hx : ∀ k, x k ≠ y)
     (hz : ∀ j, z j ≠ y) :
@@ -637,10 +651,11 @@ theorem commutativeSystemEmbedding_mk_inr_of_of_forall_ne {y : X} (hx : ∀ k, x
 
 end Generators
 
-/-- If the centralizer `C` of the system is the centralizer of `d`, `commutativeSystemEmbedding`
-has a left inverse over `G`: the group of the system `commutativeSystem x z c a` is a retract over
-`G` of the free product `G(d, ℤ^{m + n}) ∗ F(X)` of the extension of the centralizer of `d` with
-the free group on the variables. -/
+/-- If the centralizer $`C` of the system is the centralizer of {lean}`d`,
+{name}`commutativeSystemEmbedding` has a left inverse over {lean}`G`: the group of the system
+{lean}`commutativeSystem x z c a` is a retract over {lean}`G` of the free product
+$`G(d, \mathbb{Z}^{m + n}) * F(X)` of the extension of the centralizer of {lean}`d` with the free
+group on the variables. -/
 theorem exists_leftInverse_commutativeSystemEmbedding (inj : (Sum.elim x z).Injective)
     (hC : commutativeSystemCentralizer x z c a = centralizer {d}) :
     ∃ ψ : GHom (inl.comp CentralizerExt.of : G →* GX (CentralizerExt d (m + n)) X)
@@ -661,8 +676,8 @@ theorem exists_leftInverse_commutativeSystemEmbedding (inj : (Sum.elim x z).Inje
     rw [commutativeSystemEmbedding, SystemGroup.evalGHom_mk, GHom.coe_mk]
     simpa [hξ] using DFunLike.congr_fun hψ w
 
-/-- If the centralizer `C` of the system is the centralizer of `d`, `commutativeSystemEmbedding`
-is injective. -/
+/-- If the centralizer $`C` of the system is the centralizer of {lean}`d`,
+{name}`commutativeSystemEmbedding` is injective. -/
 theorem commutativeSystemEmbedding_injective (inj : (Sum.elim x z).Injective)
     (hC : commutativeSystemCentralizer x z c a = centralizer {d}) :
     Function.Injective (commutativeSystemEmbedding inj hC) :=
@@ -670,10 +685,10 @@ theorem commutativeSystemEmbedding_injective (inj : (Sum.elim x z).Injective)
 
 /-! ### The radical -/
 
-/-- Let `G` be a nonabelian fully residually free group, `d ≠ 1`, and the variables `x_k`, `zⱼ`
-distinct. If the centralizer `C` of the system is the centralizer of `d`, then the radical of
-`commutativeSystem x z c a` is its normal closure: its group embeds over `G` in
-`G(d, ℤ^{m + n}) ∗ F(X)`, which is discriminated by `G`. -/
+/-- Let {lean}`G` be a nonabelian fully residually free group, $`d \ne 1`, and the variables $`x_k`,
+$`z_j` distinct. If the centralizer $`C` of the system is the centralizer of {lean}`d`, then the
+radical of {lean}`commutativeSystem x z c a` is its normal closure: its group embeds over {lean}`G`
+in $`G(d, \mathbb{Z}^{m + n}) * F(X)`, which is discriminated by {lean}`G`. -/
 theorem Rad_commutativeSystem_eq_normalClosure (hG : IsFullyResiduallyFree G)
     (hna : ¬IsMulCommutative G) (inj : (Sum.elim x z).Injective) (hd : d ≠ 1)
     (hC : commutativeSystemCentralizer x z c a = centralizer {d}) :
@@ -692,8 +707,9 @@ private theorem toWord_orientableCoeff_zero_eq_sqConjWord {m : ℕ} {x y : Fin 0
     (orientableCoeff 0 m hm x y z inj c hc d hd).toWord = sqConjWord Fin.elim0 z c d := by
   simp [toWord_def, sqConjWord]
 
-/-- In genus `0` the injectivity hypothesis of `orientableCoeff` gives the injectivity of the
-variables `Sum.elim Fin.elim0 z` of `sqConjWord Fin.elim0 z c d`. -/
+/-- In genus $`0` the injectivity hypothesis of {name}`orientableCoeff` gives the injectivity of the
+variables {lean}`Sum.elim Fin.elim0 z` of {name}`sqConjWord` applied to {name}`Fin.elim0`, $`z`,
+$`c` and $`d`. -/
 private theorem injective_elim0_of_orientableCoeff_zero {m : ℕ} {x y : Fin 0 → X}
     {z : Fin m → X} (inj : (Sum.elim (Sum.elim x y) z).Injective) :
     (Sum.elim (Fin.elim0 : Fin 0 → X) z).Injective :=
@@ -718,10 +734,11 @@ private theorem isCommutative_nonorientableCoeff_iff {hn : 0 < n}
       (atomVals x z c v).IsChain Commute := by
   simp [isCommutative_iff, atomVals, List.map_ofFn, Function.comp_def]
 
-/-- Let `c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`m > 0`, distinct variables `zⱼ`,
-`cⱼ ≠ 1` and `d ≠ 1`) over a commutative transitive group `G`. If all its solutions are
-commutative, then at every solution `a` the centralizer of the elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` is the
-centralizer of `d`: this is the centralizer `C` of `commutativeSystem Fin.elim0 z c a`. -/
+/-- Let $`c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`m > 0`, distinct variables
+$`z_j`, $`c_j \ne 1` and $`d \ne 1`) over a commutative transitive group {lean}`G`. If all its
+solutions are commutative, then at every solution {lean}`a` the centralizer of the elements
+$`a(z_j)^{-1} c_j a(z_j)` is the centralizer of {lean}`d`: this is the centralizer $`C` of
+{lean}`commutativeSystem Fin.elim0 z c a`. -/
 theorem commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero
     (hG : IsCommTransitive G) {m : ℕ} {x y : Fin 0 → X} {z : Fin m → X} {c : Fin m → G} {d : G}
     (hm : 0 < 0 + m)
@@ -736,11 +753,11 @@ theorem commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_
       (injective_elim0_of_orientableCoeff_zero inj) hc
       (fun v hv ↦ isCommutative_orientableCoeff_zero_iff.1 (hall v hv)) ha)
 
-/-- Let `x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`n > 0`, distinct variables,
-`cⱼ ≠ 1` and `d ≠ 1`) over a torsion-free commutative transitive group `G`. If all its solutions
-are commutative, then at every solution `a` the centralizer of the elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)`
-and `a(x_k)` is the centralizer of `d`: this is the centralizer `C` of
-`commutativeSystem x z c a`. -/
+/-- Let $`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`n > 0`,
+distinct variables, $`c_j \ne 1` and $`d \ne 1`) over a torsion-free commutative transitive group
+{lean}`G`. If all its solutions are commutative, then at every solution {lean}`a` the centralizer of
+the elements $`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)` is the centralizer of {lean}`d`: this is the
+centralizer $`C` of {lean}`commutativeSystem x z c a`. -/
 theorem commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff
     [IsMulTorsionFree G] (hG : IsCommTransitive G) {n m : ℕ} {x : Fin n → X} {z : Fin m → X}
     {c : Fin m → G} {d : G} (hn : 0 < n)
@@ -754,9 +771,10 @@ theorem commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoe
   exact centralizer_eq_of_mem_V hG hd ha (mem_centralizer_of_mem_V hG inj hc hall' ha)
     (conj_mem_centralizer_of_mem_V hG inj hc hall' ha)
 
-/-- Let `c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`m > 0`, distinct variables `zⱼ`,
-`cⱼ ≠ 1` and `d ≠ 1`) over a CSA group `G`, with a solution `a`. If all its solutions are
-commutative, it has the same solutions as `commutativeSystem Fin.elim0 z c a`. -/
+/-- Let $`c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`m > 0`, distinct variables
+$`z_j`, $`c_j \ne 1` and $`d \ne 1`) over a CSA group {lean}`G`, with a solution {lean}`a`. If all
+its solutions are commutative, it has the same solutions as
+{lean}`commutativeSystem Fin.elim0 z c a`. -/
 theorem V_toWord_orientableCoeff_zero_of_forall_isCommutative (hG : IsCSA G) {m : ℕ}
     {x y : Fin 0 → X} {z : Fin m → X} {c : Fin m → G} {d : G} (hm : 0 < 0 + m)
     (inj : (Sum.elim (Sum.elim x y) z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) {a : X → G}
@@ -774,9 +792,10 @@ theorem V_toWord_orientableCoeff_zero_of_forall_isCommutative (hG : IsCSA G) {m 
     (hb ha) isEmptyElim (hb hv) (by simp),
     mem_V_of_mem_V_commutativeSystem hG.isCommTransitive hd ha isEmptyElim (hb ha)⟩
 
-/-- Let `x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`n > 0`, distinct variables,
-`cⱼ ≠ 1` and `d ≠ 1`) over a torsion-free CSA group `G`, with a solution `a`. If all its solutions
-are commutative, it has the same solutions as `commutativeSystem x z c a`. -/
+/-- Let $`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`n > 0`,
+distinct variables, $`c_j \ne 1` and $`d \ne 1`) over a torsion-free CSA group {lean}`G`, with a
+solution {lean}`a`. If all its solutions are commutative, it has the same solutions as
+{lean}`commutativeSystem x z c a`. -/
 theorem V_toWord_nonorientableCoeff_of_forall_isCommutative [IsMulTorsionFree G] (hG : IsCSA G)
     {n m : ℕ} {x : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d : G} (hn : 0 < n)
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) {a : X → G}
@@ -796,10 +815,10 @@ theorem V_toWord_nonorientableCoeff_of_forall_isCommutative [IsMulTorsionFree G]
   exact mem_V_commutativeSystem_of_prod_eq hG hc hd ha hs hb hvx hvz
     (prod_eq_of_mem_V hG hc hd ha hs hb hv hvx hvz)
 
-/-- Let `c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`m > 0`, distinct variables `zⱼ`,
-`cⱼ ≠ 1` and `d ≠ 1`) over a nonabelian fully residually free group `G`, with a solution `a`. If
-all its solutions are commutative, its radical is the normal closure of
-`commutativeSystem Fin.elim0 z c a`. -/
+/-- Let $`c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`m > 0`, distinct variables
+$`z_j`, $`c_j \ne 1` and $`d \ne 1`) over a nonabelian fully residually free group {lean}`G`, with a
+solution {lean}`a`. If all its solutions are commutative, its radical is the normal closure of
+{lean}`commutativeSystem Fin.elim0 z c a`. -/
 theorem Rad_toWord_orientableCoeff_zero_of_forall_isCommutative (hG : IsFullyResiduallyFree G)
     (hna : ¬IsMulCommutative G) {m : ℕ} {x y : Fin 0 → X} {z : Fin m → X} {c : Fin m → G} {d : G}
     (hm : 0 < 0 + m)
@@ -816,10 +835,10 @@ theorem Rad_toWord_orientableCoeff_zero_of_forall_isCommutative (hG : IsFullyRes
     (commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero
       hG.isCommTransitive hm inj hc hd ha hall)
 
-/-- Let `x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` be a standard equation (`n > 0`, distinct variables,
-`cⱼ ≠ 1` and `d ≠ 1`) over a nonabelian fully residually free group `G`, with a solution `a`. If
-all its solutions are commutative, its radical is the normal closure of
-`commutativeSystem x z c a`. -/
+/-- Let $`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` be a standard equation ($`n > 0`,
+distinct variables, $`c_j \ne 1` and $`d \ne 1`) over a nonabelian fully residually free group
+{lean}`G`, with a solution {lean}`a`. If all its solutions are commutative, its radical is the
+normal closure of {lean}`commutativeSystem x z c a`. -/
 theorem Rad_toWord_nonorientableCoeff_of_forall_isCommutative (hG : IsFullyResiduallyFree G)
     (hna : ¬IsMulCommutative G) {n m : ℕ} {x : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d : G}
     (hn : 0 < n)

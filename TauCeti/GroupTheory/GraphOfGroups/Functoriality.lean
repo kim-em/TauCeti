@@ -9,53 +9,66 @@ public import TauCeti.GroupTheory.GraphOfGroups.BaseVertex
 public import TauCeti.GroupTheory.GraphOfGroups.Hom
 public import TauCeti.GroupTheory.GraphOfGroups.SpanningTree
 import Mathlib.CategoryTheory.PathCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the fundamental group of a graph of groups at a vertex
 
-A morphism `Φ : 𝔸 → 𝔹` of graphs of groups, with graph morphism `[·]`, vertex group homomorphisms
-`φ_v` and twisting elements `δ_e`, sends an `𝔸`-path to a `𝔹`-path letter by letter: an element
-`g ∈ A_v` is sent to the letter `φ_v g ∈ B_[v]`, and a dart `e` to the three letters
-`δ_e, [e], δ_{rev e}⁻¹`. Merging consecutive vertex group letters, this is the path `μ(p)` that
-Kapovich, Weidmann and Myasnikov attach to an `𝔸`-graph, for which `δ_e = e_α` and
-`δ_{rev e}⁻¹ = e_ω`. The path map is compatible with concatenation and reversal and sends homotopic
-paths to homotopic paths, so it induces a homomorphism `π₁.map Φ a : π₁(𝔸, a) →* π₁(𝔹, [a])`.
+A morphism $`\Phi : \mathbb{A} \to \mathbb{B}` of graphs of groups, with graph morphism $`[\cdot]`,
+vertex group homomorphisms $`\varphi_v` and twisting elements $`\delta_e`, sends an
+$`\mathbb{A}`-path to a $`\mathbb{B}`-path letter by letter: an element $`g \in A_v` is sent to the
+letter $`\varphi_v g \in B_v`, and a dart $`e` to the three letters
+$`\delta_e, [e], \delta_{\operatorname{rev}(e)}^{-1}`. Merging consecutive vertex group letters,
+this is the path $`\mu(p)` that Kapovich, Weidmann and Myasnikov attach to an $`\mathbb{A}`-graph,
+for which $`\delta_e = e_{\alpha}` and $`\delta_{\operatorname{rev}(e)}^{-1} = e_{\omega}`. The path
+map is compatible with concatenation and reversal and sends homotopic paths to homotopic paths, so
+it induces a homomorphism {forward_lean (ns := TauCeti.GraphOfGroups)}`π₁.map Φ a` from
+$`\pi_1(\mathbb{A}, a)` to $`\pi_1(\mathbb{B}, [a])`.
 
-The identity morphism induces the identity and composite morphisms induce composite
-homomorphisms. The induced homomorphisms commute with the conjugations `π₁.vertexHom` of vertex
-groups and with change of base vertex. Reading paths in the presented groups, they are compatible
-with the homomorphisms `π₁Tree.map Φ : π₁(𝔸, T) →* π₁(𝔹, T')` relative to sets of darts; in
-particular, for spanning trees `T` and `T'` whose darts satisfy the hypothesis of `π₁Tree.map`,
-`π₁.map Φ` and `π₁Tree.map Φ` correspond under the isomorphisms `π₁Equiv`.
+The identity morphism induces the identity and composite morphisms induce composite homomorphisms.
+The induced homomorphisms commute with the conjugations
+{name (full := TauCeti.GraphOfGroups.π₁.vertexHom)}`π₁.vertexHom` of vertex groups and with change
+of base vertex. Reading paths in the presented groups, they are compatible with the homomorphisms
+{forward_lean (ns := TauCeti.GraphOfGroups)}`π₁Tree.map Φ` from $`\pi_1(\mathbb{A}, T)` to
+$`\pi_1(\mathbb{B}, T')` relative to sets of darts; in particular, for spanning trees
+$`T` and $`T'` whose darts satisfy the hypothesis of
+{name (full := TauCeti.GraphOfGroups.π₁Tree.map)}`π₁Tree.map`,
+{forward_lean (ns := TauCeti.GraphOfGroups.Path.Homotopic)}`π₁.map Φ` and
+{forward_lean (ns := TauCeti.GraphOfGroups.Path.Homotopic)}`π₁Tree.map Φ` correspond under the
+isomorphisms {forward_lean (ns := TauCeti.GraphOfGroups.Path.Homotopic)}`π₁Equiv`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.Hom.mapLetter`, `TauCeti.GraphOfGroups.Hom.mapPath`: the `𝔹`-path read
-  along a letter and along an `𝔸`-path.
-* `TauCeti.GraphOfGroups.π₁.map`: the homomorphism `π₁(𝔸, a) →* π₁(𝔹, [a])` induced by a
-  morphism.
+* {forward}`TauCeti.GraphOfGroups.Hom.mapLetter`, {forward}`TauCeti.GraphOfGroups.Hom.mapPath`: the
+  $`\mathbb{B}`-path read along a letter and along an $`\mathbb{A}`-path.
+* {forward}`TauCeti.GraphOfGroups.π₁.map`: the homomorphism from $`\pi_1(\mathbb{A}, a)` to
+  $`\pi_1(\mathbb{B}, [a])` induced by a morphism.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.Hom.mapPath_comp`, `TauCeti.GraphOfGroups.Hom.mapPath_reverse`: the path
-  map preserves concatenation and reversal.
-* `TauCeti.GraphOfGroups.Hom.edgePath_mapPath`: the underlying edge path of the image is the image
-  of the underlying edge path under the graph morphism.
-* `TauCeti.GraphOfGroups.Path.Homotopic.mapPath`: the path map preserves homotopy.
-* `TauCeti.GraphOfGroups.π₁.map_id`, `TauCeti.GraphOfGroups.π₁.map_comp_map`: functoriality.
-* `TauCeti.GraphOfGroups.π₁.map_vertexHom`: the induced homomorphism sends `p g p⁻¹` to
-  `μ(p) φ(g) μ(p)⁻¹`.
-* `TauCeti.GraphOfGroups.π₁.map_mulEquivOfPath`: naturality of the change of base vertex.
-* `TauCeti.GraphOfGroups.π₁.toπ₁Tree_map`, `TauCeti.GraphOfGroups.π₁Equiv_map`,
-  `TauCeti.GraphOfGroups.π₁.map_π₁Equiv_symm`: compatibility with the induced homomorphisms of the
-  presented groups.
+* {forward}`TauCeti.GraphOfGroups.Hom.mapPath_comp`,
+  {forward}`TauCeti.GraphOfGroups.Hom.mapPath_reverse`: the path map preserves concatenation and
+  reversal.
+* {forward}`TauCeti.GraphOfGroups.Hom.edgePath_mapPath`: the underlying edge path of the image is
+  the image of the underlying edge path under the graph morphism.
+* {forward}`TauCeti.GraphOfGroups.Path.Homotopic.mapPath`: the path map preserves homotopy.
+* {forward}`TauCeti.GraphOfGroups.π₁.map_id`, {forward}`TauCeti.GraphOfGroups.π₁.map_comp_map`:
+  functoriality.
+* {forward}`TauCeti.GraphOfGroups.π₁.map_vertexHom`: the induced homomorphism sends $`p g p^{-1}` to
+  $`\mu(p) \varphi(g) \mu(p)^{-1}`.
+* {forward}`TauCeti.GraphOfGroups.π₁.map_mulEquivOfPath`: naturality of the change of base vertex.
+* {forward}`TauCeti.GraphOfGroups.π₁.toπ₁Tree_map`, {forward}`TauCeti.GraphOfGroups.π₁Equiv_map`,
+  {forward}`TauCeti.GraphOfGroups.π₁.map_π₁Equiv_symm`: compatibility with the induced homomorphisms
+  of the presented groups.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definitions 2.2–2.3; §3, Definition 3.1,
   Convention 3.5 and Proposition 3.7.
-* H. Bass, *Covering theory for graphs of groups*, J. Pure Appl. Algebra 89 (1993), §2.
+* H. Bass, _Covering theory for graphs of groups_, J. Pure Appl. Algebra 89 (1993), §2.
 -/
 
 public section
@@ -74,8 +87,9 @@ namespace Hom
 
 variable (Φ : Hom 𝔸 𝔹)
 
-/-- The `𝔹`-path read along a letter of an `𝔸`-path: an element `g ∈ A_v` is read as the letter
-`φ_v g`, and a dart `e` as the letters `δ_e, [e], δ_{rev e}⁻¹`. -/
+/-- The {lean}`𝔹`-path read along a letter of an {lean}`𝔸`-path: an element $`g \in A_v` is read as
+the letter $`\varphi_v g`, and a dart $`e` as the letters
+$`\delta_e, [e], \delta_{\operatorname{rev}(e)}^{-1}`. -/
 def mapLetter : ∀ {x y : 𝔸.LetterVertex}, 𝔸.Letter x y →
     𝔹.Path ⟨Φ.graph.mapV x.as⟩ ⟨Φ.graph.mapV y.as⟩
   | _, _, .vertex g => Path.ofVertex (Φ.vertexHom _ g)
@@ -108,9 +122,9 @@ def mapLetter : ∀ {x y : 𝔸.LetterVertex}, 𝔸.Letter x y →
     -- which holds by unfolding `SerreGraph.Hom.toPrefunctor`.
     rfl
 
-/-- The path map of a morphism: the `𝔹`-path read along an `𝔸`-path, letter by letter. It is the
-action on paths of the functor of path categories `CategoryTheory.Paths.lift` extending
-`mapLetter`. -/
+/-- The path map of a morphism: the {lean}`𝔹`-path read along an {lean}`𝔸`-path, letter by letter.
+It is the action on paths of the functor of path categories {name}`CategoryTheory.Paths.lift`
+extending {name}`mapLetter`. -/
 def mapPath {x y : 𝔸.LetterVertex} (p : 𝔸.Path x y) :
     𝔹.Path ⟨Φ.graph.mapV x.as⟩ ⟨Φ.graph.mapV y.as⟩ :=
   (CategoryTheory.Paths.lift (V := 𝔸.LetterVertex) (C := CategoryTheory.Paths 𝔹.LetterVertex)
@@ -153,14 +167,14 @@ variable {x y z : 𝔸.LetterVertex}
     rw [Quiver.Path.reverse, mapPath_comp, ih, mapPath_cons, Quiver.Path.reverse_comp,
       mapPath_toPath, mapLetter_reverse]
 
-/-- The image of a path followed by an element `g ∈ A_a`: the image of the path followed by the
-letter `φ_a g`. -/
+/-- The image of a path followed by an element $`g \in A_a`: the image of the path followed by the
+letter $`\varphi_a g`. -/
 theorem mapPath_cons_vertex {a : Γ.V} (p : 𝔸.Path x ⟨a⟩) (g : 𝔸.vertexGroup a) :
     Φ.mapPath (p.cons (Letter.vertex g)) = (Φ.mapPath p).cons (Letter.vertex (Φ.vertexHom a g)) :=
   Path.comp_ofVertex ..
 
-/-- The image of a path followed by a dart `f`: the image of the path followed by the letters
-`δ_f, [f], δ_{rev f}⁻¹`. -/
+/-- The image of a path followed by a dart {lean}`f`: the image of the path followed by the letters
+$`\delta_f, [f], \delta_{\operatorname{rev}(f)}^{-1}`. -/
 theorem mapPath_cons_dart {a b : Γ.V} (p : 𝔸.Path x ⟨a⟩) (f : a ⟶ b) :
     Φ.mapPath (p.cons (Letter.dart f)) =
       (((Φ.mapPath p).cons (Letter.vertex (Φ.twistArrow f))).cons
@@ -170,7 +184,7 @@ theorem mapPath_cons_dart {a b : Γ.V} (p : 𝔸.Path x ⟨a⟩) (f : a ⟶ b) :
   rw [mapPath_cons, mapLetter_dart, Quiver.Path.comp_cons, Quiver.Path.comp_cons,
     Path.comp_ofVertex]
 
-/-- The underlying edge path of the image of an `𝔸`-path is the image of its underlying edge
+/-- The underlying edge path of the image of an {lean}`𝔸`-path is the image of its underlying edge
 path under the graph morphism. -/
 @[simp] theorem edgePath_mapPath (p : 𝔸.Path x y) :
     (Φ.mapPath p).edgePath = (Φ.graph.toPrefunctor.mapPath p.edgePath).cast
@@ -196,7 +210,7 @@ namespace Path.Homotopic
 variable {x y : 𝔸.LetterVertex}
 
 /-- Moving an edge group element across a dart flanked by vertex group letters:
-`d, e, d'⁻¹, d' ω_e(c) d'⁻¹ ~ d α_e(c) d⁻¹, d, e, d'⁻¹`. -/
+$`d, e, d'^{-1}, d' \omega_e(c) d'^{-1} \sim d \alpha_e(c) d^{-1}, d, e, d'^{-1}`. -/
 private theorem cons_dart_ω_conj {z : 𝔹.LetterVertex} {a b : Δ.V} (r : 𝔹.Path z ⟨a⟩)
     (d : 𝔹.vertexGroup a) (d' : 𝔹.vertexGroup b) (e : a ⟶ b) (c : 𝔹.edgeGroup
         (Δ.toGeomEdge e.val)) :
@@ -218,7 +232,8 @@ private theorem cons_dart_ω_conj {z : 𝔹.LetterVertex} {a b : Δ.V} (r : 𝔹
   rw [show d * 𝔹.αArrow e c * d⁻¹ * d = d * 𝔹.αArrow e c by group]
   exact (((Homotopic.mul _ _ _).symm.cons _).cons _)
 
-/-- The path map respects the elementary move `e, ω_e(c) ~ α_e(c), e` at a dart `e`. -/
+/-- The path map respects the elementary move $`e, \omega_e(c) \sim \alpha_e(c), e` at a dart
+{lean}`e`. -/
 private theorem mapPath_dart_ω (Φ : Hom 𝔸 𝔹) (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e))
     (p : 𝔸.Path x ⟨Γ.src e⟩) :
     (Φ.mapPath ((p.cons (Letter.dart (Γ.dart e))).cons (Letter.vertex (𝔸.ω e c)))).Homotopic
@@ -233,8 +248,8 @@ private theorem mapPath_dart_ω (Φ : Hom 𝔸 𝔹) (e : Γ.E) (c : 𝔸.edgeGr
   exact cons_dart_ω_conj (Φ.mapPath p) _ _ (Quiver.Hom.cast (Φ.graph.toPrefunctor_obj _)
     (Φ.graph.toPrefunctor_obj _) (Φ.graph.toPrefunctor.map ⟨e, rfl, rfl⟩)) (Φ.edgeHom e c)
 
-/-- The path map of a morphism of graphs of groups sends homotopic `𝔸`-paths to homotopic
-`𝔹`-paths. -/
+/-- The path map of a morphism of graphs of groups sends homotopic {lean}`𝔸`-paths to homotopic
+{lean}`𝔹`-paths. -/
 theorem mapPath (Φ : Hom 𝔸 𝔹) {p q : 𝔸.Path x y} (h : p.Homotopic q) :
     (Φ.mapPath p).Homotopic (Φ.mapPath q) := by
   induction h with
@@ -269,7 +284,8 @@ theorem id_mapPath (p : 𝔸.Path x y) : ((Hom.id 𝔸).mapPath p).Homotopic p :
         Hom.cast_id_graph_toPrefunctor_map]
       exact (Homotopic.one _).trans (((Homotopic.one _).trans ih).cons _)
 
-/-- Merging the twisting letters of a composite: `g₁ g₂, e, (h₁ h₂)⁻¹ ~ g₁, g₂, e, h₂⁻¹, h₁⁻¹`. -/
+/-- Merging the twisting letters of a composite:
+$`g_1 g_2, e, (h_1 h_2)^{-1} \sim g_1, g_2, e, h_2^{-1}, h_1^{-1}`. -/
 private theorem cons_mul_dart_mul_inv {z : 𝔹.LetterVertex} {a b : Δ.V} {r r' : 𝔹.Path z ⟨a⟩}
     (h : r.Homotopic r') (g₁ g₂ : 𝔹.vertexGroup a) (e : a ⟶ b) (h₁ h₂ : 𝔹.vertexGroup b) :
     Homotopic (((r.cons (Letter.vertex (g₁ * g₂))).cons (Letter.dart e)).cons
@@ -307,8 +323,9 @@ namespace π₁
 
 variable {a b c : Γ.V}
 
-/-- The homomorphism `π₁(𝔸, a) →* π₁(𝔹, [a])` induced by a morphism `Φ : 𝔸 → 𝔹` of graphs of
-groups: the class of a closed `𝔸`-path `p` is sent to the class of its image `μ(p)`. -/
+/-- The homomorphism from $`\pi_1(\mathbb{A}, a)` to $`\pi_1(\mathbb{B}, [a])` induced by a morphism
+$`\Phi : \mathbb{A} \to \mathbb{B}` of graphs of groups: the class of a closed {lean}`𝔸`-path $`p`
+is sent to the class of its image $`\mu(p)`. -/
 def map (Φ : Hom 𝔸 𝔹) (a : Γ.V) : π₁ 𝔸 a →* π₁ 𝔹 (Φ.graph.mapV a) where
   toFun := lift (fun p => mk (Φ.mapPath p)) fun _ _ h => mk_eq_mk_iff.2 (h.mapPath Φ)
   map_one' := by rw [← mk_nil, lift_mk, Hom.mapPath_nil, mk_nil]
@@ -328,20 +345,21 @@ theorem map_cast (h : a = b) (x : π₁ 𝔸 a) :
   subst h
   rfl
 
-/-- The induced homomorphism sends `p g p⁻¹` to `μ(p) φ(g) μ(p)⁻¹`. -/
+/-- The induced homomorphism sends $`p g p^{-1}` to $`\mu(p) \varphi(g) \mu(p)^{-1}`. -/
 @[simp] theorem map_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (g : 𝔸.vertexGroup b) :
     map Φ a (vertexHom p g) = vertexHom (Φ.mapPath p) (Φ.vertexHom b g) := by
   rw [vertexHom_apply, map_mk, Hom.mapPath_comp, Hom.mapPath_comp, Hom.mapPath_reverse,
     Hom.mapPath_ofVertex, vertexHom_apply]
 
-/-- The induced homomorphism composed with the conjugation of `A_b` along `p` is the conjugation of
-`B_[b]` along `μ(p)` composed with `φ_b`. -/
+/-- The induced homomorphism composed with the conjugation of $`A_b` along {lean}`p` is the
+conjugation of $`B_b` along $`\mu(p)` composed with $`\varphi_b`. -/
 @[simp] theorem map_comp_vertexHom (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     (map Φ a).comp (vertexHom p) = (vertexHom (Φ.mapPath p)).comp (Φ.vertexHom b) :=
   MonoidHom.ext (map_vertexHom Φ p)
 
 /-- The induced homomorphisms commute with change of base vertex: changing the base vertex along
-`p` and then applying `Φ` is applying `Φ` and then changing the base vertex along `μ(p)`. -/
+{lean}`p` and then applying {lean}`Φ` is applying {lean}`Φ` and then changing the base vertex along
+$`\mu(p)`. -/
 theorem map_mulEquivOfPath (p : 𝔸.Path ⟨a⟩ ⟨b⟩) (x : π₁ 𝔸 a) :
     map Φ b (mulEquivOfPath p x) = mulEquivOfPath (Φ.mapPath p) (map Φ a x) :=
   induction_on x fun q => by
@@ -357,7 +375,7 @@ theorem cast_map {Φ Ψ : Hom 𝔸 𝔹} (h : Φ = Ψ) (a : Γ.V) (ha : Φ.graph
   subst h
   rfl
 
-/-- The identity morphism induces the identity of `π₁(𝔸, a)`. -/
+/-- The identity morphism induces the identity of $`\pi_1(\mathbb{A}, a)`. -/
 @[simp] theorem map_id (a : Γ.V) : map (Hom.id 𝔸) a = MonoidHom.id (π₁ 𝔸 a) :=
   MonoidHom.ext fun x => induction_on x fun p => by
     rw [map_mk, MonoidHom.id_apply, mk_eq_mk_iff]
@@ -384,8 +402,8 @@ section toπ₁Tree
 
 variable (Φ : Hom 𝔸 𝔹) {T : Set Γ.E} {T' : Set Δ.E} (hT : ∀ e ∈ T, Φ.edgeImage T' e = 1)
 
-/-- Reading the image of a letter in `π₁(𝔹, T')` is applying `π₁Tree.map Φ` to the reading of the
-letter in `π₁(𝔸, T)`. -/
+/-- Reading the image of a letter in $`\pi_1(\mathbb{B}, T')` is applying {lean}`π₁Tree.map Φ` to
+the reading of the letter in $`\pi_1(\mathbb{A}, T)`. -/
 theorem Path.toπ₁Tree_mapLetter {x y : 𝔸.LetterVertex} (l : 𝔸.Letter x y) :
     (Φ.mapLetter l).toπ₁Tree T' = π₁Tree.map Φ hT (l.toπ₁Tree T) := by
   cases l with
@@ -401,8 +419,8 @@ theorem Path.toπ₁Tree_mapLetter {x y : 𝔸.LetterVertex} (l : 𝔸.Letter x 
       (congrArg Φ.graph.mapV ((Γ.src_rev _).trans f.property.2))]
     simp [Hom.twistArrow_def, π₁Tree.of_cast, Hom.edgeImage_def, mul_assoc, -MulEquiv.cast_apply]
 
-/-- Reading the image of an `𝔸`-path in `π₁(𝔹, T')` is applying `π₁Tree.map Φ` to the reading of
-the path in `π₁(𝔸, T)`. -/
+/-- Reading the image of an {lean}`𝔸`-path in $`\pi_1(\mathbb{B}, T')` is applying
+{lean}`π₁Tree.map Φ` to the reading of the path in $`\pi_1(\mathbb{A}, T)`. -/
 theorem Path.toπ₁Tree_mapPath {x y : 𝔸.LetterVertex} (p : 𝔸.Path x y) :
     (Φ.mapPath p).toπ₁Tree T' = π₁Tree.map Φ hT (p.toπ₁Tree T) := by
   induction p with
@@ -411,7 +429,8 @@ theorem Path.toπ₁Tree_mapPath {x y : 𝔸.LetterVertex} (p : 𝔸.Path x y) :
     rw [Hom.mapPath_cons, toπ₁Tree_comp, toπ₁Tree_cons, map_mul, ih, toπ₁Tree_mapLetter Φ hT]
 
 /-- The homomorphism induced on the fundamental groups at vertices and the homomorphism induced on
-the presented groups commute with the reading maps `π₁(𝔸, a) →* π₁(𝔸, T)`. -/
+the presented groups commute with the reading maps from $`\pi_1(\mathbb{A}, a)` to
+$`\pi_1(\mathbb{A}, T)`. -/
 theorem π₁.toπ₁Tree_map (a : Γ.V) (x : π₁ 𝔸 a) :
     π₁.toπ₁Tree 𝔹 (Φ.graph.mapV a) T' (π₁.map Φ a x) = π₁Tree.map Φ hT (π₁.toπ₁Tree 𝔸 a T x) :=
   π₁.induction_on x fun p => by
@@ -424,14 +443,16 @@ section π₁Equiv
 variable (Φ : Hom 𝔸 𝔹) {v₀ : Γ.V} {T : Γ.SpanningTree} {T' : Δ.SpanningTree}
   (hT : ∀ e ∈ T.darts, Φ.edgeImage T'.darts e = 1)
 
-/-- For spanning trees `T` and `T'` whose darts satisfy the hypothesis of `π₁Tree.map`, the
-isomorphisms `π₁Equiv` carry `π₁.map Φ` to `π₁Tree.map Φ`. -/
+/-- For spanning trees {lean}`T` and {lean}`T'` whose darts satisfy the hypothesis of
+{name}`π₁Tree.map`, the isomorphisms {name}`π₁Equiv` carry {lean}`π₁.map Φ` to {lean}`π₁Tree.map Φ`.
+-/
 theorem π₁Equiv_map (x : π₁ 𝔸 v₀) :
     π₁Equiv 𝔹 (Φ.graph.mapV v₀) T' (π₁.map Φ v₀ x) = π₁Tree.map Φ hT (π₁Equiv 𝔸 v₀ T x) := by
   rw [π₁Equiv_apply, π₁Equiv_apply, π₁.toπ₁Tree_map Φ hT]
 
 variable (v₀) in
-/-- The homomorphism `π₁.map Φ`, read through the isomorphisms `π₁Equiv`, is `π₁Tree.map Φ`. -/
+/-- The homomorphism {lean}`π₁.map Φ`, read through the isomorphisms {name}`π₁Equiv`, is
+{lean}`π₁Tree.map Φ`. -/
 theorem π₁.map_π₁Equiv_symm (y : π₁Tree 𝔸 T.darts) : π₁.map Φ v₀ ((π₁Equiv 𝔸 v₀ T).symm y) =
     (π₁Equiv 𝔹 (Φ.graph.mapV v₀) T').symm (π₁Tree.map Φ hT y) := by
   rw [MulEquiv.eq_symm_apply, π₁Equiv_map Φ hT, MulEquiv.apply_symm_apply]

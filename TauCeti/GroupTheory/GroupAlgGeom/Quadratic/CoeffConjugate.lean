@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard quadratic words are not conjugate to coefficients
 
-By [IFT], §2.7, Lemma 1, a strictly quadratic word of `G[X] = G ∗ F(X)` is carried to a
-standard quadratic word by an automorphism of `G[X]` fixing `G`. As stated this fails for the
-coefficients and their conjugates, such as the strictly quadratic word `z⁻¹ c z`: the reduction
-ends, after a conjugation, either at a coefficient `c ∈ G` or at a standard quadratic word. This
-file shows that the two alternatives exclude each other: no standard quadratic word is conjugate
-in `G[X]` to a coefficient, the trivial coefficient included
-(`TauCeti.GroupAlgGeom.Quadratic.Standard.not_isConj_inl`,
-`TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_inl`). Consequently a conjugate
-`w` of `a` in any group `A` is not carried to a standard quadratic word by any homomorphism sending
-`a` to a coefficient `inl d` followed by a conjugation
-(`Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`).
-For `z⁻¹ c z` with `c ≠ 1` this shows that the coefficient alternative cannot be avoided.
+By \[IFT\], §2.7, Lemma 1, a strictly quadratic word of $`G[X] = G * F(X)` is carried to a standard
+quadratic word by an automorphism of $`G[X]` fixing $`G`. As stated this fails for the coefficients
+and their conjugates, such as the strictly quadratic word $`z^{-1} c z`: the reduction ends, after a
+conjugation, either at a coefficient $`c \in G` or at a standard quadratic word. This file shows
+that the two alternatives exclude each other: no standard quadratic word is conjugate in $`G[X]` to
+a coefficient, the trivial coefficient included
+({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.not_isConj_inl`,
+{forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_inl`). Consequently a conjugate
+$`w` of $`a` in any group $`A` is not carried to a standard quadratic word by any homomorphism
+sending $`a` to a coefficient {name (full := Monoid.Coprod.inl)}`inl` $`d` followed by a conjugation
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl)}`Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`).
+For $`z^{-1} c z` with $`c \ne 1` this shows that the coefficient alternative cannot be avoided.
 
-The separation follows from cyclic reduction relative to `G`: a standard quadratic word has a
-cyclically reduced normal form (`Standard.isCyclicallyReduced_reducedWord`) in which every variable
-from its nonempty variable set `S.vars` occurs twice (`Standard.vars_nonempty`,
-`Standard.occurrences_toWord_of_mem_vars`), whereas any cyclically reduced word conjugate to a
-coefficient has no variable letters (`GX.IsCyclicallyReduced.countVar_eq_zero_of_eq_conj_inl`).
+The separation follows from cyclic reduction relative to $`G`: a standard quadratic word has a
+cyclically reduced normal form
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.isCyclicallyReduced_reducedWord)}`Standard.isCyclicallyReduced_reducedWord`)
+in which every variable from its nonempty variable set
+{name}`TauCeti.GroupAlgGeom.Quadratic.Standard.vars` of $`S` occurs twice
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.vars_nonempty)}`Standard.vars_nonempty`,
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.occurrences_toWord_of_mem_vars)}`Standard.occurrences_toWord_of_mem_vars`),
+whereas any cyclically reduced word conjugate to a coefficient has no variable letters
+({name (full := TauCeti.GroupAlgGeom.GX.IsCyclicallyReduced.countVar_eq_zero_of_eq_conj_inl)}`GX.IsCyclicallyReduced.countVar_eq_zero_of_eq_conj_inl`).
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.not_isConj_inl`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_inl`: a standard quadratic word is not
-  conjugate to a coefficient.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`: a
-  homomorphism sending an element `a` to a coefficient and a conjugation do not carry a conjugate
-  of `a` to a standard quadratic word.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.not_isConj_inl`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_inl`: a standard quadratic word
+  is not conjugate to a coefficient.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`: a
+  homomorphism sending an element $`a` to a coefficient and a conjugation do not carry a conjugate
+  of $`a` to a standard quadratic word.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definition 3 and Lemma 1.
 -/
 
@@ -54,10 +61,10 @@ variable {G X : Type*} [Group G]
 
 /-! ### Standard quadratic words and coefficients -/
 
-/-- **A standard quadratic word is not conjugate to a coefficient**, the trivial coefficient
-included. Hence the two possible outcomes of reducing a strictly quadratic word by automorphisms
-of `G[X]` fixing `G` and conjugations, a coefficient or a standard quadratic word, exclude each
-other. -/
+/-- *A standard quadratic word is not conjugate to a coefficient*, the trivial coefficient included.
+Hence the two possible outcomes of reducing a strictly quadratic word by automorphisms of $`G[X]`
+fixing {lean}`G` and conjugations, a coefficient or a standard quadratic word, exclude each other.
+-/
 theorem not_isConj_inl (S : Standard G X) (g : G) : ¬IsConj (inl g : GX G X) S.toWord := by
   intro h
   obtain ⟨u, hu⟩ := isConj_iff.1 h
@@ -68,15 +75,17 @@ theorem not_isConj_inl (S : Standard G X) (g : G) : ¬IsConj (inl g : GX G X) S.
   rw [GX.occurrences_eq_countVar_reducedWord, hc] at ho
   exact absurd ho (by decide)
 
-/-- A standard quadratic word is not equal to any conjugate `u * inl g * u⁻¹` of a coefficient. -/
+/-- A standard quadratic word is not equal to any conjugate {lean}`u * inl g * u⁻¹` of a
+coefficient. -/
 theorem toWord_ne_conj_inl (S : Standard G X) (u : GX G X) (g : G) :
     S.toWord ≠ u * inl g * u⁻¹ :=
   fun h => S.not_isConj_inl g (isConj_iff.2 ⟨u, h.symm⟩)
 
-/-- A homomorphism `A →* G[X]` sending `a : A` to a coefficient `inl d`, followed by a
-conjugation in `G[X]`, does not carry any conjugate `w` of `a` to a standard quadratic word.
-For instance the strictly quadratic word `z⁻¹ c z` is not brought to a standard quadratic word by
-a change of coordinates over `G` and a conjugation. -/
+/-- A homomorphism {lean}`A →* GX G X` sending $`a : A` to a coefficient
+{name (full := Monoid.Coprod.inl)}`inl` $`d`, followed by a conjugation in $`G[X]`, does not carry
+any conjugate {lean}`w` of {lean}`a` to a standard quadratic word. For instance the strictly
+quadratic word $`z^{-1} c z` is not brought to a standard quadratic word by a change of coordinates
+over {lean}`G` and a conjugation. -/
 theorem toWord_ne_conj_map_of_isConj_of_map_eq_inl {A F : Type*} [Group A] [FunLike F A (GX G X)]
     [MonoidHomClass F A (GX G X)] (S : Standard G X) {f : F} {a w : A} {d : G}
     (hw : IsConj a w) (hf : f a = inl d) (u : GX G X) :

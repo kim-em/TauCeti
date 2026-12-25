@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 
+set_option doc.verso true
+
 /-!
 # Homomorphisms out of a group extension
 
@@ -17,7 +19,7 @@ monoid targets, such as the endomorphisms of a module, without first constructin
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -40,9 +42,9 @@ theorem exists_eq_inl_mul_section (e : E) :
   obtain ⟨d, hd⟩ := he
   exact ⟨d, by rw [hd, inv_mul_cancel_right]⟩
 
-/-- A homomorphism `φ` of extensions inducing `β` on the quotient groups sends the value of a
-section `s` at `q` to the value of any section `s'` of the target at `β q`, up to a kernel
-element on the left. -/
+/-- A homomorphism {lean}`φ` of extensions inducing {lean}`β` on the quotient groups sends the value
+of a section {lean}`s` at {lean}`q` to the value of any section {lean}`s'` of the target at
+{lean}`β q`, up to a kernel element on the left. -/
 theorem exists_map_section_eq_inl_mul {K' E' Q' : Type*} [Group K'] [Group E'] [Group Q']
     {S' : GroupExtension K' E' Q'} (s' : S'.Section) (φ : E →* E') (β : Q →* Q')
     (hright : S'.rightHom.comp φ = β.comp S.rightHom) (q : Q) :

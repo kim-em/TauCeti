@@ -10,60 +10,81 @@ import TauCeti.Data.List.ProdOfFn
 import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.GroupTheory.GroupAction.FixedPoints
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic automorphisms of a non-orientable quadratic word
 
-Let `G` be a group and `X` a set of variables containing pairwise distinct variables `xᵢ`, `yᵢ`
-(`i = 1, …, n`), `zⱼ` (`j = 1, …, m`) and `uₖ` (`k = 1, …, r`), and let `cⱼ ∈ G`. [IFT], §7.5,
-writes a non-orientable quadratic equation in a mixed form with commutators and one or two
-squares, (113) and (114), whose left side is the word
-`S₁ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ] ∏ₖ uₖ²` (`basicMixedWord`), where `[x, y] = x⁻¹ y⁻¹ x y`. This file
-defines the `G`-automorphisms of the free `G`-group `G[X]` that [IFT], §7.5, adds to the
-orientable basic automorphisms of `S₀ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ]`
-(`TauCeti.GroupAlgGeom.Lift.basicWord`). Writing `w^A = A⁻¹ w A`, they are
-* `basicLinkSq`: `zⱼ ↦ zⱼ A`, `uₖ ↦ uₖ^A` with `A = zⱼ⁻¹ cⱼ zⱼ uₖ²`;
-* `basicCommSq`: `xᵢ ↦ A⁻¹ xᵢ`, `yᵢ ↦ yᵢ^A`, `uₖ ↦ uₖ^A` with `A = yᵢ uₖ²`;
-* `basicSqMul`: `uₖ ↦ uₖ A`, `uₖ' ↦ A⁻¹ uₖ'` with `A = uₖ uₖ'`;
-* `basicSqConj`: `uₖ ↦ uₖ^A`, `uₖ' ↦ uₖ'^A` with `A = uₖ² uₖ'²`.
+Let $`G` be a group and $`X` a set of variables containing pairwise distinct variables $`x_i`,
+$`y_i` ($`i = 1, \ldots, n`), $`z_j` ($`j = 1, \ldots, m`) and $`u_k` ($`k = 1, \ldots, r`), and let
+$`c_j \in G`. \[IFT\], §7.5, writes a non-orientable quadratic equation in a mixed form with
+commutators and one or two squares, (113) and (114), whose left side is the word
+$`S_1 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i] \prod_k u_k^2`
+({forward (full := TauCeti.GroupAlgGeom.Lift.basicMixedWord)}`basicMixedWord`), where
+$`[x, y] = x^{-1} y^{-1} x y`. This file defines the $`G`-automorphisms of the free $`G`-group
+$`G[X]` that \[IFT\], §7.5, adds to the orientable basic automorphisms of
+$`S_0 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i]` ({name}`TauCeti.GroupAlgGeom.Lift.basicWord`).
+Writing $`w^A = A^{-1} w A`, they are
+* {forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq)}`basicLinkSq`: $`z_j \mapsto z_j A`,
+  $`u_k \mapsto u_k^A` with $`A = z_j^{-1} c_j z_j u_k^2`;
+* {forward (full := TauCeti.GroupAlgGeom.Lift.basicCommSq)}`basicCommSq`: $`x_i \mapsto A^{-1} x_i`,
+  $`y_i \mapsto y_i^A`, $`u_k \mapsto u_k^A` with $`A = y_i u_k^2`;
+* {forward (full := TauCeti.GroupAlgGeom.Lift.basicSqMul)}`basicSqMul`: $`u_k \mapsto u_k A`,
+  $`u_k' \mapsto A^{-1} u_k'` with $`A = u_k u_k'`;
+* {forward (full := TauCeti.GroupAlgGeom.Lift.basicSqConj)}`basicSqConj`: $`u_k \mapsto u_k^A`,
+  $`u_k' \mapsto u_k'^A` with $`A = u_k^2 u_k'^2`.
 
-Each multiplies or conjugates the variables of two atoms of `S₁` by a word `A` that it fixes, so
-it is a twist (`TauCeti.GroupAlgGeom.twist`), and it fixes `S₁` when the two atoms are adjacent:
-`basicLinkSq` when there is no commutator and it links the last coefficient atom with the first
-square, `basicCommSq` when it links the last commutator with the first square, and `basicSqMul`,
-`basicSqConj` for two consecutive squares. In [IFT], §7.5, they are the automorphisms `γₘ`,
-`γₘ₊₁`, `γₘ₊₂` (no commutator) and `γₘ₊₄ₙ`, `γₘ₊₄ₙ₊₁`, `γₘ₊₄ₙ₊₂` (at least one commutator) of
-equation (114). In `γₘ₊₁` and `γₘ₊₄ₙ₊₁` the image `uₖ (uₖ uₖ')` of `uₖ` is a product, not a
-conjugate: only the product makes these maps automorphisms fixing `uₖ² uₖ'²`.
+Each multiplies or conjugates the variables of two atoms of $`S_1` by a word $`A` that it fixes, so
+it is a twist ({name}`TauCeti.GroupAlgGeom.twist`), and it fixes $`S_1` when the two atoms are
+adjacent: {forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq)}`basicLinkSq` when there is no
+commutator and it links the last coefficient atom with the first square,
+{forward (full := TauCeti.GroupAlgGeom.Lift.basicCommSq)}`basicCommSq` when it links the last
+commutator with the first square, and
+{forward (full := TauCeti.GroupAlgGeom.Lift.basicSqMul)}`basicSqMul`,
+{forward (full := TauCeti.GroupAlgGeom.Lift.basicSqConj)}`basicSqConj` for two consecutive squares.
+In \[IFT\], §7.5, they are the automorphisms $`\gamma_m`, $`\gamma_{m+1}`, $`\gamma_{m+2}` (no
+commutator) and $`\gamma_{m+4n}`, $`\gamma_{m+4n+1}`, $`\gamma_{m+4n+2}` (at least one commutator)
+of equation (114). In $`\gamma_{m+1}` and $`\gamma_{m+4n+1}` the image $`u_k (u_k u_k')` of $`u_k`
+is a product, not a conjugate: only the product makes these maps automorphisms fixing
+$`u_k^2 u_k'^2`.
 
-Being twists, their powers are given by the same formulas with `A ^ p` in place of `A`, for
-every integer `p`, as [IFT], Lemma 41, computes the positive powers of the orientable basic
+Being twists, their powers are given by the same formulas with $`A^p` in place of $`A`, for
+every integer $`p`, as \[IFT\], Lemma 41, computes the positive powers of the orientable basic
 automorphisms.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.sqAtom`: the square `uₖ²` of a variable.
-* `TauCeti.GroupAlgGeom.Lift.basicMixedWord`: the word `S₁`.
-* `TauCeti.GroupAlgGeom.Lift.basicLinkSq`, `basicCommSq`, `basicSqMul`, `basicSqConj`: the basic
-  automorphisms of the squares.
+* {forward}`TauCeti.GroupAlgGeom.Lift.sqAtom`: the square $`u_k^2` of a variable.
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicMixedWord`: the word $`S_1`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicLinkSq`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicCommSq)}`basicCommSq`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicSqMul)}`basicSqMul`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicSqConj)}`basicSqConj`: the basic automorphisms of
+  the squares.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.basicLinkSq_basicMixedWord`,
-  `TauCeti.GroupAlgGeom.Lift.basicCommSq_basicMixedWord`,
-  `TauCeti.GroupAlgGeom.Lift.basicSqMul_basicMixedWord`,
-  `TauCeti.GroupAlgGeom.Lift.basicSqConj_basicMixedWord`: the basic automorphisms of the squares
-  fix `S₁`; so do their inverses and their natural and integer powers
-  (`basicLinkSq_symm_basicMixedWord`, `basicLinkSq_pow_basicMixedWord`,
-  `basicLinkSq_zpow_basicMixedWord`, and the same for the other three).
-* `TauCeti.GroupAlgGeom.Lift.basicLinkSq_inl`, `basicLinkSq_inr_of_z` and the lemmas after them:
-  the basic automorphisms of the squares, their inverses and their natural and integer powers on
-  the coefficients and on the variables.
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicLinkSq_basicMixedWord`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.basicCommSq_basicMixedWord`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.basicSqMul_basicMixedWord`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.basicSqConj_basicMixedWord`: the basic automorphisms of the
+  squares fix $`S_1`; so do their inverses and their natural and integer powers
+  ({forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq_symm_basicMixedWord)}`basicLinkSq_symm_basicMixedWord`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq_pow_basicMixedWord)}`basicLinkSq_pow_basicMixedWord`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq_zpow_basicMixedWord)}`basicLinkSq_zpow_basicMixedWord`,
+  and the same for the other three).
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicLinkSq_inl`,
+  {forward (full := TauCeti.GroupAlgGeom.Lift.basicLinkSq_inr_of_z)}`basicLinkSq_inr_of_z` and the
+  lemmas after them: the basic automorphisms of the squares, their inverses and their natural and
+  integer powers on the coefficients and on the variables.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
-  290 (2005), §7.5, (113), (114) and the automorphisms `γₘ, …, γₘ₊₄ₙ₊₂`; §7.1, Lemma 41.
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
+  290 (2005), §7.5, (113), (114) and the automorphisms $`\gamma_m, \ldots, \gamma_{m+4n+2}`; §7.1,
+  Lemma 41.
 -/
 
 public section
@@ -75,18 +96,18 @@ namespace TauCeti.GroupAlgGeom.Lift
 
 variable {G X : Type*} [Group G] {n m r : ℕ}
 
-/-! ### The word `S₁` -/
+/-! ### The word $`S_1` -/
 
 section Word
 
 variable (x y : Fin n → X) (z : Fin m → X) (u : Fin r → X) (c : Fin m → G)
 
-/-- The square `uₖ²` of a variable. -/
+/-- The square $`u_k^2` of a variable. -/
 def sqAtom (k : Fin r) : GX G X :=
   inr (.of (u k)) ^ 2
 
-/-- The word `S₁ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ] ∏ₖ uₖ²`, the left side of [IFT], §7.5, (113) and
-(114) without its constant. -/
+/-- The word $`S_1 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i] \prod_k u_k^2`, the left side of
+\[IFT\], §7.5, (113) and (114) without its constant. -/
 def basicMixedWord : GX G X :=
   basicWord x y z c * (List.ofFn (sqAtom (G := G) u)).prod
 
@@ -101,7 +122,8 @@ variable {H : Type*} [Group H] (ι : G →* H) (v : X → H)
 theorem eval_sqAtom (k : Fin r) : eval ι v (sqAtom (G := G) u k) = v (u k) ^ 2 := by
   simp [sqAtom_def]
 
-/-- The value of the word `S₁` at a point `v`: the value of `S₀` times `∏ₖ v(uₖ)²`. -/
+/-- The value of the word $`S_1` at a point {lean}`v`: the value of $`S_0` times
+$`\prod_k v(u_k)^2`. -/
 @[simp]
 theorem eval_basicMixedWord :
     eval ι v (basicMixedWord x y z u c) =
@@ -112,12 +134,12 @@ end Word
 
 /-! ### Twists fixing the squares -/
 
-/-- A twist whose exponents vanish at `uₖ` fixes the square `uₖ²`. -/
+/-- A twist whose exponents vanish at $`u_k` fixes the square $`u_k^2`. -/
 theorem twistHom_sqAtom_of_eq_zero {u : Fin r → X} {B : GX G X} {e : X → ℤ × ℤ} (k : Fin r)
     (hk : e (u k) = 0) : twistHom B e (sqAtom u k) = sqAtom u k := by
   simp [sqAtom_def, hk]
 
-/-! ### Exponents at the variables of `S₁` -/
+/-! ### Exponents at the variables of $`S_1` -/
 
 section BlockExp
 
@@ -167,9 +189,10 @@ private theorem twistHom_linkSqTerm {B : GX G X} (hB : Commute B (coeffAtom z c 
         group
     _ = _ := hB.inv_mul_cancel
 
-/-- The basic automorphism `zⱼ ↦ zⱼ A`, `uₖ ↦ A⁻¹ uₖ A` of `G[X]`, where `A = zⱼ⁻¹ cⱼ zⱼ uₖ²`;
-the other variables are fixed. For the last coefficient atom and the first square of an equation
-without commutators it is the automorphism `γₘ` of [IFT], §7.5. -/
+/-- The basic automorphism $`z_j \mapsto z_j A`, $`u_k \mapsto A^{-1} u_k A` of $`G[X]`, where
+$`A = z_j^{-1} c_j z_j u_k^2`; the other variables are fixed. For the last coefficient atom and the
+first square of an equation without commutators it is the automorphism $`\gamma_m` of \[IFT\], §7.5.
+-/
 noncomputable def basicLinkSq : MulAut (GX G X) :=
   twist (coeffAtom z c j * sqAtom u k)
     (blockExp (Sum.elim (Sum.elim (Sum.elim x y) z) u)
@@ -265,7 +288,7 @@ theorem basicLinkSq_pow_inr_of_of_ne {v : X} (hz : v ≠ z j) (hu : v ≠ u k) (
   simpa using basicLinkSq_zpow_inr_of_of_ne inj c j k hz hu p
 
 /-- For an equation without commutators, the basic automorphism of the last coefficient atom and
-the first square fixes the word `S₁`. -/
+the first square fixes the word $`S_1`. -/
 theorem basicLinkSq_basicMixedWord (hn : n = 0) (hj : (j : ℕ) + 1 = m) (hk : (k : ℕ) = 0) :
     basicLinkSq inj c j k (basicMixedWord x y z u c) = basicMixedWord x y z u c := by
   subst hn
@@ -318,9 +341,10 @@ private theorem twistHom_commSqTerm {B : GX G X} (hB : Commute B (inr (.of (y i)
         group
     _ = _ := hB.inv_mul_cancel
 
-/-- The basic automorphism `xᵢ ↦ A⁻¹ xᵢ`, `yᵢ ↦ A⁻¹ yᵢ A`, `uₖ ↦ A⁻¹ uₖ A` of `G[X]`, where
-`A = yᵢ uₖ²`; the other variables are fixed. For the last commutator and the first square it is
-the automorphism `γₘ₊₄ₙ` of [IFT], §7.5. -/
+/-- The basic automorphism $`x_i \mapsto A^{-1} x_i`, $`y_i \mapsto A^{-1} y_i A`,
+$`u_k \mapsto A^{-1} u_k A` of $`G[X]`, where $`A = y_i u_k^2`; the other variables are fixed. For
+the last commutator and the first square it is the automorphism $`\gamma_{m+4n}` of \[IFT\], §7.5.
+-/
 noncomputable def basicCommSq : MulAut (GX G X) :=
   twist (inr (.of (y i)) * sqAtom u k)
     (blockExp (Sum.elim (Sum.elim (Sum.elim x y) z) u)
@@ -455,7 +479,7 @@ private theorem basicCommSq_commAtom_mul_sqAtom :
     commutatorElement_def]
   group
 
-/-- The basic automorphism of the last commutator and the first square fixes the word `S₁`. -/
+/-- The basic automorphism of the last commutator and the first square fixes the word $`S_1`. -/
 theorem basicCommSq_basicMixedWord (hi : (i : ℕ) + 1 = n) (hk : (k : ℕ) = 0) :
     basicCommSq inj i k (basicMixedWord x y z u c) = basicMixedWord x y z u c := by
   have hS : basicMixedWord x y z u c = (List.ofFn (coeffAtom z c)).prod *
@@ -517,10 +541,10 @@ private theorem twistHom_sqMulTerm {B : GX G X}
       Pi.single_eq_of_ne (Ne.symm hkk), add_zero, zero_add, zpow_zero, zpow_one, zpow_neg]
     group
 
-/-- The basic automorphism `uₖ ↦ uₖ A`, `uₖ' ↦ A⁻¹ uₖ'` of `G[X]`, where `A = uₖ uₖ'`, for
-`k ≠ k'` (for `k = k'` it conjugates `uₖ` by `A = uₖ²`, which fixes it); the other variables are
-fixed. For the two squares of [IFT], (114), it is the automorphism `γₘ₊₁`, respectively
-`γₘ₊₄ₙ₊₁`, of [IFT], §7.5. -/
+/-- The basic automorphism $`u_k \mapsto u_k A`, $`u_k' \mapsto A^{-1} u_k'` of $`G[X]`, where
+$`A = u_k u_k'`, for $`k \ne k'` (for $`k = k'` it conjugates $`u_k` by $`A = u_k^2`, which fixes
+it); the other variables are fixed. For the two squares of \[IFT\], (114), it is the automorphism
+$`\gamma_{m+1}`, respectively $`\gamma_{m+4n+1}`, of \[IFT\], §7.5. -/
 noncomputable def basicSqMul : MulAut (GX G X) :=
   twist (inr (.of (u k)) * inr (.of (u k')))
     (blockExp (Sum.elim (Sum.elim (Sum.elim x y) z) u)
@@ -621,8 +645,8 @@ private theorem basicSqMul_sqAtom_mul_sqAtom (h : k ≠ k') :
     mul_one, sq]
   group
 
-/-- The basic automorphism `uₖ ↦ uₖ (uₖ uₖ₊₁)`, `uₖ₊₁ ↦ (uₖ uₖ₊₁)⁻¹ uₖ₊₁` of two consecutive
-squares fixes the word `S₁`. -/
+/-- The basic automorphism $`u_k \mapsto u_k (u_k u_{k+1})`,
+$`u_{k+1} \mapsto (u_k u_{k+1})^{-1} u_{k+1}` of two consecutive squares fixes the word $`S_1`. -/
 theorem basicSqMul_basicMixedWord (hk : (k : ℕ) + 1 = k') :
     basicSqMul inj k k' (basicMixedWord x y z u c) = basicMixedWord x y z u c := by
   have hne : k ≠ k' := fun h => by simp [h] at hk
@@ -667,9 +691,9 @@ private theorem twistHom_sqConjTerm {B : GX G X} (hB : Commute B (sqAtom u k * s
         group
     _ = _ := hB.inv_mul_cancel
 
-/-- The basic automorphism `uₖ ↦ A⁻¹ uₖ A`, `uₖ' ↦ A⁻¹ uₖ' A` of `G[X]`, where `A = uₖ² uₖ'²`;
-the other variables are fixed. For the two squares of [IFT], (114), it is the automorphism
-`γₘ₊₂`, respectively `γₘ₊₄ₙ₊₂`, of [IFT], §7.5. -/
+/-- The basic automorphism $`u_k \mapsto A^{-1} u_k A`, $`u_k' \mapsto A^{-1} u_k' A` of $`G[X]`,
+where $`A = u_k^2 u_k'^2`; the other variables are fixed. For the two squares of \[IFT\], (114), it
+is the automorphism $`\gamma_{m+2}`, respectively $`\gamma_{m+4n+2}`, of \[IFT\], §7.5. -/
 noncomputable def basicSqConj : MulAut (GX G X) :=
   twist (sqAtom u k * sqAtom u k')
     (blockExp (Sum.elim (Sum.elim (Sum.elim x y) z) u)
@@ -767,7 +791,7 @@ theorem basicSqConj_pow_inr_of_of_ne {v : X} (hk : v ≠ u k) (hk' : v ≠ u k')
   simpa using basicSqConj_zpow_inr_of_of_ne inj k k' hk hk' p
 
 /-- The basic automorphism conjugating two consecutive square variables by the product of their
-squares fixes the word `S₁`. -/
+squares fixes the word $`S_1`. -/
 theorem basicSqConj_basicMixedWord (hk : (k : ℕ) + 1 = k') :
     basicSqConj inj k k' (basicMixedWord x y z u c) = basicMixedWord x y z u c := by
   rw [basicSqConj, twist_apply, basicMixedWord_def, map_mul, twistHom_basicWord c

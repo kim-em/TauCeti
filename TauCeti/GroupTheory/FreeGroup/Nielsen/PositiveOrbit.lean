@@ -15,75 +15,85 @@ import Mathlib.Tactic.Group
 import TauCeti.Algebra.Group.Subgroup.Closure
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Nielsen orbits on exterior pairs
 
-A homomorphism `φ` from the free group `F₂` on `a, b` to a group `G` is recorded by the pair
-`(φ a, φ b)`. Precomposing `φ` with the automorphisms `a ↦ a, b ↦ a b` and `a ↦ b a, b ↦ b` of
-`F₂`, whose abelianizations `[[1, 1], [0, 1]]` and `[[1, 0], [1, 1]]` generate `SL₂(ℤ)`, is the
-pair of permutations `TauCeti.nielsenRight` and `TauCeti.nielsenLeft` of `G × G`; they generate
-the *positive Nielsen group* `TauCeti.positiveNielsenGroup G`. Inner automorphisms of `F₂` act by
-simultaneous conjugation, and the central element `γ₋ᵢ : (a, b) ↦ (a⁻¹, b⁻¹)` of `Out⁺(F₂)` acts
-by inverting both entries; together these generate the *exterior inversion group*
-`TauCeti.exteriorInversionGroup G`. On surjections, its orbit space is `Epi^ext(F₂, G)/⟨γ₋ᵢ⟩`.
+A homomorphism $`\varphi` from the free group $`F_2` on $`a, b` to a group $`G` is recorded by the
+pair $`(\varphi a, \varphi b)`. Precomposing $`\varphi` with the automorphisms
+$`a \mapsto a, b \mapsto a b` and $`a \mapsto b a, b \mapsto b` of $`F_2`, whose abelianizations
+$`[[1, 1], [0, 1]]` and $`[[1, 0], [1, 1]]` generate $`\operatorname{SL}_2(\mathbb{Z})`, is the pair
+of permutations {forward}`TauCeti.nielsenRight` and {forward}`TauCeti.nielsenLeft` of $`G \times G`;
+they generate the _positive Nielsen group_ {forward}`TauCeti.positiveNielsenGroup` of $`G`. Inner
+automorphisms of $`F_2` act by simultaneous conjugation, and the central element
+$`\gamma_{-i} : (a, b) \mapsto (a^{-1}, b^{-1})` of $`\operatorname{Out}^+(F_2)` acts by inverting
+both entries; together these generate the _exterior inversion group_
+{forward}`TauCeti.exteriorInversionGroup` of $`G`. On surjections, its orbit space is
+$`\operatorname{Epi}^{\mathrm{ext}}(F_2, G)/\langle \gamma_{-i} \rangle`.
 
-The *coarse Nielsen orbit* `TauCeti.coarseNielsenOrbit u v` is the image of the positive Nielsen
-orbit of `(u, v)` in that orbit space. In W. Chen's theory of nonabelian level structures on
-elliptic curves its cardinality is the degree over the `j`-line of the coarse curve of a component
-of the level stack `M(G)`, and Chen's combinatorial congruence asserts that, for a generating pair
-of a finite group, this cardinality is divisible by the order of `⁅u, v⁆` divided by its greatest
-common divisor with an explicit factor determined by `⁅u, v⁆`.
+The _coarse Nielsen orbit_ {forward}`TauCeti.coarseNielsenOrbit` of $`u` and $`v` is the image of
+the positive Nielsen orbit of $`(u, v)` in that orbit space. In W. Chen's theory of nonabelian level
+structures on elliptic curves its cardinality is the degree over the $`j`-line of the coarse curve
+of a component of the level stack $`M(G)`, and Chen's combinatorial congruence asserts that, for a
+generating pair of a finite group, this cardinality is divisible by the order of $`[u, v]` divided
+by its greatest common divisor with an explicit factor determined by $`[u, v]`.
 
-The two groups do not commute: `nielsenRight` sends `(u⁻¹, v⁻¹)` to `(u⁻¹, u⁻¹ v⁻¹)`, the inverse
-of `(u, u v)` conjugated by `u⁻¹`. They commute up to a simultaneous conjugation depending on
-the pair (`TauCeti.exists_smul_inv_eq_conjAct_smul_inv`), a pair-level shadow of the centrality
-of `γ₋ᵢ` in `Out⁺(F₂)`. So the positive Nielsen group still acts on the orbit space of the
-exterior inversion group, and the coarse Nielsen orbit is an orbit of that action
-(`TauCeti.coarseNielsenOrbit_eq_orbit`).
+The two groups do not commute: {forward (full := TauCeti.nielsenRight)}`nielsenRight` sends
+$`(u^{-1}, v^{-1})` to $`(u^{-1}, u^{-1} v^{-1})`, the inverse of $`(u, u v)` conjugated by
+$`u^{-1}`. They commute up to a simultaneous conjugation depending on the pair
+({forward}`TauCeti.exists_smul_inv_eq_conjAct_smul_inv`), a pair-level shadow of the centrality of
+$`\gamma_{-i}` in $`\operatorname{Out}^+(F_2)`. So the positive Nielsen group still acts on the
+orbit space of the exterior inversion group, and the coarse Nielsen orbit is an orbit of that action
+({forward}`TauCeti.coarseNielsenOrbit_eq_orbit`).
 
-The two moves preserve generation, `⟨u, u v⟩ = ⟨u, v⟩`, and conjugate the commutator,
-`⁅u, u v⁆ = u ⁅u, v⁆ u⁻¹` and `⁅v u, v⁆ = v ⁅u, v⁆ v⁻¹`; the exterior inversion group also
-preserves generation and the conjugacy class of the commutator, since
-`(u v) ⁅u⁻¹, v⁻¹⁆ (u v)⁻¹ = ⁅u, v⁆`. So generation and the commutator class are constant on each
-coarse Nielsen orbit.
+The two moves preserve generation, $`\langle u, u v\rangle = \langle u, v\rangle`, and conjugate the
+commutator, $`[u, u v] = u [u, v] u^{-1}` and $`[v u, v] = v [u, v] v^{-1}`; the exterior inversion
+group also preserves generation and the conjugacy class of the commutator, since
+$`(u v) [u^{-1}, v^{-1}] (u v)^{-1} = [u, v]`. So generation and the commutator class are constant
+on each coarse Nielsen orbit.
 
 ## Main definitions
 
-* `TauCeti.nielsenRight G`, `TauCeti.nielsenLeft G`: the positive transvections
-  `(u, v) ↦ (u, u v)` and `(u, v) ↦ (v u, v)`.
-* `TauCeti.positiveNielsenGroup G`: the group of permutations of `G × G` they generate.
-* `TauCeti.exteriorInversionGroup G`: the group generated by simultaneous conjugation and
-  `γ₋ᵢ : (u, v) ↦ (u⁻¹, v⁻¹)`.
-* `TauCeti.coarseNielsenOrbit u v`: the image of the positive Nielsen orbit of `(u, v)` in the
-  orbit space of the exterior inversion group.
+* {forward}`TauCeti.nielsenRight` of $`G`, {forward}`TauCeti.nielsenLeft` of $`G`: the positive
+  transvections $`(u, v) \mapsto (u, u v)` and $`(u, v) \mapsto (v u, v)`.
+* {forward}`TauCeti.positiveNielsenGroup` of $`G`: the group of permutations of $`G \times G` they
+  generate.
+* {forward}`TauCeti.exteriorInversionGroup` of $`G`: the group generated by simultaneous conjugation
+  and $`\gamma_{-i} : (u, v) \mapsto (u^{-1}, v^{-1})`.
+* {forward}`TauCeti.coarseNielsenOrbit` of $`u` and $`v`: the image of the positive Nielsen orbit of
+  $`(u, v)` in the orbit space of the exterior inversion group.
 
 ## Main results
 
-* `TauCeti.mem_exteriorInversionGroup_iff`, `TauCeti.mem_orbit_exteriorInversionGroup_iff`: the
-  elements of the exterior inversion group are the simultaneous conjugations and their products
-  with `γ₋ᵢ`.
-* `TauCeti.mk_eq_mk_exteriorInversionGroup_iff`: equality of exterior classes is simultaneous
-  conjugacy, possibly after inverting both entries.
-* `TauCeti.exists_smul_inv_eq_conjAct_smul_inv`: positive Nielsen moves commute with `γ₋ᵢ` up to
-  simultaneous conjugation; they commute with simultaneous conjugation on the nose
-  (`TauCeti.apply_conjAct_smul_of_mem_positiveNielsenGroup` and the `SMulCommClass` instance).
-* `TauCeti.smul_mem_orbit_exteriorInversionGroup`: positive Nielsen moves preserve the orbits of
-  the exterior inversion group, giving an action of `positiveNielsenGroup G` on its orbit space.
-* `TauCeti.coarseNielsenOrbit_eq_orbit`: the coarse Nielsen orbit of `(u, v)` is the orbit of its
-  class under that action. It depends only on the exterior class of `(u, v)`
-  (`TauCeti.coarseNielsenOrbit_eq_of_mem_orbit_exteriorInversionGroup`), and two coarse Nielsen
-  orbits coincide exactly when one contains the class of the other's base pair
-  (`TauCeti.coarseNielsenOrbit_eq_iff`).
-* `TauCeti.rel_of_mem_orbit_positiveNielsenGroup`: an equivalence relation containing both moves
-  contains every positive Nielsen orbit.
-* `TauCeti.isConj_commutatorElement_of_mk_mem_coarseNielsenOrbit` and
-  `TauCeti.closure_eq_top_iff_of_mk_mem_coarseNielsenOrbit`: the commutator class and generation
-  are invariants of the coarse Nielsen orbit.
+* {forward}`TauCeti.mem_exteriorInversionGroup_iff`,
+  {forward}`TauCeti.mem_orbit_exteriorInversionGroup_iff`: the elements of the exterior inversion
+  group are the simultaneous conjugations and their products with $`\gamma_{-i}`.
+* {forward}`TauCeti.mk_eq_mk_exteriorInversionGroup_iff`: equality of exterior classes is
+  simultaneous conjugacy, possibly after inverting both entries.
+* {forward}`TauCeti.exists_smul_inv_eq_conjAct_smul_inv`: positive Nielsen moves commute with
+  $`\gamma_{-i}` up to simultaneous conjugation; they commute with simultaneous conjugation on the
+  nose ({forward}`TauCeti.apply_conjAct_smul_of_mem_positiveNielsenGroup` and the
+  {name}`SMulCommClass` instance).
+* {forward}`TauCeti.smul_mem_orbit_exteriorInversionGroup`: positive Nielsen moves preserve the
+  orbits of the exterior inversion group, giving an action of
+  {forward_lean (ns := TauCeti)}`positiveNielsenGroup G` on its orbit space.
+* {forward}`TauCeti.coarseNielsenOrbit_eq_orbit`: the coarse Nielsen orbit of $`(u, v)` is the orbit
+  of its class under that action. It depends only on the exterior class of $`(u, v)`
+  ({forward}`TauCeti.coarseNielsenOrbit_eq_of_mem_orbit_exteriorInversionGroup`), and two coarse
+  Nielsen orbits coincide exactly when one contains the class of the other's base pair
+  ({forward}`TauCeti.coarseNielsenOrbit_eq_iff`).
+* {forward}`TauCeti.rel_of_mem_orbit_positiveNielsenGroup`: an equivalence relation containing both
+  moves contains every positive Nielsen orbit.
+* {forward}`TauCeti.isConj_commutatorElement_of_mk_mem_coarseNielsenOrbit` and
+  {forward}`TauCeti.closure_eq_top_iff_of_mk_mem_coarseNielsenOrbit`: the commutator class and
+  generation are invariants of the coarse Nielsen orbit.
 
 ## References
 
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*,
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_,
   Ann. of Math. (2) 199 (2024), 301–443; §1.1 and the paragraph after Theorem 4.10.5.
 -/
 
@@ -99,28 +109,30 @@ section Definitions
 
 variable (G : Type*) [Group G]
 
-/-- The positive Nielsen transvection `(u, v) ↦ (u, u v)`: precomposition of the homomorphism
-`a ↦ u, b ↦ v` from the free group on `a, b` with the automorphism `a ↦ a, b ↦ a b`, whose
-abelianization is `[[1, 1], [0, 1]]`. -/
+/-- The positive Nielsen transvection $`(u, v) \mapsto (u, u v)`: precomposition of the homomorphism
+$`a \mapsto u, b \mapsto v` from the free group on $`a, b` with the automorphism
+$`a \mapsto a, b \mapsto a b`, whose abelianization is $`[[1, 1], [0, 1]]`. -/
 def nielsenRight : Equiv.Perm (G × G) :=
   Equiv.prodShear (Equiv.refl G) Equiv.mulLeft
 
-/-- The positive Nielsen transvection `(u, v) ↦ (v u, v)`: precomposition with the automorphism
-`a ↦ b a, b ↦ b`, whose abelianization is `[[1, 0], [1, 1]]`. -/
+/-- The positive Nielsen transvection $`(u, v) \mapsto (v u, v)`: precomposition with the
+automorphism $`a \mapsto b a, b \mapsto b`, whose abelianization is $`[[1, 0], [1, 1]]`. -/
 def nielsenLeft : Equiv.Perm (G × G) :=
   (Equiv.prodComm G G).trans ((nielsenRight G).trans (Equiv.prodComm G G))
 
-/-- The positive Nielsen group: the group of permutations of `G × G` generated by the two positive
-Nielsen transvections. It is the image of the subgroup of `Aut⁺(F₂)` generated by the two
-transvections, acting on pairs by precomposition. Comparing its orbits, modulo simultaneous
-conjugation, with the orbits of `Out⁺(F₂)` rests on the generation of `Aut⁺(F₂)` by these
-transvections and the inner automorphisms, which is not formalized here. -/
+/-- The positive Nielsen group: the group of permutations of $`G \times G` generated by the two
+positive Nielsen transvections. It is the image of the subgroup of $`\operatorname{Aut}^+(F_2)`
+generated by the two transvections, acting on pairs by precomposition. Comparing its orbits, modulo
+simultaneous conjugation, with the orbits of $`\operatorname{Out}^+(F_2)` rests on the generation of
+$`\operatorname{Aut}^+(F_2)` by these transvections and the inner automorphisms, which is not
+formalized here. -/
 def positiveNielsenGroup : Subgroup (Equiv.Perm (G × G)) :=
   closure {nielsenRight G, nielsenLeft G}
 
-/-- The exterior inversion group: the group of permutations of `G × G` generated by simultaneous
-conjugation and the central Nielsen move `γ₋ᵢ : (u, v) ↦ (u⁻¹, v⁻¹)`. Its orbits on generating
-pairs are the points of `Epi^ext(F₂, G)/⟨γ₋ᵢ⟩`. -/
+/-- The exterior inversion group: the group of permutations of $`G \times G` generated by
+simultaneous conjugation and the central Nielsen move
+$`\gamma_{-i} : (u, v) \mapsto (u^{-1}, v^{-1})`. Its orbits on generating pairs are the points of
+$`\operatorname{Epi}^{\mathrm{ext}}(F_2, G)/\langle \gamma_{-i} \rangle`. -/
 def exteriorInversionGroup : Subgroup (Equiv.Perm (G × G)) :=
   (MulAction.toPermHom (ConjAct G) (G × G)).range ⊔ zpowers (Equiv.inv (G × G))
 
@@ -128,11 +140,12 @@ end Definitions
 
 variable {G : Type*} [Group G]
 
-/-- The coarse Nielsen orbit of `(u, v)`: the image of its positive Nielsen orbit in the orbit
+/-- The coarse Nielsen orbit of $`(u, v)`: the image of its positive Nielsen orbit in the orbit
 space of the exterior inversion group. For a generating pair, the intended interpretation is the
-`Out⁺(F₂)`-orbit of the class of `(u, v)` in `Epi^ext(F₂, G)/⟨γ₋ᵢ⟩`; that identification rests on
-the generation of `Aut⁺(F₂)` by the two transvections and the inner automorphisms, which is not
-formalized here. -/
+$`\operatorname{Out}^+(F_2)`-orbit of the class of $`(u, v)` in
+$`\operatorname{Epi}^{\mathrm{ext}}(F_2, G)/\langle \gamma_{-i} \rangle`; that identification rests
+on the generation of $`\operatorname{Aut}^+(F_2)` by the two transvections and the inner
+automorphisms, which is not formalized here. -/
 def coarseNielsenOrbit (u v : G) : Set (orbitRel.Quotient (exteriorInversionGroup G) (G × G)) :=
   Quotient.mk (orbitRel (exteriorInversionGroup G) (G × G)) '' orbit (positiveNielsenGroup G) (u, v)
 
@@ -165,37 +178,39 @@ theorem nielsenLeft_apply (x : G × G) : nielsenLeft G x = (x.2 * x.1, x.2) :=
 theorem nielsenLeft_symm_apply (x : G × G) : (nielsenLeft G).symm x = (x.2⁻¹ * x.1, x.2) :=
   (rfl)
 
-/-- `nielsenRight` is a generator of the positive Nielsen group. -/
+/-- {name}`nielsenRight` is a generator of the positive Nielsen group. -/
 theorem nielsenRight_mem_positiveNielsenGroup : nielsenRight G ∈ positiveNielsenGroup G :=
   subset_closure (Set.mem_insert _ _)
 
-/-- `nielsenLeft` is a generator of the positive Nielsen group. -/
+/-- {name}`nielsenLeft` is a generator of the positive Nielsen group. -/
 theorem nielsenLeft_mem_positiveNielsenGroup : nielsenLeft G ∈ positiveNielsenGroup G :=
   subset_closure (Set.mem_insert_of_mem _ rfl)
 
-/-- `nielsenRight` conjugates the commutator by the first entry: `⁅u, u v⁆ = u ⁅u, v⁆ u⁻¹`. -/
+/-- {name}`nielsenRight` conjugates the commutator by the first entry:
+$`[u, u v] = u [u, v] u^{-1}`. -/
 theorem commutatorElement_nielsenRight (x : G × G) :
     ⁅(nielsenRight G x).1, (nielsenRight G x).2⁆ = x.1 * ⁅x.1, x.2⁆ * x.1⁻¹ := by
   simp only [nielsenRight_apply, commutatorElement_def]
   group
 
-/-- `nielsenLeft` conjugates the commutator by the second entry: `⁅v u, v⁆ = v ⁅u, v⁆ v⁻¹`. -/
+/-- {name}`nielsenLeft` conjugates the commutator by the second entry:
+$`[v u, v] = v [u, v] v^{-1}`. -/
 theorem commutatorElement_nielsenLeft (x : G × G) :
     ⁅(nielsenLeft G x).1, (nielsenLeft G x).2⁆ = x.2 * ⁅x.1, x.2⁆ * x.2⁻¹ := by
   simp only [nielsenLeft_apply, commutatorElement_def]
   group
 
-/-- `nielsenRight` preserves the subgroup generated by a pair. -/
+/-- {name}`nielsenRight` preserves the subgroup generated by a pair. -/
 theorem closure_nielsenRight (x : G × G) :
     closure {(nielsenRight G x).1, (nielsenRight G x).2} = closure {x.1, x.2} :=
   closure_pair_mul_left x.1 x.2
 
-/-- `nielsenLeft` preserves the subgroup generated by a pair. -/
+/-- {name}`nielsenLeft` preserves the subgroup generated by a pair. -/
 theorem closure_nielsenLeft (x : G × G) :
     closure {(nielsenLeft G x).1, (nielsenLeft G x).2} = closure {x.1, x.2} := by
   rw [nielsenLeft_apply, Set.pair_comm, closure_pair_mul_left, Set.pair_comm]
 
-/-- **Induction along positive Nielsen orbits.** An equivalence relation that relates every pair
+/-- *Induction along positive Nielsen orbits.* An equivalence relation that relates every pair
 to its images under the two positive Nielsen transvections relates every pair to every point of
 its positive Nielsen orbit. -/
 theorem rel_of_mem_orbit_positiveNielsenGroup {r : G × G → G × G → Prop} (hr : Equivalence r)
@@ -234,7 +249,7 @@ theorem closure_eq_of_mem_orbit_positiveNielsenGroup {x y : G × G}
 /-! ### The exterior inversion group -/
 
 /-- The elements of the exterior inversion group are the simultaneous conjugations and their
-composites with `γ₋ᵢ : (u, v) ↦ (u⁻¹, v⁻¹)`. -/
+composites with $`\gamma_{-i} : (u, v) \mapsto (u^{-1}, v^{-1})`. -/
 theorem mem_exteriorInversionGroup_iff {σ : Equiv.Perm (G × G)} :
     σ ∈ exteriorInversionGroup G ↔
       ∃ g : ConjAct G, σ = MulAction.toPerm g ∨ σ = MulAction.toPerm g * Equiv.inv (G × G) := by
@@ -329,9 +344,10 @@ theorem apply_conjAct_smul_of_mem_positiveNielsenGroup {σ : Equiv.Perm (G × G)
 instance : SMulCommClass (positiveNielsenGroup G) (ConjAct G) (G × G) where
   smul_comm σ := apply_conjAct_smul_of_mem_positiveNielsenGroup σ.prop
 
-/-- **Positive Nielsen moves commute with `γ₋ᵢ` up to simultaneous conjugation.** A positive
-Nielsen move commutes with inverting both entries up to a simultaneous conjugation, which depends
-on the pair. This is a pair-level shadow of the centrality of `γ₋ᵢ` in `Out⁺(F₂)`. -/
+/-- *Positive Nielsen moves commute with $`\gamma_{-i}` up to simultaneous conjugation.* A positive
+Nielsen move commutes with inverting both entries up to a simultaneous conjugation, which depends on
+the pair. This is a pair-level shadow of the centrality of $`\gamma_{-i}` in
+$`\operatorname{Out}^+(F_2)`. -/
 theorem exists_smul_inv_eq_conjAct_smul_inv (σ : positiveNielsenGroup G) (x : G × G) :
     ∃ g : ConjAct G, σ • x⁻¹ = g • (σ • x)⁻¹ := by
   obtain ⟨σ, hσ⟩ := σ
@@ -388,21 +404,21 @@ theorem positiveNielsenGroup_smul_mk (σ : positiveNielsenGroup G) (x : G × G) 
 /-! ### Coarse Nielsen orbits -/
 
 /-- Membership in the coarse Nielsen orbit: an exterior class lies in it exactly when it is the
-class of a point of the positive Nielsen orbit of `(u, v)`. -/
+class of a point of the positive Nielsen orbit of $`(u, v)`. -/
 theorem mem_coarseNielsenOrbit_iff {u v : G}
     {q : orbitRel.Quotient (exteriorInversionGroup G) (G × G)} :
     q ∈ coarseNielsenOrbit u v ↔
       ∃ y ∈ orbit (positiveNielsenGroup G) (u, v), Quotient.mk _ y = q :=
   (Iff.rfl)
 
-/-- The coarse Nielsen orbit of `(u, v)` is the orbit of its exterior class under the positive
+/-- The coarse Nielsen orbit of $`(u, v)` is the orbit of its exterior class under the positive
 Nielsen group. -/
 theorem coarseNielsenOrbit_eq_orbit (u v : G) :
     coarseNielsenOrbit u v = orbit (positiveNielsenGroup G) (Quotient.mk _ (u, v)) := by
   rw [coarseNielsenOrbit, orbit, orbit, ← Set.range_comp]
   simp [Function.comp_def]
 
-/-- The class of `(u, v)` lies in its coarse Nielsen orbit. -/
+/-- The class of $`(u, v)` lies in its coarse Nielsen orbit. -/
 theorem mk_mem_coarseNielsenOrbit (u v : G) :
     Quotient.mk (orbitRel (exteriorInversionGroup G) (G × G)) (u, v) ∈ coarseNielsenOrbit u v :=
   Set.mem_image_of_mem _ (mem_orbit_self _)
@@ -429,8 +445,8 @@ theorem coarseNielsenOrbit_eq_of_mem_orbit_positiveNielsenGroup {u v u' v' : G}
     coarseNielsenOrbit u' v' = coarseNielsenOrbit u v :=
   coarseNielsenOrbit_eq_iff.mpr (Set.mem_image_of_mem _ h)
 
-/-- Every pair whose exterior class lies in the coarse Nielsen orbit of `(u, v)` has commutator
-conjugate to `⁅u, v⁆`. -/
+/-- Every pair whose exterior class lies in the coarse Nielsen orbit of $`(u, v)` has commutator
+conjugate to {lean}`⁅u, v⁆`. -/
 theorem isConj_commutatorElement_of_mk_mem_coarseNielsenOrbit {u v : G} {x : G × G}
     (h : Quotient.mk (orbitRel (exteriorInversionGroup G) (G × G)) x ∈ coarseNielsenOrbit u v) :
     IsConj ⁅u, v⁆ ⁅x.1, x.2⁆ := by
@@ -438,8 +454,8 @@ theorem isConj_commutatorElement_of_mk_mem_coarseNielsenOrbit {u v : G} {x : G �
   exact (isConj_commutatorElement_of_mem_orbit_positiveNielsenGroup hy).trans
     (isConj_commutatorElement_of_mem_orbit_exteriorInversionGroup (Quotient.exact hyx.symm))
 
-/-- Every pair whose exterior class lies in the coarse Nielsen orbit of `(u, v)` generates `G`
-exactly when `u` and `v` do. -/
+/-- Every pair whose exterior class lies in the coarse Nielsen orbit of $`(u, v)` generates
+{lean}`G` exactly when {lean}`u` and {lean}`v` do. -/
 theorem closure_eq_top_iff_of_mk_mem_coarseNielsenOrbit {u v : G} {x : G × G}
     (h : Quotient.mk (orbitRel (exteriorInversionGroup G) (G × G)) x ∈ coarseNielsenOrbit u v) :
     closure {x.1, x.2} = ⊤ ↔ closure {u, v} = ⊤ := by

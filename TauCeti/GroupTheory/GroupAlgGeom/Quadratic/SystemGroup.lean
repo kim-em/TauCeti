@@ -11,42 +11,47 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
 public import TauCeti.GroupTheory.SurfaceGroup.LowGenus
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Surface
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The groups of the standard quadratic equations without coefficients
 
-For a system `S` of equations over a group `G`, [IFT] writes `G_S = G[X] ⧸ ncl(S)` for the group
-of the system. The standard quadratic equations of types (1) and (3),
+For a system $`S` of equations over a group $`G`, \[IFT\] writes
+$`G_S = G[X] / \operatorname{ncl}(S)` for the group of the system. The standard quadratic equations
+of types (1) and (3),
 
-`[x₁, y₁] ⋯ [xₙ, yₙ] = 1` and `x₁² ⋯ xₙ² = 1`,
+$`[x_1, y_1] \cdots [x_n, y_n] = 1` and $`x_1^2 \cdots x_n^2 = 1`,
 
 have no coefficients, and their left sides are the defining relators of the closed orientable and
-non-orientable surface groups `S⁺(n, 0)` and `S⁻(n, 0)` in the variables. Hence the group of such
-an equation is the free product of `G` with the surface group, and with the free group on the
-variables of `X` that do not occur in the equation:
+non-orientable surface groups $`S^+(n, 0)` and $`S^-(n, 0)` in the variables. Hence the group of
+such an equation is the free product of $`G` with the surface group, and with the free group on the
+variables of $`X` that do not occur in the equation:
 
-`G_S ≃* G ∗ (S^±(n, 0) ∗ F(X ∖ {variables of S}))`.
+$`G_S \simeq_{*} G \ast (S^{\pm}(n, 0) \ast F(X \setminus \{\text{variables of } S\}))`.
 
-When every variable of `X` occurs in the equation, this is `G_S ≃* G ∗ S^±(n, 0)`.
+When every variable of $`X` occurs in the equation, this is $`G_S \simeq_{*} G \ast S^{\pm}(n, 0)`.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.orientableSystemGroupEquiv`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableSystemGroupEquiv`: the isomorphisms
-  `G_S ≃* G ∗ (S^±(n, 0) ∗ F(X ∖ {variables of S}))` for the equations of types (1) and (3).
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.orientableSystemGroupEquivOfSurjective`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableSystemGroupEquivOfSurjective`: the
-  isomorphisms `G_S ≃* G ∗ S^±(n, 0)` when every variable occurs in the equation.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orientableSystemGroupEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableSystemGroupEquiv`: the isomorphisms
+  $`G_S \simeq_{*} G \ast (S^{\pm}(n, 0) \ast F(X \setminus \{\text{variables of } S\}))` for the
+  equations of types (1) and (3).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orientableSystemGroupEquivOfSurjective`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.nonorientableSystemGroupEquivOfSurjective`: the
+  isomorphisms $`G_S \simeq_{*} G \ast S^{\pm}(n, 0)` when every variable occurs in the equation.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.orderOf_mk_inr_of_nonorientable_one`: in the group of
-  the equation `x² = 1`, the variable `x` has order `2`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.orderOf_mk_inr_of_nonorientable_one`: in the
+  group of the equation $`x^2 = 1`, the variable $`x` has order $`2`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
-  290 (2005), §2.4 (the group `G_S` of a system) and §2.7 (standard quadratic equations).
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
+  290 (2005), §2.4 (the group $`G_S` of a system) and §2.7 (standard quadratic equations).
 -/
 
 public section
@@ -65,8 +70,8 @@ section Orientable
 
 variable {x y : Fin n → X}
 
-/-- The variables of `X` are the generators of the closed orientable surface group, sent to the
-variables of the equation, together with the variables that do not occur in the equation. -/
+/-- The variables of {lean}`X` are the generators of the closed orientable surface group, sent to
+the variables of the equation, together with the variables that do not occur in the equation. -/
 private noncomputable def orientableVarEquiv (inj : (Sum.elim x y).Injective) :
     OrientableGenerator n 0 ⊕ ↥(Set.range (Sum.elim x y))ᶜ ≃ X :=
   (((OrientableGenerator.equivSum n 0).trans (Equiv.sumEmpty _ _)).sumCongr (.refl _)).trans
@@ -93,9 +98,9 @@ private theorem normalClosure_toWord_orientable (hn : 0 < n) (inj : (Sum.elim x 
   simp [orientableWord_def, orientableVarEquiv_a, orientableVarEquiv_b]
 
 variable (G) in
-/-- The group of the standard quadratic equation `[x₁, y₁] ⋯ [xₙ, yₙ] = 1` over `G` is the free
-product of `G`, the closed orientable surface group `S⁺(n, 0)` and the free group on the variables
-that do not occur in the equation. -/
+/-- The group of the standard quadratic equation $`[x_1, y_1] \cdots [x_n, y_n] = 1` over {lean}`G`
+is the free product of {lean}`G`, the closed orientable surface group $`S^+(n, 0)` and the free
+group on the variables that do not occur in the equation. -/
 noncomputable def orientableSystemGroupEquiv (hn : 0 < n) (inj : (Sum.elim x y).Injective) :
     SystemGroup G {(orientable (G := G) n hn x y inj).toWord} ≃*
       Monoid.Coprod G (Monoid.Coprod (Orientable n 0) (FreeGroup ↥(Set.range (Sum.elim x y))ᶜ)) :=
@@ -152,8 +157,9 @@ theorem orientableSystemGroupEquiv_symm_inr_inr_of (v : ↥(Set.range (Sum.elim 
   simp [MulEquiv.symm_apply_eq]
 
 variable (G) in
-/-- When every variable occurs in the standard quadratic equation `[x₁, y₁] ⋯ [xₙ, yₙ] = 1`, its
-group over `G` is the free product of `G` and the closed orientable surface group `S⁺(n, 0)`. -/
+/-- When every variable occurs in the standard quadratic equation
+$`[x_1, y_1] \cdots [x_n, y_n] = 1`, its group over {lean}`G` is the free product of {lean}`G` and
+the closed orientable surface group $`S^+(n, 0)`. -/
 noncomputable def orientableSystemGroupEquivOfSurjective
     (surj : (Sum.elim x y).Surjective) :
     SystemGroup G {(orientable (G := G) n hn x y inj).toWord} ≃*
@@ -210,8 +216,8 @@ section Nonorientable
 
 variable {x : Fin n → X}
 
-/-- The variables of `X` are the generators of the closed non-orientable surface group, sent to
-the variables of the equation, together with the variables that do not occur in the equation. -/
+/-- The variables of {lean}`X` are the generators of the closed non-orientable surface group, sent
+to the variables of the equation, together with the variables that do not occur in the equation. -/
 private noncomputable def nonorientableVarEquiv (inj : x.Injective) :
     NonorientableGenerator n 0 ⊕ ↥(Set.range x)ᶜ ≃ X :=
   (((NonorientableGenerator.equivSum n 0).trans (Equiv.sumEmpty _ _)).sumCongr (.refl _)).trans
@@ -234,9 +240,9 @@ private theorem normalClosure_toWord_nonorientable (hn : 0 < n) (inj : x.Injecti
   simp [nonorientableWord_def, nonorientableVarEquiv_c]
 
 variable (G) in
-/-- The group of the standard quadratic equation `x₁² ⋯ xₙ² = 1` over `G` is the free product of
-`G`, the closed non-orientable surface group `S⁻(n, 0)` and the free group on the variables that
-do not occur in the equation. -/
+/-- The group of the standard quadratic equation $`x_1^2 \cdots x_n^2 = 1` over {lean}`G` is the
+free product of {lean}`G`, the closed non-orientable surface group $`S^-(n, 0)` and the free group
+on the variables that do not occur in the equation. -/
 noncomputable def nonorientableSystemGroupEquiv (hn : 0 < n) (inj : x.Injective) :
     SystemGroup G {(nonorientable (G := G) n hn x inj).toWord} ≃*
       Monoid.Coprod G (Monoid.Coprod (Nonorientable n 0) (FreeGroup ↥(Set.range x)ᶜ)) :=
@@ -284,8 +290,9 @@ theorem nonorientableSystemGroupEquiv_symm_inr_inr_of (v : ↥(Set.range x)ᶜ) 
   simp [MulEquiv.symm_apply_eq]
 
 variable (G) in
-/-- When every variable occurs in the standard quadratic equation `x₁² ⋯ xₙ² = 1`, its group over
-`G` is the free product of `G` and the closed non-orientable surface group `S⁻(n, 0)`. -/
+/-- When every variable occurs in the standard quadratic equation $`x_1^2 \cdots x_n^2 = 1`, its
+group over {lean}`G` is the free product of {lean}`G` and the closed non-orientable surface group
+$`S^-(n, 0)`. -/
 noncomputable def nonorientableSystemGroupEquivOfSurjective (surj : x.Surjective) :
     SystemGroup G {(nonorientable (G := G) n hn x inj).toWord} ≃*
       Monoid.Coprod G (Nonorientable n 0) :=
@@ -327,8 +334,9 @@ end Nonorientable
 
 section Examples
 
-/-- In the group of the equation `x² = 1` over any group `G`, in any set of variables, the
-variable `x` has order `2`: it is the generator of the free factor `S⁻(1, 0) ≃* ℤ/2`. -/
+/-- In the group of the equation $`x^2 = 1` over any group {lean}`G`, in any set of variables, the
+variable {lean}`x` has order $`2`: it is the generator of the free factor
+$`S^{-}(1, 0) \simeq_{*} \mathbb{Z}/2`. -/
 theorem orderOf_mk_inr_of_nonorientable_one {x : Fin 1 → X} (inj : x.Injective) :
     orderOf ((inr (FreeGroup.of (x 0)) : GX G X) :
       SystemGroup G {(nonorientable (G := G) 1 one_pos x inj).toWord}) = 2 := by
@@ -339,8 +347,8 @@ theorem orderOf_mk_inr_of_nonorientable_one {x : Fin 1 → X} (inj : x.Injective
       (congrArg (nonorientableSystemGroupEquiv G one_pos inj) h)
     simp at h'
 
-/-- The group of the torus equation `[x, y] = 1` over `G`, in the variables `x` and `y`, is
-`G ∗ ℤ²`. -/
+/-- The group of the torus equation $`[x, y] = 1` over {lean}`G`, in the variables $`x` and $`y`, is
+$`G * \mathbb{Z}^2`. -/
 theorem nonempty_systemGroup_orientable_one_mulEquiv_coprod :
     Nonempty (SystemGroup G
         {(orientable (G := G) (X := Fin 1 ⊕ Fin 1) 1 one_pos Sum.inl Sum.inr

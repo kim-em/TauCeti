@@ -7,91 +7,107 @@ module
 
 public import TauCeti.GroupTheory.GraphOfGroups.SpanningTree
 public import Mathlib.GroupTheory.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal form theorem for paths in a graph of groups
 
-Let `𝔸` be a graph of groups over a Serre graph `Γ`. An alternating `𝔸`-path from `a` to `b` is a
-sequence `g₀, e₁, g₁, …, e_k, g_k` in which `e₁ ⋯ e_k` is an edge path from `a` to `b` and each
-`g_i` lies in the vertex group at the end of `e_i`. It is reduced when it contains no backtracking
-`e, ω_e(c), rev e`; such a subsequence can be replaced by `α_e(c)` without changing the homotopy
-class. Fix, for every dart `e : a ⟶ b`, a left transversal of `α_e(A_e)` in `A_a`. A normal word
-is a reduced alternating path in which every vertex group element `g_i` with `i < k` lies in the
-transversal of the dart `e_{i+1}` that follows it.
+Let $`\mathbb{A}` be a graph of groups over a Serre graph $`\Gamma`. An alternating
+$`\mathbb{A}`-path from $`a` to $`b` is a sequence $`g_0, e_1, g_1, \ldots, e_k, g_k` in which
+$`e_1 \cdots e_k` is an edge path from $`a` to $`b` and each $`g_i` lies in the vertex group at the
+end of $`e_i`. It is reduced when it contains no backtracking
+$`e, \omega_e(c), \operatorname{rev}(e)`; such a subsequence can be replaced by $`\alpha_e(c)`
+without changing the homotopy class. Fix, for every dart $`e : a \longrightarrow b`, a left
+transversal of $`\alpha_e(A_e)` in $`A_a`. A normal word is a reduced alternating path in which
+every vertex group element $`g_i` with $`i < k` lies in the transversal of the dart $`e_{i+1}` that
+follows it.
 
-Appending a letter to a normal word and normalizing again defines, for each letter `l` from `x` to
-`y`, a map from the normal words ending at `x` to those ending at `y`. These maps satisfy the
-defining relations of homotopy of `𝔸`-paths, so appending the letters of a path one at a time
-gives a homotopy invariant `normalForm`. Since every normal word is its own normal form, every
-`𝔸`-path is homotopic to exactly one normal word. Consequently the elements of `π₁(𝔸, a)`
-correspond to the normal words of closed paths at `a`. The vertex group `A_a` embeds in
-`π₁(𝔸, a)`, and so does `A_b` for every vertex `b` joined to `a` by an `𝔸`-path; through the
-isomorphism `π₁(𝔸, a) ≃* π₁(𝔸, T)`, every vertex group also embeds in `π₁(𝔸, T)` for a spanning
-tree `T`.
+Appending a letter to a normal word and normalizing again defines, for each letter $`l` from $`x` to
+$`y`, a map from the normal words ending at $`x` to those ending at $`y`. These maps satisfy the
+defining relations of homotopy of $`\mathbb{A}`-paths, so appending the letters of a path one at a
+time gives a homotopy invariant {forward (full := TauCeti.GraphOfGroups.normalForm)}`normalForm`.
+Since every normal word is its own normal form, every $`\mathbb{A}`-path is homotopic to exactly one
+normal word. Consequently the elements of $`\pi_1(\mathbb{A}, a)` correspond to the normal words of
+closed paths at $`a`. The vertex group $`A_a` embeds in $`\pi_1(\mathbb{A}, a)`, and so does $`A_b`
+for every vertex $`b` joined to $`a` by an $`\mathbb{A}`-path; through the isomorphism
+$`\pi_1(\mathbb{A}, a) \simeq_{*} \pi_1(\mathbb{A}, T)`, every vertex group also embeds in
+$`\pi_1(\mathbb{A}, T)` for a spanning tree $`T`.
 
-The normal form of a reduced alternating path has the same darts as the path, and the normal form
-of any `𝔸`-path has at most as many darts as the path. Hence a reduced alternating path is not
-homotopic to an `𝔸`-path with fewer darts, and two homotopic reduced alternating paths have the
-same underlying edge path. In particular a reduced alternating path of positive length is not
-homotopic to a vertex group element, nor to the empty path. Read in the presented group
-`π₁(𝔸, T)`, this is Britton's lemma for graphs of groups: the element spelled by a reduced closed
-alternating path at `a` lies in the image of `A_a` exactly when the path has length zero. Hence
-`A_a` is all of `π₁(𝔸, a)` exactly when every reduced closed alternating path at `a` has length
-zero.
+The normal form of a reduced alternating path has the same darts as the path, and the normal form of
+any $`\mathbb{A}`-path has at most as many darts as the path. Hence a reduced alternating path is
+not homotopic to an $`\mathbb{A}`-path with fewer darts, and two homotopic reduced alternating paths
+have the same underlying edge path. In particular a reduced alternating path of positive length is
+not homotopic to a vertex group element, nor to the empty path. Read in the presented group
+$`\pi_1(\mathbb{A}, T)`, this is Britton's lemma for graphs of groups: the element spelled by a
+reduced closed alternating path at $`a` lies in the image of $`A_a` exactly when the path has length
+zero. Hence $`A_a` is all of $`\pi_1(\mathbb{A}, a)` exactly when every reduced closed alternating
+path at $`a` has length zero.
 
 The construction follows the normal forms of Mathlib for amalgamated products and HNN extensions,
-`Monoid.PushoutI.NormalWord` and `HNNExtension.NormalWord`: choose transversals, let the
-generators act on normal words, and check the defining relations. Here `𝔸`-paths are built by
-appending letters on the right, so letters act on the right and the transversals are left
-transversals. For a loop, the statement about the edge paths of reduced paths is Mathlib's
-`HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`, proved in the same way from
-`HNNExtension.ReducedWord.exists_normalWord_prod_eq`.
+{name (scope := "Mathlib.GroupTheory.PushoutI")}`Monoid.PushoutI.NormalWord` and
+{name (scope := "Mathlib.GroupTheory.HNNExtension")}`HNNExtension.NormalWord`: choose transversals,
+let the generators act on normal words, and check the defining relations. Here $`\mathbb{A}`-paths
+are built by appending letters on the right, so letters act on the right and the transversals are
+left transversals. For a loop, the statement about the edge paths of reduced paths is Mathlib's
+{name (scope := "Mathlib.GroupTheory.HNNExtension")}`HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`,
+proved in the same way from
+{name (scope := "Mathlib.GroupTheory.HNNExtension")}`HNNExtension.ReducedWord.exists_normalWord_prod_eq`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.Transversal`: a choice of left transversals of the edge group images.
-* `TauCeti.GraphOfGroups.AlternatingPath`: alternating `𝔸`-paths `g₀, e₁, g₁, …, e_k, g_k`.
-* `TauCeti.GraphOfGroups.AlternatingPath.IsReduced`: alternating paths without backtracking.
-* `TauCeti.GraphOfGroups.AlternatingPath.length`: the number of darts of an alternating path.
-* `TauCeti.GraphOfGroups.NormalWord`: normal words for a transversal.
-* `TauCeti.GraphOfGroups.NormalWord.appendPath`: appending an `𝔸`-path to a normal word.
-* `TauCeti.GraphOfGroups.normalForm`: the normal form of an `𝔸`-path.
+* {forward}`TauCeti.GraphOfGroups.Transversal`: a choice of left transversals of the edge group
+  images.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath`: alternating $`\mathbb{A}`-paths
+  $`g_0, e_1, g_1, \ldots, e_k, g_k`.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced`: alternating paths without
+  backtracking.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.length`: the number of darts of an alternating
+  path.
+* {forward}`TauCeti.GraphOfGroups.NormalWord`: normal words for a transversal.
+* {forward}`TauCeti.GraphOfGroups.NormalWord.appendPath`: appending an $`\mathbb{A}`-path to a
+  normal word.
+* {forward}`TauCeti.GraphOfGroups.normalForm`: the normal form of an $`\mathbb{A}`-path.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.normalForm_eq_normalForm_iff`: two `𝔸`-paths are homotopic exactly
-  when they have the same normal form.
-* `TauCeti.GraphOfGroups.exists_homotopic_cons_vertex_iff_setLast_eq`: two `𝔸`-paths differ on the
-  right by a vertex group element up to homotopy exactly when their normal forms agree up to the
-  final vertex group element.
-* `TauCeti.GraphOfGroups.NormalWord.toPath_homotopic_toPath_iff`: distinct normal words are not
-  homotopic.
-* `TauCeti.GraphOfGroups.π₁.normalWordEquiv`: `π₁(𝔸, a)` is in bijection with the normal words of
-  closed paths at `a`.
-* `TauCeti.GraphOfGroups.Path.ofVertex_homotopic_nil_iff`: a nontrivial vertex group element is
-  not homotopic to the empty path.
-* `TauCeti.GraphOfGroups.π₁.vertexHom_injective`: the vertex group `A_b` embeds in `π₁(𝔸, a)`
-  through `g ↦ p g p⁻¹`, for every `𝔸`-path `p` from `a` to `b`.
-* `TauCeti.GraphOfGroups.π₁Tree.of_injective`: given a spanning tree `T`, the vertex groups embed
-  in `π₁(𝔸, S)` for every set of darts `S ⊆ T`, in particular in `π₁(𝔸, T)`.
-* `TauCeti.GraphOfGroups.AlternatingPath.IsReduced.length_le_length_edgePath_of_homotopic`: a
-  reduced alternating path is not homotopic to an `𝔸`-path with fewer darts.
-* `TauCeti.GraphOfGroups.AlternatingPath.IsReduced.edgePath_toPath_eq_of_homotopic`: homotopic
-  reduced alternating paths have the same edge path.
-* `TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toPath_homotopic_nil_iff`: a reduced
-  alternating closed path is homotopic to the empty path only when it is the element `1`.
-* `TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toπ₁Tree_toPath_mem_range_of_iff`: the form
-  of Britton's lemma for graphs of groups in `π₁(𝔸, S)`, for every set `S` of darts of a spanning
-  tree.
-* `TauCeti.GraphOfGroups.π₁.vertexHom_nil_bijective_iff`: `A_a` is all of `π₁(𝔸, a)` exactly
-  when every reduced closed alternating path at `a` has length zero.
+* {forward}`TauCeti.GraphOfGroups.normalForm_eq_normalForm_iff`: two $`\mathbb{A}`-paths are
+  homotopic exactly when they have the same normal form.
+* {forward}`TauCeti.GraphOfGroups.exists_homotopic_cons_vertex_iff_setLast_eq`: two
+  $`\mathbb{A}`-paths differ on the right by a vertex group element up to homotopy exactly when
+  their normal forms agree up to the final vertex group element.
+* {forward}`TauCeti.GraphOfGroups.NormalWord.toPath_homotopic_toPath_iff`: distinct normal words are
+  not homotopic.
+* {forward}`TauCeti.GraphOfGroups.π₁.normalWordEquiv`: $`\pi_1(\mathbb{A}, a)` is in bijection with
+  the normal words of closed paths at $`a`.
+* {forward}`TauCeti.GraphOfGroups.Path.ofVertex_homotopic_nil_iff`: a nontrivial vertex group
+  element is not homotopic to the empty path.
+* {forward}`TauCeti.GraphOfGroups.π₁.vertexHom_injective`: the vertex group $`A_b` embeds in
+  $`\pi_1(\mathbb{A}, a)` through $`g \mapsto p g p^{-1}`, for every $`\mathbb{A}`-path $`p` from
+  $`a` to $`b`.
+* {forward}`TauCeti.GraphOfGroups.π₁Tree.of_injective`: given a spanning tree $`T`, the vertex
+  groups embed in $`\pi_1(\mathbb{A}, S)` for every set of darts $`S \subseteq T`, in particular in
+  $`\pi_1(\mathbb{A}, T)`.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.length_le_length_edgePath_of_homotopic`:
+  a reduced alternating path is not homotopic to an $`\mathbb{A}`-path with fewer darts.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.edgePath_toPath_eq_of_homotopic`:
+  homotopic reduced alternating paths have the same edge path.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toPath_homotopic_nil_iff`: a reduced
+  alternating closed path is homotopic to the empty path only when it is the element $`1`.
+* {forward}`TauCeti.GraphOfGroups.AlternatingPath.IsReduced.toπ₁Tree_toPath_mem_range_of_iff`: the
+  form of Britton's lemma for graphs of groups in $`\pi_1(\mathbb{A}, S)`, for every set $`S` of
+  darts of a spanning tree.
+* {forward}`TauCeti.GraphOfGroups.π₁.vertexHom_nil_bijective_iff`: $`A_a` is all of
+  $`\pi_1(\mathbb{A}, a)` exactly when every reduced closed alternating path at $`a` has length
+  zero.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definitions 2.2–2.3 and Proposition 2.4 (1), (2).
-* J.-P. Serre, *Trees*, Chapter I, §5.2, Theorem 11.
-* J. L. Britton, *The word problem*, Ann. of Math. 77 (1963).
+* J.-P. Serre, _Trees_, Chapter I, §5.2, Theorem 11.
+* J. L. Britton, _The word problem_, Ann. of Math. 77 (1963).
 -/
 
 public section
@@ -104,9 +120,9 @@ namespace GraphOfGroups
 
 variable {Γ : SerreGraph.{u, v}} (𝔸 : GraphOfGroups.{u, v, w, x} Γ)
 
-/-- A transversal for the graph of groups `𝔸`: for every dart `e : a ⟶ b` of `Γ`, a left
-transversal of the subgroup `α_e(A_e)` of `A_a`, that is, a set containing exactly one element of
-each left coset `g α_e(A_e)`. -/
+/-- A transversal for the graph of groups {lean}`𝔸`: for every dart $`e : a \longrightarrow b` of
+{lean}`Γ`, a left transversal of the subgroup $`\alpha_e(A_e)` of $`A_a`, that is, a set containing
+exactly one element of each left coset $`g \alpha_e(A_e)`. -/
 abbrev Transversal : Type (max u v w) :=
   ∀ ⦃a b : Γ.V⦄ (e : a ⟶ b), (𝔸.αArrow e).range.LeftTransversal
 
@@ -114,11 +130,11 @@ namespace Transversal
 
 variable {𝔸} (d : 𝔸.Transversal) {a b : Γ.V} (e : a ⟶ b)
 
-/-- The representative in the transversal `d e` of the left coset `g α_e(A_e)`. -/
+/-- The representative in the transversal {lean}`d e` of the left coset $`g \alpha_e(A_e)`. -/
 noncomputable def rep (g : 𝔸.vertexGroup a) : 𝔸.vertexGroup a :=
   ((d e).property.equiv g).1
 
-/-- The element `c` of the edge group with `g = rep g * α_e(c)`. -/
+/-- The element $`c` of the edge group with $`g = \operatorname{rep}(g) \cdot \alpha_e(c)`. -/
 noncomputable def edgePart (g : 𝔸.vertexGroup a) : 𝔸.edgeGroup (Γ.toGeomEdge e.val) :=
   (MonoidHom.ofInjective (𝔸.αArrow_injective e)).symm
     ⟨((d e).property.equiv g).2.val, ((d e).property.equiv g).2.property⟩
@@ -126,7 +142,7 @@ noncomputable def edgePart (g : 𝔸.vertexGroup a) : 𝔸.edgeGroup (Γ.toGeomE
 @[simp] theorem rep_mem (g : 𝔸.vertexGroup a) : d.rep e g ∈ (d e).val :=
   ((d e).property.equiv g).1.property
 
-/-- Every `g ∈ A_a` is its representative times an element `α_e(c)` of `α_e(A_e)`. -/
+/-- Every $`g \in A_a` is its representative times an element $`\alpha_e(c)` of $`\alpha_e(A_e)`. -/
 @[simp] theorem rep_mul_αArrow_edgePart (g : 𝔸.vertexGroup a) :
     d.rep e g * 𝔸.αArrow e (d.edgePart e g) = g := by
   simpa [rep, edgePart] using (d e).property.equiv_fst_mul_equiv_snd g
@@ -155,7 +171,7 @@ theorem edgePart_of_mem {g : 𝔸.vertexGroup a} (hg : g ∈ (d e).val) : d.edge
   𝔸.αArrow_injective e <| mul_left_cancel (a := d.rep e (g * 𝔸.αArrow e c)) <| by
     rw [rep_mul_αArrow_edgePart, rep_mul_αArrow, map_mul, ← mul_assoc, rep_mul_αArrow_edgePart]
 
-/-- The representative of `g` lies in `α_e(A_e)` exactly when `g` does. -/
+/-- The representative of {lean}`g` lies in $`\alpha_e(A_e)` exactly when {lean}`g` does. -/
 theorem rep_mem_range_iff (g : 𝔸.vertexGroup a) :
     d.rep e g ∈ (𝔸.αArrow e).range ↔ g ∈ (𝔸.αArrow e).range := by
   rw [← (𝔸.αArrow e).range.mul_mem_cancel_right ⟨d.edgePart e g, rfl⟩, rep_mul_αArrow_edgePart]
@@ -164,14 +180,17 @@ end Transversal
 
 /-! ### Alternating paths -/
 
-/-- The alternating `𝔸`-paths `g₀, e₁, g₁, …, e_k, g_k` from `a` to `b`: `e₁ ⋯ e_k` is an edge
-path from `a` to `b` in `Γ`, `g₀ ∈ A_a` and `g_i` lies in the vertex group of the target of
-`e_i`. The path `single g` is `g₀ = g` of length zero, and `cons p e g` is `p` followed by the dart
-`e` and the element `g`. -/
+/-- The alternating {lean}`𝔸`-paths $`g_0, e_1, g_1, \ldots, e_k, g_k` from {lean}`a` to $`b`:
+$`e_1 \cdots e_k` is an edge path from {lean}`a` to $`b` in {lean}`Γ`, $`g_0 \in A_a` and $`g_i`
+lies in the vertex group of the target of $`e_i`. The path
+{forward_lean (ns := TauCeti.GraphOfGroups.AlternatingPath.IsReduced)}`single g` is $`g_0 = g` of
+length zero, and {forward_lean (ns := TauCeti.GraphOfGroups.AlternatingPath.IsReduced)}`cons p e g`
+is $`p` followed by the dart $`e` and the element $`g`. -/
 inductive AlternatingPath (a : Γ.V) : Γ.V → Type (max u v w)
-  /-- The alternating path `g` of length zero. -/
+  /-- The alternating path {lean}`g` of length zero. -/
   | single (g : 𝔸.vertexGroup a) : AlternatingPath a a
-  /-- The alternating path `p` followed by the dart `e` and the vertex group element `g`. -/
+  /-- The alternating path {lean}`p` followed by the dart {lean}`e` and the vertex group element
+  {lean}`g`. -/
   | cons {b c : Γ.V} (p : AlternatingPath a b) (e : b ⟶ c) (g : 𝔸.vertexGroup c) :
       AlternatingPath a c
 
@@ -179,12 +198,12 @@ namespace AlternatingPath
 
 variable {𝔸} {a : Γ.V}
 
-/-- The last vertex group element `g_k` of an alternating path. -/
+/-- The last vertex group element $`g_k` of an alternating path. -/
 def last : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.vertexGroup b
   | _, single g => g
   | _, cons _ _ g => g
 
-/-- Replace the last vertex group element `g_k` of an alternating path. -/
+/-- Replace the last vertex group element $`g_k` of an alternating path. -/
 def setLast : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.vertexGroup b → 𝔸.AlternatingPath a b
   | _, single _, h => single h
   | _, cons p e _, h => cons p e h
@@ -215,7 +234,8 @@ def setLast : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.vertexGroup b �
     (p.setLast g).setLast h = p.setLast h := by
   cases p <;> rfl
 
-/-- The length of an alternating path `g₀, e₁, g₁, …, e_k, g_k`: its number `k` of darts. -/
+/-- The length of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k`: its number $`k` of darts.
+-/
 def length : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → ℕ
   | _, single _ => 0
   | _, cons p _ _ => p.length + 1
@@ -248,9 +268,9 @@ theorem length_ne_zero_iff_eq_cons {b : Γ.V} {p : 𝔸.AlternatingPath a b} :
       p = cons q e g := by
   cases p <;> simp
 
-/-- The vertex `c_j` at position `j` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` from `a` to
-`b`: the start `c₀ = a` of the path and the end `c_j` of the dart `e_j` for `1 ≤ j ≤ k`, so that
-`c_k = b`; by convention it is `b` for `j > k`. -/
+/-- The vertex $`c_j` at position $`j` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k`
+from {lean}`a` to {lean}`b`: the start $`c_0 = a` of the path and the end $`c_j` of the dart $`e_j`
+for $`1 \le j \le k`, so that $`c_k = b`; by convention it is {lean}`b` for $`j > k`. -/
 @[expose] def vertex : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → ℕ → Γ.V
   | _, single _, _ => a
   | c, cons p _ _, j => if j ≤ p.length then p.vertex j else c
@@ -267,13 +287,13 @@ theorem vertex_cons_of_lt {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶
     (g : 𝔸.vertexGroup c) {j : ℕ} (hj : p.length < j) : (cons p e g).vertex j = c :=
   ite_eq_right (not_le.2 hj)
 
-/-- An alternating path starts at its vertex at position `0`. -/
+/-- An alternating path starts at its vertex at position $`0`. -/
 @[simp] theorem vertex_zero {b : Γ.V} (p : 𝔸.AlternatingPath a b) : p.vertex 0 = a := by
   induction p with
   | single g => rfl
   | cons p e g ih => rw [vertex_cons_of_le p e g (Nat.zero_le _), ih]
 
-/-- An alternating path of length `k` ends at its vertices at the positions `j ≥ k`. -/
+/-- An alternating path of length $`k` ends at its vertices at the positions $`j \ge k`. -/
 theorem vertex_of_length_le {b : Γ.V} (p : 𝔸.AlternatingPath a b) {j : ℕ} (hj : p.length ≤ j) :
     p.vertex j = b := by
   cases p with
@@ -283,8 +303,8 @@ theorem vertex_of_length_le {b : Γ.V} (p : 𝔸.AlternatingPath a b) {j : ℕ} 
 @[simp] theorem vertex_length {b : Γ.V} (p : 𝔸.AlternatingPath a b) : p.vertex p.length = b :=
   p.vertex_of_length_le le_rfl
 
-/-- The vertex group element `g_j ∈ A_{c_j}` at position `j` of an alternating path
-`g₀, e₁, g₁, …, e_k, g_k`; by convention it is `g_k` for `j > k`. -/
+/-- The vertex group element $`g_j \in A_{c_j}` at position {lean}`j` of an alternating path
+$`g_0, e_1, g_1, \ldots, e_k, g_k`; by convention it is $`g_k` for $`j > k`. -/
 def elem : ∀ {b : Γ.V} (p : 𝔸.AlternatingPath a b) (j : ℕ), 𝔸.vertexGroup (p.vertex j)
   | _, single g, _ => g
   | _, cons p e g, j =>
@@ -307,16 +327,16 @@ theorem elem_cons_of_lt {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶ c
     (cons p e g).elem j = MulEquiv.cast (M := 𝔸.vertexGroup) (vertex_cons_of_lt p e g hj).symm g :=
   dite_eq_right (not_le.2 hj)
 
-/-- The element at a position `j ≥ k` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` is its last
-element `g_k`. -/
+/-- The element at a position $`j \ge k` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k`
+is its last element $`g_k`. -/
 theorem elem_of_length_le {b : Γ.V} (p : 𝔸.AlternatingPath a b) {j : ℕ} (hj : p.length ≤ j) :
     p.elem j = MulEquiv.cast (M := 𝔸.vertexGroup) (vertex_of_length_le p hj).symm p.last := by
   cases p with
   | single g => rfl
   | cons p e g => exact elem_cons_of_lt p e g (Nat.lt_of_succ_le hj)
 
-/-- The element at the last position `k` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` is its
-last element `g_k`. -/
+/-- The element at the last position $`k` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k`
+is its last element $`g_k`. -/
 theorem elem_length {b : Γ.V} (p : 𝔸.AlternatingPath a b) :
     p.elem p.length = MulEquiv.cast (M := 𝔸.vertexGroup) (vertex_length p).symm p.last :=
   p.elem_of_length_le le_rfl
@@ -326,8 +346,8 @@ theorem elem_length {b : Γ.V} (p : 𝔸.AlternatingPath a b) :
     (j : ℕ) : (p.setLast g).vertex j = p.vertex j := by
   cases p <;> rfl
 
-/-- Replacing the last element `g_k` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` does not
-change its elements `g_j` with `j < k`. -/
+/-- Replacing the last element $`g_k` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k` does
+not change its elements $`g_j` with $`j < k`. -/
 theorem elem_setLast_of_lt {b : Γ.V} (p : 𝔸.AlternatingPath a b) (g : 𝔸.vertexGroup b) {j : ℕ}
     (hj : j < p.length) :
     (p.setLast g).elem j =
@@ -342,8 +362,8 @@ theorem elem_setLast_of_lt {b : Γ.V} (p : 𝔸.AlternatingPath a b) (g : 𝔸.v
     rw [elem_cons_of_le p e h hj]
     rfl
 
-/-- Replacing the last element `g_k` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` by `g` puts
-`g` at the positions `j ≥ k`. -/
+/-- Replacing the last element $`g_k` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k` by
+{lean}`g` puts {lean}`g` at the positions $`j \ge k`. -/
 theorem elem_setLast_of_le {b : Γ.V} (p : 𝔸.AlternatingPath a b) (g : 𝔸.vertexGroup b) {j : ℕ}
     (hj : p.length ≤ j) :
     (p.setLast g).elem j = MulEquiv.cast (M := 𝔸.vertexGroup)
@@ -351,7 +371,7 @@ theorem elem_setLast_of_le {b : Γ.V} (p : 𝔸.AlternatingPath a b) (g : 𝔸.v
   ((p.setLast g).elem_of_length_le ((length_setLast p g).trans_le hj)).trans
     (congrArg (MulEquiv.cast (M := 𝔸.vertexGroup) _) (last_setLast p g))
 
-/-- The `𝔸`-path `g₀ e₁ g₁ ⋯ e_k g_k` spelled by an alternating path. -/
+/-- The {lean}`𝔸`-path $`g_0 e_1 g_1 \cdots e_k g_k` spelled by an alternating path. -/
 def toPath : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.Path ⟨a⟩ ⟨b⟩
   | _, single g => Path.ofVertex g
   | _, cons p e g => (p.toPath.cons (Letter.dart e)).cons (Letter.vertex g)
@@ -375,8 +395,8 @@ def toPath : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.Path ⟨a⟩ ⟨b
     p.toPath.edgePath.length = p.length := by
   induction p <;> simp [*]
 
-/-- The dart `e_{j+1}` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` starts at its vertex
-`c_j`. -/
+/-- The dart $`e_{j+1}` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k` starts at its
+vertex $`c_j`. -/
 @[simp] theorem src_getElem_darts_edgePath_toPath {b : Γ.V} (p : 𝔸.AlternatingPath a b) (j : ℕ)
     (hj : j < (SerreGraph.Path.darts Γ p.toPath.edgePath).length) :
     Γ.src (SerreGraph.Path.darts Γ p.toPath.edgePath)[j] = p.vertex j := by
@@ -392,8 +412,8 @@ def toPath : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.Path ⟨a⟩ ⟨b
     · rw [List.getElem_singleton, e.property.1, vertex_cons_of_le p e g (by omega),
         show j = p.length by omega, vertex_length]
 
-/-- The dart `e_{j+1}` of an alternating path `g₀, e₁, g₁, …, e_k, g_k` ends at its vertex
-`c_{j+1}`. -/
+/-- The dart $`e_{j+1}` of an alternating path $`g_0, e_1, g_1, \ldots, e_k, g_k` ends at its vertex
+$`c_{j+1}`. -/
 @[simp] theorem tgt_getElem_darts_edgePath_toPath {b : Γ.V} (p : 𝔸.AlternatingPath a b) (j : ℕ)
     (hj : j < (SerreGraph.Path.darts Γ p.toPath.edgePath).length) :
     Γ.tgt (SerreGraph.Path.darts Γ p.toPath.edgePath)[j] = p.vertex (j + 1) := by
@@ -407,8 +427,8 @@ def toPath : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → 𝔸.Path ⟨a⟩ ⟨b
     · rw [ih h, vertex_cons_of_le p e g (hp ▸ h)]
     · rw [List.getElem_singleton, e.property.2, vertex_cons_of_lt p e g (by omega)]
 
-/-- Multiplying the last element of an alternating path by `g` amounts, up to homotopy, to
-appending the vertex group letter `g`. -/
+/-- Multiplying the last element of an alternating path by {lean}`g` amounts, up to homotopy, to
+appending the vertex group letter {lean}`g`. -/
 theorem toPath_setLast_mul_homotopic {b : Γ.V} (p : 𝔸.AlternatingPath a b)
     (g : 𝔸.vertexGroup b) :
     Path.Homotopic (p.setLast (p.last * g)).toPath (p.toPath.cons (Letter.vertex g)) := by
@@ -416,8 +436,8 @@ theorem toPath_setLast_mul_homotopic {b : Γ.V} (p : 𝔸.AlternatingPath a b)
   | single h => simpa [Path.ofVertex_eq_nil_cons] using (Path.Homotopic.mul _ h g).symm
   | cons p e h => exact (Path.Homotopic.mul _ h g).symm
 
-/-- Reading an alternating path `p`, then a vertex group element `g` and a path `r`, is reading
-`p` with its last element multiplied by `g`, then `r`. -/
+/-- Reading an alternating path {lean}`p`, then a vertex group element {lean}`g` and a path
+{lean}`r`, is reading {lean}`p` with its last element multiplied by {lean}`g`, then {lean}`r`. -/
 theorem toPath_setLast_mul_comp_homotopic {b : Γ.V} {y : 𝔸.LetterVertex}
     (p : 𝔸.AlternatingPath a b) (g : 𝔸.vertexGroup b) (r : 𝔸.Path ⟨b⟩ y) :
     Path.Homotopic ((p.setLast (p.last * g)).toPath.comp r)
@@ -425,15 +445,18 @@ theorem toPath_setLast_mul_comp_homotopic {b : Γ.V} {y : 𝔸.LetterVertex}
   rw [← Quiver.Path.comp_assoc, Path.comp_ofVertex]
   exact (toPath_setLast_mul_homotopic p g).comp_right r
 
-/-- Reading `p` without its last element `g`, then `g` and a path `r`, is reading `p` and `r`. -/
+/-- Reading {lean}`p` without its last element $`g`, then $`g` and a path {lean}`r`, is reading
+{lean}`p` and {lean}`r`. -/
 theorem toPath_setLast_one_comp_homotopic {b : Γ.V} {y : 𝔸.LetterVertex}
     (p : 𝔸.AlternatingPath a b) (r : 𝔸.Path ⟨b⟩ y) :
     Path.Homotopic ((p.setLast 1).toPath.comp ((Path.ofVertex p.last).comp r))
       (p.toPath.comp r) := by
   simpa using (toPath_setLast_mul_comp_homotopic (p.setLast 1) p.last r).symm
 
-/-- `p.Cancels e` says that `p` ends with the dart `rev e` followed by an element of `α_e(A_e)`,
-so that appending `e` creates the backtracking `rev e, α_e(c), e`. -/
+/-- {name (full := TauCeti.GraphOfGroups.AlternatingPath.Cancels)}`Cancels` applied to $`p` and $`e`
+says that $`p` ends with the dart $`\operatorname{rev}(e)` followed by an element of
+$`\alpha_e(A_e)`, so that appending $`e` creates the backtracking
+$`\operatorname{rev}(e), \alpha_e(c), e`. -/
 def Cancels : ∀ {b c : Γ.V}, 𝔸.AlternatingPath a b → (b ⟶ c) → Prop
   | _, _, single _, _ => False
   | _, _, cons _ e' g, e => e'.val = Γ.rev e.val ∧ g ∈ (𝔸.αArrow e).range
@@ -447,8 +470,8 @@ def Cancels : ∀ {b c : Γ.V}, 𝔸.AlternatingPath a b → (b ⟶ c) → Prop
     (cons p e' g).Cancels e ↔ e'.val = Γ.rev e.val ∧ g ∈ (𝔸.αArrow e).range :=
   Iff.rfl
 
-/-- In terms of the first dart: `p, e', g` followed by `e` backtracks when `e` reverses `e'` and
-`g ∈ ω_{e'}(A_{e'})`. -/
+/-- In terms of the first dart: $`p, e', g` followed by {lean}`e` backtracks when {lean}`e` reverses
+{lean}`e'` and $`g \in \omega_{e'}(A_{e'})`. -/
 theorem cancels_cons_iff_ωArrow {b c d : Γ.V} (p : 𝔸.AlternatingPath a b) (e' : b ⟶ c)
     (g : 𝔸.vertexGroup c) (e : c ⟶ d) :
     (cons p e' g).Cancels e ↔ e.val = Γ.rev e'.val ∧ g ∈ (𝔸.ωArrow e').range := by
@@ -456,7 +479,8 @@ theorem cancels_cons_iff_ωArrow {b c d : Γ.V} (p : 𝔸.AlternatingPath a b) (
   rw [cancels_cons_iff, ← (eq_comm.trans hrev.eq_iff : e'.val = Γ.rev e.val ↔ _)]
   exact and_congr_right fun h ↦ by rw [𝔸.range_ωArrow_eq_range_αArrow e' e h]
 
-/-- `p` backtracks with `e` exactly when it ends with `rev e, α_e(c)`. -/
+/-- {lean}`p` backtracks with {lean}`e` exactly when it ends with
+$`\operatorname{rev}(e), \alpha_e(c)`. -/
 theorem cancels_iff {b c : Γ.V} {p : 𝔸.AlternatingPath a b} {e : b ⟶ c} :
     p.Cancels e ↔ ∃ (q : 𝔸.AlternatingPath a c) (c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val)),
       p = cons q (Quiver.reverse e) (𝔸.αArrow e c₀) := by
@@ -471,8 +495,8 @@ theorem cancels_iff {b c : Γ.V} {p : 𝔸.AlternatingPath a b} {e : b ⟶ c} :
   · rintro ⟨q, c₀, rfl⟩
     exact ⟨Γ.reverse_val e, c₀, rfl⟩
 
-/-- Changing the last element of `p` within its left coset of `α_e(A_e)` does not change whether
-`p` backtracks with `e`. -/
+/-- Changing the last element of {lean}`p` within its left coset of $`\alpha_e(A_e)` does not change
+whether {lean}`p` backtracks with {lean}`e`. -/
 theorem cancels_setLast {b c : Γ.V} {p : 𝔸.AlternatingPath a b} {e : b ⟶ c} {g : 𝔸.vertexGroup b}
     (hg : g ∈ (𝔸.αArrow e).range ↔ p.last ∈ (𝔸.αArrow e).range) :
     (p.setLast g).Cancels e ↔ p.Cancels e := by
@@ -480,7 +504,8 @@ theorem cancels_setLast {b c : Γ.V} {p : 𝔸.AlternatingPath a b} {e : b ⟶ c
   | single => exact Iff.rfl
   | cons p e' h => exact and_congr_right fun _ ↦ hg
 
-/-- An alternating path is reduced when it contains no backtracking `e, ω_e(c), rev e`. -/
+/-- An alternating path is reduced when it contains no backtracking
+$`e, \omega_e(c), \operatorname{rev}(e)`. -/
 def IsReduced : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → Prop
   | _, single _ => True
   | _, cons p e _ => p.IsReduced ∧ ¬ p.Cancels e
@@ -499,7 +524,7 @@ def IsReduced : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → Prop
 
 variable (d : 𝔸.Transversal)
 
-/-- An alternating path is normalized for the transversal `d` when every vertex group element
+/-- An alternating path is normalized for the transversal {lean}`d` when every vertex group element
 except the last lies in the transversal of the dart that follows it. -/
 def IsNormalized : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → Prop
   | _, single _ => True
@@ -517,8 +542,9 @@ def IsNormalized : ∀ {b : Γ.V}, 𝔸.AlternatingPath a b → Prop
     (p.setLast g).IsNormalized d ↔ p.IsNormalized d := by
   cases p <;> rfl
 
-/-- Deleting the backtracking `rev e, α_e(c), e` created by appending the dart `e` to `p`: the
-last dart and element of `p` are removed and `ω_e(c)` is multiplied onto the new last element. -/
+/-- Deleting the backtracking $`\operatorname{rev}(e), \alpha_e(c), e` created by appending the dart
+{lean}`e` to {lean}`p`: the last dart and element of {lean}`p` are removed and $`\omega_e(c)` is
+multiplied onto the new last element. -/
 noncomputable def cancelDart :
     ∀ {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶ c), p.Cancels e → 𝔸.AlternatingPath a c
   | _, _, single _, _, h => h.elim
@@ -527,8 +553,9 @@ noncomputable def cancelDart :
     q'.setLast
       (q'.last * 𝔸.ωArrow e ((MonoidHom.ofInjective (𝔸.αArrow_injective e)).symm ⟨g, h.2⟩))
 
-/-- Deleting the backtracking `rev e, α_e(c), e` from `q, rev e, α_e(c)` gives `q` with
-`ω_e(c)` multiplied onto its last element. -/
+/-- Deleting the backtracking $`\operatorname{rev}(e), \alpha_e(c), e` from
+$`q, \operatorname{rev}(e), \alpha_e(c)` gives {lean}`q` with $`\omega_e(c)` multiplied onto its
+last element. -/
 theorem cancelDart_cons_reverse {b c : Γ.V} (q : 𝔸.AlternatingPath a c) (e : b ⟶ c)
     (c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val))
     (h : (cons q (Quiver.reverse e) (𝔸.αArrow e c₀)).Cancels e) :
@@ -539,12 +566,13 @@ theorem cancelDart_cons_reverse {b c : Γ.V} (q : 𝔸.AlternatingPath a c) (e :
   exact 𝔸.αArrow_injective e (by simp)
 
 open scoped Classical in
-/-- Appending the dart `e` to `p` and normalizing at the new end for the transversal `d`. If `p`
-ends with `rev e, α_e(c)`, the backtracking `rev e, α_e(c), e` is deleted: the last dart and
-element of `p` are removed and `ω_e(c)` is multiplied onto the new last element. Otherwise the last
-element `g` of `p` is written `g = s α_e(c)` with `s` in the transversal `d e`, `p` becomes
-`…, s, e, ω_e(c)`, and no other entry of `p` changes. When `p` is reduced and normalized, so is
-the result. -/
+/-- Appending the dart {lean}`e` to {lean}`p` and normalizing at the new end for the transversal
+{lean}`d`. If {lean}`p` ends with $`\operatorname{rev}(e), \alpha_e(c)`, the backtracking
+$`\operatorname{rev}(e), \alpha_e(c), e` is deleted: the last dart and element of {lean}`p` are
+removed and $`\omega_e(c)` is multiplied onto the new last element. Otherwise the last element $`g`
+of {lean}`p` is written $`g = s \alpha_e(c)` with $`s` in the transversal {lean}`d e`, {lean}`p`
+becomes $`\ldots, s, e, \omega_e(c)`, and no other entry of {lean}`p` changes. When {lean}`p` is
+reduced and normalized, so is the result. -/
 noncomputable def appendDart {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶ c) :
     𝔸.AlternatingPath a c :=
   if h : p.Cancels e then p.cancelDart e h
@@ -564,7 +592,7 @@ theorem appendDart_of_not_cancels {b c : Γ.V} {p : 𝔸.AlternatingPath a b} {e
     (single g).appendDart d e = cons (single (d.rep e g)) e (𝔸.ωArrow e (d.edgePart e g)) :=
   appendDart_of_not_cancels d (not_cancels_single g e)
 
-/-- Appending `e` after `rev e, α_e(c)` deletes the backtracking. -/
+/-- Appending {lean}`e` after $`\operatorname{rev}(e), \alpha_e(c)` deletes the backtracking. -/
 theorem appendDart_cons_of_eq {b c : Γ.V} (q : 𝔸.AlternatingPath a c) {e' : c ⟶ b} {e : b ⟶ c}
     (he : e' = Quiver.reverse e) {g : 𝔸.vertexGroup b} {c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val)}
     (hg : g = 𝔸.αArrow e c₀) :
@@ -612,8 +640,8 @@ theorem appendDart_appendDart_reverse {b c : Γ.V} {p : 𝔸.AlternatingPath a b
     simp [appendDart_of_not_cancels d h,
       appendDart_cons_of_eq d _ (Quiver.reverse_reverse e).symm hα.symm, hω]
 
-/-- Moving an edge group element across an appended dart: appending `e` and then `ω_e(c)` is
-appending `α_e(c)` and then `e`. -/
+/-- Moving an edge group element across an appended dart: appending {lean}`e` and then
+$`\omega_e(c)` is appending $`\alpha_e(c)` and then {lean}`e`. -/
 theorem setLast_appendDart_ωArrow {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶ c)
     (c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val)) :
     (p.appendDart d e).setLast ((p.appendDart d e).last * 𝔸.ωArrow e c₀) =
@@ -657,10 +685,10 @@ theorem length_appendDart {b c : Γ.V} (p : 𝔸.AlternatingPath a b) (e : b ⟶
 end AlternatingPath
 
 variable {𝔸} in
-/-- A normal word for the transversal `d`: a reduced alternating path from `a` to `b` in which
-every vertex group element except the last lies in the transversal of the dart that follows it.
-Each `𝔸`-path from `a` to `b` is homotopic to exactly one normal word
-(`TauCeti.GraphOfGroups.normalForm_eq_normalForm_iff`). -/
+/-- A normal word for the transversal {lean}`d`: a reduced alternating path from {lean}`a` to
+{lean}`b` in which every vertex group element except the last lies in the transversal of the dart
+that follows it. Each {lean}`𝔸`-path from {lean}`a` to {lean}`b` is homotopic to exactly one normal
+word ({forward}`TauCeti.GraphOfGroups.normalForm_eq_normalForm_iff`). -/
 @[ext] structure NormalWord (d : 𝔸.Transversal) (a b : Γ.V) where
   /-- The underlying alternating path. -/
   toAlternatingPath : 𝔸.AlternatingPath a b
@@ -674,16 +702,17 @@ namespace NormalWord
 variable {𝔸} {d : 𝔸.Transversal} {a : Γ.V}
 
 variable (d) in
-/-- The normal word `g` of length zero, for an element `g` of the vertex group `A_a`. -/
+/-- The normal word {lean}`g` of length zero, for an element {lean}`g` of the vertex group $`A_a`.
+-/
 def single (g : 𝔸.vertexGroup a) : NormalWord d a a :=
   ⟨.single g, True.intro, True.intro⟩
 
 variable (d a) in
-/-- The normal word `1` of length zero. -/
+/-- The normal word $`1` of length zero. -/
 def empty : NormalWord d a a :=
   single d 1
 
-/-- The `𝔸`-path spelled by a normal word. -/
+/-- The {lean}`𝔸`-path spelled by a normal word. -/
 def toPath {b : Γ.V} (w : NormalWord d a b) : 𝔸.Path ⟨a⟩ ⟨b⟩ :=
   w.toAlternatingPath.toPath
 
@@ -770,7 +799,8 @@ noncomputable def appendDart {b c : Γ.V} (w : NormalWord d a b) (e : b ⟶ c) :
   have h := w.appendDart_appendDart_reverse (Quiver.reverse e)
   rwa [Quiver.reverse_reverse] at h
 
-/-- Appending `e` and then `ω_e(c)` to a normal word is appending `α_e(c)` and then `e`. -/
+/-- Appending {lean}`e` and then $`\omega_e(c)` to a normal word is appending $`\alpha_e(c)` and
+then {lean}`e`. -/
 theorem mulLast_appendDart_ωArrow {b c : Γ.V} (w : NormalWord d a b) (e : b ⟶ c)
     (c₀ : 𝔸.edgeGroup (Γ.toGeomEdge e.val)) :
     (w.appendDart e).mulLast (𝔸.ωArrow e c₀) = (w.mulLast (𝔸.αArrow e c₀)).appendDart e := by
@@ -783,7 +813,7 @@ noncomputable def appendLetter :
   | _, _, w, .vertex g => w.mulLast g
   | _, _, w, .dart e => w.appendDart e
 
-/-- Appending an `𝔸`-path to a normal word letter by letter, normalizing after each letter. -/
+/-- Appending an {lean}`𝔸`-path to a normal word letter by letter, normalizing after each letter. -/
 noncomputable def appendPath {x : 𝔸.LetterVertex} (w : NormalWord d a x.as) :
     ∀ {y : 𝔸.LetterVertex}, 𝔸.Path x y → NormalWord d a y.as
   | _, .nil => w
@@ -853,7 +883,7 @@ theorem toPath_appendPath_homotopic {x y : 𝔸.LetterVertex} (w : NormalWord d 
 theorem toPath_empty_homotopic : Path.Homotopic (empty d a).toPath Quiver.Path.nil :=
   Path.Homotopic.ofVertex_one
 
-/-- Appending an `𝔸`-path to a normal word adds at most as many darts as the path has. -/
+/-- Appending an {lean}`𝔸`-path to a normal word adds at most as many darts as the path has. -/
 theorem length_appendPath_le {x y : 𝔸.LetterVertex} (w : NormalWord d a x.as) (p : 𝔸.Path x y) :
     (w.appendPath p).toAlternatingPath.length ≤ w.toAlternatingPath.length + p.edgePath.length := by
   induction p with
@@ -873,8 +903,8 @@ section normalForm
 
 variable {𝔸} (d : 𝔸.Transversal) {a b : Γ.V}
 
-/-- The normal form of an `𝔸`-path from `a` to `b` for the transversal `d`: the normal word
-obtained from the empty word by appending the letters of the path one at a time. -/
+/-- The normal form of an {lean}`𝔸`-path from {lean}`a` to {lean}`b` for the transversal {lean}`d`:
+the normal word obtained from the empty word by appending the letters of the path one at a time. -/
 noncomputable def normalForm (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : NormalWord d a b :=
   (NormalWord.empty d a).appendPath p
 
@@ -902,7 +932,7 @@ theorem normalForm_def (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     normalForm d (Path.ofDart e) = (NormalWord.empty d a).appendDart e :=
   NormalWord.appendPath_ofDart _ e
 
-/-- The normal form of an `𝔸`-path has at most as many darts as the path. -/
+/-- The normal form of an {lean}`𝔸`-path has at most as many darts as the path. -/
 theorem length_normalForm_le (p : 𝔸.Path ⟨a⟩ ⟨b⟩) :
     (normalForm d p).toAlternatingPath.length ≤ p.edgePath.length := by
   simpa [normalForm_def] using NormalWord.length_appendPath_le (NormalWord.empty d a) p
@@ -918,7 +948,7 @@ theorem normalForm_eq_of_homotopic {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} (h : p.Homo
     normalForm d p = normalForm d q :=
   NormalWord.appendPath_eq_of_homotopic _ h
 
-/-- **Normal form theorem**: two `𝔸`-paths are homotopic exactly when they have the same normal
+/-- *Normal form theorem*: two {lean}`𝔸`-paths are homotopic exactly when they have the same normal
 form. -/
 theorem normalForm_eq_normalForm_iff {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} :
     normalForm d p = normalForm d q ↔ p.Homotopic q :=
@@ -945,8 +975,8 @@ private theorem normalForm_toPath_aux :
     w.toPath.Homotopic w'.toPath ↔ w = w' := by
   rw [← normalForm_eq_normalForm_iff d, normalForm_toPath, normalForm_toPath]
 
-/-- Two `𝔸`-paths from `a` to `b` differ on the right by an element of `A_b` up to homotopy if and
-only if their normal forms agree up to the final vertex group element. -/
+/-- Two {lean}`𝔸`-paths from {lean}`a` to {lean}`b` differ on the right by an element of $`A_b` up
+to homotopy if and only if their normal forms agree up to the final vertex group element. -/
 theorem exists_homotopic_cons_vertex_iff_setLast_eq {p q : 𝔸.Path ⟨a⟩ ⟨b⟩} :
     (∃ g : 𝔸.vertexGroup b, p.Homotopic (q.cons (Letter.vertex g))) ↔
       (normalForm d p).toAlternatingPath.setLast 1 =
@@ -969,8 +999,8 @@ namespace π₁
 
 variable {𝔸} (d : 𝔸.Transversal) (a : Γ.V)
 
-/-- The elements of `π₁(𝔸, a)` correspond to the normal words of closed paths at `a`: an element
-is sent to the normal form of any closed path representing it. -/
+/-- The elements of $`\pi_1(\mathbb{A}, a)` correspond to the normal words of closed paths at
+{lean}`a`: an element is sent to the normal form of any closed path representing it. -/
 noncomputable def normalWordEquiv : π₁ 𝔸 a ≃ NormalWord d a a where
   toFun := lift (normalForm d) fun _ _ ↦ normalForm_eq_of_homotopic d
   invFun w := mk w.toPath
@@ -1003,14 +1033,14 @@ namespace Path
 
 variable {𝔸} {a : Γ.V}
 
-/-- Two vertex group elements, read as `𝔸`-paths consisting of a single vertex group letter, are
-homotopic only when they are equal. -/
+/-- Two vertex group elements, read as {lean}`𝔸`-paths consisting of a single vertex group letter,
+are homotopic only when they are equal. -/
 @[simp] theorem ofVertex_homotopic_ofVertex_iff {g h : 𝔸.vertexGroup a} :
     (ofVertex g).Homotopic (ofVertex h) ↔ g = h := by
   rw [← normalForm_eq_normalForm_iff default, normalForm_ofVertex, normalForm_ofVertex,
     NormalWord.single_inj]
 
-/-- A nontrivial vertex group element, read as an `𝔸`-path consisting of a single vertex group
+/-- A nontrivial vertex group element, read as an {lean}`𝔸`-path consisting of a single vertex group
 letter, is not homotopic to the empty path. -/
 @[simp] theorem ofVertex_homotopic_nil_iff {g : 𝔸.vertexGroup a} :
     (ofVertex g).Homotopic Quiver.Path.nil ↔ g = 1 := by
@@ -1029,8 +1059,8 @@ namespace π₁
 
 variable {𝔸} {a b : Γ.V}
 
-/-- The vertex group `A_b` embeds in `π₁(𝔸, a)` through `g ↦ p g p⁻¹`, for every `𝔸`-path `p`
-from `a` to `b`. -/
+/-- The vertex group $`A_b` embeds in $`\pi_1(\mathbb{A}, a)` through $`g \mapsto p g p^{-1}`, for
+every {lean}`𝔸`-path {lean}`p` from {lean}`a` to {lean}`b`. -/
 theorem vertexHom_injective (p : 𝔸.Path ⟨a⟩ ⟨b⟩) : Function.Injective (vertexHom p) := by
   intro g h hgh
   rw [vertexHom_apply, vertexHom_apply, mk_eq_mk_iff] at hgh
@@ -1065,8 +1095,9 @@ namespace π₁Tree
 
 variable {𝔸}
 
-/-- Given a spanning tree `T` of `Γ`, the vertex group `A_v` embeds in `π₁(𝔸, S)` for every set
-`S` of darts of `T`; in particular for all the darts of `T` and for `S = ∅`. -/
+/-- Given a spanning tree {lean}`T` of {lean}`Γ`, the vertex group $`A_v` embeds in
+$`\pi_1(\mathbb{A}, S)` for every set {lean}`S` of darts of {lean}`T`; in particular for all the
+darts of {lean}`T` and for $`S = \emptyset`. -/
 theorem of_injective {S : Set Γ.E} (T : Γ.SpanningTree) (hS : S ⊆ T.darts) (v : Γ.V) :
     Function.Injective (of S v : 𝔸.vertexGroup v →* π₁Tree 𝔸 S) := by
   intro g g' hg
@@ -1093,8 +1124,9 @@ namespace AlternatingPath
 
 variable {𝔸} (d : 𝔸.Transversal) {a b : Γ.V}
 
-/-- Appending a dart `e` and an element `g` to an alternating path whose normal form does not
-backtrack with `e` appends them to the normal form, after normalizing its last element. -/
+/-- Appending a dart {lean}`e` and an element {lean}`g` to an alternating path whose normal form
+does not backtrack with {lean}`e` appends them to the normal form, after normalizing its last
+element. -/
 theorem toAlternatingPath_normalForm_toPath_cons {c : Γ.V} (p : 𝔸.AlternatingPath a b)
     (e : b ⟶ c) (g : 𝔸.vertexGroup c) (h : ¬ (normalForm d p.toPath).toAlternatingPath.Cancels e) :
     (normalForm d (cons p e g).toPath).toAlternatingPath =
@@ -1107,8 +1139,8 @@ namespace IsReduced
 
 variable {p : 𝔸.AlternatingPath a b}
 
-/-- The normal form of a reduced alternating path backtracks with a dart `e` exactly when the path
-does. -/
+/-- The normal form of a reduced alternating path backtracks with a dart {lean}`e` exactly when the
+path does. -/
 theorem cancels_normalForm_iff (hp : p.IsReduced) {c : Γ.V} (e : b ⟶ c) :
     (normalForm d p.toPath).toAlternatingPath.Cancels e ↔ p.Cancels e := by
   induction p generalizing c with
@@ -1135,8 +1167,8 @@ theorem length_normalForm (hp : p.IsReduced) :
 
 variable {d}
 
-/-- **Reduced paths are as short as possible**: an `𝔸`-path homotopic to a reduced alternating
-path `p` has at least as many darts as `p`. -/
+/-- *Reduced paths are as short as possible*: an {lean}`𝔸`-path homotopic to a reduced alternating
+path {lean}`p` has at least as many darts as {lean}`p`. -/
 theorem length_le_length_edgePath_of_homotopic (hp : p.IsReduced) {q : 𝔸.Path ⟨a⟩ ⟨b⟩}
     (h : p.toPath.Homotopic q) : p.length ≤ q.edgePath.length := by
   rw [← hp.length_normalForm default, normalForm_eq_of_homotopic default h]
@@ -1149,8 +1181,8 @@ theorem edgePath_toPath_eq_of_homotopic (hp : p.IsReduced) {q : 𝔸.Alternating
   rw [← hp.edgePath_toPath_normalForm default, ← hq.edgePath_toPath_normalForm default,
     normalForm_eq_of_homotopic default h]
 
-/-- A reduced alternating closed path is homotopic to a vertex group element `g` only when it is
-`g`. -/
+/-- A reduced alternating closed path is homotopic to a vertex group element {lean}`g` only when it
+is {lean}`g`. -/
 theorem toPath_homotopic_ofVertex_iff {p : 𝔸.AlternatingPath a a} (hp : p.IsReduced)
     {g : 𝔸.vertexGroup a} : p.toPath.Homotopic (Path.ofVertex g) ↔ p = single g := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ .refl _⟩
@@ -1159,16 +1191,17 @@ theorem toPath_homotopic_ofVertex_iff {p : 𝔸.AlternatingPath a a} (hp : p.IsR
   simpa using h
 
 /-- A reduced alternating closed path is homotopic to the empty path only when it is the
-element `1`. -/
+element $`1`. -/
 theorem toPath_homotopic_nil_iff {p : 𝔸.AlternatingPath a a} (hp : p.IsReduced) :
     p.toPath.Homotopic Quiver.Path.nil ↔ p = single 1 := by
   rw [← hp.toPath_homotopic_ofVertex_iff]
   exact ⟨(·.trans Path.Homotopic.ofVertex_one.symm), (·.trans Path.Homotopic.ofVertex_one)⟩
 
-/-- **Britton's lemma for graphs of groups.** Let `T` be a spanning tree of `Γ` (so `Γ` is
-connected) and `S` a set of darts of `T`. A reduced closed alternating path at `a` spells an
-element of `π₁(𝔸, S)` in the image of the vertex group `A_a` exactly when it has length zero; in
-particular a reduced closed path of positive length spells a nontrivial element. -/
+/-- *Britton's lemma for graphs of groups.* Let {lean}`T` be a spanning tree of {lean}`Γ` (so
+{lean}`Γ` is connected) and {lean}`S` a set of darts of {lean}`T`. A reduced closed alternating path
+at {lean}`a` spells an element of $`\pi_1(\mathbb{A}, S)` in the image of the vertex group $`A_a`
+exactly when it has length zero; in particular a reduced closed path of positive length spells a
+nontrivial element. -/
 theorem toπ₁Tree_toPath_mem_range_of_iff {p : 𝔸.AlternatingPath a a} (hp : p.IsReduced)
     (T : Γ.SpanningTree) {S : Set Γ.E} (hS : S ⊆ T.darts) :
     p.toPath.toπ₁Tree S ∈ (π₁Tree.of S a).range ↔ p.length = 0 := by
@@ -1191,8 +1224,8 @@ namespace π₁
 
 variable {𝔸} {a : Γ.V}
 
-/-- The vertex group `A_a` is the whole fundamental group `π₁(𝔸, a)` exactly when every reduced
-closed alternating path at `a` has length zero. -/
+/-- The vertex group $`A_a` is the whole fundamental group $`\pi_1(\mathbb{A}, a)` exactly when
+every reduced closed alternating path at {lean}`a` has length zero. -/
 theorem vertexHom_nil_bijective_iff :
     Function.Bijective (vertexHom (Quiver.Path.nil : 𝔸.Path ⟨a⟩ ⟨a⟩)) ↔
       ∀ p : 𝔸.AlternatingPath a a, p.IsReduced → p.length = 0 := by

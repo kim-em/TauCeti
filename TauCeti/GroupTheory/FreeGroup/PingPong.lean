@@ -8,28 +8,31 @@ module
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.GroupTheory.CoprodI
 public import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ping-pong lemma for cyclic subgroups
 
-Mathlib's free-group ping-pong lemma `FreeGroup.injective_lift_of_ping_pong` asks for two sets
-`X i` and `Y i` per generator, with `a i` mapping the complement of `Y i` into `X i` and
-`(a i)⁻¹` mapping the complement of `X i` into `Y i`. In the classical cyclic form (de la Harpe,
-*Topics in geometric group theory*, §II.B) there is one set `X i` per generator, and every
-nonzero power of `a i` maps every other `X j` into `X i`. This form is the one that applies
-directly to the matrices `[[1, 2], [0, 1]]` and `[[1, 0], [2, 1]]` acting on `ℤ²`. It is deduced
-here from Mathlib's ping-pong lemma for free products,
-`Monoid.CoprodI.lift_injective_of_ping_pong`, through `freeGroupEquivCoprodI`, following
-Mathlib's own proof of `FreeGroup.injective_lift_of_ping_pong`.
+Mathlib's free-group ping-pong lemma {name}`FreeGroup.injective_lift_of_ping_pong` asks for two sets
+$`X(i)` and $`Y(i)` per generator, with $`a(i)` mapping the complement of $`Y(i)` into $`X(i)` and
+$`(a i)^{-1}` mapping the complement of $`X(i)` into $`Y(i)`. In the classical cyclic form (de la
+Harpe, _Topics in geometric group theory_, §II.B) there is one set $`X(i)` per generator, and every
+nonzero power of $`a(i)` maps every other $`X(j)` into $`X(i)`. This form is the one that applies
+directly to the matrices $`[[1, 2], [0, 1]]` and $`[[1, 0], [2, 1]]` acting on $`\mathbb{Z}^2`. It
+is deduced here from Mathlib's ping-pong lemma for free products,
+{name}`Monoid.CoprodI.lift_injective_of_ping_pong`, through {name}`freeGroupEquivCoprodI`, following
+Mathlib's own proof of {name}`FreeGroup.injective_lift_of_ping_pong`.
 
 ## Main results
 
-* `FreeGroup.injective_lift_of_ping_pong_zpow`: the cyclic ping-pong lemma.
-* `FreeGroup.injective_lift_of_ping_pong_pair`: its two-generator form.
+* {forward}`FreeGroup.injective_lift_of_ping_pong_zpow`: the cyclic ping-pong lemma.
+* {forward}`FreeGroup.injective_lift_of_ping_pong_pair`: its two-generator form.
 
 ## References
 
-* P. de la Harpe, *Topics in geometric group theory*, University of Chicago Press, 2000,
+* P. de la Harpe, _Topics in geometric group theory_, University of Chicago Press, 2000,
   §II.B (the table-tennis lemma).
 -/
 
@@ -41,10 +44,10 @@ namespace FreeGroup
 
 variable {ι G α : Type*} [Group G] [MulAction G α]
 
-/-- **The ping-pong lemma, cyclic form.** Suppose there are at least two indices. If every
-nonzero power of `a i` maps every set `X j` with `j ≠ i` into `X i`, where the sets `X i` are
-pairwise disjoint and one of them is nonempty, then the `a i` freely generate a free subgroup:
-`FreeGroup.lift a` is injective. -/
+/-- *The ping-pong lemma, cyclic form.* Suppose there are at least two indices. If every nonzero
+power of $`a(i)` maps every set $`X(j)` with $`j \ne i` into $`X(i)`, where the sets $`X(i)` are
+pairwise disjoint and one of them is nonempty, then the $`a(i)` freely generate a free subgroup:
+{lean}`FreeGroup.lift a` is injective. -/
 theorem injective_lift_of_ping_pong_zpow [Nontrivial ι] (a : ι → G) (X : ι → Set α)
     (hX : ∃ i, (X i).Nonempty) (hXdisj : Pairwise (Disjoint on X))
     (hpp : Pairwise fun i j => ∀ n : ℤ, n ≠ 0 → a i ^ n • X j ⊆ X i) :
@@ -77,9 +80,10 @@ theorem injective_lift_of_ping_pong_zpow [Nontrivial ι] (a : ι → G) (X : ι 
       exact hh (zpow_zero _)
     simpa using hpp hij n hn
 
-/-- **The ping-pong lemma for two elements.** If every nonzero power of `a` maps `Y` into `X`,
-and every nonzero power of `b` maps `X` into `Y`, where `X` is nonempty and `X` and `Y` are
-disjoint, then `a` and `b` freely generate a free group of rank two. -/
+/-- *The ping-pong lemma for two elements.* If every nonzero power of {lean}`a` maps {lean}`Y` into
+{lean}`X`, and every nonzero power of {lean}`b` maps {lean}`X` into {lean}`Y`, where {lean}`X` is
+nonempty and {lean}`X` and {lean}`Y` are disjoint, then {lean}`a` and {lean}`b` freely generate a
+free group of rank two. -/
 theorem injective_lift_of_ping_pong_pair {a b : G} {X Y : Set α} (hX : X.Nonempty)
     (hXY : Disjoint X Y) (ha : ∀ n : ℤ, n ≠ 0 → a ^ n • Y ⊆ X)
     (hb : ∀ n : ℤ, n ≠ 0 → b ^ n • X ⊆ Y) :

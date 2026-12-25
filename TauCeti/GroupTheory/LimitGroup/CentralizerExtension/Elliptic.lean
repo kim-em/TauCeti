@@ -7,36 +7,42 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Centralizer
 public import TauCeti.GroupTheory.PushoutI.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of elliptic elements of an extension of a centralizer
 
-Let `u` be an element of a group `G`, `C = C_G(u)` its centralizer and
-`E = G(u, ℤⁿ) = G ∗_C (C × ℤⁿ)` the extension of that centralizer. An element of `E` that is
-conjugate into one of the two factors `G` and `C × ℤⁿ` is *elliptic* (it fixes a vertex of the
-Bass–Serre tree of the amalgam). This file computes the centralizers of the elliptic elements:
+Let $`u` be an element of a group $`G`, $`C = C_G(u)` its centralizer and
+$`E = G(u, \mathbb{Z}^n) = G *_C (C \times \mathbb{Z}^n)` the extension of that centralizer. An
+element of $`E` that is conjugate into one of the two factors $`G` and $`C \times \mathbb{Z}^n` is
+_elliptic_ (it fixes a vertex of the Bass–Serre tree of the amalgam). This file computes the
+centralizers of the elliptic elements:
 
-1. an element `g ∈ G` that is not conjugate in `G` into `C` has the same centralizer in `E` as in
-   `G`, for every group `G`;
-2. if `C` is abelian and malnormal in `G` (as it is for `u ≠ 1` in a CSA group), the centralizer
-   in `E` of every nonidentity element of the factor `C × ℤⁿ` is that whole factor.
+1. an element $`g \in G` that is not conjugate in $`G` into $`C` has the same centralizer in $`E` as
+   in $`G`, for every group $`G`;
+2. if $`C` is abelian and malnormal in $`G` (as it is for $`u \ne 1` in a CSA group), the
+   centralizer in $`E` of every nonidentity element of the factor $`C \times \mathbb{Z}^n` is that
+   whole factor.
 
 Every nonidentity elliptic element is conjugate to an element of one of these two kinds, and
-centralizers of conjugate elements are conjugate. The remaining elements of `E` are hyperbolic.
+centralizers of conjugate elements are conjugate. The remaining elements of $`E` are hyperbolic.
 
-For a basis element `a` of a free group `F` and `n = 1`, the centralizer of the new letter `t` in
-`F(a, ℤ) = ⟨F, t | [a, t] = 1⟩` is `⟨a, t⟩ ≅ ℤ²`, and the centralizer of another basis
-element `b` is still `⟨b⟩`.
+For a basis element $`a` of a free group $`F` and $`n = 1`, the centralizer of the new letter $`t`
+in $`F(a, \mathbb{Z}) = \langle F, t | [a, t] = 1\rangle` is
+$`\langle a, t\rangle \cong \mathbb{Z}^2`, and the centralizer of another basis element $`b` is
+still $`\langle b\rangle`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.centralizer_of_eq_map`: the centralizer of an element of `G`
-  not conjugate into `C_G(u)`.
-* `TauCeti.LimitGroup.CentralizerExt.centralizer_ofProd_eq_range_ofProd`: the centralizer of a
-  nonidentity element of the factor `C_G(u) × ℤⁿ`.
-* `TauCeti.LimitGroup.CentralizerExt.centralizer_t_eq_closure_insert`,
-  `TauCeti.LimitGroup.CentralizerExt.centralizer_of_of_eq_zpowers`: the two cases in an extension
-  of the centralizer of a basis element of a free group.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.centralizer_of_eq_map`: the centralizer of an element
+  of $`G` not conjugate into $`C_G(u)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.centralizer_ofProd_eq_range_ofProd`: the centralizer
+  of a nonidentity element of the factor $`C_G(u) \times \mathbb{Z}^n`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.centralizer_t_eq_closure_insert`,
+  {forward}`TauCeti.LimitGroup.CentralizerExt.centralizer_of_of_eq_zpowers`: the two cases in an
+  extension of the centralizer of a basis element of a free group.
 
 ## References
 
@@ -54,16 +60,18 @@ namespace TauCeti.LimitGroup.CentralizerExt
 
 variable {G : Type*} [Group G] {u : G} {n : ℕ}
 
-/-- **Centralizers of elements of `G` in `G(u, ℤⁿ)`.** The centralizer in `G(u, ℤⁿ)` of an
-element `g` of `G` that is not conjugate in `G` into `C_G(u)` is its centralizer in `G`. -/
+/-- *Centralizers of elements of {lean}`G` in $`G(u, \mathbb{Z}^n)`.* The centralizer in
+$`G(u, \mathbb{Z}^n)` of an element {lean}`g` of {lean}`G` that is not conjugate in {lean}`G` into
+$`C_G(u)` is its centralizer in {lean}`G`. -/
 theorem centralizer_of_eq_map {g : G} (hg : ∀ k : G, k * g * k⁻¹ ∉ centralizer {u}) :
     centralizer {(of g : CentralizerExt u n)} = (centralizer {g}).map of := by
   rw [of_def]
   exact Monoid.PushoutI.centralizer_of_eq_map (centralizerExtMap_injective u n) (i := false)
     fun k hk => hg k (by simpa only [centralizerExtMap_false, range_subtype] using hk)
 
-/-- In `G(u, ℤⁿ)`, if `C_G(u)` is malnormal in `G` and the factor `C_G(u) × ℤⁿ` is abelian, an
-element commuting with a nonidentity element `c` of `C_G(u)` lies in that factor. -/
+/-- In $`G(u, \mathbb{Z}^n)`, if $`C_G(u)` is malnormal in {lean}`G` and the factor
+$`C_G(u) \times \mathbb{Z}^n` is abelian, an element commuting with a nonidentity element {lean}`c`
+of $`C_G(u)` lies in that factor. -/
 private theorem mem_range_ofProd_of_mem_centralizer (hT : TauCeti.IsTISubgroup (centralizer {u}))
     (hA : ∀ q r : centralizer {u} × (Fin n → Multiplicative ℤ), Commute q r) {c : centralizer {u}}
     (hc : (c : G) ≠ 1) {x : CentralizerExt u n}
@@ -96,9 +104,10 @@ private theorem mem_range_ofProd_of_mem_centralizer (hT : TauCeti.IsTISubgroup (
       hT.conj_notMem (inv_mem_iff.not.2 hg) c.property hc
   · simpa [hcb, mul_assoc] using hw.inv_mul_cancel.symm
 
-/-- **Centralizers of elements of the factor `C_G(u) × ℤⁿ`.** If the centralizer `C_G(u)` of `u`
-is abelian and malnormal in `G`, then the centralizer in `G(u, ℤⁿ)` of a nonidentity element of
-the factor `C_G(u) × ℤⁿ` is that factor. -/
+/-- *Centralizers of elements of the factor $`C_G(u) \times \mathbb{Z}^n`.* If the centralizer
+$`C_G(u)` of {lean}`u` is abelian and malnormal in {lean}`G`, then the centralizer in
+$`G(u, \mathbb{Z}^n)` of a nonidentity element of the factor $`C_G(u) \times \mathbb{Z}^n` is that
+factor. -/
 theorem centralizer_ofProd_eq_range_ofProd (hC : IsMulCommutative (centralizer {u}))
     (hT : TauCeti.IsTISubgroup (centralizer {u}))
     {p : centralizer {u} × (Fin n → Multiplicative ℤ)} (hp : p ≠ 1) :
@@ -128,10 +137,11 @@ section IsFreeGroup
 
 variable {F : Type*} [Group F] [IsFreeGroup F] {u : F}
 
-/-- For an element `u` of a free group `F` that is not a proper power, the centralizer of each
-new letter `tᵢ` in `F(u, ℤⁿ)` is generated by `u` and the new letters, so it is the centralizer
-of `u`. For a basis element `a` and `n = 1` it is the subgroup `⟨a, t⟩` of
-`⟨F, t | [a, t] = 1⟩`, free abelian of rank two (`centralizerEquivOfNotIsProperPower`). -/
+/-- For an element {lean}`u` of a free group {lean}`F` that is not a proper power, the centralizer
+of each new letter $`t_i` in $`F(u, \mathbb{Z}^n)` is generated by {lean}`u` and the new letters, so
+it is the centralizer of {lean}`u`. For a basis element $`a` and $`n = 1` it is the subgroup
+$`\langle a, t\rangle` of $`\langle F, t | [a, t] = 1\rangle`, free abelian of rank two
+({name}`centralizerEquivOfNotIsProperPower`). -/
 theorem centralizer_t_eq_closure_insert (hu : ¬IsProperPower u) (i : Fin n) :
     centralizer {(t i : CentralizerExt u n)} = closure (insert (of u) (Set.range t)) := by
   have hu1 : u ≠ 1 := fun h => hu (h ▸ IsProperPower.one)
@@ -146,8 +156,9 @@ theorem centralizer_t_eq_closure_insert (hu : ¬IsProperPower u) (i : Fin n) :
 
 end IsFreeGroup
 
-/-- For distinct basis elements `a` and `b` of a free group, the centralizer of `b` in the
-extension `F(a, ℤⁿ)` of the centralizer of `a` is still the cyclic group `⟨b⟩`. -/
+/-- For distinct basis elements {lean}`a` and {lean}`b` of a free group, the centralizer of
+{lean}`b` in the extension $`F(a, \mathbb{Z}^n)` of the centralizer of {lean}`a` is still the cyclic
+group $`\langle b\rangle`. -/
 theorem centralizer_of_of_eq_zpowers {α : Type*} {a b : α} (hab : a ≠ b) :
     centralizer {(of (FreeGroup.of b) : CentralizerExt (FreeGroup.of a) n)} =
       zpowers (of (FreeGroup.of b)) := by

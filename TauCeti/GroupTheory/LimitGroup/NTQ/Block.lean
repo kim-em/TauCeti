@@ -7,58 +7,66 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.NTQ.Basic
 import TauCeti.GroupTheory.FreeGroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of triangular quasi-quadratic levels over a system
 
-A *block* over a system `S₀` of equations over `G` in the variables `Z` is a finite stack of levels
-put on top of `S₀`, each in new variables, with coefficients the words in `G`, the variables `Z` and
-the variables of the levels below. A level is one of the levels of a raw triangular
-quasi-quadratic system (a standard quadratic equation, the equations of an extension of a
-centralizer or of a free abelian group, or no equation), or a finite *quadratic system*: a finite
+A _block_ over a system $`S_0` of equations over $`G` in the variables $`Z` is a finite stack of
+levels put on top of $`S_0`, each in new variables, with coefficients the words in $`G`, the
+variables $`Z` and the variables of the levels below. A level is one of the levels of a raw
+triangular quasi-quadratic system (a standard quadratic equation, the equations of an extension of a
+centralizer or of a free abelian group, or no equation), or a finite _quadratic system_: a finite
 set of equations in which every variable occurs at most twice. A raw TQ system is a block over the
 empty system in no variables, with no quadratic systems among its levels.
 
-In the Makanin–Razborov process a branch of the solution tree of a generalised equation `Ω`, from
-`Ω` to a generalised equation `Ω'` lower in the tree, carries such a block over the system `Ω'*`:
-the canonical automorphisms of the coordinate groups along the branch are recorded by solutions of
-its levels, and the quadratic levels are quadratic systems, which become standard quadratic
-equations only after a change of variables. Every change of coefficients keeps a system quadratic
-(`BlockLevel.map`), while the image of a standard quadratic equation need not be standard, since
-a coefficient may become trivial; so blocks with quadratic systems among their levels can be
-stacked along word maps.
+In the Makanin–Razborov process a branch of the solution tree of a generalised equation $`\Omega`,
+from $`\Omega` to a generalised equation $`\Omega'` lower in the tree, carries such a block over the
+system $`\Omega'^*`: the canonical automorphisms of the coordinate groups along the branch are
+recorded by solutions of its levels, and the quadratic levels are quadratic systems, which become
+standard quadratic equations only after a change of variables. Every change of coefficients keeps a
+system quadratic ({forward (full := TauCeti.LimitGroup.NTQ.BlockLevel.map)}`BlockLevel.map`), while
+the image of a standard quadratic equation need not be standard, since a coefficient may become
+trivial; so blocks with quadratic systems among their levels can be stacked along word maps.
 
-Given a set `P₀` of *base points*, solutions of `S₀`, the *fundamental points* of a block are
+Given a set $`P_0` of _base points_, solutions of $`S_0`, the _fundamental points_ of a block are
 obtained level by level: a base point, and then at each level the values of a solution of the level
-in the coordinate group `G[Y] ⧸ Rad_G(⋯)` of the system below, all equations of the block below and
-of `S₀` included. For `S₀ = ∅` in no variables these are the fundamental points of raw TQ systems.
+in the coordinate group $`G[Y] / \operatorname{Rad}_G(\cdots)` of the system below, all equations of
+the block below and of $`S_0` included. For $`S_0 = \emptyset` in no variables these are the
+fundamental points of raw TQ systems.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.BlockLevel`: a level of a raw TQ system or a finite quadratic system.
-* `TauCeti.LimitGroup.NTQ.BlockLevel.map`: the image of a level under a change of coefficients.
-* `TauCeti.LimitGroup.NTQ.Block`: a block of levels over a system `S₀`.
-* `TauCeti.LimitGroup.NTQ.Block.equations`: its equations, those of `S₀` included.
-* `TauCeti.LimitGroup.NTQ.Block.fundPoints`: its fundamental points over a set of base points.
+* {forward}`TauCeti.LimitGroup.NTQ.BlockLevel`: a level of a raw TQ system or a finite quadratic
+  system.
+* {forward}`TauCeti.LimitGroup.NTQ.BlockLevel.map`: the image of a level under a change of
+  coefficients.
+* {forward}`TauCeti.LimitGroup.NTQ.Block`: a block of levels over a system $`S_0`.
+* {forward}`TauCeti.LimitGroup.NTQ.Block.equations`: its equations, those of $`S_0` included.
+* {forward}`TauCeti.LimitGroup.NTQ.Block.fundPoints`: its fundamental points over a set of base
+  points.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.BlockLevel.equations_map`: the equations of the image of a level are the
-  images of its equations.
-* `TauCeti.LimitGroup.NTQ.Block.mem_V_cons`: a solution of `cons B X L` is a solution `w` of `B`
-  together with a solution of the top level `L` whose coefficients are evaluated at `w`.
-* `TauCeti.LimitGroup.NTQ.Block.fundPoints_subset_V`: over base points that are solutions of `S₀`,
-  fundamental points are solutions of the block.
-* `TauCeti.LimitGroup.NTQ.Block.exists_append`: for a block over `S₀` and a block over another
-  system mapping to `S₀` by a word map, there is a block over the other system whose fundamental
-  points reach those of the first block over the image of the second.
+* {forward}`TauCeti.LimitGroup.NTQ.BlockLevel.equations_map`: the equations of the image of a level
+  are the images of its equations.
+* {forward}`TauCeti.LimitGroup.NTQ.Block.mem_V_cons`: a solution of $`\operatorname{cons}(B, X, L)`
+  is a solution $`w` of $`B` together with a solution of the top level $`L` whose coefficients are
+  evaluated at $`w`.
+* {forward}`TauCeti.LimitGroup.NTQ.Block.fundPoints_subset_V`: over base points that are solutions
+  of $`S_0`, fundamental points are solutions of the block.
+* {forward}`TauCeti.LimitGroup.NTQ.Block.exists_append`: for a block over $`S_0` and a block over
+  another system mapping to $`S_0` by a word map, there is a block over the other system whose
+  fundamental points reach those of the first block over the image of the second.
 
 ## References
 
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §5 (Case 14, Lemmas 8–9) and §7, Lemma 17.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1.
 -/
 
@@ -71,8 +79,9 @@ universe u v w
 
 namespace TauCeti.LimitGroup.NTQ
 
-/-- A level of a block, in the variables `X` with coefficients in `K`: a level of a raw TQ system,
-or a finite quadratic system (every variable occurs, over all its equations, at most twice). -/
+/-- A level of a block, in the variables {lean}`X` with coefficients in {lean}`K`: a level of a raw
+TQ system, or a finite quadratic system (every variable occurs, over all its equations, at most
+twice). -/
 inductive BlockLevel (K : Type u) [Group K] (X : Type v) : Type (max u v)
   /-- A level of a raw triangular quasi-quadratic system. -/
   | level (L : Level K X)
@@ -98,11 +107,11 @@ theorem equations_quadraticSystem (Q : Finset (GX K X)) (hQ : Quadratic.IsQuadra
 variable {K' : Type w} [Group K'] (f : K →* K')
 
 open scoped Classical in
-/-- The image of a level of a block under a change of coefficients `f : K →* K'`: a centralizer
-level goes to the centralizer level of the image of its set of coefficients, abelian and empty
-levels are unchanged, and a quadratic system goes to the quadratic system of the images of its
-equations. A standard quadratic level `S = 1` goes, as the quadratic system `{S}`, to the quadratic
-system `{f(S)}`: `f` may send a coefficient of the standard form to `1`. -/
+/-- The image of a level of a block under a change of coefficients {lean}`f : K →* K'`: a
+centralizer level goes to the centralizer level of the image of its set of coefficients, abelian and
+empty levels are unchanged, and a quadratic system goes to the quadratic system of the images of its
+equations. A standard quadratic level $`S = 1` goes, as the quadratic system $`\{S\}`, to the
+quadratic system $`\{f(S)\}`: {lean}`f` may send a coefficient of the standard form to $`1`. -/
 noncomputable def map : BlockLevel K X → BlockLevel K' X
   | level (.quadratic Q) => quadraticSystem (({Q.toWord} : Finset (GX K X)).image
       (Monoid.Coprod.map f (FreeGroup.map id))) (Q.isQuadratic.image_map f)
@@ -147,15 +156,16 @@ theorem equations_map (L : BlockLevel K X) : (L.map f).equations =
 
 end BlockLevel
 
-/-- A block of levels over the system `S₀` in the variables `Z`, in the total variables `Y`,
-built from the bottom up: `base` has no level and the variables `Z`; `cons B X L` puts the level
-`L`, in finitely many new variables `X` and with coefficients the words `G[Y]` in the variables of
-`B`, on top of `B`. -/
+/-- A block of levels over the system {lean}`S₀` in the variables {lean}`Z`, in the total variables
+$`Y`, built from the bottom up: {forward (full := TauCeti.LimitGroup.NTQ.Block.base)}`base` has no
+level and the variables {lean}`Z`; $`\operatorname{cons}(B, X, L)` puts the level $`L`, in finitely
+many new variables $`X` and with coefficients the words $`G[Y]` in the variables of $`B`, on top of
+$`B`. -/
 inductive Block (G : Type u) [Group G] (Z : Type v) (S₀ : Set (GX G Z)) :
     Type v → Type (max u (v + 1))
   /-- The block with no level. -/
   | base : Block G Z S₀ Z
-  /-- The block with top level `L` in the variables `X` over the block `B`. -/
+  /-- The block with top level {lean}`L` in the variables {lean}`X` over the block {lean}`B`. -/
   | cons {Y : Type v} (B : Block G Z S₀ Y) (X : Type v) [Finite X] (L : BlockLevel (GX G Y) X) :
       Block G Z S₀ (X ⊕ Y)
 
@@ -163,9 +173,10 @@ namespace Block
 
 variable {G : Type u} [Group G] {Z : Type v} {S₀ : Set (GX G Z)}
 
-/-- The equations of a block, as a subset of `G[Y]`: those of `S₀` for `base`; for `cons B X L`,
-the equations of `B` in the lower variables `Sum.inr`, and the equations of the top level `L`, in
-the variables `Sum.inl` and with their coefficients `G[Y]` read in `G[X ⊕ Y]`. -/
+/-- The equations of a block, as a subset of $`G[Y]`: those of {lean}`S₀` for {name}`base`; for
+$`\operatorname{cons}(B, X, L)`, the equations of $`B` in the lower variables {name}`Sum.inr`, and
+the equations of the top level $`L`, in the variables {name}`Sum.inl` and with their coefficients
+$`G[Y]` read in $`G[X \oplus Y]`. -/
 def equations : {Y : Type v} → Block G Z S₀ Y → Set (GX G Y)
   | _, base => S₀
   | _, cons B _ L =>
@@ -181,19 +192,21 @@ theorem equations_cons {Y X : Type v} [Finite X] (B : Block G Z S₀ Y) (L : Blo
       eval (Monoid.Coprod.map (.id G) (FreeGroup.map Sum.inr))
         (fun x ↦ inr (FreeGroup.of (Sum.inl x))) '' L.equations := (rfl)
 
-/-- A point of `cons B X L` is a point `w = v ∘ Sum.inr` of the block `B` together with a solution
-`v ∘ Sum.inl` of the top level `L` whose coefficients are evaluated at `w`. -/
+/-- A point of {lean}`cons B X L` is a point {forward_lean}`w = v ∘ Sum.inr` of the block {lean}`B`
+together with a solution {lean}`v ∘ Sum.inl` of the top level {lean}`L` whose coefficients are
+evaluated at $`w`. -/
 theorem mem_V_cons {H : Type*} [Group H] {ι : G →* H} {Y X : Type v} [Finite X] {B : Block G Z S₀ Y}
     {L : BlockLevel (GX G Y) X} {v : X ⊕ Y → H} : v ∈ V ι (cons B X L).equations ↔
       v ∘ Sum.inr ∈ V ι B.equations ∧ v ∘ Sum.inl ∈ V (eval ι (v ∘ Sum.inr)) L.equations := by
   simp [equations_cons, V_union, mem_V, ← MonoidHom.comp_apply, MonoidHom.comp_eval,
     eval_comp_map, Function.comp_def]
 
-/-- The *fundamental points* of a block over the set `P₀` of base points: the base points for
-`base`; for `cons B X L`, the points `v` such that `v ∘ Sum.inr` is a fundamental point of `B` and
-`v ∘ Sum.inl` is the value at `v ∘ Sum.inr` of a solution `s` of the top level `L` in the coordinate
-group `G[Y] ⧸ Rad_G(B)` of the block below (given by representatives in `G[Y]`). The radical is
-that of all equations of `B`, those of `S₀` included. -/
+/-- The _fundamental points_ of a block over the set {lean}`P₀` of base points: the base points for
+{name}`base`; for $`\operatorname{cons}(B, X, L)`, the points $`v` such that
+{forward_lean}`v ∘ Sum.inr` is a fundamental point of $`B` and {forward_lean}`v ∘ Sum.inl` is the
+value at {forward_lean}`v ∘ Sum.inr` of a solution $`s` of the top level $`L` in the coordinate
+group $`G[Y] / \operatorname{Rad}_G(B)` of the block below (given by representatives in $`G[Y]`).
+The radical is that of all equations of $`B`, those of {lean}`S₀` included. -/
 def fundPoints (P₀ : Set (Z → G)) : {Y : Type v} → Block G Z S₀ Y → Set (Y → G)
   | _, base => P₀
   | _, cons (Y := Y) B X L => {v | v ∘ Sum.inr ∈ fundPoints P₀ B ∧
@@ -213,8 +226,8 @@ theorem mem_fundPoints_cons {P₀ : Set (Z → G)} {Y X : Type v} [Finite X] {B 
           V (QuotientGroup.mk' (Rad (MonoidHom.id G) B.equations)) L.equations ∧
         v ∘ Sum.inl = fun x ↦ eval (MonoidHom.id G) (v ∘ Sum.inr) (s x) := Iff.rfl
 
-/-- Over base points that are solutions of `S₀`, the fundamental points of a block are solutions
-of the block. -/
+/-- Over base points that are solutions of {lean}`S₀`, the fundamental points of a block are
+solutions of the block. -/
 theorem fundPoints_subset_V {P₀ : Set (Z → G)} (hP₀ : P₀ ⊆ V (MonoidHom.id G) S₀) {Y : Type v}
     (B : Block G Z S₀ Y) : B.fundPoints P₀ ⊆ V (MonoidHom.id G) B.equations := by
   induction B with
@@ -235,7 +248,7 @@ section Append
 variable {Z' : Type v} {S₀' : Set (GX G Z')} {Y Y'' X : Type v} {B : Block G Z S₀ Y}
   {B'' : Block G Z' S₀' Y''} {q : Y → GX G Y''}
 
-/-- The word map extending `q : Y → G[Y'']` by the identity on new variables `X`. -/
+/-- The word map extending $`q : Y \to G[Y'']` by the identity on new variables {lean}`X`. -/
 private def consWordMap (q : Y → GX G Y'') : X ⊕ Y → GX G (X ⊕ Y'') :=
   Sum.elim (fun x ↦ inr (FreeGroup.of (Sum.inl x)))
     fun y ↦ Monoid.Coprod.map (.id G) (FreeGroup.map Sum.inr) (q y)
@@ -250,9 +263,10 @@ private theorem wordMap_consWordMap_comp_inr (v : X ⊕ Y'' → G) :
   funext y
   simp [consWordMap]
 
-/-- A word map `q` from the solutions of `B''` to those of `B` extends, by the identity on the
-variables of a level `L` over `B`, to a word map from the solutions of `L` put on `B''` with its
-coefficients substituted by `q` to the solutions of `L` put on `B`. -/
+/-- A word map {lean}`q` from the solutions of {lean}`B''` to those of {lean}`B` extends, by the
+identity on the variables of a level {lean}`L` over {lean}`B`, to a word map from the solutions of
+{lean}`L` put on {lean}`B''` with its coefficients substituted by {lean}`q` to the solutions of
+{lean}`L` put on {lean}`B`. -/
 private theorem mapsTo_wordMap_consWordMap [Finite X]
     (hq : Set.MapsTo (wordMap (.id G) q) (V (.id G) B''.equations) (V (.id G) B.equations))
     (L : BlockLevel (GX G Y) X) : Set.MapsTo (wordMap (.id G) (consWordMap q))
@@ -264,9 +278,10 @@ private theorem mapsTo_wordMap_consWordMap [Finite X]
   simpa [mem_V, eval_comp_eval, wordMap_consWordMap_comp_inl, wordMap_consWordMap_comp_inr]
     using hv.2
 
-/-- Under the hypothesis of `mapsTo_wordMap_consWordMap`, if the fundamental points of `B` over
-`P` are images under `q` of fundamental points of `B''` over `P''`, the same holds for a level `L`
-put on `B`, and on `B''` with its coefficients substituted by `q`. -/
+/-- Under the hypothesis of {name}`mapsTo_wordMap_consWordMap`, if the fundamental points of
+{lean}`B` over {lean}`P` are images under {lean}`q` of fundamental points of {lean}`B''` over
+{lean}`P''`, the same holds for a level {lean}`L` put on {lean}`B`, and on {lean}`B''` with its
+coefficients substituted by {lean}`q`. -/
 private theorem fundPoints_cons_subset_image [Finite X] {P : Set (Z → G)} {P'' : Set (Z' → G)}
     (hq : Set.MapsTo (wordMap (.id G) q) (V (.id G) B''.equations) (V (.id G) B.equations))
     (hB : B.fundPoints P ⊆ wordMap (.id G) q '' B''.fundPoints P'') (L : BlockLevel (GX G Y) X) :
@@ -286,12 +301,13 @@ private theorem fundPoints_cons_subset_image [Finite X] {P : Set (Z → G)} {P''
     · simp [consWordMap]
     · simpa [consWordMap] using congrFun hvu y
 
-/-- Let `B` be a block over `S₀` and `B'` a block over another system, with a word map `p` sending
-the solutions of `B'` to solutions of `S₀`. Then there are a block `B''` over the system of `B'`
-(in the construction: `B'` followed by the levels of `B`, their coefficients read through `p`) and a
-word map `q` sending its solutions to solutions of `B`, such that every fundamental point of `B`
-over the images under `p` of fundamental points of `B'` is the image under `q` of a fundamental
-point of `B''`. -/
+/-- Let {lean}`B` be a block over {lean}`S₀` and {lean}`B'` a block over another system, with a word
+map {lean}`p` sending the solutions of {lean}`B'` to solutions of {lean}`S₀`. Then there are a block
+$`B''` over the system of {lean}`B'` (in the construction: {lean}`B'` followed by the levels of
+{lean}`B`, their coefficients read through {lean}`p`) and a word map $`q` sending its solutions to
+solutions of {lean}`B`, such that every fundamental point of {lean}`B` over the images under
+{lean}`p` of fundamental points of {lean}`B'` is the image under $`q` of a fundamental point of
+$`B''`. -/
 theorem exists_append {Y : Type v} (B : Block G Z S₀ Y) {Z' Y' : Type v} {S₀' : Set (GX G Z')}
     (B' : Block G Z' S₀' Y') (p : Z → GX G Y')
     (hp : Set.MapsTo (wordMap (MonoidHom.id G) p) (V (MonoidHom.id G) B'.equations)

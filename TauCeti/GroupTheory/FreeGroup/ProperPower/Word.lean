@@ -10,30 +10,36 @@ public import TauCeti.Algebra.Group.ProperPower
 import TauCeti.Data.List.Commutation
 import TauCeti.GroupTheory.FreeGroup.Conjugacy.Basic
 import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper powers represented by words
 
-Write `wⁿ` for the concatenation `(List.replicate n w).flatten` of `n` copies of a word `w`.
-A reduced word represents a proper power of the free group exactly when it is empty or has the
-form `c ++ vⁿ ++ c⁻¹` with `n ≥ 2`, where the conjugator `c`, the block `v` and the exponent `n`
-are bounded by the length of the word (`FreeGroup.isProperPower_mk_iff_exists_bounded_replicate`).
-The word decomposition uses Mathlib's `FreeGroup.reduceCyclically.reduce_flatten_replicate`.
+Write $`w^n` for the concatenation {forward_lean}`(List.replicate n w).flatten` of $`n` copies of a
+word $`w`. A reduced word represents a proper power of the free group exactly when it is empty or
+has the form $`c ++ v^n ++ c^{-1}` with $`n \ge 2`, where the conjugator $`c`, the block $`v` and
+the exponent $`n` are bounded by the length of the word
+({forward}`FreeGroup.isProperPower_mk_iff_exists_bounded_replicate`). The word decomposition uses
+Mathlib's {name}`FreeGroup.reduceCyclically.reduce_flatten_replicate`.
 
 For a cyclically reduced word the conjugator is empty, so such a word represents a proper power
-exactly when it is a word power `uˡ` with `l ≥ 2`
-(`FreeGroup.IsCyclicallyReduced.isProperPower_mk_iff`): it represents a non-proper-power exactly
-when it is *primitive* in the sense of Lyndon and Schützenberger. Hence a nonempty cyclically
-reduced word `w` is a power `rᵏ`, `k ≠ 0`, of a word `r` representing an element that is not a
-proper power (`FreeGroup.IsCyclicallyReduced.exists_eq_flatten_replicate_not_isProperPower`); by
-uniqueness of maximal roots (`IsFreeGroup.exists_maximalRoot`), `r` represents the maximal root of
-the element represented by `w`.
+exactly when it is a word power $`u^l` with $`l \ge 2`
+({forward}`FreeGroup.IsCyclicallyReduced.isProperPower_mk_iff`): it represents a non-proper-power
+exactly when it is _primitive_ in the sense of Lyndon and Schützenberger. Hence a nonempty
+cyclically reduced word $`w` is a power $`r^k`, $`k \ne 0`, of a word $`r` representing an element
+that is not a proper power
+({forward}`FreeGroup.IsCyclicallyReduced.exists_eq_flatten_replicate_not_isProperPower`); by
+uniqueness of maximal roots
+({name (scope := "TauCeti.GroupTheory.FreeGroup.MaximalRoot.Basic")}`IsFreeGroup.exists_maximalRoot`),
+$`r` represents the maximal root of the element represented by $`w`.
 
 ## References
 
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Chapter I, §1
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Chapter I, §1
   (cyclic reduction and powers of cyclically reduced words).
-* R. C. Lyndon, M. P. Schützenberger, *The equation `a^M = b^N c^P` in a free group*, Michigan
+* R. C. Lyndon, M. P. Schützenberger, _The equation $`a^M = b^N c^P` in a free group_, Michigan
   Math. J. 9 (1962), 289–298, §2, Corollary 4.2.
 -/
 
@@ -102,8 +108,9 @@ theorem isProperPower_mk_iff_exists_bounded_replicate {w : List (α × Bool)}
         (TauCeti.isProperPower_pow _ hn)
 
 /-- A cyclically reduced word represents a proper power exactly when it is the concatenation of
-`l ≥ 2` copies of a single word. This is `FreeGroup.isProperPower_mk_iff_exists_bounded_replicate`
-for cyclically reduced words: a cyclically reduced word `c ++ vⁿ ++ c⁻¹` has `c = []`. -/
+$`l \ge 2` copies of a single word. This is
+{name}`FreeGroup.isProperPower_mk_iff_exists_bounded_replicate` for cyclically reduced words: a
+cyclically reduced word $`c ++ v^n ++ c^{-1}` has $`c = []`. -/
 theorem IsCyclicallyReduced.isProperPower_mk_iff {w : List (α × Bool)}
     (hw : IsCyclicallyReduced w) : IsProperPower (mk w) ↔
       ∃ u : List (α × Bool), ∃ l : ℕ, 2 ≤ l ∧ w = (List.replicate l u).flatten := by
@@ -115,9 +122,9 @@ theorem IsCyclicallyReduced.isProperPower_mk_iff {w : List (α × Bool)}
   · exact ⟨_, l, hl, by simpa [hc] using hw'⟩
   · exact absurd (hw' ▸ hw) (not_isCyclicallyReduced_append_append_invRev hc _)
 
-/-- **Lyndon–Schützenberger, Corollary 4.2**, existence half, for cyclically reduced words: a
-nonempty cyclically reduced word is a nonzero power of a word representing an element that is not
-a proper power. This is `List.exists_eq_flatten_replicate_forall_ne_flatten_replicate`, since a
+/-- *Lyndon–Schützenberger, Corollary 4.2*, existence half, for cyclically reduced words: a nonempty
+cyclically reduced word is a nonzero power of a word representing an element that is not a proper
+power. This is {name}`List.exists_eq_flatten_replicate_forall_ne_flatten_replicate`, since a
 cyclically reduced word is primitive exactly when it represents a non-proper-power. -/
 theorem IsCyclicallyReduced.exists_eq_flatten_replicate_not_isProperPower {w : List (α × Bool)}
     (hw : IsCyclicallyReduced w) (hw₀ : w ≠ []) : ∃ r : List (α × Bool), ∃ k : ℕ,

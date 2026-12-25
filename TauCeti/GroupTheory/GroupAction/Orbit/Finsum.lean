@@ -13,15 +13,19 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.GroupAction.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums over orbits
 
-Translation by an element `g` of a group `G` acting on `α` permutes each `G`-orbit, so a finite
-sum over an orbit is unchanged when its summand is precomposed with `x ↦ g • x`.
+Translation by an element $`g` of a group $`G` acting on $`\alpha` permutes each $`G`-orbit, so a
+finite sum over an orbit is unchanged when its summand is precomposed with $`x \mapsto g \cdot x`.
 
-For a finite group, the map `g ↦ g • x` covers the orbit of `x` with fibres of size `|Stab(x)|`.
-Hence `∑_{g ∈ G} f (g • x)` is `|Stab(x)|` times the sum of `f` over the orbit of `x`.
+For a finite group, the map $`g \mapsto g \cdot x` covers the orbit of $`x` with fibres of size
+$`|\operatorname{Stab}(x)|`. Hence $`\sum_{g \in G} f (g \cdot x)` is $`|\operatorname{Stab}(x)|`
+times the sum of $`f` over the orbit of $`x`.
 
 The orbits of distinct points of the orbit quotient are disjoint, so a finite sum over a union of
 finitely many distinct finite orbits is the sum of the sums over the orbits. For an action on a
@@ -30,16 +34,17 @@ of them.
 
 ## Main results
 
-* `TauCeti.MulAction.finsum_mem_orbit_smul`: `∑ᶠ x ∈ orbit G a, f (g • x) = ∑ᶠ x ∈ orbit G a, f x`.
-* `TauCeti.MulAction.sum_smul_eq_natCard_stabilizer_nsmul`: `∑_g f (g • x)` is `|Stab(x)|` times
-  the sum of `f` over the orbit of `x`.
-* `MulAction.orbitRel.Quotient.pairwiseDisjoint_orbit`: distinct points of the orbit quotient have
-  disjoint orbits.
-* `MulAction.finsum_mem_biUnion_orbit`: the sum over a union of distinct finite orbits is the sum
-  of the sums over the orbits.
-* `MulAction.sum_natCard_orbit`: in an action on a finite type the orbit sizes sum to the size of
-  the type, so orbits whose sizes reach it are all of them
-  (`MulAction.eq_univ_of_sum_natCard_orbit_eq`).
+* {forward}`TauCeti.MulAction.finsum_mem_orbit_smul`:
+  $`\sum^{f}_{x \in \operatorname{orbit}(G, a)} f(g \cdot x) = \sum^{f}_{x \in \operatorname{orbit}(G, a)} f(x)`.
+* {forward}`TauCeti.MulAction.sum_smul_eq_natCard_stabilizer_nsmul`: $`\sum_g f (g \cdot x)` is
+  $`|\operatorname{Stab}(x)|` times the sum of $`f` over the orbit of $`x`.
+* {forward}`MulAction.orbitRel.Quotient.pairwiseDisjoint_orbit`: distinct points of the orbit
+  quotient have disjoint orbits.
+* {forward}`MulAction.finsum_mem_biUnion_orbit`: the sum over a union of distinct finite orbits is
+  the sum of the sums over the orbits.
+* {forward}`MulAction.sum_natCard_orbit`: in an action on a finite type the orbit sizes sum to the
+  size of the type, so orbits whose sizes reach it are all of them
+  ({forward}`MulAction.eq_univ_of_sum_natCard_orbit_eq`).
 -/
 
 public section
@@ -48,8 +53,8 @@ namespace TauCeti.MulAction
 
 open _root_.MulAction
 
-/-- **Translation permutes an orbit.** For `g ∈ G`, precomposing the summand with `x ↦ g • x`
-does not change its finite sum over the `G`-orbit of `a`. -/
+/-- *Translation permutes an orbit.* For $`g \in G`, precomposing the summand with
+$`x \mapsto g \cdot x` does not change its finite sum over the {lean}`G`-orbit of {lean}`a`. -/
 theorem finsum_mem_orbit_smul {G α M : Type*} [Group G] [MulAction G α] [AddCommMonoid M]
     (g : G) (a : α) (f : α → M) :
     ∑ᶠ x ∈ orbit G a, f (g • x) = ∑ᶠ x ∈ orbit G a, f x := by
@@ -57,8 +62,8 @@ theorem finsum_mem_orbit_smul {G α M : Type*} [Group G] [MulAction G α] [AddCo
   rw [Set.image_smul, smul_orbit] at h
   exact finsum_mem_eq_of_bijOn _ h fun _ _ ↦ rfl
 
-/-- The sum of `f (g • x)` over a finite group is the order of the stabiliser of `x` times the
-sum of `f` over the orbit of `x`. -/
+/-- The sum of $`f (g \cdot x)` over a finite group is the order of the stabiliser of {lean}`x`
+times the sum of {lean}`f` over the orbit of {lean}`x`. -/
 theorem sum_smul_eq_natCard_stabilizer_nsmul {G α M : Type*} [Group G] [Fintype G]
     [MulAction G α] [AddCommMonoid M] (f : α → M) (x : α) :
     ∑ g : G, f (g • x) = Nat.card (stabilizer G x) • ∑ᶠ y ∈ orbit G x, f y := by
@@ -82,14 +87,14 @@ namespace MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- **Distinct orbits are disjoint**: the orbits of distinct points of the orbit quotient are
+/-- *Distinct orbits are disjoint*: the orbits of distinct points of the orbit quotient are
 pairwise disjoint. -/
 theorem orbitRel.Quotient.pairwiseDisjoint_orbit (s : Set (orbitRel.Quotient G X)) :
     s.PairwiseDisjoint orbitRel.Quotient.orbit :=
   fun _ _ _ _ hne ↦ Set.disjoint_left.mpr fun _ h₁ h₂ ↦
     hne ((orbitRel.Quotient.mem_orbit.mp h₁).symm.trans (orbitRel.Quotient.mem_orbit.mp h₂))
 
-/-- **Sums over unions of orbits**: a finite sum over the union of finitely many distinct finite
+/-- *Sums over unions of orbits*: a finite sum over the union of finitely many distinct finite
 orbits is the sum of the sums over the orbits. -/
 theorem finsum_mem_biUnion_orbit {M : Type*} [AddCommMonoid M]
     (S : Finset (orbitRel.Quotient G X)) (f : X → M) (hS : ∀ ω ∈ S, ω.orbit.Finite) :
@@ -98,13 +103,13 @@ theorem finsum_mem_biUnion_orbit {M : Type*} [AddCommMonoid M]
     (orbitRel.Quotient.pairwiseDisjoint_orbit (S : Set (orbitRel.Quotient G X))) S.finite_toSet hS,
     finsum_mem_coe_finset]
 
-/-- **The orbit sizes sum to the size of the type**: the orbits of an action on a finite type
+/-- *The orbit sizes sum to the size of the type*: the orbits of an action on a finite type
 partition it. -/
 theorem sum_natCard_orbit [Finite X] [Fintype (orbitRel.Quotient G X)] :
     ∑ ω : orbitRel.Quotient G X, Nat.card ω.orbit = Nat.card X := by
   rw [Nat.card_congr (selfEquivSigmaOrbits' G X), Nat.card_sigma]
 
-/-- **Orbits whose sizes fill the type are all of them**: in an action on a finite type, a set of
+/-- *Orbits whose sizes fill the type are all of them*: in an action on a finite type, a set of
 orbits whose sizes sum to the size of the type contains every orbit, since orbits are nonempty. -/
 theorem eq_univ_of_sum_natCard_orbit_eq [Finite X] [Fintype (orbitRel.Quotient G X)]
     {S : Finset (orbitRel.Quotient G X)} (h : ∑ ω ∈ S, Nat.card ω.orbit = Nat.card X) :

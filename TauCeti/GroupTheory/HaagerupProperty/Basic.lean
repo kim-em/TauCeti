@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haagerup property of discrete groups
 
-A discrete group `G` has the **Haagerup property** (is *a-T-menable*) when the constant function
-`1` is a pointwise limit of normalized positive-definite functions vanishing at infinity. We use
-the net form of Anantharaman–Popa, Definition 16.1.1: for every finite set `F ⊆ G` and every
-`ε > 0` there is a positive-definite `φ : G → ℂ` with `φ 1 = 1`, tending to `0` along the cofinite
-filter, and with `‖φ g - 1‖ < ε` for `g ∈ F`.
+A discrete group $`G` has the *Haagerup property* (is _a-T-menable_) when the constant function $`1`
+is a pointwise limit of normalized positive-definite functions vanishing at infinity. We use the net
+form of Anantharaman–Popa, Definition 16.1.1: for every finite set $`F \subseteq G` and every
+$`\varepsilon > 0` there is a positive-definite $`\varphi : G \to \mathbb{C}` with $`\varphi 1 = 1`,
+tending to $`0` along the cofinite filter, and with $`\|\varphi g - 1\| < \varepsilon` for
+$`g \in F`.
 
-A function `φ` is positive definite when `∑ᵢ ∑ⱼ conj (cᵢ) cⱼ φ (gᵢ⁻¹ gⱼ) ≥ 0` for all finite
-families; we state this as positive semidefiniteness, in Mathlib's sense for arbitrary index
-types, of the kernel `(g, h) ↦ φ (g⁻¹ * h)`. Over `ℂ` the Hermitian symmetry that
-`Matrix.PosSemidef` also records is implied by the nonnegativity of the quadratic forms.
+A function $`\varphi` is positive definite when
+$`\sum_i \sum_j \overline{c_i} c_j \varphi(g_i^{-1} g_j) \ge 0` for all finite families; we state
+this as positive semidefiniteness, in Mathlib's sense for arbitrary index types, of the kernel
+$`(g, h) \mapsto \varphi(g^{-1} h)`. Over $`\mathbb{C}` the Hermitian symmetry that
+{name}`Matrix.PosSemidef` also records is implied by the nonnegativity of the quadratic forms.
 
 The Haagerup property is the approximation property opposite to property (T): it passes to
 subgroups, and finite groups have it. Free groups have it by Haagerup's theorem, proved in
-`TauCeti.GroupTheory.HaagerupProperty.FreeGroup`.
+{module -checked}`TauCeti.GroupTheory.HaagerupProperty.FreeGroup`.
 
 ## Main declarations
 
-* `TauCeti.HasHaagerupProperty`: the Haagerup property of a discrete group, unfolded by
-  `TauCeti.hasHaagerupProperty_iff`.
-* `TauCeti.hasHaagerupProperty_of_finite`: finite groups have the Haagerup property.
-* `TauCeti.HasHaagerupProperty.of_injective` and `TauCeti.HasHaagerupProperty.subgroup`: the
-  Haagerup property passes along injective homomorphisms, in particular to subgroups.
+* {forward}`TauCeti.HasHaagerupProperty`: the Haagerup property of a discrete group, unfolded by
+  {forward}`TauCeti.hasHaagerupProperty_iff`.
+* {forward}`TauCeti.hasHaagerupProperty_of_finite`: finite groups have the Haagerup property.
+* {forward}`TauCeti.HasHaagerupProperty.of_injective` and
+  {forward}`TauCeti.HasHaagerupProperty.subgroup`: the Haagerup property passes along injective
+  homomorphisms, in particular to subgroups.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Definition 16.1.1.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Definition 16.1.1.
 * P.-A. Cherix, M. Cowling, P. Jolissaint, P. Julg and A. Valette, *Groups with the Haagerup
   property*, Progress in Mathematics 197, Birkhäuser (2001), §1.1.
 -/
@@ -47,10 +53,11 @@ open scoped ComplexOrder
 
 namespace TauCeti
 
-/-- A discrete group `G` has the **Haagerup property** when for every finite set `F ⊆ G` and every
-`ε > 0` there is a function `φ : G → ℂ` that is positive definite (the kernel
-`(g, h) ↦ φ (g⁻¹ * h)` is positive semidefinite), normalized by `φ 1 = 1`, vanishes at infinity
-(tends to `0` along the cofinite filter), and satisfies `‖φ g - 1‖ < ε` for every `g ∈ F`. -/
+/-- A discrete group {lean}`G` has the *Haagerup property* when for every finite set
+$`F \subseteq G` and every $`\varepsilon > 0` there is a function $`\varphi : G \to \mathbb{C}` that
+is positive definite (the kernel $`(g, h) \mapsto \varphi(g^{-1} h)` is positive semidefinite),
+normalized by $`\varphi 1 = 1`, vanishes at infinity (tends to $`0` along the cofinite filter), and
+satisfies $`\|\varphi g - 1\| < \varepsilon` for every $`g \in F`. -/
 def HasHaagerupProperty (G : Type*) [Group G] : Prop :=
   ∀ (F : Finset G) (ε : ℝ), 0 < ε → ∃ φ : G → ℂ,
     (Matrix.of fun g h => φ (g⁻¹ * h)).PosSemidef ∧ φ 1 = 1 ∧ Tendsto φ cofinite (𝓝 0) ∧
@@ -64,7 +71,7 @@ theorem hasHaagerupProperty_iff : HasHaagerupProperty G ↔
         ∀ g ∈ F, ‖φ g - 1‖ < ε :=
   Iff.rfl
 
-/-- A finite group has the Haagerup property, witnessed by the constant function `1`: along the
+/-- A finite group has the Haagerup property, witnessed by the constant function $`1`: along the
 cofinite filter of a finite type every function vanishes at infinity. -/
 theorem hasHaagerupProperty_of_finite [Finite G] : HasHaagerupProperty G :=
   fun _ ε hε => ⟨fun _ => 1, posSemidef_const_one, rfl, by simp [cofinite_eq_bot],

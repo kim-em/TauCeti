@@ -12,46 +12,49 @@ public import TauCeti.GroupTheory.GroupAction.Simple.Stabilizer
 public import TauCeti.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.GroupTheory.GroupAction.Transitive
 public import TauCeti.GroupTheory.Subgroup.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicity of transitive groups of degree `p + 1`
+# Simplicity of transitive groups of degree $`p + 1`
 
-Let a group `G` act faithfully and transitively on `p + 1` points, where `p` is a prime and
-`p + 1` is not a prime power, and let `a` be an element of order `p`. This file proves that the
-order of every nontrivial normal subgroup of `G` is divisible by `p`, and deduces that `G` is
-simple as soon as `a` normally generates it. The criterion needs no knowledge of a point
-stabilizer beyond the element `a`, and no order computation: `p ^ 2` cannot divide the order of a
-group of permutations of `p + 1` points.
+Let a group $`G` act faithfully and transitively on $`p + 1` points, where $`p` is a prime and
+$`p + 1` is not a prime power, and let $`a` be an element of order $`p`. This file proves that the
+order of every nontrivial normal subgroup of $`G` is divisible by $`p`, and deduces that $`G` is
+simple as soon as $`a` normally generates it. The criterion needs no knowledge of a point
+stabilizer beyond the element $`a`, and no order computation: $`p^2` cannot divide the order of a
+group of permutations of $`p + 1` points.
 
-The element `a` fixes exactly one point `x` and permutes the other `p` points transitively. So the
-stabilizer of `x` is transitive, hence primitive, on these `p` points, and `G` is doubly
-transitive, by `TauCeti.is_two_pretransitive_of_card_eq_succ_of_smul_ne`, hence primitive. A
-nontrivial normal subgroup `N` is therefore transitive. Its intersection with the stabilizer of
-`x` is normal in that stabilizer, so it is trivial or transitive on the other `p` points. In the
-second case `p` divides `|N|`. In the first case `N` acts regularly, which
-`TauCeti.stabilizer_ne_bot_of_card_eq_succ` excludes: an automorphism of order `p` of a group of
-order `p + 1` forces `p + 1` to be a prime power.
+The element $`a` fixes exactly one point $`x` and permutes the other $`p` points transitively. So
+the stabilizer of $`x` is transitive, hence primitive, on these $`p` points, and $`G` is doubly
+transitive, by {name}`TauCeti.is_two_pretransitive_of_card_eq_succ_of_smul_ne`, hence primitive. A
+nontrivial normal subgroup $`N` is therefore transitive. Its intersection with the stabilizer of
+$`x` is normal in that stabilizer, so it is trivial or transitive on the other $`p` points. In the
+second case $`p` divides $`|N|`. In the first case $`N` acts regularly, which
+{name}`TauCeti.stabilizer_ne_bot_of_card_eq_succ` excludes: an automorphism of order $`p` of a group
+of order $`p + 1` forces $`p + 1` to be a prime power.
 
-Finally, since `p` divides the order of every nontrivial normal subgroup and `p ^ 2` does not
-divide `|G|`, the criterion
-`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_forall_prime_dvd_natCard` applies: the index of
-`N` is prime to `p`, so `N` contains `a`, and with it the normal closure of `a`.
+Finally, since $`p` divides the order of every nontrivial normal subgroup and $`p^2` does not divide
+$`|G|`, the criterion
+{name}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_forall_prime_dvd_natCard` applies: the index
+of $`N` is prime to $`p`, so $`N` contains $`a`, and with it the normal closure of $`a`.
 
-The hypothesis on `p + 1` cannot be dropped: the affine group of the line over the field with
-eight elements acts faithfully and doubly transitively on `7 + 1` points and is normally generated
-by an element of order `7`, but its translations form a proper normal subgroup.
+The hypothesis on $`p + 1` cannot be dropped: the affine group of the line over the field with
+eight elements acts faithfully and doubly transitively on $`7 + 1` points and is normally generated
+by an element of order $`7`, but its translations form a proper normal subgroup.
 
 ## Main results
 
-* `TauCeti.prime_dvd_natCard_of_normal_of_card_eq_succ`: in a faithful transitive action on
-  `p + 1` points of a group containing an element of order `p`, the order of every nontrivial
-  normal subgroup is divisible by `p`, if two distinct primes divide `p + 1`.
-* `TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_card_eq_succ`: such a group is simple if an
-  element with `p`-th power `1` normally generates it.
+* {forward}`TauCeti.prime_dvd_natCard_of_normal_of_card_eq_succ`: in a faithful transitive action on
+  $`p + 1` points of a group containing an element of order $`p`, the order of every nontrivial
+  normal subgroup is divisible by $`p`, if two distinct primes divide $`p + 1`.
+* {forward}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_card_eq_succ`: such a group is simple
+  if an element with $`p`-th power $`1` normally generates it.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §1.6, for normal subgroups of primitive permutation groups.
 -/
 
@@ -61,9 +64,10 @@ namespace TauCeti
 
 open _root_.MulAction TauCeti.MulAction
 
-/-- **Normal subgroups in degree `p + 1`.** Let a group `G` act faithfully and transitively on
-`p + 1` points, `p` prime, with two distinct primes dividing `p + 1`, and let `G` contain an
-element of order `p`. Then `p` divides the order of every nontrivial normal subgroup of `G`. -/
+/-- *Normal subgroups in degree $`p + 1`.* Let a group {lean}`G` act faithfully and transitively on
+$`p + 1` points, {lean}`p` prime, with two distinct primes dividing $`p + 1`, and let {lean}`G`
+contain an element of order {lean}`p`. Then {lean}`p` divides the order of every nontrivial normal
+subgroup of {lean}`G`. -/
 theorem prime_dvd_natCard_of_normal_of_card_eq_succ
     {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X] [IsPretransitive G X]
     {p q r : ℕ} (hp : p.Prime) (hcard : Nat.card X = p + 1)
@@ -112,9 +116,9 @@ theorem prime_dvd_natCard_of_normal_of_card_eq_succ
     Subgroup.inf_subgroupOf_right, ← hY]
   exact natCard_dvd_natCard_of_isPretransitive _
 
-/-- **Simplicity in degree `p + 1`.** A group acting faithfully and transitively on `p + 1`
-points, `p` prime, with two distinct primes dividing `p + 1`, is simple if it is normally generated
-by an element `a` with `a ^ p = 1`. -/
+/-- *Simplicity in degree $`p + 1`.* A group acting faithfully and transitively on $`p + 1` points,
+{lean}`p` prime, with two distinct primes dividing $`p + 1`, is simple if it is normally generated
+by an element {lean}`a` with $`a^p = 1`. -/
 theorem isSimpleGroup_of_normalClosure_eq_top_of_card_eq_succ
     {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X] [IsPretransitive G X]
     {p q r : ℕ} (hp : p.Prime) (hcard : Nat.card X = p + 1)

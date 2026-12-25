@@ -14,82 +14,90 @@ public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Combinatorics.Graph.Serre.Between
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group actions on trees
 
-A `G`-tree is a Serre tree with an action of `G` by graph automorphisms without inversions: no
+A $`G`-tree is a Serre tree with an action of $`G` by graph automorphisms without inversions: no
 element maps a dart to its reverse. This file sets up the vocabulary of Bass–Serre theory for
 such actions.
 
-* The quotient graph `T / G` of a `G`-tree (`GTree.quotient`) has the orbits of vertices and
-  of darts as its vertices and darts; it is connected, and the projection `GTree.quotientMap`
-  onto it is surjective with the orbits as fibres. It has finitely many vertices (darts) as soon
-  as a finite set of vertices (darts) meets every orbit.
-* An element is *elliptic* when it fixes a vertex and *hyperbolic* otherwise; a subgroup is
-  elliptic when it fixes a vertex. The stabilizer of a dart fixes a dart of a `G`-tree `T'` as
-  soon as an equivariant map to `T'` sends the ends of the dart to distinct vertices
-  (`GTree.exists_stabilizer_le_of_apply_ne`). The vertices fixed by an element or a subgroup form
-  a convex set, an elliptic subgroup fixes a vertex of every nonempty convex set of vertices it
-  preserves, and a `G`-set whose point stabilizers are elliptic maps equivariantly to the
-  vertices. An element is elliptic exactly when its translation length `ℓ(g) = min_v d(v, g v)`
-  vanishes. Translation length is invariant under conjugation and inversion, it does not increase
-  along an equivariant map that does not increase distances, and equivariantly isomorphic trees
-  have the same translation lengths. A vertex `x` is moved by
-  exactly `ℓ(g)` if and only if the reduced path from `x` to `g • x` is followed by its translate
-  under `g` without backtracking; the translates of the path by the powers of `g` then line up
-  into a reduced path, so `d(x, gⁿ x) = n d(x, g x)`, and `g` is hyperbolic as soon as it moves
-  `x`. In particular an element of finite order is elliptic. The action maps convex sets of
-  vertices to convex sets and commutes with convex hulls; the segment from `x` to `(g h) x` lies
-  in the union of `[x, g x]` and `g [x, h x]`.
-* A `G`-tree is *minimal* when no nonempty convex `G`-invariant proper set of vertices exists,
-  and it is *relative* to families `𝒜` and `ℋ` of subgroups when its dart stabilizers lie in `𝒜`
-  and every member of `ℋ` is elliptic.
-* A `G`-tree `T` *dominates* `T'` when there is a `G`-equivariant map from the vertices of `T`
-  to those of `T'`. Since the targets are trees, such a map extends to an equivariant continuous
+* The quotient graph $`T / G` of a $`G`-tree
+  ({forward (full := TauCeti.GTree.quotient)}`GTree.quotient`) has the orbits of vertices and of
+  darts as its vertices and darts; it is connected, and the projection
+  {forward (full := TauCeti.GTree.quotientMap)}`GTree.quotientMap` onto it is surjective with the
+  orbits as fibres. It has finitely many vertices (darts) as soon as a finite set of vertices
+  (darts) meets every orbit.
+* An element is _elliptic_ when it fixes a vertex and _hyperbolic_ otherwise; a subgroup is elliptic
+  when it fixes a vertex. The stabilizer of a dart fixes a dart of a $`G`-tree $`T'` as soon as an
+  equivariant map to $`T'` sends the ends of the dart to distinct vertices
+  ({forward (full := TauCeti.GTree.exists_stabilizer_le_of_apply_ne)}`GTree.exists_stabilizer_le_of_apply_ne`).
+  The vertices fixed by an element or a subgroup form a convex set, an elliptic subgroup fixes a
+  vertex of every nonempty convex set of vertices it preserves, and a $`G`-set whose point
+  stabilizers are elliptic maps equivariantly to the vertices. An element is elliptic exactly when
+  its translation length $`\mathcal{l}(g) = \min_v d(v, g v)` vanishes. Translation length is
+  invariant under conjugation and inversion, it does not increase along an equivariant map that does
+  not increase distances, and equivariantly isomorphic trees have the same translation lengths. A
+  vertex $`x` is moved by exactly $`\mathcal{l}(g)` if and only if the reduced path from $`x` to
+  $`g \cdot x` is followed by its translate under $`g` without backtracking; the translates of the
+  path by the powers of $`g` then line up into a reduced path, so $`d(x, g^n x) = n d(x, g x)`, and
+  $`g` is hyperbolic as soon as it moves $`x`. In particular an element of finite order is elliptic.
+  The action maps convex sets of vertices to convex sets and commutes with convex hulls; the segment
+  from $`x` to $`(g h) x` lies in the union of $`[x, g x]` and $`g [x, h x]`.
+* A $`G`-tree is _minimal_ when no nonempty convex $`G`-invariant proper set of vertices exists, and
+  it is _relative_ to families $`\mathcal{A}` and $`\mathcal{H}` of subgroups when its dart
+  stabilizers lie in $`\mathcal{A}` and every member of $`\mathcal{H}` is elliptic.
+* A $`G`-tree $`T` _dominates_ $`T'` when there is a $`G`-equivariant map from the vertices of $`T`
+  to those of $`T'`. Since the targets are trees, such a map extends to an equivariant continuous
   map of geometric realizations sending each edge to a geodesic segment, and an element fixing a
-  point of an edge fixes the edge because there are no inversions. By `GTree.dominates_iff`,
-  `T` dominates `T'` exactly when every vertex stabilizer of `T` is elliptic in `T'`. Two
-  `G`-trees lie in the same deformation space when each dominates the other.
-* A `G`-tree `T` is *elliptic with respect to* `T'` when every dart stabilizer of `T` is elliptic
-  in `T'`. This holds when `T` dominates `T'`, and then also with respect to every tree that `T'`
-  dominates.
+  point of an edge fixes the edge because there are no inversions. By
+  {forward (full := TauCeti.GTree.dominates_iff)}`GTree.dominates_iff`, $`T` dominates $`T'` exactly
+  when every vertex stabilizer of $`T` is elliptic in $`T'`. Two $`G`-trees lie in the same
+  deformation space when each dominates the other.
+* A $`G`-tree $`T` is _elliptic with respect to_ $`T'` when every dart stabilizer of $`T` is
+  elliptic in $`T'`. This holds when $`T` dominates $`T'`, and then also with respect to every tree
+  that $`T'` dominates.
 
-A `G`-tree has at most one vertex exactly when it has no darts. Such a tree is minimal and relative
+A $`G`-tree has at most one vertex exactly when it has no darts. Such a tree is minimal and relative
 to all families of subgroups, every subgroup is elliptic in it, and it is dominated by every
-`G`-tree; it dominates exactly the `G`-trees in which `G` fixes a vertex, and it is elliptic with
-respect to every `G`-tree. The one-vertex `G`-tree is such a tree. In a `G`-tree with trivial vertex
-stabilizers only the trivial subgroup is elliptic, so such a tree is relative to every family
-containing the trivial subgroup and every family of trivial subgroups. The line, a `G`-tree for the
-infinite cyclic group, is in `TauCeti.GroupTheory.GTree.Line`, and the axis of a hyperbolic element
-is in `TauCeti.GroupTheory.GTree.Axis`. The automorphism of the segment exchanging its vertices
-inverts its edge (`TauCeti.SerreGraph.segmentSwap_smul`); more generally, no element of a `G`-tree
-exchanges the endpoints of a dart.
+$`G`-tree; it dominates exactly the $`G`-trees in which $`G` fixes a vertex, and it is elliptic with
+respect to every $`G`-tree. The one-vertex $`G`-tree is such a tree. In a $`G`-tree with trivial
+vertex stabilizers only the trivial subgroup is elliptic, so such a tree is relative to every family
+containing the trivial subgroup and every family of trivial subgroups. The line, a $`G`-tree for the
+infinite cyclic group, is in {module -checked}`TauCeti.GroupTheory.GTree.Line`, and the axis of a
+hyperbolic element is in {module -checked}`TauCeti.GroupTheory.GTree.Axis`. The automorphism of the
+segment exchanging its vertices inverts its edge ({name}`TauCeti.SerreGraph.segmentSwap_smul`); more
+generally, no element of a $`G`-tree exchanges the endpoints of a dart.
 
 ## Main declarations
 
-* `TauCeti.GTree`: a Serre tree with an action of `G` without inversions.
-* `TauCeti.GTree.quotient`, `TauCeti.GTree.quotientMap`: the quotient graph and the projection
-  onto it.
-* `TauCeti.GTree.IsElliptic`, `TauCeti.GTree.IsHyperbolic`,
-  `TauCeti.GTree.IsEllipticSubgroup`: elliptic and hyperbolic elements, elliptic subgroups.
-* `TauCeti.GTree.translationLength`: the translation length of an element.
-* `TauCeti.GTree.isHyperbolic_of_isReduced`: a criterion for hyperbolicity, with the vertices
-  moved by the translation length (`TauCeti.GTree.dist_smul_eq_translationLength_of_isReduced`,
-  `TauCeti.GTree.smul_ne_rev_of_dist_smul_eq_translationLength`).
-* `TauCeti.GTree.isElliptic_of_isOfFinOrder`: an element of finite order is elliptic.
-* `TauCeti.GTree.IsMinimal`, `TauCeti.GTree.IsRelative`: minimal and relative trees.
-* `TauCeti.GTree.incidentSubgroups`: the stabilizers of the darts at a vertex and the
-  intersections of its stabilizer with the conjugates of the members of a family `ℋ`.
-* `TauCeti.GTree.Dominates`, `TauCeti.GTree.SameDeformationSpace`: domination and deformation
-  spaces, with `TauCeti.GTree.dominates_iff`.
-* `TauCeti.GTree.IsEllipticWith`: ellipticity of one tree with respect to another.
-* `TauCeti.GTree.point`: the one-vertex tree.
+* {forward}`TauCeti.GTree`: a Serre tree with an action of $`G` without inversions.
+* {forward}`TauCeti.GTree.quotient`, {forward}`TauCeti.GTree.quotientMap`: the quotient graph and
+  the projection onto it.
+* {forward}`TauCeti.GTree.IsElliptic`, {forward}`TauCeti.GTree.IsHyperbolic`,
+  {forward}`TauCeti.GTree.IsEllipticSubgroup`: elliptic and hyperbolic elements, elliptic subgroups.
+* {forward}`TauCeti.GTree.translationLength`: the translation length of an element.
+* {forward}`TauCeti.GTree.isHyperbolic_of_isReduced`: a criterion for hyperbolicity, with the
+  vertices moved by the translation length
+  ({forward}`TauCeti.GTree.dist_smul_eq_translationLength_of_isReduced`,
+  {forward}`TauCeti.GTree.smul_ne_rev_of_dist_smul_eq_translationLength`).
+* {forward}`TauCeti.GTree.isElliptic_of_isOfFinOrder`: an element of finite order is elliptic.
+* {forward}`TauCeti.GTree.IsMinimal`, {forward}`TauCeti.GTree.IsRelative`: minimal and relative
+  trees.
+* {forward}`TauCeti.GTree.incidentSubgroups`: the stabilizers of the darts at a vertex and the
+  intersections of its stabilizer with the conjugates of the members of a family $`\mathcal{H}`.
+* {forward}`TauCeti.GTree.Dominates`, {forward}`TauCeti.GTree.SameDeformationSpace`: domination and
+  deformation spaces, with {forward}`TauCeti.GTree.dominates_iff`.
+* {forward}`TauCeti.GTree.IsEllipticWith`: ellipticity of one tree with respect to another.
+* {forward}`TauCeti.GTree.point`: the one-vertex tree.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §3.1 and §6.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.1,
+* J.-P. Serre, _Trees_, Chapter I, §3.1 and §6.
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.1,
   Definition 2.1, §2.2 and Definitions 4.3–4.5.
 -/
 
@@ -101,7 +109,8 @@ namespace TauCeti
 
 open SerreGraph _root_.MulAction
 
-/-- A `G`-tree: a Serre tree with an action of `G` by graph automorphisms without inversions. -/
+/-- A {lean}`G`-tree: a Serre tree with an action of {lean}`G` by graph automorphisms without
+inversions. -/
 structure GTree (G : Type w) [Group G] extends SerreGraph.{u, v} where
   /-- The underlying graph is a tree. -/
   isTree : toSerreGraph.IsTree
@@ -120,10 +129,10 @@ section Basic
 
 variable (T : GTree.{u, v} G)
 
-/-- `G` acts on the vertices of a `G`-tree. -/
+/-- {lean}`G` acts on the vertices of a {lean}`G`-tree. -/
 instance : MulAction G T.V := MulAction.compHom T.V T.action
 
-/-- `G` acts on the darts of a `G`-tree. -/
+/-- {lean}`G` acts on the darts of a {lean}`G`-tree. -/
 instance : MulAction G T.E := MulAction.compHom T.E T.action
 
 theorem smul_vertex_def (g : G) (v : T.V) : g • v = T.action g • v := (rfl)
@@ -151,15 +160,15 @@ theorem smul_ne_rev (g : G) (e : T.E) : g • e ≠ T.rev e :=
 @[simp] theorem dist_smul (g : G) (a b : T.V) : T.dist (g • a) (g • b) = T.dist a b :=
   Aut.dist_smul (T.action g) a b
 
-/-- The underlying graph of a `G`-tree is preconnected. -/
+/-- The underlying graph of a {lean}`G`-tree is preconnected. -/
 theorem preconnected : T.Preconnected :=
   (T.connected_iff.1 (SerreGraph.IsTree.connected _ T.isTree)).2
 
-/-- Any two vertices of a `G`-tree are joined by a path. -/
+/-- Any two vertices of a {lean}`G`-tree are joined by a path. -/
 theorem nonempty_path (a b : T.V) : Nonempty (T.Path a b) :=
   T.isTree.nonempty_path a b
 
-/-- The underlying graph of a `G`-tree is acyclic. -/
+/-- The underlying graph of a {lean}`G`-tree is acyclic. -/
 @[simp] theorem isAcyclic : T.IsAcyclic :=
   T.isTree.isAcyclic
 
@@ -167,11 +176,11 @@ theorem nonempty_path (a b : T.V) : Nonempty (T.Path a b) :=
 
 section Quotient
 
-/-- The quotient graph `T / G` of a `G`-tree. -/
+/-- The quotient graph $`T / G` of a {lean}`G`-tree. -/
 abbrev quotient : SerreGraph.{u, v} :=
   T.toSerreGraph.quotient T.action T.smul_ne_rev
 
-/-- The projection of a `G`-tree to its quotient graph. -/
+/-- The projection of a {lean}`G`-tree to its quotient graph. -/
 abbrev quotientMap : T.toSerreGraph.Hom T.quotient :=
   T.toSerreGraph.quotientMap T.action T.smul_ne_rev
 
@@ -183,30 +192,30 @@ theorem quotientMap_mapV_surjective : Function.Surjective T.quotientMap.mapV :=
 theorem quotientMap_mapE_surjective : Function.Surjective T.quotientMap.mapE :=
   SerreGraph.quotientMap_mapE_surjective _ _ _
 
-/-- The quotient graph of a `G`-tree is connected. -/
+/-- The quotient graph of a {lean}`G`-tree is connected. -/
 theorem quotient_connected : T.quotient.Connected :=
   SerreGraph.quotient_connected T.isTree.connected
 
 variable {T}
 
-/-- Two vertices of a `G`-tree have the same image in the quotient graph exactly when they are in
-the same orbit. -/
+/-- Two vertices of a {lean}`G`-tree have the same image in the quotient graph exactly when they are
+in the same orbit. -/
 theorem quotientMap_mapV_eq_iff {a b : T.V} :
     T.quotientMap.mapV a = T.quotientMap.mapV b ↔ ∃ g : G, g • a = b :=
   SerreGraph.quotientMap_mapV_eq_iff
 
-/-- Two darts of a `G`-tree have the same image in the quotient graph exactly when they are in
+/-- Two darts of a {lean}`G`-tree have the same image in the quotient graph exactly when they are in
 the same orbit. -/
 theorem quotientMap_mapE_eq_iff {e f : T.E} :
     T.quotientMap.mapE e = T.quotientMap.mapE f ↔ ∃ g : G, g • e = f :=
   SerreGraph.quotientMap_mapE_eq_iff
 
-/-- A vertex of a `G`-tree and its translates have the same image in the quotient graph. -/
+/-- A vertex of a {lean}`G`-tree and its translates have the same image in the quotient graph. -/
 @[simp] theorem quotientMap_mapV_smul (g : G) (a : T.V) :
     T.quotientMap.mapV (g • a) = T.quotientMap.mapV a :=
   SerreGraph.quotientMap_mapV_smul g a
 
-/-- A dart of a `G`-tree and its translates have the same image in the quotient graph. -/
+/-- A dart of a {lean}`G`-tree and its translates have the same image in the quotient graph. -/
 @[simp] theorem quotientMap_mapE_smul (g : G) (e : T.E) :
     T.quotientMap.mapE (g • e) = T.quotientMap.mapE e :=
   SerreGraph.quotientMap_mapE_smul g e
@@ -241,7 +250,8 @@ darts. -/
 def smulPath (g : G) {a b : T.V} (p : T.Path a b) : T.Path (g • a) (g • b) :=
   (T.action g).smulPath p
 
-/-- The translate of a path by `g` is its translate by the automorphism by which `g` acts. -/
+/-- The translate of a path by {lean}`g` is its translate by the automorphism by which {lean}`g`
+acts. -/
 theorem smulPath_def (g : G) {a b : T.V} (p : T.Path a b) :
     smulPath g p = (T.action g).smulPath p := (rfl)
 
@@ -313,21 +323,22 @@ theorem mul_smulPath (g h : G) {a b : T.V} (p : T.Path a b) :
 
 end Translate
 
-/-- The `n`-th power of an element moves a vertex by at most `n` times as much as the element. -/
+/-- The {lean}`n`-th power of an element moves a vertex by at most {lean}`n` times as much as the
+element. -/
 theorem dist_pow_smul_le (g : G) (v : T.V) (n : ℕ) :
     T.dist v (g ^ n • v) ≤ n * T.dist v (g • v) := by
   rw [smul_vertex_def, smul_vertex_def, map_pow]
   exact Aut.dist_pow_smul_le (T.action g) (T.nonempty_path _ _) n
 
-/-- The `n`-th power of an element moves a vertex by at most `|n|` times as much as the
+/-- The {lean}`n`-th power of an element moves a vertex by at most $`|n|` times as much as the
 element. -/
 theorem dist_zpow_smul_le (g : G) (v : T.V) (n : ℤ) :
     T.dist v (g ^ n • v) ≤ n.natAbs * T.dist v (g • v) := by
   rw [smul_vertex_def, smul_vertex_def, map_zpow]
   exact Aut.dist_zpow_smul_le (T.action g) (T.nonempty_path _ _) n
 
-/-- A vertex `v` is moved by at most the displacement of another vertex `a` plus twice the
-distance between them. -/
+/-- A vertex {lean}`v` is moved by at most the displacement of another vertex {lean}`a` plus twice
+the distance between them. -/
 theorem dist_smul_le_dist_smul_add_two_mul_dist (g : G) (a v : T.V) :
     T.dist v (g • v) ≤ T.dist a (g • a) + 2 * T.dist v a := by
   have h₁ := dist_triangle (T.nonempty_path v a) (T.nonempty_path a (g • v))
@@ -427,8 +438,8 @@ theorem IsEllipticSubgroup.exists_fixed_mem_of_isConvex {H : Subgroup G}
   rw [hv h hh] at hdist
   exact ((dist_eq_zero_iff (T.nonempty_path _ _)).mp (by lia)).symm
 
-/-- A `G`-set whose point stabilizers are elliptic in `T` has an equivariant map to the vertices
-of `T`. -/
+/-- A {lean}`G`-set whose point stabilizers are elliptic in {lean}`T` has an equivariant map to the
+vertices of {lean}`T`. -/
 theorem nonempty_mulActionHom_of_isEllipticSubgroup_stabilizer {X : Type*} [MulAction G X]
     (hX : ∀ x : X, T.IsEllipticSubgroup (stabilizer G x)) : Nonempty (X →[G] T.V) :=
   MulAction.nonempty_mulActionHom_iff.mpr fun x => isEllipticSubgroup_iff.mp (hX x)
@@ -489,8 +500,8 @@ theorem IsEllipticSubgroup.mono {H K : Subgroup G} (hH : T.IsEllipticSubgroup H)
   ext g
   rw [mem_stabilizer_iff, mem_stabilizer_iff, ← rev_smul, T.rev_injective.eq_iff]
 
-/-- The elements fixing two distinct vertices `v` and `w` fix the first dart of the reduced path
-from `v` to `w`, which starts at `v`. -/
+/-- The elements fixing two distinct vertices {lean}`v` and {lean}`w` fix the first dart of the
+reduced path from {lean}`v` to {lean}`w`, which starts at {lean}`v`. -/
 theorem exists_src_eq_and_stabilizer_inf_le {v w : T.V} (h : v ≠ w) :
     ∃ e : T.E, T.src e = v ∧ stabilizer G v ⊓ stabilizer G w ≤ stabilizer G e := by
   obtain ⟨p, hp, -⟩ := T.isTree.existsUnique_isReduced v w
@@ -515,7 +526,8 @@ theorem exists_stabilizer_le_of_apply_ne {T' : GTree.{u', v'} G} (f : T.V →[G]
   exact ⟨e', (le_inf ((T.stabilizer_dart_le_stabilizer_src e).trans (hf _))
     ((T.stabilizer_dart_le_stabilizer_tgt e).trans (hf _))).trans he'⟩
 
-/-- If the vertex stabilizers of a `G`-tree are trivial, only the trivial subgroup is elliptic. -/
+/-- If the vertex stabilizers of a {lean}`G`-tree are trivial, only the trivial subgroup is
+elliptic. -/
 theorem isEllipticSubgroup_iff_eq_bot (h : ∀ v : T.V, stabilizer G v = ⊥) {H : Subgroup G} :
     T.IsEllipticSubgroup H ↔ H = ⊥ := by
   simp only [isEllipticSubgroup_iff, h, le_bot_iff, exists_const]
@@ -535,14 +547,14 @@ theorem IsEllipticSubgroup.map_conj {H : Subgroup G} (hH : T.IsEllipticSubgroup 
   refine Subgroup.mem_map.mpr ⟨MulAut.conj g x, Subgroup.mem_map_of_mem _ hx, ?_⟩
   simp [mul_assoc]
 
-/-- In a `G`-tree with at most one vertex, `G` fixes the vertex. -/
+/-- In a {lean}`G`-tree with at most one vertex, {lean}`G` fixes the vertex. -/
 @[simp] theorem stabilizer_eq_top_of_subsingleton [Subsingleton T.V] (v : T.V) :
     stabilizer G v = ⊤ :=
   eq_top_iff.mpr fun _ _ => mem_stabilizer_iff.mpr (Subsingleton.elim _ _)
 
 variable (T)
 
-/-- Every subgroup is elliptic in a `G`-tree with at most one vertex. -/
+/-- Every subgroup is elliptic in a {lean}`G`-tree with at most one vertex. -/
 theorem isEllipticSubgroup_of_subsingleton [Subsingleton T.V] (H : Subgroup G) :
     T.IsEllipticSubgroup H :=
   ⟨Classical.arbitrary T.V, le_top.trans_eq (stabilizer_eq_top_of_subsingleton _).symm⟩
@@ -574,20 +586,22 @@ theorem convexHull_smul_set (g : G) (S : Set T.V) :
     T.convexHull (g • S) = g • T.convexHull S := by
   rw [smul_set_vertex_def, smul_set_vertex_def, Aut.convexHull_smul_set]
 
-/-- The translate of the segment from `a` to `b` is the segment from `g • a` to `g • b`. -/
+/-- The translate of the segment from {lean}`a` to {lean}`b` is the segment from $`g \cdot a` to
+$`g \cdot b`. -/
 theorem smul_set_convexHull_pair (g : G) (a b : T.V) :
     g • T.convexHull {a, b} = T.convexHull {g • a, g • b} := by
   rw [← convexHull_smul_set, Set.smul_set_insert, Set.smul_set_singleton]
 
-/-- The segment from `x` to `(g * h) • x` is contained in the union of the segment from `x` to
-`g • x` and the translate by `g` of the segment from `x` to `h • x`. -/
+/-- The segment from {lean}`x` to $`(g \cdot h) \cdot x` is contained in the union of the segment
+from {lean}`x` to $`g \cdot x` and the translate by {lean}`g` of the segment from {lean}`x` to
+$`h \cdot x`. -/
 theorem convexHull_pair_mul_smul_subset (g h : G) (x : T.V) :
     T.convexHull {x, (g * h) • x} ⊆ T.convexHull {x, g • x} ∪ g • T.convexHull {x, h • x} := by
   rw [smul_set_convexHull_pair, ← mul_smul]
   exact T.isTree.convexHull_pair_subset_union _ _ _
 
-/-- The segment from `x` to `g⁻¹ • x` is the translate by `g⁻¹` of the segment from `x` to
-`g • x`. -/
+/-- The segment from {lean}`x` to $`g^{-1} \cdot x` is the translate by $`g^{-1}` of the segment
+from {lean}`x` to $`g \cdot x`. -/
 theorem convexHull_pair_inv_smul (g : G) (x : T.V) :
     T.convexHull {x, g⁻¹ • x} = g⁻¹ • T.convexHull {x, g • x} := by
   rw [smul_set_convexHull_pair, inv_smul_smul, Set.pair_comm]
@@ -639,7 +653,7 @@ section TranslationLength
 
 variable (T : GTree.{u, v} G)
 
-/-- The translation length `ℓ(g) = min_v d(v, g v)` of an element. -/
+/-- The translation length $`\mathcal{l}(g) = \min_v d(v, g v)` of an element. -/
 noncomputable def translationLength (g : G) : ℕ :=
   ⨅ v : T.V, T.dist v (g • v)
 
@@ -707,9 +721,9 @@ variable (T)
 
 variable {T}
 
-/-- If a reduced path from `x` to `g • x` is followed by its translate under `g` without
-backtracking, then `d(x, gⁿ x) = n d(x, g x)` for every `n`: the translates of the path by
-`1, g, …, gⁿ⁻¹` form a reduced path from `x` to `gⁿ • x`. -/
+/-- If a reduced path from {lean}`x` to $`g \cdot x` is followed by its translate under {lean}`g`
+without backtracking, then $`d(x, g^n x) = n d(x, g x)` for every {lean}`n`: the translates of the
+path by $`1, g, \ldots, g^{n-1}` form a reduced path from {lean}`x` to $`g^n \cdot x`. -/
 theorem dist_pow_smul_eq_mul {g : G} {x : T.V} {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p)
     (hg : ∀ e ∈ (Path.darts T.toSerreGraph p).getLast?,
@@ -755,8 +769,8 @@ theorem dist_pow_smul_eq_mul {g : G} {x : T.V} {p : T.Path x (g • x)}
   obtain ⟨q, hq, hqlen, -⟩ := key n
   rw [hacyc.dist_eq_length hq, hacyc.dist_eq_length hp, hqlen]
 
-/-- If a reduced path from `x` to `g • x` is followed by its translate under `g` without
-backtracking, then `x` is moved by the translation length of `g`. -/
+/-- If a reduced path from {lean}`x` to $`g \cdot x` is followed by its translate under {lean}`g`
+without backtracking, then {lean}`x` is moved by the translation length of {lean}`g`. -/
 theorem dist_smul_eq_translationLength_of_isReduced {g : G} {x : T.V} {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p)
     (hg : ∀ e ∈ (Path.darts T.toSerreGraph p).getLast?,
@@ -776,8 +790,8 @@ theorem dist_smul_eq_translationLength_of_isReduced {g : G} {x : T.V} {p : T.Pat
     omega
   exact Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left h)
 
-/-- Conversely, at a vertex `x` moved by the translation length, the reduced path from `x` to
-`g • x` is followed by its translate under `g` without backtracking. -/
+/-- Conversely, at a vertex {lean}`x` moved by the translation length, the reduced path from
+{lean}`x` to $`g \cdot x` is followed by its translate under {lean}`g` without backtracking. -/
 theorem smul_ne_rev_of_dist_smul_eq_translationLength {g : G} {x : T.V}
     (hx : T.dist x (g • x) = T.translationLength g) {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p) :
@@ -804,8 +818,9 @@ theorem smul_ne_rev_of_dist_smul_eq_translationLength {g : G} {x : T.V}
     rw [← tgt_smul, hfe, tgt_rev] at h₂
     omega
 
-/-- **A criterion for hyperbolicity.** If `g` moves `x` and a reduced path from `x` to `g • x` is
-followed by its translate under `g` without backtracking, then `g` is hyperbolic. -/
+/-- *A criterion for hyperbolicity.* If {lean}`g` moves {lean}`x` and a reduced path from {lean}`x`
+to $`g \cdot x` is followed by its translate under {lean}`g` without backtracking, then {lean}`g` is
+hyperbolic. -/
 theorem isHyperbolic_of_isReduced {g : G} {x : T.V} (hx : g • x ≠ x) {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p)
     (hg : ∀ e ∈ (Path.darts T.toSerreGraph p).getLast?,
@@ -832,8 +847,8 @@ section Minimal
 
 variable (T : GTree.{u, v} G)
 
-/-- A `G`-tree is minimal when it has no proper invariant subtree: every nonempty convex set of
-vertices invariant under `G` contains every vertex. -/
+/-- A {lean}`G`-tree is minimal when it has no proper invariant subtree: every nonempty convex set
+of vertices invariant under {lean}`G` contains every vertex. -/
 def IsMinimal : Prop :=
   ∀ S : Set T.V, S.Nonempty → T.IsConvex S → (∀ g : G, ∀ v ∈ S, g • v ∈ S) → S = Set.univ
 
@@ -843,11 +858,11 @@ theorem isMinimal_iff : T.IsMinimal ↔
     ∀ S : Set T.V, S.Nonempty → T.IsConvex S → (∀ g : G, ∀ v ∈ S, g • v ∈ S) →
       S = Set.univ := Iff.rfl
 
-/-- A `G`-tree with at most one vertex is minimal. -/
+/-- A {lean}`G`-tree with at most one vertex is minimal. -/
 theorem isMinimal_of_subsingleton [Subsingleton T.V] : T.IsMinimal :=
   fun _ hS _ _ => hS.eq_univ
 
-/-- A minimal `G`-tree on which `G` fixes a vertex is a single vertex. -/
+/-- A minimal {lean}`G`-tree on which {lean}`G` fixes a vertex is a single vertex. -/
 theorem IsMinimal.subsingleton (hT : T.IsMinimal) (h : T.IsEllipticSubgroup ⊤) :
     Subsingleton T.V := by
   obtain ⟨v, hv⟩ := isEllipticSubgroup_iff_forall.mp h
@@ -863,20 +878,20 @@ section Relative
 
 variable (T : GTree.{u, v} G)
 
-/-- A `G`-tree is relative to families `𝒜` and `ℋ` of subgroups when the stabilizer of every
-dart lies in `𝒜` and every subgroup in `ℋ` is elliptic. -/
+/-- A {lean}`G`-tree is relative to families {lean}`𝒜` and {lean}`ℋ` of subgroups when the
+stabilizer of every dart lies in {lean}`𝒜` and every subgroup in {lean}`ℋ` is elliptic. -/
 def IsRelative (𝒜 ℋ : Set (Subgroup G)) : Prop :=
   (∀ e : T.E, stabilizer G e ∈ 𝒜) ∧ ∀ H ∈ ℋ, T.IsEllipticSubgroup H
 
-/-- A `G`-tree with at most one vertex has no darts. -/
+/-- A {lean}`G`-tree with at most one vertex has no darts. -/
 theorem isEmpty_dart_of_subsingleton [Subsingleton T.V] : IsEmpty T.E :=
   (IsTree.isAcyclic _ T.isTree).isEmpty_dart_of_subsingleton
 
-/-- A `G`-tree without darts has at most one vertex. -/
+/-- A {lean}`G`-tree without darts has at most one vertex. -/
 theorem subsingleton_of_isEmpty_dart [IsEmpty T.E] : Subsingleton T.V :=
   ⟨fun a b => (T.nonempty_path a b).elim (eq_of_path_of_forall_src_eq_tgt _ isEmptyElim)⟩
 
-/-- A `G`-tree with at most one vertex is relative to all families of subgroups. -/
+/-- A {lean}`G`-tree with at most one vertex is relative to all families of subgroups. -/
 theorem isRelative_of_subsingleton [Subsingleton T.V] (𝒜 ℋ : Set (Subgroup G)) :
     T.IsRelative 𝒜 ℋ :=
   ⟨fun e => (T.isEmpty_dart_of_subsingleton.false e).elim,
@@ -900,8 +915,8 @@ theorem IsRelative.mono {𝒜 𝒜' ℋ ℋ' : Set (Subgroup G)} (h : T.IsRelati
     (hℋ : ℋ' ⊆ ℋ) : T.IsRelative 𝒜' ℋ' :=
   ⟨fun e => h𝒜 (h.1 e), fun H hH => h.2 H (hℋ hH)⟩
 
-/-- A `G`-tree with trivial vertex stabilizers is relative to any family of subgroups containing
-the trivial subgroup and any family of trivial subgroups. -/
+/-- A {lean}`G`-tree with trivial vertex stabilizers is relative to any family of subgroups
+containing the trivial subgroup and any family of trivial subgroups. -/
 theorem isRelative_of_forall_stabilizer_eq_bot {𝒜 ℋ : Set (Subgroup G)} (h𝒜 : ⊥ ∈ 𝒜)
     (hℋ : ℋ ⊆ {⊥}) (h : ∀ v : T.V, stabilizer G v = ⊥) : T.IsRelative 𝒜 ℋ :=
   ⟨fun e => (isEllipticSubgroup_iff_eq_bot h).mp (T.isEllipticSubgroup_stabilizer_dart e) ▸ h𝒜,
@@ -915,11 +930,11 @@ section IncidentSubgroups
 
 variable (T : GTree.{u, v} G)
 
-/-- The incident subgroups at a vertex `v`, relative to a family `ℋ` of subgroups: the
-stabilizers of the darts starting at `v` and the intersections of the stabilizer `Q` of `v` with
-the conjugates of the members of `ℋ`, as subgroups of `Q`. Guirardel and Levitt's family
-`Inc^ℋ_v` uses, instead of these intersections, the conjugates of members of `ℋ` that fix `v`
-and no other vertex. -/
+/-- The incident subgroups at a vertex {lean}`v`, relative to a family {lean}`ℋ` of subgroups: the
+stabilizers of the darts starting at {lean}`v` and the intersections of the stabilizer $`Q` of
+{lean}`v` with the conjugates of the members of {lean}`ℋ`, as subgroups of $`Q`. Guirardel and
+Levitt's family $`\operatorname{Inc}^{\mathcal{H}}_v` uses, instead of these intersections, the
+conjugates of members of {lean}`ℋ` that fix {lean}`v` and no other vertex. -/
 def incidentSubgroups (ℋ : Set (Subgroup G)) (v : T.V) : Set (Subgroup (stabilizer G v)) :=
   {K | ∃ e : T.E, T.src e = v ∧ K = (stabilizer G e).subgroupOf (stabilizer G v)} ∪
     {K | ∃ H ∈ ℋ, ∃ g : G,
@@ -936,32 +951,32 @@ theorem mem_incidentSubgroups_iff {ℋ : Set (Subgroup G)} {v : T.V}
 
 variable (T)
 
-/-- A `G`-tree with at most one vertex has no darts, so its incident subgroups are the
-intersections of the vertex stabilizer with the conjugates of the members of `ℋ`. -/
+/-- A {lean}`G`-tree with at most one vertex has no darts, so its incident subgroups are the
+intersections of the vertex stabilizer with the conjugates of the members of {lean}`ℋ`. -/
 theorem incidentSubgroups_of_subsingleton [Subsingleton T.V] (ℋ : Set (Subgroup G)) (x : T.V) :
     T.incidentSubgroups ℋ x = {K | ∃ H ∈ ℋ, ∃ g : G,
       K = (H.map (MulAut.conj g).toMonoidHom).subgroupOf (stabilizer G x)} :=
   Set.union_eq_right.mpr fun _ ⟨e, _⟩ => (T.isEmpty_dart_of_subsingleton.false e).elim
 
-/-- The stabilizer of a dart starting at `v` is an incident subgroup at `v`. -/
+/-- The stabilizer of a dart starting at {lean}`v` is an incident subgroup at {lean}`v`. -/
 theorem stabilizer_subgroupOf_mem_incidentSubgroups (ℋ : Set (Subgroup G)) {v : T.V} {e : T.E}
     (he : T.src e = v) : (stabilizer G e).subgroupOf (stabilizer G v) ∈ T.incidentSubgroups ℋ v :=
   mem_incidentSubgroups_iff.mpr (.inl ⟨e, he, rfl⟩)
 
-/-- The intersection of the stabilizer of `v` with a conjugate of a member of `ℋ` is an incident
-subgroup at `v`. -/
+/-- The intersection of the stabilizer of {lean}`v` with a conjugate of a member of {lean}`ℋ` is an
+incident subgroup at {lean}`v`. -/
 theorem map_subgroupOf_mem_incidentSubgroups {ℋ : Set (Subgroup G)} {H : Subgroup G} (hH : H ∈ ℋ)
     (g : G) (v : T.V) :
     (H.map (MulAut.conj g).toMonoidHom).subgroupOf (stabilizer G v) ∈ T.incidentSubgroups ℋ v :=
   mem_incidentSubgroups_iff.mpr (.inr ⟨H, hH, g, rfl⟩)
 
-/-- The intersection of the stabilizer of `v` with a member of `ℋ` is an incident subgroup at
-`v`. -/
+/-- The intersection of the stabilizer of {lean}`v` with a member of {lean}`ℋ` is an incident
+subgroup at {lean}`v`. -/
 theorem subgroupOf_mem_incidentSubgroups {ℋ : Set (Subgroup G)} {H : Subgroup G} (hH : H ∈ ℋ)
     (v : T.V) : H.subgroupOf (stabilizer G v) ∈ T.incidentSubgroups ℋ v := by
   simpa [MulAut.one_def] using T.map_subgroupOf_mem_incidentSubgroups hH 1 v
 
-/-- The incident subgroups grow with the family `ℋ`. -/
+/-- The incident subgroups grow with the family {lean}`ℋ`. -/
 theorem incidentSubgroups_mono {ℋ ℋ' : Set (Subgroup G)} (h : ℋ ⊆ ℋ') (v : T.V) :
     T.incidentSubgroups ℋ v ⊆ T.incidentSubgroups ℋ' v :=
   Set.union_subset_union_right _ fun _ ⟨H, hH, g, hK⟩ => ⟨H, h hH, g, hK⟩
@@ -972,8 +987,8 @@ theorem incidentSubgroups_empty (v : T.V) :
       {K | ∃ e : T.E, T.src e = v ∧ K = (stabilizer G e).subgroupOf (stabilizer G v)} := by
   simp [incidentSubgroups]
 
-/-- The incident subgroups at `g • v` are the images of those at `v` under the isomorphism of
-stabilizers given by conjugation by `g`. -/
+/-- The incident subgroups at $`g \cdot v` are the images of those at {lean}`v` under the
+isomorphism of stabilizers given by conjugation by {lean}`g`. -/
 theorem incidentSubgroups_smul (ℋ : Set (Subgroup G)) (g : G) (v : T.V) :
     T.incidentSubgroups ℋ (g • v) = Subgroup.map
       (stabilizerEquivStabilizer (rfl : g • v = g • v)).toMonoidHom '' T.incidentSubgroups ℋ v := by
@@ -1005,12 +1020,12 @@ section Dominates
 
 variable (T : GTree.{u, v} G)
 
-/-- A `G`-tree `T` dominates `T'` when there is a `G`-equivariant map from the vertices of `T`
-to the vertices of `T'`. -/
+/-- A {lean}`G`-tree {lean}`T` dominates {lean}`T'` when there is a {lean}`G`-equivariant map from
+the vertices of {lean}`T` to the vertices of {lean}`T'`. -/
 def Dominates (T' : GTree.{u', v'} G) : Prop :=
   Nonempty (T.V →[G] T'.V)
 
-/-- Every `G`-tree dominates itself. -/
+/-- Every {lean}`G`-tree dominates itself. -/
 theorem Dominates.refl : T.Dominates T :=
   ⟨MulActionHom.id G⟩
 
@@ -1034,18 +1049,20 @@ theorem Dominates.isElliptic (h : T.Dominates T') {g : G} (hg : T.IsElliptic g) 
     T'.IsElliptic g :=
   isEllipticSubgroup_zpowers_iff.mp (h.isEllipticSubgroup (isEllipticSubgroup_zpowers_iff.mpr hg))
 
-/-- `T` dominates `T'` exactly when every vertex stabilizer of `T` is elliptic in `T'`. -/
+/-- {lean}`T` dominates {lean}`T'` exactly when every vertex stabilizer of {lean}`T` is elliptic in
+{lean}`T'`. -/
 theorem dominates_iff : T.Dominates T' ↔ ∀ v : T.V, T'.IsEllipticSubgroup (stabilizer G v) :=
   MulAction.nonempty_mulActionHom_iff
 
-/-- `T` dominates `T'` exactly when every subgroup elliptic in `T` is elliptic in `T'`. -/
+/-- {lean}`T` dominates {lean}`T'` exactly when every subgroup elliptic in {lean}`T` is elliptic in
+{lean}`T'`. -/
 theorem dominates_iff_forall_isEllipticSubgroup :
     T.Dominates T' ↔ ∀ H : Subgroup G, T.IsEllipticSubgroup H → T'.IsEllipticSubgroup H :=
   ⟨fun h _ hH => h.isEllipticSubgroup hH,
     fun h => dominates_iff.mpr fun v => h _ (T.isEllipticSubgroup_stabilizer v)⟩
 
-/-- A `G`-tree with at most one vertex dominates exactly the `G`-trees in which `G` is
-elliptic. -/
+/-- A {lean}`G`-tree with at most one vertex dominates exactly the {lean}`G`-trees in which
+{lean}`G` is elliptic. -/
 theorem dominates_iff_of_subsingleton [Subsingleton T.V] :
     T.Dominates T' ↔ T'.IsEllipticSubgroup ⊤ := by
   rw [dominates_iff]
@@ -1054,7 +1071,7 @@ theorem dominates_iff_of_subsingleton [Subsingleton T.V] :
 
 variable (T)
 
-/-- Every `G`-tree dominates a `G`-tree with at most one vertex. -/
+/-- Every {lean}`G`-tree dominates a {lean}`G`-tree with at most one vertex. -/
 theorem dominates_of_subsingleton [Subsingleton T'.V] : T.Dominates T' :=
   dominates_iff.mpr fun _ => T'.isEllipticSubgroup_of_subsingleton _
 
@@ -1064,12 +1081,12 @@ section IsEllipticWith
 
 variable (T : GTree.{u, v} G) (T' : GTree.{u', v'} G)
 
-/-- A `G`-tree `T` is *elliptic with respect to* a `G`-tree `T'` when the stabilizer of every dart
-of `T` fixes a vertex of `T'`. -/
+/-- A {lean}`G`-tree {lean}`T` is _elliptic with respect to_ a {lean}`G`-tree {lean}`T'` when the
+stabilizer of every dart of {lean}`T` fixes a vertex of {lean}`T'`. -/
 def IsEllipticWith : Prop :=
   ∀ e : T.E, T'.IsEllipticSubgroup (stabilizer G e)
 
-/-- A `G`-tree with at most one vertex is elliptic with respect to every `G`-tree. -/
+/-- A {lean}`G`-tree with at most one vertex is elliptic with respect to every {lean}`G`-tree. -/
 theorem isEllipticWith_of_subsingleton [Subsingleton T.V] : T.IsEllipticWith T' :=
   fun e => (T.isEmpty_dart_of_subsingleton.false e).elim
 
@@ -1078,13 +1095,13 @@ variable {T T'} {T'' : GTree.{u'', v''} G}
 theorem isEllipticWith_iff :
     T.IsEllipticWith T' ↔ ∀ e : T.E, T'.IsEllipticSubgroup (stabilizer G e) := Iff.rfl
 
-/-- If `T` is elliptic with respect to `T'`, it is elliptic with respect to every tree which `T'`
-dominates. -/
+/-- If {lean}`T` is elliptic with respect to {lean}`T'`, it is elliptic with respect to every tree
+which {lean}`T'` dominates. -/
 theorem IsEllipticWith.trans_dominates (h : T.IsEllipticWith T') (h' : T'.Dominates T'') :
     T.IsEllipticWith T'' :=
   fun e => h'.isEllipticSubgroup (h e)
 
-/-- A `G`-tree is elliptic with respect to every `G`-tree it dominates. -/
+/-- A {lean}`G`-tree is elliptic with respect to every {lean}`G`-tree it dominates. -/
 theorem Dominates.isEllipticWith (h : T.Dominates T') : T.IsEllipticWith T' :=
   fun e => h.isEllipticSubgroup (T.isEllipticSubgroup_stabilizer_dart e)
 
@@ -1094,7 +1111,7 @@ section SameDeformationSpace
 
 variable (T : GTree.{u, v} G) (T' : GTree.{u', v'} G)
 
-/-- Two `G`-trees lie in the same deformation space when each dominates the other. -/
+/-- Two {lean}`G`-trees lie in the same deformation space when each dominates the other. -/
 def SameDeformationSpace : Prop :=
   T.Dominates T' ∧ T'.Dominates T
 
@@ -1118,7 +1135,7 @@ theorem SameDeformationSpace.isEllipticSubgroup_iff (h : T.SameDeformationSpace 
     {H : Subgroup G} : T.IsEllipticSubgroup H ↔ T'.IsEllipticSubgroup H :=
   ⟨h.1.isEllipticSubgroup, h.2.isEllipticSubgroup⟩
 
-/-- Two `G`-trees lie in the same deformation space exactly when they have the same elliptic
+/-- Two {lean}`G`-trees lie in the same deformation space exactly when they have the same elliptic
 subgroups. -/
 theorem sameDeformationSpace_iff_forall_isEllipticSubgroup :
     T.SameDeformationSpace T' ↔
@@ -1132,7 +1149,7 @@ end
 
 /-! ### The one-vertex tree -/
 
-/-- The one-vertex `G`-tree, with the trivial action. -/
+/-- The one-vertex {lean}`G`-tree, with the trivial action. -/
 def point (G : Type w) [Group G] : GTree.{u, v} G where
   toSerreGraph := SerreGraph.noEdge PUnit
   isTree := single_vertex_isTree
@@ -1164,11 +1181,11 @@ variable {G}
 @[simp] theorem point_isElliptic (g : G) : (point.{u, v} G).IsElliptic g :=
   isEllipticSubgroup_zpowers_iff.mp (point_isEllipticSubgroup _)
 
-/-- Every `G`-tree dominates the one-vertex tree. -/
+/-- Every {lean}`G`-tree dominates the one-vertex tree. -/
 theorem dominates_point (T : GTree.{u, v} G) : T.Dominates (point.{u', v'} G) :=
   T.dominates_of_subsingleton
 
-/-- The one-vertex tree dominates exactly the `G`-trees in which `G` is elliptic. -/
+/-- The one-vertex tree dominates exactly the {lean}`G`-trees in which {lean}`G` is elliptic. -/
 theorem point_dominates_iff {T : GTree.{u, v} G} :
     (point.{u', v'} G).Dominates T ↔ T.IsEllipticSubgroup ⊤ :=
   dominates_iff_of_subsingleton

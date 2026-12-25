@@ -9,75 +9,89 @@ public import TauCeti.Combinatorics.Graph.Serre.Tree
 public import TauCeti.GroupTheory.GraphOfGroups.Functoriality
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.GroupTheory.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs labelled by a graph of groups
 
-Let `𝔸` be a graph of groups over a Serre graph `Γ` and `v₀` a vertex of `Γ`. An `𝔸`-graph `B`
-based at a vertex of type `v₀` consists of a Serre graph with a base vertex `u₀` and
+Let $`\mathbb{A}` be a graph of groups over a Serre graph $`\Gamma` and $`v_0` a vertex of
+$`\Gamma`. An $`\mathbb{A}`-graph $`B` based at a vertex of type $`v_0` consists of a Serre graph
+with a base vertex $`u_0` and
 
-* a graph morphism `[·]` to `Γ`, the *type* map, with `[u₀] = v₀`;
-* for every vertex `u` a subgroup `B_u` of the vertex group `A_[u]`;
-* for every dart `f` an element `f_α` of the vertex group `A_{o([f])}`.
+* a graph morphism $`[\cdot]` to $`\Gamma`, the _type_ map, with $`[u_0] = v_0`;
+* for every vertex $`u` a subgroup $`B_u` of the vertex group $`A_u`;
+* for every dart $`f` an element $`f_{\alpha}` of the vertex group $`A_{o([f])}`.
 
-The element `f_ω ∈ A_{t([f])}` at the other end of `f` is `((f⁻¹)_α)⁻¹`, so that the condition
-`(f⁻¹)_α = (f_ω)⁻¹` of Kapovich, Weidmann and Myasnikov holds by construction; the dart `f` carries
-the label `(f_α, [f], f_ω)`.
+The element $`f_{\omega} \in A_{t([f])}` at the other end of $`f` is $`((f^{-1})_{\alpha})^{-1}`, so
+that the condition $`(f^{-1})_{\alpha} = (f_{\omega})^{-1}` of Kapovich, Weidmann and Myasnikov
+holds by construction; the dart $`f` carries the label $`(f_{\alpha}, [f], f_{\omega})`.
 
-Reading the labels along paths, an `𝔸`-graph approximates a subgroup of the fundamental group of
-`𝔸`. Its graph of groups `𝔹` has the underlying graph of `B`, the vertex groups `B_u` and trivial
-edge groups; this is the graph of groups defined by the `𝔸`-graph when `𝔸` has trivial edge groups,
-in which case every edge group `B_f ≤ A_[f]` of the general construction is trivial. The type map,
-the inclusions `B_u ≤ A_[u]` and the twisting elements `δ_f = f_α` form a morphism of graphs of
-groups `𝔹 → 𝔸`, with `δ_{f⁻¹}⁻¹ = f_ω`. Its path map sends a `𝔹`-path to an `𝔸`-path letter by
-letter: an element `b ∈ B_u` is read as `b ∈ A_[u]`, and a dart `f` is read as the three letters
-`f_α, [f], f_ω`. Merging consecutive vertex group letters gives the path `μ(p)` of Kapovich,
-Weidmann and Myasnikov. The morphism induces a homomorphism `ν : π₁(𝔹, u₀) →* π₁(𝔸, v₀)`, whose
-image is the subgroup `L(B, u₀)` represented by the `𝔸`-graph. This subgroup only depends on the
-paths of `𝔹`, not on its edge groups, so it is defined for every graph of groups `𝔸`.
+Reading the labels along paths, an $`\mathbb{A}`-graph approximates a subgroup of the fundamental
+group of $`\mathbb{A}`. Its graph of groups $`\mathbb{B}` has the underlying graph of $`B`, the
+vertex groups $`B_u` and trivial edge groups; this is the graph of groups defined by the
+$`\mathbb{A}`-graph when $`\mathbb{A}` has trivial edge groups, in which case every edge group
+$`B_f \le A_f` of the general construction is trivial. The type map, the inclusions $`B_u \le A_u`
+and the twisting elements $`\delta_f = f_{\alpha}` form a morphism of graphs of groups
+$`\mathbb{B} \to \mathbb{A}`, with $`\delta_{f^{-1}}^{-1} = f_{\omega}`. Its path map sends a
+$`\mathbb{B}`-path to an $`\mathbb{A}`-path letter by letter: an element $`b \in B_u` is read as
+$`b \in A_u`, and a dart $`f` is read as the three letters $`f_{\alpha}, [f], f_{\omega}`. Merging
+consecutive vertex group letters gives the path $`\mu(p)` of Kapovich, Weidmann and Myasnikov. The
+morphism induces a homomorphism $`\nu` from $`\pi_1(\mathbb{B}, u_0)` to $`\pi_1(\mathbb{A}, v_0)`,
+whose image is the subgroup $`L(B, u_0)` represented by the $`\mathbb{A}`-graph. This subgroup only
+depends on the paths of $`\mathbb{B}`, not on its edge groups, so it is defined for every graph of
+groups $`\mathbb{A}`.
 
-An `𝔸`-graph is folded when no two distinct darts issuing from a vertex have labels equivalent
-under the vertex group and the edge group, and the vertex groups at the two ends of every dart cut
-out the same subgroup of the edge group. The complexity of a finite connected `𝔸`-graph is the
-rank of its underlying graph plus the sum of the ranks of its vertex groups.
+An $`\mathbb{A}`-graph is folded when no two distinct darts issuing from a vertex have labels
+equivalent under the vertex group and the edge group, and the vertex groups at the two ends of every
+dart cut out the same subgroup of the edge group. The complexity of a finite connected
+$`\mathbb{A}`-graph is the rank of its underlying graph plus the sum of the ranks of its vertex
+groups.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.AGraph`: an `𝔸`-graph with a base vertex of type `v₀`.
-* `TauCeti.GraphOfGroups.AGraph.toGraphOfGroups`: its graph of groups with trivial edge groups.
-* `TauCeti.GraphOfGroups.AGraph.toHom`: the morphism `𝔹 → 𝔸` of graphs of groups defined by the
-  `𝔸`-graph.
-* `TauCeti.GraphOfGroups.AGraph.π₁Hom`: the homomorphism `ν : π₁(𝔹, u₀) →* π₁(𝔸, v₀)`.
-* `TauCeti.GraphOfGroups.AGraph.subgroup`: the subgroup `L(B, u₀)` of `π₁(𝔸, v₀)` represented by
-  the `𝔸`-graph.
-* `TauCeti.GraphOfGroups.AGraph.IsFolded`: folded `𝔸`-graphs.
-* `TauCeti.GraphOfGroups.AGraph.IsFinite`: finite connected `𝔸`-graphs with finitely generated
-  vertex groups.
-* `TauCeti.GraphOfGroups.AGraph.complexity`: the complexity of an `𝔸`-graph.
-* `TauCeti.GraphOfGroups.AGraph.segment`: the `𝔸`-graph with a single edge of label `(a, e, b)`
-  over the graph of groups of an amalgamated product.
+* {forward}`TauCeti.GraphOfGroups.AGraph`: an $`\mathbb{A}`-graph with a base vertex of type $`v_0`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.toGraphOfGroups`: its graph of groups with trivial edge
+  groups.
+* {forward}`TauCeti.GraphOfGroups.AGraph.toHom`: the morphism $`\mathbb{B} \to \mathbb{A}` of graphs
+  of groups defined by the $`\mathbb{A}`-graph.
+* {forward}`TauCeti.GraphOfGroups.AGraph.π₁Hom`: the homomorphism $`\nu` from
+  $`\pi_1(\mathbb{B}, u_0)` to $`\pi_1(\mathbb{A}, v_0)`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup`: the subgroup $`L(B, u_0)` of
+  $`\pi_1(\mathbb{A}, v_0)` represented by the $`\mathbb{A}`-graph.
+* {forward}`TauCeti.GraphOfGroups.AGraph.IsFolded`: folded $`\mathbb{A}`-graphs.
+* {forward}`TauCeti.GraphOfGroups.AGraph.IsFinite`: finite connected $`\mathbb{A}`-graphs with
+  finitely generated vertex groups.
+* {forward}`TauCeti.GraphOfGroups.AGraph.complexity`: the complexity of an $`\mathbb{A}`-graph.
+* {forward}`TauCeti.GraphOfGroups.AGraph.segment`: the $`\mathbb{A}`-graph with a single edge of
+  label $`(a, e, b)` over the graph of groups of an amalgamated product.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.AGraph.toHom_mapPath_ofDart`: the path map of `AGraph.toHom` reads a dart
-  `f` as the letters `f_α, [f], f_ω` of its label.
-* `TauCeti.GraphOfGroups.AGraph.mem_subgroup_iff`: `L(B, u₀)` consists of the elements read along
-  the closed `𝔹`-paths at `u₀`.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_eq_sup`: for any choice of `𝔹`-paths `γ_u` from `u₀` to
-  every vertex `u`, the subgroup `L(B, u₀)` is generated by the images under `ν` of the conjugates
-  `γ_u B_u γ_u⁻¹` and of the loops `γ_{o(f)} f γ_{t(f)}⁻¹`.
-* `TauCeti.GraphOfGroups.AGraph.segment_subgroup`: the single edge `(a, e, b)` between vertices with
-  groups `P₀ ≤ P` and `Q₀ ≤ Q` represents the subgroup `⟨P₀, (a e b) Q₀ (a e b)⁻¹⟩` of the path
-  model `π₁(𝔸, v₀)` of the amalgamated product `P ∗_C Q`.
-* `TauCeti.GraphOfGroups.AGraph.segment_isFolded_iff`: the single edge is folded exactly when
-  `f⁻¹(a⁻¹ P₀ a) = g⁻¹(b Q₀ b⁻¹)` in `C`.
-* `TauCeti.GraphOfGroups.AGraph.segment_isFinite_iff`,
-  `TauCeti.GraphOfGroups.AGraph.segment_complexity`: the single edge is finite exactly when `P₀`
-  and `Q₀` are finitely generated, and then its complexity is `rank P₀ + rank Q₀`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.toHom_mapPath_ofDart`: the path map of
+  {forward (full := TauCeti.GraphOfGroups.AGraph.toHom)}`AGraph.toHom` reads a dart $`f` as the
+  letters $`f_{\alpha}, [f], f_{\omega}` of its label.
+* {forward}`TauCeti.GraphOfGroups.AGraph.mem_subgroup_iff`: $`L(B, u_0)` consists of the elements
+  read along the closed $`\mathbb{B}`-paths at $`u_0`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_eq_sup`: for any choice of $`\mathbb{B}`-paths
+  $`\gamma_u` from $`u_0` to every vertex $`u`, the subgroup $`L(B, u_0)` is generated by the images
+  under $`\nu` of the conjugates $`\gamma_u B_u \gamma_u^{-1}` and of the loops
+  $`\gamma_{o(f)} f \gamma_{t(f)}^{-1}`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.segment_subgroup`: the single edge $`(a, e, b)` between
+  vertices with groups $`P_0 \le P` and $`Q_0 \le Q` represents the subgroup
+  $`\langle P_0, (a e b) Q_0 (a e b)^{-1}\rangle` of the path model $`\pi_1(\mathbb{A}, v_0)` of the
+  amalgamated product $`P *_C Q`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.segment_isFolded_iff`: the single edge is folded exactly
+  when $`f^{-1}(a^{-1} P_0 a) = g^{-1}(b Q_0 b^{-1})` in $`C`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.segment_isFinite_iff`,
+  {forward}`TauCeti.GraphOfGroups.AGraph.segment_complexity`: the single edge is finite exactly when
+  $`P_0` and $`Q_0` are finitely generated, and then its complexity is
+  $`\operatorname{rank} P_0 + \operatorname{rank} Q_0`.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §3, Definition 3.1, Convention 3.2, Definition 3.3,
   Example 3.4, Convention 3.5, Definition 3.6, Proposition 3.7, Remark 3.8 and Lemma 3.9; §4,
   Definition 4.1 and Example 4.4; §6, Definition 6.1.
@@ -93,30 +107,32 @@ namespace GraphOfGroups
 
 variable {Γ : SerreGraph.{u, v}}
 
-/-- An `𝔸`-graph based at a vertex of type `v₀`: a Serre graph with a base vertex and a graph
-morphism `[·]` to `Γ`, the type map, sending the base vertex to `v₀`, a subgroup `B_u` of the vertex
-group `A_[u]` for every vertex `u`, and an element `f_α ∈ A_{o([f])}` for every dart `f`. The
-element `f_ω` at the end of `f` is `AGraph.labelω`. -/
+/-- An {lean}`𝔸`-graph based at a vertex of type {lean}`v₀`: a Serre graph with a base vertex and a
+graph morphism $`[\cdot]` to {lean}`Γ`, the type map, sending the base vertex to {lean}`v₀`, a
+subgroup $`B_u` of the vertex group $`A_u` for every vertex $`u`, and an element
+$`f_{\alpha} \in A_{o([f])}` for every dart $`f`. The element $`f_{\omega}` at the end of $`f` is
+{forward}`AGraph.labelω`. -/
 structure AGraph (𝔸 : GraphOfGroups.{u, v, w, x} Γ) (v₀ : Γ.V) where
   /-- The underlying graph. -/
   graph : SerreGraph.{u', v'}
-  /-- The type map `[·]` from the underlying graph to `Γ`. -/
+  /-- The type map $`[\cdot]` from the underlying graph to {lean}`Γ`. -/
   typ : graph.Hom Γ
-  /-- The base vertex `u₀`. -/
+  /-- The base vertex $`u_0`. -/
   base : graph.V
-  /-- The base vertex has type `v₀`. -/
+  /-- The base vertex has type {lean}`v₀`. -/
   typ_base : typ.mapV base = v₀
-  /-- The vertex group `B_u ≤ A_[u]` of a vertex `u`. -/
+  /-- The vertex group $`B_u \le A_u` of a vertex $`u`. -/
   grp : ∀ z : graph.V, Subgroup (𝔸.vertexGroup (typ.mapV z))
-  /-- The element `f_α ∈ A_{o([f])}` at the start of a dart `f`. -/
+  /-- The element $`f_{\alpha} \in A_{o([f])}` at the start of a dart {lean}`f`. -/
   labelα : ∀ f : graph.E, 𝔸.vertexGroup (Γ.src (typ.mapE f))
 
 namespace AGraph
 
 variable {𝔸 : GraphOfGroups.{u, v, w, x} Γ} {v₀ : Γ.V} (B : AGraph.{u, v, w, x, u', v'} 𝔸 v₀)
 
-/-- The element `f_ω ∈ A_{t([f])}` at the end of a dart `f`: the inverse of the element `(f⁻¹)_α`
-at the start of the reverse dart, read through `[f⁻¹] = [f]⁻¹`. -/
+/-- The element $`f_{\omega} \in A_{t([f])}` at the end of a dart {lean}`f`: the inverse of the
+element $`(f^{-1})_{\alpha}` at the start of the reverse dart, read through $`[f^{-1}] = [f]^{-1}`.
+-/
 def labelω (f : B.graph.E) : 𝔸.vertexGroup (Γ.tgt (B.typ.mapE f)) :=
   (MulEquiv.cast (M := 𝔸.vertexGroup) ((congrArg Γ.src (B.typ.map_rev f)).trans (Γ.src_rev _))
     (B.labelα (B.graph.rev f)))⁻¹
@@ -126,15 +142,17 @@ theorem labelω_def (f : B.graph.E) : B.labelω f =
       (B.labelα (B.graph.rev f)))⁻¹ :=
   (rfl)
 
-/-- The label condition `(f⁻¹)_α = (f_ω)⁻¹`, read through `o([f⁻¹]) = t([f])`. -/
+/-- The label condition $`(f^{-1})_{\alpha} = (f_{\omega})^{-1}`, read through
+$`o([f^{-1}]) = t([f])`. -/
 theorem labelα_rev (f : B.graph.E) :
     MulEquiv.cast (M := 𝔸.vertexGroup) ((congrArg Γ.src (B.typ.map_rev f)).trans (Γ.src_rev _))
       (B.labelα (B.graph.rev f)) = (B.labelω f)⁻¹ :=
   (inv_inv _).symm
 
-/-- The element `f_ω` at the end of a dart `f`, read in the vertex group of the type of the end of
-`f`, is the inverse of the element `(f⁻¹)_α` at the start of the reverse dart. This is the label
-condition `AGraph.labelα_rev`, read through `[t(f)] = [o(f⁻¹)]` in place of `o([f⁻¹]) = t([f])`. -/
+/-- The element $`f_{\omega}` at the end of a dart {lean}`f`, read in the vertex group of the type
+of the end of {lean}`f`, is the inverse of the element $`(f^{-1})_{\alpha}` at the start of the
+reverse dart. This is the label condition {name}`AGraph.labelα_rev`, read through
+$`[t(f)] = [o(f^{-1})]` in place of $`o([f^{-1}]) = t([f])`. -/
 theorem cast_labelω (f : B.graph.E) :
     MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_tgt _ f) (B.labelω f) =
       (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src (B.graph.rev f))
@@ -144,7 +162,8 @@ theorem cast_labelω (f : B.graph.E) :
   -- The two transports are along proofs of the same equality: `t(f)` is `o(f⁻¹)` by definition.
   rfl
 
-/-- The label condition `(f⁻¹)_ω = (f_α)⁻¹`, read through `t([f⁻¹]) = o([f])`. -/
+/-- The label condition $`(f^{-1})_{\omega} = (f_{\alpha})^{-1}`, read through
+$`t([f^{-1}]) = o([f])`. -/
 theorem labelω_rev (f : B.graph.E) : MulEquiv.cast (M := 𝔸.vertexGroup)
     ((congrArg Γ.tgt (B.typ.map_rev f)).trans (Γ.tgt_rev _)) (B.labelω (B.graph.rev f)) =
       (B.labelα f)⁻¹ := by
@@ -153,11 +172,11 @@ theorem labelω_rev (f : B.graph.E) : MulEquiv.cast (M := 𝔸.vertexGroup)
   exact eq_of_heq ((cast_heq _ _).trans ((cast_heq _ _).trans
     (congr_arg_heq B.labelα (B.graph.rev_rev f))))
 
-/-! ### The graph of groups of an `𝔸`-graph -/
+/-! ### The graph of groups of an $`\mathbb{A}`-graph -/
 
-/-- The graph of groups of an `𝔸`-graph: the underlying graph, the vertex groups `B_u` and trivial
-edge groups. When `𝔸` has trivial edge groups this is the graph of groups defined by the
-`𝔸`-graph, whose edge group `B_f` is a subgroup of the trivial group `A_[f]`. -/
+/-- The graph of groups of an {lean}`𝔸`-graph: the underlying graph, the vertex groups $`B_u` and
+trivial edge groups. When {lean}`𝔸` has trivial edge groups this is the graph of groups defined by
+the {lean}`𝔸`-graph, whose edge group $`B_f` is a subgroup of the trivial group $`A_f`. -/
 abbrev toGraphOfGroups : GraphOfGroups.{u', v', w, 0} B.graph where
   vertexGroup z := B.grp z
   edgeGroup _ := Unit
@@ -172,15 +191,16 @@ abbrev toGraphOfGroups : GraphOfGroups.{u', v', w, 0} B.graph where
     (c : B.toGraphOfGroups.edgeGroup (B.graph.toGeomEdge e)) : B.toGraphOfGroups.α e c = 1 := by
   rw [α_apply, toGraphOfGroups_ω, map_one]
 
-/-! ### The morphism defined by an `𝔸`-graph -/
+/-! ### The morphism defined by an $`\mathbb{A}`-graph -/
 
-/-- The morphism from the graph of groups of an `𝔸`-graph to `𝔸`: the type map `[·]`, the
-inclusions `B_u ≤ A_[u]` of the vertex groups and the twisting elements `δ_f = f_α`, so that
-`δ_{f⁻¹}⁻¹ = f_ω`. Its path map reads an element `b ∈ B_u` as the letter `b ∈ A_[u]` and a dart `f`
-as the letters `f_α, [f], f_ω`; merging consecutive vertex group letters gives the path `μ(p)` of
-Kapovich, Weidmann and Myasnikov. The body is exposed and unfolds at instance transparency, so
-that the image `[u]` of a vertex under `AGraph.toHom` is accepted as its type `B.typ.mapV u` by
-rewriting and simplification. -/
+/-- The morphism from the graph of groups of an {lean}`𝔸`-graph to {lean}`𝔸`: the type map
+$`[\cdot]`, the inclusions $`B_u \le A_u` of the vertex groups and the twisting elements
+$`\delta_f = f_{\alpha}`, so that $`\delta_{f^{-1}}^{-1} = f_{\omega}`. Its path map reads an
+element $`b \in B_u` as the letter $`b \in A_u` and a dart $`f` as the letters
+$`f_{\alpha}, [f], f_{\omega}`; merging consecutive vertex group letters gives the path $`\mu(p)` of
+Kapovich, Weidmann and Myasnikov. The body is exposed and unfolds at instance transparency, so that
+the image $`[u]` of a vertex under {name}`AGraph.toHom` is accepted as its type {lean}`B.typ.mapV`
+applied to $`u` by rewriting and simplification. -/
 @[expose, instance_reducible] def toHom : Hom B.toGraphOfGroups 𝔸 where
   graph := B.typ
   vertexHom z := (B.grp z).subtype
@@ -200,20 +220,22 @@ section toHom
 
 @[simp] theorem toHom_edgeHom (f : B.graph.E) : B.toHom.edgeHom f = 1 := (rfl)
 
-/-- The twisting element of a dart `f` is its label `f_α`, read through `o([f]) = [o(f)]`. -/
+/-- The twisting element of a dart {lean}`f` is its label $`f_{\alpha}`, read through
+$`o([f]) = [o(f)]`. -/
 @[simp] theorem toHom_twist (f : B.graph.E) :
     B.toHom.twist f = MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src f) (B.labelα f) :=
   (rfl)
 
 variable {u u' : B.graph.V}
 
-/-- The twisting element of an arrow `f : u ⟶ u'` is the label `f_α`, read in `A_[u]`. -/
+/-- The twisting element of an arrow $`f : u \longrightarrow u'` is the label $`f_{\alpha}`, read in
+$`A_u`. -/
 theorem toHom_twistArrow (f : u ⟶ u') : B.toHom.twistArrow f = MulEquiv.cast (M := 𝔸.vertexGroup)
     ((B.typ.map_src f.val).trans (congrArg B.typ.mapV f.property.1)) (B.labelα f.val) := by
   simp only [Hom.twistArrow_def, toHom_twist, MulEquiv.cast_apply, cast_cast]
 
-/-- The inverse of the twisting element of the reverse of an arrow `f : u ⟶ u'` is the label
-`f_ω`, read in `A_[u']`: this is `δ_{f⁻¹}⁻¹ = f_ω`. -/
+/-- The inverse of the twisting element of the reverse of an arrow $`f : u \longrightarrow u'` is
+the label $`f_{\omega}`, read in $`A_{[u']}`: this is $`\delta_{f^{-1}}^{-1} = f_{\omega}`. -/
 theorem inv_toHom_twistArrow_reverse (f : u ⟶ u') : (B.toHom.twistArrow (Quiver.reverse f))⁻¹ =
     MulEquiv.cast (M := 𝔸.vertexGroup) ((B.typ.map_tgt _ f.val).trans
         (congrArg B.typ.mapV f.property.2))
@@ -222,8 +244,8 @@ theorem inv_toHom_twistArrow_reverse (f : u ⟶ u') : (B.toHom.twistArrow (Quive
     (congrArg B.toHom.graph.mapV ((B.graph.src_rev f.val).trans f.property.2))]
   simp only [toHom_twist, labelω_def, map_inv, MulEquiv.cast_apply, cast_cast]
 
-/-- The path map of the morphism defined by an `𝔸`-graph reads an arrow `f` as its label: the
-letters `f_α, [f], f_ω`. -/
+/-- The path map of the morphism defined by an {lean}`𝔸`-graph reads an arrow {lean}`f` as its
+label: the letters $`f_{\alpha}, [f], f_{\omega}`. -/
 theorem toHom_mapPath_ofDart (f : u ⟶ u') : B.toHom.mapPath (Path.ofDart f) =
     ((Path.ofVertex (MulEquiv.cast (M := 𝔸.vertexGroup)
       ((B.typ.map_src f.val).trans (congrArg B.typ.mapV f.property.1)) (B.labelα f.val))).cons
@@ -236,8 +258,8 @@ theorem toHom_mapPath_ofDart (f : u ⟶ u') : B.toHom.mapPath (Path.ofDart f) =
   -- which `rw` cannot apply under the dependent endpoints of the letters.
   rfl
 
-/-- The letters read along a dart `f`, from equalities for its start label, its type and its end
-label. -/
+/-- The letters read along a dart {lean}`f`, from equalities for its start label, its type and its
+end label. -/
 theorem toHom_mapLetter_dart_eq (f : B.graph.E)
     {g : 𝔸.vertexGroup (B.typ.mapV (B.graph.src f))}
     {d : B.typ.mapV (B.graph.src f) ⟶ B.typ.mapV (B.graph.tgt f)}
@@ -257,8 +279,8 @@ theorem toHom_mapLetter_dart_eq (f : B.graph.E)
   -- The labels on the two sides are transported along proofs of the same equalities.
   rfl
 
-/-- The letters read along a dart `f`: its start label `f_α`, its type `[f]` and its end label
-`f_ω`, read in the vertex groups at the endpoints of `[f]`. -/
+/-- The letters read along a dart {lean}`f`: its start label $`f_{\alpha}`, its type $`[f]` and its
+end label $`f_{\omega}`, read in the vertex groups at the endpoints of $`[f]`. -/
 theorem toHom_mapLetter_dart (f : B.graph.E) :
     B.toHom.mapLetter (Letter.dart (𝔸 := B.toGraphOfGroups) (B.graph.dart f)) =
       ((Path.ofVertex (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src f) (B.labelα f))).comp
@@ -266,7 +288,7 @@ theorem toHom_mapLetter_dart (f : B.graph.E) :
           (Path.ofVertex (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_tgt _ f) (B.labelω f))) :=
   B.toHom_mapLetter_dart_eq f rfl rfl rfl
 
-/-- The path read along a dart `f`, from equalities for its start label, its type and its end
+/-- The path read along a dart {lean}`f`, from equalities for its start label, its type and its end
 label. -/
 theorem toHom_mapPath_ofDart_eq (f : B.graph.E)
     {g : 𝔸.vertexGroup (B.typ.mapV (B.graph.src f))}
@@ -284,11 +306,12 @@ end toHom
 
 /-! ### The represented subgroup -/
 
-/-- The homomorphism `ν : π₁(𝔹, u₀) →* π₁(𝔸, v₀)` induced by the morphism `AGraph.toHom`, read
-through `[u₀] = v₀`. When `𝔸` has trivial edge groups, `𝔹 = B.toGraphOfGroups` is the graph of
-groups defined by the `𝔸`-graph; for other `𝔸` its domain is the fundamental group of the graph of
-groups with trivial edge groups, which has the same closed paths and hence the same image, but `ν`
-is then not the homomorphism of Kapovich, Weidmann and Myasnikov. -/
+/-- The homomorphism $`\nu` from $`\pi_1(\mathbb{B}, u_0)` to $`\pi_1(\mathbb{A}, v_0)` induced by
+the morphism {name}`AGraph.toHom`, read through $`[u_0] = v_0`. When {lean}`𝔸` has trivial edge
+groups, $`\mathbb{B} =` {lean}`B.toGraphOfGroups` is the graph of groups defined by the
+{lean}`𝔸`-graph; for other {lean}`𝔸` its domain is the fundamental group of the graph of groups with
+trivial edge groups, which has the same closed paths and hence the same image, but $`\nu` is then
+not the homomorphism of Kapovich, Weidmann and Myasnikov. -/
 def π₁Hom : π₁ B.toGraphOfGroups B.base →* π₁ 𝔸 v₀ :=
   (MulEquiv.cast (M := π₁ 𝔸) B.typ_base).toMonoidHom.comp (π₁.map B.toHom B.base)
 
@@ -304,16 +327,17 @@ theorem π₁Hom_apply (x : π₁ B.toGraphOfGroups B.base) :
     B.π₁Hom (π₁.mk p) = MulEquiv.cast (M := π₁ 𝔸) B.typ_base (π₁.mk (B.toHom.mapPath p)) :=
   congrArg (MulEquiv.cast (M := π₁ 𝔸) B.typ_base) (π₁.map_mk ..)
 
-/-- The homomorphism `ν` sends the conjugate `p b p⁻¹` of `b ∈ B_u` to the conjugate of `b ∈ A_[u]`
-by the path read along `p`. -/
+/-- The homomorphism $`\nu` sends the conjugate $`p b p^{-1}` of $`b \in B_u` to the conjugate of
+$`b \in A_u` by the path read along {lean}`p`. -/
 @[simp] theorem π₁Hom_vertexHom {u : B.graph.V} (p : B.toGraphOfGroups.Path ⟨B.base⟩ ⟨u⟩)
     (g : B.grp u) : B.π₁Hom (π₁.vertexHom p g) =
       MulEquiv.cast (M := π₁ 𝔸) B.typ_base
         (π₁.vertexHom (B.toHom.mapPath p) (g : 𝔸.vertexGroup (B.typ.mapV u))) :=
   congrArg (MulEquiv.cast (M := π₁ 𝔸) B.typ_base) (π₁.map_vertexHom ..)
 
-/-- The image under `ν` of the conjugates `p B_u p⁻¹` of a vertex group by a `𝔹`-path `p`: the
-conjugates of `B_u ≤ A_[u]` by the path read along `p`, read through `[u₀] = v₀`. -/
+/-- The image under $`\nu` of the conjugates $`p B_u p^{-1}` of a vertex group by a
+$`\mathbb{B}`-path {lean}`p`: the conjugates of $`B_u \le A_u` by the path read along {lean}`p`,
+read through $`[u_0] = v_0`. -/
 theorem range_π₁Hom_comp_vertexHom {u : B.graph.V} (p : B.toGraphOfGroups.Path ⟨B.base⟩ ⟨u⟩) :
     (B.π₁Hom.comp (π₁.vertexHom p)).range =
       (B.grp u).map ((MulEquiv.cast (M := π₁ 𝔸) B.typ_base).toMonoidHom.comp
@@ -325,17 +349,18 @@ theorem range_π₁Hom_comp_vertexHom {u : B.graph.V} (p : B.toGraphOfGroups.Pat
   -- only after unfolding `toHom`, so `rw` cannot match `MonoidHom.range_comp`.
   exact (MonoidHom.range_comp _ _).trans (congrArg _ (Subgroup.range_subtype _))
 
-/-- The subgroup `L(B, u₀)` of `π₁(𝔸, v₀)` represented by an `𝔸`-graph: the image of `ν`, which
-consists of the elements read along the closed `𝔹`-paths at the base vertex. -/
+/-- The subgroup $`L(B, u_0)` of $`\pi_1(\mathbb{A}, v_0)` represented by an {lean}`𝔸`-graph: the
+image of $`\nu`, which consists of the elements read along the closed $`\mathbb{B}`-paths at the
+base vertex. -/
 def subgroup : Subgroup (π₁ 𝔸 v₀) :=
   B.π₁Hom.range
 
 theorem subgroup_def : B.subgroup = B.π₁Hom.range :=
   (rfl)
 
-/-- An element of `π₁(𝔸, v₀)` lies in `L(B, u₀)` exactly when it is the class of the `𝔸`-path read
-along some closed `𝔹`-path at the base vertex `u₀` (Kapovich, Weidmann and Myasnikov,
-Definition 3.6), transported along `[u₀] = v₀`. -/
+/-- An element of $`\pi_1(\mathbb{A}, v_0)` lies in $`L(B, u_0)` exactly when it is the class of the
+{lean}`𝔸`-path read along some closed $`\mathbb{B}`-path at the base vertex $`u_0` (Kapovich,
+Weidmann and Myasnikov, Definition 3.6), transported along $`[u_0] = v_0`. -/
 theorem mem_subgroup_iff {g : π₁ 𝔸 v₀} : g ∈ B.subgroup ↔
     ∃ p : B.toGraphOfGroups.Path ⟨B.base⟩ ⟨B.base⟩,
       MulEquiv.cast (M := π₁ 𝔸) B.typ_base (π₁.mk (B.toHom.mapPath p)) = g := by
@@ -346,15 +371,16 @@ theorem mem_subgroup_iff {g : π₁ 𝔸 v₀} : g ∈ B.subgroup ↔
   · rintro ⟨p, rfl⟩
     exact ⟨π₁.mk p, B.π₁Hom_mk p⟩
 
-/-- The vertex group `B_{u₀}` at the base vertex, read in `π₁(𝔸, v₀)` through `[u₀] = v₀`, lies in
-`L(B, u₀)`. -/
+/-- The vertex group $`B_{u_0}` at the base vertex, read in $`\pi_1(\mathbb{A}, v_0)` through
+$`[u_0] = v_0`, lies in $`L(B, u_0)`. -/
 theorem cast_vertexHom_nil_mem_subgroup {b : 𝔸.vertexGroup (B.typ.mapV B.base)}
     (hb : b ∈ B.grp B.base) :
     MulEquiv.cast (M := π₁ 𝔸) B.typ_base (π₁.vertexHom Quiver.Path.nil b) ∈ B.subgroup :=
   B.mem_subgroup_iff.2 ⟨Path.ofVertex ⟨b, hb⟩, by simp⟩
 
-/-- The induction behind `subgroup_eq_sup`: for a `𝔹`-path `p` from `u₀` to `x`, the element
-`γ_{u₀} p γ_x⁻¹` of `π₁(𝔹, u₀)` lies in every subgroup containing the generators. -/
+/-- The induction behind {forward}`subgroup_eq_sup`: for a $`\mathbb{B}`-path {lean}`p` from $`u_0`
+to {lean}`x`, the element $`\gamma_{u_0} p \gamma_x^{-1}` of $`\pi_1(\mathbb{B}, u_0)` lies in every
+subgroup containing the generators. -/
 private theorem mk_conj_mem (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Path ⟨B.base⟩ ⟨u⟩)
     {H : Subgroup (π₁ B.toGraphOfGroups B.base)} (hV : ∀ u, (π₁.vertexHom (γ u)).range ≤ H)
     (hE : ∀ e : B.graph.E, π₁.mk (((γ (B.graph.src e)).comp (Path.ofDart (B.graph.dart e))).comp
@@ -377,8 +403,8 @@ private theorem mk_conj_mem (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Path ⟨B
         ← Path.comp_ofDart, ← Quiver.Path.comp_assoc, π₁.mk_comp_comp_reverse _ (γ _)]
       exact H.mul_mem ih (hE e)
 
-/-- Every element of `π₁(𝔹, u₀)` lies in a subgroup containing the generators of
-`subgroup_eq_sup`. -/
+/-- Every element of $`\pi_1(\mathbb{B}, u_0)` lies in a subgroup containing the generators of
+{forward}`subgroup_eq_sup`. -/
 private theorem mem_of_generators (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Path ⟨B.base⟩ ⟨u⟩)
     {H : Subgroup (π₁ B.toGraphOfGroups B.base)} (hV : ∀ u, (π₁.vertexHom (γ u)).range ≤ H)
     (hE : ∀ e : B.graph.E, π₁.mk (((γ (B.graph.src e)).comp (Path.ofDart (B.graph.dart e))).comp
@@ -391,9 +417,10 @@ private theorem mem_of_generators (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Pat
   convert mul_mem (mul_mem (inv_mem h₂) h₁) h₂ using 1
   simp [mul_assoc]
 
-/-- Generators of the represented subgroup. For any family of `𝔹`-paths `γ_u` from the base vertex
-`u₀` to every vertex `u`, the subgroup `L(B, u₀)` is generated by the images under `ν` of the
-conjugates `γ_u B_u γ_u⁻¹` of the vertex groups and of the loops `γ_{o(f)} f γ_{t(f)}⁻¹`. -/
+/-- Generators of the represented subgroup. For any family of $`\mathbb{B}`-paths $`\gamma_u` from
+the base vertex $`u_0` to every vertex $`u`, the subgroup $`L(B, u_0)` is generated by the images
+under $`\nu` of the conjugates $`\gamma_u B_u \gamma_u^{-1}` of the vertex groups and of the loops
+$`\gamma_{o(f)} f \gamma_{t(f)}^{-1}`. -/
 theorem subgroup_eq_sup (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Path ⟨B.base⟩ ⟨u⟩) :
     B.subgroup = (⨆ u, (B.π₁Hom.comp (π₁.vertexHom (γ u))).range) ⊔
       Subgroup.closure (Set.range fun e : B.graph.E => B.π₁Hom (π₁.mk
@@ -412,9 +439,10 @@ theorem subgroup_eq_sup (γ : ∀ u : B.graph.V, B.toGraphOfGroups.Path ⟨B.bas
   · exact Subgroup.mem_comap.2
       (Subgroup.mem_sup_right (Subgroup.subset_closure (Set.mem_range_self e)))
 
-/-! ### Folded and finite `𝔸`-graphs -/
+/-! ### Folded and finite $`\mathbb{A}`-graphs -/
 
-/-- The vertex group at the start of a dart `f`, as a subgroup of the vertex group `A_{o([f])}`. -/
+/-- The vertex group at the start of a dart {lean}`f`, as a subgroup of the vertex group
+$`A_{o([f])}`. -/
 def grpSrc (f : B.graph.E) : Subgroup (𝔸.vertexGroup (Γ.src (B.typ.mapE f))) :=
   (B.grp (B.graph.src f)).comap (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src f)).toMonoidHom
 
@@ -428,7 +456,8 @@ theorem mem_grpSrc {f : B.graph.E} {c : 𝔸.vertexGroup (Γ.src (B.typ.mapE f))
       MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_src f) c ∈ B.grp (B.graph.src f) :=
   Iff.rfl
 
-/-- The vertex group at the end of a dart `f`, as a subgroup of the vertex group `A_{t([f])}`. -/
+/-- The vertex group at the end of a dart {lean}`f`, as a subgroup of the vertex group
+$`A_{t([f])}`. -/
 def grpTgt (f : B.graph.E) : Subgroup (𝔸.vertexGroup (Γ.tgt (B.typ.mapE f))) :=
   (B.grp (B.graph.tgt f)).comap (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.map_tgt _ f)).toMonoidHom
 
@@ -449,10 +478,11 @@ theorem cast_mem_grp {z z' : B.graph.V} (h : z = z') {T : Type w} {c : T}
   subst h
   exact hc
 
-/-- A folded `𝔸`-graph. Two darts `f₁`, `f₂` issuing from the same vertex `z`, with the same type
-`e` and with `(f₂)_α = a' (f₁)_α α_e(c)` for some `a' ∈ B_z` and `c ∈ A_e`, are equal; and for
-every dart `f` with label `(a, e, b)` the vertex groups `B_{o(f)}` and `B_{t(f)}` cut out the same
-subgroup `α_e⁻¹(a⁻¹ B_{o(f)} a) = ω_e⁻¹(b B_{t(f)} b⁻¹)` of the edge group `A_e`. -/
+/-- A folded {lean}`𝔸`-graph. Two darts $`f_1`, $`f_2` issuing from the same vertex $`z`, with the
+same type $`e` and with $`(f_2)_{\alpha} = a' (f_1)_{\alpha} \alpha_e(c)` for some $`a' \in B_z` and
+$`c \in A_e`, are equal; and for every dart $`f` with label $`(a, e, b)` the vertex groups
+$`B_{o(f)}` and $`B_{t(f)}` cut out the same subgroup
+$`\alpha_e^{-1}(a^{-1} B_{o(f)} a) = \omega_e^{-1}(b B_{t(f)} b^{-1})` of the edge group $`A_e`. -/
 structure IsFolded : Prop where
   /-- Two darts from the same vertex with equivalent labels are equal. -/
   eq_of_label : ∀ f₁ f₂ : B.graph.E, B.graph.src f₁ = B.graph.src f₂ →
@@ -466,8 +496,8 @@ structure IsFolded : Prop where
     ((B.grpSrc f).map (MulAut.conj (B.labelα f)⁻¹).toMonoidHom).comap (𝔸.α (B.typ.mapE f)) =
       ((B.grpTgt f).map (MulAut.conj (B.labelω f)).toMonoidHom).comap (𝔸.ω (B.typ.mapE f))
 
-/-- A finite `𝔸`-graph: its underlying graph is connected with finitely many darts, hence finite
-(`AGraph.IsFinite.finite_V`), and its vertex groups are finitely generated. -/
+/-- A finite {lean}`𝔸`-graph: its underlying graph is connected with finitely many darts, hence
+finite ({forward}`AGraph.IsFinite.finite_V`), and its vertex groups are finitely generated. -/
 structure IsFinite : Prop where
   /-- Finitely many darts. -/
   finite_E : Finite B.graph.E
@@ -477,8 +507,8 @@ structure IsFinite : Prop where
   fg : ∀ z, (B.grp z).FG
 
 variable {B} in
-/-- A finite `𝔸`-graph has finitely many vertices: every vertex other than the base vertex is the
-target of the last dart of a path from the base vertex. -/
+/-- A finite {lean}`𝔸`-graph has finitely many vertices: every vertex other than the base vertex is
+the target of the last dart of a path from the base vertex. -/
 theorem IsFinite.finite_V (h : B.IsFinite) : Finite B.graph.V := by
   have := h.finite_E
   refine Set.finite_univ_iff.1 (((Set.finite_range B.graph.tgt).insert B.base).subset
@@ -490,7 +520,7 @@ theorem IsFinite.finite_V (h : B.IsFinite) : Finite B.graph.V := by
   | cons _ e => exact Set.mem_insert_of_mem _ ⟨e.val, e.property.2⟩
 
 open scoped Classical in
-/-- The rank of the vertex group `B_z`, the minimal number of generators, or `0` when it is not
+/-- The rank of the vertex group $`B_z`, the minimal number of generators, or $`0` when it is not
 finitely generated. -/
 noncomputable def rankGrp (z : B.graph.V) : ℕ :=
   if h : (B.grp z).FG then @Group.rank (B.grp z) _ ((Group.fg_iff_subgroup_fg _).2 h) else 0
@@ -514,9 +544,9 @@ theorem rankGrp_congr {Γ' : SerreGraph} {𝔸' : GraphOfGroups Γ'} {v₀' : Γ
       ((isMulFG_congr e).2 ((Group.fg_iff_subgroup_fg _).2 h')))
     rw [rankGrp_of_not_fg _ h, rankGrp_of_not_fg _ h']
 
-/-- The complexity of an `𝔸`-graph: the rank `#E - #V + 1` of its underlying graph, for a finite
-connected graph with `#E` geometric edges and `#V` vertices, plus the sum of the ranks of its vertex
-groups. -/
+/-- The complexity of an {lean}`𝔸`-graph: the rank $`\#E - \#V + 1` of its underlying graph, for a
+finite connected graph with $`\#E` geometric edges and $`\#V` vertices, plus the sum of the ranks of
+its vertex groups. -/
 noncomputable def complexity : ℕ :=
   (Nat.card B.graph.GeomEdge + 1 - Nat.card B.graph.V) + ∑ᶠ z, B.rankGrp z
 
@@ -529,16 +559,16 @@ section mk
 variable (grp : ∀ z : B.graph.V, Subgroup (𝔸.vertexGroup (B.typ.mapV z)))
   (lab : ∀ f : B.graph.E, 𝔸.vertexGroup (Γ.src (B.typ.mapE f)))
 
-/-- Replacing the vertex groups of an `𝔸`-graph by isomorphic ones, and its labels by any others,
-preserves finiteness; this covers the auxiliary moves A0–A2. -/
+/-- Replacing the vertex groups of an {lean}`𝔸`-graph by isomorphic ones, and its labels by any
+others, preserves finiteness; this covers the auxiliary moves A0–A2. -/
 theorem isFinite_mk_iff (e : ∀ z, B.grp z ≃* grp z) :
     (⟨B.graph, B.typ, B.base, B.typ_base, grp, lab⟩ :
       AGraph.{u, v, w, x, u', v'} 𝔸 v₀).IsFinite ↔ B.IsFinite :=
   ⟨fun h => ⟨h.finite_E, h.connected, fun z => (isMulFG_congr (e z)).2 (h.fg z)⟩,
     fun h => ⟨h.finite_E, h.connected, fun z => (isMulFG_congr (e z)).1 (h.fg z)⟩⟩
 
-/-- Replacing the vertex groups of an `𝔸`-graph by isomorphic ones, and its labels by any others,
-preserves the complexity; this covers the auxiliary moves A0–A2. -/
+/-- Replacing the vertex groups of an {lean}`𝔸`-graph by isomorphic ones, and its labels by any
+others, preserves the complexity; this covers the auxiliary moves A0–A2. -/
 theorem complexity_mk (e : ∀ z, B.grp z ≃* grp z) :
     (⟨B.graph, B.typ, B.base, B.typ_base, grp, lab⟩ :
       AGraph.{u, v, w, x, u', v'} 𝔸 v₀).complexity = B.complexity := by
@@ -555,12 +585,13 @@ variable {P Q : Type w} {C : Type x} [Group P] [Group Q] [Group C] (f : C →* P
   (hf : Function.Injective f) (hg : Function.Injective g)
   (P₀ : Subgroup P) (Q₀ : Subgroup Q) (a : P) (b : Q)
 
-/-- The `𝔸`-graph with a single edge of label `(a, e, b)` over the graph of groups `𝔸` of an
-amalgamated product `P ∗_C Q`: its vertices `false` and `true` have the types of the vertices of
-`P` and `Q` and the groups `P₀ ≤ P` and `Q₀ ≤ Q`, its base vertex is `false`, of type `o(e)`, and
-its dart `false` has type the dart `e` from the vertex of `P` to the vertex of `Q`, with `f_α = a`
-and `f_ω = b`. The body is exposed, so that the Booleans are accepted as the vertices and the darts
-of its graph. -/
+/-- The $`\mathbb{A}`-graph with a single edge of label $`(a, e, b)` over the graph of groups
+$`\mathbb{A}` of an amalgamated product $`P *_C Q`: its vertices {name}`false` and {name}`true` have
+the types of the vertices of {lean}`P` and {lean}`Q` and the groups $`P_0 \le P` and $`Q_0 \le Q`,
+its base vertex is {name}`false`, of type $`o(e)`, and its dart {name}`false` has type the dart $`e`
+from the vertex of {lean}`P` to the vertex of {lean}`Q`, with $`f_{\alpha} = a` and
+$`f_{\omega} = b`. The body is exposed, so that the Booleans are accepted as the vertices and the
+darts of its graph. -/
 @[expose] def segment :
     AGraph.{0, 0, w, x, 0, 0} (GraphOfGroups.segment f g hf hg) (SerreGraph.segment.src false) where
   graph := SerreGraph.segment
@@ -610,8 +641,8 @@ of its graph. -/
 @[simp] theorem segment_labelω_true : (segment f g hf hg P₀ Q₀ a b).labelω true = a⁻¹ :=
   (rfl)
 
-/-- The `𝔹`-paths from the base vertex of the single edge: empty to `false`, and the dart `false`
-to `true`. -/
+/-- The $`\mathbb{B}`-paths from the base vertex of the single edge: empty to {name}`false`, and the
+dart {name}`false` to {name}`true`. -/
 private def segmentPath : ∀ u : (segment f g hf hg P₀ Q₀ a b).graph.V,
     (segment f g hf hg P₀ Q₀ a b).toGraphOfGroups.Path ⟨(segment f g hf hg P₀ Q₀ a b).base⟩ ⟨u⟩
   | false => .nil
@@ -624,7 +655,7 @@ private theorem segmentPath_true : segmentPath f g hf hg P₀ Q₀ a b true =
     Path.ofDart ((segment f g hf hg P₀ Q₀ a b).graph.dart false) :=
   rfl
 
-/-- The reverse of the dart `false` of the single edge is its dart `true`. -/
+/-- The reverse of the dart {name}`false` of the single edge is its dart {name}`true`. -/
 private theorem segment_reverse_ofDart :
     (Path.ofDart (𝔸 := (segment f g hf hg P₀ Q₀ a b).toGraphOfGroups)
       ((segment f g hf hg P₀ Q₀ a b).graph.dart false)).reverse =
@@ -635,8 +666,8 @@ private theorem segment_reverse_ofDart :
     SerreGraph.dart_val (segment f g hf hg P₀ Q₀ a b).graph true]
   exact SerreGraph.segment_rev false
 
-/-- Both dart loops `γ_{o(e)} e γ_{t(e)}⁻¹` of the single edge are homotopic to the empty
-path. -/
+/-- Both dart loops $`\gamma_{o(e)} e \gamma_{t(e)}^{-1}` of the single edge are homotopic to the
+empty path. -/
 private theorem segmentPath_loop (e : (segment f g hf hg P₀ Q₀ a b).graph.E) :
     Path.Homotopic
       (((segmentPath f g hf hg P₀ Q₀ a b ((segment f g hf hg P₀ Q₀ a b).graph.src e)).comp
@@ -652,7 +683,7 @@ private theorem segmentPath_loop (e : (segment f g hf hg P₀ Q₀ a b).graph.E)
       segmentPath_false, segmentPath_true]
     exact Path.Homotopic.comp_reverse _
 
-/-- The dart of the single edge reads its label `(a, e, b)`. -/
+/-- The dart of the single edge reads its label $`(a, e, b)`. -/
 private theorem segment_mapPath_ofDart :
     (segment f g hf hg P₀ Q₀ a b).toHom.mapPath
         (Path.ofDart ((segment f g hf hg P₀ Q₀ a b).graph.dart false)) =
@@ -665,9 +696,10 @@ private theorem segment_mapPath_ofDart :
     (SerreGraph.dart_val SerreGraph.segment false).symm
     ((MulEquiv.cast_apply _ _).trans ((cast_eq _ _).trans (segment_labelω_false ..)))
 
-/-- The single edge `(a, e, b)` between vertices with groups `P₀ ≤ P` and `Q₀ ≤ Q` represents the
-subgroup `⟨P₀, (a e b) Q₀ (a e b)⁻¹⟩` of `π₁(𝔸, v₀)`, the fundamental group (in the path model) of
-the graph of groups of the amalgamated product `P ∗_C Q`, based at the vertex of `P`. -/
+/-- The single edge $`(a, e, b)` between vertices with groups $`P_0 \le P` and $`Q_0 \le Q`
+represents the subgroup $`\langle P_0, (a e b) Q_0 (a e b)^{-1}\rangle` of
+$`\pi_1(\mathbb{A}, v_0)`, the fundamental group (in the path model) of the graph of groups of the
+amalgamated product $`P *_C Q`, based at the vertex of {lean}`P`. -/
 theorem segment_subgroup : (segment f g hf hg P₀ Q₀ a b).subgroup =
     P₀.map (π₁.vertexHom Quiver.Path.nil) ⊔
       Q₀.map (π₁.vertexHom (((Path.ofVertex a).comp
@@ -701,10 +733,10 @@ theorem segment_subgroup : (segment f g hf hg P₀ Q₀ a b).subgroup =
     rw [π₁.mk_eq_mk_iff.2 (segmentPath_loop f g hf hg P₀ Q₀ a b e), π₁.mk_nil, map_one]
     exact one_mem _
 
-/-- The single edge `(a, e, b)` is folded exactly when its vertex groups cut out the same subgroup
-`f⁻¹(a⁻¹ P₀ a) = g⁻¹(b Q₀ b⁻¹)` of the edge group `C` (Kapovich, Weidmann and Myasnikov,
-Example 4.4): its two darts issue from distinct vertices, and the condition at the dart `e⁻¹` is
-the mirror image of the condition at `e`. -/
+/-- The single edge $`(a, e, b)` is folded exactly when its vertex groups cut out the same subgroup
+$`f^{-1}(a^{-1} P_0 a) = g^{-1}(b Q_0 b^{-1})` of the edge group {lean}`C` (Kapovich, Weidmann and
+Myasnikov, Example 4.4): its two darts issue from distinct vertices, and the condition at the dart
+$`e^{-1}` is the mirror image of the condition at $`e`. -/
 theorem segment_isFolded_iff : (segment f g hf hg P₀ Q₀ a b).IsFolded ↔
     (P₀.map (MulAut.conj a⁻¹).toMonoidHom).comap f =
       (Q₀.map (MulAut.conj b).toMonoidHom).comap g := by
@@ -727,7 +759,7 @@ theorem segment_isFolded_iff : (segment f g hf hg P₀ Q₀ a b).IsFolded ↔
   rw [key, segment_α_false, segment_ω_false, segment_α_true, segment_ω_true, inv_inv]
   exact ⟨And.left, fun h => ⟨h, h.symm⟩⟩
 
-/-- The single edge is a finite `𝔸`-graph exactly when its vertex groups are finitely
+/-- The single edge is a finite $`\mathbb{A}`-graph exactly when its vertex groups are finitely
 generated. -/
 theorem segment_isFinite_iff : (segment f g hf hg P₀ Q₀ a b).IsFinite ↔ P₀.FG ∧ Q₀.FG := by
   -- The vertex groups `B_{false} = P₀` and `B_{true} = Q₀` are subgroups of the vertex groups `P`
@@ -740,7 +772,8 @@ theorem segment_isFinite_iff : (segment f g hf hg P₀ Q₀ a b).IsFinite ↔ P�
   · rintro (_ | _)
     exacts [h.1, h.2]
 
-/-- The complexity of the single edge is `rank P₀ + rank Q₀`: its underlying graph is a tree. -/
+/-- The complexity of the single edge is $`\operatorname{rank} P_0 + \operatorname{rank} Q_0`: its
+underlying graph is a tree. -/
 theorem segment_complexity [Group.FG P₀] [Group.FG Q₀] :
     (segment f g hf hg P₀ Q₀ a b).complexity = Group.rank P₀ + Group.rank Q₀ := by
   -- The underlying graph is `SerreGraph.segment`: one geometric edge and the two vertices `Bool`.

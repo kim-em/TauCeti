@@ -15,62 +15,67 @@ import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.GroupAction.Primitive.MultipleTransitivity
 import TauCeti.GroupTheory.GroupAction.Regular.MultipleTransitivity
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two cases of Burnside's theorem on doubly transitive groups
 
-Let a finite group `G` act faithfully and doubly transitively on a type `Ω` with at least two
-points. By Burnside's theorem (`Subgroup.IsMinimalNormal.isMulCommutative_or_isSimpleGroup`) the
-socle of `G` is a minimal normal subgroup, contained in every nontrivial normal subgroup, which is
-either regular and elementary abelian or a nonabelian simple group acting primitively and not
+Let a finite group $`G` act faithfully and doubly transitively on a type $`\Omega` with at least two
+points. By Burnside's theorem ({name}`Subgroup.IsMinimalNormal.isMulCommutative_or_isSimpleGroup`)
+the socle of $`G` is a minimal normal subgroup, contained in every nontrivial normal subgroup, which
+is either regular and elementary abelian or a nonabelian simple group acting primitively and not
 regularly. This file turns the two alternatives into the two classes of doubly transitive groups.
 
-* **The affine case.** The socle of `G` is commutative if and only if `G` has a nontrivial
-  commutative normal subgroup, if and only if `G` has a nontrivial solvable normal subgroup, if and
-  only if `G` has a regular normal subgroup. Then `G` is, as a permutation group, a group of affine
-  maps of a vector space of dimension `d` over the field with `p` elements, on `p ^ d` points,
-  in which the socle is the group of translations; its image is the group of all affine maps
-  with linear part in a group of linear automorphisms that carries any nonzero vector to any
-  other. This is the case of every solvable `G`, whose socle is commutative by
-  `Subgroup.isMulCommutative_socle`.
-* **The almost simple case.** Otherwise `G` is almost simple (`TauCeti.IsAlmostSimple`). Its socle
-  is then a nonabelian simple group with trivial centralizer
-  (`TauCeti.IsAlmostSimple.isSimpleGroup_socle`, `TauCeti.IsAlmostSimple.centralizer_socle_eq_bot`),
-  so conjugation embeds `G` in the automorphism group of its socle
-  (`TauCeti.IsAlmostSimple.conjNormal_injective`). The socle acts primitively and, not being
-  commutative, not freely (`Subgroup.isCancelSMul_iff_isMulCommutative_of_normal`), and so does
-  every nontrivial normal subgroup of `G`. In `Equiv.Perm Ω`, the image of `G` normalizes the image
-  of the socle (`Subgroup.normal_subgroupOf_map_range`), and conjugation embeds the normalizer of
-  the image of the socle in the automorphism group of that image.
+* *The affine case.* The socle of $`G` is commutative if and only if $`G` has a nontrivial
+  commutative normal subgroup, if and only if $`G` has a nontrivial solvable normal subgroup, if and
+  only if $`G` has a regular normal subgroup. Then $`G` is, as a permutation group, a group of
+  affine maps of a vector space of dimension $`d` over the field with $`p` elements, on $`p^d`
+  points, in which the socle is the group of translations; its image is the group of all affine maps
+  with linear part in a group of linear automorphisms that carries any nonzero vector to any other.
+  This is the case of every solvable $`G`, whose socle is commutative by
+  {name}`Subgroup.isMulCommutative_socle`.
+* *The almost simple case.* Otherwise $`G` is almost simple ({name}`TauCeti.IsAlmostSimple`). Its
+  socle is then a nonabelian simple group with trivial centralizer
+  ({name}`TauCeti.IsAlmostSimple.isSimpleGroup_socle`,
+  {name}`TauCeti.IsAlmostSimple.centralizer_socle_eq_bot`), so conjugation embeds $`G` in the
+  automorphism group of its socle ({name}`TauCeti.IsAlmostSimple.conjNormal_injective`). The socle
+  acts primitively and, not being commutative, not freely
+  ({name}`Subgroup.isCancelSMul_iff_isMulCommutative_of_normal`), and so does every nontrivial
+  normal subgroup of $`G`. In {forward_lean}`Equiv.Perm Ω`, the image of $`G` normalizes the image
+  of the socle ({name}`Subgroup.normal_subgroupOf_map_range`), and conjugation embeds the normalizer
+  of the image of the socle in the automorphism group of that image.
 
 The two cases exclude one another, since the socle of an almost simple group is not commutative:
-`G` is almost simple exactly when its socle is not commutative.
+$`G` is almost simple exactly when its socle is not commutative.
 
 ## Main results
 
-* `Subgroup.isMulCommutative_socle_tfae`: the four conditions defining the affine case are
+* {forward}`Subgroup.isMulCommutative_socle_tfae`: the four conditions defining the affine case are
   equivalent.
-* `Subgroup.exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isMulCommutative`: a nontrivial
-  commutative normal subgroup makes `G` a group of affine maps, with the socle as the translations.
-* `Subgroup.exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isSolvable`: the same for a
-  solvable group `G`.
-* `TauCeti.isAlmostSimple_iff_not_isMulCommutative_socle_of_isMultiplyPretransitive_two`: `G` is
-  almost simple exactly when its socle is not commutative.
-* `Subgroup.isPreprimitive_of_normal_of_not_isMulCommutative_socle`: in the almost simple case,
-  every nontrivial normal subgroup, the socle in particular, acts primitively.
-* `Subgroup.normalizerMonoidHom_map_toPermHom_socle_injective`: in the almost simple case,
-  conjugation embeds the normalizer in `Equiv.Perm Ω` of the image of the socle in the automorphism
-  group of that image.
+* {forward}`Subgroup.exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isMulCommutative`: a
+  nontrivial commutative normal subgroup makes $`G` a group of affine maps, with the socle as the
+  translations.
+* {forward}`Subgroup.exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isSolvable`: the same for
+  a solvable group $`G`.
+* {forward}`TauCeti.isAlmostSimple_iff_not_isMulCommutative_socle_of_isMultiplyPretransitive_two`:
+  $`G` is almost simple exactly when its socle is not commutative.
+* {forward}`Subgroup.isPreprimitive_of_normal_of_not_isMulCommutative_socle`: in the almost simple
+  case, every nontrivial normal subgroup, the socle in particular, acts primitively.
+* {forward}`Subgroup.normalizerMonoidHom_map_toPermHom_socle_injective`: in the almost simple case,
+  conjugation embeds the normalizer in {forward_lean}`Equiv.Perm Ω` of the image of the socle in the
+  automorphism group of that image.
 
 ## References
 
-* W. Burnside, *Theory of Groups of Finite Order*, 2nd ed., Cambridge University Press, 1911,
+* W. Burnside, _Theory of Groups of Finite Order_, 2nd ed., Cambridge University Press, 1911,
   §154.
-* P. J. Cameron, *Finite permutation groups and finite simple groups*, Bull. London Math. Soc. 13
+* P. J. Cameron, _Finite permutation groups and finite simple groups_, Bull. London Math. Soc. 13
   (1981), 1-22, Proposition 5.2.
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, Theorem 4.3.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Theorem 4.1B.
 -/
 
@@ -86,8 +91,8 @@ variable {G : Type*} {Ω : Type u} [Group G] [MulAction G Ω] [Finite G] [Faithf
   [IsMultiplyPretransitive G Ω 2]
 
 omit [Finite G] [IsMultiplyPretransitive G Ω 2] in
-/-- If the socle of a group `G` acting faithfully on `Ω` is not commutative, then `Ω` has at least
-two points. -/
+/-- If the socle of a group {lean}`G` acting faithfully on {lean}`Ω` is not commutative, then
+{lean}`Ω` has at least two points. -/
 private theorem nontrivial_of_not_isMulCommutative_socle (h : ¬IsMulCommutative (socle G)) :
     Nontrivial Ω := by
   refine not_subsingleton_iff_nontrivial.mp fun _ ↦ h ?_
@@ -95,10 +100,11 @@ private theorem nontrivial_of_not_isMulCommutative_socle (h : ¬IsMulCommutative
   infer_instance
 
 variable (Ω) in
-/-- **The affine case of Burnside's theorem.** Let a finite group `G` act faithfully and doubly
-transitively on a type `Ω` with at least two points. The following are equivalent:
-the socle of `G` is commutative; `G` has a nontrivial commutative normal subgroup; `G` has a
-nontrivial solvable normal subgroup; `G` has a normal subgroup acting regularly on `Ω`. -/
+/-- *The affine case of Burnside's theorem.* Let a finite group {lean}`G` act faithfully and doubly
+transitively on a type {lean}`Ω` with at least two points. The following are equivalent: the socle
+of {lean}`G` is commutative; {lean}`G` has a nontrivial commutative normal subgroup; {lean}`G` has a
+nontrivial solvable normal subgroup; {lean}`G` has a normal subgroup acting regularly on {lean}`Ω`.
+-/
 theorem isMulCommutative_socle_tfae [Nontrivial Ω] :
     [IsMulCommutative (socle G),
       ∃ M : Subgroup G, M.Normal ∧ M ≠ ⊥ ∧ IsMulCommutative M,
@@ -134,14 +140,16 @@ theorem isMulCommutative_socle_tfae [Nontrivial Ω] :
     · exact absurd h hnc
   tfae_finish
 
-/-- **Doubly transitive groups with a nontrivial commutative normal subgroup are affine.** Let a
-finite group `G` act faithfully and doubly transitively on `Ω`, and let `M` be a nontrivial
-commutative normal subgroup of `G`. Then there are a prime `p`, a vector space `V` over `ZMod p`
-in the universe of `Ω` with `p ^ Module.finrank (ZMod p) V` elements, a bijection `f : Ω ≃ V` and
-an injective homomorphism `φ` from `G` to the affine automorphisms of `V` such that `f` carries
-the action of `g` to `φ g` and `φ` maps the socle of `G` onto the group of all translations. The
-image of `φ` is the group of all affine automorphisms of `V` with linear part in a group `H` of
-linear automorphisms, which carries any nonzero vector to any other. -/
+/-- *Doubly transitive groups with a nontrivial commutative normal subgroup are affine.* Let a
+finite group {lean}`G` act faithfully and doubly transitively on {lean}`Ω`, and let {lean}`M` be a
+nontrivial commutative normal subgroup of {lean}`G`. Then there are a prime $`p`, a vector space
+$`V` over {forward_lean}`ZMod p` in the universe of {lean}`Ω` with
+$`p^{\operatorname{finrank}(\operatorname{ZMod}(p), V)}` elements, a bijection
+$`f : \Omega \simeq V` and an injective homomorphism $`\varphi` from {lean}`G` to the affine
+automorphisms of $`V` such that $`f` carries the action of $`g` to $`\varphi g` and $`\varphi` maps
+the socle of {lean}`G` onto the group of all translations. The image of $`\varphi` is the group of
+all affine automorphisms of $`V` with linear part in a group $`H` of linear automorphisms, which
+carries any nonzero vector to any other. -/
 theorem exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isMulCommutative
     (M : Subgroup G) [M.Normal] [IsMulCommutative M] (hM : M ≠ ⊥) :
     ∃ p : ℕ, p.Prime ∧ ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
@@ -166,13 +174,15 @@ theorem exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isMulCommutative
   · exact (socle G).exists_affineEquiv_map_eq_range_constVAddHom_of_isMultiplyPretransitive_two
   · exact absurd hc hnc
 
-/-- **Solvable doubly transitive groups are affine.** Let a finite solvable group `G` act
-faithfully and doubly transitively on a nonempty type `Ω`. Then there are a prime `p`, a vector
-space `V` over `ZMod p` in the universe of `Ω` with `p ^ Module.finrank (ZMod p) V` elements, a
-bijection `f : Ω ≃ V` and an injective homomorphism `φ` from `G` to the affine automorphisms of `V`
-such that `f` carries the action of `g` to `φ g` and `φ` maps the socle of `G` onto the group of
-all translations. The image of `φ` is the group of all affine automorphisms of `V` with linear part
-in a group `H` of linear automorphisms, which carries any nonzero vector to any other. -/
+/-- *Solvable doubly transitive groups are affine.* Let a finite solvable group {lean}`G` act
+faithfully and doubly transitively on a nonempty type {lean}`Ω`. Then there are a prime $`p`, a
+vector space $`V` over {forward_lean}`ZMod p` in the universe of {lean}`Ω` with
+$`p^{\operatorname{finrank}(\operatorname{ZMod}(p), V)}` elements, a bijection
+$`f : \Omega \simeq V` and an injective homomorphism $`\varphi` from {lean}`G` to the affine
+automorphisms of $`V` such that $`f` carries the action of $`g` to $`\varphi g` and $`\varphi` maps
+the socle of {lean}`G` onto the group of all translations. The image of $`\varphi` is the group of
+all affine automorphisms of $`V` with linear part in a group $`H` of linear automorphisms, which
+carries any nonzero vector to any other. -/
 theorem exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isSolvable [Group.IsSolvable G]
     [Nonempty Ω] :
     ∃ p : ℕ, p.Prime ∧ ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
@@ -191,8 +201,9 @@ theorem exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isSolvable [Group.
   · exact exists_affineEquiv_map_socle_eq_range_constVAddHom_of_isMulCommutative (socle G)
       (isMinimalNormal_socle_of_isMultiplyPretransitive_two (G := G) Ω).ne_bot
 
-/-- **The socle in the almost simple case.** Let a finite group `G` act faithfully and doubly
-transitively on `Ω`. If the socle of `G` is not commutative, it acts primitively on `Ω`. -/
+/-- *The socle in the almost simple case.* Let a finite group {lean}`G` act faithfully and doubly
+transitively on {lean}`Ω`. If the socle of {lean}`G` is not commutative, it acts primitively on
+{lean}`Ω`. -/
 theorem isPreprimitive_socle_of_not_isMulCommutative (h : ¬IsMulCommutative (socle G)) :
     IsPreprimitive (socle G) Ω := by
   have := nontrivial_of_not_isMulCommutative_socle (Ω := Ω) h
@@ -201,19 +212,20 @@ theorem isPreprimitive_socle_of_not_isMulCommutative (h : ¬IsMulCommutative (so
   · exact absurd hc h
   · exact hprim
 
-/-- **Normal subgroups in the almost simple case.** Let a finite group `G` act faithfully and
-doubly transitively on `Ω`. If the socle of `G` is not commutative, every nontrivial normal
-subgroup of `G` acts primitively on `Ω`. -/
+/-- *Normal subgroups in the almost simple case.* Let a finite group {lean}`G` act faithfully and
+doubly transitively on {lean}`Ω`. If the socle of {lean}`G` is not commutative, every nontrivial
+normal subgroup of {lean}`G` acts primitively on {lean}`Ω`. -/
 theorem isPreprimitive_of_normal_of_not_isMulCommutative_socle
     (h : ¬IsMulCommutative (socle G)) (M : Subgroup G) [M.Normal] (hM : M ≠ ⊥) :
     IsPreprimitive M Ω :=
   have := isPreprimitive_socle_of_not_isMulCommutative (Ω := Ω) h
   .of_le (socle_le_of_normal_of_isMultiplyPretransitive_two Ω M hM)
 
-/-- **The normalizer of the socle in the symmetric group.** Let a finite group `G` act faithfully
-and doubly transitively on `Ω`. If the socle of `G` is not commutative, conjugation embeds the
-normalizer in `Equiv.Perm Ω` of the image of the socle in the automorphism group of that image:
-the image acts primitively and not freely, so its centralizer in `Equiv.Perm Ω` is trivial. -/
+/-- *The normalizer of the socle in the symmetric group.* Let a finite group {lean}`G` act
+faithfully and doubly transitively on {lean}`Ω`. If the socle of {lean}`G` is not commutative,
+conjugation embeds the normalizer in {lean}`Equiv.Perm Ω` of the image of the socle in the
+automorphism group of that image: the image acts primitively and not freely, so its centralizer in
+{lean}`Equiv.Perm Ω` is trivial. -/
 theorem normalizerMonoidHom_map_toPermHom_socle_injective (h : ¬IsMulCommutative (socle G)) :
     Function.Injective ((socle G).map (toPermHom G Ω)).normalizerMonoidHom := by
   have := isPreprimitive_socle_of_not_isMulCommutative (Ω := Ω) h
@@ -232,10 +244,11 @@ namespace TauCeti
 variable {G Ω : Type*} [Group G] [MulAction G Ω]
 
 variable (Ω) in
-/-- **The almost simple case of Burnside's theorem.** A finite group `G` acting faithfully and
-doubly transitively on a type `Ω` is almost simple if and only if its socle is not commutative.
-So exactly one of the two cases holds: the socle of `G` is commutative and `G` is affine
-(`Subgroup.isMulCommutative_socle_tfae`), or `G` is almost simple. -/
+/-- *The almost simple case of Burnside's theorem.* A finite group {lean}`G` acting faithfully and
+doubly transitively on a type {lean}`Ω` is almost simple if and only if its socle is not
+commutative. So exactly one of the two cases holds: the socle of {lean}`G` is commutative and
+{lean}`G` is affine ({name}`Subgroup.isMulCommutative_socle_tfae`), or {lean}`G` is almost simple.
+-/
 theorem isAlmostSimple_iff_not_isMulCommutative_socle_of_isMultiplyPretransitive_two [Finite G]
     [FaithfulSMul G Ω] [IsMultiplyPretransitive G Ω 2] :
     IsAlmostSimple G ↔ ¬IsMulCommutative (socle G) := by

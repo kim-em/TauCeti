@@ -10,43 +10,47 @@ public import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Index.Quotient
 import TauCeti.GroupTheory.Coset.Fiber
 import Mathlib.Data.Rat.Cast.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of a composite
 
-For homomorphisms `f : A →* B` and `g : B →* C` of arbitrary groups, this file proves the
-cross-multiplied index identity
+For homomorphisms $`f \colon A \to B` and $`g \colon B \to C` of arbitrary groups, this file proves
+the cross-multiplied index identity
 
-`[C : gf(A)] · #ker(f) · #ker(g) = [C : g(B)] · [B : f(A)] · #ker(g ∘ f)`,
+$`[C : gf(A)] \cdot \#\ker(f) \cdot \#\ker(g) = [C : g(B)] \cdot [B : f(A)] \cdot \#\ker(g \circ f)`,
 
-where `[B : f(A)]` is the cardinality of the coset space `B ⧸ f(A)`. It needs no finiteness
-hypothesis: infinite orders and indices are read as `0`, and either both sides are `0` or all six
+where $`[B : f(A)]` is the cardinality of the coset space $`B / f(A)`. It needs no finiteness
+hypothesis: infinite orders and indices are read as $`0`, and either both sides are $`0` or all six
 quantities are finite. The images need not be normal.
 
-When the kernels and indices are finite, write `z(f) = [B : f(A)] / #ker(f)`. Dividing out gives
-`z(g ∘ f) = z(g) · z(f)`. For abelian groups the indices are the orders of the cokernels, and this
-is the count along the kernel–cokernel exact sequence
+When the kernels and indices are finite, write $`z(f) = [B : f(A)] / \#\ker(f)`. Dividing out gives
+$`z(g \circ f) = z(g) \cdot z(f)`. For abelian groups the indices are the orders of the cokernels,
+and this is the count along the kernel–cokernel exact sequence
 
-`0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0`.
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`.
 
-For an isogeny `φ : E → E'` with dual `φ̂`, the composite `φ̂ ∘ φ` is multiplication by `deg φ`,
-so on the points over a field this gives `z([deg φ]) = z(φ̂) · z(φ)` whenever the kernels and
+For an isogeny $`\varphi : E \to E'` with dual $`\hat{\varphi}`, the composite
+$`\hat{\varphi} \circ \varphi` is multiplication by $`\deg \varphi`, so on the points over a field
+this gives $`z([\deg \varphi]) = z(\hat{\varphi}) \cdot z(\varphi)` whenever the kernels and
 cokernels involved are finite. Ratios of this kind over local fields are the local factors in
 Cassels' proof that the Birch–Swinnerton-Dyer quotient is an isogeny invariant.
 
 ## Main results
 
-* `MonoidHom.index_range_comp_mul_card_ker_mul_card_ker` and its additive form
-  `AddMonoidHom.index_range_comp_mul_card_ker_mul_card_ker`: the cross-multiplied index identity
-  for a composite.
-* `MonoidHom.index_range_div_card_ker_comp` and its additive form: multiplicativity of the
+* {forward}`MonoidHom.index_range_comp_mul_card_ker_mul_card_ker` and its additive form
+  {forward}`AddMonoidHom.index_range_comp_mul_card_ker_mul_card_ker`: the cross-multiplied index
+  identity for a composite.
+* {forward}`MonoidHom.index_range_div_card_ker_comp` and its additive form: multiplicativity of the
   rational ratio when the kernels are finite.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I.7.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I.7.
 -/
 
 public section
@@ -55,12 +59,13 @@ namespace MonoidHom
 
 variable {A B C : Type*} [Group A] [Group B] [Group C]
 
-/-- **The index identity for a composite**: for `f : A →* B` and `g : B →* C`,
-`[C : gf(A)] · #ker(f) · #ker(g) = [C : g(B)] · [B : f(A)] · #ker(g ∘ f)`, with subgroup indices
-counting cosets. No finiteness is required: infinite orders and indices are read as `0`. When all
-of them are finite, this says `[B : f(A)] / #ker(f)` is multiplicative along the composite. -/
+/-- *The index identity for a composite*: for {lean}`f : A →* B` and {lean}`g : B →* C`,
+$`[C : gf(A)] \cdot \#\ker(f) \cdot \#\ker(g) = [C : g(B)] \cdot [B : f(A)] \cdot \#\ker(g \circ f)`,
+with subgroup indices counting cosets. No finiteness is required: infinite orders and indices are
+read as $`0`. When all of them are finite, this says $`[B : f(A)] / \#\ker(f)` is multiplicative
+along the composite. -/
 @[to_additive AddMonoidHom.index_range_comp_mul_card_ker_mul_card_ker
-  /-- **The index identity for a composite**: for `f : A →+ B` and `g : B →+ C`,
+  /-- *The index identity for a composite*: for `f : A →+ B` and `g : B →+ C`,
   `[C : gf(A)] · #ker(f) · #ker(g) = [C : g(B)] · [B : f(A)] · #ker(g ∘ f)`, with subgroup
   indices counting cosets. No finiteness is required: infinite orders and indices are read as
   `0`. When all of them are finite, this says `[B : f(A)] / #ker(f)` is multiplicative along the
@@ -79,7 +84,7 @@ theorem index_range_comp_mul_card_ker_mul_card_ker (f : A →* B) (g : B →* C)
   rw [hrange, mul_assoc g.range.index, hker]
   ac_rfl
 
-/-- The rational index/kernel ratio `[B : f(A)] / #ker(f)` is multiplicative under composition
+/-- The rational index/kernel ratio $`[B : f(A)] / \#\ker(f)` is multiplicative under composition
 when the kernels are finite. No finiteness of the indices is needed: an infinite index is read
 as zero. -/
 @[to_additive AddMonoidHom.index_range_div_card_ker_comp

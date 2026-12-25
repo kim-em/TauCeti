@@ -9,47 +9,53 @@ public import Mathlib.GroupTheory.GroupAction.Period
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.RingTheory.Int.Basic
 import TauCeti.Algebra.Group.Action.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of prime-power order commuting with an element of prime order
 
-Let a group `G` act on a set `X`, let `c` be an element of `G` with `c ^ p = 1` for a prime `p`,
-and let `h` be an element of `p`-power order that commutes with `c`. This file gives a criterion,
-in terms of a relation on `X` preserved by `h` and `c`, for `h` to be a power of `c`. Its use is to
-show that a subgroup of order `p` of a permutation group is a Sylow subgroup, without computing the
-order of the group: by `TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers` it is enough that
-the elements of `p`-power order commuting with a generator `c` are powers of `c`.
+Let a group $`G` act on a set $`X`, let $`c` be an element of $`G` with $`c^p = 1` for a prime $`p`,
+and let $`h` be an element of $`p`-power order that commutes with $`c`. This file gives a criterion,
+in terms of a relation on $`X` preserved by $`h` and $`c`, for $`h` to be a power of $`c`. Its use
+is to show that a subgroup of order $`p` of a permutation group is a Sylow subgroup, without
+computing the order of the group: by
+{name (scope := "TauCeti.GroupTheory.Sylow.Basic")}`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`
+it is enough that the elements of $`p`-power order commuting with a generator $`c` are powers of
+$`c`.
 
 The criterion has two steps.
 
-* *Orbits.* Since `h` commutes with `c`, it permutes the orbits of `c`. If a finite set `T` is
-  mapped into itself by `h` and by `c` and has fewer than `p ^ 2` points, then `h` maps every
-  point `y` of `T` that `c` does not fix into the orbit of `y` under `c`
-  (`Commute.exists_smul_eq_pow_smul_of_ncard_lt`): otherwise the points `c ^ j • h ^ i • y` with
-  `i, j < p` would be `p ^ 2` distinct points of `T`. The sets `T` are in practice the fibres of a
-  function invariant under `h` and `c`.
-* *Shifts.* If `h • y = c ^ j • y` and `h` maps the orbit of `z` to itself, and if the orbit of
-  `z` contains a point related to `y` and a point not related to `y`, then `h • z = c ^ j • z`
-  (`Commute.smul_eq_pow_smul_of_rel`): the set of the exponents `i` with `c ^ i • z` related to `y`
-  is invariant under the translation by the difference of the two shifts and by `p`, and it is
-  neither empty nor everything.
+* _Orbits._ Since $`h` commutes with $`c`, it permutes the orbits of $`c`. If a finite set $`T` is
+  mapped into itself by $`h` and by $`c` and has fewer than $`p^2` points, then $`h` maps every
+  point $`y` of $`T` that $`c` does not fix into the orbit of $`y` under $`c`
+  ({forward}`Commute.exists_smul_eq_pow_smul_of_ncard_lt`): otherwise the points
+  $`c^j \cdot h^i \cdot y` with $`i, j < p` would be $`p^2` distinct points of $`T`. The sets $`T`
+  are in practice the fibres of a function invariant under $`h` and $`c`.
+* _Shifts._ If $`h \cdot y = c^j \cdot y` and $`h` maps the orbit of $`z` to itself, and if the
+  orbit of $`z` contains a point related to $`y` and a point not related to $`y`, then
+  $`h \cdot z = c^j \cdot z` ({forward}`Commute.smul_eq_pow_smul_of_rel`): the set of the exponents
+  $`i` with $`c^i \cdot z` related to $`y` is invariant under the translation by the difference of
+  the two shifts and by $`p`, and it is neither empty nor everything.
 
-So, when `h` maps every orbit of `c` to itself and a point is joined to every other by a chain of
-such pairs `y`, `z`, the element `h` acts as a single power of `c`
-(`Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen`), and it is that power when the action
-is faithful (`Commute.mem_zpowers_of_reflTransGen`).
+So, when $`h` maps every orbit of $`c` to itself and a point is joined to every other by a chain of
+such pairs $`y`, $`z`, the element $`h` acts as a single power of $`c`
+({forward}`Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen`), and it is that power when the
+action is faithful ({forward}`Commute.mem_zpowers_of_reflTransGen`).
 
 ## Main results
 
-* `Commute.exists_smul_eq_pow_smul_of_pow_smul_eq`: if `h ^ N = 1` and a power of `h` with
-  exponent prime to `N` maps a point into its orbit under `c`, then so does `h`.
-* `Commute.exists_smul_eq_pow_smul_of_ncard_lt`: an element of `p`-power order commuting with `c`
-  preserves the orbits of `c` in an invariant set with fewer than `p ^ 2` points.
-* `Commute.smul_eq_pow_smul_of_rel`: the shift of such an element along an orbit of `c` is the
-  same on two orbits joined by a relation that is not constant along one of them.
-* `Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen`: an element that preserves the orbits
-  of `c` and a relation connecting them acts as a power of `c`.
-* `Commute.mem_zpowers_of_reflTransGen`: in a faithful action, such an element is a power of `c`.
+* {forward}`Commute.exists_smul_eq_pow_smul_of_pow_smul_eq`: if $`h^N = 1` and a power of $`h` with
+  exponent prime to $`N` maps a point into its orbit under $`c`, then so does $`h`.
+* {forward}`Commute.exists_smul_eq_pow_smul_of_ncard_lt`: an element of $`p`-power order commuting
+  with $`c` preserves the orbits of $`c` in an invariant set with fewer than $`p^2` points.
+* {forward}`Commute.smul_eq_pow_smul_of_rel`: the shift of such an element along an orbit of $`c` is
+  the same on two orbits joined by a relation that is not constant along one of them.
+* {forward}`Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen`: an element that preserves the
+  orbits of $`c` and a relation connecting them acts as a power of $`c`.
+* {forward}`Commute.mem_zpowers_of_reflTransGen`: in a faithful action, such an element is a power
+  of $`c`.
 -/
 
 public section
@@ -62,8 +68,9 @@ section Monoid
 
 variable {M X : Type*} [Monoid M] [MulAction M X] {h c : M}
 
-/-- Let `h` commute with `c`, with `h ^ N = 1`. If a power `h ^ d` with `d` prime to `N` maps a
-point `y` into its orbit under the powers of `c`, then so does `h`: it is a power of `h ^ d`. -/
+/-- Let {lean}`h` commute with {lean}`c`, with $`h^N = 1`. If a power $`h^d` with {lean}`d` prime to
+{lean}`N` maps a point {lean}`y` into its orbit under the powers of {lean}`c`, then so does
+{lean}`h`: it is a power of $`h^d`. -/
 theorem exists_smul_eq_pow_smul_of_pow_smul_eq (hhc : Commute h c) {N d : ℕ} (hh : h ^ N = 1)
     (hd : d.Coprime N) {e : ℕ} {y : X} (hde : h ^ d • y = c ^ e • y) :
     ∃ j : ℕ, h • y = c ^ j • y := by
@@ -81,9 +88,10 @@ end Monoid
 
 variable {G X : Type*} [Group G] [MulAction G X] {p : ℕ} {h c : G}
 
-/-- Let `h` commute with `c`, with `h ^ p ^ n = 1` and `c ^ p = 1` for a prime `p`. If a finite
-set `T` with fewer than `p ^ 2` points is mapped into itself by `h` and by `c`, then `h` maps
-every point of `T` that `c` does not fix into its orbit under the powers of `c`. -/
+/-- Let {lean}`h` commute with {lean}`c`, with $`h^{p^n} = 1` and $`c^p = 1` for a prime {lean}`p`.
+If a finite set {lean}`T` with fewer than $`p^2` points is mapped into itself by {lean}`h` and by
+{lean}`c`, then {lean}`h` maps every point of {lean}`T` that {lean}`c` does not fix into its orbit
+under the powers of {lean}`c`. -/
 theorem exists_smul_eq_pow_smul_of_ncard_lt (hhc : Commute h c) (hp : p.Prime) {n : ℕ}
     (hh : h ^ p ^ n = 1) (hc : c ^ p = 1) {T : Set X} (hT : T.Finite)
     (hTh : ∀ x ∈ T, h • x ∈ T) (hTc : ∀ x ∈ T, c • x ∈ T) (hcard : T.ncard < p ^ 2) {y : X}
@@ -133,10 +141,11 @@ theorem exists_smul_eq_pow_smul_of_ncard_lt (hhc : Commute h c) (hp : p.Prime) {
     at hle
   nlinarith
 
-/-- Let `h` commute with `c`, with `c ^ p = 1` for a prime `p`, and let `R` be a relation
-preserved by `h` and by `c`. If `h • y = c ^ j • y` and `h • z = c ^ k • z`, and if the orbit of `z`
-under the powers of `c` contains a point related to `y` and a point not related to `y`, then
-`h • z = c ^ j • z`: the element `h` shifts the orbits of `y` and of `z` alike. -/
+/-- Let {lean}`h` commute with {lean}`c`, with $`c^p = 1` for a prime {lean}`p`, and let {lean}`R`
+be a relation preserved by {lean}`h` and by {lean}`c`. If $`h \cdot y = c^j \cdot y` and
+$`h \cdot z = c^k \cdot z`, and if the orbit of {lean}`z` under the powers of {lean}`c` contains a
+point related to {lean}`y` and a point not related to {lean}`y`, then $`h \cdot z = c^j \cdot z`:
+the element {lean}`h` shifts the orbits of {lean}`y` and of {lean}`z` alike. -/
 theorem smul_eq_pow_smul_of_rel (hhc : Commute h c) (hp : p.Prime) (hc : c ^ p = 1)
     {R : X → X → Prop} (hRh : ∀ x y, R (h • x) (h • y) ↔ R x y)
     (hRc : ∀ x y, R (c • x) (c • y) ↔ R x y) {y z : X} {j k : ℕ} (hy : h • y = c ^ j • y)
@@ -173,11 +182,11 @@ theorem smul_eq_pow_smul_of_rel (hhc : Commute h c) (hp : p.Prime) (hc : c ^ p =
     rw [hF0] at h4 h5
     exact absurd h4 h5
 
-/-- Let `h` commute with `c`, with `c ^ p = 1` for a prime `p`, and let `R` be a relation
-preserved by `h` and by `c`. Suppose that `h` maps every point into its orbit under the powers of
-`c`, and that a point `x₀` is joined to every point by steps from `y` to `z` for which the orbit
-of `z` contains a point related to `y` and a point not related to `y`. Then `h` acts as a power of
-`c`. -/
+/-- Let {lean}`h` commute with {lean}`c`, with $`c^p = 1` for a prime {lean}`p`, and let {lean}`R`
+be a relation preserved by {lean}`h` and by {lean}`c`. Suppose that {lean}`h` maps every point into
+its orbit under the powers of {lean}`c`, and that a point {lean}`x₀` is joined to every point by
+steps from $`y` to $`z` for which the orbit of $`z` contains a point related to $`y` and a point not
+related to $`y`. Then {lean}`h` acts as a power of {lean}`c`. -/
 theorem exists_forall_smul_eq_pow_smul_of_reflTransGen (hhc : Commute h c) (hp : p.Prime)
     (hc : c ^ p = 1) {R : X → X → Prop} (hRh : ∀ x y, R (h • x) (h • y) ↔ R x y)
     (hRc : ∀ x y, R (c • x) (c • y) ↔ R x y) (horb : ∀ z : X, ∃ k : ℕ, h • z = c ^ k • z)
@@ -194,8 +203,8 @@ theorem exists_forall_smul_eq_pow_smul_of_reflTransGen (hhc : Commute h c) (hp :
     obtain ⟨k, hk⟩ := horb z
     exact hhc.smul_eq_pow_smul_of_rel hp hc hRh hRc ih hk h1 h2
 
-/-- In a faithful action, an element `h` as in
-`Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen` is a power of `c`. -/
+/-- In a faithful action, an element {lean}`h` as in
+{name}`Commute.exists_forall_smul_eq_pow_smul_of_reflTransGen` is a power of {lean}`c`. -/
 theorem mem_zpowers_of_reflTransGen [FaithfulSMul G X] (hhc : Commute h c) (hp : p.Prime)
     (hc : c ^ p = 1) {R : X → X → Prop} (hRh : ∀ x y, R (h • x) (h • y) ↔ R x y)
     (hRc : ∀ x y, R (c • x) (c • y) ↔ R x y) (horb : ∀ z : X, ∃ k : ℕ, h • z = c ^ k • z)

@@ -9,23 +9,29 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoria
 public import TauCeti.GroupTheory.GroupExtension.Cohomology
 public import TauCeti.RepresentationTheory.Rep.OfMulDistribMulAction
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of the pullback of a factor set
 
-Let `f : G' →* G` be a homomorphism and let `M` carry actions of `G` and `G'` with
-`g' • m = f g' • m`. A factor set `α` of `G` with values in `M` pulls back to the factor set
-`(g'₁, g'₂) ↦ α (f g'₁, f g'₂)` of `G'` (`TauCeti.FactorSet.comap`, defined with the twisted
-products in `TauCeti/GroupTheory/GroupExtension/Of/FactorSet.lean`). On cohomology classes this is
-Mathlib's map `groupCohomology.map f φ 2 : H²(G, M) → H²(G', M)`, for the identity of `M` read as
-the morphism of representations `φ = TauCeti.Rep.resOfMulDistribMulActionHom f hf` from the
-restriction along `f` of the `G`-module `M` to the `G'`-module `M`
-(`TauCeti.FactorSet.cohomologyClass_comap`).
+Let $`f : G' \to G` be a homomorphism and let $`M` carry actions of $`G` and $`G'` with
+$`g' \cdot m = f g' \cdot m`. A factor set $`\alpha` of $`G` with values in $`M` pulls back to the
+factor set $`(g'_1, g'_2) \mapsto \alpha(f(g'_1), f(g'_2))` of $`G'`
+({name}`TauCeti.FactorSet.comap`, defined with the twisted products in
+{module}`TauCeti.GroupTheory.GroupExtension.Of.FactorSet`). On cohomology classes this is Mathlib's
+map {name}`groupCohomology.map` applied to $`f`, $`\varphi` and $`2`, of type
+$`H^2(G, M) \to H^2(G', M)`, for the identity of $`M` read as the morphism
+of representations $`\varphi` = {name}`TauCeti.Rep.resOfMulDistribMulActionHom` applied to
+$`f` and $`hf` from the restriction along $`f` of the $`G`-module $`M` to the $`G'`-module $`M`
+({forward}`TauCeti.FactorSet.cohomologyClass_comap`).
 
 ## Main results
 
-* `TauCeti.FactorSet.cohomologyClass_comap`: **the class of the pullback is the image of the class
-  under `groupCohomology.map f (TauCeti.Rep.resOfMulDistribMulActionHom f hf) 2`.**
+* {forward}`TauCeti.FactorSet.cohomologyClass_comap`: *the class of the pullback is the image of the
+  class under {name}`groupCohomology.map` applied to $`f`, to
+  {name}`TauCeti.Rep.resOfMulDistribMulActionHom` of $`f` and $`hf`, and to $`2`.*
 -/
 
 public section
@@ -39,8 +45,9 @@ namespace FactorSet
 variable {G G' M : Type} [Group G] [Group G'] [CommGroup M] [MulDistribMulAction G M]
   [MulDistribMulAction G' M] (f : G' →* G) (hf : ∀ (g : G') (m : M), g • m = f g • m)
 
-/-- **Naturality of the class of a factor set**: the class of the pullback of `α` along `f` is the
-image of the class of `α` under the map `H²(G, M) → H²(G', M)` induced by `f`. -/
+/-- *Naturality of the class of a factor set*: the class of the pullback of {lean}`α` along
+{lean}`f` is the image of the class of {lean}`α` under the map $`H^2(G, M) \to H^2(G', M)` induced
+by {lean}`f`. -/
 theorem cohomologyClass_comap (α : FactorSet G M) :
     (α.comap f hf).cohomologyClass =
       groupCohomology.map f (Rep.resOfMulDistribMulActionHom f hf) 2 α.cohomologyClass := by

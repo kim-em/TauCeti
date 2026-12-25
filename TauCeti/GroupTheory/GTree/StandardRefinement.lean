@@ -7,48 +7,52 @@ module
 
 public import TauCeti.GroupTheory.GTree.JSJ
 public import TauCeti.GroupTheory.GTree.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard refinements of group actions on trees
 
-Let `T₁` and `T₂` be `G`-trees. Equivariant maps between trees are given on vertices.
+Let $`T_1` and $`T_2` be $`G`-trees. Equivariant maps between trees are given on vertices.
 
-A `G`-tree `T` is a *standard refinement of `T₁` dominating `T₂`* when there are a collapse map
-`p : T → T₁` and an equivariant map `f : T → T₂` whose restriction to every fibre `p⁻¹(v)` is an
-embedding of trees: it is injective on the vertices of the fibre and sends each dart joining two
-of them to a dart of `T₂`. A tree is a standard refinement of itself dominating every tree it
-dominates, and of every tree it refines, dominating itself; in particular, it is a standard
-refinement of each of its collapses, dominating itself.
+A $`G`-tree $`T` is a _standard refinement of $`T_1` dominating $`T_2`_ when there are a collapse
+map $`p : T \to T_1` and an equivariant map $`f : T \to T_2` whose restriction to every fibre
+$`p^{-1}(v)` is an embedding of trees: it is injective on the vertices of the fibre and sends each
+dart joining two of them to a dart of $`T_2`. A tree is a standard refinement of itself dominating
+every tree it dominates, and of every tree it refines, dominating itself; in particular, it is a
+standard refinement of each of its collapses, dominating itself.
 
-Guirardel and Levitt construct, when `T₁` is elliptic with respect to `T₂` (the stabilizer of every
-dart of `T₁` fixes a vertex of `T₂`, their Definition 2.1, `GTree.IsEllipticWith`), a standard
-refinement by blowing up each vertex `v` of `T₁` into a `G_v`-invariant subtree of `T₂`
-(Proposition 2.2); the construction is not in this file. This file proves Assertions (i), (ii)
-and (iv) of their Proposition 2.2 and their consequences:
+Guirardel and Levitt construct, when $`T_1` is elliptic with respect to $`T_2` (the stabilizer of
+every dart of $`T_1` fixes a vertex of $`T_2`, their Definition 2.1,
+{name (full := TauCeti.GTree.IsEllipticWith)}`GTree.IsEllipticWith`), a standard refinement by
+blowing up each vertex $`v` of $`T_1` into a $`G_v`-invariant subtree of $`T_2` (Proposition 2.2);
+the construction is not in this file. This file proves Assertions (i), (ii) and (iv) of their
+Proposition 2.2 and their consequences:
 
-* a standard refinement refines `T₁` and dominates `T₂`;
-* the stabilizer of each of its darts fixes a dart of `T₁` or a dart of `T₂`;
-* a subgroup is elliptic in it exactly when it is elliptic in `T₁` and in `T₂`, so all standard
-  refinements of `T₁` dominating `T₂` lie in one deformation space;
-* it is relative to families `𝒜` and `ℋ` when `T₁` and `T₂` are and `𝒜` is closed under passing
-  to subgroups;
+* a standard refinement refines $`T_1` and dominates $`T_2`;
+* the stabilizer of each of its darts fixes a dart of $`T_1` or a dart of $`T_2`;
+* a subgroup is elliptic in it exactly when it is elliptic in $`T_1` and in $`T_2`, so all standard
+  refinements of $`T_1` dominating $`T_2` lie in one deformation space;
+* it is relative to families $`\mathcal{A}` and $`\mathcal{H}` when $`T_1` and $`T_2` are and
+  $`\mathcal{A}` is closed under passing to subgroups;
 
 and their Lemma 2.8 (2): a standard refinement of a universally elliptic tree dominating a
 universally elliptic tree is universally elliptic.
 
 ## Main declarations
 
-* `TauCeti.GTree.IsStandardRefinement`: standard refinements.
-* `TauCeti.GTree.IsStandardRefinement.exists_stabilizer_le`: dart stabilizers of a standard
+* {forward}`TauCeti.GTree.IsStandardRefinement`: standard refinements.
+* {forward}`TauCeti.GTree.IsStandardRefinement.exists_stabilizer_le`: dart stabilizers of a standard
   refinement.
-* `TauCeti.GTree.IsStandardRefinement.isEllipticSubgroup_iff`: the elliptic subgroups of a standard
-  refinement.
-* `TauCeti.GTree.IsUniversallyElliptic.of_isStandardRefinement`: a standard refinement of a
+* {forward}`TauCeti.GTree.IsStandardRefinement.isEllipticSubgroup_iff`: the elliptic subgroups of a
+  standard refinement.
+* {forward}`TauCeti.GTree.IsUniversallyElliptic.of_isStandardRefinement`: a standard refinement of a
   universally elliptic tree dominating a universally elliptic tree is universally elliptic.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017),
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017),
   Definition 2.1, Proposition 2.2, Definition 2.5 and Lemma 2.8.
 -/
 
@@ -69,16 +73,16 @@ variable {G : Type w} [Group G] {T : GTree.{u, v} G}
 variable {T₁ : GTree.{u', v'} G} {T₂ : GTree.{u'', v''} G}
 
 variable (T T₁ T₂) in
-/-- `T` is a *standard refinement of `T₁` dominating `T₂`* when there are a collapse map
-`p : T → T₁` and an equivariant map `f : T → T₂` whose restriction to every fibre of `p` is an
-embedding of trees: it is injective on the vertices of the fibre and sends each dart joining two
-vertices of the fibre to a dart of `T₂`.
+/-- {lean}`T` is a _standard refinement of {lean}`T₁` dominating {lean}`T₂`_ when there are a
+collapse map $`p : T \to T_1` and an equivariant map $`f : T \to T_2` whose restriction to every
+fibre of $`p` is an embedding of trees: it is injective on the vertices of the fibre and sends each
+dart joining two vertices of the fibre to a dart of {lean}`T₂`.
 
-Guirardel and Levitt ask only that the restriction of `f` to each fibre be injective, for maps
+Guirardel and Levitt ask only that the restriction of $`f` to each fibre be injective, for maps
 which send edges to edge paths; such a map may stretch an edge of a fibre over a segment of
 several edges. Here a dart of a fibre goes to a single dart. The trees constructed in their proof,
-whose fibres are subtrees of `T₂` mapped by inclusion, are standard refinements in this sense.
-Unlike theirs, `T` is not required to be minimal. -/
+whose fibres are subtrees of {lean}`T₂` mapped by inclusion, are standard refinements in this sense.
+Unlike theirs, {lean}`T` is not required to be minimal. -/
 def IsStandardRefinement : Prop :=
   ∃ (p : T.V →[G] T₁.V) (f : T.V →[G] T₂.V), IsCollapseMap p ∧
     (∀ x y, p x = p y → f x = f y → x = y) ∧
@@ -102,18 +106,18 @@ theorem Refines.isStandardRefinement (h : T.Refines T₁) : T.IsStandardRefineme
   let ⟨p, hp⟩ := refines_iff.mp h
   ⟨p, MulActionHom.id G, hp, fun _ _ _ hxy => hxy, fun e _ => ⟨e, rfl, rfl⟩⟩
 
-/-- A standard refinement of `T₁` refines `T₁`. -/
+/-- A standard refinement of {lean}`T₁` refines {lean}`T₁`. -/
 theorem IsStandardRefinement.refines (h : T.IsStandardRefinement T₁ T₂) : T.Refines T₁ :=
   let ⟨p, _, hp, _⟩ := h
   refines_iff.mpr ⟨p, hp⟩
 
-/-- A standard refinement of `T₁` dominating `T₂` dominates `T₂`. -/
+/-- A standard refinement of {lean}`T₁` dominating {lean}`T₂` dominates {lean}`T₂`. -/
 theorem IsStandardRefinement.dominates (h : T.IsStandardRefinement T₁ T₂) : T.Dominates T₂ :=
   let ⟨_, f, _⟩ := h
   dominates_iff_nonempty.mpr ⟨f⟩
 
-/-- The stabilizer of a dart of a standard refinement of `T₁` dominating `T₂` fixes a dart of
-`T₁` or a dart of `T₂`. -/
+/-- The stabilizer of a dart of a standard refinement of {lean}`T₁` dominating {lean}`T₂` fixes a
+dart of {lean}`T₁` or a dart of {lean}`T₂`. -/
 theorem IsStandardRefinement.exists_stabilizer_le (h : T.IsStandardRefinement T₁ T₂) (e : T.E) :
     (∃ e₁ : T₁.E, stabilizer G e ≤ stabilizer G e₁) ∨
       ∃ e₂ : T₂.E, stabilizer G e ≤ stabilizer G e₂ := by
@@ -124,8 +128,8 @@ theorem IsStandardRefinement.exists_stabilizer_le (h : T.IsStandardRefinement T�
       T.isAcyclic.src_ne_tgt e (hinj _ _ hp hf))
   · exact .inl (exists_stabilizer_le_of_apply_ne p hp)
 
-/-- A subgroup is elliptic in a standard refinement of `T₁` dominating `T₂` exactly when it is
-elliptic in `T₁` and in `T₂`. -/
+/-- A subgroup is elliptic in a standard refinement of {lean}`T₁` dominating {lean}`T₂` exactly when
+it is elliptic in {lean}`T₁` and in {lean}`T₂`. -/
 theorem IsStandardRefinement.isEllipticSubgroup_iff (h : T.IsStandardRefinement T₁ T₂)
     {H : Subgroup G} :
     T.IsEllipticSubgroup H ↔ T₁.IsEllipticSubgroup H ∧ T₂.IsEllipticSubgroup H := by
@@ -149,15 +153,17 @@ theorem IsStandardRefinement.isEllipticSubgroup_iff (h : T.IsStandardRefinement 
   exact hinj _ _ ((hY g hg y hy).trans (Set.mem_singleton_iff.mp hy).symm)
     (by rw [map_smul, hfy g hg])
 
-/-- Any two standard refinements of `T₁` dominating `T₂` lie in the same deformation space. -/
+/-- Any two standard refinements of {lean}`T₁` dominating {lean}`T₂` lie in the same deformation
+space. -/
 theorem IsStandardRefinement.sameDeformationSpace {T' : GTree.{u₃, v₃} G}
     (h : T.IsStandardRefinement T₁ T₂) (h' : T'.IsStandardRefinement T₁ T₂) :
     T.SameDeformationSpace T' :=
   sameDeformationSpace_iff_forall_isEllipticSubgroup.mpr fun _ =>
     h.isEllipticSubgroup_iff.trans h'.isEllipticSubgroup_iff.symm
 
-/-- A standard refinement of a tree relative to `𝒜` and `ℋ`, dominating a tree relative to `𝒜`
-and `ℋ`, is relative to `𝒜` and `ℋ` when `𝒜` is closed under passing to subgroups. -/
+/-- A standard refinement of a tree relative to {lean}`𝒜` and {lean}`ℋ`, dominating a tree relative
+to {lean}`𝒜` and {lean}`ℋ`, is relative to {lean}`𝒜` and {lean}`ℋ` when {lean}`𝒜` is closed under
+passing to subgroups. -/
 theorem IsStandardRefinement.isRelative {𝒜 ℋ : Set (Subgroup G)} (h : T.IsStandardRefinement T₁ T₂)
     (h𝒜 : ∀ A ∈ 𝒜, ∀ B ≤ A, B ∈ 𝒜) (h₁ : T₁.IsRelative 𝒜 ℋ) (h₂ : T₂.IsRelative 𝒜 ℋ) :
     T.IsRelative 𝒜 ℋ := by

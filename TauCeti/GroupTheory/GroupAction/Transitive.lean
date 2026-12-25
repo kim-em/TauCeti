@@ -12,70 +12,80 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitive actions
 
-Mathlib's `MulAction.ofQuotientStabilizer` sends the coset of `g` in `G ⧸ stabilizer G b` to
-`g • b`; it is injective by `MulAction.injective_ofQuotientStabilizer`, and its image is the orbit
-of `b`, which is the orbit-stabiliser theorem. When the action is transitive that orbit is all of
-`X`, so the map is a bijection. This file records that specialisation, together with the
-equivariance -- Mathlib's `MulAction.ofQuotientStabilizer_smul` -- that makes it an isomorphism of
-`G`-sets rather than a bare bijection.
+Mathlib's {name}`MulAction.ofQuotientStabilizer` sends the coset of $`g` in
+$`G / \operatorname{stabilizer}(G, b)` to $`g \cdot b`; it is injective by
+{name}`MulAction.injective_ofQuotientStabilizer`, and its image is the orbit of $`b`, which is the
+orbit-stabiliser theorem. When the action is transitive that orbit is all of $`X`, so the map is a
+bijection. This file records that specialisation, together with the equivariance -- Mathlib's
+{name}`MulAction.ofQuotientStabilizer_smul` -- that makes it an isomorphism of $`G`-sets rather than
+a bare bijection.
 
-It also records closure properties of pretransitivity that need no action laws and so come
-first, before any of the above structure is assumed: `TauCeti.isPretransitive_prod_left`, and the
-passage from a subobject of the acting type to a larger one (`MulAction.IsPretransitive.of_le`)
-and to the copy `V.subgroupOf U` of a subgroup `V ≤ U` (`Subgroup.isPretransitive_subgroupOf`).
+It also records closure properties of pretransitivity that need no action laws and so come first,
+before any of the above structure is assumed: {forward}`TauCeti.isPretransitive_prod_left`, and the
+passage from a subobject of the acting type to a larger one
+({forward}`MulAction.IsPretransitive.of_le`) and to the copy $`V` in $`U`
+({name}`Subgroup.subgroupOf`) of a subgroup $`V \le U`
+({forward}`Subgroup.isPretransitive_subgroupOf`).
 
 ## Main definitions
 
-* `TauCeti.quotientStabilizerEquiv`: for a transitive action of `G` on `X` and a point `b : X`,
-  the equivalence `G ⧸ stabilizer G b ≃ X` sending the coset of `g` to `g • b`.
-* `MonoidHom.quotientComapStabilizerEquiv`: the same for a transitive permutation representation
-  `ρ : G →* Equiv.Perm X`, whose point stabiliser is the preimage under `ρ` of a stabiliser in
-  `Equiv.Perm X`.
+* {forward}`TauCeti.quotientStabilizerEquiv`: for a transitive action of $`G` on $`X` and a point
+  $`b : X`, the equivalence $`G / \operatorname{stabilizer}(G, b) \simeq X` sending the coset of
+  $`g` to $`g \cdot b`.
+* {forward}`MonoidHom.quotientComapStabilizerEquiv`: the same for a transitive permutation
+  representation $`\rho`, a monoid homomorphism from $`G` to {name}`Equiv.Perm` $`X`, whose point
+  stabiliser is the preimage under $`\rho` of a stabiliser in {forward_lean}`Equiv.Perm X`.
 
 ## Main results
 
-* `TauCeti.quotientStabilizerEquiv_mk`: its value on a coset, and
-  `TauCeti.quotientStabilizerEquiv_smul`: its equivariance; likewise
-  `MonoidHom.quotientComapStabilizerEquiv_mk` and `MonoidHom.quotientComapStabilizerEquiv_smul`.
-* `TauCeti.natCard_fixedBy_quotient_stabilizer`: the number of cosets of a point stabiliser fixed
-  by `g` is the number of points fixed by `g`.
-* `TauCeti.natCard_dvd_natCard_of_isPretransitive`: the number of points of a nonempty set acted
-  on transitively divides the order of the group.
-* `TauCeti.card_filter_smul_eq_mul_natCard`, `TauCeti.card_filter_smul_mem_mul_natCard` and
-  `TauCeti.sum_card_filter_smul_mem_mul_natCard`: the counting lemma. In a transitive action of a
-  finite group on `n` points, `|G| / n` elements carry a point `x` to a given point, `#t |G| / n`
-  carry it into a finite set `t`, and so a family indexed by `s` meets `t` in `#s #t / n` members
-  on average over the group.
-* `Finset.card_mul_card_filter_smul_mem`: for a transitive action of a finite group,
-  `|X| · #{g | g • x ∈ t} = |G| · |t|`.
-* `TauCeti.stabilizer_eq_bot_of_natCard_eq`, `TauCeti.eq_one_of_natCard_eq_of_smul_eq_self`: a
-  transitive action of a group with as many elements as the finite set acted on is regular, so
-  only the identity fixes a point.
-* `TauCeti.eq_of_le_of_isPretransitive_of_isCancelSMul_of_faithfulSMul`: a transitive subgroup of
-  a subgroup acting freely and faithfully is that whole subgroup.
-* `TauCeti.isCancelSMul_of_smulCommClass_of_isPretransitive`: of two commuting actions, one
+* {forward}`TauCeti.quotientStabilizerEquiv_mk`: its value on a coset, and
+  {forward}`TauCeti.quotientStabilizerEquiv_smul`: its equivariance; likewise
+  {forward}`MonoidHom.quotientComapStabilizerEquiv_mk` and
+  {forward}`MonoidHom.quotientComapStabilizerEquiv_smul`.
+* {forward}`TauCeti.natCard_fixedBy_quotient_stabilizer`: the number of cosets of a point stabiliser
+  fixed by $`g` is the number of points fixed by $`g`.
+* {forward}`TauCeti.natCard_dvd_natCard_of_isPretransitive`: the number of points of a nonempty set
+  acted on transitively divides the order of the group.
+* {forward}`TauCeti.card_filter_smul_eq_mul_natCard`,
+  {forward}`TauCeti.card_filter_smul_mem_mul_natCard` and
+  {forward}`TauCeti.sum_card_filter_smul_mem_mul_natCard`: the counting lemma. In a transitive
+  action of a finite group on $`n` points, $`|G| / n` elements carry a point $`x` to a given point,
+  $`\#t \, |G| / n` carry it into a finite set $`t`, and so a family indexed by $`s` meets $`t` in
+  $`\#s \, \#t / n` members on average over the group.
+* {forward}`Finset.card_mul_card_filter_smul_mem`: for a transitive action of a finite group,
+  $`|X| \cdot \#\{g \mid g \cdot x \in t\} = |G| \cdot |t|`.
+* {forward}`TauCeti.stabilizer_eq_bot_of_natCard_eq`,
+  {forward}`TauCeti.eq_one_of_natCard_eq_of_smul_eq_self`: a transitive action of a group with as
+  many elements as the finite set acted on is regular, so only the identity fixes a point.
+* {forward}`TauCeti.eq_of_le_of_isPretransitive_of_isCancelSMul_of_faithfulSMul`: a transitive
+  subgroup of a subgroup acting freely and faithfully is that whole subgroup.
+* {forward}`TauCeti.isCancelSMul_of_smulCommClass_of_isPretransitive`: of two commuting actions, one
   transitive and the other faithful, the faithful one is free.
-* `TauCeti.isPretransitive_prod_left`: a product with a subsingleton stays pretransitive.
-* `MulAction.IsPretransitive.of_le`, `Subgroup.isPretransitive_subgroupOf`: a subobject containing
-  a transitive subobject is transitive, and a transitive subgroup `V ≤ U` is transitive as the
-  subgroup `V.subgroupOf U` of `U`.
-* `TauCeti.isPretransitive_of_prime_natCard_of_smul_ne`: an action on a set with a prime number
-  `p` of points is transitive as soon as some element `g` moves a point fixed by `g ^ p`.
-* `MonoidHom.isPretransitive_range_iff`: the image of a permutation representation is
+* {forward}`TauCeti.isPretransitive_prod_left`: a product with a subsingleton stays pretransitive.
+* {forward}`MulAction.IsPretransitive.of_le`, {forward}`Subgroup.isPretransitive_subgroupOf`: a
+  subobject containing a transitive subobject is transitive, and a transitive subgroup $`V \le U` is
+  transitive as the subgroup $`V` in $`U` ({name}`Subgroup.subgroupOf`) of $`U`.
+* {forward}`TauCeti.isPretransitive_of_prime_natCard_of_smul_ne`: an action on a set with a prime
+  number $`p` of points is transitive as soon as some element $`g` moves a point fixed by $`g^p`.
+* {forward}`MonoidHom.isPretransitive_range_iff`: the image of a permutation representation is
   transitive exactly when every point is reached from a fixed base point.
-* `MonoidHom.isCycleOn_apply_of_zpowers_eq_top`: the image of a generator under a transitive
-  permutation representation of a cyclic group is one cycle on the whole set.
+* {forward}`MonoidHom.isCycleOn_apply_of_zpowers_eq_top`: the image of a generator under a
+  transitive permutation representation of a cyclic group is one cycle on the whole set.
 
 ## Implementation notes
 
-The equivalence is unbundled -- an `Equiv` of types together with a separate equivariance lemma --
-because that is the shape the constructions consuming it take their argument in, for instance
-`TauCeti.ofMulActionEquivCongr`, which builds the induced equivalence of permutation
-representations.
+The equivalence is unbundled -- an {name}`Equiv` of types together with a separate equivariance
+lemma -- because that is the shape the constructions consuming it take their argument in, for
+instance
+{name (scope := "TauCeti.RepresentationTheory.Rep.OfMulAction")}`TauCeti.ofMulActionEquivCongr`,
+which builds the induced equivalence of permutation representations.
 -/
 
 public section
@@ -88,38 +98,40 @@ section SMul
 
 variable {G : Type*} (X Y : Type*) [SMul G X] [SMul G Y]
 
-/-- **Pairing a pretransitive action with a subsingleton leaves it pretransitive.** A scalar
-carrying `p.1` to `q.1` carries `p` to `q` outright, the second coordinates being equal for want of
-anywhere else to be, so neither a monoid nor any action law enters.
+/-- *Pairing a pretransitive action with a subsingleton leaves it pretransitive.* A scalar carrying
+the first coordinate of $`p` to that of $`q` carries $`p` to $`q` outright, the second coordinates
+being equal for want of anywhere else to be, so neither a monoid nor any action law enters.
 
-`Y` is allowed to be empty, in which case `X × Y` is empty and the statement is vacuous. Counting
-the orbits of such a product -- via `TauCeti.MulAction.card_orbitRelQuotient_eq_one`, which is the
-value Burnside's lemma takes on it -- needs more than this: a genuine `MulAction` of a group, and
-`Nonempty` to rule the empty case back out. -/
+{lean}`Y` is allowed to be empty, in which case $`X \times Y` is empty and the statement is vacuous.
+Counting the orbits of such a product -- via {name}`TauCeti.MulAction.card_orbitRelQuotient_eq_one`,
+which is the value Burnside's lemma takes on it -- needs more than this: a genuine {name}`MulAction`
+of a group, and {name}`Nonempty` to rule the empty case back out. -/
 theorem isPretransitive_prod_left [IsPretransitive G X] [Subsingleton Y] :
     IsPretransitive G (X × Y) :=
   ⟨fun p q => (exists_smul_eq G p.1 q.1).imp fun _ hg => Prod.fst_injective hg⟩
 
 end SMul
 
-/-- Transitivity ascends to larger subobjects: if `H ≤ K` are subobjects of `G` (submonoids or
-subgroups, for instance) and `H` acts transitively, then so does `K`. Freeness descends instead,
-by `IsCancelSMul.of_le`. -/
+/-- Transitivity ascends to larger subobjects: if $`H \le K` are subobjects of {lean}`G` (submonoids
+or subgroups, for instance) and {lean}`H` acts transitively, then so does {lean}`K`. Freeness
+descends instead, by {name (scope := "TauCeti.GroupTheory.GroupAction.Free")}`IsCancelSMul.of_le`.
+-/
 theorem _root_.MulAction.IsPretransitive.of_le {G X S : Type*} [SMul G X] [SetLike S G] [LE S]
     [IsMemLE S G] {H K : S} (h : H ≤ K) [IsPretransitive H X] : IsPretransitive K X :=
   -- Both subobjects act through the action of `G` on the underlying element.
   .of_smul_eq (M := H) (fun g ↦ ⟨g, IsMemLE.le_iff_mem_imp_mem.mp h g.property⟩) (rfl)
 
-/-- If a subgroup `V` of `G` acts transitively on `X` through a scalar action of `G` and `V` is
-contained in a subgroup `U`, then `V.subgroupOf U`, the copy of `V` in `U`, acts transitively. -/
+/-- If a subgroup {lean}`V` of {lean}`G` acts transitively on {lean}`X` through a scalar action of
+{lean}`G` and {lean}`V` is contained in a subgroup {lean}`U`, then {lean}`V.subgroupOf U`, the copy
+of {lean}`V` in {lean}`U`, acts transitively. -/
 theorem _root_.Subgroup.isPretransitive_subgroupOf {G X : Type*} [Group G] [SMul G X]
     {U V : Subgroup G} (h : V ≤ U) [IsPretransitive V X] : IsPretransitive (V.subgroupOf U) X :=
   -- Both subgroups act through the action of `G` on the underlying element.
   .of_smul_eq (M := V) (Subgroup.subgroupOfEquivOfLe h).symm (rfl)
 
-/-- Of two commuting actions on `α`, one transitive and the other faithful, the faithful one is
-free: two scalars agreeing at one point agree at each of its translates by the transitive action,
-which are all the points. For a group action the hypothesis `IsLeftCancelSMul N α` holds
+/-- Of two commuting actions on {lean}`α`, one transitive and the other faithful, the faithful one
+is free: two scalars agreeing at one point agree at each of its translates by the transitive action,
+which are all the points. For a group action the hypothesis {lean}`IsLeftCancelSMul N α` holds
 automatically. -/
 theorem isCancelSMul_of_smulCommClass_of_isPretransitive (M : Type*) {N α : Type*} [SMul M α]
     [SMul N α] [SMulCommClass M N α] [IsPretransitive M α] [FaithfulSMul N α]
@@ -128,9 +140,9 @@ theorem isCancelSMul_of_smulCommClass_of_isPretransitive (M : Type*) {N α : Typ
     obtain ⟨m, rfl⟩ := exists_smul_eq M a b
     rw [← smul_comm m, h, smul_comm m]
 
-/-- **An element moving a point of prime period acts transitively in prime degree.** If a group
-acts on a set with a prime number `p` of points, and some element `g` moves a point `x` that
-`g ^ p` fixes, then the action is transitive. -/
+/-- *An element moving a point of prime period acts transitively in prime degree.* If a group acts
+on a set with a prime number $`p` of points, and some element {lean}`g` moves a point {lean}`x` that
+$`g^p` fixes, then the action is transitive. -/
 theorem isPretransitive_of_prime_natCard_of_smul_ne {G X : Type*} [Group G] [MulAction G X]
     (hp : (Nat.card X).Prime) {g : G} {x : X} (hg : g ^ Nat.card X • x = x) (hx : g • x ≠ x) :
     IsPretransitive G X := by
@@ -147,16 +159,16 @@ theorem isPretransitive_of_prime_natCard_of_smul_ne {G X : Type*} [Group G] [Mul
 
 variable (G : Type*) {X : Type*} [Group G] [MulAction G X] [IsPretransitive G X]
 
-/-- **Orbit-stabiliser for a transitive action**: the coset space of the stabiliser of a point is
-the set acted on, the coset of `g` corresponding to `g • b`.  This is
-`MulAction.ofQuotientStabilizer`, which transitivity makes surjective. -/
+/-- *Orbit-stabiliser for a transitive action*: the coset space of the stabiliser of a point is
+the set acted on, the coset of $`g` corresponding to $`g \cdot b`.  This is
+{name}`MulAction.ofQuotientStabilizer`, which transitivity makes surjective. -/
 noncomputable def quotientStabilizerEquiv (b : X) : G ⧸ stabilizer G b ≃ X :=
   Equiv.ofBijective (ofQuotientStabilizer G b)
     ⟨injective_ofQuotientStabilizer G b, fun x => (exists_smul_eq G b x).imp' QuotientGroup.mk
       fun g hg => (ofQuotientStabilizer_mk G b g).trans hg⟩
 
-/-- The computation rule for `TauCeti.quotientStabilizerEquiv`: on the coset represented by `g` it
-takes the value `g • b`. -/
+/-- The computation rule for {name}`TauCeti.quotientStabilizerEquiv`: on the coset represented by
+{lean}`g` it takes the value $`g \cdot b`. -/
 @[simp]
 theorem quotientStabilizerEquiv_mk (b : X) (g : G) :
     quotientStabilizerEquiv G b (QuotientGroup.mk g) = g • b :=
@@ -168,17 +180,19 @@ theorem quotientStabilizerEquiv_smul (b : X) (g : G) (q : G ⧸ stabilizer G b) 
     quotientStabilizerEquiv G b (g • q) = g • quotientStabilizerEquiv G b q :=
   ofQuotientStabilizer_smul G b g q
 
-/-- **The coset permutation character of a point stabiliser is the permutation character.** For a
-transitive action, `g` fixes as many cosets of the stabiliser of a point as points of `X`. -/
+/-- *The coset permutation character of a point stabiliser is the permutation character.* For a
+transitive action, {lean}`g` fixes as many cosets of the stabiliser of a point as points of
+{lean}`X`. -/
 theorem natCard_fixedBy_quotient_stabilizer (b : X) (g : G) :
     Nat.card (fixedBy (G ⧸ stabilizer G b) g) = Nat.card (fixedBy X g) :=
   Nat.card_congr <| (quotientStabilizerEquiv G b).subtypeEquiv fun q ↦ by
     rw [mem_fixedBy, mem_fixedBy, ← quotientStabilizerEquiv_smul,
       (quotientStabilizerEquiv G b).apply_eq_iff_eq]
 
-/-- If `G` acts transitively on a nonempty set `X`, then the number of points of `X` divides the
-order of `G`: it is the index of a point stabiliser, by `MulAction.index_stabilizer_of_transitive`.
-Both cardinalities are `Nat.card`, so the statement also holds, trivially, for infinite `G`. -/
+/-- If {lean}`G` acts transitively on a nonempty set {lean}`X`, then the number of points of
+{lean}`X` divides the order of {lean}`G`: it is the index of a point stabiliser, by
+{name}`MulAction.index_stabilizer_of_transitive`. Both cardinalities are {name}`Nat.card`, so the
+statement also holds, trivially, for infinite {lean}`G`. -/
 theorem natCard_dvd_natCard_of_isPretransitive [Nonempty X] : Nat.card X ∣ Nat.card G := by
   obtain ⟨x⟩ := ‹Nonempty X›
   simpa [index_stabilizer_of_transitive G x] using (stabilizer G x).index_dvd_card
@@ -189,8 +203,9 @@ open Finset
 
 variable {G} [Fintype G] [DecidableEq X]
 
-/-- In a transitive action of a finite group `G` on `X`, the elements carrying a point `x` to a
-point `y` form a left coset of the stabiliser of `x`, so they number `|G| / |X|`. -/
+/-- In a transitive action of a finite group {lean}`G` on {lean}`X`, the elements carrying a point
+{lean}`x` to a point {lean}`y` form a left coset of the stabiliser of {lean}`x`, so they number
+$`|G| / |X|`. -/
 theorem card_filter_smul_eq_mul_natCard (x y : X) :
     #{g : G | g • x = y} * Nat.card X = Fintype.card G := by
   obtain ⟨h, rfl⟩ := exists_smul_eq G x y
@@ -205,8 +220,9 @@ theorem card_filter_smul_eq_mul_natCard (x y : X) :
   rw [hcard, ← index_stabilizer_of_transitive G x, Subgroup.card_mul_index,
     Nat.card_eq_fintype_card]
 
-/-- **Counting lemma for transitive actions.** In a transitive action of a finite group `G` on
-`X`, the elements carrying a point `x` into a finite set `t` number `#t * |G| / |X|`. -/
+/-- *Counting lemma for transitive actions.* In a transitive action of a finite group {lean}`G` on
+{lean}`X`, the elements carrying a point {lean}`x` into a finite set {lean}`t` number
+$`\#t \cdot |G| / |X|`. -/
 theorem card_filter_smul_mem_mul_natCard (x : X) (t : Finset X) :
     #{g : G | g • x ∈ t} * Nat.card X = #t * Fintype.card G := by
   rw [card_eq_sum_card_fiberwise (s := {g : G | g • x ∈ t}) (f := (· • x)) (t := t)
@@ -217,9 +233,10 @@ theorem card_filter_smul_mem_mul_natCard (x : X) (t : Finset X) :
   congr 2
   exact filter_congr fun g _ => ⟨And.right, fun hg => ⟨hg ▸ hy, hg⟩⟩
 
-/-- **Averaging over a transitive action.** In a transitive action of a finite group `G` on `X`,
-for a family `f` of points indexed by a finite set `s` and a finite set `t` of points, the number
-of indices `i ∈ s` with `g • f i ∈ t`, summed over `g : G`, is `#s * #t * |G| / |X|`. -/
+/-- *Averaging over a transitive action.* In a transitive action of a finite group {lean}`G` on
+{lean}`X`, for a family {lean}`f` of points indexed by a finite set {lean}`s` and a finite set
+{lean}`t` of points, the number of indices $`i \in s` with $`g \cdot f i \in t`, summed over
+$`g : G`, is $`\#s \cdot \#t \cdot |G| / |X|`. -/
 theorem sum_card_filter_smul_mem_mul_natCard {ι : Type*} (f : ι → X) (s : Finset ι)
     (t : Finset X) :
     (∑ g : G, #{i ∈ s | g • f i ∈ t}) * Nat.card X = #s * #t * Fintype.card G := by
@@ -233,9 +250,9 @@ theorem sum_card_filter_smul_mem_mul_natCard {ι : Type*} (f : ι → X) (s : Fi
 end Count
 
 variable {G} in
-/-- **A transitive action of a group with as many elements as the finite set acted on is
-regular**: every point stabiliser is trivial. The index of a point stabiliser is the number of
-points, by `MulAction.index_stabilizer_of_transitive`, so the stabiliser has one element. -/
+/-- *A transitive action of a group with as many elements as the finite set acted on is
+regular*: every point stabiliser is trivial. The index of a point stabiliser is the number of
+points, by {name}`MulAction.index_stabilizer_of_transitive`, so the stabiliser has one element. -/
 theorem stabilizer_eq_bot_of_natCard_eq [Finite X] (h : Nat.card G = Nat.card X) (x : X) :
     stabilizer G x = ⊥ := by
   have : Nonempty X := ⟨x⟩
@@ -274,15 +291,17 @@ open scoped Pointwise
 variable {G X : Type*} [Group G] [MulAction G X] [IsPretransitive G X] [Fintype G] [Fintype X]
   [DecidableEq X]
 
-/-- **Double counting for a transitive action.** For a transitive action of a finite group `G` on
-a finite type `X`, a finite set `t ⊆ X` and a point `x`, `|X| · #{g | g • x ∈ t} = |G| · |t|`.
-The number of group elements sending `x` into `t` is independent of `x`. Equivalently, the
-group-indexed inverse translates `g⁻¹ • t` cover every point equally often, counting repeated
-translates with multiplicity.
+/-- *Double counting for a transitive action.* For a transitive action of a finite group {lean}`G`
+on a finite type {lean}`X`, a finite set $`t \subseteq X` and a point {lean}`x`,
+$`|X| \cdot \#\{g \mid g \cdot x \in t\} = |G| \cdot |t|`. The number of group elements sending
+{lean}`x` into {lean}`t` is independent of {lean}`x`. Equivalently, the group-indexed inverse
+translates $`g^{-1} \cdot t` cover every point equally often, counting repeated translates with
+multiplicity.
 
-Generalizes B. Braams's `card_filter_iso_apply_mem` and `exists_card_filter_iso_apply_eq` in
-lean-ASGT, <https://github.com/bjbraams/lean-ASGT>, file
-`ASGT/CocliquesColouringsAndTheta/Colouring.lean`. -/
+Generalizes B. Braams's counting lemma on the isomorphisms carrying a point into a set and its
+existence corollary in lean-ASGT, {url}`https://github.com/bjbraams/lean-ASGT`, file
+[ASGT/CocliquesColouringsAndTheta/Colouring.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/CocliquesColouringsAndTheta/Colouring.lean).
+-/
 theorem card_mul_card_filter_smul_mem (t : Finset X) (x : X) :
     Fintype.card X * #{g : G | g • x ∈ t} = Fintype.card G * #t := by
   have hcount := TauCeti.natCard_smul_mem_eq_natCard_mul_natCard_stabilizer
@@ -317,10 +336,11 @@ theorem isPretransitive_range_iff (ρ : G →* Perm X) (a : X) :
   · rintro ⟨g, hg⟩
     exact ⟨⟨ρ g, g, rfl⟩, hg⟩
 
-/-- **A generator of a cyclic group acts as one cycle in every transitive permutation
-representation.** If `g` generates `G` and the image of `ρ : G →* Perm X` acts transitively,
-then `ρ g` is a cycle on all of `X`. Stating this with `Equiv.Perm.IsCycleOn` rather than
-`Equiv.Perm.IsCycle` keeps it true when `X` has at most one point, where `ρ g` is the identity. -/
+/-- *A generator of a cyclic group acts as one cycle in every transitive permutation
+representation.* If {lean}`g` generates {lean}`G` and the image of {lean}`ρ : G →* Perm X` acts
+transitively, then {lean}`ρ g` is a cycle on all of {lean}`X`. Stating this with
+{name}`Equiv.Perm.IsCycleOn` rather than {name}`Equiv.Perm.IsCycle` keeps it true when {lean}`X` has
+at most one point, where {lean}`ρ g` is the identity. -/
 theorem isCycleOn_apply_of_zpowers_eq_top (ρ : G →* Perm X)
     (hρ : IsPretransitive ρ.range X) {g : G} (hg : Subgroup.zpowers g = ⊤) :
     (ρ g).IsCycleOn Set.univ := by
@@ -329,9 +349,10 @@ theorem isCycleOn_apply_of_zpowers_eq_top (ρ : G →* Perm X)
   obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp ((Subgroup.eq_top_iff' _).mp hg a)
   exact ⟨k, by simpa [Subgroup.smul_def] using ha⟩
 
-/-- **Orbit-stabiliser for a transitive permutation representation** `ρ : G →* Perm X`: the coset
-space of the point stabiliser `ρ⁻¹ (stabilizer x)` is `X`, the coset of `g` corresponding to
-`ρ g x`. This is `TauCeti.quotientStabilizerEquiv` for the action of `G` on `X` through `ρ`. -/
+/-- *Orbit-stabiliser for a transitive permutation representation* {lean}`ρ : G →* Perm X`: the
+coset space of the point stabiliser $`\rho^{-1}(\operatorname{stabilizer}(x))` is {lean}`X`, the
+coset of $`g` corresponding to $`\rho g x`. This is {name}`TauCeti.quotientStabilizerEquiv` for the
+action of {lean}`G` on {lean}`X` through {lean}`ρ`. -/
 noncomputable def quotientComapStabilizerEquiv (ρ : G →* Perm X) (hρ : IsPretransitive ρ.range X)
     (x : X) : G ⧸ (stabilizer (Perm X) x).comap ρ ≃ X :=
   letI := MulAction.compHom X ρ
@@ -342,8 +363,8 @@ noncomputable def quotientComapStabilizerEquiv (ρ : G →* Perm X) (hρ : IsPre
   -- elementwise by `rfl`.
   (Subgroup.quotientEquivOfEq (by ext; rfl)).trans (TauCeti.quotientStabilizerEquiv G x)
 
-/-- The computation rule for `MonoidHom.quotientComapStabilizerEquiv`: the coset of `g` goes to
-`ρ g x`. -/
+/-- The computation rule for {name}`MonoidHom.quotientComapStabilizerEquiv`: the coset of {lean}`g`
+goes to {lean}`ρ g x`. -/
 @[simp]
 theorem quotientComapStabilizerEquiv_mk (ρ : G →* Perm X) (hρ : IsPretransitive ρ.range X)
     (x : X) (g : G) : quotientComapStabilizerEquiv ρ hρ x (QuotientGroup.mk g) = ρ g x := by
@@ -351,7 +372,8 @@ theorem quotientComapStabilizerEquiv_mk (ρ : G →* Perm X) (hρ : IsPretransit
     TauCeti.quotientStabilizerEquiv_mk]
   rfl
 
-/-- The identification of the coset space with `X` carries left multiplication by `g` to `ρ g`. -/
+/-- The identification of the coset space with {lean}`X` carries left multiplication by {lean}`g` to
+{lean}`ρ g`. -/
 @[simp]
 theorem quotientComapStabilizerEquiv_smul (ρ : G →* Perm X) (hρ : IsPretransitive ρ.range X)
     (x : X) (g : G) (q : G ⧸ (stabilizer (Perm X) x).comap ρ) :

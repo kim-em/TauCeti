@@ -9,28 +9,31 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Discrimination
 import Mathlib.Data.Finset.Union
 import TauCeti.GroupTheory.Coprod.NormalForm
 import TauCeti.GroupTheory.Coprod.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrimination of free products
 
-Regard the free product `H ∗ K` as a group with coefficients in its first factor. If `K` is
-discriminated by a group `L`, then `H ∗ K` is discriminated by `H ∗ L` over `H`. Given finitely many
-nonidentity elements of `H ∗ K`, write each as a reduced word and choose one homomorphism
-`φ : K →* L` that keeps every letter from `K` of these words away from `1`. The homomorphism
-`H ∗ K →* H ∗ L` that is the identity on `H` and `φ` on `K` sends each word to a nonempty reduced
-word, which is not `1`.
+Regard the free product $`H * K` as a group with coefficients in its first factor. If $`K` is
+discriminated by a group $`L`, then $`H * K` is discriminated by $`H * L` over $`H`. Given finitely
+many nonidentity elements of $`H * K`, write each as a reduced word and choose one homomorphism
+$`\varphi` from $`K` to $`L` that keeps every letter from $`K` of these words away from $`1`. The
+homomorphism from $`H * K` to $`H * L` that is the identity on $`H` and $`\varphi` on $`K` sends
+each word to a nonempty reduced word, which is not $`1`.
 
-With `L` a free group, this reduces the discrimination of `H ∗ K` by `H`, for a fully residually
-free group `K`, to the discrimination of the free `H`-groups `H ∗ F(X)` by `H`.
+With $`L` a free group, this reduces the discrimination of $`H * K` by $`H`, for a fully residually
+free group $`K`, to the discrimination of the free $`H`-groups $`H * F(X)` by $`H`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.IsDiscriminatedBy.coprod_inl`: if `K` is discriminated by `L`, then
-  `H ∗ K` is discriminated by `H ∗ L` over `H`.
+* {forward}`TauCeti.GroupAlgGeom.IsDiscriminatedBy.coprod_inl`: if $`K` is discriminated by $`L`,
+  then $`H * K` is discriminated by $`H * L` over $`H`.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), §2.9, Lemma 2.23 (the same normal-form argument for limits of marked groups).
 * O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group II: Systems in
   triangular quasi-quadratic form and description of residually free groups*, J. Algebra 200
@@ -45,9 +48,9 @@ namespace TauCeti.GroupAlgGeom
 
 variable {K L : Type*} [Group K] [Group L]
 
-/-- If `K` is discriminated by `L`, then the free product `H ∗ K` is discriminated by `H ∗ L` over
-`H`: finitely many nonidentity elements of `H ∗ K` survive under one homomorphism `H ∗ K →* H ∗ L`
-that is the identity on `H`. -/
+/-- If {lean}`K` is discriminated by {lean}`L`, then the free product $`H * K` is discriminated by
+$`H * L` over {lean}`H`: finitely many nonidentity elements of $`H * K` survive under one
+homomorphism {lean}`H ∗ K →* H ∗ L` that is the identity on {lean}`H`. -/
 theorem IsDiscriminatedBy.coprod_inl (h : IsDiscriminatedBy (1 : Unit →* K) (1 : Unit →* L))
     (H : Type*) [Group H] : IsDiscriminatedBy (inl : H →* H ∗ K) (inl : H →* H ∗ L) := by
   classical

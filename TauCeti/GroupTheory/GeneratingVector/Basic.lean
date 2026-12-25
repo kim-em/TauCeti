@@ -11,63 +11,71 @@ public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.GroupAction.Quotient
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating vectors of a finite group action on a surface
 
-For a hyperbolic signature `σ = (h; m₁, …, m_r)`, a finite group `G` acts on a compact Riemann
-surface with signature `σ`, of genus `g ≥ 2` fixed by the Riemann–Hurwitz formula, exactly when
-`G` has a *generating vector* of signature `σ`: elements
-`a₁, b₁, …, a_h, b_h, c₁, …, c_r` of `G` that generate `G`, such that `c_j` has order exactly
-`m_j`, and
+For a hyperbolic signature $`\sigma = (h; m_1, \ldots, m_r)`, a finite group $`G` acts on a compact
+Riemann surface with signature $`\sigma`, of genus $`g \ge 2` fixed by the Riemann–Hurwitz formula,
+exactly when $`G` has a _generating vector_ of signature $`\sigma`: elements
+$`a_1, b_1, \ldots, a_h, b_h, c_1, \ldots, c_r` of $`G` that generate $`G`, such that $`c_j` has
+order exactly $`m_j`, and
 
-`⁅a₁, b₁⁆ ⋯ ⁅a_h, b_h⁆ · c₁ ⋯ c_r = 1`.
+$`[a_1, b_1] \cdots [a_h, b_h] \cdot c_1 \cdots c_r = 1`.
 
-The `a_i, b_i` are the images of the handle generators of the fundamental group of the quotient
-surface and the `c_j` those of the loops around the branch points. This file defines the type
-`TauCeti.GenVector G σ` of generating vectors, which is the purely combinatorial side of the
-correspondence, and the two group actions on it along which the invariants of the action are
-organised: the action of `MulAut G` entrywise, and the action of `G` by simultaneous conjugation.
-The orbits of the latter are the generating vectors up to simultaneous conjugation.
+The $`a_i, b_i` are the images of the handle generators of the fundamental group of the quotient
+surface and the $`c_j` those of the loops around the branch points. This file defines the type
+{forward}`TauCeti.GenVector` of generating vectors of $`G` with signature $`\sigma`, which is the
+purely combinatorial side of the correspondence, and the two group actions on it along which the
+invariants of the action are organised: the action of {name}`MulAut` $`G` entrywise, and the action
+of $`G` by simultaneous conjugation. The orbits of the latter are the generating vectors up to
+simultaneous conjugation.
 
-The products, the commutator `⁅a, b⁆ = a * b * a⁻¹ * b⁻¹` and the ordered product `c₁ ⋯ c_r`
-(the product `TauCeti.BranchTuple.product` of the branch tuple `c`) are those of Mathlib.
+The products, the commutator $`[a, b] = a b a^{-1} b^{-1}` and the ordered product $`c_1 \cdots c_r`
+(the product {name}`TauCeti.BranchTuple.product` of the branch tuple
+{forward (full := TauCeti.GenVector.c)}`c`) are those of Mathlib.
 
 ## Main definitions
 
-* `TauCeti.GenVector G σ`: the generating vectors of `G` with signature `σ`.
-* `TauCeti.GenVector.map`, `TauCeti.GenVector.mapEquiv`: transport of generating vectors along a
-  group isomorphism.
-* The `MulAut G`-action on `GenVector G σ`, by applying an automorphism to every entry, and the
-  `G`-action by simultaneous conjugation `g • v = MulAut.conj g • v`.
-* `TauCeti.GenVector.innClass`: the class of a generating vector up to simultaneous conjugation.
+* {forward}`TauCeti.GenVector`: the generating vectors of $`G` with signature $`\sigma`.
+* {forward}`TauCeti.GenVector.map`, {forward}`TauCeti.GenVector.mapEquiv`: transport of generating
+  vectors along a group isomorphism.
+* The {name}`MulAut` $`G`-action on generating vectors, by applying an automorphism to every entry,
+  and the $`G`-action by simultaneous conjugation
+  $`g \cdot v = \operatorname{MulAut.conj}(g) \cdot v`, as in
+  {forward}`TauCeti.GenVector.mulAut_conj_smul`.
+* {forward}`TauCeti.GenVector.innClass`: the class of a generating vector up to simultaneous
+  conjugation.
 
 ## Main results
 
-* `TauCeti.GenVector.ext`: a generating vector is determined by its three tuples; hence
-  `GenVector G σ` is finite when `G` is.
-* `TauCeti.GenVector.nonempty_iff_r_eq_zero`: the trivial group has a generating vector of
-  signature `σ` exactly when `σ` has no branch points, and then exactly one.
-* `TauCeti.GenVector.nonempty_iff_subsingleton`: a group has a generating vector of signature
-  `(0; ∅)` exactly when it is trivial.
-* `TauCeti.GenVector.m_dvd_natCard`, `TauCeti.GenVector.isEmpty_of_not_dvd`: every period
-  divides the order of the group.
-* `TauCeti.GenVector.prod_c_eq_one_of_commGroup`: in a commutative group, the branch entries of
-  a generating vector have product one.
-* `TauCeti.GenVector.isEmpty_of_r_eq_one`,
-  `TauCeti.GenVector.isEmpty_of_periods_eq_pair`: for quotient genus `0` there is no generating
-  vector with one branch point, nor with two branch points of different periods.
-* `TauCeti.GenVector.conjClassesMk_smul_c`: simultaneous conjugation preserves the conjugacy
-  class of every branch entry.
-* `TauCeti.GenVector.innClass_eq_innClass_iff`, `TauCeti.GenVector.innClass_injective`: two
-  generating vectors have the same class when they are simultaneously conjugate, and in an abelian
-  group the classes are the vectors themselves.
+* {forward}`TauCeti.GenVector.ext`: a generating vector is determined by its three tuples; hence
+  the type of generating vectors of $`G` with signature $`\sigma` is finite when $`G` is.
+* {forward}`TauCeti.GenVector.nonempty_iff_r_eq_zero`: the trivial group has a generating vector of
+  signature $`\sigma` exactly when $`\sigma` has no branch points, and then exactly one.
+* {forward}`TauCeti.GenVector.nonempty_iff_subsingleton`: a group has a generating vector of
+  signature $`(0; \emptyset)` exactly when it is trivial.
+* {forward}`TauCeti.GenVector.m_dvd_natCard`, {forward}`TauCeti.GenVector.isEmpty_of_not_dvd`: every
+  period divides the order of the group.
+* {forward}`TauCeti.GenVector.prod_c_eq_one_of_commGroup`: in a commutative group, the branch
+  entries of a generating vector have product one.
+* {forward}`TauCeti.GenVector.isEmpty_of_r_eq_one`,
+  {forward}`TauCeti.GenVector.isEmpty_of_periods_eq_pair`: for quotient genus $`0` there is no
+  generating vector with one branch point, nor with two branch points of different periods.
+* {forward}`TauCeti.GenVector.conjClassesMk_smul_c`: simultaneous conjugation preserves the
+  conjugacy class of every branch entry.
+* {forward}`TauCeti.GenVector.innClass_eq_innClass_iff`,
+  {forward}`TauCeti.GenVector.innClass_injective`: two generating vectors have the same class when
+  they are simultaneously conjugate, and in an abelian group the classes are the vectors themselves.
 
 ## References
 
-* T. Breuer, *Characters and Automorphism Groups of Compact Riemann Surfaces*, LMS Lecture Note
+* T. Breuer, _Characters and Automorphism Groups of Compact Riemann Surfaces_, LMS Lecture Note
   Series 280, Cambridge University Press, 2000, Theorem 3.2 and §3.3.
-* S. A. Broughton, *Classifying finite group actions on surfaces of low genus*, J. Pure Appl.
+* S. A. Broughton, _Classifying finite group actions on surfaces of low genus_, J. Pure Appl.
   Algebra 69 (1991), §§1–2.
 -/
 
@@ -77,24 +85,26 @@ open scoped commutatorElement
 
 namespace TauCeti
 
-/-- A **generating vector** of a group `G` with signature `σ = (h; m₁, …, m_r)`: handle entries
-`a₁, b₁, …, a_h, b_h` and branch entries `c₁, …, c_r` of `G` that together generate `G`, such that
-`c_j` has order exactly `m_j` and `⁅a₁, b₁⁆ ⋯ ⁅a_h, b_h⁆ · c₁ ⋯ c_r = 1`.
+/-- A *generating vector* of a group {lean}`G` with signature $`\sigma = (h; m_1, \ldots, m_r)`:
+handle entries $`a_1, b_1, \ldots, a_h, b_h` and branch entries $`c_1, \ldots, c_r` of {lean}`G`
+that together generate {lean}`G`, such that $`c_j` has order exactly $`m_j` and
+$`[a_1, b_1] \cdots [a_h, b_h] \cdot c_1 \cdots c_r = 1`.
 
-For finite `G` and hyperbolic `σ`, these are the data of the actions of `G` on compact Riemann
-surfaces with signature `σ`, read through the monodromy of the quotient map. Tuples satisfying
-the relation and the order conditions without generating `G` are not generating vectors. -/
+For finite {lean}`G` and hyperbolic {lean}`σ`, these are the data of the actions of {lean}`G` on
+compact Riemann surfaces with signature {lean}`σ`, read through the monodromy of the quotient map.
+Tuples satisfying the relation and the order conditions without generating {lean}`G` are not
+generating vectors. -/
 @[ext]
 structure GenVector (G : Type*) [Group G] (σ : Signature) where
-  /-- The first entries `a_i` of the handle pairs. -/
+  /-- The first entries $`a_i` of the handle pairs. -/
   a : Fin σ.h → G
-  /-- The second entries `b_i` of the handle pairs. -/
+  /-- The second entries $`b_i` of the handle pairs. -/
   b : Fin σ.h → G
-  /-- The branch entries `c_j`, the monodromy around the branch points. -/
+  /-- The branch entries $`c_j`, the monodromy around the branch points. -/
   c : Fin σ.r → G
-  /-- The product relation `⁅a₁, b₁⁆ ⋯ ⁅a_h, b_h⁆ · c₁ ⋯ c_r = 1`. -/
+  /-- The product relation $`[a_1, b_1] \cdots [a_h, b_h] \cdot c_1 \cdots c_r = 1`. -/
   rel : (List.ofFn fun i => ⁅a i, b i⁆).prod * (List.ofFn c).prod = 1
-  /-- The branch entry `c_j` has order exactly the period `m_j`. -/
+  /-- The branch entry $`c_j` has order exactly the period $`m_j`. -/
   orderOf_c : ∀ j, orderOf (c j) = σ.m j
   /-- The entries generate the group. -/
   closure_eq_top : Subgroup.closure (Set.range a ∪ Set.range b ∪ Set.range c) = ⊤
@@ -121,7 +131,7 @@ theorem product_c (v : GenVector G σ) :
   rw [BranchTuple.product_def]
   exact eq_inv_of_mul_eq_one_right v.rel
 
-/-- For quotient genus `0` the branch entries of a generating vector form a branch tuple with
+/-- For quotient genus $`0` the branch entries of a generating vector form a branch tuple with
 product one. -/
 theorem product_c_eq_one (v : GenVector G σ) (hh : σ.h = 0) : BranchTuple.product v.c = 1 := by
   rw [product_c, inv_eq_one, List.prod_eq_one]
@@ -142,17 +152,17 @@ theorem map_orderOf_ofFn_c (v : GenVector G σ) : (List.ofFn v.c).map orderOf = 
 /-! ### Emptiness criteria -/
 
 /-- Every period of the signature of a generating vector divides the order of the group. For an
-infinite group, `Nat.card G = 0` and this is vacuous. -/
+infinite group, {lean}`Nat.card G = 0` and this is vacuous. -/
 theorem m_dvd_natCard (v : GenVector G σ) (j : Fin σ.r) : σ.m j ∣ Nat.card G :=
   v.orderOf_c j ▸ orderOf_dvd_natCard (v.c j)
 
-/-- A group has no generating vector of signature `σ` if some period of `σ` does not divide its
-order. -/
+/-- A group has no generating vector of signature {lean}`σ` if some period of {lean}`σ` does not
+divide its order. -/
 theorem isEmpty_of_not_dvd (j : Fin σ.r) (hj : ¬σ.m j ∣ Nat.card G) : IsEmpty (GenVector G σ) :=
   ⟨fun v => hj (v.m_dvd_natCard j)⟩
 
-/-- For quotient genus `0` there is no generating vector with a single branch point: its branch
-entry would be `1`, of order `1`. -/
+/-- For quotient genus $`0` there is no generating vector with a single branch point: its branch
+entry would be $`1`, of order $`1`. -/
 theorem isEmpty_of_r_eq_one (hh : σ.h = 0) (hr : σ.r = 1) : IsEmpty (GenVector G σ) := by
   refine ⟨fun v => ?_⟩
   have hprod := v.product_c_eq_one hh
@@ -165,7 +175,7 @@ theorem isEmpty_of_r_eq_one (hh : σ.h = 0) (hr : σ.r = 1) : IsEmpty (GenVector
   have := σ.two_le_of_mem_periods (by rw [← hord]; exact List.mem_singleton_self 1)
   omega
 
-/-- For quotient genus `0` there is no generating vector with two branch points of different
+/-- For quotient genus $`0` there is no generating vector with two branch points of different
 periods: the two branch entries are mutually inverse, so they have the same order. -/
 theorem isEmpty_of_periods_eq_pair {p q : ℕ} (hh : σ.h = 0) (hp : σ.periods = [p, q])
     (hpq : p ≠ q) : IsEmpty (GenVector G σ) := by
@@ -182,8 +192,9 @@ theorem isEmpty_of_periods_eq_pair {p q : ℕ} (hh : σ.h = 0) (hp : σ.periods 
 
 /-! ### Small groups and the empty signature -/
 
-/-- The trivial group has a generating vector of signature `σ` exactly when `σ` has no branch
-points. Such a vector is unique, as `GenVector G σ` is a subsingleton for a trivial group. -/
+/-- The trivial group has a generating vector of signature {lean}`σ` exactly when {lean}`σ` has no
+branch points. Such a vector is unique, as {lean}`GenVector G σ` is a subsingleton for a trivial
+group. -/
 theorem nonempty_iff_r_eq_zero [Subsingleton G] : Nonempty (GenVector G σ) ↔ σ.r = 0 := by
   refine ⟨fun ⟨v⟩ => Nat.eq_zero_of_not_pos fun hr => ?_, fun hr => ⟨?_⟩⟩
   · have := v.orderOf_c ⟨0, hr⟩
@@ -198,8 +209,8 @@ theorem nonempty_iff_r_eq_zero [Subsingleton G] : Nonempty (GenVector G σ) ↔ 
         orderOf_c := fun j => absurd j.isLt (by omega)
         closure_eq_top := Subsingleton.elim _ _ }
 
-/-- A group has a generating vector of signature `(0; ∅)` exactly when it is trivial: the empty
-vector generates the trivial subgroup. This signature is not hyperbolic. -/
+/-- A group has a generating vector of signature $`(0; \emptyset)` exactly when it is trivial: the
+empty vector generates the trivial subgroup. This signature is not hyperbolic. -/
 theorem nonempty_iff_subsingleton (hh : σ.h = 0) (hr : σ.r = 0) :
     Nonempty (GenVector G σ) ↔ Subsingleton G := by
   refine ⟨fun ⟨v⟩ => ?_, fun _ => nonempty_iff_r_eq_zero.2 hr⟩
@@ -211,7 +222,8 @@ theorem nonempty_iff_subsingleton (hh : σ.h = 0) (hr : σ.r = 0) :
 
 /-! ### Transport along isomorphisms -/
 
-/-- The generating vector obtained by applying a group isomorphism `e : G ≃* H` to every entry. -/
+/-- The generating vector obtained by applying a group isomorphism {lean}`e : G ≃* H` to every
+entry. -/
 def map (e : G ≃* H) (v : GenVector G σ) : GenVector H σ where
   a := e ∘ v.a
   b := e ∘ v.b
@@ -259,8 +271,8 @@ theorem mapEquiv_symm (e : G ≃* H) : (mapEquiv e).symm = (mapEquiv e.symm : Ge
 
 /-! ### The action of the automorphism group -/
 
-/-- `MulAut G` acts on the generating vectors of `G` by applying an automorphism to every
-entry. -/
+/-- {lean}`MulAut G` acts on the generating vectors of {lean}`G` by applying an automorphism to
+every entry. -/
 instance : MulAction (MulAut G) (GenVector G σ) where
   smul α v := v.map α
   one_smul _ := map_refl _
@@ -282,8 +294,9 @@ theorem mulAut_smul_c (α : MulAut G) (v : GenVector G σ) (j : Fin σ.r) :
 
 /-! ### Simultaneous conjugation -/
 
-/-- `G` acts on its generating vectors by simultaneous conjugation, through the inner
-automorphisms: `g • v = MulAut.conj g • v`. -/
+/-- {lean}`G` acts on its generating vectors by simultaneous conjugation, through the inner
+automorphisms: $`g \cdot v = \operatorname{conj}_g \cdot v`, with $`\operatorname{conj}_g` the inner
+automorphism {name}`MulAut.conj` of $`g`. -/
 instance : MulAction G (GenVector G σ) := MulAction.compHom _ MulAut.conj
 
 @[simp]
@@ -307,7 +320,8 @@ theorem conjClassesMk_smul_c (g : G) (v : GenVector G σ) (j : Fin σ.r) :
   rw [ConjClasses.mk_eq_mk_iff_isConj, smul_c]
   exact (isConj_iff.2 ⟨g, rfl⟩).symm
 
-/-- Transport along an isomorphism `e` intertwines conjugation by `g` and by `e g`. -/
+/-- Transport along an isomorphism {lean}`e` intertwines conjugation by {lean}`g` and by
+{lean}`e g`. -/
 @[simp]
 theorem map_smul (e : G ≃* H) (g : G) (v : GenVector G σ) : (g • v).map e = e g • v.map e := by
   ext <;> simp
@@ -319,13 +333,14 @@ theorem smul_eq_self {G : Type*} [CommGroup G] (g : G) (v : GenVector G σ) : g 
 
 /-! ### Generating vectors up to simultaneous conjugation -/
 
-/-- The class of a generating vector up to simultaneous conjugation, its orbit under the action
-of `G`. As `GenVector G σ` is finite for finite `G`, so is the type of these classes. -/
+/-- The class of a generating vector up to simultaneous conjugation, its orbit under the action of
+{lean}`G`. As {lean}`GenVector G σ` is finite for finite {lean}`G`, so is the type of these classes.
+-/
 def innClass (v : GenVector G σ) : MulAction.orbitRel.Quotient G (GenVector G σ) :=
   Quotient.mk _ v
 
-/-- The class of `v` is its image in Mathlib's orbit quotient, so the
-`MulAction.orbitRel.Quotient` API applies to it. -/
+/-- The class of {lean}`v` is its image in Mathlib's orbit quotient, so the
+{name}`MulAction.orbitRel.Quotient` API applies to it. -/
 theorem innClass_def (v : GenVector G σ) : v.innClass = Quotient.mk _ v := (rfl)
 
 /-- Two generating vectors have the same class exactly when they are simultaneously conjugate. -/
@@ -367,7 +382,7 @@ example : Nat.card (GenVector Unit (Signature.ofList 2 [] (by simp))) = 1 ∧
   ⟨Nat.card_eq_one_iff_unique.2 ⟨inferInstance, nonempty_iff_r_eq_zero.2 (by simp)⟩,
     Signature.isHyperbolic_of_two_le_h (by simp)⟩
 
-/-- In the group of order `2`, every branch entry of a generating vector is the involution. -/
+/-- In the group of order $`2`, every branch entry of a generating vector is the involution. -/
 private theorem c_eq_ofAdd_one (v : GenVector (Multiplicative (ZMod 2)) σ) (j : Fin σ.r) :
     v.c j = .ofAdd 1 := by
   have h := v.orderOf_c j

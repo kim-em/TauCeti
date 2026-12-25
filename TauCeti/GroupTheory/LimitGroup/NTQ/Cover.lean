@@ -13,62 +13,67 @@ import TauCeti.GroupTheory.GroupAlgGeom.FreeDiscrimination
 import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.FreeProduct
 import TauCeti.GroupTheory.NoncommPiCoprod
 import TauCeti.Topology.NoetherianSpace.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite covers of solution sets by normalized towers
 
-Let `S` be a system of equations over a group `G` in the variables `X`, and `P` a set of its
-solutions. A *tower cover* of `P` is a finite family of normalized towers `T_j` over `G` together
-with `G`-homomorphisms `θ_j : G_{R(S)} → T_j` from the coordinate group of `S`, such that every
-point of `P` is `ψ ∘ p_j` for some `j` and some homomorphism `ψ : T_j → G` over `G`, where
-`p_j = θ_j ∘ (x ↦ x)` is the tuple of images of the variables. Since `θ_j` is defined on the
-coordinate group, every such `ψ ∘ p_j` is a solution of `S`; so a tower cover of `P = V(S)` writes
-`V(S)` as the finite union of the images `{ψ ∘ p_j}`. All homomorphisms of the towers over `G` are
-used, not only compositions of their level retractions.
+Let $`S` be a system of equations over a group $`G` in the variables $`X`, and $`P` a set of its
+solutions. A _tower cover_ of $`P` is a finite family of normalized towers $`T_j` over $`G` together
+with $`G`-homomorphisms $`\theta_j : G_{R(S)} \to T_j` from the coordinate group of $`S`, such that
+every point of $`P` is $`\psi \circ p_j` for some $`j` and some homomorphism $`\psi : T_j \to G`
+over $`G`, where $`p_j = \theta_j \circ (x \mapsto x)` is the tuple of images of the variables.
+Since $`\theta_j` is defined on the coordinate group, every such $`\psi \circ p_j` is a solution of
+$`S`; so a tower cover of $`P = V(S)` writes $`V(S)` as the finite union of the images
+$`\{\psi \circ p_j\}`. All homomorphisms of the towers over $`G` are used, not only compositions of
+their level retractions.
 
-The images of the `T_j` that are discriminated by `G` are irreducible; the radical of `S` is the
-intersection of the kernels of the evaluations at the `p_j`; and if `V(S)` is irreducible, one of
-the images is dense in `V(S)`, and the corresponding `θ_j` is injective. So a tower cover of an
-irreducible algebraic set embeds its coordinate group, over `G`, in a normalized tower.
+The images of the $`T_j` that are discriminated by $`G` are irreducible; the radical of $`S` is the
+intersection of the kernels of the evaluations at the $`p_j`; and if $`V(S)` is irreducible, one of
+the images is dense in $`V(S)`, and the corresponding $`\theta_j` is injective. So a tower cover of
+an irreducible algebraic set embeds its coordinate group, over $`G`, in a normalized tower.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.TowerCover S P`: a finite cover of `P` by normalized towers.
-* `TauCeti.LimitGroup.NTQ.TowerCover.ofBijective`: the one-tower cover given by an isomorphism of
-  the coordinate group with a tower; `TauCeti.LimitGroup.NTQ.TowerCover.mono`: restriction to a
-  subset.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover` applied to $`S` and $`P`: a finite cover of $`P` by
+  normalized towers.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.ofBijective`: the one-tower cover given by an
+  isomorphism of the coordinate group with a tower;
+  {forward}`TauCeti.LimitGroup.NTQ.TowerCover.mono`: restriction to a subset.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.TowerCover.exists_comp_point_eq`: every point of `P` is `ψ ∘ p_j` for
-  some `j` and `ψ`.
-* `TauCeti.LimitGroup.NTQ.TowerCover.V_eq_iUnion`: a tower cover of `V(S)` writes it as the union
-  of the images.
-* `TauCeti.LimitGroup.NTQ.TowerCover.n_eq_zero_iff`: a tower cover of `V(S)` is empty exactly when
-  `S` has no solution.
-* `TauCeti.LimitGroup.NTQ.TowerCover.isIrreducible_range`: images of discriminated towers are
-  irreducible.
-* `TauCeti.LimitGroup.NTQ.TowerCover.Rad_eq_iInf_ker`: the radical of `S` is the intersection of
-  the kernels of the evaluations at the `p_j`.
-* `TauCeti.LimitGroup.NTQ.TowerCover.exists_closure_range_eq`,
-  `TauCeti.LimitGroup.NTQ.TowerCover.injective_hom_of_closure_eq`: over an irreducible `V(S)`, some
-  image is dense, and its `θ_j` is injective.
-* Examples: `TauCeti.LimitGroup.NTQ.V_commutatorPair_eq_union_range`,
-  `TauCeti.LimitGroup.NTQ.exists_gHom_commutatorPair_free`,
-  `TauCeti.LimitGroup.NTQ.exists_gHom_commutatorPair_abelian` and
-  `TauCeti.LimitGroup.NTQ.notMem_range_abelian_commutatorPair` (the two towers of
-  `[u, v] = [u, x] = 1`); covers of the empty system by the free tower `F[X]`, through
-  `TauCeti.GroupAlgGeom.IsSeparatedBy.exists_bijective_gHom_coordGroup_empty`, and of `[x, a] = 1`
-  and `⟨a⟩ ∪ ⟨b⟩` by centralizer towers. The coordinate group of `⟨a⟩ ∪ ⟨b⟩` embeds in no
-  discriminated group, so in no discriminated tower
-  (`TauCeti.GroupAlgGeom.not_exists_injective_gHom_unionEquations`).
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.exists_comp_point_eq`: every point of $`P` is
+  $`\psi \circ p_j` for some $`j` and $`\psi`.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.V_eq_iUnion`: a tower cover of $`V(S)` writes it as
+  the union of the images.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.n_eq_zero_iff`: a tower cover of $`V(S)` is empty
+  exactly when $`S` has no solution.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.isIrreducible_range`: images of discriminated towers
+  are irreducible.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.Rad_eq_iInf_ker`: the radical of $`S` is the
+  intersection of the kernels of the evaluations at the $`p_j`.
+* {forward}`TauCeti.LimitGroup.NTQ.TowerCover.exists_closure_range_eq`,
+  {forward}`TauCeti.LimitGroup.NTQ.TowerCover.injective_hom_of_closure_eq`: over an irreducible
+  $`V(S)`, some image is dense, and its $`\theta_j` is injective.
+* Examples: {forward}`TauCeti.LimitGroup.NTQ.V_commutatorPair_eq_union_range`,
+  {forward}`TauCeti.LimitGroup.NTQ.exists_gHom_commutatorPair_free`,
+  {forward}`TauCeti.LimitGroup.NTQ.exists_gHom_commutatorPair_abelian` and
+  {forward}`TauCeti.LimitGroup.NTQ.notMem_range_abelian_commutatorPair` (the two towers of
+  $`[u, v] = [u, x] = 1`); covers of the empty system by the free tower $`F[X]`, through
+  {name}`TauCeti.GroupAlgGeom.IsSeparatedBy.exists_bijective_gHom_coordGroup_empty`, and of
+  $`[x, a] = 1` and $`\langle a\rangle \cup \langle b\rangle` by centralizer towers. The coordinate
+  group of $`\langle a\rangle \cup \langle b\rangle` embeds in no discriminated group, so in no
+  discriminated tower ({name}`TauCeti.GroupAlgGeom.not_exists_injective_gHom_unionEquations`).
 
 ## References
 
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §0, Theorems 2–3.
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.6, Theorem 6.
 -/
 
@@ -83,25 +88,27 @@ namespace TauCeti.LimitGroup.NTQ
 
 variable {G : Type u} [Group G] {X : Type w}
 
-/-- A *tower cover* of a set `P` of solutions of a system `S` over `G`: finitely many normalized
-towers over `G`, each with a `G`-homomorphism from the coordinate group of `S`, such that every
-point of `P` is the composite of the images of the variables with a homomorphism of one of the
-towers to `G` over `G`. The images need not be irreducible; they are when the towers are
-discriminated by `G` (`TauCeti.LimitGroup.NTQ.TowerCover.isIrreducible_range`). -/
+/-- A _tower cover_ of a set {lean}`P` of solutions of a system {lean}`S` over {lean}`G`: finitely
+many normalized towers over {lean}`G`, each with a {lean}`G`-homomorphism from the coordinate group
+of {lean}`S`, such that every point of {lean}`P` is the composite of the images of the variables
+with a homomorphism of one of the towers to {lean}`G` over {lean}`G`. The images need not be
+irreducible; they are when the towers are discriminated by {lean}`G`
+({forward}`TauCeti.LimitGroup.NTQ.TowerCover.isIrreducible_range`). -/
 structure TowerCover (S : Set (GX G X)) (P : Set (X → G)) where
   /-- The number of towers. -/
   n : ℕ
-  /-- The top carrier of the `j`-th tower. -/
+  /-- The top carrier of the $`j`-th tower. -/
   carrier : Fin n → Type u
   /-- The group structure of the carriers. -/
   instGroup : ∀ j, Group (carrier j)
-  /-- The coefficient homomorphism of the `j`-th tower. -/
+  /-- The coefficient homomorphism of the {lean}`j`-th tower. -/
   coeff : ∀ j, G →* carrier j
-  /-- The `j`-th tower. -/
+  /-- The {lean}`j`-th tower. -/
   tower : ∀ j, Tower G (carrier j) (coeff j)
-  /-- The homomorphism `θ_j` from the coordinate group of `S` to the `j`-th carrier. -/
+  /-- The homomorphism $`\theta_j` from the coordinate group of {lean}`S` to the {lean}`j`-th
+  carrier. -/
   hom : ∀ j, GHom (CoordGroup.coeff (MonoidHom.id G) S) (coeff j)
-  /-- Every point of `P` factors through one of the towers. -/
+  /-- Every point of {lean}`P` factors through one of the towers. -/
   subset_iUnion : P ⊆ ⋃ j, Set.range fun ψ : GHom (coeff j) (MonoidHom.id G) ↦
     ⇑ψ ∘ ⇑(hom j) ∘ CoordGroup.genericPoint (MonoidHom.id G) S
 
@@ -111,21 +118,21 @@ namespace TowerCover
 
 variable {S : Set (GX G X)} {P : Set (X → G)}
 
-/-- The tuple `p_j` of the images of the variables in the `j`-th carrier. -/
+/-- The tuple $`p_j` of the images of the variables in the {lean}`j`-th carrier. -/
 def point (c : TowerCover S P) (j : Fin c.n) : X → c.carrier j :=
   ⇑(c.hom j) ∘ CoordGroup.genericPoint (MonoidHom.id G) S
 
 theorem point_def (c : TowerCover S P) (j : Fin c.n) :
     c.point j = ⇑(c.hom j) ∘ CoordGroup.genericPoint (MonoidHom.id G) S := (rfl)
 
-/-- Evaluating an equation at `p_j` gives the image under `θ_j` of its class in the coordinate
-group. -/
+/-- Evaluating an equation at $`p_j` gives the image under $`\theta_j` of its class in the
+coordinate group. -/
 @[simp]
 theorem eval_point (c : TowerCover S P) (j : Fin c.n) (w : GX G X) :
     eval (c.coeff j) (c.point j) w = c.hom j (w : CoordGroup (MonoidHom.id G) S) := by
   rw [point_def, ← map_eval, CoordGroup.eval_genericPoint]
 
-/-- The points `ψ ∘ p_j` are solutions of `S`. -/
+/-- The points $`\psi \circ p_j` are solutions of {lean}`S`. -/
 theorem range_subset_V (c : TowerCover S P) (j : Fin c.n) :
     (Set.range fun ψ : GHom (c.coeff j) (MonoidHom.id G) ↦ ⇑ψ ∘ c.point j) ⊆
       V (MonoidHom.id G) S := by
@@ -133,20 +140,20 @@ theorem range_subset_V (c : TowerCover S P) (j : Fin c.n) :
   have h := (ψ.comp (c.hom j)).comp_mem_V (CoordGroup.genericPoint_mem_V S)
   rwa [GHom.coe_comp, Function.comp_assoc, ← point_def] at h
 
-/-- Every point of `P` is `ψ ∘ p_j` for some tower `j` and some homomorphism `ψ` of the `j`-th
-tower to `G` over `G`. -/
+/-- Every point of {lean}`P` is $`\psi \circ p_j` for some tower $`j` and some homomorphism $`\psi`
+of the $`j`-th tower to {lean}`G` over {lean}`G`. -/
 theorem exists_comp_point_eq (c : TowerCover S P) {v : X → G} (hv : v ∈ P) :
     ∃ j, ∃ ψ : GHom (c.coeff j) (MonoidHom.id G), ⇑ψ ∘ c.point j = v :=
   Set.mem_iUnion.1 (c.subset_iUnion hv)
 
-/-- A tower cover of `V(S)` writes `V(S)` as the union of the images of its towers. -/
+/-- A tower cover of $`V(S)` writes $`V(S)` as the union of the images of its towers. -/
 theorem V_eq_iUnion (c : TowerCover S (V (MonoidHom.id G) S)) :
     V (MonoidHom.id G) S = ⋃ j, Set.range fun ψ : GHom (c.coeff j) (MonoidHom.id G) ↦
       ⇑ψ ∘ c.point j :=
   c.subset_iUnion.antisymm (Set.iUnion_subset c.range_subset_V)
 
-/-- A tower cover of `V(S)` has no tower exactly when `S` has no solution: every tower has a
-homomorphism to `G` over `G`, its retraction. -/
+/-- A tower cover of $`V(S)` has no tower exactly when {lean}`S` has no solution: every tower has a
+homomorphism to {lean}`G` over {lean}`G`, its retraction. -/
 theorem n_eq_zero_iff (c : TowerCover S (V (MonoidHom.id G) S)) :
     c.n = 0 ↔ V (MonoidHom.id G) S = ∅ := by
   refine ⟨fun h ↦ Set.subset_empty_iff.1 (c.subset_iUnion.trans
@@ -155,7 +162,7 @@ theorem n_eq_zero_iff (c : TowerCover S (V (MonoidHom.id G) S)) :
   exact Set.eq_empty_iff_forall_notMem.1 h _
     (c.range_subset_V ⟨0, hn⟩ ⟨(c.tower _).retractionGHom, rfl⟩)
 
-/-- The image of a tower discriminated by `G` is irreducible in the Zariski topology. -/
+/-- The image of a tower discriminated by {lean}`G` is irreducible in the Zariski topology. -/
 theorem isIrreducible_range (c : TowerCover S P) (j : Fin c.n)
     (h : IsDiscriminatedBy (c.coeff j) (MonoidHom.id G)) :
     @IsIrreducible (X → G) (zariskiTopology (MonoidHom.id G) X)
@@ -170,9 +177,10 @@ private theorem mem_I_range (c : TowerCover S P) {j : Fin c.n} {w : GX G X}
   rintro _ ⟨ψ, rfl⟩
   rw [← map_eval, eval_point, hw, _root_.map_one]
 
-/-- The radical of `S` is the intersection of the kernels of the evaluations `G[X] → T_j` at the
-tuples `p_j` of a tower cover of `V(S)`: a word vanishing at every `p_j` vanishes on every image,
-and a word of the radical vanishes at `p_j` since `θ_j` is defined on the coordinate group. -/
+/-- The radical of {lean}`S` is the intersection of the kernels of the evaluations $`G[X] \to T_j`
+at the tuples $`p_j` of a tower cover of $`V(S)`: a word vanishing at every $`p_j` vanishes on every
+image, and a word of the radical vanishes at $`p_j` since $`\theta_j` is defined on the coordinate
+group. -/
 theorem Rad_eq_iInf_ker (c : TowerCover S (V (MonoidHom.id G) S)) :
     Rad (MonoidHom.id G) S = ⨅ j, (eval (c.coeff j) (c.point j)).ker := by
   refine le_antisymm (le_iInf fun j w hw ↦ ?_) fun w hw ↦ ?_
@@ -181,8 +189,8 @@ theorem Rad_eq_iInf_ker (c : TowerCover S (V (MonoidHom.id G) S)) :
     exact Subgroup.mem_iInf.2 fun j ↦ c.mem_I_range
       ((c.eval_point j w).symm.trans (MonoidHom.mem_ker.1 (Subgroup.mem_iInf.1 hw j)))
 
-/-- If `V(S)` is irreducible, the image of some tower of a tower cover of `V(S)` is dense in
-`V(S)`. -/
+/-- If $`V(S)` is irreducible, the image of some tower of a tower cover of $`V(S)` is dense in
+$`V(S)`. -/
 theorem exists_closure_range_eq (c : TowerCover S (V (MonoidHom.id G) S))
     (hS : @IsIrreducible (X → G) (zariskiTopology (MonoidHom.id G) X) (V (MonoidHom.id G) S)) :
     ∃ j, @closure (X → G) (zariskiTopology (MonoidHom.id G) X)
@@ -194,8 +202,9 @@ theorem exists_closure_range_eq (c : TowerCover S (V (MonoidHom.id G) S))
     (c.V_eq_iUnion.le.trans (Set.iUnion_mono fun _ ↦ subset_closure))
   exact ⟨j, (closure_minimal (c.range_subset_V j) (isClosed_V S)).antisymm hj⟩
 
-/-- If the image of the `j`-th tower is dense in `V(S)`, then `θ_j` is injective: an element of
-the coordinate group killed by `θ_j` is a word vanishing on that image, hence on `V(S)`. -/
+/-- If the image of the {lean}`j`-th tower is dense in $`V(S)`, then $`\theta_j` is injective: an
+element of the coordinate group killed by $`\theta_j` is a word vanishing on that image, hence on
+$`V(S)`. -/
 theorem injective_hom_of_closure_eq (c : TowerCover S P) {j : Fin c.n}
     (h : @closure (X → G) (zariskiTopology (MonoidHom.id G) X)
       (Set.range fun ψ : GHom (c.coeff j) (MonoidHom.id G) ↦ ⇑ψ ∘ c.point j) =
@@ -214,7 +223,7 @@ theorem injective_hom_of_closure_eq (c : TowerCover S P) {j : Fin c.n}
 `GHom _ ((c.mono h).coeff j)` and `GHom _ (c.coeff j)`, agree only after unfolding the
 construction, and `simp` checks such agreements at reducible transparency. -/
 
-/-- A tower cover of `P` is a tower cover of every subset of `P`. -/
+/-- A tower cover of {lean}`P` is a tower cover of every subset of {lean}`P`. -/
 abbrev mono (c : TowerCover S P) {P' : Set (X → G)} (h : P' ⊆ P) : TowerCover S P' where
   n := c.n
   carrier := c.carrier
@@ -242,8 +251,8 @@ theorem mono_point (j : Fin c.n) : (c.mono h).point j = c.point j := (rfl)
 
 end mono
 
-/-- The tower cover of `V(S)` with one tower, given by an isomorphism of the coordinate group of
-`S` with the top carrier of a tower. -/
+/-- The tower cover of $`V(S)` with one tower, given by an isomorphism of the coordinate group of
+{lean}`S` with the top carrier of a tower. -/
 abbrev ofBijective {T : Type u} [Group T] {ι : G →* T} (t : Tower G T ι)
     (θ : GHom (CoordGroup.coeff (MonoidHom.id G) S) ι) (hθ : Function.Bijective θ) :
     TowerCover S (V (MonoidHom.id G) S) where
@@ -300,10 +309,11 @@ noncomputable example {α : Type u} (a : α) :
     (exists_bijective_gHom_coordGroup_centralizerExt a).choose
     (exists_bijective_gHom_coordGroup_centralizerExt a).choose_spec.1
 
-/-- Over a commutative transitive group `G`, the solutions of `[u, v] = [u, x] = 1` are the images,
-under the homomorphisms over `G` to `G`, of two tuples: `(1, v, x)` in `G ∗ F(v, x)`, the carrier
-of a free level, whose image is the solutions with `u = 1`, and `(u, v, x)` in `G ∗ ℤ³`, the
-carrier of an abelian level, whose image is the pairwise commuting triples. -/
+/-- Over a commutative transitive group {lean}`G`, the solutions of $`[u, v] = [u, x] = 1` are the
+images, under the homomorphisms over {lean}`G` to {lean}`G`, of two tuples: $`(1, v, x)` in
+$`G * F(v, x)`, the carrier of a free level, whose image is the solutions with $`u = 1`, and
+$`(u, v, x)` in $`G * \mathbb{Z}^3`, the carrier of an abelian level, whose image is the pairwise
+commuting triples. -/
 theorem V_commutatorPair_eq_union_range (hG : IsCommTransitive G) :
     V (MonoidHom.id G) (commutatorPair G) =
       (Set.range fun ψ : GHom (inl : G →* GX G (Fin 2)) (MonoidHom.id G) ↦
@@ -333,10 +343,10 @@ theorem V_commutatorPair_eq_union_range (hG : IsCommTransitive G) :
     refine ψ.comp_mem_V (mem_V_commutatorPair.2 ⟨?_, ?_⟩) <;>
       exact ((Commute.all _ _).map inr)
 
-/-- If `G[v, x]` is separated by `G` over `G`, as it is over a nonabelian free group
-(`TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_isFreeGroup`), the word map
-`(u, v, x) ↦ (1, v, x)` induces a `G`-homomorphism from the coordinate group of
-`[u, v] = [u, x] = 1` to the free level `G ∗ F(v, x)`. -/
+/-- If $`G[v, x]` is separated by {lean}`G` over {lean}`G`, as it is over a nonabelian free group
+({name}`TauCeti.GroupAlgGeom.GX.isDiscriminatedBy_of_isFreeGroup`), the word map
+$`(u, v, x) \mapsto (1, v, x)` induces a {lean}`G`-homomorphism from the coordinate group of
+$`[u, v] = [u, x] = 1` to the free level $`G * F(v, x)`. -/
 theorem exists_gHom_commutatorPair_free
     (h : IsSeparatedBy (inl : G →* GX G (Fin 2)) (MonoidHom.id G)) :
     ∃ θ : GHom (CoordGroup.coeff (MonoidHom.id G) (commutatorPair G)) (inl : G →* GX G (Fin 2)),
@@ -344,9 +354,9 @@ theorem exists_gHom_commutatorPair_free
         ![1, inr (of 0), inr (of 1)] :=
   h.exists_gHom_coordGroup (by simp)
 
-/-- Over a nonabelian fully residually free group `G`, for instance a nonabelian free group, the
-word map `(u, v, x) ↦ (u, v, x)` induces a `G`-homomorphism from the coordinate group of
-`[u, v] = [u, x] = 1` to the abelian level `G ∗ ℤ³`. -/
+/-- Over a nonabelian fully residually free group {lean}`G`, for instance a nonabelian free group,
+the word map $`(u, v, x) \mapsto (u, v, x)` induces a {lean}`G`-homomorphism from the coordinate
+group of $`[u, v] = [u, x] = 1` to the abelian level $`G * \mathbb{Z}^3`. -/
 theorem exists_gHom_commutatorPair_abelian (hG : IsFullyResiduallyFree G)
     (hG' : ¬IsMulCommutative G) :
     ∃ θ : GHom (CoordGroup.coeff (MonoidHom.id G) (commutatorPair G))
@@ -358,9 +368,9 @@ theorem exists_gHom_commutatorPair_abelian (hG : IsFullyResiduallyFree G)
   exact ((c.isDiscriminatedBy hG).of_injective f hf).isSeparatedBy.exists_gHom_coordGroup
     (mem_V_commutatorPair.2 ⟨(Commute.all _ _).map inr, (Commute.all _ _).map inr⟩)
 
-/-- For non-commuting `a`, `b` in `G`, the solution `(u, v, x) = (1, a, b)` of
-`[u, v] = [u, x] = 1` is not in the image of the abelian level `G ∗ ℤ³`, whose points are pairwise
-commuting triples. -/
+/-- For non-commuting {lean}`a`, {lean}`b` in {lean}`G`, the solution $`(u, v, x) = (1, a, b)` of
+$`[u, v] = [u, x] = 1` is not in the image of the abelian level $`G * \mathbb{Z}^3`, whose points
+are pairwise commuting triples. -/
 theorem notMem_range_abelian_commutatorPair {a b : G} (hab : ¬Commute a b) :
     ![1, a, b] ∉ Set.range fun ψ : GHom (inl : G →* Monoid.Coprod G (Fin 3 → Multiplicative ℤ))
       (MonoidHom.id G) ↦ ⇑ψ ∘ fun i ↦ inr (Pi.mulSingle i (Multiplicative.ofAdd 1)) := by

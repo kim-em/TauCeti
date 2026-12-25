@@ -8,54 +8,59 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Regular
 import Mathlib.GroupTheory.Commutator.Basic
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard quadratic equations under a change of the coefficient group
 
-A homomorphism `f : G →* H` that keeps the coefficients of a standard quadratic equation `S` over
-`G` nontrivial carries `S` to a standard quadratic equation `S.map f h` over `H` of the same type,
-in the same variables, with coefficients `f cⱼ` and `f d`. Solving `S.map f h` in a group receiving
-`H` through `ι` is the same as solving `S` through `ι ∘ f`, and the notions attached to solutions
+A homomorphism $`f` from $`G` to $`H` that keeps the coefficients of a standard quadratic equation
+$`S` over $`G` nontrivial carries $`S` to a standard quadratic equation
+$`\operatorname{map}(f, S, h)` over $`H` of the same type, in the same variables, with coefficients
+$`f c_j` and $`f(d)`. Solving $`\operatorname{map}(f, S, h)` in a group receiving $`H` through
+$`\iota` is the same as solving $`S` through $`\iota \circ f`, and the notions attached to solutions
 (degenerate, commutative and general-position solutions, regularity) agree.
 
-In a triangular system ([IFT], Definition 43) the equation of a level has coefficients in `G` and
-the variables of the lower levels, and is solved over the coordinate group of the lower levels.
-Its image under the quotient map is the same equation as a standard quadratic equation over that
-group, so results about equations over their own coefficient group apply to it. The coefficients
-must stay nontrivial: if `f d = 1`, the image of `[x, y] d = 1` would be `[x, y] = 1`, an equation
-of another type.
+In a triangular system (\[IFT\], Definition 43) the equation of a level has coefficients in $`G` and
+the variables of the lower levels, and is solved over the coordinate group of the lower levels. Its
+image under the quotient map is the same equation as a standard quadratic equation over that group,
+so results about equations over their own coefficient group apply to it. The coefficients must stay
+nontrivial: if $`f(d) = 1`, the image of $`[x, y] d = 1` would be $`[x, y] = 1`, an equation of
+another type.
 
-The coefficient group of the lower levels may change as well. Let `f : G →* G'` be injective,
-with `G'` separated by `G` over `G`, and let `E ⊆ G[Y]` be the system of the lower levels. An
-equation with coefficients in `G[Y]` is then regular over the coordinate group of `E` over `G`
-exactly when it is regular, through the induced map `G[Y] →* G'[Y]`, over the coordinate group of
-the image of `E` over `G'`: the former embeds in the latter, which is separated by it over it
-(`TauCeti.GroupAlgGeom.CoordGroup.isSeparatedBy_mapCoeff`).
+The coefficient group of the lower levels may change as well. Let $`f` from $`G` to $`G'` be
+injective, with $`G'` separated by $`G` over $`G`, and let $`E \subseteq G[Y]` be the system of the
+lower levels. An equation with coefficients in $`G[Y]` is then regular over the coordinate group of
+$`E` over $`G` exactly when it is regular, through the induced map from $`G[Y]` to $`G'[Y]`, over
+the coordinate group of the image of $`E` over $`G'`: the former embeds in the latter, which is
+separated by it over it ({name}`TauCeti.GroupAlgGeom.CoordGroup.isSeparatedBy_mapCoeff`).
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.map`: the image of a standard quadratic equation under
-  a homomorphism of the coefficient group that keeps its coefficients nontrivial.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.map`: the image of a standard quadratic equation
+  under a homomorphism of the coefficient group that keeps its coefficients nontrivial.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_map`: the solutions of `S.map f h` through `ι`
-  are the solutions of `S` through `ι ∘ f`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isRegular_map_iff`: `S.map f h` is regular through `ι`
-  exactly when `S` is regular through `ι ∘ f`; likewise for degenerate, commutative and
-  general-position solutions.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_map_eq`: an equation whose coefficients lie in
-  the range of `f` is the image under `f` of an equation over `G`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isRegular_comp_map_iff`: along an injective change of
-  coefficients `f : G →* G'` by which `G'` is separated over `G`, an equation is regular over the
-  coordinate group of a lower system over `G` exactly when it is regular over that of its image
-  over `G'`.
-* `TauCeti.GroupAlgGeom.Quadratic.isRegular_commutator_eq_commutator_eval`: over `F(a, b)[t]`, the
-  equation `[x, y] = [a, t]` is regular along the specialisation `t ↦ b`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_map`: the solutions of
+  $`\operatorname{map}(f, S, h)` through $`\iota` are the solutions of $`S` through
+  $`\iota \circ f`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isRegular_map_iff`:
+  $`\operatorname{map}(f, S, h)` is regular through $`\iota` exactly when $`S` is regular through
+  $`\iota \circ f`; likewise for degenerate, commutative and general-position solutions.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_map_eq`: an equation whose coefficients
+  lie in the range of $`f` is the image under $`f` of an equation over $`G`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isRegular_comp_map_iff`: along an injective
+  change of coefficients $`f` from $`G` to $`G'` by which $`G'` is separated over $`G`, an equation
+  is regular over the coordinate group of a lower system over $`G` exactly when it is regular over
+  that of its image over $`G'`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.isRegular_commutator_eq_commutator_eval`: over
+  $`F(a, b)[t]`, the equation $`[x, y] = [a, t]` is regular along the specialisation $`t \mapsto b`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definitions 3 and 6, and §7.6, Definition 43.
 -/
 
@@ -67,9 +72,9 @@ namespace TauCeti.GroupAlgGeom.Quadratic.Standard
 
 variable {G H K X : Type*} [Group G] [Group H] [Group K]
 
-/-- The image of a standard quadratic equation over `G` under a homomorphism `f : G →* H` that
-keeps its coefficients nontrivial: the standard quadratic equation over `H` of the same type and
-in the same variables, with coefficients `f cⱼ` and `f d`. -/
+/-- The image of a standard quadratic equation over {lean}`G` under a homomorphism
+{lean}`f : G →* H` that keeps its coefficients nontrivial: the standard quadratic equation over
+{lean}`H` of the same type and in the same variables, with coefficients $`f c_j` and $`f(d)`. -/
 def map (f : G →* H) : (S : Standard G X) → (∀ g ∈ S.coeffs, f g ≠ 1) → Standard H X
   | orientable n hn x y inj, _ => orientable n hn x y inj
   | orientableCoeff n m hnm x y z inj c _ d _, h =>
@@ -90,8 +95,8 @@ theorem map_orientable (hn : 0 < n) (inj : (Sum.elim x y).Injective)
     (h : ∀ g ∈ (orientable n hn x y inj).coeffs, f g ≠ 1) :
     (orientable n hn x y inj).map f h = orientable n hn x y inj := (rfl)
 
-/-- The image of an orientable equation with coefficients `cⱼ` and `d` is the same equation with
-coefficients `f cⱼ` and `f d`. -/
+/-- The image of an orientable equation with coefficients $`c_j` and {lean}`d` is the same equation
+with coefficients $`f c_j` and {lean}`f d`. -/
 @[simp]
 theorem map_orientableCoeff (hnm : 0 < n + m) (inj : (Sum.elim (Sum.elim x y) z).Injective)
     (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1)
@@ -106,8 +111,8 @@ theorem map_nonorientable {x : Fin n → X} (hn : 0 < n) (inj : x.Injective)
     (h : ∀ g ∈ (nonorientable n hn x inj).coeffs, f g ≠ 1) :
     (nonorientable n hn x inj).map f h = nonorientable n hn x inj := (rfl)
 
-/-- The image of a non-orientable equation with coefficients `cⱼ` and `d` is the same equation
-with coefficients `f cⱼ` and `f d`. -/
+/-- The image of a non-orientable equation with coefficients $`c_j` and {lean}`d` is the same
+equation with coefficients $`f c_j` and {lean}`f d`. -/
 @[simp]
 theorem map_nonorientableCoeff {x : Fin n → X} (hn : 0 < n) (inj : (Sum.elim x z).Injective)
     (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1)
@@ -120,8 +125,8 @@ end Constructors
 
 variable (f : G →* H) (S : Standard G X) (h : ∀ g ∈ S.coeffs, f g ≠ 1)
 
-/-- The atoms of the image equation are the images of the atoms of `S`: each coefficient `g` is
-replaced by `f g` and the variables are unchanged. -/
+/-- The atoms of the image equation are the images of the atoms of {lean}`S`: each coefficient $`g`
+is replaced by $`f(g)` and the variables are unchanged. -/
 @[simp]
 theorem atoms_map :
     (S.map f h).atoms = S.atoms.map (Monoid.Coprod.map f (FreeGroup.map id)) := by
@@ -132,44 +137,44 @@ theorem atoms_map :
 theorem constant_map : (S.map f h).constant = f S.constant := by
   cases S <;> simp
 
-/-- The left side of the image equation is the left side of `S` with each coefficient `g`
-replaced by `f g` and the variables unchanged. -/
+/-- The left side of the image equation is the left side of {lean}`S` with each coefficient $`g`
+replaced by $`f(g)` and the variables unchanged. -/
 @[simp]
 theorem toWord_map :
     (S.map f h).toWord = Monoid.Coprod.map f (FreeGroup.map id) S.toWord := by
   simp [toWord_def, map_list_prod]
 
-/-- The coefficients of the image equation are the images of the coefficients of `S`. -/
+/-- The coefficients of the image equation are the images of the coefficients of {lean}`S`. -/
 @[simp]
 theorem coeffs_map : (S.map f h).coeffs = S.coeffs.map f := by
   cases S <;> simp [Function.comp_def]
 
-/-- The image equation has the variables of `S`. -/
+/-- The image equation has the variables of {lean}`S`. -/
 @[simp]
 theorem vars_map : (S.map f h).vars = S.vars := by
   cases S <;> simp
 
-/-- The image equation has the invariant `κ` of `S`. -/
+/-- The image equation has the invariant $`\kappa` of {lean}`S`. -/
 @[simp]
 theorem kappa_map : (S.map f h).kappa = S.kappa := by
   cases S <;> simp
 
-/-- The image equation has the genus of `S`. -/
+/-- The image equation has the genus of {lean}`S`. -/
 @[simp]
 theorem genus_map : (S.map f h).genus = S.genus := by
   cases S <;> simp
 
-/-- The image equation has the atomic rank of `S`. -/
+/-- The image equation has the atomic rank of {lean}`S`. -/
 @[simp]
 theorem atomicRank_map : (S.map f h).atomicRank = S.atomicRank := by
   simp [atomicRank_def]
 
-/-- The image equation has the Euler characteristic of `S`. -/
+/-- The image equation has the Euler characteristic of {lean}`S`. -/
 @[simp]
 theorem eulerChar_map : (S.map f h).eulerChar = S.eulerChar := by
   cases S <;> simp
 
-/-- The image equation is orientable exactly when `S` is. -/
+/-- The image equation is orientable exactly when {lean}`S` is. -/
 @[simp]
 theorem isOrientable_map_iff : (S.map f h).IsOrientable ↔ S.IsOrientable := by
   cases S <;> simp
@@ -179,40 +184,44 @@ theorem isOrientable_map_iff : (S.map f h).IsOrientable ↔ S.IsOrientable := by
 theorem map_id (h : ∀ g ∈ S.coeffs, MonoidHom.id G g ≠ 1) : S.map (.id G) h = S := by
   cases S <;> rfl
 
-/-- Changing the coefficients along `f` and then along `g` is changing them along `g ∘ f`. -/
+/-- Changing the coefficients along {lean}`f` and then along {lean}`g` is changing them along
+$`g \circ f`. -/
 @[simp]
 theorem map_map (g : H →* K) (hg : ∀ k ∈ (S.map f h).coeffs, g k ≠ 1) :
     (S.map f h).map g hg =
       S.map (g.comp f) fun k hk ↦ hg (f k) (coeffs_map f S h ▸ List.mem_map_of_mem hk) := by
   cases S <;> rfl
 
-/-- The solutions of the image equation through `ι` are the solutions of `S` through `ι ∘ f`. -/
+/-- The solutions of the image equation through {lean}`ι` are the solutions of {lean}`S` through
+$`\iota \circ f`. -/
 theorem V_toWord_map (ι : H →* K) : V ι {(S.map f h).toWord} = V (ι.comp f) {S.toWord} := by
   ext v
   simp
 
-/-- A point is degenerate for the image equation through `ι` exactly when it is degenerate for `S`
-through `ι ∘ f`: the atoms of the image take the values of the atoms of `S`. -/
+/-- A point is degenerate for the image equation through {lean}`ι` exactly when it is degenerate for
+{lean}`S` through $`\iota \circ f`: the atoms of the image take the values of the atoms of
+{lean}`S`. -/
 @[simp]
 theorem isDegenerate_map_iff (ι : H →* K) (v : X → K) :
     (S.map f h).IsDegenerate ι v ↔ S.IsDegenerate (ι.comp f) v := by
   simp [isDegenerate_iff]
 
-/-- A point is commutative for the image equation through `ι` exactly when it is commutative for
-`S` through `ι ∘ f`. -/
+/-- A point is commutative for the image equation through {lean}`ι` exactly when it is commutative
+for {lean}`S` through $`\iota \circ f`. -/
 @[simp]
 theorem isCommutative_map_iff (ι : H →* K) (v : X → K) :
     (S.map f h).IsCommutative ι v ↔ S.IsCommutative (ι.comp f) v := by
   simp [isCommutative_iff, Function.comp_def]
 
-/-- A point is in general position for the image equation through `ι` exactly when it is in
-general position for `S` through `ι ∘ f`. -/
+/-- A point is in general position for the image equation through {lean}`ι` exactly when it is in
+general position for {lean}`S` through $`\iota \circ f`. -/
 @[simp]
 theorem isGeneralPosition_map_iff (ι : H →* K) (v : X → K) :
     (S.map f h).IsGeneralPosition ι v ↔ S.IsGeneralPosition (ι.comp f) v := by
   simp [isGeneralPosition_iff, Function.comp_def]
 
-/-- The image equation is regular through `ι` exactly when `S` is regular through `ι ∘ f`. -/
+/-- The image equation is regular through {lean}`ι` exactly when {lean}`S` is regular through
+$`\iota \circ f`. -/
 @[simp]
 theorem isRegular_map_iff (ι : H →* K) : (S.map f h).IsRegular ι ↔ S.IsRegular (ι.comp f) := by
   have hd : f S.constant = 1 ↔ S.constant = 1 := by
@@ -220,8 +229,8 @@ theorem isRegular_map_iff (ι : H →* K) : (S.map f h).IsRegular ι ↔ S.IsReg
   rw [isRegular_def, isRegular_def, V_toWord_map]
   simp [hd]
 
-/-- A standard quadratic equation over `H` all of whose coefficients lie in the range of
-`f : G →* H` is the image under `f` of a standard quadratic equation over `G`. -/
+/-- A standard quadratic equation over {lean}`H` all of whose coefficients lie in the range of
+{lean}`f : G →* H` is the image under {lean}`f` of a standard quadratic equation over {lean}`G`. -/
 theorem exists_map_eq {f : G →* H} (S : Standard H X) (hS : ∀ g ∈ S.coeffs, g ∈ f.range) :
     ∃ (S₀ : Standard G X) (h : ∀ g ∈ S₀.coeffs, f g ≠ 1), S₀.map f h = S := by
   cases S with
@@ -244,10 +253,11 @@ section CoordGroup
 
 variable {G' Y : Type*} [Group G'] {f : G →* G'}
 
-/-- Let `f : G →* G'` be injective, with `G'` separated by `G` over `G`. A standard quadratic
-equation `Q` with coefficients in `G[Y]` is regular over the coordinate group `G[Y] ⧸ Rad_G(E)` of
-a system `E ⊆ G[Y]` exactly when it is regular, through the induced map `G[Y] →* G'[Y]`, over the
-coordinate group `G'[Y] ⧸ Rad_{G'}(f(E))` of the image of `E`. -/
+/-- Let {lean}`f : G →* G'` be injective, with {lean}`G'` separated by {lean}`G` over {lean}`G`. A
+standard quadratic equation {lean}`Q` with coefficients in $`G[Y]` is regular over the coordinate
+group $`G[Y] / \operatorname{Rad}_G(E)` of a system $`E \subseteq G[Y]` exactly when it is regular,
+through the induced map from $`G[Y]` to $`G'[Y]`, over the coordinate group
+$`G'[Y] / \operatorname{Rad}_{G'}(f(E))` of the image of {lean}`E`. -/
 @[simp]
 theorem isRegular_comp_map_iff (hf : Function.Injective f) (hsep : IsSeparatedBy f (.id G))
     (E : Set (GX G Y)) (Q : Standard (GX G Y) X) :
@@ -283,8 +293,8 @@ open scoped commutatorElement
 
 section Examples
 
-/-- Over `F(a, b)[t]`, the equation `[x, y] = [a, t]` is regular along the specialisation
-`t ↦ b`: its image over `F(a, b)` is the regular equation `[x, y] = [a, b]`. -/
+/-- Over $`F(a, b)[t]`, the equation $`[x, y] = [a, t]` is regular along the specialisation
+$`t \mapsto b`: its image over $`F(a, b)` is the regular equation $`[x, y] = [a, b]`. -/
 theorem isRegular_commutator_eq_commutator_eval :
     (Standard.orientableCoeff 1 0 one_pos ![0] ![1] Fin.elim0 (by decide) Fin.elim0 (by simp)
       ⁅(inl (FreeGroup.of 0) : GX (FreeGroup (Fin 2)) Unit)⁻¹,

@@ -6,40 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.LambdaTree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Geodesic `0`-hyperbolic `Λ`-metric spaces are `Λ`-trees
+# Geodesic $`0`-hyperbolic $`\Lambda`-metric spaces are $`\Lambda`-trees
 
-Let `(X, d)` be a `Λ`-metric space and `v` a point of `X`. The *Gromov product* of `x` and `y`
-based at `v` is `(x · y)_v = (d v x + d v y - d x y) / 2`; we work with its double
-`d v x + d v y - d x y`, which lies in `Λ`. The space is *`0`-hyperbolic with respect to `v`* when
-`min ((x · y)_v, (y · z)_v) ≤ (x · z)_v` for all `x`, `y`, `z`.
+Let $`(X, d)` be a $`\Lambda`-metric space and $`v` a point of $`X`. The _Gromov product_ of $`x`
+and $`y` based at $`v` is $`(x \cdot y)_v = (d v x + d v y - d x y) / 2`; we work with its double
+$`d(v, x) + d(v, y) - d(x, y)`, which lies in $`\Lambda`. The space is _$`0`-hyperbolic with respect
+to $`v`_ when $`\min ((x \cdot y)_v, (y \cdot z)_v) \le (x \cdot z)_v` for all $`x`, $`y`, $`z`.
 
-In a `Λ`-tree the Gromov products lie in `Λ` and are `0`-hyperbolic with respect to every base
-point (`TauCeti.LambdaMetric.IsTree.even_dist_add_dist_sub_dist` and
-`TauCeti.LambdaMetric.IsTree.min_dist_add_dist_sub_dist_le`). This file proves the converse: a
-geodesic `Λ`-metric space which, for *one* base point `v`, is `0`-hyperbolic and has its Gromov
-products in `Λ`, is a `Λ`-tree. This is the criterion by which the spaces built from a based
-`0`-hyperbolic object, such as a Lyndon length function, are shown to be `Λ`-trees.
+In a $`\Lambda`-tree the Gromov products lie in $`\Lambda` and are $`0`-hyperbolic with respect to
+every base point
+({name (scope := "TauCeti.GroupTheory.LambdaTree.GromovProduct")}`TauCeti.LambdaMetric.IsTree.even_dist_add_dist_sub_dist`
+and
+{name (scope := "TauCeti.GroupTheory.LambdaTree.GromovProduct")}`TauCeti.LambdaMetric.IsTree.min_dist_add_dist_sub_dist_le`).
+This file proves the converse: a geodesic $`\Lambda`-metric space which, for _one_ base point $`v`,
+is $`0`-hyperbolic and has its Gromov products in $`\Lambda`, is a $`\Lambda`-tree. This is the
+criterion by which the spaces built from a based $`0`-hyperbolic object, such as a Lyndon length
+function, are shown to be $`\Lambda`-trees.
 
-Both conditions pass from one base point to every base point. Given them, a point of a segment
-from `x` to `y` at distance at most `(y · z)_x` from `x` lies on every segment from `x` to `z`,
-which gives (T3), and two segments from `w` whose other ends `x`, `y` satisfy `(x · y)_w = 0` have
-a segment as their union, which gives (T2).
+Both conditions pass from one base point to every base point. Given them, a point of a segment from
+$`x` to $`y` at distance at most $`(y \cdot z)_x` from $`x` lies on every segment from $`x` to $`z`,
+which gives (T3), and two segments from $`w` whose other ends $`x`, $`y` satisfy
+$`(x \cdot y)_w = 0` have a segment as their union, which gives (T2).
 
 ## Main results
 
-* `TauCeti.LambdaMetric.even_dist_add_dist_sub_dist_of_forall`: if the Gromov products based at
-  one point lie in `Λ`, so do those based at any point.
-* `TauCeti.LambdaMetric.min_dist_add_dist_sub_dist_le_of_forall`: `0`-hyperbolicity with respect
-  to one base point implies `0`-hyperbolicity with respect to any base point.
-* `TauCeti.LambdaMetric.IsGeodesic.isTree`: a geodesic `Λ`-metric space which is `0`-hyperbolic
-  and has its Gromov products in `Λ`, for one base point, is a `Λ`-tree.
+* {forward}`TauCeti.LambdaMetric.even_dist_add_dist_sub_dist_of_forall`: if the Gromov products
+  based at one point lie in $`\Lambda`, so do those based at any point.
+* {forward}`TauCeti.LambdaMetric.min_dist_add_dist_sub_dist_le_of_forall`: $`0`-hyperbolicity with
+  respect to one base point implies $`0`-hyperbolicity with respect to any base point.
+* {forward}`TauCeti.LambdaMetric.IsGeodesic.isTree`: a geodesic $`\Lambda`-metric space which is
+  $`0`-hyperbolic and has its Gromov products in $`\Lambda`, for one base point, is a
+  $`\Lambda`-tree.
 
 ## References
 
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §1.2 (`0`-hyperbolic
-  `Λ`-metric spaces and the change of base point) and §2.4 (the criterion).
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §1.2 ($`0`-hyperbolic
+  $`\Lambda`-metric spaces and the change of base point) and §2.4 (the criterion).
 -/
 
 public section
@@ -51,8 +58,8 @@ open Set
 variable {Λ X : Type*} [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ]
   {d : LambdaMetric Λ X}
 
-/-- If the Gromov products based at one point `v` lie in `Λ`, then so do the Gromov products
-based at any point `t`. -/
+/-- If the Gromov products based at one point {lean}`v` lie in {lean}`Λ`, then so do the Gromov
+products based at any point {lean}`t`. -/
 theorem even_dist_add_dist_sub_dist_of_forall {v : X}
     (h : ∀ x y, Even (d v x + d v y - d x y)) (t x y : X) : Even (d t x + d t y - d x y) := by
   obtain ⟨a, ha⟩ := h t x
@@ -60,8 +67,8 @@ theorem even_dist_add_dist_sub_dist_of_forall {v : X}
   obtain ⟨c, hc⟩ := h x y
   exact ⟨d v t - a - b + c, by grind⟩
 
-/-- A `Λ`-metric space which is `0`-hyperbolic with respect to one base point `v` is
-`0`-hyperbolic with respect to any base point `t`. -/
+/-- A {lean}`Λ`-metric space which is $`0`-hyperbolic with respect to one base point {lean}`v` is
+$`0`-hyperbolic with respect to any base point {lean}`t`. -/
 theorem min_dist_add_dist_sub_dist_le_of_forall {v : X}
     (h : ∀ x y z, min (d v x + d v y - d x y) (d v y + d v z - d y z) ≤ d v x + d v z - d x z)
     (t x y z : X) :
@@ -73,9 +80,9 @@ namespace IsSegment
 
 variable {σ τ : Set X} {x y z : X}
 
-/-- In a `Λ`-metric space which is `0`-hyperbolic with respect to `x`, a point of a segment from
-`x` to `y` whose distance from `x` is at most the Gromov product of `y` and `z` based at `x` lies
-on every segment from `x` to `z`. -/
+/-- In a {lean}`Λ`-metric space which is $`0`-hyperbolic with respect to {lean}`x`, a point of a
+segment from {lean}`x` to {lean}`y` whose distance from {lean}`x` is at most the Gromov product of
+{lean}`y` and {lean}`z` based at {lean}`x` lies on every segment from {lean}`x` to {lean}`z`. -/
 theorem mem_of_two_nsmul_dist_le
     (hx : ∀ y z t, min (d x y + d x z - d y z) (d x z + d x t - d z t) ≤ d x y + d x t - d y t)
     (hσ : d.IsSegment σ x y) (hτ : d.IsSegment τ x z) {u : X} (hu : u ∈ σ)
@@ -89,9 +96,10 @@ theorem mem_of_two_nsmul_dist_le
     grind [hx u y z, hx u z u', d.nonneg u u', d.symm z u']
   rwa [d.eq_zero_iff.1 this]
 
-/-- In a `Λ`-metric space which is `0`-hyperbolic with respect to `x`, two segments from `x`, to
-`y` and to `z`, intersect in a segment from `x` when the Gromov product of `y` and `z` based at
-`x` lies in `Λ`: the intersection is the part of either segment up to that distance from `x`. -/
+/-- In a {lean}`Λ`-metric space which is $`0`-hyperbolic with respect to {lean}`x`, two segments
+from {lean}`x`, to {lean}`y` and to {lean}`z`, intersect in a segment from {lean}`x` when the Gromov
+product of {lean}`y` and {lean}`z` based at {lean}`x` lies in {lean}`Λ`: the intersection is the
+part of either segment up to that distance from {lean}`x`. -/
 theorem exists_isSegment_inter
     (hx : ∀ y z t, min (d x y + d x z - d y z) (d x z + d x t - d z t) ≤ d x y + d x t - d y t)
     (heven : Even (d x y + d x z - d y z)) (hσ : d.IsSegment σ x y) (hτ : d.IsSegment τ x z) :
@@ -110,9 +118,10 @@ theorem exists_isSegment_inter
 
 end IsSegment
 
-/-- A geodesic `Λ`-metric space which, for some base point `v`, has its Gromov products
-`(x · y)_v` in `Λ` and is `0`-hyperbolic, `min ((x · y)_v, (y · z)_v) ≤ (x · z)_v`, is a `Λ`-tree.
-Both conditions are stated for the doubled Gromov products `d v x + d v y - d x y`. -/
+/-- A geodesic {lean}`Λ`-metric space which, for some base point {lean}`v`, has its Gromov products
+$`(x \cdot y)_v` in {lean}`Λ` and is $`0`-hyperbolic,
+$`\min ((x \cdot y)_v, (y \cdot z)_v) \le (x \cdot z)_v`, is a {lean}`Λ`-tree. Both conditions are
+stated for the doubled Gromov products $`d(v, x) + d(v, y) - d(x, y)`. -/
 theorem IsGeodesic.isTree (hd : d.IsGeodesic) (v : X)
     (heven : ∀ x y, Even (d v x + d v y - d x y))
     (hhyp : ∀ x y z,

@@ -8,44 +8,50 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Zariski
 public import TauCeti.GroupTheory.LimitGroup.MRDiagram.Basic
 import TauCeti.Topology.NoetherianSpace.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Makanin–Razborov diagrams and irreducible components
 
-Let `D` be a Makanin–Razborov diagram over the coefficient group `A`, let `L` be a target
-receiving the coefficients, and let `x` be a tuple of the root group of `D` such that the values
-at `x` of the `A`-homomorphisms from the root group to `L` are the solutions in `L` of a system
-`S` of equations (for instance the variables in the coordinate group of `S`). Each edge at the
-root then contributes a set of solutions of `S`: the values at `x` of the branch composites
+Let $`D` be a Makanin–Razborov diagram over the coefficient group $`A`, let $`L` be a target
+receiving the coefficients, and let $`x` be a tuple of the root group of $`D` such that the values
+at $`x` of the $`A`-homomorphisms from the root group to $`L` are the solutions in $`L` of a system
+$`S` of equations (for instance the variables in the coordinate group of $`S`). Each edge at the
+root then contributes a set of solutions of $`S`: the values at $`x` of the branch composites
 through this edge. If the diagram is complete, these finitely many sets cover the solution set
-of `S`; if moreover they are Zariski irreducible, the irreducible components of the solution set
+of $`S`; if moreover they are Zariski irreducible, the irreducible components of the solution set
 are among their Zariski closures.
 
-The sets of solutions obtained through the edges at the root (`MRDiagram.edgeImage`) and their
-covering of the solution set (`MRDiagram.iUnion_edgeImage_eq_V_of_isComplete`) are in
-`TauCeti.GroupTheory.LimitGroup.MRDiagram.Basic`.
+The sets of solutions obtained through the edges at the root
+({name (full := TauCeti.LimitGroup.MRDiagram.edgeImage)}`MRDiagram.edgeImage`) and their covering of
+the solution set
+({name (full := TauCeti.LimitGroup.MRDiagram.iUnion_edgeImage_eq_V_of_isComplete)}`MRDiagram.iUnion_edgeImage_eq_V_of_isComplete`)
+are in {module}`TauCeti.GroupTheory.LimitGroup.MRDiagram.Basic`.
 
 ## Main definitions
 
-* `MRDiagram.IsComponentNormalized`: the Zariski closures of the sets of solutions obtained
-  through the individual edges at the root are pairwise distinct and are exactly the irreducible
-  components of the solution set of `S`.
+* {forward (full := TauCeti.LimitGroup.MRDiagram.IsComponentNormalized)}`MRDiagram.IsComponentNormalized`:
+  the Zariski closures of the sets of solutions obtained through the individual edges at the root
+  are pairwise distinct and are exactly the irreducible components of the solution set of $`S`.
 
 ## Main results
 
-* `MRDiagram.maximal_isIrreducible_iff_exists_closure_edgeImage`: for a complete diagram whose
-  edges at the root have Zariski irreducible sets of solutions, the irreducible components of the
-  solution set are the inclusion-maximal Zariski closures of these sets.
-* `MRDiagram.isComponentNormalized_node_iff_of_isComplete`: such a diagram is
-  component-normalized exactly when no closure is contained in another one.
-* `MRDiagram.isComponentNormalized_edge_iff_of_isComplete`,
-  `MRDiagram.isComponentNormalized_freeRoot_iff_isIrreducible`: a complete diagram with a single
-  edge at its root, for instance the one-edge diagram of a free `A`-group, is
-  component-normalized exactly when the solution set is irreducible.
-* `MRDiagram.IsComponentNormalized.ncard_setOf_maximal_isIrreducible_eq`: in a
-  component-normalized diagram whose root is not a leaf, the number of edges at the root is the
-  number of irreducible components of the solution set; so it is one for an irreducible solution
-  set (`MRDiagram.IsComponentNormalized.eq_one_of_isIrreducible`).
+* {forward (full := TauCeti.LimitGroup.MRDiagram.maximal_isIrreducible_iff_exists_closure_edgeImage)}`MRDiagram.maximal_isIrreducible_iff_exists_closure_edgeImage`:
+  for a complete diagram whose edges at the root have Zariski irreducible sets of solutions, the
+  irreducible components of the solution set are the inclusion-maximal Zariski closures of these
+  sets.
+* {forward (full := TauCeti.LimitGroup.MRDiagram.isComponentNormalized_node_iff_of_isComplete)}`MRDiagram.isComponentNormalized_node_iff_of_isComplete`:
+  such a diagram is component-normalized exactly when no closure is contained in another one.
+* {forward (full := TauCeti.LimitGroup.MRDiagram.isComponentNormalized_edge_iff_of_isComplete)}`MRDiagram.isComponentNormalized_edge_iff_of_isComplete`,
+  {forward (full := TauCeti.LimitGroup.MRDiagram.isComponentNormalized_freeRoot_iff_isIrreducible)}`MRDiagram.isComponentNormalized_freeRoot_iff_isIrreducible`:
+  a complete diagram with a single edge at its root, for instance the one-edge diagram of a free
+  $`A`-group, is component-normalized exactly when the solution set is irreducible.
+* {forward (full := TauCeti.LimitGroup.MRDiagram.IsComponentNormalized.ncard_setOf_maximal_isIrreducible_eq)}`MRDiagram.IsComponentNormalized.ncard_setOf_maximal_isIrreducible_eq`:
+  in a component-normalized diagram whose root is not a leaf, the number of edges at the root is the
+  number of irreducible components of the solution set; so it is one for an irreducible solution set
+  ({forward (full := TauCeti.LimitGroup.MRDiagram.IsComponentNormalized.eq_one_of_isIrreducible)}`MRDiagram.IsComponentNormalized.eq_one_of_isIrreducible`).
 
 Completeness does not imply component-normalization: the root may carry an edge whose solutions
 are already obtained through another one, or two edges with the same closure. The canonical
@@ -56,10 +62,10 @@ irreducible components of the solution set.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, in: Groups, Languages,
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, in: Groups, Languages,
   Algorithms, Contemp. Math. 378 (2005), Theorem 3.9 (irreducible components), §11.1 (canonical
   hom-diagrams) and Theorem 11.3.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.6, Theorem 6.
 -/
 
@@ -84,11 +90,11 @@ variable {X : Type*} {M : Subgroup (MulAut H)} {hM : M ≤ fixingSubgroup (MulAu
   {n : ℕ} {K : Fin n → Type u} [∀ i, Group (K i)] {κ : ∀ i, A →* K i} {π : ∀ i, GHom ι (κ i)}
   {child : ∀ i, MRDiagram (κ i)}
 
-/-- **Components of a complete diagram.** Suppose that the values at the tuple `x` of the
+/-- *Components of a complete diagram.* Suppose that the values at the tuple {lean}`x` of the
 homomorphisms from the root group to the target fixing the coefficients are the solutions of
-`S`, that the diagram is complete, and that the set of solutions obtained through each edge at
-the root is Zariski irreducible. Then the maximal irreducible subsets of the solution set of `S`
-are the inclusion-maximal Zariski closures of these sets. -/
+{lean}`S`, that the diagram is complete, and that the set of solutions obtained through each edge at
+the root is Zariski irreducible. Then the maximal irreducible subsets of the solution set of
+{lean}`S` are the inclusion-maximal Zariski closures of these sets. -/
 theorem maximal_isIrreducible_iff_exists_closure_edgeImage {S : Set (GX A X)} {x : X → H}
     (hx : Set.range (fun (φ : GHom ι ιL) (j : X) => φ (x j)) = V ιL S)
     (hc : (node M hM π child).IsComplete ιL)
@@ -119,10 +125,10 @@ section Normalized
 variable {X : Type*}
 
 variable (ιL) in
-/-- A diagram is *component-normalized* for the system `S` at the tuple `x` of its root group
-when the Zariski closures of the sets of solutions obtained through the edges at its root are
-pairwise distinct and are exactly the maximal irreducible subsets of the solution set of `S`.
-For a diagram reduced to a leaf, the single set of values at `x` of the homomorphisms out of
+/-- A diagram is _component-normalized_ for the system {lean}`S` at the tuple {lean}`x` of its root
+group when the Zariski closures of the sets of solutions obtained through the edges at its root are
+pairwise distinct and are exactly the maximal irreducible subsets of the solution set of {lean}`S`.
+For a diagram reduced to a leaf, the single set of values at {lean}`x` of the homomorphisms out of
 the leaf plays the role of these sets. -/
 def IsComponentNormalized (S : Set (GX A X)) (x : X → H) : MRDiagram ι → Prop
   | leaf _ =>
@@ -138,7 +144,7 @@ def IsComponentNormalized (S : Set (GX A X)) (x : X → H) : MRDiagram ι → Pr
 variable {S : Set (GX A X)} {x : X → H}
 
 /-- A diagram reduced to a leaf is component-normalized when the only maximal irreducible subset
-of the solution set is the closure of the set of values at `x` of the homomorphisms out of the
+of the solution set is the closure of the set of values at {lean}`x` of the homomorphisms out of the
 leaf. -/
 @[simp]
 theorem isComponentNormalized_leaf {free : IsFreeGGroup ι} :
@@ -148,9 +154,9 @@ theorem isComponentNormalized_leaf {free : IsFreeGGroup ι} :
           (Set.range fun (φ : GHom ι ιL) (j : X) => φ (x j))} :=
   Iff.rfl
 
-/-- If the values at the tuple `x` of the homomorphisms from the leaf to the target fixing the
-coefficients are the solutions of the system `S`, then a diagram reduced to this leaf is
-component-normalized exactly when the solution set of `S` is Zariski irreducible. -/
+/-- If the values at the tuple {lean}`x` of the homomorphisms from the leaf to the target fixing the
+coefficients are the solutions of the system {lean}`S`, then a diagram reduced to this leaf is
+component-normalized exactly when the solution set of {lean}`S` is Zariski irreducible. -/
 theorem isComponentNormalized_leaf_iff_isIrreducible {free : IsFreeGGroup ι}
     (hx : Set.range (fun (φ : GHom ι ιL) (j : X) => φ (x j)) = V ιL S) :
     (leaf free).IsComponentNormalized ιL S x ↔
@@ -221,11 +227,11 @@ theorem IsComponentNormalized.eq_one_of_isIrreducible
       maximal_iff_eq (P := fun Z ↦ IsIrreducible Z ∧ Z ⊆ V ιL S) ⟨hS, subset_rfl⟩ fun _ h => h.2
   rw [← h.ncard_setOf_maximal_isIrreducible_eq, hV, Set.ncard_singleton]
 
-/-- Suppose that the values at the tuple `x` of the homomorphisms from the root group to the target
-fixing the coefficients are the solutions of the system `S`. Then a complete diagram whose edges
-at the root have Zariski irreducible sets of solutions is component-normalized exactly when the
-closure of the solutions obtained through one edge at the root is never contained in the closure
-of those obtained through another edge. -/
+/-- Suppose that the values at the tuple {lean}`x` of the homomorphisms from the root group to the
+target fixing the coefficients are the solutions of the system {lean}`S`. Then a complete diagram
+whose edges at the root have Zariski irreducible sets of solutions is component-normalized exactly
+when the closure of the solutions obtained through one edge at the root is never contained in the
+closure of those obtained through another edge. -/
 theorem isComponentNormalized_node_iff_of_isComplete
     (hx : Set.range (fun (φ : GHom ι ιL) (j : X) => φ (x j)) = V ιL S)
     (hc : (node M hM π child).IsComplete ιL)
@@ -242,10 +248,10 @@ theorem isComponentNormalized_node_iff_of_isComplete
 
 end node
 
-/-- Suppose that the values at the tuple `x` of the homomorphisms from the root group to the target
-fixing the coefficients are the solutions of the system `S`. Then a complete diagram with a
-single edge at its root is component-normalized exactly when the solution set of `S` is Zariski
-irreducible. -/
+/-- Suppose that the values at the tuple {lean}`x` of the homomorphisms from the root group to the
+target fixing the coefficients are the solutions of the system {lean}`S`. Then a complete diagram
+with a single edge at its root is component-normalized exactly when the solution set of {lean}`S` is
+Zariski irreducible. -/
 theorem isComponentNormalized_edge_iff_of_isComplete {K : Type u} [Group K] {κ : A →* K}
     {π : GHom ι κ} {D : MRDiagram κ}
     (hx : Set.range (fun (φ : GHom ι ιL) (j : X) => φ (x j)) = V ιL S)
@@ -261,10 +267,10 @@ theorem isComponentNormalized_edge_iff_of_isComplete {K : Type u} [Group K] {κ 
   · exact (isComponentNormalized_node_iff_of_isComplete hx hc fun _ => hU ▸ hS).2
       fun i j _ => Subsingleton.elim i j
 
-/-- Suppose that the values at the tuple `x` of the homomorphisms from a free `A`-group to the
-target fixing the coefficients are the solutions of the system `S`. Then the one-edge diagram of
-this free `A`-group is component-normalized exactly when the solution set of `S` is Zariski
-irreducible. -/
+/-- Suppose that the values at the tuple {lean}`x` of the homomorphisms from a free {lean}`A`-group
+to the target fixing the coefficients are the solutions of the system {lean}`S`. Then the one-edge
+diagram of this free {lean}`A`-group is component-normalized exactly when the solution set of
+{lean}`S` is Zariski irreducible. -/
 theorem isComponentNormalized_freeRoot_iff_isIrreducible {free : IsFreeGGroup ι}
     (hx : Set.range (fun (φ : GHom ι ιL) (j : X) => φ (x j)) = V ιL S) :
     (freeRoot free).IsComponentNormalized ιL S x ↔

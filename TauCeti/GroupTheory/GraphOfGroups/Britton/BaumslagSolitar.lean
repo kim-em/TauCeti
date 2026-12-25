@@ -8,30 +8,38 @@ module
 public import TauCeti.GroupTheory.GraphOfGroups.Britton
 public import TauCeti.GroupTheory.GraphOfGroups.Cyclic
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Britton's lemma in the Baumslag–Solitar group `⟨a, t ∣ t a² t⁻¹ = a⟩`
+# Britton's lemma in the Baumslag–Solitar group $`\langle a, t \mid t a^2 t^{-1} = a\rangle`
 
-The Baumslag–Solitar group `⟨a, t ∣ t a² t⁻¹ = a⟩` is the fundamental group of the loop
-`baumslagSolitar 1 2` of infinite cyclic groups, with `α = id` and `ω = (· ^ 2)` on its dart
-`t = ((), true)` (`π₁Tree.baumslagSolitarEquiv`). Through `π₁Tree.equivHNNExtension` it is the
-HNN extension of `ℤ` in which the dart `((), true)` is the inverse of the stable letter, so in the
-notation of `loopPath` the path `1, t, a, t⁻¹, 1` is `loopPath 1 [(-1, a), (1, 1)]`.
+The Baumslag–Solitar group $`\langle a, t \mid t a^2 t^{-1} = a\rangle` is the fundamental group of
+the loop {forward_lean (ns := TauCeti.GraphOfGroups)}`baumslagSolitar 1 2` of infinite cyclic
+groups, with $`\alpha = id` and $`\omega = (\cdot)^2` on its dart {forward_lean}`t = ((), true)`
+({name (full := TauCeti.GraphOfGroups.π₁Tree.baumslagSolitarEquiv)}`π₁Tree.baumslagSolitarEquiv`).
+Through {name (full := TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension)}`π₁Tree.equivHNNExtension` it
+is the HNN extension of $`\mathbb{Z}` in which the dart {lean}`((), true)` is the inverse of the
+stable letter, so in the notation of {forward}`TauCeti.GraphOfGroups.loopPath` the path
+$`1, t, a, t^{-1}, 1` is $`\operatorname{loopPath}(1, [(-1, a), (1, 1)])`.
 
-This path is reduced, because `a ∉ ω(ℤ) = ⟨a²⟩`, so `t a t⁻¹ ∉ ⟨a⟩` by Britton's lemma for the
-loop (`baumslagSolitarRelator_one_two_conj_notMem_zpowers`). The examples check that the path is
-reduced, and that the path `1, t, a², t⁻¹, 1` is not reduced, in accordance with `t a² t⁻¹ = a`.
+This path is reduced, because $`a \notin \omega(\mathbb{Z}) = \langle a^2\rangle`, so
+$`t a t^{-1} \notin \langle a\rangle` by Britton's lemma for the loop
+({forward (full := TauCeti.GraphOfGroups.baumslagSolitarRelator_one_two_conj_notMem_zpowers)}`baumslagSolitarRelator_one_two_conj_notMem_zpowers`).
+The examples check that the path is reduced, and that the path $`1, t, a^2, t^{-1}, 1` is not
+reduced, in accordance with $`t a^2 t^{-1} = a`.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.baumslagSolitarRelator_one_two_conj_notMem_zpowers`: `t a t⁻¹ ∉ ⟨a⟩`
-  in `⟨a, t ∣ t a² t⁻¹ = a⟩`.
+* {forward}`TauCeti.GraphOfGroups.baumslagSolitarRelator_one_two_conj_notMem_zpowers`:
+  $`t a t^{-1} \notin \langle a\rangle` in $`\langle a, t \mid t a^2 t^{-1} = a\rangle`.
 
 ## References
 
-* G. Baumslag, D. Solitar, *Some two-generator one-relator non-Hopfian groups*,
+* G. Baumslag, D. Solitar, _Some two-generator one-relator non-Hopfian groups_,
   Bull. Amer. Math. Soc. 68 (1962).
-* J. L. Britton, *The word problem*, Ann. of Math. 77 (1963).
+* J. L. Britton, _The word problem_, Ann. of Math. 77 (1963).
 -/
 
 public section
@@ -52,9 +60,10 @@ example {v : (SerreGraph.rose Unit).V} :
   (isReduced_loopPath_iff _ _).2
     (List.isChain_pair.2 fun h => absurd (Int.mem_range_zpowGroupHom_iff.1 h) (by decide))
 
-/-- In the Baumslag–Solitar group `⟨a, t ∣ t a² t⁻¹ = a⟩` the conjugate `t a t⁻¹` does not lie in
-`⟨a⟩`: the path `1, t, a, t⁻¹, 1` of the loop is reduced, because `a ∉ ω(ℤ) = ⟨a²⟩`, so this is
-Britton's lemma for the loop. -/
+/-- In the Baumslag–Solitar group $`\langle a, t \mid t a^2 t^{-1} = a\rangle` the conjugate
+$`t a t^{-1}` does not lie in $`\langle a\rangle`: the path $`1, t, a, t^{-1}, 1` of the loop is
+reduced, because $`a \notin \omega(\mathbb{Z}) = \langle a^2\rangle`, so this is Britton's lemma for
+the loop. -/
 theorem baumslagSolitarRelator_one_two_conj_notMem_zpowers :
     (PresentedGroup.of true * PresentedGroup.of false * (PresentedGroup.of true)⁻¹ :
       PresentedGroup {baumslagSolitarRelator 1 2}) ∉

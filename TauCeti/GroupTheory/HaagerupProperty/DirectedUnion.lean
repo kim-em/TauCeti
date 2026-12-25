@@ -8,14 +8,17 @@ module
 public import Mathlib.GroupTheory.Finiteness
 public import TauCeti.GroupTheory.HaagerupProperty.Basic
 import TauCeti.GroupTheory.PositiveDefinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haagerup property of directed unions
 
-The Haagerup property of a discrete group is a local property. If every finite subset of `G` lies
-in some subgroup `H i` with the Haagerup property, then `G` has the Haagerup property: an
-approximating positive-definite function on `H i`, extended by zero to `G`, is positive definite,
-equals `1` at the identity, vanishes at infinity, and is close to `1` on the given finite set.
+The Haagerup property of a discrete group is a local property. If every finite subset of $`G` lies
+in some subgroup $`H(i)` with the Haagerup property, then $`G` has the Haagerup property: an
+approximating positive-definite function on $`H(i)`, extended by zero to $`G`, is positive definite,
+equals $`1` at the identity, vanishes at infinity, and is close to $`1` on the given finite set.
 
 Consequently the supremum of a directed family of subgroups with the Haagerup property, in
 particular an increasing union, has the Haagerup property, and a group has the Haagerup property
@@ -23,21 +26,21 @@ exactly when all its finitely generated subgroups do. No countability is needed.
 
 ## Main declarations
 
-* `TauCeti.HasHaagerupProperty.of_forall_finset_subset`: a group has the Haagerup property if
-  each of its finite subsets lies in a subgroup with the Haagerup property, drawn from a fixed
+* {forward}`TauCeti.HasHaagerupProperty.of_forall_finset_subset`: a group has the Haagerup property
+  if each of its finite subsets lies in a subgroup with the Haagerup property, drawn from a fixed
   family.
-* `TauCeti.hasHaagerupProperty_iSup_of_directed`: the supremum of a directed family of subgroups
-  with the Haagerup property has the Haagerup property.
-* `TauCeti.HasHaagerupProperty.of_directed_of_iSup_eq_top`: a group which is the supremum of a
-  directed family of subgroups with the Haagerup property has the Haagerup property.
-* `TauCeti.hasHaagerupProperty_iff_forall_fg`: a group has the Haagerup property if and only if
-  its finitely generated subgroups do.
+* {forward}`TauCeti.hasHaagerupProperty_iSup_of_directed`: the supremum of a directed family of
+  subgroups with the Haagerup property has the Haagerup property.
+* {forward}`TauCeti.HasHaagerupProperty.of_directed_of_iSup_eq_top`: a group which is the supremum
+  of a directed family of subgroups with the Haagerup property has the Haagerup property.
+* {forward}`TauCeti.hasHaagerupProperty_iff_forall_fg`: a group has the Haagerup property if and
+  only if its finitely generated subgroups do.
 
 ## References
 
 * P.-A. Cherix, M. Cowling, P. Jolissaint, P. Julg and A. Valette, *Groups with the Haagerup
   property*, Progress in Mathematics 197, Birkhäuser (2001), Proposition 6.1.1.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §16.1.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §16.1.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- A group `G` has the Haagerup property if, for a family of subgroups `H i` with the Haagerup
-property, every finite subset of `G` lies in some `H i`. -/
+/-- A group {lean}`G` has the Haagerup property if, for a family of subgroups $`H(i)` with the
+Haagerup property, every finite subset of {lean}`G` lies in some $`H(i)`. -/
 theorem HasHaagerupProperty.of_forall_finset_subset {ι : Type*} {H : ι → Subgroup G}
     (hH : ∀ i, HasHaagerupProperty (H i)) (h : ∀ s : Finset G, ∃ i, (s : Set G) ⊆ H i) :
     HasHaagerupProperty G := by
@@ -62,8 +65,8 @@ theorem HasHaagerupProperty.of_forall_finset_subset {ι : Type*} {H : ι → Sub
   rw [hext ⟨g, hi hg⟩]
   exact hF _ (Finset.mem_subtype.mpr hg)
 
-/-- The supremum `⨆ i, H i` of a directed family of subgroups with the Haagerup property has the
-Haagerup property. It is the union of the family when the family is nonempty, and the trivial
+/-- The supremum {lean}`⨆ i, H i` of a directed family of subgroups with the Haagerup property has
+the Haagerup property. It is the union of the family when the family is nonempty, and the trivial
 subgroup when it is empty. -/
 theorem hasHaagerupProperty_iSup_of_directed {ι : Type*} {H : ι → Subgroup G}
     (hdir : Directed (· ≤ ·) H) (hH : ∀ i, HasHaagerupProperty (H i)) :

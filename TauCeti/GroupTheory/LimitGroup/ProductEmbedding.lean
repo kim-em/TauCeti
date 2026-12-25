@@ -8,45 +8,49 @@ module
 public import TauCeti.GroupTheory.LimitGroup.Characterization
 import TauCeti.GroupTheory.GroupAlgGeom.Irreducible.Components
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated residually free groups embed in finite products of limit groups
 
-A finitely generated residually free group `G` is a subdirect product of finitely many limit
-groups: there are finitely many normal subgroups `N₁, …, Nₘ` of `G` with trivial intersection
-whose quotients `G ⧸ Nᵢ` are limit groups, that is, finitely generated fully residually free
-groups. Hence `G` embeds in the direct product `G ⧸ N₁ × ⋯ × G ⧸ Nₘ`. Conversely a group which
-embeds in a product of residually free groups is residually free, so among finitely generated
-groups the residually free ones are exactly the subgroups of finite direct products of limit
-groups.
+A finitely generated residually free group $`G` is a subdirect product of finitely many limit
+groups: there are finitely many normal subgroups $`N_1, \ldots, N_m` of $`G` with trivial
+intersection whose quotients $`G / N_i` are limit groups, that is, finitely generated fully
+residually free groups. Hence $`G` embeds in the direct product
+$`G / N_1 \times \cdots \times G / N_m`. Conversely a group which embeds in a product of residually
+free groups is residually free, so among finitely generated groups the residually free ones are
+exactly the subgroups of finite direct products of limit groups.
 
-The proof is the one of Kharlampovich and Myasnikov. A finite generating family presents `G` on
-finitely many variables `X`. Since `G` is residually free, its relations are exactly the words
-vanishing on the algebraic set `V ⊆ F₂^X` they define, so `G` is the coordinate group of `V`. The
-free group `F₂` is equationally Noetherian, so `V` is a finite union of irreducible algebraic sets
-`V₁, …, Vₘ`, and the coordinate group of `V` embeds in the product of the coordinate groups of the
-`Vᵢ`. The coordinate group of an irreducible algebraic set is discriminated by `F₂`, that is, fully
-residually free. Kharlampovich and Myasnikov work with coefficients in a nonabelian free group
-`F`. There residual freeness shows that the coefficient-free words vanishing on the algebraic set
-over `F` are exactly the relations of `G`, so `G` embeds in the coordinate group over `F`. That
-coordinate group is a proper quotient of `F ∗ G` unless `G` is fully residually free, although
-their proof of Corollary 2 identifies the two; only the embedding is needed. Here the coefficients
-are trivial, and `G` itself is the coordinate group.
+The proof is the one of Kharlampovich and Myasnikov. A finite generating family presents $`G` on
+finitely many variables $`X`. Since $`G` is residually free, its relations are exactly the words
+vanishing on the algebraic set $`V \subseteq F_2^X` they define, so $`G` is the coordinate group of
+$`V`. The free group $`F_2` is equationally Noetherian, so $`V` is a finite union of irreducible
+algebraic sets $`V_1, \ldots, V_m`, and the coordinate group of $`V` embeds in the product of the
+coordinate groups of the $`V_i`. The coordinate group of an irreducible algebraic set is
+discriminated by $`F_2`, that is, fully residually free. Kharlampovich and Myasnikov work with
+coefficients in a nonabelian free group $`F`. There residual freeness shows that the
+coefficient-free words vanishing on the algebraic set over $`F` are exactly the relations of $`G`,
+so $`G` embeds in the coordinate group over $`F`. That coordinate group is a proper quotient of
+$`F * G` unless $`G` is fully residually free, although their proof of Corollary 2 identifies the
+two; only the embedding is needed. Here the coefficients are trivial, and $`G` itself is the
+coordinate group.
 
-The product `F₂ × F₂` shows that the factors cannot be dispensed with: it is residually free and a
-product of two limit groups, but it is not fully residually free
-(`TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_freeGroup`).
+The product $`F_2 \times F_2` shows that the factors cannot be dispensed with: it is residually free
+and a product of two limit groups, but it is not fully residually free
+({name}`TauCeti.LimitGroup.not_isFullyResiduallyFree_freeGroup_prod_freeGroup`).
 
 ## Main results
 
-* `TauCeti.LimitGroup.IsResiduallyFree.exists_isLimitGroup_quotient_iInf_eq_bot`: a finitely
-  generated residually free group has finitely many normal subgroups with trivial intersection
-  whose quotients are limit groups.
-* `TauCeti.LimitGroup.IsResiduallyFree.exists_injective_monoidHom_pi_isLimitGroup`: a finitely
-  generated residually free group embeds in a finite direct product of limit groups.
-* `TauCeti.LimitGroup.isResiduallyFree_iff_exists_injective_monoidHom_pi_isLimitGroup`: a finitely
-  generated group is residually free if and only if it embeds in a finite direct product of limit
-  groups.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.exists_isLimitGroup_quotient_iInf_eq_bot`: a
+  finitely generated residually free group has finitely many normal subgroups with trivial
+  intersection whose quotients are limit groups.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.exists_injective_monoidHom_pi_isLimitGroup`: a
+  finitely generated residually free group embeds in a finite direct product of limit groups.
+* {forward}`TauCeti.LimitGroup.isResiduallyFree_iff_exists_injective_monoidHom_pi_isLimitGroup`: a
+  finitely generated group is residually free if and only if it embeds in a finite direct product of
+  limit groups.
 
 ## References
 

@@ -7,57 +7,69 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-stabilizer evaluation lemmas, faithful coset actions, and quotient actions
 
-Mathlib's `MulAction.selfEquivSigmaOrbits'`, `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'`,
-and `MulAction.selfEquivSigmaOrbitsQuotientStabilizer` decompose a `G`-set `X` into a disjoint
-union of orbits and coset spaces `G ⧸ stabilizer G (φ ω)`. This file records the evaluation of
-their inverse equivalences on points and cosets. It also characterises when `G` acts faithfully
-on the left cosets `G ⧸ H` of a subgroup: exactly when the normal core of `H` is trivial.
+Mathlib's {name}`MulAction.selfEquivSigmaOrbits'`,
+{name}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer'`, and
+{name}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer` decompose a $`G`-set $`X` into a disjoint
+union of orbits and coset spaces $`G / \operatorname{stabilizer}(G, \varphi(\omega))`. This file
+records the evaluation of their inverse equivalences on points and cosets. It also characterises
+when $`G` acts faithfully on the left cosets $`G / H` of a subgroup: exactly when the normal core of
+$`H` is trivial.
 
-A monoid acting on a group `B` by endomorphisms acts on the left cosets of a subgroup it preserves,
-through Mathlib's `MulAction.quotient`; a later section supplies the `MulAction.QuotientAction`
-this needs.
+A monoid acting on a group $`B` by endomorphisms acts on the left cosets of a subgroup it preserves,
+through Mathlib's {name}`MulAction.quotient`; a later section supplies the
+{name}`MulAction.QuotientAction` this needs.
 
-A `G`-equivariant map `f : G ⧸ H → X` out of a coset space is determined by `f [1]`: it sends the
-coset of `g` to `g • f [1]`, so its range is the orbit of `f [1]`. In particular an operator on
-`G ⧸ H` commuting with the left action of `G` is determined by where it sends the base coset: if it
-sends `[1]` to `[a]`, it is right multiplication by `a`.
+A $`G`-equivariant map $`f : G / H \to X` out of a coset space is determined by $`f [1]`: it sends
+the coset of $`g` to $`g \cdot f [1]`, so its range is the orbit of $`f [1]`. In particular an
+operator on $`G / H` commuting with the left action of $`G` is determined by where it sends the base
+coset: if it sends $`[1]` to $`[a]`, it is right multiplication by $`a`.
 
-Let `r : G →* H` be a surjective group homomorphism and `M` a `G`-module on which the kernel of `r`
-acts trivially. Then `H` acts on `M` by `r g • m = g • m` (`MonoidHom.distribMulActionOfSurjective`,
-assembled by Mathlib's `Function.Surjective.distribMulActionLeft`): the action of `G` descends to
-the quotient `H` of `G`.
+Let $`r` from $`G` to $`H` be a surjective group homomorphism and $`M` a $`G`-module on which the
+kernel of $`r` acts trivially. Then $`H` acts on $`M` by $`r g \cdot m = g \cdot m`
+({forward}`MonoidHom.distribMulActionOfSurjective`, assembled by Mathlib's
+{name}`Function.Surjective.distribMulActionLeft`): the action of $`G` descends to the quotient $`H`
+of $`G`.
 
-An additive map `f : E →+ E'` inducing a map of orbit spaces `E / L → E' / L'` of additive
-subgroups carries `L` into `L'`.
+An additive map $`f` from $`E` to $`E'` inducing a map of orbit spaces $`E / L \to E' / L'` of
+additive subgroups carries $`L` into $`L'`.
 
 ## Main results
 
-* `MulAction.selfEquivSigmaOrbits'_symm_apply` (and `AddAction.selfEquivSigmaOrbits'_symm_apply`):
-  the inverse of `selfEquivSigmaOrbits'` sends `⟨ω, x⟩` to `(x : X)`.
-* `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'_symm_mk` (and
-  `AddAction.selfEquivSigmaOrbitsQuotientStabilizer'_symm_mk`): the inverse of
-  `selfEquivSigmaOrbitsQuotientStabilizer'` sends `⟨ω, QuotientGroup.mk g⟩` to `g • φ ω`.
-* `MulAction.selfEquivSigmaOrbitsQuotientStabilizer_symm_mk` (and
-  `AddAction.selfEquivSigmaOrbitsQuotientStabilizer_symm_mk`): the inverse of
-  `selfEquivSigmaOrbitsQuotientStabilizer` sends `⟨ω, QuotientGroup.mk g⟩` to `g • ω.out`.
-* `Subgroup.faithfulSMul_quotient_iff_normalCore_eq_bot`: `G` acts faithfully on `G ⧸ H` if and
-  only if the normal core of `H` is trivial.
-* `MulAction.quotientAction_of_smul_mem` and `MonoidHom.quotientAction_range`: a monoid acting on
-  `B` by endomorphisms acts on the left cosets of every subgroup it preserves, for instance of the
-  range of an equivariant homomorphism. The subgroup need not be normal.
-* `TauCeti.apply_mk_eq_smul` and `TauCeti.range_eq_orbit`: a `G`-equivariant map `G ⧸ H → X`
-  sends the coset of `g` to `g • f [1]`, and its range is the orbit of `f [1]`.
-* `TauCeti.smul_mk_eq_mk_mul_of_smul_mk_one`: an operator on `G ⧸ H` commuting with the left action
-  of `G` and sending `[1]` to `[a]` is right multiplication by `a`.
-* `MonoidHom.distribMulActionOfSurjective`: the action of `H` on `M` through a surjection
-  `r : G →* H` whose kernel acts trivially, characterised by
-  `MonoidHom.smul_distribMulActionOfSurjective`: `r g • m = g • m`.
-* `AddMonoidHom.apply_mem_of_orbitRelQuotient_mk`: an additive map inducing a map of orbit spaces
-  of additive subgroups carries the subgroups into each other.
+* {forward}`MulAction.selfEquivSigmaOrbits'_symm_apply` (and
+  {forward}`AddAction.selfEquivSigmaOrbits'_symm_apply`): the inverse of
+  {forward_lean (ns := AddAction)}`selfEquivSigmaOrbits'` sends $`\langle\omega, x\rangle` to
+  $`(x : X)`.
+* {forward}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer'_symm_mk` (and
+  {forward}`AddAction.selfEquivSigmaOrbitsQuotientStabilizer'_symm_mk`): the inverse of
+  {forward_lean (ns := AddAction)}`selfEquivSigmaOrbitsQuotientStabilizer'` sends
+  the pair of $`\omega` and the coset {name}`QuotientGroup.mk` $`g` to $`g \cdot \varphi \omega`.
+* {forward}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer_symm_mk` (and
+  {forward}`AddAction.selfEquivSigmaOrbitsQuotientStabilizer_symm_mk`): the inverse of
+  {forward_lean (ns := AddAction)}`selfEquivSigmaOrbitsQuotientStabilizer` sends the pair of
+  $`\omega` and the coset {name}`QuotientGroup.mk` $`g` to $`g` acting on the representative
+  {name}`Quotient.out` $`\omega`.
+* {forward}`Subgroup.faithfulSMul_quotient_iff_normalCore_eq_bot`: $`G` acts faithfully on $`G / H`
+  if and only if the normal core of $`H` is trivial.
+* {forward}`MulAction.quotientAction_of_smul_mem` and {forward}`MonoidHom.quotientAction_range`: a
+  monoid acting on $`B` by endomorphisms acts on the left cosets of every subgroup it preserves, for
+  instance of the range of an equivariant homomorphism. The subgroup need not be normal.
+* {forward}`TauCeti.apply_mk_eq_smul` and {forward}`TauCeti.range_eq_orbit`: a $`G`-equivariant map
+  $`G / H \to X` sends the coset of $`g` to $`g \cdot f [1]`, and its range is the orbit of
+  $`f [1]`.
+* {forward}`TauCeti.smul_mk_eq_mk_mul_of_smul_mk_one`: an operator on $`G / H` commuting with the
+  left action of $`G` and sending $`[1]` to $`[a]` is right multiplication by $`a`.
+* {forward}`MonoidHom.distribMulActionOfSurjective`: the action of $`H` on $`M` through a surjection
+  $`r` from $`G` to $`H` whose kernel acts trivially, characterised by
+  {forward}`MonoidHom.smul_distribMulActionOfSurjective`: $`r g \cdot m = g \cdot m`.
+* {forward}`AddMonoidHom.apply_mem_of_orbitRelQuotient_mk`: an additive map inducing a map of orbit
+  spaces of additive subgroups carries the subgroups into each other.
 -/
 
 public section
@@ -66,15 +78,16 @@ namespace MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- The inverse of `MulAction.selfEquivSigmaOrbits'` sends `⟨ω, x⟩` to `(x : X)`. -/
+/-- The inverse of {name}`MulAction.selfEquivSigmaOrbits'` sends $`\langle\omega, x\rangle` to
+$`(x : X)`. -/
 @[to_additive (attr := simp)
   /-- The inverse of `AddAction.selfEquivSigmaOrbits'` sends `⟨ω, x⟩` to `(x : X)`. -/]
 theorem selfEquivSigmaOrbits'_symm_apply (ω : orbitRel.Quotient G X) (x : ω.orbit) :
     (selfEquivSigmaOrbits' G X).symm ⟨ω, x⟩ = (x : X) := by
   simp [selfEquivSigmaOrbits', Equiv.sigmaCongrRight_symm]
 
-/-- The inverse of `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'` sends
-`⟨ω, QuotientGroup.mk g⟩` to `g • φ ω`. -/
+/-- The inverse of {name}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer'` sends
+the pair of $`\omega` and the coset {name}`QuotientGroup.mk` $`g` to {lean}`g • φ ω`. -/
 @[to_additive (attr := simp)
   /-- The inverse of `AddAction.selfEquivSigmaOrbitsQuotientStabilizer'` sends
   `⟨ω, QuotientAddGroup.mk g⟩` to `g +ᵥ φ ω`. -/]
@@ -84,8 +97,8 @@ theorem selfEquivSigmaOrbitsQuotientStabilizer'_symm_mk
     (selfEquivSigmaOrbitsQuotientStabilizer' G X hφ).symm ⟨ω, QuotientGroup.mk g⟩ = g • φ ω := by
   simp [selfEquivSigmaOrbitsQuotientStabilizer', Equiv.sigmaCongrRight_symm]
 
-/-- The inverse of `MulAction.selfEquivSigmaOrbitsQuotientStabilizer` sends
-`⟨ω, QuotientGroup.mk g⟩` to `g • ω.out`. -/
+/-- The inverse of {name}`MulAction.selfEquivSigmaOrbitsQuotientStabilizer` sends
+the pair of $`\omega` and the coset {name}`QuotientGroup.mk` $`g` to {lean}`g • ω.out`. -/
 @[to_additive (attr := simp)
   /-- The inverse of `AddAction.selfEquivSigmaOrbitsQuotientStabilizer` sends
   `⟨ω, QuotientAddGroup.mk g⟩` to `g +ᵥ ω.out`. -/]
@@ -100,8 +113,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- `G` acts faithfully on the left cosets of `H` if and only if the normal core of `H`, the
-kernel of this action, is trivial. -/
+/-- {lean}`G` acts faithfully on the left cosets of {lean}`H` if and only if the normal core of
+{lean}`H`, the kernel of this action, is trivial. -/
 theorem faithfulSMul_quotient_iff_normalCore_eq_bot (H : Subgroup G) :
     FaithfulSMul G (G ⧸ H) ↔ H.normalCore = ⊥ := by
   rw [faithfulSMul_iff, normalCore_eq_ker, eq_bot_iff_forall]
@@ -113,16 +126,17 @@ section QuotientAction
 
 variable {M B : Type*} [Monoid M] [Group B] [MulDistribMulAction M B]
 
-/-- A monoid acting on `B` by endomorphisms acts on the left cosets `B ⧸ H` of every subgroup `H`
-it preserves, by `m • [b] = [m • b]`. The subgroup `H` need not be normal. -/
+/-- A monoid acting on {lean}`B` by endomorphisms acts on the left cosets $`B / H` of every subgroup
+{lean}`H` it preserves, by $`m \cdot [b] = [m \cdot b]`. The subgroup {lean}`H` need not be normal.
+-/
 theorem MulAction.quotientAction_of_smul_mem {H : Subgroup B}
     (hH : ∀ (m : M) {b : B}, b ∈ H → m • b ∈ H) : MulAction.QuotientAction M H where
   inv_mul_mem m b b' hb := by
     rw [← smul_inv', ← smul_mul']
     exact hH m hb
 
-/-- A monoid acting on `A` and on `B` by endomorphisms acts on the left cosets of the range of an
-equivariant homomorphism `f : A →* B`. -/
+/-- A monoid acting on {lean}`A` and on {lean}`B` by endomorphisms acts on the left cosets of the
+range of an equivariant homomorphism {lean}`f : A →* B`. -/
 theorem MonoidHom.quotientAction_range {A : Type*} [Group A] [MulDistribMulAction M A]
     (f : A →* B) (hf : ∀ (m : M) (a : A), f (m • a) = m • f a) :
     MulAction.QuotientAction M f.range :=
@@ -136,13 +150,14 @@ open Set MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X] {H : Subgroup G} {f : G ⧸ H → X}
 
-/-- A `G`-equivariant map `f : G ⧸ H → X` sends the coset of `g` to `g • f [1]`. -/
+/-- A {lean}`G`-equivariant map $`f : G / H \to X` sends the coset of {lean}`g` to $`g \cdot f [1]`.
+-/
 theorem apply_mk_eq_smul (hsmul : ∀ (g : G) (q : G ⧸ H), f (g • q) = g • f q) (g : G) :
     f g = g • f (1 : G) := by
   rw [← hsmul, MulAction.Quotient.smul_coe, smul_eq_mul, mul_one]
 
-/-- The range of a `G`-equivariant map `f : G ⧸ H → X` is the orbit of `f [1]`, since `f` sends
-the coset of `g` to `g • f [1]` (`TauCeti.apply_mk_eq_smul`). -/
+/-- The range of a {lean}`G`-equivariant map $`f : G / H \to X` is the orbit of $`f [1]`, since
+{lean}`f` sends the coset of $`g` to $`g \cdot f [1]` ({name}`TauCeti.apply_mk_eq_smul`). -/
 theorem range_eq_orbit (hsmul : ∀ (g : G) (q : G ⧸ H), f (g • q) = g • f q) :
     range f = orbit G (f (1 : G)) := by
   ext y
@@ -151,8 +166,8 @@ theorem range_eq_orbit (hsmul : ∀ (g : G) (q : G ⧸ H), f (g • q) = g • f
   induction q using QuotientGroup.induction_on with
   | H g => exact ⟨g, (apply_mk_eq_smul hsmul g).symm⟩
 
-/-- If an operator `m` on `G ⧸ H` commuting with the left action of `G` moves the base coset `[1]`
-to `[a]`, then it acts on every coset as right multiplication by `a`. -/
+/-- If an operator {lean}`m` on $`G / H` commuting with the left action of {lean}`G` moves the base
+coset $`[1]` to $`[a]`, then it acts on every coset as right multiplication by {lean}`a`. -/
 theorem smul_mk_eq_mk_mul_of_smul_mk_one {M : Type*} [SMul M (G ⧸ H)] [SMulCommClass G M (G ⧸ H)]
     {m : M} {a : G} (h : m • ((1 : G) : G ⧸ H) = (a : G ⧸ H)) (g : G) :
     m • (g : G ⧸ H) = ((g * a : G) : G ⧸ H) := by
@@ -167,8 +182,8 @@ section ActionOfSurjective
 
 variable {G H : Type*} [Group G] [Group H] (r : G →* H)
 
-/-- Elements of `G` with the same image under `r` act in the same way when the kernel of `r` acts
-trivially. -/
+/-- Elements of {lean}`G` with the same image under {lean}`r` act in the same way when the kernel of
+{lean}`r` acts trivially. -/
 theorem smul_eq_smul_of_map_eq {M : Type*} [MulAction G M]
     (hker : ∀ g : G, r g = 1 → ∀ m : M, g • m = m) {g g' : G} (h : r g = r g') (m : M) :
     g • m = g' • m := by
@@ -177,14 +192,14 @@ theorem smul_eq_smul_of_map_eq {M : Type*} [MulAction G M]
 variable {M : Type*} [AddMonoid M] [DistribMulAction G M]
   (hr : Function.Surjective r) (hker : ∀ g : G, r g = 1 → ∀ m : M, g • m = m)
 
-/-- The action of `H` on `M` through a surjective homomorphism `r : G →* H` whose kernel acts
-trivially: `σ` acts as any preimage of `σ` under `r`. -/
+/-- The action of {lean}`H` on {lean}`M` through a surjective homomorphism {lean}`r : G →* H` whose
+kernel acts trivially: $`\sigma` acts as any preimage of $`\sigma` under {lean}`r`. -/
 noncomputable abbrev distribMulActionOfSurjective : DistribMulAction H M :=
   letI : SMul H M := ⟨fun σ m ↦ Function.surjInv hr σ • m⟩
   hr.distribMulActionLeft r fun g m ↦
     r.smul_eq_smul_of_map_eq hker (Function.surjInv_eq hr (r g)) m
 
-/-- The descended action is characterised by `r g • m = g • m`. -/
+/-- The descended action is characterised by $`r g \cdot m = g \cdot m`. -/
 theorem smul_distribMulActionOfSurjective (g : G) (m : M) :
     letI := r.distribMulActionOfSurjective hr hker
     r g • m = g • m :=
@@ -196,8 +211,9 @@ end MonoidHom
 
 namespace AddMonoidHom
 
-/-- A map `φ : E / L → E' / L'` of orbit spaces induced by an additive map `f : E → E'` forces `f`
-to carry `L` into `L'`: for `l ∈ L`, `f l` and `f 0 = 0` have the same image `φ [l] = φ [0]`. -/
+/-- A map $`\varphi : E / L \to E' / L'` of orbit spaces induced by an additive map $`f : E \to E'`
+forces {lean}`f` to carry {lean}`L` into {lean}`L'`: for $`l \in L`, {lean}`f l` and {lean}`f 0 = 0`
+have the same image $`\varphi [l] = \varphi [0]`. -/
 theorem apply_mem_of_orbitRelQuotient_mk {E E' : Type*} [AddGroup E] [AddGroup E']
     {L : AddSubgroup E} {L' : AddSubgroup E'} (f : E →+ E')
     (φ : AddAction.orbitRel.Quotient L E → AddAction.orbitRel.Quotient L' E')

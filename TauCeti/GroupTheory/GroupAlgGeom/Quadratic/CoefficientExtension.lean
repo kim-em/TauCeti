@@ -10,49 +10,59 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Map
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Surface
 import TauCeti.GroupTheory.HNNExtension.Basic
 import TauCeti.GroupTheory.PushoutI.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of a standard quadratic equation under an extension of the coefficients
 
-Let `S` be a standard quadratic equation over a torsion-free group `G`, and `G_S = G[X] ⧸ ncl(S)`
-its group. Then `S` has a solution in a group containing `G`, so the coefficients embed in `G_S`
-(`Quadratic.Standard.systemGroup_coeff_injective`). Hence, for an injective `f : G →* H`, the
-homomorphism `SystemGroup.map` from the group of `S` to the group of its image `S.map f` over `H`
-is injective (`Quadratic.Standard.systemGroup_map_injective`), by the change of coefficients for
-systems whose coefficients embed (`SystemGroup.map_injective`). This is Proposition 2 of
-[VAR-I], where `H` is assumed torsion-free as well.
+Let $`S` be a standard quadratic equation over a torsion-free group $`G`, and
+$`G_S = G[X] / \operatorname{ncl}(S)` its group. Then $`S` has a solution in a group containing
+$`G`, so the coefficients embed in $`G_S`
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_coeff_injective)}`Quadratic.Standard.systemGroup_coeff_injective`).
+Hence, for an injective group homomorphism $`f` from $`G` to $`H`, the homomorphism
+{name (full := TauCeti.GroupAlgGeom.SystemGroup.map)}`SystemGroup.map` from the group of $`S` to the
+group of its image $`f(S)` ({name}`TauCeti.GroupAlgGeom.Quadratic.Standard.map` of $`S` and $`f`)
+over $`H` is injective
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_map_injective)}`Quadratic.Standard.systemGroup_map_injective`),
+by the change of coefficients for systems whose coefficients embed
+({name (full := TauCeti.GroupAlgGeom.SystemGroup.map_injective)}`SystemGroup.map_injective`). This
+is Proposition 2 of \[VAR-I\], where $`H` is assumed torsion-free as well.
 
-Torsion-freeness of `G` cannot be dropped from either result. Over `G = ℤ/6 = ⟨g⟩`, the equation
-`z⁻¹ g³ z g² = 1` makes `g³`, of order dividing `2`, conjugate to `g⁴`, of order dividing `3`, so
-both vanish in `G_S`, and so does `g = g³ g⁻²`: the coefficients do not embed. Let `g ∈ A₁₂` have
-cycle type `(2, 2, 3, 5)`, so that `G = ⟨g⟩ ≅ ℤ/30`. The equation `z⁻¹ g¹⁵ z g¹⁰ = 1`, which
-conjugates an element of order `2` to one of order `3`, has the group `G_S ≅ ℤ/5 ∗ ℤ`. Over the
-simple group `H = A₁₂` it kills `H`, so `H_{f(S)} ≅ ℤ` and `G_S → H_{f(S)}` sends `g⁶ ≠ 1`
-to `1`.
+Torsion-freeness of $`G` cannot be dropped from either result. Over
+$`G = \mathbb{Z}/6 = \langle g\rangle`, the equation $`z^{-1} g^3 z g^2 = 1` makes $`g^3`, of order
+dividing $`2`, conjugate to $`g^4`, of order dividing $`3`, so both vanish in $`G_S`, and so does
+$`g = g^3 g^{-2}`: the coefficients do not embed. Let $`g \in A_{12}` have cycle type
+$`(2, 2, 3, 5)`, so that $`G = \langle g\rangle \cong \mathbb{Z}/30`. The equation
+$`z^{-1} g^{15} z g^{10} = 1`, which conjugates an element of order $`2` to one of order $`3`, has
+the group $`G_S \cong \mathbb{Z}/5 * \mathbb{Z}`. Over the simple group $`H = A_{12}` it kills $`H`,
+so $`H_{f(S)} \cong \mathbb{Z}` and $`G_S \to H_{f(S)}` sends $`g^6 \ne 1` to $`1`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_coeff_injective`: over a torsion-free
-  group, `G` embeds in the group of a standard quadratic equation.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_map_injective`: over a torsion-free group,
-  the homomorphism `G_S →* H_{f(S)}` induced by an injective `f : G →* H` is injective.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_coeff_injective`: over a
+  torsion-free group, $`G` embeds in the group of a standard quadratic equation.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.systemGroup_map_injective`: over a torsion-free
+  group, the homomorphism from $`G_S` to $`H_{f(S)}` induced by an injective group homomorphism $`f`
+  from $`G` to $`H` is injective.
 
 ## Implementation notes
 
-The solutions are found in groups containing `G`: amalgamated products in which an element of `G`
-is a commutator or a square (`Monoid.PushoutI.exists_injective_commutatorElement_eq`,
-`Monoid.PushoutI.exists_injective_pow_eq`), and, for torsion-free `G`, iterated HNN extensions in
-which two nontrivial elements of `G` are conjugate
-(`HNNExtension.exists_injective_isConj_of_ne_one`) or a given element of `G` is a product of a
-conjugate of `c` and a conjugate of `c'`, for nontrivial `c, c' ∈ G`
-(`HNNExtension.exists_injective_conj_mul_conj_eq`). Where [VAR-I] compares the decompositions of
-`G_S` and `H_{f(S)}` as amalgamated products or HNN extensions over their last atom (Lemma 9),
-only the amalgam `H ∗_G G_S` and the embedding of the base group in an HNN extension are used
-here.
+The solutions are found in groups containing $`G`: amalgamated products in which an element of $`G`
+is a commutator or a square ({name}`Monoid.PushoutI.exists_injective_commutatorElement_eq`,
+{name}`Monoid.PushoutI.exists_injective_pow_eq`), and, for torsion-free $`G`, iterated HNN
+extensions in which two nontrivial elements of $`G` are conjugate
+({name}`HNNExtension.exists_injective_isConj_of_ne_one`) or a given element of $`G` is a product of
+a conjugate of $`c` and a conjugate of $`c'`, for nontrivial $`c, c' \in G`
+({name}`HNNExtension.exists_injective_conj_mul_conj_eq`). Where \[VAR-I\] compares the
+decompositions of $`G_S` and $`H_{f(S)}` as amalgamated products or HNN extensions over their last
+atom (Lemma 9), only the amalgam $`H *_G G_S` and the embedding of the base group in an HNN
+extension are used here.
 
 ## References
 
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1, Lemma 9
   and Proposition 2.
 -/
@@ -76,8 +86,8 @@ section Solutions
 variable {P : Type*} [Group P] {ι : G →* P} {n m : ℕ} {x y : Fin n → X} {z : Fin m → X}
   {c : Fin m → G} {d : G}
 
-/-- Values `α`, `β`, `τ` of the variables `xᵢ`, `yᵢ`, `zⱼ` at which the left side of an equation of
-type (2) vanishes give a solution. -/
+/-- Values {lean}`α`, {lean}`β`, {lean}`τ` of the variables $`x_i`, $`y_i`, $`z_j` at which the left
+side of an equation of type (2) vanishes give a solution. -/
 private theorem nonempty_V_orientableCoeff {hnm : 0 < n + m}
     {inj : (Sum.elim (Sum.elim x y) z).Injective} {hc : ∀ j, c j ≠ 1} {hd : d ≠ 1} (α β : Fin n → P)
     (τ : Fin m → P) (h : orientableWord α β (fun j => (τ j)⁻¹ * ι (c j) * τ j) * ι d = 1) :
@@ -90,8 +100,8 @@ private theorem nonempty_V_orientableCoeff {hnm : 0 < n + m}
   rw [mem_V, Set.forall_mem_singleton, eval_toWord_orientableCoeff, orientableWord_snoc]
   simpa only [hx, hy, hz] using h
 
-/-- Values `κ`, `τ` of the variables `xᵢ`, `zⱼ` at which the left side of an equation of type (4)
-vanishes give a solution. -/
+/-- Values {lean}`κ`, {lean}`τ` of the variables $`x_i`, $`z_j` at which the left side of an
+equation of type (4) vanishes give a solution. -/
 private theorem nonempty_V_nonorientableCoeff {x : Fin n → X} {hn : 0 < n}
     {inj : (Sum.elim x z).Injective} {hc : ∀ j, c j ≠ 1} {hd : d ≠ 1} (κ : Fin n → P)
     (τ : Fin m → P) (h : nonorientableWord κ (fun j => (τ j)⁻¹ * ι (c j) * τ j) * ι d = 1) :
@@ -109,9 +119,9 @@ section Overgroups
 
 variable {n m : ℕ} {x y : Fin n → X} {z : Fin m → X} {c : Fin m → G} {d : G}
 
-/-- An equation `∏ᵢ [xᵢ, yᵢ] ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of type (2) and positive genus over a group `G`
-has a solution in a group containing `G`: `x₁`, `y₁` with `[x₁, y₁] = (c₁ ⋯ c_m d)⁻¹`, and `1`
-for the other variables. -/
+/-- An equation $`\prod_i [x_i, y_i] \prod_j z_j^{-1} c_j z_j d = 1` of type (2) and positive genus
+over a group {lean}`G` has a solution in a group containing {lean}`G`: $`x_1`, $`y_1` with
+$`[x_1, y_1] = (c_1 \cdots c_m d)^{-1}`, and $`1` for the other variables. -/
 private theorem exists_injective_nonempty_V_orientableCoeff_succ (hnm : 0 < n + 1 + m)
     {x y : Fin (n + 1) → X} (inj : (Sum.elim (Sum.elim x y) z).Injective) (hc : ∀ j, c j ≠ 1)
     (hd : d ≠ 1) : ∃ (P : Type u) (_ : Group P) (ι : G →* P), Injective ι ∧
@@ -127,9 +137,10 @@ private theorem exists_injective_nonempty_V_orientableCoeff_succ (hnm : 0 < n + 
 
 variable [IsMulTorsionFree G]
 
-/-- An equation `∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1` of type (2) and genus zero over a torsion-free group `G` has
-a solution in a group containing `G`: `z₁` conjugating `c₁` to `d⁻¹` if `m = 1`; otherwise `z₁`,
-`z₂` with `z₁⁻¹ c₁ z₁ z₂⁻¹ c₂ z₂ = (c₃ ⋯ c_m d)⁻¹`, and `1` for the other variables. -/
+/-- An equation $`\prod_j z_j^{-1} c_j z_j d = 1` of type (2) and genus zero over a torsion-free
+group {lean}`G` has a solution in a group containing {lean}`G`: $`z_1` conjugating $`c_1` to
+$`d^{-1}` if $`m = 1`; otherwise $`z_1`, $`z_2` with
+$`z_1^{-1} c_1 z_1 z_2^{-1} c_2 z_2 = (c_3 \cdots c_m d)^{-1}`, and $`1` for the other variables. -/
 private theorem exists_injective_nonempty_V_orientableCoeff_zero (hnm : 0 < 0 + m) {x y : Fin 0 → X}
     (inj : (Sum.elim (Sum.elim x y) z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
     ∃ (P : Type u) (_ : Group P) (ι : G →* P), Injective ι ∧
@@ -153,8 +164,8 @@ private theorem exists_injective_nonempty_V_orientableCoeff_zero (hnm : 0 < 0 + 
         simp only [map_inv, map_mul, map_list_prod, List.map_ofFn, Function.comp_def,
           inv_mul_cancel]
 
-/-- A standard quadratic equation over a torsion-free group `G` has a solution in a group
-containing `G`. -/
+/-- A standard quadratic equation over a torsion-free group {lean}`G` has a solution in a group
+containing {lean}`G`. -/
 private theorem exists_injective_nonempty_V (S : Standard G X) :
     ∃ (P : Type u) (_ : Group P) (ι : G →* P), Injective ι ∧ (V ι {S.toWord}).Nonempty := by
   cases S with
@@ -177,17 +188,17 @@ private theorem exists_injective_nonempty_V (S : Standard G X) :
 
 end Overgroups
 
-/-- **The coefficients embed in the group of a standard quadratic equation.** Over a torsion-free
-group `G`, the coefficient homomorphism `G →* G_S` of a standard quadratic equation `S` is
-injective. -/
+/-- *The coefficients embed in the group of a standard quadratic equation.* Over a torsion-free
+group {lean}`G`, the coefficient homomorphism from $`G` to $`G_S` of a standard quadratic equation
+{lean}`S` is injective. -/
 theorem systemGroup_coeff_injective [IsMulTorsionFree G] (S : Standard G X) :
     Injective (SystemGroup.coeff (G := G) {S.toWord}) := by
   obtain ⟨P, _, ι, hι, hV⟩ := exists_injective_nonempty_V S
   exact SystemGroup.coeff_injective hι hV
 
-/-- **The group of a standard quadratic equation under an extension of the coefficients.** If `G`
-is torsion-free and `f : G →* H` is injective, the homomorphism `G_S →* H_{f(S)}` induced by `f`
-is injective. -/
+/-- *The group of a standard quadratic equation under an extension of the coefficients.* If
+{lean}`G` is torsion-free and {lean}`f : G →* H` is injective, the homomorphism from $`G_S` to
+$`H_{f(S)}` induced by {lean}`f` is injective. -/
 theorem systemGroup_map_injective {H : Type*} [Group H] [IsMulTorsionFree G] {f : G →* H}
     (hf : Injective f) (S : Standard G X) (hS : ∀ g ∈ S.coeffs, f g ≠ 1)
     (h : Monoid.Coprod.map f (FreeGroup.map id) '' {S.toWord} ⊆

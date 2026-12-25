@@ -13,90 +13,99 @@ public import TauCeti.Algebra.Quandle
 public import TauCeti.GroupTheory.GroupExtension.UniversalCentralExtension
 import TauCeti.Algebra.Group.Conj
 import TauCeti.LinearAlgebra.Finsupp.IntLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked central extensions and the universal marked extension
 
-Let `c` be a subset of a group `G`, usually stable under conjugation. A *`c`-marking* of a
-homomorphism `p : E →* G` chooses, for each `x ∈ c`, a lift `s x ∈ E` of `x`, equivariantly for
-conjugation: if `e ∈ E` lies over `g` and `y = g x g⁻¹`, then `s y = e (s x) e⁻¹`. A *`c`-marked
-central extension* of `G` is a central extension `p` (`MonoidHom.IsCentralExtension`) together
-with a `c`-marking, and a morphism of marked central extensions is a homomorphism over `G` that
-carries one marking to the other; it need not identify the kernels. When `c` is
-conjugation-invariant, a marking is equivalently a conjugation-invariant subset of `E` that `p`
-maps bijectively onto `c` (`MonoidHom.Marking.equivSet`).
+Let $`c` be a subset of a group $`G`, usually stable under conjugation. A _$`c`-marking_ of a
+homomorphism $`p` from $`E` to $`G` chooses, for each $`x \in c`, a lift $`s x \in E` of $`x`,
+equivariantly for conjugation: if $`e \in E` lies over $`g` and $`y = g x g^{-1}`, then
+$`s(y) = e\, s(x)\, e^{-1}`. A *$`c`-marked central extension* of $`G` is a central extension $`p`
+({name}`MonoidHom.IsCentralExtension`) together with a $`c`-marking, and a morphism of marked
+central extensions is a homomorphism over $`G` that carries one marking to the other; it need not
+identify the kernels. When $`c` is conjugation-invariant, a marking is equivalently a
+conjugation-invariant subset of $`E` that $`p` maps bijectively onto $`c`
+({forward}`MonoidHom.Marking.equivSet`).
 
-The *universal marked extension* `U(G, c)` is the group presented by generators `[x]`, `x ∈ c`,
-and the relations `[x][y][x]⁻¹ = [x y x⁻¹]`. No relation `[x] ^ (orderOf x) = 1` is imposed, and
-indeed every generator has infinite order. The projection `[x] ↦ x` is a central extension when
-`c` is conjugation-invariant and generates `G`, and for conjugation-invariant `c`, `x ↦ [x]` is a
-marking of it. `U(G, c)` is initial among `c`-marked extensions: for every marking `s` of any
-`p : E →* G` there is exactly one homomorphism `U(G, c) →* E` over `G` sending each `[x]` to
-`s x`. Neither centrality, generation nor invariance is needed for this universal property.
+The _universal marked extension_ $`U(G, c)` is the group presented by generators $`[x]`, $`x \in c`,
+and the relations $`[x][y][x]^{-1} = [x y x^{-1}]`. No relation
+$`[x]^{\operatorname{orderOf}(x)} = 1` is imposed, and indeed every generator has infinite order.
+The projection $`[x] \mapsto x` is a central extension when $`c` is conjugation-invariant and
+generates $`G`, and for conjugation-invariant $`c`, $`x \mapsto [x]` is a marking of it. $`U(G, c)`
+is initial among $`c`-marked extensions: for every marking $`s` of any $`p` from $`E` to $`G` there
+is exactly one homomorphism from $`U(G, c)` to $`E` over $`G` sending each $`[x]` to $`s(x)`.
+Neither centrality, generation nor invariance is needed for this universal property.
 
-For a conjugation-invariant `c`, `U(G, c)` is the enveloping group (Mathlib `Rack.EnvelGroup`) of
-the conjugation quandle on `c` (`TauCeti.Quandle.conjOn`), and
-`TauCeti.ReducedSchur.equivEnvelGroup` identifies the two. The presentation is the primary
-definition here: it is defined for every subset `c`, without an invariance hypothesis, and it
-comes with the `PresentedGroup` API for homomorphisms out of it and for generation by the `[x]`.
+For a conjugation-invariant $`c`, $`U(G, c)` is the enveloping group (Mathlib
+{name}`Rack.EnvelGroup`) of the conjugation quandle on $`c` ({name}`TauCeti.Quandle.conjOn`), and
+{forward}`TauCeti.ReducedSchur.equivEnvelGroup` identifies the two. The presentation is the primary
+definition here: it is defined for every subset $`c`, without an invariance hypothesis, and it comes
+with the {name}`PresentedGroup` API for homomorphisms out of it and for generation by the $`[x]`.
 
-Let `D = c / G` be the set of conjugacy classes meeting `c`. The *class degree*
-`U(G, c) →* ℤ^D` sends `[x]` to the basis vector of the class of `x`; composed with the map
-`ℤ^D → G^{ab}` that sends the basis vector of a class to the image of any of its elements, it is
-the abelianised projection. When `G^{ab}` is a vector space over `𝔽₂`, as when `c` consists of
-involutions and generates `G`, its reduction modulo `2` is the *parity map* `𝔽₂^D → G^{ab}`, on
-which the parities of degree vectors are read off.
+Let $`D = c / G` be the set of conjugacy classes meeting $`c`. The _class degree_ from $`U(G, c)` to
+$`\mathbb{Z}^D` sends $`[x]` to the basis vector of the class of $`x`; composed with the map
+$`\mathbb{Z}^D \to G^{ab}` that sends the basis vector of a class to the image of any of its
+elements, it is the abelianised projection. When $`G^{ab}` is a vector space over $`\mathbb{F}_2`,
+as when $`c` consists of involutions and generates $`G`, its reduction modulo $`2` is the _parity
+map_ $`\mathbb{F}_2^D \to G^{ab}`, on which the parities of degree vectors are read off.
 
-`U(G, c)` carries the lifting invariant of a `c`-valued branch tuple, the ordered product of the
+$`U(G, c)` carries the lifting invariant of a $`c`-valued branch tuple, the ordered product of the
 marked generators of its entries, which Wood uses to classify braid orbits of generating tuples
 with large class multiplicities; the degree records the class multiplicities of the tuple.
 
 ## Main definitions
 
-* `MonoidHom.Marking p c`: the `c`-markings of a homomorphism `p : E →* G`.
-* `MonoidHom.Marking.ofBijOn`, `MonoidHom.Marking.equivSet`: markings as conjugation-invariant
-  subsets mapped bijectively onto `c`.
-* `TauCeti.ReducedSchur.universalMarked c`: the universal marked extension `U(G, c)`, a
-  `PresentedGroup` on the relations `TauCeti.ReducedSchur.universalRelations c`.
-* `TauCeti.ReducedSchur.lift`: a map on the generators satisfying the conjugation relations
-  extends to `U(G, c)`.
-* `TauCeti.ReducedSchur.projection c`: the projection `U(G, c) →* G`.
-* `TauCeti.ReducedSchur.equivEnvelGroup`: `U(G, c)` is the enveloping group of the conjugation
-  quandle on `c`.
-* `TauCeti.ReducedSchur.marking`: the marking `x ↦ [x]` of the projection.
-* `MonoidHom.Marking.lift`: the homomorphism `U(G, c) →* E` determined by a marking.
-* `MonoidHom.Marking.liftEquiv`: `MonoidHom.Marking.lift` as an isomorphism, when the marked lifts
-  generate `E` and `E` maps back to `U(G, c)` compatibly with the markings.
-* `TauCeti.ReducedSchur.classSet c`, `TauCeti.ReducedSchur.degree c`: the classes `D` meeting `c`
-  and the class degree `U(G, c) →* ℤ^D`.
-* `TauCeti.ReducedSchur.degreeToAbelianization c`: the map `ℤ^D → G^{ab}`.
-* `TauCeti.ReducedSchur.parityMap c`: its reduction modulo `2`, the `𝔽₂`-linear map
-  `𝔽₂^D → G^{ab}` for any `ZMod 2`-module structure on the abelianization.
+* {forward}`MonoidHom.Marking` applied to $`p` and $`c`: the $`c`-markings of a homomorphism $`p`
+  from $`E` to $`G`.
+* {forward}`MonoidHom.Marking.ofBijOn`, {forward}`MonoidHom.Marking.equivSet`: markings as
+  conjugation-invariant subsets mapped bijectively onto $`c`.
+* {forward}`TauCeti.ReducedSchur.universalMarked` $`c`: the universal marked extension $`U(G, c)`, a
+  {name}`PresentedGroup` on the relations {forward}`TauCeti.ReducedSchur.universalRelations` $`c`.
+* {forward}`TauCeti.ReducedSchur.lift`: a map on the generators satisfying the conjugation relations
+  extends to $`U(G, c)`.
+* {forward}`TauCeti.ReducedSchur.projection` $`c`: the projection from $`U(G, c)` to $`G`.
+* {forward}`TauCeti.ReducedSchur.equivEnvelGroup`: $`U(G, c)` is the enveloping group of the
+  conjugation quandle on $`c`.
+* {forward}`TauCeti.ReducedSchur.marking`: the marking $`x \mapsto [x]` of the projection.
+* {forward}`MonoidHom.Marking.lift`: the homomorphism from $`U(G, c)` to $`E` determined by a
+  marking.
+* {forward}`MonoidHom.Marking.liftEquiv`: {forward}`MonoidHom.Marking.lift` as an isomorphism, when
+  the marked lifts generate $`E` and $`E` maps back to $`U(G, c)` compatibly with the markings.
+* {forward}`TauCeti.ReducedSchur.classSet` $`c`, {forward}`TauCeti.ReducedSchur.degree` $`c`: the
+  classes $`D` meeting $`c` and the class degree from $`U(G, c)` to $`\mathbb{Z}^D`.
+* {forward}`TauCeti.ReducedSchur.degreeToAbelianization` $`c`: the map $`\mathbb{Z}^D \to G^{ab}`.
+* {forward}`TauCeti.ReducedSchur.parityMap` $`c`: its reduction modulo $`2`, the
+  $`\mathbb{F}_2`-linear map $`\mathbb{F}_2^D \to G^{ab}` for any {lean}`ZMod 2`-module structure on
+  the abelianization.
 
 ## Main results
 
-* `MonoidHom.Marking.existsUnique_comp_eq_and_forall_apply_of`: `U(G, c)` is initial among
-  `c`-marked extensions.
-* `MonoidHom.Marking.bijective_lift_of_existsUnique`: for conjugation-invariant `c`, a marking
-  that is itself initial among `c`-marked extensions (with test groups in the universe of `E` and
-  `G`) is isomorphic to `U(G, c)` through its marking.
-* `TauCeti.ReducedSchur.of_eq_mul_of_mul_inv`: conjugating a generator by any `w ∈ U(G, c)`
-  gives the generator of the conjugate by the projection of `w`.
-* `TauCeti.ReducedSchur.isCentralExtension_projection`: the projection is a central extension when
-  `c` is conjugation-invariant and generates `G`.
-* `TauCeti.ReducedSchur.not_isOfFinOrder_of`: the generators have infinite order.
-* `TauCeti.ReducedSchur.degreeToAbelianization_degree`: the degree followed by `ℤ^D → G^{ab}` is
-  the abelianised projection, and `TauCeti.ReducedSchur.degreeToAbelianization_surjective` when
-  `c` generates `G`.
-* `TauCeti.ReducedSchur.parityMap_mapRange_intCast`, `TauCeti.ReducedSchur.parityMap_surjective`:
-  the parity map agrees with `ℤ^D → G^{ab}` on reductions of integer degrees, and is surjective
-  when `c` generates `G`.
+* {forward}`MonoidHom.Marking.existsUnique_comp_eq_and_forall_apply_of`: $`U(G, c)` is initial among
+  $`c`-marked extensions.
+* {forward}`MonoidHom.Marking.bijective_lift_of_existsUnique`: for conjugation-invariant $`c`, a
+  marking that is itself initial among $`c`-marked extensions (with test groups in the universe of
+  $`E` and $`G`) is isomorphic to $`U(G, c)` through its marking.
+* {forward}`TauCeti.ReducedSchur.of_eq_mul_of_mul_inv`: conjugating a generator by any
+  $`w \in U(G, c)` gives the generator of the conjugate by the projection of $`w`.
+* {forward}`TauCeti.ReducedSchur.isCentralExtension_projection`: the projection is a central
+  extension when $`c` is conjugation-invariant and generates $`G`.
+* {forward}`TauCeti.ReducedSchur.not_isOfFinOrder_of`: the generators have infinite order.
+* {forward}`TauCeti.ReducedSchur.degreeToAbelianization_degree`: the degree followed by
+  $`\mathbb{Z}^D \to G^{ab}` is the abelianised projection, and
+  {forward}`TauCeti.ReducedSchur.degreeToAbelianization_surjective` when $`c` generates $`G`.
+* {forward}`TauCeti.ReducedSchur.parityMap_mapRange_intCast`,
+  {forward}`TauCeti.ReducedSchur.parityMap_surjective`: the parity map agrees with
+  $`\mathbb{Z}^D \to G^{ab}` on reductions of integer degrees, and is surjective when $`c` generates
+  $`G`.
 
 ## References
 
-* M. M. Wood, *An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland*, Res.
+* M. M. Wood, _An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland_, Res.
   Math. Sci. 8 (2021), §2.
-* M. D. Fried, H. Völklein, *The inverse Galois problem and rational points on moduli spaces*,
+* M. D. Fried, H. Völklein, _The inverse Galois problem and rational points on moduli spaces_,
   Math. Ann. 290 (1991), Appendix.
 -/
 
@@ -108,13 +117,14 @@ namespace MonoidHom
 
 variable {E G : Type*} [Group E] [Group G]
 
-/-- A **`c`-marking** of a homomorphism `p : E →* G`: a lift `s x ∈ E` of each `x ∈ c` such that
-`s (g x g⁻¹) = e (s x) e⁻¹` whenever `e ∈ E` lies over `g`. A `c`-marked central extension is a
-central extension `p` (`MonoidHom.IsCentralExtension`) together with a `c`-marking of `p`. -/
+/-- A *{lean}`c`-marking* of a homomorphism {lean}`p : E →* G`: a lift $`s x \in E` of each
+$`x \in c` such that $`s(g x g^{-1}) = e\, s(x)\, e^{-1}` whenever $`e \in E` lies over $`g`. A
+{lean}`c`-marked central extension is a central extension {lean}`p`
+({name}`MonoidHom.IsCentralExtension`) together with a {lean}`c`-marking of {lean}`p`. -/
 structure Marking (p : E →* G) (c : Set G) where
-  /-- The marked lift of an element of `c`. -/
+  /-- The marked lift of an element of {lean}`c`. -/
   toFun : c → E
-  /-- The marked lift of `x` lies over `x`. -/
+  /-- The marked lift of {lean}`x` lies over {lean}`x`. -/
   map_toFun' (x : c) : p (toFun x) = x
   /-- The marking is equivariant for conjugation. -/
   toFun_conj' (e : E) (x y : c) (h : (y : G) = p e * x * (p e)⁻¹) :
@@ -143,22 +153,22 @@ theorem coe_mk (f : c → E) (h₁ h₂) : ⇑(⟨f, h₁, h₂⟩ : p.Marking c
 theorem ext {s t : p.Marking c} (h : ∀ x, s x = t x) : s = t :=
   DFunLike.ext _ _ h
 
-/-- The marked lift of `x` lies over `x`. -/
+/-- The marked lift of {lean}`x` lies over {lean}`x`. -/
 @[simp]
 theorem map_apply (s : p.Marking c) (x : c) : p (s x) = x :=
   s.map_toFun' x
 
-/-- If `e` lies over `g`, the marked lift of `g x g⁻¹` is `e` conjugate of the marked lift of
-`x`. -/
+/-- If {lean}`e` lies over $`g`, the marked lift of $`g x g^{-1}` is {lean}`e` conjugate of the
+marked lift of {lean}`x`. -/
 theorem apply_eq_mul_apply_mul_inv (s : p.Marking c) (e : E) {x y : c}
     (h : (y : G) = p e * x * (p e)⁻¹) : s y = e * s x * e⁻¹ :=
   s.toFun_conj' e x y h
 
-/-- Distinct elements of `c` have distinct marked lifts. -/
+/-- Distinct elements of {lean}`c` have distinct marked lifts. -/
 theorem injective (s : p.Marking c) : Function.Injective s := fun x y h ↦
   Subtype.ext (by simpa using congr_arg p h)
 
-/-- The marked lifts form a subset of `E` that `p` maps bijectively onto `c`. -/
+/-- The marked lifts form a subset of {lean}`E` that {lean}`p` maps bijectively onto {lean}`c`. -/
 theorem bijOn_range (s : p.Marking c) : Set.BijOn p (Set.range s) c := by
   refine ⟨?_, ?_, fun x hx ↦ ⟨s ⟨x, hx⟩, Set.mem_range_self _, s.map_apply _⟩⟩
   · rintro _ ⟨x, rfl⟩
@@ -166,13 +176,13 @@ theorem bijOn_range (s : p.Marking c) : Set.BijOn p (Set.range s) c := by
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
     rw [Subtype.ext (by simpa using h : (x : G) = y)]
 
-/-- When `c` is conjugation-invariant, the set of marked lifts is conjugation-invariant. -/
+/-- When {lean}`c` is conjugation-invariant, the set of marked lifts is conjugation-invariant. -/
 theorem mul_apply_mul_inv_mem_range (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) (s : p.Marking c)
     (e : E) (x : c) : e * s x * e⁻¹ ∈ Set.range s :=
   ⟨⟨p e * x * (p e)⁻¹, hc _ _ x.property⟩, s.apply_eq_mul_apply_mul_inv e rfl⟩
 
-/-- Two homomorphisms out of `E` agree if they agree on the marked lifts, provided these
-generate `E`. -/
+/-- Two homomorphisms out of {lean}`E` agree if they agree on the marked lifts, provided these
+generate {lean}`E`. -/
 theorem hom_ext {M : Type*} [Monoid M] (s : p.Marking c) (hs : closure (Set.range s) = ⊤)
     {f f' : E →* M} (h : ∀ x, f (s x) = f' (s x)) : f = f' :=
   eq_of_eqOn_dense hs (by rintro _ ⟨x, rfl⟩; exact h x)
@@ -181,8 +191,8 @@ section OfBijOn
 
 variable {S : Set E} (hS : ∀ e, ∀ y ∈ S, e * y * e⁻¹ ∈ S) (h : Set.BijOn p S c)
 
-/-- The marking given by a conjugation-invariant subset `S` of `E` that `p` maps bijectively onto
-`c`: the marked lift of `x` is the element of `S` over `x`. -/
+/-- The marking given by a conjugation-invariant subset {lean}`S` of {lean}`E` that {lean}`p` maps
+bijectively onto {lean}`c`: the marked lift of $`x` is the element of {lean}`S` over $`x`. -/
 noncomputable def ofBijOn : p.Marking c where
   toFun x := (h.surjOn x.property).choose
   map_toFun' x := (h.surjOn x.property).choose_spec.2
@@ -194,7 +204,7 @@ noncomputable def ofBijOn : p.Marking c where
 theorem ofBijOn_mem (x : c) : ofBijOn hS h x ∈ S :=
   (h.surjOn x.property).choose_spec.1
 
-/-- The marking given by `S` is the element of `S` over `x`. -/
+/-- The marking given by {lean}`S` is the element of {lean}`S` over {lean}`x`. -/
 theorem ofBijOn_eq_iff {x : c} {e : E} (he : e ∈ S) : ofBijOn hS h x = e ↔ p e = x :=
   ⟨fun hx ↦ hx ▸ (ofBijOn hS h).map_apply x, fun hx ↦
     h.injOn (ofBijOn_mem hS h x) he (by rw [map_apply, hx])⟩
@@ -206,8 +216,8 @@ theorem range_ofBijOn : Set.range (ofBijOn hS h) = S := by
 
 end OfBijOn
 
-/-- For a conjugation-invariant `c`, the `c`-markings of `p` are the conjugation-invariant
-subsets of `E` that `p` maps bijectively onto `c`. -/
+/-- For a conjugation-invariant {lean}`c`, the {lean}`c`-markings of {lean}`p` are the
+conjugation-invariant subsets of {lean}`E` that {lean}`p` maps bijectively onto {lean}`c`. -/
 noncomputable def equivSet (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) :
     p.Marking c ≃ {S : Set E // (∀ e, ∀ y ∈ S, e * y * e⁻¹ ∈ S) ∧ Set.BijOn p S c} where
   toFun s := ⟨Set.range s, by
@@ -228,7 +238,7 @@ theorem equivSet_symm_apply (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c)
     (equivSet hc).symm S = ofBijOn S.property.1 S.property.2 :=
   (rfl)
 
-/-- The inclusion of `c` is a `c`-marking of the identity of `G`. -/
+/-- The inclusion of {lean}`c` is a {lean}`c`-marking of the identity of {lean}`G`. -/
 def inclusion (c : Set G) : (MonoidHom.id G).Marking c where
   toFun := Subtype.val
   map_toFun' _ := rfl
@@ -248,20 +258,20 @@ namespace ReducedSchur
 
 variable {G H : Type*} [Group G] [Group H]
 
-/-- The relations `[x][y][x]⁻¹ = [z]`, for `x, y, z ∈ c` with `z = x y x⁻¹`, of the universal
-marked extension. -/
+/-- The relations $`[x][y][x]^{-1} = [z]`, for $`x, y, z \in c` with $`z = x y x^{-1}`, of the
+universal marked extension. -/
 def universalRelations (c : Set G) : Set (FreeGroup c) :=
   {w | ∃ x y z : c, (z : G) = x * y * (x : G)⁻¹ ∧
     w = FreeGroup.of x * FreeGroup.of y * (FreeGroup.of x)⁻¹ * (FreeGroup.of z)⁻¹}
 
-/-- The **universal marked extension** `U(G, c)`: the group on generators `[x]`, `x ∈ c`, subject
-only to the conjugation relations `[x][y][x]⁻¹ = [x y x⁻¹]`. -/
+/-- The *universal marked extension* $`U(G, c)`: the group on generators $`[x]`, $`x \in c`, subject
+only to the conjugation relations $`[x][y][x]^{-1} = [x y x^{-1}]`. -/
 abbrev universalMarked (c : Set G) : Type _ :=
   PresentedGroup (universalRelations c)
 
 variable {c : Set G}
 
-/-- The conjugation relations hold between the generators of `U(G, c)`. -/
+/-- The conjugation relations hold between the generators of $`U(G, c)`. -/
 theorem of_eq_of_mul_of_mul_inv {x y z : c} (h : (z : G) = x * y * (x : G)⁻¹) :
     (PresentedGroup.of z : universalMarked c) =
       PresentedGroup.of x * PresentedGroup.of y * (PresentedGroup.of x)⁻¹ := by
@@ -269,7 +279,7 @@ theorem of_eq_of_mul_of_mul_inv {x y z : c} (h : (z : G) = x * y * (x : G)⁻¹)
   simp only [map_mul, map_inv] at this
   exact (mul_inv_eq_one.1 this).symm
 
-/-- A map on the generators of `U(G, c)` satisfying the conjugation relations extends to a
+/-- A map on the generators of $`U(G, c)` satisfying the conjugation relations extends to a
 homomorphism. -/
 def lift (f : c → H)
     (hf : ∀ x y z : c, (z : G) = x * y * (x : G)⁻¹ → f z = f x * f y * (f x)⁻¹) :
@@ -284,15 +294,15 @@ theorem lift_of (f : c → H)
     lift f hf (PresentedGroup.of x) = f x :=
   PresentedGroup.toGroup.of _
 
-/-- A homomorphism out of `U(G, c)` is the lift of `f` exactly when it sends each generator `[x]`
-to `f x`. -/
+/-- A homomorphism out of $`U(G, c)` is the lift of {lean}`f` exactly when it sends each generator
+$`[x]` to $`f(x)`. -/
 theorem eq_lift_iff (f : c → H)
     (hf : ∀ x y z : c, (z : G) = x * y * (x : G)⁻¹ → f z = f x * f y * (f x)⁻¹)
     {g : universalMarked c →* H} : g = lift f hf ↔ ∀ x, g (PresentedGroup.of x) = f x :=
   ⟨by rintro rfl; simp, fun h ↦ PresentedGroup.ext fun x ↦ by simp [h]⟩
 
-/-- **Induction on `U(G, c)` along the generators**: a property of the generators `[x]` that is
-closed under `1`, products and inverses holds on all of `U(G, c)`. -/
+/-- *Induction on $`U(G, c)` along the generators*: a property of the generators $`[x]` that is
+closed under $`1`, products and inverses holds on all of $`U(G, c)`. -/
 @[elab_as_elim]
 theorem induction_on {motive : universalMarked c → Prop} (u : universalMarked c)
     (of : ∀ x, motive (PresentedGroup.of x)) (one : motive 1)
@@ -303,7 +313,7 @@ theorem induction_on {motive : universalMarked c → Prop} (u : universalMarked 
     ((PresentedGroup.closure_range_of _).symm ▸ mem_top u)
 
 variable (c) in
-/-- The projection `U(G, c) →* G`, `[x] ↦ x`. -/
+/-- The projection from $`U(G, c)` to $`G`, $`[x] \mapsto x`. -/
 def projection : universalMarked c →* G :=
   lift Subtype.val fun _ _ _ h ↦ h
 
@@ -311,13 +321,13 @@ def projection : universalMarked c →* G :=
 theorem projection_of (x : c) : projection c (PresentedGroup.of x) = x :=
   lift_of _ _ x
 
-/-- The projection of `U(G, c)` is surjective when `c` generates `G`. -/
+/-- The projection of $`U(G, c)` is surjective when {lean}`c` generates {lean}`G`. -/
 theorem projection_surjective (hgen : closure c = ⊤) : Function.Surjective (projection c) := by
   rw [← MonoidHom.range_eq_top, eq_top_iff, ← hgen, closure_le]
   exact fun x hx ↦ ⟨PresentedGroup.of ⟨x, hx⟩, projection_of _⟩
 
-/-- **Conjugation of a generator.** For a conjugation-invariant `c` and any `w ∈ U(G, c)`,
-`w [x] w⁻¹ = [π(w) x π(w)⁻¹]`, where `π` is the projection. -/
+/-- *Conjugation of a generator.* For a conjugation-invariant {lean}`c` and any $`w \in U(G, c)`,
+$`w [x] w^{-1} = [\pi(w) x \pi(w)^{-1}]`, where $`\pi` is the projection. -/
 theorem of_eq_mul_of_mul_inv (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) (w : universalMarked c)
     {x y : c} (h : (y : G) = projection c w * x * (projection c w)⁻¹) :
     (PresentedGroup.of y : universalMarked c) = w * PresentedGroup.of x * w⁻¹ := by
@@ -334,8 +344,8 @@ theorem of_eq_mul_of_mul_inv (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) (w
     rw [iha (x := y) (y := x) (by simp [h, mul_assoc]), inv_inv]
     group
 
-/-- When `c` is conjugation-invariant, `x ↦ [x]` is a `c`-marking of the projection of
-`U(G, c)`. -/
+/-- When {lean}`c` is conjugation-invariant, $`x \mapsto [x]` is a {lean}`c`-marking of the
+projection of $`U(G, c)`. -/
 def marking (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) : (projection c).Marking c where
   toFun := PresentedGroup.of
   map_toFun' := projection_of
@@ -346,7 +356,7 @@ theorem marking_apply (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) (x : c) :
     marking hc x = PresentedGroup.of x :=
   (rfl)
 
-/-- For a conjugation-invariant `c`, the kernel of the projection of `U(G, c)` is central. -/
+/-- For a conjugation-invariant {lean}`c`, the kernel of the projection of $`U(G, c)` is central. -/
 theorem ker_projection_le_center (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) :
     (projection c).ker ≤ center (universalMarked c) := by
   intro w hw
@@ -359,16 +369,17 @@ theorem ker_projection_le_center (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c
   | mul a b iha ihb => exact Commute.mul_left iha ihb
   | inv a iha => exact Commute.inv_left iha
 
-/-- **The universal marked extension is a central extension** when `c` is conjugation-invariant
-and generates `G`. -/
+/-- *The universal marked extension is a central extension* when {lean}`c` is conjugation-invariant
+and generates {lean}`G`. -/
 theorem isCentralExtension_projection (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c)
     (hgen : closure c = ⊤) : (projection c).IsCentralExtension :=
   ⟨projection_surjective hgen, ker_projection_le_center hc⟩
 
 /-! ### Comparison with the enveloping group of the conjugation quandle -/
 
-/-- For a conjugation-invariant `c`, `U(G, c)` is Mathlib's enveloping group `Rack.EnvelGroup` of
-the conjugation quandle on `c`, the generator `[x]` corresponding to the image of `x`. -/
+/-- For a conjugation-invariant {lean}`c`, $`U(G, c)` is Mathlib's enveloping group
+{name}`Rack.EnvelGroup` of the conjugation quandle on {lean}`c`, the generator $`[x]` corresponding
+to the image of $`x`. -/
 noncomputable def equivEnvelGroup (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) :
     universalMarked c ≃* @Rack.EnvelGroup c (Quandle.conjOn c hc).toRack :=
   letI := Quandle.conjOn c hc
@@ -415,7 +426,7 @@ open TauCeti.ReducedSchur
 
 variable {E G : Type*} [Group E] [Group G] {p : E →* G} {c : Set G}
 
-/-- The homomorphism `U(G, c) →* E` sending `[x]` to the marked lift of `x`. -/
+/-- The homomorphism from $`U(G, c)` to $`E` sending $`[x]` to the marked lift of $`x`. -/
 def lift (s : p.Marking c) : universalMarked c →* E :=
   TauCeti.ReducedSchur.lift s fun x _ _ h ↦ s.apply_eq_mul_apply_mul_inv (s x) (by simpa using h)
 
@@ -423,21 +434,21 @@ def lift (s : p.Marking c) : universalMarked c →* E :=
 theorem lift_of (s : p.Marking c) (x : c) : s.lift (PresentedGroup.of x) = s x :=
   TauCeti.ReducedSchur.lift_of _ _ x
 
-/-- The homomorphism determined by a marking lies over `G`. -/
+/-- The homomorphism determined by a marking lies over {lean}`G`. -/
 @[simp]
 theorem comp_lift (s : p.Marking c) : p.comp s.lift = projection c := by
   ext x
   simp
 
-/-- A homomorphism out of `U(G, c)` is the one determined by `s` exactly when it sends each
-generator `[x]` to the marked lift of `x`. -/
+/-- A homomorphism out of $`U(G, c)` is the one determined by {lean}`s` exactly when it sends each
+generator $`[x]` to the marked lift of $`x`. -/
 theorem eq_lift_iff (s : p.Marking c) {f : universalMarked c →* E} :
     f = s.lift ↔ ∀ x, f (PresentedGroup.of x) = s x :=
   TauCeti.ReducedSchur.eq_lift_iff _ _
 
-/-- **`U(G, c)` is initial among `c`-marked extensions**: for every `c`-marking `s` of a
-homomorphism `p : E →* G` there is exactly one homomorphism `U(G, c) →* E` over `G` sending each
-generator `[x]` to `s x`. -/
+/-- *$`U(G, c)` is initial among {lean}`c`-marked extensions*: for every {lean}`c`-marking {lean}`s`
+of a homomorphism {lean}`p : E →* G` there is exactly one homomorphism from $`U(G, c)` to $`E` over
+{lean}`G` sending each generator $`[x]` to $`s(x)`. -/
 theorem existsUnique_comp_eq_and_forall_apply_of (s : p.Marking c) :
     ∃! f : universalMarked c →* E, p.comp f = projection c ∧
       ∀ x, f (PresentedGroup.of x) = s x :=
@@ -454,12 +465,13 @@ theorem lift_inclusion : (inclusion c).lift = projection c := by
   ext x
   simp
 
-/-- **Recognising `U(G, c)`.** If the marked lifts of `s` generate `E` and some homomorphism
-`g : E →* U(G, c)` sends each `s x` to `[x]`, then `s.lift` is an isomorphism `U(G, c) ≃* E`, with
-inverse `g`. It is the only homomorphism `U(G, c) →* E` sending each `[x]` to `s x`
-(`MonoidHom.Marking.eq_lift_iff`). For conjugation-invariant `c`, when `s` is itself initial
-among `c`-marked extensions whose groups lie in the universe of `E` and `G`, `s.lift` is
-bijective (`MonoidHom.Marking.bijective_lift_of_existsUnique`), so any two such universal marked
+/-- *Recognising $`U(G, c)`.* If the marked lifts of {lean}`s` generate {lean}`E` and some
+homomorphism {lean}`g` from $`E` to $`U(G, c)` sends each $`s(x)` to $`[x]`, then {lean}`s.lift` is
+an isomorphism from $`U(G, c)` to $`E`, with inverse {lean}`g`. It is the only homomorphism from
+$`U(G, c)` to $`E` sending each $`[x]` to $`s(x)` ({name}`MonoidHom.Marking.eq_lift_iff`). For
+conjugation-invariant {lean}`c`, when {lean}`s` is itself initial among {lean}`c`-marked extensions
+whose groups lie in the universe of {lean}`E` and {lean}`G`, {lean}`s.lift` is bijective
+({forward}`MonoidHom.Marking.bijective_lift_of_existsUnique`), so any two such universal marked
 extensions are uniquely isomorphic through their markings. -/
 def liftEquiv (s : p.Marking c) (hs : closure (Set.range s) = ⊤) (g : E →* universalMarked c)
     (hg : ∀ x, g (s x) = PresentedGroup.of x) : universalMarked c ≃* E :=
@@ -498,11 +510,12 @@ universe u
 
 variable {E G : Type u} [Group E] [Group G] {p : E →* G} {c : Set G}
 
-/-- **Uniqueness of the universal marked extension.** For a conjugation-invariant `c`, if a
-`c`-marking `s` of `p : E →* G` is itself initial among `c`-marked extensions, that is every
-`c`-marking `t` of any `q : F →* G` is the image of `s` under exactly one homomorphism `E →* F`
-over `G`, then `s.lift : U(G, c) →* E` is bijective. The groups `F` range over the universe of
-`E` and `G`, which contains `U(G, c)`. -/
+/-- *Uniqueness of the universal marked extension.* For a conjugation-invariant {lean}`c`, if a
+{lean}`c`-marking {lean}`s` of {lean}`p : E →* G` is itself initial among {lean}`c`-marked
+extensions, that is every {lean}`c`-marking $`t` of any homomorphism $`q` from $`F` to $`G` is the
+image of {lean}`s` under exactly one homomorphism from $`E` to $`F` over {lean}`G`, then
+{lean}`s.lift`, from $`U(G, c)` to $`E`, is bijective. The groups $`F` range over the universe of
+{lean}`E` and {lean}`G`, which contains $`U(G, c)`. -/
 theorem bijective_lift_of_existsUnique (hc : ∀ g x, x ∈ c → g * x * g⁻¹ ∈ c) (s : p.Marking c)
     (h : ∀ (F : Type u) [Group F] (q : F →* G) (t : q.Marking c),
       ∃! f : E →* F, q.comp f = p ∧ ∀ x, f (s x) = t x) :
@@ -525,7 +538,7 @@ variable {G : Type*} [Group G]
 
 /-! ### The class degree -/
 
-/-- The conjugacy classes meeting `c`, the index set `D = c / G` of the class degree. -/
+/-- The conjugacy classes meeting {lean}`c`, the index set $`D = c / G` of the class degree. -/
 def classSet (c : Set G) : Set (ConjClasses G) :=
   ConjClasses.mk '' c
 
@@ -535,7 +548,7 @@ variable {c : Set G}
 theorem mem_classSet_iff {d : ConjClasses G} : d ∈ classSet c ↔ ∃ x ∈ c, ConjClasses.mk x = d :=
   Iff.rfl
 
-/-- The class of an element of `c`, as an element of `D = c / G`. -/
+/-- The class of an element of {lean}`c`, as an element of $`D = c / G`. -/
 def toClassSet (x : c) : classSet c :=
   ⟨ConjClasses.mk x, x, x.property, rfl⟩
 
@@ -552,8 +565,9 @@ theorem toClassSet_eq_toClassSet_iff {x y : c} : toClassSet x = toClassSet y ↔
   Subtype.ext_iff.trans ConjClasses.mk_eq_mk_iff_isConj
 
 variable (c) in
-/-- The **class degree** `U(G, c) →* ℤ^D`, sending each generator `[x]` to the basis vector of the
-class of `x`. The free abelian group `ℤ^D` is written multiplicatively. -/
+/-- The *class degree* from $`U(G, c)` to $`\mathbb{Z}^D`, sending each generator $`[x]` to the
+basis vector of the class of $`x`. The free abelian group $`\mathbb{Z}^D` is written
+multiplicatively. -/
 noncomputable def degree : universalMarked c →* Multiplicative (classSet c →₀ ℤ) :=
   lift (fun x ↦ .ofAdd (Finsupp.single (toClassSet x) 1)) fun x y z h ↦ by
     rw [toClassSet_eq_toClassSet_iff.2 (isConj_iff.2 ⟨(x : G), h.symm⟩).symm,
@@ -564,7 +578,7 @@ theorem degree_of (x : c) :
     degree c (PresentedGroup.of x) = .ofAdd (Finsupp.single (toClassSet x) 1) :=
   lift_of _ _ x
 
-/-- The generators `[x]` of `U(G, c)` have infinite order: `[x] ^ n ≠ 1` for every `n ≥ 1`. -/
+/-- The generators $`[x]` of $`U(G, c)` have infinite order: $`[x]^n \ne 1` for every $`n \ge 1`. -/
 theorem not_isOfFinOrder_of (x : c) : ¬IsOfFinOrder (PresentedGroup.of x : universalMarked c) := by
   rw [← orderOf_eq_zero_iff, orderOf_eq_zero_iff']
   intro n hn h
@@ -573,8 +587,8 @@ theorem not_isOfFinOrder_of (x : c) : ¬IsOfFinOrder (PresentedGroup.of x : univ
   omega
 
 variable (c) in
-/-- The map `ℤ^D → G^{ab}` sending the basis vector of a class to the image of any of its
-elements in the abelianization. -/
+/-- The map $`\mathbb{Z}^D \to G^{ab}` sending the basis vector of a class to the image of any of
+its elements in the abelianization. -/
 noncomputable def degreeToAbelianization :
     (classSet c →₀ ℤ) →ₗ[ℤ] Additive (Group.Abelianization G) :=
   Finsupp.linearCombination ℤ fun d ↦
@@ -589,7 +603,7 @@ theorem degreeToAbelianization_single (x : c) (n : ℤ) :
   -- The forward map of `ConjClasses.mkEquiv` is `ConjClasses.mk` by definition.
   exact congr_arg (n • Additive.ofMul ·) (ConjClasses.mkEquiv.symm_apply_apply _)
 
-/-- **The degree followed by `ℤ^D → G^{ab}` is the abelianised projection.** -/
+/-- *The degree followed by $`\mathbb{Z}^D \to G^{ab}` is the abelianised projection.* -/
 @[simp]
 theorem degreeToAbelianization_degree (u : universalMarked c) :
     degreeToAbelianization c (degree c u).toAdd =
@@ -600,7 +614,8 @@ theorem degreeToAbelianization_degree (u : universalMarked c) :
   | mul a b iha ihb => simp [iha, ihb]
   | inv a iha => simp [iha]
 
-/-- When `c` generates `G`, every element of `G^{ab}` is the image of a degree vector. -/
+/-- When {lean}`c` generates {lean}`G`, every element of $`G^{ab}` is the image of a degree vector.
+-/
 theorem degreeToAbelianization_surjective (hgen : closure c = ⊤) :
     Function.Surjective (degreeToAbelianization c) := by
   intro a
@@ -615,14 +630,16 @@ section ParityMap
 variable [Module (ZMod 2) (Additive (Group.Abelianization G))]
 
 variable (c) in
-/-- **The parity map** `a : 𝔽₂^D → G^{ab}`, sending the basis vector of a class to the image of any
-of its elements in the abelianization; it is the reduction modulo `2` of
-`TauCeti.ReducedSchur.degreeToAbelianization c` (`parityMap_mapRange_intCast`).
+/-- *The parity map* $`a : \mathbb{F}_2^D \to G^{ab}`, sending the basis vector of a class to the
+image of any of its elements in the abelianization; it is the reduction modulo $`2` of
+{lean}`TauCeti.ReducedSchur.degreeToAbelianization c` ({forward}`parityMap_mapRange_intCast`).
 
-It is stated for any `ZMod 2`-module structure on `Additive G^{ab}`, which is unique when it
-exists. One exists when `c` consists of involutions and generates `G`: then the exponent of
-`G^{ab}` divides `2` (`Group.Abelianization.exponent_dvd_of_normalClosure_eq_top`), and
-`AddCommGroup.zmodModule` provides the structure. -/
+It is stated for any {lean}`ZMod 2`-module structure on $`G^{ab}` written additively, which is
+unique when it exists. One exists when {lean}`c` consists of involutions and generates {lean}`G`:
+then the exponent of $`G^{ab}` divides $`2`
+({name (scope := "TauCeti.GroupTheory.Abelianization.Exponent")}`Group.Abelianization.exponent_dvd_of_normalClosure_eq_top`),
+and {name (scope := "Mathlib.Algebra.Module.ZMod")}`AddCommGroup.zmodModule` provides the structure.
+-/
 noncomputable def parityMap : (classSet c →₀ ZMod 2) →ₗ[ZMod 2] Additive (Group.Abelianization G) :=
   Finsupp.intLinearMapEquiv _ (ZMod 2) _ (degreeToAbelianization c)
 
@@ -642,7 +659,7 @@ theorem parityMap_mapRange_intCast (m : classSet c →₀ ℤ) :
   -- `intLinearMapEquiv_apply_mapRange` changes coefficients along `Int.castAddHom (ZMod 2)`.
   simpa only [Int.coe_castAddHom] using Finsupp.intLinearMapEquiv_apply_mapRange _ m
 
-/-- When `c` generates `G`, the parity map is surjective. -/
+/-- When {lean}`c` generates {lean}`G`, the parity map is surjective. -/
 theorem parityMap_surjective (hgen : closure c = ⊤) : Function.Surjective (parityMap c) := by
   intro a
   obtain ⟨m, rfl⟩ := degreeToAbelianization_surjective hgen a

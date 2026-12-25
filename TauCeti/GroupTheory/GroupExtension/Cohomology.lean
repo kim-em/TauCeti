@@ -6,83 +6,91 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor sets up to cohomology are the second cohomology group
 
-A factor set `α : FactorSet G M` is by definition a normalized multiplicative `2`-cocycle, so it
-has a class in `H²(G, M) = groupCohomology.H2 (Rep.ofMulDistribMulAction G M)`. This file builds
-that class and proves that it is a *complete* invariant of `α` modulo coboundaries: the map
+A factor set $`\alpha : \operatorname{FactorSet}(G, M)` is by definition a normalized multiplicative
+$`2`-cocycle, so it has a class in $`H^2(G, M)`, that is {name}`groupCohomology.H2` of
+{name}`Rep.ofMulDistribMulAction` $`G` $`M`. This file builds that class and proves that it is a
+_complete_ invariant of $`\alpha` modulo coboundaries: the map
 
-`FactorSet G M ⧸ (cohomologous) → H²(G, M)`
+$`\operatorname{FactorSet}(G, M) / (\text{cohomologous}) \to H^2(G, M)`
 
-is a bijection (`TauCeti.FactorSet.cohomologyClassEquiv`). Both halves need an argument. Two factor
-sets have the same class exactly when their quotient is a coboundary — the interesting direction
-here is that a coboundary witnessing this is automatically normalized, so no compatibility with the
-normalization of `α` and `β` has to be arranged. And every class is the class of a factor set: an
-arbitrary `2`-cocycle need not be normalized, but dividing it by the coboundary of the constant
-function `f (1, 1)` normalizes it without moving its class
-(`TauCeti.FactorSet.ofIsMulCocycle₂`).
+is a bijection ({forward}`TauCeti.FactorSet.cohomologyClassEquiv`). Both halves need an argument.
+Two factor sets have the same class exactly when their quotient is a coboundary — the interesting
+direction here is that a coboundary witnessing this is automatically normalized, so no compatibility
+with the normalization of $`\alpha` and $`\beta` has to be arranged. And every class is the class of
+a factor set: an arbitrary $`2`-cocycle need not be normalized, but dividing it by the coboundary of
+the constant function $`f(1, 1)` normalizes it without moving its class
+({forward}`TauCeti.FactorSet.ofIsMulCocycle₂`).
 
-Read through the group extensions of `TauCeti/GroupTheory/GroupExtension/Of/FactorSet.lean` and
-`TauCeti/GroupTheory/GroupExtension/FactorSetOfSection.lean`, this says several things about
-extensions of `G` by an abelian kernel `M` inducing the given action: the class read off an
+Read through the group extensions of {module}`TauCeti.GroupTheory.GroupExtension.Of.FactorSet` and
+{module}`TauCeti.GroupTheory.GroupExtension.FactorSetOfSection`, this says several things about
+extensions of $`G` by an abelian kernel $`M` inducing the given action: the class read off an
 extension does not depend on the normalized section it is read from
-(`TauCeti.GroupExtension.cohomologyClass_factorSet_eq`) and is unchanged by an equivalence of
-extensions, and two such extensions are equivalent exactly when their classes agree
-(`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`), so the class is a
-complete invariant of the extension. The class vanishes exactly on the split extensions.
-Specializing the action to the trivial action of `G` on
-`M = kˣ` gives `H²(G, kˣ)`, the group that classifies the factor sets of projective representations
-of `G`, equivalently the central extensions of `G` by `kˣ` up to equivalence.
+({forward}`TauCeti.GroupExtension.cohomologyClass_factorSet_eq`) and is unchanged by an equivalence
+of extensions, and two such extensions are equivalent exactly when their classes agree
+({forward}`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`), so the class is
+a complete invariant of the extension. The class vanishes exactly on the split extensions.
+Specializing the action to the trivial action of $`G` on $`M = k^x` gives $`H^2(G, k^x)`, the group
+that classifies the factor sets of projective representations of $`G`, equivalently the central
+extensions of $`G` by $`k^x` up to equivalence.
 
 ## Universes
 
-`Rep ℤ G` puts the group and the module in the universe of `ℤ`, so the whole file is stated for
-`G M : Type`. This is the same restriction Mathlib's own multiplicative interface to
-`groupCohomology.cocycles₂` carries; `FactorSet G M` itself is universe-polymorphic and stays so.
+$`\operatorname{Rep}(\mathbb{Z}, G)` puts the group and the module in the universe of $`\mathbb{Z}`,
+so the whole file is stated for $`G` and $`M` in {lean}`Type`. This is the same restriction
+Mathlib's own multiplicative interface to {name}`groupCohomology.cocycles₂` carries;
+{name}`TauCeti.FactorSet` $`G` $`M` itself is universe-polymorphic and stays so.
 
 ## Main definitions
 
-* `TauCeti.FactorSet.toCocycles₂`: a factor set read as a `2`-cocycle valued in `Additive M`.
-* `TauCeti.FactorSet.cohomologyClass`: its class in `H²(G, M)`.
-* `TauCeti.FactorSet.IsCohomologous`: two factor sets whose quotient is a multiplicative
-  `2`-coboundary, with `TauCeti.FactorSet.isCohomologousSetoid` the equivalence relation it cuts
-  out, presented as the kernel of the cohomology class.
-* `TauCeti.FactorSet.ofIsMulCocycle₂`: the normalization of an arbitrary multiplicative
-  `2`-cocycle.
+* {forward}`TauCeti.FactorSet.toCocycles₂`: a factor set read as a $`2`-cocycle valued in
+  {forward_lean}`Additive M`.
+* {forward}`TauCeti.FactorSet.cohomologyClass`: its class in $`H^2(G, M)`.
+* {forward}`TauCeti.FactorSet.IsCohomologous`: two factor sets whose quotient is a multiplicative
+  $`2`-coboundary, with {forward}`TauCeti.FactorSet.isCohomologousSetoid` the equivalence relation
+  it cuts out, presented as the kernel of the cohomology class.
+* {forward}`TauCeti.FactorSet.ofIsMulCocycle₂`: the normalization of an arbitrary multiplicative
+  $`2`-cocycle.
 
 ## Main results
 
-* `TauCeti.FactorSet.cohomologyClass_eq_iff`: two factor sets have the same class exactly when they
-  are cohomologous.
-* `TauCeti.FactorSet.exists_cohomologyClass_eq`: every class in `H²(G, M)` is the class of a factor
-  set.
-* `TauCeti.FactorSet.cohomologyClassEquiv`: **`H²(G, M)` classifies factor sets up to cohomology.**
-* `TauCeti.FactorSet.cohomologyClass_eq_zero_iff` and
-  `TauCeti.FactorSet.nonempty_splitting_iff_cohomologyClass_eq_zero`: the class vanishes exactly
-  for the coboundaries, equivalently for the factor sets whose extension splits.
-* `TauCeti.FactorSet.nsmul_cohomologyClass_eq_zero_iff` and
-  `TauCeti.FactorSet.natCard_nsmul_cohomologyClass_eq_zero`: `n` kills a factor-set class exactly
-  when the pointwise `n`-th power of the factor set is a multiplicative coboundary; in particular
-  `Nat.card M` kills every factor-set class.
-* `TauCeti.FactorSet.exponent_nsmul_cohomologyClass_eq_zero`: the exponent of `M` kills every
-  factor-set class; `TauCeti.FactorSet.natCard_nsmul_cohomologyClass_eq_zero` follows from it.
-* `TauCeti.FactorSet.exists_rescale_pow_eq_one`: with a surjective `n`-th power map for
-  nonzero `n`, a class killed by `n` admits a normalized rescaling by an action-aware
-  coboundary whose values have `n`-th power one. For `n = 0`, no divisibility is needed.
-* `TauCeti.FactorSet.exists_cohomologyClass_eq_and_pow_eq_one`: the rescaling produces a
-  cohomologous factor-set representative with pointwise `n`-th power one under the same
+* {forward}`TauCeti.FactorSet.cohomologyClass_eq_iff`: two factor sets have the same class exactly
+  when they are cohomologous.
+* {forward}`TauCeti.FactorSet.exists_cohomologyClass_eq`: every class in $`H^2(G, M)` is the class
+  of a factor set.
+* {forward}`TauCeti.FactorSet.cohomologyClassEquiv`: *$`H^2(G, M)` classifies factor sets up to
+  cohomology.*
+* {forward}`TauCeti.FactorSet.cohomologyClass_eq_zero_iff` and
+  {forward}`TauCeti.FactorSet.nonempty_splitting_iff_cohomologyClass_eq_zero`: the class vanishes
+  exactly for the coboundaries, equivalently for the factor sets whose extension splits.
+* {forward}`TauCeti.FactorSet.nsmul_cohomologyClass_eq_zero_iff` and
+  {forward}`TauCeti.FactorSet.natCard_nsmul_cohomologyClass_eq_zero`: $`n` kills a factor-set class
+  exactly when the pointwise $`n`-th power of the factor set is a multiplicative coboundary; in
+  particular {forward_lean}`Nat.card M` kills every factor-set class.
+* {forward}`TauCeti.FactorSet.exponent_nsmul_cohomologyClass_eq_zero`: the exponent of $`M` kills
+  every factor-set class; {forward}`TauCeti.FactorSet.natCard_nsmul_cohomologyClass_eq_zero` follows
+  from it.
+* {forward}`TauCeti.FactorSet.exists_rescale_pow_eq_one`: with a surjective $`n`-th power map for
+  nonzero $`n`, a class killed by $`n` admits a normalized rescaling by an action-aware
+  coboundary whose values have $`n`-th power one. For $`n = 0`, no divisibility is needed.
+* {forward}`TauCeti.FactorSet.exists_cohomologyClass_eq_and_pow_eq_one`: the rescaling produces a
+  cohomologous factor-set representative with pointwise $`n`-th power one under the same
   hypotheses, allowing torsion classes to be represented by root-valued factor sets.
-* `TauCeti.GroupExtension.cohomologyClass_factorSet_eq`: the class of the factor set of a
+* {forward}`TauCeti.GroupExtension.cohomologyClass_factorSet_eq`: the class of the factor set of a
   normalized section does not depend on the section.
-* `TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`: **`H²(G, M)` classifies
-  group extensions of `G` by `M` inducing the given action, up to equivalence.**
+* {forward}`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`: *$`H^2(G, M)`
+  classifies group extensions of $`G` by $`M` inducing the given action, up to equivalence.*
 
 ## References
 
-See G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985), Ch. 1,
-and K. S. Brown, *Cohomology of Groups*, Springer GTM 87 (1982), Ch. IV.3.
+See G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985), Ch. 1,
+and K. S. Brown, _Cohomology of Groups_, Springer GTM 87 (1982), Ch. IV.3.
 -/
 
 public section
@@ -101,22 +109,22 @@ section Class
 
 variable (α β : FactorSet G M)
 
-/-- **A factor set is a `2`-cocycle** for the `ℤ`-linear representation of `G` on `Additive M`
-induced by the action. -/
+/-- *A factor set is a $`2`-cocycle* for the $`\mathbb{Z}`-linear representation of {lean}`G` on
+{lean}`Additive M` induced by the action. -/
 theorem mem_cocycles₂ :
     (fun p : G × G => Additive.ofMul (α p)) ∈ cocycles₂ (Rep.ofMulDistribMulAction G M) :=
   (cocyclesOfIsMulCocycle₂ α.isMulCocycle₂).property
 
-/-- A factor set, read as a `2`-cocycle valued in `Additive M`. -/
+/-- A factor set, read as a $`2`-cocycle valued in {lean}`Additive M`. -/
 def toCocycles₂ : cocycles₂ (Rep.ofMulDistribMulAction G M) :=
   ⟨_, α.mem_cocycles₂⟩
 
 @[simp]
 theorem coe_toCocycles₂ : ⇑α.toCocycles₂ = fun p : G × G => Additive.ofMul (α p) := (rfl)
 
-/-- **The cohomology class of a factor set** in `H²(G, M)`. Rescaling the factor set by a
-coboundary does not move it (`TauCeti.FactorSet.cohomologyClass_eq_iff`), and every class arises
-this way (`TauCeti.FactorSet.exists_cohomologyClass_eq`). -/
+/-- *The cohomology class of a factor set* in $`H^2(G, M)`. Rescaling the factor set by a coboundary
+does not move it ({forward}`TauCeti.FactorSet.cohomologyClass_eq_iff`), and every class arises this
+way ({forward}`TauCeti.FactorSet.exists_cohomologyClass_eq`). -/
 noncomputable def cohomologyClass : H2 (Rep.ofMulDistribMulAction G M) :=
   H2π (Rep.ofMulDistribMulAction G M) α.toCocycles₂
 
@@ -139,15 +147,15 @@ theorem coe_toCocycles₂_sub :
   simp only [coe_toCocycles₂, ofMul_div]
   rfl
 
-/-- **Two factor sets have the same cohomology class exactly when their quotient is a
-multiplicative `2`-coboundary.** -/
+/-- *Two factor sets have the same cohomology class exactly when their quotient is a
+multiplicative $`2`-coboundary.* -/
 theorem cohomologyClass_eq_iff :
     α.cohomologyClass = β.cohomologyClass ↔ IsMulCoboundary₂ fun p : G × G => α p / β p := by
   rw [cohomologyClass_def, cohomologyClass_def, H2π_eq_iff, coe_toCocycles₂_sub]
   exact ⟨fun h => isMulCoboundary₂_of_mem_coboundaries₂ _ h, fun h =>
     (coboundariesOfIsMulCoboundary₂ h).property⟩
 
-/-- **The class of a factor set vanishes exactly when it is a multiplicative `2`-coboundary.** -/
+/-- *The class of a factor set vanishes exactly when it is a multiplicative $`2`-coboundary.* -/
 theorem cohomologyClass_eq_zero_iff : α.cohomologyClass = 0 ↔ IsMulCoboundary₂ ⇑α := by
   rw [← cohomologyClass_trivial (G := G) (M := M), cohomologyClass_eq_iff]
   simp
@@ -166,22 +174,22 @@ theorem nsmul_cohomologyClass_eq_zero_iff (n : ℕ) :
   exact ⟨fun h ↦ isMulCoboundary₂_of_mem_coboundaries₂ _ h,
     fun h ↦ (coboundariesOfIsMulCoboundary₂ h).property⟩
 
-/-- **The exponent of the coefficient group kills the class of a factor set.** When `M` has
-unbounded exponent, `Monoid.exponent M = 0` and the statement is trivial. -/
+/-- *The exponent of the coefficient group kills the class of a factor set.* When {lean}`M` has
+unbounded exponent, {lean}`Monoid.exponent M = 0` and the statement is trivial. -/
 theorem exponent_nsmul_cohomologyClass_eq_zero : Monoid.exponent M • α.cohomologyClass = 0 :=
   (α.nsmul_cohomologyClass_eq_zero_iff _).2 ⟨1, fun _ _ ↦ by simp [Monoid.pow_exponent_eq_one]⟩
 
-/-- The cardinality of the kernel `M` kills the cohomology class of any factor set in `H²(G, M)`
-(when `M` is infinite, `Nat.card M = 0` and the statement is trivial). -/
+/-- The cardinality of the kernel {lean}`M` kills the cohomology class of any factor set in
+$`H^2(G, M)` (when {lean}`M` is infinite, {lean}`Nat.card M = 0` and the statement is trivial). -/
 theorem natCard_nsmul_cohomologyClass_eq_zero : Nat.card M • α.cohomologyClass = 0 := by
   obtain ⟨k, hk⟩ := Group.exponent_dvd_nat_card (G := M)
   rw [hk, mul_nsmul, exponent_nsmul_cohomologyClass_eq_zero, nsmul_zero]
 
 end Class
 
-/-- If `n` kills the class of a factor set and the coefficient group is `n`-divisible,
+/-- If {lean}`n` kills the class of a factor set and the coefficient group is {lean}`n`-divisible,
 a normalized rescaling by an action-aware coboundary makes every value have
-`n`-th power one. When `n = 0`, no divisibility hypothesis is needed. -/
+{lean}`n`-th power one. When $`n = 0`, no divisibility hypothesis is needed. -/
 theorem exists_rescale_pow_eq_one (α : FactorSet G M) {n : ℕ}
     (hroot : n ≠ 0 → Function.Surjective (fun z : M ↦ z ^ n))
     (hα : n • α.cohomologyClass = 0) :
@@ -204,9 +212,9 @@ theorem exists_rescale_pow_eq_one (α : FactorSet G M) {n : ℕ}
   simp only [ofMul_mul, ofMul_inv, ofMul_one]
   abel
 
-/-- A factor set whose class is killed by `n` has a
-cohomologous representative with `n`-th power one whenever the coefficient power map is
-surjective for nonzero `n`. For `n = 0`, the original factor set is already such a
+/-- A factor set whose class is killed by {lean}`n` has a
+cohomologous representative with {lean}`n`-th power one whenever the coefficient power map is
+surjective for nonzero {lean}`n`. For $`n = 0`, the original factor set is already such a
 representative. -/
 theorem exists_cohomologyClass_eq_and_pow_eq_one (α : FactorSet G M)
     {n : ℕ}
@@ -239,10 +247,10 @@ variable {f : G × G → M} (hf : IsMulCocycle₂ f)
 
 include hf
 
-/-- **Every multiplicative `2`-cocycle is normalized by a coboundary.** Dividing `f` by the
-function `p ↦ p.1 • f (1, 1)` — the coboundary of the function constant at `f (1, 1)` — leaves a
-factor set: the cocycle identity survives because the divisor is itself a cocycle, and the value at
-`(1, 1)` becomes `1`. -/
+/-- *Every multiplicative $`2`-cocycle is normalized by a coboundary.* Dividing {lean}`f` by the
+function {lean}`fun p : G × G => p.1 • f (1, 1)` — the coboundary of the function constant at
+{lean}`f (1, 1)` — leaves a factor set: the cocycle identity survives because the divisor is itself
+a cocycle, and the value at $`(1, 1)` becomes $`1`. -/
 def ofIsMulCocycle₂ : FactorSet G M where
   toFun p := f p / p.1 • f (1, 1)
   isMulCocycle₂' g h j := by
@@ -268,7 +276,7 @@ end Normalize
 
 /-! ### The classification -/
 
-/-- **Every class in `H²(G, M)` is the class of a factor set.** -/
+/-- *Every class in $`H^2(G, M)` is the class of a factor set.* -/
 theorem exists_cohomologyClass_eq (x : H2 (Rep.ofMulDistribMulAction G M)) :
     ∃ α : FactorSet G M, α.cohomologyClass = x := by
   induction x using H2_induction_on with
@@ -278,10 +286,10 @@ theorem exists_cohomologyClass_eq (x : H2 (Rep.ofMulDistribMulAction G M)) :
     exact (coboundariesOfIsMulCoboundary₂
       (isMulCoboundary₂_div_ofIsMulCocycle₂ (isMulCocycle₂_of_mem_cocycles₂ _ y.property))).property
 
-/-- **Cohomologous factor sets**: their pointwise quotient is a multiplicative `2`-coboundary,
-equivalently (`TauCeti.FactorSet.cohomologyClass_eq_iff`) they have the same class in `H²(G, M)`.
-This is the relation under which the factor sets of a projective representation, or of a group
-extension with abelian kernel, are well defined. -/
+/-- *Cohomologous factor sets*: their pointwise quotient is a multiplicative $`2`-coboundary,
+equivalently ({name}`TauCeti.FactorSet.cohomologyClass_eq_iff`) they have the same class in
+$`H^2(G, M)`. This is the relation under which the factor sets of a projective representation, or of
+a group extension with abelian kernel, are well defined. -/
 def IsCohomologous (α β : FactorSet G M) : Prop :=
   IsMulCoboundary₂ fun p : G × G => α p / β p
 
@@ -292,22 +300,22 @@ theorem isCohomologous_iff_cohomologyClass_eq {α β : FactorSet G M} :
 
 variable (G M) in
 /-- Being cohomologous is an equivalence relation on factor sets: by
-`TauCeti.FactorSet.isCohomologous_iff_cohomologyClass_eq` it is the kernel of the cohomology
+{name}`TauCeti.FactorSet.isCohomologous_iff_cohomologyClass_eq` it is the kernel of the cohomology
 class. -/
 noncomputable def isCohomologousSetoid : Setoid (FactorSet G M) :=
   Setoid.ker (cohomologyClass : FactorSet G M → H2 (Rep.ofMulDistribMulAction G M))
 
-/-- The relation of `TauCeti.FactorSet.isCohomologousSetoid` is being cohomologous, so a coboundary
-witness gives `Quotient.sound`. -/
+/-- The relation of {name}`TauCeti.FactorSet.isCohomologousSetoid` is being cohomologous, so a
+coboundary witness gives {name}`Quotient.sound`. -/
 @[simp]
 theorem isCohomologousSetoid_apply {α β : FactorSet G M} :
     isCohomologousSetoid G M α β ↔ IsCohomologous α β :=
   Setoid.ker_def.trans isCohomologous_iff_cohomologyClass_eq.symm
 
 variable (G M) in
-/-- **`H²(G, M)` classifies factor sets up to cohomology.** The cohomology class descends to a
-bijection from the factor sets of `G` with values in `M`, taken modulo the cohomologous relation,
-onto the second cohomology group. -/
+/-- *$`H^2(G, M)` classifies factor sets up to cohomology.* The cohomology class descends to a
+bijection from the factor sets of {lean}`G` with values in {lean}`M`, taken modulo the cohomologous
+relation, onto the second cohomology group. -/
 noncomputable def cohomologyClassEquiv :
     Quotient (isCohomologousSetoid G M) ≃ H2 (Rep.ofMulDistribMulAction G M) :=
   Setoid.quotientKerEquivOfSurjective _ exists_cohomologyClass_eq
@@ -323,10 +331,10 @@ section Extension
 
 variable {α : FactorSet G M}
 
-/-- **The class of a factor set vanishes exactly when its extension splits.** A splitting is a
-section that is a homomorphism, so its `M`-components form (the inverse of) a function whose
-coboundary is `α`; conversely a function with that coboundary is exactly what makes `g ↦ ⟨_, g⟩` a
-homomorphism. -/
+/-- *The class of a factor set vanishes exactly when its extension splits.* A splitting is a section
+that is a homomorphism, so its {lean}`M`-components form (the inverse of) a function whose
+coboundary is {lean}`α`; conversely a function with that coboundary is exactly what makes
+$`g \mapsto \langle \_, g \rangle` a homomorphism. -/
 theorem nonempty_splitting_iff_cohomologyClass_eq_zero :
     Nonempty α.groupExtension.Splitting ↔ α.cohomologyClass = 0 := by
   rw [cohomologyClass_eq_zero_iff]
@@ -367,25 +375,25 @@ namespace GroupExtension
 variable {E E' : Type*} [Group E] [Group E'] {S : GroupExtension M E G}
   {S' : GroupExtension M E' G}
 
-/-- **The cohomology class of the factor set of an extension does not depend on the section.**
-So the class in `H²(G, M)` is an invariant of the extension, and by
-`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` the extension is recovered from any one of
-these factor sets. -/
+/-- *The cohomology class of the factor set of an extension does not depend on the section.* So the
+class in $`H^2(G, M)` is an invariant of the extension, and by
+{name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` the extension is recovered from any
+one of these factor sets. -/
 theorem cohomologyClass_factorSet_eq (σ σ' : S.Section) (hσ : σ 1 = 1) (hσ' : σ' 1 = 1)
     (hact : S.InducesAction) :
     (factorSet σ hσ hact).cohomologyClass = (factorSet σ' hσ' hact).cohomologyClass :=
   (FactorSet.cohomologyClass_eq_iff _ _).2 (isMulCoboundary₂_div σ σ' hσ hσ' hact)
 
-/-- **`H²(G, M)` classifies group extensions up to equivalence.** Two extensions of `G` by the
-abelian kernel `M`, both inducing the ambient action, are equivalent exactly when the factor sets
-of normalized sections of them have the same class.
+/-- *$`H^2(G, M)` classifies group extensions up to equivalence.* Two extensions of {lean}`G` by the
+abelian kernel {lean}`M`, both inducing the ambient action, are equivalent exactly when the factor
+sets of normalized sections of them have the same class.
 
-The forward direction is the invariance of the class under an equivalence `e`: the transported
-section `e ∘ σ` is a normalized section of `S'` with literally the same factor set as `σ`, and by
-`TauCeti.GroupExtension.cohomologyClass_factorSet_eq` the class of `S'` does not see which of its
-sections it is read from. The backward direction is
-`TauCeti.FactorSet.nonempty_groupExtensionEquiv`, carried across the two identifications
-`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`. -/
+The forward direction is the invariance of the class under an equivalence $`e`: the transported
+section $`e \circ \sigma` is a normalized section of {lean}`S'` with literally the same factor set
+as {lean}`σ`, and by {name}`TauCeti.GroupExtension.cohomologyClass_factorSet_eq` the class of
+{lean}`S'` does not see which of its sections it is read from. The backward direction is
+{name}`TauCeti.FactorSet.nonempty_groupExtensionEquiv`, carried across the two identifications
+{name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`. -/
 theorem nonempty_equiv_iff_cohomologyClass_factorSet_eq (σ : S.Section) (σ' : S'.Section)
     (hσ : σ 1 = 1) (hσ' : σ' 1 = 1) (hact : S.InducesAction) (hact' : S'.InducesAction) :
     Nonempty (S.Equiv S') ↔

@@ -14,23 +14,24 @@ set_option doc.verso true
 /-!
 # Inserting a letter into the blocks of a word
 
-For letters $`a`, $`b`, $`x` and an exponent $`m`, `FreeGroup.blockInsert a b x m w` is the word
-obtained from $`w` by inserting the letter $`x` before the last letter of every occurrence of the
-block $`b a^m b`, and the letter $`x^{-1}` after the first letter of every occurrence of its formal
-inverse $`b^{-1} a^{-m} b^{-1}`. When $`a \ne b`, two occurrences of the block share at most one
-letter, at their ends, and so do two occurrences of its inverse; then `blockInsert` replaces every
-occurrence of $`b a^m b` by $`b a^m x b` and every occurrence of $`b^{-1} a^{-m} b^{-1}` by
-$`b^{-1} x^{-1} a^{-m} b^{-1}`. This is the replacement used in the proof of Merzljakov's theorem to
-turn a solution of an equation in a free group, whose values at the universally quantified variables
-are Merzljakov words, into a solution over the free group with new generators.
+For letters $`a`, $`b`, $`x` and an exponent $`m`, {forward}`FreeGroup.blockInsert` $`a` $`b` $`x`
+$`m` $`w` is the word obtained from $`w` by inserting the letter $`x` before the last letter of
+every occurrence of the block $`b a^m b`, and the letter $`x^{-1}` after the first letter of every
+occurrence of its formal inverse $`b^{-1} a^{-m} b^{-1}`. When $`a \ne b`, two occurrences of the
+block share at most one letter, at their ends, and so do two occurrences of its inverse; then
+{forward}`FreeGroup.blockInsert` replaces every occurrence of $`b a^m b` by $`b a^m x b` and every
+occurrence of $`b^{-1} a^{-m} b^{-1}` by $`b^{-1} x^{-1} a^{-m} b^{-1}`. This is the replacement
+used in the proof of Merzljakov's theorem to turn a solution of an equation in a free group, whose
+values at the universally quantified variables are Merzljakov words, into a solution over the free
+group with new generators.
 
 Here a word is a list of signed letters {forward_lean}`α × Bool` and a subword is an infix,
 {name}`List.IsInfix`.
 
 ## Main definitions
 
-* `FreeGroup.blockInsert a b x m w`: insert $`x` into the blocks $`b a^m b` of $`w`, and $`x^{-1}`
-  into their formal inverses.
+* {forward}`FreeGroup.blockInsert` $`a` $`b` $`x` $`m` $`w`: insert $`x` into the blocks $`b a^m b`
+  of $`w`, and $`x^{-1}` into their formal inverses.
 
 ## Main results
 
@@ -49,7 +50,7 @@ Here a word is a list of signed letters {forward_lean}`α × Bool` and a subword
   word containing neither $`x` nor $`x^{-1}`.
 * {forward}`FreeGroup.isUnsplit_map_blockInsert`: if a factorisation splits no occurrence of a word
   containing neither $`x` nor $`x^{-1}`, neither does the factorisation obtained by applying
-  `blockInsert` to each factor.
+  {forward}`FreeGroup.blockInsert` to each factor.
 
 ## Implementation notes
 

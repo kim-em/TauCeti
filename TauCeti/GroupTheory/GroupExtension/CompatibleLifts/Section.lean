@@ -8,11 +8,13 @@ module
 public import TauCeti.GroupTheory.GroupExtension.CompatibleLifts.Character
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 
+set_option doc.verso true
+
 /-!
 # Section differences of compatible lifts
 
-A compatible lift with acting-group coordinate one transports each section to another section
-of the same extension. The section difference `TauCeti.GroupExtension.sectionDiff` of these two
+A compatible lift with acting-group coordinate one transports each section to another section of the
+same extension. The section difference {name}`TauCeti.GroupExtension.sectionDiff` of these two
 sections is its recovered character. The sections need not be normalized or multiplicative.
 -/
 

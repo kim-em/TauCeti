@@ -7,31 +7,36 @@ module
 
 public import Mathlib.GroupTheory.MonoidLocalization.Basic
 import Mathlib.Algebra.Group.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar towers through a localization of commutative monoids
 
-Let `f : M.LocalizationMap N` exhibit the commutative monoid `N` as a localization of `C` at a
-submonoid `M`. Suppose that `N` acts by monoid actions on types `S` and `E`, and that `S` acts on
-`E`. This file shows that compatibility of these actions on the image of `C` extends to all of
-`N`: if `(f c • s) • e = f c • (s • e)` for every `c : C`, then `IsScalarTower N S E`. For
-localizations of commutative semirings, this gives
-`IsLocalization.isScalarTower_of_isScalarTower` in `TauCeti.RingTheory.Localization.Defs`.
+Let `f : M.LocalizationMap N` exhibit the commutative monoid $`N` as a localization of $`C` at a
+submonoid $`M`. Suppose that $`N` acts by monoid actions on types $`S` and $`E`, and that $`S` acts
+on $`E`. This file shows that compatibility of these actions on the image of $`C` extends to all of
+$`N`: if $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for every $`c : C`, then
+`IsScalarTower N S E`. For localizations of commutative semirings, this gives
+`IsLocalization.isScalarTower_of_isScalarTower` in
+{module -checked}`TauCeti.RingTheory.Localization.Defs`.
 
 ## Main results
 
-* `Submonoid.LocalizationMap.isScalarTower`: if `(f c • s) • e = f c • (s • e)` for all `c : C`,
-  `s : S` and `e : E`, then `IsScalarTower N S E`.
+* {forward}`Submonoid.LocalizationMap.isScalarTower`: if
+  $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for all $`c : C`, $`s : S` and $`e : E`, then
+  `IsScalarTower N S E`.
 -/
 
 public section
 
 namespace Submonoid.LocalizationMap
 
-/-- **Scalar towers through a localization.** Let `f : M.LocalizationMap N` exhibit `N` as a
-localization of `C` at `M`, let `N` act on `S` and on `E` by monoid actions, and let `S` act on
-`E`. If `(f c • s) • e = f c • (s • e)` for all `c : C`, `s : S` and `e : E`, then
-`IsScalarTower N S E`. -/
+/-- *Scalar towers through a localization.* Let {lean}`f : M.LocalizationMap N` exhibit {lean}`N` as
+a localization of {lean}`C` at {lean}`M`, let {lean}`N` act on {lean}`S` and on {lean}`E` by monoid
+actions, and let {lean}`S` act on {lean}`E`. If $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for
+all $`c : C`, $`s : S` and $`e : E`, then {lean}`IsScalarTower N S E`. -/
 theorem isScalarTower {C N S E : Type*} [CommMonoid C] [CommMonoid N] {M : Submonoid C}
     (f : M.LocalizationMap N) [MulAction N S] [MulAction N E] [SMul S E]
     (h : ∀ (c : C) (s : S) (e : E), (f c • s) • e = f c • s • e) :

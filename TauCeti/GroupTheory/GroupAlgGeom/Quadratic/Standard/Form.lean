@@ -8,45 +8,54 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Automorphism
 public import Mathlib.Algebra.Group.Commutator
 import Mathlib.Algebra.Group.Submonoid.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rewriting rules of the standard form
 
-A strictly quadratic word of `G[X]` is brought to a standard quadratic word, or to a coefficient,
-by a product of elementary `G`-automorphisms of `G[X]` (`GX.elementaryAut`) followed by a
-conjugation in `G[X]`. The elementary automorphisms are the substitutions `x ↦ a x b`, for words
-`a` and `b` in which `x` does not occur, and the inversions `x ↦ x⁻¹`. This is the corrected form
-of [IFT], §2.7, Lemma 1 (and [VAR-I], §1, Lemma 6), which asserts a `G`-automorphism alone and
-has no coefficient case: a coefficient `g ≠ 1` is strictly quadratic and is not a standard
+A strictly quadratic word of $`G[X]` is brought to a standard quadratic word, or to a coefficient,
+by a product of elementary $`G`-automorphisms of $`G[X]`
+({name (full := TauCeti.GroupAlgGeom.GX.elementaryAut)}`GX.elementaryAut`) followed by a conjugation
+in $`G[X]`. The elementary automorphisms are the substitutions $`x \mapsto a x b`, for words $`a`
+and $`b` in which $`x` does not occur, and the inversions $`x \mapsto x^{-1}`. This is the corrected
+form of \[IFT\], §2.7, Lemma 1 (and \[VAR-I\], §1, Lemma 6), which asserts a $`G`-automorphism alone
+and has no coefficient case: a coefficient $`g \ne 1` is strictly quadratic and is not a standard
 quadratic word.
 
 This file proves the rewriting rules of the reduction, which follows the normal form of polygonal
-words in the classification of compact surfaces ([GaXu], Lemma 6.1), with the coefficients in
+words in the classification of compact surfaces (\[GaXu\], Lemma 6.1), with the coefficients in
 the role of boundary edges. The source states its rules for cyclic words, with new edges; here
-the handle rule and the three-squares rule are equalities of elements of `G[X]` in the same
+the handle rule and the three-squares rule are equalities of elements of $`G[X]` in the same
 variables, and the automorphisms they provide fix every word in which the variables they move do
 not occur, so that they apply inside a longer product.
 
 ## Main results
 
-* `GX.transvection_crossCap`: the cross-cap rule `x U x V ↦ x² U⁻¹ V` ([GaXu], Step 3).
-* `GX.transvection_rotate`: the rotation rule `x U V x⁻¹ W ↦ x V U x⁻¹ W` ([GaXu], Step 4).
-* `GX.exists_mem_elementaryAut_apply_handle`: the handle rule ([GaXu], Step 4), carrying
-  `x U y V x⁻¹ W y⁻¹ Z` to `x⁻¹ y⁻¹ x y W V U Z`.
-* `GX.exists_mem_elementaryAut_apply_commutator_mul_sq`: a handle and a cross-cap are three
-  cross-caps ([GaXu], Step 5), `x⁻¹ y⁻¹ x y s² ↦ x² y² s²`.
-* `GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq`: `n` handles followed by
-  `r ≥ 1` cross-caps are `2n + r` cross-caps.
-* `GX.exists_mem_elementaryAut_apply_mul_prod_sq`: a word in which none of the variables `xᵢ`
-  occurs moves from the front of `∏ᵢ xᵢ²` to its back.
+* {forward (full := TauCeti.GroupAlgGeom.GX.transvection_crossCap)}`GX.transvection_crossCap`: the
+  cross-cap rule $`x U x V \mapsto x^2 U^{-1} V` (\[GaXu\], Step 3).
+* {forward (full := TauCeti.GroupAlgGeom.GX.transvection_rotate)}`GX.transvection_rotate`: the
+  rotation rule $`x U V x^{-1} W \mapsto x V U x^{-1} W` (\[GaXu\], Step 4).
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_handle)}`GX.exists_mem_elementaryAut_apply_handle`:
+  the handle rule (\[GaXu\], Step 4), carrying $`x U y V x^{-1} W y^{-1} Z` to
+  $`x^{-1} y^{-1} x y W V U Z`.
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_commutator_mul_sq)}`GX.exists_mem_elementaryAut_apply_commutator_mul_sq`:
+  a handle and a cross-cap are three cross-caps (\[GaXu\], Step 5),
+  $`x^{-1} y^{-1} x y s^2 \mapsto x^2 y^2 s^2`.
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq)}`GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq`:
+  $`n` handles followed by $`r \ge 1` cross-caps are $`2n + r` cross-caps.
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_mul_prod_sq)}`GX.exists_mem_elementaryAut_apply_mul_prod_sq`:
+  a word in which none of the variables $`x_i` occurs moves from the front of $`\prod_i x_i^2` to
+  its back.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Lemma 1.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1, Lemma 6.
-* [GaXu] J. Gallier, D. Xu, *A guide to the classification theorem for compact surfaces*,
+* \[GaXu\] J. Gallier, D. Xu, _A guide to the classification theorem for compact surfaces_,
   Springer (2013), Chapter 6, Lemma 6.1.
 -/
 
@@ -59,23 +68,23 @@ namespace TauCeti.GroupAlgGeom.GX
 
 variable {G X : Type*} [Group G] [DecidableEq X] {x y : X} {U V W Z : GX G X}
 
-/-- The cross-cap rule: `x ↦ x U⁻¹` turns `x U x V` into `x² U⁻¹ V`. -/
+/-- The cross-cap rule: $`x \mapsto x U^{-1}` turns $`x U x V` into $`x^2 U^{-1} V`. -/
 theorem transvection_crossCap (hU : U ∈ avoiding x) (hV : V ∈ avoiding x) :
     transvection x 1 U⁻¹ (one_mem _) (inv_mem hU)
         (inr (FreeGroup.of x) * U * inr (FreeGroup.of x) * V) =
       inr (FreeGroup.of x) ^ 2 * (U⁻¹ * V) := by
   simp [hU, hV, mul_assoc, pow_two]
 
-/-- The rotation rule: `x ↦ x U⁻¹` turns `x U V x⁻¹ W` into `x V U x⁻¹ W`. -/
+/-- The rotation rule: $`x \mapsto x U^{-1}` turns $`x U V x^{-1} W` into $`x V U x^{-1} W`. -/
 theorem transvection_rotate (hU : U ∈ avoiding x) (hV : V ∈ avoiding x) (hW : W ∈ avoiding x) :
     transvection x 1 U⁻¹ (one_mem _) (inv_mem hU)
         (inr (FreeGroup.of x) * U * V * (inr (FreeGroup.of x))⁻¹ * W) =
       inr (FreeGroup.of x) * V * U * (inr (FreeGroup.of x))⁻¹ * W := by
   simp [hU, hV, hW, mul_assoc]
 
-/-- The handle rule without conjugation: an elementary automorphism which fixes every word in
-which `x` and `y` do not occur turns `x U y V x⁻¹ W y⁻¹ Z` into `[x, y] W V U Z`, where
-`[x, y] = x⁻¹ y⁻¹ x y`. -/
+/-- The handle rule without conjugation: an elementary automorphism which fixes every word in which
+{lean}`x` and {lean}`y` do not occur turns $`x U y V x^{-1} W y^{-1} Z` into $`[x, y] W V U Z`,
+where $`[x, y] = x^{-1} y^{-1} x y`. -/
 theorem exists_mem_elementaryAut_apply_handle (hxy : x ≠ y) (hU : U ∈ avoiding x ⊓ avoiding y)
     (hV : V ∈ avoiding x ⊓ avoiding y) (hW : W ∈ avoiding x ⊓ avoiding y)
     (hZ : Z ∈ avoiding x ⊓ avoiding y) : ∃ f ∈ elementaryAut G X,
@@ -99,9 +108,10 @@ theorem exists_mem_elementaryAut_apply_handle (hxy : x ≠ y) (hU : U ∈ avoidi
   · rw [mem_inf] at ha
     simp [ha.1, ha.2]
 
-/-- A handle and a cross-cap are three cross-caps: for distinct variables `x`, `y`, `s` an
-elementary automorphism which fixes every word in which `x`, `y` and `s` do not occur turns
-`[x, y] s²` into `x² y² s²`, where `[x, y] = x⁻¹ y⁻¹ x y`. -/
+/-- A handle and a cross-cap are three cross-caps: for distinct variables {lean}`x`, {lean}`y`,
+{lean}`s` an elementary automorphism which fixes every word in which {lean}`x`, {lean}`y` and
+{lean}`s` do not occur turns $`[x, y] s^2` into $`x^2 y^2 s^2`, where $`[x, y] = x^{-1} y^{-1} x y`.
+-/
 theorem exists_mem_elementaryAut_apply_commutator_mul_sq {s : X} (hxy : x ≠ y) (hxs : x ≠ s)
     (hys : y ≠ s) : ∃ f ∈ elementaryAut G X,
       f (⁅(inr (FreeGroup.of x) : GX G X)⁻¹, (inr (FreeGroup.of y))⁻¹⁆ * inr (FreeGroup.of s) ^ 2) =
@@ -172,9 +182,10 @@ private theorem exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq_succ 
     rw [commutatorElement_def, inv_inv, inv_inv]
     exact mul_mem (mul_mem (mul_mem (inv_mem h₁) (inv_mem h₂)) h₁) h₂
 
-/-- **Handles and cross-caps.** For injective `x : Fin N → X` with `N = 2n + r` and `r ≥ 1`, an
-elementary automorphism which fixes every word in which no `xᵢ` occurs turns
-`∏_{i<n} [x₂ᵢ, x₂ᵢ₊₁] ∏_{k<r} x²₂ₙ₊ₖ` into `∏_{i<N} xᵢ²`, where `[x, y] = x⁻¹ y⁻¹ x y`. -/
+/-- *Handles and cross-caps.* For injective {lean}`x : Fin N → X` with $`N = 2n + r` and $`r \ge 1`,
+an elementary automorphism which fixes every word in which no $`x_i` occurs turns
+$`\prod_{i<n} [x_{2i}, x_{2i+1}] \prod_{k<r} x^2_{2n+k}` into $`\prod_{i<N} x_i^2`, where
+$`[x, y] = x^{-1} y^{-1} x y`. -/
 theorem exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq {N n r : ℕ} (hN : 2 * n + r = N)
     (hr : 0 < r) {x : Fin N → X} (hx : Function.Injective x) : ∃ f ∈ elementaryAut G X,
       f ((List.ofFn fun i : Fin n =>
@@ -196,9 +207,9 @@ theorem exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq {N n r : ℕ}
     exact ⟨f₂ * f₁, mul_mem hf₂ hf₁, by rw [MulAut.mul_apply, hf₁w, hf₂w],
       fun a ha => by rw [MulAut.mul_apply, hf₁a a ha, hf₂a a ha]⟩
 
-/-- **A word moves behind squares.** For `x : Fin N → X` and a word `P` in which no `xᵢ` occurs,
-an elementary automorphism which fixes every word in which no `xᵢ` occurs turns `P ∏_{i<N} xᵢ²`
-into `∏_{i<N} xᵢ² P`. -/
+/-- *A word moves behind squares.* For {lean}`x : Fin N → X` and a word {lean}`P` in which no $`x_i`
+occurs, an elementary automorphism which fixes every word in which no $`x_i` occurs turns
+$`P \prod_{i<N} x_i^2` into $`\prod_{i<N} x_i^2 P`. -/
 theorem exists_mem_elementaryAut_apply_mul_prod_sq {N : ℕ} {x : Fin N → X} {P : GX G X}
     (hP : ∀ i, P ∈ avoiding (x i)) : ∃ f ∈ elementaryAut G X,
       f (P * (List.ofFn fun i => (inr (FreeGroup.of (x i)) : GX G X) ^ 2).prod) =

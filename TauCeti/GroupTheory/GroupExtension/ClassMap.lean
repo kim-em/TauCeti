@@ -10,51 +10,61 @@ public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 public import TauCeti.GroupTheory.GroupExtension.Lift
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.HomologicalCommutator
 import TauCeti.GroupTheory.GroupExtension.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of lifts and the class map of a central extension
 
-Let `S : 1 → A → E → G → 1` be a central extension with commutative kernel `A`. For commuting
-`x, y ∈ G` the commutator of lifts of `x` and `y` is the image of an element `κ_E(x, y) ∈ A` that
-does not depend on the lifts, the *lift commutator* `GroupExtension.liftCommutator`
-(`TauCeti.GroupTheory.GroupExtension.Commutator`).
+Let $`S : 1 \to A \to E \to G \to 1` be a central extension with commutative kernel $`A`. For
+commuting $`x, y \in G` the commutator of lifts of $`x` and $`y` is the image of an element
+$`\kappa_E(x, y) \in A` that does not depend on the lifts, the _lift commutator_
+{name}`GroupExtension.liftCommutator` ({module}`TauCeti.GroupTheory.GroupExtension.Commutator`).
 
-A central extension also has a *class map* `τ_E : H₂(G, k) → A`, `GroupExtension.classMap`, for a
-coefficient ring `k` acting on `A` (written additively); for `k = ℤ` this is the class map
-`H₂(G, ℤ) → A` out of the Schur multiplier. Since Mathlib's representations `Rep k G` take `k` and
-`G` in the same universe, `k` lives in the universe of `G`; `A` and `E` are unrestricted. A
-set-theoretic section `σ` of `E → G` has the factor set `f(g, h) ∈ A`, the preimage of
-`σ g σ h σ(gh)⁻¹` under `A → E` (`TauCeti.GroupExtension.factorSetFun`), and `τ_E` sends the class
-of a `2`-cycle `∑ nᵢ [gᵢ | hᵢ]` with trivial coefficients to `∑ nᵢ f(gᵢ, hᵢ)`
-(`GroupExtension.evalFactorSet`). For a central extension the factor set is a `2`-cocycle for the
-trivial action, so this kills the `2`-boundaries; and changing the section changes the factor set
-by a coboundary, which vanishes on `2`-cycles. So `τ_E` is well defined and independent of the
-section.
+A central extension also has a _class map_ $`\tau_E : H_2(G, k) \to A`,
+{forward}`GroupExtension.classMap`, for a coefficient ring $`k` acting on $`A` (written additively);
+for $`k = \mathbb{Z}` this is the class map $`H_2(G, \mathbb{Z}) \to A` out of the Schur multiplier.
+Since Mathlib's representations {name}`Rep` $`k` $`G` take $`k` and $`G` in the same universe, $`k`
+lives in the universe of $`G`; $`A` and $`E` are unrestricted. A set-theoretic section $`\sigma` of
+$`E \to G` has the factor set $`f(g, h) \in A`, the preimage of $`\sigma g \sigma h \sigma(gh)^{-1}`
+under $`A \to E` ({name}`TauCeti.GroupExtension.factorSetFun`), and $`\tau_E` sends the class of a
+$`2`-cycle $`\sum_i n_i [g_i \mid h_i]` with trivial coefficients to $`\sum_i n_i f(g_i, h_i)`
+({name}`GroupExtension.evalFactorSet`). For a central extension the factor set is a $`2`-cocycle for
+the trivial action, so this kills the $`2`-boundaries; and changing the section changes the factor
+set by a coboundary, which vanishes on $`2`-cycles. So $`\tau_E` is well defined and independent of
+the section.
 
-The two are related through the homological commutator `⟨x, y⟩ ∈ H₂(G, k)`, the class of the cycle
-`[x | y] - [y | x]` (`TauCeti.groupHomology.homologicalCommutator`): `τ_E⟨x, y⟩ = κ_E(x, y)`.
-This is how a central extension detects the classes `⟨x, y⟩`, which Wood's reduced Schur
-multiplier `M(G, c)` divides out for commuting `x, y` with `x` in the marked set `c`
-(`TauCeti.groupHomology.ReducedH2`): in a quotient of a Schur cover by the image of these classes
-under `τ`, lifts of commuting `x` and `y` commute whenever `x` or `y` lies in `c`.
+The two are related through the homological commutator $`\langle x, y\rangle \in H_2(G, k)`, the
+class of the cycle $`[x \mid y] - [y \mid x]` ({name}`TauCeti.groupHomology.homologicalCommutator`):
+$`\tau_E\langle x, y\rangle = \kappa_E(x, y)`. This is how a central extension detects the classes
+$`\langle x, y\rangle`, which Wood's reduced Schur multiplier $`M(G, c)` divides out for commuting
+$`x, y` with $`x` in the marked set $`c`
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.ReducedSchurMultiplier")}`TauCeti.groupHomology.ReducedH2`):
+in a quotient of a Schur cover by the image of these classes under $`\tau`, lifts of commuting $`x`
+and $`y` commute whenever $`x` or $`y` lies in $`c`.
 
 ## Main definitions
 
-* `GroupExtension.classMap S k hS`: the class map `τ_E : H₂(G, k) →ₗ[k] Additive A` of a central
+* {forward}`GroupExtension.classMap` applied to $`S`, $`k` and $`hS`: the class map
+  $`\tau_E`, a $`k`-linear map $`H_2(G, k) \to \operatorname{Additive}(A)`, of a central
   extension.
 
 ## Main results
 
-* `GroupExtension.classMap_H2π`: `τ_E` is computed by the factor set of an arbitrary section.
-* `GroupExtension.eq_classMap_iff`: a linear map out of `H₂(G, k)` is `τ_E` exactly when it is
-  computed on `2`-cycles by the factor set of a section.
-* `GroupExtension.classMap_homologicalCommutator`: `τ_E⟨x, y⟩ = κ_E(x, y)`.
-* `GroupExtension.classMap_map`: naturality of `τ` for maps of central extensions.
-* `GroupExtension.classMap_eq_zero_of_splitting`: a split central extension has zero class map.
+* {forward}`GroupExtension.classMap_H2π`: $`\tau_E` is computed by the factor set of an arbitrary
+  section.
+* {forward}`GroupExtension.eq_classMap_iff`: a linear map out of $`H_2(G, k)` is $`\tau_E` exactly
+  when it is computed on $`2`-cycles by the factor set of a section.
+* {forward}`GroupExtension.classMap_homologicalCommutator`:
+  $`\tau_E\langle x, y\rangle = \kappa_E(x, y)`.
+* {forward}`GroupExtension.classMap_map`: naturality of $`\tau` for maps of central extensions.
+* {forward}`GroupExtension.classMap_eq_zero_of_splitting`: a split central extension has zero class
+  map.
 
 ## References
 
-* M. M. Wood, *An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland*, Res.
+* M. M. Wood, _An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland_, Res.
   Math. Sci. 8 (2021), §2.1 and the proof of Theorem 2.5.
 -/
 
@@ -74,8 +84,8 @@ variable {A E : Type*} [CommGroup A] [Group E] {k G : Type u} [CommRing k] [Grou
 section ClassMap
 
 variable (k) in
-/-- For a central extension, the factor set of a section kills the `2`-boundaries: this is the
-cocycle identity `f(h, j) - f(gh, j) + f(g, hj) - f(g, h) = 0` for the trivial action. -/
+/-- For a central extension, the factor set of a section kills the $`2`-boundaries: this is the
+cocycle identity $`f(h, j) - f(gh, j) + f(g, hj) - f(g, h) = 0` for the trivial action. -/
 @[simp]
 theorem evalFactorSet_comp_d₃₂ (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section) :
     S.evalFactorSet k σ ∘ₗ (d₃₂ (Rep.trivial k G k)).hom = 0 := by
@@ -94,7 +104,8 @@ theorem evalFactorSet_d₃₂ (hS : S.inl.range ≤ Subgroup.center E) (σ : S.S
 
 variable (k) in
 /-- For a central extension, the factor sets of two sections differ by the coboundary of their
-difference `d(g) ∈ A`, the preimage of `σ g (σ' g)⁻¹` under `A → E`, for the trivial action. -/
+difference $`d(g) \in A`, the preimage of $`\sigma g (\sigma' g)^{-1}` under $`A \to E`, for the
+trivial action. -/
 theorem evalFactorSet_sub_evalFactorSet (hS : S.inl.range ≤ Subgroup.center E)
     (σ σ' : S.Section) :
     S.evalFactorSet k σ - S.evalFactorSet k σ' =
@@ -109,7 +120,7 @@ theorem evalFactorSet_sub_evalFactorSet (hS : S.inl.range ≤ Subgroup.center E)
     linearCombination_single]
   linear_combination (norm := module) key
 
-/-- For a central extension, the factor sets of all sections agree on `2`-cycles. -/
+/-- For a central extension, the factor sets of all sections agree on $`2`-cycles. -/
 theorem evalFactorSet_eq_of_mem_cycles₂ (hS : S.inl.range ≤ Subgroup.center E)
     (σ σ' : S.Section) {z : G × G →₀ k} (hz : z ∈ cycles₂ (Rep.trivial k G k)) :
     S.evalFactorSet k σ z = S.evalFactorSet k σ' z := by
@@ -117,10 +128,10 @@ theorem evalFactorSet_eq_of_mem_cycles₂ (hS : S.inl.range ≤ Subgroup.center 
     LinearMap.comp_apply, LinearMap.mem_ker.1 hz, map_zero]
 
 variable (k) in
-/-- The **class map** `τ_E : H₂(G, k) → A` of a central extension: the class of a `2`-cycle
-`∑ nᵢ [gᵢ | hᵢ]` goes to `∑ nᵢ f(gᵢ, hᵢ)`, where `f` is the factor set of a section. It does not
-depend on the section (`GroupExtension.classMap_H2π`). The coefficient ring `k` lies in the
-universe of `G`, as Mathlib's `Rep k G` requires. -/
+/-- The *class map* $`\tau_E : H_2(G, k) \to A` of a central extension: the class of a $`2`-cycle
+$`\sum_i n_i [g_i \mid h_i]` goes to $`\sum_i n_i f(g_i, h_i)`, where $`f` is the factor set of a
+section. It does not depend on the section ({forward}`GroupExtension.classMap_H2π`). The coefficient
+ring {lean}`k` lies in the universe of {lean}`G`, as Mathlib's {lean}`Rep k G` requires. -/
 def classMap (hS : S.inl.range ≤ Subgroup.center E) :
     H2 (Rep.trivial k G k) →ₗ[k] Additive A :=
   (H2π (Rep.trivial k G k)).hom.liftOfSurjective
@@ -130,8 +141,8 @@ def classMap (hS : S.inl.range ≤ Subgroup.center E) :
       rw [LinearMap.mem_ker, LinearMap.comp_apply, Submodule.subtype_apply, ← hc]
       exact S.evalFactorSet_d₃₂ hS _ c⟩
 
-/-- **The class map is computed by any section**: it sends the class of a `2`-cycle `z` to the
-value on `z` of the factor set of an arbitrary section. -/
+/-- *The class map is computed by any section*: it sends the class of a $`2`-cycle {lean}`z` to the
+value on {lean}`z` of the factor set of an arbitrary section. -/
 theorem classMap_H2π (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section)
     (z : cycles₂ (Rep.trivial k G k)) :
     S.classMap k hS (H2π (Rep.trivial k G k) z) = S.evalFactorSet k σ z := by
@@ -139,8 +150,8 @@ theorem classMap_H2π (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section)
   exact LinearMap.equivOfSurjective_apply _ _
 
 variable (k) in
-/-- A linear map out of `H₂(G, k)` is the class map exactly when, on `2`-cycles, it is computed by
-the factor set of a section `σ`. -/
+/-- A linear map out of $`H_2(G, k)` is the class map exactly when, on $`2`-cycles, it is computed
+by the factor set of a section {lean}`σ`. -/
 theorem eq_classMap_iff (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section)
     {f : H2 (Rep.trivial k G k) →ₗ[k] Additive A} :
     f = S.classMap k hS ↔
@@ -152,8 +163,8 @@ theorem eq_classMap_iff (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section
   exact LinearMap.congr_fun hf z
 
 variable (k) in
-/-- **The class map evaluates homological commutators to lift commutators**:
-`τ_E⟨x, y⟩ = κ_E(x, y)`. -/
+/-- *The class map evaluates homological commutators to lift commutators*:
+$`\tau_E\langle x, y\rangle = \kappa_E(x, y)`. -/
 @[simp]
 theorem classMap_homologicalCommutator (hS : S.inl.range ≤ Subgroup.center E) {x y : G}
     (h : Commute x y) :
@@ -168,10 +179,11 @@ theorem classMap_homologicalCommutator (hS : S.inl.range ≤ Subgroup.center E) 
     inl_liftCommutator_surjInvRightHom, ← h.eq, commutatorElement_def]
   group
 
-/-- **Naturality of the class map.** Let `φ : E →* E'` be a map from `S` to a central extension
-`S'`, restricting to a `k`-linear map `α` on the kernels and inducing `β : G →* G'` on the
-quotients. Then for a map `ψ` of trivial coefficients, `τ_{E'}(β_* z) = ψ(1) • α(τ_E z)`. For the
-identity of coefficients this is `τ_{E'} ∘ β_* = α ∘ τ_E`. -/
+/-- *Naturality of the class map.* Let {lean}`φ : E →* E'` be a map from {lean}`S` to a central
+extension {lean}`S'`, restricting to a {lean}`k`-linear map {lean}`α` on the kernels and inducing
+{lean}`β : G →* G'` on the quotients. Then for a map {lean}`ψ` of trivial coefficients,
+$`\tau_{E'}(\beta_*(z)) = \psi(1) \cdot \alpha(\tau_E(z))`. For the identity of coefficients this is
+$`\tau_{E'} \circ \beta_* = \alpha \circ \tau_E`. -/
 theorem classMap_map {A' E' : Type*} {G' : Type u} [CommGroup A'] [Group E'] [Group G']
     [Module k (Additive A')] {S' : GroupExtension A' E' G'} (hS : S.inl.range ≤ Subgroup.center E)
     (hS' : S'.inl.range ≤ Subgroup.center E') (φ : E →* E') (α : Additive A →ₗ[k] Additive A')

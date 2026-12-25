@@ -11,50 +11,57 @@ public import TauCeti.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.NthRewrite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A subgroup of index two inverted by one outside element
 
-Let `N` be a subgroup of index two in a group `G`, and suppose a single element `s` outside `N`
-conjugates `N` by inversion, `s * x * s⁻¹ = x⁻¹`. Conjugation by `s` then reverses products while
-being an automorphism, so `N` is abelian, and every other element outside `N` is `s * n` with
-`n ∈ N`, whose conjugation action is the same as that of `s`: the inversion hypothesis on one
-outside element is already the inversion hypothesis on all of them.
+Let $`N` be a subgroup of index two in a group $`G`, and suppose a single element $`s` outside $`N`
+conjugates $`N` by inversion, $`s \cdot x \cdot s^{-1} = x^{-1}`. Conjugation by $`s` then reverses
+products while being an automorphism, so $`N` is abelian, and every other element outside $`N` is
+$`s \cdot n` with $`n \in N`, whose conjugation action is the same as that of $`s`: the inversion
+hypothesis on one outside element is already the inversion hypothesis on all of them.
 
 This is the shape of a dihedral group over its rotations and of a dicyclic group over its cyclic
 subgroup, and three further elementary consequences of it are recorded here: all the elements
-outside `N` have one and the same square, that common square squares to one, and -- for a finite
-`G` -- the elements outside `N` are exactly as many as those inside.
+outside $`N` have one and the same square, that common square squares to one, and -- for a finite
+$`G` -- the elements outside $`N` are exactly as many as those inside.
 
 The file also records the coset structure of an arbitrary subgroup of index two, which needs no
-inverting element: `G ⧸ N` consists of the trivial coset and the coset of any `s ∉ N`, so a finite
-sum over `G ⧸ N` has exactly those two terms. Conversely, a subgroup `H` such that the product of
-any two elements outside `H` lies in `H` has index dividing two.
+inverting element: $`G / N` consists of the trivial coset and the coset of any $`s \notin N`, so a
+finite sum over $`G / N` has exactly those two terms. Conversely, a subgroup $`H` such that the
+product of any two elements outside $`H` lies in $`H` has index dividing two.
 
 ## Main statements
 
-* `TauCeti.isMulCommutative_of_conj_eq_inv`: **a subgroup inverted by conjugation is abelian.**
-* `TauCeti.sq_eq_one_of_mem_of_conj_eq_inv`: if the inverting element lies in the subgroup, the
-  subgroup has exponent two, and `TauCeti.monoidHom_sq_eq_one_of_mem_of_conj_eq_inv`: every
-  homomorphism from it to a commutative monoid squares to one.
-* `TauCeti.conj_eq_inv_of_notMem_of_index_two`: **one inverting element outside a subgroup of index
-  two makes every element outside it invert.**
-* `TauCeti.sq_eq_sq_of_notMem_of_index_two`: the elements outside such a subgroup all have the same
-  square, and `TauCeti.sq_sq_eq_one_of_conj_eq_inv`: that square squares to one.
-* `TauCeti.card_filter_notMem_eq_card_of_index_two`: the complement of a subgroup of index two in a
-  finite group has as many elements as the subgroup.
-* `TauCeti.eq_mk_one_or_eq_mk_of_index_two`: **a subgroup of index two has exactly two cosets**,
-  the trivial one and that of any outside element, and
-  `TauCeti.sum_quotient_eq_add_of_index_two`: a finite sum over them is the sum of two terms.
-* `TauCeti.smul_mk_one_of_notMem_of_index_two` and `TauCeti.smul_mk_of_notMem_of_index_two`: an
-  element outside a subgroup of index two exchanges the two cosets.
-* `Subgroup.index_dvd_two_of_mul_mem` and `Subgroup.index_eq_two_of_mul_mem`: if the product of
-  any two elements outside a subgroup lies in it, its index divides two, and is two when the
-  subgroup is proper.
-* `Subgroup.mul_mem_iff_of_relIndex_eq_two`: for a subgroup of index two in `K`, a product of
-  two elements of `K` lies in the subgroup exactly when both factors do or neither does.
-* `Subgroup.indexTwoCharacter`: the character `G →* Multiplicative (ZMod 2)` with kernel a given
-  subgroup of index two (`Subgroup.ker_indexTwoCharacter`).
+* {forward}`TauCeti.isMulCommutative_of_conj_eq_inv`: *a subgroup inverted by conjugation is
+  abelian.*
+* {forward}`TauCeti.sq_eq_one_of_mem_of_conj_eq_inv`: if the inverting element lies in the subgroup,
+  the subgroup has exponent two, and {forward}`TauCeti.monoidHom_sq_eq_one_of_mem_of_conj_eq_inv`:
+  every homomorphism from it to a commutative monoid squares to one.
+* {forward}`TauCeti.conj_eq_inv_of_notMem_of_index_two`: *one inverting element outside a subgroup
+  of index two makes every element outside it invert.*
+* {forward}`TauCeti.sq_eq_sq_of_notMem_of_index_two`: the elements outside such a subgroup all have
+  the same square, and {forward}`TauCeti.sq_sq_eq_one_of_conj_eq_inv`: that square squares to one.
+* {forward}`TauCeti.card_filter_notMem_eq_card_of_index_two`: the complement of a subgroup of index
+  two in a finite group has as many elements as the subgroup.
+* {forward}`TauCeti.eq_mk_one_or_eq_mk_of_index_two`: *a subgroup of index two has exactly two
+  cosets*, the trivial one and that of any outside element, and
+  {forward}`TauCeti.sum_quotient_eq_add_of_index_two`: a finite sum over them is the sum of two
+  terms.
+* {forward}`TauCeti.smul_mk_one_of_notMem_of_index_two` and
+  {forward}`TauCeti.smul_mk_of_notMem_of_index_two`: an element outside a subgroup of index two
+  exchanges the two cosets.
+* {forward}`Subgroup.index_dvd_two_of_mul_mem` and {forward}`Subgroup.index_eq_two_of_mul_mem`: if
+  the product of any two elements outside a subgroup lies in it, its index divides two, and is two
+  when the subgroup is proper.
+* {forward}`Subgroup.mul_mem_iff_of_relIndex_eq_two`: for a subgroup of index two in $`K`, a product
+  of two elements of $`K` lies in the subgroup exactly when both factors do or neither does.
+* {forward}`Subgroup.indexTwoCharacter`: the character monoid homomorphism from $`G` to
+  {lean}`Multiplicative (ZMod 2)` with kernel a given subgroup of index two
+  ({forward}`Subgroup.ker_indexTwoCharacter`).
 -/
 
 public section
@@ -63,8 +70,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {N : Subgroup G}
 
-/-- **A subgroup conjugated by inversion is abelian.**  If `s * x * s⁻¹ = x⁻¹` for every `x ∈ N`,
-then `N` is commutative.  Neither `s ∉ N` nor any hypothesis on the index of `N` is needed. -/
+/-- *A subgroup conjugated by inversion is abelian.* If $`s \cdot x \cdot s^{-1} = x^{-1}` for every
+$`x \in N`, then {lean}`N` is commutative. Neither $`s \notin N` nor any hypothesis on the index of
+{lean}`N` is needed. -/
 theorem isMulCommutative_of_conj_eq_inv {s : G} (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) :
     IsMulCommutative N :=
   IsMulCommutative.of_comm fun y z => Subtype.ext <| by
@@ -75,9 +83,9 @@ theorem isMulCommutative_of_conj_eq_inv {s : G} (hinv : ∀ x ∈ N, s * x * s�
         _ = (y : G)⁻¹ * (z : G)⁻¹ := by rw [hinv y y.property, hinv z z.property]
     simpa using congrArg Inv.inv h
 
-/-- **A subgroup inverted by conjugation by one of its own elements has exponent two.**  If an
-element `s ∈ N` satisfies `s * x * s⁻¹ = x⁻¹` for every `x ∈ N`, then `x ^ 2 = 1` for every
-`x ∈ N`. -/
+/-- *A subgroup inverted by conjugation by one of its own elements has exponent two.* If an element
+$`s \in N` satisfies $`s \cdot x \cdot s^{-1} = x^{-1}` for every $`x \in N`, then $`x^2 = 1` for
+every $`x \in N`. -/
 theorem sq_eq_one_of_mem_of_conj_eq_inv {s : G} (hs : s ∈ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) {x : G} (hx : x ∈ N) : x ^ 2 = 1 := by
   -- `N` is abelian, so conjugation by `s ∈ N` fixes `x`, which is therefore its own inverse.
@@ -90,10 +98,10 @@ theorem sq_eq_one_of_mem_of_conj_eq_inv {s : G} (hs : s ∈ N)
   nth_rewrite 2 [h]
   exact mul_inv_cancel x
 
-/-- **A homomorphism to a commutative monoid squares to one on a subgroup inverted by one of its
-own elements**, that subgroup having exponent two (`TauCeti.sq_eq_one_of_mem_of_conj_eq_inv`).
-Read contrapositively, a single `ψ` with `ψ ^ 2 ≠ 1` places every element inverting `N` outside
-`N`. -/
+/-- *A homomorphism to a commutative monoid squares to one on a subgroup inverted by one of its own
+elements*, that subgroup having exponent two ({name}`TauCeti.sq_eq_one_of_mem_of_conj_eq_inv`). Read
+contrapositively, a single {lean}`ψ` with $`\psi^2 \ne 1` places every element inverting {lean}`N`
+outside {lean}`N`. -/
 theorem monoidHom_sq_eq_one_of_mem_of_conj_eq_inv {M : Type*} [CommMonoid M] {s : G}
     (hs : s ∈ N) (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (ψ : N →* M) : ψ ^ 2 = 1 := by
   ext x
@@ -101,9 +109,10 @@ theorem monoidHom_sq_eq_one_of_mem_of_conj_eq_inv {M : Type*} [CommMonoid M] {s 
       (by simpa using sq_eq_one_of_mem_of_conj_eq_inv hs hinv x.property)
   rw [MonoidHom.pow_apply, ← map_pow, hx, map_one, MonoidHom.one_apply]
 
-/-- **One inverting element outside a subgroup of index two makes every element outside it
-invert.**  If some `s ∉ N` satisfies `s * x * s⁻¹ = x⁻¹` for every `x ∈ N`, then so does every
-`t ∉ N`; the inversion hypothesis may therefore be checked on a single outside element. -/
+/-- *One inverting element outside a subgroup of index two makes every element outside it invert.*
+If some $`s \notin N` satisfies $`s \cdot x \cdot s^{-1} = x^{-1}` for every $`x \in N`, then so
+does every $`t \notin N`; the inversion hypothesis may therefore be checked on a single outside
+element. -/
 theorem conj_eq_inv_of_notMem_of_index_two (hindex : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) {t : G} (ht : t ∉ N) {x : G} (hx : x ∈ N) :
     t * x * t⁻¹ = x⁻¹ := by
@@ -118,9 +127,9 @@ theorem conj_eq_inv_of_notMem_of_index_two (hindex : N.index = 2) {s : G} (hs : 
     _ = s * x * s⁻¹ := by rw [hcomm n hn x hx, mul_inv_cancel_right]
     _ = x⁻¹ := hinv x hx
 
-/-- **All the elements outside an inverted subgroup of index two have the same square**, namely
-the square of the chosen inverting element `s`.  That square lies in `N` by
-`Subgroup.sq_mem_of_index_two`. -/
+/-- *All the elements outside an inverted subgroup of index two have the same square*, namely
+the square of the chosen inverting element {lean}`s`.  That square lies in {lean}`N` by
+{name}`Subgroup.sq_mem_of_index_two`. -/
 theorem sq_eq_sq_of_notMem_of_index_two (hindex : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) {g : G} (hg : g ∉ N) : g ^ 2 = s ^ 2 := by
   have hsinv : s⁻¹ ∉ N := fun h => hs (by simpa using N.inv_mem h)
@@ -135,9 +144,9 @@ theorem sq_eq_sq_of_notMem_of_index_two (hindex : N.index = 2) {s : G} (hs : s �
     _ = s * (s * n⁻¹) * n := by rw [hns]
     _ = s * s := by group
 
-/-- **The common square of the elements outside an inverted subgroup squares to one:**
-`(s ^ 2) ^ 2 = 1`. Only membership of `s ^ 2` in `N` is needed, which
-`Subgroup.sq_mem_of_index_two` supplies when `N` has index two. -/
+/-- *The common square of the elements outside an inverted subgroup squares to one:*
+$`(s^2)^2 = 1`. Only membership of $`s^2` in {lean}`N` is needed, which
+{name}`Subgroup.sq_mem_of_index_two` supplies when {lean}`N` has index two. -/
 theorem sq_sq_eq_one_of_conj_eq_inv {s : G} (hsq : s ^ 2 ∈ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) : (s ^ 2) ^ 2 = 1 := by
   have hfix : s ^ 2 = (s ^ 2)⁻¹ := by
@@ -147,8 +156,8 @@ theorem sq_sq_eq_one_of_conj_eq_inv {s : G} (hsq : s ^ 2 ∈ N)
   nth_rewrite 2 [hfix]
   exact mul_inv_cancel _
 
-/-- **The complement of a subgroup of index two has as many elements as the subgroup:** in a
-finite group, both halves of `G` have `Nat.card N` elements. -/
+/-- *The complement of a subgroup of index two has as many elements as the subgroup:* in a
+finite group, both halves of {lean}`G` have {lean}`Nat.card N` elements. -/
 theorem card_filter_notMem_eq_card_of_index_two [Fintype G] [DecidablePred (· ∈ N)]
     (hindex : N.index = 2) : (Finset.univ.filter (fun x : G => x ∉ N)).card = Nat.card N := by
   have hsplit := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset G))
@@ -161,14 +170,14 @@ theorem card_filter_notMem_eq_card_of_index_two [Fintype G] [DecidablePred (· �
 
 /-! ### The two cosets of a subgroup of index two -/
 
-/-- The coset of an element outside `N` is not the trivial coset. No hypothesis on the index is
-needed. -/
+/-- The coset of an element outside {lean}`N` is not the trivial coset. No hypothesis on the index
+is needed. -/
 theorem mk_ne_mk_one_of_notMem {s : G} (hs : s ∉ N) :
     (QuotientGroup.mk s : G ⧸ N) ≠ QuotientGroup.mk 1 := fun h =>
   hs (by simpa using QuotientGroup.eq.1 h)
 
-/-- **A subgroup of index two has exactly two cosets**: the trivial coset and the coset of any
-element `s` outside it. -/
+/-- *A subgroup of index two has exactly two cosets*: the trivial coset and the coset of any
+element {lean}`s` outside it. -/
 theorem eq_mk_one_or_eq_mk_of_index_two (hindex : N.index = 2) {s : G} (hs : s ∉ N)
     (u : G ⧸ N) : u = QuotientGroup.mk 1 ∨ u = QuotientGroup.mk s := by
   obtain ⟨b, rfl⟩ := QuotientGroup.mk_surjective u
@@ -177,8 +186,8 @@ theorem eq_mk_one_or_eq_mk_of_index_two (hindex : N.index = 2) {s : G} (hs : s �
   · exact Or.inr (QuotientGroup.eq.2 ((Subgroup.mul_mem_iff_of_index_two hindex).2
       (iff_of_false (mt N.inv_mem_iff.1 hb) hs)))
 
-/-- **A finite sum over the cosets of a subgroup of index two has two terms**, one at the trivial
-coset and one at the coset of any element `s` outside the subgroup. -/
+/-- *A finite sum over the cosets of a subgroup of index two has two terms*, one at the trivial
+coset and one at the coset of any element {lean}`s` outside the subgroup. -/
 theorem sum_quotient_eq_add_of_index_two [Fintype (G ⧸ N)] {M : Type*} [AddCommMonoid M]
     (hindex : N.index = 2) {s : G} (hs : s ∉ N) (f : G ⧸ N → M) :
     ∑ u : G ⧸ N, f u = f (QuotientGroup.mk 1) + f (QuotientGroup.mk s) :=
@@ -209,10 +218,10 @@ section MulMem
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-/-- **A subgroup whose outside elements multiply into it has index dividing two.** If the product
-of any two elements outside `H` lies in `H`, then `H.index ∣ 2`. -/
-@[to_additive /-- **An additive subgroup whose outside elements add into it has index dividing
-two.** If the sum of any two elements outside `H` lies in `H`, then `H.index ∣ 2`. -/]
+/-- *A subgroup whose outside elements multiply into it has index dividing two.* If the product
+of any two elements outside {lean}`H` lies in {lean}`H`, then {lean}`H.index ∣ 2`. -/
+@[to_additive /-- *An additive subgroup whose outside elements add into it has index dividing two.*
+If the sum of any two elements outside {lean}`H` lies in {lean}`H`, then {lean}`H.index ∣ 2`. -/]
 theorem index_dvd_two_of_mul_mem (h : ∀ a b, a ∉ H → b ∉ H → a * b ∈ H) : H.index ∣ 2 := by
   refine index_dvd_two_iff'.2 ?_
   by_cases ha : ∃ a, a ∉ H
@@ -220,21 +229,22 @@ theorem index_dvd_two_of_mul_mem (h : ∀ a b, a ∉ H → b ∉ H → a * b ∈
     exact ⟨a, fun b ↦ or_iff_not_imp_right.2 (h a b ha)⟩
   · exact ⟨1, fun b ↦ Or.inr (by_contra fun hb ↦ ha ⟨b, hb⟩)⟩
 
-/-- **A proper subgroup whose outside elements multiply into it has index two.** If the product of
-any two elements outside `H` lies in `H`, and some element lies outside `H`, then `H.index = 2`. -/
-@[to_additive /-- **A proper additive subgroup whose outside elements add into it has index two.**
-If the sum of any two elements outside `H` lies in `H`, and some element lies outside `H`, then
-`H.index = 2`. -/]
+/-- *A proper subgroup whose outside elements multiply into it has index two.* If the product of any
+two elements outside {lean}`H` lies in {lean}`H`, and some element lies outside {lean}`H`, then
+{lean}`H.index = 2`. -/
+@[to_additive /-- *A proper additive subgroup whose outside elements add into it has index two.* If
+the sum of any two elements outside {lean}`H` lies in {lean}`H`, and some element lies outside
+{lean}`H`, then {lean}`H.index = 2`. -/]
 theorem index_eq_two_of_mul_mem (h : ∀ a b, a ∉ H → b ∉ H → a * b ∈ H) {a : G} (ha : a ∉ H) :
     H.index = 2 :=
   index_eq_two_iff_exists_notMem_and'.2 ⟨a, ha, fun b ↦ or_iff_not_imp_right.2 (h a b ha)⟩
 
-/-- **Products in a subgroup of relative index two.** If `H` has index two in `K`, then for
-`a, b ∈ K` the product `a * b` lies in `H` exactly when `a` and `b` are both in `H` or both
-outside it. -/
-@[to_additive /-- **Sums in an additive subgroup of relative index two.** If `H` has index two
-in `K`, then for `a, b ∈ K` the sum `a + b` lies in `H` exactly when `a` and `b` are both in `H`
-or both outside it. -/]
+/-- *Products in a subgroup of relative index two.* If {lean}`H` has index two in {lean}`K`, then
+for $`a, b \in K` the product $`a \cdot b` lies in {lean}`H` exactly when {lean}`a` and {lean}`b`
+are both in {lean}`H` or both outside it. -/
+@[to_additive /-- *Sums in an additive subgroup of relative index two.* If {lean}`H` has index two
+in {lean}`K`, then for $`a, b \in K` the sum $`a + b` lies in {lean}`H` exactly when {lean}`a` and
+{lean}`b` are both in {lean}`H` or both outside it. -/]
 theorem mul_mem_iff_of_relIndex_eq_two {K : Subgroup G} (h : H.relIndex K = 2) {a b : G}
     (ha : a ∈ K) (hb : b ∈ K) : a * b ∈ H ↔ (a ∈ H ↔ b ∈ H) := by
   simpa [mem_subgroupOf] using
@@ -246,10 +256,11 @@ end MulMem
 
 variable {G : Type*} [Group G] (N : Subgroup G)
 
-/-- **The character of a subgroup of index two**: the homomorphism `χ_N : G → 𝔽₂`, written
-multiplicatively, that is `0` on `N` and `1` off it. It is the sign indicator
-`Subgroup.signIndicatorHom` read through the identification `TauCeti.additiveIntUnitsAddEquiv` of
-`ℤˣ` with `ZMod 2`. Its kernel is `N` (`Subgroup.ker_indexTwoCharacter`). -/
+/-- *The character of a subgroup of index two*: the homomorphism $`\chi_N : G \to \mathbb{F}_2`,
+written multiplicatively, that is $`0` on {lean}`N` and $`1` off it. It is the sign indicator
+{name}`Subgroup.signIndicatorHom` read through the identification
+{name}`TauCeti.additiveIntUnitsAddEquiv` of $`\mathbb{Z}^x` with {lean}`ZMod 2`. Its kernel is
+{lean}`N` ({forward}`Subgroup.ker_indexTwoCharacter`). -/
 noncomputable def indexTwoCharacter (hN : N.index = 2) : G →* Multiplicative (ZMod 2) :=
   (AddEquiv.toMultiplicativeRight TauCeti.additiveIntUnitsAddEquiv).toMonoidHom.comp
     (N.signIndicatorHom (hN ▸ dvd_rfl))
@@ -262,7 +273,7 @@ theorem toAdd_indexTwoCharacter_of_mem (hN : N.index = 2) {γ : G} (h : γ ∈ N
     (N.indexTwoCharacter hN γ).toAdd = 0 := by
   simp [indexTwoCharacter, h]
 
-/-- The character of a subgroup of index two is `1` off the subgroup. -/
+/-- The character of a subgroup of index two is $`1` off the subgroup. -/
 @[simp]
 theorem toAdd_indexTwoCharacter_of_notMem (hN : N.index = 2) {γ : G} (h : γ ∉ N) :
     (N.indexTwoCharacter hN γ).toAdd = 1 := by
@@ -275,12 +286,13 @@ theorem indexTwoCharacter_eq_one_iff (hN : N.index = 2) {γ : G} :
   rw [indexTwoCharacter, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.map_eq_one_iff,
     signIndicatorHom_apply, signIndicator_eq_one_iff]
 
-/-- **The kernel of the character of a subgroup of index two is the subgroup.** -/
+/-- *The kernel of the character of a subgroup of index two is the subgroup.* -/
 @[simp]
 theorem ker_indexTwoCharacter (hN : N.index = 2) : (N.indexTwoCharacter hN).ker = N :=
   Subgroup.ext fun _ => (MonoidHom.mem_ker).trans (indexTwoCharacter_eq_one_iff hN)
 
-/-- A subgroup of relative index `2` in `K` is closed under conjugation by elements of `K`. -/
+/-- A subgroup of relative index $`2` in {lean}`K` is closed under conjugation by elements of
+{lean}`K`. -/
 theorem conj_mem_of_relIndex_eq_two {H K : Subgroup G} (hHK : H ≤ K)
     (hidx : H.relIndex K = 2) {k h : G} (hk : k ∈ K) (hh : h ∈ H) : k * h * k⁻¹ ∈ H :=
   (Subgroup.normal_of_index_eq_two hidx).conj_mem ⟨h, hHK hh⟩ hh ⟨k, hk⟩

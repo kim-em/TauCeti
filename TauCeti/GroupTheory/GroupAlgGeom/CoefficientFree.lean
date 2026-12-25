@@ -8,25 +8,30 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 public import TauCeti.GroupTheory.Coprod.Basic
 public import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Systems of equations without coefficients
 
-A system of equations over a group `G` whose equations involve no coefficients is a set of
-relators `R` in the free group on the variables. The group `G_S = G[X] ⧸ ncl(S)` of such a system
-is the free product of `G` with the group presented by these relators. More precisely, if the
-equations only involve the variables from a part `α` of `X = α ⊕ β`, then
+A system of equations over a group $`G` whose equations involve no coefficients is a set of relators
+$`R` in the free group on the variables. The group $`G_S = G[X] / \operatorname{ncl}(S)` of such a
+system is the free product of $`G` with the group presented by these relators. More precisely, if
+the equations only involve the variables from a part $`\alpha` of $`X = \alpha \oplus \beta`, then
 
-`G_S ≃* G ∗ ⟨α | R⟩ ∗ F(β)`:
+$`G_S \simeq_{*} G \ast \langle \alpha \mid R \rangle \ast F(\beta)`:
 
 the variables that do not occur in the system are free generators of a free factor.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.SystemGroup.equivCoprodPresentedGroup`: the isomorphism
-  `G_S ≃* G ∗ ⟨X | R⟩` for a system `S` given by relators `R` in the variables.
-* `TauCeti.GroupAlgGeom.SystemGroup.equivCoprodPresentedGroupFreeGroup`: the isomorphism
-  `G_S ≃* G ∗ (⟨α | R⟩ ∗ F(β))` for a system `S` given by relators `R` in the variables `α`.
+* {forward}`TauCeti.GroupAlgGeom.SystemGroup.equivCoprodPresentedGroup`: the isomorphism
+  $`G_S \simeq_{*} G \ast \langle X \mid R \rangle` for a system $`S` given by relators $`R` in the
+  variables.
+* {forward}`TauCeti.GroupAlgGeom.SystemGroup.equivCoprodPresentedGroupFreeGroup`: the isomorphism
+  $`G_S \simeq_{*} G \ast (\langle \alpha \mid R \rangle \ast F(\beta))` for a system $`S` given by
+  relators $`R` in the variables $`\alpha`.
 -/
 
 public section
@@ -42,9 +47,9 @@ section PresentedGroup
 variable (R : Set (FreeGroup X))
 
 variable (G) in
-/-- The group of a system without coefficients: if `R` is a set of words in the variables, then
-the group of the system `R` over `G` is the free product of `G` and the group presented by
-`R`. -/
+/-- The group of a system without coefficients: if {lean}`R` is a set of words in the variables,
+then the group of the system {lean}`R` over {lean}`G` is the free product of {lean}`G` and the group
+presented by {lean}`R`. -/
 def equivCoprodPresentedGroup :
     SystemGroup G ((inr : FreeGroup X →* GX G X) '' R) ≃* Monoid.Coprod G (PresentedGroup R) :=
   quotientNormalClosureInrEquiv R
@@ -79,10 +84,10 @@ section FreeGroup
 variable (R : Set (FreeGroup α)) (e : α ⊕ β ≃ X)
 
 variable (G) in
-/-- A system without coefficients, in some of the variables: if the variables `X` split as
-`α ⊕ β` and `R` is a set of words in the variables from `α`, then the group of the system `R`
-over `G` is the free product of `G`, the group presented by `R` on `α`, and the free group on the
-remaining variables `β`. -/
+/-- A system without coefficients, in some of the variables: if the variables {lean}`X` split as
+$`\alpha \oplus \beta` and {lean}`R` is a set of words in the variables from {lean}`α`, then the
+group of the system {lean}`R` over {lean}`G` is the free product of {lean}`G`, the group presented
+by {lean}`R` on {lean}`α`, and the free group on the remaining variables {lean}`β`. -/
 def equivCoprodPresentedGroupFreeGroup :
     SystemGroup G ((inr : FreeGroup X →* GX G X) '' (FreeGroup.map (e ∘ Sum.inl) '' R)) ≃*
       Monoid.Coprod G (Monoid.Coprod (PresentedGroup R) (FreeGroup β)) :=

@@ -10,41 +10,46 @@ public import Mathlib.GroupTheory.Index
 
 import Mathlib.Data.Fintype.Pigeonhole
 import TauCeti.GroupTheory.Index.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cokernels and primary components over a uniquely `n`-divisible subgroup of finite index
+# Cokernels and primary components over a uniquely $`n`-divisible subgroup of finite index
 
-Let `G` be a commutative group and `n` a natural number, and write `G[n^∞]` for Mathlib's
-`AddCommGroup.primaryComponent G n`, the subgroup of elements killed by some power of `n` (`n`
-need not be prime). Suppose that `G` has a subgroup `U` of finite index on which multiplication by
-`n` is bijective, as for the points of an elliptic curve over a local field, where `U` is the
-kernel of reduction and `n` is prime to the residue characteristic. Then:
+Let $`G` be a commutative group and $`n` a natural number, and write $`G[n^{\infty}]` for Mathlib's
+{name}`AddCommGroup.primaryComponent` applied to $`G` and $`n`, the subgroup of elements killed by
+some power of $`n` ($`n` need not be prime). Suppose that $`G` has a subgroup $`U` of finite index
+on which multiplication by $`n` is bijective, as for the points of an elliptic curve over a local
+field, where $`U` is the kernel of reduction and $`n` is prime to the residue characteristic. Then:
 
-* `G[n^∞]` is finite, since it meets `U` trivially and so embeds in `G ⧸ U`;
-* `G = n G + G[n^∞]`: every element is divisible by `n` up to an element of `G[n^∞]`.
+* $`G[n^{\infty}]` is finite, since it meets $`U` trivially and so embeds in $`G / U`;
+* $`G = n G + G[n^{\infty}]`: every element is divisible by $`n` up to an element of
+  $`G[n^{\infty}]`.
 
-Consequently, if `f : A → B` and `g : B → A` are homomorphisms of commutative groups with
-`g ∘ f = n` and `f ∘ g = n`, and `B` has such a subgroup, then the cokernel of `f` is accounted for
-by the `n`-primary components alone:
+Consequently, if $`f : A \to B` and $`g : B \to A` are homomorphisms of commutative groups with
+$`g \circ f = n` and $`f \circ g = n`, and $`B` has such a subgroup, then the cokernel of $`f` is
+accounted for by the $`n`-primary components alone:
 
-`[B : f(A)] · #A[n^∞] = #B[n^∞] · #ker(f)`.
+$`[B : f(A)] \cdot \#A[n^{\infty}] = \#B[n^{\infty}] \cdot \#\ker(f)`.
 
-For an isogeny `φ` of elliptic curves with dual `φ̂` and `n = deg φ`, this computes the ratio
-`#coker(φ) / #ker(φ)` on local points at a place not dividing `deg φ`.
+For an isogeny $`\varphi` of elliptic curves with dual $`\hat{\varphi}` and $`n = \deg \varphi`,
+this computes the ratio $`\#\operatorname{coker}(\varphi) / \#\ker(\varphi)` on local points at a
+place not dividing $`\deg \varphi`.
 
 ## Main results
 
-* `AddSubgroup.finite_primaryComponent_of_injective`: `G[n^∞]` is finite when `n` acts injectively
-  on a subgroup of finite index.
-* `AddSubgroup.range_nsmul_sup_primaryComponent_eq_top_of_surjective`: `n G + G[n^∞] = G` when `n`
-  acts surjectively on a subgroup of finite index.
-* `AddMonoidHom.index_range_mul_card_primaryComponent`: the cokernel formula above.
+* {forward}`AddSubgroup.finite_primaryComponent_of_injective`: $`G[n^{\infty}]` is finite when $`n`
+  acts injectively on a subgroup of finite index.
+* {forward}`AddSubgroup.range_nsmul_sup_primaryComponent_eq_top_of_surjective`:
+  $`n G + G[n^{\infty}] = G` when $`n` acts surjectively on a subgroup of finite index.
+* {forward}`AddMonoidHom.index_range_mul_card_primaryComponent`: the cokernel formula above.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6 and X.4.
 -/
 
 public section
@@ -53,8 +58,9 @@ namespace AddSubgroup
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- **The `n`-primary component is finite** when `n` acts injectively on a subgroup `U` of finite
-index: it meets `U` trivially, so it embeds in the finite quotient `G ⧸ U`. -/
+/-- *The {lean}`n`-primary component is finite* when {lean}`n` acts injectively on a subgroup
+{lean}`U` of finite index: it meets {lean}`U` trivially, so it embeds in the finite quotient
+$`G / U`. -/
 theorem finite_primaryComponent_of_injective (U : AddSubgroup G) [U.FiniteIndex] {n : ℕ}
     (hU : Function.Injective (fun x : U ↦ n • x)) :
     Finite (AddCommGroup.primaryComponent G n) := by
@@ -64,8 +70,8 @@ theorem finite_primaryComponent_of_injective (U : AddSubgroup G) [U.FiniteIndex]
     (smul_iterate (α := U) n k ▸ hU.iterate k) (Subtype.ext (by simpa using hk))
   exact Subtype.ext (sub_eq_zero.mp (congrArg Subtype.val this))
 
-/-- **Divisibility up to the `n`-primary component**: if `n` acts surjectively on a subgroup `U` of
-finite index, then `n G + G[n^∞] = G`. -/
+/-- *Divisibility up to the {lean}`n`-primary component*: if {lean}`n` acts surjectively on a
+subgroup {lean}`U` of finite index, then $`n G + G[n^{\infty}] = G`. -/
 theorem range_nsmul_sup_primaryComponent_eq_top_of_surjective (U : AddSubgroup G) [U.FiniteIndex]
     {n : ℕ} (hU : Function.Surjective (fun x : U ↦ n • x)) :
     (nsmulAddMonoidHom (α := G) n).range ⊔
@@ -104,14 +110,14 @@ namespace AddMonoidHom
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-/-- **The cokernel of a homomorphism invertible up to `n`**: let `f : A →+ B` and `g : B →+ A`
-satisfy `g ∘ f = n` and `f ∘ g = n`, and suppose that `n` acts surjectively on a subgroup of
-finite index of `B`. Then
+/-- *The cokernel of a homomorphism invertible up to {lean}`n`*: let {lean}`f : A →+ B` and
+{lean}`g : B →+ A` satisfy $`g \circ f = n` and $`f \circ g = n`, and suppose that {lean}`n` acts
+surjectively on a subgroup of finite index of {lean}`B`. Then
 
-`[B : f(A)] · #A[n^∞] = #B[n^∞] · #ker(f)`,
+$`[B : f(A)] \cdot \#A[n^{\infty}] = \#B[n^{\infty}] \cdot \#\ker(f)`,
 
-where `A[n^∞]` and `B[n^∞]` are the `n`-primary components. No finiteness is assumed of the
-other quantities: infinite orders and indices are read as `0`. -/
+where $`A[n^{\infty}]` and $`B[n^{\infty}]` are the {lean}`n`-primary components. No finiteness is
+assumed of the other quantities: infinite orders and indices are read as $`0`. -/
 theorem index_range_mul_card_primaryComponent (f : A →+ B) (g : B →+ A) {n : ℕ}
     (hgf : ∀ a, g (f a) = n • a) (hfg : ∀ b, f (g b) = n • b) (U : AddSubgroup B) [U.FiniteIndex]
     (hU : Function.Surjective (fun x : U ↦ n • x)) :

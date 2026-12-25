@@ -20,106 +20,116 @@ import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.GroupAction.Primitive.Socle
 import TauCeti.GroupTheory.GroupAction.Regular.MultipleTransitivity
 import TauCeti.GroupTheory.NormalSubgroup.MinimalNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups with a commutative regular normal subgroup as groups of affine maps
 
-Let a group `G` act on `Ω`, and let `N` be a commutative normal subgroup of `G` that acts
-regularly on `Ω` (`MulAction.IsPretransitive N Ω` and `IsCancelSMul N Ω`). A base point `a : Ω`
-gives the coordinates `x ↦ Additive.ofMul ((MulAction.regularEquiv N a).symm x)` on `Ω`, with
-values in the additive group `Additive N`: the coordinate of `n • a` is `n`. In these coordinates
-each `g : G` acts as an affine map: its linear part is conjugation by `g` on `N`, and it sends `0`
-to the coordinate of `g • a`. The elements of `N` act as the translations.
+Let a group $`G` act on $`\Omega`, and let $`N` be a commutative normal subgroup of $`G` that acts
+regularly on $`\Omega` ({name}`MulAction.IsPretransitive` and {name}`IsCancelSMul` for $`N` acting
+on $`\Omega`). A base point $`a : \Omega` gives the coordinates
+$`x \mapsto \operatorname{ofMul}(\operatorname{regularEquiv}(N, a)^{-1}(x))` on $`\Omega`, with
+values in the additive group {forward_lean}`Additive N`: the coordinate of $`n \cdot a` is $`n`. In
+these coordinates each $`g : G` acts as an affine map: its linear part is conjugation by $`g` on
+$`N`, and it sends $`0` to the coordinate of $`g \cdot a`. The elements of $`N` act as the
+translations.
 
-The scalars are any ring `K` for which `Additive N` is a `K`-module and conjugation by the elements
-of `G` is `K`-linear, the hypothesis `SMulCommClass (ConjAct G) K (Additive N)`. It holds for
-`K = ℤ` with no condition on `N`, and for `K = ZMod p` when `n ^ p = 1` for all `n : N`, where the
-module structure is `AddCommGroup.zmodModule`; `p` need not be prime. So a group with a regular
-normal subgroup that is elementary abelian of exponent `p` is a group of affine maps of a vector
-space over the field with `p` elements. The underlying function of the affine map of `g` does not
-depend on `K`.
+The scalars are any ring $`K` for which {forward_lean}`Additive N` is a $`K`-module and conjugation
+by the elements of $`G` is $`K`-linear, the hypothesis {name}`SMulCommClass` for {name}`ConjAct`
+$`G`, $`K` and {name}`Additive` $`N`. It holds for $`K = \mathbb{Z}` with no condition on $`N`, and
+for {forward_lean}`K = ZMod p` when $`n^p = 1` for all $`n : N`, where the module structure is
+{name}`AddCommGroup.zmodModule`; $`p` need not be prime. So a group with a regular normal subgroup
+that is elementary abelian of exponent $`p` is a group of affine maps of a vector space over the
+field with $`p` elements. The underlying function of the affine map of $`g` does not depend on $`K`.
 
-The image of `G` is the group of all affine maps whose linear part is the linear part of the image
-of an element of the stabilizer of `a`. This is the group `H.comap AffineEquiv.linearHom`, written
-`V ⋊ H`, for `H` the group of linear parts of the stabilizer of `a`, so the results on subgroups
-of the affine group containing the translations
-(`Subgroup.isPreprimitive_comap_linearHom_iff`,
-`Subgroup.isMultiplyPretransitive_succ_comap_linearHom_iff`) apply to it. For a faithful action,
-`G` is isomorphic to this group, compatibly with the two actions.
+The image of $`G` is the group of all affine maps whose linear part is the linear part of the image
+of an element of the stabilizer of $`a`. This is the group the preimage ({name}`Subgroup.comap`) of
+$`H` under {name}`AffineEquiv.linearHom`, written $`V \rtimes H`, for $`H` the group of linear parts
+of the stabilizer of $`a`, so the results on subgroups of the affine group containing the
+translations ({name}`Subgroup.isPreprimitive_comap_linearHom_iff`,
+{name}`Subgroup.isMultiplyPretransitive_succ_comap_linearHom_iff`) apply to it. For a faithful
+action, $`G` is isomorphic to this group, compatibly with the two actions.
 
-If the action of `G` on a finite nonempty `Ω` is faithful and doubly transitive, every regular
-normal subgroup is elementary abelian of some prime exponent `p`, so `G` is a group of affine maps
-of a vector space over the field with `p` elements, and its group of linear parts carries any
-nonzero vector to any other.
+If the action of $`G` on a finite nonempty $`\Omega` is faithful and doubly transitive, every
+regular normal subgroup is elementary abelian of some prime exponent $`p`, so $`G` is a group of
+affine maps of a vector space over the field with $`p` elements, and its group of linear parts
+carries any nonzero vector to any other.
 
 The last section gives such models as isomorphisms of groups. A finite nontrivial commutative normal
 subgroup of a group acting faithfully and quasi-primitively is regular and elementary abelian, and
 so is a regular normal subgroup of a group acting faithfully and 2-transitively on a finite type. In
-both cases the group is isomorphic, compatibly with the actions, to `H.comap AffineEquiv.linearHom`
-for a group `H` of linear automorphisms of a vector space over `ZMod p`: in the first case `H` is
-irreducible, in the second it is transitive on the nonzero vectors.
+both cases the group is isomorphic, compatibly with the actions, to the preimage
+({name}`Subgroup.comap`) of $`H` under {name}`AffineEquiv.linearHom` for a group $`H` of linear
+automorphisms of a vector space over {forward_lean}`ZMod p`: in the first case $`H` is irreducible,
+in the second it is transitive on the nonzero vectors.
 
 ## Main definitions
 
-* `Subgroup.regularAffineHom`: the homomorphism `G →* (Additive N ≃ᵃ[K] Additive N)` determined by
-  a base point.
-* `Subgroup.regularAffineMulEquiv`: for a faithful action, the isomorphism from `G` to the group
-  of affine maps with linear part in the group of linear parts of the stabilizer of the base point;
-  `Subgroup.regularAffineMulEquiv_apply_ofMul_regularEquiv_symm` says that the coordinates carry
-  the action of `g` to its image.
+* {forward}`Subgroup.regularAffineHom`: the homomorphism
+  $`G \to_{*} (\operatorname{Additive}(N) \simeq^{a}_{K} \operatorname{Additive}(N))`
+  determined by a base point.
+* {forward}`Subgroup.regularAffineMulEquiv`: for a faithful action, the isomorphism from $`G` to the
+  group of affine maps with linear part in the group of linear parts of the stabilizer of the base
+  point; {forward}`Subgroup.regularAffineMulEquiv_apply_ofMul_regularEquiv_symm` says that the
+  coordinates carry the action of $`g` to its image.
 
 ## Main results
 
-* `Subgroup.regularAffineHom_apply`, `Subgroup.regularAffineHom_apply_regularEquiv_symm`: the
-  affine map of `g` is the action of `g` in coordinates.
-* `Subgroup.linear_regularAffineHom_apply`: its linear part is conjugation by `g`.
-* `Subgroup.regularAffineHom_coe`, `Subgroup.map_regularAffineHom`: the elements of `N` act as
-  translations, and `N` maps onto the group of all translations.
-* `Subgroup.comap_regularAffineHom_stabilizer_zero`: the elements whose affine map fixes `0` are
-  those fixing the base point.
-* `Subgroup.ker_regularAffineHom`, `Subgroup.regularAffineHom_injective`: the kernel is the kernel
-  of the action, so the homomorphism is injective for a faithful action.
-* `Subgroup.range_regularAffineHom`: the image of the homomorphism is the group of all affine maps
-  of `Additive N` whose linear part is the linear part of the image of an element of the
-  stabilizer of `a`.
-* `Subgroup.regularAffineHom_smul_base`: moving the base point by `n : N` conjugates the
+* {forward}`Subgroup.regularAffineHom_apply`,
+  {forward}`Subgroup.regularAffineHom_apply_regularEquiv_symm`: the affine map of $`g` is the action
+  of $`g` in coordinates.
+* {forward}`Subgroup.linear_regularAffineHom_apply`: its linear part is conjugation by $`g`.
+* {forward}`Subgroup.regularAffineHom_coe`, {forward}`Subgroup.map_regularAffineHom`: the elements
+  of $`N` act as translations, and $`N` maps onto the group of all translations.
+* {forward}`Subgroup.comap_regularAffineHom_stabilizer_zero`: the elements whose affine map fixes
+  $`0` are those fixing the base point.
+* {forward}`Subgroup.ker_regularAffineHom`, {forward}`Subgroup.regularAffineHom_injective`: the
+  kernel is the kernel of the action, so the homomorphism is injective for a faithful action.
+* {forward}`Subgroup.range_regularAffineHom`: the image of the homomorphism is the group of all
+  affine maps of {forward_lean}`Additive N` whose linear part is the linear part of the image of an
+  element of the stabilizer of $`a`.
+* {forward}`Subgroup.regularAffineHom_smul_base`: moving the base point by $`n : N` conjugates the
   homomorphism by a translation.
-* `Subgroup.isPreprimitive_regularAffineHom_iff`,
-  `Subgroup.isMultiplyPretransitive_regularAffineHom_iff`: the group of affine maps with linear
-  part in the group of linear parts of the stabilizer of `a` is preprimitive, or `k`-pretransitive,
-  on `Additive N` if and only if `G` is on `Ω`.
-* `Subgroup.exists_affineEquiv_map_eq_range_constVAddHom`,
-  `Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_zmod`,
-  `Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_int`: a faithful action on a nonempty
-  type with a commutative transitive normal subgroup `N` is, up to a bijection onto a module in
-  the universe of the type, an action by affine maps in which `N` is the group of all
-  translations; over a general ring `K`, over `ZMod p`, and over `ℤ`.
-* `Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_of_isMultiplyPretransitive_two`: a
-  faithful doubly transitive action on a finite nonempty type with a regular normal subgroup is,
-  up to a bijection, an action by affine maps of a vector space of dimension `d` over `ZMod p`, on
-  `p ^ d` points, whose image is the group of all affine maps with linear part in a group that
-  carries any nonzero vector to any other.
-* `Subgroup.natCard_eq_natCard_pow_finrank_of_regular`,
-  `Subgroup.natCard_eq_pow_finrank_zmod_of_regular`: when `Additive N` is a finite module over a
-  division ring `K`, the number of points is `Nat.card K ^ d` for `d` its dimension; over `ZMod p`
-  it is `p ^ d`.
-* `Subgroup.exists_mulEquiv_comap_linearHom_regularAffineHom_zmod`: for a faithful action and a
-  finite regular normal subgroup `N` with `Additive N` a vector space over `ZMod p`, there are a
-  bijection from `Ω` to `Additive N` and a compatible isomorphism from `G` onto a group of affine
-  automorphisms of `Additive N`, and the degree is a power of `p`.
-* `Subgroup.exists_mulEquiv_comap_linearHom_of_normal_of_isMulCommutative`: a group acting
-  faithfully and quasi-primitively with a finite nontrivial commutative normal subgroup `N` is, in
-  the coordinates above, the group of all affine maps of a vector space over `ZMod p`, for a prime
-  `p`, with linear part in a group `H` that is irreducible; the degree is a power of `p`.
-* `Subgroup.exists_mulEquiv_comap_linearHom_of_regular_normal`: a group acting faithfully and
-  2-transitively on a finite nonempty type with a regular normal subgroup `N` is such a group of
-  affine maps with `H` transitive on the nonzero vectors.
+* {forward}`Subgroup.isPreprimitive_regularAffineHom_iff`,
+  {forward}`Subgroup.isMultiplyPretransitive_regularAffineHom_iff`: the group of affine maps with
+  linear part in the group of linear parts of the stabilizer of $`a` is preprimitive, or
+  $`k`-pretransitive, on {forward_lean}`Additive N` if and only if $`G` is on $`\Omega`.
+* {forward}`Subgroup.exists_affineEquiv_map_eq_range_constVAddHom`,
+  {forward}`Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_zmod`,
+  {forward}`Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_int`: a faithful action on a
+  nonempty type with a commutative transitive normal subgroup $`N` is, up to a bijection onto a
+  module in the universe of the type, an action by affine maps in which $`N` is the group of all
+  translations; over a general ring $`K`, over {forward_lean}`ZMod p`, and over $`\mathbb{Z}`.
+* {forward}`Subgroup.exists_affineEquiv_map_eq_range_constVAddHom_of_isMultiplyPretransitive_two`: a
+  faithful doubly transitive action on a finite nonempty type with a regular normal subgroup is, up
+  to a bijection, an action by affine maps of a vector space of dimension $`d` over
+  {forward_lean}`ZMod p`, on $`p^d` points, whose image is the group of all affine maps with linear
+  part in a group that carries any nonzero vector to any other.
+* {forward}`Subgroup.natCard_eq_natCard_pow_finrank_of_regular`,
+  {forward}`Subgroup.natCard_eq_pow_finrank_zmod_of_regular`: when {forward_lean}`Additive N` is a
+  finite module over a division ring $`K`, the number of points is {forward_lean}`Nat.card K ^ d`
+  for $`d` its dimension; over {forward_lean}`ZMod p` it is $`p^d`.
+* {forward}`Subgroup.exists_mulEquiv_comap_linearHom_regularAffineHom_zmod`: for a faithful action
+  and a finite regular normal subgroup $`N` with {forward_lean}`Additive N` a vector space over
+  {forward_lean}`ZMod p`, there are a bijection from $`\Omega` to {forward_lean}`Additive N` and a
+  compatible isomorphism from $`G` onto a group of affine automorphisms of
+  {forward_lean}`Additive N`, and the degree is a power of $`p`.
+* {forward}`Subgroup.exists_mulEquiv_comap_linearHom_of_normal_of_isMulCommutative`: a group acting
+  faithfully and quasi-primitively with a finite nontrivial commutative normal subgroup $`N` is, in
+  the coordinates above, the group of all affine maps of a vector space over {forward_lean}`ZMod p`,
+  for a prime $`p`, with linear part in a group $`H` that is irreducible; the degree is a power of
+  $`p`.
+* {forward}`Subgroup.exists_mulEquiv_comap_linearHom_of_regular_normal`: a group acting faithfully
+  and 2-transitively on a finite nonempty type with a regular normal subgroup $`N` is such a group
+  of affine maps with $`H` transitive on the nonzero vectors.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7, Theorem 1.6 and Theorem 4.4.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16, Theorem 4.3B, §7.2 and Exercise 7.2.3.
 -/
 
@@ -136,11 +146,12 @@ variable (K : Type*) {G : Type*} {Ω : Type u} [Ring K] [Group G] [MulAction G �
   [N.Normal] [IsMulCommutative N] [Module K (Additive N)]
   [SMulCommClass (ConjAct G) K (Additive N)] [IsPretransitive N Ω] [IsCancelSMul N Ω] (a : Ω)
 
-/-- For a commutative normal subgroup `N` of `G` acting regularly on `Ω`, a ring `K` over which
-`Additive N` is a module and conjugation by the elements of `G` is linear, and a base point `a`,
-the homomorphism sending `g : G` to its action on `Ω` read in the coordinates
-`x ↦ Additive.ofMul ((MulAction.regularEquiv N a).symm x)`. It is the affine map of `Additive N`
-whose linear part is conjugation by `g` and which sends `0` to the coordinate of `g • a`. -/
+/-- For a commutative normal subgroup {lean}`N` of {lean}`G` acting regularly on {lean}`Ω`, a ring
+{lean}`K` over which {lean}`Additive N` is a module and conjugation by the elements of {lean}`G` is
+linear, and a base point {lean}`a`, the homomorphism sending $`g : G` to its action on {lean}`Ω`
+read in the coordinates {lean}`fun x => Additive.ofMul ((MulAction.regularEquiv N a).symm x)`. It is
+the affine map of {lean}`Additive N` whose linear part is conjugation by $`g` and which sends $`0`
+to the coordinate of $`g \cdot a`. -/
 noncomputable def regularAffineHom : G →* (Additive N ≃ᵃ[K] Additive N) where
   toFun g :=
     { toEquiv := ((regularEquiv N a).symm.trans ofMul).permCongr (toPerm g)
@@ -158,35 +169,35 @@ noncomputable def regularAffineHom : G →* (Additive N ≃ᵃ[K] Additive N) wh
   map_mul' := fun g h ↦ toEquiv_injective <| map_mul
     (((regularEquiv N a).symm.trans ofMul).permCongrHom.toMonoidHom.comp (toPermHom G Ω)) g h
 
-/-- The affine map `regularAffineHom K N a g` sends the coordinate `v` of the point
-`v.toMul • a` to the coordinate of `g • v.toMul • a`. -/
+/-- The affine map {lean}`regularAffineHom K N a g` sends the coordinate {lean}`v` of the point
+{lean}`v.toMul • a` to the coordinate of {lean}`g • v.toMul • a`. -/
 @[simp]
 theorem regularAffineHom_apply (g : G) (v : Additive N) :
     regularAffineHom K N a g v = ofMul ((regularEquiv N a).symm (g • v.toMul • a)) := by
   simp [regularAffineHom]
 
-/-- The coordinates `x ↦ Additive.ofMul ((MulAction.regularEquiv N a).symm x)` carry the action
-of `g` on `Ω` to the affine map `regularAffineHom K N a g`. -/
+/-- The coordinates {lean}`fun x => Additive.ofMul ((MulAction.regularEquiv N a).symm x)` carry the
+action of {lean}`g` on {lean}`Ω` to the affine map {lean}`regularAffineHom K N a g`. -/
 theorem regularAffineHom_apply_regularEquiv_symm (g : G) (x : Ω) :
     regularAffineHom K N a g (ofMul ((regularEquiv N a).symm x)) =
       ofMul ((regularEquiv N a).symm (g • x)) := by
   rw [regularAffineHom_apply, toMul_ofMul, regularEquiv_symm_smul]
 
-/-- The linear part of `regularAffineHom K N a g` is conjugation by `g` on `N`. -/
+/-- The linear part of {lean}`regularAffineHom K N a g` is conjugation by {lean}`g` on {lean}`N`. -/
 @[simp]
 theorem linear_regularAffineHom_apply (g : G) (v : Additive N) :
     (regularAffineHom K N a g).linear v = ofMul (MulAut.conjNormal g v.toMul) :=
   (rfl)
 
-/-- An element `n` of `N` acts in coordinates as the translation by `n`. -/
+/-- An element {lean}`n` of {lean}`N` acts in coordinates as the translation by {lean}`n`. -/
 @[simp]
 theorem regularAffineHom_coe (n : N) :
     regularAffineHom K N a n = constVAdd K (Additive N) (ofMul n) :=
   AffineEquiv.ext <| ((regularEquiv N a).symm.trans ofMul).surjective.forall.mpr fun x ↦ by
     simp [← Subgroup.smul_def, regularEquiv_symm_apply_smul_eq_mul]
 
-/-- The image of `N` under `regularAffineHom K N a` is the group of all translations of
-`Additive N`. -/
+/-- The image of {lean}`N` under {lean}`regularAffineHom K N a` is the group of all translations of
+{lean}`Additive N`. -/
 theorem map_regularAffineHom :
     N.map (regularAffineHom K N a) = (constVAddHom K (Additive N)).range := by
   ext f
@@ -196,8 +207,8 @@ theorem map_regularAffineHom :
   · rintro ⟨v, rfl⟩
     exact ⟨v.toAdd.toMul, v.toAdd.toMul.property, regularAffineHom_coe K N a _⟩
 
-/-- The affine map `regularAffineHom K N a g` fixes `0` if and only if `g` fixes the base point
-`a`. -/
+/-- The affine map {lean}`regularAffineHom K N a` of $`g` fixes $`0` if and only if $`g` fixes the
+base point {lean}`a`. -/
 theorem comap_regularAffineHom_stabilizer_zero :
     (stabilizer (Additive N ≃ᵃ[K] Additive N) (0 : Additive N)).comap (regularAffineHom K N a) =
       stabilizer G a := by
@@ -205,7 +216,8 @@ theorem comap_regularAffineHom_stabilizer_zero :
   simp [mem_stabilizer_iff, AffineEquiv.smul_def, regularEquiv_symm_apply_eq_iff,
     eq_comm (a := a)]
 
-/-- The kernel of `regularAffineHom K N a` is the kernel of the action of `G` on `Ω`. -/
+/-- The kernel of {lean}`regularAffineHom K N a` is the kernel of the action of {lean}`G` on
+{lean}`Ω`. -/
 theorem ker_regularAffineHom :
     (regularAffineHom K N a).ker = (toPermHom G Ω).ker := by
   ext g
@@ -213,14 +225,14 @@ theorem ker_regularAffineHom :
   refine (((regularEquiv N a).symm.trans ofMul).forall_congr fun x ↦ ?_).symm
   simp
 
-/-- For a faithful action of `G` on `Ω`, the homomorphism `regularAffineHom K N a` is
-injective. -/
+/-- For a faithful action of {lean}`G` on {lean}`Ω`, the homomorphism {lean}`regularAffineHom K N a`
+is injective. -/
 theorem regularAffineHom_injective [FaithfulSMul G Ω] :
     Function.Injective (regularAffineHom K N a) := by
   rw [← MonoidHom.ker_eq_bot_iff, ker_regularAffineHom, ker_toPermHom_eq_bot]
 
-/-- The image of `regularAffineHom K N a` consists of the affine maps of `Additive N` whose linear
-part is the linear part of the image of an element of the stabilizer of `a`. -/
+/-- The image of {lean}`regularAffineHom K N a` consists of the affine maps of {lean}`Additive N`
+whose linear part is the linear part of the image of an element of the stabilizer of {lean}`a`. -/
 theorem range_regularAffineHom :
     (regularAffineHom K N a).range =
       ((stabilizer G a).map (linearHom.comp (regularAffineHom K N a))).comap linearHom := by
@@ -238,8 +250,8 @@ theorem range_regularAffineHom :
       map_sup, hN, bot_sup_eq, map_map]
   rw [← hL, comap_map_linearHom_eq_self hT]
 
-/-- Moving the base point from `a` to `n • a`, for `n : N`, conjugates `regularAffineHom K N a` by
-the translation by `-n`. -/
+/-- Moving the base point from {lean}`a` to $`n \cdot a`, for $`n : N`, conjugates
+{lean}`regularAffineHom K N a` by the translation by $`-n`. -/
 theorem regularAffineHom_smul_base (n : N) (g : G) :
     regularAffineHom K N (n • a) g =
       MulAut.conj (constVAdd K (Additive N) (-ofMul n)) (regularAffineHom K N a g) := by
@@ -251,25 +263,27 @@ section Faithful
 
 variable [FaithfulSMul G Ω]
 
-/-- For a faithful action of `G` on `Ω` with a commutative regular normal subgroup `N`, a ring `K`
-over which conjugation on `Additive N` is linear, and a base point `a`, the isomorphism from `G` to
-the group of affine maps of `Additive N` whose linear part is the linear part of the image of an
-element of the stabilizer of `a`. It is `regularAffineHom K N a` with its codomain restricted to
-its range, `range_regularAffineHom`. -/
+/-- For a faithful action of {lean}`G` on {lean}`Ω` with a commutative regular normal subgroup
+{lean}`N`, a ring {lean}`K` over which conjugation on {lean}`Additive N` is linear, and a base point
+{lean}`a`, the isomorphism from {lean}`G` to the group of affine maps of {lean}`Additive N` whose
+linear part is the linear part of the image of an element of the stabilizer of {lean}`a`. It is
+{lean}`regularAffineHom K N a` with its codomain restricted to its range,
+{name}`range_regularAffineHom`. -/
 noncomputable def regularAffineMulEquiv :
     G ≃* ((stabilizer G a).map (linearHom.comp (regularAffineHom K N a))).comap
       (linearHom : (Additive N ≃ᵃ[K] Additive N) →* Additive N ≃ₗ[K] Additive N) :=
   (MonoidHom.ofInjective (regularAffineHom_injective K N a)).trans
     (MulEquiv.subgroupCongr (range_regularAffineHom K N a))
 
-/-- The isomorphism `regularAffineMulEquiv K N a` sends `g` to `regularAffineHom K N a g`. -/
+/-- The isomorphism {lean}`regularAffineMulEquiv K N a` sends {lean}`g` to
+{lean}`regularAffineHom K N a g`. -/
 @[simp]
 theorem coe_regularAffineMulEquiv_apply (g : G) :
     (regularAffineMulEquiv K N a g : Additive N ≃ᵃ[K] Additive N) = regularAffineHom K N a g :=
   (rfl)
 
-/-- The inverse of `regularAffineMulEquiv K N a` sends an affine map `f` to the element of `G`
-whose image under `regularAffineHom K N a` is `f`. -/
+/-- The inverse of {lean}`regularAffineMulEquiv K N a` sends an affine map {lean}`f` to the element
+of {lean}`G` whose image under {lean}`regularAffineHom K N a` is {lean}`f`. -/
 @[simp]
 theorem regularAffineHom_regularAffineMulEquiv_symm_apply
     (f : ((stabilizer G a).map (linearHom.comp (regularAffineHom K N a))).comap
@@ -277,8 +291,8 @@ theorem regularAffineHom_regularAffineMulEquiv_symm_apply
     regularAffineHom K N a ((regularAffineMulEquiv K N a).symm f) = f := by
   rw [← coe_regularAffineMulEquiv_apply, MulEquiv.apply_symm_apply]
 
-/-- The coordinates `x ↦ Additive.ofMul ((MulAction.regularEquiv N a).symm x)` carry the action
-of `g` on `Ω` to the affine map `regularAffineMulEquiv K N a g`. -/
+/-- The coordinates {lean}`fun x => Additive.ofMul ((MulAction.regularEquiv N a).symm x)` carry the
+action of {lean}`g` on {lean}`Ω` to the affine map {lean}`regularAffineMulEquiv K N a g`. -/
 theorem regularAffineMulEquiv_apply_ofMul_regularEquiv_symm (g : G) (x : Ω) :
     (regularAffineMulEquiv K N a g : Additive N ≃ᵃ[K] Additive N)
         (ofMul ((regularEquiv N a).symm x)) = ofMul ((regularEquiv N a).symm (g • x)) := by
@@ -286,8 +300,8 @@ theorem regularAffineMulEquiv_apply_ofMul_regularEquiv_symm (g : G) (x : Ω) :
 
 end Faithful
 
-/-- The coordinates `x ↦ Additive.ofMul ((MulAction.regularEquiv N a).symm x)`, as an equivariant
-map along `regularAffineHom K N a` with its codomain restricted to its range. -/
+/-- The coordinates {lean}`fun x => Additive.ofMul ((MulAction.regularEquiv N a).symm x)`, as an
+equivariant map along {lean}`regularAffineHom K N a` with its codomain restricted to its range. -/
 private noncomputable def regularCoordHom :
     Ω →ₑ[(regularAffineHom K N a).rangeRestrict] Additive N where
   toFun x := ofMul ((regularEquiv N a).symm x)
@@ -296,11 +310,12 @@ private noncomputable def regularCoordHom :
       regularAffineHom_apply_regularEquiv_symm]
 
 variable {K N a} in
-/-- Let `N` be a commutative normal subgroup of `G` acting regularly on `Ω`, `K` a ring over which
-conjugation on `Additive N` is linear, and `a : Ω`. The group of affine maps of `Additive N` whose
-linear part is the linear part of the image of an element of the stabilizer of `a` is preprimitive
-on `Additive N` if and only if `G` is preprimitive on `Ω` (Mathlib's `MulAction.IsPreprimitive`,
-which holds for an action on at most one point). No faithfulness is assumed. -/
+/-- Let {lean}`N` be a commutative normal subgroup of {lean}`G` acting regularly on {lean}`Ω`,
+{lean}`K` a ring over which conjugation on {lean}`Additive N` is linear, and $`a : \Omega`. The
+group of affine maps of {lean}`Additive N` whose linear part is the linear part of the image of an
+element of the stabilizer of {lean}`a` is preprimitive on {lean}`Additive N` if and only if
+{lean}`G` is preprimitive on {lean}`Ω` (Mathlib's {name}`MulAction.IsPreprimitive`, which holds for
+an action on at most one point). No faithfulness is assumed. -/
 theorem isPreprimitive_regularAffineHom_iff :
     IsPreprimitive (((stabilizer G a).map (linearHom.comp (regularAffineHom K N a))).comap
         (linearHom : (Additive N ≃ᵃ[K] Additive N) →* Additive N ≃ₗ[K] Additive N))
@@ -310,12 +325,13 @@ theorem isPreprimitive_regularAffineHom_iff :
     (f := regularCoordHom K N a) ((regularEquiv N a).symm.trans ofMul).bijective).symm
 
 variable {K N a} in
-/-- Let `N` be a commutative normal subgroup of `G` acting regularly on `Ω`, `K` a ring over which
-conjugation on `Additive N` is linear, and `a : Ω`. The group of affine maps of `Additive N` whose
-linear part is the linear part of the image of an element of the stabilizer of `a` is
-`k`-pretransitive on `Additive N` if and only if `G` is `k`-pretransitive on `Ω` (Mathlib's
-`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points). No faithfulness
-is assumed. -/
+/-- Let {lean}`N` be a commutative normal subgroup of {lean}`G` acting regularly on {lean}`Ω`,
+{lean}`K` a ring over which conjugation on {lean}`Additive N` is linear, and $`a : \Omega`. The
+group of affine maps of {lean}`Additive N` whose linear part is the linear part of the image of an
+element of the stabilizer of {lean}`a` is {lean}`k`-pretransitive on {lean}`Additive N` if and only
+if {lean}`G` is {lean}`k`-pretransitive on {lean}`Ω` (Mathlib's
+{name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points). No
+faithfulness is assumed. -/
 theorem isMultiplyPretransitive_regularAffineHom_iff (k : ℕ) :
     IsMultiplyPretransitive
         (((stabilizer G a).map (linearHom.comp (regularAffineHom K N a))).comap
@@ -330,12 +346,13 @@ section Exists
 variable [Nonempty Ω] [FaithfulSMul G Ω]
 
 omit [IsCancelSMul N Ω] in
-/-- Let `G` act faithfully on a nonempty type `Ω`, and let `N` be a commutative transitive normal
-subgroup of `G` (it is then regular), with `Additive N` a module over a ring `K` for which
-conjugation by the elements of `G` is `K`-linear. Then there are a `K`-module `V` in the universe
-of `Ω`, a bijection `f : Ω ≃ V` and an injective homomorphism `φ` from `G` to the affine
-automorphisms of `V` such that `f` carries the action of `g` to `φ g`, and `φ` maps `N` onto the
-group of all translations. -/
+/-- Let {lean}`G` act faithfully on a nonempty type {lean}`Ω`, and let {lean}`N` be a commutative
+transitive normal subgroup of {lean}`G` (it is then regular), with {lean}`Additive N` a module over
+a ring {lean}`K` for which conjugation by the elements of {lean}`G` is {lean}`K`-linear. Then there
+are a {lean}`K`-module $`V` in the universe of {lean}`Ω`, a bijection $`f : \Omega \simeq V` and an
+injective homomorphism $`\varphi` from {lean}`G` to the affine automorphisms of $`V` such that $`f`
+carries the action of $`g` to $`\varphi g`, and $`\varphi` maps {lean}`N` onto the group of all
+translations. -/
 theorem exists_affineEquiv_map_eq_range_constVAddHom :
     ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[K] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
@@ -358,12 +375,13 @@ theorem exists_affineEquiv_map_eq_range_constVAddHom :
   exact map_autCongr_range_constVAddHom L
 
 omit [IsCancelSMul N Ω] in
-/-- **Recognition of affine groups.** Let `G` act faithfully on a nonempty type `Ω`, and let `N` be
-a commutative transitive normal subgroup of `G` (it is then regular) with `n ^ p = 1` for all
-`n : N`, for a natural number `p`, not assumed prime. Then there are a `ZMod p`-module `V` in the
-universe of `Ω`, a bijection `f : Ω ≃ V` and an injective homomorphism `φ` from `G` to the affine
-automorphisms of `V` such that `f` carries the action of `g` to `φ g`, and `φ` maps `N` onto the
-group of all translations. -/
+/-- *Recognition of affine groups.* Let {lean}`G` act faithfully on a nonempty type {lean}`Ω`, and
+let {lean}`N` be a commutative transitive normal subgroup of {lean}`G` (it is then regular) with
+$`n^p = 1` for all $`n : N`, for a natural number {lean}`p`, not assumed prime. Then there are a
+{lean}`ZMod p`-module $`V` in the universe of {lean}`Ω`, a bijection $`f : \Omega \simeq V` and an
+injective homomorphism $`\varphi` from {lean}`G` to the affine automorphisms of $`V` such that $`f`
+carries the action of $`g` to $`\varphi g`, and $`\varphi` maps {lean}`N` onto the group of all
+translations. -/
 theorem exists_affineEquiv_map_eq_range_constVAddHom_zmod (p : ℕ) (hp : ∀ n : N, n ^ p = 1) :
     ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
       (φ : G →* (V ≃ᵃ[ZMod p] V)),
@@ -373,11 +391,12 @@ theorem exists_affineEquiv_map_eq_range_constVAddHom_zmod (p : ℕ) (hp : ∀ n 
   exists_affineEquiv_map_eq_range_constVAddHom (ZMod p) N
 
 omit [IsCancelSMul N Ω] in
-/-- **Recognition of affine groups over `ℤ`.** Let `G` act faithfully on a nonempty type `Ω`, and
-let `N` be a commutative transitive normal subgroup of `G` (it is then regular). Then there are an
-additive commutative group `V` in the universe of `Ω`, a bijection `f : Ω ≃ V` and an injective
-homomorphism `φ` from `G` to the automorphisms of `V` as an affine space over `ℤ` such that `f`
-carries the action of `g` to `φ g`, and `φ` maps `N` onto the group of all translations. -/
+/-- *Recognition of affine groups over $`\mathbb{Z}`.* Let {lean}`G` act faithfully on a nonempty
+type {lean}`Ω`, and let {lean}`N` be a commutative transitive normal subgroup of {lean}`G` (it is
+then regular). Then there are an additive commutative group $`V` in the universe of {lean}`Ω`, a
+bijection $`f : \Omega \simeq V` and an injective homomorphism $`\varphi` from {lean}`G` to the
+automorphisms of $`V` as an affine space over $`\mathbb{Z}` such that $`f` carries the action of
+$`g` to $`\varphi g`, and $`\varphi` maps {lean}`N` onto the group of all translations. -/
 theorem exists_affineEquiv_map_eq_range_constVAddHom_int :
     ∃ (V : Type u) (_ : AddCommGroup V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ℤ] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
@@ -394,14 +413,16 @@ variable {G : Type*} {Ω : Type u} [Group G] [MulAction G Ω] [Finite Ω] [Nonem
   [FaithfulSMul G Ω] [IsMultiplyPretransitive G Ω 2] (N : Subgroup G) [N.Normal]
   [IsPretransitive N Ω] [IsCancelSMul N Ω]
 
-/-- **Doubly transitive groups with a regular normal subgroup are affine.** Let `G` act faithfully
-and doubly transitively on a finite nonempty type `Ω`, and let `N` be a normal subgroup of `G`
-acting regularly on `Ω`. Then there are a prime `p`, a vector space `V` over `ZMod p` in the
-universe of `Ω` with `p ^ Module.finrank (ZMod p) V` elements, a bijection `f : Ω ≃ V` and an
-injective homomorphism `φ` from `G` to the affine automorphisms of `V` such that `f` carries the
-action of `g` to `φ g` and `φ` maps `N` onto the group of all translations. The image of `φ` is the
-group of all affine automorphisms of `V` with linear part in a group `H` of linear automorphisms,
-which carries any nonzero vector to any other. -/
+/-- *Doubly transitive groups with a regular normal subgroup are affine.* Let {lean}`G` act
+faithfully and doubly transitively on a finite nonempty type {lean}`Ω`, and let {lean}`N` be a
+normal subgroup of {lean}`G` acting regularly on {lean}`Ω`. Then there are a prime $`p`, a vector
+space $`V` over {forward_lean}`ZMod p` in the universe of {lean}`Ω` with
+$`p^{\operatorname{finrank}(\operatorname{ZMod}(p), V)}` elements, a bijection
+$`f : \Omega \simeq V` and an injective homomorphism $`\varphi` from {lean}`G` to the affine
+automorphisms of $`V` such that $`f` carries the action of $`g` to $`\varphi g` and $`\varphi` maps
+{lean}`N` onto the group of all translations. The image of $`\varphi` is the group of all affine
+automorphisms of $`V` with linear part in a group $`H` of linear automorphisms, which carries any
+nonzero vector to any other. -/
 theorem exists_affineEquiv_map_eq_range_constVAddHom_of_isMultiplyPretransitive_two :
     ∃ p : ℕ, p.Prime ∧ ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
       (φ : G →* (V ≃ᵃ[ZMod p] V)) (H : Subgroup (V ≃ₗ[ZMod p] V)),
@@ -441,9 +462,10 @@ namespace Subgroup
 
 variable {G Ω : Type*} [Group G] [MulAction G Ω] (N : Subgroup G)
 
-/-- Let `N` be a commutative subgroup of `G` acting regularly on `Ω`, with `Additive N` a finite
-module over a division ring `K`. Then `Ω` has `Nat.card K ^ d` points, for `d` the dimension of
-`Additive N` over `K`. -/
+/-- Let {lean}`N` be a commutative subgroup of {lean}`G` acting regularly on {lean}`Ω`, with
+{lean}`Additive N` a finite module over a division ring {lean}`K`. Then {lean}`Ω` has
+{forward_lean}`Nat.card K ^ d` points, for $`d` the dimension of {lean}`Additive N` over {lean}`K`.
+-/
 theorem natCard_eq_natCard_pow_finrank_of_regular (K : Type*) [DivisionRing K]
     [IsMulCommutative N] [Module K (Additive N)] [Module.Finite K (Additive N)]
     [IsPretransitive N Ω] [IsCancelSMul N Ω] (a : Ω) :
@@ -451,9 +473,9 @@ theorem natCard_eq_natCard_pow_finrank_of_regular (K : Type*) [DivisionRing K]
   rw [← Module.natCard_eq_pow_finrank (K := K) (V := Additive N)]
   exact Nat.card_congr ((regularEquiv N a).symm.trans ofMul)
 
-/-- Let `N` be a finite commutative subgroup of `G` acting regularly on `Ω`, with `Additive N` a
-vector space over `ZMod p` for a prime `p`. Then `Ω` has `p ^ d` points, for `d` the dimension of
-`Additive N` over `ZMod p`. -/
+/-- Let {lean}`N` be a finite commutative subgroup of {lean}`G` acting regularly on {lean}`Ω`, with
+{lean}`Additive N` a vector space over {lean}`ZMod p` for a prime {lean}`p`. Then {lean}`Ω` has
+$`p^d` points, for $`d` the dimension of {lean}`Additive N` over {lean}`ZMod p`. -/
 theorem natCard_eq_pow_finrank_zmod_of_regular (p : ℕ) [Fact p.Prime] [IsMulCommutative N]
     [Finite N] [Module (ZMod p) (Additive N)] [IsPretransitive N Ω] [IsCancelSMul N Ω] (a : Ω) :
     Nat.card Ω = p ^ Module.finrank (ZMod p) (Additive N) := by
@@ -461,13 +483,14 @@ theorem natCard_eq_pow_finrank_zmod_of_regular (p : ℕ) [Fact p.Prime] [IsMulCo
 
 variable [FaithfulSMul G Ω] [N.Normal]
 
-/-- Let `G` act faithfully on `Ω`, and let `N` be a finite commutative normal subgroup of `G`
-acting regularly on `Ω`, with `Additive N` a vector space over `ZMod p` for a prime `p`. For a base
-point `a`, let `H` be the group of linear parts of the images of the elements of the stabilizer of
-`a` under `regularAffineHom (ZMod p) N a`. Then there are a bijection `f : Ω ≃ Additive N` and an
-isomorphism `e` from `G` onto the group of affine automorphisms of `Additive N` with linear part
-in `H` such that `f` carries the action of `g` to `e g`, and `Ω` has `p ^ d` points for `d` the
-dimension of `Additive N`. -/
+/-- Let {lean}`G` act faithfully on {lean}`Ω`, and let {lean}`N` be a finite commutative normal
+subgroup of {lean}`G` acting regularly on {lean}`Ω`, with {lean}`Additive N` a vector space over
+{lean}`ZMod p` for a prime {lean}`p`. For a base point {lean}`a`, let $`H` be the group of linear
+parts of the images of the elements of the stabilizer of {lean}`a` under
+{lean}`regularAffineHom (ZMod p) N a`. Then there are a bijection $`f` of type
+{lean}`Ω ≃ Additive N` and an isomorphism $`e` from {lean}`G` onto the group of affine automorphisms
+of {lean}`Additive N` with linear part in $`H` such that $`f` carries the action of $`g` to $`e(g)`,
+and {lean}`Ω` has $`p^d` points for $`d` the dimension of {lean}`Additive N`. -/
 theorem exists_mulEquiv_comap_linearHom_regularAffineHom_zmod (p : ℕ) [Fact p.Prime]
     [IsMulCommutative N] [Finite N] [Module (ZMod p) (Additive N)] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] (a : Ω) :
@@ -481,14 +504,15 @@ theorem exists_mulEquiv_comap_linearHom_regularAffineHom_zmod (p : ℕ) [Fact p.
     N.natCard_eq_pow_finrank_zmod_of_regular p a⟩
   rw [Equiv.trans_apply, Equiv.trans_apply, regularAffineMulEquiv_apply_ofMul_regularEquiv_symm]
 
-/-- Let `G` act faithfully and quasi-primitively on `Ω` (Mathlib's
-`MulAction.IsQuasiPreprimitive`, which every primitive action satisfies), and let `N` be a finite
-nontrivial commutative normal subgroup of `G`. Then there are a prime `p` and a structure of
-vector space over `ZMod p` on `Additive N`, a group `H` of linear automorphisms of `Additive N`,
-a bijection `f : Ω ≃ Additive N` and an isomorphism `e` from `G` onto the group of affine
-automorphisms with linear part in `H`, such that `f` carries the action of `g` to `e g`, the
-representation of `H` on `Additive N` is irreducible, and `Ω` has `p ^ d` points for `d` the
-dimension of `Additive N`. -/
+/-- Let {lean}`G` act faithfully and quasi-primitively on {lean}`Ω` (Mathlib's
+{name}`MulAction.IsQuasiPreprimitive`, which every primitive action satisfies), and let {lean}`N` be
+a finite nontrivial commutative normal subgroup of {lean}`G`. Then there are a prime $`p` and a
+structure of vector space over {forward_lean}`ZMod p` on {lean}`Additive N`, a group $`H` of linear
+automorphisms of {lean}`Additive N`, a bijection $`f` of type {lean}`Ω ≃ Additive N` and an
+isomorphism $`e` from {lean}`G` onto the group of affine automorphisms with linear part in $`H`,
+such that $`f` carries the action of $`g` to $`e(g)`, the representation of $`H` on
+{lean}`Additive N` is irreducible, and {lean}`Ω` has $`p^d` points for $`d` the dimension of
+{lean}`Additive N`. -/
 theorem exists_mulEquiv_comap_linearHom_of_normal_of_isMulCommutative [IsQuasiPreprimitive G Ω]
     [IsMulCommutative N] [Finite N] (hN : N ≠ ⊥) :
     ∃ (p : ℕ) (_ : Fact p.Prime) (_ : Module (ZMod p) (Additive N))
@@ -519,13 +543,14 @@ theorem exists_mulEquiv_comap_linearHom_of_normal_of_isMulCommutative [IsQuasiPr
     isSimpleOrder_subrepresentation_of_isPreprimitive_comap_linearHom
       (isPreprimitive_regularAffineHom_iff.mpr hG), hcard⟩
 
-/-- Let `G` act faithfully and 2-transitively on a finite nonempty type `Ω`, and let `N` be a
-normal subgroup of `G` acting regularly on `Ω`. Then `N` is commutative, and there are a prime `p`
-and a structure of vector space over `ZMod p` on `Additive N`, a group `H` of linear automorphisms
-of `Additive N`, a bijection `f : Ω ≃ Additive N` and an isomorphism `e` from `G` onto the group
-of affine automorphisms with linear part in `H`, such that `f` carries the action of `g` to `e g`,
-any nonzero vector is carried to any other by an element of `H`, and `Ω` has `p ^ d` points for
-`d` the dimension of `Additive N`. -/
+/-- Let {lean}`G` act faithfully and 2-transitively on a finite nonempty type {lean}`Ω`, and let
+{lean}`N` be a normal subgroup of {lean}`G` acting regularly on {lean}`Ω`. Then {lean}`N` is
+commutative, and there are a prime $`p` and a structure of vector space over {forward_lean}`ZMod p`
+on {lean}`Additive N`, a group $`H` of linear automorphisms of {lean}`Additive N`, a bijection $`f`
+of type {lean}`Ω ≃ Additive N` and an isomorphism $`e` from {lean}`G` onto the group of affine
+automorphisms with linear part in $`H`, such that $`f` carries the action of $`g` to $`e(g)`, any
+nonzero vector is carried to any other by an element of $`H`, and {lean}`Ω` has $`p^d` points for
+$`d` the dimension of {lean}`Additive N`. -/
 theorem exists_mulEquiv_comap_linearHom_of_regular_normal [IsPretransitive N Ω]
     [IsCancelSMul N Ω] [Finite Ω] [Nonempty Ω] [IsMultiplyPretransitive G Ω 2] :
     ∃ (_ : IsMulCommutative N) (p : ℕ) (_ : Fact p.Prime) (_ : Module (ZMod p) (Additive N))

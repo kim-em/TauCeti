@@ -9,40 +9,56 @@ public import TauCeti.GroupTheory.GraphOfGroups.Pre.Presentation
 public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
 public import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-edge pre-graphs of groups: amalgams, HNN extensions, and semidirect products
 
-This file identifies the fundamental group `π₁(𝔸, T)` of the one-edge pre-graphs of groups
-`segment` and `loop` with Mathlib's amalgamated products, HNN extensions, and semidirect products:
+This file identifies the fundamental group $`\pi_1(\mathbb{A}, T)` of the one-edge pre-graphs of
+groups {name (full := TauCeti.PreGraphOfGroups.segment)}`segment` and
+{name (full := TauCeti.PreGraphOfGroups.loop)}`loop` with Mathlib's amalgamated products, HNN
+extensions, and semidirect products:
 
-* For arbitrary homomorphisms `f : C →* A` and `g : C →* B` and any nonempty set `T` of darts
-  of `SerreGraph.segment`, `π₁Tree.equivPushoutI` identifies `π₁(segment f g, T)` with
-  `Monoid.PushoutI (segmentMaps f g)`, with no injectivity hypothesis on `f` or `g`. When `f` and
-  `g` are injective, this agrees with `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` via
-  `equivOfGraphOfGroups`.
-* For injective `f g : C →* G`, `π₁Tree.equivHNNExtension` transports
-  `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` along `equivOfGraphOfGroups` to
-  `π₁(loop f g, ∅)`.
-* For an automorphism `ψ : MulAut G`, `π₁Tree.equivSemidirectProduct` identifies
-  `π₁(loop (MonoidHom.id G) (ψ : G →* G), ∅)` with the semidirect product
-  `G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`, sending `of ∅ () g` to `inl g` and the dart
-  `((), true)` to `inr (Multiplicative.ofAdd (-1))`.
+* For arbitrary homomorphisms $`f` from $`C` to $`A` and $`g` from $`C` to $`B` and any nonempty set
+  $`T` of darts of {name (full := TauCeti.SerreGraph.segment)}`SerreGraph.segment`,
+  {forward (full := TauCeti.PreGraphOfGroups.π₁Tree.equivPushoutI)}`π₁Tree.equivPushoutI` identifies
+  $`\pi_1(\operatorname{segment}(f, g), T)` with {name}`Monoid.PushoutI` applied to
+  {forward (full := TauCeti.PreGraphOfGroups.segmentMaps)}`segmentMaps` of $`f` and $`g`, with no
+  injectivity hypothesis on $`f` or $`g`. When $`f` and $`g` are injective, this agrees with
+  {name}`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` via
+  {forward_lean (ns := TauCeti.PreGraphOfGroups.π₁Tree)}`equivOfGraphOfGroups`.
+* For injective homomorphisms $`f, g` from $`C` to $`G`,
+  {forward (full := TauCeti.PreGraphOfGroups.π₁Tree.equivHNNExtension)}`π₁Tree.equivHNNExtension`
+  transports {name}`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` along
+  {forward_lean (ns := TauCeti.PreGraphOfGroups.π₁Tree)}`equivOfGraphOfGroups` to
+  $`\pi_1(\operatorname{loop}(f, g), \emptyset)`.
+* For an automorphism $`\psi` of $`G`,
+  {forward (full := TauCeti.PreGraphOfGroups.π₁Tree.equivSemidirectProduct)}`π₁Tree.equivSemidirectProduct`
+  identifies $`\pi_1(\operatorname{loop}(\operatorname{id}_G, \psi), \emptyset)` with the semidirect
+  product
+  $`G \rtimes_{\operatorname{zpowersHom}(\operatorname{MulAut}(G), \psi)} \operatorname{Multiplicative}(\mathbb{Z})`,
+  sending $`of \emptyset () g` to {name (full := SemidirectProduct.inl)}`inl` $`g` and the dart
+  {lean}`((), true)` to
+  {name (full := SemidirectProduct.inr)}`inr` {lean}`Multiplicative.ofAdd (-1 : ℤ)`.
 
 ## Main definitions
 
-* `TauCeti.PreGraphOfGroups.segmentMaps`: the edge homomorphisms `f : C →* A` and `g : C →* B` as
-  the family amalgamated by `Monoid.PushoutI`.
-* `TauCeti.PreGraphOfGroups.π₁Tree.equivPushoutI`: `π₁(segment f g, T) ≃* A ∗_C B` for
-  arbitrary `f, g` and nonempty `T`.
-* `TauCeti.PreGraphOfGroups.π₁Tree.equivHNNExtension`: `π₁(loop f g, ∅) ≃* HNNExtension` for
-  injective `f, g`.
-* `TauCeti.PreGraphOfGroups.π₁Tree.equivSemidirectProduct`:
-  `π₁(loop id ψ, ∅) ≃* G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`.
+* {forward}`TauCeti.PreGraphOfGroups.segmentMaps`: the edge homomorphisms $`f` from $`C` to $`A` and
+  $`g` from $`C` to $`B` as the family amalgamated by {name}`Monoid.PushoutI`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.equivPushoutI`:
+  $`\pi_1(\operatorname{segment}(f, g), T) \simeq_{*} A *_C B` for arbitrary $`f, g` and nonempty
+  $`T`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.equivHNNExtension`:
+  $`\pi_1(\operatorname{loop}(f, g), \emptyset) \simeq_{*}` an {name}`HNNExtension` for injective
+  $`f, g`.
+* {forward}`TauCeti.PreGraphOfGroups.π₁Tree.equivSemidirectProduct`:
+  $`\pi_1(\operatorname{loop}(\operatorname{id}, \psi), \emptyset) \simeq_{*} G \rtimes_{\operatorname{zpowersHom}(\operatorname{MulAut}(G), \psi)} \operatorname{Multiplicative}(\mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Examples 1B.12 and 1B.13.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Examples 1B.12 and 1B.13.
 -/
 
 public section
@@ -57,8 +73,8 @@ section segment
 
 variable {A B : Type w} {C : Type x} [Group A] [Group B] [Group C] (f : C →* A) (g : C →* B)
 
-/-- The homomorphisms `f : C →* A` and `g : C →* B` of the segment, as the vertex-indexed
-family amalgamated by `Monoid.PushoutI`. -/
+/-- The homomorphisms {lean}`f : C →* A` and {lean}`g : C →* B` of the segment, as the
+vertex-indexed family amalgamated by {name}`Monoid.PushoutI`. -/
 def segmentMaps : ∀ b : SerreGraph.segment.V, C →* (segment f g).vertexGroup b
   | false => f
   | true => g
@@ -67,12 +83,12 @@ def segmentMaps : ∀ b : SerreGraph.segment.V, C →* (segment f g).vertexGroup
 
 @[simp] theorem segmentMaps_true : segmentMaps f g true = g := (rfl)
 
-/-- The group structures of the vertex groups of `segment f g` at Boolean indices. -/
+/-- The group structures of the vertex groups of {lean}`segment f g` at Boolean indices. -/
 instance (b : Bool) : Group ((segment f g).vertexGroup b) :=
   (segment f g).instGroupVertexGroup b
 
-/-- The `segmentMaps` family of `GraphOfGroups.segment` equals that of
-`PreGraphOfGroups.segment`. -/
+/-- The {name}`segmentMaps` family of {name}`GraphOfGroups.segment` equals that of
+{name}`PreGraphOfGroups.segment`. -/
 theorem segmentMaps_eq_graphOfGroups (hf : Function.Injective f) (hg : Function.Injective g) :
     GraphOfGroups.segmentMaps f g hf hg = segmentMaps f g := by
   funext b
@@ -90,7 +106,7 @@ private theorem edge_false_mul_of_true (c : C) :
   have h := edge_mul_of_ω (𝔸 := segment f g) (T := T) false c
   rwa [segment_ω_false, segment_α_false] at h
 
-/-- In `π₁(segment f g, T)` with `T` nonempty, both darts are trivial. -/
+/-- In $`\pi_1(\operatorname{segment}(f, g), T)` with {lean}`T` nonempty, both darts are trivial. -/
 @[simp] theorem edge_segment_eq_one (hT : T.Nonempty) (e : SerreGraph.segment.E) :
     (edge T e : π₁Tree (segment f g) T) = 1 := by
   obtain ⟨e', he'⟩ := hT
@@ -99,17 +115,18 @@ private theorem edge_false_mul_of_true (c : C) :
   · exact edge_eq_one he'
   · rw [edge_rev, edge_eq_one he', inv_one]
 
-/-- In `π₁(segment f g, T)` with `T` nonempty, the two images of the edge group agree. -/
+/-- In $`\pi_1(\operatorname{segment}(f, g), T)` with {lean}`T` nonempty, the two images of the edge
+group agree. -/
 @[simp] theorem of_true_eq_of_false (hT : T.Nonempty) (c : C) :
     of (𝔸 := segment f g) T true (g c) = of (𝔸 := segment f g) T false (f c) := by
   have h := edge_false_mul_of_true (f := f) (g := g) (T := T) c
   rwa [edge_segment_eq_one hT false, one_mul, mul_one] at h
 
 variable (f g) in
-/-- The fundamental group of the segment pre-graph of groups, relative to a nonempty set `T` of
-darts, is the amalgamated product `Monoid.PushoutI (segmentMaps f g)` of its vertex groups over
-the edge group, with no injectivity hypothesis on `f` or `g`. The vertex groups map by the
-identity and both darts map to `1`. -/
+/-- The fundamental group of the segment pre-graph of groups, relative to a nonempty set {lean}`T`
+of darts, is the amalgamated product {lean}`Monoid.PushoutI (segmentMaps f g)` of its vertex groups
+over the edge group, with no injectivity hypothesis on {lean}`f` or {lean}`g`. The vertex groups map
+by the identity and both darts map to $`1`. -/
 noncomputable def equivPushoutI (hT : T.Nonempty) :
     π₁Tree (segment f g) T ≃* Monoid.PushoutI (segmentMaps f g) :=
   MonoidHom.toMulEquiv
@@ -161,8 +178,8 @@ private theorem cast_pushoutI_of_segmentMaps (hf : Function.Injective f)
   rintro rfl
   rfl
 
-/-- For injective `f` and `g`, `equivPushoutI` agrees with
-`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` through `equivOfGraphOfGroups`. -/
+/-- For injective {lean}`f` and {lean}`g`, {name}`equivPushoutI` agrees with
+{name}`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` through {name}`equivOfGraphOfGroups`. -/
 theorem equivPushoutI_equivOfGraphOfGroups (hf : Function.Injective f)
     (hg : Function.Injective g) (hT : T.Nonempty)
     (x : (GraphOfGroups.segment f g hf hg).π₁Tree T) :
@@ -216,9 +233,10 @@ variable {G : Type w} {C : Type x} [Group G] [Group C]
 
 namespace π₁Tree
 
-/-- For injective `f g : C →* G`, `π₁(loop f g, ∅)` is isomorphic to the HNN extension
-`HNNExtension G f.range g.range (f.rangeEquivRange g _)`, obtained by transporting
-`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` along `equivOfGraphOfGroups`. -/
+/-- For injective homomorphisms $`f, g` from $`C` to $`G`,
+$`\pi_1(\operatorname{loop}(f, g), \emptyset)` is isomorphic to the HNN extension
+{lean}`HNNExtension G f.range g.range (f.rangeEquivRange g _)`, obtained by transporting
+{name}`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` along {name}`equivOfGraphOfGroups`. -/
 noncomputable def equivHNNExtension (f g : C →* G) (hf : Function.Injective f)
     (hg : Function.Injective g) :
     π₁Tree (loop f g) ∅ ≃*
@@ -366,9 +384,11 @@ private theorem ofSemidirect_inr (n : Multiplicative ℤ) :
   (SemidirectProduct.lift_inr ..).trans
     (zpowersHom_apply _ (edge (𝔸 := loop (MonoidHom.id G) (ψ : G →* G)) ∅ ((), false)) n)
 
-/-- For an automorphism `ψ` of `G`, the fundamental group of the loop with `α = id` and `ω = ψ`
-is isomorphic to the semidirect product `G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`, sending
-`of ∅ () g` to `inl g` and the dart `((), true)` to `inr (Multiplicative.ofAdd (-1))`. -/
+/-- For an automorphism {lean}`ψ` of {lean}`G`, the fundamental group of the loop with
+$`\alpha = id` and $`\omega = \psi` is isomorphic to the semidirect product
+{lean}`G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`, sending $`of \emptyset () g` to
+{name (full := SemidirectProduct.inl)}`inl` $`g` and the dart {lean}`((), true)` to
+{name (full := SemidirectProduct.inr)}`inr` {lean}`Multiplicative.ofAdd (-1 : ℤ)`. -/
 def equivSemidirectProduct :
     π₁Tree (loop (MonoidHom.id G) (ψ : G →* G)) ∅ ≃*
       G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ :=

@@ -15,86 +15,96 @@ import TauCeti.Data.List.Infix
 import TauCeti.Data.List.Rotate
 import TauCeti.GroupTheory.FreeGroup.Basic
 import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced words in free groups
 
-Elementary facts about reduced words complementing `Mathlib.GroupTheory.FreeGroup.Reduce`:
+Elementary facts about reduced words complementing {module}`Mathlib.GroupTheory.FreeGroup.Reduce`:
 the formal inverse of a one-letter word, uniqueness of reduced representatives, reducedness of
 formal inverses and of words of constant sign, powers of a letter, emptiness of formal inverses
-(`FreeGroup.invRev_eq_nil_iff`), compatibility of formal inversion with subwords, concatenation
-of lists of words (`FreeGroup.invRev_flatten`) and of powers of a word
-(`FreeGroup.invRev_flatten_replicate`; so a word is a power `uⁿ`, `n ≥ 2`, exactly when its
-formal inverse is), cyclic permutations (`List.IsRotated.invRev`), generator
-renaming (`FreeGroup.map_prodMap_invRev`), and factorisations splitting no occurrence of a word
-(`FreeGroup.invRev_isUnsplit`), and reducedness of words `w u w⁻¹` in which no letter cancels at
-either join, and of words `u⁻¹ v` for reduced `u` and `v` with different first letters
-(`FreeGroup.isReduced_invRev_append`). The reduced word of a
-product `of a * of b` of two generators is `[(a, true), (b, true)]` (`FreeGroup.toWord_of_mul_of`).
-A word without repeated generators is reduced, a reduced word representing the identity is
-empty, a word is not reduced exactly when it contains a letter immediately followed by its inverse
-(`TauCeti.FreeGroup.not_isReduced_iff_exists_eq_append_cons_cons`), and inserting a letter followed
-by its inverse does not change the element represented.
-Free reductions are non-crossing: in a trivial word, the subword between the only two occurrences
-of a generator is trivial; and a cancelling pair in a concatenation of reduced words straddles
-two consecutive nonempty words.
+({forward}`FreeGroup.invRev_eq_nil_iff`), compatibility of formal inversion with subwords,
+concatenation of lists of words ({forward}`FreeGroup.invRev_flatten`) and of powers of a word
+({forward}`FreeGroup.invRev_flatten_replicate`; so a word is a power $`u^n`, $`n \ge 2`, exactly
+when its formal inverse is), cyclic permutations ({forward}`List.IsRotated.invRev`), generator
+renaming ({forward}`FreeGroup.map_prodMap_invRev`), and factorisations splitting no occurrence of a
+word ({forward}`FreeGroup.invRev_isUnsplit`), and reducedness of words $`w u w^{-1}` in which no
+letter cancels at either join, and of words $`u^{-1} v` for reduced $`u` and $`v` with different
+first letters ({forward}`FreeGroup.isReduced_invRev_append`). The reduced word of a product
+{forward_lean (ns := FreeGroup)}`of a * of b` of two generators is
+{forward_lean (ns := FreeGroup)}`[(a, true), (b, true)]` ({forward}`FreeGroup.toWord_of_mul_of`). A
+word without repeated generators is reduced, a reduced word representing the identity is empty, a
+word is not reduced exactly when it contains a letter immediately followed by its inverse
+({forward}`TauCeti.FreeGroup.not_isReduced_iff_exists_eq_append_cons_cons`), and inserting a letter
+followed by its inverse does not change the element represented. Free reductions are non-crossing:
+in a trivial word, the subword between the only two occurrences of a generator is trivial; and a
+cancelling pair in a concatenation of reduced words straddles two consecutive nonempty words.
 
-A section on prefixes controls cancellation under left multiplication: if the reduced word of `g`
-does not begin with the formal inverse of `x₂`, then the reduced word of `(x₁ ++ x₂) * g` still
-begins with `x₁` whenever `x₁ ++ x₂` is reduced. This is the prefix calculus behind ping-pong
-arguments on reduced words, such as the big powers property of free groups. In the same calculus,
-a prefix of the reduced word of `x` and a suffix of that of `y` that both survive in the reduced
-word of `x * y` do not overlap there (`FreeGroup.exists_toWord_mul_eq_append_append`), and the
-cancellation in `x * y` is that in `z * y` whenever `x` and `z` end with the same word `M ++ R` and
-the nonempty word `M` survives in `z * y` (`FreeGroup.toWord_mul_eq_of_middle`).
+A section on prefixes controls cancellation under left multiplication: if the reduced word of $`g`
+does not begin with the formal inverse of $`x_2`, then the reduced word of $`(x_1 ++ x_2) \cdot g`
+still begins with $`x_1` whenever $`x_1 ++ x_2` is reduced. This is the prefix calculus behind
+ping-pong arguments on reduced words, such as the big powers property of free groups. In the same
+calculus, a prefix of the reduced word of $`x` and a suffix of that of $`y` that both survive in the
+reduced word of $`x \cdot y` do not overlap there
+({forward}`FreeGroup.exists_toWord_mul_eq_append_append`), and the cancellation in $`x \cdot y` is
+that in $`z \cdot y` whenever $`x` and $`z` end with the same word $`M ++ R` and the nonempty word
+$`M` survives in $`z \cdot y` ({forward}`FreeGroup.toWord_mul_eq_of_middle`).
 
-The reduced word of `g⁻¹ * f` arises from those of `g` and `f` by cancelling their
-longest common prefix, so `‖g⁻¹ * f‖ + 2 * commonPrefixLength g f = ‖g‖ + ‖f‖` for the word
-length `‖·‖`. Thus the Gromov product of word length is the common prefix length of reduced
-words, and the parity of word length is additive (`FreeGroup.even_norm_mul_iff`).
+The reduced word of $`g^{-1} \cdot f` arises from those of $`g` and $`f` by cancelling their longest
+common prefix, so $`\|g^{-1} \cdot f\| + 2 \operatorname{commonPrefixLength}(g, f) = \|g\| + \|f\|`
+for the word length $`\|\cdot\|`. Thus the Gromov product of word length is the common prefix length
+of reduced words, and the parity of word length is additive
+({forward}`FreeGroup.even_norm_mul_iff`).
 
-The number `FreeGroup.cancelLength x y` of letters cancelling in `x * y` is the common prefix
-length of the reduced words of `x⁻¹` and `y`, and the reduced word of `x * y` consists of what
-remains of the two words (`FreeGroup.toWord_mul_eq_invRev_drop_append_drop`). If the
-cancellations in `x * y` and in `y * z` do not use up `y`, they are the only cancellations in
-`x * y * z` (`FreeGroup.norm_mul_mul_of_cancelLength_add_lt`); if they do, then
-`x * y * z` is at most as long as `norm x - norm y + norm z`
-(`FreeGroup.norm_mul_mul_add_norm_le`). A generator is never the inverse of a generator
-(`FreeGroup.of_ne_inv_of`).
+The number $`\operatorname{cancelLength}(x, y)` ({forward}`FreeGroup.cancelLength`) of letters
+cancelling in $`x \cdot y` is the common prefix length of the reduced words of $`x^{-1}` and $`y`,
+and the reduced word of $`x \cdot y` consists of what remains of the two words
+({forward}`FreeGroup.toWord_mul_eq_invRev_drop_append_drop`). If the cancellations in $`x \cdot y`
+and in $`y \cdot z` do not use up $`y`, they are the only cancellations in $`x \cdot y \cdot z`
+({forward}`FreeGroup.norm_mul_mul_of_cancelLength_add_lt`); if they do, then $`x \cdot y \cdot z` is
+at most as long as $`\operatorname{norm}(x) - \operatorname{norm}(y) + \operatorname{norm}(z)`
+({forward}`FreeGroup.norm_mul_mul_add_norm_le`). A generator is never the inverse of a generator
+({forward}`FreeGroup.of_ne_inv_of`).
 
-The subgroup generated by a set `s` of free generators consists of the elements whose reduced
-word uses only letters of `s` (`FreeGroup.mem_closure_image_of_iff`). Consequently a free
-generator lies in it exactly when it belongs to `s` (`FreeGroup.of_mem_closure_image_of_iff`),
-and the subgroups generated by two sets of free generators meet in the subgroup generated by
-their intersection (`FreeGroup.closure_image_of_inter`). For distinct letters `a` and `b`, the
-conjugate `b a` of `a b` does not lie in the cyclic subgroup generated by `a b`
-(`FreeGroup.of_mul_of_notMem_zpowers_of_mul_of`), and the product `a ^ p * b ^ q` is trivial only
-for `p = q = 0` (`FreeGroup.of_zpow_mul_of_zpow_eq_one_iff`).
+The subgroup generated by a set $`s` of free generators consists of the elements whose reduced word
+uses only letters of $`s` ({forward}`FreeGroup.mem_closure_image_of_iff`). Consequently a free
+generator lies in it exactly when it belongs to $`s`
+({forward}`FreeGroup.of_mem_closure_image_of_iff`), and the subgroups generated by two sets of free
+generators meet in the subgroup generated by their intersection
+({forward}`FreeGroup.closure_image_of_inter`). For distinct letters $`a` and $`b`, the conjugate
+$`b a` of $`a b` does not lie in the cyclic subgroup generated by $`a b`
+({forward}`FreeGroup.of_mul_of_notMem_zpowers_of_mul_of`), and the product $`a^p \cdot b^q` is
+trivial only for $`p = q = 0` ({forward}`FreeGroup.of_zpow_mul_of_zpow_eq_one_iff`).
 
-Products of two reduced words can be read letter by letter [CDE16, Lemma 40]: for reduced words
-`x`, `y`, `z`, the product `x y` equals `z` in the free group exactly when `x = P R`, `y = R⁻¹ Q`
-and `z = P Q` letter by letter for some words `P`, `Q`, `R`
-(`FreeGroup.IsReduced.exists_eq_append_of_mk_mul_mk_eq_mk`,
-`FreeGroup.mk_append_mul_mk_invRev_append`). This turns an equation `x y = z` between reduced
-words over a free group into three equations between words over the free monoid with involution.
-Reduced words joined by a letter `s` form a reduced word when none of them begins or ends with
-`s⁻¹` (`FreeGroup.isReduced_intercalate`).
+Products of two reduced words can be read letter by letter \[CDE16, Lemma 40\]: for reduced words
+$`x`, $`y`, $`z`, the product $`x y` equals $`z` in the free group exactly when $`x = P R`,
+$`y = R^{-1} Q` and $`z = P Q` letter by letter for some words $`P`, $`Q`, $`R`
+({forward}`FreeGroup.IsReduced.exists_eq_append_of_mk_mul_mk_eq_mk`,
+{forward}`FreeGroup.mk_append_mul_mk_invRev_append`). This turns an equation $`x y = z` between
+reduced words over a free group into three equations between words over the free monoid with
+involution. Reduced words joined by a letter $`s` form a reduced word when none of them begins or
+ends with $`s^{-1}` ({forward}`FreeGroup.isReduced_intercalate`).
 
-Following Lyndon and Schützenberger [LS62, §2], if `a` is reduced and `invRev a` is a factor of
-`a ++ c`, then it is a factor of `c` (`FreeGroup.IsReduced.invRev_infix_of_append_eq`, Lemma 6);
-more generally, it is a factor of `W₁ ++ a ++ W₂` only if it is a factor of `W₁` or of `W₂`
-(`FreeGroup.IsReduced.invRev_infix_append_append_iff`). Hence `invRev a` is a factor of a power
-of `aᵐ ++ b` with `m ≠ 0` only if it is a factor of `b` (Corollary 6.1), and of a power of `a`
-only if `a = []` (Corollary 6.2). Consequently, if a reduced word `a` and its formal inverse both
-occur in powers of a word `b`, then `b` is a cyclic rotation of `a ++ v ++ invRev a ++ u`
-(`FreeGroup.IsReduced.exists_isRotated_append_invRev`, Lemma 7); in particular `b` is at least
-twice as long as `a`.
+Following Lyndon and Schützenberger \[LS62, §2\], if $`a` is reduced and
+{forward_lean (ns := FreeGroup)}`invRev a` is a factor of $`a ++ c`, then it is a factor of $`c`
+({forward}`FreeGroup.IsReduced.invRev_infix_of_append_eq`, Lemma 6); more generally, it is a factor
+of $`W_1 ++ a ++ W_2` only if it is a factor of $`W_1` or of $`W_2`
+({forward}`FreeGroup.IsReduced.invRev_infix_append_append_iff`). Hence
+{forward_lean (ns := FreeGroup)}`invRev a` is a factor of a power of $`a^m ++ b` with $`m \ne 0`
+only if it is a factor of $`b` (Corollary 6.1), and of a power of $`a` only if
+{forward_lean (ns := FreeGroup)}`a = []` (Corollary 6.2). Consequently, if a reduced word $`a` and
+its formal inverse both occur in powers of a word $`b`, then $`b` is a cyclic rotation of
+{forward_lean (ns := FreeGroup)}`a ++ v ++ invRev a ++ u`
+({forward}`FreeGroup.IsReduced.exists_isRotated_append_invRev`, Lemma 7); in particular $`b` is at
+least twice as long as $`a`.
 
 ## References
 
-* [CDE16] L. Ciobanu, V. Diekert, M. Elder, *Solution sets for equations over free groups are
+* \[CDE16\] L. Ciobanu, V. Diekert, M. Elder, *Solution sets for equations over free groups are
   EDT0L languages*, Internat. J. Algebra Comput. 26 (2016), 843–886, §4, Lemma 40.
-* [LS62] R. C. Lyndon, M. P. Schützenberger, *The equation `a^M = b^N c^P` in a free group*,
+* \[LS62\] R. C. Lyndon, M. P. Schützenberger, _The equation $`a^M = b^N c^P` in a free group_,
   Michigan Math. J. 9 (1962), 289–298.
 -/
 
@@ -108,7 +118,8 @@ variable {α : Type*}
 theorem inv_mk_singleton (w : α × Bool) : (mk [w])⁻¹ = mk [(w.1, !w.2)] := by
   simp [inv_mk, invRev]
 
-/-- The word consisting of `n` copies of a letter represents the `n`-th power of that letter. -/
+/-- The word consisting of {lean}`n` copies of a letter represents the {lean}`n`-th power of that
+letter. -/
 theorem mk_replicate (n : ℕ) (y : α × Bool) : mk (List.replicate n y) = mk [y] ^ n := by
   simpa only [List.flatten_replicate_singleton] using (pow_mk (L := [y]) n).symm
 
@@ -153,15 +164,15 @@ theorem invRev_flatten (M : List (List (α × Bool))) :
   | nil => rfl
   | cons v M ih => simp [invRev_append, ih]
 
-/-- The formal inverse of the concatenation of `n` copies of a word is the concatenation of `n`
-copies of its formal inverse. -/
+/-- The formal inverse of the concatenation of {lean}`n` copies of a word is the concatenation of
+{lean}`n` copies of its formal inverse. -/
 @[simp]
 theorem invRev_flatten_replicate (w : List (α × Bool)) (n : ℕ) :
     invRev (List.replicate n w).flatten = (List.replicate n (invRev w)).flatten := by
   simp [invRev_flatten]
 
-/-- The formal inverse of a word is a power `uⁿ` of a word `u` with `n ≥ 2` exactly when the word
-itself is such a power. -/
+/-- The formal inverse of a word is a power $`u^n` of a word $`u` with $`n \ge 2` exactly when the
+word itself is such a power. -/
 @[simp]
 theorem exists_invRev_eq_flatten_replicate_iff {w : List (α × Bool)} :
     (∃ u n, 2 ≤ n ∧ invRev w = (List.replicate n u).flatten) ↔
@@ -190,8 +201,8 @@ theorem invRev_isInfix_invRev {u v : List (α × Bool)} : invRev u <:+: invRev v
   rintro u v ⟨s, t, rfl⟩
   exact ⟨invRev t, invRev s, by simp [List.append_assoc]⟩
 
-/-- The formal inverses of the members of `L`, in the reverse order, split no occurrence of the
-formal inverse of `l` exactly when `L` splits no occurrence of `l`. -/
+/-- The formal inverses of the members of {lean}`L`, in the reverse order, split no occurrence of
+the formal inverse of {lean}`l` exactly when {lean}`L` splits no occurrence of {lean}`l`. -/
 @[simp]
 theorem invRev_isUnsplit {l : List (α × Bool)} {L : List (List (α × Bool))} :
     (invRev l).IsUnsplit (L.map invRev).reverse ↔ l.IsUnsplit L := by
@@ -202,9 +213,9 @@ theorem invRev_isUnsplit {l : List (α × Bool)} {L : List (List (α × Bool))} 
   rw [e]
   exact List.reverse_isUnsplit.trans (List.map_isUnsplit_iff hf)
 
-/-- If `w` and the nonempty word `u` are reduced, the last letter of `w` does not cancel against
-the first letter of `u`, and the last letter of `u` does not cancel against the first letter of
-`invRev w`, then `w ++ u ++ invRev w` is reduced. -/
+/-- If {lean}`w` and the nonempty word {lean}`u` are reduced, the last letter of {lean}`w` does not
+cancel against the first letter of {lean}`u`, and the last letter of {lean}`u` does not cancel
+against the first letter of {lean}`invRev w`, then {lean}`w ++ u ++ invRev w` is reduced. -/
 theorem IsReduced.append_append_invRev {w u : List (α × Bool)} (hw : IsReduced w)
     (hu : IsReduced u) (hu₀ : u ≠ [])
     (hhead : ∀ a ∈ w.getLast?, (a.1, !a.2) ∉ u.head?)
@@ -226,9 +237,9 @@ theorem IsReduced.append_append_invRev {w u : List (α × Bool)} (hw : IsReduced
     obtain rfl : b = a := Prod.ext hbc ((Bool.eq_not_of_ne hne).trans (Bool.not_not _))
     exact hlast b ha hb
 
-/-- If the reduced words `u` and `v` do not begin with the same letter, then `invRev u ++ v` is
-reduced: the last letter of `invRev u`, the inverse of the first letter of `u`, does not cancel
-against the first letter of `v`. -/
+/-- If the reduced words {lean}`u` and {lean}`v` do not begin with the same letter, then
+{lean}`invRev u ++ v` is reduced: the last letter of {lean}`invRev u`, the inverse of the first
+letter of {lean}`u`, does not cancel against the first letter of {lean}`v`. -/
 theorem isReduced_invRev_append {u v : List (α × Bool)} (hu : IsReduced u) (hv : IsReduced v)
     (h : ∀ a ∈ u.head?, a ∉ v.head?) : IsReduced (FreeGroup.invRev u ++ v) := by
   refine List.isChain_append.2 ⟨hu.invRev, hv, fun x hx y hy hxy ↦ ?_⟩
@@ -239,7 +250,7 @@ theorem isReduced_invRev_append {u v : List (α × Bool)} (hu : IsReduced u) (hv
   exact h y ha hy
 
 /-- A nonempty reduced word is never its own formal inverse: otherwise it would represent an
-element of order at most two of the torsion-free group `FreeGroup α`. -/
+element of order at most two of the torsion-free group {lean}`FreeGroup α`. -/
 theorem IsReduced.invRev_ne_self {w : List (α × Bool)} (hw : IsReduced w) (hw₀ : w ≠ []) :
     FreeGroup.invRev w ≠ w := by
   intro h
@@ -252,15 +263,16 @@ theorem IsReduced.invRev_ne_self {w : List (α × Bool)} (hw : IsReduced w) (hw�
 
 section FormalInverseFactor
 
-/-! ### Formal inverses as factors
+/-! # Formal inverses as factors
 
-After Lyndon and Schützenberger [LS62, §2]: if the formal inverse of a reduced word `a` is a
-factor of `W₁ ++ a ++ W₂`, then it is already a factor of `W₁` or of `W₂`. Write `wⁿ` for
-`(List.replicate n w).flatten`. -/
+After Lyndon and Schützenberger \[LS62, §2\]: if the formal inverse of a reduced word $`a` is a
+factor of $`W_1 ++ a ++ W_2`, then it is already a factor of $`W_1` or of $`W_2`. Write $`w^n` for
+{forward_lean}`(List.replicate n w).flatten`. -/
 
-/-- **Lyndon–Schützenberger, Lemma 6.** If `a` is reduced and `invRev a` is a factor of `a ++ c`,
-then `invRev a` is a factor of `c`. See `FreeGroup.IsReduced.invRev_infix_append_append_iff` for a
-copy of `a` with words on both sides. -/
+/-- *Lyndon–Schützenberger, Lemma 6.* If {lean}`a` is reduced and {lean}`invRev a` is a factor of
+$`a ++ c`, then {lean}`invRev a` is a factor of {lean}`c`. See
+{forward}`FreeGroup.IsReduced.invRev_infix_append_append_iff` for a copy of {lean}`a` with words on
+both sides. -/
 theorem IsReduced.invRev_infix_of_append_eq {a c u v : List (α × Bool)} (ha : IsReduced a)
     (h : a ++ c = u ++ FreeGroup.invRev a ++ v) : FreeGroup.invRev a <:+: c := by
   rw [List.append_assoc, List.append_eq_append_iff] at h
@@ -273,8 +285,8 @@ theorem IsReduced.invRev_infix_of_append_eq {a c u v : List (α × Bool)} (ha : 
       (by simpa [List.append_assoc] using hw) (by simp))
       ((ha.infix (List.suffix_append u w).isInfix).invRev_ne_self hw₀)
 
-/-- If `a` is reduced, then `invRev a` is a factor of `W₁ ++ a ++ W₂` exactly when it is a factor
-of `W₁` or of `W₂`. -/
+/-- If {lean}`a` is reduced, then {lean}`invRev a` is a factor of $`W_1 ++ a ++ W_2` exactly when it
+is a factor of {lean}`W₁` or of {lean}`W₂`. -/
 theorem IsReduced.invRev_infix_append_append_iff {a W₁ W₂ : List (α × Bool)} (ha : IsReduced a) :
     FreeGroup.invRev a <:+: W₁ ++ a ++ W₂ ↔
       FreeGroup.invRev a <:+: W₁ ∨ FreeGroup.invRev a <:+: W₂ := by
@@ -293,10 +305,10 @@ theorem IsReduced.invRev_infix_append_append_iff {a W₁ W₂ : List (α × Bool
     · exact h.trans ⟨[], a ++ W₂, by simp⟩
     · exact h.trans (List.suffix_append _ _).isInfix
 
-/-- **Lyndon–Schützenberger, Corollary 6.1.** If `a` is reduced, `m ≠ 0`, and `invRev a` is a
-factor of a power of `aᵐ ++ b`, then `invRev a` is a factor of `b`. The condition `m ≠ 0` is
-needed: for `a = x y` and `b = x⁻¹ y⁻¹`, `invRev a = y⁻¹ x⁻¹` is a factor of `b ++ b` but not
-of `b`. -/
+/-- *Lyndon–Schützenberger, Corollary 6.1.* If {lean}`a` is reduced, $`m \ne 0`, and
+{lean}`invRev a` is a factor of a power of $`a^m ++ b`, then {lean}`invRev a` is a factor of
+{lean}`b`. The condition $`m \ne 0` is needed: for $`a = x y` and $`b = x^{-1} y^{-1}`,
+$`\operatorname{invRev}(a) = y^{-1} x^{-1}` is a factor of $`b ++ b` but not of {lean}`b`. -/
 theorem IsReduced.invRev_infix_of_infix_flatten_replicate_append {a b : List (α × Bool)} {m n : ℕ}
     (ha : IsReduced a) (hm : m ≠ 0)
     (h : FreeGroup.invRev a <:+: (List.replicate n ((List.replicate m a).flatten ++ b)).flatten) :
@@ -321,16 +333,16 @@ theorem IsReduced.invRev_infix_of_infix_flatten_replicate_append {a b : List (α
     refine ((ha.invRev_infix_append_append_iff (W₁ := b)).1 ?_).elim id (fun h' ↦ ih (strip m h'))
     simpa [List.append_assoc] using h
 
-/-- **Lyndon–Schützenberger, Corollary 6.2.** The formal inverse of a nonempty reduced word `a`
-is not a factor of any power of `a`. -/
+/-- *Lyndon–Schützenberger, Corollary 6.2.* The formal inverse of a nonempty reduced word {lean}`a`
+is not a factor of any power of {lean}`a`. -/
 theorem IsReduced.eq_nil_of_invRev_infix_flatten_replicate {a : List (α × Bool)} {n : ℕ}
     (ha : IsReduced a) (h : FreeGroup.invRev a <:+: (List.replicate n a).flatten) : a = [] := by
   simpa [FreeGroup.invRev] using List.eq_nil_of_infix_nil
     (ha.invRev_infix_of_infix_flatten_replicate_append one_ne_zero (b := []) (by simpa using h))
 
-/-- **Lyndon–Schützenberger, Lemma 7.** If a reduced word `a` and its formal inverse both occur in
-powers of a word `b`, then `b` is a cyclic rotation of a word `a ++ v ++ invRev a ++ u`. In
-particular `2 * a.length ≤ b.length`. -/
+/-- *Lyndon–Schützenberger, Lemma 7.* If a reduced word {lean}`a` and its formal inverse both occur
+in powers of a word {lean}`b`, then {lean}`b` is a cyclic rotation of a word
+{forward_lean}`a ++ v ++ invRev a ++ u`. In particular {lean}`2 * a.length ≤ b.length`. -/
 theorem IsReduced.exists_isRotated_append_invRev {a b : List (α × Bool)} {m n : ℕ}
     (ha : IsReduced a) (h₁ : a <:+: (List.replicate m b).flatten)
     (h₂ : FreeGroup.invRev a <:+: (List.replicate n b).flatten) :
@@ -364,8 +376,8 @@ theorem IsReduced.exists_isRotated_append_invRev {a b : List (α × Bool)} {m n 
 
 end FormalInverseFactor
 
-/-- Conjugating a nonempty reduced word not involving the generator `x` by the letter `(x, b)`
-gives a reduced word. -/
+/-- Conjugating a nonempty reduced word not involving the generator {lean}`x` by the letter
+$`(x, b)` gives a reduced word. -/
 theorem IsReduced.singleton_append_append_invRev {R : List (α × Bool)} {x : α} {b : Bool}
     (hR : IsReduced R) (hR₀ : R ≠ []) (hxR : x ∉ R.map Prod.fst) :
     IsReduced ([(x, b)] ++ R ++ FreeGroup.invRev [(x, b)]) := by
@@ -408,9 +420,9 @@ theorem _root_.TauCeti.FreeGroup.not_isReduced_iff_exists_eq_append_cons_cons
 theorem Red.Step.mk_eq {L₁ L₂ : List (α × Bool)} (h : Red.Step L₁ L₂) : mk L₁ = mk L₂ :=
   Red.exact.2 ⟨_, h.to_red, Red.refl⟩
 
-/-- **Non-crossing of free reductions.** If the generator `x` occurs in the trivial word
-`P (x, b) M (x, !b) Q` only at the two displayed positions, then the subword `M` between them is
-trivial. -/
+/-- *Non-crossing of free reductions.* If the generator {lean}`x` occurs in the trivial word
+$`P\,(x, b)\,M\,(x, !b)\,Q` only at the two displayed positions, then the subword {lean}`M` between
+them is trivial. -/
 theorem mk_eq_one_of_mk_append_cons_append_cons_eq_one {P M Q : List (α × Bool)} {x : α} {b : Bool}
     (hP : x ∉ P.map Prod.fst) (hM : x ∉ M.map Prod.fst) (hQ : x ∉ Q.map Prod.fst)
     (h : mk (P ++ (x, b) :: (M ++ (x, !b) :: Q)) = 1) : mk M = 1 := by
@@ -491,8 +503,8 @@ open List
 
 variable [DecidableEq α]
 
-/-- If the reduced word of `g` begins with the formal inverse of `x`, then left multiplication by
-`x` cancels that prefix. -/
+/-- If the reduced word of {lean}`g` begins with the formal inverse of {lean}`x`, then left
+multiplication by {lean}`x` cancels that prefix. -/
 theorem toWord_mk_mul_of_invRev_prefix {x : List (α × Bool)} {g : FreeGroup α}
     (h : invRev x <+: g.toWord) : (mk x * g).toWord = g.toWord.drop x.length := by
   obtain ⟨y, hy⟩ := h
@@ -514,8 +526,8 @@ theorem toWord_of_mul_of (a b : α) : (of a * of b).toWord = [(a, true), (b, tru
   rw [toWord_mul, toWord_of, toWord_of, singleton_append, ← isReduced_iff_reduce_eq]
   simp
 
-/-- If `x` is reduced and the reduced word of `g` does not begin with the formal inverse of `x`,
-then the first letter of `x` survives in the reduced word of `x * g`. -/
+/-- If {lean}`x` is reduced and the reduced word of {lean}`g` does not begin with the formal inverse
+of {lean}`x`, then the first letter of {lean}`x` survives in the reduced word of $`x \cdot g`. -/
 theorem head?_toWord_mk_mul {x : List (α × Bool)} {g : FreeGroup α} (hx : IsReduced x)
     (h : ¬invRev x <+: g.toWord) : (mk x * g).toWord.head? = x.head? := by
   induction x with
@@ -540,9 +552,9 @@ theorem head?_toWord_mk_mul {x : List (α × Bool)} {g : FreeGroup α} (hx : IsR
         rw [ih (hx.infix ⟨[b], [], by simp⟩) hx', head?_cons, Ne, Option.some_inj]
         exact ne_inv_of_isReduced_cons_cons hx
 
-/-- If `x₁ ++ x₂` is reduced and the reduced word of `g` does not begin with the formal inverse of
-`x₂`, then the reduced word of `(x₁ ++ x₂) * g` begins with `x₁`: the cancellation between the
-two factors stops inside `x₂`. -/
+/-- If $`x_1 ++ x_2` is reduced and the reduced word of {lean}`g` does not begin with the formal
+inverse of {lean}`x₂`, then the reduced word of $`(x_1 ++ x_2) \cdot g` begins with {lean}`x₁`: the
+cancellation between the two factors stops inside {lean}`x₂`. -/
 theorem prefix_toWord_mk_append_mul {x₁ x₂ : List (α × Bool)} {g : FreeGroup α}
     (hx : IsReduced (x₁ ++ x₂)) (h : ¬invRev x₂ <+: g.toWord) :
     x₁ <+: (mk (x₁ ++ x₂) * g).toWord := by
@@ -568,9 +580,10 @@ theorem prefix_toWord_mk_append_mul {x₁ x₂ : List (α × Bool)} {g : FreeGro
       toWord_mk_singleton_mul_of_head?_ne hhead]
     exact (prefix_cons_inj a).2 (ih hx')
 
-/-- If a prefix `p` of the reduced word of `x` is also a prefix of the reduced word of `x * y`, and
-a suffix `s` of the reduced word of `y` is also a suffix of it, then the two do not overlap there:
-the reduced word of `x * y` is `p ++ J ++ s` for some word `J`. -/
+/-- If a prefix {lean}`p` of the reduced word of {lean}`x` is also a prefix of the reduced word of
+$`x \cdot y`, and a suffix {lean}`s` of the reduced word of {lean}`y` is also a suffix of it, then
+the two do not overlap there: the reduced word of $`x \cdot y` is $`p ++ J ++ s` for some word $`J`.
+-/
 theorem exists_toWord_mul_eq_append_append {x y : FreeGroup α} {p s : List (α × Bool)}
     (hpx : p <+: x.toWord) (hp : p <+: (x * y).toWord) (hsy : s <:+ y.toWord)
     (hs : s <:+ (x * y).toWord) : ∃ J, (x * y).toWord = p ++ J ++ s := by
@@ -595,11 +608,11 @@ theorem exists_toWord_mul_eq_append_append {x y : FreeGroup α} {p s : List (α 
     rw [← mul_mk, ← inv_mk, inv_mul_cancel]).2
   exact ⟨[], by simpa using hT.symm⟩
 
-/-- If the reduced words of `x` and `z` end with the same word `M ++ R`, `M` nonempty, and the
-reduced word of `z * y` keeps the part `L ++ M` of the reduced word `L ++ M ++ R` of `z`, then the
-cancellation in `x * y` is the same as in `z * y`: the reduced word of `x * y` is the part `P` of
-the reduced word of `x` before `M`, followed by the part `M ++ Q` of the reduced word of `z * y`
-from `M` on. -/
+/-- If the reduced words of {lean}`x` and {lean}`z` end with the same word $`M ++ R`, {lean}`M`
+nonempty, and the reduced word of $`z \cdot y` keeps the part $`L ++ M` of the reduced word
+$`L ++ M ++ R` of {lean}`z`, then the cancellation in $`x \cdot y` is the same as in $`z \cdot y`:
+the reduced word of $`x \cdot y` is the part {lean}`P` of the reduced word of {lean}`x` before
+{lean}`M`, followed by the part $`M ++ Q` of the reduced word of $`z \cdot y` from {lean}`M` on. -/
 theorem toWord_mul_eq_of_middle {x y z : FreeGroup α} {P L M R Q : List (α × Bool)}
     (hx : x.toWord = P ++ M ++ R) (hz : z.toWord = L ++ M ++ R) (hM : M ≠ [])
     (hzy : (z * y).toWord = L ++ M ++ Q) : (x * y).toWord = P ++ M ++ Q := by
@@ -620,9 +633,10 @@ section CommonPrefix
 
 variable [DecidableEq α]
 
-/-- For reduced words `u` and `v`, the reduced word of `(mk u)⁻¹ * mk v` has length
-`u.length + v.length - 2 * commonPrefixLength u v`. Intuitively, this reduced word arises from
-`invRev u ++ v` by cancelling the longest common prefix of `u` and `v`. -/
+/-- For reduced words {lean}`u` and {lean}`v`, the reduced word of {lean}`(mk u)⁻¹ * mk v` has
+length {lean}`u.length + v.length - 2 * List.commonPrefixLength u v`. Intuitively, this reduced word
+arises from {lean}`invRev u ++ v` by cancelling the longest common prefix of {lean}`u` and
+{lean}`v`. -/
 theorem length_toWord_inv_mk_mul_mk {u v : List (α × Bool)} (hu : IsReduced u)
     (hv : IsReduced v) :
     ((mk u)⁻¹ * mk v).toWord.length + 2 * List.commonPrefixLength u v = u.length + v.length := by
@@ -646,15 +660,15 @@ theorem length_toWord_inv_mk_mul_mk {u v : List (α × Bool)} (hu : IsReduced u)
           (isReduced_invRev_append hu hv (by simpa using Ne.symm hab)).reduce_eq]
         simp [hab]
 
-/-- The word length of `g⁻¹ * f` is the sum of the word lengths of `g` and `f` minus twice the
-length of the longest common prefix of their reduced words. -/
+/-- The word length of $`g^{-1} \cdot f` is the sum of the word lengths of {lean}`g` and {lean}`f`
+minus twice the length of the longest common prefix of their reduced words. -/
 theorem norm_inv_mul_add_two_mul_commonPrefixLength (g f : FreeGroup α) :
     norm (g⁻¹ * f) + 2 * List.commonPrefixLength g.toWord f.toWord = norm g + norm f := by
   have h := length_toWord_inv_mk_mul_mk (isReduced_toWord (x := g)) (isReduced_toWord (x := f))
   rwa [mk_toWord, mk_toWord] at h
 
-/-- The parity of word length is additive: `g * f` has even word length exactly when the word
-lengths of `g` and `f` have the same parity. -/
+/-- The parity of word length is additive: $`g \cdot f` has even word length exactly when the word
+lengths of {lean}`g` and {lean}`f` have the same parity. -/
 theorem even_norm_mul_iff (g f : FreeGroup α) :
     Even (norm (g * f)) ↔ (Even (norm g) ↔ Even (norm f)) := by
   have h := norm_inv_mul_add_two_mul_commonPrefixLength g⁻¹ f
@@ -671,69 +685,69 @@ theorem even_norm_of_mem_closure {S : Set (FreeGroup α)} (hS : ∀ s ∈ S, Eve
   | mul x y _ _ hx hy => simp [even_norm_mul_iff, hx, hy]
   | inv x _ hx => rwa [norm_inv_eq]
 
-/-- The number of letters that cancel in the product `x * y`: the length of the longest common
-prefix of the reduced words of `x⁻¹` and `y`. -/
+/-- The number of letters that cancel in the product $`x \cdot y`: the length of the longest common
+prefix of the reduced words of $`x^{-1}` and {lean}`y`. -/
 def cancelLength (x y : FreeGroup α) : ℕ :=
   List.commonPrefixLength x⁻¹.toWord y.toWord
 
-/-- The cancellation length of `x * y` is the common prefix length of the reduced words of `x⁻¹`
-and `y`. -/
+/-- The cancellation length of $`x \cdot y` is the common prefix length of the reduced words of
+$`x^{-1}` and {lean}`y`. -/
 theorem cancelLength_eq_commonPrefixLength (x y : FreeGroup α) :
     cancelLength x y = List.commonPrefixLength x⁻¹.toWord y.toWord :=
   (rfl)
 
-/-- The cancellation in `y⁻¹ * x⁻¹` is the same as in `x * y`. -/
+/-- The cancellation in $`y^{-1} \cdot x^{-1}` is the same as in $`x \cdot y`. -/
 @[simp]
 theorem cancelLength_inv_inv (x y : FreeGroup α) : cancelLength y⁻¹ x⁻¹ = cancelLength x y := by
   rw [cancelLength, cancelLength, inv_inv, List.commonPrefixLength_comm]
 
-/-- At most all of `x` cancels in `x * y`. -/
+/-- At most all of {lean}`x` cancels in $`x \cdot y`. -/
 theorem cancelLength_le_norm_left (x y : FreeGroup α) : cancelLength x y ≤ norm x := by
   rw [← norm_inv_eq]
   exact List.commonPrefixLength_le_length_left _ _
 
-/-- At most all of `y` cancels in `x * y`. -/
+/-- At most all of {lean}`y` cancels in $`x \cdot y`. -/
 theorem cancelLength_le_norm_right (x y : FreeGroup α) : cancelLength x y ≤ norm y :=
   List.commonPrefixLength_le_length_right _ _
 
-/-- Nothing cancels in `1 * y`. -/
+/-- Nothing cancels in $`1 \cdot y`. -/
 @[simp]
 theorem cancelLength_one_left (y : FreeGroup α) : cancelLength 1 y = 0 := by
   simp [cancelLength]
 
-/-- Nothing cancels in `x * 1`. -/
+/-- Nothing cancels in $`x \cdot 1`. -/
 @[simp]
 theorem cancelLength_one_right (x : FreeGroup α) : cancelLength x 1 = 0 := by
   simp [cancelLength]
 
-/-- All of `x` cancels in `x * x⁻¹`. -/
+/-- All of {lean}`x` cancels in $`x \cdot x^{-1}`. -/
 @[simp]
 theorem cancelLength_self_inv (x : FreeGroup α) : cancelLength x x⁻¹ = norm x := by
   rw [cancelLength, List.commonPrefixLength_self, ← norm, norm_inv_eq]
 
-/-- All of `x` cancels in `x⁻¹ * x`. -/
+/-- All of {lean}`x` cancels in $`x^{-1} \cdot x`. -/
 @[simp]
 theorem cancelLength_inv_self (x : FreeGroup α) : cancelLength x⁻¹ x = norm x := by
   rw [cancelLength, inv_inv, List.commonPrefixLength_self, ← norm]
 
-/-- The word length of `x * y` is the sum of the word lengths of `x` and `y` minus twice the
-cancellation length. -/
+/-- The word length of $`x \cdot y` is the sum of the word lengths of {lean}`x` and {lean}`y` minus
+twice the cancellation length. -/
 theorem norm_mul_add_two_mul_cancelLength (x y : FreeGroup α) :
     norm (x * y) + 2 * cancelLength x y = norm x + norm y := by
   have h := norm_inv_mul_add_two_mul_commonPrefixLength x⁻¹ y
   rwa [inv_inv, norm_inv_eq] at h
 
-/-- The part of `y` that survives in `x * y` is a suffix of the reduced word of `x * y`: the
-reduced words of `(x * y)⁻¹` and `y⁻¹` have a common prefix of length
-`(norm (x * y) + norm y - norm x) / 2`. -/
+/-- The part of {lean}`y` that survives in $`x \cdot y` is a suffix of the reduced word of
+$`x \cdot y`: the reduced words of $`(x \cdot y)^{-1}` and $`y^{-1}` have a common prefix of length
+{lean}`(norm (x * y) + norm y - norm x) / 2`. -/
 theorem two_mul_commonPrefixLength_mul_inv_rev_inv_add_norm (x y : FreeGroup α) :
     2 * List.commonPrefixLength (x * y)⁻¹.toWord y⁻¹.toWord + norm x = norm (x * y) + norm y := by
   have h := norm_inv_mul_add_two_mul_commonPrefixLength (x * y)⁻¹ y⁻¹
   rw [inv_inv, mul_inv_cancel_right, norm_inv_eq, norm_inv_eq] at h
   omega
 
-/-- If the reduced word of `g` ends with more of the reduced word of `x` than cancels in `x * y`,
-then the cancellation in `g * y` is the same as in `x * y`. -/
+/-- If the reduced word of {lean}`g` ends with more of the reduced word of {lean}`x` than cancels in
+$`x \cdot y`, then the cancellation in $`g \cdot y` is the same as in $`x \cdot y`. -/
 theorem cancelLength_eq_of_lt {g x y : FreeGroup α}
     (h : cancelLength x y < List.commonPrefixLength g⁻¹.toWord x⁻¹.toWord) :
     cancelLength g y = cancelLength x y := by
@@ -743,8 +757,8 @@ theorem cancelLength_eq_of_lt {g x y : FreeGroup α}
   rw [List.commonPrefixLength_comm x⁻¹.toWord g⁻¹.toWord] at h₂
   omega
 
-/-- If `y` is not used up by the cancellations in `x * y` and in `y * z`, these are the only
-cancellations in `x * y * z`. -/
+/-- If {lean}`y` is not used up by the cancellations in $`x \cdot y` and in $`y \cdot z`, these are
+the only cancellations in $`x \cdot y \cdot z`. -/
 theorem norm_mul_mul_of_cancelLength_add_lt {x y z : FreeGroup α}
     (h : cancelLength x y + cancelLength y z < norm y) :
     norm (x * y * z) + 2 * cancelLength x y + 2 * cancelLength y z = norm x + norm y + norm z := by
@@ -754,8 +768,8 @@ theorem norm_mul_mul_of_cancelLength_add_lt {x y z : FreeGroup α}
   rw [cancelLength_eq_of_lt (g := x * y) (x := y) (by omega)] at h₃
   omega
 
-/-- If the cancellations in `x * y` and in `y * z` use up `y`, then
-`norm (x * y * z) ≤ norm x - norm y + norm z`. -/
+/-- If the cancellations in $`x \cdot y` and in $`y \cdot z` use up {lean}`y`, then
+{lean}`norm (x * y * z) ≤ norm x - norm y + norm z`. -/
 theorem norm_mul_mul_add_norm_le {x y z : FreeGroup α}
     (h : norm y ≤ cancelLength x y + cancelLength y z) :
     norm (x * y * z) + norm y ≤ norm x + norm z := by
@@ -766,12 +780,13 @@ theorem norm_mul_mul_add_norm_le {x y z : FreeGroup α}
   unfold cancelLength at *
   omega
 
-/-- Up to the cancellation length, `x⁻¹` and `y` have the same reduced word. -/
+/-- Up to the cancellation length, $`x^{-1}` and {lean}`y` have the same reduced word. -/
 theorem take_cancelLength (x y : FreeGroup α) :
     x⁻¹.toWord.take (cancelLength x y) = y.toWord.take (cancelLength x y) :=
   List.take_commonPrefixLength_eq _ _
 
-/-- The reduced word of `x * y` arises by cancelling `cancelLength x y` letters at the junction. -/
+/-- The reduced word of $`x \cdot y` arises by cancelling {lean}`cancelLength x y` letters at the
+junction. -/
 theorem toWord_mul_eq_invRev_drop_append_drop (x y : FreeGroup α) :
     (x * y).toWord =
       invRev (x⁻¹.toWord.drop (cancelLength x y)) ++ y.toWord.drop (cancelLength x y) := by
@@ -794,15 +809,15 @@ theorem toWord_mul_eq_invRev_drop_append_drop (x y : FreeGroup α) :
     rw [List.take_append_drop, htake, List.take_append_drop, mk_toWord, mk_toWord, inv_inv]
   rw [hxy, key, toWord_mk, (isReduced_invRev_append hX hY hhead).reduce_eq]
 
-/-- The reduced word of `(x * y)⁻¹` arises by cancelling `cancelLength x y` letters at the
-junction of the reduced words of `y⁻¹` and `x⁻¹`. -/
+/-- The reduced word of $`(x \cdot y)^{-1}` arises by cancelling {lean}`cancelLength x y` letters at
+the junction of the reduced words of $`y^{-1}` and $`x^{-1}`. -/
 theorem toWord_mul_inv_rev_eq_invRev_drop_append_drop (x y : FreeGroup α) :
     (x * y)⁻¹.toWord =
       invRev (y.toWord.drop (cancelLength x y)) ++ x⁻¹.toWord.drop (cancelLength x y) := by
   rw [mul_inv_rev, toWord_mul_eq_invRev_drop_append_drop, cancelLength_inv_inv, inv_inv]
 
-/-- A prefix of the reduced word of `x` that does not reach the letters cancelling in `x * y`
-is a prefix of the reduced word of `x * y`. -/
+/-- A prefix of the reduced word of {lean}`x` that does not reach the letters cancelling in
+$`x \cdot y` is a prefix of the reduced word of $`x \cdot y`. -/
 theorem take_toWord_mul_of_add_le {x y : FreeGroup α} {k : ℕ} (h : k + cancelLength x y ≤ norm x) :
     (x * y).toWord.take k = x.toWord.take k := by
   have hx : x.toWord = invRev (x⁻¹.toWord.drop (cancelLength x y)) ++
@@ -826,9 +841,9 @@ section Induction
 
 variable [DecidableEq α]
 
-/-- Induction along reduced words: a property of `1` that passes from `g` to `g * mk [x]`
-whenever the reduced word of `g * mk [x]` is that of `g` followed by `x` holds for every element
-of the free group. -/
+/-- Induction along reduced words: a property of $`1` that passes from {lean}`g` to
+{forward_lean}`g * mk [x]` whenever the reduced word of {forward_lean}`g * mk [x]` is that of
+{lean}`g` followed by $`x` holds for every element of the free group. -/
 @[elab_as_elim]
 theorem induction_on_reduced {motive : FreeGroup α → Prop} (g : FreeGroup α) (one : motive 1)
     (mul_mk_singleton : ∀ g x, (g * mk [x]).toWord = g.toWord ++ [x] → motive g →
@@ -848,8 +863,8 @@ theorem induction_on_reduced {motive : FreeGroup α → Prop} (g : FreeGroup α)
 
 end Induction
 
-/-- An element of a free group lies in the subgroup generated by a set `s` of free generators
-exactly when every letter of its reduced word lies in `s`. -/
+/-- An element of a free group lies in the subgroup generated by a set {lean}`s` of free generators
+exactly when every letter of its reduced word lies in {lean}`s`. -/
 theorem mem_closure_image_of_iff [DecidableEq α] {s : Set α} {g : FreeGroup α} :
     g ∈ Subgroup.closure (of '' s) ↔ ∀ l ∈ g.toWord, l.1 ∈ s := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -874,22 +889,22 @@ theorem of_mem_closure_image_of_iff {s : Set α} {a : α} :
   classical
   simp [mem_closure_image_of_iff]
 
-/-- The subgroup generated by a single free generator `of b` contains the free generator `of a`
-exactly when `a = b`. -/
+/-- The subgroup generated by a single free generator {lean}`of b` contains the free generator
+{lean}`of a` exactly when $`a = b`. -/
 @[simp]
 theorem of_mem_closure_singleton_of_iff {a b : α} :
     of a ∈ Subgroup.closure ({of b} : Set (FreeGroup α)) ↔ a = b := by
   rw [← Set.image_singleton, of_mem_closure_image_of_iff, Set.mem_singleton_iff]
 
-/-- The free generator `of a` is an integer power of the free generator `of b` exactly when
-`a = b`. -/
+/-- The free generator {lean}`of a` is an integer power of the free generator {lean}`of b` exactly
+when $`a = b`. -/
 @[simp]
 theorem of_mem_zpowers_of_iff {a b : α} : of a ∈ Subgroup.zpowers (of b) ↔ a = b := by
   rw [Subgroup.zpowers_eq_closure, of_mem_closure_singleton_of_iff]
 
-/-- For distinct letters `a` and `b`, the element `b a` does not lie in the cyclic subgroup
-generated by `a b`, although `b a = b (a b) b⁻¹` is conjugate to `a b`: membership in a subgroup
-is not invariant under conjugation. -/
+/-- For distinct letters {lean}`a` and {lean}`b`, the element $`b a` does not lie in the cyclic
+subgroup generated by $`a b`, although $`b a = b (a b) b^{-1}` is conjugate to $`a b`: membership in
+a subgroup is not invariant under conjugation. -/
 theorem of_mul_of_notMem_zpowers_of_mul_of {a b : α} (hab : a ≠ b) :
     of b * of a ∉ Subgroup.zpowers (of a * of b) := by
   intro h
@@ -911,20 +926,21 @@ theorem closure_image_of_inter (s t : Set α) :
   ext w
   simp [Subgroup.mem_inf, mem_closure_image_of_iff, imp_and, forall_and]
 
-/-- For distinct generators `a ≠ b` of a free group, `a ^ p * b ^ q = 1` only for `p = q = 0`.
-In particular `a ^ p * b ^ q ≠ 1` for all `p, q ≥ 1`: the noncommuting pair `(a, b)` satisfies the
-big powers condition with bound `1`. -/
+/-- For distinct generators $`a \ne b` of a free group, $`a^p \cdot b^q = 1` only for $`p = q = 0`.
+In particular $`a^p \cdot b^q \ne 1` for all $`p, q \ge 1`: the noncommuting pair $`(a, b)`
+satisfies the big powers condition with bound $`1`. -/
 @[simp]
 theorem of_zpow_mul_of_zpow_eq_one_iff {a b : α} (hab : a ≠ b) {p q : ℤ} :
     of a ^ p * of b ^ q = 1 ↔ p = 0 ∧ q = 0 := by
   refine ⟨fun h => ?_, fun ⟨hp, hq⟩ => by simp [hp, hq]⟩
   simpa using eq_of_of_zpow_eq_of_zpow hab ((mul_eq_one_iff_eq_inv.1 h).trans (zpow_neg _ q).symm)
 
-/-! ### Products of two reduced words as words -/
+/-! # Products of two reduced words as words -/
 
-/-- **Ciobanu–Diekert–Elder, Lemma 40.** If `x`, `y` and `z` are reduced words with `x y = z` in
-the free group, then there are words `P`, `Q`, `R` with `x = P R`, `y = R⁻¹ Q` and `z = P Q`
-letter by letter: `R` is the part of `x` that cancels against the beginning of `y`. -/
+/-- *Ciobanu–Diekert–Elder, Lemma 40.* If {lean}`x`, {lean}`y` and {lean}`z` are reduced words with
+$`x y = z` in the free group, then there are words $`P`, $`Q`, $`R` with $`x = P R`, $`y = R^{-1} Q`
+and $`z = P Q` letter by letter: $`R` is the part of {lean}`x` that cancels against the beginning of
+{lean}`y`. -/
 theorem IsReduced.exists_eq_append_of_mk_mul_mk_eq_mk {x y z : List (α × Bool)} (hx : IsReduced x)
     (hy : IsReduced y) (hz : IsReduced z) (h : mk x * mk y = mk z) :
     ∃ P Q R : List (α × Bool), x = P ++ R ∧ y = FreeGroup.invRev R ++ Q ∧ z = P ++ Q := by
@@ -944,13 +960,13 @@ theorem IsReduced.exists_eq_append_of_mk_mul_mk_eq_mk {x y z : List (α × Bool)
       · cases z <;> simp_all
       · rw [← mul_mk, ← inv_mk, ← h, inv_mul_cancel_left]
 
-/-- **Ciobanu–Diekert–Elder, Lemma 40, converse.** For any words `P`, `Q`, `R`, reduced or not,
-`(P R) (R⁻¹ Q) = P Q` in the free group. -/
+/-- *Ciobanu–Diekert–Elder, Lemma 40, converse.* For any words {lean}`P`, {lean}`Q`, {lean}`R`,
+reduced or not, $`(P R) (R^{-1} Q) = P Q` in the free group. -/
 theorem mk_append_mul_mk_invRev_append (P Q R : List (α × Bool)) :
     mk (P ++ R) * mk (invRev R ++ Q) = mk (P ++ Q) := by
   simp only [← mul_mk, ← inv_mk, mul_assoc, mul_inv_cancel_left]
 
-/-! ### Joining reduced words by a letter -/
+/-! # Joining reduced words by a letter -/
 
 private theorem isReduced_singleton_append_append_singleton {l : List (α × Bool)} {s : α × Bool}
     (hl : IsReduced l) (h₁ : (s.1, !s.2) ∉ l.head?) (h₂ : (s.1, !s.2) ∉ l.getLast?) :
@@ -972,8 +988,8 @@ private theorem isReduced_singleton_append_append_singleton {l : List (α × Boo
       exact h₂ hx
     · simp_all
 
-/-- Reduced words joined by a letter `s` form a reduced word when none of them begins or ends
-with the formal inverse of `s`. -/
+/-- Reduced words joined by a letter {lean}`s` form a reduced word when none of them begins or ends
+with the formal inverse of {lean}`s`. -/
 theorem isReduced_intercalate {L : List (List (α × Bool))} {s : α × Bool}
     (hL : ∀ l ∈ L, IsReduced l) (hs : ∀ l ∈ L, (s.1, !s.2) ∉ l.head? ∧ (s.1, !s.2) ∉ l.getLast?) :
     IsReduced ([s].intercalate L) := by

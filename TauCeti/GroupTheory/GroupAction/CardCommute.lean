@@ -13,22 +13,25 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.GroupTheory.GroupAction.CardCommute
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class formula with orbit-wise stabilizer orders
 
-Complements to `Mathlib.GroupTheory.GroupAction.CardCommute`. Mathlib's class formula
-`MulAction.card_eq_sum_card_group_div_card_stabilizer` expresses the size of a finite `G`-set as a
-sum over the orbits of `|G| / |G_x|`, with the stabilizer taken at a chosen representative `x` and
-the division in `ℕ`. Since `|G_x|` divides `|G|`, the formula holds equally in any division
-semiring in which `|G|` is nonzero, and there the stabilizer order is best read as the function
-`TauCeti.cardStabilizerOnOrbit` on the orbit space. This is the form in which weighted orbit counts,
-such as the pole-orbit equation for finite rotation groups, are manipulated.
+Complements to {module}`Mathlib.GroupTheory.GroupAction.CardCommute`. Mathlib's class formula
+{name}`MulAction.card_eq_sum_card_group_div_card_stabilizer` expresses the size of a finite $`G`-set
+as a sum over the orbits of $`|G| / |G_x|`, with the stabilizer taken at a chosen representative
+$`x` and the division in $`\mathbb{N}`. Since $`|G_x|` divides $`|G|`, the formula holds equally in
+any division semiring in which $`|G|` is nonzero, and there the stabilizer order is best read as the
+function {name}`TauCeti.cardStabilizerOnOrbit` on the orbit space. This is the form in which
+weighted orbit counts, such as the pole-orbit equation for finite rotation groups, are manipulated.
 
 ## Main results
 
-* `TauCeti.card_eq_finsum_card_group_div_cardStabilizerOnOrbit`: the class formula
-  `|X| = Σ_ω |G| / |G_ω|` in a division semiring in which `|G|` is nonzero.
+* {forward}`TauCeti.card_eq_finsum_card_group_div_cardStabilizerOnOrbit`: the class formula
+  $`|X| = \Sigma_{\omega} |G| / |G_{\omega}|` in a division semiring in which $`|G|` is nonzero.
 -/
 
 public section
@@ -39,10 +42,11 @@ namespace TauCeti
 
 variable (G α : Type*) [Group G] [MulAction G α]
 
-/-- **The class formula**, in a division semiring `𝕜` in which the order of `G` is nonzero: a
-`G`-set `α` has `Σ_ω |G| / |G_ω|` points, the sum running over the orbits `ω` and `|G_ω|` being
-the order of the stabilizer of any point of `ω`. The hypothesis forces `G` to be finite; if `α` is
-infinite, then so is the set of orbits, and both sides are `0`. -/
+/-- *The class formula*, in a division semiring {lean}`𝕜` in which the order of {lean}`G` is
+nonzero: a {lean}`G`-set {lean}`α` has $`\Sigma_{\omega} |G| / |G_{\omega}|` points, the sum running
+over the orbits $`\omega` and $`|G_{\omega}|` being the order of the stabilizer of any point of
+$`\omega`. The hypothesis forces {lean}`G` to be finite; if {lean}`α` is infinite, then so is the
+set of orbits, and both sides are $`0`. -/
 theorem card_eq_finsum_card_group_div_cardStabilizerOnOrbit (𝕜 : Type*) [DivisionSemiring 𝕜]
     [NeZero (Nat.card G : 𝕜)] :
     (Nat.card α : 𝕜) =

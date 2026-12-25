@@ -11,43 +11,47 @@ import Mathlib.GroupTheory.GroupAction.Blocks
 import TauCeti.GroupTheory.GroupAction.FixingSubgroup
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.GroupTheory.GroupAction.Regular.MultipleTransitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal subgroups and stabilizers of several points
 
-Let `G` act on `Ω`, let `T` be a normal subgroup of `G`, and let `s` be a finite set of `k`
-points. Write `T_s` for `fixingSubgroup T s` and `G_s` for `fixingSubgroup G s`. When `G` is
-multiply transitive, `G_s` is transitive or 2-transitive on the points outside `s`, and it
-normalizes `T_s`. This gives three obstructions to multiple transitivity of a group that
-normalizes `T`:
+Let $`G` act on $`\Omega`, let $`T` be a normal subgroup of $`G`, and let $`s` be a finite set of
+$`k` points. Write $`T_s` for $`\operatorname{fixingSubgroup}(T, s)` and $`G_s` for
+$`\operatorname{fixingSubgroup}(G, s)`. When $`G` is multiply transitive, $`G_s` is transitive or
+2-transitive on the points outside $`s`, and it normalizes $`T_s`. This gives three obstructions to
+multiple transitivity of a group that normalizes $`T`:
 
-* if `G` is `(k + 1)`-transitive, then the orbits of `T_s` on the points outside `s` all have the
-  same cardinality;
-* if `Ω` is finite and `G` is faithful and `(k + 2)`-transitive, then a subgroup `Q` of `G_s`
-  that is normalized by `G_s` and regular on the points outside `s` is elementary abelian;
-* if `G` is `(k + 2)`-transitive and `T_s` moves some point, then `T_s` is transitive on the
-  points outside `s`.
+* if $`G` is $`(k + 1)`-transitive, then the orbits of $`T_s` on the points outside $`s` all have
+  the same cardinality;
+* if $`\Omega` is finite and $`G` is faithful and $`(k + 2)`-transitive, then a subgroup $`Q` of
+  $`G_s` that is normalized by $`G_s` and regular on the points outside $`s` is elementary abelian;
+* if $`G` is $`(k + 2)`-transitive and $`T_s` moves some point, then $`T_s` is transitive on the
+  points outside $`s`.
 
-The points outside `s` are the carrier of Mathlib's `SubMulAction.ofFixingSubgroup`, and the
-transitivity of `G_s` on them is `SubMulAction.ofFixingSubgroup.isMultiplyPretransitive`. Inside
-`G_s` the group `T_s` is `T.subgroupOf (fixingSubgroup G s)`, which is normal there: the two have
-the same orbits (`Subgroup.orbit_fixingSubgroup_eq_orbit_subgroupOf`).
+The points outside $`s` are the carrier of Mathlib's {name}`SubMulAction.ofFixingSubgroup`, and the
+transitivity of $`G_s` on them is {name}`SubMulAction.ofFixingSubgroup.isMultiplyPretransitive`.
+Inside $`G_s` the group $`T_s` is {name}`Subgroup.subgroupOf` applied to $`T` and
+{name}`fixingSubgroup` $`G` $`s`, which is normal there: the two have the same orbits
+({forward}`Subgroup.orbit_fixingSubgroup_eq_orbit_subgroupOf`).
 
 ## Main statements
 
-* `Subgroup.orbit_fixingSubgroup_eq_orbit_subgroupOf`: the orbits of `T_s` are the orbits of `T`
-  as a subgroup of `G_s`.
-* `Subgroup.ncard_orbit_fixingSubgroup_eq`: in a `(k + 1)`-transitive group, the orbits of `T_s`
-  outside `s` have equal cardinalities.
-* `Subgroup.exists_prime_pow_eq_one_of_regular_of_le_normalizer`: in a faithful
-  `(k + 2)`-transitive group of finite degree, a subgroup of `G_s` that is normalized by `G_s` and
-  regular outside `s` is elementary abelian.
-* `Subgroup.isPretransitive_ofFixingSubgroup_of_normal`: in a `(k + 2)`-transitive group, if
-  `T_s` moves some point then it is transitive outside `s`.
+* {forward}`Subgroup.orbit_fixingSubgroup_eq_orbit_subgroupOf`: the orbits of $`T_s` are the orbits
+  of $`T` as a subgroup of $`G_s`.
+* {forward}`Subgroup.ncard_orbit_fixingSubgroup_eq`: in a $`(k + 1)`-transitive group, the orbits of
+  $`T_s` outside $`s` have equal cardinalities.
+* {forward}`Subgroup.exists_prime_pow_eq_one_of_regular_of_le_normalizer`: in a faithful
+  $`(k + 2)`-transitive group of finite degree, a subgroup of $`G_s` that is normalized by $`G_s`
+  and regular outside $`s` is elementary abelian.
+* {forward}`Subgroup.isPretransitive_ofFixingSubgroup_of_normal`: in a $`(k + 2)`-transitive group,
+  if $`T_s` moves some point then it is transitive outside $`s`.
 
 ## References
 
-* P. J. Cameron, *Notes on classical groups*, §2.3, p. 20: a 2-transitive group is primitive, and
+* P. J. Cameron, _Notes on classical groups_, §2.3, p. 20: a 2-transitive group is primitive, and
   a nontrivial normal subgroup of a faithful primitive group is transitive (proof of
   Theorem 2.7).
 -/
@@ -62,18 +66,18 @@ open SubMulAction
 
 variable {G Ω : Type*} [Group G] [MulAction G Ω]
 
-/-- The orbits of the subgroup `fixingSubgroup T s` of `T` are the orbits of `T` seen as a
-subgroup of `fixingSubgroup G s`: both groups consist of the elements of `T` that fix `s`
-pointwise. -/
-@[to_additive /-- The orbits of the additive subgroup `fixingAddSubgroup T s` of `T` are the
-orbits of `T` seen as an additive subgroup of `fixingAddSubgroup G s`. -/]
+/-- The orbits of the subgroup {lean}`fixingSubgroup T s` of {lean}`T` are the orbits of {lean}`T`
+seen as a subgroup of {lean}`fixingSubgroup G s`: both groups consist of the elements of {lean}`T`
+that fix {lean}`s` pointwise. -/
+@[to_additive /-- The orbits of the additive subgroup {lean}`fixingAddSubgroup T s` of {lean}`T` are
+the orbits of {lean}`T` seen as an additive subgroup of {lean}`fixingAddSubgroup G s`. -/]
 theorem orbit_fixingSubgroup_eq_orbit_subgroupOf (T : Subgroup G) (s : Set Ω) (a : Ω) :
     orbit (fixingSubgroup T s) a = orbit (T.subgroupOf (fixingSubgroup G s)) a := by
   rw [← TauCeti.fixingSubgroup_subgroupOf, orbit_subgroupOf, orbit_subgroupOf, inf_comm]
 
-/-- **Unequal orbits.** Let `G` be `(k + 1)`-transitive, let `T` be a normal subgroup of `G`, and
-let `s` be a finite set of `k` points. Then the orbits of `fixingSubgroup T s` on the points
-outside `s` all have the same cardinality. -/
+/-- *Unequal orbits.* Let {lean}`G` be $`(k + 1)`-transitive, let {lean}`T` be a normal subgroup of
+{lean}`G`, and let {lean}`s` be a finite set of {lean}`k` points. Then the orbits of
+{lean}`fixingSubgroup T s` on the points outside {lean}`s` all have the same cardinality. -/
 theorem ncard_orbit_fixingSubgroup_eq (T : Subgroup G) [T.Normal] {s : Set Ω} {k : ℕ}
     (hs : s.Finite) (hk : s.ncard = k) [IsMultiplyPretransitive G Ω (k + 1)] {a b : Ω}
     (ha : a ∉ s) (hb : b ∉ s) :
@@ -91,11 +95,11 @@ theorem ncard_orbit_fixingSubgroup_eq (T : Subgroup G) [T.Normal] {s : Set Ω} {
   rw [orbit_fixingSubgroup_eq_orbit_subgroupOf, orbit_fixingSubgroup_eq_orbit_subgroupOf, ← hgab,
     ← smul_orbit_eq_orbit_smul, Set.ncard_smul_set]
 
-/-- **Regular subgroups of stabilizers.** Let `G` act faithfully and `(k + 2)`-transitively on a
-finite type `Ω`, and let `s` be a set of `k` points. Let `Q` be a subgroup of
-`fixingSubgroup G s` that is normalized by `fixingSubgroup G s` and regular on the points outside
-`s`. Then `Q` is elementary abelian: it is commutative and there is a prime `p` with `x ^ p = 1`
-for all `x : Q`. -/
+/-- *Regular subgroups of stabilizers.* Let {lean}`G` act faithfully and $`(k + 2)`-transitively on
+a finite type {lean}`Ω`, and let {lean}`s` be a set of {lean}`k` points. Let {lean}`Q` be a subgroup
+of {lean}`fixingSubgroup G s` that is normalized by {lean}`fixingSubgroup G s` and regular on the
+points outside {lean}`s`. Then {lean}`Q` is elementary abelian: it is commutative and there is a
+prime $`p` with $`x^p = 1` for all $`x : Q`. -/
 theorem exists_prime_pow_eq_one_of_regular_of_le_normalizer [Finite Ω] [FaithfulSMul G Ω]
     {s : Set Ω} {k : ℕ} (hk : s.ncard = k) [IsMultiplyPretransitive G Ω (k + 2)]
     (Q : Subgroup G) (hQ : Q ≤ fixingSubgroup G s)
@@ -136,9 +140,10 @@ theorem exists_prime_pow_eq_one_of_regular_of_le_normalizer [Finite Ω] [Faithfu
   refine ⟨e.isMulCommutative.mp hc, p, hp, fun x ↦ ?_⟩
   simpa only [map_pow, map_one, MulEquiv.apply_symm_apply] using congrArg e (hpN (e.symm x))
 
-/-- **Transitive stabilizers.** Let `G` be `(k + 2)`-transitive, let `T` be a normal subgroup of
-`G`, and let `s` be a finite set of `k` points. If `fixingSubgroup T s` moves some point, then it
-is transitive on the points outside `s`. The action of `G` need not be faithful. -/
+/-- *Transitive stabilizers.* Let {lean}`G` be $`(k + 2)`-transitive, let {lean}`T` be a normal
+subgroup of {lean}`G`, and let {lean}`s` be a finite set of {lean}`k` points. If
+{lean}`fixingSubgroup T s` moves some point, then it is transitive on the points outside {lean}`s`.
+The action of {lean}`G` need not be faithful. -/
 theorem isPretransitive_ofFixingSubgroup_of_normal (T : Subgroup G) [T.Normal] {s : Set Ω}
     {k : ℕ} (hs : s.Finite) (hk : s.ncard = k) [IsMultiplyPretransitive G Ω (k + 2)]
     (hT : fixedPoints (fixingSubgroup T s) Ω ≠ Set.univ) :

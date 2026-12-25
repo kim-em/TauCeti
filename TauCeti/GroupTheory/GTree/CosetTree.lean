@@ -11,41 +11,44 @@ public import TauCeti.Data.Rat.ZMultiples
 public import Mathlib.Algebra.Group.Action.Sigma
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coset tree of an increasing union of subgroups
 
-Let `G` be the union of an increasing sequence of subgroups `H 0 ≤ H 1 ≤ ⋯`. Serre's coset tree
-has the cosets `g H n` of all the `H n` as vertices, and an edge joining `g H n` to
-`g H (n + 1)` for every `g` and `n`. The group `G` acts on it by left translation, without
-inversions, and the stabilizer of the vertex `a H n` is the conjugate `a (H n) a⁻¹`. Hence every
-element of `G` is elliptic, while `G` fixes a vertex only if some `H n` is all of `G`.
+Let $`G` be the union of an increasing sequence of subgroups $`H 0 \le H 1 \le \cdots`. Serre's
+coset tree has the cosets $`g H(n)` of all the $`H(n)` as vertices, and an edge joining $`g H(n)` to
+$`g H(n + 1)` for every $`g` and $`n`. The group $`G` acts on it by left translation, without
+inversions, and the stabilizer of the vertex $`a H(n)` is the conjugate $`a H(n) a^{-1}`. Hence
+every element of $`G` is elliptic, while $`G` fixes a vertex only if some $`H(n)` is all of $`G`.
 
-Applied to the subgroups `(1 / n!) ℤ` of the additive group of the rational numbers, this gives
-an action on a tree in which every element is elliptic and there is no global fixed point. So the
-theorem that a finitely generated group of elliptic automorphisms of a tree fixes a vertex
-(`TauCeti.GTree.IsEllipticSubgroup.of_fg`) fails without finite generation. In the trichotomy of
-Guirardel and Levitt for a group acting on a tree, this is the third case: an infinitely
-generated group fixing an end and no vertex.
+Applied to the subgroups $`(1 / n!) \mathbb{Z}` of the additive group of the rational numbers, this
+gives an action on a tree in which every element is elliptic and there is no global fixed point. So
+the theorem that a finitely generated group of elliptic automorphisms of a tree fixes a vertex
+({name (scope := "TauCeti.GroupTheory.GTree.FixedPoint")}`TauCeti.GTree.IsEllipticSubgroup.of_fg`)
+fails without finite generation. In the trichotomy of Guirardel and Levitt for a group acting on a
+tree, this is the third case: an infinitely generated group fixing an end and no vertex.
 
 ## Main declarations
 
-* `TauCeti.GTree.cosetTree`: the coset tree of an increasing union of subgroups.
-* `TauCeti.GTree.cosetTreeVertexEquiv`, `TauCeti.GTree.stabilizer_cosetTreeVertexEquiv_symm`:
-  its vertices and their stabilizers.
-* `TauCeti.GTree.cosetTreeDartEquiv`, `TauCeti.GTree.cosetTreeVertexEquiv_src`,
-  `TauCeti.GTree.stabilizer_cosetTreeDartEquiv_symm`: its darts, their endpoints and their
+* {forward}`TauCeti.GTree.cosetTree`: the coset tree of an increasing union of subgroups.
+* {forward}`TauCeti.GTree.cosetTreeVertexEquiv`,
+  {forward}`TauCeti.GTree.stabilizer_cosetTreeVertexEquiv_symm`: its vertices and their stabilizers.
+* {forward}`TauCeti.GTree.cosetTreeDartEquiv`, {forward}`TauCeti.GTree.cosetTreeVertexEquiv_src`,
+  {forward}`TauCeti.GTree.stabilizer_cosetTreeDartEquiv_symm`: its darts, their endpoints and their
   stabilizers.
-* `TauCeti.GTree.cosetTree_isElliptic`: every element is elliptic.
-* `TauCeti.GTree.cosetTree_isEllipticSubgroup_top_iff`: the group fixes a vertex exactly when
-  the sequence of subgroups reaches the whole group.
-* `TauCeti.GTree.ratTree`, `TauCeti.GTree.ratTree_isElliptic`,
-  `TauCeti.GTree.not_ratTree_isEllipticSubgroup_top`: the example of the rational numbers.
+* {forward}`TauCeti.GTree.cosetTree_isElliptic`: every element is elliptic.
+* {forward}`TauCeti.GTree.cosetTree_isEllipticSubgroup_top_iff`: the group fixes a vertex exactly
+  when the sequence of subgroups reaches the whole group.
+* {forward}`TauCeti.GTree.ratTree`, {forward}`TauCeti.GTree.ratTree_isElliptic`,
+  {forward}`TauCeti.GTree.not_ratTree_isEllipticSubgroup_top`: the example of the rational numbers.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §6.1, Theorem 15 and its proof, and §6.5.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.1,
+* J.-P. Serre, _Trees_, Chapter I, §6.1, Theorem 15 and its proof, and §6.5.
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.1,
   Proposition 1.1.
 -/
 
@@ -63,7 +66,7 @@ variable {G : Type w} [Group G] (H : ℕ →o Subgroup G)
 
 /-! ### The parent map on cosets -/
 
-/-- The parent of the coset `g H n` is the coset `g H (n + 1)`. -/
+/-- The parent of the coset $`g H(n)` is the coset $`g H(n + 1)`. -/
 def cosetParent (x : Σ n, G ⧸ H n) : Σ n, G ⧸ H n :=
   ⟨x.1 + 1, Subgroup.quotientMapOfLE (H.monotone x.1.le_succ) x.2⟩
 
@@ -76,21 +79,21 @@ theorem cosetParent_def (x : Σ n, G ⧸ H n) :
     cosetParent H ⟨n, (g : G ⧸ H n)⟩ = ⟨n + 1, (g : G ⧸ H (n + 1))⟩ := by
   rw [cosetParent_def, Subgroup.quotientMapOfLE_apply_mk]
 
-/-- The `k`-th iterated parent of the coset `g H n` is the coset `g H (n + k)`. -/
+/-- The {lean}`k`-th iterated parent of the coset $`g H(n)` is the coset $`g H(n + k)`. -/
 @[simp] theorem cosetParent_iterate_mk (k n : ℕ) (g : G) :
     (cosetParent H)^[k] ⟨n, (g : G ⧸ H n)⟩ = ⟨n + k, (g : G ⧸ H (n + k))⟩ := by
   induction k with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', ih, cosetParent_mk, add_assoc]
 
-/-- The parent of the coset `H n` is the coset `H (n + 1)`, where for normal `H n` the coset
-`H n` is the identity of the quotient group. -/
+/-- The parent of the coset {lean}`H n` is the coset {lean}`H (n + 1)`, where for normal {lean}`H n`
+the coset {lean}`H n` is the identity of the quotient group. -/
 @[simp] theorem cosetParent_mk_one_of_normal (n : ℕ) [(H n).Normal] :
     cosetParent H ⟨n, 1⟩ = ⟨n + 1, ((1 : G) : G ⧸ H (n + 1))⟩ := by
   rw [← QuotientGroup.mk_one, cosetParent_mk]
 
-/-- The `k`-th iterated parent of the coset `H n` is the coset `H (n + k)`, where for normal
-`H n` the coset `H n` is the identity of the quotient group. -/
+/-- The {lean}`k`-th iterated parent of the coset {lean}`H n` is the coset {lean}`H (n + k)`, where
+for normal {lean}`H n` the coset {lean}`H n` is the identity of the quotient group. -/
 @[simp] theorem cosetParent_iterate_mk_one_of_normal (k n : ℕ) [(H n).Normal] :
     (cosetParent H)^[k] ⟨n, 1⟩ = ⟨n + k, ((1 : G) : G ⧸ H (n + k))⟩ := by
   rw [← QuotientGroup.mk_one, cosetParent_iterate_mk]
@@ -128,9 +131,9 @@ variable (hH : ∀ g, ∃ n, g ∈ H n)
 
 -- The body is exposed because the compiler needs the vertex and dart types to compile
 -- `cosetTreeVertexEquiv` and `cosetTreeDartEquiv` for importing modules.
-/-- The coset tree of a group `G` which is the union of an increasing sequence of subgroups
-`H n`: the vertices are the cosets `g H n`, an edge joins `g H n` to `g H (n + 1)`, and `G` acts
-by left translation. -/
+/-- The coset tree of a group {lean}`G` which is the union of an increasing sequence of subgroups
+$`H(n)`: the vertices are the cosets $`g H(n)`, an edge joins $`g H(n)` to $`g H(n + 1)`, and
+{lean}`G` acts by left translation. -/
 @[expose] def cosetTree : GTree.{w, w} G where
   toSerreGraph := ofParent (cosetParent H)
   isTree :=
@@ -138,15 +141,15 @@ by left translation. -/
   action := ofParentAction _ (cosetParent_smul H)
   action_smul_ne_rev := ofParentAction_equivE_ne_rev _
 
-/-- The vertices of the coset tree are the cosets of the subgroups `H n`. -/
+/-- The vertices of the coset tree are the cosets of the subgroups $`H(n)`. -/
 def cosetTreeVertexEquiv : (cosetTree H hH).V ≃ Σ n, G ⧸ H n := Equiv.refl _
 
-/-- The darts of the coset tree: `(x, true)` runs from the coset `x` to its parent, and
-`(x, false)` runs back. -/
+/-- The darts of the coset tree: {forward_lean}`(x, true)` runs from the coset $`x` to its parent,
+and {forward_lean}`(x, false)` runs back. -/
 def cosetTreeDartEquiv : (cosetTree H hH).E ≃ (Σ n, G ⧸ H n) × Bool := Equiv.refl _
 
-/-- The dart `(x, true)` of the coset tree starts at the coset `x`, and the dart `(x, false)`
-starts at the parent of `x`. -/
+/-- The dart {forward_lean}`(x, true)` of the coset tree starts at the coset $`x`, and the dart
+{forward_lean}`(x, false)` starts at the parent of $`x`. -/
 @[simp] theorem cosetTreeVertexEquiv_src (e : (cosetTree H hH).E) :
     cosetTreeVertexEquiv H hH ((cosetTree H hH).src e) =
       if (cosetTreeDartEquiv H hH e).2 then (cosetTreeDartEquiv H hH e).1
@@ -157,8 +160,8 @@ starts at the parent of `x`. -/
     cosetTreeDartEquiv H hH ((cosetTree H hH).rev e) =
       ((cosetTreeDartEquiv H hH e).1, !(cosetTreeDartEquiv H hH e).2) := (rfl)
 
-/-- The dart `(x, true)` of the coset tree ends at the parent of the coset `x`, and the dart
-`(x, false)` ends at `x`. -/
+/-- The dart {forward_lean}`(x, true)` of the coset tree ends at the parent of the coset $`x`, and
+the dart {forward_lean}`(x, false)` ends at $`x`. -/
 @[simp] theorem cosetTreeVertexEquiv_tgt (e : (cosetTree H hH).E) :
     cosetTreeVertexEquiv H hH ((cosetTree H hH).tgt e) =
       if (cosetTreeDartEquiv H hH e).2 then cosetParent H (cosetTreeDartEquiv H hH e).1
@@ -187,8 +190,8 @@ starts at the parent of `x`. -/
     (cosetTreeDartEquiv H hH).symm (g • x, d) = g • (cosetTreeDartEquiv H hH).symm (x, d) := by
   rw [Equiv.symm_apply_eq, cosetTreeDartEquiv_smul, Equiv.apply_symm_apply]
 
-/-- An element `g` fixes the vertex `a H n` of the coset tree exactly when `a⁻¹ g a` lies in
-`H n`. -/
+/-- An element {lean}`g` fixes the vertex $`a H(n)` of the coset tree exactly when $`a^{-1} g a`
+lies in {lean}`H n`. -/
 theorem mem_stabilizer_cosetTreeVertexEquiv_symm {g a : G} {n : ℕ} :
     g ∈ stabilizer G ((cosetTreeVertexEquiv H hH).symm ⟨n, (a : G ⧸ H n)⟩) ↔
       a⁻¹ * g * a ∈ H n := by
@@ -196,21 +199,21 @@ theorem mem_stabilizer_cosetTreeVertexEquiv_symm {g a : G} {n : ℕ} :
     cosetTreeVertexEquiv_smul, Equiv.apply_symm_apply, eq_comm]
   simp [QuotientGroup.eq, mul_assoc]
 
-/-- The stabilizer of the vertex `a H n` of the coset tree is the conjugate `a (H n) a⁻¹`. -/
+/-- The stabilizer of the vertex $`a H(n)` of the coset tree is the conjugate $`a H(n) a^{-1}`. -/
 theorem stabilizer_cosetTreeVertexEquiv_symm (n : ℕ) (a : G) :
     stabilizer G ((cosetTreeVertexEquiv H hH).symm ⟨n, (a : G ⧸ H n)⟩) =
       (H n).map (MulAut.conj a).toMonoidHom := by
   ext g
   rw [mem_stabilizer_cosetTreeVertexEquiv_symm, Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
 
-/-- The stabilizer of the vertex `H n` of the coset tree is `H n`. -/
+/-- The stabilizer of the vertex {lean}`H n` of the coset tree is {lean}`H n`. -/
 @[simp] theorem stabilizer_cosetTreeVertexEquiv_symm_one (n : ℕ) :
     stabilizer G ((cosetTreeVertexEquiv H hH).symm ⟨n, ((1 : G) : G ⧸ H n)⟩) = H n := by
   ext g
   rw [mem_stabilizer_cosetTreeVertexEquiv_symm, inv_one, one_mul, mul_one]
 
-/-- The stabilizer of the vertex `H n` of the coset tree is `H n`, where for normal `H n` the
-coset `H n` is the identity of the quotient group. -/
+/-- The stabilizer of the vertex {lean}`H n` of the coset tree is {lean}`H n`, where for normal
+{lean}`H n` the coset {lean}`H n` is the identity of the quotient group. -/
 @[simp] theorem stabilizer_cosetTreeVertexEquiv_symm_one_of_normal (n : ℕ) [(H n).Normal] :
     stabilizer G ((cosetTreeVertexEquiv H hH).symm ⟨n, 1⟩) = H n := by
   rw [← QuotientGroup.mk_one, stabilizer_cosetTreeVertexEquiv_symm_one]
@@ -225,15 +228,15 @@ to. -/
     ← (cosetTreeVertexEquiv H hH).apply_eq_iff_eq]
   simp
 
-/-- The stabilizer of the darts of the coset tree joining `a H n` and `a H (n + 1)` is the
-conjugate `a (H n) a⁻¹`. -/
+/-- The stabilizer of the darts of the coset tree joining $`a H(n)` and $`a H(n + 1)` is the
+conjugate $`a H(n) a^{-1}`. -/
 theorem stabilizer_cosetTreeDartEquiv_symm_mk (n : ℕ) (a : G) (d : Bool) :
     stabilizer G ((cosetTreeDartEquiv H hH).symm (⟨n, (a : G ⧸ H n)⟩, d)) =
       (H n).map (MulAut.conj a).toMonoidHom := by
   rw [stabilizer_cosetTreeDartEquiv_symm, stabilizer_cosetTreeVertexEquiv_symm]
 
-/-- An element `g` fixes the darts of the coset tree joining `a H n` and `a H (n + 1)` exactly
-when `a⁻¹ g a` lies in `H n`. -/
+/-- An element {lean}`g` fixes the darts of the coset tree joining $`a H(n)` and $`a H(n + 1)`
+exactly when $`a^{-1} g a` lies in {lean}`H n`. -/
 theorem mem_stabilizer_cosetTreeDartEquiv_symm {g a : G} {n : ℕ} {d : Bool} :
     g ∈ stabilizer G ((cosetTreeDartEquiv H hH).symm (⟨n, (a : G ⧸ H n)⟩, d)) ↔
       a⁻¹ * g * a ∈ H n := by
@@ -241,8 +244,8 @@ theorem mem_stabilizer_cosetTreeDartEquiv_symm {g a : G} {n : ℕ} {d : Bool} :
 
 variable {H hH}
 
-/-- Every element is elliptic in the coset tree: it fixes the vertex `H n` as soon as it lies in
-`H n`. -/
+/-- Every element is elliptic in the coset tree: it fixes the vertex $`H(n)` as soon as it lies in
+$`H(n)`. -/
 @[simp] theorem cosetTree_isElliptic (g : G) : (cosetTree H hH).IsElliptic g := by
   obtain ⟨n, hn⟩ := hH g
   refine isElliptic_iff.mpr ⟨(cosetTreeVertexEquiv H hH).symm ⟨n, ((1 : G) : G ⧸ H n)⟩,
@@ -250,7 +253,7 @@ variable {H hH}
   rwa [stabilizer_cosetTreeVertexEquiv_symm_one]
 
 /-- A subgroup fixes a vertex of the coset tree exactly when it lies in a conjugate of some
-`H n`. -/
+$`H(n)`. -/
 theorem cosetTree_isEllipticSubgroup_iff {K : Subgroup G} :
     (cosetTree H hH).IsEllipticSubgroup K ↔ ∃ n a, ∀ g ∈ K, a⁻¹ * g * a ∈ H n := by
   rw [isEllipticSubgroup_iff]
@@ -261,7 +264,7 @@ theorem cosetTree_isEllipticSubgroup_iff {K : Subgroup G} :
   induction x using QuotientGroup.induction_on with | _ a
   exact ⟨n, a, fun g hg => (mem_stabilizer_cosetTreeVertexEquiv_symm H hH).mp (hv hg)⟩
 
-/-- The whole group fixes a vertex of the coset tree exactly when some `H n` is the whole
+/-- The whole group fixes a vertex of the coset tree exactly when some $`H(n)` is the whole
 group. -/
 @[simp] theorem cosetTree_isEllipticSubgroup_top_iff :
     (cosetTree H hH).IsEllipticSubgroup ⊤ ↔ ∃ n, H n = ⊤ := by
@@ -272,8 +275,8 @@ group. -/
 
 /-! ### The rational numbers -/
 
-/-- The increasing sequence of the subgroups `(1 / n!) ℤ` of the additive group of the rational
-numbers. -/
+/-- The increasing sequence of the subgroups $`(1 / n!) \mathbb{Z}` of the additive group of the
+rational numbers. -/
 def ratChain : ℕ →o Subgroup (Multiplicative ℚ) where
   toFun n := (AddSubgroup.zmultiples (n.factorial : ℚ)⁻¹).toSubgroup
   monotone' m n h q := by
@@ -284,35 +287,35 @@ def ratChain : ℕ →o Subgroup (Multiplicative ℚ) where
 theorem ratChain_apply (n : ℕ) :
     ratChain n = (AddSubgroup.zmultiples (n.factorial : ℚ)⁻¹).toSubgroup := (rfl)
 
-/-- A rational number lies in `(1 / n!) ℤ` exactly when its denominator divides `n!`. -/
+/-- A rational number lies in $`(1 / n!) \mathbb{Z}` exactly when its denominator divides $`n!`. -/
 theorem mem_ratChain_iff {n : ℕ} {q : Multiplicative ℚ} :
     q ∈ ratChain n ↔ q.toAdd.den ∣ n.factorial := by
   rw [ratChain_apply, Multiplicative.mem_toSubgroup,
     Rat.mem_zmultiples_inv_natCast_iff n.factorial_ne_zero]
 
-/-- Every rational number lies in some `(1 / n!) ℤ`. -/
+/-- Every rational number lies in some $`(1 / n!) \mathbb{Z}`. -/
 theorem exists_mem_ratChain (q : Multiplicative ℚ) : ∃ n, q ∈ ratChain n :=
   ⟨q.toAdd.den, mem_ratChain_iff.mpr (Nat.dvd_factorial q.toAdd.den_pos le_rfl)⟩
 
-/-- No `(1 / n!) ℤ` contains every rational number: it misses `1 / (n! + 1)`. -/
+/-- No $`(1 / n!) \mathbb{Z}` contains every rational number: it misses $`1 / (n! + 1)`. -/
 @[simp] theorem ratChain_ne_top (n : ℕ) : ratChain n ≠ ⊤ := fun h => by
   have := mem_ratChain_iff.mp (h ▸ Subgroup.mem_top (Multiplicative.ofAdd
     ((n.factorial + 1 : ℕ) : ℚ)⁻¹))
   rw [toAdd_ofAdd, Rat.inv_natCast_den_of_pos n.factorial.succ_pos] at this
   exact absurd (Nat.le_of_dvd n.factorial_pos this) (by omega)
 
-/-- The coset tree of the rational numbers, the union of the subgroups `(1 / n!) ℤ`. -/
+/-- The coset tree of the rational numbers, the union of the subgroups $`(1 / n!) \mathbb{Z}`. -/
 def ratTree : GTree.{0, 0} (Multiplicative ℚ) :=
   cosetTree ratChain exists_mem_ratChain
 
 theorem ratTree_def : ratTree = cosetTree ratChain exists_mem_ratChain := (rfl)
 
-/-- Every rational number acts on the tree `ratTree` as an elliptic automorphism. -/
+/-- Every rational number acts on the tree {name}`ratTree` as an elliptic automorphism. -/
 @[simp] theorem ratTree_isElliptic (q : Multiplicative ℚ) : ratTree.IsElliptic q :=
   cosetTree_isElliptic q
 
-/-- The rational numbers have no global fixed point in the tree `ratTree`, although each of them
-is elliptic. -/
+/-- The rational numbers have no global fixed point in the tree {name}`ratTree`, although each of
+them is elliptic. -/
 @[simp] theorem not_ratTree_isEllipticSubgroup_top : ¬ratTree.IsEllipticSubgroup ⊤ := fun h =>
   let ⟨n, hn⟩ := cosetTree_isEllipticSubgroup_top_iff.mp h
   ratChain_ne_top n hn

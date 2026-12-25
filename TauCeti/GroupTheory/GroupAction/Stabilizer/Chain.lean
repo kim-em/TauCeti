@@ -7,58 +7,65 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 public import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizer chains
 
-Let a group `G` act on `α`, let `H` be a subgroup of `G` and let `b 0, b 1, …` be points of `α`.
-The *stabilizer chain* of `H` along these points is the descending sequence of subgroups
-`H.stabilizerChain b i`, the elements of `H` fixing each of `b 0, …, b (i - 1)`; each member is
-the stabilizer of `b i` in the previous one. Its *basic orbits* are the orbits
-`orbit (H.stabilizerChain b i) (b i)`, and the points `b 0, …, b (k - 1)` form a *base* when the
-`k`-th member is trivial.
+Let a group $`G` act on $`\alpha`, let $`H` be a subgroup of $`G` and let $`b 0, b 1, \ldots` be
+points of $`\alpha`. The _stabilizer chain_ of $`H` along these points is the descending sequence of
+subgroups {forward}`Subgroup.stabilizerChain` of $`H` along $`b` at $`i`, the elements of $`H`
+fixing each of $`b 0, \ldots, b (i - 1)`; each member is the stabilizer of $`b(i)` in the previous
+one. Its _basic orbits_ are the orbits
+$`\operatorname{orbit}(\operatorname{stabilizerChain}(H, b, i), b(i))`, and the points
+$`b 0, \ldots, b (k - 1)` form a _base_ when the $`k`-th member is trivial.
 
-These are the two basic facts that make a stabilizer chain a description of `H`:
+These are the two basic facts that make a stabilizer chain a description of $`H`:
 
-* the order formula: `Nat.card H` is the product of the first `k` basic-orbit lengths times
-  `Nat.card (H.stabilizerChain b k)`, and the product of the basic-orbit lengths when the points
-  form a base. Neither side needs a finiteness hypothesis: when `H` is infinite both are `0`.
-* the membership criterion by sifting: if `R i` is a subset of the `i`-th member whose images of
-  `b i` exhaust the `i`-th basic orbit, then `g ∈ H` exactly when one can choose successively
-  `r i ∈ R i` sending `b i` to the image of `b i` under the residue
-  `(r 0 * ⋯ * r (i - 1))⁻¹ * g`, with final residue in the `k`-th member. Every admissible choice
-  ends in the `k`-th member when `g ∈ H`, so a single sift decides membership; over a base the
-  final condition reads `g = r 0 * ⋯ * r (k - 1)`.
+* the order formula: {forward_lean}`Nat.card H` is the product of the first $`k` basic-orbit lengths
+  times $`\operatorname{Nat.card}(\operatorname{stabilizerChain}(H, b, k))`, and the product of
+  the basic-orbit lengths when the points form a base. Neither side needs a finiteness hypothesis:
+  when $`H` is infinite both are $`0`.
+* the membership criterion by sifting: if $`R(i)` is a subset of the $`i`-th member whose images of
+  $`b(i)` exhaust the $`i`-th basic orbit, then $`g \in H` exactly when one can choose successively
+  $`r i \in R i` sending $`b(i)` to the image of $`b(i)` under the residue
+  $`(r(0) \cdot \cdots \cdot r(i - 1))^{-1} \cdot g`, with final residue in the $`k`-th member.
+  Every admissible choice ends in the $`k`-th member when $`g \in H`, so a single sift decides
+  membership; over a base the final condition reads $`g = r(0) \cdot \cdots \cdot r(k - 1)`.
 
-For a `k`-transitive action and points `b 0, …, b (k - 1)` that are distinct, the basic orbits
-are as large as possible: the `i`-th one is the complement of `{b 0, …, b (i - 1)}`, of size
-`Nat.card α - i`. Conversely, a subgroup whose first `k` basic orbits are these complements is
-`k`-transitive, which reads multiple transitivity off a stabilizer chain.
+For a $`k`-transitive action and points $`b 0, \ldots, b (k - 1)` that are distinct, the basic
+orbits are as large as possible: the $`i`-th one is the complement of $`\{b(0), \ldots, b(i - 1)\}`,
+of size {forward_lean}`Nat.card α - i`. Conversely, a subgroup whose first $`k` basic orbits are
+these complements is $`k`-transitive, which reads multiple transitivity off a stabilizer chain.
 
-Applied to a subgroup of `Equiv.Perm (Fin n)`, these reduce the order of a permutation group and
-membership in it to computations of orbits of explicit permutations.
+Applied to a subgroup of {forward_lean}`Equiv.Perm (Fin n)`, these reduce the order of a permutation
+group and membership in it to computations of orbits of explicit permutations.
 
 ## Main declarations
 
-* `Subgroup.stabilizerChain`: the stabilizer chain of a subgroup along a sequence of points.
-* `Subgroup.eq_of_forall_smul_eq_of_stabilizerChain_eq_bot`: over a base, an element of the
+* {forward}`Subgroup.stabilizerChain`: the stabilizer chain of a subgroup along a sequence of
+  points.
+* {forward}`Subgroup.eq_of_forall_smul_eq_of_stabilizerChain_eq_bot`: over a base, an element of the
   subgroup is determined by its values at the base points.
-* `Subgroup.prod_ncard_orbit_mul_card_stabilizerChain`: the stabilizer-chain order formula.
-* `Subgroup.prod_ncard_orbit_stabilizerChain_eq_card`: the order formula along a base.
-* `Subgroup.mem_iff_inv_mul_mem_stabilizerChain`: any sift decides membership.
-* `Subgroup.mem_iff_exists_inv_mul_mem_stabilizerChain`: the membership criterion.
-* `Subgroup.mem_iff_exists_prod_eq`: the membership criterion along a base.
-* `Subgroup.orbit_stabilizerChain_eq_compl`, `Subgroup.ncard_orbit_stabilizerChain`: the basic
-  orbits of distinct points under a multiply transitive subgroup.
-* `Subgroup.isMultiplyPretransitive_of_compl_subset_orbit_stabilizerChain`,
-  `Subgroup.isMultiplyPretransitive_iff_orbit_stabilizerChain_eq_compl`: conversely, a subgroup
-  whose first `k` basic orbits are as large as possible is `k`-transitive.
+* {forward}`Subgroup.prod_ncard_orbit_mul_card_stabilizerChain`: the stabilizer-chain order formula.
+* {forward}`Subgroup.prod_ncard_orbit_stabilizerChain_eq_card`: the order formula along a base.
+* {forward}`Subgroup.mem_iff_inv_mul_mem_stabilizerChain`: any sift decides membership.
+* {forward}`Subgroup.mem_iff_exists_inv_mul_mem_stabilizerChain`: the membership criterion.
+* {forward}`Subgroup.mem_iff_exists_prod_eq`: the membership criterion along a base.
+* {forward}`Subgroup.orbit_stabilizerChain_eq_compl`,
+  {forward}`Subgroup.ncard_orbit_stabilizerChain`: the basic orbits of distinct points under a
+  multiply transitive subgroup.
+* {forward}`Subgroup.isMultiplyPretransitive_of_compl_subset_orbit_stabilizerChain`,
+  {forward}`Subgroup.isMultiplyPretransitive_iff_orbit_stabilizerChain_eq_compl`: conversely, a
+  subgroup whose first $`k` basic orbits are as large as possible is $`k`-transitive.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.4, Theorem 1.4A.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152, Cambridge
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152, Cambridge
   University Press, 2003, §4.1.
 -/
 
@@ -70,8 +77,8 @@ namespace Subgroup
 
 variable {G α : Type*} [Group G] [MulAction G α]
 
-/-- The stabilizer chain of `H` along the points `b 0, b 1, …`: its `i`-th member consists of the
-elements of `H` that fix each of `b 0, …, b (i - 1)`. -/
+/-- The stabilizer chain of {lean}`H` along the points $`b 0, b 1, \ldots`: its {lean}`i`-th member
+consists of the elements of {lean}`H` that fix each of $`b 0, \ldots, b (i - 1)`. -/
 def stabilizerChain (H : Subgroup G) (b : ℕ → α) (i : ℕ) : Subgroup G :=
   H ⊓ fixingSubgroup G (b '' Set.Iio i)
 
@@ -122,8 +129,8 @@ theorem stabilizerChain_mono {H K : Subgroup G} (b : ℕ → α) (h : H ≤ K) (
     H.stabilizerChain b i ≤ K.stabilizerChain b i :=
   inf_le_inf_right _ h
 
-/-- Over a base, an element of `H` is determined by its values at the base points: two elements
-of `H` that agree at each of `b 0, …, b (k - 1)` are equal. -/
+/-- Over a base, an element of {lean}`H` is determined by its values at the base points: two
+elements of {lean}`H` that agree at each of $`b 0, \ldots, b (k - 1)` are equal. -/
 theorem eq_of_forall_smul_eq_of_stabilizerChain_eq_bot {k : ℕ}
     (hk : H.stabilizerChain b k = ⊥) {g h : G} (hg : g ∈ H) (hh : h ∈ H)
     (hgh : ∀ j < k, g • b j = h • b j) : g = h := by
@@ -135,17 +142,17 @@ theorem eq_of_forall_smul_eq_of_stabilizerChain_eq_bot {k : ℕ}
 
 /-! ### The order formula -/
 
-/-- **Orbit–stabilizer along a stabilizer chain.** The order of the `i`-th member of the chain is
-the length of the `i`-th basic orbit times the order of the next member. -/
+/-- *Orbit–stabilizer along a stabilizer chain.* The order of the {lean}`i`-th member of the chain
+is the length of the {lean}`i`-th basic orbit times the order of the next member. -/
 theorem ncard_orbit_mul_card_stabilizerChain_succ (i : ℕ) :
     (orbit (H.stabilizerChain b i) (b i)).ncard * Nat.card (H.stabilizerChain b (i + 1)) =
       Nat.card (H.stabilizerChain b i) := by
   have h := relIndex_mul_card (stabilizer G (b i)) (H.stabilizerChain b i)
   rwa [relIndex, stabilizer_subgroupOf, index_stabilizer, inf_comm, ← stabilizerChain_succ] at h
 
-/-- **The stabilizer-chain order formula.** The order of `H` is the product of the lengths of the
-first `k` basic orbits times the order of the `k`-th member of the chain. No finiteness is
-needed: when `H` is infinite, both sides are `0`. -/
+/-- *The stabilizer-chain order formula.* The order of {lean}`H` is the product of the lengths of
+the first {lean}`k` basic orbits times the order of the {lean}`k`-th member of the chain. No
+finiteness is needed: when {lean}`H` is infinite, both sides are $`0`. -/
 theorem prod_ncard_orbit_mul_card_stabilizerChain (k : ℕ) :
     (∏ i ∈ Finset.range k, (orbit (H.stabilizerChain b i) (b i)).ncard) *
         Nat.card (H.stabilizerChain b k) = Nat.card H := by
@@ -154,9 +161,9 @@ theorem prod_ncard_orbit_mul_card_stabilizerChain (k : ℕ) :
   | succ k ih =>
     rw [Finset.prod_range_succ, mul_assoc, ncard_orbit_mul_card_stabilizerChain_succ, ih]
 
-/-- **The order formula along a base.** If no element of `H` other than `1` fixes all of
-`b 0, …, b (k - 1)`, the order of `H` is the product of the lengths of the first `k` basic
-orbits. -/
+/-- *The order formula along a base.* If no element of {lean}`H` other than $`1` fixes all of
+$`b 0, \ldots, b (k - 1)`, the order of {lean}`H` is the product of the lengths of the first
+{lean}`k` basic orbits. -/
 theorem prod_ncard_orbit_stabilizerChain_eq_card {k : ℕ} (hk : H.stabilizerChain b k = ⊥) :
     ∏ i ∈ Finset.range k, (orbit (H.stabilizerChain b i) (b i)).ncard = Nat.card H := by
   simpa [hk] using H.prod_ncard_orbit_mul_card_stabilizerChain b k
@@ -165,8 +172,9 @@ theorem prod_ncard_orbit_stabilizerChain_eq_card {k : ℕ} (hk : H.stabilizerCha
 
 variable {H b}
 
-/-- **The sifting step.** If `r` lies in the `i`-th member of the chain and sends `b i` where `h`
-does, then `r⁻¹ * h` lies in the next member exactly when `h` lies in the `i`-th member. -/
+/-- *The sifting step.* If {lean}`r` lies in the {lean}`i`-th member of the chain and sends
+{lean}`b i` where {lean}`h` does, then $`r^{-1} \cdot h` lies in the next member exactly when
+{lean}`h` lies in the {lean}`i`-th member. -/
 theorem inv_mul_mem_stabilizerChain_succ_iff {i : ℕ} {r h : G}
     (hr : r ∈ H.stabilizerChain b i) (hrh : r • b i = h • b i) :
     r⁻¹ * h ∈ H.stabilizerChain b (i + 1) ↔ h ∈ H.stabilizerChain b i := by
@@ -174,10 +182,10 @@ theorem inv_mul_mem_stabilizerChain_succ_iff {i : ℕ} {r h : G}
     and_iff_left rfl]
   exact ⟨fun hh ↦ by simpa using mul_mem hr hh, fun hh ↦ mul_mem (inv_mem hr) hh⟩
 
-/-- **A sift decides membership.** Let `r 0, …, r (k - 1)` be chosen successively, `r i` in the
-`i`-th member of the chain and sending `b i` to the image of `b i` under the residue
-`(r 0 * ⋯ * r (i - 1))⁻¹ * g`. Then `g ∈ H` exactly when the final residue
-`(r 0 * ⋯ * r (k - 1))⁻¹ * g` lies in the `k`-th member. -/
+/-- *A sift decides membership.* Let $`r 0, \ldots, r (k - 1)` be chosen successively, $`r(i)` in
+the $`i`-th member of the chain and sending $`b(i)` to the image of $`b(i)` under the residue
+$`(r(0) \cdot \cdots \cdot r(i - 1))^{-1} \cdot g`. Then $`g \in H` exactly when the final residue
+$`(r(0) \cdot \cdots \cdot r(k - 1))^{-1} \cdot g` lies in the {lean}`k`-th member. -/
 theorem mem_iff_inv_mul_mem_stabilizerChain {k : ℕ} {r : ℕ → G} {g : G}
     (hr : ∀ i < k, r i ∈ H.stabilizerChain b i ∧
       r i • b i = ((List.range i).map r).prod⁻¹ • g • b i) :
@@ -189,8 +197,8 @@ theorem mem_iff_inv_mul_mem_stabilizerChain {k : ℕ} {r : ℕ → G} {g : G}
     rw [ih fun i hi ↦ hr i (hi.trans k.lt_succ_self), List.prod_range_succ, mul_inv_rev, mul_assoc,
       inv_mul_mem_stabilizerChain_succ_iff hrk (by rw [hrkb, mul_smul])]
 
-/-- If `g ∈ H` and each `R i` is a subset of the `i`-th member of the chain whose images of `b i`
-exhaust the `i`-th basic orbit, then a sift of `g` through the `R i` exists. -/
+/-- If $`g \in H` and each $`R(i)` is a subset of the $`i`-th member of the chain whose images of
+$`b(i)` exhaust the $`i`-th basic orbit, then a sift of {lean}`g` through the $`R(i)` exists. -/
 private theorem exists_sift {k : ℕ} {R : ℕ → Set G}
     (hRle : ∀ i < k, R i ⊆ H.stabilizerChain b i)
     (hRorbit : ∀ i < k, orbit (H.stabilizerChain b i) (b i) ⊆ (· • b i) '' R i)
@@ -216,10 +224,11 @@ private theorem exists_sift {k : ℕ} {R : ℕ → Set G}
     · rw [Function.update_self, hprefix i le_rfl, ← mul_smul]
       exact ⟨hs, hsb⟩
 
-/-- **The membership criterion along a stabilizer chain.** Let each `R i`, `i < k`, be a subset of
-the `i`-th member of the chain whose images of `b i` exhaust the `i`-th basic orbit. Then `g ∈ H`
-exactly when there are `r i ∈ R i` with `r i • b i = (r 0 * ⋯ * r (i - 1))⁻¹ • g • b i` for every
-`i < k` and with `(r 0 * ⋯ * r (k - 1))⁻¹ * g` in the `k`-th member. -/
+/-- *The membership criterion along a stabilizer chain.* Let each $`R(i)`, $`i < k`, be a subset of
+the $`i`-th member of the chain whose images of $`b(i)` exhaust the $`i`-th basic orbit. Then
+$`g \in H` exactly when there are $`r i \in R i` with
+$`r(i) \bullet b(i) = (r(0) \cdot \cdots \cdot r(i - 1))^{-1} \bullet g \bullet b(i)` for every
+$`i < k` and with $`(r(0) \cdot \cdots \cdot r(k - 1))^{-1} \cdot g` in the {lean}`k`-th member. -/
 theorem mem_iff_exists_inv_mul_mem_stabilizerChain {k : ℕ} {R : ℕ → Set G}
     (hRle : ∀ i < k, R i ⊆ H.stabilizerChain b i)
     (hRorbit : ∀ i < k, orbit (H.stabilizerChain b i) (b i) ⊆ (· • b i) '' R i) {g : G} :
@@ -233,11 +242,12 @@ theorem mem_iff_exists_inv_mul_mem_stabilizerChain {k : ℕ} {R : ℕ → Set G}
   · exact (mem_iff_inv_mul_mem_stabilizerChain fun i hi ↦
       ⟨hRle i hi (hr i hi).1, (hr i hi).2⟩).2 hres
 
-/-- **The membership criterion along a base.** If no element of `H` other than `1` fixes all of
-`b 0, …, b (k - 1)`, and each `R i`, `i < k`, is a subset of the `i`-th member of the chain whose
-images of `b i` exhaust the `i`-th basic orbit, then `g ∈ H` exactly when
-`g = r 0 * ⋯ * r (k - 1)` for some `r i ∈ R i` with
-`r i • b i = (r 0 * ⋯ * r (i - 1))⁻¹ • g • b i` for every `i < k`. -/
+/-- *The membership criterion along a base.* If no element of {lean}`H` other than $`1` fixes all of
+$`b 0, \ldots, b (k - 1)`, and each $`R(i)`, $`i < k`, is a subset of the $`i`-th member of the
+chain whose images of $`b(i)` exhaust the $`i`-th basic orbit, then $`g \in H` exactly when
+$`g = r(0) \cdot \cdots \cdot r(k - 1)` for some $`r i \in R i` with
+$`r(i) \bullet b(i) = (r(0) \cdot \cdots \cdot r(i - 1))^{-1} \bullet g \bullet b(i)` for every
+$`i < k`. -/
 theorem mem_iff_exists_prod_eq {k : ℕ} (hk : H.stabilizerChain b k = ⊥) {R : ℕ → Set G}
     (hRle : ∀ i < k, R i ⊆ H.stabilizerChain b i)
     (hRorbit : ∀ i < k, orbit (H.stabilizerChain b i) (b i) ⊆ (· • b i) '' R i) {g : G} :
@@ -248,8 +258,9 @@ theorem mem_iff_exists_prod_eq {k : ℕ} (hk : H.stabilizerChain b k = ⊥) {R :
 
 /-! ### Basic orbits of a multiply transitive subgroup -/
 
-/-- For a `k`-transitive subgroup `H` and points `b 0, …, b (k - 1)` that are distinct, the
-`i`-th basic orbit, for `i < k`, is the complement of the set of earlier points. -/
+/-- For a {lean}`k`-transitive subgroup {lean}`H` and points $`b 0, \ldots, b (k - 1)` that are
+distinct, the {lean}`i`-th basic orbit, for $`i < k`, is the complement of the set of earlier
+points. -/
 theorem orbit_stabilizerChain_eq_compl {k : ℕ} [IsMultiplyPretransitive H α k]
     (hb : Set.InjOn b (Set.Iio k)) {i : ℕ} (hi : i < k) :
     orbit (H.stabilizerChain b i) (b i) = (b '' Set.Iio i)ᶜ := by
@@ -286,9 +297,10 @@ theorem orbit_stabilizerChain_eq_compl {k : ℕ} [IsMultiplyPretransitive H α k
       rwa [SubMulAction.val_smul_of_tower, Subgroup.smul_def, Subgroup.smul_def] at h
     exact mem_orbit_iff.mpr ⟨⟨_, hgi⟩, by rw [Subgroup.smul_def]; exact hgy⟩
 
-/-- For a `k`-transitive subgroup `H` and points `b 0, …, b (k - 1)` that are distinct, the
-`i`-th basic orbit, for `i < k`, has `Nat.card α - i` points, so the first `k` basic orbits have
-lengths `n, n - 1, …, n - k + 1` where `n = Nat.card α`. -/
+/-- For a {lean}`k`-transitive subgroup {lean}`H` and points $`b 0, \ldots, b (k - 1)` that are
+distinct, the {lean}`i`-th basic orbit, for $`i < k`, has {lean}`Nat.card α - i` points, so the
+first {lean}`k` basic orbits have lengths $`n, n - 1, \ldots, n - k + 1` where
+{forward_lean}`n = Nat.card α`. -/
 theorem ncard_orbit_stabilizerChain {k : ℕ} [IsMultiplyPretransitive H α k]
     (hb : Set.InjOn b (Set.Iio k)) {i : ℕ} (hi : i < k) :
     (orbit (H.stabilizerChain b i) (b i)).ncard = Nat.card α - i := by
@@ -298,9 +310,9 @@ theorem ncard_orbit_stabilizerChain {k : ℕ} [IsMultiplyPretransitive H α k]
 
 /-! ### Multiple transitivity from the basic orbits -/
 
-/-- If, for each `i < k`, the `i`-th basic orbit of `H` contains every point other than
-`b 0, …, b (i - 1)`, then any `k` distinct points `x 0, …, x (k - 1)` are the images of
-`b 0, …, b (k - 1)` under a single element of `H`. -/
+/-- If, for each $`i < k`, the $`i`-th basic orbit of {lean}`H` contains every point other than
+$`b 0, \ldots, b (i - 1)`, then any {lean}`k` distinct points $`x 0, \ldots, x (k - 1)` are the
+images of $`b 0, \ldots, b (k - 1)` under a single element of {lean}`H`. -/
 theorem exists_mem_forall_smul_eq_of_compl_subset_orbit_stabilizerChain {k : ℕ}
     (h : ∀ i < k, (b '' Set.Iio i)ᶜ ⊆ orbit (H.stabilizerChain b i) (b i))
     {x : Fin k → α} (hx : Function.Injective x) :
@@ -324,10 +336,10 @@ theorem exists_mem_forall_smul_eq_of_compl_subset_orbit_stabilizerChain {k : ℕ
     | last => rw [Fin.val_last, mul_smul, hrk, smul_inv_smul]
     | cast i => rw [Fin.val_castSucc, mul_smul, hrfix i i.isLt, hgx i, Function.comp_apply]
 
-/-- **A subgroup whose first `k` basic orbits are as large as possible is `k`-transitive**: if,
-for each `i < k`, the `i`-th basic orbit of `H` contains every point other than
-`b 0, …, b (i - 1)`, then `H` acts `k`-transitively. This is the converse of
-`Subgroup.orbit_stabilizerChain_eq_compl`. -/
+/-- *A subgroup whose first {lean}`k` basic orbits are as large as possible is
+{lean}`k`-transitive*: if, for each $`i < k`, the $`i`-th basic orbit of {lean}`H` contains every
+point other than $`b 0, \ldots, b (i - 1)`, then {lean}`H` acts {lean}`k`-transitively. This is the
+converse of {name}`Subgroup.orbit_stabilizerChain_eq_compl`. -/
 theorem isMultiplyPretransitive_of_compl_subset_orbit_stabilizerChain {k : ℕ}
     (h : ∀ i < k, (b '' Set.Iio i)ᶜ ⊆ orbit (H.stabilizerChain b i) (b i)) :
     IsMultiplyPretransitive H α k := by
@@ -341,9 +353,9 @@ theorem isMultiplyPretransitive_of_compl_subset_orbit_stabilizerChain {k : ℕ}
   ext i
   rw [smul_apply, Subgroup.mk_smul, ← hgx i, mul_smul, inv_smul_smul, hgy i]
 
-/-- **Multiple transitivity in terms of the basic orbits**: for points `b 0, …, b (k - 1)` that
-are distinct, `H` acts `k`-transitively exactly when, for each `i < k`, its `i`-th basic orbit is
-the complement of `{b 0, …, b (i - 1)}`. -/
+/-- *Multiple transitivity in terms of the basic orbits*: for points $`b 0, \ldots, b (k - 1)` that
+are distinct, {lean}`H` acts {lean}`k`-transitively exactly when, for each $`i < k`, its $`i`-th
+basic orbit is the complement of $`\{b(0), \ldots, b(i - 1)\}`. -/
 theorem isMultiplyPretransitive_iff_orbit_stabilizerChain_eq_compl {k : ℕ}
     (hb : Set.InjOn b (Set.Iio k)) :
     IsMultiplyPretransitive H α k ↔

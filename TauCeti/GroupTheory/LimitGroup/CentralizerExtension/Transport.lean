@@ -7,45 +7,51 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Iterated
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated extensions of centralizers along an embedding of the base
 
-A chain of admissible extensions of centralizers over `G` can be transported along an embedding
-`f : G →* E` of `G` in a fully residually free group `E`: the top `K` of the chain embeds in the
-top of a chain over `E`, compatibly with the coefficient homomorphisms.
+A chain of admissible extensions of centralizers over $`G` can be transported along an embedding a
+group homomorphism $`f` from $`G` to $`E` of $`G` in a fully residually free group $`E`: the top
+$`K` of the chain embeds in the top of a chain over $`E`, compatibly with the coefficient
+homomorphisms.
 
-The steps of the chain are transported one at a time. If `g : K →* E'` embeds the top of a chain
-over `G` in the top of a chain over `E`, the homomorphism `K(u, ℤⁿ) →* E'(g u, ℤⁿ)` induced by `g`
-is injective (`TauCeti.LimitGroup.CentralizerExt.map_injective`). The parameter `g u` may be a
-proper power in `E'`; since `E'` is again fully residually free, `g u` has a root `r` that is not
-a proper power with the same centralizer, and `E'(g u, ℤⁿ)` is the admissible extension
-`E'(r, ℤⁿ)` (`TauCeti.LimitGroup.CentralizerExt.congr`).
+The steps of the chain are transported one at a time. If a group homomorphism $`g` from $`K` to
+$`E'` embeds the top of a chain over $`G` in the top of a chain over $`E`, the homomorphism from
+$`K(u, \mathbb{Z}^n)` to $`E'(g(u), \mathbb{Z}^n)` induced by $`g` is injective
+({name}`TauCeti.LimitGroup.CentralizerExt.map_injective`). The parameter $`g(u)` may be a proper
+power in $`E'`; since $`E'` is again fully residually free, $`g(u)` has a root $`r` that is not a
+proper power with the same centralizer, and $`E'(g u, \mathbb{Z}^n)` is the admissible extension
+$`E'(r, \mathbb{Z}^n)` ({name}`TauCeti.LimitGroup.CentralizerExt.congr`).
 
-Transport composes embeddings in ICE groups: if `K` embeds over `F` in the top `E` of a chain over
-`F`, a chain over `K` is transported along `K ↪ E` and appended to the chain over `F`, so an
-embedding of `L` in the top of a chain over `K` gives one in the top of a chain over `F`. The top
-of the chain over `K` is not itself the top of the new chain; it only embeds in it. When `K` is
-the top `E` of the chain over `F`, no transport is needed and the composition is the
-concatenation `G(U₀, T₀)(U₂, T₂) = G(U₀ ∪ U₂, T₀ ∪ T₂)` at the end of the proof of Theorem 4 of
-Kharlampovich–Myasnikov's *Irreducible affine varieties over a free group. I*.
+Transport composes embeddings in ICE groups: if $`K` embeds over $`F` in the top $`E` of a chain
+over $`F`, a chain over $`K` is transported along $`K \hookrightarrow E` and appended to the chain
+over $`F`, so an embedding of $`L` in the top of a chain over $`K` gives one in the top of a chain
+over $`F`. The top of the chain over $`K` is not itself the top of the new chain; it only embeds in
+it. When $`K` is the top $`E` of the chain over $`F`, no transport is needed and the composition is
+the concatenation $`G(U_0, T_0)(U_2, T_2) = G(U_0 \cup U_2, T_0 \cup T_2)` at the end of the proof
+of Theorem 4 of Kharlampovich–Myasnikov's _Irreducible affine varieties over a free group. I_.
 
 ## Main results
 
-* `TauCeti.LimitGroup.ICE.exists_embedding_of_injective`: transport of a chain of extensions of
-  centralizers along an embedding of the base in a fully residually free group.
-* `TauCeti.LimitGroup.ICE.exists_embedding_comp`: over a fully residually free `F`, if `K` embeds
-  in an ICE group over `F` and `L` embeds in an ICE group over `K`, then `L` embeds in an ICE group
-  over `F`, compatibly with the coefficients.
-* `TauCeti.LimitGroup.ICE.exists_embedding_centralizerExt`: over a residually free `E`, the
-  extension `E(w, ℤⁿ)` of the centralizer of any `w ≠ 1` embeds over `E` in an ICE group over `E`.
+* {forward}`TauCeti.LimitGroup.ICE.exists_embedding_of_injective`: transport of a chain of
+  extensions of centralizers along an embedding of the base in a fully residually free group.
+* {forward}`TauCeti.LimitGroup.ICE.exists_embedding_comp`: over a fully residually free $`F`, if
+  $`K` embeds in an ICE group over $`F` and $`L` embeds in an ICE group over $`K`, then $`L` embeds
+  in an ICE group over $`F`, compatibly with the coefficients.
+* {forward}`TauCeti.LimitGroup.ICE.exists_embedding_centralizerExt`: over a residually free $`E`,
+  the extension $`E(w, \mathbb{Z}^n)` of the centralizer of any $`w \ne 1` embeds over $`E` in an
+  ICE group over $`E`.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §0,
   Definition 5, and §6, proof of Theorem 4.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
 -/
 
@@ -59,13 +65,14 @@ namespace ICE
 
 variable {G K : Type u} {E : Type v} [Group G] [Group K] [Group E]
 
-/-- **Transport of an iterated extension of centralizers along an embedding of the base.** If `G`
-embeds in a fully residually free group `E` by `f`, then every ICE group `K` over `G` embeds in an
-ICE group `E'` over `E`, by an embedding `g` restricting to `f` on the coefficients:
-`g ∘ j = j' ∘ f`, where `j : G →* K` and `j' : E →* E'` are the coefficient inclusions.
+/-- *Transport of an iterated extension of centralizers along an embedding of the base.* If
+{lean}`G` embeds in a fully residually free group {lean}`E` by {lean}`f`, then every ICE group
+{lean}`K` over {lean}`G` embeds in an ICE group $`E'` over {lean}`E`, by an embedding $`g`
+restricting to {lean}`f` on the coefficients: $`g \circ j = j' \circ f`, where {lean}`j : G →* K`
+and the group homomorphism $`j'` from $`E` to $`E'` are the coefficient inclusions.
 
-If `E` is itself an ICE group over some `F`, appending the new chain (`ICE.append`) gives a chain
-over `F` whose top contains `K`. -/
+If {lean}`E` is itself an ICE group over some $`F`, appending the new chain ({name}`ICE.append`)
+gives a chain over $`F` whose top contains {lean}`K`. -/
 theorem exists_embedding_of_injective (hE : IsFullyResiduallyFree E) {f : G →* E}
     (hf : Function.Injective f) {j : G →* K} (d : ICE G K j) :
     ∃ (E' : Type v) (_ : Group E') (j' : E →* E') (_ : ICE E E' j') (g : K →* E'),
@@ -87,14 +94,15 @@ theorem exists_embedding_of_injective (hE : IsFullyResiduallyFree E) {f : G →*
     ext x
     simpa using DFunLike.congr_fun hgj x
 
-/-- **Composition of embeddings in iterated extensions of centralizers.** Let `F` be fully
-residually free. If `K` embeds over `F` in an ICE group `E` over `F` (by `f` with `f ∘ κ = j`), and
-`L` embeds over `K` in an ICE group `E'` over `K` (by `g` with `g ∘ l = j'`), then there are an ICE
-group `E''` over `F`, with coefficient inclusion `j''`, and an embedding `h` of `L` in `E''` with
-`h ∘ l ∘ κ = j''`.
+/-- *Composition of embeddings in iterated extensions of centralizers.* Let {lean}`F` be fully
+residually free. If {lean}`K` embeds over {lean}`F` in an ICE group {lean}`E` over {lean}`F` (by
+{lean}`f` with $`f \circ \kappa = j`), and {lean}`L` embeds over {lean}`K` in an ICE group
+{lean}`E'` over {lean}`K` (by {lean}`g` with $`g \circ l = j'`), then there are an ICE group $`E''`
+over {lean}`F`, with coefficient inclusion $`j''`, and an embedding $`h` of {lean}`L` in $`E''` with
+$`h \circ l \circ \kappa = j''`.
 
-The group `K` itself need not be an ICE group over `F`, and `κ`, `l` need not be the coefficient
-inclusions of chains. -/
+The group {lean}`K` itself need not be an ICE group over {lean}`F`, and {lean}`κ`, {lean}`l` need
+not be the coefficient inclusions of chains. -/
 theorem exists_embedding_comp {F E : Type u} {K E' : Type v} {L : Type*} [Group F] [Group K]
     [Group L] [Group E] [Group E'] (hF : IsFullyResiduallyFree F) {κ : F →* K} {l : K →* L}
     {j : F →* E} (c : ICE F E j) (f : GroupAlgGeom.GHom κ j) (hf : Function.Injective f)
@@ -109,10 +117,11 @@ theorem exists_embedding_comp {F E : Type u} {K E' : Type v} {L : Type*} [Group 
 
 end ICE
 
-/-- **One extension of a centralizer is an ICE step.** Over a residually free group `E`, for
-`w ≠ 1` the extension `E(w, ℤⁿ)` embeds over `E` in an ICE group over `E`: `w` has a root `r` that
-is not a proper power with the same centralizer, and `E(w, ℤⁿ) ≃* E(r, ℤⁿ)`, an admissible
-extension when `n > 0`, while `E(w, ℤ⁰) ≃* E`. -/
+/-- *One extension of a centralizer is an ICE step.* Over a residually free group {lean}`E`, for
+$`w \ne 1` the extension $`E(w, \mathbb{Z}^n)` embeds over {lean}`E` in an ICE group over {lean}`E`:
+{lean}`w` has a root $`r` that is not a proper power with the same centralizer, and
+$`E(w, \mathbb{Z}^n) \simeq_{*} E(r, \mathbb{Z}^n)` as groups, an admissible extension when
+$`n > 0`, while $`E(w, \mathbb{Z}^0) \simeq_{*} E` as groups. -/
 theorem ICE.exists_embedding_centralizerExt {E : Type u} [Group E] (hE : IsResiduallyFree E) {w : E}
     (hw : w ≠ 1) (n : ℕ) :
     ∃ (E' : Type u) (_ : Group E') (j : E →* E') (_ : ICE E E' j)

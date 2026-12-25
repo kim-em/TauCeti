@@ -11,10 +11,12 @@ public import TauCeti.GroupTheory.FreeGroup.StartsWith
 public import TauCeti.GroupTheory.PowersGroup
 import TauCeti.GroupTheory.FreeGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # The Powers partition property of free groups
 
-A group `Γ` has the *Powers property* (de la Harpe, Definition 9) when for every finite set `F`
+A group `Γ` has the _Powers property_ (de la Harpe, Definition 9) when for every finite set `F`
 of nontrivial elements and every `N` there are a partition `Γ = C ⊔ D` and elements
 `γ₁, …, γ_N` such that `f • C` is disjoint from `C` for every `f ∈ F` and the translates `γⱼ • D`
 are pairwise disjoint. It is the combinatorial input to Powers's averaging argument for the
@@ -38,9 +40,9 @@ with `γⱼ = b^j w` form the required partition.
 
 ## References
 
-* R. T. Powers, *Simplicity of the C*-algebra associated with the free group on two generators*,
+* R. T. Powers, _Simplicity of the $`C^*`-algebra associated with the free group on two generators_,
   Duke Math. J. 42 (1975), 151–156.
-* P. de la Harpe, *On simplicity of reduced C*-algebras of groups*, Bull. Lond. Math. Soc. 39
+* P. de la Harpe, _On simplicity of reduced $`C^*`-algebras of groups_, Bull. Lond. Math. Soc. 39
   (2007), 1–26, Definition 9 and Corollary 12(i).
 -/
 
@@ -54,8 +56,8 @@ section Partition
 
 variable [DecidableEq α] {a b : α}
 
-/-- Conjugating a nontrivial element `f` by a power `b ^ L` with `L` larger than the word length of
-`f` gives an element beginning with `b` or `b⁻¹`. -/
+/-- Conjugating a nontrivial element {lean}`f` by a power $`b^L` with {lean}`L` larger than the word
+length of {lean}`f` gives an element beginning with {lean}`b` or $`b^{-1}`. -/
 private theorem exists_zpow_mul_mul_zpow_mem_startsWith {f : FreeGroup α} (hf : f ≠ 1) {L : ℕ}
     (hL : norm f < L) : ∃ s, of b ^ (L : ℤ) * f * of b ^ (-(L : ℤ)) ∈ startsWith (b, s) := by
   obtain ⟨k, f', hf', rfl⟩ := exists_eq_of_zpow_mul b f
@@ -89,8 +91,9 @@ private theorem exists_zpow_mul_mul_zpow_mem_startsWith {f : FreeGroup α} (hf :
       (mul_mem_startsWith_of_not_invRev_prefix
         (mem_startsWith_iff_exists_toWord_eq_cons.2 ⟨l, hcl⟩) hpre)
 
-/-- If `u` and `u⁻¹` both begin with `b` or `b⁻¹`, then left multiplication by `a u a⁻¹` maps every
-element beginning with `b` or `b⁻¹` to an element beginning with `a`. -/
+/-- If {lean}`u` and $`u^{-1}` both begin with {lean}`b` or $`b^{-1}`, then left multiplication by
+$`a u a^{-1}` maps every element beginning with {lean}`b` or $`b^{-1}` to an element beginning with
+{lean}`a`. -/
 private theorem of_mul_mul_inv_mul_mem_startsWith (hab : a ≠ b) {u y : FreeGroup α}
     (hu : ∃ s, u ∈ startsWith (b, s)) (hu' : ∃ s, u⁻¹ ∈ startsWith (b, s))
     (hy : ∃ s, y ∈ startsWith (b, s)) :
@@ -114,12 +117,12 @@ private theorem of_mul_mul_inv_mul_mem_startsWith (hab : a ≠ b) {u y : FreeGro
 
 end Partition
 
-/-- **The Powers partition property of a free group** (de la Harpe, Definition 9 and
-Corollary 12(i)). For a free group on a type of generators with two distinct elements `a ≠ b`, of
-arbitrary cardinality, every finite set `F` of nontrivial elements and every `N`, there are a
-partition `FreeGroup α = C ⊔ D` and elements `γ_1, …, γ_N` such that `f • C` is disjoint from `C`
-for every `f ∈ F` and the translates `γ_j • D` are pairwise disjoint: the free group is a Powers
-group. -/
+/-- *The Powers partition property of a free group* (de la Harpe, Definition 9 and Corollary 12(i)).
+For a free group on a type of generators with two distinct elements $`a \ne b`, of arbitrary
+cardinality, every finite set {lean}`F` of nontrivial elements and every {lean}`N`, there are a
+partition $`\operatorname{FreeGroup}(\alpha) = C \sqcup D` and elements
+$`\gamma_1, \ldots, \gamma_N` such that $`f \cdot C` is disjoint from $`C` for every $`f \in F` and
+the translates $`\gamma_j \cdot D` are pairwise disjoint: the free group is a Powers group. -/
 theorem isPowersGroup (a b : α) (hab : a ≠ b) : TauCeti.IsPowersGroup (FreeGroup α) := by
   refine TauCeti.isPowersGroup_iff.2 fun F hF N ↦ ?_
   classical

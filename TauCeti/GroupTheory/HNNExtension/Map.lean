@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.HNNExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of HNN extensions induced by a homomorphism of the base groups
 
-Let `HNNExtension G A B φ` and `HNNExtension H A' B' φ'` be HNN extensions, with stable letters
-`t` and `t'`. A homomorphism `f : G →* H` that maps `A` into `A'` compatibly with the associated
-isomorphisms, `φ' (f a) = f (φ a)` for `a ∈ A`, induces a homomorphism of HNN extensions that is
-`f` on `G` and sends `t` to `t'` (`HNNExtension.map`). This construction is functorial
-(`HNNExtension.map_id`, `HNNExtension.map_comp`).
+Let $`\operatorname{HNNExtension}(G, A, B, \varphi)` and
+$`\operatorname{HNNExtension}(H, A', B', \varphi')` be HNN extensions, with stable letters $`t` and
+$`t'`. A homomorphism $`f` from $`G` to $`H` that maps $`A` into $`A'` compatibly with the
+associated isomorphisms, $`\varphi'(f(a)) = f(\varphi(a))` for $`a \in A`, induces a homomorphism of
+HNN extensions that is $`f` on $`G` and sends $`t` to $`t'` ({forward}`HNNExtension.map`). This
+construction is functorial ({forward}`HNNExtension.map_id`, {forward}`HNNExtension.map_comp`).
 
-If `f` is injective and pulls `A'` and `B'` back into `A` and `B`, the induced homomorphism is
-injective (`HNNExtension.map_injective`): it sends a reduced word `g₀ t^{ε₁} g₁ ⋯ t^{εₙ} gₙ` to
-`f g₀ t'^{ε₁} f g₁ ⋯ t'^{εₙ} f gₙ`, which is again reduced, since `f gᵢ` lies in `A'` (or `B'`)
-only when `gᵢ` lies in `A` (or `B`). By Britton's lemma a reduced word with a letter `t'` is not
-in the base group, so only the words without stable letters can map to `1`. This is the analogue
-for HNN extensions of the criterion for subamalgams of amalgamated products
-(`Monoid.PushoutI.map_injective`).
+If $`f` is injective and pulls $`A'` and $`B'` back into $`A` and $`B`, the induced homomorphism is
+injective ({forward}`HNNExtension.map_injective`): it sends a reduced word
+$`g_0 t^{\varepsilon_1} g_1 \cdots t^{\varepsilon_n} g_n` to
+$`f g_0 t'^{\varepsilon_1} f g_1 \cdots t'^{\varepsilon_n} f g_n`, which is again reduced, since
+$`f g_i` lies in $`A'` (or $`B'`) only when $`g_i` lies in $`A` (or $`B`). By Britton's lemma a
+reduced word with a letter $`t'` is not in the base group, so only the words without stable letters
+can map to $`1`. This is the analogue for HNN extensions of the criterion for subamalgams of
+amalgamated products
+({name (scope := "TauCeti.GroupTheory.PushoutI.Map")}`Monoid.PushoutI.map_injective`).
 
 ## Main definitions
 
-* `HNNExtension.map`: the homomorphism of HNN extensions induced by `f : G →* H`.
+* {forward}`HNNExtension.map`: the homomorphism of HNN extensions induced by $`f` from $`G` to $`H`.
 
 ## Main results
 
-* `HNNExtension.map_injective`: the injectivity criterion.
+* {forward}`HNNExtension.map_injective`: the injectivity criterion.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter IV, §2
-  (Britton's lemma, in Mathlib as `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`).
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter IV, §2
+  (Britton's lemma, in Mathlib as {name}`HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`).
 -/
 
 public section
@@ -47,9 +53,9 @@ namespace HNNExtension
 variable {G H : Type*} [Group G] [Group H] {A B : Subgroup G} {φ : A ≃* B} {A' B' : Subgroup H}
   {φ' : A' ≃* B'}
 
-/-- The homomorphism `HNNExtension G A B φ →* HNNExtension H A' B' φ'` that is `f` on `G` and sends
-the stable letter to the stable letter, for `f : G →* H` mapping `A` into `A'` compatibly with the
-associated isomorphisms: `φ' (f a) = f (φ a)`. -/
+/-- The homomorphism {lean}`HNNExtension G A B φ →* HNNExtension H A' B' φ'` that is {lean}`f` on
+{lean}`G` and sends the stable letter to the stable letter, for {lean}`f : G →* H` mapping {lean}`A`
+into {lean}`A'` compatibly with the associated isomorphisms: $`\varphi'(f(a)) = f(\varphi(a))`. -/
 def map (f : G →* H) (hA : A ≤ A'.comap f) (hφ : ∀ a : A, (φ' ⟨f a, hA a.property⟩ : H) = f (φ a)) :
     HNNExtension G A B φ →* HNNExtension H A' B' φ' :=
   lift (of.comp f) t fun a ↦ by
@@ -102,8 +108,9 @@ private theorem prod_mapReducedWord {hA' : A'.comap f ≤ A} {hB' : B'.comap f �
     (mapReducedWord hA' hB' w).prod φ' = map f hA hφ (w.prod φ) := by
   simp [mapReducedWord, NormalWord.ReducedWord.prod, map_list_prod, Function.comp_def]
 
-/-- **Britton transfer.** The homomorphism of HNN extensions induced by an injective `f : G →* H`
-that pulls `A'` and `B'` back into `A` and `B` is injective. -/
+/-- *Britton transfer.* The homomorphism of HNN extensions induced by an injective
+{lean}`f : G →* H` that pulls {lean}`A'` and {lean}`B'` back into {lean}`A` and {lean}`B` is
+injective. -/
 theorem map_injective {f : G →* H} (hf : Function.Injective f) {hA : A ≤ A'.comap f}
     {hφ : ∀ a : A, (φ' ⟨f a, hA a.property⟩ : H) = f (φ a)} (hA' : A'.comap f ≤ A)
         (hB' : B'.comap f ≤ B) :

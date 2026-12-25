@@ -6,53 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.HNNExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of base elements in an HNN extension
 
-Let `HNNExtension B A A' φ` be the HNN extension of a group `B` along an isomorphism
-`φ : A ≃* A'` of subgroups, with stable letter `t`, so that `t * a * t⁻¹ = φ a` for `a ∈ A`.
-Suppose that `A` and `A'` are malnormal in `B` and that no nontrivial element of `A'` is conjugate
-in `B` into `A`. Then a nontrivial element `x` of `B` commutes, in the HNN extension, only with
-elements of `B`: its centralizer is the image of its centralizer in `B`
-(`HNNExtension.centralizer_of_eq_map`).
+Let $`\operatorname{HNNExtension}(B, A, A', \varphi)` be the HNN extension of a group $`B` along an
+isomorphism $`\varphi : A \simeq_{*} A'` of subgroups, with stable letter $`t`, so that
+$`t \cdot a \cdot t^{-1} = \varphi(a)` for $`a \in A`. Suppose that $`A` and $`A'` are malnormal in
+$`B` and that no nontrivial element of $`A'` is conjugate in $`B` into $`A`. Then a nontrivial
+element $`x` of $`B` commutes, in the HNN extension, only with elements of $`B`: its centralizer is
+the image of its centralizer in $`B` ({forward}`HNNExtension.centralizer_of_eq_map`).
 
-In the Bass–Serre tree, `x` fixes the vertex of `B` and at most some edges at that vertex: after
-crossing an edge, `x` acts as an element of `A` or of `A'`, which by the two conditions fixes no
-further edge. So the fixed subtree of `x` is a star around the vertex of `B`, and every element
-commuting with `x` fixes that vertex.
+In the Bass–Serre tree, $`x` fixes the vertex of $`B` and at most some edges at that vertex: after
+crossing an edge, $`x` acts as an element of $`A` or of $`A'`, which by the two conditions fixes no
+further edge. So the fixed subtree of $`x` is a star around the vertex of $`B`, and every element
+commuting with $`x` fixes that vertex.
 
-Both conditions are needed. For `A = A' = B` and `φ` the identity, both malnormal, the stable
-letter commutes with every element of `B`. For `A = ⟨a⟩` and `A' = ⟨b a b⁻¹⟩` in the free group
-`B = F(a, b)`, with `φ` the conjugation by `b`, the element `b⁻¹ * t` commutes with `a`. For
-`B = ⟨a, r | [a, r] = 1⟩ ∗ ⟨e⟩`, `A = ⟨a⟩` (not malnormal), `A' = ⟨e⟩` and `φ a = e`, the element
-`t * r * t⁻¹` commutes with `e`.
+Both conditions are needed. For $`A = A' = B` and $`\varphi` the identity, both malnormal, the
+stable letter commutes with every element of $`B`. For $`A = \langle a\rangle` and
+$`A' = \langle b a b^{-1}\rangle` in the free group $`B = F(a, b)`, with $`\varphi` the conjugation
+by $`b`, the element $`b^{-1} \cdot t` commutes with $`a`. For
+$`B = \langle a, r | [a, r] = 1\rangle * \langle e\rangle`, $`A = \langle a\rangle` (not malnormal),
+$`A' = \langle e\rangle` and $`\varphi a = e`, the element $`t \cdot r \cdot t^{-1}` commutes with
+$`e`.
 
 ## Main results
 
-* `HNNExtension.centralizer_of_eq_map`: the centralizer of a nontrivial base element, when the
-  associated subgroups are malnormal and no nontrivial element of one is conjugate into the
+* {forward}`HNNExtension.centralizer_of_eq_map`: the centralizer of a nontrivial base element, when
+  the associated subgroups are malnormal and no nontrivial element of one is conjugate into the
   other.
 
 ## Implementation notes
 
-The proof uses Britton's lemma in the form of `HNNExtension.head_inv_mul_mul_head_mem_toSubgroup`
-(from Mathlib's `HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`): a reduced word starting with
-`t ^ u` conjugates an element of `B` back into `B` only if its head conjugates it into the
-associated subgroup of `t ^ (-u)`. Write an element commuting with `x` as a reduced word
-`h * t ^ u * b * ⋯`. Then `h⁻¹ * x * h` lies in the associated subgroup of `t ^ (-u)`, so `t ^ u`
-carries it to a nontrivial element `x₁` of the associated subgroup of `t ^ u`
-(`HNNExtension.exists_t_zpow_conj_eq_of`). If there is no further letter, `x` is conjugate in `B`
-both to `h⁻¹ * x * h` and to `x₁`, which contradicts the hypothesis on conjugates; if the next
-letter is `t ^ u'`, the same lemma puts `b⁻¹ * x₁ * b` into the associated subgroup of `t ^ (-u')`,
-which contradicts malnormality when `u' = -u` (as the word is reduced, `b` is then outside the
-associated subgroup of `t ^ u`) and the hypothesis on conjugates when `u' = u`.
+The proof uses Britton's lemma in the form of
+{name}`HNNExtension.head_inv_mul_mul_head_mem_toSubgroup` (from Mathlib's
+{name}`HNNExtension.ReducedWord.map_fst_eq_and_of_prod_eq`): a reduced word starting with $`t^u`
+conjugates an element of $`B` back into $`B` only if its head conjugates it into the associated
+subgroup of $`t^{-u}`. Write an element commuting with $`x` as a reduced word
+$`h \cdot t^u \cdot b \cdot \cdots`. Then $`h^{-1} \cdot x \cdot h` lies in the associated subgroup
+of $`t^{-u}`, so $`t^u` carries it to a nontrivial element $`x_1` of the associated subgroup of
+$`t^u` ({name}`HNNExtension.exists_t_zpow_conj_eq_of`). If there is no further letter, $`x` is
+conjugate in $`B` both to $`h^{-1} \cdot x \cdot h` and to $`x_1`, which contradicts the hypothesis
+on conjugates; if the next letter is $`t^{u'}`, the same lemma puts $`b^{-1} \cdot x_1 \cdot b` into
+the associated subgroup of $`t^{-u'}`, which contradicts malnormality when $`u' = -u` (as the word
+is reduced, $`b` is then outside the associated subgroup of $`t^u`) and the hypothesis on conjugates
+when $`u' = u`.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial Group Theory*, Springer (1977), Chapter IV, §2
+* R. C. Lyndon, P. E. Schupp, _Combinatorial Group Theory_, Springer (1977), Chapter IV, §2
   (Britton's lemma).
-* J.-P. Serre, *Trees*, Springer (1980), Chapter I, §1.4 (HNN extensions) and §4 (their trees).
+* J.-P. Serre, _Trees_, Springer (1980), Chapter I, §1.4 (HNN extensions) and §4 (their trees).
 -/
 
 public section
@@ -65,8 +72,8 @@ open NormalWord
 
 variable {B : Type*} [Group B] {A A' : Subgroup B} {φ : A ≃* A'}
 
-/-- If no nontrivial element of `A'` is conjugate into `A`, no nontrivial element of the associated
-subgroup of `t ^ u` is conjugate into that of `t ^ (-u)`. -/
+/-- If no nontrivial element of {lean}`A'` is conjugate into {lean}`A`, no nontrivial element of the
+associated subgroup of $`t^u` is conjugate into that of $`t^{-u}`. -/
 private theorem eq_one_of_mul_mul_inv_mem_toSubgroup_neg
     (hAA' : ∀ g : B, ∀ a ∈ A', g * a * g⁻¹ ∈ A → a = 1) {u : ℤˣ} {a g : B}
     (ha : a ∈ toSubgroup A A' u) (hga : g * a * g⁻¹ ∈ toSubgroup A A' (-u)) : a = 1 := by
@@ -74,16 +81,16 @@ private theorem eq_one_of_mul_mul_inv_mem_toSubgroup_neg
   · exact conj_eq_one_iff.1 (hAA' g⁻¹ _ (by simpa using hga) (by simpa [mul_assoc] using ha))
   · exact hAA' g a (by simpa using ha) (by simpa using hga)
 
-/-- If `A` and `A'` are malnormal, so is the associated subgroup of every `t ^ u`. -/
+/-- If {lean}`A` and {lean}`A'` are malnormal, so is the associated subgroup of every $`t^u`. -/
 private theorem isTISubgroup_toSubgroup (hA : TauCeti.IsTISubgroup A)
     (hA' : TauCeti.IsTISubgroup A') (u : ℤˣ) : TauCeti.IsTISubgroup (toSubgroup A A' u) := by
   rcases Int.units_eq_one_or u with rfl | rfl
   exacts [hA, hA']
 
-/-- Let `x₁` be a nontrivial element of the associated subgroup of `t ^ u`, and `z` a reduced word
-starting with a letter `t ^ u'` such that `t ^ u * z` is still reduced. If `A` and `A'` are
-malnormal and no nontrivial element of `A'` is conjugate into `A`, then the product of `z` does not
-conjugate `x₁` into the base group. -/
+/-- Let {lean}`x₁` be a nontrivial element of the associated subgroup of $`t^u`, and {lean}`z` a
+reduced word starting with a letter $`t^{u'}` such that $`t^u \cdot z` is still reduced. If
+{lean}`A` and {lean}`A'` are malnormal and no nontrivial element of {lean}`A'` is conjugate into
+{lean}`A`, then the product of {lean}`z` does not conjugate {lean}`x₁` into the base group. -/
 private theorem prod_inv_mul_mul_prod_notMem_range (hA : TauCeti.IsTISubgroup A)
     (hA' : TauCeti.IsTISubgroup A') (hAA' : ∀ g : B, ∀ a ∈ A', g * a * g⁻¹ ∈ A → a = 1) {u : ℤˣ}
     {x₁ : B} (hx₁ : x₁ ∈ toSubgroup A A' u) (hx₁1 : x₁ ≠ 1) {z : ReducedWord B A A'} {u' : ℤˣ}
@@ -104,9 +111,9 @@ private theorem prod_inv_mul_mul_prod_notMem_range (hA : TauCeti.IsTISubgroup A)
     rw [Int.units_ne_iff_eq_neg.1 hu, neg_neg] at hx₂
     simpa using hx₂
 
-/-- If `A` and `A'` are malnormal and no nontrivial element of `A'` is conjugate into `A`, a
-reduced word whose product commutes with a nontrivial element `x` of the base group has no
-letters. -/
+/-- If {lean}`A` and {lean}`A'` are malnormal and no nontrivial element of {lean}`A'` is conjugate
+into {lean}`A`, a reduced word whose product commutes with a nontrivial element {lean}`x` of the
+base group has no letters. -/
 private theorem toList_eq_nil_of_prod_inv_mul_mul_prod_eq (hA : TauCeti.IsTISubgroup A)
     (hA' : TauCeti.IsTISubgroup A') (hAA' : ∀ g : B, ∀ a ∈ A', g * a * g⁻¹ ∈ A → a = 1) {x : B}
     (hx : x ≠ 1) {w : ReducedWord B A A'} (hw : (w.prod φ)⁻¹ * of x * w.prod φ = of x) :
@@ -143,10 +150,10 @@ private theorem toList_eq_nil_of_prod_inv_mul_mul_prod_eq (hA : TauCeti.IsTISubg
       (fun hb => hchain.1 (u', b') (by simp [hL']) hb) ⟨x, hz.symm⟩
 
 variable (φ) in
-/-- **Centralizers in an HNN extension with malnormal, non-conjugate associated subgroups.** If
-`A` and `A'` are malnormal and no nontrivial element of `A'` is conjugate into `A`, the
-centralizer in `HNNExtension B A A' φ` of a nontrivial element `x` of `B` is the image of its
-centralizer in `B`. -/
+/-- *Centralizers in an HNN extension with malnormal, non-conjugate associated subgroups.* If
+{lean}`A` and {lean}`A'` are malnormal and no nontrivial element of {lean}`A'` is conjugate into
+{lean}`A`, the centralizer in {lean}`HNNExtension B A A' φ` of a nontrivial element {lean}`x` of
+{lean}`B` is the image of its centralizer in {lean}`B`. -/
 theorem centralizer_of_eq_map (hA : TauCeti.IsTISubgroup A) (hA' : TauCeti.IsTISubgroup A')
     (hAA' : ∀ g : B, ∀ a ∈ A', g * a * g⁻¹ ∈ A → a = 1) {x : B} (hx : x ≠ 1) :
     centralizer {(of x : HNNExtension B A A' φ)} = (centralizer {x}).map of := by

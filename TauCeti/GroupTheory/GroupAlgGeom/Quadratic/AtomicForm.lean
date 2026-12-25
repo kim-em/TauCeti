@@ -11,46 +11,61 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Fin.VecNotation
 import TauCeti.Data.List.OfFn
 import TauCeti.Data.List.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic words in atomic form
 
-A word over `G` is in atomic form when it is a product
-`∏ [xᵢ, yᵢ] · ∏ sₖ² · ∏ zⱼ⁻¹ cⱼ zⱼ · d` of commutators, squares and conjugates of coefficients,
-followed by a coefficient `d`; it is quadratic when its variables are pairwise distinct, which is
-the separate hypothesis `P.vars.Nodup` on the data `P : AtomicForm G X` of such a word. Unlike the
-standard quadratic words of [IFT], Definition 3, commutators and squares may both occur and the
-coefficients `cⱼ`, `d` may be trivial. It is the intermediate form between a strictly quadratic
-word and its standard form ([IFT], Lemma 1).
+A word over $`G` is in atomic form when it is a product
+$`\prod [x_i, y_i] \cdot \prod s_k^2 \cdot \prod z_j^{-1} c_j z_j \cdot d` of commutators, squares
+and conjugates of coefficients, followed by a coefficient $`d`; it is quadratic when its variables
+are pairwise distinct, which is the separate hypothesis
+{forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic)}`(P : AtomicForm G X).vars.Nodup` on the data
+{forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic)}`(P : AtomicForm G X)` of such a word. Unlike
+the standard quadratic words of \[IFT\], Definition 3, commutators and squares may both occur and
+the coefficients $`c_j`, $`d` may be trivial. It is the intermediate form between a strictly
+quadratic word and its standard form (\[IFT\], Lemma 1).
 
-An elementary automorphism of `G[X]` and a conjugation bring a word in atomic form in pairwise
+An elementary automorphism of $`G[X]` and a conjugation bring a word in atomic form in pairwise
 distinct variables to a coefficient or to a standard quadratic word: conjugates of the trivial
-coefficient are deleted, a commutator next to a square becomes three squares, and if `d = 1` the
-last conjugate `z⁻¹ c z` is conjugated to the new coefficient `d = c`, its variable `z`
+coefficient are deleted, a commutator next to a square becomes three squares, and if $`d = 1` the
+last conjugate $`z^{-1} c z` is conjugated to the new coefficient $`d = c`, its variable $`z`
 disappearing.
 
 ## Main definitions
 
-* `Quadratic.AtomicForm G X`: the data of a word in atomic form, with `AtomicForm.toWord` and the
-  list `AtomicForm.vars` of its variables.
+* {forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic.AtomicForm)}`Quadratic.AtomicForm G X`: the
+  data of a word in atomic form, with
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.toWord)}`AtomicForm.toWord` and the
+  list {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.vars)}`AtomicForm.vars` of its
+  variables.
 
 ## Main results
 
-* `AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_conj`: conjugation of a word in atomic form
-  without constant by a word in other variables is induced by an elementary automorphism.
-* `AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_squares`: in the presence of a square, for
-  an atomic form in pairwise distinct variables (`P.vars.Nodup`), an elementary automorphism maps
-  the whole word to the word obtained by replacing each commutator factor with two square factors.
-* `AtomicForm.exists_mem_elementaryAut_conj_toWord_concat`: the last conjugate becomes the constant.
-* `AtomicForm.exists_standard_toWord_eq`: the atomic forms that are standard quadratic words.
-* `AtomicForm.exists_standardForm`: every word in atomic form in pairwise distinct variables
-  (`P.vars.Nodup`) is brought to a coefficient or to a standard quadratic word.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_conj)}`AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_conj`:
+  conjugation of a word in atomic form without constant by a word in other variables is induced by
+  an elementary automorphism.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_squares)}`AtomicForm.exists_mem_elementaryAut_apply_toWord_eq_squares`:
+  in the presence of a square, for an atomic form in pairwise distinct variables
+  ({forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic)}`(P : AtomicForm G X).vars.Nodup`), an
+  elementary automorphism maps the whole word to the word obtained by replacing each commutator
+  factor with two square factors.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_mem_elementaryAut_conj_toWord_concat)}`AtomicForm.exists_mem_elementaryAut_conj_toWord_concat`:
+  the last conjugate becomes the constant.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_standard_toWord_eq)}`AtomicForm.exists_standard_toWord_eq`:
+  the atomic forms that are standard quadratic words.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_standardForm)}`AtomicForm.exists_standardForm`:
+  every word in atomic form in pairwise distinct variables
+  ({forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic)}`(P : AtomicForm G X).vars.Nodup`) is
+  brought to a coefficient or to a standard quadratic word.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definitions 3, 4 and Lemma 1.
-* [GaXu] J. Gallier, D. Xu, *A guide to the classification theorem for compact surfaces*, Springer
+* \[GaXu\] J. Gallier, D. Xu, _A guide to the classification theorem for compact surfaces_, Springer
   (2013), Chapter 6, Lemma 6.1, Steps 4 and 5.
 -/
 
@@ -63,17 +78,18 @@ namespace TauCeti.GroupAlgGeom.Quadratic
 
 variable {G X : Type*}
 
-/-- The data of a quadratic word in atomic form `∏ [xᵢ, yᵢ] · ∏ sₖ² · ∏ zⱼ⁻¹ cⱼ zⱼ · d`: the pairs
-`(xᵢ, yᵢ)` of the commutators, the variables `sₖ` of the squares, the pairs `(zⱼ, cⱼ)` of the
-conjugates of coefficients, and the constant `d`. -/
+/-- The data of a quadratic word in atomic form
+$`\prod [x_i, y_i] \cdot \prod s_k^2 \cdot \prod z_j^{-1} c_j z_j \cdot d`: the pairs $`(x_i, y_i)`
+of the commutators, the variables $`s_k` of the squares, the pairs $`(z_j, c_j)` of the conjugates
+of coefficients, and the constant $`d`. -/
 structure AtomicForm (G X : Type*) where
-  /-- The pairs `(xᵢ, yᵢ)` of variables of the commutators `[xᵢ, yᵢ]`. -/
+  /-- The pairs $`(x_i, y_i)` of variables of the commutators $`[x_i, y_i]`. -/
   comms : List (X × X)
-  /-- The variables `sₖ` of the squares `sₖ²`. -/
+  /-- The variables $`s_k` of the squares $`s_k^2`. -/
   squares : List X
-  /-- The pairs `(zⱼ, cⱼ)` of the conjugates `zⱼ⁻¹ cⱼ zⱼ`. -/
+  /-- The pairs $`(z_j, c_j)` of the conjugates $`z_j^{-1} c_j z_j`. -/
   conjs : List (X × G)
-  /-- The constant `d`. -/
+  /-- The constant $`d`. -/
   const : G
 
 namespace AtomicForm
@@ -97,7 +113,7 @@ section DropTrivial
 variable [One G]
 
 open scoped Classical in
-/-- Delete the conjugates `z⁻¹ c z` with `c = 1` from the data of a word in atomic form. -/
+/-- Delete the conjugates $`z^{-1} c z` with $`c = 1` from the data of a word in atomic form. -/
 noncomputable def dropTrivial (P : AtomicForm G X) : AtomicForm G X :=
   { P with conjs := P.conjs.filter fun p => p.2 ≠ 1 }
 
@@ -132,7 +148,7 @@ namespace AtomicForm
 
 variable [Group G]
 
-/-- The product `∏ [xᵢ, yᵢ]` of the commutator atoms of `P`. -/
+/-- The product $`\prod [x_i, y_i]` of the commutator atoms of {lean}`P`. -/
 def commsProd (P : AtomicForm G X) : GX G X :=
   (P.comms.map commWord).prod
 
@@ -147,7 +163,7 @@ theorem commsProd_cons (P : AtomicForm G X) (p : X × X) :
     ({ P with comms := p :: P.comms } : AtomicForm G X).commsProd = commWord p * P.commsProd := by
   simp [commsProd_def]
 
-/-- The product `∏ sₖ²` of the square atoms of `P`. -/
+/-- The product $`\prod s_k^2` of the square atoms of {lean}`P`. -/
 def squaresProd (P : AtomicForm G X) : GX G X :=
   (P.squares.map sqWord).prod
 
@@ -163,7 +179,7 @@ theorem squaresProd_cons (P : AtomicForm G X) (s : X) :
       sqWord s * P.squaresProd := by
   simp [squaresProd_def]
 
-/-- The product `∏ zⱼ⁻¹ cⱼ zⱼ` of the conjugate atoms of `P`. -/
+/-- The product $`\prod z_j^{-1} c_j z_j` of the conjugate atoms of {lean}`P`. -/
 def conjsProd (P : AtomicForm G X) : GX G X :=
   (P.conjs.map conjWord).prod
 
@@ -179,7 +195,9 @@ theorem conjsProd_cons (P : AtomicForm G X) (p : X × G) :
       conjWord p * P.conjsProd := by
   simp [conjsProd_def]
 
-/-- The word `∏ [xᵢ, yᵢ] · ∏ sₖ² · ∏ zⱼ⁻¹ cⱼ zⱼ · d` of `G[X]`, with `[x, y] = x⁻¹ y⁻¹ x y`. -/
+/-- The word $`\prod [x_i, y_i] \cdot \prod s_k^2 \cdot \prod z_j^{-1} c_j z_j \cdot d` of $`G[X]`,
+with $`[x, y] = x^{-1} y^{-1} x y`.
+-/
 def toWord (P : AtomicForm G X) : GX G X :=
   P.commsProd * P.squaresProd * P.conjsProd * inl P.const
 
@@ -201,8 +219,8 @@ theorem toWord_dropTrivial (P : AtomicForm G X) : P.dropTrivial.toWord = P.toWor
         (by simpa [conjWord_def, mul_eq_one_iff_eq_inv] using h : inl p.2 = inl 1)).symm
   simpa only [hpred, ← List.filter_map] using List.prod_filter_bne_one (P.conjs.map conjWord)
 
-/-- A variable outside the commutator pairs of `P` does not occur in the commutator product of
-`P`. -/
+/-- A variable outside the commutator pairs of {lean}`P` does not occur in the commutator product of
+{lean}`P`. -/
 theorem commsProd_mem_avoiding [DecidableEq X] {P : AtomicForm G X} {x : X}
     (hx : x ∉ P.comms.flatMap fun p => [p.1, p.2]) :
     P.commsProd ∈ GX.avoiding x := by
@@ -212,7 +230,7 @@ theorem commsProd_mem_avoiding [DecidableEq X] {P : AtomicForm G X} {x : X}
     (by rintro rfl; exact hx (List.mem_flatMap.2 ⟨p, hp, by simp⟩))
     (by rintro rfl; exact hx (List.mem_flatMap.2 ⟨p, hp, by simp⟩))
 
-/-- A variable outside `P.squares` does not occur in the square product of `P`. -/
+/-- A variable outside {lean}`P.squares` does not occur in the square product of {lean}`P`. -/
 theorem squaresProd_mem_avoiding [DecidableEq X] {P : AtomicForm G X} {x : X}
     (hx : x ∉ P.squares) :
     P.squaresProd ∈ GX.avoiding x := by
@@ -220,7 +238,8 @@ theorem squaresProd_mem_avoiding [DecidableEq X] {P : AtomicForm G X} {x : X}
   rcases List.mem_map.1 hr with ⟨s, hs, rfl⟩
   exact sqWord_mem_avoiding (by rintro rfl; exact hx hs)
 
-/-- A variable outside `P.conjs.map Prod.fst` does not occur in the conjugate product of `P`. -/
+/-- A variable outside {lean}`P.conjs.map Prod.fst` does not occur in the conjugate product of
+{lean}`P`. -/
 theorem conjsProd_mem_avoiding [DecidableEq X] {P : AtomicForm G X} {x : X}
     (hx : x ∉ P.conjs.map Prod.fst) :
     P.conjsProd ∈ GX.avoiding x := by
@@ -257,9 +276,9 @@ private theorem apply_toWord_eq_conj (P : AtomicForm G X) (hc : P.const = 1)
       hf]
     simp [mul_assoc]
 
-/-- Conjugation of a word in atomic form without constant by a word `t` in other variables is
+/-- Conjugation of a word in atomic form without constant by a word {lean}`t` in other variables is
 induced by an elementary automorphism which fixes every word in other variables, provided that no
-variable of a conjugate `z⁻¹ c z` is also a variable of a commutator or of a square. -/
+variable of a conjugate $`z^{-1} c z` is also a variable of a commutator or of a square. -/
 theorem exists_mem_elementaryAut_apply_toWord_eq_conj [DecidableEq X] (P : AtomicForm G X)
     (hP : (P.comms.flatMap (fun p => [p.1, p.2]) ++ P.squares).Disjoint (P.conjs.map Prod.fst))
     (hc : P.const = 1) (t : GX G X) (ht : ∀ y ∈ P.vars, t ∈ GX.avoiding y) :
@@ -330,8 +349,8 @@ private theorem exists_mem_elementaryAut_apply_commsProd_mul_squaresProd [Decida
   rw [hcomm, hsq₁, hfe, hsq₂]
 
 /-- In the presence of a square, an elementary automorphism fixing every word in variables outside
-`P.vars` maps a word `P` in atomic form in pairwise distinct variables to the word obtained by
-replacing each commutator factor `[x, y]` with the two square factors `x² y²`. -/
+{lean}`P.vars` maps a word {lean}`P` in atomic form in pairwise distinct variables to the word
+obtained by replacing each commutator factor $`[x, y]` with the two square factors $`x^2 y^2`. -/
 theorem exists_mem_elementaryAut_apply_toWord_eq_squares (P : AtomicForm G X)
     (hP : P.vars.Nodup) (hs : P.squares ≠ []) :
     ∃ f ∈ GX.elementaryAut G X,
@@ -363,10 +382,11 @@ private theorem vars_append_conj (C : List (X × X)) (S : List X) (Z : List (X �
       (⟨C, S, Z, d₂⟩ : AtomicForm G X).vars ++ [z] := by
   simp [vars_def, List.append_assoc]
 
-/-- A word `W` in atomic form in pairwise distinct variables, without constant, whose last atom is
-the conjugate `z⁻¹ c z`: for some elementary automorphism `f` fixing every word avoiding every
-variable in the input atomic form's `vars` list, the conjugate `z * f W.toWord * z⁻¹` is the word
-in which this atom is replaced by the constant `c`. -/
+/-- A word $`W` in atomic form in pairwise distinct variables, without constant, whose last atom is
+the conjugate $`z^{-1} c z`: for some elementary automorphism $`f` fixing every word avoiding every
+variable in the input atomic form's {name}`vars` list, the conjugate
+$`z \cdot f(\operatorname{toWord}(W)) \cdot z^{-1}` is the word in which this atom is replaced by
+the constant {lean}`c`. -/
 theorem exists_mem_elementaryAut_conj_toWord_concat
     (C : List (X × X)) (S : List X) (Z : List (X × G)) (z : X) (c : G)
     (h : (⟨C, S, Z ++ [(z, c)], 1⟩ : AtomicForm G X).vars.Nodup) :
@@ -545,7 +565,7 @@ private theorem exists_comms_eq_nil_or_squares_eq_nil (P : AtomicForm G X)
     exact ⟨f, hf, _, hfe, by simp [vars_def], rfl, .inl rfl, hffix⟩
 
 /-- A word in atomic form in pairwise distinct variables is carried by an elementary automorphism
-fixing every word in variables outside `P.vars` and a conjugation to a coefficient or to a
+fixing every word in variables outside {lean}`P.vars` and a conjugation to a coefficient or to a
 standard quadratic word in some of its variables. -/
 theorem exists_standardForm (P : AtomicForm G X) (hP : P.vars.Nodup) :
     ∃ f ∈ GX.elementaryAut G X, ∃ u : GX G X,
@@ -569,8 +589,8 @@ theorem exists_standardForm (P : AtomicForm G X) (hP : P.vars.Nodup) :
 
 section Examples
 
-/-- The word `[x, y] s²` in atomic form, with a commutator and a square, is carried by an
-elementary automorphism to a standard quadratic word of type (3), non-orientable of genus `3`. -/
+/-- The word $`[x, y] s^2` in atomic form, with a commutator and a square, is carried by an
+elementary automorphism to a standard quadratic word of type (3), non-orientable of genus $`3`. -/
 theorem exists_standard_commutator_mul_sq : ∃ f ∈ GX.elementaryAut G (Fin 3),
     ∃ S : Standard G (Fin 3), f (⟨[(0, 1)], [2], [], 1⟩ : AtomicForm G (Fin 3)).toWord = S.toWord ∧
       ¬S.IsOrientable ∧ S.genus = 3 ∧ S.coeffs = [] := by
@@ -581,10 +601,10 @@ theorem exists_standard_commutator_mul_sq : ∃ f ∈ GX.elementaryAut G (Fin 3)
   rw [hfe]
   simp [toWord_def, squaresProd_def, sqWord_def, Standard.toWord_def, List.ofFn_succ]
 
-/-- The word `[x, y] s² z⁻¹ c z` in atomic form, with `c ≠ 1`, is carried by an elementary
-automorphism and a conjugation to a standard quadratic word of type (4) in the variables `x`, `y`,
-`s`, non-orientable of genus `3` with the single coefficient `c`: the conjugate `z⁻¹ c z` becomes
-the constant and its variable `z` disappears. -/
+/-- The word $`[x, y] s^2 z^{-1} c z` in atomic form, with $`c \ne 1`, is carried by an elementary
+automorphism and a conjugation to a standard quadratic word of type (4) in the variables $`x`, $`y`,
+$`s`, non-orientable of genus $`3` with the single coefficient {lean}`c`: the conjugate
+$`z^{-1} c z` becomes the constant and its variable $`z` disappears. -/
 theorem exists_standard_commutator_mul_sq_mul_conj {c : G} (hc : c ≠ 1) :
     ∃ f ∈ GX.elementaryAut G (Fin 4), ∃ u : GX G (Fin 4), ∃ S : Standard G (Fin 4),
       u * f (⟨[(0, 1)], [2], [(3, c)], 1⟩ : AtomicForm G (Fin 4)).toWord * u⁻¹ = S.toWord ∧

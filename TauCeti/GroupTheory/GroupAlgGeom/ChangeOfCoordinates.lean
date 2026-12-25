@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 public import TauCeti.GroupTheory.GroupAlgGeom.Automorphism
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of coordinates in equations over groups
@@ -16,41 +19,47 @@ A coefficient-preserving word homomorphism acts on tuples by evaluation. When it
 this action transports solution sets and radicals, and induces an isomorphism of coordinate
 groups. The results apply to inconsistent systems and arbitrary coefficient homomorphisms.
 
-A `G`-isomorphism `φ : G[X] ≃* G[Y]` induces a bijection `imageEquivV` between the solutions of a
-system `S` and those of its image `φ S`; it carries the radical of `S` to that of `φ S`
-(`Rad_image_mulEquiv`) and induces the isomorphism of coordinate groups
-`CoordGroup.imageMulEquiv`. More generally, for any equivalent target system `T` with
-`V_H(φ S) = V_H(T)`, this induces a solution bijection `equivVOfVImageEq`, carries `Rad ι S` to
-`Rad ι T` (`Rad_of_V_image_eq`), and induces a `G`-isomorphism `CoordGroup.mulEquivOfVImageEq`
-of radical coordinate groups.
-The change of coordinates `x ↦ x g` of one variable, a transvection, fixes the commutator equation
-`[x, g] = 1`, so it carries its solutions, the centralizer of `ι g`, onto themselves.
+A $`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` induces a bijection
+{forward (full := TauCeti.GroupAlgGeom.imageEquivV)}`imageEquivV` between the solutions of a system
+$`S` and those of its image $`\varphi S`; it carries the radical of $`S` to that of $`\varphi S`
+({forward (full := TauCeti.GroupAlgGeom.Rad_image_mulEquiv)}`Rad_image_mulEquiv`) and induces the
+isomorphism of coordinate groups
+{forward (full := TauCeti.GroupAlgGeom.CoordGroup.imageMulEquiv)}`CoordGroup.imageMulEquiv`. More
+generally, for any equivalent target system $`T` with $`V_H(\varphi S) = V_H(T)`, this induces a
+solution bijection {forward (full := TauCeti.GroupAlgGeom.equivVOfVImageEq)}`equivVOfVImageEq`,
+carries $`\operatorname{Rad}(\iota, S)` to $`\operatorname{Rad}(\iota, T)`
+({forward (full := TauCeti.GroupAlgGeom.Rad_of_V_image_eq)}`Rad_of_V_image_eq`), and induces a
+$`G`-isomorphism
+{forward (full := TauCeti.GroupAlgGeom.CoordGroup.mulEquivOfVImageEq)}`CoordGroup.mulEquivOfVImageEq`
+of radical coordinate groups. The change of coordinates $`x \mapsto x g` of one variable, a
+transvection, fixes the commutator equation $`[x, g] = 1`, so it carries its solutions, the
+centralizer of $`\iota g`, onto themselves.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.coordinateChangeEquiv`, `TauCeti.GroupAlgGeom.coordinateChangeEquivV`:
-  a bijective coefficient-preserving word map gives an equivalence of tuples, restricting to an
-  equivalence of solution sets.
-* `TauCeti.GroupAlgGeom.CoordGroup.equivOfCoordinateChange`: the induced isomorphism of
+* {forward}`TauCeti.GroupAlgGeom.coordinateChangeEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.coordinateChangeEquivV`: a bijective coefficient-preserving word
+  map gives an equivalence of tuples, restricting to an equivalence of solution sets.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.equivOfCoordinateChange`: the induced isomorphism of
   coordinate groups.
-* `TauCeti.GroupAlgGeom.imageEquivV`, `TauCeti.GroupAlgGeom.equivVOfVImageEq`: the bijections of
-  solution sets induced by a `G`-isomorphism, and to any system with the same algebraic set as
-  `φ S`.
-* `TauCeti.GroupAlgGeom.CoordGroup.imageMulEquiv`,
-  `TauCeti.GroupAlgGeom.CoordGroup.mulEquivOfVImageEq`: the induced isomorphisms of coordinate
-  groups.
+* {forward}`TauCeti.GroupAlgGeom.imageEquivV`, {forward}`TauCeti.GroupAlgGeom.equivVOfVImageEq`: the
+  bijections of solution sets induced by a $`G`-isomorphism, and to any system with the same
+  algebraic set as $`\varphi S`.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.imageMulEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.CoordGroup.mulEquivOfVImageEq`: the induced isomorphisms of
+  coordinate groups.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.image_coordinateChangeEquiv_V`: a change of coordinates `σ` carries
-  `V_H(S)` onto `V_H(σ⁻¹(S))`.
-* `TauCeti.GroupAlgGeom.mem_V_image_mulEquiv_iff`: membership in the solutions of the image of a
-  system under a `G`-isomorphism.
-* `TauCeti.GroupAlgGeom.Rad_image_mulEquiv`,
-  `TauCeti.GroupAlgGeom.Rad_of_V_image_eq`: a `G`-isomorphism carries the radical of a system to
-  the radical of its image and of any system with the same solutions.
-* `TauCeti.GroupAlgGeom.image_transvection_V_singleton_commutatorElement`: the transvection
-  `x ↦ x g` carries the solutions of `[x, g] = 1` onto themselves.
+* {forward}`TauCeti.GroupAlgGeom.image_coordinateChangeEquiv_V`: a change of coordinates $`\sigma`
+  carries $`V_H(S)` onto $`V_H(\sigma^{-1}(S))`.
+* {forward}`TauCeti.GroupAlgGeom.mem_V_image_mulEquiv_iff`: membership in the solutions of the image
+  of a system under a $`G`-isomorphism.
+* {forward}`TauCeti.GroupAlgGeom.Rad_image_mulEquiv`,
+  {forward}`TauCeti.GroupAlgGeom.Rad_of_V_image_eq`: a $`G`-isomorphism carries the radical of a
+  system to the radical of its image and of any system with the same solutions.
+* {forward}`TauCeti.GroupAlgGeom.image_transvection_V_singleton_commutatorElement`: the transvection
+  $`x \mapsto x g` carries the solutions of $`[x, g] = 1` onto themselves.
 
 ## References
 
@@ -114,8 +123,8 @@ noncomputable def coordinateChangeEquivV (S : Set (GX G X)) :
   change coordinateChangeEquiv ι σ hσ (v : X → H) = _
   simp
 
-/-- A change of coordinates carries the solutions of `S` onto the solutions of the transformed
-system `σ⁻¹(S)`. -/
+/-- A change of coordinates carries the solutions of {lean}`S` onto the solutions of the transformed
+system $`\sigma^{-1}(S)`. -/
 theorem image_coordinateChangeEquiv_V (S : Set (GX G X)) :
     coordinateChangeEquiv ι σ hσ '' V ι S = V ι (σ ⁻¹' S) := by
   ext v
@@ -192,16 +201,16 @@ theorem equivOfCoordinateChange_symm_coeff (S : Set (GX G X)) (g : G) :
   apply (equivOfCoordinateChange ι σ hσ S).injective
   simp
 
-/-- The coordinate-group isomorphism sends a coordinate `y` of the generic point of the
-transformed system to the class of the word `σ y`. -/
+/-- The coordinate-group isomorphism sends a coordinate {lean}`y` of the generic point of the
+transformed system to the class of the word $`\sigma y`. -/
 @[simp]
 theorem equivOfCoordinateChange_genericPoint (S : Set (GX G X)) (y : Y) :
     equivOfCoordinateChange ι σ hσ S (genericPoint ι (σ ⁻¹' S) y) =
       (σ (inr (FreeGroup.of y)) : CoordGroup ι S) := by
   simp [genericPoint_apply]
 
-/-- The inverse coordinate-group isomorphism sends a coordinate `x` of the generic point of the
-system to the class of the word `σ⁻¹ x`. -/
+/-- The inverse coordinate-group isomorphism sends a coordinate {lean}`x` of the generic point of
+the system to the class of the word $`\sigma^{-1} x`. -/
 @[simp]
 theorem equivOfCoordinateChange_symm_genericPoint (S : Set (GX G X)) (x : X) :
     (equivOfCoordinateChange ι σ hσ S).symm (genericPoint ι S x) =
@@ -209,7 +218,7 @@ theorem equivOfCoordinateChange_symm_genericPoint (S : Set (GX G X)) (x : X) :
   simp [genericPoint_apply]
 
 /-- The coordinate-group isomorphism sends the generic point of the transformed system to the
-image of the generic point of the system under the word map of `σ`. -/
+image of the generic point of the system under the word map of {lean}`σ`. -/
 @[simp]
 theorem equivOfCoordinateChange_comp_genericPoint (S : Set (GX G X)) :
     ⇑(equivOfCoordinateChange ι σ hσ S) ∘ genericPoint ι (σ ⁻¹' S) =
@@ -218,7 +227,7 @@ theorem equivOfCoordinateChange_comp_genericPoint (S : Set (GX G X)) :
   simp
 
 /-- The inverse coordinate-group isomorphism sends the generic point of the system to the image
-of the generic point of the transformed system under the word map of `σ⁻¹`. -/
+of the generic point of the transformed system under the word map of $`\sigma^{-1}`. -/
 @[simp]
 theorem equivOfCoordinateChange_symm_comp_genericPoint (S : Set (GX G X)) :
     ⇑(equivOfCoordinateChange ι σ hσ S).symm ∘ genericPoint ι S =
@@ -231,43 +240,44 @@ end CoordGroup
 
 end CoordinateChange
 
-/-! ### `G`-isomorphisms -/
+/-! ### $`G`-isomorphisms -/
 
 section MulEquiv
 
 variable (φ : GX G X ≃* GX G Y) (hφ : ∀ g, φ (inl g) = inl g)
 
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` induces a bijection between the solutions of a system
-`S` and the solutions of its image `φ S`: a solution `v` of `S` goes to the point with
-coordinates the values at `v` of the words `φ⁻¹ y`. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` induces a bijection between the
+solutions of a system {lean}`S` and the solutions of its image $`\varphi S`: a solution $`v` of
+{lean}`S` goes to the point with coordinates the values at $`v` of the words $`\varphi^{-1} y`. -/
 noncomputable def imageEquivV (S : Set (GX G X)) : V ι S ≃ V ι (φ '' S) :=
   (coordinateChangeEquivV ι (GHom.ofMulEquiv φ.symm fun g => φ.symm_apply_eq.2 (hφ g).symm)
     (GHom.ofMulEquiv_bijective _ _) S).trans <| Set.equivOfEq <| by
       rw [GHom.coe_ofMulEquiv]
       exact congrArg (V ι) (φ.toEquiv.image_eq_preimage_symm S).symm
 
-/-- On tuples, the solution bijection applies the word map of the words `φ⁻¹ y`. -/
+/-- On tuples, the solution bijection applies the word map of the words $`\varphi^{-1} y`. -/
 @[simp]
 theorem imageEquivV_apply_coe (S : Set (GX G X)) (v : V ι S) :
     (imageEquivV ι φ hφ S v : Y → H) = wordMap ι (fun y => φ.symm (inr (FreeGroup.of y))) v := by
   simp [imageEquivV]
 
-/-- On tuples, the inverse solution bijection applies the word map of the words `φ x`. -/
+/-- On tuples, the inverse solution bijection applies the word map of the words $`\varphi x`. -/
 @[simp]
 theorem imageEquivV_symm_apply_coe (S : Set (GX G X)) (v : V ι (φ '' S)) :
     ((imageEquivV ι φ hφ S).symm v : X → H) = wordMap ι (fun x => φ (inr (FreeGroup.of x))) v := by
   simp [imageEquivV]
 
 include hφ in
-/-- A point is a solution of the image `φ S` of a system under a `G`-isomorphism exactly when
-the point with coordinates its values at the words `φ x` is a solution of `S`. -/
+/-- A point is a solution of the image $`\varphi S` of a system under a {lean}`G`-isomorphism
+exactly when the point with coordinates its values at the words $`\varphi x` is a solution of
+{lean}`S`. -/
 theorem mem_V_image_mulEquiv_iff (S : Set (GX G X)) (v : Y → H) :
     v ∈ V ι (φ '' S) ↔ wordMap ι (fun x => φ (inr (FreeGroup.of x))) v ∈ V ι S := by
   simpa using (Set.ext_iff.1 (preimage_wordMap_V_eq_V_image ι (GHom.ofMulEquiv φ hφ) S) v).symm
 
 include hφ in
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` carries the radical of a system to the radical of its
-image. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` carries the radical of a system to the
+radical of its image. -/
 theorem Rad_image_mulEquiv (S : Set (GX G X)) :
     Rad ι (φ '' S) = (Rad ι S).map (φ : GX G X →* GX G Y) := by
   rw [Set.image_eq_preimage_of_inverse φ.symm_apply_apply φ.apply_symm_apply,
@@ -279,8 +289,9 @@ theorem Rad_image_mulEquiv (S : Set (GX G X)) :
 
 namespace CoordGroup
 
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` induces an isomorphism from the coordinate group of a
-system to the coordinate group of its image, given by `φ` on representatives. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` induces an isomorphism from the
+coordinate group of a system to the coordinate group of its image, given by {lean}`φ` on
+representatives. -/
 noncomputable def imageMulEquiv (S : Set (GX G X)) : CoordGroup ι S ≃* CoordGroup ι (φ '' S) :=
   QuotientGroup.congr _ _ φ (Rad_image_mulEquiv ι φ hφ S).symm
 
@@ -295,36 +306,38 @@ theorem imageMulEquiv_symm_mk (S : Set (GX G X)) (w : GX G Y) :
       (φ.symm w : CoordGroup ι S) := by
   simp [imageMulEquiv]
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism commutes with the coefficient
-maps. -/
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism commutes with the
+coefficient maps. -/
 theorem imageMulEquiv_coeff (S : Set (GX G X)) (g : G) :
     imageMulEquiv ι φ hφ S (coeff ι S g) = coeff ι (φ '' S) g := by
   simp [coeff_apply, hφ]
 
-/-- The inverse of the coordinate-group isomorphism induced by a `G`-isomorphism commutes with the
-coefficient maps. -/
+/-- The inverse of the coordinate-group isomorphism induced by a {lean}`G`-isomorphism commutes with
+the coefficient maps. -/
 theorem imageMulEquiv_symm_coeff (S : Set (GX G X)) (g : G) :
     (imageMulEquiv ι φ hφ S).symm (coeff ι (φ '' S) g) = coeff ι S g := by
   rw [MulEquiv.symm_apply_eq, imageMulEquiv_coeff]
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism `φ` sends a coordinate `x` of
-the generic point of the system to the class of the word `φ x`. -/
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` sends a coordinate
+{lean}`x` of the generic point of the system to the class of the word $`\varphi x`. -/
 @[simp]
 theorem imageMulEquiv_genericPoint (S : Set (GX G X)) (x : X) :
     imageMulEquiv ι φ hφ S (genericPoint ι S x) =
       (φ (inr (FreeGroup.of x)) : CoordGroup ι (φ '' S)) := by
   simp [genericPoint_apply]
 
-/-- The inverse of the coordinate-group isomorphism induced by a `G`-isomorphism `φ` sends a
-coordinate `y` of the generic point of the image system to the class of the word `φ⁻¹ y`. -/
+/-- The inverse of the coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ`
+sends a coordinate {lean}`y` of the generic point of the image system to the class of the word
+$`\varphi^{-1} y`. -/
 @[simp]
 theorem imageMulEquiv_symm_genericPoint (S : Set (GX G X)) (y : Y) :
     (imageMulEquiv ι φ hφ S).symm (genericPoint ι (φ '' S) y) =
       (φ.symm (inr (FreeGroup.of y)) : CoordGroup ι S) := by
   simp [genericPoint_apply]
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism `φ` sends the generic point of
-the system to the image of the generic point of the image system under the word map of `φ`. -/
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` sends the generic
+point of the system to the image of the generic point of the image system under the word map of
+{lean}`φ`. -/
 @[simp]
 theorem imageMulEquiv_comp_genericPoint (S : Set (GX G X)) :
     ⇑(imageMulEquiv ι φ hφ S) ∘ genericPoint ι S =
@@ -333,9 +346,9 @@ theorem imageMulEquiv_comp_genericPoint (S : Set (GX G X)) :
   funext x
   simp
 
-/-- The inverse of the coordinate-group isomorphism induced by a `G`-isomorphism `φ` sends the
-generic point of the image system to the image of the generic point of the system under the word
-map of `φ⁻¹`. -/
+/-- The inverse of the coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ`
+sends the generic point of the image system to the image of the generic point of the system under
+the word map of $`\varphi^{-1}`. -/
 @[simp]
 theorem imageMulEquiv_symm_comp_genericPoint (S : Set (GX G X)) :
     ⇑(imageMulEquiv ι φ hφ S).symm ∘ genericPoint ι (φ '' S) =
@@ -349,19 +362,21 @@ section VImageEq
 
 variable {S : Set (GX G X)} {T : Set (GX G Y)}
 
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` induces a bijection between the solutions of `S` and
-those of any system `T` having the same solution set as `φ '' S`. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` induces a bijection between the
+solutions of {lean}`S` and those of any system {lean}`T` having the same solution set as
+$`\varphi '' S`. -/
 noncomputable def equivVOfVImageEq (hV : V ι (φ '' S) = V ι T) : V ι S ≃ V ι T :=
   (imageEquivV ι φ hφ S).trans (Set.equivOfEq hV)
 
-/-- On tuples, `equivVOfVImageEq` applies the word map of the words `φ⁻¹ y`. -/
+/-- On tuples, {name}`equivVOfVImageEq` applies the word map of the words $`\varphi^{-1} y`. -/
 @[simp]
 theorem equivVOfVImageEq_apply_coe (hV : V ι (φ '' S) = V ι T) (v : V ι S) :
     (equivVOfVImageEq ι φ hφ hV v : Y → H) =
       wordMap ι (fun y => φ.symm (inr (FreeGroup.of y))) v := by
   simp [equivVOfVImageEq]
 
-/-- On tuples, the inverse of `equivVOfVImageEq` applies the word map of the words `φ x`. -/
+/-- On tuples, the inverse of {name}`equivVOfVImageEq` applies the word map of the words
+$`\varphi x`. -/
 @[simp]
 theorem equivVOfVImageEq_symm_apply_coe (hV : V ι (φ '' S) = V ι T) (v : V ι T) :
     ((equivVOfVImageEq ι φ hφ hV).symm v : X → H) =
@@ -369,17 +384,17 @@ theorem equivVOfVImageEq_symm_apply_coe (hV : V ι (φ '' S) = V ι T) (v : V ι
   simp [equivVOfVImageEq]
 
 include hφ in
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` carries the radical of `S` to the radical of any system
-`T` having the same solution set as `φ '' S`. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` carries the radical of {lean}`S` to
+the radical of any system {lean}`T` having the same solution set as $`\varphi '' S`. -/
 theorem Rad_of_V_image_eq (hV : V ι (φ '' S) = V ι T) :
     Rad ι T = (Rad ι S).map (φ : GX G X →* GX G Y) := by
   rw [Rad_def, ← hV, ← Rad_def, Rad_image_mulEquiv ι φ hφ]
 
 namespace CoordGroup
 
-/-- A `G`-isomorphism `φ : G[X] ≃* G[Y]` induces an isomorphism from the coordinate group of `S`
-to that of any system `T` having the same solution set as `φ '' S`, given by `φ` on
-representatives. -/
+/-- A {lean}`G`-isomorphism $`\varphi : G[X] \simeq_{*} G[Y]` induces an isomorphism from the
+coordinate group of {lean}`S` to that of any system {lean}`T` having the same solution set as
+$`\varphi '' S`, given by {lean}`φ` on representatives. -/
 noncomputable def mulEquivOfVImageEq (hV : V ι (φ '' S) = V ι T) :
     CoordGroup ι S ≃* CoordGroup ι T :=
   (imageMulEquiv ι φ hφ S).trans
@@ -396,37 +411,39 @@ theorem mulEquivOfVImageEq_symm_mk (hV : V ι (φ '' S) = V ι T) (t : GX G Y) :
   apply (mulEquivOfVImageEq ι φ hφ hV).injective
   simp
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism and solution-set equivalence
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism and solution-set equivalence
 commutes with the coefficient maps. -/
 theorem mulEquivOfVImageEq_coeff (hV : V ι (φ '' S) = V ι T) (g : G) :
     mulEquivOfVImageEq ι φ hφ hV (coeff ι S g) = coeff ι T g := by
   simp [coeff_apply, hφ]
 
-/-- The inverse coordinate-group isomorphism induced by a `G`-isomorphism and solution-set
+/-- The inverse coordinate-group isomorphism induced by a {lean}`G`-isomorphism and solution-set
 equivalence commutes with the coefficient maps. -/
 theorem mulEquivOfVImageEq_symm_coeff (hV : V ι (φ '' S) = V ι T) (g : G) :
     (mulEquivOfVImageEq ι φ hφ hV).symm (coeff ι T g) = coeff ι S g := by
   rw [MulEquiv.symm_apply_eq, mulEquivOfVImageEq_coeff]
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism `φ` and solution-set
-equivalence sends a coordinate `x` of the generic point of `S` to the class of `φ x`. -/
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` and solution-set
+equivalence sends a coordinate {lean}`x` of the generic point of {lean}`S` to the class of
+$`\varphi x`. -/
 @[simp]
 theorem mulEquivOfVImageEq_genericPoint (hV : V ι (φ '' S) = V ι T) (x : X) :
     mulEquivOfVImageEq ι φ hφ hV (genericPoint ι S x) =
       (φ (inr (FreeGroup.of x)) : CoordGroup ι T) := by
   simp [genericPoint_apply]
 
-/-- The inverse coordinate-group isomorphism induced by a `G`-isomorphism `φ` and solution-set
-equivalence sends a coordinate `y` of the generic point of `T` to the class of `φ⁻¹ y`. -/
+/-- The inverse coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` and
+solution-set equivalence sends a coordinate {lean}`y` of the generic point of {lean}`T` to the class
+of $`\varphi^{-1} y`. -/
 @[simp]
 theorem mulEquivOfVImageEq_symm_genericPoint (hV : V ι (φ '' S) = V ι T) (y : Y) :
     (mulEquivOfVImageEq ι φ hφ hV).symm (genericPoint ι T y) =
       (φ.symm (inr (FreeGroup.of y)) : CoordGroup ι S) := by
   simp [genericPoint_apply]
 
-/-- The coordinate-group isomorphism induced by a `G`-isomorphism `φ` and solution-set
-equivalence sends the generic point of `S` to the image of the generic point of `T` under the word
-map of `φ`. -/
+/-- The coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` and solution-set
+equivalence sends the generic point of {lean}`S` to the image of the generic point of {lean}`T`
+under the word map of {lean}`φ`. -/
 @[simp]
 theorem mulEquivOfVImageEq_comp_genericPoint (hV : V ι (φ '' S) = V ι T) :
     ⇑(mulEquivOfVImageEq ι φ hφ hV) ∘ genericPoint ι S =
@@ -434,9 +451,9 @@ theorem mulEquivOfVImageEq_comp_genericPoint (hV : V ι (φ '' S) = V ι T) :
   funext x
   simp
 
-/-- The inverse coordinate-group isomorphism induced by a `G`-isomorphism `φ` and solution-set
-equivalence sends the generic point of `T` to the image of the generic point of `S` under the word
-map of `φ⁻¹`. -/
+/-- The inverse coordinate-group isomorphism induced by a {lean}`G`-isomorphism {lean}`φ` and
+solution-set equivalence sends the generic point of {lean}`T` to the image of the generic point of
+{lean}`S` under the word map of $`\varphi^{-1}`. -/
 @[simp]
 theorem mulEquivOfVImageEq_symm_comp_genericPoint (hV : V ι (φ '' S) = V ι T) :
     ⇑(mulEquivOfVImageEq ι φ hφ hV).symm ∘ genericPoint ι T =
@@ -457,8 +474,9 @@ section Commutator
 open FreeGroup
 open scoped commutatorElement
 
-/-- The change of coordinates `x ↦ x g` of `G[x]`, the transvection `GX.transvection () 1 (inl g)`,
-carries the solutions of `[x, g] = 1`, the centralizer of `ι g`, onto themselves. -/
+/-- The change of coordinates $`x \mapsto x g` of $`G[x]`, the transvection
+{lean}`GX.transvection () 1 (inl g)`, carries the solutions of $`[x, g] = 1`, the centralizer of
+{lean}`ι g`, onto themselves. -/
 theorem image_transvection_V_singleton_commutatorElement (g : G) :
     coordinateChangeEquiv ι
         (GHom.ofMulEquiv (GX.transvection () 1 (inl g) (one_mem _) (GX.inl_mem_avoiding () g))

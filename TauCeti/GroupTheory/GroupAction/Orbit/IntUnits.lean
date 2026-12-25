@@ -8,27 +8,30 @@ module
 public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orbits of the sign action of `ℤˣ`
+# Orbits of the sign action of $`\mathbb{Z}^x`
 
-Every additive group `G` carries the action of the two-element group `ℤˣ = {1, -1}` through
-integer multiples, so `-1` acts by negation. Its orbits are the sets `{x, -x}`, and the orbit
-quotient `MulAction.orbitRel.Quotient ℤˣ G` is the quotient of `G` by negation: the target of
-maps such as the `x`-coordinate on the points of an elliptic curve, which identify a point with
-its negative and nothing else.
+Every additive group $`G` carries the action of the two-element group
+$`\mathbb{Z}^\times = \{1, -1\}` through integer multiples, so $`-1` acts by negation. Its orbits
+are the sets $`\{x, -x\}`, and the orbit quotient {name}`MulAction.orbitRel.Quotient` of ℤˣ acting
+on $`G` is the quotient of $`G` by negation: the target of maps such as the $`x`-coordinate on the
+points of an elliptic curve, which identify a point with its negative and nothing else.
 
 ## Main results
 
-* `MulAction.orbitRel_intUnits_iff`: two elements of an additive group lie in the same
-  `ℤˣ`-orbit exactly when they are equal or negatives of each other.
+* {forward}`MulAction.orbitRel_intUnits_iff`: two elements of an additive group lie in the same
+  $`\mathbb{Z}^x`-orbit exactly when they are equal or negatives of each other.
 -/
 
 public section
 
 namespace MulAction
 
-/-- **The orbits of `ℤˣ` on an additive group are the sets `{x, -x}`.** -/
+/-- *The orbits of $`\mathbb{Z}^x` on an additive group are the sets $`\{x, -x\}`.* -/
 theorem orbitRel_intUnits_iff {G : Type*} [AddGroup G] {x y : G} :
     orbitRel ℤˣ G x y ↔ x = y ∨ x = -y := by
   rw [orbitRel_apply, mem_orbit_iff]

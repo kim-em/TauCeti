@@ -9,61 +9,68 @@ public import Mathlib.GroupTheory.RegularWreathProduct
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import TauCeti.Algebra.GroupAction.Trivial
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The wreath product `C₂ ≀ C₂` and the extension `1 → C₂ → D₁₆ → C₂ ≀ C₂ → 1`
+# The wreath product $`C_2 \wr C_2` and the extension $`1 \to C_2 \to D_{16} \to C_2 \wr C_2 \to 1`
 
-The regular wreath product `C₂ ≀ C₂` of the cyclic group of order two by itself is the dihedral
-group of order eight. This file reads it on coordinates: an element is a triple `(a, b, c)` of
-elements of `ZMod 2`, where `(a, b)` is the base function, evaluated at the identity and at the
-generator of the top factor, and `c` is the top coordinate. The multiplication is
+The regular wreath product $`C_2 \wr C_2` of the cyclic group of order two by itself is the dihedral
+group of order eight. This file reads it on coordinates: an element is a triple $`(a, b, c)` of
+elements of {lean}`ZMod 2`, where $`(a, b)` is the base function, evaluated at the identity and at
+the generator of the top factor, and $`c` is the top coordinate. The multiplication is
 
-```text
+```
 (a, b, c) (a', b', c') = (a + a' + c (a' + b'), b + b' + c (a' + b'), c + c'),
 ```
 
-so a top coordinate `c = 1` exchanges the two base coordinates of the right factor
-(`TauCeti.WreathC2.mk_mul_mk`).
+so a top coordinate $`c = 1` exchanges the two base coordinates of the right factor
+({forward}`TauCeti.WreathC2.mk_mul_mk`).
 
-The dihedral group `D₁₆ = ⟨r, f⟩` of order sixteen, Mathlib's `DihedralGroup 8` with `f = sr 0`,
-maps onto `C₂ ≀ C₂` by `r ↦ u s = (1, 0, 1)` and `f ↦ s = (0, 0, 1)`, with kernel its centre
-`{1, r⁴}`. This makes `D₁₆` a central extension of `C₂ ≀ C₂` by `C₂`
-(`TauCeti.wreathD16Extension`). Its factor set at the section `(u s)ⁱ sʲ ↦ rⁱ fʲ` is a
-`ZMod 2`-valued `2`-cocycle of `C₂ ≀ C₂` with trivial action, computed explicitly on coordinates by
-`TauCeti.wreathD16Cocycle_apply`.
+The dihedral group $`D_{16} = \langle r, f\rangle` of order sixteen, Mathlib's
+{lean}`DihedralGroup 8` with $`f = \operatorname{sr}(0)`, maps onto $`C_2 \wr C_2` by
+$`r \mapsto u s = (1, 0, 1)` and $`f \mapsto s = (0, 0, 1)`, with kernel its centre $`\{1, r^4\}`.
+This makes $`D_{16}` a central extension of $`C_2 \wr C_2` by $`C_2`
+({forward}`TauCeti.wreathD16Extension`). Its factor set at the section
+$`(u s)^i s^j \mapsto r^i f^j` is a {lean}`ZMod 2`-valued $`2`-cocycle of $`C_2 \wr C_2` with
+trivial action, computed explicitly on coordinates by {forward}`TauCeti.wreathD16Cocycle_apply`.
 
-By Kahn and Serre (references below), the class of this cocycle is the second Stiefel–Whitney
-class of the signed-permutation representation `C₂ ≀ C₂ ⊂ O₂`; that identification is not
-formalised here. The cocycle is the universal case of the index-two Evens norm: the graph cochain
-of the tautological character of the base group differs from it by an explicit coboundary
-(`TauCeti.ContCohomology.evensGraphCochain_wreath`).
+By Kahn and Serre (references below), the class of this cocycle is the second Stiefel–Whitney class
+of the signed-permutation representation $`C_2 \wr C_2 \subset O_2`; that identification is not
+formalised here. The cocycle is the universal case of the index-two Evens norm: the graph cochain of
+the tautological character of the base group differs from it by an explicit coboundary
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.DihedralPullback")}`TauCeti.ContCohomology.evensGraphCochain_wreath`).
 
 ## Main definitions
 
-* `TauCeti.WreathC2`: the regular wreath product `C₂ ≀ C₂`, with the constructor
-  `TauCeti.WreathC2.mk` and the coordinates `TauCeti.WreathC2.coordA`, `TauCeti.WreathC2.coordB`,
-  `TauCeti.WreathC2.coordC`.
-* `TauCeti.wreathSwap`: the swap `s = (0, 0, 1)`, the generator of the top factor.
-* `TauCeti.dihedralToWreath`: the quotient map `D₁₆ → C₂ ≀ C₂`.
-* `TauCeti.wreathD16Extension`: `D₁₆` as an extension of `C₂ ≀ C₂` by `C₂`.
-* `TauCeti.wreathSection`: the section `(u s)ⁱ sʲ ↦ rⁱ fʲ` of that extension.
-* `TauCeti.wreathD16Cocycle`: its factor set, valued in `ZMod 2`.
+* {forward}`TauCeti.WreathC2`: the regular wreath product $`C_2 \wr C_2`, with the constructor
+  {forward}`TauCeti.WreathC2.mk` and the coordinates {forward}`TauCeti.WreathC2.coordA`,
+  {forward}`TauCeti.WreathC2.coordB`, {forward}`TauCeti.WreathC2.coordC`.
+* {forward}`TauCeti.wreathSwap`: the swap $`s = (0, 0, 1)`, the generator of the top factor.
+* {forward}`TauCeti.dihedralToWreath`: the quotient map $`D_{16} \to C_2 \wr C_2`.
+* {forward}`TauCeti.wreathD16Extension`: $`D_{16}` as an extension of $`C_2 \wr C_2` by $`C_2`.
+* {forward}`TauCeti.wreathSection`: the section $`(u s)^i s^j \mapsto r^i f^j` of that extension.
+* {forward}`TauCeti.wreathD16Cocycle`: its factor set, valued in {lean}`ZMod 2`.
 
 ## Main results
 
-* `TauCeti.WreathC2.mk_mul_mk`: the multiplication on coordinates.
-* `TauCeti.dihedralToWreath_eq_one_iff`: the kernel of `D₁₆ → C₂ ≀ C₂` is `{1, r⁴}`.
-* `TauCeti.wreathSection_apply`: the section on coordinates.
-* `TauCeti.wreathSection_mul_wreathSection`: the section is multiplicative up to the factor set.
-* `TauCeti.wreathD16Cocycle_apply`: the factor set on coordinates.
-* `TauCeti.wreathD16Cocycle_isCocycle`: the factor set is a `2`-cocycle for the trivial action.
+* {forward}`TauCeti.WreathC2.mk_mul_mk`: the multiplication on coordinates.
+* {forward}`TauCeti.dihedralToWreath_eq_one_iff`: the kernel of $`D_{16} \to C_2 \wr C_2` is
+  $`\{1, r^4\}`.
+* {forward}`TauCeti.wreathSection_apply`: the section on coordinates.
+* {forward}`TauCeti.wreathSection_mul_wreathSection`: the section is multiplicative up to the factor
+  set.
+* {forward}`TauCeti.wreathD16Cocycle_apply`: the factor set on coordinates.
+* {forward}`TauCeti.wreathD16Cocycle_isCocycle`: the factor set is a $`2`-cocycle for the trivial
+  action.
 
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, th. I.4.2 and Remarque II.2.3: the dihedral
-  group of order eight as `C₂ ≀ C₂` with its tautological character, and the extension `D₁₆`.
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+  réelles*, Invent. Math. *78* (1984), 223–256, th. I.4.2 and Remarque II.2.3: the dihedral group of
+  order eight as $`C_2 \wr C_2` with its tautological character, and the extension $`D_{16}`.
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676.
 -/
 
@@ -73,44 +80,44 @@ namespace TauCeti
 
 open Multiplicative
 
-/-- **The wreath product `C₂ ≀ C₂`**, Mathlib's regular wreath product of the cyclic group of order
-two, written multiplicatively, by itself. It is the dihedral group of order eight; its elements are
-read on the coordinates `TauCeti.WreathC2.coordA`, `TauCeti.WreathC2.coordB` and
-`TauCeti.WreathC2.coordC`. -/
+/-- *The wreath product $`C_2 \wr C_2`*, Mathlib's regular wreath product of the cyclic group of
+order two, written multiplicatively, by itself. It is the dihedral group of order eight; its
+elements are read on the coordinates {forward}`TauCeti.WreathC2.coordA`,
+{forward}`TauCeti.WreathC2.coordB` and {forward}`TauCeti.WreathC2.coordC`. -/
 abbrev WreathC2 : Type := Multiplicative (ZMod 2) ≀ᵣ Multiplicative (ZMod 2)
 
 namespace WreathC2
 
-/-- The element of `C₂ ≀ C₂` with coordinates `(a, b, c)`: the base function takes the value `a`
-at the identity and `b` at the generator, and the top coordinate is `c`. -/
+/-- The element of $`C_2 \wr C_2` with coordinates $`(a, b, c)`: the base function takes the value
+{lean}`a` at the identity and {lean}`b` at the generator, and the top coordinate is {lean}`c`. -/
 def mk (a b c : ZMod 2) : WreathC2 :=
   ⟨fun x => ofAdd (if x = 1 then a else b), ofAdd c⟩
 
-/-- The first coordinate of an element of `C₂ ≀ C₂`: its base function at the identity. -/
+/-- The first coordinate of an element of $`C_2 \wr C_2`: its base function at the identity. -/
 def coordA (g : WreathC2) : ZMod 2 := toAdd (g.left 1)
 
-/-- The second coordinate of an element of `C₂ ≀ C₂`: its base function at the generator. -/
+/-- The second coordinate of an element of $`C_2 \wr C_2`: its base function at the generator. -/
 def coordB (g : WreathC2) : ZMod 2 := toAdd (g.left (ofAdd 1))
 
-/-- The third coordinate of an element of `C₂ ≀ C₂`: its top coordinate. -/
+/-- The third coordinate of an element of $`C_2 \wr C_2`: its top coordinate. -/
 def coordC (g : WreathC2) : ZMod 2 := toAdd g.right
 
-/-- The first coordinate of `(a, b, c)` is `a`. -/
+/-- The first coordinate of $`(a, b, c)` is {lean}`a`. -/
 @[simp]
 theorem coordA_mk (a b c : ZMod 2) : coordA (mk a b c) = a := by
   simp [coordA, mk]
 
-/-- The second coordinate of `(a, b, c)` is `b`. -/
+/-- The second coordinate of $`(a, b, c)` is {lean}`b`. -/
 @[simp]
 theorem coordB_mk (a b c : ZMod 2) : coordB (mk a b c) = b := by
   simp [coordB, mk]
 
-/-- The third coordinate of `(a, b, c)` is `c`. -/
+/-- The third coordinate of $`(a, b, c)` is {lean}`c`. -/
 @[simp]
 theorem coordC_mk (a b c : ZMod 2) : coordC (mk a b c) = c := by
   simp [coordC, mk]
 
-/-- Every element of `C₂ ≀ C₂` is the element with its own coordinates. -/
+/-- Every element of $`C_2 \wr C_2` is the element with its own coordinates. -/
 theorem mk_coordA_coordB_coordC (g : WreathC2) : mk (coordA g) (coordB g) (coordC g) = g := by
   obtain ⟨f, q⟩ := g
   refine RegularWreathProduct.ext (funext fun x => ?_) (by simp [mk, coordC])
@@ -118,7 +125,7 @@ theorem mk_coordA_coordB_coordC (g : WreathC2) : mk (coordA g) (coordB g) (coord
   · simp [mk, coordA]
   · simp [mk, coordB]
 
-/-- Elements of `C₂ ≀ C₂` with the same coordinates are equal. -/
+/-- Elements of $`C_2 \wr C_2` with the same coordinates are equal. -/
 @[ext]
 theorem ext {g h : WreathC2} (hA : coordA g = coordA h) (hB : coordB g = coordB h)
     (hC : coordC g = coordC h) : g = h := by
@@ -129,24 +136,24 @@ theorem mk_inj {a b c a' b' c' : ZMod 2} : mk a b c = mk a' b' c' ↔ a = a' ∧
   ⟨fun h => ⟨by simpa using congrArg coordA h, by simpa using congrArg coordB h,
     by simpa using congrArg coordC h⟩, by rintro ⟨rfl, rfl, rfl⟩; rfl⟩
 
-/-- The identity of `C₂ ≀ C₂` is `(0, 0, 0)`. -/
+/-- The identity of $`C_2 \wr C_2` is $`(0, 0, 0)`. -/
 @[simp]
 theorem mk_zero : mk 0 0 0 = 1 :=
   RegularWreathProduct.ext (funext fun x => by simp [mk]) rfl
 
-/-- The first coordinate of the identity is `0`. -/
+/-- The first coordinate of the identity is $`0`. -/
 @[simp]
 theorem coordA_one : coordA 1 = 0 := by rw [← mk_zero, coordA_mk]
 
-/-- The second coordinate of the identity is `0`. -/
+/-- The second coordinate of the identity is $`0`. -/
 @[simp]
 theorem coordB_one : coordB 1 = 0 := by rw [← mk_zero, coordB_mk]
 
-/-- The third coordinate of the identity is `0`. -/
+/-- The third coordinate of the identity is $`0`. -/
 @[simp]
 theorem coordC_one : coordC 1 = 0 := by rw [← mk_zero, coordC_mk]
 
-/-- **The multiplication of `C₂ ≀ C₂` on coordinates:** the top coordinate of the left factor
+/-- *The multiplication of $`C_2 \wr C_2` on coordinates:* the top coordinate of the left factor
 exchanges the two base coordinates of the right factor. -/
 theorem mk_mul_mk (a b c a' b' c' : ZMod 2) :
     mk a b c * mk a' b' c' =
@@ -176,7 +183,8 @@ theorem coordC_mul (g h : WreathC2) : coordC (g * h) = coordC g + coordC h := by
   rw [← mk_coordA_coordB_coordC g, ← mk_coordA_coordB_coordC h, mk_mul_mk]
   simp only [coordC_mk]
 
-/-- The inverse on coordinates: `(a, b, 0)` is its own inverse, and `(a, b, 1)⁻¹ = (b, a, 1)`. -/
+/-- The inverse on coordinates: $`(a, b, 0)` is its own inverse, and $`(a, b, 1)^{-1} = (b, a, 1)`.
+-/
 theorem inv_mk (a b c : ZMod 2) :
     (mk a b c)⁻¹ = mk (a + c * (a + b)) (b + c * (a + b)) c := by
   refine inv_eq_of_mul_eq_one_right ?_
@@ -206,34 +214,35 @@ end WreathC2
 
 open WreathC2
 
-/-- **The base group `C₂ × C₂` of `C₂ ≀ C₂`**, the kernel of the projection to the top factor: the
-elements with third coordinate `0`. It has index two (`TauCeti.index_wreathBase`). -/
+/-- *The base group $`C_2 \times C_2` of $`C_2 \wr C_2`*, the kernel of the projection to the top
+factor: the elements with third coordinate $`0`. It has index two
+({forward}`TauCeti.index_wreathBase`). -/
 def wreathBase : Subgroup WreathC2 := RegularWreathProduct.rightHom.ker
 
-/-- The base group consists of the elements with third coordinate `0`. -/
+/-- The base group consists of the elements with third coordinate $`0`. -/
 theorem mem_wreathBase_iff {g : WreathC2} : g ∈ wreathBase ↔ coordC g = 0 := by
   simp [wreathBase, coordC, MonoidHom.mem_ker, RegularWreathProduct.rightHom]
 
-/-- The elements outside the base group are those with third coordinate `1`. -/
+/-- The elements outside the base group are those with third coordinate $`1`. -/
 theorem notMem_wreathBase_iff {g : WreathC2} : g ∉ wreathBase ↔ coordC g = 1 := by
   rw [mem_wreathBase_iff]
   generalize coordC g = c
   revert c
   decide
 
-/-- **The swap `s = (0, 0, 1)` of `C₂ ≀ C₂`**, the generator of the top factor. It lies outside the
-base group, and multiplying by it on the left exchanges the two base coordinates. -/
+/-- *The swap $`s = (0, 0, 1)` of $`C_2 \wr C_2`*, the generator of the top factor. It lies outside
+the base group, and multiplying by it on the left exchanges the two base coordinates. -/
 def wreathSwap : WreathC2 := mk 0 0 1
 
-/-- The first coordinate of the swap is `0`. -/
+/-- The first coordinate of the swap is $`0`. -/
 @[simp]
 theorem coordA_wreathSwap : coordA wreathSwap = 0 := coordA_mk 0 0 1
 
-/-- The second coordinate of the swap is `0`. -/
+/-- The second coordinate of the swap is $`0`. -/
 @[simp]
 theorem coordB_wreathSwap : coordB wreathSwap = 0 := coordB_mk 0 0 1
 
-/-- The third coordinate of the swap is `1`. -/
+/-- The third coordinate of the swap is $`1`. -/
 @[simp]
 theorem coordC_wreathSwap : coordC wreathSwap = 1 := coordC_mk 0 0 1
 
@@ -241,14 +250,14 @@ theorem coordC_wreathSwap : coordC wreathSwap = 1 := coordC_mk 0 0 1
 theorem wreathSwap_notMem_wreathBase : wreathSwap ∉ wreathBase :=
   notMem_wreathBase_iff.2 coordC_wreathSwap
 
-/-- The base group of `C₂ ≀ C₂` has index two. -/
+/-- The base group of $`C_2 \wr C_2` has index two. -/
 theorem index_wreathBase : wreathBase.index = 2 := by
   rw [wreathBase, Subgroup.index_ker, MonoidHom.range_eq_top_of_surjective _
     (fun q => ⟨RegularWreathProduct.inl q, RegularWreathProduct.fun_id q⟩), Subgroup.card_top,
     Nat.card_eq_fintype_card]
   rfl
 
-/-- **The tautological character of the base group of `C₂ ≀ C₂`**, its first coordinate. -/
+/-- *The tautological character of the base group of $`C_2 \wr C_2`*, its first coordinate. -/
 def wreathTautological : wreathBase →* Multiplicative (ZMod 2) where
   toFun g := ofAdd (coordA (g : WreathC2))
   map_one' := by simp
@@ -262,35 +271,37 @@ theorem toAdd_wreathTautological (g : wreathBase) :
 
 open DihedralGroup
 
-/-- The underlying function of `TauCeti.dihedralToWreath`: `rⁱ ↦ (u s)ⁱ` and `f rⁱ ↦ s (u s)ⁱ`,
-with `u s = (1, 0, 1)` and `s = (0, 0, 1)`. -/
+/-- The underlying function of {forward}`TauCeti.dihedralToWreath`: $`r^i \mapsto (u s)^i` and
+$`f r^i \mapsto s (u s)^i`, with $`u s = (1, 0, 1)` and $`s = (0, 0, 1)`. -/
 private def dihedralToWreathFun : DihedralGroup 8 → WreathC2
   | .r i => mk 1 0 1 ^ i.val
   | .sr i => mk 0 0 1 * mk 1 0 1 ^ i.val
 
-/-- **The quotient map `D₁₆ → C₂ ≀ C₂`**, `r ↦ u s = (1, 0, 1)` and `f = sr 0 ↦ s = (0, 0, 1)`.
-Its kernel is the centre `{1, r⁴}` of `D₁₆` (`TauCeti.dihedralToWreath_eq_one_iff`). -/
+/-- *The quotient map $`D_{16} \to C_2 \wr C_2`*, $`r \mapsto u s = (1, 0, 1)` and
+$`f = sr 0 \mapsto s = (0, 0, 1)`. Its kernel is the centre $`\{1, r^4\}` of $`D_{16}`
+({forward}`TauCeti.dihedralToWreath_eq_one_iff`). -/
 def dihedralToWreath : DihedralGroup 8 →* WreathC2 where
   toFun := dihedralToWreathFun
   map_one' := by ext <;> decide +kernel
   map_mul' x y := by ext <;> revert x y <;> decide +kernel
 
-/-- The rotation `r` of `D₁₆` maps to `u s = (1, 0, 1)`. -/
+/-- The rotation {name}`r` of $`D_{16}` maps to $`u s = (1, 0, 1)`. -/
 theorem dihedralToWreath_r_one : dihedralToWreath (r 1) = mk 1 0 1 := by
   ext <;> decide +kernel
 
-/-- The reflection `f = sr 0` of `D₁₆` maps to the swap `s = (0, 0, 1)`. -/
+/-- The reflection {forward_lean}`f = sr 0` of $`D_{16}` maps to the swap $`s = (0, 0, 1)`. -/
 theorem dihedralToWreath_sr_zero : dihedralToWreath (sr 0) = wreathSwap := by
   ext <;> decide +kernel
 
-/-- **The kernel of `D₁₆ → C₂ ≀ C₂` is the centre `{1, r⁴}`.** -/
+/-- *The kernel of $`D_{16} \to C_2 \wr C_2` is the centre $`\{1, r^4\}`.* -/
 theorem dihedralToWreath_eq_one_iff (x : DihedralGroup 8) :
     dihedralToWreath x = 1 ↔ x = 1 ∨ x = r 4 := by
   rw [WreathC2.ext_iff]
   revert x
   decide +kernel
 
-/-- The section `(u s)ⁱ sʲ ↦ rⁱ fʲ` on coordinates, for `0 ≤ i < 4` and `0 ≤ j < 2`. -/
+/-- The section $`(u s)^i s^j \mapsto r^i f^j` on coordinates, for $`0 \le i < 4` and
+$`0 \le j < 2`. -/
 private def wreathSectionFun (a b c : ZMod 2) : DihedralGroup 8 :=
   if c = 0 then
     if a = 0 then (if b = 0 then r 0 else sr 5) else (if b = 0 then sr 7 else r 2)
@@ -307,18 +318,20 @@ private theorem dihedralToWreath_wreathSectionFun (g : WreathC2) :
   revert a b c
   decide +kernel
 
-/-- `D₁₆ → C₂ ≀ C₂` is surjective. -/
+/-- $`D_{16} \to C_2 \wr C_2` is surjective. -/
 theorem dihedralToWreath_surjective : Function.Surjective dihedralToWreath :=
   fun g => ⟨_, dihedralToWreath_wreathSectionFun g⟩
 
-/-- The inclusion of the centre `{1, r⁴}` of `D₁₆`, `C₂ → D₁₆`, `x ↦ r^{4x}`. -/
+/-- The inclusion of the centre $`\{1, r^4\}` of $`D_{16}`, $`C_2 \to D_{16}`, $`x \mapsto r^{4x}`.
+-/
 private def dihedralCentreIncl : Multiplicative (ZMod 2) →* DihedralGroup 8 where
   toFun x := r (4 * (toAdd x).val)
   map_one' := by decide
   map_mul' x y := by revert x y; decide
 
-/-- **`D₁₆` as an extension of `C₂ ≀ C₂` by `C₂`**: the kernel `C₂` is included as the centre
-`{1, r⁴}` of `D₁₆`, and the projection is `TauCeti.dihedralToWreath`. The extension is central. -/
+/-- *$`D_{16}` as an extension of $`C_2 \wr C_2` by $`C_2`*: the kernel $`C_2` is included as the
+centre $`\{1, r^4\}` of $`D_{16}`, and the projection is {name}`TauCeti.dihedralToWreath`. The
+extension is central. -/
 def wreathD16Extension :
     GroupExtension (Multiplicative (ZMod 2)) (DihedralGroup 8) WreathC2 where
   inl := dihedralCentreIncl
@@ -331,22 +344,24 @@ def wreathD16Extension :
     decide
   rightHom_surjective := dihedralToWreath_surjective
 
-/-- The projection of `TauCeti.wreathD16Extension` is `TauCeti.dihedralToWreath`. -/
+/-- The projection of {name}`TauCeti.wreathD16Extension` is {name}`TauCeti.dihedralToWreath`. -/
 @[simp]
 theorem wreathD16Extension_rightHom : wreathD16Extension.rightHom = dihedralToWreath := (rfl)
 
-/-- The kernel of `TauCeti.wreathD16Extension` is included as `x ↦ r^{4x}`. -/
+/-- The kernel of {name}`TauCeti.wreathD16Extension` is included as $`x \mapsto r^{4x}`. -/
 theorem wreathD16Extension_inl_apply (x : Multiplicative (ZMod 2)) :
     wreathD16Extension.inl x = r (4 * (toAdd x).val) := (rfl)
 
-/-- **The section `(u s)ⁱ sʲ ↦ rⁱ fʲ` of `D₁₆ → C₂ ≀ C₂`**, for `0 ≤ i < 4` and `0 ≤ j < 2`,
-with `u s = (1, 0, 1)`, `s = (0, 0, 1)` and `f = sr 0`. It sends the identity to the identity. -/
+/-- *The section $`(u s)^i s^j \mapsto r^i f^j` of $`D_{16} \to C_2 \wr C_2`*, for $`0 \le i < 4`
+and $`0 \le j < 2`, with $`u s = (1, 0, 1)`, $`s = (0, 0, 1)` and {forward_lean}`f = sr 0`. It sends
+the identity to the identity. -/
 def wreathSection : wreathD16Extension.Section where
   toFun g := wreathSectionFun (coordA g) (coordB g) (coordC g)
   rightInverse_rightHom := dihedralToWreath_wreathSectionFun
 
-/-- **The section on coordinates.** With `g = (a, b, c)`, `σ g` is the element `rⁱ fʲ` of `D₁₆`
-lifting `g = (u s)ⁱ sʲ`, written in Mathlib's `r`/`sr` normal form (`f = sr 0`). -/
+/-- *The section on coordinates.* With $`g = (a, b, c)`, $`\sigma g` is the element $`r^i f^j` of
+$`D_{16}` lifting $`g = (u s)^i s^j`, written in Mathlib's {name}`r`/{name}`sr` normal form
+({forward_lean}`f = sr 0`). -/
 theorem wreathSection_apply (g : WreathC2) :
     wreathSection g =
       if coordC g = 0 then
@@ -357,7 +372,7 @@ theorem wreathSection_apply (g : WreathC2) :
         else (if coordB g = 0 then r 1 else sr 6) :=
   (rfl)
 
-/-- The section is a right inverse of `D₁₆ → C₂ ≀ C₂`. -/
+/-- The section is a right inverse of $`D_{16} \to C_2 \wr C_2`. -/
 @[simp]
 theorem dihedralToWreath_wreathSection (g : WreathC2) : dihedralToWreath (wreathSection g) = g :=
   wreathSection.rightInverse_rightHom g
@@ -367,22 +382,22 @@ theorem wreathSection_one : wreathSection 1 = 1 := by
   rw [wreathSection_apply, coordA_one, coordB_one, coordC_one]
   decide
 
-/-- **The `D₁₆` extension cocycle** `c_{D₁₆}`: the factor set
-`σ g · σ h · σ (g h)⁻¹ ∈ {1, r⁴} ≅ C₂` of the section `σ = TauCeti.wreathSection` of
-`TauCeti.wreathD16Extension`, read in `ZMod 2`. Its value on coordinates is
-`TauCeti.wreathD16Cocycle_apply`. -/
+/-- *The $`D_{16}` extension cocycle* $`c_{D_{16}}`: the factor set
+$`\sigma(g) \cdot \sigma(h) \cdot \sigma(g h)^{-1} \in \{1, r^4\} \cong C_2` of the section
+{forward_lean}`σ = TauCeti.wreathSection` of {name}`TauCeti.wreathD16Extension`, read in
+{lean}`ZMod 2`. Its value on coordinates is {forward}`TauCeti.wreathD16Cocycle_apply`. -/
 noncomputable def wreathD16Cocycle (q : WreathC2 × WreathC2) : ZMod 2 :=
   toAdd (GroupExtension.factorSetFun wreathSection q)
 
-/-- **The section is multiplicative up to the factor set:**
-`σ g · σ h = r^{4 c(g, h)} · σ (g h)`. -/
+/-- *The section is multiplicative up to the factor set:*
+$`\sigma(g) \cdot \sigma(h) = r^{4 c(g, h)} \cdot \sigma(g h)`. -/
 theorem wreathSection_mul_wreathSection (g h : WreathC2) :
     wreathSection g * wreathSection h =
       r (4 * (wreathD16Cocycle (g, h)).val) * wreathSection (g * h) :=
   GroupExtension.section_mul wreathSection g h
 
-/-- **The `D₁₆` extension cocycle on coordinates.** With `g = (a, b, c)` and `h = (a', b', c')`,
-`c_{D₁₆} (g, h) = a b' + c (a' + b') + a c (a' + b') + c a' b'`. -/
+/-- *The $`D_{16}` extension cocycle on coordinates.* With $`g = (a, b, c)` and $`h = (a', b', c')`,
+$`c_{D_{16}} (g, h) = a b' + c (a' + b') + a c (a' + b') + c a' b'`. -/
 theorem wreathD16Cocycle_apply (g h : WreathC2) :
     wreathD16Cocycle (g, h) =
       coordA g * coordB h + coordC g * (coordA h + coordB h) +
@@ -399,8 +414,8 @@ theorem wreathD16Cocycle_apply (g h : WreathC2) :
   revert a b c a' b' c' z
   decide +kernel
 
-/-- **The `D₁₆` extension cocycle is a `2`-cocycle**, in the trivial-action form of
-`groupCohomology.IsCocycle₂`; the action is trivial because the extension is central. -/
+/-- *The $`D_{16}` extension cocycle is a $`2`-cocycle*, in the trivial-action form of
+{name}`groupCohomology.IsCocycle₂`; the action is trivial because the extension is central. -/
 theorem wreathD16Cocycle_isCocycle (g h j : WreathC2) :
     wreathD16Cocycle (g * h, j) + wreathD16Cocycle (g, h) =
       wreathD16Cocycle (h, j) + wreathD16Cocycle (g, h * j) := by

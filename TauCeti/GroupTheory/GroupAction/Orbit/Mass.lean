@@ -12,12 +12,14 @@ public import TauCeti.GroupTheory.DoubleCoset.Mass
 import Mathlib.Data.Nat.Cast.Order.Field
 import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso true
+
 /-!
 # Reciprocal stabilizer weights on orbits
 
-In a count of orbits by height, an orbit with stabilizer of order `r` contributes `1/r`
-to the mass. We use `TauCeti.cardStabilizerOnOrbit` to assign this real weight without
-choosing representatives. This is the summand of `TauCeti.orbitMass` viewed in the reals.
+In a count of orbits by height, an orbit with stabilizer of order $`r` contributes $`1/r`
+to the mass. We use {name}`TauCeti.cardStabilizerOnOrbit` to assign this real weight without
+choosing representatives. This is the summand of {name}`TauCeti.orbitMass` viewed in the reals.
 
 The normalization matters for actions with a kernel. Removing a finite kernel multiplies
 each weight by its order. More generally, a finite subgroup fixing a point gives a
@@ -84,7 +86,7 @@ theorem stabilizerWeight_le_one (q : orbitRel.Quotient G V) : q.stabilizerWeight
   rw [stabilizerWeight_def]
   exact Nat.cast_inv_le_one _
 
-/-- For a finite subgroup fixing `v`, multiplying the orbit weight by the subgroup order
+/-- For a finite subgroup fixing {lean}`v`, multiplying the orbit weight by the subgroup order
 gives the reciprocal of its index in the stabilizer. -/
 theorem natCard_mul_stabilizerWeight (v : V) {Z : Subgroup G} [Finite Z]
     (hZ : Z ≤ stabilizer G v) :
@@ -96,7 +98,7 @@ theorem natCard_mul_stabilizerWeight (v : V) {Z : Subgroup G} [Finite Z]
   rw [stabilizerWeight_mk, ← h, Nat.cast_mul, mul_inv_rev, mul_inv_cancel_left₀ hpos]
 
 /-- Passing through a surjection of acting groups scales the weight by the order of
-its finite kernel. Compatibility of the two actions is needed only at `v`. -/
+its finite kernel. Compatibility of the two actions is needed only at {lean}`v`. -/
 theorem natCard_ker_mul_stabilizerWeight {H : Type*} [Group H] [MulAction H V]
     (φ : G →* H) (hφ : Function.Surjective φ) [Finite φ.ker] (v : V)
     (h : ∀ g : G, φ g • v = g • v) :

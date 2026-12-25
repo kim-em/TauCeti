@@ -10,71 +10,86 @@ public import TauCeti.GroupTheory.GTree.Cayley
 public import TauCeti.GroupTheory.LambdaTree.Chiswell
 public import TauCeti.GroupTheory.LambdaTree.SerreGraph
 public import TauCeti.GroupTheory.LyndonLength.FreeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicial `G`-trees and isometric actions on `ℤ`-trees
+# Simplicial $`G`-trees and isometric actions on $`\mathbb{Z}`-trees
 
-A `G`-tree (`TauCeti.GTree`) is a simplicial Serre tree equipped with an action of `G` by graph
-automorphisms without edge inversions. Equipped with its integer-valued path metric, the vertex set
-of a `G`-tree is a `ℤ`-tree on which `G` acts by isometries without metric inversions
-(`TauCeti.GTree.isTree_pathMetric`, `TauCeti.GTree.isIsometricAction_pathMetric`,
-`TauCeti.GTree.not_lambdaMetric_isInversion`), and the two notions of elliptic and hyperbolic
-elements agree.
+A $`G`-tree ({name}`TauCeti.GTree`) is a simplicial Serre tree equipped with an action of $`G` by
+graph automorphisms without edge inversions. Equipped with its integer-valued path metric, the
+vertex set of a $`G`-tree is a $`\mathbb{Z}`-tree on which $`G` acts by isometries without metric
+inversions ({forward}`TauCeti.GTree.isTree_pathMetric`,
+{forward}`TauCeti.GTree.isIsometricAction_pathMetric`,
+{forward}`TauCeti.GTree.not_lambdaMetric_isInversion`), and the two notions of elliptic and
+hyperbolic elements agree.
 
-Conversely, an isometric action of `G` on a `ℤ`-tree `(X, d)` induces an action of `G` by graph
-automorphisms on the unit-distance Serre graph `d.toSerreGraph`
-(`TauCeti.LambdaMetric.IsIsometricAction.toSerreGraphAut`). An element `g : G` inverts a dart of
-`d.toSerreGraph` if and only if it is a metric inversion on `X`, meaning `g` fixes no point while
-`g ^ 2` does (`TauCeti.LambdaMetric.IsTree.exists_toSerreGraphAut_smul_eq_rev_iff`): if `g ^ 2`
-fixes `x` and `g` fixes no point, `g` reverses the geodesic `[x, g • x]`, which therefore has odd
-length `2 k + 1` and middle dart exchanged with its reverse by `g`. Consequently an isometric
-`ℤ`-tree action without metric inversions yields a `G`-tree (`TauCeti.LambdaMetric.IsTree.toGTree`)
-whose path metric recovers `d` along `TauCeti.LambdaMetric.IsTree.toGTreeVertexEquiv`.
+Conversely, an isometric action of $`G` on a $`\mathbb{Z}`-tree $`(X, d)` induces an action of $`G`
+by graph automorphisms on the unit-distance Serre graph {name}`TauCeti.LambdaMetric.toSerreGraph` of
+$`d` ({forward}`TauCeti.LambdaMetric.IsIsometricAction.toSerreGraphAut`). An element $`g : G`
+inverts a dart of this Serre graph of $`d` if and only if it is a metric inversion on $`X`, meaning
+$`g` fixes no point while $`g^2` does
+({forward}`TauCeti.LambdaMetric.IsTree.exists_toSerreGraphAut_smul_eq_rev_iff`): if $`g^2` fixes
+$`x` and $`g` fixes no point, $`g` reverses the geodesic $`[x, g \cdot x]`, which therefore has odd
+length $`2k + 1` and middle dart exchanged with its reverse by $`g`. Consequently an isometric
+$`\mathbb{Z}`-tree action without metric inversions yields a $`G`-tree
+({forward}`TauCeti.LambdaMetric.IsTree.toGTree`) whose path metric recovers $`d` along
+{forward}`TauCeti.LambdaMetric.IsTree.toGTreeVertexEquiv`.
 
-Combined with Chiswell's construction (`TauCeti.LyndonLength.exists_isFree_iff`), a group `G`
-admits a free `ℤ`-valued Lyndon length function if and only if it acts freely (without inversions)
-on a simplicial `G`-tree (`TauCeti.LyndonLength.exists_isFree_int_iff`). For the free group
-`FreeGroup α`, the based length function of the Cayley `G`-tree at the identity vertex
-`TauCeti.GTree.cayleyBaseVertex` is word length `TauCeti.LyndonLength.freeGroupNorm`, and
-Chiswell's equivariant embedding identifies the Chiswell `ℤ`-tree of `freeGroupNorm` with the
-Cayley tree (`TauCeti.GTree.basedLength_cayleyBaseVertex`,
-`TauCeti.GTree.chiswellEmbed_cayley_bijective`).
+Combined with Chiswell's construction ({name}`TauCeti.LyndonLength.exists_isFree_iff`), a group $`G`
+admits a free $`\mathbb{Z}`-valued Lyndon length function if and only if it acts freely (without
+inversions) on a simplicial $`G`-tree ({forward}`TauCeti.LyndonLength.exists_isFree_int_iff`). For
+the free group {forward_lean}`FreeGroup α`, the based length function of the Cayley $`G`-tree at the
+identity vertex {name}`TauCeti.GTree.cayleyBaseVertex` is word length
+{name}`TauCeti.LyndonLength.freeGroupNorm`, and Chiswell's equivariant embedding identifies the
+Chiswell $`\mathbb{Z}`-tree of {forward_lean (ns := TauCeti.LyndonLength.IsFree)}`freeGroupNorm`
+with the Cayley tree ({forward}`TauCeti.GTree.basedLength_cayleyBaseVertex`,
+{forward}`TauCeti.GTree.chiswellEmbed_cayley_bijective`).
 
 ## Main definitions
 
-* `TauCeti.GTree.pathMetric`: the `ℤ`-valued path metric on the vertices of a `G`-tree.
-* `TauCeti.LambdaMetric.IsIsometricAction.toSerreGraphAut`: the action on `d.toSerreGraph` induced
-  by an isometric action on `(X, d)`.
-* `TauCeti.LambdaMetric.IsTree.toGTree`: the `G`-tree attached to an inversion-free isometric
-  action on a `ℤ`-tree, with vertex and dart coordinates
-  `TauCeti.LambdaMetric.IsTree.toGTreeVertexEquiv` and
-  `TauCeti.LambdaMetric.IsTree.toGTreeDartEquiv`.
-* `TauCeti.LyndonLength.IsFree.chiswellGTree`: the Chiswell `G`-tree of a free `ℤ`-valued Lyndon
-  length function, with coordinates `TauCeti.LyndonLength.IsFree.chiswellGTreeVertexEquiv` and
-  `TauCeti.LyndonLength.IsFree.chiswellGTreeDartEquiv`, and root vertex
-  `TauCeti.LyndonLength.IsFree.chiswellGTreeRoot`.
+* {forward}`TauCeti.GTree.pathMetric`: the $`\mathbb{Z}`-valued path metric on the vertices of a
+  $`G`-tree.
+* {forward}`TauCeti.LambdaMetric.IsIsometricAction.toSerreGraphAut`: the action on
+  {name}`TauCeti.LambdaMetric.toSerreGraph` of $`d` induced by an isometric action on $`(X, d)`.
+* {forward}`TauCeti.LambdaMetric.IsTree.toGTree`: the $`G`-tree attached to an inversion-free
+  isometric action on a $`\mathbb{Z}`-tree, with vertex and dart coordinates
+  {forward}`TauCeti.LambdaMetric.IsTree.toGTreeVertexEquiv` and
+  {forward}`TauCeti.LambdaMetric.IsTree.toGTreeDartEquiv`.
+* {forward}`TauCeti.LyndonLength.IsFree.chiswellGTree`: the Chiswell $`G`-tree of a free
+  $`\mathbb{Z}`-valued Lyndon length function, with coordinates
+  {forward}`TauCeti.LyndonLength.IsFree.chiswellGTreeVertexEquiv` and
+  {forward}`TauCeti.LyndonLength.IsFree.chiswellGTreeDartEquiv`, and root vertex
+  {forward}`TauCeti.LyndonLength.IsFree.chiswellGTreeRoot`.
 
 ## Main results
 
-* `TauCeti.GTree.not_lambdaMetric_isInversion`, `TauCeti.GTree.lambdaMetric_isHyperbolic_iff`:
-  a `G`-tree has no metric inversions, and metric hyperbolicity agrees with `GTree.IsHyperbolic`.
-* `TauCeti.GTree.basedLength_cayleyBaseVertex`, `TauCeti.GTree.chiswellEmbed_cayley_bijective`:
-  the based length function of `GTree.cayley α` at `1` is `freeGroupNorm α`, and Chiswell's
-  embedding onto `GTree.cayley α` is bijective.
-* `TauCeti.LambdaMetric.IsTree.exists_toSerreGraphAut_smul_eq_rev_iff`: `g` inverts a dart of
-  `d.toSerreGraph` if and only if `g` is a metric inversion on `(X, d)`.
-* `TauCeti.LyndonLength.IsFree.chiswellGTree_isHyperbolic_iff`,
-  `TauCeti.LyndonLength.IsFree.chiswellGTree_isElliptic_iff`: on `hl.chiswellGTree`, nontrivial
-  elements are hyperbolic and only `1` is elliptic.
-* `TauCeti.LyndonLength.exists_isFree_int_iff`,
-  `TauCeti.LyndonLength.exists_isFree_int_iff_stabilizer_eq_bot`: `G` has a free `ℤ`-valued Lyndon
-  length function if and only if `G` acts freely on a simplicial `G`-tree.
+* {forward}`TauCeti.GTree.not_lambdaMetric_isInversion`,
+  {forward}`TauCeti.GTree.lambdaMetric_isHyperbolic_iff`: a $`G`-tree has no metric inversions, and
+  metric hyperbolicity agrees with {name (full := TauCeti.GTree.IsHyperbolic)}`GTree.IsHyperbolic`.
+* {forward}`TauCeti.GTree.basedLength_cayleyBaseVertex`,
+  {forward}`TauCeti.GTree.chiswellEmbed_cayley_bijective`: the based length function of
+  {forward_lean (ns := TauCeti.LambdaMetric.IsTree)}`GTree.cayley α` at $`1` is
+  $`\operatorname{freeGroupNorm}(\alpha)`, and Chiswell's embedding onto
+  {forward_lean (ns := TauCeti.LambdaMetric.IsTree)}`GTree.cayley α` is bijective.
+* {forward}`TauCeti.LambdaMetric.IsTree.exists_toSerreGraphAut_smul_eq_rev_iff`: $`g` inverts a dart
+  of the Serre graph {name}`TauCeti.LambdaMetric.toSerreGraph` of $`d` if and only if $`g` is a
+  metric inversion on $`(X, d)`.
+* {forward}`TauCeti.LyndonLength.IsFree.chiswellGTree_isHyperbolic_iff`,
+  {forward}`TauCeti.LyndonLength.IsFree.chiswellGTree_isElliptic_iff`: on
+  {forward}`TauCeti.LyndonLength.IsFree.chiswellGTree` of $`hl`, nontrivial elements are hyperbolic
+  and only $`1` is elliptic.
+* {forward}`TauCeti.LyndonLength.exists_isFree_int_iff`,
+  {forward}`TauCeti.LyndonLength.exists_isFree_int_iff_stabilizer_eq_bot`: $`G` has a free
+  $`\mathbb{Z}`-valued Lyndon length function if and only if $`G` acts freely on a simplicial
+  $`G`-tree.
 
 ## References
 
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §§2.1 and 3.1.
-* R. C. Lyndon, *Length functions in groups*, Math. Scand. 12 (1963), 209–234.
-* J.-P. Serre, *Trees*, Chapter I, §§2–3 and §6.
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §§2.1 and 3.1.
+* R. C. Lyndon, _Length functions in groups_, Math. Scand. 12 (1963), 209–234.
+* J.-P. Serre, _Trees_, Chapter I, §§2–3 and §6.
 -/
 
 public section
@@ -83,13 +98,13 @@ universe u v w
 
 namespace TauCeti
 
-/-! ### From a `G`-tree to an inversion-free `ℤ`-tree action -/
+/-! ### From a $`G`-tree to an inversion-free $`\mathbb{Z}`-tree action -/
 
 namespace GTree
 
 variable {G : Type w} [Group G] (T : GTree.{u, v} G)
 
-/-- The integer-valued path metric on the vertices of a `G`-tree. -/
+/-- The integer-valued path metric on the vertices of a {lean}`G`-tree. -/
 noncomputable def pathMetric : LambdaMetric ℤ T.V :=
   T.preconnected.pathMetric
 
@@ -97,11 +112,11 @@ noncomputable def pathMetric : LambdaMetric ℤ T.V :=
 theorem pathMetric_apply (a b : T.V) : T.pathMetric a b = T.dist a b :=
   T.preconnected.pathMetric_apply a b
 
-/-- The vertex set of a `G`-tree, with its path metric, is a `ℤ`-tree. -/
+/-- The vertex set of a {lean}`G`-tree, with its path metric, is a $`\mathbb{Z}`-tree. -/
 theorem isTree_pathMetric : T.pathMetric.IsTree :=
   T.isTree.isTree_pathMetric
 
-/-- A group `G` acts by isometries for the path metric of any `G`-tree. -/
+/-- A group {lean}`G` acts by isometries for the path metric of any {lean}`G`-tree. -/
 theorem isIsometricAction_pathMetric : T.pathMetric.IsIsometricAction G :=
   T.pathMetric.isIsometricAction_iff.2 fun g a b => by simp
 
@@ -110,15 +125,16 @@ theorem lambdaMetric_isElliptic_iff {g : G} :
     LambdaMetric.IsElliptic T.V g ↔ T.IsElliptic g :=
   LambdaMetric.isElliptic_iff.trans T.isElliptic_iff.symm
 
-/-- An action on a `G`-tree has no metric inversions: if `g ^ 2` fixes a vertex, so does `g`. -/
+/-- An action on a {lean}`G`-tree has no metric inversions: if $`g^2` fixes a vertex, so does
+{lean}`g`. -/
 theorem not_lambdaMetric_isInversion (g : G) : ¬LambdaMetric.IsInversion T.V g := by
   intro h
   obtain ⟨hne, hsq⟩ := LambdaMetric.isInversion_iff.1 h
   rw [T.lambdaMetric_isElliptic_iff] at hne hsq
   exact hne ((T.isElliptic_pow_iff (n := 2)).1 hsq |>.resolve_right (by decide))
 
-/-- Metric hyperbolicity on `T.V` agrees with `GTree.IsHyperbolic`, since a `G`-tree has no
-inversions. -/
+/-- Metric hyperbolicity on {lean}`T.V` agrees with {name}`GTree.IsHyperbolic`, since a
+{lean}`G`-tree has no inversions. -/
 @[simp]
 theorem lambdaMetric_isHyperbolic_iff {g : G} :
     LambdaMetric.IsHyperbolic T.V g ↔ T.IsHyperbolic g := by
@@ -129,14 +145,14 @@ theorem lambdaMetric_isHyperbolic_iff {g : G} :
     exact ⟨hne, fun hsq =>
       T.not_lambdaMetric_isInversion g (LambdaMetric.isInversion_iff.2 ⟨hne, hsq⟩)⟩
 
-/-- Metric freeness of the vertex action of a `G`-tree means that every nontrivial element is
+/-- Metric freeness of the vertex action of a {lean}`G`-tree means that every nontrivial element is
 hyperbolic. -/
 theorem lambdaMetric_isFreeAction_iff :
     LambdaMetric.IsFreeAction G T.V ↔ ∀ g : G, g ≠ 1 → T.IsHyperbolic g :=
   LambdaMetric.isFreeAction_iff.trans (forall₂_congr fun _ _ => T.lambdaMetric_isHyperbolic_iff)
 
-/-- Metric freeness of the vertex action of a `G`-tree is equivalent to triviality of all vertex
-stabilizers. -/
+/-- Metric freeness of the vertex action of a {lean}`G`-tree is equivalent to triviality of all
+vertex stabilizers. -/
 theorem lambdaMetric_isFreeAction_iff_stabilizer_eq_bot :
     LambdaMetric.IsFreeAction G T.V ↔ ∀ v : T.V, MulAction.stabilizer G v = ⊥ := by
   rw [T.lambdaMetric_isFreeAction_iff]
@@ -146,8 +162,8 @@ theorem lambdaMetric_isFreeAction_iff_stabilizer_eq_bot :
 
 /-! ### Compatibility with the Cayley tree of a free group -/
 
-/-- The based length function of the Cayley `G`-tree of `FreeGroup α` at the identity vertex is
-word length `LyndonLength.freeGroupNorm α`. -/
+/-- The based length function of the Cayley $`G`-tree of {lean}`FreeGroup α` at the identity vertex
+is word length {lean}`LyndonLength.freeGroupNorm α`. -/
 @[simp]
 theorem basedLength_cayleyBaseVertex {α : Type u} [DecidableEq α] :
     (cayley α).isTree_pathMetric.basedLength (cayley α).isIsometricAction_pathMetric
@@ -160,8 +176,9 @@ theorem basedLength_cayleyBaseVertex {α : Type u} [DecidableEq α] :
     cayleyVertexEquiv_cayleyBaseVertex, inv_one, one_mul, mul_one] at hd
   exact hd
 
-/-- Chiswell's equivariant isometric embedding maps the Chiswell `ℤ`-tree of
-`LyndonLength.freeGroupNorm α` bijectively onto the vertex set of the Cayley tree `cayley α`. -/
+/-- Chiswell's equivariant isometric embedding maps the Chiswell $`\mathbb{Z}`-tree of
+{lean}`LyndonLength.freeGroupNorm α` bijectively onto the vertex set of the Cayley tree
+{lean}`cayley α`. -/
 theorem chiswellEmbed_cayley_bijective {α : Type u} [DecidableEq α] :
     Function.Bijective
       (LyndonLength.chiswellEmbed (cayley α).isTree_pathMetric
@@ -177,7 +194,7 @@ theorem chiswellEmbed_cayley_bijective {α : Type u} [DecidableEq α] :
 
 end GTree
 
-/-! ### From an inversion-free `ℤ`-tree action to a `G`-tree -/
+/-! ### From an inversion-free $`\mathbb{Z}`-tree action to a $`G`-tree -/
 
 namespace LambdaMetric
 
@@ -194,7 +211,8 @@ private def smulUnitDistEquiv (hG : d.IsIsometricAction G) (g : G) :
   left_inv p := Subtype.ext (Prod.ext (inv_smul_smul g p.val.1) (inv_smul_smul g p.val.2))
   right_inv p := Subtype.ext (Prod.ext (smul_inv_smul g p.val.1) (smul_inv_smul g p.val.2))
 
-/-- The automorphism of `d.toSerreGraph` induced by an element `g : G` of an isometric action. -/
+/-- The automorphism of {lean}`d.toSerreGraph` induced by an element $`g : G` of an isometric
+action. -/
 private noncomputable def IsIsometricAction.toSerreGraphIso (hG : d.IsIsometricAction G) (g : G) :
     d.toSerreGraph.Aut where
   equivV := d.toSerreGraphVertexEquiv.trans
@@ -204,8 +222,8 @@ private noncomputable def IsIsometricAction.toSerreGraphIso (hG : d.IsIsometricA
   map_src e := d.toSerreGraphVertexEquiv.injective (by simp [smulUnitDistEquiv])
   map_rev e := d.toSerreGraphDartEquiv.injective (Subtype.ext (by simp [smulUnitDistEquiv]))
 
-/-- An isometric action of `G` on a `ℤ`-metric space `(X, d)` induces a group action by graph
-automorphisms on the unit-distance Serre graph `d.toSerreGraph`. -/
+/-- An isometric action of {lean}`G` on a $`\mathbb{Z}`-metric space $`(X, d)` induces a group
+action by graph automorphisms on the unit-distance Serre graph {lean}`d.toSerreGraph`. -/
 noncomputable def IsIsometricAction.toSerreGraphAut (hG : d.IsIsometricAction G) :
     G →* d.toSerreGraph.Aut where
   toFun := hG.toSerreGraphIso
@@ -241,8 +259,8 @@ theorem IsIsometricAction.toSerreGraphDartEquiv_smul (hG : d.IsIsometricAction G
   simp [SerreGraph.Aut.smul_dart_def, IsIsometricAction.toSerreGraphAut,
     IsIsometricAction.toSerreGraphIso, smulUnitDistEquiv]
 
-/-- If `g ^ 2 • x = x` in a `ℤ`-tree `(X, d)` and `d x (g • x)` is odd, then `g` reverses the
-middle dart of `[x, g • x]` in `d.toSerreGraph`. -/
+/-- If $`g^2 \cdot x = x` in a $`\mathbb{Z}`-tree $`(X, d)` and {lean}`d x (g • x)` is odd, then
+{lean}`g` reverses the middle dart of $`[x, g \cdot x]` in {lean}`d.toSerreGraph`. -/
 private theorem IsTree.exists_toSerreGraphAut_smul_eq_rev_of_odd (hd : d.IsTree)
     (hG : d.IsIsometricAction G) {g : G} {x : X} (hx : g ^ 2 • x = x)
     (hodd : Odd (d x (g • x))) :
@@ -264,8 +282,9 @@ private theorem IsTree.exists_toSerreGraphAut_smul_eq_rev_of_odd (hd : d.IsTree)
     ((hd.smul_apply_of_sq_smul_eq hG hx hf0 hfD hf hk).trans (congrArg f hDk))
     ((hd.smul_apply_of_sq_smul_eq hG hx hf0 hfD hf hk1).trans (congrArg f hDk1))
 
-/-- In a `ℤ`-tree `(X, d)` with an isometric action of `G`, an element `g` reverses a dart of
-`d.toSerreGraph` if and only if `g` is a metric inversion on `X`. -/
+/-- In a $`\mathbb{Z}`-tree $`(X, d)` with an isometric action of {lean}`G`, an element {lean}`g`
+reverses a dart of {lean}`d.toSerreGraph` if and only if {lean}`g` is a metric inversion on
+{lean}`X`. -/
 theorem IsTree.exists_toSerreGraphAut_smul_eq_rev_iff (hd : d.IsTree) (hG : d.IsIsometricAction G)
     (g : G) :
     (∃ e : d.toSerreGraph.E, hG.toSerreGraphAut g • e = d.toSerreGraph.rev e) ↔
@@ -289,9 +308,10 @@ theorem IsTree.exists_toSerreGraphAut_smul_eq_rev_iff (hd : d.IsTree) (hG : d.Is
     exact hd.exists_toSerreGraphAut_smul_eq_rev_of_odd hG hx
       (Int.not_even_iff_odd.1 (hd.not_even_dist_smul_of_sq_smul_eq hG hne hx))
 
-/-- An inversion-free isometric action of `G` on a `ℤ`-tree `(X, d)` defines a simplicial `G`-tree
-with vertices `X` and unit-distance darts; use `IsTree.toGTreeVertexEquiv` and
-`IsTree.toGTreeDartEquiv` to pass between the `G`-tree and `X`. -/
+/-- An inversion-free isometric action of {lean}`G` on a $`\mathbb{Z}`-tree $`(X, d)` defines a
+simplicial {lean}`G`-tree with vertices {lean}`X` and unit-distance darts; use
+{forward}`IsTree.toGTreeVertexEquiv` and {forward}`IsTree.toGTreeDartEquiv` to pass between the
+{lean}`G`-tree and {lean}`X`. -/
 noncomputable def IsTree.toGTree (hd : d.IsTree) (hG : d.IsIsometricAction G)
     (hinv : ∀ g : G, ¬IsInversion X g) : GTree.{u, u} G where
   toSerreGraph := d.toSerreGraph
@@ -301,12 +321,12 @@ noncomputable def IsTree.toGTree (hd : d.IsTree) (hG : d.IsIsometricAction G)
     hinv g ((hd.exists_toSerreGraphAut_smul_eq_rev_iff hG g).1
       ⟨e, by rwa [SerreGraph.Aut.smul_dart_def]⟩)
 
-/-- The vertices of `hd.toGTree hG hinv` are identified with `X`. -/
+/-- The vertices of {lean}`hd.toGTree hG hinv` are identified with {lean}`X`. -/
 noncomputable def IsTree.toGTreeVertexEquiv (hd : d.IsTree) (hG : d.IsIsometricAction G)
     (hinv : ∀ g : G, ¬IsInversion X g) : (hd.toGTree hG hinv).V ≃ X :=
   d.toSerreGraphVertexEquiv
 
-/-- The darts of `hd.toGTree hG hinv` are identified with ordered pairs `(x, y)` at unit
+/-- The darts of {lean}`hd.toGTree hG hinv` are identified with ordered pairs $`(x, y)` at unit
 distance. -/
 noncomputable def IsTree.toGTreeDartEquiv (hd : d.IsTree) (hG : d.IsIsometricAction G)
     (hinv : ∀ g : G, ¬IsInversion X g) :
@@ -391,7 +411,7 @@ end ToSerreGraphAut
 
 end LambdaMetric
 
-/-! ### Free `ℤ`-valued length functions and free `G`-tree actions -/
+/-! ### Free $`\mathbb{Z}`-valued length functions and free $`G`-tree actions -/
 
 namespace LyndonLength
 
@@ -410,26 +430,27 @@ private theorem IsFree.not_isInversion_chiswellTree (hl : l.IsFree) (g : G) :
     ¬LambdaMetric.IsInversion l.ChiswellTree g :=
   hl.isFreeAction_chiswellTree.not_isInversion g
 
-/-- The Chiswell `G`-tree attached to a free `ℤ`-valued Lyndon length function on `G`. Use
-`IsFree.chiswellGTreeVertexEquiv` and `IsFree.chiswellGTreeDartEquiv` to pass between the `G`-tree
-and `l.ChiswellTree`. -/
+/-- The Chiswell {lean}`G`-tree attached to a free $`\mathbb{Z}`-valued Lyndon length function on
+{lean}`G`. Use {forward}`IsFree.chiswellGTreeVertexEquiv` and
+{forward}`IsFree.chiswellGTreeDartEquiv` to pass between the {lean}`G`-tree and
+{lean}`l.ChiswellTree`. -/
 noncomputable def IsFree.chiswellGTree : GTree.{u, u} G :=
   hl.isTree_chiswellMetric.toGTree l.isIsometricAction_chiswellMetric
     hl.not_isInversion_chiswellTree
 
-/-- The vertices of `hl.chiswellGTree` are identified with `l.ChiswellTree`. -/
+/-- The vertices of {lean}`hl.chiswellGTree` are identified with {lean}`l.ChiswellTree`. -/
 noncomputable def IsFree.chiswellGTreeVertexEquiv : hl.chiswellGTree.V ≃ l.ChiswellTree :=
   hl.isTree_chiswellMetric.toGTreeVertexEquiv l.isIsometricAction_chiswellMetric
     hl.not_isInversion_chiswellTree
 
-/-- The darts of `hl.chiswellGTree` are identified with ordered pairs in `l.ChiswellTree` at unit
-distance. -/
+/-- The darts of {lean}`hl.chiswellGTree` are identified with ordered pairs in
+{lean}`l.ChiswellTree` at unit distance. -/
 noncomputable def IsFree.chiswellGTreeDartEquiv :
     hl.chiswellGTree.E ≃ { p : l.ChiswellTree × l.ChiswellTree // l.chiswellMetric p.1 p.2 = 1 } :=
   hl.isTree_chiswellMetric.toGTreeDartEquiv l.isIsometricAction_chiswellMetric
     hl.not_isInversion_chiswellTree
 
-/-- The root vertex of `hl.chiswellGTree` corresponding to `ChiswellTree.root l`. -/
+/-- The root vertex of {lean}`hl.chiswellGTree` corresponding to {lean}`ChiswellTree.root l`. -/
 noncomputable def IsFree.chiswellGTreeRoot : hl.chiswellGTree.V :=
   hl.chiswellGTreeVertexEquiv.symm (ChiswellTree.root l)
 
@@ -482,7 +503,7 @@ theorem IsFree.chiswellGTree_dist (u v : hl.chiswellGTree.V) :
   hl.isTree_chiswellMetric.toGTree_dist l.isIsometricAction_chiswellMetric
     hl.not_isInversion_chiswellTree u v
 
-/-- On `hl.chiswellGTree`, an element of `G` acts hyperbolically if and only if it is
+/-- On {lean}`hl.chiswellGTree`, an element of {lean}`G` acts hyperbolically if and only if it is
 nontrivial. -/
 @[simp]
 theorem IsFree.chiswellGTree_isHyperbolic_iff {g : G} :
@@ -491,13 +512,14 @@ theorem IsFree.chiswellGTree_isHyperbolic_iff {g : G} :
   rw [IsFree.chiswellGTree, LambdaMetric.IsTree.toGTree_isHyperbolic_iff]
   exact LambdaMetric.isFreeAction_iff.1 hl.isFreeAction_chiswellTree g hg
 
-/-- On `hl.chiswellGTree`, an element of `G` is elliptic if and only if it is `1`. -/
+/-- On {lean}`hl.chiswellGTree`, an element of {lean}`G` is elliptic if and only if it is $`1`. -/
 @[simp]
 theorem IsFree.chiswellGTree_isElliptic_iff {g : G} :
     hl.chiswellGTree.IsElliptic g ↔ g = 1 := by
   rw [← hl.chiswellGTree.not_isHyperbolic_iff, hl.chiswellGTree_isHyperbolic_iff, not_not]
 
-/-- The based length function of `hl.chiswellGTree` at `hl.chiswellGTreeRoot` recovers `l`. -/
+/-- The based length function of {lean}`hl.chiswellGTree` at {lean}`hl.chiswellGTreeRoot` recovers
+{lean}`l`. -/
 @[simp]
 theorem IsFree.basedLength_chiswellGTree :
     hl.chiswellGTree.isTree_pathMetric.basedLength hl.chiswellGTree.isIsometricAction_pathMetric
@@ -507,8 +529,8 @@ theorem IsFree.basedLength_chiswellGTree :
 
 end ChiswellGTree
 
-/-- A group `G` admits a free `ℤ`-valued Lyndon length function if and only if it acts on a
-simplicial `G`-tree in which every nontrivial element is hyperbolic. -/
+/-- A group {lean}`G` admits a free $`\mathbb{Z}`-valued Lyndon length function if and only if it
+acts on a simplicial {lean}`G`-tree in which every nontrivial element is hyperbolic. -/
 theorem exists_isFree_int_iff (G : Type u) [Group G] :
     (∃ l : LyndonLength G ℤ, l.IsFree) ↔
       ∃ T : GTree.{u, u} G, ∀ g : G, g ≠ 1 → T.IsHyperbolic g := by
@@ -520,8 +542,9 @@ theorem exists_isFree_int_iff (G : Type u) [Group G] :
     (T.isTree_pathMetric.isFree_basedLength_iff T.isIsometricAction_pathMetric v).2
       (T.lambdaMetric_isFreeAction_iff.2 hT)⟩
 
-/-- A group `G` admits a free `ℤ`-valued Lyndon length function if and only if it acts freely
-(with trivial vertex stabilizers and without edge inversions) on a simplicial `G`-tree. -/
+/-- A group {lean}`G` admits a free $`\mathbb{Z}`-valued Lyndon length function if and only if it
+acts freely (with trivial vertex stabilizers and without edge inversions) on a simplicial
+{lean}`G`-tree. -/
 theorem exists_isFree_int_iff_stabilizer_eq_bot (G : Type u) [Group G] :
     (∃ l : LyndonLength G ℤ, l.IsFree) ↔
       ∃ T : GTree.{u, u} G, ∀ v : T.V, MulAction.stabilizer G v = ⊥ := by

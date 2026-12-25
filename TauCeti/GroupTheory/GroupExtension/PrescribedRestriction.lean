@@ -8,42 +8,52 @@ module
 public import TauCeti.GroupTheory.GroupExtension.LiftObstruction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression.Character
 import Mathlib.GroupTheory.NoncommCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts through a central extension with a prescribed restriction
 
-Let `1 → M → E → Q → 1` be a central extension, `q : G →* Q`, `N` a normal subgroup of `G` and
-`ρ_N : N →* E` a lift of `q` on `N` that is equivariant: `A ρ_N(n) A⁻¹ = ρ_N(γ n γ⁻¹)` for every
-`γ ∈ G`, every `A ∈ E` over `q γ` and every `n ∈ N` (`GroupExtension.IsEquivariantLiftOn`). Given a
-lift `ℓ : G →* E` of `q`, its restriction to `N` is `χ · ρ_N` for a unique homomorphism
-`χ : N →* M` (`GroupExtension.restrictionCharacter`), which is invariant under conjugation by `G`
-(`GroupExtension.restrictionCharacter_conjNormal`). Since lifts of `q` differ by homomorphisms
-`G →* M`, some lift of `q` restricts to `ρ_N` exactly when `χ` extends to a homomorphism `G →* M`
-(`GroupExtension.exists_lift_restrict_eq_iff`).
+Let $`1 \to M \to E \to Q \to 1` be a central extension, $`q` a homomorphism from $`G` to $`Q`, $`N`
+a normal subgroup of $`G` and $`\rho_N`, a homomorphism from $`N` to $`E`, a lift of $`q` on $`N`
+that is equivariant: $`A \rho_N(n) A^{-1} = \rho_N(\gamma n \gamma^{-1})` for every $`\gamma \in G`,
+every $`A \in E` over $`q \gamma` and every $`n \in N`
+({forward}`GroupExtension.IsEquivariantLiftOn`). Given a lift $`\ell` from $`G` to $`E` of $`q`, its
+restriction to $`N` is $`\chi \cdot \rho_N` for a unique homomorphism $`\chi` from $`N` to $`M`
+({forward}`GroupExtension.restrictionCharacter`), which is invariant under conjugation by $`G`
+({forward}`GroupExtension.restrictionCharacter_conjNormal`). Since lifts of $`q` differ by
+homomorphisms from $`G` to $`M`, some lift of $`q` restricts to $`\rho_N` exactly when $`\chi`
+extends to a homomorphism from $`G` to $`M` ({forward}`GroupExtension.exists_lift_restrict_eq_iff`).
 
-For a discrete group `G`, the extension criterion is the vanishing of the transgression of the
-class of `χ` in `H¹(N, M)^G` (`GroupExtension.restrictionCharacterClass`), by the five-term
-sequence: `GroupExtension.exists_lift_restrict_eq_iff_discreteTransgression_eq_zero`.
+For a discrete group $`G`, the extension criterion is the vanishing of the transgression of the
+class of $`\chi` in $`H^1(N, M)^G` ({forward}`GroupExtension.restrictionCharacterClass`), by the
+five-term sequence:
+{forward}`GroupExtension.exists_lift_restrict_eq_iff_discreteTransgression_eq_zero`.
 
 ## Main definitions
 
-* `GroupExtension.IsEquivariantLiftOn S q ρN`: `ρN` lifts `q` on `N` and conjugation by lifts of
-  `q γ` acts on it as conjugation by `γ`.
-* `GroupExtension.restrictionCharacter`: the character `χ : N →* M` with `ℓ|_N = χ · ρ_N`.
-* `GroupExtension.restrictionCharacterClass`: its class in `H¹(N, M)^G`, for a discrete group `G`.
+* {forward}`GroupExtension.IsEquivariantLiftOn` of $`S`, $`q` and ρN: $`\rho_N` lifts $`q` on $`N`
+  and conjugation by lifts of $`q \gamma` acts on it as conjugation by $`\gamma`.
+* {forward}`GroupExtension.restrictionCharacter`: the character $`\chi` from $`N` to $`M` with
+  $`\mathcal{l}|_N = \chi \cdot \rho_N`.
+* {forward}`GroupExtension.restrictionCharacterClass`: its class in $`H^1(N, M)^G`, for a discrete
+  group $`G`.
 
 ## Main results
 
-* `GroupExtension.restrictionCharacter_spec` and `GroupExtension.restrictionCharacter_unique`.
-* `GroupExtension.restrictionCharacter_conjNormal`: `χ` is invariant under conjugation by `G`.
-* `GroupExtension.exists_lift_restrict_eq_iff`: **some lift restricts to `ρ_N` exactly when `χ`
-  extends to `G`.**
-* `GroupExtension.exists_lift_restrict_eq_iff_discreteTransgression_eq_zero`: **for a discrete
-  group, exactly when the transgression of `χ` vanishes.**
+* {forward}`GroupExtension.restrictionCharacter_spec` and
+  {forward}`GroupExtension.restrictionCharacter_unique`.
+* {forward}`GroupExtension.restrictionCharacter_conjNormal`: $`\chi` is invariant under conjugation
+  by $`G`.
+* {forward}`GroupExtension.exists_lift_restrict_eq_iff`: *some lift restricts to $`\rho_N` exactly
+  when $`\chi` extends to $`G`.*
+* {forward}`GroupExtension.exists_lift_restrict_eq_iff_discreteTransgression_eq_zero`: *for a
+  discrete group, exactly when the transgression of $`\chi` vanishes.*
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), proof of Proposition 2.3.4.
 -/
 
@@ -56,12 +66,13 @@ open TauCeti TauCeti.ContCohomology
 variable {M E Q G : Type*} [CommGroup M] [Group E] [Group Q] [Group G]
   (S : GroupExtension M E Q) (q : G →* Q) {N : Subgroup G} (ρN : N →* E)
 
-/-- `ρN : N →* E` **lifts `q` on `N` equivariantly**: `S.rightHom ∘ ρN = q|_N`, and for every
-`γ ∈ G`, every `A ∈ E` over `q γ` and every `n ∈ N`, `A ρN(n) A⁻¹ = ρN(γ n γ⁻¹)`. -/
+/-- {lean}`ρN : N →* E` *lifts {lean}`q` on {lean}`N` equivariantly*: the right map of $`S` composed
+with $`\rho_N` is $`q|_N`, and for every $`\gamma \in G`, every $`A \in E` over $`q \gamma` and
+every $`n \in N`, $`A \rho_N(n) A^{-1} = \rho_N(\gamma n \gamma^{-1})`. -/
 structure IsEquivariantLiftOn [N.Normal] : Prop where
-  /-- `ρN` lifts the restriction of `q` to `N`. -/
+  /-- {lean}`ρN` lifts the restriction of {lean}`q` to {lean}`N`. -/
   rightHom_comp : S.rightHom.comp ρN = q.comp N.subtype
-  /-- Conjugation by a lift of `q γ` acts on `ρN` as conjugation by `γ`. -/
+  /-- Conjugation by a lift of {lean}`q γ` acts on {lean}`ρN` as conjugation by {lean}`γ`. -/
   conj_apply (γ : G) (A : E) (hA : S.rightHom A = q γ) (n : N) :
     A * ρN n * A⁻¹ = ρN (MulAut.conjNormal γ n)
 
@@ -70,29 +81,33 @@ variable {S q ρN} (hS : S.inl.range ≤ Subgroup.center E)
 
 include hS hρ hℓ
 
-/-- There is a unique character `χ : N →* M` with `ℓ n = S.inl (χ n) * ρN n` for every `n ∈ N`.
-(The restriction of `ℓ` to `N` and `ρN` are both lifts of `q|_N`.) -/
+/-- There is a unique character $`\chi` from $`N` to $`M` with $`\ell(n)` equal to the image of
+$`\chi(n)` under the inclusion of $`S` times $`\rho_N(n)` for every $`n \in N`. (The restriction of
+{lean}`ℓ` to {lean}`N` and {lean}`ρN` are both lifts of $`q|_N`.) -/
 theorem existsUnique_restrictionCharacter :
     ∃! χ : N →* M, ∀ n : N, ℓ n = S.inl (χ n) * ρN n :=
   S.existsUnique_monoidHom_of_lifts hS (q.comp N.subtype) hρ (ℓ₂ := ℓ.comp N.subtype)
     (by rw [← MonoidHom.comp_assoc, hℓ])
 
-/-- **The character comparing a lift with `ρN`**: the unique `χ : N →* M` with
-`ℓ n = S.inl (χ n) * ρN n` for every `n ∈ N`. -/
+/-- *The character comparing a lift with {lean}`ρN`*: the unique $`\chi` from $`N` to $`M` with
+$`\ell(n)` equal to the image of $`\chi(n)` under the inclusion of $`S` times $`\rho_N(n)` for every
+$`n \in N`. -/
 noncomputable def restrictionCharacter : N →* M :=
   (existsUnique_restrictionCharacter hS hρ hℓ).exists.choose
 
-/-- On `N`, the lift `ℓ` is `restrictionCharacter · ρN`. -/
+/-- On {lean}`N`, the lift {lean}`ℓ` is {name}`restrictionCharacter` times {lean}`ρN`. -/
 theorem restrictionCharacter_spec (n : N) :
     ℓ n = S.inl (restrictionCharacter hS hρ hℓ n) * ρN n :=
   (existsUnique_restrictionCharacter hS hρ hℓ).exists.choose_spec n
 
-/-- `restrictionCharacter` is the only character `χ` with `ℓ n = S.inl (χ n) * ρN n` on `N`. -/
+/-- {name}`restrictionCharacter` is the only character {lean}`χ` with
+{lean}`∀ n : N, ℓ n = S.inl (χ n) * ρN n` on {lean}`N`. -/
 theorem restrictionCharacter_unique {χ : N →* M} (hχ : ∀ n : N, ℓ n = S.inl (χ n) * ρN n) :
     χ = restrictionCharacter hS hρ hℓ :=
   (existsUnique_restrictionCharacter hS hρ hℓ).unique hχ (restrictionCharacter_spec hS hρ hℓ)
 
-/-- **Some lift of `q` restricts to `ρN` exactly when the comparison character extends to `G`.** -/
+/-- *Some lift of {lean}`q` restricts to {lean}`ρN` exactly when the comparison character extends to
+{lean}`G`.* -/
 theorem exists_lift_restrict_eq_iff :
     (∃ ℓ' : G →* E, S.rightHom.comp ℓ' = q ∧ ℓ'.comp N.subtype = ρN) ↔
       ∃ ψ : G →* M, ∀ n : N, ψ n = restrictionCharacter hS hρ hℓ n := by
@@ -122,7 +137,7 @@ theorem exists_lift_restrict_eq_iff :
 variable [N.Normal]
 
 omit hρ in
-/-- **The comparison character is invariant under conjugation by `G`.** -/
+/-- *The comparison character is invariant under conjugation by {lean}`G`.* -/
 theorem restrictionCharacter_conjNormal (hρN : IsEquivariantLiftOn S q ρN) (γ : G) (n : N) :
     restrictionCharacter hS hρN.rightHom_comp hℓ (MulAut.conjNormal γ n) =
       restrictionCharacter hS hρN.rightHom_comp hℓ n := by
@@ -148,8 +163,8 @@ variable [TopologicalSpace G] [DiscreteTopology G] [TopologicalSpace (Additive M
   [ContinuousSMul G (Additive M)] (htriv : ∀ (g : G) (m : Additive M), g • m = m)
 
 omit hρ in
-/-- **The class of the comparison character** in the conjugation-invariant part `H¹(N, M)^G` of
-`H¹(N, M)`, for a discrete group `G` acting trivially on `M`. -/
+/-- *The class of the comparison character* in the conjugation-invariant part $`H^1(N, M)^G` of
+$`H^1(N, M)`, for a discrete group {lean}`G` acting trivially on {lean}`M`. -/
 noncomputable def restrictionCharacterClass (hρN : IsEquivariantLiftOn S q ρN) :
     H1ConjInvariants G (Additive M) N :=
   ⟨(H1EquivOfSmulEqSelf (fun (n : N) (m : Additive M) => htriv n m)).symm
@@ -159,8 +174,8 @@ noncomputable def restrictionCharacterClass (hρN : IsEquivariantLiftOn S q ρN)
       simp [restrictionCharacter_conjNormal hS hℓ hρN γ n]⟩
 
 omit hρ in
-/-- The character attached to `restrictionCharacterClass` is `restrictionCharacter`, read in
-`Multiplicative (Additive M)`. -/
+/-- The character attached to {name}`restrictionCharacterClass` is {name}`restrictionCharacter`,
+read in {lean}`Multiplicative (Additive M)`. -/
 @[simp]
 theorem toMul_H1EquivOfSmulEqSelf_restrictionCharacterClass_apply
     (hρN : IsEquivariantLiftOn S q ρN) (n : N) :
@@ -171,8 +186,9 @@ theorem toMul_H1EquivOfSmulEqSelf_restrictionCharacterClass_apply
   simp [restrictionCharacterClass]
 
 omit hρ in
-/-- **For a discrete group, some lift of `q` restricts to `ρN` exactly when the transgression of
-the comparison character vanishes** in `H²(G ⧸ N, M^N)`, where `M^N = M` for the trivial action. -/
+/-- *For a discrete group, some lift of {lean}`q` restricts to {lean}`ρN` exactly when the
+transgression of the comparison character vanishes* in $`H^2(G / N, M^N)`, where $`M^N = M` for the
+trivial action. -/
 theorem exists_lift_restrict_eq_iff_discreteTransgression_eq_zero
     (hρN : IsEquivariantLiftOn S q ρN) :
     (∃ ℓ' : G →* E, S.rightHom.comp ℓ' = q ∧ ℓ'.comp N.subtype = ρN) ↔

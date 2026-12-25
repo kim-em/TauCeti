@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.ReducedWord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spellings in which every variable occurs twice
 
-A word in coefficients and variable letters `x`, `x⁻¹` in which no variable occurs exactly once and
-some variable occurs contains, read cyclically, one of the three patterns from which the normal form
-of a quadratic word is built, as in the classification of compact surfaces: two letters `x^ε … x^ε`
-of the same exponent (a cross-cap), two linked pairs `x^ε … y^η … x^{-ε} … y^{-η}` (a handle), or a
-pair `x^ε g₁ ⋯ g_k x^{-ε}` enclosing only coefficients (a boundary component, the loop `c h c⁻¹` of
-the surface classification, with the coefficients in the role of the boundary edges). These are the
-configurations removed by changes of variables when a strictly quadratic word over `G` is brought to
-standard form [IFT, §2.7, Lemma 1].
+A word in coefficients and variable letters $`x`, $`x^{-1}` in which no variable occurs exactly once
+and some variable occurs contains, read cyclically, one of the three patterns from which the normal
+form of a quadratic word is built, as in the classification of compact surfaces: two letters
+$`x^{\varepsilon} \ldots x^{\varepsilon}` of the same exponent (a cross-cap), two linked pairs
+$`x^{\varepsilon} \ldots y^{\eta} \ldots x^{-\varepsilon} \ldots y^{-\eta}` (a handle), or a pair
+$`x^{\varepsilon} g_1 \cdots g_k x^{-\varepsilon}` enclosing only coefficients (a boundary
+component, the loop $`c h c^{-1}` of the surface classification, with the coefficients in the role
+of the boundary edges). These are the configurations removed by changes of variables when a strictly
+quadratic word over $`G` is brought to standard form \[IFT, §2.7, Lemma 1\].
 
-[Gallier–Xu, Lemma 6.1, Step 5] shows that a polygon boundary consists of loops, cross-caps and
+\[Gallier–Xu, Lemma 6.1, Step 5\] shows that a polygon boundary consists of loops, cross-caps and
 handles after its earlier reduction steps, by an argument on vertices. Here the patterns are found
 directly in an arbitrary word, at an innermost pair of occurrences of a variable: between the two
 letters that variable is not spelled and no variable is spelled twice. The words need not be
@@ -27,15 +31,16 @@ reduced.
 
 ## Main results
 
-* `GX.exists_crossCap_or_handle_or_boundary_with_prefix`: the three patterns without cyclic
-  rotation.
-* `GX.exists_crossCap_or_handle_or_boundary`: the three patterns up to cyclic rotation.
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_crossCap_or_handle_or_boundary_with_prefix)}`GX.exists_crossCap_or_handle_or_boundary_with_prefix`:
+  the three patterns without cyclic rotation.
+* {forward (full := TauCeti.GroupAlgGeom.GX.exists_crossCap_or_handle_or_boundary)}`GX.exists_crossCap_or_handle_or_boundary`:
+  the three patterns up to cyclic rotation.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7.
-* [Gallier–Xu] J. Gallier, D. Xu, *A guide to the classification theorem for compact
+* \[Gallier–Xu\] J. Gallier, D. Xu, *A guide to the classification theorem for compact
   surfaces*, Springer (2013), Chapter 6, Lemma 6.1.
 -/
 
@@ -76,12 +81,12 @@ private theorem exists_innermost_pair (p A q : List (G ⊕ X × Bool)) (y : X) (
 /-! ### The three patterns -/
 
 /-- A word in which no variable is spelled exactly once and some variable is spelled splits with a
-prefix `P` followed by a cross-cap pattern `x^ε A x^ε Q`, a handle pattern
-`x^ε A₁ y^η A₂ x^{-ε} B₁ y^{-η} B₂` in two distinct variables, or a boundary pattern
-`x^ε g₁ ⋯ g_k x^{-ε} Q` enclosing only coefficients.
+prefix $`P` followed by a cross-cap pattern $`x^{\varepsilon} A x^{\varepsilon} Q`, a handle pattern
+$`x^{\varepsilon} A_1 y^{\eta} A_2 x^{-\varepsilon} B_1 y^{-\eta} B_2` in two distinct variables, or
+a boundary pattern $`x^{\varepsilon} g_1 \cdots g_k x^{-\varepsilon} Q` enclosing only coefficients.
 
-The pieces `A`, `Q`, `A₁`, … are not claimed to avoid `x` or `y`: they do when every variable is
-spelled at most twice, by counting. -/
+The pieces $`A`, $`Q`, $`A_1`, … are not claimed to avoid $`x` or $`y`: they do when every variable
+is spelled at most twice, by counting. -/
 theorem exists_crossCap_or_handle_or_boundary_with_prefix {l : List (G ⊕ X × Bool)}
     (hl : ∀ x, countVar x l ≠ 1) (hne : ∃ x, countVar x l ≠ 0) :
     (∃ (x : X) (ε : Bool) (P A Q : List (G ⊕ X × Bool)),
@@ -122,14 +127,16 @@ theorem exists_crossCap_or_handle_or_boundary_with_prefix {l : List (G ⊕ X × 
     · exact .inl ⟨z, θ, p ++ .inr (x, e) :: A₁, A₂ ++ .inr (x, !e) :: Q₁, Q₂, by simp [hQ]⟩
     · exact .inr (.inl ⟨x, z, e, η, p, A₁, A₂, Q₁, Q₂, hxz, by simp [hQ]⟩)
 
-/-- In a word in which no variable is spelled exactly once and some variable is spelled, some
-cyclic rotation `q ++ p` of the word `p ++ q` begins with a cross-cap pattern `x^ε A x^ε B`, with a
-handle pattern `x^ε A₁ y^η A₂ x^{-ε} B₁ y^{-η} B₂` in two distinct variables, or with a boundary
-pattern `x^ε g₁ ⋯ g_k x^{-ε} B` enclosing only coefficients.
+/-- In a word in which no variable is spelled exactly once and some variable is spelled, some cyclic
+rotation $`q ++ p` of the word $`p ++ q` begins with a cross-cap pattern
+$`x^{\varepsilon} A x^{\varepsilon} B`, with a handle pattern
+$`x^{\varepsilon} A_1 y^{\eta} A_2 x^{-\varepsilon} B_1 y^{-\eta} B_2` in two distinct variables, or
+with a boundary pattern $`x^{\varepsilon} g_1 \cdots g_k x^{-\varepsilon} B` enclosing only
+coefficients.
 
-The product of the rotation `q ++ p` is the conjugate of the product of `p ++ q` by the product of
-`q`. The pieces `A`, `B`, `A₁`, … are not claimed to avoid `x` or `y`: they do when every variable
-is spelled at most twice, by counting. -/
+The product of the rotation $`q ++ p` is the conjugate of the product of $`p ++ q` by the product of
+$`q`. The pieces $`A`, $`B`, $`A_1`, … are not claimed to avoid $`x` or $`y`: they do when every
+variable is spelled at most twice, by counting. -/
 theorem exists_crossCap_or_handle_or_boundary {l : List (G ⊕ X × Bool)}
     (hl : ∀ x, countVar x l ≠ 1) (hne : ∃ x, countVar x l ≠ 0) :
     ∃ p q : List (G ⊕ X × Bool), l = p ++ q ∧

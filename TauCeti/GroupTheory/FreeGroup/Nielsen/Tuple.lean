@@ -8,33 +8,37 @@ module
 public import TauCeti.GroupTheory.FreeGroup.Nielsen.Basic
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 public import Mathlib.Algebra.Group.Action.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes of representations of a free group as tuples up to simultaneous conjugation
 
-A homomorphism `ρ : F(α) →* K` is determined by the tuple `(ρ x_a)_a` of images of the basis
-(`FreeGroup.lift`), and conjugating `ρ` by `k ∈ K` conjugates every entry of the tuple by `k`. So
-conjugacy classes of homomorphisms `F(α) → K` are the tuples `α → K` modulo simultaneous
-conjugation (`TauCeti.FreeGroup.conjugacyClassEquivTuple`).
+A homomorphism $`\rho` from $`F(\alpha)` to $`K` is determined by the tuple $`(\rho x_a)_a` of
+images of the basis ({name}`FreeGroup.lift`), and conjugating $`\rho` by $`k \in K` conjugates every
+entry of the tuple by $`k`. So conjugacy classes of homomorphisms $`F(\alpha) \to K` are the tuples
+$`\alpha \to K` modulo simultaneous conjugation
+({forward}`TauCeti.FreeGroup.conjugacyClassEquivTuple`).
 
-Under this dictionary the elementary Nielsen automorphisms act on classes of tuples by the
-Nielsen operations: a permutation of the basis reindexes the tuple, an inversion inverts one entry,
-and a transvection `x_a ↦ x_a x_b ^ n` replaces `t a` by `t a * t b ^ (-n)` (the action of an
-automorphism `φ` on classes is precomposition with `φ⁻¹`). Inner automorphisms act trivially on
-classes (`MonoidHom.ConjugacyClass.conj_smul`).
+Under this dictionary the elementary Nielsen automorphisms act on classes of tuples by the Nielsen
+operations: a permutation of the basis reindexes the tuple, an inversion inverts one entry, and a
+transvection $`x_a \mapsto x_a x_b^n` replaces $`t(a)` by $`t(a) \cdot t(b)^{-n}` (the action of an
+automorphism $`\varphi` on classes is precomposition with $`\varphi^{-1}`). Inner automorphisms act
+trivially on classes ({name}`MonoidHom.ConjugacyClass.conj_smul`).
 
 ## Main definitions
 
-* `TauCeti.FreeGroup.conjugacyClassEquivTuple`: `Rep(F(α), K)` is the set of tuples `α → K`
-  modulo simultaneous conjugation.
+* {forward}`TauCeti.FreeGroup.conjugacyClassEquivTuple`: $`\operatorname{Rep}(F(\alpha), K)` is the
+  set of tuples $`\alpha \to K` modulo simultaneous conjugation.
 
 ## Main results
 
-* `TauCeti.FreeGroup.permAut_smul_lift_conjugacyClass`,
-  `TauCeti.FreeGroup.invertAut_smul_lift_conjugacyClass` and
-  `TauCeti.FreeGroup.nielsenMul_smul_lift_conjugacyClass`: the elementary Nielsen automorphisms act
-  on classes of tuples by reindexing, inverting one entry, and multiplying one entry by a power of
-  another.
+* {forward}`TauCeti.FreeGroup.permAut_smul_lift_conjugacyClass`,
+  {forward}`TauCeti.FreeGroup.invertAut_smul_lift_conjugacyClass` and
+  {forward}`TauCeti.FreeGroup.nielsenMul_smul_lift_conjugacyClass`: the elementary Nielsen
+  automorphisms act on classes of tuples by reindexing, inverting one entry, and multiplying one
+  entry by a power of another.
 -/
 
 public section
@@ -52,8 +56,9 @@ theorem lift_symm_smul (k : ConjAct K) (ρ : FreeGroup α →* K) :
   simp [conjAct_smul_def, ConjAct.smul_def]
 
 variable (α K) in
-/-- **Classes of representations of a free group are tuples up to simultaneous conjugation.** The
-class of `ρ : F(α) →* K` goes to the class of the tuple `(ρ x_a)_a`. -/
+/-- *Classes of representations of a free group are tuples up to simultaneous conjugation.* The
+class of $`\rho`, a group homomorphism from $`F(\alpha)` to $`K`, goes to the class of the tuple
+$`(\rho x_a)_a`. -/
 def conjugacyClassEquivTuple :
     ConjugacyClass (FreeGroup α) K ≃ MulAction.orbitRel.Quotient (ConjAct K) (α → K) :=
   Quotient.congr FreeGroup.lift.symm fun ρ σ ↦ by
@@ -108,8 +113,8 @@ theorem invertAut_smul_lift_conjugacyClass (a : α) (t : α → K) :
   rw [ConjugacyClass.smul_conjugacyClass, MonoidHom.mulAut_smul_def, invertAut_symm,
     lift_comp_invertAut]
 
-/-- The transvection `x_a ↦ x_a x_b ^ n` acts on classes of tuples by replacing `t a` with
-`t a * t b ^ (-n)`. -/
+/-- The transvection $`x_a \mapsto x_a x_b^n` acts on classes of tuples by replacing {lean}`t a`
+with {lean}`t a * t b ^ (-n)`. -/
 theorem nielsenMul_smul_lift_conjugacyClass {a b : α} (hab : a ≠ b) (n : ℤ) (t : α → K) :
     nielsenMul a b hab n • (FreeGroup.lift t).conjugacyClass =
       (FreeGroup.lift (Function.update t a (t a * t b ^ (-n)))).conjugacyClass := by

@@ -9,49 +9,54 @@ public import TauCeti.GroupTheory.PresentedGroup
 public import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 public import TauCeti.ModelTheory.Algebra.Group.ExistentialUniversal
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triviality of words in a presented residually free group
 
-Let `G` be a residually free group with a finite presentation `⟨x₁, …, x_n ∣ S⟩`. A word `w` in
-the generators is trivial in `G` if and only if the universal sentence
+Let $`G` be a residually free group with a finite presentation
+$`\langle x_1, \ldots, x_n \mid S\rangle`. A word $`w` in the generators is trivial in $`G` if and
+only if the universal sentence
 
-`Φ_{S,w} = ∀ x₁ … ∀ x_n, (⋀ s ∈ S, s(x) = 1) → w(x) = 1`
+$`\Phi_{S,w} = \forall x_1 \ldots \forall x_n, \left(\bigwedge_{s \in S} s(x) = 1\right) \to w(x) = 1`
 
-of the language of groups (without constants) holds in the free group `F₂` of rank two. This
+of the language of groups (without constants) holds in the free group $`F_2` of rank two. This
 applies in particular to fully residually free groups, hence to limit groups.
 
-* If `w` is trivial in `G` it lies in the normal closure of `S`, so it vanishes at every tuple
-  of every group at which `S` vanishes.
-* Conversely, suppose `F₂` satisfies `Φ_{S,w}` but `w` is nontrivial at the generating tuple
-  `x` of `G`. A homomorphism `φ : G → F₂` keeping `w(x)` nontrivial maps `x` to a tuple of `F₂` at
-  which `S` vanishes and `w` does not, which contradicts `Φ_{S,w}`.
+* If $`w` is trivial in $`G` it lies in the normal closure of $`S`, so it vanishes at every tuple
+  of every group at which $`S` vanishes.
+* Conversely, suppose $`F_2` satisfies $`\Phi_{S,w}` but $`w` is nontrivial at the generating tuple
+  $`x` of $`G`. A homomorphism $`\varphi : G \to F_2` keeping $`w(x)` nontrivial maps $`x` to a
+  tuple of $`F_2` at which $`S` vanishes and $`w` does not, which contradicts $`\Phi_{S,w}`.
 
-The second argument uses only that `Φ_{S,w}` is a quasi-identity: such sentences pass from `F₂`
-to every group separated by `F₂`. This reduces the word problem of such a group to the universal
-theory of a free group. In the terminology of algebraic geometry over groups, `Φ_{S,w}` says that
-`w` belongs to the radical of the coefficient-free system `S = 1` over a free group, and for a
-residually free group `⟨x₁, …, x_n ∣ S⟩` this radical is the normal closure of `S`.
+The second argument uses only that $`\Phi_{S,w}` is a quasi-identity: such sentences pass from
+$`F_2` to every group separated by $`F_2`. This reduces the word problem of such a group to the
+universal theory of a free group. In the terminology of algebraic geometry over groups,
+$`\Phi_{S,w}` says that $`w` belongs to the radical of the coefficient-free system $`S = 1` over a
+free group, and for a residually free group $`\langle x_1, \ldots, x_n \mid S\rangle` this radical
+is the normal closure of $`S`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.IsResiduallyFree.lift_eq_one_of_realize_noSolutionSentence`: in a
-  residually free group, a word vanishes at every tuple satisfying relators `S` as soon as `F₂`
-  satisfies `Φ_{S,w}`.
-* `TauCeti.LimitGroup.IsResiduallyFree.lift_eq_one_iff_realize_noSolutionSentence`: for a tuple
-  of a residually free group whose relations are exactly the normal closure of a finite set `S`,
-  a word vanishes at the tuple if and only if `F₂` satisfies `Φ_{S,w}`.
-* `TauCeti.LimitGroup.IsResiduallyFree.mk_eq_one_iff_realize_noSolutionSentence`: the same
-  criterion for the group `PresentedGroup S`.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.lift_eq_one_of_realize_noSolutionSentence`: in a
+  residually free group, a word vanishes at every tuple satisfying relators $`S` as soon as $`F_2`
+  satisfies $`\Phi_{S,w}`.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.lift_eq_one_iff_realize_noSolutionSentence`: for a
+  tuple of a residually free group whose relations are exactly the normal closure of a finite set
+  $`S`, a word vanishes at the tuple if and only if $`F_2` satisfies $`\Phi_{S,w}`.
+* {forward}`TauCeti.LimitGroup.IsResiduallyFree.mk_eq_one_iff_realize_noSolutionSentence`: the same
+  criterion for the group {forward_lean}`PresentedGroup S`.
 
 The file ends with two instances of the criterion: the presentation of a free group with no
-relators, where it says that `F₂` satisfies the law `w = 1` only for the trivial word, and the
-presentation `⟨x ∣ x⟩` of the trivial group, where it says that every word is a consequence of
-`x`.
+relators, where it says that $`F_2` satisfies the law $`w = 1` only for the trivial word, and the
+presentation $`\langle x \mid x\rangle` of the trivial group, where it says that every word is a
+consequence of $`x`.
 
 ## References
 
-* O. Kharlampovich, A. G. Myasnikov, *Effective JSJ decompositions*, in *Groups, languages,
+* O. Kharlampovich, A. G. Myasnikov, _Effective JSJ decompositions_, in *Groups, languages,
   algorithms*, Contemp. Math. 378 (2005), §3, Theorem 3.1 (1) and §3.2.
 -/
 
@@ -65,9 +70,9 @@ attribute [local instance] TauCeti.Group.structureOfGroup
 
 variable {G : Type*} [Group G] {n : ℕ}
 
-/-- In a residually free group `G`, if the free group `F₂` satisfies the universal sentence
-`∀ x, S(x) = 1 → w(x) = 1`, then `w` vanishes at every tuple of `G` at which the words of `S`
-vanish. -/
+/-- In a residually free group {lean}`G`, if the free group $`F_2` satisfies the universal sentence
+$`\forall x, S(x) = 1 \to w(x) = 1`, then {lean}`w` vanishes at every tuple of {lean}`G` at which
+the words of {lean}`S` vanish. -/
 theorem IsResiduallyFree.lift_eq_one_of_realize_noSolutionSentence
     (h : IsResiduallyFree G) {X : Fin n → G} {S : Finset (FreeGroup (Fin n))}
     (hS : ∀ s ∈ S, FreeGroup.lift X s = 1) {w : FreeGroup (Fin n)}
@@ -78,11 +83,11 @@ theorem IsResiduallyFree.lift_eq_one_of_realize_noSolutionSentence
     (group.realize_noSolutionSentence_singleton S w).1 hw _
       fun s hs => by rw [← FreeGroup.hom_map_lift, hS s hs, map_one]
 
-/-- **Triviality of a word as a universal sentence.** Let `X` be a tuple of a residually free
-group `G` whose relations are exactly the consequences of a finite set `S` of words, that
-is, the kernel of `FreeGroup.lift X` is the normal closure of `S`. Then a word `w` is trivial at
-`X` if and only if the free group `F₂` satisfies the universal sentence
-`∀ x, S(x) = 1 → w(x) = 1`. -/
+/-- *Triviality of a word as a universal sentence.* Let {lean}`X` be a tuple of a residually free
+group {lean}`G` whose relations are exactly the consequences of a finite set {lean}`S` of words,
+that is, the kernel of {lean}`FreeGroup.lift X` is the normal closure of {lean}`S`. Then a word
+{lean}`w` is trivial at {lean}`X` if and only if the free group $`F_2` satisfies the universal
+sentence $`\forall x, S(x) = 1 \to w(x) = 1`. -/
 theorem IsResiduallyFree.lift_eq_one_iff_realize_noSolutionSentence
     (h : IsResiduallyFree G) {X : Fin n → G} {S : Finset (FreeGroup (Fin n))}
     (hS : (FreeGroup.lift X).ker = Subgroup.normalClosure (S : Set (FreeGroup (Fin n))))
@@ -94,10 +99,10 @@ theorem IsResiduallyFree.lift_eq_one_iff_realize_noSolutionSentence
   · rw [← MonoidHom.mem_ker, hS]
     exact Subgroup.subset_normalClosure hs
 
-/-- **Triviality of a word in a finitely presented residually free group.** If the group
-`⟨x₁, …, x_n ∣ S⟩` presented by a finite set `S` of relators is residually free, a word `w`
-represents its identity if and only if the free group `F₂` satisfies the universal sentence
-`∀ x, S(x) = 1 → w(x) = 1`. -/
+/-- *Triviality of a word in a finitely presented residually free group.* If the group
+$`\langle x_1, \ldots, x_n \mid S\rangle` presented by a finite set {lean}`S` of relators is
+residually free, a word {lean}`w` represents its identity if and only if the free group $`F_2`
+satisfies the universal sentence $`\forall x, S(x) = 1 \to w(x) = 1`. -/
 theorem IsResiduallyFree.mk_eq_one_iff_realize_noSolutionSentence
     {S : Finset (FreeGroup (Fin n))}
     (h : IsResiduallyFree (PresentedGroup (S : Set (FreeGroup (Fin n)))))

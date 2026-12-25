@@ -8,19 +8,21 @@ module
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Action
 public import TauCeti.GroupTheory.GroupExtension.Cohomology
 
+set_option doc.verso true
+
 /-!
 # Complements and the class of the quotient extension
 
-An abelian normal subgroup `N` of `G` has a complement exactly when the class of the
-quotient extension in `H²(G ⧸ N, N)` vanishes. The coefficient action is conjugation,
-not an arbitrary action on `N`. No finiteness assumption on `G` is needed.
+An abelian normal subgroup $`N` of $`G` has a complement exactly when the class of the
+quotient extension in $`H^2(G / N, N)` vanishes. The coefficient action is conjugation,
+not an arbitrary action on $`N`. No finiteness assumption on $`G` is needed.
 
 The class is presented by the factor set of any normalized section; its independence
-of that section is `TauCeti.GroupExtension.cohomologyClass_factorSet_eq`. The comparison
-uses `Subgroup.quotientSplittingEquiv` and the splitting criterion
-`TauCeti.FactorSet.nonempty_splitting_iff_cohomologyClass_eq_zero` for factor sets.
+of that section is {name}`TauCeti.GroupExtension.cohomologyClass_factorSet_eq`. The comparison
+uses {name}`Subgroup.quotientSplittingEquiv` and the splitting criterion
+{name}`TauCeti.FactorSet.nonempty_splitting_iff_cohomologyClass_eq_zero` for factor sets.
 
-For the extension-class interpretation, see K. S. Brown, *Cohomology of Groups*,
+For the extension-class interpretation, see K. S. Brown, _Cohomology of Groups_,
 Chapter IV, §3.
 -/
 

@@ -8,30 +8,35 @@ module
 public import Mathlib.GroupTheory.Subgroup.Simple
 public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.Subgroup.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity from a primitive suborbit
 
-Let a group `G` act faithfully and primitively on a finite set, let `x` be a point, and let `O` be
-an orbit of the stabilizer `G_x` on which `G_x` acts quasi-primitively. For every normal subgroup
-`N` of `G` in which the stabilizer `N_x` of `x` is nontrivial, the length of `O` divides the order
-of `N_x` (`TauCeti.MulAction.natCard_orbit_stabilizer_dvd_natCard_stabilizer_of_normal`). This
-file deduces a simplicity criterion that needs neither a prime dividing the degree exactly once in
-the group order nor an identification of the point stabilizer.
+Let a group $`G` act faithfully and primitively on a finite set, let $`x` be a point, and let $`O`
+be an orbit of the stabilizer $`G_x` on which $`G_x` acts quasi-primitively. For every normal
+subgroup $`N` of $`G` in which the stabilizer $`N_x` of $`x` is nontrivial, the length of $`O`
+divides the order of $`N_x`
+({name}`TauCeti.MulAction.natCard_orbit_stabilizer_dvd_natCard_stabilizer_of_normal`). This file
+deduces a simplicity criterion that needs neither a prime dividing the degree exactly once in the
+group order nor an identification of the point stabilizer.
 
-When a prime `p` divides the length of `O` but `p ^ 2` does not divide the order of `G`, every
-such `N` contains each element whose `p`-th power is `1`. If one of these elements normally
-generates `G`, and no normal subgroup acts regularly, then `G` is simple. The last hypothesis can
-be supplied by `TauCeti.stabilizer_ne_bot_of_forall_dvd_natCard_modEq_one`.
+When a prime $`p` divides the length of $`O` but $`p^2` does not divide the order of $`G`, every
+such $`N` contains each element whose $`p`-th power is $`1`. If one of these elements normally
+generates $`G`, and no normal subgroup acts regularly, then $`G` is simple. The last hypothesis can
+be supplied by
+{name (scope := "TauCeti.GroupTheory.GroupAction.Regular.Normal")}`TauCeti.stabilizer_ne_bot_of_forall_dvd_natCard_modEq_one`.
 
 ## Main results
 
-* `TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card_orbit_stabilizer`: the
+* {forward}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card_orbit_stabilizer`: the
   simplicity criterion.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §1.6 (normal subgroups of primitive groups)
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §1.6 (normal subgroups of primitive groups)
   and §3.2 (orbits of the point stabilizer).
 -/
 
@@ -43,11 +48,12 @@ open _root_.MulAction TauCeti.MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X] [IsPreprimitive G X]
 
-/-- **Simplicity from a primitive suborbit.** Let `G` act faithfully and primitively on a set,
-and let the stabilizer of `x` act quasi-primitively on its orbit of `y`. Suppose that a prime
-`p` divides the length of this orbit, that `p ^ 2` does not divide the order of `G`, and that no
-normal subgroup of `G` acts regularly. If an element `a` with `a ^ p = 1` normally generates `G`,
-then `G` is simple. The set is finite, because `G` is finite and acts transitively on it. -/
+/-- *Simplicity from a primitive suborbit.* Let {lean}`G` act faithfully and primitively on a set,
+and let the stabilizer of {lean}`x` act quasi-primitively on its orbit of {lean}`y`. Suppose that a
+prime {lean}`p` divides the length of this orbit, that $`p^2` does not divide the order of
+{lean}`G`, and that no normal subgroup of {lean}`G` acts regularly. If an element {lean}`a` with
+$`a^p = 1` normally generates {lean}`G`, then {lean}`G` is simple. The set is finite, because
+{lean}`G` is finite and acts transitively on it. -/
 theorem isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card_orbit_stabilizer
     (x y : X) [IsQuasiPreprimitive (stabilizer G x) (orbit (stabilizer G x) y)]
     {p : ℕ} (hp : p.Prime) (hdvd : p ∣ Nat.card (orbit (stabilizer G x) y))

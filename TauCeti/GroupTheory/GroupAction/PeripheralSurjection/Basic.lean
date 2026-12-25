@@ -12,26 +12,28 @@ public import Mathlib.GroupTheory.Subgroup.Center
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.Algebra.Group.Hom.Lift
 
+set_option doc.verso true
+
 /-!
 # Surjections nontrivial on a peripheral set
 
-A surjection `φ : Γ →* G` that is nontrivial on a specified set `c` models the monodromy of
-a connected cover ramified along the indicated peripheral loops. Changing the base path
-acts by precomposition with inverse conjugation in `Γ`. Changing the marking is a right
-action of `G` by inverse conjugation in the target. These actions commute.
+A surjection $`\varphi`, a group homomorphism from $`\Gamma` to $`G`, that is nontrivial on a
+specified set $`c` models the monodromy of a connected cover ramified along the indicated peripheral
+loops. Changing the base path acts by precomposition with inverse conjugation in $`\Gamma`. Changing
+the marking is a right action of $`G` by inverse conjugation in the target. These actions commute.
 
-An element `γ` of the source acts on `φ` by the same permutation of its values as the
-target element `φ γ`. In particular the source preserves each target orbit. The stabilizer
-in the product action consists of pairs `(γ, op g)` with `φ γ * g` central. For a centre-free
-target this graph determines the surjection. In this case pullback from a quotient of the
-source is bijective precisely when the action factors through the quotient.
+An element $`\gamma` of the source acts on $`\varphi` by the same permutation of its values as the
+target element $`\varphi \gamma`. In particular the source preserves each target orbit. The
+stabilizer in the product action consists of pairs $`(\gamma, op g)` with $`\varphi(\gamma) \cdot g`
+central. For a centre-free target this graph determines the surjection. In this case pullback from a
+quotient of the source is bijective precisely when the action factors through the quotient.
 
-The set `c` need not be conjugation invariant, since sending an element to the identity
+The set $`c` need not be conjugation invariant, since sending an element to the identity
 already depends only on its conjugacy class.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §7.3, proof of Lemma 7.4.
 -/
 
@@ -41,7 +43,7 @@ namespace TauCeti
 
 variable {Γ Δ : Type*} [Group Γ] [Group Δ]
 
-/-- A surjective homomorphism nontrivial on every element of the peripheral set `c`. -/
+/-- A surjective homomorphism nontrivial on every element of the peripheral set {lean}`c`. -/
 @[ext]
 structure PeripheralSurjection (c : Set Γ) (G : Type*) [Group G] where
   /-- The underlying group homomorphism. -/
@@ -61,7 +63,7 @@ variable {c : Set Γ} {G : Type*} [Group G]
 theorem isEmpty_of_one_mem (hc : 1 ∈ c) : IsEmpty (PeripheralSurjection c G) :=
   ⟨fun φ ↦ φ.map_ne_one 1 hc (map_one _)⟩
 
-/-- Changing the marking by `g` conjugates the values by `g⁻¹`. -/
+/-- Changing the marking by $`g` conjugates the values by $`g^{-1}`. -/
 instance : MulAction Gᵐᵒᵖ (PeripheralSurjection c G) where
   smul g φ :=
     { hom := toConjAct (unop g)⁻¹ • φ.hom
@@ -92,7 +94,7 @@ theorem hom_op_smul_apply (g : Gᵐᵒᵖ) (φ : PeripheralSurjection c G) (γ :
   rw [hom_op_smul, MonoidHom.conjAct_smul_def]
   simp
 
-/-- The source acts through inner automorphisms. The `ConjAct` tag distinguishes this action
+/-- The source acts through inner automorphisms. The {name}`ConjAct` tag distinguishes this action
 from the marking action even when the source itself is the opposite of the target. -/
 instance : MulAction (ConjAct Γ) (PeripheralSurjection c G) where
   smul a φ :=
@@ -147,7 +149,7 @@ theorem hom_prod_smul_apply (a : Γ × Gᵐᵒᵖ) (φ : PeripheralSurjection c 
     (a • φ).hom x = (unop a.2)⁻¹ * φ.hom (a.1⁻¹ * x * a.1) * unop a.2 := by
   rw [prod_smul, hom_conjAct_smul_apply, hom_op_smul_apply, ofConjAct_toConjAct]
 
-/-- Moving the base path by `γ` changes the marking by `φ(γ)`. -/
+/-- Moving the base path by {lean}`γ` changes the marking by $`\varphi(\gamma)`. -/
 theorem toConjAct_smul (γ : Γ) (φ : PeripheralSurjection c G) :
     toConjAct γ • φ = op (φ.hom γ) • φ := by
   apply PeripheralSurjection.ext
@@ -207,7 +209,7 @@ theorem mem_stabilizer_iff (φ : PeripheralSurjection c G) (γ : Γ) (g : G) :
   rw [MulAction.mem_stabilizer_iff, prod_smul, smul_comm, toConjAct_smul, ← mul_smul,
     ← op_mul, op_smul_eq_self_iff]
 
-/-- For a centre-free target, the partner of `γ` in the stabilizer is unique. -/
+/-- For a centre-free target, the partner of {lean}`γ` in the stabilizer is unique. -/
 theorem mem_stabilizer_iff_eq_inv (hG : Subgroup.center G = ⊥)
     (φ : PeripheralSurjection c G) (γ : Γ) (g : G) :
     (γ, op g) ∈ MulAction.stabilizer (Γ × Gᵐᵒᵖ) φ ↔ g = (φ.hom γ)⁻¹ := by

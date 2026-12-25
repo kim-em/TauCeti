@@ -8,22 +8,28 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers under an action by additive monoid automorphisms
 
-When a group `G` acts on an additive monoid `M` by additive monoid automorphisms
-(`DistribMulAction G M`), adding a point fixed by `G` does not change stabilizers: for `u` fixed by
-`G`, the elements of `G` fixing `u + v`, or `v + u`, are those fixing `v`. For a linear
-representation this says that translating by a fixed vector preserves orbit types.
+When a group $`G` acts on an additive monoid $`M` by additive monoid automorphisms
+({name}`DistribMulAction` of $`G` on $`M`), adding a point fixed by $`G` does not change
+stabilizers: for $`u` fixed by $`G`, the elements of $`G` fixing $`u + v`, or $`v + u`, are those
+fixing $`v`. For a linear representation this says that translating by a fixed vector preserves
+orbit types.
 
 This is the additive counterpart of
-`TauCeti.GroupTheory.GroupAction.Stabilizer.MulDistribMulAction`.
+{module -checked}`TauCeti.GroupTheory.GroupAction.Stabilizer.MulDistribMulAction`.
 
 ## Main declarations
 
-* `MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`: `G_{u + v} = G_v` for `u` fixed by `G`;
-* `MulAction.stabilizer_add_eq_left_of_mem_fixedPoints`: `G_{v + u} = G_v` for `u` fixed by `G`.
+* {forward}`MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`: $`G_{u + v} = G_v` for $`u` fixed
+  by $`G`;
+* {forward}`MulAction.stabilizer_add_eq_left_of_mem_fixedPoints`: $`G_{v + u} = G_v` for $`u` fixed
+  by $`G`.
 -/
 
 public section
@@ -33,14 +39,14 @@ namespace MulAction
 variable {G M : Type*} [Group G] [AddMonoid M] [DistribMulAction G M] {u : M}
 
 /-- Under an action by additive monoid automorphisms, adding a fixed point on the left does not
-change the stabilizer: `G_{u + v} = G_v` for `u` fixed by `G`. -/
+change the stabilizer: $`G_{u + v} = G_v` for {lean}`u` fixed by {lean}`G`. -/
 theorem stabilizer_add_eq_right_of_mem_fixedPoints [IsLeftCancelAdd M] (hu : u ∈ fixedPoints G M)
     (v : M) : stabilizer G (u + v) = stabilizer G v := by
   ext g
   rw [mem_stabilizer_iff, mem_stabilizer_iff, smul_add, mem_fixedPoints.1 hu g, add_right_inj]
 
 /-- Under an action by additive monoid automorphisms, adding a fixed point on the right does not
-change the stabilizer: `G_{v + u} = G_v` for `u` fixed by `G`. -/
+change the stabilizer: $`G_{v + u} = G_v` for {lean}`u` fixed by {lean}`G`. -/
 theorem stabilizer_add_eq_left_of_mem_fixedPoints [IsRightCancelAdd M] (hu : u ∈ fixedPoints G M)
     (v : M) : stabilizer G (v + u) = stabilizer G v := by
   ext g

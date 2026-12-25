@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.CompatibleLifts.Basic
 public import TauCeti.GroupTheory.GroupExtension.Of.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters in the kernel of compatible lifts
@@ -14,33 +17,38 @@ public import TauCeti.GroupTheory.GroupExtension.Of.Surjective
 A character of the quotient of a central extension acts on the middle group by multiplying
 each element by its character value in the included kernel. These twists account for every
 compatible lift lying over the identity, so the compatible lifts form an extension
-`1 → (G →* N) → S.compatibleLifts ρ → compatibleLiftsLiftableSubgroup S ρ → 1` of the liftable
-subgroup by the characters of the quotient. Conjugation by a lift over `a` acts on characters by
-`χ ↦ χ ∘ (ρ a)⁻¹`.
+$`1 \to (G \to^{*} N) \to S.\operatorname{compatibleLifts}(\rho) \to
+\operatorname{compatibleLiftsLiftableSubgroup}(S, \rho) \to 1` of the liftable
+subgroup by the characters of the quotient. Conjugation by a lift over $`a` acts on characters by
+$`\chi \mapsto \chi \circ (\rho a)^{-1}`.
 
 ## Main definitions
 
-* `GroupExtension.compatibleLiftsCharacterTwist`: a character of the quotient as a compatible
-  lift over the identity.
-* `GroupExtension.compatibleLiftsKernelCharacter`: the character of a lift over the identity,
-  recovered from its displacement in the included kernel; it is multiplicative
-  (`compatibleLiftsKernelCharacter_mul`, `compatibleLiftsKernelCharacter_one`).
-* `GroupExtension.compatibleLiftsKernelEquiv`: the kernel of the projection is the group of
+* {forward}`GroupExtension.compatibleLiftsCharacterTwist`: a character of the quotient as a
+  compatible lift over the identity.
+* {forward}`GroupExtension.compatibleLiftsKernelCharacter`: the character of a lift over the
+  identity, recovered from its displacement in the included kernel; it is multiplicative
+  ({forward (full := GroupExtension.compatibleLiftsKernelCharacter_mul)}`compatibleLiftsKernelCharacter_mul`,
+  {forward (full := GroupExtension.compatibleLiftsKernelCharacter_one)}`compatibleLiftsKernelCharacter_one`).
+* {forward}`GroupExtension.compatibleLiftsKernelEquiv`: the kernel of the projection is the group of
   characters of the quotient.
-* `GroupExtension.compatibleLiftsExtension`: the extension of the liftable subgroup by `G →* N`.
-* `GroupExtension.compatibleLiftsExtensionOfSurjective`: the same extension over all of `A` when
-  every acting-group element admits a lift.
+* {forward}`GroupExtension.compatibleLiftsExtension`: the extension of the liftable subgroup by
+  $`G \to^{*} N`.
+* {forward}`GroupExtension.compatibleLiftsExtensionOfSurjective`: the same extension over all of
+  $`A` when every acting-group element admits a lift.
 
 ## Main results
 
-* `GroupExtension.range_compatibleLiftsCharacterTwist`: the character twists are exactly the
-  lifts over the identity.
-* `GroupExtension.conj_compatibleLiftsCharacterTwist`: conjugation by a lift pulls a character
-  back along the inverse quotient action; `compatibleLiftsExtension_conjAct` and
-  `compatibleLiftsExtensionOfSurjective_conjAct` state this as the kernel action of the two
-  extensions.
-* `GroupExtension.existsUnique_eq_mul_compatibleLiftsCharacterTwist` and
-  `GroupExtension.existsUnique_compatibleLiftsToMulAut_eq_inl_mul`: two lifts of the same
+* {forward}`GroupExtension.range_compatibleLiftsCharacterTwist`: the character twists are exactly
+  the lifts over the identity.
+* {forward}`GroupExtension.conj_compatibleLiftsCharacterTwist`: conjugation by a lift pulls a
+  character back along the inverse quotient action;
+  {forward (full := GroupExtension.compatibleLiftsExtension_conjAct)}`compatibleLiftsExtension_conjAct`
+  and
+  {forward (full := GroupExtension.compatibleLiftsExtensionOfSurjective_conjAct)}`compatibleLiftsExtensionOfSurjective_conjAct`
+  state this as the kernel action of the two extensions.
+* {forward}`GroupExtension.existsUnique_eq_mul_compatibleLiftsCharacterTwist` and
+  {forward}`GroupExtension.existsUnique_compatibleLiftsToMulAut_eq_inl_mul`: two lifts of the same
   acting-group element differ by a unique character twist.
 -/
 
@@ -218,7 +226,7 @@ theorem range_compatibleLiftsCharacterTwist :
       compatibleLiftsCharacterTwist_compatibleLiftsKernelCharacter S ρ hcentral ⟨x, hx⟩⟩
 
 /-- The full kernel of compatible lifts is the group of characters of the quotient. The inverse
-is the descended displacement `compatibleLiftsKernelCharacter`, with no choice of a normalized
+is the descended displacement {name}`compatibleLiftsKernelCharacter`, with no choice of a normalized
 section. -/
 noncomputable def compatibleLiftsKernelEquiv : (G →* N) ≃* (compatibleLiftsProjection S ρ).ker where
   toFun := compatibleLiftsCharacterTwistToKernel S ρ hcentral
@@ -322,7 +330,7 @@ theorem compatibleLiftsExtension_conjAct (x : S.compatibleLifts ρ) (χ : G →*
   rw [inl_conjAct_comm, compatibleLiftsExtension_inl, conj_compatibleLiftsCharacterTwist]
 
 /-- The kernel action of the extension over the whole acting group, as for
-`compatibleLiftsExtension_conjAct`. -/
+{name}`compatibleLiftsExtension_conjAct`. -/
 theorem compatibleLiftsExtensionOfSurjective_conjAct
     (h : Function.Surjective (compatibleLiftsProjection S ρ)) (x : S.compatibleLifts ρ)
     (χ : G →* N) :

@@ -8,62 +8,71 @@ module
 public import TauCeti.GroupTheory.GTree.Basic
 public import TauCeti.GroupTheory.SurfaceGroup.Signed
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratically hanging vertices
 
-A vertex `v` of a `G`-tree `T` is *quadratically hanging* (QH), relative to a family `ℋ` of
-subgroups of `G`, when its stabilizer `Q` is identified with the fundamental group `S±(g, m)` of
-a compact surface of negative Euler characteristic in such a way that every incident edge
-stabilizer, and every intersection `Q ∩ g H g⁻¹` with `H ∈ ℋ`, is trivial or contained in a
-conjugate of a boundary subgroup `⟨pⱼ⟩`. This is the case of trivial fiber and of a surface,
-rather than a 2-orbifold, of the definition of Guirardel and Levitt; the surface and the
-isomorphism are part of the structure.
+A vertex $`v` of a $`G`-tree $`T` is _quadratically hanging_ (QH), relative to a family
+$`\mathcal{H}` of subgroups of $`G`, when its stabilizer $`Q` is identified with the fundamental
+group $`S\pm(g, m)` of a compact surface of negative Euler characteristic in such a way that every
+incident edge stabilizer, and every intersection $`Q \cap g H g^{-1}` with $`H \in \mathcal{H}`, is
+trivial or contained in a conjugate of a boundary subgroup $`\langle p_j\rangle`. This is the case
+of trivial fiber and of a surface, rather than a 2-orbifold, of the definition of Guirardel and
+Levitt; the surface and the isomorphism are part of the structure.
 
-The incident subgroups at `v` (`TauCeti.GTree.incidentSubgroups`) are the incident edge
-stabilizers and the intersections `Q ∩ g H g⁻¹`, as subgroups of `Q`.
+The incident subgroups at $`v` ({name}`TauCeti.GTree.incidentSubgroups`) are the incident edge
+stabilizers and the intersections $`Q \cap g H g^{-1}`, as subgroups of $`Q`.
 
 ## Main definitions
 
-* `TauCeti.GTree.QH T ℋ v`: a QH structure at `v`, with `QH.boundarySubgroup` and `QH.IsUsed`.
-* `TauCeti.GTree.IsQH T ℋ v`: the vertex `v` carries a QH structure.
-* `TauCeti.GTree.QH.smul` and `TauCeti.GTree.QH.ofSubset`: the QH structure at a translate of `v`,
-  and relative to a smaller family.
-* `TauCeti.GTree.QH.ofSubsingleton`: the QH structure at the vertex of a one-vertex tree of a
-  surface group, relative to a family of peripheral subgroups.
+* {forward}`TauCeti.GTree.QH` (of $`T`, $`\mathcal{H}`, $`v`): a QH structure at $`v`, with
+  {forward (full := TauCeti.GTree.QH.boundarySubgroup)}`QH.boundarySubgroup` and
+  {forward (full := TauCeti.GTree.QH.IsUsed)}`QH.IsUsed`.
+* {forward}`TauCeti.GTree.IsQH` (of $`T`, $`\mathcal{H}`, $`v`): the vertex $`v` carries a QH
+  structure.
+* {forward}`TauCeti.GTree.QH.smul` and {forward}`TauCeti.GTree.QH.ofSubset`: the QH structure at a
+  translate of $`v`, and relative to a smaller family.
+* {forward}`TauCeti.GTree.QH.ofSubsingleton`: the QH structure at the vertex of a one-vertex tree of
+  a surface group, relative to a family of peripheral subgroups.
 
 ## Main results
 
-* `TauCeti.GTree.IsQH.ne_top_of_mem_incidentSubgroups`: incident subgroups are proper subgroups of
-  the stabilizer of a QH vertex; hence a QH vertex is the only vertex fixed by its stabilizer
-  (`TauCeti.GTree.IsQH.eq_of_stabilizer_le`).
-* `TauCeti.GTree.isQH_smul_iff`: being QH is invariant under the action of `G`.
-* `TauCeti.GTree.not_isQH_of_isMulCommutative`: a vertex with abelian stabilizer is not QH.
-* `TauCeti.GTree.QH.eq_bot_or_exists_le_map_conj_boundarySubgroup` and
-  `TauCeti.GTree.QH.isUsed_iff_exists_le_map_conj_boundarySubgroup`: the peripheral condition and
-  the used boundary components, read in `G`; a boundary component whose boundary subgroup
-  belongs to `ℋ` is used (`TauCeti.GTree.QH.isUsed_of_boundarySubgroup_mem`).
-* `TauCeti.GTree.isQH_of_subsingleton`: the vertex of a one-vertex tree of `S±(g, m)`, relative
-  to a family of peripheral subgroups such as the boundary subgroups, is QH; a boundary component
-  is used exactly when the family contains a nontrivial subgroup of a conjugate of its boundary
-  subgroup (`TauCeti.GTree.QH.isUsed_ofSubsingleton_iff`).
+* {forward}`TauCeti.GTree.IsQH.ne_top_of_mem_incidentSubgroups`: incident subgroups are proper
+  subgroups of the stabilizer of a QH vertex; hence a QH vertex is the only vertex fixed by its
+  stabilizer ({forward}`TauCeti.GTree.IsQH.eq_of_stabilizer_le`).
+* {forward}`TauCeti.GTree.isQH_smul_iff`: being QH is invariant under the action of $`G`.
+* {forward}`TauCeti.GTree.not_isQH_of_isMulCommutative`: a vertex with abelian stabilizer is not QH.
+* {forward}`TauCeti.GTree.QH.eq_bot_or_exists_le_map_conj_boundarySubgroup` and
+  {forward}`TauCeti.GTree.QH.isUsed_iff_exists_le_map_conj_boundarySubgroup`: the peripheral
+  condition and the used boundary components, read in $`G`; a boundary component whose boundary
+  subgroup belongs to $`\mathcal{H}` is used
+  ({forward}`TauCeti.GTree.QH.isUsed_of_boundarySubgroup_mem`).
+* {forward}`TauCeti.GTree.isQH_of_subsingleton`: the vertex of a one-vertex tree of $`S\pm(g, m)`,
+  relative to a family of peripheral subgroups such as the boundary subgroups, is QH; a boundary
+  component is used exactly when the family contains a nontrivial subgroup of a conjugate of its
+  boundary subgroup ({forward}`TauCeti.GTree.QH.isUsed_ofSubsingleton_iff`).
 
 ## Implementation notes
 
-The surface is recorded by its orientability, its genus and its number of boundary components,
-a nonorientable surface having positive genus. By the classification of compact surfaces these
-determine the surface, and `S±(g, m)`, with the conjugates of the cyclic subgroups `⟨pⱼ⟩`, is its
-fundamental group with its boundary subgroups.
+The surface is recorded by its orientability, its genus and its number of boundary components, a
+nonorientable surface having positive genus. By the classification of compact surfaces these
+determine the surface, and $`S\pm(g, m)`, with the conjugates of the cyclic subgroups
+$`\langle p_j\rangle`, is its fundamental group with its boundary subgroups.
 
 ## TODO
 
-Record a polygonal model of the surface (`TauCeti.SurfaceModel`) together with an isomorphism of
-its fundamental group with `S±(g, m)` carrying its boundary components to the conjugacy classes
-of the `pⱼ`: curves on the surface, and the splittings dual to them, are defined on the model.
+Record a polygonal model of the surface
+({name (scope := "TauCeti.Combinatorics.PolygonalComplex.SurfaceModel")}`TauCeti.SurfaceModel`)
+together with an isomorphism of its fundamental group with $`S\pm(g, m)` carrying its boundary
+components to the conjugacy classes of the $`p_j`: curves on the surface, and the splittings dual to
+them, are defined on the model.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §5.2,
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §5.2,
   Definitions 5.13 and 5.15.
 -/
 
@@ -81,10 +90,10 @@ open SurfaceGroup
 
 variable {G : Type w} [Group G] (T : GTree.{u, v} G)
 
-/-- A quadratically hanging structure at a vertex `v` of a `G`-tree, relative to a family `ℋ` of
-subgroups: an isomorphism of the stabilizer of `v` with the fundamental group `S±(g, m)` of a
-compact surface of negative Euler characteristic, carrying every incident subgroup to a
-peripheral subgroup. -/
+/-- A quadratically hanging structure at a vertex {lean}`v` of a {lean}`G`-tree, relative to a
+family {lean}`ℋ` of subgroups: an isomorphism of the stabilizer of {lean}`v` with the fundamental
+group $`S\pm(g, m)` of a compact surface of negative Euler characteristic, carrying every incident
+subgroup to a peripheral subgroup. -/
 structure QH (ℋ : Set (Subgroup G)) (v : T.V) where
   /-- Whether the surface is orientable. -/
   orientable : Bool
@@ -103,7 +112,7 @@ structure QH (ℋ : Set (Subgroup G)) (v : T.V) where
   isPeripheral_map : ∀ K ∈ T.incidentSubgroups ℋ v,
     Signed.IsPeripheral (K.map surfaceEquiv.toMonoidHom)
 
-/-- A vertex is quadratically hanging, relative to `ℋ`, when it carries a QH structure. -/
+/-- A vertex is quadratically hanging, relative to {lean}`ℋ`, when it carries a QH structure. -/
 def IsQH (ℋ : Set (Subgroup G)) (v : T.V) : Prop :=
   Nonempty (T.QH ℋ v)
 
@@ -120,7 +129,8 @@ theorem isQH : T.IsQH ℋ v := isQH_iff.mpr ⟨q⟩
 
 /-! ### Boundary subgroups and used boundary components -/
 
-/-- The boundary subgroup of `G` corresponding to the boundary element `pⱼ` of the surface. -/
+/-- The boundary subgroup of {lean}`G` corresponding to the boundary element $`p_j` of the surface.
+-/
 def boundarySubgroup (j : Fin q.boundary) : Subgroup G :=
   ((zpowers (Signed.peripheral q.orientable q.genus q.boundary j)).comap
     q.surfaceEquiv.toMonoidHom).map (stabilizer G v).subtype
@@ -134,13 +144,14 @@ theorem mem_boundarySubgroup_iff {j : Fin q.boundary} {g : G} :
 theorem boundarySubgroup_le_stabilizer (j : Fin q.boundary) :
     q.boundarySubgroup j ≤ stabilizer G v := map_subtype_le _
 
-/-- The boundary subgroup `⟨pⱼ⟩`, in `G`, is generated by the element corresponding to `pⱼ`. -/
+/-- The boundary subgroup $`\langle p_j\rangle`, in {lean}`G`, is generated by the element
+corresponding to $`p_j`. -/
 theorem boundarySubgroup_eq_zpowers (j : Fin q.boundary) :
     q.boundarySubgroup j =
       zpowers (q.surfaceEquiv.symm (Signed.peripheral q.orientable q.genus q.boundary j) : G) := by
   simp [boundarySubgroup, comap_equiv_eq_map_symm, MonoidHom.map_zpowers]
 
-/-- The surface isomorphism carries the boundary subgroup to `⟨pⱼ⟩`. -/
+/-- The surface isomorphism carries the boundary subgroup to $`\langle p_j\rangle`. -/
 @[simp]
 theorem map_surfaceEquiv_boundarySubgroup (j : Fin q.boundary) :
     ((q.boundarySubgroup j).subgroupOf (stabilizer G v)).map
@@ -155,9 +166,9 @@ theorem boundarySubgroup_ne_bot (j : Fin q.boundary) : q.boundarySubgroup j ≠ 
   rw [boundarySubgroup_eq_zpowers, Ne, zpowers_eq_bot]
   simpa using Signed.peripheral_ne_one_of_eulerChar_neg q.eulerChar_neg j
 
-/-- Containment in a conjugate of `⟨pⱼ⟩`, read in `G`: an incident subgroup is carried into the
-conjugate of `⟨pⱼ⟩` by `s` exactly when it lies in the conjugate of the boundary subgroup by the
-element corresponding to `s`. -/
+/-- Containment in a conjugate of $`\langle p_j\rangle`, read in {lean}`G`: an incident subgroup is
+carried into the conjugate of $`\langle p_j\rangle` by {lean}`s` exactly when it lies in the
+conjugate of the boundary subgroup by the element corresponding to {lean}`s`. -/
 theorem map_surfaceEquiv_le_map_conj_iff {K : Subgroup (stabilizer G v)} {j : Fin q.boundary}
     {s : Signed q.orientable q.genus q.boundary} :
     K.map q.surfaceEquiv.toMonoidHom ≤
@@ -172,8 +183,8 @@ theorem map_surfaceEquiv_le_map_conj_iff {K : Subgroup (stabilizer G v)} {j : Fi
   rw [← h, map_le_map_iff_of_injective q.surfaceEquiv.injective, boundarySubgroup,
     ← map_le_map_iff_of_injective (subtype_injective (stabilizer G v)), map_map_conj, coe_subtype]
 
-/-- Every incident subgroup is trivial or lies, in `G`, in a conjugate of a boundary subgroup by
-an element of the vertex stabilizer. -/
+/-- Every incident subgroup is trivial or lies, in {lean}`G`, in a conjugate of a boundary subgroup
+by an element of the vertex stabilizer. -/
 theorem eq_bot_or_exists_le_map_conj_boundarySubgroup {K : Subgroup (stabilizer G v)}
     (hK : K ∈ T.incidentSubgroups ℋ v) :
     K = ⊥ ∨ ∃ j, ∃ s ∈ stabilizer G v,
@@ -182,10 +193,10 @@ theorem eq_bot_or_exists_le_map_conj_boundarySubgroup {K : Subgroup (stabilizer 
   · exact .inl ((map_eq_bot_iff_of_injective _ q.surfaceEquiv.injective).mp h)
   · exact .inr ⟨j, _, (q.surfaceEquiv.symm s).property, q.map_surfaceEquiv_le_map_conj_iff.mp h⟩
 
-/-- A boundary component is used when some nontrivial incident subgroup is carried into a
-conjugate of its boundary subgroup. The incident subgroups are the incident edge stabilizers and
-the intersections of the vertex stabilizer with the conjugates of the members of `ℋ`; Guirardel
-and Levitt use the conjugates of members of `ℋ` contained in the vertex stabilizer instead of
+/-- A boundary component is used when some nontrivial incident subgroup is carried into a conjugate
+of its boundary subgroup. The incident subgroups are the incident edge stabilizers and the
+intersections of the vertex stabilizer with the conjugates of the members of {lean}`ℋ`; Guirardel
+and Levitt use the conjugates of members of {lean}`ℋ` contained in the vertex stabilizer instead of
 these intersections. Nontriviality stands for their condition of finite index in the boundary
 subgroup, which is infinite cyclic. -/
 def IsUsed (j : Fin q.boundary) : Prop :=
@@ -200,8 +211,8 @@ theorem isUsed_iff {j : Fin q.boundary} :
         (zpowers (Signed.peripheral q.orientable q.genus q.boundary j)).map
           (MulAut.conj s).toMonoidHom := Iff.rfl
 
-/-- A boundary component is used exactly when some nontrivial incident subgroup lies, in `G`, in a
-conjugate of its boundary subgroup by an element of the vertex stabilizer. -/
+/-- A boundary component is used exactly when some nontrivial incident subgroup lies, in {lean}`G`,
+in a conjugate of its boundary subgroup by an element of the vertex stabilizer. -/
 theorem isUsed_iff_exists_le_map_conj_boundarySubgroup {j : Fin q.boundary} :
     q.IsUsed j ↔ ∃ K ∈ T.incidentSubgroups ℋ v, K ≠ ⊥ ∧ ∃ s ∈ stabilizer G v,
       K.map (stabilizer G v).subtype ≤ (q.boundarySubgroup j).map (MulAut.conj s).toMonoidHom := by
@@ -213,7 +224,7 @@ theorem isUsed_iff_exists_le_map_conj_boundarySubgroup {j : Fin q.boundary} :
     refine ⟨q.surfaceEquiv ⟨s, hs⟩, q.map_surfaceEquiv_le_map_conj_iff.mpr ?_⟩
     rwa [MulEquiv.symm_apply_apply]
 
-/-- A boundary component whose boundary subgroup belongs to `ℋ` is used. -/
+/-- A boundary component whose boundary subgroup belongs to {lean}`ℋ` is used. -/
 theorem isUsed_of_boundarySubgroup_mem {j : Fin q.boundary} (hj : q.boundarySubgroup j ∈ ℋ) :
     q.IsUsed j := by
   refine ⟨_, T.subgroupOf_mem_incidentSubgroups hj v, fun h => q.boundarySubgroup_ne_bot j ?_, 1,
@@ -222,7 +233,8 @@ theorem isUsed_of_boundarySubgroup_mem {j : Fin q.boundary} (hj : q.boundarySubg
 
 /-! ### Translates and smaller families -/
 
-/-- The QH structure at `g • v` obtained by translating a QH structure at `v` by `g`. -/
+/-- The QH structure at $`g \cdot v` obtained by translating a QH structure at {lean}`v` by
+{lean}`g`. -/
 @[expose, simps]
 def smul (g : G) : T.QH ℋ (g • v) where
   orientable := q.orientable
@@ -239,7 +251,7 @@ def smul (g : G) : T.QH ℋ (g • v) where
     ext
     simp
 
-/-- The boundary subgroups at `g • v` are the conjugates by `g` of those at `v`. -/
+/-- The boundary subgroups at $`g \cdot v` are the conjugates by {lean}`g` of those at {lean}`v`. -/
 @[simp]
 theorem boundarySubgroup_smul (g : G) (j : Fin q.boundary) :
     (q.smul g).boundarySubgroup j = (q.boundarySubgroup j).map (MulAut.conj g).toMonoidHom := by
@@ -247,7 +259,7 @@ theorem boundarySubgroup_smul (g : G) (j : Fin q.boundary) :
   -- The surface isomorphism at `g • v` is conjugation by `g⁻¹` followed by that at `v`.
   exact congrArg zpowers (stabilizerEquivStabilizer_apply rfl _)
 
-/-- A QH structure relative to `ℋ` is a QH structure relative to every smaller family. -/
+/-- A QH structure relative to {lean}`ℋ` is a QH structure relative to every smaller family. -/
 @[expose, simps]
 def ofSubset {ℋ' : Set (Subgroup G)} (h : ℋ' ⊆ ℋ) : T.QH ℋ' v where
   __ := q
@@ -286,13 +298,13 @@ theorem eq_of_stabilizer_le (hv : T.IsQH ℋ v) {w : T.V} (h : stabilizer G v �
   exact hv.ne_top_of_mem_incidentSubgroups (T.stabilizer_subgroupOf_mem_incidentSubgroups ℋ he)
     (subgroupOf_eq_top.mpr ((le_inf le_rfl h).trans hle))
 
-/-- A QH vertex relative to `ℋ` is QH relative to every smaller family. -/
+/-- A QH vertex relative to {lean}`ℋ` is QH relative to every smaller family. -/
 theorem mono (hv : T.IsQH ℋ v) {ℋ' : Set (Subgroup G)} (h : ℋ' ⊆ ℋ) : T.IsQH ℋ' v :=
   ((isQH_iff.mp hv).some.ofSubset h).isQH
 
 end IsQH
 
-/-- Being quadratically hanging is invariant under the action of `G`. -/
+/-- Being quadratically hanging is invariant under the action of {lean}`G`. -/
 @[simp]
 theorem isQH_smul_iff {ℋ : Set (Subgroup G)} {g : G} {v : T.V} :
     T.IsQH ℋ (g • v) ↔ T.IsQH ℋ v := by
@@ -306,8 +318,8 @@ theorem not_isQH_of_isMulCommutative {ℋ : Set (Subgroup G)} {v : T.V}
   Signed.not_isMulCommutative_of_eulerChar_neg q.eulerChar_neg
     q.surfaceEquiv.surjective.isMulCommutative
 
-/-- A vertex whose stabilizer is contained in a conjugate of a member of `ℋ` is not quadratically
-hanging. -/
+/-- A vertex whose stabilizer is contained in a conjugate of a member of {lean}`ℋ` is not
+quadratically hanging. -/
 theorem not_isQH_of_stabilizer_le {ℋ : Set (Subgroup G)} {v : T.V} {H : Subgroup G} (hH : H ∈ ℋ)
     (g : G) (h : stabilizer G v ≤ H.map (MulAut.conj g).toMonoidHom) : ¬T.IsQH ℋ v := fun hv =>
   hv.ne_top_of_mem_incidentSubgroups (T.map_subgroupOf_mem_incidentSubgroups hH g v)
@@ -323,8 +335,8 @@ variable {o : Bool} {g m : ℕ} {T : GTree.{u, v} (Signed o g m)} [Subsingleton 
 namespace QH
 
 /-- The quadratically hanging structure at the vertex of a one-vertex tree of the fundamental
-group `S±(g, m)` of a compact surface of negative Euler characteristic, relative to a family of
-peripheral subgroups: the stabilizer is the whole group, identified with `S±(g, m)` by the
+group $`S\pm(g, m)` of a compact surface of negative Euler characteristic, relative to a family of
+peripheral subgroups: the stabilizer is the whole group, identified with $`S\pm(g, m)` by the
 inclusion. -/
 @[expose]
 def ofSubsingleton (ho : o = true ∨ 0 < g) (h : Signed.eulerChar o g m < 0)
@@ -381,7 +393,7 @@ theorem boundarySubgroup_ofSubsingleton (j : Fin m) :
       (ofSubsingleton_surfaceEquiv_symm_apply ho h hℋ x (Signed.peripheral o g m j)))
 
 /-- At the vertex of a one-vertex tree of a surface group, a boundary component is used exactly
-when the family `ℋ` contains a nontrivial subgroup of a conjugate of its boundary subgroup. -/
+when the family {lean}`ℋ` contains a nontrivial subgroup of a conjugate of its boundary subgroup. -/
 theorem isUsed_ofSubsingleton_iff {j : Fin m} :
     (ofSubsingleton ho h hℋ x).IsUsed j ↔ ∃ H ∈ ℋ, H ≠ ⊥ ∧ ∃ s : Signed o g m,
       H ≤ (zpowers (Signed.peripheral o g m j)).map (MulAut.conj s).toMonoidHom := by

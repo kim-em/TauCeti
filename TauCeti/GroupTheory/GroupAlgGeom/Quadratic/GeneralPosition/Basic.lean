@@ -7,35 +7,42 @@ module
 
 public import TauCeti.GroupTheory.CSA
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Solutions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions in general position of standard quadratic equations
 
-A solution of a standard quadratic equation `r₁ ⋯ r_k d = 1` is in general position when the
-values of no two consecutive atoms commute (`Standard.IsGeneralPosition`).
+A solution of a standard quadratic equation $`r_1 \cdots r_k d = 1` is in general position when the
+values of no two consecutive atoms commute
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.IsGeneralPosition)}`Standard.IsGeneralPosition`).
 
-Over a CSA group, a standard quadratic equation that has a solution which is neither degenerate
-nor commutative also has a solution in general position. This is [VAR-I], Proposition 3, which is
-stated for separable equations whose atoms have complete spectrum; standard quadratic equations
-are separable (`Standard.exists_map_eval_atoms_eq`) and their atoms have complete spectrum
-(`Standard.exists_eval_eq_of_mem_atoms_of_isConj`) ([VAR-I], §2). When the coefficients embed
-into the CSA group and the equation has genus `0`, no point is degenerate
-(`Standard.not_isDegenerate_of_genus_eq_zero_of_injective`), so a non-commutative solution suffices
-([VAR-I], Proposition 5).
+Over a CSA group, a standard quadratic equation that has a solution which is neither degenerate nor
+commutative also has a solution in general position. This is \[VAR-I\], Proposition 3, which is
+stated for separable equations whose atoms have complete spectrum; standard quadratic equations are
+separable
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.exists_map_eval_atoms_eq)}`Standard.exists_map_eval_atoms_eq`)
+and their atoms have complete spectrum
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.exists_eval_eq_of_mem_atoms_of_isConj)}`Standard.exists_eval_eq_of_mem_atoms_of_isConj`)
+(\[VAR-I\], §2). When the coefficients embed into the CSA group and the equation has genus $`0`, no
+point is degenerate
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.not_isDegenerate_of_genus_eq_zero_of_injective)}`Standard.not_isDegenerate_of_genus_eq_zero_of_injective`),
+so a non-commutative solution suffices (\[VAR-I\], Proposition 5).
 
 ## Main results
 
-In the namespace `TauCeti.GroupAlgGeom.Quadratic`:
+In the namespace TauCeti.GroupAlgGeom.Quadratic:
 
-* `Standard.exists_mem_V_isGeneralPosition_of_not_isDegenerate_of_not_isCommutative`: over a CSA
-  group, a standard quadratic equation with a nondegenerate non-commutative solution has a solution
-  in general position.
+* {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_V_isGeneralPosition_of_not_isDegenerate_of_not_isCommutative)}`Standard.exists_mem_V_isGeneralPosition_of_not_isDegenerate_of_not_isCommutative`:
+  over a CSA group, a standard quadratic equation with a nondegenerate non-commutative solution has
+  a solution in general position.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definition 5.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §2,
   Definition 17 and Propositions 3 and 5.
 -/
@@ -46,11 +53,11 @@ namespace TauCeti.GroupAlgGeom.Quadratic.Standard
 
 variable {G H X : Type*} [Group G] [Group H]
 
-/-- **[VAR-I], Proposition 3, for standard quadratic equations.** Over a CSA group `H`, a standard
-quadratic equation with a solution that is neither degenerate nor commutative has a solution in
-general position. The coefficients may be mapped into `H` by any homomorphism `ι`. The analogous
-statement for lists of elements of `H`, in place of the values of the atoms, is
-`Group.IsCSA.exists_conj_isChain_not_commute`. -/
+/-- *\[VAR-I\], Proposition 3, for standard quadratic equations.* Over a CSA group {lean}`H`, a
+standard quadratic equation with a solution that is neither degenerate nor commutative has a
+solution in general position. The coefficients may be mapped into {lean}`H` by any homomorphism
+{lean}`ι`. The analogous statement for lists of elements of {lean}`H`, in place of the values of the
+atoms, is {name}`Group.IsCSA.exists_conj_isChain_not_commute`. -/
 theorem exists_mem_V_isGeneralPosition_of_not_isDegenerate_of_not_isCommutative
     (hH : Group.IsCSA H) {S : Standard G X} {ι : G →* H} {v : X → H} (hv : v ∈ V ι {S.toWord})
     (hd : ¬S.IsDegenerate ι v) (hc : ¬S.IsCommutative ι v) :

@@ -11,52 +11,65 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Algebra.Group.Subgroup.Pointwise
 import Mathlib.Algebra.Group.Submonoid.Membership
 import Mathlib.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elementary automorphisms of the free `G`-group
+# Elementary automorphisms of the free $`G`-group
 
-A `G`-automorphism of the free `G`-group `G[X] = G ∗ F(X)` is an automorphism fixing the
+A $`G`-automorphism of the free $`G`-group $`G[X] = G * F(X)` is an automorphism fixing the
 coefficients. It is determined by the words it substitutes for the variables, and a substitution
-`x ↦ w x` is an automorphism as soon as there is a substitution `y ↦ w' y` such that each of the
-two undoes the other (`GX.substEquiv`).
+$`x \mapsto w x` is an automorphism as soon as there is a substitution $`y \mapsto w' y` such that
+each of the two undoes the other
+({forward (full := TauCeti.GroupAlgGeom.GX.substEquiv)}`GX.substEquiv`).
 
-This file constructs the elementary `G`-automorphisms of Nielsen type from which the changes of
-variables of the theory of equations over `G` are composed:
+This file constructs the elementary $`G`-automorphisms of Nielsen type from which the changes of
+variables of the theory of equations over $`G` are composed:
 
-* `GX.transvection x a b`: `x ↦ a x b`, the other variables being fixed, for words `a` and `b` in
-  which `x` does not occur. This covers the substitutions `x ↦ x y` and `x ↦ y x` for another
-  variable `y`, the conjugation `x ↦ y⁻¹ x y`, and the substitutions `x ↦ x g` and `x ↦ g x` for a
-  coefficient `g`.
-* `GX.invertVar x`: `x ↦ x⁻¹`, the other variables being fixed.
+* {forward}`TauCeti.GroupAlgGeom.GX.transvection` applied to $`x`, $`a` and $`b`:
+  $`x \mapsto a x b`, the other variables being fixed, for words $`a` and $`b` in which $`x` does
+  not occur. This covers the substitutions $`x \mapsto x y` and $`x \mapsto y x` for another
+  variable $`y`, the conjugation $`x \mapsto y^{-1} x y`, and the substitutions $`x \mapsto x g` and
+  $`x \mapsto g x` for a coefficient $`g`.
+* {forward}`TauCeti.GroupAlgGeom.GX.invertVar` applied to $`x`: $`x \mapsto x^{-1}`, the other
+  variables being fixed.
 
-They generate the group `GX.elementaryAut` of elementary automorphisms, whose elements are
-finite products of transvections and variable inversions (`GX.mem_elementaryAut_iff_exists_list`)
-and fix the coefficients (`GX.apply_inl_of_mem_elementaryAut`). The file also constructs
-`GX.renameEquiv e`, the renaming of the variables along a bijection, in particular a permutation
-of the variables; the renamings are not among the generators of `GX.elementaryAut`.
+They generate the group {forward (full := TauCeti.GroupAlgGeom.GX.elementaryAut)}`GX.elementaryAut`
+of elementary automorphisms, whose elements are finite products of transvections and variable
+inversions
+({forward (full := TauCeti.GroupAlgGeom.GX.mem_elementaryAut_iff_exists_list)}`GX.mem_elementaryAut_iff_exists_list`)
+and fix the coefficients
+({forward (full := TauCeti.GroupAlgGeom.GX.apply_inl_of_mem_elementaryAut)}`GX.apply_inl_of_mem_elementaryAut`).
+The file also constructs {forward}`TauCeti.GroupAlgGeom.GX.renameEquiv` applied to $`e`, the
+renaming of the variables along a bijection, in particular a permutation of the variables; the
+renamings are not among the generators of
+{forward (full := TauCeti.GroupAlgGeom.GX.elementaryAut)}`GX.elementaryAut`.
 
-Each comes with its values on coefficients and variables, its inverse, and its effect on
-evaluation: the value of `φ w` at a point `v` is the value of `w` at the point obtained from `v`
-by the corresponding substitution. The words in which `x` does not occur form the subgroup
-`GX.avoiding x`: they are the words unchanged by the substitution `x ↦ 1`, and their values do
-not depend on the coordinate `x` of a point. Together with `x` they generate `G[X]`, so a
-homomorphism out of `G[X]` is determined by its values on them and on `x`
-(`GX.ext_hom_of_avoiding`). Transvections of finitely many variables, by words in
-which none of these variables occurs, are carried out at once by one elementary automorphism,
-which fixes the words in which none of them occurs
-(`GX.exists_mem_elementaryAut_forall_apply_inr_of`).
+Each comes with its values on coefficients and variables, its inverse, and its effect on evaluation:
+the value of $`\varphi w` at a point $`v` is the value of $`w` at the point obtained from $`v` by
+the corresponding substitution. The words in which $`x` does not occur form the subgroup
+{forward}`TauCeti.GroupAlgGeom.GX.avoiding` applied to $`x`: they are the words unchanged by the
+substitution $`x \mapsto 1`, and their values do not depend on the coordinate $`x` of a point.
+Together with $`x` they generate $`G[X]`, so a homomorphism out of $`G[X]` is determined by its
+values on them and on $`x`
+({forward (full := TauCeti.GroupAlgGeom.GX.ext_hom_of_avoiding)}`GX.ext_hom_of_avoiding`).
+Transvections of finitely many variables, by words in which none of these variables occurs, are
+carried out at once by one elementary automorphism, which fixes the words in which none of them
+occurs
+({forward (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_forall_apply_inr_of)}`GX.exists_mem_elementaryAut_forall_apply_inr_of`).
 
 These are the automorphisms by which a strictly quadratic word is normalized: a product of
-elementary `G`-automorphisms followed by a conjugation in `G[X]` brings it either to a coefficient
-or to a standard quadratic word. This corrects [IFT], §2.7, Lemma 1 (and [VAR-I], §1, Lemma 6),
-which asserts a `G`-automorphism alone and has no coefficient case; a coefficient `g ≠ 1` is
+elementary $`G`-automorphisms followed by a conjugation in $`G[X]` brings it either to a coefficient
+or to a standard quadratic word. This corrects \[IFT\], §2.7, Lemma 1 (and \[VAR-I\], §1, Lemma 6),
+which asserts a $`G`-automorphism alone and has no coefficient case; a coefficient $`g \ne 1` is
 strictly quadratic and is not a standard quadratic word.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Lemma 1.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1, Lemma 6.
 -/
 
@@ -76,9 +89,9 @@ variable (w : X → GX G Y) (w' : Y → GX G X)
   (h₁ : ∀ x, eval inl w' (w x) = inr (FreeGroup.of x))
   (h₂ : ∀ y, eval inl w (w' y) = inr (FreeGroup.of y))
 
-/-- The isomorphism `G[X] ≃* G[Y]` fixing the coefficients and substituting the word `w x` for
-every variable `x`, given words `w' y` such that the substitutions `x ↦ w x` and `y ↦ w' y` are
-mutually inverse. -/
+/-- The isomorphism {lean}`GX G X ≃* GX G Y` fixing the coefficients and substituting the word
+$`w(x)` for every variable $`x`, given words $`w'(y)` such that the substitutions $`x \mapsto w x`
+and $`y \mapsto w' y` are mutually inverse. -/
 def substEquiv : GX G X ≃* GX G Y :=
   MonoidHom.toMulEquiv (eval inl w) (eval inl w')
     (by rw [eval_comp_eval, ← eval_inl_inr_of]; exact congrArg _ (funext fun x => by simp [h₁]))
@@ -90,8 +103,8 @@ theorem substEquiv_apply (u : GX G X) : substEquiv w w' h₁ h₂ u = eval inl w
 @[simp]
 theorem substEquiv_symm : (substEquiv w w' h₁ h₂).symm = substEquiv w' w h₂ h₁ := (rfl)
 
-/-- Evaluating a substituted word at `v` evaluates the word at the tuple of the values at `v` of
-the substituted words. -/
+/-- Evaluating a substituted word at {lean}`v` evaluates the word at the tuple of the values at
+{lean}`v` of the substituted words. -/
 theorem eval_substEquiv (v : Y → H) (u : GX G X) :
     eval ι v (substEquiv w w' h₁ h₂ u) = eval ι (wordMap ι w v) u := by
   rw [← eval_comp_eval]
@@ -105,8 +118,8 @@ section Avoiding
 
 variable [DecidableEq X] {x y : X} {a b : GX G X}
 
-/-- The subgroup of `G[X]` of the words in which the variable `x` does not occur: the words
-unchanged by the substitution `x ↦ 1`. -/
+/-- The subgroup of $`G[X]` of the words in which the variable {lean}`x` does not occur: the words
+unchanged by the substitution $`x \mapsto 1`. -/
 def avoiding (x : X) : Subgroup (GX G X) :=
   (eval inl (update (fun y => inr (FreeGroup.of y)) x 1)).eqLocus (MonoidHom.id (GX G X))
 
@@ -129,15 +142,16 @@ theorem inr_of_mem_avoiding_iff : (inr (FreeGroup.of y) : GX G X) ∈ avoiding x
 theorem inr_of_mem_avoiding (h : y ≠ x) : (inr (FreeGroup.of y) : GX G X) ∈ avoiding x :=
   inr_of_mem_avoiding_iff.2 h
 
-/-- Substituting the word `c` for `x` in a word and evaluating at `v` evaluates the word at the
-point obtained from `v` by replacing its coordinate `x` by the value of `c` at `v`. -/
+/-- Substituting the word {lean}`c` for {lean}`x` in a word and evaluating at {lean}`v` evaluates
+the word at the point obtained from {lean}`v` by replacing its coordinate {lean}`x` by the value of
+{lean}`c` at {lean}`v`. -/
 theorem eval_eval_update (v : X → H) (x : X) (c u : GX G X) :
     eval ι v (eval inl (update (fun y => inr (FreeGroup.of y)) x c) u) =
       eval ι (update v x (eval ι v c)) u := by
   rw [← MonoidHom.comp_apply, eval_comp_eval, wordMap_update, wordMap_id]
 
-/-- The value of a word in which `x` does not occur does not depend on the coordinate `x` of the
-point. -/
+/-- The value of a word in which {lean}`x` does not occur does not depend on the coordinate
+{lean}`x` of the point. -/
 theorem eval_congr_of_mem_avoiding (ha : a ∈ avoiding x) {v v' : X → H}
     (h : ∀ y, y ≠ x → v y = v' y) : eval ι v a = eval ι v' a := by
   have key : update v x 1 = update v' x 1 := by
@@ -148,15 +162,15 @@ theorem eval_congr_of_mem_avoiding (ha : a ∈ avoiding x) {v v' : X → H}
   rw [← mem_avoiding.1 ha]
   simp only [eval_eval_update, map_one, key]
 
-/-- The value of a word in which `x` does not occur is unchanged by a change of the coordinate
-`x` of the point. -/
+/-- The value of a word in which {lean}`x` does not occur is unchanged by a change of the coordinate
+{lean}`x` of the point. -/
 @[simp]
 theorem eval_update_of_mem_avoiding (ha : a ∈ avoiding x) (v : X → H) (c : H) :
     eval ι (update v x c) a = eval ι v a :=
   eval_congr_of_mem_avoiding ι ha fun y hy => by simp [hy]
 
-/-- Two homomorphisms out of `G[X]` agreeing on the words in which `x` does not occur and on `x`
-are equal. -/
+/-- Two homomorphisms out of $`G[X]` agreeing on the words in which {lean}`x` does not occur and on
+{lean}`x` are equal. -/
 theorem ext_hom_of_avoiding {M F : Type*} [Monoid M] [FunLike F (GX G X) M]
     [MonoidHomClass F (GX G X) M] {φ ψ : F} (h : ∀ a ∈ avoiding x, φ a = ψ a)
     (hx : φ (inr (FreeGroup.of x)) = ψ (inr (FreeGroup.of x))) : φ = ψ :=
@@ -179,9 +193,10 @@ private theorem eval_update_mul_update (ha : a ∈ avoiding x) (hb : b ∈ avoid
   · subst hz; simp [ha, hb, mul_assoc]
   · simp [hz]
 
-/-- The `G`-automorphism `x ↦ a x b` of `G[X]` fixing the other variables, for words `a` and `b`
-in which `x` does not occur. For `a = 1` and `b` a variable or a coefficient this is the Nielsen
-transformation `x ↦ x y` or the substitution `x ↦ x g`, and for `a = b⁻¹` it conjugates `x`. -/
+/-- The {lean}`G`-automorphism $`x \mapsto a x b` of $`G[X]` fixing the other variables, for words
+{lean}`a` and {lean}`b` in which {lean}`x` does not occur. For $`a = 1` and {lean}`b` a variable or
+a coefficient this is the Nielsen transformation $`x \mapsto x y` or the substitution
+$`x \mapsto x g`, and for $`a = b^{-1}` it conjugates {lean}`x`. -/
 def transvection (x : X) (a b : GX G X) (ha : a ∈ avoiding x) (hb : b ∈ avoiding x) :
     MulAut (GX G X) :=
   substEquiv (update (fun y => inr (FreeGroup.of y)) x (a * inr (FreeGroup.of x) * b))
@@ -208,19 +223,19 @@ theorem transvection_inr_of_of_ne (h : y ≠ x) :
     transvection x a b ha hb (inr (FreeGroup.of y)) = inr (FreeGroup.of y) := by
   simp [transvection_apply, h]
 
-/-- Evaluation of the transvection `x ↦ a x b` on any variable generator. -/
+/-- Evaluation of the transvection $`x \mapsto a x b` on any variable generator. -/
 theorem transvection_inr_of (y : X) :
     transvection x a b ha hb (inr (FreeGroup.of y)) =
       if y = x then a * inr (FreeGroup.of x) * b else inr (FreeGroup.of y) := by
   split_ifs with h <;> simp [transvection_apply, h]
 
-/-- A transvection of the variable `x` fixes the words in which `x` does not occur. -/
+/-- A transvection of the variable {lean}`x` fixes the words in which {lean}`x` does not occur. -/
 @[simp]
 theorem transvection_apply_of_mem_avoiding (hc : c ∈ avoiding x) :
     transvection x a b ha hb c = c := by
   simp [transvection_apply, hc]
 
-/-- The inverse of `x ↦ a x b` is `x ↦ a⁻¹ x b⁻¹`. -/
+/-- The inverse of $`x \mapsto a x b` is $`x \mapsto a^{-1} x b^{-1}`. -/
 @[simp]
 theorem transvection_symm :
     (transvection x a b ha hb).symm = transvection x a⁻¹ b⁻¹ (inv_mem ha) (inv_mem hb) := by
@@ -229,7 +244,7 @@ theorem transvection_symm :
   · subst hz; simp [transvection]
   · simp [transvection, hz]
 
-/-- The inverse of `x ↦ a x b` is `x ↦ a⁻¹ x b⁻¹`. -/
+/-- The inverse of $`x \mapsto a x b` is $`x \mapsto a^{-1} x b^{-1}`. -/
 @[simp]
 theorem transvection_inv :
     (transvection x a b ha hb)⁻¹ = transvection x a⁻¹ b⁻¹ (inv_mem ha) (inv_mem hb) := by
@@ -252,8 +267,9 @@ theorem transvection_one_one (x : X) :
   · subst hz; simp
   · simp [hz]
 
-/-- The value at `v` of the image of `u` under `x ↦ a x b` is the value of `u` at the point
-obtained from `v` by replacing its coordinate `x` by `a(v) v_x b(v)`. -/
+/-- The value at {lean}`v` of the image of {lean}`u` under $`x \mapsto a x b` is the value of
+{lean}`u` at the point obtained from {lean}`v` by replacing its coordinate {lean}`x` by
+$`a(v) v_x b(v)`. -/
 @[simp]
 theorem eval_transvection (v : X → H) (u : GX G X) :
     eval ι v (transvection x a b ha hb u) =
@@ -278,7 +294,7 @@ private theorem eval_update_inv_update_inv (x z : X) :
   · simp [hz]
 
 variable (G) in
-/-- The `G`-automorphism `x ↦ x⁻¹` of `G[X]` fixing the other variables. -/
+/-- The {lean}`G`-automorphism $`x \mapsto x^{-1}` of $`G[X]` fixing the other variables. -/
 def invertVar (x : X) : MulAut (GX G X) :=
   substEquiv (update (fun y => inr (FreeGroup.of y)) x (inr (FreeGroup.of x))⁻¹)
     (update (fun y => inr (FreeGroup.of y)) x (inr (FreeGroup.of x))⁻¹)
@@ -300,13 +316,13 @@ theorem invertVar_inr_of_of_ne (h : y ≠ x) :
     invertVar G x (inr (FreeGroup.of y)) = inr (FreeGroup.of y) := by
   simp [invertVar_apply, h]
 
-/-- Evaluation of the inversion `x ↦ x⁻¹` on any variable generator. -/
+/-- Evaluation of the inversion $`x \mapsto x^{-1}` on any variable generator. -/
 theorem invertVar_inr_of (x y : X) :
     invertVar G x (inr (FreeGroup.of y)) =
       if y = x then (inr (FreeGroup.of x))⁻¹ else inr (FreeGroup.of y) := by
   split_ifs with h <;> simp [invertVar_apply, h]
 
-/-- Inverting the variable `x` fixes the words in which `x` does not occur. -/
+/-- Inverting the variable {lean}`x` fixes the words in which {lean}`x` does not occur. -/
 @[simp]
 theorem invertVar_apply_of_mem_avoiding (ha : a ∈ avoiding x) : invertVar G x a = a := by
   simp [invertVar_apply, ha]
@@ -325,8 +341,8 @@ theorem invertVar_inv (x : X) : (invertVar G x)⁻¹ = invertVar G x := by
 theorem invertVar_mul_self (x : X) : invertVar G x * invertVar G x = 1 := by
   rw [← eq_inv_iff_mul_eq_one, invertVar_inv]
 
-/-- The value at `v` of the image of `u` under `x ↦ x⁻¹` is the value of `u` at the point
-obtained from `v` by inverting its coordinate `x`. -/
+/-- The value at {lean}`v` of the image of {lean}`u` under $`x \mapsto x^{-1}` is the value of
+{lean}`u` at the point obtained from {lean}`v` by inverting its coordinate {lean}`x`. -/
 @[simp]
 theorem eval_invertVar (v : X → H) (x : X) (u : GX G X) :
     eval ι v (invertVar G x u) = eval ι (update v x (v x)⁻¹) u := by
@@ -340,8 +356,9 @@ end InvertVar
 section RenameEquiv
 
 variable (G) in
-/-- The `G`-isomorphism `G[X] ≃* G[Y]` renaming the variables along a bijection `e : X ≃ Y`. For
-a permutation of `X` it is the `G`-automorphism of `G[X]` permuting the variables. -/
+/-- The {lean}`G`-isomorphism {lean}`GX G X ≃* GX G Y` renaming the variables along a bijection
+$`e : X \simeq Y`. For a permutation of {lean}`X` it is the {lean}`G`-automorphism of $`G[X]`
+permuting the variables. -/
 def renameEquiv (e : X ≃ Y) : GX G X ≃* GX G Y :=
   MulEquiv.coprodCongr (.refl G) (FreeGroup.freeGroupCongr e)
 
@@ -369,7 +386,8 @@ theorem renameEquiv_trans (e : X ≃ Y) (f : Y ≃ Z) :
     (renameEquiv G e).trans (renameEquiv G f) = renameEquiv G (e.trans f) :=
   ext_hom (fun g => by simp) fun x => by simp
 
-/-- The value at `v` of a renamed word is the value of the word at the renamed point `v ∘ e`. -/
+/-- The value at {lean}`v` of a renamed word is the value of the word at the renamed point
+$`v \circ e`. -/
 @[simp]
 theorem eval_renameEquiv (v : Y → H) (e : X ≃ Y) (u : GX G X) :
     eval ι v (renameEquiv G e u) = eval ι (v ∘ e) u := by
@@ -383,18 +401,18 @@ section Elementary
 
 open scoped Classical in
 variable (G X) in
-/-- The group of elementary automorphisms of `G[X]`: the subgroup of the automorphism group
-generated by the substitutions `x ↦ a x b`, for words `a` and `b` in which `x` does not occur, and
-the inversions `x ↦ x⁻¹`. The renamings `GX.renameEquiv` of the variables are not among the
-generators. -/
+/-- The group of elementary automorphisms of $`G[X]`: the subgroup of the automorphism group
+generated by the substitutions $`x \mapsto a x b`, for words $`a` and $`b` in which $`x` does not
+occur, and the inversions $`x \mapsto x^{-1}`. The renamings {name}`GX.renameEquiv` of the variables
+are not among the generators. -/
 noncomputable def elementaryAut : Subgroup (MulAut (GX G X)) :=
   Subgroup.closure ({φ | ∃ (x : X) (a b : GX G X) (ha : a ∈ avoiding x) (hb : b ∈ avoiding x),
       φ = transvection x a b ha hb} ∪ Set.range (invertVar G))
 
 variable [DecidableEq X]
 
-/-- `elementaryAut G X` is generated by the transvections and the inversions of the variables, for
-any decidable equality on `X`. -/
+/-- {lean}`elementaryAut G X` is generated by the transvections and the inversions of the variables,
+for any decidable equality on {lean}`X`. -/
 theorem elementaryAut_eq_closure :
     elementaryAut G X = Subgroup.closure ({φ | ∃ (x : X) (a b : GX G X) (ha : a ∈ avoiding x)
       (hb : b ∈ avoiding x), φ = transvection x a b ha hb} ∪ Set.range (invertVar G)) := by
@@ -459,9 +477,10 @@ theorem mem_elementaryAut_iff_exists_list {f : MulAut (GX G X)} :
   · simpa [Set.mem_union, Set.mem_ofPred_eq, Set.mem_range, eq_comm] using hfs φ hφ
   · simpa [Set.mem_union, Set.mem_ofPred_eq, Set.mem_range, eq_comm] using hfs φ hφ
 
-/-- Simultaneous transvections: for a finite set `Y` of variables and words `a y`, `b y` in which
-no variable of `Y` occurs, there is an elementary automorphism with `y ↦ a y * y * b y` for every
-`y ∈ Y` which fixes every word in which no variable of `Y` occurs. -/
+/-- Simultaneous transvections: for a finite set {lean}`Y` of variables and words $`a(y)`, $`b(y)`
+in which no variable of {lean}`Y` occurs, there is an elementary automorphism with
+$`y \mapsto a(y) \cdot y \cdot b(y)` for every $`y \in Y` which fixes every word in which no
+variable of {lean}`Y` occurs. -/
 theorem exists_mem_elementaryAut_forall_apply_inr_of (Y : Finset X) (a b : X → GX G X)
     (ha : ∀ y ∈ Y, ∀ y' ∈ Y, a y ∈ avoiding y') (hb : ∀ y ∈ Y, ∀ y' ∈ Y, b y ∈ avoiding y') :
     ∃ f ∈ elementaryAut G X,

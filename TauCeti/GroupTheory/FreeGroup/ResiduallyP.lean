@@ -11,28 +11,32 @@ public import TauCeti.NumberTheory.Binomial.PadicVal
 public import Mathlib.GroupTheory.ResiduallyFinite
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free groups are residually `p`
+# Free groups are residually $`p`
 
-For every prime `p`, a nontrivial element of a free group survives in some finite `p`-group
-quotient. This is the classical residual `p`-finiteness of free groups; it is what makes the
-generators of a free pro-`p` group behave like free generators, and it gives residual finiteness
+For every prime $`p`, a nontrivial element of a free group survives in some finite $`p`-group
+quotient. This is the classical residual $`p`-finiteness of free groups; it is what makes the
+generators of a free pro-$`p` group behave like free generators, and it gives residual finiteness
 of free groups as a special case.
 
 ## Main results
 
-* `FreeGroup.exists_normal_isPGroup_quotient_notMem`: a nontrivial element of `FreeGroup X`
-  lies outside some normal subgroup of finite index whose quotient is a `p`-group.
-* `FreeGroup.instResiduallyFinite`: free groups are residually finite.
+* {forward}`FreeGroup.exists_normal_isPGroup_quotient_notMem`: a nontrivial element of
+  {forward_lean}`FreeGroup X` lies outside some normal subgroup of finite index whose quotient is a
+  $`p`-group.
+* {forward}`FreeGroup.instResiduallyFinite`: free groups are residually finite.
 
 ## References
 
-* W. Magnus, *Beziehungen zwischen Gruppen und Idealen in einem speziellen Ring*,
+* W. Magnus, _Beziehungen zwischen Gruppen und Idealen in einem speziellen Ring_,
   Math. Ann. 111 (1935), for the embedding of a free group in a ring of noncommutative power
   series.
-* K. Iwasawa, *Einige Sätze über freie Gruppen*, Proc. Imp. Acad. Tokyo 19 (1943), for the
-  residual `p`-finiteness of free groups.
+* K. Iwasawa, _Einige Sätze über freie Gruppen_, Proc. Imp. Acad. Tokyo 19 (1943), for the
+  residual $`p`-finiteness of free groups.
 -/
 
 public section
@@ -48,7 +52,7 @@ section Matrices
 
 variable {p : ℕ} (ℓ : ℕ → Option X) (D : ℕ)
 
-/-- All positions in the interval `(a, b]` are spelled with the letter `x`. -/
+/-- All positions in the interval $`(a, b]` are spelled with the letter {lean}`x`. -/
 private def Spelled (x : X) (a b : ℕ) : Prop :=
   ∀ s ∈ Finset.Ioc a b, ℓ s = some x
 
@@ -71,8 +75,8 @@ private theorem spelled_succ_iff {x : X} {a c : ℕ} (hac : a ≤ c) :
 
 variable [DecidableEq X]
 
-/-- The shift matrix of the letter `x`: it has an entry `1` at `(s - 1, s)` for each position
-`s` spelled with `x`, and is zero elsewhere. -/
+/-- The shift matrix of the letter {lean}`x`: it has an entry $`1` at $`(s - 1, s)` for each
+position $`s` spelled with {lean}`x`, and is zero elsewhere. -/
 private def shift (x : X) : Matrix (Fin (D + 1)) (Fin (D + 1)) (ZMod p) :=
   Matrix.of fun a b ↦ if (b : ℕ) = a + 1 ∧ ℓ b = some x then 1 else 0
 
@@ -132,7 +136,7 @@ private theorem isUpperUnitriangular_one_add_shift (x : X) :
 
 variable [hp : Fact p.Prime]
 
-/-- The generator `x` as the unitriangular matrix `1 + Nₓ`. -/
+/-- The generator {lean}`x` as the unitriangular matrix $`1 + N_x`. -/
 private def generator (x : X) : upperUnitriangularGroup (Fin (D + 1)) (ZMod p) :=
   ⟨Units.ofPowEqOne _ (p ^ (D + 1))
       (by simpa only [Fintype.card_fin] using
@@ -150,8 +154,8 @@ private theorem generator_val (x : X) :
 private def rep : FreeGroup X →* upperUnitriangularGroup (Fin (D + 1)) (ZMod p) :=
   lift (generator ℓ D)
 
-/-- The image of `x ^ e` is a natural power of `1 + Nₓ`, with exponent `e` reduced modulo
-`p ^ (D + 1)`. -/
+/-- The image of $`x^e` is a natural power of $`1 + N_x`, with exponent {lean}`e` reduced modulo
+$`p^{D + 1}`. -/
 private theorem coe_rep_of_zpow (x : X) (e : ℤ) :
     (((rep (p := p) ℓ D (of x ^ e) : upperUnitriangularGroup (Fin (D + 1)) (ZMod p)) :
         (Matrix (Fin (D + 1)) (Fin (D + 1)) (ZMod p))ˣ) :
@@ -172,12 +176,12 @@ section Tracking
 
 variable (p : ℕ)
 
-/-- The length `p ^ v_p(e)` given to a syllable with exponent `e`. -/
+/-- The length $`p^v_p(e)` given to a syllable with exponent {lean}`e`. -/
 private noncomputable def weight (e : ℤ) : ℕ :=
   p ^ padicValInt p e
 
-/-- The letters spelling `x₁ ^ t₁ ⋯ x_k ^ t_k` in positions `1, 2, …`, where `tᵢ` is the weight
-of the `i`-th syllable. -/
+/-- The letters spelling $`x_1^{t_1} \cdots x_k^{t_k}` in positions $`1, 2, \ldots`, where $`t_i` is
+the weight of the $`i`-th syllable. -/
 private noncomputable def letters : List (X × ℤ) → ℕ → Option X
   | [], _ => none
   | a :: s, j => if j ≤ weight p a.2 then some a.1 else letters s (j - weight p a.2)
@@ -188,7 +192,7 @@ private noncomputable def totalWeight (s : List (X × ℤ)) : ℕ :=
 
 variable {p} (ℓ : ℕ → Option X) (D : ℕ)
 
-/-- The positions `L + 1, …, D` spell the syllable list `s` with the weights. -/
+/-- The positions $`L + 1, \ldots, D` spell the syllable list $`s` with the weights. -/
 private def Spells : ℕ → List (X × ℤ) → Prop
   | L, [] => L = D
   | L, a :: s => Spelled ℓ a.1 L (L + weight p a.2) ∧ Spells (L + weight p a.2) s
@@ -213,15 +217,16 @@ private theorem spells_letters (s : List (X × ℤ)) (L : ℕ)
     · simp only [totalWeight, List.map_cons, List.sum_cons] at hD ⊢
       omega
 
-/-- The first row of `R` is supported in the columns `≤ L` and is nonzero in column `L`. -/
+/-- The first row of {lean}`R` is supported in the columns $`\le L` and is nonzero in column
+{lean}`L`. -/
 private def RowInv (R : Matrix (Fin (D + 1)) (Fin (D + 1)) (ZMod p)) (L : ℕ) : Prop :=
   (∀ b : Fin (D + 1), R 0 b ≠ 0 → (b : ℕ) ≤ L) ∧ ∀ b : Fin (D + 1), (b : ℕ) = L → R 0 b ≠ 0
 
 variable [hp : Fact p.Prime]
 
-/-- One syllable step: multiplying by a matrix supported on runs of `x`, whose entry across the
-run `(L, L + t]` is nonzero, moves the first-row invariant from `L` to `L + t`, provided the run
-is maximal. -/
+/-- One syllable step: multiplying by a matrix supported on runs of {lean}`x`, whose entry across
+the run $`(L, L + t]` is nonzero, moves the first-row invariant from {lean}`L` to $`L + t`, provided
+the run is maximal. -/
 private theorem RowInv.mul {R M : Matrix (Fin (D + 1)) (Fin (D + 1)) (ZMod p)} {L t : ℕ} {x : X}
     (hR : RowInv D R L) (hLt : L + t ≤ D) (hprev : L = 0 ∨ ℓ L ≠ some x)
     (hnext : L + t = D ∨ ℓ (L + t + 1) ≠ some x)
@@ -256,7 +261,7 @@ private theorem one_le_weight (e : ℤ) : 1 ≤ weight p e :=
 variable [DecidableEq X]
 
 /-- The first-row invariant is carried through the image of a normal syllable list spelled by
-the positions after `L`. -/
+the positions after {lean}`L`. -/
 private theorem RowInv.mul_rep (s : List (X × ℤ)) (hs : IsSyllableNormal s) (L : ℕ)
     (hL : Spells (p := p) ℓ D L s) (R : Matrix (Fin (D + 1)) (Fin (D + 1)) (ZMod p))
     (hR : RowInv D R L) (hprev : ∀ a ∈ s.head?, L = 0 ∨ ℓ L ≠ some a.1) :
@@ -328,8 +333,8 @@ and zero otherwise. Following the first row through successive syllables gives a
 entry at the end of the word by Lucas' theorem.
 -/
 
-/-- **Free groups are residually `p`.** A nontrivial element of a free group lies outside some
-normal subgroup of finite index whose quotient is a `p`-group. -/
+/-- *Free groups are residually {lean}`p`.* A nontrivial element of a free group lies outside some
+normal subgroup of finite index whose quotient is a {lean}`p`-group. -/
 theorem exists_normal_isPGroup_quotient_notMem {w : FreeGroup X} (hw : w ≠ 1) :
     ∃ (N : Subgroup (FreeGroup X)) (_ : N.Normal),
       N.FiniteIndex ∧ IsPGroup p (FreeGroup X ⧸ N) ∧ w ∉ N := by

@@ -7,37 +7,42 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings and nonabelian first cohomology
 
-Fix a splitting `s` of a group extension `1 → N → E → G → 1`. Conjugation by `s` makes `N` a
-`G`-group. Every other splitting `t` is uniquely of the form `g ↦ S.inl (f g) * s g`, where the
-difference `f g`, the element of `N` that `S.inl` sends to `t g * (s g)⁻¹`, is a nonabelian
-`1`-cocycle. Kernel conjugacy of splittings corresponds exactly to cohomology of these cocycles
-(`GroupExtension.Splitting.isConj_iff_exists_sectionDiff_eq`), so the `N`-conjugacy classes of
-splittings form the pointed set `H¹(G, N)`, with the class of `s` as base point.
+Fix a splitting $`s` of a group extension $`1 \to N \to E \to G \to 1`. Conjugation by $`s` makes
+$`N` a $`G`-group. Every other splitting $`t` is uniquely of the form
+$`g \mapsto \operatorname{inl}(f(g)) \cdot s(g)`, where the difference $`f(g)`, the element of $`N`
+that {name}`GroupExtension.inl` of $`S` sends to $`t(g) \cdot s(g)^{-1}`, is a nonabelian
+$`1`-cocycle. Kernel conjugacy of splittings corresponds exactly to cohomology of these cocycles
+({forward}`GroupExtension.Splitting.isConj_iff_exists_sectionDiff_eq`), so the $`N`-conjugacy
+classes of splittings form the pointed set $`H^1(G, N)`, with the class of $`s` as base point.
 
-The classification is proved once, for the splittings whose difference with `s` is continuous
-(`GroupExtension.Splitting.nonabelianH1EquivOf`), with values in `TauCeti.NonabelianH1`. It
-specializes to two settings:
+The classification is proved once, for the splittings whose difference with $`s` is continuous
+({forward}`GroupExtension.Splitting.nonabelianH1EquivOf`), with values in
+{name}`TauCeti.NonabelianH1`. It specializes to two settings:
 
-* for a discrete quotient `G` and an arbitrary topology on `N`, where every splitting is
-  counted (`GroupExtension.Splitting.nonabelianH1Equiv`);
-* for an extension of topological groups in which `S.inl` is inducing, where the continuous
-  splittings up to kernel conjugacy (`GroupExtension.ContinuousConjClasses`) are classified by
-  continuous `H¹(G, N)`, relative to a continuous reference splitting
-  (`GroupExtension.Splitting.continuousNonabelianH1Equiv`).
+* for a discrete quotient $`G` and an arbitrary topology on $`N`, where every splitting is
+  counted ({forward}`GroupExtension.Splitting.nonabelianH1Equiv`);
+* for an extension of topological groups in which {name}`GroupExtension.inl` of $`S` is inducing,
+  where the continuous splittings up to kernel conjugacy
+  ({forward}`GroupExtension.ContinuousConjClasses`) are classified by continuous $`H^1(G, N)`,
+  relative to a continuous reference splitting
+  ({forward}`GroupExtension.Splitting.continuousNonabelianH1Equiv`).
 
 The second form is the one that applies to profinite extensions, such as the extension
-`1 → π₁(X_{k^s}) → π₁(X) → Gal(k^s/k) → 1` of étale fundamental groups of a geometrically
-connected variety `X` over a field `k`: its continuous sections up to conjugation by the geometric
-fundamental group are classified by continuous Galois cohomology with coefficients in
-`π₁(X_{k^s})`, acted on through a reference section. A class is the base point exactly when the
-section is conjugate to the reference section
-(`GroupExtension.Splitting.mk_toCocycleOf_eq_one_iff`), and the classification is natural
-for homomorphisms of extensions over the identity of `G`
-(`GroupExtension.Splitting.map_continuousNonabelianH1Equiv_mk`).
+$`1 \to \pi_1(X_{k^s}) \to \pi_1(X) \to \operatorname{Gal}(k^s/k) \to 1` of étale fundamental groups
+of a geometrically connected variety $`X` over a field $`k`: its continuous sections up to
+conjugation by the geometric fundamental group are classified by continuous Galois cohomology with
+coefficients in $`\pi_1(X_{k^s})`, acted on through a reference section. A class is the base point
+exactly when the section is conjugate to the reference section
+({forward}`GroupExtension.Splitting.mk_toCocycleOf_eq_one_iff`), and the classification is natural
+for homomorphisms of extensions over the identity of $`G`
+({forward}`GroupExtension.Splitting.map_continuousNonabelianH1Equiv_mk`).
 
 The action is supplied explicitly with its agreement with conjugation by the reference splitting.
 No commutativity of the kernel is assumed, and the reference splitting is essential: a general
@@ -45,32 +50,35 @@ nonsplit extension does not provide an action of the quotient on its kernel.
 
 ## Main definitions
 
-* `GroupExtension.Splitting.toCocycleOf`: the difference cocycle `g ↦ t g * (s g)⁻¹` of a
-  splitting relative to the reference splitting, given that the difference is continuous.
-* `GroupExtension.Splitting.ofCocycle`: the splitting `g ↦ S.inl (f g) * s g` of a cocycle `f`.
-* `GroupExtension.ContinuousConjClasses`: the kernel-conjugacy classes of continuous splittings.
-* `GroupExtension.Splitting.nonabelianH1EquivOf`: the classification by `H¹(G, N)`, specialized
-  in `GroupExtension.Splitting.nonabelianH1Equiv` and
-  `GroupExtension.Splitting.continuousNonabelianH1Equiv`.
+* {forward}`GroupExtension.Splitting.toCocycleOf`: the difference cocycle
+  $`g \mapsto t(g) \cdot s(g)^{-1}` of a splitting relative to the reference splitting, given that
+  the difference is continuous.
+* {forward}`GroupExtension.Splitting.ofCocycle`: the splitting
+  $`g \mapsto \operatorname{inl}(f(g)) \cdot s(g)` of a cocycle $`f`.
+* {forward}`GroupExtension.ContinuousConjClasses`: the kernel-conjugacy classes of continuous
+  splittings.
+* {forward}`GroupExtension.Splitting.nonabelianH1EquivOf`: the classification by $`H^1(G, N)`,
+  specialized in {forward}`GroupExtension.Splitting.nonabelianH1Equiv` and
+  {forward}`GroupExtension.Splitting.continuousNonabelianH1Equiv`.
 
 ## Main results
 
-* `GroupExtension.Splitting.isConj_iff_exists_sectionDiff_eq`: kernel conjugacy of splittings is
-  the cohomology relation of their differences with the reference splitting.
-* `GroupExtension.Splitting.mk_toCocycleOf_eq_one_iff`: the class of a splitting is the base
-  point exactly when it is conjugate to the reference splitting.
-* `GroupExtension.Splitting.map_toCocycleOf` and
-  `GroupExtension.Splitting.map_continuousNonabelianH1Equiv_mk`: naturality of the difference
-  cocycle and of the classification.
+* {forward}`GroupExtension.Splitting.isConj_iff_exists_sectionDiff_eq`: kernel conjugacy of
+  splittings is the cohomology relation of their differences with the reference splitting.
+* {forward}`GroupExtension.Splitting.mk_toCocycleOf_eq_one_iff`: the class of a splitting is the
+  base point exactly when it is conjugate to the reference splitting.
+* {forward}`GroupExtension.Splitting.map_toCocycleOf` and
+  {forward}`GroupExtension.Splitting.map_continuousNonabelianH1Equiv_mk`: naturality of the
+  difference cocycle and of the classification.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker, 1985.
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. **161** (2005), §1, Proposition 1 and its proof.
-* J. Stix, *On cuspidal sections of algebraic fundamental groups*, in *Galois–Teichmüller Theory
-  and Arithmetic Geometry*, Adv. Stud. Pure Math. **63** (2012), Appendix A.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker, 1985.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. *161* (2005), §1, Proposition 1 and its proof.
+* J. Stix, _On cuspidal sections of algebraic fundamental groups_, in *Galois–Teichmüller Theory
+  and Arithmetic Geometry*, Adv. Stud. Pure Math. *63* (2012), Appendix A.
 -/
 
 public section
@@ -88,8 +96,9 @@ variable [MulDistribMulAction G N] (s : S.Splitting)
   (hact : ∀ g n, g • n = S.conjAct (s g) n)
 
 include hact in
-/-- The difference `g ↦ t g * (s g)⁻¹` of a splitting `t` and the reference splitting `s`, read
-in `N`, satisfies the cocycle identity for the action of `G` on `N` through `s`. -/
+/-- The difference $`g \mapsto t(g) \cdot s(g)^{-1}` of a splitting {lean}`t` and the reference
+splitting {lean}`s`, read in {lean}`N`, satisfies the cocycle identity for the action of {lean}`G`
+on {lean}`N` through {lean}`s`. -/
 theorem sectionDiff_mul (t : S.Splitting) (g h : G) :
     sectionDiff t.toSection s.toSection (g * h) =
       sectionDiff t.toSection s.toSection g * g • sectionDiff t.toSection s.toSection h := by
@@ -98,8 +107,9 @@ theorem sectionDiff_mul (t : S.Splitting) (g h : G) :
   group
 
 include hact in
-/-- Two splittings are `N`-conjugate exactly when their differences with the reference splitting
-`s` are related by the cohomology relation for the action of `G` on `N` through `s`. -/
+/-- Two splittings are {lean}`N`-conjugate exactly when their differences with the reference
+splitting {lean}`s` are related by the cohomology relation for the action of {lean}`G` on {lean}`N`
+through {lean}`s`. -/
 theorem isConj_iff_exists_sectionDiff_eq (t u : S.Splitting) :
     S.IsConj t u ↔ ∃ a : N, ∀ g, sectionDiff u.toSection s.toSection g =
       a⁻¹ * sectionDiff t.toSection s.toSection g * g • a := by
@@ -118,9 +128,9 @@ theorem isConj_iff_exists_sectionDiff_eq (t u : S.Splitting) :
       mul_inv_cancel, mul_one] using h'.symm
 
 include hact in
-/-- A homomorphism `φ` of extensions over the identity of `G`, restricting to `φN` on the
-kernels, that carries the reference splitting `s` to the reference splitting `s'` is equivariant
-on the kernels, for the actions through `s` and `s'`. -/
+/-- A homomorphism {lean}`φ` of extensions over the identity of {lean}`G`, restricting to {lean}`φN`
+on the kernels, that carries the reference splitting {lean}`s` to the reference splitting {lean}`s'`
+is equivariant on the kernels, for the actions through {lean}`s` and {lean}`s'`. -/
 theorem map_smul_of_map_inl {N' E' : Type*} [Group N'] [Group E'] {S' : GroupExtension N' E' G}
     [MulDistribMulAction G N'] {s' : S'.Splitting} (hact' : ∀ g n, g • n = S'.conjAct (s' g) n)
     {φ : E →* E'} (hss' : ∀ g, s' g = φ (s g)) {φN : N →* N'}
@@ -155,17 +165,19 @@ theorem ofCocycle_one : s.ofCocycle hact 1 = s := by
   intro g
   simp
 
-/-- The difference of `s.ofCocycle hact f` with the reference splitting `s` is `f`. -/
+/-- The difference of {lean}`s.ofCocycle hact f` with the reference splitting {lean}`s` is
+{lean}`f`. -/
 @[simp]
 theorem sectionDiff_ofCocycle (f : NonabelianH1.Cocycle G N) :
     sectionDiff (s.ofCocycle hact f).toSection s.toSection = f :=
   funext fun g ↦ S.inl_injective (by simp)
 
-/-- The cocycle measuring a splitting `t` relative to the reference splitting `s`, given that their
-difference is continuous: its value at `g` is the element of `N` that `S.inl` sends to
-`t g * (s g)⁻¹` (`GroupExtension.Splitting.inl_toCocycleOf`). For a discrete quotient the
-continuity is `continuous_of_discreteTopology`, and for continuous splittings of an extension of
-topological groups it is `GroupExtension.Splitting.continuous_sectionDiff_iff`. -/
+/-- The cocycle measuring a splitting {lean}`t` relative to the reference splitting {lean}`s`, given
+that their difference is continuous: its value at $`g` is the element of {lean}`N` that
+{lean}`S.inl` sends to $`t(g) \cdot s(g)^{-1}`
+({forward}`GroupExtension.Splitting.inl_toCocycleOf`). For a discrete quotient the continuity is
+{name}`continuous_of_discreteTopology`, and for continuous splittings of an extension of topological
+groups it is {forward}`GroupExtension.Splitting.continuous_sectionDiff_iff`. -/
 noncomputable def toCocycleOf (t : S.Splitting)
     (ht : Continuous (sectionDiff t.toSection s.toSection)) : NonabelianH1.Cocycle G N where
   toFun := sectionDiff t.toSection s.toSection
@@ -208,8 +220,8 @@ theorem toCocycleOf_equiv_iff (t u : S.Splitting)
   rw [NonabelianH1.Cocycle.equiv_iff]
   exact (s.isConj_iff_exists_sectionDiff_eq hact t u).symm
 
-/-- The class of the difference cocycle of `t` is the base point exactly when `t` is
-`N`-conjugate to the reference splitting `s`. -/
+/-- The class of the difference cocycle of {lean}`t` is the base point exactly when {lean}`t` is
+{lean}`N`-conjugate to the reference splitting {lean}`s`. -/
 theorem mk_toCocycleOf_eq_one_iff (t : S.Splitting)
     (ht : Continuous (sectionDiff t.toSection s.toSection)) :
     NonabelianH1.mk (s.toCocycleOf hact t ht) = 1 ↔ S.IsConj t s := by
@@ -220,9 +232,10 @@ theorem mk_toCocycleOf_eq_one_iff (t : S.Splitting)
 
 variable {p : S.Splitting → Prop} (hp : ∀ t, p t ↔ Continuous (sectionDiff t.toSection s.toSection))
 
-/-- The splittings satisfying `p`, a predicate equivalent to continuity of the difference with the
-reference splitting `s`, are bijective with the nonabelian cocycles for the action induced by `s`:
-a cocycle `f` corresponds to the splitting `g ↦ S.inl (f g) * s g`. -/
+/-- The splittings satisfying {lean}`p`, a predicate equivalent to continuity of the difference with
+the reference splitting {lean}`s`, are bijective with the nonabelian cocycles for the action induced
+by {lean}`s`: a cocycle $`f` corresponds to the splitting
+$`g \mapsto \operatorname{inl}(f(g)) \cdot s(g)`. -/
 noncomputable def cocycleEquivOf : {t : S.Splitting // p t} ≃ NonabelianH1.Cocycle G N where
   toFun t := s.toCocycleOf hact t ((hp t).1 t.property)
   invFun f := ⟨s.ofCocycle hact f, (hp _).2 (s.sectionDiff_ofCocycle hact f ▸ f.continuous)⟩
@@ -237,9 +250,10 @@ theorem cocycleEquivOf_apply (t : {t : S.Splitting // p t}) :
 theorem coe_cocycleEquivOf_symm_apply (f : NonabelianH1.Cocycle G N) :
     ((s.cocycleEquivOf hact hp).symm f : S.Splitting) = s.ofCocycle hact f := (rfl)
 
-/-- Kernel-conjugacy classes of the splittings satisfying `p`, a predicate equivalent to continuity
-of the difference with the reference splitting `s`, are classified by nonabelian `H¹` for the
-action induced by `s`. This equivalence does not assert a group structure on `H¹`. -/
+/-- Kernel-conjugacy classes of the splittings satisfying {lean}`p`, a predicate equivalent to
+continuity of the difference with the reference splitting {lean}`s`, are classified by nonabelian
+$`H^1` for the action induced by {lean}`s`. This equivalence does not assert a group structure on
+$`H^1`. -/
 noncomputable def nonabelianH1EquivOf :
     Quotient ((IsConj.setoid S).comap (Subtype.val : {t : S.Splitting // p t} → S.Splitting)) ≃
       NonabelianH1 G N where
@@ -276,7 +290,7 @@ variable [TopologicalSpace G] [DiscreteTopology G] [TopologicalSpace N]
   [MulDistribMulAction G N] (s : S.Splitting)
   (hact : ∀ g n, g • n = S.conjAct (s g) n)
 
-/-- Splittings are bijective with nonabelian cocycles for the action induced by `s`. -/
+/-- Splittings are bijective with nonabelian cocycles for the action induced by {lean}`s`. -/
 noncomputable def cocycleEquiv : S.Splitting ≃ NonabelianH1.Cocycle G N :=
   (Equiv.subtypeUnivEquiv fun _ ↦ continuous_of_discreteTopology).symm.trans
     (s.cocycleEquivOf hact fun _ ↦ Iff.rfl)
@@ -289,8 +303,8 @@ theorem cocycleEquiv_apply (t : S.Splitting) :
 theorem cocycleEquiv_symm_apply (f : NonabelianH1.Cocycle G N) :
     (s.cocycleEquiv hact).symm f = s.ofCocycle hact f := (rfl)
 
-/-- Kernel-conjugacy classes of splittings are classified by nonabelian `H¹` for the
-specified reference splitting. This equivalence does not assert a group structure on `H¹`. -/
+/-- Kernel-conjugacy classes of splittings are classified by nonabelian $`H^1` for the
+specified reference splitting. This equivalence does not assert a group structure on $`H^1`. -/
 noncomputable def nonabelianH1Equiv : S.ConjClasses ≃ NonabelianH1 G N :=
   (Quotient.congr (rb := (IsConj.setoid S).comap Subtype.val)
     (Equiv.subtypeUnivEquiv fun _ ↦ continuous_of_discreteTopology).symm fun _ _ ↦ Iff.rfl).trans
@@ -318,10 +332,10 @@ namespace GroupExtension
 variable {N E G : Type*} [Group N] [Group E] [Group G] (S : GroupExtension N E G)
   [TopologicalSpace G] [TopologicalSpace E]
 
-/-- The `N`-conjugacy classes of continuous splittings of an extension of topological groups:
-two continuous splittings `t` and `u` lie in one class when
-`t g = S.inl n * u g * (S.inl n)⁻¹` for one `n : N` and all `g`, as in
-`GroupExtension.ConjClasses`. -/
+/-- The {lean}`N`-conjugacy classes of continuous splittings of an extension of topological groups:
+two continuous splittings $`t` and $`u` lie in one class when
+$`t(g) = \operatorname{inl}(n) \cdot u(g) \cdot \operatorname{inl}(n)^{-1}` for one $`n : N` and all
+$`g`, as in {name}`GroupExtension.ConjClasses`. -/
 def ContinuousConjClasses : Type _ :=
   Quotient <| (IsConj.setoid S).comap (Subtype.val : {t : S.Splitting // Continuous t} → _)
 
@@ -338,13 +352,13 @@ theorem induction_on {motive : S.ContinuousConjClasses → Prop} (x : S.Continuo
     (mk : ∀ (t : S.Splitting) (ht : Continuous t), motive (mk t ht)) : motive x :=
   Quotient.inductionOn x fun t ↦ mk t.val t.property
 
-/-- Two continuous splittings have the same class exactly when they are `N`-conjugate. -/
+/-- Two continuous splittings have the same class exactly when they are {lean}`N`-conjugate. -/
 theorem mk_eq_mk_iff {t u : S.Splitting} {ht : Continuous t} {hu : Continuous u} :
     mk t ht = mk u hu ↔ S.IsConj t u :=
   Quotient.eq
 
 /-- Define a function on kernel-conjugacy classes of continuous splittings by a function on
-continuous splittings that is constant on `N`-conjugacy classes. -/
+continuous splittings that is constant on {lean}`N`-conjugacy classes. -/
 def lift {β : Sort*} (f : ∀ t : S.Splitting, Continuous t → β)
     (hf : ∀ t u ht hu, S.IsConj t u → f t ht = f u hu) : S.ContinuousConjClasses → β :=
   Quotient.lift (fun t ↦ f t.val t.property) fun t u ↦ hf t.val u.val t.property u.property
@@ -379,18 +393,18 @@ variable [IsTopologicalGroup E] (hinl : Topology.IsInducing S.inl) {s} (hs : Con
 
 omit [MulDistribMulAction G N] in
 include hinl hs in
-/-- When `S.inl` is inducing and the reference splitting `s` is continuous, a splitting is
-continuous exactly when its difference with `s` is. -/
+/-- When {lean}`S.inl` is inducing and the reference splitting {lean}`s` is continuous, a splitting
+is continuous exactly when its difference with {lean}`s` is. -/
 theorem continuous_sectionDiff_iff {t : S.Splitting} :
     Continuous (sectionDiff t.toSection s.toSection) ↔ Continuous t :=
   ⟨fun h ↦ ((hinl.continuous.comp h).mul hs).congr fun g ↦ by simp,
     fun ht ↦ hinl.continuous_iff.2 <|
       (ht.mul hs.inv).congr fun g ↦ (inl_sectionDiff t.toSection s.toSection g).symm⟩
 
-/-- **Continuous splittings up to kernel conjugacy are classified by continuous nonabelian
-`H¹`** of `G` with coefficients in `N`, acted on through the continuous reference splitting `s`.
-The class of a continuous splitting `t` goes to the class of its difference cocycle
-`g ↦ t g * (s g)⁻¹`, and the class of `s` to the base point. -/
+/-- *Continuous splittings up to kernel conjugacy are classified by continuous nonabelian $`H^1`* of
+{lean}`G` with coefficients in {lean}`N`, acted on through the continuous reference splitting
+{lean}`s`. The class of a continuous splitting $`t` goes to the class of its difference cocycle
+$`g \mapsto t(g) \cdot s(g)^{-1}`, and the class of {lean}`s` to the base point. -/
 noncomputable def continuousNonabelianH1Equiv : S.ContinuousConjClasses ≃ NonabelianH1 G N :=
   s.nonabelianH1EquivOf hact (p := fun t ↦ Continuous t) fun _ ↦
     (continuous_sectionDiff_iff hinl hs).symm
@@ -422,16 +436,17 @@ variable {N' E' : Type*} [Group N'] [Group E'] {S' : GroupExtension N' E' G}
 
 omit [TopologicalSpace E] [IsTopologicalGroup E] [TopologicalSpace E'] in
 include hact hact' hss' in
-/-- `GroupExtension.Splitting.map_smul_of_map_inl`, stated as the compatibility of the pair
-`(ContinuousMonoidHom.id G, φN)` taken by `TauCeti.NonabelianH1.map`. -/
+/-- {name}`GroupExtension.Splitting.map_smul_of_map_inl`, stated as the compatibility of the pair
+{lean}`(ContinuousMonoidHom.id G, φN)` taken by {name}`TauCeti.NonabelianH1.map`. -/
 theorem compatible_of_map_inl (φN : N →ₜ* N') (hφ : ∀ n, φ (S.inl n) = S'.inl (φN n)) (g : G)
     (n : N) : φN (ContinuousMonoidHom.id G g • n) = g • φN n :=
   s.map_smul_of_map_inl hact hact' hss' (φN := φN.toMonoidHom) hφ g n
 
 omit [TopologicalSpace E] [IsTopologicalGroup E] [TopologicalSpace E'] in
-/-- **Naturality of the difference cocycle**: if a homomorphism `φ` of extensions over the
-identity of `G`, restricting to `φN` on the kernels, carries `s` to `s'` and `t` to `t'`, then
-`φN` carries the difference cocycle of `t` relative to `s` to that of `t'` relative to `s'`. -/
+/-- *Naturality of the difference cocycle*: if a homomorphism {lean}`φ` of extensions over the
+identity of {lean}`G`, restricting to {lean}`φN` on the kernels, carries {lean}`s` to {lean}`s'` and
+{lean}`t` to {lean}`t'`, then {lean}`φN` carries the difference cocycle of {lean}`t` relative to
+{lean}`s` to that of {lean}`t'` relative to {lean}`s'`. -/
 theorem map_toCocycleOf (φN : N →ₜ* N') (hφ : ∀ n, φ (S.inl n) = S'.inl (φN n))
     {t : S.Splitting} {t' : S'.Splitting} (ht : Continuous (sectionDiff t.toSection s.toSection))
     (ht' : Continuous (sectionDiff t'.toSection s'.toSection)) (htt' : ∀ g, t' g = φ (t g)) :
@@ -445,9 +460,9 @@ theorem map_toCocycleOf (φN : N →ₜ* N') (hφ : ∀ n, φ (S.inl n) = S'.inl
 
 variable [IsTopologicalGroup E'] (hinl' : Topology.IsInducing S'.inl) (hs' : Continuous s')
 
-/-- **Naturality of the classification**: a homomorphism of extensions over the identity of `G`
-carrying `s` to `s'` and `t` to `t'` sends the class in `H¹(G, N)` of the continuous splitting
-`t` to the class in `H¹(G, N')` of `t'`. -/
+/-- *Naturality of the classification*: a homomorphism of extensions over the identity of {lean}`G`
+carrying {lean}`s` to {lean}`s'` and {lean}`t` to {lean}`t'` sends the class in $`H^1(G, N)` of the
+continuous splitting {lean}`t` to the class in $`H^1(G, N')` of {lean}`t'`. -/
 theorem map_continuousNonabelianH1Equiv_mk (φN : N →ₜ* N')
     (hφ : ∀ n, φ (S.inl n) = S'.inl (φN n)) {t : S.Splitting} {t' : S'.Splitting}
     (ht : Continuous t) (ht' : Continuous t') (htt' : ∀ g, t' g = φ (t g)) :

@@ -17,12 +17,13 @@ set_option doc.verso true
 # The category of marked tuples in a group
 
 For a group $`\Gamma`, a marked tuple is a pair $`(n, \gamma)` of a natural number $`n` and a
-homomorphism $`\gamma : F_n \to \Gamma`, where `F_n = FreeGroup (Fin n)`. Equivalently it is an
-$`n`-tuple of elements of $`\Gamma`. A morphism $`(n, \gamma) \longrightarrow (m, \delta)` is a
-homomorphism $`u : F_n \to F_m` with $`\delta \circ u = \gamma`: it substitutes a word in $`m`
-letters and their inverses for each of the $`n` letters. These form the small category
-`TauCeti.MarkedTuple Γ`, the index category of the excursion algebra, whose diagrams are indexed by
-finite free groups over $`\Gamma`.
+homomorphism $`\gamma : F_n \to \Gamma`, where $`F_n` =
+{forward_lean (ns := TauCeti)}`FreeGroup (Fin n)`. Equivalently it is an $`n`-tuple of elements of
+$`\Gamma`. A morphism $`(n, \gamma) \longrightarrow (m, \delta)` is a homomorphism
+$`u : F_n \to F_m` with $`\delta \circ u = \gamma`: it substitutes a word in $`m` letters and their
+inverses for each of the $`n` letters. These form the small category
+{forward}`TauCeti.MarkedTuple` $`\Gamma`, the index category of the excursion algebra, whose
+diagrams are indexed by finite free groups over $`\Gamma`.
 
 The free product $`F_n \cdot F_m = F_{n+m}` with the concatenated marking is the binary coproduct,
 and the tuple with $`n = 0` is initial. So the category is nonempty and has binary coproducts, and
@@ -30,7 +31,8 @@ it is sifted.
 
 ## Main definitions
 
-* `TauCeti.MarkedTuple Γ`: the objects, with the category structure by homomorphisms over $`\Gamma`.
+* {forward}`TauCeti.MarkedTuple` $`\Gamma`: the objects, with the category structure by
+  homomorphisms over $`\Gamma`.
 * {forward}`TauCeti.MarkedTuple.sum`: the concatenation of two tuples, with
   {forward}`TauCeti.MarkedTuple.inl`, {forward}`TauCeti.MarkedTuple.inr` and
   {forward}`TauCeti.MarkedTuple.desc`.

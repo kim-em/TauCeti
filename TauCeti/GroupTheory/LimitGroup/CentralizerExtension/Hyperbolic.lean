@@ -7,34 +7,40 @@ module
 
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Centralizer
 public import TauCeti.GroupTheory.PushoutI.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of hyperbolic elements of an extension of a centralizer
 
-Let `u` be an element of a group `G` whose centralizer `C_G(u)` is malnormal in `G`, for instance
-any element of a CSA group, and let `G(u, ℤⁿ) = G ∗_{C_G(u)} (C_G(u) × ℤⁿ)` be the extension of
-the centralizer of `u`. An element of `G(u, ℤⁿ)` conjugate into neither factor, that is, a
+Let $`u` be an element of a group $`G` whose centralizer $`C_G(u)` is malnormal in $`G`, for
+instance any element of a CSA group, and let
+$`G(u, \mathbb{Z}^n) = G *_{C_G(u)} (C_G(u) \times \mathbb{Z}^n)` be the extension of the
+centralizer of $`u`. An element of $`G(u, \mathbb{Z}^n)` conjugate into neither factor, that is, a
 hyperbolic element for the action on the Bass–Serre tree of the amalgam, has cyclic centralizer.
-This is the case `‖h‖ ≥ 2` of the description of centralizers in an extension of a centralizer;
+This is the case $`\|h\| \ge 2` of the description of centralizers in an extension of a centralizer;
 the elements conjugate into a factor can have noncyclic centralizers, such as the centralizer
-`C_G(u) × ℤⁿ` of `u` (`TauCeti.LimitGroup.CentralizerExt.centralizer_of_eq_range_ofProd`).
+$`C_G(u) \times \mathbb{Z}^n` of $`u`
+({name}`TauCeti.LimitGroup.CentralizerExt.centralizer_of_eq_range_ofProd`).
 
-For distinct basis elements `a` and `b` of a free group `F`, the element `b * tᵢ` of `F(a, ℤⁿ)` is
-hyperbolic, so its centralizer is cyclic, while the centralizer of `a` is free abelian of rank
-`n + 1`.
+For distinct basis elements $`a` and $`b` of a free group $`F`, the element $`b \cdot t_i` of
+$`F(a, \mathbb{Z}^n)` is hyperbolic, so its centralizer is cyclic, while the centralizer of $`a` is
+free abelian of rank $`n + 1`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.isCyclic_centralizer`: if `C_G(u)` is malnormal in `G`, the
-  centralizer in `G(u, ℤⁿ)` of an element conjugate into neither factor is cyclic.
-* `TauCeti.LimitGroup.CentralizerExt.isCyclic_centralizer_of_freeGroup_of_mul_t`: the element
-  `b * tᵢ` of `F(a, ℤⁿ)` has cyclic centralizer.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.isCyclic_centralizer`: if $`C_G(u)` is malnormal in
+  $`G`, the centralizer in $`G(u, \mathbb{Z}^n)` of an element conjugate into neither factor is
+  cyclic.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.isCyclic_centralizer_of_freeGroup_of_mul_t`: the
+  element $`b \cdot t_i` of $`F(a, \mathbb{Z}^n)` has cyclic centralizer.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Subgroups of fully residually free
   groups: algorithmic problems*, Contemp. Math. 360 (2004), §5, Lemma 19 (3).
-* J.-P. Serre, *Trees*, Chapter I, §4 and §6.
+* J.-P. Serre, _Trees_, Chapter I, §4 and §6.
 -/
 
 public section
@@ -45,8 +51,8 @@ namespace TauCeti.LimitGroup.CentralizerExt
 
 variable {G : Type*} [Group G] {u : G} {n : ℕ}
 
-/-- If the centralizer of `u` in `G` is malnormal, the centralizer in `G(u, ℤⁿ)` of an element
-conjugate into neither factor is cyclic. -/
+/-- If the centralizer of {lean}`u` in {lean}`G` is malnormal, the centralizer in
+$`G(u, \mathbb{Z}^n)` of an element conjugate into neither factor is cyclic. -/
 theorem isCyclic_centralizer (hT : IsTISubgroup (centralizer {u})) {x : CentralizerExt u n}
     (hxG : ∀ y : CentralizerExt u n, y * x * y⁻¹ ∉ (of : G →* CentralizerExt u n).range)
     (hxA : ∀ y : CentralizerExt u n, y * x * y⁻¹ ∉ (ofProd : _ →* CentralizerExt u n).range) :
@@ -57,8 +63,8 @@ theorem isCyclic_centralizer (hT : IsTISubgroup (centralizer {u})) {x : Centrali
   · exact fun h => hxG y (by rwa [of_def])
   · exact fun h => hxA y (by rwa [ofProd_def])
 
-/-- In `F(a, ℤⁿ)` for a free group `F` with distinct basis elements `a` and `b`, the element
-`b * tᵢ` has cyclic centralizer. -/
+/-- In $`F(a, \mathbb{Z}^n)` for a free group $`F` with distinct basis elements {lean}`a` and
+{lean}`b`, the element $`b \cdot t_i` has cyclic centralizer. -/
 theorem isCyclic_centralizer_of_freeGroup_of_mul_t {α : Type*} {a b : α} (hab : a ≠ b) (i : Fin n) :
     IsCyclic (centralizer {(of (FreeGroup.of b) * t i : CentralizerExt (FreeGroup.of a) n)}) := by
   classical

@@ -13,44 +13,62 @@ import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.AtomicForm
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.CoeffConjugate
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Spelling
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of strictly quadratic words to standard form
 
-A strictly quadratic word of `G[X]` is brought to a standard quadratic word, or to a coefficient,
-by a product of elementary `G`-automorphisms of `G[X]` (`GX.elementaryAut`) followed by a
-conjugation in `G[X]` (`exists_standardForm`). This is the corrected form of Kharlampovich–Myasnikov
-[IFT, §2.7, Lemma 1] and [VAR-I, §1, Lemma 6], which omit the coefficient branch: a coefficient
-`g ≠ 1` and its conjugates `z⁻¹ g z` are strictly quadratic (`isStrictlyQuadratic_inl`,
-`isStrictlyQuadratic_inv_mul_inl_mul_self`), and no standard quadratic word is conjugate to a
-coefficient (`Standard.toWord_ne_conj_inl`,
-`Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`). Moreover, variables outside `S.vars` are
-unconstrained (`mem_V_congr`, `Standard.occurrences_toWord_eq_zero_iff`).
+A strictly quadratic word of $`G[X]` is brought to a standard quadratic word, or to a coefficient,
+by a product of elementary $`G`-automorphisms of $`G[X]`
+({name (full := TauCeti.GroupAlgGeom.GX.elementaryAut)}`GX.elementaryAut`) followed by a conjugation
+in $`G[X]`
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.exists_standardForm)}`exists_standardForm`). This
+is the corrected form of Kharlampovich–Myasnikov \[IFT, §2.7, Lemma 1\] and \[VAR-I, §1, Lemma 6\],
+which omit the coefficient branch: a coefficient $`g \ne 1` and its conjugates $`z^{-1} g z` are
+strictly quadratic
+({name (full := TauCeti.GroupAlgGeom.Quadratic.isStrictlyQuadratic_inl)}`isStrictlyQuadratic_inl`,
+{name (full := TauCeti.GroupAlgGeom.Quadratic.isStrictlyQuadratic_inv_mul_inl_mul_self)}`isStrictlyQuadratic_inv_mul_inl_mul_self`),
+and no standard quadratic word is conjugate to a coefficient
+({name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_inl)}`Standard.toWord_ne_conj_inl`,
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl)}`Standard.toWord_ne_conj_map_of_isConj_of_map_eq_inl`).
+Moreover, variables outside
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.vars)}`Standard.vars` of $`S` are
+unconstrained ({name (full := TauCeti.GroupAlgGeom.mem_V_congr)}`mem_V_congr`,
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.occurrences_toWord_eq_zero_iff)}`Standard.occurrences_toWord_eq_zero_iff`).
 
-A reduced word with no variable letters is already a coefficient `inl c` (the base case).
-Following Gallier–Xu [GaXu, Lemma 6.1], any reduced word with at least one variable letter in which
-every variable occurs zero or two times contains either a same-sign pair `x^b M x^b` (cross-cap),
-an alternating pair `x^bx U y^by V x^(!bx) W y^(!by)` (handle), or an innermost opposite-sign
-pair `z^b c z^(!b)` enclosing a single nontrivial coefficient `c`. Repeatedly extracting these
-leaves a word in atomic form (`AtomicForm`), which `AtomicForm.exists_standardForm` reduces to a
-coefficient or a standard quadratic equation.
+A reduced word with no variable letters is already a coefficient
+{name (full := Monoid.Coprod.inl)}`inl` $`c` (the base case). Following Gallier–Xu \[GaXu, Lemma
+6.1\], any reduced word with at least one variable letter in which every variable occurs zero or two
+times contains either a same-sign pair $`x^b M x^b` (cross-cap), an alternating pair
+$`x^{b_x} U y^{b_y} V x^{\lnot b_x} W y^{\lnot b_y}` (handle), or an innermost opposite-sign pair
+$`z^b c z^{\lnot b}` enclosing a single nontrivial coefficient $`c`. Repeatedly extracting these
+leaves a word in atomic form ({forward_lean (ns := TauCeti.GroupAlgGeom.Quadratic)}`AtomicForm`),
+which
+{name (full := TauCeti.GroupAlgGeom.Quadratic.AtomicForm.exists_standardForm)}`AtomicForm.exists_standardForm`
+reduces to a coefficient or a standard quadratic equation.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.exists_standardForm`: every strictly quadratic word in `G[X]` is
-  carried by an elementary `G`-automorphism (fixing every word in variables disjoint from those
-  occurring in the word) and a conjugation either to a coefficient `inl c` (`c ∈ G`) or to
-  `S.toWord` for a standard quadratic equation `S : Standard G X` whose variables `S.vars` all
-  occur in the word.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_standardForm`: every strictly quadratic word in
+  $`G[X]` is carried by an elementary $`G`-automorphism (fixing every word in variables disjoint
+  from those occurring in the word) and a conjugation either to a coefficient
+  {name (full := Monoid.Coprod.inl)}`inl` $`c` ($`c \in G`) or to
+  {name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.toWord)}`Standard.toWord` of $`S` for a
+  standard quadratic equation $`S` in
+  {name (full := TauCeti.GroupAlgGeom.Quadratic.Standard)}`Standard` $`G` $`X` whose variables
+  {name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.vars)}`Standard.vars` of $`S` all occur in
+  the word.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definitions 2–3 and Lemma 1, p. 8.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1, Lemma 6,
   p. 8.
-* [GaXu] J. Gallier, D. Xu, *A guide to the classification theorem for compact surfaces*,
+* \[GaXu\] J. Gallier, D. Xu, _A guide to the classification theorem for compact surfaces_,
   Springer (2013), Chapter 6, Lemma 6.1.
 -/
 
@@ -451,14 +469,18 @@ section Main
 
 variable {G X : Type*} [Group G]
 
-/-- Every strictly quadratic word `w ∈ G[X]` is carried by an elementary `G`-automorphism
-`f ∈ GX.elementaryAut G X` (fixing every word in variables disjoint from those occurring in `w`)
-and conjugation by an element `u ∈ G[X]` either to a coefficient `inl c` (`c ∈ G`) or to the left
-side `S.toWord` of a standard quadratic equation `S : Standard G X` whose variables `S.vars` all
-occur in `w` ([IFT], §2.7, Lemma 1; [VAR-I], §1, Lemma 6). Combining with
-`GX.mem_elementaryAut_iff_exists_list`, `MulAut.smul_def`, `List.prod_smul`,
-`List.inv_prod_smul`, `GX.transvection_inr_of`, and `GX.invertVar_inr_of` expresses `f` and `f⁻¹`
-on generators as finite folds of elementary transvections and variable inversions. -/
+/-- Every strictly quadratic word $`w \in G[X]` is carried by an elementary {lean}`G`-automorphism
+$`f` in {lean}`GX.elementaryAut G X` (fixing every word in variables disjoint from those occurring
+in {lean}`w`) and conjugation by an element $`u \in G[X]` either to a coefficient
+{name (full := Monoid.Coprod.inl)}`inl` $`c` ($`c \in G`) or to the left side
+$`\operatorname{toWord}(S)` of a standard quadratic equation $`S` in
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard)}`Standard` $`G` $`X` whose variables
+{name (full := TauCeti.GroupAlgGeom.Quadratic.Standard.vars)}`Standard.vars` of $`S` all occur in
+{lean}`w` (\[IFT\], §2.7, Lemma 1; \[VAR-I\], §1, Lemma 6). Combining with
+{name}`GX.mem_elementaryAut_iff_exists_list`, {name}`MulAut.smul_def`, {name}`List.prod_smul`,
+{name}`List.inv_prod_smul`, {name}`GX.transvection_inr_of`, and {name}`GX.invertVar_inr_of`
+expresses $`f` and $`f^{-1}` on generators as finite folds of elementary transvections and variable
+inversions. -/
 theorem exists_standardForm {w : GX G X} (hw : IsStrictlyQuadratic {w}) :
     ∃ f ∈ GX.elementaryAut G X, ∃ u : GX G X,
       (∀ a, (∀ x, GX.occurrences x w ≠ 0 → GX.occurrences x a = 0) → f a = a) ∧

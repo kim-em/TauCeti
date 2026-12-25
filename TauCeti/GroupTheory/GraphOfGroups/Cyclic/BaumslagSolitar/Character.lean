@@ -7,29 +7,34 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 public import TauCeti.GroupTheory.GraphOfGroups.Cyclic.BaumslagSolitar.Abelianization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the discrete tame group
 
-Let `q` be a positive natural number. The group presented by the tame relation `F * τ * F⁻¹ = τ ^ q`
-is the Baumslag–Solitar group with the exponents `q` and `1`. For the residue field of order `q` of
-a local field it is a discrete model of the tame quotient of the Weil group: `τ` stands for a
-generator of tame inertia, and `F` for a lift of the arithmetic Frobenius, the inverse of a
-geometric Frobenius. The comparison with the tame Weil group is not proved here.
+Let $`q` be a positive natural number. The group presented by the tame relation
+$`F \cdot \tau \cdot F^{-1} = \tau^q` is the Baumslag–Solitar group with the exponents $`q` and
+$`1`. For the residue field of order $`q` of a local field it is a discrete model of the tame
+quotient of the Weil group: $`\tau` stands for a generator of tame inertia, and $`F` for a lift of
+the arithmetic Frobenius, the inverse of a geometric Frobenius. The comparison with the tame Weil
+group is not proved here.
 
-The homomorphisms from this group to the units of a commutative monoid `M` are the pairs of a unit
-`x` with `x ^ (q - 1) = 1` and an arbitrary unit. For `q > 1` the first one is a root of unity. For
-`q = 1` there is no condition on it, and it can have infinite order. For a commutative ring the
-pairs are the points of `μ_(q-1) × G_m`, the tame parameters for the dual group `G_m` with trivial
-action.
+The homomorphisms from this group to the units of a commutative monoid $`M` are the pairs of a unit
+$`x` with $`x^{q - 1} = 1` and an arbitrary unit. For $`q > 1` the first one is a root of unity. For
+$`q = 1` there is no condition on it, and it can have infinite order. For a commutative ring the
+pairs are the points of $`\mu_{q-1} \times G_m`, the tame parameters for the dual group $`G_m` with
+trivial action.
 
 ## Main declarations
 
-* `TauCeti.GraphOfGroups.baumslagSolitarRelatorHomUnitsEquiv`: the homomorphisms to the units.
+* {forward}`TauCeti.GraphOfGroups.baumslagSolitarRelatorHomUnitsEquiv`: the homomorphisms to the
+  units.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, §VIII.1.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, §VIII.1.
 -/
 
 public section
@@ -38,11 +43,11 @@ namespace TauCeti.GraphOfGroups
 
 variable (q : ℕ) (hq : q ≠ 0) (M : Type*) [CommMonoid M]
 
-/-- **Characters of the discrete tame group.** For `q ≠ 0`, the homomorphisms from the group
-`⟨τ, F ∣ F * τ * F⁻¹ = τ ^ q⟩` to the units of a commutative monoid `M` are the pairs of a unit `x`
-with `x ^ (q - 1) = 1`, the image of `τ`, and an arbitrary unit, the image of `F`. For `q > 1` the
-unit `x` has finite order. In the model of the tame Weil group, `F` is a lift of the arithmetic
-Frobenius. -/
+/-- *Characters of the discrete tame group.* For $`q \ne 0`, the homomorphisms from the group
+$`\langle\tau, F \mid F \cdot \tau \cdot F^{-1} = \tau^q\rangle` to the units of a commutative
+monoid {lean}`M` are the pairs of a unit $`x` with $`x^{q - 1} = 1`, the image of $`\tau`, and an
+arbitrary unit, the image of $`F`. For $`q > 1` the unit $`x` has finite order. In the model of the
+tame Weil group, $`F` is a lift of the arithmetic Frobenius. -/
 def baumslagSolitarRelatorHomUnitsEquiv :
     (PresentedGroup {baumslagSolitarRelator (q : ℤ) 1} →* Mˣ) ≃* rootsOfUnity (q - 1) M × Mˣ :=
   (baumslagSolitarRelatorHomEquiv q 1 Mˣ).trans <|

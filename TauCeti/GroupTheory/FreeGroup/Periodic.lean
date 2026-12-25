@@ -15,66 +15,76 @@ import TauCeti.Data.List.PeriodicityLemma
 import TauCeti.Data.List.Rotate
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Basic
 import TauCeti.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic words in a free group
 
-Let `P` be a word over `α^{±1}`. A word `w` is *`P`-periodic* when it is at least as long as `P`
-and is a factor of the concatenation `Pⁿ` of `n` copies of `P` or of `P⁻¹ = invRev P`, for some
-`n`. Such a word has the period `|P|` and begins with a cyclic permutation `A` of `P` or of `P⁻¹`.
-For `P` nonempty, the `P`-periodic words are exactly the words with these two properties, and
-exactly the words `w = A^r A₁` with `A` a cyclic permutation of `P` or of `P⁻¹`, `r ≥ 1` and `A₁`
-a proper prefix of `A`, as in [IFT], §5.4, (22). When `P` is cyclically reduced, for instance when
-it is the reduced word of a period `A` (`FreeGroup.IsPeriod A`), the reduced powers of `P` and of
-`P⁻¹` are these concatenations, and the `P`-periodic words are the subwords of length at least
-`|P|` of the powers of `mk P` in `F(α)`.
+Let $`P` be a word over $`\alpha^{\pm1}`. A word $`w` is _$`P`-periodic_ when it is at least as long
+as $`P` and is a factor of the concatenation $`P^n` of $`n` copies of $`P` or of
+$`P^{-1} = \operatorname{invRev}(P)`, for some $`n`. Such a word has the period $`|P|` and begins
+with a cyclic permutation $`A` of $`P` or of $`P^{-1}`. For $`P` nonempty, the $`P`-periodic words
+are exactly the words with these two properties, and exactly the words $`w = A^r A_1` with $`A` a
+cyclic permutation of $`P` or of $`P^{-1}`, $`r \ge 1` and $`A_1` a proper prefix of $`A`, as in
+\[IFT\], §5.4, (22). When $`P` is cyclically reduced, for instance when it is the reduced word of a
+period $`A`
+({name (scope := "TauCeti.GroupTheory.FreeGroup.StableOccurrence")}`FreeGroup.IsPeriod`), the
+reduced powers of $`P` and of $`P^{-1}` are these concatenations, and the $`P`-periodic words are
+the subwords of length at least $`|P|` of the powers of
+{forward_lean (ns := FreeGroup.IsPeriodicWord)}`mk P` in $`F(\alpha)`.
 
-For a word `P` that is not a power `uⁿ`, `n ≥ 2`, of a word, a word at least as long as `P` occurs
-in the powers of `P` only at positions in a single residue class modulo `|P|`, so the place where it
-cuts `P` is unique (`List.modEq_of_prefix_drop_flatten_replicate`; likewise for `P⁻¹`). If `P` is
-not a cyclic permutation of `P⁻¹`, for instance if `P` represents a nontrivial element of `F(α)`
-(`FreeGroup.not_isRotated_invRev_of_mk_ne_one`), then a word at least as long as `P` is not a
-factor of both a power of `P` and a power of `P⁻¹` (`FreeGroup.not_infix_flatten_replicate_invRev`).
-Under both conditions a `P`-periodic word determines its orientation, `P` or `P⁻¹`, and the offset
-`o < |P|` at which it starts in the powers of that word. Two overlapping periodicities agree: if a
-word is `P`-periodic and `Q`-periodic for words `P`, `Q` that are not powers `uⁿ`, `n ≥ 2`, of
-words, and it has length at least `|P| + |Q| - gcd(|P|, |Q|)`, then `Q` is a cyclic permutation of
-`P` or of `P⁻¹` (the consequence of [Adian], Lemma I.2.9, that the proof of [IFT], Lemma 20 uses).
-This follows from the periodicity lemma of Fine and Wilf (`List.HasPeriod.gcd`), through
-`List.HasPeriod.eq_of_hasPeriod`. A word whose element of `F(α)` is not a proper power is not a
-power `uⁿ`, `n ≥ 2`, of a word (`FreeGroup.not_exists_eq_flatten_replicate_of_not_isProperPower`),
-so all of this applies to the reduced word of a period.
+For a word $`P` that is not a power $`u^n`, $`n \ge 2`, of a word, a word at least as long as $`P`
+occurs in the powers of $`P` only at positions in a single residue class modulo $`|P|`, so the place
+where it cuts $`P` is unique ({name}`List.modEq_of_prefix_drop_flatten_replicate`; likewise for
+$`P^{-1}`). If $`P` is not a cyclic permutation of $`P^{-1}`, for instance if $`P` represents a
+nontrivial element of $`F(\alpha)`
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Conjugacy.Basic")}`FreeGroup.not_isRotated_invRev_of_mk_ne_one`),
+then a word at least as long as $`P` is not a factor of both a power of $`P` and a power of
+$`P^{-1}` ({forward}`FreeGroup.not_infix_flatten_replicate_invRev`). Under both conditions a
+$`P`-periodic word determines its orientation, $`P` or $`P^{-1}`, and the offset $`o < |P|` at which
+it starts in the powers of that word. Two overlapping periodicities agree: if a word is
+$`P`-periodic and $`Q`-periodic for words $`P`, $`Q` that are not powers $`u^n`, $`n \ge 2`, of
+words, and it has length at least $`|P| + |Q| - \gcd(|P|, |Q|)`, then $`Q` is a cyclic permutation
+of $`P` or of $`P^{-1}` (the consequence of \[Adian\], Lemma I.2.9, that the proof of \[IFT\], Lemma
+20 uses). This follows from the periodicity lemma of Fine and Wilf ({name}`List.HasPeriod.gcd`),
+through {name}`List.HasPeriod.eq_of_hasPeriod`. A word whose element of $`F(\alpha)` is not a proper
+power is not a power $`u^n`, $`n \ge 2`, of a word
+({name}`FreeGroup.not_exists_eq_flatten_replicate_of_not_isProperPower`), so all of this applies to
+the reduced word of a period.
 
 These are the words that periodic solutions of generalised equations take on their periodic
-sections ([IFT], §5.4).
+sections (\[IFT\], §5.4).
 
 ## Main definitions
 
-* `FreeGroup.IsPeriodicWord`: `P`-periodic words.
+* {forward}`FreeGroup.IsPeriodicWord`: $`P`-periodic words.
 
 ## Main results
 
-* `FreeGroup.IsPeriodicWord.hasPeriod` and
-  `FreeGroup.IsPeriodicWord.take_isRotated_or_isRotated_invRev`: a `P`-periodic word has the period
-  `|P|` and begins with a cyclic permutation of `P` or of `P⁻¹`; for nonempty `P` these two
-  properties characterise the `P`-periodic words (`FreeGroup.isPeriodicWord_iff_hasPeriod`).
-* `FreeGroup.isPeriodicWord_iff_exists_eq_flatten_replicate_append`: for nonempty `P`, the
-  `P`-periodic words are the words `A^r A₁`.
-* `FreeGroup.not_infix_flatten_replicate_invRev`: if `P` is not a cyclic permutation of `P⁻¹`, a
-  word at least as long as `P` is not a factor of both a power of `P` and a power of `P⁻¹`; this
-  applies when `mk P ≠ 1`.
-* `FreeGroup.IsPeriodicWord.existsUnique_prefix_drop_flatten_replicate`: if `P` is not a power
-  `uⁿ`, `n ≥ 2`, and not a cyclic permutation of `P⁻¹`, the orientation and the offset of a
-  `P`-periodic word are unique.
-* `FreeGroup.isRotated_or_isRotated_invRev_of_isPeriodicWord`: overlapping periodicities.
+* {forward}`FreeGroup.IsPeriodicWord.hasPeriod` and
+  {forward}`FreeGroup.IsPeriodicWord.take_isRotated_or_isRotated_invRev`: a $`P`-periodic word has
+  the period $`|P|` and begins with a cyclic permutation of $`P` or of $`P^{-1}`; for nonempty $`P`
+  these two properties characterise the $`P`-periodic words
+  ({forward}`FreeGroup.isPeriodicWord_iff_hasPeriod`).
+* {forward}`FreeGroup.isPeriodicWord_iff_exists_eq_flatten_replicate_append`: for nonempty $`P`, the
+  $`P`-periodic words are the words $`A^r A_1`.
+* {forward}`FreeGroup.not_infix_flatten_replicate_invRev`: if $`P` is not a cyclic permutation of
+  $`P^{-1}`, a word at least as long as $`P` is not a factor of both a power of $`P` and a power of
+  $`P^{-1}`; this applies when $`mk P \ne 1`.
+* {forward}`FreeGroup.IsPeriodicWord.existsUnique_prefix_drop_flatten_replicate`: if $`P` is not a
+  power $`u^n`, $`n \ge 2`, and not a cyclic permutation of $`P^{-1}`, the orientation and the
+  offset of a $`P`-periodic word are unique.
+* {forward}`FreeGroup.isRotated_or_isRotated_invRev_of_isPeriodicWord`: overlapping periodicities.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.4, (22) and the proof of Lemma 20.
-* [Adian] S. I. Adian, *The Burnside problem and identities in groups*, Nauka, Moscow (1975),
+* \[Adian\] S. I. Adian, _The Burnside problem and identities in groups_, Nauka, Moscow (1975),
   Chapter I, §2.
-* N. J. Fine, H. S. Wilf, *Uniqueness theorems for periodic functions*, Proc. Amer. Math. Soc. 16
+* N. J. Fine, H. S. Wilf, _Uniqueness theorems for periodic functions_, Proc. Amer. Math. Soc. 16
   (1965), 109–114.
 -/
 
@@ -84,19 +94,20 @@ namespace FreeGroup
 
 variable {α : Type*}
 
-/-- A word `w` is `P`-periodic when `|P| ≤ |w|` and `w` is a factor of the concatenation of `n`
-copies of `P` or of `n` copies of `P⁻¹ = invRev P`, for some natural number `n`. -/
+/-- A word {lean}`w` is {lean}`P`-periodic when $`|P| \le |w|` and {lean}`w` is a factor of the
+concatenation of $`n` copies of {lean}`P` or of $`n` copies of $`P^{-1} = \operatorname{invRev}(P)`,
+for some natural number $`n`. -/
 def IsPeriodicWord (P w : List (α × Bool)) : Prop :=
   P.length ≤ w.length ∧
     ∃ n, w <:+: (List.replicate n P).flatten ∨ w <:+: (List.replicate n (invRev P)).flatten
 
-/-- Unfolds `FreeGroup.IsPeriodicWord`. -/
+/-- Unfolds {name}`FreeGroup.IsPeriodicWord`. -/
 theorem isPeriodicWord_iff {P w : List (α × Bool)} :
     IsPeriodicWord P w ↔ P.length ≤ w.length ∧
       ∃ n, w <:+: (List.replicate n P).flatten ∨ w <:+: (List.replicate n (invRev P)).flatten :=
   Iff.rfl
 
-/-- A `P`-periodic word is at least as long as `P`. -/
+/-- A {lean}`P`-periodic word is at least as long as {lean}`P`. -/
 theorem IsPeriodicWord.length_le {P w : List (α × Bool)} (h : IsPeriodicWord P w) :
     P.length ≤ w.length :=
   h.1
@@ -106,12 +117,12 @@ theorem IsPeriodicWord.length_le {P w : List (α × Bool)} (h : IsPeriodicWord P
 theorem isPeriodicWord_nil_left {w : List (α × Bool)} : IsPeriodicWord [] w ↔ w = [] := by
   simp [IsPeriodicWord]
 
-/-- The empty word is `P`-periodic exactly when `P` is empty. -/
+/-- The empty word is {lean}`P`-periodic exactly when {lean}`P` is empty. -/
 @[simp]
 theorem isPeriodicWord_nil_right {P : List (α × Bool)} : IsPeriodicWord P [] ↔ P = [] := by
   simp [IsPeriodicWord]
 
-/-- The concatenation of at least one copy of `P` is `P`-periodic. -/
+/-- The concatenation of at least one copy of {lean}`P` is {lean}`P`-periodic. -/
 theorem isPeriodicWord_flatten_replicate (P : List (α × Bool)) {n : ℕ} (hn : n ≠ 0) :
     IsPeriodicWord P (List.replicate n P).flatten := by
   refine ⟨?_, n, .inl (List.infix_refl _)⟩
@@ -122,33 +133,34 @@ theorem isPeriodicWord_flatten_replicate (P : List (α × Bool)) {n : ℕ} (hn :
 theorem isPeriodicWord_self (P : List (α × Bool)) : IsPeriodicWord P P := by
   simpa using isPeriodicWord_flatten_replicate P one_ne_zero
 
-/-- The `P⁻¹`-periodic words are the `P`-periodic words. -/
+/-- The $`P^{-1}`-periodic words are the {lean}`P`-periodic words. -/
 @[simp]
 theorem isPeriodicWord_invRev_left {P w : List (α × Bool)} :
     IsPeriodicWord (invRev P) w ↔ IsPeriodicWord P w := by
   simp [IsPeriodicWord, or_comm]
 
-/-- The formal inverse of a word is `P`-periodic exactly when the word is. -/
+/-- The formal inverse of a word is {lean}`P`-periodic exactly when the word is. -/
 @[simp]
 theorem isPeriodicWord_invRev_right {P w : List (α × Bool)} :
     IsPeriodicWord P (invRev w) ↔ IsPeriodicWord P w := by
   simp only [IsPeriodicWord, invRev_length, ← invRev_isInfix_invRev (u := invRev w), invRev_invRev,
     invRev_flatten_replicate, or_comm]
 
-/-- A factor of a `P`-periodic word that is at least as long as `P` is `P`-periodic. -/
+/-- A factor of a {lean}`P`-periodic word that is at least as long as {lean}`P` is
+{lean}`P`-periodic. -/
 theorem IsPeriodicWord.infix {P w v : List (α × Bool)} (h : IsPeriodicWord P w) (hv : v <:+: w)
     (hl : P.length ≤ v.length) : IsPeriodicWord P v := by
   obtain ⟨-, n, hw⟩ := h
   exact ⟨hl, n, hw.imp hv.trans hv.trans⟩
 
-/-- A `P`-periodic word has the period `|P|`. -/
+/-- A {lean}`P`-periodic word has the period $`|P|`. -/
 theorem IsPeriodicWord.hasPeriod {P w : List (α × Bool)} (h : IsPeriodicWord P w) :
     w.HasPeriod P.length := by
   obtain ⟨-, n, hw | hw⟩ := h
   · exact (List.hasPeriod_flatten_replicate P n).infix hw
   · simpa using (List.hasPeriod_flatten_replicate (invRev P) n).infix hw
 
-/-- A `P`-periodic word begins with a cyclic permutation of `P` or of `P⁻¹`. -/
+/-- A {lean}`P`-periodic word begins with a cyclic permutation of {lean}`P` or of $`P^{-1}`. -/
 theorem IsPeriodicWord.take_isRotated_or_isRotated_invRev {P w : List (α × Bool)}
     (h : IsPeriodicWord P w) : w.take P.length ~r P ∨ w.take P.length ~r invRev P := by
   obtain ⟨hl, n, hw | hw⟩ := h
@@ -164,8 +176,8 @@ theorem _root_.List.IsRotated.isPeriodicWord_iff {P Q w : List (α × Bool)} (h 
   · exact ⟨h.perm.length_eq ▸ hl, n + 1, .inl (hw.trans (h.flatten_replicate_infix n))⟩
   · exact ⟨h.perm.length_eq ▸ hl, n + 1, .inr (hw.trans (h.invRev.flatten_replicate_infix n))⟩
 
-/-- For a nonempty word `P`, a word `w` is `P`-periodic exactly when it has the period `|P|` and
-begins with a cyclic permutation of `P` or of `P⁻¹`. -/
+/-- For a nonempty word {lean}`P`, a word {lean}`w` is {lean}`P`-periodic exactly when it has the
+period $`|P|` and begins with a cyclic permutation of {lean}`P` or of $`P^{-1}`. -/
 theorem isPeriodicWord_iff_hasPeriod {P w : List (α × Bool)} (hP : P ≠ []) :
     IsPeriodicWord P w ↔
       w.HasPeriod P.length ∧ (w.take P.length ~r P ∨ w.take P.length ~r invRev P) := by
@@ -175,9 +187,9 @@ theorem isPeriodicWord_iff_hasPeriod {P w : List (α × Bool)} (hP : P ≠ []) :
   rw [isPeriodicWord_iff, exists_or, and_or_left,
     List.length_le_and_exists_infix_flatten_replicate_iff hP, h, and_or_left]
 
-/-- **The form `A^r A₁` of a periodic word** ([IFT], §5.4, (22)). For a nonempty word `P`, a word
-`w` is `P`-periodic exactly when `w = A^r A₁` for a cyclic permutation `A` of `P` or of `P⁻¹`, some
-`r ≥ 1` and a proper prefix `A₁` of `A`. -/
+/-- *The form $`A^r A_1` of a periodic word* (\[IFT\], §5.4, (22)). For a nonempty word {lean}`P`, a
+word {lean}`w` is {lean}`P`-periodic exactly when $`w = A^r A_1` for a cyclic permutation $`A` of
+{lean}`P` or of $`P^{-1}`, some $`r \ge 1` and a proper prefix $`A_1` of $`A`. -/
 theorem isPeriodicWord_iff_exists_eq_flatten_replicate_append {P w : List (α × Bool)}
     (hP : P ≠ []) : IsPeriodicWord P w ↔ ∃ A r A₁, (A ~r P ∨ A ~r invRev P) ∧ 0 < r ∧
       A₁ <+: A ∧ A₁.length < A.length ∧ w = (List.replicate r A).flatten ++ A₁ := by
@@ -189,21 +201,22 @@ theorem isPeriodicWord_iff_exists_eq_flatten_replicate_append {P w : List (α ×
     List.length_le_and_exists_infix_flatten_replicate_iff_exists_eq_flatten_replicate_append hP, h]
   simp only [or_and_right, exists_or]
 
-/-- Let `P` be a word that is not a cyclic permutation of its formal inverse `P⁻¹`, for instance
-a word representing a nontrivial element of the free group
-(`FreeGroup.not_isRotated_invRev_of_mk_ne_one`). A word at least as long as `P` is not a factor
-both of a concatenation of copies of `P` and of a concatenation of copies of `P⁻¹` ([IFT], proof
-of Lemma 20). -/
+/-- Let {lean}`P` be a word that is not a cyclic permutation of its formal inverse $`P^{-1}`, for
+instance a word representing a nontrivial element of the free group
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Conjugacy.Basic")}`FreeGroup.not_isRotated_invRev_of_mk_ne_one`).
+A word at least as long as {lean}`P` is not a factor both of a concatenation of copies of {lean}`P`
+and of a concatenation of copies of $`P^{-1}` (\[IFT\], proof of Lemma 20). -/
 theorem not_infix_flatten_replicate_invRev {P w : List (α × Bool)} (hP : ¬P ~r invRev P)
     (hw : P.length ≤ w.length) {m n : ℕ} (h : w <:+: (List.replicate m P).flatten) :
     ¬w <:+: (List.replicate n (invRev P)).flatten := fun h' =>
   hP ((h.take_isRotated_of_flatten_replicate hw).symm.trans
     (by simpa using h'.take_isRotated_of_flatten_replicate (by simpa using hw)))
 
-/-- **Uniqueness of the cut** ([IFT], §5.4). Let `P` be a word that is not a power `uⁿ` of a word
-with `n ≥ 2` and not a cyclic permutation of its formal inverse `P⁻¹`. For a `P`-periodic word `w`
-there is exactly one orientation `b` and offset `o < |P|` such that `w` starts at position `o` of
-a concatenation of copies of `P` (for `b = true`) or of `P⁻¹` (for `b = false`). -/
+/-- *Uniqueness of the cut* (\[IFT\], §5.4). Let {lean}`P` be a word that is not a power $`u^n` of a
+word with $`n \ge 2` and not a cyclic permutation of its formal inverse $`P^{-1}`. For a
+{lean}`P`-periodic word {lean}`w` there is exactly one orientation $`b` and offset $`o < |P|` such
+that {lean}`w` starts at position $`o` of a concatenation of copies of {lean}`P` (for
+{forward_lean}`b = true`) or of $`P^{-1}` (for {forward_lean}`b = false`). -/
 theorem IsPeriodicWord.existsUnique_prefix_drop_flatten_replicate {P w : List (α × Bool)}
     (hP : ¬∃ u n, 2 ≤ n ∧ P = (List.replicate n u).flatten) (hPi : ¬P ~r invRev P)
     (h : IsPeriodicWord P w) :
@@ -231,10 +244,10 @@ theorem IsPeriodicWord.existsUnique_prefix_drop_flatten_replicate {P w : List (�
   · exact Prod.ext rfl
       ((List.modEq_of_prefix_drop_flatten_replicate hP hl hw hw').eq_of_lt_of_lt ho ho')
 
-/-- **Overlapping periodicities** (the consequence of [Adian], Lemma I.2.9, used in [IFT], proof of
-Lemma 20). Let `P` and `Q` be words that are not powers `uⁿ` of words with `n ≥ 2`. If a word of
-length at least `|P| + |Q| - gcd(|P|, |Q|)` is both `P`-periodic and `Q`-periodic, then `Q` is a
-cyclic permutation of `P` or of `P⁻¹`. -/
+/-- *Overlapping periodicities* (the consequence of \[Adian\], Lemma I.2.9, used in \[IFT\], proof
+of Lemma 20). Let {lean}`P` and {lean}`Q` be words that are not powers $`u^n` of words with
+$`n \ge 2`. If a word of length at least $`|P| + |Q| - \gcd(|P|, |Q|)` is both {lean}`P`-periodic
+and {lean}`Q`-periodic, then {lean}`Q` is a cyclic permutation of {lean}`P` or of $`P^{-1}`. -/
 theorem isRotated_or_isRotated_invRev_of_isPeriodicWord {P Q w : List (α × Bool)}
     (hP : ¬∃ u n, 2 ≤ n ∧ P = (List.replicate n u).flatten)
     (hQ : ¬∃ u n, 2 ≤ n ∧ Q = (List.replicate n u).flatten) (hwP : IsPeriodicWord P w)

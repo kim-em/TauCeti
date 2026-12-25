@@ -10,43 +10,52 @@ public import TauCeti.GroupTheory.GroupExtension.Quotient.Action
 public import TauCeti.RepresentationTheory.Cyclic.Automorphism
 import TauCeti.Data.ZMod.Two
 import TauCeti.GroupTheory.Index.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient modules of index two acting by inversion
 
-Let `N` be an abelian normal subgroup of index two in `G`, and suppose that some element `s` of
-`G` outside `N` inverts `N` by conjugation, as a reflection of a dihedral group and an element
-`xa i` of a generalized quaternion group invert their cyclic subgroup of rotations. Then every
-element outside `N` inverts `N` (`TauCeti.conj_eq_inv_of_notMem_of_index_two`), so `G ⧸ N` has
-order two and acts on `N` through the conjugation module `Subgroup.quotientConjugationAction`
-with its identity acting trivially and its other element acting by `x ↦ x⁻¹`
-(`Subgroup.quotientConjugationAction_smul_eq_inv`).
+Let $`N` be an abelian normal subgroup of index two in $`G`, and suppose that some element $`s` of
+$`G` outside $`N` inverts $`N` by conjugation, as a reflection of a dihedral group and an element
+$`\operatorname{xa}(i)` of a generalized quaternion group invert their cyclic subgroup of rotations.
+Then every element outside $`N` inverts $`N` ({name}`TauCeti.conj_eq_inv_of_notMem_of_index_two`),
+so $`G / N` has order two and acts on $`N` through the conjugation module
+{name}`Subgroup.quotientConjugationAction` with its identity acting trivially and its other element
+acting by $`x \mapsto x^{-1}` ({forward}`Subgroup.quotientConjugationAction_smul_eq_inv`).
 
-Read through the unique isomorphism `G ⧸ N ≃* C₂`, with `C₂ = Multiplicative (ZMod 2)`, and an
-identification `φ : N ≃* Multiplicative T`, the conjugation module is therefore the cyclic
-representation of `C₂` on `T` in which the generator acts by negation
-(`Subgroup.toAdditiveLeft_smul_eq_cyclicRepresentation_neg`), and
-`Subgroup.quotientGroupCohomologyIsoNeg` identifies the cohomology of `G ⧸ N` with coefficients in
-`N` with that of `C₂` with coefficients in `T`. In this form the classes of the quotient
-extensions of different groups, with isomorphic kernels and the same action, lie in one cohomology
-group and can be compared. The cohomology of the action by negation is computed in
-`TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism`: in positive even
-degree it is the `2`-torsion of `T` (`TauCeti.groupCohomologyEvenNegEquivTorsionBy`).
+Read through the unique isomorphism $`G / N \simeq_{*} C_2`, with
+{forward_lean}`C₂ = Multiplicative (ZMod 2)`, and an identification
+$`\varphi : N \simeq_{*} \operatorname{Multiplicative}(T)`, the conjugation module is therefore the
+cyclic representation of $`C_2` on $`T` in which the generator acts by negation
+({forward}`Subgroup.toAdditiveLeft_smul_eq_cyclicRepresentation_neg`), and
+{forward}`Subgroup.quotientGroupCohomologyIsoNeg` identifies the cohomology of $`G / N` with
+coefficients in $`N` with that of $`C_2` with coefficients in $`T`. In this form the classes of the
+quotient extensions of different groups, with isomorphic kernels and the same action, lie in one
+cohomology group and can be compared. The cohomology of the action by negation is computed in
+{module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism`: in
+positive even degree it is the $`2`-torsion of $`T`
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism")}`TauCeti.groupCohomologyEvenNegEquivTorsionBy`).
 
 ## Main definitions
 
-* `Subgroup.quotientGroupCohomologyIsoNeg`: the identification of `Hⁿ(G ⧸ N, N)` with
-  `Hⁿ(C₂, T)` for the action by negation, the isomorphism `groupCohomology.mapIso` induced by
-  `G ⧸ N ≃* C₂` and `φ`.
+* {forward}`Subgroup.quotientGroupCohomologyIsoNeg`: the identification of $`H^n(G / N, N)` with
+  $`H^n(C_2, T)` for the action by negation, the isomorphism {name}`groupCohomology.mapIso` induced
+  by $`G / N \simeq_{*} C_2` and $`\varphi`.
 
 ## Main results
 
-* `Subgroup.quotientConjugationAction_smul_eq_inv`: the non-trivial coset acts by inversion.
-* `Subgroup.toAdditiveLeft_smul_eq_cyclicRepresentation_neg`: read through any `G ⧸ N ≃* C₂` and
-  `φ`, the conjugation module is the action of `C₂` on `T` by negation.
-* `Subgroup.quotientGroupCohomologyIsoNeg_eq_mapIso`, `Subgroup.quotientGroupCohomologyIsoNeg_hom`,
-  `Subgroup.quotientGroupCohomologyIsoNeg_inv`: `Subgroup.quotientGroupCohomologyIsoNeg` and its
-  two maps, computed through any `G ⧸ N ≃* C₂`.
+* {forward}`Subgroup.quotientConjugationAction_smul_eq_inv`: the non-trivial coset acts by
+  inversion.
+* {forward}`Subgroup.toAdditiveLeft_smul_eq_cyclicRepresentation_neg`: read through any
+  $`G / N \simeq_{*} C_2` and $`\varphi`, the conjugation module is the action of $`C_2` on $`T` by
+  negation.
+* {forward}`Subgroup.quotientGroupCohomologyIsoNeg_eq_mapIso`,
+  {forward}`Subgroup.quotientGroupCohomologyIsoNeg_hom`,
+  {forward}`Subgroup.quotientGroupCohomologyIsoNeg_inv`:
+  {forward}`Subgroup.quotientGroupCohomologyIsoNeg` and its two maps, computed through any
+  $`G / N \simeq_{*} C_2`.
 -/
 
 public section
@@ -61,8 +70,8 @@ variable {G : Type} [Group G] {N : Subgroup G} [N.Normal] [IsMulCommutative N]
 
 attribute [local instance] quotientConjugationAction
 
-/-- If `N` has index two and some `s ∉ N` inverts `N` by conjugation, then the coset of `N`
-other than `N` itself acts on `N` by inversion. -/
+/-- If {lean}`N` has index two and some $`s \notin N` inverts {lean}`N` by conjugation, then the
+coset of {lean}`N` other than {lean}`N` itself acts on {lean}`N` by inversion. -/
 theorem quotientConjugationAction_smul_eq_inv (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) {y : G ⧸ N} (hy : y ≠ 1) (x : N) :
     y • x = x⁻¹ := by
@@ -76,9 +85,9 @@ theorem quotientConjugationAction_smul_eq_inv (hN : N.index = 2) {s : G} (hs : s
 
 variable {T : Type} [AddCommGroup T]
 
-/-- The conjugation module of `G ⧸ N` on `N`, read through any `e : G ⧸ N ≃* C₂` and
-`φ : N ≃* Multiplicative T`, is the action of `C₂` on `T` by negation, when `N` has index two and
-some `s ∉ N` inverts `N`. -/
+/-- The conjugation module of $`G / N` on {lean}`N`, read through any $`e : G / N \simeq_{*} C_2`
+and {lean}`φ : N ≃* Multiplicative T`, is the action of $`C_2` on {lean}`T` by negation, when
+{lean}`N` has index two and some $`s \notin N` inverts {lean}`N`. -/
 theorem toAdditiveLeft_smul_eq_cyclicRepresentation_neg (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (e : G ⧸ N ≃* Multiplicative (ZMod 2))
     (φ : N ≃* Multiplicative T) (y : G ⧸ N) (x : N) :
@@ -92,12 +101,12 @@ theorem toAdditiveLeft_smul_eq_cyclicRepresentation_neg (hN : N.index = 2) {s : 
       quotientConjugationAction_smul_eq_inv hN hs hinv hy]
     simp
 
-/-- **The quotient module of an index-two subgroup acting by inversion.** Let `N` be abelian and
-normal of index two in `G`, and let some `s ∉ N` invert `N` by conjugation. Then
-`φ : N ≃* Multiplicative T` identifies the cohomology of `G ⧸ N` with coefficients in `N` with the
-cohomology of `C₂` with coefficients in `T`, the generator of `C₂` acting by negation, in every
-degree `n`. The two groups of order two `G ⧸ N` and `C₂` are identified by their unique
-isomorphism. -/
+/-- *The quotient module of an index-two subgroup acting by inversion.* Let {lean}`N` be abelian and
+normal of index two in {lean}`G`, and let some $`s \notin N` invert {lean}`N` by conjugation. Then
+{lean}`φ : N ≃* Multiplicative T` identifies the cohomology of $`G / N` with coefficients in
+{lean}`N` with the cohomology of $`C_2` with coefficients in {lean}`T`, the generator of $`C_2`
+acting by negation, in every degree {lean}`n`. The two groups of order two $`G / N` and $`C_2` are
+identified by their unique isomorphism. -/
 noncomputable def quotientGroupCohomologyIsoNeg (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (φ : N ≃* Multiplicative T) (n : ℕ) :
     groupCohomology (Rep.ofMulDistribMulAction (G ⧸ N) N) n ≅
@@ -108,8 +117,9 @@ noncomputable def quotientGroupCohomologyIsoNeg (hN : N.index = 2) {s : G} (hs :
     (fun y ↦ LinearMap.ext fun (x : Additive N) ↦
       toAdditiveLeft_smul_eq_cyclicRepresentation_neg hN hs hinv e φ y x.toMul) n
 
-/-- `Subgroup.quotientGroupCohomologyIsoNeg` is the isomorphism `groupCohomology.mapIso` induced
-by any `e : G ⧸ N ≃* C₂` and `φ`: the isomorphism `G ⧸ N ≃* C₂` is unique. -/
+/-- {name}`Subgroup.quotientGroupCohomologyIsoNeg` is the isomorphism {name}`groupCohomology.mapIso`
+induced by any $`e : G / N \simeq_{*} C_2` and {lean}`φ`: the isomorphism $`G / N \simeq_{*} C_2` is
+unique. -/
 theorem quotientGroupCohomologyIsoNeg_eq_mapIso (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (e : G ⧸ N ≃* Multiplicative (ZMod 2))
     (φ : N ≃* Multiplicative T) (n : ℕ) :
@@ -122,8 +132,8 @@ theorem quotientGroupCohomologyIsoNeg_eq_mapIso (hN : N.index = 2) {s : G} (hs :
     (mulEquivOfPrimeCardEq (p := 2) (by rw [← index_eq_card, hN]) (by simp) : G ⧸ N ≃* _) e
   rfl
 
-/-- The forward map of `Subgroup.quotientGroupCohomologyIsoNeg` is the map on cohomology induced by
-the inverse of any `e : G ⧸ N ≃* C₂` and by `φ`. -/
+/-- The forward map of {name}`Subgroup.quotientGroupCohomologyIsoNeg` is the map on cohomology
+induced by the inverse of any $`e : G / N \simeq_{*} C_2` and by {lean}`φ`. -/
 theorem quotientGroupCohomologyIsoNeg_hom (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (e : G ⧸ N ≃* Multiplicative (ZMod 2))
     (φ : N ≃* Multiplicative T) (n : ℕ) :
@@ -137,8 +147,8 @@ theorem quotientGroupCohomologyIsoNeg_hom (hN : N.index = 2) {s : G} (hs : s ∉
   rw [quotientGroupCohomologyIsoNeg_eq_mapIso hN hs hinv e]
   exact groupCohomology.mapIso_hom ..
 
-/-- The inverse map of `Subgroup.quotientGroupCohomologyIsoNeg` is the map on cohomology induced by
-any `e : G ⧸ N ≃* C₂` and by the inverse of `φ`. -/
+/-- The inverse map of {name}`Subgroup.quotientGroupCohomologyIsoNeg` is the map on cohomology
+induced by any $`e : G / N \simeq_{*} C_2` and by the inverse of {lean}`φ`. -/
 theorem quotientGroupCohomologyIsoNeg_inv (hN : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) (e : G ⧸ N ≃* Multiplicative (ZMod 2))
     (φ : N ≃* Multiplicative T) (n : ℕ) :

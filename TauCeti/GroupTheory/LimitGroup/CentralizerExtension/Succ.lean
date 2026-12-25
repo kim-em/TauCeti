@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the last letter of an extension of a centralizer
 
-Let `u` be an element of a group `G` such that every conjugate of `u` that commutes with `u` is `u`
-itself: `g⁻¹ * u * g ∈ C_G(u)` only for `g ∈ C_G(u)`. This holds in every CSA group, for instance in
-a free group. Then the centralizer of `u` in `G(u, ℤⁿ) = G ∗_{C_G(u)} (C_G(u) × ℤⁿ)` is the factor
-`C_G(u) × ℤⁿ`, so extending it once more by `ℤ` gives back `G(u, ℤⁿ⁺¹)`:
-`G(u, ℤⁿ⁺¹) ≃* G(u, ℤⁿ)(u, ℤ)`, the identity on `G` and on the first `n` letters, and the last
-letter `tₙ` going to the new letter. Applying this `n` times, an extension of the centralizer of
-`u` of rank `n` is a succession of `n` extensions of the centralizer of `u` by `ℤ`.
+Let $`u` be an element of a group $`G` such that every conjugate of $`u` that commutes with $`u` is
+$`u` itself: $`g^{-1} \cdot u \cdot g \in C_G(u)` only for $`g \in C_G(u)`. This holds in every CSA
+group, for instance in a free group. Then the centralizer of $`u` in
+$`G(u, \mathbb{Z}^n) = G *_{C_G(u)} (C_G(u) \times \mathbb{Z}^n)` is the factor
+$`C_G(u) \times \mathbb{Z}^n`, so extending it once more by $`\mathbb{Z}` gives back
+$`G(u, \mathbb{Z}^{n+1})`: $`G(u, \mathbb{Z}^{n+1}) \simeq_{*} G(u, \mathbb{Z}^n)(u, \mathbb{Z})`,
+the identity on $`G` and on the first $`n` letters, and the last letter $`t_n` going to the new
+letter. Applying this $`n` times, an extension of the centralizer of $`u` of rank $`n` is a
+succession of $`n` extensions of the centralizer of $`u` by $`\mathbb{Z}`.
 
-The hypothesis on `u` cannot be dropped once `n ≥ 1`: in the Klein bottle group
-`⟨a, y | a * y * a⁻¹ = y⁻¹⟩` the element `a⁻¹ * t₀ * a` of `G(y, ℤ)` commutes with `y`, so the
-next letter commutes with it in `G(y, ℤ)(y, ℤ)`, while `t₁` does not commute with it in
-`G(y, ℤ²)`.
+The hypothesis on $`u` cannot be dropped once $`n \ge 1`: in the Klein bottle group
+$`\langle a, y \mid a \cdot y \cdot a^{-1} = y^{-1} \rangle` the element $`a^{-1} \cdot t_0 \cdot a`
+of $`G(y, \mathbb{Z})` commutes with $`y`, so the next letter commutes with it in
+$`G(y, \mathbb{Z})(y, \mathbb{Z})`, while $`t_1` does not commute with it in $`G(y, \mathbb{Z}^2)`.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.CentralizerExt.succEquiv`: the isomorphism `G(u, ℤⁿ⁺¹) ≃* G(u, ℤⁿ)(u, ℤ)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.succEquiv`: the isomorphism
+  $`G(u, \mathbb{Z}^{n+1}) \simeq_{*} G(u, \mathbb{Z}^n)(u, \mathbb{Z})`.
 
 ## References
 
@@ -42,16 +48,17 @@ namespace TauCeti.LimitGroup.CentralizerExt
 
 variable {G : Type*} [Group G] {u : G} {n : ℕ}
 
-/-- The letters `tᵢ` lie in the centralizer of `u` in `G(u, ℤⁿ)`. -/
+/-- The letters $`t_i` lie in the centralizer of {lean}`u` in $`G(u, \mathbb{Z}^n)`. -/
 private theorem t_mem_centralizer (i : Fin n) : (t i : CentralizerExt u n) ∈ centralizer {of u} :=
   mem_centralizer_singleton_iff.2 (commute_of_t (mem_centralizer_singleton_iff.2 rfl) i).eq.symm
 
-/-- The images of the letters of `G(u, ℤⁿ⁺¹)` in `G(u, ℤⁿ)(u, ℤ)`: the letters of `G(u, ℤⁿ)`, and
-the new letter for the last one. -/
+/-- The images of the letters of $`G(u, \mathbb{Z}^{n+1})` in $`G(u, \mathbb{Z}^n)(u, \mathbb{Z})`:
+the letters of $`G(u, \mathbb{Z}^n)`, and the new letter for the last one. -/
 private def succLetter (i : Fin (n + 1)) : CentralizerExt (of u : CentralizerExt u n) 1 :=
   Fin.lastCases (t 0) (fun j => of (t j)) i
 
-/-- The images of the letters of `G(u, ℤⁿ⁺¹)` in `G(u, ℤⁿ)(u, ℤ)` commute pairwise. -/
+/-- The images of the letters of $`G(u, \mathbb{Z}^{n+1})` in $`G(u, \mathbb{Z}^n)(u, \mathbb{Z})`
+commute pairwise. -/
 private theorem commute_succLetter (i j : Fin (n + 1)) :
     Commute (succLetter (u := u) i) (succLetter j) := by
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
@@ -61,8 +68,9 @@ private theorem commute_succLetter (i j : Fin (n + 1)) :
   · exact commute_of_t (t_mem_centralizer _) 0
   · exact (commute_t_t _ _).map of
 
-/-- The homomorphism `G(u, ℤⁿ⁺¹) →* G(u, ℤⁿ)(u, ℤ)` that is the identity on `G` and on the first
-`n` letters and sends the last letter to the new letter. -/
+/-- The homomorphism from $`G(u, \mathbb{Z}^{n+1})` to $`G(u, \mathbb{Z}^n)(u, \mathbb{Z})` that is
+the identity on {lean}`G` and on the first {lean}`n` letters and sends the last letter to the new
+letter. -/
 private def toSucc : CentralizerExt u (n + 1) →* CentralizerExt (of u : CentralizerExt u n) 1 :=
   lift (of.comp of) succLetter commute_succLetter fun c hc i => by
     have hc' : (of c : CentralizerExt u n) ∈ centralizer {of u} := by
@@ -72,12 +80,15 @@ private def toSucc : CentralizerExt u (n + 1) →* CentralizerExt (of u : Centra
     · exact commute_of_t hc' 0
     · exact (commute_of_t hc _).map of
 
-/-- The homomorphism `G(u, ℤⁿ) →* G(u, ℤⁿ⁺¹)` that is the identity on `G` and on the letters. -/
+/-- The homomorphism from $`G(u, \mathbb{Z}^n)` to $`G(u, \mathbb{Z}^{n+1})` that is the identity on
+{lean}`G` and on the letters.
+-/
 private def castSuccHom : CentralizerExt u n →* CentralizerExt u (n + 1) :=
   lift of (fun i => t i.castSucc) (fun _ _ => commute_t_t _ _) fun _ hc _ => commute_of_t hc _
 
-/-- The inverse of `toSucc`: the last letter commutes with the image of the centralizer of `u` in
-`G(u, ℤⁿ)`, because that centralizer is the factor `C_G(u) × ℤⁿ`. -/
+/-- The inverse of {name}`toSucc`: the last letter commutes with the image of the centralizer of
+{lean}`u` in $`G(u, \mathbb{Z}^n)`, because that centralizer is the factor
+$`C_G(u) \times \mathbb{Z}^n`. -/
 private def ofSucc (hu : ∀ g : G, g⁻¹ * u * g ∈ centralizer {u} → g ∈ centralizer {u}) :
     CentralizerExt (of u : CentralizerExt u n) 1 →* CentralizerExt u (n + 1) :=
   lift castSuccHom (fun _ => t (Fin.last n)) (fun _ _ => .refl _) fun x hx _ => by
@@ -86,10 +97,11 @@ private def ofSucc (hu : ∀ g : G, g⁻¹ * u * g ∈ centralizer {u} → g ∈
     exact (commute_of_t p.1.property _).mul_left
       (commute_zpowersPiHom (fun _ => commute_t_t _ _) p.2).symm
 
-/-- **Splitting off the last letter of an extension of a centralizer.** If every conjugate of `u`
-that commutes with `u` is `u` itself (for instance in a CSA group), then `G(u, ℤⁿ⁺¹)` is the
-extension of the centralizer of `u` in `G(u, ℤⁿ)` by `ℤ`. The isomorphism is the identity on `G`
-and on the letters `t₀, …, tₙ₋₁`, and sends the last letter `tₙ` to the new letter. -/
+/-- *Splitting off the last letter of an extension of a centralizer.* If every conjugate of
+{lean}`u` that commutes with {lean}`u` is {lean}`u` itself (for instance in a CSA group), then
+$`G(u, \mathbb{Z}^{n+1})` is the extension of the centralizer of {lean}`u` in $`G(u, \mathbb{Z}^n)`
+by $`\mathbb{Z}`. The isomorphism is the identity on {lean}`G` and on the letters
+$`t_0, \ldots, t_{n-1}`, and sends the last letter $`t_n` to the new letter. -/
 def succEquiv (hu : ∀ g : G, g⁻¹ * u * g ∈ centralizer {u} → g ∈ centralizer {u}) (n : ℕ) :
     CentralizerExt u (n + 1) ≃* CentralizerExt (of u : CentralizerExt u n) 1 :=
   toSucc.toMulEquiv (ofSucc hu)

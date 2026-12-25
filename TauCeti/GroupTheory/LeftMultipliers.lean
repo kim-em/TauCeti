@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left multipliers and the conjugation stabilizer of a function on a group
 
-Let `f : G → C` be a function from a group to a possibly noncommutative group. This file records
-two subgroups of `G` that measure how far `f` is from being a homomorphism.
+Let $`f : G \to C` be a function from a group to a possibly noncommutative group. This file records
+two subgroups of $`G` that measure how far $`f` is from being a homomorphism.
 
-* When `f 1 = 1`, the *left multipliers* of `f` are the `h : G` with `f (h * x) = f h * f x` for
-  every `x`. They form a subgroup on which `f` restricts to a homomorphism, and this subgroup is
-  all of `G` exactly when `f` is multiplicative.
-* The *conjugation stabilizer* of `f` consists of the `g : G` with `f (g * x * g⁻¹) = f x` for
-  every `x`, that is, the stabilizer of `f` under conjugation. It normalizes the left
-  multipliers. Preserving every value of `f` is stronger than preserving its fibre over `1`: for
-  `f` a homomorphism, the conjugation stabilizer is the preimage of the centralizer of the image.
+* When $`f(1) = 1`, the _left multipliers_ of $`f` are the $`h : G` with
+  $`f(h \cdot x) = f(h) \cdot f(x)` for every $`x`. They form a subgroup on which $`f` restricts to
+  a homomorphism, and this subgroup is all of $`G` exactly when $`f` is multiplicative.
+* The _conjugation stabilizer_ of $`f` consists of the $`g : G` with
+  $`f(g \cdot x \cdot g^{-1}) = f(x)` for every $`x`, that is, the stabilizer of $`f` under
+  conjugation. It normalizes the left multipliers. Preserving every value of $`f` is stronger than
+  preserving its fibre over $`1`: for $`f` a homomorphism, the conjugation stabilizer is the
+  preimage of the centralizer of the image.
 
 These are the group-theoretic devices of Bass–Milnor–Serre's extension argument for Mennicke
 symbols: a value function defined through standard forms is first shown to be multiplicative on
@@ -31,27 +35,29 @@ exchange the two corners.
 
 ## Main definitions
 
-* `OneHom.leftMultipliers`: the subgroup of left multipliers of a map preserving `1`.
-* `OneHom.leftMultipliersHom`: the restriction of the map to its left multipliers, as a
+* {forward}`OneHom.leftMultipliers`: the subgroup of left multipliers of a map preserving $`1`.
+* {forward}`OneHom.leftMultipliersHom`: the restriction of the map to its left multipliers, as a
   homomorphism.
-* `Function.conjStabilizer`: the subgroup of elements whose conjugation preserves every value.
+* {forward}`Function.conjStabilizer`: the subgroup of elements whose conjugation preserves every
+  value.
 
 ## Main results
 
-* `OneHom.leftMultipliers_eq_top_iff`: the left multipliers are everything exactly when the map is
-  multiplicative.
-* `OneHom.conjStabilizer_le_normalizer_leftMultipliers`: the conjugation stabilizer normalizes the
-  left multipliers. More generally, by
-  `OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype`, conjugation by an element of the
-  conjugation stabilizer of `f` that normalizes a subgroup carries each left multiplier of the
-  restriction of `f` to that subgroup to another one.
-* `MonoidHom.conjStabilizer_eq_comap_centralizer`: for a homomorphism, the conjugation stabilizer
-  is the preimage of the centralizer of its range.
+* {forward}`OneHom.leftMultipliers_eq_top_iff`: the left multipliers are everything exactly when the
+  map is multiplicative.
+* {forward}`OneHom.conjStabilizer_le_normalizer_leftMultipliers`: the conjugation stabilizer
+  normalizes the left multipliers. More generally, by
+  {forward}`OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype`, conjugation by an element of the
+  conjugation stabilizer of $`f` that normalizes a subgroup carries each left multiplier of the
+  restriction of $`f` to that subgroup to another one.
+* {forward}`MonoidHom.conjStabilizer_eq_comap_centralizer`: for a homomorphism, the conjugation
+  stabilizer is the preimage of the centralizer of its range.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), §9.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), §9.
 -/
 
 public section
@@ -63,13 +69,14 @@ namespace OneHom
 variable (f : OneHom G C)
 
 variable {f} in
-/-- A map preserving `1` inverts the value at any element that splits it on the left. -/
+/-- A map preserving $`1` inverts the value at any element that splits it on the left. -/
 theorem map_inv_of_forall_map_mul {h : G} (hh : ∀ x, f (h * x) = f h * f x) :
     f h⁻¹ = (f h)⁻¹ :=
   eq_inv_of_mul_eq_one_right (by rw [← hh]; simp)
 
-/-- The left multipliers of a map `f` with `f 1 = 1`: the elements `h` such that
-`f (h * x) = f h * f x` for every `x`. They form a subgroup, on which `f` is a homomorphism. -/
+/-- The left multipliers of a map {lean}`f` with {lean}`f 1 = 1`: the elements $`h` such that
+$`f(h \cdot x) = f(h) \cdot f(x)` for every $`x`. They form a subgroup, on which {lean}`f` is a
+homomorphism. -/
 def leftMultipliers : Subgroup G where
   carrier := {h | ∀ x, f (h * x) = f h * f x}
   one_mem' x := by simp
@@ -85,18 +92,18 @@ theorem mem_leftMultipliers_iff {h : G} :
     h ∈ f.leftMultipliers ↔ ∀ x, f (h * x) = f h * f x :=
   Iff.rfl
 
-/-- A left multiplier of `f` splits `f` on the left. -/
+/-- A left multiplier of {lean}`f` splits {lean}`f` on the left. -/
 theorem map_mul_of_mem_leftMultipliers {h : G} (hh : h ∈ f.leftMultipliers) (x : G) :
     f (h * x) = f h * f x :=
   hh x
 
-/-- A map preserving `1` inverts the values of its left multipliers. -/
+/-- A map preserving $`1` inverts the values of its left multipliers. -/
 theorem map_inv_of_mem_leftMultipliers {h : G} (hh : h ∈ f.leftMultipliers) :
     f h⁻¹ = (f h)⁻¹ :=
   map_inv_of_forall_map_mul hh
 
 variable (f) in
-/-- The restriction of a map preserving `1` to its left multipliers, as a homomorphism. -/
+/-- The restriction of a map preserving $`1` to its left multipliers, as a homomorphism. -/
 def leftMultipliersHom : f.leftMultipliers →* C where
   toFun h := f h
   map_one' := by simp
@@ -106,7 +113,8 @@ def leftMultipliersHom : f.leftMultipliers →* C where
 theorem leftMultipliersHom_apply (h : f.leftMultipliers) : f.leftMultipliersHom h = f h :=
   (rfl)
 
-/-- The left multipliers of `f` are all of `G` exactly when `f` is multiplicative. -/
+/-- The left multipliers of {lean}`f` are all of {lean}`G` exactly when {lean}`f` is multiplicative.
+-/
 theorem leftMultipliers_eq_top_iff :
     f.leftMultipliers = ⊤ ↔ ∀ x y, f (x * y) = f x * f y := by
   simp [Subgroup.eq_top_iff', mem_leftMultipliers_iff]
@@ -126,9 +134,9 @@ namespace Function
 
 variable {D : Type*}
 
-/-- The conjugation stabilizer of a function `f` on a group: the elements `g` such that
-`f (g * x * g⁻¹) = f x` for every `x`. These preserve every value of `f` under conjugation, not only
-its fibre over `1`. -/
+/-- The conjugation stabilizer of a function {lean}`f` on a group: the elements $`g` such that
+$`f(g \cdot x \cdot g^{-1}) = f(x)` for every $`x`. These preserve every value of {lean}`f` under
+conjugation, not only its fibre over $`1`. -/
 def conjStabilizer (f : G → D) : Subgroup G where
   carrier := {g | ∀ x, f (g * x * g⁻¹) = f x}
   one_mem' x := by simp
@@ -145,18 +153,18 @@ theorem mem_conjStabilizer_iff {g : G} :
     g ∈ conjStabilizer f ↔ ∀ x, f (g * x * g⁻¹) = f x :=
   Iff.rfl
 
-/-- An element lies in the conjugation stabilizer of `f` exactly when `f` is invariant under its
-inner automorphism. -/
+/-- An element lies in the conjugation stabilizer of {lean}`f` exactly when {lean}`f` is invariant
+under its inner automorphism. -/
 theorem mem_conjStabilizer_iff_comp_conj {g : G} :
     g ∈ conjStabilizer f ↔ f ∘ MulAut.conj g = f := by
   simp [mem_conjStabilizer_iff, funext_iff]
 
-/-- Conjugation by an element of the conjugation stabilizer preserves the values of `f`. -/
+/-- Conjugation by an element of the conjugation stabilizer preserves the values of {lean}`f`. -/
 theorem map_conj_of_mem_conjStabilizer {g : G} (hg : g ∈ conjStabilizer f) (x : G) :
     f (g * x * g⁻¹) = f x :=
   hg x
 
-/-- The conjugation stabilizer is all of `G` exactly when `f` is a class function. -/
+/-- The conjugation stabilizer is all of {lean}`G` exactly when {lean}`f` is a class function. -/
 theorem conjStabilizer_eq_top_iff :
     conjStabilizer f = ⊤ ↔ ∀ g x, f (g * x * g⁻¹) = f x := by
   simp [Subgroup.eq_top_iff', mem_conjStabilizer_iff]
@@ -172,9 +180,10 @@ namespace OneHom
 
 open Function
 
-/-- **Conjugation by the conjugation stabilizer of `f` keeps left multipliers of a restriction
-of `f`**: if `g` normalizes a subgroup `K`, conjugation by `g` preserves every value of `f`, and
-`h` is a left multiplier of the restriction of `f` to `K`, then so is `g * h * g⁻¹`. -/
+/-- *Conjugation by the conjugation stabilizer of {lean}`f` keeps left multipliers of a restriction
+of {lean}`f`*: if {lean}`g` normalizes a subgroup {lean}`K`, conjugation by {lean}`g` preserves
+every value of {lean}`f`, and {lean}`h` is a left multiplier of the restriction of {lean}`f` to
+{lean}`K`, then so is $`g \cdot h \cdot g^{-1}`. -/
 theorem mul_mul_inv_mem_leftMultipliers_comp_subtype (f : OneHom G C) {K : Subgroup G} {g : G}
     (hK : g ∈ Subgroup.normalizer (K : Set G)) (hg : g ∈ conjStabilizer f) {h : K}
     (hh : h ∈ (f.comp K.subtype.toOneHom).leftMultipliers) :
@@ -189,13 +198,13 @@ theorem mul_mul_inv_mem_leftMultipliers_comp_subtype (f : OneHom G C) {K : Subgr
     _ = f h * f x := by rw [hg, key, hginv]
     _ = f (g * h * g⁻¹) * f x := by rw [hg]
 
-/-- An element of the top subgroup is a left multiplier of the restriction of `f` to `⊤` exactly
-when it is a left multiplier of `f`. -/
+/-- An element of the top subgroup is a left multiplier of the restriction of {lean}`f` to
+{lean}`(⊤ : Subgroup G)` exactly when it is a left multiplier of {lean}`f`. -/
 theorem mem_leftMultipliers_comp_subtype_top_iff (f : OneHom G C) {h : (⊤ : Subgroup G)} :
     h ∈ (f.comp (⊤ : Subgroup G).subtype.toOneHom).leftMultipliers ↔ (h : G) ∈ f.leftMultipliers :=
   ⟨fun hh x ↦ hh ⟨x, Subgroup.mem_top x⟩, fun hh x ↦ hh x⟩
 
-/-- The conjugation stabilizer of a map preserving `1` normalizes its left multipliers. -/
+/-- The conjugation stabilizer of a map preserving $`1` normalizes its left multipliers. -/
 theorem conjStabilizer_le_normalizer_leftMultipliers (f : OneHom G C) :
     conjStabilizer f ≤ Subgroup.normalizer (f.leftMultipliers : Set G) := by
   -- The forward direction is the case `K = ⊤` of
@@ -217,8 +226,8 @@ end OneHom
 
 namespace MonoidHom
 
-/-- For a homomorphism `φ`, conjugation by `g` preserves every value of `φ` exactly when `φ g`
-commutes with the range of `φ`. -/
+/-- For a homomorphism {lean}`φ`, conjugation by $`g` preserves every value of {lean}`φ` exactly
+when $`\varphi g` commutes with the range of {lean}`φ`. -/
 theorem conjStabilizer_eq_comap_centralizer (φ : G →* C) :
     Function.conjStabilizer φ = (Subgroup.centralizer (φ.range : Set C)).comap φ := by
   ext g

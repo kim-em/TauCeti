@@ -8,20 +8,25 @@ module
 public import TauCeti.GroupTheory.GroupExtension.Splitting
 public import TauCeti.GroupTheory.GroupExtension.Of.Surjective
 import TauCeti.GroupTheory.Complement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient extension and subgroup complements
 
-For a normal subgroup `N` of `G`, the quotient homomorphism gives an extension of `G ⧸ N`
-by `N`. Its splittings correspond bijectively to subgroup complements of `N`, without
+For a normal subgroup $`N` of $`G`, the quotient homomorphism gives an extension of $`G / N`
+by $`N`. Its splittings correspond bijectively to subgroup complements of $`N`, without
 finiteness or commutativity assumptions. The inverse construction uses Mathlib's
-`Subgroup.IsComplement'.QuotientMulEquiv`: a complement is isomorphic to the quotient,
+{name}`Subgroup.IsComplement'.QuotientMulEquiv`: a complement is isomorphic to the quotient,
 and its inverse inclusion is the required section homomorphism.
 
-Relabelling `G ⧸ N` as a complement `D` via `Subgroup.IsComplement'.QuotientMulEquiv` identifies
-the semidirect-product isomorphism `GroupExtension.Splitting.semidirectProductMulEquiv` of
-`h.quotientSplitting` with Mathlib's `SemidirectProduct.mulEquivSubgroup`
-(`Subgroup.IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup`).
+Relabelling $`G / N` as a complement $`D` via {name}`Subgroup.IsComplement'.QuotientMulEquiv`
+identifies the semidirect-product isomorphism
+{name}`GroupExtension.Splitting.semidirectProductMulEquiv` of the splitting
+{forward}`Subgroup.IsComplement'.quotientSplitting` of a complement with Mathlib's
+{name}`SemidirectProduct.mulEquivSubgroup`
+({forward}`Subgroup.IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup`).
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
 
-/-- The extension of `G ⧸ N` by `N` given by inclusion and the quotient homomorphism. -/
+/-- The extension of $`G / N` by {lean}`N` given by inclusion and the quotient homomorphism. -/
 def quotientExtension : GroupExtension N G (G ⧸ N) :=
   GroupExtension.ofMulEquivKer (QuotientGroup.mk'_surjective N)
     (MulEquiv.subgroupCongr (QuotientGroup.ker_mk' N).symm)
@@ -46,7 +51,7 @@ theorem quotientExtension_rightHom :
     N.quotientExtension.rightHom = QuotientGroup.mk' N := by
   rw [quotientExtension, GroupExtension.ofMulEquivKer_rightHom]
 
-/-- Conjugation on the kernel of `N.quotientExtension` is `MulAut.conjNormal`. -/
+/-- Conjugation on the kernel of {lean}`N.quotientExtension` is {name}`MulAut.conjNormal`. -/
 @[simp]
 theorem quotientExtension_conjAct : N.quotientExtension.conjAct = MulAut.conjNormal := by
   ext g n
@@ -77,8 +82,8 @@ theorem IsComplement'.quotientSplitting_mk (h : N.IsComplement' D) (d : D) :
     h.symm.QuotientMulEquiv_symm_apply d
   rw [← hd, MulEquiv.apply_symm_apply]
 
-/-- Evaluating the quotient splitting of a complement `D` of `N` at the coset of `g` returns the
-`D`-component of `g` in the complement decomposition. -/
+/-- Evaluating the quotient splitting of a complement {lean}`D` of {lean}`N` at the coset of
+{lean}`g` returns the {lean}`D`-component of {lean}`g` in the complement decomposition. -/
 theorem IsComplement'.quotientSplitting_mk_eq_coe_equiv_snd (h : N.IsComplement' D) (g : G) :
     h.quotientSplitting (g : G ⧸ N) = (h.equiv g).2 := by
   rw [quotientSplitting_apply, ← h.equiv_snd_eq_quotientMulEquiv]
@@ -90,8 +95,8 @@ theorem IsComplement'.range_quotientSplitting (h : N.IsComplement' D) :
   rw [quotientSplitting, MonoidHom.range_comp]
   simp [← MonoidHom.range_eq_map]
 
-/-- Conjugation by `h.quotientSplitting` transports the normalizer conjugation action of `D` on
-`N` across `h.symm.QuotientMulEquiv`. -/
+/-- Conjugation by {lean}`h.quotientSplitting` transports the normalizer conjugation action of
+{lean}`D` on {lean}`N` across {lean}`h.symm.QuotientMulEquiv`. -/
 theorem IsComplement'.quotientSplitting_conjAct (h : N.IsComplement' D) :
     h.quotientSplitting.conjAct =
       ((N.normalizerMonoidHom).comp (inclusion (N.normalizer_eq_top ▸ le_top))).comp
@@ -99,9 +104,9 @@ theorem IsComplement'.quotientSplitting_conjAct (h : N.IsComplement' D) :
   ext q n
   simp [IsComplement'.quotientSplitting_apply]
 
-/-- Relabelling `G ⧸ N` as `D` via `h.symm.QuotientMulEquiv` identifies the semidirect product
-associated to `h.quotientSplitting` with the external semidirect product `N ⋊ D` used by
-`SemidirectProduct.mulEquivSubgroup`. -/
+/-- Relabelling $`G / N` as {lean}`D` via {lean}`h.symm.QuotientMulEquiv` identifies the semidirect
+product associated to {lean}`h.quotientSplitting` with the external semidirect product
+$`N \rtimes D` used by {name}`SemidirectProduct.mulEquivSubgroup`. -/
 noncomputable def IsComplement'.quotientSplittingSemidirectProductMulEquiv
     (h : N.IsComplement' D) :
     N ⋊[h.quotientSplitting.conjAct] (G ⧸ N) ≃*
@@ -132,8 +137,9 @@ theorem IsComplement'.quotientSplittingSemidirectProductMulEquiv_symm_right (h :
     (h.quotientSplittingSemidirectProductMulEquiv.symm x).right = ((x.right : G) : G ⧸ N) :=
   h.symm.QuotientMulEquiv_symm_apply x.right
 
-/-- Transporting along `h.symm.QuotientMulEquiv` intertwines `SemidirectProduct.mulEquivSubgroup h`
-with `h.quotientSplitting.semidirectProductMulEquiv`. -/
+/-- Transporting along {lean}`h.symm.QuotientMulEquiv` intertwines
+{lean}`SemidirectProduct.mulEquivSubgroup h` with
+{lean}`h.quotientSplitting.semidirectProductMulEquiv`. -/
 @[simp]
 theorem IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup
     (h : N.IsComplement' D) :
@@ -142,8 +148,8 @@ theorem IsComplement'.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivS
   ext x
   simp [IsComplement'.quotientSplitting_apply]
 
-/-- Applying `h.quotientSplittingSemidirectProductMulEquiv` to the splitting decomposition of `g`
-recovers `(SemidirectProduct.mulEquivSubgroup h).symm g`. -/
+/-- Applying {lean}`h.quotientSplittingSemidirectProductMulEquiv` to the splitting decomposition of
+{lean}`g` recovers {lean}`(SemidirectProduct.mulEquivSubgroup h).symm g`. -/
 theorem IsComplement'.quotientSplittingSemidirectProductMulEquiv_semidirectProductMulEquiv_symm
     (h : N.IsComplement' D) (g : G) :
     h.quotientSplittingSemidirectProductMulEquiv
@@ -153,16 +159,17 @@ theorem IsComplement'.quotientSplittingSemidirectProductMulEquiv_semidirectProdu
   rw [← MulEquiv.trans_apply, h.quotientSplittingSemidirectProductMulEquiv_trans_mulEquivSubgroup,
     MulEquiv.apply_symm_apply]
 
-/-- In the ambient group, the right component of `(SemidirectProduct.mulEquivSubgroup h).symm g` is
-`h.quotientSplitting (g : G ⧸ N)`. -/
+/-- In the ambient group, the right component of
+{lean}`(SemidirectProduct.mulEquivSubgroup h).symm g` is {lean}`h.quotientSplitting (g : G ⧸ N)`. -/
 theorem IsComplement'.coe_mulEquivSubgroup_symm_right (h : N.IsComplement' D) (g : G) :
     (((SemidirectProduct.mulEquivSubgroup h).symm g).right : G) =
       h.quotientSplitting (g : G ⧸ N) := by
   rw [← h.quotientSplittingSemidirectProductMulEquiv_semidirectProductMulEquiv_symm]
   simp [IsComplement'.quotientSplitting_apply]
 
-/-- In the ambient group, the left component of `(SemidirectProduct.mulEquivSubgroup h).symm g` is
-`g * (h.quotientSplitting (g : G ⧸ N))⁻¹`. -/
+/-- In the ambient group, the left component of
+{lean}`(SemidirectProduct.mulEquivSubgroup h).symm g` is
+{lean}`g * (h.quotientSplitting (g : G ⧸ N))⁻¹`. -/
 theorem IsComplement'.coe_mulEquivSubgroup_symm_left (h : N.IsComplement' D) (g : G) :
     (((SemidirectProduct.mulEquivSubgroup h).symm g).left : G) =
       g * (h.quotientSplitting (g : G ⧸ N))⁻¹ := by
@@ -180,7 +187,7 @@ theorem isComplement'_range_quotientExtension (s : N.quotientExtension.Splitting
     N.IsComplement' s.toMonoidHom.range := by
   simpa only [Subgroup.quotientExtension_inl, Subgroup.range_subtype] using s.isComplement'_range
 
-/-- Applying the quotient map after a splitting of `N.quotientExtension` is the identity. -/
+/-- Applying the quotient map after a splitting of {lean}`N.quotientExtension` is the identity. -/
 @[simp]
 theorem mk_quotientExtension (s : N.quotientExtension.Splitting) (q : G ⧸ N) :
     (QuotientGroup.mk (s q) : G ⧸ N) = q := by
@@ -200,7 +207,7 @@ namespace GroupExtension.Section
 
 variable {G : Type*} [Group G] {N : Subgroup G} [N.Normal]
 
-/-- Applying the quotient map after a section of `N.quotientExtension` is the identity. -/
+/-- Applying the quotient map after a section of {lean}`N.quotientExtension` is the identity. -/
 @[simp]
 theorem mk_quotientExtension (σ : N.quotientExtension.Section) (q : G ⧸ N) :
     (QuotientGroup.mk (σ q) : G ⧸ N) = q := by

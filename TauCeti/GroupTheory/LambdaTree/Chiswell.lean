@@ -7,87 +7,107 @@ module
 
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import TauCeti.GroupTheory.LambdaTree.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chiswell's tree of a Lyndon length function
 
-Let `l : G → Λ` be a Lyndon length function, with Gromov products
-`c(g, f) = (l g + l f - l (g⁻¹ * f)) / 2`. Chiswell's construction attaches to `l` a `Λ`-metric
-space: the quotient `l.ChiswellTree` of the set of pairs `(g, a)` with `g : G` and `0 ≤ a ≤ l g`
-by the equivalence relation
+Let $`l : G \to \Lambda` be a Lyndon length function, with Gromov products
+$`c(g, f) = (l(g) + l(f) - l(g^{-1} \cdot f)) / 2`. Chiswell's construction attaches to $`l` a
+$`\Lambda`-metric space, {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l`: the quotient of
+the set of pairs $`(g, a)` with $`g : G` and $`0 \le a \le l g` by the equivalence relation
 
-`(g, a) ∼ (f, b)` if and only if `a = b ≤ c(g, f)`,
+$`(g, a) \sim (f, b)` if and only if $`a = b \le c(g, f)`,
 
 with the distance
 
-`d (g, a) (f, b) = a + b - 2 min (a, b, c(g, f))`.
+$`d((g, a), (f, b)) = a + b - 2\min(a, b, c(g, f))`.
 
-One thinks of the class of `(g, a)` as the point at distance `a` from the base point on a segment
-of length `l g` from the base point to its translate by `g`; the segments attached to `g` and `f`
-are glued along their initial parts of length `c(g, f)`. All pairs `(g, 0)` give the same point,
-the *root* (`ChiswellTree.root l`), the distance from the root to the class of `(g, a)` is `a`, and
-each `a ↦ (g, a)` is an isometric embedding of `[0, l g]`.
+One thinks of the class of $`(g, a)` as the point at distance $`a` from the base point on a segment
+of length $`l(g)` from the base point to its translate by $`g`; the segments attached to $`g` and
+$`f` are glued along their initial parts of length $`c(g, f)`. All pairs $`(g, 0)` give the same
+point, the _root_ ({forward}`TauCeti.LyndonLength.ChiswellTree.root` of $`l`), the distance from the
+root to the class of $`(g, a)` is $`a`, and each $`a \mapsto (g, a)` is an isometric embedding of
+$`[0, l(g)]`.
 
-Neither the carrier, the geodesic `Λ`-metric (`TauCeti.LyndonLength.isGeodesic_chiswellMetric`), nor
-the isometric `G`-action (`TauCeti.LyndonLength.isIsometricAction_chiswellMetric`) requires axiom
-(L4), since all comparisons with `c(g, f)` are stated for the doubled Gromov product
-`l g + l f - l (g⁻¹ * f)` in `Λ`. The space `l.ChiswellTree` is a `Λ`-tree, with based length
-function `l` at its root, if and only if the Gromov products of `l` lie in `Λ`
-(`TauCeti.LyndonLength.isTree_chiswellMetric_iff`).
+Neither the carrier, the geodesic $`\Lambda`-metric
+({forward}`TauCeti.LyndonLength.isGeodesic_chiswellMetric`), nor the isometric $`G`-action
+({forward}`TauCeti.LyndonLength.isIsometricAction_chiswellMetric`) requires axiom (L4), since all
+comparisons with $`c(g, f)` are stated for the doubled Gromov product
+$`l(g) + l(f) - l(g^{-1} \cdot f)` in $`\Lambda`. The space
+{forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` is a $`\Lambda`-tree, with based length
+function $`l` at its root, if and only if the Gromov products of $`l` lie in $`\Lambda`
+({forward}`TauCeti.LyndonLength.isTree_chiswellMetric_iff`).
 
-Moreover, for any isometric action of `G` on a `Λ`-tree `X` with a base point `x₀` whose based
-length function is `l`, there is a unique `G`-equivariant isometric embedding `l.chiswellEmbed` of
-`l.ChiswellTree` into `X` sending `ChiswellTree.root l` to `x₀`, with range the union of segments
-`⋃ g : G, [x₀, g • x₀]`. Combining Chiswell's construction with
-`TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff` shows that a group has a free `Λ`-valued
-Lyndon length function if and only if it acts freely on a `Λ`-tree
-(`TauCeti.LyndonLength.exists_isFree_iff`).
+Moreover, for any isometric action of $`G` on a $`\Lambda`-tree $`X` with a base point $`x_0` whose
+based length function is $`l`, there is a unique $`G`-equivariant isometric embedding
+{forward}`TauCeti.LyndonLength.chiswellEmbed` (for $`l`) of
+{forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` into $`X` sending
+{forward}`TauCeti.LyndonLength.ChiswellTree.root` of $`l` to $`x_0`, with range the union of
+segments $`\bigcup g : G, [x_0, g \cdot x_0]`. Combining Chiswell's construction with
+{name}`TauCeti.LambdaMetric.IsTree.isFree_basedLength_iff` shows that a group has a free
+$`\Lambda`-valued Lyndon length function if and only if it acts freely on a $`\Lambda`-tree
+({forward}`TauCeti.LyndonLength.exists_isFree_iff`).
 
 ## Main definitions
 
-* `TauCeti.LyndonLength.ChiswellTree l`: the quotient of `{(g, a) | 0 ≤ a ≤ l g}`, equipped with an
-  isometric `G`-action.
-* `TauCeti.LyndonLength.ChiswellTree.mk`: the class of `(g, a)`.
-* `TauCeti.LyndonLength.ChiswellTree.root`: the class of the pairs `(g, 0)`.
-* `TauCeti.LyndonLength.ChiswellTree.lift`: the function on the quotient induced by a function
-  of the pairs that is constant on classes (`ChiswellTree.lift_mk`, `ChiswellTree.lift_unique`).
-* `TauCeti.LyndonLength.chiswellMetric l`: the geodesic `Λ`-metric of the quotient.
-* `TauCeti.LyndonLength.chiswellEmbed`: the `G`-equivariant isometric embedding of
-  `l.ChiswellTree` onto `⋃ g : G, [x₀, g • x₀]` in any based `G`-`Λ`-tree realising `l`.
+* {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l`: the quotient of
+  $`\{(g, a) \mid 0 \le a \le l(g)\}`, equipped with an isometric $`G`-action.
+* {forward}`TauCeti.LyndonLength.ChiswellTree.mk`: the class of $`(g, a)`.
+* {forward}`TauCeti.LyndonLength.ChiswellTree.root`: the class of the pairs $`(g, 0)`.
+* {forward}`TauCeti.LyndonLength.ChiswellTree.lift`: the function on the quotient induced by a
+  function of the pairs that is constant on classes
+  ({forward (full := TauCeti.LyndonLength.ChiswellTree.lift_mk)}`ChiswellTree.lift_mk`,
+  {forward (full := TauCeti.LyndonLength.ChiswellTree.lift_unique)}`ChiswellTree.lift_unique`).
+* {forward}`TauCeti.LyndonLength.chiswellMetric` of $`l`: the geodesic $`\Lambda`-metric of the
+  quotient.
+* {forward}`TauCeti.LyndonLength.chiswellEmbed`: the $`G`-equivariant isometric embedding of
+  {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` onto $`\bigcup g : G, [x_0, g \cdot x_0]` in
+  any based $`G`-$`\Lambda`-tree realising $`l`.
 
 ## Main results
 
-* `TauCeti.LyndonLength.ChiswellTree.mk_eq_mk_iff`: the classes of `(g, a)` and `(f, b)` are equal
-  if and only if `a = b ≤ c(g, f)`.
-* `TauCeti.LyndonLength.chiswellMetric_mk_mk`,
-  `TauCeti.LyndonLength.chiswellMetric_mk_mk_of_coe_eq`: the distance between two classes.
-* `TauCeti.LyndonLength.chiswellMetric_root_mk`: the class of `(g, a)` is at distance `a` from the
-  root; in particular `g • root l`, the class of `(g, l g)`, is at distance `l g`
-  (`TauCeti.LyndonLength.chiswellMetric_root_smul`).
-* `TauCeti.LyndonLength.isGeodesic_chiswellMetric`: `l.chiswellMetric` is geodesic.
-* `TauCeti.LyndonLength.isIsometricAction_chiswellMetric`: `G` acts on `l.ChiswellTree` by
-  isometries (`TauCeti.LyndonLength.ChiswellTree.smul_mk_of_two_nsmul_le`,
-  `TauCeti.LyndonLength.ChiswellTree.smul_mk_of_lt`).
-* `TauCeti.LyndonLength.isTree_chiswellMetric`, `TauCeti.LyndonLength.isTree_chiswellMetric_iff`:
-  `l.chiswellMetric` is a `Λ`-tree if and only if the Gromov products of `l` lie in `Λ`.
-* `TauCeti.LyndonLength.basedLength_chiswellTree_root`: at `ChiswellTree.root l`, the based length
-  function of `l.ChiswellTree` is `l`.
-* `TauCeti.LyndonLength.isFreeAction_chiswellTree_iff`: when `l` satisfies (L4), the action of `G`
-  on `l.ChiswellTree` is free if and only if `l` is free.
-* `TauCeti.LyndonLength.chiswellEmbed_unique`, `TauCeti.LyndonLength.range_chiswellEmbed`:
-  uniqueness and range of the equivariant isometric embedding.
-* `TauCeti.LyndonLength.exists_basedLength_eq_iff`, `TauCeti.LyndonLength.exists_isFree_iff`:
-  Chiswell's characterisations of based and free `Λ`-valued Lyndon length functions.
-* For the zero length function the quotient is a point (a `Subsingleton` instance).
+* {forward}`TauCeti.LyndonLength.ChiswellTree.mk_eq_mk_iff`: the classes of $`(g, a)` and $`(f, b)`
+  are equal if and only if $`a = b \le c(g, f)`.
+* {forward}`TauCeti.LyndonLength.chiswellMetric_mk_mk`,
+  {forward}`TauCeti.LyndonLength.chiswellMetric_mk_mk_of_coe_eq`: the distance between two classes.
+* {forward}`TauCeti.LyndonLength.chiswellMetric_root_mk`: the class of $`(g, a)` is at distance $`a`
+  from the root; in particular $`g \cdot \operatorname{root}(l)`, the class of $`(g, l(g))`, is at
+  distance $`l(g)` ({forward}`TauCeti.LyndonLength.chiswellMetric_root_smul`).
+* {forward}`TauCeti.LyndonLength.isGeodesic_chiswellMetric`:
+  {forward}`TauCeti.LyndonLength.chiswellMetric` of $`l` is geodesic.
+* {forward}`TauCeti.LyndonLength.isIsometricAction_chiswellMetric`: $`G` acts on
+  {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` by isometries
+  ({forward}`TauCeti.LyndonLength.ChiswellTree.smul_mk_of_two_nsmul_le`,
+  {forward}`TauCeti.LyndonLength.ChiswellTree.smul_mk_of_lt`).
+* {forward}`TauCeti.LyndonLength.isTree_chiswellMetric`,
+  {forward}`TauCeti.LyndonLength.isTree_chiswellMetric_iff`:
+  {forward}`TauCeti.LyndonLength.chiswellMetric` of $`l` is a $`\Lambda`-tree if and only if the
+  Gromov products of $`l` lie in $`\Lambda`.
+* {forward}`TauCeti.LyndonLength.basedLength_chiswellTree_root`: at
+  {forward}`TauCeti.LyndonLength.ChiswellTree.root` of $`l`, the based length function of
+  {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` is $`l`.
+* {forward}`TauCeti.LyndonLength.isFreeAction_chiswellTree_iff`: when $`l` satisfies (L4), the
+  action of $`G` on {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` is free if and only if $`l`
+  is free.
+* {forward}`TauCeti.LyndonLength.chiswellEmbed_unique`,
+  {forward}`TauCeti.LyndonLength.range_chiswellEmbed`: uniqueness and range of the equivariant
+  isometric embedding.
+* {forward}`TauCeti.LyndonLength.exists_basedLength_eq_iff`,
+  {forward}`TauCeti.LyndonLength.exists_isFree_iff`: Chiswell's characterisations of based and free
+  $`\Lambda`-valued Lyndon length functions.
+* For the zero length function the quotient is a point (a {name}`Subsingleton` instance).
 
 ## References
 
-* I. Chiswell, *Abstract length functions in groups*, Math. Proc. Cambridge Philos. Soc. 80
+* I. Chiswell, _Abstract length functions in groups_, Math. Proc. Cambridge Philos. Soc. 80
   (1976), 451–463.
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §§2.2, 2.4, and 3.1.
-* R. C. Lyndon, *Length functions in groups*, Math. Scand. 12 (1963), 209–234.
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §§2.2, 2.4, and 3.1.
+* R. C. Lyndon, _Length functions in groups_, Math. Scand. 12 (1963), 209–234.
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Groups with free regular length
-  functions in `ℤⁿ`*, Trans. Amer. Math. Soc. 364 (2012), §2.1, Theorem 1.
+  functions in $`\mathbb{Z}^n`*, Trans. Amer. Math. Soc. 364 (2012), §2.1, Theorem 1.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §5 and §7.1, Theorem 23.
 -/
@@ -103,8 +123,8 @@ universe u v
 variable {G : Type u} {Λ : Type v} [Group G] [AddCommGroup Λ] [LinearOrder Λ]
   [IsOrderedAddMonoid Λ] (l : LyndonLength G Λ)
 
-/-- The distance of Chiswell's construction on pairs `(g, a)` with `0 ≤ a ≤ l g`, before passing
-to the quotient: `a + b - 2 min (a, b, c(g, f))`. -/
+/-- The distance of Chiswell's construction on pairs $`(g, a)` with $`0 \le a \le l g`, before
+passing to the quotient: $`a + b - 2\min(a, b, c(g, f))`. -/
 private def preDist (p q : (g : G) × Icc (0 : Λ) (l g)) : Λ :=
   p.2 + q.2 - min (2 • (p.2 : Λ)) (min (2 • (q.2 : Λ)) (l p.1 + l q.1 - l (p.1⁻¹ * q.1)))
 
@@ -120,8 +140,8 @@ private theorem preDist_comm (p q : (g : G) × Icc (0 : Λ) (l g)) :
   simp only [preDist, two_nsmul, this]
   grind
 
-/-- The pairs are `0`-hyperbolic with respect to the pairs `(g, 0)`, from which `(g, a)` is at
-distance `a`: this is the `0`-hyperbolicity of the Gromov products of `l`. -/
+/-- The pairs are $`0`-hyperbolic with respect to the pairs $`(g, 0)`, from which $`(g, a)` is at
+distance $`a`: this is the $`0`-hyperbolicity of the Gromov products of {lean}`l`. -/
 private theorem min_add_sub_preDist_le (p q r : (g : G) × Icc (0 : Λ) (l g)) :
     min ((p.2 : Λ) + q.2 - preDist l p q) ((q.2 : Λ) + r.2 - preDist l q r) ≤
       (p.2 : Λ) + r.2 - preDist l p r := by
@@ -148,8 +168,8 @@ private theorem preDist_eq_zero_iff {p q : (g : G) × Icc (0 : Λ) (l g)} :
   simp only [preDist, two_nsmul]
   grind
 
-/-- The equivalence relation of Chiswell's construction: `(g, a) ∼ (f, b)` when their distance
-vanishes, that is, when `a = b ≤ c(g, f)`. -/
+/-- The equivalence relation of Chiswell's construction: $`(g, a) \sim (f, b)` when their distance
+vanishes, that is, when $`a = b \le c(g, f)`. -/
 private def chiswellSetoid : Setoid ((g : G) × Icc (0 : Λ) (l g)) where
   r p q := preDist l p q = 0
   iseqv :=
@@ -159,11 +179,12 @@ private def chiswellSetoid : Setoid ((g : G) × Icc (0 : Λ) (l g)) where
         grind [preDist_triangle l p q r, preDist_triangle l p r p, preDist_self l p,
           preDist_comm l p r] }
 
-/-- Chiswell's tree of a Lyndon length function `l : G → Λ`: the quotient of the set of pairs
-`(g, a)` with `0 ≤ a ≤ l g` by the relation `(g, a) ∼ (f, b)` if and only if `a = b ≤ c(g, f)`,
-where `c` is the Gromov product. With `TauCeti.LyndonLength.chiswellMetric` it is a `Λ`-metric
-space, and a `Λ`-tree when the Gromov products of `l` lie in `Λ`
-(`TauCeti.LyndonLength.isTree_chiswellMetric`). -/
+/-- Chiswell's tree of a Lyndon length function $`l : G \to \Lambda`: the quotient of the set of
+pairs $`(g, a)` with $`0 \le a \le l g` by the relation $`(g, a) \sim (f, b)` if and only if
+$`a = b \le c(g, f)`, where $`c` is the Gromov product. With
+{forward}`TauCeti.LyndonLength.chiswellMetric` it is a {lean}`Λ`-metric space, and a {lean}`Λ`-tree
+when the Gromov products of {lean}`l` lie in {lean}`Λ`
+({forward}`TauCeti.LyndonLength.isTree_chiswellMetric`). -/
 def ChiswellTree : Type _ :=
   Quotient (chiswellSetoid l)
 
@@ -171,7 +192,7 @@ namespace ChiswellTree
 
 variable {l}
 
-/-- The class of the pair `(g, a)`, for `0 ≤ a ≤ l g`, in Chiswell's tree. -/
+/-- The class of the pair $`(g, a)`, for $`0 \le a \le l g`, in Chiswell's tree. -/
 def mk (g : G) (a : Icc (0 : Λ) (l g)) : l.ChiswellTree :=
   Quotient.mk (chiswellSetoid l) ⟨g, a⟩
 
@@ -179,13 +200,13 @@ private theorem mk_eq_quotientMk (g : G) (a : Icc (0 : Λ) (l g)) :
     mk g a = (Quotient.mk (chiswellSetoid l) ⟨g, a⟩ : l.ChiswellTree) :=
   (rfl)
 
-/-- Every point of Chiswell's tree is the class of a pair `(g, a)`. -/
+/-- Every point of Chiswell's tree is the class of a pair $`(g, a)`. -/
 @[elab_as_elim, induction_eliminator]
 protected theorem ind {motive : l.ChiswellTree → Prop} (mk : ∀ g a, motive (mk g a))
     (x : l.ChiswellTree) : motive x :=
   Quotient.ind (fun p => mk p.1 p.2) x
 
-/-- The classes of `(g, a)` and `(f, b)` are equal if and only if `a = b ≤ c(g, f)`. -/
+/-- The classes of $`(g, a)` and $`(f, b)` are equal if and only if $`a = b \le c(g, f)`. -/
 theorem mk_eq_mk_iff {g f : G} {a : Icc (0 : Λ) (l g)} {b : Icc (0 : Λ) (l f)} :
     mk g a = mk f b ↔
       (a : Λ) = b ∧ ((a : Λ) : DivisibleHull Λ) ≤ l.gromovProduct g f := by
@@ -196,8 +217,8 @@ section lift
 
 variable {β : Sort*}
 
-/-- A function of the pairs `(g, a)` taking the same value on `(g, a)` and `(f, b)` whenever
-`a = b ≤ c(g, f)` descends to a function on Chiswell's tree. -/
+/-- A function of the pairs $`(g, a)` taking the same value on $`(g, a)` and $`(f, b)` whenever
+$`a = b \le c(g, f)` descends to a function on Chiswell's tree. -/
 def lift (φ : ∀ g : G, Icc (0 : Λ) (l g) → β)
     (hφ : ∀ ⦃g f : G⦄ ⦃a : Icc (0 : Λ) (l g)⦄ ⦃b : Icc (0 : Λ) (l f)⦄, (a : Λ) = b →
       ((a : Λ) : DivisibleHull Λ) ≤ l.gromovProduct g f → φ g a = φ f b) :
@@ -205,15 +226,15 @@ def lift (φ : ∀ g : G, Icc (0 : Λ) (l g) → β)
   Quotient.lift (fun p => φ p.1 p.2) fun _ _ h =>
     (mk_eq_mk_iff.1 (Quotient.sound h)).elim (hφ · ·)
 
-/-- The function induced by `φ` on Chiswell's tree takes the value `φ g a` at the class
-of `(g, a)`. -/
+/-- The function induced by {lean}`φ` on Chiswell's tree takes the value {lean}`φ g a` at the class
+of $`(g, a)`. -/
 @[simp]
 theorem lift_mk (φ : ∀ g : G, Icc (0 : Λ) (l g) → β) (hφ) (g : G) (a : Icc (0 : Λ) (l g)) :
     lift φ hφ (mk g a) = φ g a :=
   (rfl)
 
-/-- A function on Chiswell's tree taking the value `φ g a` at the class of each pair `(g, a)` is
-the function induced by `φ`. -/
+/-- A function on Chiswell's tree taking the value $`\varphi g a` at the class of each pair
+$`(g, a)` is the function induced by {lean}`φ`. -/
 theorem lift_unique {φ : ∀ g : G, Icc (0 : Λ) (l g) → β} (hφ) {ψ : l.ChiswellTree → β}
     (hψ : ∀ g a, ψ (mk g a) = φ g a) : ψ = lift φ hφ :=
   funext fun x => by induction x with | mk g a => exact hψ g a
@@ -221,14 +242,14 @@ theorem lift_unique {φ : ∀ g : G, Icc (0 : Λ) (l g) → β} (hφ) {ψ : l.Ch
 end lift
 
 variable (l) in
-/-- The root of Chiswell's tree: the common class of the pairs `(g, 0)`. -/
+/-- The root of Chiswell's tree: the common class of the pairs $`(g, 0)`. -/
 def root : l.ChiswellTree :=
   mk 1 ⟨0, le_rfl, apply_nonneg l 1⟩
 
 instance : Inhabited l.ChiswellTree :=
   ⟨root l⟩
 
-/-- All pairs `(g, 0)` have the same class, the root. -/
+/-- All pairs $`(g, 0)` have the same class, the root. -/
 @[simp]
 theorem mk_zero (g : G) (h : (0 : Λ) ∈ Icc 0 (l g)) : mk g ⟨0, h⟩ = root l :=
   mk_eq_mk_iff.2 ⟨rfl, by simp⟩
@@ -248,9 +269,9 @@ end ChiswellTree
 
 open ChiswellTree
 
-/-- The `Λ`-metric of Chiswell's tree: the distance between the classes of `(g, a)` and `(f, b)`
-is `a + b - 2 min (a, b, c(g, f))`, where `c` is the Gromov product
-(`TauCeti.LyndonLength.chiswellMetric_mk_mk`). -/
+/-- The {lean}`Λ`-metric of Chiswell's tree: the distance between the classes of $`(g, a)` and
+$`(f, b)` is $`a + b - 2\min(a, b, c(g, f))`, where $`c` is the Gromov product
+({forward}`TauCeti.LyndonLength.chiswellMetric_mk_mk`). -/
 def chiswellMetric : LambdaMetric Λ l.ChiswellTree where
   toFun := Quotient.lift₂ (preDist l) fun p q p' q' (hp : preDist l p p' = 0)
       (hq : preDist l q q' = 0) => by
@@ -261,15 +282,15 @@ def chiswellMetric : LambdaMetric Λ l.ChiswellTree where
   triangle' x y z := Quotient.inductionOn₃ x y z (preDist_triangle l)
   eq_of_eq_zero' {x y} := Quotient.inductionOn₂ x y fun _ _ h => Quotient.sound h
 
-/-- The distance between the classes of `(g, a)` and `(f, b)` in Chiswell's tree is
-`a + b - 2 min (a, b, c(g, f))`; here twice the minimum is written out in `Λ`. -/
+/-- The distance between the classes of $`(g, a)` and $`(f, b)` in Chiswell's tree is
+$`a + b - 2\min(a, b, c(g, f))`; here twice the minimum is written out in {lean}`Λ`. -/
 theorem chiswellMetric_mk_mk (g f : G) (a : Icc (0 : Λ) (l g)) (b : Icc (0 : Λ) (l f)) :
     l.chiswellMetric (ChiswellTree.mk g a) (ChiswellTree.mk f b) =
       a + b - min (2 • (a : Λ)) (min (2 • (b : Λ)) (l g + l f - l (g⁻¹ * f))) :=
   (rfl)
 
-/-- The distance between the classes of `(g, a)` and `(f, b)` in Chiswell's tree is
-`a + b - 2 min (a, b, c)` when the Gromov product `c = c(g, f)` lies in `Λ`. -/
+/-- The distance between the classes of $`(g, a)` and $`(f, b)` in Chiswell's tree is
+$`a + b - 2\min(a, b, c)` when the Gromov product $`c = c(g, f)` lies in {lean}`Λ`. -/
 theorem chiswellMetric_mk_mk_of_coe_eq {g f : G} (a : Icc (0 : Λ) (l g)) (b : Icc (0 : Λ) (l f))
     {c : Λ} (hc : (c : DivisibleHull Λ) = l.gromovProduct g f) :
     l.chiswellMetric (ChiswellTree.mk g a) (ChiswellTree.mk f b) =
@@ -279,7 +300,7 @@ theorem chiswellMetric_mk_mk_of_coe_eq {g f : G} (a : Icc (0 : Λ) (l g)) (b : I
   simp only [two_nsmul]
   grind
 
-/-- The class of `(g, a)` is at distance `a` from the root of Chiswell's tree. -/
+/-- The class of $`(g, a)` is at distance {lean}`a` from the root of Chiswell's tree. -/
 @[simp]
 theorem chiswellMetric_root_mk (g : G) (a : Icc (0 : Λ) (l g)) :
     l.chiswellMetric (root l) (ChiswellTree.mk g a) = a := by
@@ -287,14 +308,15 @@ theorem chiswellMetric_root_mk (g : G) (a : Icc (0 : Λ) (l g)) :
   simp only [root, chiswellMetric_mk_mk, map_one_eq_zero, inv_one, one_mul, two_nsmul]
   grind
 
-/-- Along the pairs `(g, a)` with `g` fixed, the distance in Chiswell's tree is `|a - b|`. -/
+/-- Along the pairs $`(g, a)` with {lean}`g` fixed, the distance in Chiswell's tree is $`|a - b|`.
+-/
 @[simp]
 theorem chiswellMetric_mk_mk_self (g : G) (a b : Icc (0 : Λ) (l g)) :
     l.chiswellMetric (ChiswellTree.mk g a) (ChiswellTree.mk g b) = |(a : Λ) - b| := by
   simp only [chiswellMetric_mk_mk, inv_mul_cancel, map_one_eq_zero, sub_zero, two_nsmul]
   grind [a.property.2, b.property.2]
 
-/-! ### Isometric group action on `l.ChiswellTree` -/
+/-! ### Isometric group action on {forward}`TauCeti.LyndonLength.ChiswellTree` of $`l` -/
 
 private theorem doubleGromov_comm (g f : G) :
     l g + l f - l (g⁻¹ * f) = l f + l g - l (f⁻¹ * g) :=
@@ -327,7 +349,7 @@ private theorem add_sub_mem_Icc_of_lt {k g : G} {a : Icc (0 : Λ) (l g)}
   ⟨by have := map_le_map_add_map_mul l k g; rw [two_nsmul] at h; grind,
     by have := a.property.2; grind⟩
 
-/-- The pair `(h, l h)` representing `h • root l`. -/
+/-- The pair {lean}`(h, l h)` representing {lean}`h • root l`. -/
 private def vertexPair (h : G) : (g : G) × Icc (0 : Λ) (l g) :=
   ⟨h, ⟨l h, apply_nonneg l h, le_rfl⟩⟩
 
@@ -343,8 +365,8 @@ private theorem preDist_vertexPair_one (p : (g : G) × Icc (0 : Λ) (l g)) :
   rw [preDist_vertexPair_left]
   simp [nsmul_nonneg p.2.property.1 2]
 
-/-- Two pairs represent the same point of `l.ChiswellTree` if and only if they have the same
-distance to `vertexPair l h` for every `h : G`. -/
+/-- Two pairs represent the same point of {lean}`l.ChiswellTree` if and only if they have the same
+distance to {name}`vertexPair` of $`l` and $`h` for every $`h : G`. -/
 private theorem preDist_eq_zero_iff_forall_vertexPair {p q : (g : G) × Icc (0 : Λ) (l g)} :
     preDist l p q = 0 ↔
       ∀ h : G, preDist l (vertexPair l h) p = preDist l (vertexPair l h) q := by
@@ -359,15 +381,16 @@ private theorem preDist_eq_zero_iff_forall_vertexPair {p q : (g : G) × Icc (0 :
       min_eq_left (nsmul_le_nsmul_right q.2.property.2 2), doubleGromov_comm l q.1 p.1] at hq
     grind
 
-/-- Left multiplication by `k : G` on pairs `(g, a)`: along the triangle `1, k, k * g`, the first
-`c(k⁻¹, g)` of `[k, k * g]` folds onto `[k, 1]` and the remainder runs along `[1, k * g]`. -/
+/-- Left multiplication by $`k : G` on pairs $`(g, a)`: along the triangle $`1, k, k \cdot g`, the
+first $`c(k^{-1}, g)` of $`[k, k \cdot g]` folds onto $`[k, 1]` and the remainder runs along
+$`[1, k \cdot g]`. -/
 private def smulPair (k : G) (p : (g : G) × Icc (0 : Λ) (l g)) : (g : G) × Icc (0 : Λ) (l g) :=
   if h : 2 • (p.2 : Λ) ≤ l k + l p.1 - l (k * p.1) then
     ⟨k, ⟨l k - p.2, sub_mem_Icc_of_two_nsmul_le l h⟩⟩
   else
     ⟨k * p.1, ⟨(p.2 : Λ) + l (k * p.1) - l p.1, add_sub_mem_Icc_of_lt l (lt_of_not_ge h)⟩⟩
 
-/-- Equivariance of distances from vertices: `d(h, k • p) = d(k⁻¹ * h, p)` on pairs. -/
+/-- Equivariance of distances from vertices: $`d(h, k \cdot p) = d(k^{-1} \cdot h, p)` on pairs. -/
 private theorem preDist_vertexPair_smulPair (k h : G) (p : (g : G) × Icc (0 : Λ) (l g)) :
     preDist l (vertexPair l h) (smulPair l k p) = preDist l (vertexPair l (k⁻¹ * h)) p := by
   set g := p.1
@@ -404,7 +427,7 @@ namespace ChiswellTree
 
 variable {l}
 
-/-- Left multiplication by `G` on `l.ChiswellTree`. -/
+/-- Left multiplication by {lean}`G` on {lean}`l.ChiswellTree`. -/
 protected def smul (k : G) (x : l.ChiswellTree) : l.ChiswellTree :=
   Quotient.map (smulPair l k) (fun _ _ => smulPair_congr l k) x
 
@@ -426,23 +449,24 @@ instance instMulAction : MulAction G l.ChiswellTree where
     rw [preDist_vertexPair_smulPair, preDist_vertexPair_smulPair, preDist_vertexPair_smulPair,
       mul_inv_rev, mul_assoc]
 
-/-- Left multiplication by `k : G` on the class of `(g, a)` in the initial branch
-`2 • a ≤ l k + l g - l (k * g)`, which folds onto `[0, l k]` toward `k`. -/
+/-- Left multiplication by $`k : G` on the class of $`(g, a)` in the initial branch
+{lean}`2 • a ≤ l k + l g - l (k * g)`, which folds onto {lean}`[0, l k]` toward {lean}`k`. -/
 @[simp]
 theorem smul_mk_of_two_nsmul_le {k g : G} {a : Icc (0 : Λ) (l g)}
     (h : 2 • (a : Λ) ≤ l k + l g - l (k * g)) :
     k • mk g a = mk k ⟨l k - (a : Λ), by exact sub_mem_Icc_of_two_nsmul_le l h⟩ := by
   rw [smul_mk_eq_quotientMk, smulPair, dite_eq_left h, ← mk_eq_quotientMk]
 
-/-- Left multiplication by `k : G` on the class of `(g, a)` beyond the branch point,
-`l k + l g - l (k * g) < 2 • a`, which runs along `[0, l (k * g)]` toward `k * g`. -/
+/-- Left multiplication by $`k : G` on the class of $`(g, a)` beyond the branch point,
+{lean}`l k + l g - l (k * g) < 2 • a`, which runs along {lean}`[0, l (k * g)]` toward $`k \cdot g`.
+-/
 @[simp]
 theorem smul_mk_of_lt {k g : G} {a : Icc (0 : Λ) (l g)}
     (h : l k + l g - l (k * g) < 2 • (a : Λ)) :
     k • mk g a = mk (k * g) ⟨(a : Λ) + l (k * g) - l g, by exact add_sub_mem_Icc_of_lt l h⟩ := by
   rw [smul_mk_eq_quotientMk, smulPair, dite_eq_right h.not_ge, ← mk_eq_quotientMk]
 
-/-- Acting by `g : G` sends the root of Chiswell's tree to the class of `(g, l g)`. -/
+/-- Acting by $`g : G` sends the root of Chiswell's tree to the class of {lean}`(g, l g)`. -/
 theorem smul_root (g : G) :
     g • root l = mk g ⟨l g, apply_nonneg l g, le_rfl⟩ := by
   rw [root, smul_mk_of_two_nsmul_le (by simp)]
@@ -450,7 +474,8 @@ theorem smul_root (g : G) :
 
 end ChiswellTree
 
-/-- The distance between the root and its translate by `g` in Chiswell's tree is `l g`. -/
+/-- The distance between the root and its translate by {lean}`g` in Chiswell's tree is {lean}`l g`.
+-/
 @[simp]
 theorem chiswellMetric_root_smul (g : G) :
     l.chiswellMetric (root l) (g • root l) = l g := by
@@ -487,7 +512,7 @@ private theorem preDist_smulPair (k : G) (p q : (g : G) × Icc (0 : Λ) (l g)) :
   · simp only [preDist, two_nsmul] at hp hq ⊢
     grind
 
-/-- `G` acts on `l.ChiswellTree` by isometries of `l.chiswellMetric`. -/
+/-- {lean}`G` acts on {lean}`l.ChiswellTree` by isometries of {lean}`l.chiswellMetric`. -/
 theorem isIsometricAction_chiswellMetric : l.chiswellMetric.IsIsometricAction G :=
   l.chiswellMetric.isIsometricAction_iff.2 fun k x y => by
     induction x with | mk g a =>
@@ -495,10 +520,10 @@ theorem isIsometricAction_chiswellMetric : l.chiswellMetric.IsIsometricAction G 
     rw [smul_mk_eq_quotientMk, smul_mk_eq_quotientMk, mk_eq_quotientMk, mk_eq_quotientMk]
     exact preDist_smulPair l k ⟨g, a⟩ ⟨f, b⟩
 
-/-! ### Geodesicity and the `Λ`-tree property -/
+/-! ### Geodesicity and the $`\Lambda`-tree property -/
 
-/-- Chiswell's tree is `0`-hyperbolic with respect to its root, because the Gromov products of
-the length function are `0`-hyperbolic. -/
+/-- Chiswell's tree is $`0`-hyperbolic with respect to its root, because the Gromov products of
+the length function are $`0`-hyperbolic. -/
 private theorem min_chiswellMetric_root_le (x y z : l.ChiswellTree) :
     min (l.chiswellMetric (root l) x + l.chiswellMetric (root l) y - l.chiswellMetric x y)
         (l.chiswellMetric (root l) y + l.chiswellMetric (root l) z - l.chiswellMetric y z) ≤
@@ -509,8 +534,8 @@ private theorem min_chiswellMetric_root_le (x y z : l.ChiswellTree) :
   simp only [chiswellMetric_root_mk, chiswellMetric_mk_mk]
   simpa only [preDist] using min_add_sub_preDist_le l ⟨g, a⟩ ⟨f, b⟩ ⟨h, c⟩
 
-/-- The Gromov products of Chiswell's tree based at its root lie in `Λ` when those of the length
-function do. -/
+/-- The Gromov products of Chiswell's tree based at its root lie in {lean}`Λ` when those of the
+length function do. -/
 private theorem even_chiswellMetric_root
     (hl : ∀ g f, ∃ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f) (x y : l.ChiswellTree) :
     Even (l.chiswellMetric (root l) x + l.chiswellMetric (root l) y - l.chiswellMetric x y) := by
@@ -522,7 +547,8 @@ private theorem even_chiswellMetric_root
     two_nsmul]
   grind
 
-/-- The ray `r ↦ mk g (projIcc 0 (l g) _ r)` into Chiswell's tree. -/
+/-- The ray $`r \mapsto \operatorname{mk}(g, \operatorname{projIcc}(0, l(g), r))` into Chiswell's
+tree. -/
 private def chiswellRay (g : G) (r : Λ) : l.ChiswellTree :=
   ChiswellTree.mk g (projIcc 0 (l g) (apply_nonneg l g) r)
 
@@ -536,8 +562,8 @@ private theorem chiswellMetric_chiswellRay_self (g : G) {a b : Λ} (ha : a ∈ I
   rw [chiswellRay, chiswellRay, chiswellMetric_mk_mk_self, projIcc_of_mem _ ha,
     projIcc_of_mem _ hb]
 
-/-- The classes of `(g, s)` and `(g, t)` with `s ≤ t` are joined by a segment of Chiswell's tree,
-the image of `[s, t]`. -/
+/-- The classes of $`(g, s)` and $`(g, t)` with $`s \le t` are joined by a segment of Chiswell's
+tree, the image of $`[s, t]`. -/
 private theorem exists_isSegment_mk (g : G) {s t : Icc (0 : Λ) (l g)} (hst : s ≤ t) :
     ∃ σ, l.chiswellMetric.IsSegment σ (ChiswellTree.mk g s) (ChiswellTree.mk g t) := by
   refine ⟨_, isSegment_iff_exists_Icc.2 ⟨s, t, chiswellRay l g, hst,
@@ -597,7 +623,7 @@ private theorem exists_isSegment_mk_of_lt {g f : G} {s : Icc (0 : Λ) (l g)}
       have hdiff : (a - s + D) - (b - s + D) = a - b := by grind
       rw [hdiff, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 hab)]
 
-/-- Chiswell's metric `l.chiswellMetric` is geodesic (without assuming axiom (L4)). -/
+/-- Chiswell's metric {lean}`l.chiswellMetric` is geodesic (without assuming axiom (L4)). -/
 theorem isGeodesic_chiswellMetric : l.chiswellMetric.IsGeodesic := by
   refine isGeodesic_iff.2 fun x y => ?_
   induction x with | mk g s
@@ -622,16 +648,16 @@ theorem isGeodesic_chiswellMetric : l.chiswellMetric.IsGeodesic := by
     exact l.exists_isSegment_mk_self g s _
   exact exists_isSegment_mk_of_lt l (lt_of_not_ge hsD) (lt_of_not_ge htD)
 
-/-- **Chiswell's theorem**, the metric part: the tree of a Lyndon length function whose Gromov
-products lie in `Λ`, axiom (L4), is a `Λ`-tree. -/
+/-- *Chiswell's theorem*, the metric part: the tree of a Lyndon length function whose Gromov
+products lie in {lean}`Λ`, axiom (L4), is a {lean}`Λ`-tree. -/
 theorem isTree_chiswellMetric
     (hl : ∀ g f, ∃ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f) :
     l.chiswellMetric.IsTree :=
   l.isGeodesic_chiswellMetric.isTree (root l) (l.even_chiswellMetric_root hl)
     l.min_chiswellMetric_root_le
 
-/-- At `ChiswellTree.root l`, the based length function of any `Λ`-tree and isometric action
-witnesses on `l.ChiswellTree` is `l` itself. -/
+/-- At {lean}`ChiswellTree.root l`, the based length function of any {lean}`Λ`-tree and isometric
+action witnesses on {lean}`l.ChiswellTree` is {lean}`l` itself. -/
 @[simp]
 theorem basedLength_chiswellTree_root {hd : l.chiswellMetric.IsTree}
     {hG : l.chiswellMetric.IsIsometricAction G} :
@@ -639,8 +665,8 @@ theorem basedLength_chiswellTree_root {hd : l.chiswellMetric.IsTree}
   ext g
   simp
 
-/-- `l.chiswellMetric` makes `l.ChiswellTree` a `Λ`-tree if and only if the Gromov products of `l`
-lie in `Λ`. -/
+/-- {lean}`l.chiswellMetric` makes {lean}`l.ChiswellTree` a {lean}`Λ`-tree if and only if the Gromov
+products of {lean}`l` lie in {lean}`Λ`. -/
 theorem isTree_chiswellMetric_iff :
     l.chiswellMetric.IsTree ↔
       ∀ g f : G, ∃ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f :=
@@ -649,8 +675,8 @@ theorem isTree_chiswellMetric_iff :
         hd.exists_coe_eq_gromovProduct_basedLength l.isIsometricAction_chiswellMetric (root l),
     l.isTree_chiswellMetric⟩
 
-/-- When `l` satisfies (L4), the action of `G` on `l.ChiswellTree` is free if and only if `l` is a
-free Lyndon length function. -/
+/-- When {lean}`l` satisfies (L4), the action of {lean}`G` on {lean}`l.ChiswellTree` is free if and
+only if {lean}`l` is a free Lyndon length function. -/
 theorem isFreeAction_chiswellTree_iff
     (hl : ∀ g f : G, ∃ c : Λ, (c : DivisibleHull Λ) = l.gromovProduct g f) :
     LambdaMetric.IsFreeAction G l.ChiswellTree ↔ l.IsFree := by
@@ -699,9 +725,10 @@ private theorem embedPair_vertexPair (h : G) :
   rw [dist_embedPair]
   simp [vertexPair, ← hlen]
 
-/-- For any isometric action of `G` on a `Λ`-tree `X` with base point `x₀` whose based length
-function is `l`, `l.ChiswellTree` embeds `G`-equivariantly and isometrically into `X`, sending
-`ChiswellTree.root l` to `x₀` and having range `⋃ g : G, [x₀, g • x₀]`. -/
+/-- For any isometric action of {lean}`G` on a {lean}`Λ`-tree {lean}`X` with base point {lean}`x₀`
+whose based length function is {lean}`l`, {lean}`l.ChiswellTree` embeds {lean}`G`-equivariantly and
+isometrically into {lean}`X`, sending {lean}`ChiswellTree.root l` to {lean}`x₀` and having range
+$`\bigcup g : G, [x_0, g \cdot x_0]`. -/
 noncomputable def chiswellEmbed : l.ChiswellTree → X :=
   Quotient.lift (embedPair hd hG x₀ hlen) fun p q hpq =>
     d.eq_zero_iff.1 <| (dist_embedPair_embedPair hd hG x₀ hlen p q).trans hpq
@@ -751,13 +778,14 @@ theorem chiswellEmbed_smul (k : G) (x : l.ChiswellTree) :
       (embedPair_mem_segment hd hG x₀ hlen q)
   exact (hd.eq_of_mem_segment_of_dist_eq hmem (embedPair_mem_segment hd hG x₀ hlen q) h₁).symm
 
-/-- The image of `ChiswellTree.mk g a` under `chiswellEmbed` lies on the segment `[x₀, g • x₀]`. -/
+/-- The image of {lean}`ChiswellTree.mk g a` under {name}`chiswellEmbed` lies on the segment
+$`[x_0, g \cdot x_0]`. -/
 theorem chiswellEmbed_mk_mem_segment (g : G) (a : Icc (0 : Λ) (l g)) :
     chiswellEmbed hd hG x₀ hlen (ChiswellTree.mk g a) ∈ hd.segment x₀ (g • x₀) :=
   embedPair_mem_segment hd hG x₀ hlen ⟨g, a⟩
 
-/-- `chiswellEmbed` is the unique `G`-equivariant isometric map `l.ChiswellTree → X` sending
-`ChiswellTree.root l` to `x₀`. -/
+/-- {name}`chiswellEmbed` is the unique {lean}`G`-equivariant isometric map
+{lean}`l.ChiswellTree → X` sending {lean}`ChiswellTree.root l` to {lean}`x₀`. -/
 theorem chiswellEmbed_unique {f : l.ChiswellTree → X}
     (hf_dist : ∀ x y : l.ChiswellTree, d (f x) (f y) = l.chiswellMetric x y)
     (hf_root : f (root l) = x₀)
@@ -779,7 +807,8 @@ theorem chiswellEmbed_unique {f : l.ChiswellTree → X}
   rw [chiswellEmbed_root, chiswellMetric_root_mk] at hemb
   exact hfx₀.trans hemb.symm
 
-/-- The range of `chiswellEmbed` is the union of the segments `[x₀, g • x₀]` in `X`. -/
+/-- The range of {name}`chiswellEmbed` is the union of the segments $`[x_0, g \cdot x_0]` in
+{lean}`X`. -/
 theorem range_chiswellEmbed :
     range (chiswellEmbed hd hG x₀ hlen) = ⋃ g : G, hd.segment x₀ (g • x₀) := by
   refine Set.ext fun u => ?_
@@ -799,9 +828,9 @@ theorem range_chiswellEmbed :
 
 end Embed
 
-/-- Chiswell's theorem on based length functions: a Lyndon length function `l : LyndonLength G Λ` is
-the based length function of an isometric action of `G` on a `Λ`-tree if and only if its Gromov
-products lie in `Λ` (axiom (L4)). -/
+/-- Chiswell's theorem on based length functions: a Lyndon length function
+{lean}`l : LyndonLength G Λ` is the based length function of an isometric action of {lean}`G` on a
+{lean}`Λ`-tree if and only if its Gromov products lie in {lean}`Λ` (axiom (L4)). -/
 theorem exists_basedLength_eq_iff :
     (∃ (X : Type (max u v)) (_ : MulAction G X) (d : LambdaMetric Λ X) (hd : d.IsTree)
       (hG : d.IsIsometricAction G) (x : X), hd.basedLength hG x = l) ↔
@@ -810,8 +839,8 @@ theorem exists_basedLength_eq_iff :
     fun hl => ⟨l.ChiswellTree, inferInstance, l.chiswellMetric, l.isTree_chiswellMetric hl,
       l.isIsometricAction_chiswellMetric, root l, l.basedLength_chiswellTree_root⟩⟩
 
-/-- Chiswell's theorem on free length functions: a group `G` has a free `Λ`-valued Lyndon length
-function if and only if `G` acts freely by isometries on a `Λ`-tree. -/
+/-- Chiswell's theorem on free length functions: a group {lean}`G` has a free {lean}`Λ`-valued
+Lyndon length function if and only if {lean}`G` acts freely by isometries on a {lean}`Λ`-tree. -/
 theorem exists_isFree_iff (G : Type u) (Λ : Type v) [Group G] [AddCommGroup Λ] [LinearOrder Λ]
     [IsOrderedAddMonoid Λ] :
     (∃ l : LyndonLength G Λ, l.IsFree) ↔

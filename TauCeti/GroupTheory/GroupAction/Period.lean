@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Dynamics.PeriodicPts.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period of a group element along its orbit
 
-For a group `G` acting on `α`, the period of `g : G` at `a` is the least `n > 0` with
-`g ^ n • a = a`, or zero if no such `n` exists. It is constant along the orbit of `a` under
-the powers of `g` (`MulAction.minimalPeriod_zpow_smul`).
-For a point fixed by `g ^ 2`, `MulAction.zpow_smul_eq_ite_of_sq_smul_eq` reads the translated
-point off the parity of the exponent using Mathlib's `MulAction.zpow_smul_eq_iff_period_dvd` and
-`MulAction.zpow_mod_period_smul`. The product version
-`MulAction.mul_zpow_smul_eq_ite_of_smul_eq` applies when the second factor fixes the point and
-its translate by the first factor, whose square fixes the point.
+For a group $`G` acting on $`\alpha`, the period of $`g : G` at $`a` is the least $`n > 0` with
+$`g^n \cdot a = a`, or zero if no such $`n` exists. It is constant along the orbit of $`a` under the
+powers of $`g` ({forward}`MulAction.minimalPeriod_zpow_smul`). For a point fixed by $`g^2`,
+{forward}`MulAction.zpow_smul_eq_ite_of_sq_smul_eq` reads the translated point off the parity of the
+exponent using Mathlib's {name}`MulAction.zpow_smul_eq_iff_period_dvd` and
+{name}`MulAction.zpow_mod_period_smul`. The product version
+{forward}`MulAction.mul_zpow_smul_eq_ite_of_smul_eq` applies when the second factor fixes the point
+and its translate by the first factor, whose square fixes the point.
 -/
 
 public section
 
 namespace MulAction
 
-/-- **The period of `g` is constant along the orbit of `⟨g⟩`**: translating a point by a power of
-`g` does not change the period of `g` there. -/
+/-- *The period of {lean}`g` is constant along the orbit of $`\langle g\rangle`*: translating a
+point by a power of {lean}`g` does not change the period of {lean}`g` there. -/
 @[simp]
 theorem minimalPeriod_zpow_smul {G α : Type*} [Group G] [MulAction G α] (g : G) (j : ℤ)
     (a : α) : Function.minimalPeriod (g • ·) (g ^ j • a) = Function.minimalPeriod (g • ·) a := by
@@ -39,8 +42,8 @@ theorem minimalPeriod_zpow_smul {G α : Type*} [Group G] [MulAction G α] (g : G
   have h := key (g ^ j • a) (-j)
   rwa [← mul_smul, ← zpow_add, neg_add_cancel, zpow_zero, one_smul] at h
 
-/-- If `g ^ 2` fixes `a`, then an even power of `g` fixes `a` and an odd power of `g` sends
-it to `g • a`. -/
+/-- If $`g^2` fixes {lean}`a`, then an even power of {lean}`g` fixes {lean}`a` and an odd power of
+{lean}`g` sends it to $`g \cdot a`. -/
 theorem zpow_smul_eq_ite_of_sq_smul_eq {G α : Type*} [Group G] [MulAction G α] (g : G)
     {a : α} (ha : g ^ 2 • a = a) (n : ℤ) : g ^ n • a = if Even n then a else g • a := by
   have hperiod : (period g a : ℤ) ∣ 2 :=
@@ -52,8 +55,8 @@ theorem zpow_smul_eq_ite_of_sq_smul_eq {G α : Type*} [Group G] [MulAction G α]
   · rw [Int.odd_iff.mp hn, zpow_one, ite_eq_right (Int.not_even_iff_odd.mpr hn)]
   · rw [Int.not_odd_iff.mp hn, zpow_zero, one_smul, ite_eq_left (Int.not_odd_iff_even.mp hn)]
 
-/-- If `σ` fixes both `a` and `c • a` and `c ^ 2` fixes `a`, even powers of `c * σ`
-fix `a` and odd powers send it to `c • a`. -/
+/-- If {lean}`σ` fixes both {lean}`a` and $`c \cdot a` and $`c^2` fixes {lean}`a`, even powers of
+$`c \cdot \sigma` fix {lean}`a` and odd powers send it to $`c \cdot a`. -/
 theorem mul_zpow_smul_eq_ite_of_smul_eq {G α : Type*} [Group G] [MulAction G α]
     {c σ : G} {a : α} (hfix : σ • a = a) (hconj : σ • (c • a) = c • a)
     (hc : c ^ 2 • a = a) (n : ℤ) :

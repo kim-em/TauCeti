@@ -7,27 +7,31 @@ module
 
 public import TauCeti.GroupTheory.InfWord.Basic
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Words with two periods
 
-Let `Λ` be an ordered abelian group and `X` a set. This file proves the lemma of Myasnikov,
-Remeslennikov and Serbin on `Λ`-words with two periods, well known for finite words: if a power
-`fᵐ` of `f` and a power `hⁿ` of `h` (`TauCeti.InfWord.npow`) have a common initial segment of
-length at least `|f| + |h|`, then `f` and `h` commute, that is, `f ++ h = h ++ f`. For lists the
-sharper Fine–Wilf bound `|f| + |h| - gcd(|f|, |h|)` holds (`List.HasPeriod.gcd`); over a
-non-Archimedean `Λ` the lengths have no greatest common divisor, and the bound `|f| + |h|` needs
-no Archimedean hypothesis.
+Let $`\Lambda` be an ordered abelian group and $`X` a set. This file proves the lemma of Myasnikov,
+Remeslennikov and Serbin on $`\Lambda`-words with two periods, well known for finite words: if a
+power $`f^m` of $`f` and a power $`h^n` of $`h` ({name}`TauCeti.InfWord.npow`) have a common initial
+segment of length at least $`|f| + |h|`, then $`f` and $`h` commute, that is, $`f ++ h = h ++ f`.
+For lists the sharper Fine–Wilf bound $`|f| + |h| - \gcd(|f|, |h|)` holds
+({name (scope := "Mathlib.Data.List.PeriodicityLemma")}`List.HasPeriod.gcd`); over a non-Archimedean
+$`\Lambda` the lengths have no greatest common divisor, and the bound $`|f| + |h|` needs no
+Archimedean hypothesis.
 
 ## Main results
 
-* `TauCeti.InfWord.append_comm_of_take_npow_eq`: two words with powers that agree on an initial
-  segment of length `|f| + |h|` commute.
+* {forward}`TauCeti.InfWord.append_comm_of_take_npow_eq`: two words with powers that agree on an
+  initial segment of length $`|f| + |h|` commute.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, Lemma 6.4.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, Lemma 6.4.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace InfWord
 variable {Λ X : Type*} [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ]
   {f h : InfWord Λ X} {m n : ℕ} {β : Λ}
 
-/-- If powers `fᵐ` and `hⁿ` of two words agree on an initial segment of length at least
-`|f| + |h|`, then `f` and `h` commute. -/
+/-- If powers $`f^m` and $`h^n` of two words agree on an initial segment of length at least
+$`|f| + |h|`, then {lean}`f` and {lean}`h` commute. -/
 theorem append_comm_of_take_npow_eq (hβ : f.length + h.length ≤ β) (hn : β ≤ n • h.length)
     (heq : (f.npow m).take β = (h.npow n).take β) : f ++ h = h ++ f := by
   have hf := f.length_nonneg

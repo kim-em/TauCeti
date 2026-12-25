@@ -15,58 +15,63 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Logic.Equiv.Sigma
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Burnside's lemma on a product of two `G`-sets
+# Burnside's lemma on a product of two $`G`-sets
 
-A point of a product `G`-set `X × Y` is fixed by `g` exactly when both of its components are, so
-Mathlib's Burnside lemma `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`, applied to
-`X × Y`, reads
+A point of a product $`G`-set $`X \times Y` is fixed by $`g` exactly when both of its components
+are, so Mathlib's Burnside lemma {name}`MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`,
+applied to $`X \times Y`, reads
 
-`∑ g : G, |X^g| * |Y^g| = |(X × Y) / G| * |G|`.
+$`\sum_{g \in G} |X^g| \cdot |Y^g| = |(X \times Y) / G| \cdot |G|`.
 
 This is the shape in which Burnside's lemma computes the pairing of two permutation characters.
 For disjoint unions, the analogous counting rules add the fixed-point counts, including for an
 indexed family of sets on which the action leaves the index fixed.
 
-The twisted form weights each `g` by `f g`. Counting the pairs `(g, x)` with `g • x = x` by `x`
-first gives
+The twisted form weights each $`g` by $`f(g)`. Counting the pairs $`(g, x)` with $`g \cdot x = x` by
+$`x` first gives
 
-`∑ g : G, |X^g| • f g = ∑ x : X, ∑ h ∈ G_x, f h`.
+$`\sum_{g \in G} |X^g| \cdot f(g) = \sum_{x \in X} \sum_{h \in G_x} f(h)`.
 
-For a conjugation-invariant `f` the inner sum depends only on the orbit of `x`, and on a coset
-space `G ⧸ H`, where all stabilizers are conjugate to `H`, the right side is
-`[G : H] • ∑ h ∈ H, f h`.
+For a conjugation-invariant $`f` the inner sum depends only on the orbit of $`x`, and on a coset
+space $`G / H`, where all stabilizers are conjugate to $`H`, the right side is
+$`[G : H] \cdot \sum_{h \in H} f(h)`.
 
-Weighting the points instead, by a function `f : X → M` constant on the orbits, the same double
-count gives `∑ g, ∑ x ∈ X^g, f x = |G| • ∑_{orbits} f x`, since by orbit–stabilizer the
-stabilizers of the points of one orbit have orders summing to `|G|`.
+Weighting the points instead, by a function $`f : X \to M` constant on the orbits, the same double
+count gives $`\sum_{g} \sum_{x \in X^g} f(x) = |G| \cdot \sum_{\text{orbits}} f(x)`, since by
+orbit–stabilizer the stabilizers of the points of one orbit have orders summing to $`|G|`.
 
 ## Main statements
 
-* `TauCeti.fixedBy_prod`: the fixed points of `g` on `X × Y` are the product of its fixed points
-  on `X` and on `Y`.
-* `TauCeti.card_fixedBy_prod`: the corresponding count.
-* `TauCeti.card_fixedBy_sum` and `TauCeti.card_fixedBy_sigma`: fixed-point counts on
-  disjoint unions.
-* `TauCeti.sum_card_fixedBy_mul_card_fixedBy_eq_card_orbits_mul_card_group`: Burnside's lemma
-  on `X × Y`.
-* `TauCeti.sum_card_fixedBy_nsmul`: the twisted double count, for any `f`.
-* `TauCeti.sum_stabilizer_smul`: for a conjugation-invariant `f`, the sum of `f` over a stabilizer
-  depends only on the orbit.
-* `TauCeti.sum_sum_fixedBy_eq_natCard_nsmul_sum_quotient`: Burnside's lemma with weights on the
-  points, `∑ g, ∑ x ∈ X^g, f x = |G| • ∑_{orbits} f x` for `f` constant on the orbits.
-* `Subgroup.sum_card_fixedBy_quotient_nsmul`: the twisted Burnside lemma on a coset space `G ⧸ H`.
+* {forward}`TauCeti.fixedBy_prod`: the fixed points of $`g` on $`X \times Y` are the product of its
+  fixed points on $`X` and on $`Y`.
+* {forward}`TauCeti.card_fixedBy_prod`: the corresponding count.
+* {forward}`TauCeti.card_fixedBy_sum` and {forward}`TauCeti.card_fixedBy_sigma`: fixed-point counts
+  on disjoint unions.
+* {forward}`TauCeti.sum_card_fixedBy_mul_card_fixedBy_eq_card_orbits_mul_card_group`: Burnside's
+  lemma on $`X \times Y`.
+* {forward}`TauCeti.sum_card_fixedBy_nsmul`: the twisted double count, for any $`f`.
+* {forward}`TauCeti.sum_stabilizer_smul`: for a conjugation-invariant $`f`, the sum of $`f` over a
+  stabilizer depends only on the orbit.
+* {forward}`TauCeti.sum_sum_fixedBy_eq_natCard_nsmul_sum_quotient`: Burnside's lemma with weights on
+  the points, $`\sum_{g} \sum_{x \in X^g} f(x) = |G| \cdot \sum_{\text{orbits}} f(x)` for $`f`
+  constant on the orbits.
+* {forward}`Subgroup.sum_card_fixedBy_quotient_nsmul`: the twisted Burnside lemma on a coset space
+  $`G / H`.
 
 ## Implementation notes
 
-Counts are phrased with `Nat.card`, with `Set.ncard` simp forms for disjoint unions.
-Mathlib's Burnside lemma is stated with `Fintype.card` and
-carries `Fintype` instances for each fixed-point set, which are supplied here from `Finite X` and
-`Finite Y` rather than assumed.
-The twisted statements carry no division, so they hold with values in any additive commutative
-monoid, the weights acting by `•`; their normalized forms over a field are in
-`TauCeti.RepresentationTheory.Induction.DoubleCosetPairing`.
+Counts are phrased with {name}`Nat.card`, with {name}`Set.ncard` simp forms for disjoint unions.
+Mathlib's Burnside lemma is stated with {name}`Fintype.card` and carries {name}`Fintype` instances
+for each fixed-point set, which are supplied here from {forward_lean}`Finite X` and
+{forward_lean}`Finite Y` rather than assumed. The twisted statements carry no division, so they hold
+with values in any additive commutative monoid, the weights acting by $`\bullet`; their normalized
+forms over a field are in
+{module -checked}`TauCeti.RepresentationTheory.Induction.DoubleCosetPairing`.
 -/
 
 public section
@@ -81,13 +86,13 @@ section Monoid
 
 variable [Monoid G] [MulAction G X] [MulAction G Y]
 
-/-- A point of a product `G`-set is fixed exactly when both of its components are. -/
+/-- A point of a product {lean}`G`-set is fixed exactly when both of its components are. -/
 @[simp]
 theorem fixedBy_prod (g : G) : fixedBy (X × Y) g = fixedBy X g ×ˢ fixedBy Y g := by
   ext p
   simp [mem_fixedBy, Prod.ext_iff, Set.mem_prod]
 
-/-- The fixed points of `g` on a product `G`-set are counted by the product of the two
+/-- The fixed points of {lean}`g` on a product {lean}`G`-set are counted by the product of the two
 fixed-point counts. -/
 theorem card_fixedBy_prod (g : G) :
     Nat.card (fixedBy (X × Y) g) = Nat.card (fixedBy X g) * Nat.card (fixedBy Y g) := by
@@ -135,9 +140,9 @@ end Monoid
 
 variable [Group G] [MulAction G X] [MulAction G Y]
 
-/-- **Burnside's lemma on a product.** For a finite group `G` acting on two finite sets `X` and
-`Y`, the sum over `g : G` of the product of the two fixed-point counts is the number of orbits of
-`G` on `X × Y`, times the order of `G`. -/
+/-- *Burnside's lemma on a product.* For a finite group {lean}`G` acting on two finite sets
+{lean}`X` and {lean}`Y`, the sum over $`g : G` of the product of the two fixed-point counts is the
+number of orbits of {lean}`G` on $`X \times Y`, times the order of {lean}`G`. -/
 theorem sum_card_fixedBy_mul_card_fixedBy_eq_card_orbits_mul_card_group
     [Fintype G] [Finite X] [Finite Y] :
     ∑ g : G, Nat.card (fixedBy X g) * Nat.card (fixedBy Y g) =
@@ -153,12 +158,12 @@ section Twisted
 variable {X} [Fintype G] {M : Type*} [AddCommMonoid M]
 
 open scoped Classical in
-/-- **Twisted double counting.** Counting the pairs `(g, x)` with `g • x = x`, each weighted by
-`f g`, first by `g` and then by `x` gives
+/-- *Twisted double counting.* Counting the pairs $`(g, x)` with $`g \cdot x = x`, each weighted by
+$`f(g)`, first by $`g` and then by $`x` gives
 
-`∑ g, |X^g| • f g = ∑ x, ∑ h ∈ G_x, f h`.
+$`\sum_{g} |X^g| \cdot f(g) = \sum_{x} \sum_{h \in G_x} f(h)`.
 
-For `f = 1` this is the first step of Burnside's lemma. No hypothesis on `f` is needed. -/
+For $`f = 1` this is the first step of Burnside's lemma. No hypothesis on {lean}`f` is needed. -/
 theorem sum_card_fixedBy_nsmul [Fintype X] (f : G → M) :
     ∑ g : G, Nat.card (fixedBy X g) • f g = ∑ x : X, ∑ h : stabilizer G x, f h := by
   have hfix (g : G) : Nat.card (fixedBy X g) • f g = ∑ x : X with g • x = x, f g := by
@@ -171,21 +176,23 @@ theorem sum_card_fixedBy_nsmul [Fintype X] (f : G → M) :
   exact Finset.sum_congr rfl fun x _ ↦ Finset.sum_subtype _ (by simp [mem_stabilizer_iff]) f
 
 open scoped Classical in
-/-- For a conjugation-invariant `f`, the sum of `f` over the stabilizer of a point depends only on
-the orbit of the point: conjugation by `g` maps the stabilizer of `x` onto that of `g • x`. -/
+/-- For a conjugation-invariant {lean}`f`, the sum of {lean}`f` over the stabilizer of a point
+depends only on the orbit of the point: conjugation by {lean}`g` maps the stabilizer of {lean}`x`
+onto that of $`g \cdot x`. -/
 theorem sum_stabilizer_smul {f : G → M} (hf : ∀ g h : G, f (h * g * h⁻¹) = f g) (g : G) (x : X) :
     ∑ h : stabilizer G (g • x), f h = ∑ h : stabilizer G x, f h :=
   (Fintype.sum_equiv (stabilizerEquivStabilizer rfl).toEquiv _ _ fun h ↦ by
     simp [stabilizerEquivStabilizer_apply, hf]).symm
 
 open scoped Classical in
-/-- **Burnside's lemma with weights on the points.** For a function `f` constant on the orbits,
-summing `f` over the fixed points of each `g` and then over `g` gives `|G|` times the sum of `f`
-over one chosen point of each orbit:
+/-- *Burnside's lemma with weights on the points.* For a function {lean}`f` constant on the orbits,
+summing {lean}`f` over the fixed points of each $`g` and then over $`g` gives $`|G|` times the sum
+of {lean}`f` over one chosen point of each orbit:
 
-`∑ g, ∑ x ∈ X^g, f x = |G| • ∑_{orbits} f x`.
+$`\sum_{g} \sum_{x \in X^g} f(x) = |G| \cdot \sum_{\text{orbits}} f(x)`.
 
-For `f = 1` this is Burnside's lemma `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`. -/
+For $`f = 1` this is Burnside's lemma
+{name}`MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`. -/
 theorem sum_sum_fixedBy_eq_natCard_nsmul_sum_quotient [Fintype X]
     [Fintype (orbitRel.Quotient G X)] (f : X → M) (hf : ∀ (g : G) (x : X), f (g • x) = f x) :
     ∑ g : G, ∑ x : X with g • x = x, f x =
@@ -214,10 +221,10 @@ open TauCeti
 variable {G : Type*} [Group G] [Fintype G] {M : Type*} [AddCommMonoid M]
 
 open scoped Classical in
-/-- **The twisted Burnside lemma on a coset space, without division.** For a subgroup `H` and a
-conjugation-invariant `f`, the sum of `f` weighted by the number of fixed cosets is `[G : H]`
-times the sum of `f` over `H`: every coset `gH` has stabilizer `gHg⁻¹`, over which `f` sums as
-over `H`. -/
+/-- *The twisted Burnside lemma on a coset space, without division.* For a subgroup {lean}`H` and a
+conjugation-invariant {lean}`f`, the sum of {lean}`f` weighted by the number of fixed cosets is
+$`[G : H]` times the sum of {lean}`f` over {lean}`H`: every coset $`gH` has stabilizer $`gHg^{-1}`,
+over which {lean}`f` sums as over {lean}`H`. -/
 theorem sum_card_fixedBy_quotient_nsmul (H : Subgroup G) {f : G → M}
     (hf : ∀ g h : G, f (h * g * h⁻¹) = f g) :
     ∑ g : G, Nat.card (fixedBy (G ⧸ H) g) • f g = H.index • ∑ h : H, f h := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.CompatibleLifts.Character
 
+set_option doc.verso true
+
 /-!
 # Transport of compatible lifts
 

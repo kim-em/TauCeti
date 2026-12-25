@@ -14,65 +14,69 @@ import Mathlib.GroupTheory.FreeGroup.Reduce
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equationally Noetherian groups
 
-A group `H` receiving the coefficients `G` through `ι : G →* H` is *equationally Noetherian* when
-every system of equations `S ⊆ G[X]` in finitely many variables is equivalent over `H` to a finite
-subsystem: some finite `S₀ ⊆ S` has the same solutions `V_H(S₀) = V_H(S)`, and then the same
-radical. Baumslag, Myasnikov and Remeslennikov show that this is equivalent to the descending
-chain condition on the algebraic sets over `H`, which is what makes them finite unions of
-irreducible components. The definition asserts only the existence of `S₀`, not a way of finding
-it.
+A group $`H` receiving the coefficients $`G` through a group homomorphism $`\iota` from $`G` to $`H`
+is _equationally Noetherian_ when every system of equations $`S \subseteq G[X]` in finitely many
+variables is equivalent over $`H` to a finite subsystem: some finite $`S_0 \subseteq S` has the same
+solutions $`V_H(S_0) = V_H(S)`, and then the same radical. Baumslag, Myasnikov and Remeslennikov
+show that this is equivalent to the descending chain condition on the algebraic sets over $`H`,
+which is what makes them finite unions of irreducible components. The definition asserts only the
+existence of $`S_0`, not a way of finding it.
 
 The property passes to subgroups (more precisely, to the source of an injective homomorphism
 compatible with the coefficients) and survives restriction of the coefficients along any
-homomorphism `G' →* G`. Finite groups are equationally Noetherian, and so are commutative groups
-such as `ℤ`, because a system over a commutative group is a system of linear equations whose
-exponent vectors span a finitely generated submodule of `ℤⁿ`. The property is not
-automatic: if coefficients `cᵢ` and elements `dᵢ` of `H`, for `i` in an infinite index type, are
-such that `cᵢ` commutes with `dⱼ` exactly when `i ≠ j`, then the system `[x, cᵢ] = 1` is
-equivalent to none of its finite subsystems. This happens in any group lying between the
-restricted and the unrestricted direct product of a family of groups infinitely many of which
-are nonabelian, with `cᵢ` and `dᵢ` two noncommuting elements placed in the coordinate `i`.
+homomorphism from $`G'` to $`G`. Finite groups are equationally Noetherian, and so are commutative
+groups such as $`\mathbb{Z}`, because a system over a commutative group is a system of linear
+equations whose exponent vectors span a finitely generated submodule of $`\mathbb{Z}^n`. The
+property is not automatic: if coefficients $`c_i` and elements $`d_i` of $`H`, for $`i` in an
+infinite index type, are such that $`c_i` commutes with $`d_j` exactly when $`i \ne j`, then the
+system $`[x, c_i] = 1` is equivalent to none of its finite subsystems. This happens in any group
+lying between the restricted and the unrestricted direct product of a family of groups infinitely
+many of which are nonabelian, with $`c_i` and $`d_i` two noncommuting elements placed in the
+coordinate $`i`.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian ι`: every system in finitely many variables has
-  a finite subsystem with the same solutions in `H`.
+* {forward_lean}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian ι`: every system in finitely many
+  variables has a finite subsystem with the same solutions in $`H`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite`,
-  `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite_Rad_eq`: the finite subsystem, for
-  any finite type of variables, with the same algebraic set and the same radical.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_V_eq`,
-  `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_Rad_eq`: for any finite type
-  of variables, decreasing sequences of algebraic sets and increasing sequences of radicals are
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite`,
+  {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite_Rad_eq`: the finite
+  subsystem, for any finite type of variables, with the same algebraic set and the same radical.
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_V_eq`,
+  {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_forall_ge_Rad_eq`: for any finite
+  type of variables, decreasing sequences of algebraic sets and increasing sequences of radicals are
   eventually constant.
-* `TauCeti.GroupAlgGeom.exists_seq_of_forall_finite_V_ne`: a system equivalent to none of its
-  finite subsystems contains an increasing sequence of finite subsystems whose algebraic sets
+* {forward}`TauCeti.GroupAlgGeom.exists_seq_of_forall_finite_V_ne`: a system equivalent to none of
+  its finite subsystems contains an increasing sequence of finite subsystems whose algebraic sets
   decrease strictly.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.of_injective`: subgroups of equationally
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.of_injective`: subgroups of equationally
   Noetherian groups are equationally Noetherian.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.comp`: restricting the coefficients preserves the
-  property.
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_finite`,
-  `TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_commGroup`: finite groups and commutative
-  groups are equationally Noetherian.
-* `TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_of_pairwise_commute`: a group with
-  infinitely many coefficients `cᵢ` and elements `dᵢ` such that `cᵢ` commutes with `dⱼ` exactly
-  when `i ≠ j` is not equationally Noetherian.
-* `TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_of_injective_pi`: a group embedded in a
-  direct product with infinitely many nonabelian factors, with image containing the elements
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.comp`: restricting the coefficients
+  preserves the property.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_finite`,
+  {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_commGroup`: finite groups and
+  commutative groups are equationally Noetherian.
+* {forward}`TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_of_pairwise_commute`: a group with
+  infinitely many coefficients $`c_i` and elements $`d_i` such that $`c_i` commutes with $`d_j`
+  exactly when $`i \ne j` is not equationally Noetherian.
+* {forward}`TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_of_injective_pi`: a group embedded in
+  a direct product with infinitely many nonabelian factors, with image containing the elements
   supported in a single coordinate, is not equationally Noetherian over itself.
-* `TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_pi`,
-  `TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_restrictedProduct`: the cases of an infinite
-  direct power of a nonabelian group and of a restricted direct product with infinitely many
-  nonabelian factors, such as the restricted direct power
-  `TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_restrictedProduct_freeGroup` of countably
-  many free groups of rank two.
+* {forward}`TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_pi`,
+  {forward}`TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_restrictedProduct`: the cases of an
+  infinite direct power of a nonabelian group and of a restricted direct product with infinitely
+  many nonabelian factors, such as the restricted direct power
+  {forward}`TauCeti.GroupAlgGeom.not_isEquationallyNoetherian_restrictedProduct_freeGroup` of
+  countably many free groups of rank two.
 
 ## References
 
@@ -89,10 +93,11 @@ open scoped commutatorElement RestrictedProduct
 
 variable {G G' H K X : Type*} [Group G] [Group G'] [Group H] [Group K]
 
-/-- `H` is equationally Noetherian over the coefficients `ι : G →* H` when every system of
-equations `S ⊆ G[X]` in finitely many variables has a finite subsystem `S₀ ⊆ S` with the same
-solutions in `H`. The variables are taken to be `Fin n`; see
-`IsEquationallyNoetherian.exists_finite` for an arbitrary finite type of variables. -/
+/-- {lean}`H` is equationally Noetherian over the coefficients {lean}`ι : G →* H` when every system
+of equations $`S \subseteq G[X]` in finitely many variables has a finite subsystem
+$`S_0 \subseteq S` with the same solutions in {lean}`H`. The variables are taken to be
+{forward_lean}`Fin n`; see {forward}`IsEquationallyNoetherian.exists_finite` for an arbitrary finite
+type of variables. -/
 def IsEquationallyNoetherian (ι : G →* H) : Prop :=
   ∀ (n : ℕ) (S : Set (GX G (Fin n))), ∃ S₀ ⊆ S, S₀.Finite ∧ V ι S₀ = V ι S
 
@@ -155,7 +160,7 @@ theorem of_injective {ιK : G →* K} (h : IsEquationallyNoetherian ι) (f : GHo
     simp only [mem_V, Set.mem_preimage, ← map_eval f, map_eq_one_iff f hf]
   exact ⟨S₀, hS₀, hfin, by rw [key, key, hV]⟩
 
-/-- Restricting the coefficients along a homomorphism `f : G' →* G` preserves equational
+/-- Restricting the coefficients along a homomorphism {lean}`f : G' →* G` preserves equational
 Noetherianity. In particular a group which is equationally Noetherian over itself is equationally
 Noetherian over each of its subgroups. -/
 theorem comp (h : IsEquationallyNoetherian ι) (f : G' →* G) :
@@ -165,7 +170,7 @@ theorem comp (h : IsEquationallyNoetherian ι) (f : G' →* G) :
 
 end IsEquationallyNoetherian
 
-/-- The equational Noetherianity of `H` does not depend on how the variables are indexed: it
+/-- The equational Noetherianity of {lean}`H` does not depend on how the variables are indexed: it
 holds if and only if every system in any finite type of variables, in any universe, has a finite
 subsystem with the same solutions. -/
 theorem isEquationallyNoetherian_iff {ι : G →* H} :
@@ -175,10 +180,10 @@ theorem isEquationallyNoetherian_iff {ι : G →* H} :
     exists_finite_V_eq_of_map (Monoid.Coprod.map (.id G) (FreeGroup.map ULift.up))
       (· ∘ ULift.down) (fun _ _ => by simp [Function.comp_def]) (h (ULift (Fin n)) _)⟩
 
-/-- A system `S` equivalent to none of its finite subsystems contains an increasing sequence of
-finite subsystems `T k`, with points `v k` solving `T k` and equations `s k ∈ T (k + 1)` failing at
-`v k`. So the algebraic sets of the `T k` decrease strictly; this is the step from a system with no
-equivalent finite subsystem to a chain of algebraic sets that never stabilizes. -/
+/-- A system {lean}`S` equivalent to none of its finite subsystems contains an increasing sequence
+of finite subsystems $`T(k)`, with points $`v(k)` solving $`T(k)` and equations $`s k \in T (k + 1)`
+failing at $`v(k)`. So the algebraic sets of the $`T(k)` decrease strictly; this is the step from a
+system with no equivalent finite subsystem to a chain of algebraic sets that never stabilizes. -/
 theorem exists_seq_of_forall_finite_V_ne {ι : G →* H} {S : Set (GX G X)}
     (hS : ∀ S₀ ⊆ S, S₀.Finite → V ι S₀ ≠ V ι S) :
     ∃ (T : ℕ → Set (GX G X)) (v : ℕ → X → H) (s : ℕ → GX G X), Monotone T ∧
@@ -215,11 +220,12 @@ section CommGroup
 
 variable {H : Type*} [CommGroup H]
 
-/-- If equations over `G` are recorded in a Noetherian `ℤ`-module `M` through `ψ`, in such a way
-that any two evaluations agree exactly on the kernel of an additive map out of `M`, then every
-system `S` is equivalent to a finite subsystem. Finitely many of the vectors `ψ s`, `s ∈ S`, span
-the same submodule as all of them, so every equation of `S` is constant on the solutions of the
-corresponding equations; either it is `1` there, or adding one equation leaves no solutions. -/
+/-- If equations over {lean}`G` are recorded in a Noetherian $`\mathbb{Z}`-module {lean}`M` through
+{lean}`ψ`, in such a way that any two evaluations agree exactly on the kernel of an additive map out
+of {lean}`M`, then every system {lean}`S` is equivalent to a finite subsystem. Finitely many of the
+vectors $`\psi s`, $`s \in S`, span the same submodule as all of them, so every equation of
+{lean}`S` is constant on the solutions of the corresponding equations; either it is $`1` there, or
+adding one equation leaves no solutions. -/
 private theorem exists_finite_V_eq_of_isNoetherian {ι : G →* H} {M A : Type*} [AddCommGroup M]
     [IsNoetherian ℤ M] [AddGroup A] (ψ : GX G X → M)
     (hψ : ∀ u v : X → H, ∃ L : M →+ A, ∀ w, L (ψ w) = 0 ↔ eval ι u w = eval ι v w)
@@ -249,10 +255,11 @@ private theorem exists_finite_V_eq_of_isNoetherian {ι : G →* H} {M A : Type*}
     exact absurd ((hconst hu (V_antitone ι (Set.subset_insert w S₁) hv) hw).trans
       (mem_V.1 hv w (Set.mem_insert w S₁))) hwu
 
-/-- Commutative groups are equationally Noetherian, over any coefficients. At a point `v`, an
-equation `w` evaluates to `w(1) * ∏ₓ v x ^ nₓ(w)`, where `nₓ(w)` is the exponent sum of the
-variable `x` in `w`; so two points give the same value on `w` exactly when the exponent vector
-`n(w)`, which lies in the Noetherian `ℤ`-module `ℤⁿ`, is in the kernel of an additive map. -/
+/-- Commutative groups are equationally Noetherian, over any coefficients. At a point $`v`, an
+equation $`w` evaluates to $`w(1) \cdot \prod_x v(x)^{n_x(w)}`, where $`n_x(w)` is the exponent sum
+of the variable $`x` in $`w`; so two points give the same value on $`w` exactly when the exponent
+vector $`n(w)`, which lies in the Noetherian $`\mathbb{Z}`-module $`\mathbb{Z}^n`, is in the kernel
+of an additive map. -/
 theorem isEquationallyNoetherian_of_commGroup (ι : G →* H) : IsEquationallyNoetherian ι := by
   classical
   intro n S
@@ -281,11 +288,11 @@ end CommGroup
 
 /-! ### A group which is not equationally Noetherian -/
 
-/-- If the coefficients `c i` and the elements `d i` of `H`, indexed by an infinite type, are such
-that `c i` commutes with `d j` for `i ≠ j` but not with `d i`, then `H` is not equationally
-Noetherian: the one-variable system `[x, c i] = 1` is equivalent to none of its finite subsystems,
-since for `j` outside the finitely many indices involved `x = d j` solves the subsystem but not
-`[x, c j] = 1`. -/
+/-- If the coefficients $`c(i)` and the elements $`d(i)` of {lean}`H`, indexed by an infinite type,
+are such that $`c(i)` commutes with $`d(j)` for $`i \ne j` but not with $`d(i)`, then {lean}`H` is
+not equationally Noetherian: the one-variable system $`[x, c(i)] = 1` is equivalent to none of its
+finite subsystems, since for $`j` outside the finitely many indices involved $`x = d(j)` solves the
+subsystem but not $`[x, c(j)] = 1`. -/
 theorem not_isEquationallyNoetherian_of_pairwise_commute {κ : Type*} [Infinite κ] {ι : G →* H}
     {c : κ → G} {d : κ → H} (hcd : Pairwise fun i j => Commute (ι (c i)) (d j))
     (hc : ∀ i, ¬Commute (ι (c i)) (d i)) : ¬IsEquationallyNoetherian ι := by
@@ -305,10 +312,10 @@ theorem not_isEquationallyNoetherian_of_pairwise_commute {κ : Type*} [Infinite 
   rw [htV] at hmem
   exact hc j ((hw _ _).1 (mem_V.1 hmem (w j) ⟨j, trivial, rfl⟩))
 
-/-- A group embedded in a direct product `∀ i, K i` with infinitely many nonabelian factors, in
-such a way that its image contains every element supported in a single coordinate, is not
-equationally Noetherian over itself. This applies to every subgroup of the product containing
-the single-coordinate elements, through its inclusion. -/
+/-- A group embedded in a direct product {lean}`∀ i, K i` with infinitely many nonabelian factors,
+in such a way that its image contains every element supported in a single coordinate, is not
+equationally Noetherian over itself. This applies to every subgroup of the product containing the
+single-coordinate elements, through its inclusion. -/
 theorem not_isEquationallyNoetherian_of_injective_pi {κ : Type*} [DecidableEq κ] {K : κ → Type*}
     [∀ i, Group (K i)] (f : H →* ∀ i, K i) (hf : Function.Injective f)
     (hrange : ∀ i (g : K i), Pi.mulSingle i g ∈ f.range)
@@ -323,8 +330,8 @@ theorem not_isEquationallyNoetherian_of_injective_pi {κ : Type*} [DecidableEq �
   · simpa [hc, hd] using Pi.mulSingle_commute (Subtype.coe_ne_coe.2 hij) (a i) (b j)
   · simpa [hc, hd] using (h.map f).map (Pi.evalMonoidHom K i)
 
-/-- A direct product `κ → K` of infinitely many copies of a nonabelian group is not equationally
-Noetherian over itself. -/
+/-- A direct product $`\kappa \to K` of infinitely many copies of a nonabelian group is not
+equationally Noetherian over itself. -/
 theorem not_isEquationallyNoetherian_pi {κ : Type*} [Infinite κ] {a b : K}
     (hab : ¬Commute a b) : ¬IsEquationallyNoetherian (MonoidHom.id (κ → K)) := by
   classical
@@ -336,9 +343,9 @@ section RestrictedProduct
 variable {κ : Type*} {K : κ → Type*} [∀ i, Group (K i)] {S : κ → Type*}
   [∀ i, SetLike (S i) (K i)] [∀ i, SubgroupClass (S i) (K i)]
 
-/-- A restricted direct product of groups `K i`, with respect to any subgroups `A i` and the
-cofinite filter, is not equationally Noetherian over itself when infinitely many of the factors
-are nonabelian. For `A i = ⊥` this is the restricted direct product of the `K i`, consisting of
+/-- A restricted direct product of groups $`K(i)`, with respect to any subgroups $`A(i)` and the
+cofinite filter, is not equationally Noetherian over itself when infinitely many of the factors are
+nonabelian. For $`A i = \bot` this is the restricted direct product of the $`K(i)`, consisting of
 the elements with all but finitely many coordinates trivial. -/
 theorem not_isEquationallyNoetherian_restrictedProduct (A : ∀ i, S i)
     (hK : {i | ∃ a b : K i, ¬Commute a b}.Infinite) :

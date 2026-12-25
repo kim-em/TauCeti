@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The faithful quotient of a group action
@@ -17,24 +20,25 @@ part of effective reduction of a connected finite smooth action chart: in that s
 kernel of the action is also its ineffective germ kernel. For arbitrary actions, faithfulness
 need not imply effectiveness of every local germ.
 
-The quotient action uses Mathlib's `QuotientGroup.kerLift` and `MulAction.compHom`. We also record
-`MulAction.orderOf_toPerm` (for a faithful action, an element has the same order as its induced
-permutation), `MulAction.mem_ker_toPermHom_iff` (the action kernel consists of the elements fixing
-every point) and `FaithfulSMul.eq_of_smul_eq_smul_of_injective`, showing that two maps into a
-faithfully acting type that are compatible with the same injective map are equal. When every
-point has the same stabilizer `S`, as on the points of a fixed orbit type, `S` is the kernel of
-the action (`TauCeti.ker_toPermHom_eq_of_forall_stabilizer_eq`) and the faithful quotient acts
-freely (`TauCeti.isCancelSMul_quotientKerToPermHom_of_forall_stabilizer_eq`).
+The quotient action uses Mathlib's {name}`QuotientGroup.kerLift` and {name}`MulAction.compHom`. We
+also record {forward}`MulAction.orderOf_toPerm` (for a faithful action, an element has the same
+order as its induced permutation), {forward}`MulAction.mem_ker_toPermHom_iff` (the action kernel
+consists of the elements fixing every point) and
+{forward}`FaithfulSMul.eq_of_smul_eq_smul_of_injective`, showing that two maps into a faithfully
+acting type that are compatible with the same injective map are equal. When every point has the same
+stabilizer $`S`, as on the points of a fixed orbit type, $`S` is the kernel of the action
+({forward}`TauCeti.ker_toPermHom_eq_of_forall_stabilizer_eq`) and the faithful quotient acts freely
+({forward}`TauCeti.isCancelSMul_quotientKerToPermHom_of_forall_stabilizer_eq`).
 
 The faithful quotient acts freely exactly when every stabilizer is the action kernel
-(`TauCeti.isCancelSMul_quotientKerToPermHom_iff`), as happens when all points have the same
-stabilizer (`TauCeti.stabilizer_eq_ker_toPermHom_of_forall_stabilizer_eq`). Such actions, for
-instance that of the normalizer `N(K)` of a subgroup `K` on the points whose stabilizer is exactly
-`K`, have the orbits of a free action.
+({forward}`TauCeti.isCancelSMul_quotientKerToPermHom_iff`), as happens when all points have the same
+stabilizer ({forward}`TauCeti.stabilizer_eq_ker_toPermHom_of_forall_stabilizer_eq`). Such actions,
+for instance that of the normalizer $`N(K)` of a subgroup $`K` on the points whose stabilizer is
+exactly $`K`, have the orbits of a free action.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -50,7 +54,7 @@ instance instMulActionQuotientKerToPermHom :
     MulAction (G ⧸ (toPermHom G X).ker) X :=
   MulAction.compHom X (QuotientGroup.kerLift (toPermHom G X))
 
-/-- A coset represented by `g` acts in exactly the same way as `g`. -/
+/-- A coset represented by {lean}`g` acts in exactly the same way as {lean}`g`. -/
 @[simp]
 theorem quotientKerToPermHom_mk_smul (g : G) (x : X) :
     (QuotientGroup.mk g : G ⧸ (toPermHom G X).ker) • x = g • x := (rfl)
@@ -72,8 +76,8 @@ theorem _root_.MulAction.orderOf_toPerm [FaithfulSMul G X] (g : G) :
     orderOf (toPerm (α := G) (β := X) g) = orderOf g :=
   orderOf_injective (toPermHom G X) toPerm_injective g
 
-/-- Two maps `φ ψ : Γ' → Γ` into a type acting faithfully on `Ω` that are both compatible with
-the same injective map `j : Ω → Ω'` are equal. -/
+/-- Two maps $`\varphi \psi : \Gamma' \to \Gamma` into a type acting faithfully on {lean}`Ω` that
+are both compatible with the same injective map $`j : \Omega \to \Omega'` are equal. -/
 theorem _root_.FaithfulSMul.eq_of_smul_eq_smul_of_injective {Γ Γ' Ω Ω' : Type*} [SMul Γ Ω]
     [FaithfulSMul Γ Ω] [SMul Γ' Ω'] {j : Ω → Ω'} (hj : Function.Injective j) {φ ψ : Γ' → Γ}
     (hφ : ∀ (g : Γ') (x : Ω), j (φ g • x) = g • j x)
@@ -92,16 +96,17 @@ theorem _root_.MulAction.mem_ker_toPermHom_iff {g : G} :
   simp [Equiv.ext_iff]
 
 variable {G X} in
-/-- **The kernel of an action with a common stabilizer.** If every point of a nonempty `X` has
-the same stabilizer `S`, then `S` is the kernel of the action. -/
+/-- *The kernel of an action with a common stabilizer.* If every point of a nonempty {lean}`X` has
+the same stabilizer {lean}`S`, then {lean}`S` is the kernel of the action. -/
 theorem ker_toPermHom_eq_of_forall_stabilizer_eq [Nonempty X] {S : Subgroup G}
     (hS : ∀ x : X, stabilizer G x = S) : (toPermHom G X).ker = S := by
   simp only [ker_toPermHom_eq_iInf_stabilizer, hS, iInf_const]
 
 variable {G X} in
-/-- **The faithful quotient of an action with a common stabilizer is free.** If every point has
-the same stabilizer `S`, then `S` acts trivially, and the faithful quotient `G ⧸ ker`, which is
-`G ⧸ S` when `X` is nonempty (`TauCeti.ker_toPermHom_eq_of_forall_stabilizer_eq`), acts freely. -/
+/-- *The faithful quotient of an action with a common stabilizer is free.* If every point has the
+same stabilizer {lean}`S`, then {lean}`S` acts trivially, and the faithful quotient $`G / \ker`,
+which is $`G / S` when {lean}`X` is nonempty
+({name}`TauCeti.ker_toPermHom_eq_of_forall_stabilizer_eq`), acts freely. -/
 theorem isCancelSMul_quotientKerToPermHom_of_forall_stabilizer_eq {S : Subgroup G}
     (hS : ∀ x : X, stabilizer G x = S) : IsCancelSMul (G ⧸ (toPermHom G X).ker) X := by
   refine isCancelSMul_iff_eq_one_of_smul_eq.2 fun q x hq ↦ ?_
@@ -119,8 +124,8 @@ theorem orbitRel_quotientKerToPermHom_iff (x y : X) :
     quotientKerToPermHom_mk_smul]
 
 variable {G X} in
-/-- Two points lie in the same `G`-orbit exactly when one is a translate of the other by an
-element of the faithful quotient `G ⧸ K`, for the action kernel `K`. -/
+/-- Two points lie in the same {lean}`G`-orbit exactly when one is a translate of the other by an
+element of the faithful quotient $`G / K`, for the action kernel $`K`. -/
 theorem quotientMk_eq_quotientMk_iff_exists_quotientKerToPermHom_smul_eq {x y : X} :
     Quotient.mk (orbitRel G X) x = Quotient.mk _ y ↔ ∃ q : G ⧸ (toPermHom G X).ker, q • x = y := by
   rw [Quotient.eq, ← orbitRel_quotientKerToPermHom_iff, Setoid.comm', orbitRel_apply, mem_orbit_iff]
@@ -135,9 +140,9 @@ theorem stabilizer_eq_ker_toPermHom_of_forall_stabilizer_eq
   exact le_antisymm (le_iInf fun y ↦ (h x y).le) (iInf_le _ x)
 
 variable {G X} in
-/-- **The faithful quotient acts freely exactly when every stabilizer is the action kernel.** The
-stabilizer of `x` in `G ⧸ K`, for the kernel `K` of the action, is the image of the stabilizer of
-`x` in `G`, which always contains `K`. -/
+/-- *The faithful quotient acts freely exactly when every stabilizer is the action kernel.* The
+stabilizer of $`x` in $`G / K`, for the kernel $`K` of the action, is the image of the stabilizer of
+$`x` in {lean}`G`, which always contains $`K`. -/
 theorem isCancelSMul_quotientKerToPermHom_iff :
     IsCancelSMul (G ⧸ (toPermHom G X).ker) X ↔ ∀ x : X, stabilizer G x = (toPermHom G X).ker := by
   rw [isCancelSMul_iff_eq_one_of_smul_eq]

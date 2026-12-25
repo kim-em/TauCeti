@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GTree.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting equivariant maps along collapse maps of trees
 
-Let `p : T' → T` be a collapse map of `G`-trees and `X` a `G`-set whose point stabilizers are
-elliptic in `T'`. Every equivariant map `X → T` then lifts along `p` to an equivariant map
-`X → T'`: the preimage of a vertex fixed by a point stabilizer is an invariant
-subtree, in which the stabilizer, being elliptic, fixes a vertex. Applied along a sequence of
-refinements `T 0 ← T 1 ← ⋯` this gives compatible equivariant maps to all the trees, the
-*resolutions* of the sequence.
+Let $`p : T' \to T` be a collapse map of $`G`-trees and $`X` a $`G`-set whose point stabilizers are
+elliptic in $`T'`. Every equivariant map $`X \to T` then lifts along $`p` to an equivariant map
+$`X \to T'`: the preimage of a vertex fixed by a point stabilizer is an invariant subtree, in which
+the stabilizer, being elliptic, fixes a vertex. Applied along a sequence of refinements
+$`T 0 \leftarrow T 1 \leftarrow \cdots` this gives compatible equivariant maps to all the trees, the
+_resolutions_ of the sequence.
 
 ## Main results
 
-* `TauCeti.GTree.exists_lift_of_isCollapseMap`: lifting an equivariant map along a collapse map.
-* `TauCeti.GTree.exists_seq_lift_of_isCollapseMap`: lifting an equivariant map along a sequence of
-  collapse maps.
-* `TauCeti.GTree.exists_resolution_of_refines`: compatible equivariant maps to a sequence of
-  refinements.
+* {forward}`TauCeti.GTree.exists_lift_of_isCollapseMap`: lifting an equivariant map along a collapse
+  map.
+* {forward}`TauCeti.GTree.exists_seq_lift_of_isCollapseMap`: lifting an equivariant map along a
+  sequence of collapse maps.
+* {forward}`TauCeti.GTree.exists_resolution_of_refines`: compatible equivariant maps to a sequence
+  of refinements.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), proof of
-  Proposition 2.24 (the construction of the maps `f_k`).
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), proof of
+  Proposition 2.24 (the construction of the maps $`f_k`).
 -/
 
 public section
@@ -44,9 +48,10 @@ namespace GTree
 variable {G : Type w} [Group G] {T : GTree.{u, v} G} {T' : GTree.{u', v'} G}
   {X : Type w'} [MulAction G X]
 
-/-- **Lifting along a collapse map.** Let `p : T' → T` be a collapse map of `G`-trees and `X` a
-`G`-set all of whose point stabilizers are elliptic in `T'`. Every equivariant map from `X` to the
-vertices of `T` lifts along `p` to an equivariant map to the vertices of `T'`. -/
+/-- *Lifting along a collapse map.* Let $`p : T' \to T` be a collapse map of {lean}`G`-trees and
+{lean}`X` a {lean}`G`-set all of whose point stabilizers are elliptic in {lean}`T'`. Every
+equivariant map from {lean}`X` to the vertices of {lean}`T` lifts along {lean}`p` to an equivariant
+map to the vertices of {lean}`T'`. -/
 theorem exists_lift_of_isCollapseMap {p : T'.V →[G] T.V} (hp : IsCollapseMap p) (f : X →[G] T.V)
     (hX : ∀ x : X, T'.IsEllipticSubgroup (stabilizer G x)) :
     ∃ f' : X →[G] T'.V, ∀ x : X, p (f' x) = f x := by
@@ -59,10 +64,10 @@ theorem exists_lift_of_isCollapseMap {p : T'.V →[G] T.V} (hp : IsCollapseMap p
     exact ⟨y, fun g hg => mem_stabilizer_iff.mpr (hfix g hg), hy⟩
   exact ⟨f', DFunLike.congr_fun hf'⟩
 
-/-- **Lifting along a sequence of collapse maps.** Let `p k : T (k + 1) → T k` be collapse maps
-of `G`-trees and `X` a `G`-set whose point stabilizers are elliptic in every `T (k + 1)`. Every
-equivariant map `f₀ : X → T 0` is the first term of a sequence of equivariant maps `f k : X → T k`
-with `p k ∘ f (k + 1) = f k` for every `k`. -/
+/-- *Lifting along a sequence of collapse maps.* Let $`p k : T (k + 1) \to T k` be collapse maps of
+{lean}`G`-trees and {lean}`X` a {lean}`G`-set whose point stabilizers are elliptic in every
+$`T(k + 1)`. Every equivariant map $`f_0 : X \to T 0` is the first term of a sequence of equivariant
+maps $`f k : X \to T k` with $`p k \circ f (k + 1) = f k` for every $`k`. -/
 theorem exists_seq_lift_of_isCollapseMap (T : ℕ → GTree.{u, v} G)
     (p : ∀ k, (T (k + 1)).V →[G] (T k).V) (hp : ∀ k, IsCollapseMap (p k)) (f₀ : X →[G] (T 0).V)
     (hX : ∀ k, ∀ x : X, (T (k + 1)).IsEllipticSubgroup (stabilizer G x)) :
@@ -73,10 +78,10 @@ theorem exists_seq_lift_of_isCollapseMap (T : ℕ → GTree.{u, v} G)
   exact ⟨fun k => Nat.rec (motive := fun k => X →[G] (T k).V) f₀ lift k, rfl,
     fun k => hlift k _⟩
 
-/-- **Resolutions of a sequence of refinements.** Let `T 0 ← T 1 ← ⋯` be `G`-trees, each a
-refinement of the previous one, and `X` a `G`-set whose point stabilizers are elliptic in every
-`T k`. There are equivariant maps `f k : X → T k` and collapse maps `p k l : T l → T k` for
-`k ≤ l` with `p k l ∘ f l = f k`. -/
+/-- *Resolutions of a sequence of refinements.* Let $`T 0 \leftarrow T 1 \leftarrow \cdots` be
+{lean}`G`-trees, each a refinement of the previous one, and {lean}`X` a {lean}`G`-set whose point
+stabilizers are elliptic in every $`T k`. There are equivariant maps $`f k : X \to T k` and collapse
+maps $`p k l : T l \to T k` for $`k \le l` with $`p k l \circ f l = f k`. -/
 theorem exists_resolution_of_refines (T : ℕ → GTree.{u, v} G)
     (href : ∀ k, (T (k + 1)).Refines (T k))
     (hX : ∀ k, ∀ x : X, (T k).IsEllipticSubgroup (stabilizer G x)) :

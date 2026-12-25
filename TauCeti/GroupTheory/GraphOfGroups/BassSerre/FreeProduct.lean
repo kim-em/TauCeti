@@ -9,48 +9,55 @@ public import TauCeti.GroupTheory.GraphOfGroups.BassSerre.Tree
 public import TauCeti.GroupTheory.GraphOfGroups.FreeProduct
 public import TauCeti.GroupTheory.GTree.Restrict
 import TauCeti.GroupTheory.Coprod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bass–Serre tree of a free product
 
-For a family of groups `M : ι → Type*` and a type `X`, the free product `P = (∗ᵢ Mᵢ) ∗ F(X)` acts
-on the Bass–Serre tree of its graph of groups `freeProduct M X` over the star of a rose, through
-the identification of `P` with the fundamental group. This is the tree of the free product: `P`
-acts on it with trivial dart stabilizers, the vertex `vertex i` has the factor `Mᵢ` as its
-stabilizer, the vertices `vertex i` lie in distinct orbits, and every vertex is a translate of one
+For a family of groups $`M : \iota \to \mathrm{Type}^*` and a type $`X`, the free product
+$`P = (\ast_i M_i) \ast F(X)` acts on the Bass–Serre tree of its graph of groups
+$`\operatorname{freeProduct}(M, X)` over the star of a rose, through the identification of $`P` with
+the fundamental group. This is the tree of the free product: $`P` acts on it with trivial dart
+stabilizers, the vertex $`\operatorname{vertex}(i)` has the factor $`M_i` as its stabilizer, the
+vertices $`\operatorname{vertex}(i)` lie in distinct orbits, and every vertex is a translate of one
 of them or has trivial stabilizer. So the nontrivial vertex stabilizers are conjugates of the
-factors, and the quotient graph is the star of a rose, with the orbit of `vertex i` at `tip i`.
-For a Grushko decomposition `G₁ ∗ ⋯ ∗ G_p ∗ F_q` this is the Bass–Serre tree of the graph of
-groups of Guirardel and Levitt's Figure 1.
+factors, and the quotient graph is the star of a rose, with the orbit of $`\operatorname{vertex}(i)`
+at $`\operatorname{tip}(i)`. For a Grushko decomposition $`G_1 * \cdots * G_p * F_q` this is the
+Bass–Serre tree of the graph of groups of Guirardel and Levitt's Figure 1.
 
-For `X` empty, restricting along `Monoid.Coprod.inl`, which is then bijective, gives a tree of the
-free product `∗ᵢ Mᵢ` itself with the same properties: the tree from which Kurosh's subgroup
-theorem is read off, by restricting the action to a subgroup.
+For $`X` empty, restricting along {name}`Monoid.Coprod.inl`, which is then bijective, gives a tree
+of the free product $`\ast_i M_i` itself with the same properties: the tree from which Kurosh's
+subgroup theorem is read off, by restricting the action to a subgroup.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.freeProductTree`: the tree of the free product.
-* `TauCeti.GraphOfGroups.freeProductTree.vertex`: the vertex whose stabilizer is the factor `Mᵢ`.
-* `TauCeti.GraphOfGroups.freeProductTree.quotientIso`: the quotient graph is the star of a rose.
+* {forward}`TauCeti.GraphOfGroups.freeProductTree`: the tree of the free product.
+* {forward}`TauCeti.GraphOfGroups.freeProductTree.vertex`: the vertex whose stabilizer is the factor
+  $`M_i`.
+* {forward}`TauCeti.GraphOfGroups.freeProductTree.quotientIso`: the quotient graph is the star of a
+  rose.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.stabilizer_freeProductTree_dart_eq_bot`: dart stabilizers are trivial.
-* `TauCeti.GraphOfGroups.stabilizer_freeProductTree_vertex`: the stabilizer of `vertex i` is the
-  factor `Mᵢ`.
-* `TauCeti.GraphOfGroups.stabilizer_freeProductTree_eq_bot_or_exists_smul_vertex_eq`: every
-  vertex has trivial stabilizer or is a translate of some `vertex i`.
-* `TauCeti.GraphOfGroups.freeProductTree.eq_of_smul_vertex_eq`: the vertices `vertex i` lie in
-  distinct orbits.
-* `TauCeti.GraphOfGroups.exists_gTree_coprodI`: the free product `∗ᵢ Mᵢ` acts on a tree with
-  the properties above.
+* {forward}`TauCeti.GraphOfGroups.stabilizer_freeProductTree_dart_eq_bot`: dart stabilizers are
+  trivial.
+* {forward}`TauCeti.GraphOfGroups.stabilizer_freeProductTree_vertex`: the stabilizer of
+  $`\operatorname{vertex}(i)` is the factor $`M_i`.
+* {forward}`TauCeti.GraphOfGroups.stabilizer_freeProductTree_eq_bot_or_exists_smul_vertex_eq`: every
+  vertex has trivial stabilizer or is a translate of some $`\operatorname{vertex}(i)`.
+* {forward}`TauCeti.GraphOfGroups.freeProductTree.eq_of_smul_vertex_eq`: the vertices
+  $`\operatorname{vertex}(i)` lie in distinct orbits.
+* {forward}`TauCeti.GraphOfGroups.exists_gTree_coprodI`: the free product $`\ast_i M_i` acts on a
+  tree with the properties above.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §5.3, Theorem 12, and §5.5, Theorem 14.
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), Introduction
+* J.-P. Serre, _Trees_, Chapter I, §5.3, Theorem 12, and §5.5, Theorem 14.
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), Introduction
   (Figure 1) and §3.2.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Definition 2.5 and the stabilizers of its vertices
   and edges, p. 7.
 -/
@@ -78,16 +85,19 @@ private noncomputable def spokePath (i : ι) :
   (dartPrefunctor (freeProduct M X)).mapPath
     ((starRoseTree ι X).path (starRose.center ι X) (starRose.tip X i))
 
-/-- The tree of the free product `(∗ᵢ Mᵢ) ∗ F(X)`: the Bass–Serre tree of its graph of groups,
-based at the center, restricted (`GTree.comap`) along the identification of the free product with
-the fundamental group. It is not minimal in general: for a single factor `M i` and `X` empty the
-whole group fixes the vertex `freeProductTree.vertex M X i`, the vertex over the unique tip. -/
+/-- The tree of the free product $`(\ast_i M_i) \ast F(X)`: the Bass–Serre tree of its graph of
+groups, based at the center, restricted ({name}`GTree.comap`) along the identification of the free
+product with the fundamental group. It is not minimal in general: for a single factor $`M_i` and
+{lean}`X` empty the whole group fixes the vertex
+{forward}`TauCeti.GraphOfGroups.freeProductTree.vertex` of $`M`, $`X` and $`i`, the vertex over the
+unique tip. -/
 noncomputable def freeProductTree :
     GTree.{max u v w, max u v w} (Coprod (CoprodI M) (FreeGroup X)) :=
   (bassSerreTree (freeProduct M X) (starRose.center ι X)).comap (toπ₁ M X)
 
-/-- The vertex of the tree of a free product whose stabilizer is the factor `M i`
-(`stabilizer_freeProductTree_vertex`): the coset of the tree path from the center to `tip i`. -/
+/-- The vertex of the tree of a free product whose stabilizer is the factor {lean}`M i`
+({forward}`stabilizer_freeProductTree_vertex`): the coset of the tree path from the center to
+$`\operatorname{tip}(i)`. -/
 noncomputable def freeProductTree.vertex (i : ι) : (freeProductTree M X).V :=
   bassSerreVertex (spokePath M X i)
 
@@ -106,7 +116,7 @@ private theorem toπ₁_inl_of {i : ι} (m : M i) :
     toπ₁ M X (Coprod.inl (CoprodI.of m)) = π₁.vertexHom (spokePath M X i) m :=
   (congrArg _ (freeProductHom_inl_of M X m)).trans (π₁Equiv_symm_of ..)
 
-/-- The free product `(∗ᵢ Mᵢ) ∗ F(X)` acts on its tree with trivial dart stabilizers. -/
+/-- The free product $`(\ast_i M_i) \ast F(X)` acts on its tree with trivial dart stabilizers. -/
 @[simp] theorem stabilizer_freeProductTree_dart_eq_bot (e : (freeProductTree M X).E) :
     stabilizer (Coprod (CoprodI M) (FreeGroup X)) e = ⊥ := by
   -- The edge groups are trivial, so is the stabilizer of the dart in the fundamental group.
@@ -114,7 +124,9 @@ private theorem toπ₁_inl_of {i : ι} (m : M i) :
   rw [stabilizer_bassSerreTree_dart_eq_bot, MonoidHom.comap_bot,
     (toπ₁ M X).ker_eq_bot toπ₁_bijective.1]
 
-/-- The stabilizer of the vertex `vertex i` of the tree of a free product is the factor `M i`. -/
+/-- The stabilizer of the vertex $`\operatorname{vertex}(i)` of the tree of a free product is the
+factor {lean}`M i`.
+-/
 @[simp] theorem stabilizer_freeProductTree_vertex (i : ι) :
     stabilizer (Coprod (CoprodI M) (FreeGroup X)) (freeProductTree.vertex M X i) =
       (Coprod.inl.comp (CoprodI.of (i := i)) :
@@ -128,7 +140,7 @@ private theorem toπ₁_inl_of {i : ι} (m : M i) :
     Subgroup.comap_map_eq_self_of_injective toπ₁_bijective.1]
 
 /-- A vertex of the tree of a free product has trivial stabilizer or is a translate of one of
-the vertices `vertex i`, whose stabilizers are the factors. -/
+the vertices $`\operatorname{vertex}(i)`, whose stabilizers are the factors. -/
 theorem stabilizer_freeProductTree_eq_bot_or_exists_smul_vertex_eq
     (a : (freeProductTree M X).V) :
     stabilizer (Coprod (CoprodI M) (FreeGroup X)) a = ⊥ ∨
@@ -145,8 +157,8 @@ theorem stabilizer_freeProductTree_eq_bot_or_exists_smul_vertex_eq
     obtain ⟨g, rfl⟩ := toπ₁_bijective.2 g
     exact .inr ⟨g, i, (GTree.comap_smul_vertex _ _ g _).trans hg⟩
 
-/-- The vertices `vertex i` and `vertex j` of the tree of a free product lie in distinct orbits
-when `i ≠ j`. -/
+/-- The vertices $`\operatorname{vertex}(i)` and $`\operatorname{vertex}(j)` of the tree of a free
+product lie in distinct orbits when $`i \ne j`. -/
 theorem freeProductTree.eq_of_smul_vertex_eq {g : Coprod (CoprodI M) (FreeGroup X)}
     {i j : ι} (h : g • freeProductTree.vertex M X i = freeProductTree.vertex M X j) : i = j := by
   -- The projection to the star of a rose is invariant and sends `vertex i` to `tip i`.
@@ -163,7 +175,8 @@ noncomputable def freeProductTree.quotientIso :
   ((bassSerreTree _ _).comapQuotientIso (toπ₁ M X) toπ₁_bijective.2).trans
     (bassSerreQuotientIso _ _ ((starRose ι X).connected_iff.1 (starRose_connected ι X)).2)
 
-/-- The orbit of `vertex i` is the vertex `tip i` of the star of a rose. -/
+/-- The orbit of $`\operatorname{vertex}(i)` is the vertex $`\operatorname{tip}(i)` of the star of a
+rose. -/
 @[simp] theorem freeProductTree.quotientIso_equivV_quotientMap_vertex (i : ι) :
     (freeProductTree.quotientIso M X).equivV
       ((freeProductTree M X).quotientMap.mapV (freeProductTree.vertex M X i)) =
@@ -175,11 +188,11 @@ noncomputable def freeProductTree.quotientIso :
     bassSerreQuotientHom_mapV_quotientMap, bassSerreProjection_mapV_bassSerreVertex]
 
 variable (M) in
-/-- **The tree of a free product.** The free product `∗ᵢ Mᵢ` acts without inversions on a tree
-with trivial dart stabilizers, with a vertex `t i` for each `i` whose stabilizer is the factor
-`Mᵢ`, such that every vertex with nontrivial stabilizer is a translate of some `t i`, and no
-translate of `t i` is `t i'` for `i ≠ i'`. Such a tree is `freeProductTree M PEmpty`, on which
-`∗ᵢ Mᵢ` acts through `Monoid.Coprod.inl`. -/
+/-- *The tree of a free product.* The free product $`\ast_i M_i` acts without inversions on a tree
+with trivial dart stabilizers, with a vertex $`t(i)` for each $`i` whose stabilizer is the factor
+$`M_i`, such that every vertex with nontrivial stabilizer is a translate of some $`t(i)`, and no
+translate of $`t(i)` is $`t(i')` for $`i \ne i'`. Such a tree is {lean}`freeProductTree M PEmpty`,
+on which $`\ast_i M_i` acts through {name}`Monoid.Coprod.inl`. -/
 theorem exists_gTree_coprodI :
     ∃ (T : GTree.{max u w, max u w} (CoprodI M)) (t : ι → T.V),
       (∀ e : T.E, stabilizer (CoprodI M) e = ⊥) ∧

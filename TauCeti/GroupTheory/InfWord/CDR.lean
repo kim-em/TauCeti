@@ -7,63 +7,74 @@ module
 
 public import TauCeti.GroupTheory.InfWord.Mul
 public import TauCeti.GroupTheory.LyndonLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic decompositions, subgroups of infinite words, and free Lyndon length functions
 
-Let `Λ` be a discretely ordered abelian group and `X` a set. When `Λ` is non-Archimedean and `X`
-is nonempty, the partial multiplication `∗` of reduced `Λ`-words is genuinely partial and not
-every reduced word admits a cyclic decomposition (see `TauCeti.GroupTheory.InfWord.Examples`).
+Let $`\Lambda` be a discretely ordered abelian group and $`X` a set. When $`\Lambda` is
+non-Archimedean and $`X` is nonempty, the partial multiplication $`*` of reduced $`\Lambda`-words is
+genuinely partial and not every reduced word admits a cyclic decomposition (see
+{module -checked}`TauCeti.GroupTheory.InfWord.Examples`).
 
-Nonetheless, many subsets of the reduced `Λ`-words are closed under `∗` and inversion and contain
-the empty word; equipped with `∗`, any such subset `H` (`TauCeti.InfWord.ReducedSubgroup Λ X`) is a
-group. Because the Gromov product `(|u| + |v| - |u⁻¹ ∗ v|) / 2` in such a group is the length of the
-longest common initial segment of `u` and `v`, word length `w ↦ |w|` is always a Lyndon length
-function on `H` satisfying (L4).
+Nonetheless, many subsets of the reduced $`\Lambda`-words are closed under $`*` and inversion and
+contain the empty word; equipped with $`*`, any such subset $`H`
+({name}`TauCeti.InfWord.ReducedSubgroup` Λ X) is a group. Because the Gromov product
+$`(|u| + |v| - |u^{-1} * v|) / 2` in such a group is the length of the longest common initial
+segment of $`u` and $`v`, word length $`w \mapsto |w|` is always a Lyndon length function on $`H`
+satisfying (L4).
 
-To obtain axiom (L5), `|w| < |w ^ 2|` for `w ≠ ε`, one restricts to `CDR(Λ, X)`
-(`TauCeti.InfWord.CDR`), the set of reduced words admitting a *cyclic decomposition*
-`w = c⁻¹ ++ v ++ c` with `v` cyclically reduced (`TauCeti.InfWord.IsCyclicallyReduced`). Every word
-`w ∈ CDR(Λ, X)` has a unique cyclic decomposition (`TauCeti.InfWord.IsCyclicDecomposition.unique`),
-its square `w ∗ w` is defined and equals `c⁻¹ ++ (v ++ v) ++ c`, and for `w ≠ ε` the cyclically
-reduced core `v` is nonempty so `|w| < |w| + |v| = |w ∗ w|`. Consequently, on every subgroup of
-`CDR(Λ, X)`, word length is a free Lyndon length function
-(`TauCeti.InfWord.ReducedSubgroup.isFree_lyndonLength`).
+To obtain axiom (L5), $`|w| < |w^2|` for $`w \ne \varepsilon`, one restricts to
+$`\operatorname{CDR}(\Lambda, X)` ({forward}`TauCeti.InfWord.CDR`), the set of reduced words
+admitting a _cyclic decomposition_ $`w = c^{-1} ++ v ++ c` with $`v` cyclically reduced
+({forward}`TauCeti.InfWord.IsCyclicallyReduced`). Every word $`w \in \operatorname{CDR}(\Lambda, X)`
+has a unique cyclic decomposition ({forward}`TauCeti.InfWord.IsCyclicDecomposition.unique`), its
+square $`w * w` is defined and equals $`c^{-1} ++ (v ++ v) ++ c`, and for $`w \ne \varepsilon` the
+cyclically reduced core $`v` is nonempty so $`|w| < |w| + |v| = |w * w|`. Consequently, on every
+subgroup of $`\operatorname{CDR}(\Lambda, X)`, word length is a free Lyndon length function
+({forward}`TauCeti.InfWord.ReducedSubgroup.isFree_lyndonLength`).
 
 ## Main definitions
 
-* `TauCeti.InfWord.IsCyclicallyReduced`: reduced `Λ`-words whose first and last letters do not
-  cancel (`w ++ w` is reduced).
-* `TauCeti.InfWord.IsCyclicDecomposition`: `w = c⁻¹ ++ v ++ c` is reduced with `v` cyclically
-  reduced.
-* `TauCeti.InfWord.CDR`: the set `CDR(Λ, X)` of words admitting a cyclic decomposition.
-* `TauCeti.InfWord.lyndonLengthOfIsMul`, `TauCeti.InfWord.ReducedSubgroup.lyndonLength`: word length
-  as a `Λ`-valued Lyndon length function.
+* {forward}`TauCeti.InfWord.IsCyclicallyReduced`: reduced $`\Lambda`-words whose first and last
+  letters do not cancel ($`w ++ w` is reduced).
+* {forward}`TauCeti.InfWord.IsCyclicDecomposition`: $`w = c^{-1} ++ v ++ c` is reduced with $`v`
+  cyclically reduced.
+* {forward}`TauCeti.InfWord.CDR`: the set $`\operatorname{CDR}(\Lambda, X)` of words admitting a
+  cyclic decomposition.
+* {forward}`TauCeti.InfWord.lyndonLengthOfIsMul`,
+  {forward}`TauCeti.InfWord.ReducedSubgroup.lyndonLength`: word length as a $`\Lambda`-valued Lyndon
+  length function.
 
 ## Main results
 
-* `TauCeti.InfWord.IsCyclicallyReduced.npow`, `TauCeti.InfWord.IsCyclicallyReduced.isMul_npow`:
-  the powers `uⁿ` (`TauCeti.InfWord.npow`) of a cyclically reduced word `u` are cyclically
-  reduced, and `uᵐ ∗ uⁿ = uᵐ⁺ⁿ`.
-* `TauCeti.InfWord.IsCyclicDecomposition.unique`: uniqueness of the cyclic decomposition `(c, v)`.
-* `TauCeti.InfWord.IsCyclicDecomposition.mul_self`: for `w = c⁻¹ ++ v ++ c` in `CDR(Λ, X)`,
-  `w ∗ w = c⁻¹ ++ (v ++ v) ++ c`.
-* `TauCeti.InfWord.mem_CDR_of_isMul_conj`: `CDR(Λ, X)` is closed under conjugation: if
-  `u ∈ CDR(Λ, X)` and `c⁻¹ ∗ u ∗ c` is defined, then it lies in `CDR(Λ, X)`.
-* `TauCeti.InfWord.gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest`,
-  `TauCeti.InfWord.ReducedSubgroup.gromovProduct_lyndonLength_eq_of_isGreatest`: the Gromov product
-  of word length is the length of the longest common initial segment.
-* `TauCeti.InfWord.isFree_lyndonLengthOfIsMul`,
-  `TauCeti.InfWord.ReducedSubgroup.isFree_lyndonLength`: on any subgroup of `CDR(Λ, X)`, `w ↦ |w|`
-  is a free Lyndon length function.
+* {forward}`TauCeti.InfWord.IsCyclicallyReduced.npow`,
+  {forward}`TauCeti.InfWord.IsCyclicallyReduced.isMul_npow`: the powers $`u^n`
+  ({name}`TauCeti.InfWord.npow`) of a cyclically reduced word $`u` are cyclically reduced, and
+  $`u^m * u^n = u^{m+n}`.
+* {forward}`TauCeti.InfWord.IsCyclicDecomposition.unique`: uniqueness of the cyclic decomposition
+  $`(c, v)`.
+* {forward}`TauCeti.InfWord.IsCyclicDecomposition.mul_self`: for $`w = c^{-1} ++ v ++ c` in
+  $`\operatorname{CDR}(\Lambda, X)`, $`w * w = c^{-1} ++ (v ++ v) ++ c`.
+* {forward}`TauCeti.InfWord.mem_CDR_of_isMul_conj`: $`\operatorname{CDR}(\Lambda, X)` is closed
+  under conjugation: if $`u \in \operatorname{CDR}(\Lambda, X)` and $`c^{-1} * u * c` is defined,
+  then it lies in $`\operatorname{CDR}(\Lambda, X)`.
+* {forward}`TauCeti.InfWord.gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest`,
+  {forward}`TauCeti.InfWord.ReducedSubgroup.gromovProduct_lyndonLength_eq_of_isGreatest`: the Gromov
+  product of word length is the length of the longest common initial segment.
+* {forward}`TauCeti.InfWord.isFree_lyndonLengthOfIsMul`,
+  {forward}`TauCeti.InfWord.ReducedSubgroup.isFree_lyndonLength`: on any subgroup of
+  $`\operatorname{CDR}(\Lambda, X)`, $`w \mapsto |w|` is a free Lyndon length function.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.3 (standard exponentiation and
-  Lemma 3.8 (1)) and §4 (Theorem 4.1 and Corollary 4.2).
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.3 (standard
+  exponentiation and Lemma 3.8 (1)) and §4 (Theorem 4.1 and Corollary 4.2).
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Groups with free regular length
-  functions in `ℤⁿ`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §2.3, Theorem 2.
+  functions in $`\mathbb{Z}^n`*, Trans. Amer. Math. Soc. 364 (2012), 2847–2882, §2.3, Theorem 2.
 -/
 
 public section
@@ -80,8 +91,8 @@ section Preorder
 
 variable [Zero Λ] [Preorder Λ] [SuccOrder Λ] {w : InfWord Λ X}
 
-/-- A `Λ`-word `w` is *cyclically reduced* if it is reduced and, when nonempty, its first letter is
-not the inverse of its last letter. The empty word is cyclically reduced. -/
+/-- A {lean}`Λ`-word {lean}`w` is _cyclically reduced_ if it is reduced and, when nonempty, its
+first letter is not the inverse of its last letter. The empty word is cyclically reduced. -/
 def IsCyclicallyReduced (w : InfWord Λ X) : Prop :=
   w.IsReduced ∧
     (0 < w.length → w.letter (Order.succ 0) ≠ (w.letter w.length).map (Prod.map id not))
@@ -111,7 +122,7 @@ section LinearOrder
 
 variable [Zero Λ] [LinearOrder Λ] [SuccOrder Λ]
 
-/-- Every constant word `x^α` is cyclically reduced. -/
+/-- Every constant word $`x^{\alpha}` is cyclically reduced. -/
 @[simp]
 theorem isCyclicallyReduced_ofFun_const (α : Λ) (x : X × Bool) :
     (ofFun α fun _ => x).IsCyclicallyReduced := by
@@ -130,7 +141,7 @@ section Discrete
 variable [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ] [SuccOrder Λ]
   {u v w c c₁ c₂ v₁ v₂ : InfWord Λ X}
 
-/-- A word `w` is cyclically reduced if and only if `w ++ w` is reduced. -/
+/-- A word {lean}`w` is cyclically reduced if and only if $`w ++ w` is reduced. -/
 theorem isCyclicallyReduced_iff_isReduced_append_self :
     w.IsCyclicallyReduced ↔ (w ++ w).IsReduced := by
   rw [isCyclicallyReduced_iff, isReduced_append_iff]
@@ -148,7 +159,7 @@ theorem isCyclicallyReduced_inv : w⁻¹.IsCyclicallyReduced ↔ w.IsCyclicallyR
 theorem IsCyclicallyReduced.inv (h : w.IsCyclicallyReduced) : w⁻¹.IsCyclicallyReduced :=
   isCyclicallyReduced_inv.2 h
 
-/-- If `w` is cyclically reduced, then `w ++ w` is again cyclically reduced. -/
+/-- If {lean}`w` is cyclically reduced, then $`w ++ w` is again cyclically reduced. -/
 theorem IsCyclicallyReduced.append_self (h : w.IsCyclicallyReduced) :
     (w ++ w).IsCyclicallyReduced := by
   refine ⟨h.isReduced_append_self, fun hlen => ?_⟩
@@ -164,8 +175,8 @@ theorem IsCyclicallyReduced.mul_self (h : w.IsCyclicallyReduced) :
     w.mul w = Part.some (w ++ w) :=
   mul_eq_some_append h.isReduced_append_self
 
-/-- A cyclically reduced word `u` cannot cancel on both sides against a reduced word `c`: either
-`u ++ c` or `c⁻¹ ++ u` is reduced. -/
+/-- A cyclically reduced word {lean}`u` cannot cancel on both sides against a reduced word
+{lean}`c`: either $`u ++ c` or $`c^{-1} ++ u` is reduced. -/
 theorem IsCyclicallyReduced.isReduced_append_or_isReduced_inv_append (hu : u.IsCyclicallyReduced)
     (hc : c.IsReduced) : (u ++ c).IsReduced ∨ (c⁻¹ ++ u).IsReduced := by
   rw [isReduced_append_iff, isReduced_inv_append_iff]
@@ -192,17 +203,17 @@ theorem IsCyclicallyReduced.npow (hu : u.IsCyclicallyReduced) (n : ℕ) :
   rw [isCyclicallyReduced_iff_isReduced_append_self, ← npow_add]
   exact hu.isReduced_npow _
 
-/-- For a cyclically reduced word `u`, `uᵐ ∗ uⁿ = uᵐ⁺ⁿ`. -/
+/-- For a cyclically reduced word {lean}`u`, $`u^m * u^n = u^{m+n}`. -/
 theorem IsCyclicallyReduced.isMul_npow (hu : u.IsCyclicallyReduced) (m n : ℕ) :
     IsMul (u.npow m) (u.npow n) (u.npow (m + n)) := by
   rw [npow_add]
   exact isMul_append (npow_add u m n ▸ hu.isReduced_npow (m + n))
 
-/-! ### Cyclic decompositions and `CDR(Λ, X)` -/
+/-! ### Cyclic decompositions and $`\operatorname{CDR}(\Lambda, X)` -/
 
-/-- `IsCyclicDecomposition w c v` means that `w` is the reduced concatenation `c⁻¹ ++ v ++ c` with
-`v` cyclically reduced. When `v` is empty, reducedness of `c⁻¹ ++ c` forces `c` and `w` to be empty
-as well. -/
+/-- {lean}`IsCyclicDecomposition w c v` means that {lean}`w` is the reduced concatenation
+$`c^{-1} ++ v ++ c` with {lean}`v` cyclically reduced. When {lean}`v` is empty, reducedness of
+$`c^{-1} ++ c` forces {lean}`c` and {lean}`w` to be empty as well. -/
 def IsCyclicDecomposition (w c v : InfWord Λ X) : Prop :=
   v.IsCyclicallyReduced ∧ w.IsReduced ∧ w = c⁻¹ ++ v ++ c
 
@@ -219,8 +230,8 @@ theorem IsCyclicDecomposition.isReduced (h : IsCyclicDecomposition w c v) : w.Is
 
 theorem IsCyclicDecomposition.eq (h : IsCyclicDecomposition w c v) : w = c⁻¹ ++ v ++ c := h.2.2
 
-/-- In a cyclic decomposition `w = c⁻¹ ++ v ++ c`, `w` is empty if and only if its cyclically
-reduced core `v` is empty. -/
+/-- In a cyclic decomposition $`w = c^{-1} ++ v ++ c`, {lean}`w` is empty if and only if its
+cyclically reduced core {lean}`v` is empty. -/
 theorem IsCyclicDecomposition.eq_empty_iff (h : IsCyclicDecomposition w c v) :
     w = empty Λ X ↔ v = empty Λ X := by
   refine ⟨fun hw => ?_, fun hv => ?_⟩
@@ -248,7 +259,7 @@ theorem isCyclicDecomposition_inv_iff :
     IsCyclicDecomposition w⁻¹ c v⁻¹ ↔ IsCyclicDecomposition w c v :=
   ⟨fun h => by simpa using h.inv, IsCyclicDecomposition.inv⟩
 
-/-- The cyclic decomposition `w = c⁻¹ ++ v ++ c` of a word is unique. -/
+/-- The cyclic decomposition $`w = c^{-1} ++ v ++ c` of a word is unique. -/
 theorem IsCyclicDecomposition.unique (h₁ : IsCyclicDecomposition w c₁ v₁)
     (h₂ : IsCyclicDecomposition w c₂ v₂) : c₁ = c₂ ∧ v₁ = v₂ := by
   have key {c₁ v₁ c₂ v₂ d : InfWord Λ X} (h₁ : IsCyclicDecomposition w c₁ v₁)
@@ -275,8 +286,8 @@ theorem IsCyclicDecomposition.unique (h₁ : IsCyclicDecomposition w c₁ v₁)
   · exact key h₁ hc hv
   · exact (key h₂ hc hv).imp Eq.symm Eq.symm
 
-/-- Squaring a cyclic decomposition `w = c⁻¹ ++ v ++ c` doubles its cyclically reduced core,
-yielding the cyclic decomposition `c⁻¹ ++ (v ++ v) ++ c`. -/
+/-- Squaring a cyclic decomposition $`w = c^{-1} ++ v ++ c` doubles its cyclically reduced core,
+yielding the cyclic decomposition $`c^{-1} ++ (v ++ v) ++ c`. -/
 theorem IsCyclicDecomposition.sq (h : IsCyclicDecomposition w c v) :
     IsCyclicDecomposition (c⁻¹ ++ (v ++ v) ++ c) c (v ++ v) := by
   rcases eq_or_ne v (empty Λ X) with rfl | hv
@@ -297,8 +308,8 @@ theorem IsCyclicDecomposition.sq (h : IsCyclicDecomposition w c v) :
   rw [length_append, letter_append_length_add _ _ hv0] at hjoin
   rwa [length_append, letter_append_length_add (c⁻¹ ++ v) v hv0]
 
-/-- For `w = c⁻¹ ++ v ++ c` in cyclic decomposition, `w ∗ w` is defined and equals
-`c⁻¹ ++ (v ++ v) ++ c`. -/
+/-- For $`w = c^{-1} ++ v ++ c` in cyclic decomposition, $`w * w` is defined and equals
+$`c^{-1} ++ (v ++ v) ++ c`. -/
 theorem IsCyclicDecomposition.isMul_self (h : IsCyclicDecomposition w c v) :
     IsMul w w (c⁻¹ ++ (v ++ v) ++ c) := by
   rw [← mul_eq_some_iff, h.eq]
@@ -310,15 +321,15 @@ theorem IsCyclicDecomposition.isMul_self (h : IsCyclicDecomposition w c v) :
   rw [append_mul_inv_append_cancel hred hred', mul_eq_some_append hsq]
   simp [append_assoc]
 
-/-- For `w = c⁻¹ ++ v ++ c` in cyclic decomposition,
-`w.mul w = Part.some (c⁻¹ ++ (v ++ v) ++ c)`. -/
+/-- For $`w = c^{-1} ++ v ++ c` in cyclic decomposition,
+{lean}`w.mul w = Part.some (c⁻¹ ++ (v ++ v) ++ c)`. -/
 theorem IsCyclicDecomposition.mul_self (h : IsCyclicDecomposition w c v) :
     w.mul w = Part.some (c⁻¹ ++ (v ++ v) ++ c) :=
   mul_eq_some_iff.2 h.isMul_self
 
 variable (Λ X) in
-/-- `CDR(Λ, X)`, the set of reduced `Λ`-words admitting a cyclic decomposition `c⁻¹ ++ v ++ c`
-with `v` cyclically reduced. -/
+/-- $`\operatorname{CDR}(\Lambda, X)`, the set of reduced {lean}`Λ`-words admitting a cyclic
+decomposition $`c^{-1} ++ v ++ c` with $`v` cyclically reduced. -/
 def CDR : Set (InfWord Λ X) :=
   {w | ∃ c v, IsCyclicDecomposition w c v}
 
@@ -349,12 +360,14 @@ theorem ofFun_const_mem_CDR (α : Λ) (x : X × Bool) : ofFun α (fun _ => x) �
 theorem inv_mem_CDR : w⁻¹ ∈ CDR Λ X ↔ w ∈ CDR Λ X :=
   ⟨fun ⟨c, v, h⟩ => by simpa using h.inv.mem_CDR, fun ⟨c, v, h⟩ => h.inv.mem_CDR⟩
 
-/-- Every word in `CDR(Λ, X)` has a defined square `w ∗ w` under the partial multiplication. -/
+/-- Every word in $`\operatorname{CDR}(\Lambda, X)` has a defined square $`w * w` under the partial
+multiplication. -/
 theorem mul_self_dom_of_mem_CDR (h : w ∈ CDR Λ X) : (w.mul w).Dom := by
   obtain ⟨c, v, hd⟩ := h
   exact mul_dom_iff.2 ⟨_, hd.isMul_self⟩
 
-/-- Squaring strictly increases the length of every nonempty word in `CDR(Λ, X)`. -/
+/-- Squaring strictly increases the length of every nonempty word in
+$`\operatorname{CDR}(\Lambda, X)`. -/
 theorem length_lt_length_of_mem_CDR_of_isMul_self (hw : w ∈ CDR Λ X) (hne : w ≠ empty Λ X)
     (hm : IsMul w w u) : w.length < u.length := by
   obtain ⟨c, v, hd⟩ := hw
@@ -364,8 +377,8 @@ theorem length_lt_length_of_mem_CDR_of_isMul_self (hw : w ∈ CDR Λ X) (hne : w
   simp only [length_append, length_inv]
   grind
 
-/-- If `u ++ r = r ++ m` for a cyclically reduced `u` and a reduced `r ++ m`, then `m` is
-cyclically reduced. -/
+/-- If $`u ++ r = r ++ m` for a cyclically reduced {lean}`u` and a reduced $`r ++ m`, then {lean}`m`
+is cyclically reduced. -/
 private theorem IsCyclicallyReduced.of_append_eq_append {r m : InfWord Λ X}
     (hu : u.IsCyclicallyReduced) (hred : (r ++ m).IsReduced) (h : u ++ r = r ++ m) :
     m.IsCyclicallyReduced := by
@@ -385,8 +398,8 @@ private theorem IsCyclicallyReduced.of_append_eq_append {r m : InfWord Λ X}
   rw [hlast]
   exact hred.letter_succ_zero_ne_of_append hr0 hm0
 
-/-- The conjugate `c⁻¹ ∗ (u ∘ c)` of a cyclically reduced word `u`, when it is defined, lies in
-`CDR(Λ, X)`. -/
+/-- The conjugate $`c^{-1} * (u \circ c)` of a cyclically reduced word {lean}`u`, when it is
+defined, lies in $`\operatorname{CDR}(\Lambda, X)`. -/
 private theorem mem_CDR_of_isMul_inv_append (hu : u.IsCyclicallyReduced)
     (h : IsMul c⁻¹ (u ++ c) v) : v ∈ CDR Λ X := by
   obtain ⟨-, hred, a, b, r, hca, hw, rfl, hv⟩ := isMul_iff.1 h
@@ -401,9 +414,10 @@ private theorem mem_CDR_of_isMul_inv_append (hu : u.IsCyclicallyReduced)
   rw [← append_assoc, ← append_assoc, append_left_inj] at hw
   exact ⟨a⁻¹, m, hu.of_append_eq_append hred.left_of_append hw, hv, by simp [append_assoc]⟩
 
-/-- A conjugate of a word of `CDR(Λ, X)` lies in `CDR(Λ, X)`: if `u ∈ CDR(Λ, X)` and the products
-`c⁻¹ ∗ u = x` and `x ∗ c = v` are defined, then `v ∈ CDR(Λ, X)`. The product `u ∗ c` need not be
-defined. -/
+/-- A conjugate of a word of $`\operatorname{CDR}(\Lambda, X)` lies in
+$`\operatorname{CDR}(\Lambda, X)`: if $`u \in \operatorname{CDR}(\Lambda, X)` and the products
+$`c^{-1} * u = x` and $`x * c = v` are defined, then $`v \in \operatorname{CDR}(\Lambda, X)`. The
+product $`u * c` need not be defined. -/
 theorem mem_CDR_of_isMul_conj {x : InfWord Λ X} (hu : u ∈ CDR Λ X) (h₁ : IsMul c⁻¹ u x)
     (h₂ : IsMul x c v) : v ∈ CDR Λ X := by
   obtain ⟨e, w, hd⟩ := hu
@@ -431,8 +445,9 @@ section LyndonLength
 
 variable {G : Type*} [Group G]
 
-/-- If `f : G → InfWord Λ X` turns multiplication in `G` into the partial product `∗` of reduced
-`Λ`-words, then `g ↦ |f g|` is a `Λ`-valued Lyndon length function on `G`. -/
+/-- If {lean}`f : G → InfWord Λ X` turns multiplication in {lean}`G` into the partial product $`*`
+of reduced {lean}`Λ`-words, then $`g \mapsto |f g|` is a {lean}`Λ`-valued Lyndon length function on
+{lean}`G`. -/
 def lyndonLengthOfIsMul (f : G → InfWord Λ X)
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) : LyndonLength G Λ where
   toFun g := (f g).length
@@ -466,8 +481,9 @@ theorem lyndonLengthOfIsMul_apply (f : G → InfWord Λ X)
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) (g : G) :
     lyndonLengthOfIsMul f hf g = (f g).length := (rfl)
 
-/-- If `δ` is the length of the longest common initial segment of `f g` and `f k`, then the Gromov
-product of `g` and `k` for `lyndonLengthOfIsMul f hf` is `δ`. -/
+/-- If {lean}`δ` is the length of the longest common initial segment of {lean}`f g` and {lean}`f k`,
+then the Gromov product of {lean}`g` and {lean}`k` for {lean}`lyndonLengthOfIsMul f hf` is
+{lean}`δ`. -/
 theorem gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest {f : G → InfWord Λ X}
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) {g k : G} {δ : Λ}
     (hδ : IsGreatest {β | 0 ≤ β ∧ β ≤ (f g).length ∧ β ≤ (f k).length ∧
@@ -479,9 +495,9 @@ theorem gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest {f : G → InfWord Λ
   exact ((LyndonLength.coe_eq_gromovProduct_iff _).2
     (by simp only [lyndonLengthOfIsMul_apply]; grind)).symm
 
-/-- For any `f : G → InfWord Λ X` turning multiplication into `∗`, the common initial segments of
-`f g` and `f k` have a longest element of length `δ`, and `δ` is their Gromov product for
-`lyndonLengthOfIsMul f hf`. -/
+/-- For any {lean}`f : G → InfWord Λ X` turning multiplication into $`*`, the common initial
+segments of {lean}`f g` and {lean}`f k` have a longest element of length $`\delta`, and $`\delta` is
+their Gromov product for {lean}`lyndonLengthOfIsMul f hf`. -/
 theorem exists_isGreatest_and_coe_eq_gromovProduct_lyndonLengthOfIsMul (f : G → InfWord Λ X)
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) (g k : G) :
     ∃ δ : Λ, IsGreatest {β | 0 ≤ β ∧ β ≤ (f g).length ∧ β ≤ (f k).length ∧
@@ -492,15 +508,16 @@ theorem exists_isGreatest_and_coe_eq_gromovProduct_lyndonLengthOfIsMul (f : G �
   obtain ⟨δ, hδ⟩ := exists_isGreatest_of_isMul_inv_left hmul
   exact ⟨δ, hδ, (gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest hf hδ).symm⟩
 
-/-- Every Gromov product of `lyndonLengthOfIsMul f hf` lies in `Λ`. -/
+/-- Every Gromov product of {lean}`lyndonLengthOfIsMul f hf` lies in {lean}`Λ`. -/
 theorem exists_coe_eq_gromovProduct_lyndonLengthOfIsMul (f : G → InfWord Λ X)
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) (g k : G) :
     ∃ c : Λ, (c : DivisibleHull Λ) = (lyndonLengthOfIsMul f hf).gromovProduct g k :=
   let ⟨δ, _, hδ⟩ := exists_isGreatest_and_coe_eq_gromovProduct_lyndonLengthOfIsMul f hf g k
   ⟨δ, hδ⟩
 
-/-- If an injective map `f : G → InfWord Λ X` turns multiplication into `∗` and lands in
-`CDR(Λ, X)`, then `g ↦ |f g|` is a free Lyndon length function on `G`. -/
+/-- If an injective map {lean}`f : G → InfWord Λ X` turns multiplication into $`*` and lands in
+$`\operatorname{CDR}(\Lambda, X)`, then $`g \mapsto |f g|` is a free Lyndon length function on
+{lean}`G`. -/
 theorem isFree_lyndonLengthOfIsMul {f : G → InfWord Λ X}
     (hf : ∀ g k, IsMul (f g) (f k) (f (g * k))) (hinj : Function.Injective f)
     (hCDR : ∀ g, f g ∈ CDR Λ X) : (lyndonLengthOfIsMul f hf).IsFree where
@@ -513,8 +530,8 @@ theorem isFree_lyndonLengthOfIsMul {f : G → InfWord Λ X}
     simpa only [lyndonLengthOfIsMul_apply] using
       length_lt_length_of_mem_CDR_of_isMul_self (hCDR g) hne hsq
 
-/-- Word length `w ↦ |w|` on a subgroup `H` of reduced `Λ`-words as a `Λ`-valued Lyndon length
-function. -/
+/-- Word length $`w \mapsto |w|` on a subgroup {lean}`H` of reduced {lean}`Λ`-words as a
+{lean}`Λ`-valued Lyndon length function. -/
 noncomputable def ReducedSubgroup.lyndonLength (H : ReducedSubgroup Λ X) : LyndonLength H Λ :=
   lyndonLengthOfIsMul Subtype.val H.isMul_coe_mul
 
@@ -522,16 +539,17 @@ noncomputable def ReducedSubgroup.lyndonLength (H : ReducedSubgroup Λ X) : Lynd
 theorem ReducedSubgroup.lyndonLength_apply (H : ReducedSubgroup Λ X) (u : H) :
     H.lyndonLength u = (u : InfWord Λ X).length := (rfl)
 
-/-- Restricting word length along the inclusion `H ≤ K` of subgroups of reduced words yields word
-length on `H`. -/
+/-- Restricting word length along the inclusion $`H \le K` of subgroups of reduced words yields word
+length on {lean}`H`. -/
 @[simp]
 theorem ReducedSubgroup.comap_lyndonLength_inclusion {H K : ReducedSubgroup Λ X} (h : H ≤ K) :
     K.lyndonLength.comap (inclusion h) = H.lyndonLength := by
   ext u
   simp
 
-/-- In a subgroup `H` of reduced words, if `δ` is the length of the longest common initial segment
-of `u` and `v`, then their Gromov product for `H.lyndonLength` is `δ`. -/
+/-- In a subgroup {lean}`H` of reduced words, if {lean}`δ` is the length of the longest common
+initial segment of {lean}`u` and {lean}`v`, then their Gromov product for {lean}`H.lyndonLength` is
+{lean}`δ`. -/
 theorem ReducedSubgroup.gromovProduct_lyndonLength_eq_of_isGreatest
     {H : ReducedSubgroup Λ X} {u v : H} {δ : Λ}
     (hδ : IsGreatest {β | 0 ≤ β ∧ β ≤ (u : InfWord Λ X).length ∧
@@ -540,8 +558,9 @@ theorem ReducedSubgroup.gromovProduct_lyndonLength_eq_of_isGreatest
     H.lyndonLength.gromovProduct u v = (δ : DivisibleHull Λ) :=
   gromovProduct_lyndonLengthOfIsMul_eq_of_isGreatest H.isMul_coe_mul hδ
 
-/-- For any `u, v` in a subgroup `H` of reduced words, their common initial segments have a longest
-element of length `δ`, and `δ` is their Gromov product for `H.lyndonLength`. -/
+/-- For any $`u, v` in a subgroup {lean}`H` of reduced words, their common initial segments have a
+longest element of length $`\delta`, and $`\delta` is their Gromov product for
+{lean}`H.lyndonLength`. -/
 theorem ReducedSubgroup.exists_isGreatest_and_coe_eq_gromovProduct_lyndonLength
     (H : ReducedSubgroup Λ X) (u v : H) :
     ∃ δ : Λ, IsGreatest {β | 0 ≤ β ∧ β ≤ (u : InfWord Λ X).length ∧
@@ -550,7 +569,9 @@ theorem ReducedSubgroup.exists_isGreatest_and_coe_eq_gromovProduct_lyndonLength
       (δ : DivisibleHull Λ) = H.lyndonLength.gromovProduct u v :=
   exists_isGreatest_and_coe_eq_gromovProduct_lyndonLengthOfIsMul Subtype.val H.isMul_coe_mul u v
 
-/-- On any subgroup of `CDR(Λ, X)`, word length `w ↦ |w|` is a free Lyndon length function. -/
+/-- On any subgroup of $`\operatorname{CDR}(\Lambda, X)`, word length $`w \mapsto |w|` is a free
+Lyndon length function.
+-/
 theorem ReducedSubgroup.isFree_lyndonLength {H : ReducedSubgroup Λ X}
     (hH : (H : Set (InfWord Λ X)) ⊆ CDR Λ X) : H.lyndonLength.IsFree :=
   isFree_lyndonLengthOfIsMul H.isMul_coe_mul Subtype.val_injective fun u => hH u.property

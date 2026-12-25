@@ -12,69 +12,88 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import TauCeti.Algebra.Group.Prod
 import TauCeti.GroupTheory.Index.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of `n • G` in a finitely generated commutative group
+# The index of $`n \cdot G` in a finitely generated commutative group
 
-Mathlib's `Mathlib/GroupTheory/IndexNSmul.lean` computes the index of the image of the
-multiplication-by-`n` map `nsmulAddMonoidHom n` on a group that is **free** and finitely generated
-as a `ℤ`-module: `AddSubgroup.index_range_nsmul` gives `n ^ finrank ℤ M`. This file drops freeness.
+Mathlib's {module}`Mathlib.GroupTheory.IndexNSmul` computes the index of the image of the
+multiplication-by-$`n` map $`\operatorname{nsmulAddMonoidHom}(n)` on a group that is *free* and
+finitely generated as a $`\mathbb{Z}`-module: {name}`AddSubgroup.index_range_nsmul` gives
+$`n^{\operatorname{finrank}(\mathbb{Z}, M)}`. This file drops freeness.
 
 ## Main results
 
-* `AddSubgroup.index_range_nsmul_of_fg`: **the index of `n • G` in a finitely generated commutative
-  group** `G` is `n ^ finrank ℤ G * Nat.card G[n]`, where `G[n]` is the `n`-torsion subgroup. Over a
-  free group the torsion factor is `1` and this is Mathlib's `AddSubgroup.index_range_nsmul`; the
-  extra factor is exactly what torsion contributes. The proof runs the structure theorem
-  `AddCommGroup.equiv_free_prod_directSum_zmod` and reduces to the free case on the free part and
-  to a counting argument on the finite part.
-* `Subgroup.index_range_powMonoidHom_of_fg`: the same count for a group written multiplicatively,
-  `(G : Gⁿ) = n ^ finrank ℤ (Additive G) * #G[n]`, the form that applies to unit groups such as the
-  `S`-units of a number field.
-* `Subgroup.index_range_pow_mul_card_ker` and its additive form
-  `AddSubgroup.index_range_nsmul_mul_card_ker`: for a subgroup `U ≤ G` of finite index,
-  `(G : nG) * #U[n] = #G[n] * (U : nU)`. It is stated multiplicatively as well so that it applies
-  to unit groups such as `Kˣ`, whose `n`-th power classes it counts. This is the cross-multiplied
-  form of "`(G : nG) / #G[n]` is unchanged on passing to a finite-index subgroup", and only the
-  cross-multiplied form is asserted: nothing here forces `G[n]` finite or the indices nonzero, and
-  `Nat.card` and `Subgroup.index` are both `0` on infinite arguments, so neither ratio need be
-  defined.
-* `Subgroup.subgroupOf_ker_powMonoidHom` and its additive form
-  `AddSubgroup.addSubgroupOf_ker_nsmulAddMonoidHom`: `G[n] ∩ U = U[n]` inside `U`.
-* `MulEquiv.map_ker_powMonoidHom`, `MulEquiv.card_ker_powMonoidHom` and
-  `MulEquiv.index_range_powMonoidHom`, with their additive forms
-  `AddEquiv.map_ker_nsmulAddMonoidHom`, `AddEquiv.card_ker_nsmulAddMonoidHom` and
-  `AddEquiv.index_range_nsmulAddMonoidHom`: an equivalence carries `G[n]` onto `H[n]`, so preserves
-  its cardinality, and preserves the index of `Gⁿ`. The first is the kernel counterpart of
-  Mathlib's `MulEquiv.map_range_powMonoidHom`.
+* {forward}`AddSubgroup.index_range_nsmul_of_fg`: *the index of $`n \cdot G` in a finitely generated
+  commutative group* $`G` is $`n^{\operatorname{finrank}(\mathbb{Z}, G)} \cdot \#G[n]`, where
+  $`G[n]` is the $`n`-torsion subgroup. Over a free group the torsion factor is $`1` and this is
+  Mathlib's {name}`AddSubgroup.index_range_nsmul`; the extra factor is exactly what torsion
+  contributes. The
+  proof runs the structure theorem {name}`AddCommGroup.equiv_free_prod_directSum_zmod` and reduces
+  to the free case on the free part and to a counting argument on the finite part.
+* {forward}`Subgroup.index_range_powMonoidHom_of_fg`: the same count for a group written
+  multiplicatively,
+  $`(G : G^n) = n^{\operatorname{finrank}(\mathbb{Z}, \operatorname{Additive}(G))} \cdot \#G[n]`,
+  the form that applies to unit groups such as the $`S`-units of a number field.
+* {forward}`Subgroup.index_range_pow_mul_card_ker` and its additive form
+  {forward}`AddSubgroup.index_range_nsmul_mul_card_ker`: for a subgroup $`U \le G` of finite index,
+  $`(G : nG) \cdot \#U[n] = \#G[n] \cdot (U : nU)`. It is stated multiplicatively as well so that it
+  applies to unit groups such as $`K^x`, whose $`n`-th power classes it counts. This is the
+  cross-multiplied form of "$`(G : nG) / \#G[n]` is unchanged on passing to a finite-index
+  subgroup", and only the cross-multiplied form is asserted: nothing here forces $`G[n]` finite or
+  the indices nonzero, and {name}`Nat.card` and {name}`Subgroup.index` are both $`0` on infinite
+  arguments, so neither ratio need be defined.
+* {forward}`Subgroup.subgroupOf_ker_powMonoidHom` and its additive form
+  {forward}`AddSubgroup.addSubgroupOf_ker_nsmulAddMonoidHom`: $`G[n] \cap U = U[n]` inside $`U`.
+* {forward}`MulEquiv.map_ker_powMonoidHom`, {forward}`MulEquiv.card_ker_powMonoidHom` and
+  {forward}`MulEquiv.index_range_powMonoidHom`, with their additive forms
+  {forward}`AddEquiv.map_ker_nsmulAddMonoidHom`, {forward}`AddEquiv.card_ker_nsmulAddMonoidHom` and
+  {forward}`AddEquiv.index_range_nsmulAddMonoidHom`: an equivalence carries $`G[n]` onto $`H[n]`, so
+  preserves its cardinality, and preserves the index of $`G^n`. The first is the kernel counterpart
+  of Mathlib's {name}`MulEquiv.map_range_powMonoidHom`.
 
 The exact count, not merely finiteness of the index, is what turns an index computation into a rank
-computation: solved for the rank, `(G : nG) = n ^ finrank ℤ G * Nat.card G[n]` converts a bound on
-`(G : nG)` (for instance one coming from the cardinality of a Selmer group in an `n`-descent) into a
-bound on `finrank ℤ G`. Finiteness of the index alone, which Mathlib's
-`Subgroup.finiteIndex_range_powMonoidHom_of_fg` supplies, carries no rank information, and the free
-case does not apply to groups with torsion such as the `S`-units of a number field.
+computation: solved for the rank,
+$`(G : nG) = n^{\operatorname{finrank}(\mathbb{Z}, G)} \cdot \#G[n]` converts a bound on
+$`(G : nG)` (for instance one coming from the cardinality of a Selmer group in an $`n`-descent) into
+a bound on $`\operatorname{finrank}(\mathbb{Z}, G)`. Finiteness of the index alone, which Mathlib's
+{name}`Subgroup.finiteIndex_range_powMonoidHom_of_fg` supplies, carries no rank information, and the
+free case does not apply to groups with torsion such as the $`S`-units of a number field.
 
 The declarations whose comments name a source are adapted from Michael Stoll's elliptic-curves
-formalisation (`github.com/MichaelStollBayreuth/EllipticCurves`,
-`EllipticCurves/Mathlib/SelmerGroup.lean` at commit `66889eada51a`, Apache 2.0, by Michael Stoll).
-Following this repository's convention for adapted material, the upstream authorship is credited
-here rather than in the copyright header.
+formalisation ([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/SelmerGroup.lean][SelmerGroup] at commit
+[66889eada51a][EllipticCurves-66889ea], Apache 2.0, by Michael Stoll). Following this repository's
+convention for adapted material, the upstream authorship is credited here rather than in the
+copyright header.
 
-**Not ported from that file**, because Mathlib or this repository already has them: its
-`Module.finite_int_additive` and `Group.fg_of_module_finite_int` (Mathlib's
-`AddMonoid.FG.to_moduleFinite_int` and `Module.Finite.iff_addGroup_fg` composed with
-`AddGroup.fg_iff_mul_fg`), `finite_of_fg_of_pow_eq_one` (`CommGroup.finite_of_fg_isMulTorsion`),
-`finite_modPow` (`Subgroup.finiteIndex_range_powMonoidHom_of_fg`), `card_ker_mul_card_range` and
-`index_range_eq_card_ker` (`AddSubgroup.index_range`, which needs only `FiniteIndex` on the kernel
-rather than a finite ambient group, so the counting lemma that derived it is unnecessary),
-`ker_nsmulAddMonoidHom` (`AddSubgroup.nsmulAddMonoidHom_injective_of_isTorsionFree` through
-`AddMonoidHom.ker_eq_bot_iff`), its `nsmulAddMonoidHom_range_prod` and `nsmulAddMonoidHom_ker_prod`
-(`AddMonoidHom.range_prodMap` and `AddMonoidHom.ker_prodMap`, which apply via
-`nsmulAddMonoidHom_prod` from `TauCeti.Algebra.Group.Prod`), and its `Subgroup.fg_of_commGroup_fg`
-and `Group.fg_of_fg_ker_of_fg_range` (Mathlib's `CommGroup.isMulFG_subgroup` and
-`IsMulFG.of_ker_le`). Its `Module.rank_eq_zero_of_finite` is replaced by Mathlib's
-`Module.IsTorsion.rank_eq_zero` applied to `isAddTorsion_of_finite`.
+*Not ported from that file*, because Mathlib or this repository already has them: its lemma giving
+$`\mathbb{Z}`-module finiteness of the additive group and lemma deducing finite generation from
+$`\mathbb{Z}`-module finiteness (Mathlib's {name}`AddMonoid.FG.to_moduleFinite_int` and
+{name}`Module.Finite.iff_addGroup_fg` composed with {name}`AddGroup.fg_iff_mul_fg`), finiteness
+lemma for finitely generated groups of finite exponent
+({name}`CommGroup.finite_of_fg_isMulTorsion`), finiteness lemma for the quotient by $`n`-th powers
+({name}`Subgroup.finiteIndex_range_powMonoidHom_of_fg`), {name}`Subgroup.card_ker_mul_card_range`
+and lemma equating the index of the range with the cardinality of the kernel
+({name}`AddSubgroup.index_range`, which needs only {name}`AddSubgroup.FiniteIndex` on the kernel
+rather than a finite ambient group, so the counting lemma that derived it is unnecessary), lemma
+computing the kernel of multiplication by $`n`
+({name}`AddSubgroup.nsmulAddMonoidHom_injective_of_isTorsionFree` through
+{name}`AddMonoidHom.ker_eq_bot_iff`), its range lemma for products and kernel lemma for products
+({name}`AddMonoidHom.range_prodMap` and {name}`AddMonoidHom.ker_prodMap`, which apply via
+{name}`nsmulAddMonoidHom_prod` from {module}`TauCeti.Algebra.Group.Prod`), and its lemma that
+subgroups of finitely generated commutative groups are finitely generated and
+[Group.fg\_of\_fg\_ker\_of\_fg\_range][SelmerGroup-122] (Mathlib's
+{name}`CommGroup.isMulFG_subgroup` and {name}`IsMulFG.of_ker_le`). Its lemma that a finite module
+has rank zero is replaced by Mathlib's {name}`Module.IsTorsion.rank_eq_zero`
+applied to {name}`isAddTorsion_of_finite`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[SelmerGroup]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/SelmerGroup.lean
+[SelmerGroup-122]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/SelmerGroup.lean#L122
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -85,31 +104,32 @@ namespace Subgroup
 
 variable {G : Type*} [CommGroup G]
 
-/-- The `n`-torsion of `G` met with a subgroup `U` is the `n`-torsion of `U`: `G[n] ∩ U = U[n]` as
-subgroups of `U`. This is the kernel counterpart of Mathlib's
-`Subgroup.subgroupOf_map_powMonoidHom_eq_range`. -/
-@[to_additive /-- The `n`-torsion of `G` met with a subgroup `U` is the `n`-torsion of `U`:
-`G[n] ∩ U = U[n]` as subgroups of `U`. This is the kernel counterpart of Mathlib's
-`AddSubgroup.addSubgroupOf_map_nsmulAddMonoidHom_eq_range`. -/]
+/-- The {lean}`n`-torsion of {lean}`G` met with a subgroup {lean}`U` is the {lean}`n`-torsion of
+{lean}`U`: $`G[n] \cap U = U[n]` as subgroups of {lean}`U`. This is the kernel counterpart of
+Mathlib's {name}`Subgroup.subgroupOf_map_powMonoidHom_eq_range`. -/
+@[to_additive /-- The {lean}`n`-torsion of {lean}`G` met with a subgroup {lean}`U` is the
+{lean}`n`-torsion of {lean}`U`: $`G[n] \cap U = U[n]` as subgroups of {lean}`U`. This is the kernel
+counterpart of Mathlib's {name}`AddSubgroup.addSubgroupOf_map_nsmulAddMonoidHom_eq_range`. -/]
 theorem subgroupOf_ker_powMonoidHom (U : Subgroup G) (n : ℕ) :
     (powMonoidHom (α := G) n).ker.subgroupOf U = (powMonoidHom (α := U) n).ker := by
   ext
   simp [mem_subgroupOf, Subtype.ext_iff]
 
-/-- **For a subgroup `U` of finite index in a commutative group `G` and any `n`,
-`(G : Gⁿ) * #U[n] = #G[n] * (U : Uⁿ)`,** where `Gⁿ` is the subgroup of `n`-th powers and `G[n]`
-the `n`-torsion subgroup. This is the cross-multiplied form of "`(G : Gⁿ) / #G[n]` is unchanged
-on passing to a finite-index subgroup"; it is the product, not the quotient statement, that holds
-at this generality, since with `G[n]` not assumed finite `Nat.card` and `Subgroup.index` may both
-be `0` and neither ratio need be defined. -/
+/-- *For a subgroup {lean}`U` of finite index in a commutative group {lean}`G` and any {lean}`n`,
+$`(G : G^n) \cdot \#U[n] = \#G[n] \cdot (U : U^n)`,* where $`G^n` is the subgroup of {lean}`n`-th
+powers and $`G[n]` the {lean}`n`-torsion subgroup. This is the cross-multiplied form of
+"$`(G : G^n) / \#G[n]` is unchanged on passing to a finite-index subgroup"; it is the product, not
+the quotient statement, that holds at this generality, since with $`G[n]` not assumed finite
+{name}`Nat.card` and {name}`Subgroup.index` may both be $`0` and neither ratio need be defined. -/
 -- Adapted from `AddSubgroup.index_range_nsmul_mul_card_ker` in Michael Stoll's `EllipticCurves`
 -- (`EllipticCurves/Mathlib/SelmerGroup.lean`, pin `66889eada51a`), stated here multiplicatively.
 -- The proof here instead specialises `MonoidHom.index_range_mul_index_mul_card_inf_ker`.
-@[to_additive /-- **For a subgroup `U` of finite index in a commutative group `G` and any `n`,
-`(G : nG) * #U[n] = #G[n] * (U : nU)`.** This is the cross-multiplied form of "`(G : nG) / #G[n]`
-is unchanged on passing to a finite-index subgroup"; it is the product, not the quotient
-statement, that holds at this generality, since with `G[n]` not assumed finite `Nat.card` and
-`AddSubgroup.index` may both be `0` and neither ratio need be defined. -/]
+@[to_additive /-- *For a subgroup {lean}`U` of finite index in a commutative group {lean}`G` and any
+{lean}`n`, $`(G : nG) \cdot \#U[n] = \#G[n] \cdot (U : nU)`.* This is the cross-multiplied form of
+"$`(G : nG) / \#G[n]` is unchanged on passing to a finite-index subgroup"; it is the product, not
+the quotient statement, that holds at this generality, since with $`G[n]` not assumed finite
+{name}`Nat.card` and {name}`AddSubgroup.index` may both be $`0` and neither ratio need be defined.
+-/]
 theorem index_range_pow_mul_card_ker (U : Subgroup G) [U.FiniteIndex] (n : ℕ) :
     (powMonoidHom (α := G) n).range.index * Nat.card (powMonoidHom (α := U) n).ker =
       Nat.card (powMonoidHom (α := G) n).ker * (powMonoidHom (α := U) n).range.index := by
@@ -140,13 +160,14 @@ namespace MulEquiv
 
 variable {G H : Type*} [CommGroup G] [CommGroup H]
 
-/-- A multiplicative equivalence maps `G[n]`, the kernel of the `n`-th power map on `G`, onto
-`H[n]`. This is the kernel counterpart of Mathlib's `MulEquiv.map_range_powMonoidHom`. -/
+/-- A multiplicative equivalence maps $`G[n]`, the kernel of the {lean}`n`-th power map on
+{lean}`G`, onto $`H[n]`. This is the kernel counterpart of Mathlib's
+{name}`MulEquiv.map_range_powMonoidHom`. -/
 -- The additive form is adapted from `AddEquiv.map_ker_nsmulAddMonoidHom` in Michael Stoll's
 -- `EllipticCurves` (`EllipticCurves/Mathlib/SelmerGroup.lean`, pin `66889eada51a`).
-@[to_additive /-- An additive equivalence maps `G[n]`, the kernel of multiplication by `n` on
-`G`, onto `H[n]`. This is the kernel counterpart of Mathlib's
-`AddEquiv.map_range_nsmulAddMonoidHom`. -/]
+@[to_additive /-- An additive equivalence maps $`G[n]`, the kernel of multiplication by {lean}`n` on
+{lean}`G`, onto $`H[n]`. This is the kernel counterpart of Mathlib's
+{name}`AddEquiv.map_range_nsmulAddMonoidHom`. -/]
 lemma map_ker_powMonoidHom (e : G ≃* H) (n : ℕ) :
     ((powMonoidHom n : G →* G).ker).map e.toMonoidHom = (powMonoidHom n : H →* H).ker := by
   ext x
@@ -154,19 +175,19 @@ lemma map_ker_powMonoidHom (e : G ≃* H) (n : ℕ) :
   simp only [MonoidHom.mem_ker, powMonoidHom_apply]
   rw [← map_pow, EmbeddingLike.map_eq_one_iff]
 
-/-- The number of `n`-th roots of unity is invariant under multiplicative equivalence: the
-kernels of the `n`-th power maps on `G` and `H` have the same cardinality. -/
-@[to_additive /-- The size of the `n`-torsion is invariant under additive equivalence: the
-kernels of multiplication by `n` on `G` and `H` have the same cardinality. -/]
+/-- The number of {lean}`n`-th roots of unity is invariant under multiplicative equivalence: the
+kernels of the {lean}`n`-th power maps on {lean}`G` and {lean}`H` have the same cardinality. -/
+@[to_additive /-- The size of the {lean}`n`-torsion is invariant under additive equivalence: the
+kernels of multiplication by {lean}`n` on {lean}`G` and {lean}`H` have the same cardinality. -/]
 theorem card_ker_powMonoidHom (e : G ≃* H) (n : ℕ) :
     Nat.card (powMonoidHom n : G →* G).ker = Nat.card (powMonoidHom n : H →* H).ker := by
   rw [← e.map_ker_powMonoidHom n]
   exact Nat.card_congr (Subgroup.equivMapOfInjective _ e.toMonoidHom e.injective).toEquiv
 
-/-- The index of the `n`-th powers is invariant under multiplicative equivalence. -/
+/-- The index of the {lean}`n`-th powers is invariant under multiplicative equivalence. -/
 -- The additive form is adapted from `AddEquiv.index_range_nsmulAddMonoidHom` in Michael Stoll's
 -- `EllipticCurves` (`EllipticCurves/Mathlib/SelmerGroup.lean`, pin `66889eada51a`).
-@[to_additive /-- The index of `n • G` is invariant under additive equivalence. -/]
+@[to_additive /-- The index of $`n \cdot G` is invariant under additive equivalence. -/]
 theorem index_range_powMonoidHom (e : G ≃* H) (n : ℕ) :
     (powMonoidHom n : G →* G).range.index = (powMonoidHom n : H →* H).range.index := by
   rw [← e.map_range_powMonoidHom n, Subgroup.index_map_equiv]
@@ -176,9 +197,9 @@ end MulEquiv
 namespace AddSubgroup
 
 open Module in
-/-- The case `n = 0` of `AddSubgroup.index_range_nsmul_of_fg`: the range is trivial and the kernel
-is everything, so both sides are `Nat.card G` (for finite `G` the rank is `0`, and for infinite `G`
-both sides vanish). -/
+/-- The case $`n = 0` of {forward}`AddSubgroup.index_range_nsmul_of_fg`: the range is trivial and
+the kernel is everything, so both sides are {lean}`Nat.card G` (for finite {lean}`G` the rank is
+$`0`, and for infinite {lean}`G` both sides vanish). -/
 private theorem index_range_zero_nsmul (G : Type*) [AddCommGroup G] :
     (nsmulAddMonoidHom (α := G) 0).range.index =
       0 ^ finrank ℤ G * Nat.card (nsmulAddMonoidHom (α := G) 0).ker := by
@@ -191,11 +212,12 @@ private theorem index_range_zero_nsmul (G : Type*) [AddCommGroup G] :
   · simp [Nat.card_eq_zero_of_infinite]
 
 open scoped DirectSum in
-/-- **The index of `n • G` in a finitely generated commutative group** `G` is
-`n ^ finrank ℤ G * #G[n]`, where `G[n]` is the `n`-torsion subgroup.
+/-- *The index of $`n \cdot G` in a finitely generated commutative group* {lean}`G` is
+$`n^{\operatorname{finrank}(\mathbb{Z}, G)} \cdot \#G[n]`, where $`G[n]` is the {lean}`n`-torsion
+subgroup.
 
-This extends Mathlib's `AddSubgroup.index_range_nsmul`, which is the free case: there the torsion
-subgroup is trivial and the second factor is `1`. -/
+This extends Mathlib's {name}`AddSubgroup.index_range_nsmul`, which is the free case: there the
+torsion subgroup is trivial and the second factor is $`1`. -/
 -- Adapted from `AddSubgroup.index_range_nsmul_of_fg` in Michael Stoll's `EllipticCurves`
 -- (`EllipticCurves/Mathlib/SelmerGroup.lean`, pin `66889eada51a`). Two steps are discharged from
 -- Mathlib rather than from the source's own helpers: `AddSubgroup.index_range` replaces its
@@ -239,8 +261,8 @@ theorem index_range_nsmul_of_fg (G : Type*) [AddCommGroup G] [AddGroup.FG G] (n 
 
 end AddSubgroup
 
-/-- The index of the `n`-th powers in `Multiplicative G` is the index of the multiples of
-`n` in the additive group `G`. -/
+/-- The index of the {lean}`n`-th powers in {lean}`Multiplicative G` is the index of the multiples
+of {lean}`n` in the additive group {lean}`G`. -/
 @[simp]
 theorem TauCeti.Subgroup.index_range_powMonoidHom_multiplicative
     (G : Type*) [AddCommGroup G] (n : ℕ) :
@@ -254,9 +276,10 @@ theorem TauCeti.Subgroup.index_range_powMonoidHom_multiplicative
 
 namespace Subgroup
 
-/-- **The index of the `n`-th powers in a finitely generated commutative group** `G` is
-`n ^ finrank ℤ (Additive G) * #G[n]`, where `G[n]` is the `n`-torsion subgroup. This is
-`AddSubgroup.index_range_nsmul_of_fg` read in `Additive G`. -/
+/-- *The index of the {lean}`n`-th powers in a finitely generated commutative group* {lean}`G` is
+$`n^{\operatorname{finrank}(\mathbb{Z}, \operatorname{Additive}(G))} \cdot \#G[n]`, where $`G[n]` is
+the {lean}`n`-torsion subgroup. This is {name}`AddSubgroup.index_range_nsmul_of_fg` read in
+{lean}`Additive G`. -/
 theorem index_range_powMonoidHom_of_fg (G : Type*) [CommGroup G] [Group.FG G] (n : ℕ) :
     (powMonoidHom (α := G) n).range.index =
       n ^ finrank ℤ (Additive G) * Nat.card (powMonoidHom (α := G) n).ker := by
@@ -267,14 +290,14 @@ theorem index_range_powMonoidHom_of_fg (G : Type*) [CommGroup G] [Group.FG G] (n
   rwa [← h, MonoidHom.coe_toAdditive_range, MonoidHom.coe_toAdditive_ker,
     index_toAddSubgroup] at this
 
-/-- The index of the `n`-th powers in a product is the product of the indices. -/
+/-- The index of the {lean}`n`-th powers in a product is the product of the indices. -/
 @[simp]
 theorem index_range_powMonoidHom_prod {A B : Type*} [CommGroup A] [CommGroup B] (n : ℕ) :
     (powMonoidHom n : A × B →* A × B).range.index =
       (powMonoidHom n : A →* A).range.index * (powMonoidHom n : B →* B).range.index := by
   rw [range_powMonoidHom_prod, index_prod]
 
-/-- The `n`-torsion of a product has cardinality the product of the cardinalities. -/
+/-- The {lean}`n`-torsion of a product has cardinality the product of the cardinalities. -/
 theorem card_ker_powMonoidHom_prod {A B : Type*} [CommGroup A] [CommGroup B] (n : ℕ) :
     Nat.card (powMonoidHom n : A × B →* A × B).ker =
       Nat.card (powMonoidHom n : A →* A).ker * Nat.card (powMonoidHom n : B →* B).ker := by

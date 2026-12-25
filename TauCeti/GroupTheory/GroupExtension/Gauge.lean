@@ -7,13 +7,15 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 
+set_option doc.verso true
+
 /-!
 # Noncommutative changes of section
 
 A kernel-valued function changes a section of a group extension by left multiplication.
 The conjugation maps and factors transform by the noncommutative gauge formulas, with
 no centrality or commutativity assumption on the kernel. Every change of section arises
-uniquely this way, through `TauCeti.GroupExtension.sectionDiff`.
+uniquely this way, through {name}`TauCeti.GroupExtension.sectionDiff`.
 
 A normalized section can be changed into a splitting exactly when a normalized gauge
 makes all its transformed factors equal to one. This criterion applies in particular to
@@ -22,7 +24,7 @@ does not describe the obstruction.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985), Ch. 1.
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985), Ch. 1.
 -/
 
 public section

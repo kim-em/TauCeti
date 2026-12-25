@@ -8,68 +8,79 @@ module
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Iterated
 import TauCeti.GroupTheory.Coprod.Reduced
 import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free products with free and free abelian groups embed in extensions of centralizers
 
-Let `u` be an element of a group `G` whose centralizer `C = C_G(u)` is malnormal, as in every CSA
-group, let `g ∉ C`, and let `tᵢ` be a new letter of the extension `G(u, ℤⁿ) = G ∗_C (C × ℤⁿ)`.
-For an embedding `f : K →* G`, the following homomorphisms out of free products are injective and
-are `f` on `K`:
+Let $`u` be an element of a group $`G` whose centralizer $`C = C_G(u)` is malnormal, as in every CSA
+group, let $`g \notin C`, and let $`t_i` be a new letter of the extension
+$`G(u, \mathbb{Z}^n) = G *_C (C \times \mathbb{Z}^n)`. For an embedding $`f` from $`K` to $`G`, the
+following homomorphisms out of free products are injective and are $`f` on $`K`:
 
-* `K ∗ A →* G(u, ℤⁿ)` for a subgroup `A` of `ℤⁿ`, sending `a ∈ A` to `(tᵢ g) a (tᵢ g)⁻¹`;
-* `K ∗ F(X) →* G(u, ℤⁿ)`, sending the generator `x` to `(tᵢ g tᵢ^{m x} g) tᵢ (tᵢ g tᵢ^{m x} g)⁻¹`,
-  for an injective `m : X → ℤ` with nonzero values.
+* from $`K * A` to $`G(u, \mathbb{Z}^n)` for a subgroup $`A` of $`\mathbb{Z}^n`, sending $`a \in A`
+  to $`(t_i g) a (t_i g)^{-1}`;
+* from $`K * F(X)` to $`G(u, \mathbb{Z}^n)`, sending the generator $`x` to
+  $`(t_i g t_i^{m(x)} g) t_i (t_i g t_i^{m(x)} g)^{-1}`, for an injective $`m : X \to \mathbb{Z}`
+  with nonzero values.
 
-For `K = G` the second one embeds the free `G`-group `G[X] = G ∗ F(X)` on a countable set `X`
-over `G` in the single extension `G(u, ℤ)`. Over a nonabelian fully residually free group `H`, an
-element `u` that is not a proper power and an element `g ∉ C_H(u)` exist by root reduction, so
-`H[X]` and `H ∗ ℤⁿ` embed over `H` in one admissible extension of a centralizer of `H`. These are
-the free and the free abelian levels of a normalized tower over `H`. More generally, over a
-nonabelian fully residually free group `H`, a group `K` that embeds over `H` in an iterated
-extension of centralizers of `H` is itself nonabelian and fully residually free, so `K ∗ ℤⁿ` embeds
-over `K` in an iterated extension of centralizers of `K`; composing the two embeddings
-(`TauCeti.LimitGroup.ICE.exists_embedding_comp`) embeds `K ∗ ℤⁿ` over `H` in an iterated
-extension of centralizers of `H`. For `K = H[X]` this embeds `H[X] ∗ ℤⁿ`.
+For $`K = G` the second one embeds the free $`G`-group $`G[X] = G * F(X)` on a countable set $`X`
+over $`G` in the single extension $`G(u, \mathbb{Z})`. Over a nonabelian fully residually free group
+$`H`, an element $`u` that is not a proper power and an element $`g \notin C_H(u)` exist by root
+reduction, so $`H[X]` and $`H * \mathbb{Z}^n` embed over $`H` in one admissible extension of a
+centralizer of $`H`. These are the free and the free abelian levels of a normalized tower over $`H`.
+More generally, over a nonabelian fully residually free group $`H`, a group $`K` that embeds over
+$`H` in an iterated extension of centralizers of $`H` is itself nonabelian and fully residually
+free, so $`K * \mathbb{Z}^n` embeds over $`K` in an iterated extension of centralizers of $`K`;
+composing the two embeddings ({name}`TauCeti.LimitGroup.ICE.exists_embedding_comp`) embeds
+$`K * \mathbb{Z}^n` over $`H` in an iterated extension of centralizers of $`H`. For $`K = H[X]` this
+embeds $`H[X] * \mathbb{Z}^n`.
 
-Without any hypothesis on `u`, a letter `tᵢ` is free over every subgroup of `G` meeting `C`
-trivially: if `f : K →* G` maps no nontrivial element of `K` into `C`, then the homomorphism
-`K ∗ ⟨z⟩ →* G(u, ℤⁿ)` that is `f` on `K` and sends `z` to `tᵢ` is injective.
+Without any hypothesis on $`u`, a letter $`t_i` is free over every subgroup of $`G` meeting $`C`
+trivially: if $`f` from $`K` to $`G` maps no nontrivial element of $`K` into $`C`, then the
+homomorphism from $`K * \langle z \rangle` to $`G(u, \mathbb{Z}^n)` that is $`f` on $`K` and sends
+$`z` to $`t_i` is injective.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.coprodPiLift_injective`: `K ∗ A` embeds in `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.coprodFreeGroupLift_injective`: `K ∗ F(X)` embeds in
-  `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.coprodLift_injective_of_forall_mem_centralizer`: `K ∗ ⟨tᵢ⟩`
-  embeds in `G(u, ℤⁿ)` when `K` meets `C_G(u)` trivially.
-* `TauCeti.LimitGroup.exists_ice_embedding_GX`: `H[X]` embeds over `H` in an ICE group over `H`.
-* `TauCeti.LimitGroup.exists_ice_embedding_coprod_pi`: `H ∗ ℤⁿ` embeds over `H` in an ICE group
-  over `H`.
-* `TauCeti.LimitGroup.exists_ice_embedding_coprod_pi_of_exists_ice_embedding`: for a nonabelian
-  fully residually free group `H`, if `K` embeds over `H` in an ICE group over `H`, so does
-  `K ∗ ℤⁿ`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.coprodPiLift_injective`: $`K * A` embeds in
+  $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.coprodFreeGroupLift_injective`: $`K * F(X)` embeds in
+  $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.coprodLift_injective_of_forall_mem_centralizer`:
+  $`K * \langle t_i\rangle` embeds in $`G(u, \mathbb{Z}^n)` when $`K` meets $`C_G(u)` trivially.
+* {forward}`TauCeti.LimitGroup.exists_ice_embedding_GX`: $`H[X]` embeds over $`H` in an ICE group
+  over $`H`.
+* {forward}`TauCeti.LimitGroup.exists_ice_embedding_coprod_pi`: $`H * \mathbb{Z}^n` embeds over $`H`
+  in an ICE group over $`H`.
+* {forward}`TauCeti.LimitGroup.exists_ice_embedding_coprod_pi_of_exists_ice_embedding`: for a
+  nonabelian fully residually free group $`H`, if $`K` embeds over $`H` in an ICE group over $`H`,
+  so does $`K * \mathbb{Z}^n`.
 
 ## Implementation notes
 
-Conjugated by `tᵢ g`, both homomorphisms send `k ∈ K` to `g⁻¹ tᵢ⁻¹ f(k) tᵢ g`. This is the single
-letter `g⁻¹ f(k) g` of `G` when `f k ∈ C`, since `tᵢ` centralizes `C`, and it lies outside `C` by
-malnormality. Otherwise it is the five letters `g⁻¹, tᵢ⁻¹, f k, tᵢ, g`. A nontrivial `a ∈ A` goes
-to the single letter `a` of the factor `C × ℤⁿ`. A nontrivial `w ∈ F(X)`, written with syllables
-`x₁^{e₁} ⋯ x_r^{e_r}` (consecutive `xⱼ` distinct, `eⱼ ≠ 0`), goes to the word
-`tᵢ^{m x₁}, g, tᵢ^{e₁}, g⁻¹, tᵢ^{m x₂ - m x₁}, g, …, g⁻¹, tᵢ^{-m x_r}`. For the free letter `tᵢ`, no
-conjugation is needed: `k ≠ 1` goes to the single letter `f k ∉ C` of `G` and `zᵉ`, `e ≠ 0`, to
-the single letter `tᵢᵉ` of `C × ℤⁿ`. All these letters lie outside the amalgamated subgroup, and
-the images of the letters of `K` start and end in `G` while the others start and end in `C × ℤⁿ`.
-So the image of a nonempty reduced word of `K ∗ A`, `K ∗ F(X)` or `K ∗ ⟨z⟩`
-(`Monoid.Coprod.exists_reduced_list_mk_eq`) is a nonempty reduced word of the amalgam, which is not
-`1` by the normal form theorem (`Monoid.PushoutI.Reduced.eq_empty_of_mem_range`).
+Conjugated by $`t_i g`, both homomorphisms send $`k \in K` to $`g^{-1} t_i^{-1} f(k) t_i g`. This is
+the single letter $`g^{-1} f(k) g` of $`G` when $`f k \in C`, since $`t_i` centralizes $`C`, and it
+lies outside $`C` by malnormality. Otherwise it is the five letters
+$`g^{-1}, t_i^{-1}, f k, t_i, g`. A nontrivial $`a \in A` goes to the single letter $`a` of the
+factor $`C \times \mathbb{Z}^n`. A nontrivial $`w \in F(X)`, written with syllables
+$`x_1^{e_1} \cdots x_r^{e_r}` (consecutive $`x_j` distinct, $`e_j \ne 0`), goes to the word
+$`t_i^{m x_1}, g, t_i^{e_1}, g^{-1}, t_i^{m x_2 - m x_1}, g, \ldots, g^{-1}, t_i^{-m x_r}`. For the
+free letter $`t_i`, no conjugation is needed: $`k \ne 1` goes to the single letter $`f k \notin C`
+of $`G` and $`z^e`, $`e \ne 0`, to the single letter $`t_i^e` of $`C \times \mathbb{Z}^n`. All these
+letters lie outside the amalgamated subgroup, and the images of the letters of $`K` start and end in
+$`G` while the others start and end in $`C \times \mathbb{Z}^n`. So the image of a nonempty reduced
+word of $`K * A`, $`K * F(X)` or $`K * \langle z\rangle`
+({name}`Monoid.Coprod.exists_reduced_list_mk_eq`) is a nonempty reduced word of the amalgam, which
+is not $`1` by the normal form theorem ({name}`Monoid.PushoutI.Reduced.eq_empty_of_mem_range`).
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
-* J.-P. Serre, *Trees*, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
+* J.-P. Serre, _Trees_, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
   products).
 -/
 
@@ -87,11 +98,11 @@ open Monoid.PushoutI
 
 variable {G : Type*} [Group G] {u : G} {n : ℕ}
 
-/-! ### Reduced words of `G(u, ℤⁿ)` -/
+/-! ### Reduced words of $`G(u, \mathbb{Z}^n)` -/
 
-/-- Left multiplication by `p` turns a reduced word of `G(u, ℤⁿ)` that does not start in the factor
-`c` into the product of a reduced word that starts in the factor `b`: `p` behaves as a reduced word
-from the factor `b` to the factor `c`. -/
+/-- Left multiplication by {lean}`p` turns a reduced word of $`G(u, \mathbb{Z}^n)` that does not
+start in the factor {lean}`c` into the product of a reduced word that starts in the factor
+{lean}`b`: {lean}`p` behaves as a reduced word from the factor {lean}`b` to the factor {lean}`c`. -/
 private def IsBlock (b c : Bool) (p : CentralizerExt u n) : Prop :=
   ∀ W : Monoid.CoprodI.Word (CentralizerExtFactor u n), Reduced (centralizerExtMap u n) W →
     W.fstIdx ≠ some c → ∃ W' : Monoid.CoprodI.Word (CentralizerExtFactor u n),
@@ -114,15 +125,15 @@ private theorem IsBlock.mul {b c d : Bool} {p q : CentralizerExt u n} (hp : IsBl
   obtain ⟨W₂, h₂, h₂i, h₂p⟩ := hp W₁ h₁ (by simp [h₁i])
   exact ⟨W₂, h₂, h₂i, by rw [h₂p, h₁p, mul_assoc]⟩
 
-/-- An element of `G` outside `C_G(u)` is a one-letter block. -/
+/-- An element of {lean}`G` outside $`C_G(u)` is a one-letter block. -/
 private theorem isBlock_of_notMem {x : G} (hx : x ∉ centralizer {u}) :
     IsBlock false false (of x : CentralizerExt u n) := by
   refine of_def (u := u) (n := n) ▸ isBlock_of fun ⟨c, hc⟩ => hx ?_
   rw [← hc, centralizerExtMap_false]
   exact c.property
 
-/-- A nontrivial element `v` of `ℤⁿ`, the letter `(1, v)` of `C_G(u) × ℤⁿ`, is a one-letter
-block. -/
+/-- A nontrivial element {lean}`v` of $`\mathbb{Z}^n`, the letter $`(1, v)` of
+$`C_G(u) \times \mathbb{Z}^n`, is a one-letter block. -/
 private theorem isBlock_zpowersPiHom {v : Fin n → Multiplicative ℤ} (hv : v ≠ 1) :
     IsBlock true true (zpowersPiHom t commute_t_t v : CentralizerExt u n) := by
   rw [← ofProd_inr, ofProd_def]
@@ -130,15 +141,15 @@ private theorem isBlock_zpowersPiHom {v : Fin n → Multiplicative ℤ} (hv : v 
   rw [centralizerExtMap_true] at hc
   exact (congrArg Prod.snd hc).symm
 
-/-- A nonzero power of `tᵢ` is a one-letter block. -/
+/-- A nonzero power of $`t_i` is a one-letter block. -/
 private theorem isBlock_t_zpow (i : Fin n) {k : ℤ} (hk : k ≠ 0) :
     IsBlock true true (t i ^ k : CentralizerExt u n) := by
   rw [← zpowersPiHom_mulSingle t commute_t_t i, ← map_zpow]
   exact isBlock_zpowersPiHom (by simpa using hk)
 
-/-- For `x ≠ 1`, the conjugate `(tᵢ g)⁻¹ x (tᵢ g)` is a block of `G`: the single letter `g⁻¹ x g`,
-outside `C_G(u)` by malnormality, if `x ∈ C_G(u)`, and the five letters `g⁻¹, tᵢ⁻¹, x, tᵢ, g`
-otherwise. -/
+/-- For $`x \ne 1`, the conjugate $`(t_i g)^{-1} x (t_i g)` is a block of {lean}`G`: the single
+letter $`g^{-1} x g`, outside $`C_G(u)` by malnormality, if $`x \in C_G(u)`, and the five letters
+$`g^{-1}, t_i^{-1}, x, t_i, g` otherwise. -/
 private theorem isBlock_conj (hC : TauCeti.IsTISubgroup (centralizer {u})) {g : G}
     (hg : g ∉ centralizer {u}) (i : Fin n) {x : G} (hx : x ≠ 1) :
     IsBlock (u := u) false false ((t i * of g)⁻¹ * of x * (t i * of g)) := by
@@ -171,10 +182,10 @@ section
 
 variable {φ : K →* CentralizerExt u n} {ψ : A →* CentralizerExt u n}
 
-/-- `Monoid.Coprod.lift φ ψ` sends a reduced word of `K ∗ A` to the product of a reduced word of
-`G(u, ℤⁿ)` starting in the factor of its first letter, if the images under `φ` of the nontrivial
-elements of `K` are blocks of `G` and those under `ψ` of the nontrivial elements of `A` are blocks
-of `C_G(u) × ℤⁿ`. -/
+/-- {lean}`Monoid.Coprod.lift φ ψ` sends a reduced word of $`K * A` to the product of a reduced word
+of $`G(u, \mathbb{Z}^n)` starting in the factor of its first letter, if the images under {lean}`φ`
+of the nontrivial elements of {lean}`K` are blocks of {lean}`G` and those under {lean}`ψ` of the
+nontrivial elements of {lean}`A` are blocks of $`C_G(u) \times \mathbb{Z}^n`. -/
 private theorem exists_reduced_coprodLift (hφ : ∀ k, k ≠ 1 → IsBlock false false (φ k))
     (hψ : ∀ a, a ≠ 1 → IsBlock true true (ψ a)) :
     ∀ L : List (K ⊕ A), (L.map Sum.isRight).IsChain (· ≠ ·) → Sum.inl 1 ∉ L → Sum.inr 1 ∉ L →
@@ -197,10 +208,11 @@ private theorem exists_reduced_coprodLift (hφ : ∀ k, k ≠ 1 → IsBlock fals
     | inl k => simpa using hφ k (fun h => h₁ (h ▸ List.mem_cons_self)) W hW hne
     | inr a => simpa using hψ a (fun h => h₂ (h ▸ List.mem_cons_self)) W hW hne
 
-/-- The homomorphism `K ∗ A →* G(u, ℤⁿ)` that is `φ` on `K` and `ψ` on `A` is injective if the
-images under `φ` of the nontrivial elements of `K` are blocks of `G` and those under `ψ` of the
-nontrivial elements of `A` are blocks of `C_G(u) × ℤⁿ`: the image of a nonempty reduced word of
-`K ∗ A` is the product of a nonempty reduced word of the amalgam, which is not `1`. -/
+/-- The homomorphism from $`K * A` to $`G(u, \mathbb{Z}^n)` that is {lean}`φ` on {lean}`K` and
+{lean}`ψ` on {lean}`A` is injective if the images under {lean}`φ` of the nontrivial elements of
+{lean}`K` are blocks of {lean}`G` and those under {lean}`ψ` of the nontrivial elements of {lean}`A`
+are blocks of $`C_G(u) \times \mathbb{Z}^n`: the image of a nonempty reduced word of $`K * A` is the
+product of a nonempty reduced word of the amalgam, which is not $`1`. -/
 private theorem coprodLift_injective_of_isBlock (hφ : ∀ k, k ≠ 1 → IsBlock false false (φ k))
     (hψ : ∀ a, a ≠ 1 → IsBlock true true (ψ a)) : Function.Injective (Monoid.Coprod.lift φ ψ) := by
   refine (injective_iff_map_eq_one _).2 fun x hx => ?_
@@ -214,10 +226,11 @@ private theorem coprodLift_injective_of_isBlock (hφ : ∀ k, k ≠ 1 → IsBloc
 
 end
 
-/-- The homomorphism `K ∗ A →* G(u, ℤⁿ)` that is `f` on `K` and `(tᵢ g) ψ (tᵢ g)⁻¹` on `A` is
-injective if `f` is, `C_G(u)` is malnormal, `g ∉ C_G(u)` and the images under `ψ` of the nontrivial
-elements of `A` are blocks of `C_G(u) × ℤⁿ`: conjugated by `tᵢ g`, it sends `k ∈ K` to the block
-`(tᵢ g)⁻¹ f(k) (tᵢ g)` of `G`. -/
+/-- The homomorphism from $`K * A` to $`G(u, \mathbb{Z}^n)` that is {lean}`f` on {lean}`K` and
+$`(t_i g) \psi (t_i g)^{-1}` on {lean}`A` is injective if {lean}`f` is, $`C_G(u)` is malnormal,
+$`g \notin C_G(u)` and the images under {lean}`ψ` of the nontrivial elements of {lean}`A` are blocks
+of $`C_G(u) \times \mathbb{Z}^n`: conjugated by $`t_i g`, it sends $`k \in K` to the block
+$`(t_i g)^{-1} f(k) (t_i g)` of {lean}`G`. -/
 private theorem injective_lift_conj {f : K →* G} {ψ : A →* CentralizerExt u n} {g : G} (i : Fin n)
     (hf : Function.Injective f) (hC : TauCeti.IsTISubgroup (centralizer {u}))
     (hg : g ∉ centralizer {u}) (hψ : ∀ a, a ≠ 1 → IsBlock true true (ψ a)) : Function.Injective
@@ -231,8 +244,9 @@ private theorem injective_lift_conj {f : K →* G} {ψ : A →* CentralizerExt u
   simpa [mul_assoc] using isBlock_conj hC hg i ((map_ne_one_iff f hf).2 hk)
 
 variable (u) in
-/-- The homomorphism `K ∗ A →* G(u, ℤⁿ)` that is `f` on `K` and sends `a ∈ A` to the conjugate
-`(tᵢ g) (ι a) (tᵢ g)⁻¹` of the element `ι a` of `ℤⁿ`. -/
+/-- The homomorphism from $`K * A` to $`G(u, \mathbb{Z}^n)` that is {lean}`f` on {lean}`K` and sends
+$`a \in A` to the conjugate $`(t_i g) (\iota a) (t_i g)^{-1}` of the element $`\iota a` of
+$`\mathbb{Z}^n`. -/
 def coprodPiLift (f : K →* G) (ι : A →* (Fin n → Multiplicative ℤ)) (g : G) (i : Fin n) :
     Monoid.Coprod K A →* CentralizerExt u n :=
   Monoid.Coprod.lift (of.comp f)
@@ -254,17 +268,18 @@ variable (u) (f : K →* G) (ι : A →* (Fin n → Multiplicative ℤ)) (g : G)
 
 variable {u f ι g}
 
-/-- If `C_G(u)` is malnormal and `g ∉ C_G(u)`, then for embeddings `f : K →* G` and
-`ι : A →* ℤⁿ` the homomorphism `K ∗ A →* G(u, ℤⁿ)` that is `f` on `K` and sends `a ∈ A` to
-`(tᵢ g) (ι a) (tᵢ g)⁻¹` is injective. -/
+/-- If $`C_G(u)` is malnormal and $`g \notin C_G(u)`, then for embeddings {lean}`f : K →* G` and
+$`\iota` from $`A` to $`\mathbb{Z}^n` the homomorphism from $`K * A` to $`G(u, \mathbb{Z}^n)` that
+is {lean}`f` on {lean}`K` and sends $`a \in A` to $`(t_i g) (\iota a) (t_i g)^{-1}` is injective. -/
 theorem coprodPiLift_injective (hf : Function.Injective f) (hι : Function.Injective ι)
     (hC : TauCeti.IsTISubgroup (centralizer {u})) (hg : g ∉ centralizer {u}) :
     Function.Injective (coprodPiLift u f ι g i) :=
   injective_lift_conj i hf hC hg fun _ ha => isBlock_zpowersPiHom ((map_ne_one_iff ι hι).2 ha)
 
-/-- **A free letter.** If `f : K →* G` maps no nontrivial element of `K` into `C_G(u)`, then the
-homomorphism `K ∗ ⟨z⟩ →* G(u, ℤⁿ)` that is `f` on `K` and sends `z` to the letter `tᵢ` is
-injective: `f(K)` and `tᵢ` generate their free product. -/
+/-- *A free letter.* If {lean}`f : K →* G` maps no nontrivial element of {lean}`K` into $`C_G(u)`,
+then the homomorphism from $`K * \langle z \rangle` to $`G(u, \mathbb{Z}^n)` that is {lean}`f` on
+{lean}`K` and sends $`z` to the letter $`t_i` is injective: $`f(K)` and $`t_i` generate their free
+product. -/
 theorem coprodLift_injective_of_forall_mem_centralizer (hK : ∀ k, f k ∈ centralizer {u} → k = 1) :
     Function.Injective (Monoid.Coprod.lift ((of : G →* CentralizerExt u n).comp f)
       (FreeGroup.lift fun _ : Unit => t i)) := by
@@ -281,8 +296,8 @@ section FreeGroup
 variable {K X : Type*} [Group K]
 
 variable (u) in
-/-- The homomorphism `∗ₓ F(x) →* G(u, ℤⁿ)` that conjugates the factor `F(x)`, sent to `⟨tᵢ⟩`,
-by `tᵢ^{m x} g`. -/
+/-- The homomorphism from $`\ast_{x} F(x)` to $`G(u, \mathbb{Z}^n)` that conjugates the factor
+$`F(x)`, sent to $`\langle t_i\rangle`, by $`t_i^{m x} g`. -/
 private def syllableLift (m : X → ℤ) (g : G) (i : Fin n) :
     (Monoid.CoprodI fun _ : X => FreeGroup Unit) →* CentralizerExt u n :=
   Monoid.CoprodI.lift fun x =>
@@ -292,9 +307,9 @@ section
 
 variable {m : X → ℤ} {g : G} (i : Fin n)
 
-/-- The image under `syllableLift` of the product of a reduced word of `∗ₓ F(x)`, multiplied on the
-left by `tᵢ^{-k}`, is a block of `C_G(u) × ℤⁿ`, provided that it is not `tᵢ⁰` and that `m` does not
-take the value `k` on the first syllable. -/
+/-- The image under {name}`syllableLift` of the product of a reduced word of $`\ast_{x} F(x)`,
+multiplied on the left by $`t_i^{-k}`, is a block of $`C_G(u) \times \mathbb{Z}^n`, provided that it
+is not $`t_i^0` and that {lean}`m` does not take the value {lean}`k` on the first syllable. -/
 private theorem isBlock_zpow_mul_syllableLift (hm : Function.Injective m) (hm₀ : ∀ x, m x ≠ 0)
     (hg : g ∉ centralizer {u}) (W : Monoid.CoprodI.Word fun _ : X => FreeGroup Unit) (k : ℤ)
     (hk₀ : W.fstIdx = none → k ≠ 0) (hk : ∀ x, W.fstIdx = some x → m x ≠ k) :
@@ -321,8 +336,9 @@ private theorem isBlock_zpow_mul_syllableLift (hm : Function.Injective m) (hm₀
           ih (m x) (fun _ => hm₀ x) fun y hy hyx => h₁ ?_
     rwa [hm hyx] at hy
 
-/-- The image of a nontrivial element of `F(X)` under `x ↦ (tᵢ^{m x} g) tᵢ (tᵢ^{m x} g)⁻¹` is a
-block of `C_G(u) × ℤⁿ`, for `m` injective with nonzero values. -/
+/-- The image of a nontrivial element of $`F(X)` under
+$`x \mapsto (t_i^{m(x)} g) t_i (t_i^{m(x)} g)^{-1}` is a block of $`C_G(u) \times \mathbb{Z}^n`, for
+{lean}`m` injective with nonzero values. -/
 private theorem isBlock_freeGroupLift (hm : Function.Injective m) (hm₀ : ∀ x, m x ≠ 0)
     (hg : g ∉ centralizer {u}) {w : FreeGroup X} (hw : w ≠ 1) :
     IsBlock true true
@@ -344,9 +360,9 @@ private theorem isBlock_freeGroupLift (hm : Function.Injective m) (hm₀ : ∀ x
 end
 
 variable (u) in
-/-- The homomorphism `K ∗ F(X) →* G(u, ℤⁿ)` that is `f` on `K` and sends the generator `x` to the
-conjugate `(tᵢ g tᵢ^{m x} g) tᵢ (tᵢ g tᵢ^{m x} g)⁻¹` of `tᵢ`, written as the conjugate by `tᵢ g`
-of `(tᵢ^{m x} g) tᵢ (tᵢ^{m x} g)⁻¹`. -/
+/-- The homomorphism from $`K * F(X)` to $`G(u, \mathbb{Z}^n)` that is {lean}`f` on {lean}`K` and
+sends the generator $`x` to the conjugate $`(t_i g t_i^{m(x)} g) t_i (t_i g t_i^{m(x)} g)^{-1}` of
+$`t_i`, written as the conjugate by $`t_i g` of $`(t_i^{m(x)} g) t_i (t_i^{m(x)} g)^{-1}`. -/
 def coprodFreeGroupLift (f : K →* G) (m : X → ℤ) (g : G) (i : Fin n) :
     Monoid.Coprod K (FreeGroup X) →* CentralizerExt u n :=
   Monoid.Coprod.lift (of.comp f) ((MulAut.conj (t i * of g)).toMonoidHom.comp
@@ -370,9 +386,10 @@ variable (u) (f : K →* G) (m : X → ℤ) (g : G) (i : Fin n)
 
 variable {u f m g}
 
-/-- If `C_G(u)` is malnormal and `g ∉ C_G(u)`, then for an embedding `f : K →* G` and an injective
-`m : X → ℤ` with nonzero values, the homomorphism `K ∗ F(X) →* G(u, ℤⁿ)` that is `f` on `K` and
-sends `x` to `(tᵢ g tᵢ^{m x} g) tᵢ (tᵢ g tᵢ^{m x} g)⁻¹` is injective. -/
+/-- If $`C_G(u)` is malnormal and $`g \notin C_G(u)`, then for an embedding {lean}`f : K →* G` and
+an injective $`m : X \to \mathbb{Z}` with nonzero values, the homomorphism from $`K * F(X)` to
+$`G(u, \mathbb{Z}^n)` that is {lean}`f` on {lean}`K` and sends $`x` to
+$`(t_i g t_i^{m(x)} g) t_i (t_i g t_i^{m(x)} g)^{-1}` is injective. -/
 theorem coprodFreeGroupLift_injective (hf : Function.Injective f) (hm : Function.Injective m)
     (hm₀ : ∀ x, m x ≠ 0) (hC : TauCeti.IsTISubgroup (centralizer {u}))
     (hg : g ∉ centralizer {u}) : Function.Injective (coprodFreeGroupLift u f m g i) :=
@@ -386,8 +403,8 @@ open CentralizerExt
 
 variable {H : Type u} [Group H]
 
-/-- Over a nonabelian fully residually free group `H`, the free product `H ∗ ℤⁿ` embeds, over
-`H`, in an iterated extension of centralizers of `H`. -/
+/-- Over a nonabelian fully residually free group {lean}`H`, the free product $`H * \mathbb{Z}^n`
+embeds, over {lean}`H`, in an iterated extension of centralizers of {lean}`H`. -/
 theorem exists_ice_embedding_coprod_pi (hH : IsFullyResiduallyFree H) (hH' : ¬IsMulCommutative H)
     (n : ℕ) : ∃ (E : Type u) (_ : Group E) (j : H →* E) (_ : ICE H E j)
       (f : GHom (inl : H →* Monoid.Coprod H (Fin n → Multiplicative ℤ)) j),
@@ -405,8 +422,9 @@ theorem exists_ice_embedding_coprod_pi (hH : IsFullyResiduallyFree H) (hH' : ¬I
       coprodPiLift_injective 0 Function.injective_id Function.injective_id
         (hH.isCSA.centralizer_isTISubgroup u) hg⟩
 
-/-- Over a nonabelian fully residually free group `H`, the free `H`-group `H[X] = H ∗ F(X)` on a
-countable set embeds, over `H`, in an iterated extension of centralizers of `H`. -/
+/-- Over a nonabelian fully residually free group {lean}`H`, the free {lean}`H`-group
+$`H[X] = H * F(X)` on a countable set embeds, over {lean}`H`, in an iterated extension of
+centralizers of {lean}`H`. -/
 theorem exists_ice_embedding_GX (hH : IsFullyResiduallyFree H) (hH' : ¬IsMulCommutative H)
     (X : Type*) [Countable X] : ∃ (E : Type u) (_ : Group E) (j : H →* E) (_ : ICE H E j)
       (f : GHom (inl : H →* GX H X) j), Function.Injective f := by
@@ -417,9 +435,9 @@ theorem exists_ice_embedding_GX (hH : IsFullyResiduallyFree H) (hH' : ¬IsMulCom
     coprodFreeGroupLift_injective 0 Function.injective_id (fun x y h => he (by simpa using h))
       (fun x => by omega) (hH.isCSA.centralizer_isTISubgroup u) hg⟩
 
-/-- Over a nonabelian fully residually free group `H`, if a group `K` embeds, over `H`, in an
-iterated extension of centralizers of `H`, then so does the free product `K ∗ ℤⁿ` of `K` and a free
-abelian group of rank `n`. -/
+/-- Over a nonabelian fully residually free group {lean}`H`, if a group {lean}`K` embeds, over
+{lean}`H`, in an iterated extension of centralizers of {lean}`H`, then so does the free product
+$`K * \mathbb{Z}^n` of {lean}`K` and a free abelian group of rank {lean}`n`. -/
 theorem exists_ice_embedding_coprod_pi_of_exists_ice_embedding (hH : IsFullyResiduallyFree H)
     (hH' : ¬IsMulCommutative H) {K : Type*} [Group K] {κ : H →* K}
     (hK : ∃ (E : Type u) (_ : Group E) (j : H →* E) (_ : ICE H E j) (f : GHom κ j),

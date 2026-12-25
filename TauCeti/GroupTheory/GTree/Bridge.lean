@@ -6,40 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GTree.Axis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of tree automorphisms with disjoint characteristic sets
 
-Let `G` act on a tree without inversions, and let `A(g)` be the characteristic set of `g ∈ G`: its
-set of fixed vertices if `g` is elliptic, its axis if `g` is hyperbolic. If `A(g)` and `A(h)` are
-disjoint, then `g * h` is hyperbolic; for two elliptic elements this is Serre's lemma
-`TauCeti.GTree.exists_smul_eq_and_smul_eq_of_isElliptic_mul`. For any `g` and `h`, the segment
-between a vertex of `A(g)` and a vertex of `A(h)` lies in `A(g) ∪ A(g * h) ∪ A(h)`. This is the
-key step in showing that the union of the axes of the hyperbolic elements of a subgroup is convex.
+Let $`G` act on a tree without inversions, and let $`A(g)` be the characteristic set of $`g \in G`:
+its set of fixed vertices if $`g` is elliptic, its axis if $`g` is hyperbolic. If $`A(g)` and
+$`A(h)` are disjoint, then $`g \cdot h` is hyperbolic; for two elliptic elements this is Serre's
+lemma {name}`TauCeti.GTree.exists_smul_eq_and_smul_eq_of_isElliptic_mul`. For any $`g` and $`h`, the
+segment between a vertex of $`A(g)` and a vertex of $`A(h)` lies in
+$`A(g) \cup A(g \cdot h) \cup A(h)`. This is the key step in showing that the union of the axes of
+the hyperbolic elements of a subgroup is convex.
 
-The argument goes through the *bridge* between disjoint sets `A(g)` and `A(h)`: the reduced path
-`[a₀, b₀]` meeting `A(g)` only at `a₀` and `A(h)` only at `b₀`. The bridge, reversed, followed by
-a reduced path from `a₀` to `g • a₀` and by the translate of the bridge under `g` does not
-backtrack, and neither does the bridge followed by a reduced path from `b₀` to `h • b₀` and by
-the reversed translate of the bridge under `h`. Gluing these two paths along the translate of the
-bridge under `g` gives a reduced path from `b₀` to `(g * h) • b₀` that is followed by its
-translate under `g * h` without backtracking. Hence `g * h` is hyperbolic and `b₀` lies on its
-axis; the same argument for `h⁻¹` and `g⁻¹` gives `a₀`, so the bridge lies on the axis of `g * h`.
+The argument goes through the _bridge_ between disjoint sets $`A(g)` and $`A(h)`: the reduced path
+$`[a_0, b_0]` meeting $`A(g)` only at $`a_0` and $`A(h)` only at $`b_0`. The bridge, reversed,
+followed by a reduced path from $`a_0` to $`g \cdot a_0` and by the translate of the bridge under
+$`g` does not backtrack, and neither does the bridge followed by a reduced path from $`b_0` to
+$`h \cdot b_0` and by the reversed translate of the bridge under $`h`. Gluing these two paths along
+the translate of the bridge under $`g` gives a reduced path from $`b_0` to $`(g \cdot h) \cdot b_0`
+that is followed by its translate under $`g \cdot h` without backtracking. Hence $`g \cdot h` is
+hyperbolic and $`b_0` lies on its axis; the same argument for $`h^{-1}` and $`g^{-1}` gives $`a_0`,
+so the bridge lies on the axis of $`g \cdot h`.
 
 ## Main results
 
-* `TauCeti.GTree.isHyperbolic_mul_of_disjoint_axis`: the product of two elements with disjoint
-  characteristic sets is hyperbolic.
-* `TauCeti.GTree.convexHull_pair_subset_axis_union`: the segment between vertices of the
-  characteristic sets of `g` and `h` lies in the union of the characteristic sets of `g`, `g * h`
-  and `h`.
+* {forward}`TauCeti.GTree.isHyperbolic_mul_of_disjoint_axis`: the product of two elements with
+  disjoint characteristic sets is hyperbolic.
+* {forward}`TauCeti.GTree.convexHull_pair_subset_axis_union`: the segment between vertices of the
+  characteristic sets of $`g` and $`h` lies in the union of the characteristic sets of $`g`,
+  $`g \cdot h` and $`h`.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.1 and
-  Appendix, Lemma A.1, after F. Paulin, *The Gromov topology on R-trees*, Topology Appl. 32
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.1 and
+  Appendix, Lemma A.1, after F. Paulin, _The Gromov topology on R-trees_, Topology Appl. 32
   (1989).
-* J.-P. Serre, *Trees*, Chapter I, §6.5, Proposition 26.
+* J.-P. Serre, _Trees_, Chapter I, §6.5, Proposition 26.
 -/
 
 public section
@@ -60,8 +65,8 @@ private theorem isChain_map_smul (g : G) {l : List T.E} :
     (l.map (g • ·)).IsChain (fun e f => f ≠ T.rev e) ↔ l.IsChain fun e f => f ≠ T.rev e := by
   simp [List.isChain_map]
 
-/-- The reverse of a path whose darts end outside `A` and start outside `B` has darts ending
-outside `B` and starting outside `A`. -/
+/-- The reverse of a path whose darts end outside {lean}`A` and start outside {lean}`B` has darts
+ending outside {lean}`B` and starting outside {lean}`A`. -/
 private theorem forall_mem_darts_reverse {A B : Set T.V} {a b : T.V} {p : T.Path a b}
     (hp : ∀ e ∈ Path.darts T.toSerreGraph p, T.tgt e ∉ A ∧ T.src e ∉ B) :
     ∀ e ∈ Path.darts T.toSerreGraph p.reverse, T.tgt e ∉ B ∧ T.src e ∉ A := by
@@ -69,9 +74,10 @@ private theorem forall_mem_darts_reverse {A B : Set T.V} {a b : T.V} {p : T.Path
   rintro _ ⟨e, he, rfl⟩
   simpa using (hp e he).symm
 
-/-- Let `c` be a vertex of the characteristic set of `g` and `s` a reduced path ending at `c`
-whose last dart starts outside that set. Then `s`, followed by a reduced path from `c` to `g • c`
-and by the translate under `g` of the reverse of `s`, has no backtracking. -/
+/-- Let {lean}`c` be a vertex of the characteristic set of {lean}`g` and {lean}`s` a reduced path
+ending at {lean}`c` whose last dart starts outside that set. Then {lean}`s`, followed by a reduced
+path from {lean}`c` to $`g \cdot c` and by the translate under {lean}`g` of the reverse of
+{lean}`s`, has no backtracking. -/
 private theorem isChain_darts_of_mem_axis {g : G} {x c : T.V} (hc : c ∈ T.axis g) {s : T.Path x c}
     (hs : Path.IsReduced T.toSerreGraph s)
     (hsc : ∀ d ∈ (Path.darts T.toSerreGraph s).getLast?, T.src d ∉ T.axis g) {r : T.Path c (g • c)}
@@ -105,9 +111,10 @@ section Bridge
 
 variable {g h : G} {a b : T.V} {p : T.Path a b}
 
-/-- Let `p` be a nonempty reduced path from `a ∈ A(g)` to `b ∈ A(h)`, meeting `A(g)` only at `a`
-and `A(h)` only at `b`, and let `α : a → g • a` and `β : b → h • b` be reduced. Then the darts of
-`p⁻¹`, `α`, `g • p`, `g • β` and `(g * h) • p⁻¹`, in this order, show no backtracking. -/
+/-- Let {lean}`p` be a nonempty reduced path from $`a \in A(g)` to $`b \in A(h)`, meeting $`A(g)`
+only at {lean}`a` and $`A(h)` only at {lean}`b`, and let $`\alpha : a \to g \cdot a` and
+$`\beta : b \to h \cdot b` be reduced. Then the darts of $`p^{-1}`, {lean}`α`, $`g \cdot p`,
+$`g \cdot \beta` and $`(g \cdot h) \cdot p^{-1}`, in this order, show no backtracking. -/
 private theorem isChain_darts_bridge (ha : a ∈ T.axis g) (hb : b ∈ T.axis h)
     (hne : Path.darts T.toSerreGraph p ≠ []) (hp : Path.IsReduced T.toSerreGraph p)
     (hpab : ∀ e ∈ Path.darts T.toSerreGraph p, T.tgt e ∉ T.axis g ∧ T.src e ∉ T.axis h)
@@ -128,9 +135,10 @@ private theorem isChain_darts_bridge (ha : a ∈ T.axis g) (hb : b ∈ T.axis h)
   -- The two chains overlap in the darts of `g • p`, which is not empty.
   exact h₁.append_overlap h₂ (by simpa using hne)
 
-/-- Let `p` be a reduced path from `a ∈ A(g)` to `b ∈ A(h)`, `a ≠ b`, meeting `A(g)` only at `a`
-and `A(h)` only at `b`. Then a reduced path from `b` to `(g * h) • b`, starting with the reverse
-of `p`, is followed by its translate under `g * h` without backtracking. -/
+/-- Let {lean}`p` be a reduced path from $`a \in A(g)` to $`b \in A(h)`, $`a \ne b`, meeting $`A(g)`
+only at {lean}`a` and $`A(h)` only at {lean}`b`. Then a reduced path from {lean}`b` to
+$`(g \cdot h) \cdot b`, starting with the reverse of {lean}`p`, is followed by its translate under
+$`g \cdot h` without backtracking. -/
 private theorem exists_isReduced_path_mul_smul (ha : a ∈ T.axis g) (hb : b ∈ T.axis h) (hab : a ≠ b)
     (hp : Path.IsReduced T.toSerreGraph p)
     (hpab : ∀ e ∈ Path.darts T.toSerreGraph p, T.tgt e ∉ T.axis g ∧ T.src e ∉ T.axis h) :
@@ -156,8 +164,8 @@ private theorem exists_isReduced_path_mul_smul (ha : a ∈ T.axis g) (hb : b ∈
   rw [List.head?_map]
   exact Option.mem_map_of_mem _ hf
 
-/-- The end of a reduced path from `A(g)` to `A(h)`, meeting `A(g)` only at its start and `A(h)`
-only at its end, lies in the characteristic set of `g * h`. -/
+/-- The end of a reduced path from $`A(g)` to $`A(h)`, meeting $`A(g)` only at its start and $`A(h)`
+only at its end, lies in the characteristic set of $`g \cdot h`. -/
 private theorem mem_axis_mul_of_isReduced (ha : a ∈ T.axis g) (hb : b ∈ T.axis h) (hab : a ≠ b)
     (hp : Path.IsReduced T.toSerreGraph p)
     (hpab : ∀ e ∈ Path.darts T.toSerreGraph p, T.tgt e ∉ T.axis g ∧ T.src e ∉ T.axis h) :
@@ -165,8 +173,8 @@ private theorem mem_axis_mul_of_isReduced (ha : a ∈ T.axis g) (hb : b ∈ T.ax
   let ⟨_, hq, _, hqgh⟩ := exists_isReduced_path_mul_smul ha hb hab hp hpab
   mem_axis_of_isReduced hq hqgh
 
-/-- The bridge between the characteristic sets of `g` and `h` lies in the characteristic set of
-`g * h`. -/
+/-- The bridge between the characteristic sets of {lean}`g` and {lean}`h` lies in the characteristic
+set of $`g \cdot h`. -/
 private theorem convexHull_pair_subset_axis_mul (ha : a ∈ T.axis g) (hb : b ∈ T.axis h)
     (hab : a ≠ b) (hp : Path.IsReduced T.toSerreGraph p)
     (hpab : ∀ e ∈ Path.darts T.toSerreGraph p, T.tgt e ∉ T.axis g ∧ T.src e ∉ T.axis h) :
@@ -185,9 +193,9 @@ end Bridge
 
 /-- The product of two elements with disjoint characteristic sets is hyperbolic. For elliptic
 elements the characteristic sets are the sets of fixed vertices
-(`GTree.IsElliptic.axis_eq_fixedBy`), so this says that the product of two elliptic elements
+({name}`GTree.IsElliptic.axis_eq_fixedBy`), so this says that the product of two elliptic elements
 without a common fixed vertex is hyperbolic (Serre's lemma,
-`GTree.exists_smul_eq_and_smul_eq_of_isElliptic_mul`). -/
+{name}`GTree.exists_smul_eq_and_smul_eq_of_isElliptic_mul`). -/
 theorem isHyperbolic_mul_of_disjoint_axis {g h : G} (hd : Disjoint (T.axis g) (T.axis h)) :
     T.IsHyperbolic (g * h) := by
   obtain ⟨a, ha, b, hb, p, hp, hpab⟩ := ((connected_iff _).mp
@@ -199,10 +207,10 @@ theorem isHyperbolic_mul_of_disjoint_axis {g h : G} (hd : Disjoint (T.axis g) (T
   have h0 : T.dist b ((g * h) • b) = 0 := by rw [hgh, dist_self]
   rwa [T.isTree.isAcyclic.dist_eq_length hq, ← Path.length_darts, List.length_eq_zero_iff] at h0
 
-/-- The segment between points of the characteristic sets of two elements `g` and `h` lies in the
-union of the characteristic sets of `g`, of `g * h` and of `h`. Since `g * h` lies in every
-subgroup containing `g` and `h`, this makes the union of the axes of the hyperbolic elements of a
-subgroup convex. -/
+/-- The segment between points of the characteristic sets of two elements {lean}`g` and {lean}`h`
+lies in the union of the characteristic sets of {lean}`g`, of $`g \cdot h` and of {lean}`h`. Since
+$`g \cdot h` lies in every subgroup containing {lean}`g` and {lean}`h`, this makes the union of the
+axes of the hyperbolic elements of a subgroup convex. -/
 theorem convexHull_pair_subset_axis_union {g h : G} {a b : T.V} (ha : a ∈ T.axis g)
     (hb : b ∈ T.axis h) : T.convexHull {a, b} ⊆ T.axis g ∪ T.axis (g * h) ∪ T.axis h := by
   obtain ⟨a₀, ha₀, b₀, hb₀, p, hp, hpab⟩ := ((connected_iff _).mp

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient action on an abelian normal subgroup
 
-If `N` is abelian and normal in `G`, conjugation on `N` factors through `G ⧸ N`.
-`Subgroup.quotientConjugationAction` supplies this action explicitly, rather than as a global
-instance. The quotient extension induces precisely this action, so its normalized sections
+If $`N` is abelian and normal in $`G`, conjugation on $`N` factors through $`G / N`.
+{forward}`Subgroup.quotientConjugationAction` supplies this action explicitly, rather than as a
+global instance. The quotient extension induces precisely this action, so its normalized sections
 have factor sets with coefficients in this conjugation module.
 
-The construction descends Mathlib's `MulAut.conjNormal` along the quotient homomorphism.
+The construction descends Mathlib's {name}`MulAut.conjNormal` along the quotient homomorphism.
 -/
 
 public section
@@ -27,7 +30,7 @@ open scoped IsMulCommutative
 variable {G : Type*} [Group G] (N : Subgroup G) [N.Normal] [IsMulCommutative N]
 
 /-- Conjugation on an abelian normal subgroup, viewed as an action of the quotient group.
-Use `letI := N.quotientConjugationAction` to install the action locally. -/
+Use {tactic}`letI := N.quotientConjugationAction` to install the action locally. -/
 @[instance_reducible]
 def quotientConjugationAction : MulDistribMulAction (G ⧸ N) N :=
   MulDistribMulAction.compHom N (QuotientGroup.lift N MulAut.conjNormal fun g hg => by
@@ -40,7 +43,7 @@ def quotientConjugationAction : MulDistribMulAction (G ⧸ N) N :=
 
 attribute [local instance] quotientConjugationAction
 
-/-- A coset acts on `N` by conjugation by any representative. -/
+/-- A coset acts on {lean}`N` by conjugation by any representative. -/
 @[simp]
 theorem quotientConjugationAction_mk_smul (g : G) (n : N) :
     (g : G ⧸ N) • n = MulAut.conjNormal g n :=

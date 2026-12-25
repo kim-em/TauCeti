@@ -10,6 +10,9 @@ public import TauCeti.GroupTheory.AlmostSimple
 import TauCeti.Algebra.Group.Action.Faithful
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.GroupAction.Primitive.Socle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost simple groups acting on sets
@@ -19,71 +22,76 @@ quasi-primitive and primitive actions.
 
 ## Centralizers in quasi-primitive groups
 
-Let `G` act quasi-primitively on `Ω`, and let `T` be a normal subgroup of `G` that is not
-commutative, such that `T` and its centralizer act faithfully on `Ω`; when `G` acts faithfully, so
-does every subgroup. Then either the centralizer of `T` is trivial, or it is a minimal normal
-subgroup of `G` other than `T`, and `T` and its centralizer both act freely
-(`Subgroup.centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative`). Both are nontrivial
-normal subgroups, so they also act transitively, hence regularly, by
-`MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot`. Neither simplicity nor
-minimality of `T` is assumed. Indeed, a nontrivial centralizer `C` of a nontrivial normal subgroup
-acts freely, and every nontrivial normal subgroup of `G` inside `C` is transitive, hence all of
-`C` (`Subgroup.isMinimalNormal_centralizer_of_normal`); and `C ≠ T` because `T` is not
+Let $`G` act quasi-primitively on $`\Omega`, and let $`T` be a normal subgroup of $`G` that is not
+commutative, such that $`T` and its centralizer act faithfully on $`\Omega`; when $`G` acts
+faithfully, so does every subgroup. Then either the centralizer of $`T` is trivial, or it is a
+minimal normal subgroup of $`G` other than $`T`, and $`T` and its centralizer both act freely
+({forward}`Subgroup.centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative`). Both are
+nontrivial normal subgroups, so they also act transitively, hence regularly, by
+{name}`MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot`. Neither simplicity nor
+minimality of $`T` is assumed. Indeed, a nontrivial centralizer $`C` of a nontrivial normal subgroup
+acts freely, and every nontrivial normal subgroup of $`G` inside $`C` is transitive, hence all of
+$`C` ({forward}`Subgroup.isMinimalNormal_centralizer_of_normal`); and $`C \ne T` because $`T` is not
 commutative.
 
-If `T` is moreover a minimal normal subgroup, in particular if `T` is simple, the second case is
+If $`T` is moreover a minimal normal subgroup, in particular if $`T` is simple, the second case is
 the case of two distinct minimal normal subgroups of
-`TauCeti.GroupTheory.GroupAction.Primitive.Socle`, so `T` and its centralizer are isomorphic
-(`Subgroup.IsMinimalNormal.mulEquivOfNe`). If `T` is simple, the first case says that `G` is almost
-simple with socle `T` (`Subgroup.isAlmostSimple_or_isMinimalNormal_centralizer`).
+{module}`TauCeti.GroupTheory.GroupAction.Primitive.Socle`, so $`T` and its centralizer are
+isomorphic ({name}`Subgroup.IsMinimalNormal.mulEquivOfNe`). If $`T` is simple, the first case says
+that $`G` is almost simple with socle $`T`
+({forward}`Subgroup.isAlmostSimple_or_isMinimalNormal_centralizer`).
 
 ## The normalizer of a primitive group
 
-Let `K` be a subgroup of `G` acting primitively and not freely on `Ω`, such that `K` and its
-centralizer act faithfully; the main case is a subgroup `K` of `Equiv.Perm Ω`, where every
-subgroup acts faithfully. The centralizer of `K` is trivial
-(`Subgroup.centralizer_eq_bot_of_isPreprimitive_of_not_isCancelSMul`), so conjugation embeds the
-normalizer of `K` in the automorphism group of `K`
-(`Subgroup.normalizerMonoidHom_injective_of_isPreprimitive`), and the order of the normalizer
-divides the order of `MulAut K`, with no finiteness hypothesis
-(`Subgroup.natCard_normalizer_dvd_natCard_mulAut_of_isPreprimitive`). Every subgroup `H` with `K`
-normal in `H` lies in the normalizer, by Mathlib's `Subgroup.le_normalizer_of_normal_subgroupOf`.
-If `K` is a nonabelian simple group, it cannot act freely, since a group acting primitively and
-freely is cyclic (`MulAction.IsPreprimitive.isCyclic_of_isCancelSMul`); then every
-subgroup between `K` and its normalizer, the normalizer included, is almost simple with socle `K`
-(`Subgroup.isAlmostSimple_of_le_normalizer_of_isPreprimitive`).
+Let $`K` be a subgroup of $`G` acting primitively and not freely on $`\Omega`, such that $`K` and
+its centralizer act faithfully; the main case is a subgroup $`K` of {forward_lean}`Equiv.Perm Ω`,
+where every subgroup acts faithfully. The centralizer of $`K` is trivial
+({name}`Subgroup.centralizer_eq_bot_of_isPreprimitive_of_not_isCancelSMul`), so conjugation embeds
+the normalizer of $`K` in the automorphism group of $`K`
+({forward}`Subgroup.normalizerMonoidHom_injective_of_isPreprimitive`), and the order of the
+normalizer divides the order of $`\operatorname{MulAut}(K)`, with no finiteness hypothesis
+({forward}`Subgroup.natCard_normalizer_dvd_natCard_mulAut_of_isPreprimitive`). Every subgroup $`H`
+with $`K` normal in $`H` lies in the normalizer, by Mathlib's
+{name}`Subgroup.le_normalizer_of_normal_subgroupOf`. If $`K` is a nonabelian simple group, it cannot
+act freely, since a group acting primitively and freely is cyclic
+({name}`MulAction.IsPreprimitive.isCyclic_of_isCancelSMul`); then every subgroup between $`K` and
+its normalizer, the normalizer included, is almost simple with socle $`K`
+({forward}`Subgroup.isAlmostSimple_of_le_normalizer_of_isPreprimitive`).
 
 ## Transitive subgroups
 
-For an almost simple group `G` whose socle `T` acts transitively on `Ω`, the socle supplements
-every point stabilizer, `T ⊔ stabilizer G a = ⊤`, by `Subgroup.sup_stabilizer_eq_top` in
-`TauCeti.GroupTheory.GroupAction.Stabilizer.Supplement`, and `Ω` is isomorphic as a `T`-set to the
-cosets of `stabilizer T a`, by `TauCeti.quotientStabilizerEquiv` and
-`TauCeti.quotientStabilizerEquiv_smul` applied to the action of `T`.
+For an almost simple group $`G` whose socle $`T` acts transitively on $`\Omega`, the socle
+supplements every point stabilizer, $`T \sqcup \operatorname{stabilizer}(G, a) = \top`, by
+{name (scope := "TauCeti.GroupTheory.GroupAction.Stabilizer.Supplement")}`Subgroup.sup_stabilizer_eq_top`
+in {module -checked}`TauCeti.GroupTheory.GroupAction.Stabilizer.Supplement`, and $`\Omega` is
+isomorphic as a $`T`-set to the cosets of $`\operatorname{stabilizer}(T, a)`, by
+{name (scope := "TauCeti.GroupTheory.GroupAction.Transitive")}`TauCeti.quotientStabilizerEquiv` and
+{name (scope := "TauCeti.GroupTheory.GroupAction.Transitive")}`TauCeti.quotientStabilizerEquiv_smul`
+applied to the action of $`T`.
 
 ## Main results
 
-* `Subgroup.isMinimalNormal_centralizer_of_normal`: in a quasi-primitive group, a nontrivial
-  centralizer of a nontrivial normal subgroup is a minimal normal subgroup.
-* `Subgroup.centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative`: the centralizer of a
-  noncommutative normal subgroup `T` of a quasi-primitive group is trivial, or a minimal normal
-  subgroup other than `T`, with `T` and its centralizer both acting freely.
-* `Subgroup.isAlmostSimple_or_isMinimalNormal_centralizer`: a quasi-primitive group with a
-  nonabelian simple normal subgroup `T` is almost simple, or the centralizer of `T` is a second
+* {forward}`Subgroup.isMinimalNormal_centralizer_of_normal`: in a quasi-primitive group, a
+  nontrivial centralizer of a nontrivial normal subgroup is a minimal normal subgroup.
+* {forward}`Subgroup.centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative`: the centralizer
+  of a noncommutative normal subgroup $`T` of a quasi-primitive group is trivial, or a minimal
+  normal subgroup other than $`T`, with $`T` and its centralizer both acting freely.
+* {forward}`Subgroup.isAlmostSimple_or_isMinimalNormal_centralizer`: a quasi-primitive group with a
+  nonabelian simple normal subgroup $`T` is almost simple, or the centralizer of $`T` is a second
   minimal normal subgroup.
-* `Subgroup.normalizerMonoidHom_injective_of_isPreprimitive`,
-  `Subgroup.natCard_normalizer_dvd_natCard_mulAut_of_isPreprimitive`: the normalizer of a
+* {forward}`Subgroup.normalizerMonoidHom_injective_of_isPreprimitive`,
+  {forward}`Subgroup.natCard_normalizer_dvd_natCard_mulAut_of_isPreprimitive`: the normalizer of a
   primitive group that does not act freely embeds in its automorphism group.
-* `Subgroup.isAlmostSimple_of_le_normalizer_of_isPreprimitive`: the groups between a nonabelian
-  simple primitive group and its normalizer are almost simple.
-* `Subgroup.socle_eq_subgroupOf_of_le_normalizer_of_isPreprimitive`: their socle is the copy of
-  the simple primitive group.
+* {forward}`Subgroup.isAlmostSimple_of_le_normalizer_of_isPreprimitive`: the groups between a
+  nonabelian simple primitive group and its normalizer are almost simple.
+* {forward}`Subgroup.socle_eq_subgroupOf_of_le_normalizer_of_isPreprimitive`: their socle is the
+  copy of the simple primitive group.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §4.3 and §4.2, Theorem 4.2A.
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §4.2.
 -/
 
@@ -102,11 +110,11 @@ section QuasiPreprimitive
 variable [IsQuasiPreprimitive G Ω]
 
 variable (Ω) in
-/-- In a group acting quasi-primitively on `Ω`, let `N` be a nontrivial normal subgroup such that
-`N` and its centralizer act faithfully on `Ω`. If the centralizer of `N` is nontrivial, it is a
-minimal normal subgroup: it acts freely, and a nontrivial normal subgroup of a quasi-primitive
-group that acts freely is minimal normal. When the whole group acts faithfully, so does every
-subgroup. -/
+/-- In a group acting quasi-primitively on {lean}`Ω`, let {lean}`N` be a nontrivial normal subgroup
+such that {lean}`N` and its centralizer act faithfully on {lean}`Ω`. If the centralizer of {lean}`N`
+is nontrivial, it is a minimal normal subgroup: it acts freely, and a nontrivial normal subgroup of
+a quasi-primitive group that acts freely is minimal normal. When the whole group acts faithfully, so
+does every subgroup. -/
 theorem isMinimalNormal_centralizer_of_normal (N : Subgroup G) [N.Normal] [FaithfulSMul N Ω]
     [FaithfulSMul (centralizer (N : Set G)) Ω] (hN : N ≠ ⊥)
     (hC : centralizer (N : Set G) ≠ ⊥) : (centralizer (N : Set G)).IsMinimalNormal :=
@@ -116,13 +124,14 @@ theorem isMinimalNormal_centralizer_of_normal (N : Subgroup G) [N.Normal] [Faith
   isMinimalNormal_of_normal_of_isCancelSMul Ω _ hC
 
 variable (Ω) in
-/-- **The centralizer of a normal subgroup of a quasi-primitive group.** In a group acting
-quasi-primitively on `Ω`, let `T` be a normal subgroup that is not commutative, such that `T` and
-its centralizer act faithfully on `Ω`. Then either the centralizer of `T` is trivial, or it is a
-minimal normal subgroup other than `T`, and `T` and its centralizer both act freely; by
-`MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot` they also act transitively,
-hence regularly. Neither simplicity nor minimality of `T` is assumed. When the whole group acts
-faithfully, so does every subgroup. -/
+/-- *The centralizer of a normal subgroup of a quasi-primitive group.* In a group acting
+quasi-primitively on {lean}`Ω`, let {lean}`T` be a normal subgroup that is not commutative, such
+that {lean}`T` and its centralizer act faithfully on {lean}`Ω`. Then either the centralizer of
+{lean}`T` is trivial, or it is a minimal normal subgroup other than {lean}`T`, and {lean}`T` and its
+centralizer both act freely; by
+{name}`MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot` they also act
+transitively, hence regularly. Neither simplicity nor minimality of {lean}`T` is assumed. When the
+whole group acts faithfully, so does every subgroup. -/
 theorem centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative (T : Subgroup G) [T.Normal]
     [FaithfulSMul T Ω] [FaithfulSMul (centralizer (T : Set G)) Ω] (hT : ¬IsMulCommutative T) :
     centralizer (T : Set G) = ⊥ ∨
@@ -139,14 +148,14 @@ theorem centralizer_eq_bot_or_isMinimalNormal_of_not_isMulCommutative (T : Subgr
   exact le_centralizer_iff_isMulCommutative.mp h.ge
 
 variable (Ω) in
-/-- In a group `G` acting quasi-primitively on `Ω`, let `T` be a normal subgroup that is a
-nonabelian simple group, such that `T` and its centralizer act faithfully on `Ω`. Then either `G`
-is almost simple, with socle `T` by `Subgroup.socle_eq_of_centralizer_eq_bot`, or the centralizer
-of `T` is a minimal normal subgroup other than `T`, and `T` and its centralizer both act freely
-(and transitively, by `MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot`). In the
-second case `T` and its centralizer are isomorphic, by
-`Subgroup.IsMinimalNormal.mulEquivOfNe`. When the whole group acts faithfully, so does every
-subgroup. -/
+/-- In a group {lean}`G` acting quasi-primitively on {lean}`Ω`, let {lean}`T` be a normal subgroup
+that is a nonabelian simple group, such that {lean}`T` and its centralizer act faithfully on
+{lean}`Ω`. Then either {lean}`G` is almost simple, with socle {lean}`T` by
+{name}`Subgroup.socle_eq_of_centralizer_eq_bot`, or the centralizer of {lean}`T` is a minimal normal
+subgroup other than {lean}`T`, and {lean}`T` and its centralizer both act freely (and transitively,
+by {name}`MulAction.IsQuasiPreprimitive.isPretransitive_of_normal_of_ne_bot`). In the second case
+{lean}`T` and its centralizer are isomorphic, by {name}`Subgroup.IsMinimalNormal.mulEquivOfNe`. When
+the whole group acts faithfully, so does every subgroup. -/
 theorem isAlmostSimple_or_isMinimalNormal_centralizer (T : Subgroup G) [T.Normal]
     [IsSimpleGroup T] [FaithfulSMul T Ω] [FaithfulSMul (centralizer (T : Set G)) Ω]
     (hT : ¬IsMulCommutative T) :
@@ -165,25 +174,27 @@ section Normalizer
 variable (K : Subgroup G) [FaithfulSMul K Ω] [FaithfulSMul (centralizer (K : Set G)) Ω]
   [IsPreprimitive K Ω]
 
-/-- Let `K` be a subgroup acting primitively and not freely on `Ω`, such that `K` and its
-centralizer act faithfully. Then conjugation embeds the normalizer of `K` in the automorphism
-group of `K`, since the centralizer of `K` is trivial. For a subgroup `K` of `Equiv.Perm Ω` the
-faithfulness hypotheses hold automatically. -/
+/-- Let {lean}`K` be a subgroup acting primitively and not freely on {lean}`Ω`, such that {lean}`K`
+and its centralizer act faithfully. Then conjugation embeds the normalizer of {lean}`K` in the
+automorphism group of {lean}`K`, since the centralizer of {lean}`K` is trivial. For a subgroup
+{lean}`K` of {lean}`Equiv.Perm Ω` the faithfulness hypotheses hold automatically. -/
 theorem normalizerMonoidHom_injective_of_isPreprimitive (hK : ¬IsCancelSMul K Ω) :
     Function.Injective K.normalizerMonoidHom := by
   rw [← MonoidHom.ker_eq_bot_iff, normalizerMonoidHom_ker,
     centralizer_eq_bot_of_isPreprimitive_of_not_isCancelSMul K hK, bot_subgroupOf]
 
-/-- Let `K` be a subgroup acting primitively and not freely on `Ω`, such that `K` and its
-centralizer act faithfully. Then the order of the normalizer of `K` divides the order of the
-automorphism group of `K`. No finiteness is assumed: the order of an infinite group is `0`. -/
+/-- Let {lean}`K` be a subgroup acting primitively and not freely on {lean}`Ω`, such that {lean}`K`
+and its centralizer act faithfully. Then the order of the normalizer of {lean}`K` divides the order
+of the automorphism group of {lean}`K`. No finiteness is assumed: the order of an infinite group is
+$`0`. -/
 theorem natCard_normalizer_dvd_natCard_mulAut_of_isPreprimitive (hK : ¬IsCancelSMul K Ω) :
     Nat.card (normalizer (K : Set G)) ∣ Nat.card (MulAut K) :=
   card_dvd_of_injective _ (normalizerMonoidHom_injective_of_isPreprimitive K hK)
 
-/-- Let `K` be a simple subgroup acting primitively and not freely on `Ω`, such that `K` and its
-centralizer act faithfully. Then the socle of every subgroup `H` lying between `K` and the
-normalizer of `K` is the copy of `K` in `H`, since the centralizer of `K` is trivial. -/
+/-- Let {lean}`K` be a simple subgroup acting primitively and not freely on {lean}`Ω`, such that
+{lean}`K` and its centralizer act faithfully. Then the socle of every subgroup {lean}`H` lying
+between {lean}`K` and the normalizer of {lean}`K` is the copy of {lean}`K` in {lean}`H`, since the
+centralizer of {lean}`K` is trivial. -/
 theorem socle_eq_subgroupOf_of_le_normalizer_of_isPreprimitive [IsSimpleGroup K]
     (hK : ¬IsCancelSMul K Ω) {H : Subgroup G} (hKH : K ≤ H) (hH : H ≤ normalizer (K : Set G)) :
     socle H = K.subgroupOf H :=
@@ -192,11 +203,11 @@ theorem socle_eq_subgroupOf_of_le_normalizer_of_isPreprimitive [IsSimpleGroup K]
 
 variable (Ω) in
 include Ω in
-/-- Let `K` be a subgroup acting primitively on `Ω`, such that `K` and its centralizer act
-faithfully, and let `K` be a nonabelian simple group. Every subgroup `H` lying between `K` and the
-normalizer of `K`, for instance the normalizer itself, is almost simple; its socle is `K`, by
-`TauCeti.socle_eq_subgroupOf_of_le_normalizer`. Here `K` does not act freely, since a group acting
-primitively and freely is cyclic. -/
+/-- Let {lean}`K` be a subgroup acting primitively on {lean}`Ω`, such that {lean}`K` and its
+centralizer act faithfully, and let {lean}`K` be a nonabelian simple group. Every subgroup {lean}`H`
+lying between {lean}`K` and the normalizer of {lean}`K`, for instance the normalizer itself, is
+almost simple; its socle is {lean}`K`, by {name}`TauCeti.socle_eq_subgroupOf_of_le_normalizer`. Here
+{lean}`K` does not act freely, since a group acting primitively and freely is cyclic. -/
 theorem isAlmostSimple_of_le_normalizer_of_isPreprimitive [IsSimpleGroup K]
     (hK : ¬IsMulCommutative K) {H : Subgroup G} (hKH : K ≤ H)
     (hH : H ≤ normalizer (K : Set G)) : IsAlmostSimple H :=

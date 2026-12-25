@@ -6,22 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GTree.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant graph morphisms of trees and parallel edges
 
-An equivariant *graph morphism* between two `G`-trees (`GTree.Hom`) sends vertices to vertices
-and darts to darts, compatibly with sources, reversal and the action: it sends every edge onto an
-edge. It is determined by its map of vertices, which is a geodesic morphism of `G`-trees and is
-surjective when the target is minimal.
+An equivariant _graph morphism_ between two $`G`-trees
+({forward (full := TauCeti.GTree.Hom)}`GTree.Hom`) sends vertices to vertices and darts to darts,
+compatibly with sources, reversal and the action: it sends every edge onto an edge. It is determined
+by its map of vertices, which is a geodesic morphism of $`G`-trees and is surjective when the target
+is minimal.
 
-Let `φ : S → T` be such a morphism. A vertex `x` of `S` is *unfolded* (`GTree.Hom.IsUnfoldedAt`)
-when exactly two darts start at `x` and `φ` sends them to distinct darts: `S` looks at `x` like
-a subdivision point of an edge on which `φ` is injective. Two edges of `S` are *parallel* when
-one is reached from the other through unfolded vertices, and `GTree.Hom.ParallelClass` is the set
-of classes of darts under parallelism, reversal and the action of `G`. A tree with finitely many
-orbits of darts has finitely many parallel classes, and when every vertex is unfolded, as for the
-identity of the line, there is at most one.
+Let $`\varphi : S \to T` be such a morphism. A vertex $`x` of $`S` is _unfolded_
+({forward (full := TauCeti.GTree.Hom.IsUnfoldedAt)}`GTree.Hom.IsUnfoldedAt`) when exactly two darts
+start at $`x` and $`\varphi` sends them to distinct darts: $`S` looks at $`x` like a subdivision
+point of an edge on which $`\varphi` is injective. Two edges of $`S` are _parallel_ when one is
+reached from the other through unfolded vertices, and
+{forward (full := TauCeti.GTree.Hom.ParallelClass)}`GTree.Hom.ParallelClass` is the set of classes
+of darts under parallelism, reversal and the action of $`G`. A tree with finitely many orbits of
+darts has finitely many parallel classes, and when every vertex is unfolded, as for the identity of
+the line, there is at most one.
 
 Parallel classes are meant for trees dual to invariant patterns of tracks in a two-complex,
 where the two darts at an unfolded vertex play the role of the two boundary tracks of an
@@ -31,22 +37,23 @@ this bound to show that a sequence of refinements of trees is eventually dominat
 
 ## Main definitions
 
-* `TauCeti.GTree.Hom`: equivariant graph morphisms of `G`-trees.
-* `TauCeti.GTree.Hom.IsUnfoldedAt`: exactly two darts start at the vertex, with distinct images.
-* `TauCeti.GTree.Hom.ParallelClass`: orbits of classes of parallel edges.
+* {forward}`TauCeti.GTree.Hom`: equivariant graph morphisms of $`G`-trees.
+* {forward}`TauCeti.GTree.Hom.IsUnfoldedAt`: exactly two darts start at the vertex, with distinct
+  images.
+* {forward}`TauCeti.GTree.Hom.ParallelClass`: orbits of classes of parallel edges.
 
 ## Main statements
 
-* `TauCeti.GTree.Hom.isGeodesicMorphism`: the vertex map identifies the ends of no dart.
-* `TauCeti.GTree.Hom.mapV_surjective_of_isMinimal`: surjectivity onto a minimal tree.
-* `TauCeti.GTree.Hom.finite_parallelClass`,
-  `TauCeti.GTree.Hom.subsingleton_parallelClass_of_forall_isUnfoldedAt`: counting classes.
+* {forward}`TauCeti.GTree.Hom.isGeodesicMorphism`: the vertex map identifies the ends of no dart.
+* {forward}`TauCeti.GTree.Hom.mapV_surjective_of_isMinimal`: surjectivity onto a minimal tree.
+* {forward}`TauCeti.GTree.Hom.finite_parallelClass`,
+  {forward}`TauCeti.GTree.Hom.subsingleton_parallelClass_of_forall_isUnfoldedAt`: counting classes.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.4 and
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.4 and
   the proof of Proposition 2.24.
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   §2 (bands and parallel tracks).
 -/
 
@@ -63,9 +70,9 @@ namespace GTree
 variable {G : Type w} [Group G] {S : GTree.{u, v} G} {T : GTree.{u', v'} G}
 
 variable (S T) in
-/-- An equivariant graph morphism of `G`-trees: a morphism of the underlying Serre graphs whose
-map of vertices commutes with the actions. It sends every edge onto an edge, and its map of darts
-commutes with the actions as well (`GTree.Hom.map_smul_dart`). -/
+/-- An equivariant graph morphism of {lean}`G`-trees: a morphism of the underlying Serre graphs
+whose map of vertices commutes with the actions. It sends every edge onto an edge, and its map of
+darts commutes with the actions as well ({forward}`GTree.Hom.map_smul_dart`). -/
 structure Hom extends SerreGraph.Hom S.toSerreGraph T.toSerreGraph where
   /-- The map of vertices is equivariant. -/
   map_smul_vertex : ∀ (g : G) (x : S.V), mapV (g • x) = g • mapV x
@@ -74,7 +81,7 @@ namespace Hom
 
 attribute [simp] map_smul_vertex
 
-/-- An equivariant graph morphism of `G`-trees is determined by its map of vertices. -/
+/-- An equivariant graph morphism of {lean}`G`-trees is determined by its map of vertices. -/
 @[ext] theorem ext {φ ψ : S.Hom T} (h : ∀ x, φ.mapV x = ψ.mapV x) : φ = ψ := by
   -- A dart of the tree `T` is determined by its ends.
   have hE (e : S.E) : φ.mapE e = ψ.mapE e :=
@@ -85,7 +92,7 @@ attribute [simp] map_smul_vertex
   rfl
 
 variable (T) in
-/-- The identity of a `G`-tree, as an equivariant graph morphism. -/
+/-- The identity of a {lean}`G`-tree, as an equivariant graph morphism. -/
 protected def id : T.Hom T where
   toHom := SerreGraph.Hom.id T.toSerreGraph
   map_smul_vertex _ _ := by simp
@@ -113,8 +120,8 @@ def toMulActionHom : S.V →[G] T.V where
 theorem isGeodesicMorphism : IsGeodesicMorphism φ.toMulActionHom :=
   isGeodesicMorphism_iff.mpr fun e h => T.isAcyclic.src_ne_tgt (φ.mapE e) (by simpa using h)
 
-/-- An equivariant graph morphism to a minimal `G`-tree is surjective on vertices: its image is
-an invariant subtree. -/
+/-- An equivariant graph morphism to a minimal {lean}`G`-tree is surjective on vertices: its image
+is an invariant subtree. -/
 theorem mapV_surjective_of_isMinimal (hT : T.IsMinimal) : Function.Surjective φ.mapV := by
   refine Set.range_eq_univ.mp (isMinimal_iff.mp hT _ (Set.range_nonempty _)
     (isConvex_iff.mpr ?_) ?_)
@@ -130,8 +137,8 @@ theorem mapV_surjective_of_isMinimal (hT : T.IsMinimal) : Function.Surjective φ
   · rintro g _ ⟨x, rfl⟩
     exact ⟨g • x, φ.map_smul_vertex g x⟩
 
-/-- The vertex `x` is *unfolded* by `φ` when exactly two darts start at `x` and `φ` sends them
-to distinct darts. -/
+/-- The vertex {lean}`x` is _unfolded_ by {lean}`φ` when exactly two darts start at {lean}`x` and
+{lean}`φ` sends them to distinct darts. -/
 def IsUnfoldedAt (x : S.V) : Prop :=
   ∃ e₁ e₂ : S.E, φ.mapE e₁ ≠ φ.mapE e₂ ∧ ∀ e : S.E, S.src e = x ↔ e = e₁ ∨ e = e₂
 
@@ -165,8 +172,8 @@ theorem parallelStep_iff {e e' : S.E} : φ.ParallelStep e e' ↔
     (∃ g : G, e' = g • e) ∨ e' = S.rev e ∨ (S.src e = S.src e' ∧ φ.IsUnfoldedAt (S.src e)) :=
   Iff.rfl
 
-/-- The orbits of classes of parallel edges of `S` with respect to `φ`: the quotient of the darts
-by the action, reversal, and passage through unfolded vertices. -/
+/-- The orbits of classes of parallel edges of {lean}`S` with respect to {lean}`φ`: the quotient of
+the darts by the action, reversal, and passage through unfolded vertices. -/
 def ParallelClass : Type v :=
   Quot φ.ParallelStep
 

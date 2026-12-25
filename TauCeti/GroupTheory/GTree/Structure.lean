@@ -7,45 +7,55 @@ module
 
 public import TauCeti.GroupTheory.GTree.QuotientGraphOfGroups
 public import TauCeti.GroupTheory.GraphOfGroups.BassSerre.Tree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A tree with a group action is the Bass–Serre tree of its quotient graph of groups
 
-Let a group `G` act on a tree `T` without inversions, let `D : T.Lifting` be a lifting of the
-quotient graph `B = T / G`, and let `𝔹 = D.graphOfGroups` be the quotient graph of groups. For a
-base vertex `b₀` of `B`, the fundamental group `π₁(𝔹, b₀)` is isomorphic to `G` by
-`D.π₁Equiv b₀`, which sends the class of a closed `𝔹`-path `p` at `b₀` to its image in `G`: the
-product of its vertex group elements, read in `G`, and of the elements `D.twist y` of its darts `y`.
-This file shows that, through this isomorphism, `T` is the Bass–Serre tree `X(𝔹, b₀)` of `𝔹`.
+Let a group $`G` act on a tree $`T` without inversions, let $`D`, a {name}`TauCeti.GTree.Lifting` of
+$`T`, be a lifting of the quotient graph $`B = T / G`, and let $`\mathbb{B}` =
+{name}`TauCeti.GTree.Lifting.graphOfGroups` of $`D` be the quotient graph of groups. For a base
+vertex $`b_0` of $`B`, the fundamental group $`\pi_1(\mathbb{B}, b_0)` is isomorphic to $`G` by
+$`D`'s {name}`TauCeti.GTree.Lifting.π₁Equiv` at $`b_0`, which sends the class of a closed
+$`\mathbb{B}`-path $`p` at $`b_0` to its image in $`G`: the product of its vertex group elements,
+read in $`G`, and of the elements $`D`'s {name}`TauCeti.GTree.Lifting.twist` at $`y` of its darts
+$`y`. This file shows that, through this isomorphism, $`T` is the Bass–Serre tree
+$`X(\mathbb{B}, b_0)` of $`\mathbb{B}`.
 
-The comparison maps send the vertex `p 𝔹_b` of `X(𝔹, b₀)` to the translate of the lifted vertex
-`D.vertex b` by the image of `p` in `G`, and the dart `p α_y(𝔹_y)` over a dart `y` of `B` to the
-translate of the lifted dart `D.dart y` by the image of `p`. They are bijective, commute with the
-source and reversal maps, lie over the quotient graph `B` and are equivariant for `D.π₁Equiv b₀`;
-together they form the isomorphism of Serre graphs `D.treeIso b₀` from `X(𝔹, b₀)` to `T`.
+The comparison maps send the vertex $`p \mathbb{B}_b` of $`X(\mathbb{B}, b_0)` to the translate of
+the lifted vertex {name}`TauCeti.GTree.Lifting.vertex` of $`D` at $`b` by the image of $`p` in $`G`,
+and the dart $`p \alpha_y(\mathbb{B}_y)` over a dart $`y` of $`B` to the translate of the lifted
+dart {name}`TauCeti.GTree.Lifting.dart` of $`D` at $`y` by the image of $`p`. They are bijective,
+commute with the source and reversal maps, lie over the quotient graph $`B` and are equivariant for
+$`D`'s {name}`TauCeti.GTree.Lifting.π₁Equiv` at $`b_0`; together they form the isomorphism of Serre
+graphs $`D`'s {forward}`TauCeti.GTree.Lifting.treeIso` at $`b_0` from $`X(\mathbb{B}, b_0)` to $`T`.
 
 ## Main definitions
 
-* `TauCeti.GTree.Lifting.treeMapV`, `TauCeti.GTree.Lifting.treeMapE`: the comparison maps from the
-  vertices and darts of the Bass–Serre tree of `D.graphOfGroups` to those of `T`.
-* `TauCeti.GTree.Lifting.treeIso`: the isomorphism of Serre graphs from the Bass–Serre tree of
-  `D.graphOfGroups` to `T`.
+* {forward}`TauCeti.GTree.Lifting.treeMapV`, {forward}`TauCeti.GTree.Lifting.treeMapE`: the
+  comparison maps from the vertices and darts of the Bass–Serre tree of $`D`'s
+  {name}`TauCeti.GTree.Lifting.graphOfGroups` to those of $`T`.
+* {forward}`TauCeti.GTree.Lifting.treeIso`: the isomorphism of Serre graphs from the Bass–Serre tree
+  of $`D`'s {name}`TauCeti.GTree.Lifting.graphOfGroups` to $`T`.
 
 ## Main results
 
-* `TauCeti.GTree.Lifting.treeMapV_smul`, `TauCeti.GTree.Lifting.treeMapE_smul`: the comparison
-  maps are equivariant for the isomorphism `D.π₁Equiv b₀ : π₁(𝔹, b₀) ≃* G`.
-* `TauCeti.GTree.Lifting.quotientMap_mapV_treeMapV`,
-  `TauCeti.GTree.Lifting.quotientMap_mapE_treeMapE`: the comparison maps lie over the quotient
-  graph.
-* `TauCeti.GTree.Lifting.treeMapV_bijective`, `TauCeti.GTree.Lifting.treeMapE_bijective`: the
-  comparison maps are bijective.
+* {forward}`TauCeti.GTree.Lifting.treeMapV_smul`, {forward}`TauCeti.GTree.Lifting.treeMapE_smul`:
+  the comparison maps are equivariant for the isomorphism {name}`TauCeti.GTree.Lifting.π₁Equiv`
+  $`D.\operatorname{π₁Equiv}(b_0) : \pi_1(\mathbb{B}, b_0) \simeq_* G`.
+* {forward}`TauCeti.GTree.Lifting.quotientMap_mapV_treeMapV`,
+  {forward}`TauCeti.GTree.Lifting.quotientMap_mapE_treeMapE`: the comparison maps lie over the
+  quotient graph.
+* {forward}`TauCeti.GTree.Lifting.treeMapV_bijective`,
+  {forward}`TauCeti.GTree.Lifting.treeMapE_bijective`: the comparison maps are bijective.
 
 ## References
 
 * I. Kapovich, R. Weidmann and A. Myasnikov, *Foldings, graphs of groups and the membership
   problem*, Internat. J. Algebra Comput. 15 (2005), §2, Proposition 2.6 and Remark 2.7.
-* J.-P. Serre, *Trees*, Chapter I, §5.4, Theorem 13.
+* J.-P. Serre, _Trees_, Chapter I, §5.4, Theorem 13.
 -/
 
 public section
@@ -64,16 +74,19 @@ namespace Lifting
 
 variable (D : T.Lifting) (b₀ : T.quotient.V)
 
-/-- The comparison map on vertices: the vertex `p 𝔹_b` of the Bass–Serre tree of the quotient
-graph of groups maps to the translate of the lifted vertex `D.vertex b` by the image of `p` in
-`G` (`GTree.Lifting.treeMapV_bassSerreVertex`). -/
+/-- The comparison map on vertices: the vertex $`p \mathbb{B}_b` of the Bass–Serre tree of the
+quotient graph of groups maps to the translate of the lifted vertex
+{name}`TauCeti.GTree.Lifting.vertex` of $`D` at $`b` by the image of $`p` in {lean}`G`
+({forward}`GTree.Lifting.treeMapV_bassSerreVertex`). -/
 noncomputable def treeMapV (x : (bassSerreTree D.graphOfGroups b₀).V) : T.V :=
   D.π₁TreeToGroup ((bassSerreVertex_surjective x).choose_spec.choose.toπ₁Tree D.tree.darts) •
     D.vertex (bassSerreVertex_surjective x).choose
 
-/-- The comparison map on darts: the dart `p α_y(𝔹_y)` of the Bass–Serre tree of the quotient
-graph of groups over a dart `y` of the quotient graph maps to the translate of the lifted dart
-`D.dart y` by the image of `p` in `G` (`GTree.Lifting.treeMapE_bassSerreDart`). -/
+/-- The comparison map on darts: the dart $`p \alpha_y(\mathbb{B}_y)` of the Bass–Serre tree of the
+quotient graph of groups over a dart $`y` of the quotient graph maps to the translate of the lifted
+dart {name}`TauCeti.GTree.Lifting.dart` of $`D` at $`y` by the image of $`p` in {lean}`G`
+({forward}`GTree.Lifting.treeMapE_bassSerreDart`).
+-/
 noncomputable def treeMapE (d : (bassSerreTree D.graphOfGroups b₀).E) : T.E :=
   D.π₁TreeToGroup
       ((bassSerreDart_surjective d).choose_spec.choose_spec.choose.toπ₁Tree D.tree.darts) •
@@ -111,14 +124,15 @@ private theorem smul_dart_eq_of_bassSerreDart_eq {b c b' c' : T.quotient.V}
   simp [Path.Homotopic.toπ₁Tree_eq _ hc₀, mul_smul,
     mem_stabilizer_iff.mp (D.mem_range_α_iff.mp ⟨c₀, rfl⟩)]
 
-/-- The comparison map sends the vertex `p 𝔹_b` of the Bass–Serre tree to the translate of
-`D.vertex b` by the image of `p` in `G`. -/
+/-- The comparison map sends the vertex $`p \mathbb{B}_b` of the Bass–Serre tree to the translate of
+{lean}`D.vertex b` by the image of {lean}`p` in {lean}`G`. -/
 @[simp] theorem treeMapV_bassSerreVertex {b : T.quotient.V} (p : D.graphOfGroups.Path ⟨b₀⟩ ⟨b⟩) :
     D.treeMapV b₀ (bassSerreVertex p) = D.π₁TreeToGroup (p.toπ₁Tree D.tree.darts) • D.vertex b :=
   smul_vertex_eq_of_bassSerreVertex_eq (bassSerreVertex_surjective _).choose_spec.choose_spec
 
-/-- The comparison map sends the dart `p α_e(𝔹_e)` of the Bass–Serre tree, for an arrow `e` of the
-quotient graph, to the translate of the lifted dart `D.dart e.val` by the image of `p` in `G`. -/
+/-- The comparison map sends the dart $`p \alpha_e(\mathbb{B}_e)` of the Bass–Serre tree, for an
+arrow {lean}`e` of the quotient graph, to the translate of the lifted dart {lean}`D.dart e.val` by
+the image of {lean}`p` in {lean}`G`. -/
 @[simp] theorem treeMapE_bassSerreDart {b c : T.quotient.V} (p : D.graphOfGroups.Path ⟨b₀⟩ ⟨b⟩)
     (e : b ⟶ c) :
     D.treeMapE b₀ (bassSerreDart p e) = D.π₁TreeToGroup (p.toπ₁Tree D.tree.darts) • D.dart e.val :=
@@ -152,7 +166,7 @@ variable (D b₀)
   simp
 
 /-- The comparison map on vertices is equivariant for the isomorphism
-`D.π₁Equiv b₀ : π₁(𝔹, b₀) ≃* G`. -/
+{lean}`(D.π₁Equiv b₀ : π₁ D.graphOfGroups b₀ ≃* G)`. -/
 @[simp] theorem treeMapV_smul (g : π₁ D.graphOfGroups b₀)
     (x : (bassSerreTree D.graphOfGroups b₀).V) :
     D.treeMapV b₀ (g • x) = D.π₁Equiv b₀ g • D.treeMapV b₀ x := by
@@ -161,7 +175,7 @@ variable (D b₀)
   simp [mul_smul]
 
 /-- The comparison map on darts is equivariant for the isomorphism
-`D.π₁Equiv b₀ : π₁(𝔹, b₀) ≃* G`. -/
+{lean}`(D.π₁Equiv b₀ : π₁ D.graphOfGroups b₀ ≃* G)`. -/
 @[simp] theorem treeMapE_smul (g : π₁ D.graphOfGroups b₀)
     (d : (bassSerreTree D.graphOfGroups b₀).E) :
     D.treeMapE b₀ (g • d) = D.π₁Equiv b₀ g • D.treeMapE b₀ d := by
@@ -209,12 +223,14 @@ private theorem mem_range_treeMapE {t : T.E} (ht : T.src t ∈ Set.range (D.tree
 
 variable (D b₀)
 
-/-- **Structure theorem for groups acting on trees.** A tree `T` with an action of `G` without
-inversions is isomorphic to the Bass–Serre tree of its quotient graph of groups: this is the
-isomorphism of Serre graphs from the Bass–Serre tree of `D.graphOfGroups` at `b₀` to `T` whose maps
-are the comparison maps `treeMapV`, `treeMapE` (`GTree.Lifting.treeIso_equivV_apply`,
-`GTree.Lifting.treeIso_equivE_apply`). It is equivariant for `D.π₁Equiv b₀ : π₁(𝔹, b₀) ≃* G`
-(`GTree.Lifting.treeMapV_smul`, `GTree.Lifting.treeMapE_smul`) and lies over the quotient graph. -/
+/-- *Structure theorem for groups acting on trees.* A tree {lean}`T` with an action of {lean}`G`
+without inversions is isomorphic to the Bass–Serre tree of its quotient graph of groups: this is the
+isomorphism of Serre graphs from the Bass–Serre tree of {lean}`D.graphOfGroups` at {lean}`b₀` to
+{lean}`T` whose maps are the comparison maps {name}`treeMapV`, {name}`treeMapE`
+({forward}`GTree.Lifting.treeIso_equivV_apply`, {forward}`GTree.Lifting.treeIso_equivE_apply`). It
+is equivariant for $`D`'s {name}`TauCeti.GTree.Lifting.π₁Equiv` at $`b_0`, a group isomorphism
+$`\pi_1(\mathbb{B}, b_0) \simeq_{*} G` ({name}`GTree.Lifting.treeMapV_smul`,
+{name}`GTree.Lifting.treeMapE_smul`) and lies over the quotient graph. -/
 noncomputable def treeIso : (bassSerreTree D.graphOfGroups b₀).Iso T.toSerreGraph :=
   -- The comparison morphism is injective on the darts issuing from each vertex and every dart
   -- issuing from the image of a vertex is the image of a dart; since the Bass–Serre tree is
@@ -227,12 +243,12 @@ noncomputable def treeIso : (bassSerreTree D.graphOfGroups b₀).Iso T.toSerreGr
     (bassSerreTree D.graphOfGroups b₀).preconnected T.preconnected T.isAcyclic
     (fun _ _ => treeMapE_injective_of_src_eq) fun _ => mem_range_treeMapE
 
-/-- The isomorphism `treeIso` is the comparison map on vertices. -/
+/-- The isomorphism {name}`treeIso` is the comparison map on vertices. -/
 @[simp] theorem treeIso_equivV_apply (x : (bassSerreTree D.graphOfGroups b₀).V) :
     (D.treeIso b₀).equivV x = D.treeMapV b₀ x :=
   Iso.ofLocallyBijective_equivV_apply ..
 
-/-- The isomorphism `treeIso` is the comparison map on darts. -/
+/-- The isomorphism {name}`treeIso` is the comparison map on darts. -/
 @[simp] theorem treeIso_equivE_apply (d : (bassSerreTree D.graphOfGroups b₀).E) :
     (D.treeIso b₀).equivE d = D.treeMapE b₀ d :=
   Iso.ofLocallyBijective_equivE_apply ..

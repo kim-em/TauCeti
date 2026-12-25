@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Subgroup.Simple
 public import TauCeti.GroupTheory.Automorphism.PrimeOrder
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity from simple point stabilizers
@@ -17,11 +20,11 @@ In a faithful quasi-primitive action with a simple point stabilizer, a nontrivia
 subgroup either contains the stabilizer, and is then the whole group, or meets it trivially and
 acts regularly. Ruling out regular normal subgroups is therefore a simplicity criterion.
 
-For degree `p + 1` with `p` prime, an element of order `p` in the stabilizer rules out a regular
+For degree $`p + 1` with $`p` prime, an element of order $`p` in the stabilizer rules out a regular
 normal subgroup whenever two distinct primes divide the degree
-(`TauCeti.stabilizer_ne_bot_of_card_eq_succ`): the stabilizer acts faithfully by conjugation on
-such a subgroup, and the prime-order automorphism bound
-`MulAut.orderOf_ne_prime_of_card_eq_succ` applies.
+({forward}`TauCeti.stabilizer_ne_bot_of_card_eq_succ`): the stabilizer acts faithfully by
+conjugation on such a subgroup, and the prime-order automorphism bound
+{name}`MulAut.orderOf_ne_prime_of_card_eq_succ` applies.
 -/
 
 public section
@@ -56,10 +59,10 @@ theorem isSimpleGroup_of_isSimpleGroup_stabilizer_of_forall_stabilizer_ne_bot
     exact (stabilizer_orbit_eq (Subgroup.subgroupOf_eq_top.mp hi)).symm.trans
       (by rw [orbit_eq_univ, stabilizer_univ])
 
-/-- **No regular normal subgroup in degree `p + 1`.** Let a group act faithfully on `p + 1`
-points, `p` prime, with two distinct primes dividing `p + 1`, and let a point stabilizer contain an
-element of order `p`. Then no normal subgroup acts regularly: every transitive normal subgroup has
-a nontrivial point stabilizer. -/
+/-- *No regular normal subgroup in degree $`p + 1`.* Let a group act faithfully on $`p + 1` points,
+{lean}`p` prime, with two distinct primes dividing $`p + 1`, and let a point stabilizer contain an
+element of order {lean}`p`. Then no normal subgroup acts regularly: every transitive normal subgroup
+has a nontrivial point stabilizer. -/
 theorem stabilizer_ne_bot_of_card_eq_succ
     {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X] (x : X)
     {p q r : ℕ} (hp : p.Prime) (hcard : Nat.card X = p + 1)
@@ -78,9 +81,9 @@ theorem stabilizer_ne_bot_of_card_eq_succ
   exact MulAut.orderOf_ne_prime_of_card_eq_succ (f a) hp (hcardN.trans hcard)
     hq hr hqr (hcardN ▸ hqdvd) (hcardN ▸ hrdvd) hf
 
-/-- A group acting faithfully and quasi-primitively with degree `p + 1` for a prime `p` is simple
-if a point stabilizer is simple and contains an element of order `p`, and two distinct primes
-divide the degree: the stabilizer cannot act faithfully on a regular normal subgroup. -/
+/-- A group acting faithfully and quasi-primitively with degree $`p + 1` for a prime {lean}`p` is
+simple if a point stabilizer is simple and contains an element of order {lean}`p`, and two distinct
+primes divide the degree: the stabilizer cannot act faithfully on a regular normal subgroup. -/
 theorem isSimpleGroup_of_isSimpleGroup_stabilizer_of_card_eq_succ
     {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X] [IsQuasiPreprimitive G X]
     (x : X) [IsSimpleGroup (stabilizer G x)]

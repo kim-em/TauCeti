@@ -7,47 +7,50 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
 import TauCeti.GroupTheory.FreeGroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Radicals of standard quadratic equations: the equation `x² d = 1`
+# Radicals of standard quadratic equations: the equation $`x^2 d = 1`
 
-Let `S = 1` be a standard quadratic equation over a group `G` which has a solution in `G`. Its
-radical `R(S)` is in general larger than the normal closure of `S`, and [IFT] lists the radicals
+Let $`S = 1` be a standard quadratic equation over a group $`G` which has a solution in $`G`. Its
+radical $`R(S)` is in general larger than the normal closure of $`S`, and \[IFT\] lists the radicals
 of the equations of small atomic rank over a freely discriminated group. This file treats the
-one-variable equation `x² d = 1`.
+one-variable equation $`x^2 d = 1`.
 
-If `x ↦ s` is a solution in `G`, then `d = b²` with `b = s⁻¹`, and the equation reads
-`x² = (b⁻¹)²`. A freely discriminated group has unique roots, so the equation has the same
-solutions as `x b = 1`, and the group `⟨G, x | x b = 1⟩` is `G` itself. Hence `R(S)` is the
-normal closure of `x b` in `G[x]`. It is strictly larger than the normal closure of `S`, since
-`x b` does not lie in the latter. If the equation has no solution in `G`, its radical is the
-whole group `G[x]`, so over a group with unique roots the radical of `x² d = 1` is never the
-normal closure of the equation.
+If $`x \mapsto s` is a solution in $`G`, then $`d = b^2` with $`b = s^{-1}`, and the equation reads
+$`x^2 = (b^{-1})^2`. A freely discriminated group has unique roots, so the equation has the same
+solutions as $`x b = 1`, and the group $`\langle G, x | x b = 1\rangle` is $`G` itself. Hence
+$`R(S)` is the normal closure of $`x b` in $`G[x]`. It is strictly larger than the normal closure of
+$`S`, since $`x b` does not lie in the latter. If the equation has no solution in $`G`, its radical
+is the whole group $`G[x]`, so over a group with unique roots the radical of $`x^2 d = 1` is never
+the normal closure of the equation.
 
-The only property of the group in which the solutions are taken that the argument uses is
-uniqueness of roots (`HasUniqueRoots`), which holds in residually free groups and in torsion-free
+The only property of the group in which the solutions are taken that the argument uses is uniqueness
+of roots ({name}`HasUniqueRoots`), which holds in residually free groups and in torsion-free
 commutative-transitive groups. The descriptions of the radical are in one variable, as in the
-source: with further variables `Y` in the ambient alphabet, the same description of the radical
-is equivalent to `G[Y]` being separated by `G`.
+source: with further variables $`Y` in the ambient alphabet, the same description of the radical is
+equivalent to $`G[Y]` being separated by $`G`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_nonorientableCoeff_one_zero`: if `b² = d`,
-  the radical of `x² d` is the normal closure of `x b`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_sq_eq_and_Rad_toWord_nonorientableCoeff_one_zero`:
-  if `x² d = 1` has a solution in `G`, then `d = b²` for some `b` and the radical is the normal
-  closure of `x b`.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.normalClosure_toWord_nonorientableCoeff_one_zero_ne_Rad`:
-  over a group with unique roots, the radical of `x² d = 1` is not the normal closure of the
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_nonorientableCoeff_one_zero`: if
+  $`b^2 = d`, the radical of $`x^2 d` is the normal closure of $`x b`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_sq_eq_and_Rad_toWord_nonorientableCoeff_one_zero`:
+  if $`x^2 d = 1` has a solution in $`G`, then $`d = b^2` for some $`b` and the radical is the
+  normal closure of $`x b`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.normalClosure_toWord_nonorientableCoeff_one_zero_ne_Rad`:
+  over a group with unique roots, the radical of $`x^2 d = 1` is not the normal closure of the
   equation.
-* `TauCeti.GroupAlgGeom.Quadratic.rad_sq_mul_sq`: over `F(a, b)`, the radical of `x² a²` is the
-  normal closure of `x a`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.rad_sq_mul_sq`: over $`F(a, b)`, the radical of
+  $`x^2 a^2` is the normal closure of $`x a`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Theorem 2 (2).
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §3, Form 3.
 -/
 
@@ -64,9 +67,9 @@ namespace Standard
 variable {x : Fin 1 → X} {z : Fin 0 → X} {inj : (Sum.elim x z).Injective} {c : Fin 0 → G}
   {hc : ∀ j, c j ≠ 1} {d : G} {hd : d ≠ 1}
 
-/-- Over a group `H` with unique roots and injective coefficients, the radical of the
-one-variable standard quadratic equation `x² d = 1` with `d = b²` is the normal closure of
-`x b`. -/
+/-- Over a group {lean}`H` with unique roots and injective coefficients, the radical of the
+one-variable standard quadratic equation $`x^2 d = 1` with $`d = b^2` is the normal closure of
+$`x b`. -/
 theorem Rad_toWord_nonorientableCoeff_one_zero [Subsingleton X] [HasUniqueRoots H] {ι : G →* H}
     (hι : Function.Injective ι) {b : G} (hb : b ^ 2 = d) :
     Rad ι {(nonorientableCoeff 1 0 one_pos x z inj c hc d hd).toWord} =
@@ -74,9 +77,9 @@ theorem Rad_toWord_nonorientableCoeff_one_zero [Subsingleton X] [HasUniqueRoots 
   subst hb
   rw [toWord_nonorientableCoeff_one_zero, Rad_pow_mul_inl_pow_eq_normalClosure hι two_ne_zero]
 
-/-- If the one-variable standard quadratic equation `x² d = 1` over a group `G` with unique roots
-has a solution in `G`, then `d = b²` for some `b ∈ G`, and the radical of the equation is the
-normal closure of `x b`. -/
+/-- If the one-variable standard quadratic equation $`x^2 d = 1` over a group {lean}`G` with unique
+roots has a solution in {lean}`G`, then $`d = b^2` for some $`b \in G`, and the radical of the
+equation is the normal closure of $`x b`. -/
 theorem exists_sq_eq_and_Rad_toWord_nonorientableCoeff_one_zero [Subsingleton X] [HasUniqueRoots G]
     (hS : (V (.id G) {(nonorientableCoeff 1 0 one_pos x z inj c hc d hd).toWord}).Nonempty) :
     ∃ b : G, b ^ 2 = d ∧
@@ -88,8 +91,8 @@ theorem exists_sq_eq_and_Rad_toWord_nonorientableCoeff_one_zero [Subsingleton X]
   have hb : (v (x 0))⁻¹ ^ 2 = d := by rw [inv_pow, inv_eq_of_mul_eq_one_right hv]
   exact ⟨_, hb, Rad_toWord_nonorientableCoeff_one_zero Function.injective_id hb⟩
 
-/-- Over a group `G` with unique roots, the radical of the standard quadratic equation `x² d = 1`
-is not the normal closure of the equation. -/
+/-- Over a group {lean}`G` with unique roots, the radical of the standard quadratic equation
+$`x^2 d = 1` is not the normal closure of the equation. -/
 theorem normalClosure_toWord_nonorientableCoeff_one_zero_ne_Rad [HasUniqueRoots G] :
     normalClosure {(nonorientableCoeff 1 0 one_pos x z inj c hc d hd).toWord} ≠
       Rad (.id G) {(nonorientableCoeff 1 0 one_pos x z inj c hc d hd).toWord} := by
@@ -115,8 +118,8 @@ section Examples
 
 open FreeGroup
 
-/-- Over `G = F(a, b)` with one variable `x`, the radical of `x² a²` is the normal closure of
-`x a`. -/
+/-- Over $`G = F(a, b)` with one variable $`x`, the radical of $`x^2 a^2` is the normal closure of
+$`x a`. -/
 theorem rad_sq_mul_sq :
     Rad (.id (FreeGroup (Fin 2)))
         {(inr (of ()) : GX (FreeGroup (Fin 2)) Unit) ^ 2 * inl (of 0 ^ 2)} =

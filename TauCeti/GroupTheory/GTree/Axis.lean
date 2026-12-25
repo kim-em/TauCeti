@@ -9,59 +9,69 @@ public import TauCeti.GroupTheory.GTree.FixedPoint
 public import TauCeti.GroupTheory.GTree.Line
 public import TauCeti.Combinatorics.Graph.Serre.GeodesicLine
 public import TauCeti.Algebra.Group.Action.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The axis of a hyperbolic automorphism of a tree
 
-Let `g` act on a tree without inversions, with translation length `ℓ(g) = min_v d(v, g v)`. The
-*characteristic set* `GTree.axis g` consists of the vertices moved by exactly `ℓ(g)`. For an
-elliptic element it is the set of fixed vertices. For a hyperbolic element it is the *axis*: a
-geodesic line `c : ℤ → V`, with `d(c m, c n) = |m - n|`, on which `g` acts as the translation
-`g • c n = c (n + ℓ(g))`. The axis is the only geodesic line invariant under `g`, it is contained
-in every nonempty convex set of vertices invariant under `g`, and every vertex `v` satisfies
-`d(v, g v) = ℓ(g) + 2 d(v, axis)`.
+Let $`g` act on a tree without inversions, with translation length
+$`\mathcal{l}(g) = \min_v d(v, g v)`. The _characteristic set_ {forward}`TauCeti.GTree.axis` of $`g`
+consists of the vertices moved by exactly $`\mathcal{l}(g)`. For an elliptic element it is the set
+of fixed vertices. For a hyperbolic element it is the _axis_: a geodesic line
+$`c : \mathbb{Z} \to V`, with $`d(c(m), c(n)) = |m - n|`, on which $`g` acts as the translation
+$`g \cdot c n = c (n + \mathcal{l}(g))`. The axis is the only geodesic line invariant under $`g`, it
+is contained in every nonempty convex set of vertices invariant under $`g`, and every vertex $`v`
+satisfies $`d(v, g v) = \mathcal{l}(g) + 2 d(v, \operatorname{axis})`.
 
-The argument follows Serre. At a vertex `x` moved by `ℓ(g)`, the geodesic from `x` to `g • x`
-cannot be followed by its translate with backtracking: otherwise `g` would either invert an edge
-or move the second vertex of the geodesic by `ℓ(g) - 2`. Hence, when `ℓ(g) > 0`, the translates
-of this geodesic by the powers of `g` line up into a geodesic line. Conversely, let `C` be a
-convex invariant set and `a` a vertex of `C` nearest to `v`, and suppose that `C` contains the
-vertices fixed by `g` in case `g` fixes `a`. Then the geodesic from `v` to `a`, the geodesic from
-`a` to `g • a` and the translate of the first one, reversed, form a geodesic from `v` to `g • v`,
-so that `d(v, g v) = d(a, g a) + 2 d(v, a)`.
+The argument follows Serre. At a vertex $`x` moved by $`\mathcal{l}(g)`, the geodesic from $`x` to
+$`g \cdot x` cannot be followed by its translate with backtracking: otherwise $`g` would either
+invert an edge or move the second vertex of the geodesic by $`\mathcal{l}(g) - 2`. Hence, when
+$`\mathcal{l}(g) > 0`, the translates of this geodesic by the powers of $`g` line up into a geodesic
+line. Conversely, let $`C` be a convex invariant set and $`a` a vertex of $`C` nearest to $`v`, and
+suppose that $`C` contains the vertices fixed by $`g` in case $`g` fixes $`a`. Then the geodesic
+from $`v` to $`a`, the geodesic from $`a` to $`g \cdot a` and the translate of the first one,
+reversed, form a geodesic from $`v` to $`g \cdot v`, so that $`d(v, g v) = d(a, g a) + 2 d(v, a)`.
 
-Consequently `ℓ(gⁿ) = |n| ℓ(g)`, so that `gⁿ` is hyperbolic exactly when `g` is and `n ≠ 0`, and a
-nonzero power of a hyperbolic element has the same axis.
+Consequently $`\mathcal{l}(g^n) = |n| \mathcal{l}(g)`, so that $`g^n` is hyperbolic exactly when
+$`g` is and $`n \ne 0`, and a nonzero power of a hyperbolic element has the same axis.
 
 ## Main declarations
 
-* `TauCeti.GTree.axis`: the characteristic set of an element, its axis when it is hyperbolic.
-* `TauCeti.GTree.smul_ne_rev_of_mem_axis`, `TauCeti.GTree.mem_axis_of_isReduced`: a vertex `x`
-  lies in the characteristic set exactly when the geodesic from `x` to `g • x` is followed by its
-  translate without backtracking.
-* `TauCeti.GTree.dist_pow_smul_of_mem_axis`, `TauCeti.GTree.dist_zpow_smul_of_mem_axis`:
-  `d(x, gⁿ x) = |n| ℓ(g)` on the characteristic set.
-* `TauCeti.GTree.dist_smul_eq_dist_smul_add_two_mul_dist`: the displacement of a vertex in terms
-  of its nearest vertex `a` in a convex invariant set `C`, provided that `C` contains the vertices
-  fixed by `g` in case `g` fixes `a`.
-* `TauCeti.GTree.IsHyperbolic.exists_range_eq_axis`: the axis of a hyperbolic element is a
+* {forward}`TauCeti.GTree.axis`: the characteristic set of an element, its axis when it is
+  hyperbolic.
+* {forward}`TauCeti.GTree.smul_ne_rev_of_mem_axis`, {forward}`TauCeti.GTree.mem_axis_of_isReduced`:
+  a vertex $`x` lies in the characteristic set exactly when the geodesic from $`x` to $`g \cdot x`
+  is followed by its translate without backtracking.
+* {forward}`TauCeti.GTree.dist_pow_smul_of_mem_axis`,
+  {forward}`TauCeti.GTree.dist_zpow_smul_of_mem_axis`: $`d(x, g^n x) = |n| \mathcal{l}(g)` on the
+  characteristic set.
+* {forward}`TauCeti.GTree.dist_smul_eq_dist_smul_add_two_mul_dist`: the displacement of a vertex in
+  terms of its nearest vertex $`a` in a convex invariant set $`C`, provided that $`C` contains the
+  vertices fixed by $`g` in case $`g` fixes $`a`.
+* {forward}`TauCeti.GTree.IsHyperbolic.exists_range_eq_axis`: the axis of a hyperbolic element is a
   geodesic line translated by the translation length.
-* `TauCeti.GTree.IsHyperbolic.axis_subset`, `TauCeti.GTree.IsHyperbolic.range_eq_axis`: the axis
-  lies in every nonempty convex invariant set, and it is the unique invariant geodesic line.
-* `TauCeti.GTree.axis_eq_range_of_smul_eq_add`, `TauCeti.GTree.isHyperbolic_of_smul_eq_add`: a
-  geodesic line translated by `g` by a nonzero amount `t` is the axis of `g`, which is then
-  hyperbolic; `TauCeti.GTree.translationLength_eq_natAbs_of_smul_eq_add`: `ℓ(g) = |t|` for every
-  amount `t`.
-* `TauCeti.GTree.dist_smul_eq_translationLength_add`: `d(v, g v) = ℓ(g) + 2 d(v, axis)`.
-* `TauCeti.GTree.translationLength_zpow`, `TauCeti.GTree.isHyperbolic_zpow_iff`,
-  `TauCeti.GTree.IsHyperbolic.axis_zpow`: `ℓ(gⁿ) = |n| ℓ(g)`, `gⁿ` is hyperbolic exactly when `g`
-  is and `n ≠ 0`, and `gⁿ` then has the axis of `g`.
-* `TauCeti.GTree.line_axis`: on the line, every vertex lies on the axis of every translation.
+* {forward}`TauCeti.GTree.IsHyperbolic.axis_subset`,
+  {forward}`TauCeti.GTree.IsHyperbolic.range_eq_axis`: the axis lies in every nonempty convex
+  invariant set, and it is the unique invariant geodesic line.
+* {forward}`TauCeti.GTree.axis_eq_range_of_smul_eq_add`,
+  {forward}`TauCeti.GTree.isHyperbolic_of_smul_eq_add`: a geodesic line translated by $`g` by a
+  nonzero amount $`t` is the axis of $`g`, which is then hyperbolic;
+  {forward}`TauCeti.GTree.translationLength_eq_natAbs_of_smul_eq_add`: $`\mathcal{l}(g) = |t|` for
+  every amount $`t`.
+* {forward}`TauCeti.GTree.dist_smul_eq_translationLength_add`:
+  $`d(v, g v) = \mathcal{l}(g) + 2 d(v, \operatorname{axis})`.
+* {forward}`TauCeti.GTree.translationLength_zpow`, {forward}`TauCeti.GTree.isHyperbolic_zpow_iff`,
+  {forward}`TauCeti.GTree.IsHyperbolic.axis_zpow`: $`\mathcal{l}(g^n) = |n| \mathcal{l}(g)`, $`g^n`
+  is hyperbolic exactly when $`g` is and $`n \ne 0`, and $`g^n` then has the axis of $`g`.
+* {forward}`TauCeti.GTree.line_axis`: on the line, every vertex lies on the axis of every
+  translation.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §6.4, Propositions 24 and 25.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.1 and
+* J.-P. Serre, _Trees_, Chapter I, §6.4, Propositions 24 and 25.
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.1 and
   the appendix.
 -/
 
@@ -79,8 +89,8 @@ variable {G : Type w} [Group G] {T : GTree.{u, v} G}
 /-! ### The characteristic set -/
 
 variable (T) in
-/-- The characteristic set of an element `g`: the vertices moved by exactly the translation
-length of `g`. It is the set of fixed vertices of an elliptic element and the axis of a
+/-- The characteristic set of an element {lean}`g`: the vertices moved by exactly the translation
+length of {lean}`g`. It is the set of fixed vertices of an elliptic element and the axis of a
 hyperbolic element. -/
 def axis (g : G) : Set T.V :=
   {v | T.dist v (g • v) = T.translationLength g}
@@ -107,25 +117,26 @@ variable (T) in
 @[simp] theorem axis_eq_univ_of_subsingleton [Subsingleton T.V] (g : G) : T.axis g = Set.univ :=
   (T.axis_nonempty g).eq_univ
 
-/-- The characteristic set of `g` is invariant under `g`. -/
+/-- The characteristic set of {lean}`g` is invariant under {lean}`g`. -/
 @[simp] theorem smul_mem_axis_iff {g : G} {v : T.V} : g • v ∈ T.axis g ↔ v ∈ T.axis g := by
   rw [mem_axis_iff, mem_axis_iff, dist_smul]
 
-/-- The characteristic set of `g` is invariant under every element commuting with `g`. -/
+/-- The characteristic set of {lean}`g` is invariant under every element commuting with {lean}`g`.
+-/
 theorem smul_mem_axis_iff_of_commute {g h : G} (hgh : Commute g h) {v : T.V} :
     h • v ∈ T.axis g ↔ v ∈ T.axis g := by
   rw [mem_axis_iff, mem_axis_iff, ← mul_smul, hgh.eq, mul_smul, dist_smul]
 
-/-- The characteristic set of `g` is invariant under `g⁻¹`. -/
+/-- The characteristic set of {lean}`g` is invariant under $`g^{-1}`. -/
 @[simp] theorem inv_smul_mem_axis_iff {g : G} {v : T.V} : g⁻¹ • v ∈ T.axis g ↔ v ∈ T.axis g :=
   smul_mem_axis_iff_of_commute (Commute.refl g).inv_right
 
-/-- The characteristic set of `g` is invariant under the powers of `g`. -/
+/-- The characteristic set of {lean}`g` is invariant under the powers of {lean}`g`. -/
 @[simp] theorem pow_smul_mem_axis_iff {g : G} (n : ℕ) {v : T.V} :
     g ^ n • v ∈ T.axis g ↔ v ∈ T.axis g :=
   smul_mem_axis_iff_of_commute (Commute.self_pow g n)
 
-/-- The characteristic set of `g` is invariant under the integer powers of `g`. -/
+/-- The characteristic set of {lean}`g` is invariant under the integer powers of {lean}`g`. -/
 @[simp] theorem zpow_smul_mem_axis_iff {g : G} (n : ℤ) {v : T.V} :
     g ^ n • v ∈ T.axis g ↔ v ∈ T.axis g :=
   smul_mem_axis_iff_of_commute (Commute.self_zpow g n)
@@ -136,15 +147,15 @@ theorem smul_mem_axis_iff_of_commute {g h : G} (hgh : Commute g h) {v : T.V} :
   rw [mem_axis_iff, mem_axis_iff, translationLength_inv, ← T.dist_smul g v, smul_inv_smul,
     dist_comm]
 
-/-- The characteristic set of a conjugate `h * g * h⁻¹` is the translate by `h` of the
-characteristic set of `g`. -/
+/-- The characteristic set of a conjugate $`h \cdot g \cdot h^{-1}` is the translate by {lean}`h` of
+the characteristic set of {lean}`g`. -/
 theorem mem_axis_conj_iff {g h : G} {v : T.V} : v ∈ T.axis (h * g * h⁻¹) ↔ h⁻¹ • v ∈ T.axis g := by
   rw [mem_axis_iff, mem_axis_iff, translationLength_conj, ← T.dist_smul h (h⁻¹ • v),
     smul_inv_smul, mul_smul, mul_smul]
 
 variable (T) in
-/-- The translate by `h` of the characteristic set of `g` is the characteristic set of the
-conjugate `h * g * h⁻¹`. -/
+/-- The translate by {lean}`h` of the characteristic set of {lean}`g` is the characteristic set of
+the conjugate $`h \cdot g \cdot h^{-1}`. -/
 theorem smul_axis (g h : G) : h • T.axis g = T.axis (h * g * h⁻¹) := by
   ext v
   rw [Set.mem_smul_set_iff_inv_smul_mem, mem_axis_conj_iff]
@@ -162,22 +173,23 @@ theorem IsElliptic.axis_eq_fixedBy {g : G} (hg : T.IsElliptic g) : T.axis g = fi
 
 /-! ### Powers of an element along its characteristic set -/
 
-/-- At a vertex `x` moved by the translation length, the reduced path from `x` to `g • x` is
-followed by its translate under `g` without backtracking. -/
+/-- At a vertex {lean}`x` moved by the translation length, the reduced path from {lean}`x` to
+$`g \cdot x` is followed by its translate under {lean}`g` without backtracking. -/
 theorem smul_ne_rev_of_mem_axis {g : G} {x : T.V} (hx : x ∈ T.axis g) {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p) :
     ∀ e ∈ (Path.darts T.toSerreGraph p).getLast?,
       ∀ f ∈ (Path.darts T.toSerreGraph p).head?, g • f ≠ T.rev e :=
   smul_ne_rev_of_dist_smul_eq_translationLength hx hp
 
-/-- A vertex `x` moved by the translation length satisfies `d(x, gⁿ x) = n ℓ(g)`. -/
+/-- A vertex {lean}`x` moved by the translation length satisfies $`d(x, g^n x) = n \mathcal{l}(g)`.
+-/
 theorem dist_pow_smul_of_mem_axis {g : G} {x : T.V} (hx : x ∈ T.axis g) (n : ℕ) :
     T.dist x (g ^ n • x) = n * T.translationLength g := by
   obtain ⟨p, hp, -⟩ := T.isTree.existsUnique_isReduced x (g • x)
   rw [dist_pow_smul_eq_mul hp (smul_ne_rev_of_mem_axis hx hp) n, mem_axis_iff.mp hx]
 
-/-- A vertex `x` moved by the translation length satisfies `d(x, gⁿ x) = |n| ℓ(g)` for every
-integer `n`. -/
+/-- A vertex {lean}`x` moved by the translation length satisfies $`d(x, g^n x) = |n| \mathcal{l}(g)`
+for every integer {lean}`n`. -/
 theorem dist_zpow_smul_of_mem_axis {g : G} {x : T.V} (hx : x ∈ T.axis g) (n : ℤ) :
     T.dist x (g ^ n • x) = n.natAbs * T.translationLength g := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
@@ -185,8 +197,8 @@ theorem dist_zpow_smul_of_mem_axis {g : G} {x : T.V} (hx : x ∈ T.axis g) (n : 
   · rw [zpow_neg, zpow_natCast, Int.natAbs_neg, Int.natAbs_natCast, ← T.dist_smul (g ^ k),
       smul_inv_smul, dist_comm, dist_pow_smul_of_mem_axis hx]
 
-/-- If a reduced path from `x` to `g • x` is followed by its translate under `g` without
-backtracking, then `x` is moved by the translation length of `g`. -/
+/-- If a reduced path from {lean}`x` to $`g \cdot x` is followed by its translate under {lean}`g`
+without backtracking, then {lean}`x` is moved by the translation length of {lean}`g`. -/
 theorem mem_axis_of_isReduced {g : G} {x : T.V} {p : T.Path x (g • x)}
     (hp : Path.IsReduced T.toSerreGraph p) (hg : ∀ e ∈ (Path.darts T.toSerreGraph p).getLast?,
       ∀ f ∈ (Path.darts T.toSerreGraph p).head?, g • f ≠ T.rev e) : x ∈ T.axis g :=
@@ -194,9 +206,9 @@ theorem mem_axis_of_isReduced {g : G} {x : T.V} {p : T.Path x (g • x)}
 
 /-! ### Displacement and the nearest vertex of a convex invariant set -/
 
-/-- Let `q` be a path from `v` to `a` and `p` a path from `a` to `g • a` such that `q` followed by
-`p` is reduced and does not end with the translate under `g` of the last dart of `q`. Then
-`d(v, g v) = 2 |q| + |p|`. -/
+/-- Let {lean}`q` be a path from {lean}`v` to {lean}`a` and {lean}`p` a path from {lean}`a` to
+$`g \cdot a` such that {lean}`q` followed by {lean}`p` is reduced and does not end with the
+translate under {lean}`g` of the last dart of {lean}`q`. Then $`d(v, g v) = 2 |q| + |p|`. -/
 private theorem dist_smul_eq_of_isReduced_comp {g : G} {v a : T.V} {q : T.Path v a}
     {p : T.Path a (g • a)} (hqp : Path.IsReduced T.toSerreGraph (q.comp p))
     (h : ∀ e ∈ (Path.darts T.toSerreGraph (q.comp p)).getLast?,
@@ -216,9 +228,9 @@ private theorem dist_smul_eq_of_isReduced_comp {g : G} {v a : T.V} {q : T.Path v
     Quiver.Path.length_comp, Quiver.Path.length_reverse, length_smulPath]
   omega
 
-/-- Let `C` be a convex set of vertices invariant under `g`, and let `a` be a vertex of `C`
-nearest to `v`. Suppose that `C` contains the vertices fixed by `g` in case `g` fixes `a`. Then
-`d(v, g v) = d(a, g a) + 2 d(v, a)`. -/
+/-- Let {lean}`C` be a convex set of vertices invariant under {lean}`g`, and let {lean}`a` be a
+vertex of {lean}`C` nearest to {lean}`v`. Suppose that {lean}`C` contains the vertices fixed by
+{lean}`g` in case {lean}`g` fixes {lean}`a`. Then $`d(v, g v) = d(a, g a) + 2 d(v, a)`. -/
 theorem dist_smul_eq_dist_smul_add_two_mul_dist {g : G} {C : Set T.V} (hC : T.IsConvex C)
     (hgC : ∀ x, g • x ∈ C ↔ x ∈ C) {v a : T.V} (ha : a ∈ C)
     (hmin : ∀ b ∈ C, T.dist v a ≤ T.dist v b) (hfix : g • a = a → ∀ x, g • x = x → x ∈ C) :
@@ -264,8 +276,8 @@ section Translation
 
 variable {g : G} {c : ℤ → T.V} {t : ℤ}
 
-/-- If `g` translates a geodesic line by `t ≠ 0`, every vertex is moved by `|t|` plus twice its
-distance to some vertex of the line. -/
+/-- If {lean}`g` translates a geodesic line by $`t \ne 0`, every vertex is moved by $`|t|` plus
+twice its distance to some vertex of the line. -/
 private theorem exists_dist_smul_eq_natAbs_add
     (hc : ∀ m n, T.dist (c m) (c n) = (m - n).natAbs) (ht : t ≠ 0)
     (hg : ∀ n, g • c n = c (n + t)) (v : T.V) :
@@ -293,7 +305,7 @@ theorem isHyperbolic_of_smul_eq_add (hc : ∀ m n, T.dist (c m) (c n) = (m - n).
   rw [hv, dist_self] at hm
   omega
 
-/-- If `g` translates a geodesic line by `t`, its translation length is `|t|`. -/
+/-- If {lean}`g` translates a geodesic line by {lean}`t`, its translation length is $`|t|`. -/
 theorem translationLength_eq_natAbs_of_smul_eq_add
     (hc : ∀ m n, T.dist (c m) (c n) = (m - n).natAbs)
     (hg : ∀ n, g • c n = c (n + t)) : T.translationLength g = t.natAbs := by
@@ -307,7 +319,7 @@ theorem translationLength_eq_natAbs_of_smul_eq_add
     obtain ⟨m, hm⟩ := exists_dist_smul_eq_natAbs_add hc ht hg v
     omega
 
-/-- A geodesic line translated by `g` by a nonzero amount is the axis of `g`. -/
+/-- A geodesic line translated by {lean}`g` by a nonzero amount is the axis of {lean}`g`. -/
 theorem axis_eq_range_of_smul_eq_add (hc : ∀ m n, T.dist (c m) (c n) = (m - n).natAbs)
     (ht : t ≠ 0) (hg : ∀ n, g • c n = c (n + t)) : T.axis g = Set.range c := by
   have hℓ := translationLength_eq_natAbs_of_smul_eq_add hc hg
@@ -323,9 +335,10 @@ end Translation
 
 /-! ### The axis of a hyperbolic element -/
 
-/-- Through a vertex `x` moved by the translation length `ℓ` of `g` there is a family of vertices
-indexed by the integers, with consecutive members at distance at most one, shifted by `ℓ` under
-`g`: the translates of a geodesic from `x` to `g • x` by the powers of `g`. -/
+/-- Through a vertex {lean}`x` moved by the translation length $`\mathcal{l}` of {lean}`g` there is
+a family of vertices indexed by the integers, with consecutive members at distance at most one,
+shifted by $`\mathcal{l}` under {lean}`g`: the translates of a geodesic from {lean}`x` to
+$`g \cdot x` by the powers of {lean}`g`. -/
 private theorem exists_smul_eq_add_translationLength {g : G} {x : T.V} (hx : x ∈ T.axis g)
     (hℓ : 0 < T.translationLength g) :
     ∃ c : ℤ → T.V, c 0 = x ∧ (∀ n, c (n + T.translationLength g) = g • c n) ∧
@@ -357,9 +370,9 @@ private theorem exists_smul_eq_add_translationLength {g : G} {x : T.V} (hx : x �
     rw [key, dist_smul]
     exact (hstep _).2
 
-/-- A family of vertices indexed by the integers, with consecutive members at distance at most
-one, that starts on the axis of a hyperbolic element `g` and is shifted by the translation length
-under `g`, is a geodesic line. -/
+/-- A family of vertices indexed by the integers, with consecutive members at distance at most one,
+that starts on the axis of a hyperbolic element {lean}`g` and is shifted by the translation length
+under {lean}`g`, is a geodesic line. -/
 private theorem dist_eq_natAbs_of_smul_eq_add_translationLength {g : G} {c : ℤ → T.V}
     (hℓ : 0 < T.translationLength g) (h₀ : c 0 ∈ T.axis g)
     (hg : ∀ n, c (n + T.translationLength g) = g • c n)
@@ -393,9 +406,9 @@ private theorem dist_eq_natAbs_of_smul_eq_add_translationLength {g : G} {c : ℤ
     (T.nonempty_path _ (c (N * T.translationLength g : ℕ)))
   omega
 
-/-- **The axis of a hyperbolic element.** Through every vertex `x` of the axis of a hyperbolic
-element `g` there is a geodesic line `c`, with `c 0 = x`, whose vertices are exactly those of the
-axis and on which `g` acts as the translation by its translation length. -/
+/-- *The axis of a hyperbolic element.* Through every vertex {lean}`x` of the axis of a hyperbolic
+element {lean}`g` there is a geodesic line $`c`, with $`c(0) = x`, whose vertices are exactly those
+of the axis and on which {lean}`g` acts as the translation by its translation length. -/
 theorem IsHyperbolic.exists_range_eq_axis {g : G} (hg : T.IsHyperbolic g) {x : T.V}
     (hx : x ∈ T.axis g) :
     ∃ c : ℤ → T.V, c 0 = x ∧ (∀ m n, T.dist (c m) (c n) = (m - n).natAbs) ∧
@@ -418,7 +431,7 @@ theorem isConvex_axis (g : G) : T.IsConvex (T.axis g) := by
   · rw [(not_isHyperbolic_iff.mp hg).axis_eq_fixedBy]
     exact T.isConvex_fixedBy g
 
-/-- **Uniqueness of the axis.** A geodesic line mapped into itself by a hyperbolic element is its
+/-- *Uniqueness of the axis.* A geodesic line mapped into itself by a hyperbolic element is its
 axis. -/
 theorem IsHyperbolic.range_eq_axis {g : G} (hg : T.IsHyperbolic g) {c : ℤ → T.V}
     (hc : ∀ m n, T.dist (c m) (c n) = (m - n).natAbs) (hgc : ∀ n, g • c n ∈ Set.range c) :
@@ -447,16 +460,17 @@ theorem dist_smul_le_of_mem_axis {g : G} {a : T.V} (ha : a ∈ T.axis g) (v : T.
     T.dist v (g • v) ≤ T.translationLength g + 2 * T.dist v a :=
   (T.dist_smul_le_dist_smul_add_two_mul_dist g a v).trans_eq <| by rw [mem_axis_iff.mp ha]
 
-/-- A vertex `v` is moved by the translation length plus twice its distance to a nearest vertex
-`a` of the characteristic set. -/
+/-- A vertex {lean}`v` is moved by the translation length plus twice its distance to a nearest
+vertex {lean}`a` of the characteristic set. -/
 theorem dist_smul_eq_translationLength_add_two_mul_dist {g : G} {v a : T.V} (ha : a ∈ T.axis g)
     (hmin : ∀ b ∈ T.axis g, T.dist v a ≤ T.dist v b) :
     T.dist v (g • v) = T.translationLength g + 2 * T.dist v a := by
   rw [dist_smul_eq_dist_smul_add_two_mul_dist (T.isConvex_axis g) (fun _ => smul_mem_axis_iff) ha
     hmin fun _ _ => mem_axis_of_smul_eq, mem_axis_iff.mp ha]
 
-/-- Every vertex `v` satisfies `d(v, g v) = ℓ(g) + 2 d(v, A)`, where `A` is the characteristic
-set of `g`: its set of fixed vertices if `g` is elliptic and its axis if `g` is hyperbolic. -/
+/-- Every vertex {lean}`v` satisfies $`d(v, g v) = \mathcal{l}(g) + 2 d(v, A)`, where $`A` is the
+characteristic set of {lean}`g`: its set of fixed vertices if {lean}`g` is elliptic and its axis if
+{lean}`g` is hyperbolic. -/
 theorem dist_smul_eq_translationLength_add (g : G) (v : T.V) :
     T.dist v (g • v) = T.translationLength g + 2 * ⨅ a : T.axis g, T.dist v a := by
   obtain ⟨a, ha, hmin⟩ := exists_forall_dist_le (T.axis_nonempty g) v
@@ -467,7 +481,8 @@ theorem dist_smul_eq_translationLength_add (g : G) (v : T.V) :
 
 /-! ### Translation lengths and characteristic sets of powers -/
 
-/-- The `n`-th power of `g`, for an integer `n`, has translation length `|n| ℓ(g)`. -/
+/-- The {lean}`n`-th power of {lean}`g`, for an integer {lean}`n`, has translation length
+$`|n| \mathcal{l}(g)`. -/
 @[simp] theorem translationLength_zpow (g : G) (n : ℤ) :
     T.translationLength (g ^ n) = n.natAbs * T.translationLength g := by
   by_cases hg : T.IsHyperbolic g
@@ -479,31 +494,33 @@ theorem dist_smul_eq_translationLength_add (g : G) (v : T.V) :
     rw [translationLength_eq_zero_iff.mpr hg, translationLength_eq_zero_iff.mpr (hg.zpow n),
       mul_zero]
 
-/-- The `n`-th power of `g` has translation length `n ℓ(g)`. -/
+/-- The {lean}`n`-th power of {lean}`g` has translation length $`n \mathcal{l}(g)`. -/
 @[simp] theorem translationLength_pow (g : G) (n : ℕ) :
     T.translationLength (g ^ n) = n * T.translationLength g := by
   rw [← zpow_natCast, translationLength_zpow, Int.natAbs_natCast]
 
-/-- An integer power of `g` is elliptic exactly when `g` is elliptic or the exponent is zero. -/
+/-- An integer power of {lean}`g` is elliptic exactly when {lean}`g` is elliptic or the exponent is
+zero. -/
 @[simp] theorem isElliptic_zpow_iff {g : G} {n : ℤ} :
     T.IsElliptic (g ^ n) ↔ T.IsElliptic g ∨ n = 0 := by
   rw [← translationLength_eq_zero_iff, ← translationLength_eq_zero_iff, translationLength_zpow,
     Nat.mul_eq_zero, Int.natAbs_eq_zero, or_comm]
 
-/-- A power of `g` is elliptic exactly when `g` is elliptic or the exponent is zero. -/
+/-- A power of {lean}`g` is elliptic exactly when {lean}`g` is elliptic or the exponent is zero. -/
 @[simp] theorem isElliptic_pow_iff {g : G} {n : ℕ} :
     T.IsElliptic (g ^ n) ↔ T.IsElliptic g ∨ n = 0 := by
   rw [← translationLength_eq_zero_iff, ← translationLength_eq_zero_iff, translationLength_pow,
     Nat.mul_eq_zero, or_comm]
 
-/-- An integer power of `g` is hyperbolic exactly when `g` is hyperbolic and the exponent is
-nonzero. -/
+/-- An integer power of {lean}`g` is hyperbolic exactly when {lean}`g` is hyperbolic and the
+exponent is nonzero. -/
 @[simp] theorem isHyperbolic_zpow_iff {g : G} {n : ℤ} :
     T.IsHyperbolic (g ^ n) ↔ T.IsHyperbolic g ∧ n ≠ 0 := by
   rw [← not_iff_not, not_isHyperbolic_iff, isElliptic_zpow_iff, not_and_or, not_isHyperbolic_iff,
     not_ne_iff]
 
-/-- A power of `g` is hyperbolic exactly when `g` is hyperbolic and the exponent is nonzero. -/
+/-- A power of {lean}`g` is hyperbolic exactly when {lean}`g` is hyperbolic and the exponent is
+nonzero. -/
 @[simp] theorem isHyperbolic_pow_iff {g : G} {n : ℕ} :
     T.IsHyperbolic (g ^ n) ↔ T.IsHyperbolic g ∧ n ≠ 0 := by
   rw [← not_iff_not, not_isHyperbolic_iff, isElliptic_pow_iff, not_and_or, not_isHyperbolic_iff,
@@ -520,12 +537,12 @@ theorem IsHyperbolic.pow {g : G} (hg : T.IsHyperbolic g) {n : ℕ} (hn : n ≠ 0
   isHyperbolic_pow_iff.mpr ⟨hg, hn⟩
 
 variable (T) in
-/-- The characteristic set of `g` is contained in that of every integer power of `g`. -/
+/-- The characteristic set of {lean}`g` is contained in that of every integer power of {lean}`g`. -/
 theorem axis_subset_axis_zpow (g : G) (n : ℤ) : T.axis g ⊆ T.axis (g ^ n) := fun _ hx => by
   rw [mem_axis_iff, dist_zpow_smul_of_mem_axis hx, translationLength_zpow]
 
 variable (T) in
-/-- The characteristic set of `g` is contained in that of every power of `g`. -/
+/-- The characteristic set of {lean}`g` is contained in that of every power of {lean}`g`. -/
 theorem axis_subset_axis_pow (g : G) (n : ℕ) : T.axis g ⊆ T.axis (g ^ n) := fun _ hx => by
   rw [mem_axis_iff, dist_pow_smul_of_mem_axis hx, translationLength_pow]
 

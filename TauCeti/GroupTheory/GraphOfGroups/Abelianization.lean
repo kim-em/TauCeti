@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.PathGroup
 public import TauCeti.GroupTheory.GraphOfGroups.PathGroup
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelianization of the path group of a graph
@@ -17,29 +20,29 @@ darts outside a spanning tree. Hence its abelianization is free abelian on those
 coordinates of a class are the coordinates of its integral cycle class at the positive darts
 outside the tree, so the free generators correspond to the fundamental cycles of the tree.
 
-Under a change of spanning tree from `T` to `T'`, the free generator of a positive dart outside
-`T` has as free coordinates relative to `T'` the coordinates of the cycle class of its `T`-loop at
-the positive darts outside `T'`. The free coordinates are natural for morphisms carrying the tree
-into a tree and positive darts outside the tree to positive darts outside the tree.
+Under a change of spanning tree from $`T` to $`T'`, the free generator of a positive dart outside
+$`T` has as free coordinates relative to $`T'` the coordinates of the cycle class of its $`T`-loop
+at the positive darts outside $`T'`. The free coordinates are natural for morphisms carrying the
+tree into a tree and positive darts outside the tree to positive darts outside the tree.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.SpanningTree.abelianizationEquivFreeAbelianGroup`: the abelianized path
-  group is free abelian on the positive darts outside a spanning tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.abelianizationEquivFreeAbelianGroup`: the abelianized
+  path group is free abelian on the positive darts outside a spanning tree.
 
 ## Main results
 
-* `TauCeti.SerreGraph.SpanningTree.equivFinsupp_abelianizationEquivFreeAbelianGroup`: the free
-  coordinates are the coordinates of the cycle class outside the tree.
-* `TauCeti.SerreGraph.SpanningTree.equivFinsupp_abelianizationEquivFreeAbelianGroup_symm_of`:
+* {forward}`TauCeti.SerreGraph.SpanningTree.equivFinsupp_abelianizationEquivFreeAbelianGroup`: the
+  free coordinates are the coordinates of the cycle class outside the tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.equivFinsupp_abelianizationEquivFreeAbelianGroup_symm_of`:
   change of spanning tree in free abelian coordinates.
-* `TauCeti.SerreGraph.SpanningTree.abelianizationEquivFreeAbelianGroup_map`: the free abelian
-  coordinates are natural for graph morphisms carrying a spanning tree into a spanning tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.abelianizationEquivFreeAbelianGroup_map`: the free
+  abelian coordinates are natural for graph morphisms carrying a spanning tree into a spanning tree.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2, and §2.A, Theorem 2A.1.
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2, and §2.A, Theorem 2A.1.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
 -/
 
 public section
@@ -90,9 +93,10 @@ theorem equivFinsupp_abelianizationEquivFreeAbelianGroup (hO : Γ.IsOrientation 
   | neg _ _ => simp_all
   | add _ _ h₁ h₂ => simp_all
 
-/-- Change of spanning tree in free abelian coordinates: relative to a spanning tree `T'`, the
-free generator of a positive dart `e` outside a spanning tree `T` has as coordinates the
-coordinates of the cycle class of the `T`-loop through `e` at the positive darts outside `T'`. -/
+/-- Change of spanning tree in free abelian coordinates: relative to a spanning tree {lean}`T'`, the
+free generator of a positive dart {lean}`e` outside a spanning tree {lean}`T` has as coordinates the
+coordinates of the cycle class of the {lean}`T`-loop through {lean}`e` at the positive darts outside
+{lean}`T'`. -/
 theorem equivFinsupp_abelianizationEquivFreeAbelianGroup_symm_of (T' : Γ.SpanningTree)
     (hO : Γ.IsOrientation O) (e : ↥(O \ T.darts)) :
     FreeAddCommGroup.equivFinsupp _ (T'.abelianizationEquivFreeAbelianGroup v hO
@@ -104,8 +108,9 @@ theorem equivFinsupp_abelianizationEquivFreeAbelianGroup_symm_of (T' : Γ.Spanni
 variable {Δ : SerreGraph} {O' : Set Δ.E} {v}
 
 /-- The free abelian coordinates of the abelianized path group are natural: a morphism carrying a
-spanning tree `T` into a spanning tree `T'`, and the positive darts outside `T` to positive darts
-outside `T'`, acts on free abelian coordinates by the induced map of generators. -/
+spanning tree {lean}`T` into a spanning tree {lean}`T'`, and the positive darts outside {lean}`T` to
+positive darts outside {lean}`T'`, acts on free abelian coordinates by the induced map of
+generators. -/
 theorem abelianizationEquivFreeAbelianGroup_map (T' : Δ.SpanningTree) {w : Δ.V} (f : Γ.Hom Δ)
     (hO : Γ.IsOrientation O) (hO' : Δ.IsOrientation O') (hT : ∀ e ∈ T.darts, f.mapE e ∈ T'.darts)
     (hf : Set.MapsTo f.mapE (O \ T.darts) (O' \ T'.darts)) (h : f.mapV v = w)

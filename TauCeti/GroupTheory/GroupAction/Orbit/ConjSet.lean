@@ -10,26 +10,33 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.GroupTheory.GroupAction.Orbit.Finsum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugation action of a subgroup on sets
 
-A subgroup `L` of a group `G` acts on the subsets of `G` by conjugation. The stabilizer of a set `C`
-is the part `L ⊓ normalizer C` of its normalizer in `L`, so summing over the `L`-conjugates of `C`
-a function constant on them multiplies its value by `|L : L ⊓ normalizer C|`.
+A subgroup $`L` of a group $`G` acts on the subsets of $`G` by conjugation. The stabilizer of a set
+$`C` is the part $`L \sqcap \operatorname{normalizer}(C)` of its normalizer in $`L`, so summing over
+the $`L`-conjugates of $`C` a function constant on them multiplies its value by
+$`|L : L \sqcap \operatorname{normalizer}(C)|`.
 
 ## Main definitions
 
-* `Subgroup.conjSetAction`: the conjugation action of `L` on `Set G`. It is not an instance.
+* {forward}`Subgroup.conjSetAction`: the conjugation action of $`L` on {forward_lean}`Set G`. It is
+  not an instance.
 
 ## Main results
 
-* `Subgroup.conjSetAction_smul`: an element `l` of `L` acts on a set as conjugation by `l`.
-* `Subgroup.orbitRel_conjSetAction_iff`: two sets are in the same orbit exactly when an element of
-  `L` conjugates one to the other.
-* `Subgroup.stabilizer_conjSetAction`: the stabilizer of `C` is `L ⊓ normalizer C`.
-* `Subgroup.natCard_nsmul_eq_finsum_conj_smul`: the sum over the `L`-conjugates of a set of a
-  function constant on them.
+* {forward}`Subgroup.conjSetAction_smul`: an element $`l` of $`L` acts on a set as conjugation by
+  $`l`.
+* {forward}`Subgroup.orbitRel_conjSetAction_iff`: two sets are in the same orbit exactly when an
+  element of $`L` conjugates one to the other.
+* {forward}`Subgroup.stabilizer_conjSetAction`: the stabilizer of $`C` is
+  $`L \sqcap \operatorname{normalizer}(C)`.
+* {forward}`Subgroup.natCard_nsmul_eq_finsum_conj_smul`: the sum over the $`L`-conjugates of a set
+  of a function constant on them.
 -/
 
 public section
@@ -40,14 +47,15 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The conjugation action of a subgroup `L` of `G` on the subsets of `G`. It is not an instance,
-since `L` also acts on them by left multiplication. -/
+/-- The conjugation action of a subgroup {lean}`L` of {lean}`G` on the subsets of {lean}`G`. It is
+not an instance, since {lean}`L` also acts on them by left multiplication. -/
 abbrev conjSetAction (L : Subgroup G) : MulAction L (Set G) :=
   MulAction.compHom (Set G) ((MulAut.conj (G := G)).comp L.subtype)
 
 variable {L : Subgroup G}
 
-/-- Under `Subgroup.conjSetAction`, an element `l` of `L` acts on a set as conjugation by `l`. -/
+/-- Under {name}`Subgroup.conjSetAction`, an element {lean}`l` of {lean}`L` acts on a set as
+conjugation by {lean}`l`. -/
 @[simp]
 theorem conjSetAction_smul (l : L) (C : Set G) :
     -- This shadows the pointwise action by left multiplication.
@@ -55,8 +63,8 @@ theorem conjSetAction_smul (l : L) (C : Set G) :
     l • C = MulAut.conj (l : G) • C :=
   rfl
 
-/-- Two sets are in the same orbit of the conjugation action of `L` exactly when an element of `L`
-conjugates one to the other. -/
+/-- Two sets are in the same orbit of the conjugation action of {lean}`L` exactly when an element of
+{lean}`L` conjugates one to the other. -/
 theorem orbitRel_conjSetAction_iff {B C : Set G} :
     letI := conjSetAction L
     MulAction.orbitRel L (Set G) B C ↔ ∃ l ∈ L, MulAut.conj l • C = B := by
@@ -66,7 +74,8 @@ theorem orbitRel_conjSetAction_iff {B C : Set G} :
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff, Subtype.exists]
   simp only [conjSetAction_smul, exists_prop]
 
-/-- The stabilizer of a set `C` under the conjugation action of `L` is `L ⊓ normalizer C`. -/
+/-- The stabilizer of a set {lean}`C` under the conjugation action of {lean}`L` is
+{lean}`L ⊓ normalizer C`. -/
 theorem stabilizer_conjSetAction (C : Set G) :
     letI := conjSetAction L
     MulAction.stabilizer L C = (L ⊓ normalizer C).subgroupOf L := by
@@ -79,10 +88,12 @@ theorem stabilizer_conjSetAction (C : Set G) :
   -- Conjugating a set by `l` is taking its image under conjugation.
   exact mem_normalizer_iff_conj_image_eq.symm
 
-/-- **Sums over the `L`-conjugates of a set**: a set `C` has `|L : L ⊓ normalizer C|` conjugates
-under a finite subgroup `L`, so `|L|` times the value at `C` of a function constant on them is
-`|L ⊓ normalizer C|` times its sum over them. This is
-`TauCeti.MulAction.sum_smul_eq_natCard_stabilizer_nsmul` for `Subgroup.conjSetAction`. -/
+/-- *Sums over the {lean}`L`-conjugates of a set*: a set {lean}`C` has
+$`|L : L \sqcap \operatorname{normalizer}(C)|` conjugates under a finite subgroup {lean}`L`, so
+$`|L|` times the value at {lean}`C` of a function constant on them is
+$`|L \sqcap \operatorname{normalizer}(C)|` times its sum over them. This is
+{name}`TauCeti.MulAction.sum_smul_eq_natCard_stabilizer_nsmul` for {name}`Subgroup.conjSetAction`.
+-/
 theorem natCard_nsmul_eq_finsum_conj_smul [Finite L] {M : Type*} [AddCommMonoid M] (C : Set G)
     {F : Set G → M} (hF : ∀ l ∈ L, F (MulAut.conj l • C) = F C) :
     Nat.card L • F C = Nat.card (L ⊓ normalizer C : Subgroup G) •

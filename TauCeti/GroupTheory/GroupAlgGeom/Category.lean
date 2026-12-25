@@ -8,42 +8,48 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.WordMap
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of algebraic sets and the coordinate-group functor
 
-Fix a coefficient homomorphism `ι : G →* H`. Algebraic sets `V_H(S)`, for systems `S ⊆ G[X]`,
-form a category `TauCeti.GroupAlgGeom.AlgSetCat ι` whose morphisms are the maps given by tuples of
-words (`TauCeti.GroupAlgGeom.IsWordMap`), composed as functions. The coordinate group is a
-contravariant functor `TauCeti.GroupAlgGeom.coordGroupFunctor ι` from it to groups under `G`,
-whose objects are groups with a homomorphism from `G` and whose morphisms are the
-coefficient-preserving homomorphisms. It sends `V_H(S)` to `G_{R(S)}` with its coefficient map,
-and a word map to the homomorphism of coordinate groups it induces.
+Fix a coefficient homomorphism $`\iota` from $`G` to $`H`. Algebraic sets $`V_H(S)`, for systems
+$`S \subseteq G[X]`, form a category {forward_lean}`TauCeti.GroupAlgGeom.AlgSetCat ι` whose
+morphisms are the maps given by tuples of words ({name}`TauCeti.GroupAlgGeom.IsWordMap`), composed
+as functions. The coordinate group is a contravariant functor
+{forward_lean}`TauCeti.GroupAlgGeom.coordGroupFunctor ι` from it to groups under $`G`, whose
+objects are groups with a homomorphism from $`G` and whose morphisms are the
+coefficient-preserving homomorphisms. It sends $`V_H(S)` to $`G_{R(S)}` with its coefficient
+map, and a word map to the homomorphism of coordinate groups it induces.
 
-The functor is fully faithful (`TauCeti.GroupAlgGeom.coordGroupFunctor.fullyFaithful`), so it is an
-anti-equivalence of algebraic sets onto the full subcategory of coordinate groups, its essential
-image. This holds for an arbitrary `ι`: no injectivity of `ι` and no nonemptiness of the algebraic
-sets is assumed. Fullness is `TauCeti.GroupAlgGeom.CoordGroup.exists_wordMap_representation` and
-faithfulness `TauCeti.GroupAlgGeom.CoordGroup.homOfMapsToWordMap_eq_iff`, packaged as
-`TauCeti.GroupAlgGeom.CoordGroup.gHomEquivWordMap`.
+The functor is fully faithful ({forward}`TauCeti.GroupAlgGeom.coordGroupFunctor.fullyFaithful`), so
+it is an anti-equivalence of algebraic sets onto the full subcategory of coordinate groups, its
+essential image. This holds for an arbitrary $`\iota`: no injectivity of $`\iota` and no
+nonemptiness of the algebraic sets is assumed. Fullness is
+{name}`TauCeti.GroupAlgGeom.CoordGroup.exists_wordMap_representation` and faithfulness
+{name}`TauCeti.GroupAlgGeom.CoordGroup.homOfMapsToWordMap_eq_iff`, packaged as
+{name}`TauCeti.GroupAlgGeom.CoordGroup.gHomEquivWordMap`.
 
-An object is an algebraic set `Y ⊆ H^X` that is the solution set of its ideal `I_H(Y)`, so
-that its coordinate group `G[X] ⧸ I_H(Y)` depends only on the points; `V_H(S)` is the object
-`TauCeti.GroupAlgGeom.AlgSetCat.of ι S`.
+An object is an algebraic set $`Y \subseteq H^X` that is the solution set of its ideal $`I_H(Y)`, so
+that its coordinate group $`G[X] / I_H(Y)` depends only on the points; $`V_H(S)` is the object
+{forward_lean}`TauCeti.GroupAlgGeom.AlgSetCat.of ι S`.
 
-The variables of the systems live in the universe of `G`, so that every coordinate group is a
+The variables of the systems live in the universe of $`G`, so that every coordinate group is a
 group in that universe.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.GHom.equivUnderHom`: `G`-homomorphisms are the morphisms of groups under
-  `G`.
-* `TauCeti.GroupAlgGeom.AlgSetCat ι`: algebraic sets over `ι` with word maps.
-* `TauCeti.GroupAlgGeom.AlgSetCat.homEquiv`: word maps `A → B` are the coefficient-preserving
-  homomorphisms `Γ(B) → Γ(A)`.
-* `TauCeti.GroupAlgGeom.coordGroupFunctor ι`: the contravariant coordinate-group functor
-  `(AlgSetCat ι)ᵒᵖ ⥤ Under (GrpCat.of G)`.
-* `TauCeti.GroupAlgGeom.coordGroupFunctor.fullyFaithful`: it is fully faithful.
+* {forward}`TauCeti.GroupAlgGeom.GHom.equivUnderHom`: $`G`-homomorphisms are the morphisms of groups
+  under $`G`.
+* {forward_lean}`TauCeti.GroupAlgGeom.AlgSetCat ι`: algebraic sets over $`\iota` with word maps.
+* {forward}`TauCeti.GroupAlgGeom.AlgSetCat.homEquiv`: word maps $`A \to B` are the
+  coefficient-preserving homomorphisms $`\Gamma(B) \to \Gamma(A)`.
+* {forward_lean}`TauCeti.GroupAlgGeom.coordGroupFunctor ι`: the contravariant coordinate-group
+  functor from the opposite of {forward}`TauCeti.GroupAlgGeom.AlgSetCat` of $`\iota` to
+  {name}`CategoryTheory.Under` of {name}`GrpCat.of` $`G`.
+* {forward}`TauCeti.GroupAlgGeom.coordGroupFunctor.fullyFaithful`: it is fully faithful.
 
 ## References
 
@@ -59,15 +65,15 @@ namespace TauCeti.GroupAlgGeom
 
 universe u v
 
-/-! ### `G`-homomorphisms as morphisms under `G` -/
+/-! ### $`G`-homomorphisms as morphisms under $`G` -/
 
 section Under
 
 variable {G H K L : Type u} [Group G] [Group H] [Group K] [Group L]
   {ιH : G →* H} {ιK : G →* K} {ιL : G →* L}
 
-/-- `G`-homomorphisms `H → K` are the morphisms between `H` and `K` in the category of groups
-under `G`. -/
+/-- {lean}`G`-homomorphisms $`H \to K` are the morphisms between {lean}`H` and {lean}`K` in the
+category of groups under {lean}`G`. -/
 def GHom.equivUnderHom :
     GHom ιH ιK ≃ (Under.mk (GrpCat.ofHom ιH) ⟶ Under.mk (GrpCat.ofHom ιK)) where
   toFun φ := Under.homMk (GrpCat.ofHom φ.toMonoidHom) (by ext g; exact φ.map_coeff g)
@@ -77,13 +83,14 @@ def GHom.equivUnderHom :
   left_inv _ := rfl
   right_inv _ := by ext; rfl
 
-/-- The `G`-homomorphism of a morphism under `G` is its underlying homomorphism. -/
+/-- The {lean}`G`-homomorphism of a morphism under {lean}`G` is its underlying homomorphism. -/
 @[simp]
 theorem GHom.coe_equivUnderHom_symm (f : Under.mk (GrpCat.ofHom ιH) ⟶ Under.mk (GrpCat.ofHom ιK)) :
     ⇑(GHom.equivUnderHom.symm f) = f.right.hom :=
   (rfl)
 
-/-- The underlying homomorphism of the morphism under `G` of a `G`-homomorphism, pointwise. -/
+/-- The underlying homomorphism of the morphism under {lean}`G` of a {lean}`G`-homomorphism,
+pointwise. -/
 @[simp]
 theorem GHom.equivUnderHom_right_hom_apply (φ : GHom ιH ιK) (x : H) :
     -- Stated with the coercion in `H →* K`, the form `simp` puts the left-hand side in, rather
@@ -91,7 +98,7 @@ theorem GHom.equivUnderHom_right_hom_apply (φ : GHom ιH ιK) (x : H) :
     @DFunLike.coe (H →* K) H (fun _ ↦ K) _ (GHom.equivUnderHom φ).right.hom x = φ x :=
   (rfl)
 
-/-- The identity `G`-homomorphism is the identity morphism under `G`. -/
+/-- The identity {lean}`G`-homomorphism is the identity morphism under {lean}`G`. -/
 @[simp]
 theorem GHom.equivUnderHom_id :
     GHom.equivUnderHom (GHom.id ιH) = 𝟙 (Under.mk (GrpCat.ofHom ιH)) := by
@@ -100,7 +107,7 @@ theorem GHom.equivUnderHom_id :
   ext x
   simp
 
-/-- Composition of `G`-homomorphisms is composition of morphisms under `G`. -/
+/-- Composition of {lean}`G`-homomorphisms is composition of morphisms under {lean}`G`. -/
 @[simp]
 theorem GHom.equivUnderHom_comp (ψ : GHom ιK ιL) (φ : GHom ιH ιK) :
     GHom.equivUnderHom (ψ.comp φ) = GHom.equivUnderHom φ ≫ GHom.equivUnderHom ψ := by
@@ -113,9 +120,10 @@ end Under
 
 variable {G : Type u} {H : Type v} [Group G] [Group H]
 
-/-- An algebraic set over the coefficient homomorphism `ι`, as an object of the category of
-algebraic sets: a set `Y ⊆ H^X` of points that is the solution set of its own ideal,
-`V_H(I_H(Y)) = Y`. Every solution set `V_H(S)` is one (`TauCeti.GroupAlgGeom.AlgSetCat.of`). -/
+/-- An algebraic set over the coefficient homomorphism {lean}`ι`, as an object of the category of
+algebraic sets: a set $`Y \subseteq H^X` of points that is the solution set of its own ideal,
+$`V_H(I_H(Y)) = Y`. Every solution set $`V_H(S)` is one
+({forward}`TauCeti.GroupAlgGeom.AlgSetCat.of`). -/
 structure AlgSetCat (ι : G →* H) where
   /-- The variables. -/
   X : Type u
@@ -128,12 +136,12 @@ namespace AlgSetCat
 
 variable {ι : G →* H}
 
-/-- The ideal `I_H(Y)` of an algebraic set `Y`, the equations vanishing on it. Its coordinate group
-is `G[X] ⧸ I_H(Y)`, and its solution set is `Y` again. -/
+/-- The ideal $`I_H(Y)` of an algebraic set $`Y`, the equations vanishing on it. Its coordinate
+group is $`G[X] / I_H(Y)`, and its solution set is $`Y` again. -/
 abbrev ideal (A : AlgSetCat ι) : Set (GX G A.X) := I ι A.carrier
 
 variable (ι) in
-/-- The algebraic set `V_H(S)` of a system `S ⊆ G[X]`. -/
+/-- The algebraic set $`V_H(S)` of a system $`S \subseteq G[X]`. -/
 abbrev of {Y : Type u} (S : Set (GX G Y)) : AlgSetCat ι :=
   ⟨Y, V ι S, V_I_V S⟩
 
@@ -158,13 +166,13 @@ theorem id_val (A : AlgSetCat ι) : (𝟙 A : A ⟶ A).val = id :=
 theorem comp_val {A B C : AlgSetCat ι} (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).val = g.val ∘ f.val :=
   (rfl)
 
-/-- Word maps `A → B` are the coefficient-preserving homomorphisms `Γ(B) → Γ(A)` of coordinate
-groups: `CoordGroup.gHomEquivWordMap` read on hom-sets. -/
+/-- Word maps $`A \to B` are the coefficient-preserving homomorphisms $`\Gamma(B) \to \Gamma(A)` of
+coordinate groups: {name}`CoordGroup.gHomEquivWordMap` read on hom-sets. -/
 noncomputable def homEquiv (A B : AlgSetCat ι) :
     (A ⟶ B) ≃ GHom (CoordGroup.coeff ι B.ideal) (CoordGroup.coeff ι A.ideal) :=
   (CoordGroup.gHomEquivWordMap ι A.ideal B.ideal).symm
 
-/-- The word map induced by `homEquiv A B f` is `f`. -/
+/-- The word map induced by {lean}`homEquiv A B f` is {lean}`f`. -/
 @[simp]
 theorem comap_homEquiv {A B : AlgSetCat ι} (f : A ⟶ B) :
     CoordGroup.comap (homEquiv A B f) = f.val :=
@@ -196,9 +204,9 @@ open AlgSetCat CoordGroup
 
 variable (ι : G →* H)
 
-/-- **The coordinate-group functor.** It sends an algebraic set `Y` to its coordinate group
-`G[X] ⧸ I_H(Y)` under `G`, and a word map `Y → Y'` to the induced coefficient-preserving
-homomorphism of coordinate groups `Γ(Y') → Γ(Y)`. -/
+/-- *The coordinate-group functor.* It sends an algebraic set $`Y` to its coordinate group
+$`G[X] / I_H(Y)` under {lean}`G`, and a word map $`Y \to Y'` to the induced coefficient-preserving
+homomorphism of coordinate groups $`\Gamma(Y') \to \Gamma(Y)`. -/
 -- The body is exposed so that `coordGroupFunctor_map` typechecks outside this declaration: its
 -- two sides live in `(coordGroupFunctor ι).obj A ⟶ (coordGroupFunctor ι).obj B` and in the
 -- hom-set between the explicit coordinate groups, which agree only by unfolding `obj`.
@@ -218,9 +226,9 @@ theorem coordGroupFunctor_map {A B : (AlgSetCat ι)ᵒᵖ} (f : A ⟶ B) :
     (coordGroupFunctor ι).map f = GHom.equivUnderHom (AlgSetCat.homEquiv B.unop A.unop f.unop) :=
   (rfl)
 
-/-- **The coordinate-group functor is fully faithful**, for an arbitrary coefficient
-homomorphism: word maps `Y → Y'` correspond to coefficient-preserving homomorphisms
-`Γ(Y') → Γ(Y)` (Baumslag, Myasnikov and Remeslennikov, Theorem 4). -/
+/-- *The coordinate-group functor is fully faithful*, for an arbitrary coefficient
+homomorphism: word maps $`Y \to Y'` correspond to coefficient-preserving homomorphisms
+$`\Gamma(Y') \to \Gamma(Y)` (Baumslag, Myasnikov and Remeslennikov, Theorem 4). -/
 noncomputable def coordGroupFunctor.fullyFaithful : (coordGroupFunctor ι).FullyFaithful where
   preimage {A B} φ := ((AlgSetCat.homEquiv B.unop A.unop).symm (GHom.equivUnderHom.symm φ)).op
   map_preimage {A B} φ := by

@@ -9,52 +9,61 @@ public import TauCeti.GroupTheory.GroupExtension.ClassMap
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Functoriality
 import TauCeti.RepresentationTheory.Homological.GroupHomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-term exact sequence of a central extension
 
-For a central extension `S : 1 → A → E → G → 1` the sequence
+For a central extension $`S : 1 \to A \to E \to G \to 1` the sequence
 
-`H₂(E, ℤ) → H₂(G, ℤ) → A → Eᵃᵇ → Gᵃᵇ → 0`
+$`H_2(E, \mathbb{Z}) \to H_2(G, \mathbb{Z}) \to A \to E^{\mathrm{ab}} \to G^{\mathrm{ab}} \to 0`
 
-is exact. The first map is induced by the projection `E → G`, the second is the class map
-`τ_E` of `S` (`GroupExtension.classMap`, which sends the class of a `2`-cycle `∑ nᵢ [gᵢ | hᵢ]` to
-`∑ nᵢ f(gᵢ, hᵢ)` for the factor set `f` of a section), and the last two are induced on
-abelianizations by the inclusion `A → E` and the projection `E → G`. No finiteness is assumed.
+is exact. The first map is induced by the projection $`E \to G`, the second is the class map
+$`\tau_E` of $`S` ({name}`GroupExtension.classMap`, which sends the class of a $`2`-cycle
+$`\sum_i n_i [g_i \mid h_i]` to $`\sum_i n_i f(g_i, h_i)` for the factor set $`f` of a section), and
+the last two are induced on abelianizations by the inclusion $`A \to E` and the projection
+$`E \to G`. No finiteness is assumed.
 
-The tail `A → Eᵃᵇ → Gᵃᵇ → 0` is exact for an arbitrary group extension, with a nonabelian kernel
-written multiplicatively; centrality is used only at `H₂(G, ℤ)` and at `A`. For a *stem*
-extension, one whose kernel lies in the commutator subgroup `[E, E]`, the class map is onto and
-`Eᵃᵇ → Gᵃᵇ` is an isomorphism.
+The tail $`A \to E^{\mathrm{ab}} \to G^{\mathrm{ab}} \to 0` is exact for an arbitrary group
+extension, with a nonabelian kernel written multiplicatively; centrality is used only at
+$`H_2(G, \mathbb{Z})` and at $`A`. For a _stem_ extension, one whose kernel lies in the commutator
+subgroup $`[E, E]`, the class map is onto and $`E^{\mathrm{ab}} \to G^{\mathrm{ab}}` is an
+isomorphism.
 
 ## Main results
 
-* `GroupExtension.range_map_rightHom_eq_ker_classMap`: exactness at `H₂(G, ℤ)`.
-* `GroupExtension.range_classMap_eq_ker_abelianizationOf_comp_inl`: exactness at `A`.
-* `GroupExtension.range_abelianizationOf_comp_inl_eq_ker_abelianizationMap_rightHom`:
-  exactness at `Eᵃᵇ`. That `Eᵃᵇ → Gᵃᵇ` is onto is `Group.Abelianization.map_surjective` applied
-  to `S.rightHom_surjective`.
-* `GroupExtension.classMap_surjective_of_le_commutator` and
-  `GroupExtension.abelianizationMap_rightHom_bijective_of_le_commutator`: the class map of a
-  central stem extension is onto, and `Eᵃᵇ → Gᵃᵇ` is bijective for a stem extension.
+* {forward}`GroupExtension.range_map_rightHom_eq_ker_classMap`: exactness at $`H_2(G, \mathbb{Z})`.
+* {forward}`GroupExtension.range_classMap_eq_ker_abelianizationOf_comp_inl`: exactness at $`A`.
+* {forward}`GroupExtension.range_abelianizationOf_comp_inl_eq_ker_abelianizationMap_rightHom`:
+  exactness at $`E^{\mathrm{ab}}`. That $`E^{\mathrm{ab}} \to G^{\mathrm{ab}}` is onto is
+  {name}`Group.Abelianization.map_surjective` applied to {name}`GroupExtension.rightHom_surjective`
+  of $`S`.
+* {forward}`GroupExtension.classMap_surjective_of_le_commutator` and
+  {forward}`GroupExtension.abelianizationMap_rightHom_bijective_of_le_commutator`: the class map of
+  a central stem extension is onto, and $`E^{\mathrm{ab}} \to G^{\mathrm{ab}}` is bijective for a
+  stem extension.
 
 ## Implementation notes
 
-The proofs work with inhomogeneous chains. Write `e = d(e) σ(π e)` with `d(e) ∈ A` for a section
-`σ`; pulled back along `π : E → G`, the factor set of `σ` is the coboundary of `d`, so the class
-map vanishes on the image of `H₂(E, ℤ)`. Conversely, a `2`-cycle `z` of `G` with `τ_E z = 0`
-lifts to the chain `∑ nᵢ ([σ gᵢ | σ hᵢ] - [f(gᵢ, hᵢ) | σ(gᵢ hᵢ)])` of `E`, whose boundary is
-`-∑ nᵢ [f(gᵢ, hᵢ)]`; as `∑ nᵢ f(gᵢ, hᵢ) = 0`, this is the boundary of a chain of the kernel, and
-correcting by it gives a `2`-cycle of `E` whose image differs from `z` by a boundary. At `A`, an
-element `a` with `[a] = 0` in `Eᵃᵇ` has `[a] = d W` for a `2`-chain `W` of `E`, and the image of
-`W` in `G`, corrected by `[1 | 1]`, is a `2`-cycle with class map value `a`.
+The proofs work with inhomogeneous chains. Write $`e = d(e) \sigma(\pi e)` with $`d(e) \in A` for a
+section $`\sigma`; pulled back along $`\pi : E \to G`, the factor set of $`\sigma` is the coboundary
+of $`d`, so the class map vanishes on the image of $`H_2(E, \mathbb{Z})`. Conversely, a $`2`-cycle
+$`z` of $`G` with $`\tau_E z = 0` lifts to the chain
+$`\sum_i n_i ([\sigma(g_i) \mid \sigma(h_i)] - [f(g_i, h_i) \mid \sigma(g_i h_i)])` of $`E`, whose
+boundary is $`-\sum_i n_i [f(g_i, h_i)]`; as $`\sum_i n_i f(g_i, h_i) = 0`, this is the boundary of
+a chain of the kernel, and correcting by it gives a $`2`-cycle of $`E` whose image differs from $`z`
+by a boundary. At $`A`, an element $`a` with $`[a] = 0` in $`E^{\mathrm{ab}}` has $`[a] = d W` for a
+$`2`-chain $`W` of $`E`, and the image of $`W` in $`G`, corrected by $`[1 \mid 1]`, is a $`2`-cycle
+with class map value $`a`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter VII, §6, Corollary 6.4 (the five-term exact sequence in homology).
-* C. Löh, *Group Cohomology*, lecture notes (2019), Theorem 3.2.12 and Proposition 3.2.13.
-* M. M. Wood, *An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland*, Res.
+* C. Löh, _Group Cohomology_, lecture notes (2019), Theorem 3.2.12 and Proposition 3.2.13.
+* M. M. Wood, _An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland_, Res.
   Math. Sci. 8 (2021), §2.1, for the class map as the middle map.
 -/
 
@@ -68,16 +77,17 @@ section Abelianization
 
 variable {N E G : Type*} [Group N] [Group E] [Group G] (S : GroupExtension N E G)
 
-/-- **Exactness of the five-term sequence at `Eᵃᵇ`.** For a group extension
-`1 → N → E → G → 1`, an element of `Eᵃᵇ` maps to `1` in `Gᵃᵇ` exactly when it is the class of an
-element of `N`. The kernel need not be central or commutative. -/
+/-- *Exactness of the five-term sequence at $`E^{\mathrm{ab}}`.* For a group extension
+$`1 \to N \to E \to G \to 1`, an element of $`E^{\mathrm{ab}}` maps to $`1` in $`G^{\mathrm{ab}}`
+exactly when it is the class of an element of {lean}`N`. The kernel need not be central or
+commutative. -/
 theorem range_abelianizationOf_comp_inl_eq_ker_abelianizationMap_rightHom :
     (Group.Abelianization.of.comp S.inl).range = (Group.Abelianization.map S.rightHom).ker := by
   rw [← Group.Abelianization.map_ker_eq_ker_map _ S.rightHom_surjective,
     ← S.range_inl_eq_ker_rightHom, MonoidHom.range_comp]
 
-/-- For a stem extension `1 → N → E → G → 1`, that is one with `N ≤ [E, E]`, the projection
-induces an isomorphism `Eᵃᵇ ≃ Gᵃᵇ`. -/
+/-- For a stem extension $`1 \to N \to E \to G \to 1`, that is one with $`N \le [E, E]`, the
+projection induces an isomorphism $`E^{\mathrm{ab}} \simeq G^{\mathrm{ab}}`. -/
 theorem abelianizationMap_rightHom_bijective_of_le_commutator
     (hS : S.inl.range ≤ commutator E) :
     Function.Bijective (Group.Abelianization.map S.rightHom) := by
@@ -107,7 +117,8 @@ private theorem factorSetFun_rightHom (hS : S.inl.range ≤ Subgroup.center E) (
   rw [mul_assoc (S.inl (d e))⁻¹ e, ← mul_assoc e, hc.eq]
   group
 
-/-- With `e = d(e) σ(π e)` for a central extension, `f(1, 1) * d(inl a) = a`. -/
+/-- With $`e = d(e) \sigma(\pi e)` for a central extension,
+$`f(1, 1) \cdot d(\operatorname{inl}(a)) = a`. -/
 private theorem factorSetFun_one_one_mul (hS : S.inl.range ≤ Subgroup.center E) (σ : S.Section)
     {d : E → A} (hd : ∀ e, e = S.inl (d e) * σ (S.rightHom e)) (a : A) :
     factorSetFun σ (1, 1) * d (S.inl a) = a := by
@@ -133,7 +144,8 @@ private theorem evalFactorSet_mapDomain_rightHom (hS : S.inl.range ≤ Subgroup.
       ofMul_mul, ofMul_inv]
     module
 
-/-- Read in `Eᵃᵇ`, the factor set of a section `σ` is the coboundary of `g ↦ [σ g]`. -/
+/-- Read in $`E^{\mathrm{ab}}`, the factor set of a section {lean}`σ` is the coboundary of
+$`g \mapsto [\sigma g]`. -/
 private theorem abelianizationOf_inl_evalFactorSet (σ : S.Section) (c : G × G →₀ ℤ) :
     (Group.Abelianization.of.comp S.inl).toAdditive.toIntLinearMap (S.evalFactorSet ℤ σ c) =
       linearCombination ℤ (fun g ↦ Additive.ofMul (Group.Abelianization.of (σ g)))
@@ -150,8 +162,8 @@ private theorem abelianizationOf_inl_evalFactorSet (σ : S.Section) (c : G × G 
       linearCombination_single]
     module
 
-/-- The lift `[σ g | σ h] - [f(g, h) | σ(gh)]` of a `2`-chain of `G` to `E`, where `f` is the
-factor set of the section `σ`. -/
+/-- The lift $`[\sigma g | \sigma h] - [f(g, h) | \sigma(gh)]` of a $`2`-chain of {lean}`G` to
+{lean}`E`, where $`f` is the factor set of the section {lean}`σ`. -/
 private noncomputable def liftChain (σ : S.Section) : (G × G →₀ ℤ) →ₗ[ℤ] (E × E →₀ ℤ) :=
   linearCombination ℤ fun p ↦
     single (σ p.1, σ p.2) 1 - single (S.inl (factorSetFun σ p), σ (p.1 * p.2)) 1
@@ -181,7 +193,8 @@ private theorem mapDomain_rightHom_liftChain (σ : S.Section) (c : G × G →₀
       mapDomain_single, mapDomain_single, mapDomain_single]
     simp
 
-/-- A `2`-cycle of `G` on which the class map vanishes comes from a `2`-cycle of `E`. -/
+/-- A $`2`-cycle of {lean}`G` on which the class map vanishes comes from a $`2`-cycle of {lean}`E`.
+-/
 private theorem H2π_mem_range_map_rightHom
     {φ : Rep.trivial ℤ E ℤ ⟶ Rep.res S.rightHom (Rep.trivial ℤ G ℤ)} (hφ : φ.hom (1 : ℤ) = 1)
     (z : cycles₂ (Rep.trivial ℤ G ℤ))
@@ -223,10 +236,11 @@ private theorem H2π_mem_range_map_rightHom
   exact sub_mem (mapCycles₂ S.rightHom φ ⟨_, hZ⟩).property z.property
 
 variable (S) in
-/-- **Exactness of the five-term sequence at `H₂(G, ℤ)`.** For a central extension
-`1 → A → E → G → 1`, a class of `H₂(G, ℤ)` comes from `H₂(E, ℤ)` exactly when the class map
-`τ_E : H₂(G, ℤ) → A` kills it. The map `H₂(E, ℤ) → H₂(G, ℤ)` is induced by the projection and
-the identity of the trivial coefficients `ℤ`, given as a coefficient map `φ` with `φ 1 = 1`. -/
+/-- *Exactness of the five-term sequence at $`H_2(G, \mathbb{Z})`.* For a central extension
+$`1 \to A \to E \to G \to 1`, a class of $`H_2(G, \mathbb{Z})` comes from $`H_2(E, \mathbb{Z})`
+exactly when the class map $`\tau_E : H_2(G, \mathbb{Z}) \to A` kills it. The map
+$`H_2(E, \mathbb{Z}) \to H_2(G, \mathbb{Z})` is induced by the projection and the identity of the
+trivial coefficients $`\mathbb{Z}`, given as a coefficient map {lean}`φ` with {lean}`φ 1 = 1`. -/
 theorem range_map_rightHom_eq_ker_classMap (hS : S.inl.range ≤ Subgroup.center E)
     (φ : Rep.trivial ℤ E ℤ ⟶ Rep.res S.rightHom (Rep.trivial ℤ G ℤ)) (hφ : φ.hom (1 : ℤ) = 1) :
     LinearMap.range (map S.rightHom φ 2).hom = LinearMap.ker (S.classMap ℤ hS) := by
@@ -242,8 +256,8 @@ theorem range_map_rightHom_eq_ker_classMap (hS : S.inl.range ≤ Subgroup.center
     rw [LinearMap.mem_ker, S.classMap_H2π hS S.surjInvRightHom] at hx
     exact H2π_mem_range_map_rightHom hφ z hx
 
-/-- An element of `A` lies in the kernel of `A → Eᵃᵇ` exactly when its image in `E` lies in the
-commutator subgroup. -/
+/-- An element of {lean}`A` lies in the kernel of $`A \to E^{\mathrm{ab}}` exactly when its image in
+{lean}`E` lies in the commutator subgroup. -/
 private theorem mem_ker_abelianizationOf_comp_inl_iff {a : Additive A} :
     a ∈ LinearMap.ker (Group.Abelianization.of.comp S.inl).toAdditive.toIntLinearMap ↔
       S.inl a.toMul ∈ commutator E := by
@@ -251,9 +265,10 @@ private theorem mem_ker_abelianizationOf_comp_inl_iff {a : Additive A} :
   simp
 
 variable (S) in
-/-- **Exactness of the five-term sequence at `A`.** For a central extension
-`1 → A → E → G → 1`, an element of `A` is a value of the class map `τ_E : H₂(G, ℤ) → A` exactly
-when it becomes trivial in the abelianization of `E`. -/
+/-- *Exactness of the five-term sequence at {lean}`A`.* For a central extension
+$`1 \to A \to E \to G \to 1`, an element of {lean}`A` is a value of the class map
+$`\tau_E : H_2(G, \mathbb{Z}) \to A` exactly when it becomes trivial in the abelianization of
+{lean}`E`. -/
 theorem range_classMap_eq_ker_abelianizationOf_comp_inl (hS : S.inl.range ≤ Subgroup.center E) :
     LinearMap.range (S.classMap ℤ hS) =
       LinearMap.ker (Group.Abelianization.of.comp S.inl).toAdditive.toIntLinearMap := by
@@ -280,8 +295,8 @@ theorem range_classMap_eq_ker_abelianizationOf_comp_inl (hS : S.inl.range ≤ Su
       sub_neg_eq_add, ← ofMul_mul, factorSetFun_one_one_mul hS σ hd, ofMul_toMul]
 
 variable (S) in
-/-- For a central stem extension `1 → A → E → G → 1`, that is one with `A ≤ [E, E]`, the class
-map `τ_E : H₂(G, ℤ) → A` is onto. -/
+/-- For a central stem extension $`1 \to A \to E \to G \to 1`, that is one with $`A \le [E, E]`, the
+class map $`\tau_E : H_2(G, \mathbb{Z}) \to A` is onto. -/
 theorem classMap_surjective_of_le_commutator (hS : S.inl.range ≤ Subgroup.center E)
     (hS' : S.inl.range ≤ commutator E) : Function.Surjective (S.classMap ℤ hS) := by
   intro a

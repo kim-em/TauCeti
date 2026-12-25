@@ -8,45 +8,54 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Form
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Basic
 import Mathlib.Algebra.Group.Submonoid.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed form of a non-orientable quadratic equation
 
-Let `S = 1` be a standard non-orientable quadratic equation `x₀² ⋯ x²_{N-1} ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1`
-over `G`, of genus `N ≥ 1`. Its mixed form ([IFT], §7.5, (113) and (114)) is
-`∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏_{i<n} [x₂ᵢ, x₂ᵢ₊₁] ∏_{k<r} x²_{2n+k} d = 1` on the same variables, where
-`n = ⌊(N - 1)/2⌋` and `r = N - 2n`: the conjugated coefficients come first, followed by `n`
-commutators and by one square when `N` is odd, two squares when `N` is even. In terms of surfaces,
-`N` cross-caps are `n` handles and one or two cross-caps. [IFT] defines the basic sequence of
-automorphisms of a non-orientable equation on its mixed form.
+Let $`S = 1` be a standard non-orientable quadratic equation
+$`x_0^2 \cdots x_{N-1}^2 \prod_j z_j^{-1} c_j z_j d = 1` over $`G`, of genus $`N \ge 1`. Its mixed
+form (\[IFT\], §7.5, (113) and (114)) is
+$`\prod_j z_j^{-1} c_j z_j \prod_{i<n} [x_{2i}, x_{2i+1}] \prod_{k<r} x_{2n+k}^2 d = 1` on the same
+variables, where $`n = \lfloor(N - 1)/2\rfloor` and $`r = N - 2n`: the conjugated coefficients come
+first, followed by $`n` commutators and by one square when $`N` is odd, two squares when $`N` is
+even. In terms of surfaces, $`N` cross-caps are $`n` handles and one or two cross-caps. \[IFT\]
+defines the basic sequence of automorphisms of a non-orientable equation on its mixed form.
 
-The mixed form is a change of coordinates of the standard form: an elementary `G`-automorphism of
-`G[X]` carries its left side to the left side of `S`
-(`Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`). It is the composite of the rule
-that `n` handles followed by `r ≥ 1` cross-caps are `2n + r` cross-caps
-(`GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq`) with the rule that moves the
-product of the conjugated coefficients from the front of the squares to their back, where the
-standard form has it (`GX.exists_mem_elementaryAut_apply_mul_prod_sq`).
+The mixed form is a change of coordinates of the standard form: an elementary $`G`-automorphism of
+$`G[X]` carries its left side to the left side of $`S`
+({forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord)}`Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`).
+It is the composite of the rule that $`n` handles followed by $`r \ge 1` cross-caps are $`2n + r`
+cross-caps
+({name (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq)}`GX.exists_mem_elementaryAut_apply_prod_commutator_mul_prod_sq`)
+with the rule that moves the product of the conjugated coefficients from the front of the squares to
+their back, where the standard form has it
+({name (full := TauCeti.GroupAlgGeom.GX.exists_mem_elementaryAut_apply_mul_prod_sq)}`GX.exists_mem_elementaryAut_apply_mul_prod_sq`).
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.mixedFst`, `mixedSnd`, `mixedSq`: the variables of the
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.mixedFst`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.mixedSnd)}`mixedSnd`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.mixedSq)}`mixedSq`: the variables of the
   commutators and of the squares of the mixed form.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.mixedAtoms`, `mixedWord`: the atoms and the left side
-  of the mixed form of a non-orientable standard quadratic equation.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.mixedAtoms`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.mixedWord)}`mixedWord`: the atoms and
+  the left side of the mixed form of a non-orientable standard quadratic equation.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.injective_sumElim_mixed`: the variables of the mixed form are
-  pairwise distinct.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`: an
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.injective_sumElim_mixed`: the variables of the mixed form
+  are pairwise distinct.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`: an
   elementary automorphism carries the mixed form to the standard form.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.7, Definition 3, and §7.5, (112)–(114), p. 136.
-* [GaXu] J. Gallier, D. Xu, *A guide to the classification theorem for compact surfaces*,
+* \[GaXu\] J. Gallier, D. Xu, _A guide to the classification theorem for compact surfaces_,
   Springer (2013), Chapter 6, Lemma 6.1.
 -/
 
@@ -67,17 +76,19 @@ section Vars
 
 variable {N : ℕ} (x : Fin N → X)
 
-/-- The first variables `x₂ᵢ` (`i < ⌊(N - 1)/2⌋`, indices from `0`) of the commutators of the mixed
-form of `x₀² ⋯ x²_{N-1}`. -/
+/-- The first variables $`x_{2i}` ($`i < \lfloor(N - 1)/2\rfloor`, indices from $`0`) of the
+commutators of the mixed form of $`x_0^2 \cdots x^2_{N-1}`. -/
 def mixedFst : Fin ((N - 1) / 2) → X :=
   fun i => x ⟨2 * i, by have := i.isLt; lia⟩
 
-/-- The second variables `x₂ᵢ₊₁` of the commutators of the mixed form of `x₀² ⋯ x²_{N-1}`. -/
+/-- The second variables $`x_{2i+1}` of the commutators of the mixed form of
+$`x_0^2 \cdots x^2_{N-1}`. -/
 def mixedSnd : Fin ((N - 1) / 2) → X :=
   fun i => x ⟨2 * i + 1, by have := i.isLt; lia⟩
 
-/-- The variables `x_{2n+k}`, `n = ⌊(N - 1)/2⌋`, of the squares of the mixed form of
-`x₀² ⋯ x²_{N-1}`: one square for odd `N`, two for even `N ≥ 2` (none for `N = 0`). -/
+/-- The variables $`x_{2n+k}`, $`n = \lfloor(N - 1)/2\rfloor`, of the squares of the mixed form of
+$`x_0^2 \cdots x^2_{N-1}`: one square for odd {lean}`N`, two for even $`N \ge 2` (none for
+$`N = 0`). -/
 def mixedSq : Fin (N - 2 * ((N - 1) / 2)) → X :=
   fun k => x ⟨2 * ((N - 1) / 2) + k, by have := k.isLt; lia⟩
 
@@ -108,10 +119,10 @@ namespace Standard
 
 /-! ### The mixed form -/
 
-/-- The atoms of the mixed form of [IFT], §7.5, (113) and (114), of a non-orientable standard
-quadratic equation `x₀² ⋯ x²_{N-1} ∏ⱼ zⱼ⁻¹ cⱼ zⱼ d = 1`: the conjugates `zⱼ⁻¹ cⱼ zⱼ`, then the
-commutators `[x₂ᵢ, x₂ᵢ₊₁]` for `i < ⌊(N - 1)/2⌋`, then the squares of the one or two remaining
-variables. -/
+/-- The atoms of the mixed form of \[IFT\], §7.5, (113) and (114), of a non-orientable standard
+quadratic equation $`x_0^2 \cdots x_{N-1}^2 \prod_j z_j^{-1} c_j z_j d = 1`: the conjugates
+$`z_j^{-1} c_j z_j`, then the commutators $`[x_{2i}, x_{2i+1}]` for $`i < \lfloor(N - 1)/2\rfloor`,
+then the squares of the one or two remaining variables. -/
 def mixedAtoms : (S : Standard G X) → ¬S.IsOrientable → List (GX G X)
   | .orientable _ hn _ _ inj, h => (h (isOrientable_orientable hn inj)).elim
   | .orientableCoeff _ _ hnm _ _ _ inj _ hc _ hd, h =>
@@ -127,9 +138,9 @@ def mixedAtoms : (S : Standard G X) → ¬S.IsOrientable → List (GX G X)
           (inr (FreeGroup.of (mixedSnd x i)))⁻¹⁆) ++
         List.ofFn fun k => (inr (FreeGroup.of (mixedSq x k)) : GX G X) ^ 2)
 
-/-- The left side `r₁ ⋯ r_k d` of the mixed form `r₁ ⋯ r_k d = 1` ([IFT], §7.5, (113), (114)) of a
-non-orientable standard quadratic equation, where `r₁, …, r_k` are its mixed atoms and `d` is its
-constant. -/
+/-- The left side $`r_1 \cdots r_k d` of the mixed form $`r_1 \cdots r_k d = 1` (\[IFT\], §7.5,
+(113), (114)) of a non-orientable standard quadratic equation, where $`r_1, \ldots, r_k` are its
+mixed atoms and $`d` is its constant. -/
 def mixedWord (S : Standard G X) (ho : ¬S.IsOrientable) : GX G X :=
   (S.mixedAtoms ho).prod * inl S.constant
 
@@ -156,10 +167,10 @@ theorem mixedAtoms_nonorientableCoeff (hn : 0 < n) (inj : (Sum.elim x z).Injecti
             (inr (FreeGroup.of (mixedSnd x i)))⁻¹⁆) ++
           List.ofFn fun k => (inr (FreeGroup.of (mixedSq x k)) : GX G X) ^ 2) := (rfl)
 
-/-- **The mixed form is a change of coordinates of the standard form** ([IFT], §7.5, where a
+/-- *The mixed form is a change of coordinates of the standard form* (\[IFT\], §7.5, where a
 non-orientable equation is considered in the form (113) or (114)). For a non-orientable standard
-quadratic equation `S = 1`, an elementary `G`-automorphism of `G[X]` carries the left side of its
-mixed form to the left side of `S`. -/
+quadratic equation $`S = 1`, an elementary {lean}`G`-automorphism of $`G[X]` carries the left side
+of its mixed form to the left side of {lean}`S`. -/
 theorem exists_mem_elementaryAut_apply_mixedWord (S : Standard G X) (ho : ¬S.IsOrientable) :
     ∃ f ∈ GX.elementaryAut G X, f (S.mixedWord ho) = S.toWord := by
   classical

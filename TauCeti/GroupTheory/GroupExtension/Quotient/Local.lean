@@ -7,22 +7,26 @@ module
 
 public import TauCeti.GroupTheory.Complement.SemidirectProduct
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local complements and quotient splittings
 
-For subgroups `N ≤ H`, with `N` normal inside `H`, splittings of the quotient extension
-of `H` by `N.subgroupOf H` correspond to local complements of `N` in `H`, viewed as
-subgroups of the original ambient group. No normality in the ambient group, commutativity,
+For subgroups $`N \le H`, with $`N` normal inside $`H`, splittings of the quotient extension of $`H`
+by {name}`Subgroup.subgroupOf` of $`N` in $`H` correspond to local complements of $`N` in $`H`,
+viewed as subgroups of the original ambient group. No normality in the ambient group, commutativity,
 or finiteness is needed.
 
-`Subgroup.localQuotientSplittingEquiv` combines the global quotient-splitting dictionary
-with the passage between subgroups of `H` and subgroups of the ambient group contained in `H`.
-Its inverse recovers the right projection of the local product decomposition; the left
-projection is the remainder after removing that splitting value. Relabelling `N.subgroupOf H`
-as `N` and `H ⧸ N.subgroupOf H` as `K` intertwines the local semidirect-product isomorphism
-`Subgroup.IsLocalComplement.semidirectProductMulEquiv` with the splitting's
-`GroupExtension.Splitting.semidirectProductMulEquiv`.
+{forward}`Subgroup.localQuotientSplittingEquiv` combines the global quotient-splitting dictionary
+with the passage between subgroups of $`H` and subgroups of the ambient group contained in $`H`. Its
+inverse recovers the right projection of the local product decomposition; the left projection is the
+remainder after removing that splitting value. Relabelling {name}`Subgroup.subgroupOf` of $`N` in
+$`H` as $`N` and the quotient of $`H` by {name}`Subgroup.subgroupOf` of $`N` in $`H` as $`K`
+intertwines the local semidirect-product isomorphism
+{name}`Subgroup.IsLocalComplement.semidirectProductMulEquiv` with the splitting's
+{name}`GroupExtension.Splitting.semidirectProductMulEquiv`.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] (N H : Subgroup G) [(N.subgroupOf H).Normal]
 
-/-- Splittings of the quotient extension inside `H` correspond to local complements of `N`
-in `H`, as subgroups of the ambient group. -/
+/-- Splittings of the quotient extension inside {lean}`H` correspond to local complements of
+{lean}`N` in {lean}`H`, as subgroups of the ambient group. -/
 noncomputable def localQuotientSplittingEquiv (hNH : N ≤ H) :
     (N.subgroupOf H).quotientExtension.Splitting ≃
       {K : Subgroup G // N.IsLocalComplement K H} where
@@ -57,7 +61,7 @@ theorem localQuotientSplittingEquiv_apply_coe (hNH : N ≤ H)
     (s : (N.subgroupOf H).quotientExtension.Splitting) :
     (N.localQuotientSplittingEquiv H hNH s).val = s.toMonoidHom.range.map H.subtype := (rfl)
 
-/-- The splitting associated to a local complement is the quotient splitting inside `H`. -/
+/-- The splitting associated to a local complement is the quotient splitting inside {lean}`H`. -/
 @[simp]
 theorem localQuotientSplittingEquiv_symm_apply (hNH : N ≤ H)
     (K : {K : Subgroup G // N.IsLocalComplement K H})
@@ -73,7 +77,7 @@ theorem map_range_localQuotientSplittingEquiv_symm (hNH : N ≤ H)
     ((N.localQuotientSplittingEquiv H hNH).symm K).toMonoidHom.range.map H.subtype = K.val :=
   congrArg Subtype.val ((N.localQuotientSplittingEquiv H hNH).apply_symm_apply K)
 
-/-- A local complement exists precisely when the quotient extension inside `H` splits. -/
+/-- A local complement exists precisely when the quotient extension inside {lean}`H` splits. -/
 theorem exists_isLocalComplement_iff_nonempty_splitting_quotientExtension (hNH : N ≤ H) :
     (∃ K : Subgroup G, N.IsLocalComplement K H) ↔
       Nonempty (N.subgroupOf H).quotientExtension.Splitting := by
@@ -113,15 +117,15 @@ theorem coe_leftProjection_eq_mul_inv_localQuotientSplitting (x : H) :
   rw [h.coe_localQuotientSplittingEquiv_symm_mk]
   exact eq_mul_inv_iff_mul_eq.mpr (h.leftProjection_mul_rightProjection x)
 
-/-- In the ambient group, the right component of `h.semidirectProductMulEquiv.symm x` is the
-associated local quotient splitting evaluated at the coset of `x`. -/
+/-- In the ambient group, the right component of {lean}`h.semidirectProductMulEquiv.symm x` is the
+associated local quotient splitting evaluated at the coset of {lean}`x`. -/
 theorem coe_semidirectProductMulEquiv_symm_right_eq_localQuotientSplitting (x : H) :
     ((h.semidirectProductMulEquiv.symm x).right : G) =
       ((N.localQuotientSplittingEquiv H h.left_le).symm ⟨K, h⟩
         (QuotientGroup.mk' (N.subgroupOf H) x) : G) := by
   rw [h.semidirectProductMulEquiv_symm_right, h.coe_localQuotientSplittingEquiv_symm_mk]
 
-/-- In the ambient group, the left component of `h.semidirectProductMulEquiv.symm x` is the
+/-- In the ambient group, the left component of {lean}`h.semidirectProductMulEquiv.symm x` is the
 remainder after removing the local quotient splitting value. -/
 theorem coe_semidirectProductMulEquiv_symm_left_eq_mul_inv_localQuotientSplitting (x : H) :
     ((h.semidirectProductMulEquiv.symm x).left : G) = (x : G) *
@@ -129,9 +133,10 @@ theorem coe_semidirectProductMulEquiv_symm_left_eq_mul_inv_localQuotientSplittin
         (QuotientGroup.mk' (N.subgroupOf H) x) : G)⁻¹ := by
   rw [h.semidirectProductMulEquiv_symm_left, h.coe_leftProjection_eq_mul_inv_localQuotientSplitting]
 
-/-- Relabelling `N.subgroupOf H` as `N` and `H ⧸ N.subgroupOf H` as `K` identifies the semidirect
-product associated to `(N.localQuotientSplittingEquiv H h.left_le).symm ⟨K, h⟩` with the external
-semidirect product `N ⋊ K` of `Subgroup.IsLocalComplement.semidirectProductMulEquiv`. -/
+/-- Relabelling {lean}`N.subgroupOf H` as {lean}`N` and {lean}`H ⧸ N.subgroupOf H` as {lean}`K`
+identifies the semidirect product associated to
+{lean}`(N.localQuotientSplittingEquiv H h.left_le).symm ⟨K, h⟩` with the external semidirect product
+$`N \rtimes K` of {name}`Subgroup.IsLocalComplement.semidirectProductMulEquiv`. -/
 noncomputable def localQuotientSplittingSemidirectProductMulEquiv :
     (N.subgroupOf H) ⋊[((N.localQuotientSplittingEquiv H h.left_le).symm ⟨K, h⟩).conjAct]
         (H ⧸ N.subgroupOf H) ≃*
@@ -171,8 +176,8 @@ theorem localQuotientSplittingSemidirectProductMulEquiv_symm_right
   h.isComplement'_subgroupOf.symm.QuotientMulEquiv_symm_apply
     ((subgroupOfEquivOfLe h.right_le).symm x.right)
 
-/-- Transporting along `h.localQuotientSplittingSemidirectProductMulEquiv` intertwines
-`h.semidirectProductMulEquiv` with the semidirect-product isomorphism of the associated local
+/-- Transporting along {lean}`h.localQuotientSplittingSemidirectProductMulEquiv` intertwines
+{lean}`h.semidirectProductMulEquiv` with the semidirect-product isomorphism of the associated local
 quotient splitting. -/
 @[simp]
 theorem localQuotientSplittingSemidirectProductMulEquiv_trans_semidirectProductMulEquiv :

@@ -6,43 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GraphOfGroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-graphs of groups
 
-A pre-graph of groups `𝔸` over a Serre graph `Γ` is the data of a `TauCeti.GraphOfGroups` without
-the injectivity requirement on the boundary homomorphisms: it attaches a group `A_v` to each vertex
-`v`, a group `A_e` to each geometric edge `e`, and an arbitrary group homomorphism
-`ω_e : A_e →* A_{tgt e}` to each dart `e`, with `α_e := ω_{rev e} : A_e →* A_{src e}`.
+A pre-graph of groups $`\mathbb{A}` over a Serre graph $`\Gamma` is the data of a
+{name}`TauCeti.GraphOfGroups` without the injectivity requirement on the boundary homomorphisms: it
+attaches a group $`A_v` to each vertex $`v`, a group $`A_e` to each geometric edge $`e`, and an
+arbitrary group homomorphism $`\omega_e : A_e \to A_{\operatorname{tgt}(e)}` to each dart $`e`,
+with $`\alpha_e := \omega_{\operatorname{rev}(e)}`, a homomorphism from $`A_e` to
+$`A_{\operatorname{src}(e)}`.
 
-Non-injective boundary homomorphisms arise naturally from graphs of spaces whose edge maps are
-not `π₁`-injective, such as gluing two solid tori along their boundary tori to obtain `S³` or
-`S¹ × S²`. Every `TauCeti.GraphOfGroups` embeds into `PreGraphOfGroups` via `ofGraphOfGroups`,
-and a pre-graph of groups whose edge homomorphisms are all injective lifts back via
-`toGraphOfGroups`.
+Non-injective boundary homomorphisms arise naturally from graphs of spaces whose edge maps are not
+$`\pi_1`-injective, such as gluing two solid tori along their boundary tori to obtain $`S^3` or
+$`S^1 \times S^2`. Every {name}`TauCeti.GraphOfGroups` embeds into
+{forward (full := TauCeti.PreGraphOfGroups)}`PreGraphOfGroups` via
+{forward (full := TauCeti.PreGraphOfGroups.ofGraphOfGroups)}`ofGraphOfGroups`, and a pre-graph of
+groups whose edge homomorphisms are all injective lifts back via
+{forward (full := TauCeti.PreGraphOfGroups.toGraphOfGroups)}`toGraphOfGroups`.
 
 This file also develops morphisms, isomorphisms, twisted morphisms (Bass's morphisms over the
-identity of `Γ` without injectivity, conjugating the boundary homomorphisms by vertex elements
-`γ_e ∈ B_{tgt e}`), and twisted isomorphisms, together with the one-edge examples `segment` and
-`loop`.
+identity of $`\Gamma` without injectivity, conjugating the boundary homomorphisms by vertex elements
+$`\gamma_e \in B_{\operatorname{tgt}(e)}`), and twisted isomorphisms, together with the one-edge
+examples {forward (full := TauCeti.PreGraphOfGroups.segment)}`segment` and
+{forward (full := TauCeti.PreGraphOfGroups.loop)}`loop`.
 
 ## Main definitions
 
-* `TauCeti.PreGraphOfGroups`: a graph of groups without injectivity of boundary homomorphisms.
-* `TauCeti.PreGraphOfGroups.α`: the boundary homomorphism `α_e : A_e →* A_{src e}`.
-* `TauCeti.PreGraphOfGroups.ofGraphOfGroups`, `TauCeti.PreGraphOfGroups.toGraphOfGroups`:
-  conversion between `GraphOfGroups` and `PreGraphOfGroups`.
-* `TauCeti.PreGraphOfGroups.Hom`, `TauCeti.PreGraphOfGroups.Iso`: morphisms and isomorphisms of
-  pre-graphs of groups over the identity of `Γ`.
-* `TauCeti.PreGraphOfGroups.TwistedHom`, `TauCeti.PreGraphOfGroups.TwistedIso`: twisted morphisms
-  and twisted isomorphisms over the identity of `Γ`.
-* `TauCeti.PreGraphOfGroups.segment`, `TauCeti.PreGraphOfGroups.loop`: the one-edge pre-graphs of
-  groups for amalgamated products and generalized HNN extensions.
+* {forward}`TauCeti.PreGraphOfGroups`: a graph of groups without injectivity of boundary
+  homomorphisms.
+* {forward}`TauCeti.PreGraphOfGroups.α`: the boundary homomorphism $`\alpha_e` from $`A_e` to
+  $`A_{\operatorname{src}(e)}`.
+* {forward}`TauCeti.PreGraphOfGroups.ofGraphOfGroups`,
+  {forward}`TauCeti.PreGraphOfGroups.toGraphOfGroups`: conversion between
+  {forward_lean (ns := TauCeti.PreGraphOfGroups.TwistedHom)}`GraphOfGroups` and
+  {forward (full := TauCeti.PreGraphOfGroups)}`PreGraphOfGroups`.
+* {forward}`TauCeti.PreGraphOfGroups.Hom`, {forward}`TauCeti.PreGraphOfGroups.Iso`: morphisms and
+  isomorphisms of pre-graphs of groups over the identity of $`\Gamma`.
+* {forward}`TauCeti.PreGraphOfGroups.TwistedHom`, {forward}`TauCeti.PreGraphOfGroups.TwistedIso`:
+  twisted morphisms and twisted isomorphisms over the identity of $`\Gamma`.
+* {forward}`TauCeti.PreGraphOfGroups.segment`, {forward}`TauCeti.PreGraphOfGroups.loop`: the
+  one-edge pre-graphs of groups for amalgamated products and generalized HNN extensions.
 
 ## References
 
-* H. Bass, *Covering theory for graphs of groups*, J. Pure Appl. Algebra 89 (1993), §2.
-* R. Geoghegan, *Topological Methods in Group Theory*, Graduate Texts in Mathematics 243,
+* H. Bass, _Covering theory for graphs of groups_, J. Pure Appl. Algebra 89 (1993), §2.
+* R. Geoghegan, _Topological Methods in Group Theory_, Graduate Texts in Mathematics 243,
   Springer, 2008, Appendix to Section 6.2.
 -/
 
@@ -52,10 +64,11 @@ universe u v w x w₁ x₁ w₂ x₂ w₃ x₃
 
 namespace TauCeti
 
-/-- A pre-graph of groups over a Serre graph `Γ`: a group `A_v` for each vertex, a group `A_e` for
-each geometric edge, and for each dart `e` an arbitrary homomorphism `ω_e : A_e →* A_{tgt e}`. -/
+/-- A pre-graph of groups over a Serre graph {lean}`Γ`: a group $`A_v` for each vertex, a group
+$`A_e` for each geometric edge, and for each dart $`e` an arbitrary homomorphism
+$`\omega_e` from $`A_e` to $`A_{\operatorname{tgt}(e)}`. -/
 structure PreGraphOfGroups (Γ : SerreGraph.{u, v}) where
-  /-- The vertex group `A_v`. -/
+  /-- The vertex group $`A_v`. -/
   vertexGroup : Γ.V → Type w
   /-- The group structure on the vertex groups. -/
   [instGroupVertexGroup : ∀ a, Group (vertexGroup a)]
@@ -63,7 +76,8 @@ structure PreGraphOfGroups (Γ : SerreGraph.{u, v}) where
   edgeGroup : Γ.GeomEdge → Type x
   /-- The group structure on the edge groups. -/
   [instGroupEdgeGroup : ∀ y, Group (edgeGroup y)]
-  /-- The boundary homomorphism `ω_e : A_e →* A_{tgt e}` of a dart. -/
+  /-- The boundary homomorphism $`\omega_e` from $`A_e` to $`A_{\operatorname{tgt}(e)}` of a dart.
+-/
   ω : ∀ e : Γ.E, edgeGroup (Γ.toGeomEdge e) →* vertexGroup (Γ.tgt e)
 
 namespace PreGraphOfGroups
@@ -72,8 +86,9 @@ attribute [instance] instGroupVertexGroup instGroupEdgeGroup
 
 variable {Γ : SerreGraph.{u, v}} (𝔸 : PreGraphOfGroups.{u, v, w, x} Γ)
 
-/-- The boundary homomorphism `α_e : A_e →* A_{src e}` of a dart: the map `ω_{rev e}`, read
-through `A_{rev e} = A_e` and `tgt (rev e) = src e`. -/
+/-- The boundary homomorphism $`\alpha_e` from $`A_e` to $`A_{\operatorname{src}(e)}` of a dart: the
+map $`\omega_{\operatorname{rev}(e)}`, read through $`A_{\operatorname{rev}(e)} = A_e` and
+$`\operatorname{tgt}(\operatorname{rev}(e)) = \operatorname{src}(e)`. -/
 def α (e : Γ.E) : 𝔸.edgeGroup (Γ.toGeomEdge e) →* 𝔸.vertexGroup (Γ.src e) :=
   ((MulEquiv.cast (M := 𝔸.vertexGroup) (Γ.tgt_rev e)).toMonoidHom.comp (𝔸.ω (Γ.rev e))).comp
     (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e).symm).toMonoidHom
@@ -83,7 +98,7 @@ theorem α_apply (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
       (𝔸.ω (Γ.rev e) (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e).symm c)) :=
   (rfl)
 
-/-- `ω` commutes with transport along an equality of darts `e = e'`. -/
+/-- {name}`ω` commutes with transport along an equality of darts $`e = e'`. -/
 theorem ω_cast {e e' : Γ.E} (he : e = e') (h₁ : Γ.tgt e = Γ.tgt e')
     (h₂ : Γ.toGeomEdge e = Γ.toGeomEdge e') (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := 𝔸.vertexGroup) h₁ (𝔸.ω e c) =
@@ -91,7 +106,8 @@ theorem ω_cast {e e' : Γ.E} (he : e = e') (h₁ : Γ.tgt e = Γ.tgt e')
   subst he
   simp only [MulEquiv.cast_apply, cast_eq]
 
-/-- The map `α` of a reversed dart is `ω` of the dart: `α_{rev e} = ω_e`. -/
+/-- The map {name}`α` of a reversed dart is {name}`ω` of the dart:
+$`\alpha_{\operatorname{rev}(e)} = \omega_e`. -/
 @[simp] theorem α_rev_apply (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge (Γ.rev e))) :
     𝔸.α (Γ.rev e) c = 𝔸.ω e (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e) c) := by
   rw [α_apply]
@@ -99,14 +115,15 @@ theorem ω_cast {e e' : Γ.E} (he : e = e') (h₁ : Γ.tgt e = Γ.tgt e')
     (congrArg Γ.toGeomEdge (Γ.rev_rev e)) _).trans ?_
   simp only [MulEquiv.cast_apply, cast_cast]
 
-/-- The map `ω` of a reversed dart is `α` of the dart: `ω_{rev e} = α_e`. -/
+/-- The map {name}`ω` of a reversed dart is {name}`α` of the dart:
+$`\omega_{\operatorname{rev}(e)} = \alpha_e`. -/
 @[simp] theorem ω_rev_apply (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge (Γ.rev e))) :
     𝔸.ω (Γ.rev e) c = MulEquiv.cast (M := 𝔸.vertexGroup) (Γ.tgt_rev e).symm
       (𝔸.α e (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e) c)) := by
   simp only [α_apply, MulEquiv.cast_apply, cast_cast, cast_eq]
 
-/-- `α` of a dart `e'` equal to the reverse of `e` is `ω` of `e`, read through the identifications
-of the edge groups and of the vertex groups. -/
+/-- {name}`α` of a dart {lean}`e'` equal to the reverse of {lean}`e` is {name}`ω` of {lean}`e`, read
+through the identifications of the edge groups and of the vertex groups. -/
 theorem cast_α_eq_ω {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.src e' = Γ.tgt e)
     (h₂ : Γ.toGeomEdge e = Γ.toGeomEdge e') (d : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := 𝔸.vertexGroup) h₁ (𝔸.α e' (MulEquiv.cast (M := 𝔸.edgeGroup) h₂ d)) =
@@ -117,8 +134,8 @@ theorem cast_α_eq_ω {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.src e' = Γ.
   -- `src (rev e)` and `tgt e` agree definitionally, so the remaining cast on `A_{tgt e}` is `rfl`.
   rfl
 
-/-- `ω` of a dart `e'` equal to the reverse of `e` is `α` of `e`, read through the identifications
-of the edge groups and of the vertex groups. -/
+/-- {name}`ω` of a dart {lean}`e'` equal to the reverse of {lean}`e` is {name}`α` of {lean}`e`, read
+through the identifications of the edge groups and of the vertex groups. -/
 theorem cast_ω_eq_α {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.tgt e' = Γ.src e)
     (h₂ : Γ.toGeomEdge e = Γ.toGeomEdge e') (d : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := 𝔸.vertexGroup) h₁ (𝔸.ω e' (MulEquiv.cast (M := 𝔸.edgeGroup) h₂ d)) =
@@ -127,19 +144,20 @@ theorem cast_ω_eq_α {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.tgt e' = Γ.
   rw [ω_rev_apply]
   simp only [MulEquiv.cast_apply, cast_cast, cast_eq]
 
-/-! ### Comparison with `GraphOfGroups` -/
+/-! ### Comparison with {name}`GraphOfGroups` -/
 
-/-- A `GraphOfGroups` viewed as a `PreGraphOfGroups` by forgetting injectivity of the boundary
-maps. Exposed at instance reducibility so vertex and edge groups and `ω` agree definitionally
-without extra casts. -/
+/-- A {name}`GraphOfGroups` viewed as a {name}`PreGraphOfGroups` by forgetting injectivity of the
+boundary maps. Exposed at instance reducibility so vertex and edge groups and {name}`ω` agree
+definitionally without extra casts. -/
 @[expose, instance_reducible] def ofGraphOfGroups (𝔸 : GraphOfGroups.{u, v, w, x} Γ) :
     PreGraphOfGroups.{u, v, w, x} Γ where
   vertexGroup := 𝔸.vertexGroup
   edgeGroup := 𝔸.edgeGroup
   ω := 𝔸.ω
 
-/-- A `PreGraphOfGroups` whose boundary maps are all injective, promoted to a `GraphOfGroups`.
-Exposed at instance reducibility so vertex and edge groups and `ω` agree definitionally. -/
+/-- A {name}`PreGraphOfGroups` whose boundary maps are all injective, promoted to a
+{name}`GraphOfGroups`. Exposed at instance reducibility so vertex and edge groups and {name}`ω`
+agree definitionally. -/
 @[expose, instance_reducible] def toGraphOfGroups (hω : ∀ e, Function.Injective (𝔸.ω e)) :
     GraphOfGroups.{u, v, w, x} Γ where
   vertexGroup := 𝔸.vertexGroup
@@ -174,17 +192,18 @@ Exposed at instance reducibility so vertex and edge groups and `ω` agree defini
     (ofGraphOfGroups 𝔸).toGraphOfGroups hω = 𝔸 :=
   rfl
 
-/-! ### Morphisms and isomorphisms over the identity of `Γ` -/
+/-! ### Morphisms and isomorphisms over the identity of $`\Gamma` -/
 
-/-- A morphism of pre-graphs of groups over the identity of `Γ`: vertex and edge group
-homomorphisms commuting strictly with `ω` (and hence with `α`). -/
+/-- A morphism of pre-graphs of groups over the identity of {lean}`Γ`: vertex and edge group
+homomorphisms commuting strictly with {name}`ω` (and hence with {name}`α`). -/
 @[ext] structure Hom (𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ)
     (𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ) where
-  /-- The homomorphisms of vertex groups `φ_v : A_v →* B_v`. -/
+  /-- The homomorphisms of vertex groups $`\varphi_v` from $`A_v` to $`B_v`. -/
   vertexHom : ∀ v, 𝔸.vertexGroup v →* 𝔹.vertexGroup v
-  /-- The homomorphisms of edge groups `φ_y : A_y →* B_y`. -/
+  /-- The homomorphisms of edge groups $`\varphi_y` from $`A_y` to $`B_y`. -/
   edgeHom : ∀ y, 𝔸.edgeGroup y →* 𝔹.edgeGroup y
-  /-- Compatibility with `ω_e`: `φ_{tgt e} (ω_e c) = ω'_e (φ_{[e]} c)`. -/
+  /-- Compatibility with $`\omega_e`:
+  $`\varphi_{\operatorname{tgt}(e)}(\omega_e(c)) = \omega'_e(\varphi_{[e]}(c))`. -/
   vertexHom_ω : ∀ e c,
     vertexHom (Γ.tgt e) (𝔸.ω e c) = 𝔹.ω e (edgeHom (Γ.toGeomEdge e) c)
 
@@ -200,7 +219,7 @@ protected def id : Hom 𝔸 𝔸 where
   edgeHom _ := MonoidHom.id _
   vertexHom_ω _ _ := rfl
 
-/-- Composition of morphisms of pre-graphs of groups over the identity of `Γ`. -/
+/-- Composition of morphisms of pre-graphs of groups over the identity of {lean}`Γ`. -/
 def comp (G : Hom 𝔹 ℂ) (F : Hom 𝔸 𝔹) : Hom 𝔸 ℂ where
   vertexHom v := (G.vertexHom v).comp (F.vertexHom v)
   edgeHom y := (G.edgeHom y).comp (F.edgeHom y)
@@ -228,15 +247,15 @@ theorem comp_assoc {𝔻 : PreGraphOfGroups Γ} (H : Hom ℂ 𝔻) (G : Hom 𝔹
 
 end Hom
 
-/-- An isomorphism of pre-graphs of groups over the identity of `Γ`: componentwise `MulEquiv`s
-commuting with `ω`. -/
+/-- An isomorphism of pre-graphs of groups over the identity of {lean}`Γ`: componentwise
+{name}`MulEquiv`s commuting with {name}`ω`. -/
 @[ext] structure Iso (𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ)
     (𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ) where
-  /-- The isomorphisms of vertex groups `A_v ≃* B_v`. -/
+  /-- The isomorphisms of vertex groups from $`A_v` to $`B_v`. -/
   vertexEquiv : ∀ v, 𝔸.vertexGroup v ≃* 𝔹.vertexGroup v
-  /-- The isomorphisms of edge groups `A_y ≃* B_y`. -/
+  /-- The isomorphisms of edge groups from $`A_y` to $`B_y`. -/
   edgeEquiv : ∀ y, 𝔸.edgeGroup y ≃* 𝔹.edgeGroup y
-  /-- Compatibility with `ω_e`. -/
+  /-- Compatibility with $`\omega_e`. -/
   vertexEquiv_ω : ∀ e c,
     vertexEquiv (Γ.tgt e) (𝔸.ω e c) = 𝔹.ω e (edgeEquiv (Γ.toGeomEdge e) c)
 
@@ -314,20 +333,22 @@ def trans (F : Iso 𝔸 𝔹) (G : Iso 𝔹 ℂ) : Iso 𝔸 ℂ where
 
 end Iso
 
-/-! ### Twisted morphisms and twisted isomorphisms over the identity of `Γ` -/
+/-! ### Twisted morphisms and twisted isomorphisms over the identity of $`\Gamma` -/
 
-/-- A twisted morphism of pre-graphs of groups over the identity of `Γ`: homomorphisms
-`φ_v : A_v →* B_v` and `φ_y : A_y →* B_y` together with twisting elements `γ_e ∈ B_{tgt e}`
-such that `φ_{tgt e}(ω_e c) = γ_e * ω'_e(φ_{[e]} c) * γ_e⁻¹`. -/
+/-- A twisted morphism of pre-graphs of groups over the identity of {lean}`Γ`: homomorphisms
+$`\varphi_v` from $`A_v` to $`B_v` and $`\varphi_y` from $`A_y` to $`B_y` together with twisting
+elements $`\gamma_e \in B_{\operatorname{tgt}(e)}` such that
+$`\varphi_{\operatorname{tgt}(e)}(\omega_e(c)) = \gamma_e \cdot \omega'_e(\varphi_{[e]}(c)) \cdot \gamma_e^{-1}`.
+-/
 @[ext] structure TwistedHom (𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ)
     (𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ) where
-  /-- The homomorphisms of vertex groups `φ_v : A_v →* B_v`. -/
+  /-- The homomorphisms of vertex groups $`\varphi_v` from $`A_v` to $`B_v`. -/
   vertexHom : ∀ v, 𝔸.vertexGroup v →* 𝔹.vertexGroup v
-  /-- The homomorphisms of edge groups `φ_y : A_y →* B_y`. -/
+  /-- The homomorphisms of edge groups $`\varphi_y` from $`A_y` to $`B_y`. -/
   edgeHom : ∀ y, 𝔸.edgeGroup y →* 𝔹.edgeGroup y
-  /-- The twisting element `γ_e ∈ B_{tgt e}` of a dart `e`. -/
+  /-- The twisting element $`\gamma_e \in B_{\operatorname{tgt}(e)}` of a dart {lean}`e`. -/
   twist : ∀ e : Γ.E, 𝔹.vertexGroup (Γ.tgt e)
-  /-- Compatibility with `ω_e` up to conjugation by `γ_e`. -/
+  /-- Compatibility with $`\omega_e` up to conjugation by $`\gamma_e`. -/
   vertexHom_ω : ∀ e c, vertexHom (Γ.tgt e) (𝔸.ω e c) =
     twist e * 𝔹.ω e (edgeHom (Γ.toGeomEdge e) c) * (twist e)⁻¹
 
@@ -352,8 +373,9 @@ theorem edgeHom_cast (F : TwistedHom 𝔸 𝔹) {y z : Γ.GeomEdge} (h : y = z) 
   subst h
   rfl
 
-/-- Compatibility of a twisted morphism with `α_e`, up to conjugation by `γ_{rev e}` transported
-along `tgt (rev e) = src e`. -/
+/-- Compatibility of a twisted morphism with $`\alpha_e`, up to conjugation by
+$`\gamma_{\operatorname{rev}(e)}` transported along
+$`\operatorname{tgt}(\operatorname{rev}(e)) = \operatorname{src}(e)`. -/
 theorem vertexHom_α (F : TwistedHom 𝔸 𝔹) (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     F.vertexHom (Γ.src e) (𝔸.α e c) =
       MulEquiv.cast (M := 𝔹.vertexGroup) (Γ.tgt_rev e) (F.twist (Γ.rev e)) *
@@ -373,8 +395,8 @@ protected def id : TwistedHom 𝔸 𝔸 where
   twist _ := 1
   vertexHom_ω _ _ := by simp
 
-/-- Composition of twisted morphisms: the composite of `(φ, γ)` and `(ψ, γ')` has twisting
-elements `ψ_{tgt e}(γ_e) * γ'_e`. -/
+/-- Composition of twisted morphisms: the composite of $`(\varphi, \gamma)` and $`(\psi, \gamma')`
+has twisting elements $`\psi_{\operatorname{tgt}(e)}(\gamma_e) \cdot \gamma'_e`. -/
 def comp (G : TwistedHom 𝔹 ℂ) (F : TwistedHom 𝔸 𝔹) : TwistedHom 𝔸 ℂ where
   vertexHom v := (G.vertexHom v).comp (F.vertexHom v)
   edgeHom y := (G.edgeHom y).comp (F.edgeHom y)
@@ -440,31 +462,31 @@ def Hom.toTwistedHom {𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ}
     (G.comp F).toTwistedHom = G.toTwistedHom.comp F.toTwistedHom := by
   ext <;> simp
 
-/-- A morphism of pre-graphs of groups also commutes with the boundary maps `α_e`. -/
+/-- A morphism of pre-graphs of groups also commutes with the boundary maps $`\alpha_e`. -/
 theorem Hom.vertexHom_α {𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ}
     {𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ} (F : Hom 𝔸 𝔹) (e : Γ.E)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     F.vertexHom (Γ.src e) (𝔸.α e c) = 𝔹.α e (F.edgeHom (Γ.toGeomEdge e) c) := by
   simpa [map_one] using F.toTwistedHom.vertexHom_α e c
 
-/-- An isomorphism of pre-graphs of groups commutes with `α_e`. -/
+/-- An isomorphism of pre-graphs of groups commutes with $`\alpha_e`. -/
 theorem Iso.vertexEquiv_α {𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ}
     {𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ} (F : Iso 𝔸 𝔹) (e : Γ.E)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     F.vertexEquiv (Γ.src e) (𝔸.α e c) = 𝔹.α e (F.edgeEquiv (Γ.toGeomEdge e) c) :=
   F.toHom.vertexHom_α e c
 
-/-- A twisted isomorphism of pre-graphs of groups over the identity of `Γ`: componentwise
-`MulEquiv`s together with twisting elements `γ_e ∈ B_{tgt e}`. -/
+/-- A twisted isomorphism of pre-graphs of groups over the identity of {lean}`Γ`: componentwise
+{name}`MulEquiv`s together with twisting elements $`\gamma_e \in B_{\operatorname{tgt}(e)}`. -/
 @[ext] structure TwistedIso (𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ)
     (𝔹 : PreGraphOfGroups.{u, v, w₂, x₂} Γ) where
-  /-- The isomorphisms of vertex groups `A_v ≃* B_v`. -/
+  /-- The isomorphisms of vertex groups from $`A_v` to $`B_v`. -/
   vertexEquiv : ∀ v, 𝔸.vertexGroup v ≃* 𝔹.vertexGroup v
-  /-- The isomorphisms of edge groups `A_y ≃* B_y`. -/
+  /-- The isomorphisms of edge groups from $`A_y` to $`B_y`. -/
   edgeEquiv : ∀ y, 𝔸.edgeGroup y ≃* 𝔹.edgeGroup y
-  /-- The twisting element `γ_e ∈ B_{tgt e}` of a dart `e`. -/
+  /-- The twisting element $`\gamma_e \in B_{\operatorname{tgt}(e)}` of a dart {lean}`e`. -/
   twist : ∀ e : Γ.E, 𝔹.vertexGroup (Γ.tgt e)
-  /-- Compatibility with `ω_e` up to conjugation by `γ_e`. -/
+  /-- Compatibility with $`\omega_e` up to conjugation by $`\gamma_e`. -/
   vertexEquiv_ω : ∀ e c, vertexEquiv (Γ.tgt e) (𝔸.ω e c) =
     twist e * 𝔹.ω e (edgeEquiv (Γ.toGeomEdge e) c) * (twist e)⁻¹
 
@@ -489,7 +511,7 @@ def toTwistedHom (F : TwistedIso 𝔸 𝔹) : TwistedHom 𝔸 𝔹 where
 @[simp] theorem toTwistedHom_twist (F : TwistedIso 𝔸 𝔹) (e : Γ.E) :
     F.toTwistedHom.twist e = F.twist e := (rfl)
 
-/-- Compatibility of a twisted isomorphism with `α_e`. -/
+/-- Compatibility of a twisted isomorphism with $`\alpha_e`. -/
 theorem vertexEquiv_α (F : TwistedIso 𝔸 𝔹) (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     F.vertexEquiv (Γ.src e) (𝔸.α e c) =
       MulEquiv.cast (M := 𝔹.vertexGroup) (Γ.tgt_rev e) (F.twist (Γ.rev e)) *
@@ -505,7 +527,8 @@ protected def refl : TwistedIso 𝔸 𝔸 where
   twist _ := 1
   vertexEquiv_ω _ _ := by simp
 
-/-- The inverse of a twisted isomorphism: its twisting elements are `φ_{tgt e}⁻¹(γ_e)⁻¹`. -/
+/-- The inverse of a twisted isomorphism: its twisting elements are
+$`\varphi_{\operatorname{tgt}(e)}^{-1}(\gamma_e)^{-1}`. -/
 def symm (F : TwistedIso 𝔸 𝔹) : TwistedIso 𝔹 𝔸 where
   vertexEquiv v := (F.vertexEquiv v).symm
   edgeEquiv y := (F.edgeEquiv y).symm
@@ -597,9 +620,10 @@ def Iso.toTwistedIso {𝔸 : PreGraphOfGroups.{u, v, w₁, x₁} Γ}
 
 /-! ### One-edge pre-graphs of groups: segment and loop -/
 
-/-- The segment pre-graph of groups for arbitrary homomorphisms `f : C →* A` and `g : C →* B`:
-vertex group `A` at `false` and `B` at `true`, edge group `C`, and `ω false = g`, `ω true = f`,
-so the dart `false` has `α = f` and `ω = g`. -/
+/-- The segment pre-graph of groups for arbitrary homomorphisms {lean}`f : C →* A` and
+{lean}`g : C →* B`: vertex group {lean}`A` at {name}`false` and {lean}`B` at {name}`true`, edge
+group {lean}`C`, and $`\omega(\mathrm{false}) = g`, $`\omega(\mathrm{true}) = f`, so the dart
+{name}`false` has $`\alpha = f` and $`\omega = g`. -/
 @[expose] def segment {A B : Type w} {C : Type x} [instA : Group A] [instB : Group B] [Group C]
     (f : C →* A) (g : C →* B) : PreGraphOfGroups.{0, 0, w, x} SerreGraph.segment where
   vertexGroup b := cond b B A
@@ -637,9 +661,10 @@ instance [Subsingleton C] (y : SerreGraph.segment.GeomEdge) :
 
 end segment
 
-/-- The loop pre-graph of groups for arbitrary homomorphisms `f g : C →* G`: one vertex with
-group `G`, one loop with edge group `C`, and `ω ((), true) = g`, `ω ((), false) = f`, so the dart
-`((), true)` has `α = f` and `ω = g`. -/
+/-- The loop pre-graph of groups for arbitrary homomorphisms {lean}`f : C →* G` and
+{lean}`g : C →* G`: one vertex with group {lean}`G`, one loop with edge group {lean}`C`, and
+$`\omega((), \mathrm{true}) = g`, $`\omega((), \mathrm{false}) = f`, so the dart {lean}`((), true)`
+has $`\alpha = f` and $`\omega = g`. -/
 @[expose] def loop {G : Type w} {C : Type x} [Group G] [Group C] (f g : C →* G) :
     PreGraphOfGroups.{0, 0, w, x} (SerreGraph.rose Unit) where
   vertexGroup _ := G

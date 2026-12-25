@@ -15,16 +15,20 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Separation.Hausdorff
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The space of marked groups and limit groups
 
-An `n`-marked group is a group `G` together with a generating tuple `S : Fin n → G`; it is
-recorded by the kernel of `FreeGroup.lift S`, a normal subgroup of `FreeGroup (Fin n)`. The space
-`𝒢ₙ` of `n`-marked groups is therefore the type of normal subgroups of `FreeGroup (Fin n)`,
-topologised as a subspace of the Cantor space `FreeGroup (Fin n) → Bool` of indicator functions.
-A sequence of marked groups converges exactly when, for every word, membership of that word in the
-kernels eventually stabilises at its membership in the limit.
+An $`n`-marked group is a group $`G` together with a generating tuple
+{forward_lean}`(S : Fin n → G)`; it is recorded by the kernel of {name}`FreeGroup.lift` applied to
+$`S`, a normal subgroup of {forward_lean}`FreeGroup (Fin n)`. The space $`\mathcal{G}_n` of
+$`n`-marked groups is therefore the type of normal subgroups of {forward_lean}`FreeGroup (Fin n)`,
+topologised as a subspace of the Cantor space {forward_lean}`FreeGroup (Fin n) → Bool` of indicator
+functions. A sequence of marked groups converges exactly when, for every word, membership of that
+word in the kernels eventually stabilises at its membership in the limit.
 
 A limit group is a group some finite generating tuple of which marks a limit of markings of free
 groups. This does not depend on the tuple: pulling markings back along a homomorphism of free
@@ -33,33 +37,36 @@ Nielsen–Schreier theorem, so every finite tuple of a limit group marks a limit
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.MarkedGroup n`: the space `𝒢ₙ` of `n`-marked groups.
-* `TauCeti.LimitGroup.MarkedGroup.ofMarking S`: the point of `𝒢ₙ` given by `S : Fin n → G`.
-* `TauCeti.LimitGroup.MarkedGroup.freeMarkings n`: the markings of free groups.
-* `TauCeti.LimitGroup.IsLimitGroup G`: `G` is a limit group.
+* {forward_lean}`TauCeti.LimitGroup.MarkedGroup n`: the space $`\mathcal{G}_n` of $`n`-marked
+  groups.
+* {forward}`TauCeti.LimitGroup.MarkedGroup.ofMarking` applied to $`S`: the point of $`\mathcal{G}_n`
+  given by {forward_lean}`(S : Fin n → G)`.
+* {forward_lean}`TauCeti.LimitGroup.MarkedGroup.freeMarkings n`: the markings of free groups.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup` applied to $`G`: $`G` is a limit group.
 
 ## Main results
 
-* `𝒢ₙ` embeds in the Cantor space, so it is Hausdorff and totally disconnected (instances); its
-  image is closed, so it is compact (instance):
-  `TauCeti.LimitGroup.MarkedGroup.isClosedEmbedding_kerIndicator`.
-* `TauCeti.LimitGroup.MarkedGroup.tendsto_nhds_iff`: convergence in `𝒢ₙ` is eventual agreement
-  of the kernels on each word.
-* `TauCeti.LimitGroup.IsLimitGroup.ofMarking_mem_closure_freeMarkings`: every finite tuple of a
-  limit group marks a limit of markings of free groups; `TauCeti.LimitGroup.isLimitGroup_iff`
-  restates this as a characterization by all markings.
-* `TauCeti.LimitGroup.IsLimitGroup.of_mulEquiv`, `MulEquiv.isLimitGroup_iff`: being a limit group
-  is invariant under isomorphism.
-* `TauCeti.LimitGroup.IsLimitGroup.of_isFreeGroup`: finitely generated free groups are limit
-  groups.
-* `TauCeti.LimitGroup.IsLimitGroup.isMulTorsionFree`: limit groups are torsion-free, so a
+* $`\mathcal{G}_n` embeds in the Cantor space, so it is Hausdorff and totally disconnected
+  (instances); its image is closed, so it is compact (instance):
+  {forward}`TauCeti.LimitGroup.MarkedGroup.isClosedEmbedding_kerIndicator`.
+* {forward}`TauCeti.LimitGroup.MarkedGroup.tendsto_nhds_iff`: convergence in $`\mathcal{G}_n` is
+  eventual agreement of the kernels on each word.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.ofMarking_mem_closure_freeMarkings`: every finite tuple
+  of a limit group marks a limit of markings of free groups;
+  {forward}`TauCeti.LimitGroup.isLimitGroup_iff` restates this as a characterization by all
+  markings.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.of_mulEquiv`, {forward}`MulEquiv.isLimitGroup_iff`:
+  being a limit group is invariant under isomorphism.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.of_isFreeGroup`: finitely generated free groups are
+  limit groups.
+* {forward}`TauCeti.LimitGroup.IsLimitGroup.isMulTorsionFree`: limit groups are torsion-free, so a
   nontrivial finite group is not a limit group.
-* `TauCeti.LimitGroup.isLimitGroup_multiplicative_fin_two_int`: `ℤ²` is a limit group, the limit
-  of the markings `(1, k)` of `ℤ`.
+* {forward}`TauCeti.LimitGroup.isLimitGroup_multiplicative_fin_two_int`: $`\mathbb{Z}^2` is a limit
+  group, the limit of the markings $`(1, k)` of $`\mathbb{Z}`.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), §2.1, Definition 2.1, and §2.3, Definition 2.4.
 -/
 
@@ -69,11 +76,12 @@ open Filter Topology
 
 namespace TauCeti.LimitGroup
 
-/-- An `n`-marked group, recorded by the kernel of its marking `FreeGroup (Fin n) →* G`. The type
-`MarkedGroup n` is the space `𝒢ₙ` of normal subgroups of `FreeGroup (Fin n)`. -/
+/-- An {lean}`n`-marked group, recorded by the kernel of its marking a group homomorphism from
+{lean}`FreeGroup (Fin n)` to $`G`. The type {lean}`MarkedGroup n` is the space $`\mathcal{G}_n` of
+normal subgroups of {lean}`FreeGroup (Fin n)`. -/
 @[ext]
 structure MarkedGroup (n : ℕ) where
-  /-- The kernel of the marking, a normal subgroup of `FreeGroup (Fin n)`. -/
+  /-- The kernel of the marking, a normal subgroup of {lean}`FreeGroup (Fin n)`. -/
   ker : Subgroup (FreeGroup (Fin n))
   [normal : ker.Normal]
 
@@ -84,7 +92,7 @@ attribute [instance] normal
 variable {l m n : ℕ}
 
 /-- The indicator function of the kernel of a marked group, a point of the Cantor space
-`FreeGroup (Fin n) → Bool`. -/
+{lean}`FreeGroup (Fin n) → Bool`. -/
 noncomputable def kerIndicator (N : MarkedGroup n) : FreeGroup (Fin n) → Bool := by
   classical exact fun w => decide (w ∈ N.ker)
 
@@ -103,8 +111,8 @@ theorem kerIndicator_injective : Function.Injective (kerIndicator (n := n)) := b
   ext w
   rw [← kerIndicator_eq_true, h, kerIndicator_eq_true]
 
-/-- The Cantor topology on `𝒢ₙ`, induced from the product topology on
-`FreeGroup (Fin n) → Bool`. -/
+/-- The Cantor topology on $`\mathcal{G}_n`, induced from the product topology on
+{lean}`FreeGroup (Fin n) → Bool`. -/
 noncomputable instance : TopologicalSpace (MarkedGroup n) :=
   .induced kerIndicator inferInstance
 
@@ -151,7 +159,7 @@ theorem isClosed_range_kerIndicator : IsClosed (Set.range (kerIndicator (n := n)
 theorem isClosedEmbedding_kerIndicator : IsClosedEmbedding (kerIndicator (n := n)) :=
   ⟨isEmbedding_kerIndicator, isClosed_range_kerIndicator⟩
 
-/-- The space of `n`-marked groups is compact. -/
+/-- The space of {lean}`n`-marked groups is compact. -/
 instance : CompactSpace (MarkedGroup n) :=
   isClosedEmbedding_kerIndicator.compactSpace
 
@@ -183,8 +191,9 @@ section ofMarking
 
 variable {G : Type*} [Group G]
 
-/-- The `n`-marked group given by a tuple `S : Fin n → G`, recorded by the kernel of
-`FreeGroup.lift S`. When `S` generates `G` this is the point of `𝒢ₙ` representing `(G, S)`. -/
+/-- The {lean}`n`-marked group given by a tuple {lean}`S : Fin n → G`, recorded by the kernel of
+{lean}`FreeGroup.lift S`. When {lean}`S` generates {lean}`G` this is the point of $`\mathcal{G}_n`
+representing $`(G, S)`. -/
 def ofMarking (S : Fin n → G) : MarkedGroup n :=
   ⟨(FreeGroup.lift S).ker⟩
 
@@ -216,8 +225,8 @@ theorem ofMarking_comp {H : Type*} [Group H] {f : G →* H} (hf : Function.Injec
 
 end ofMarking
 
-/-- Pull a marked group back along a homomorphism `σ` of free groups: the kernel of the result is
-the preimage of the kernel under `σ`. -/
+/-- Pull a marked group back along a homomorphism {lean}`σ` of free groups: the kernel of the result
+is the preimage of the kernel under {lean}`σ`. -/
 def comap (σ : FreeGroup (Fin m) →* FreeGroup (Fin n)) (N : MarkedGroup n) : MarkedGroup m :=
   ⟨N.ker.comap σ⟩
 
@@ -256,7 +265,7 @@ theorem comap_ofMarking {G : Type*} [Group G] (σ : FreeGroup (Fin m) →* FreeG
   ext w
   simp [← this]
 
-/-- The markings of free groups: the points of `𝒢ₙ` whose quotient group is free. -/
+/-- The markings of free groups: the points of $`\mathcal{G}_n` whose quotient group is free. -/
 def freeMarkings (n : ℕ) : Set (MarkedGroup n) :=
   {N | IsFreeGroup (FreeGroup (Fin n) ⧸ N.ker)}
 
@@ -289,8 +298,8 @@ end MarkedGroup
 
 open MarkedGroup
 
-/-- A limit group: a group with a finite generating tuple whose marking is a limit of markings
-of free groups. By `IsLimitGroup.ofMarking_mem_closure_freeMarkings`, every finite tuple of a
+/-- A limit group: a group with a finite generating tuple whose marking is a limit of markings of
+free groups. By {forward}`IsLimitGroup.ofMarking_mem_closure_freeMarkings`, every finite tuple of a
 limit group then marks a limit of markings of free groups. -/
 def IsLimitGroup (G : Type*) [Group G] : Prop :=
   ∃ (n : ℕ) (S : Fin n → G), Subgroup.closure (Set.range S) = ⊤ ∧
@@ -337,7 +346,7 @@ theorem of_isFreeGroup [IsFreeGroup G] [Group.FG G] : IsLimitGroup G := by
   obtain ⟨n, S, hS⟩ := Group.fg_iff_exists_fin_generating_family.1 ‹Group.FG G›
   exact ⟨n, S, hS, subset_closure (ofMarking_mem_freeMarkings S)⟩
 
-/-- Limit groups are torsion-free. A torsion relation `w ^ k = 1`, `w ≠ 1`, defines an open
+/-- Limit groups are torsion-free. A torsion relation $`w^k = 1`, $`w \ne 1`, defines an open
 neighbourhood of the marking that contains no marking of a free group, because free groups are
 torsion-free. -/
 theorem isMulTorsionFree (h : IsLimitGroup G) : IsMulTorsionFree G := by
@@ -376,9 +385,9 @@ theorem not_isLimitGroup_of_finite [Finite G] [Nontrivial G] : ¬IsLimitGroup G 
   let ⟨g, hg⟩ := exists_ne (1 : G)
   not_isMulTorsionFree_iff_isOfFinOrder.2 ⟨g, hg, isOfFinOrder_of_finite g⟩ h.isMulTorsionFree
 
-/-- `ℤ²` is a limit group although it is not free: its standard marking is the limit, as
-`k → ∞`, of the markings `(1, k)` of `ℤ`, because a word dies under `(1, k)` for all large `k`
-exactly when both of its exponent sums vanish. -/
+/-- $`\mathbb{Z}^2` is a limit group although it is not free: its standard marking is the limit, as
+$`k \to \infty`, of the markings $`(1, k)` of $`\mathbb{Z}`, because a word dies under $`(1, k)` for
+all large $`k` exactly when both of its exponent sums vanish. -/
 theorem isLimitGroup_multiplicative_fin_two_int : IsLimitGroup (Multiplicative (Fin 2 → ℤ)) := by
   let S : Fin 2 → Multiplicative (Fin 2 → ℤ) := fun i => .ofAdd (Pi.single i 1)
   let ψ (k : ℕ) : Multiplicative (Fin 2 → ℤ) →* Multiplicative ℤ :=

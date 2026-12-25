@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GroupExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible lifts of automorphisms of a group extension
 
-For an extension `S` and an action `ρ` on its quotient, `S.compatibleLifts ρ` is the subgroup
-of pairs consisting of an automorphism of the middle group and an element of the acting group.
-The automorphism fixes the included kernel pointwise and induces the specified quotient action.
-Its projection need not be surjective: `GroupExtension.compatibleLiftsToLiftable` restricts its
-codomain to the subgroup of elements that have a lift.
+For an extension $`S` and an action $`\rho` on its quotient,
+$`\operatorname{compatibleLifts}(S, \rho)` is the subgroup of pairs consisting of an automorphism of
+the middle group and an element of the acting group. The automorphism fixes the included kernel
+pointwise and induces the specified quotient action. Its projection need not be surjective:
+{forward}`GroupExtension.compatibleLiftsToLiftable` restricts its codomain to the subgroup of
+elements that have a lift.
 
-The action `ρ` need not be faithful. In particular, the projection remembers the acting-group
+The action $`\rho` need not be faithful. In particular, the projection remembers the acting-group
 element even when different elements induce the same quotient automorphism. Each compatible
 lift also supplies an equivalence of extensions from the quotient-relabeled extension to the
 original one.

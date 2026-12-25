@@ -16,72 +16,83 @@ import Mathlib.Algebra.Group.Pointwise.Set.SelfInv
 import TauCeti.Algebra.Group.Bool
 import TauCeti.Algebra.Group.Subgroup.Closure
 import TauCeti.Data.List.Lex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nielsen reduction of tuples in free groups
 
-For a tuple `t : ι → FreeGroup α`, the **elementary Nielsen transformations**
-(`TauCeti.FreeGroup.NielsenStep`) permute the entries, invert one entry, or replace an entry `t i`
-by `t i * t j` for `j ≠ i`. By `TauCeti.FreeGroup.lift_comp_permAut`,
-`TauCeti.FreeGroup.lift_comp_invertAut` and `TauCeti.FreeGroup.lift_comp_nielsenMul`, they compose
-`FreeGroup.lift t` on the right with the elementary Nielsen automorphisms, so a finite sequence
-of them composes `FreeGroup.lift t` with an element of
-`TauCeti.FreeGroup.elementaryNielsenSubgroup ι`.
+For a tuple {forward_lean}`(t : ι → FreeGroup α)`, the *elementary Nielsen transformations*
+({forward}`TauCeti.FreeGroup.NielsenStep`) permute the entries, invert one entry, or replace an
+entry $`t(i)` by $`t(i) \cdot t(j)` for $`j \ne i`. By {name}`TauCeti.FreeGroup.lift_comp_permAut`,
+{name}`TauCeti.FreeGroup.lift_comp_invertAut` and {name}`TauCeti.FreeGroup.lift_comp_nielsenMul`,
+they compose {forward_lean}`FreeGroup.lift (t : ι → FreeGroup α)` on the right with the elementary
+Nielsen automorphisms, so a finite sequence of them composes
+{forward_lean}`FreeGroup.lift (t : ι → FreeGroup α)` with an element of
+{forward_lean}`TauCeti.FreeGroup.elementaryNielsenSubgroup ι`.
 
-A tuple is **Nielsen reduced** (`TauCeti.FreeGroup.IsNielsenReduced`) if it satisfies the
-conditions N0–N2 of Lyndon–Schupp, for `u`, `v`, `w` ranging over its entries and their inverses
-and lengths measured by `FreeGroup.norm`, the length of the reduced word `FreeGroup.toWord`: no
-entry is trivial; `u * v` is at least as long as `u` and as `v` unless `u * v = 1`; and
-`norm (u * v * w) > norm u - norm v + norm w` unless `u * v = 1` or `v * w = 1`.
+A tuple is *Nielsen reduced* ({forward}`TauCeti.FreeGroup.IsNielsenReduced`) if it satisfies the
+conditions N0–N2 of Lyndon–Schupp, for $`u`, $`v`, $`w` ranging over its entries and their inverses
+and lengths measured by {name}`FreeGroup.norm`, the length of the reduced word
+{name}`FreeGroup.toWord`: no entry is trivial; $`u \cdot v` is at least as long as $`u` and as $`v`
+unless $`u \cdot v = 1`; and
+$`\operatorname{norm}(u \cdot v \cdot w) > \operatorname{norm}(u) - \operatorname{norm}(v) + \operatorname{norm}(w)`
+unless $`u \cdot v = 1` or $`v \cdot w = 1`.
 
-Lengths are controlled through the number of letters cancelling in a product `x * y`, the common
-prefix length of the reduced words of `x⁻¹` and `y`
-(`FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`), and the ultrametric inequality for
-common prefix lengths (`List.min_commonPrefixLength_le`). N1 says that at most half of each
-factor cancels in `u * v`, and N2 that the two cancellations in `u * v * w` do not use up `v`. So
-in a product `u₁ ⋯ u_m` without adjacent cancelling pairs, a nonempty middle part of every factor
-survives, which is the length property.
+Lengths are controlled through the number of letters cancelling in a product $`x \cdot y`, the
+common prefix length of the reduced words of $`x^{-1}` and $`y`
+({name}`FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`), and the ultrametric inequality for
+common prefix lengths ({name}`List.min_commonPrefixLength_le`). N1 says that at most half of each
+factor cancels in $`u \cdot v`, and N2 that the two cancellations in $`u \cdot v \cdot w` do not use
+up $`v`. So in a product $`u_1 \cdots u_m` without adjacent cancelling pairs, a nonempty middle part
+of every factor survives, which is the length property.
 
 Nielsen reduction changes one entry at a time and makes it smaller in a well-founded order: an
 element is smaller if it is shorter or, at equal length, if one of the left halves of the reduced
-words of the element and of its inverse becomes smaller in the shortlex order for a fixed
-well-order on letters while the other stays the same. If N1 fails, a move `u ↦ u * v` shortens an
-entry. If N1 holds but N2 fails, exactly half of `v` cancels on each side of `u * v * w`; then one
-of the moves `u ↦ u * v` and `w ↦ v * w` keeps the length of the entry and its left half, and
-replaces the left half of its inverse by a smaller word. This is Lyndon–Schupp's argument, with
-their well-order on sets of left halves replaced by this entrywise order.
+words of the element and of its inverse becomes smaller in the shortlex order for a fixed well-order
+on letters while the other stays the same. If N1 fails, a move $`u \mapsto u \cdot v` shortens an
+entry. If N1 holds but N2 fails, exactly half of $`v` cancels on each side of $`u \cdot v \cdot w`;
+then one of the moves $`u \mapsto u \cdot v` and $`w \mapsto v \cdot w` keeps the length of the
+entry and its left half, and replaces the left half of its inverse by a smaller word. This is
+Lyndon–Schupp's argument, with their well-order on sets of left halves replaced by this entrywise
+order.
 
 Nielsen's theorem, deduced from Nielsen reduction, is in
-`TauCeti.GroupTheory.FreeGroup.Nielsen.Theorem`.
+{module -checked}`TauCeti.GroupTheory.FreeGroup.Nielsen.Theorem`.
 
 ## Main definitions
 
-* `TauCeti.FreeGroup.NielsenStep`: elementary Nielsen transformations of tuples.
-* `TauCeti.FreeGroup.IsNielsenReduced`: Nielsen-reduced tuples (conditions N0–N2).
+* {forward}`TauCeti.FreeGroup.NielsenStep`: elementary Nielsen transformations of tuples.
+* {forward}`TauCeti.FreeGroup.IsNielsenReduced`: Nielsen-reduced tuples (conditions N0–N2).
 
 ## Main results
 
-* `TauCeti.FreeGroup.exists_mem_elementaryNielsenSubgroup_of_reflTransGen`: Nielsen
-  transformations compose `FreeGroup.lift t` with elementary Nielsen automorphisms.
-* `TauCeti.FreeGroup.NielsenStep.reflTransGen_update_inv_of_reflTransGen_update_inv`,
-  `TauCeti.FreeGroup.NielsenStep.reflTransGen_update_mul_inv`: derived moves.
-* `TauCeti.FreeGroup.IsNielsenReduced.mk'`, `TauCeti.FreeGroup.IsNielsenReduced.of_subtype`:
-  ways to prove that a tuple is Nielsen reduced.
-* `TauCeti.FreeGroup.IsNielsenReduced.two_mul_cancelLength_le`,
-  `TauCeti.FreeGroup.IsNielsenReduced.cancelLength_add_cancelLength_lt`,
-  `TauCeti.FreeGroup.IsNielsenReduced.norm_pos`: cancellation bounds in Nielsen-reduced tuples.
-* `TauCeti.FreeGroup.exists_reflTransGen_nielsenStep_isNielsenReduced`: **Nielsen reduction**;
-  finitely many elementary Nielsen transformations make the nontrivial entries of a finite tuple
-  Nielsen reduced.
-* `TauCeti.FreeGroup.IsNielsenReduced.length_le_norm_prod`: the **length property**; a product
-  of `m` entries and inverses of a Nielsen-reduced tuple without adjacent cancelling pairs has
-  length at least `m`.
-* `TauCeti.FreeGroup.IsNielsenReduced.exists_perm_of_closure_eq_top`: a Nielsen-reduced tuple of
-  `|α|` elements generating `F(α)` is the basis up to permutation and inversion.
+* {forward}`TauCeti.FreeGroup.exists_mem_elementaryNielsenSubgroup_of_reflTransGen`: Nielsen
+  transformations compose {forward_lean}`FreeGroup.lift (t : ι → FreeGroup α)` with elementary
+  Nielsen automorphisms.
+* {forward}`TauCeti.FreeGroup.NielsenStep.reflTransGen_update_inv_of_reflTransGen_update_inv`,
+  {forward}`TauCeti.FreeGroup.NielsenStep.reflTransGen_update_mul_inv`: derived moves.
+* {forward}`TauCeti.FreeGroup.IsNielsenReduced.mk'`,
+  {forward}`TauCeti.FreeGroup.IsNielsenReduced.of_subtype`: ways to prove that a tuple is Nielsen
+  reduced.
+* {forward}`TauCeti.FreeGroup.IsNielsenReduced.two_mul_cancelLength_le`,
+  {forward}`TauCeti.FreeGroup.IsNielsenReduced.cancelLength_add_cancelLength_lt`,
+  {forward}`TauCeti.FreeGroup.IsNielsenReduced.norm_pos`: cancellation bounds in Nielsen-reduced
+  tuples.
+* {forward}`TauCeti.FreeGroup.exists_reflTransGen_nielsenStep_isNielsenReduced`: *Nielsen
+  reduction*; finitely many elementary Nielsen transformations make the nontrivial entries of a
+  finite tuple Nielsen reduced.
+* {forward}`TauCeti.FreeGroup.IsNielsenReduced.length_le_norm_prod`: the *length property*; a
+  product of $`m` entries and inverses of a Nielsen-reduced tuple without adjacent cancelling pairs
+  has length at least $`m`.
+* {forward}`TauCeti.FreeGroup.IsNielsenReduced.exists_perm_of_closure_eq_top`: a Nielsen-reduced
+  tuple of $`|\alpha|` elements generating $`F(\alpha)` is the basis up to permutation and
+  inversion.
 
 ## References
 
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Springer (1977), Chapter I,
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Springer (1977), Chapter I,
   Propositions 2.2 and 2.5.
 -/
 
@@ -132,9 +143,9 @@ private theorem entryLt_cond {x y : FreeGroup α} (b : Bool) :
   · exact entryLt_inv_inv
   · rfl
 
-/-- **The tie-breaking move.** If exactly half of `v` cancels in `u * v`, and the left half of
-`v⁻¹` is smaller than that of `v`, then `u * v` is smaller than `u`: it has the same length and
-the same left half, while the left half of its inverse is smaller. -/
+/-- *The tie-breaking move.* If exactly half of {lean}`v` cancels in $`u \cdot v`, and the left half
+of $`v^{-1}` is smaller than that of {lean}`v`, then $`u \cdot v` is smaller than {lean}`u`: it has
+the same length and the same left half, while the left half of its inverse is smaller. -/
 private theorem entryLt_mul_of_two_mul_cancelLength_eq {u v : FreeGroup α}
     (h₁ : 2 * cancelLength u v = norm v) (h₂ : 2 * cancelLength u v ≤ norm u)
     (hlex : List.Lex LetterLt (v⁻¹.toWord.take (cancelLength u v))
@@ -172,18 +183,19 @@ section Steps
 
 variable [DecidableEq ι]
 
-/-- The **elementary Nielsen transformations** of a tuple `t : ι → FreeGroup α`: permuting the
-entries, inverting one entry, and replacing an entry `t i` by `t i * t j` for `j ≠ i`. -/
+/-- The *elementary Nielsen transformations* of a tuple {forward_lean}`(t : ι → FreeGroup α)`:
+permuting the entries, inverting one entry, and replacing an entry $`t(i)` by $`t(i) \cdot t(j)` for
+$`j \ne i`. -/
 inductive NielsenStep : (ι → FreeGroup α) → (ι → FreeGroup α) → Prop
   /-- Permute the entries. -/
   | perm (t : ι → FreeGroup α) (σ : Equiv.Perm ι) : NielsenStep t (t ∘ σ)
-  /-- Invert the entry `t i`. -/
+  /-- Invert the entry {lean}`t i`. -/
   | inv (t : ι → FreeGroup α) (i : ι) : NielsenStep t (Function.update t i (t i)⁻¹)
-  /-- Replace the entry `t i` by `t i * t j`. -/
+  /-- Replace the entry {lean}`t i` by {lean}`t i * t j`. -/
   | mul (t : ι → FreeGroup α) {i j : ι} (hij : i ≠ j) :
       NielsenStep t (Function.update t i (t i * t j))
 
-/-- An elementary Nielsen transformation composes `FreeGroup.lift` of the tuple with an
+/-- An elementary Nielsen transformation composes {name}`FreeGroup.lift` of the tuple with an
 elementary Nielsen automorphism. -/
 theorem NielsenStep.exists_mem_elementaryNielsenSubgroup {t t' : ι → FreeGroup α}
     (h : NielsenStep t t') :
@@ -195,8 +207,8 @@ theorem NielsenStep.exists_mem_elementaryNielsenSubgroup {t t' : ι → FreeGrou
     exact ⟨_, nielsenMul_mem_elementaryNielsenSubgroup hij 1, by
       simpa using lift_comp_nielsenMul t hij 1⟩
 
-/-- A finite sequence of elementary Nielsen transformations composes `FreeGroup.lift` of the
-tuple with an element of `elementaryNielsenSubgroup ι`. -/
+/-- A finite sequence of elementary Nielsen transformations composes {name}`FreeGroup.lift` of the
+tuple with an element of {lean}`elementaryNielsenSubgroup ι`. -/
 theorem exists_mem_elementaryNielsenSubgroup_of_reflTransGen {t t' : ι → FreeGroup α}
     (h : Relation.ReflTransGen NielsenStep t t') :
     ∃ δ ∈ elementaryNielsenSubgroup ι, (lift t).comp δ.toMonoidHom = lift t' := by
@@ -212,16 +224,16 @@ theorem exists_mem_elementaryNielsenSubgroup_of_reflTransGen {t t' : ι → Free
 
 section Moves
 
-/-- Conjugating by an inversion: transformations of the tuple with the entry `t j` inverted,
-followed by inverting the entry `j` back, are transformations of `t`. -/
+/-- Conjugating by an inversion: transformations of the tuple with the entry {lean}`t j` inverted,
+followed by inverting the entry {lean}`j` back, are transformations of {lean}`t`. -/
 theorem NielsenStep.reflTransGen_update_inv_of_reflTransGen_update_inv (t : ι → FreeGroup α)
     (j : ι) {s : ι → FreeGroup α}
     (h : Relation.ReflTransGen NielsenStep (Function.update t j (t j)⁻¹) s) :
     Relation.ReflTransGen NielsenStep t (Function.update s j (s j)⁻¹) :=
   (Relation.ReflTransGen.single (.inv t j)).trans (h.tail (.inv s j))
 
-/-- Replacing `t i` by `t i * (t j)⁻¹`, for `j ≠ i`, is a composite of elementary Nielsen
-transformations. -/
+/-- Replacing {lean}`t i` by {lean}`t i * (t j)⁻¹`, for $`j \ne i`, is a composite of elementary
+Nielsen transformations. -/
 theorem NielsenStep.reflTransGen_update_mul_inv (t : ι → FreeGroup α) {i j : ι} (hij : i ≠ j) :
     Relation.ReflTransGen NielsenStep t (Function.update t i (t i * (t j)⁻¹)) := by
   convert NielsenStep.reflTransGen_update_inv_of_reflTransGen_update_inv t j
@@ -230,7 +242,8 @@ theorem NielsenStep.reflTransGen_update_mul_inv (t : ι → FreeGroup α) {i j :
   simp only [Function.update_apply]
   split_ifs <;> simp_all
 
-/-- `t i ↦ t i * (t j)^{±1}` is a composite of elementary Nielsen transformations. -/
+/-- $`t(i) \mapsto t(i) \cdot (t(j))^{\pm1}` is a composite of elementary Nielsen transformations.
+-/
 private theorem reflTransGen_update_mul_cond (t : ι → FreeGroup α) {i j : ι} (hij : i ≠ j)
     (c : Bool) :
     Relation.ReflTransGen NielsenStep t
@@ -239,8 +252,8 @@ private theorem reflTransGen_update_mul_cond (t : ι → FreeGroup α) {i j : ι
   · exact NielsenStep.reflTransGen_update_mul_inv t hij
   · exact .single (.mul t hij)
 
-/-- For `u = (t i)^{±1}` and `v = (t j)^{±1}`, `j ≠ i`, the entry `t i` can be replaced by
-`(u * v)^{±1}`, with the sign that makes it `u * v` when `u = t i`. -/
+/-- For $`u = (t i)^{\pm1}` and $`v = (t j)^{\pm1}`, $`j \ne i`, the entry {lean}`t i` can be
+replaced by $`(u \cdot v)^{\pm1}`, with the sign that makes it $`u \cdot v` when $`u = t(i)`. -/
 private theorem reflTransGen_update_cond_mul (t : ι → FreeGroup α) {i j : ι} (hij : i ≠ j)
     (b c : Bool) :
     Relation.ReflTransGen NielsenStep t (Function.update t i
@@ -263,23 +276,25 @@ section Reduced
 
 variable [DecidableEq α]
 
-/-- A tuple `t` of elements of a free group is **Nielsen reduced** if it satisfies the conditions
-N0–N2 of Lyndon–Schupp, for `u`, `v`, `w` ranging over the entries of `t` and their inverses and
-`norm` the length of reduced words:
+/-- A tuple {lean}`t` of elements of a free group is *Nielsen reduced* if it satisfies the
+conditions N0–N2 of Lyndon–Schupp, for $`u`, $`v`, $`w` ranging over the entries of {lean}`t` and
+their inverses and {name}`norm` the length of reduced words:
 * N0: no entry is trivial;
-* N1: `norm u ≤ norm (u * v)` and `norm v ≤ norm (u * v)` whenever `u * v ≠ 1`;
-* N2: `norm u - norm v + norm w < norm (u * v * w)` whenever `u * v ≠ 1` and `v * w ≠ 1`, stated
-  without truncated subtraction. -/
+* N1: $`\operatorname{norm}(u) \le \operatorname{norm}(u \cdot v)` and
+  $`\operatorname{norm}(v) \le \operatorname{norm}(u \cdot v)` whenever $`u \cdot v \ne 1`;
+* N2:
+  $`\operatorname{norm}(u) - \operatorname{norm}(v) + \operatorname{norm}(w) < \operatorname{norm}(u \cdot v \cdot w)`
+  whenever $`u \cdot v \ne 1` and $`v \cdot w \ne 1`, stated without truncated subtraction. -/
 structure IsNielsenReduced (t : ι → FreeGroup α) : Prop where
   /-- N0: no entry is trivial. -/
   ne_one (i : ι) : t i ≠ 1
-  /-- N1, first half: `u * v` is at least as long as `u`. -/
+  /-- N1, first half: $`u \cdot v` is at least as long as {lean}`u`. -/
   norm_le_norm_mul_left {u v : FreeGroup α} (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹)
     (hv : v ∈ Set.range t ∪ (Set.range t)⁻¹) (huv : u * v ≠ 1) : norm u ≤ norm (u * v)
-  /-- N1, second half: `u * v` is at least as long as `v`. -/
+  /-- N1, second half: $`u \cdot v` is at least as long as {lean}`v`. -/
   norm_le_norm_mul_right {u v : FreeGroup α} (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹)
     (hv : v ∈ Set.range t ∪ (Set.range t)⁻¹) (huv : u * v ≠ 1) : norm v ≤ norm (u * v)
-  /-- N2: not all of `v` cancels in `u * v * w`. -/
+  /-- N2: not all of {lean}`v` cancels in $`u \cdot v \cdot w`. -/
   norm_add_norm_lt {u v w : FreeGroup α} (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹)
     (hv : v ∈ Set.range t ∪ (Set.range t)⁻¹) (hw : w ∈ Set.range t ∪ (Set.range t)⁻¹)
     (huv : u * v ≠ 1) (hvw : v * w ≠ 1) : norm u + norm w < norm (u * v * w) + norm v
@@ -344,7 +359,7 @@ theorem ne_one_of_mem (ht : IsNielsenReduced t) {u : FreeGroup α}
   · rw [Ne, ← inv_eq_one, ← hi]
     exact ht.ne_one i
 
-/-- By N1, at most half of each factor cancels in a product `u * v` of signed entries of a
+/-- By N1, at most half of each factor cancels in a product $`u \cdot v` of signed entries of a
 Nielsen-reduced tuple. -/
 theorem two_mul_cancelLength_le (ht : IsNielsenReduced t) {u v : FreeGroup α}
     (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹) (hv : v ∈ Set.range t ∪ (Set.range t)⁻¹)
@@ -354,8 +369,8 @@ theorem two_mul_cancelLength_le (ht : IsNielsenReduced t) {u v : FreeGroup α}
   have := ht.norm_le_norm_mul_right hu hv huv
   omega
 
-/-- By N2, the cancellations of a signed entry `v` of a Nielsen-reduced tuple with its
-neighbours in a product `u * v * w` do not use up `v`. -/
+/-- By N2, the cancellations of a signed entry {lean}`v` of a Nielsen-reduced tuple with its
+neighbours in a product $`u \cdot v \cdot w` do not use up {lean}`v`. -/
 theorem cancelLength_add_cancelLength_lt (ht : IsNielsenReduced t) {u v w : FreeGroup α}
     (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹) (hv : v ∈ Set.range t ∪ (Set.range t)⁻¹)
     (hw : w ∈ Set.range t ∪ (Set.range t)⁻¹) (huv : u * v ≠ 1) (hvw : v * w ≠ 1) :
@@ -370,12 +385,13 @@ theorem norm_pos (ht : IsNielsenReduced t) {u : FreeGroup α}
     (hu : u ∈ Set.range t ∪ (Set.range t)⁻¹) : 0 < norm u :=
   Nat.pos_of_ne_zero (mt norm_eq_zero.1 (ht.ne_one_of_mem hu))
 
-/-- The inductive step of the length property: `g` is a product of `n` factors ending with `x`,
-of which the last `d ≥ 1` letters survive at the end of `g` (`_hd`, `_hd₁`). Each of the first
-`n - 1` factors keeps at least one letter of its own in `g`, and the last one keeps `d`, so
-`norm g ≥ (n - 1) + d`, written `n + d ≤ norm g + 1` without truncated subtraction (`_hn`). The
-cancellation of `x` against the next factor is less than `d` (`_hnext`), so multiplying by the
-remaining factors `l` one at a time preserves this invariant. -/
+/-- The inductive step of the length property: {lean}`g` is a product of {lean}`n` factors ending
+with {lean}`x`, of which the last $`d \ge 1` letters survive at the end of {lean}`g` ({lean}`_hd`,
+{lean}`_hd₁`). Each of the first $`n - 1` factors keeps at least one letter of its own in {lean}`g`,
+and the last one keeps {lean}`d`, so {lean}`norm g ≥ (n - 1) + d`, written
+{lean}`n + d ≤ norm g + 1` without truncated subtraction ({lean}`_hn`). The cancellation of
+{lean}`x` against the next factor is less than {lean}`d` ({lean}`_hnext`), so multiplying by the
+remaining factors {lean}`l` one at a time preserves this invariant. -/
 private theorem le_norm_mul_prod (ht : IsNielsenReduced t) (l : List (FreeGroup α)) :
     ∀ (g x : FreeGroup α) (d n : ℕ) (_hx : x ∈ signedEntries t)
       (_hl : ∀ u ∈ l, u ∈ signedEntries t) (_hc : (x :: l).IsChain (fun u v => u * v ≠ 1))
@@ -407,9 +423,9 @@ private theorem le_norm_mul_prod (ht : IsNielsenReduced t) (l : List (FreeGroup 
     rw [List.length_cons, List.prod_cons, ← mul_assoc]
     omega
 
-/-- **The length property of Nielsen-reduced tuples** (Lyndon–Schupp, Proposition I.2.5): a
-product `u₁ ⋯ u_m` of entries of `t` and their inverses with no adjacent `u_k * u_{k+1} = 1` has
-reduced length at least `m`. -/
+/-- *The length property of Nielsen-reduced tuples* (Lyndon–Schupp, Proposition I.2.5): a product
+$`u_1 \cdots u_m` of entries of {lean}`t` and their inverses with no adjacent
+$`u_k \cdot u_{k+1} = 1` has reduced length at least $`m`. -/
 theorem length_le_norm_prod (ht : IsNielsenReduced t) {l : List (FreeGroup α)}
     (hl : ∀ u ∈ l, u ∈ Set.range t ∪ (Set.range t)⁻¹) (hc : l.IsChain fun u v => u * v ≠ 1) :
     l.length ≤ norm l.prod := by
@@ -428,8 +444,8 @@ theorem length_le_norm_prod (ht : IsNielsenReduced t) {l : List (FreeGroup α)}
 
 end IsNielsenReduced
 
-/-- **Nielsen-reduced generating tuples** (Lyndon–Schupp, Proposition I.2.5): a Nielsen-reduced
-tuple of `|α|` elements generating `F(α)` consists of the basis elements up to permutation and
+/-- *Nielsen-reduced generating tuples* (Lyndon–Schupp, Proposition I.2.5): a Nielsen-reduced tuple
+of $`|\alpha|` elements generating $`F(\alpha)` consists of the basis elements up to permutation and
 inversion. -/
 theorem IsNielsenReduced.exists_perm_of_closure_eq_top [Finite α] {t : α → FreeGroup α}
     (ht : IsNielsenReduced t) (hgen : Subgroup.closure (Set.range t) = ⊤) :
@@ -480,8 +496,8 @@ section Reduction
 
 variable [DecidableEq α] [DecidableEq ι]
 
-/-- If `u * v` is smaller than `u`, for `u` and `v` signed entries with different indices, then
-some entry can be made smaller by elementary Nielsen transformations. -/
+/-- If $`u \cdot v` is smaller than $`u`, for $`u` and $`v` signed entries with different indices,
+then some entry can be made smaller by elementary Nielsen transformations. -/
 private theorem exists_of_entryLt_mul {t : ι → FreeGroup α} {i j : ι} (hij : i ≠ j) (b c : Bool)
     (h : EntryLt (cond b (t i) (t i)⁻¹ * cond c (t j) (t j)⁻¹) (cond b (t i) (t i)⁻¹)) :
     ∃ k x, Relation.ReflTransGen NielsenStep t (Function.update t k x) ∧ EntryLt x (t k) := by
@@ -489,8 +505,9 @@ private theorem exists_of_entryLt_mul {t : ι → FreeGroup α} {i j : ι} (hij 
   have := (entryLt_cond b).2 h
   cases b <;> simpa using this
 
-/-- In the tie case of Nielsen reduction, where exactly half of `v` cancels in `u * v` and the
-other half in `v * w`, one of the moves `u ↦ u * v` and `w ↦ v * w` makes an entry smaller. -/
+/-- In the tie case of Nielsen reduction, where exactly half of {lean}`v` cancels in $`u \cdot v`
+and the other half in $`v \cdot w`, one of the moves $`u \mapsto u \cdot v` and
+$`w \mapsto v \cdot w` makes an entry smaller. -/
 private theorem exists_of_tie {t : ι → FreeGroup α} {i j k : ι} {b c d : Bool}
     {u v w : FreeGroup α} (hu : cond b (t i) (t i)⁻¹ = u) (hv : cond c (t j) (t j)⁻¹ = v)
     (hw : cond d (t k) (t k)⁻¹ = w) (hv₁ : v ≠ 1) (huv : u * v ≠ 1) (hvw : v * w ≠ 1)
@@ -554,8 +571,8 @@ private theorem exists_of_not_norm_add_norm_lt {t : ι → FreeGroup α} {u v w 
   have hv₁ : cond c (t j) (t j)⁻¹ ≠ 1 := by cases c <;> simpa using hj
   exact exists_of_tie rfl rfl rfl hv₁ huv hvw (by omega) (by omega) (by omega) (by omega)
 
-/-- If the nontrivial entries of `t` are not Nielsen reduced, then some entry of `t` can be made
-smaller by elementary Nielsen transformations. -/
+/-- If the nontrivial entries of {lean}`t` are not Nielsen reduced, then some entry of {lean}`t` can
+be made smaller by elementary Nielsen transformations. -/
 private theorem exists_entryLt_of_not_isNielsenReduced {t : ι → FreeGroup α}
     (h : ¬IsNielsenReduced (nontrivialPart t)) :
     ∃ l x, Relation.ReflTransGen NielsenStep t (Function.update t l x) ∧ EntryLt x (t l) := by
@@ -577,7 +594,7 @@ private theorem exists_entryLt_of_not_isNielsenReduced {t : ι → FreeGroup α}
     omega
   exact exists_of_entryLt_mul hij b c (entryLt_of_norm_lt hlt)
 
-/-- **Nielsen reduction** (Lyndon–Schupp, Proposition I.2.2): finitely many elementary Nielsen
+/-- *Nielsen reduction* (Lyndon–Schupp, Proposition I.2.2): finitely many elementary Nielsen
 transformations carry every finite tuple of elements of a free group to a tuple whose nontrivial
 entries form a Nielsen-reduced tuple. -/
 theorem exists_reflTransGen_nielsenStep_isNielsenReduced [Finite ι] (t : ι → FreeGroup α) :

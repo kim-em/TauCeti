@@ -9,99 +9,119 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import TauCeti.Algebra.Order.SuccPred
 public import TauCeti.Order.SuccPred.Basic
 public import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite words over an ordered abelian group
 
-Let `Λ` be a discretely ordered abelian group, i.e. a linearly ordered abelian group with a least
-positive element `1`, and let `X` be a set. A *`Λ`-word* (an *infinite word*) over `X` is a function
-`w : [1, α] → X^{±1}` on a closed interval `[1, α] = {β | 1 ≤ β ≤ α}` of `Λ`, where `α ≥ 0` is the
-*length* `|w|` of `w`. For `Λ = ℤ` these are the finite words in the letters `X^{±1}`; for a
-non-Archimedean `Λ` such as `ℤ[t]` they include words like `a^t`, the constant function `a` on
-`[1, t]`.
+Let $`\Lambda` be a discretely ordered abelian group, i.e. a linearly ordered abelian group with a
+least positive element $`1`, and let $`X` be a set. A _$`\Lambda`-word_ (an _infinite word_) over
+$`X` is a function $`w : [1, \alpha] \to X^{\pm1}` on a closed interval
+$`[1, \alpha] = \{\beta \mid 1 \le \beta \le \alpha\}` of $`\Lambda`, where $`\alpha \ge 0` is the
+_length_ $`|w|` of $`w`. For $`\Lambda = \mathbb{Z}` these are the finite words in the letters
+$`X^{\pm1}`; for a non-Archimedean $`\Lambda` such as $`\mathbb{Z}[t]` they include words like
+$`a^t`, the constant function $`a` on $`[1, t]`.
 
-This file defines the type `TauCeti.InfWord Λ X` of all `Λ`-words, with the letters `X^{±1}`
-represented as `X × Bool` as for Mathlib's `FreeGroup`, together with
+This file defines the type {forward}`TauCeti.InfWord` Λ X of all $`\Lambda`-words, with the letters
+$`X^{\pm1}` represented as {forward_lean}`X × Bool` as for Mathlib's
+{name (scope := "Mathlib.GroupTheory.FreeGroup.Basic")}`FreeGroup`, together with
 
-* the empty word `ε`, of length `0`;
-* the concatenation `u ++ v`, of length `|u| + |v|`, equal to `u` on `[1, |u|]` and to
-  `β ↦ v(β - |u|)` on `[|u| + 1, |u| + |v|]`;
-* the inverse `w⁻¹`, of length `|w|`, with `w⁻¹(β) = w(|w| + 1 - β)⁻¹`;
-* the initial segment `w.take β`, the restriction of `w` to `[1, β]`, and the complementary final
-  segment `w.drop β`, so that `w = w.take β ++ w.drop β`;
-* the power `u.npow n`, the concatenation of `n` copies of `u`;
-* the predicate `TauCeti.InfWord.IsReduced`: `w(β + 1) ≠ w(β)⁻¹` for `1 ≤ β < |w|`, where
-  `β + 1` is the successor `Order.succ β` of `β`.
+* the empty word $`\varepsilon`, of length $`0`;
+* the concatenation $`u ++ v`, of length $`|u| + |v|`, equal to $`u` on $`[1, |u|]` and to
+  $`\beta \mapsto v(\beta - |u|)` on $`[|u| + 1, |u| + |v|]`;
+* the inverse $`w^{-1}`, of length $`|w|`, with $`w^{-1}(\beta) = w(|w| + 1 - \beta)^{-1}`;
+* the initial segment $`\operatorname{take}(w, \beta)`, the restriction of $`w` to $`[1, \beta]`,
+  and the complementary final segment $`\operatorname{drop}(w, \beta)`, so that
+  $`w = \operatorname{take}(w, \beta) ++ \operatorname{drop}(w, \beta)`;
+* the power $`\operatorname{npow}(u, n)`, the concatenation of $`n` copies of $`u`;
+* the predicate {forward}`TauCeti.InfWord.IsReduced`: $`w(\beta + 1) \ne w(\beta)^{-1}` for
+  $`1 \le \beta < |w|`, where $`\beta + 1` is the successor {name}`Order.succ` β of $`\beta`.
 
-The reduced `Λ`-words form the set `R(Λ, X)` on which Myasnikov, Remeslennikov and Serbin define a
-partial multiplication. They write `u ∘ v` for the concatenation of two reduced words when it is
-again reduced; `TauCeti.InfWord.isReduced_append_iff` says that this happens exactly when the last
-letter of `u` is not the inverse of the first letter of `v`.
+The reduced $`\Lambda`-words form the set $`R(\Lambda, X)` on which Myasnikov, Remeslennikov and
+Serbin define a partial multiplication. They write $`u \circ v` for the concatenation of two reduced
+words when it is again reduced; {forward}`TauCeti.InfWord.isReduced_append_iff` says that this
+happens exactly when the last letter of $`u` is not the inverse of the first letter of $`v`.
 
 ## Implementation notes
 
-A word is stored as its length together with a function `letter : Λ → Option (X × Bool)` that is
-`none` exactly outside the domain. Two words are therefore equal as soon as they have the same
-length and the same letters (`TauCeti.InfWord.ext`), and no dependent types are needed to
-concatenate or restrict words.
+A word is stored as its length together with a function
+{forward (full := TauCeti.InfWord.letter)}`letter` : Λ → Option (X × Bool) that is {name}`none`
+exactly outside the domain. Two words are therefore equal as soon as they have the same length and
+the same letters ({forward}`TauCeti.InfWord.ext`), and no dependent types are needed to concatenate
+or restrict words.
 
-The domain is written `{β | 0 < β ≤ |w|}`. When `Λ` has no largest element this is the interval
-`[succ 0, |w|]` (`TauCeti.InfWord.isSome_letter_iff_mem_Icc`); the formulation with `0 < β` keeps
-the domain of the empty word empty also over the trivial group, where `succ 0 = 0`.
+The domain is written $`\{\beta \mid 0 < \beta \le |w|\}`. When $`\Lambda` has no largest element
+this is the interval $`[\operatorname{succ}(0), |w|]`
+({forward}`TauCeti.InfWord.isSome_letter_iff_mem_Icc`); the formulation with $`0 < \beta` keeps the
+domain of the empty word empty also over the trivial group, where $`\operatorname{succ}(0) = 0`.
 
-The discreteness of `Λ` is Mathlib's `SuccOrder` on a linearly ordered additive commutative group,
-and the position `β + 1` is written `Order.succ β`. Since translations commute with `succ`, this is
-`β + succ 0` (`TauCeti.Order.succ_eq_add_succ_zero`), so `succ 0` is the least positive element when
-there is one. The instance `One Λ` is not used, because it need not be that element: on
-`Lex (Fin n → ℤ)` it is the constant function `1`. For `Λ = ℤ`, `Order.succ_eq_add_one` rewrites
-`Order.succ β` to `β + 1`.
+The discreteness of $`\Lambda` is Mathlib's {name}`SuccOrder` on a linearly ordered additive
+commutative group, and the position $`\beta + 1` is written {name}`Order.succ` β. Since translations
+commute with {name}`Order.succ`, this is $`\beta + \operatorname{succ}(0)`
+({name}`TauCeti.Order.succ_eq_add_succ_zero`), so $`\operatorname{succ}(0)` is the least positive
+element when there is one. The instance {forward_lean}`One Λ` is not used, because it need not be
+that element: on {forward_lean}`Lex (Fin n → ℤ)` it is the constant function $`1`. For
+$`\Lambda = \mathbb{Z}`, {name (scope := "Mathlib.Algebra.Order.SuccPred")}`Order.succ_eq_add_one`
+rewrites {name}`Order.succ` β to $`\beta + 1`.
 
 ## Main definitions
 
-* `TauCeti.InfWord Λ X`: the `Λ`-words over `X`, with length `InfWord.length` and letters
-  `InfWord.letter`.
-* `TauCeti.InfWord.empty`: the empty word.
-* `TauCeti.InfWord.ofFun`: the word of a given length with letters given by a function on `Λ`.
-* `u ++ v`, `w⁻¹`, `TauCeti.InfWord.take`, `TauCeti.InfWord.drop`: concatenation, inverse, initial
-  and final segments.
-* `TauCeti.InfWord.npow`: the concatenation of `n` copies of a word.
-* `TauCeti.InfWord.IsReduced`: reduced words.
+* {forward}`TauCeti.InfWord` Λ X: the $`\Lambda`-words over $`X`, with length
+  {forward (full := TauCeti.InfWord.length)}`InfWord.length` and letters
+  {forward (full := TauCeti.InfWord.letter)}`InfWord.letter`.
+* {forward}`TauCeti.InfWord.empty`: the empty word.
+* {forward}`TauCeti.InfWord.ofFun`: the word of a given length with letters given by a function on
+  $`\Lambda`.
+* $`u ++ v`, $`w^{-1}`, {forward}`TauCeti.InfWord.take`, {forward}`TauCeti.InfWord.drop`:
+  concatenation, inverse, initial and final segments.
+* {forward}`TauCeti.InfWord.npow`: the concatenation of $`n` copies of a word.
+* {forward}`TauCeti.InfWord.IsReduced`: reduced words.
 
 ## Main results
 
-* `TauCeti.InfWord.append_assoc`, `TauCeti.InfWord.empty_append`, `TauCeti.InfWord.append_empty`:
-  concatenation is associative with unit the empty word.
-* `TauCeti.InfWord.append_right_inj`, `TauCeti.InfWord.append_left_inj`: concatenation is
-  cancellative on both sides.
-* `TauCeti.InfWord.inv_append`: `(u ++ v)⁻¹ = v⁻¹ ++ u⁻¹`; inversion is an involution.
-* `TauCeti.InfWord.take_append_drop`: `w.take β ++ w.drop β = w`.
-* `TauCeti.InfWord.take_append`, `TauCeti.InfWord.drop_append`: the segments of a concatenation.
-* `TauCeti.InfWord.take_take`, `TauCeti.InfWord.drop_drop`: segments of segments.
-* `TauCeti.InfWord.letter_injective`, `TauCeti.InfWord.letter_inj`: a word is determined by its
-  letters.
-* `TauCeti.InfWord.take_eq_take_iff_forall_letter_eq`,
-  `TauCeti.InfWord.take_succ_eq_take_succ_iff`: when two words have the same initial segment.
-* `TauCeti.InfWord.min_le_of_isGreatest_common_prefix`: ultrametric inequality for longest common
-  initial segments of three words.
-* `TauCeti.InfWord.append_eq_append_iff`: two factorisations of one word differ by a common
+* {forward}`TauCeti.InfWord.append_assoc`, {forward}`TauCeti.InfWord.empty_append`,
+  {forward}`TauCeti.InfWord.append_empty`: concatenation is associative with unit the empty word.
+* {forward}`TauCeti.InfWord.append_right_inj`, {forward}`TauCeti.InfWord.append_left_inj`:
+  concatenation is cancellative on both sides.
+* {forward}`TauCeti.InfWord.inv_append`: $`(u ++ v)^{-1} = v^{-1} ++ u^{-1}`; inversion is an
+  involution.
+* {forward}`TauCeti.InfWord.take_append_drop`:
+  $`\operatorname{take}(w, \beta) ++ \operatorname{drop}(w, \beta) = w`.
+* {forward}`TauCeti.InfWord.take_append`, {forward}`TauCeti.InfWord.drop_append`: the segments of a
+  concatenation.
+* {forward}`TauCeti.InfWord.take_take`, {forward}`TauCeti.InfWord.drop_drop`: segments of segments.
+* {forward}`TauCeti.InfWord.letter_injective`, {forward}`TauCeti.InfWord.letter_inj`: a word is
+  determined by its letters.
+* {forward}`TauCeti.InfWord.take_eq_take_iff_forall_letter_eq`,
+  {forward}`TauCeti.InfWord.take_succ_eq_take_succ_iff`: when two words have the same initial
+  segment.
+* {forward}`TauCeti.InfWord.min_le_of_isGreatest_common_prefix`: ultrametric inequality for longest
+  common initial segments of three words.
+* {forward}`TauCeti.InfWord.append_eq_append_iff`: two factorisations of one word differ by a common
   middle piece.
-* `TauCeti.InfWord.inv_take`, `TauCeti.InfWord.inv_drop`: inversion exchanges initial and final
-  segments, `(w.take β)⁻¹ = w⁻¹.drop (|w| - β)`.
-* `TauCeti.InfWord.letter_inv_succ_zero`, `TauCeti.InfWord.letter_inv_length`: the first and last
-  letters of `w⁻¹` are the inverses of the last and first letters of `w`.
-* `TauCeti.InfWord.isReduced_append_iff`: the criterion for a concatenation to be reduced.
-* `TauCeti.InfWord.isReduced_inv_append_iff`, `TauCeti.InfWord.isReduced_append_inv_iff`:
-  `u⁻¹ ++ v` (resp. `u ++ v⁻¹`) is reduced exactly when `u`, `v` are reduced and, when both are
-  nonempty, their first (resp. last) letters differ.
-* `TauCeti.InfWord.isReduced_inv`, `TauCeti.InfWord.IsReduced.take`,
-  `TauCeti.InfWord.IsReduced.drop`: inverses and segments of reduced words are reduced.
-* `TauCeti.InfWord.isReduced_ofFun_const`: the constant word `x^α` is reduced.
-* `TauCeti.InfWord.ofFun_const_append_ofFun_const`: `x^α x^β = x^(α + β)` for `α, β ≥ 0`.
+* {forward}`TauCeti.InfWord.inv_take`, {forward}`TauCeti.InfWord.inv_drop`: inversion exchanges
+  initial and final segments,
+  $`(\operatorname{take}(w, \beta))^{-1} = \operatorname{drop}(w^{-1}, |w| - \beta)`.
+* {forward}`TauCeti.InfWord.letter_inv_succ_zero`, {forward}`TauCeti.InfWord.letter_inv_length`: the
+  first and last letters of $`w^{-1}` are the inverses of the last and first letters of $`w`.
+* {forward}`TauCeti.InfWord.isReduced_append_iff`: the criterion for a concatenation to be reduced.
+* {forward}`TauCeti.InfWord.isReduced_inv_append_iff`,
+  {forward}`TauCeti.InfWord.isReduced_append_inv_iff`: $`u^{-1} ++ v` (resp. $`u ++ v^{-1}`) is
+  reduced exactly when $`u`, $`v` are reduced and, when both are nonempty, their first (resp. last)
+  letters differ.
+* {forward}`TauCeti.InfWord.isReduced_inv`, {forward}`TauCeti.InfWord.IsReduced.take`,
+  {forward}`TauCeti.InfWord.IsReduced.drop`: inverses and segments of reduced words are reduced.
+* {forward}`TauCeti.InfWord.isReduced_ofFun_const`: the constant word $`x^{\alpha}` is reduced.
+* {forward}`TauCeti.InfWord.ofFun_const_append_ofFun_const`:
+  $`x^{\alpha} x^{\beta} = x^{\alpha + \beta}` for $`\alpha, \beta \ge 0`.
 
 ## References
 
 * A. Myasnikov, V. Remeslennikov, D. Serbin, *Regular free length functions on Lyndon's free
-  `ℤ[t]`-group `F^{ℤ[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.1, Definition 3.1.
+  $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, Contemp. Math. 378 (2005), 37–77, §3.1, Definition
+  3.1.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), 325–455, §6.1.
 -/
@@ -110,18 +130,20 @@ public section
 
 namespace TauCeti
 
-/-- A *`Λ`-word* over `X`: a function `w : [1, α] → X^{±1}` on an interval of an ordered abelian
-group `Λ`, where `α ≥ 0` is the length of the word. The letters `X^{±1}` are represented by
-`X × Bool`, and the function by `letter : Λ → Option (X × Bool)`, which is `none` exactly outside
-the domain `{β | 0 < β ≤ α}`. -/
+/-- A _{lean}`Λ`-word_ over {lean}`X`: a function $`w : [1, \alpha] \to X^{\pm1}` on an interval of
+an ordered abelian group {lean}`Λ`, where $`\alpha \ge 0` is the length of the word. The letters
+$`X^{\pm1}` are represented by {lean}`X × Bool`, and the function by
+{forward (full := TauCeti.InfWord.letter)}`letter` : Λ → Option (X × Bool), which is {name}`none`
+exactly outside the domain $`\{\beta \mid 0 < \beta \le \alpha\}`. -/
 structure InfWord (Λ X : Type*) [Zero Λ] [Preorder Λ] where
-  /-- The length `|w|` of the word. -/
+  /-- The length $`|w|` of the word. -/
   length : Λ
-  /-- The letter at a position, which is `none` outside the domain `{β | 0 < β ≤ |w|}`. -/
+  /-- The letter at a position, which is {name}`none` outside the domain
+  $`\{\beta \mid 0 < \beta \le |w|\}`. -/
   letter : Λ → Option (X × Bool)
   /-- The length is nonnegative. -/
   length_nonneg : 0 ≤ length
-  /-- The letters are defined exactly at the positions `0 < β ≤ |w|`. -/
+  /-- The letters are defined exactly at the positions $`0 < \beta \le |w|`. -/
   isSome_letter (β : Λ) : (letter β).isSome ↔ 0 < β ∧ β ≤ length
 
 namespace InfWord
@@ -164,7 +186,7 @@ theorem ext (hlen : u.length = v.length)
   rfl
 
 variable (Λ X) in
-/-- The empty word `ε`, of length `0`. -/
+/-- The empty word $`\varepsilon`, of length $`0`. -/
 def empty : InfWord Λ X where
   length := 0
   letter _ := none
@@ -216,7 +238,8 @@ section LinearOrder
 
 variable [Zero Λ] [LinearOrder Λ]
 
-/-- The word of length `max α 0` with letter `f β` at each position `0 < β ≤ α`. -/
+/-- The word of length {lean}`max α 0` with letter $`f \beta` at each position
+$`0 < \beta \le \alpha`. -/
 def ofFun (α : Λ) (f : Λ → X × Bool) : InfWord Λ X where
   length := max α 0
   letter β := if 0 < β ∧ β ≤ α then some (f β) else none
@@ -253,12 +276,13 @@ theorem ofFun_max_zero (α : Λ) (f : Λ → X × Bool) : ofFun (max α 0) f = o
 theorem ofFun_zero_max (α : Λ) (f : Λ → X × Bool) : ofFun (max 0 α) f = ofFun α f := by
   rw [max_comm, ofFun_max_zero]
 
-/-- The word `ofFun α f` only depends on the values of `f` on its domain `{β | 0 < β ≤ α}`. -/
+/-- The word {lean}`ofFun α f` only depends on the values of {lean}`f` on its domain
+$`\{\beta \mid 0 < \beta \le \alpha\}`. -/
 theorem ofFun_congr {α : Λ} {f g : Λ → X × Bool} (h : ∀ β, 0 < β → β ≤ α → f β = g β) :
     ofFun α f = ofFun α g :=
   ext rfl fun _ _ _ => by simp +contextual [letter_ofFun, h]
 
-/-- The initial segment `w|_β` of a word: its restriction to the positions `≤ β`. -/
+/-- The initial segment $`w|_{\beta}` of a word: its restriction to the positions $`\le \beta`. -/
 def take (w : InfWord Λ X) (β : Λ) : InfWord Λ X where
   length := max 0 (min β w.length)
   letter γ := if γ ≤ β then w.letter γ else none
@@ -329,8 +353,8 @@ theorem take_eq_self_iff {w : InfWord Λ X} {β : Λ} :
 theorem take_ofFun (α β : Λ) (f : Λ → X × Bool) : (ofFun α f).take β = ofFun (min β α) f :=
   ext (by simp; grind) fun _ _ _ => by grind
 
-/-- Two words have the same initial segment `take β` exactly when they have the same letters at
-all positions `γ ≤ β`. -/
+/-- Two words have the same initial segment {name (full := TauCeti.InfWord.take)}`take` β exactly
+when they have the same letters at all positions $`\gamma \le \beta`. -/
 theorem take_eq_take_iff_forall_letter_eq {u v : InfWord Λ X} {β : Λ} :
     u.take β = v.take β ↔ ∀ γ ≤ β, u.letter γ = v.letter γ := by
   refine ⟨fun h γ hγ => by simpa [hγ] using congrArg (letter · γ) h, fun h => ?_⟩
@@ -340,9 +364,9 @@ theorem take_eq_take_iff_forall_letter_eq {u v : InfWord Λ X} {β : Λ} :
   · exact h γ hγ
   · rfl
 
-/-- Longest common initial segments satisfy the ultrametric inequality: if `δ₁`, `δ₂`, `δ₃` are the
-lengths of the longest common initial segments of `(u, v)`, `(v, w)`, `(u, w)`, then
-`min δ₁ δ₂ ≤ δ₃`. -/
+/-- Longest common initial segments satisfy the ultrametric inequality: if {lean}`δ₁`, {lean}`δ₂`,
+{lean}`δ₃` are the lengths of the longest common initial segments of $`(u, v)`, $`(v, w)`,
+$`(u, w)`, then {lean}`min δ₁ δ₂ ≤ δ₃`. -/
 theorem min_le_of_isGreatest_common_prefix {u v w : InfWord Λ X} {δ₁ δ₂ δ₃ : Λ}
     (h₁ : IsGreatest {β | 0 ≤ β ∧ β ≤ u.length ∧ β ≤ v.length ∧ u.take β = v.take β} δ₁)
     (h₂ : IsGreatest {β | 0 ≤ β ∧ β ≤ v.length ∧ β ≤ w.length ∧ v.take β = w.take β} δ₂)
@@ -362,8 +386,8 @@ section IsReduced
 
 variable [Zero Λ] [Preorder Λ] [SuccOrder Λ] {w : InfWord Λ X}
 
-/-- A word is *reduced* if no letter is followed by its inverse: `w(β + 1) ≠ w(β)⁻¹` for
-`1 ≤ β < |w|`, where `β + 1` is the successor `Order.succ β` of `β`. -/
+/-- A word is _reduced_ if no letter is followed by its inverse: $`w(\beta + 1) \ne w(\beta)^{-1}`
+for $`1 \le \beta < |w|`, where $`\beta + 1` is the successor {name}`Order.succ` β of $`\beta`. -/
 def IsReduced (w : InfWord Λ X) : Prop :=
   ∀ β, 0 < β → β < w.length → w.letter (Order.succ β) ≠ (w.letter β).map (Prod.map id not)
 
@@ -374,7 +398,7 @@ theorem isReduced_iff : w.IsReduced ↔ ∀ β, 0 < β → β < w.length →
 theorem isReduced_empty : (empty Λ X).IsReduced := fun _ h0 h => (h0.not_gt h).elim
 
 /-- When there is no largest element, as in a nontrivial discretely ordered abelian group, the
-domain of a word is the interval `[succ 0, |w|]`. -/
+domain of a word is the interval $`[\operatorname{succ}(0), |w|]`. -/
 theorem isSome_letter_iff_mem_Icc [NoMaxOrder Λ] {β : Λ} :
     (w.letter β).isSome ↔ β ∈ Set.Icc (Order.succ 0) w.length := by
   rw [isSome_letter, Set.mem_Icc, Order.succ_le_iff]
@@ -393,7 +417,8 @@ theorem isReduced_ofFun_iff {f : Λ → X × Bool} : (ofFun α f).IsReduced ↔
   · simp only [length_ofFun, hβ, false_imp_iff, iff_true]
     grind
 
-/-- The constant word `x^α`, with the letter `x` at every position of `[1, α]`, is reduced. -/
+/-- The constant word $`x^{\alpha}`, with the letter {lean}`x` at every position of $`[1, \alpha]`,
+is reduced. -/
 @[simp]
 theorem isReduced_ofFun_const (α : Λ) (x : X × Bool) : (ofFun α fun _ => x).IsReduced := by
   simp [isReduced_ofFun_iff, Prod.ext_iff]
@@ -404,8 +429,9 @@ theorem IsReduced.take (h : w.IsReduced) (β : Λ) : (w.take β).IsReduced := by
   rw [letter_take_of_le _ (Order.succ_le_of_lt hγβ), letter_take_of_le _ hγβ.le]
   exact h γ h0 hγw
 
-/-- Two words have the same initial segment `take (β + 1)` exactly when they have the same initial
-segment `take β` and the same letter at `β + 1`. -/
+/-- Two words have the same initial segment {name (full := TauCeti.InfWord.take)}`take` (β + 1)
+exactly when they have the same initial segment {name (full := TauCeti.InfWord.take)}`take` β and
+the same letter at $`\beta + 1`. -/
 theorem take_succ_eq_take_succ_iff {u v : InfWord Λ X} {β : Λ} :
     u.take (Order.succ β) = v.take (Order.succ β) ↔
       u.take β = v.take β ∧ u.letter (Order.succ β) = v.letter (Order.succ β) := by
@@ -501,19 +527,21 @@ theorem append_right_eq_self : u ++ v = u ↔ v = empty Λ X := by
 theorem self_eq_append_right : u = u ++ v ↔ v = empty Λ X :=
   eq_comm.trans append_right_eq_self
 
-/-- For `α, β ≥ 0` the concatenation `ofFun α f ++ ofFun β g` is the word of length `α + β` that
-reads `f` on `[1, α]` and `γ ↦ g (γ - α)` on `[α + 1, α + β]`. -/
+/-- For $`\alpha, \beta \ge 0` the concatenation {lean}`ofFun α f ++ ofFun β g` is the word of
+length $`\alpha + \beta` that reads {lean}`f` on $`[1, \alpha]` and
+$`\gamma \mapsto g (\gamma - \alpha)` on $`[\alpha + 1, \alpha + \beta]`. -/
 theorem ofFun_append_ofFun {α : Λ} (f g : Λ → X × Bool) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
     ofFun α f ++ ofFun β g = ofFun (α + β) fun γ => if γ ≤ α then f γ else g (γ - α) :=
   ext (by simp; grind) fun _ _ _ => by grind
 
-/-- The constant word `x^α x^β` is `x^(α + β)`. -/
+/-- The constant word $`x^{\alpha} x^{\beta}` is $`x^{\alpha + \beta}`. -/
 theorem ofFun_const_append_ofFun_const {α : Λ} (x : X × Bool) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
     (ofFun α fun _ => x) ++ ofFun β (fun _ => x) = ofFun (α + β) fun _ => x := by
   simp [ofFun_append_ofFun _ _ hα hβ]
 
-/-- The final segment of a word complementary to `w.take β`: for `0 ≤ β` the letter of `w.drop β`
-at a position `γ > 0` is the letter of `w` at `γ + β`, and `w.drop β = w` for `β ≤ 0`. -/
+/-- The final segment of a word complementary to {lean}`w.take β`: for $`0 \le \beta` the letter of
+{lean}`w.drop β` at a position $`\gamma > 0` is the letter of {lean}`w` at $`\gamma + \beta`, and
+{lean}`w.drop β = w` for $`\beta \le 0`. -/
 def drop (w : InfWord Λ X) (β : Λ) : InfWord Λ X where
   length := w.length - max 0 (min β w.length)
   letter γ := if 0 < γ then w.letter (γ + max 0 β) else none
@@ -537,8 +565,8 @@ theorem letter_drop_of_pos (w : InfWord Λ X) (β : Λ) {γ : Λ} (h : 0 < γ) :
     (w.drop β).letter γ = w.letter (γ + max 0 β) := by
   simp [letter_drop, h]
 
-/-- A word is the concatenation of its initial segment `w.take β` and the complementary final
-segment `w.drop β`. -/
+/-- A word is the concatenation of its initial segment {lean}`w.take β` and the complementary final
+segment {lean}`w.drop β`. -/
 @[simp]
 theorem take_append_drop (w : InfWord Λ X) (β : Λ) : w.take β ++ w.drop β = w := by
   refine ext (by simp) fun γ _ hγ => ?_
@@ -632,8 +660,8 @@ theorem take_append_length (u v : InfWord Λ X) : (u ++ v).take u.length = u := 
 theorem drop_append_length (u v : InfWord Λ X) : (u ++ v).drop u.length = v := by
   rw [drop_append_of_le_length _ le_rfl, drop_length, empty_append]
 
-/-- Two factorisations `a ++ b = c ++ d` of one word: the shorter of `a`, `c` is an initial
-segment of the longer one, and the difference is a common middle piece. -/
+/-- Two factorisations $`a ++ b = c ++ d` of one word: the shorter of {lean}`a`, {lean}`c` is an
+initial segment of the longer one, and the difference is a common middle piece. -/
 theorem append_eq_append_iff {a b c d : InfWord Λ X} : a ++ b = c ++ d ↔
     (∃ e, c = a ++ e ∧ b = e ++ d) ∨ ∃ e, a = c ++ e ∧ d = e ++ b := by
   have key {a b c d : InfWord Λ X} (h : a ++ b = c ++ d) (hl : a.length ≤ c.length) :
@@ -644,7 +672,7 @@ theorem append_eq_append_iff {a b c d : InfWord Λ X} : a ++ b = c ++ d ↔
   refine ⟨fun h => (le_total a.length c.length).imp (key h) (key h.symm), ?_⟩
   rintro (⟨e, rfl, rfl⟩ | ⟨e, rfl, rfl⟩) <;> simp
 
-/-- The concatenation of `n` copies of the word `u`. -/
+/-- The concatenation of $`n` copies of the word {lean}`u`. -/
 def npow (u : InfWord Λ X) : ℕ → InfWord Λ X
   | 0 => empty Λ X
   | n + 1 => npow u n ++ u
@@ -676,14 +704,14 @@ theorem length_npow (u : InfWord Λ X) (n : ℕ) : (u.npow n).length = n • u.l
 theorem npow_empty (n : ℕ) : (empty Λ X).npow n = empty Λ X := by
   induction n <;> simp [npow_succ, *]
 
-/-- A shorter power of `u` is an initial segment of a longer one. -/
+/-- A shorter power of {lean}`u` is an initial segment of a longer one. -/
 theorem take_npow_of_le {m n : ℕ} (hmn : m ≤ n) (hβ : β ≤ m • u.length) :
     (u.npow n).take β = (u.npow m).take β := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
   rw [npow_add, take_append_of_le_length _ (by simpa using hβ)]
 
-/-- A power of `u` has period `|u|`: its initial segment of length `|u| + β` is `u` followed by
-its initial segment of length `β`. -/
+/-- A power of {lean}`u` has period $`|u|`: its initial segment of length $`|u| + \beta` is
+{lean}`u` followed by its initial segment of length {lean}`β`. -/
 theorem take_npow_length_add {n : ℕ} (hβ : 0 ≤ β) (hn : u.length + β ≤ n • u.length) :
     (u.npow n).take (u.length + β) = u ++ (u.npow n).take β := by
   cases n with
@@ -701,8 +729,8 @@ section Discrete
 variable [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ] [SuccOrder Λ]
   {u v w : InfWord Λ X} {β : Λ}
 
-/-- The inverse of a word: `w⁻¹(β) = w(|w| + 1 - β)⁻¹`, where `|w| + 1` is the successor
-`Order.succ |w|` of the length. -/
+/-- The inverse of a word: $`w^{-1}(\beta) = w(|w| + 1 - \beta)^{-1}`, where $`|w| + 1` is the
+successor {name}`Order.succ` $`|w|` of the length. -/
 instance : Inv (InfWord Λ X) where
   inv w :=
     { length := w.length
@@ -719,13 +747,13 @@ instance : Inv (InfWord Λ X) where
 theorem letter_inv (w : InfWord Λ X) (β : Λ) :
     w⁻¹.letter β = (w.letter (Order.succ w.length - β)).map (Prod.map id not) := (rfl)
 
-/-- The first letter of `w⁻¹` is the inverse of the last letter of `w`. -/
+/-- The first letter of $`w^{-1}` is the inverse of the last letter of {lean}`w`. -/
 @[simp]
 theorem letter_inv_succ_zero (w : InfWord Λ X) :
     w⁻¹.letter (Order.succ 0) = (w.letter w.length).map (Prod.map id not) := by
   rw [letter_inv, Order.succ_eq_add_succ_zero w.length, add_sub_cancel_right]
 
-/-- The last letter of `w⁻¹` is the inverse of the first letter of `w`. -/
+/-- The last letter of $`w^{-1}` is the inverse of the first letter of {lean}`w`. -/
 @[simp]
 theorem letter_inv_length (w : InfWord Λ X) :
     w⁻¹.letter w.length = (w.letter (Order.succ 0)).map (Prod.map id not) := by
@@ -743,8 +771,8 @@ theorem inv_empty : (empty Λ X)⁻¹ = empty Λ X := by
 theorem inv_eq_empty_iff : w⁻¹ = empty Λ X ↔ w = empty Λ X := by
   simp [← length_eq_zero_iff]
 
-/-- The inverse of `ofFun α f` reads the inverses of the letters of `f` backwards:
-`(ofFun α f)⁻¹(γ) = f(α + 1 - γ)⁻¹`. -/
+/-- The inverse of {lean}`ofFun α f` reads the inverses of the letters of {lean}`f` backwards:
+$`(\operatorname{ofFun}(\alpha, f))^{-1}(\gamma) = f(\alpha + 1 - \gamma)^{-1}`. -/
 theorem inv_ofFun (α : Λ) (f : Λ → X × Bool) :
     (ofFun α f)⁻¹ = ofFun α fun γ => Prod.map id not (f (Order.succ α - γ)) :=
   ext (by simp) fun _ _ _ => by
@@ -760,8 +788,8 @@ theorem inv_append (u v : InfWord Λ X) : (u ++ v)⁻¹ = v⁻¹ ++ u⁻¹ := by
         Order.lt_succ_of_not_isMax, not_isMax_of_lt])
     | (congr 2; grind [Order.succ_eq_add_succ_zero])
 
-/-- Inversion turns the initial segment of length `β` into the final segment of `w⁻¹` of the same
-length. -/
+/-- Inversion turns the initial segment of length {lean}`β` into the final segment of $`w^{-1}` of
+the same length. -/
 theorem inv_take (w : InfWord Λ X) (β : Λ) : (w.take β)⁻¹ = w⁻¹.drop (w.length - β) := by
   refine ext (by simp; grind) fun γ h0 hγ => ?_
   simp only [length_inv, length_take] at hγ
@@ -771,8 +799,8 @@ theorem inv_take (w : InfWord Λ X) (β : Λ) : (w.take β)⁻¹ = w⁻¹.drop (
         Order.lt_succ_of_not_isMax, not_isMax_of_lt])
     | (congr 2; grind [Order.succ_eq_add_succ_zero])
 
-/-- Inversion turns the final segment `w.drop β` into the initial segment of `w⁻¹` of the same
-length. -/
+/-- Inversion turns the final segment {lean}`w.drop β` into the initial segment of $`w^{-1}` of the
+same length. -/
 theorem inv_drop (w : InfWord Λ X) (β : Λ) : (w.drop β)⁻¹ = w⁻¹.take (w.length - β) := by
   rw [inv_eq_iff_eq_inv, inv_take, inv_inv, length_inv, sub_sub_cancel]
 
@@ -817,8 +845,9 @@ theorem IsReduced.letter_succ_zero_ne_of_append (h : (u ++ v).IsReduced) (hu : 0
   rwa [Order.succ_eq_add_succ_zero, letter_append_length_add _ _ (Order.lt_succ_self_of_lt hu),
     letter_append_of_le _ le_rfl] at this
 
-/-- The concatenation `u ++ v` of two words is reduced, written `u ∘ v`, exactly when `u` and `v`
-are reduced and the last letter of `u` is not the inverse of the first letter of `v`. -/
+/-- The concatenation $`u ++ v` of two words is reduced, written $`u \circ v`, exactly when
+{lean}`u` and {lean}`v` are reduced and the last letter of {lean}`u` is not the inverse of the first
+letter of {lean}`v`. -/
 theorem isReduced_append_iff : (u ++ v).IsReduced ↔ u.IsReduced ∧ v.IsReduced ∧
     (0 < u.length → 0 < v.length →
       v.letter (Order.succ 0) ≠ (u.letter u.length).map (Prod.map id not)) := by
@@ -840,27 +869,27 @@ theorem isReduced_append_iff : (u ++ v).IsReduced ↔ u.IsReduced ∧ v.IsReduce
 theorem IsReduced.drop (h : w.IsReduced) (β : Λ) : (w.drop β).IsReduced :=
   IsReduced.right_of_append (u := w.take β) (by rwa [take_append_drop])
 
-/-- The concatenation `u⁻¹ ++ v` is reduced exactly when `u` and `v` are reduced and, if both are
-nonempty, their first letters differ. -/
+/-- The concatenation $`u^{-1} ++ v` is reduced exactly when {lean}`u` and {lean}`v` are reduced
+and, if both are nonempty, their first letters differ. -/
 theorem isReduced_inv_append_iff : (u⁻¹ ++ v).IsReduced ↔ u.IsReduced ∧ v.IsReduced ∧
     (0 < u.length → 0 < v.length → v.letter (Order.succ 0) ≠ u.letter (Order.succ 0)) := by
   simp [isReduced_append_iff, Prod.map_comp_map, Bool.involutive_not.comp_self]
 
-/-- The concatenation `u ++ v⁻¹` is reduced exactly when `u` and `v` are reduced and, if both are
-nonempty, their last letters differ. -/
+/-- The concatenation $`u ++ v^{-1}` is reduced exactly when {lean}`u` and {lean}`v` are reduced
+and, if both are nonempty, their last letters differ. -/
 theorem isReduced_append_inv_iff : (u ++ v⁻¹).IsReduced ↔ u.IsReduced ∧ v.IsReduced ∧
     (0 < u.length → 0 < v.length → v.letter v.length ≠ u.letter u.length) := by
   simp [isReduced_append_iff,
     (Option.map_injective (Function.injective_id.prodMap Bool.involutive_not.injective)).eq_iff]
 
-/-- `w⁻¹ ++ w` is reduced only for the empty word. -/
+/-- $`w^{-1} ++ w` is reduced only for the empty word. -/
 @[simp]
 theorem isReduced_inv_append_self_iff : (w⁻¹ ++ w).IsReduced ↔ w = empty Λ X := by
   refine ⟨fun h => not_not.1 fun hw => ?_, fun h => by simp [h]⟩
   have h0 := length_pos_iff.2 hw
   exact (isReduced_inv_append_iff.1 h).2.2 h0 h0 rfl
 
-/-- `w ++ w⁻¹` is reduced only for the empty word. -/
+/-- $`w ++ w^{-1}` is reduced only for the empty word. -/
 @[simp]
 theorem isReduced_append_inv_self_iff : (w ++ w⁻¹).IsReduced ↔ w = empty Λ X := by
   simpa [inv_eq_iff_eq_inv] using isReduced_inv_append_self_iff (w := w⁻¹)

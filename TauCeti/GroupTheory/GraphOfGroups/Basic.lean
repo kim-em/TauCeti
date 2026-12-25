@@ -9,42 +9,54 @@ public import TauCeti.Combinatorics.Graph.Serre.Basic
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs of groups
 
-A graph of groups `𝔸` over a Serre graph `Γ` attaches a group `A_v` to each vertex `v`, a group
-`A_e` to each dart `e` with `A_{rev e} = A_e`, and to each dart an injective homomorphism
-`ω_e : A_e →* A_{tgt e}`. The other boundary monomorphism of `e` is `α_e := ω_{rev e}`, into
-`A_{src e}`. Loops and parallel edges are allowed, and no finiteness is assumed.
+A graph of groups $`\mathbb{A}` over a Serre graph $`\Gamma` attaches a group $`A_v` to each vertex
+$`v`, a group $`A_e` to each dart $`e` with $`A_{\operatorname{rev}(e)} = A_e`, and to each dart an
+injective homomorphism $`\omega_e` from $`A_e` to $`A_{\operatorname{tgt}(e)}`. The other boundary
+monomorphism of $`e` is $`\alpha_e := \omega_{\operatorname{rev}(e)}`, into
+$`A_{\operatorname{src}(e)}`. Loops and parallel edges are allowed, and no finiteness is assumed.
 
 Graphs of groups are the data from which the fundamental group of a splitting and its Bass–Serre
-tree are built. The one-edge examples are `GraphOfGroups.segment`, the data of an amalgamated
-product `A ∗_C B`, and `GraphOfGroups.loop`, the data of an HNN extension.
+tree are built. The one-edge examples are
+{forward (full := TauCeti.GraphOfGroups.segment)}`GraphOfGroups.segment`, the data of an amalgamated
+product $`A *_C B`, and {forward (full := TauCeti.GraphOfGroups.loop)}`GraphOfGroups.loop`, the data
+of an HNN extension.
 
-The equality `A_{rev e} = A_e` is built in by indexing the edge groups by the geometric edges
-`SerreGraph.GeomEdge` of `Γ`. Only the monomorphisms `ω` are data, so `α` and `ω` cannot disagree
-across reversal: `α_rev_apply` and `ω_rev_apply` identify `α_{rev e}` with `ω_e` and `ω_{rev e}`
-with `α_e`. Since `rev (rev e)` and `e` are only propositionally equal, these identifications go
-through Mathlib's `MulEquiv.cast` along equalities of indices.
+The equality $`A_{\operatorname{rev}(e)} = A_e` is built in by indexing the edge groups by the
+geometric edges {name (full := TauCeti.SerreGraph.GeomEdge)}`SerreGraph.GeomEdge` of $`\Gamma`. Only
+the monomorphisms {forward (full := TauCeti.GraphOfGroups.ω)}`ω` are data, so
+{forward (full := TauCeti.GraphOfGroups.α)}`α` and {forward (full := TauCeti.GraphOfGroups.ω)}`ω`
+cannot disagree across reversal: {forward (full := TauCeti.GraphOfGroups.α_rev_apply)}`α_rev_apply`
+and {forward (full := TauCeti.GraphOfGroups.ω_rev_apply)}`ω_rev_apply` identify
+$`\alpha_{\operatorname{rev}(e)}` with $`\omega_e` and $`\omega_{\operatorname{rev}(e)}` with
+$`\alpha_e`. Since $`\operatorname{rev}(\operatorname{rev}(e))` and $`e` are only propositionally
+equal, these identifications go through Mathlib's {name}`MulEquiv.cast` along equalities of indices.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups`: a graph of groups over a Serre graph.
-* `TauCeti.GraphOfGroups.α`: the boundary monomorphism `α_e : A_e →* A_{src e}`.
-* `TauCeti.GraphOfGroups.αArrow`, `TauCeti.GraphOfGroups.ωArrow`: the boundary monomorphisms of
-  a dart `e : a ⟶ b` of the quiver of `Γ`, with values in `A_a` and `A_b`.
-* `TauCeti.GraphOfGroups.segment`: the graph of groups of an amalgamated product.
-* `TauCeti.GraphOfGroups.coprod`: the segment graph of groups of a free product `A ∗ B`.
-* `TauCeti.GraphOfGroups.loop`: the graph of groups of an HNN extension.
-* `TauCeti.GraphOfGroups.trivial`: the graph of groups with trivial vertex and edge groups.
-* `TauCeti.GraphOfGroups.restrict`: the restriction of a graph of groups to the subgraph spanned
-  by a reversal-closed set of darts, with all vertices of the graph.
+* {forward}`TauCeti.GraphOfGroups`: a graph of groups over a Serre graph.
+* {forward}`TauCeti.GraphOfGroups.α`: the boundary monomorphism $`\alpha_e` from $`A_e` to
+  $`A_{\operatorname{src}(e)}`.
+* {forward}`TauCeti.GraphOfGroups.αArrow`, {forward}`TauCeti.GraphOfGroups.ωArrow`: the boundary
+  monomorphisms of a dart $`e : a \longrightarrow b` of the quiver of $`\Gamma`, with values in
+  $`A_a` and $`A_b`.
+* {forward}`TauCeti.GraphOfGroups.segment`: the graph of groups of an amalgamated product.
+* {forward}`TauCeti.GraphOfGroups.coprod`: the segment graph of groups of a free product $`A * B`.
+* {forward}`TauCeti.GraphOfGroups.loop`: the graph of groups of an HNN extension.
+* {forward}`TauCeti.GraphOfGroups.trivial`: the graph of groups with trivial vertex and edge groups.
+* {forward}`TauCeti.GraphOfGroups.restrict`: the restriction of a graph of groups to the subgraph
+  spanned by a reversal-closed set of darts, with all vertices of the graph.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §4.4, Definition 8, and §5.1.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J.-P. Serre, _Trees_, Chapter I, §4.4, Definition 8, and §5.1.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Convention 2.1.
 -/
 
@@ -54,20 +66,21 @@ universe u v w x
 
 namespace TauCeti
 
-/-- A graph of groups over a Serre graph `Γ`: a group `A_v` for each vertex, a group `A_e` for
-each geometric edge, shared by a dart and its reverse, and for each dart `e` an injective
-homomorphism `ω_e : A_e →* A_{tgt e}`. -/
+/-- A graph of groups over a Serre graph {lean}`Γ`: a group $`A_v` for each vertex, a group $`A_e`
+for each geometric edge, shared by a dart and its reverse, and for each dart $`e` an injective
+homomorphism $`\omega_e` from $`A_e` to $`A_{\operatorname{tgt}(e)}`. -/
 structure GraphOfGroups (Γ : SerreGraph.{u, v}) where
-  /-- The vertex group `A_v`. -/
+  /-- The vertex group $`A_v`. -/
   vertexGroup : Γ.V → Type w
   /-- The group structure on the vertex groups. -/
   [instGroupVertexGroup : ∀ a, Group (vertexGroup a)]
-  /-- The edge group of a geometric edge; a dart `e` has edge group
-  `edgeGroup (Γ.toGeomEdge e)`. -/
+  /-- The edge group of a geometric edge; a dart $`e` has edge group
+  $`\operatorname{edgeGroup}(\operatorname{toGeomEdge}_\Gamma(e))`. -/
   edgeGroup : Γ.GeomEdge → Type x
   /-- The group structure on the edge groups. -/
   [instGroupEdgeGroup : ∀ y, Group (edgeGroup y)]
-  /-- The boundary monomorphism `ω_e : A_e →* A_{tgt e}` of a dart. -/
+  /-- The boundary monomorphism $`\omega_e` from $`A_e` to $`A_{\operatorname{tgt}(e)}` of a dart.
+-/
   ω : ∀ e : Γ.E, edgeGroup (Γ.toGeomEdge e) →* vertexGroup (Γ.tgt e)
   /-- The boundary maps are injective. -/
   ω_injective : ∀ e, Function.Injective (ω e)
@@ -78,8 +91,10 @@ attribute [instance] instGroupVertexGroup instGroupEdgeGroup
 
 variable {Γ : SerreGraph.{u, v}} (𝔸 : GraphOfGroups.{u, v, w, x} Γ)
 
-/-- The boundary monomorphism `α_e : A_e →* A_{src e}` of a dart: the map `ω_{rev e}`, read
-through the identification `A_{rev e} = A_e` and `tgt (rev e) = src e`. -/
+/-- The boundary monomorphism $`\alpha_e` from $`A_e` to $`A_{\operatorname{src}(e)}` of a dart: the
+map $`\omega_{\operatorname{rev}(e)}`, read through the identification
+$`A_{\operatorname{rev}(e)} = A_e` and
+$`\operatorname{tgt}(\operatorname{rev}(e)) = \operatorname{src}(e)`. -/
 def α (e : Γ.E) : 𝔸.edgeGroup (Γ.toGeomEdge e) →* 𝔸.vertexGroup (Γ.src e) :=
   ((MulEquiv.cast (M := 𝔸.vertexGroup) (Γ.tgt_rev e)).toMonoidHom.comp (𝔸.ω (Γ.rev e))).comp
     (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e).symm).toMonoidHom
@@ -93,7 +108,8 @@ theorem α_injective (e : Γ.E) : Function.Injective (𝔸.α e) := by
   intro c c' h
   simpa only [α_apply, EmbeddingLike.apply_eq_iff_eq, (𝔸.ω_injective _).eq_iff] using h
 
-/-- The map `α` of a reversed dart is `ω` of the dart: `α_{rev e} = ω_e`. -/
+/-- The map {name}`α` of a reversed dart is {name}`ω` of the dart:
+$`\alpha_{\operatorname{rev}(e)} = \omega_e`. -/
 @[simp] theorem α_rev_apply (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge (Γ.rev e))) :
     𝔸.α (Γ.rev e) c = 𝔸.ω e (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e) c) := by
   -- `α (rev e)` is defined through `ω (rev (rev e))`; transport along `rev (rev e) = e`.
@@ -107,14 +123,15 @@ theorem α_injective (e : Γ.E) : Function.Injective (𝔸.α e) := by
   exact (cast_heq _ _).trans
     (key _ (Γ.rev_rev e) _ _ ((cast_heq _ _).trans (cast_heq _ _).symm))
 
-/-- The map `ω` of a reversed dart is `α` of the dart: `ω_{rev e} = α_e`. -/
+/-- The map {name}`ω` of a reversed dart is {name}`α` of the dart:
+$`\omega_{\operatorname{rev}(e)} = \alpha_e`. -/
 @[simp] theorem ω_rev_apply (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge (Γ.rev e))) :
     𝔸.ω (Γ.rev e) c = MulEquiv.cast (M := 𝔸.vertexGroup) (Γ.tgt_rev e).symm
       (𝔸.α e (MulEquiv.cast (M := 𝔸.edgeGroup) (Γ.toGeomEdge_rev e) c)) := by
   simp only [α_apply, MulEquiv.cast_apply, cast_cast, cast_eq]
 
-/-- `α` of a dart `e'` equal to the reverse of `e` is `ω` of `e`, read through the identifications
-of the edge groups and of the vertex groups. -/
+/-- {name}`α` of a dart {lean}`e'` equal to the reverse of {lean}`e` is {name}`ω` of {lean}`e`, read
+through the identifications of the edge groups and of the vertex groups. -/
 theorem cast_α_eq_ω {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.src e' = Γ.tgt e)
     (h₂ : Γ.toGeomEdge e = Γ.toGeomEdge e') (d : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := 𝔸.vertexGroup) h₁ (𝔸.α e' (MulEquiv.cast (M := 𝔸.edgeGroup) h₂ d)) =
@@ -125,8 +142,8 @@ theorem cast_α_eq_ω {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.src e' = Γ.
   -- What remains is a transport from `A_{o(e⁻¹)}` to `A_{t(e)}`, the same group by definition.
   rfl
 
-/-- `ω` of a dart `e'` equal to the reverse of `e` is `α` of `e`, read through the identifications
-of the edge groups and of the vertex groups. -/
+/-- {name}`ω` of a dart {lean}`e'` equal to the reverse of {lean}`e` is {name}`α` of {lean}`e`, read
+through the identifications of the edge groups and of the vertex groups. -/
 theorem cast_ω_eq_α {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.tgt e' = Γ.src e)
     (h₂ : Γ.toGeomEdge e = Γ.toGeomEdge e') (d : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := 𝔸.vertexGroup) h₁ (𝔸.ω e' (MulEquiv.cast (M := 𝔸.edgeGroup) h₂ d)) =
@@ -135,7 +152,7 @@ theorem cast_ω_eq_α {e e' : Γ.E} (he : e' = Γ.rev e) (h₁ : Γ.tgt e' = Γ.
   rw [ω_rev_apply]
   simp only [MulEquiv.cast_apply, cast_cast, cast_eq]
 
-/-- `α` commutes with transport along an equality of darts `e = e'`, read through the
+/-- {name}`α` commutes with transport along an equality of darts $`e = e'`, read through the
 identifications of the edge groups and of the vertex groups at the sources. -/
 theorem cast_α {e e' : Γ.E} (h : e = e') (d : 𝔸.edgeGroup (Γ.toGeomEdge e)) :
     MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) h (𝔸.α e d) =
@@ -147,13 +164,15 @@ section Arrow
 
 variable {a b : Γ.V}
 
-/-- The boundary monomorphism `α_e : A_e →* A_a` of a dart `e : a ⟶ b` of the quiver of `Γ`:
-the map `α` of the underlying dart, read in `A_a` through `src e = a`. -/
+/-- The boundary monomorphism $`\alpha_e` from $`A_e` to $`A_a` of a dart $`e : a \longrightarrow b`
+of the quiver of {lean}`Γ`: the map {name}`α` of the underlying dart, read in $`A_a` through
+$`\operatorname{src}(e) = a`. -/
 def αArrow (e : a ⟶ b) : 𝔸.edgeGroup (Γ.toGeomEdge e.val) →* 𝔸.vertexGroup a :=
   (MulEquiv.cast (M := 𝔸.vertexGroup) e.property.1).toMonoidHom.comp (𝔸.α e.val)
 
-/-- The boundary monomorphism `ω_e : A_e →* A_b` of a dart `e : a ⟶ b` of the quiver of `Γ`:
-the map `ω` of the underlying dart, read in `A_b` through `tgt e = b`. -/
+/-- The boundary monomorphism $`\omega_e` from $`A_e` to $`A_b` of a dart $`e : a \longrightarrow b`
+of the quiver of {lean}`Γ`: the map {name}`ω` of the underlying dart, read in $`A_b` through
+$`\operatorname{tgt}(e) = b`. -/
 def ωArrow (e : a ⟶ b) : 𝔸.edgeGroup (Γ.toGeomEdge e.val) →* 𝔸.vertexGroup b :=
   (MulEquiv.cast (M := 𝔸.vertexGroup) e.property.2).toMonoidHom.comp (𝔸.ω e.val)
 
@@ -177,7 +196,8 @@ theorem αArrow_injective (e : a ⟶ b) : Function.Injective (𝔸.αArrow e) :=
 theorem ωArrow_injective (e : a ⟶ b) : Function.Injective (𝔸.ωArrow e) :=
   (MulEquiv.cast (M := 𝔸.vertexGroup) e.property.2).injective.comp (𝔸.ω_injective e.val)
 
-/-- The map `α` of an arrow `e'` whose dart is the reverse of the dart of `e` is `ω_e`. -/
+/-- The map {name}`α` of an arrow {lean}`e'` whose dart is the reverse of the dart of {lean}`e` is
+$`\omega_e`. -/
 private theorem αArrow_eq_ωArrow_of_val_eq_rev (e' : b ⟶ a) (e : a ⟶ b) (h : e'.val = Γ.rev e.val)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge e'.val)) :
     𝔸.αArrow e' c =
@@ -191,14 +211,14 @@ private theorem αArrow_eq_ωArrow_of_val_eq_rev (e' : b ⟶ a) (e : a ⟶ b) (h
   -- `α_rev_apply` relies on the same definitional equality.
   rfl
 
-/-- The map `α` of a reversed dart is `ω` of the dart. -/
+/-- The map {name}`α` of a reversed dart is {name}`ω` of the dart. -/
 theorem αArrow_reverse_apply (e : a ⟶ b)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge (Quiver.reverse e).val)) :
     𝔸.αArrow (Quiver.reverse e) c =
       𝔸.ωArrow e (MulEquiv.cast (M := 𝔸.edgeGroup) (by simp) c) :=
   𝔸.αArrow_eq_ωArrow_of_val_eq_rev _ e (Γ.reverse_val e) c
 
-/-- The map `ω` of a reversed dart is `α` of the dart. -/
+/-- The map {name}`ω` of a reversed dart is {name}`α` of the dart. -/
 theorem ωArrow_reverse_apply (e : a ⟶ b)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge (Quiver.reverse e).val)) :
     𝔸.ωArrow (Quiver.reverse e) c =
@@ -206,8 +226,9 @@ theorem ωArrow_reverse_apply (e : a ⟶ b)
   rw [𝔸.αArrow_eq_ωArrow_of_val_eq_rev e (Quiver.reverse e) (by simp)]
   simp only [MulEquiv.cast_apply, cast_cast, cast_eq]
 
-/-- An edge group element `c` of a dart `e`, read as an element `c'` of the edge group of
-`rev e`: `α_{rev e}(c') = ω_e(c)` and `ω_{rev e}(c') = α_e(c)`. -/
+/-- An edge group element {lean}`c` of a dart {lean}`e`, read as an element $`c'` of the edge group
+of $`\operatorname{rev}(e)`: $`\alpha_{\operatorname{rev}(e)}(c') = \omega_e(c)` and
+$`\omega_{\operatorname{rev}(e)}(c') = \alpha_e(c)`. -/
 theorem exists_αArrow_reverse_eq_and_ωArrow_reverse_eq (e : a ⟶ b)
     (c : 𝔸.edgeGroup (Γ.toGeomEdge e.val)) :
     ∃ c' : 𝔸.edgeGroup (Γ.toGeomEdge (Quiver.reverse e).val),
@@ -234,39 +255,40 @@ theorem exists_αArrow_reverse_eq_and_ωArrow_reverse_eq (e : a ⟶ b)
 @[simp] theorem range_ωArrow_dart (e : Γ.E) : (𝔸.ωArrow (Γ.dart e)).range = (𝔸.ω e).range := by
   rw [Γ.dart_def, ωArrow_mk]
 
-/-- At a vertex where a dart `e'` is followed by its reverse `e`, the image of `ω_{e'}` is the
-image of `α_e`. -/
+/-- At a vertex where a dart {lean}`e'` is followed by its reverse {lean}`e`, the image of
+$`\omega_{e'}` is the image of $`\alpha_e`. -/
 theorem range_ωArrow_eq_range_αArrow {c : Γ.V} (e' : a ⟶ b) (e : b ⟶ c) (h : e'.val = Γ.rev e.val) :
     (𝔸.ωArrow e').range = (𝔸.αArrow e).range := by
   obtain rfl := Γ.src_eq_tgt_of_val_eq_rev h
   obtain rfl := Γ.eq_reverse_of_val_eq_rev h
   exact 𝔸.range_ωArrow_reverse e
 
-/-- A dart with trivial edge group has trivial `α`-image. -/
+/-- A dart with trivial edge group has trivial {name}`α`-image. -/
 @[simp] theorem range_α_eq_bot_of_subsingleton (e : Γ.E)
     [Subsingleton (𝔸.edgeGroup (Γ.toGeomEdge e))] : (𝔸.α e).range = ⊥ :=
   MonoidHom.range_eq_bot_iff.mpr (Subsingleton.elim _ _)
 
-/-- A dart with trivial edge group has trivial `ω`-image. -/
+/-- A dart with trivial edge group has trivial {name}`ω`-image. -/
 @[simp] theorem range_ω_eq_bot_of_subsingleton (e : Γ.E)
     [Subsingleton (𝔸.edgeGroup (Γ.toGeomEdge e))] : (𝔸.ω e).range = ⊥ :=
   MonoidHom.range_eq_bot_iff.mpr (Subsingleton.elim _ _)
 
-/-- An arrow with trivial edge group has trivial `αArrow`-image. -/
+/-- An arrow with trivial edge group has trivial {name}`αArrow`-image. -/
 @[simp] theorem range_αArrow_eq_bot_of_subsingleton (e : a ⟶ b)
     [Subsingleton (𝔸.edgeGroup (Γ.toGeomEdge e.val))] : (𝔸.αArrow e).range = ⊥ :=
   MonoidHom.range_eq_bot_iff.mpr (Subsingleton.elim _ _)
 
-/-- An arrow with trivial edge group has trivial `ωArrow`-image. -/
+/-- An arrow with trivial edge group has trivial {name}`ωArrow`-image. -/
 @[simp] theorem range_ωArrow_eq_bot_of_subsingleton (e : a ⟶ b)
     [Subsingleton (𝔸.edgeGroup (Γ.toGeomEdge e.val))] : (𝔸.ωArrow e).range = ⊥ :=
   MonoidHom.range_eq_bot_iff.mpr (Subsingleton.elim _ _)
 
 end Arrow
 
-/-- The graph of groups of an amalgamated product `A ∗_C B`: the segment with vertex groups `A`
-at `false` and `B` at `true`, edge group `C`, and monomorphisms `f : C →* A` and `g : C →* B`.
-The dart `false`, from the vertex of `A` to the vertex of `B`, has `α = f` and `ω = g`. -/
+/-- The graph of groups of an amalgamated product $`A *_C B`: the segment with vertex groups
+{lean}`A` at {name}`false` and {lean}`B` at {name}`true`, edge group {lean}`C`, and monomorphisms
+{lean}`f : C →* A` and {lean}`g : C →* B`. The dart {name}`false`, from the vertex of {lean}`A` to
+the vertex of {lean}`B`, has $`\alpha = f` and $`\omega = g`. -/
 @[expose] def segment {A B : Type w} {C : Type x} [instA : Group A] [instB : Group B] [Group C]
     (f : C →* A) (g : C →* B) (hf : Function.Injective f) (hg : Function.Injective g) :
     GraphOfGroups.{0, 0, w, x} SerreGraph.segment where
@@ -302,15 +324,16 @@ instance [Subsingleton C] (y : SerreGraph.segment.GeomEdge) :
 
 end segment
 
-/-- The one-edge graph of groups of a free product `A ∗ B`: the segment with vertex groups `A` at
-`false` and `B` at `true` and trivial edge group `PUnit`. -/
+/-- The one-edge graph of groups of a free product $`A * B`: the segment with vertex groups
+{lean}`A` at {name}`false` and {lean}`B` at {name}`true` and trivial edge group {name}`PUnit`. -/
 abbrev coprod (A B : Type w) [Group A] [Group B] :
     GraphOfGroups.{0, 0, w, 0} SerreGraph.segment :=
   segment (1 : PUnit →* A) (1 : PUnit →* B) (Function.injective_of_subsingleton _)
     (Function.injective_of_subsingleton _)
 
-/-- The graph of groups of an HNN extension: one vertex with group `G`, one loop with edge
-group `C`, and monomorphisms `f g : C →* G`. The dart `((), true)` has `α = f` and `ω = g`. -/
+/-- The graph of groups of an HNN extension: one vertex with group {lean}`G`, one loop with edge
+group {lean}`C`, and monomorphisms {lean}`f` and {lean}`g` from {lean}`C` to {lean}`G`. The dart
+{lean}`((), true)` has $`\alpha = f` and $`\omega = g`. -/
 @[expose] def loop {G : Type w} {C : Type x} [Group G] [Group C] (f g : C →* G)
     (hf : Function.Injective f) (hg : Function.Injective g) :
     GraphOfGroups.{0, 0, w, x} (SerreGraph.rose Unit) where
@@ -345,7 +368,7 @@ instance [Subsingleton C] (y : (SerreGraph.rose Unit).GeomEdge) :
 
 end loop
 
-/-- The graph of groups on `Γ` all of whose vertex and edge groups are trivial. -/
+/-- The graph of groups on {lean}`Γ` all of whose vertex and edge groups are trivial. -/
 def trivial (Γ : SerreGraph.{u, v}) : GraphOfGroups.{u, v, 0, 0} Γ where
   vertexGroup _ := PUnit
   edgeGroup _ := PUnit
@@ -362,11 +385,12 @@ section restrict
 
 variable (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S)
 
-/-- The restriction of a graph of groups `𝔸` over `Γ` to the subgraph `Γ.restrict S hS`, which has
-all vertices of `Γ` and the darts of a reversal-closed set `S`: the vertex groups are those of `𝔸`,
-and a dart of `S` keeps its edge group and its boundary monomorphism `ω_e`. The body is exposed and
-unfolds at instance transparency, so that an element of a vertex group of `𝔸` is accepted as an
-element of the corresponding vertex group of the restriction by rewriting and simplification. -/
+/-- The restriction of a graph of groups {lean}`𝔸` over {lean}`Γ` to the subgraph
+{lean}`Γ.restrict S hS`, which has all vertices of {lean}`Γ` and the darts of a reversal-closed set
+{lean}`S`: the vertex groups are those of {lean}`𝔸`, and a dart of {lean}`S` keeps its edge group
+and its boundary monomorphism $`\omega_e`. The body is exposed and unfolds at instance transparency,
+so that an element of a vertex group of {lean}`𝔸` is accepted as an element of the corresponding
+vertex group of the restriction by rewriting and simplification. -/
 @[expose, instance_reducible] def restrict : GraphOfGroups.{u, v, w, x} (Γ.restrict S hS) where
   vertexGroup := 𝔸.vertexGroup
   edgeGroup y := 𝔸.edgeGroup
@@ -376,8 +400,8 @@ element of the corresponding vertex group of the restriction by rewriting and si
     (MulEquiv.cast (M := 𝔸.edgeGroup) (SerreGraph.GeomEdge.lift_toGeomEdge _ _ _ e)).toMonoidHom
   ω_injective e := (𝔸.ω_injective e.val).comp (MulEquiv.injective _)
 
-/-- The boundary monomorphism `ω_e` of a dart of the restriction is `ω_e` of `𝔸`, read through the
-identification of the edge groups. -/
+/-- The boundary monomorphism $`\omega_e` of a dart of the restriction is $`\omega_e` of {lean}`𝔸`,
+read through the identification of the edge groups. -/
 @[simp] theorem restrict_ω_apply (e : (Γ.restrict S hS).E)
     (c : (𝔸.restrict S hS).edgeGroup ((Γ.restrict S hS).toGeomEdge e)) :
     (𝔸.restrict S hS).ω e c =
@@ -385,8 +409,8 @@ identification of the edge groups. -/
           :=
   (rfl)
 
-/-- The boundary monomorphism `α_e` of a dart of the restriction is `α_e` of `𝔸`, read through the
-identification of the edge groups. -/
+/-- The boundary monomorphism $`\alpha_e` of a dart of the restriction is $`\alpha_e` of {lean}`𝔸`,
+read through the identification of the edge groups. -/
 @[simp] theorem restrict_α_apply (e : (Γ.restrict S hS).E)
     (c : (𝔸.restrict S hS).edgeGroup ((Γ.restrict S hS).toGeomEdge e)) :
     (𝔸.restrict S hS).α e c =

@@ -6,49 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated extensions of centralizers
 
-An *iterated extension of centralizers* (ICE) over a group `F` is a finite chain
-`F = G₀ < G₁ < ⋯ < Gₘ` in which every `Gᵢ₊₁ = Gᵢ(uᵢ, ℤ^{nᵢ})` is an admissible extension of a
-centralizer of `Gᵢ`: `uᵢ` is not a proper power and `nᵢ > 0`. The chain comes with the coefficient
-inclusion `F →* Gₘ`, the composite of the inclusions of the successive steps.
+An _iterated extension of centralizers_ (ICE) over a group $`F` is a finite chain
+$`F = G_0 < G_1 < \cdots < G_m` in which every $`G_{i+1} = G_i(u_i, \mathbb{Z}^{n_i})` is an
+admissible extension of a centralizer of $`G_i`: $`u_i` is not a proper power and $`n_i > 0`. The
+chain comes with the coefficient inclusion a monoid homomorphism from $`F` to $`G_m`, the composite
+of the inclusions of the successive steps.
 
-Over a nonabelian free group `F` of finite rank, ICE groups are the model fully residually free
-groups. Each of them is `F`-discriminated by `F`, and conversely, by a theorem of Kharlampovich and
-Myasnikov which is not proved here, every finitely generated fully residually free group embeds in
-one of them. This file sets up the chains over an arbitrary base group and proves the structural
+Over a nonabelian free group $`F` of finite rank, ICE groups are the model fully residually free
+groups. Each of them is $`F`-discriminated by $`F`, and conversely, by a theorem of Kharlampovich
+and Myasnikov which is not proved here, every finitely generated fully residually free group embeds
+in one of them. This file sets up the chains over an arbitrary base group and proves the structural
 facts that do not depend on the base. The coefficient inclusion is injective, and it is surjective
 exactly for the empty chain, because every step is strict. It has a retraction. Chains can be
 concatenated, and over a finitely generated base every ICE group is finitely generated.
 
-Over a fully residually free base `F`, such as a free group, every ICE group is discriminated by
-`F` over `F`, hence fully residually free. This follows by induction along the chain: each step
-`Gᵢ₊₁ = Gᵢ(uᵢ, ℤ^{nᵢ})` is discriminated by `Gᵢ`, because `Gᵢ` is fully residually free, so CSA with
-the big powers property (`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`), and
-discriminations compose.
+Over a fully residually free base $`F`, such as a free group, every ICE group is discriminated by
+$`F` over $`F`, hence fully residually free. This follows by induction along the chain: each step
+$`G_{i+1} = G_i(u_i, \mathbb{Z}^{n_i})` is discriminated by $`G_i`, because $`G_i` is fully
+residually free, so CSA with the big powers property
+({name}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`), and discriminations compose.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.ICE F G ι`: a chain of admissible extensions of centralizers from `F` to `G`,
-  with coefficient inclusion `ι : F →* G`.
-* `TauCeti.LimitGroup.ICE.single`: the one-step chain of an admissible extension of a centralizer.
-* `TauCeti.LimitGroup.ICE.length`: the number of steps of a chain.
-* `TauCeti.LimitGroup.ICE.append`: concatenation of a chain from `F` to `G` with one from `G` to
-  `K`.
+* {forward}`TauCeti.LimitGroup.ICE`, applied to $`F`, $`G` and $`\iota`: a chain of admissible
+  extensions of centralizers from $`F` to $`G`, with coefficient inclusion a monoid homomorphism
+  $`\iota` from $`F` to $`G`.
+* {forward}`TauCeti.LimitGroup.ICE.single`: the one-step chain of an admissible extension of a
+  centralizer.
+* {forward}`TauCeti.LimitGroup.ICE.length`: the number of steps of a chain.
+* {forward}`TauCeti.LimitGroup.ICE.append`: concatenation of a chain from $`F` to $`G` with one from
+  $`G` to $`K`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.ICE.injective`: the coefficient inclusion of a chain is injective.
-* `TauCeti.LimitGroup.ICE.range_eq_top_iff`: the coefficient inclusion is surjective exactly when
-  the chain is empty.
-* `TauCeti.LimitGroup.ICE.exists_retraction`: every ICE group over `F` retracts onto `F`.
-* `TauCeti.LimitGroup.ICE.fg`: ICE groups over a finitely generated group are finitely generated.
-* `TauCeti.LimitGroup.ICE.isDiscriminatedBy`: over a fully residually free group `F`, every ICE
-  group is discriminated by `F` over `F`.
-* `TauCeti.LimitGroup.ICE.isFullyResiduallyFree`: ICE groups over a fully residually free group are
-  fully residually free.
+* {forward}`TauCeti.LimitGroup.ICE.injective`: the coefficient inclusion of a chain is injective.
+* {forward}`TauCeti.LimitGroup.ICE.range_eq_top_iff`: the coefficient inclusion is surjective
+  exactly when the chain is empty.
+* {forward}`TauCeti.LimitGroup.ICE.exists_retraction`: every ICE group over $`F` retracts onto $`F`.
+* {forward}`TauCeti.LimitGroup.ICE.fg`: ICE groups over a finitely generated group are finitely
+  generated.
+* {forward}`TauCeti.LimitGroup.ICE.isDiscriminatedBy`: over a fully residually free group $`F`,
+  every ICE group is discriminated by $`F` over $`F`.
+* {forward}`TauCeti.LimitGroup.ICE.isFullyResiduallyFree`: ICE groups over a fully residually free
+  group are fully residually free.
 
 ## References
 
@@ -57,7 +64,7 @@ discriminations compose.
   (1998), §0.
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Subgroups of fully residually free
   groups: algorithmic problems*, Contemp. Math. 360 (2004), §5.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
 -/
 
@@ -67,12 +74,13 @@ universe u
 
 namespace TauCeti.LimitGroup
 
-/-- An *iterated extension of centralizers* (ICE) over `F`: a finite chain
-`F = G₀ < G₁ < ⋯ < Gₘ = G` with `Gᵢ₊₁ = Gᵢ(uᵢ, ℤ^{nᵢ})` an admissible extension of a centralizer
-of `Gᵢ` (`IsAdmissibleCentralizerStep uᵢ nᵢ`), together with the coefficient inclusion
-`ι : F →* G`. -/
+/-- An _iterated extension of centralizers_ (ICE) over {lean}`F`: a finite chain
+$`F = G_0 < G_1 < \cdots < G_m = G` with $`G_{i+1} = G_i(u_i, \mathbb{Z}^{n_i})` an admissible
+extension of a centralizer of $`G_i` ($`u_i` and $`n_i` satisfy
+{name}`IsAdmissibleCentralizerStep`), together with the coefficient inclusion a monoid homomorphism
+$`\iota` from $`F` to $`G`. -/
 inductive ICE (F : Type u) [Group F] : (G : Type u) → [Group G] → (F →* G) → Type (u + 1)
-  /-- The empty chain: `F` over itself. -/
+  /-- The empty chain: {lean}`F` over itself. -/
   | refl : ICE F F (MonoidHom.id F)
   /-- Extend the top of a chain by an admissible extension of a centralizer. -/
   | step {G : Type u} [Group G] {ι : F →* G} (c : ICE F G ι) {r : G} {n : ℕ}
@@ -85,7 +93,7 @@ variable {F G K : Type u} [Group F] [Group G] [Group K] {ι : F →* G}
 
 /-- The chain consisting of a single admissible extension of a centralizer. For instance, over a
 free group the extension of the centralizer of a basis element is admissible in every positive
-rank (`isAdmissibleCentralizerStep_freeGroup_of`). -/
+rank ({name}`isAdmissibleCentralizerStep_freeGroup_of`). -/
 def single {r : F} {n : ℕ} (h : IsAdmissibleCentralizerStep r n) :
     ICE F (CentralizerExt r n) CentralizerExt.of :=
   step refl h
@@ -106,7 +114,7 @@ def length {G : Type u} [Group G] {ι : F →* G} : ICE F G ι → ℕ
 @[simp] theorem length_single {r : F} {n : ℕ} (h : IsAdmissibleCentralizerStep r n) :
     (single h).length = 1 := (rfl)
 
-/-- Concatenate a chain from `F` to `G` with a chain from `G` to `K`. -/
+/-- Concatenate a chain from {lean}`F` to {lean}`G` with a chain from {lean}`G` to {lean}`K`. -/
 def append (c : ICE F G ι) {K : Type u} [Group K] {j : G →* K} :
     ICE G K j → ICE F K (j.comp ι)
   | refl => c
@@ -141,8 +149,8 @@ theorem range_eq_top_iff (c : ICE F G ι) : ι.range = ⊤ ↔ c.length = 0 := b
     rintro _ ⟨x, rfl⟩
     exact ⟨ι x, rfl⟩
 
-/-- Every ICE group over `F` retracts onto `F`: some homomorphism `G →* F` is a left inverse of
-the coefficient inclusion. -/
+/-- Every ICE group over {lean}`F` retracts onto {lean}`F`: some homomorphism {lean}`G →* F` is a
+left inverse of the coefficient inclusion. -/
 theorem exists_retraction (c : ICE F G ι) : ∃ ρ : G →* F, ρ.comp ι = .id F := by
   induction c with
   | refl => exact ⟨.id _, rfl⟩
@@ -159,10 +167,10 @@ theorem fg [Group.FG F] (c : ICE F G ι) : Group.FG G := by
   | step _ _ ih => infer_instance
 
 open GroupAlgGeom in
-/-- **ICE groups are discriminated by their base.** Over a fully residually free group `F`, for
-instance a free group, every ICE group `G` is discriminated by `F` over `F`: any finite family of
-nonidentity elements of `G` survives under a single retraction `G →* F` of the coefficient
-inclusion. -/
+/-- *ICE groups are discriminated by their base.* Over a fully residually free group {lean}`F`, for
+instance a free group, every ICE group {lean}`G` is discriminated by {lean}`F` over {lean}`F`: any
+finite family of nonidentity elements of {lean}`G` survives under a single retraction {lean}`G →* F`
+of the coefficient inclusion. -/
 theorem isDiscriminatedBy (hF : IsFullyResiduallyFree F) (c : ICE F G ι) :
     IsDiscriminatedBy ι (.id F) := by
   induction c with

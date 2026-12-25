@@ -13,29 +13,34 @@ import Mathlib.GroupTheory.GroupAction.Period
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits and coset spaces
 
 This file decomposes the orbit of a group into translates of the orbit of a subgroup, indexed by
 the cosets of the subgroup. It also collects orbit-quotient utilities for cyclic actions: monodromy
-elements around `g`-orbits on a left-coset space `G ⧸ U` and conjugacy equivalences between
-`⟨r⁻¹ * g * r⟩`-orbits and `⟨g⟩`-orbits.
+elements around $`g`-orbits on a left-coset space $`G / U` and conjugacy equivalences between
+$`\langle r^{-1} \cdot g \cdot r\rangle`-orbits and $`\langle g\rangle`-orbits.
 
 ## Main results
 
-* `MulAction.orbit_eq_iUnion_out_smul_orbit_subgroup`: the orbit `G • x` is the union of the
-  translates `q.out • (K • x)` for `q : G ⧸ K`.
-* `Subgroup.conj_pow_minimalPeriod_mem`: if `r` represents `q : G ⧸ U`, then
-  `r⁻¹ * g ^ Function.minimalPeriod (g • ·) q * r ∈ U`.
-* `Subgroup.apply_conj_pow_minimalPeriod_eq_of_orbitRel`: any `U`-conjugation-invariant function
-  assigns the same value to the monodromy elements at any two representatives of the same
-  `⟨g⟩`-orbit on `G ⧸ U`.
-* `MulAction.conjOrbitEquiv`: the canonical bijection between the orbits of `⟨r⁻¹ * g * r⟩` and
-  the orbits of `⟨g⟩`, induced by left multiplication by `r`.
-* `Subgroup.apply_conj_pow_minimalPeriod_conjOrbitEquiv`: a `U`-conjugation-invariant function
-  takes the same value on the monodromy of `r⁻¹ * g * r` at `ω` and on the monodromy of `g` at
-  `MulAction.conjOrbitEquiv g r ω`, for any choice of coset representatives.
+* {forward}`MulAction.orbit_eq_iUnion_out_smul_orbit_subgroup`: the orbit $`G \cdot x` is the union
+  of the translates $`\operatorname{out}(q) \cdot (K \cdot x)` for $`q : G / K`.
+* {forward}`Subgroup.conj_pow_minimalPeriod_mem`: if $`r` represents $`q : G / U`, then
+  {lean}`∀ {G : Type} [Group G] (U : Subgroup G) (g r : G) (q : G ⧸ U), r⁻¹ * g ^ Function.minimalPeriod (g • ·) q * r ∈ U`.
+* {forward}`Subgroup.apply_conj_pow_minimalPeriod_eq_of_orbitRel`: any $`U`-conjugation-invariant
+  function assigns the same value to the monodromy elements at any two representatives of the same
+  $`\langle g\rangle`-orbit on $`G / U`.
+* {forward}`MulAction.conjOrbitEquiv`: the canonical bijection between the orbits of
+  $`\langle r^{-1} \cdot g \cdot r\rangle` and the orbits of $`\langle g\rangle`, induced by left
+  multiplication by $`r`.
+* {forward}`Subgroup.apply_conj_pow_minimalPeriod_conjOrbitEquiv`: a $`U`-conjugation-invariant
+  function takes the same value on the monodromy of $`r^{-1} \cdot g \cdot r` at $`\omega` and on
+  the monodromy of $`g` at {forward_lean}`MulAction.conjOrbitEquiv g r ω`, for any choice of
+  coset representatives.
 -/
 
 public section
@@ -43,8 +48,9 @@ public section
 namespace MulAction
 
 open scoped Pointwise in
-/-- The orbit of a point `x` under a group `G` is the union, over the left cosets `q` of a subgroup
-`K`, of the translates of the orbit `K • x` by the chosen representatives `q.out`. -/
+/-- The orbit of a point {lean}`x` under a group {lean}`G` is the union, over the left cosets $`q`
+of a subgroup {lean}`K`, of the translates of the orbit $`K \cdot x` by the chosen representatives
+{name}`Quotient.out` of $`q`. -/
 theorem orbit_eq_iUnion_out_smul_orbit_subgroup {G X : Type*} [Group G] [MulAction G X]
     (K : Subgroup G) (x : X) : orbit G x = ⋃ q : G ⧸ K, q.out • (orbit K x : Set X) := by
   refine Set.Subset.antisymm ?_ (Set.iUnion_subset fun q ↦ ?_)
@@ -59,17 +65,18 @@ end MulAction
 
 namespace Subgroup
 
-/-- **Coset monodromy lies in the subgroup.** If `r` represents the left coset `q : G ⧸ U`,
-then `r⁻¹ * g ^ Function.minimalPeriod (g • ·) q * r` lies in `U`. -/
+/-- *Coset monodromy lies in the subgroup.* If {lean}`r` represents the left coset $`q : G / U`,
+then {lean}`r⁻¹ * g ^ Function.minimalPeriod (g • ·) q * r` lies in {lean}`U`. -/
 theorem conj_pow_minimalPeriod_mem {G : Type*} [Group G] (U : Subgroup G) (g : G)
     {q : G ⧸ U} {r : G} (hr : (QuotientGroup.mk r : G ⧸ U) = q) :
     r⁻¹ * g ^ Function.minimalPeriod (g • ·) q * r ∈ U := by
   rw [← TauCeti.smul_quotientGroup_mk_eq_self_iff, hr, ← MulAction.period_eq_minimalPeriod]
   exact MulAction.pow_period_smul g q
 
-/-- **Monodromy orbit invariance.** A `U`-conjugation-invariant function `f : U → R` takes the
-same value on the coset monodromy elements attached to any two points `qx, qy : G ⧸ U` in the same
-`⟨g⟩`-orbit and any representatives `rx, ry : G` of `qx, qy`. -/
+/-- *Monodromy orbit invariance.* A {lean}`U`-conjugation-invariant function $`f : U \to R` takes
+the same value on the coset monodromy elements attached to any two points $`qx, qy : G / U` in the
+same $`\langle g\rangle`-orbit and any representatives {lean}`rx`, {lean}`ry` in {lean}`G` of
+{lean}`qx`, {lean}`qy`. -/
 theorem apply_conj_pow_minimalPeriod_eq_of_orbitRel {R G : Type*} [Group G] {U : Subgroup G}
     {f : U → R} (hf : ∀ u v : U, f (v * u * v⁻¹) = f u) (g : G) {qx qy : G ⧸ U}
     (horb : MulAction.orbitRel (Subgroup.zpowers g) (G ⧸ U) qx qy) {rx ry : G}
@@ -118,8 +125,9 @@ end Subgroup
 
 namespace MulAction
 
-/-- **Conjugate orbit equivalence.** Acting by `r` gives an equivalence from `⟨r⁻¹ * g * r⟩`-orbits
-to `⟨g⟩`-orbits on any `G`-action. -/
+/-- *Conjugate orbit equivalence.* Acting by {lean}`r` gives an equivalence from
+$`\langle r^{-1} \cdot g \cdot r\rangle`-orbits to $`\langle g\rangle`-orbits on any
+{lean}`G`-action. -/
 noncomputable def conjOrbitEquiv {G α : Type*} [Group G] [MulAction G α] (g r : G) :
     orbitRel.Quotient (Subgroup.zpowers (r⁻¹ * g * r)) α ≃
       orbitRel.Quotient (Subgroup.zpowers g) α :=
@@ -136,15 +144,16 @@ noncomputable def conjOrbitEquiv {G α : Type*} [Group G] [MulAction G α] (g r 
       refine ⟨⟨(r⁻¹ * g * r) ^ k, k, rfl⟩, (toPerm r).injective ?_⟩
       exact (hconj k).trans h
 
-/-- Evaluating `MulAction.conjOrbitEquiv` on an orbit class translates the representative by `r`. -/
+/-- Evaluating {name}`MulAction.conjOrbitEquiv` on an orbit class translates the representative by
+{lean}`r`. -/
 @[simp]
 theorem conjOrbitEquiv_mk {G α : Type*} [Group G] [MulAction G α] (g r : G) (x : α) :
     conjOrbitEquiv g r (Quotient.mk (orbitRel (Subgroup.zpowers (r⁻¹ * g * r)) α) x) =
       Quotient.mk (orbitRel (Subgroup.zpowers g) α) (r • x) := by
   rfl
 
-/-- The representative of `MulAction.conjOrbitEquiv g r ω` lies in the `⟨g⟩`-orbit of
-`r • ω.out`. -/
+/-- The representative of {lean}`MulAction.conjOrbitEquiv g r ω` lies in the
+$`\langle g\rangle`-orbit of {lean}`r • ω.out`. -/
 theorem orbitRel_smul_out_conjOrbitEquiv_out {G α : Type*} [Group G] [MulAction G α] (g r : G)
     (ω : orbitRel.Quotient (Subgroup.zpowers (r⁻¹ * g * r)) α) :
     orbitRel (Subgroup.zpowers g) α (r • ω.out) (conjOrbitEquiv g r ω).out := by
@@ -157,10 +166,10 @@ end MulAction
 
 namespace Subgroup
 
-/-- **Monodromy under conjugation.** For coset representatives `t : G ⧸ U → G`, a
-`U`-conjugation-invariant function `f : U → R` takes the same value on the coset monodromy of
-`r⁻¹ * g * r` at an orbit `ω` and on the coset monodromy of `g` at the orbit
-`MulAction.conjOrbitEquiv g r ω`. -/
+/-- *Monodromy under conjugation.* For coset representatives $`t : G / U \to G`, a
+{lean}`U`-conjugation-invariant function $`f : U \to R` takes the same value on the coset monodromy
+of $`r^{-1} \cdot g \cdot r` at an orbit {lean}`ω` and on the coset monodromy of {lean}`g` at the
+orbit {lean}`MulAction.conjOrbitEquiv g r ω`. -/
 theorem apply_conj_pow_minimalPeriod_conjOrbitEquiv {R G : Type*} [Group G] {U : Subgroup G}
     {f : U → R} (hf : ∀ u v : U, f (v * u * v⁻¹) = f u) (t : G ⧸ U → G)
     (ht : ∀ q, (QuotientGroup.mk (t q) : G ⧸ U) = q) (g r : G)

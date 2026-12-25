@@ -8,34 +8,39 @@ module
 public import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Basic
 public import TauCeti.GroupTheory.FreeGroup.Centralizer
 public import Mathlib.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the centralizer of a basis element of a free group
 
-Let `F` be the free group on a set `X` and `a ∈ X`. The centralizer of `a` in `F` is the cyclic
-group `⟨a⟩`, so the extension of the centralizer of `a` by `ℤ` is
-`F(a, ℤ) = F ∗_{⟨a⟩} (⟨a⟩ × ⟨t⟩)`, the group with generators `X` and a new letter `t` and the single
-relator `[a, t]`. This is the basic example of an extension of a centralizer. As an illustration
-of the retractions `t ↦ a ^ k` onto `F`: for a basis element `b ≠ a`, they send `[b, t]` to
-`[b, a ^ k]`, which is nontrivial for every `k ≠ 0`. That every finite family of nonidentity
-elements survives under a single such retraction is the general discrimination theorem
-`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`.
+Let $`F` be the free group on a set $`X` and $`a \in X`. The centralizer of $`a` in $`F` is the
+cyclic group $`\langle a\rangle`, so the extension of the centralizer of $`a` by $`\mathbb{Z}` is
+$`F(a, \mathbb{Z}) = F *_{\langle a\rangle} (\langle a\rangle \times \langle t\rangle)`, the group
+with generators $`X` and a new letter $`t` and the single relator $`[a, t]`. This is the basic
+example of an extension of a centralizer. As an illustration of the retractions $`t \mapsto a^k`
+onto $`F`: for a basis element $`b \ne a`, they send $`[b, t]` to $`[b, a^k]`, which is nontrivial
+for every $`k \ne 0`. That every finite family of nonidentity elements survives under a single such
+retraction is the general discrimination theorem
+{name (scope := "TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination")}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.CentralizerExt.freeGroupOfEquivPresentedGroup`: the isomorphism of `F(a, ℤ)`
-  with the presented group `⟨X, t | [a, t] = 1⟩`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.freeGroupOfEquivPresentedGroup`: the isomorphism of
+  $`F(a, \mathbb{Z})` with the presented group $`\langle X, t | [a, t] = 1\rangle`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.retraction_commutatorElement_ne_one`: the retraction
-  `t ↦ a ^ k` keeps `[b, t]` nontrivial for every basis element `b ≠ a` and every `k ≠ 0`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.retraction_commutatorElement_ne_one`: the retraction
+  $`t \mapsto a^k` keeps $`[b, t]` nontrivial for every basis element $`b \ne a` and every
+  $`k \ne 0`.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Subgroups of fully residually
   free groups: algorithmic problems*, Contemp. Math. 360 (2004), §5.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
 -/
 
@@ -47,7 +52,8 @@ namespace TauCeti.LimitGroup.CentralizerExt
 
 variable {α : Type*}
 
-/-- In `⟨X, t | [a, t] = 1⟩`, with `t` written `none`, the generators `a` and `t` commute. -/
+/-- In $`\langle X, t | [a, t] = 1\rangle`, with {name}`t` written {name}`none`, the generators
+{lean}`a` and {name}`t` commute. -/
 private theorem commute_of_some_of_none (a : α) :
     Commute (PresentedGroup.of (some a) :
       PresentedGroup ({⁅FreeGroup.of (some a), FreeGroup.of none⁆} : Set (FreeGroup (Option α))))
@@ -56,8 +62,9 @@ private theorem commute_of_some_of_none (a : α) :
     rw [PresentedGroup.of, PresentedGroup.of, ← map_commutatorElement]
     exact PresentedGroup.one_of_mem (Set.mem_singleton _)
 
-/-- The homomorphism `F(a, ℤ) →* ⟨X, t | [a, t] = 1⟩` that is the identity on `X` and sends the new
-letter to `t`. It exists because `C_F(a) = ⟨a⟩` commutes with `t`. -/
+/-- The homomorphism from $`F(a, \mathbb{Z})` to $`\langle X, t \mid [a, t] = 1\rangle` that is the
+identity on $`X` and sends the new letter to {name}`t`. It exists because
+$`C_F(a) = \langle a\rangle` commutes with {name}`t`. -/
 private def toPresentedGroup (a : α) : CentralizerExt (FreeGroup.of a) 1 →*
     PresentedGroup ({⁅FreeGroup.of (some a), FreeGroup.of none⁆} : Set (FreeGroup (Option α))) :=
   lift (FreeGroup.lift fun x => PresentedGroup.of (some x)) (fun _ => PresentedGroup.of none)
@@ -65,8 +72,8 @@ private def toPresentedGroup (a : α) : CentralizerExt (FreeGroup.of a) 1 →*
       obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 ((FreeGroup.centralizer_of a).le hc)
       simpa using (commute_of_some_of_none a).zpow_left k
 
-/-- The inverse of `toPresentedGroup`: the relator `[a, t]` holds in `F(a, ℤ)` because `t`
-commutes with `C_F(a) ∋ a`. -/
+/-- The inverse of {name}`toPresentedGroup`: the relator $`[a, t]` holds in $`F(a, \mathbb{Z})`
+because {name}`t` commutes with $`C_F(a) \ni a`. -/
 private def ofPresentedGroup (a : α) :
     PresentedGroup ({⁅FreeGroup.of (some a), FreeGroup.of none⁆} : Set (FreeGroup (Option α))) →*
       CentralizerExt (FreeGroup.of a) 1 :=
@@ -74,9 +81,9 @@ private def ofPresentedGroup (a : α) :
     rw [Set.mem_singleton_iff.1 hr, map_commutatorElement, commutatorElement_eq_one_iff_commute]
     simpa using commute_of_t (Subgroup.mem_centralizer_singleton_iff.2 rfl) 0
 
-/-- The extension of the centralizer of a basis element `a` of the free group `F` on `X` by `ℤ` is
-the group `⟨X, t | [a, t] = 1⟩`, with the new letter `t` written `none` in the generating set
-`Option X`. -/
+/-- The extension of the centralizer of a basis element {lean}`a` of the free group $`F` on $`X` by
+$`\mathbb{Z}` is the group $`\langle X, t | [a, t] = 1\rangle`, with the new letter {name}`t`
+written {name}`none` in the generating set {forward_lean}`Option X`. -/
 def freeGroupOfEquivPresentedGroup (a : α) : CentralizerExt (FreeGroup.of a) 1 ≃*
     PresentedGroup ({⁅FreeGroup.of (some a), FreeGroup.of none⁆} : Set (FreeGroup (Option α))) :=
   (toPresentedGroup a).toMulEquiv (ofPresentedGroup a)
@@ -84,8 +91,8 @@ def freeGroupOfEquivPresentedGroup (a : α) : CentralizerExt (FreeGroup.of a) 1 
       fun i => by simp [toPresentedGroup, ofPresentedGroup, Subsingleton.elim i 0])
     (PresentedGroup.ext fun x => by cases x <;> simp [toPresentedGroup, ofPresentedGroup])
 
-/-- `freeGroupOfEquivPresentedGroup` on an element `g` of `F`: the class of `g`, written in the
-alphabet `Option X`. -/
+/-- {name}`freeGroupOfEquivPresentedGroup` on an element {lean}`g` of $`F`: the class of {lean}`g`,
+written in the alphabet {forward_lean}`Option X`. -/
 theorem freeGroupOfEquivPresentedGroup_of (a : α) (g : FreeGroup α) :
     freeGroupOfEquivPresentedGroup a (of g) = PresentedGroup.mk _ (FreeGroup.map some g) := by
   have h : (FreeGroup.lift fun x => PresentedGroup.of (some x)) = (PresentedGroup.mk
@@ -111,8 +118,9 @@ theorem freeGroupOfEquivPresentedGroup_of (a : α) (g : FreeGroup α) :
     (freeGroupOfEquivPresentedGroup a).symm (PresentedGroup.of none) = t 0 := by
   simp [freeGroupOfEquivPresentedGroup, ofPresentedGroup]
 
-/-- In `F(a, ℤ) = ⟨X, t | [a, t] = 1⟩`, the retraction `t ↦ a ^ k` sends `[b, t]` to `[b, a ^ k]`,
-which is nontrivial for every basis element `b ≠ a` and every `k ≠ 0`. -/
+/-- In $`F(a, \mathbb{Z}) = \langle X, t | [a, t] = 1\rangle`, the retraction $`t \mapsto a^k` sends
+$`[b, t]` to $`[b, a^k]`, which is nontrivial for every basis element $`b \ne a` and every
+$`k \ne 0`. -/
 theorem retraction_commutatorElement_ne_one {a b : α} (hab : a ≠ b) {k : ℤ} (hk : k ≠ 0) :
     retraction (u := FreeGroup.of a) (n := 1) (fun _ => k)
       ⁅(of (FreeGroup.of b) : CentralizerExt (FreeGroup.of a) 1), t 0⁆ ≠ 1 := by

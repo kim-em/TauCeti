@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import Mathlib.GroupTheory.GroupAction.Blocks
 
+set_option doc.verso true
+
 /-!
 # Subgroup orbits under the normalizer
 

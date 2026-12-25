@@ -13,76 +13,91 @@ public import TauCeti.GroupTheory.PushoutI.Reduced
 public import Mathlib.GroupTheory.NoncommCoprod
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of centralizers
 
-For a group `G`, an element `u : G` and `n : ℕ`, the *extension of the centralizer* of `u` by
-`ℤⁿ` is the amalgamated product
-`G(u, ℤⁿ) = G ∗_{C_G(u)} (C_G(u) × ℤⁿ)`
-of `G` and `C_G(u) × ℤⁿ` over the full centralizer `C_G(u)`, with `C_G(u)` embedded in the second
-factor as `c ↦ (c, 1)`. It contains `G` and `n` new letters `t₀, …, tₙ₋₁`, the standard generators
-of `ℤⁿ`, which commute with each other and with every element of `C_G(u)`; a homomorphism out of
-`G(u, ℤⁿ)` is determined by any such data (`CentralizerExt.homEquiv`). For `n = 1` this is the HNN
-extension `⟨G, t | [c, t] = 1, c ∈ C_G(u)⟩`.
+For a group $`G`, an element $`u : G` and $`n : \mathbb{N}`, the _extension of the centralizer_ of
+$`u` by $`\mathbb{Z}^n` is the amalgamated product
+$`G(u, \mathbb{Z}^n) = G *_{C_G(u)} (C_G(u) \times \mathbb{Z}^n)` of $`G` and
+$`C_G(u) \times \mathbb{Z}^n` over the full centralizer $`C_G(u)`, with $`C_G(u)` embedded in the
+second factor as $`c \mapsto (c, 1)`. It contains $`G` and $`n` new letters $`t_0, \ldots, t_{n-1}`,
+the standard generators of $`\mathbb{Z}^n`, which commute with each other and with every element of
+$`C_G(u)`; a homomorphism out of $`G(u, \mathbb{Z}^n)` is determined by any such data
+({forward (full := TauCeti.LimitGroup.CentralizerExt.homEquiv)}`CentralizerExt.homEquiv`). For
+$`n = 1` this is the HNN extension $`\langle G, t | [c, t] = 1, c \in C_G(u)\rangle`.
 
 Iterated extensions of centralizers are the basic examples of fully residually free groups: over a
-CSA group `G` with the big powers property and `u ≠ 1`, the retractions `tᵢ ↦ u ^ kᵢ` of
-`G(u, ℤⁿ)` onto `G` discriminate it by `G` (see Kharlampovich–Myasnikov, *Implicit function theorem
-over free groups*, §2.5); this is proved as `CentralizerExt.isDiscriminatedBy` in
-`TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination`. This file sets up the
-construction for arbitrary `u` and `n`, its universal property and these retractions, and compares
-it with `G` for `n = 0`, with `G × ℤⁿ` for central `u` (for instance `ℤ(1, ℤ) ≃* ℤ²`), and with
-Mathlib's HNN extension for `n = 1`. The construction always uses the full centralizer and imposes
-no condition on `u` or `n`; `IsAdmissibleCentralizerStep u n` records the conditions imposed on a
-step of an iterated extension of centralizers. The extension depends only on the centralizer: if
-`C_G(u) = C_G(v)` then `G(u, ℤⁿ) ≃* G(v, ℤⁿ)` over `G` (`CentralizerExt.congr`). In particular,
-when `u = r ^ d` has the same centralizer as a root `r` that is not a proper power, as in a
-residually free group, the extension at `u` is an admissible extension at `r` for `n > 0`, and its
-retractions are among those of the extension at `r`.
+CSA group $`G` with the big powers property and $`u \ne 1`, the retractions $`t_i \mapsto u^k_i` of
+$`G(u, \mathbb{Z}^n)` onto $`G` discriminate it by $`G` (see Kharlampovich–Myasnikov, *Implicit
+function theorem over free groups*, §2.5); this is proved as
+{name (scope := "TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination")}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy`
+in {module -checked}`TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Discrimination`. This file
+sets up the construction for arbitrary $`u` and $`n`, its universal property and these retractions,
+and compares it with $`G` for $`n = 0`, with $`G \times \mathbb{Z}^n` for central $`u` (for instance
+$`\mathbb{Z}(1, \mathbb{Z}) \simeq_{*} \mathbb{Z}^2`), and with Mathlib's HNN extension for
+$`n = 1`. The construction always uses the full centralizer and imposes no condition on $`u` or
+$`n`; {forward}`TauCeti.LimitGroup.IsAdmissibleCentralizerStep` applied to $`u` and $`n` records the
+conditions imposed on a step of an iterated extension of centralizers. The extension depends only on
+the centralizer: if $`C_G(u) = C_G(v)` then $`G(u, \mathbb{Z}^n) \simeq_{*} G(v, \mathbb{Z}^n)` over
+$`G` ({forward (full := TauCeti.LimitGroup.CentralizerExt.congr)}`CentralizerExt.congr`). In
+particular, when $`u = r^d` has the same centralizer as a root $`r` that is not a proper power, as
+in a residually free group, the extension at $`u` is an admissible extension at $`r` for $`n > 0`,
+and its retractions are among those of the extension at $`r`.
 
-The amalgam is Mathlib's `Monoid.PushoutI` over the `Bool`-indexed family `CentralizerExtFactor`,
-so its normal form theory (`Monoid.PushoutI.NormalWord`) applies directly.
+The amalgam is Mathlib's {name}`Monoid.PushoutI` over the {name}`Bool`-indexed family
+{forward (full := TauCeti.LimitGroup.CentralizerExtFactor)}`CentralizerExtFactor`, so its normal
+form theory ({name}`Monoid.PushoutI.NormalWord`) applies directly.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.CentralizerExt u n`: the extension `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.of`: the inclusion of `G`.
-* `TauCeti.LimitGroup.CentralizerExt.t`: the new letters `tᵢ`.
-* `TauCeti.LimitGroup.CentralizerExt.ofProd`: the inclusion of the factor `C_G(u) × ℤⁿ`.
-* `TauCeti.LimitGroup.CentralizerExt.lift`, `TauCeti.LimitGroup.CentralizerExt.homEquiv`: the
-  universal property.
-* `TauCeti.LimitGroup.CentralizerExt.retraction k`: the retraction `tᵢ ↦ u ^ kᵢ` onto `G`, and
-  `TauCeti.LimitGroup.CentralizerExt.retractionGHom k`, the same map as a `G`-homomorphism.
-* `TauCeti.LimitGroup.CentralizerExt.congr`: extensions of equal centralizers are isomorphic
-  over `G`.
-* `TauCeti.LimitGroup.CentralizerExt.intEquiv`: `ℤ(u, ℤ) ≃* ℤ²` for every `u ∈ ℤ`.
-* `TauCeti.LimitGroup.IsAdmissibleCentralizerStep u n`: `u` is not a proper power and `0 < n`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt` applied to $`u` and $`n`: the extension
+  $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.of`: the inclusion of $`G`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.t`: the new letters $`t_i`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.ofProd`: the inclusion of the factor
+  $`C_G(u) \times \mathbb{Z}^n`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.lift`,
+  {forward}`TauCeti.LimitGroup.CentralizerExt.homEquiv`: the universal property.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.retraction` applied to $`k`: the retraction
+  $`t_i \mapsto u^k_i` onto $`G`, and {forward}`TauCeti.LimitGroup.CentralizerExt.retractionGHom`
+  applied to $`k`, the same map as a $`G`-homomorphism.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.congr`: extensions of equal centralizers are
+  isomorphic over $`G`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.intEquiv`:
+  $`\mathbb{Z}(u, \mathbb{Z}) \simeq_{*} \mathbb{Z}^2` for every $`u \in \mathbb{Z}`.
+* {forward}`TauCeti.LimitGroup.IsAdmissibleCentralizerStep` applied to $`u` and $`n`: $`u` is not a
+  proper power and $`0 < n`.
 
 ## Main results
 
-* `TauCeti.LimitGroup.CentralizerExt.of_injective`,
-  `TauCeti.LimitGroup.CentralizerExt.ofProd_injective`: both factors embed in `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.exists_eq_of_mul_list_prod`: the normal form of an element of
-  `G(u, ℤⁿ)` as an element of `G` times a reduced word starting in `C_G(u) × ℤⁿ`.
-* `TauCeti.LimitGroup.CentralizerExt.t_injective`: the new letters are pairwise distinct.
-* `TauCeti.LimitGroup.CentralizerExt.closure_range_of_union_range_t`: `G(u, ℤⁿ)` is generated by
-  `G` and the new letters, so it is finitely generated when `G` is.
-* `TauCeti.LimitGroup.CentralizerExt.range_of_ne_top`: in positive rank, `G` is a proper subgroup of
-  `G(u, ℤⁿ)`.
-* `TauCeti.LimitGroup.CentralizerExt.zeroEquiv`: `G(u, ℤ⁰) ≃* G`.
-* `TauCeti.LimitGroup.CentralizerExt.equivProdOfMemCenter`: for central `u`,
-  `G(u, ℤⁿ) ≃* G × ℤⁿ`.
-* `TauCeti.LimitGroup.CentralizerExt.map_t_eq_one_of_center_eq_bot`: if `G` has trivial centre,
-  every retraction of `G(1, ℤⁿ)` onto `G` kills the new letters.
-* `TauCeti.LimitGroup.CentralizerExt.equivHNNExtension`: `G(u, ℤ)` is the HNN extension of `G`
-  along the identity of `C_G(u)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.of_injective`,
+  {forward}`TauCeti.LimitGroup.CentralizerExt.ofProd_injective`: both factors embed in
+  $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.exists_eq_of_mul_list_prod`: the normal form of an
+  element of $`G(u, \mathbb{Z}^n)` as an element of $`G` times a reduced word starting in
+  $`C_G(u) \times \mathbb{Z}^n`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.t_injective`: the new letters are pairwise distinct.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.closure_range_of_union_range_t`: $`G(u, \mathbb{Z}^n)`
+  is generated by $`G` and the new letters, so it is finitely generated when $`G` is.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.range_of_ne_top`: in positive rank, $`G` is a proper
+  subgroup of $`G(u, \mathbb{Z}^n)`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.zeroEquiv`: $`G(u, \mathbb{Z}^0) \simeq_{*} G`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.equivProdOfMemCenter`: for central $`u`,
+  $`G(u, \mathbb{Z}^n) \simeq_{*} G \times \mathbb{Z}^n`.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.map_t_eq_one_of_center_eq_bot`: if $`G` has trivial
+  centre, every retraction of $`G(1, \mathbb{Z}^n)` onto $`G` kills the new letters.
+* {forward}`TauCeti.LimitGroup.CentralizerExt.equivHNNExtension`: $`G(u, \mathbb{Z})` is the HNN
+  extension of $`G` along the identity of $`C_G(u)`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*,
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_,
   J. Algebra 200 (1998), §1, Definition 5.
 -/
 
@@ -96,8 +111,9 @@ namespace TauCeti.LimitGroup
 
 variable {G : Type u} [Group G]
 
-/-- The two factors of the extension `G(u, ℤⁿ)` as a `Bool`-indexed family: `G` at `false` and
-`C_G(u) × ℤⁿ` at `true`, with `ℤⁿ` written as `Fin n → Multiplicative ℤ`. -/
+/-- The two factors of the extension $`G(u, \mathbb{Z}^n)` as a {name}`Bool`-indexed family:
+{lean}`G` at {name}`false` and $`C_G(u) \times \mathbb{Z}^n` at {name}`true`, with $`\mathbb{Z}^n`
+written as {lean}`Fin n → Multiplicative ℤ`. -/
 abbrev CentralizerExtFactor (u : G) (n : ℕ) (b : Bool) : Type u :=
   cond b (centralizer {u} × (Fin n → Multiplicative ℤ)) G
 
@@ -106,8 +122,8 @@ instance (u : G) (n : ℕ) (b : Bool) : Group (CentralizerExtFactor u n b) :=
     (inferInstanceAs (Group G))
     (inferInstanceAs (Group (centralizer {u} × (Fin n → Multiplicative ℤ)))) b
 
-/-- The two embeddings of `C_G(u)` amalgamated in `G(u, ℤⁿ)`: the inclusion into `G` and
-`c ↦ (c, 1)` into `C_G(u) × ℤⁿ`. -/
+/-- The two embeddings of $`C_G(u)` amalgamated in $`G(u, \mathbb{Z}^n)`: the inclusion into
+{lean}`G` and $`c \mapsto (c, 1)` into $`C_G(u) \times \mathbb{Z}^n`. -/
 def centralizerExtMap (u : G) (n : ℕ) :
     ∀ b, centralizer {u} →* CentralizerExtFactor u n b
   | false => (centralizer {u}).subtype
@@ -126,8 +142,9 @@ theorem centralizerExtMap_injective (u : G) (n : ℕ) (b : Bool) :
   · exact Subtype.val_injective
   · exact fun _ _ h => congrArg Prod.fst h
 
-/-- The *extension of the centralizer* of `u` by `ℤⁿ`, the amalgamated product
-`G(u, ℤⁿ) = G ∗_{C_G(u)} (C_G(u) × ℤⁿ)` over the full centralizer `C_G(u)`. -/
+/-- The _extension of the centralizer_ of {lean}`u` by $`\mathbb{Z}^n`, the amalgamated product
+$`G(u, \mathbb{Z}^n) = G *_{C_G(u)} (C_G(u) \times \mathbb{Z}^n)` over the full centralizer
+$`C_G(u)`. -/
 abbrev CentralizerExt (u : G) (n : ℕ) : Type u :=
   Monoid.PushoutI (centralizerExtMap u n)
 
@@ -137,26 +154,28 @@ variable {u : G} {n : ℕ} {K : Type v}
 
 open Monoid.PushoutI
 
-/-- The inclusion of `G` in `G(u, ℤⁿ)`. -/
+/-- The inclusion of {lean}`G` in $`G(u, \mathbb{Z}^n)`. -/
 def of : G →* CentralizerExt u n :=
   Monoid.PushoutI.of (φ := centralizerExtMap u n) false
 
-/-- The new letter `tᵢ` of `G(u, ℤⁿ)`, the `i`-th standard generator of `ℤⁿ`. -/
+/-- The new letter $`t_i` of $`G(u, \mathbb{Z}^n)`, the {lean}`i`-th standard generator of
+$`\mathbb{Z}^n`. -/
 def t (i : Fin n) : CentralizerExt u n :=
   Monoid.PushoutI.of (φ := centralizerExtMap u n) true (1, Pi.mulSingle i (.ofAdd 1))
 
-/-- The inclusion of `G` is the inclusion of the first factor of the amalgam. -/
+/-- The inclusion of {lean}`G` is the inclusion of the first factor of the amalgam. -/
 theorem of_def :
     (of : G →* CentralizerExt u n) = Monoid.PushoutI.of (φ := centralizerExtMap u n) false :=
   (rfl)
 
-/-- The new letter `tᵢ` is the image of the `i`-th standard generator of the second factor. -/
+/-- The new letter $`t_i` is the image of the {lean}`i`-th standard generator of the second factor.
+-/
 theorem t_def (i : Fin n) :
     (t i : CentralizerExt u n) =
       Monoid.PushoutI.of (φ := centralizerExtMap u n) true (1, Pi.mulSingle i (.ofAdd 1)) :=
   (rfl)
 
-/-- `G` embeds in `G(u, ℤⁿ)`. -/
+/-- {lean}`G` embeds in $`G(u, \mathbb{Z}^n)`. -/
 theorem of_injective : Function.Injective (of : G →* CentralizerExt u n) :=
   Monoid.PushoutI.of_injective (centralizerExtMap_injective u n) false
 
@@ -167,11 +186,12 @@ theorem of_injective : Function.Injective (of : G →* CentralizerExt u n) :=
 theorem commute_t_t (i j : Fin n) : Commute (t i : CentralizerExt u n) (t j) :=
   ((Commute.one_right 1).prod (Commute.all _ _)).map _
 
-/-- The inclusion of the factor `C_G(u) × ℤⁿ` in `G(u, ℤⁿ)`. -/
+/-- The inclusion of the factor $`C_G(u) \times \mathbb{Z}^n` in $`G(u, \mathbb{Z}^n)`. -/
 def ofProd : centralizer {u} × (Fin n → Multiplicative ℤ) →* CentralizerExt u n :=
   Monoid.PushoutI.of (φ := centralizerExtMap u n) true
 
-/-- The inclusion of `C_G(u) × ℤⁿ` is the inclusion of the second factor of the amalgam. -/
+/-- The inclusion of $`C_G(u) \times \mathbb{Z}^n` is the inclusion of the second factor of the
+amalgam. -/
 theorem ofProd_def :
     (ofProd : _ →* CentralizerExt u n) = Monoid.PushoutI.of (φ := centralizerExtMap u n) true :=
   (rfl)
@@ -180,8 +200,9 @@ theorem ofProd_mulSingle (i : Fin n) :
     (ofProd (1, Pi.mulSingle i (.ofAdd 1)) : CentralizerExt u n) = t i :=
   (rfl)
 
-/-- The element `(c, v)` of `C_G(u) × ℤⁿ` is `c * ∏ i, tᵢ ^ vᵢ` in `G(u, ℤⁿ)`, the product written
-with `zpowersPiHom` since the `tᵢ` live in a noncommutative group. -/
+/-- The element $`(c, v)` of $`C_G(u) \times \mathbb{Z}^n` is $`c \cdot \prod_i t_i^{v_i}` in
+$`G(u, \mathbb{Z}^n)`, the product written with {name}`zpowersPiHom` since the $`t_i` live in a
+noncommutative group. -/
 theorem ofProd_apply (c : centralizer {u}) (v : Fin n → Multiplicative ℤ) :
     (ofProd (c, v) : CentralizerExt u n) = of (c : G) * zpowersPiHom t commute_t_t v := by
   have hcv : ((c, v) : centralizer {u} × (Fin n → Multiplicative ℤ)) = (c, 1) * (1, v) := by
@@ -204,7 +225,7 @@ theorem ofProd_apply (c : centralizer {u}) (v : Fin n → Multiplicative ℤ) :
     (ofProd (1, v) : CentralizerExt u n) = zpowersPiHom t commute_t_t v := by
   rw [ofProd_apply, OneMemClass.coe_one, map_one, one_mul]
 
-/-- The factor `C_G(u) × ℤⁿ` embeds in `G(u, ℤⁿ)`. -/
+/-- The factor $`C_G(u) \times \mathbb{Z}^n` embeds in $`G(u, \mathbb{Z}^n)`. -/
 theorem ofProd_injective : Function.Injective (ofProd : _ →* CentralizerExt u n) :=
   Monoid.PushoutI.of_injective (centralizerExtMap_injective u n) true
 
@@ -212,13 +233,14 @@ theorem ofProd_injective : Function.Injective (ofProd : _ →* CentralizerExt u 
     (ofProd p : CentralizerExt u n) = ofProd q ↔ p = q :=
   ofProd_injective.eq_iff
 
-/-- The new letters commute with every element of `C_G(u)`. -/
+/-- The new letters commute with every element of $`C_G(u)`. -/
 theorem commute_of_t {c : G} (hc : c ∈ centralizer {u}) (i : Fin n) :
     Commute (of c : CentralizerExt u n) (t i) := by
   rw [← ofProd_inl ⟨c, hc⟩, ← ofProd_mulSingle]
   exact ((Commute.one_right _).prod (Commute.one_left _)).map _
 
-/-- The factor `C_G(u) × ℤⁿ` of `G(u, ℤⁿ)` is generated by `C_G(u)` and the new letters. -/
+/-- The factor $`C_G(u) \times \mathbb{Z}^n` of $`G(u, \mathbb{Z}^n)` is generated by $`C_G(u)` and
+the new letters. -/
 theorem range_ofProd :
     (ofProd : _ →* CentralizerExt u n).range =
       (centralizer {u}).map of ⊔ closure (Set.range t) := by
@@ -232,7 +254,8 @@ theorem range_ofProd :
   · rintro _ ⟨i, rfl⟩
     exact ⟨_, ofProd_mulSingle i⟩
 
-/-- Every element of the factor `C_G(u) × ℤⁿ` of `G(u, ℤⁿ)` commutes with `u`. -/
+/-- Every element of the factor $`C_G(u) \times \mathbb{Z}^n` of $`G(u, \mathbb{Z}^n)` commutes with
+{lean}`u`. -/
 theorem commute_ofProd_of (p : centralizer {u} × (Fin n → Multiplicative ℤ)) :
     Commute (ofProd p : CentralizerExt u n) (of u) := by
   have hu : u ∈ centralizer {u} := mem_centralizer_singleton_iff.2 rfl
@@ -240,9 +263,10 @@ theorem commute_ofProd_of (p : centralizer {u} × (Fin n → Multiplicative ℤ)
   have hc : Commute p.1 ⟨u, hu⟩ := Subtype.ext (mem_centralizer_singleton_iff.1 p.1.property).eq
   exact (hc.prod (Commute.one_right _)).map ofProd
 
-/-- The normal form for the amalgam `G(u, ℤⁿ)`: every element is `g * a₁ * ⋯ * aᵣ` with `g ∈ G`
-and letters `aⱼ` alternately in `C_G(u) × ℤⁿ` and in `G`, none of them in `C_G(u)`, the first one
-in `C_G(u) × ℤⁿ`. -/
+/-- The normal form for the amalgam $`G(u, \mathbb{Z}^n)`: every element is
+$`g \cdot a_1 \cdot \cdots \cdot a_r` with $`g \in G` and letters $`a_j` alternately in
+$`C_G(u) \times \mathbb{Z}^n` and in {lean}`G`, none of them in $`C_G(u)`, the first one in
+$`C_G(u) \times \mathbb{Z}^n`. -/
 theorem exists_eq_of_mul_list_prod (x : CentralizerExt u n) :
     ∃ (g : G) (L : List (Σ b, CentralizerExtFactor u n b)),
       L.IsChain (fun l l' => l.1 ≠ l'.1) ∧ (∀ l ∈ L, l.2 ∉ (centralizerExtMap u n l.1).range) ∧
@@ -251,7 +275,8 @@ theorem exists_eq_of_mul_list_prod (x : CentralizerExt u n) :
   obtain ⟨g, L, hc, hred, hhead, rfl⟩ := Monoid.PushoutI.exists_eq_of_mul_list_prod false x
   exact ⟨g, L, hc, hred, fun l hl => by simpa using hhead l hl, by rw [of_def]⟩
 
-/-- Homomorphisms out of `G(u, ℤⁿ)` agree when they agree on `G` and on the new letters. -/
+/-- Homomorphisms out of $`G(u, \mathbb{Z}^n)` agree when they agree on {lean}`G` and on the new
+letters. -/
 @[ext high]
 theorem hom_ext [Monoid K] {f g : CentralizerExt u n →* K} (hof : f.comp of = g.comp of)
     (ht : ∀ i, f (t i) = g (t i)) : f = g := by
@@ -268,8 +293,8 @@ theorem hom_ext [Monoid K] {f g : CentralizerExt u n →* K} (hof : f.comp of = 
 
 variable [Group K]
 
-/-- A homomorphism out of `G(u, ℤⁿ)` is given by a homomorphism `φ` on `G` and pairwise commuting
-images `τ i` of the new letters that commute with `φ (C_G(u))`. -/
+/-- A homomorphism out of $`G(u, \mathbb{Z}^n)` is given by a homomorphism {lean}`φ` on {lean}`G`
+and pairwise commuting images $`\tau i` of the new letters that commute with $`\varphi (C_G(u))`. -/
 def lift (φ : G →* K) (τ : Fin n → K) (hτ : ∀ i j, Commute (τ i) (τ j))
     (hφ : ∀ c ∈ centralizer {u}, ∀ i, Commute (φ c) (τ i)) : CentralizerExt u n →* K :=
   Monoid.PushoutI.lift
@@ -307,9 +332,9 @@ variable (φ : G →* K) (τ : Fin n → K) (hτ : ∀ i j, Commute (τ i) (τ j
 
 end lift
 
-/-- The universal property of `G(u, ℤⁿ)`: homomorphisms to `K` correspond to homomorphisms
-`φ : G →* K` together with pairwise commuting images of the new letters that commute with
-`φ (C_G(u))`. -/
+/-- The universal property of $`G(u, \mathbb{Z}^n)`: homomorphisms to {lean}`K` correspond to
+homomorphisms $`\varphi` from $`G` to $`K` together with pairwise commuting images of the new
+letters that commute with $`\varphi (C_G(u))`. -/
 def homEquiv : (CentralizerExt u n →* K) ≃
     { p : (G →* K) × (Fin n → K) // (∀ i j, Commute (p.2 i) (p.2 j)) ∧
       ∀ c ∈ centralizer {u}, ∀ i, Commute (p.1 c) (p.2 i) } where
@@ -326,7 +351,8 @@ def homEquiv : (CentralizerExt u n →* K) ≃
     (homEquiv (u := u) (n := n) (K := K)).symm p = lift p.val.1 p.val.2 p.property.1 p.property.2 :=
         (rfl)
 
-/-- For `k : Fin n → ℤ`, the retraction of `G(u, ℤⁿ)` onto `G` sending `tᵢ` to `u ^ kᵢ`. -/
+/-- For {lean}`k : Fin n → ℤ`, the retraction of $`G(u, \mathbb{Z}^n)` onto {lean}`G` sending $`t_i`
+to $`u^k_i`. -/
 def retraction (k : Fin n → ℤ) : CentralizerExt u n →* G :=
   lift (.id G) (fun i => u ^ k i) (fun _ _ => Commute.zpow_zpow_self _ _ _)
     fun _ hc _ => Commute.zpow_right (mem_centralizer_singleton_iff.mp hc) _
@@ -343,7 +369,8 @@ def retraction (k : Fin n → ℤ) : CentralizerExt u n →* G :=
     (retraction k).comp (of : G →* CentralizerExt u n) = .id G :=
   lift_comp_of _ _ _ _
 
-/-- The retraction `tᵢ ↦ u ^ kᵢ` of `G(u, ℤⁿ)` onto `G`, as a `G`-homomorphism. -/
+/-- The retraction $`t_i \mapsto u^k_i` of $`G(u, \mathbb{Z}^n)` onto {lean}`G`, as a
+{lean}`G`-homomorphism. -/
 def retractionGHom (k : Fin n → ℤ) :
     GroupAlgGeom.GHom (of : G →* CentralizerExt u n) (.id G) :=
   ⟨retraction k, retraction_of k⟩
@@ -357,7 +384,7 @@ theorem toMonoidHom_retractionGHom (k : Fin n → ℤ) :
     (retractionGHom (u := u) k : CentralizerExt u n →* G) = retraction k :=
   (rfl)
 
-/-- `G(u, ℤⁿ)` is generated by `G` and the new letters. -/
+/-- $`G(u, \mathbb{Z}^n)` is generated by {lean}`G` and the new letters. -/
 theorem closure_range_of_union_range_t :
     closure (Set.range (of : G →* CentralizerExt u n) ∪ Set.range t) = ⊤ := by
   set S := closure (Set.range (of : G →* CentralizerExt u n) ∪ Set.range t)
@@ -392,8 +419,8 @@ instance [Group.FG G] : Group.FG (CentralizerExt u n) := by
   rw [MonoidHom.map_closure] at hg
   exact closure_mono Set.subset_union_left hg
 
-/-- The homomorphism `G(u, ℤⁿ) →* G × ℤⁿ` sending `g` to `(g, 1)` and `tᵢ` to the `i`-th
-standard generator. -/
+/-- The homomorphism from $`G(u, \mathbb{Z}^n)` to $`G \times \mathbb{Z}^n` sending $`g` to
+$`(g, 1)` and $`t_i` to the $`i`-th standard generator. -/
 private def toProd : CentralizerExt u n →* G × (Fin n → Multiplicative ℤ) :=
   lift (.inl _ _) (fun i => (1, Pi.mulSingle i (.ofAdd 1)))
     (fun _ _ => (Commute.one_right 1).prod (.all _ _)) fun _ _ _ => MonoidHom.commute_inl_inr _ _
@@ -405,16 +432,16 @@ private theorem toProd_t (i : Fin n) :
     toProd (t i : CentralizerExt u n) = (1, Pi.mulSingle i (.ofAdd 1)) :=
   lift_t _ _ _ _ i
 
-/-- The new letters do not lie in `G`: they survive in the homomorphism `G(u, ℤⁿ) →* ℤⁿ` killing
-`G`. -/
+/-- The new letters do not lie in {lean}`G`: they survive in the homomorphism from
+$`G(u, \mathbb{Z}^n)` to $`\mathbb{Z}^n` killing {lean}`G`. -/
 theorem t_notMem_range_of (i : Fin n) : t i ∉ (of : G →* CentralizerExt u n).range := by
   rintro ⟨g, hg⟩
   have h := congrArg (fun x => (toProd x).2) hg
   simp only [toProd_of, toProd_t] at h
   exact absurd h.symm (by simp)
 
-/-- The new letters of `G(u, ℤⁿ)` are pairwise distinct: they map to distinct standard generators
-of `ℤⁿ`. -/
+/-- The new letters of $`G(u, \mathbb{Z}^n)` are pairwise distinct: they map to distinct standard
+generators of $`\mathbb{Z}^n`. -/
 theorem t_injective : Function.Injective (t : Fin n → CentralizerExt u n) := fun i j h => by
   have h := congrArg (fun x => (toProd x).2) h
   simp only [toProd_t] at h
@@ -423,12 +450,12 @@ theorem t_injective : Function.Injective (t : Fin n → CentralizerExt u n) := f
 @[simp] theorem t_inj {i j : Fin n} : (t i : CentralizerExt u n) = t j ↔ i = j :=
   t_injective.eq_iff
 
-/-- In positive rank, `G` is a proper subgroup of `G(u, ℤⁿ)`. -/
+/-- In positive rank, {lean}`G` is a proper subgroup of $`G(u, \mathbb{Z}^n)`. -/
 theorem range_of_ne_top (hn : 0 < n) : (of : G →* CentralizerExt u n).range ≠ ⊤ :=
   fun h => t_notMem_range_of ⟨0, hn⟩ (h ▸ mem_top _)
 
-/-- The homomorphism `G(u, ℤⁿ) →* G(v, ℤⁿ)` fixing `G` and the new letters, for
-`C_G(u) = C_G(v)`. -/
+/-- The homomorphism from $`G(u, \mathbb{Z}^n)` to $`G(v, \mathbb{Z}^n)` fixing {lean}`G` and the
+new letters, for $`C_G(u) = C_G(v)`. -/
 private def congrHom {v : G} (h : centralizer {u} = centralizer {v}) :
     CentralizerExt u n →* CentralizerExt v n :=
   lift of t commute_t_t fun _ hc i => commute_of_t (h ▸ hc) i
@@ -441,8 +468,8 @@ private theorem congrHom_t {v : G} (h : centralizer {u} = centralizer {v}) (i : 
     congrHom h (t i) = t i :=
   lift_t _ _ _ _ i
 
-/-- Extensions of equal centralizers are isomorphic over `G`: if `C_G(u) = C_G(v)`, then
-`G(u, ℤⁿ) ≃* G(v, ℤⁿ)`, fixing `G` and the new letters. -/
+/-- Extensions of equal centralizers are isomorphic over {lean}`G`: if $`C_G(u) = C_G(v)`, then
+$`G(u, \mathbb{Z}^n) \simeq_{*} G(v, \mathbb{Z}^n)`, fixing {lean}`G` and the new letters. -/
 def congr {v : G} (h : centralizer {u} = centralizer {v}) :
     CentralizerExt u n ≃* CentralizerExt v n :=
   (congrHom h).toMulEquiv (congrHom h.symm)
@@ -460,21 +487,23 @@ def congr {v : G} (h : centralizer {u} = centralizer {v}) :
 @[simp] theorem congr_symm {v : G} (h : centralizer {u} = centralizer {v}) :
     (congr (n := n) h).symm = congr h.symm := (rfl)
 
-/-- If `u = r ^ d` and `C_G(u) = C_G(r)`, the retraction `tᵢ ↦ u ^ kᵢ` of `G(u, ℤⁿ)` factors
-through `congr` as the retraction `tᵢ ↦ r ^ (d * kᵢ)` of `G(r, ℤⁿ)`. -/
+/-- If $`u = r^d` and $`C_G(u) = C_G(r)`, the retraction $`t_i \mapsto u^k_i` of
+$`G(u, \mathbb{Z}^n)` factors through {name}`congr` as the retraction $`t_i \mapsto r^{d \cdot k_i}`
+of $`G(r, \mathbb{Z}^n)`. -/
 theorem retraction_comp_congr {r : G} {d : ℕ} (hd : r ^ d = u)
     (h : centralizer {u} = centralizer {r}) (k : Fin n → ℤ) :
     (retraction (fun i => d * k i)).comp (congr h).toMonoidHom = retraction k := by
   subst hd
   exact hom_ext (by ext; simp) fun i => by simp [zpow_mul]
 
-/-- Pointwise form of `retraction_comp_congr`. -/
+/-- Pointwise form of {name}`retraction_comp_congr`. -/
 @[simp] theorem retraction_congr {r : G} {d : ℕ} (hd : r ^ d = u)
     (h : centralizer {u} = centralizer {r}) (k : Fin n → ℤ) (x : CentralizerExt u n) :
     retraction (fun i => d * k i) (congr h x) = retraction k x :=
   DFunLike.congr_fun (retraction_comp_congr hd h k) x
 
-/-- Extending a centralizer by `ℤ⁰` does not change the group: `G(u, ℤ⁰) ≃* G`. -/
+/-- Extending a centralizer by $`\mathbb{Z}^0` does not change the group:
+$`G(u, \mathbb{Z}^0) \simeq_{*} G`. -/
 def zeroEquiv : CentralizerExt u 0 ≃* G :=
   (retraction 0).toMulEquiv of (hom_ext (by ext; simp) finZeroElim) (retraction_comp_of 0)
 
@@ -483,8 +512,8 @@ def zeroEquiv : CentralizerExt u 0 ≃* G :=
 
 @[simp] theorem zeroEquiv_symm_apply (g : G) : (zeroEquiv (u := u)).symm g = of g := (rfl)
 
-/-- If `u` is central, its centralizer is all of `G`, and extending it by `ℤⁿ` is the direct
-product: `G(u, ℤⁿ) ≃* G × ℤⁿ`. -/
+/-- If {lean}`u` is central, its centralizer is all of {lean}`G`, and extending it by
+$`\mathbb{Z}^n` is the direct product: $`G(u, \mathbb{Z}^n) \simeq_{*} G \times \mathbb{Z}^n`. -/
 def equivProdOfMemCenter (hu : u ∈ center G) :
     CentralizerExt u n ≃* G × (Fin n → Multiplicative ℤ) :=
   toProd.toMulEquiv (of.noncommCoprod (zpowersPiHom t commute_t_t) fun g =>
@@ -504,9 +533,9 @@ def equivProdOfMemCenter (hu : u ∈ center G) :
     equivProdOfMemCenter hu (t i) = (1, Pi.mulSingle i (.ofAdd 1)) :=
   toProd_t i
 
-/-- If `G` has trivial centre, for instance a nonabelian free group, then every retraction of
-`G(1, ℤⁿ) ≃* G × ℤⁿ` onto `G` kills the new letters: they commute with `G`, so their images are
-central in `G`. -/
+/-- If {lean}`G` has trivial centre, for instance a nonabelian free group, then every retraction of
+$`G(1, \mathbb{Z}^n) \simeq_{*} G \times \mathbb{Z}^n` onto {lean}`G` kills the new letters: they
+commute with {lean}`G`, so their images are central in {lean}`G`. -/
 theorem map_t_eq_one_of_center_eq_bot (hG : center G = ⊥) {φ : CentralizerExt (1 : G) n →* G}
     (hφ : φ.comp of = .id G) (i : Fin n) : φ (t i) = 1 := by
   have h : φ (t i) ∈ center G := mem_center_iff.2 fun g => by
@@ -515,10 +544,11 @@ theorem map_t_eq_one_of_center_eq_bot (hG : center G = ⊥) {φ : CentralizerExt
       ((commute_of_t (c := g) (mem_centralizer_singleton_iff.2 (by simp)) i).map φ).eq
   rwa [hG, mem_bot] at h
 
-/-- Extending the centralizer of an element `u` of `ℤ` by `ℤ` gives `ℤ²`. Since `ℤ` is
-commutative, the centralizer of `u` is all of `ℤ`, so the new letter commutes with `ℤ` and the
-extension is the direct product `ℤ × ℤ`; for instance `ℤ(u, ℤ) ≃* ℤ²` for the generator
-`u = ofAdd 1`. -/
+/-- Extending the centralizer of an element {lean}`u` of $`\mathbb{Z}` by $`\mathbb{Z}` gives
+$`\mathbb{Z}^2`. Since $`\mathbb{Z}` is commutative, the centralizer of {lean}`u` is all of
+$`\mathbb{Z}`, so the new letter commutes with $`\mathbb{Z}` and the extension is the direct product
+$`\mathbb{Z} \times \mathbb{Z}`; for instance $`\mathbb{Z}(u, \mathbb{Z}) \simeq_{*} \mathbb{Z}^2`
+for the generator $`u = \operatorname{ofAdd}(1)`. -/
 def intEquiv (u : Multiplicative ℤ) : CentralizerExt u 1 ≃* Multiplicative ℤ × Multiplicative ℤ :=
   (equivProdOfMemCenter (mem_center_iff.2 fun g => mul_comm g u)).trans
     (MulEquiv.prodCongr (.refl _) (MulEquiv.funUnique (Fin 1) _))
@@ -530,8 +560,9 @@ def intEquiv (u : Multiplicative ℤ) : CentralizerExt u 1 ≃* Multiplicative �
     intEquiv u (t i) = (1, .ofAdd 1) := by
   simp [intEquiv, MulEquiv.prodCongr, Subsingleton.elim i 0]
 
-/-- The homomorphism `G(u, ℤ) →* ⟨G, t | [c, t] = 1, c ∈ C_G(u)⟩` that is the identity on `G` and
-sends `t₀` to `t`. -/
+/-- The homomorphism from $`G(u, \mathbb{Z})` to
+$`\langle G, t \mid [c, t] = 1, c \in C_G(u)\rangle` that is the identity on {lean}`G` and sends
+$`t_0` to {name}`t`. -/
 private def toHNNExtension :
     CentralizerExt u 1 →* HNNExtension G (centralizer {u}) (centralizer {u}) (.refl _) :=
   lift HNNExtension.of (fun _ => HNNExtension.t) (fun _ _ => Commute.refl _)
@@ -545,7 +576,7 @@ private theorem toHNNExtension_t (i : Fin 1) :
     toHNNExtension (t i : CentralizerExt u 1) = HNNExtension.t :=
   lift_t _ _ _ _ i
 
-/-- The inverse of `toHNNExtension`. -/
+/-- The inverse of {name}`toHNNExtension`. -/
 private def ofHNNExtension :
     HNNExtension G (centralizer {u}) (centralizer {u}) (.refl _) →* CentralizerExt u 1 :=
   HNNExtension.lift of (t 0) fun c => (commute_of_t c.property 0).symm.eq
@@ -560,8 +591,8 @@ private theorem ofHNNExtension_t :
       (t 0 : CentralizerExt u 1) :=
   HNNExtension.lift_t _ _ _
 
-/-- Extending a centralizer by `ℤ` is the HNN extension `⟨G, t | [c, t] = 1, c ∈ C_G(u)⟩` along the
-identity of `C_G(u)`. -/
+/-- Extending a centralizer by $`\mathbb{Z}` is the HNN extension
+$`\langle G, t | [c, t] = 1, c \in C_G(u)\rangle` along the identity of $`C_G(u)`. -/
 def equivHNNExtension :
     CentralizerExt u 1 ≃* HNNExtension G (centralizer {u}) (centralizer {u}) (.refl _) :=
   toHNNExtension.toMulEquiv ofHNNExtension
@@ -590,8 +621,9 @@ def equivHNNExtension :
 
 end CentralizerExt
 
-/-- A step `G ↦ G(u, ℤⁿ)` of an iterated extension of centralizers is *admissible* when `u` is not
-a proper power (in particular `u ≠ 1`) and the added rank `n` is positive. -/
+/-- A step $`G \mapsto G(u, \mathbb{Z}^n)` of an iterated extension of centralizers is _admissible_
+when {lean}`u` is not a proper power (in particular $`u \ne 1`) and the added rank {lean}`n` is
+positive. -/
 def IsAdmissibleCentralizerStep (u : G) (n : ℕ) : Prop :=
   ¬IsProperPower u ∧ 0 < n
 

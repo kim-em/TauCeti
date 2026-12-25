@@ -10,72 +10,86 @@ public import TauCeti.GroupTheory.GraphOfGroups.AGraph.Comparison
 import TauCeti.Algebra.Group.Equiv.Defs
 import TauCeti.GroupTheory.GraphOfGroups.Rank
 import TauCeti.GroupTheory.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Folds of `𝔸`-graphs
+# Folds of $`\mathbb{A}`-graphs
 
-Let `B` be an `𝔸`-graph and let `f₁ ≠ f₂` be two darts of `B` with the same initial vertex `x`, the
-same type `e` and the same label at their start, so that their labels are `(a, e, b₁)` and
-`(a, e, b₂)`. The fold identifying `f₂` with `f₁` takes one of two shapes, according as the terminal
-vertices `y₁` of `f₁` and `y₂` of `f₂` agree or not.
+Let $`B` be an $`\mathbb{A}`-graph and let $`f_1 \ne f_2` be two darts of $`B` with the same initial
+vertex $`x`, the same type $`e` and the same label at their start, so that their labels are
+$`(a, e, b_1)` and $`(a, e, b_2)`. The fold identifying $`f_2` with $`f_1` takes one of two shapes,
+according as the terminal vertices $`y_1` of $`f_1` and $`y_2` of $`f_2` agree or not.
 
-When `y₁ = y₂ = y`, the fold of the two parallel darts deletes the geometric edge of `f₂` and
-replaces the vertex group `B_y` by `⟨B_y, b₂⁻¹ b₁⟩`. The new generator `b₂⁻¹ b₁` is the element read
-along the closed path `f₂⁻¹ f₁` at `y`. The underlying graph is the fold `Γ_B.deleteEdge f₂` of the
-Serre graph of `B` (`TauCeti.SerreGraph.deleteEdgeHom`); the type map, the base vertex, the labels
-and the other vertex groups are those of `B`.
+When $`y_1 = y_2 = y`, the fold of the two parallel darts deletes the geometric edge of $`f_2` and
+replaces the vertex group $`B_y` by $`\langle B_y, b_2^{-1} b_1\rangle`. The new generator
+$`b_2^{-1} b_1` is the element read along the closed path $`f_2^{-1} f_1` at $`y`. The underlying
+graph is the fold $`\operatorname{deleteEdge}(\Gamma_B, f_2)` of the Serre graph of $`B`
+({name}`TauCeti.SerreGraph.deleteEdgeHom`); the type map, the base vertex, the labels and the other
+vertex groups are those of $`B`.
 
-The fold of two parallel darts preserves the represented subgroup. The folding map sends `f₂` to
-`f₁`, and the label of the reverse of `f₂` is that of the reverse of `f₁` up to the new generator,
-so that `L(B, u₀) ≤ L(B', u₀)` (`AGraph.subgroup_le_of_serreGraphHom`). Conversely the inclusion of
-the deletion into `B` with the enlarged vertex group gives `L(B', u₀)` inside the subgroup
-represented by that enlargement, which is `L(B, u₀)` since the new generator is read along a closed
-path of `B` (`AGraph.subgroup_mk_eq_of_le`). It preserves finiteness and does not increase the
-complexity: deleting an edge parallel to another one lowers the rank `#E - #V + 1` of the
-underlying graph by one, which compensates the possible increase by one of the rank of the vertex
-group at `y`.
+The fold of two parallel darts preserves the represented subgroup. The folding map sends $`f_2` to
+$`f_1`, and the label of the reverse of $`f_2` is that of the reverse of $`f_1` up to the new
+generator, so that $`L(B, u_0) \le L(B', u_0)`
+({name (full := TauCeti.GraphOfGroups.AGraph.subgroup_le_of_serreGraphHom)}`AGraph.subgroup_le_of_serreGraphHom`).
+Conversely the inclusion of the deletion into $`B` with the enlarged vertex group gives
+$`L(B', u_0)` inside the subgroup represented by that enlargement, which is $`L(B, u_0)` since the
+new generator is read along a closed path of $`B`
+({name (full := TauCeti.GraphOfGroups.AGraph.subgroup_mk_eq_of_le)}`AGraph.subgroup_mk_eq_of_le`).
+It preserves finiteness and does not increase the complexity: deleting an edge parallel to another
+one lowers the rank $`\#E - \#V + 1` of the underlying graph by one, which compensates the possible
+increase by one of the rank of the vertex group at $`y`.
 
-When `y₁ ≠ y₂` and moreover `b₁ = b₂`, the fold deletes the geometric edge of `f₂` and the vertex
-`y₂`, attaches every dart at `y₂` to `y₁` (`TauCeti.SerreGraph.fold`) and replaces `B_{y₁}` by
-`⟨B_{y₁}, B_{y₂}⟩`. The folding map gives `L(B, u₀) ≤ L(B', u₀')` as before. Conversely every path
-of the fold lifts to a path of `B` reading the same `𝔸`-path up to homotopy: a dart at `y₁` coming
-from `y₂` is preceded or followed by the path `f₁⁻¹ f₂` or its reverse, which reads `b₁⁻¹ b₂ = 1`,
-and an element `b ∈ B_{y₂}` at `y₁` is read along the closed path `f₁⁻¹ f₂ b f₂⁻¹ f₁`. This fold
-does not change the rank of the underlying graph, which loses one vertex and one geometric edge,
-and the rank of `⟨B_{y₁}, B_{y₂}⟩` is at most the sum of the ranks of `B_{y₁}` and `B_{y₂}`, so it
-does not increase the complexity either.
+When $`y_1 \ne y_2` and moreover $`b_1 = b_2`, the fold deletes the geometric edge of $`f_2` and the
+vertex $`y_2`, attaches every dart at $`y_2` to $`y_1` ({name}`TauCeti.SerreGraph.fold`) and
+replaces $`B_{y_1}` by $`\langle B_{y_1}, B_{y_2}\rangle`. The folding map gives
+$`L(B, u_0) \le L(B', u_0')` as before. Conversely every path of the fold lifts to a path of $`B`
+reading the same $`\mathbb{A}`-path up to homotopy: a dart at $`y_1` coming from $`y_2` is preceded
+or followed by the path $`f_1^{-1} f_2` or its reverse, which reads $`b_1^{-1} b_2 = 1`, and an
+element $`b \in B_{y_2}` at $`y_1` is read along the closed path $`f_1^{-1} f_2 b f_2^{-1} f_1`.
+This fold does not change the rank of the underlying graph, which loses one vertex and one geometric
+edge, and the rank of $`\langle B_{y_1}, B_{y_2}\rangle` is at most the sum of the ranks of
+$`B_{y_1}` and $`B_{y_2}`, so it does not increase the complexity either.
 
-Two darts with labels that are only equivalent in the sense of `AGraph.IsFolded`, that is with
-`(f₂)_α = a' (f₁)_α α_e(c)` for some `a' ∈ B_x` and `c ∈ A_e`, are given equal labels at their start
-by a simple adjustment at `f₂` by `a'⁻¹` followed by a Bass–Serre move at `f₂` by `c`, which do not
-change the represented subgroup, finiteness or the complexity (`AGraph.adjust`,
-`AGraph.bassSerre`). When `y₁ ≠ y₂`, a conjugation (`AGraph.conj`) at whichever of `y₁` and `y₂`
-is not the base vertex then makes the labels at the end equal as well, without changing the
-represented subgroup.
+Two darts with labels that are only equivalent in the sense of
+{name (full := TauCeti.GraphOfGroups.AGraph.IsFolded)}`AGraph.IsFolded`, that is with
+$`(f_2)_{\alpha} = a' (f_1)_{\alpha} \alpha_e(c)` for some $`a' \in B_x` and $`c \in A_e`, are given
+equal labels at their start by a simple adjustment at $`f_2` by $`a'^{-1}` followed by a Bass–Serre
+move at $`f_2` by $`c`, which do not change the represented subgroup, finiteness or the complexity
+({name (scope := "TauCeti.GroupTheory.GraphOfGroups.AGraph.Moves")}`TauCeti.GraphOfGroups.AGraph.adjust`,
+{name (scope := "TauCeti.GroupTheory.GraphOfGroups.AGraph.Moves")}`TauCeti.GraphOfGroups.AGraph.bassSerre`).
+When $`y_1 \ne y_2`, a conjugation
+({name (scope := "TauCeti.GroupTheory.GraphOfGroups.AGraph.Moves")}`TauCeti.GraphOfGroups.AGraph.conj`)
+at whichever of $`y_1` and $`y_2` is not the base vertex then makes the labels at the end equal as
+well, without changing the represented subgroup.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.AGraph.foldParallelGen`: the element `b₂⁻¹ b₁` of `A_[y]` at the common
-  terminal vertex of two darts.
-* `TauCeti.GraphOfGroups.AGraph.foldParallel`: the fold of two parallel darts with the same label at
-  their start.
-* `TauCeti.GraphOfGroups.AGraph.fold`: the fold of two darts with distinct terminal vertices.
+* {forward}`TauCeti.GraphOfGroups.AGraph.foldParallelGen`: the element $`b_2^{-1} b_1` of $`A_y` at
+  the common terminal vertex of two darts.
+* {forward}`TauCeti.GraphOfGroups.AGraph.foldParallel`: the fold of two parallel darts with the same
+  label at their start.
+* {forward}`TauCeti.GraphOfGroups.AGraph.fold`: the fold of two darts with distinct terminal
+  vertices.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.AGraph.foldParallelGen_mem_loopSubgroup`: the new generator is read along
-  the closed path `f₂⁻¹ f₁`.
-* `TauCeti.GraphOfGroups.AGraph.subgroup_foldParallel`,
-  `TauCeti.GraphOfGroups.AGraph.subgroup_fold`: the folds preserve the represented subgroup.
-* `TauCeti.GraphOfGroups.AGraph.IsFinite.foldParallel`,
-  `TauCeti.GraphOfGroups.AGraph.IsFinite.fold`: the folds of a finite `𝔸`-graph are finite.
-* `TauCeti.GraphOfGroups.AGraph.complexity_foldParallel_le`,
-  `TauCeti.GraphOfGroups.AGraph.complexity_fold_le`: the folds of a finite `𝔸`-graph have
-  complexity at most that of the original.
+* {forward}`TauCeti.GraphOfGroups.AGraph.foldParallelGen_mem_loopSubgroup`: the new generator is
+  read along the closed path $`f_2^{-1} f_1`.
+* {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_foldParallel`,
+  {forward}`TauCeti.GraphOfGroups.AGraph.subgroup_fold`: the folds preserve the represented
+  subgroup.
+* {forward}`TauCeti.GraphOfGroups.AGraph.IsFinite.foldParallel`,
+  {forward}`TauCeti.GraphOfGroups.AGraph.IsFinite.fold`: the folds of a finite $`\mathbb{A}`-graph
+  are finite.
+* {forward}`TauCeti.GraphOfGroups.AGraph.complexity_foldParallel_le`,
+  {forward}`TauCeti.GraphOfGroups.AGraph.complexity_fold_le`: the folds of a finite
+  $`\mathbb{A}`-graph have complexity at most that of the original.
 
 ## References
 
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §4.2 and Proposition 4.15; §6, Definition 6.1 and the
   proof of Theorem 6.2.
 -/
@@ -94,12 +108,13 @@ variable {Γ : SerreGraph.{u, v}} {𝔸 : GraphOfGroups.{u, v, w, x} Γ} {v₀ :
 
 variable (B : AGraph.{u, v, w, x, u', v'} 𝔸 v₀) {f₁ f₂ : B.graph.E}
 
-/-- The element `b₂⁻¹ b₁` of the vertex group `A_[y]` at the common terminal vertex `y` of two darts
-`f₁` and `f₂` with end labels `b₁ = (f₁)_ω` and `b₂ = (f₂)_ω`. It is written as
-`(f₂⁻¹)_α ((f₁⁻¹)_α)⁻¹`, with the labels at the start of the reverse darts read in `A_[y]`, which is
-`b₂⁻¹ b₁` by the label condition `(f⁻¹)_α = (f_ω)⁻¹` (`AGraph.labelα_rev`). When `f₁` and `f₂` have
-the same initial vertex and the same label at their start, it is read along the closed path
-`f₂⁻¹ f₁` at `y` (`AGraph.foldParallelGen_mem_loopSubgroup`). -/
+/-- The element $`b_2^{-1} b_1` of the vertex group $`A_y` at the common terminal vertex $`y` of two
+darts {lean}`f₁` and {lean}`f₂` with end labels $`b_1 = (f_1)_{\omega}` and $`b_2 = (f_2)_{\omega}`.
+It is written as $`(f_2^{-1})_{\alpha} ((f_1^{-1})_{\alpha})^{-1}`, with the labels at the start of
+the reverse darts read in $`A_y`, which is $`b_2^{-1} b_1` by the label condition
+$`(f^{-1})_{\alpha} = (f_{\omega})^{-1}` ({name}`AGraph.labelα_rev`). When {lean}`f₁` and {lean}`f₂`
+have the same initial vertex and the same label at their start, it is read along the closed path
+$`f_2^{-1} f_1` at $`y` ({forward}`AGraph.foldParallelGen_mem_loopSubgroup`). -/
 def foldParallelGen (htgt : B.graph.tgt f₁ = B.graph.tgt f₂) :
     𝔸.vertexGroup (B.typ.mapV (B.graph.tgt f₁)) :=
   MulEquiv.cast (M := 𝔸.vertexGroup)
@@ -117,14 +132,17 @@ theorem foldParallelGen_def (htgt : B.graph.tgt f₁ = B.graph.tgt f₂) :
   (rfl)
 
 open scoped Classical in
-/-- The fold of two parallel darts `f₁` and `f₂` of an `𝔸`-graph `B`, with common terminal vertex
-`y`: the `𝔸`-graph on the graph `Γ_B.deleteEdge f₂` without the geometric edge of `f₂`, with the
-type map, the base vertex and the labels of `B`, with the vertex group `⟨B_y, b₂⁻¹ b₁⟩` at `y`
-(`AGraph.foldParallelGen`) and with the vertex groups of `B` at the other vertices. It is the fold
-identifying `f₂` with `f₁` when the two darts have the same initial vertex, the same type and the
-same label at their start. As for the moves `AGraph.conj`, the definition is exposed and unfolds at
-instance transparency, so that vertices and darts of `Γ_B.deleteEdge f₂` are accepted as vertices
-and darts of the fold. -/
+/-- The fold of two parallel darts {lean}`f₁` and {lean}`f₂` of an {lean}`𝔸`-graph {lean}`B`, with
+common terminal vertex $`y`: the {lean}`𝔸`-graph on the graph
+$`\operatorname{deleteEdge}(\Gamma_B, f_2)` without the geometric edge of {lean}`f₂`, with the type
+map, the base vertex and the labels of {lean}`B`, with the vertex group
+$`\langle B_y, b_2^{-1} b_1\rangle` at $`y` ({name}`AGraph.foldParallelGen`) and with the vertex
+groups of {lean}`B` at the other vertices. It is the fold identifying {lean}`f₂` with {lean}`f₁`
+when the two darts have the same initial vertex, the same type and the same label at their start. As
+for the moves
+{name (scope := "TauCeti.GroupTheory.GraphOfGroups.AGraph.Moves")}`TauCeti.GraphOfGroups.AGraph.conj`,
+the definition is exposed and unfolds at instance transparency, so that vertices and darts of
+$`\operatorname{deleteEdge}(\Gamma_B, f_2)` are accepted as vertices and darts of the fold. -/
 @[expose, instance_reducible]
 noncomputable def foldParallel (htgt : B.graph.tgt f₁ = B.graph.tgt f₂) :
     AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
@@ -154,22 +172,23 @@ variable (htgt : B.graph.tgt f₁ = B.graph.tgt f₂)
 @[simp] theorem foldParallel_base : (B.foldParallel htgt).base = B.base :=
   rfl
 
-/-- The vertex group of the fold at the common terminal vertex `y` of `f₁` and `f₂` is
-`⟨B_y, b₂⁻¹ b₁⟩`. -/
+/-- The vertex group of the fold at the common terminal vertex $`y` of {lean}`f₁` and {lean}`f₂` is
+$`\langle B_y, b_2^{-1} b_1\rangle`. -/
 @[simp] theorem foldParallel_grp_tgt : (B.foldParallel htgt).grp (B.graph.tgt f₁) =
     B.grp (B.graph.tgt f₁) ⊔ Subgroup.zpowers (B.foldParallelGen htgt) := by
   classical
   exact Function.update_self ..
 
-/-- The vertex groups of the fold away from the common terminal vertex of `f₁` and `f₂` are those
-of `B`. -/
+/-- The vertex groups of the fold away from the common terminal vertex of {lean}`f₁` and {lean}`f₂`
+are those of {lean}`B`. -/
 theorem foldParallel_grp_of_ne {z : B.graph.V} (hz : z ≠ B.graph.tgt f₁) :
     (B.foldParallel htgt).grp z = B.grp z := by
   classical
   exact Function.update_of_ne hz ..
 
-/-- A property holds of every vertex group of the fold exactly when it holds of `⟨B_y, b₂⁻¹ b₁⟩` at
-the common terminal vertex `y` of `f₁` and `f₂` and of `B_z` at every other vertex `z`. -/
+/-- A property holds of every vertex group of the fold exactly when it holds of
+$`\langle B_y, b_2^{-1} b_1\rangle` at the common terminal vertex $`y` of {lean}`f₁` and {lean}`f₂`
+and of $`B_z` at every other vertex $`z`. -/
 theorem forall_foldParallel_grp_iff
     {P : ∀ z : B.graph.V, Subgroup (𝔸.vertexGroup (B.typ.mapV z)) → Prop} :
     (∀ z, P z ((B.foldParallel htgt).grp z)) ↔
@@ -178,7 +197,7 @@ theorem forall_foldParallel_grp_iff
   classical
   exact Function.forall_update_iff B.grp P
 
-/-- Every vertex group of `B` lies in the corresponding vertex group of the fold. -/
+/-- Every vertex group of {lean}`B` lies in the corresponding vertex group of the fold. -/
 theorem grp_le_foldParallel_grp : ∀ z, B.grp z ≤ (B.foldParallel htgt).grp z :=
   (forall_foldParallel_grp_iff B htgt (P := fun z H => B.grp z ≤ H)).2
     ⟨le_sup_left, fun _ _ => le_rfl⟩
@@ -187,7 +206,7 @@ theorem grp_le_foldParallel_grp : ∀ z, B.grp z ≤ (B.foldParallel htgt).grp z
     (B.foldParallel htgt).labelα f = B.labelα f.val :=
   rfl
 
-/-- The label at the end of a dart of the fold is its label at the end in `B`. -/
+/-- The label at the end of a dart of the fold is its label at the end in {lean}`B`. -/
 @[simp] theorem labelω_foldParallel (f : (B.graph.deleteEdge f₂).E) :
     (B.foldParallel htgt).labelω f = B.labelω f.val := by
   rw [labelω_def, labelω_def]
@@ -197,9 +216,9 @@ theorem grp_le_foldParallel_grp : ∀ z, B.grp z ≤ (B.foldParallel htgt).grp z
 
 variable {B htgt}
 
-/-- The new generator `b₂⁻¹ b₁` of the vertex group at `y` is read along the closed path `f₂⁻¹ f₁`
-at `y`, when `f₁` and `f₂` have the same initial vertex, the same type and the same label at their
-start. -/
+/-- The new generator $`b_2^{-1} b_1` of the vertex group at $`y` is read along the closed path
+$`f_2^{-1} f_1` at $`y`, when {lean}`f₁` and {lean}`f₂` have the same initial vertex, the same type
+and the same label at their start. -/
 theorem foldParallelGen_mem_loopSubgroup (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (he : B.typ.mapE f₂ = B.typ.mapE f₁)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁) :
@@ -230,10 +249,11 @@ theorem foldParallelGen_mem_loopSubgroup (hsrc : B.graph.src f₁ = B.graph.src 
     -- Both sides transport `(f₁⁻¹)_α` along proofs of equalities of the same types.
     rfl
 
-/-- The label condition of `AGraph.subgroup_le_of_serreGraphHom` for the folding
-map: a dart `f` of `B` and its image `d` in the fold, which is `f` itself, `f₁` for `f = f₂`, or the
-reverse of `f₁` for `f` the reverse of `f₂`. The label of `f` is that of `d` up to an element of the
-vertex group of the fold at the start of `d`: `1`, or the new generator for the reverse of `f₂`. -/
+/-- The label condition of {name}`AGraph.subgroup_le_of_serreGraphHom` for the folding map: a dart
+{lean}`f` of {lean}`B` and its image {lean}`d` in the fold, which is {lean}`f` itself, {lean}`f₁`
+for $`f = f_2`, or the reverse of {lean}`f₁` for {lean}`f` the reverse of {lean}`f₂`. The label of
+{lean}`f` is that of {lean}`d` up to an element of the vertex group of the fold at the start of
+{lean}`d`: $`1`, or the new generator for the reverse of {lean}`f₂`. -/
 private theorem exists_labelα_eq_foldParallel (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (he : B.typ.mapE f₂ = B.typ.mapE f₁)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
@@ -309,7 +329,7 @@ theorem subgroup_foldParallel (hne : f₁ ≠ f₂) (hsrc : B.graph.src f₁ = B
     · exact exists_labelα_eq_foldParallel hsrc he hα
         ((SerreGraph.deleteEdgeHom_mapE_eq_iff h hsrc htgt).1 rfl) _
 
-/-- The fold of two distinct parallel darts of a finite `𝔸`-graph is finite. -/
+/-- The fold of two distinct parallel darts of a finite {lean}`𝔸`-graph is finite. -/
 theorem IsFinite.foldParallel (hB : B.IsFinite) (hne : f₁ ≠ f₂)
     (hsrc : B.graph.src f₁ = B.graph.src f₂) : (B.foldParallel htgt).IsFinite where
   finite_E := by
@@ -319,8 +339,9 @@ theorem IsFinite.foldParallel (hB : B.IsFinite) (hne : f₁ ≠ f₂)
   fg := (forall_foldParallel_grp_iff B htgt (P := fun _ H => H.FG)).2
     ⟨(hB.fg _).sup (Group.fg_iff_subgroup_fg _ |>.1 inferInstance), fun z _ => hB.fg z⟩
 
-/-- The ranks of the vertex groups of the fold of a finite `𝔸`-graph sum to at most one more than
-those of `B`: only the vertex group at the common terminal vertex changes, by one generator. -/
+/-- The ranks of the vertex groups of the fold of a finite {lean}`𝔸`-graph sum to at most one more
+than those of {lean}`B`: only the vertex group at the common terminal vertex changes, by one
+generator. -/
 private theorem finsum_rankGrp_foldParallel_le (hB : B.IsFinite) (hne : f₁ ≠ f₂)
     (hsrc : B.graph.src f₁ = B.graph.src f₂) :
     ∑ᶠ z, (B.foldParallel htgt).rankGrp z ≤ (∑ᶠ z, B.rankGrp z) + 1 := by
@@ -352,9 +373,10 @@ private theorem finsum_rankGrp_foldParallel_le (hB : B.IsFinite) (hne : f₁ ≠
     exact (rankGrp_congr (B := B.foldParallel htgt) (B' := B)
       (MulEquiv.subgroupCongr (foldParallel_grp_of_ne B htgt hz))).le
 
-/-- The fold of two distinct parallel darts of a finite `𝔸`-graph does not increase the complexity:
-the rank of the underlying graph drops by one, and the rank of the vertex group at the common
-terminal vertex grows by at most one (Kapovich, Weidmann and Myasnikov, proof of Theorem 6.2). -/
+/-- The fold of two distinct parallel darts of a finite {lean}`𝔸`-graph does not increase the
+complexity: the rank of the underlying graph drops by one, and the rank of the vertex group at the
+common terminal vertex grows by at most one (Kapovich, Weidmann and Myasnikov, proof of Theorem
+6.2). -/
 theorem complexity_foldParallel_le (hB : B.IsFinite) (hne : f₁ ≠ f₂)
     (hsrc : B.graph.src f₁ = B.graph.src f₂) :
     (B.foldParallel htgt).complexity ≤ B.complexity := by
@@ -385,15 +407,17 @@ section fold
 variable (htgt : B.graph.tgt f₁ ≠ B.graph.tgt f₂) (he : B.typ.mapE f₂ = B.typ.mapE f₁)
 
 open scoped Classical in
-/-- The fold of two darts `f₁` and `f₂` of an `𝔸`-graph `B` with the same type and distinct
-terminal vertices `y₁` and `y₂`. It is the `𝔸`-graph on the fold `Γ_B.fold f₁ f₂` of the underlying
-graph, which deletes the geometric edge of `f₂` and the vertex `y₂` and attaches every dart at `y₂`
-to `y₁`. The type map is induced by that of `B`, the base vertex is the image of that of `B`, and
-the labels are those of `B`. The vertex group at `y₁` is `⟨B_{y₁}, B_{y₂}⟩`, with `B_{y₂}` read in
-`A_[y₂] = A_[y₁]`; the other vertex groups are those of `B`. It is the fold identifying `f₂` with
-`f₁` when the two darts have the same initial vertex and the same labels at both ends. As for
-`AGraph.foldParallel`, the definition is exposed and unfolds at instance transparency, so that
-vertices and darts of `Γ_B.fold f₁ f₂` are accepted as vertices and darts of the fold. -/
+/-- The fold of two darts {lean}`f₁` and {lean}`f₂` of an {lean}`𝔸`-graph {lean}`B` with the same
+type and distinct terminal vertices $`y_1` and $`y_2`. It is the {lean}`𝔸`-graph on the fold
+$`\operatorname{fold}(\Gamma_B, f_1, f_2)` of the underlying graph, which deletes the geometric edge
+of {lean}`f₂` and the vertex $`y_2` and attaches every dart at $`y_2` to $`y_1`. The type map is
+induced by that of {lean}`B`, the base vertex is the image of that of {lean}`B`, and the labels are
+those of {lean}`B`. The vertex group at $`y_1` is $`\langle B_{y_1}, B_{y_2}\rangle`, with
+$`B_{y_2}` read in $`A_{[y_2]} = A_{[y_1]}`; the other vertex groups are those of {lean}`B`. It is
+the fold identifying {lean}`f₂` with {lean}`f₁` when the two darts have the same initial vertex and
+the same labels at both ends. As for {name}`AGraph.foldParallel`, the definition is exposed and
+unfolds at instance transparency, so that vertices and darts of
+$`\operatorname{fold}(\Gamma_B, f_1, f_2)` are accepted as vertices and darts of the fold. -/
 @[expose, instance_reducible]
 noncomputable def fold : AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
   graph := B.graph.fold f₁ f₂ htgt
@@ -419,24 +443,25 @@ noncomputable def fold : AGraph.{u, v, w, x, u', v'} 𝔸 v₀ where
 @[simp] theorem fold_base : (B.fold htgt he).base = B.graph.foldV f₁ f₂ htgt B.base :=
   rfl
 
-/-- The vertex group of the fold at the common image `y₁` of the terminal vertices `y₁` and `y₂` of
-`f₁` and `f₂` is `⟨B_{y₁}, B_{y₂}⟩`, with `B_{y₂}` read in the vertex group `A_[y₁] = A_[y₂]`. -/
+/-- The vertex group of the fold at the common image $`y_1` of the terminal vertices $`y_1` and
+$`y_2` of {lean}`f₁` and {lean}`f₂` is $`\langle B_{y_1}, B_{y_2}\rangle`, with $`B_{y_2}` read in
+the vertex group $`A_{[y_1]} = A_{[y_2]}`. -/
 @[simp] theorem fold_grp_tgt : (B.fold htgt he).grp ⟨B.graph.tgt f₁, htgt⟩ =
     B.grp (B.graph.tgt f₁) ⊔ (B.grp (B.graph.tgt f₂)).map
       (MulEquiv.cast (M := 𝔸.vertexGroup) (B.typ.mapV_tgt_eq_of_mapE_eq he)).toMonoidHom := by
   classical
   exact Function.update_self (f := fun z : (B.graph.fold f₁ f₂ htgt).V => B.grp z.val) ..
 
-/-- The vertex groups of the fold away from the common image of the terminal vertices of `f₁` and
-`f₂` are those of `B`. -/
+/-- The vertex groups of the fold away from the common image of the terminal vertices of {lean}`f₁`
+and {lean}`f₂` are those of {lean}`B`. -/
 theorem fold_grp_of_ne {z : (B.graph.fold f₁ f₂ htgt).V} (hz : z ≠ ⟨B.graph.tgt f₁, htgt⟩) :
     (B.fold htgt he).grp z = B.grp z.val := by
   classical
   exact Function.update_of_ne (f := fun z : (B.graph.fold f₁ f₂ htgt).V => B.grp z.val) hz ..
 
-/-- A property holds of every vertex group of the fold exactly when it holds of `⟨B_{y₁}, B_{y₂}⟩`
-at the common image `y₁` of the terminal vertices of `f₁` and `f₂` and of `B_z` at every other
-vertex `z`. -/
+/-- A property holds of every vertex group of the fold exactly when it holds of
+$`\langle B_{y_1}, B_{y_2}\rangle` at the common image $`y_1` of the terminal vertices of {lean}`f₁`
+and {lean}`f₂` and of $`B_z` at every other vertex $`z`. -/
 theorem forall_fold_grp_iff
     {P : ∀ z : (B.graph.fold f₁ f₂ htgt).V, Subgroup (𝔸.vertexGroup (B.typ.mapV z.val)) → Prop} :
     (∀ z, P z ((B.fold htgt he).grp z)) ↔
@@ -446,8 +471,8 @@ theorem forall_fold_grp_iff
   classical
   exact Function.forall_update_iff (fun z : (B.graph.fold f₁ f₂ htgt).V => B.grp z.val) P
 
-/-- Every vertex group of `B` at a vertex of the fold lies in the corresponding vertex group of the
-fold. -/
+/-- Every vertex group of {lean}`B` at a vertex of the fold lies in the corresponding vertex group
+of the fold. -/
 theorem grp_le_fold_grp : ∀ z : (B.graph.fold f₁ f₂ htgt).V, B.grp z.val ≤ (B.fold htgt he).grp z :=
   (forall_fold_grp_iff B htgt he (P := fun z H => B.grp z.val ≤ H)).2
     ⟨le_sup_left, fun _ _ => le_rfl⟩
@@ -456,7 +481,7 @@ theorem grp_le_fold_grp : ∀ z : (B.graph.fold f₁ f₂ htgt).V, B.grp z.val �
     (B.fold htgt he).labelα f = B.labelα f.val :=
   rfl
 
-/-- The label at the end of a dart of the fold is its label at the end in `B`. -/
+/-- The label at the end of a dart of the fold is its label at the end in {lean}`B`. -/
 @[simp] theorem labelω_fold (f : (B.graph.fold f₁ f₂ htgt).E) :
     (B.fold htgt he).labelω f = B.labelω f.val := by
   rw [labelω_def, labelω_def]
@@ -466,15 +491,16 @@ theorem grp_le_fold_grp : ∀ z : (B.graph.fold f₁ f₂ htgt).V, B.grp z.val �
 
 variable {B htgt he}
 
-/-- The path `f₁⁻¹ f₂` of the graph of groups of `B`, from the terminal vertex of `f₁` to that of
-`f₂` through their common initial vertex. -/
+/-- The path $`f_1^{-1} f_2` of the graph of groups of {lean}`B`, from the terminal vertex of
+{lean}`f₁` to that of {lean}`f₂` through their common initial vertex. -/
 private def connector (hsrc : B.graph.src f₁ = B.graph.src f₂) :
     B.toGraphOfGroups.Path ⟨B.graph.tgt f₁⟩ ⟨B.graph.tgt f₂⟩ :=
   (Path.ofDart ⟨B.graph.rev f₁, B.graph.src_rev f₁, B.graph.tgt_rev f₁⟩).comp
     (Path.ofDart ⟨f₂, hsrc.symm, rfl⟩)
 
-/-- The letters `x, D, y, x', D⁻¹, x⁻¹` with `y x' = 1`, where the last two are read at a vertex
-equal to the initial vertex of `D`, cancel before any path, up to transporting that path. -/
+/-- The letters $`x, D, y, x', D^{-1}, x^{-1}` with {lean}`y * x' = 1`, where the last two are read
+at a vertex equal to the initial vertex of {lean}`D`, cancel before any path, up to transporting
+that path. -/
 private theorem homotopic_cons_dart_reverse_comp {a b a₂ : Γ.V} {z : 𝔸.LetterVertex}
     (D : a ⟶ b) (D₂ : b ⟶ a₂) (hD : D₂.val = Γ.rev D.val) (x : 𝔸.vertexGroup a)
     {y x' : 𝔸.vertexGroup b} (hyx : y * x' = 1) {ω : 𝔸.vertexGroup a₂} (hω : HEq x⁻¹ ω)
@@ -492,9 +518,9 @@ private theorem homotopic_cons_dart_reverse_comp {a b a₂ : Γ.V} {z : 𝔸.Let
   rw [Quiver.Path.nil_comp]
   exact .refl _
 
-/-- The path `f₁⁻¹ f₂` reads like a transport from `[y₂]` to `[y₁]` when `f₁` and `f₂` have the
-same labels: followed by any path, it is homotopic to that path with its initial vertex
-transported. -/
+/-- The path $`f_1^{-1} f_2` reads like a transport from $`[y_2]` to $`[y_1]` when {lean}`f₁` and
+{lean}`f₂` have the same labels: followed by any path, it is homotopic to that path with its initial
+vertex transported. -/
 private theorem homotopic_mapPath_connector_comp (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁)
@@ -522,7 +548,7 @@ private theorem homotopic_mapPath_connector_comp (hsrc : B.graph.src f₁ = B.gr
       ((MulEquiv.cast_heq_cast_iff (M := 𝔸.vertexGroup) _ he).1
         (heq_of_eq (h₁.symm.trans hω.symm)))
 
-/-- A path `X` reading like a transport along `a = a'` on the left also does on the right. -/
+/-- A path {lean}`X` reading like a transport along $`a = a'` on the left also does on the right. -/
 private theorem homotopic_comp_reverse_of_forall {a a' : 𝔸.LetterVertex} {X : 𝔸.Path a' a}
     (hX : ∀ {z : 𝔸.LetterVertex} (P : 𝔸.Path a z) (h : a = a'),
       Path.Homotopic (X.comp P) (Quiver.Path.cast h rfl P))
@@ -551,8 +577,8 @@ private theorem cast_mk_reverse_comp_comp {a a' : Γ.V} {X : 𝔸.Path ⟨a'⟩ 
   exact this.trans hQ
 
 variable (htgt) in
-/-- Every vertex `w` of `B` is joined to the vertex of `B` underlying its image in the fold by a
-path reading like a transport: the empty path, or `f₁⁻¹ f₂` for `w = y₂`. -/
+/-- Every vertex {lean}`w` of {lean}`B` is joined to the vertex of {lean}`B` underlying its image in
+the fold by a path reading like a transport: the empty path, or $`f_1^{-1} f_2` for $`w = y_2`. -/
 private theorem exists_connector (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁)
@@ -570,8 +596,8 @@ private theorem exists_connector (hsrc : B.graph.src f₁ = B.graph.src f₂)
     rw [Hom.mapPath_nil, Quiver.Path.nil_comp, Quiver.Path.cast_rfl_rfl]
     exact .refl _
 
-/-- The letters `g, d, k` and `g', d', k'` of the same dart of `Γ` agree up to transporting the
-endpoints when the vertex group elements do. -/
+/-- The letters $`g, d, k` and $`g', d', k'` of the same dart of {lean}`Γ` agree up to transporting
+the endpoints when the vertex group elements do. -/
 private theorem heq_ofVertex_comp_ofDart_comp_ofVertex {a a' b b' : Γ.V} (ha : a = a')
     (hb : b = b') {g : 𝔸.vertexGroup a} {g' : 𝔸.vertexGroup a'} (hg : HEq g g') {d : a ⟶ b}
     {d' : a' ⟶ b'} (hd : d.val = d'.val) {k : 𝔸.vertexGroup b} {k' : 𝔸.vertexGroup b'}
@@ -584,7 +610,7 @@ private theorem heq_ofVertex_comp_ofDart_comp_ofVertex {a a' b b' : Γ.V} (ha : 
   obtain rfl : d = d' := Subtype.ext hd
   rfl
 
-/-- A dart of the fold lifts to a path of `B` reading the same letters up to homotopy. -/
+/-- A dart of the fold lifts to a path of {lean}`B` reading the same letters up to homotopy. -/
 private theorem exists_path_dart (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁)
@@ -622,8 +648,8 @@ private theorem exists_path_dart (hsrc : B.graph.src f₁ = B.graph.src f₂)
       exact (MulEquiv.cast_heq_cast_iff _ _).2 .rfl
   exact key ▸ .refl _
 
-/-- The vertex groups of the fold are read along closed paths of `B`: an element of `B_{y₂}`, read
-at `y₁`, along the closed path `f₁⁻¹ f₂ b f₂⁻¹ f₁`. -/
+/-- The vertex groups of the fold are read along closed paths of {lean}`B`: an element of
+$`B_{y_2}`, read at $`y_1`, along the closed path $`f_1^{-1} f_2 b f_2^{-1} f_1`. -/
 private theorem fold_grp_le_loopSubgroup (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁) :
@@ -644,7 +670,8 @@ private theorem fold_grp_le_loopSubgroup (hsrc : B.graph.src f₁ = B.graph.src 
   rw [Quiver.Path.cast_cast, Path.cast_ofVertex (B.typ.mapV_tgt_eq_of_mapE_eq he)]
   exact .refl _
 
-/-- A path of the fold lifts to a path of `B` reading the same `𝔸`-path up to homotopy. -/
+/-- A path of the fold lifts to a path of {lean}`B` reading the same {lean}`𝔸`-path up to homotopy.
+-/
 private theorem exists_path_lift (hsrc : B.graph.src f₁ = B.graph.src f₂)
     (hα : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.src e)) he (B.labelα f₂) = B.labelα f₁)
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁)
@@ -676,7 +703,8 @@ private theorem exists_path_lift (hsrc : B.graph.src f₁ = B.graph.src f₂)
       rw [Hom.mapPath_comp, Hom.mapPath_cons]
       exact h.comp hr
 
-/-- The labels at the start of the reverses of `f₁` and `f₂` agree when their end labels do. -/
+/-- The labels at the start of the reverses of {lean}`f₁` and {lean}`f₂` agree when their end labels
+do. -/
 private theorem heq_labelα_rev
     (hω : MulEquiv.cast (M := fun e => 𝔸.vertexGroup (Γ.tgt e)) he (B.labelω f₂) = B.labelω f₁) :
     HEq (B.labelα (B.graph.rev f₂)) (B.labelα (B.graph.rev f₁)) := by
@@ -684,8 +712,8 @@ private theorem heq_labelα_rev
   exact (MulEquiv.cast_heq _ _).symm.trans
     ((MulEquiv.cast_heq_cast_iff (N := 𝔸.vertexGroup) he _).1 (heq_of_eq hω))
 
-/-- An element of the vertex group of `B` at `z` lies in the vertex group of the fold at the image
-of `z`. -/
+/-- An element of the vertex group of {lean}`B` at {lean}`z` lies in the vertex group of the fold at
+the image of {lean}`z`. -/
 private theorem cast_mem_fold_grp {z : B.graph.V} {c : 𝔸.vertexGroup (B.typ.mapV z)}
     (hc : c ∈ B.grp z) {z' : (B.graph.fold f₁ f₂ htgt).V} (hz : B.graph.foldV f₁ f₂ htgt z = z')
     (h : B.typ.mapV z = B.typ.mapV z'.val) :
@@ -731,7 +759,7 @@ theorem subgroup_fold (hsrc : B.graph.src f₁ = B.graph.src f₂)
           (congr_arg_heq B.labelα h.symm))
       · exact (heq_labelα_rev hω).trans (congr_arg_heq B.labelα h.symm)
 
-/-- The vertex groups of the fold are finitely generated when those of `B` are. -/
+/-- The vertex groups of the fold are finitely generated when those of {lean}`B` are. -/
 private theorem fg_fold_grp (hB : ∀ z, (B.grp z).FG) (z : (B.graph.fold f₁ f₂ htgt).V) :
     ((B.fold htgt he).grp z).FG :=
   (forall_fold_grp_iff B htgt he (P := fun _ H => H.FG)).2
@@ -739,7 +767,7 @@ private theorem fg_fold_grp (hB : ∀ z, (B.grp z).FG) (z : (B.graph.fold f₁ f
       have := (Group.fg_iff_subgroup_fg _).2 (hB (B.graph.tgt f₂))
       exact (Group.fg_iff_subgroup_fg _).1 inferInstance), fun _ _ => hB _⟩ z
 
-/-- The fold of a finite `𝔸`-graph along two darts with the same initial vertex and distinct
+/-- The fold of a finite {lean}`𝔸`-graph along two darts with the same initial vertex and distinct
 terminal vertices is finite. -/
 theorem IsFinite.fold (hB : B.IsFinite) (hsrc : B.graph.src f₁ = B.graph.src f₂) :
     (B.fold htgt he).IsFinite where
@@ -749,8 +777,9 @@ theorem IsFinite.fold (hB : B.IsFinite) (hsrc : B.graph.src f₁ = B.graph.src f
   connected := hB.connected.fold htgt hsrc
   fg := fg_fold_grp hB.fg
 
-/-- The ranks of the vertex groups of the fold of a finite `𝔸`-graph sum to at most those of `B`:
-the vertex group `⟨B_{y₁}, B_{y₂}⟩` replaces `B_{y₁}` and `B_{y₂}`. -/
+/-- The ranks of the vertex groups of the fold of a finite {lean}`𝔸`-graph sum to at most those of
+{lean}`B`: the vertex group $`\langle B_{y_1}, B_{y_2}\rangle` replaces $`B_{y_1}` and $`B_{y_2}`.
+-/
 private theorem finsum_rankGrp_fold_le (hB : B.IsFinite) :
     ∑ᶠ z, (B.fold htgt he).rankGrp z ≤ ∑ᶠ z, B.rankGrp z := by
   classical
@@ -791,10 +820,11 @@ private theorem finsum_rankGrp_fold_le (hB : B.IsFinite) :
     exact (rankGrp_congr (B := B.fold htgt he) (B' := B)
       (MulEquiv.subgroupCongr (fold_grp_of_ne B htgt he hz))).le
 
-/-- The fold of two darts with distinct terminal vertices of a finite `𝔸`-graph does not increase
-the complexity: the underlying graph loses one vertex and one geometric edge, so its rank does not
-change, and the vertex groups `B_{y₁}` and `B_{y₂}` are replaced by `⟨B_{y₁}, B_{y₂}⟩`, of rank at
-most the sum of their ranks (Kapovich, Weidmann and Myasnikov, proof of Theorem 6.2). -/
+/-- The fold of two darts with distinct terminal vertices of a finite {lean}`𝔸`-graph does not
+increase the complexity: the underlying graph loses one vertex and one geometric edge, so its rank
+does not change, and the vertex groups $`B_{y_1}` and $`B_{y_2}` are replaced by
+$`\langle B_{y_1}, B_{y_2}\rangle`, of rank at most the sum of their ranks (Kapovich, Weidmann and
+Myasnikov, proof of Theorem 6.2). -/
 theorem complexity_fold_le (hB : B.IsFinite) :
     (B.fold htgt he).complexity ≤ B.complexity := by
   have := hB.finite_E

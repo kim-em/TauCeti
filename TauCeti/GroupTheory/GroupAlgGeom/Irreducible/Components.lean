@@ -10,51 +10,58 @@ public import TauCeti.GroupTheory.GroupAlgGeom.EquationallyNoetherian
 public import TauCeti.GroupTheory.GroupAlgGeom.Zariski
 public import Mathlib.Topology.NoetherianSpace
 import TauCeti.Topology.NoetherianSpace.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherian Zariski topologies and irreducible components
 
-Let `H` receive the coefficients `G` through `ι : G →* H`. Equational Noetherianity of `H` is the
-descending chain condition on Zariski closed sets: `H` is equationally Noetherian exactly when the
-Zariski topology on `H^X` is a Noetherian space for every finite type of variables `X`. Over an
-equationally Noetherian group, every subset of `H^X` is in fact Zariski compact.
+Let $`H` receive the coefficients $`G` through a monoid homomorphism $`\iota` from $`G` to $`H`.
+Equational Noetherianity of $`H` is the descending chain condition on Zariski closed sets: $`H` is
+equationally Noetherian exactly when the Zariski topology on $`H^X` is a Noetherian space for every
+finite type of variables $`X`. Over an equationally Noetherian group, every subset of $`H^X` is in
+fact Zariski compact.
 
 Every irreducible closed set is algebraic
-(`TauCeti.GroupAlgGeom.V_I_eq_of_isIrreducible_of_isClosed`), so over an equationally Noetherian
-group, every closed set `Y ⊆ H^X` is an irredundant finite union `Y₁ ∪ ⋯ ∪ Yₘ` of irreducible
-algebraic sets. The `Yᵢ` are the maximal irreducible subsets of `Y`, so the
-decomposition is unique (`TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain`). Each `Yᵢ` is
-the solution set of a finite system, and two irredundant families of systems for `Y` have the same
-solution sets up to a bijection of the indices (`TauCeti.exists_equiv_eq_of_iUnion_eq`, solution
-sets being closed). More generally, if the irreducible solution sets of finitely many systems
-cover `Y`, possibly with repetitions and with members contained in others, the components of `Y`
-are the inclusion-maximal members of the cover (`TauCeti.maximal_isIrreducible_subset_iUnion_iff`).
+({name}`TauCeti.GroupAlgGeom.V_I_eq_of_isIrreducible_of_isClosed`), so over an equationally
+Noetherian group, every closed set $`Y \subseteq H^X` is an irredundant finite union
+$`Y_1 \cup \cdots \cup Y_m` of irreducible algebraic sets. The $`Y_i` are the maximal irreducible
+subsets of $`Y`, so the decomposition is unique
+({name}`TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain`). Each $`Y_i` is the solution set of
+a finite system, and two irredundant families of systems for $`Y` have the same solution sets up to
+a bijection of the indices ({name}`TauCeti.exists_equiv_eq_of_iUnion_eq`, solution sets being
+closed). More generally, if the irreducible solution sets of finitely many systems cover $`Y`,
+possibly with repetitions and with members contained in others, the components of $`Y` are the
+inclusion-maximal members of the cover ({name}`TauCeti.maximal_isIrreducible_subset_iUnion_iff`).
 
-If the solution set of `S` is covered by those of systems `Tᵢ`, contained in it, the coordinate
-group `G_{R(S)}` embeds in `∏ᵢ G_{R(Tᵢ)}` compatibly with the coefficients, because
-`Rad_H(S) = ⋂ᵢ Rad_H(Tᵢ)`. Applied to the irreducible components, this embeds the coordinate group
-of an algebraic set in the product of the coordinate groups of its components. Over a domain `H`
-no Noetherian hypothesis is needed for two pieces: the union `V_H(S) ∪ V_H(T)` is cut out by
-`unionEquations S T`, and its coordinate group embeds in `G_{R(S)} × G_{R(T)}`.
+If the solution set of $`S` is covered by those of systems $`T_i`, contained in it, the coordinate
+group $`G_{R(S)}` embeds in $`\prod_i G_{R(T_i)}` compatibly with the coefficients, because
+$`\operatorname{Rad}_H(S) = \bigcap_i \operatorname{Rad}_H(T_i)`. Applied to the irreducible
+components, this embeds the coordinate group of an algebraic set in the product of the coordinate
+groups of its components. Over a domain $`H` no Noetherian hypothesis is needed for two pieces: the
+union $`V_H(S) \cup V_H(T)` is cut out by $`\operatorname{unionEquations}(S, T)`, and its coordinate
+group embeds in $`G_{R(S)} \times G_{R(T)}`.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.CoordGroup.toPi`: the `G`-homomorphism `G_{R(S)} →* ∏ᵢ G_{R(Tᵢ)}`.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.toPi`: the $`G`-homomorphism from $`G_{R(S)}` to
+  $`\prod_i G_{R(T_i)}`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.isEquationallyNoetherian_iff_noetherianSpace`: `H` is equationally
-  Noetherian if and only if the Zariski topology on `H^X` is Noetherian for every finite `X`.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_irreducible_decomposition`: closed sets
-  are irredundant finite unions of irreducible algebraic sets.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite_irreducible_systems`: closed sets
-  are irredundant finite unions of irreducible solution sets of finite systems.
-* `TauCeti.GroupAlgGeom.CoordGroup.toPi_injective`: the coordinate group embeds in the product of
-  the coordinate groups of a covering family.
-* `TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_injective_coordGroup_toPi`: the coordinate
-  group of an algebraic set embeds in the product of those of its irreducible components.
-* `TauCeti.GroupAlgGeom.CoordGroup.exists_injective_toPi_unionEquations`: over a domain, the
-  coordinate group of `V_H(S) ∪ V_H(T)` embeds in `G_{R(S)} × G_{R(T)}`.
+* {forward}`TauCeti.GroupAlgGeom.isEquationallyNoetherian_iff_noetherianSpace`: $`H` is equationally
+  Noetherian if and only if the Zariski topology on $`H^X` is Noetherian for every finite $`X`.
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_irreducible_decomposition`: closed
+  sets are irredundant finite unions of irreducible algebraic sets.
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_finite_irreducible_systems`: closed
+  sets are irredundant finite unions of irreducible solution sets of finite systems.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.toPi_injective`: the coordinate group embeds in the
+  product of the coordinate groups of a covering family.
+* {forward}`TauCeti.GroupAlgGeom.IsEquationallyNoetherian.exists_injective_coordGroup_toPi`: the
+  coordinate group of an algebraic set embeds in the product of those of its irreducible components.
+* {forward}`TauCeti.GroupAlgGeom.CoordGroup.exists_injective_toPi_unionEquations`: over a domain,
+  the coordinate group of $`V_H(S) \cup V_H(T)` embeds in $`G_{R(S)} \times G_{R(T)}`.
 
 ## References
 
@@ -130,10 +137,10 @@ theorem isEquationallyNoetherian_iff_noetherianSpace :
 
 /-! ### Irreducible components -/
 
-/-- Over an equationally Noetherian group, every Zariski closed set in finitely many variables is
-an irredundant finite union of irreducible algebraic sets. By
-`TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain` these are the maximal irreducible subsets
-of `Y`, so the decomposition is unique. -/
+/-- Over an equationally Noetherian group, every Zariski closed set in finitely many variables is an
+irredundant finite union of irreducible algebraic sets. By
+{name}`TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain` these are the maximal irreducible
+subsets of {lean}`Y`, so the decomposition is unique. -/
 theorem IsEquationallyNoetherian.exists_irreducible_decomposition
     (h : IsEquationallyNoetherian ι) [Finite X] {Y : Set (X → H)}
     (hY : @IsClosed (X → H) (zariskiTopology ι X) Y) :
@@ -148,8 +155,8 @@ theorem IsEquationallyNoetherian.exists_irreducible_decomposition
     hanti, rfl⟩
 
 /-- Over an equationally Noetherian group, every Zariski closed set in finitely many variables is
-an irredundant finite union of irreducible solution sets `V_H(T₁), …, V_H(Tₘ)` of *finite*
-systems `Tᵢ`. -/
+an irredundant finite union of irreducible solution sets $`V_H(T_1), \ldots, V_H(T_m)` of _finite_
+systems $`T_i`. -/
 theorem IsEquationallyNoetherian.exists_finite_irreducible_systems
     (h : IsEquationallyNoetherian ι) [Finite X] {Y : Set (X → H)}
     (hY : @IsClosed (X → H) (zariskiTopology ι X) Y) :
@@ -189,8 +196,8 @@ namespace CoordGroup
 variable {κ : Type*}
 
 variable (ι) in
-/-- The canonical `G`-homomorphism `G_{R(S)} →* ∏ᵢ G_{R(Tᵢ)}` for systems `Tᵢ` whose solution
-sets lie in that of `S`. -/
+/-- The canonical {lean}`G`-homomorphism from $`G_{R(S)}` to $`\prod_i G_{R(T_i)}` for systems
+$`T_i` whose solution sets lie in that of {lean}`S`. -/
 def toPi (S : Set (GX G X)) (T : κ → Set (GX G X)) (hT : ∀ i, V ι (T i) ⊆ V ι S) :
     GHom (coeff ι S) (MonoidHom.pi fun i ↦ coeff ι (T i)) where
   toMonoidHom := MonoidHom.pi fun i ↦
@@ -203,8 +210,8 @@ theorem toPi_mk (S : Set (GX G X)) (T : κ → Set (GX G X)) (hT : ∀ i, V ι (
     toPi ι S T hT (w : CoordGroup ι S) i = (w : CoordGroup ι (T i)) := by
   simp [toPi]
 
-/-- If the solution set of `S` is covered by those of systems `Tᵢ` contained in it, then the
-coordinate group of `S` embeds in the product of the coordinate groups of the `Tᵢ`. -/
+/-- If the solution set of {lean}`S` is covered by those of systems $`T_i` contained in it, then the
+coordinate group of {lean}`S` embeds in the product of the coordinate groups of the $`T_i`. -/
 theorem toPi_injective {S : Set (GX G X)} {T : κ → Set (GX G X)} (hT : ∀ i, V ι (T i) ⊆ V ι S)
     (hS : V ι S ⊆ ⋃ i, V ι (T i)) : Function.Injective (toPi ι S T hT) := by
   refine (injective_iff_map_eq_one _).2 fun q hq ↦ ?_
@@ -216,10 +223,10 @@ theorem toPi_injective {S : Set (GX G X)} {T : κ → Set (GX G X)} (hT : ∀ i,
   rw [I_iUnion]
   exact Subgroup.mem_iInf.2 hw
 
-/-- **The coordinate group of a union embeds in the product.** Over a domain `H` over `G`, the
-solution set of `unionEquations S T` is `V_H(S) ∪ V_H(T)` (`V_unionEquations`), and the canonical
-map from its coordinate group to the product of `G_{R(S)}` and `G_{R(T)}`, indexed by `Fin 2`, is
-injective. -/
+/-- *The coordinate group of a union embeds in the product.* Over a domain {lean}`H` over {lean}`G`,
+the solution set of {lean}`unionEquations S T` is $`V_H(S) \cup V_H(T)` ({name}`V_unionEquations`),
+and the canonical map from its coordinate group to the product of $`G_{R(S)}` and $`G_{R(T)}`,
+indexed by {lean}`Fin 2`, is injective. -/
 theorem exists_injective_toPi_unionEquations (hdom : IsGDomain ι) (S T : Set (GX G X)) :
     ∃ hT : ∀ i, V ι (![S, T] i) ⊆ V ι (unionEquations S T),
       Function.Injective (toPi ι (unionEquations S T) ![S, T] hT) := by
@@ -231,10 +238,10 @@ theorem exists_injective_toPi_unionEquations (hdom : IsGDomain ι) (S T : Set (G
 
 end CoordGroup
 
-/-- Over an equationally Noetherian group, the solution set of a system `S` in finitely many
-variables is an irredundant finite union of irreducible algebraic sets `V_H(T₁), …, V_H(Tₘ)`, and
-the coordinate group `G_{R(S)}` embeds in `G_{R(T₁)} × ⋯ × G_{R(Tₘ)}` compatibly with the
-coefficients. -/
+/-- Over an equationally Noetherian group, the solution set of a system {lean}`S` in finitely many
+variables is an irredundant finite union of irreducible algebraic sets
+$`V_H(T_1), \ldots, V_H(T_m)`, and the coordinate group $`G_{R(S)}` embeds in
+$`G_{R(T_1)} \times \cdots \times G_{R(T_m)}` compatibly with the coefficients. -/
 theorem IsEquationallyNoetherian.exists_injective_coordGroup_toPi
     (h : IsEquationallyNoetherian ι) [Finite X] (S : Set (GX G X)) :
     ∃ (m : ℕ) (T : Fin m → Set (GX G X)) (hT : ∀ i, V ι (T i) ⊆ V ι S),

@@ -9,14 +9,16 @@ public import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
 
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
+set_option doc.verso true
+
 /-!
 # Certified membership by sifting
 
 A successful sift already expresses an element as a product of transversal elements. A failed
 sift, however, proves nonmembership only when those transversals cover the basic orbits and the
 terminal stabilizer is trivial. This file proves both directions for the executable
-`TauCeti.sift`, first for complete transversals along a base and then from the finite checks
-`TauCeti.transversalCheck` and `TauCeti.siftCheck`.
+{name}`TauCeti.sift`, first for complete transversals along a base and then from the finite checks
+{name}`TauCeti.transversalCheck` and {name}`TauCeti.siftCheck`.
 
 The finite checks certify completeness, not just soundness: the certified group order equals the
 product of the transversal lengths, so every basic-orbit lower bound must be an equality.
@@ -24,8 +26,8 @@ Neither finiteness of the ambient group nor faithfulness of its action is requir
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Springer, 1996, §1.4.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge University Press, 2003, §4.1–§4.2.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Springer, 1996, §1.4.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge University Press, 2003, §4.1–§4.2.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace Subgroup
 variable {G α : Type*} [Group G] [MulAction G α] [DecidableEq G] [DecidableEq α]
   {H : Subgroup G} {b : ℕ → α} {T : ℕ → List G} {k : ℕ}
 
-/-- With complete transversals on the slice `[i, i + n)` and trivial terminal stabilizer,
+/-- With complete transversals on the slice $`[i, i + n)` and trivial terminal stabilizer,
 a sift starting from a partial product succeeds exactly when its residue belongs to the initial
 stabilizer. No prefix transversals or distinctness assumption are needed. -/
 theorem sift_eq_true_iff_inv_mul_mem_stabilizerChain
@@ -130,8 +132,8 @@ theorem orbit_stabilizerChain_eq_image_of_sift
   simpa [hlen] using (hnodup i hi).length_le_ncard
     ((List.finite_toSet (T i)).image (· • b i)) (by simp)
 
-/-- Accepted order checks force every listed transversal to exhaust its actual basic orbit.
-The listed elements must belong to `H`; sifting the generators alone only proves an upper bound
+/-- Accepted order checks force every listed transversal to exhaust its actual basic orbit. The
+listed elements must belong to {lean}`H`; sifting the generators alone only proves an upper bound
 and does not certify this membership. -/
 theorem orbit_stabilizerChain_eq_image_of_siftCheck {gens : List G}
     (hT : ∀ i < k, ∀ r ∈ T i, r ∈ H)

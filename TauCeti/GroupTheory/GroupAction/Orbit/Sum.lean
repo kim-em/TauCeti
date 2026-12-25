@@ -10,32 +10,35 @@ public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.GroupTheory.GroupAction.Defs
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the orbits of a free action
 
-Let a finite group `G` act on a type `α`, and let `B` be a finite `G`-stable set of points, each
-with trivial stabilizer. Let `M` be an additive commutative monoid with scalar multiplication
-by `G` preserving addition and zero. A function `f : α → M` satisfying
-`f (g • a) = g • f a` on `B` then sums over `B` to a "trace":
+Let a finite group $`G` act on a type $`\alpha`, and let $`B` be a finite $`G`-stable set of points,
+each with trivial stabilizer. Let $`M` be an additive commutative monoid with scalar multiplication
+by $`G` preserving addition and zero. A function $`f : \alpha \to M` satisfying
+$`f (g \cdot a) = g \cdot f a` on $`B` then sums over $`B` to a "trace":
 
-`∑_{a ∈ B} f a = ∑_{g ∈ G} g • w`,
+$`\sum_{a \in B} f a = \sum_{g \in G} g \cdot w`,
 
-where `w = ∑_{a ∈ T} f a` is the sum of `f` over a subset `T ⊆ B`. The proof builds `T` as a set
-of representatives of the orbits in `B`, but only `T ⊆ B` is recorded. It peels off one free orbit
-at a time: the orbit of `a` is the image of `g ↦ g • a`, which is injective because the stabilizer
-of `a` is trivial, so the sum over it is `∑_{g} g • f a`.
+where $`w = \sum_{a \in T} f a` is the sum of $`f` over a subset $`T \subseteq B`. The proof builds
+$`T` as a set of representatives of the orbits in $`B`, but only $`T \subseteq B` is recorded. It
+peels off one free orbit at a time: the orbit of $`a` is the image of $`g \mapsto g \cdot a`, which
+is injective because the stabilizer of $`a` is trivial, so the sum over it is $`\sum_g g \cdot f a`.
 
-The application in mind is the expansion of a norm `∏_{g} (1 + g • x)` for a group `G` of prime
-order acting on a ring: the subsets of `G` with at least two elements, other than `G` itself, form
-a free `G`-set under translation, and this lemma is what makes the corresponding terms of the
-expansion a trace.
+The application in mind is the expansion of a norm $`\prod_g (1 + g \cdot x)` for a group $`G` of
+prime order acting on a ring: the subsets of $`G` with at least two elements, other than $`G`
+itself, form a free $`G`-set under translation, and this lemma is what makes the corresponding terms
+of the expansion a trace.
 
 ## Main results
 
-* `TauCeti.MulAction.exists_sum_eq_sum_smul_of_stabilizer_eq_bot`: the sum of an equivariant
-  function over a stable finite set of points with trivial stabilizers is the orbit sum of its
-  sum over a subset of that set.
+* {forward}`TauCeti.MulAction.exists_sum_eq_sum_smul_of_stabilizer_eq_bot`: the sum of an
+  equivariant function over a stable finite set of points with trivial stabilizers is the orbit sum
+  of its sum over a subset of that set.
 -/
 
 public section
@@ -47,11 +50,11 @@ open Finset
 variable {G α M : Type*} [Group G] [Fintype G] [MulAction G α] [AddCommMonoid M]
   [DistribSMul G M]
 
-/-- **A sum over a free `G`-set is a trace.** Let `B` be a finite set of points stable under the
-finite group `G`, each with trivial stabilizer. Suppose scalar multiplication on the additive
-commutative monoid `M` preserves addition and zero, and `f : α → M` satisfies
-`f (g • a) = g • f a` on `B`. Then there is a subset `T ⊆ B` with
-`∑_{a ∈ B} f a = ∑_{g ∈ G} g • ∑_{a ∈ T} f a`. -/
+/-- *A sum over a free {lean}`G`-set is a trace.* Let {lean}`B` be a finite set of points stable
+under the finite group {lean}`G`, each with trivial stabilizer. Suppose scalar multiplication on the
+additive commutative monoid {lean}`M` preserves addition and zero, and $`f : \alpha \to M` satisfies
+$`f (g \cdot a) = g \cdot f a` on {lean}`B`. Then there is a subset $`T \subseteq B` with
+$`\sum_{a \in B} f a = \sum_{g \in G} g \cdot \sum_{a \in T} f a`. -/
 theorem exists_sum_eq_sum_smul_of_stabilizer_eq_bot {B : Finset α}
     (hB : ∀ (g : G), ∀ a ∈ B, g • a ∈ B) (hfree : ∀ a ∈ B, _root_.MulAction.stabilizer G a = ⊥)
     {f : α → M} (hf : ∀ (g : G), ∀ a ∈ B, f (g • a) = g • f a) :

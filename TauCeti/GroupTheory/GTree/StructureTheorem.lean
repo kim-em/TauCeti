@@ -7,40 +7,50 @@ module
 
 public import TauCeti.GroupTheory.GTree.QuotientGraphOfGroups
 public import TauCeti.GroupTheory.GraphOfGroups.BassSerre.Tree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure theorem for groups acting on trees
 
-Let a group `G` act on a tree `T` without inversions, let `D` be a lifting of the quotient graph
-`B = T / G` with lifted vertices `x_v`, lifted darts `d_y` and elements `t_y`, and let
-`𝔹 = D.graphOfGroups` be the quotient graph of groups. The structure theorem of Bass–Serre theory
-says that `T` is the Bass–Serre tree of `𝔹` and `G` is its fundamental group.
+Let a group $`G` act on a tree $`T` without inversions, let $`D` be a lifting of the quotient graph
+$`B = T / G` with lifted vertices $`x_v`, lifted darts $`d_y` and elements $`t_y`, and let
+$`\mathbb{B}` = {name}`TauCeti.GTree.Lifting.graphOfGroups` of $`D` be the quotient graph of groups.
+The structure theorem of Bass–Serre theory says that $`T` is the Bass–Serre tree of $`\mathbb{B}`
+and $`G` is its fundamental group.
 
-Reading a `𝔹`-path `p` from `v₀` to `b` letter by letter, with vertex group elements read as
-elements of `G` and darts `y` as `t_y`, gives an element `φ(p)` of `G`; on closed paths this is the
-isomorphism `φ : π₁(𝔹, v₀) ≃* G` (`GTree.Lifting.π₁Equiv`). The map sending the vertex `p B_b` of
-the Bass–Serre tree `X(𝔹, v₀)` to `φ(p) • x_b` and the dart `p α_y(B_y)` to `φ(p) • d_y` is a
-morphism of graphs `X(𝔹, v₀) → T` (`GTree.Lifting.bassSerreHom`), equivariant along `φ`. It is
-injective on the darts issuing from each vertex: two darts at `p B_b` over the same dart `y` of
-`B` differ by an element of `B_b` fixing `d_y`, which lies in the image of `α_y`
-(`GTree.Lifting.mem_range_α_iff`). Every dart of `T` issuing from an image vertex `φ(p) • x_b` is
-the image of a dart there, since every dart issuing from `x_b` is a translate of a lifted dart by
-an element of the stabilizer `B_b`. As `X(𝔹, v₀)` and `T` are trees, the morphism is an
-isomorphism (`GTree.Lifting.bassSerreIso`, `SerreGraph.Iso.ofLocallyBijective`).
+Reading a $`\mathbb{B}`-path $`p` from $`v_0` to $`b` letter by letter, with vertex group elements
+read as elements of $`G` and darts $`y` as $`t_y`, gives an element $`\varphi(p)` of $`G`; on closed
+paths this is the isomorphism $`\varphi : \pi_1(\mathbb{B}, v_0) \simeq_{*} G`
+({name (full := TauCeti.GTree.Lifting.π₁Equiv)}`GTree.Lifting.π₁Equiv`). The map sending the vertex
+$`p B_b` of the Bass–Serre tree $`X(\mathbb{B}, v_0)` to $`\varphi(p) \cdot x_b` and the dart
+$`p \alpha_y(B_y)` to $`\varphi(p) \cdot d_y` is a morphism of graphs $`X(\mathbb{B}, v_0) \to T`
+({forward (full := TauCeti.GTree.Lifting.bassSerreHom)}`GTree.Lifting.bassSerreHom`), equivariant
+along $`\varphi`. It is injective on the darts issuing from each vertex: two darts at $`p B_b` over
+the same dart $`y` of $`B` differ by an element of $`B_b` fixing $`d_y`, which lies in the image of
+$`\alpha_y` ({name (full := TauCeti.GTree.Lifting.mem_range_α_iff)}`GTree.Lifting.mem_range_α_iff`).
+Every dart of $`T` issuing from an image vertex $`\varphi(p) \cdot x_b` is the image of a dart
+there, since every dart issuing from $`x_b` is a translate of a lifted dart by an element of the
+stabilizer $`B_b`. As $`X(\mathbb{B}, v_0)` and $`T` are trees, the morphism is an isomorphism
+({forward (full := TauCeti.GTree.Lifting.bassSerreIso)}`GTree.Lifting.bassSerreIso`,
+{name (full := TauCeti.SerreGraph.Iso.ofLocallyBijective)}`SerreGraph.Iso.ofLocallyBijective`).
 
 ## Main definitions
 
-* `TauCeti.GTree.Lifting.bassSerreHom`: the equivariant morphism `X(𝔹, v₀) → T`.
-* `TauCeti.GTree.Lifting.bassSerreIso`: the same morphism, as an isomorphism of graphs.
+* {forward}`TauCeti.GTree.Lifting.bassSerreHom`: the equivariant morphism
+  $`X(\mathbb{B}, v_0) \to T`.
+* {forward}`TauCeti.GTree.Lifting.bassSerreIso`: the same morphism, as an isomorphism of graphs.
 
 ## Main results
 
-* `TauCeti.GTree.Lifting.bassSerreHom_mapV_smul`, `TauCeti.GTree.Lifting.bassSerreHom_mapE_smul`:
-  the morphism `X(𝔹, v₀) → T` is equivariant along `π₁(𝔹, v₀) ≃* G`.
+* {forward}`TauCeti.GTree.Lifting.bassSerreHom_mapV_smul`,
+  {forward}`TauCeti.GTree.Lifting.bassSerreHom_mapE_smul`: the morphism $`X(\mathbb{B}, v_0) \to T`
+  is equivariant along $`\pi_1(\mathbb{B}, v_0) \simeq_{*} G`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §5.4, Theorem 13.
+* J.-P. Serre, _Trees_, Chapter I, §5.4, Theorem 13.
 * I. Kapovich, R. Weidmann and A. Myasnikov, *Foldings, graphs of groups and the membership
   problem*, Internat. J. Algebra Comput. 15 (2005), §2, Proposition 2.6 and Remark 2.7.
 -/
@@ -57,10 +67,10 @@ namespace GTree.Lifting
 
 variable {G : Type w} [Group G] {T : GTree.{u, v} G} (D : T.Lifting)
 
-/-! ### Reading `𝔹`-paths in `G` -/
+/-! ### Reading $`\mathbb{B}`-paths in $`G` -/
 
-/-- The element of `G` read off a `𝔹`-path: the product of its letters, with vertex group elements
-read as elements of `G` and darts `y` as `t_y`. -/
+/-- The element of {lean}`G` read off a $`\mathbb{B}`-path: the product of its letters, with vertex
+group elements read as elements of {lean}`G` and darts {lean}`y` as $`t_y`. -/
 private noncomputable def pathElem {x y : D.graphOfGroups.LetterVertex}
     (p : D.graphOfGroups.Path x y) : G :=
   D.π₁TreeToGroup (p.toπ₁Tree D.tree.darts)
@@ -93,8 +103,8 @@ private theorem pathElem_congr {x y : D.graphOfGroups.LetterVertex}
 
 /-! ### The morphism from the Bass–Serre tree -/
 
-/-- Two paths giving the same vertex `p B_b` of the Bass–Serre tree give the same vertex
-`φ(p) • x_b` of `T`. -/
+/-- Two paths giving the same vertex $`p B_b` of the Bass–Serre tree give the same vertex
+$`\varphi(p) \cdot x_b` of {lean}`T`. -/
 private theorem pathElem_smul_vertex_eq_of_bassSerreVertex_eq {b₀ b b' : T.quotient.V}
     {p : D.graphOfGroups.Path ⟨b₀⟩ ⟨b⟩} {p' : D.graphOfGroups.Path ⟨b₀⟩ ⟨b'⟩}
     (h : bassSerreVertex p = bassSerreVertex p') :
@@ -105,8 +115,8 @@ private theorem pathElem_smul_vertex_eq_of_bassSerreVertex_eq {b₀ b b' : T.quo
   rw [pathElem_congr hg, pathElem_cons_vertex, mul_smul,
     mem_stabilizer_iff.1 (D.vertexGroupSubtype_mem b g)]
 
-/-- Two pairs of a path and a dart giving the same dart `p α_y(B_y)` of the Bass–Serre tree give
-the same dart `φ(p) • d_y` of `T`. -/
+/-- Two pairs of a path and a dart giving the same dart $`p \alpha_y(B_y)` of the Bass–Serre tree
+give the same dart $`\varphi(p) \cdot d_y` of {lean}`T`. -/
 private theorem pathElem_smul_dart_eq_of_bassSerreDart_eq {b₀ b c b' c' : T.quotient.V}
     {p : D.graphOfGroups.Path ⟨b₀⟩ ⟨b⟩} {e : b ⟶ c} {p' : D.graphOfGroups.Path ⟨b₀⟩ ⟨b'⟩}
     {e' : b' ⟶ c'} (h : bassSerreDart p e = bassSerreDart p' e') :
@@ -121,13 +131,13 @@ private theorem pathElem_smul_dart_eq_of_bassSerreDart_eq {b₀ b c b' c' : T.qu
 
 variable (D)
 
-/-- The vertex map of `bassSerreHom`, through chosen representatives. -/
+/-- The vertex map of {forward}`bassSerreHom`, through chosen representatives. -/
 private noncomputable def bassSerreMapV (b₀ : T.quotient.V)
     (x : (bassSerreTree D.graphOfGroups b₀).V) : T.V :=
   D.pathElem (bassSerreVertex_surjective x).choose_spec.choose •
     D.vertex (bassSerreVertex_surjective x).choose
 
-/-- The dart map of `bassSerreHom`, through chosen representatives. -/
+/-- The dart map of {forward}`bassSerreHom`, through chosen representatives. -/
 private noncomputable def bassSerreMapE (b₀ : T.quotient.V)
     (d : (bassSerreTree D.graphOfGroups b₀).E) : T.E :=
   D.pathElem (bassSerreDart_surjective d).choose_spec.choose_spec.choose •
@@ -149,9 +159,10 @@ private theorem bassSerreMapE_bassSerreDart {b₀ b c : T.quotient.V}
 
 variable (D)
 
-/-- The morphism from the Bass–Serre tree `X(𝔹, v₀)` of the quotient graph of groups to `T`: the
-vertex `p B_b` goes to `φ(p) • x_b` and the dart `p α_y(B_y)` to `φ(p) • d_y`, where `φ(p)` is the
-element of `G` read off the `𝔹`-path `p`. -/
+/-- The morphism from the Bass–Serre tree $`X(\mathbb{B}, v_0)` of the quotient graph of groups to
+{lean}`T`: the vertex $`p B_b` goes to $`\varphi(p) \cdot x_b` and the dart $`p \alpha_y(B_y)` to
+$`\varphi(p) \cdot d_y`, where $`\varphi(p)` is the element of {lean}`G` read off the
+$`\mathbb{B}`-path $`p`. -/
 noncomputable def bassSerreHom (b₀ : T.quotient.V) :
     (bassSerreTree D.graphOfGroups b₀).Hom T.toSerreGraph where
   mapV := D.bassSerreMapV b₀
@@ -179,7 +190,8 @@ variable {D}
       D.π₁TreeToGroup (p.toπ₁Tree D.tree.darts) • D.dart e.val :=
   bassSerreMapE_bassSerreDart p e
 
-/-- The morphism `X(𝔹, v₀) → T` is equivariant on vertices along `π₁(𝔹, v₀) →* G`. -/
+/-- The morphism $`X(\mathbb{B}, v_0) \to T` is equivariant on vertices along the group homomorphism
+from $`\pi_1(\mathbb{B}, v_0)` to $`G`. -/
 theorem bassSerreHom_mapV_smul {b₀ : T.quotient.V} (g : π₁ D.graphOfGroups b₀)
     (x : (bassSerreTree D.graphOfGroups b₀).V) :
     (D.bassSerreHom b₀).mapV (g • x) = D.π₁Equiv b₀ g • (D.bassSerreHom b₀).mapV x := by
@@ -188,7 +200,8 @@ theorem bassSerreHom_mapV_smul {b₀ : T.quotient.V} (g : π₁ D.graphOfGroups 
   rw [smul_bassSerreVertex, bassSerreHom_mapV_bassSerreVertex, bassSerreHom_mapV_bassSerreVertex,
     π₁Equiv_mk, ← pathElem_def, ← pathElem_def, ← pathElem_def, pathElem_comp, mul_smul]
 
-/-- The morphism `X(𝔹, v₀) → T` is equivariant on darts along `π₁(𝔹, v₀) →* G`. -/
+/-- The morphism $`X(\mathbb{B}, v_0) \to T` is equivariant on darts along the group homomorphism
+from $`\pi_1(\mathbb{B}, v_0)` to $`G`. -/
 theorem bassSerreHom_mapE_smul {b₀ : T.quotient.V} (g : π₁ D.graphOfGroups b₀)
     (d : (bassSerreTree D.graphOfGroups b₀).E) :
     (D.bassSerreHom b₀).mapE (g • d) = D.π₁Equiv b₀ g • (D.bassSerreHom b₀).mapE d := by
@@ -197,9 +210,9 @@ theorem bassSerreHom_mapE_smul {b₀ : T.quotient.V} (g : π₁ D.graphOfGroups 
   rw [smul_bassSerreDart, bassSerreHom_mapE_bassSerreDart, bassSerreHom_mapE_bassSerreDart,
     π₁Equiv_mk, ← pathElem_def, ← pathElem_def, ← pathElem_def, pathElem_comp, mul_smul]
 
-/-- The morphism `X(𝔹, v₀) → T` is injective on the darts issuing from each vertex: two darts at
-`p B_b` over the same dart `y` of `B` differ by an element of `B_b` fixing `d_y`, which lies in the
-image of `α_y`. -/
+/-- The morphism $`X(\mathbb{B}, v_0) \to T` is injective on the darts issuing from each vertex: two
+darts at $`p B_b` over the same dart $`y` of $`B` differ by an element of $`B_b` fixing $`d_y`,
+which lies in the image of $`\alpha_y`. -/
 private theorem bassSerreHom_locallyInjective (b₀ : T.quotient.V)
     (d d' : (bassSerreTree D.graphOfGroups b₀).E)
     (hsrc : (bassSerreTree D.graphOfGroups b₀).src d = (bassSerreTree D.graphOfGroups b₀).src d')
@@ -217,8 +230,8 @@ private theorem bassSerreHom_locallyInjective (b₀ : T.quotient.V)
   obtain ⟨c₀, rfl⟩ := D.mem_range_α_iff.2 hgy
   rw [bassSerreDart_congr hg, ← αArrow_mk, bassSerreDart_cons_vertex_αArrow]
 
-/-- Every dart of `T` issuing from the image `φ(p) • x_b` of a vertex `p B_b` is the image of a dart
-issuing from `p B_b`. -/
+/-- Every dart of {lean}`T` issuing from the image $`\varphi(p) \cdot x_b` of a vertex $`p B_b` is
+the image of a dart issuing from $`p B_b`. -/
 private theorem bassSerreHom_locallySurjective (b₀ : T.quotient.V) (d : T.E)
     (hd : T.src d ∈ Set.range (D.bassSerreHom b₀).mapV) :
     d ∈ Set.range (D.bassSerreHom b₀).mapE := by
@@ -239,10 +252,10 @@ private theorem bassSerreHom_locallySurjective (b₀ : T.quotient.V) (d : T.E)
 
 variable (D)
 
-/-- **The structure theorem for groups acting on trees, for the tree.** The morphism from the
-Bass–Serre tree `X(𝔹, v₀)` of the quotient graph of groups to `T` is an isomorphism of graphs; it
-is equivariant along the isomorphism `π₁(𝔹, v₀) ≃* G` (`bassSerreHom_mapV_smul`,
-`bassSerreHom_mapE_smul`). -/
+/-- *The structure theorem for groups acting on trees, for the tree.* The morphism from the
+Bass–Serre tree $`X(\mathbb{B}, v_0)` of the quotient graph of groups to {lean}`T` is an isomorphism
+of graphs; it is equivariant along the isomorphism $`\pi_1(\mathbb{B}, v_0) \simeq_{*} G`
+({name}`bassSerreHom_mapV_smul`, {name}`bassSerreHom_mapE_smul`). -/
 noncomputable def bassSerreIso (b₀ : T.quotient.V) :
     (bassSerreTree D.graphOfGroups b₀).Iso T.toSerreGraph :=
   Iso.ofLocallyBijective (D.bassSerreHom b₀)

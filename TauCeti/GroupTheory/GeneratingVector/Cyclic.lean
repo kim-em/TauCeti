@@ -9,41 +9,47 @@ public import TauCeti.GroupTheory.GeneratingVector.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import TauCeti.Data.ZMod.AddOrderOfSum
 import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harvey's criterion for cyclic groups
 
-W. J. Harvey determined the signatures `σ = (h; m₁, …, m_r)` with which a cyclic group of order
-`n` acts on a compact Riemann surface. With `M = lcm (m₁, …, m_r)`, the group
-`Multiplicative (ZMod n)` has a generating vector of a hyperbolic signature `σ` exactly when
+W. J. Harvey determined the signatures $`\sigma = (h; m_1, \ldots, m_r)` with which a cyclic group
+of order $`n` acts on a compact Riemann surface. With $`M = \operatorname{lcm}(m_1, \ldots, m_r)`,
+the group {forward_lean}`Multiplicative (ZMod n)` has a generating vector of a hyperbolic signature
+$`\sigma` exactly when
 
-1. `M ∣ n`, and `M = n` if `h = 0`;
-2. the `lcm` of any `r - 1` of the periods is `M`;
-3. `r ≠ 1`, and `r ≥ 3` if `h = 0`;
-4. if `M` is even, the number of periods divisible by the largest power of `2` that divides `M`
+1. $`M \mid n`, and $`M = n` if $`h = 0`;
+2. the {name}`lcm` of any $`r - 1` of the periods is $`M`;
+3. $`r \ne 1`, and $`r \ge 3` if $`h = 0`;
+4. if $`M` is even, the number of periods divisible by the largest power of $`2` that divides $`M`
    is even.
 
-The group is abelian, so the commutators in the product relation vanish, and the relation says
-that the branch entries sum to `0` in `ZMod n`. Conditions 1 (without the case `h = 0`), 2 and 4
-are thus the criterion `ZMod.exists_addOrderOf_eq_and_sum_eq_zero_iff` for elements of `ZMod n`
-with prescribed orders and sum `0`. For `h ≥ 1` a handle entry equal to the generator makes the
-vector generate; for `h = 0` the branch entries generate exactly when `M = n`.
+The group is abelian, so the commutators in the product relation vanish, and the relation says that
+the branch entries sum to $`0` in {forward_lean}`ZMod n`. Conditions 1 (without the case $`h = 0`),
+2 and 4 are thus the criterion {name}`ZMod.exists_addOrderOf_eq_and_sum_eq_zero_iff` for elements of
+{forward_lean}`ZMod n` with prescribed orders and sum $`0`. For $`h \ge 1` a handle entry equal to
+the generator makes the vector generate; for $`h = 0` the branch entries generate exactly when
+$`M = n`.
 
-Without hyperbolicity, condition 3 is not necessary: `(0; n, n)` for `n ≥ 2` and `(0; ∅)` for
-`n = 1` have generating vectors. Conditions 1, 2 and 4 characterize the signatures of
-generating vectors for every signature (`TauCeti.GenVector.nonempty_zmod_iff`); condition 3
-follows from condition 2 and hyperbolicity.
+Without hyperbolicity, condition 3 is not necessary: $`(0; n, n)` for $`n \ge 2` and
+$`(0; \emptyset)` for $`n = 1` have generating vectors. Conditions 1, 2 and 4 characterize the
+signatures of generating vectors for every signature
+({forward}`TauCeti.GenVector.nonempty_zmod_iff`); condition 3 follows from condition 2 and
+hyperbolicity.
 
 ## Main statements
 
-* `TauCeti.GenVector.nonempty_zmod_iff`: Harvey's conditions 1, 2 and 4 characterize the
-  signatures of generating vectors of `Multiplicative (ZMod n)`.
-* `TauCeti.GenVector.nonempty_iff_of_isCyclic`: the same for every finite cyclic group.
-* `TauCeti.harvey_iff`: Harvey's criterion for a hyperbolic signature.
+* {forward}`TauCeti.GenVector.nonempty_zmod_iff`: Harvey's conditions 1, 2 and 4 characterize the
+  signatures of generating vectors of {forward_lean}`Multiplicative (ZMod n)`.
+* {forward}`TauCeti.GenVector.nonempty_iff_of_isCyclic`: the same for every finite cyclic group.
+* {forward}`TauCeti.harvey_iff`: Harvey's criterion for a hyperbolic signature.
 
 ## References
 
-* W. J. Harvey, *Cyclic groups of automorphisms of a compact Riemann surface*, Quart. J. Math.
+* W. J. Harvey, _Cyclic groups of automorphisms of a compact Riemann surface_, Quart. J. Math.
   Oxford (2) 17 (1966), 86–97, Theorem 4.
 -/
 
@@ -61,11 +67,12 @@ open scoped commutatorElement
 
 variable {σ : Signature}
 
-/-- **Harvey's criterion without hyperbolicity.** For `n ≠ 0`, the cyclic group
-`Multiplicative (ZMod n)` has a generating vector of signature `σ = (h; m₁, …, m_r)` exactly
-when, with `M = lcm (m₁, …, m_r)`: `M ∣ n`, and `M = n` if `h = 0`; the `lcm` of any `r - 1` of
-the periods is `M`; and, if `M` is even, the number of periods divisible by the largest power of
-`2` that divides `M` is even. -/
+/-- *Harvey's criterion without hyperbolicity.* For $`n \ne 0`, the cyclic group
+{lean}`Multiplicative (ZMod n)` has a generating vector of signature
+$`\sigma = (h; m_1, \ldots, m_r)` exactly when, with $`M = \operatorname{lcm}(m_1, \ldots, m_r)`:
+$`M \mid n`, and $`M = n` if $`h = 0`; the {name}`Finset.lcm` of any $`r - 1` of the periods is
+$`M`; and, if $`M` is even, the number of periods divisible by the largest power of $`2` that
+divides $`M` is even. -/
 theorem nonempty_zmod_iff {n : ℕ} [NeZero n] :
     Nonempty (GenVector (Multiplicative (ZMod n)) σ) ↔
       univ.lcm σ.m ∣ n ∧ (σ.h = 0 → univ.lcm σ.m = n) ∧
@@ -108,8 +115,8 @@ theorem nonempty_zmod_iff {n : ℕ} [NeZero n] :
           (fun _ _ => Subgroup.subset_closure (Or.inl (Or.inl ⟨⟨0, hh⟩, rfl⟩))) ?_
         simp [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
 
-/-- **Harvey's criterion for finite cyclic groups**, without hyperbolicity: the conditions of
-`TauCeti.GenVector.nonempty_zmod_iff` with `n` the order of the group. -/
+/-- *Harvey's criterion for finite cyclic groups*, without hyperbolicity: the conditions of
+{name}`TauCeti.GenVector.nonempty_zmod_iff` with $`n` the order of the group. -/
 theorem nonempty_iff_of_isCyclic {G : Type*} [Group G] [Finite G] [IsCyclic G] :
     Nonempty (GenVector G σ) ↔
       univ.lcm σ.m ∣ Nat.card G ∧ (σ.h = 0 → univ.lcm σ.m = Nat.card G) ∧
@@ -119,7 +126,7 @@ theorem nonempty_iff_of_isCyclic {G : Type*} [Group G] [Finite G] [IsCyclic G] :
   rw [← (mapEquiv (σ := σ) (zmodCyclicMulEquiv ‹IsCyclic G›)).nonempty_congr]
   exact nonempty_zmod_iff
 
-/-- Harvey's condition 2 rules out a single period, since every period is at least `2`. -/
+/-- Harvey's condition 2 rules out a single period, since every period is at least $`2`. -/
 private theorem r_ne_one_of_lcm_erase_eq (h2 : ∀ j, (univ.erase j).lcm σ.m = univ.lcm σ.m) :
     σ.r ≠ 1 := by
   intro hr
@@ -134,13 +141,13 @@ private theorem r_ne_one_of_lcm_erase_eq (h2 : ∀ j, (univ.erase j).lcm σ.m = 
 
 end GenVector
 
-/-- **Harvey's criterion** (Harvey 1966, Theorem 4). For `n > 0` and a hyperbolic signature
-`σ = (h; m₁, …, m_r)`, the cyclic group `Multiplicative (ZMod n)` has a generating vector of
-signature `σ` exactly when, with `M = lcm (m₁, …, m_r)`:
-1. `M ∣ n`, and `M = n` if `h = 0`;
-2. the `lcm` of any `r - 1` of the periods is `M`;
-3. `r ≠ 1`, and `r ≥ 3` if `h = 0`;
-4. if `M` is even, the number of periods divisible by the largest power of `2` that divides `M`
+/-- *Harvey's criterion* (Harvey 1966, Theorem 4). For $`n > 0` and a hyperbolic signature
+$`\sigma = (h; m_1, \ldots, m_r)`, the cyclic group {lean}`Multiplicative (ZMod n)` has a generating
+vector of signature {lean}`σ` exactly when, with $`M = \operatorname{lcm}(m_1, \ldots, m_r)`:
+1. $`M \mid n`, and $`M = n` if $`h = 0`;
+2. the {name}`Finset.lcm` of any $`r - 1` of the periods is $`M`;
+3. $`r \ne 1`, and $`r \ge 3` if $`h = 0`;
+4. if $`M` is even, the number of periods divisible by the largest power of $`2` that divides $`M`
    is even. -/
 theorem harvey_iff (n : ℕ) (hn : 0 < n) (σ : Signature) (hσ : σ.IsHyperbolic) :
     Nonempty (GenVector (Multiplicative (ZMod n)) σ) ↔

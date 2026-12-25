@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.GroupAlgGeom.FreeVariables
 public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Standard.Map
 public import TauCeti.GroupTheory.LimitGroup.NTQ.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reordering the levels of a regular NTQ system
@@ -15,41 +18,44 @@ public import TauCeti.GroupTheory.LimitGroup.NTQ.Regular
 An empty level of a triangular quasi-quadratic system adds free variables and no equations. Its
 variables can therefore be moved below a quadratic level without changing the set of equations, up
 to renaming the variables, and two adjacent empty levels can be merged. A closed genus-two level
-`[x₁, y₁][x₂, y₂] = 1` can be split into an empty level in `x₂, y₂` below the level
-`[x₁, y₁] [x₂, y₂] = 1` in `x₁, y₁`, whose coefficient `[x₂, y₂]` is a word in the lower variables:
-again the equations are the same up to renaming ([IFT], §7.2, the trick for the equation
-`[x₁, y₁][x₂, y₂] = 1`, which views it as `[x₁, y₁] = [y₂, x₂]` over the group of constants
-`G ∗ F(x₂, y₂)`).
+$`[x_1, y_1][x_2, y_2] = 1` can be split into an empty level in $`x_2, y_2` below the level
+$`[x_1, y_1] [x_2, y_2] = 1` in $`x_1, y_1`, whose coefficient $`[x_2, y_2]` is a word in the lower
+variables: again the equations are the same up to renaming (\[IFT\], §7.2, the trick for the
+equation $`[x_1, y_1][x_2, y_2] = 1`, which views it as $`[x_1, y_1] = [y_2, x_2]` over the group of
+constants $`G * F(x_2, y_2)`).
 
-These moves keep a regular system regular, the split as long as the base group `G` is not
+These moves keep a regular system regular, the split as long as the base group $`G` is not
 commutative. The coordinate group of a system embeds in that of the system extended by free
 variables, so a regular quadratic level stays regular when an empty level is moved below it; the
-split of a closed genus-two level is regular exactly when the lower system is regular and `G` is
+split of a closed genus-two level is regular exactly when the lower system is regular and $`G` is
 not commutative.
 
 ## Main definitions
 
-* `TauCeti.LimitGroup.NTQ.System.swapEmpty`: the system `cons (cons U₃ X₁ empty) X₂ (quadratic Q')`
-  obtained from `cons (cons U₃ X₂ (quadratic Q)) X₁ empty` by moving the empty level down.
-* `TauCeti.LimitGroup.NTQ.System.splitGenusTwo`: the system with an empty level in two variables
-  over `U₂` and the level `[x₁, y₁] [x₂, y₂] = 1` above it.
+* {forward}`TauCeti.LimitGroup.NTQ.System.swapEmpty`: the system
+  $`\operatorname{cons}(\operatorname{cons}(U_3, X_1, \operatorname{empty}), X_2, \operatorname{quadratic}(Q'))`
+  obtained from
+  $`\operatorname{cons}(\operatorname{cons}(U_3, X_2, \operatorname{quadratic}(Q)), X_1, \operatorname{empty})`
+  by moving the empty level down.
+* {forward}`TauCeti.LimitGroup.NTQ.System.splitGenusTwo`: the system with an empty level in two
+  variables over $`U_2` and the level $`[x_1, y_1] [x_2, y_2] = 1` above it.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.System.image_equations_swapEmpty`,
-  `TauCeti.LimitGroup.NTQ.System.IsRegular.swapEmpty`: the swapped system has the same equations
-  up to renaming the variables, and it is regular when the original system is.
-* `TauCeti.LimitGroup.NTQ.System.image_equations_cons_sum_empty`: one empty level in `X₁ ⊕ X₂`
-  has the equations of two adjacent empty levels in `X₁` and `X₂`, after reassociating the
-  variables.
-* `TauCeti.LimitGroup.NTQ.System.image_equations_splitGenusTwo`,
-  `TauCeti.LimitGroup.NTQ.System.isRegular_splitGenusTwo_iff`: the split of a closed genus-two top
-  level has the same equations up to renaming the variables, and it is regular exactly when the
-  lower system is regular and the base group is not commutative.
+* {forward}`TauCeti.LimitGroup.NTQ.System.image_equations_swapEmpty`,
+  {forward}`TauCeti.LimitGroup.NTQ.System.IsRegular.swapEmpty`: the swapped system has the same
+  equations up to renaming the variables, and it is regular when the original system is.
+* {forward}`TauCeti.LimitGroup.NTQ.System.image_equations_cons_sum_empty`: one empty level in
+  $`X_1 \oplus X_2` has the equations of two adjacent empty levels in $`X_1` and $`X_2`, after
+  reassociating the variables.
+* {forward}`TauCeti.LimitGroup.NTQ.System.image_equations_splitGenusTwo`,
+  {forward}`TauCeti.LimitGroup.NTQ.System.isRegular_splitGenusTwo_iff`: the split of a closed
+  genus-two top level has the same equations up to renaming the variables, and it is regular exactly
+  when the lower system is regular and the base group is not commutative.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.6, Definition 43 and Theorem 11; §7.2, p. 99.
 -/
 
@@ -70,9 +76,11 @@ section Swap
 
 variable {Y₃ X₂ : Type v} [Finite X₂]
 
-/-- Moving the empty top level `X₁` of `cons (cons U₃ X₂ (quadratic Q)) X₁ empty` below the
-quadratic level: the system `cons (cons U₃ X₁ empty) X₂ (quadratic Q')`, where `Q'` is `Q` with its
-coefficients `G[Y₃]` read in `G[X₁ ⊕ Y₃]`. -/
+/-- Moving the empty top level {lean}`X₁` of
+$`\operatorname{cons}(\operatorname{cons}(U_3, X_2, \operatorname{quadratic}(Q)), X_1, \operatorname{empty})`
+below the quadratic level: the system
+$`\operatorname{cons}(\operatorname{cons}(U_3, X_1, \operatorname{empty}), X_2, \operatorname{quadratic}(Q'))`,
+where $`Q'` is {lean}`Q` with its coefficients $`G[Y_3]` read in $`G[X_1 \oplus Y_3]`. -/
 noncomputable def swapEmpty (U₃ : System G Y₃) (X₁ : Type v) [Finite X₁]
     (Q : Quadratic.Standard (GX G Y₃) X₂) : System G (X₂ ⊕ (X₁ ⊕ Y₃)) :=
   cons (cons U₃ X₁ .empty) X₂
@@ -86,8 +94,9 @@ theorem swapEmpty_def (U₃ : System G Y₃) (X₁ : Type v) [Finite X₁]
         (map_ne_one_iff _ map_inr_injective).2 (Quadratic.Standard.ne_one_of_mem_coeffs hg))) :=
   (rfl)
 
-/-- The swapped system has the equations of `cons (cons U₃ X₂ (quadratic Q)) X₁ empty`, after
-renaming its variables `X₂ ⊕ (X₁ ⊕ Y₃)` as `X₁ ⊕ (X₂ ⊕ Y₃)`. -/
+/-- The swapped system has the equations of
+$`\operatorname{cons}(\operatorname{cons}(U_3, X_2, \operatorname{quadratic}(Q)), X_1, \operatorname{empty})`,
+after renaming its variables $`X_2 \oplus (X_1 \oplus Y_3)` as $`X_1 \oplus (X_2 \oplus Y_3)`. -/
 theorem image_equations_swapEmpty (U₃ : System G Y₃) (X₁ : Type v) [Finite X₁]
     (Q : Quadratic.Standard (GX G Y₃) X₂) :
     Monoid.Coprod.map (.id G) (FreeGroup.map
@@ -120,8 +129,8 @@ end Swap
 
 /-! ### Merging two empty levels -/
 
-/-- Two adjacent empty levels in `X₁` over `X₂` have the equations of one empty level in
-`X₁ ⊕ X₂`, after reassociating the variables. -/
+/-- Two adjacent empty levels in {lean}`X₁` over {lean}`X₂` have the equations of one empty level in
+$`X_1 \oplus X_2`, after reassociating the variables. -/
 theorem image_equations_cons_sum_empty {Y₃ X₂ X₁ : Type v} [Finite X₂] [Finite X₁]
     (U₃ : System G Y₃) :
     Monoid.Coprod.map (.id G) (FreeGroup.map (Equiv.sumAssoc X₁ X₂ Y₃)) ''
@@ -135,10 +144,10 @@ section Split
 
 variable {Y₂ : Type v}
 
-/-- The split of a closed genus-two level over `U₂`: an empty level in variables `x₂, y₂` over
-`U₂`, and above it the level `[x₁, y₁] [x₂, y₂] = 1` in variables `x₁, y₁`, a standard equation of
-genus one whose constant `[x₂, y₂]` is a word in the lower variables. Here, as in [IFT],
-`[a, b] = a⁻¹ b⁻¹ a b`, which is `⁅a⁻¹, b⁻¹⁆` in Lean. -/
+/-- The split of a closed genus-two level over {lean}`U₂`: an empty level in variables $`x_2, y_2`
+over {lean}`U₂`, and above it the level $`[x_1, y_1] [x_2, y_2] = 1` in variables $`x_1, y_1`, a
+standard equation of genus one whose constant $`[x_2, y_2]` is a word in the lower variables. Here,
+as in \[IFT\], $`[a, b] = a^{-1} b^{-1} a b`, which is {lean}`fun a b : G => ⁅a⁻¹, b⁻¹⁆` in Lean. -/
 noncomputable def splitGenusTwo (U₂ : System G Y₂) :
     System G (ULift.{v} (Fin 2) ⊕ (ULift.{v} (Fin 2) ⊕ Y₂)) :=
   cons (cons U₂ (ULift.{v} (Fin 2)) .empty) (ULift.{v} (Fin 2))
@@ -158,8 +167,9 @@ theorem splitGenusTwo_def (U₂ : System G Y₂) :
   (rfl)
 
 /-- The split of a closed genus-two top level has the equations of
-`cons U₂ X₁ (quadratic [x 0, y 0][x 1, y 1])`, after renaming the variables of its top level as
-`x 0, y 0` and those of its empty level as `x 1, y 1`. -/
+$`\operatorname{cons}(U_2, X_1, \operatorname{quadratic}([x(0), y(0)][x(1), y(1)]))`, after renaming
+the variables of its top level as {lean}`x 0`, {lean}`y 0` and those of its empty level as
+{lean}`x 1`, {lean}`y 1`. -/
 theorem image_equations_splitGenusTwo {X₁ : Type v} [Finite X₁] (U₂ : System G Y₂)
     {x y : Fin 2 → X₁} (inj : (Sum.elim x y).Injective) :
     Monoid.Coprod.map (.id G) (FreeGroup.map
@@ -173,10 +183,10 @@ theorem image_equations_splitGenusTwo {X₁ : Type v} [Finite X₁] (U₂ : Syst
   congr 2
   simp [Quadratic.Standard.toWord_def, List.ofFn_succ, commutatorElement_def, mul_assoc]
 
-/-- The split of a closed genus-two level over `U₂` is regular exactly when `U₂` is regular and
-the base group is not commutative: the coefficient `[x₂, y₂]` stays nontrivial in the coordinate
-group of the lower system extended by `x₂, y₂` exactly then, and `x₁ = y₂`, `y₁ = x₂` solves the top
-level there. -/
+/-- The split of a closed genus-two level over {lean}`U₂` is regular exactly when {lean}`U₂` is
+regular and the base group is not commutative: the coefficient $`[x_2, y_2]` stays nontrivial in the
+coordinate group of the lower system extended by $`x_2, y_2` exactly then, and $`x_1 = y_2`,
+$`y_1 = x_2` solves the top level there. -/
 @[simp]
 theorem isRegular_splitGenusTwo_iff {U₂ : System G Y₂} :
     (splitGenusTwo U₂).IsRegular ↔ U₂.IsRegular ∧ ∃ g h : G, ¬Commute g h := by

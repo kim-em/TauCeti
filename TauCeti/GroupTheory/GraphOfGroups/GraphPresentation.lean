@@ -7,57 +7,63 @@ module
 
 public import TauCeti.GroupTheory.GraphOfGroups.PathGroup
 public import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a graph as a presented group
 
-For a Serre graph `Γ` and a set `T` of darts, `SerreGraph.GraphPresentation Γ T` is the group
-presented by the darts of `Γ` subject to the relations
+For a Serre graph $`\Gamma` and a set $`T` of darts,
+{forward_lean (ns := TauCeti.SerreGraph.SpanningTree)}`SerreGraph.GraphPresentation Γ T` is the
+group presented by the darts of $`\Gamma` subject to the relations
 
-* `e * rev e = 1` for every dart `e`;
-* `e = 1` for every dart `e ∈ T`.
+* $`e \cdot \operatorname{rev}(e) = 1` for every dart $`e`;
+* $`e = 1` for every dart $`e \in T`.
 
-When `Γ` is connected and `T` is the set of darts of a spanning tree, this is the fundamental
+When $`\Gamma` is connected and $`T` is the set of darts of a spanning tree, this is the fundamental
 group of the graph: sending a reduced closed path at a base vertex to the product of its darts
 is an isomorphism from the reduced path group, whose inverse sends a dart to the loop that
 follows the tree to its source, crosses the dart, and returns through the tree. For an
-orientation `O`, the group is free on the darts of `O` outside the tree.
+orientation $`O`, the group is free on the darts of $`O` outside the tree.
 
 The construction makes sense for every set of darts; only the comparison with reduced closed
-paths uses a spanning tree, and the free basis only needs `T` to be closed under reversal. A
+paths uses a spanning tree, and the free basis only needs $`T` to be closed under reversal. A
 loop and its reverse are distinct, mutually inverse generators, and parallel edges give distinct
 generators.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.graphRelators`: the relators `e * rev e` and `e` for `e ∈ T`.
-* `TauCeti.SerreGraph.GraphPresentation`: the presented group.
-* `TauCeti.SerreGraph.GraphPresentation.lift`: its universal property.
-* `TauCeti.SerreGraph.GraphPresentation.equivTreePresentation`: the isomorphism with the tree
-  presentation `GraphOfGroups.π₁Tree` of a graph of groups with trivial vertex groups.
-* `TauCeti.SerreGraph.GraphPresentation.equivFreeGroup`: the isomorphism with the free group on
-  the positive darts outside `T`, sending a dart generator to its signed coordinate
-  `GraphOfGroups.π₁Tree.dartWord`.
-* `TauCeti.SerreGraph.SpanningTree.pathGroupEquivGraphPresentation`: the isomorphism from the
-  reduced path group.
+* {forward}`TauCeti.SerreGraph.graphRelators`: the relators $`e \cdot \operatorname{rev}(e)` and
+  $`e` for $`e \in T`.
+* {forward}`TauCeti.SerreGraph.GraphPresentation`: the presented group.
+* {forward}`TauCeti.SerreGraph.GraphPresentation.lift`: its universal property.
+* {forward}`TauCeti.SerreGraph.GraphPresentation.equivTreePresentation`: the isomorphism with the
+  tree presentation {name (full := TauCeti.GraphOfGroups.π₁Tree)}`GraphOfGroups.π₁Tree` of a graph
+  of groups with trivial vertex groups.
+* {forward}`TauCeti.SerreGraph.GraphPresentation.equivFreeGroup`: the isomorphism with the free
+  group on the positive darts outside $`T`, sending a dart generator to its signed coordinate
+  {name (full := TauCeti.GraphOfGroups.π₁Tree.dartWord)}`GraphOfGroups.π₁Tree.dartWord`.
+* {forward}`TauCeti.SerreGraph.SpanningTree.pathGroupEquivGraphPresentation`: the isomorphism from
+  the reduced path group.
 
 ## Main results
 
-* `TauCeti.SerreGraph.SpanningTree.graphPresentation_reducedLoop_bijective`: every element of
-  the presentation relative to a spanning tree is the dart word of exactly one reduced closed
+* {forward}`TauCeti.SerreGraph.SpanningTree.graphPresentation_reducedLoop_bijective`: every element
+  of the presentation relative to a spanning tree is the dart word of exactly one reduced closed
   path.
-* `TauCeti.SerreGraph.SpanningTree.pathGroupEquivGraphPresentation_basedPath`: a path based
+* {forward}`TauCeti.SerreGraph.SpanningTree.pathGroupEquivGraphPresentation_basedPath`: a path based
   through the tree is the product of the generators of its darts.
-* `TauCeti.SerreGraph.roseGraphPresentationEquivFreeGroup`: the rose has free fundamental group
-  on its petals, the two darts of a petal giving a generator and its inverse.
-* `TauCeti.SerreGraph.IsAcyclic.subsingleton_graphPresentation`: relative to any spanning tree,
-  the presentation of an acyclic graph is trivial.
+* {forward}`TauCeti.SerreGraph.roseGraphPresentationEquivFreeGroup`: the rose has free fundamental
+  group on its petals, the two darts of a petal giving a generator and its inverse.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.subsingleton_graphPresentation`: relative to any spanning
+  tree, the presentation of an acyclic graph is trivial.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
-* J.-P. Serre, *Trees*, Chapter I, §2.3 and §3.1.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, §6, Lemma 6.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.3 and §3.1.
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, §6, Lemma 6.1.
 -/
 
 public section
@@ -68,9 +74,9 @@ universe u w x y
 
 variable (Γ : SerreGraph.{u, w})
 
-/-- The relators of the presentation of a Serre graph by its darts killing a set `T` of darts:
-`e * rev e` for every dart `e`, and `e` for every dart `e ∈ T`. For the darts of a spanning tree
-they present the fundamental group of the graph. -/
+/-- The relators of the presentation of a Serre graph by its darts killing a set {lean}`T` of darts:
+$`e \cdot \operatorname{rev}(e)` for every dart $`e`, and $`e` for every dart $`e \in T`. For the
+darts of a spanning tree they present the fundamental group of the graph. -/
 def graphRelators (T : Set Γ.E) : Set (FreeGroup Γ.E) :=
   Set.range (fun e => FreeGroup.of e * FreeGroup.of (Γ.rev e)) ∪ FreeGroup.of '' T
 
@@ -80,9 +86,9 @@ theorem mem_graphRelators_iff {T : Set Γ.E} {r : FreeGroup Γ.E} :
       (∃ e, FreeGroup.of e * FreeGroup.of (Γ.rev e) = r) ∨ ∃ e ∈ T, FreeGroup.of e = r :=
   Iff.rfl
 
-/-- The group presented by the darts of a Serre graph killing a set `T` of darts: the
-generators are the darts, a dart and its reverse are mutually inverse, and the darts of `T` are
-trivial. For the darts of a spanning tree this is the fundamental group of the graph, the group
+/-- The group presented by the darts of a Serre graph killing a set {lean}`T` of darts: the
+generators are the darts, a dart and its reverse are mutually inverse, and the darts of {lean}`T`
+are trivial. For the darts of a spanning tree this is the fundamental group of the graph, the group
 of reduced closed paths at a vertex. -/
 abbrev GraphPresentation (T : Set Γ.E) : Type w :=
   PresentedGroup (Γ.graphRelators T)
@@ -97,7 +103,7 @@ variable {Γ} {T : Set Γ.E}
   eq_inv_of_mul_eq_one_right <|
     (map_mul (PresentedGroup.mk _) _ _).symm.trans (PresentedGroup.one_of_mem (Or.inl ⟨e, rfl⟩))
 
-/-- The darts of `T` are trivial. -/
+/-- The darts of {lean}`T` are trivial. -/
 @[simp] theorem of_eq_one {e : Γ.E} (he : e ∈ T) :
     (PresentedGroup.of e : Γ.GraphPresentation T) = 1 :=
   PresentedGroup.one_of_mem (Or.inr ⟨e, he, rfl⟩)
@@ -107,8 +113,9 @@ section lift
 variable {H : Type*} [Group H] (h : Γ.E → H) (hT : ∀ e ∈ T, h e = 1)
   (hrev : ∀ e, h (Γ.rev e) = (h e)⁻¹)
 
-/-- The universal property of the presentation: elements `h e` of a group with `h e = 1` for
-`e ∈ T` and `h (rev e) = (h e)⁻¹` define a homomorphism sending the dart `e` to `h e`. -/
+/-- The universal property of the presentation: elements $`h(e)` of a group with $`h(e) = 1` for
+$`e \in T` and {lean}`∀ e, h (Γ.rev e) = (h e)⁻¹` define a homomorphism sending the dart $`e` to
+$`h(e)`. -/
 def lift : Γ.GraphPresentation T →* H :=
   PresentedGroup.toGroup (f := h) <| by
     rintro _ (⟨e, rfl⟩ | ⟨e, he, rfl⟩)
@@ -155,10 +162,10 @@ section free
 
 variable {O : Set Γ.E} (hO : Γ.IsOrientation O) (hT : ∀ e ∈ T, Γ.rev e ∈ T)
 
-/-- For a set `T` of darts closed under reversal and an orientation `O`, the presentation by
-darts killing `T` is free on the darts of `O \ T`; the generator of a dart of `O \ T`
-corresponds to the free generator. For the darts of a spanning tree this is the fundamental
-group of the graph, free on the positive edges outside the tree. -/
+/-- For a set {lean}`T` of darts closed under reversal and an orientation {lean}`O`, the
+presentation by darts killing {lean}`T` is free on the darts of {lean}`O \ T`; the generator of a
+dart of {lean}`O \ T` corresponds to the free generator. For the darts of a spanning tree this is
+the fundamental group of the graph, free on the positive edges outside the tree. -/
 noncomputable def equivFreeGroup : Γ.GraphPresentation T ≃* FreeGroup ↥(O \ T) :=
   (equivTreePresentation T (GraphOfGroups.trivial Γ)).trans
     (GraphOfGroups.π₁Tree.equivFreeGroup _ hO hT)
@@ -220,7 +227,7 @@ theorem pathGroupEquivGraphPresentation_apply (g : PathGroup Γ v) :
   FreeGroup.lift_unique ((T.pathGroupEquivGraphPresentation v).symm.toMonoidHom.comp
     (PresentedGroup.mk _)) (T.pathGroupEquivGraphPresentation_symm_of v)
 
-/-- Based at `v` through the tree, a path is the product of the generators of its darts: the
+/-- Based at {lean}`v` through the tree, a path is the product of the generators of its darts: the
 tree darts of the two connecting paths are trivial in the presentation. -/
 @[simp] theorem pathGroupEquivGraphPresentation_basedPath {a b : Γ.V} (p : Γ.Path a b) :
     T.pathGroupEquivGraphPresentation v (T.basedPath v p) =
@@ -229,7 +236,7 @@ tree darts of the two connecting paths are trivial in the presentation. -/
   simp [Function.comp_def]
 
 /-- Relative to a spanning tree, every element of the presentation of the fundamental group is
-the class of the dart word of exactly one reduced closed path at `v`. -/
+the class of the dart word of exactly one reduced closed path at {lean}`v`. -/
 theorem graphPresentation_reducedLoop_bijective :
     Function.Bijective fun g : PathGroup Γ v =>
       PresentedGroup.mk (Γ.graphRelators T.darts)
@@ -259,9 +266,9 @@ theorem IsAcyclic.subsingleton_graphPresentation {Γ : SerreGraph.{u, w}} (h : �
   have := h.subsingleton_pathGroup v
   exact (T.pathGroupEquivGraphPresentation v).symm.injective.subsingleton
 
-/-- The fundamental group of a rose is free on its petals: the dart `(a, true)` of the petal
-`a` is the free generator `a` and the reverse dart `(a, false)` is its inverse. The spanning
-tree of a rose has no darts. -/
+/-- The fundamental group of a rose is free on its petals: the dart {forward_lean}`(a, true)` of the
+petal $`a` is the free generator $`a` and the reverse dart {forward_lean}`(a, false)` is its
+inverse. The spanning tree of a rose has no darts. -/
 noncomputable def roseGraphPresentationEquivFreeGroup (α : Type w) :
     (rose α).GraphPresentation ∅ ≃* FreeGroup α :=
   (GraphPresentation.equivTreePresentation ∅ (GraphOfGroups.trivial (rose α))).trans
@@ -281,8 +288,9 @@ noncomputable def roseGraphPresentationEquivFreeGroup (α : Type w) :
   rw [← roseGraphPresentationEquivFreeGroup_of_true, ← map_inv]
   exact congrArg _ (GraphPresentation.of_rev (Γ := rose α) (a, true))
 
-/-- The rose dictionary reads a word in the darts as a word in the petals, the dart `(a, true)`
-as the petal `a` and the dart `(a, false)` as its inverse. -/
+/-- The rose dictionary reads a word in the darts as a word in the petals, the dart
+{forward_lean}`(a, true)` as the petal $`a` and the dart {forward_lean}`(a, false)` as its inverse.
+-/
 @[simp] theorem roseGraphPresentationEquivFreeGroup_mk {α : Type w} (r : FreeGroup (rose α).E) :
     roseGraphPresentationEquivFreeGroup α (PresentedGroup.mk _ r) =
       FreeGroup.lift (fun e => cond e.2 (FreeGroup.of e.1) (FreeGroup.of e.1)⁻¹) r := by

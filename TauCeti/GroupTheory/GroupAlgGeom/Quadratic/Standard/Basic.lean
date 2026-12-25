@@ -9,56 +9,69 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Basic
 public import Mathlib.Data.Set.Card
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard quadratic equations
 
-Following [IFT], the standard quadratic equations over a group `G` in the variables `X` are, with
-`[x, y] = x⁻¹ y⁻¹ x y` (Mathlib's `⁅x⁻¹, y⁻¹⁆`) and `z⁻¹ c z` the conjugate of a coefficient,
-1. `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1` with `n > 0`;
-2. `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] ∏ⱼ₌₁ᵐ zⱼ⁻¹ cⱼ zⱼ d = 1` with `n + m ≥ 1`;
-3. `∏ᵢ₌₁ⁿ xᵢ² = 1` with `n > 0`;
-4. `∏ᵢ₌₁ⁿ xᵢ² ∏ⱼ₌₁ᵐ zⱼ⁻¹ cⱼ zⱼ d = 1` with `n > 0`,
+Following \[IFT\], the standard quadratic equations over a group $`G` in the variables $`X` are,
+with $`[x, y] = x^{-1} y^{-1} x y` (Mathlib's $`\lbrack x^{-1}, y^{-1} \rbrack`) and $`z^{-1} c z`
+the conjugate of a coefficient,
+1. $`\prod_{i=1}^{n} [x_i, y_i] = 1` with $`n > 0`;
+2. $`\prod_{i=1}^{n} [x_i, y_i] \prod_{j=1}^{m} z_j^{-1} c_j z_j d = 1` with $`n + m \ge 1`;
+3. $`\prod_{i=1}^{n} x_i^2 = 1` with $`n > 0`;
+4. $`\prod_{i=1}^{n} x_i^2 \prod_{j=1}^{m} z_j^{-1} c_j z_j d = 1` with $`n > 0`,
 
-where the variables are pairwise distinct and the coefficients `cⱼ` and `d` are nontrivial.
+where the variables are pairwise distinct and the coefficients $`c_j` and $`d` are nontrivial.
 Equations without commutators or squares are of type (2), so the non-orientable types have
-positive genus. The factors `[xᵢ, yᵢ]`, `xᵢ²` and `zⱼ⁻¹ cⱼ zⱼ` are the atoms.
+positive genus. The factors $`[x_i, y_i]`, $`x_i^2` and $`z_j^{-1} c_j z_j` are the atoms.
 
 This file defines the four types of standard quadratic equations together with their atoms,
-variables, coefficients, atomic rank, genus, Euler characteristic, the invariant `κ(S)` of [IFT],
-Definition 6, evaluation formulas, cyclic reducedness, variable occurrence counts, and strict
-quadraticity.
+variables, coefficients, atomic rank, genus, Euler characteristic, the invariant $`\kappa(S)` of
+\[IFT\], Definition 6, evaluation formulas, cyclic reducedness, variable occurrence counts, and
+strict quadraticity.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard G X`: the standard quadratic equations of types
-  (1)–(4), with `Standard.toWord`, `Standard.atoms`, `Standard.vars`, `Standard.coeffs`,
-  `Standard.atomicRank`, `Standard.genus`, `Standard.IsOrientable`, `Standard.eulerChar` and
-  `Standard.kappa`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard` $`G` $`X`: the standard quadratic equations of
+  types (1)–(4), with
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.toWord)}`Standard.toWord`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.atoms)}`Standard.atoms`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.vars)}`Standard.vars`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.coeffs)}`Standard.coeffs`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.atomicRank)}`Standard.atomicRank`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.genus)}`Standard.genus`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.IsOrientable)}`Standard.IsOrientable`,
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.eulerChar)}`Standard.eulerChar` and
+  {forward (full := TauCeti.GroupAlgGeom.Quadratic.Standard.kappa)}`Standard.kappa`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_ncard_vars`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_ncard_vars_add_one`: `κ(S)` is the number of
-  variables of `S`, plus one when the coefficient `d` occurs; it equals `2 - χ(S)`
-  (`TauCeti.GroupAlgGeom.Quadratic.Standard.eulerChar_eq_two_sub_kappa`). When every variable of
-  `X` occurs in `S`, this is the count `κ(S) = |X| + ε(S)` of [IFT], Definition 6
-  (`TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_card_of_vars_eq_univ`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_card_add_one_of_vars_eq_univ`).
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isCyclicallyReduced_reducedWord`: the reduced word of
-  a standard equation is cyclically reduced.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.isQuadratic`,
-  `TauCeti.GroupAlgGeom.Quadratic.Standard.isStrictlyQuadratic`: standard equations are strictly
-  quadratic, with every variable of `S.vars` occurring twice
-  (`TauCeti.GroupAlgGeom.Quadratic.Standard.occurrences_toWord_of_mem_vars`).
-* `TauCeti.GroupAlgGeom.Quadratic.exists_standard_toWord_eq_commutator`: the commutator
-  `x⁻¹ y⁻¹ x y` is a standard quadratic word.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_ncard_vars`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_ncard_vars_add_one`: $`\kappa(S)` is
+  the number of variables of $`S`, plus one when the coefficient $`d` occurs; it equals
+  $`2 - \chi(S)` ({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.eulerChar_eq_two_sub_kappa`).
+  When every variable of $`X` occurs in $`S`, this is the count $`\kappa(S) = |X| + \varepsilon(S)`
+  of \[IFT\], Definition 6
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_card_of_vars_eq_univ`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.kappa_eq_card_add_one_of_vars_eq_univ`).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isCyclicallyReduced_reducedWord`: the reduced
+  word of a standard equation is cyclically reduced.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isQuadratic`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.isStrictlyQuadratic`: standard equations are
+  strictly quadratic, with every variable of $`S`
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.vars`) occurring twice
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.occurrences_toWord_of_mem_vars`).
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_standard_toWord_eq_commutator`: the commutator
+  $`x^{-1} y^{-1} x y` is a standard quadratic word.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §2.2 and §2.7, Definitions 2–6 and Lemma 1.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §1 and §2,
   Definitions 14–16.
 -/
@@ -74,20 +87,21 @@ variable {G H X : Type*} [Group G] [Group H]
 
 /-! ### Standard quadratic equations -/
 
-/-- The standard quadratic equations over `G` in the variables `X`, of types (1)–(4). The
-variables `xᵢ`, `yᵢ`, `zⱼ` are pairwise distinct and the coefficients `cⱼ` and `d` are
+/-- The standard quadratic equations over {lean}`G` in the variables {lean}`X`, of types (1)–(4).
+The variables $`x_i`, $`y_i`, $`z_j` are pairwise distinct and the coefficients $`c_j` and $`d` are
 nontrivial; equations without commutators or squares are of type (2), so the non-orientable types
 have positive genus. -/
 inductive Standard (G X : Type*) [Group G] where
-  /-- Type (1): `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1` with `n > 0`. -/
+  /-- Type (1): $`\prod_{i=1}^{n} [x_i, y_i] = 1` with $`n > 0`. -/
   | orientable (n : ℕ) (hn : 0 < n) (x y : Fin n → X) (inj : (Sum.elim x y).Injective)
-  /-- Type (2): `∏ᵢ₌₁ⁿ [xᵢ, yᵢ] ∏ⱼ₌₁ᵐ zⱼ⁻¹ cⱼ zⱼ d = 1` with `n + m ≥ 1`. -/
+  /-- Type (2): $`\prod_{i=1}^{n} [x_i, y_i] \prod_{j=1}^{m} z_j^{-1} c_j z_j d = 1` with
+  $`n + m \ge 1`. -/
   | orientableCoeff (n m : ℕ) (hnm : 0 < n + m) (x y : Fin n → X) (z : Fin m → X)
       (inj : (Sum.elim (Sum.elim x y) z).Injective) (c : Fin m → G) (hc : ∀ j, c j ≠ 1) (d : G)
       (hd : d ≠ 1)
-  /-- Type (3): `∏ᵢ₌₁ⁿ xᵢ² = 1` with `n > 0`. -/
+  /-- Type (3): $`\prod_{i=1}^{n} x_i^2 = 1` with $`n > 0`. -/
   | nonorientable (n : ℕ) (hn : 0 < n) (x : Fin n → X) (inj : x.Injective)
-  /-- Type (4): `∏ᵢ₌₁ⁿ xᵢ² ∏ⱼ₌₁ᵐ zⱼ⁻¹ cⱼ zⱼ d = 1` with `n > 0`. -/
+  /-- Type (4): $`\prod_{i=1}^{n} x_i^2 \prod_{j=1}^{m} z_j^{-1} c_j z_j d = 1` with $`n > 0`. -/
   | nonorientableCoeff (n m : ℕ) (hn : 0 < n) (x : Fin n → X) (z : Fin m → X)
       (inj : (Sum.elim x z).Injective) (c : Fin m → G) (hc : ∀ j, c j ≠ 1) (d : G) (hd : d ≠ 1)
 
@@ -111,12 +125,12 @@ private def atomSpecs : Standard G X → List (AtomSpec G X)
   | nonorientableCoeff _ _ _ x z _ c _ _ _ =>
     List.ofFn (fun i => .sq (x i)) ++ List.ofFn fun j => .conj (z j) (c j)
 
-/-- The atoms of a standard quadratic equation, in order: the commutators `[xᵢ, yᵢ]` or the
-squares `xᵢ²`, followed by the conjugates `zⱼ⁻¹ cⱼ zⱼ`. -/
+/-- The atoms of a standard quadratic equation, in order: the commutators $`[x_i, y_i]` or the
+squares $`x_i^2`, followed by the conjugates $`z_j^{-1} c_j z_j`. -/
 def atoms (S : Standard G X) : List (GX G X) :=
   S.atomSpecs.map AtomSpec.toWord
 
-/-- The constant coefficient `d` of a standard quadratic equation of type (2) or (4), and `1` for
+/-- The constant coefficient $`d` of a standard quadratic equation of type (2) or (4), and $`1` for
 the types (1) and (3), which have no constant. -/
 def constant : Standard G X → G
   | orientable .. => 1
@@ -124,16 +138,16 @@ def constant : Standard G X → G
   | nonorientable .. => 1
   | nonorientableCoeff _ _ _ _ _ _ _ _ d _ => d
 
-/-- The left side `r₁ ⋯ r_k d` of a standard quadratic equation `r₁ ⋯ r_k d = 1`, as an element of
-`G[X]`. -/
+/-- The left side $`r_1 \cdots r_k d` of a standard quadratic equation $`r_1 \cdots r_k d = 1`, as
+an element of $`G[X]`. -/
 def toWord (S : Standard G X) : GX G X :=
   S.atoms.prod * inl S.constant
 
-/-- The atomic rank `r(S)` of a standard quadratic equation: the number of its atoms. -/
+/-- The atomic rank $`r(S)` of a standard quadratic equation: the number of its atoms. -/
 def atomicRank (S : Standard G X) : ℕ :=
   S.atoms.length
 
-/-- The genus `n` of a standard quadratic equation: its number of commutators or squares. -/
+/-- The genus $`n` of a standard quadratic equation: its number of commutators or squares. -/
 def genus : Standard G X → ℕ
   | orientable n .. => n
   | orientableCoeff n .. => n
@@ -147,9 +161,9 @@ def IsOrientable : Standard G X → Prop
   | nonorientable .. => False
   | nonorientableCoeff .. => False
 
-/-- The Euler characteristic `χ(S)` of the surface of a standard quadratic equation: of genus `n`,
-orientable or not, with one boundary component for each coefficient `cⱼ` and one for `d` when it
-occurs. -/
+/-- The Euler characteristic $`\chi(S)` of the surface of a standard quadratic equation: of genus
+$`n`, orientable or not, with one boundary component for each coefficient $`c_j` and one for $`d`
+when it occurs. -/
 def eulerChar : Standard G X → ℤ
   | orientable n .. => 2 - 2 * n
   | orientableCoeff n m .. => 2 - 2 * n - (m + 1)
@@ -163,15 +177,15 @@ def vars : Standard G X → Set X
   | nonorientable _ _ x _ => Set.range x
   | nonorientableCoeff _ _ _ x z _ _ _ _ _ => Set.range (Sum.elim x z)
 
-/-- The coefficients `d, c₁, …, c_m` of a standard quadratic equation. -/
+/-- The coefficients $`d, c_1, \ldots, c_m` of a standard quadratic equation. -/
 def coeffs : Standard G X → List G
   | orientable .. => []
   | orientableCoeff _ _ _ _ _ _ _ c _ d _ => d :: List.ofFn c
   | nonorientable .. => []
   | nonorientableCoeff _ _ _ _ _ _ c _ d _ => d :: List.ofFn c
 
-/-- The invariant `κ(S)` of a standard quadratic equation: the number of its variables, plus one
-when the coefficient `d` occurs. -/
+/-- The invariant $`\kappa(S)` of a standard quadratic equation: the number of its variables, plus
+one when the coefficient $`d` occurs. -/
 def kappa : Standard G X → ℕ
   | orientable n .. => 2 * n
   | orientableCoeff n m .. => 2 * n + m + 1
@@ -235,7 +249,7 @@ theorem constant_nonorientableCoeff {x : Fin n → X} (hn : 0 < n)
 theorem toWord_def (S : Standard G X) : S.toWord = S.atoms.prod * inl S.constant := (rfl)
 
 /-- The standard quadratic equation of type (4) with one square and no conjugated coefficient is
-`x² d = 1`. -/
+$`x^2 d = 1`. -/
 @[simp]
 theorem toWord_nonorientableCoeff_one_zero {x : Fin 1 → X} {z : Fin 0 → X} {c : Fin 0 → G}
     (inj : (Sum.elim x z).Injective) (hc : ∀ j, c j ≠ 1) (hd : d ≠ 1) :
@@ -382,7 +396,7 @@ end Accessors
 theorem atomicRank_pos (S : Standard G X) : 0 < S.atomicRank := by
   cases S <;> simp <;> lia
 
-/-! ### Variables, coefficients and `κ` -/
+/-! ### Variables, coefficients and $`\kappa` -/
 
 section Kappa
 
@@ -410,27 +424,27 @@ theorem finite_vars (S : Standard G X) : S.vars.Finite := by
 instance instFiniteVars (S : Standard G X) : Finite S.vars :=
   S.finite_vars.to_subtype
 
-/-- A standard quadratic equation without the coefficient `d` has `κ(S)` variables. -/
+/-- A standard quadratic equation without the coefficient $`d` has $`\kappa(S)` variables. -/
 theorem kappa_eq_ncard_vars (h : S.constant = 1) : S.kappa = S.vars.ncard := by
   cases S <;> simp_all [-Set.Sum.elim_range, Set.ncard_range_of_injective, two_mul]
 
-/-- A standard quadratic equation with the coefficient `d` has `κ(S) - 1` variables. -/
+/-- A standard quadratic equation with the coefficient $`d` has $`\kappa(S) - 1` variables. -/
 theorem kappa_eq_ncard_vars_add_one (h : S.constant ≠ 1) : S.kappa = S.vars.ncard + 1 := by
   cases S <;> simp_all [-Set.Sum.elim_range, Set.ncard_range_of_injective, two_mul]
 
-/-- A standard quadratic equation without the coefficient `d` in which every variable of `X`
-occurs has `κ(S) = |X|`. -/
+/-- A standard quadratic equation without the coefficient $`d` in which every variable of {lean}`X`
+occurs has $`\kappa(S) = |X|`. -/
 theorem kappa_eq_card_of_vars_eq_univ (hX : S.vars = Set.univ) (h : S.constant = 1) :
     S.kappa = Nat.card X := by
   rw [kappa_eq_ncard_vars h, hX, Set.ncard_univ]
 
-/-- A standard quadratic equation with the coefficient `d` in which every variable of `X` occurs
-has `κ(S) = |X| + 1`. -/
+/-- A standard quadratic equation with the coefficient $`d` in which every variable of {lean}`X`
+occurs has $`\kappa(S) = |X| + 1`. -/
 theorem kappa_eq_card_add_one_of_vars_eq_univ (hX : S.vars = Set.univ) (h : S.constant ≠ 1) :
     S.kappa = Nat.card X + 1 := by
   rw [kappa_eq_ncard_vars_add_one h, hX, Set.ncard_univ]
 
-/-- An orientable standard quadratic equation of genus `n` with `r` atoms has `n + r`
+/-- An orientable standard quadratic equation of genus $`n` with $`r` atoms has $`n + r`
 variables. -/
 theorem ncard_vars_of_isOrientable (h : S.IsOrientable) :
     S.vars.ncard = S.genus + S.atomicRank := by
@@ -440,32 +454,32 @@ theorem ncard_vars_of_isOrientable (h : S.IsOrientable) :
 theorem ncard_vars_of_not_isOrientable (h : ¬S.IsOrientable) : S.vars.ncard = S.atomicRank := by
   cases S <;> simp_all [-Set.Sum.elim_range, Set.ncard_range_of_injective]
 
-/-- An orientable standard quadratic equation without the constant `d` is of type (1),
-`∏ᵢ₌₁ⁿ [xᵢ, yᵢ] = 1`. -/
+/-- An orientable standard quadratic equation without the constant $`d` is of type (1),
+$`\prod_{i=1}^{n} [x_i, y_i] = 1`. -/
 theorem exists_eq_orientable_of_isOrientable (ho : S.IsOrientable) (hc : S.constant = 1) :
     ∃ n hn x y inj, S = orientable n hn x y inj := by
   cases S with
   | orientable n hn x y inj => exact ⟨n, hn, x, y, inj, rfl⟩
   | _ => simp_all [IsOrientable]
 
-/-- A non-orientable standard quadratic equation without the constant `d` is of type (3),
-`∏ᵢ₌₁ⁿ xᵢ² = 1`. -/
+/-- A non-orientable standard quadratic equation without the constant $`d` is of type (3),
+$`\prod_{i=1}^{n} x_i^2 = 1`. -/
 theorem exists_eq_nonorientable_of_not_isOrientable (ho : ¬S.IsOrientable)
     (hc : S.constant = 1) : ∃ n hn x inj, S = nonorientable n hn x inj := by
   cases S with
   | nonorientable n hn x inj => exact ⟨n, hn, x, inj, rfl⟩
   | _ => simp_all [IsOrientable]
 
-/-- The Euler characteristic of a standard quadratic equation is `2 - κ(S)`. -/
+/-- The Euler characteristic of a standard quadratic equation is $`2 - \kappa(S)`. -/
 theorem eulerChar_eq_two_sub_kappa (S : Standard G X) : S.eulerChar = 2 - S.kappa := by
   cases S <;> simp <;> lia
 
-/-- A standard quadratic equation with `κ(S) ≥ 4` has at least two atoms. -/
+/-- A standard quadratic equation with $`\kappa(S) \ge 4` has at least two atoms. -/
 theorem two_le_atomicRank_of_four_le_kappa (h : 4 ≤ S.kappa) : 2 ≤ S.atomicRank := by
   cases S <;> simp_all <;> lia
 
-/-- The value of `r₁ ⋯ r_k d` at a point is the product of the values of the atoms `rᵢ` and of the
-constant `d` (which is `1` for the types without coefficients). -/
+/-- The value of $`r_1 \cdots r_k d` at a point is the product of the values of the atoms $`r_i` and
+of the constant $`d` (which is $`1` for the types without coefficients). -/
 -- Low priority: the closed forms of the four types of equation (`eval_toWord_orientable` and its
 -- analogues in `Quadratic/Surface.lean`) and of restrictions are tried first.
 @[simp low]
@@ -473,8 +487,8 @@ theorem eval_toWord (S : Standard G X) (ι : G →* H) (v : X → H) :
     eval ι v S.toWord = (S.atoms.map (eval ι v)).prod * ι S.constant := by
   simp [toWord_def, map_list_prod]
 
-/-- A point is a solution of `r₁ ⋯ r_k d = 1` exactly when the product of the values of the atoms
-is the inverse of the value of `d`. -/
+/-- A point is a solution of $`r_1 \cdots r_k d = 1` exactly when the product of the values of the
+atoms is the inverse of the value of $`d`. -/
 theorem mem_V_toWord_iff {ι : G →* H} {v : X → H} :
     v ∈ V ι {S.toWord} ↔ (S.atoms.map (eval ι v)).prod * ι S.constant = 1 := by
   rw [mem_V, Set.forall_mem_singleton, eval_toWord]
@@ -499,9 +513,10 @@ theorem eval_toWord_congr {ι ι' : G →* H} {v v' : X → H} (hι : ∀ g ∈ 
 `eval_toWord_orientable` and its analogues in `Quadratic.Surface`, which would rewrite the value at
 the trivial point into a surface word. -/
 
-/-- The value of a standard quadratic equation `r₁ ⋯ r_k d = 1` at the trivial point is the product
-`(∏ⱼ₌₁ᵐ cⱼ) d` of its coefficients, mapped to `H`, where `c₁, …, c_m` are the coefficients of its
-conjugate atoms `zⱼ⁻¹ cⱼ zⱼ`. It is `1` for the types (1) and (3), which have no coefficients. -/
+/-- The value of a standard quadratic equation $`r_1 \cdots r_k d = 1` at the trivial point is the
+product $`\left(\prod_{j=1}^{m} c_j\right) d` of its coefficients, mapped to {lean}`H`, where
+$`c_1, \ldots, c_m` are the coefficients of its conjugate atoms $`z_j^{-1} c_j z_j`. It is $`1` for
+the types (1) and (3), which have no coefficients. -/
 @[simp high]
 theorem eval_one_toWord (ι : G →* H) (S : Standard G X) :
     eval ι 1 S.toWord = ι (S.coeffs.tail.prod * S.constant) := by
@@ -600,8 +615,8 @@ private theorem prod_wordLetters (S : Standard G X) :
       List.prod_cons, List.prod_nil, GX.letter_inl, mul_one, hprod, toWord_def, constant_orientable,
       constant_orientableCoeff, constant_nonorientable, constant_nonorientableCoeff, map_one]
 
-/-- Flattening the reduced letter blocks of a list of `AtomSpec`s whose adjacent and wraparound
-pairs do not combine across boundaries yields a cyclically reduced word. -/
+/-- Flattening the reduced letter blocks of a list of {name}`AtomSpec`s whose adjacent and
+wraparound pairs do not combine across boundaries yields a cyclically reduced word. -/
 private theorem isCyclicallyReduced_flatten_atomSpecs (as : List (AtomSpec G X))
     (hred : ∀ a ∈ as, GX.IsReduced a.letters)
     (hadj : as.IsChain fun a₁ a₂ =>
@@ -622,9 +637,9 @@ private theorem isCyclicallyReduced_flatten_atomSpecs (as : List (AtomSpec G X))
     obtain ⟨a₂, ha₂, rfl⟩ := hl₂
     exact hwrap a₁ ha₁ a₂ ha₂
 
-/-- Appending a nontrivial constant `.inl d` to the flattened letter blocks of a nodup-indexed
-family of reduced `AtomSpec`s whose distinct indices have `lastVar ≠ headVar` yields a cyclically
-reduced word. -/
+/-- Appending a nontrivial constant {lean}`(.inl d : G ⊕ X)` to the flattened letter blocks of a
+nodup-indexed family of reduced {name}`AtomSpec`s whose distinct indices have
+{name}`AtomSpec.lastVar` $`\ne` {name}`AtomSpec.headVar` yields a cyclically reduced word. -/
 private theorem isCyclicallyReduced_flatten_atomSpecs_append_inl {n m : ℕ}
     (g : Fin n ⊕ Fin m → AtomSpec G X) {d : G}
     (hred : ∀ s, GX.IsReduced (g s).letters)
@@ -796,7 +811,7 @@ private theorem mem_flatMap_atomSpecs_vars {S : Standard G X} {v : X} :
     v ∈ S.atomSpecs.flatMap AtomSpec.vars ↔ v ∈ S.vars := by
   cases S <;> simp [atomSpecs, AtomSpec.vars, List.mem_flatMap, List.mem_ofFn, exists_or, eq_comm]
 
-/-- Each variable occurs twice in a standard quadratic equation if it belongs to `S.vars`, and
+/-- Each variable occurs twice in a standard quadratic equation if it belongs to {lean}`S.vars`, and
 zero times otherwise. -/
 theorem occurrences_toWord (S : Standard G X) (x : X) [Decidable (x ∈ S.vars)] :
     GX.occurrences x S.toWord = if x ∈ S.vars then 2 else 0 := by
@@ -806,15 +821,16 @@ theorem occurrences_toWord (S : Standard G X) (x : X) [Decidable (x ∈ S.vars)]
   simp only [List.Nodup.count (nodup_flatMap_atomSpecs_vars S), mem_flatMap_atomSpecs_vars,
     mul_ite, mul_one, mul_zero]
 
-/-- Every variable in `S.vars` occurs twice in the standard quadratic equation `S`. -/
+/-- Every variable in {lean}`S.vars` occurs twice in the standard quadratic equation {lean}`S`. -/
 theorem occurrences_toWord_of_mem_vars {S : Standard G X} {x : X} (hx : x ∈ S.vars) :
     GX.occurrences x S.toWord = 2 := by classical simp [occurrences_toWord, hx]
 
-/-- A variable outside `S.vars` does not occur in the standard quadratic equation `S`. -/
+/-- A variable outside {lean}`S.vars` does not occur in the standard quadratic equation {lean}`S`.
+-/
 theorem occurrences_toWord_of_notMem_vars {S : Standard G X} {x : X} (hx : x ∉ S.vars) :
     GX.occurrences x S.toWord = 0 := by classical simp [occurrences_toWord, hx]
 
-/-- Every standard quadratic equation is strictly quadratic (see `occurrences_toWord` for the
+/-- Every standard quadratic equation is strictly quadratic (see {name}`occurrences_toWord` for the
 per-variable occurrence counts). -/
 theorem isStrictlyQuadratic (S : Standard G X) : IsStrictlyQuadratic {S.toWord} := by
   classical
@@ -823,12 +839,12 @@ theorem isStrictlyQuadratic (S : Standard G X) : IsStrictlyQuadratic {S.toWord} 
 /-- Every standard quadratic equation is quadratic: each of its variables occurs at most twice. -/
 theorem isQuadratic (S : Standard G X) : IsQuadratic {S.toWord} := S.isStrictlyQuadratic.isQuadratic
 
-/-- A variable belongs to `S.vars` if and only if it occurs in `S.toWord`. -/
+/-- A variable belongs to {lean}`S.vars` if and only if it occurs in {lean}`S.toWord`. -/
 theorem mem_vars_iff_occurrences_toWord_ne_zero {S : Standard G X} {x : X} :
     x ∈ S.vars ↔ GX.occurrences x S.toWord ≠ 0 := by
   classical rw [occurrences_toWord]; split_ifs with hx <;> simp [hx]
 
-/-- The finite support of `S.toWord` coerces to `S.vars`. -/
+/-- The finite support of {lean}`S.toWord` coerces to {lean}`S.vars`. -/
 theorem coe_occVars_toWord (S : Standard G X) : (GX.occVars S.toWord : Set X) = S.vars := by
   ext x; simp [mem_vars_iff_occurrences_toWord_ne_zero]
 
@@ -841,7 +857,7 @@ theorem coe_occVars_toWord (S : Standard G X) : (GX.occVars S.toWord : Set X) = 
   ⟨fun h => mem_vars_iff_occurrences_toWord_ne_zero.2 (by omega), occurrences_toWord_of_mem_vars⟩
 
 /-- A variable is avoided by the left side of a standard quadratic equation if and only if it is
-outside `S.vars`. -/
+outside {lean}`S.vars`. -/
 @[simp]
 theorem toWord_mem_avoiding_iff [DecidableEq X] {S : Standard G X} {x : X} :
     S.toWord ∈ GX.avoiding x ↔ x ∉ S.vars := by
@@ -869,15 +885,15 @@ end Standard
 
 section Examples
 
-/-- The commutator `x⁻¹ y⁻¹ x y` is a standard quadratic word. -/
+/-- The commutator $`x^{-1} y^{-1} x y` is a standard quadratic word. -/
 theorem exists_standard_toWord_eq_commutator : ∃ S : Standard G (Fin 2),
     S.toWord = (inr (.of 0))⁻¹ * (inr (.of 1))⁻¹ * inr (.of 0) * inr (.of 1) :=
   ⟨.orientable 1 one_pos ![0] ![1] ((Function.injective_of_subsingleton _).sumElim
       (Function.injective_of_subsingleton _) (by simp)), by
     simp [Standard.toWord_def, commutatorElement_def, mul_assoc]⟩
 
-/-- `x₁² x₂² x₃² = 1` is a standard quadratic equation of type (3), non-orientable of genus `3`,
-with atomic rank `3` and Euler characteristic `-1`. -/
+/-- $`x_1^2 x_2^2 x_3^2 = 1` is a standard quadratic equation of type (3), non-orientable of genus
+$`3`, with atomic rank $`3` and Euler characteristic $`-1`. -/
 theorem isStandard_x2y2z2 : ∃ S : Standard G (Fin 3),
     S.toWord = inr (.of 0) ^ 2 * inr (.of 1) ^ 2 * inr (.of 2) ^ 2 ∧ ¬S.IsOrientable ∧
       S.genus = 3 ∧ S.atomicRank = 3 ∧ S.eulerChar = -1 :=
@@ -885,7 +901,7 @@ theorem isStandard_x2y2z2 : ∃ S : Standard G (Fin 3),
     simp [Standard.toWord_def, List.ofFn_succ, mul_assoc], by simp, by simp, by simp,
     by simp⟩
 
-/-- `x₁² x₂² x₃²` is strictly quadratic. -/
+/-- $`x_1^2 x_2^2 x_3^2` is strictly quadratic. -/
 theorem isStrictlyQuadratic_x2y2z2 :
     IsStrictlyQuadratic {(inr (.of 0) ^ 2 * inr (.of 1) ^ 2 * inr (.of 2) ^ 2 : GX G (Fin 3))} := by
   obtain ⟨S, hS, -⟩ := isStandard_x2y2z2 (G := G)

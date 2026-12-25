@@ -8,130 +8,139 @@ module
 public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import TauCeti.GroupTheory.TrivialIntersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius kernel, its size, and the free action of the complement on it
 
-The **Frobenius kernel** of a subgroup `H` of `G` is the identity together with the elements of `G`
-lying in no conjugate of `H`,
+The *Frobenius kernel* of a subgroup $`H` of $`G` is the identity together with the elements of $`G`
+lying in no conjugate of $`H`,
 
-`frobeniusKernel H = {1} ∪ (G ∖ ⋃_g g H g⁻¹)`.
+$`\operatorname{frobeniusKernel}(H) = \{1\} \cup (G \setminus \bigcup_g g H g^{-1})`.
 
-That union of conjugates is Mathlib's `Group.conjugatesOfSet (H : Set G)`, the set of elements
-conjugate to an element of `H`.
+That union of conjugates is Mathlib's {name}`Group.conjugatesOfSet` applied to $`H` viewed as a
+set, the set of elements conjugate to an element of $`H`.
 
-Frobenius's theorem says that when `G` is finite and `H` is a Frobenius complement — proper,
+Frobenius's theorem says that when $`G` is finite and $`H` is a Frobenius complement — proper,
 nontrivial, and meeting each of its distinct conjugates trivially
-(`TauCeti.IsFrobeniusComplement`) — this set is a normal subgroup, and that is not elementary: the
-known proofs go through the character theory of `G`. What *is* elementary, and is what this file
-proves, is everything about the kernel except its closure under multiplication: it contains the
-identity, it is closed under inversion and under conjugation, it meets every conjugate of `H` only
-in the identity, and — the counting statement the divisibility results below rest on — for a
-finite `G` it has exactly `|G : H|` elements.
+({name}`TauCeti.IsFrobeniusComplement`) — this set is a normal subgroup, and that is not elementary:
+the known proofs go through the character theory of $`G`. What _is_ elementary, and is what this
+file proves, is everything about the kernel except its closure under multiplication: it contains the
+identity, it is closed under inversion and under conjugation, it meets every conjugate of $`H` only
+in the identity, and — the counting statement the divisibility results below rest on — for a finite
+$`G` it has exactly $`|G : H|` elements.
 
 The count is the inclusion-exclusion that gives Frobenius's theorem its shape, and it is really a
-statement about a trivial-intersection *set* `S` for `H` (`TauCeti.IsTISet`): the conjugates
-`g S g⁻¹` are pairwise disjoint for distinct cosets `g H` and depend only on the coset, so the
-elements they cover are indexed bijectively by the pairs (a coset of `H`, an element of `S`) and
-number `|G : H| · |S|`. That is `TauCeti.IsTISet.ncard_conjugatesOfSet`, proved alongside
-`TauCeti.IsTISet` itself in `TauCeti/GroupTheory/TrivialIntersection.lean`. The complement of the
-kernel is the set of conjugates of the nonidentity elements of `H`, which for a
-trivial-intersection subgroup is such a set (`TauCeti.IsTISubgroup.isTISet_diff_one`), and the
-count specializes to `TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel`, the `Set.ncard` identity
-`((frobeniusKernel H)ᶜ).ncard = |G : H| · (|H| - 1)`. That identity holds for any `G`, finite or
-not, but for an infinite `G` it does not in general represent a count of elements: an infinite side
-reads as the junk value `0` that `Set.ncard` and `Subgroup.index` take on infinite arguments. A
-degenerate case can of course still be a genuine count — for `H = ⊥` the kernel is everything and
-its complement is honestly empty — but nothing outside the finite case says so. For a finite `G`
-there are indeed `|G : H| · (|H| - 1)` elements outside the kernel, and the remaining
-`|G| - |G : H| · (|H| - 1) = |G : H|` elements are the kernel, and the rest is arithmetic.
+statement about a trivial-intersection _set_ $`S` for $`H` ({name}`TauCeti.IsTISet`): the conjugates
+$`g S g^{-1}` are pairwise disjoint for distinct cosets $`g H` and depend only on the coset, so the
+elements they cover are indexed bijectively by the pairs (a coset of $`H`, an element of $`S`) and
+number $`|G : H| \cdot |S|`. That is {name}`TauCeti.IsTISet.ncard_conjugatesOfSet`, proved alongside
+{name}`TauCeti.IsTISet` itself in {module}`TauCeti.GroupTheory.TrivialIntersection`. The complement
+of the kernel is the set of conjugates of the nonidentity elements of $`H`, which for a
+trivial-intersection subgroup is such a set ({name}`TauCeti.IsTISubgroup.isTISet_diff_one`), and the
+count specializes to {forward}`TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel`, the
+{name}`Set.ncard` identity
+$`\operatorname{ncard}((\operatorname{frobeniusKernel}(H))^{c}) = |G : H| \cdot (|H| - 1)`. That
+identity holds for any $`G`, finite or not, but for an infinite $`G` it does not in general
+represent a count of elements: an infinite side reads as the junk value $`0` that {name}`Set.ncard`
+and {name}`Subgroup.index` take on infinite arguments. A degenerate case can of course still be a
+genuine count — for $`H = \bot` the kernel is everything and its complement is honestly empty — but
+nothing outside the finite case says so. For a finite $`G` there are indeed
+$`|G : H| \cdot (|H| - 1)` elements outside the kernel, and the remaining
+$`|G| - |G : H| \cdot (|H| - 1) = |G : H|` elements are the kernel, and the rest is arithmetic.
 
-Together with normality the count is exactly what makes the kernel a *complement*:
-`TauCeti.IsTISubgroup.isComplement'_of_coe_eq_frobeniusKernel` says that, for a finite `G`, a
-subgroup whose carrier is the Frobenius kernel is automatically a complement to `H`, so once
-Frobenius's theorem supplies the subgroup, the semidirect decomposition `G = N ⋊ H` is free.
-Nothing here asserts that a subgroup with that carrier exists.
+Together with normality the count is exactly what makes the kernel a _complement_:
+{forward}`TauCeti.IsTISubgroup.isComplement'_of_coe_eq_frobeniusKernel` says that, for a finite
+$`G`, a subgroup whose carrier is the Frobenius kernel is automatically a complement to $`H`, so
+once Frobenius's theorem supplies the subgroup, the semidirect decomposition $`G = N \rtimes H` is
+free. Nothing here asserts that a subgroup with that carrier exists.
 
-The count has an arithmetic refinement, proved here as well: the conjugation action of `H` on the
-nonidentity part of the kernel is **free** (`TauCeti.IsTISubgroup.stabilizer_eq_bot`, with
-`TauCeti.IsTISubgroup.isCancelSMul` its typeclass form), and freeness against the `|G : H| - 1`
-nonidentity kernel elements gives
+The count has an arithmetic refinement, proved here as well: the conjugation action of $`H` on the
+nonidentity part of the kernel is *free* ({forward}`TauCeti.IsTISubgroup.stabilizer_eq_bot`, with
+{forward}`TauCeti.IsTISubgroup.isCancelSMul` its typeclass form), and freeness against the
+$`|G : H| - 1` nonidentity kernel elements gives
 
-`|H| ∣ |G : H| - 1`
+$`|H| \mid |G : H| - 1`
 
-(`TauCeti.IsTISubgroup.card_dvd_index_sub_one`), whence also `|H|` and `|G : H|` are coprime
-(`TauCeti.IsTISubgroup.coprime_card_index`) and, for a proper `H`, `|H| < |G : H|`
-(`TauCeti.IsTISubgroup.card_lt_index`).  When Frobenius's theorem supplies the kernel as a
-subgroup `N` of order `|G : H|`, these are the classical statements that `|H|` divides `|N| - 1`
-and that a Frobenius complement and a Frobenius kernel have coprime orders.  Freeness has a second
-reading, bounding the centralizers the other way round: the centralizer of a nonidentity element
-of the kernel is contained in the kernel
-(`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`).
+({forward}`TauCeti.IsTISubgroup.card_dvd_index_sub_one`), whence also $`|H|` and $`|G : H|` are
+coprime ({forward}`TauCeti.IsTISubgroup.coprime_card_index`) and, for a proper $`H`,
+$`|H| < |G : H|` ({forward}`TauCeti.IsTISubgroup.card_lt_index`). When Frobenius's theorem supplies
+the kernel as a subgroup $`N` of order $`|G : H|`, these are the classical statements that $`|H|`
+divides $`|N| - 1` and that a Frobenius complement and a Frobenius kernel have coprime orders.
+Freeness has a second reading, bounding the centralizers the other way round: the centralizer of a
+nonidentity element of the kernel is contained in the kernel
+({forward}`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`).
 
-The last section runs the recognition in the other direction.  A semidirect decomposition
-`G = N ⋊ H` in which `H` acts on `N` with no nonidentity fixed points forces `H` to be a
-trivial-intersection subgroup (`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`), and
-then the given `N` is already the Frobenius kernel
-(`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`) -- the inclusion
-`N ⊆ frobeniusKernel H` (`TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'`)
-follows from the coprimality of `|H|` and `|G : H| = |N|`, and the
-count above turns it into an equality.  Nothing there is character theory: it is what a concrete
-Frobenius group is checked against once Frobenius's theorem has produced its kernel abstractly.
+The last section runs the recognition in the other direction. A semidirect decomposition
+$`G = N \rtimes H` in which $`H` acts on $`N` with no nonidentity fixed points forces $`H` to be a
+trivial-intersection subgroup ({name}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`), and
+then the given $`N` is already the Frobenius kernel
+({forward}`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`) -- the inclusion
+$`N \subseteq \operatorname{frobeniusKernel}(H)`
+({forward}`TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'`) follows from the
+coprimality of $`|H|` and $`|G : H| = |N|`, and the count above turns it into an equality. Nothing
+there is character theory: it is what a concrete Frobenius group is checked against once Frobenius's
+theorem has produced its kernel abstractly.
 
-No subgroup hypothesis beyond `TauCeti.IsTISubgroup` is needed for the count once `G` is finite, and
-the two degenerate cases are honest instances rather than exclusions:
-`frobeniusKernel ⊤ = {1}` has one element and `⊤` has index `1`, while `frobeniusKernel ⊥` is
-everything and `⊥` has index `|G|`.
+No subgroup hypothesis beyond {name}`TauCeti.IsTISubgroup` is needed for the count once $`G` is
+finite, and the two degenerate cases are honest instances rather than exclusions:
+$`\operatorname{frobeniusKernel}(\top) = \{1\}` has one element and $`\top` has index $`1`, while
+$`\operatorname{frobeniusKernel}(\bot)` is everything and $`\bot` has index $`|G|`.
 
 ## Main definitions
 
-* `TauCeti.frobeniusKernel`: the identity together with the elements in no conjugate of `H`.
+* {forward}`TauCeti.frobeniusKernel`: the identity together with the elements in no conjugate of
+  $`H`.
 
 ## Main results
 
-* `TauCeti.mem_frobeniusKernel`: membership, elementwise.
-* `TauCeti.inv_mem_frobeniusKernel_iff` and `TauCeti.conj_mem_frobeniusKernel_iff`: the kernel is
-  closed under inversion and invariant under conjugation, for every subgroup `H`.
-* `TauCeti.mem_frobeniusKernel_stabilizer_iff`,
-  `TauCeti.mem_frobeniusKernel_stabilizer_iff_of_isPretransitive` and
-  `TauCeti.conjNormal_mem_frobeniusKernel_stabilizer_iff`: the kernel of a point stabilizer is the
-  identity together with the elements fixing no point of the orbit, and for a transitive normal
-  subgroup of a larger acting group it is invariant under conjugation by the larger group.
-* `TauCeti.frobeniusKernel_inter_conj_smul_eq_singleton` and
-  `TauCeti.frobeniusKernel_inter_eq_singleton`: the kernel meets every conjugate of `H`, and in
-  particular `H` itself, exactly in the identity.
-* `TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel`: the `Set.ncard` identity
-  `((frobeniusKernel H)ᶜ).ncard = |G : H| · (|H| - 1)`, which for a finite `G` counts the elements
-  *outside* the kernel — the nonidentity elements of the conjugates of `H`, each counted once — and
-  for an infinite `G` reads `0 = 0`.
-* `TauCeti.IsTISubgroup.ncard_frobeniusKernel` and
-  `TauCeti.IsTISubgroup.natCard_frobeniusKernel`: **for a finite `G` the kernel has `|G : H|`
-  elements.**
-* `TauCeti.IsTISubgroup.isComplement'_of_coe_eq_frobeniusKernel`: for a finite `G`, a subgroup
-  whose carrier is the kernel is a complement to `H`.
-* `TauCeti.IsTISubgroup.conj_ne_self_of_mem_frobeniusKernel`,
-  `TauCeti.IsTISubgroup.stabilizer_eq_bot` and `TauCeti.IsTISubgroup.isCancelSMul`: a nonidentity
-  element of `H` commutes with no nonidentity element of the kernel, so the conjugation action of
-  `H` on the nonidentity part of the kernel is **free**.
-* `TauCeti.IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self` and
-  `TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`: the centralizer of a
+* {forward}`TauCeti.mem_frobeniusKernel`: membership, elementwise.
+* {forward}`TauCeti.inv_mem_frobeniusKernel_iff` and
+  {forward}`TauCeti.conj_mem_frobeniusKernel_iff`: the kernel is closed under inversion and
+  invariant under conjugation, for every subgroup $`H`.
+* {forward}`TauCeti.mem_frobeniusKernel_stabilizer_iff`,
+  {forward}`TauCeti.mem_frobeniusKernel_stabilizer_iff_of_isPretransitive` and
+  {forward}`TauCeti.conjNormal_mem_frobeniusKernel_stabilizer_iff`: the kernel of a point stabilizer
+  is the identity together with the elements fixing no point of the orbit, and for a transitive
+  normal subgroup of a larger acting group it is invariant under conjugation by the larger group.
+* {forward}`TauCeti.frobeniusKernel_inter_conj_smul_eq_singleton` and
+  {forward}`TauCeti.frobeniusKernel_inter_eq_singleton`: the kernel meets every conjugate of $`H`,
+  and in particular $`H` itself, exactly in the identity.
+* {forward}`TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel`: the {name}`Set.ncard` identity
+  $`\operatorname{ncard}((\operatorname{frobeniusKernel}(H))^{c}) = |G : H| \cdot (|H| - 1)`, which
+  for a finite $`G` counts the elements _outside_ the kernel — the nonidentity elements of the
+  conjugates of $`H`, each counted once — and for an infinite $`G` reads $`0 = 0`.
+* {forward}`TauCeti.IsTISubgroup.ncard_frobeniusKernel` and
+  {forward}`TauCeti.IsTISubgroup.natCard_frobeniusKernel`: *for a finite $`G` the kernel has
+  $`|G : H|` elements.*
+* {forward}`TauCeti.IsTISubgroup.isComplement'_of_coe_eq_frobeniusKernel`: for a finite $`G`, a
+  subgroup whose carrier is the kernel is a complement to $`H`.
+* {forward}`TauCeti.IsTISubgroup.conj_ne_self_of_mem_frobeniusKernel`,
+  {forward}`TauCeti.IsTISubgroup.stabilizer_eq_bot` and
+  {forward}`TauCeti.IsTISubgroup.isCancelSMul`: a nonidentity element of $`H` commutes with no
+  nonidentity element of the kernel, so the conjugation action of $`H` on the nonidentity part of
+  the kernel is *free*.
+* {forward}`TauCeti.IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self` and
+  {forward}`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`: the centralizer of a
   nonidentity element of the kernel is contained in the kernel.
-* `TauCeti.IsTISubgroup.card_dvd_index_sub_one`: **`|H| ∣ |G : H| - 1`**, with
-  `TauCeti.IsTISubgroup.coprime_card_index` the coprimality (for finite `G`) and
-  `TauCeti.IsTISubgroup.card_lt_index` the strict inequality `|H| < |G : H|` it implies.
-* `TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`: **a supplement to a normal subgroup
-  on which it acts without nonidentity fixed points is a trivial-intersection subgroup**, with
-  `TauCeti.isFrobeniusComplement_of_sup_eq_top_of_fixedPointFree` its bundled form for a proper
-  nontrivial `H`.
-* `TauCeti.coe_subset_frobeniusKernel`,
-  `TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'` and
-  `TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`: **a normal subgroup meeting
-  `H` trivially lies in the Frobenius kernel, for a finite `G` so does any complement to a
-  trivial-intersection subgroup `H`, and such a complement *is* the Frobenius kernel**.
+* {forward}`TauCeti.IsTISubgroup.card_dvd_index_sub_one`: *$`|H| \mid |G : H| - 1`*, with
+  {forward}`TauCeti.IsTISubgroup.coprime_card_index` the coprimality (for finite $`G`) and
+  {forward}`TauCeti.IsTISubgroup.card_lt_index` the strict inequality $`|H| < |G : H|` it implies.
+* {name}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`: *a supplement to a normal subgroup
+  on which it acts without nonidentity fixed points is a trivial-intersection subgroup*, with
+  {name}`TauCeti.isFrobeniusComplement_of_sup_eq_top_of_fixedPointFree` its bundled form for a
+  proper nontrivial $`H`.
+* {forward}`TauCeti.coe_subset_frobeniusKernel`,
+  {forward}`TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'` and
+  {forward}`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`: *a normal subgroup
+  meeting $`H` trivially lies in the Frobenius kernel, for a finite $`G` so does any complement to a
+  trivial-intersection subgroup $`H`, and such a complement _is_ the Frobenius kernel*.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 7, Section 7B.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 7, Section 7B.
 -/
 
 public section
@@ -142,21 +151,22 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-/-- **The Frobenius kernel** of a subgroup: the identity together with the elements of `G` lying in
-no conjugate of `H`, the conjugates being collected by `Group.conjugatesOfSet`.  For a Frobenius
-complement `H` of a finite group this set is a normal subgroup of `G`, but that is Frobenius's
-theorem and needs character theory; as a *set* it is available for any `H`, and
-`TauCeti.mem_frobeniusKernel` is the elementwise description everything below uses. -/
+/-- *The Frobenius kernel* of a subgroup: the identity together with the elements of {lean}`G` lying
+in no conjugate of {lean}`H`, the conjugates being collected by {name}`Group.conjugatesOfSet`. For a
+Frobenius complement {lean}`H` of a finite group this set is a normal subgroup of {lean}`G`, but
+that is Frobenius's theorem and needs character theory; as a _set_ it is available for any
+{lean}`H`, and {forward}`TauCeti.mem_frobeniusKernel` is the elementwise description everything
+below uses. -/
 def frobeniusKernel (H : Subgroup G) : Set G :=
   {1} ∪ (Group.conjugatesOfSet (H : Set G))ᶜ
 
 /-- The Frobenius kernel is the identity together with the complement of the set of conjugates of
-elements of `H`, by definition. -/
+elements of {lean}`H`, by definition. -/
 theorem frobeniusKernel_def (H : Subgroup G) :
     frobeniusKernel H = {1} ∪ (Group.conjugatesOfSet (H : Set G))ᶜ := (rfl)
 
-/-- **Membership in the Frobenius kernel**: an element is the identity, or no conjugate of it lands
-in `H`. -/
+/-- *Membership in the Frobenius kernel*: an element is the identity, or no conjugate of it lands
+in {lean}`H`. -/
 theorem mem_frobeniusKernel {y : G} :
     y ∈ frobeniusKernel H ↔ y = 1 ∨ ∀ x : G, x⁻¹ * y * x ∉ H := by
   have key : y ∈ Group.conjugatesOfSet (H : Set G) ↔ ∃ x : G, x⁻¹ * y * x ∈ H := by
@@ -175,7 +185,7 @@ theorem mem_frobeniusKernel {y : G} :
     not_exists]
 
 /-- Being outside the Frobenius kernel means being a nonidentity element of some conjugate of
-`H`. -/
+{lean}`H`. -/
 @[simp]
 theorem notMem_frobeniusKernel_iff {y : G} :
     y ∉ frobeniusKernel H ↔ y ≠ 1 ∧ ∃ x : G, x⁻¹ * y * x ∈ H := by
@@ -187,8 +197,8 @@ theorem notMem_frobeniusKernel_iff {y : G} :
 theorem one_mem_frobeniusKernel : (1 : G) ∈ frobeniusKernel H :=
   mem_frobeniusKernel.2 (Or.inl rfl)
 
-/-- The Frobenius kernel is closed under inversion: `x⁻¹ y⁻¹ x` is the inverse of `x⁻¹ y x`, and a
-subgroup contains an element exactly when it contains its inverse. -/
+/-- The Frobenius kernel is closed under inversion: $`x^{-1} y^{-1} x` is the inverse of
+$`x^{-1} y x`, and a subgroup contains an element exactly when it contains its inverse. -/
 @[simp]
 theorem inv_mem_frobeniusKernel_iff {y : G} :
     y⁻¹ ∈ frobeniusKernel H ↔ y ∈ frobeniusKernel H := by
@@ -198,8 +208,9 @@ theorem inv_mem_frobeniusKernel_iff {y : G} :
   rw [hinv, H.inv_mem_iff]
 
 /-- The Frobenius kernel is invariant under conjugation: it is the identity together with the
-complement of a conjugation-closed set, and `Group.conj_mem_conjugatesOfSet` is that closure.  This
-is the half of normality that costs nothing; closure under multiplication is Frobenius's theorem. -/
+complement of a conjugation-closed set, and {name}`Group.conj_mem_conjugatesOfSet` is that closure.
+This is the half of normality that costs nothing; closure under multiplication is Frobenius's
+theorem. -/
 @[simp]
 theorem conj_mem_frobeniusKernel_iff {y g : G} :
     g * y * g⁻¹ ∈ frobeniusKernel H ↔ y ∈ frobeniusKernel H := by
@@ -209,9 +220,9 @@ theorem conj_mem_frobeniusKernel_iff {y g : G} :
   have hcancel : g⁻¹ * (g * y * g⁻¹) * g⁻¹⁻¹ = y := by group
   exact hcancel ▸ Group.conj_mem_conjugatesOfSet h
 
-/-- **The Frobenius kernel of a point stabilizer.** For a group acting on a type, the Frobenius
-kernel of the stabilizer of a point `a` consists of the identity and the elements fixing no point
-of the orbit of `a`. -/
+/-- *The Frobenius kernel of a point stabilizer.* For a group acting on a type, the Frobenius kernel
+of the stabilizer of a point {lean}`a` consists of the identity and the elements fixing no point of
+the orbit of {lean}`a`. -/
 theorem mem_frobeniusKernel_stabilizer_iff {α : Type*} [MulAction G α] {a : α} {g : G} :
     g ∈ frobeniusKernel (MulAction.stabilizer G a) ↔
       g = 1 ∨ ∀ x ∈ MulAction.orbit G a, g • x ≠ x := by
@@ -226,9 +237,9 @@ theorem mem_frobeniusKernel_stabilizer_iff_of_isPretransitive {α : Type*} [MulA
   simp only [mem_frobeniusKernel_stabilizer_iff, MulAction.orbit_eq_univ, Set.mem_univ,
     forall_const]
 
-/-- Let `N` be a normal subgroup of `G`, and let `G` act on a type on which `N` is transitive.
-The Frobenius kernel of a point stabilizer of `N` is invariant under conjugation by the elements
-of `G`. -/
+/-- Let {lean}`N` be a normal subgroup of {lean}`G`, and let {lean}`G` act on a type on which
+{lean}`N` is transitive. The Frobenius kernel of a point stabilizer of {lean}`N` is invariant under
+conjugation by the elements of {lean}`G`. -/
 @[simp]
 theorem conjNormal_mem_frobeniusKernel_stabilizer_iff {α : Type*} [MulAction G α]
     {N : Subgroup G} [N.Normal] [MulAction.IsPretransitive N α] {a : α} {g : G} {n : N} :
@@ -241,8 +252,8 @@ theorem conjNormal_mem_frobeniusKernel_stabilizer_iff {α : Type*} [MulAction G 
   simp only [Subgroup.smul_def, MulAut.conjNormal_apply, mul_smul, inv_smul_smul, ne_eq,
     smul_left_cancel_iff]
 
-/-- **The Frobenius kernel meets each conjugate of `H` exactly in the identity.**  A nonidentity
-element of `g H g⁻¹` lies in a conjugate of `H`, so it is outside the kernel. -/
+/-- *The Frobenius kernel meets each conjugate of {lean}`H` exactly in the identity.*  A nonidentity
+element of $`g H g^{-1}` lies in a conjugate of {lean}`H`, so it is outside the kernel. -/
 @[simp]
 theorem frobeniusKernel_inter_conj_smul_eq_singleton (g : G) :
     frobeniusKernel H ∩ MulAut.conj g • (H : Set G) = {1} := by
@@ -257,13 +268,13 @@ theorem frobeniusKernel_inter_conj_smul_eq_singleton (g : G) :
     subst hy
     exact ⟨one_mem_frobeniusKernel, (key 1).2 (by simp)⟩
 
-/-- **The Frobenius kernel meets `H` exactly in the identity**, the case `g = 1` of
-`TauCeti.frobeniusKernel_inter_conj_smul_eq_singleton`. -/
+/-- *The Frobenius kernel meets {lean}`H` exactly in the identity*, the case $`g = 1` of
+{name}`TauCeti.frobeniusKernel_inter_conj_smul_eq_singleton`. -/
 @[simp]
 theorem frobeniusKernel_inter_eq_singleton : frobeniusKernel H ∩ (H : Set G) = {1} := by
   simpa using frobeniusKernel_inter_conj_smul_eq_singleton (H := H) 1
 
-/-- The Frobenius kernel of the whole group is trivial: every element lies in `⊤`. -/
+/-- The Frobenius kernel of the whole group is trivial: every element lies in $`\top`. -/
 @[simp]
 theorem frobeniusKernel_top : frobeniusKernel (⊤ : Subgroup G) = {1} := by
   ext y
@@ -283,8 +294,8 @@ theorem frobeniusKernel_bot : frobeniusKernel (⊥ : Subgroup G) = Set.univ := b
 /-! ### Counting the kernel -/
 
 /-- The complement of the Frobenius kernel is the set of conjugates of the nonidentity elements of
-`H`: lying outside the kernel means being a nonidentity element of some conjugate of `H`, and
-conjugation fixes the identity. -/
+{lean}`H`: lying outside the kernel means being a nonidentity element of some conjugate of
+{lean}`H`, and conjugation fixes the identity. -/
 private theorem compl_frobeniusKernel (H : Subgroup G) :
     (frobeniusKernel H)ᶜ = Group.conjugatesOfSet ((H : Set G) \ {1}) := by
   ext y
@@ -304,24 +315,25 @@ private theorem compl_frobeniusKernel (H : Subgroup G) :
     rw [hcancel]
     exact haH
 
-/-- **The complement of the Frobenius kernel has `Set.ncard` equal to `|G : H| · (|H| - 1)`.**  For
-a trivial-intersection subgroup the elements outside the kernel are exactly the conjugates of the
-nonidentity elements of `H`, which `TauCeti.IsTISet.ncard_conjugatesOfSet` counts as `|G : H|`
-times the `|H| - 1` elements of `H` that are conjugated.  No finiteness is assumed — but this is an
-`ncard` identity, which for an infinite `G` need not be an element count: an infinite side reads as
-the junk value `0` that `Set.ncard` and `Subgroup.index` take on infinite arguments, even though a
-degenerate case may still be a genuine count (for `H = ⊥` the complement of the kernel is honestly
-empty).  The count that is guaranteed to be one is
-`TauCeti.IsTISubgroup.ncard_frobeniusKernel`, stated for a finite `G`. -/
+/-- *The complement of the Frobenius kernel has {name}`Set.ncard` equal to
+$`|G : H| \cdot (|H| - 1)`.* For a trivial-intersection subgroup the elements outside the kernel are
+exactly the conjugates of the nonidentity elements of {lean}`H`, which
+{name}`TauCeti.IsTISet.ncard_conjugatesOfSet` counts as $`|G : H|` times the $`|H| - 1` elements of
+{lean}`H` that are conjugated. No finiteness is assumed — but this is an {name}`Set.ncard` identity,
+which for an infinite {lean}`G` need not be an element count: an infinite side reads as the junk
+value $`0` that {name}`Set.ncard` and {name}`Subgroup.index` take on infinite arguments, even though
+a degenerate case may still be a genuine count (for $`H = \bot` the complement of the kernel is
+honestly empty). The count that is guaranteed to be one is
+{forward}`TauCeti.IsTISubgroup.ncard_frobeniusKernel`, stated for a finite {lean}`G`. -/
 theorem IsTISubgroup.ncard_compl_frobeniusKernel (hH : IsTISubgroup H) :
     ((frobeniusKernel H)ᶜ).ncard = H.index * (Nat.card H - 1) := by
   have hcoe : (H : Set G).ncard = Nat.card H := (Nat.card_coe_set_eq (H : Set G)).symm
   rw [compl_frobeniusKernel, hH.isTISet_diff_one.ncard_conjugatesOfSet,
     Set.ncard_sdiff_singleton_of_mem H.one_mem, hcoe]
 
-/-- **The Frobenius kernel of a trivial-intersection subgroup of a finite group has `|G : H|`
-elements.**  The conjugates of `H` cover `|G : H| · (|H| - 1)` nonidentity elements between them,
-and `|G| = |G : H| · |H|`, so `|G : H|` elements are left over. -/
+/-- *The Frobenius kernel of a trivial-intersection subgroup of a finite group has $`|G : H|`
+elements.* The conjugates of {lean}`H` cover $`|G : H| \cdot (|H| - 1)` nonidentity elements between
+them, and $`|G| = |G : H| \cdot |H|`, so $`|G : H|` elements are left over. -/
 theorem IsTISubgroup.ncard_frobeniusKernel [Finite G] (hH : IsTISubgroup H) :
     (frobeniusKernel H).ncard = H.index := by
   obtain ⟨m, hm⟩ : ∃ m, Nat.card H = m + 1 := ⟨Nat.card H - 1, by
@@ -336,16 +348,16 @@ theorem IsTISubgroup.ncard_frobeniusKernel [Finite G] (hH : IsTISubgroup H) :
   rw [hH.ncard_compl_frobeniusKernel, hm, Nat.add_sub_cancel]
   omega
 
-/-- The Frobenius kernel of a trivial-intersection subgroup of a finite group has `|G : H|`
+/-- The Frobenius kernel of a trivial-intersection subgroup of a finite group has $`|G : H|`
 elements, read as the cardinality of its coercion to a type. -/
 theorem IsTISubgroup.natCard_frobeniusKernel [Finite G] (hH : IsTISubgroup H) :
     Nat.card (frobeniusKernel H) = H.index :=
   (Nat.card_coe_set_eq _).trans hH.ncard_frobeniusKernel
 
-/-- **A subgroup of a finite group carried by the Frobenius kernel is a complement to `H`.**
+/-- *A subgroup of a finite group carried by the Frobenius kernel is a complement to {lean}`H`.*
 Frobenius's theorem provides such a subgroup for a Frobenius complement; that it is a complement is
-then pure counting, the kernel having `|G : H|` elements and meeting `H` only in the identity.
-Nothing here asserts that such a subgroup exists. -/
+then pure counting, the kernel having $`|G : H|` elements and meeting {lean}`H` only in the
+identity. Nothing here asserts that such a subgroup exists. -/
 theorem IsTISubgroup.isComplement'_of_coe_eq_frobeniusKernel [Finite G] (hH : IsTISubgroup H)
     {N : Subgroup G} (hN : (N : Set G) = frobeniusKernel H) : N.IsComplement' H := by
   have hcard : Nat.card N * Nat.card H = Nat.card G := by
@@ -368,9 +380,9 @@ theorem conj_mem_frobeniusKernel_sdiff_singleton (g : G) {y : G}
   rw [Set.mem_singleton_iff] at h ⊢
   exact conj_eq_one_iff.1 h
 
-/-- **Conjugation by an element of `H`, as a scalar action on the nonidentity part of the
-Frobenius kernel.**  This instance records only the underlying map; that it is an action is the
-`MulAction` instance below. -/
+/-- *Conjugation by an element of {lean}`H`, as a scalar action on the nonidentity part of the
+Frobenius kernel.*  This instance records only the underlying map; that it is an action is the
+{name}`MulAction` instance below. -/
 instance : SMul H ↥(frobeniusKernel H \ {1}) where
   smul h y := ⟨(h : G) * y * (h : G)⁻¹, conj_mem_frobeniusKernel_sdiff_singleton (h : G) y.property⟩
 
@@ -379,19 +391,20 @@ theorem coe_smul_frobeniusKernel_sdiff_singleton (h : H) (y : ↥(frobeniusKerne
     ((h • y : ↥(frobeniusKernel H \ {1})) : G) = (h : G) * (y : G) * (h : G)⁻¹ :=
   (rfl)
 
-/-- **`H` acts on the nonidentity part of its Frobenius kernel by conjugation.**  Freeness of this
-action is `TauCeti.IsTISubgroup.stabilizer_eq_bot`, and it is what forces `|H|` to divide
-`|G : H| - 1`. -/
+/-- *{lean}`H` acts on the nonidentity part of its Frobenius kernel by conjugation.* Freeness of
+this action is {forward}`TauCeti.IsTISubgroup.stabilizer_eq_bot`, and it is what forces $`|H|` to
+divide $`|G : H| - 1`. -/
 instance : MulAction H ↥(frobeniusKernel H \ {1}) where
   one_smul y := Subtype.ext (by simp)
   mul_smul h₁ h₂ y := Subtype.ext (by
     simp only [coe_smul_frobeniusKernel_sdiff_singleton, Subgroup.coe_mul, mul_inv_rev]
     group)
 
-/-- **A nonidentity element of a trivial-intersection subgroup commutes with no nonidentity
-element of its Frobenius kernel**, in conjugation form.  Both the freeness of the conjugation
-action (`TauCeti.IsTISubgroup.stabilizer_eq_bot`) and the centralizer bound on the kernel side
-(`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`) are readings of it. -/
+/-- *A nonidentity element of a trivial-intersection subgroup commutes with no nonidentity element
+of its Frobenius kernel*, in conjugation form. Both the freeness of the conjugation action
+({forward}`TauCeti.IsTISubgroup.stabilizer_eq_bot`) and the centralizer bound on the kernel side
+({forward}`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`) are readings of it.
+-/
 theorem IsTISubgroup.conj_ne_self_of_mem_frobeniusKernel (hH : IsTISubgroup H) {h y : G}
     (hh : h ∈ H) (hh1 : h ≠ 1) (hy : y ∈ frobeniusKernel H) (hy1 : y ≠ 1) :
     h * y * h⁻¹ ≠ y := by
@@ -407,9 +420,9 @@ theorem IsTISubgroup.conj_ne_self_of_mem_frobeniusKernel (hH : IsTISubgroup H) {
   rw [frobeniusKernel_inter_eq_singleton, Set.mem_singleton_iff] at hmem
   exact hy1 hmem
 
-/-- **The conjugation action of a trivial-intersection subgroup on the nonidentity part of its
-Frobenius kernel is free**: every stabilizer is trivial.  This is the hypothesis the orbit
-counting in `TauCeti.IsTISubgroup.card_dvd_index_sub_one` consumes. -/
+/-- *The conjugation action of a trivial-intersection subgroup on the nonidentity part of its
+Frobenius kernel is free*: every stabilizer is trivial.  This is the hypothesis the orbit
+counting in {forward}`TauCeti.IsTISubgroup.card_dvd_index_sub_one` consumes. -/
 theorem IsTISubgroup.stabilizer_eq_bot (hH : IsTISubgroup H)
     (y : ↥(frobeniusKernel H \ {1})) : MulAction.stabilizer H y = ⊥ := by
   refine eq_bot_iff.2 fun h hh => ?_
@@ -422,18 +435,18 @@ theorem IsTISubgroup.stabilizer_eq_bot (hH : IsTISubgroup H)
   · simpa using hh1
   · simpa using y.property.2
 
-/-- **The conjugation action of a trivial-intersection subgroup on the nonidentity part of its
-Frobenius kernel is cancellative**, the typeclass form of
-`TauCeti.IsTISubgroup.stabilizer_eq_bot`, for the generic results that take freeness as an
+/-- *The conjugation action of a trivial-intersection subgroup on the nonidentity part of its
+Frobenius kernel is cancellative*, the typeclass form of
+{name}`TauCeti.IsTISubgroup.stabilizer_eq_bot`, for the generic results that take freeness as an
 instance.  It cannot itself be an instance, since freeness holds only under the hypothesis
-`hH`. -/
+{lean}`hH`. -/
 theorem IsTISubgroup.isCancelSMul (hH : IsTISubgroup H) :
     IsCancelSMul H ↥(frobeniusKernel H \ {1}) :=
   isCancelSMul_iff_stabilizer_eq_bot.2 hH.stabilizer_eq_bot
 
-/-- **An element commuting with a nonidentity element of the Frobenius kernel lies in the
-kernel**, the mirror on the kernel side of `TauCeti.IsTISubgroup.mem_of_conj_eq_self`.  Its
-inclusion form is `TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`. -/
+/-- *An element commuting with a nonidentity element of the Frobenius kernel lies in the
+kernel*, the mirror on the kernel side of {name}`TauCeti.IsTISubgroup.mem_of_conj_eq_self`.  Its
+inclusion form is {forward}`TauCeti.IsTISubgroup.centralizer_singleton_subset_frobeniusKernel`. -/
 theorem IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self (hH : IsTISubgroup H) {g y : G}
     (hy : y ∈ frobeniusKernel H) (hy1 : y ≠ 1) (hgy : g * y * g⁻¹ = y) :
     g ∈ frobeniusKernel H := by
@@ -455,8 +468,8 @@ theorem IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self (hH : IsTISubgroup H) {
       = x⁻¹ * (g * y * g⁻¹) * x := by group
     _ = x⁻¹ * y * x := by rw [hgy]
 
-/-- **The centralizer of a nonidentity element of the Frobenius kernel is contained in the
-kernel**, the inclusion form of `TauCeti.IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self`. -/
+/-- *The centralizer of a nonidentity element of the Frobenius kernel is contained in the
+kernel*, the inclusion form of {name}`TauCeti.IsTISubgroup.mem_frobeniusKernel_of_conj_eq_self`. -/
 theorem IsTISubgroup.centralizer_singleton_subset_frobeniusKernel (hH : IsTISubgroup H) {y : G}
     (hy : y ∈ frobeniusKernel H) (hy1 : y ≠ 1) :
     (Subgroup.centralizer {y} : Set G) ⊆ frobeniusKernel H := by
@@ -468,12 +481,12 @@ theorem IsTISubgroup.centralizer_singleton_subset_frobeniusKernel (hH : IsTISubg
 
 /-! ### The order of the complement divides the size of the kernel minus one -/
 
-/-- **The order of a trivial-intersection subgroup divides `|G : H| - 1`.**  For
-a Frobenius complement `H`, Frobenius's theorem makes the kernel a subgroup `N` of order `|G : H|`,
-so this is the classical `|H| ∣ |N| - 1`
-(`TauCeti.card_dvd_card_frobeniusKernelSubgroup_sub_one`).  In an infinite group the index of a
-trivial-intersection subgroup is `0` or `1`
-(`TauCeti.IsTISubgroup.index_eq_zero_or_one_of_infinite`), so the statement holds there by
+/-- *The order of a trivial-intersection subgroup divides $`|G : H| - 1`.* For a Frobenius
+complement {lean}`H`, Frobenius's theorem makes the kernel a subgroup $`N` of order $`|G : H|`, so
+this is the classical $`|H| \mid |N| - 1`
+({name (scope := "TauCeti.RepresentationTheory.FrobeniusGroup.Basic")}`TauCeti.card_dvd_card_frobeniusKernelSubgroup_sub_one`).
+In an infinite group the index of a trivial-intersection subgroup is $`0` or $`1`
+({name}`TauCeti.IsTISubgroup.index_eq_zero_or_one_of_infinite`), so the statement holds there by
 convention. -/
 theorem IsTISubgroup.card_dvd_index_sub_one (hH : IsTISubgroup H) :
     Nat.card H ∣ H.index - 1 := by
@@ -489,10 +502,11 @@ theorem IsTISubgroup.card_dvd_index_sub_one (hH : IsTISubgroup H) :
   · have : Infinite G := not_finite_iff_infinite.1 hG
     rcases hH.index_eq_zero_or_one_of_infinite with h | h <;> simp [h]
 
-/-- **The order of a trivial-intersection subgroup of a finite group is coprime to its index**, an
-immediate consequence of `TauCeti.IsTISubgroup.card_dvd_index_sub_one`.  For a Frobenius group it
-says that the complement and the kernel have coprime orders
-(`TauCeti.coprime_card_card_frobeniusKernelSubgroup`). -/
+/-- *The order of a trivial-intersection subgroup of a finite group is coprime to its index*, an
+immediate consequence of {name}`TauCeti.IsTISubgroup.card_dvd_index_sub_one`. For a Frobenius group
+it says that the complement and the kernel have coprime orders
+({name (scope := "TauCeti.RepresentationTheory.FrobeniusGroup.Basic")}`TauCeti.coprime_card_card_frobeniusKernelSubgroup`).
+-/
 theorem IsTISubgroup.coprime_card_index [Finite G] (hH : IsTISubgroup H) :
     Nat.Coprime (Nat.card H) H.index := by
   have hsplit : H.index = 1 + (H.index - 1) := by
@@ -501,11 +515,13 @@ theorem IsTISubgroup.coprime_card_index [Finite G] (hH : IsTISubgroup H) :
   rw [hsplit]
   exact (Nat.coprime_add_iff_left hH.card_dvd_index_sub_one).2 (Nat.coprime_one_right _)
 
-/-- **A proper trivial-intersection subgroup of a finite group is smaller than its index**,
-`|H| < |G : H|`, another immediate consequence of
-`TauCeti.IsTISubgroup.card_dvd_index_sub_one`.  Properness is needed: for `H = ⊤` the index is `1`
-and the inequality reverses.  For a Frobenius group it says that the complement is smaller than
-the kernel (`TauCeti.card_lt_card_frobeniusKernelSubgroup`). -/
+/-- *A proper trivial-intersection subgroup of a finite group is smaller than its index*,
+$`|H| < |G : H|`, another immediate consequence of
+{name}`TauCeti.IsTISubgroup.card_dvd_index_sub_one`. Properness is needed: for $`H = \top` the index
+is $`1` and the inequality reverses. For a Frobenius group it says that the complement is smaller
+than the kernel
+({name (scope := "TauCeti.RepresentationTheory.FrobeniusGroup.Basic")}`TauCeti.card_lt_card_frobeniusKernelSubgroup`).
+-/
 theorem IsTISubgroup.card_lt_index [Finite G] (hH : IsTISubgroup H) (hne : H ≠ ⊤) :
     Nat.card H < H.index := by
   have hne1 : H.index ≠ 1 := fun h => hne (Subgroup.index_eq_one.mp h)
@@ -519,10 +535,10 @@ section Semidirect
 
 variable {N : Subgroup G}
 
-/-- **A normal subgroup meeting `H` trivially lies in the Frobenius kernel of `H`.**  Neither
-finiteness nor a complement hypothesis is needed; for a complement to a trivial-intersection
-subgroup `H` in a finite group, normality can be dropped instead
-(`TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'`). -/
+/-- *A normal subgroup meeting {lean}`H` trivially lies in the Frobenius kernel of {lean}`H`.*
+Neither finiteness nor a complement hypothesis is needed; for a complement to a trivial-intersection
+subgroup {lean}`H` in a finite group, normality can be dropped instead
+({forward}`TauCeti.IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement'`). -/
 theorem coe_subset_frobeniusKernel [N.Normal] (hdisj : Disjoint N H) :
     (N : Set G) ⊆ frobeniusKernel H := by
   -- every conjugate of `N` is `N` itself, so a nonidentity element of `N` is conjugated into `H`
@@ -541,9 +557,10 @@ theorem coe_subset_frobeniusKernel [N.Normal] (hdisj : Disjoint N H) :
   calc y = x * (x⁻¹ * y * x) * x⁻¹ := by group
     _ = 1 := by rw [hone, mul_one, mul_inv_cancel]
 
-/-- **In a finite group, a complement to a trivial-intersection subgroup `H` lies in the
-Frobenius kernel of `H`**, with no normality assumed, unlike `TauCeti.coe_subset_frobeniusKernel`.
-This inclusion is the easy half of `TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`.
+/-- *In a finite group, a complement to a trivial-intersection subgroup {lean}`H` lies in the
+Frobenius kernel of {lean}`H`*, with no normality assumed, unlike
+{name}`TauCeti.coe_subset_frobeniusKernel`. This inclusion is the easy half of
+{forward}`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`.
 -/
 theorem IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement' [Finite G]
     (hH : IsTISubgroup H) (hNH : N.IsComplement' H) :
@@ -563,12 +580,14 @@ theorem IsTISubgroup.coe_subset_frobeniusKernel_of_isComplement' [Finite G]
       at this
   exact orderOf_eq_one_iff.1 (Nat.eq_one_of_dvd_coprimes hH.coprime_card_index hH' hN)
 
-/-- **The Frobenius kernel of a complement to a trivial-intersection subgroup is that
-complement itself.**  This identifies the kernel that Frobenius's theorem constructs from the
-character theory of `G` with the normal complement a semidirect decomposition `G = N ⋊ H` hands
-over directly; a fixed-point-free action of `H` on `N` supplies the trivial-intersection
-hypothesis through `TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`, and the
-subgroup-level statement is `TauCeti.frobeniusKernelSubgroup_eq_of_isComplement'`. -/
+/-- *The Frobenius kernel of a complement to a trivial-intersection subgroup is that complement
+itself.* This identifies the kernel that Frobenius's theorem constructs from the character theory of
+{lean}`G` with the normal complement a semidirect decomposition $`G = N \rtimes H` hands over
+directly; a fixed-point-free action of {lean}`H` on {lean}`N` supplies the trivial-intersection
+hypothesis through {name}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`, and the
+subgroup-level statement is
+{name (scope := "TauCeti.RepresentationTheory.FrobeniusGroup.Basic")}`TauCeti.frobeniusKernelSubgroup_eq_of_isComplement'`.
+-/
 theorem IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement' [Finite G]
     (hH : IsTISubgroup H) (hNH : N.IsComplement' H) :
     (N : Set G) = frobeniusKernel H := by

@@ -6,42 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.GTree.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universally elliptic trees and JSJ trees
 
-Fix a group `G`, a family `𝒜` of subgroups (the allowed edge stabilizers) and a family `ℋ` of
-subgroups (required to be elliptic). An `(𝒜, ℋ)`-tree is a minimal `G`-tree relative to `𝒜` and
-`ℋ`: `T.IsMinimal` and `T.IsRelative 𝒜 ℋ`. Following Guirardel and Levitt:
+Fix a group $`G`, a family $`\mathcal{A}` of subgroups (the allowed edge stabilizers) and a family
+$`\mathcal{H}` of subgroups (required to be elliptic). An $`(\mathcal{A}, \mathcal{H})`-tree is a
+minimal $`G`-tree relative to $`\mathcal{A}` and $`\mathcal{H}`: {name}`TauCeti.GTree.IsMinimal` of
+$`T` and
+{forward_lean (ns := TauCeti)}`∀ (G : Type) [Group G] (T : GTree G) (𝒜 ℋ : Set (Subgroup G)), T.IsRelative 𝒜 ℋ`.
+Following Guirardel and Levitt:
 
-* a subgroup is *universally elliptic* when it is elliptic in every `(𝒜, ℋ)`-tree, and a tree is
-  universally elliptic when its dart stabilizers are, that is when it is elliptic with respect to
-  every `(𝒜, ℋ)`-tree;
-* a *JSJ tree* is a universally elliptic `(𝒜, ℋ)`-tree dominating every universally elliptic
-  `(𝒜, ℋ)`-tree;
-* a vertex is *rigid* when its stabilizer is universally elliptic and *flexible* otherwise.
+* a subgroup is _universally elliptic_ when it is elliptic in every
+  $`(\mathcal{A}, \mathcal{H})`-tree, and a tree is universally elliptic when its dart stabilizers
+  are, that is when it is elliptic with respect to every $`(\mathcal{A}, \mathcal{H})`-tree;
+* a _JSJ tree_ is a universally elliptic $`(\mathcal{A}, \mathcal{H})`-tree dominating every
+  universally elliptic $`(\mathcal{A}, \mathcal{H})`-tree;
+* a vertex is _rigid_ when its stabilizer is universally elliptic and _flexible_ otherwise.
 
 JSJ trees are not unique, but any two of them dominate each other: by
-`GTree.IsJSJ.isJSJ_iff_sameDeformationSpace`, the JSJ trees are exactly the universally elliptic
-`(𝒜, ℋ)`-trees in the deformation space of any one of them, the *JSJ deformation space*, and by
-`GTree.IsJSJ.isEllipticSubgroup_iff` they all have the same elliptic subgroups.
+{forward (full := TauCeti.GTree.IsJSJ.isJSJ_iff_sameDeformationSpace)}`GTree.IsJSJ.isJSJ_iff_sameDeformationSpace`,
+the JSJ trees are exactly the universally elliptic $`(\mathcal{A}, \mathcal{H})`-trees in the
+deformation space of any one of them, the _JSJ deformation space_, and by
+{forward (full := TauCeti.GTree.IsJSJ.isEllipticSubgroup_iff)}`GTree.IsJSJ.isEllipticSubgroup_iff`
+they all have the same elliptic subgroups.
 
-An `(𝒜, ℋ)`-tree all of whose vertices are rigid is a JSJ tree
-(`GTree.IsJSJ.of_forall_isRigidVertex`), and its elliptic subgroups are exactly the universally
-elliptic subgroups. In particular an `(𝒜, ℋ)`-tree with trivial vertex stabilizers is a JSJ tree
-(`GTree.IsJSJ.of_forall_stabilizer_eq_bot`); when there is one, the trivial subgroup is the only
-universally elliptic subgroup and the JSJ trees are exactly the minimal trees with trivial vertex
-stabilizers, which are then automatically `(𝒜, ℋ)`-trees, so for a nontrivial group no tree with
-one vertex is a JSJ tree. For
-instance, when `𝒜` contains the trivial subgroup and every member of `ℋ` is trivial, a minimal
-free action of a free group on a tree is a JSJ tree. For the infinite cyclic group, under the
-same two hypotheses on `𝒜` and `ℋ`, the line is a JSJ tree and the one-vertex tree is not, and
-its vertex is flexible (all in `GTree.{0, 0}`).
+An $`(\mathcal{A}, \mathcal{H})`-tree all of whose vertices are rigid is a JSJ tree
+({forward (full := TauCeti.GTree.IsJSJ.of_forall_isRigidVertex)}`GTree.IsJSJ.of_forall_isRigidVertex`),
+and its elliptic subgroups are exactly the universally elliptic subgroups. In particular an
+$`(\mathcal{A}, \mathcal{H})`-tree with trivial vertex stabilizers is a JSJ tree
+({forward (full := TauCeti.GTree.IsJSJ.of_forall_stabilizer_eq_bot)}`GTree.IsJSJ.of_forall_stabilizer_eq_bot`);
+when there is one, the trivial subgroup is the only universally elliptic subgroup and the JSJ trees
+are exactly the minimal trees with trivial vertex stabilizers, which are then automatically
+$`(\mathcal{A}, \mathcal{H})`-trees, so for a nontrivial group no tree with one vertex is a JSJ
+tree. For instance, when $`\mathcal{A}` contains the trivial subgroup and every member of
+$`\mathcal{H}` is trivial, a minimal free action of a free group on a tree is a JSJ tree. For the
+infinite cyclic group, under the same two hypotheses on $`\mathcal{A}` and $`\mathcal{H}`, the line
+is a JSJ tree and the one-vertex tree is not, and its vertex is flexible (all in
+{forward_lean (ns := TauCeti.GTree.IsRelative)}`GTree.{0, 0}`).
 
-A tree with one vertex is a JSJ tree exactly when `G` fixes a vertex of every universally
-elliptic `(𝒜, ℋ)`-tree, and its vertex is rigid exactly when `G` is universally elliptic. When a
-tree with one vertex is a JSJ tree, the JSJ trees are exactly the trees with one vertex; this is
-the case for the trivial group, whatever `𝒜` and `ℋ`.
+A tree with one vertex is a JSJ tree exactly when $`G` fixes a vertex of every universally elliptic
+$`(\mathcal{A}, \mathcal{H})`-tree, and its vertex is rigid exactly when $`G` is universally
+elliptic. When a tree with one vertex is a JSJ tree, the JSJ trees are exactly the trees with one
+vertex; this is the case for the trivial group, whatever $`\mathcal{A}` and $`\mathcal{H}`.
 
 ## Rigid vertices
 
@@ -51,44 +61,50 @@ when it is neither quadratically hanging nor abelian; the two notions are differ
 
 ## Universes
 
-Universal ellipticity quantifies over all `(𝒜, ℋ)`-trees, so the universes `u` and `v` of the
-vertex and dart types of those trees have to be fixed: they are universe parameters of
-`GTree.IsUniversallyEllipticSubgroup`, and `GTree.IsUniversallyElliptic`, `GTree.IsRigidVertex` and
-`GTree.IsJSJ` test a tree in `GTree.{u, v} G` against the trees of the same universes. No
-comparison between different choices of `u` and `v` is proved here. Mathematically, a minimal
-`G`-tree is the convex hull of the orbit of any of its vertices, so it has at most
-`max (#G) ℵ₀` vertices and darts, and the notions are expected not to depend on `u` and `v` once
-both are at least the universe of `G`; taking both equal to that universe is the canonical choice.
+Universal ellipticity quantifies over all $`(\mathcal{A}, \mathcal{H})`-trees, so the universes $`u`
+and $`v` of the vertex and dart types of those trees have to be fixed: they are universe parameters
+of
+{forward (full := TauCeti.GTree.IsUniversallyEllipticSubgroup)}`GTree.IsUniversallyEllipticSubgroup`,
+and {forward (full := TauCeti.GTree.IsUniversallyElliptic)}`GTree.IsUniversallyElliptic`,
+{forward (full := TauCeti.GTree.IsRigidVertex)}`GTree.IsRigidVertex` and
+{forward (full := TauCeti.GTree.IsJSJ)}`GTree.IsJSJ` test a tree in {name}`TauCeti.GTree` $`G` at
+universes $`u` and $`v` against the trees of the same universes. No comparison between different
+choices of $`u` and $`v` is proved here. Mathematically, a minimal $`G`-tree is the convex hull of
+the orbit of any of its vertices, so it has at most $`\max(\#G, \aleph_0)` vertices and darts, and
+the notions are expected not to depend on $`u` and $`v` once both are at least the universe of $`G`;
+taking both equal to that universe is the canonical choice.
 
 ## Main declarations
 
-* `TauCeti.GTree.IsUniversallyEllipticSubgroup`, `TauCeti.GTree.IsUniversallyElliptic`:
-  universally elliptic subgroups and trees.
-* `TauCeti.GTree.IsRigidVertex`, `TauCeti.GTree.IsFlexibleVertex`: rigid and flexible vertices.
-* `TauCeti.GTree.IsJSJ`: JSJ trees.
-* `TauCeti.GTree.IsJSJ.sameDeformationSpace`, `TauCeti.GTree.IsJSJ.isJSJ_iff_sameDeformationSpace`,
-  `TauCeti.GTree.IsJSJ.isJSJ_iff_forall_isEllipticSubgroup`: the JSJ trees form one deformation
-  space of universally elliptic trees.
-* `TauCeti.GTree.IsJSJ.of_forall_isRigidVertex`, `TauCeti.GTree.IsJSJ.of_forall_stabilizer_eq_bot`:
-  minimal relative trees with universally elliptic, in particular trivial, vertex stabilizers are
-  JSJ trees.
-* `TauCeti.GTree.isUniversallyEllipticSubgroup_iff_isEllipticSubgroup`,
-  `TauCeti.GTree.isUniversallyEllipticSubgroup_iff_eq_bot`,
-  `TauCeti.GTree.IsJSJ.isJSJ_iff_forall_stabilizer_eq_bot`: the universally elliptic subgroups and
-  the JSJ trees in the presence of a minimal relative tree with rigid, or trivial, vertex
-  stabilizers.
-* `TauCeti.GTree.isJSJ_iff_of_subsingleton`, `TauCeti.GTree.IsJSJ.isJSJ_iff_subsingleton`: trees
-  with one vertex as JSJ trees.
-* `TauCeti.GTree.isJSJ_iff_subsingleton`: the JSJ trees of the trivial group.
-* `TauCeti.GTree.line_isJSJ`, `TauCeti.GTree.not_point_isJSJ_int`: over a family containing the
-  trivial subgroup, relative to a family of trivial subgroups, the line is a JSJ tree of the
-  infinite cyclic group and the one-vertex tree is not.
+* {forward}`TauCeti.GTree.IsUniversallyEllipticSubgroup`,
+  {forward}`TauCeti.GTree.IsUniversallyElliptic`: universally elliptic subgroups and trees.
+* {forward}`TauCeti.GTree.IsRigidVertex`, {forward}`TauCeti.GTree.IsFlexibleVertex`: rigid and
+  flexible vertices.
+* {forward}`TauCeti.GTree.IsJSJ`: JSJ trees.
+* {forward}`TauCeti.GTree.IsJSJ.sameDeformationSpace`,
+  {forward}`TauCeti.GTree.IsJSJ.isJSJ_iff_sameDeformationSpace`,
+  {forward}`TauCeti.GTree.IsJSJ.isJSJ_iff_forall_isEllipticSubgroup`: the JSJ trees form one
+  deformation space of universally elliptic trees.
+* {forward}`TauCeti.GTree.IsJSJ.of_forall_isRigidVertex`,
+  {forward}`TauCeti.GTree.IsJSJ.of_forall_stabilizer_eq_bot`: minimal relative trees with
+  universally elliptic, in particular trivial, vertex stabilizers are JSJ trees.
+* {forward}`TauCeti.GTree.isUniversallyEllipticSubgroup_iff_isEllipticSubgroup`,
+  {forward}`TauCeti.GTree.isUniversallyEllipticSubgroup_iff_eq_bot`,
+  {forward}`TauCeti.GTree.IsJSJ.isJSJ_iff_forall_stabilizer_eq_bot`: the universally elliptic
+  subgroups and the JSJ trees in the presence of a minimal relative tree with rigid, or trivial,
+  vertex stabilizers.
+* {forward}`TauCeti.GTree.isJSJ_iff_of_subsingleton`,
+  {forward}`TauCeti.GTree.IsJSJ.isJSJ_iff_subsingleton`: trees with one vertex as JSJ trees.
+* {forward}`TauCeti.GTree.isJSJ_iff_subsingleton`: the JSJ trees of the trivial group.
+* {forward}`TauCeti.GTree.line_isJSJ`, {forward}`TauCeti.GTree.not_point_isJSJ_int`: over a family
+  containing the trivial subgroup, relative to a family of trivial subgroups, the line is a JSJ tree
+  of the infinite cyclic group and the one-vertex tree is not.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017),
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017),
   Introduction, §2.2 Definition 2.7, §2.3 Definitions 2.12 and 2.14, §3 Lemma 3.1 and §3.1.
-* O. Kharlampovich and A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich and A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §2, for the other use of the word rigid.
 -/
 
@@ -106,8 +122,9 @@ variable {G : Type w} [Group G] {𝒜 𝒜' ℋ ℋ' : Set (Subgroup G)} {H K : 
 
 /-! ### Universally elliptic subgroups -/
 
-/-- A subgroup is universally elliptic, over `𝒜` relative to `ℋ`, when it is elliptic in every
-minimal `G`-tree relative to `𝒜` and `ℋ`. The trees range over `GTree.{u, v} G`. -/
+/-- A subgroup is universally elliptic, over {lean}`𝒜` relative to {lean}`ℋ`, when it is elliptic in
+every minimal {lean}`G`-tree relative to {lean}`𝒜` and {lean}`ℋ`. The trees range over
+{lean}`GTree.{u, v} G`. -/
 def IsUniversallyEllipticSubgroup (𝒜 ℋ : Set (Subgroup G)) (H : Subgroup G) : Prop :=
   ∀ T : GTree.{u, v} G, T.IsMinimal → T.IsRelative 𝒜 ℋ → T.IsEllipticSubgroup H
 
@@ -163,9 +180,10 @@ section Tree
 
 variable (T : GTree.{u, v} G) {T' : GTree.{u, v} G}
 
-/-- A `G`-tree is universally elliptic, over `𝒜` relative to `ℋ`, when its dart stabilizers are
-universally elliptic: they are elliptic in every minimal `G`-tree relative to `𝒜` and `ℋ` whose
-vertex and dart types lie in the same universes as those of `T`. -/
+/-- A {lean}`G`-tree is universally elliptic, over {lean}`𝒜` relative to {lean}`ℋ`, when its dart
+stabilizers are universally elliptic: they are elliptic in every minimal {lean}`G`-tree relative to
+{lean}`𝒜` and {lean}`ℋ` whose vertex and dart types lie in the same universes as those of {lean}`T`.
+-/
 def IsUniversallyElliptic (𝒜 ℋ : Set (Subgroup G)) : Prop :=
   ∀ e : T.E, IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (stabilizer G e)
 
@@ -208,13 +226,13 @@ theorem IsUniversallyElliptic.of_subset (hT : T.IsUniversallyElliptic 𝒜' ℋ'
   fun e => (hT e).of_subset h𝒜 hℋ
 
 variable (T) in
-/-- A `G`-tree with at most one vertex is universally elliptic. -/
+/-- A {lean}`G`-tree with at most one vertex is universally elliptic. -/
 theorem isUniversallyElliptic_of_subsingleton [Subsingleton T.V] (𝒜 ℋ : Set (Subgroup G)) :
     T.IsUniversallyElliptic 𝒜 ℋ :=
   fun e => (T.isEmpty_dart_of_subsingleton.false e).elim
 
-/-- A tree relative to `𝒜` and `ℋ` is universally elliptic exactly when it is relative to the
-family of universally elliptic members of `𝒜`. -/
+/-- A tree relative to {lean}`𝒜` and {lean}`ℋ` is universally elliptic exactly when it is relative
+to the family of universally elliptic members of {lean}`𝒜`. -/
 theorem IsRelative.isUniversallyElliptic_iff (hr : T.IsRelative 𝒜 ℋ) :
     T.IsUniversallyElliptic 𝒜 ℋ ↔
       T.IsRelative {A ∈ 𝒜 | IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ A} ℋ :=
@@ -225,15 +243,15 @@ theorem IsRelative.isUniversallyElliptic_iff (hr : T.IsRelative 𝒜 ℋ) :
 /-! ### Rigid and flexible vertices -/
 
 variable (T) in
-/-- A vertex of a `G`-tree is rigid, over `𝒜` relative to `ℋ`, when its stabilizer is universally
-elliptic. The notion is meant for the vertices of a JSJ tree. -/
+/-- A vertex of a {lean}`G`-tree is rigid, over {lean}`𝒜` relative to {lean}`ℋ`, when its stabilizer
+is universally elliptic. The notion is meant for the vertices of a JSJ tree. -/
 def IsRigidVertex (𝒜 ℋ : Set (Subgroup G)) (x : T.V) : Prop :=
   IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (stabilizer G x)
 
 variable (T) in
-/-- A vertex of a `G`-tree is flexible, over `𝒜` relative to `ℋ`, when it is not rigid: its
-stabilizer fails to be elliptic in some minimal `G`-tree relative to `𝒜` and `ℋ`. The notion is
-meant for the vertices of a JSJ tree. -/
+/-- A vertex of a {lean}`G`-tree is flexible, over {lean}`𝒜` relative to {lean}`ℋ`, when it is not
+rigid: its stabilizer fails to be elliptic in some minimal {lean}`G`-tree relative to {lean}`𝒜` and
+{lean}`ℋ`. The notion is meant for the vertices of a JSJ tree. -/
 def IsFlexibleVertex (𝒜 ℋ : Set (Subgroup G)) (x : T.V) : Prop :=
   ¬T.IsRigidVertex 𝒜 ℋ x
 
@@ -306,13 +324,15 @@ theorem dominates_of_forall_isRigidVertex (h : ∀ x : T.V, T.IsRigidVertex 𝒜
 /-! ### JSJ trees -/
 
 variable (T) in
-/-- A JSJ tree of `G` over `𝒜` relative to `ℋ`: a minimal `G`-tree relative to `𝒜` and `ℋ` that
-is universally elliptic and dominates every universally elliptic minimal `G`-tree relative to `𝒜`
-and `ℋ`. The trees it is compared with lie in the same universes as `T`. -/
+/-- A JSJ tree of {lean}`G` over {lean}`𝒜` relative to {lean}`ℋ`: a minimal {lean}`G`-tree relative
+to {lean}`𝒜` and {lean}`ℋ` that is universally elliptic and dominates every universally elliptic
+minimal {lean}`G`-tree relative to {lean}`𝒜` and {lean}`ℋ`. The trees it is compared with lie in the
+same universes as {lean}`T`. -/
 structure IsJSJ (𝒜 ℋ : Set (Subgroup G)) : Prop where
   /-- A JSJ tree is minimal. -/
   isMinimal : T.IsMinimal
-  /-- A JSJ tree has dart stabilizers in `𝒜`, and the members of `ℋ` are elliptic in it. -/
+  /-- A JSJ tree has dart stabilizers in {lean}`𝒜`, and the members of {lean}`ℋ` are elliptic in it.
+-/
   isRelative : T.IsRelative 𝒜 ℋ
   /-- A JSJ tree is universally elliptic. -/
   isUniversallyElliptic : T.IsUniversallyElliptic 𝒜 ℋ
@@ -409,19 +429,20 @@ theorem IsJSJ.isJSJ_iff_forall_stabilizer_eq_bot (hT : T.IsJSJ 𝒜 ℋ)
 
 /-! ### Trees with one vertex -/
 
-/-- A vertex of a `G`-tree with one vertex is rigid exactly when `G` is universally elliptic. -/
+/-- A vertex of a {lean}`G`-tree with one vertex is rigid exactly when {lean}`G` is universally
+elliptic. -/
 theorem isRigidVertex_iff_of_subsingleton [Subsingleton T.V] :
     T.IsRigidVertex 𝒜 ℋ x ↔ IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G) := by
   rw [isRigidVertex_iff, stabilizer_eq_top_of_subsingleton]
 
-/-- A vertex of a `G`-tree with one vertex is flexible exactly when `G` is not universally
-elliptic. -/
+/-- A vertex of a {lean}`G`-tree with one vertex is flexible exactly when {lean}`G` is not
+universally elliptic. -/
 theorem isFlexibleVertex_iff_of_subsingleton [Subsingleton T.V] :
     T.IsFlexibleVertex 𝒜 ℋ x ↔ ¬IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G) :=
   not_congr isRigidVertex_iff_of_subsingleton
 
-/-- A `G`-tree with one vertex is a JSJ tree exactly when `G` fixes a vertex of every universally
-elliptic minimal relative tree. -/
+/-- A {lean}`G`-tree with one vertex is a JSJ tree exactly when {lean}`G` fixes a vertex of every
+universally elliptic minimal relative tree. -/
 theorem isJSJ_iff_of_subsingleton [Subsingleton T.V] :
     T.IsJSJ 𝒜 ℋ ↔ ∀ T' : GTree.{u, v} G, T'.IsMinimal → T'.IsRelative 𝒜 ℋ →
       T'.IsUniversallyElliptic 𝒜 ℋ → T'.IsEllipticSubgroup ⊤ :=
@@ -430,12 +451,12 @@ theorem isJSJ_iff_of_subsingleton [Subsingleton T.V] :
       T.isUniversallyElliptic_of_subsingleton 𝒜 ℋ,
       fun T' hm hr hu => dominates_iff_of_subsingleton.mpr (h T' hm hr hu)⟩⟩
 
-/-- A `G`-tree with one vertex is a JSJ tree when `G` is universally elliptic. -/
+/-- A {lean}`G`-tree with one vertex is a JSJ tree when {lean}`G` is universally elliptic. -/
 theorem isJSJ_of_subsingleton [Subsingleton T.V]
     (h : IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G)) : T.IsJSJ 𝒜 ℋ :=
   isJSJ_iff_of_subsingleton.mpr fun T' hm hr _ => h T' hm hr
 
-/-- If a `G`-tree with one vertex is a JSJ tree, the JSJ trees are exactly the trees with one
+/-- If a {lean}`G`-tree with one vertex is a JSJ tree, the JSJ trees are exactly the trees with one
 vertex. -/
 theorem IsJSJ.isJSJ_iff_subsingleton [Subsingleton T.V] (hT : T.IsJSJ 𝒜 ℋ) :
     T'.IsJSJ 𝒜 ℋ ↔ Subsingleton T'.V :=
@@ -460,27 +481,27 @@ end Tree
 @[simp] theorem point_isUniversallyElliptic : (point.{u, v} G).IsUniversallyElliptic 𝒜 ℋ :=
   isUniversallyElliptic_of_subsingleton _ 𝒜 ℋ
 
-/-- The vertex of the one-vertex tree is rigid exactly when `G` is universally elliptic. -/
+/-- The vertex of the one-vertex tree is rigid exactly when {lean}`G` is universally elliptic. -/
 @[simp] theorem point_isRigidVertex_iff {x : (point.{u, v} G).V} :
     (point.{u, v} G).IsRigidVertex 𝒜 ℋ x ↔
       IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G) :=
   isRigidVertex_iff_of_subsingleton
 
-/-- The vertex of the one-vertex tree is flexible exactly when `G` is not universally
+/-- The vertex of the one-vertex tree is flexible exactly when {lean}`G` is not universally
 elliptic. -/
 @[simp] theorem point_isFlexibleVertex_iff {x : (point.{u, v} G).V} :
     (point.{u, v} G).IsFlexibleVertex 𝒜 ℋ x ↔
       ¬IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G) :=
   isFlexibleVertex_iff_of_subsingleton
 
-/-- The one-vertex tree is a JSJ tree exactly when `G` fixes a vertex of every universally
+/-- The one-vertex tree is a JSJ tree exactly when {lean}`G` fixes a vertex of every universally
 elliptic minimal relative tree. -/
 theorem point_isJSJ_iff :
     (point.{u, v} G).IsJSJ 𝒜 ℋ ↔ ∀ T : GTree.{u, v} G, T.IsMinimal → T.IsRelative 𝒜 ℋ →
       T.IsUniversallyElliptic 𝒜 ℋ → T.IsEllipticSubgroup ⊤ :=
   isJSJ_iff_of_subsingleton
 
-/-- The one-vertex tree is a JSJ tree when `G` is universally elliptic. -/
+/-- The one-vertex tree is a JSJ tree when {lean}`G` is universally elliptic. -/
 theorem point_isJSJ (h : IsUniversallyEllipticSubgroup.{u, v} 𝒜 ℋ (⊤ : Subgroup G)) :
     (point.{u, v} G).IsJSJ 𝒜 ℋ :=
   isJSJ_of_subsingleton h

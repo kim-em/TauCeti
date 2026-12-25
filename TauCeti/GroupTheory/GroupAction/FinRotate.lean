@@ -14,6 +14,9 @@ import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.GroupTheory.Perm.MultipleTransitivity
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity from cyclic rotation
@@ -21,11 +24,11 @@ import TauCeti.GroupTheory.Perm.PermCongr
 A permutation subgroup containing cyclic rotation acts transitively on the finite ordinal.
 This gives a transitivity criterion for groups specified by generators, including the empty
 and singleton ordinals. Conversely, a permutation generating a transitive group is conjugate to
-cyclic rotation (`TauCeti.isPretransitive_zpowers_iff_isConj_finRotate`).
+cyclic rotation ({forward}`TauCeti.isPretransitive_zpowers_iff_isConj_finRotate`).
 
-For prime `l`, rotation acts freely on the nonempty proper subsets of `Fin l`, so
-`j ↦ finRotate l ^ j • S` enumerates the orbit of such a subset `S` exactly once
-(`TauCeti.finRotateOrbitEquiv`).
+For prime $`l`, rotation acts freely on the nonempty proper subsets of {forward_lean}`Fin l`, so
+$`j \mapsto \operatorname{finRotate}(l)^j \cdot S` enumerates the orbit of such a subset $`S`
+exactly once ({forward}`TauCeti.finRotateOrbitEquiv`).
 -/
 
 public section
@@ -44,8 +47,8 @@ theorem isPretransitive_of_finRotate_mem {n : ℕ}
   · exact isPretransitive_of_isCycle_mem_of_support_eq_univ isCycle_finRotate hg
       supportFinset_finRotate
 
-/-- **A permutation generates a transitive group exactly when it is conjugate to cyclic
-rotation**, that is, when it is a single cycle through every point of the finite ordinal. -/
+/-- *A permutation generates a transitive group exactly when it is conjugate to cyclic
+rotation*, that is, when it is a single cycle through every point of the finite ordinal. -/
 theorem isPretransitive_zpowers_iff_isConj_finRotate {n : ℕ} {σ : Perm (Fin n)} :
     IsPretransitive (Subgroup.zpowers σ) (Fin n) ↔ IsConj σ (finRotate n) := by
   refine ⟨fun hσ => ?_, fun h => ?_⟩
@@ -71,9 +74,11 @@ section Orbit
 
 open scoped Pointwise
 
-/-- **Rotation enumerates the orbit of a nonempty proper subset.** For prime `l` and a nonempty
-finset `S ≠ univ` of `Fin l`, `j ↦ finRotate l ^ j • S` is a bijection from `Fin l` onto the orbit
-of `S` under the powers of `finRotate l` (`TauCeti.finRotateOrbitEquiv_apply`). -/
+/-- *Rotation enumerates the orbit of a nonempty proper subset.* For prime {lean}`l` and a nonempty
+finset {lean}`S ≠ Finset.univ` of {lean}`Fin l`,
+{forward_lean}`fun (j : Fin l) => finRotate l ^ (j : ℕ) • (S : Finset (Fin l))` is a bijection from
+{lean}`Fin l` onto the orbit of {lean}`S` under the powers of {lean}`finRotate l`
+({forward}`TauCeti.finRotateOrbitEquiv_apply`). -/
 noncomputable def finRotateOrbitEquiv {l : ℕ} (hl : l.Prime) {S : Finset (Fin l)}
     (hne : S.Nonempty) (hS : S ≠ Finset.univ) :
     Fin l ≃ orbit (Subgroup.zpowers (finRotate l)) S :=

@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.GroupExtension.Defs
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Splitting extensions of cyclic groups
 
@@ -23,7 +25,8 @@ namespace GroupExtension
 variable {N E G : Type*} [Group N] [Group E] [Group G]
 
 /-- An extension of a cyclic group splits exactly when the chosen generator lifts to an element
-whose `orderOf g`-th power is `1`. For an infinite cyclic quotient this relation is automatic. -/
+whose {lean}`orderOf g`-th power is $`1`. For an infinite cyclic quotient this relation is
+automatic. -/
 theorem nonempty_splitting_iff_exists_lift_pow_eq_one (S : GroupExtension N E G)
     {g : G} (hg : Subgroup.zpowers g = ⊤) :
     Nonempty S.Splitting ↔ ∃ t : E, S.rightHom t = g ∧ t ^ orderOf g = 1 := by

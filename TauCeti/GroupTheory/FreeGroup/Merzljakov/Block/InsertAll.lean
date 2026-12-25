@@ -18,17 +18,19 @@ set_option doc.verso true
 # Inserting several variables into the blocks of a word
 
 For letters $`a`, $`b` of $`A`, exponents $`m : X \to \mathbb{N}` and a list $`l` of variables,
-`FreeGroup.blockInsertAll a b m l v` is the word over $`X \oplus A` obtained from $`v` by inserting,
-for each $`x \in l`, the variable $`x` into the blocks $`b a^{m x} b` of $`v` and $`x^{-1}` into
-their formal inverses ({name}`FreeGroup.blockInsert`), one variable after the other. When two
-variables of $`l` have the same exponent, only the one inserted first, the later in $`l`, enters
-their common blocks; the proofs below use distinct exponents. This is the substitution of the proof
-of Merzljakov's theorem which turns a solution of an equation in {forward_lean}`FreeGroup A`, whose
-values at the universally quantified variables are Merzljakov words, into a solution in
-{forward_lean}`FreeGroup (X ⊕ A)`. This file proves the steps of that proof which do not depend on
-the order of the quantifiers, shared by its form for alternating blocks of quantifiers
-(`FreeGroup.exists_formalSolution_of_skolem`) and its form for one block
-(`FreeGroup.exists_formalSolution_lift_eq_of_skolem`).
+{name}`FreeGroup.blockInsertAll` $`a` $`b` $`m` $`l` $`v` is the word over $`X \oplus A` obtained
+from $`v` by inserting, for each $`x \in l`, the variable $`x` into the blocks $`b a^{m x} b` of
+$`v` and $`x^{-1}` into their formal inverses ({name}`FreeGroup.blockInsert`), one variable after
+the other. When two variables of $`l` have the same exponent, only the one inserted first, the later
+in $`l`, enters their common blocks; the proofs below use distinct exponents. This is the
+substitution of the proof of Merzljakov's theorem which turns a solution of an equation in
+{forward_lean}`FreeGroup A`, whose values at the universally quantified variables are Merzljakov
+words, into a solution in {forward_lean}`FreeGroup (X ⊕ A)`. This file proves the steps of that
+proof which do not depend on the order of the quantifiers, shared by its form for alternating blocks
+of quantifiers
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Merzljakov.FormalSolution")}`FreeGroup.exists_formalSolution_of_skolem`)
+and its form for one block
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Merzljakov.OneBlock")}`FreeGroup.exists_formalSolution_lift_eq_of_skolem`).
 
 ## Main definitions
 
@@ -41,11 +43,11 @@ the order of the quantifiers, shared by its form for alternating blocks of quant
 * {forward}`FreeGroup.exists_lift_mk_blockInsertAll_eq_one`: if substituting reduced words for the
   letters of a word gives the identity, so does substituting them with the variables inserted, for
   exponents chosen from given lists of more than $`L^2` exponents, $`L` the length of the word.
-* {forward}`FreeGroup.exists_mk_blockInsertAll_merzljakovWord`: the inserted Merzljakov word `u v`
-  of a variable $`x` is `u x v`.
+* {forward}`FreeGroup.exists_mk_blockInsertAll_merzljakovWord`: the inserted Merzljakov word $`u v`
+  of a variable $`x` is $`u x v`.
 * {forward}`FreeGroup.lift_eq_one_of_translate`: the endomorphism $`x \mapsto u^{-1} x v^{-1}` of
-  {forward_lean}`FreeGroup (X ⊕ A)` turns a solution taking the values `u x v` at the variables into
-  one taking the values $`x`.
+  {forward_lean}`FreeGroup (X ⊕ A)` turns a solution taking the values $`u x v` at the variables
+  into one taking the values $`x`.
 
 ## References
 
@@ -296,10 +298,10 @@ private theorem map_flatMap_patterns_blockInsertAll {α ι : Type*} (W : List (�
       simp [List.map_map, Function.comp_def, blockInsertAll_substituteLetter,
         map_prodMap_substituteLetter]
 
-/-- If substituting reduced words `U z` for the letters $`z` of a word {lean}`W` gives the identity,
-so does substituting the words with the variables of {lean}`l` inserted into the blocks
-$`b a^{m x} b`, for some exponents `m x` taken from given lists $`\operatorname{ms}(x)` of more than
-`|W|²` distinct exponents. -/
+/-- If substituting reduced words $`U(z)` for the letters $`z` of a word {lean}`W` gives the
+identity, so does substituting the words with the variables of {lean}`l` inserted into the blocks
+$`b a^{m x} b`, for some exponents $`m(x)` taken from given lists $`\operatorname{ms}(x)` of more
+than $`|W|^2` distinct exponents. -/
 theorem exists_lift_mk_blockInsertAll_eq_one (hab : a ≠ b) {α : Type*} {W : List (α × Bool)}
     {U : α → List (A × Bool)} (hU : ∀ c ∈ W, IsReduced (U c.1))
     (hW : lift (fun z ↦ mk (U z)) (mk W) = 1)
@@ -382,8 +384,8 @@ private theorem blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {x : 
       not_isInfix_of_map_eq_merzljakovWord hab (n := m x) (by simp [hm₁, hm₂]) hR
     rw [replicate_succ, blockInsertAll_cons, ih, blockInsert_eq_self hnot hnot']
 
-/-- The Merzljakov word `u v` of a variable {lean}`x`, after the insertion of the variables of
-{lean}`l`, becomes `u x v` when $`x \in l`, provided the exponent lists are nodup and contain the
+/-- The Merzljakov word $`u v` of a variable {lean}`x`, after the insertion of the variables of
+{lean}`l`, becomes $`u x v` when $`x \in l`, provided the exponent lists are nodup and contain the
 exponents of the insertion, and the lists of distinct variables of {lean}`l` are disjoint. -/
 theorem exists_mk_blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {ms : X → List ℕ}
     (hms : ∀ x, (ms x).Nodup) (hm : ∀ x, m x ∈ ms x)
@@ -404,9 +406,9 @@ theorem exists_mk_blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {ms
 end MerzljakovWord
 
 /-- If $`w = 1` has a solution in {lean}`FreeGroup (X ⊕ A)` whose value at each variable $`x` is its
-two-sided translate $`u(x) \cdot x \cdot v(x)` by constants `u x`, `v x` of {lean}`FreeGroup A`,
-then composing with the endomorphism `x ↦ (u x)⁻¹ * x * (v x)⁻¹`, which fixes the constants, gives a
-solution whose value at each variable $`x` is $`x`. -/
+two-sided translate $`u(x) \cdot x \cdot v(x)` by constants $`u(x)`, $`v(x)` of {lean}`FreeGroup A`,
+then composing with the endomorphism $`x \mapsto u(x)^{-1} \cdot x \cdot v(x)^{-1}`, which fixes the
+constants, gives a solution whose value at each variable $`x` is $`x`. -/
 theorem lift_eq_one_of_translate {A X Y : Type*} (w : FreeGroup ((X ⊕ Y) ⊕ A))
     {u v : X → FreeGroup A} {y₀ : Y → FreeGroup (X ⊕ A)}
     (hw : lift (Sum.elim (Sum.elim (fun x ↦ map Sum.inr (u x) * of (Sum.inl x) * map Sum.inr (v x))

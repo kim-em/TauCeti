@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Index
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Algebra.Group.Subgroup.Prod
 import TauCeti.GroupTheory.Index.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index of the image of a subgroup
@@ -17,41 +20,44 @@ Under a surjective homomorphism, the index of a subgroup factors into the index 
 image and its relative index in the kernel. This counts the contribution lost on passing to a
 quotient, for instance the contribution of principal ideles to an idele-class index.
 
-For an arbitrary homomorphism `f : G → G'` and a subgroup `H ≤ G`, the index of `f(H)` is
-related to the index of `H`, the index of the image of `f` and the two kernels:
+For an arbitrary homomorphism $`f : G \to G'` and a subgroup $`H \le G`, the index of $`f(H)` is
+related to the index of $`H`, the index of the image of $`f` and the two kernels:
 
-`[G' : f(G)] · [G : H] · #(H ⊓ ker f) = [G' : f(H)] · #ker f`.
+$`[G' : f(G)] \cdot [G : H] \cdot \#(H \sqcap \ker f) = [G' : f(H)] \cdot \#\ker f`.
 
 When all these numbers are finite, this says that the cokernel/kernel ratio
-`[G' : f(G)] / #ker f` of `f` is the ratio `[G' : f(H)] / #(H ⊓ ker f)` of its restriction to
-`H`, divided by `[G : H]`. This is how such a ratio is computed on subgroups of finite index,
-for instance the local factor `[E₂(K) : φ E₁(K)] / #E₁(K)[φ]` of an isogeny `φ` over a local field
-`K`, which is computed on deep levels of the formal groups.
+$`[G' : f(G)] / \#\ker f` of $`f` is the ratio $`[G' : f(H)] / \#(H \sqcap \ker f)` of its
+restriction to $`H`, divided by $`[G : H]`. This is how such a ratio is computed on subgroups of
+finite index, for instance the local factor $`[E_2(K) : \varphi(E_1(K))] / \#E_1(K)[\varphi]` of an
+isogeny $`\varphi` over a local field $`K`, which is computed on deep levels of the formal groups.
 
 ## Main results
 
-* `Subgroup.index_map_mul_relIndex_ker`: the image-index factorization for groups.
-* `AddSubgroup.index_map_mul_relIndex_ker`: the same factorization for additive groups.
-* `Subgroup.index_eq_index_comap_inl_mul_index_map_snd` and
-  `Subgroup.index_eq_index_map_fst_mul_index_comap_inr`, with their additive forms: the index of a
-  subgroup of a product `G × G'` is the index of its intersection with one factor times the index
-  of its projection to the other.
-* `Subgroup.index_smul`: pointwise action by a group preserves subgroup index, and
-  `Subgroup.finiteIndex_smul` the corresponding instance.
-* `Subgroup.relIndex_map_map_dvd` and its additive form `AddSubgroup.relIndex_map_map_dvd`:
-  passing to images can only lower relative indices, `[f(K) : f(H)]` divides `[K : H]`.
-* `Subgroup.finiteIndex_normalizer_map_subtype`: the image of a normal subgroup of a
+* {forward}`Subgroup.index_map_mul_relIndex_ker`: the image-index factorization for groups.
+* {forward}`AddSubgroup.index_map_mul_relIndex_ker`: the same factorization for additive groups.
+* {forward}`Subgroup.index_eq_index_comap_inl_mul_index_map_snd` and
+  {forward}`Subgroup.index_eq_index_map_fst_mul_index_comap_inr`, with their additive forms: the
+  index of a subgroup of a product $`G \times G'` is the index of its intersection with one factor
+  times the index of its projection to the other.
+* {forward}`Subgroup.index_smul`: pointwise action by a group preserves subgroup index, and
+  {forward}`Subgroup.finiteIndex_smul` the corresponding instance.
+* {forward}`Subgroup.relIndex_map_map_dvd` and its additive form
+  {forward}`AddSubgroup.relIndex_map_map_dvd`: passing to images can only lower relative indices,
+  $`[f(K) : f(H)]` divides $`[K : H]`.
+* {forward}`Subgroup.finiteIndex_normalizer_map_subtype`: the image of a normal subgroup of a
   finite-index subgroup has a finite-index normalizer in the ambient group.
-* `MonoidHom.index_range_mul_index_mul_card_inf_ker` and its additive form
-  `AddMonoidHom.index_range_mul_index_mul_card_inf_ker`: the identity displayed above.
-* `MonoidHom.index_range_eq_and_natCard_ker_eq_of_comp_mulEquiv` and its additive form
-  `AddMonoidHom.index_range_eq_and_natCard_ker_eq_of_comp_addEquiv`: invariance of range index and
-  kernel cardinality along a commutative square with group isomorphisms.
-* `MonoidHom.finite_range_of_le_ker` and its additive form `AddMonoidHom.finite_range_of_le_ker`:
-  a homomorphism whose kernel contains a subgroup of finite index has finite range.
+* {forward}`MonoidHom.index_range_mul_index_mul_card_inf_ker` and its additive form
+  {forward}`AddMonoidHom.index_range_mul_index_mul_card_inf_ker`: the identity displayed above.
+* {forward}`MonoidHom.index_range_eq_and_natCard_ker_eq_of_comp_mulEquiv` and its additive form
+  {forward}`AddMonoidHom.index_range_eq_and_natCard_ker_eq_of_comp_addEquiv`: invariance of range
+  index and kernel cardinality along a commutative square with group isomorphisms.
+* {forward}`MonoidHom.finite_range_of_le_ker` and its additive form
+  {forward}`AddMonoidHom.finite_range_of_le_ker`: a homomorphism whose kernel contains a subgroup of
+  finite index has finite range.
 
-For a subgroup `H` and a surjective homomorphism `f` with proof `hf`, use
-`H.index_map_mul_relIndex_ker f hf`. The same dot notation works for additive subgroups.
+For a subgroup $`H` and a surjective homomorphism $`f` with proof hf, use
+{forward}`Subgroup.index_map_mul_relIndex_ker` applied to $`H`, $`f` and hf. The same dot notation
+works for additive subgroups.
 -/
 
 open scoped Pointwise
@@ -62,11 +68,12 @@ namespace Subgroup
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- The image in `G` of a normal subgroup of a finite-index subgroup `H` has a finite-index
-normalizer: it is normalized by `H`. The normal subgroup need not have finite index in `H`. -/
-@[to_additive /-- The image in `G` of a normal additive subgroup of a finite-index additive
-subgroup `H` has a finite-index normalizer: it is normalized by `H`. The normal additive subgroup
-need not have finite index in `H`. -/]
+/-- The image in {lean}`G` of a normal subgroup of a finite-index subgroup {lean}`H` has a
+finite-index normalizer: it is normalized by {lean}`H`. The normal subgroup need not have finite
+index in {lean}`H`. -/
+@[to_additive /-- The image in {lean}`G` of a normal additive subgroup of a finite-index additive
+subgroup {lean}`H` has a finite-index normalizer: it is normalized by {lean}`H`. The normal additive
+subgroup need not have finite index in {lean}`H`. -/]
 theorem finiteIndex_normalizer_map_subtype (H : Subgroup G) [H.FiniteIndex]
     (V : Subgroup H) [V.Normal] :
     (normalizer (V.map H.subtype : Set G)).FiniteIndex := by
@@ -89,11 +96,11 @@ theorem index_map_mul_relIndex_ker (H : Subgroup G) (f : G →* G')
       (H := H) (N := f.ker) _root_.Subgroup.le_normalizer_of_normal, mul_comm]
   exact _root_.Subgroup.relIndex_mul_index (H := H) (K := H ⊔ f.ker) le_sup_left
 
-/-- **The index of a subgroup of a product** is the index of its intersection with the first
-factor times the index of its projection to the second factor. Both sides are `0` when the index
+/-- *The index of a subgroup of a product* is the index of its intersection with the first
+factor times the index of its projection to the second factor. Both sides are $`0` when the index
 is infinite. -/
 @[to_additive index_eq_index_comap_inl_mul_index_map_snd
-  /-- **The index of an additive subgroup of a product** is the index of its intersection with the
+  /-- *The index of an additive subgroup of a product* is the index of its intersection with the
   first factor times the index of its projection to the second factor. Both sides are `0` when the
   index is infinite. -/]
 theorem index_eq_index_comap_inl_mul_index_map_snd (H : Subgroup (G × G')) :
@@ -103,11 +110,11 @@ theorem index_eq_index_comap_inl_mul_index_map_snd (H : Subgroup (G × G')) :
     rw [index_comap, MonoidHom.range_inl, MonoidHom.ker_snd]
   rw [h, mul_comm, H.index_map_mul_relIndex_ker _ Prod.snd_surjective]
 
-/-- **The index of a subgroup of a product** is the index of its projection to the first factor
-times the index of its intersection with the second factor. Both sides are `0` when the index is
+/-- *The index of a subgroup of a product* is the index of its projection to the first factor
+times the index of its intersection with the second factor. Both sides are $`0` when the index is
 infinite. -/
 @[to_additive index_eq_index_map_fst_mul_index_comap_inr
-  /-- **The index of an additive subgroup of a product** is the index of its projection to the
+  /-- *The index of an additive subgroup of a product* is the index of its projection to the
   first factor times the index of its intersection with the second factor. Both sides are `0` when
   the index is infinite. -/]
 theorem index_eq_index_map_fst_mul_index_comap_inr (H : Subgroup (G × G')) :
@@ -117,22 +124,23 @@ theorem index_eq_index_map_fst_mul_index_comap_inr (H : Subgroup (G × G')) :
     rw [index_comap, MonoidHom.range_inr, MonoidHom.ker_fst]
   rw [h, H.index_map_mul_relIndex_ker _ Prod.fst_surjective]
 
-/-- Pointwise action by a `MulDistribMulAction` preserves subgroup index (the multiplicative
-counterpart of `AddSubgroup.index_smul`). -/
+/-- Pointwise action by a {name}`MulDistribMulAction` preserves subgroup index (the multiplicative
+counterpart of {name}`AddSubgroup.index_smul`). -/
 @[simp]
 theorem index_smul {α : Type*} [Group α] [MulDistribMulAction α G] (a : α)
     (H : Subgroup G) : (a • H).index = H.index :=
   index_map_of_bijective (MulAction.bijective a) H
 
-/-- Pointwise action by a `MulDistribMulAction` preserves finite index; for instance a conjugate
-`MulAut.conj g • H` of a finite-index subgroup `H` has finite index. -/
+/-- Pointwise action by a {name}`MulDistribMulAction` preserves finite index; for instance a
+conjugate {name}`MulAut.conj` $`g` applied to {lean}`H` of a finite-index subgroup {lean}`H` has
+finite index. -/
 instance finiteIndex_smul {α : Type*} [Group α] [MulDistribMulAction α G] (a : α)
     (H : Subgroup G) [H.FiniteIndex] : (a • H).FiniteIndex :=
   ⟨by rw [index_smul]; exact FiniteIndex.index_ne_zero⟩
 
-/-- **Relative indices can only drop under a homomorphism**: `[f(K) : f(H)]` divides `[K : H]`. -/
-@[to_additive /-- **Relative indices can only drop under a homomorphism**: `[f(K) : f(H)]`
-divides `[K : H]`. -/]
+/-- *Relative indices can only drop under a homomorphism*: $`[f(K) : f(H)]` divides $`[K : H]`. -/
+@[to_additive /-- *Relative indices can only drop under a homomorphism*: $`[f(K) : f(H)]`
+divides $`[K : H]`. -/]
 theorem relIndex_map_map_dvd (f : G →* G') (H K : Subgroup G) :
     (H.map f).relIndex (K.map f) ∣ H.relIndex K := by
   set g := f.comp K.subtype
@@ -155,16 +163,16 @@ namespace MonoidHom
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- **The index of the image of a subgroup**: for a homomorphism `f : G →* G'` and a subgroup
-`H` of `G`,
+/-- *The index of the image of a subgroup*: for a homomorphism {lean}`f : G →* G'` and a subgroup
+{lean}`H` of {lean}`G`,
 
-`[G' : f(G)] · [G : H] · #(H ⊓ ker f) = [G' : f(H)] · #ker f`.
+$`[G' : f(G)] \cdot [G : H] \cdot \#(H \sqcap \ker f) = [G' : f(H)] \cdot \#\ker f`.
 
-No finiteness is required: infinite orders and indices are read as `0`. When all of them are
-finite, this says that the cokernel/kernel ratio of `f` is that of its restriction to `H`, divided
-by `[G : H]`. -/
+No finiteness is required: infinite orders and indices are read as $`0`. When all of them are
+finite, this says that the cokernel/kernel ratio of {lean}`f` is that of its restriction to
+{lean}`H`, divided by $`[G : H]`. -/
 @[to_additive AddMonoidHom.index_range_mul_index_mul_card_inf_ker
-  /-- **The index of the image of a subgroup**: for a homomorphism `f : G →+ G'` and a subgroup
+  /-- *The index of the image of a subgroup*: for a homomorphism `f : G →+ G'` and a subgroup
   `H` of `G`,
 
   `[G' : f(G)] · [G : H] · #(H ⊓ ker f) = [G' : f(H)] · #ker f`.
@@ -180,8 +188,8 @@ theorem index_range_mul_index_mul_card_inf_ker (f : G →* G') (H : Subgroup G) 
     ← Subgroup.relIndex_mul_card (H := H) (K := f.ker)]
   ac_rfl
 
-/-- In a commutative square `e₂ ∘ f = f' ∘ e₁` where `e₁` and `e₂` are group isomorphisms, the
-range index and kernel cardinality of `f` equal those of `f'`. -/
+/-- In a commutative square $`e_2 \circ f = f' \circ e_1` where {lean}`e₁` and {lean}`e₂` are group
+isomorphisms, the range index and kernel cardinality of {lean}`f` equal those of {lean}`f'`. -/
 @[to_additive
   /-- In a commutative square `e₂ ∘ f = f' ∘ e₁` where `e₁` and `e₂` are additive group
   isomorphisms, the range index and kernel cardinality of `f` equal those of `f'`. -/]

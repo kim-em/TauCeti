@@ -12,46 +12,53 @@ public import TauCeti.GroupTheory.ProperPower
 import TauCeti.Data.List.Commutation
 import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periods and stable occurrences of powers in free groups
 
-A *period* of the free group `F(α)` is a cyclically reduced element that is not a proper power
-(in particular `A ≠ 1`, since `1 = 1 ^ 2`). A power `A ^ q`, `q ≥ 1`, has a *stable occurrence* in
-an element `W` when the reduced word of `W` contains the word of `A` repeated `q + 2` times: the
-occurrence of `A ^ q` is flanked by a copy of `A` on each side. Two stable occurrences of powers
-of a period whose blocks share at least `|A|` letters overlap correctly: they start at positions
-congruent modulo `|A|` ([IFT], Lemma 57, for powers of the same sign), since the reduced word of an
-element that is not a proper power is fixed by no nontrivial rotation. In [IFT] this is what makes
-the maximal stable occurrences of powers of `A` in `W` pairwise disjoint, so that they cut `W` into
-its canonical `A`-decomposition `W = B₁ ∘ A ^ q₁ ∘ B₂ ∘ ⋯ ∘ A ^ q_k ∘ B_{k+1}`; the upper bound,
-the size and the rank defined here are read off the stable occurrences.
+A _period_ of the free group $`F(\alpha)` is a cyclically reduced element that is not a proper power
+(in particular $`A \ne 1`, since $`1 = 1^2`). A power $`A^q`, $`q \ge 1`, has a _stable occurrence_
+in an element $`W` when the reduced word of $`W` contains the word of $`A` repeated $`q + 2` times:
+the occurrence of $`A^q` is flanked by a copy of $`A` on each side. Two stable occurrences of powers
+of a period whose blocks share at least $`|A|` letters overlap correctly: they start at positions
+congruent modulo $`|A|` (\[IFT\], Lemma 57, for powers of the same sign), since the reduced word of
+an element that is not a proper power is fixed by no nontrivial rotation. In \[IFT\] this is what
+makes the maximal stable occurrences of powers of $`A` in $`W` pairwise disjoint, so that they cut
+$`W` into its canonical $`A`-decomposition
+$`W = B_1 \circ A^q_1 \circ B_2 \circ \cdots \circ A^q_k \circ B_{k+1}`; the upper bound, the size
+and the rank defined here are read off the stable occurrences.
 
-For a list `𝒜 = (A₁, …, A_L)` of periods, the `N`-large rank of `W` is the largest `j` such that
-`A_j ^ q` or `A_j⁻¹ ^ q` has a stable occurrence in `W` for some `q ≥ N`; for `N = 1` this is the
-rank of `W`. These notions organise the words obtained from the variables by the products `φ_{L,p}`
-of powers of the basic automorphisms of a quadratic equation, and the cut equations labelled by
-them, in the proof of the implicit function theorem over free groups.
+For a list $`\mathcal{A} = (A_1, \ldots, A_L)` of periods, the $`N`-large rank of $`W` is the
+largest $`j` such that $`A_j^q` or $`{A_j^{-1}}^q` has a stable occurrence in $`W` for some
+$`q \ge N`; for $`N = 1` this is the rank of $`W`. These notions organise the words obtained from
+the variables by the products $`\varphi_{L,p}` of powers of the basic automorphisms of a quadratic
+equation, and the cut equations labelled by them, in the proof of the implicit function theorem over
+free groups.
 
 ## Main definitions
 
-* `FreeGroup.IsPeriod`: cyclically reduced and not a proper power.
-* `FreeGroup.IsStableOccurrence`: a stable occurrence of a power of `A` in `W` at a position.
-* `FreeGroup.IsMaxStableOccurrence`: a stable occurrence not contained in another one.
-* `FreeGroup.maxExp`: the largest exponent of a stable occurrence of a power of `A` or of `A⁻¹`
-  (the upper `A`-bound).
-* `FreeGroup.HasLargeSize`: the canonical `N`-large decomposition has size `(N, r)`.
-* `FreeGroup.largeRank`: the `N`-large rank of an element with respect to a list of periods.
+* {forward}`FreeGroup.IsPeriod`: cyclically reduced and not a proper power.
+* {forward}`FreeGroup.IsStableOccurrence`: a stable occurrence of a power of $`A` in $`W` at a
+  position.
+* {forward}`FreeGroup.IsMaxStableOccurrence`: a stable occurrence not contained in another one.
+* {forward}`FreeGroup.maxExp`: the largest exponent of a stable occurrence of a power of $`A` or of
+  $`A^{-1}` (the upper $`A`-bound).
+* {forward}`FreeGroup.HasLargeSize`: the canonical $`N`-large decomposition has size $`(N, r)`.
+* {forward}`FreeGroup.largeRank`: the $`N`-large rank of an element with respect to a list of
+  periods.
 
 ## Main results
 
-* `FreeGroup.modEq_of_isStableOccurrence`: two stable occurrences of powers of a period that
-  overlap in at least the length of the period, in particular two whose powers share a letter,
+* {forward}`FreeGroup.modEq_of_isStableOccurrence`: two stable occurrences of powers of a period
+  that overlap in at least the length of the period, in particular two whose powers share a letter,
   overlap correctly.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.4, p. 40 (periods) and §7.1, pp. 92–94: Lemma 57, Definitions 33–35.
 -/
 
@@ -63,8 +70,8 @@ variable {α : Type*} [DecidableEq α]
 
 /-! ### Periods -/
 
-/-- A period ([IFT], §5.4, p. 40): a cyclically reduced element that is not a proper power. A
-period is nontrivial, since `1 = 1 ^ 2` is a proper power. (In §7.1, p. 92, the source also excludes
+/-- A period (\[IFT\], §5.4, p. 40): a cyclically reduced element that is not a proper power. A
+period is nontrivial, since $`1 = 1^2` is a proper power. (In §7.1, p. 92, the source also excludes
 the elements of the coefficient group; there is no coefficient group here.) -/
 def IsPeriod (A : FreeGroup α) : Prop :=
   IsCyclicallyReduced A.toWord ∧ ¬TauCeti.IsProperPower A
@@ -95,17 +102,18 @@ theorem isPeriod_of (a : α) : (of a).IsPeriod :=
 
 /-! ### Stable occurrences -/
 
-/-- The power `A ^ q`, `q ≥ 1`, has a stable occurrence in `W` at position `i` ([IFT], §7.1,
-p. 92): the reduced word of `W` contains, starting at position `i`, the word of `A` repeated
-`q + 2` times, so that the occurrence of `A ^ q` at position `i + |A|` is flanked by a copy of `A`
-on each side. As a junk case, `1 ^ q` has a stable occurrence at every position `i ≤ |W|` for
-every `q ≥ 1`. -/
+/-- The power $`A^q`, $`q \ge 1`, has a stable occurrence in {lean}`W` at position {lean}`i`
+(\[IFT\], §7.1, p. 92): the reduced word of {lean}`W` contains, starting at position {lean}`i`, the
+word of {lean}`A` repeated $`q + 2` times, so that the occurrence of $`A^q` at position $`i + |A|`
+is flanked by a copy of {lean}`A` on each side. As a junk case, $`1^q` has a stable occurrence at
+every position $`i \le |W|` for every $`q \ge 1`. -/
 def IsStableOccurrence (W A : FreeGroup α) (i q : ℕ) : Prop :=
   1 ≤ q ∧ ∃ u v : List (α × Bool),
     W.toWord = u ++ (List.replicate (q + 2) A.toWord).flatten ++ v ∧ u.length = i
 
-/-- The power `A ^ q` has a stable occurrence in `W` at position `i` exactly when `q ≥ 1` and the
-reduced word of `W` splits as `u ++ A ^ (q + 2) ++ v` with `u` of length `i`. -/
+/-- The power $`A^q` has a stable occurrence in {lean}`W` at position {lean}`i` exactly when
+$`q \ge 1` and the reduced word of {lean}`W` splits as $`u ++ A^{q + 2} ++ v` with $`u` of length
+{lean}`i`. -/
 theorem isStableOccurrence_iff {W A : FreeGroup α} {i q : ℕ} :
     W.IsStableOccurrence A i q ↔ 1 ≤ q ∧ ∃ u v : List (α × Bool),
       W.toWord = u ++ (List.replicate (q + 2) A.toWord).flatten ++ v ∧ u.length = i :=
@@ -116,14 +124,16 @@ theorem IsStableOccurrence.one_le {W A : FreeGroup α} {i q : ℕ} (h : W.IsStab
     1 ≤ q :=
   h.1
 
-/-- A stable occurrence fits in the reduced word: its block `A ^ (q + 2)` ends by the end of `W`. -/
+/-- A stable occurrence fits in the reduced word: its block $`A^{q + 2}` ends by the end of
+{lean}`W`. -/
 theorem IsStableOccurrence.add_mul_le_length {W A : FreeGroup α} {i q : ℕ}
     (h : W.IsStableOccurrence A i q) : i + (q + 2) * A.toWord.length ≤ W.toWord.length := by
   obtain ⟨-, u, v, hW, rfl⟩ := h
   simp [hW, List.length_flatten]
 
-/-- If a power of `A` has a stable occurrence in `W`, then `A` is cyclically reduced ([IFT],
-p. 92): the reduced word of `W` contains two consecutive copies of the word of `A`. -/
+/-- If a power of {lean}`A` has a stable occurrence in {lean}`W`, then {lean}`A` is cyclically
+reduced (\[IFT\], p. 92): the reduced word of {lean}`W` contains two consecutive copies of the word
+of {lean}`A`. -/
 theorem IsStableOccurrence.isCyclicallyReduced {W A : FreeGroup α} {i q : ℕ}
     (h : W.IsStableOccurrence A i q) : IsCyclicallyReduced A.toWord := by
   obtain ⟨-, u, v, hW, -⟩ := h
@@ -131,25 +141,25 @@ theorem IsStableOccurrence.isCyclicallyReduced {W A : FreeGroup α} {i q : ℕ}
     ⟨u, (List.replicate q A.toWord).flatten ++ v, by simp [hW, List.replicate_succ]⟩
   exact ⟨hred.infix (List.prefix_append _ _).isInfix, (List.isChain_append.1 hred).2.2⟩
 
-/-- If a power of `A` has a stable occurrence in `W`, then `A` is a period exactly when it is not
-a proper power. -/
+/-- If a power of {lean}`A` has a stable occurrence in {lean}`W`, then {lean}`A` is a period exactly
+when it is not a proper power. -/
 theorem IsStableOccurrence.isPeriod_iff {W A : FreeGroup α} {i q : ℕ}
     (h : W.IsStableOccurrence A i q) : A.IsPeriod ↔ ¬TauCeti.IsProperPower A :=
   ⟨IsPeriod.not_isProperPower, fun hA => ⟨h.isCyclicallyReduced, hA⟩⟩
 
-/-- For a cyclically reduced `A`, the power `A ^ q` has a stable occurrence at the start of
-`A ^ (q + 2)`. -/
+/-- For a cyclically reduced {lean}`A`, the power $`A^q` has a stable occurrence at the start of
+$`A^{q + 2}`. -/
 theorem isStableOccurrence_pow {A : FreeGroup α} (hA : IsCyclicallyReduced A.toWord) {q : ℕ}
     (hq : 1 ≤ q) : (A ^ (q + 2)).IsStableOccurrence A 0 q :=
   ⟨hq, [], [], by rw [toWord_pow, (hA.flatten_replicate _).isReduced.reduce_eq]; simp, rfl⟩
 
-/-- **Correct overlapping** ([IFT], Lemma 57). Let `A` be an element that is not a proper power
-(a period: stability forces `A` to be cyclically reduced). Two stable occurrences of powers of
-`A` in `W` whose blocks `A ^ (q + 2)` and `A ^ (r + 2)` share at least `|A|` letters start at
-positions congruent modulo `|A|`. This applies in particular when the powers `A ^ q` and `A ^ r`
-themselves share a letter, which is the form of the source. Only powers of the same sign are
-compared here: the source's remark that occurrences of `A ^ q` and of `A⁻¹ ^ p` are disjoint is
-not part of this statement. -/
+/-- *Correct overlapping* (\[IFT\], Lemma 57). Let {lean}`A` be an element that is not a proper
+power (a period: stability forces {lean}`A` to be cyclically reduced). Two stable occurrences of
+powers of {lean}`A` in {lean}`W` whose blocks $`A^{q + 2}` and $`A^{r + 2}` share at least $`|A|`
+letters start at positions congruent modulo $`|A|`. This applies in particular when the powers
+$`A^q` and $`A^r` themselves share a letter, which is the form of the source. Only powers of the
+same sign are compared here: the source's remark that occurrences of $`A^q` and of $`{A^{-1}}^p` are
+disjoint is not part of this statement. -/
 theorem modEq_of_isStableOccurrence {W A : FreeGroup α} (hA : ¬TauCeti.IsProperPower A)
     {i q j r : ℕ} (h₁ : W.IsStableOccurrence A i q) (h₂ : W.IsStableOccurrence A j r)
     (hij : i ≤ j + (r + 1) * A.toWord.length) (hji : j ≤ i + (q + 1) * A.toWord.length) :
@@ -182,14 +192,14 @@ theorem modEq_of_isStableOccurrence {W A : FreeGroup α} (hA : ¬TauCeti.IsPrope
       (not_exists_eq_flatten_replicate_of_not_isProperPower (by rwa [mk_toWord])) le_rfl hA₁
       (m' := r + 2) (by simp [List.replicate_succ])))
 
-/-- A maximal stable occurrence of a power of `A` in `W` ([IFT], §7.1, p. 92): a stable occurrence
-whose power `A ^ q` is not contained in the power of another stable occurrence. -/
+/-- A maximal stable occurrence of a power of {lean}`A` in {lean}`W` (\[IFT\], §7.1, p. 92): a
+stable occurrence whose power $`A^q` is not contained in the power of another stable occurrence. -/
 def IsMaxStableOccurrence (W A : FreeGroup α) (i q : ℕ) : Prop :=
   W.IsStableOccurrence A i q ∧ ∀ j r, W.IsStableOccurrence A j r → j ≤ i →
     i + q * A.toWord.length ≤ j + r * A.toWord.length → j = i ∧ r = q
 
-/-- A stable occurrence `(i, q)` of a power of `A` is maximal exactly when every stable occurrence
-`(j, r)` whose power `A ^ r` contains the power `A ^ q` is `(i, q)` itself. -/
+/-- A stable occurrence $`(i, q)` of a power of {lean}`A` is maximal exactly when every stable
+occurrence $`(j, r)` whose power $`A^r` contains the power $`A^q` is $`(i, q)` itself. -/
 theorem isMaxStableOccurrence_iff {W A : FreeGroup α} {i q : ℕ} :
     W.IsMaxStableOccurrence A i q ↔ W.IsStableOccurrence A i q ∧ ∀ j r,
       W.IsStableOccurrence A j r → j ≤ i →
@@ -203,19 +213,20 @@ theorem IsMaxStableOccurrence.isStableOccurrence {W A : FreeGroup α} {i q : ℕ
 
 /-! ### Bounds, sizes and ranks -/
 
-/-- The upper `A`-bound `max_A(W)` ([IFT], Definition 33): the largest exponent `q` of a stable
-occurrence of `A ^ q` or of `A⁻¹ ^ q` in `W`, and `0` if there is none (and, as a junk value,
-for `A = 1`, whose stable occurrences have unbounded exponents). The source's exponents carry a
-sign, `A⁻¹ ^ q` counting as `A ^ (-q)`; they are counted here by absolute value. -/
+/-- The upper {lean}`A`-bound $`\max_A(W)` (\[IFT\], Definition 33): the largest exponent $`q` of a
+stable occurrence of $`A^q` or of $`{A^{-1}}^q` in {lean}`W`, and $`0` if there is none (and, as a
+junk value, for $`A = 1`, whose stable occurrences have unbounded exponents). The source's exponents
+carry a sign, $`{A^{-1}}^q` counting as $`A^{-q}`; they are counted here by absolute value. -/
 noncomputable def maxExp (W A : FreeGroup α) : ℕ :=
   sSup {q | ∃ i, W.IsStableOccurrence A i q ∨ W.IsStableOccurrence A⁻¹ i q}
 
-/-- The upper bound counts the powers of `A` and of `A⁻¹` alike. -/
+/-- The upper bound counts the powers of {lean}`A` and of $`A^{-1}` alike. -/
 @[simp]
 theorem maxExp_inv (W A : FreeGroup α) : maxExp W A⁻¹ = maxExp W A := by
   simp only [maxExp, inv_inv, or_comm]
 
-/-- The exponent of a stable occurrence of a power of `A ≠ 1` is at most the upper `A`-bound. -/
+/-- The exponent of a stable occurrence of a power of $`A \ne 1` is at most the upper
+{lean}`A`-bound. -/
 theorem IsStableOccurrence.le_maxExp {W A : FreeGroup α} (hA : A ≠ 1) {i q : ℕ}
     (h : W.IsStableOccurrence A i q) : q ≤ maxExp W A := by
   -- the exponents of stable occurrences of `A` and `A⁻¹` are bounded by the length of `W`
@@ -228,45 +239,48 @@ theorem IsStableOccurrence.le_maxExp {W A : FreeGroup α} (hA : A ≠ 1) {i q : 
   rintro q' ⟨i', h' | h'⟩
   exacts [hbdd _ _ _ hA h', hbdd _ _ _ (inv_ne_one.2 hA) h']
 
-/-- The upper `A`-bound is at most any bound on the exponents of the stable occurrences of the
-powers of `A` and of `A⁻¹`. -/
+/-- The upper {lean}`A`-bound is at most any bound on the exponents of the stable occurrences of the
+powers of {lean}`A` and of $`A^{-1}`. -/
 theorem maxExp_le {W A : FreeGroup α} {r : ℕ}
     (h : ∀ i q, W.IsStableOccurrence A i q ∨ W.IsStableOccurrence A⁻¹ i q → q ≤ r) :
     maxExp W A ≤ r :=
   csSup_le' fun q ⟨i, hq⟩ => h i q hq
 
-/-- A positive upper `A`-bound is attained: it is the exponent of a stable occurrence of a power
-of `A` or of `A⁻¹` in `W`. -/
+/-- A positive upper {lean}`A`-bound is attained: it is the exponent of a stable occurrence of a
+power of {lean}`A` or of $`A^{-1}` in {lean}`W`. -/
 theorem exists_isStableOccurrence_maxExp {W A : FreeGroup α} (h : maxExp W A ≠ 0) :
     ∃ i, W.IsStableOccurrence A i (maxExp W A) ∨ W.IsStableOccurrence A⁻¹ i (maxExp W A) :=
   Nat.sSup_mem (Set.ne_empty_iff_nonempty.1 fun he => h (by simp [maxExp, he]))
     (by_contra fun hb => h (Nat.sSup_of_not_bddAbove hb))
 
-/-- The canonical `N`-large `A`-decomposition of `W` has size `(N, r)` ([IFT], Definition 34, in
-the form used in Definition 38): every maximal stable occurrence of a power of `A` or of `A⁻¹` in
-`W` has exponent at least `N` or at most `r`, so that the words between the `N`-large powers have
-upper `A`-bound at most `r`. The lower bound of Definition 34 is taken to be `N`, the last piece
-of the decomposition is included, and exponents are counted by absolute value. If `A` is not
-cyclically reduced, no power of `A` has a stable occurrence and the condition holds trivially. -/
+/-- The canonical {lean}`N`-large {lean}`A`-decomposition of {lean}`W` has size $`(N, r)` (\[IFT\],
+Definition 34, in the form used in Definition 38): every maximal stable occurrence of a power of
+{lean}`A` or of $`A^{-1}` in {lean}`W` has exponent at least {lean}`N` or at most {lean}`r`, so that
+the words between the {lean}`N`-large powers have upper {lean}`A`-bound at most {lean}`r`. The lower
+bound of Definition 34 is taken to be {lean}`N`, the last piece of the decomposition is included,
+and exponents are counted by absolute value. If {lean}`A` is not cyclically reduced, no power of
+{lean}`A` has a stable occurrence and the condition holds trivially. -/
 def HasLargeSize (W A : FreeGroup α) (N r : ℕ) : Prop :=
   ∀ B ∈ ({A, A⁻¹} : Set (FreeGroup α)), ∀ i q, W.IsMaxStableOccurrence B i q → N ≤ q ∨ q ≤ r
 
-/-- The canonical `N`-large `A`-decomposition of `W` has size `(N, r)` exactly when every maximal
-stable occurrence of a power of `A` or of `A⁻¹` in `W` has exponent at least `N` or at most `r`. -/
+/-- The canonical {lean}`N`-large {lean}`A`-decomposition of {lean}`W` has size $`(N, r)` exactly
+when every maximal stable occurrence of a power of {lean}`A` or of $`A^{-1}` in {lean}`W` has
+exponent at least {lean}`N` or at most {lean}`r`. -/
 theorem hasLargeSize_iff {W A : FreeGroup α} {N r : ℕ} :
     W.HasLargeSize A N r ↔ ∀ i q,
       W.IsMaxStableOccurrence A i q ∨ W.IsMaxStableOccurrence A⁻¹ i q → N ≤ q ∨ q ≤ r := by
   simp only [HasLargeSize, Set.forall_mem_insert, Set.mem_singleton_iff, forall_eq, or_imp,
     forall_and]
 
-/-- The size condition treats the powers of `A` and of `A⁻¹` alike. -/
+/-- The size condition treats the powers of {lean}`A` and of $`A^{-1}` alike. -/
 @[simp]
 theorem hasLargeSize_inv {W A : FreeGroup α} {N r : ℕ} :
     W.HasLargeSize A⁻¹ N r ↔ W.HasLargeSize A N r := by
   simp only [hasLargeSize_iff, inv_inv, or_comm]
 
-/-- If no stable occurrence of a power of `A` or of `A⁻¹` in `W` has exponent above `r`, then the
-canonical `N`-large decomposition has size `(N, r)` for every `N`. -/
+/-- If no stable occurrence of a power of {lean}`A` or of $`A^{-1}` in {lean}`W` has exponent above
+{lean}`r`, then the canonical {lean}`N`-large decomposition has size $`(N, r)` for every {lean}`N`.
+-/
 theorem hasLargeSize_of_maxExp_le {W A : FreeGroup α} {N r : ℕ} (h : maxExp W A ≤ r) :
     W.HasLargeSize A N r := by
   intro B hB i q hmax
@@ -281,26 +295,28 @@ theorem hasLargeSize_of_maxExp_le {W A : FreeGroup α} {N r : ℕ} (h : maxExp W
     · exact (hmax.1.le_maxExp hA).trans h
     · exact (hmax.1.le_maxExp (inv_ne_one.2 hA)).trans ((maxExp_inv W A).trans_le h)
 
-/-- The `N`-large rank of `W` with respect to a list of periods `𝒜 = (A₁, …, A_L)` ([IFT],
-Definitions 34 and 35): the largest index `j ∈ [1, L]` such that `A_j ^ q` or `A_j⁻¹ ^ q` has a
-stable occurrence in `W` for some `q ≥ N`, and `0` if there is none. For `N = 1` this is the
-`𝒜`-rank of `W`. Powers of `A_j⁻¹` count as in the `𝒜`-rank of Definition 34 (Definition 35
-literally mentions only `A_j ^ q`), and an entry `A_j = 1` counts for every `W` as a junk case. -/
+/-- The {lean}`N`-large rank of {lean}`W` with respect to a list of periods
+$`\mathcal{A} = (A_1, \ldots, A_L)` (\[IFT\], Definitions 34 and 35): the largest index
+$`j \in [1, L]` such that $`A_j^q` or $`{A_j^{-1}}^q` has a stable occurrence in {lean}`W` for some
+$`q \ge N`, and $`0` if there is none. For $`N = 1` this is the {lean}`𝒜`-rank of {lean}`W`. Powers
+of $`A_j^{-1}` count as in the {lean}`𝒜`-rank of Definition 34 (Definition 35 literally mentions
+only $`A_j^q`), and an entry $`A_j = 1` counts for every {lean}`W` as a junk case. -/
 noncomputable def largeRank (𝒜 : List (FreeGroup α)) (N : ℕ) (W : FreeGroup α) : ℕ :=
   sSup {j | ∃ (hj : 1 ≤ j ∧ j ≤ 𝒜.length) (i q : ℕ), N ≤ q ∧
     (W.IsStableOccurrence (𝒜[j - 1]'(by omega)) i q ∨
       W.IsStableOccurrence (𝒜[j - 1]'(by omega))⁻¹ i q)}
 
-/-- If `𝒜[j] ^ q` or `𝒜[j]⁻¹ ^ q` has a stable occurrence in `W` for some `q ≥ N`, then the
-`N`-large rank of `W` is at least `j + 1`. -/
+/-- If $`\mathcal{A}[j]^q` or $`\mathcal{A}[j{]^{-1}}^q` has a stable occurrence in {lean}`W` for
+some $`q \ge N`, then the {lean}`N`-large rank of {lean}`W` is at least $`j + 1`. -/
 theorem le_largeRank {𝒜 : List (FreeGroup α)} {N : ℕ} {W : FreeGroup α} {j i q : ℕ}
     (hj : j < 𝒜.length) (hq : N ≤ q)
     (h : W.IsStableOccurrence 𝒜[j] i q ∨ W.IsStableOccurrence 𝒜[j]⁻¹ i q) :
     j + 1 ≤ largeRank 𝒜 N W :=
   le_csSup ⟨𝒜.length, fun _ ⟨hj', _⟩ => hj'.2⟩ ⟨⟨by lia, by lia⟩, i, q, hq, h⟩
 
-/-- The `N`-large rank of `W` is at most `s` if every `j` such that `𝒜[j] ^ q` or `𝒜[j]⁻¹ ^ q`
-has a stable occurrence in `W` for some `q ≥ N` satisfies `j + 1 ≤ s`. -/
+/-- The {lean}`N`-large rank of {lean}`W` is at most {lean}`s` if every $`j` such that
+$`\mathcal{A}[j]^q` or $`\mathcal{A}[j{]^{-1}}^q` has a stable occurrence in {lean}`W` for some
+$`q \ge N` satisfies $`j + 1 \le s`. -/
 theorem largeRank_le {𝒜 : List (FreeGroup α)} {N : ℕ} {W : FreeGroup α} {s : ℕ}
     (h : ∀ (j : ℕ) (hj : j < 𝒜.length) (i q : ℕ), N ≤ q →
       (W.IsStableOccurrence 𝒜[j] i q ∨ W.IsStableOccurrence 𝒜[j]⁻¹ i q) → j + 1 ≤ s) :
@@ -309,13 +325,13 @@ theorem largeRank_le {𝒜 : List (FreeGroup α)} {N : ℕ} {W : FreeGroup α} {
     have := h (j - 1) (by lia) i q hq hs
     lia
 
-/-- The `N`-large rank is at most the length of the list of periods. -/
+/-- The {lean}`N`-large rank is at most the length of the list of periods. -/
 theorem largeRank_le_length (𝒜 : List (FreeGroup α)) (N : ℕ) (W : FreeGroup α) :
     largeRank 𝒜 N W ≤ 𝒜.length :=
   largeRank_le fun _ hj _ _ _ _ => hj
 
-/-- A positive `N`-large rank is attained: if it is `j + 1`, then `𝒜[j] ^ q` or `𝒜[j]⁻¹ ^ q` has a
-stable occurrence in `W` for some `q ≥ N`. -/
+/-- A positive {lean}`N`-large rank is attained: if it is $`j + 1`, then $`\mathcal{A}[j]^q` or
+$`\mathcal{A}[j{]^{-1}}^q` has a stable occurrence in {lean}`W` for some $`q \ge N`. -/
 theorem exists_isStableOccurrence_of_largeRank_eq_add_one {𝒜 : List (FreeGroup α)} {N : ℕ}
     {W : FreeGroup α} {j : ℕ} (h : largeRank 𝒜 N W = j + 1) :
     ∃ (hj : j < 𝒜.length) (i q : ℕ), N ≤ q ∧

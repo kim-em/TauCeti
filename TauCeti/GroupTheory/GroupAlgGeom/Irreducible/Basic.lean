@@ -11,6 +11,8 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Discrimination
 public import Mathlib.Topology.Irreducible
 import Mathlib.Topology.Bases
 
+set_option doc.verso true
+
 /-!
 # Irreducible algebraic sets and discrimination
 

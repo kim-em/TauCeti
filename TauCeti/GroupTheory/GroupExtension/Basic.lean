@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.GroupExtension.Defs
 public import Mathlib.GroupTheory.Index
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic operations on group extensions
@@ -17,30 +20,33 @@ This file provides operations on an existing group extension.
 
 ## Main definitions and results
 
-* `GroupExtension.card_fiber_rightHom`: every fiber of the projection has the cardinality of the
-  kernel term.
-* `GroupExtension.index_range_inl`: the image of the kernel term has index the cardinality of the
-  quotient term.
-* `GroupExtension.relabelKer`: relabels the kernel term of a group extension.
-* `GroupExtension.relabelQuotient`: relabels the quotient term of a group extension.
-* `GroupExtension.relabel`: relabels both the kernel and quotient terms of a group extension.
-* `GroupExtension.relabelEquivOfMulEquiv`: packages compatible multiplicative equivalences on all
-  three terms of two extensions into a `GroupExtension.Equiv` after relabelling.
-* `GroupExtension.Section.monoidHomComp`: transports a section along a homomorphism of extensions
-  over the identity of the quotient group.
-* `GroupExtension.surjective_of_comp_inl_eq`: a homomorphism of extensions over the identity of
-  the quotient group is surjective as soon as it is surjective on the kernel terms.
-* `GroupExtension.InducesAction`: the extension conjugates its kernel by a given action of the
-  quotient group.
-* `GroupExtension.inducesAction_iff_smul_eq_self`: a central extension induces exactly the trivial
-  action, and `GroupExtension.InducesAction.range_inl_le_center_iff`: an extension inducing an
-  action is central exactly when that action is trivial.
-* `MonoidHom.existsUnique_eq_mul_of_comp_eq`: two homomorphisms that agree modulo a central kernel
-  differ by a unique homomorphism to the kernel.
+* {forward}`GroupExtension.card_fiber_rightHom`: every fiber of the projection has the cardinality
+  of the kernel term.
+* {forward}`GroupExtension.index_range_inl`: the image of the kernel term has index the cardinality
+  of the quotient term.
+* {forward}`GroupExtension.relabelKer`: relabels the kernel term of a group extension.
+* {forward}`GroupExtension.relabelQuotient`: relabels the quotient term of a group extension.
+* {forward}`GroupExtension.relabel`: relabels both the kernel and quotient terms of a group
+  extension.
+* {forward}`GroupExtension.relabelEquivOfMulEquiv`: packages compatible multiplicative equivalences
+  on all three terms of two extensions into a {name}`GroupExtension.Equiv` after relabelling.
+* {forward}`GroupExtension.Section.monoidHomComp`: transports a section along a homomorphism of
+  extensions over the identity of the quotient group.
+* {forward}`GroupExtension.surjective_of_comp_inl_eq`: a homomorphism of extensions over the
+  identity of the quotient group is surjective as soon as it is surjective on the kernel terms.
+* {forward}`GroupExtension.InducesAction`: the extension conjugates its kernel by a given action of
+  the quotient group.
+* {forward}`GroupExtension.inducesAction_iff_smul_eq_self`: a central extension induces exactly the
+  trivial action, and {forward}`GroupExtension.InducesAction.range_inl_le_center_iff`: an extension
+  inducing an action is central exactly when that action is trivial.
+* {forward}`MonoidHom.existsUnique_eq_mul_of_comp_eq`: two homomorphisms that agree modulo a central
+  kernel differ by a unique homomorphism to the kernel.
 
-The relabelling and homomorphism constructions are mirrored for additive groups by `to_additive`.
-Central extensions with commutative kernel also admit character twists, a homomorphism
-`GroupExtension.characterTwist : (G →* M) →* MulAut E` preserved by equivalences of extensions.
+The relabelling and homomorphism constructions are mirrored for additive groups by
+{name (full := Mathlib.Tactic.ToAdditive.to_additive)}`to_additive`. Central extensions with
+commutative kernel also admit character twists, a homomorphism
+{forward}`TauCeti.GroupExtension.characterTwist` from the group of homomorphisms $`G \to M` to
+$`\operatorname{MulAut}(E)` preserved by equivalences of extensions.
 -/
 
 public section
@@ -56,7 +62,7 @@ variable {N : Type u} {E : Type v} {G : Type w} [Group N] [Group E] [Group G]
 theorem Splitting.toSection_apply {S : GroupExtension N E G} (s : S.Splitting) (g : G) :
     s.toSection g = s g := (rfl)
 
-/-- Inclusion of the kernel intertwines the specified action with conjugation by `s`. -/
+/-- Inclusion of the kernel intertwines the specified action with conjugation by {lean}`s`. -/
 theorem Splitting.inl_smul {S : GroupExtension N E G} [SMul G N] (s : S.Splitting)
     (hact : ∀ g n, g • n = S.conjAct (s g) n) (g : G) (n : N) :
     S.inl (g • n) = s g * S.inl n * (s g)⁻¹ := by
@@ -97,7 +103,7 @@ def relabelKer (S : GroupExtension N E G) {N' : Type*} [Group N'] (e : N' ≃* N
       ← MonoidHom.range_eq_map, S.range_inl_eq_ker_rightHom]
   rightHom_surjective := S.rightHom_surjective
 
-/-- The inclusion of `S.relabelKer e` is the original inclusion after `e`. -/
+/-- The inclusion of {lean}`S.relabelKer e` is the original inclusion after {lean}`e`. -/
 @[to_additive (attr := simp)
   /-- The inclusion of `S.relabelKer e` is the original inclusion after `e`. -/]
 theorem relabelKer_inl (S : GroupExtension N E G) {N' : Type*} [Group N'] (e : N' ≃* N) :
@@ -176,9 +182,9 @@ theorem _root_.TauCeti.GroupExtension.relabelQuotient_conjAct {S : GroupExtensio
   rw [← GroupExtension.relabelQuotient_inl S e, GroupExtension.inl_conjAct_comm,
     GroupExtension.relabelQuotient_inl, GroupExtension.inl_conjAct_comm]
 
-/-- Compatible multiplicative equivalences `(eN, eE, eG)` between all three terms of two group
-extensions define an equivalence `(S.relabel eN.symm eG).Equiv S'` with fixed kernel `N'` and
-quotient `G'`. -/
+/-- Compatible multiplicative equivalences {lean}`(eN, eE, eG)` between all three terms of two group
+extensions define an equivalence {lean}`(S.relabel eN.symm eG).Equiv S'` with fixed kernel
+{lean}`N'` and quotient {lean}`G'`. -/
 @[to_additive
   /-- Compatible additive equivalences `(eN, eE, eG)` between all three terms of two additive group
   extensions define an equivalence `(S.relabel eN.symm eG).Equiv S'` with fixed kernel `N'` and
@@ -220,10 +226,11 @@ section Hom
 variable {N' : Type*} {E' : Type*} [Group N'] [Group E'] {S : GroupExtension N E G}
   {S' : GroupExtension N' E' G}
 
-/-- Transport a section of an extension along a homomorphism `φ` of extensions over the identity
-of the quotient group: `φ ∘ σ` is a section of the target extension. The kernel terms of the two
-extensions may differ; for an equivalence of extensions with the same kernel this is
-`GroupExtension.Section.equivComp`. -/
+/-- Transport a section of an extension along a homomorphism {lean}`φ` of extensions over the
+identity of the quotient group: $`\varphi \circ \sigma` is a section of the target extension. The
+kernel terms of the two extensions may differ; for an equivalence of extensions with the same kernel
+this is
+{name (scope := "Mathlib.GroupTheory.GroupExtension.Basic")}`GroupExtension.Section.equivComp`. -/
 @[to_additive
   /-- Transport a section of an additive extension along a homomorphism `φ` of extensions over the
   identity of the quotient group: `φ ∘ σ` is a section of the target extension. The kernel terms of
@@ -241,8 +248,8 @@ theorem Section.monoidHomComp_apply (σ : S.Section) (φ : E →* E')
     σ.monoidHomComp φ hright g = φ (σ g) :=
   (rfl)
 
-/-- A homomorphism `φ` of extensions inducing `β` on the quotient groups sends the value of a
-section at `g` to an element lying over `β g`. -/
+/-- A homomorphism {lean}`φ` of extensions inducing {lean}`β` on the quotient groups sends the value
+of a section at {lean}`g` to an element lying over {lean}`β g`. -/
 @[to_additive
   /-- A homomorphism `φ` of additive extensions inducing `β` on the quotient groups sends the value
   of a section at `g` to an element lying over `β g`. -/]
@@ -251,13 +258,13 @@ theorem Section.rightHom_map_section {G' : Type*} [Group G'] {S' : GroupExtensio
     (g : G) : S'.rightHom (φ (σ g)) = β g := by
   rw [← MonoidHom.comp_apply, hright, MonoidHom.comp_apply, Section.rightHom_section]
 
-/-- **A homomorphism of extensions over the identity of the quotient group is surjective as soon
-as its restriction `f` to the kernel terms is.** It meets every fibre of the projection, because
-it covers the identity, and within a fibre it reaches every translate of the kernel, because `f`
-is surjective. -/
+/-- *A homomorphism of extensions over the identity of the quotient group is surjective as soon as
+its restriction {lean}`f` to the kernel terms is.* It meets every fibre of the projection, because
+it covers the identity, and within a fibre it reaches every translate of the kernel, because
+{lean}`f` is surjective. -/
 @[to_additive
-  /-- **A homomorphism of additive extensions over the identity of the quotient group is surjective
-  as soon as its restriction `f` to the kernel terms is.** It meets every fibre of the projection,
+  /-- *A homomorphism of additive extensions over the identity of the quotient group is surjective
+  as soon as its restriction `f` to the kernel terms is.* It meets every fibre of the projection,
   because it covers the identity, and within a fibre it reaches every translate of the kernel,
   because `f` is surjective. -/]
 theorem surjective_of_comp_inl_eq (f : N →* N') (hf : Function.Surjective f) (φ : E →* E')
@@ -280,7 +287,7 @@ section Central
 variable {M : Type*} [CommGroup M] (S : GroupExtension M E G)
   (hcentral : S.inl.range ≤ Subgroup.center E)
 
-/-- Twisting by a character: `χ` acts on `E` by multiplying each element by its character
+/-- Twisting by a character: $`\chi` acts on {lean}`E` by multiplying each element by its character
 value. -/
 def characterTwist : (G →* M) →* MulAut E where
   toFun χ :=
@@ -355,8 +362,8 @@ section InducesAction
 
 variable {M : Type*} [Group M] {S : GroupExtension M E G}
 
-/-- **A central extension acts trivially on its kernel**: conjugation by any element of `E` is the
-identity automorphism of `M`. -/
+/-- *A central extension acts trivially on its kernel*: conjugation by any element of {lean}`E` is
+the identity automorphism of {lean}`M`. -/
 theorem conjAct_eq_one_of_le_center (h : S.inl.range ≤ Subgroup.center E) (e : E) :
     S.conjAct e = 1 := by
   ext m
@@ -371,8 +378,8 @@ theorem conj_inl_of_le_center (h : S.inl.range ≤ Subgroup.center E) (m : M) (e
   mul_inv_eq_of_eq_mul (Subgroup.mem_center_iff.mp (h ⟨m, rfl⟩) e)
 
 variable (S) in
-/-- **An extension whose kernel has no nontrivial automorphism is central**: conjugation by an
-element of `E` is an automorphism of the kernel, hence the identity. This applies in particular to
+/-- *An extension whose kernel has no nontrivial automorphism is central*: conjugation by an element
+of {lean}`E` is an automorphism of the kernel, hence the identity. This applies in particular to
 every extension with a kernel of order two. -/
 theorem range_inl_le_center_of_subsingleton_mulAut [Subsingleton (MulAut M)] :
     S.inl.range ≤ Subgroup.center E := by
@@ -382,9 +389,9 @@ theorem range_inl_le_center_of_subsingleton_mulAut [Subsingleton (MulAut M)] :
     Subsingleton.elim (S.conjAct e) 1, MulAut.one_apply]
 
 variable (S) in
-/-- **An automorphism stabilising a kernel without nontrivial automorphisms fixes it pointwise**:
-if the kernel of an extension has no nontrivial automorphism, then an automorphism of `E` that maps
-the kernel onto itself restricts to the identity on it. This applies in particular to every
+/-- *An automorphism stabilising a kernel without nontrivial automorphisms fixes it pointwise*: if
+the kernel of an extension has no nontrivial automorphism, then an automorphism of {lean}`E` that
+maps the kernel onto itself restricts to the identity on it. This applies in particular to every
 extension with a kernel of order two. -/
 theorem apply_inl_of_subsingleton_mulAut [Subsingleton (MulAut M)] {α : MulAut E}
     (hα : S.inl.range.map (α : E →* E) = S.inl.range) (m : M) : α (S.inl m) = S.inl m := by
@@ -398,15 +405,17 @@ theorem apply_inl_of_subsingleton_mulAut [Subsingleton (MulAut M)] {α : MulAut 
   rw [← h, Subsingleton.elim β 1, MulAut.one_apply]
 
 variable (S) in
-/-- The extension `S` conjugates its kernel by the ambient action of `G` on `M`. When the kernel
-is abelian, this compatibility lets `TauCeti.GroupExtension.factorSet` bundle the factor set of a
-normalized section of `S` as a `TauCeti.FactorSet` for that action. For a central extension it says
-the ambient action is trivial. -/
+/-- The extension {lean}`S` conjugates its kernel by the ambient action of {lean}`G` on {lean}`M`.
+When the kernel is abelian, this compatibility lets
+{name (scope := "TauCeti.GroupTheory.GroupExtension.FactorSetOfSection")}`TauCeti.GroupExtension.factorSet`
+bundle the factor set of a normalized section of {lean}`S` as a
+{name (scope := "TauCeti.GroupTheory.GroupExtension.Of.FactorSet")}`TauCeti.FactorSet` for that
+action. For a central extension it says the ambient action is trivial. -/
 def InducesAction [MulDistribMulAction G M] : Prop :=
   ∀ (e : E) (m : M), S.conjAct e m = S.rightHom e • m
 
-/-- Unfolds `GroupExtension.InducesAction S`: conjugation by each `e : E` acts on the kernel as the
-image `S.rightHom e` does. -/
+/-- Unfolds {lean}`GroupExtension.InducesAction S`: conjugation by each $`e : E` acts on the kernel
+as the image {lean}`S.rightHom` applied to $`e` does. -/
 @[simp]
 theorem inducesAction_iff [MulDistribMulAction G M] :
     InducesAction S ↔ ∀ (e : E) (m : M), S.conjAct e m = S.rightHom e • m :=
@@ -425,18 +434,19 @@ theorem InducesAction.relabel [MulDistribMulAction G M] (hact : InducesAction S)
     MulEquiv.coe_toMonoidHom, hsmul]
   rw [← hact x (eM m), GroupExtension.inl_conjAct_comm]
 
-/-- Relabelling the quotient along `e : G ≃* H` preserves `GroupExtension.InducesAction`, provided
-the action of `H` on `M`, pulled back along `e`, is the action of `G`. This is
-`GroupExtension.InducesAction.relabel` with the identity of the kernel. -/
+/-- Relabelling the quotient along {lean}`e : G ≃* H` preserves
+{name}`GroupExtension.InducesAction`, provided the action of {lean}`H` on {lean}`M`, pulled back
+along {lean}`e`, is the action of {lean}`G`. This is {name}`GroupExtension.InducesAction.relabel`
+with the identity of the kernel. -/
 theorem InducesAction.relabelQuotient [MulDistribMulAction G M]
     (hact : InducesAction S) {H : Type*} [Group H] [MulDistribMulAction H M]
     (e : G ≃* H) (hsmul : ∀ (g : G) (m : M), e g • m = g • m) :
     InducesAction (S.relabelQuotient e) :=
   hact.relabel (MulEquiv.refl M) e hsmul
 
-/-- **A central extension induces exactly the trivial action.** This is the constructor for
-`GroupExtension.InducesAction` in the central case: the hypothesis holds if and only if the
-ambient action of `G` on `M` is trivial. -/
+/-- *A central extension induces exactly the trivial action.* This is the constructor for
+{name}`GroupExtension.InducesAction` in the central case: the hypothesis holds if and only if the
+ambient action of {lean}`G` on {lean}`M` is trivial. -/
 theorem inducesAction_iff_smul_eq_self [MulDistribMulAction G M]
     (h : S.inl.range ≤ Subgroup.center E) :
     InducesAction S ↔ ∀ (g : G) (m : M), g • m = m := by
@@ -447,10 +457,10 @@ theorem inducesAction_iff_smul_eq_self [MulDistribMulAction G M]
   · intro htriv e m
     rw [conjAct_eq_one_of_le_center h e, MulAut.one_apply, htriv]
 
-/-- **An extension inducing the ambient action is central exactly when that action is trivial.**
-Where `GroupExtension.inducesAction_iff_smul_eq_self` assumes centrality and characterizes
-`GroupExtension.InducesAction`, this assumes `GroupExtension.InducesAction` and characterizes
-centrality. -/
+/-- *An extension inducing the ambient action is central exactly when that action is trivial.* Where
+{name}`GroupExtension.inducesAction_iff_smul_eq_self` assumes centrality and characterizes
+{name}`GroupExtension.InducesAction`, this assumes {name}`GroupExtension.InducesAction` and
+characterizes centrality. -/
 theorem InducesAction.range_inl_le_center_iff [MulDistribMulAction G M] (hact : InducesAction S) :
     S.inl.range ≤ Subgroup.center E ↔ ∀ (g : G) (m : M), g • m = m := by
   refine ⟨fun h => (inducesAction_iff_smul_eq_self h).1 hact, fun h => ?_⟩
@@ -458,8 +468,8 @@ theorem InducesAction.range_inl_le_center_iff [MulDistribMulAction G M] (hact : 
   refine Subgroup.mem_center_iff.2 fun e => ?_
   rw [← mul_inv_eq_iff_eq_mul, ← GroupExtension.inl_conjAct_comm, hact e m, h]
 
-/-- When `S` induces the ambient action, conjugating `S.inl m` by the value of a section `σ` at `g`
-gives `S.inl (g • m)`. -/
+/-- When {lean}`S` induces the ambient action, conjugating {lean}`S.inl m` by the value of a section
+{lean}`σ` at {lean}`g` gives {lean}`S.inl (g • m)`. -/
 theorem Section.inl_smul [MulDistribMulAction G M] (σ : S.Section) (hact : InducesAction S)
     (g : G) (m : M) : S.inl (g • m) = σ g * S.inl m * (σ g)⁻¹ := by
   have h := hact (σ g) m
@@ -474,14 +484,14 @@ namespace SemidirectProduct
 
 variable {N G : Type*} [Group N] [Group G] (φ : G →* MulAut N)
 
-/-- Evaluating the canonical splitting `SemidirectProduct.inr_splitting` applies
-`SemidirectProduct.inr`. -/
+/-- Evaluating the canonical splitting {name}`SemidirectProduct.inr_splitting` applies
+{name}`SemidirectProduct.inr`. -/
 @[simp]
 theorem inr_splitting_apply (g : G) : inr_splitting φ g = inr g :=
   (rfl)
 
-/-- The underlying monoid homomorphism of `SemidirectProduct.inr_splitting` is
-`SemidirectProduct.inr`. -/
+/-- The underlying monoid homomorphism of {name}`SemidirectProduct.inr_splitting` is
+{name}`SemidirectProduct.inr`. -/
 @[simp]
 theorem toMonoidHom_inr_splitting : (inr_splitting φ).toMonoidHom = inr :=
   (rfl)
@@ -492,10 +502,11 @@ namespace MonoidHom
 
 variable {M E Q G : Type*} [Group M] [Group E] [Group Q] [Group G]
 
-/-- **Two homomorphisms with the same image modulo a central kernel differ by a unique
-homomorphism to the kernel.** Let `i : M →* E` be injective with central range, and let
-`π : E →* Q` have kernel the range of `i`. If `π ∘ ℓ₁ = π ∘ ℓ₂` for `ℓ₁ ℓ₂ : G →* E`, there is
-exactly one homomorphism `χ : G →* M` with `ℓ₂ g = i (χ g) * ℓ₁ g` for all `g`. -/
+/-- *Two homomorphisms with the same image modulo a central kernel differ by a unique homomorphism
+to the kernel.* Let {lean}`i : M →* E` be injective with central range, and let {lean}`π : E →* Q`
+have kernel the range of {lean}`i`. If $`\pi \circ \mathcal{l}_1 = \pi \circ \mathcal{l}_2` for
+{lean}`ℓ₁ : G →* E` and {lean}`ℓ₂ : G →* E`, there is exactly one homomorphism $`\chi` in
+{lean}`G →* M` with $`\mathcal{l}_2(g) = i(\chi(g)) \cdot \mathcal{l}_1(g)` for all $`g`. -/
 theorem existsUnique_eq_mul_of_comp_eq {i : M →* E} (hi : Function.Injective i)
     (hc : i.range ≤ Subgroup.center E) {π : E →* Q} (hker : π.ker = i.range)
     {ℓ₁ ℓ₂ : G →* E} (h : π.comp ℓ₁ = π.comp ℓ₂) :

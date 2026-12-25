@@ -12,58 +12,73 @@ public import TauCeti.GroupTheory.DoubleCoset.Orbits
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.Algebra.GroupAction.CosetRepresentation
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit weights of a subgroup relative to a subset
 
-Let a group `G` act on `α`, let `Γ ≤ G` be a subgroup and `Y ⊆ α` a subset. For `v : α` the
-elements `g : G` with `g • v ∈ Y` form a union of right cosets `Γ g` when `Y` is `Γ`-stable. The
-*orbit weight* `Γ.orbitWeight Y v` counts the right cosets `Γ g` that contain such an element, and
-the *orbit count* `Γ.orbitCount Y v` counts the `Γ`-orbits in `G • v ∩ Y`.
+Let a group $`G` act on $`\alpha`, let $`\Gamma \le G` be a subgroup and $`Y \subseteq \alpha` a
+subset. For $`v : \alpha` the elements $`g : G` with $`g \cdot v \in Y` form a union of right cosets
+$`\Gamma g` when $`Y` is $`\Gamma`-stable. The _orbit weight_
+$`\operatorname{orbitWeight}_\Gamma(Y, v)` counts the right cosets $`\Gamma g` that contain such an
+element, and the _orbit count_ $`\operatorname{orbitCount}_\Gamma(Y, v)` counts the $`\Gamma`-orbits
+in $`G \cdot v \cap Y`.
 
-In the arithmetic of binary quartic forms, `G = PGL₂(ℚ)`, `Γ = PGL₂(ℤ)` and `Y` is the set of
-integral forms; the orbit weight of an integral form `f` is then the number `m(f)` of
-`PGL₂(ℤ)`-cosets of rational transformations keeping `f` integral, by which the integral orbits
-are weighted when Selmer elements are counted as integral orbits (Bhargava–Shankar, §3.2). The
-same construction with `PGL₂(ℚ_p)` and `PGL₂(ℤ_p)` gives the local weight `m_p(f)`.
+In the arithmetic of binary quartic forms, $`G = \operatorname{PGL}_2(\mathbb{Q})`,
+$`\Gamma = \operatorname{PGL}_2(\mathbb{Z})` and $`Y` is the set of integral forms; the orbit weight
+of an integral form $`f` is then the number $`m(f)` of $`\operatorname{PGL}_2(\mathbb{Z})`-cosets of
+rational transformations keeping $`f` integral, by which the integral orbits are weighted when
+Selmer elements are counted as integral orbits (Bhargava–Shankar, §3.2). The same construction with
+$`\operatorname{PGL}_2(\mathbb{Q}_p)` and $`\operatorname{PGL}_2(\mathbb{Z}_p)` gives the local
+weight $`m_p(f)`.
 
-The orbit map `g ↦ g • v` induces a map from the counted cosets onto the counted orbits, whose
-fibre over the orbit of `x` has `[stabilizer G x : Γ ⊓ stabilizer G x]` elements. Hence, when
-finitely many cosets are counted, the orbit weight is the sum of these relative indices over the
-orbits, which is the stabilizer-sum description `Σ #Stab_G(x) / #Stab_Γ(x)` of the source when the
+The orbit map $`g \mapsto g \cdot v` induces a map from the counted cosets onto the counted orbits,
+whose fibre over the orbit of $`x` has
+$`[\operatorname{stabilizer}(G, x) : \Gamma \sqcap \operatorname{stabilizer}(G, x)]` elements.
+Hence, when finitely many cosets are counted, the orbit weight is the sum of these relative indices
+over the orbits, which is the stabilizer-sum description
+$`\sum \#\operatorname{Stab}_G(x) / \#\operatorname{Stab}_\Gamma(x)` of the source when the
 stabilizers are finite.
 
 ## Main definitions
 
-* `Subgroup.orbitWeightCosets`: the right cosets `Γ g` with `g • v ∈ Y`.
-* `Subgroup.orbitWeight`: their number `w_{Γ,Y}(v)` (zero when there are infinitely many).
-* `Subgroup.orbitCountClasses`: the `Γ`-orbits of points of `G • v ∩ Y`.
-* `Subgroup.orbitCount`: their number `n_{Γ,Y}(v)` (zero when there are infinitely many).
+* {forward}`Subgroup.orbitWeightCosets`: the right cosets $`\Gamma g` with $`g \cdot v \in Y`.
+* {forward}`Subgroup.orbitWeight`: their number $`w_{\Gamma,Y}(v)` (zero when there are infinitely
+  many).
+* {forward}`Subgroup.orbitCountClasses`: the $`\Gamma`-orbits of points of $`G \cdot v \cap Y`.
+* {forward}`Subgroup.orbitCount`: their number $`n_{\Gamma,Y}(v)` (zero when there are infinitely
+  many).
 
 ## Main statements
 
-* `Subgroup.orbitWeight_smul`: the orbit weight is constant on `G`-orbits.
-* `Subgroup.orbitWeight_eq_one_iff`, `Subgroup.orbitWeight_top`: the weight of a point of `Y` is
-  one exactly when only elements of `Γ` keep it in `Y`, for instance when `Γ = G`.
-* `Subgroup.orbitWeight_eq_relIndex`: if `Y` meets the orbit of `v` and the points of `Y` in that
-  orbit lie in the `Γ`-orbit of `v`, the orbit weight is the relative index
-  `Γ.relIndex (stabilizer G v)`.
-* `Subgroup.orbitWeight_eq_finsum_relIndex`: when finitely many cosets are counted, the orbit
-  weight is the sum over the counted orbits of the relative indices `Γ.relIndex (stabilizer G x)`.
-* `Subgroup.orbitCount_le_orbitWeight`,
-  `Subgroup.orbitWeight_le_card_stabilizer_mul_orbitCount`: `n ≤ w ≤ #Stab_G(v) · n`, the first
-  inequality when finitely many cosets are counted and the second when `stabilizer G v` is finite.
-* `Subgroup.orbitWeight_eq_orbitCount_iff`: when finitely many cosets are counted, `w = n` exactly
-  when `Γ` contains the full stabilizer of every point of `G • v ∩ Y`.
+* {forward}`Subgroup.orbitWeight_smul`: the orbit weight is constant on $`G`-orbits.
+* {forward}`Subgroup.orbitWeight_eq_one_iff`, {forward}`Subgroup.orbitWeight_top`: the weight of a
+  point of $`Y` is one exactly when only elements of $`\Gamma` keep it in $`Y`, for instance when
+  $`\Gamma = G`.
+* {forward}`Subgroup.orbitWeight_eq_relIndex`: if $`Y` meets the orbit of $`v` and the points of
+  $`Y` in that orbit lie in the $`\Gamma`-orbit of $`v`, the orbit weight is the relative index
+  $`\operatorname{relIndex}(\Gamma, \operatorname{stabilizer}(G, v))`.
+* {forward}`Subgroup.orbitWeight_eq_finsum_relIndex`: when finitely many cosets are counted, the
+  orbit weight is the sum over the counted orbits of the relative indices
+  $`\operatorname{relIndex}(\Gamma, \operatorname{stabilizer}(G, x))`.
+* {forward}`Subgroup.orbitCount_le_orbitWeight`,
+  {forward}`Subgroup.orbitWeight_le_card_stabilizer_mul_orbitCount`:
+  $`n \le w \le \#\operatorname{Stab}_G(v) \cdot n`, the first inequality when finitely many cosets
+  are counted and the second when $`\operatorname{stabilizer}(G, v)` is finite.
+* {forward}`Subgroup.orbitWeight_eq_orbitCount_iff`: when finitely many cosets are counted, $`w = n`
+  exactly when $`\Gamma` contains the full stabilizer of every point of $`G \cdot v \cap Y`.
 
 ## Implementation notes
 
-Right cosets are the classes of `QuotientGroup.rightRel Γ`. Both counts are `Set.ncard`s, so an
-infinite set of cosets or orbits has count zero, following `Nat.card`. No stability of `Y` under
-`Γ` is assumed in the definitions: a coset is counted when one of its elements keeps `v` in `Y`.
+Right cosets are the classes of $`\operatorname{rightRel}(\Gamma)`. Both counts are
+{name}`Set.ncard`s, so an infinite set of cosets or orbits has count zero, following
+{name}`Nat.card`. No stability of $`Y` under $`\Gamma` is assumed in the definitions: a coset is
+counted when one of its elements keeps $`v` in $`Y`.
 
-The map from counted cosets to counted orbits is `Subgroup.orbitOfRightCoset`, whose fibres are
-counted by `Subgroup.ncard_fiber_orbitOfRightCoset_eq_relIndex`.
+The map from counted cosets to counted orbits is {name}`Subgroup.orbitOfRightCoset`, whose fibres
+are counted by {name}`Subgroup.ncard_fiber_orbitOfRightCoset_eq_relIndex`.
 
 ## References
 
@@ -84,22 +99,22 @@ section Defs
 
 variable (Γ : Subgroup G) (Y : Set α) (v : α)
 
-/-- The right cosets `Γ g` containing an element `g` with `g • v ∈ Y`: the image in `Γ \ G` of
-`{g | g • v ∈ Y}`. -/
+/-- The right cosets $`\Gamma g` containing an element $`g` with $`g \cdot v \in Y`: the image in
+$`\Gamma \backslash G` of {lean}`{g : G | g • v ∈ Y}`. -/
 def orbitWeightCosets : Set (Quotient (rightRel Γ)) :=
   Quotient.mk (rightRel Γ) '' {g : G | g • v ∈ Y}
 
-/-- The orbit weight `w_{Γ,Y}(v)`: the number of right cosets `Γ g` with `g • v ∈ Y`, and zero
-when there are infinitely many. -/
+/-- The orbit weight $`w_{\Gamma,Y}(v)`: the number of right cosets $`\Gamma g` with
+$`g \cdot v \in Y`, and zero when there are infinitely many. -/
 noncomputable def orbitWeight : ℕ :=
   (Γ.orbitWeightCosets Y v).ncard
 
-/-- The `Γ`-orbits of the points of `G • v` that lie in `Y`. -/
+/-- The {lean}`Γ`-orbits of the points of $`G \cdot v` that lie in {lean}`Y`. -/
 def orbitCountClasses : Set (orbitRel.Quotient Γ α) :=
   Quotient.mk (orbitRel Γ α) '' (orbit G v ∩ Y)
 
-/-- The orbit count `n_{Γ,Y}(v)`: the number of `Γ`-orbits of points of `G • v ∩ Y`, and zero
-when there are infinitely many. -/
+/-- The orbit count $`n_{\Gamma,Y}(v)`: the number of {lean}`Γ`-orbits of points of
+$`G \cdot v \cap Y`, and zero when there are infinitely many. -/
 noncomputable def orbitCount : ℕ :=
   (Γ.orbitCountClasses Y v).ncard
 
@@ -107,13 +122,13 @@ end Defs
 
 variable {Γ : Subgroup G} {Y : Set α} {v : α}
 
-/-- A coset is counted when one of its elements keeps `v` in `Y`. -/
+/-- A coset is counted when one of its elements keeps {lean}`v` in {lean}`Y`. -/
 @[simp]
 theorem mem_orbitWeightCosets {c : Quotient (rightRel Γ)} :
     c ∈ Γ.orbitWeightCosets Y v ↔ ∃ g : G, g • v ∈ Y ∧ Quotient.mk (rightRel Γ) g = c :=
   Iff.rfl
 
-/-- An orbit is counted when it contains a point of `G • v ∩ Y`. -/
+/-- An orbit is counted when it contains a point of $`G \cdot v \cap Y`. -/
 @[simp]
 theorem mem_orbitCountClasses {o : orbitRel.Quotient Γ α} :
     o ∈ Γ.orbitCountClasses Y v ↔
@@ -128,7 +143,8 @@ theorem orbitWeight_def : Γ.orbitWeight Y v = (Γ.orbitWeightCosets Y v).ncard 
 theorem orbitCount_def : Γ.orbitCount Y v = (Γ.orbitCountClasses Y v).ncard :=
   (rfl)
 
-/-- When `Y` is `Γ`-stable, the coset of `g` is counted exactly when `g • v ∈ Y`. -/
+/-- When {lean}`Y` is {lean}`Γ`-stable, the coset of {lean}`g` is counted exactly when
+$`g \cdot v \in Y`. -/
 theorem mk_mem_orbitWeightCosets_iff (hY : ∀ γ ∈ Γ, ∀ y ∈ Y, γ • y ∈ Y) {g : G} :
     Quotient.mk (rightRel Γ) g ∈ Γ.orbitWeightCosets Y v ↔ g • v ∈ Y := by
   refine ⟨?_, fun hg ↦ ⟨g, hg, rfl⟩⟩
@@ -138,8 +154,8 @@ theorem mk_mem_orbitWeightCosets_iff (hY : ∀ γ ∈ Γ, ∀ y ∈ Y, γ • y 
 
 /-! ### Invariance and normalisation -/
 
-/-- The orbit weight is constant on `G`-orbits: right multiplication by `g` carries the cosets
-counted at `g • v` onto those counted at `v`. -/
+/-- The orbit weight is constant on {lean}`G`-orbits: right multiplication by {lean}`g` carries the
+cosets counted at $`g \cdot v` onto those counted at {lean}`v`. -/
 @[simp]
 theorem orbitWeight_smul (g : G) : Γ.orbitWeight Y (g • v) = Γ.orbitWeight Y v := by
   have himage : Γ.rightCosetPerm g '' Γ.orbitWeightCosets Y (g • v) =
@@ -155,23 +171,23 @@ theorem orbitWeight_smul (g : G) : Γ.orbitWeight Y (g • v) = Γ.orbitWeight Y
   rw [orbitWeight_def, orbitWeight_def, ← himage,
     Set.ncard_image_of_injective _ (Γ.rightCosetPerm g).injective]
 
-/-- The orbit count is constant on `G`-orbits. -/
+/-- The orbit count is constant on {lean}`G`-orbits. -/
 @[simp]
 theorem orbitCount_smul (g : G) : Γ.orbitCount Y (g • v) = Γ.orbitCount Y v := by
   simp only [orbitCount_def, orbitCountClasses, orbit_smul]
 
-/-- The coset of the identity is counted at every point of `Y`. -/
+/-- The coset of the identity is counted at every point of {lean}`Y`. -/
 theorem mk_one_mem_orbitWeightCosets (hv : v ∈ Y) :
     Quotient.mk (rightRel Γ) 1 ∈ Γ.orbitWeightCosets Y v :=
   ⟨1, by simpa using hv, rfl⟩
 
-/-- The orbit weight of a point of `Y` is positive when finitely many cosets are counted. -/
+/-- The orbit weight of a point of {lean}`Y` is positive when finitely many cosets are counted. -/
 theorem orbitWeight_pos (hv : v ∈ Y) (hW : (Γ.orbitWeightCosets Y v).Finite) :
     0 < Γ.orbitWeight Y v :=
   (Set.ncard_pos hW).mpr ⟨_, mk_one_mem_orbitWeightCosets hv⟩
 
-/-- The orbit weight of a point of `Y` is one exactly when every element of `G` keeping it in `Y`
-lies in `Γ`. -/
+/-- The orbit weight of a point of {lean}`Y` is one exactly when every element of {lean}`G` keeping
+it in {lean}`Y` lies in {lean}`Γ`. -/
 theorem orbitWeight_eq_one_iff (hv : v ∈ Y) :
     Γ.orbitWeight Y v = 1 ↔ {g : G | g • v ∈ Y} ⊆ Γ := by
   have hmk : ∀ g : G, Quotient.mk (rightRel Γ) g = Quotient.mk (rightRel Γ) 1 ↔ g ∈ Γ :=
@@ -190,22 +206,22 @@ theorem orbitWeight_eq_one_iff (hv : v ∈ Y) :
     rintro _ ⟨g, hg, rfl⟩
     exact (hmk g).mpr (hS hg)
 
-/-- When `Y` is `Γ`-stable, the orbit weight of a point of `Y` is one exactly when the elements of
-`G` keeping it in `Y` are exactly the elements of `Γ`. -/
+/-- When {lean}`Y` is {lean}`Γ`-stable, the orbit weight of a point of {lean}`Y` is one exactly when
+the elements of {lean}`G` keeping it in {lean}`Y` are exactly the elements of {lean}`Γ`. -/
 theorem orbitWeight_eq_one_iff_eq (hY : ∀ γ ∈ Γ, ∀ y ∈ Y, γ • y ∈ Y) (hv : v ∈ Y) :
     Γ.orbitWeight Y v = 1 ↔ {g : G | g • v ∈ Y} = Γ := by
   rw [orbitWeight_eq_one_iff hv]
   exact ⟨fun h ↦ h.antisymm fun γ hγ ↦ hY γ hγ v hv, fun h ↦ h.le⟩
 
-/-- For `Γ = G` the orbit weight of every point of `Y` is one. -/
+/-- For $`\Gamma = G` the orbit weight of every point of {lean}`Y` is one. -/
 @[simp]
 theorem orbitWeight_top (hv : v ∈ Y) : (⊤ : Subgroup G).orbitWeight Y v = 1 :=
   (orbitWeight_eq_one_iff hv).mpr fun g _ ↦ mem_top g
 
 /-! ### The orbit map on cosets -/
 
-/-- The counted cosets are the preimage of the counted orbits: a coset whose orbit meets `Y` has
-an element keeping `v` in `Y`. -/
+/-- The counted cosets are the preimage of the counted orbits: a coset whose orbit meets {lean}`Y`
+has an element keeping {lean}`v` in {lean}`Y`. -/
 theorem orbitWeightCosets_eq_preimage :
     Γ.orbitWeightCosets Y v = Γ.orbitOfRightCoset v ⁻¹' Γ.orbitCountClasses Y v := by
   ext c
@@ -229,7 +245,7 @@ theorem orbitCountClasses_eq_image :
   rintro _ ⟨x, ⟨⟨g, rfl⟩, -⟩, rfl⟩
   exact ⟨Quotient.mk _ g, orbitOfRightCoset_mk g⟩
 
-/-- A point whose orbit is counted lies in `G • v`. -/
+/-- A point whose orbit is counted lies in $`G \cdot v`. -/
 theorem mem_orbit_of_mk_mem_orbitCountClasses {y : α}
     (hy : Quotient.mk (orbitRel Γ α) y ∈ Γ.orbitCountClasses Y v) : y ∈ orbit G v := by
   obtain ⟨x, hxv, -, hxy⟩ := mem_orbitCountClasses.mp hy
@@ -237,7 +253,8 @@ theorem mem_orbit_of_mk_mem_orbitCountClasses {y : α}
   rw [← orbit_eq_iff.mpr hxv, ← hγ, Subgroup.smul_def]
   exact mem_orbit x (γ : G)
 
-/-- When `Y` is `Γ`-stable, the orbit of `y` is counted exactly when `y ∈ G • v ∩ Y`. -/
+/-- When {lean}`Y` is {lean}`Γ`-stable, the orbit of {lean}`y` is counted exactly when
+$`y \in G \cdot v \cap Y`. -/
 theorem mk_mem_orbitCountClasses_iff (hY : ∀ γ ∈ Γ, ∀ y ∈ Y, γ • y ∈ Y) {y : α} :
     Quotient.mk (orbitRel Γ α) y ∈ Γ.orbitCountClasses Y v ↔ y ∈ orbit G v ∧ y ∈ Y := by
   refine ⟨fun hy ↦ ⟨mem_orbit_of_mk_mem_orbitCountClasses hy, ?_⟩,
@@ -262,11 +279,12 @@ theorem finite_orbitCountClasses (hW : (Γ.orbitWeightCosets Y v).Finite) :
 
 /-! ### The stabilizer sum -/
 
-/-- **The orbit weight of one counted orbit.** If `Y` meets the `G`-orbit of `v`, and the points
-of `Y` in that orbit lie in the `Γ`-orbit of `v`, the cosets counted by the orbit weight are the
-fibre of `Subgroup.orbitOfRightCoset` over the orbit of `v`. The weight is therefore the relative
-index `Γ.relIndex (stabilizer G v)`. The fibre may be infinite: `Set.ncard` and `Nat.card` both
-send an infinite set to zero, so the equality needs no finiteness hypothesis. -/
+/-- *The orbit weight of one counted orbit.* If {lean}`Y` meets the {lean}`G`-orbit of {lean}`v`,
+and the points of {lean}`Y` in that orbit lie in the {lean}`Γ`-orbit of {lean}`v`, the cosets
+counted by the orbit weight are the fibre of {name}`Subgroup.orbitOfRightCoset` over the orbit of
+{lean}`v`. The weight is therefore the relative index {lean}`Γ.relIndex (stabilizer G v)`. The fibre
+may be infinite: {name}`Set.ncard` and {name}`Nat.card` both send an infinite set to zero, so the
+equality needs no finiteness hypothesis. -/
 theorem orbitWeight_eq_relIndex (hY : (Y ∩ orbit G v).Nonempty)
     (hYΓ : Y ∩ orbit G v ⊆ orbit Γ v) :
     Γ.orbitWeight Y v = Γ.relIndex (stabilizer G v) := by
@@ -282,10 +300,11 @@ theorem orbitWeight_eq_relIndex (hY : (Y ∩ orbit G v).Nonempty)
   rw [orbitWeight_def, orbitWeightCosets_eq_preimage, hclasses,
     ncard_fiber_orbitOfRightCoset_eq_relIndex (mem_orbit_self v)]
 
-/-- **The orbit weight as a stabilizer sum.** If finitely many cosets are counted, the orbit
-weight is the sum, over the `Γ`-orbits of `G • v ∩ Y`, of the relative index of `Γ` in the
-stabilizer of a representative `σ o` of the orbit `o`. When the stabilizers are finite, each
-term is `#Stab_G(σ o) / #Stab_Γ(σ o)` by `Subgroup.relIndex_mul_card`. -/
+/-- *The orbit weight as a stabilizer sum.* If finitely many cosets are counted, the orbit weight is
+the sum, over the {lean}`Γ`-orbits of $`G \cdot v \cap Y`, of the relative index of {lean}`Γ` in the
+stabilizer of a representative $`\sigma o` of the orbit $`o`. When the stabilizers are finite, each
+term is $`\#\operatorname{Stab}_G(\sigma o) / \#\operatorname{Stab}_\Gamma(\sigma o)` by
+{name}`Subgroup.relIndex_mul_card`. -/
 theorem orbitWeight_eq_finsum_relIndex (hW : (Γ.orbitWeightCosets Y v).Finite)
     {σ : orbitRel.Quotient Γ α → α} (hσ : Function.LeftInverse (Quotient.mk _) σ) :
     Γ.orbitWeight Y v =
@@ -303,16 +322,16 @@ theorem orbitWeight_eq_finsum_relIndex (hW : (Γ.orbitWeightCosets Y v).Finite)
       (Set.pairwiseDisjoint_fiber _ _)]
   exact finsum_mem_congr rfl hfib
 
-/-- **The orbit count is at most the orbit weight**, when finitely many cosets are counted: the
+/-- *The orbit count is at most the orbit weight*, when finitely many cosets are counted: the
 orbit map carries the counted cosets onto the counted orbits. -/
 theorem orbitCount_le_orbitWeight (hW : (Γ.orbitWeightCosets Y v).Finite) :
     Γ.orbitCount Y v ≤ Γ.orbitWeight Y v := by
   rw [orbitCount_def, orbitWeight_def, orbitCountClasses_eq_image]
   exact Set.ncard_image_le hW
 
-/-- **The orbit weight is at most `#Stab_G(v)` times the orbit count**, when the stabilizer of `v`
-is finite: each relative index in the stabilizer sum is at most the order of a stabilizer of a
-point of `G • v`, which is the order of `stabilizer G v`. -/
+/-- *The orbit weight is at most $`\#\operatorname{Stab}_G(v)` times the orbit count*, when the
+stabilizer of {lean}`v` is finite: each relative index in the stabilizer sum is at most the order of
+a stabilizer of a point of $`G \cdot v`, which is the order of {lean}`stabilizer G v`. -/
 theorem orbitWeight_le_card_stabilizer_mul_orbitCount [Finite (stabilizer G v)] :
     Γ.orbitWeight Y v ≤ Nat.card (stabilizer G v) * Γ.orbitCount Y v := by
   by_cases hW : (Γ.orbitWeightCosets Y v).Finite
@@ -331,8 +350,9 @@ theorem orbitWeight_le_card_stabilizer_mul_orbitCount [Finite (stabilizer G v)] 
     exact Finset.sum_le_card_nsmul _ _ _ fun o ho ↦ hle o (hN.mem_toFinset.mp ho)
   · simp [orbitWeight_def, Set.Infinite.ncard hW]
 
-/-- The orbit map is injective on the counted cosets exactly when `Γ` contains the stabilizer of
-every point of `G • v ∩ Y`, that is, when every fibre over a counted orbit is a single coset. -/
+/-- The orbit map is injective on the counted cosets exactly when {lean}`Γ` contains the stabilizer
+of every point of $`G \cdot v \cap Y`, that is, when every fibre over a counted orbit is a single
+coset. -/
 private theorem injOn_orbitOfRightCoset_iff :
     Set.InjOn (Γ.orbitOfRightCoset v) (Γ.orbitWeightCosets Y v) ↔
       ∀ x ∈ orbit G v, x ∈ Y → stabilizer G x ≤ Γ := by
@@ -360,24 +380,26 @@ private theorem injOn_orbitOfRightCoset_iff :
     rw [he] at hce hde
     exact hce.trans hde.symm
 
-/-- **The orbit weight equals the orbit count** when `Γ` contains the stabilizer of every point of
-`G • v ∩ Y`: then each fibre of the orbit map over a counted orbit is a single coset. No finiteness
-is needed, as the orbit map is then a bijection from the counted cosets onto the counted orbits. -/
+/-- *The orbit weight equals the orbit count* when {lean}`Γ` contains the stabilizer of every point
+of $`G \cdot v \cap Y`: then each fibre of the orbit map over a counted orbit is a single coset. No
+finiteness is needed, as the orbit map is then a bijection from the counted cosets onto the counted
+orbits. -/
 theorem orbitWeight_eq_orbitCount (h : ∀ x ∈ orbit G v, x ∈ Y → stabilizer G x ≤ Γ) :
     Γ.orbitWeight Y v = Γ.orbitCount Y v := by
   rw [orbitCount_def, orbitWeight_def, orbitCountClasses_eq_image,
     (injOn_orbitOfRightCoset_iff.mpr h).ncard_image]
 
-/-- **Equality of orbit weight and orbit count.** When finitely many cosets are counted, the orbit
-weight equals the orbit count exactly when `Γ` contains the stabilizer of every point of
-`G • v ∩ Y`, that is, when `Stab_Γ(x) = Stab_G(x)` for all such `x`. -/
+/-- *Equality of orbit weight and orbit count.* When finitely many cosets are counted, the orbit
+weight equals the orbit count exactly when {lean}`Γ` contains the stabilizer of every point of
+$`G \cdot v \cap Y`, that is, when $`\operatorname{Stab}_{\Gamma}(x) = \operatorname{Stab}_G(x)` for
+all such $`x`. -/
 theorem orbitWeight_eq_orbitCount_iff (hW : (Γ.orbitWeightCosets Y v).Finite) :
     Γ.orbitWeight Y v = Γ.orbitCount Y v ↔ ∀ x ∈ orbit G v, x ∈ Y → stabilizer G x ≤ Γ := by
   refine ⟨fun h ↦ injOn_orbitOfRightCoset_iff.mp (Set.injOn_of_ncard_image_eq ?_ hW),
     orbitWeight_eq_orbitCount⟩
   rw [← orbitCountClasses_eq_image, ← orbitCount_def, ← orbitWeight_def, h]
 
-/-- The orbit weight equals the orbit count when `G` acts freely at `v`. -/
+/-- The orbit weight equals the orbit count when {lean}`G` acts freely at {lean}`v`. -/
 theorem orbitWeight_eq_orbitCount_of_stabilizer_eq_bot (hv : stabilizer G v = ⊥) :
     Γ.orbitWeight Y v = Γ.orbitCount Y v := by
   refine orbitWeight_eq_orbitCount fun x hx _ ↦ ?_

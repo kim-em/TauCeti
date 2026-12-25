@@ -11,83 +11,88 @@ public import Mathlib.Topology.MetricSpace.BundledFun
 public import TauCeti.Algebra.Order.Group.IntervalIsometry
 import Mathlib.Algebra.Order.Interval.Set.Monoid
 import TauCeti.Algebra.Order.Interval.Set.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Λ`-metric spaces and `Λ`-trees
+# $`\Lambda`-metric spaces and $`\Lambda`-trees
 
-Let `Λ` be a linearly ordered abelian group. A `Λ`-metric on a type `X` is a function
-`d : X → X → Λ` satisfying the axioms of a metric, with values in `Λ` instead of `ℝ`. A *segment*
-from `x` to `y` is the image of an isometric embedding of the interval `[0, d x y]` of `Λ` into
-`X` sending `0` to `x` and `d x y` to `y`; the space is *geodesic* when any two points are joined
-by a segment. A *`Λ`-tree* is a nonempty geodesic `Λ`-metric space in which
+Let $`\Lambda` be a linearly ordered abelian group. A $`\Lambda`-metric on a type $`X` is a function
+$`d : X \to X \to \Lambda` satisfying the axioms of a metric, with values in $`\Lambda` instead of
+$`\mathbb{R}`. A _segment_ from $`x` to $`y` is the image of an isometric embedding of the interval
+$`[0, d(x, y)]` of $`\Lambda` into $`X` sending $`0` to $`x` and $`d(x, y)` to $`y`; the space is
+_geodesic_ when any two points are joined by a segment. A _$`\Lambda`-tree_ is a nonempty geodesic
+$`\Lambda`-metric space in which
 
 * (T2) two segments meeting in a single point, which is an endpoint of both, have a segment as
   their union, and
 * (T3) two segments with a common endpoint intersect in a segment.
 
-For `Λ = ℤ` these are the vertex sets of simplicial trees with their path metric, and for
-`Λ = ℝ` they are the `ℝ`-trees. Groups acting freely on `Λ`-trees are exactly the groups with a
-free Lyndon length function with values in `Λ` (Chiswell), which is how `Λ`-trees enter the
-study of limit groups: a finitely generated fully residually free group acts freely on a
-`ℤⁿ`-tree.
+For $`\Lambda = \mathbb{Z}` these are the vertex sets of simplicial trees with their path metric,
+and for $`\Lambda = \mathbb{R}` they are the $`\mathbb{R}`-trees. Groups acting freely on
+$`\Lambda`-trees are exactly the groups with a free Lyndon length function with values in $`\Lambda`
+(Chiswell), which is how $`\Lambda`-trees enter the study of limit groups: a finitely generated
+fully residually free group acts freely on a $`\mathbb{Z}^n`-tree.
 
-Measuring the distance from `x` identifies a segment from `x` to `y` isometrically with the
-interval `[0, d x y]`, so the part of a segment between two of its points is again a segment. We
-prove that segments in a `Λ`-tree are unique, hence convex, that `Λ` itself, with the metric
-`|a - b|`, is a `Λ`-tree whose segments are its closed intervals, and that a one-point space is a
-`Λ`-tree. An injective map `f : Y → X` induces the `Λ`-metric `d (f x) (f y)` on `Y`, whose
-segments are the sets with image a segment of `X`; when `X` is a `Λ`-tree it makes `Y` a `Λ`-tree
-exactly when `Y` is nonempty and the range of `f` contains the segment between any two of its
-points. In particular the subsets of `Λ` which are `Λ`-trees are the nonempty order-connected
-(convex) ones. The vertex set of a cycle of length four, with its path metric, is a geodesic
-`ℤ`-metric space which is not a `ℤ`-tree, so geodesicity alone does not make a `Λ`-metric space a
-`Λ`-tree.
+Measuring the distance from $`x` identifies a segment from $`x` to $`y` isometrically with the
+interval $`[0, d(x, y)]`, so the part of a segment between two of its points is again a segment. We
+prove that segments in a $`\Lambda`-tree are unique, hence convex, that $`\Lambda` itself, with the
+metric $`|a - b|`, is a $`\Lambda`-tree whose segments are its closed intervals, and that a
+one-point space is a $`\Lambda`-tree. An injective map $`f : Y \to X` induces the $`\Lambda`-metric
+$`d(f(x), f(y))` on $`Y`, whose segments are the sets with image a segment of $`X`; when $`X` is a
+$`\Lambda`-tree it makes $`Y` a $`\Lambda`-tree exactly when $`Y` is nonempty and the range of $`f`
+contains the segment between any two of its points. In particular the subsets of $`\Lambda` which
+are $`\Lambda`-trees are the nonempty order-connected (convex) ones. The vertex set of a cycle of
+length four, with its path metric, is a geodesic $`\mathbb{Z}`-metric space which is not a
+$`\mathbb{Z}`-tree, so geodesicity alone does not make a $`\Lambda`-metric space a $`\Lambda`-tree.
 
 ## Main definitions
 
-* `TauCeti.LambdaMetric Λ X`: a `Λ`-valued metric on `X`.
-* `TauCeti.LambdaMetric.self Λ`: the metric `|a - b|` on `Λ`.
-* `TauCeti.LambdaMetric.comap d f hf`: the `Λ`-metric induced on `Y` by an injective map
-  `f : Y → X`.
-* `TauCeti.LambdaMetric.IsIsometricAction d G`: `G` acts on `X` by isometries of `d`.
-* `TauCeti.LambdaMetric.IsSegment d σ x y`: `σ` is a segment from `x` to `y`.
-* `TauCeti.LambdaMetric.IsGeodesic d`: any two points are joined by a segment.
-* `TauCeti.LambdaMetric.IsTree d`: `d` makes `X` a `Λ`-tree.
-* `TauCeti.LambdaMetric.IsTree.segment`: the unique segment `[x, y]` in a `Λ`-tree.
+* {forward}`TauCeti.LambdaMetric` Λ X: a $`\Lambda`-valued metric on $`X`.
+* {forward}`TauCeti.LambdaMetric.self` Λ: the metric $`|a - b|` on $`\Lambda`.
+* {forward}`TauCeti.LambdaMetric.comap` d f hf: the $`\Lambda`-metric induced on $`Y` by an
+  injective map $`f : Y \to X`.
+* {forward}`TauCeti.LambdaMetric.IsIsometricAction` d G: $`G` acts on $`X` by isometries of $`d`.
+* {forward}`TauCeti.LambdaMetric.IsSegment` d σ x y: $`\sigma` is a segment from $`x` to $`y`.
+* {forward}`TauCeti.LambdaMetric.IsGeodesic` d: any two points are joined by a segment.
+* {forward}`TauCeti.LambdaMetric.IsTree` d: $`d` makes $`X` a $`\Lambda`-tree.
+* {forward}`TauCeti.LambdaMetric.IsTree.segment`: the unique segment $`[x, y]` in a $`\Lambda`-tree.
 
 ## Main results
 
-* `TauCeti.LambdaMetric.isSegment_iff_exists_Icc`: segments are the isometric images of arbitrary
-  closed intervals `[a, b]` of `Λ`.
-* `TauCeti.LambdaMetric.IsSegment.eq_of_subset`: a segment contained in a segment and containing
-  its endpoints is equal to it.
-* `TauCeti.LambdaMetric.IsSegment.dist_add_dist`: a point `u` of a segment from `x` to `y`
-  satisfies `d x u + d u y = d x y`.
-* `TauCeti.LambdaMetric.IsSegment.isSegment_sep`: the part of a segment between two of its points
-  is a segment.
-* `TauCeti.LambdaMetric.IsSegment.union`: segments from `x` to `w` and from `w` to `y` with
-  `d x y = d x w + d w y` have a segment from `x` to `y` as union.
-* `TauCeti.LambdaMetric.IsTree.isSegment_unique`: in a `Λ`-tree, two points are joined by a
-  unique segment.
-* `TauCeti.LambdaMetric.IsTree.segment_eq_sep`: in a `Λ`-tree, the segment between two points of
-  a segment is the part of that segment between them.
-* `TauCeti.LambdaMetric.isSegment_comap_iff`: a set is a segment for the metric induced by an
-  injective map `f` if and only if its image under `f` is a segment.
-* `TauCeti.LambdaMetric.IsTree.isTree_comap_iff`: the metric induced on `Y` by an injective map
-  `f` into a `Λ`-tree makes `Y` a `Λ`-tree if and only if `Y` is nonempty and the range of `f`
-  contains the segment between any two of its points.
-* `TauCeti.LambdaMetric.isTree_self`: `Λ` is a `Λ`-tree.
-* `TauCeti.LambdaMetric.isTree_comap_self_subtype_iff`: a subset of `Λ`, with the metric
-  `|a - b|`, is a `Λ`-tree if and only if it is nonempty and order-connected.
-* `TauCeti.LambdaMetric.isIsometricAction_self`: `Λ` acts on itself by isometric translations.
-* `TauCeti.LambdaMetric.exists_isGeodesic_not_isTree`: a geodesic `ℤ`-metric space need not be a
-  `ℤ`-tree.
+* {forward}`TauCeti.LambdaMetric.isSegment_iff_exists_Icc`: segments are the isometric images of
+  arbitrary closed intervals $`[a, b]` of $`\Lambda`.
+* {forward}`TauCeti.LambdaMetric.IsSegment.eq_of_subset`: a segment contained in a segment and
+  containing its endpoints is equal to it.
+* {forward}`TauCeti.LambdaMetric.IsSegment.dist_add_dist`: a point $`u` of a segment from $`x` to
+  $`y` satisfies $`d(x, u) + d(u, y) = d(x, y)`.
+* {forward}`TauCeti.LambdaMetric.IsSegment.isSegment_sep`: the part of a segment between two of its
+  points is a segment.
+* {forward}`TauCeti.LambdaMetric.IsSegment.union`: segments from $`x` to $`w` and from $`w` to $`y`
+  with $`d(x, y) = d(x, w) + d(w, y)` have a segment from $`x` to $`y` as union.
+* {forward}`TauCeti.LambdaMetric.IsTree.isSegment_unique`: in a $`\Lambda`-tree, two points are
+  joined by a unique segment.
+* {forward}`TauCeti.LambdaMetric.IsTree.segment_eq_sep`: in a $`\Lambda`-tree, the segment between
+  two points of a segment is the part of that segment between them.
+* {forward}`TauCeti.LambdaMetric.isSegment_comap_iff`: a set is a segment for the metric induced by
+  an injective map $`f` if and only if its image under $`f` is a segment.
+* {forward}`TauCeti.LambdaMetric.IsTree.isTree_comap_iff`: the metric induced on $`Y` by an
+  injective map $`f` into a $`\Lambda`-tree makes $`Y` a $`\Lambda`-tree if and only if $`Y` is
+  nonempty and the range of $`f` contains the segment between any two of its points.
+* {forward}`TauCeti.LambdaMetric.isTree_self`: $`\Lambda` is a $`\Lambda`-tree.
+* {forward}`TauCeti.LambdaMetric.isTree_comap_self_subtype_iff`: a subset of $`\Lambda`, with the
+  metric $`|a - b|`, is a $`\Lambda`-tree if and only if it is nonempty and order-connected.
+* {forward}`TauCeti.LambdaMetric.isIsometricAction_self`: $`\Lambda` acts on itself by isometric
+  translations.
+* {forward}`TauCeti.LambdaMetric.exists_isGeodesic_not_isTree`: a geodesic $`\mathbb{Z}`-metric
+  space need not be a $`\mathbb{Z}`-tree.
 
 ## References
 
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §§1.2 and 2.1.
-* O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
-  words*, Internat. J. Algebra Comput. 23 (2013), §4.2 (Example 9 for the convex subsets of `Λ`).
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §§1.2 and 2.1.
+* O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean words*,
+  Internat. J. Algebra Comput. 23 (2013), §4.2 (Example 9 for the convex subsets of $`\Lambda`).
 -/
 
 public section
@@ -96,9 +101,9 @@ namespace TauCeti
 
 open Set
 
-/-- A `Λ`-metric on `X`, for a linearly ordered abelian group `Λ`: a `Λ`-valued pseudometric
-(Mathlib's `PseudoMetric X Λ`) vanishing only on the diagonal. Nonnegativity follows
-(`TauCeti.LambdaMetric.nonneg`). -/
+/-- A {lean}`Λ`-metric on {lean}`X`, for a linearly ordered abelian group {lean}`Λ`: a
+{lean}`Λ`-valued pseudometric (Mathlib's {lean}`PseudoMetric X Λ`) vanishing only on the diagonal.
+Nonnegativity follows ({forward}`TauCeti.LambdaMetric.nonneg`). -/
 structure LambdaMetric (Λ X : Type*) [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ]
     extends PseudoMetric X Λ where
   eq_of_eq_zero' {x y : X} : toFun x y = 0 → x = y
@@ -143,7 +148,7 @@ theorem pos_iff {x y : X} : 0 < d x y ↔ x ≠ y := by
   rw [(d.nonneg x y).lt_iff_ne', Ne, eq_zero_iff]
 
 variable (Λ) in
-/-- The `Λ`-metric `|a - b|` on `Λ` itself. -/
+/-- The {lean}`Λ`-metric $`|a - b|` on {lean}`Λ` itself. -/
 def self : LambdaMetric Λ Λ where
   toFun a b := |a - b|
   refl' a := by simp
@@ -157,7 +162,7 @@ theorem self_apply (a b : Λ) : (self Λ) a b = |a - b| :=
 
 /-! ### Isometric actions -/
 
-/-- `G` acts on `X` by isometries of the `Λ`-metric `d`. -/
+/-- {lean}`G` acts on {lean}`X` by isometries of the {lean}`Λ`-metric {lean}`d`. -/
 def IsIsometricAction (G : Type*) [SMul G X] : Prop :=
   ∀ (g : G) (x y : X), d (g • x) (g • y) = d x y
 
@@ -182,8 +187,8 @@ theorem dist_inv_smul (hG : d.IsIsometricAction G) (g : G) (x : X) :
     d x (g⁻¹ • x) = d x (g • x) := by
   rw [← hG.dist_smul_smul g x (g⁻¹ • x), smul_inv_smul, d.symm]
 
-/-- The distance `d x ((g⁻¹ * f) • x)` is the distance between the translates `g • x` and
-`f • x`. -/
+/-- The distance {lean}`d x ((g⁻¹ * f) • x)` is the distance between the translates $`g \cdot x` and
+$`f \cdot x`. -/
 theorem dist_inv_mul_smul (hG : d.IsIsometricAction G) (g f : G) (x : X) :
     d x ((g⁻¹ * f) • x) = d (g • x) (f • x) := by
   rw [← hG.dist_smul_smul g x, mul_smul, smul_inv_smul]
@@ -192,7 +197,8 @@ end IsIsometricAction
 
 /-! ### Segments -/
 
-/-- `f` is isometric on the subset `s` of `Λ`: `d (f a) (f b) = |a - b|` for `a, b ∈ s`. -/
+/-- {lean}`f` is isometric on the subset {lean}`s` of {lean}`Λ`: $`d(f(a), f(b)) = |a - b|` for
+$`a, b \in s`. -/
 def IsometricOn (f : Λ → X) (s : Set Λ) : Prop :=
   ∀ a ∈ s, ∀ b ∈ s, d (f a) (f b) = |a - b|
 
@@ -208,9 +214,10 @@ theorem IsometricOn.mono {d : LambdaMetric Λ X} {f : Λ → X} {s t : Set Λ} (
     (hst : s ⊆ t) : d.IsometricOn f s :=
   fun a ha b hb => h a (hst ha) b (hst hb)
 
-/-- `σ` is a segment from `x` to `y`: the image of the interval `[0, d x y]` under a map, isometric
-on it, sending `0` to `x` and `d x y` to `y`. By `TauCeti.LambdaMetric.isSegment_iff_exists_Icc`
-any closed interval `[a, b]` of `Λ` may be used instead of `[0, d x y]`. -/
+/-- {lean}`σ` is a segment from {lean}`x` to {lean}`y`: the image of the interval {lean}`[0, d x y]`
+under a map, isometric on it, sending $`0` to {lean}`x` and {lean}`d x y` to {lean}`y`. By
+{forward}`TauCeti.LambdaMetric.isSegment_iff_exists_Icc` any closed interval $`[a, b]` of {lean}`Λ`
+may be used instead of {lean}`[0, d x y]`. -/
 def IsSegment (σ : Set X) (x y : X) : Prop :=
   ∃ f : Λ → X, f 0 = x ∧ f (d x y) = y ∧ d.IsometricOn f (Icc 0 (d x y)) ∧
     f '' Icc 0 (d x y) = σ
@@ -222,7 +229,7 @@ theorem isSegment_iff {σ : Set X} {x y : X} :
       d.IsometricOn f (Icc 0 (d x y)) ∧ f '' Icc 0 (d x y) = σ :=
   Iff.rfl
 
-/-- Segments are the isometric images of closed intervals of `Λ`, with endpoints the images of
+/-- Segments are the isometric images of closed intervals of {lean}`Λ`, with endpoints the images of
 the endpoints. -/
 theorem isSegment_iff_exists_Icc {σ : Set X} {x y : X} :
     d.IsSegment σ x y ↔ ∃ a b : Λ, ∃ f : Λ → X, a ≤ b ∧ f a = x ∧ f b = y ∧
@@ -251,7 +258,7 @@ theorem right_mem (h : d.IsSegment σ x y) : y ∈ σ := by
   obtain ⟨f, -, h1, -, rfl⟩ := h
   exact ⟨_, ⟨d.nonneg _ _, le_rfl⟩, h1⟩
 
-/-- A segment from `x` to `y` is a segment from `y` to `x`. -/
+/-- A segment from {lean}`x` to {lean}`y` is a segment from {lean}`y` to {lean}`x`. -/
 theorem symm (h : d.IsSegment σ x y) : d.IsSegment σ y x := by
   rw [isSegment_iff_exists_Icc] at h ⊢
   obtain ⟨a, b, f, hab, rfl, rfl, hf, rfl⟩ := h
@@ -278,8 +285,8 @@ theorem exists_dist_eq (h : d.IsSegment σ x y) {u v : X} (hu : u ∈ σ) (hv : 
     exact ⟨f (s - r), mem_image_of_mem f hmem, by rw [hf s hs _ hmem, sub_sub_cancel,
       abs_of_nonneg hr₀]⟩
 
-/-- A segment `ρ` contained in a segment `σ` and containing the endpoints of `σ` is equal to
-`σ`. -/
+/-- A segment {lean}`ρ` contained in a segment {lean}`σ` and containing the endpoints of {lean}`σ`
+is equal to {lean}`σ`. -/
 theorem eq_of_subset {ρ : Set X} {p q : X} (hσ : d.IsSegment σ x y) (hρ : d.IsSegment ρ p q)
     (hsub : ρ ⊆ σ) (hx : x ∈ ρ) (hy : y ∈ ρ) : ρ = σ := by
   obtain ⟨f, hf0, hfD, hf, rfl⟩ := hσ
@@ -309,14 +316,15 @@ theorem eq_of_subset {ρ : Set X} {p q : X} (hσ : d.IsSegment σ x y) (hρ : d.
   obtain ⟨s, hs, rfl⟩ := hr'
   exact ⟨s, hs, (hfh s hs).symm⟩
 
-/-- Along a parametrisation `f` of a segment from `x = f 0`, the point `f s` is at distance `s`
-from `x`. -/
+/-- Along a parametrisation {lean}`f` of a segment from {lean}`x = f 0`, the point {lean}`f s` is at
+distance {lean}`s` from {lean}`x`. -/
 private theorem dist_apply_of_isometricOn {f : Λ → X} {D s : Λ} (hf0 : f 0 = x)
     (hf : d.IsometricOn f (Icc 0 D)) (hs : s ∈ Icc 0 D) : d x (f s) = s := by
   rw [← hf0, hf 0 ⟨le_rfl, hs.1.trans hs.2⟩ s hs, zero_sub, abs_neg, abs_of_nonneg hs.1]
 
-/-- Two points of a segment from `x` are at distance the difference of their distances to `x`:
-the distance from `x` is an isometry of the segment onto an interval of `Λ`. -/
+/-- Two points of a segment from {lean}`x` are at distance the difference of their distances to
+{lean}`x`: the distance from {lean}`x` is an isometry of the segment onto an interval of {lean}`Λ`.
+-/
 theorem dist_eq_abs_sub (h : d.IsSegment σ x y) {u v : X} (hu : u ∈ σ) (hv : v ∈ σ) :
     d u v = |d x u - d x v| := by
   obtain ⟨f, hf0, -, hf, rfl⟩ := h
@@ -324,14 +332,15 @@ theorem dist_eq_abs_sub (h : d.IsSegment σ x y) {u v : X} (hu : u ∈ σ) (hv :
   obtain ⟨t, ht, rfl⟩ := hv
   rw [hf s hs t ht, dist_apply_of_isometricOn hf0 hf hs, dist_apply_of_isometricOn hf0 hf ht]
 
-/-- A point of a segment from `x` to `y` is uniquely determined by its distance from `x`. -/
+/-- A point of a segment from {lean}`x` to {lean}`y` is uniquely determined by its distance from
+{lean}`x`. -/
 theorem eq_of_dist_eq (h : d.IsSegment σ x y) {u v : X} (hu : u ∈ σ) (hv : v ∈ σ)
     (huv : d x u = d x v) : u = v := by
   have hdist := h.dist_eq_abs_sub hu hv
   rw [huv, sub_self, abs_zero, d.eq_zero_iff] at hdist
   exact hdist
 
-/-- A point of a segment from `x` to `y` lies between `x` and `y`. -/
+/-- A point of a segment from {lean}`x` to {lean}`y` lies between {lean}`x` and {lean}`y`. -/
 theorem dist_add_dist (h : d.IsSegment σ x y) {u : X} (hu : u ∈ σ) : d x u + d u y = d x y := by
   obtain ⟨f, hf0, hfD, hf, rfl⟩ := h
   obtain ⟨s, hs, rfl⟩ := hu
@@ -340,16 +349,16 @@ theorem dist_add_dist (h : d.IsSegment σ x y) {u : X} (hu : u ∈ σ) : d x u +
     rw [hf s hs _ ⟨d.nonneg x y, le_rfl⟩, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 hs.2)]
   rw [dist_apply_of_isometricOn hf0 hf hs, h₂, add_sub_cancel]
 
-/-- If `w` lies between `x` and `y`, it lies between any point of a segment from `x` to `w` and
-any point of a segment from `w` to `y`. -/
+/-- If {lean}`w` lies between {lean}`x` and {lean}`y`, it lies between any point of a segment from
+{lean}`x` to {lean}`w` and any point of a segment from {lean}`w` to {lean}`y`. -/
 theorem dist_eq_dist_add_dist {w u u' : X} (hσ : d.IsSegment σ x w) (hτ : d.IsSegment τ w y)
     (hxy : d x y = d x w + d w y) (hu : u ∈ σ) (hu' : u' ∈ τ) : d u u' = d u w + d w u' := by
   grind [hσ.dist_add_dist hu, hτ.dist_add_dist hu', d.triangle x u y, d.triangle u u' y,
     d.triangle u w u']
 
-/-- Parametrisations `f` on `[0, D]` and `g` on `[0, D']` of two segments, the second starting at
-the end `f D` of the first, glue to a map isometric on `[0, D + D']` when `f D` lies between the
-points of the two segments. -/
+/-- Parametrisations {lean}`f` on $`[0, D]` and {lean}`g` on $`[0, D']` of two segments, the second
+starting at the end {lean}`f D` of the first, glue to a map isometric on $`[0, D + D']` when
+{lean}`f D` lies between the points of the two segments. -/
 private theorem isometricOn_ite {f g : Λ → X} {D D' : Λ} (hD : 0 ≤ D) (hD' : 0 ≤ D')
     (hf : d.IsometricOn f (Icc 0 D)) (hg : d.IsometricOn g (Icc 0 D')) (hg0 : g 0 = f D)
     (h : ∀ u ∈ f '' Icc 0 D, ∀ u' ∈ g '' Icc 0 D', d u u' = d u (f D) + d (f D) u') :
@@ -371,8 +380,9 @@ private theorem isometricOn_ite {f g : Λ → X} {D D' : Λ} (hD : 0 ≤ D) (hD'
   · simpa only [hs'.not_ge, ht'.not_ge, ite_false, sub_sub_sub_cancel_right] using
       hg.dist_eq (hmem hs hs') (hmem ht ht')
 
-/-- Two segments with a common endpoint `w`, from `x` to `w` and from `w` to `y`, have a segment
-from `x` to `y` as their union when `w` lies between `x` and `y`. -/
+/-- Two segments with a common endpoint {lean}`w`, from {lean}`x` to {lean}`w` and from {lean}`w` to
+{lean}`y`, have a segment from {lean}`x` to {lean}`y` as their union when {lean}`w` lies between
+{lean}`x` and {lean}`y`. -/
 theorem union {w : X} (hσ : d.IsSegment σ x w) (hτ : d.IsSegment τ w y)
     (hxy : d x y = d x w + d w y) : d.IsSegment (σ ∪ τ) x y := by
   have key (u) (hu : u ∈ σ) (u') (hu' : u' ∈ τ) : d u u' = d u w + d w u' :=
@@ -399,8 +409,9 @@ theorem union {w : X} (hσ : d.IsSegment σ x w) (hτ : d.IsSegment τ w y)
       image_congr heq', image_congr heq, ← image_image g (· - d x w),
       image_sub_const_Icc, sub_self, add_sub_cancel_left]
 
-/-- The part of a segment from `x` between two of its points `a` and `b`, that is, the set of its
-points whose distance from `x` lies between those of `a` and `b`, is a segment from `a` to `b`. -/
+/-- The part of a segment from {lean}`x` between two of its points {lean}`a` and {lean}`b`, that is,
+the set of its points whose distance from {lean}`x` lies between those of {lean}`a` and {lean}`b`,
+is a segment from {lean}`a` to {lean}`b`. -/
 theorem isSegment_sep (h : d.IsSegment σ x y) {a b : X} (ha : a ∈ σ) (hb : b ∈ σ) :
     d.IsSegment {u ∈ σ | d x u ∈ uIcc (d x a) (d x b)} a b := by
   obtain ⟨f, hf0, -, hf, rfl⟩ := h
@@ -437,13 +448,13 @@ theorem isSegment_self_iff {σ : Set X} {x : X} : d.IsSegment σ x x ↔ σ = {x
   rintro a rfl b rfl
   simp
 
-/-! ### Short segments in `ℤ`-metric spaces -/
+/-! ### Short segments in $`\mathbb{Z}`-metric spaces -/
 
 section Int
 
 variable {d : LambdaMetric ℤ X}
 
-/-- Two points at distance `1` in a `ℤ`-metric space form a segment. -/
+/-- Two points at distance $`1` in a $`\mathbb{Z}`-metric space form a segment. -/
 theorem isSegment_pair {x y : X} (h : d x y = 1) : d.IsSegment {x, y} x y := by
   have hI : Icc (0 : ℤ) 1 = {0, 1} := by
     ext t
@@ -455,8 +466,8 @@ theorem isSegment_pair {x y : X} (h : d x y = 1) : d.IsSegment {x, y} x y := by
   · rw [h, hI, image_pair]
     simp
 
-/-- Three points `x, m, y` with `d x m = d m y = 1` and `d x y = 2` in a `ℤ`-metric space form a
-segment. -/
+/-- Three points $`x, m, y` with $`d(x, m) = d(m, y) = 1` and {lean}`d x y = 2` in a
+$`\mathbb{Z}`-metric space form a segment. -/
 theorem isSegment_triple {x m y : X} (hxm : d x m = 1) (hmy : d m y = 1)
     (hxy : d x y = 2) : d.IsSegment {x, m, y} x y := by
   have hI : Icc (0 : ℤ) 2 = {0, 1, 2} := by
@@ -472,16 +483,16 @@ theorem isSegment_triple {x m y : X} (hxm : d x m = 1) (hmy : d m y = 1)
 
 end Int
 
-/-- `d` is geodesic: any two points are joined by a segment. -/
+/-- {lean}`d` is geodesic: any two points are joined by a segment. -/
 def IsGeodesic (d : LambdaMetric Λ X) : Prop :=
   ∀ x y : X, ∃ σ, d.IsSegment σ x y
 
 theorem isGeodesic_iff : d.IsGeodesic ↔ ∀ x y : X, ∃ σ, d.IsSegment σ x y :=
   Iff.rfl
 
-/-- `d` makes `X` a `Λ`-tree: `X` is nonempty and geodesic, two segments meeting only in a common
-endpoint have a segment as union (T2), and two segments with a common endpoint intersect in a
-segment (T3). -/
+/-- {lean}`d` makes {lean}`X` a {lean}`Λ`-tree: {lean}`X` is nonempty and geodesic, two segments
+meeting only in a common endpoint have a segment as union (T2), and two segments with a common
+endpoint intersect in a segment (T3). -/
 structure IsTree (d : LambdaMetric Λ X) : Prop where
   nonempty : Nonempty X
   isGeodesic : d.IsGeodesic
@@ -490,7 +501,7 @@ structure IsTree (d : LambdaMetric Λ X) : Prop where
   exists_isSegment_inter {σ τ : Set X} {x y z : X} :
     d.IsSegment σ x y → d.IsSegment τ x z → ∃ p q, d.IsSegment (σ ∩ τ) p q
 
-/-- In a `Λ`-tree, two points are joined by a unique segment. -/
+/-- In a {lean}`Λ`-tree, two points are joined by a unique segment. -/
 theorem IsTree.isSegment_unique (hd : d.IsTree) {σ τ : Set X} {x y : X}
     (hσ : d.IsSegment σ x y) (hτ : d.IsSegment τ x y) : σ = τ := by
   obtain ⟨p, q, hστ⟩ := hd.exists_isSegment_inter hσ hτ
@@ -499,15 +510,15 @@ theorem IsTree.isSegment_unique (hd : d.IsTree) {σ τ : Set X} {x y : X}
   exact (hσ.eq_of_subset hστ inter_subset_left hx hy).symm.trans
     (hτ.eq_of_subset hστ inter_subset_right hx hy)
 
-/-- The segment `[x, y]` in a `Λ`-tree, unique by
-`TauCeti.LambdaMetric.IsTree.isSegment_unique`. -/
+/-- The segment $`[x, y]` in a {lean}`Λ`-tree, unique by
+{name}`TauCeti.LambdaMetric.IsTree.isSegment_unique`. -/
 noncomputable def IsTree.segment (hd : d.IsTree) (x y : X) : Set X :=
   (hd.isGeodesic x y).choose
 
 theorem IsTree.isSegment_segment (hd : d.IsTree) (x y : X) : d.IsSegment (hd.segment x y) x y :=
   (hd.isGeodesic x y).choose_spec
 
-/-- In a `Λ`-tree, the segments from `x` to `y` are exactly `[x, y]`. -/
+/-- In a {lean}`Λ`-tree, the segments from {lean}`x` to {lean}`y` are exactly $`[x, y]`. -/
 theorem IsTree.isSegment_iff_eq_segment (hd : d.IsTree) {σ : Set X} {x y : X} :
     d.IsSegment σ x y ↔ σ = hd.segment x y :=
   ⟨fun h => hd.isSegment_unique h (hd.isSegment_segment x y),
@@ -528,13 +539,13 @@ theorem IsTree.segment_self (hd : d.IsTree) (x : X) : hd.segment x x = {x} :=
 theorem IsTree.segment_comm (hd : d.IsTree) (x y : X) : hd.segment x y = hd.segment y x :=
   hd.isSegment_unique (hd.isSegment_segment x y) (hd.isSegment_segment y x).symm
 
-/-- In a `Λ`-tree, the segment between two points `a` and `b` of a segment `σ` from `x` is the
-part of `σ` between them. -/
+/-- In a {lean}`Λ`-tree, the segment between two points {lean}`a` and {lean}`b` of a segment
+{lean}`σ` from {lean}`x` is the part of {lean}`σ` between them. -/
 theorem IsTree.segment_eq_sep (hd : d.IsTree) {σ : Set X} {x y a b : X} (hσ : d.IsSegment σ x y)
     (ha : a ∈ σ) (hb : b ∈ σ) : hd.segment a b = {u ∈ σ | d x u ∈ uIcc (d x a) (d x b)} :=
   (hd.isSegment_iff_eq_segment.1 (hσ.isSegment_sep ha hb)).symm
 
-/-- In a `Λ`-tree, a segment contains the segment between any two of its points. -/
+/-- In a {lean}`Λ`-tree, a segment contains the segment between any two of its points. -/
 theorem IsTree.segment_subset (hd : d.IsTree) {σ : Set X} {x y a b : X} (hσ : d.IsSegment σ x y)
     (ha : a ∈ σ) (hb : b ∈ σ) : hd.segment a b ⊆ σ := by
   rw [hd.segment_eq_sep hσ ha hb]
@@ -546,7 +557,8 @@ section Comap
 
 variable {Y : Type*} (d) (f : Y → X) (hf : Function.Injective f)
 
-/-- The `Λ`-metric `d (f x) (f y)` induced on `Y` by an injective map `f : Y → X`. -/
+/-- The {lean}`Λ`-metric $`d(f(x), f(y))` induced on {lean}`Y` by an injective map $`f : Y \to X`.
+-/
 def comap : LambdaMetric Λ Y where
   toFun x y := d (f x) (f y)
   refl' x := d.refl (f x)
@@ -560,8 +572,8 @@ theorem comap_apply (x y : Y) : d.comap f hf x y = d (f x) (f y) :=
 
 variable {d f hf}
 
-/-- A subset of `Y` is a segment for the metric induced by `f : Y → X` if and only if its image
-under `f` is a segment of `X`. -/
+/-- A subset of {lean}`Y` is a segment for the metric induced by $`f : Y \to X` if and only if its
+image under {lean}`f` is a segment of {lean}`X`. -/
 theorem isSegment_comap_iff {σ : Set Y} {x y : Y} :
     (d.comap f hf).IsSegment σ x y ↔ d.IsSegment (f '' σ) (f x) (f y) := by
   constructor
@@ -583,16 +595,16 @@ theorem isSegment_comap_iff {σ : Set Y} {x y : Y} :
     · obtain ⟨t, ht, htu⟩ := hσ.superset (mem_image_of_mem f hu)
       exact ⟨t, ht, hf ((hfg t ht).trans htu)⟩
 
-/-- A subset of `Y` whose image under `f : Y → X` is a segment of `X` is a segment for the metric
-induced by `f`, between the preimages of the endpoints. -/
+/-- A subset of {lean}`Y` whose image under $`f : Y \to X` is a segment of {lean}`X` is a segment
+for the metric induced by {lean}`f`, between the preimages of the endpoints. -/
 theorem exists_isSegment_comap_of_image {σ : Set Y} {p q : X} (h : d.IsSegment (f '' σ) p q) :
     ∃ x y, (d.comap f hf).IsSegment σ x y := by
   obtain ⟨x, -, rfl⟩ := h.left_mem
   obtain ⟨y, -, rfl⟩ := h.right_mem
   exact ⟨x, y, isSegment_comap_iff.2 h⟩
 
-/-- The metric induced by `f : Y → X` is geodesic if and only if any two points of the range of
-`f` are joined by a segment contained in the range of `f`. -/
+/-- The metric induced by $`f : Y \to X` is geodesic if and only if any two points of the range of
+{lean}`f` are joined by a segment contained in the range of {lean}`f`. -/
 theorem isGeodesic_comap_iff :
     (d.comap f hf).IsGeodesic ↔ ∀ x y : Y, ∃ τ ⊆ range f, d.IsSegment τ (f x) (f y) := by
   refine forall₂_congr fun x y => ⟨fun ⟨σ, hσ⟩ => ⟨_, image_subset_range f σ,
@@ -604,16 +616,16 @@ namespace IsTree
 variable (hd : d.IsTree)
 include hd
 
-/-- The metric induced on `Y` by a map `f` into a `Λ`-tree is geodesic if and only if the range of
-`f` contains the segment between any two of its points. -/
+/-- The metric induced on {lean}`Y` by a map {lean}`f` into a {lean}`Λ`-tree is geodesic if and only
+if the range of {lean}`f` contains the segment between any two of its points. -/
 theorem isGeodesic_comap_iff_segment_subset :
     (d.comap f hf).IsGeodesic ↔ ∀ x y : Y, hd.segment (f x) (f y) ⊆ range f := by
   rw [isGeodesic_comap_iff]
   refine forall₂_congr fun x y => ⟨fun ⟨τ, hτ, h⟩ => ?_, fun h => ⟨_, h, hd.isSegment_segment _ _⟩⟩
   rwa [← hd.isSegment_iff_eq_segment.1 h]
 
-/-- A geodesic metric induced by a map into a `Λ`-tree makes its domain, if nonempty, a
-`Λ`-tree: the axioms (T2) and (T3) are inherited. -/
+/-- A geodesic metric induced by a map into a {lean}`Λ`-tree makes its domain, if nonempty, a
+{lean}`Λ`-tree: the axioms (T2) and (T3) are inherited. -/
 theorem comap [Nonempty Y] (h : (d.comap f hf).IsGeodesic) : (d.comap f hf).IsTree where
   nonempty := ‹_›
   isGeodesic := h
@@ -627,9 +639,9 @@ theorem comap [Nonempty Y] (h : (d.comap f hf).IsGeodesic) : (d.comap f hf).IsTr
     obtain ⟨p, q, hpq⟩ := hd.exists_isSegment_inter hσ hτ
     exact exists_isSegment_comap_of_image (image_inter hf ▸ hpq)
 
-/-- The metric induced on `Y` by an injective map `f` into a `Λ`-tree makes `Y` a `Λ`-tree if and
-only if `Y` is nonempty and the range of `f` contains the segment between any two of its
-points. -/
+/-- The metric induced on {lean}`Y` by an injective map {lean}`f` into a {lean}`Λ`-tree makes
+{lean}`Y` a {lean}`Λ`-tree if and only if {lean}`Y` is nonempty and the range of {lean}`f` contains
+the segment between any two of its points. -/
 theorem isTree_comap_iff :
     (d.comap f hf).IsTree ↔ Nonempty Y ∧ ∀ x y : Y, hd.segment (f x) (f y) ⊆ range f := by
   rw [← hd.isGeodesic_comap_iff_segment_subset (hf := hf)]
@@ -641,7 +653,7 @@ end Comap
 
 /-! ### Examples -/
 
-/-- The segments of `Λ` are its closed intervals. -/
+/-- The segments of {lean}`Λ` are its closed intervals. -/
 theorem self_isSegment_iff {σ : Set Λ} {a b : Λ} : (self Λ).IsSegment σ a b ↔ σ = uIcc a b := by
   refine ⟨fun ⟨f, h0, h1, hf, hσ⟩ => ?_, ?_⟩
   · rw [← hσ, image_Icc_eq_uIcc_of_abs_sub_eq ((self Λ).nonneg a b)
@@ -655,7 +667,7 @@ theorem self_isSegment_iff {σ : Set Λ} {a b : Λ} : (self Λ).IsSegment σ a b
     · rw [self_apply, sub_sub_sub_cancel_left, abs_sub_comm]
     · rw [image_const_sub_Icc, add_sub_cancel_right, add_sub_cancel_left, uIcc_of_ge hba]
 
-/-- `Λ`, with the metric `|a - b|`, is a `Λ`-tree. -/
+/-- {lean}`Λ`, with the metric $`|a - b|`, is a {lean}`Λ`-tree. -/
 theorem isTree_self : (self Λ).IsTree where
   nonempty := ⟨0⟩
   isGeodesic x y := ⟨_, self_isSegment_iff.2 rfl⟩
@@ -685,30 +697,32 @@ theorem isTree_self : (self Λ).IsTree where
       simp only [mem_inter_iff, mem_uIcc]
       grind
 
-/-- The segment between two points of the `Λ`-tree `Λ` is the closed interval between them. -/
+/-- The segment between two points of the {lean}`Λ`-tree {lean}`Λ` is the closed interval between
+them. -/
 @[simp]
 theorem segment_isTree_self (a b : Λ) : (isTree_self (Λ := Λ)).segment a b = uIcc a b :=
   (isTree_self.isSegment_iff_eq_segment.1 (self_isSegment_iff.2 rfl)).symm
 
-/-- The metric `|f x - f y|` induced on `Y` by an injective map `f : Y → Λ` makes `Y` a `Λ`-tree
-if and only if `Y` is nonempty and the range of `f` is order-connected. -/
+/-- The metric $`|f(x) - f(y)|` induced on {lean}`Y` by an injective map $`f : Y \to \Lambda` makes
+{lean}`Y` a {lean}`Λ`-tree if and only if {lean}`Y` is nonempty and the range of {lean}`f` is
+order-connected. -/
 theorem isTree_comap_self_iff {Y : Type*} {f : Y → Λ} {hf : Function.Injective f} :
     ((self Λ).comap f hf).IsTree ↔ Nonempty Y ∧ (range f).OrdConnected := by
   simp [isTree_self.isTree_comap_iff, ordConnected_iff_uIcc_subset]
 
-/-- A subset of `Λ`, with the metric `|a - b|`, is a `Λ`-tree if and only if it is nonempty and
-order-connected. -/
+/-- A subset of {lean}`Λ`, with the metric $`|a - b|`, is a {lean}`Λ`-tree if and only if it is
+nonempty and order-connected. -/
 theorem isTree_comap_self_subtype_iff {s : Set Λ} :
     ((self Λ).comap ((↑) : s → Λ) Subtype.val_injective).IsTree ↔ s.Nonempty ∧ s.OrdConnected := by
   rw [isTree_comap_self_iff, Subtype.range_coe, nonempty_coe_sort]
 
-/-- `Λ` acts on the `Λ`-tree `Λ` by translations, which are isometries. -/
+/-- {lean}`Λ` acts on the {lean}`Λ`-tree {lean}`Λ` by translations, which are isometries. -/
 theorem isIsometricAction_self : (self Λ).IsIsometricAction (Multiplicative Λ) := by
   intro a x y
   obtain ⟨a, rfl⟩ := Multiplicative.ofAdd.surjective a
   simp [self_apply]
 
-/-- A one-point space is a `Λ`-tree, for its unique `Λ`-metric. -/
+/-- A one-point space is a {lean}`Λ`-tree, for its unique {lean}`Λ`-metric. -/
 theorem isTree_of_subsingleton [Nonempty X] [Subsingleton X] : d.IsTree where
   nonempty := ‹_›
   isGeodesic x y := ⟨{x}, Subsingleton.elim x y ▸ isSegment_self_iff.2 rfl⟩
@@ -723,9 +737,9 @@ theorem isTree_of_subsingleton [Nonempty X] [Subsingleton X] : d.IsTree where
     rw [isSegment_self_iff] at hσ hτ
     exact ⟨x, x, isSegment_self_iff.2 (by rw [hσ, hτ, inter_self])⟩
 
-/-! ### A geodesic `ℤ`-metric space which is not a `ℤ`-tree -/
+/-! ### A geodesic $`\mathbb{Z}`-metric space which is not a $`\mathbb{Z}`-tree -/
 
-/-- The path metric on the vertices `0, 1, 2, 3` of a cycle of length four. -/
+/-- The path metric on the vertices $`0, 1, 2, 3` of a cycle of length four. -/
 private def cycleFour : LambdaMetric ℤ (Fin 4) where
   toFun i j := if i = j then 0 else if i - j = 2 then 2 else 1
   refl' i := by simp
@@ -733,9 +747,10 @@ private def cycleFour : LambdaMetric ℤ (Fin 4) where
   triangle' := by decide
   eq_of_eq_zero' {i j} := by revert i j; decide
 
-/-- A geodesic `Λ`-metric space need not be a `Λ`-tree: the vertices of a cycle of length four,
-with the path metric, form a geodesic `ℤ`-metric space in which the two segments `{0, 1, 2}` and
-`{0, 3, 2}` from `0` to `2` meet in `{0, 2}`, which is not a segment, so (T3) fails. -/
+/-- A geodesic $`\Lambda`-metric space need not be a $`\Lambda`-tree: the vertices of a cycle of
+length four, with the path metric, form a geodesic $`\mathbb{Z}`-metric space in which the two
+segments {lean}`({0, 1, 2} : Set (Fin 4))` and {lean}`({0, 3, 2} : Set (Fin 4))` from $`0` to $`2`
+meet in {lean}`({0, 2} : Set (Fin 4))`, which is not a segment, so (T3) fails. -/
 theorem exists_isGeodesic_not_isTree : ∃ d : LambdaMetric ℤ (Fin 4), d.IsGeodesic ∧ ¬d.IsTree := by
   have hdist : ∀ x y : Fin 4, x = y ∨ cycleFour x y = 1 ∨
       (cycleFour x (x + 1) = 1 ∧ cycleFour (x + 1) y = 1 ∧ cycleFour x y = 2) := by

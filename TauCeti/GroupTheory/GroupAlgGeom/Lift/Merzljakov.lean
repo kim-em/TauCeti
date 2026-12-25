@@ -10,36 +10,42 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.GroupTheory.FreeGroup.Reduce
 import TauCeti.GroupTheory.FreeGroup.Merzljakov.OneBlock
 import TauCeti.GroupTheory.GroupAlgGeom.FreeGGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merzljakov's theorem with an inequation
 
-Let `F = F(A)` be a free group and `S ⊆ F[X]` a system that every point of `F` solves, such as
-the empty system. If `T(X, Y) = 1 ∧ W(X, Y) ≠ 1`, for one equation `T`, is compatible with `S`,
-that is `∀X ∃Y (T = 1 ∧ W ≠ 1)` holds in `F`, then it has a solution at the generic point of `S`:
-there are words `Y(X) ∈ F[X]` such that `T(X, Y(X)) = 1` and `W(X, Y(X)) ≠ 1` hold at the generic
-point (`TauCeti.GroupAlgGeom.Lift.hasLiftNe_of_V_eq_univ`).
+Let $`F = F(A)` be a free group and $`S \subseteq F[X]` a system that every point of $`F` solves,
+such as the empty system. If $`T(X, Y) = 1 \land W(X, Y) \ne 1`, for one equation $`T`, is
+compatible with $`S`, that is $`\forall X\, \exists Y\, (T = 1 \land W \ne 1)` holds in $`F`, then
+it has a solution at the generic point of $`S`: there are words $`Y(X) \in F[X]` such that
+$`T(X, Y(X)) = 1` and $`W(X, Y(X)) \ne 1` hold at the generic point
+({forward}`TauCeti.GroupAlgGeom.Lift.hasLiftNe_of_V_eq_univ`).
 
-The hypothesis on `S` is satisfied by the empty system, the case of the implicit function theorem
-for regular NTQ systems whose levels are all empty. No hypothesis on the rank of `F` is needed.
+The hypothesis on $`S` is satisfied by the empty system, the case of the implicit function theorem
+for regular NTQ systems whose levels are all empty. No hypothesis on the rank of $`F` is needed.
 
 ## Proof outline
 
-For a free group on at least two letters this is Merzljakov's theorem for one block of
-quantifiers, together with the fact that the formal solution of its proof takes, at one tuple of
-Merzljakov words, the values of the witnesses chosen there
-(`FreeGroup.exists_formalSolution_lift_eq_of_skolem`). For a free group of rank at most one, `F` is
-commutative and the statement is a fact about linear equations over `ℤ`: solutions `Y(0)` over the
-point `0` and `Y(eₓ)` over the basis points `eₓ` give the affine formal solution
-`Y(X) = Y(0) + Σₓ xₓ (Y(eₓ) - Y(0))`, at which `W` does not vanish since it does not vanish at `0`.
+For a free group on at least two letters this is Merzljakov's theorem for one block of quantifiers,
+together with the fact that the formal solution of its proof takes, at one tuple of Merzljakov
+words, the values of the witnesses chosen there
+({name}`FreeGroup.exists_formalSolution_lift_eq_of_skolem`). For a free group of rank at most one,
+$`F` is commutative and the statement is a fact about linear equations over $`\mathbb{Z}`: solutions
+$`Y(0)` over the point $`0` and $`Y(e_x)` over the basis points $`e_x` give the affine formal
+solution $`Y(X) = Y(0) + \Sigma_x x_x (Y(e_x) - Y(0))`, at which $`W` does not vanish since it does
+not vanish at $`0`.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.hasLiftNe_of_V_eq_univ`: Merzljakov's theorem with an inequation.
+* {forward}`TauCeti.GroupAlgGeom.Lift.hasLiftNe_of_V_eq_univ`: Merzljakov's theorem with an
+  inequation.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §4.4, Merzljakov's Theorem and Theorem 4, and §7.6, the proof of Theorem 11.
 -/
 
@@ -53,8 +59,8 @@ variable {A X Y : Type*}
 
 section Words
 
-/-- Evaluation of a word over `F(A)` is evaluation of the corresponding word of the free group on
-the variables and the letters of `A`. -/
+/-- Evaluation of a word over $`F(A)` is evaluation of the corresponding word of the free group on
+the variables and the letters of {lean}`A`. -/
 private theorem eval_id_eq_lift {Z : Type*} (p : Z → FreeGroup A) (u : GX (FreeGroup A) Z) :
     eval (.id _) p u = FreeGroup.lift (Sum.elim p .of)
       (GX.mulEquivFreeGroupSum (FreeGroupBasis.ofFreeGroup A) Z u) := by
@@ -63,8 +69,8 @@ private theorem eval_id_eq_lift {Z : Type*} (p : Z → FreeGroup A) (u : GX (Fre
 
 variable {t W : GX (FreeGroup A) (X ⊕ Y)}
 
-/-- Over a free group on at least two letters: words solving `T` at every point and not killing
-`W` at one point, by Merzljakov's theorem with the values of the formal solution. -/
+/-- Over a free group on at least two letters: words solving $`T` at every point and not killing
+{lean}`W` at one point, by Merzljakov's theorem with the values of the formal solution. -/
 private theorem exists_wordMap_of_nontrivial [Nontrivial A]
     (h : ∀ v : X → FreeGroup A, ∃ w : Y → FreeGroup A,
       eval (.id _) (Sum.elim v w) t = 1 ∧ eval (.id _) (Sum.elim v w) W ≠ 1) :
@@ -89,10 +95,11 @@ private theorem exists_wordMap_of_nontrivial [Nontrivial A]
   · rw [hwm, eval_id_eq_lift, funext hg, ← eval_id_eq_lift]
     exact hW g
 
-/-- Over a commutative group `K` generated by `c`, with finitely many variables `X`: if `t` vanishes
-at the point `x ↦ 1`, `y ↦ p₀ y`, and at the points `x ↦ c`, `y ↦ p₀ y * c ^ N x y` (all other
-variables `x'` sent to `1`), then it vanishes at every point `θ`, `y ↦ p₀ y * ∏ₓ θ x ^ N x y`:
-evaluation at these points is a homomorphism in `θ`. -/
+/-- Over a commutative group {lean}`K` generated by {lean}`c`, with finitely many variables
+{lean}`X`: if {lean}`t` vanishes at the point $`x \mapsto 1`, $`y \mapsto p_0 y`, and at the points
+$`x \mapsto c`, $`y \mapsto p_0(y) \cdot c^{N(x, y)}` (all other variables $`x'` sent to $`1`), then
+it vanishes at every point {lean}`θ`, $`y \mapsto p_0(y) \cdot \prod_x \theta(x)^{N(x, y)}`:
+evaluation at these points is a homomorphism in {lean}`θ`. -/
 private theorem eval_sumElim_mul_prod_eq_one {G K : Type*} [Group G] [CommGroup K] [Fintype X]
     [DecidableEq X] {ι : G →* K} {c : K} (hc : ∀ q : K, ∃ n : ℤ, c ^ n = q) (N : X → Y → ℤ)
     {t : GX G (X ⊕ Y)} {p₀ : Y → K} (h₀ : eval ι (Sum.elim 1 p₀) t = 1)
@@ -118,8 +125,8 @@ private theorem eval_sumElim_mul_prod_eq_one {G K : Type*} [Group G] [CommGroup 
   exact DFunLike.congr_fun hL θ
 
 open scoped IsMulCommutative in
-/-- Over a free group of rank at most one, with finitely many variables `X`: the free group is
-cyclic, and the solutions over `1` and over the basis points give an affine formal solution. -/
+/-- Over a free group of rank at most one, with finitely many variables {lean}`X`: the free group is
+cyclic, and the solutions over $`1` and over the basis points give an affine formal solution. -/
 private theorem exists_wordMap_of_subsingleton_of_finite [Subsingleton A] [Finite X]
     (h : ∀ v : X → FreeGroup A, ∃ w : Y → FreeGroup A,
       eval (.id _) (Sum.elim v w) t = 1 ∧ eval (.id _) (Sum.elim v w) W ≠ 1) :
@@ -151,7 +158,7 @@ private theorem exists_wordMap_of_subsingleton_of_finite [Subsingleton A] [Finit
     convert hW 1 using 3
     ext (_ | _) <;> simp
 
-/-- Over a free group of rank at most one: reduction to finitely many variables `X`. -/
+/-- Over a free group of rank at most one: reduction to finitely many variables {lean}`X`. -/
 private theorem exists_wordMap_of_subsingleton [Subsingleton A]
     (h : ∀ v : X → FreeGroup A, ∃ w : Y → FreeGroup A,
       eval (.id _) (Sum.elim v w) t = 1 ∧ eval (.id _) (Sum.elim v w) W ≠ 1) :
@@ -183,7 +190,7 @@ private theorem exists_wordMap_of_subsingleton [Subsingleton A]
   · rw [eval_map, MonoidHom.comp_id, hcomp, hwm, hext]
     exact hv₀
 
-/-- Words solving `T` at every point and not killing `W` at one point. -/
+/-- Words solving $`T` at every point and not killing {lean}`W` at one point. -/
 private theorem exists_wordMap (h : ∀ v : X → FreeGroup A, ∃ w : Y → FreeGroup A,
       eval (.id _) (Sum.elim v w) t = 1 ∧ eval (.id _) (Sum.elim v w) W ≠ 1) :
     ∃ y : Y → GX (FreeGroup A) X, (∀ θ, eval (.id _) (Sum.elim θ (wordMap (.id _) y θ)) t = 1) ∧
@@ -193,11 +200,11 @@ private theorem exists_wordMap (h : ∀ v : X → FreeGroup A, ∃ w : Y → Fre
 
 end Words
 
-/-- **Merzljakov's theorem with an inequation.** Let `S` be a system over a free group `F(A)`
-that every point solves. If `T = 1 ∧ W ≠ 1`, for one equation `T` and one inequation `W ≠ 1`, is
-compatible with `S`, it has a solution at the generic point of `S`. For `S = ∅` this is
-Merzljakov's theorem in the form with one equation and one inequation, for a free group `F(A)` of
-any rank. -/
+/-- *Merzljakov's theorem with an inequation.* Let {lean}`S` be a system over a free group $`F(A)`
+that every point solves. If $`T = 1 \land W \ne 1`, for one equation $`T` and one inequation
+$`W \ne 1`, is compatible with {lean}`S`, it has a solution at the generic point of {lean}`S`. For
+$`S = \emptyset` this is Merzljakov's theorem in the form with one equation and one inequation, for
+a free group $`F(A)` of any rank. -/
 theorem hasLiftNe_of_V_eq_univ {S : Set (GX (FreeGroup A) X)}
     (hS : V (.id (FreeGroup A)) S = Set.univ) {t W : GX (FreeGroup A) (X ⊕ Y)}
     (h : IsCompatibleNe (.id _) S {t} W) : HasLiftNe (.id _) S {t} W := by

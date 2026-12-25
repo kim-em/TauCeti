@@ -9,25 +9,30 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.HNNExtension
 public import TauCeti.Algebra.Group.Subgroup.Ker
 
+set_option doc.verso true
+
 /-!
 # Conjugating a free factor into the other factor
 
-Let `ι : Q →* G` be an injective homomorphism of groups. The HNN extension
-`⟨G ∗ Q, t | t q t⁻¹ = ι q, q ∈ Q⟩` of the free product `G ∗ Q`, along the isomorphism from the
-factor `Q` onto its copy `ι(Q)` in `G` (`MonoidHom.rangeEquivRange`), is the free product
-`G ∗ ⟨z⟩` of `G` with an infinite cyclic group. The relations express every `q ∈ Q` through `G`
-and `t`, as `q = t⁻¹ ι(q) t`, so the factor `Q` is redundant and the stable letter is free over
-`G`. The isomorphism is the identity on `G` and sends `t` to `z⁻¹`, hence `q ∈ Q` to
-`z ι(q) z⁻¹`.
+Let $`\iota` from $`Q` to $`G` be an injective homomorphism of groups. The HNN extension
+$`\langle G * Q, t | t q t^{-1} = \iota q, q \in Q\rangle` of the free product $`G * Q`, along the
+isomorphism from the factor $`Q` onto its copy $`\iota(Q)` in $`G`
+({name}`MonoidHom.rangeEquivRange`), is the free product $`G * \langle z\rangle` of $`G` with an
+infinite cyclic group. The relations express every $`q \in Q` through $`G` and $`t`, as
+$`q = t^{-1} \iota(q) t`, so the factor $`Q` is redundant and the stable letter is free over $`G`.
+The isomorphism is the identity on $`G` and sends $`t` to $`z^{-1}`, hence $`q \in Q` to
+$`z \iota(q) z^{-1}`.
 
 ## Main definitions
 
-* `HNNExtension.equivCoprodFreeGroup hι`: the HNN extension of `G ∗ Q` along the isomorphism
-  `inr q ↦ inl (ι q)` is isomorphic to `G ∗ FreeGroup Unit`.
+* {forward}`HNNExtension.equivCoprodFreeGroup`, applied to the injectivity of $`\iota`: the HNN
+  extension of $`G * Q` along the isomorphism
+  $`\operatorname{inr}(q) \mapsto \operatorname{inl}(\iota(q))` is isomorphic to the free product of
+  $`G` and {lean}`FreeGroup Unit`.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter IV, §2
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter IV, §2
   (HNN extensions).
 -/
 
@@ -40,8 +45,9 @@ namespace HNNExtension
 
 variable {G Q : Type*} [Group G] [Group Q] {ι : Q →* G} (hι : Injective ι)
 
-/-- The homomorphism from the HNN extension of `G ∗ Q` along `inr q ↦ inl (ι q)` to `G ∗ ⟨z⟩`:
-`g ↦ g`, `q ↦ z ι(q) z⁻¹` and `t ↦ z⁻¹`. -/
+/-- The homomorphism from the HNN extension of $`G * Q` along
+$`\operatorname{inr}(q) \mapsto \operatorname{inl}(\iota(q))` to $`G * \langle z\rangle`:
+$`g \mapsto g`, $`q \mapsto z \iota(q) z^{-1}` and $`t \mapsto z^{-1}`. -/
 private noncomputable def toCoprod :
     HNNExtension (G ∗ Q) _ _ (rangeEquivRange inr (inl.comp ι)
       (ker_eq_ker_of_injective inr_injective (inl_injective.comp hι))) →* G ∗ FreeGroup Unit :=
@@ -51,15 +57,17 @@ private noncomputable def toCoprod :
       obtain ⟨q, rfl⟩ := (inr : Q →* G ∗ Q).rangeRestrict_surjective a
       simp [mul_assoc]
 
-/-- The homomorphism from `G ∗ ⟨z⟩` to the HNN extension of `G ∗ Q` along `inr q ↦ inl (ι q)`:
-`g ↦ g` and `z ↦ t⁻¹`. -/
+/-- The homomorphism from $`G * \langle z\rangle` to the HNN extension of $`G * Q` along
+$`\operatorname{inr}(q) \mapsto \operatorname{inl}(\iota(q))`: $`g \mapsto g` and
+$`z \mapsto t^{-1}`. -/
 private noncomputable def ofCoprod : G ∗ FreeGroup Unit →*
     HNNExtension (G ∗ Q) _ _ (rangeEquivRange inr (inl.comp ι)
       (ker_eq_ker_of_injective inr_injective (inl_injective.comp hι))) :=
   Monoid.Coprod.lift (of.comp inl) (FreeGroup.lift fun _ => t⁻¹)
 
-/-- In the HNN extension of `G ∗ Q` along `inr q ↦ inl (ι q)`, the factor `Q` is the conjugate
-`q = t⁻¹ ι(q) t` of its copy in `G`. -/
+/-- In the HNN extension of $`G * Q` along
+$`\operatorname{inr}(q) \mapsto \operatorname{inl}(\iota(q))`, the factor {lean}`Q` is the conjugate
+$`q = t^{-1} \iota(q) t` of its copy in {lean}`G`. -/
 private theorem of_inr (q : Q) :
     (of (inr q) : HNNExtension (G ∗ Q) _ _ (rangeEquivRange inr (inl.comp ι)
       (ker_eq_ker_of_injective inr_injective (inl_injective.comp hι)))) =
@@ -68,10 +76,12 @@ private theorem of_inr (q : Q) :
     (ker_eq_ker_of_injective inr_injective (inl_injective.comp hι)))
     (((inl : G →* G ∗ Q).comp ι).rangeRestrict q)
 
-/-- **Conjugating a free factor into the other factor.** For an injective `ι : Q →* G`, the HNN
-extension of `G ∗ Q` along the isomorphism `inr q ↦ inl (ι q)` from the factor `Q` onto its copy in
-`G` is the free product of `G` with the infinite cyclic group `FreeGroup Unit` on `z`: `g ↦ g`,
-`t ↦ z⁻¹`, and hence `q ↦ z ι(q) z⁻¹`. -/
+/-- *Conjugating a free factor into the other factor.* For an injective {lean}`ι : Q →* G`, the HNN
+extension of $`G * Q` along the isomorphism
+$`\operatorname{inr}(q) \mapsto \operatorname{inl}(\iota(q))` from the factor {lean}`Q` onto its
+copy in {lean}`G` is the free product of {lean}`G` with the infinite cyclic group
+{lean}`FreeGroup Unit` on $`z`: $`g \mapsto g`, $`t \mapsto z^{-1}`, and hence
+$`q \mapsto z \iota(q) z^{-1}`. -/
 noncomputable def equivCoprodFreeGroup :
     HNNExtension (G ∗ Q) _ _ (rangeEquivRange inr (inl.comp ι)
       (ker_eq_ker_of_injective inr_injective (inl_injective.comp hι))) ≃* G ∗ FreeGroup Unit :=
@@ -81,8 +91,8 @@ noncomputable def equivCoprodFreeGroup :
     (Monoid.Coprod.hom_ext (by ext; simp [toCoprod, ofCoprod])
       (FreeGroup.ext_hom _ _ fun _ => by simp [toCoprod, ofCoprod]))
 
-/-- On the base group `G ∗ Q`, `equivCoprodFreeGroup` is the identity on `G` and conjugation of
-`ι(q)` by `z` on `Q`. -/
+/-- On the base group $`G * Q`, {name}`equivCoprodFreeGroup` is the identity on {lean}`G` and
+conjugation of $`\iota(q)` by $`z` on {lean}`Q`. -/
 @[simp]
 theorem equivCoprodFreeGroup_comp_of :
     (MonoidHom.ofClass (equivCoprodFreeGroup hι)).comp of =
@@ -110,14 +120,15 @@ theorem equivCoprodFreeGroup_symm_inl (g : G) :
     (equivCoprodFreeGroup hι).symm (inl g) = of (inl g) := by
   simp [equivCoprodFreeGroup, ofCoprod]
 
-/-- On the factor `G`, the inverse of `equivCoprodFreeGroup` is the inclusion of `G` into the base
-group `G ∗ Q`. -/
+/-- On the factor {lean}`G`, the inverse of {name}`equivCoprodFreeGroup` is the inclusion of
+{lean}`G` into the base group $`G * Q`. -/
 @[simp]
 theorem equivCoprodFreeGroup_symm_comp_inl :
     (MonoidHom.ofClass (equivCoprodFreeGroup hι).symm).comp inl = of.comp inl := by
   ext; simp
 
-/-- On the infinite cyclic factor, the inverse of `equivCoprodFreeGroup` sends `z` to `t⁻¹`. -/
+/-- On the infinite cyclic factor, the inverse of {name}`equivCoprodFreeGroup` sends $`z` to
+$`t^{-1}`. -/
 @[simp]
 theorem equivCoprodFreeGroup_symm_comp_inr :
     (MonoidHom.ofClass (equivCoprodFreeGroup hι).symm).comp inr =

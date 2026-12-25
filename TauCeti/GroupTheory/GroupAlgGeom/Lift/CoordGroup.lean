@@ -9,58 +9,70 @@ public import TauCeti.GroupTheory.GroupAlgGeom.Automorphism
 public import TauCeti.GroupTheory.GroupAlgGeom.FreeVariables
 public import TauCeti.GroupTheory.GroupAlgGeom.Lift.Basic
 public import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility and lifts in terms of coordinate groups
 
-Let `S ⊆ G[X]` and `T ⊆ G[X ⊔ Y]` be systems of equations over `G`, with solutions sought in a
-group `H` receiving the coefficients through `ι : G →* H`. The system `S ∪ T` in the variables
-`X ⊔ Y` is `jointSystem S T`, the union of `T` with `S` read in the variables `X ⊔ Y`. The
-inclusion of the variables `X` induces a `G`-homomorphism of coordinate groups
-`coordGroupMap ι S T : G_{R(S)} → G_{R(S ∪ T)}`.
+Let $`S \subseteq G[X]` and $`T \subseteq G[X \sqcup Y]` be systems of equations over $`G`, with
+solutions sought in a group $`H` receiving the coefficients through a group homomorphism $`\iota`
+from $`G` to $`H`. The system $`S \cup T` in the variables $`X \sqcup Y` is
+{forward}`TauCeti.GroupAlgGeom.Lift.jointSystem` with arguments S and T, the union of $`T` with $`S`
+read in the variables $`X \sqcup Y`. The inclusion of the variables $`X` induces a $`G`-homomorphism
+of coordinate groups {forward}`TauCeti.GroupAlgGeom.Lift.coordGroupMap` with arguments ι, S and T,
+of type $`G_{R(S)} \to G_{R(S \cup T)}`.
 
-* `T` is compatible with `S` if and only if every `G`-homomorphism `G_{R(S)} → H` extends along
-  `coordGroupMap` to `G_{R(S ∪ T)}`; the map `coordGroupMap` is then injective
-  ([IFT], Proposition 2).
-* `T` admits an `S`-lift if and only if `coordGroupMap` has a left inverse `G`-homomorphism, a
-  retraction of `G_{R(S ∪ T)}` onto `G_{R(S)}`; these retractions correspond, by their values on
-  the variables `Y`, to the solutions of `T` at the generic point of `S` ([IFT], Lemma 40 and
-  Proposition 3).
-* Lifts compose: if `T(X, Y)` admits an `S`-lift `Y(X)` and `T'(X, Y, Z)` admits an
-  `(S ∪ T)`-lift `Z(X, Y)`, then `(Y(X), Z(X, Y(X)))` is an `S`-lift of `T ∪ T'`, where
-  `Z(X, Y(X))` is the image of `Z(X, Y)` under the left inverse of `coordGroupMap` determined by
-  `Y(X)`.
+* $`T` is compatible with $`S` if and only if every $`G`-homomorphism $`G_{R(S)} \to H` extends
+  along {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` to
+  $`G_{R(S \cup T)}`; the map
+  {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` is then injective
+  (\[IFT\], Proposition 2).
+* $`T` admits an $`S`-lift if and only if
+  {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` has a left inverse
+  $`G`-homomorphism, a retraction of $`G_{R(S \cup T)}` onto $`G_{R(S)}`; these retractions
+  correspond, by their values on the variables $`Y`, to the solutions of $`T` at the generic point
+  of $`S` (\[IFT\], Lemma 40 and Proposition 3).
+* Lifts compose: if $`T(X, Y)` admits an $`S`-lift $`Y(X)` and $`T'(X, Y, Z)` admits an
+  $`(S \cup T)`-lift $`Z(X, Y)`, then $`(Y(X), Z(X, Y(X)))` is an $`S`-lift of $`T \cup T'`, where
+  $`Z(X, Y(X))` is the image of $`Z(X, Y)` under the left inverse of
+  {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` determined by $`Y(X)`.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.jointSystem S T`: the system `S ∪ T` in the variables `X ⊔ Y`.
-* `TauCeti.GroupAlgGeom.Lift.coordGroupMap ι S T`: the canonical map `G_{R(S)} → G_{R(S ∪ T)}`.
-* `TauCeti.GroupAlgGeom.Lift.extensionEquiv T hK φ`: for a group `K` separated by `H` over `G` and
-  a `G`-homomorphism `φ : G_{R(S)} → K`, the extensions of `φ` along `coordGroupMap` to
-  `G_{R(S ∪ T)}` correspond, by their values on `Y`, to the solutions of `T` in `K` at the image
-  under `φ` of the generic point of `S`.
-* `TauCeti.GroupAlgGeom.Lift.retractionEquiv ι S T`: the left inverses of `coordGroupMap`
-  correspond, by their values on `Y`, to the solutions of `T` at the generic point of `S`
-  ([IFT], Lemma 40).
+* {forward}`TauCeti.GroupAlgGeom.Lift.jointSystem` with arguments S and T: the system $`S \cup T` in
+  the variables $`X \sqcup Y`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.coordGroupMap` with arguments ι, S and T: the canonical map
+  $`G_{R(S)} \to G_{R(S \cup T)}`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.extensionEquiv` with arguments T, hK and φ: for a group $`K`
+  separated by $`H` over $`G` and a $`G`-homomorphism $`\varphi : G_{R(S)} \to K`, the extensions of
+  $`\varphi` along {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` to
+  $`G_{R(S \cup T)}` correspond, by their values on $`Y`, to the solutions of $`T` in $`K` at the
+  image under $`\varphi` of the generic point of $`S`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.retractionEquiv` with arguments ι, S and T: the left inverses
+  of {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` correspond, by their
+  values on $`Y`, to the solutions of $`T` at the generic point of $`S` (\[IFT\], Lemma 40).
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.isCompatible_iff_forall_exists_gHom`: compatibility as extension of
+* {forward}`TauCeti.GroupAlgGeom.Lift.isCompatible_iff_forall_exists_gHom`: compatibility as
+  extension of homomorphisms.
+* {forward}`TauCeti.GroupAlgGeom.Lift.IsCompatible.coordGroupMap_injective`: for a compatible system
+  the canonical map of coordinate groups is injective. Together with the previous result this is
+  \[IFT\], Proposition 2, which characterises compatibility by the embedding and the extension of
   homomorphisms.
-* `TauCeti.GroupAlgGeom.Lift.IsCompatible.coordGroupMap_injective`: for a compatible system the
-  canonical map of coordinate groups is injective. Together with the previous result this is
-  [IFT], Proposition 2, which characterises compatibility by the embedding and the extension of
-  homomorphisms.
-* `TauCeti.GroupAlgGeom.Lift.hasLift_iff_exists_gHom`: lifts as left inverses of `coordGroupMap`
-  ([IFT], Proposition 3).
-* `TauCeti.GroupAlgGeom.Lift.sumElim_mem_V_image_jointSystem`,
-  `TauCeti.GroupAlgGeom.Lift.HasLift.trans`: composition of lifts.
+* {forward}`TauCeti.GroupAlgGeom.Lift.hasLift_iff_exists_gHom`: lifts as left inverses of
+  {forward (full := TauCeti.GroupAlgGeom.Lift.coordGroupMap)}`coordGroupMap` (\[IFT\], Proposition
+  3).
+* {forward}`TauCeti.GroupAlgGeom.Lift.sumElim_mem_V_image_jointSystem`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.HasLift.trans`: composition of lifts.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §6, Lemmas 36–40 and Propositions 2–3.
-* [LIFT] O. Kharlampovich, A. Myasnikov, *Algebraic geometry over free groups: lifting solutions
+* \[LIFT\] O. Kharlampovich, A. Myasnikov, *Algebraic geometry over free groups: lifting solutions
   into generic points*, Contemp. Math. 378 (2005), §2, Propositions 2.5 and 2.8.
 -/
 
@@ -76,8 +88,8 @@ section Defs
 
 variable (ι : G →* H) (S : Set (GX G X)) (T : Set (GX G (X ⊕ Y)))
 
-/-- The system `S(X) = 1 ∧ T(X, Y) = 1` in the variables `X ⊔ Y`: the equations of `S`, read in
-`G[X ⊔ Y]`, together with those of `T`. -/
+/-- The system $`S(X) = 1 \land T(X, Y) = 1` in the variables $`X \sqcup Y`: the equations of
+{lean}`S`, read in $`G[X \sqcup Y]`, together with those of {lean}`T`. -/
 def jointSystem : Set (GX G (X ⊕ Y)) :=
   addFreeVars Y S ∪ T
 
@@ -97,20 +109,23 @@ theorem jointSystem_empty_right : jointSystem S (∅ : Set (GX G (X ⊕ Y))) = a
   Set.union_empty _
 
 variable {ι} in
-/-- The solutions of `S ∪ T` are the solutions of `T` whose `X`-coordinates solve `S`. -/
+/-- The solutions of $`S \cup T` are the solutions of {lean}`T` whose {lean}`X`-coordinates solve
+{lean}`S`. -/
 @[simp]
 theorem V_jointSystem : V ι (jointSystem S T) = (· ∘ Sum.inl) ⁻¹' V ι S ∩ V ι T := by
   rw [jointSystem_def, V_union, V_addFreeVars]
 
 variable {ι S T} in
-/-- A point solves `S ∪ T` exactly when it solves `T` and its `X`-coordinates solve `S`. -/
+/-- A point solves $`S \cup T` exactly when it solves {lean}`T` and its {lean}`X`-coordinates solve
+{lean}`S`. -/
 theorem mem_V_jointSystem {v : X ⊕ Y → H} : v ∈ V ι (jointSystem S T) ↔
     v ∘ Sum.inl ∈ V ι S ∧ v ∈ V ι T := by
   rw [V_jointSystem, Set.mem_inter_iff, Set.mem_preimage]
 
-/-- The canonical `G`-homomorphism `G_{R(S)} → G_{R(S ∪ T)}` of coordinate groups induced by the
-inclusion of the variables `X` into `X ⊔ Y`: the embedding of `G_{R(S)}` into the coordinate group
-of `S` with the free variables `Y`, followed by the quotient map onto `G_{R(S ∪ T)}`. -/
+/-- The canonical {lean}`G`-homomorphism $`G_{R(S)} \to G_{R(S \cup T)}` of coordinate groups
+induced by the inclusion of the variables {lean}`X` into $`X \sqcup Y`: the embedding of $`G_{R(S)}`
+into the coordinate group of {lean}`S` with the free variables {lean}`Y`, followed by the quotient
+map onto $`G_{R(S \cup T)}`. -/
 def coordGroupMap : GHom (CoordGroup.coeff ι S) (CoordGroup.coeff ι (jointSystem S T)) :=
   (CoordGroup.homOfVSubset <| by
     rw [jointSystem_def]
@@ -120,15 +135,15 @@ end Defs
 
 variable {ι : G →* H} {S : Set (GX G X)} {T : Set (GX G (X ⊕ Y))}
 
-/-- The canonical map of coordinate groups sends the class of a word `w(X)` to the class of the
-same word, read in the variables `X ⊔ Y`. -/
+/-- The canonical map of coordinate groups sends the class of a word $`w(X)` to the class of the
+same word, read in the variables $`X \sqcup Y`. -/
 @[simp]
 theorem coordGroupMap_mk (w : GX G X) : coordGroupMap ι S T (w : CoordGroup ι S) =
     ((inclFreeVars G X Y w : GX G (X ⊕ Y)) : CoordGroup ι (jointSystem S T)) := by
   simp [coordGroupMap]
 
-/-- The canonical map of coordinate groups sends the generic point of `S` to the `X`-coordinates
-of the generic point of `S ∪ T`. -/
+/-- The canonical map of coordinate groups sends the generic point of {lean}`S` to the
+{lean}`X`-coordinates of the generic point of $`S \cup T`. -/
 @[simp]
 theorem coordGroupMap_genericPoint (x : X) : coordGroupMap ι S T (CoordGroup.genericPoint ι S x) =
     CoordGroup.genericPoint ι (jointSystem S T) (Sum.inl x) := by
@@ -140,8 +155,8 @@ theorem coordGroupMap_comp_genericPoint :
       CoordGroup.genericPoint ι (jointSystem S T) ∘ Sum.inl :=
   funext coordGroupMap_genericPoint
 
-/-- Evaluation at a solution `v` of `S ∪ T` restricts along `coordGroupMap` to evaluation at the
-`X`-coordinates of `v`. -/
+/-- Evaluation at a solution {lean}`v` of $`S \cup T` restricts along {name}`coordGroupMap` to
+evaluation at the {lean}`X`-coordinates of {lean}`v`. -/
 @[simp]
 theorem evalGHom_coordGroupMap {v : X ⊕ Y → H} (hv : v ∈ V ι (jointSystem S T))
     (q : CoordGroup ι S) :
@@ -156,8 +171,8 @@ theorem evalGHom_comp_coordGroupMap {v : X ⊕ Y → H} (hv : v ∈ V ι (jointS
       CoordGroup.evalGHom (v ∘ Sum.inl) (mem_V_jointSystem.1 hv).1 :=
   GHom.ext fun _ => by simp
 
-/-- Evaluation at a solution `p` of `S ∪ T` in a group separated by `H` restricts along
-`coordGroupMap` to evaluation at the `X`-coordinates of `p`. -/
+/-- Evaluation at a solution {lean}`p` of $`S \cup T` in a group separated by {lean}`H` restricts
+along {name}`coordGroupMap` to evaluation at the {lean}`X`-coordinates of {lean}`p`. -/
 @[simp]
 theorem evalGHomOfIsSeparatedBy_coordGroupMap {K : Type*} [Group K] {κ : G →* K}
     (hK : IsSeparatedBy κ ι) {p : X ⊕ Y → K} (hp : p ∈ V κ (jointSystem S T))
@@ -174,8 +189,9 @@ theorem evalGHomOfIsSeparatedBy_comp_coordGroupMap {K : Type*} [Group K] {κ : G
       CoordGroup.evalGHomOfIsSeparatedBy hK (p ∘ Sum.inl) (mem_V_jointSystem.1 hp).1 :=
   GHom.ext fun _ => by simp
 
-/-- Restricting a `G`-homomorphism `G_{R(S ∪ T)} → K` into a group separated by `H` along
-`coordGroupMap` restricts the corresponding solution of `S ∪ T` in `K` to its `X`-coordinates. -/
+/-- Restricting a {lean}`G`-homomorphism $`G_{R(S \cup T)} \to K` into a group separated by
+{lean}`H` along {name}`coordGroupMap` restricts the corresponding solution of $`S \cup T` in
+{lean}`K` to its {lean}`X`-coordinates. -/
 @[simp]
 theorem homEquivOfIsSeparatedBy_comp_coordGroupMap {K : Type*} [Group K] {κ : G →* K}
     (hK : IsSeparatedBy κ ι) (φ : GHom (CoordGroup.coeff ι (jointSystem S T)) κ) :
@@ -184,8 +200,8 @@ theorem homEquivOfIsSeparatedBy_comp_coordGroupMap {K : Type*} [Group K] {κ : G
   funext x
   simp
 
-/-- Restricting a `G`-homomorphism `G_{R(S ∪ T)} → H` along `coordGroupMap` restricts the
-corresponding solution of `S ∪ T` to its `X`-coordinates. -/
+/-- Restricting a {lean}`G`-homomorphism $`G_{R(S \cup T)} \to H` along {name}`coordGroupMap`
+restricts the corresponding solution of $`S \cup T` to its {lean}`X`-coordinates. -/
 @[simp]
 theorem homEquiv_comp_coordGroupMap (φ : GHom (CoordGroup.coeff ι (jointSystem S T)) ι) :
     (CoordGroup.homEquiv ι S (φ.comp (coordGroupMap ι S T)) : X → H) =
@@ -195,9 +211,9 @@ theorem homEquiv_comp_coordGroupMap (φ : GHom (CoordGroup.coeff ι (jointSystem
 
 /-! ### Extensions along the canonical map -/
 
-/-- A `G`-homomorphism `ρ` out of the coordinate group of `S ∪ T` restricts along `coordGroupMap`
-to a `G`-homomorphism `φ` out of the coordinate group of `S` exactly when `ρ` and `φ` agree on the
-`X`-coordinates of the generic points. -/
+/-- A {lean}`G`-homomorphism {lean}`ρ` out of the coordinate group of $`S \cup T` restricts along
+{name}`coordGroupMap` to a {lean}`G`-homomorphism {lean}`φ` out of the coordinate group of {lean}`S`
+exactly when {lean}`ρ` and {lean}`φ` agree on the {lean}`X`-coordinates of the generic points. -/
 theorem comp_coordGroupMap_eq_iff {K : Type*} [Group K] {κ : G →* K}
     {ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) κ} {φ : GHom (CoordGroup.coeff ι S) κ} :
     ρ.comp (coordGroupMap ι S T) = φ ↔
@@ -206,9 +222,10 @@ theorem comp_coordGroupMap_eq_iff {K : Type*} [Group K] {κ : G →* K}
   ⟨fun h x => by simpa using DFunLike.congr_fun h (CoordGroup.genericPoint ι S x),
     fun h => CoordGroup.gHom_ext fun x => by simpa [CoordGroup.genericPoint_apply] using h x⟩
 
-/-- If a `G`-homomorphism `ρ` out of the coordinate group of `S ∪ T` restricts along
-`coordGroupMap` to `φ`, then the image under `φ` of the generic point of `S`, together with the
-values of `ρ` on the variables `Y`, is a solution of `T`. -/
+/-- If a {lean}`G`-homomorphism {lean}`ρ` out of the coordinate group of $`S \cup T` restricts along
+{name}`coordGroupMap` to {lean}`φ`, then the image under {lean}`φ` of the generic point of
+{lean}`S`, together with the values of {lean}`ρ` on the variables {lean}`Y`, is a solution of
+{lean}`T`. -/
 theorem sumElim_comp_genericPoint_mem_V_of_comp_eq {K : Type*} [Group K] {κ : G →* K}
     {ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) κ} {φ : GHom (CoordGroup.coeff ι S) κ}
     (hρ : ρ.comp (coordGroupMap ι S T) = φ) : Sum.elim (φ ∘ CoordGroup.genericPoint ι S)
@@ -226,10 +243,11 @@ section Extension
 variable (T) {K : Type*} [Group K] {κ : G →* K} (hK : IsSeparatedBy κ ι)
   (φ : GHom (CoordGroup.coeff ι S) κ)
 
-/-- Let `K` be separated by `H` over `G` and `φ` a `G`-homomorphism from the coordinate group of
-`S` to `K`. The extensions of `φ` along `coordGroupMap` to the coordinate group of `S ∪ T`
-correspond, by their values on the variables `Y`, to the solutions of `T` in `K` at the image
-under `φ` of the generic point of `S`. -/
+/-- Let {lean}`K` be separated by {lean}`H` over {lean}`G` and {lean}`φ` a {lean}`G`-homomorphism
+from the coordinate group of {lean}`S` to {lean}`K`. The extensions of {lean}`φ` along
+{name}`coordGroupMap` to the coordinate group of $`S \cup T` correspond, by their values on the
+variables {lean}`Y`, to the solutions of {lean}`T` in {lean}`K` at the image under {lean}`φ` of the
+generic point of {lean}`S`. -/
 def extensionEquiv :
     {ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) κ // ρ.comp (coordGroupMap ι S T) = φ} ≃
       {w : Y → K // Sum.elim (φ ∘ CoordGroup.genericPoint ι S) w ∈ V κ T} where
@@ -272,8 +290,9 @@ end Extension
 
 /-! ### Compatibility -/
 
-/-- A system `T` is compatible with `S` if and only if every `G`-homomorphism from the coordinate
-group of `S` to `H` extends along `coordGroupMap` to the coordinate group of `S ∪ T`. -/
+/-- A system {lean}`T` is compatible with {lean}`S` if and only if every {lean}`G`-homomorphism from
+the coordinate group of {lean}`S` to {lean}`H` extends along {name}`coordGroupMap` to the coordinate
+group of $`S \cup T`. -/
 theorem isCompatible_iff_forall_exists_gHom : IsCompatible ι S T ↔
     ∀ α : GHom (CoordGroup.coeff ι S) ι, ∃ α' : GHom (CoordGroup.coeff ι (jointSystem S T)) ι,
       α'.comp (coordGroupMap ι S T) = α := by
@@ -288,8 +307,8 @@ theorem isCompatible_iff_forall_exists_gHom : IsCompatible ι S T ↔
     rw [CoordGroup.evalGHom_comp_genericPoint] at hT
     exact ⟨_, hT⟩
 
-/-- If `T` is compatible with `S`, the canonical map `coordGroupMap` from the coordinate group of
-`S` to the coordinate group of `S ∪ T` is injective. -/
+/-- If {lean}`T` is compatible with {lean}`S`, the canonical map {name}`coordGroupMap` from the
+coordinate group of {lean}`S` to the coordinate group of $`S \cup T` is injective. -/
 theorem IsCompatible.coordGroupMap_injective (h : IsCompatible ι S T) :
     Function.Injective (coordGroupMap ι S T) := by
   -- A nontrivial element of the kernel would survive some `α`, which extends along the map.
@@ -300,9 +319,9 @@ theorem IsCompatible.coordGroupMap_injective (h : IsCompatible ι S T) :
 
 /-! ### Lifts as retractions -/
 
-/-- A `G`-homomorphism `ρ` from the coordinate group of `S ∪ T` to the coordinate group of `S` is a
-left inverse of `coordGroupMap` exactly when it sends the `X`-coordinates of the generic point of
-`S ∪ T` to the generic point of `S`. -/
+/-- A {lean}`G`-homomorphism {lean}`ρ` from the coordinate group of $`S \cup T` to the coordinate
+group of {lean}`S` is a left inverse of {name}`coordGroupMap` exactly when it sends the
+{lean}`X`-coordinates of the generic point of $`S \cup T` to the generic point of {lean}`S`. -/
 theorem comp_coordGroupMap_eq_id_iff
     {ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) (CoordGroup.coeff ι S)} :
     ρ.comp (coordGroupMap ι S T) = GHom.id _ ↔
@@ -314,9 +333,9 @@ section Retraction
 
 variable (ι S T)
 
-/-- The left inverses of `coordGroupMap`, which retract the coordinate group of `S ∪ T` onto that
-of `S`, correspond by their values on the variables `Y` to the solutions of `T` at the generic
-point of `S`. -/
+/-- The left inverses of {name}`coordGroupMap`, which retract the coordinate group of $`S \cup T`
+onto that of {lean}`S`, correspond by their values on the variables {lean}`Y` to the solutions of
+{lean}`T` at the generic point of {lean}`S`. -/
 def retractionEquiv :
     {ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) (CoordGroup.coeff ι S) //
         ρ.comp (coordGroupMap ι S T) = GHom.id _} ≃
@@ -351,8 +370,9 @@ theorem retractionEquiv_symm_comp_coordGroupMap (w) :
 
 end Retraction
 
-/-- A system `T` admits an `S`-lift if and only if the canonical map `coordGroupMap` from the
-coordinate group of `S` to the coordinate group of `S ∪ T` has a left inverse `G`-homomorphism. -/
+/-- A system {lean}`T` admits an {lean}`S`-lift if and only if the canonical map
+{name}`coordGroupMap` from the coordinate group of {lean}`S` to the coordinate group of $`S \cup T`
+has a left inverse {lean}`G`-homomorphism. -/
 theorem hasLift_iff_exists_gHom : HasLift ι S T ↔
     ∃ ρ : GHom (CoordGroup.coeff ι (jointSystem S T)) (CoordGroup.coeff ι S),
       ρ.comp (coordGroupMap ι S T) = GHom.id _ := by
@@ -366,12 +386,14 @@ section Composition
 
 variable {Z : Type*} {T' : Set (GX G ((X ⊕ Y) ⊕ Z))}
 
-/-- The composite of two lifts: let `w = Y(X)` be an `S`-lift of `T(X, Y)` and `z = Z(X, Y)` an
-`(S ∪ T)`-lift of `T'(X, Y, Z)`, and let `ρ` be the left inverse of `coordGroupMap ι S T`, a
-retraction of `G_{R(S ∪ T)}` onto `G_{R(S)}`, determined by `w` ([IFT], Lemma 40); it substitutes
-`Y(X)` for `Y`. Then `(Y(X), Z(X, Y(X)))`, that is `Sum.elim w (ρ ∘ z)`, is an `S`-lift of
-`T ∪ T'`. Here `T ∪ T'` is `jointSystem T T'` with its variables renamed from `(X ⊔ Y) ⊔ Z` to
-`X ⊔ (Y ⊔ Z)` along `Equiv.sumAssoc`, so that `Y ⊔ Z` are the further variables of the lift. -/
+/-- The composite of two lifts: let $`w = Y(X)` be an {lean}`S`-lift of $`T(X, Y)` and
+$`z = Z(X, Y)` an $`(S \cup T)`-lift of $`T'(X, Y, Z)`, and let $`\rho` be the left inverse of
+{lean}`coordGroupMap ι S T`, a retraction of $`G_{R(S \cup T)}` onto $`G_{R(S)}`, determined by
+{lean}`w` (\[IFT\], Lemma 40); it substitutes $`Y(X)` for {lean}`Y`. Then $`(Y(X), Z(X, Y(X)))`,
+that is {forward_lean}`Sum.elim w (ρ ∘ z)`, is an {lean}`S`-lift of $`T \cup T'`. Here $`T \cup T'`
+is {lean}`jointSystem T T'` with its variables renamed from $`(X \sqcup Y) \sqcup Z` to
+$`X \sqcup (Y \sqcup Z)` along {name}`Equiv.sumAssoc`, so that $`Y \sqcup Z` are the further
+variables of the lift. -/
 theorem sumElim_mem_V_image_jointSystem {w : Y → CoordGroup ι S}
     (hw : Sum.elim (CoordGroup.genericPoint ι S) w ∈ V (CoordGroup.coeff ι S) T)
     {z : Z → CoordGroup ι (jointSystem S T)}
@@ -397,12 +419,13 @@ theorem sumElim_mem_V_image_jointSystem {w : Y → CoordGroup ι S}
     ext ((_ | _) | _) <;> simp
   simpa only [mem_V, Set.forall_mem_image, GX.eval_renameEquiv, hassoc] using hjoint
 
-/-- Lifts compose: if `T(X, Y)` admits an `S`-lift and `T'(X, Y, Z)` admits an `(S ∪ T)`-lift,
-then `T ∪ T'`, with its variables renamed as in `sumElim_mem_V_image_jointSystem`, admits an
-`S`-lift. By [IFT], §6, Proposition 3 (`hasLift_iff_exists_gHom`), the first hypothesis holds
-exactly when the canonical map `coordGroupMap ι S T : G_{R(S)} → G_{R(S ∪ T)}` has a left inverse
-`G`-homomorphism, that is a retraction of `G_{R(S ∪ T)}` onto `G_{R(S)}` splitting it, so no
-separate retraction hypothesis is needed. -/
+/-- Lifts compose: if $`T(X, Y)` admits an {lean}`S`-lift and $`T'(X, Y, Z)` admits an
+$`(S \cup T)`-lift, then $`T \cup T'`, with its variables renamed as in
+{name}`sumElim_mem_V_image_jointSystem`, admits an {lean}`S`-lift. By \[IFT\], §6, Proposition 3
+({name}`hasLift_iff_exists_gHom`), the first hypothesis holds exactly when the canonical map
+{lean}`coordGroupMap ι S T` : $`G_{R(S)} \to G_{R(S \cup T)}` has a left inverse
+{lean}`G`-homomorphism, that is a retraction of $`G_{R(S \cup T)}` onto $`G_{R(S)}` splitting it, so
+no separate retraction hypothesis is needed. -/
 theorem HasLift.trans (h : HasLift ι S T) (h' : HasLift ι (jointSystem S T) T') :
     HasLift ι S (GX.renameEquiv G (Equiv.sumAssoc X Y Z) '' jointSystem T T') := by
   obtain ⟨w, hw⟩ := hasLift_iff.1 h

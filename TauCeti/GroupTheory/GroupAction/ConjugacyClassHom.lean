@@ -9,35 +9,44 @@ public import Mathlib.Algebra.Group.ConjFinite
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugacy classes of homomorphisms from `ℤ` and into commutative groups
+# Conjugacy classes of homomorphisms from $`\mathbb{Z}` and into commutative groups
 
-`MonoidHom.ConjugacyClass G K` is the set `Rep(G, K)` of homomorphisms `G → K` modulo simultaneous
-conjugation in `K`. This file records two of its basic computations.
+{name}`MonoidHom.ConjugacyClass` applied to $`G` and $`K` is the set $`\operatorname{Rep}(G, K)` of
+homomorphisms $`G \to K` modulo simultaneous conjugation in $`K`. This file records two of its basic
+computations.
 
-* For a commutative target every conjugation is trivial, so the quotient map from `G →* K` is a
-  bijection (`MonoidHom.conjugacyClass_bijective`,
-  `MonoidHom.ConjugacyClass.equivOfIsMulCommutative`).
-* The group `ℤ` is written multiplicatively as `Multiplicative ℤ`, with generator
-  `Multiplicative.ofAdd 1`. A homomorphism from it is determined by its value at that generator,
-  and conjugating the homomorphism conjugates that value, so `Rep(ℤ, H)` is the set of conjugacy
-  classes of `H` (`MonoidHom.ConjugacyClass.intEquivConjClasses`).
+* For a commutative target every conjugation is trivial, so the quotient map from the monoid
+  homomorphisms $`G \to K` is a bijection ({forward}`MonoidHom.conjugacyClass_bijective`,
+  {forward}`MonoidHom.ConjugacyClass.equivOfIsMulCommutative`).
+* The group $`\mathbb{Z}` is written multiplicatively as {lean}`Multiplicative ℤ`, with generator
+  {lean}`Multiplicative.ofAdd 1`. A homomorphism from it is determined by its value at that
+  generator, and conjugating the homomorphism conjugates that value, so
+  $`\operatorname{Rep}(\mathbb{Z}, H)` is the set of conjugacy classes of $`H`
+  ({forward}`MonoidHom.ConjugacyClass.intEquivConjClasses`).
 
-For the trivial target there is a single class, and for `H = S₃` there are three classes of
-homomorphisms from `ℤ`, while there are six homomorphisms: the quotient is needed to count
+For the trivial target there is a single class, and for $`H = S_3` there are three classes of
+homomorphisms from $`\mathbb{Z}`, while there are six homomorphisms: the quotient is needed to count
 representations up to conjugacy.
 
 ## Main definitions
 
-* `MonoidHom.ConjugacyClass.equivOfIsMulCommutative`: for commutative `K`, `Rep(G, K) ≃ (G →* K)`.
-* `MonoidHom.ConjugacyClass.intEquivConjClasses`: `Rep(ℤ, H) ≃ ConjClasses H`,
-  `[ρ] ↦ [ρ (Multiplicative.ofAdd 1)]`.
+* {forward}`MonoidHom.ConjugacyClass.equivOfIsMulCommutative`: for commutative $`K`,
+  $`\operatorname{Rep}(G, K)` is equivalent to the type of monoid homomorphisms from $`G` to $`K`.
+* {forward}`MonoidHom.ConjugacyClass.intEquivConjClasses`:
+  $`\operatorname{Rep}(\mathbb{Z}, H) \simeq \operatorname{ConjClasses}(H)`,
+  $`[\rho] \mapsto [\rho(\operatorname{ofAdd}(1))]`.
 
 ## Main results
 
-* `MonoidHom.ConjugacyClass.natCard_int_perm_fin_three`: `Rep(ℤ, S₃)` has three elements.
-* `MonoidHom.natCard_int_perm_fin_three`: `Hom(ℤ, S₃)` has six elements.
+* {forward}`MonoidHom.ConjugacyClass.natCard_int_perm_fin_three`:
+  $`\operatorname{Rep}(\mathbb{Z}, S_3)` has three elements.
+* {forward}`MonoidHom.natCard_int_perm_fin_three`: $`\operatorname{Hom}(\mathbb{Z}, S_3)` has six
+  elements.
 -/
 
 public section
@@ -74,8 +83,8 @@ section Int
 
 variable {H : Type*} [Group H]
 
-/-- A homomorphism from `ℤ` and its conjugates have conjugate values at the generator
-`Multiplicative.ofAdd 1`, and conversely. -/
+/-- A homomorphism from $`\mathbb{Z}` and its conjugates have conjugate values at the generator
+{lean}`Multiplicative.ofAdd 1`, and conversely. -/
 theorem int_conjugacyClass_eq_iff {ρ σ : Multiplicative ℤ →* H} :
     ρ.conjugacyClass = σ.conjugacyClass ↔
       IsConj (ρ (Multiplicative.ofAdd 1)) (σ (Multiplicative.ofAdd 1)) := by
@@ -88,7 +97,8 @@ end Int
 
 section Checks
 
-/-- `Hom(ℤ, S₃)` has six elements, so `Rep(ℤ, S₃)` is a proper quotient of it. -/
+/-- $`\operatorname{Hom}(\mathbb{Z}, S_3)` has six elements, so
+$`\operatorname{Rep}(\mathbb{Z}, S_3)` is a proper quotient of it. -/
 theorem natCard_int_perm_fin_three :
     Nat.card (Multiplicative ℤ →* Equiv.Perm (Fin 3)) = 6 := by
   rw [← Nat.card_congr (zpowersHom (Equiv.Perm (Fin 3))), Nat.card_perm, Nat.card_eq_fintype_card,
@@ -113,7 +123,7 @@ theorem equivOfIsMulCommutative_conjugacyClass (ρ : G →* K) :
     equivOfIsMulCommutative ρ.conjugacyClass = ρ :=
   (Equiv.ofBijective _ conjugacyClass_bijective).symm_apply_apply ρ
 
-/-- The inverse of `equivOfIsMulCommutative` takes a homomorphism to its class. -/
+/-- The inverse of {name}`equivOfIsMulCommutative` takes a homomorphism to its class. -/
 @[simp]
 theorem equivOfIsMulCommutative_symm_apply (ρ : G →* K) :
     equivOfIsMulCommutative.symm ρ = ρ.conjugacyClass :=
@@ -137,8 +147,8 @@ section Int
 
 variable {H : Type*} [Group H]
 
-/-- **`Rep(ℤ, H)` is the set of conjugacy classes of `H`**, through
-`[ρ] ↦ [ρ (Multiplicative.ofAdd 1)]`, the class of the value at the generator. -/
+/-- *$`\operatorname{Rep}(\mathbb{Z}, H)` is the set of conjugacy classes of {lean}`H`*, through
+$`[\rho] \mapsto [\rho(\operatorname{ofAdd}(1))]`, the class of the value at the generator. -/
 def intEquivConjClasses : ConjugacyClass (Multiplicative ℤ) H ≃ ConjClasses H :=
   Quotient.congr (zpowersHom H).symm fun ρ σ ↦ by
     rw [← Quotient.eq, quotient_mk_eq_conjugacyClass, quotient_mk_eq_conjugacyClass,
@@ -146,23 +156,23 @@ def intEquivConjClasses : ConjugacyClass (Multiplicative ℤ) H ≃ ConjClasses 
     -- The relation of the setoid `IsConj.setoid H` underlying `ConjClasses H` is `IsConj`.
     exact Iff.rfl
 
-/-- The class of `ρ` corresponds to the conjugacy class of its value at the generator
-`Multiplicative.ofAdd 1`. -/
+/-- The class of {lean}`ρ` corresponds to the conjugacy class of its value at the generator
+{lean}`Multiplicative.ofAdd 1`. -/
 @[simp]
 theorem intEquivConjClasses_conjugacyClass (ρ : Multiplicative ℤ →* H) :
     intEquivConjClasses ρ.conjugacyClass = ConjClasses.mk (ρ (Multiplicative.ofAdd 1)) := by
   rw [← quotient_mk_eq_conjugacyClass]
   exact Quotient.congr_mk _ _ ρ
 
-/-- The class corresponding to the conjugacy class of `h` is that of `n ↦ h ^ n`. -/
+/-- The class corresponding to the conjugacy class of {lean}`h` is that of $`n \mapsto h^n`. -/
 @[simp]
 theorem intEquivConjClasses_symm_mk (h : H) :
     intEquivConjClasses.symm (ConjClasses.mk h) = (zpowersHom H h).conjugacyClass := by
   rw [Equiv.symm_apply_eq, intEquivConjClasses_conjugacyClass, ← zpowersHom_symm_apply,
     Equiv.symm_apply_apply]
 
-/-- Changing the target group along `f` corresponds to the map `ConjClasses.map f` of conjugacy
-classes. -/
+/-- Changing the target group along {lean}`f` corresponds to the map {lean}`ConjClasses.map f` of
+conjugacy classes. -/
 @[simp]
 theorem intEquivConjClasses_postcomp {L : Type*} [Group L] (f : H →* L)
     (c : ConjugacyClass (Multiplicative ℤ) H) :
@@ -178,7 +188,7 @@ end Int
 
 section Checks
 
-/-- `Rep(ℤ, S₃)` has three elements, the conjugacy classes of `S₃`. -/
+/-- $`\operatorname{Rep}(\mathbb{Z}, S_3)` has three elements, the conjugacy classes of $`S_3`. -/
 theorem natCard_int_perm_fin_three :
     Nat.card (ConjugacyClass (Multiplicative ℤ) (Equiv.Perm (Fin 3))) = 3 := by
   rw [Nat.card_congr intEquivConjClasses, Nat.card_eq_fintype_card]

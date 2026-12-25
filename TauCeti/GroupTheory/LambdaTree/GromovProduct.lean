@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.LambdaTree.ZeroHyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Branch points and Gromov products in `Λ`-trees
+# Branch points and Gromov products in $`\Lambda`-trees
 
-Let `X` be a `Λ`-tree, with metric `d`. For a base point `v` and two points `x` and `y`, the
-segments `[v, x]` and `[v, y]` share an initial segment `[v, w]`, and the branch point `w` lies on
-the segment `[x, y]`. Comparing lengths along these three segments gives
-`d v x + d v y - d x y = 2 • d v w`. Thus the Gromov product
-`(x · y)_v = (d v x + d v y - d x y) / 2`, which a priori lies only in the divisible hull of `Λ`,
-is the element `d v w` of `Λ`.
+Let $`X` be a $`\Lambda`-tree, with metric $`d`. For a base point $`v` and two points $`x` and $`y`,
+the segments $`[v, x]` and $`[v, y]` share an initial segment $`[v, w]`, and the branch point $`w`
+lies on the segment $`[x, y]`. Comparing lengths along these three segments gives
+$`d v x + d v y - d x y = 2 \cdot d v w`. Thus the Gromov product
+$`(x \cdot y)_v = (d v x + d v y - d x y) / 2`, which a priori lies only in the divisible hull of
+$`\Lambda`, is the element $`d v w` of $`\Lambda`.
 
-The Gromov products of a `Λ`-tree are moreover `0`-hyperbolic:
-`min ((x · y)_v, (y · z)_v) ≤ (x · z)_v`. Of the two branch points of `x` and `z` with `y`, the
-one nearer to `v` lies on both `[v, x]` and `[v, z]`, hence on their common initial segment.
+The Gromov products of a $`\Lambda`-tree are moreover $`0`-hyperbolic:
+$`\min ((x \cdot y)_v, (y \cdot z)_v) \le (x \cdot z)_v`. Of the two branch points of $`x` and $`z`
+with $`y`, the one nearer to $`v` lies on both $`[v, x]` and $`[v, z]`, hence on their common
+initial segment.
 
-These are the properties of a `Λ`-tree which make the based length function `g ↦ d v (g • v)` of
-an isometric action a Lyndon length function whose Gromov products lie in `Λ`. Along the way the
-segments of a `Λ`-tree are characterised by the triangle equality: `u` lies on `[x, y]` if and
-only if `d x u + d u y = d x y`, a point of `[x, y]` is determined by its distance to `x`, and the
-distance between `u₁ ∈ [v, x]` and `u₂ ∈ [v, y]` is expressed in terms of their distances to `v`
-and `(x · y)_v`.
+These are the properties of a $`\Lambda`-tree which make the based length function
+$`g \mapsto d v (g \cdot v)` of an isometric action a Lyndon length function whose Gromov products
+lie in $`\Lambda`. Along the way the segments of a $`\Lambda`-tree are characterised by the triangle
+equality: $`u` lies on $`[x, y]` if and only if $`d x u + d u y = d x y`, a point of $`[x, y]` is
+determined by its distance to $`x`, and the distance between $`u_1 \in [v, x]` and $`u_2 \in [v, y]`
+is expressed in terms of their distances to $`v` and $`(x \cdot y)_v`.
 
-Passing from Gromov products to distances gives the four-point `0`-hyperbolicity inequality
-`d x y + d z w ≤ max (d x z + d y w) (d x w + d y z)`. Conversely, combining the four-point
-inequality with the single-base-point criterion `TauCeti.LambdaMetric.IsGeodesic.isTree` shows that
-a nonempty geodesic `Λ`-metric space whose Gromov products lie in `Λ` is a `Λ`-tree if and only if
-it satisfies the four-point inequality (`TauCeti.LambdaMetric.isTree_iff_four_point`).
+Passing from Gromov products to distances gives the four-point $`0`-hyperbolicity inequality
+$`d x y + d z w \le \max(d x z + d y w, d x w + d y z)`. Conversely, combining the four-point
+inequality with the single-base-point criterion {name}`TauCeti.LambdaMetric.IsGeodesic.isTree` shows
+that a nonempty geodesic $`\Lambda`-metric space whose Gromov products lie in $`\Lambda` is a
+$`\Lambda`-tree if and only if it satisfies the four-point inequality
+({forward}`TauCeti.LambdaMetric.isTree_iff_four_point`).
 
 ## Main results
 
-* `TauCeti.LambdaMetric.IsTree.exists_segment_inter_segment_eq`: `[v, x] ∩ [v, y] = [v, w]` for
-  some `w ∈ [x, y]`.
-* `TauCeti.LambdaMetric.IsTree.two_nsmul_dist_eq`: for such a branch point `w`,
-  `2 • d v w = d v x + d v y - d x y`.
-* `TauCeti.LambdaMetric.IsTree.even_dist_add_dist_sub_dist`: `d v x + d v y - d x y ∈ 2Λ`.
-* `TauCeti.LambdaMetric.IsTree.mem_segment_iff`: `u ∈ [x, y]` if and only if
-  `d x u + d u y = d x y`.
-* `TauCeti.LambdaMetric.IsTree.eq_of_mem_segment_of_dist_eq`: a point of `[x, y]` is determined by
-  its distance from `x`.
-* `TauCeti.LambdaMetric.IsTree.dist_of_mem_segment`: formula for `d u₁ u₂` when `u₁ ∈ [v, x]` and
-  `u₂ ∈ [v, y]`.
-* `TauCeti.LambdaMetric.IsTree.min_dist_add_dist_sub_dist_le`,
-  `TauCeti.LambdaMetric.IsTree.four_point`: `Λ`-trees are `0`-hyperbolic.
-* `TauCeti.LambdaMetric.isTree_of_four_point`, `TauCeti.LambdaMetric.isTree_iff_four_point`:
-  a nonempty geodesic `Λ`-metric space whose Gromov products lie in `Λ` is a `Λ`-tree if and only
-  if it satisfies the four-point `0`-hyperbolicity inequality.
+* {forward}`TauCeti.LambdaMetric.IsTree.exists_segment_inter_segment_eq`:
+  $`[v, x] \cap [v, y] = [v, w]` for some $`w \in [x, y]`.
+* {forward}`TauCeti.LambdaMetric.IsTree.two_nsmul_dist_eq`: for such a branch point $`w`,
+  $`2 \cdot d v w = d v x + d v y - d x y`.
+* {forward}`TauCeti.LambdaMetric.IsTree.even_dist_add_dist_sub_dist`:
+  $`d v x + d v y - d x y \in 2\Lambda`.
+* {forward}`TauCeti.LambdaMetric.IsTree.mem_segment_iff`: $`u \in [x, y]` if and only if
+  $`d x u + d u y = d x y`.
+* {forward}`TauCeti.LambdaMetric.IsTree.eq_of_mem_segment_of_dist_eq`: a point of $`[x, y]` is
+  determined by its distance from $`x`.
+* {forward}`TauCeti.LambdaMetric.IsTree.dist_of_mem_segment`: formula for $`d u_1 u_2` when
+  $`u_1 \in [v, x]` and $`u_2 \in [v, y]`.
+* {forward}`TauCeti.LambdaMetric.IsTree.min_dist_add_dist_sub_dist_le`,
+  {forward}`TauCeti.LambdaMetric.IsTree.four_point`: $`\Lambda`-trees are $`0`-hyperbolic.
+* {forward}`TauCeti.LambdaMetric.isTree_of_four_point`,
+  {forward}`TauCeti.LambdaMetric.isTree_iff_four_point`: a nonempty geodesic $`\Lambda`-metric space
+  whose Gromov products lie in $`\Lambda` is a $`\Lambda`-tree if and only if it satisfies the
+  four-point $`0`-hyperbolicity inequality.
 
 ## References
 
-* I. Chiswell, *Introduction to Λ-trees*, World Scientific, 2001, §§1.2 and 2.1 (Lemma 1.2.5 and
+* I. Chiswell, _Introduction to Λ-trees_, World Scientific, 2001, §§1.2 and 2.1 (Lemma 1.2.5 and
   Theorem 2.1.6).
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-Archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §4.2, Lemma 8.
@@ -75,8 +82,8 @@ namespace IsTree
 variable (hd : d.IsTree)
 include hd
 
-/-- In a `Λ`-tree, the segments `[v, x]` and `[v, y]` intersect in a segment `[v, w]` whose end
-`w`, the point where they branch, lies on `[x, y]`. -/
+/-- In a {lean}`Λ`-tree, the segments $`[v, x]` and $`[v, y]` intersect in a segment $`[v, w]` whose
+end $`w`, the point where they branch, lies on $`[x, y]`. -/
 theorem exists_segment_inter_segment_eq (v x y : X) :
     ∃ w ∈ hd.segment x y, hd.segment v x ∩ hd.segment v y = hd.segment v w := by
   have hσ := hd.isSegment_segment v x
@@ -136,8 +143,8 @@ theorem exists_segment_inter_segment_eq (v x y : X) :
   simp only [mem_uIcc] at hmid hx hy
   grind
 
-/-- If `[v, x]` and `[v, y]` branch at a point `w` of `[x, y]`, then `d v w` is the Gromov product
-`(x · y)_v`: twice it is `d v x + d v y - d x y`. -/
+/-- If $`[v, x]` and $`[v, y]` branch at a point {lean}`w` of $`[x, y]`, then {lean}`d v w` is the
+Gromov product $`(x \cdot y)_v`: twice it is {lean}`d v x + d v y - d x y`. -/
 theorem two_nsmul_dist_eq {v x y w : X} (hw : w ∈ hd.segment x y)
     (h : hd.segment v x ∩ hd.segment v y = hd.segment v w) :
     2 • d v w = d v x + d v y - d x y := by
@@ -147,14 +154,14 @@ theorem two_nsmul_dist_eq {v x y w : X} (hw : w ∈ hd.segment x y)
     ← (hd.isSegment_segment x y).dist_add_dist hw, d.symm x w]
   grind
 
-/-- In a `Λ`-tree, `d v x + d v y - d x y` lies in `2Λ`, so the Gromov product `(x · y)_v` lies in
-`Λ`. -/
+/-- In a {lean}`Λ`-tree, {lean}`d v x + d v y - d x y` lies in $`2\Lambda`, so the Gromov product
+$`(x \cdot y)_v` lies in {lean}`Λ`. -/
 theorem even_dist_add_dist_sub_dist (v x y : X) : Even (d v x + d v y - d x y) := by
   obtain ⟨w, hw, h⟩ := hd.exists_segment_inter_segment_eq v x y
   exact ⟨d v w, by rw [← hd.two_nsmul_dist_eq hw h, two_nsmul]⟩
 
-/-- In a `Λ`-tree, a point lies on the segment `[x, y]` if and only if it satisfies the triangle
-equality `d x u + d u y = d x y`. -/
+/-- In a {lean}`Λ`-tree, a point lies on the segment $`[x, y]` if and only if it satisfies the
+triangle equality {lean}`d x u + d u y = d x y`. -/
 theorem mem_segment_iff {x y u : X} : u ∈ hd.segment x y ↔ d x u + d u y = d x y := by
   refine ⟨(hd.isSegment_segment x y).dist_add_dist, fun h => ?_⟩
   -- The branch point `w` of `[u, x]` and `[u, y]` lies on `[x, y]`, and
@@ -165,14 +172,14 @@ theorem mem_segment_iff {x y u : X} : u ∈ hd.segment x y ↔ d x u + d u y = d
   have : d u w = 0 := by grind [d.nonneg u w]
   rwa [d.eq_zero_iff.1 this]
 
-/-- In a `Λ`-tree, a point of the segment `[x, y]` is uniquely determined by its distance from
-`x`. -/
+/-- In a {lean}`Λ`-tree, a point of the segment $`[x, y]` is uniquely determined by its distance
+from {lean}`x`. -/
 theorem eq_of_mem_segment_of_dist_eq {x y u v : X} (hu : u ∈ hd.segment x y)
     (hv : v ∈ hd.segment x y) (h : d x u = d x v) : u = v :=
   (hd.isSegment_segment x y).eq_of_dist_eq hu hv h
 
-/-- In a `Λ`-tree, the distance between `u₁ ∈ [v, x]` and `u₂ ∈ [v, y]` depends only on their
-distances from `v` and the doubled Gromov product `d v x + d v y - d x y`. -/
+/-- In a {lean}`Λ`-tree, the distance between $`u_1 \in [v, x]` and $`u_2 \in [v, y]` depends only
+on their distances from {lean}`v` and the doubled Gromov product {lean}`d v x + d v y - d x y`. -/
 theorem dist_of_mem_segment {v x y u₁ u₂ : X} (hu₁ : u₁ ∈ hd.segment v x)
     (hu₂ : u₂ ∈ hd.segment v y) :
     d u₁ u₂ = d v u₁ + d v u₂ -
@@ -224,8 +231,8 @@ theorem dist_of_mem_segment {v x y u₁ u₂ : X} (hu₁ : u₁ ∈ hd.segment v
       rw [two_nsmul, two_nsmul, two_nsmul]
       grind
 
-/-- `Λ`-trees are `0`-hyperbolic: the Gromov products satisfy
-`min ((x · y)_v, (y · z)_v) ≤ (x · z)_v`, stated here for their doubles. -/
+/-- {lean}`Λ`-trees are $`0`-hyperbolic: the Gromov products satisfy
+$`\min ((x \cdot y)_v, (y \cdot z)_v) \le (x \cdot z)_v`, stated here for their doubles. -/
 theorem min_dist_add_dist_sub_dist_le (v x y z : X) :
     min (d v x + d v y - d x y) (d v y + d v z - d y z) ≤ d v x + d v z - d x z := by
   obtain ⟨a, ha, hxy⟩ := hd.exists_segment_inter_segment_eq v x y
@@ -255,10 +262,10 @@ theorem min_dist_add_dist_sub_dist_le (v x y z : X) :
 
 end IsTree
 
-/-! ### Characterisation of `Λ`-trees by four-point `0`-hyperbolicity -/
+/-! ### Characterisation of $`\Lambda`-trees by four-point $`0`-hyperbolicity -/
 
-/-- `0`-hyperbolicity of the Gromov products at a single base point `v₀` implies the four-point
-`0`-hyperbolicity inequality everywhere (Chiswell, Lemma 1.2.5). -/
+/-- $`0`-hyperbolicity of the Gromov products at a single base point {lean}`v₀` implies the
+four-point $`0`-hyperbolicity inequality everywhere (Chiswell, Lemma 1.2.5). -/
 theorem four_point_of_min_dist_add_dist_sub_dist_le {v₀ : X}
     (hhyp : ∀ x y z : X,
       min (d v₀ x + d v₀ y - d x y) (d v₀ y + d v₀ z - d y z) ≤ d v₀ x + d v₀ z - d x z)
@@ -273,14 +280,15 @@ theorem four_point_of_min_dist_add_dist_sub_dist_le {v₀ : X}
   rw [d.symm z x] at h₃
   grind
 
-/-- The four-point `0`-hyperbolicity inequality in a `Λ`-tree: of the three sums of opposite
+/-- The four-point $`0`-hyperbolicity inequality in a {lean}`Λ`-tree: of the three sums of opposite
 distances among four points, the largest two are equal. -/
 theorem IsTree.four_point (hd : d.IsTree) (x y z w : X) :
     d x y + d z w ≤ max (d x z + d y w) (d x w + d y z) :=
   four_point_of_min_dist_add_dist_sub_dist_le (hd.min_dist_add_dist_sub_dist_le w) x y z w
 
-/-- A nonempty geodesic `Λ`-metric space whose doubled Gromov products are even and which satisfies
-the four-point `0`-hyperbolicity inequality is a `Λ`-tree (Chiswell, Theorem 2.1.6). -/
+/-- A nonempty geodesic {lean}`Λ`-metric space whose doubled Gromov products are even and which
+satisfies the four-point $`0`-hyperbolicity inequality is a {lean}`Λ`-tree (Chiswell, Theorem
+2.1.6). -/
 theorem isTree_of_four_point [Nonempty X] (hgeo : d.IsGeodesic)
     (heven : ∀ v x y : X, Even (d v x + d v y - d x y))
     (hfour : ∀ x y z w : X, d x y + d z w ≤ max (d x z + d y w) (d x w + d y z)) :
@@ -291,8 +299,8 @@ theorem isTree_of_four_point [Nonempty X] (hgeo : d.IsGeodesic)
   rw [d.symm x v, d.symm y v, d.symm z v, d.symm z y] at h
   grind
 
-/-- A `Λ`-metric space is a `Λ`-tree if and only if it is nonempty and geodesic, its doubled Gromov
-products are even, and it satisfies the four-point `0`-hyperbolicity inequality. -/
+/-- A {lean}`Λ`-metric space is a {lean}`Λ`-tree if and only if it is nonempty and geodesic, its
+doubled Gromov products are even, and it satisfies the four-point $`0`-hyperbolicity inequality. -/
 theorem isTree_iff_four_point :
     d.IsTree ↔ Nonempty X ∧ d.IsGeodesic ∧ (∀ v x y : X, Even (d v x + d v y - d x y)) ∧
       ∀ x y z w : X, d x y + d z w ≤ max (d x z + d y w) (d x w + d y z) :=

@@ -11,48 +11,51 @@ import TauCeti.GroupTheory.FreeGroup.CSA
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Conjugacy
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
 import TauCeti.GroupTheory.NoncommPiCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solutions of a level over a group are covered by a tower
 
-Let `L` be a level of a triangular quasi-quadratic system, in the variables `X` and with
-coefficients in a group `K`, and let `f : K →* H` read the coefficients in a group `H`. The
-`H`-points of `L` are the solutions in `H` of the equations of `L` with coefficients `f c`. This
-file shows, for the levels of types (2)–(4), that they are *covered by a normalized tower over
-`H`*: there are a tower `T` over `H` and a point `q ∈ T^X` of `L` such that every `H`-point of `L`
-is `ρ ∘ q` for a homomorphism `ρ : T → H` over `H`.
+Let $`L` be a level of a triangular quasi-quadratic system, in the variables $`X` and with
+coefficients in a group $`K`, and let a homomorphism $`f` from $`K` to $`H` read the coefficients in
+a group $`H`. The $`H`-points of $`L` are the solutions in $`H` of the equations of $`L` with
+coefficients $`f(c)`. This file shows, for the levels of types (2)–(4), that they are *covered by a
+normalized tower over $`H`*: there are a tower $`T` over $`H` and a point $`q \in T^X` of $`L` such
+that every $`H`-point of $`L` is $`\rho \circ q` for a homomorphism $`\rho : T \to H` over $`H`.
 
-Only `H`-points are covered: a solution in a group `F` of the level with its coefficients read in
-`F` through a homomorphism `H → F` need not factor through the tower.
+Only $`H`-points are covered: a solution in a group $`F` of the level with its coefficients read in
+$`F` through a homomorphism $`H \to F` need not factor through the tower.
 
 ## Main results
 
-* `TauCeti.LimitGroup.NTQ.Level.exists_tower_empty`,
-  `TauCeti.LimitGroup.NTQ.Level.exists_tower_abelian`: the `H`-points of an empty or abelian level
-  are covered by a tower over `H`.
-* `TauCeti.LimitGroup.NTQ.Level.exists_tower_centralizer`: over a commutative transitive group
-  `H`, the `H`-points of a centralizer level are covered by a tower over `H`.
+* {forward}`TauCeti.LimitGroup.NTQ.Level.exists_tower_empty`,
+  {forward}`TauCeti.LimitGroup.NTQ.Level.exists_tower_abelian`: the $`H`-points of an empty or
+  abelian level are covered by a tower over $`H`.
+* {forward}`TauCeti.LimitGroup.NTQ.Level.exists_tower_centralizer`: over a commutative transitive
+  group $`H`, the $`H`-points of a centralizer level are covered by a tower over $`H`.
 
 ## Implementation notes
 
 The tower depends on the kind of the level:
 
-* an empty level: the free level `H[X] = H ∗ F(X)`;
-* an abelian level: the abelian level `H ∗ ℤ^X`;
-* a centralizer level, over a commutative transitive group `H`: `H` itself when two nontrivial
+* an empty level: the free level $`H[X] = H * F(X)`;
+* an abelian level: the abelian level $`H * \mathbb{Z}^X`;
+* a centralizer level, over a commutative transitive group $`H`: $`H` itself when two nontrivial
   coefficients do not commute (then the only solution is trivial), the abelian level when all
-  coefficients are `1`, and otherwise one quadratic level `y⁻¹ c y c⁻¹ = 1` for each variable,
-  stacked, for a nontrivial coefficient `c`; the top carrier is separated by `H`, so the
-  centralizer of `c` in it is abelian and the new letters commute.
+  coefficients are $`1`, and otherwise one quadratic level $`y^{-1} c y c^{-1} = 1` for each
+  variable, stacked, for a nontrivial coefficient $`c`; the top carrier is separated by $`H`, so the
+  centralizer of $`c` in it is abelian and the new letters commute.
 
 A raw level of type (2) is thus normalized by quadratic conjugacy levels, not by an admissible
 extension of a centralizer, which would need finitely generated abelian centralizers.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.6, proof of Theorem 6.
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §5, Lemmas 8–9.
 -/
@@ -68,7 +71,8 @@ namespace TauCeti.LimitGroup.NTQ.Level
 
 variable {K : Type v} [Group K] {H : Type u} [Group H] {X : Type u} [Finite X]
 
-/-- The `H`-points of an empty level, that is all of `H^X`, are covered by a tower over `H`. -/
+/-- The {lean}`H`-points of an empty level, that is all of $`H^X`, are covered by a tower over
+{lean}`H`. -/
 theorem exists_tower_empty (f : K →* H) :
     ∃ (T : Type u) (_ : Group T) (j : H →* T) (_ : Tower H T j) (q : X → T),
       q ∈ V (j.comp f) (empty : Level K X).equations ∧
@@ -76,8 +80,8 @@ theorem exists_tower_empty (f : K →* H) :
   ⟨GX H X, inferInstance, inl, Tower.single (.free X), fun x ↦ inr (FreeGroup.of x), by simp,
     fun v _ ↦ ⟨evalGHom (.id H) v, funext fun x ↦ by simp⟩⟩
 
-/-- The `H`-points of an abelian level, the pairwise commuting tuples, are covered by a tower over
-`H`. -/
+/-- The {lean}`H`-points of an abelian level, the pairwise commuting tuples, are covered by a tower
+over {lean}`H`. -/
 theorem exists_tower_abelian (f : K →* H) :
     ∃ (T : Type u) (_ : Group T) (j : H →* T) (_ : Tower H T j) (q : X → T),
       q ∈ V (j.comp f) (abelian : Level K X).equations ∧
@@ -95,10 +99,10 @@ section Centralizer
 
 open Quadratic.Standard
 
-/-- Over `H` and for `c ≠ 1`, the tower of `n` stacked quadratic levels `yᵢ⁻¹ c yᵢ c⁻¹ = 1` has a
-top carrier `T` separated by `H`, the letters `yᵢ` commute with `c` in `T`, and every tuple of
-elements of `H` commuting with `c` is the image of `(y₁, …, yₙ)` under a homomorphism `T → H`
-over `H`. -/
+/-- Over {lean}`H` and for $`c \ne 1`, the tower of {lean}`n` stacked quadratic levels
+$`y_i^{-1} c y_i c^{-1} = 1` has a top carrier $`T` separated by {lean}`H`, the letters $`y_i`
+commute with {lean}`c` in $`T`, and every tuple of elements of {lean}`H` commuting with {lean}`c` is
+the image of $`(y_1, \ldots, y_n)` under a homomorphism $`T \to H` over {lean}`H`. -/
 private theorem exists_tower_centralizerEquation {c : H} (hc : c ≠ 1) : ∀ n : ℕ,
     ∃ (T : Type u) (_ : Group T) (j : H →* T) (_ : Tower H T j) (q : Fin n → T),
       IsSeparatedBy j (MonoidHom.id H) ∧ (∀ i, Commute (q i) (j c)) ∧
@@ -129,10 +133,10 @@ private theorem exists_tower_centralizerEquation {c : H} (hc : c ≠ 1) : ∀ n 
       · simp
       · simpa [Fin.tail] using congrFun hρ i
 
-/-- Over a commutative transitive group `H`, if a coefficient `c₀ ∈ U` with `f c₀ ≠ 1` commutes
-with all the coefficients `f c`, `c ∈ U`, then the `H`-points of the centralizer level, the tuples
-in the centralizer of `f c₀`, are covered by the stacked conjugacy levels
-`y⁻¹ (f c₀) y (f c₀)⁻¹ = 1`. -/
+/-- Over a commutative transitive group {lean}`H`, if a coefficient $`c_0 \in U` with
+{lean}`f c₀ ≠ 1` commutes with all the coefficients $`f(c)`, $`c \in U`, then the {lean}`H`-points
+of the centralizer level, the tuples in the centralizer of {lean}`f c₀`, are covered by the stacked
+conjugacy levels $`y^{-1} (f c_0) y (f c_0)^{-1} = 1`. -/
 private theorem exists_tower_centralizer_of_commute (hH : IsCommTransitive H) (f : K →* H)
     {U : Set K} (hU : U.Finite) {c₀ : K} (hc₀ : c₀ ∈ U) (hfc₀ : f c₀ ≠ 1)
     (hU' : ∀ c ∈ U, Commute (f c) (f c₀)) :
@@ -154,8 +158,9 @@ private theorem exists_tower_centralizer_of_commute (hH : IsCommTransitive H) (f
   · obtain ⟨ρ, hρ⟩ := hcov (v ∘ e.symm) fun i ↦ (mem_V_centralizer.1 hv).2 _ c₀ hc₀
     exact ⟨ρ, funext fun x ↦ by simpa using congrFun hρ (e x)⟩
 
-/-- Over a commutative transitive group `H`, the `H`-points of a centralizer level, the tuples of
-pairwise commuting elements commuting with the coefficients, are covered by a tower over `H`. -/
+/-- Over a commutative transitive group {lean}`H`, the {lean}`H`-points of a centralizer level, the
+tuples of pairwise commuting elements commuting with the coefficients, are covered by a tower over
+{lean}`H`. -/
 theorem exists_tower_centralizer (hH : IsCommTransitive H) (f : K →* H) (U : Set K)
     (hU : U.Finite) :
     ∃ (T : Type u) (_ : Group T) (j : H →* T) (_ : Tower H T j) (q : X → T),

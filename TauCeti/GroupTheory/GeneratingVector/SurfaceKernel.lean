@@ -7,49 +7,57 @@ module
 
 public import TauCeti.GroupTheory.GeneratingVector.Basic
 public import TauCeti.GroupTheory.GeneratingVector.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating vectors are surface-kernel epimorphisms
 
-A *surface-kernel epimorphism* of signature `σ = (h; m₁, …, m_r)` onto a group `G` is a
-surjective homomorphism `φ : SignatureGroup σ →* G` under which each peripheral generator `C j`
-keeps its full order `m_j`. Classically, when `σ` is hyperbolic and `G` is finite, the kernel
-of such a `φ` is a torsion-free subgroup of finite index of the Fuchsian group of signature `σ`,
-hence the fundamental group of a compact surface on which `G` acts with quotient signature `σ`;
-that theorem is not proved here.
+A _surface-kernel epimorphism_ of signature $`\sigma = (h; m_1, \dots, m_r)` onto a group $`G` is a
+surjective homomorphism $`\varphi` from {name}`TauCeti.SignatureGroup` $`\sigma` to $`G` under which
+each peripheral generator {name}`TauCeti.SignatureGroup.C` $`j` keeps its full order $`m_j`.
+Classically, when $`\sigma` is hyperbolic and $`G` is finite, the kernel of such a $`\varphi` is a
+torsion-free subgroup of finite index of the Fuchsian group of signature $`\sigma`, hence the
+fundamental group of a compact surface on which $`G` acts with quotient signature $`\sigma`; that
+theorem is not proved here.
 
-This file shows that these epimorphisms are exactly the generating vectors of `G` with
-signature `σ`, read off by evaluation on the distinguished generators `A i`, `B i`, `C j`. The
-universal property `TauCeti.SignatureGroup.homEquiv` turns the product relation and the power
-relations of a generating vector into a homomorphism; the generation condition becomes
-surjectivity through `TauCeti.SignatureGroup.range_eq_closure`, and the exact orders of the
-branch entries are the exact orders of the images of the `C j`. Transport along isomorphisms,
-the action of `MulAut G` and simultaneous conjugation on generating vectors become
-post-composition with group isomorphisms.
+This file shows that these epimorphisms are exactly the generating vectors of $`G` with signature
+$`\sigma`, read off by evaluation on the distinguished generators {name}`TauCeti.SignatureGroup.A`
+$`i`, {name}`TauCeti.SignatureGroup.B` $`i`, {name}`TauCeti.SignatureGroup.C` $`j`. The universal
+property {name}`TauCeti.SignatureGroup.homEquiv` turns the product relation and the power relations
+of a generating vector into a homomorphism; the generation condition becomes surjectivity through
+{name}`TauCeti.SignatureGroup.range_eq_closure`, and the exact orders of the branch entries are the
+exact orders of the images of the {name}`TauCeti.SignatureGroup.C` $`j`. Transport along
+isomorphisms, the action of {name}`MulAut` $`G` and simultaneous conjugation on generating vectors
+become post-composition with group isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.SurfaceKernelHom G σ`: the surjective homomorphisms `SignatureGroup σ →* G` with
-  `orderOf (φ (C j)) = σ.m j` for every `j`.
-* `TauCeti.SurfaceKernelHom.map`, `TauCeti.SurfaceKernelHom.mapEquiv`: post-composition with a
-  group isomorphism, giving the action of `MulAut G` and the action of `G` by conjugation on
-  `SurfaceKernelHom G σ`.
-* `TauCeti.GenVector.surfaceKernelHomEquiv`: the equivalence between generating vectors and
-  surface-kernel epimorphisms, whose inverse is evaluation on `A i`, `B i` and `C j`.
+* {forward}`TauCeti.SurfaceKernelHom` $`G` $`\sigma`: the surjective homomorphisms from
+  {name}`TauCeti.SignatureGroup` $`\sigma` to $`G` with
+  $`\operatorname{orderOf}(\varphi(C(j))) = m_j` for every $`j`.
+* {forward}`TauCeti.SurfaceKernelHom.map`, {forward}`TauCeti.SurfaceKernelHom.mapEquiv`:
+  post-composition with a group isomorphism, giving the action of {name}`MulAut` $`G` and the action
+  of $`G` by conjugation on {forward}`TauCeti.SurfaceKernelHom` $`G` $`\sigma`.
+* {forward}`TauCeti.GenVector.surfaceKernelHomEquiv`: the equivalence between generating vectors and
+  surface-kernel epimorphisms, whose inverse is evaluation on {name}`TauCeti.SignatureGroup.A` $`i`,
+  {name}`TauCeti.SignatureGroup.B` $`i` and {name}`TauCeti.SignatureGroup.C` $`j`.
 
 ## Main results
 
-* `TauCeti.GenVector.surfaceKernelHom_correspondence`: generating vectors correspond bijectively
-  to surface-kernel epimorphisms by evaluation on the distinguished generators.
-* `TauCeti.GenVector.surfaceKernelHomEquiv_map`, `TauCeti.GenVector.surfaceKernelHomEquiv_smul`:
-  the correspondence intertwines transport along isomorphisms, and hence the actions of
-  `MulAut G` and of `G` by simultaneous conjugation.
+* {forward}`TauCeti.GenVector.surfaceKernelHom_correspondence`: generating vectors correspond
+  bijectively to surface-kernel epimorphisms by evaluation on the distinguished generators.
+* {forward}`TauCeti.GenVector.surfaceKernelHomEquiv_map`,
+  {forward}`TauCeti.GenVector.surfaceKernelHomEquiv_smul`: the correspondence intertwines transport
+  along isomorphisms, and hence the actions of {name}`MulAut` $`G` and of $`G` by simultaneous
+  conjugation.
 
 ## References
 
-* T. Breuer, *Characters and Automorphism Groups of Compact Riemann Surfaces*, LMS Lecture Note
+* T. Breuer, _Characters and Automorphism Groups of Compact Riemann Surfaces_, LMS Lecture Note
   Series 280, Cambridge University Press, 2000, Theorem 3.2 and §3.3.
-* S. A. Broughton, *Classifying finite group actions on surfaces of low genus*, J. Pure Appl.
+* S. A. Broughton, _Classifying finite group actions on surfaces of low genus_, J. Pure Appl.
   Algebra 69 (1991), §§1–2.
 -/
 
@@ -59,11 +67,11 @@ namespace TauCeti
 
 open SignatureGroup
 
-/-- A **surface-kernel epimorphism** of signature `σ` onto `G`: a surjective homomorphism from
-the signature group `SignatureGroup σ` to `G` sending each peripheral generator `C j` to an
-element of order exactly `σ.m j`. These are the epimorphisms whose kernels, for hyperbolic `σ`
-and finite `G`, are the surface groups uniformizing surfaces with a `G`-action of signature
-`σ`. -/
+/-- A *surface-kernel epimorphism* of signature {lean}`σ` onto {lean}`G`: a surjective homomorphism
+from the signature group {lean}`SignatureGroup σ` to {lean}`G` sending each peripheral generator
+{forward_lean}`C j` to an element of order exactly {lean}`σ.m` $`j`. These are the epimorphisms
+whose kernels, for hyperbolic {lean}`σ` and finite {lean}`G`, are the surface groups uniformizing
+surfaces with a {lean}`G`-action of signature {lean}`σ`. -/
 abbrev SurfaceKernelHom (G : Type*) [Group G] (σ : Signature) : Type _ :=
   { φ : SignatureGroup σ →* G // Function.Surjective φ ∧ ∀ j, orderOf (φ (C j)) = σ.m j }
 
@@ -75,7 +83,7 @@ variable {G H K : Type*} [Group G] [Group H] [Group K] {σ : Signature}
 theorem surjective (φ : SurfaceKernelHom G σ) : Function.Surjective φ.val :=
   φ.property.1
 
-/-- A surface-kernel epimorphism sends `C j` to an element of order exactly `σ.m j`. -/
+/-- A surface-kernel epimorphism sends {lean}`C j` to an element of order exactly {lean}`σ.m j`. -/
 @[simp]
 theorem orderOf_C (φ : SurfaceKernelHom G σ) (j : Fin σ.r) : orderOf (φ.val (C j)) = σ.m j :=
   φ.property.2 j
@@ -124,7 +132,7 @@ theorem mapEquiv_symm (e : G ≃* H) :
 
 /-! ### The action of the automorphism group and simultaneous conjugation -/
 
-/-- `MulAut G` acts on the surface-kernel epimorphisms onto `G` by post-composition. -/
+/-- {lean}`MulAut G` acts on the surface-kernel epimorphisms onto {lean}`G` by post-composition. -/
 instance : MulAction (MulAut G) (SurfaceKernelHom G σ) where
   smul α φ := φ.map α
   one_smul _ := map_refl _
@@ -136,8 +144,9 @@ theorem mulAut_smul_def (α : MulAut G) (φ : SurfaceKernelHom G σ) : α • φ
 theorem mulAut_smul_apply (α : MulAut G) (φ : SurfaceKernelHom G σ) (x : SignatureGroup σ) :
     (α • φ).val x = α (φ.val x) := (rfl)
 
-/-- `G` acts on the surface-kernel epimorphisms onto `G` by conjugation of the values, through
-the inner automorphisms: `g • φ = MulAut.conj g • φ`. -/
+/-- {lean}`G` acts on the surface-kernel epimorphisms onto {lean}`G` by conjugation of the values,
+through the inner automorphisms:
+{lean}`∀ (g : G) (φ : SurfaceKernelHom G σ), g • φ = MulAut.conj g • φ`. -/
 instance : MulAction G (SurfaceKernelHom G σ) := MulAction.compHom _ MulAut.conj
 
 @[simp]
@@ -147,7 +156,8 @@ theorem mulAut_conj_smul (g : G) (φ : SurfaceKernelHom G σ) : MulAut.conj g �
 theorem smul_apply (g : G) (φ : SurfaceKernelHom G σ) (x : SignatureGroup σ) :
     (g • φ).val x = g * φ.val x * g⁻¹ := (rfl)
 
-/-- Transport along an isomorphism `e` intertwines conjugation by `g` and by `e g`. -/
+/-- Transport along an isomorphism {lean}`e` intertwines conjugation by {lean}`g` and by
+{lean}`e g`. -/
 @[simp]
 theorem map_smul (e : G ≃* H) (g : G) (φ : SurfaceKernelHom G σ) :
     (g • φ).map e = e g • φ.map e := by
@@ -159,10 +169,10 @@ namespace GenVector
 
 variable {G H : Type*} [Group G] [Group H] {σ : Signature}
 
-/-- Evaluation on the distinguished generators `A i`, `B i`, `C j` identifies surface-kernel
-epimorphisms of signature `σ` onto `G` with generating vectors of `G` with signature `σ`. The
-forward map is the homomorphism of `TauCeti.SignatureGroup.homEquiv` sending the generators to
-the entries of the vector. -/
+/-- Evaluation on the distinguished generators {forward_lean}`A i`, {forward_lean}`B i`,
+{forward_lean}`C j` identifies surface-kernel epimorphisms of signature {lean}`σ` onto {lean}`G`
+with generating vectors of {lean}`G` with signature {lean}`σ`. The forward map is the homomorphism
+of {name}`TauCeti.SignatureGroup.homEquiv` sending the generators to the entries of the vector. -/
 def surfaceKernelHomEquiv : GenVector G σ ≃ SurfaceKernelHom G σ where
   toFun v :=
     ⟨homEquiv.symm
@@ -216,9 +226,10 @@ theorem surfaceKernelHomEquiv_symm_apply_b (φ : SurfaceKernelHom G σ) (i : Fin
 theorem surfaceKernelHomEquiv_symm_apply_c (φ : SurfaceKernelHom G σ) (j : Fin σ.r) :
     (surfaceKernelHomEquiv.symm φ).c j = φ.val (C j) := (rfl)
 
-/-- Generating vectors of `G` with signature `σ` correspond bijectively to surface-kernel
-epimorphisms `SignatureGroup σ →* G`, by an equivalence under which each vector is the tuple of
-values of its epimorphism on the distinguished generators `A i`, `B i`, `C j`. -/
+/-- Generating vectors of {lean}`G` with signature {lean}`σ` correspond bijectively to
+surface-kernel epimorphisms {lean}`SignatureGroup σ →* G`, by an equivalence under which each vector
+is the tuple of values of its epimorphism on the distinguished generators {forward_lean}`A i`,
+{forward_lean}`B i`, {forward_lean}`C j`. -/
 theorem surfaceKernelHom_correspondence (G : Type*) [Group G] (σ : Signature) :
     ∃ e : GenVector G σ ≃ SurfaceKernelHom G σ,
       (∀ v i, (e v).val (A i) = v.a i) ∧ (∀ v i, (e v).val (B i) = v.b i) ∧
@@ -245,7 +256,7 @@ theorem surfaceKernelHomEquiv_symm_map (e : G ≃* H) (φ : SurfaceKernelHom G �
     surfaceKernelHomEquiv.symm (φ.map e) = (surfaceKernelHomEquiv.symm φ).map e := by
   ext <;> simp
 
-/-- The correspondence is equivariant for the actions of `MulAut G`. -/
+/-- The correspondence is equivariant for the actions of {lean}`MulAut G`. -/
 @[simp]
 theorem surfaceKernelHomEquiv_mulAut_smul (α : MulAut G) (v : GenVector G σ) :
     surfaceKernelHomEquiv (α • v) = α • surfaceKernelHomEquiv v :=
@@ -257,7 +268,7 @@ theorem surfaceKernelHomEquiv_smul (g : G) (v : GenVector G σ) :
     surfaceKernelHomEquiv (g • v) = g • surfaceKernelHomEquiv v :=
   surfaceKernelHomEquiv_map (MulAut.conj g) v
 
-/-- The inverse of the correspondence is equivariant for the actions of `MulAut G`. -/
+/-- The inverse of the correspondence is equivariant for the actions of {lean}`MulAut G`. -/
 @[simp]
 theorem surfaceKernelHomEquiv_symm_mulAut_smul (α : MulAut G) (φ : SurfaceKernelHom G σ) :
     surfaceKernelHomEquiv.symm (α • φ) = α • surfaceKernelHomEquiv.symm φ :=

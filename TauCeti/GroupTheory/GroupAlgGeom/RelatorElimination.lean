@@ -7,25 +7,30 @@ module
 
 public import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 public import TauCeti.GroupTheory.GroupAlgGeom.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eliminating a relator which is a basis element
 
-Let `S` be a system of equations over `G` in the variables `X` and `s ∈ G[X]` a further relator.
-Suppose that after an automorphism `τ` of `G[X]` the relator `s` becomes `u x v`
-for a variable `x` occurring neither in the words `u`, `v` nor in the images of the relators of
-`S`. Then `G[X] = H ∗ ⟨s⟩`, where `H` is the preimage under `τ` of the words in which `x` does not
-occur; it contains `S`. When `τ` fixes `G`, this says that `s` belongs to a free basis of `G[X]`
-over `G` whose other members generate, together with `G`, the free factor `H`.
+Let $`S` be a system of equations over $`G` in the variables $`X` and $`s \in G[X]` a further
+relator. Suppose that after an automorphism $`\tau` of $`G[X]` the relator $`s` becomes $`u x v` for
+a variable $`x` occurring neither in the words $`u`, $`v` nor in the images of the relators of $`S`.
+Then $`G[X] = H * \langle s\rangle`, where $`H` is the preimage under $`\tau` of the words in which
+$`x` does not occur; it contains $`S`. When $`\tau` fixes $`G`, this says that $`s` belongs to a
+free basis of $`G[X]` over $`G` whose other members generate, together with $`G`, the free factor
+$`H`.
 
-Adding `s` to `S` therefore kills a free factor: the group `G_S = G[X] ⧸ ncl(S)` presented by `S`
-is the free product of the group `G_T` presented by `S` and `s` with an infinite cyclic group `⟨z⟩`
-(`TauCeti.GroupAlgGeom.SystemGroup.elimEquiv`). Under this isomorphism `s` corresponds to `z`,
-the class of a word of `H` to its class in `G_T`, and the remaining generator
-`τ⁻¹ x = τ⁻¹ u⁻¹ · s · τ⁻¹ v⁻¹` to `τ⁻¹ u⁻¹ · z · τ⁻¹ v⁻¹`
-(`TauCeti.GroupAlgGeom.SystemGroup.elimEquiv_mk_symm_inr_of`); sending `z` to `1` gives back the
-quotient map. In `G_T` the classes of the words of `H` generate, `τ⁻¹ x` being `τ⁻¹ (u⁻¹ v⁻¹)`
-there (`TauCeti.GroupAlgGeom.SystemGroup.mk_symm_inr_of_eq`).
+Adding $`s` to $`S` therefore kills a free factor: the group $`G_S = G[X] / \operatorname{ncl}(S)`
+presented by $`S` is the free product of the group $`G_T` presented by $`S` and $`s` with an
+infinite cyclic group $`\langle z\rangle` ({forward}`TauCeti.GroupAlgGeom.SystemGroup.elimEquiv`).
+Under this isomorphism $`s` corresponds to $`z`, the class of a word of $`H` to its class in $`G_T`,
+and the remaining generator $`\tau^{-1} x = \tau^{-1} u^{-1} \cdot s \cdot \tau^{-1} v^{-1}` to
+$`\tau^{-1} u^{-1} \cdot z \cdot \tau^{-1} v^{-1}`
+({forward}`TauCeti.GroupAlgGeom.SystemGroup.elimEquiv_mk_symm_inr_of`); sending $`z` to $`1` gives
+back the quotient map. In $`G_T` the classes of the words of $`H` generate, $`\tau^{-1} x` being
+$`\tau^{-1} (u^{-1} v^{-1})` there ({forward}`TauCeti.GroupAlgGeom.SystemGroup.mk_symm_inr_of_eq`).
 
 This is the Tietze transformation behind the elimination of a base of a generalised equation
 (Kharlampovich–Myasnikov, D4), where the basic equation of an eliminable base becomes, after a
@@ -33,9 +38,9 @@ change of variables, a basis element of the ambient free group.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.2, D4.
-* R. C. Lyndon, P. E. Schupp, *Combinatorial Group Theory*, Chapter II, §2 (Tietze
+* R. C. Lyndon, P. E. Schupp, _Combinatorial Group Theory_, Chapter II, §2 (Tietze
   transformations).
 -/
 
@@ -53,22 +58,23 @@ section Elimination
 
 variable (τ : MulAut (GX G X)) (x : X)
 
-/-- The class in `G_S` of the image of a word under `τ⁻¹`. -/
+/-- The class in $`G_S` of the image of a word under $`\tau^{-1}`. -/
 private abbrev symmMk (S : Set (GX G X)) : GX G X →* SystemGroup G S :=
   (QuotientGroup.mk' _).comp τ.symm.toMonoidHom
 
-/-- The class in `G_T`, included in `G_T ∗ ⟨z⟩`, of the image of a word under `τ⁻¹`. -/
+/-- The class in $`G_T`, included in $`G_T * \langle z\rangle`, of the image of a word under
+$`\tau^{-1}`. -/
 private abbrev inlSymmMk (T : Set (GX G X)) : GX G X →* GX (SystemGroup G T) Unit :=
   (inl : SystemGroup G T →* GX (SystemGroup G T) Unit).comp (symmMk τ T)
 
-/-- The homomorphism `G[X] → G_T ∗ ⟨z⟩` sending `x` to `z` and every other variable `y` to
-the class of `τ⁻¹ y`. -/
+/-- The homomorphism $`G[X] \to G_T * \langle z\rangle` sending {lean}`x` to $`z` and every other
+variable $`y` to the class of $`\tau^{-1} y`. -/
 private def toCoprod (T : Set (GX G X)) : GX G X →* GX (SystemGroup G T) Unit :=
   eval ((inlSymmMk τ T).comp inl) (Function.update (fun y => inlSymmMk τ T (inr (FreeGroup.of y)))
     x (inr (FreeGroup.of ())))
 
-/-- The homomorphism `G[X] → G_S` sending `x` to `1` and every other variable `y` to the class of
-`τ⁻¹ y`. -/
+/-- The homomorphism $`G[X] \to G_S` sending {lean}`x` to $`1` and every other variable $`y` to the
+class of $`\tau^{-1} y`. -/
 private def retract (S : Set (GX G X)) : GX G X →* SystemGroup G S :=
   eval ((symmMk τ S).comp inl) (Function.update (fun y => symmMk τ S (inr (FreeGroup.of y))) x 1)
 
@@ -93,8 +99,8 @@ private theorem retract_inr_self (S : Set (GX G X)) : retract τ x S (inr (FreeG
 
 variable {S T : Set (GX G X)} {s : GX G X}
 
-/-- A homomorphism `G_T ∗ ⟨z⟩ → G_S` which is `retract ∘ τ` on `G_T` and sends `z` to `s`, composed
-with `toCoprod`, is the class map of `τ⁻¹`. -/
+/-- A homomorphism $`G_T * \langle z\rangle \to G_S` which is {name}`retract` ∘ {lean}`τ` on $`G_T`
+and sends $`z` to {lean}`s`, composed with {name}`toCoprod`, is the class map of $`\tau^{-1}`. -/
 private theorem lift_comp_toCoprod (hσx : τ.symm (inr (FreeGroup.of x)) = s)
     {φ : SystemGroup G T →* SystemGroup G S} (hφ : ∀ w : GX G X, φ w = retract τ x S (τ w)) :
     (lift φ (FreeGroup.lift fun _ => (s : SystemGroup G S))).comp (toCoprod τ x T) =
@@ -103,8 +109,9 @@ private theorem lift_comp_toCoprod (hσx : τ.symm (inr (FreeGroup.of x)) = s)
     (fun a ha => by simp [hφ, toCoprod_of_mem_avoiding T ha, retract_of_mem_avoiding S ha])
     (by simp [toCoprod_inr_self, hσx])
 
-/-- A homomorphism `G_S → G_T ∗ ⟨z⟩` which is `toCoprod ∘ τ`, composed with `retract`, is
-the class map of `τ⁻¹` into `G_T`, provided `s` is trivial in `G_T`. -/
+/-- A homomorphism $`G_S \to G_T * \langle z\rangle` which is {name}`toCoprod` ∘ {lean}`τ`, composed
+with {name}`retract`, is the class map of $`\tau^{-1}` into $`G_T`, provided {lean}`s` is trivial in
+$`G_T`. -/
 private theorem comp_retract (hσx : τ.symm (inr (FreeGroup.of x)) = s)
     (hsT : (s : SystemGroup G T) = 1) {ψ : SystemGroup G S →* GX (SystemGroup G T) Unit}
     (hψ : ∀ w : GX G X, ψ w = toCoprod τ x T (τ w)) : ψ.comp (retract τ x S) = inlSymmMk τ T :=
@@ -112,15 +119,15 @@ private theorem comp_retract (hσx : τ.symm (inr (FreeGroup.of x)) = s)
     (fun a ha => by simp [hψ, toCoprod_of_mem_avoiding T ha, retract_of_mem_avoiding S ha])
     (by simp [retract_inr_self, hσx, hsT])
 
-/-- Sending `z` to `1` after `toCoprod` gives the class map of `τ⁻¹`, provided `s` is trivial in
-`G_T`. -/
+/-- Sending $`z` to $`1` after {name}`toCoprod` gives the class map of $`\tau^{-1}`, provided
+{lean}`s` is trivial in $`G_T`. -/
 private theorem eval_comp_toCoprod (hσx : τ.symm (inr (FreeGroup.of x)) = s)
     (hsT : (s : SystemGroup G T) = 1) :
     (eval (MonoidHom.id (SystemGroup G T)) fun _ => 1).comp (toCoprod τ x T) = symmMk τ T :=
   GX.ext_hom_of_avoiding (x := x) (fun a ha => by simp [toCoprod_of_mem_avoiding T ha])
     (by simp [toCoprod_inr_self, hσx, hsT])
 
-/-- The homomorphism `G_S → G_T ∗ ⟨z⟩` induced by `toCoprod ∘ τ`. -/
+/-- The homomorphism $`G_S \to G_T * \langle z\rangle` induced by {name}`toCoprod` ∘ {lean}`τ`. -/
 private def elimHom (τ : MulAut (GX G X)) (x : X) (hS : ∀ t ∈ S, τ t ∈ GX.avoiding x)
     (hT : S ⊆ normalClosure T) : SystemGroup G S →* GX (SystemGroup G T) Unit :=
   QuotientGroup.lift _ ((toCoprod τ x T).comp τ.toMonoidHom) <| normalClosure_le_normal
@@ -134,7 +141,7 @@ private theorem elimHom_mk (τ : MulAut (GX G X)) (x : X) (hS : ∀ t ∈ S, τ 
     elimHom τ x hS hT (w : SystemGroup G S) = toCoprod τ x T (τ w) := by
   rw [elimHom, QuotientGroup.lift_mk, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
 
-/-- The homomorphism `G_T → G_S` induced by `retract ∘ τ`. -/
+/-- The homomorphism $`G_T \to G_S` induced by {name}`retract` ∘ {lean}`τ`. -/
 private def elimInvHom (hs : τ s = inr (FreeGroup.of x)) (hS : ∀ t ∈ S, τ t ∈ GX.avoiding x)
     (hT : normalClosure T = normalClosure (insert s S)) : SystemGroup G T →* SystemGroup G S :=
   QuotientGroup.lift _ ((retract τ x S).comp τ.toMonoidHom) <| hT ▸ normalClosure_le_normal (by
@@ -149,7 +156,7 @@ private theorem elimInvHom_mk (hs : τ s = inr (FreeGroup.of x))
     (w : GX G X) : elimInvHom hs hS hT (w : SystemGroup G T) = retract τ x S (τ w) := by
   rw [elimInvHom, QuotientGroup.lift_mk, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
 
-/-- The case `τ s = x` of `elimEquiv`. -/
+/-- The case $`\tau s = x` of {forward}`elimEquiv`. -/
 private def elimEquivAux (hs : τ s = inr (FreeGroup.of x)) (hS : ∀ t ∈ S, τ t ∈ GX.avoiding x)
     (hT : normalClosure T = normalClosure (insert s S)) :
     SystemGroup G S ≃* GX (SystemGroup G T) Unit :=
@@ -179,37 +186,40 @@ variable {S T : Set (GX G X)} {s u v : GX G X} {x : X} (τ : MulAut (GX G X))
   (hu : u ∈ GX.avoiding x) (hv : v ∈ GX.avoiding x) (hs : τ s = u * inr (FreeGroup.of x) * v)
   (hS : ∀ t ∈ S, τ t ∈ GX.avoiding x) (hT : normalClosure T = normalClosure (insert s S))
 
-/-- **Eliminating a relator which is a basis element.** Let `τ` be an automorphism of `G[X]` under
-which the relator `s` becomes `u x v`, where the variable `x` occurs neither in `u` and `v` nor in
-the images of the relators of `S`, and let `T` present the same group as `S` together with `s`.
-Then `G_S ≅ G_T ∗ ⟨z⟩`: the class of a word whose image under `τ` avoids `x` goes to its class in
-`G_T`, and the class of `s` goes to `z`. -/
+/-- *Eliminating a relator which is a basis element.* Let {lean}`τ` be an automorphism of $`G[X]`
+under which the relator {lean}`s` becomes $`u x v`, where the variable {lean}`x` occurs neither in
+{lean}`u` and {lean}`v` nor in the images of the relators of {lean}`S`, and let {lean}`T` present
+the same group as {lean}`S` together with {lean}`s`. Then $`G_S \cong G_T * \langle z\rangle`: the
+class of a word whose image under {lean}`τ` avoids {lean}`x` goes to its class in $`G_T`, and the
+class of {lean}`s` goes to $`z`. -/
 def elimEquiv : SystemGroup G S ≃* GX (SystemGroup G T) Unit :=
   elimEquivAux (τ := GX.transvection x u⁻¹ v⁻¹ (inv_mem hu) (inv_mem hv) * τ) (x := x)
     (by simp [hs, hu, hv, mul_assoc]) (fun t ht => by simp [hS t ht]) hT
 
-/-- The class of a word whose image under `τ` avoids `x` is sent to its class in `G_T`. -/
+/-- The class of a word whose image under {lean}`τ` avoids {lean}`x` is sent to its class in $`G_T`.
+-/
 theorem elimEquiv_mk_of_mem_avoiding {w : GX G X} (hw : τ w ∈ GX.avoiding x) :
     elimEquiv τ hu hv hs hS hT (w : SystemGroup G S) = inl (w : SystemGroup G T) := by
   have hw' : (GX.transvection x u⁻¹ v⁻¹ (inv_mem hu) (inv_mem hv) * τ) w ∈ GX.avoiding x := by
     simp [hw]
   rw [elimEquiv, elimEquivAux_mk, toCoprod_of_mem_avoiding T hw', MulEquiv.symm_apply_apply]
 
-/-- The isomorphism `G_S ≅ G_T ∗ ⟨z⟩` fixes the coefficients which `τ` fixes. -/
+/-- The isomorphism $`G_S \cong G_T * \langle z\rangle` fixes the coefficients which {lean}`τ`
+fixes. -/
 theorem elimEquiv_mk_inl {g : G} (hg : τ (inl g) = inl g) :
     elimEquiv τ hu hv hs hS hT ((inl g : GX G X) : SystemGroup G S) =
       inl ((inl g : GX G X) : SystemGroup G T) :=
   elimEquiv_mk_of_mem_avoiding τ hu hv hs hS hT (by simp [hg])
 
-/-- The class of the eliminated relator is sent to the free generator `z`. -/
+/-- The class of the eliminated relator is sent to the free generator $`z`. -/
 @[simp]
 theorem elimEquiv_mk_self :
     elimEquiv τ hu hv hs hS hT (s : SystemGroup G S) = inr (FreeGroup.of ()) := by
   rw [elimEquiv, elimEquivAux_mk]
   simp [hs, hu, hv, mul_assoc, toCoprod_inr_self]
 
-/-- The generator `τ⁻¹ x` is sent to `τ⁻¹ u⁻¹ · z · τ⁻¹ v⁻¹`: it is expressed by `z` and by
-classes of words whose images under `τ` avoid `x`. -/
+/-- The generator $`\tau^{-1} x` is sent to $`\tau^{-1} u^{-1} \cdot z \cdot \tau^{-1} v^{-1}`: it
+is expressed by $`z` and by classes of words whose images under {lean}`τ` avoid {lean}`x`. -/
 theorem elimEquiv_mk_symm_inr_of :
     elimEquiv τ hu hv hs hS hT ((τ.symm (inr (FreeGroup.of x)) : GX G X) : SystemGroup G S) =
       inl ((τ.symm u⁻¹ : GX G X) : SystemGroup G T) * inr (FreeGroup.of ()) *
@@ -221,20 +231,20 @@ theorem elimEquiv_mk_symm_inr_of :
     elimEquiv_mk_of_mem_avoiding τ hu hv hs hS hT (by simpa using hu),
     elimEquiv_mk_of_mem_avoiding τ hu hv hs hS hT (by simpa using hv)]
 
-/-- The free generator `z` corresponds to the class of the eliminated relator. -/
+/-- The free generator $`z` corresponds to the class of the eliminated relator. -/
 @[simp]
 theorem elimEquiv_symm_inr_of :
     (elimEquiv τ hu hv hs hS hT).symm (inr (FreeGroup.of ())) = (s : SystemGroup G S) :=
   (MulEquiv.symm_apply_eq _).2 (elimEquiv_mk_self τ hu hv hs hS hT).symm
 
-/-- The class in `G_T` of a word whose image under `τ` avoids `x` corresponds to its class in
-`G_S`. -/
+/-- The class in $`G_T` of a word whose image under {lean}`τ` avoids {lean}`x` corresponds to its
+class in $`G_S`. -/
 theorem elimEquiv_symm_inl_mk_of_mem_avoiding {w : GX G X} (hw : τ w ∈ GX.avoiding x) :
     (elimEquiv τ hu hv hs hS hT).symm (inl (w : SystemGroup G T)) = (w : SystemGroup G S) :=
   (MulEquiv.symm_apply_eq _).2 (elimEquiv_mk_of_mem_avoiding τ hu hv hs hS hT hw).symm
 
-/-- Sending `z` to `1` after the isomorphism `G_S ≅ G_T ∗ ⟨z⟩` is the homomorphism `G_S → G_T`
-induced by the identity of `G[X]`. -/
+/-- Sending $`z` to $`1` after the isomorphism $`G_S \cong G_T * \langle z\rangle` is the
+homomorphism $`G_S \to G_T` induced by the identity of $`G[X]`. -/
 @[simp]
 theorem eval_elimEquiv_mk (w : GX G X) :
     eval (MonoidHom.id (SystemGroup G T)) (fun _ => 1)
@@ -249,8 +259,9 @@ theorem eval_elimEquiv_mk (w : GX G X) :
 end ElimEquiv
 
 omit [DecidableEq X] in
-/-- If `s = τ⁻¹ (u x v)` is trivial in `G_T`, then `τ⁻¹ x = τ⁻¹ (u⁻¹ v⁻¹)` there: when `x` occurs
-neither in `u` nor in `v`, the generator `τ⁻¹ x` is expressed by the remaining ones. -/
+/-- If $`s = \tau^{-1} (u x v)` is trivial in $`G_T`, then
+$`\tau^{-1} x = \tau^{-1} (u^{-1} v^{-1})` there: when {lean}`x` occurs neither in {lean}`u` nor in
+{lean}`v`, the generator $`\tau^{-1} x` is expressed by the remaining ones. -/
 theorem mk_symm_inr_of_eq {T : Set (GX G X)} {s u v : GX G X} {x : X} (τ : MulAut (GX G X))
     (hs : τ s = u * inr (FreeGroup.of x) * v) (hsT : s ∈ normalClosure T) :
     ((τ.symm (inr (FreeGroup.of x)) : GX G X) : SystemGroup G T) =

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting homomorphisms of extensions to their kernels
 

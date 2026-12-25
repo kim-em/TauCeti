@@ -10,15 +10,17 @@ public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 import Mathlib.Algebra.Group.Subgroup.Actions
 
+set_option doc.verso true
+
 /-!
 # Pointwise fixing subgroups and fixed points
 
-This file records small generic additions to Mathlib's `fixingSubgroup` API, together with their
-additive `fixingAddSubgroup` counterparts: for a faithful action the subgroup fixing the whole
-space pointwise is trivial, and dually a nontrivial subgroup has a fixed-point set different from
-the whole space. The stabilizer of a pair under the diagonal action is the subgroup fixing both of
-its coordinates. The subgroup of a subgroup `H` fixing a set pointwise is the pullback of the
-subgroup of `G` fixing it.
+This file records small generic additions to Mathlib's {name}`fixingSubgroup` API, together with
+their additive {name}`fixingAddSubgroup` counterparts: for a faithful action the subgroup fixing the
+whole space pointwise is trivial, and dually a nontrivial subgroup has a fixed-point set different
+from the whole space. The stabilizer of a pair under the diagonal action is the subgroup fixing both
+of its coordinates. The subgroup of a subgroup $`H` fixing a set pointwise is the pullback of the
+subgroup of $`G` fixing it.
 -/
 
 public section
@@ -45,8 +47,8 @@ theorem MulAction.fixedPoints_ne_univ_of_ne_bot {G α : Type*} [Group G] [MulAct
     (mem_fixingSubgroup_iff G).2 fun x _ ↦ (Subgroup.smul_def ⟨n, hn⟩ x).symm.trans
       (MulAction.mem_fixedPoints.1 (Set.eq_univ_iff_forall.1 h x) ⟨n, hn⟩)
 
-/-- The stabilizer of a pair `(a, b)` under the diagonal action is the subgroup fixing `a` and
-`b`. -/
+/-- The stabilizer of a pair $`(a, b)` under the diagonal action is the subgroup fixing {lean}`a`
+and {lean}`b`. -/
 @[to_additive AddAction.stabilizer_prod_eq_fixingAddSubgroup
   /-- The stabilizer of a pair `(a, b)` under the diagonal additive action is the additive
   subgroup fixing `a` and `b`. -/]
@@ -55,8 +57,8 @@ theorem MulAction.stabilizer_prod_eq_fixingSubgroup {G α : Type*} [Group G] [Mu
   ext g
   simp [mem_fixingSubgroup_iff]
 
-/-- For a subgroup `H` of `G`, the elements of `H` fixing `s` pointwise are the elements of `H`
-that lie in `fixingSubgroup G s`. -/
+/-- For a subgroup {lean}`H` of {lean}`G`, the elements of {lean}`H` fixing {lean}`s` pointwise are
+the elements of {lean}`H` that lie in {lean}`fixingSubgroup G s`. -/
 @[to_additive (attr := simp)
   /-- For an additive subgroup `H` of `G`, the elements of `H` fixing `s` pointwise are the
   elements of `H` that lie in `fixingAddSubgroup G s`. -/]

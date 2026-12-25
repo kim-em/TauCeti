@@ -9,18 +9,20 @@ public import TauCeti.GroupTheory.HaagerupProperty.Basic
 public import TauCeti.GroupTheory.Amenable.DiscreteFoelner
 public import TauCeti.Analysis.PositiveDefinite.Function.Finset
 
+set_option doc.verso true
+
 /-!
 # Amenable discrete groups have the Haagerup property
 
-For a finite nonempty set `F`, the normalized overlap function
-`g ↦ |F ∩ gF| / |F|` is positive definite, equals one at the identity, and is supported
-on `FF⁻¹`. Its distance from one is `|F ∖ gF| / |F|`, bounded by the relative translation
-boundary. Følner sets therefore give the approximations required for the Haagerup property.
-No countability or finite generation assumption is needed.
+For a finite nonempty set $`F`, the normalized overlap function $`g \mapsto |F \cap gF| / |F|` is
+positive definite, equals one at the identity, and is supported on $`FF^{-1}`. Its distance from one
+is $`|F \setminus gF| / |F|`, bounded by the relative translation boundary. Følner sets therefore
+give the approximations required for the Haagerup property. No countability or finite generation
+assumption is needed.
 
 The construction follows Cherix–Cowling–Jolissaint–Julg–Valette, *Groups with the Haagerup
 property*, §1.1, and the Følner criterion in Bekka–de la Harpe–Valette,
-*Kazhdan's Property (T)*, Appendix G.5.
+_Kazhdan's Property (T)_, Appendix G.5.
 -/
 
 public section

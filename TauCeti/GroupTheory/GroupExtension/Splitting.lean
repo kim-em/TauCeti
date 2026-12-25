@@ -10,23 +10,27 @@ public import Mathlib.GroupTheory.GroupExtension.Basic
 public import TauCeti.GroupTheory.GroupExtension.Basic
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings, their ranges, and semidirect-product decompositions
 
-The range of a splitting complements the included kernel of an extension, and the range
-determines the splitting uniquely. Conversely, a subgroup on which the projection to the quotient
-restricts to a bijection is the range of a splitting, `GroupExtension.Splitting.ofBijective`.
+The range of a splitting complements the included kernel of an extension, and the range determines
+the splitting uniquely. Conversely, a subgroup on which the projection to the quotient restricts to
+a bijection is the range of a splitting, {forward}`GroupExtension.Splitting.ofBijective`.
 Equivalences of extensions and compatible multiplicative equivalences on the middle and quotient
 groups transport splittings in both directions. These results allow splitting criteria to be
 interpreted as existence criteria for actual subgroup complements. An endomorphism of the middle
 group that is compatible with the inclusion of the kernel and with a splitting is compatible with
-the projection, `GroupExtension.Splitting.rightHom_comp_eq_comp_rightHom`. This file also supplies
-the evaluation and inverse formulas for Mathlib's
-`GroupExtension.Splitting.semidirectProductMulEquiv`,
-expressing the semidirect-product components of an extension element `e` in terms of
-`S.rightHom e` and `e * (s (S.rightHom e))⁻¹`.
-`GroupExtension.Splitting.center_inf_range_inl` describes the part of the centre in the kernel.
+the projection, {forward}`GroupExtension.Splitting.rightHom_comp_eq_comp_rightHom`. This file also
+supplies the evaluation and inverse formulas for Mathlib's
+{name}`GroupExtension.Splitting.semidirectProductMulEquiv`, expressing the semidirect-product
+components of an extension element $`e` in terms of $`\operatorname{rightHom}_S(e)` and
+$`e \cdot (s(\operatorname{rightHom}_S(e)))^{-1}`.
+{forward}`GroupExtension.Splitting.center_inf_range_inl` describes the part of the centre in the
+kernel.
 -/
 
 public section
@@ -48,7 +52,8 @@ theorem Splitting.toMonoidHom_apply (s : S.Splitting) (g : G) :
 theorem Splitting.conjAct_apply (s : S.Splitting) (g : G) :
     s.conjAct g = S.conjAct (s g) := (rfl)
 
-/-- Including the kernel intertwines `s.conjAct` with conjugation by `s g` in `E`. -/
+/-- Including the kernel intertwines {lean}`s.conjAct` with conjugation by {lean}`s g` in {lean}`E`.
+-/
 theorem Splitting.inl_conjAct (s : S.Splitting) (g : G) (n : N) :
     S.inl (s.conjAct g n) = s g * S.inl n * (s g)⁻¹ := by
   rw [s.conjAct_apply, S.inl_conjAct_comm]
@@ -83,8 +88,8 @@ theorem Splitting.semidirectProductMulEquiv_comp_inr (s : S.Splitting) :
     (MonoidHom.ofClass s.semidirectProductMulEquiv).comp SemidirectProduct.inr = s.toMonoidHom :=
   MonoidHom.ext s.semidirectProductMulEquiv_inr
 
-/-- The right semidirect-product component under `s.semidirectProductMulEquiv.symm` is
-`S.rightHom`. -/
+/-- The right semidirect-product component under {lean}`s.semidirectProductMulEquiv.symm` is
+{lean}`S.rightHom`. -/
 @[simp]
 theorem Splitting.semidirectProductMulEquiv_symm_right (s : S.Splitting) (e : E) :
     (s.semidirectProductMulEquiv.symm e).right = S.rightHom e := by
@@ -97,8 +102,8 @@ theorem Splitting.rightHom_comp_semidirectProductMulEquiv_symm (s : S.Splitting)
       S.rightHom :=
   MonoidHom.ext s.semidirectProductMulEquiv_symm_right
 
-/-- Including the left semidirect-product component of `s.semidirectProductMulEquiv.symm e` into
-`E` gives `e * (s (S.rightHom e))⁻¹`. -/
+/-- Including the left semidirect-product component of {lean}`s.semidirectProductMulEquiv.symm e`
+into {lean}`E` gives {lean}`e * (s (S.rightHom e))⁻¹`. -/
 @[simp]
 theorem Splitting.inl_semidirectProductMulEquiv_symm_left (s : S.Splitting) (e : E) :
     S.inl (s.semidirectProductMulEquiv.symm e).left = e * (s (S.rightHom e))⁻¹ := by
@@ -171,8 +176,9 @@ theorem Splitting.rightHom_comp_eq_comp_rightHom (s : S.Splitting) {FN : N →* 
   rw [MonoidHom.comp_apply, MonoidHom.comp_apply, he, map_mul, S.rightHom_inl, one_mul,
     s.rightHom_splitting]
 
-/-- The splitting of `S` with range a subgroup `K` of `E` on which `S.rightHom` restricts to a
-bijection onto `G`: it sends `g` to the unique element of `K` over `g`. -/
+/-- The splitting of {lean}`S` with range a subgroup {lean}`K` of {lean}`E` on which
+{lean}`S.rightHom` restricts to a bijection onto {lean}`G`: it sends $`g` to the unique element of
+{lean}`K` over $`g`. -/
 noncomputable def Splitting.ofBijective (K : Subgroup E)
     (hK : Function.Bijective (S.rightHom.comp K.subtype)) : S.Splitting where
   toMonoidHom := K.subtype.comp (MulEquiv.ofBijective _ hK).symm.toMonoidHom
@@ -184,7 +190,8 @@ theorem Splitting.ofBijective_mem (K : Subgroup E)
     Splitting.ofBijective K hK g ∈ K :=
   Subtype.property _
 
-/-- An element of `K` is the value of `Splitting.ofBijective K hK` at its image in `G`. -/
+/-- An element of {lean}`K` is the value of {lean}`Splitting.ofBijective K hK` at its image in
+{lean}`G`. -/
 @[simp]
 theorem Splitting.ofBijective_rightHom {K : Subgroup E}
     (hK : Function.Bijective (S.rightHom.comp K.subtype)) {e : E} (he : e ∈ K) :
@@ -237,8 +244,9 @@ section MulEquiv
 
 variable (S)
 
-/-- Compatible multiplicative equivalences `(eE, eG)` on the middle and quotient groups of two
-group extensions induce a bijection between their splittings, sending `s` to `eE ∘ s ∘ eG.symm`. -/
+/-- Compatible multiplicative equivalences {lean}`(eE, eG)` on the middle and quotient groups of two
+group extensions induce a bijection between their splittings, sending $`s` to
+{lean}`fun s : G → E => eE ∘ s ∘ eG.symm`. -/
 @[to_additive
   /-- Compatible additive equivalences `(eE, eG)` on the middle and quotient groups of two additive
   group extensions induce a bijection between their splittings, sending `s` to

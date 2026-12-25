@@ -14,67 +14,76 @@ public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.Coprime.Basic
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-edge graphs of infinite cyclic groups
 
 The two one-edge graphs of groups all of whose vertex and edge groups are infinite cyclic, with
-their fundamental groups as two-generator one-relator groups. The group `ℤ` is written
-multiplicatively, as `Multiplicative ℤ`, with generator `a = Multiplicative.ofAdd 1`, and
-multiplication by a nonzero integer `m` is the monomorphism `c ↦ c ^ m`.
+their fundamental groups as two-generator one-relator groups. The group $`\mathbb{Z}` is written
+multiplicatively, as {lean}`Multiplicative ℤ`, with generator
+{forward_lean}`a = Multiplicative.ofAdd 1`, and multiplication by a nonzero integer $`m` is the
+monomorphism $`c \mapsto c^m`.
 
-* The loop `GraphOfGroups.baumslagSolitar m n hm hn` has boundary maps `α = (· ^ m)` and
-  `ω = (· ^ n)` on its dart `e = ((), true)`. The defining relation `e ω_e(c) e⁻¹ = α_e(c)` makes
+* The loop {forward}`TauCeti.GraphOfGroups.baumslagSolitar` applied to $`m`, $`n` and the proofs hm
+  and hn has boundary maps $`\alpha = (\cdot)^m` and $`\omega = (\cdot)^n` on its dart
+  {forward_lean}`e = ((), true)`. The defining relation $`e \omega_e(c) e^{-1} = \alpha_e(c)` makes
   its fundamental group, relative to the empty maximal tree, the Baumslag–Solitar group
-  `⟨a, t ∣ t a ^ n t⁻¹ = a ^ m⟩`, with `t` the dart `e`. For `m = 1` and `n = 2` this is
-  `BS(1, 2) = ⟨a, t ∣ t a² t⁻¹ = a⟩`.
-* The segment `GraphOfGroups.cyclicAmalgam m n hm hn` has boundary maps `(· ^ m)` and `(· ^ n)`
-  into its two vertex groups. Its fundamental group, relative to its maximal tree, is the
-  amalgam `ℤ ∗_ℤ ℤ = ⟨x, y ∣ x ^ m = y ^ n⟩`. For `m = 2` and `n = 3` this is the trefoil knot
-  group `⟨x, y ∣ x² = y³⟩`. For coprime `m` and `n` its abelianization is infinite cyclic, the
-  generators of the two vertex groups going to `n` and to `m`; for the trefoil knot group the
-  abelianization is `ℤ`. The same holds for the fundamental group of closed `𝔸`-paths at either
-  vertex: for an edge path `q` from the base vertex to a vertex `b`, the class of `q c q⁻¹`
-  corresponds to `x ^ c` or `y ^ c` according to `b`, and the class of `p c p⁻¹` for any
-  `𝔸`-path `p` to `b` goes to `c ^ n` or `c ^ m` in the abelianization.
+  $`\langle a, t \mid t a^n t^{-1} = a^m\rangle`, with $`t` the dart $`e`. For $`m = 1` and $`n = 2`
+  this is $`\operatorname{BS}(1, 2) = \langle a, t \mid t a^2 t^{-1} = a\rangle`.
+* The segment {forward}`TauCeti.GraphOfGroups.cyclicAmalgam` applied to $`m`, $`n` and the proofs hm
+  and hn has boundary maps $`(\cdot)^m` and $`(\cdot)^n` into its two vertex groups. Its fundamental
+  group, relative to its maximal tree, is the amalgam
+  $`\mathbb{Z} *_{\mathbb{Z}} \mathbb{Z} = \langle x, y \mid x^m = y^n\rangle`. For $`m = 2` and
+  $`n = 3` this is the trefoil knot group $`\langle x, y \mid x^2 = y^3\rangle`. For coprime $`m`
+  and $`n` its abelianization is infinite cyclic, the generators of the two vertex groups going to
+  $`n` and to $`m`; for the trefoil knot group the abelianization is $`\mathbb{Z}`. The same holds
+  for the fundamental group of closed $`\mathbb{A}`-paths at either vertex: for an edge path $`q`
+  from the base vertex to a vertex $`b`, the class of $`q c q^{-1}` corresponds to $`x^c` or $`y^c`
+  according to $`b`, and the class of $`p c p^{-1}` for any $`\mathbb{A}`-path $`p` to $`b` goes to
+  $`c^n` or $`c^m` in the abelianization.
 
-The generators of the presented groups are indexed by `Bool`: `false` is `a`, respectively `x`,
-and `true` is `t`, respectively `y`.
+The generators of the presented groups are indexed by {name}`Bool`: {name}`false` is $`a`,
+respectively $`x`, and {name}`true` is $`t`, respectively $`y`.
 
 ## Main definitions
 
-* `TauCeti.GraphOfGroups.baumslagSolitar`: the loop of infinite cyclic groups.
-* `TauCeti.GraphOfGroups.baumslagSolitarRelator`: the relator `t a ^ n t⁻¹ a ^ (-m)`.
-* `TauCeti.GraphOfGroups.π₁Tree.baumslagSolitarEquiv`: the fundamental group of the loop is
-  `⟨a, t ∣ t a ^ n t⁻¹ = a ^ m⟩`.
-* `TauCeti.GraphOfGroups.cyclicAmalgam`: the segment of infinite cyclic groups.
-* `TauCeti.GraphOfGroups.cyclicAmalgamRelator`: the relator `x ^ m y ^ (-n)`.
-* `TauCeti.GraphOfGroups.π₁Tree.cyclicAmalgamEquiv`: the fundamental group of the segment is
-  `⟨x, y ∣ x ^ m = y ^ n⟩`.
-* `TauCeti.GraphOfGroups.cyclicAmalgamRelatorAbelianizationEquiv`: for coprime `m` and `n`, the
-  abelianization of `⟨x, y ∣ x ^ m = y ^ n⟩` is `ℤ`.
-* `TauCeti.GraphOfGroups.π₁Tree.cyclicAmalgamAbelianizationEquiv`: for coprime `m` and `n`, the
-  abelianization of the fundamental group of the segment is `ℤ`.
-* `TauCeti.GraphOfGroups.π₁.cyclicAmalgamEquiv`: the fundamental group of closed `𝔸`-paths at
-  either vertex of the segment is `⟨x, y ∣ x ^ m = y ^ n⟩`.
-* `TauCeti.GraphOfGroups.π₁.cyclicAmalgamAbelianizationEquiv`: for coprime `m` and `n`, its
-  abelianization is `ℤ`.
+* {forward}`TauCeti.GraphOfGroups.baumslagSolitar`: the loop of infinite cyclic groups.
+* {forward}`TauCeti.GraphOfGroups.baumslagSolitarRelator`: the relator $`t a^n t^{-1} a^{-m}`.
+* {forward}`TauCeti.GraphOfGroups.π₁Tree.baumslagSolitarEquiv`: the fundamental group of the loop is
+  $`\langle a, t \mid t a^n t^{-1} = a^m\rangle`.
+* {forward}`TauCeti.GraphOfGroups.cyclicAmalgam`: the segment of infinite cyclic groups.
+* {forward}`TauCeti.GraphOfGroups.cyclicAmalgamRelator`: the relator $`x^m y^{-n}`.
+* {forward}`TauCeti.GraphOfGroups.π₁Tree.cyclicAmalgamEquiv`: the fundamental group of the segment
+  is $`\langle x, y \mid x^m = y^n\rangle`.
+* {forward}`TauCeti.GraphOfGroups.cyclicAmalgamRelatorAbelianizationEquiv`: for coprime $`m` and
+  $`n`, the abelianization of $`\langle x, y \mid x^m = y^n\rangle` is $`\mathbb{Z}`.
+* {forward}`TauCeti.GraphOfGroups.π₁Tree.cyclicAmalgamAbelianizationEquiv`: for coprime $`m` and
+  $`n`, the abelianization of the fundamental group of the segment is $`\mathbb{Z}`.
+* {forward}`TauCeti.GraphOfGroups.π₁.cyclicAmalgamEquiv`: the fundamental group of closed
+  $`\mathbb{A}`-paths at either vertex of the segment is $`\langle x, y \mid x^m = y^n\rangle`.
+* {forward}`TauCeti.GraphOfGroups.π₁.cyclicAmalgamAbelianizationEquiv`: for coprime $`m` and $`n`,
+  its abelianization is $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.GraphOfGroups.index_range_α_baumslagSolitar`,
-  `TauCeti.GraphOfGroups.index_range_ω_baumslagSolitar`: the boundary images of `baumslagSolitar`
-  have indices `|m|` and `|n|`.
+* {forward}`TauCeti.GraphOfGroups.index_range_α_baumslagSolitar`,
+  {forward}`TauCeti.GraphOfGroups.index_range_ω_baumslagSolitar`: the boundary images of
+  {forward (full := TauCeti.GraphOfGroups.baumslagSolitar)}`baumslagSolitar` have indices $`|m|` and
+  $`|n|`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §1.1 and §5.1.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J.-P. Serre, _Trees_, Chapter I, §1.1 and §5.1.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §2, Convention 2.1, Definitions 2.2–2.3 and
   Proposition 2.4(3).
-* G. Baumslag, D. Solitar, *Some two-generator one-relator non-Hopfian groups*,
+* G. Baumslag, D. Solitar, _Some two-generator one-relator non-Hopfian groups_,
   Bull. Amer. Math. Soc. 68 (1962).
-* A. Hatcher, *Algebraic Topology*, Example 1.24 (the torus knot groups `⟨a, b ∣ a ^ m = b ^ n⟩`).
+* A. Hatcher, _Algebraic Topology_, Example 1.24 (the torus knot groups
+  $`\langle a, b \mid a^m = b^n\rangle`).
 -/
 
 public section
@@ -89,9 +98,10 @@ variable (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0)
 
 /-! ### The loop: Baumslag–Solitar groups -/
 
-/-- The loop of infinite cyclic groups: one vertex and one loop, with vertex and edge group `ℤ`,
-whose dart `((), true)` has boundary monomorphisms `α = (· ^ m)` and `ω = (· ^ n)`. Its
-fundamental group is the Baumslag–Solitar group `⟨a, t ∣ t a ^ n t⁻¹ = a ^ m⟩`. -/
+/-- The loop of infinite cyclic groups: one vertex and one loop, with vertex and edge group
+$`\mathbb{Z}`, whose dart {lean}`((), true)` has boundary monomorphisms $`\alpha = (\cdot)^m` and
+$`\omega = (\cdot)^n`. Its fundamental group is the Baumslag–Solitar group
+$`\langle a, t \mid t a^n t^{-1} = a^m\rangle`. -/
 @[expose] def baumslagSolitar : GraphOfGroups.{0, 0, 0, 0} (SerreGraph.rose Unit) :=
   loop (zpowGroupHom (α := Multiplicative ℤ) m) (zpowGroupHom n) (zpow_left_injective hm)
     (zpow_left_injective hn)
@@ -110,8 +120,8 @@ fundamental group is the Baumslag–Solitar group `⟨a, t ∣ t a ^ n t⁻¹ = 
     (baumslagSolitar m n hm hn).α ((), false) = zpowGroupHom (α := Multiplicative ℤ) n :=
   loop_α_false ..
 
-/-- The image of `α` on a dart of `baumslagSolitar m n` has index `|m|` on `((), true)` and `|n|`
-on `((), false)`. -/
+/-- The image of {name}`α` on a dart of {lean}`baumslagSolitar m n` has index $`|m|` on
+{lean}`((), true)` and $`|n|` on {lean}`((), false)`. -/
 @[simp] theorem index_range_α_baumslagSolitar (e : (SerreGraph.rose Unit).E) :
     ((baumslagSolitar m n hm hn).α e).range.index = cond e.2 m.natAbs n.natAbs := by
   -- The vertex and edge groups of `baumslagSolitar` reduce definitionally to `Multiplicative ℤ`.
@@ -121,8 +131,8 @@ on `((), false)`. -/
   · simp only [baumslagSolitar_α_true, Bool.cond_true]
     exact IsCyclic.index_zpowGroupHom_range_of_infinite (G := Multiplicative ℤ) m
 
-/-- The image of `ω` on a dart of `baumslagSolitar m n` has index `|n|` on `((), true)` and `|m|`
-on `((), false)`. -/
+/-- The image of {name}`ω` on a dart of {lean}`baumslagSolitar m n` has index $`|n|` on
+{lean}`((), true)` and $`|m|` on {lean}`((), false)`. -/
 @[simp] theorem index_range_ω_baumslagSolitar (e : (SerreGraph.rose Unit).E) :
     ((baumslagSolitar m n hm hn).ω e).range.index = cond e.2 n.natAbs m.natAbs := by
   -- The vertex and edge groups of `baumslagSolitar` reduce definitionally to `Multiplicative ℤ`.
@@ -132,8 +142,8 @@ on `((), false)`. -/
   · simp only [baumslagSolitar_ω_true, Bool.cond_true]
     exact IsCyclic.index_zpowGroupHom_range_of_infinite (G := Multiplicative ℤ) n
 
-/-- The Baumslag–Solitar relator `t a ^ n t⁻¹ a ^ (-m)` in the free group on `a = false` and
-`t = true`. -/
+/-- The Baumslag–Solitar relator $`t a^n t^{-1} a^{-m}` in the free group on
+{forward_lean}`a = false` and {forward_lean}`t = true`. -/
 def baumslagSolitarRelator : FreeGroup Bool :=
   FreeGroup.of true * FreeGroup.of false ^ n * (FreeGroup.of true)⁻¹ * (FreeGroup.of false ^ m)⁻¹
 
@@ -142,7 +152,7 @@ def baumslagSolitarRelator : FreeGroup Bool :=
       f true * f false ^ n * (f true)⁻¹ * (f false ^ m)⁻¹ := by
   simp [baumslagSolitarRelator]
 
-/-- The defining relation `t a ^ n t⁻¹ = a ^ m` of the Baumslag–Solitar group. -/
+/-- The defining relation $`t a^n t^{-1} = a^m` of the Baumslag–Solitar group. -/
 theorem baumslagSolitarRelator_relation :
     (PresentedGroup.of true * PresentedGroup.of false ^ n * (PresentedGroup.of true)⁻¹ :
       PresentedGroup {baumslagSolitarRelator m n}) = PresentedGroup.of false ^ m := by
@@ -150,8 +160,8 @@ theorem baumslagSolitarRelator_relation :
   rw [← PresentedGroup.lift_of_eq_mk, lift_baumslagSolitarRelator] at h
   exact mul_inv_eq_one.1 h
 
-/-- The defining relation of the Baumslag–Solitar group on all powers of `a`: conjugation by `t`
-carries the image of `c ^ n` to the image of `c ^ m`, for every `c` in the infinite cyclic
+/-- The defining relation of the Baumslag–Solitar group on all powers of $`a`: conjugation by $`t`
+carries the image of $`c^n` to the image of $`c^m`, for every {lean}`c` in the infinite cyclic
 group. -/
 private theorem of_true_mul_zpowersHom_zpow_mul_inv (c : Multiplicative ℤ) :
     (PresentedGroup.of true * zpowersHom _ (PresentedGroup.of false) (c ^ n) *
@@ -161,8 +171,8 @@ private theorem of_true_mul_zpowersHom_zpow_mul_inv (c : Multiplicative ℤ) :
   simp only [conj_zpow] at h
   simpa only [map_zpow, zpowersHom_apply, ← zpow_mul, mul_comm c.toAdd] using h
 
-/-- The inverse form of the defining relation: conjugation by `t⁻¹` carries the image of `c ^ m`
-to the image of `c ^ n`. -/
+/-- The inverse form of the defining relation: conjugation by $`t^{-1}` carries the image of $`c^m`
+to the image of $`c^n`. -/
 private theorem of_true_inv_mul_zpowersHom_zpow_mul (c : Multiplicative ℤ) :
     ((PresentedGroup.of true)⁻¹ * zpowersHom _ (PresentedGroup.of false) (c ^ m) *
       (PresentedGroup.of true)⁻¹⁻¹ : PresentedGroup {baumslagSolitarRelator m n}) =
@@ -172,8 +182,8 @@ private theorem of_true_inv_mul_zpowersHom_zpow_mul (c : Multiplicative ℤ) :
 
 namespace π₁Tree
 
-/-- The defining relation `e c ^ n e⁻¹ = c ^ m` of the dart `e = ((), true)` of the loop of
-infinite cyclic groups. -/
+/-- The defining relation $`e c^n e^{-1} = c^m` of the dart {forward_lean}`e = ((), true)` of the
+loop of infinite cyclic groups. -/
 theorem baumslagSolitar_edge_mul_of_zpow_mul_edge_inv (c : Multiplicative ℤ) :
     edge ∅ ((), true) * of (𝔸 := baumslagSolitar m n hm hn) ∅ () (c ^ n) *
         (edge ∅ ((), true))⁻¹ = of (𝔸 := baumslagSolitar m n hm hn) ∅ () (c ^ m) := by
@@ -183,9 +193,8 @@ theorem baumslagSolitar_edge_mul_of_zpow_mul_edge_inv (c : Multiplicative ℤ) :
   -- `c ^ n`, by definition.
   exact h
 
-/-- The map from the fundamental group of the loop of infinite cyclic groups to the
-Baumslag–Solitar group: the generator of the vertex group maps to `a` and the dart `((), true)`
-to `t`. -/
+/-- The map from the fundamental group of the loop of infinite cyclic groups to the Baumslag–Solitar
+group: the generator of the vertex group maps to $`a` and the dart {lean}`((), true)` to $`t`. -/
 private noncomputable def toBaumslagSolitar :
     π₁Tree (baumslagSolitar m n hm hn) ∅ →* PresentedGroup {baumslagSolitarRelator m n} :=
   lift (fun _ => zpowersHom _ (PresentedGroup.of false))
@@ -214,8 +223,8 @@ private theorem toBaumslagSolitar_edge_false :
   lift_edge (𝔸 := baumslagSolitar m n hm hn) (T := ∅) _ _ _ _ _ ((), false)
 
 /-- The inverse map from the Baumslag–Solitar group to the fundamental group of the loop of
-infinite cyclic groups, sending `a` to the generator of the vertex group and `t` to the dart
-`((), true)`. -/
+infinite cyclic groups, sending $`a` to the generator of the vertex group and $`t` to the dart
+{lean}`((), true)`. -/
 private noncomputable def ofBaumslagSolitar :
     PresentedGroup {baumslagSolitarRelator m n} →* π₁Tree (baumslagSolitar m n hm hn) ∅ :=
   PresentedGroup.toGroup
@@ -239,10 +248,10 @@ private theorem ofBaumslagSolitar_of_true :
     ofBaumslagSolitar m n hm hn (PresentedGroup.of true) = edge ∅ ((), true) :=
   PresentedGroup.toGroup.of _
 
-/-- The fundamental group of the loop of infinite cyclic groups with `α = (· ^ m)` and
-`ω = (· ^ n)`, relative to its maximal tree `∅`, is the Baumslag–Solitar group
-`⟨a, t ∣ t a ^ n t⁻¹ = a ^ m⟩`: the generator of the vertex group corresponds to `a` and the dart
-`((), true)` to `t`. -/
+/-- The fundamental group of the loop of infinite cyclic groups with $`\alpha = (\cdot)^m` and
+$`\omega = (\cdot)^n`, relative to its maximal tree {lean}`(∅ : Set (SerreGraph.rose Unit).E)`, is
+the Baumslag–Solitar group $`\langle a, t \mid t a^n t^{-1} = a^m\rangle`: the generator of the
+vertex group corresponds to $`a` and the dart {lean}`((), true)` to $`t`. -/
 noncomputable def baumslagSolitarEquiv :
     π₁Tree (baumslagSolitar m n hm hn) ∅ ≃* PresentedGroup {baumslagSolitarRelator m n} :=
   MonoidHom.toMulEquiv (toBaumslagSolitar m n hm hn) (ofBaumslagSolitar m n hm hn)
@@ -289,8 +298,9 @@ end π₁Tree
 /-! ### The segment: amalgams of infinite cyclic groups -/
 
 /-- The segment of infinite cyclic groups: two vertices joined by an edge, with vertex and edge
-groups `ℤ`, whose edge group maps to the vertex group at `false` by `(· ^ m)` and to the vertex
-group at `true` by `(· ^ n)`. Its fundamental group is the amalgam `⟨x, y ∣ x ^ m = y ^ n⟩`. -/
+groups $`\mathbb{Z}`, whose edge group maps to the vertex group at {name}`false` by $`(\cdot)^m` and
+to the vertex group at {name}`true` by $`(\cdot)^n`. Its fundamental group is the amalgam
+$`\langle x, y \mid x^m = y^n\rangle`. -/
 @[expose] def cyclicAmalgam : GraphOfGroups.{0, 0, 0, 0} SerreGraph.segment :=
   segment (zpowGroupHom (α := Multiplicative ℤ) m) (zpowGroupHom (α := Multiplicative ℤ) n)
     (zpow_left_injective hm) (zpow_left_injective hn)
@@ -309,8 +319,8 @@ group at `true` by `(· ^ n)`. Its fundamental group is the amalgam `⟨x, y ∣
     (cyclicAmalgam m n hm hn).α true = zpowGroupHom (α := Multiplicative ℤ) n :=
   segment_α_true ..
 
-/-- The relator `x ^ m y ^ (-n)` of the amalgam `⟨x, y ∣ x ^ m = y ^ n⟩` in the free group on
-`x = false` and `y = true`. -/
+/-- The relator $`x^m y^{-n}` of the amalgam $`\langle x, y \mid x^m = y^n\rangle` in the free group
+on {forward_lean}`x = false` and {forward_lean}`y = true`. -/
 def cyclicAmalgamRelator : FreeGroup Bool :=
   FreeGroup.of false ^ m * (FreeGroup.of true ^ n)⁻¹
 
@@ -318,7 +328,7 @@ def cyclicAmalgamRelator : FreeGroup Bool :=
     FreeGroup.lift f (cyclicAmalgamRelator m n) = f false ^ m * (f true ^ n)⁻¹ := by
   simp [cyclicAmalgamRelator]
 
-/-- The defining relation `x ^ m = y ^ n` of the amalgam `⟨x, y ∣ x ^ m = y ^ n⟩`. -/
+/-- The defining relation $`x^m = y^n` of the amalgam $`\langle x, y \mid x^m = y^n\rangle`. -/
 theorem cyclicAmalgamRelator_relation :
     (PresentedGroup.of false ^ m : PresentedGroup {cyclicAmalgamRelator m n}) =
       PresentedGroup.of true ^ n := by
@@ -326,9 +336,9 @@ theorem cyclicAmalgamRelator_relation :
   rw [← PresentedGroup.lift_of_eq_mk, lift_cyclicAmalgamRelator] at h
   exact mul_inv_eq_one.1 h
 
-/-- The defining relation of `⟨x, y ∣ x ^ m = y ^ n⟩` on all powers of the generators: the
-image of `c ^ m` under `ℤ → ⟨x⟩` is the image of `c ^ n` under `ℤ → ⟨y⟩`, for every `c` in the
-infinite cyclic group. -/
+/-- The defining relation of $`\langle x, y \mid x^m = y^n\rangle` on all powers of the generators:
+the image of $`c^m` under $`\mathbb{Z} \to \langle x\rangle` is the image of $`c^n` under
+$`\mathbb{Z} \to \langle y\rangle`, for every {lean}`c` in the infinite cyclic group. -/
 private theorem zpowersHom_of_false_zpow_eq (c : Multiplicative ℤ) :
     (zpowersHom _ (PresentedGroup.of false) (c ^ m) :
       PresentedGroup {cyclicAmalgamRelator m n}) =
@@ -337,7 +347,7 @@ private theorem zpowersHom_of_false_zpow_eq (c : Multiplicative ℤ) :
   simpa only [map_zpow, zpowersHom_apply, ← zpow_mul, mul_comm c.toAdd] using h
 
 /-- The maps from the two vertex groups of the segment of infinite cyclic groups to
-`⟨x, y ∣ x ^ m = y ^ n⟩`, sending the generators to `x` and to `y`. -/
+$`\langle x, y \mid x^m = y^n\rangle`, sending the generators to $`x` and to $`y`. -/
 private noncomputable def cyclicAmalgamVertexHom : ∀ b : SerreGraph.segment.V,
     (cyclicAmalgam m n hm hn).vertexGroup b →* PresentedGroup {cyclicAmalgamRelator m n}
   | false => zpowersHom _ (PresentedGroup.of false)
@@ -348,8 +358,8 @@ namespace π₁Tree
 variable {T : Set SerreGraph.segment.E}
 
 /-- The map from the fundamental group of the segment of infinite cyclic groups to
-`⟨x, y ∣ x ^ m = y ^ n⟩`: the generators of the vertex groups map to `x` and to `y`, and the
-darts to `1`. -/
+$`\langle x, y \mid x^m = y^n\rangle`: the generators of the vertex groups map to $`x` and to $`y`,
+and the darts to $`1`. -/
 private noncomputable def toCyclicAmalgam :
     π₁Tree (cyclicAmalgam m n hm hn) T →* PresentedGroup {cyclicAmalgamRelator m n} :=
   lift (cyclicAmalgamVertexHom m n hm hn) (fun _ => 1) (fun _ _ => rfl) (fun _ => by simp)
@@ -383,8 +393,8 @@ private noncomputable def cyclicAmalgamGen : Bool → π₁Tree (cyclicAmalgam m
   | false => of T false (ofAdd (1 : ℤ))
   | true => of T true (ofAdd (1 : ℤ))
 
-/-- The inverse map from `⟨x, y ∣ x ^ m = y ^ n⟩` to the fundamental group of the segment of
-infinite cyclic groups relative to a nonempty set of darts. -/
+/-- The inverse map from $`\langle x, y \mid x^m = y^n\rangle` to the fundamental group of the
+segment of infinite cyclic groups relative to a nonempty set of darts. -/
 private noncomputable def ofCyclicAmalgam (hT : T.Nonempty) :
     PresentedGroup {cyclicAmalgamRelator m n} →* π₁Tree (cyclicAmalgam m n hm hn) T :=
   PresentedGroup.toGroup (f := cyclicAmalgamGen m n hm hn T) (by
@@ -404,10 +414,10 @@ private theorem ofCyclicAmalgam_of_true (hT : T.Nonempty) :
     ofCyclicAmalgam m n hm hn hT (PresentedGroup.of true) = of T true (ofAdd (1 : ℤ)) :=
   PresentedGroup.toGroup.of _
 
-/-- The fundamental group of the segment of infinite cyclic groups with boundary maps `(· ^ m)`
-and `(· ^ n)`, relative to a nonempty set `T` of darts (for instance its maximal tree), is the
-amalgam `⟨x, y ∣ x ^ m = y ^ n⟩`: the generators of the vertex groups at `false` and at `true`
-correspond to `x` and to `y`, and both darts are trivial. -/
+/-- The fundamental group of the segment of infinite cyclic groups with boundary maps $`(\cdot)^m`
+and $`(\cdot)^n`, relative to a nonempty set {lean}`T` of darts (for instance its maximal tree), is
+the amalgam $`\langle x, y \mid x^m = y^n\rangle`: the generators of the vertex groups at
+{name}`false` and at {name}`true` correspond to $`x` and to $`y`, and both darts are trivial. -/
 noncomputable def cyclicAmalgamEquiv (hT : T.Nonempty) :
     π₁Tree (cyclicAmalgam m n hm hn) T ≃* PresentedGroup {cyclicAmalgamRelator m n} :=
   MonoidHom.toMulEquiv (toCyclicAmalgam m n hm hn) (ofCyclicAmalgam m n hm hn hT)
@@ -456,8 +466,8 @@ end π₁Tree
 
 /-! ### The abelianization of the amalgam of infinite cyclic groups -/
 
-/-- The map from `⟨x, y ∣ x ^ m = y ^ n⟩` to the infinite cyclic group sending `x` to `n` and `y`
-to `m`. -/
+/-- The map from $`\langle x, y \mid x^m = y^n\rangle` to the infinite cyclic group sending $`x` to
+{lean}`n` and $`y` to {lean}`m`. -/
 private def cyclicAmalgamRelatorToInt :
     PresentedGroup {cyclicAmalgamRelator m n} →* Multiplicative ℤ :=
   PresentedGroup.toGroup (f := fun b => cond b (ofAdd m) (ofAdd n)) (by
@@ -506,9 +516,10 @@ private theorem bijective_lift_cyclicAmalgamRelatorToInt (hmn : IsCoprime m n) :
   exact ⟨Function.LeftInverse.injective (g := ψ) fun a => DFunLike.congr_fun hleft a,
     Function.RightInverse.surjective (g := ψ) fun a => DFunLike.congr_fun hright a⟩
 
-/-- For coprime `m` and `n`, the abelianization of `⟨x, y ∣ x ^ m = y ^ n⟩` is infinite cyclic:
-the class of `x` corresponds to `n` and the class of `y` to `m`. For `m = 2` and `n = 3` this is
-the abelianization `ℤ` of the trefoil knot group `⟨x, y ∣ x² = y³⟩`. -/
+/-- For coprime {lean}`m` and {lean}`n`, the abelianization of $`\langle x, y \mid x^m = y^n\rangle`
+is infinite cyclic: the class of $`x` corresponds to {lean}`n` and the class of $`y` to {lean}`m`.
+For $`m = 2` and $`n = 3` this is the abelianization $`\mathbb{Z}` of the trefoil knot group
+$`\langle x, y \mid x^2 = y^3\rangle`. -/
 noncomputable def cyclicAmalgamRelatorAbelianizationEquiv (hmn : IsCoprime m n) :
     Group.Abelianization (PresentedGroup {cyclicAmalgamRelator m n}) ≃* Multiplicative ℤ :=
   MulEquiv.ofBijective (Group.Abelianization.lift (cyclicAmalgamRelatorToInt m n))
@@ -528,11 +539,12 @@ namespace π₁Tree
 
 variable {T : Set SerreGraph.segment.E}
 
-/-- For coprime `m` and `n`, the fundamental group of the segment of infinite cyclic groups with
-boundary maps `(· ^ m)` and `(· ^ n)`, relative to a nonempty set `T` of darts (for instance its
-maximal tree), has infinite cyclic abelianization: the vertex group at `false` maps by `(· ^ n)`
-and the vertex group at `true` by `(· ^ m)`. For `m = 2` and `n = 3` the fundamental group is the
-trefoil knot group `⟨x, y ∣ x² = y³⟩`, with abelianization `ℤ`. -/
+/-- For coprime {lean}`m` and {lean}`n`, the fundamental group of the segment of infinite cyclic
+groups with boundary maps $`(\cdot)^m` and $`(\cdot)^n`, relative to a nonempty set {lean}`T` of
+darts (for instance its maximal tree), has infinite cyclic abelianization: the vertex group at
+{name}`false` maps by $`(\cdot)^n` and the vertex group at {name}`true` by $`(\cdot)^m`. For
+$`m = 2` and $`n = 3` the fundamental group is the trefoil knot group
+$`\langle x, y \mid x^2 = y^3\rangle`, with abelianization $`\mathbb{Z}`. -/
 noncomputable def cyclicAmalgamAbelianizationEquiv (hmn : IsCoprime m n) (hT : T.Nonempty) :
     Group.Abelianization (π₁Tree (cyclicAmalgam m n hm hn) T) ≃* Multiplicative ℤ :=
   (cyclicAmalgamEquiv m n hm hn hT).abelianizationCongr.trans
@@ -569,18 +581,18 @@ private theorem segment_spanningTree_darts_nonempty :
 
 variable (v₀ : SerreGraph.segment.V)
 
-/-- The fundamental group at any vertex `v₀` of the segment of infinite cyclic groups with
-boundary maps `(· ^ m)` and `(· ^ n)` is the amalgam `⟨x, y ∣ x ^ m = y ^ n⟩`: for an edge path
-`q` from `v₀` to the vertex `false`, respectively `true`, the class of `q c q⁻¹` corresponds to
-`x ^ c`, respectively `y ^ c`. For `m = 2` and `n = 3` this is the trefoil knot group
-`⟨x, y ∣ x² = y³⟩`. -/
+/-- The fundamental group at any vertex {lean}`v₀` of the segment of infinite cyclic groups with
+boundary maps $`(\cdot)^m` and $`(\cdot)^n` is the amalgam $`\langle x, y \mid x^m = y^n\rangle`:
+for an edge path $`q` from {lean}`v₀` to the vertex {name}`false`, respectively {name}`true`, the
+class of $`q c q^{-1}` corresponds to $`x^c`, respectively $`y^c`. For $`m = 2` and $`n = 3` this is
+the trefoil knot group $`\langle x, y \mid x^2 = y^3\rangle`. -/
 noncomputable def cyclicAmalgamEquiv :
     π₁ (cyclicAmalgam m n hm hn) v₀ ≃* PresentedGroup {cyclicAmalgamRelator m n} :=
   (π₁Equiv _ v₀ SerreGraph.segment_isTree.spanningTree).trans
     (π₁Tree.cyclicAmalgamEquiv m n hm hn segment_spanningTree_darts_nonempty)
 
-/-- The image of the class of `q c q⁻¹`, for an edge path `q` from `v₀` to `b`, is the image of
-`c` under `A_b → π₁(𝔸, T)`. -/
+/-- The image of the class of $`q c q^{-1}`, for an edge path {lean}`q` from {lean}`v₀` to
+{lean}`b`, is the image of {lean}`c` under $`A_b \to \pi_1(\mathbb{A}, T)`. -/
 private theorem cyclicAmalgamEquiv_vertexHom_mapPath {b : SerreGraph.segment.V}
     (q : SerreGraph.segment.Path v₀ b) (c : (cyclicAmalgam m n hm hn).vertexGroup b) :
     cyclicAmalgamEquiv m n hm hn v₀ (vertexHom ((dartPrefunctor _).mapPath q) c) =
@@ -607,9 +619,9 @@ private theorem cyclicAmalgamEquiv_vertexHom_mapPath {b : SerreGraph.segment.V}
   (cyclicAmalgamEquiv_vertexHom_mapPath m n hm hn v₀ q c).trans
     (π₁Tree.cyclicAmalgamEquiv_of_true ..)
 
-/-- The inverse sends `x` to the class of `q a q⁻¹`, for `a = ofAdd 1` the generator of the
-vertex group at `false` and `q` the reduced edge path from `v₀` to `false`: empty if `v₀ = false`
-and the edge otherwise. -/
+/-- The inverse sends $`x` to the class of $`q a q^{-1}`, for {forward_lean}`a = ofAdd 1` the
+generator of the vertex group at {name}`false` and $`q` the reduced edge path from {lean}`v₀` to
+{name}`false`: empty if {lean}`v₀ = false` and the edge otherwise. -/
 @[simp] theorem cyclicAmalgamEquiv_symm_of_false :
     (cyclicAmalgamEquiv m n hm hn v₀).symm (PresentedGroup.of false) =
       vertexHom
@@ -620,9 +632,9 @@ and the edge otherwise. -/
   (MulEquiv.symm_apply_eq _).mpr
     ((cyclicAmalgamEquiv_vertexHom_false m n hm hn v₀ _ (ofAdd 1)).trans (zpow_one _)).symm
 
-/-- The inverse sends `y` to the class of `q a q⁻¹`, for `a = ofAdd 1` the generator of the
-vertex group at `true` and `q` the reduced edge path from `v₀` to `true`: empty if `v₀ = true`
-and the edge otherwise. -/
+/-- The inverse sends $`y` to the class of $`q a q^{-1}`, for {forward_lean}`a = ofAdd 1` the
+generator of the vertex group at {name}`true` and $`q` the reduced edge path from {lean}`v₀` to
+{name}`true`: empty if {lean}`v₀ = true` and the edge otherwise. -/
 @[simp] theorem cyclicAmalgamEquiv_symm_of_true :
     (cyclicAmalgamEquiv m n hm hn v₀).symm (PresentedGroup.of true) =
       vertexHom
@@ -632,18 +644,20 @@ and the edge otherwise. -/
   (MulEquiv.symm_apply_eq _).mpr
     ((cyclicAmalgamEquiv_vertexHom_true m n hm hn v₀ _ (ofAdd 1)).trans (zpow_one _)).symm
 
-/-- For coprime `m` and `n`, the fundamental group at any vertex of the segment of infinite cyclic
-groups with boundary maps `(· ^ m)` and `(· ^ n)` has infinite cyclic abelianization: for any
-`𝔸`-path `p` from the base vertex, the class of `p c p⁻¹` maps to `c ^ n` when `p` ends at the
-vertex `false` and to `c ^ m` when it ends at `true`. For `m = 2` and `n = 3` the fundamental group
-is the trefoil knot group, with abelianization `ℤ`. -/
+/-- For coprime {lean}`m` and {lean}`n`, the fundamental group at any vertex of the segment of
+infinite cyclic groups with boundary maps $`(\cdot)^m` and $`(\cdot)^n` has infinite cyclic
+abelianization: for any $`\mathbb{A}`-path $`p` from the base vertex, the class of $`p c p^{-1}`
+maps to $`c^n` when $`p` ends at the vertex {name}`false` and to $`c^m` when it ends at
+{name}`true`. For $`m = 2` and $`n = 3` the fundamental group is the trefoil knot group, with
+abelianization $`\mathbb{Z}`. -/
 noncomputable def cyclicAmalgamAbelianizationEquiv (hmn : IsCoprime m n) :
     Group.Abelianization (π₁ (cyclicAmalgam m n hm hn) v₀) ≃* Multiplicative ℤ :=
   (cyclicAmalgamEquiv m n hm hn v₀).abelianizationCongr.trans
     (cyclicAmalgamRelatorAbelianizationEquiv m n hmn)
 
-/-- In the abelianization, the class of `p c p⁻¹`, for an `𝔸`-path `p` from `v₀` to `b`, is
-the class of the image of `c` under `A_b → π₁(𝔸, T)`. -/
+/-- In the abelianization, the class of $`p c p^{-1}`, for an $`\mathbb{A}`-path {lean}`p` from
+{lean}`v₀` to {lean}`b`, is the class of the image of {lean}`c` under
+$`A_b \to \pi_1(\mathbb{A}, T)`. -/
 private theorem cyclicAmalgamAbelianizationEquiv_of_vertexHom (hmn : IsCoprime m n)
     {b : SerreGraph.segment.V} (p : (cyclicAmalgam m n hm hn).Path ⟨v₀⟩ ⟨b⟩)
     (c : (cyclicAmalgam m n hm hn).vertexGroup b) :

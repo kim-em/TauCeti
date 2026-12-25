@@ -10,13 +10,15 @@ public import TauCeti.Algebra.GroupAction.Trivial
 public import TauCeti.GroupTheory.Abelianization.Character
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 
+set_option doc.verso true
+
 /-!
 # Character duality for the commutator part of an extension kernel
 
-For a central factor-set extension `1 → M → E → G → 1`, character transgression has the
-same kernel as restriction to the inverse image of `E'` in `M`. If `M` and the abelianization
-of `E` are finite and the coefficients have enough roots of unity, this identifies the image
-of transgression with the character group of `M ∩ E'`.
+For a central factor-set extension $`1 \to M \to E \to G \to 1`, character transgression has the
+same kernel as restriction to the inverse image of $`E'` in $`M`. If $`M` and the abelianization
+of $`E` are finite and the coefficients have enough roots of unity, this identifies the image
+of transgression with the character group of $`M \cap E'`.
 
 In particular, a finite central extension with surjective transgression realizes second
 cohomology as the dual of the part of its kernel in the commutator subgroup. This isolates
@@ -24,7 +26,7 @@ the kernel detected by projective representations, which a Schur cover must reta
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section
