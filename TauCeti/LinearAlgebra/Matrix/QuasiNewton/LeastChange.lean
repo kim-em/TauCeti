@@ -11,38 +11,43 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Vec
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The least-change characterization of the DFP update
 
-Let `B` be a symmetric matrix, `s` a step and `y` a gradient change, and let `W` be a positive
-definite weight with `W s = y`. Among the symmetric matrices `X` with `X s = y`, the DFP update
-`D = dfpUpdate B s y` is the unique one closest to `B` in the weighted Frobenius norm
-`‖W^(-1/2) (X - B) W^(-1/2)‖`, whose square is `trace (W⁻¹ (X - B) W⁻¹ (X - B))`.
+Let $`B` be a symmetric matrix, $`s` a step and $`y` a gradient change, and let $`W` be a positive
+definite weight with $`W s = y`. Among the symmetric matrices $`X` with $`X s = y`, the DFP update
+$`D = \operatorname{dfpUpdate}(B, s, y)` is the unique one closest to $`B` in the weighted Frobenius
+norm $`\|W^{-1/2} (X - B) W^{-1/2}\|`, whose square is {tactic}`trace (W⁻¹ (X - B) W⁻¹ (X - B))`.
 
-The argument is a Pythagorean identity. With `M = W⁻¹`, so that `M y = s`, the matrix
-`M (D - B) M` has the form `a sᵀ + s bᵀ`. Hence it is orthogonal, in the trace pairing, to every
-symmetric `Z` with `Z s = 0`, and these `Z` are the differences `X - D` of feasible matrices. So
-the objective at `X` exceeds the objective at `D` by `trace (M Z M Z)`, which is positive for
-`Z ≠ 0` (`Matrix.PosDef.trace_conjTranspose_mul_mul_mul_pos`).
+The argument is a Pythagorean identity. With $`M = W^{-1}`, so that $`M y = s`, the matrix
+$`M (D - B) M` has the form $`a s^T + s b^T`. Hence it is orthogonal, in the trace pairing, to every
+symmetric $`Z` with $`Z s = 0`, and these $`Z` are the differences $`X - D` of feasible matrices. So
+the objective at $`X` exceeds the objective at $`D` by {tactic}`trace (M Z M Z)`, which is positive
+for $`Z \ne 0` ({name}`Matrix.PosDef.trace_conjTranspose_mul_mul_mul_pos`).
 
-The inverse BFGS update is the DFP update with `s` and `y` interchanged, so it has the dual
-characterization: for a positive definite weight `M` with `M y = s`, `bfgsInvUpdate H s y` is the
-unique symmetric `X` with `X y = s` closest to `H` in the norm defined by `M`.
+The inverse BFGS update is the DFP update with $`s` and $`y` interchanged, so it has the dual
+characterization: for a positive definite weight $`M` with $`M y = s`,
+$`\operatorname{bfgsInvUpdate}(H, s, y)` is the unique symmetric $`X` with $`X y = s` closest to
+$`H` in the norm defined by $`M`.
 
 ## Main results
 
-* `Matrix.trace_mul_dfpUpdate_sub_mul_mul_eq_zero`: if `M y = s`, `yᵀ M = sᵀ`, `Z s = 0` and
-  `sᵀ Z = 0`, then `trace (M (dfpUpdate B s y - B) M Z) = 0`, over any field.
-* `Matrix.dfpUpdate_mulVec_of_posDef`: if `W` is positive definite and `W s = y`, the DFP update
-  sends `s` to `y`.
-* `Matrix.dfpUpdate_least_change`: the DFP update is the unique closest symmetric matrix
+* {forward}`Matrix.trace_mul_dfpUpdate_sub_mul_mul_eq_zero`: if $`M y = s`, $`y^T M = s^T`,
+  $`Z s = 0` and $`s^T Z = 0`, then {tactic}`trace (M (dfpUpdate B s y - B) M Z) = 0`, over any
+  field.
+* {forward}`Matrix.dfpUpdate_mulVec_of_posDef`: if $`W` is positive definite and $`W s = y`, the DFP
+  update sends $`s` to $`y`.
+* {forward}`Matrix.dfpUpdate_least_change`: the DFP update is the unique closest symmetric matrix
   satisfying the secant equation.
-* `Matrix.bfgsInvUpdate_least_change`: the dual statement for the inverse BFGS update.
+* {forward}`Matrix.bfgsInvUpdate_least_change`: the dual statement for the inverse BFGS update.
 
 ## References
 
-* J. E. Dennis and J. J. Moré, *Quasi-Newton methods, motivation and theory*, SIAM Review 19
+* J. E. Dennis and J. J. Moré, _Quasi-Newton methods, motivation and theory_, SIAM Review 19
   (1977), 46-89: Theorem 7.3. The characterization is due to J. Greenstadt and D. Goldfarb
   (1970).
 -/
@@ -53,10 +58,11 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [Field 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- **Orthogonality of the DFP correction.** Let `M` satisfy `M y = s` and `yᵀ M = sᵀ` (for
-instance a symmetric `M` with `M y = s`), and let `Z` satisfy `Z s = 0` and `sᵀ Z = 0`. Then the
-DFP correction `dfpUpdate B s y - B` is orthogonal to `Z` in the trace pairing weighted by `M`:
-`trace (M (dfpUpdate B s y - B) M Z) = 0`. No condition on `B` is needed. -/
+/-- *Orthogonality of the DFP correction.* Let {lean}`M` satisfy $`M y = s` and $`y^T M = s^T` (for
+instance a symmetric {lean}`M` with $`M y = s`), and let {lean}`Z` satisfy $`Z s = 0` and
+$`s^T Z = 0`. Then the DFP correction {lean}`dfpUpdate B s y - B` is orthogonal to {lean}`Z` in the
+trace pairing weighted by {lean}`M`: {tactic}`trace (M (dfpUpdate B s y - B) M Z) = 0`. No condition
+on {lean}`B` is needed. -/
 theorem trace_mul_dfpUpdate_sub_mul_mul_eq_zero (B : Matrix ι ι 𝕜) {s y : ι → 𝕜}
     {M Z : Matrix ι ι 𝕜} (hMy : M *ᵥ y = s) (hyM : y ᵥ* M = s) (hZs : Z *ᵥ s = 0)
     (hsZ : s ᵥ* Z = 0) : (M * (dfpUpdate B s y - B) * M * Z).trace = 0 := by
@@ -92,9 +98,9 @@ theorem trace_mul_dfpUpdate_sub_mul_mul_eq_zero (B : Matrix ι ι 𝕜) {s y : �
     rw [hcyc P, hcyc M, hPZP]
   simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.add_mul, hMDM, hssZ, hPBPZ]
 
-/-- The secant equation for the DFP update with a positive definite weight: if `W` is positive
-definite and `W s = y`, then `dfpUpdate B s y` sends `s` to `y`. For `s ≠ 0`, `sᵀ y = sᵀ W s` is
-positive; for `s = 0`, also `y = 0`. -/
+/-- The secant equation for the DFP update with a positive definite weight: if {lean}`W` is positive
+definite and $`W s = y`, then {lean}`dfpUpdate B s y` sends {lean}`s` to {lean}`y`. For $`s \ne 0`,
+$`s^T y = s^T W s` is positive; for $`s = 0`, also $`y = 0`. -/
 theorem dfpUpdate_mulVec_of_posDef [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [StarRing 𝕜]
     (B : Matrix ι ι 𝕜) {W : Matrix ι ι 𝕜} (hW : W.PosDef) {s y : ι → 𝕜} (hWs : W *ᵥ s = y) :
     dfpUpdate B s y *ᵥ s = y := by
@@ -107,7 +113,8 @@ theorem dfpUpdate_mulVec_of_posDef [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   simpa using (hW.dotProduct_mulVec_pos hs).ne'
 
 /-- The inverse secant equation for the inverse BFGS update with a positive definite weight: if
-`M` is positive definite and `M y = s`, then `bfgsInvUpdate H s y` sends `y` to `s`. -/
+{lean}`M` is positive definite and $`M y = s`, then {lean}`bfgsInvUpdate H s y` sends {lean}`y` to
+{lean}`s`. -/
 theorem bfgsInvUpdate_mulVec_of_posDef [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [StarRing 𝕜]
     (H : Matrix ι ι 𝕜) {M : Matrix ι ι 𝕜} (hM : M.PosDef) {s y : ι → 𝕜} (hMy : M *ᵥ y = s) :
     bfgsInvUpdate H s y *ᵥ y = s := by
@@ -116,12 +123,12 @@ theorem bfgsInvUpdate_mulVec_of_posDef [LinearOrder 𝕜] [IsStrictOrderedRing �
 
 section Real
 
-/-- **The least-change characterization of the DFP update** (Greenstadt, Goldfarb). Let `B` be
-symmetric and `W` positive definite with `W s = y`. Among the symmetric matrices `X` with
-`X s = y`, the DFP update `D = dfpUpdate B s y` (which is one of them, by
-`Matrix.IsSymm.dfpUpdate` and `Matrix.dfpUpdate_mulVec_of_posDef`) is the unique minimizer of
-`trace (W⁻¹ (X - B) W⁻¹ (X - B))`, the squared Frobenius norm of `W^(-1/2) (X - B) W^(-1/2)`:
-every other such `X` gives a strictly larger value. -/
+/-- *The least-change characterization of the DFP update* (Greenstadt, Goldfarb). Let {lean}`B` be
+symmetric and {lean}`W` positive definite with $`W s = y`. Among the symmetric matrices {lean}`X`
+with $`X s = y`, the DFP update $`D = \operatorname{dfpUpdate}(B, s, y)` (which is one of them, by
+{name}`Matrix.IsSymm.dfpUpdate` and {name}`Matrix.dfpUpdate_mulVec_of_posDef`) is the unique
+minimizer of {tactic}`trace (W⁻¹ (X - B) W⁻¹ (X - B))`, the squared Frobenius norm of
+$`W^{-1/2} (X - B) W^{-1/2}`: every other such {lean}`X` gives a strictly larger value. -/
 theorem dfpUpdate_least_change {B W X : Matrix ι ι ℝ} (hB : B.IsSymm) (hW : W.PosDef)
     {s y : ι → ℝ} (hWs : W *ᵥ s = y) (hX : X.IsSymm) (hXs : X *ᵥ s = y)
     (hXD : X ≠ dfpUpdate B s y) :
@@ -158,11 +165,11 @@ theorem dfpUpdate_least_change {B W X : Matrix ι ι ℝ} (hB : B.IsSymm) (hW : 
     ring
   linarith
 
-/-- **The least-change characterization of the inverse BFGS update.** Let `H` be symmetric and
-`M` positive definite with `M y = s`. Among the symmetric matrices `X` with `X y = s`, the inverse
-BFGS update `bfgsInvUpdate H s y` is the unique minimizer of
-`trace (M⁻¹ (X - H) M⁻¹ (X - H))`. This is `Matrix.dfpUpdate_least_change` with `s` and `y`
-interchanged. -/
+/-- *The least-change characterization of the inverse BFGS update.* Let {lean}`H` be symmetric and
+{lean}`M` positive definite with $`M y = s`. Among the symmetric matrices {lean}`X` with $`X y = s`,
+the inverse BFGS update {lean}`bfgsInvUpdate H s y` is the unique minimizer of
+{tactic}`trace (M⁻¹ (X - H) M⁻¹ (X - H))`. This is {name}`Matrix.dfpUpdate_least_change` with
+{lean}`s` and {lean}`y` interchanged. -/
 theorem bfgsInvUpdate_least_change {H M X : Matrix ι ι ℝ} (hH : H.IsSymm) (hM : M.PosDef)
     {s y : ι → ℝ} (hMy : M *ᵥ y = s) (hX : X.IsSymm) (hXy : X *ᵥ y = s)
     (hXD : X ≠ bfgsInvUpdate H s y) :

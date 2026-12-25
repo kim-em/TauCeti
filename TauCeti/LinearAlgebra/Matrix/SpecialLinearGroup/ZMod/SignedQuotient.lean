@@ -9,19 +9,24 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.SignedQuotient
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Card
 
-/-!
-# `Nat.card` formulas for `SL₂(ℤ/Nℤ) ⧸ {±I}`
+set_option doc.verso true
 
-When `N ∣ 2` (`N = 1` or `N = 2`), `-I = I` modulo `N`, so `{±I}` is trivial and the signed
-quotient `Q_N = TauCeti.Matrix.SignedQuotient (Fin 2) (ZMod N)` has finite order `|SL₂(ℤ/Nℤ)|`
-(`6` at `N = 2`). For `¬ N ∣ 2` (`N ≥ 3` or `N = 0`), `{±I}` has order `2`, giving the equality of
-`Nat.card` values `2 * Nat.card Q_N = Nat.card SL(2, ZMod N)`. For `N ≥ 3`, both groups are
-finite and this relates their finite orders; at `N = 0` (`ZMod 0 = ℤ`), both `Nat.card` values
-are `0` because both `Q_0 = PSL₂(ℤ)` and `SL₂(ℤ)` are infinite.
+/-!
+# {name}`Nat.card` formulas for $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z}) / \{\pm I\}`
+
+When $`N \mid 2` ($`N = 1` or $`N = 2`), $`-I = I` modulo $`N`, so $`\{\pm I\}` is trivial and the
+signed quotient $`Q_N =` {forward_lean}`TauCeti.Matrix.SignedQuotient (Fin 2) (ZMod N)` has finite
+order $`|\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})|` ($`6` at $`N = 2`). For $`\neg N \mid 2`
+($`N \ge 3` or $`N = 0`), $`\{\pm I\}` has order $`2`, giving the equality of {name}`Nat.card`
+values {forward_lean}`2 * Nat.card (TauCeti.Matrix.SignedQuotient (Fin 2) (ZMod N)) =
+Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod N))`. For $`N \ge 3`, both groups are finite and
+this relates their finite orders; at $`N = 0` ({lean}`ZMod 0 = ℤ`), both {name}`Nat.card` values
+are $`0` because both $`Q_0 = \operatorname{PSL}_2(\mathbb{Z})` and
+$`\operatorname{SL}_2(\mathbb{Z})` are infinite.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer, 2005, §1.2.
 -/
 
@@ -33,26 +38,30 @@ namespace TauCeti.Matrix.SignedQuotient
 
 open _root_.Matrix.SpecialLinearGroup
 
-/-- When `N ∣ 2` (`N = 1` or `N = 2`), `-I = I` modulo `N`, so `|Q_N| = |SL₂(ℤ/Nℤ)|`. -/
+/-- When $`N \mid 2` ($`N = 1` or $`N = 2`), $`-I = I` modulo {lean}`N`, so
+$`|Q_N| = |\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})|`.
+-/
 theorem card_fin_two_zmod_of_dvd_two {N : ℕ} (h : N ∣ 2) :
     Nat.card (SignedQuotient (Fin 2) (ZMod N)) = Nat.card SL(2, ZMod N) :=
   card_of_neg_one_eq_one (neg_one_eq_one_iff_dvd_two.mpr h)
 
-/-- Equality of `Nat.card` values when `¬ (N ∣ 2)` (`N ≥ 3` or `N = 0`):
-`2 * Nat.card (SignedQuotient (Fin 2) (ZMod N)) = Nat.card SL(2, ZMod N)`. For `N ≥ 3` both
-groups are finite and this relates their finite orders; at `N = 0` (`ZMod 0 = ℤ`), both
-`Nat.card` values are `0` because both `Q_0 = PSL₂(ℤ)` and `SL₂(ℤ)` are infinite. -/
+/-- Equality of {name}`Nat.card` values when $`\neg (N \mid 2)` ($`N \ge 3` or $`N = 0`):
+{lean}`2 * Nat.card (SignedQuotient (Fin 2) (ZMod N)) = Nat.card SL(2, ZMod N)`. For $`N \ge 3` both
+groups are finite and this relates their finite orders; at $`N = 0` ({lean}`ZMod 0 = ℤ`), both
+{name}`Nat.card` values are $`0` because both $`Q_0 = \operatorname{PSL}_2(\mathbb{Z})` and
+$`\operatorname{SL}_2(\mathbb{Z})` are infinite. -/
 theorem two_mul_card_fin_two_zmod_of_not_dvd_two {N : ℕ} (h : ¬ N ∣ 2) :
     2 * Nat.card (SignedQuotient (Fin 2) (ZMod N)) = Nat.card SL(2, ZMod N) :=
   two_mul_card_of_neg_one_ne_one fun heq ↦ h (neg_one_eq_one_iff_dvd_two.mp heq)
 
-/-- For `N ≥ 3`, `2 · |Q_N| = |SL₂(ℤ/Nℤ)|`. -/
+/-- For $`N \ge 3`, $`2 \cdot |Q_N| = |\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})|`. -/
 theorem two_mul_card_fin_two_zmod {N : ℕ} (hN : 3 ≤ N) :
     2 * Nat.card (SignedQuotient (Fin 2) (ZMod N)) = Nat.card SL(2, ZMod N) :=
   two_mul_card_fin_two_zmod_of_not_dvd_two fun h ↦ by have := Nat.le_of_dvd two_pos h; omega
 
-/-- At level `2`, `-I = I` modulo `2`, so the signed quotient `Q_2 = SL₂(ℤ/2ℤ) ⧸ {±I}` has order
-`6 = |SL₂(𝔽₂)|`. -/
+/-- At level $`2`, $`-I = I` modulo $`2`, so the signed quotient
+$`Q_2 = \operatorname{SL}_2(\mathbb{Z}/2\mathbb{Z}) / \{\pm I\}` has order
+$`6 = |\operatorname{SL}_2(\mathbb{F}_2)|`. -/
 theorem card_fin_two_zmod_two : Nat.card (SignedQuotient (Fin 2) (ZMod 2)) = 6 := by
   rw [card_fin_two_zmod_of_dvd_two dvd_rfl, TauCeti.natCard_SL_fin_two_zmod]; norm_num
 

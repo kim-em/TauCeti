@@ -7,32 +7,41 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Matrix.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Trace formulas for conjugated diagonal projectors
 
-Given `k : ι → α` and `w : α`, conjugating the coordinate projector
-`diagonal ({i | w = k i}.indicator 1)` by a unit frame matrix `W` over `B` and specializing along
-`θ : B →ₐ[R₀] K` recovers weight multiplicities `|{i | w = k₁ i}|` as weighted trace sums
-`∑ s, θ (z s) * (u (ε s)).trace`.
+Given $`k : \iota \to \alpha` and $`w : \alpha`, conjugating the coordinate projector
+$`\operatorname{diagonal}(\mathbf{1}_{\{i \mid w = k(i)\}})` by a unit frame matrix $`W` over $`B`
+and specializing along an $`R_0`-algebra homomorphism $`\theta` from $`B` to $`K` recovers weight
+multiplicities $`|\{i \mid w = k_1(i)\}|` as weighted trace sums
+$`\sum_s \theta(z(s)) \cdot \operatorname{trace}(u(\varepsilon(s)))`.
 
 ## Main results
 
-* `Module.Basis.sum_map_mul_apply_eq_ite_mul_of_mem_span`: for
-  `z = W *ᵥ diagonal ({i | w = k i}.indicator 1) *ᵥ W⁻¹ *ᵥ (ε-coordinates of x)` and `ψ` in the
-  `K`-span of the weight-`k'` rows `β l` of `(θ W)⁻¹`, `∑ s, θ (z s) * ψ (ε s)` equals `ψ x` if
-  `w = k'` and `0` otherwise.
-* `Module.Basis.sum_map_mul_trace_eq_card_filter_of_mem_span`: trace formula for
-  `|{i | w = k₁ i}|`.
+* {forward}`Module.Basis.sum_map_mul_apply_eq_ite_mul_of_mem_span`: for
+  $`z = W \cdot \operatorname{diagonal}(\mathbf{1}_{\{i \mid w = k(i)\}}) \cdot W^{-1} \cdot (\varepsilon\text{-coordinates of } x)`
+  and $`\psi` in the $`K`-span of the weight-$`k'` rows $`\beta l` of $`(\theta W)^{-1}`,
+  $`\sum_s \theta(z(s)) \cdot \psi(\varepsilon(s))` equals $`\psi x` if $`w = k'` and $`0`
+  otherwise.
+* {forward}`Module.Basis.sum_map_mul_trace_eq_card_filter_of_mem_span`: trace formula for
+  $`|\{i \mid w = k_1(i)\}|`.
 
 ## Provenance
 
-Adapted and generalized from `New.Period.sum_thetaBdR_mul_apply_eq_ite_of_mem_span` and
-`New.Period.sum_thetaBdR_mul_trace_eq_jump_of_isHodgeFrame` in
-`src/Lib/PadicHodge/Limit/TraceLimit.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's period lemma on weighted sums of applications of a
+functional in a span and the source's period lemma expressing the weighted trace sum as a jump for
+Hodge frames in [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,10 +50,11 @@ namespace Module.Basis
 
 open Matrix
 
-/-- For `z = W *ᵥ diagonal ({i | w = k i}.indicator 1) *ᵥ W⁻¹ *ᵥ (ε-coordinates of x)` (where
-the `ε`-coordinates of `x` are `algebraMap R₀ B ∘ ε.repr x`) and any semilinear functional `ψ` in
-the `K`-span of `β '' {l | k l = k'}`, the weighted sum `∑ s, θ (z s) * ψ (ε s)` equals `ψ x` if
-`w = k'` and `0` otherwise. -/
+/-- For
+$`z = W \cdot \operatorname{diagonal}(\mathbf{1}_{\{i \mid w = k(i)\}}) \cdot W^{-1} \cdot (\varepsilon\text{-coordinates of } x)`
+(where the {lean}`ε`-coordinates of {lean}`x` are {lean}`algebraMap R₀ B ∘ ε.repr x`) and any
+semilinear functional {lean}`ψ` in the {lean}`K`-span of {lean}`β '' {l | k l = k'}`, the weighted
+sum {lean}`∑ s, θ (z s) * ψ (ε s)` equals {lean}`ψ x` if $`w = k'` and $`0` otherwise. -/
 theorem sum_map_mul_apply_eq_ite_mul_of_mem_span
     {R₀ B K T ι α : Type*} [CommSemiring R₀] [Semiring B]
     [CommSemiring K] [Algebra R₀ B] [Algebra R₀ K]
@@ -80,9 +90,9 @@ theorem sum_map_mul_apply_eq_ite_mul_of_mem_span
   | add ψ₁ ψ₂ _ _ h₁ h₂ => simp only [LinearMap.add_apply, mul_add, Finset.sum_add_distrib, h₁, h₂]
   | smul a ψ' _ h => simp only [LinearMap.smul_apply, mul_smul_comm, ← Finset.smul_sum, h]
 
-/-- Trace formula for weight multiplicity: if `u x = 1` and each entry `(i, c)` of
-`P⁻¹ * u y` lies on `T` in the weight-`k₁ i` span of `β`, then
-`∑ s, θ (z s) * (u (ε s)).trace = |{i | w = k₁ i}|`. -/
+/-- Trace formula for weight multiplicity: if {lean}`u x = 1` and each entry $`(i, c)` of
+$`P^{-1} \cdot u(y)` lies on {lean}`T` in the weight-$`k_1 i` span of {lean}`β`, then
+$`\sum_s \theta(z(s)) \cdot \operatorname{trace}(u(\varepsilon(s))) = |\{i \mid w = k_1(i)\}|`. -/
 theorem sum_map_mul_trace_eq_card_filter_of_mem_span
     {R₀ B K T ι α κ : Type*} [CommSemiring R₀] [Semiring B]
     [CommSemiring K] [Algebra R₀ B] [Algebra R₀ K]

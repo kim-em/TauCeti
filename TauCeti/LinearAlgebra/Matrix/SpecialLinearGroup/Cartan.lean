@@ -7,33 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The KAK decomposition of the real and complex special linear groups
 
-Every real or complex matrix of determinant one is `U * diagonal d * V`, with `U`, `V` special
-orthogonal or special unitary and `d` positive, decreasing and of product one. The diagonal `d`
-is unique, even when entries repeat. Thus the closed positive chamber of the determinant-one
-positive diagonal subgroup parametrizes the double cosets of the maximal compact subgroup of
-`SLₙ(ℝ)` and `SLₙ(ℂ)`.
+Every real or complex matrix of determinant one is $`U \cdot \operatorname{diagonal}(d) \cdot V`,
+with $`U`, $`V` special orthogonal or special unitary and $`d` positive, decreasing and of product
+one. The diagonal $`d` is unique, even when entries repeat. Thus the closed positive chamber of the
+determinant-one positive diagonal subgroup parametrizes the double cosets of the maximal compact
+subgroup of $`\operatorname{SL}_n(\mathbb{R})` and $`\operatorname{SL}_n(\mathbb{C})`.
 
-The diagonal factor is that of the `GLₙ` decomposition
-`Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary`:
+The diagonal factor is that of the $`\operatorname{GL}_n` decomposition
+{name}`Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary`:
 its product is the absolute value of the determinant. Its compact factors are corrected to
 determinant one through the classification of the two-sided special unitary orbits of square
 matrices by singular values and determinant,
-`Matrix.exists_specialUnitary_mul_mul_specialUnitary_iff_singularValues_eq_and_det_eq`.
+{name}`Matrix.exists_specialUnitary_mul_mul_specialUnitary_iff_singularValues_eq_and_det_eq`.
 
 ## Main results
 
-* `existsUnique_pos_antitone_and_eq_specialUnitary_mul_diagonal_mul_specialUnitary`, in the
-  namespace `Matrix.SpecialLinearGroup`: the KAK decomposition of `SLₙ(ℝ)` and `SLₙ(ℂ)`, with
-  uniqueness of the diagonal factor.
+* {forward (full := Matrix.SpecialLinearGroup.existsUnique_pos_antitone_and_eq_specialUnitary_mul_diagonal_mul_specialUnitary)}`existsUnique_pos_antitone_and_eq_specialUnitary_mul_diagonal_mul_specialUnitary`,
+  in the namespace {name}`Matrix.SpecialLinearGroup`: the KAK decomposition of
+  $`\operatorname{SL}_n(\mathbb{R})` and $`\operatorname{SL}_n(\mathbb{C})`, with uniqueness of the
+  diagonal factor.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Chapter VII.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Section 2.6.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Chapter VII.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Section 2.6.
 -/
 
 public section
@@ -42,10 +46,10 @@ namespace Matrix.SpecialLinearGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- The KAK decomposition of `SLₙ(ℝ)` and `SLₙ(ℂ)`: each matrix of determinant one has a unique
-positive decreasing diagonal factor of product one between two special orthogonal or special
-unitary factors. Uniqueness concerns the diagonal only, so repeated singular values are
-allowed. -/
+/-- The KAK decomposition of $`\operatorname{SL}_n(\mathbb{R})` and
+$`\operatorname{SL}_n(\mathbb{C})`: each matrix of determinant one has a unique positive decreasing
+diagonal factor of product one between two special orthogonal or special unitary factors. Uniqueness
+concerns the diagonal only, so repeated singular values are allowed. -/
 theorem existsUnique_pos_antitone_and_eq_specialUnitary_mul_diagonal_mul_specialUnitary
     (g : SpecialLinearGroup (Fin n) 𝕜) :
     ∃! d : Fin n → ℝ, (∀ i, 0 < d i) ∧ Antitone d ∧ ∏ i, d i = 1 ∧

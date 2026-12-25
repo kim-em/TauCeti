@@ -11,67 +11,81 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix inverse identities and entrywise bounds
 
-Applying a ring homomorphism `f : R →+* S` entrywise commutes with taking the inverse of a square
-matrix, provided `f` is a local homomorphism (`Matrix.map_nonsing_inv`). The inverse
-`A⁻¹ = Ring.inverse (det A) • adjugate A` is built from the determinant and the adjugate, which
-commute with every ring homomorphism (`RingHom.map_det`, `RingHom.map_adjugate`), and a local
-homomorphism commutes with `Ring.inverse` (`map_ringInverse`). For the same reason a local
-homomorphism preserves and reflects invertibility of square matrices (`Matrix.isUnit_map_iff`).
-The determinant version is `Matrix.isUnit_det_map_iff`. For an endomorphism `f`,
-`Matrix.map_nonsing_inv_mul_eq_of_map_mul_eq` transforms `f(H) A = B H` into
-`f(H⁻¹) B = A H⁻¹`, including the case where the nonsingular inverse is zero.
+Applying a ring homomorphism $`f` from $`R` to $`S` entrywise commutes with taking the inverse of a
+square matrix, provided $`f` is a local homomorphism ({forward}`Matrix.map_nonsing_inv`). The
+inverse
+{lean}`∀ {n R : Type} [Fintype n] [DecidableEq n] [CommRing R] (A : Matrix n n R), A⁻¹ = Ring.inverse (Matrix.det A) • Matrix.adjugate A`
+is built from the determinant and the adjugate, which commute with every ring homomorphism
+({name}`RingHom.map_det`, {name}`RingHom.map_adjugate`), and a local homomorphism commutes with
+{name}`Ring.inverse` ({name}`map_ringInverse`). For the same reason a local homomorphism preserves
+and reflects invertibility of square matrices ({forward}`Matrix.isUnit_map_iff`). The determinant
+version is {forward}`Matrix.isUnit_det_map_iff`. For an endomorphism $`f`,
+{forward}`Matrix.map_nonsing_inv_mul_eq_of_map_mul_eq` transforms $`f(H) A = B H` into
+$`f(H^{-1}) B = A H^{-1}`, including the case where the nonsingular inverse is zero.
 
-Locality is needed: `ℤ →+* ℚ` is not local, and the `1 × 1` matrix `2` over `ℤ` has inverse `0`,
-while its image in `ℚ` has inverse `1 / 2`. Every ring homomorphism from a field to a nontrivial
-ring is local, so the statement applies, for instance, to the casts `ℚ → ℝ` and `ℝ → ℂ`: an
-inverse computed over `ℚ` is the inverse over `ℝ`. Consequently the entrywise map `f.mapMatrix` of
-a local homomorphism is again local (`Matrix.isLocalHom_mapMatrix`).
+Locality is needed: {lean}`ℤ →+* ℚ` is not local, and the $`1 \times 1` matrix $`2` over
+$`\mathbb{Z}` has inverse $`0`, while its image in $`\mathbb{Q}` has inverse $`1 / 2`. Every ring
+homomorphism from a field to a nontrivial ring is local, so the statement applies, for instance, to
+the casts $`\mathbb{Q} \to \mathbb{R}` and $`\mathbb{R} \to \mathbb{C}`: an inverse computed over
+$`\mathbb{Q}` is the inverse over $`\mathbb{R}`. Consequently the entrywise map
+{name (full := RingHom.mapMatrix)}`mapMatrix` of a local homomorphism is again local
+({forward}`Matrix.isLocalHom_mapMatrix`).
 
-`Matrix.inv_submatrix_mul_row_eq_single` normalizes the rows of a matrix whose columns off a pivot
-set vanish to coordinate vectors, by the inverse of its pivot submatrix.
+{forward}`Matrix.inv_submatrix_mul_row_eq_single` normalizes the rows of a matrix whose columns off
+a pivot set vanish to coordinate vectors, by the inverse of its pivot submatrix.
 
-Two matrices `L` and `M` with the same Gram matrix `L * Lᵀ = M * Mᵀ`, where `det L` is a unit,
-differ by the orthogonal matrix `L⁻¹ * M` (`Matrix.inv_mul_mul_transpose_inv_mul_eq_one`).
-For `G = a • (Xᵀ * X)`, the scaled Gram matrix of `X * G⁻¹` is `G⁻¹`
-(`Matrix.smul_transpose_mul_mul_inv_eq_inv`).
+Two matrices $`L` and $`M` with the same Gram matrix $`L \cdot L^T = M \cdot M^T`, where $`\det L`
+is a unit, differ by the orthogonal matrix $`L^{-1} \cdot M`
+({forward}`Matrix.inv_mul_mul_transpose_inv_mul_eq_one`). For $`G = a \cdot (X^T \cdot X)`, the
+scaled Gram matrix of $`X \cdot G^{-1}` is $`G^{-1}`
+({forward}`Matrix.smul_transpose_mul_mul_inv_eq_inv`).
 
 Scaling a square matrix by a semifield scalar scales its nonsingular inverse by the inverse scalar
-(`Matrix.nonsing_inv_smul`), including at zero and for singular matrices. Given a ring homomorphism
-`f : R →+* A`, a matrix `w` with right inverse `w_inv`, and an invariance relation
-`v * M.map f * w = M.map f`, the mapped inverse satisfies `w * M⁻¹.map f * v = M⁻¹.map f`
-(`Matrix.mul_map_nonsing_inv_mul`).
+({forward}`Matrix.nonsing_inv_smul`), including at zero and for singular matrices. Given a ring
+homomorphism $`f` from $`R` to $`A`, a matrix $`w` with right inverse $`w_{\mathrm{inv}}`, and an
+invariance relation
+{lean}`∀ {n R A : Type} [Fintype n] [DecidableEq n] [CommRing R] [CommRing A] (f : R →+* A) (M : Matrix n n R) (v w : Matrix n n A), v * M.map f * w = M.map f`,
+the mapped inverse satisfies
+{lean}`∀ {n R A : Type} [Fintype n] [DecidableEq n] [CommRing R] [CommRing A] (f : R →+* A) (M : Matrix n n R) (v w : Matrix n n A), w * M⁻¹.map f * v = M⁻¹.map f`
+({forward}`Matrix.mul_map_nonsing_inv_mul`).
 
-When `det A` is a unit, multiplying a vector by `A` and by `A⁻¹`, in either order, returns it
-(`Matrix.mulVec_nonsing_inv_mulVec`, `Matrix.nonsing_inv_mulVec_mulVec`); for invertible `A`,
-`A *ᵥ (z - A⁻¹ *ᵥ b) = -(b - A *ᵥ z)` (`Matrix.mulVec_sub_nonsing_inv_mulVec`).
+When $`\det A` is a unit, multiplying a vector by $`A` and by $`A^{-1}`, in either order, returns it
+({forward}`Matrix.mulVec_nonsing_inv_mulVec`, {forward}`Matrix.nonsing_inv_mulVec_mulVec`); for
+invertible $`A`, $`A (z - A^{-1} b) = -(b - A z)`
+({forward}`Matrix.mulVec_sub_nonsing_inv_mulVec`).
 
-If `G` is invertible, `S' * S = 1`, and `P * M * S' = M` for both `M = G` and `M = A`, then
-`G⁻¹ * A` commutes with `S` (`Matrix.commute_inv_mul_of_mul_mul_eq`).
+If $`G` is invertible, $`S' \cdot S = 1`, and $`P \cdot M \cdot S' = M` for both $`M = G` and
+$`M = A`, then $`G^{-1} \cdot A` commutes with $`S`
+({forward}`Matrix.commute_inv_mul_of_mul_mul_eq`).
 
-For a splitting `A = M - N` with `M` invertible, `M⁻¹ * A = 1 - M⁻¹ * N`
-(`Matrix.inv_mul_eq_one_sub_inv_mul`). If `Q = P + d • N` with `P` and `Q` invertible and
-`(P⁻¹ * N) *ᵥ v = c • v`, then `(1 + d * c) • ((Q⁻¹ * N) *ᵥ v) = c • v`
-(`Matrix.smul_inv_mul_mulVec_eq_smul_of_inv_mul_mulVec_eq_smul`).
+For a splitting $`A = M - N` with $`M` invertible, $`M^{-1} \cdot A = 1 - M^{-1} \cdot N`
+({forward}`Matrix.inv_mul_eq_one_sub_inv_mul`). If $`Q = P + d \cdot N` with $`P` and $`Q`
+invertible and $`(P^{-1} N) v = c \cdot v`, then $`(1 + d c) \cdot ((Q^{-1} N) v) = c \cdot v`
+({forward}`Matrix.smul_inv_mul_mulVec_eq_smul_of_inv_mul_mulVec_eq_smul`).
 
-`LinearMap.toMatrix_ringInverse` identifies the matrix of an endomorphism's ring inverse.
+{forward}`LinearMap.toMatrix_ringInverse` identifies the matrix of an endomorphism's ring inverse.
 
 On an index type covered by two distinct indices, the entries of the inverse are those of the
-`2 × 2` adjugate divided by `M a a * M b b - M a b * M b a`, stated with this denominator cleared
-(`Matrix.inv_apply_mul_eq_of_eq_or_eq`).
+$`2 \times 2` adjugate divided by $`M(a, a) \cdot M(b, b) - M(a, b) \cdot M(b, a)`, stated with this
+denominator cleared ({forward}`Matrix.inv_apply_mul_eq_of_eq_or_eq`).
 
-By the cofactor formula, the last diagonal entry of the inverse of a matrix of size `k + 1` is
-`Ring.inverse` of its determinant times its leading principal minor of order `k`
-(`Matrix.inv_apply_last_last`).
+By the cofactor formula, the last diagonal entry of the inverse of a matrix of size $`k + 1` is
+{name}`Ring.inverse` of its determinant times its leading principal minor of order $`k`
+({forward}`Matrix.inv_apply_last_last`).
 
-For invertible matrices `A`, `B` over a linearly ordered field, inverse entries bounded by `L`
-and entrywise difference bounded by `d` give `|A⁻¹ i j - B⁻¹ i j| ≤ (card ι)² L² d`
-(`Matrix.abs_inv_sub_inv_apply_le`). This estimate supplies the inverse-entry Hölder modulus.
-It is adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+For invertible matrices $`A`, $`B` over a linearly ordered field, inverse entries bounded by $`L`
+and entrywise difference bounded by $`d` give
+$`|A^{-1} i j - B^{-1} i j| \le (\operatorname{card} \iota)^2 L^2 d`
+({forward}`Matrix.abs_inv_sub_inv_apply_le`). This estimate supplies the inverse-entry Hölder
+modulus. It is adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 -/
 
 public section
@@ -101,14 +115,15 @@ theorem isUnit_det_map_iff (f : F) [IsLocalHom f] (A : Matrix n n R) :
 
 /-- A local ring homomorphism applied entrywise preserves and reflects invertibility of a square
 matrix. Every ring homomorphism from a field to a nontrivial ring is local, so this covers the
-casts `ℚ → ℝ` and `ℝ → ℂ`. -/
+casts $`\mathbb{Q} \to \mathbb{R}` and $`\mathbb{R} \to \mathbb{C}`. -/
 @[simp]
 theorem isUnit_map_iff (f : F) [IsLocalHom f] (A : Matrix n n R) :
     IsUnit (A.map f) ↔ IsUnit A := by
   rw [isUnit_iff_isUnit_det, isUnit_iff_isUnit_det, isUnit_det_map_iff]
 
-/-- In a twisted intertwining equation `H.map f * A = B * H`, replacing `H` by its nonsingular
-inverse interchanges the two coefficient matrices (handling singular `H` via `H⁻¹ = 0`). -/
+/-- In a twisted intertwining equation {lean}`H.map f * A = B * H`, replacing {lean}`H` by its
+nonsingular inverse interchanges the two coefficient matrices (handling singular {lean}`H` via
+$`H^{-1} = 0`). -/
 theorem map_nonsing_inv_mul_eq_of_map_mul_eq {G : Type*} [FunLike G R R] [RingHomClass G R R]
     (f : G) {A B H : Matrix n n R} (h : H.map f * A = B * H) :
     H⁻¹.map f * B = A * H⁻¹ := by
@@ -124,7 +139,7 @@ theorem map_nonsing_inv_mul_eq_of_map_mul_eq {G : Type*} [FunLike G R R] [RingHo
 
 omit [FunLike F R S] [RingHomClass F R S] in
 /-- A local ring homomorphism stays local when applied entrywise to square matrices
-(`Matrix.isUnit_map_iff`). -/
+({name}`Matrix.isUnit_map_iff`). -/
 instance isLocalHom_mapMatrix (f : R →+* S) [IsLocalHom f] :
     IsLocalHom (f.mapMatrix : Matrix n n R →+* Matrix n n S) where
   map_nonunit M hM := (isUnit_map_iff f M).mp hM
@@ -145,8 +160,9 @@ theorem nonsing_inv_smul {n R α : Type*} [Fintype n] [DecidableEq n]
           rw [smul_mul, ← Matrix.mul_smul, nonsing_inv_mul (r • A) hu])
       rw [nonsing_inv_apply_not_isUnit _ hrdet, nonsing_inv_apply_not_isUnit _ hdet, smul_zero]
 
-/-- Invert an invariance equation `v * M.map f * w = M.map f` across a ring homomorphism `f` when
-`w` has a right inverse `w_inv` (handling singular `M` via `M⁻¹ = 0`). -/
+/-- Invert an invariance equation {lean}`v * M.map f * w = M.map f` across a ring homomorphism
+{lean}`f` when {lean}`w` has a right inverse {lean}`w_inv` (handling singular {lean}`M` via
+$`M^{-1} = 0`). -/
 theorem mul_map_nonsing_inv_mul {n R A F : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [Semiring A] [FunLike F R A] [RingHomClass F R A] (f : F)
     {w w_inv v : Matrix n n A} (hw : w * w_inv = 1) {M : Matrix n n R}
@@ -177,8 +193,8 @@ theorem mul_map_nonsing_inv_mul {n R A F : Type*} [Fintype n] [DecidableEq n]
   · rw [nonsing_inv_apply_not_isUnit _ hdet, Matrix.map_zero _ (map_zero f),
       Matrix.mul_zero, Matrix.zero_mul]
 
-/-- If the column change `Q` kills `x` off the pivot columns `e`, then normalizing by the inverse of
-the pivot matrix turns the rows of `x * Q` into coordinate vectors. -/
+/-- If the column change {lean}`Q` kills {lean}`x` off the pivot columns {lean}`e`, then normalizing
+by the inverse of the pivot matrix turns the rows of $`x \cdot Q` into coordinate vectors. -/
 theorem inv_submatrix_mul_row_eq_single {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
     {p : ℕ} {x : Matrix (Fin p) ι K} {e : Fin p ↪ ι} {Q : Matrix ι ι K}
     (he : IsUnit (x.submatrix id e).det)
@@ -195,8 +211,8 @@ theorem inv_submatrix_mul_row_eq_single {K ι : Type*} [CommRing K] [Fintype ι]
   · have hz : ∀ b, e b ≠ j := fun b h ↦ hj ⟨b, h⟩
     simp [Matrix.mul_apply, hred, hj, hz, Ne.symm]
 
-/-- Selecting the rows `e` of an invertible matrix `Q` and multiplying by `Q⁻¹` selects the rows
-`e` of the identity matrix. -/
+/-- Selecting the rows {lean}`e` of an invertible matrix {lean}`Q` and multiplying by $`Q^{-1}`
+selects the rows {lean}`e` of the identity matrix. -/
 theorem submatrix_id_mul_nonsing_inv {ι m α : Type*} [Fintype ι] [DecidableEq ι] [CommRing α]
     {Q : Matrix ι ι α} (hQ : IsUnit Q.det)
     (e : m → ι) : Q.submatrix e id * Q⁻¹ = (1 : Matrix ι ι α).submatrix e id := by
@@ -211,10 +227,11 @@ theorem inv_submatrix_apply_of_subsingleton {ι m K : Type*} [Fintype m] [Decida
   rw [inv_subsingleton, Subsingleton.elim b a, diagonal_apply_eq, Ring.inverse_eq_inv,
     submatrix_apply]
 
-/-- **The inverse on two indices.** If every index is `a` or `b`, with `a ≠ b`, and `det M` is a
-unit, then multiplying the entries of `M⁻¹` by `D = M a a * M b b - M a b * M b a` gives the
-`2 × 2` adjugate: `M⁻¹ a a * D = M b b`, `M⁻¹ a b * D = -M a b`, `M⁻¹ b a * D = -M b a` and
-`M⁻¹ b b * D = M a a`. -/
+/-- *The inverse on two indices.* If every index is {lean}`a` or {lean}`b`, with $`a \ne b`, and
+{lean}`det M` is a unit, then multiplying the entries of $`M^{-1}` by
+$`D = M(a, a) \cdot M(b, b) - M(a, b) \cdot M(b, a)` gives the $`2 \times 2` adjugate:
+$`M^{-1}(a, a) \cdot D = M(b, b)`, $`M^{-1}(a, b) \cdot D = -M(a, b)`,
+$`M^{-1}(b, a) \cdot D = -M(b, a)` and $`M^{-1}(b, b) \cdot D = M(a, a)`. -/
 theorem inv_apply_mul_eq_of_eq_or_eq {m : Type*} [Fintype m] [DecidableEq m] {M : Matrix m m R}
     (hM : IsUnit M.det) {a b : m} (hab : a ≠ b) (hm : ∀ c, c = a ∨ c = b) :
     M⁻¹ a a * (M a a * M b b - M a b * M b a) = M b b ∧
@@ -236,16 +253,17 @@ theorem inv_apply_mul_eq_of_eq_or_eq {m : Type*} [Fintype m] [DecidableEq m] {M 
   · linear_combination M a a * e₃ - M b a * e₁
   · linear_combination M a a * e₄ - M b a * e₂
 
-/-- **Corner entry of the inverse.** For a square matrix `A` of size `k + 1`, the last diagonal
-entry of `A⁻¹` is `Ring.inverse (det A)` times the leading principal minor of order `k`; over a
-field this is the minor divided by `det A`. Both sides are `0` when `det A` is not a unit. -/
+/-- *Corner entry of the inverse.* For a square matrix {lean}`A` of size $`k + 1`, the last diagonal
+entry of $`A^{-1}` is {lean}`Ring.inverse (det A)` times the leading principal minor of order
+{lean}`k`; over a field this is the minor divided by {lean}`det A`. Both sides are $`0` when
+{lean}`det A` is not a unit. -/
 theorem inv_apply_last_last {k : ℕ} (A : Matrix (Fin (k + 1)) (Fin (k + 1)) R) :
     A⁻¹ (Fin.last k) (Fin.last k) =
       Ring.inverse A.det * (A.submatrix Fin.castSucc Fin.castSucc).det := by
   simp [inv_def, adjugate_last_last_eq_det_submatrix_castSucc]
 
-/-- If `L` has unit determinant and `L * Lᵀ = M * Mᵀ`, then `L⁻¹ * M` is orthogonal:
-`(L⁻¹ * M) * (L⁻¹ * M)ᵀ = 1`. -/
+/-- If {lean}`L` has unit determinant and $`L \cdot L^T = M \cdot M^T`, then $`L^{-1} \cdot M` is
+orthogonal: $`(L^{-1} \cdot M) \cdot (L^{-1} \cdot M)^T = 1`. -/
 theorem inv_mul_mul_transpose_inv_mul_eq_one {L M : Matrix n n R} (hLdet : IsUnit L.det)
     (hgram : L * Lᵀ = M * Mᵀ) : (L⁻¹ * M) * (L⁻¹ * M)ᵀ = 1 := by
   have hLinvt_right : Lᵀ * L⁻¹ᵀ = 1 := by
@@ -272,30 +290,34 @@ theorem smul_transpose_mul_mul_inv_eq_inv {m : Type*} [Fintype m] (X : Matrix m 
     _ = _ := by
       rcases G.nonsing_inv_cancel_or_zero with h | h <;> simp [h]
 
-/-- Multiplying a vector by `A⁻¹` and then by `A` returns it, when `det A` is a unit. -/
+/-- Multiplying a vector by $`A^{-1}` and then by {lean}`A` returns it, when {lean}`det A` is a
+unit. -/
 theorem mulVec_nonsing_inv_mulVec {A : Matrix n n R} (h : IsUnit A.det) (v : n → R) :
     A *ᵥ (A⁻¹ *ᵥ v) = v := by
   rw [mulVec_mulVec, mul_nonsing_inv A h, one_mulVec]
 
-/-- Multiplying a vector by `A` and then by `A⁻¹` returns it, when `det A` is a unit. -/
+/-- Multiplying a vector by {lean}`A` and then by $`A^{-1}` returns it, when {lean}`det A` is a
+unit. -/
 theorem nonsing_inv_mulVec_mulVec {A : Matrix n n R} (h : IsUnit A.det) (v : n → R) :
     A⁻¹ *ᵥ (A *ᵥ v) = v := by
   rw [mulVec_mulVec, nonsing_inv_mul A h, one_mulVec]
 
-/-- For invertible `A`, multiplying the error `z - A⁻¹ *ᵥ b` by `A` gives minus the residual
-`b - A *ᵥ z`. -/
+/-- For invertible {lean}`A`, multiplying the error {lean}`z - A⁻¹ *ᵥ b` by {lean}`A` gives minus
+the residual {lean}`b - A *ᵥ z`. -/
 theorem mulVec_sub_nonsing_inv_mulVec {A : Matrix n n R} (hA : IsUnit A) (z b : n → R) :
     A *ᵥ (z - A⁻¹ *ᵥ b) = -(b - A *ᵥ z) := by
   rw [mulVec_sub, mulVec_nonsing_inv_mulVec ((isUnit_iff_isUnit_det A).1 hA), neg_sub]
 
-/-- For a splitting `A = M - N` with `M` invertible, `M⁻¹ * A = 1 - M⁻¹ * N`. -/
+/-- For a splitting $`A = M - N` with {lean}`M` invertible, $`M^{-1} \cdot A = 1 - M^{-1} \cdot N`.
+-/
 theorem inv_mul_eq_one_sub_inv_mul {A M N : Matrix n n R} (hAMN : A = M - N) (hM : IsUnit M) :
     M⁻¹ * A = 1 - M⁻¹ * N := by
   rw [hAMN, Matrix.mul_sub, nonsing_inv_mul _ ((isUnit_iff_isUnit_det M).1 hM)]
 
-/-- Let `Q = P + d • N` with `P` and `Q` invertible. If `v` is an eigenvector of `P⁻¹ * N` for
-`c`, then `(1 + d * c) • ((Q⁻¹ * N) *ᵥ v) = c • v`. When `1 + d * c` is a unit `u`, `v` is
-therefore an eigenvector of `Q⁻¹ * N` for `u⁻¹ * c`. -/
+/-- Let $`Q = P + d \cdot N` with {lean}`P` and {lean}`Q` invertible. If {lean}`v` is an eigenvector
+of $`P^{-1} \cdot N` for {lean}`c`, then {lean}`(1 + d * c) • ((Q⁻¹ * N) *ᵥ v) = c • v`. When
+$`1 + d \cdot c` is a unit $`u`, {lean}`v` is therefore an eigenvector of $`Q^{-1} \cdot N` for
+$`u^{-1} \cdot c`. -/
 theorem smul_inv_mul_mulVec_eq_smul_of_inv_mul_mulVec_eq_smul {P Q N : Matrix n n R} {d c : R}
     {v : n → R} (hP : IsUnit P) (hQ : IsUnit Q) (hQP : Q = P + d • N)
     (hv : (P⁻¹ * N) *ᵥ v = c • v) :
@@ -329,9 +351,9 @@ variable {ι R : Type*} [Fintype ι] [DecidableEq ι]
   [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /--
-**Entrywise modulus of the inverse.** For invertible `A`, `B` over a linearly ordered field
-whose inverse entries are bounded by `L` and whose entrywise difference is bounded by `d`,
-`|A⁻¹ᵢⱼ − B⁻¹ᵢⱼ| ≤ n² L² d` with `n = card ι`. -/
+*Entrywise modulus of the inverse.* For invertible {lean}`A`, {lean}`B` over a linearly ordered
+field whose inverse entries are bounded by {lean}`L` and whose entrywise difference is bounded by
+{lean}`d`, $`|A^{-1}_{ij} - B^{-1}_{ij}| \le n^2 L^2 d` with $`n = \operatorname{card} \iota`. -/
 theorem Matrix.abs_inv_sub_inv_apply_le {A B : Matrix ι ι R} {L d : R}
     (hA : IsUnit A) (hB : IsUnit B)
     (ha : ∀ i j, |A⁻¹ i j| ≤ L) (hb : ∀ i j, |B⁻¹ i j| ≤ L)
@@ -377,8 +399,8 @@ public theorem Matrix.nonsing_inv_mul_mul_eq_mul_nonsing_inv_mul {m n l k R : Ty
     Matrix.mul_nonsing_inv_cancel_right _ _ hF] at hinv
   rw [Matrix.mul_assoc, hg, ← Matrix.mul_assoc, ← hinv, Matrix.mul_assoc]
 
-/-- If `G` is invertible, `S' * S = 1`, and both `G` and `A` are preserved under
-`M ↦ P * M * S'`, then `G⁻¹ * A` commutes with `S`. -/
+/-- If {lean}`G` is invertible, $`S' \cdot S = 1`, and both {lean}`G` and {lean}`A` are preserved
+under $`M \mapsto P \cdot M \cdot S'`, then $`G^{-1} \cdot A` commutes with {lean}`S`. -/
 theorem Matrix.commute_inv_mul_of_mul_mul_eq {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     {G A S S' P : Matrix ι ι R}
     (hG : IsUnit G.det) (hS : S' * S = 1) (hG_inv : P * G * S' = G) (hA_inv : P * A * S' = A) :

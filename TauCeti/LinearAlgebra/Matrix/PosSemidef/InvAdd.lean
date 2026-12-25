@@ -6,26 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant of `(A⁻¹)* + A`
+# The determinant of $`(A^{-1})^* + A`
 
-For `A ∈ GL_p(𝕜)` over `𝕜 = ℝ` or `ℂ`, `conj (det ((A⁻¹)* + A)) · det A = det (1 + A* A)` is a
-nonnegative real number, and so is the same product for the lower right block of
-`r (1 1; −1 1) diag((A⁻¹)*, A) r (1 −1; 1 1)` when `r² ≥ 0`.
+For $`A \in \operatorname{GL}_p(\mathbb{k})` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+$`\operatorname{conj}(\det((A^{-1})^* + A)) \cdot \det A = \det(1 + A^* A)` is a nonnegative real
+number, and so is the same product for the lower right block of
+$`r \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix} \operatorname{diag}((A^{-1})^*, A)\, r \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}`
+when $`r^2 \ge 0`.
 
 ## Main results
 
-* `Matrix.conj_det_conjTranspose_inv_add_mul_det_nonneg`:
-  `0 ≤ conj (det ((A⁻¹)* + A)) · det A`.
-* `Matrix.conj_det_toBlocks₂₂_hyperbolic_mul_det_nonneg`: the hyperbolic block form.
+* {forward}`Matrix.conj_det_conjTranspose_inv_add_mul_det_nonneg`:
+  $`0 \le \operatorname{conj}(\det((A^{-1})^* + A)) \cdot \det A`.
+* {forward}`Matrix.conj_det_toBlocks₂₂_hyperbolic_mul_det_nonneg`: the hyperbolic block form.
 
 ## References
 
-Part of `New.Space.Splitting.realMultiplier_mul_det_div_norm_nonneg` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Part of
+[`New.Space.Splitting.realMultiplier_mul_det_div_norm_nonneg`][ThetaInvariance-147] in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[ThetaInvariance-147]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean#L147
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -37,8 +48,8 @@ namespace Matrix
 
 variable {𝕜 p : Type*} [RCLike 𝕜] [Fintype p] [DecidableEq p]
 
-/-- For `A ∈ GL_p(𝕜)` over `𝕜 = ℝ` or `ℂ`, `conj (det ((A⁻¹)* + A)) · det A` is a nonnegative real
-number. -/
+/-- For $`A \in \operatorname{GL}_p(\mathbb{k})` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+$`\operatorname{conj}(\det((A^{-1})^* + A)) \cdot \det A` is a nonnegative real number. -/
 theorem conj_det_conjTranspose_inv_add_mul_det_nonneg (A : GL p 𝕜) :
     0 ≤ conj ((↑A⁻¹ : Matrix p p 𝕜)ᴴ + A).det * (A : Matrix p p 𝕜).det := by
   -- `conj det((A⁻¹)* + A) · det A = det(1 + A* A)`.
@@ -49,9 +60,10 @@ theorem conj_det_conjTranspose_inv_add_mul_det_nonneg (A : GL p 𝕜) :
   rw [hdet]
   exact (PosSemidef.one.add (posSemidef_conjTranspose_mul_self _)).det_nonneg
 
-/-- For `r ∈ 𝕜` with `r² ≥ 0` and `A ∈ GL_p(𝕜)`, let `B` be the lower right block of
-`r (1 1; −1 1) diag((A⁻¹)*, A) r (1 −1; 1 1)`. Then `conj (det B) · det A` is a nonnegative real
-number. -/
+/-- For $`r \in \mathbb{k}` with $`r^2 \ge 0` and $`A \in \operatorname{GL}_p(\mathbb{k})`, let $`B`
+be the lower right block of
+$`r \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix} \operatorname{diag}((A^{-1})^*, A)\, r \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}`.
+Then $`\operatorname{conj}(\det B) \cdot \det A` is a nonnegative real number. -/
 theorem conj_det_toBlocks₂₂_hyperbolic_mul_det_nonneg {r : 𝕜} (hr : 0 ≤ r * r)
     (A : GL p 𝕜) :
     0 ≤ conj (((r • fromBlocks 1 1 (-1) 1 : Matrix (p ⊕ p) (p ⊕ p) 𝕜) *

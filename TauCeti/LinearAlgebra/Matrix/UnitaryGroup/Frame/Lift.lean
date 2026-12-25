@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Tactic.Abel
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
 
+set_option doc.verso true
+
 /-!
 # Lifting unitary frame transport across a square-zero extension
 
@@ -131,7 +133,7 @@ theorem exists_mem_unitaryGroup_map_eq_one_and_mul_eq_of_map_eq_of_ker_sq_eq_bot
   · rw [Matrix.add_mul, Matrix.one_mul, hBX]
     simp [D]
 
-/-- Lift a unitary transport of frames through a square-zero kernel. The input matrix `g` is
+/-- Lift a unitary transport of frames through a square-zero kernel. The input matrix {lean}`g` is
 any lift of the desired transport, and need not be invertible a priori. The source frame has a
 left inverse, and the two Gram matrices must agree over the original ring. -/
 theorem exists_mem_unitaryGroup_map_eq_and_mul_eq_of_ker_sq_eq_bot [CommRing S] [StarRing S]

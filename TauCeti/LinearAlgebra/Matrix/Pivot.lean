@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A symmetric matrix pivot for Gaussian elimination
 
-Let `A` and `C` be two square matrices over a field. If their kernels meet trivially and
-`Aᵀ C = Cᵀ A`, then some symmetric matrix `X` makes `A + X C` invertible. Applied to the
+Let $`A` and $`C` be two square matrices over a field. If their kernels meet trivially and
+$`A^T C = C^T A`, then some symmetric matrix $`X` makes $`A + X C` invertible. Applied to the
 left blocks of a symplectic matrix, this says that multiplication by an upper symplectic
 unipotent can make the upper-left block invertible. This is the pivot step in the Gaussian
 decomposition of the symplectic group.
 
 ## Main result
 
-* `TauCeti.exists_isSymm_isUnit_add_mul_of_ker_inter_eq_bot_of_transpose_mul_comm` constructs the
-  symmetric pivot.
+* {forward}`TauCeti.exists_isSymm_isUnit_add_mul_of_ker_inter_eq_bot_of_transpose_mul_comm`
+  constructs the symmetric pivot.
 
 ## References
 
-* J. Dieudonné, *La géométrie des groupes classiques*, Chapter II, §1.
+* J. Dieudonné, _La géométrie des groupes classiques_, Chapter II, §1.
 
-The statement and the reduction of `C` to rank normal form are adapted from Mathlib's private lemma
-`Matrix.SymplecticGroup.exists_symmetric_X_invertible_add_mul_of_ker_inter_eq_bot` in
-`Mathlib.LinearAlgebra.SymplecticGroup` (Apache-2.0). It is made public here because symplectic
-Gaussian generation needs the constructed symmetric pivot, while Mathlib uses it only internally
-to prove that symplectic matrices have determinant one. In normal form `C` is a symmetric
-idempotent `P`, and the pivot `P - P Q` is written without block decompositions.
+The statement and the reduction of $`C` to rank normal form are adapted from Mathlib's private lemma
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.SymplecticGroup.exists_symmetric_X_invertible_add_mul_of_ker_inter_eq_bot`
+in {module -checked}`Mathlib.LinearAlgebra.SymplecticGroup` (Apache-2.0). It is made public here
+because symplectic Gaussian generation needs the constructed symmetric pivot, while Mathlib uses it
+only internally to prove that symplectic matrices have determinant one. In normal form $`C` is a
+symmetric idempotent $`P`, and the pivot $`P - P Q` is written without block decompositions.
 -/
 
 public section
@@ -39,9 +42,9 @@ open Matrix
 
 namespace TauCeti
 
-/-- The normal-form case of the pivot: if `P` is a symmetric idempotent, `Qᵀ P = Pᵀ Q`, and
-the only vector annihilated by both `Q` and `P` is zero, then some symmetric matrix `Y` (namely
-`P - P Q`) makes `Q + Y P` invertible. -/
+/-- The normal-form case of the pivot: if {lean}`P` is a symmetric idempotent, $`Q^T P = P^T Q`, and
+the only vector annihilated by both {lean}`Q` and {lean}`P` is zero, then some symmetric matrix $`Y`
+(namely $`P - P Q`) makes $`Q + Y P` invertible. -/
 private theorem exists_isSymm_isUnit_add_mul_of_isIdempotentElem {K : Type*} [Field K]
     {l : Type*} [Fintype l] [DecidableEq l] {P Q : Matrix l l K} (hPsymm : P.IsSymm)
     (hPP : IsIdempotentElem P) (hker : ∀ x : l → K, Q *ᵥ x = 0 → P *ᵥ x = 0 → x = 0)
@@ -63,8 +66,8 @@ private theorem exists_isSymm_isUnit_add_mul_of_isIdempotentElem {K : Type*} [Fi
   refine hker x ?_ hPx
   rwa [add_mulVec, ← mulVec_mulVec, hPx, mulVec_zero, add_zero] at hx
 
-/-- Given square matrices `A` and `C` over a field, if the only vector annihilated by both is
-zero and `Aᵀ C = Cᵀ A`, then a symmetric left multiplier makes `A + X C` invertible. -/
+/-- Given square matrices {lean}`A` and {lean}`C` over a field, if the only vector annihilated by
+both is zero and $`A^T C = C^T A`, then a symmetric left multiplier makes $`A + X C` invertible. -/
 theorem exists_isSymm_isUnit_add_mul_of_ker_inter_eq_bot_of_transpose_mul_comm
     {K : Type*} [Field K] {l : Type*} [Fintype l] [DecidableEq l]
     {A C : Matrix l l K}

@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The superdiagonal shift matrix
 
-`TauCeti.superdiagonalShift n` is the nilpotent `n × n` matrix with ones on the superdiagonal and
-zeros elsewhere. Subtracting a multiple of it from the identity gives an upper unitriangular
-matrix, hence a unit, over any ring, and multiplying a row vector by `s • superdiagonalShift n`
-moves each entry one place to the right, multiplied by `s` on the right. Multiplying a matrix on
-the left by `superdiagonalShift n` moves its rows up by one place.
+{forward}`TauCeti.superdiagonalShift` $`n` is the nilpotent $`n \times n` matrix with ones on the
+superdiagonal and zeros elsewhere. Subtracting a multiple of it from the identity gives an upper
+unitriangular matrix, hence a unit, over any ring, and multiplying a row vector by
+$`s \cdot \operatorname{superdiagonalShift}(n)` moves each entry one place to the right, multiplied
+by $`s` on the right. Multiplying a matrix on the left by
+{forward (full := TauCeti.superdiagonalShift)}`superdiagonalShift` $`n` moves its rows up by one
+place.
 
 ## Main results
 
-* `TauCeti.isUnit_one_sub_smul_superdiagonalShift`: `1 - s • superdiagonalShift n` is a unit.
-* `TauCeti.vecMul_smul_superdiagonalShift_succ`: row multiplication by `s • superdiagonalShift`
-  shifts entries to the right.
-* `TauCeti.superdiagonalShift_mul_apply`: left multiplication by `superdiagonalShift` shifts rows
-  up.
-* `TauCeti.superdiagonalShift_pow_apply`, `TauCeti.isNilpotent_superdiagonalShift`,
-  `TauCeti.superdiagonalShift_pow_ne_zero`: the `m`-th power has ones on the `m`-th
-  superdiagonal; the `n`-th power vanishes and, over a nontrivial semiring, the lower ones do not.
-* `TauCeti.not_isSquare_superdiagonalShift_two`: the size-two nilpotent Jordan block is not a
-  square over a nontrivial commutative semiring. In particular, a multiplicative map cannot
-  send an element with a square root to this block, even without preserving units or being
-  continuous.
+* {forward}`TauCeti.isUnit_one_sub_smul_superdiagonalShift`:
+  $`1 - s \cdot \operatorname{superdiagonalShift}(n)` is a unit.
+* {forward}`TauCeti.vecMul_smul_superdiagonalShift_succ`: row multiplication by
+  $`s \cdot \operatorname{superdiagonalShift}` shifts entries to the right.
+* {forward}`TauCeti.superdiagonalShift_mul_apply`: left multiplication by
+  {forward (full := TauCeti.superdiagonalShift)}`superdiagonalShift` shifts rows up.
+* {forward}`TauCeti.superdiagonalShift_pow_apply`,
+  {forward}`TauCeti.isNilpotent_superdiagonalShift`,
+  {forward}`TauCeti.superdiagonalShift_pow_ne_zero`: the $`m`-th power has ones on the $`m`-th
+  superdiagonal; the $`n`-th power vanishes and, over a nontrivial semiring, the lower ones do not.
+* {forward}`TauCeti.not_isSquare_superdiagonalShift_two`: the size-two nilpotent Jordan block is not
+  a square over a nontrivial commutative semiring. In particular, a multiplicative map cannot send
+  an element with a square root to this block, even without preserving units or being continuous.
 
 ## References
 
-`TauCeti.superdiagonalShift_pow_apply` is adapted from `pow_jordanBlock_zero_apply` in
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean` of
+{forward}`TauCeti.superdiagonalShift_pow_apply` is adapted from the source's lemma on powers of the
+zero Jordan block in the file on matrix functions and functional equations of
 [lean-NASC](https://github.com/bjbraams/lean-NASC).
 -/
 
@@ -50,7 +56,8 @@ section Shift
 
 variable [Zero A] [One A]
 
-/-- The nilpotent shift matrix of size `n`, with ones on the superdiagonal and zeros elsewhere. -/
+/-- The nilpotent shift matrix of size {lean}`n`, with ones on the superdiagonal and zeros
+elsewhere. -/
 def superdiagonalShift (n : ℕ) : Matrix (Fin n) (Fin n) A :=
   of fun i j => if (j : ℕ) = i + 1 then 1 else 0
 
@@ -105,8 +112,8 @@ theorem superdiagonalShift_mul_apply {k : ℕ} {l : Type*} (B : Matrix (Fin k) l
     simp
   · exact Finset.sum_eq_zero fun r _ ↦ ite_eq_right_iff.2 fun hr ↦ absurd (hr ▸ r.isLt) h
 
-/-- The entries of a power of the superdiagonal shift: `1` on the `m`-th superdiagonal and `0`
-elsewhere. -/
+/-- The entries of a power of the superdiagonal shift: $`1` on the {lean}`m`-th superdiagonal and
+$`0` elsewhere. -/
 @[simp low]
 theorem superdiagonalShift_pow_apply {k : ℕ} (m : ℕ) (i j : Fin k) :
     ((superdiagonalShift k : Matrix (Fin k) (Fin k) A) ^ m) i j =
@@ -120,7 +127,7 @@ theorem superdiagonalShift_pow_apply {k : ℕ} (m : ℕ) (i j : Fin k) :
     · have := j.isLt
       rw [dite_eq_right h, ite_eq_right (by omega)]
 
-/-- The `k`-th power of the superdiagonal shift of size `k` vanishes. -/
+/-- The {lean}`k`-th power of the superdiagonal shift of size {lean}`k` vanishes. -/
 @[simp]
 theorem superdiagonalShift_pow_self (k : ℕ) :
     (superdiagonalShift k : Matrix (Fin k) (Fin k) A) ^ k = 0 := by
@@ -135,8 +142,8 @@ theorem isNilpotent_superdiagonalShift (k : ℕ) :
     IsNilpotent (superdiagonalShift k : Matrix (Fin k) (Fin k) A) :=
   ⟨k, superdiagonalShift_pow_self k⟩
 
-/-- Over a nontrivial semiring, the powers of the superdiagonal shift of size `k` below the `k`-th
-are nonzero. -/
+/-- Over a nontrivial semiring, the powers of the superdiagonal shift of size {lean}`k` below the
+{lean}`k`-th are nonzero. -/
 theorem superdiagonalShift_pow_ne_zero [Nontrivial A] {k m : ℕ} (hm : m < k) :
     (superdiagonalShift k : Matrix (Fin k) (Fin k) A) ^ m ≠ 0 := by
   intro h

@@ -14,31 +14,36 @@ import TauCeti.FieldTheory.Finite.Hyperbola
 import TauCeti.GroupTheory.Coset.Avoidance
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `SL₂(𝔽_q)` of a given trace
+# Elements of $`\operatorname{SL}_2(\mathbb{F}_q)` of a given trace
 
-Over a finite field `F` with `q` elements, the elements of `SL₂(F)` of trace `t` number
-`q (q - 1) + q N`, where `N` is the number of `a ∈ F` with `a (t - a) = 1`, that is, the number of
-roots in `F` of `X² - t X + 1` (`TauCeti.ncard_setOf_SL_fin_two_trace_eq`). For `t = ±2` that
-polynomial is `(X ∓ 1)²`, so there are exactly `q²` elements of trace `2` and `q²` of trace `-2`,
-against `|SL₂(F)| = q (q² - 1)`.
+Over a finite field $`F` with $`q` elements, the elements of $`\operatorname{SL}_2(F)` of trace $`t`
+number $`q (q - 1) + q N`, where $`N` is the number of $`a \in F` with $`a(t - a) = 1`, that is, the
+number of roots in $`F` of $`X^2 - t X + 1` ({forward}`TauCeti.ncard_setOf_SL_fin_two_trace_eq`).
+For $`t = \pm2` that polynomial is $`(X \mp 1)^2`, so there are exactly $`q^2` elements of trace
+$`2` and $`q^2` of trace $`-2`, against $`|\operatorname{SL}_2(F)| = q (q^2 - 1)`.
 
-A matrix of determinant one has distinct eigenvalues exactly when its trace is not `±2`
-(`Matrix.separable_charpoly_iff_of_det_eq_one_fin_two`), so the elements with a repeated
-eigenvalue make up the proportion at most `2 q / (q² - 1)` of `SL₂(F)`. Consequently, if `d`
-homomorphisms `ρ i : Γ →* SL₂(F)` are each surjective and `2 d < q`, a single `γ ∈ Γ` has
-`ρ i γ` of trace different from `±2`, hence with distinct eigenvalues, for every `i` at once
-(`TauCeti.exists_forall_trace_ne_two_and_ne_neg_two_of_surjective` and
-`TauCeti.exists_forall_separable_charpoly_of_surjective`). The `ρ i` need not be independent: the
-image of `Γ` in `SL₂(F)ᵈ` may be any subdirect product, such as a diagonal.
+A matrix of determinant one has distinct eigenvalues exactly when its trace is not $`\pm2`
+({name}`Matrix.separable_charpoly_iff_of_det_eq_one_fin_two`), so the elements with a repeated
+eigenvalue make up the proportion at most $`2 q / (q^2 - 1)` of $`\operatorname{SL}_2(F)`.
+Consequently, if $`d` homomorphisms $`\rho i` from $`\Gamma` to $`\operatorname{SL}_2(F)` are each
+surjective and $`2 d < q`, a single $`\gamma \in \Gamma` has $`\rho i \gamma` of trace different
+from $`\pm2`, hence with distinct eigenvalues, for every $`i` at once
+({forward}`TauCeti.exists_forall_trace_ne_two_and_ne_neg_two_of_surjective` and
+{forward}`TauCeti.exists_forall_separable_charpoly_of_surjective`). The $`\rho i` need not be
+independent: the image of $`\Gamma` in $`\operatorname{SL}_2(F)^d` may be any subdirect product,
+such as a diagonal.
 
-For the mod `p` representations of an elliptic curve and its Galois conjugates, each with image
-`SL₂(𝔽_p)`, this gives a Galois element with distinct eigenvalues in every conjugate; the
-Frobenius elements in its conjugacy class witness decomposed genericity, as in the proof of
-Lemma 8.2 of the OpenAI preprint
-*Modularity of elliptic curves over imaginary quadratic fields* (4 October 2026), which treats
-the curve and its single conjugate over an imaginary quadratic field.
+For the mod $`p` representations of an elliptic curve and its Galois conjugates, each with image
+$`\operatorname{SL}_2(\mathbb{F}_p)`, this gives a Galois element with distinct eigenvalues in every
+conjugate; the Frobenius elements in its conjugacy class witness decomposed genericity, as in the
+proof of Lemma 8.2 of the OpenAI preprint _Modularity of elliptic curves over imaginary quadratic
+fields_ (4 October 2026), which treats the curve and its single conjugate over an imaginary
+quadratic field.
 -/
 
 public section
@@ -50,8 +55,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F]
 
-/-- An element of `SL₂(F)` of trace `t` is determined by its upper-left entry `a` and its
-off-diagonal entries `(b, c)`, which satisfy `b c = a (t - a) - 1`. -/
+/-- An element of $`\operatorname{SL}_2(F)` of trace {lean}`t` is determined by its upper-left entry
+$`a` and its off-diagonal entries $`(b, c)`, which satisfy $`b c = a(t - a) - 1`. -/
 private def traceSLFinTwoEquiv (t : F) :
     {A : SL(2, F) // (A : Matrix (Fin 2) (Fin 2) F).trace = t} ≃
       Σ a : F, {p : F × F // p.1 * p.2 = a * (t - a) - 1} where
@@ -69,8 +74,9 @@ private def traceSLFinTwoEquiv (t : F) :
     fin_cases i <;> fin_cases j <;> simp [← htr]
   right_inv := fun ⟨_, (_, _), _⟩ ↦ rfl
 
-/-- **Elements of `SL₂(𝔽_q)` of trace `t`.** There are `q (q - 1) + q N` of them, where `N` is the
-number of `a ∈ F` with `a (t - a) = 1`. For an infinite field both sides vanish. -/
+/-- *Elements of $`\operatorname{SL}_2(\mathbb{F}_q)` of trace {lean}`t`.* There are
+$`q (q - 1) + q N` of them, where $`N` is the number of $`a \in F` with $`a(t - a) = 1`. For an
+infinite field both sides vanish. -/
 theorem ncard_setOf_SL_fin_two_trace_eq (t : F) :
     {A : SL(2, F) | (A : Matrix (Fin 2) (Fin 2) F).trace = t}.ncard =
       Nat.card F * (Nat.card F - 1) + Nat.card F * {a : F | a * (t - a) = 1}.ncard := by
@@ -92,8 +98,8 @@ theorem ncard_setOf_SL_fin_two_trace_eq (t : F) :
       fun _ _ h ↦ congrArg Sigma.fst h
   simp [Nat.card_eq_zero_of_infinite]
 
-/-- If `u ^ 2 = 1`, then `SL₂(𝔽_q)` has `q²` elements of trace `2 u`: the polynomial
-`X² - 2 u X + 1 = (X - u)²` has the single root `u`. -/
+/-- If $`u^2 = 1`, then $`\operatorname{SL}_2(\mathbb{F}_q)` has $`q^2` elements of trace
+{lean}`2 * u`: the polynomial $`X^2 - 2 u X + 1 = (X - u)^2` has the single root {lean}`u`. -/
 private theorem ncard_setOf_SL_fin_two_trace_eq_two_mul {u : F} (hu : u ^ 2 = 1) :
     {A : SL(2, F) | (A : Matrix (Fin 2) (Fin 2) F).trace = 2 * u}.ncard = Nat.card F ^ 2 := by
   have hroot : {a : F | a * (2 * u - a) = 1} = {u} := Set.ext fun a ↦ by
@@ -105,20 +111,23 @@ private theorem ncard_setOf_SL_fin_two_trace_eq_two_mul {u : F} (hu : u ^ 2 = 1)
     cases n <;> simp [sq, Nat.mul_succ]
   rw [ncard_setOf_SL_fin_two_trace_eq, hroot, Set.ncard_singleton, mul_one, hq]
 
-/-- **`SL₂(𝔽_q)` has `q²` elements of trace `2`.** For an infinite field both sides vanish. -/
+/-- *$`\operatorname{SL}_2(\mathbb{F}_q)` has $`q^2` elements of trace $`2`.* For an infinite field
+both sides vanish. -/
 theorem ncard_setOf_SL_fin_two_trace_eq_two :
     {A : SL(2, F) | (A : Matrix (Fin 2) (Fin 2) F).trace = 2}.ncard = Nat.card F ^ 2 := by
   simpa using ncard_setOf_SL_fin_two_trace_eq_two_mul (F := F) (u := 1) (one_pow 2)
 
-/-- **`SL₂(𝔽_q)` has `q²` elements of trace `-2`.** For an infinite field both sides vanish. -/
+/-- *$`\operatorname{SL}_2(\mathbb{F}_q)` has $`q^2` elements of trace $`-2`.* For an infinite field
+both sides vanish. -/
 theorem ncard_setOf_SL_fin_two_trace_eq_neg_two :
     {A : SL(2, F) | (A : Matrix (Fin 2) (Fin 2) F).trace = -2}.ncard = Nat.card F ^ 2 := by
   simpa using ncard_setOf_SL_fin_two_trace_eq_two_mul (F := F) (u := -1) (neg_one_sq)
 
-/-- **A common element of trace different from `±2`.** Let `ρ i : Γ →* SL₂(𝔽_q)`, for `i` in a
-finite type with `d` elements, be surjective homomorphisms. If `2 d < q = Nat.card F` (so `F` is
-finite), some `γ` has `ρ i γ` of trace neither `2` nor `-2` for every `i`. The `ρ i` need not be
-independent. -/
+/-- *A common element of trace different from $`\pm2`.* Let $`\rho i` from $`\Gamma` to
+$`\operatorname{SL}_2(\mathbb{F}_q)`, for $`i` in a finite type with $`d` elements, be surjective
+homomorphisms. If $`2 d < q`, where $`q` is {lean}`Nat.card F` (so {lean}`F` is finite), some
+$`\gamma` has $`\rho i \gamma` of trace neither $`2` nor $`-2` for every $`i`. The $`\rho i` need
+not be independent. -/
 theorem exists_forall_trace_ne_two_and_ne_neg_two_of_surjective {Γ ι : Type*} [Group Γ]
     [Finite ι] (ρ : ι → Γ →* SL(2, F)) (hρ : ∀ i, Function.Surjective (ρ i))
     (hF : 2 * Nat.card ι < Nat.card F) :
@@ -145,10 +154,11 @@ theorem exists_forall_trace_ne_two_and_ne_neg_two_of_surjective {Γ ι : Type*} 
   obtain ⟨γ, hγ⟩ := exists_forall_apply_notMem_of_sum_ncard_div_lt_one ρ hρ (fun _ ↦ B) hsum
   exact ⟨γ, fun i ↦ by simpa [B, not_or] using hγ i⟩
 
-/-- **A common element with distinct eigenvalues.** Let `ρ i : Γ →* SL₂(𝔽_q)`, for `i` in a
-finite type with `d` elements, be surjective homomorphisms. If `2 d < q = Nat.card F` (so `F` is
-finite), some `γ` has `ρ i γ` with separable characteristic polynomial, that is, with distinct
-eigenvalues, for every `i`. -/
+/-- *A common element with distinct eigenvalues.* Let $`\rho i` from $`\Gamma` to
+$`\operatorname{SL}_2(\mathbb{F}_q)`, for $`i` in a finite type with $`d` elements, be surjective
+homomorphisms. If $`2 d < q`, where $`q` is {lean}`Nat.card F` (so {lean}`F` is finite), some
+$`\gamma` has $`\rho i \gamma` with separable characteristic polynomial, that is, with distinct
+eigenvalues, for every $`i`. -/
 theorem exists_forall_separable_charpoly_of_surjective {Γ ι : Type*} [Group Γ] [Finite ι]
     (ρ : ι → Γ →* SL(2, F)) (hρ : ∀ i, Function.Surjective (ρ i))
     (hF : 2 * Nat.card ι < Nat.card F) :

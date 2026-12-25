@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.Data.List.OfFn
 
+set_option doc.verso true
+
 /-!
 # Alternating traces of matrix products
 

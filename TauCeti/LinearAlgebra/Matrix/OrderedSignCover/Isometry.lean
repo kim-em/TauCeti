@@ -7,68 +7,81 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover
 public import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting lattice isometries to the ordered sign cover
 
-Let `B : Matrix I I ℤ` and `B' : Matrix J J ℤ` be symmetric Gram matrices with even diagonal on
-linearly ordered finite sets, with ordered forms `β` and `β'` (`Matrix.orderedSignForm`) and
-ordered signs `ε = (-1) ^ β` and `ε' = (-1) ^ β'`. Let `g : (I → ℤ) →ₗ[ℤ] (J → ℤ)` be an isometry,
-`g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b`. This file lifts `g` to a homomorphism of ordered sign covers
-`Matrix.SignCover B →* Matrix.SignCover B'` that fixes the central `ℤˣ` and lies over `g`.
+Let {forward_lean}`(B : Matrix I I ℤ)` and {forward_lean}`(B' : Matrix J J ℤ)` be symmetric Gram
+matrices with even diagonal on linearly ordered finite sets, with ordered forms $`\beta` and
+$`\beta'` ({name}`Matrix.orderedSignForm`) and ordered signs $`\varepsilon = (-1)^{\beta}` and
+{forward_lean}`ε' = (-1) ^ β'`. Let {forward_lean}`(g : (I → ℤ) →ₗ[ℤ] (J → ℤ))` be an isometry,
+$`g(a) \cdot B' g(b) = a \cdot B b`. This file lifts $`g` to a homomorphism of ordered sign covers a
+monoid homomorphism from {name}`Matrix.SignCover` of $`B` to {name}`Matrix.SignCover` of $`B'` that
+fixes the central $`\mathbb{Z}^x` and lies over $`g`.
 
-The lift rescales the canonical section by a sign `σ`, so `σ` must satisfy the coboundary equation
-`ε(a, b) σ(a + b) = ε'(g a, g b) σ(a) σ(b)`. The two sides are governed by the *isometry defect*
-`δ(a, b) = β'(g a, g b) - β(a, b)` (`Matrix.isometryDefect`), a bilinear form on `I → ℤ`. Both
-`β + βᵀ` and `β' + β'ᵀ` are congruent to the Gram pairings modulo `2`
-(`Matrix.even_orderedSignForm_add_orderedSignForm_swap_sub`), and `g` preserves the Gram pairings,
-so `δ` is symmetric modulo `2` (`Matrix.even_isometryDefect_add_swap`).
+The lift rescales the canonical section by a sign $`\sigma`, so $`\sigma` must satisfy the
+coboundary equation $`\varepsilon(a, b) \sigma(a + b) = \varepsilon'(g a, g b) \sigma(a) \sigma(b)`.
+The two sides are governed by the _isometry defect_ $`\delta(a, b) = \beta'(g a, g b) - \beta(a, b)`
+({forward}`Matrix.isometryDefect`), a bilinear form on $`I \to \mathbb{Z}`. Both $`\beta + \beta^T`
+and $`\beta' + \beta'^T` are congruent to the Gram pairings modulo $`2`
+({name}`Matrix.even_orderedSignForm_add_orderedSignForm_swap_sub`), and $`g` preserves the Gram
+pairings, so $`\delta` is symmetric modulo $`2` ({forward}`Matrix.even_isometryDefect_add_swap`).
 
-Every integer matrix `D` symmetric modulo `2` has an explicit quadratic refinement modulo `2`
-(`Matrix.quadraticRefinement`),
+Every integer matrix $`D` symmetric modulo $`2` has an explicit quadratic refinement modulo $`2`
+({forward}`Matrix.quadraticRefinement`),
 
-`q(a) = ∑_{j < i} a i * D i j * a j + ∑ i, D i i * (a i).choose 2`,
+$`q(a) = \sum_{j < i} a_i D_{ij} a_j + \sum_i D_{ii} \binom{a_i}{2}`,
 
-whose polarization `q(a + b) - q(a) - q(b)` is congruent to `a ⬝ᵥ D *ᵥ b` modulo `2`
-(`Matrix.even_quadraticRefinement_add_sub`). The binomial terms on the diagonal are needed: unlike
-the matrix of the ordered form, the matrix of `δ` can have odd diagonal entries, for instance when
-`g` sends a simple root of a simply laced diagram to a sum of two adjacent simple roots, and no
-quadratic form `∑_{i ≤ j} c i j * a i * a j` polarizes to an odd diagonal term. The sign
-`σ = (-1) ^ q`, for `D` the matrix of `δ`, is the isometry sign `Matrix.isometrySign`, and it solves
-the coboundary equation (`Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`).
+whose polarization $`q(a + b) - q(a) - q(b)` is congruent to $`a \cdot D b` modulo $`2`
+({forward}`Matrix.even_quadraticRefinement_add_sub`). The binomial terms on the diagonal are needed:
+unlike the matrix of the ordered form, the matrix of $`\delta` can have odd diagonal entries, for
+instance when $`g` sends a simple root of a simply laced diagram to a sum of two adjacent simple
+roots, and no quadratic form $`\sum_{i \le j} c_{ij} a_i a_j` polarizes to an odd diagonal term. The
+sign $`\sigma = (-1)^q`, for $`D` the matrix of $`\delta`, is the isometry sign
+{forward}`Matrix.isometrySign`, and it solves the coboundary equation
+({forward}`Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`).
 
-The lift is `Matrix.SignCover.map`, `(s, a) ↦ (s σ(a), g a)`. It fixes the kernel `ℤˣ` and hence
-the central sign `τ`, and it sends the lift `(1, αᵢ)` of each coordinate vector to the canonical
-lift `(1, g αᵢ)`, since `σ` is `1` on coordinate vectors. For a linear equivalence `g` it is an
-isomorphism `Matrix.SignCover.congr`. The identity isometry lifts to the identity.
+The lift is {forward}`Matrix.SignCover.map`, $`(s, a) \mapsto (s \sigma(a), g a)`. It fixes the
+kernel $`\mathbb{Z}^x` and hence the central sign $`\tau`, and it sends the lift $`(1, \alpha_i)` of
+each coordinate vector to the canonical lift $`(1, g \alpha_i)`, since $`\sigma` is $`1` on
+coordinate vectors. For a linear equivalence $`g` it is an isomorphism
+{forward}`Matrix.SignCover.congr`. The identity isometry lifts to the identity.
 
 ## Main definitions
 
-* `Matrix.quadraticRefinement D`: the quadratic refinement modulo `2` of an integer matrix `D`.
-* `Matrix.isometryDefect B B' g`: the bilinear form `β'(g a, g b) - β(a, b)`.
-* `Matrix.isometrySign B B' g`: the sign `σ = (-1) ^ q` for `q` the quadratic refinement of the
-  matrix of the isometry defect.
-* `Matrix.SignCover.map`: the lift `(s, a) ↦ (s σ(a), g a)` of an isometry to the sign covers.
-* `Matrix.SignCover.congr`: the same lift of an isometric linear equivalence, as an isomorphism.
+* {forward}`Matrix.quadraticRefinement` of $`D`: the quadratic refinement modulo $`2` of an integer
+  matrix $`D`.
+* {forward}`Matrix.isometryDefect` of $`B`, $`B'` and $`g`: the bilinear form
+  $`\beta'(g a, g b) - \beta(a, b)`.
+* {forward}`Matrix.isometrySign` of $`B`, $`B'` and $`g`: the sign $`\sigma = (-1)^q` for $`q` the
+  quadratic refinement of the matrix of the isometry defect.
+* {forward}`Matrix.SignCover.map`: the lift $`(s, a) \mapsto (s \sigma(a), g a)` of an isometry to
+  the sign covers.
+* {forward}`Matrix.SignCover.congr`: the same lift of an isometric linear equivalence, as an
+  isomorphism.
 
 ## Main results
 
-* `Matrix.quadraticRefinement_add`: the exact polarization of the quadratic refinement.
-* `Matrix.even_quadraticRefinement_add_sub`: for `D` symmetric modulo `2`, the polarization of `q`
-  is congruent to `a ⬝ᵥ D *ᵥ b` modulo `2`.
-* `Matrix.even_isometryDefect_add_swap`: the isometry defect is symmetric modulo `2`.
-* `Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`: the coboundary equation
-  `ε(a, b) σ(a + b) = ε'(g a, g b) σ(a) σ(b)`.
-* `Matrix.SignCover.map_inl`, `Matrix.SignCover.map_tau`, `Matrix.SignCover.map_canonicalSection`,
-  `Matrix.SignCover.map_canonicalSection_single`: the lift fixes the kernel `ℤˣ` and acts on the
-  section `a ↦ (1, a)` by `σ`.
-* `Matrix.SignCover.map_id`: the identity isometry lifts to the identity.
+* {forward}`Matrix.quadraticRefinement_add`: the exact polarization of the quadratic refinement.
+* {forward}`Matrix.even_quadraticRefinement_add_sub`: for $`D` symmetric modulo $`2`, the
+  polarization of $`q` is congruent to $`a \cdot D b` modulo $`2`.
+* {forward}`Matrix.even_isometryDefect_add_swap`: the isometry defect is symmetric modulo $`2`.
+* {forward}`Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`: the coboundary equation
+  $`\varepsilon(a, b) \sigma(a + b) = \varepsilon'(g a, g b) \sigma(a) \sigma(b)`.
+* {forward}`Matrix.SignCover.map_inl`, {forward}`Matrix.SignCover.map_tau`,
+  {forward}`Matrix.SignCover.map_canonicalSection`,
+  {forward}`Matrix.SignCover.map_canonicalSection_single`: the lift fixes the kernel $`\mathbb{Z}^x`
+  and acts on the section $`a \mapsto (1, a)` by $`\sigma`.
+* {forward}`Matrix.SignCover.map_id`: the identity isometry lifts to the identity.
 
 ## References
 
-* I. B. Frenkel, J. Lepowsky and A. Meurman, *Vertex operator algebras and the Monster*, Pure and
-  Applied Mathematics **134**, Academic Press (1988), Chapter 5.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* I. B. Frenkel, J. Lepowsky and A. Meurman, _Vertex operator algebras and the Monster_, Pure and
+  Applied Mathematics *134*, Academic Press (1988), Chapter 5.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -84,11 +97,11 @@ section QuadraticRefinement
 
 variable (D : Matrix I I ℤ)
 
-/-- **The quadratic refinement** of an integer matrix `D`: the function on `I → ℤ`
-`q(a) = ∑_{j < i} a i * D i j * a j + ∑ i, D i i * (a i).choose 2`.
-When `D` is symmetric modulo `2`, its polarization `q(a + b) - q(a) - q(b)` is congruent to
-`a ⬝ᵥ D *ᵥ b` modulo `2` (`Matrix.even_quadraticRefinement_add_sub`), so `(-1) ^ q` trivializes
-the sign `(-1) ^ (a ⬝ᵥ D *ᵥ b)` as a coboundary. -/
+/-- *The quadratic refinement* of an integer matrix {lean}`D`: the function on $`I \to \mathbb{Z}`
+$`q(a) = \sum_{j < i} a_i D_{ij} a_j + \sum_i D_{ii} \binom{a_i}{2}`. When {lean}`D` is symmetric
+modulo $`2`, its polarization $`q(a + b) - q(a) - q(b)` is congruent to $`a \cdot D b` modulo $`2`
+({forward}`Matrix.even_quadraticRefinement_add_sub`), so $`(-1)^q` trivializes the sign
+$`(-1)^{a \cdot D b}` as a coboundary. -/
 noncomputable def quadraticRefinement (a : I → ℤ) : ℤ :=
   orderedSignForm D a a + ∑ i, D i i * Ring.choose (a i) 2
 
@@ -120,8 +133,9 @@ theorem quadraticRefinement_single (i : I) (n : ℤ) :
     simp [hk]
   · simp
 
-/-- **The polarization of the quadratic refinement**: the defect of additivity of
-`Matrix.quadraticRefinement D` is the symmetrized ordered form of `D` plus its diagonal part. -/
+/-- *The polarization of the quadratic refinement*: the defect of additivity of
+{lean}`Matrix.quadraticRefinement D` is the symmetrized ordered form of {lean}`D` plus its diagonal
+part. -/
 theorem quadraticRefinement_add (a b : I → ℤ) :
     quadraticRefinement D (a + b) = quadraticRefinement D a + quadraticRefinement D b +
       (orderedSignForm D a b + orderedSignForm D b a + ∑ i, a i * D i i * b i) := by
@@ -133,9 +147,9 @@ theorem quadraticRefinement_add (a b : I → ℤ) :
   rw [hdiag]
   ring
 
-/-- **The quadratic refinement polarizes to `D` modulo `2`.** If `D` is symmetric modulo `2`, then
-`q(a + b) - q(a) - q(b)` and `a ⬝ᵥ D *ᵥ b` have the same parity, for `q` the quadratic refinement
-`Matrix.quadraticRefinement D`. -/
+/-- *The quadratic refinement polarizes to {lean}`D` modulo $`2`.* If {lean}`D` is symmetric modulo
+$`2`, then $`q(a + b) - q(a) - q(b)` and {lean}`a ⬝ᵥ D *ᵥ b` have the same parity, for $`q` the
+quadratic refinement {lean}`Matrix.quadraticRefinement D`. -/
 theorem even_quadraticRefinement_add_sub (hD : ∀ i j, Even (D i j + D j i)) (a b : I → ℤ) :
     Even (quadraticRefinement D (a + b) - quadraticRefinement D a - quadraticRefinement D b -
       a ⬝ᵥ D *ᵥ b) := by
@@ -164,9 +178,9 @@ theorem even_quadraticRefinement_add_sub (hD : ∀ i j, Even (D i j + D j i)) (a
   rw [hsum]
   exact Finset.even_sum _ fun i _ => Finset.even_sum _ fun j _ => key i j
 
-/-- **The sign of the quadratic refinement is a coboundary trivializing `(-1) ^ (a ⬝ᵥ D *ᵥ b)`**:
-for `D` symmetric modulo `2`, `(-1) ^ q(a + b) = (-1) ^ q(a) (-1) ^ q(b) (-1) ^ (a ⬝ᵥ D *ᵥ b)`,
-for `q` the quadratic refinement `Matrix.quadraticRefinement D`. -/
+/-- *The sign of the quadratic refinement is a coboundary trivializing $`(-1)^{a \cdot D b}`*: for
+{lean}`D` symmetric modulo $`2`, $`(-1)^{q(a + b)} = (-1)^{q(a)} (-1)^{q(b)} (-1)^{a \cdot D b}`,
+for $`q` the quadratic refinement {lean}`Matrix.quadraticRefinement D`. -/
 theorem negOnePow_quadraticRefinement_add (hD : ∀ i j, Even (D i j + D j i)) (a b : I → ℤ) :
     (quadraticRefinement D (a + b)).negOnePow =
       (quadraticRefinement D a).negOnePow * (quadraticRefinement D b).negOnePow *
@@ -182,9 +196,10 @@ section Isometry
 
 variable (B : Matrix I I ℤ) (B' : Matrix J J ℤ) (g : (I → ℤ) →ₗ[ℤ] (J → ℤ))
 
-/-- **The isometry defect** of a linear map `g : (I → ℤ) →ₗ[ℤ] (J → ℤ)` between lattices with
-Gram matrices `B` and `B'`: the bilinear form `δ(a, b) = β'(g a, g b) - β(a, b)` comparing the
-ordered form `β'` of `B'` pulled back along `g` with the ordered form `β` of `B`. -/
+/-- *The isometry defect* of a linear map {lean}`g : (I → ℤ) →ₗ[ℤ] (J → ℤ)` between lattices with
+Gram matrices {lean}`B` and {lean}`B'`: the bilinear form
+$`\delta(a, b) = \beta'(g a, g b) - \beta(a, b)` comparing the ordered form $`\beta'` of {lean}`B'`
+pulled back along {lean}`g` with the ordered form $`\beta` of {lean}`B`. -/
 noncomputable def isometryDefect : LinearMap.BilinForm ℤ (I → ℤ) :=
   (orderedSignForm B').compl₁₂ g g - orderedSignForm B
 
@@ -193,9 +208,10 @@ theorem isometryDefect_apply (a b : I → ℤ) :
     isometryDefect B B' g a b = orderedSignForm B' (g a) (g b) - orderedSignForm B a b :=
   (rfl)
 
-/-- **The isometry defect is symmetric modulo `2`.** For symmetric Gram matrices `B` and `B'` with
-even diagonal and an isometry `g`, the sum `δ(a, b) + δ(b, a)` is even: the symmetrized ordered
-forms are congruent to the Gram pairings modulo `2`, and `g` preserves the Gram pairings. -/
+/-- *The isometry defect is symmetric modulo $`2`.* For symmetric Gram matrices {lean}`B` and
+{lean}`B'` with even diagonal and an isometry {lean}`g`, the sum $`\delta(a, b) + \delta(b, a)` is
+even: the symmetrized ordered forms are congruent to the Gram pairings modulo $`2`, and {lean}`g`
+preserves the Gram pairings. -/
 theorem even_isometryDefect_add_swap (hB : B.IsSymm) (hBdiag : ∀ i, Even (B i i))
     (hB' : B'.IsSymm) (hB'diag : ∀ j, Even (B' j j))
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) (a b : I → ℤ) :
@@ -207,10 +223,11 @@ theorem even_isometryDefect_add_swap (hB : B.IsSymm) (hBdiag : ∀ i, Even (B i 
   simp only [isometryDefect_apply]
   ring
 
-/-- **The isometry sign** `σ(a) = (-1) ^ q(a)` of a linear map `g` between lattices with Gram
-matrices `B` and `B'`, where `q` is the quadratic refinement (`Matrix.quadraticRefinement`) of the
-matrix of the isometry defect `Matrix.isometryDefect B B' g`. When `g` is an isometry it is the
-sign by which the lift `Matrix.SignCover.map` of `g` rescales the canonical section. -/
+/-- *The isometry sign* $`\sigma(a) = (-1)^q(a)` of a linear map {lean}`g` between lattices with
+Gram matrices {lean}`B` and {lean}`B'`, where $`q` is the quadratic refinement
+({name}`Matrix.quadraticRefinement`) of the matrix of the isometry defect
+{lean}`Matrix.isometryDefect B B' g`. When {lean}`g` is an isometry it is the sign by which the lift
+{forward}`Matrix.SignCover.map` of {lean}`g` rescales the canonical section. -/
 noncomputable def isometrySign (a : I → ℤ) : ℤˣ :=
   (quadraticRefinement (LinearMap.BilinForm.toMatrix' (isometryDefect B B' g)) a).negOnePow
 
@@ -223,13 +240,13 @@ theorem isometrySign_def (a : I → ℤ) :
 theorem isometrySign_zero : isometrySign B B' g 0 = 1 := by
   simp [isometrySign]
 
-/-- **The isometry sign of a coordinate vector is `1`.** -/
+/-- *The isometry sign of a coordinate vector is $`1`.* -/
 @[simp]
 theorem isometrySign_single (i : I) : isometrySign B B' g (Pi.single i 1) = 1 := by
   have h : Ring.choose (1 : ℤ) 2 = 0 := by simpa using Ring.choose_natCast (R := ℤ) 1 2
   simp [isometrySign, h]
 
-/-- **The identity has isometry sign `1`**: its isometry defect vanishes. -/
+/-- *The identity has isometry sign $`1`*: its isometry defect vanishes. -/
 @[simp]
 theorem isometrySign_id (a : I → ℤ) : isometrySign B B LinearMap.id a = 1 := by
   have h : isometryDefect B B LinearMap.id = 0 := by
@@ -239,10 +256,10 @@ theorem isometrySign_id (a : I → ℤ) : isometrySign B B LinearMap.id a = 1 :=
     orderedSignForm_apply]
   simp
 
-/-- **The ordered signs differ by the coboundary of the isometry sign.** For symmetric Gram
-matrices `B` and `B'` with even diagonal and an isometry `g`, with `ε` and `ε'` the ordered signs
-of `B` and `B'` and `σ` the isometry sign of `g`,
-`ε(a, b) σ(a + b) = ε'(g a, g b) σ(a) σ(b)`. -/
+/-- *The ordered signs differ by the coboundary of the isometry sign.* For symmetric Gram matrices
+{lean}`B` and {lean}`B'` with even diagonal and an isometry {lean}`g`, with $`\varepsilon` and
+$`\varepsilon'` the ordered signs of {lean}`B` and {lean}`B'` and $`\sigma` the isometry sign of
+{lean}`g`, $`\varepsilon(a, b) \sigma(a + b) = \varepsilon'(g a, g b) \sigma(a) \sigma(b)`. -/
 theorem negOnePow_orderedSignForm_mul_isometrySign_add (hB : B.IsSymm)
     (hBdiag : ∀ i, Even (B i i)) (hB' : B'.IsSymm) (hB'diag : ∀ j, Even (B' j j))
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) (a b : I → ℤ) :
@@ -270,11 +287,13 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable {B : Matrix I I ℤ} {B' : Matrix J J ℤ}
 
-/-- **The lift of a lattice isometry to the ordered sign covers.** For symmetric Gram matrices `B`
-and `B'` with even diagonal and an isometry `g`, the homomorphism `(s, a) ↦ (s σ(a), g a)` from the
-ordered sign cover of `B` to that of `B'`, where `σ` is the isometry sign of `g`. It fixes the
-kernel `ℤˣ` (`Matrix.SignCover.map_inl`) and lies over `g` (`Matrix.SignCover.map_right`); it is a
-homomorphism by the coboundary equation `Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`. -/
+/-- *The lift of a lattice isometry to the ordered sign covers.* For symmetric Gram matrices
+{lean}`B` and {lean}`B'` with even diagonal and an isometry {lean}`g`, the homomorphism
+$`(s, a) \mapsto (s \sigma(a), g a)` from the ordered sign cover of {lean}`B` to that of {lean}`B'`,
+where $`\sigma` is the isometry sign of {lean}`g`. It fixes the kernel $`\mathbb{Z}^x`
+({forward}`Matrix.SignCover.map_inl`) and lies over {lean}`g`
+({forward}`Matrix.SignCover.map_right`); it is a homomorphism by the coboundary equation
+{name}`Matrix.negOnePow_orderedSignForm_mul_isometrySign_add`. -/
 noncomputable def SignCover.map (hB : B.IsSymm) (hBdiag : ∀ i, Even (B i i)) (hB' : B'.IsSymm)
     (hB'diag : ∀ j, Even (B' j j)) (g : (I → ℤ) →ₗ[ℤ] (J → ℤ))
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) : SignCover B →* SignCover B' where
@@ -308,29 +327,29 @@ theorem SignCover.map_right (x : SignCover B) :
     (SignCover.map hB hBdiag hB' hB'diag g hg x).right = .ofAdd (g x.right.toAdd) :=
   (rfl)
 
-/-- The lift of an isometry to the ordered sign covers fixes the kernel `ℤˣ`. -/
+/-- The lift of an isometry to the ordered sign covers fixes the kernel $`\mathbb{Z}^x`. -/
 @[simp]
 theorem SignCover.map_inl (u : ℤˣ) :
     SignCover.map hB hBdiag hB' hB'diag g hg (FactorSet.inl (signFactorSet B) u) =
       FactorSet.inl (signFactorSet B') u := by
   ext <;> simp
 
-/-- The lift of an isometry to the ordered sign covers fixes the central sign `τ`. -/
+/-- The lift of an isometry to the ordered sign covers fixes the central sign $`\tau`. -/
 @[simp]
 theorem SignCover.map_tau :
     SignCover.map hB hBdiag hB' hB'diag g hg (SignCover.tau B) = SignCover.tau B' := by
   ext <;> simp
 
-/-- The lift of an isometry `g` to the ordered sign covers sends the lift `(1, a)` to
-`σ(a) (1, g a)`, for `σ` the isometry sign of `g`. -/
+/-- The lift of an isometry {lean}`g` to the ordered sign covers sends the lift $`(1, a)` to
+$`\sigma(a) (1, g a)`, for $`\sigma` the isometry sign of {lean}`g`. -/
 theorem SignCover.map_canonicalSection (a : Multiplicative (I → ℤ)) :
     SignCover.map hB hBdiag hB' hB'diag g hg ((signFactorSet B).canonicalSection a) =
       FactorSet.inl (signFactorSet B') (isometrySign B B' g a.toAdd) *
         (signFactorSet B').canonicalSection (.ofAdd (g a.toAdd)) := by
   ext <;> simp
 
-/-- **The lift of an isometry respects the simple lifts**: it sends the lift `(1, αᵢ)` of a
-coordinate vector to the canonical lift `(1, g αᵢ)` of its image. -/
+/-- *The lift of an isometry respects the simple lifts*: it sends the lift $`(1, \alpha_i)` of a
+coordinate vector to the canonical lift $`(1, g \alpha_i)` of its image. -/
 theorem SignCover.map_canonicalSection_single (i : I) :
     SignCover.map hB hBdiag hB' hB'diag g hg
         ((signFactorSet B).canonicalSection (.ofAdd (Pi.single i 1))) =
@@ -339,15 +358,16 @@ theorem SignCover.map_canonicalSection_single (i : I) :
 
 end Map
 
-/-- **The identity isometry lifts to the identity** of the ordered sign cover. -/
+/-- *The identity isometry lifts to the identity* of the ordered sign cover. -/
 @[simp]
 theorem SignCover.map_id :
     SignCover.map hB hBdiag hB hBdiag LinearMap.id (fun _ _ => rfl) = MonoidHom.id _ := by
   ext x <;> simp
 
-/-- **The lift of an isometric linear equivalence to the ordered sign covers**, as an isomorphism:
-the homomorphism `Matrix.SignCover.map` of `g`, `(s, a) ↦ (s σ(a), g a)`, with inverse
-`(s, b) ↦ (s σ(g⁻¹ b), g⁻¹ b)`, where `σ` is the isometry sign of `g`. -/
+/-- *The lift of an isometric linear equivalence to the ordered sign covers*, as an isomorphism: the
+homomorphism {name}`Matrix.SignCover.map` of {lean}`g`, $`(s, a) \mapsto (s \sigma(a), g a)`, with
+inverse $`(s, b) \mapsto (s \sigma(g^{-1} b), g^{-1} b)`, where $`\sigma` is the isometry sign of
+{lean}`g`. -/
 noncomputable def SignCover.congr (g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ))
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) : SignCover B ≃* SignCover B' where
   __ := SignCover.map hB hBdiag hB' hB'diag g.toLinearMap hg

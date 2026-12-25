@@ -14,22 +14,30 @@ import TauCeti.LinearAlgebra.Matrix.Nondegenerate
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.IsotropicPoints
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of special unitary groups
 
-For involutive `σ` on `K` and invertible `ε`-Hermitian `Q` with surjective `ε`-trace, nonzero
-skew-trace, and nonempty `Matrix.isotropicPoints Q σ`, we prove `Matrix.specialIsometryGroup Q σ`
-perfect (`Matrix.commutator_specialIsometryGroup_eq_top`) when `σ` fixes `c ≠ 0` with `c ^ 2 ≠ 1`,
-Witt index is at least two, or `3 ≤ Fintype.card n` and `∃ c ≠ 0, c * σ c ≠ 1`. Each of these three
-cases yields a `σ`-fixed scalar outside `{0, 1}`, `Fintype.card n ≤ 2`, or Witt index at least two
-(`Matrix.exists_ne_one_and_apply_eq_self_or_card_le_two_or_exists_notMem_span`), which with the
-remaining hypotheses gives transvection generation via `Matrix.iSup_unitaryTransvectionSubgroup`.
+For involutive $`\sigma` on $`K` and invertible $`\varepsilon`-Hermitian $`Q` with surjective
+$`\varepsilon`-trace, nonzero skew-trace, and nonempty set of isotropic points
+({name}`Matrix.isotropicPoints` of $`Q` and $`\sigma`), we prove the special isometry group
+({name}`Matrix.specialIsometryGroup`) perfect
+({forward}`Matrix.commutator_specialIsometryGroup_eq_top`) when $`\sigma` fixes $`c \ne 0` with
+$`c^2 \ne 1`, Witt index is at least two, or
+$`3 \le \operatorname{card}(n)` and $`\exists c \ne 0,\ c \cdot \sigma(c) \ne 1`. Each of these
+three cases yields a $`\sigma`-fixed scalar outside $`\{0, 1\}`, $`\operatorname{card}(n) \le 2`, or
+Witt index at least two
+({forward}`Matrix.exists_ne_one_and_apply_eq_self_or_card_le_two_or_exists_notMem_span`), which with
+the remaining hypotheses gives transvection generation via
+{name}`Matrix.iSup_unitaryTransvectionSubgroup`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 10 (§10.4, Theorem 10.20).
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 10 (§10.4, Theorem 10.20).
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -138,9 +146,9 @@ private theorem unitaryTransvection_mem_commutator_of_card_three_le (hcard : 3 �
 end Helpers
 
 omit [DecidableEq n] in
-/-- For involutive `σ`, each of `∃ c ≠ 0, c ^ 2 ≠ 1 ∧ σ c = c`, Witt index at least two, or
-`3 ≤ Fintype.card n ∧ ∃ c ≠ 0, c * σ c ≠ 1` yields a `σ`-fixed scalar outside `{0, 1}`,
-`Fintype.card n ≤ 2`, or Witt index at least two. -/
+/-- For involutive {lean}`σ`, each of {lean}`∃ c ≠ 0, c ^ 2 ≠ 1 ∧ σ c = c`, Witt index at least two,
+or {lean}`3 ≤ Fintype.card n ∧ ∃ c ≠ 0, c * σ c ≠ 1` yields a {lean}`σ`-fixed scalar outside
+$`\{0, 1\}`, {lean}`Fintype.card n ≤ 2`, or Witt index at least two. -/
 theorem exists_ne_one_and_apply_eq_self_or_card_le_two_or_exists_notMem_span
     (hσ : Function.Involutive σ) (hperf : (∃ c : K, c ≠ 0 ∧ c ^ 2 ≠ 1 ∧ σ c = c) ∨
       (∃ u w : n → K, u ≠ 0 ∧ w ∉ K ∙ u ∧ (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0 ∧
@@ -154,7 +162,7 @@ theorem exists_ne_one_and_apply_eq_self_or_card_le_two_or_exists_notMem_span
   · exact .inr (.inr h)
   · exact .inl ⟨c * σ c, mul_ne_zero hc0 ((map_ne_zero σ).mpr hc0), hc1, by simp [hσ c, mul_comm]⟩
 
-/-- **Perfectness of a special unitary group.** -/
+/-- *Perfectness of a special unitary group.* -/
 theorem commutator_specialIsometryGroup_eq_top (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0) (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s)
     (hadm : ∃ d ≠ 0, d + ε * σ d = 0) [Nonempty (Q.isotropicPoints σ)]

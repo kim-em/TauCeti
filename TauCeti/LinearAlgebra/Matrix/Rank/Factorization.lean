@@ -7,31 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.KernelExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact-rank factorizations and rank-bounded fixing products
 
-Suppose a matrix `M` admits two factorizations through an intermediate index type whose
-cardinality equals the rank of `M`. The two left factors differ by multiplication by an
+Suppose a matrix $`M` admits two factorizations through an intermediate index type whose
+cardinality equals the rank of $`M`. The two left factors differ by multiplication by an
 invertible matrix on the intermediate space, and the two right factors differ by the inverse.
 
 The imported matrix rank results provide existence and rank bounds for factorizations;
 this module proves uniqueness of an exact-rank factorization. It also shows that a matrix of
-rank at most `r` is fixed by left multiplication by a product `U * W` of matrices through
-`Fin r`.
+rank at most $`r` is fixed by left multiplication by a product $`U \cdot W` of matrices through
+{forward_lean}`Fin r`.
 
 ## Main results
 
-* `Matrix.exists_unit_eq_mul_of_rank_factorization`: two exact-rank factorizations
+* {forward}`Matrix.exists_unit_eq_mul_of_rank_factorization`: two exact-rank factorizations
   differ by a unit on the intermediate space.
-* `Matrix.exists_unit_eq_mul_of_rank_eq_card`: so do two factorizations of a square matrix of
-  full rank through any finite intermediate type.
-* `Matrix.exists_mul_mul_eq_self_of_rank_le`: a matrix `M` of rank at most `r` satisfies
-  `U * W * M = M` for some `U` with `r` columns and `W` with `r` rows.
+* {forward}`Matrix.exists_unit_eq_mul_of_rank_eq_card`: so do two factorizations of a square matrix
+  of full rank through any finite intermediate type.
+* {forward}`Matrix.exists_mul_mul_eq_self_of_rank_le`: a matrix $`M` of rank at most $`r` satisfies
+  $`U \cdot W \cdot M = M` for some $`U` with $`r` columns and $`W` with $`r` rows.
 
 ## Provenance
 
-Adapted from `ForTauCeti/LinearAlgebra/Matrix/RankFactorization.lean` in
+Adapted from the file ForTauCeti/LinearAlgebra/Matrix/RankFactorization.lean in
 [Kitware's DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization),
 originally developed by Jon Crall and Claude Fable 5 (Apache-2.0).
 -/
@@ -44,8 +47,8 @@ variable {𝕜 m n : Type*} [Field 𝕜] [Finite n]
 
 section Uniqueness
 
-/-- Two factorizations of the same matrix through any finite intermediate type `ι`,
-when the rank equals `Fintype.card ι`, differ by an invertible change of basis.
+/-- Two factorizations of the same matrix through any finite intermediate type {lean}`ι`,
+when the rank equals {lean}`Fintype.card ι`, differ by an invertible change of basis.
 The decidable equality instance supplies the identity matrix and square-matrix units. -/
 theorem exists_unit_eq_mul_of_rank_factorization {ι : Type*} [Fintype ι] [DecidableEq ι]
     {M : Matrix m n 𝕜} (hM : M.rank = Fintype.card ι)
@@ -88,10 +91,11 @@ theorem exists_unit_eq_mul_of_rank_factorization {ι : Type*} [Fintype ι] [Deci
   rw [hR, ← Matrix.mul_assoc]
   simp [hG'G]
 
-/-- A factorization `M = L * R` through `ι` of a square matrix `M` of full rank completes to an
-invertible matrix `W` on `ι`: through a fixed `e : n ⊕ Fin k ≃ ι`, the columns of `W` are those
-of `R`, followed by a basis of the kernel of `L`. Then `R` is the first block of columns of `W`,
-and `L * W` is `M` followed by zero columns. -/
+/-- A factorization $`M = L \cdot R` through {lean}`ι` of a square matrix {lean}`M` of full rank
+completes to an invertible matrix $`W` on {lean}`ι`: through a fixed {lean}`e : n ⊕ Fin k ≃ ι`, the
+columns of $`W` are those of {lean}`R`, followed by a basis of the kernel of {lean}`L`. Then
+{lean}`R` is the first block of columns of $`W`, and $`L \cdot W` is {lean}`M` followed by zero
+columns. -/
 private theorem exists_unit_of_rank_eq_card {n : Type*} [Fintype n] [DecidableEq n]
     {ι : Type*}
     [Fintype ι] [DecidableEq ι] {k : ℕ} (e : n ⊕ Fin k ≃ ι) {M : Matrix n n 𝕜}
@@ -124,9 +128,10 @@ private theorem exists_unit_of_rank_eq_card {n : Type*} [Fintype n] [DecidableEq
     rw [Equiv.coe_refl, submatrix_id_id] at hsub
     rw [IsUnit.unit_spec, hsub, mul_fromCols, ← h, hN.mul_eq_zero]
 
-/-- Two factorizations through any finite type `ι` of a square matrix `M` of full rank differ by
-an invertible change of basis on `ι`. Unlike `Matrix.exists_unit_eq_mul_of_rank_factorization`,
-the rank of `M` is the size of `M`, which may be smaller than `Fintype.card ι`. -/
+/-- Two factorizations through any finite type {lean}`ι` of a square matrix {lean}`M` of full rank
+differ by an invertible change of basis on {lean}`ι`. Unlike
+{name}`Matrix.exists_unit_eq_mul_of_rank_factorization`, the rank of {lean}`M` is the size of
+{lean}`M`, which may be smaller than {lean}`Fintype.card ι`. -/
 theorem exists_unit_eq_mul_of_rank_eq_card {n : Type*} [Fintype n] {ι : Type*}
     [Fintype ι] [DecidableEq ι] {M : Matrix n n 𝕜} (hM : M.rank = Fintype.card n)
     {L L' : Matrix n ι 𝕜} {R R' : Matrix ι n 𝕜} (h : M = L * R) (h' : M = L' * R') :
@@ -148,8 +153,8 @@ end Uniqueness
 section Projection
 
 omit [Finite n] in
-/-- A matrix `M` of rank at most `r` is fixed by left multiplication by `U * W` for some matrices
-`U` with `r` columns and `W` with `r` rows. -/
+/-- A matrix {lean}`M` of rank at most {lean}`r` is fixed by left multiplication by $`U \cdot W` for
+some matrices $`U` with {lean}`r` columns and $`W` with {lean}`r` rows. -/
 theorem exists_mul_mul_eq_self_of_rank_le [Fintype m] (M : Matrix m n 𝕜) {r : ℕ}
     (h : M.rank ≤ r) :
     ∃ (U : Matrix m (Fin r) 𝕜) (W : Matrix (Fin r) m 𝕜), U * W * M = M := by

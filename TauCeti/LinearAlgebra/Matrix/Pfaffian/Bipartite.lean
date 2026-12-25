@@ -12,41 +12,50 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.Block
 import TauCeti.Order.Sum.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bipartite skew matrix and its Pfaffian
 
-Split `Fin (2 * N)` into the even indices `2 * j` and the odd indices `2 * j + 1`, both labelled
-by `j : Fin N` through `TauCeti.finSumFinInterleaveEquiv N`. For `M : Matrix (Fin N) (Fin N) R`,
-the matrix `Matrix.bipartiteSkew M` has the entry `M j k` at `(2 * j, 2 * k + 1)`, the entry
-`-M j k` at `(2 * k + 1, 2 * j)`, and `0` elsewhere. It is the skew block matrix
-`[[0, M], [-Mᵀ, 0]]` with its rows and columns interleaved, so that the two halves alternate
+Split {forward_lean}`Fin (2 * N)` into the even indices $`2 \cdot j` and the odd indices
+$`2 \cdot j + 1`, both labelled by {forward_lean}`(j : Fin N)` through
+{forward_lean}`TauCeti.finSumFinInterleaveEquiv N`. For
+{forward_lean}`(M : Matrix (Fin N) (Fin N) R)`, the matrix {forward_lean}`Matrix.bipartiteSkew M`
+has the entry $`M(j, k)` at $`(2 \cdot j, 2 \cdot k + 1)`, the entry $`-M(j, k)` at
+$`(2 \cdot k + 1, 2 \cdot j)`, and $`0` elsewhere. It is the skew block matrix
+$`[[0, M], [-M^T, 0]]` with its rows and columns interleaved, so that the two halves alternate
 instead of following each other.
 
-This is the shape of the coefficient matrix of a quadratic form in `2N` Majorana operators
-`c₀, c₁, …` that only couples the even generators `c_{2j}` to the odd generators `c_{2k+1}`; a
-fermionic Hamiltonian with real hopping and pairing amplitudes has this form (Lieb, Schultz and
-Mattis, Appendix A).
+This is the shape of the coefficient matrix of a quadratic form in $`2N` Majorana operators
+$`c_0, c_1, \ldots` that only couples the even generators $`c_{2j}` to the odd generators
+$`c_{2k+1}`; a fermionic Hamiltonian with real hopping and pairing amplitudes has this form (Lieb,
+Schultz and Mattis, Appendix A).
 
-The main result, `Matrix.pfaffian_bipartiteSkew`, computes its Pfaffian as `det M`, without the
-sign `(-1) ^ (N * (N - 1) / 2)` that `Matrix.pfaffian_fromBlocks_offDiagonal` carries for the
-block order: interleaving the two halves is the perfect shuffle of `Fin (N + N)`, whose sign
-`(-1) ^ N.choose 2` (`TauCeti.sign_finSumFinInterleaveEquiv`) cancels it.
+The main result, {forward}`Matrix.pfaffian_bipartiteSkew`, computes its Pfaffian as $`\det M`,
+without the sign $`(-1)^{N \cdot (N - 1) / 2}` that {name}`Matrix.pfaffian_fromBlocks_offDiagonal`
+carries for the block order: interleaving the two halves is the perfect shuffle of
+{forward_lean}`Fin (N + N)`, whose sign {forward_lean}`(-1 : ℤˣ) ^ (N : ℕ).choose 2`
+({name}`TauCeti.sign_finSumFinInterleaveEquiv`) cancels it.
 
 ## Main definitions
 
-* `Matrix.bipartiteSkew M`: the skew matrix `[[0, M], [-Mᵀ, 0]]` on interleaved indices.
+* {forward_lean}`Matrix.bipartiteSkew M`: the skew matrix $`[[0, M], [-M^T, 0]]` on interleaved
+  indices.
 
 ## Main results
 
-* `Matrix.bipartiteSkew_transpose`: `bipartiteSkew M` is skew-symmetric.
-* `Matrix.pfaffian_bipartiteSkew`: `pfaffian (bipartiteSkew M) = det M`.
+* {forward}`Matrix.bipartiteSkew_transpose`: {forward_lean (ns := Matrix)}`bipartiteSkew M` is
+  skew-symmetric.
+* {forward}`Matrix.pfaffian_bipartiteSkew`:
+  {forward_lean (ns := Matrix)}`pfaffian (bipartiteSkew M) = det M`.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, (16) for the off-diagonal
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, (16) for the off-diagonal
   block form in block order.
-* E. Lieb, T. Schultz and D. Mattis, *Two soluble models of an antiferromagnetic chain*,
+* E. Lieb, T. Schultz and D. Mattis, _Two soluble models of an antiferromagnetic chain_,
   Annals of Physics 16 (1961), Appendix A.
 -/
 
@@ -62,43 +71,45 @@ section Defs
 
 variable [Zero R] [Neg R]
 
-/-- The **bipartite skew matrix** of `M : Matrix (Fin N) (Fin N) R`: the `2N × 2N` matrix with
-`M j k` at `(2 * j, 2 * k + 1)`, `-M j k` at `(2 * k + 1, 2 * j)`, and `0` elsewhere. It is the
-block matrix `[[0, M], [-Mᵀ, 0]]` reindexed along `TauCeti.finSumFinInterleaveEquiv N`, which
-sends the left copy of `Fin N` to the even and the right copy to the odd indices. -/
+/-- The *bipartite skew matrix* of {lean}`M : Matrix (Fin N) (Fin N) R`: the $`2N \times 2N` matrix
+with $`M(j, k)` at $`(2 \cdot j, 2 \cdot k + 1)`, $`-M(j, k)` at $`(2 \cdot k + 1, 2 \cdot j)`, and
+$`0` elsewhere. It is the block matrix $`[[0, M], [-M^T, 0]]` reindexed along
+{lean}`TauCeti.finSumFinInterleaveEquiv N`, which sends the left copy of {lean}`Fin N` to the even
+and the right copy to the odd indices. -/
 def bipartiteSkew (M : Matrix (Fin N) (Fin N) R) : Matrix (Fin (2 * N)) (Fin (2 * N)) R :=
   (fromBlocks 0 M (-Mᵀ) 0).submatrix (finSumFinInterleaveEquiv N).symm
     (finSumFinInterleaveEquiv N).symm
 
-/-- On the interleaved indices, `bipartiteSkew M` is the block matrix `[[0, M], [-Mᵀ, 0]]`. -/
+/-- On the interleaved indices, {lean}`bipartiteSkew M` is the block matrix $`[[0, M], [-M^T, 0]]`.
+-/
 @[simp]
 theorem submatrix_bipartiteSkew (M : Matrix (Fin N) (Fin N) R) :
     (bipartiteSkew M).submatrix (finSumFinInterleaveEquiv N) (finSumFinInterleaveEquiv N) =
       fromBlocks 0 M (-Mᵀ) 0 := by
   simp [bipartiteSkew, submatrix_submatrix]
 
-/-- Two even indices: the entry is `0`. -/
+/-- Two even indices: the entry is $`0`. -/
 @[simp]
 theorem bipartiteSkew_apply_inl_inl (M : Matrix (Fin N) (Fin N) R) (j k : Fin N) :
     bipartiteSkew M (finSumFinInterleaveEquiv N (.inl j)) (finSumFinInterleaveEquiv N (.inl k)) =
       0 := by
   simp [bipartiteSkew]
 
-/-- An even row `2 * j` and an odd column `2 * k + 1`: the entry is `M j k`. -/
+/-- An even row $`2 \cdot j` and an odd column $`2 \cdot k + 1`: the entry is {lean}`M j k`. -/
 @[simp]
 theorem bipartiteSkew_apply_inl_inr (M : Matrix (Fin N) (Fin N) R) (j k : Fin N) :
     bipartiteSkew M (finSumFinInterleaveEquiv N (.inl j)) (finSumFinInterleaveEquiv N (.inr k)) =
       M j k := by
   simp [bipartiteSkew]
 
-/-- An odd row `2 * j + 1` and an even column `2 * k`: the entry is `-M k j`. -/
+/-- An odd row $`2 \cdot j + 1` and an even column $`2 \cdot k`: the entry is {lean}`-M k j`. -/
 @[simp]
 theorem bipartiteSkew_apply_inr_inl (M : Matrix (Fin N) (Fin N) R) (j k : Fin N) :
     bipartiteSkew M (finSumFinInterleaveEquiv N (.inr j)) (finSumFinInterleaveEquiv N (.inl k)) =
       -M k j := by
   simp [bipartiteSkew]
 
-/-- Two odd indices: the entry is `0`. -/
+/-- Two odd indices: the entry is $`0`. -/
 @[simp]
 theorem bipartiteSkew_apply_inr_inr (M : Matrix (Fin N) (Fin N) R) (j k : Fin N) :
     bipartiteSkew M (finSumFinInterleaveEquiv N (.inr j)) (finSumFinInterleaveEquiv N (.inr k)) =
@@ -107,8 +118,8 @@ theorem bipartiteSkew_apply_inr_inr (M : Matrix (Fin N) (Fin N) R) (j k : Fin N)
 
 end Defs
 
-/-- Two matrices indexed by `Fin (2 * N)` are equal once they agree after reindexing along
-`TauCeti.finSumFinInterleaveEquiv N`, that is, on the four blocks of even and odd indices. -/
+/-- Two matrices indexed by {lean}`Fin (2 * N)` are equal once they agree after reindexing along
+{lean}`TauCeti.finSumFinInterleaveEquiv N`, that is, on the four blocks of even and odd indices. -/
 private theorem ext_of_submatrix_finSumFinInterleaveEquiv
     {A B : Matrix (Fin (2 * N)) (Fin (2 * N)) R}
     (h : A.submatrix (finSumFinInterleaveEquiv N) (finSumFinInterleaveEquiv N) =
@@ -150,15 +161,16 @@ theorem bipartiteSkew_smul {S : Type*} [Monoid S] [AddGroup R] [DistribMulAction
     bipartiteSkew (s • M) = s • bipartiteSkew M :=
   ext_of_submatrix_finSumFinInterleaveEquiv <| by ext (j | j) (k | k) <;> simp
 
-/-- An entrywise map preserving `0` and negation commutes with `bipartiteSkew`. -/
+/-- An entrywise map preserving $`0` and negation commutes with {name}`bipartiteSkew`. -/
 theorem bipartiteSkew_map {S : Type*} [Zero R] [Neg R] [Zero S] [Neg S] (f : R → S)
     (h₀ : f 0 = 0) (hneg : ∀ a, f (-a) = -f a) (M : Matrix (Fin N) (Fin N) R) :
     (bipartiteSkew M).map f = bipartiteSkew (M.map f) :=
   ext_of_submatrix_finSumFinInterleaveEquiv <| by ext (j | j) (k | k) <;> simp [h₀, hneg]
 
-/-- **The Pfaffian of the bipartite skew matrix** is the determinant of its block `M`, with no
-sign: in block order the Pfaffian of `[[0, M], [-Mᵀ, 0]]` is `(-1) ^ (N * (N - 1) / 2) * det M`
-(`Matrix.pfaffian_fromBlocks_offDiagonal`), and the interleaved order removes this sign. -/
+/-- *The Pfaffian of the bipartite skew matrix* is the determinant of its block {lean}`M`, with no
+sign: in block order the Pfaffian of $`[[0, M], [-M^T, 0]]` is
+{lean}`(-1) ^ (N * (N - 1) / 2) * det M` ({name}`Matrix.pfaffian_fromBlocks_offDiagonal`), and the
+interleaved order removes this sign. -/
 @[simp]
 theorem pfaffian_bipartiteSkew [CommRing R] (M : Matrix (Fin N) (Fin N) R) :
     (bipartiteSkew M).pfaffian = M.det := by

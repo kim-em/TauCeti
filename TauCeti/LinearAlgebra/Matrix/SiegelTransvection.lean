@@ -9,87 +9,101 @@ public import TauCeti.LinearAlgebra.Matrix.UnitaryTransvection
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Group.Hom.Defs
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary Siegel transformations
 
-Let `σ` be a ring endomorphism of a commutative ring `R`, let `Q` be a square matrix over `R`, and
-write `B(x, y) = σ(x)ᵀ Q y` for the `σ`-sesquilinear form `(σ ∘ x) ⬝ᵥ (Q *ᵥ y)` of Gram matrix
-`Q`. A unitary transvection `τ_{u,c} = 1 + c u (σ(u)ᵀ Q)` (`Matrix.unitaryTransvection`) adds a
-multiple of an isotropic vector `u` and fixes `u^⊥` pointwise. To move isotropic vectors having a
-fixed nonzero pairing with `u`—while fixing `u` and acting trivially on `u^⊥ / R ∙ u`—one uses the
-**Siegel transformation** (also called an **Eichler transvection**): for vectors `u`, `w`, a sign
-scalar `ε`, and a scalar `c`,
+Let $`\sigma` be a ring endomorphism of a commutative ring $`R`, let $`Q` be a square matrix over
+$`R`, and write $`B(x, y) = \sigma(x)^T Q y` for the $`\sigma`-sesquilinear form
+$`(\sigma \circ x) \cdot (Q y)` of Gram matrix $`Q`. A unitary transvection
+$`\tau_{u,c} = 1 + c u (\sigma(u)^T Q)` ({name}`Matrix.unitaryTransvection`) adds a multiple of an
+isotropic vector $`u` and fixes $`u^\perp` pointwise. To move isotropic vectors having a fixed
+nonzero pairing with $`u`—while fixing $`u` and acting trivially on $`u^\perp / R \cdot u`—one uses
+the *Siegel transformation* (also called an *Eichler transvection*): for vectors $`u`, $`w`, a sign
+scalar $`\varepsilon`, and a scalar $`c`,
 
-```text
+```
 S(u, w, c) : v ↦ v + B(u, v) (w + c u) - ε B(w, v) u,
 S(u, w, c) = 1 + (w + c u) (σ(u)ᵀ Q) - ε u (σ(w)ᵀ Q).
 ```
 
-This is `Matrix.siegelTransvection Q σ ε u w c`. For `w = 0` it reduces to the unitary transvection
-`τ_{u,c}` (`Matrix.siegelTransvection_zero_eq_unitaryTransvection`). When `u` is isotropic
-(`B(u, u) = 0`), the two rank-one perturbations in `S(u, w, c)` have orthogonal inner vectors and
-factor as `(1 + (w + c u) (σ(u)ᵀ Q)) (1 - ε u (σ(w)ᵀ Q))` (`Matrix.siegelTransvection_eq_mul`);
-when moreover `B(u, w) = 0` and `B(w, u) = 0`, each factor has determinant one, so `S(u, w, c)` has
-determinant one (`Matrix.det_siegelTransvection`) and fixes `u`
-(`Matrix.siegelTransvection_mulVec_self`).
+This is {forward_lean}`Matrix.siegelTransvection Q σ ε u w c`. For $`w = 0`
+it reduces to the unitary transvection $`\tau_{u,c}`
+({forward}`Matrix.siegelTransvection_zero_eq_unitaryTransvection`). When $`u` is
+isotropic ($`B(u, u) = 0`), the two rank-one perturbations in $`S(u, w, c)` have orthogonal inner
+vectors and factor as $`(1 + (w + c u) (\sigma(u)^T Q)) (1 - \varepsilon u (\sigma(w)^T Q))`
+({forward}`Matrix.siegelTransvection_eq_mul`); when moreover $`B(u, w) = 0` and $`B(w, u) = 0`, each
+factor has determinant one, so $`S(u, w, c)` has determinant one
+({forward}`Matrix.det_siegelTransvection`) and fixes $`u`
+({forward}`Matrix.siegelTransvection_mulVec_self`).
 
-For a fixed isotropic `u`, composition on vectors `w` orthogonal to `u` obeys the Heisenberg law
+For a fixed isotropic $`u`, composition on vectors $`w` orthogonal to $`u` obeys the Heisenberg law
 
-```text
+```
 S(u, w₁, c₁) S(u, w₂, c₂) = S(u, w₁ + w₂, c₁ + c₂ - ε B(w₁, w₂))
 ```
 
-(`Matrix.siegelTransvection_mul_siegelTransvection`), and a matrix `g` preserving `B` conjugates
-`S(u, w, c)` to `S(g u, g w, c)` (`Matrix.mul_siegelTransvection`). When `σ` is an involution, `Q`
-is `ε`-Hermitian (`σ(Q)ᵀ = ε Q`), and `B(u, u) = B(u, w) = 0`, the isometry defect of `S(u, w, c)`
-is `(c + ε σ(c) + ε B(w, w)) (Q u) (σ(u)ᵀ Q)` (`Matrix.transpose_map_siegelTransvection_mul_mul`),
-so `S(u, w, c)` preserves `B` whenever `c + ε σ(c) + ε B(w, w) = 0`
-(`Matrix.transpose_map_siegelTransvection_mul_mul_self`).
+({forward}`Matrix.siegelTransvection_mul_siegelTransvection`), and a matrix $`g` preserving $`B`
+conjugates $`S(u, w, c)` to $`S(g(u), g(w), c)` ({forward}`Matrix.mul_siegelTransvection`). When
+$`\sigma` is an involution, $`Q` is $`\varepsilon`-Hermitian ($`\sigma(Q)^T = \varepsilon Q`), and
+$`B(u, u) = B(u, w) = 0`, the isometry defect of $`S(u, w, c)` is
+$`(c + \varepsilon \sigma(c) + \varepsilon B(w, w)) (Q u) (\sigma(u)^T Q)`
+({forward}`Matrix.transpose_map_siegelTransvection_mul_mul`), so $`S(u, w, c)` preserves $`B`
+whenever $`c + \varepsilon \sigma(c) + \varepsilon B(w, w) = 0`
+({forward}`Matrix.transpose_map_siegelTransvection_mul_mul_self`).
 
-In a unitary space over a field, Siegel transformations supply special isometries fixing `u` that
-move isotropic vectors sharing a given nonzero pairing with `u`, including in Witt index one where
-every vector of `u^⊥` outside `K ∙ u` is anisotropic and the only unitary transvections fixing `u`
-are those along `u`. `TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Isometry/Primitive.lean` uses
-them to prove transitivity of the point stabilizer in `Q.specialIsometryGroup σ` on each
-orthogonality class off `K ∙ u` and the resulting primitivity of the special unitary group on its
-isotropic points.
+In a unitary space over a field, Siegel transformations supply special isometries fixing $`u` that
+move isotropic vectors sharing a given nonzero pairing with $`u`, including in Witt index one where
+every vector of $`u^\perp` outside $`K \cdot u` is anisotropic and the only unitary transvections
+fixing $`u` are those along $`u`.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Primitive` uses them to
+prove transitivity of the point stabilizer in the special isometry group of $`Q` with respect to
+$`\sigma` on each orthogonality class off $`K \cdot u` and the resulting primitivity of the special
+unitary group on its isotropic points.
 
 ## Main definitions
 
-* `Matrix.siegelTransvection`: the matrix `1 + (w + c u) (σ(u)ᵀ Q) - ε u (σ(w)ᵀ Q)`.
+* {forward}`Matrix.siegelTransvection`: the matrix
+  $`1 + (w + c u) (\sigma(u)^T Q) - \varepsilon u (\sigma(w)^T Q)`.
 
 ## Main results
 
-* `Matrix.siegelTransvection_zero_eq_unitaryTransvection`: `S(u, 0, c) = τ_{u,c}`.
-* `Matrix.siegelTransvection_mulVec`: the action `v ↦ v + B(u, v) (w + c u) - ε B(w, v) u`.
-* `Matrix.siegelTransvection_mulVec_self`: `S(u, w, c)` fixes `u` when `B(u, u) = B(w, u) = 0`.
-* `Matrix.siegelTransvection_add_smul` and `Matrix.siegelTransvection_smul_left`: shifting `w` by
-  `a u` shifts `c` to `c + a - ε σ(a)`, and for involutive `σ`, rescaling `u` by `a` rescales `w`
-  by `σ(a)` and `c` by `a σ(a)`.
-* `Matrix.siegelTransvection_eq_mul` and `Matrix.det_siegelTransvection`: two-factor product for
-  isotropic `u`, and determinant one when `B(u, w) = B(w, u) = 0`.
-* `Matrix.siegelTransvection_mul_siegelTransvection`,
-  `Matrix.siegelTransvection_mul_siegelTransvection_neg_eq_one`, and
-  `Matrix.siegelTransvection_mul_siegelTransvection_mul_neg_mul_neg_eq_unitaryTransvection`: the
-  Heisenberg multiplication law, explicit right inverse `S(u, -w, -c - ε B(w, w))`, and commutator
-  identity `τ_{u, ε (B(w₂, w₁) - B(w₁, w₂))}`.
-* `Matrix.mul_siegelTransvection`: the conjugation law `g S(u, w, c) = S(g u, g w, c) g`.
-* `Matrix.transpose_map_siegelTransvection_mul`,
-  `Matrix.transpose_map_siegelTransvection_mul_mul`, and
-  `Matrix.transpose_map_siegelTransvection_mul_mul_self`: `σ(S(u, w, c))ᵀ Q` and, when
-  `B(u, u) = B(u, w) = 0`, the isometry defect and the condition `c + ε σ(c) + ε B(w, w) = 0` for
-  `S(u, w, c)` to preserve `B`.
-* `Matrix.siegelTransvection_mulVec_eq_self_of_mulVec_eq`: over a field, if `S(u, w, c)` sends `x`
-  to `y` with `B(u, x) ≠ 0`, it fixes every vector orthogonal to `u`, `x`, and `y`.
+* {forward}`Matrix.siegelTransvection_zero_eq_unitaryTransvection`: $`S(u, 0, c) = \tau_{u,c}`.
+* {forward}`Matrix.siegelTransvection_mulVec`: the action
+  $`v \mapsto v + B(u, v) (w + c u) - \varepsilon B(w, v) u`.
+* {forward}`Matrix.siegelTransvection_mulVec_self`: $`S(u, w, c)` fixes $`u` when
+  $`B(u, u) = B(w, u) = 0`.
+* {forward}`Matrix.siegelTransvection_add_smul` and {forward}`Matrix.siegelTransvection_smul_left`:
+  shifting $`w` by $`a u` shifts $`c` to $`c + a - \varepsilon \sigma(a)`, and for involutive
+  $`\sigma`, rescaling $`u` by $`a` rescales $`w` by $`\sigma(a)` and $`c` by $`a \sigma(a)`.
+* {forward}`Matrix.siegelTransvection_eq_mul` and {forward}`Matrix.det_siegelTransvection`:
+  two-factor product for isotropic $`u`, and determinant one when $`B(u, w) = B(w, u) = 0`.
+* {forward}`Matrix.siegelTransvection_mul_siegelTransvection`,
+  {forward}`Matrix.siegelTransvection_mul_siegelTransvection_neg_eq_one`, and
+  {forward}`Matrix.siegelTransvection_mul_siegelTransvection_mul_neg_mul_neg_eq_unitaryTransvection`:
+  the Heisenberg multiplication law, explicit right inverse $`S(u, -w, -c - \varepsilon B(w, w))`,
+  and commutator identity $`\tau_{u, \varepsilon (B(w_2, w_1) - B(w_1, w_2))}`.
+* {forward}`Matrix.mul_siegelTransvection`: the conjugation law
+  $`g \cdot S(u, w, c) = S(g(u), g(w), c) \cdot g`.
+* {forward}`Matrix.transpose_map_siegelTransvection_mul`,
+  {forward}`Matrix.transpose_map_siegelTransvection_mul_mul`, and
+  {forward}`Matrix.transpose_map_siegelTransvection_mul_mul_self`: $`\sigma(S(u, w, c))^T Q` and,
+  when $`B(u, u) = B(u, w) = 0`, the isometry defect and the condition
+  $`c + \varepsilon \sigma(c) + \varepsilon B(w, w) = 0` for $`S(u, w, c)` to preserve $`B`.
+* {forward}`Matrix.siegelTransvection_mulVec_eq_self_of_mulVec_eq`: over a field, if $`S(u, w, c)`
+  sends $`x` to $`y` with $`B(u, x) \ne 0`, it fixes every vector orthogonal to $`u`, $`x`, and
+  $`y`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11, especially
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11, especially
   §10.4 and §11.4 on Siegel transformations.
-* L. C. Grove, *Classical Groups and Geometric Algebra*, Graduate Studies in Mathematics 39
+* L. C. Grove, _Classical Groups and Geometric Algebra_, Graduate Studies in Mathematics 39
   (2002), Chapter 11.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
 -/
 
 public section
@@ -98,10 +112,11 @@ namespace Matrix
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- **The unitary Siegel transformation** (or Eichler transvection)
-`S(u, w, c) = 1 + (w + c u) (σ(u)ᵀ Q) - ε u (σ(w)ᵀ Q)` for the `σ`-sesquilinear form
-`B(x, y) = σ(x)ᵀ Q y`. It acts by `v ↦ v + B(u, v) (w + c u) - ε B(w, v) u`
-(`Matrix.siegelTransvection_mulVec`). -/
+/-- *The unitary Siegel transformation* (or Eichler transvection)
+$`S(u, w, c) = 1 + (w + c u) (\sigma(u)^T Q) - \varepsilon u (\sigma(w)^T Q)` for the
+{lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y`. It acts by
+$`v \mapsto v + B(u, v) (w + c u) - \varepsilon B(w, v) u`
+({forward}`Matrix.siegelTransvection_mulVec`). -/
 def siegelTransvection (Q : Matrix n n R) (σ : R →+* R) (ε : R) (u w : n → R) (c : R) :
     Matrix n n R :=
   1 + vecMulVec (w + c • u) ((σ ∘ u) ᵥ* Q) - ε • vecMulVec u ((σ ∘ w) ᵥ* Q)
@@ -113,33 +128,36 @@ theorem siegelTransvection_def (Q : Matrix n n R) (σ : R →+* R) (ε : R) (u w
       1 + vecMulVec (w + c • u) ((σ ∘ u) ᵥ* Q) - ε • vecMulVec u ((σ ∘ w) ᵥ* Q) :=
   (rfl)
 
-/-- For `w = 0`, the Siegel transformation `S(u, 0, c)` is the unitary transvection `τ_{u,c}`. -/
+/-- For $`w = 0`, the Siegel transformation $`S(u, 0, c)` is the unitary transvection $`\tau_{u,c}`.
+-/
 @[simp]
 theorem siegelTransvection_zero_eq_unitaryTransvection (c : R) :
     Q.siegelTransvection σ ε u 0 c = Q.unitaryTransvection σ u c := by
   simp [siegelTransvection_def, unitaryTransvection_def, smul_vecMulVec]
 
-/-- Along the zero vector `u = 0`, every Siegel transformation is the identity matrix. -/
+/-- Along the zero vector $`u = 0`, every Siegel transformation is the identity matrix. -/
 @[simp]
 theorem siegelTransvection_zero_left (w : n → R) (c : R) :
     Q.siegelTransvection σ ε 0 w c = 1 := by
   simp [siegelTransvection_def]
 
-/-- The Siegel transformation `S(u, w, c)` sends `v` to
-`v + B(u, v) (w + c u) - ε B(w, v) u`. -/
+/-- The Siegel transformation $`S(u, w, c)` sends {lean}`v` to
+$`v + B(u, v) (w + c u) - \varepsilon B(w, v) u`. -/
 theorem siegelTransvection_mulVec (w : n → R) (c : R) (v : n → R) :
     Q.siegelTransvection σ ε u w c *ᵥ v =
       v + ((σ ∘ u) ⬝ᵥ (Q *ᵥ v)) • (w + c • u) - (ε * ((σ ∘ w) ⬝ᵥ (Q *ᵥ v))) • u := by
   simp [siegelTransvection_def, sub_mulVec, add_mulVec, smul_mulVec, vecMulVec_mulVec,
     dotProduct_mulVec, smul_smul]
 
-/-- When `B(u, u) = 0` and `B(w, u) = 0`, the Siegel transformation `S(u, w, c)` fixes `u`. -/
+/-- When $`B(u, u) = 0` and $`B(w, u) = 0`, the Siegel transformation $`S(u, w, c)` fixes {lean}`u`.
+-/
 theorem siegelTransvection_mulVec_self (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w : n → R}
     (hwu : (σ ∘ w) ⬝ᵥ (Q *ᵥ u) = 0) (c : R) :
     Q.siegelTransvection σ ε u w c *ᵥ u = u := by
   simp [siegelTransvection_mulVec, hu, hwu]
 
-/-- Shifting `w` by `a • u` shifts the scalar parameter `c` by `a - ε σ(a)`. -/
+/-- Shifting {lean}`w` by $`a \cdot u` shifts the scalar parameter {lean}`c` by
+$`a - \varepsilon \sigma(a)`. -/
 theorem siegelTransvection_add_smul (w : n → R) (a c : R) :
     Q.siegelTransvection σ ε u (w + a • u) c =
       Q.siegelTransvection σ ε u w (c + a - ε * σ a) := by
@@ -148,8 +166,9 @@ theorem siegelTransvection_add_smul (w : n → R) (a c : R) :
     TauCeti.map_comp_smul, smul_dotProduct, smul_eq_mul]
   module
 
-/-- For an involutive `σ`, rescaling `u` by `a` rescales `w` by `σ(a)` and the scalar parameter
-`c` by `a σ(a)`: `S(a u, w, c) = S(u, σ(a) w, c a σ(a))`. -/
+/-- For an involutive {lean}`σ`, rescaling {lean}`u` by {lean}`a` rescales {lean}`w` by $`\sigma(a)`
+and the scalar parameter {lean}`c` by $`a \sigma(a)`:
+$`S(a u, w, c) = S(u, \sigma(a) w, c a \sigma(a))`. -/
 theorem siegelTransvection_smul_left (hσ : Function.Involutive σ) (a : R) (w : n → R) (c : R) :
     Q.siegelTransvection σ ε (a • u) w c =
       Q.siegelTransvection σ ε u (σ a • w) (c * a * σ a) := by
@@ -158,9 +177,10 @@ theorem siegelTransvection_smul_left (hσ : Function.Involutive σ) (a : R) (w :
     TauCeti.map_comp_smul, hσ a, smul_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul]
   module
 
-/-- **Two-factor product for an isotropic `u`.** When `B(u, u) = 0`, the two rank-one perturbations
-in `S(u, w, c)` multiply to zero in the order `((w + c u) (σ(u)ᵀ Q)) (u (σ(w)ᵀ Q))`, so `S(u, w, c)`
-factors as `(1 + (w + c u) (σ(u)ᵀ Q)) * (1 - ε u (σ(w)ᵀ Q))`. -/
+/-- *Two-factor product for an isotropic {lean}`u`.* When $`B(u, u) = 0`, the two rank-one
+perturbations in $`S(u, w, c)` multiply to zero in the order
+$`((w + c u) (\sigma(u)^T Q)) (u (\sigma(w)^T Q))`, so $`S(u, w, c)` factors as
+$`(1 + (w + c u) (\sigma(u)^T Q)) (1 - \varepsilon u (\sigma(w)^T Q))`. -/
 theorem siegelTransvection_eq_mul (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) (w : n → R) (c : R) :
     Q.siegelTransvection σ ε u w c =
       (1 + vecMulVec (w + c • u) ((σ ∘ u) ᵥ* Q)) *
@@ -171,7 +191,8 @@ theorem siegelTransvection_eq_mul (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) (w : n
     hprod, smul_zero, sub_zero]
   abel
 
-/-- **A Siegel transformation along an isotropic `u` orthogonal to `w` has determinant one.** -/
+/-- *A Siegel transformation along an isotropic {lean}`u` orthogonal to {lean}`w` has determinant
+one.* -/
 theorem det_siegelTransvection (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w : n → R}
     (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0) (hwu : (σ ∘ w) ⬝ᵥ (Q *ᵥ u) = 0) (c : R) :
     (Q.siegelTransvection σ ε u w c).det = 1 := by
@@ -183,8 +204,9 @@ theorem det_siegelTransvection (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w : n �
     simp [← dotProduct_mulVec, hwu]
   rw [siegelTransvection_eq_mul hu, det_mul, hd₁, hd₂, mul_one]
 
-/-- **The Heisenberg multiplication law.** If `B(u, u) = 0`, `B(u, w₂) = 0`, and `B(w₁, u) = 0`,
-then `S(u, w₁, c₁) * S(u, w₂, c₂) = S(u, w₁ + w₂, c₁ + c₂ - ε B(w₁, w₂))`. -/
+/-- *The Heisenberg multiplication law.* If $`B(u, u) = 0`, $`B(u, w_2) = 0`, and $`B(w_1, u) = 0`,
+then $`S(u, w_1, c_1) \cdot S(u, w_2, c_2) = S(u, w_1 + w_2, c_1 + c_2 - \varepsilon B(w_1, w_2))`.
+-/
 theorem siegelTransvection_mul_siegelTransvection (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)
     {w₁ w₂ : n → R} (huw₂ : (σ ∘ u) ⬝ᵥ (Q *ᵥ w₂) = 0) (hw₁u : (σ ∘ w₁) ⬝ᵥ (Q *ᵥ u) = 0)
     (c₁ c₂ : R) :
@@ -196,8 +218,8 @@ theorem siegelTransvection_mul_siegelTransvection (hu : (σ ∘ u) ⬝ᵥ (Q *�
     siegelTransvection_mulVec, huw₂, comp_add_dotProduct_mulVec]
   module
 
-/-- **Inverting a Siegel transformation.** If `B(u, u) = B(u, w) = B(w, u) = 0`, then
-`S(u, -w, -c - ε B(w, w))` is a right inverse of `S(u, w, c)`. -/
+/-- *Inverting a Siegel transformation.* If $`B(u, u) = B(u, w) = B(w, u) = 0`, then
+$`S(u, -w, -c - \varepsilon B(w, w))` is a right inverse of $`S(u, w, c)`. -/
 theorem siegelTransvection_mul_siegelTransvection_neg_eq_one (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)
     {w : n → R} (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0) (hwu : (σ ∘ w) ⬝ᵥ (Q *ᵥ u) = 0) (c : R) :
     Q.siegelTransvection σ ε u w c *
@@ -209,9 +231,10 @@ theorem siegelTransvection_mul_siegelTransvection_neg_eq_one (hu : (σ ∘ u) �
   simp [mulVec_neg]
   ring
 
-/-- **The Heisenberg commutator law.** If `B(u, u) = 0` and `u` is orthogonal on both sides to `w₁`
-and `w₂`, multiplying `S(u, w₁, c₁) * S(u, w₂, c₂)` by the explicit inverses of the two factors
-yields the unitary transvection `τ_{u, ε (B(w₂, w₁) - B(w₁, w₂))}`. -/
+/-- *The Heisenberg commutator law.* If $`B(u, u) = 0` and {lean}`u` is orthogonal on both sides to
+{lean}`w₁` and {lean}`w₂`, multiplying $`S(u, w_1, c_1) \cdot S(u, w_2, c_2)` by the explicit
+inverses of the two factors yields the unitary transvection
+$`\tau_{u, \varepsilon (B(w_2, w_1) - B(w_1, w_2))}`. -/
 theorem siegelTransvection_mul_siegelTransvection_mul_neg_mul_neg_eq_unitaryTransvection
     (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w₁ w₂ : n → R}
     (huw₁ : (σ ∘ u) ⬝ᵥ (Q *ᵥ w₁) = 0) (hw₁u : (σ ∘ w₁) ⬝ᵥ (Q *ᵥ u) = 0)
@@ -234,8 +257,9 @@ theorem siegelTransvection_mul_siegelTransvection_mul_neg_mul_neg_eq_unitaryTran
   simp only [comp_add_dotProduct_mulVec, mulVec_neg, dotProduct_neg]
   ring
 
-/-- **The conjugation law.** A matrix `g` preserving the form, `σ(g)ᵀ Q g = Q`, conjugates
-`S(u, w, c)` to `S(g u, g w, c)`: `g * S(u, w, c) = S(g u, g w, c) * g`. -/
+/-- *The conjugation law.* A matrix {lean}`g` preserving the form, $`\sigma(g)^T Q g = Q`,
+conjugates $`S(u, w, c)` to $`S(g(u), g(w), c)`: $`g \cdot S(u, w, c) = S(g(u), g(w), c) \cdot g`.
+-/
 theorem mul_siegelTransvection {g : Matrix n n R} (hg : (g.map σ)ᵀ * Q * g = Q) (w : n → R)
     (c : R) :
     g * Q.siegelTransvection σ ε u w c =
@@ -243,8 +267,9 @@ theorem mul_siegelTransvection {g : Matrix n n R} (hg : (g.map σ)ᵀ * Q * g = 
   simp [siegelTransvection_def, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul,
     mul_vecMulVec, vecMulVec_mul, mulVec_add, mulVec_smul, comp_mulVec_vecMul_vecMul hg]
 
-/-- For an involutive `σ` and `σ(Q)ᵀ = ε Q`, left-multiplying `Q` by the transposed conjugate of
-`S(u, w, c)` gives `Q + ε (Q u) (σ(w + c u)ᵀ Q) - (Q w) (σ(u)ᵀ Q)`. -/
+/-- For an involutive {lean}`σ` and $`\sigma(Q)^T = \varepsilon Q`, left-multiplying {lean}`Q` by
+the transposed conjugate of $`S(u, w, c)` gives
+$`Q + \varepsilon (Q u) (\sigma(w + c u)^T Q) - (Q w) (\sigma(u)^T Q)`. -/
 theorem transpose_map_siegelTransvection_mul (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (w : n → R) (c : R) :
     ((Q.siegelTransvection σ ε u w c).map σ)ᵀ * Q =
@@ -261,9 +286,10 @@ theorem transpose_map_siegelTransvection_mul (hσ : Function.Involutive σ)
     smul_mul_assoc, vecMulVec_mul, smul_smul, ← smul_vecMulVec (σ ε * ε), ← smul_mulVec,
     map_mul_self_smul_eq_self hσ hQ]
 
-/-- **The isometry defect of a Siegel transformation.** Let `σ` be an involution, let the Gram
-matrix satisfy `σ(Q)ᵀ = ε Q`, and let `B(u, u) = B(u, w) = 0`. Then
-`σ(S(u, w, c))ᵀ Q S(u, w, c) = Q + (c + ε σ(c) + ε B(w, w)) (Q u) (σ(u)ᵀ Q)`. -/
+/-- *The isometry defect of a Siegel transformation.* Let {lean}`σ` be an involution, let the Gram
+matrix satisfy $`\sigma(Q)^T = \varepsilon Q`, and let $`B(u, u) = B(u, w) = 0`. Then
+$`\sigma(S(u, w, c))^T Q S(u, w, c) = Q + (c + \varepsilon \sigma(c) + \varepsilon B(w, w)) (Q u) (\sigma(u)^T Q)`.
+-/
 theorem transpose_map_siegelTransvection_mul_mul (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w : n → R}
     (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0) (c : R) :
@@ -291,10 +317,10 @@ theorem transpose_map_siegelTransvection_mul_mul (hσ : Function.Involutive σ)
   simp only [mulVec_sub, mulVec_add, mulVec_smul]
   module
 
-/-- **Admissible Siegel transformations are isometries.** Let `σ` be an involution, let the Gram
-matrix satisfy `σ(Q)ᵀ = ε Q`, and let `B(u, u) = B(u, w) = 0`. If
-`c + ε σ(c) + ε B(w, w) = 0`, then `S(u, w, c)` preserves the form:
-`σ(S(u, w, c))ᵀ Q S(u, w, c) = Q`. -/
+/-- *Admissible Siegel transformations are isometries.* Let {lean}`σ` be an involution, let the Gram
+matrix satisfy $`\sigma(Q)^T = \varepsilon Q`, and let $`B(u, u) = B(u, w) = 0`. If
+$`c + \varepsilon \sigma(c) + \varepsilon B(w, w) = 0`, then $`S(u, w, c)` preserves the form:
+$`\sigma(S(u, w, c))^T Q S(u, w, c) = Q`. -/
 theorem transpose_map_siegelTransvection_mul_mul_self (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) {w : n → R}
     (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0) {c : R}
@@ -307,8 +333,8 @@ section Field
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {Q : Matrix n n K} {σ : K →+* K}
   {ε : K}
 
-/-- If a Siegel transformation `S(u, w, c)` sends `x` to `y` with `B(u, x) ≠ 0`, then it fixes
-every vector `z` orthogonal to `u`, `x`, and `y`. -/
+/-- If a Siegel transformation $`S(u, w, c)` sends {lean}`x` to {lean}`y` with $`B(u, x) \ne 0`,
+then it fixes every vector {lean}`z` orthogonal to {lean}`u`, {lean}`x`, and {lean}`y`. -/
 theorem siegelTransvection_mulVec_eq_self_of_mulVec_eq {u w x y z : n → K} {c : K}
     (hux : (σ ∘ u) ⬝ᵥ (Q *ᵥ x) ≠ 0) (hgx : Q.siegelTransvection σ ε u w c *ᵥ x = y)
     (huz : (σ ∘ u) ⬝ᵥ (Q *ᵥ z) = 0) (hxz : (σ ∘ x) ⬝ᵥ (Q *ᵥ z) = 0)

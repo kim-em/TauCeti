@@ -18,95 +18,108 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Algebra.Exact.Basic
 
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix realizations of endomorphisms and their action on a basis
 
-Mathlib's `algEquivMatrix` turns `Module.End R M` into matrices indexed by the index type of a
-chosen basis of `M`. This file records the form of it that is wanted when `M` is finite free of
-known *rank* but no particular basis is: for `Module.finrank R M = n`, an isomorphism
+Mathlib's {name}`algEquivMatrix` turns $`\operatorname{End}_R(M)` into matrices indexed by the index
+type of a chosen basis of $`M`. This file records the form of it that is wanted when $`M` is finite
+free of known _rank_ but no particular basis is: for $`\operatorname{finrank}_R(M) = n`, an
+isomorphism
 
-`Module.End R M ≃ₐ[R] Matrix (Fin n) (Fin n) R`.
+an $`R`-algebra isomorphism from $`\operatorname{End}_R(M)` to
+$`\operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), R)`.
 
 In the other direction it records how a matrix unit acts on the basis it is read in, which is the
 computation every matrix model of a Lie algebra performs on its root vectors.
 
 ## Main results
 
-* `TauCeti.Algebra.endAlgEquivMatrix`: the above, read off the basis
-  `Module.finBasisOfFinrankEq`.
-* `TauCeti.Algebra.endAlgEquivMatrix_apply`: its evaluation as `LinearMap.toMatrix` in that basis.
-* `TauCeti.Algebra.det_endAlgEquivMatrix`: its matrices compute determinants of endomorphisms.
-* `Module.Basis.toLinAlgEquiv_single_apply_basis`: the endomorphism of a matrix unit sends a basis
-  vector to a single coordinate.
-* `TauCeti.matrixGeneralLinearEquiv`: matrix `GL` and the linear automorphisms of coordinate
-  vectors are equivalent over a commutative semiring; the abbreviation
-  `TauCeti.matrixLinearEquiv` lands in `(n → R) ≃ₗ[R] (n → R)`, and evaluates through
-  `TauCeti.matrixGeneralLinearEquiv_apply`.
-* `LinearMap.toMatrixAlgEquiv_eq_toMatrix`: the algebra equivalence of a basis is the matrix in
-  that basis on both sides.
-* `Module.Basis.toMatrixAlgEquiv_eq_single_of_apply_basis`: an endomorphism with one matrix-unit
-  coordinate action has the corresponding single-entry matrix.
-* `LinearMap.vecMul_toMatrixRight'` and `LinearMap.isIdempotentElem_toMatrixRight'_iff`: over a
-  possibly noncommutative semiring, linear maps of coordinate vectors are matrices acting on row
-  vectors, and idempotent endomorphisms correspond to idempotent matrices.
-* `LinearMap.of_apply_single_mulVec`: over a possibly noncommutative semiring, right-linear maps of
-  coordinate vectors are matrices acting on column vectors.
-* `TauCeti.matrixLinearEquivOp`: over a possibly noncommutative semiring, matrix `GL` is the group
-  of right-linear automorphisms of coordinate vectors, a matrix acting on column vectors;
-  `TauCeti.matrixLinearEquivOp_apply`, `TauCeti.symm_matrixLinearEquivOp_apply` and
-  `TauCeti.coe_matrixLinearEquivOp_symm_apply` evaluate it, the inverse automorphism and the
-  inverse equivalence.
-* `LinearMap.isIdempotentElem_toMatrixRight'_comp` and
-  `LinearMap.exists_toMatrixRight'_comp_eq_fromBlocks`: a direct summand of `m → R` is presented
-  by an idempotent matrix, and a split short exact sequence of such summands presents its middle
-  term by the block-diagonal sum of the idempotent matrices of its outer terms.
-* `LinearMap.apply_eq_sum_apply_single_one_mul`: over a possibly noncommutative semiring, maps of
-  free right modules of coordinate vectors are matrices acting on column vectors.
-* `LinearMap.sum_apply_single_one_mul_apply`: its companion over a commutative semiring, for
-  `R`-linear maps of coordinate vectors; `LinearEquiv.sum_symm_apply_single_one_mul_apply`
-  recovers `y` from `e y` through the matrix of `e⁻¹`.
-* `LinearMap.toMatrix_mulVec_eq_repr`: the coordinate vector of `φ (∑ j, x j • v j)` is the
-  matrix of `φ` applied to `x`.
-* `LinearMap.sum_toMatrix_mulVec_smul`: the vector whose coordinates are the matrix of `φ` applied
-  to `x` is `φ (∑ j, x j • v j)`.
-* `LinearMap.toLin'_toMatrix_comp_equivFun`, `LinearMap.equivFun_symm_comp_toLin'_toMatrix`, and
-  `Function.Exact.toMatrix_mulVecLin`: the coordinate equivalences of two bases intertwine a linear
-  map with its matrix, and transport exactness to the matrix map.
-* `LinearMap.isUnit_toMatrix_iff_bijective`, `LinearMap.isUnit_det_toMatrix_iff_bijective`,
-  `Matrix.toLin_bijective_iff`, and `Matrix.toLin_bijective_iff_isUnit_det`: for bases of two
-  modules indexed by the same finite type, the representing matrix (and, over a commutative ring,
-  its determinant) is a unit if and only if the linear map is bijective.
-* `Matrix.mulVecLin_comp_mulVecLin_eq_iff` and `Matrix.mulVecLin_pow_comp_mulVecLin_eq_smul_iff`:
-  the matrix equations `M J = K A` and `M ^ k J = ε K` are the equations between the corresponding
-  linear maps.
-* `Matrix.toLin_apply_fin_two`: for bases indexed by `Fin 2`, the linear map of a matrix acts on
-  coordinates by the matrix.
-* `LinearEquiv.map_toMatrix_mul_map_toMatrix_symm`: even after applying a ring homomorphism to
-  their entries, the matrix of a linear equivalence is a left inverse of the matrix of its inverse;
-  applying the lemma to `T.symm` gives the product in the other order.
-* `Matrix.linearIndependent_row_one`: over any semiring, the rows of an identity matrix are
+* {forward}`TauCeti.Algebra.endAlgEquivMatrix`: the above, read off the basis
+  {name}`Module.finBasisOfFinrankEq`.
+* {forward}`TauCeti.Algebra.endAlgEquivMatrix_apply`: its evaluation as {name}`LinearMap.toMatrix`
+  in that basis.
+* {forward}`TauCeti.Algebra.det_endAlgEquivMatrix`: its matrices compute determinants of
+  endomorphisms.
+* {forward}`Module.Basis.toLinAlgEquiv_single_apply_basis`: the endomorphism of a matrix unit sends
+  a basis vector to a single coordinate.
+* {forward}`TauCeti.matrixGeneralLinearEquiv`: matrix $`\operatorname{GL}` and the linear
+  automorphisms of coordinate vectors are equivalent over a commutative semiring; the abbreviation
+  {forward}`TauCeti.matrixLinearEquiv` lands in the $`R`-linear equivalences from $`n \to R` to
+  $`n \to R`, and evaluates through {forward}`TauCeti.matrixGeneralLinearEquiv_apply`.
+* {forward}`LinearMap.toMatrixAlgEquiv_eq_toMatrix`: the algebra equivalence of a basis is the
+  matrix in that basis on both sides.
+* {forward}`Module.Basis.toMatrixAlgEquiv_eq_single_of_apply_basis`: an endomorphism with one
+  matrix-unit coordinate action has the corresponding single-entry matrix.
+* {forward}`LinearMap.vecMul_toMatrixRight'` and
+  {forward}`LinearMap.isIdempotentElem_toMatrixRight'_iff`: over a possibly noncommutative semiring,
+  linear maps of coordinate vectors are matrices acting on row vectors, and idempotent endomorphisms
+  correspond to idempotent matrices.
+* {forward}`LinearMap.of_apply_single_mulVec`: over a possibly noncommutative semiring, right-linear
+  maps of coordinate vectors are matrices acting on column vectors.
+* {forward}`TauCeti.matrixLinearEquivOp`: over a possibly noncommutative semiring, matrix
+  $`\operatorname{GL}` is the group of right-linear automorphisms of coordinate vectors, a matrix
+  acting on column vectors; {forward}`TauCeti.matrixLinearEquivOp_apply`,
+  {forward}`TauCeti.symm_matrixLinearEquivOp_apply` and
+  {forward}`TauCeti.coe_matrixLinearEquivOp_symm_apply` evaluate it, the inverse automorphism and
+  the inverse equivalence.
+* {forward}`LinearMap.isIdempotentElem_toMatrixRight'_comp` and
+  {forward}`LinearMap.exists_toMatrixRight'_comp_eq_fromBlocks`: a direct summand of $`m \to R` is
+  presented by an idempotent matrix, and a split short exact sequence of such summands presents its
+  middle term by the block-diagonal sum of the idempotent matrices of its outer terms.
+* {forward}`LinearMap.apply_eq_sum_apply_single_one_mul`: over a possibly noncommutative semiring,
+  maps of free right modules of coordinate vectors are matrices acting on column vectors.
+* {forward}`LinearMap.sum_apply_single_one_mul_apply`: its companion over a commutative semiring,
+  for $`R`-linear maps of coordinate vectors;
+  {forward}`LinearEquiv.sum_symm_apply_single_one_mul_apply` recovers $`y` from $`e(y)` through the
+  matrix of $`e^{-1}`.
+* {forward}`LinearMap.toMatrix_mulVec_eq_repr`: the coordinate vector of
+  $`\varphi(\sum_j x(j) \cdot v(j))` is the matrix of $`\varphi` applied to $`x`.
+* {forward}`LinearMap.sum_toMatrix_mulVec_smul`: the vector whose coordinates are the matrix of
+  $`\varphi` applied to $`x` is $`\varphi(\sum_j x(j) \cdot v(j))`.
+* {forward}`LinearMap.toLin'_toMatrix_comp_equivFun`,
+  {forward}`LinearMap.equivFun_symm_comp_toLin'_toMatrix`, and
+  {forward}`Function.Exact.toMatrix_mulVecLin`: the coordinate equivalences of two bases intertwine
+  a linear map with its matrix, and transport exactness to the matrix map.
+* {forward}`LinearMap.isUnit_toMatrix_iff_bijective`,
+  {forward}`LinearMap.isUnit_det_toMatrix_iff_bijective`, {forward}`Matrix.toLin_bijective_iff`, and
+  {forward}`Matrix.toLin_bijective_iff_isUnit_det`: for bases of two modules indexed by the same
+  finite type, the representing matrix (and, over a commutative ring, its determinant) is a unit if
+  and only if the linear map is bijective.
+* {forward}`Matrix.mulVecLin_comp_mulVecLin_eq_iff` and
+  {forward}`Matrix.mulVecLin_pow_comp_mulVecLin_eq_smul_iff`: the matrix equations $`M J = K A` and
+  $`M^k J = \varepsilon K` are the equations between the corresponding linear maps.
+* {forward}`Matrix.toLin_apply_fin_two`: for bases indexed by {lean}`Fin 2`, the linear map of a
+  matrix acts on coordinates by the matrix.
+* {forward}`LinearEquiv.map_toMatrix_mul_map_toMatrix_symm`: even after applying a ring homomorphism
+  to their entries, the matrix of a linear equivalence is a left inverse of the matrix of its
+  inverse; applying the lemma to {name}`LinearEquiv.symm` of $`T` gives the product in the other
+  order.
+* {forward}`Matrix.linearIndependent_row_one`: over any semiring, the rows of an identity matrix are
   linearly independent.
-* `Matrix.mulVecBilin_mul` and `IsIdempotentElem.mulVecBilin`: over a possibly noncommutative
-  semiring, the action of matrices on column vectors is multiplicative, so idempotent matrices act
-  by idempotent endomorphisms.
-* `Algebra.toLin_leftMulMatrix`: the linear map of the left multiplication matrix of `x` is left
-  multiplication by `x`.
-* `Algebra.leftMulMatrix_algebraMap`: the left multiplication matrix of an element of the base ring
-  is the corresponding scalar matrix.
-* `Module.Basis.equivFun_list_prod_smul`: the coordinates of a product of linear automorphisms
-  applied to a vector are the product of their matrices applied to its coordinates.
+* {forward}`Matrix.mulVecBilin_mul` and {forward}`IsIdempotentElem.mulVecBilin`: over a possibly
+  noncommutative semiring, the action of matrices on column vectors is multiplicative, so idempotent
+  matrices act by idempotent endomorphisms.
+* {forward}`Algebra.toLin_leftMulMatrix`: the linear map of the left multiplication matrix of $`x`
+  is left multiplication by $`x`.
+* {forward}`Algebra.leftMulMatrix_algebraMap`: the left multiplication matrix of an element of the
+  base ring is the corresponding scalar matrix.
+* {forward}`Module.Basis.equivFun_list_prod_smul`: the coordinates of a product of linear
+  automorphisms applied to a vector are the product of their matrices applied to its coordinates.
 
 The first is used to turn the Azumaya isomorphism of a finite-dimensional central simple algebra
-into a matrix algebra in `TauCeti/Algebra/CentralSimple/Opposite.lean`.
+into a matrix algebra in {module -checked}`TauCeti.Algebra.CentralSimple.Opposite`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The matrix general linear group is the group of linear automorphisms of coordinate vectors
-over a commutative semiring. Mathlib's `Matrix.GeneralLinearGroup.toLin` requires a commutative
+/-- The matrix general linear group is the group of linear automorphisms of coordinate vectors over
+a commutative semiring. Mathlib's {name}`Matrix.GeneralLinearGroup.toLin` requires a commutative
 ring. -/
 def matrixGeneralLinearEquiv {R : Type*} [CommSemiring R] {n : Type*} [Fintype n]
     [DecidableEq n] :
@@ -124,8 +137,8 @@ theorem matrixGeneralLinearEquiv_apply {R : Type*} [CommSemiring R] {n : Type*}
   exact Matrix.toLinAlgEquiv'_apply _ _
 
 /-- Invertible matrices are the linear automorphisms of coordinate vectors, a matrix acting by
-multiplication of column vectors: `TauCeti.matrixGeneralLinearEquiv` followed by Mathlib's
-identification of `LinearMap.GeneralLinearGroup` with linear automorphisms. -/
+multiplication of column vectors: {name}`TauCeti.matrixGeneralLinearEquiv` followed by Mathlib's
+identification of {name}`LinearMap.GeneralLinearGroup` with linear automorphisms. -/
 noncomputable abbrev matrixLinearEquiv {R : Type*} [CommSemiring R] {n : Type*} [Fintype n]
     [DecidableEq n] : Matrix.GeneralLinearGroup n R ≃* ((n → R) ≃ₗ[R] (n → R)) :=
   matrixGeneralLinearEquiv.trans (LinearMap.GeneralLinearGroup.generalLinearEquiv R (n → R))
@@ -169,9 +182,9 @@ noncomputable def matrixLinearEquiv {R M ι : Type*} [CommSemiring R] [AddCommMo
       LinearMap.toMatrix b b e.toLinearMap := by
   rw [← b.toMatrix_matrixLinearEquiv, MulEquiv.apply_symm_apply]
 
-/-- **A matrix unit acts on a basis by a single coordinate.** The endomorphism attached to
-`Matrix.single p q v` sends the basis vector indexed by the column `q` to `v • bas p`, and every
-other basis vector to `0`. -/
+/-- *A matrix unit acts on a basis by a single coordinate.* The endomorphism attached to
+{lean}`Matrix.single p q v` sends the basis vector indexed by the column {lean}`q` to
+{lean}`v • bas p`, and every other basis vector to $`0`. -/
 theorem toLinAlgEquiv_single_apply_basis {R : Type*} [CommSemiring R] {M : Type*}
     [AddCommMonoid M] [Module R M] {n : Type*} [Fintype n] [DecidableEq n]
     (bas : Module.Basis n R M) (p q : n) (v : R) (c : n) :
@@ -180,9 +193,9 @@ theorem toLinAlgEquiv_single_apply_basis {R : Type*} [CommSemiring R] {M : Type*
   rw [Matrix.toLinAlgEquiv_self]
   simp [Matrix.single_apply, ite_and, ite_smul]
 
-/-- **An endomorphism with a matrix-unit action has a single-entry matrix.** If an endomorphism
-sends the basis vector indexed by `q` to `v • bas p` and every other basis vector to zero, its
-matrix in `bas` is `Matrix.single p q v`. -/
+/-- *An endomorphism with a matrix-unit action has a single-entry matrix.* If an endomorphism sends
+the basis vector indexed by {lean}`q` to {lean}`v • bas p` and every other basis vector to zero, its
+matrix in {lean}`bas` is {lean}`Matrix.single p q v`. -/
 theorem toMatrixAlgEquiv_eq_single_of_apply_basis {R : Type*} [CommSemiring R] {M : Type*}
     [AddCommMonoid M] [Module R M] {n : Type*} [Fintype n] [DecidableEq n]
     (bas : Module.Basis n R M) (f : Module.End R M) (p q : n) (v : R)
@@ -196,9 +209,9 @@ theorem toMatrixAlgEquiv_eq_single_of_apply_basis {R : Type*} [CommSemiring R] {
   exact h c
 
 open Matrix in
-/-- **Coordinates of a product of linear automorphisms.** In a basis `b`, the coordinates of
-`(∏ G a) • x` are the ordered product of the matrices of the `G a` applied to the coordinates of
-`x`. -/
+/-- *Coordinates of a product of linear automorphisms.* In a basis {lean}`b`, the coordinates of
+$`(\prod G(a)) \cdot x` are the ordered product of the matrices of the $`G(a)` applied to the
+coordinates of {lean}`x`. -/
 theorem equivFun_list_prod_smul {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M]
     [Module R M] {n α : Type*} [Fintype n] [DecidableEq n] (b : Module.Basis n R M) (l : List α)
     (G : α → LinearMap.GeneralLinearGroup R M) (x : M) :
@@ -218,16 +231,17 @@ namespace LinearMap
 
 variable {R : Type*} [Semiring R] {m n : Type*} [Fintype m] [DecidableEq m]
 
-/-- Multiplying a row vector by the matrix `f.toMatrixRight'` applies the linear map `f`. -/
+/-- Multiplying a row vector by the matrix {lean}`f.toMatrixRight'` applies the linear map
+{lean}`f`. -/
 @[simp]
 theorem vecMul_toMatrixRight' (f : (m → R) →ₗ[R] n → R) (v : m → R) :
     Matrix.vecMul v f.toMatrixRight' = f v := by
   rw [← Matrix.toLinearMapRight'_apply, LinearEquiv.symm_apply_apply]
 
-/-- **A right-linear map of coordinate vectors is a matrix acting on column vectors.** Over a
-possibly noncommutative semiring, an `Rᵐᵒᵖ`-linear map `f : (m → R) → (n → R)` (one commuting with
-right scalar multiplication) is `Matrix.mulVec` by the matrix whose `j`-th column is the image
-`f eⱼ` of the `j`-th standard basis vector. -/
+/-- *A right-linear map of coordinate vectors is a matrix acting on column vectors.* Over a possibly
+noncommutative semiring, an $`R^{mop}`-linear map $`f : (m \to R) \to (n \to R)` (one commuting with
+right scalar multiplication) is {name}`Matrix.mulVec` by the matrix whose $`j`-th column is the
+image $`f e_j` of the $`j`-th standard basis vector. -/
 @[simp]
 theorem of_apply_single_mulVec (f : (m → R) →ₗ[Rᵐᵒᵖ] n → R) (v : m → R) :
     Matrix.mulVec (Matrix.of fun i j ↦ f (Pi.single j 1) i) v = f v := by
@@ -238,24 +252,24 @@ theorem of_apply_single_mulVec (f : (m → R) →ₗ[Rᵐᵒᵖ] n → R) (v : m
       simp
   exact LinearMap.congr_fun h v
 
-/-- The matrix of an endomorphism of `m → R`, acting on row vectors, is idempotent exactly when
+/-- The matrix of an endomorphism of $`m \to R`, acting on row vectors, is idempotent exactly when
 the endomorphism is. -/
 theorem isIdempotentElem_toMatrixRight'_iff (f : Module.End R (m → R)) :
     IsIdempotentElem f.toMatrixRight' ↔ IsIdempotentElem f := by
   rw [IsIdempotentElem, IsIdempotentElem, ← toMatrixRight'_comp, Module.End.mul_eq_comp]
   exact toMatrixRight'.injective.eq_iff
 
-/-- A direct summand `s ∘ i = id` of `m → R` is the image of the idempotent matrix of `i ∘ s`,
-acting on row vectors. -/
+/-- A direct summand $`s \circ i = id` of $`m \to R` is the image of the idempotent matrix of
+$`i \circ s`, acting on row vectors. -/
 theorem isIdempotentElem_toMatrixRight'_comp {P : Type*} [AddCommMonoid P] [Module R P]
     {s : (m → R) →ₗ[R] P} {i : P →ₗ[R] m → R} (h : s ∘ₗ i = LinearMap.id) :
     IsIdempotentElem (i ∘ₗ s).toMatrixRight' :=
   (isIdempotentElem_toMatrixRight'_iff _).2 <|
     LinearMap.ext fun x ↦ congrArg i (LinearMap.congr_fun h (s x))
 
-/-- A split short exact sequence `X₁ → X₂ → X₃` whose outer terms are direct summands of `m → R`
-and `n → R` presents its middle term as a direct summand of `m ⊕ n → R`, whose idempotent matrix
-is the block-diagonal sum of the idempotent matrices of the outer terms. -/
+/-- A split short exact sequence $`X_1 \to X_2 \to X_3` whose outer terms are direct summands of
+$`m \to R` and $`n \to R` presents its middle term as a direct summand of $`m \oplus n \to R`, whose
+idempotent matrix is the block-diagonal sum of the idempotent matrices of the outer terms. -/
 theorem exists_toMatrixRight'_comp_eq_fromBlocks [Fintype n] [DecidableEq n]
     {X₁ X₂ X₃ : Type*} [AddCommMonoid X₁] [Module R X₁] [AddCommMonoid X₂] [Module R X₂]
     [AddCommMonoid X₃] [Module R X₃]
@@ -291,8 +305,9 @@ theorem exists_toMatrixRight'_comp_eq_fromBlocks [Fintype n] [DecidableEq n]
     rcases q with b | d <;>
       simp [e, Matrix.vecMul_fromBlocks, hl', hr', hrf, hgσ, hgf, hrσ]
 
-/-- A linear map of coordinate vectors over `Rᵐᵒᵖ`, that is, a map of free right `R`-modules,
-is left multiplication of column vectors by the matrix with entries `f (Pi.single j 1) i`. -/
+/-- A linear map of coordinate vectors over $`R^{mop}`, that is, a map of free right
+{lean}`R`-modules, is left multiplication of column vectors by the matrix
+{lean}`fun i j => f (Pi.single j 1) i`. -/
 theorem apply_eq_sum_apply_single_one_mul (f : (m → R) →ₗ[Rᵐᵒᵖ] n → R) (x : m → R) (i : n) :
     f x i = ∑ j, f (Pi.single j 1) i * x j := by
   have hx : x = ∑ j, MulOpposite.op (x j) • (Pi.single j 1 : m → R) := by
@@ -309,11 +324,11 @@ open Matrix
 
 variable {R : Type*} [Semiring R] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Invertible matrices are the right-linear automorphisms of coordinate vectors.** Over a
-possibly noncommutative semiring, an invertible matrix `u` acts on the column vectors `n → R` by
-`v ↦ u v`, which commutes with right scalar multiplication, and every `Rᵐᵒᵖ`-linear automorphism `e`
-of `n → R` is the action of the matrix whose `j`-th column is `e eⱼ`. Over a commutative semiring,
-`TauCeti.matrixLinearEquiv` is the `R`-linear form. -/
+/-- *Invertible matrices are the right-linear automorphisms of coordinate vectors.* Over a possibly
+noncommutative semiring, an invertible matrix $`u` acts on the column vectors $`n \to R` by
+$`v \mapsto u v`, which commutes with right scalar multiplication, and every $`R^{mop}`-linear
+automorphism $`e` of $`n \to R` is the action of the matrix whose $`j`-th column is $`e e_j`. Over a
+commutative semiring, {name}`TauCeti.matrixLinearEquiv` is the {lean}`R`-linear form. -/
 def matrixLinearEquivOp : GL n R ≃* ((n → R) ≃ₗ[Rᵐᵒᵖ] (n → R)) where
   toFun u :=
     { mulVecBilin R Rᵐᵒᵖ (u : Matrix n n R) with
@@ -343,13 +358,14 @@ theorem matrixLinearEquivOp_apply (u : GL n R) (v : n → R) :
     matrixLinearEquivOp u v = (u : Matrix n n R) *ᵥ v :=
   (rfl)
 
-/-- The inverse of the action of an invertible matrix `u` is the action of `u⁻¹`. -/
+/-- The inverse of the action of an invertible matrix {lean}`u` is the action of $`u^{-1}`. -/
 @[simp]
 theorem symm_matrixLinearEquivOp_apply (u : GL n R) (v : n → R) :
     (matrixLinearEquivOp u).symm v = ((u⁻¹ : GL n R) : Matrix n n R) *ᵥ v :=
   (rfl)
 
-/-- The `j`-th column of the matrix of a right-linear automorphism `e` of `n → R` is `e eⱼ`. -/
+/-- The {lean}`j`-th column of the matrix of a right-linear automorphism {lean}`e` of $`n \to R` is
+$`e e_j`. -/
 @[simp]
 theorem coe_matrixLinearEquivOp_symm_apply (e : (n → R) ≃ₗ[Rᵐᵒᵖ] (n → R)) (i j : n) :
     (matrixLinearEquivOp.symm e : Matrix n n R) i j = e (Pi.single j 1) i :=
@@ -361,25 +377,25 @@ namespace LinearMap
 
 open Matrix
 
-/-- The algebra equivalence `LinearMap.toMatrixAlgEquiv` of a basis is the matrix of an
+/-- The algebra equivalence {name}`LinearMap.toMatrixAlgEquiv` of a basis is the matrix of an
 endomorphism in that basis on both sides. -/
 theorem toMatrixAlgEquiv_eq_toMatrix {R M n : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] [Fintype n] [DecidableEq n] (b : Module.Basis n R M) (f : M →ₗ[R] M) :
     toMatrixAlgEquiv b f = toMatrix b b f :=
   rfl
 
-/-- **A linear map of coordinate vectors is a matrix.** Over a commutative semiring, a linear
-map `f` of coordinate vectors is left multiplication of column vectors by the matrix with entries
-`f (Pi.single j 1) i`. This is the `R`-linear companion of
-`LinearMap.apply_eq_sum_apply_single_one_mul`. -/
+/-- *A linear map of coordinate vectors is a matrix.* Over a commutative semiring, a linear map
+{lean}`f` of coordinate vectors is left multiplication of column vectors by the matrix
+{lean}`fun i j => f (Pi.single j 1) i`. This is the {lean}`R`-linear companion of
+{name}`LinearMap.apply_eq_sum_apply_single_one_mul`. -/
 theorem sum_apply_single_one_mul_apply {R ι κ : Type*} [CommSemiring R] [Fintype κ]
     [DecidableEq κ] (f : (κ → R) →ₗ[R] ι → R) (x : κ → R) (i : ι) :
     ∑ j, f (Pi.single j 1) i * x j = f x i := by
   simpa only [mulVec, dotProduct, toMatrix'_apply] using congrFun (toMatrix'_mulVec f x) i
 
-/-- **Coordinates through the coefficient matrix.** The coordinate vector of
-`φ (∑ j, x j • v j)` in the basis `b` is the coefficient matrix `LinearMap.toMatrix v b φ` applied
-to `x`. -/
+/-- *Coordinates through the coefficient matrix.* The coordinate vector of
+{lean}`φ (∑ j, x j • v j)` in the basis {lean}`b` is the coefficient matrix
+{lean}`LinearMap.toMatrix v b φ` applied to {lean}`x`. -/
 theorem toMatrix_mulVec_eq_repr {R V M ι κ : Type*} [CommSemiring R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype κ] [DecidableEq κ] [Finite ι]
     (v : Module.Basis κ R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) (x : κ → R) :
@@ -387,16 +403,17 @@ theorem toMatrix_mulVec_eq_repr {R V M ι κ : Type*} [CommSemiring R] [AddCommM
   rw [← v.equivFun_symm_apply, ← toMatrix_mulVec_repr v b, ← v.equivFun_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **Vectors through the coefficient matrix.** The vector whose coordinates in the basis `b` are
-the coefficient matrix `LinearMap.toMatrix v b φ` applied to `x` is `φ (∑ j, x j • v j)`. -/
+/-- *Vectors through the coefficient matrix.* The vector whose coordinates in the basis {lean}`b`
+are the coefficient matrix {lean}`LinearMap.toMatrix v b φ` applied to {lean}`x` is
+{lean}`φ (∑ j, x j • v j)`. -/
 theorem sum_toMatrix_mulVec_smul {R V M ι κ : Type*} [CommSemiring R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype κ] [DecidableEq κ] [Fintype ι]
     (v : Module.Basis κ R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) (x : κ → R) :
     ∑ c, (toMatrix v b φ *ᵥ x) c • b c = φ (∑ j, x j • v j) := by
   rw [toMatrix_mulVec_eq_repr, b.sum_repr]
 
-/-- In the coordinates of bases `v` and `b`, a linear map `φ` acts by its matrix
-`LinearMap.toMatrix v b φ`. -/
+/-- In the coordinates of bases {lean}`v` and {lean}`b`, a linear map {lean}`φ` acts by its matrix
+{lean}`LinearMap.toMatrix v b φ`. -/
 theorem toLin'_toMatrix_comp_equivFun {R V M ι κ : Type*} [CommSemiring R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype κ] [DecidableEq κ] [Finite ι]
     (v : Module.Basis κ R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) :
@@ -406,8 +423,8 @@ theorem toLin'_toMatrix_comp_equivFun {R V M ι κ : Type*} [CommSemiring R] [Ad
       LinearEquiv.coe_toLinearMap,
     Matrix.toLin'_apply', mulVecLin_apply, v.equivFun_apply, b.equivFun_apply, toMatrix_mulVec_repr]
 
-/-- The inverse coordinate equivalences of bases `v` and `b` turn the matrix
-`LinearMap.toMatrix v b φ` back into the linear map `φ`. -/
+/-- The inverse coordinate equivalences of bases {lean}`v` and {lean}`b` turn the matrix
+{lean}`LinearMap.toMatrix v b φ` back into the linear map {lean}`φ`. -/
 theorem equivFun_symm_comp_toLin'_toMatrix {R V M ι κ : Type*} [CommSemiring R]
     [AddCommMonoid V] [Module R V] [AddCommMonoid M] [Module R M] [Fintype κ] [DecidableEq κ]
     [Finite ι] (v : Module.Basis κ R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) :
@@ -418,8 +435,9 @@ theorem equivFun_symm_comp_toLin'_toMatrix {R V M ι κ : Type*} [CommSemiring R
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h ⊢
   exact h
 
-/-- Exactness of `f` and `g` transports along bases `b₁` and `b₀` to exactness of
-`(LinearMap.toMatrix b₁ b₀ f).mulVecLin` and `g ∘ₗ b₀.equivFun.symm.toLinearMap`. -/
+/-- Exactness of {lean}`f` and {lean}`g` transports along bases {lean}`b₁` and {lean}`b₀` to
+exactness of {lean}`(LinearMap.toMatrix b₁ b₀ f).mulVecLin` and
+{lean}`g ∘ₗ b₀.equivFun.symm.toLinearMap`. -/
 theorem _root_.Function.Exact.toMatrix_mulVecLin {R V M N ι κ : Type*} [CommSemiring R]
     [AddCommMonoid V] [Module R V] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] [Fintype κ] [DecidableEq κ] [Finite ι]
@@ -430,10 +448,10 @@ theorem _root_.Function.Exact.toMatrix_mulVecLin {R V M N ι κ : Type*} [CommSe
     toLin'_toMatrix_comp_equivFun, LinearEquiv.conj_exact_iff_exact]
   exact h
 
-/-- **Invertibility of a representing matrix.** For bases `v` and `b` indexed by the same finite
-type, `LinearMap.toMatrix v b φ` is a unit matrix if and only if `φ` is bijective. This extends
-`LinearMap.isUnit_toMatrix_iff` from endomorphisms in a single basis to linear maps between two
-modules. -/
+/-- *Invertibility of a representing matrix.* For bases {lean}`v` and {lean}`b` indexed by the same
+finite type, {lean}`LinearMap.toMatrix v b φ` is a unit matrix if and only if {lean}`φ` is
+bijective. This extends {name}`LinearMap.isUnit_toMatrix_iff` from endomorphisms in a single basis
+to linear maps between two modules. -/
 theorem isUnit_toMatrix_iff_bijective {R V M ι : Type*} [CommSemiring R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
     (v : Module.Basis ι R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) :
@@ -446,9 +464,9 @@ theorem isUnit_toMatrix_iff_bijective {R V M ι : Type*} [CommSemiring R] [AddCo
     LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective _ b.equivFun,
     EquivLike.bijective_comp v.equivFun.symm]
 
-/-- **Invertible-determinant criterion for bijectivity.** Over a commutative ring, for bases `v`
-and `b` indexed by the same finite type, `(LinearMap.toMatrix v b φ).det` is a unit if and only if
-`φ` is bijective. -/
+/-- *Invertible-determinant criterion for bijectivity.* Over a commutative ring, for bases {lean}`v`
+and {lean}`b` indexed by the same finite type, {lean}`(LinearMap.toMatrix v b φ).det` is a unit if
+and only if {lean}`φ` is bijective. -/
 theorem isUnit_det_toMatrix_iff_bijective {R V M ι : Type*} [CommRing R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
     (v : Module.Basis ι R V) (b : Module.Basis ι R M) (φ : V →ₗ[R] M) :
@@ -459,9 +477,10 @@ end LinearMap
 
 namespace LinearEquiv
 
-/-- **Matrices of a linear equivalence and its inverse.** For bases `v` and `b`, the image under a
-ring homomorphism `f` of the matrix `LinearMap.toMatrix v b T` of a linear equivalence `T` is a
-left inverse of the image of the matrix `LinearMap.toMatrix b v T.symm` of its inverse. -/
+/-- *Matrices of a linear equivalence and its inverse.* For bases {lean}`v` and {lean}`b`, the image
+under a ring homomorphism {lean}`f` of the matrix {lean}`LinearMap.toMatrix v b T` of a linear
+equivalence {lean}`T` is a left inverse of the image of the matrix
+{lean}`LinearMap.toMatrix b v T.symm` of its inverse. -/
 theorem map_toMatrix_mul_map_toMatrix_symm {R S V M ι κ : Type*} [CommSemiring R] [Semiring S]
     [AddCommMonoid V] [Module R V] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] (v : Module.Basis ι R V) (b : Module.Basis κ R M) (T : V ≃ₗ[R] M)
@@ -471,9 +490,9 @@ theorem map_toMatrix_mul_map_toMatrix_symm {R S V M ι κ : Type*} [CommSemiring
   rw [← Matrix.map_mul, ← LinearMap.toMatrix_comp, comp_symm, LinearMap.toMatrix_id,
     Matrix.map_one _ (map_zero f) (map_one f)]
 
-/-- **Inverting a linear equivalence of coordinate vectors by its matrix.** Over a commutative
-semiring, the coordinates of `y` are recovered from `e y` by the matrix of `e⁻¹`, with entries
-`e.symm (Pi.single j 1) i`. -/
+/-- *Inverting a linear equivalence of coordinate vectors by its matrix.* Over a commutative
+semiring, the coordinates of {lean}`y` are recovered from {lean}`e y` by the matrix of $`e^{-1}`,
+that is, {lean}`fun i j => e.symm (Pi.single j 1) i`. -/
 theorem sum_symm_apply_single_one_mul_apply {R ι κ : Type*} [CommSemiring R] [Fintype κ]
     [DecidableEq κ] (e : (ι → R) ≃ₗ[R] (κ → R)) (y : ι → R) (i : ι) :
     ∑ j, e.symm (Pi.single j 1) i * e y j = y i := by
@@ -512,45 +531,47 @@ theorem infinite_setOf_injective_mulVecLin
     simpa [Matrix.one_apply] using congrFun (congrFun (congrArg Subtype.val hab) (u r₀)) r₀)
 
 /-- The rows of an identity matrix are linearly independent: they are the standard basis
-vectors `Pi.single i 1`. -/
+vectors {lean}`fun i : m => (Pi.single i 1 : m → R)`. -/
 theorem linearIndependent_row_one {R m : Type*} [Semiring R] [DecidableEq m] :
     LinearIndependent R (1 : Matrix m m R).row := by
   convert Pi.linearIndependent_single_one m R using 1
   ext i j
   exact one_eq_pi_single
 
-/-- For bases `v` and `b` indexed by the same finite type, `Matrix.toLin v b A` is bijective if and
-only if `A` is a unit matrix. -/
+/-- For bases {lean}`v` and {lean}`b` indexed by the same finite type, {lean}`Matrix.toLin v b A` is
+bijective if and only if {lean}`A` is a unit matrix. -/
 theorem toLin_bijective_iff {R V M ι : Type*} [CommSemiring R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
     (v : Module.Basis ι R V) (b : Module.Basis ι R M) (A : Matrix ι ι R) :
     Function.Bijective (Matrix.toLin v b A) ↔ IsUnit A := by
   rw [← LinearMap.isUnit_toMatrix_iff_bijective v b, LinearMap.toMatrix_toLin]
 
-/-- Over a commutative ring, for bases `v` and `b` indexed by the same finite type,
-`Matrix.toLin v b A` is bijective if and only if `A.det` is a unit. -/
+/-- Over a commutative ring, for bases {lean}`v` and {lean}`b` indexed by the same finite type,
+{lean}`Matrix.toLin v b A` is bijective if and only if {lean}`A.det` is a unit. -/
 theorem toLin_bijective_iff_isUnit_det {R V M ι : Type*} [CommRing R] [AddCommMonoid V]
     [Module R V] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
     (v : Module.Basis ι R V) (b : Module.Basis ι R M) (A : Matrix ι ι R) :
     Function.Bijective (Matrix.toLin v b A) ↔ IsUnit A.det := by
   rw [toLin_bijective_iff, isUnit_iff_isUnit_det]
 
-/-- A matrix equation `M J = K A` is the equation between the corresponding linear maps. -/
+/-- A matrix equation $`M J = K A` is the equation between the corresponding linear maps. -/
 theorem mulVecLin_comp_mulVecLin_eq_iff {R l m n p : Type*} [CommSemiring R] [Fintype m]
     [Fintype n] [Fintype p] (M : Matrix l n R) (J : Matrix n m R) (K : Matrix l p R)
     (A : Matrix p m R) :
     M.mulVecLin ∘ₗ J.mulVecLin = K.mulVecLin ∘ₗ A.mulVecLin ↔ M * J = K * A := by
   rw [← mulVecLin_mul, ← mulVecLin_mul, mulVecLin_inj]
 
-/-- The matrix equation `M ^ k J = ε K` is the equation between the corresponding linear maps. -/
+/-- The matrix equation $`M^k J = \varepsilon K` is the equation between the corresponding linear
+maps. -/
 theorem mulVecLin_pow_comp_mulVecLin_eq_smul_iff {R m n : Type*} [CommSemiring R] [Fintype m]
     [Fintype n] [DecidableEq n] (M : Matrix n n R) (k : ℕ) (J K : Matrix n m R) (ε : R) :
     (M.mulVecLin ^ k) ∘ₗ J.mulVecLin = ε • K.mulVecLin ↔ M ^ k * J = ε • K := by
   have hsmul : ε • K.mulVecLin = (ε • K).mulVecLin := (map_smul (mulVecBilin R R) ε K).symm
   rw [← mulVecLin_pow, ← mulVecLin_mul, hsmul, mulVecLin_inj]
 
-/-- For bases `v` and `b` indexed by `Fin 2`, the linear map with matrix `A` sends the vector with
-coordinates `(x, y)` in `v` to the vector with coordinates `A (x, y)` in `b`. -/
+/-- For bases {lean}`v` and {lean}`b` indexed by {lean}`Fin 2`, the linear map with matrix {lean}`A`
+sends the vector with coordinates $`(x, y)` in {lean}`v` to the vector with coordinates $`A(x, y)`
+in {lean}`b`. -/
 theorem toLin_apply_fin_two {R V M : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
     [AddCommMonoid M] [Module R M] (v : Module.Basis (Fin 2) R V) (b : Module.Basis (Fin 2) R M)
     (A : Matrix (Fin 2) (Fin 2) R) (x y : R) :
@@ -564,8 +585,8 @@ section Bilinear
 variable {R S A l m n : Type*} [Semiring R] [Semiring S] [NonUnitalSemiring A] [Module R A]
   [Module S A] [SMulCommClass S R A] [SMulCommClass S A A] [IsScalarTower R A A]
 
-/-- `Matrix.mulVecBilin` is multiplicative: over a possibly noncommutative semiring, the action
-on column vectors of a product of matrices is the composite of their actions. -/
+/-- {name}`Matrix.mulVecBilin` is multiplicative: over a possibly noncommutative semiring, the
+action on column vectors of a product of matrices is the composite of their actions. -/
 @[simp]
 theorem mulVecBilin_mul [Fintype m] [Fintype n] (M : Matrix l m A) (N : Matrix m n A) :
     mulVecBilin R S (M * N) = mulVecBilin R S M ∘ₗ mulVecBilin R S N :=
@@ -584,8 +605,8 @@ theorem IsIdempotentElem.mulVecBilin {A n : Type*} (R S : Type*) [Semiring R] [S
 
 namespace Algebra
 
-/-- The linear map of the left multiplication matrix of `x` in a basis `b` is left multiplication
-by `x`. -/
+/-- The linear map of the left multiplication matrix of {lean}`x` in a basis {lean}`b` is left
+multiplication by {lean}`x`. -/
 @[simp]
 theorem toLin_leftMulMatrix {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
     {m : Type*} [Fintype m] [DecidableEq m] (b : Module.Basis m R S) (x : S) :
@@ -600,8 +621,8 @@ theorem leftMulMatrix_algebraMap {R S : Type*} [CommSemiring R] [Semiring S] [Al
     leftMulMatrix b (algebraMap R S r) = Matrix.scalar ι r := by
   simp [Matrix.algebraMap_eq_diagonal, Matrix.scalar_apply]
 
-/-- The matrix of multiplication by `ψ x` in the image of a basis is the image of the matrix of
-multiplication by `x`. -/
+/-- The matrix of multiplication by {lean}`ψ x` in the image of a basis is the image of the matrix
+of multiplication by {lean}`x`. -/
 lemma leftMulMatrix_map {R B R' B' : Type*} [CommSemiring R] [Semiring B]
     [Algebra R B] [CommSemiring R'] [Semiring B'] [Algebra R' B']
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -630,23 +651,24 @@ section CommSemiring
 variable (R : Type*) [CommSemiring R] [StrongRankCondition R] (M : Type*) [AddCommMonoid M]
   [Module R M] [Module.Free R M] [Module.Finite R M]
 
-/-- A finite free `R`-module `M` of rank `n` has `Module.End R M ≃ₐ[R] Matrix (Fin n) (Fin n) R`,
-read off a chosen `R`-basis of `M`.
+/-- A finite free {lean}`R`-module {lean}`M` of rank {lean}`n` has
+{lean}`Module.End R M ≃ₐ[R] Matrix (Fin n) (Fin n) R`, read off a chosen {lean}`R`-basis of
+{lean}`M`.
 
-This is Mathlib's `algEquivMatrix` at the basis `Module.finBasisOfFinrankEq`, named here because it
-is wanted wherever the endomorphism algebra of a finite free module has to be turned into
+This is Mathlib's {name}`algEquivMatrix` at the basis {name}`Module.finBasisOfFinrankEq`, named here
+because it is wanted wherever the endomorphism algebra of a finite free module has to be turned into
 matrices of a known size, including the second half of the opposite isomorphism
-`TauCeti.Algebra.tensorOpAlgEquivMatrix`.
+{name (scope := "TauCeti.Algebra.CentralSimple.Opposite")}`TauCeti.Algebra.tensorOpAlgEquivMatrix`.
 
-The basis is a choice: beyond `endAlgEquivMatrix_apply`, which reads the matrix in
-`Module.finBasisOfFinrankEq`, this file proves nothing about which basis that is. -/
+The basis is a choice: beyond {forward}`endAlgEquivMatrix_apply`, which reads the matrix in
+{name}`Module.finBasisOfFinrankEq`, this file proves nothing about which basis that is. -/
 noncomputable def endAlgEquivMatrix {n : ℕ} (hn : Module.finrank R M = n) :
     Module.End R M ≃ₐ[R] Matrix (Fin n) (Fin n) R :=
   algEquivMatrix (Module.finBasisOfFinrankEq R M hn)
 
-/-- The chosen-basis matrix of an endomorphism is its `LinearMap.toMatrix` in
-`Module.finBasisOfFinrankEq`. This is the stable unfolding rule for `endAlgEquivMatrix`; it does
-not compute the entries of the chosen basis. -/
+/-- The chosen-basis matrix of an endomorphism is its {name}`LinearMap.toMatrix` in
+{name}`Module.finBasisOfFinrankEq`. This is the stable unfolding rule for {name}`endAlgEquivMatrix`;
+it does not compute the entries of the chosen basis. -/
 @[simp]
 theorem endAlgEquivMatrix_apply {n : ℕ} (hn : Module.finrank R M = n) (f : Module.End R M) :
     endAlgEquivMatrix R M hn f =
@@ -665,8 +687,9 @@ variable (R : Type*) [CommRing R] [StrongRankCondition R] (M : Type*) [AddCommGr
   [Module R M] [Module.Free R M] [Module.Finite R M]
 
 /-- The chosen-basis matrix of an endomorphism has the determinant of the endomorphism. Since
-`endAlgEquivMatrix` is an algebra isomorphism, this computes the determinant of every polynomial
-expression in `f`, such as `det (1 - f ^ n)`, as that of the same expression in its matrix. -/
+{name}`endAlgEquivMatrix` is an algebra isomorphism, this computes the determinant of every
+polynomial expression in {lean}`f`, such as $`\det (1 - f^n)`, as that of the same expression in its
+matrix. -/
 theorem det_endAlgEquivMatrix {n : ℕ} (hn : Module.finrank R M = n) (f : Module.End R M) :
     (endAlgEquivMatrix R M hn f).det = LinearMap.det f := by
   rw [endAlgEquivMatrix_apply, LinearMap.det_toMatrix]

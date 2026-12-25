@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Entrywise equality of matrices written with `!![…]` notation
+# Entrywise equality of matrices written with {forward_lean}`!![a, b; c, d]` notation
 
-This file complements `Mathlib.LinearAlgebra.Matrix.Notation`.
+This file complements {module}`Mathlib.LinearAlgebra.Matrix.Notation`.
 
 ## Main results
 
-* `Matrix.of_fin_two_eq_iff`: two `2 × 2` matrices written entrywise as `!![a, b; c, d]` are equal
-  exactly when their four entries are.
+* {forward}`Matrix.of_fin_two_eq_iff`: two $`2 \times 2` matrices written entrywise as
+  {forward_lean}`!![a, b; c, d]` are equal exactly when their four entries are.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Two `2 × 2` matrices written entrywise are equal exactly when their entries are. -/
+/-- Two $`2 \times 2` matrices written entrywise are equal exactly when their entries are. -/
 theorem of_fin_two_eq_iff {α : Type*} {a b c d a' b' c' d' : α} :
     !![a, b; c, d] = !![a', b'; c', d'] ↔ a = a' ∧ b = b' ∧ c = c' ∧ d = d' := by
   simp [and_assoc]

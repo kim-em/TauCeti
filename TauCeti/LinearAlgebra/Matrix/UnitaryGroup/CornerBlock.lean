@@ -7,55 +7,68 @@ module
 
 public import Mathlib.Algebra.Star.Unitary
 public import TauCeti.LinearAlgebra.Matrix.CornerBlockSucc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The block-diagonal embedding `U(1) × U(m) → U(m + 1)` over a star semiring
+# The block-diagonal embedding $`U(1) \times U(m) \to U(m + 1)` over a star semiring
 
-A unitary scalar `c` and a unitary matrix `B` of size `m` over a star semiring `α` give the
-block-diagonal unitary matrix `diag(c, B)` of size `m + 1`, with `c` in the corner indexed by `0`.
-This embeds `unitary α × unitary (Matrix (Fin m) (Fin m) α)` in
-`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)` as a group.
+A unitary scalar $`c` and a unitary matrix $`B` of size $`m` over a star semiring $`\alpha` give the
+block-diagonal unitary matrix $`\operatorname{diag}(c, B)` of size $`m + 1`, with $`c` in the corner
+indexed by $`0`. This embeds
+$`\operatorname{unitary}(\alpha) \times \operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m), \operatorname{Fin}(m), \alpha))`
+in
+$`\operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m + 1), \operatorname{Fin}(m + 1), \alpha))`
+as a group.
 
 No commutativity is assumed, so the construction applies to the quaternions, where it embeds
-`Sp(1) × Sp(m)` in the compact symplectic group `Sp(m + 1)`. Over a division ring its image
-consists of the unitary matrices whose column `0` vanishes below the corner
-(`Matrix.mem_range_unitaryProdBlockSucc_iff`): the stabilizer of the right line spanned by `e₀`.
-The entries of row `0` to the right of the corner then vanish too, because the inverse of a
-unitary matrix is its conjugate transpose and the corner, a nonzero element of a division ring,
-is invertible on both sides.
+$`\operatorname{Sp}(1) \times \operatorname{Sp}(m)` in the compact symplectic group
+$`\operatorname{Sp}(m + 1)`. Over a division ring its image consists of the unitary matrices whose
+column $`0` vanishes below the corner ({forward}`Matrix.mem_range_unitaryProdBlockSucc_iff`): the
+stabilizer of the right line spanned by $`e_0`. The entries of row $`0` to the right of the corner
+then vanish too, because the inverse of a unitary matrix is its conjugate transpose and the corner,
+a nonzero element of a division ring, is invertible on both sides.
 
-Setting `c = 1` embeds `unitary (Matrix (Fin m) (Fin m) α)` in
-`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)` by `B ↦ diag(1, B)`
-(`Matrix.unitaryOneBlockSucc`). Here the corner is already `1`, so no division-ring hypothesis is
-needed to clear row `0`: over any star semiring, the image of `Matrix.unitaryOneBlockSucc` is the
-stabilizer of the first standard basis vector `e₀` (`Matrix.mem_range_unitaryOneBlockSucc_iff`).
+Setting $`c = 1` embeds
+$`\operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m), \operatorname{Fin}(m), \alpha))`
+in
+$`\operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m + 1), \operatorname{Fin}(m + 1), \alpha))`
+by $`B \mapsto \operatorname{diag}(1, B)` ({forward}`Matrix.unitaryOneBlockSucc`). Here the corner
+is already $`1`, so no division-ring hypothesis is needed to clear row $`0`: over any star semiring,
+the image of {forward}`Matrix.unitaryOneBlockSucc` is the stabilizer of the first standard basis
+vector $`e_0` ({forward}`Matrix.mem_range_unitaryOneBlockSucc_iff`).
 
-The block-diagonal matrix `Matrix.cornerBlockSucc c B = diag(c, B)` itself, with its blockwise
-product and star lemmas, is in `TauCeti/LinearAlgebra/Matrix/CornerBlockSucc.lean`.
+The block-diagonal matrix {name}`Matrix.cornerBlockSucc` $`c` $`B`, written
+$`\operatorname{diag}(c, B)`, itself, with its blockwise product and star lemmas, is in
+{module}`TauCeti.LinearAlgebra.Matrix.CornerBlockSucc`.
 
 ## Main definitions
 
-* `Matrix.unitaryProdBlockSucc`: the embedding `(c, B) ↦ diag(c, B)`.
-* `Matrix.unitaryOneBlockSucc`: the embedding `B ↦ diag(1, B)`.
+* {forward}`Matrix.unitaryProdBlockSucc`: the embedding $`(c, B) \mapsto \operatorname{diag}(c, B)`.
+* {forward}`Matrix.unitaryOneBlockSucc`: the embedding $`B \mapsto \operatorname{diag}(1, B)`.
 
 ## Main results
 
-* `Matrix.cornerBlockSucc_mem_unitary_iff`: `diag(c, B)` is unitary exactly when `c` and `B` are.
-* `Matrix.coe_unitaryProdBlockSucc`, `Matrix.coe_unitaryOneBlockSucc`: the embeddings send `(c, B)`
-  and `B` to `cornerBlockSucc c B` and `cornerBlockSucc 1 B`.
-* `Matrix.unitaryProdBlockSucc_injective`, `Matrix.unitaryOneBlockSucc_injective`: both embeddings
-  are injective.
-* `Matrix.mem_range_unitaryOneBlockSucc_iff`, `Matrix.mem_range_unitaryOneBlockSucc_iff_apply`:
-  over any star semiring, the image of `Matrix.unitaryOneBlockSucc` is the subgroup fixing `e₀`.
-* `Matrix.mem_range_unitaryProdBlockSucc_iff`: over a division ring, the image of
-  `Matrix.unitaryProdBlockSucc` is the subgroup of unitary matrices whose column `0` vanishes below
-  the corner.
+* {forward}`Matrix.cornerBlockSucc_mem_unitary_iff`: $`\operatorname{diag}(c, B)` is unitary exactly
+  when $`c` and $`B` are.
+* {forward}`Matrix.coe_unitaryProdBlockSucc`, {forward}`Matrix.coe_unitaryOneBlockSucc`: the
+  embeddings send $`(c, B)` and $`B` to $`\operatorname{cornerBlockSucc}(c, B)` and
+  {forward_lean (ns := Matrix)}`cornerBlockSucc 1 B`.
+* {forward}`Matrix.unitaryProdBlockSucc_injective`, {forward}`Matrix.unitaryOneBlockSucc_injective`:
+  both embeddings are injective.
+* {forward}`Matrix.mem_range_unitaryOneBlockSucc_iff`,
+  {forward}`Matrix.mem_range_unitaryOneBlockSucc_iff_apply`: over any star semiring, the image of
+  {forward}`Matrix.unitaryOneBlockSucc` is the subgroup fixing $`e_0`.
+* {forward}`Matrix.mem_range_unitaryProdBlockSucc_iff`: over a division ring, the image of
+  {forward}`Matrix.unitaryProdBlockSucc` is the subgroup of unitary matrices whose column $`0`
+  vanishes below the corner.
 
 ## References
 
-* The construction adapts the block-diagonal embedding `U(1) × U(m) → U(m + 1)` over commutative
-  star rings of https://github.com/TauCetiProject/TauCeti/pull/33580 to noncommutative star
-  semirings.
+* The construction adapts the block-diagonal embedding $`U(1) \times U(m) \to U(m + 1)` over
+  commutative star rings of https://github.com/TauCetiProject/TauCeti/pull/33580 to noncommutative
+  star semirings.
 -/
 
 public section
@@ -70,7 +83,8 @@ section Semiring
 
 variable [Semiring α] [StarRing α]
 
-/-- The block-diagonal matrix `diag(c, B)` is unitary exactly when `c` and `B` are. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(c, B)` is unitary exactly when {lean}`c` and
+{lean}`B` are. -/
 @[simp]
 theorem cornerBlockSucc_mem_unitary_iff {c : α} {B : Matrix (Fin m) (Fin m) α} :
     cornerBlockSucc c B ∈ unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α) ↔
@@ -80,10 +94,10 @@ theorem cornerBlockSucc_mem_unitary_iff {c : α} {B : Matrix (Fin m) (Fin m) α}
   tauto
 
 variable (α m) in
-/-- The **block-diagonal embedding** `(c, B) ↦ diag(c, B)` of
-`unitary α × unitary (Matrix (Fin m) (Fin m) α)` in
-`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)`: the unitary scalar `c` occupies the corner
-indexed by `0`, and `B` the indices `Fin.succ`. -/
+/-- The *block-diagonal embedding* $`(c, B) \mapsto \operatorname{diag}(c, B)` of
+{lean}`unitary α × unitary (Matrix (Fin m) (Fin m) α)` in
+{lean}`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)`: the unitary scalar $`c` occupies the corner
+indexed by $`0`, and $`B` the indices {name}`Fin.succ`. -/
 def unitaryProdBlockSucc :
     unitary α × unitary (Matrix (Fin m) (Fin m) α) →*
       unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α) where
@@ -92,7 +106,7 @@ def unitaryProdBlockSucc :
   map_one' := Subtype.ext cornerBlockSucc_one
   map_mul' _ _ := Subtype.ext (cornerBlockSucc_mul_cornerBlockSucc _ _ _ _).symm
 
-/-- The block-diagonal embedding sends `(c, B)` to the matrix `diag(c, B)`. -/
+/-- The block-diagonal embedding sends $`(c, B)` to the matrix $`\operatorname{diag}(c, B)`. -/
 theorem coe_unitaryProdBlockSucc (cB : unitary α × unitary (Matrix (Fin m) (Fin m) α)) :
     (unitaryProdBlockSucc α m cB : Matrix (Fin (m + 1)) (Fin (m + 1)) α) =
       cornerBlockSucc (cB.1 : α) cB.2.val :=
@@ -118,7 +132,7 @@ theorem unitaryProdBlockSucc_apply_succ_succ (cB : unitary α × unitary (Matrix
     (i j : Fin m) : (unitaryProdBlockSucc α m cB).val i.succ j.succ = cB.2.val i j :=
   cornerBlockSucc_succ_succ _ _ i j
 
-/-- The block-diagonal embedding of `unitary α × unitary (Matrix (Fin m) (Fin m) α)` is
+/-- The block-diagonal embedding of {lean}`unitary α × unitary (Matrix (Fin m) (Fin m) α)` is
 injective. -/
 theorem unitaryProdBlockSucc_injective : Function.Injective (unitaryProdBlockSucc α m) := by
   rintro ⟨c, B⟩ ⟨c', B'⟩ h
@@ -128,20 +142,22 @@ theorem unitaryProdBlockSucc_injective : Function.Injective (unitaryProdBlockSuc
   · simpa using congrFun (congrFun h' i.succ) j.succ
 
 variable (α m) in
-/-- The **block-diagonal embedding** `B ↦ diag(1, B)` of `unitary (Matrix (Fin m) (Fin m) α)` in
-`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)`: the identity scalar occupies the corner indexed
-by `0`, and `B` the indices `Fin.succ`. -/
+/-- The *block-diagonal embedding* $`B \mapsto \operatorname{diag}(1, B)` of
+{lean}`unitary (Matrix (Fin m) (Fin m) α)` in
+{lean}`unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)`: the identity scalar occupies the corner
+indexed by $`0`, and $`B` the indices {name}`Fin.succ`. -/
 def unitaryOneBlockSucc :
     unitary (Matrix (Fin m) (Fin m) α) →* unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α) :=
   (unitaryProdBlockSucc α m).comp
     (MonoidHom.inr (unitary α) (unitary (Matrix (Fin m) (Fin m) α)))
 
-/-- `Matrix.unitaryOneBlockSucc` is `Matrix.unitaryProdBlockSucc` with corner `1`. -/
+/-- {name}`Matrix.unitaryOneBlockSucc` is {name}`Matrix.unitaryProdBlockSucc` with corner $`1`. -/
 theorem unitaryOneBlockSucc_eq_unitaryProdBlockSucc (B : unitary (Matrix (Fin m) (Fin m) α)) :
     unitaryOneBlockSucc α m B = unitaryProdBlockSucc α m (1, B) :=
   (rfl)
 
-/-- The block-diagonal embedding `Matrix.unitaryOneBlockSucc` sends `B` to `diag(1, B)`. -/
+/-- The block-diagonal embedding {name}`Matrix.unitaryOneBlockSucc` sends {lean}`B` to
+$`\operatorname{diag}(1, B)`. -/
 theorem coe_unitaryOneBlockSucc (B : unitary (Matrix (Fin m) (Fin m) α)) :
     (unitaryOneBlockSucc α m B : Matrix (Fin (m + 1)) (Fin (m + 1)) α) = cornerBlockSucc 1 B.val :=
   (rfl)
@@ -166,21 +182,21 @@ theorem unitaryOneBlockSucc_apply_succ_succ (B : unitary (Matrix (Fin m) (Fin m)
     (i j : Fin m) : (unitaryOneBlockSucc α m B).val i.succ j.succ = B.val i j :=
   cornerBlockSucc_succ_succ 1 B.val i j
 
-/-- Column `0` of the block-diagonal unitary matrix `diag(1, B)` is `e₀`. -/
+/-- Column $`0` of the block-diagonal unitary matrix $`\operatorname{diag}(1, B)` is $`e_0`. -/
 @[simp]
 theorem col_unitaryOneBlockSucc_zero (B : unitary (Matrix (Fin m) (Fin m) α)) :
     (unitaryOneBlockSucc α m B).val.col 0 = Pi.single 0 1 := by
   ext p
   refine Fin.cases ?_ (fun i ↦ ?_) p <;> simp [Fin.succ_ne_zero]
 
-/-- The block-diagonal embedding `B ↦ diag(1, B)` is injective. -/
+/-- The block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)` is injective. -/
 theorem unitaryOneBlockSucc_injective : Function.Injective (unitaryOneBlockSucc α m) :=
   (unitaryProdBlockSucc_injective (α := α) (m := m)).comp fun _ _ h ↦ (Prod.mk.inj h).2
 
-/-- **The block-diagonal unitary matrices `diag(1, B)` are those whose column `0` is `e₀`**: over
-any star semiring, a unitary matrix of size `m + 1` lies in the image of
-`unitary (Matrix (Fin m) (Fin m) α)` exactly when its `(0, 0)` entry is `1` and its entries below
-the corner in column `0` vanish. -/
+/-- *The block-diagonal unitary matrices $`\operatorname{diag}(1, B)` are those whose column $`0` is
+$`e_0`*: over any star semiring, a unitary matrix of size $`m + 1` lies in the image of
+{lean}`unitary (Matrix (Fin m) (Fin m) α)` exactly when its $`(0, 0)` entry is $`1` and its entries
+below the corner in column $`0` vanish. -/
 theorem mem_range_unitaryOneBlockSucc_iff_apply
     {A : unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)} :
     A ∈ (unitaryOneBlockSucc α m).range ↔ A.val 0 0 = 1 ∧ ∀ i : Fin m, A.val i.succ 0 = 0 := by
@@ -200,9 +216,9 @@ theorem mem_range_unitaryOneBlockSucc_iff_apply
     (cornerBlockSucc_mem_unitary_iff.1 (hAB ▸ A.property)).2
   exact ⟨⟨B, hB⟩, Subtype.ext hAB.symm⟩
 
-/-- **The block-diagonal unitary matrices `diag(1, B)` are the stabilizer of `e₀`**: over any star
-semiring, a unitary matrix of size `m + 1` lies in the image of
-`unitary (Matrix (Fin m) (Fin m) α)` exactly when it fixes `e₀`. -/
+/-- *The block-diagonal unitary matrices $`\operatorname{diag}(1, B)` are the stabilizer of $`e_0`*:
+over any star semiring, a unitary matrix of size $`m + 1` lies in the image of
+{lean}`unitary (Matrix (Fin m) (Fin m) α)` exactly when it fixes $`e_0`. -/
 theorem mem_range_unitaryOneBlockSucc_iff
     {A : unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)} :
     A ∈ (unitaryOneBlockSucc α m).range ↔ A.val *ᵥ Pi.single 0 1 = Pi.single 0 1 := by
@@ -215,10 +231,10 @@ section DivisionRing
 
 variable [DivisionRing α] [StarRing α]
 
-/-- **The block-diagonal unitary matrices `diag(c, B)` are those whose first column is a multiple
-of `e₀`**: over a division ring, a unitary matrix of size `m + 1` lies in the image of
-`unitary α × unitary (Matrix (Fin m) (Fin m) α)` exactly when its entries below the corner in the
-column `0` vanish. -/
+/-- *The block-diagonal unitary matrices $`\operatorname{diag}(c, B)` are those whose first column
+is a multiple of $`e_0`*: over a division ring, a unitary matrix of size $`m + 1` lies in the image
+of {lean}`unitary α × unitary (Matrix (Fin m) (Fin m) α)` exactly when its entries below the corner
+in the column $`0` vanish. -/
 theorem mem_range_unitaryProdBlockSucc_iff {A : unitary (Matrix (Fin (m + 1)) (Fin (m + 1)) α)} :
     A ∈ (unitaryProdBlockSucc α m).range ↔ ∀ i : Fin m, A.val i.succ 0 = 0 := by
   refine ⟨?_, fun hA ↦ ?_⟩

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Data.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Positive and negative parts of identity-matrix entries
 
@@ -22,8 +24,8 @@ namespace Matrix
 
 variable {n α : Type*} [DecidableEq n] [Ring α] [LinearOrder α] [IsOrderedRing α]
 
-/-- Entrywise, the positive part of column `k` of the identity matrix is the standard basis
-vector `e_k`. -/
+/-- Entrywise, the positive part of column {lean}`k` of the identity matrix is the standard basis
+vector $`e_k`. -/
 @[simp]
 theorem posPart_one_apply (i k : n) : ((1 : Matrix n n α) i k)⁺ = (Pi.single k 1 : n → α) i := by
   rw [posPart_eq_self.mpr (by rw [Matrix.one_apply]; split_ifs <;> simp), Matrix.one_apply,

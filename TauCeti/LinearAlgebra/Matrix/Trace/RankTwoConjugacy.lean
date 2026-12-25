@@ -13,62 +13,67 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Conjugacy
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.RingTheory.LocalRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of rank-two matrix realizations with the same trace
 
-Let `S` be a ring with an idempotent `e`, and let `ρ, ρ' : S → M₂(B)` be ring maps to `2 × 2`
-matrices over a commutative ring `B` with the same trace, `tr ρ(u) = tr ρ'(u)`. Suppose
-`tr ρ(e) = 1` and that the *off-diagonal pairing* `tr ρ(e y₀ (1 - e) z₀)` is a unit for some
-`y₀, z₀`. When `ρ(e) = diag(1, 0)`, the pairing values are the products `b(y) c(z)` of the upper
-right entry of `ρ(y)` and the lower left entry of `ρ(z)`. Over a local ring `B` some pairing
-value is a unit exactly when some such product is nonzero in the residue field, that is, when the
-reduction of `ρ` is not triangular in this basis; this is the residual absolute irreducibility
-hypothesis of Carayol's theorem in the presence of an idempotent of trace one. This file proves,
-over a local ring `B`:
+Let $`S` be a ring with an idempotent $`e`, and let $`\rho, \rho' : S \to M_2(B)` be ring maps to
+$`2 \times 2` matrices over a commutative ring $`B` with the same trace,
+$`tr \rho(u) = tr \rho'(u)`. Suppose $`tr \rho(e) = 1` and that the _off-diagonal pairing_
+$`tr \rho(e y_0 (1 - e) z_0)` is a unit for some $`y_0, z_0`. When
+$`\rho(e) = \operatorname{diag}(1, 0)`, the pairing values are the products $`b(y) c(z)` of the
+upper right entry of $`\rho(y)` and the lower left entry of $`\rho(z)`. Over a local ring $`B` some
+pairing value is a unit exactly when some such product is nonzero in the residue field, that is,
+when the reduction of $`\rho` is not triangular in this basis; this is the residual absolute
+irreducibility hypothesis of Carayol's theorem in the presence of an idempotent of trace one. This
+file proves, over a local ring $`B`:
 
-* `ρ'` is conjugate to `ρ` by an invertible matrix
-  (`Matrix.exists_innerAut_eq_of_trace_eq`);
-* every matrix commuting with the image of `ρ` is scalar
-  (`Matrix.mem_range_scalar_of_forall_commute`);
-* if `ρ` and `ρ'` moreover agree modulo an ideal `I`, the conjugating matrix can be taken to be
-  congruent to `1` modulo `I` (`Matrix.exists_innerAut_eq_of_trace_eq_of_map_eq`): `ρ` and `ρ'`
-  are *strictly equivalent*;
-* every ring map `S → M₂(B ⧸ I)` with the trace of `ρ` modulo `I` is the reduction of a conjugate
-  of `ρ` (`Matrix.exists_map_innerAut_eq_of_trace_eq`).
+* $`\rho'` is conjugate to $`\rho` by an invertible matrix
+  ({forward}`Matrix.exists_innerAut_eq_of_trace_eq`);
+* every matrix commuting with the image of $`\rho` is scalar
+  ({forward}`Matrix.mem_range_scalar_of_forall_commute`);
+* if $`\rho` and $`\rho'` moreover agree modulo an ideal $`I`, the conjugating matrix can be taken
+  to be congruent to $`1` modulo $`I` ({forward}`Matrix.exists_innerAut_eq_of_trace_eq_of_map_eq`):
+  $`\rho` and $`\rho'` are _strictly equivalent_;
+* every ring map $`S \to M_2(B / I)` with the trace of $`\rho` modulo $`I` is the reduction of a
+  conjugate of $`\rho` ({forward}`Matrix.exists_map_innerAut_eq_of_trace_eq`).
 
 The last two statements say that, at such a point, deformations of a residual realization and
 deformations of its trace agree: a lift of the trace determines a lift of the realization, unique
 up to strict equivalence. This is the matrix side of the comparison between pseudodeformation and
-deformation rings at an absolutely irreducible point; with `2` invertible, the idempotent
-`e = (1 + c) / 2` of an odd involution `c` supplies the hypothesis on `e`.
+deformation rings at an absolutely irreducible point; with $`2` invertible, the idempotent
+$`e = (1 + c) / 2` of an odd involution $`c` supplies the hypothesis on $`e`.
 
-The proof normalizes: over a local ring an idempotent of trace one is conjugate to `diag(1, 0)`
-(`Matrix.exists_semiconjBy_of_isIdempotentElem_of_trace_eq_one`), and a diagonal conjugation then
-makes the upper right entry of `ρ(y₀)` equal to `1`. A ring map so normalized is determined by its
-trace (`Matrix.apply_eq_of_trace_eq_of_apply_eq`), because its entries are the trace coordinates
-`tr ρ(e u)`, `tr ρ((1 - e) u)`, `tr ρ(e u (1 - e) z₀) / tr ρ(e y₀ (1 - e) z₀)` and
-`tr ρ(e y₀ (1 - e) u)`.
+The proof normalizes: over a local ring an idempotent of trace one is conjugate to
+$`\operatorname{diag}(1, 0)` ({name}`Matrix.exists_semiconjBy_of_isIdempotentElem_of_trace_eq_one`),
+and a diagonal conjugation then makes the upper right entry of $`\rho(y_0)` equal to $`1`. A ring
+map so normalized is determined by its trace ({forward}`Matrix.apply_eq_of_trace_eq_of_apply_eq`),
+because its entries are the trace coordinates $`tr \rho(e u)`, $`tr \rho((1 - e) u)`,
+$`tr \rho(e u (1 - e) z_0) / tr \rho(e y_0 (1 - e) z_0)` and $`tr \rho(e y_0 (1 - e) u)`.
 
 ## Main results
 
-* `Matrix.apply_eq_of_trace_eq_of_apply_eq`: normalized ring maps with the same trace are equal.
-* `Matrix.exists_innerAut_apply_eq`: over a local ring, the normalization exists.
-* `Matrix.exists_innerAut_eq_of_trace_eq`: ring maps with the same trace are conjugate.
-* `Matrix.mem_range_scalar_of_forall_commute`: their commutant consists of scalars.
-* `Matrix.exists_innerAut_eq_of_trace_eq_of_map_eq`: congruent ring maps with the same trace are
-  conjugate by a matrix congruent to `1`.
-* `Matrix.exists_map_innerAut_eq_of_trace_eq`: realizations of the reduced trace lift.
+* {forward}`Matrix.apply_eq_of_trace_eq_of_apply_eq`: normalized ring maps with the same trace are
+  equal.
+* {forward}`Matrix.exists_innerAut_apply_eq`: over a local ring, the normalization exists.
+* {forward}`Matrix.exists_innerAut_eq_of_trace_eq`: ring maps with the same trace are conjugate.
+* {forward}`Matrix.mem_range_scalar_of_forall_commute`: their commutant consists of scalars.
+* {forward}`Matrix.exists_innerAut_eq_of_trace_eq_of_map_eq`: congruent ring maps with the same
+  trace are conjugate by a matrix congruent to $`1`.
+* {forward}`Matrix.exists_map_innerAut_eq_of_trace_eq`: realizations of the reduced trace lift.
 
 ## References
 
 * H. Carayol, *Formes modulaires et représentations galoisiennes à valeurs dans un anneau local
-  complet*, in *p-adic monodromy and the Birch and Swinnerton-Dyer conjecture*, Contemp. Math.
+  complet*, in _p-adic monodromy and the Birch and Swinnerton-Dyer conjecture_, Contemp. Math.
   165 (1994), 213–237, Théorème 1 (representations over a local ring with the same trace and
   absolutely irreducible reduction are conjugate).
-* J. Bellaïche, G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche, G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), §1.3.
-* L. Pan, *The Fontaine–Mazur conjecture in the residually reducible case*, J. Amer. Math. Soc. 35
+* L. Pan, _The Fontaine–Mazur conjecture in the residually reducible case_, J. Amer. Math. Soc. 35
   (2022), §§2.1.3–2.1.6.
 -/
 
@@ -81,9 +86,10 @@ namespace Matrix
 variable {B S F : Type*} [CommRing B] [Ring S] [FunLike F S (Matrix (Fin 2) (Fin 2) B)]
   [RingHomClass F S (Matrix (Fin 2) (Fin 2) B)] {e y₀ z₀ : S}
 
-/-- **Normalized realizations are determined by their trace.** Two ring maps `ρ, ρ' : S → M₂(B)`
-with the same trace, both sending `e` to `diag(1, 0)` and both with upper right entry `1` at `y₀`,
-are equal, provided the pairing value `tr ρ(e y₀ (1 - e) z₀)` is a unit. -/
+/-- *Normalized realizations are determined by their trace.* Two ring maps
+$`\rho, \rho' : S \to M_2(B)` with the same trace, both sending {lean}`e` to
+$`\operatorname{diag}(1, 0)` and both with upper right entry $`1` at {lean}`y₀`, are equal, provided
+the pairing value $`tr \rho(e y_0 (1 - e) z_0)` is a unit. -/
 theorem apply_eq_of_trace_eq_of_apply_eq (ρ ρ' : F) (htr : ∀ u, (ρ' u).trace = (ρ u).trace)
     (hρe : ρ e = !![1, 0; 0, 0]) (hρ'e : ρ' e = !![1, 0; 0, 0]) (hρ₀ : ρ y₀ 0 1 = 1)
     (hρ'₀ : ρ' y₀ 0 1 = 1) (hu : IsUnit (ρ (e * y₀ * (1 - e) * z₀)).trace) (u : S) :
@@ -102,14 +108,14 @@ theorem apply_eq_of_trace_eq_of_apply_eq (ρ ρ' : F) (htr : ∀ u, (ρ' u).trac
   have h₀₁ : ρ' u 0 1 = ρ u 0 1 := hu.mul_left_injective (by simpa [h₁₀] using hx u z₀)
   rw [eta_fin_two (ρ' u), eta_fin_two (ρ u), h₀₀, h₀₁, h₁₀, h₁₁]
 
-/-- The conjugate `u ↦ g ρ(u) g⁻¹` of a ring map, as a ring map. -/
+/-- The conjugate $`u \mapsto g \rho(u) g^{-1}` of a ring map, as a ring map. -/
 private noncomputable def conj (g : GL (Fin 2) B) (ρ : F) : S →+* Matrix (Fin 2) (Fin 2) B :=
   (innerAut g).toRingHom.comp (ρ : S →+* _)
 
 private lemma conj_apply (g : GL (Fin 2) B) (ρ : F) (u : S) : conj g ρ u = innerAut g (ρ u) :=
   (rfl)
 
-/-- The reduction `u ↦ ρ(u) mod I` of a ring map, as a ring map to `M₂(B ⧸ I)`. -/
+/-- The reduction $`u \mapsto \rho(u) \bmod I` of a ring map, as a ring map to $`M_2(B / I)`. -/
 private noncomputable def reduce (I : Ideal B) (ρ : F) : S →+* Matrix (Fin 2) (Fin 2) (B ⧸ I) :=
   (Ideal.Quotient.mk I).mapMatrix.comp (ρ : S →+* _)
 
@@ -123,9 +129,10 @@ private lemma trace_reduce (I : Ideal B) (ρ : F) (u : S) :
 
 variable [IsLocalRing B]
 
-/-- **Normalizing a realization.** Over a local ring `B`, if `e` is an idempotent with
-`tr ρ(e) = 1` and the pairing value `tr ρ(e y₀ (1 - e) z₀)` is a unit, then some conjugate of
-`ρ : S → M₂(B)` sends `e` to `diag(1, 0)` and has upper right entry `1` at `y₀`. -/
+/-- *Normalizing a realization.* Over a local ring {lean}`B`, if {lean}`e` is an idempotent with
+$`tr \rho(e) = 1` and the pairing value $`tr \rho(e y_0 (1 - e) z_0)` is a unit, then some conjugate
+of $`\rho : S \to M_2(B)` sends {lean}`e` to $`\operatorname{diag}(1, 0)` and has upper right entry
+$`1` at {lean}`y₀`. -/
 theorem exists_innerAut_apply_eq (ρ : F) (he : IsIdempotentElem e) (he1 : (ρ e).trace = 1)
     (hu : IsUnit (ρ (e * y₀ * (1 - e) * z₀)).trace) :
     ∃ g : GL (Fin 2) B, innerAut g (ρ e) = !![1, 0; 0, 0] ∧ innerAut g (ρ y₀) 0 1 = 1 := by
@@ -147,10 +154,10 @@ theorem exists_innerAut_apply_eq (ρ : F) (he : IsIdempotentElem e) (he1 : (ρ e
   · rw [map_mul, AlgEquiv.mul_apply, innerAut_apply, TauCeti.coe_diagGL_mul_mul_inv_apply, ← hs]
     simp
 
-/-- **Conjugacy of realizations with the same trace.** Over a local ring `B`, let
-`ρ, ρ' : S → M₂(B)` be ring maps with the same trace, `e` an idempotent with `tr ρ(e) = 1`, and
-suppose the pairing value `tr ρ(e y₀ (1 - e) z₀)` is a unit. Then `ρ'` is conjugate to `ρ` by an
-invertible matrix. -/
+/-- *Conjugacy of realizations with the same trace.* Over a local ring {lean}`B`, let
+$`\rho, \rho' : S \to M_2(B)` be ring maps with the same trace, {lean}`e` an idempotent with
+$`tr \rho(e) = 1`, and suppose the pairing value $`tr \rho(e y_0 (1 - e) z_0)` is a unit. Then
+{lean}`ρ'` is conjugate to {lean}`ρ` by an invertible matrix. -/
 theorem exists_innerAut_eq_of_trace_eq (ρ ρ' : F) (htr : ∀ u, (ρ' u).trace = (ρ u).trace)
     (he : IsIdempotentElem e) (he1 : (ρ e).trace = 1)
     (hu : IsUnit (ρ (e * y₀ * (1 - e) * z₀)).trace) :
@@ -166,9 +173,9 @@ theorem exists_innerAut_eq_of_trace_eq (ρ ρ' : F) (htr : ∀ u, (ρ' u).trace 
   have hu' : innerAut g' (ρ' u) = innerAut g (ρ u) := by simpa only [conj_apply] using h u
   rw [map_mul, AlgEquiv.mul_apply, ← hu', innerAut_inv_apply_innerAut]
 
-/-- **The commutant of a realization is scalar.** Over a local ring `B`, if `e` is an idempotent
-with `tr ρ(e) = 1` and the pairing value `tr ρ(e y₀ (1 - e) z₀)` is a unit, then every matrix
-commuting with the image of `ρ : S → M₂(B)` is scalar. -/
+/-- *The commutant of a realization is scalar.* Over a local ring {lean}`B`, if {lean}`e` is an
+idempotent with $`tr \rho(e) = 1` and the pairing value $`tr \rho(e y_0 (1 - e) z_0)` is a unit,
+then every matrix commuting with the image of $`\rho : S \to M_2(B)` is scalar. -/
 theorem mem_range_scalar_of_forall_commute (ρ : F) (he : IsIdempotentElem e)
     (he1 : (ρ e).trace = 1) (hu : IsUnit (ρ (e * y₀ * (1 - e) * z₀)).trace)
     {M : Matrix (Fin 2) (Fin 2) B} (hM : ∀ u, Commute M (ρ u)) :
@@ -201,10 +208,11 @@ theorem mem_range_scalar_of_forall_commute (ρ : F) (he : IsIdempotentElem e)
           Units.mul_inv_cancel_right]
     _ = M := innerAut_inv_apply_innerAut g M
 
-/-- **Strict equivalence of congruent realizations.** Over a local ring `B`, let
-`ρ, ρ' : S → M₂(B)` be ring maps with the same trace that agree modulo an ideal `I`, let `e` be an
-idempotent with `tr ρ(e) = 1`, and suppose the pairing value `tr ρ(e y₀ (1 - e) z₀)` is a unit.
-Then `ρ'` is conjugate to `ρ` by an invertible matrix congruent to `1` modulo `I`. -/
+/-- *Strict equivalence of congruent realizations.* Over a local ring {lean}`B`, let
+$`\rho, \rho' : S \to M_2(B)` be ring maps with the same trace that agree modulo an ideal {lean}`I`,
+let {lean}`e` be an idempotent with $`tr \rho(e) = 1`, and suppose the pairing value
+$`tr \rho(e y_0 (1 - e) z_0)` is a unit. Then {lean}`ρ'` is conjugate to {lean}`ρ` by an invertible
+matrix congruent to $`1` modulo {lean}`I`. -/
 theorem exists_innerAut_eq_of_trace_eq_of_map_eq (I : Ideal B) (ρ ρ' : F)
     (htr : ∀ u, (ρ' u).trace = (ρ u).trace)
     (hI : ∀ u, (ρ' u).map (Ideal.Quotient.mk I) = (ρ u).map (Ideal.Quotient.mk I))
@@ -243,10 +251,10 @@ theorem exists_innerAut_eq_of_trace_eq_of_map_eq (I : Ideal B) (ρ ρ' : F)
   · rw [map_mul, map_inv, innerAut_scalar, inv_one, mul_one]
     exact hg u
 
-/-- **Realizations of a reduced trace lift.** Over a local ring `B`, let `ρ : S → M₂(B)` be a ring
-map, `e` an idempotent with `tr ρ(e) = 1`, and suppose the pairing value `tr ρ(e y₀ (1 - e) z₀)`
-is a unit. Then every ring map `ρbar : S → M₂(B ⧸ I)` whose trace is the reduction of the trace of
-`ρ` is the reduction of a conjugate of `ρ`. -/
+/-- *Realizations of a reduced trace lift.* Over a local ring {lean}`B`, let $`\rho : S \to M_2(B)`
+be a ring map, {lean}`e` an idempotent with $`tr \rho(e) = 1`, and suppose the pairing value
+$`tr \rho(e y_0 (1 - e) z_0)` is a unit. Then every ring map $`\bar\rho : S \to M_2(B / I)` whose
+trace is the reduction of the trace of {lean}`ρ` is the reduction of a conjugate of {lean}`ρ`. -/
 theorem exists_map_innerAut_eq_of_trace_eq (I : Ideal B) (ρ : F) {F' : Type*}
     [FunLike F' S (Matrix (Fin 2) (Fin 2) (B ⧸ I))]
     [RingHomClass F' S (Matrix (Fin 2) (Fin 2) (B ⧸ I))] (ρbar : F')

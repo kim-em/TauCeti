@@ -7,26 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Scalar matrices and the two standard transvections
 
-`Matrix.mem_range_scalar_of_commute_transvection_and_transpose_fin_two` identifies scalar
+{forward}`Matrix.mem_range_scalar_of_commute_transvection_and_transpose_fin_two` identifies scalar
 matrices among those commuting with the standard upper transvection and its transpose, using
-Mathlib’s `Matrix.mem_range_scalar_of_commute_single`.
-`Matrix.eq_zero_of_trace_eq_zero_of_commute_transvection_and_transpose_fin_two` gives the
-trace-zero vanishing when multiplication by `2` is injective.
+Mathlib’s {name}`Matrix.mem_range_scalar_of_commute_single`.
+{forward}`Matrix.eq_zero_of_trace_eq_zero_of_commute_transvection_and_transpose_fin_two` gives the
+trace-zero vanishing when multiplication by $`2` is injective.
 
 A matrix fixed by conjugation by either transvection commutes with it; thus a trace-zero matrix
 fixed by the adjoint action of SL₂ satisfies both commutation hypotheses. For the invariant
-vanishing over `𝔽₅`, see the proof of Lemma 3.3 in CaptainSude,
-*Every elliptic curve over a CM number field is modular* (v1.0.0, 2026).
+vanishing over $`\mathbb{F}_5`, see the proof of Lemma 3.3 in CaptainSude,
+_Every elliptic curve over a CM number field is modular_ (v1.0.0, 2026).
 -/
 
 public section
 
 namespace Matrix
 
-/-- A `2 × 2` matrix commuting with the standard upper transvection and its transpose is scalar. -/
+/-- A $`2 \times 2` matrix commuting with the standard upper transvection and its transpose is
+scalar. -/
 theorem mem_range_scalar_of_commute_transvection_and_transpose_fin_two
     {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R)
     (hu : Commute M (transvection 0 1 1))
@@ -42,8 +46,8 @@ theorem mem_range_scalar_of_commute_transvection_and_transpose_fin_two
     and_true]
   exact ⟨fun _ => huSingle, fun _ => hlSingle⟩
 
-/-- A trace-zero `2 × 2` matrix commuting with the standard upper transvection and its transpose
-is zero if multiplication by `2` is injective on the coefficient ring. -/
+/-- A trace-zero $`2 \times 2` matrix commuting with the standard upper transvection and its
+transpose is zero if multiplication by $`2` is injective on the coefficient ring. -/
 theorem eq_zero_of_trace_eq_zero_of_commute_transvection_and_transpose_fin_two
     {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R)
     (h₂ : IsLeftRegular (2 : R)) (htrace : M.trace = 0)

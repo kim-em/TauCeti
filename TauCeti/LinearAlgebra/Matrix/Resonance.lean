@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral resonances of matrix intertwiners
 
-A nonzero intertwiner between a scalar multiple of the source and the target exists exactly
-when their spectra meet (`Matrix.exists_ne_zero_smul_mul_eq_mul_iff`), and the signed scaled
-Sylvester operator `X ↦ c • (X * B) - A * X` is bijective exactly when no scaled eigenvalue of
-`B` lies in the spectrum of `A` (`Matrix.bijective_neg_sylvesterMap_smul_iff`). For a dilation of
-infinite order, invertibility of the source restricts the integer powers at which this can occur to
-a finite set. This bounds the degrees of horizontal maps between constant difference systems.
+A nonzero intertwiner between a scalar multiple of the source and the target exists exactly when
+their spectra meet ({forward}`Matrix.exists_ne_zero_smul_mul_eq_mul_iff`), and the signed scaled
+Sylvester operator $`X \mapsto c \cdot (X \cdot B) - A \cdot X` is bijective exactly when no scaled
+eigenvalue of $`B` lies in the spectrum of $`A`
+({forward}`Matrix.bijective_neg_sylvesterMap_smul_iff`). For a dilation of infinite order,
+invertibility of the source restricts the integer powers at which this can occur to a finite set.
+This bounds the degrees of horizontal maps between constant difference systems.
 
-Over an algebraically closed normed field, if every eigenvalue of `C` lies in the annulus
-`‖q‖ < ‖a‖ ≤ 1`, then no
-positive power of `q` is resonant for `C`. The operators `X ↦ q ^ m • (X * C) - C * X` with
-`m > 0` are bijective (`Matrix.bijective_smul_mul_sub_mul_of_spectrum_norm_mem_Ioc`).
+Over an algebraically closed normed field, if every eigenvalue of $`C` lies in the annulus
+$`\|q\| < \|a\| \le 1`, then no positive power of $`q` is resonant for $`C`. The operators
+$`X \mapsto q^m \cdot (X \cdot C) - C \cdot X` with $`m > 0` are bijective
+({forward}`Matrix.bijective_smul_mul_sub_mul_of_spectrum_norm_mem_Ioc`).
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. Éc. Norm. Sup.
-  **36** (2003), 925–968, Lemma 2.1.3.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. Éc. Norm. Sup.
+  *36* (2003), 925–968, Lemma 2.1.3.2.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace Matrix
 
 variable {K m n : Type*} [Field K] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- Over an algebraically closed field, the equation `c • (X * A) = B * X` admits a nonzero
-solution exactly when a source eigenvalue scaled by `c` is a target eigenvalue. -/
+/-- Over an algebraically closed field, the equation $`c \cdot (X \cdot A) = B \cdot X` admits a
+nonzero solution exactly when a source eigenvalue scaled by {lean}`c` is a target eigenvalue. -/
 theorem exists_ne_zero_smul_mul_eq_mul_iff [IsAlgClosed K] (c : Kˣ)
     (A : Matrix n n K) (B : Matrix m m K) :
     (∃ X : Matrix m n K, X ≠ 0 ∧ (c : K) • (X * A) = B * X) ↔
@@ -67,8 +71,9 @@ theorem exists_ne_zero_smul_mul_eq_mul_iff [IsAlgClosed K] (c : Kˣ)
   simp only [hkernel, and_comm]
 
 /-- Over an algebraically closed field, the scaled signed Sylvester operator
-`X ↦ c • (X * B) - A * X` (that is, `-Matrix.sylvesterMap A ((c : K) • B)`) is bijective if and
-only if no eigenvalue of `B` scaled by `c` is an eigenvalue of `A`. -/
+$`X \mapsto c \cdot (X \cdot B) - A \cdot X` (that is, {lean}`-Matrix.sylvesterMap A ((c : K) • B)`)
+is bijective if and only if no eigenvalue of {lean}`B` scaled by {lean}`c` is an eigenvalue of
+{lean}`A`. -/
 theorem bijective_neg_sylvesterMap_smul_iff [IsAlgClosed K] (c : Kˣ)
     (A : Matrix m m K) (B : Matrix n n K) :
     Function.Bijective (-sylvesterMap A ((c : K) • B)) ↔
@@ -111,8 +116,8 @@ namespace Matrix
 
 variable {K ι : Type*} [NormedField K] [IsAlgClosed K] [Fintype ι] [DecidableEq ι]
 
-/-- If every eigenvalue of `C` lies in the annulus `‖q‖ < ‖a‖ ≤ 1`, then the operator
-`X ↦ q ^ m • (X * C) - C * X` is bijective for every `m > 0`. -/
+/-- If every eigenvalue of {lean}`C` lies in the annulus $`\|q\| < \|a\| \le 1`, then the operator
+$`X \mapsto q^m \cdot (X \cdot C) - C \cdot X` is bijective for every $`m > 0`. -/
 theorem bijective_smul_mul_sub_mul_of_spectrum_norm_mem_Ioc {q : Kˣ} {C : Matrix ι ι K}
     (hC : ∀ a ∈ spectrum K C, ‖a‖ ∈ Set.Ioc ‖(q : K)‖ 1)
     {m : ℕ} (hm : 0 < m) :

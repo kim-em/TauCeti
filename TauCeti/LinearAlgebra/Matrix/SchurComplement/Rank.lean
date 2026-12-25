@@ -7,27 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Rank.Block
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank of generalized Schur complements
 
-Let `M = [[A, B], [C, D]]` be a block matrix with `A U = B` and `L A = C`, for instance
-`U = G B` and `L = C G` for a generalized inverse `G` of `A` (`A G A = A`) when the columns of
-`B` lie in the column space of `A` and the rows of `C` in the row space of `A`. Over a
-commutative domain, Guttman's rank formula `rank M = rank A + rank (D - C U)` holds. The row
-index `m` of `A` and the column indices `p` and `q` are finite; the row index `n` of `C` and `D`
-need not be finite.
+Let $`M = [[A, B], [C, D]]` be a block matrix with $`A U = B` and $`L A = C`, for instance
+$`U = G B` and $`L = C G` for a generalized inverse $`G` of $`A` ($`A G A = A`) when the columns of
+$`B` lie in the column space of $`A` and the rows of $`C` in the row space of $`A`. Over a
+commutative domain, Guttman's rank formula
+$`\operatorname{rank} M = \operatorname{rank} A + \operatorname{rank}(D - C(U))` holds. The row
+index $`m` of $`A` and the column indices $`p` and $`q` are finite; the row index $`n` of $`C` and
+$`D` need not be finite.
 
 ## Main statements
 
-* `Matrix.rank_fromBlocks_eq_add_rank_sub_of_mul_eq`: Guttman's rank formula with the block
-  equations `A U = B` and `L A = C`.
-* `Matrix.rank_fromBlocks_eq_add_rank_sub`: Guttman's rank formula with `A G B = B` and
-  `C G A = C`.
+* {forward}`Matrix.rank_fromBlocks_eq_add_rank_sub_of_mul_eq`: Guttman's rank formula with the block
+  equations $`A U = B` and $`L A = C`.
+* {forward}`Matrix.rank_fromBlocks_eq_add_rank_sub`: Guttman's rank formula with $`A G B = B` and
+  $`C G A = C`.
 
 ## References
 
-* G. P. H. Styan, *Schur complements and linear statistical models*, Proceedings of the First
+* G. P. H. Styan, _Schur complements and linear statistical models_, Proceedings of the First
   International Tampere Seminar on Linear Statistical Models and their Applications (1983),
   University of Tampere (1985), 37–75: (1.4)–(1.5) and (1.43)–(1.46).
 -/
@@ -38,9 +42,10 @@ namespace Matrix
 
 variable {m n p q R : Type*} [CommRing R] [IsDomain R] [Fintype m] [Fintype p] [Finite q]
 
-/-- **Guttman's rank formula for generalized Schur complements**, with the block equations.
-Over a commutative domain, if `A U = B` and `L A = C`, then the rank of `[[A, B], [C, D]]` is
-`rank A + rank (D - C U)`. The indices `m`, `p` and `q` are finite; `n` need not be finite. -/
+/-- *Guttman's rank formula for generalized Schur complements*, with the block equations. Over a
+commutative domain, if $`A U = B` and $`L A = C`, then the rank of $`[[A, B], [C, D]]` is
+$`\operatorname{rank} A + \operatorname{rank}(D - C(U))`. The indices {lean}`m`, {lean}`p` and
+{lean}`q` are finite; {lean}`n` need not be finite. -/
 theorem rank_fromBlocks_eq_add_rank_sub_of_mul_eq (A : Matrix m p R) {B : Matrix m q R}
     {C : Matrix n p R} {D : Matrix n q R} {L : Matrix n m R} {U : Matrix p q R}
     (hU : A * U = B) (hL : L * A = C) :
@@ -51,10 +56,11 @@ theorem rank_fromBlocks_eq_add_rank_sub_of_mul_eq (A : Matrix m p R) {B : Matrix
     rank_mul_eq_left_of_isUnit_det _ _ (by simp [det_fromBlocks_zero₂₁]),
     rank_fromBlocks_zero₁₂_of_mul_eq A _ hL]
 
-/-- **Guttman's rank formula for generalized Schur complements.** Over a commutative domain, if
-`A G B = B` and `C G A = C`, then the rank of `[[A, B], [C, D]]` is `rank A + rank (D - C G B)`.
-The indices `m`, `p` and `q` are finite; `n` need not be finite. For a square invertible `A` over
-a field and `G = A⁻¹` this is Guttman's formula for the Schur complement `D - C A⁻¹ B`. -/
+/-- *Guttman's rank formula for generalized Schur complements.* Over a commutative domain, if
+$`A G B = B` and $`C G A = C`, then the rank of $`[[A, B], [C, D]]` is
+$`\operatorname{rank} A + \operatorname{rank}(D - C(G, B))`. The indices {lean}`m`, {lean}`p` and
+{lean}`q` are finite; {lean}`n` need not be finite. For a square invertible {lean}`A` over a field
+and $`G = A^{-1}` this is Guttman's formula for the Schur complement $`D - C A^{-1} B`. -/
 theorem rank_fromBlocks_eq_add_rank_sub (A : Matrix m p R) {B : Matrix m q R}
     {C : Matrix n p R} {D : Matrix n q R} {G : Matrix p m R} (hB : A * G * B = B)
     (hC : C * G * A = C) :

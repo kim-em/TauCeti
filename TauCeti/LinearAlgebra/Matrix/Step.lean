@@ -6,54 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with at most one nonzero entry in each column
 
-A *step matrix* is a matrix each of whose columns is a scalar multiple of a coordinate vector:
-the `b`th column is `c b` times the `t b`th coordinate vector, for a target function `t` and a
-coefficient function `c`. Permutation matrices, diagonal matrices and the matrix units are step
+A _step matrix_ is a matrix each of whose columns is a scalar multiple of a coordinate vector:
+the $`b`th column is $`c(b)` times the $`t(b)`th coordinate vector, for a target function $`t` and a
+coefficient function $`c`. Permutation matrices, diagonal matrices and the matrix units are step
 matrices, and so is the matrix of any linear map that carries each vector of a basis to a
 multiple of a vector of another basis, a situation common in explicit representation theory.
 
-The property is columnwise, so the row and column index types are allowed to differ: a step
-matrix in `Matrix m n R` has target function `n → m`. The identity and the diagonal matrices are
-of course square.
+The property is columnwise, so the row and column index types are allowed to differ: a step matrix
+in {forward_lean}`Matrix m n R` has target function $`n \to m`. The identity and the diagonal
+matrices are of course square.
 
-This file records the property as `Matrix.IsStep` and the closure properties that make it useful
-for computation: a product of step matrices is the step matrix of the composed targets and the
-coefficients multiplied along the way, and entrywise application of a zero-preserving map
+This file records the property as {forward}`Matrix.IsStep` and the closure properties that make it
+useful for computation: a product of step matrices is the step matrix of the composed targets and
+the coefficients multiplied along the way, and entrywise application of a zero-preserving map
 preserves the property. Since each entry of such a product is a single product of table lookups
-rather than a sum over an index type, identities between explicitly tabulated step matrices
-reduce to finitely many entrywise identities that need no summation.
+rather than a sum over an index type, identities between explicitly tabulated step matrices reduce
+to finitely many entrywise identities that need no summation.
 
 The property is stated as the conjunction of the value at the target of each column and the
 vanishing of that column elsewhere, so that it needs no decidable equality on the rows; the
-entrywise description by a table lookup is recovered as `Matrix.isStep_iff` over rows that do
-have decidable equality.
+entrywise description by a table lookup is recovered as {forward}`Matrix.isStep_iff` over rows that
+do have decidable equality.
 
-The target of a column with coefficient zero is unconstrained, so the pair `(t, c)` is not
+The target of a column with coefficient zero is unconstrained, so the pair $`(t, c)` is not
 determined by the matrix; every statement below takes the witnessing pair as data.
 
 The step-matrix API is adapted from the formalization in
 [Tau Ceti PR #6711](https://github.com/TauCetiProject/TauCeti/pull/6711), the special isogeny
-of type `F₄` in characteristic two on matrices.
+of type $`F_4` in characteristic two on matrices.
 
 ## Main definitions
 
-* `Matrix.IsStep`: the property, witnessed by a target function and a coefficient function.
+* {forward}`Matrix.IsStep`: the property, witnessed by a target function and a coefficient function.
 
 ## Main results
 
-* `Matrix.IsStep.apply_target`, `Matrix.IsStep.apply_of_ne` and
-  `Matrix.isStep_of_apply_target_of_apply_of_ne`: the elimination and introduction forms through
-  which the definition is used; its body is not exposed.
-* `Matrix.isStep_iff`, `Matrix.isStep_of_apply` and `Matrix.IsStep.apply`: the entrywise table
-  lookup description, over rows with decidable equality.
-* `Matrix.IsStep.mul`: a product of step matrices is a step matrix.
-* `Matrix.IsStep.mul_right_apply`: right multiplication selects and rescales a column.
-* `Matrix.isStep_one`, `Matrix.isStep_diagonal`: the identity and the diagonal matrices.
-* `Matrix.IsStep.map`: entrywise application of a zero-preserving map.
+* {forward}`Matrix.IsStep.apply_target`, {forward}`Matrix.IsStep.apply_of_ne` and
+  {forward}`Matrix.isStep_of_apply_target_of_apply_of_ne`: the elimination and introduction forms
+  through which the definition is used; its body is not exposed.
+* {forward}`Matrix.isStep_iff`, {forward}`Matrix.isStep_of_apply` and
+  {forward}`Matrix.IsStep.apply`: the entrywise table lookup description, over rows with decidable
+  equality.
+* {forward}`Matrix.IsStep.mul`: a product of step matrices is a step matrix.
+* {forward}`Matrix.IsStep.mul_right_apply`: right multiplication selects and rescales a column.
+* {forward}`Matrix.isStep_one`, {forward}`Matrix.isStep_diagonal`: the identity and the diagonal
+  matrices.
+* {forward}`Matrix.IsStep.map`: entrywise application of a zero-preserving map.
 -/
 
 public section
@@ -62,8 +67,8 @@ namespace Matrix
 
 variable {l m n R S : Type*}
 
-/-- A matrix is a *step matrix* for a target function `t` and a coefficient function `c` when
-its `b`th column is `c b` times the `t b`th coordinate vector. -/
+/-- A matrix is a _step matrix_ for a target function {lean}`t` and a coefficient function {lean}`c`
+when its $`b`th column is $`c(b)` times the $`t(b)`th coordinate vector. -/
 def IsStep [Zero R] (M : Matrix m n R) (t : n → m) (c : n → R) : Prop :=
   (∀ b, M (t b) b = c b) ∧ ∀ a b, a ≠ t b → M a b = 0
 
@@ -79,7 +84,7 @@ theorem IsStep.apply_target (h : M.IsStep t c) (b : n) : M (t b) b = c b :=
 theorem IsStep.apply_of_ne (h : M.IsStep t c) {a : m} {b : n} (hab : a ≠ t b) : M a b = 0 :=
   h.2 a b hab
 
-/-- **The introduction form**: a matrix that takes the prescribed coefficient at the target of
+/-- *The introduction form*: a matrix that takes the prescribed coefficient at the target of
 each column and vanishes elsewhere in that column is a step matrix. -/
 theorem isStep_of_apply_target_of_apply_of_ne (ht : ∀ b, M (t b) b = c b)
     (h0 : ∀ a b, a ≠ t b → M a b = 0) : M.IsStep t c :=
@@ -87,7 +92,7 @@ theorem isStep_of_apply_target_of_apply_of_ne (ht : ∀ b, M (t b) b = c b)
 
 variable [DecidableEq m]
 
-/-- **The entrywise description of a step matrix** by a table lookup. -/
+/-- *The entrywise description of a step matrix* by a table lookup. -/
 theorem isStep_iff : M.IsStep t c ↔ ∀ a b, M a b = if a = t b then c b else 0 := by
   constructor
   · intro h a b
@@ -98,11 +103,11 @@ theorem isStep_iff : M.IsStep t c ↔ ∀ a b, M a b = if a = t b then c b else 
     exact isStep_of_apply_target_of_apply_of_ne (fun b => by simpa using h (t b) b)
       fun a b hab => by simpa [hab] using h a b
 
-/-- **The introduction form**: a matrix whose entries are the table lookups is a step matrix. -/
+/-- *The introduction form*: a matrix whose entries are the table lookups is a step matrix. -/
 theorem isStep_of_apply (h : ∀ a b, M a b = if a = t b then c b else 0) : M.IsStep t c :=
   isStep_iff.mpr h
 
-/-- **The elimination form**: every entry of a step matrix is a table lookup. -/
+/-- *The elimination form*: every entry of a step matrix is a table lookup. -/
 theorem IsStep.apply (h : M.IsStep t c) (a : m) (b : n) :
     M a b = if a = t b then c b else 0 :=
   isStep_iff.mp h a b
@@ -120,7 +125,7 @@ one. -/
 theorem isStep_one [DecidableEq n] [Zero R] [One R] : (1 : Matrix n n R).IsStep id 1 :=
   isStep_of_apply_target_of_apply_of_ne (fun _ => one_apply_eq _) fun _ _ => one_apply_ne
 
-/-- **A product of step matrices is a step matrix**, with the composite target function and with
+/-- *A product of step matrices is a step matrix*, with the composite target function and with
 each coefficient the product of the two coefficients met along the way. -/
 theorem IsStep.mul [Fintype m] [NonUnitalNonAssocSemiring R]
     {M : Matrix l m R} {N : Matrix m n R} {t : m → l} {t' : n → m} {c : m → R} {c' : n → R}

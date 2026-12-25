@@ -12,74 +12,86 @@ import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm-two shell of a simply laced Gram matrix
 
-Let `B` be an integer matrix indexed by a finite type `I`, read as the Gram matrix of the lattice
-`Q = I → ℤ` with the pairing `⟪a, b⟫ = a ⬝ᵥ B *ᵥ b`. Its **norm-two shell** is the set
-`Φ = {a | ⟪a, a⟫ = 2}` (`Matrix.normTwoShell`). When `B` is the Cartan matrix of a simply laced
-Dynkin diagram, possibly disconnected, `Q` is the root lattice in simple-root coordinates and `Φ` is
-its set of roots; the coordinate vector `Pi.single i 1` is the simple root `αᵢ`.
+Let $`B` be an integer matrix indexed by a finite type $`I`, read as the Gram matrix of the lattice
+$`Q = I \to \mathbb{Z}` with the pairing $`\langle a, b\rangle = a \cdot B b`. Its *norm-two shell*
+is the set $`\Phi = \{a \mid \langle a, a\rangle = 2\}` ({forward}`Matrix.normTwoShell`). When $`B`
+is the Cartan matrix of a simply laced Dynkin diagram, possibly disconnected, $`Q` is the root
+lattice in simple-root coordinates and $`\Phi` is its set of roots; the coordinate vector
+{name}`Pi.single` $`i` $`1` is the simple root $`\alpha_i`.
 
-The file develops the elementary theory of `Φ` in layers of hypotheses.
+The file develops the elementary theory of $`\Phi` in layers of hypotheses.
 
-* For symmetric `B`, `⟪a + b, a + b⟫ = ⟪a, a⟫ + ⟪b, b⟫ + 2⟪a, b⟫`, so for `a, b ∈ Φ` the sum
-  `a + b` lies in `Φ` exactly when `⟪a, b⟫ = -1`, and `a - b` exactly when `⟪a, b⟫ = 1`;
-  likewise the reflection `x ↦ x - ⟪x, a⟫ a` in a vector of `Φ` preserves `Φ`.
-* For positive definite `B`, two vectors of `Φ` pair to `2` exactly when they are equal and to `-2`
-  exactly when they are opposite, and otherwise to `-1`, `0` or `1`. The shell is finite.
+* For symmetric $`B`,
+  $`\langle a + b, a + b\rangle = \langle a, a\rangle + \langle b, b\rangle + 2\langle a, b\rangle`,
+  so for $`a, b \in \Phi` the sum $`a + b` lies in $`\Phi` exactly when $`\langle a, b\rangle = -1`,
+  and $`a - b` exactly when $`\langle a, b\rangle = 1`; likewise the reflection
+  $`x \mapsto x - \langle x, a\rangle a` in a vector of $`\Phi` preserves $`\Phi`.
+* For positive definite $`B`, two vectors of $`\Phi` pair to $`2` exactly when they are equal and to
+  $`-2` exactly when they are opposite, and otherwise to $`-1`, $`0` or $`1`. The shell is finite.
 * If in addition the diagonal is even, every nonzero vector has norm at least two. When also the
-  off-diagonal entries are nonpositive, as for a simply laced Cartan matrix, every vector of `Φ`
-  has coefficients of one sign: writing `a = a⁺ - a⁻` with disjointly supported nonnegative parts,
-  `⟪a⁺, a⁻⟫ ≤ 0`, so two nonzero parts would give `⟪a, a⟫ ≥ 4`.
-* For positive definite `B` with diagonal `2` alone, a nonnegative vector of `Φ` that is not simple
-  pairs to `1` with some simple root `αᵢ`, and `a - αᵢ` is again a nonnegative vector of `Φ`, of
-  height one less. This is the height induction `Matrix.PosDef.normTwoShell_nonneg_induction`:
-  every nonnegative vector of `Φ` is reached from a simple root by adding simple roots one at a
-  time without leaving `Φ`.
+  off-diagonal entries are nonpositive, as for a simply laced Cartan matrix, every vector of $`\Phi`
+  has coefficients of one sign: writing $`a = a^+ - a^-` with disjointly supported nonnegative
+  parts, $`\langle a^+, a^-\rangle \le 0`, so two nonzero parts would give
+  $`\langle a, a\rangle \ge 4`.
+* For positive definite $`B` with diagonal $`2` alone, a nonnegative vector of $`\Phi` that is not
+  simple pairs to $`1` with some simple root $`\alpha_i`, and $`a - \alpha_i` is again a nonnegative
+  vector of $`\Phi`, of height one less. This is the height induction
+  {forward}`Matrix.PosDef.normTwoShell_nonneg_induction`: every nonnegative vector of $`\Phi` is
+  reached from a simple root by adding simple roots one at a time without leaving $`\Phi`.
 
 These are the facts about the root set that the integral Chevalley lattice of a simply laced
-diagram is built on: its root vectors are indexed by `Φ`, and its bracket on root vectors is
-nonzero exactly in the cases `a + b ∈ Φ` and `a = -b` isolated here.
+diagram is built on: its root vectors are indexed by $`\Phi`, and its bracket on root vectors is
+nonzero exactly in the cases $`a + b \in \Phi` and $`a = -b` isolated here.
 The nonzero height also gives a single integral vector separating all shell vectors by the
-pairing, invariant under a specified diagram permutation. Mathlib's `Matrix.cramer` constructs
-it, and `Matrix.mulVec_cramer` identifies its root pairings with determinant times height.
+pairing, invariant under a specified diagram permutation. Mathlib's {name}`Matrix.cramer` constructs
+it, and {name}`Matrix.mulVec_cramer` identifies its root pairings with determinant times height.
 
 ## Main definitions
 
-* `Matrix.normTwoShell`: the vectors of norm two of an integer Gram matrix.
-* `Matrix.normTwoShellSimple`: the coordinate vectors as elements of the shell, for diagonal `2`.
-* `Matrix.normTwoShellCongr`: the bijection of norm-two shells induced by a relabelling of the
-  vertices.
-* `Matrix.normTwoShellEquivOfIsometry`: the bijection of norm-two shells induced by a linear
-  isometry of Gram lattices.
+* {forward}`Matrix.normTwoShell`: the vectors of norm two of an integer Gram matrix.
+* {forward}`Matrix.normTwoShellSimple`: the coordinate vectors as elements of the shell, for
+  diagonal $`2`.
+* {forward}`Matrix.normTwoShellCongr`: the bijection of norm-two shells induced by a relabelling of
+  the vertices.
+* {forward}`Matrix.normTwoShellEquivOfIsometry`: the bijection of norm-two shells induced by a
+  linear isometry of Gram lattices.
 
 ## Main results
 
-* `Matrix.IsSymm.add_mem_normTwoShell_iff`: for `a, b ∈ Φ`, `a + b ∈ Φ ↔ ⟪a, b⟫ = -1`.
-* `Matrix.IsSymm.dotProduct_mulVec_add_add_of_mem_normTwoShell`: the norm of `a + b + c` for
-  `a, b, c ∈ Φ` in terms of their pairings.
-* `Matrix.PosDef.dotProduct_mulVec_eq_two_iff` and
-  `Matrix.PosDef.dotProduct_mulVec_eq_neg_two_iff`: for `a, b ∈ Φ`, `⟪a, b⟫ = 2 ↔ a = b` and
-  `⟪a, b⟫ = -2 ↔ a = -b`.
-* `Matrix.PosDef.dotProduct_mulVec_le_one` and `Matrix.PosDef.neg_one_le_dotProduct_mulVec`: two
-  vectors of `Φ` that are neither equal nor opposite pair to at most `1` and at least `-1`;
-  `Matrix.PosDef.dotProduct_mulVec_cases` combines them: the pairing is `-1`, `0` or `1`.
-* `Matrix.PosDef.finite_normTwoShell`: the shell of a positive definite matrix is finite.
-* `Matrix.PosDef.nonneg_or_nonpos_of_mem_normTwoShell`: with nonpositive off-diagonal entries,
-  every vector of `Φ` is nonnegative or nonpositive.
-* `Matrix.PosDef.exists_invariant_pairing_ne_zero`: an invariant integral vector pairs
+* {forward}`Matrix.IsSymm.add_mem_normTwoShell_iff`: for $`a, b \in \Phi`,
+  $`a + b \in \Phi \iff \langle a, b\rangle = -1`.
+* {forward}`Matrix.IsSymm.dotProduct_mulVec_add_add_of_mem_normTwoShell`: the norm of $`a + b + c`
+  for $`a, b, c \in \Phi` in terms of their pairings.
+* {forward}`Matrix.PosDef.dotProduct_mulVec_eq_two_iff` and
+  {forward}`Matrix.PosDef.dotProduct_mulVec_eq_neg_two_iff`: for $`a, b \in \Phi`,
+  $`\langle a, b\rangle = 2 \iff a = b` and $`\langle a, b\rangle = -2 \iff a = -b`.
+* {forward}`Matrix.PosDef.dotProduct_mulVec_le_one` and
+  {forward}`Matrix.PosDef.neg_one_le_dotProduct_mulVec`: two vectors of $`\Phi` that are neither
+  equal nor opposite pair to at most $`1` and at least $`-1`;
+  {forward}`Matrix.PosDef.dotProduct_mulVec_cases` combines them: the pairing is $`-1`, $`0` or
+  $`1`.
+* {forward}`Matrix.PosDef.finite_normTwoShell`: the shell of a positive definite matrix is finite.
+* {forward}`Matrix.PosDef.nonneg_or_nonpos_of_mem_normTwoShell`: with nonpositive off-diagonal
+  entries, every vector of $`\Phi` is nonnegative or nonpositive.
+* {forward}`Matrix.PosDef.exists_invariant_pairing_ne_zero`: an invariant integral vector pairs
   nontrivially with every shell vector.
-* `Matrix.PosDef.exists_sub_single_mem_normTwoShell`: a positive root that is not simple has a
-  simple root whose subtraction leaves a positive root.
-* `Matrix.PosDef.normTwoShell_nonneg_induction`: the height induction principle for positive roots.
+* {forward}`Matrix.PosDef.exists_sub_single_mem_normTwoShell`: a positive root that is not simple
+  has a simple root whose subtraction leaves a positive root.
+* {forward}`Matrix.PosDef.normTwoShell_nonneg_induction`: the height induction principle for
+  positive roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, §1.6 and §4.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Proposition 5.10 and §7.8.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §10.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, §1.6 and §4.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Proposition 5.10 and §7.8.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §10.2.
 -/
 
 public section
@@ -90,8 +102,8 @@ open Finset
 
 variable {I : Type*} [Fintype I]
 
-/-- The **norm-two shell** of an integer Gram matrix `B`: the integer vectors `a` with
-`a ⬝ᵥ B *ᵥ a = 2`. For the Cartan matrix of a simply laced Dynkin diagram, read in simple-root
+/-- The *norm-two shell* of an integer Gram matrix {lean}`B`: the integer vectors $`a` with
+$`a \cdot B a = 2`. For the Cartan matrix of a simply laced Dynkin diagram, read in simple-root
 coordinates, these are the roots. -/
 def normTwoShell (B : Matrix I I ℤ) : Set (I → ℤ) :=
   {a | a ⬝ᵥ B *ᵥ a = 2}
@@ -106,8 +118,8 @@ theorem mem_normTwoShell : a ∈ B.normTwoShell ↔ a ⬝ᵥ B *ᵥ a = 2 :=
 theorem neg_mem_normTwoShell : -a ∈ B.normTwoShell ↔ a ∈ B.normTwoShell := by
   simp [mem_normTwoShell, mulVec_neg]
 
-/-- The norm-two shell is stable under multiplication by a sign `ζ`, an integer with
-`ζ * ζ = 1`. -/
+/-- The norm-two shell is stable under multiplication by a sign {lean}`ζ`, an integer with
+$`\zeta \cdot \zeta = 1`. -/
 theorem smul_mem_normTwoShell {ζ : ℤ} (hζ : ζ * ζ = 1) (ha : a ∈ B.normTwoShell) :
     ζ • a ∈ B.normTwoShell := by
   rw [mem_normTwoShell] at ha ⊢
@@ -119,13 +131,13 @@ theorem ne_zero_of_mem_normTwoShell (ha : a ∈ B.normTwoShell) : a ≠ 0 := by
   rintro rfl
   simp [mem_normTwoShell] at ha
 
-/-- A coordinate vector lies in the norm-two shell exactly when the diagonal entry is `2`. -/
+/-- A coordinate vector lies in the norm-two shell exactly when the diagonal entry is $`2`. -/
 @[simp]
 theorem single_mem_normTwoShell_iff [DecidableEq I] {i : I} :
     Pi.single i 1 ∈ B.normTwoShell ↔ B i i = 2 := by
   rw [mem_normTwoShell, single_one_dotProduct, mulVec_single_one, col_apply]
 
-/-- A coordinate vector lies in the norm-two shell when the diagonal entry is `2`. -/
+/-- A coordinate vector lies in the norm-two shell when the diagonal entry is $`2`. -/
 theorem single_mem_normTwoShell [DecidableEq I] {i : I} (hi : B i i = 2) :
     Pi.single i 1 ∈ B.normTwoShell :=
   single_mem_normTwoShell_iff.mpr hi
@@ -134,8 +146,8 @@ section Simple
 
 variable {I : Type*} [Fintype I] [DecidableEq I] {B : Matrix I I ℤ} (hdiag : ∀ i, B i i = 2)
 
-/-- The coordinate vector `Pi.single i 1`, a vector of the norm-two shell as the diagonal entries
-are `2`. -/
+/-- The coordinate vector {name}`Pi.single` $`i` $`1`, a vector of the norm-two shell as the
+diagonal entries are $`2`. -/
 def normTwoShellSimple (i : I) : B.normTwoShell :=
   ⟨Pi.single i 1, single_mem_normTwoShell (hdiag i)⟩
 
@@ -168,14 +180,14 @@ theorem span_normTwoShell_eq_top_of_diagonal_eq_two (B : Matrix I I ℤ)
 
 namespace IsSymm
 
-/-- **The sum of two vectors of the norm-two shell lies in it exactly when they pair to `-1`.** -/
+/-- *The sum of two vectors of the norm-two shell lies in it exactly when they pair to $`-1`.* -/
 theorem add_mem_normTwoShell_iff (hB : B.IsSymm) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) : a + b ∈ B.normTwoShell ↔ a ⬝ᵥ B *ᵥ b = -1 := by
   rw [mem_normTwoShell, hB.add_dotProduct_mulVec_add, ha.out, hb.out]
   omega
 
 /-- The difference of two vectors of the norm-two shell lies in it exactly when they pair to
-`1`. -/
+$`1`. -/
 theorem sub_mem_normTwoShell_iff (hB : B.IsSymm) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) : a - b ∈ B.normTwoShell ↔ a ⬝ᵥ B *ᵥ b = 1 := by
   rw [mem_normTwoShell, hB.sub_dotProduct_mulVec_sub, ha.out, hb.out]
@@ -205,7 +217,7 @@ end IsSymm
 
 namespace PosDef
 
-/-- **For an even diagonal, every nonzero vector has norm at least two.** -/
+/-- *For an even diagonal, every nonzero vector has norm at least two.* -/
 theorem two_le_dotProduct_mulVec_self (hB : B.PosDef) (hev : ∀ i, Even (B i i)) (ha : a ≠ 0) :
     2 ≤ a ⬝ᵥ B *ᵥ a := by
   have heven : Even (a ⬝ᵥ B *ᵥ a) :=
@@ -215,7 +227,7 @@ theorem two_le_dotProduct_mulVec_self (hB : B.PosDef) (hev : ∀ i, Even (B i i)
   obtain ⟨k, hk⟩ := heven
   omega
 
-/-- **Two vectors of the norm-two shell pair to `2` exactly when they are equal.** -/
+/-- *Two vectors of the norm-two shell pair to $`2` exactly when they are equal.* -/
 theorem dotProduct_mulVec_eq_two_iff (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) : a ⬝ᵥ B *ᵥ b = 2 ↔ a = b := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ ha⟩
@@ -225,14 +237,14 @@ theorem dotProduct_mulVec_eq_two_iff (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
   rw [hB.isHermitian.isSymm.sub_dotProduct_mulVec_sub, ha.out, hb.out, h] at hpos
   omega
 
-/-- **Two vectors of the norm-two shell pair to `-2` exactly when they are opposite.** -/
+/-- *Two vectors of the norm-two shell pair to $`-2` exactly when they are opposite.* -/
 theorem dotProduct_mulVec_eq_neg_two_iff (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) : a ⬝ᵥ B *ᵥ b = -2 ↔ a = -b := by
   have h := hB.dotProduct_mulVec_eq_two_iff ha (neg_mem_normTwoShell.mpr hb)
   rw [mulVec_neg, dotProduct_neg, neg_eq_iff_eq_neg] at h
   exact h
 
-/-- Two distinct vectors of the norm-two shell pair to at most `1`. -/
+/-- Two distinct vectors of the norm-two shell pair to at most $`1`. -/
 theorem dotProduct_mulVec_le_one (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) (hab : a ≠ b) : a ⬝ᵥ B *ᵥ b ≤ 1 := by
   have hpos : 0 < (a - b) ⬝ᵥ B *ᵥ (a - b) := by
@@ -240,7 +252,7 @@ theorem dotProduct_mulVec_le_one (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
   rw [hB.isHermitian.isSymm.sub_dotProduct_mulVec_sub, ha.out, hb.out] at hpos
   omega
 
-/-- Two non-opposite vectors of the norm-two shell pair to at least `-1`. -/
+/-- Two non-opposite vectors of the norm-two shell pair to at least $`-1`. -/
 theorem neg_one_le_dotProduct_mulVec (hB : B.PosDef)
     (ha : a ∈ B.normTwoShell) (hb : b ∈ B.normTwoShell) (hab : a ≠ -b) :
     -1 ≤ a ⬝ᵥ B *ᵥ b := by
@@ -248,8 +260,8 @@ theorem neg_one_le_dotProduct_mulVec (hB : B.PosDef)
   rw [mulVec_neg, dotProduct_neg] at h
   omega
 
-/-- For positive definite `B`, two vectors of the norm-two shell, neither equal nor opposite, pair
-to `-1`, `0` or `1`. -/
+/-- For positive definite {lean}`B`, two vectors of the norm-two shell, neither equal nor opposite,
+pair to $`-1`, $`0` or $`1`. -/
 theorem dotProduct_mulVec_cases (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) (hne : a ≠ b) (hopp : a ≠ -b) :
     a ⬝ᵥ B *ᵥ b = -1 ∨ a ⬝ᵥ B *ᵥ b = 0 ∨ a ⬝ᵥ B *ᵥ b = 1 := by
@@ -257,13 +269,13 @@ theorem dotProduct_mulVec_cases (hB : B.PosDef) (ha : a ∈ B.normTwoShell)
   have hge := hB.neg_one_le_dotProduct_mulVec ha hb hopp
   omega
 
-/-- **The norm-two shell of a positive definite integer matrix is finite.** -/
+/-- *The norm-two shell of a positive definite integer matrix is finite.* -/
 theorem finite_normTwoShell (hB : B.PosDef) : B.normTwoShell.Finite :=
   (hB.finite_setOfPred_dotProduct_mulVec_le 2).subset fun _ ha ↦ ha.out.le
 
 /-! ### Even diagonal and nonpositive off-diagonal entries -/
 
-/-- **Every vector of the norm-two shell has coefficients of one sign**, for a positive definite
+/-- *Every vector of the norm-two shell has coefficients of one sign*, for a positive definite
 Gram matrix with even diagonal and nonpositive off-diagonal entries, such as a simply laced Cartan
 matrix. -/
 theorem nonneg_or_nonpos_of_mem_normTwoShell (hB : B.PosDef) (hev : ∀ i, Even (B i i))
@@ -314,12 +326,12 @@ theorem exists_invariant_pairing_ne_zero (hB : B.PosDef) (hev : ∀ i, Even (B i
     exact mul_ne_zero hB.det_pos.ne'
       (hB.sum_ne_zero_of_mem_normTwoShell hev hoff a.property)
 
-/-! ### Positive roots and height induction, for diagonal `2` -/
+/-! ### Positive roots and height induction, for diagonal $`2` -/
 
-/-- **A positive root that is not simple has a simple root whose subtraction leaves a positive
-root.** For a positive definite Gram matrix with diagonal `2`, a nonnegative vector `a` of the
-norm-two shell other than every coordinate vector pairs to `1` with some coordinate vector `αᵢ`, and
-`a - αᵢ` is again a nonnegative vector of the shell. -/
+/-- *A positive root that is not simple has a simple root whose subtraction leaves a positive root.*
+For a positive definite Gram matrix with diagonal $`2`, a nonnegative vector {lean}`a` of the
+norm-two shell other than every coordinate vector pairs to $`1` with some coordinate vector
+$`\alpha_i`, and $`a - \alpha_i` is again a nonnegative vector of the shell. -/
 theorem exists_sub_single_mem_normTwoShell [DecidableEq I] (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (ha : a ∈ B.normTwoShell)
     (hpos : 0 ≤ a) (hsimple : ∀ i, a ≠ Pi.single i 1) :
@@ -349,11 +361,11 @@ theorem exists_sub_single_mem_normTwoShell [DecidableEq I] (hB : B.PosDef)
   · simpa using Int.add_one_le_iff.mpr hai
   · simpa [Pi.single_apply, hji] using hpos j
 
-/-- **Height induction on positive roots.** Let `B` be a positive definite Gram matrix with
-diagonal `2`, such as the Cartan matrix of a simply laced Dynkin diagram. A property holding at
-every simple root `Pi.single i 1`, and passing from a nonnegative vector `a` of the norm-two shell
-to `a + Pi.single i 1` whenever the latter is again in the shell, holds at every nonnegative
-vector of the shell. -/
+/-- *Height induction on positive roots.* Let {lean}`B` be a positive definite Gram matrix with
+diagonal $`2`, such as the Cartan matrix of a simply laced Dynkin diagram. A property holding at
+every simple root {name}`Pi.single` $`i` $`1`, and passing from a nonnegative vector {lean}`a` of
+the norm-two shell to {lean}`a` plus {name}`Pi.single` $`i` $`1` whenever the latter is again in the
+shell, holds at every nonnegative vector of the shell. -/
 @[elab_as_elim]
 theorem normTwoShell_nonneg_induction [DecidableEq I] (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     {motive : (I → ℤ) → Prop}
@@ -394,9 +406,9 @@ theorem comp_equiv_symm_mem_normTwoShell_reindex_iff :
 
 variable {e} {B' : Matrix J J ℤ}
 
-/-- **The norm-two shell of a relabelled Gram matrix**: for a relabelling `e : I ≃ J` of the
-vertices of `B` with `B.reindex e e = B'`, the bijection `a ↦ a ∘ e.symm` from the norm-two
-shell of `B` to that of `B'`. -/
+/-- *The norm-two shell of a relabelled Gram matrix*: for a relabelling $`e : I \simeq J` of the
+vertices of {lean}`B` with {lean}`B.reindex e e = B'`, the bijection
+{lean}`fun a : I → ℤ => a ∘ e.symm` from the norm-two shell of {lean}`B` to that of {lean}`B'`. -/
 def normTwoShellCongr (he : B.reindex e e = B') : B.normTwoShell ≃ B'.normTwoShell :=
   (e.arrowCongr (Equiv.refl ℤ)).subtypeEquiv fun a => by
     have ha : e.arrowCongr (Equiv.refl ℤ) a = a ∘ e.symm := by
@@ -438,16 +450,16 @@ section Isometry
 
 variable {J : Type*} [Fintype J] {B' : Matrix J J ℤ}
 
-/-- A vector lies in the norm-two shell of `B` exactly when its image under an isometry from the
-Gram lattice of `B` to that of `B'` lies in the norm-two shell of `B'`. -/
+/-- A vector lies in the norm-two shell of {lean}`B` exactly when its image under an isometry from
+the Gram lattice of {lean}`B` to that of {lean}`B'` lies in the norm-two shell of {lean}`B'`. -/
 theorem apply_mem_normTwoShell_iff {g : (I → ℤ) → J → ℤ}
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) :
     g a ∈ B'.normTwoShell ↔ a ∈ B.normTwoShell := by
   rw [mem_normTwoShell, mem_normTwoShell, hg]
 
-/-- **The norm-two shells of isometric Gram lattices**: a linear isometry `g` from the Gram lattice
-of `B` onto that of `B'` restricts to a bijection `a ↦ g a` from the norm-two shell of `B` to that
-of `B'`. -/
+/-- *The norm-two shells of isometric Gram lattices*: a linear isometry {lean}`g` from the Gram
+lattice of {lean}`B` onto that of {lean}`B'` restricts to a bijection $`a \mapsto g a` from the
+norm-two shell of {lean}`B` to that of {lean}`B'`. -/
 def normTwoShellEquivOfIsometry (g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ))
     (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b) : B.normTwoShell ≃ B'.normTwoShell :=
   g.toEquiv.subtypeEquiv fun _ => (apply_mem_normTwoShell_iff hg).symm
@@ -464,8 +476,8 @@ theorem coe_normTwoShellEquivOfIsometry_symm_apply (g : (I → ℤ) ≃ₗ[ℤ] 
     ((normTwoShellEquivOfIsometry g hg).symm b : I → ℤ) = g.symm b :=
   (rfl)
 
-/-- The isometry `a ↦ a ∘ e.symm` induced by a relabelling `e` restricts on the norm-two shells to
-the relabelling bijection `Matrix.normTwoShellCongr`. -/
+/-- The isometry {lean}`fun a : I → ℤ => a ∘ e.symm` induced by a relabelling {lean}`e` restricts on
+the norm-two shells to the relabelling bijection {name}`Matrix.normTwoShellCongr`. -/
 theorem normTwoShellEquivOfIsometry_funCongrLeft {e : I ≃ J} (he : B.reindex e e = B')
     (hg : ∀ a b, LinearEquiv.funCongrLeft ℤ ℤ e.symm a ⬝ᵥ B' *ᵥ
       LinearEquiv.funCongrLeft ℤ ℤ e.symm b = a ⬝ᵥ B *ᵥ b) (a : B.normTwoShell) :

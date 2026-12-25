@@ -9,26 +9,29 @@ public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.GroupTheory.GroupAction.Period
 import TauCeti.LinearAlgebra.Matrix.Trace.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic contractions of matrix entries
 
-Let `Y` be a multiplicative family of square matrices over a commutative semiring. A permutation
-`σ` of a finite type contracts the entries `Y (w l) (i (σ l)) (i l)` along the cycles of `σ`: the
-sum over all index tuples `i` is a product of traces of products of the matrices `Y (w l)`, by
-`Matrix.sum_prod_apply_perm_eq_prod_trace_list_ofFn_orbit`. This file proves the consequence that
-is used to express cycle-trace functions through traces of words: the contraction lies in every
-subsemiring that contains the traces of the family.
+Let $`Y` be a multiplicative family of square matrices over a commutative semiring. A permutation
+$`\sigma` of a finite type contracts the entries $`Y(w(l))(i(\sigma(l)), i(l))` along the cycles of
+$`\sigma`: the sum over all index tuples $`i` is a product of traces of products of the matrices
+$`Y(w(l))`, by {name}`Matrix.sum_prod_apply_perm_eq_prod_trace_list_ofFn_orbit`. This file proves
+the consequence that is used to express cycle-trace functions through traces of words: the
+contraction lies in every subsemiring that contains the traces of the family.
 
 ## Main results
 
-* `Matrix.sum_prod_apply_perm_mem`: for a multiplicative family `Y` of matrices, the sum over index
-  tuples `i : κ → ι` of `∏ l, Y (w l) (i (σ l)) (i l)` lies in every subsemiring that
-  contains `trace (Y a)` for all `a`.
+* {forward}`Matrix.sum_prod_apply_perm_mem`: for a multiplicative family $`Y` of matrices, the sum
+  over index tuples $`i : \kappa \to \iota` of $`\prod_l Y(w(l))(i(\sigma(l)), i(l))` lies in every
+  subsemiring that contains {tactic}`trace (Y a)` for all $`a`.
 
 ## References
 
-* V. Lafforgue, *Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale*,
+* V. Lafforgue, _Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale_,
   J. Amer. Math. Soc. 31 (2018), Section 11 (Remark 11.8).
 -/
 
@@ -48,9 +51,9 @@ private theorem exists_list_ofFn_prod_eq {H M : Type*} [Mul H] [Monoid M] (Y : H
     obtain ⟨h, hh⟩ := ih fun t ↦ v t.succ
     exact ⟨v 0 * h, by rw [List.ofFn_succ, List.prod_cons, hh, hm]⟩
 
-/-- For a multiplicative family `Y` of matrices, the sum over index tuples of the entries
-`Y (w l) (i (σ l)) (i l)` contracted along a permutation `σ` lies in every subsemiring that
-contains the traces of the matrices `Y a`. -/
+/-- For a multiplicative family {lean}`Y` of matrices, the sum over index tuples of the entries
+$`Y(w(l))(i(\sigma(l)), i(l))` contracted along a permutation {lean}`σ` lies in every subsemiring
+that contains the traces of the matrices $`Y(a)`. -/
 theorem sum_prod_apply_perm_mem {ι κ R H : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     [CommSemiring R] [Mul H] (Y : H → Matrix ι ι R) (hm : ∀ a b, Y (a * b) = Y a * Y b)
     (S : Subsemiring R) (ht : ∀ a, (Y a).trace ∈ S) (w : κ → H) (σ : Perm κ) :

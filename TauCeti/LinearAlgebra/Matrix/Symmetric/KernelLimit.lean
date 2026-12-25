@@ -10,31 +10,36 @@ public import TauCeti.LinearAlgebra.Matrix.Symmetric.NullityLaw
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.Ring.QPochhammer.Order
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the symmetric nullity law
 
-Let `P_q(r, n) = TauCeti.symmetricKernelLaw F r n` be the probability that a uniformly random
-symmetric `r × r` matrix over a field `F` with `q` elements has a kernel of dimension `n`. As
-`r → ∞` it tends to `P_q(∞, n) = ∏_{j ≥ 0} (1 - q^{-(2j+1)}) / ∏_{i=1}^{n} (qⁱ - 1)`
-(`TauCeti.tendsto_symmetricKernelLaw`), and `|P_q(r, n) - P_q(∞, n)| ≤ q ^ (n + 1 - r)` for every
-`r` (`TauCeti.abs_symmetricKernelLaw_sub_le`). Over the field with two elements the limiting
-masses sum to one (`TauCeti.hasSum_symmetricKernelLimit`); `P_2(∞, 0) ≈ 0.41942` is the constant of
-Stevenhagen's conjecture.
+Let $`P_q(r, n)`, that is {name}`TauCeti.symmetricKernelLaw` applied to $`F`, $`r` and $`n`, be the
+probability that a uniformly random symmetric $`r \times r` matrix over a field $`F` with $`q`
+elements has a kernel of dimension $`n`. As $`r \to \infty` it tends to
+$`P_q(\infty, n) = \prod_{j \ge 0} (1 - q^{-(2j+1)}) / \prod_{i=1}^n (q^i - 1)`
+({forward}`TauCeti.tendsto_symmetricKernelLaw`), and
+$`|P_q(r, n) - P_q(\infty, n)| \le q^{n + 1 - r}` for every $`r`
+({forward}`TauCeti.abs_symmetricKernelLaw_sub_le`). Over the field with two elements the limiting
+masses sum to one ({forward}`TauCeti.hasSum_symmetricKernelLimit`);
+$`P_2(\infty, 0) \approx 0.41942` is the constant of Stevenhagen's conjecture.
 
-By the closed form `TauCeti.symmetricKernelLaw_eq_prod`, `P_q(r, n) = (x; x)_r / ((x²; x²)_h G)`
-with `x = q⁻¹`, `h = ⌊(r - n) / 2⌋` and `G = ∏_{i=1}^{n} (qⁱ - 1)`. For `N ≥ r` the ratio
-`(x; x)_N / ((x²; x²)_N G)` differs from it by tails of q-Pochhammer products that lie within
-`x ^ r` and `(4 / 3) x^{2(h+1)}` of one. As `N → ∞` these ratios tend to `P_q(∞, n)`, because
-removing the even factors from Euler's product `∏_{i ≥ 1} (1 - xⁱ)` leaves the odd ones. The
-normalization over the field with two elements uses Euler's series expansion
-`TauCeti.hasSum_tprod_one_sub_mul_pow` and the complementary odd product identity
-`TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`.
+By the closed form {name}`TauCeti.symmetricKernelLaw_eq_prod`,
+$`P_q(r, n) = (x; x)_r / ((x^2; x^2)_h G)` with $`x = q^{-1}`, $`h = \lfloor(r - n) / 2\rfloor` and
+$`G = \prod_{i=1}^n (q^i - 1)`. For $`N \ge r` the ratio $`(x; x)_N / ((x^2; x^2)_N G)` differs from
+it by tails of q-Pochhammer products that lie within $`x^r` and $`(4 / 3) x^{2(h+1)}` of one. As
+$`N \to \infty` these ratios tend to $`P_q(\infty, n)`, because removing the even factors from
+Euler's product $`\prod_{i \ge 1} (1 - x^i)` leaves the odd ones. The normalization over the field
+with two elements uses Euler's series expansion {name}`TauCeti.hasSum_tprod_one_sub_mul_pow` and the
+complementary odd product identity {name}`TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`.
 
 ## References
 
-* P. Koymans and C. Pagano, *On Stevenhagen's conjecture*, Theorem 7.13, arXiv:2201.13424v1.
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* P. Koymans and C. Pagano, _On Stevenhagen's conjecture_, Theorem 7.13, arXiv:2201.13424v1.
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   Proposition 2.6(e)–(f), arXiv:1009.0287v2.
 -/
 
@@ -44,8 +49,8 @@ namespace TauCeti
 
 open Finset Filter Topology
 
-/-- The odd Euler product divided by `∏_{i=1}^n (2^i - 1)` gives a sequence with sum one,
-including the empty denominator product at `n = 0` (Koymans–Pagano, Theorem 7.13). -/
+/-- The odd Euler product divided by $`\prod_{i=1}^n (2^i - 1)` gives a sequence with sum one,
+including the empty denominator product at $`n = 0` (Koymans–Pagano, Theorem 7.13). -/
 theorem hasSum_symmetricKernelLimit :
     HasSum (fun n : ℕ ↦ (∏' j : ℕ, (1 - (2 : ℝ)⁻¹ ^ (2 * j + 1))) /
       ∏ i ∈ range n, ((2 : ℝ) ^ (i + 1) - 1)) 1 := by
@@ -77,8 +82,9 @@ theorem hasSum_symmetricKernelLimit :
   simpa only [div_eq_mul_inv] using h
 
 /-- An elementary estimate behind the rate of convergence of the symmetric nullity law. Let
-`P, T ∈ [0, 1]` and `U ∈ (0, 1]` with `1 - T ≤ a` and `1 - U ≤ (4 / 3) w` for some
-`0 ≤ w ≤ 1 / 4`. Then `P T / U` differs from `P` by at most any `b` with `a ≤ b` and `2 w ≤ b`. -/
+$`P, T \in [0, 1]` and $`U \in (0, 1]` with $`1 - T \le a` and $`1 - U \le (4 / 3) w` for some
+$`0 \le w \le 1 / 4`. Then {lean}`P * T / U` differs from {lean}`P` by at most any {lean}`b` with
+$`a \le b` and $`2 w \le b`. -/
 private theorem abs_sub_mul_div_le {P T U a w b : ℝ} (hP₀ : 0 ≤ P) (hP₁ : P ≤ 1) (hT₀ : 0 ≤ T)
     (hT₁ : T ≤ 1) (hU₀ : 0 < U) (hU₁ : U ≤ 1) (hT : 1 - T ≤ a) (hw₀ : 0 ≤ w) (hw₁ : w ≤ 4⁻¹)
     (hU : 1 - U ≤ 4 / 3 * w) (hab : a ≤ b) (hwb : 2 * w ≤ b) : |P - P * T / U| ≤ b := by
@@ -91,9 +97,9 @@ private theorem abs_sub_mul_div_le {P T U a w b : ℝ} (hP₀ : 0 ≤ P) (hP₁ 
   rw [abs_le]
   constructor <;> nlinarith [mul_nonneg hP₀ (sub_nonneg.2 hT₁)]
 
-/-- For `0 < x < 1` and `G ≠ 0`, the ratios `(x; x)_N / ((x²; x²)_N G)` tend to
-`∏_{j ≥ 0} (1 - x^{2j+1}) / G`: removing the even factors from `∏_{i ≥ 1} (1 - xⁱ)` leaves the
-odd ones. -/
+/-- For $`0 < x < 1` and $`G \ne 0`, the ratios $`(x; x)_N / ((x^2; x^2)_N G)` tend to
+$`\prod_{j \ge 0} (1 - x^{2j+1}) / G`: removing the even factors from $`\prod_{i \ge 1} (1 - x^i)`
+leaves the odd ones. -/
 private theorem tendsto_qPochhammer_div_qPochhammer_sq {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1)
     {G : ℝ} (hG : G ≠ 0) :
     Tendsto (fun N ↦ qPochhammer x x N / (qPochhammer (x ^ 2) (x ^ 2) N * G)) atTop
@@ -111,9 +117,9 @@ private theorem tendsto_qPochhammer_div_qPochhammer_sq {x : ℝ} (hx₀ : 0 < x)
   exact (tendsto_qPochhammer_atTop hxn x).div
     ((tendsto_qPochhammer_atTop hyn (x ^ 2)).mul_const G) (mul_ne_zero hE hG)
 
-/-- For `0 < x ≤ 1 / 2`, `G > 0` and `h ≤ r ≤ N`, the ratio `P = (x; x)_r / ((x²; x²)_h G)`, if
-at most one, differs from `(x; x)_N / ((x²; x²)_N G)` by at most any `b` with `x ^ r ≤ b` and
-`2 x^{2(h+1)} ≤ b`. -/
+/-- For $`0 < x \le 1 / 2`, $`G > 0` and $`h \le r \le N`, the ratio
+$`P = (x; x)_r / ((x^2; x^2)_h G)`, if at most one, differs from $`(x; x)_N / ((x^2; x^2)_N G)` by
+at most any {lean}`b` with $`x^r \le b` and $`2 x^{2(h+1)} \le b`. -/
 private theorem abs_qPochhammer_div_sub_le {x G b : ℝ} (hx₀ : 0 < x) (hx₁ : x ≤ 2⁻¹) (hG : 0 < G)
     {r h N : ℕ} (hhr : h ≤ r) (hrN : r ≤ N)
     (hP₁ : qPochhammer x x r / (qPochhammer (x ^ 2) (x ^ 2) h * G) ≤ 1)
@@ -158,10 +164,10 @@ private theorem abs_qPochhammer_div_sub_le {x G b : ℝ} (hx₀ : 0 < x) (hx₁ 
 
 variable (F : Type*) [Field F] [Finite F]
 
-/-- **The rate of convergence of the symmetric nullity law.** Over a finite field with `q`
-elements, the probability that a uniformly random symmetric `r × r` matrix has a kernel of
-dimension `n` differs from `∏_{j ≥ 0} (1 - q^{-(2j+1)}) / ∏_{i=1}^{n} (qⁱ - 1)` by at most
-`q ^ (n + 1 - r)`. -/
+/-- *The rate of convergence of the symmetric nullity law.* Over a finite field with $`q` elements,
+the probability that a uniformly random symmetric $`r \times r` matrix has a kernel of dimension
+{lean}`n` differs from $`\prod_{j \ge 0} (1 - q^{-(2j+1)}) / \prod_{i=1}^n (q^i - 1)` by at most
+$`q^{n + 1 - r}`. -/
 theorem abs_symmetricKernelLaw_sub_le (r n : ℕ) :
     |(symmetricKernelLaw F r n : ℝ) - (∏' j : ℕ, (1 - (Nat.card F : ℝ)⁻¹ ^ (2 * j + 1))) /
       ∏ i ∈ range n, ((Nat.card F : ℝ) ^ (i + 1) - 1)| ≤
@@ -215,10 +221,11 @@ theorem abs_symmetricKernelLaw_sub_le (r n : ℕ) :
         rw [sub_eq_add_neg, zpow_add₀ (by positivity), zpow_one]
       _ ≤ q ^ ((n : ℤ) + 1 - r) := zpow_le_zpow_right₀ hq₁ (by omega)
 
-/-- **The limit of the symmetric nullity law.** Over a finite field with `q` elements, the
-probability that a uniformly random symmetric `r × r` matrix has a kernel of dimension `n` tends,
-as `r → ∞`, to `∏_{j ≥ 0} (1 - q^{-(2j+1)}) / ∏_{i=1}^{n} (qⁱ - 1)`. Over the field with two
-elements these limits sum to one (`TauCeti.hasSum_symmetricKernelLimit`). -/
+/-- *The limit of the symmetric nullity law.* Over a finite field with $`q` elements, the
+probability that a uniformly random symmetric $`r \times r` matrix has a kernel of dimension
+{lean}`n` tends, as $`r \to \infty`, to
+$`\prod_{j \ge 0} (1 - q^{-(2j+1)}) / \prod_{i=1}^n (q^i - 1)`. Over the field with two elements
+these limits sum to one ({name}`TauCeti.hasSum_symmetricKernelLimit`). -/
 theorem tendsto_symmetricKernelLaw (n : ℕ) :
     Tendsto (fun r : ℕ ↦ (symmetricKernelLaw F r n : ℝ)) atTop
       (𝓝 ((∏' j : ℕ, (1 - (Nat.card F : ℝ)⁻¹ ^ (2 * j + 1))) /

@@ -10,24 +10,29 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The monoid `Σ₀(I)` of `2 × 2` matrices with lower left entry in `I`
+# The monoid $`\Sigma_0(I)` of $`2 \times 2` matrices with lower left entry in $`I`
 
-Let `O` be a commutative ring and `I` an ideal of `O` inside its Jacobson radical (for instance
-the integers `𝒪_v` of a local field and a power `𝔭_vᵗ` of its maximal ideal). The matrices
-`!![a, b; c, d]` over `O` with `c ∈ I` and `d` a unit form a monoid `Σ₀(I)`: in a product, the new
-lower right entry `c b' + d d'` is a unit because `c b'` lies in the Jacobson radical. Over `ℤ_p`
-with `I = pᵗ ℤ_p`, its matrices of nonzero determinant form Jacobs's monoid `Σ_t`.
+Let $`O` be a commutative ring and $`I` an ideal of $`O` inside its Jacobson radical (for instance
+the integers $`\mathcal{O}_v` of a local field and a power $`\mathfrak{p}_v^t` of its maximal
+ideal). The matrices $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` over $`O` with $`c \in I` and
+$`d` a unit form a monoid $`\Sigma_0(I)`: in a product, the new lower right entry $`c b' + d d'` is
+a unit because $`c b'` lies in the Jacobson radical. Over $`\mathbb{Z}_p` with
+$`I = p^t \mathbb{Z}_p`, its matrices of nonzero determinant form Jacobs's monoid $`\Sigma_t`.
 
 ## Main definitions
 
-* `TauCeti.Matrix.sigma0Submonoid I hI`: the monoid `Σ₀(I)`.
-* `TauCeti.Matrix.sigma0LowerRightUnit`: the lower right entry of an element of `Σ₀(I)`, as a unit.
+* {forward}`TauCeti.Matrix.sigma0Submonoid` applied to $`I` and $`hI`: the monoid $`\Sigma_0(I)`.
+* {forward}`TauCeti.Matrix.sigma0LowerRightUnit`: the lower right entry of an element of
+  $`\Sigma_0(I)`, as a unit.
 
 ## References
 
-* D. Jacobs, *Slopes of compact Hecke operators*, PhD thesis, Imperial College London (2003),
+* D. Jacobs, _Slopes of compact Hecke operators_, PhD thesis, Imperial College London (2003),
   §1.5.
 -/
 
@@ -37,11 +42,13 @@ namespace TauCeti.Matrix
 
 variable {O : Type*} [CommRing O]
 
-/-- The monoid **`Σ₀(I)`** of `2 × 2` matrices `!![a, b; c, d]` over `O` with `c ∈ I` and `d` a
-unit, for an ideal `I` in the Jacobson radical of `O`. For `O = 𝒪_v` and `I = 𝔭_v` these are
-exactly the matrices over `𝒪_v` whose denominator `c z + d` is a unit for every `z ∈ 𝒪_v`, so that
-their Möbius transformations preserve `𝒪_v`; for `I = 𝔭_vᵗ` one additionally has
-`c ≡ 0 mod 𝔭_vᵗ`. -/
+/-- The monoid *$`\Sigma_0(I)`* of $`2 \times 2` matrices
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` over {lean}`O` with $`c \in I` and $`d` a unit, for
+an ideal {lean}`I` in the Jacobson radical of {lean}`O`. For $`O = \mathcal{O}_v` and
+$`I = \mathfrak{p}_v` these are exactly the matrices over $`\mathcal{O}_v` whose denominator
+$`c z + d` is a unit for every $`z \in \mathcal{O}_v`, so that their Möbius transformations preserve
+$`\mathcal{O}_v`; for $`I = \mathfrak{p}_v^t` one additionally has
+$`c \equiv 0 \bmod \mathfrak{p}_v^t`. -/
 def sigma0Submonoid (I : Ideal O) (hI : I ≤ Ring.jacobson O) :
     Submonoid (Matrix (Fin 2) (Fin 2) O) where
   carrier := {γ | γ 1 0 ∈ I ∧ IsUnit (γ 1 1)}
@@ -63,16 +70,16 @@ variable {I : Ideal O} {hI : I ≤ Ring.jacobson O} {γ : Matrix (Fin 2) (Fin 2)
 theorem mem_sigma0Submonoid_iff : γ ∈ sigma0Submonoid I hI ↔ γ 1 0 ∈ I ∧ IsUnit (γ 1 1) :=
   Iff.rfl
 
-/-- The lower left entry of an element of `Σ₀(I)` lies in `I`. -/
+/-- The lower left entry of an element of $`\Sigma_0(I)` lies in {lean}`I`. -/
 theorem lowerLeft_mem_of_mem_sigma0Submonoid (hγ : γ ∈ sigma0Submonoid I hI) : γ 1 0 ∈ I :=
   hγ.1
 
-/-- The lower right entry of an element of `Σ₀(I)` is a unit. -/
+/-- The lower right entry of an element of $`\Sigma_0(I)` is a unit. -/
 theorem isUnit_lowerRight_of_mem_sigma0Submonoid (hγ : γ ∈ sigma0Submonoid I hI) :
     IsUnit (γ 1 1) :=
   hγ.2
 
-/-- The denominator `c x + d` of an element of `Σ₀(I)` is a unit at every `x ∈ O`. -/
+/-- The denominator $`c x + d` of an element of $`\Sigma_0(I)` is a unit at every $`x \in O`. -/
 theorem isUnit_lowerLeft_mul_add_lowerRight_of_mem_sigma0Submonoid
     (hγ : γ ∈ sigma0Submonoid I hI) (x : O) : IsUnit (γ 1 0 * x + γ 1 1) := by
   rw [add_comm]
@@ -80,7 +87,7 @@ theorem isUnit_lowerLeft_mul_add_lowerRight_of_mem_sigma0Submonoid
     (hI (I.mul_mem_right x (lowerLeft_mem_of_mem_sigma0Submonoid hγ)))).2
     (isUnit_lowerRight_of_mem_sigma0Submonoid hγ)
 
-/-- The lower right entry `d` of an element of `Σ₀(I)`, as a unit of `O`. -/
+/-- The lower right entry $`d` of an element of $`\Sigma_0(I)`, as a unit of {lean}`O`. -/
 noncomputable def sigma0LowerRightUnit (γ : sigma0Submonoid I hI) : Oˣ :=
   (isUnit_lowerRight_of_mem_sigma0Submonoid γ.property).unit
 
@@ -93,7 +100,7 @@ theorem coe_sigma0LowerRightUnit (γ : sigma0Submonoid I hI) :
 theorem sigma0LowerRightUnit_one : sigma0LowerRightUnit (1 : sigma0Submonoid I hI) = 1 :=
   Units.ext (by simp)
 
-/-- The lower right entry of a product `γ δ` in `Σ₀(I)` is `c b' + d d'`. -/
+/-- The lower right entry of a product $`\gamma \delta` in $`\Sigma_0(I)` is $`c b' + d d'`. -/
 theorem coe_sigma0LowerRightUnit_mul (γ δ : sigma0Submonoid I hI) :
     (sigma0LowerRightUnit (γ * δ) : O) =
       (γ : Matrix (Fin 2) (Fin 2) O) 1 0 * (δ : Matrix (Fin 2) (Fin 2) O) 0 1 +

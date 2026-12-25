@@ -9,35 +9,41 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Generation
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Every orthogonal matrix of the plane has a `Pin⁺` lift
+# Every orthogonal matrix of the plane has a $`\operatorname{Pin}^+` lift
 
-Over a field `F` of characteristic not two in which every sum of two squares is a square, every
-orthogonal matrix `P ∈ O₂(F)` has a `Pin⁺` lift in the Clifford model `M₂(F)` of the plane
-(`TauCeti.exists_isPinLift_of_forall_isSquare`); this applies to a separably closed field
-(`TauCeti.exists_isPinLift`). By the Cartan–Dieudonné theorem, in the matrix form
-`TauCeti.closure_reflection_mul_eq_matrixSpecialOrthogonalGroup`, a special orthogonal `P` is a
-product of pairs of reflections in anisotropic vectors `v`. Since `F` contains a square root `s`
-of `v ⬝ᵥ v`, the reflection in `v` is the reflection in the unit vector `s⁻¹ v`, which lifts its
-own reflection (`TauCeti.isPinLift_pinVec`). An orthogonal `P` of determinant `−1` is
-`P diag(−1, 1) · diag(−1, 1)`, and `diag(−1, 1)` is lifted by `e₁`.
+Over a field $`F` of characteristic not two in which every sum of two squares is a square, every
+orthogonal matrix $`P \in O_2(F)` has a $`\operatorname{Pin}^+` lift in the Clifford model $`M_2(F)`
+of the plane ({forward}`TauCeti.exists_isPinLift_of_forall_isSquare`); this applies to a separably
+closed field ({forward}`TauCeti.exists_isPinLift`). By the Cartan–Dieudonné theorem, in the matrix
+form {name}`TauCeti.closure_reflection_mul_eq_matrixSpecialOrthogonalGroup`, a special orthogonal
+$`P` is a product of pairs of reflections in anisotropic vectors $`v`. Since $`F` contains a square
+root $`s` of $`v \cdot v`, the reflection in $`v` is the reflection in the unit vector $`s^{-1} v`,
+which lifts its own reflection ({name}`TauCeti.isPinLift_pinVec`). An orthogonal $`P` of determinant
+$`-1` is $`P \operatorname{diag}(-1, 1) \cdot \operatorname{diag}(-1, 1)`, and
+$`\operatorname{diag}(-1, 1)` is lifted by $`e_1`.
 
-Together with `TauCeti.IsPinLift.eq_or_eq_neg` this says that over such a field the lift exists
-and is unique up to sign: it is the input that lets a cocycle valued in `O₂` be compared with one
-valued in the `Pin⁺` model, as in Serre's computation of the Evens norm of a Kummer class.
+Together with {name}`TauCeti.IsPinLift.eq_or_eq_neg` this says that over such a field the lift
+exists and is unique up to sign: it is the input that lets a cocycle valued in $`O_2` be compared
+with one valued in the $`\operatorname{Pin}^+` model, as in Serre's computation of the Evens norm of
+a Kummer class.
 
 ## Main results
 
-* `TauCeti.exists_isPinLift_of_forall_isSquare`: every orthogonal `2 × 2` matrix over a field of
-  characteristic not two in which sums of two squares are squares has a `Pin⁺` lift.
-* `TauCeti.exists_isPinLift`: the case of a separably closed field.
+* {forward}`TauCeti.exists_isPinLift_of_forall_isSquare`: every orthogonal $`2 \times 2` matrix over
+  a field of characteristic not two in which sums of two squares are squares has a
+  $`\operatorname{Pin}^+` lift.
+* {forward}`TauCeti.exists_isPinLift`: the case of a separably closed field.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, §1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -48,8 +54,9 @@ open Matrix
 
 variable {F : Type*} [Field F]
 
-/-- The reflection of the standard quadratic form in an anisotropic vector `v` has a `Pin⁺` lift,
-the unit vector `s⁻¹ v` for a square root `s` of `v ⬝ᵥ v`. -/
+/-- The reflection of the standard quadratic form in an anisotropic vector {lean}`v` has a
+$`\operatorname{Pin}^+` lift, the unit vector $`s^{-1} v` for a square root $`s` of {lean}`v ⬝ᵥ v`.
+-/
 private theorem exists_isPinLift_toMatrix'_reflection
     (hF : ∀ a b : F, IsSquare (a * a + b * b)) (v : Fin 2 → F)
     [Invertible (toQuadraticForm' (1 : Matrix (Fin 2) (Fin 2) F) v)] :
@@ -75,9 +82,9 @@ private theorem exists_isPinLift_toMatrix'_reflection
     vecMulVec_apply, smul_eq_mul, mul_inv]
   ring
 
-/-- **Every orthogonal matrix of the plane has a `Pin⁺` lift** over a field of characteristic not
-two in which every sum of two squares is a square, such as `ℝ` or a separably closed field. The
-lift is unique up to sign (`TauCeti.IsPinLift.eq_or_eq_neg`). -/
+/-- *Every orthogonal matrix of the plane has a $`\operatorname{Pin}^+` lift* over a field of
+characteristic not two in which every sum of two squares is a square, such as $`\mathbb{R}` or a
+separably closed field. The lift is unique up to sign ({name}`TauCeti.IsPinLift.eq_or_eq_neg`). -/
 theorem exists_isPinLift_of_forall_isSquare [NeZero (2 : F)]
     (hF : ∀ a b : F, IsSquare (a * a + b * b)) {P : Matrix (Fin 2) (Fin 2) F}
     (hP : P ∈ orthogonalGroup (Fin 2) F) :
@@ -111,8 +118,9 @@ theorem exists_isPinLift_of_forall_isSquare [NeZero (2 : F)]
   rw [Matrix.mul_assoc, hDD, Matrix.mul_one] at h
   exact ⟨_, h⟩
 
-/-- **Every orthogonal matrix of the plane has a `Pin⁺` lift** over a separably closed field of
-characteristic not two. The lift is unique up to sign (`TauCeti.IsPinLift.eq_or_eq_neg`). -/
+/-- *Every orthogonal matrix of the plane has a $`\operatorname{Pin}^+` lift* over a separably
+closed field of characteristic not two. The lift is unique up to sign
+({name}`TauCeti.IsPinLift.eq_or_eq_neg`). -/
 theorem exists_isPinLift [IsSepClosed F] [NeZero (2 : F)] {P : Matrix (Fin 2) (Fin 2) F}
     (hP : P ∈ orthogonalGroup (Fin 2) F) : ∃ x, IsPinLift x P :=
   exists_isPinLift_of_forall_isSquare (fun _ _ => IsSepClosed.isSquare _) hP

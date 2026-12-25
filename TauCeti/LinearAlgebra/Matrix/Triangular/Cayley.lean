@@ -11,24 +11,29 @@ public import TauCeti.LinearAlgebra.Matrix.RaisesDegree
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley coordinate of triangular matrices
 
-The Cayley coordinate `TauCeti.cayleyCoord 1`, `x ↦ (1 - x)(1 + x)⁻¹`, exchanges strictly upper
-triangular and upper unitriangular matrices, provided `2` is invertible for the second direction.
+The Cayley coordinate {name}`TauCeti.cayleyCoord` at $`1`, $`x \mapsto (1 - x)(1 + x)^{-1}`,
+exchanges strictly upper triangular and upper unitriangular matrices, provided $`2` is invertible
+for the second direction.
 
 ## Main results
 
-* `Matrix.isUpperUnitriangular_cayleyCoord_one_of_isUpperTriangular_of_diag_eq_zero`: the Cayley
-  coordinate of a strictly upper triangular matrix is upper unitriangular.
-* `Matrix.IsUpperUnitriangular.isUnit_one_add`: for upper unitriangular `u` and `2` a unit,
-  `1 + u` is invertible.
-* `Matrix.IsUpperUnitriangular.isUpperTriangular_cayleyCoord_one`,
-  `Matrix.IsUpperUnitriangular.cayleyCoord_one_apply_diag`: the Cayley coordinate of an upper
-  unitriangular matrix is strictly upper triangular when `2` is a unit.
-* `Matrix.RaisesDegree.cayleyCoord_one`, `Matrix.RaisesDegree.cayleyCoord_one_sub_one`: the
-  corresponding degree bounds on the Cayley coordinate for a grading of the indices.
+* {forward}`Matrix.isUpperUnitriangular_cayleyCoord_one_of_isUpperTriangular_of_diag_eq_zero`: the
+  Cayley coordinate of a strictly upper triangular matrix is upper unitriangular.
+* {forward}`Matrix.IsUpperUnitriangular.isUnit_one_add`: for upper unitriangular $`u` and $`2` a
+  unit, $`1 + u` is invertible.
+* {forward}`Matrix.IsUpperUnitriangular.isUpperTriangular_cayleyCoord_one`,
+  {forward}`Matrix.IsUpperUnitriangular.cayleyCoord_one_apply_diag`: the Cayley coordinate of an
+  upper unitriangular matrix is strictly upper triangular when $`2` is a unit.
+* {forward}`Matrix.RaisesDegree.cayleyCoord_one`,
+  {forward}`Matrix.RaisesDegree.cayleyCoord_one_sub_one`: the corresponding degree bounds on the
+  Cayley coordinate for a grading of the indices.
 -/
 
 public section
@@ -39,7 +44,7 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [LinearOrder n]
 
-/-- **The Cayley coordinate of a strictly upper triangular matrix is upper unitriangular.** -/
+/-- *The Cayley coordinate of a strictly upper triangular matrix is upper unitriangular.* -/
 theorem isUpperUnitriangular_cayleyCoord_one_of_isUpperTriangular_of_diag_eq_zero [Ring R]
     {Y : Matrix n n R} (hY : Y.IsUpperTriangular) (hd : ∀ i, Y i i = 0) :
     (cayleyCoord 1 Y).IsUpperUnitriangular := by
@@ -52,14 +57,14 @@ theorem isUpperUnitriangular_cayleyCoord_one_of_isUpperTriangular_of_diag_eq_zer
 
 variable [CommRing R] {u : Matrix n n R}
 
-/-- For an upper unitriangular `u`, `1 + u` is invertible when `2` is a unit. -/
+/-- For an upper unitriangular {lean}`u`, $`1 + u` is invertible when $`2` is a unit. -/
 theorem IsUpperUnitriangular.isUnit_one_add (hu : u.IsUpperUnitriangular)
     (h2 : IsUnit (2 : R)) : IsUnit (1 + u) := by
   have h := hu.isNilpotent_sub_one.isUnit_add_left_of_commute h2.ofNat_of_algebra
     (Commute.ofNat_right _ 2)
   rwa [← one_add_one_eq_two, add_assoc, add_sub_cancel] at h
 
-/-- The Cayley coordinate of an upper unitriangular matrix is upper triangular when `2` is a
+/-- The Cayley coordinate of an upper unitriangular matrix is upper triangular when $`2` is a
 unit. -/
 theorem IsUpperUnitriangular.isUpperTriangular_cayleyCoord_one (hu : u.IsUpperUnitriangular)
     (h2 : IsUnit (2 : R)) : (cayleyCoord 1 u).IsUpperTriangular := by
@@ -70,7 +75,7 @@ theorem IsUpperUnitriangular.isUpperTriangular_cayleyCoord_one (hu : u.IsUpperUn
   rw [cayleyCoord_one_eq_ringInverse_mul]
   exact hinv.mul (blockTriangular_one.sub hu.isUpperTriangular)
 
-/-- The Cayley coordinate of an upper unitriangular matrix has zero diagonal when `2` is a
+/-- The Cayley coordinate of an upper unitriangular matrix has zero diagonal when $`2` is a
 unit. -/
 theorem IsUpperUnitriangular.cayleyCoord_one_apply_diag (hu : u.IsUpperUnitriangular)
     (h2 : IsUnit (2 : R)) (i : n) : cayleyCoord 1 u i i = 0 := by
@@ -87,15 +92,16 @@ section RaisesDegree
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {deg : ι → ℤ} {d : ℤ} {M : Matrix ι ι R}
 
-/-- If `M - 1` raises the degree by at least `d ≥ 0`, then so does the Cayley coordinate of `M`. -/
+/-- If $`M - 1` raises the degree by at least $`d \ge 0`, then so does the Cayley coordinate of
+{lean}`M`. -/
 theorem RaisesDegree.cayleyCoord_one (hM : (M - 1).RaisesDegree deg d) (hd : 0 ≤ d) :
     (cayleyCoord 1 M).RaisesDegree deg d := by
   rw [cayleyCoord_def, ← nonsing_inv_eq_ringInverse, ← neg_sub]
   simpa only [add_zero] using hM.neg.mul
     ((raisesDegree_one deg le_rfl).add (hM.mono hd).of_sub_one).inv
 
-/-- If `M` raises the degree by at least `d ≥ 0`, then its Cayley coordinate differs from the
-identity by a matrix that raises the degree by at least `d`. -/
+/-- If {lean}`M` raises the degree by at least $`d \ge 0`, then its Cayley coordinate differs from
+the identity by a matrix that raises the degree by at least {lean}`d`. -/
 theorem RaisesDegree.cayleyCoord_one_sub_one (hM : M.RaisesDegree deg d) (hd : 0 ≤ d) :
     (cayleyCoord 1 M - 1).RaisesDegree deg d := by
   have hden := ((raisesDegree_one deg le_rfl).add (hM.mono hd)).inv

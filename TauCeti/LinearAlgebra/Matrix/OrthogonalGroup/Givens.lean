@@ -7,25 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Givens rotations
 
-A plane (Givens) rotation in the coordinates `p ≠ q` changes only the entries `p` and `q` of a
-vector, by `x_p ↦ c x_p + s x_q` and `x_q ↦ -s x_p + c x_q`. For `c² + s² = 1` it is an
-orthogonal matrix.
+A plane (Givens) rotation in the coordinates $`p \ne q` changes only the entries $`p` and $`q` of a
+vector, by $`x_p \mapsto c x_p + s x_q` and $`x_q \mapsto -s x_p + c x_q`. For $`c^2 + s^2 = 1` it
+is an orthogonal matrix.
 
 ## Main definitions
 
-* `TauCeti.givens p q c s`: the plane rotation matrix in the coordinates `p`, `q`.
+* {forward}`TauCeti.givens` applied to $`p`, $`q`, $`c`, $`s`: the plane rotation matrix in the
+  coordinates $`p`, $`q`.
 
 ## Main results
 
-* `TauCeti.givens_mulVec_apply_left`, `TauCeti.givens_mulVec_apply_right`,
-  `TauCeti.givens_mulVec_apply_of_ne`: the action of a plane rotation.
-* `TauCeti.givens_transpose`: the transpose of a plane rotation is the rotation by `-s`.
-* `TauCeti.givens_transpose_mul_self`, `TauCeti.givens_mul_transpose_self`,
-  `TauCeti.givens_mem_orthogonalGroup`: a plane rotation with `c² + s² = 1` is orthogonal.
+* {forward}`TauCeti.givens_mulVec_apply_left`, {forward}`TauCeti.givens_mulVec_apply_right`,
+  {forward}`TauCeti.givens_mulVec_apply_of_ne`: the action of a plane rotation.
+* {forward}`TauCeti.givens_transpose`: the transpose of a plane rotation is the rotation by $`-s`.
+* {forward}`TauCeti.givens_transpose_mul_self`, {forward}`TauCeti.givens_mul_transpose_self`,
+  {forward}`TauCeti.givens_mem_orthogonalGroup`: a plane rotation with $`c^2 + s^2 = 1` is
+  orthogonal.
 -/
 
 public section
@@ -36,8 +41,9 @@ namespace TauCeti
 
 variable {ι R : Type*} [DecidableEq ι]
 
-/-- The plane (Givens) rotation in the coordinates `p ≠ q`: the identity matrix except for the
-`(p, p)` and `(q, q)` entries `c`, the `(p, q)` entry `s` and the `(q, p)` entry `-s`. -/
+/-- The plane (Givens) rotation in the coordinates $`p \ne q`: the identity matrix except for the
+$`(p, p)` and $`(q, q)` entries {lean}`c`, the $`(p, q)` entry {lean}`s` and the $`(q, p)` entry
+$`-s`. -/
 def givens [Ring R] (p q : ι) (c s : R) : Matrix ι ι R :=
   Matrix.of fun i j ↦
     if i = p ∧ j = p ∨ i = q ∧ j = q then c
@@ -45,7 +51,7 @@ def givens [Ring R] (p q : ι) (c s : R) : Matrix ι ι R :=
     else if i = q ∧ j = p then -s
     else if i = j then 1 else 0
 
-/-- The entries of `givens p q c s`. -/
+/-- The entries of {lean}`givens p q c s`. -/
 theorem givens_apply [Ring R] (p q : ι) (c s : R) (i j : ι) :
     givens p q c s i j =
       if i = p ∧ j = p ∨ i = q ∧ j = q then c
@@ -53,7 +59,7 @@ theorem givens_apply [Ring R] (p q : ι) (c s : R) (i j : ι) :
       else if i = q ∧ j = p then -s
       else if i = j then 1 else 0 := (rfl)
 
-/-- The transpose of a plane rotation is the rotation by `-s`. -/
+/-- The transpose of a plane rotation is the rotation by $`-s`. -/
 @[simp]
 theorem givens_transpose [Ring R] (p q : ι) (c s : R) :
     (givens p q c s)ᵀ = givens p q c (-s) := by
@@ -66,7 +72,7 @@ section MulVec
 
 variable [Fintype ι] [Ring R] {p q : ι} (c s : R) (x : ι → R)
 
-/-- A plane rotation replaces the entry `p` by `c x_p + s x_q`. -/
+/-- A plane rotation replaces the entry {lean}`p` by $`c x_p + s x_q`. -/
 @[simp]
 theorem givens_mulVec_apply_left (hpq : p ≠ q) :
     (givens p q c s *ᵥ x) p = c * x p + s * x q := by
@@ -74,7 +80,7 @@ theorem givens_mulVec_apply_left (hpq : p ≠ q) :
   · simp [givens_apply, hpq, Ne.symm hpq]
   · simp [givens_apply, hpq, hj.1, hj.2, Ne.symm hj.1]
 
-/-- A plane rotation replaces the entry `q` by `-s x_p + c x_q`. -/
+/-- A plane rotation replaces the entry {lean}`q` by $`-s x_p + c x_q`. -/
 @[simp]
 theorem givens_mulVec_apply_right (hpq : p ≠ q) :
     (givens p q c s *ᵥ x) q = -(s * x p) + c * x q := by
@@ -82,7 +88,7 @@ theorem givens_mulVec_apply_right (hpq : p ≠ q) :
   · simp [givens_apply, hpq, Ne.symm hpq]
   · simp [givens_apply, Ne.symm hpq, hj.1, hj.2, Ne.symm hj.2]
 
-/-- A plane rotation fixes the entries other than `p` and `q`. -/
+/-- A plane rotation fixes the entries other than {lean}`p` and {lean}`q`. -/
 @[simp]
 theorem givens_mulVec_apply_of_ne {i : ι} (hp : i ≠ p) (hq : i ≠ q) :
     (givens p q c s *ᵥ x) i = x i := by
@@ -92,8 +98,8 @@ theorem givens_mulVec_apply_of_ne {i : ι} (hp : i ≠ p) (hq : i ≠ q) :
 
 end MulVec
 
-/-- **A plane rotation is orthogonal**: for `p ≠ q` and `c² + s² = 1`,
-`(givens p q c s)ᵀ * givens p q c s = 1`. -/
+/-- *A plane rotation is orthogonal*: for $`p \ne q` and $`c^2 + s^2 = 1`,
+{lean}`(givens p q c s)ᵀ * givens p q c s = 1`. -/
 theorem givens_transpose_mul_self [Fintype ι] [CommRing R] {p q : ι} {c s : R} (hpq : p ≠ q)
     (hcs : c ^ 2 + s ^ 2 = 1) : (givens p q c s)ᵀ * givens p q c s = 1 := by
   refine ext_iff_mulVec.2 fun x ↦ funext fun i ↦ ?_
@@ -108,14 +114,14 @@ theorem givens_transpose_mul_self [Fintype ι] [CommRing R] {p q : ι} {c s : R}
     linear_combination x i * hcs
   simp only [givens_mulVec_apply_of_ne _ _ _ hip hiq]
 
-/-- **A plane rotation is orthogonal**, the right-sided form: for `p ≠ q` and `c² + s² = 1`,
-`givens p q c s * (givens p q c s)ᵀ = 1`. -/
+/-- *A plane rotation is orthogonal*, the right-sided form: for $`p \ne q` and $`c^2 + s^2 = 1`,
+{lean}`givens p q c s * (givens p q c s)ᵀ = 1`. -/
 theorem givens_mul_transpose_self [Fintype ι] [CommRing R] {p q : ι} {c s : R} (hpq : p ≠ q)
     (hcs : c ^ 2 + s ^ 2 = 1) : givens p q c s * (givens p q c s)ᵀ = 1 := by
   simpa using givens_transpose_mul_self (s := -s) hpq (by rwa [neg_sq])
 
-/-- For `p ≠ q` and `c² + s² = 1`, the plane rotation `givens p q c s` lies in the orthogonal
-group. -/
+/-- For $`p \ne q` and $`c^2 + s^2 = 1`, the plane rotation {lean}`givens p q c s` lies in the
+orthogonal group. -/
 theorem givens_mem_orthogonalGroup [Fintype ι] [CommRing R] {p q : ι} {c s : R} (hpq : p ≠ q)
     (hcs : c ^ 2 + s ^ 2 = 1) : givens p q c s ∈ Matrix.orthogonalGroup ι R :=
   (mem_orthogonalGroup_iff ι R).2 (givens_mul_transpose_self hpq hcs)

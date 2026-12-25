@@ -11,37 +11,44 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating vectors by a left- or right-separating form
 
-For a left-separating matrix `M` over a field (for example a nondegenerate one), the linear forms
-`w ↦ v ⬝ᵥ M *ᵥ w` determine `v`. This file records the two-vector form of that statement: if `x`
-is not a multiple of `u`, then some `w` is orthogonal to `u` but not to `x`. Otherwise the form of
-`x` would vanish on the kernel of the form of `u`, making it a multiple of that form by
-`Module.Dual.mem_span_singleton_of_ker_le_ker`, and left separation would make `x` the same
-multiple of `u`. This complements Mathlib's `Matrix.Nondegenerate.exists_not_ortho_of_ne_zero`,
-the case `u = 0`, and is the basic tool for moving vectors by transvections in the classical
-groups.
+For a left-separating matrix $`M` over a field (for example a nondegenerate one), the linear forms
+$`w \mapsto v \cdot M w` determine $`v`. This file records the two-vector form of that statement:
+if $`x` is not a multiple of $`u`, then some $`w` is orthogonal to $`u` but not to $`x`. Otherwise
+the form of $`x` would vanish on the kernel of the form of $`u`, making it a multiple of that form
+by {name}`Module.Dual.mem_span_singleton_of_ker_le_ker`, and left separation would make $`x` the
+same multiple of $`u`. This complements Mathlib's
+{name}`Matrix.Nondegenerate.exists_not_ortho_of_ne_zero`, the case $`u = 0`, and is the basic tool
+for moving vectors by transvections in the classical groups.
 
-For a right-separating matrix `M` over any commutative semiring (for example a nondegenerate one,
-over the field with two elements as well), two nonzero vectors `x` and `y` have a common vector `z`
-pairing nontrivially with both `M *ᵥ x` and `M *ᵥ y`.
+For a right-separating matrix $`M` over any commutative semiring (for example a nondegenerate one,
+over the field with two elements as well), two nonzero vectors $`x` and $`y` have a common vector
+$`z` pairing nontrivially with both $`M x` and $`M y`.
 
-The dot product itself, as the bilinear map `Matrix.dotProductBilin`, is left-separating: pairing a
-vector with the standard basis vectors recovers its coordinates.
+The dot product itself, as the bilinear map
+{name (scope := "Mathlib.LinearAlgebra.Matrix.ToLin")}`Matrix.dotProductBilin`, is left-separating:
+pairing a vector with the standard basis vectors recovers its coordinates.
 
 ## Main results
 
-* `Matrix.SeparatingLeft.exists_ortho_and_not_ortho_of_notMem_span` and
-  `Matrix.SeparatingLeft.exists_ortho_and_not_ortho_pair_of_notMem_span`: a vector orthogonal to
-  `u` but not to `x` (or to neither `x` nor `y`), when `x` (and `y`) do not lie on `K ∙ u`.
-* `Matrix.SeparatingRight.exists_not_ortho_and_not_ortho_of_ne_zero_of_ne_zero`: a vector `z` with
-  `z ⬝ᵥ M *ᵥ x ≠ 0` and `z ⬝ᵥ M *ᵥ y ≠ 0`, for nonzero `x` and `y`.
-* `Matrix.notMem_span_of_dotProduct_mulVec` and
-  `Matrix.notMem_span_of_dotProduct_mulVec_of_ne_zero`: separating a vector from `R ∙ a` when
-  `v ⬝ᵥ M *ᵥ ·` vanishes on one of `a`, `z` and not the other.
-* `Matrix.separatingLeft_dotProductBilin`: the dot product is a left-separating bilinear map.
+* {forward}`Matrix.SeparatingLeft.exists_ortho_and_not_ortho_of_notMem_span` and
+  {forward}`Matrix.SeparatingLeft.exists_ortho_and_not_ortho_pair_of_notMem_span`: a vector
+  orthogonal to $`u` but not to $`x` (or to neither $`x` nor $`y`), when $`x` (and $`y`) do not lie
+  on $`K \cdot u`.
+* {forward}`Matrix.SeparatingRight.exists_not_ortho_and_not_ortho_of_ne_zero_of_ne_zero`: a vector
+  $`z` with $`z \cdot M x \ne 0` and $`z \cdot M y \ne 0`, for nonzero
+  $`x` and $`y`.
+* {forward}`Matrix.notMem_span_of_dotProduct_mulVec` and
+  {forward}`Matrix.notMem_span_of_dotProduct_mulVec_of_ne_zero`: separating a vector from
+  $`R \cdot a` when $`w \mapsto v \cdot M w` vanishes on one of $`a`, $`z` and not the other.
+* {forward}`Matrix.separatingLeft_dotProductBilin`: the dot product is a left-separating bilinear
+  map.
 -/
 
 public section
@@ -50,8 +57,8 @@ namespace Matrix.SeparatingLeft
 
 variable {m n K : Type*} [Fintype m] [Fintype n] [Field K] {M : Matrix m n K}
 
-/-- **A vector orthogonal to `u` but not to `x`**, for a left-separating matrix `M`, when `x` is
-not a multiple of `u`. -/
+/-- *A vector orthogonal to {lean}`u` but not to {lean}`x`*, for a left-separating matrix {lean}`M`,
+when {lean}`x` is not a multiple of {lean}`u`. -/
 theorem exists_ortho_and_not_ortho_of_notMem_span (hM : M.SeparatingLeft) {u x : m → K}
     (hx : x ∉ K ∙ u) : ∃ w, u ⬝ᵥ M *ᵥ w = 0 ∧ x ⬝ᵥ M *ᵥ w ≠ 0 := by
   classical
@@ -71,8 +78,8 @@ theorem exists_ortho_and_not_ortho_of_notMem_span (hM : M.SeparatingLeft) {u x :
   simpa [F, Matrix.toLinearMap₂'_apply', sub_dotProduct, smul_dotProduct, sub_eq_zero,
     eq_comm] using congr($hc w)
 
-/-- **A vector orthogonal to `u` and to neither `x` nor `y`**, for a left-separating matrix `M`,
-when neither `x` nor `y` lies on `K ∙ u`. -/
+/-- *A vector orthogonal to {lean}`u` and to neither {lean}`x` nor {lean}`y`*, for a left-separating
+matrix {lean}`M`, when neither {lean}`x` nor {lean}`y` lies on $`K \cdot u`. -/
 theorem exists_ortho_and_not_ortho_pair_of_notMem_span (hM : M.SeparatingLeft) {u x y : m → K}
     (hx : x ∉ K ∙ u) (hy : y ∉ K ∙ u) :
     ∃ w, u ⬝ᵥ M *ᵥ w = 0 ∧ x ⬝ᵥ M *ᵥ w ≠ 0 ∧ y ⬝ᵥ M *ᵥ w ≠ 0 := by
@@ -91,9 +98,10 @@ namespace Matrix.SeparatingRight
 
 variable {m n R : Type*} [Fintype m] [Fintype n] [CommSemiring R] {M : Matrix m n R}
 
-/-- If `M` is right-separating (for example nondegenerate) and `x`, `y` are nonzero, then some `z`
-pairs nontrivially with both: `z ⬝ᵥ M *ᵥ x ≠ 0` and `z ⬝ᵥ M *ᵥ y ≠ 0`. This holds over any
-commutative semiring, in particular over the field with two elements. -/
+/-- If {lean}`M` is right-separating (for example nondegenerate) and {lean}`x`, {lean}`y` are
+nonzero, then some $`z` pairs nontrivially with both:
+{lean}`∃ z, z ⬝ᵥ M *ᵥ x ≠ 0 ∧ z ⬝ᵥ M *ᵥ y ≠ 0`. This holds over any commutative semiring, in
+particular over the field with two elements. -/
 theorem exists_not_ortho_and_not_ortho_of_ne_zero_of_ne_zero (hM : M.SeparatingRight)
     {x y : n → R} (hx : x ≠ 0) (hy : y ≠ 0) :
     ∃ z, z ⬝ᵥ M *ᵥ x ≠ 0 ∧ z ⬝ᵥ M *ᵥ y ≠ 0 := by
@@ -110,15 +118,16 @@ end Matrix.SeparatingRight
 
 namespace Matrix
 
-/-- If `v ⬝ᵥ M *ᵥ a = 0` and `v ⬝ᵥ M *ᵥ z ≠ 0`, then `z` is not a scalar multiple of `a`. -/
+/-- If {lean}`v ⬝ᵥ M *ᵥ a = 0` and {lean}`v ⬝ᵥ M *ᵥ z ≠ 0`, then {lean}`z` is not a scalar multiple
+of {lean}`a`. -/
 theorem notMem_span_of_dotProduct_mulVec {m n R : Type*} [Fintype m] [Fintype n]
     [CommSemiring R] {M : Matrix m n R} {v : m → R} {a z : n → R}
     (ha : v ⬝ᵥ M *ᵥ a = 0) (hz : v ⬝ᵥ M *ᵥ z ≠ 0) : z ∉ R ∙ a := fun hza ↦ by
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hza
   simp [mulVec_smul, ha] at hz
 
-/-- Over a commutative semiring without zero divisors, if `v ⬝ᵥ M *ᵥ z = 0`, `v ⬝ᵥ M *ᵥ a ≠ 0`,
-and `z ≠ 0`, then `z` is not a scalar multiple of `a`. -/
+/-- Over a commutative semiring without zero divisors, if {lean}`v ⬝ᵥ M *ᵥ z = 0`,
+{lean}`v ⬝ᵥ M *ᵥ a ≠ 0`, and $`z \ne 0`, then {lean}`z` is not a scalar multiple of {lean}`a`. -/
 theorem notMem_span_of_dotProduct_mulVec_of_ne_zero {m n R : Type*} [Fintype m] [Fintype n]
     [CommSemiring R] [NoZeroDivisors R] {M : Matrix m n R} {v : m → R} {a z : n → R}
     (hz : v ⬝ᵥ M *ᵥ z = 0) (ha : v ⬝ᵥ M *ᵥ a ≠ 0) (hz₀ : z ≠ 0) : z ∉ R ∙ a := fun hza ↦ by
@@ -126,8 +135,9 @@ theorem notMem_span_of_dotProduct_mulVec_of_ne_zero {m n R : Type*} [Fintype m] 
   obtain rfl : c = 0 := by simpa [mulVec_smul, ha] using hz
   exact hz₀ (zero_smul R a)
 
-/-- The dot product on `m → A` is left-separating: a vector pairing to zero with every vector is
-zero, as its pairing with the standard basis vector `Pi.single i 1` is its `i`-th coordinate. -/
+/-- The dot product on $`m \to A` is left-separating: a vector pairing to zero with every vector is
+zero, as its pairing with the $`i`-th standard basis vector (built with {name}`Pi.single`) is its
+$`i`-th coordinate. -/
 theorem separatingLeft_dotProductBilin {m R S A : Type*} [Fintype m] [Semiring R] [Semiring S]
     [NonAssocSemiring A] [Module R A] [Module S A] [SMulCommClass S R A] [SMulCommClass S A A]
     [IsScalarTower R A A] :

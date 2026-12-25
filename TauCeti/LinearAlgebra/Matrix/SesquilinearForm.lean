@@ -21,90 +21,105 @@ import TauCeti.LinearAlgebra.Matrix.Nondegenerate
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard sesquilinear form with a specified twist
 
-For a ring endomorphism `σ`, the form `sesquilinearForm σ` is linear in its first argument and
-`σ`-semilinear in its second: `h(x,y) = ∑ i, x i * σ (y i)`. It is nondegenerate when `σ` is
-injective, and for an automorphism `σ` it identifies the second coordinate space semilinearly
-with the dual of the first. When `σ` is involutive, the form has Hermitian symmetry. This
-orientation is useful for Hermitian duals of codes over finite fields.
+For a ring endomorphism $`\sigma`, the form $`\operatorname{sesquilinearForm}(\sigma)` is linear in
+its first argument and $`\sigma`-semilinear in its second: $`h(x,y) = \sum_i x_i \, \sigma(y_i)`. It
+is nondegenerate when $`\sigma` is injective, and for an automorphism $`\sigma` it identifies the
+second coordinate space semilinearly with the dual of the first. When $`\sigma` is involutive, the
+form has Hermitian symmetry. This orientation is useful for Hermitian duals of codes over finite
+fields.
 
 This identification with the dual gives a nondegenerate pairing for studying orthogonality
 in finite coordinate spaces.
 
-The API is in `RingHom`: use `σ.sesquilinearForm`, or `RingHom.sesquilinearForm σ`. Results that
-need an automorphism are in `RingEquiv`.
+The API is in {name}`RingHom`: apply {forward}`RingHom.sesquilinearForm` to $`\sigma`, or use dot
+notation on $`\sigma`. Results that need an automorphism are in {name}`RingEquiv`.
 
-For bases `b₁` and `b₂`, swapping the arguments of a sesquilinear map `B` transposes its Gram
-matrix `LinearMap.toMatrix₂ b₁ b₂ B` (`LinearMap.toMatrix₂_flip`), so a form on a single module
-and its flip have the same Gram determinant (`LinearMap.det_toMatrix₂_flip`).
+For bases $`b_1` and $`b_2`, swapping the arguments of a sesquilinear map $`B` transposes its Gram
+matrix in these bases, given by {name}`LinearMap.toMatrix₂` ({forward}`LinearMap.toMatrix₂_flip`),
+so a form on a single module and its flip have the same Gram determinant
+({forward}`LinearMap.det_toMatrix₂_flip`).
 
-For a module with a finite basis `b`, Mathlib's `Matrix.toLinearMapₛₗ₂ σ b b 1` is the
-sesquilinear form, `σ`-semilinear in its first argument, for which `b` is orthonormal. In
-coordinates it is `∑ i, σ (x i) * y i` (`Matrix.toLinearMapₛₗ₂_one_apply`); likewise the form of a
-diagonal matrix `diag (a₁, …, aₙ)` on `n → R` is `∑ i, σ (x i) * a i * y i`
-(`Matrix.toLinearMapₛₗ₂'_diagonal_apply`). For complex
-conjugation, or any star ring, it is Hermitian (`Matrix.star_toLinearMapₛₗ₂_one_apply`), and over
-a star-ordered ring without zero divisors it is positive definite
-(`Matrix.toLinearMapₛₗ₂_one_self_nonneg`, `Matrix.toLinearMapₛₗ₂_one_self_eq_zero_iff`). This is
-the Hermitian metric making a chosen basis orthonormal, for instance the increasing wedge basis of
-an exterior algebra.
+For a module with a finite basis $`b`, Mathlib's {name}`Matrix.toLinearMapₛₗ₂` applied to $`\sigma`,
+$`b`, $`b` and the identity matrix is the sesquilinear form, $`\sigma`-semilinear in its first
+argument, for which $`b` is orthonormal. In coordinates it is $`\sum_i \sigma(x_i) \, y_i`
+({forward}`Matrix.toLinearMapₛₗ₂_one_apply`); likewise the form of a diagonal matrix
+$`\operatorname{diag}(a_1, \ldots, a_n)` on $`n \to R` is $`\sum_i \sigma(x_i) \, a_i \, y_i`
+({forward}`Matrix.toLinearMapₛₗ₂'_diagonal_apply`). For complex conjugation, or any star ring, it is
+Hermitian ({forward}`Matrix.star_toLinearMapₛₗ₂_one_apply`), and over a star-ordered ring without
+zero divisors it is positive definite ({forward}`Matrix.toLinearMapₛₗ₂_one_self_nonneg`,
+{forward}`Matrix.toLinearMapₛₗ₂_one_self_eq_zero_iff`). This is the Hermitian metric making a chosen
+basis orthonormal, for instance the increasing wedge basis of an exterior algebra.
 
-More generally, for a ring endomorphism `σ` and a Gram matrix `Q`, write
-`B(x, y) = σ(x)ᵀ Q y` for the coordinate form `(σ ∘ x) ⬝ᵥ (Q *ᵥ y)`, the value of
-`Matrix.toLinearMapₛₗ₂' R σ (RingHom.id R) Q` (`Matrix.toLinearMapₛₗ₂'_apply'`; for the bilinear
-form of a `2 × 2` matrix, `Matrix.toLinearMap₂'_apply_fin_two`); its Gram matrix
-in the standard basis is `Q` (`LinearMap.toMatrix₂_basisFun_toLinearMapₛₗ₂'`). A nonzero value
-`B(x, y) ≠ 0` (in particular `B(x, y) = 1` over a nontrivial semiring) forces `x ≠ 0` and `y ≠ 0`
-(`Matrix.left_ne_zero_of_comp_dotProduct_mulVec_ne_zero`,
-`Matrix.right_ne_zero_of_comp_dotProduct_mulVec_ne_zero`,
-`Matrix.left_ne_zero_of_comp_dotProduct_mulVec_eq_one`,
-`Matrix.right_ne_zero_of_comp_dotProduct_mulVec_eq_one`). A matrix `g` with `σ(g)ᵀ Q g = Q`
-intertwines the row covectors `σ(x)ᵀ Q` (`Matrix.comp_mulVec_vecMul_vecMul`) and
-hence preserves `B` (`Matrix.comp_mulVec_dotProduct_mulVec_mulVec`); more generally
-`B(g x, g y) = σ(x)ᵀ (σ(g)ᵀ Q g) y` (`Matrix.comp_mulVec_dotProduct_mulVec_mulVec_eq`), so `g`
-multiplies `B` by `a` exactly when `σ(g)ᵀ Q g = a Q` (`Matrix.transpose_map_mul_mul_eq_smul_iff`),
-while orthogonality to `u`
-extends from `S` and `x` to `S ⊔ (R ∙ x)`
-(`Matrix.forall_mem_sup_span_singleton_comp_dotProduct_mulVec_eq_zero`). If `σ` is an involution and
-`σ(Q)ᵀ = ε Q`, then `(σ(ε) ε) • Q = Q` (`Matrix.map_mul_self_smul_eq_self`) and `B` is
-`ε`-Hermitian, `σ(B(x, y)) = ε B(y, x)` (`Matrix.apply_comp_dotProduct_mulVec`), with symmetric
-orthogonality (`Matrix.comp_dotProduct_mulVec_eq_zero_comm`,
-`Matrix.comp_dotProduct_mulVec_ne_zero_comm`) and transposed conjugate rank-one update
-`σ(x (σ(y)ᵀ Q))ᵀ = ε (Q y) σ(x)ᵀ` (`Matrix.transpose_map_vecMulVec_vecMul`). With `ε * ε = 1`,
-this gives `σ(ε) = ε` when `Q ≠ 0` over a domain (`Matrix.map_eq_self_of_mul_self_eq_one`,
-`Matrix.map_eq_self_of_mul_self_eq_one_of_det_ne_zero`), `B(y, x) = ε σ(B(x, y))`
-(`Matrix.comp_dotProduct_mulVec_swap`, `Matrix.comp_dotProduct_mulVec_eq_of_eq_one`), and a formula
-for `B(u + c x, u + c x)` when `x` is isotropic (`Matrix.comp_add_smul_dotProduct_mulVec_add_smul`).
+More generally, for a ring endomorphism $`\sigma` and a Gram matrix $`Q`, write
+$`B(x, y) = \sigma(x)^T Q y` for the coordinate form $`(\sigma \circ x) \cdot (Q y)`, the value of
+{name}`Matrix.toLinearMapₛₗ₂'` at $`\sigma`, the identity of $`R` and $`Q`
+({forward}`Matrix.toLinearMapₛₗ₂'_apply'`; for the bilinear form of a $`2 \times 2` matrix,
+{forward}`Matrix.toLinearMap₂'_apply_fin_two`); its Gram matrix in the standard basis is $`Q`
+({forward}`LinearMap.toMatrix₂_basisFun_toLinearMapₛₗ₂'`). A nonzero value $`B(x, y) \ne 0` (in
+particular $`B(x, y) = 1` over a nontrivial semiring) forces $`x \ne 0` and $`y \ne 0`
+({forward}`Matrix.left_ne_zero_of_comp_dotProduct_mulVec_ne_zero`,
+{forward}`Matrix.right_ne_zero_of_comp_dotProduct_mulVec_ne_zero`,
+{forward}`Matrix.left_ne_zero_of_comp_dotProduct_mulVec_eq_one`,
+{forward}`Matrix.right_ne_zero_of_comp_dotProduct_mulVec_eq_one`). A matrix $`g` with
+$`\sigma(g)^T Q g = Q` intertwines the row covectors $`\sigma(x)^T Q`
+({forward}`Matrix.comp_mulVec_vecMul_vecMul`) and hence preserves $`B`
+({forward}`Matrix.comp_mulVec_dotProduct_mulVec_mulVec`); more generally
+$`B(g x, g y) = \sigma(x)^T (\sigma(g)^T Q g) y`
+({forward}`Matrix.comp_mulVec_dotProduct_mulVec_mulVec_eq`), so $`g` multiplies $`B` by $`a` exactly
+when $`\sigma(g)^T Q g = a Q` ({forward}`Matrix.transpose_map_mul_mul_eq_smul_iff`), while
+orthogonality to $`u` extends from $`S` and $`x` to $`S \sqcup (R \cdot x)`
+({forward}`Matrix.forall_mem_sup_span_singleton_comp_dotProduct_mulVec_eq_zero`). If $`\sigma` is an
+involution and $`\sigma(Q)^T = \varepsilon Q`, then $`(\sigma(\varepsilon) \varepsilon) \cdot Q = Q`
+({forward}`Matrix.map_mul_self_smul_eq_self`) and $`B` is $`\varepsilon`-Hermitian,
+$`\sigma(B(x, y)) = \varepsilon B(y, x)` ({forward}`Matrix.apply_comp_dotProduct_mulVec`), with
+symmetric orthogonality ({forward}`Matrix.comp_dotProduct_mulVec_eq_zero_comm`,
+{forward}`Matrix.comp_dotProduct_mulVec_ne_zero_comm`) and transposed conjugate rank-one update
+$`\sigma(x (\sigma(y)^T Q))^T = \varepsilon (Q y) \sigma(x)^T`
+({forward}`Matrix.transpose_map_vecMulVec_vecMul`). With $`\varepsilon \cdot \varepsilon = 1`, this
+gives $`\sigma(\varepsilon) = \varepsilon` when $`Q \ne 0` over a domain
+({forward}`Matrix.map_eq_self_of_mul_self_eq_one`,
+{forward}`Matrix.map_eq_self_of_mul_self_eq_one_of_det_ne_zero`),
+$`B(y, x) = \varepsilon \sigma(B(x, y))` ({forward}`Matrix.comp_dotProduct_mulVec_swap`,
+{forward}`Matrix.comp_dotProduct_mulVec_eq_of_eq_one`), and a formula for $`B(u + c x, u + c x)`
+when $`x` is isotropic ({forward}`Matrix.comp_add_smul_dotProduct_mulVec_add_smul`).
 
-Over a field, if the trace `t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s` (which
-forces `ε * ε = 1` when `Q ≠ 0` or `Q` is invertible over a nonempty index type,
-`Matrix.mul_self_eq_one_of_trace` and `Matrix.mul_self_eq_one_of_trace_of_det_ne_zero`), a vector
-`u` with `B(u, x) ≠ 0` corrects to an isotropic `u + c x`
-(`Matrix.exists_comp_add_smul_dotProduct_mulVec_add_smul_eq_zero`). For invertible `Q`, one or two
-vectors outside a line `K ∙ u` are separated from `u` by the form when `σ` is surjective
-(`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero`,
-`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero_pair`), and when `u` is isotropic with
-`B(u, x) = 0` and `u ∉ K ∙ x` this yields an isotropic vector orthogonal to `x` and not to `u`
-(`Matrix.exists_comp_dotProduct_mulVec_self_eq_zero_and_eq_zero_and_ne_zero`); any two nonzero
-vectors also pair nontrivially with a common vector
-(`Matrix.exists_comp_dotProduct_mulVec_ne_zero_pair`). If moreover the trace
-has a nonzero kernel element and some nonzero vector is isotropic, a matrix scaling every isotropic
-vector is scalar (`Matrix.exists_eq_scalar_of_forall_mulVec_eq_smul`).
+Over a field, if the trace $`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with
+$`\sigma(s) = \varepsilon s` (which forces $`\varepsilon \cdot \varepsilon = 1` when $`Q \ne 0` or
+$`Q` is invertible over a nonempty index type, {forward}`Matrix.mul_self_eq_one_of_trace` and
+{forward}`Matrix.mul_self_eq_one_of_trace_of_det_ne_zero`), a vector $`u` with $`B(u, x) \ne 0`
+corrects to an isotropic $`u + c x`
+({forward}`Matrix.exists_comp_add_smul_dotProduct_mulVec_add_smul_eq_zero`). For invertible $`Q`,
+one or two vectors outside a line $`K \cdot u` are separated from $`u` by the form when $`\sigma` is
+surjective ({forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero`,
+{forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero_pair`), and when $`u` is
+isotropic with $`B(u, x) = 0` and $`u \notin K \cdot x` this yields an isotropic vector orthogonal
+to $`x` and not to $`u`
+({forward}`Matrix.exists_comp_dotProduct_mulVec_self_eq_zero_and_eq_zero_and_ne_zero`); any two
+nonzero vectors also pair nontrivially with a common vector
+({forward}`Matrix.exists_comp_dotProduct_mulVec_ne_zero_pair`). If moreover the trace has a nonzero
+kernel element and some nonzero vector is isotropic, a matrix scaling every isotropic vector is
+scalar ({forward}`Matrix.exists_eq_scalar_of_forall_mulVec_eq_smul`).
 
-Conversely, preserving `B` implies `σ(g)ᵀ Q g = Q` (`Matrix.transpose_map_mul_mul_eq_self`), and
-`Q.det ≠ 0` with injective `σ` yields `(Q u) (σ(u)ᵀ Q) ≠ 0`
-(`Matrix.vecMulVec_mulVec_comp_vecMul_ne_zero`). Hyperbolic and anisotropic splits
-(`Matrix.exists_eq_add_and_comp_dotProduct_mulVec_eq_zero`,
-`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_add_smul`,
-`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one`,
-`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_notMem_span`) together with the
-hyperbolic rescaling matrix `Matrix.hyperbolicRescaling` (`Matrix.hyperbolicRescaling_mulVec`,
-`Matrix.det_hyperbolicRescaling`, `Matrix.transpose_map_hyperbolicRescaling_mul_mul_self`) yield
-extensionality and `det` formulas (`Matrix.eq_of_mulVec_eq_of_comp_dotProduct_mulVec_eq_zero`,
-`Matrix.det_eq_mul_of_mulVec_eq_smul`, `Matrix.det_eq_mul_mul_of_mulVec_eq_smul`).
+Conversely, preserving $`B` implies $`\sigma(g)^T Q g = Q`
+({forward}`Matrix.transpose_map_mul_mul_eq_self`), and $`\det(Q) \ne 0` with injective $`\sigma`
+yields $`(Q u) (\sigma(u)^T Q) \ne 0` ({forward}`Matrix.vecMulVec_mulVec_comp_vecMul_ne_zero`).
+Hyperbolic and anisotropic splits
+({forward}`Matrix.exists_eq_add_and_comp_dotProduct_mulVec_eq_zero`,
+{forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_add_smul`,
+{forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one`,
+{forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_notMem_span`) together with the
+hyperbolic rescaling matrix {forward}`Matrix.hyperbolicRescaling`
+({forward}`Matrix.hyperbolicRescaling_mulVec`, {forward}`Matrix.det_hyperbolicRescaling`,
+{forward}`Matrix.transpose_map_hyperbolicRescaling_mul_mul_self`) yield extensionality and $`\det`
+formulas ({forward}`Matrix.eq_of_mulVec_eq_of_comp_dotProduct_mulVec_eq_zero`,
+{forward}`Matrix.det_eq_mul_of_mulVec_eq_smul`, {forward}`Matrix.det_eq_mul_mul_of_mulVec_eq_smul`).
 -/
 
 public section
@@ -115,14 +130,14 @@ open Matrix
 
 variable {R ι : Type*} [CommSemiring R] [Fintype ι]
 
-/-- The standard sesquilinear form, linear in the first argument and twisted by `σ`
-in the second. It is Hermitian when `σ` is involutive. -/
+/-- The standard sesquilinear form, linear in the first argument and twisted by {lean}`σ`
+in the second. It is Hermitian when {lean}`σ` is involutive. -/
 noncomputable def sesquilinearForm (σ : R →+* R) :
     (ι → R) →ₗ[R] (ι → R) →ₛₗ[σ] R := by
   classical
   exact Matrix.toLinearMapₛₗ₂' R (RingHom.id R) σ 1
 
-/-- The standard sesquilinear form evaluates as the coordinate sum `∑ i, x i * σ (y i)`. -/
+/-- The standard sesquilinear form evaluates as the coordinate sum {lean}`∑ i, x i * σ (y i)`. -/
 @[simp]
 theorem sesquilinearForm_apply (σ : R →+* R) (x y : ι → R) :
     sesquilinearForm σ x y = ∑ i, x i * σ (y i) := by
@@ -188,27 +203,30 @@ section GramMatrix
 
 variable {R n : Type*} [CommSemiring R] [Fintype n] {Q : Matrix n n R} {σ : R →+* R}
 
-/-- Acting by `g` on the left covector of `Q` pulls back `Q` to `(g.map σ)ᵀ * Q * g`. -/
+/-- Acting by {lean}`g` on the left covector of {lean}`Q` pulls back {lean}`Q` to
+{lean}`(g.map σ)ᵀ * Q * g`. -/
 theorem comp_mulVec_vecMul_vecMul_eq (g : Matrix n n R) (x : n → R) :
     (σ ∘ (g *ᵥ x)) ᵥ* Q ᵥ* g = (σ ∘ x) ᵥ* ((g.map σ)ᵀ * Q * g) := by
   rw [(funext (σ.map_mulVec g x) : σ ∘ (g *ᵥ x) = _), ← vecMul_transpose, vecMul_vecMul,
     vecMul_vecMul, ← Matrix.mul_assoc]
 
-/-- **A matrix preserving the form intertwines its row covectors.** If `σ(g)ᵀ Q g = Q`, then
-`(σ(g x)ᵀ Q) g = σ(x)ᵀ Q`. -/
+/-- *A matrix preserving the form intertwines its row covectors.* If $`\sigma(g)^T Q g = Q`, then
+$`(\sigma(g x)^T Q) g = \sigma(x)^T Q`. -/
 theorem comp_mulVec_vecMul_vecMul {g : Matrix n n R} (hg : (g.map σ)ᵀ * Q * g = Q)
     (x : n → R) :
     (σ ∘ (g *ᵥ x)) ᵥ* Q ᵥ* g = (σ ∘ x) ᵥ* Q := by
   rw [comp_mulVec_vecMul_vecMul_eq, hg]
 
-/-- **The form pulled back along `g` has Gram matrix `σ(g)ᵀ Q g`.** For the `σ`-sesquilinear form
-`B(x, y) = σ(x)ᵀ Q y`, `B(g x, g y) = σ(x)ᵀ (σ(g)ᵀ Q g) y`. -/
+/-- *The form pulled back along {lean}`g` has Gram matrix $`\sigma(g)^T Q g`.* For the
+{lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y`,
+$`B(g x, g y) = \sigma(x)^T (\sigma(g)^T Q g) y`. -/
 theorem comp_mulVec_dotProduct_mulVec_mulVec_eq (g : Matrix n n R) (x y : n → R) :
     (σ ∘ (g *ᵥ x)) ⬝ᵥ (Q *ᵥ (g *ᵥ y)) = (σ ∘ x) ⬝ᵥ (((g.map σ)ᵀ * Q * g) *ᵥ y) := by
   rw [dotProduct_mulVec, dotProduct_mulVec, comp_mulVec_vecMul_vecMul_eq, ← dotProduct_mulVec]
 
-/-- **Similitudes of a form.** A matrix `g` satisfies `σ(g)ᵀ Q g = a • Q` if and only if it
-multiplies every value of the `σ`-sesquilinear form `B(x, y) = σ(x)ᵀ Q y` by `a`. -/
+/-- *Similitudes of a form.* A matrix {lean}`g` satisfies $`\sigma(g)^T Q g = a \cdot Q` if and only
+if it multiplies every value of the {lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y` by
+{lean}`a`. -/
 theorem transpose_map_mul_mul_eq_smul_iff {g : Matrix n n R} {a : R} :
     (g.map σ)ᵀ * Q * g = a • Q ↔
       ∀ x y : n → R, (σ ∘ (g *ᵥ x)) ⬝ᵥ (Q *ᵥ (g *ᵥ y)) = a * ((σ ∘ x) ⬝ᵥ (Q *ᵥ y)) := by
@@ -220,29 +238,31 @@ theorem transpose_map_mul_mul_eq_smul_iff {g : Matrix n n R} {a : R} :
   rw [TauCeti.map_comp_single, map_one] at hi
   simpa [smul_mulVec] using hi
 
-/-- **A matrix preserving the form preserves its values.** For the `σ`-sesquilinear form
-`B(x, y) = σ(x)ᵀ Q y` of Gram matrix `Q`, if `σ(g)ᵀ Q g = Q`, then `B(g x, g y) = B(x, y)`. -/
+/-- *A matrix preserving the form preserves its values.* For the {lean}`σ`-sesquilinear form
+$`B(x, y) = \sigma(x)^T Q y` of Gram matrix {lean}`Q`, if $`\sigma(g)^T Q g = Q`, then
+$`B(g x, g y) = B(x, y)`. -/
 theorem comp_mulVec_dotProduct_mulVec_mulVec {g : Matrix n n R} (hg : (g.map σ)ᵀ * Q * g = Q)
     (x y : n → R) :
     (σ ∘ (g *ᵥ x)) ⬝ᵥ (Q *ᵥ (g *ᵥ y)) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y) := by
   rw [comp_mulVec_dotProduct_mulVec_mulVec_eq, hg]
 
-/-- A matrix `g` satisfies `σ(g)ᵀ Q g = Q` if and only if it preserves all values of the
-`σ`-sesquilinear form `B(x, y) = σ(x)ᵀ Q y`. -/
+/-- A matrix {lean}`g` satisfies $`\sigma(g)^T Q g = Q` if and only if it preserves all values of
+the {lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y`. -/
 theorem transpose_map_mul_mul_eq_self_iff {g : Matrix n n R} :
     (g.map σ)ᵀ * Q * g = Q ↔
       ∀ x y : n → R, (σ ∘ (g *ᵥ x)) ⬝ᵥ (Q *ᵥ (g *ᵥ y)) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y) := by
   simpa using transpose_map_mul_mul_eq_smul_iff (σ := σ) (Q := Q) (g := g) (a := 1)
 
-/-- **A matrix preserving all values of the form preserves its Gram matrix.** For the
-`σ`-sesquilinear form `B(x, y) = σ(x)ᵀ Q y` of Gram matrix `Q`, if `B(g x, g y) = B(x, y)` for all
-`x, y`, then `σ(g)ᵀ Q g = Q`. -/
+/-- *A matrix preserving all values of the form preserves its Gram matrix.* For the
+{lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y` of Gram matrix {lean}`Q`, if
+$`B(g x, g y) = B(x, y)` for all $`x, y`, then $`\sigma(g)^T Q g = Q`. -/
 theorem transpose_map_mul_mul_eq_self {g : Matrix n n R}
     (hg : ∀ x y : n → R, (σ ∘ (g *ᵥ x)) ⬝ᵥ (Q *ᵥ (g *ᵥ y)) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)) :
     (g.map σ)ᵀ * Q * g = Q :=
   transpose_map_mul_mul_eq_self_iff.mpr hg
 
-/-- Applying `σ(Q)ᵀ = ε Q` twice for an involutive `σ` gives `(σ(ε) * ε) • Q = Q`. -/
+/-- Applying $`\sigma(Q)^T = \varepsilon Q` twice for an involutive {lean}`σ` gives
+$`(\sigma(\varepsilon) \cdot \varepsilon) \cdot Q = Q`. -/
 theorem map_mul_self_smul_eq_self {R n : Type*} [Semiring R] {Q : Matrix n n R} {σ : R →+* R}
     (hσ : Function.Involutive σ) {ε : R} (hQ : (Q.map σ)ᵀ = ε • Q) :
     (σ ε * ε) • Q = Q :=
@@ -251,8 +271,9 @@ theorem map_mul_self_smul_eq_self {R n : Type*} [Semiring R] {Q : Matrix n n R} 
     _ = ((ε • Q).map σ)ᵀ := by rw [map_smul' _ _ _ (map_mul σ), transpose_smul]
     _ = Q := by rw [← hQ, transpose_map, transpose_transpose, map_map, hσ.comp_self, map_id]
 
-/-- **An `ε`-Hermitian form.** For the `σ`-sesquilinear form `B(x, y) = σ(x)ᵀ Q y` of Gram matrix
-`Q`, if `σ` is an involution and `σ(Q)ᵀ = ε Q`, then `σ(B(x, y)) = ε B(y, x)`. -/
+/-- *An {lean}`ε`-Hermitian form.* For the {lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y`
+of Gram matrix {lean}`Q`, if {lean}`σ` is an involution and $`\sigma(Q)^T = \varepsilon Q`, then
+$`\sigma(B(x, y)) = \varepsilon B(y, x)`. -/
 theorem apply_comp_dotProduct_mulVec (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) (x y : n → R) :
     σ ((σ ∘ x) ⬝ᵥ (Q *ᵥ y)) = ε * ((σ ∘ y) ⬝ᵥ (Q *ᵥ x)) := by
@@ -265,30 +286,30 @@ theorem comp_add_dotProduct_mulVec (u v w : n → R) :
     (σ ∘ (u + v)) ⬝ᵥ (Q *ᵥ w) = (σ ∘ u) ⬝ᵥ (Q *ᵥ w) + (σ ∘ v) ⬝ᵥ (Q *ᵥ w) := by
   rw [map_comp_add, add_dotProduct]
 
-/-- If `B(x, y) ≠ 0`, then `x ≠ 0`. -/
+/-- If $`B(x, y) \ne 0`, then $`x \ne 0`. -/
 theorem left_ne_zero_of_comp_dotProduct_mulVec_ne_zero {x y : n → R}
     (h : (σ ∘ x) ⬝ᵥ (Q *ᵥ y) ≠ 0) : x ≠ 0 := by
   rintro rfl
   exact h (by simp)
 
-/-- If `B(x, y) ≠ 0`, then `y ≠ 0`. -/
+/-- If $`B(x, y) \ne 0`, then $`y \ne 0`. -/
 theorem right_ne_zero_of_comp_dotProduct_mulVec_ne_zero {x y : n → R}
     (h : (σ ∘ x) ⬝ᵥ (Q *ᵥ y) ≠ 0) : y ≠ 0 := by
   rintro rfl
   exact h (by simp)
 
-/-- Over a nontrivial semiring, `B(x, y) = 1` implies `x ≠ 0`. -/
+/-- Over a nontrivial semiring, $`B(x, y) = 1` implies $`x \ne 0`. -/
 theorem left_ne_zero_of_comp_dotProduct_mulVec_eq_one [Nontrivial R] {x y : n → R}
     (h : (σ ∘ x) ⬝ᵥ (Q *ᵥ y) = 1) : x ≠ 0 :=
   left_ne_zero_of_comp_dotProduct_mulVec_ne_zero (ne_zero_of_eq_one h)
 
-/-- Over a nontrivial semiring, `B(x, y) = 1` implies `y ≠ 0`. -/
+/-- Over a nontrivial semiring, $`B(x, y) = 1` implies $`y \ne 0`. -/
 theorem right_ne_zero_of_comp_dotProduct_mulVec_eq_one [Nontrivial R] {x y : n → R}
     (h : (σ ∘ x) ⬝ᵥ (Q *ᵥ y) = 1) : y ≠ 0 :=
   right_ne_zero_of_comp_dotProduct_mulVec_ne_zero (ne_zero_of_eq_one h)
 
-/-- For an involutive `σ` and `σ(Q)ᵀ = ε Q`, the transposed conjugate of `x (σ(y)ᵀ Q)` is
-`ε (Q y) σ(x)ᵀ`. -/
+/-- For an involutive {lean}`σ` and $`\sigma(Q)^T = \varepsilon Q`, the transposed conjugate of
+$`x (\sigma(y)^T Q)` is $`\varepsilon (Q y) \sigma(x)^T`. -/
 theorem transpose_map_vecMulVec_vecMul (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) (x y : n → R) :
     ((vecMulVec x ((σ ∘ y) ᵥ* Q)).map σ)ᵀ = ε • vecMulVec (Q *ᵥ y) (σ ∘ x) := by
@@ -300,20 +321,22 @@ theorem transpose_map_vecMulVec_vecMul (hσ : Function.Involutive σ) {ε : R}
     simp [vecMulVec_apply]
   rw [hmap, transpose_vecMulVec, hσy, ← mulVec_transpose, hQ, smul_mulVec, smul_vecMulVec]
 
-/-- With `ε * ε = 1`, the form is `ε`-Hermitian in the form `B(y, x) = ε σ(B(x, y))`. -/
+/-- With $`\varepsilon \cdot \varepsilon = 1`, the form is {lean}`ε`-Hermitian in the form
+$`B(y, x) = \varepsilon \sigma(B(x, y))`. -/
 theorem comp_dotProduct_mulVec_swap (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) (x y : n → R) :
     (σ ∘ y) ⬝ᵥ (Q *ᵥ x) = ε * σ ((σ ∘ x) ⬝ᵥ (Q *ᵥ y)) := by
   rw [apply_comp_dotProduct_mulVec hσ hQ, ← mul_assoc, hε, one_mul]
 
-/-- With `ε * ε = 1` and `(Q.map σ)ᵀ = ε • Q` for involutive `σ`, `B(x, y) = 1` implies
-`B(y, x) = ε`. -/
+/-- With $`\varepsilon \cdot \varepsilon = 1` and {lean}`(Q.map σ)ᵀ = ε • Q` for involutive
+{lean}`σ`, $`B(x, y) = 1` implies $`B(y, x) = \varepsilon`. -/
 theorem comp_dotProduct_mulVec_eq_of_eq_one (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) {x y : n → R}
     (hxy : (σ ∘ x) ⬝ᵥ (Q *ᵥ y) = 1) : (σ ∘ y) ⬝ᵥ (Q *ᵥ x) = ε := by
   rw [comp_dotProduct_mulVec_swap hσ hQ hε, hxy, map_one, mul_one]
 
-/-- For an involutive `σ` and `σ(Q)ᵀ = ε Q`, orthogonality `B(x, y) = 0` is symmetric. -/
+/-- For an involutive {lean}`σ` and $`\sigma(Q)^T = \varepsilon Q`, orthogonality $`B(x, y) = 0` is
+symmetric. -/
 theorem comp_dotProduct_mulVec_eq_zero_comm (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) {x y : n → R} :
     (σ ∘ x) ⬝ᵥ (Q *ᵥ y) = 0 ↔ (σ ∘ y) ⬝ᵥ (Q *ᵥ x) = 0 := by
@@ -321,13 +344,14 @@ theorem comp_dotProduct_mulVec_eq_zero_comm (hσ : Function.Involutive σ) {ε :
     rw [← hσ ((σ ∘ v) ⬝ᵥ (Q *ᵥ u)), apply_comp_dotProduct_mulVec hσ hQ, h, mul_zero, map_zero]
   exact ⟨aux, aux⟩
 
-/-- For an involutive `σ` and `σ(Q)ᵀ = ε Q`, non-orthogonality `B(x, y) ≠ 0` is symmetric. -/
+/-- For an involutive {lean}`σ` and $`\sigma(Q)^T = \varepsilon Q`, non-orthogonality
+$`B(x, y) \ne 0` is symmetric. -/
 theorem comp_dotProduct_mulVec_ne_zero_comm (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) {x y : n → R} :
     (σ ∘ x) ⬝ᵥ (Q *ᵥ y) ≠ 0 ↔ (σ ∘ y) ⬝ᵥ (Q *ᵥ x) ≠ 0 :=
   (comp_dotProduct_mulVec_eq_zero_comm hσ hQ).not
 
-/-- The value of the form at `u + c • x` for an isotropic `x`. -/
+/-- The value of the form at $`u + c \cdot x` for an isotropic {lean}`x`. -/
 theorem comp_add_smul_dotProduct_mulVec_add_smul (hσ : Function.Involutive σ) {ε : R}
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) {x : n → R} (hx : (σ ∘ x) ⬝ᵥ (Q *ᵥ x) = 0)
     (u : n → R) (c : R) :
@@ -339,8 +363,8 @@ theorem comp_add_smul_dotProduct_mulVec_add_smul (hσ : Function.Involutive σ) 
   simp only [smul_eq_mul, mul_zero]
   ring
 
-/-- If `u` is left-orthogonal to every vector of `S` and to `x` for `Q`, then `u` is
-left-orthogonal to every vector of `S ⊔ (R ∙ x)`. -/
+/-- If {lean}`u` is left-orthogonal to every vector of {lean}`S` and to {lean}`x` for {lean}`Q`,
+then {lean}`u` is left-orthogonal to every vector of $`S \sqcup (R \cdot x)`. -/
 theorem forall_mem_sup_span_singleton_comp_dotProduct_mulVec_eq_zero
     {S : Submodule R (n → R)} {u x : n → R}
     (hS : ∀ s ∈ S, (σ ∘ u) ⬝ᵥ (Q *ᵥ s) = 0) (hx : (σ ∘ u) ⬝ᵥ (Q *ᵥ x) = 0) :
@@ -350,8 +374,9 @@ theorem forall_mem_sup_span_singleton_comp_dotProduct_mulVec_eq_zero
 
 end GramMatrix
 
-/-- For an involutive `σ` and a nonzero `ε`-Hermitian matrix `Q` over a commutative ring without
-zero divisors, `ε * ε = 1` implies `σ ε = ε`. -/
+/-- For an involutive {lean}`σ` and a nonzero {lean}`ε`-Hermitian matrix {lean}`Q` over a
+commutative ring without zero divisors, $`\varepsilon \cdot \varepsilon = 1` implies
+{lean}`σ ε = ε`. -/
 theorem map_eq_self_of_mul_self_eq_one {R n : Type*} [CommRing R] [NoZeroDivisors R]
     {Q : Matrix n n R} {σ : R →+* R} {ε : R} (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) (hQ0 : Q ≠ 0) : σ ε = ε := by
@@ -366,14 +391,15 @@ section CommRing
 
 variable {R n : Type*} [CommRing R] [Fintype n] {Q : Matrix n n R} {σ : R →+* R} {ε : R}
 
-/-- Subtracting `(ε * B(f, x)) • e` makes `x` left-orthogonal to `f` when `B(f, e) = ε`. -/
+/-- Subtracting $`(\varepsilon \cdot B(f, x)) \cdot e` makes {lean}`x` left-orthogonal to {lean}`f`
+when $`B(f, e) = \varepsilon`. -/
 theorem comp_dotProduct_mulVec_sub_smul_eq_zero (hε : ε * ε = 1) {e f : n → R}
     (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) (x : n → R) :
     (σ ∘ f) ⬝ᵥ (Q *ᵥ (x - (ε * ((σ ∘ f) ⬝ᵥ (Q *ᵥ x))) • e)) = 0 := by
   simp only [mulVec_sub, mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul, hfe]
   linear_combination -((σ ∘ f) ⬝ᵥ (Q *ᵥ x)) * hε
 
-/-- **Orthogonal decomposition along a hyperbolic pair** `(e, f)`. -/
+/-- *Orthogonal decomposition along a hyperbolic pair* $`(e, f)`. -/
 theorem exists_eq_add_and_comp_dotProduct_mulVec_eq_zero (hε : ε * ε = 1) {e f : n → R}
     (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0) (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0)
     (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1) (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) (x : n → R) :
@@ -384,7 +410,7 @@ theorem exists_eq_add_and_comp_dotProduct_mulVec_eq_zero (hε : ε * ε = 1) {e 
     by rw [mulVec_sub, dotProduct_sub, comp_dotProduct_mulVec_sub_smul_eq_zero hε hfe, mulVec_smul,
       dotProduct_smul, hf, smul_zero, sub_zero], by module⟩
 
-/-- Matrices agreeing on a hyperbolic pair `(e, f)` and on `{e, f}ᗮ` are equal. -/
+/-- Matrices agreeing on a hyperbolic pair $`(e, f)` and on $`\{e, f\}^\perp` are equal. -/
 theorem eq_of_mulVec_eq_of_comp_dotProduct_mulVec_eq_zero {A B : Matrix n n R} (hε : ε * ε = 1)
     {e f : n → R} (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0) (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0)
     (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1) (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) (he_eq : A *ᵥ e = B *ᵥ e)
@@ -394,15 +420,17 @@ theorem eq_of_mulVec_eq_of_comp_dotProduct_mulVec_eq_zero {A B : Matrix n n R} (
     obtain ⟨w, hew, hfw, hx⟩ := exists_eq_add_and_comp_dotProduct_mulVec_eq_zero hε he hf hef hfe x
     rw [hx]; simp [mulVec_add, mulVec_smul, he_eq, hf_eq, hw_eq w hew hfw]
 
-/-- **Hyperbolic rescaling matrix**
-`1 + ((c₁ - 1) * ε) • e (σ(f)ᵀ Q) + (c₂ - 1) • f (σ(e)ᵀ Q)` for the `σ`-sesquilinear form
-`B(x, y) = σ(x)ᵀ Q y`. On a hyperbolic pair `(e, f)` (`B(e, e) = B(f, f) = 0`, `B(e, f) = 1`,
-`B(f, e) = ε` with `ε * ε = 1`), it rescales `e` by `c₁`, `f` by `c₂`, and fixes `{e, f}ᗮ`. -/
+/-- *Hyperbolic rescaling matrix*
+$`1 + ((c_1 - 1) \varepsilon) \cdot e (\sigma(f)^T Q) + (c_2 - 1) \cdot f (\sigma(e)^T Q)` for the
+{lean}`σ`-sesquilinear form $`B(x, y) = \sigma(x)^T Q y`. On a hyperbolic pair $`(e, f)`
+($`B(e, e) = B(f, f) = 0`, $`B(e, f) = 1`, $`B(f, e) = \varepsilon` with
+$`\varepsilon \cdot \varepsilon = 1`), it rescales {lean}`e` by {lean}`c₁`, {lean}`f` by {lean}`c₂`,
+and fixes $`\{e, f\}^\perp`. -/
 def hyperbolicRescaling [DecidableEq n] (Q : Matrix n n R) (σ : R →+* R) (ε : R) (e f : n → R)
     (c₁ c₂ : R) : Matrix n n R :=
   1 + ((c₁ - 1) * ε) • vecMulVec e ((σ ∘ f) ᵥ* Q) + (c₂ - 1) • vecMulVec f ((σ ∘ e) ᵥ* Q)
 
-/-- Explicit matrix formula for `Matrix.hyperbolicRescaling`. -/
+/-- Explicit matrix formula for {name}`Matrix.hyperbolicRescaling`. -/
 theorem hyperbolicRescaling_def [DecidableEq n] (Q : Matrix n n R) (σ : R →+* R) (ε : R)
     (e f : n → R) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ =
@@ -410,26 +438,26 @@ theorem hyperbolicRescaling_def [DecidableEq n] (Q : Matrix n n R) (σ : R →+*
         (c₂ - 1) • vecMulVec f ((σ ∘ e) ᵥ* Q) :=
   (rfl)
 
-/-- Rescaling both vectors by `1` gives the identity matrix. -/
+/-- Rescaling both vectors by $`1` gives the identity matrix. -/
 @[simp]
 theorem hyperbolicRescaling_one_one [DecidableEq n] (e f : n → R) :
     Q.hyperbolicRescaling σ ε e f 1 1 = 1 := by
   simp [hyperbolicRescaling_def]
 
-/-- When `e = 0`, `Matrix.hyperbolicRescaling` is the identity matrix. -/
+/-- When $`e = 0`, {name}`Matrix.hyperbolicRescaling` is the identity matrix. -/
 @[simp]
 theorem hyperbolicRescaling_zero_left [DecidableEq n] (f : n → R) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε 0 f c₁ c₂ = 1 := by
   simp [hyperbolicRescaling_def]
 
-/-- When `f = 0`, `Matrix.hyperbolicRescaling` is the identity matrix. -/
+/-- When $`f = 0`, {name}`Matrix.hyperbolicRescaling` is the identity matrix. -/
 @[simp]
 theorem hyperbolicRescaling_zero_right [DecidableEq n] (e : n → R) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε e 0 c₁ c₂ = 1 := by
   simp [hyperbolicRescaling_def]
 
-/-- `Matrix.hyperbolicRescaling` sends `x` to
-`x + ((c₁ - 1) * ε * B(f, x)) • e + ((c₂ - 1) * B(e, x)) • f`. -/
+/-- {name}`Matrix.hyperbolicRescaling` sends {lean}`x` to
+$`x + ((c_1 - 1) \cdot \varepsilon \cdot B(f, x)) \cdot e + ((c_2 - 1) \cdot B(e, x)) \cdot f`. -/
 theorem hyperbolicRescaling_mulVec [DecidableEq n] (e f : n → R) (c₁ c₂ : R) (x : n → R) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ *ᵥ x =
       x + (((c₁ - 1) * ε) * ((σ ∘ f) ⬝ᵥ (Q *ᵥ x))) • e +
@@ -437,30 +465,32 @@ theorem hyperbolicRescaling_mulVec [DecidableEq n] (e f : n → R) (c₁ c₂ : 
   simp [hyperbolicRescaling_def, add_mulVec, smul_mulVec, vecMulVec_mulVec, ← dotProduct_mulVec,
     smul_smul]
 
-/-- When `ε * ε = 1`, `B(e, e) = 0`, and `B(f, e) = ε`, `Matrix.hyperbolicRescaling` rescales `e`
-by `c₁`. -/
+/-- When $`\varepsilon \cdot \varepsilon = 1`, $`B(e, e) = 0`, and $`B(f, e) = \varepsilon`,
+{name}`Matrix.hyperbolicRescaling` rescales {lean}`e` by {lean}`c₁`. -/
 theorem hyperbolicRescaling_mulVec_left [DecidableEq n] (hε : ε * ε = 1) {e f : n → R}
     (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0) (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ *ᵥ e = c₁ • e := by
   rw [hyperbolicRescaling_mulVec]
   simp [he, hfe, mul_assoc, hε, sub_smul]
 
-/-- When `B(f, f) = 0` and `B(e, f) = 1`, `Matrix.hyperbolicRescaling` rescales `f` by `c₂`. -/
+/-- When $`B(f, f) = 0` and $`B(e, f) = 1`, {name}`Matrix.hyperbolicRescaling` rescales {lean}`f` by
+{lean}`c₂`. -/
 theorem hyperbolicRescaling_mulVec_right [DecidableEq n] {e f : n → R}
     (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0) (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ *ᵥ f = c₂ • f := by
   rw [hyperbolicRescaling_mulVec]
   simp [hf, hef, sub_smul]
 
-/-- `Matrix.hyperbolicRescaling` fixes every vector `w` with `B(e, w) = 0` and `B(f, w) = 0`. -/
+/-- {name}`Matrix.hyperbolicRescaling` fixes every vector {lean}`w` with $`B(e, w) = 0` and
+$`B(f, w) = 0`. -/
 theorem hyperbolicRescaling_mulVec_eq_self [DecidableEq n] {e f w : n → R} (c₁ c₂ : R)
     (hew : (σ ∘ e) ⬝ᵥ (Q *ᵥ w) = 0) (hfw : (σ ∘ f) ⬝ᵥ (Q *ᵥ w) = 0) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ *ᵥ w = w := by
   rw [hyperbolicRescaling_mulVec]
   simp [hew, hfw]
 
-/-- **Two-factor product for an isotropic `f`.** When `B(f, f) = 0`, `Matrix.hyperbolicRescaling`
-factors into two rank-one perturbations of the identity. -/
+/-- *Two-factor product for an isotropic {lean}`f`.* When $`B(f, f) = 0`,
+{name}`Matrix.hyperbolicRescaling` factors into two rank-one perturbations of the identity. -/
 theorem hyperbolicRescaling_eq_mul [DecidableEq n] {e f : n → R}
     (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0) (c₁ c₂ : R) :
     Q.hyperbolicRescaling σ ε e f c₁ c₂ =
@@ -471,8 +501,10 @@ theorem hyperbolicRescaling_eq_mul [DecidableEq n] {e f : n → R}
   simp only [hyperbolicRescaling_def, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul,
     Matrix.mul_one, smul_mul_assoc, mul_smul_comm, hprod, smul_zero, add_zero]
 
-/-- **Determinant of `Matrix.hyperbolicRescaling`**: when `ε * ε = 1`, `B(f, f) = 0`,
-`B(e, f) = 1`, and `B(f, e) = ε`, `det(hyperbolicRescaling Q σ ε e f c₁ c₂) = c₁ * c₂`. -/
+/-- *Determinant of {name}`Matrix.hyperbolicRescaling`*: when $`\varepsilon \cdot \varepsilon = 1`,
+$`B(f, f) = 0`, $`B(e, f) = 1`, and $`B(f, e) = \varepsilon`,
+$`\det(\operatorname{hyperbolicRescaling}(Q, \sigma, \varepsilon, e, f, c_1, c_2)) = c_1 \cdot c_2`.
+-/
 theorem det_hyperbolicRescaling [DecidableEq n] (hε : ε * ε = 1) {e f : n → R}
     (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0) (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1)
     (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) (c₁ c₂ : R) :
@@ -498,8 +530,9 @@ theorem hyperbolicRescaling_mul_hyperbolicRescaling [DecidableEq n] (hε : ε * 
       mul_comm])
     fun w hew hfw ↦ by simp [← mulVec_mulVec, hyperbolicRescaling_mulVec_eq_self _ _ hew hfw]
 
-/-- **Conjugation law for `Matrix.hyperbolicRescaling`.** A matrix `g` preserving `Q` carries
-`hyperbolicRescaling Q σ ε e f c₁ c₂` to `hyperbolicRescaling Q σ ε (g *ᵥ e) (g *ᵥ f) c₁ c₂`. -/
+/-- *Conjugation law for {name}`Matrix.hyperbolicRescaling`.* A matrix {lean}`g` preserving
+{lean}`Q` carries {lean}`hyperbolicRescaling Q σ ε e f c₁ c₂` to
+{lean}`hyperbolicRescaling Q σ ε (g *ᵥ e) (g *ᵥ f) c₁ c₂`. -/
 theorem mul_hyperbolicRescaling [DecidableEq n] {g : Matrix n n R}
     (hg : (g.map σ)ᵀ * Q * g = Q) (e f : n → R) (c₁ c₂ : R) :
     g * Q.hyperbolicRescaling σ ε e f c₁ c₂ =
@@ -507,7 +540,7 @@ theorem mul_hyperbolicRescaling [DecidableEq n] {g : Matrix n n R}
   simp [hyperbolicRescaling_def, Matrix.mul_add, Matrix.add_mul, mul_vecMulVec, vecMulVec_mul,
     comp_mulVec_vecMul_vecMul hg]
 
-/-- **Hyperbolic rescaling is an isometry when `c₁ * σ c₂ = 1`.** -/
+/-- *Hyperbolic rescaling is an isometry when {lean}`c₁ * σ c₂ = 1`.* -/
 theorem transpose_map_hyperbolicRescaling_mul_mul_self [DecidableEq n]
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) {e f : n → R}
     (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0) (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0)
@@ -528,8 +561,8 @@ theorem transpose_map_hyperbolicRescaling_mul_mul_self [DecidableEq n]
     ((σ ∘ f) ⬝ᵥ (Q *ᵥ y)) * σ ((σ ∘ e) ⬝ᵥ (Q *ᵥ x)) * hc +
     ((σ ∘ e) ⬝ᵥ (Q *ᵥ y)) * σ ((σ ∘ f) ⬝ᵥ (Q *ᵥ x)) * ε * hc'
 
-/-- **Determinant of a matrix rescaling a hyperbolic pair** `(e, f)` by `c₁, c₂` and fixing
-`{e, f}ᗮ`. -/
+/-- *Determinant of a matrix rescaling a hyperbolic pair* $`(e, f)` by $`c_1, c_2` and fixing
+$`\{e, f\}^\perp`. -/
 theorem det_eq_mul_of_mulVec_eq_smul [DecidableEq n] {A : Matrix n n R} (hε : ε * ε = 1)
     {e f : n → R} (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0) (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0)
     (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1) (hfe : (σ ∘ f) ⬝ᵥ (Q *ᵥ e) = ε) {c₁ c₂ : R}
@@ -544,8 +577,8 @@ theorem det_eq_mul_of_mulVec_eq_smul [DecidableEq n] {A : Matrix n n R} (hε : �
         (hAw w hew hfw).trans (hyperbolicRescaling_mulVec_eq_self c₁ c₂ hew hfw).symm
   rw [hA, det_hyperbolicRescaling hε hf hef hfe]
 
-/-- Over a domain, `Q.det ≠ 0`, injective `σ`, and `u ≠ 0` imply
-`vecMulVec (Q *ᵥ u) ((σ ∘ u) ᵥ* Q) ≠ 0`. -/
+/-- Over a domain, {lean}`Q.det ≠ 0`, injective {lean}`σ`, and $`u \ne 0` imply
+{lean}`vecMulVec (Q *ᵥ u) ((σ ∘ u) ᵥ* Q) ≠ 0`. -/
 theorem vecMulVec_mulVec_comp_vecMul_ne_zero [IsDomain R] [DecidableEq n]
     (hσ : Function.Injective σ) (hdet : Q.det ≠ 0) {u : n → R} (hu0 : u ≠ 0) :
     vecMulVec (Q *ᵥ u) ((σ ∘ u) ᵥ* Q) ≠ 0 :=
@@ -562,8 +595,9 @@ variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K] {Q : Matrix n n K} 
   {ε : K}
 
 omit [DecidableEq n] [Fintype n] in
-/-- If `σ` is an involution, `Q` is a nonzero `ε`-Hermitian matrix, and the trace `t ↦ t + ε σ(t)`
-is onto the elements `s` with `σ(s) = ε s`, then `ε * ε = 1`. -/
+/-- If {lean}`σ` is an involution, {lean}`Q` is a nonzero {lean}`ε`-Hermitian matrix, and the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`,
+then $`\varepsilon \cdot \varepsilon = 1`. -/
 theorem mul_self_eq_one_of_trace (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hQ0 : Q ≠ 0) : ε * ε = 1 := by
   -- `σ ε * ε = 1`, by applying `(σ ε * ε) • Q = Q` to a nonzero entry of `Q`.
@@ -590,8 +624,9 @@ theorem mul_self_eq_one_of_trace (hσ : Function.Involutive σ) (hQ : (Q.map σ)
     refine mul_right_cancel₀ hs ?_
     linear_combination h1 + ε * hε'
 
-/-- Over a nonempty index type, an invertible `ε`-Hermitian matrix whose trace `t ↦ t + ε σ(t)` is
-onto the elements `s` with `σ(s) = ε s` satisfies `ε * ε = 1`. -/
+/-- Over a nonempty index type, an invertible {lean}`ε`-Hermitian matrix whose trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+satisfies $`\varepsilon \cdot \varepsilon = 1`. -/
 theorem mul_self_eq_one_of_trace_of_det_ne_zero [Nonempty n] (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) : ε * ε = 1 := by
@@ -599,16 +634,16 @@ theorem mul_self_eq_one_of_trace_of_det_ne_zero [Nonempty n] (hσ : Function.Inv
   rintro rfl
   exact hdet det_zero
 
-/-- Over a nonempty index type, an invertible `ε`-Hermitian matrix with `ε * ε = 1` satisfies
-`σ ε = ε`. -/
+/-- Over a nonempty index type, an invertible {lean}`ε`-Hermitian matrix with
+$`\varepsilon \cdot \varepsilon = 1` satisfies {lean}`σ ε = ε`. -/
 theorem map_eq_self_of_mul_self_eq_one_of_det_ne_zero [Nonempty n] (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0) (hε : ε * ε = 1) : σ ε = ε :=
   map_eq_self_of_mul_self_eq_one hσ hQ hε fun h0 ↦ hdet (h0 ▸ det_zero)
 
 omit [DecidableEq n] in
-/-- **Correcting a vector to an isotropic one.** If the trace `t ↦ t + ε σ(t)` is onto the
-elements `s` with `σ(s) = ε s`, then for isotropic `x` and `B(u, x) ≠ 0` some `u + c • x` is
-isotropic. -/
+/-- *Correcting a vector to an isotropic one.* If the trace $`t \mapsto t + \varepsilon \sigma(t)`
+is onto the elements $`s` with $`\sigma(s) = \varepsilon s`, then for isotropic {lean}`x` and
+$`B(u, x) \ne 0` some $`u + c \cdot x` is isotropic. -/
 theorem exists_comp_add_smul_dotProduct_mulVec_add_smul_eq_zero
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) {x : n → K}
@@ -624,9 +659,9 @@ theorem exists_comp_add_smul_dotProduct_mulVec_add_smul_eq_zero
   rw [comp_add_smul_dotProduct_mulVec_add_smul hσ hQ hε hx, div_mul_cancel₀ _ hux, ht,
     add_neg_cancel]
 
-/-- **Separating two vectors from a line by a sesquilinear form.** If `σ` is surjective, `Q` is
-invertible, and neither `x` nor `y` lies on the line `K ∙ u`, then some vector `v` satisfies
-`B(v, u) = 0`, `B(v, x) ≠ 0`, and `B(v, y) ≠ 0`. -/
+/-- *Separating two vectors from a line by a sesquilinear form.* If {lean}`σ` is surjective,
+{lean}`Q` is invertible, and neither {lean}`x` nor {lean}`y` lies on the line $`K \cdot u`, then
+some vector $`v` satisfies $`B(v, u) = 0`, $`B(v, x) \ne 0`, and $`B(v, y) \ne 0`. -/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero_pair (hσ : Function.Surjective σ)
     (hdet : Q.det ≠ 0) {u x y : n → K} (hx : x ∉ K ∙ u) (hy : y ∉ K ∙ u) :
     ∃ v : n → K, (σ ∘ v) ⬝ᵥ (Q *ᵥ u) = 0 ∧ (σ ∘ v) ⬝ᵥ (Q *ᵥ x) ≠ 0 ∧
@@ -637,19 +672,20 @@ theorem exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero_pair (hσ : Function.S
   obtain ⟨v, rfl⟩ := hσ.comp_left w
   exact ⟨v, hwu, hwx, hwy⟩
 
-/-- **Separating a vector from a line by a sesquilinear form.** If `σ` is surjective, `Q` is
-invertible, and `x` does not lie on the line `K ∙ u`, then some vector `v` satisfies
-`B(v, u) = 0` and `B(v, x) ≠ 0`. -/
+/-- *Separating a vector from a line by a sesquilinear form.* If {lean}`σ` is surjective, {lean}`Q`
+is invertible, and {lean}`x` does not lie on the line $`K \cdot u`, then some vector $`v` satisfies
+$`B(v, u) = 0` and $`B(v, x) \ne 0`. -/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero (hσ : Function.Surjective σ)
     (hdet : Q.det ≠ 0) {u x : n → K} (hx : x ∉ K ∙ u) :
     ∃ v : n → K, (σ ∘ v) ⬝ᵥ (Q *ᵥ u) = 0 ∧ (σ ∘ v) ⬝ᵥ (Q *ᵥ x) ≠ 0 :=
   (exists_comp_dotProduct_mulVec_eq_zero_and_ne_zero_pair hσ hdet hx hx).imp fun _ ⟨hu, hx, _⟩ ↦
     ⟨hu, hx⟩
 
-/-- **An isotropic vector orthogonal to `x` and not to an isotropic `u`.** Let `σ` be an
-involution, let `Q` be an invertible `ε`-Hermitian matrix, and suppose that the trace
-`t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s`. If `u` is isotropic, `u ∉ K ∙ x`, and
-`B(u, x) = 0`, then some isotropic vector `s` satisfies `B(x, s) = 0` and `B(u, s) ≠ 0`. -/
+/-- *An isotropic vector orthogonal to {lean}`x` and not to an isotropic {lean}`u`.* Let {lean}`σ`
+be an involution, let {lean}`Q` be an invertible {lean}`ε`-Hermitian matrix, and suppose that the
+trace $`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with
+$`\sigma(s) = \varepsilon s`. If {lean}`u` is isotropic, $`u \notin K \cdot x`, and $`B(u, x) = 0`,
+then some isotropic vector $`s` satisfies $`B(x, s) = 0` and $`B(u, s) \ne 0`. -/
 theorem exists_comp_dotProduct_mulVec_self_eq_zero_and_eq_zero_and_ne_zero
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) {u x : n → K}
@@ -666,7 +702,7 @@ theorem exists_comp_dotProduct_mulVec_self_eq_zero_and_eq_zero_and_ne_zero
   · rw [comp_dotProduct_mulVec_ne_zero_comm hσ hQ]
     simpa [hu] using hvu
 
-/-- For an invertible `Q`, two nonzero vectors pair nontrivially with a common vector. -/
+/-- For an invertible {lean}`Q`, two nonzero vectors pair nontrivially with a common vector. -/
 theorem exists_comp_dotProduct_mulVec_ne_zero_pair (hdet : Q.det ≠ 0) {x y : n → K}
     (hx : x ≠ 0) (hy : y ≠ 0) :
     ∃ u : n → K, (σ ∘ u) ⬝ᵥ (Q *ᵥ x) ≠ 0 ∧ (σ ∘ u) ⬝ᵥ (Q *ᵥ y) ≠ 0 := by
@@ -683,12 +719,13 @@ theorem exists_comp_dotProduct_mulVec_ne_zero_pair (hdet : Q.det ≠ 0) {x y : n
     · exact ⟨w, hwx, hw⟩
   · exact ⟨v, hv, hvy⟩
 
-/-- **A matrix scaling every isotropic vector is scalar.** Let `σ` be an involution and `Q` an
-invertible `ε`-Hermitian matrix, and suppose that the trace `t ↦ t + ε σ(t)` is onto the
-elements `s` with `σ(s) = ε s` and has a nonzero kernel element (surjectivity of the trace already
-forces `ε * ε = 1`, `Matrix.mul_self_eq_one_of_trace`). If some nonzero vector
-is isotropic and `M` maps every isotropic vector to a multiple of itself, then `M` is a scalar
-matrix. -/
+/-- *A matrix scaling every isotropic vector is scalar.* Let {lean}`σ` be an involution and
+{lean}`Q` an invertible {lean}`ε`-Hermitian matrix, and suppose that the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+and has a nonzero kernel element (surjectivity of the trace already forces
+$`\varepsilon \cdot \varepsilon = 1`, {name}`Matrix.mul_self_eq_one_of_trace`). If some nonzero
+vector is isotropic and {lean}`M` maps every isotropic vector to a multiple of itself, then
+{lean}`M` is a scalar matrix. -/
 theorem exists_eq_scalar_of_forall_mulVec_eq_smul (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)
@@ -739,8 +776,8 @@ theorem exists_eq_scalar_of_forall_mulVec_eq_smul (hσ : Function.Involutive σ)
   · exact hpair hu
 
 omit [DecidableEq n] in
-/-- If `g` preserves `Q` and sends `u` to a nonzero multiple of `e`, then `g` sends any vector
-orthogonal to `u` to a vector orthogonal to `e`. -/
+/-- If {lean}`g` preserves {lean}`Q` and sends {lean}`u` to a nonzero multiple of {lean}`e`, then
+{lean}`g` sends any vector orthogonal to {lean}`u` to a vector orthogonal to {lean}`e`. -/
 theorem comp_dotProduct_mulVec_mulVec_eq_zero_of_mulVec_eq_smul {g : Matrix n n K}
     (hg : (g.map σ)ᵀ * Q * g = Q) {u e x : n → K} {c : K} (hc : c ≠ 0) (hgu : g *ᵥ u = c • e)
     (hux : (σ ∘ u) ⬝ᵥ (Q *ᵥ x) = 0) : (σ ∘ e) ⬝ᵥ (Q *ᵥ (g *ᵥ x)) = 0 := by
@@ -749,14 +786,16 @@ theorem comp_dotProduct_mulVec_mulVec_eq_zero_of_mulVec_eq_smul {g : Matrix n n 
   exact (mul_eq_zero.mp h).resolve_left ((map_ne_zero σ).mpr hc)
 
 omit [DecidableEq n] in
-/-- Subtracting `(B(v, v)⁻¹ * B(v, x)) • v` makes `x` orthogonal to an anisotropic vector `v`. -/
+/-- Subtracting $`(B(v, v)^{-1} \cdot B(v, x)) \cdot v` makes {lean}`x` orthogonal to an anisotropic
+vector {lean}`v`. -/
 theorem comp_dotProduct_mulVec_sub_inv_mul_smul_eq_zero {v : n → K}
     (hvv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) ≠ 0) (x : n → K) :
     (σ ∘ v) ⬝ᵥ (Q *ᵥ (x - (((σ ∘ v) ⬝ᵥ (Q *ᵥ v))⁻¹ * ((σ ∘ v) ⬝ᵥ (Q *ᵥ x))) • v)) = 0 := by
   simp [mulVec_sub, mulVec_smul, dotProduct_sub, dotProduct_smul]; field_simp; ring
 
 omit [DecidableEq n] in
-/-- **Orthogonal decomposition along an anisotropic vector** `v`, preserving left-orthogonality. -/
+/-- *Orthogonal decomposition along an anisotropic vector* {lean}`v`, preserving left-orthogonality.
+-/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_add_smul {v : n → K}
     (hvv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) ≠ 0) (x : n → K) :
     ∃ w : n → K, (σ ∘ v) ⬝ᵥ (Q *ᵥ w) = 0 ∧ (∀ u : n → K, (σ ∘ u) ⬝ᵥ (Q *ᵥ v) = 0 →
@@ -768,9 +807,10 @@ theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_add_smul {v : n → K}
     (sub_add_cancel _ _).symm⟩
 
 omit [DecidableEq n] in
-/-- **Extending an isotropic vector outside the radical to a hyperbolic pair.** For involutive
-`σ` and `ε`-Hermitian `Q` with surjective `ε`-trace, any isotropic `e` with `Q *ᵥ e ≠ 0`
-pairs with some nonzero isotropic `f` satisfying `B(e, f) = 1` and `B(f, e) = ε`. -/
+/-- *Extending an isotropic vector outside the radical to a hyperbolic pair.* For involutive
+{lean}`σ` and {lean}`ε`-Hermitian {lean}`Q` with surjective {lean}`ε`-trace, any isotropic {lean}`e`
+with {lean}`Q *ᵥ e ≠ 0` pairs with some nonzero isotropic $`f` satisfying $`B(e, f) = 1` and
+$`B(f, e) = \varepsilon`. -/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_one (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) {e : n → K} (he₀ : Q *ᵥ e ≠ 0)
@@ -825,7 +865,7 @@ private theorem exists_isotropic_ne_zero_in_ortho (hσ : Function.Involutive σ)
     by simp [u₀, map_comp_sub, TauCeti.map_comp_smul, sub_dotProduct, smul_dotProduct, mulVec_sub,
       mulVec_smul, dotProduct_sub, dotProduct_smul, hw₁, he, hew₁, hw₁e]⟩
 
-/-- **A hyperbolic pair orthogonal to `(e, f)` in Witt index at least two.** -/
+/-- *A hyperbolic pair orthogonal to $`(e, f)` in Witt index at least two.* -/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_notMem_span
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) {e f : n → K} (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0)
@@ -857,9 +897,10 @@ theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_notMem_span
       hz₀u₀, hu₀_iso, hσε, hε],
     by simp [TauCeti.map_comp_smul, smul_dotProduct, hz₀u₀, hu₀_iso]⟩
 
-/-- **Determinant of a matrix rescaling a hyperbolic pair and an orthogonal anisotropic vector.**
-For involutive `σ` and `ε`-Hermitian `Q` with `ε * ε = 1`, if `A` rescales `(e, f)` by `c₁, c₂` and
-an orthogonal anisotropic `v` by `c₃`, and fixes `{e, f, v}ᗮ`, then `A.det = c₁ * c₂ * c₃`. -/
+/-- *Determinant of a matrix rescaling a hyperbolic pair and an orthogonal anisotropic vector.* For
+involutive {lean}`σ` and {lean}`ε`-Hermitian {lean}`Q` with $`\varepsilon \cdot \varepsilon = 1`, if
+{lean}`A` rescales $`(e, f)` by $`c_1, c_2` and an orthogonal anisotropic {lean}`v` by {lean}`c₃`,
+and fixes $`\{e, f, v\}^\perp`, then {lean}`A.det = c₁ * c₂ * c₃`. -/
 theorem det_eq_mul_mul_of_mulVec_eq_smul {A : Matrix n n K} (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) {e f v : n → K} (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0)
     (hf : (σ ∘ f) ⬝ᵥ (Q *ᵥ f) = 0) (hef : (σ ∘ e) ⬝ᵥ (Q *ᵥ f) = 1) (hev : (σ ∘ e) ⬝ᵥ (Q *ᵥ v) = 0)
@@ -896,8 +937,8 @@ end Field
 variable {R M n : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [Fintype n]
   [DecidableEq n] (b : Module.Basis n R M)
 
-/-- **The sesquilinear form of the identity matrix in coordinates**: for a basis `b`,
-`toLinearMapₛₗ₂ σ b b 1 x y = ∑ i, σ (x i) * y i`, the form for which `b` is orthonormal. -/
+/-- *The sesquilinear form of the identity matrix in coordinates*: for a basis {lean}`b`,
+$`B(x, y) = \sum_i \sigma(x_i) \, y_i`, the form for which {lean}`b` is orthonormal. -/
 theorem toLinearMapₛₗ₂_one_apply (σ : R →+* R) (x y : M) :
     toLinearMapₛₗ₂ σ b b (1 : Matrix n n R) x y = ∑ i, σ (b.repr x i) * b.repr y i := by
   simp [toLinearMapₛₗ₂_apply, Matrix.one_apply, smul_eq_mul]
@@ -909,26 +950,27 @@ theorem toLinearMapₛₗ₂_one_basis_eq_coord (σ : R →+* R) (i : n) :
   refine b.ext fun j ↦ ?_
   simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
 
-/-- **The sesquilinear form of a diagonal matrix in coordinates**:
-`toLinearMapₛₗ₂' R σ (RingHom.id R) (diagonal a) x y = ∑ i, σ (x i) * a i * y i`. -/
+/-- *The sesquilinear form of a diagonal matrix in coordinates*:
+{lean}`toLinearMapₛₗ₂' R σ (RingHom.id R) (diagonal a) x y = ∑ i, σ (x i) * a i * y i`. -/
 theorem toLinearMapₛₗ₂'_diagonal_apply (σ : R →+* R) (a x y : n → R) :
     toLinearMapₛₗ₂' R σ (RingHom.id R) (diagonal a) x y = ∑ i, σ (x i) * a i * y i := by
   simp only [toLinearMapₛₗ₂'_apply, diagonal_apply, RingHom.id_apply, smul_eq_mul, mul_ite,
     mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **The sesquilinear form of a matrix in coordinates**:
-`toLinearMapₛₗ₂' R σ (RingHom.id R) Q x y = σ(x)ᵀ Q y`. This is the `σ`-semilinear form of
-`Matrix.toLinearMap₂'_apply'`. -/
+/-- *The sesquilinear form of a matrix in coordinates*:
+$`B(x, y) = \sigma(x)^T Q y`. This is the {lean}`σ`-semilinear form of
+{name}`Matrix.toLinearMap₂'_apply'`. -/
 theorem toLinearMapₛₗ₂'_apply' (σ : R →+* R) (Q : Matrix n n R) (x y : n → R) :
     toLinearMapₛₗ₂' R σ (RingHom.id R) Q x y = (σ ∘ x) ⬝ᵥ (Q *ᵥ y) := by
   simp only [toLinearMapₛₗ₂'_apply, dotProduct, mulVec, Finset.mul_sum, RingHom.id_apply,
     smul_eq_mul, Function.comp_apply]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **The hermitian form of a matrix in coordinates**: the sesquilinear form of `A` for the star
-involution is `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y`. It is stated for `toLinearMap₂'Aux`, which is
-`toLinearMapₛₗ₂'` without the `DecidableEq` assumption. -/
+/-- *The hermitian form of a matrix in coordinates*: the sesquilinear form of {lean}`A` for the star
+involution is $`\langle x, y \rangle =` {lean}`star x ⬝ᵥ A *ᵥ y`. It is stated for
+{name}`toLinearMap₂'Aux`, which is {name}`toLinearMapₛₗ₂'` without the {name}`DecidableEq`
+assumption. -/
 @[simp]
 theorem toLinearMap₂'Aux_star_apply {S m : Type*} [CommSemiring S] [StarRing S] [Fintype m]
     (A : Matrix m m S) (x y : m → S) :
@@ -936,14 +978,14 @@ theorem toLinearMap₂'Aux_star_apply {S m : Type*} [CommSemiring S] [StarRing S
   classical
   rw [toLinearMapₛₗ₂'_aux_eq (R := S), toLinearMapₛₗ₂'_apply', TauCeti.starRingEnd_comp_eq_star]
 
-/-- **The bilinear form of a `2 × 2` matrix in coordinates**:
-`toLinearMap₂' R !![a, b; c, d] x y = x₀ (a y₀ + b y₁) + x₁ (c y₀ + d y₁)`. -/
+/-- *The bilinear form of a $`2 \times 2` matrix in coordinates*:
+$`B(x, y) = x_0 (a y_0 + b y_1) + x_1 (c y_0 + d y_1)`. -/
 theorem toLinearMap₂'_apply_fin_two (a b c d : R) (x y : Fin 2 → R) :
     toLinearMap₂' R !![a, b; c, d] x y = x 0 * (a * y 0 + b * y 1) + x 1 * (c * y 0 + d * y 1) := by
   simp [toLinearMap₂'_apply', dotProduct, mulVec, Fin.sum_univ_two]
 
-/-- **The Gram matrix of the sesquilinear form of a matrix**: in the standard bases of `n → R` and
-`m → R`, the matrix of `toLinearMapₛₗ₂' R σ₁ σ₂ M` is `M`. -/
+/-- *The Gram matrix of the sesquilinear form of a matrix*: in the standard bases of $`n \to R` and
+$`m \to R`, the matrix of {lean}`toLinearMapₛₗ₂' R σ₁ σ₂ M` is {lean}`M`. -/
 @[simp]
 theorem _root_.LinearMap.toMatrix₂_basisFun_toLinearMapₛₗ₂' {m N : Type*} [Fintype m]
     [DecidableEq m] [AddCommMonoid N] [Module R N] (σ₁ σ₂ : R →+* R) (M : Matrix n m N) :
@@ -953,21 +995,22 @@ theorem _root_.LinearMap.toMatrix₂_basisFun_toLinearMapₛₗ₂' {m N : Type*
 
 variable [StarRing R]
 
-/-- **The orthonormal-basis form is Hermitian**: for complex conjugation, or the star of any star
-ring, swapping the arguments of `toLinearMapₛₗ₂ (starRingEnd R) b b 1` conjugates its value. -/
+/-- *The orthonormal-basis form is Hermitian*: for complex conjugation, or the star of any star
+ring, swapping the arguments of {lean}`toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R)`
+conjugates its value. -/
 theorem star_toLinearMapₛₗ₂_one_apply (x y : M) :
     star (toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R) x y) =
       toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R) y x := by
   simp only [toLinearMapₛₗ₂_one_apply, star_sum, star_mul, starRingEnd_apply, star_star]
 
-/-- **The orthonormal-basis form is positive semidefinite** over a star-ordered ring. -/
+/-- *The orthonormal-basis form is positive semidefinite* over a star-ordered ring. -/
 theorem toLinearMapₛₗ₂_one_self_nonneg [PartialOrder R] [StarOrderedRing R] (x : M) :
     0 ≤ toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R) x x := by
   rw [toLinearMapₛₗ₂_one_apply]
   exact Finset.sum_nonneg fun i _ ↦ star_mul_self_nonneg _
 
-/-- **The orthonormal-basis form is definite** over a star-ordered ring without zero divisors:
-`toLinearMapₛₗ₂ (starRingEnd R) b b 1 x x = 0` only for `x = 0`. -/
+/-- *The orthonormal-basis form is definite* over a star-ordered ring without zero divisors:
+{lean}`toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R) x x = 0` only for $`x = 0`. -/
 theorem toLinearMapₛₗ₂_one_self_eq_zero_iff [PartialOrder R] [StarOrderedRing R]
     [NoZeroDivisors R] {x : M} :
     toLinearMapₛₗ₂ (starRingEnd R) b b (1 : Matrix n n R) x x = 0 ↔ x = 0 := by
@@ -988,8 +1031,8 @@ variable {R M₁ M₂ N₂ n m : Type*} [CommSemiring R] [AddCommMonoid M₁] [M
   [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid N₂] [Module R N₂] {σ₁ σ₂ : R →+* R}
   [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
 
-/-- **The Gram matrix of a flipped sesquilinear map is the transpose**: swapping the arguments
-of `B` transposes its matrix, `toMatrix₂ b₂ b₁ B.flip = (toMatrix₂ b₁ b₂ B)ᵀ`. -/
+/-- *The Gram matrix of a flipped sesquilinear map is the transpose*: swapping the arguments
+of {lean}`B` transposes its matrix, {lean}`toMatrix₂ b₂ b₁ B.flip = (toMatrix₂ b₁ b₂ B)ᵀ`. -/
 @[simp]
 theorem toMatrix₂_flip (b₁ : Module.Basis n R M₁) (b₂ : Module.Basis m R M₂)
     (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] N₂) : toMatrix₂ b₂ b₁ B.flip = (toMatrix₂ b₁ b₂ B)ᵀ := by
@@ -998,7 +1041,7 @@ theorem toMatrix₂_flip (b₁ : Module.Basis n R M₁) (b₂ : Module.Basis m R
 
 end Flip
 
-/-- **A sesquilinear form and its flip have the same Gram determinant** in any basis. -/
+/-- *A sesquilinear form and its flip have the same Gram determinant* in any basis. -/
 theorem det_toMatrix₂_flip {R M n : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
     [Fintype n] [DecidableEq n] {σ₁ σ₂ : R →+* R} (b : Module.Basis n R M)
     (B : M →ₛₗ[σ₁] M →ₛₗ[σ₂] R) : (toMatrix₂ b b B.flip).det = (toMatrix₂ b b B).det := by

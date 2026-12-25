@@ -7,51 +7,55 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Elementary
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a special unitary group on its isotropic points
 
-Let `σ` be an involution of a field `K`, let `Q` be an invertible `ε`-Hermitian matrix,
-`(Q ^ σ)ᵀ = ε • Q`, and let `h(x, y) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)` be its sesquilinear
-form. The special isometry group `Matrix.specialIsometryGroup Q σ` acts on the isotropic points
-`Matrix.isotropicPoints Q σ` of projective space. Iwasawa's criterion needs this action to be
-quasiprimitive with central kernel; this file proves that it is transitive, the first step towards
-primitivity, and that, when some point is isotropic, its kernel is central. Both hold under two
-conditions on the trace `t ↦ t + ε σ(t)`:
+Let $`\sigma` be an involution of a field $`K`, let $`Q` be an invertible $`\varepsilon`-Hermitian
+matrix, $`(Q^{\sigma})^T = \varepsilon \cdot Q`, and let $`h(x, y) = (\sigma \circ x) \cdot (Q y)`
+be its sesquilinear form. The special isometry group {name}`Matrix.specialIsometryGroup` of $`Q` and
+$`σ` acts on the isotropic points {name}`Matrix.isotropicPoints` of projective space. Iwasawa's
+criterion needs this action to be quasiprimitive with central kernel; this file proves that it is
+transitive, the first step towards primitivity, and that, when some point is isotropic, its kernel
+is central. Both hold under two conditions on the trace $`t \mapsto t + \varepsilon \sigma(t)`:
 
-* it is onto the elements `s` with `σ(s) = ε s`, the values `h(u, u)` of the form;
+* it is onto the elements $`s` with $`\sigma(s) = \varepsilon s`, the values $`h(u, u)` of the form;
 * it has a nonzero kernel element, so that nontrivial unitary transvections exist.
 
-Over the field with `q²` elements, with `σ(x) = x ^ q`, both hold for `ε = ±1`
-(`TauCeti.FiniteField.exists_add_neg_one_pow_mul_pow_eq` and
-`TauCeti.FiniteField.exists_ne_zero_add_neg_one_pow_mul_pow_eq_zero`).
+Over the field with $`q^2` elements, with $`\sigma(x) = x^q`, both hold for $`\varepsilon = \pm1`
+({name (scope := "TauCeti.FieldTheory.Finite.PowAddSelf")}`TauCeti.FiniteField.exists_add_neg_one_pow_mul_pow_eq`
+and
+{name (scope := "TauCeti.FieldTheory.Finite.PowAddSelf")}`TauCeti.FiniteField.exists_ne_zero_add_neg_one_pow_mul_pow_eq_zero`).
 
 Transitivity follows from the stronger elementary-group result in
-`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Elementary`, which also proves the
+{module}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Elementary`, which also proves the
 stabilizer-aware vector-joining result used in the primitivity argument.
 
-For the kernel, an element fixing every isotropic point scales each isotropic vector. Comparing
-an isotropic `x₀` with an isotropic `x₀ + c v`, for isotropic `v` and `c ≠ 0`, shows that all
-these scalars agree. Given a nonzero isotropic vector, the isotropic vectors span the space, so
-the element is a scalar matrix. This scalar criterion,
-`Matrix.exists_eq_scalar_of_forall_mulVec_eq_smul`, and the form identities used here are in
-`TauCeti.LinearAlgebra.Matrix.SesquilinearForm`.
+For the kernel, an element fixing every isotropic point scales each isotropic vector. Comparing an
+isotropic $`x_0` with an isotropic $`x_0 + c v`, for isotropic $`v` and $`c \ne 0`, shows that all
+these scalars agree. Given a nonzero isotropic vector, the isotropic vectors span the space, so the
+element is a scalar matrix. This scalar criterion,
+{name}`Matrix.exists_eq_scalar_of_forall_mulVec_eq_smul`, and the form identities used here are in
+{module}`TauCeti.LinearAlgebra.Matrix.SesquilinearForm`.
 
 ## Main results
 
-* `Matrix.isPretransitive_isotropicPoints`: the special isometry group acts transitively on the
-  isotropic points.
-* `Matrix.mem_center_specialIsometryGroup_of_forall_smul_eq`: if some point is isotropic, an
-  isometry fixing every isotropic point is central.
-* `Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_nonempty_isotropicPoints` and
-  `Matrix.nontrivial_specialIsometryGroup`: a nonempty isotropic-point set yields a hyperbolic pair
-  under trace surjectivity and makes `Q.specialIsometryGroup σ` nontrivial whenever a nonzero
-  admissible transvection parameter exists.
+* {forward}`Matrix.isPretransitive_isotropicPoints`: the special isometry group acts transitively on
+  the isotropic points.
+* {forward}`Matrix.mem_center_specialIsometryGroup_of_forall_smul_eq`: if some point is isotropic,
+  an isometry fixing every isotropic point is central.
+* {forward}`Matrix.exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_nonempty_isotropicPoints` and
+  {forward}`Matrix.nontrivial_specialIsometryGroup`: a nonempty isotropic-point set yields a
+  hyperbolic pair under trace surjectivity and makes {name}`Matrix.specialIsometryGroup` of $`Q` and
+  $`σ` nontrivial whenever a nonzero admissible transvection parameter exists.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11.
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11.
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -63,10 +67,11 @@ namespace Matrix
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K] {Q : Matrix n n K} {σ : K →+* K}
   {ε : K}
 
-/-- **The special unitary group is transitive on isotropic points.** Let `σ` be an involution,
-`Q` an invertible `ε`-Hermitian matrix, and suppose that the trace
-`t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s` and has a nonzero kernel element.
-Then the special isometry group of `Q` acts transitively on the isotropic points. -/
+/-- *The special unitary group is transitive on isotropic points.* Let {lean}`σ` be an involution,
+{lean}`Q` an invertible {lean}`ε`-Hermitian matrix, and suppose that the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+and has a nonzero kernel element. Then the special isometry group of {lean}`Q` acts transitively on
+the isotropic points. -/
 theorem isPretransitive_isotropicPoints (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0) :
@@ -75,8 +80,8 @@ theorem isPretransitive_isotropicPoints (hσ : Function.Involutive σ)
   exact .of_smul_eq (fun g : Q.elementaryUnitaryGroup σ ↦ (g : Q.specialIsometryGroup σ))
     (Subgroup.smul_def _ _).symm
 
-/-- **An isometry fixing every isotropic point is central.** Under the hypotheses of
-`Matrix.isPretransitive_isotropicPoints`, if some point is isotropic, then an element of the
+/-- *An isometry fixing every isotropic point is central.* Under the hypotheses of
+{name}`Matrix.isPretransitive_isotropicPoints`, if some point is isotropic, then an element of the
 special isometry group fixing every isotropic point is a scalar matrix, hence central. -/
 theorem mem_center_specialIsometryGroup_of_forall_smul_eq (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
@@ -101,10 +106,10 @@ theorem mem_center_specialIsometryGroup_of_forall_smul_eq (hσ : Function.Involu
   simp only [coe_mul_specialIsometryGroup, hc]
   exact ((scalar_commute c (fun r ↦ Commute.all c r) _).eq).symm
 
-/-- **Constructing a hyperbolic pair from a nonempty isotropic-point set.** For involutive `σ` and
-invertible `ε`-Hermitian `Q` with trace onto `{s | σ(s) = ε s}`, nonemptiness of
-`Q.isotropicPoints σ` yields nonzero `e, f` with `h(e, e) = h(f, f) = 0`, `h(e, f) = 1`, and
-`h(f, e) = ε`. -/
+/-- *Constructing a hyperbolic pair from a nonempty isotropic-point set.* For involutive {lean}`σ`
+and invertible {lean}`ε`-Hermitian {lean}`Q` with trace onto {lean}`{s : K | σ s = ε * s}`,
+nonemptiness of {lean}`Q.isotropicPoints σ` yields nonzero $`e, f` with $`h(e, e) = h(f, f) = 0`,
+$`h(e, f) = 1`, and $`h(f, e) = \varepsilon`. -/
 theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_nonempty_isotropicPoints
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) [Nonempty (Q.isotropicPoints σ)] :
@@ -119,8 +124,8 @@ theorem exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_nonempty_isotropicPo
   exact ⟨_, f, (p₀ : ℙ K (n → K)).rep_ne_zero, hf₀, comp_rep_dotProduct_mulVec_rep p₀, hf, hef,
     hfe⟩
 
-/-- **Nontriviality of `Q.specialIsometryGroup σ` when an isotropic point exists** and some nonzero
-`d` satisfies `d + ε * σ d = 0`. -/
+/-- *Nontriviality of {lean}`Q.specialIsometryGroup σ` when an isotropic point exists* and some
+nonzero $`d` satisfies $`d + \varepsilon \cdot \sigma(d) = 0`. -/
 theorem nontrivial_specialIsometryGroup (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (hdet : Q.det ≠ 0) (hadm : ∃ d ≠ 0, d + ε * σ d = 0) [Nonempty (Q.isotropicPoints σ)] :
     Nontrivial (Q.specialIsometryGroup σ) := by

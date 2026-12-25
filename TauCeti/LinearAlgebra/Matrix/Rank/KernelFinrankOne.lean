@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
 
+set_option doc.verso true
+
 /-!
 # Columns in a one-dimensional matrix kernel
 

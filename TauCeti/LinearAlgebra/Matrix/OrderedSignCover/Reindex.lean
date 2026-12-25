@@ -6,61 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the vertices of the ordered sign cover
 
-The ordered sign `ε(a, b) = (-1) ^ β(a, b)` of a Gram matrix `B : Matrix I I ℤ`
-(`Matrix.orderedSignForm`) depends on the linear order of the vertex set `I`. This file compares
-the signs, and the sign covers, of two vertex labellings. Let `e : I ≃ J` be a bijection onto a
-second linearly ordered finite set, and let `B' = B.reindex e e` be the same Gram matrix on the
-new labels, so that `a ↦ a ∘ e.symm` is an isometry `I → ℤ ≃ J → ℤ`. A change of the order of
-`I` is the case where `e` is the identity map of `I` onto a copy of it carrying the new order,
-and a diagram automorphism is the case `J = I` with `B.reindex e e = B`.
+The ordered sign $`\varepsilon(a, b) = (-1)^{\beta}(a, b)` of a Gram matrix
+{forward_lean (ns := Matrix)}`(B : Matrix I I ℤ)` ({name}`Matrix.orderedSignForm`) depends on the
+linear order of the vertex set $`I`. This file compares the signs, and the sign covers, of two
+vertex labellings. Let $`e : I \simeq J` be a bijection onto a second linearly ordered finite set,
+and let $`B' = \operatorname{reindex}(B, e, e)` be the same Gram matrix on the new labels, so that
+$`a \mapsto a \circ e^{-1}` is an isometry $`I \to \mathbb{Z} \simeq J \to \mathbb{Z}`. A change of
+the order of $`I` is the case where $`e` is the identity map of $`I` onto a copy of it carrying the
+new order, and a diagram automorphism is the case $`J = I` with
+{forward_lean (ns := Matrix)}`Matrix.reindex e e B = B`.
 
-The pairs `j < i` of `I` with `e i < e j` are the *inversions* of `e`. Keeping only the entries
-of `B` at the inversions gives the inversion form (`Matrix.inversionForm`)
+The pairs $`j < i` of $`I` with $`e(i) < e(j)` are the _inversions_ of $`e`. Keeping only the
+entries of $`B` at the inversions gives the inversion form ({forward}`Matrix.inversionForm`)
 
-`ρ(a, b) = ∑_{j < i, e i < e j} a i * B i j * b j`,
+$`\rho(a, b) = \sum_{j < i,\ e(i) < e(j)} a(i) \cdot B(i, j) \cdot b(j)`,
 
-and the inversion sign is `σ(a) = (-1) ^ ρ(a, a)` (`Matrix.inversionSign`). For a symmetric
-`B`, only the unordered bonds `{i, j}` whose relative order `e` reverses contribute to `σ`, and
-the ordered forms of the two labellings differ by the antisymmetrization of `ρ`
-(`Matrix.orderedSignForm_reindex`). Hence the two ordered signs differ by the coboundary of `σ`:
+and the inversion sign is $`\sigma(a) = (-1)^{\rho}(a, a)` ({forward}`Matrix.inversionSign`). For a
+symmetric $`B`, only the unordered bonds $`\{i, j\}` whose relative order $`e` reverses contribute
+to $`\sigma`, and the ordered forms of the two labellings differ by the antisymmetrization of
+$`\rho` ({forward}`Matrix.orderedSignForm_reindex`). Hence the two ordered signs differ by the
+coboundary of $`\sigma`:
 
-`ε(a, b) σ(a + b) = ε'(a ∘ e.symm, b ∘ e.symm) σ(a) σ(b)`
+$`\varepsilon(a, b)\,\sigma(a + b) = \varepsilon'(a \circ e^{-1}, b \circ e^{-1})\,\sigma(a)\,\sigma(b)`
 
-(`Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`). Rescaling the canonical section by
-`σ` therefore relabels the ordered sign cover: `(s, a) ↦ (s σ(a), a ∘ e.symm)` is an isomorphism
-`Matrix.SignCover.reindex` from the cover of `B` to the cover of `B'`. It fixes the central
-sign and sends the lift `(1, αᵢ)` of each simple root to the lift `(1, α_(e i))`, since a
-coordinate vector has inversion sign `1`. The inversion signs compose along `e.trans f` up to an
-even correction (`Matrix.inversionSign_trans`), so the relabellings compose
-(`Matrix.SignCover.reindex_trans`), and the identity relabels by the identity.
+({forward}`Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`). Rescaling the canonical section
+by $`\sigma` therefore relabels the ordered sign cover:
+$`(s, a) \mapsto (s\,\sigma(a), a \circ e^{-1})` is an isomorphism
+{forward}`Matrix.SignCover.reindex` from the cover of $`B` to the cover of $`B'`. It fixes the
+central sign and sends the lift $`(1, \alpha_i)` of each simple root to the lift
+$`(1, \alpha_{e i})`, since a coordinate vector has inversion sign $`1`. The inversion signs compose
+along {name}`Equiv.trans` of $`e` and $`f` up to an even correction
+({forward}`Matrix.inversionSign_trans`), so the relabellings compose
+({forward}`Matrix.SignCover.reindex_trans`), and the identity relabels by the identity.
 
 ## Main definitions
 
-* `Matrix.inversionForm B e`: the bilinear form of the entries of `B` at the inversions of `e`.
-* `Matrix.inversionSign B e`: the sign `σ(a) = (-1) ^ ρ(a, a)`.
-* `Matrix.SignCover.reindex`: the isomorphism `(s, a) ↦ (s σ(a), a ∘ e.symm)` of sign covers.
+* {forward}`Matrix.inversionForm` of $`B` and $`e`: the bilinear form of the entries of $`B` at the
+  inversions of $`e`.
+* {forward}`Matrix.inversionSign` of $`B` and $`e`: the sign $`\sigma(a) = (-1)^{\rho}(a, a)`.
+* {forward}`Matrix.SignCover.reindex`: the isomorphism
+  $`(s, a) \mapsto (s\,\sigma(a), a \circ e^{-1})` of sign covers.
 
 ## Main results
 
-* `Matrix.orderedSignForm_reindex`: the ordered form of the relabelled matrix is
-  `β(a, b) + ρ(b, a) - ρ(a, b)`, for symmetric `B`.
-* `Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`: the two ordered signs differ by the
-  coboundary of `σ`.
-* `Matrix.inversionSign_single`: the inversion sign of a coordinate vector is `1`.
-* `Matrix.inversionSign_trans`: the inversion signs of a composite relabelling.
-* `Matrix.SignCover.reindex_tau`, `Matrix.SignCover.reindex_inl`,
-  `Matrix.SignCover.reindex_canonicalSection`, `Matrix.SignCover.reindex_canonicalSection_single`:
-  the relabelling fixes the kernel `ℤˣ` and acts on the section `a ↦ (1, a)` by `σ`.
-* `Matrix.SignCover.reindex_refl`, `Matrix.SignCover.reindex_trans`: the relabellings are
-  functorial.
+* {forward}`Matrix.orderedSignForm_reindex`: the ordered form of the relabelled matrix is
+  $`\beta(a, b) + \rho(b, a) - \rho(a, b)`, for symmetric $`B`.
+* {forward}`Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`: the two ordered signs differ by
+  the coboundary of $`\sigma`.
+* {forward}`Matrix.inversionSign_single`: the inversion sign of a coordinate vector is $`1`.
+* {forward}`Matrix.inversionSign_trans`: the inversion signs of a composite relabelling.
+* {forward}`Matrix.SignCover.reindex_tau`, {forward}`Matrix.SignCover.reindex_inl`,
+  {forward}`Matrix.SignCover.reindex_canonicalSection`,
+  {forward}`Matrix.SignCover.reindex_canonicalSection_single`: the relabelling fixes the kernel
+  $`\mathbb{Z}^x` and acts on the section $`a \mapsto (1, a)` by $`\sigma`.
+* {forward}`Matrix.SignCover.reindex_refl`, {forward}`Matrix.SignCover.reindex_trans`: the
+  relabellings are functorial.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -73,10 +84,11 @@ open TauCeti
 variable {I J K : Type*} [Fintype I] [LinearOrder I] [LinearOrder J] [LinearOrder K]
   (B : Matrix I I ℤ) (e : I ≃ J)
 
-/-- **The inversion form** of a relabelling `e : I ≃ J` of the vertices of an integer matrix `B`:
-the bilinear form on `I → ℤ` of the entries of `B` at the inversions of `e`, the pairs `j < i`
-with `e i < e j`,
-`inversionForm B e a b = ∑_{j < i, e i < e j} a i * B i j * b j`. -/
+/-- *The inversion form* of a relabelling $`e : I \simeq J` of the vertices of an integer matrix
+{lean}`B`: the bilinear form on $`I \to \mathbb{Z}` of the entries of {lean}`B` at the inversions of
+{lean}`e`, the pairs $`j < i` with $`e(i) < e(j)`,
+$`\operatorname{inversionForm}(B, e, a, b) = \sum_{j < i,\ e(i) < e(j)} a(i) \cdot B(i, j) \cdot b(j)`.
+-/
 noncomputable def inversionForm : LinearMap.BilinForm ℤ (I → ℤ) :=
   toBilin' (of fun i j => if j < i ∧ e i < e j then B i j else 0)
 
@@ -85,9 +97,10 @@ theorem inversionForm_apply (a b : I → ℤ) :
       ∑ i, ∑ j, if j < i ∧ e i < e j then a i * B i j * b j else 0 := by
   simp only [inversionForm, toBilin'_apply, of_apply, mul_ite, ite_mul, mul_zero, zero_mul]
 
-/-- **The inversion sign** `σ(a) = (-1) ^ ρ(a, a)` of a relabelling `e` of the vertices of `B`,
-where `ρ` is the inversion form `Matrix.inversionForm B e`. For a symmetric `B` it is the parity
-of `∑ a i * B i j * a j` over the unordered pairs `{i, j}` whose relative order `e` reverses. -/
+/-- *The inversion sign* $`\sigma(a) = (-1)^{\rho}(a, a)` of a relabelling {lean}`e` of the vertices
+of {lean}`B`, where $`\rho` is the inversion form {lean}`Matrix.inversionForm B e`. For a symmetric
+{lean}`B` it is the parity of $`\sum a(i) \cdot B(i, j) \cdot a(j)` over the unordered pairs
+$`\{i, j\}` whose relative order {lean}`e` reverses. -/
 noncomputable def inversionSign (a : I → ℤ) : ℤˣ :=
   (inversionForm B e a a).negOnePow
 
@@ -102,7 +115,7 @@ theorem inversionSign_zero : inversionSign B e 0 = 1 := by
 theorem inversionSign_neg (a : I → ℤ) : inversionSign B e (-a) = inversionSign B e a := by
   simp [inversionSign]
 
-/-- **A coordinate vector has inversion sign `1`**: the matrix of the inversion form has zero
+/-- *A coordinate vector has inversion sign $`1`*: the matrix of the inversion form has zero
 diagonal, so the form vanishes on pairs of vectors supported at the same index. -/
 @[simp]
 theorem inversionSign_single [DecidableEq I] (i : I) (n : ℤ) :
@@ -116,7 +129,7 @@ theorem inversionSign_single [DecidableEq I] (i : I) (n : ℤ) :
     · simp [hl]
   · simp [hk]
 
-/-- **The inversion sign of the identity relabelling is `1`.** -/
+/-- *The inversion sign of the identity relabelling is $`1`.* -/
 @[simp]
 theorem inversionSign_refl (a : I → ℤ) : inversionSign B (Equiv.refl I) a = 1 := by
   rw [inversionSign, inversionForm_apply, Int.negOnePow_eq_one_iff]
@@ -135,8 +148,8 @@ theorem inversionSign_add (a b : I → ℤ) :
   ring
 
 omit [Fintype I] in
-/-- The termwise form of `Matrix.orderedSignForm_reindex`: for `i ≠ j` exactly one of `j < i`
-and `i < j` holds, and similarly for `e i` and `e j`. -/
+/-- The termwise form of {forward}`Matrix.orderedSignForm_reindex`: for $`i \ne j` exactly one of
+$`j < i` and $`i < j` holds, and similarly for {lean}`e i` and {lean}`e j`. -/
 private theorem ite_reindex_eq (i j : I) (x : ℤ) :
     (if e j < e i then x else 0) = (if j < i then x else 0) +
       (if i < j ∧ e j < e i then x else 0) - if j < i ∧ e i < e j then x else 0 := by
@@ -153,10 +166,10 @@ private theorem ite_reindex_eq (i j : I) (x : ℤ) :
 
 variable [Fintype J]
 
-/-- **The ordered form of a relabelled matrix.** For a symmetric `B` and a relabelling
-`e : I ≃ J` of its vertices, the ordered form of `B.reindex e e` on the relabelled vectors is the
-ordered form of `B` corrected by the antisymmetrization of the inversion form `ρ`:
-`β'(a ∘ e.symm, b ∘ e.symm) = β(a, b) + ρ(b, a) - ρ(a, b)`. -/
+/-- *The ordered form of a relabelled matrix.* For a symmetric {lean}`B` and a relabelling
+$`e : I \simeq J` of its vertices, the ordered form of {lean}`B.reindex e e` on the relabelled
+vectors is the ordered form of {lean}`B` corrected by the antisymmetrization of the inversion form
+$`\rho`: $`\beta'(a \circ e^{-1}, b \circ e^{-1}) = \beta(a, b) + \rho(b, a) - \rho(a, b)`. -/
 theorem orderedSignForm_reindex (hB : B.IsSymm) (a b : I → ℤ) :
     orderedSignForm (B.reindex e e) (a ∘ e.symm) (b ∘ e.symm) =
       orderedSignForm B a b + inversionForm B e b a - inversionForm B e a b := by
@@ -176,10 +189,12 @@ theorem orderedSignForm_reindex (hB : B.IsSymm) (a b : I → ℤ) :
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     ite_reindex_eq e i j _
 
-/-- **The ordered signs of two labellings differ by the coboundary of the inversion sign.** For a
-symmetric `B` and a relabelling `e : I ≃ J` of its vertices, with `ε` and `ε'` the ordered signs
-of `B` and `B.reindex e e` and `σ` the inversion sign of `e`,
-`ε(a, b) σ(a + b) = ε'(a ∘ e.symm, b ∘ e.symm) σ(a) σ(b)`. -/
+/-- *The ordered signs of two labellings differ by the coboundary of the inversion sign.* For a
+symmetric {lean}`B` and a relabelling $`e : I \simeq J` of its vertices, with $`\varepsilon` and
+$`\varepsilon'` the ordered signs of {lean}`B` and {lean}`B.reindex e e` and $`\sigma` the inversion
+sign of {lean}`e`,
+$`\varepsilon(a, b)\,\sigma(a + b) = \varepsilon'(a \circ e^{-1}, b \circ e^{-1})\,\sigma(a)\,\sigma(b)`.
+-/
 theorem negOnePow_orderedSignForm_mul_inversionSign_add (hB : B.IsSymm) (a b : I → ℤ) :
     (orderedSignForm B a b).negOnePow * inversionSign B e (a + b) =
       (orderedSignForm (B.reindex e e) (a ∘ e.symm) (b ∘ e.symm)).negOnePow *
@@ -190,7 +205,7 @@ theorem negOnePow_orderedSignForm_mul_inversionSign_add (hB : B.IsSymm) (a b : I
   exact ⟨inversionForm B e a b, by ring⟩
 
 omit [Fintype I] [Fintype J] in
-/-- The termwise form of `Matrix.inversionSign_trans`, for a pair `j < i`. -/
+/-- The termwise form of {forward}`Matrix.inversionSign_trans`, for a pair $`j < i`. -/
 private theorem ite_trans_add (f : J ≃ K) {i j : I} (hji : j < i) (x : ℤ) :
     (if e i < e j then x else 0) +
         ((if e j < e i ∧ f (e i) < f (e j) then x else 0) +
@@ -202,11 +217,11 @@ private theorem ite_trans_add (f : J ≃ K) {i j : I} (hji : j < i) (x : ℤ) :
   rcases hne.lt_or_gt with h | h <;> rcases hne'.lt_or_gt with h' | h' <;>
     simp [h, h', h.not_gt, h'.not_gt, two_mul]
 
-/-- **The inversion signs of a composite relabelling.** For a symmetric `B` and relabellings
-`e : I ≃ J` and `f : J ≃ K`, the inversion sign of `e.trans f` is the product of the inversion
-sign of `e` and that of `f` on the relabelled matrix `B.reindex e e` and vector `a ∘ e.symm`: a
-pair reversed by both `e` and `f` is not an inversion of the composite, and is counted twice by
-the product. -/
+/-- *The inversion signs of a composite relabelling.* For a symmetric {lean}`B` and relabellings
+$`e : I \simeq J` and $`f : J \simeq K`, the inversion sign of {lean}`e.trans f` is the product of
+the inversion sign of {lean}`e` and that of {lean}`f` on the relabelled matrix {lean}`B.reindex e e`
+and vector {lean}`a ∘ e.symm`: a pair reversed by both {lean}`e` and {lean}`f` is not an inversion
+of the composite, and is counted twice by the product. -/
 theorem inversionSign_trans (hB : B.IsSymm) (f : J ≃ K) (a : I → ℤ) :
     inversionSign B (e.trans f) a =
       inversionSign B e a * inversionSign (B.reindex e e) f (a ∘ e.symm) := by
@@ -254,12 +269,13 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable {B} {B' : Matrix J J ℤ}
 
-/-- **Relabelling the ordered sign cover.** For a symmetric `B` and a relabelling `e : I ≃ J` of
-its vertices with `B.reindex e e = B'`, the isomorphism `(s, a) ↦ (s σ(a), a ∘ e.symm)` from the
-ordered sign cover of `B` to that of `B'`, where `σ` is the inversion sign of `e`. It rescales the
-canonical section `a ↦ (1, a)` by `σ`, which turns the ordered sign of `B` into the pullback of
-that of `B'` by `Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`, and then relabels the
-lattice. -/
+/-- *Relabelling the ordered sign cover.* For a symmetric {lean}`B` and a relabelling
+$`e : I \simeq J` of its vertices with {lean}`B.reindex e e = B'`, the isomorphism
+$`(s, a) \mapsto (s\,\sigma(a), a \circ e^{-1})` from the ordered sign cover of {lean}`B` to that of
+{lean}`B'`, where $`\sigma` is the inversion sign of {lean}`e`. It rescales the canonical section
+$`a \mapsto (1, a)` by $`\sigma`, which turns the ordered sign of {lean}`B` into the pullback of
+that of {lean}`B'` by {name}`Matrix.negOnePow_orderedSignForm_mul_inversionSign_add`, and then
+relabels the lattice. -/
 noncomputable def SignCover.reindex (hB : B.IsSymm) (he : B.reindex e e = B') :
     SignCover B ≃* SignCover B' where
   toFun x := ⟨x.left * inversionSign B e x.right.toAdd, .ofAdd (x.right.toAdd ∘ e.symm)⟩
@@ -300,20 +316,21 @@ theorem SignCover.reindex_symm_right (hB : B.IsSymm) (he : B.reindex e e = B')
     ((SignCover.reindex e hB he).symm y).right = .ofAdd (y.right.toAdd ∘ e) :=
   (rfl)
 
-/-- The relabelling of the ordered sign cover fixes the kernel `ℤˣ`. -/
+/-- The relabelling of the ordered sign cover fixes the kernel $`\mathbb{Z}^x`. -/
 @[simp]
 theorem SignCover.reindex_inl (hB : B.IsSymm) (he : B.reindex e e = B') (u : ℤˣ) :
     SignCover.reindex e hB he (FactorSet.inl (signFactorSet B) u) =
       FactorSet.inl (signFactorSet B') u := by
   ext <;> simp [Pi.zero_comp]
 
-/-- The relabelling of the ordered sign cover fixes the central sign `τ`. -/
+/-- The relabelling of the ordered sign cover fixes the central sign $`\tau`. -/
 @[simp]
 theorem SignCover.reindex_tau (hB : B.IsSymm) (he : B.reindex e e = B') :
     SignCover.reindex e hB he (SignCover.tau B) = SignCover.tau B' := by
   ext <;> simp
 
-/-- The relabelling of the ordered sign cover sends the lift `(1, a)` to `σ(a) (1, a ∘ e.symm)`. -/
+/-- The relabelling of the ordered sign cover sends the lift $`(1, a)` to
+$`\sigma(a)\,(1, a \circ e^{-1})`. -/
 theorem SignCover.reindex_canonicalSection (hB : B.IsSymm) (he : B.reindex e e = B')
     (a : Multiplicative (I → ℤ)) :
     SignCover.reindex e hB he ((signFactorSet B).canonicalSection a) =
@@ -321,8 +338,8 @@ theorem SignCover.reindex_canonicalSection (hB : B.IsSymm) (he : B.reindex e e =
         (signFactorSet B').canonicalSection (.ofAdd (a.toAdd ∘ e.symm)) := by
   ext <;> simp
 
-/-- **The relabelling of the ordered sign cover respects the simple lifts**: it sends the lift
-`(1, αᵢ)` of the coordinate vector `αᵢ` to the lift `(1, α_(e i))`. -/
+/-- *The relabelling of the ordered sign cover respects the simple lifts*: it sends the lift
+$`(1, \alpha_i)` of the coordinate vector $`\alpha_i` to the lift $`(1, \alpha_{e i})`. -/
 theorem SignCover.reindex_canonicalSection_single [DecidableEq I] [DecidableEq J] (hB : B.IsSymm)
     (he : B.reindex e e = B') (i : I) :
     SignCover.reindex e hB he ((signFactorSet B).canonicalSection (.ofAdd (Pi.single i 1))) =
@@ -331,13 +348,13 @@ theorem SignCover.reindex_canonicalSection_single [DecidableEq I] [DecidableEq J
   · simp
   · simp [Pi.single_comp_equiv]
 
-/-- **The identity relabels the ordered sign cover by the identity.** -/
+/-- *The identity relabels the ordered sign cover by the identity.* -/
 @[simp]
 theorem SignCover.reindex_refl (hB : B.IsSymm) :
     SignCover.reindex (Equiv.refl I) hB (by simp) = MulEquiv.refl (SignCover B) := by
   ext x <;> simp
 
-/-- **Relabellings of the ordered sign cover compose.** -/
+/-- *Relabellings of the ordered sign cover compose.* -/
 theorem SignCover.reindex_trans [Fintype K] {B'' : Matrix K K ℤ} (f : J ≃ K) (hB : B.IsSymm)
     (he : B.reindex e e = B') (hB' : B'.IsSymm) (hf : B'.reindex f f = B'') :
     (SignCover.reindex e hB he).trans (SignCover.reindex f hB' hf) =

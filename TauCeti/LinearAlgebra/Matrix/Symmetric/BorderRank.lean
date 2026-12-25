@@ -12,38 +12,46 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a symmetric matrix bordered by a column and its transpose
 
-Let `S` be a symmetric `n × n` matrix over a field `K`, let `v : n → K` and `a : K`, and let
-`B = [[S, v], [vᵀ, a]]` be the symmetric matrix on `n ⊕ Unit` obtained by bordering `S` with the
-column `v`, the row `vᵀ` and the corner `a`. The rank of `B` is determined as follows.
+Let $`S` be a symmetric $`n \times n` matrix over a field $`K`, let $`v : n \to K` and $`a : K`, and
+let $`B = [[S, v], [v^T, a]]` be the symmetric matrix on {forward_lean}`n ⊕ Unit` obtained by
+bordering $`S` with the column $`v`, the row $`v^T` and the corner $`a`. The rank of $`B` is
+determined as follows.
 
-* If `v = S x` lies in the column range of `S`, then `rank B = rank S` when `a = x ⬝ᵥ S x`, and
-  `rank B = rank S + 1` otherwise. The shear `(y, t) ↦ (y + t x, t)` identifies the kernel of `B`
-  with `ker S × {t | (a - x ⬝ᵥ S x) t = 0}`.
-* If `v` is not in the column range of `S`, then `rank B = rank S + 2` for every corner `a`: the
-  kernel of `B` is the hyperplane of `ker S` cut out by `y ↦ v ⬝ᵥ y`, which is a nonzero
-  functional on `ker S` because a vector lies in the range of a symmetric matrix exactly when it is
-  orthogonal to its kernel.
+* If $`v = S x` lies in the column range of $`S`, then
+  $`\operatorname{rank} B = \operatorname{rank} S` when $`a = x \cdot S x`, and
+  $`\operatorname{rank} B = \operatorname{rank} S + 1` otherwise. The shear
+  $`(y, t) \mapsto (y + t x, t)` identifies the kernel of $`B` with
+  $`\ker S \times \{t \mid (a - x \cdot S x)\, t = 0\}`.
+* If $`v` is not in the column range of $`S`, then
+  $`\operatorname{rank} B = \operatorname{rank} S + 2` for every corner $`a`: the kernel of $`B` is
+  the hyperplane of $`\ker S` cut out by $`y \mapsto v \cdot y`, which is a nonzero functional on
+  $`\ker S` because a vector lies in the range of a symmetric matrix exactly when it is orthogonal
+  to its kernel.
 
-The diagonal entry `a` is unrestricted and no division by two occurs, so these hold in every
+The diagonal entry $`a` is unrestricted and no division by two occurs, so these hold in every
 characteristic, including for alternating matrices in characteristic two. They are the border step
 of MacWilliams's count of symmetric matrices of each rank over a finite field.
 
 ## Main results
 
-* `Matrix.IsSymm.mem_range_mulVecLin_iff`: `v` is in the range of a symmetric `S` if and only if
-  `v ⬝ᵥ z = 0` for every `z` in the kernel of `S`.
-* `Matrix.fromBlocks_replicateCol_replicateRow_mulVec`: the action of a bordered matrix.
-* `Matrix.IsSymm.rank_fromBlocks_mulVec`: the rank of the border by a column `S x` in the range.
-* `Matrix.IsSymm.rank_fromBlocks_of_notMem_range`: the rank of the border by a column outside the
+* {forward}`Matrix.IsSymm.mem_range_mulVecLin_iff`: $`v` is in the range of a symmetric $`S` if and
+  only if $`v \cdot z = 0` for every $`z` in the kernel of $`S`.
+* {forward}`Matrix.fromBlocks_replicateCol_replicateRow_mulVec`: the action of a bordered matrix.
+* {forward}`Matrix.IsSymm.rank_fromBlocks_mulVec`: the rank of the border by a column $`S x` in the
   range.
+* {forward}`Matrix.IsSymm.rank_fromBlocks_of_notMem_range`: the rank of the border by a column
+  outside the range.
 
 ## References
 
-* R. P. Stanley, *Spanning trees and a conjecture of Kontsevich*, Ann. Comb. 2 (1998), 351–363,
+* R. P. Stanley, _Spanning trees and a conjecture of Kontsevich_, Ann. Comb. 2 (1998), 351–363,
   §4, First proof (J. MacWilliams), equations (4.2)–(4.3).
 -/
 
@@ -51,9 +59,9 @@ public section
 
 namespace Matrix
 
-/-- The action of the matrix obtained by bordering `S` with the column `v`, the row `v` and the
-corner `a`: it sends `w` to `(S y + t v, v ⬝ᵥ y + a t)`, where `y` and `t` are the restrictions of
-`w` to `n` and to the extra index. -/
+/-- The action of the matrix obtained by bordering {lean}`S` with the column {lean}`v`, the row
+{lean}`v` and the corner {lean}`a`: it sends {lean}`w` to $`(S y + t v, v \cdot y + a t)`, where
+$`y` and $`t` are the restrictions of {lean}`w` to {lean}`n` and to the extra index. -/
 theorem fromBlocks_replicateCol_replicateRow_mulVec {R n : Type*} [CommSemiring R] [Fintype n]
     (S : Matrix n n R) (v : n → R) (a : R) (w : n ⊕ Unit → R) :
     fromBlocks S (replicateCol Unit v) (replicateRow Unit v) (of fun _ _ => a) *ᵥ w =
@@ -69,7 +77,8 @@ theorem IsSymm.mem_range_mulVecLin_iff (hS : S.IsSymm) (v : n → K) :
     v ∈ LinearMap.range S.mulVecLin ↔ ∀ z ∈ LinearMap.ker S.mulVecLin, v ⬝ᵥ z = 0 := by
   rw [← mem_range_mulVecLin_transpose_iff, hS.eq]
 
-/-- The splitting of a vector on `n ⊕ Unit` into its restriction to `n` and its last coordinate. -/
+/-- The splitting of a vector on {lean}`n ⊕ Unit` into its restriction to {lean}`n` and its last
+coordinate. -/
 private def sumUnitSplit : (n ⊕ Unit → K) ≃ₗ[K] (n → K) × K :=
   (LinearEquiv.sumArrowLequivProdArrow n Unit K K).trans
     ((LinearEquiv.refl K _).prodCongr (LinearEquiv.funUnique Unit K K))
@@ -79,8 +88,8 @@ private theorem sumUnitSplit_symm_apply (p : (n → K) × K) :
     sumUnitSplit.symm p = Sum.elim p.1 fun _ => p.2 := by
   ext (_ | _) <;> simp [sumUnitSplit]
 
-/-- Rank-nullity for a matrix `B` on `n ⊕ Unit` whose kernel a linear equivalence carries onto a
-product `W × U`. -/
+/-- Rank-nullity for a matrix {lean}`B` on {lean}`n ⊕ Unit` whose kernel a linear equivalence
+carries onto a product $`W \times U`. -/
 private theorem rank_add_finrank_add_finrank_eq {B : Matrix (n ⊕ Unit) (n ⊕ Unit) K}
     (Φ : (n ⊕ Unit → K) ≃ₗ[K] (n → K) × K) {W : Submodule K (n → K)} {U : Submodule K K}
     (hmap : (LinearMap.ker B.mulVecLin).map (Φ : (n ⊕ Unit → K) →ₗ[K] (n → K) × K) = W.prod U) :
@@ -91,9 +100,9 @@ private theorem rank_add_finrank_add_finrank_eq {B : Matrix (n ⊕ Unit) (n ⊕ 
   rw [← hker, finrank_ker_mulVecLin, Fintype.card_sum, Fintype.card_unit] at *
   omega
 
-/-- **Bordering a symmetric matrix by a column in its range.** If `S` is symmetric, bordering it by
-the column `S x`, its transpose and the corner `a` keeps the rank when `a = x ⬝ᵥ S x` and raises it
-by one otherwise. -/
+/-- *Bordering a symmetric matrix by a column in its range.* If {lean}`S` is symmetric, bordering it
+by the column $`S x`, its transpose and the corner {lean}`a` keeps the rank when $`a = x \cdot S x`
+and raises it by one otherwise. -/
 theorem IsSymm.rank_fromBlocks_mulVec [DecidableEq K] (hS : S.IsSymm) (x : n → K) (a : K) :
     (Matrix.fromBlocks S (replicateCol Unit (S *ᵥ x)) (replicateRow Unit (S *ᵥ x))
       (of fun _ _ => a)).rank = S.rank + if a = x ⬝ᵥ S *ᵥ x then 0 else 1 := by
@@ -137,9 +146,9 @@ theorem IsSymm.rank_fromBlocks_mulVec [DecidableEq K] (hS : S.IsSymm) (x : n →
   rw [hc] at h1
   split_ifs at h1 ⊢ <;> omega
 
-/-- **Bordering a symmetric matrix by a column outside its range.** If `S` is symmetric and `v` is
-not in its range, bordering `S` by the column `v`, its transpose and any corner raises the rank by
-two. -/
+/-- *Bordering a symmetric matrix by a column outside its range.* If {lean}`S` is symmetric and
+{lean}`v` is not in its range, bordering {lean}`S` by the column {lean}`v`, its transpose and any
+corner raises the rank by two. -/
 theorem IsSymm.rank_fromBlocks_of_notMem_range (hS : S.IsSymm) {v : n → K}
     (hv : v ∉ LinearMap.range S.mulVecLin) (a : K) :
     (Matrix.fromBlocks S (replicateCol Unit v) (replicateRow Unit v) (of fun _ _ => a)).rank =

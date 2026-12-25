@@ -10,18 +10,24 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetrized Frobenius form of a linear functional
 
-Let `K` be an algebra with involution over a commutative ring `R` with trivial involution, and let
-`τ : K → R` be `R`-linear. The *symmetrized Frobenius form* of `τ` on `Matrix n n K` is the
-bilinear form `(y, z) ↦ τ (tr (yᴴ * z)) + τ (tr (zᴴ * y))` (`Matrix.frobeniusForm`). It is
-symmetric (`Matrix.isSymm_frobeniusForm`), left multiplication by `xᴴ` is adjoint to left
-multiplication by `x` for it (`Matrix.isAdjointPair_frobeniusForm`), and it is positive definite
-when `τ (a * star a) > 0` for every nonzero `a` (`Matrix.posDef_frobeniusForm`), for instance for
-the real part on `ℝ`, `ℂ` or the quaternions. Symmetrizing makes the form symmetric without
-asking `τ` to commute with the involution.
+Let $`K` be an algebra with involution over a commutative ring $`R` with trivial involution, and let
+$`\tau : K \to R` be $`R`-linear. The _symmetrized Frobenius form_ of $`\tau` on
+{forward_lean}`Matrix n n K` is the bilinear form
+$`(y, z) \mapsto \tau(\operatorname{tr}(y^{\mathsf{H}} \cdot z)) + \tau(\operatorname{tr}(z^{\mathsf{H}} \cdot y))`
+({forward}`Matrix.frobeniusForm`). It is symmetric ({forward}`Matrix.isSymm_frobeniusForm`), left
+multiplication by $`x^{\mathsf{H}}` is adjoint to left multiplication by $`x` for it
+({forward}`Matrix.isAdjointPair_frobeniusForm`), and it is positive definite when
+$`\tau(a \cdot \operatorname{star}(a)) > 0` for every nonzero $`a`
+({forward}`Matrix.posDef_frobeniusForm`), for instance for the real part on $`\mathbb{R}`,
+$`\mathbb{C}` or the quaternions. Symmetrizing makes the form symmetric without asking $`\tau` to
+commute with the involution.
 -/
 
 public section
@@ -35,8 +41,9 @@ namespace Matrix
 variable {n R K : Type*} [Fintype n] [CommRing R] [StarRing R] [TrivialStar R] [Ring K]
   [StarRing K] [Algebra R K] [StarModule R K]
 
-/-- The symmetrized Frobenius form `(y, z) ↦ τ (tr (yᴴ * z)) + τ (tr (zᴴ * y))` of a linear
-functional `τ`. -/
+/-- The symmetrized Frobenius form
+$`(y, z) \mapsto \tau(\operatorname{tr}(y^{\mathsf{H}} \cdot z)) + \tau(\operatorname{tr}(z^{\mathsf{H}} \cdot y))`
+of a linear functional {lean}`τ`. -/
 noncomputable def frobeniusForm (τ : K →ₗ[R] R) : LinearMap.BilinForm R (Matrix n n K) :=
   LinearMap.mk₂ R (fun y z ↦ τ (yᴴ * z).trace + τ (zᴴ * y).trace)
     (fun y y' z ↦ by
@@ -63,8 +70,8 @@ theorem frobeniusForm_apply (y z : Matrix n n K) :
 theorem isSymm_frobeniusForm : (frobeniusForm (n := n) τ).IsSymm :=
   ⟨fun y z ↦ by rw [frobeniusForm_apply, frobeniusForm_apply, add_comm]⟩
 
-/-- The symmetrized Frobenius form of `τ` is positive definite when `τ (a * star a) > 0` for every
-nonzero `a`. -/
+/-- The symmetrized Frobenius form of {lean}`τ` is positive definite when
+$`\tau(a \cdot \operatorname{star}(a)) > 0` for every nonzero $`a`. -/
 theorem posDef_frobeniusForm [PartialOrder R] [IsOrderedCancelAddMonoid R]
     (hτp : ∀ a, a ≠ 0 → 0 < τ (a * star a)) : (frobeniusForm (n := n) τ).toQuadraticMap.PosDef := by
   intro y hy
@@ -72,8 +79,8 @@ theorem posDef_frobeniusForm [PartialOrder R] [IsOrderedCancelAddMonoid R]
   rw [conjTranspose_conjTranspose] at h
   simpa [frobeniusForm_apply] using add_pos h h
 
-/-- Left multiplication by `xᴴ` is adjoint to left multiplication by `x` for the symmetrized
-Frobenius form. -/
+/-- Left multiplication by {lean}`xᴴ` is adjoint to left multiplication by {lean}`x` for the
+symmetrized Frobenius form. -/
 theorem isAdjointPair_frobeniusForm [DecidableEq n] (x : Matrix n n K) :
     LinearMap.IsAdjointPair (frobeniusForm τ) (frobeniusForm τ) (lmul R _ x)
       (lmul R _ (star x)) := by

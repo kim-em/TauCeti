@@ -10,28 +10,33 @@ public import TauCeti.LinearAlgebra.Matrix.Reflection
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection
 import TauCeti.Algebra.Star.Pi
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative of the reflection in a vector
 
-Let `K` be a field with an involution `star`, `H` a Hermitian matrix over `K` with form
-`B (x, y) = star x ⬝ᵥ H *ᵥ y`, and `u` a vector with `B (u, u) ≠ 0`. The reflection `R` in `u`
-(`Matrix.unitaryGroupOf.reflection`, the matrix `1 - (2 / B (u, u)) u (uᴴ H)`) is `-1` on the line
-of `u` and `1` on its orthogonal complement for `B`, so its negative `-R` is `1` on the line and
-`-1` on the complement. This file shows that `-R` is a negative reflection in the sense of
-`Matrix.IsNegReflection`, and that over a star-ordered field `H (-R)` is positive definite when
-`B (u, u) > 0` and `B` is negative on the nonzero vectors orthogonal to `u`. The last is the
-condition on `J` in the definition of signed frames (`TauCeti.IsSignedFrame`).
+Let $`K` be a field with an involution {name}`star`, $`H` a Hermitian matrix over $`K` with form
+$`B(x, y) = \operatorname{star}(x) \cdot (H y)`, and $`u` a vector with $`B (u, u) \ne 0`. The
+reflection $`R` in $`u` ({name}`Matrix.unitaryGroupOf.reflection`, the matrix
+$`1 - \frac{2}{B(u, u)} u (u^H H)`) is $`-1` on the line of $`u` and $`1` on its orthogonal
+complement for $`B`, so its negative $`-R` is $`1` on the line and $`-1` on the complement. This
+file shows that $`-R` is a negative reflection in the sense of {name}`Matrix.IsNegReflection`, and
+that over a star-ordered field $`H(-R)` is positive definite when $`B(u, u) > 0` and $`B` is
+negative on the nonzero vectors orthogonal to $`u`. The last is the condition on $`J` in the
+definition of signed frames
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ModuliPoint")}`TauCeti.IsSignedFrame`).
 
-When `B (u, u) = 0` the reflection is `1` (as `2 / 0 = 0` in Lean), and `-R = -1` is not a
-negative reflection unless `2 = 0`; the statement that needs `B (u, u) ≠ 0` says so.
+When $`B(u, u) = 0` the reflection is $`1` (as $`2 / 0 = 0` in Lean), and $`-R = -1` is not a
+negative reflection unless $`2 = 0`; the statement that needs $`B (u, u) \ne 0` says so.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.isNegReflection_neg_val_reflection`: for `B (u, u) ≠ 0`, `-R` is a
-  negative reflection.
-* `Matrix.unitaryGroupOf.posDef_mul_neg_val_reflection`: `H (-R)` is positive definite when
-  `B (u, u) > 0` and `B (y, y) < 0` for every `y ≠ 0` with `B (u, y) = 0`.
+* {forward}`Matrix.unitaryGroupOf.isNegReflection_neg_val_reflection`: for $`B (u, u) \ne 0`, $`-R`
+  is a negative reflection.
+* {forward}`Matrix.unitaryGroupOf.posDef_mul_neg_val_reflection`: $`H(-R)` is positive definite when
+  $`B(u, u) > 0` and $`B(y, y) < 0` for every $`y \ne 0` with $`B(u, y) = 0`.
 -/
 
 public section
@@ -40,9 +45,9 @@ namespace Matrix.unitaryGroupOf
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K] [StarRing K] {H : Matrix n n K}
 
-/-- For `uᴴ H u ≠ 0`, the negative `-R` of the reflection `R` in `u` for the Hermitian matrix
-`H` is a negative reflection: `-R = vecMulVec u w - 1` with `w = (2 / uᴴ H u) • (uᴴ H)` and
-`w ⬝ᵥ u = 2`. -/
+/-- For $`u^H H u \ne 0`, the negative $`-R` of the reflection $`R` in {lean}`u` for the Hermitian
+matrix {lean}`H` is a negative reflection: $`-R = \operatorname{vecMulVec}(u, w) - 1` with
+$`w = \frac{2}{u^H H u} \cdot (u^H H)` and $`w \cdot u = 2`. -/
 theorem isNegReflection_neg_val_reflection (hH : H.IsHermitian) {u : n → K}
     (ha : star u ⬝ᵥ H *ᵥ u ≠ 0) :
     (-((reflection hH u : GL n K) : Matrix n n K)).IsNegReflection := by
@@ -50,9 +55,9 @@ theorem isNegReflection_neg_val_reflection (hH : H.IsHermitian) {u : n → K}
   exact isNegReflection_iff.mpr
     ⟨u, _, by rw [smul_dotProduct, ← dotProduct_mulVec, smul_eq_mul, div_mul_cancel₀ _ ha], rfl⟩
 
-/-- **Positivity of `H (-R)`.** Over a star-ordered field, let `H` be Hermitian, `uᴴ H u > 0`,
-and `yᴴ H y < 0` for every `y ≠ 0` with `uᴴ H y = 0`. Then `H (-R)` is positive definite, for
-`R` the reflection in `u`. -/
+/-- *Positivity of $`H(-R)`.* Over a star-ordered field, let {lean}`H` be Hermitian, $`u^H H u > 0`,
+and $`y^H H y < 0` for every $`y \ne 0` with {forward_lean}`uᴴ H y = 0`. Then $`H(-R)` is positive
+definite, for $`R` the reflection in {lean}`u`. -/
 theorem posDef_mul_neg_val_reflection [PartialOrder K] [StarOrderedRing K]
     (hH : H.IsHermitian) {u : n → K} (hu : 0 < star u ⬝ᵥ H *ᵥ u)
     (hneg : ∀ y ≠ 0, star u ⬝ᵥ H *ᵥ y = 0 → star y ⬝ᵥ H *ᵥ y < 0) :

@@ -10,13 +10,15 @@ public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 import Mathlib.Algebra.Group.Torsion
 
+set_option doc.verso true
+
 /-!
 # Centralizers of parabolic matrices
 
-Over an additively torsion-free commutative ring, a nonscalar matrix with discriminant zero
-has infinitely many determinant-one matrices commuting with it. Explicitly, if `M` is
-parabolic, then `1 + r • (2 M - tr(M) I)`, for `r ∈ ℤ`, gives distinct such matrices.
-No invertibility assumption on `M` is needed.
+Over an additively torsion-free commutative ring, a nonscalar matrix with discriminant zero has
+infinitely many determinant-one matrices commuting with it. Explicitly, if $`M` is parabolic, then
+$`1 + r \cdot (2 M - tr(M) I)`, for $`r \in \mathbb{Z}`, gives distinct such matrices. No
+invertibility assumption on $`M` is needed.
 
 In particular, the natural-number stabilizer cardinality of its conjugacy class in a fixed
 trace-and-determinant fibre is zero by the convention for infinite types. This fact alone
@@ -24,8 +26,8 @@ does not compute a trace-formula class weight.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §1 and §4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §1 and §4.
 -/
 
 public section
@@ -35,8 +37,8 @@ open scoped MatrixGroups
 
 namespace Matrix
 
-/-- A parabolic matrix over an additively torsion-free commutative ring has an infinite
-centralizer in `SL(2, R)`, viewed as its stabilizer under conjugation. This includes singular
+/-- A parabolic matrix over an additively torsion-free commutative ring has an infinite centralizer
+in $`\operatorname{SL}(2, R)`, viewed as its stabilizer under conjugation. This includes singular
 parabolic matrices. -/
 theorem infinite_stabilizer_of_isParabolic {R : Type*} [CommRing R] [IsAddTorsionFree R]
     (M : Matrix (Fin 2) (Fin 2) R) (hM : M.IsParabolic) :
@@ -83,7 +85,7 @@ end Matrix
 namespace TauCeti
 
 /-- The conjugacy class of a parabolic matrix in a fixed trace-and-determinant fibre has
-infinite stabilizer, hence stabilizer cardinality zero in `ℕ`. -/
+infinite stabilizer, hence stabilizer cardinality zero in $`\mathbb{N}`. -/
 theorem cardStabilizerOnOrbit_eq_zero_of_isParabolic {R : Type*} [CommRing R]
     [IsAddTorsionFree R] {t n : R} (M : traceDetFiber (Fin 2) t n)
     (hM : (M : Matrix (Fin 2) (Fin 2) R).IsParabolic) :

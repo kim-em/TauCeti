@@ -7,22 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Metzler
 
+set_option doc.verso true
+
 /-!
 # Reversal of rate matrices
 
-For a rate matrix `Q` and positive masses `p`, `Q.reversedRate p` has off-diagonal entry
-`p j * Q j i / p i` at `(i, j)`. Its diagonal is chosen to make every row sum zero.
-This construction reverses the instantaneous probability flux between distinct states.
-Consequently `p ᵥ* Q.reversedRate p = -(p ᵥ* Q)`: it reverses the velocity of the marginal
-law, even when that law is not stationary. This identity is the algebraic input for time
-reversal of the forward equation.
+For a rate matrix $`Q` and positive masses $`p`, {forward}`Matrix.reversedRate` applied to $`Q` and
+$`p` has off-diagonal entry $`p(j) \cdot Q(j, i) / p(i)` at $`(i, j)`. Its diagonal is chosen to
+make every row sum zero. This construction reverses the instantaneous probability flux between
+distinct states. Consequently $`p \cdot \operatorname{reversedRate}(Q, p) = -(p \cdot Q)`: it
+reverses the velocity of the marginal law, even when that law is not stationary. This identity is
+the algebraic input for time reversal of the forward equation.
 
-The diagonal generally differs from that of `Q`. At a stationary positive law it agrees
-with the diagonal of `Q`, giving the familiar conjugated transpose.
+The diagonal generally differs from that of $`Q`. At a stationary positive law it agrees
+with the diagonal of $`Q`, giving the familiar conjugated transpose.
 
 ## References
 
-* A. Campbell et al., *A continuous time framework for discrete denoising models*,
+* A. Campbell et al., _A continuous time framework for discrete denoising models_,
   NeurIPS 2022, arXiv:2205.14987v2, Proposition 1 and Appendix B.1.
 -/
 
@@ -34,7 +36,7 @@ namespace Matrix
 
 variable {S R : Type*} [Fintype S] [DecidableEq S] [Field R]
 
-/-- The reversed rate matrix at masses `p`: transpose and reweight the off-diagonal rates,
+/-- The reversed rate matrix at masses {lean}`p`: transpose and reweight the off-diagonal rates,
 then choose the diagonal so that rows sum to zero. Positive masses are required for its
 probabilistic interpretation. -/
 def reversedRate (Q : Matrix S S R) (p : S → R) : Matrix S S R :=
@@ -81,10 +83,10 @@ theorem mul_reversedRate_apply_self (Q : Matrix S S R) {p : S → R} {i : S}
     p i * Q.reversedRate p i i = -∑ j ∈ univ.erase i, p j * Q j i := by
   rw [reversedRate_apply_self, ← sum_div, mul_neg, mul_div_cancel₀ _ hp]
 
-/-- **Reversal as a conjugated transpose.** With `D` the diagonal matrix of nonzero masses `p`,
-`D * Q.reversedRate p = Qᵀ * D - diagonal (p ᵥ* Q)`: off the diagonal the reversed fluxes are the
-transposed forward fluxes, and the diagonal is corrected by the velocity `p ᵥ* Q`. No row sums
-of `Q` are needed. -/
+/-- *Reversal as a conjugated transpose.* With $`D` the diagonal matrix of nonzero masses {lean}`p`,
+{lean}`let D := diagonal p; D * Q.reversedRate p = Qᵀ * D - diagonal (p ᵥ* Q)`: off the diagonal the
+reversed fluxes are the transposed forward fluxes, and the diagonal is corrected by the velocity
+{lean}`p ᵥ* Q`. No row sums of {lean}`Q` are needed. -/
 theorem diagonal_mul_reversedRate (Q : Matrix S S R) {p : S → R} (hp : ∀ i, p i ≠ 0) :
     diagonal p * Q.reversedRate p = Qᵀ * diagonal p - diagonal (p ᵥ* Q) := by
   ext i j
@@ -95,7 +97,7 @@ theorem diagonal_mul_reversedRate (Q : Matrix S S R) {p : S → R} (hp : ∀ i, 
     ring
   · rw [mul_reversedRate_apply_of_ne Q (hp i) hij, diagonal_apply_ne _ hij, sub_zero, mul_comm]
 
-/-- Reversing rates reverses the velocity of a row vector. Only the zero row sums of `Q`
+/-- Reversing rates reverses the velocity of a row vector. Only the zero row sums of {lean}`Q`
 and nonzero masses are needed for this algebraic identity. -/
 theorem vecMul_reversedRate (Q : Matrix S S R) {p : S → R}
     (hQ : ∀ i, ∑ j, Q i j = 0) (hp : ∀ i, p i ≠ 0) :

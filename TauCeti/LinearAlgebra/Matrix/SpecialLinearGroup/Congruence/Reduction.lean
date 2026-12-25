@@ -9,24 +9,27 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.RingTheory.DedekindDomain.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.SpecialLinear
 import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective reduction of special linear groups
 
-`Ideal.specialLinearGroup_map_quotientMk_surjective` gives surjective congruence reduction when
-every nonzero prime ideal is maximal, including over Dedekind domains. The first isomorphism
-theorem therefore identifies the quotient by the principal congruence kernel with the full
-special linear group over the quotient ring. When the latter is finite, its order gives
-the index of the kernel.
+{forward}`Ideal.specialLinearGroup_map_quotientMk_surjective` gives surjective congruence reduction
+when every nonzero prime ideal is maximal, including over Dedekind domains. The first isomorphism
+theorem therefore identifies the quotient by the principal congruence kernel with the full special
+linear group over the quotient ring. When the latter is finite, its order gives the index of the
+kernel.
 
-For a nonzero ideal, `Ideal.krullDimLE_zero_quotient_of_ne_bot` and
-`TauCeti.hasStableRangeLE_one_of_krullDimLE_zero` give the stable range bound needed by
-`RingHom.specialLinearGroup_map_surjective_of_hasStableRangeLE_one`. At the zero ideal we use
-Mathlib's `RingEquiv.quotientBot`.
+For a nonzero ideal, {name}`Ideal.krullDimLE_zero_quotient_of_ne_bot` and
+{name}`TauCeti.hasStableRangeLE_one_of_krullDimLE_zero` give the stable range bound needed by
+{name}`RingHom.specialLinearGroup_map_surjective_of_hasStableRangeLE_one`. At the zero ideal we use
+Mathlib's {name}`RingEquiv.quotientBot`.
 
 ## References
 
-* H. Bass, *K-theory and stable algebra*, Publ. Math. IHÉS 22 (1964), §4.
+* H. Bass, _K-theory and stable algebra_, Publ. Math. IHÉS 22 (1964), §4.
 -/
 
 public section

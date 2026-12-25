@@ -11,10 +11,12 @@ public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Common weights of the positive factors
 
-The finite family from `Module.End.exists_finite_joint_weights` covers every
+The finite family from {name}`Module.End.exists_finite_joint_weights` covers every
 eigenvalue. For a polynomial path, the restriction estimate on each joint
 eigenspace gives a common time after which every split eigenvalue is at least one.
 -/

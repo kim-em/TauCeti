@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.LinearAlgebra.Matrix.Range
 
+set_option doc.verso true
+
 /-!
 # Primitive matrix frames over discrete valuation rings
 

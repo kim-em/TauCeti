@@ -13,6 +13,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Matrix trace bounds and their equality case
 
@@ -57,8 +59,9 @@ theorem sum_sq_sub_scalar (A : Matrix ι ι R) (c : R) :
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A matrix with trace `card ι * c` and squared entry sum at most `card ι * c²`
-is the scalar matrix `c`. The empty index type is allowed. -/
+/-- A matrix with trace $`\operatorname{card} \iota \cdot c` and squared entry sum at most
+$`\operatorname{card} \iota \cdot c^2` is the scalar matrix {lean}`c`. The empty index type is
+allowed. -/
 theorem eq_scalar_of_trace_eq_of_sum_sq_le (A : Matrix ι ι R) (c : R)
     (htrace : A.trace = Fintype.card ι * c)
     (hsq : (∑ i, ∑ j, A i j ^ 2) ≤ Fintype.card ι * c ^ 2) :

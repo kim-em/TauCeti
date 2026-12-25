@@ -14,70 +14,85 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Logic.Equiv.Prod
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realification of a matrix over an RCLike field
 
-An `m × n` matrix `A` over an `RCLike` field induces an `ℝ`-linear map, and splitting its entries
-into real and imaginary parts gives the real `(m ⊕ m) × (n ⊕ n)` matrix
+An $`m \times n` matrix $`A` over an {name}`RCLike` field induces an $`\mathbb{R}`-linear map, and
+splitting its entries into real and imaginary parts gives the real
+$`(m \oplus m) \times (n \oplus n)` matrix
 
-`Matrix.realify A = !![Re A, -Im A; Im A, Re A]`,
+{forward}`Matrix.realify`
+$`A = \begin{pmatrix} \operatorname{Re} A & -\operatorname{Im} A \\ \operatorname{Im} A & \operatorname{Re} A \end{pmatrix}`,
 
-the *realification* of `A`. It is additive and multiplicative and turns the conjugate transpose
-into the transpose, so it carries Hermitian matrices to symmetric ones and `*`-congruence to
+the _realification_ of $`A`. It is additive and multiplicative and turns the conjugate transpose
+into the transpose, so it carries Hermitian matrices to symmetric ones and $`*`-congruence to
 congruence. This is what lets real quadratic-form theory be applied to Hermitian forms.
 
-Realification is injective, so on square matrices it is an embedding of `ℝ`-algebras. Its values
-commute with the standard alternating matrix `Matrix.J`, the realification of multiplication by
-`i` when `𝕜 = ℂ`. A matrix is therefore unitary exactly when its realification is orthogonal, and
-exactly when its realification is symplectic.
+Realification is injective, so on square matrices it is an embedding of $`\mathbb{R}`-algebras. Its
+values commute with the standard alternating matrix {name}`Matrix.J`, the realification of
+multiplication by $`i` when $`\mathbb{k} = \mathbb{C}`. A matrix is therefore unitary exactly when
+its realification is orthogonal, and exactly when its realification is symplectic.
 
-The determinant formula reuses `LinearMap.det_restrictScalars_eq_normSq` for `𝕜 = ℂ`, expressing
-the realification in the real basis induced by `Complex.basisOneI`. A general `RCLike` field is
-either `ℝ`, where the realification is block diagonal, or isomorphic to `ℂ` via
-`RCLike.complexRingEquiv`.
+The determinant formula reuses {name}`LinearMap.det_restrictScalars_eq_normSq` for
+$`\mathbb{k} = \mathbb{C}`, expressing the realification in the real basis induced by
+{name}`Complex.basisOneI`. A general {name}`RCLike` field is either $`\mathbb{R}`, where the
+realification is block diagonal, or isomorphic to $`\mathbb{C}` via {name}`RCLike.complexRingEquiv`.
 
 ## Main definitions
 
-* `Matrix.realify`: the real matrix of the `ℝ`-linear map a matrix over `𝕜` induces.
-* `Matrix.realifyLinearMap`: realification, as an `ℝ`-linear map.
-* `Matrix.realifyAlgHom`: realification of square matrices, as an `ℝ`-algebra homomorphism.
-* `Matrix.realifyStarAlgHom`: the same map as a homomorphism of `ℝ`-algebras with involution.
-* `Matrix.interleavedRealifyAlgHom`: realification with adjacent real and imaginary coordinates.
-* `Matrix.interleavedRealifyAlgHom_injective` and `Matrix.interleavedRealifyAlgHom_apply`:
-  injectivity and the entry formula for interleaved realification.
-* `Matrix.GeneralLinearGroup.realify`: the injective group homomorphism `GL n 𝕜 →* GL (n ⊕ n) ℝ`
+* {forward}`Matrix.realify`: the real matrix of the $`\mathbb{R}`-linear map a matrix over
+  $`\mathbb{k}` induces.
+* {forward}`Matrix.realifyLinearMap`: realification, as an $`\mathbb{R}`-linear map.
+* {forward}`Matrix.realifyAlgHom`: realification of square matrices, as an $`\mathbb{R}`-algebra
+  homomorphism.
+* {forward}`Matrix.realifyStarAlgHom`: the same map as a homomorphism of $`\mathbb{R}`-algebras with
+  involution.
+* {forward}`Matrix.interleavedRealifyAlgHom`: realification with adjacent real and imaginary
+  coordinates.
+* {forward}`Matrix.interleavedRealifyAlgHom_injective` and
+  {forward}`Matrix.interleavedRealifyAlgHom_apply`: injectivity and the entry formula for
+  interleaved realification.
+* {forward}`Matrix.GeneralLinearGroup.realify`: the injective group homomorphism
+  $`\operatorname{GL}_n(\Bbbk) \to \operatorname{GL}_{n \oplus n}(\mathbb{R})`
   that realification induces on invertible matrices.
-* `TauCeti.realifyReflection`: the reflection of `ℝ^ι ⊕ ℝ^ι` negating the second summand, which
-  realises entrywise conjugation as a congruence of realifications.
+* {forward}`TauCeti.realifyReflection`: the reflection of
+  $`\mathbb{R}^{\iota} \oplus \mathbb{R}^{\iota}` negating the second summand, which realises
+  entrywise conjugation as a congruence of realifications.
 
 ## Main results
 
-* `Matrix.realify_mul`, `Matrix.realify_one`, `Matrix.realify_add`, `Matrix.realify_smul`:
-  realification is real-linear and multiplicative.
-* `Matrix.realify_conjTranspose`: the conjugate transpose becomes the transpose.
-* `Matrix.IsHermitian.isSymm_realify`: a Hermitian matrix realifies to a symmetric one.
-* `Matrix.realify_map_ofReal`: a real matrix realifies to two diagonal copies of itself.
-* `Matrix.det_realify`: the real determinant is the squared modulus of the determinant over `𝕜`.
-* `Matrix.isUnit_det_realify_iff`, `Matrix.isUnit_realify_iff`: realification preserves and
-  reflects invertibility.
-* `Matrix.realify_star`, `Matrix.isSelfAdjoint_realify_iff`: on square matrices realification
-  commutes with the involutions, so it preserves and reflects self-adjointness.
-* `Matrix.realify_map_starRingEnd`: entrywise conjugation becomes congruence by the reflection
-  `TauCeti.realifyReflection` that negates the imaginary coordinates.
-* `Matrix.realify_injective` and `Matrix.realifyAlgHom`: realification is injective, and on square
-  matrices it is a homomorphism of `ℝ`-algebras.
-* `Matrix.commute_J_realify`: realifications commute with `Matrix.J`.
-* `Matrix.realify_smul_one`: the scalar matrix `z • 1` realifies to `re z • 1 + im z • J`.
-* `Matrix.realify_mem_orthogonalGroup_iff` and `Matrix.realify_mem_symplecticGroup_iff`: a matrix
-  is unitary exactly when its realification is orthogonal, and exactly when it is symplectic.
-* `Matrix.GeneralLinearGroup.range_realify_le_GLPos`: the realified `GL(n, 𝕜)` lies in
-  `GL⁺(2n, ℝ)`.
+* {forward}`Matrix.realify_mul`, {forward}`Matrix.realify_one`, {forward}`Matrix.realify_add`,
+  {forward}`Matrix.realify_smul`: realification is real-linear and multiplicative.
+* {forward}`Matrix.realify_conjTranspose`: the conjugate transpose becomes the transpose.
+* {forward}`Matrix.IsHermitian.isSymm_realify`: a Hermitian matrix realifies to a symmetric one.
+* {forward}`Matrix.realify_map_ofReal`: a real matrix realifies to two diagonal copies of itself.
+* {forward}`Matrix.det_realify`: the real determinant is the squared modulus of the determinant over
+  $`\mathbb{k}`.
+* {forward}`Matrix.isUnit_det_realify_iff`, {forward}`Matrix.isUnit_realify_iff`: realification
+  preserves and reflects invertibility.
+* {forward}`Matrix.realify_star`, {forward}`Matrix.isSelfAdjoint_realify_iff`: on square matrices
+  realification commutes with the involutions, so it preserves and reflects self-adjointness.
+* {forward}`Matrix.realify_map_starRingEnd`: entrywise conjugation becomes congruence by the
+  reflection {forward}`TauCeti.realifyReflection` that negates the imaginary coordinates.
+* {forward}`Matrix.realify_injective` and {forward}`Matrix.realifyAlgHom`: realification is
+  injective, and on square matrices it is a homomorphism of $`\mathbb{R}`-algebras.
+* {forward}`Matrix.commute_J_realify`: realifications commute with {name}`Matrix.J`.
+* {forward}`Matrix.realify_smul_one`: the scalar matrix $`z \cdot 1` realifies to
+  $`re z \cdot 1 + im z \cdot J`.
+* {forward}`Matrix.realify_mem_orthogonalGroup_iff` and
+  {forward}`Matrix.realify_mem_symplecticGroup_iff`: a matrix is unitary exactly when its
+  realification is orthogonal, and exactly when it is symplectic.
+* {forward}`Matrix.GeneralLinearGroup.range_realify_le_GLPos`: the realified
+  $`\operatorname{GL}(n, \mathbb{k})` lies in $`\operatorname{GL}^+(2n, \mathbb{R})`.
 
 ## References
 
 * For the interleaved realification used in split solvability: A. W. Knapp,
-  *Lie Groups Beyond an Introduction*, first edition (1996), Chapter I, §5,
+  _Lie Groups Beyond an Introduction_, first edition (1996), Chapter I, §5,
   Corollary 1.30, p.22.
 
 -/
@@ -90,8 +105,8 @@ variable {l m n ι : Type*}
 
 namespace TauCeti
 
-/-- The reflection of `ℝ^ι ⊕ ℝ^ι` negating the second summand, which realises conjugation as a
-congruence of realifications. -/
+/-- The reflection of $`\mathbb{R}^{\iota} \oplus \mathbb{R}^{\iota}` negating the second summand,
+which realises conjugation as a congruence of realifications. -/
 def realifyReflection (ι : Type*) [DecidableEq ι] : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ :=
   Matrix.fromBlocks 1 0 0 (-1)
 
@@ -117,8 +132,8 @@ open TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The realification of a matrix over an `RCLike` field, obtained by splitting its entries into
-real and imaginary parts. -/
+/-- The realification of a matrix over an {name}`RCLike` field, obtained by splitting its entries
+into real and imaginary parts. -/
 def realify (A : Matrix m n 𝕜) : Matrix (m ⊕ m) (n ⊕ n) ℝ :=
   fromBlocks (A.map RCLike.re) (-(A.map RCLike.im)) (A.map RCLike.im) (A.map RCLike.re)
 
@@ -214,8 +229,8 @@ theorem IsHermitian.isSymm_realify {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) 
     A.realify.IsSymm := by
   rw [Matrix.IsSymm, ← realify_conjTranspose, hA.eq]
 
-/-- The case `𝕜 = ℂ` of `Matrix.det_realify`: the realification is the matrix of the underlying
-real-linear map in the real basis induced by `Complex.basisOneI`. -/
+/-- The case $`\mathbb{k} = \mathbb{C}` of {forward}`Matrix.det_realify`: the realification is the
+matrix of the underlying real-linear map in the real basis induced by {name}`Complex.basisOneI`. -/
 private theorem det_realify_complex [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) :
     A.realify.det = Complex.normSq A.det := by
   let e : ι ⊕ ι ≃ ι × Fin 2 :=
@@ -316,7 +331,7 @@ theorem isSelfAdjoint_realify_iff {A : Matrix ι ι 𝕜} :
   rw [IsSelfAdjoint, IsSelfAdjoint, ← realify_star, realify_inj]
 
 variable (m n 𝕜) in
-/-- Realification of matrices, as an `ℝ`-linear map. -/
+/-- Realification of matrices, as an $`\mathbb{R}`-linear map. -/
 def realifyLinearMap : Matrix m n 𝕜 →ₗ[ℝ] Matrix (m ⊕ m) (n ⊕ n) ℝ where
   toFun := realify
   map_add' := realify_add
@@ -328,7 +343,7 @@ theorem realifyLinearMap_apply (A : Matrix m n 𝕜) :
   (rfl)
 
 variable (ι 𝕜) in
-/-- Realification of square matrices, as a homomorphism of `ℝ`-algebras. -/
+/-- Realification of square matrices, as a homomorphism of $`\mathbb{R}`-algebras. -/
 def realifyAlgHom [Fintype ι] [DecidableEq ι] :
     Matrix ι ι 𝕜 →ₐ[ℝ] Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ :=
   AlgHom.ofLinearMap (realifyLinearMap ι ι 𝕜) realify_one realify_mul
@@ -339,8 +354,8 @@ theorem realifyAlgHom_apply [Fintype ι] [DecidableEq ι]
   (rfl)
 
 variable (ι 𝕜) in
-/-- Realification of square matrices, as a homomorphism of `ℝ`-algebras with involution: the
-conjugate transpose becomes the transpose (`Matrix.realify_star`). -/
+/-- Realification of square matrices, as a homomorphism of $`\mathbb{R}`-algebras with involution:
+the conjugate transpose becomes the transpose ({name}`Matrix.realify_star`). -/
 def realifyStarAlgHom [Fintype ι] [DecidableEq ι] :
     Matrix ι ι 𝕜 →⋆ₐ[ℝ] Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ where
   toAlgHom := realifyAlgHom ι 𝕜
@@ -357,8 +372,8 @@ variable [Fintype ι] [DecidableEq ι]
 private def interleaveIndex : (ι ⊕ ι) ≃ (ι ×ₗ Bool) :=
   ((Equiv.boolProdEquivSum ι).symm.trans (Equiv.prodComm Bool ι)).trans toLex
 
-/-- Realification with adjacent real (`false`) and imaginary (`true`) coordinates.
-For linearly ordered `ι`, the lexicographic order on `ι ×ₗ Bool` preserves
+/-- Realification with adjacent real ({name}`false`) and imaginary ({name}`true`) coordinates.
+For linearly ordered {lean}`ι`, the lexicographic order on {lean}`ι ×ₗ Bool` preserves
 upper triangularity of matrices with real diagonal entries. -/
 def interleavedRealifyAlgHom : Matrix ι ι 𝕜 →ₐ[ℝ] Matrix (ι ×ₗ Bool) (ι ×ₗ Bool) ℝ :=
   (Matrix.reindexAlgEquiv ℝ ℝ interleaveIndex).toAlgHom.comp (Matrix.realifyAlgHom ι 𝕜)
@@ -383,14 +398,14 @@ theorem interleavedRealifyAlgHom_apply (X : Matrix ι ι 𝕜) (i j : ι) (a b :
 
 end Interleaved
 
-/-- Realifications commute with the standard alternating matrix `J`. -/
+/-- Realifications commute with the standard alternating matrix {name}`J`. -/
 theorem commute_J_realify [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι 𝕜) : Commute (J ι ℝ) A.realify := by
   simp [Commute, SemiconjBy, J, realify, fromBlocks_multiply]
 
-/-- The realification of a scalar matrix `z • 1` is `re z • 1 + im z • J`: for `𝕜 = ℂ` and
-`z ≠ 0`, multiplication by `z` rotates each pair of real coordinates by `arg z` and scales it by
-`‖z‖`; for `z = 0` it is the zero map. -/
+/-- The realification of a scalar matrix $`z \cdot 1` is $`re z \cdot 1 + im z \cdot J`: for
+$`\mathbb{k} = \mathbb{C}` and $`z \ne 0`, multiplication by {lean}`z` rotates each pair of real
+coordinates by $`\arg z` and scales it by $`\|z\|`; for $`z = 0` it is the zero map. -/
 theorem realify_smul_one [DecidableEq ι] (z : 𝕜) :
     (z • 1 : Matrix ι ι 𝕜).realify = RCLike.re z • 1 + RCLike.im z • J ι ℝ := by
   ext (i | i) (j | j) <;> by_cases h : i = j <;> simp [J, h]
@@ -413,8 +428,8 @@ namespace GeneralLinearGroup
 
 variable (ι 𝕜) [Fintype ι] [DecidableEq ι]
 
-/-- Realification of invertible matrices: the group homomorphism `GL ι 𝕜 →* GL (ι ⊕ ι) ℝ` that
-`Matrix.realifyAlgHom` induces on units. -/
+/-- Realification of invertible matrices: the group homomorphism {lean}`GL ι 𝕜 →* GL (ι ⊕ ι) ℝ` that
+{name}`Matrix.realifyAlgHom` induces on units. -/
 def realify : GL ι 𝕜 →* GL (ι ⊕ ι) ℝ :=
   Units.map (realifyAlgHom ι 𝕜 : Matrix ι ι 𝕜 →* Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)
 
@@ -436,9 +451,11 @@ theorem realify_injective : Function.Injective (realify ι 𝕜) := fun _ _ h �
 theorem realify_inj {A B : GL ι 𝕜} : realify ι 𝕜 A = realify ι 𝕜 B ↔ A = B :=
   realify_injective.eq_iff
 
-/-- **The realified `GL(n, 𝕜)` lies in `GL⁺(2n, ℝ)`**: the realification of an invertible matrix
-has positive determinant. For `𝕜 = ℂ` the realified group is the subgroup of invertible real
-matrices commuting with `J`, which therefore lies in the identity component of `GL(2n, ℝ)`. -/
+/-- *The realified $`\operatorname{GL}(n, \mathbb{k})` lies in
+$`\operatorname{GL}^+(2n, \mathbb{R})`*: the realification of an invertible matrix has positive
+determinant. For $`\mathbb{k} = \mathbb{C}` the realified group is the subgroup of invertible real
+matrices commuting with {name}`J`, which therefore lies in the identity component of
+$`\operatorname{GL}(2n, \mathbb{R})`. -/
 theorem range_realify_le_GLPos : (realify ι 𝕜).range ≤ GLPos (ι ⊕ ι) ℝ := by
   rintro _ ⟨A, rfl⟩
   rw [mem_glpos, val_det_apply, coe_realify, det_realify]

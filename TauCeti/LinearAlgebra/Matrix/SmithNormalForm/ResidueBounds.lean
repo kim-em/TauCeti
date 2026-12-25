@@ -12,19 +12,21 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.Algebra.BigOperators.Finset.LayerCake
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair
 
+set_option doc.verso true
+
 /-!
 # Determinant divisibility from residue-space bounds
 
-Let a rectangular matrix over a local ring with total divisibility factor as `Q * D`, with `D`
-square, and have a left inverse up to a scalar `w ^ N`. For each `j < N`, bound the dimension of
-the reductions of vectors whose images under `Q * D` lie in `w ^ j` times the maximal ideal,
-coordinatewise. The determinant of `D` divides `w` raised to the sum of these
+Let a rectangular matrix over a local ring with total divisibility factor as $`Q \cdot D`, with $`D`
+square, and have a left inverse up to a scalar $`w^N`. For each $`j < N`, bound the dimension of
+the reductions of vectors whose images under $`Q \cdot D` lie in $`w^j` times the maximal ideal,
+coordinatewise. The determinant of $`D` divides $`w` raised to the sum of these
 dimension bounds.
 
-Using the maximal ideal rather than `w ^ (j + 1)` also counts diagonal factors whose valuations
-lie strictly between successive powers of `w`. This is the determinant-budget argument in
-`New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd` in `grh-lean`,
-`grh/src/New/UpperBound/ElementaryDivisors/Edges.lean` (revision `72fead1`).
+Using the maximal ideal rather than $`w^{j + 1}` also counts diagonal factors whose valuations
+lie strictly between successive powers of $`w`. This is the determinant-budget argument in
+the source's determinant-budget lemma for origin-function factorizations in grh-lean,
+grh/src/New/UpperBound/ElementaryDivisors/Edges.lean (revision 72fead1).
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace Matrix
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
 open scoped Classical in
-/-- Summing the numbers of diagonal factors not dividing `w ^ j`, for `0 ≤ j < N`, gives an
-exponent whose power of `w` is divisible by the determinant of the diagonal matrix. -/
+/-- Summing the numbers of diagonal factors not dividing $`w^j`, for $`0 \le j < N`, gives an
+exponent whose power of {lean}`w` is divisible by the determinant of the diagonal matrix. -/
 private theorem det_diagonal_dvd_pow_sum_card {w : R} {N : ℕ} (d : ι → R)
     (hd : ∀ i, d i ∣ w ^ N) :
     (diagonal d).det ∣ w ^ (∑ j ∈ range N, #{i | ¬ d i ∣ w ^ j}) := by
@@ -58,7 +60,7 @@ private theorem det_diagonal_dvd_pow_sum_card {w : R} {N : ℕ} (d : ι → R)
 variable [IsLocalRing R]
 
 open scoped Classical in
-/-- The reductions of the columns of `V⁻¹` indexed by factors not dividing `w ^ j` give that
+/-- The reductions of the columns of $`V^{-1}` indexed by factors not dividing $`w^j` give that
 many independent vectors in a residue subspace containing the divisibility locus. -/
 private theorem card_not_dvd_le_finrank [PreValuationRing R] {κ : Type*}
     (Q : Matrix κ ι R) (V : GL ι R) (d : ι → R) {w : R} {j : ℕ}
@@ -90,10 +92,11 @@ private theorem card_not_dvd_le_finrank [PreValuationRing R] {κ : Type*}
     LinearIndependent.fintype_card_le_finrank (M := P) (hli.codRestrict P hmem)
   simpa only [Fintype.card_coe, s] using hcard
 
-/-- **Determinant budget from reductions of divisibility loci.** Suppose `B * (Q * D) = w ^ N • 1`.
-If, for each `j < N`, the reductions of vectors sent by `Q * D` into `w ^ j • 𝔪` coordinatewise
-lie in `P j`, then `det D` divides `w` to the sum of the dimensions of the `P j`. Here `𝔪` is the
-maximal ideal. No discreteness assumption is needed. -/
+/-- *Determinant budget from reductions of divisibility loci.* Suppose
+$`B \cdot (Q \cdot D) = w^N \cdot 1`. If, for each $`j < N`, the reductions of vectors sent by
+$`Q \cdot D` into $`w^j \cdot \mathfrak{m}` coordinatewise lie in $`P(j)`, then {lean}`det D`
+divides {lean}`w` to the sum of the dimensions of the $`P(j)`. Here $`\mathfrak{m}` is the maximal
+ideal. No discreteness assumption is needed. -/
 theorem det_dvd_pow_sum_finrank_of_residue_bounds [PreValuationRing R] {κ : Type*} [Fintype κ]
     (D : Matrix ι ι R) (Q : Matrix κ ι R) (B : Matrix ι κ R)
     {w : R} {N : ℕ} (hB : B * (Q * D) = w ^ N • 1)

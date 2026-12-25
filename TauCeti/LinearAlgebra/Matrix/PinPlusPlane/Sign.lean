@@ -8,42 +8,43 @@ module
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sign between two `Pin⁺` lifts
+# The sign between two $`\mathrm{Pin}^+` lifts
 
-Two `Pin⁺` lifts of the same orthogonal matrix differ by a unique sign. This file records that
-sign as an element of `ZMod 2`: `TauCeti.pinLiftSign x x'` is `0` when `x' = x` and `1`
-otherwise. If `x` and `x'` lift the same matrix, then
+Two $`\mathrm{Pin}^+` lifts of the same orthogonal matrix differ by a unique sign. This file records
+that sign as an element of {lean}`ZMod 2`: {forward_lean}`TauCeti.pinLiftSign x x'` is $`0` when
+$`x' = x` and $`1` otherwise. If $`x` and $`x'` lift the same matrix, then
 
-```text
-x' = (-1) ^ (pinLiftSign x x').val • x.
-```
+$$`x' = (-1)^{\operatorname{pinLiftSign}(x, x').\mathrm{val}} \cdot x.`
 
 The sign varies continuously in continuous families over a discrete coefficient field. Thus two
-continuous families of lifts of the same family of orthogonal matrices differ by a unique
-continuous `ZMod 2`-valued function. This is the cochain needed when a change of orthogonal frame
+continuous families of lifts of the same family of orthogonal matrices differ by a unique continuous
+{lean}`ZMod 2`-valued function. This is the cochain needed when a change of orthogonal frame
 compares two lifts: its coboundary measures the change in their factor sets.
 
 ## Main definitions
 
-* `TauCeti.pinLiftSign`: the mod-two sign comparing two matrices.
+* {forward}`TauCeti.pinLiftSign`: the mod-two sign comparing two matrices.
 
 ## Main results
 
-* `TauCeti.IsPinLift.eq_negOnePow_pinLiftSign_smul`: two lifts of the same matrix differ by the
-  sign selected by `pinLiftSign`.
-* `TauCeti.continuous_pinLiftSign`: the sign between two continuous matrix-valued functions is
-  continuous when the coefficient topology is discrete.
-* `TauCeti.IsPinLift.existsUnique_continuous_sign`: two continuous families of lifts of the same
-  family differ by a unique continuous mod-two sign.
+* {forward}`TauCeti.IsPinLift.eq_negOnePow_pinLiftSign_smul`: two lifts of the same matrix differ by
+  the sign selected by {forward (full := TauCeti.pinLiftSign)}`pinLiftSign`.
+* {forward}`TauCeti.continuous_pinLiftSign`: the sign between two continuous matrix-valued functions
+  is continuous when the coefficient topology is discrete.
+* {forward}`TauCeti.IsPinLift.existsUnique_continuous_sign`: two continuous families of lifts of the
+  same family differ by a unique continuous mod-two sign.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section
@@ -58,11 +59,11 @@ section Algebra
 
 variable {R : Type*}
 
-/-- The mod-two sign comparing two matrices: it is `0` when they agree and `1` otherwise.
+/-- The mod-two sign comparing two matrices: it is $`0` when they agree and $`1` otherwise.
 
-For arbitrary matrices this is simply a total sign selector. Its mathematical characterization
-as the unique sign relating the matrices requires that they are `Pin⁺` lifts of the same matrix;
-see `TauCeti.IsPinLift.pinLiftSign_eq_iff`. -/
+For arbitrary matrices this is simply a total sign selector. Its mathematical characterization as
+the unique sign relating the matrices requires that they are $`\mathrm{Pin}^+` lifts of the same
+matrix; see {forward}`TauCeti.IsPinLift.pinLiftSign_eq_iff`. -/
 noncomputable def pinLiftSign (x x' : Matrix (Fin 2) (Fin 2) R) : ZMod 2 := by
   classical
   exact if x' = x then 0 else 1
@@ -109,7 +110,7 @@ private theorem IsPinLift.ne_neg_self {x w : Matrix (Fin 2) (Fin 2) R}
     hx0 ▸ hx.mem_orthogonalGroup
   simp [mem_orthogonalGroup_iff'] at hmem
 
-/-- **The selected sign relates two lifts of the same matrix.** -/
+/-- *The selected sign relates two lifts of the same matrix.* -/
 theorem IsPinLift.eq_negOnePow_pinLiftSign_smul {x x' w : Matrix (Fin 2) (Fin 2) R}
     (hx : IsPinLift x w) (hx' : IsPinLift x' w) :
     x' = (-1 : R) ^ (pinLiftSign x x').val • x := by
@@ -121,7 +122,7 @@ theorem IsPinLift.eq_negOnePow_pinLiftSign_smul {x x' w : Matrix (Fin 2) (Fin 2)
     rw [(pinLiftSign_eq_one_iff x x').2 hne, ZMod.val_one, pow_one, neg_one_smul]
     exact h
 
-/-- **The sign between two lifts is characterized by its scalar action.** -/
+/-- *The sign between two lifts is characterized by its scalar action.* -/
 theorem IsPinLift.pinLiftSign_eq_iff {x x' w : Matrix (Fin 2) (Fin 2) R}
     (hx : IsPinLift x w) (hx' : IsPinLift x' w) (ε : ZMod 2) :
     pinLiftSign x x' = ε ↔ x' = (-1 : R) ^ ε.val • x := by
@@ -144,7 +145,7 @@ section Topology
 
 variable {X R : Type*} [TopologicalSpace X] [TopologicalSpace R] [DiscreteTopology R]
 
-/-- **The sign between continuous matrix-valued functions is continuous** when the coefficient
+/-- *The sign between continuous matrix-valued functions is continuous* when the coefficient
 ring has the discrete topology. -/
 theorem continuous_pinLiftSign {x x' : X → Matrix (Fin 2) (Fin 2) R}
     (hx : Continuous x) (hx' : Continuous x') :
@@ -155,9 +156,9 @@ theorem continuous_pinLiftSign {x x' : X → Matrix (Fin 2) (Fin 2) R}
 
 variable [CommRing R] [IsDomain R] [NeZero (2 : R)]
 
-/-- **Two continuous families of lifts of the same family differ by a unique continuous sign.**
-The sign is a `ZMod 2`-valued function `ψ` characterized by
-`x' g = (-1)^(ψ g).val • x g` at every point. -/
+/-- *Two continuous families of lifts of the same family differ by a unique continuous sign.*
+The sign is a {lean}`ZMod 2`-valued function $`\psi` characterized by
+$`x'(g) = (-1)^{\operatorname{val}(\psi(g))} \cdot x(g)` at every point. -/
 theorem IsPinLift.existsUnique_continuous_sign {x x' w : X → Matrix (Fin 2) (Fin 2) R}
     (hxcont : Continuous x) (hx'cont : Continuous x')
     (hx : ∀ g, IsPinLift (x g) (w g)) (hx' : ∀ g, IsPinLift (x' g) (w g)) :

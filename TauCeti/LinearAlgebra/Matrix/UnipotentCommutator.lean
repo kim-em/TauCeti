@@ -9,27 +9,32 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Algebra.Ring.Commutator
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nested commutators of square-zero unipotents
 
-Let `A`, `B` and `C` be square-zero integral matrices with `⁅A, C⁆ = 0`, `⁅⁅A, B⁆, C⁆ = A`,
-`⁅A, ⁅A, B⁆⁆ = 0` and `⁅B, ⁅B, A⁆⁆ = 0`, the relations between the root vectors `e_α`, `e_β` and
-`e_{-β}` of two adjacent simple roots acting on a minuscule weight basis. Over every commutative
-ring `R`, the unipotent units `x = 1 + u • A`, `y = 1 + v • B` and `z = 1 + w • C` then satisfy
-`↑⁅⁅x, y⁆, z⁆ = 1 + (u * v * w) • A`. In particular, taking `v = w = 1` gives `⁅⁅x, y⁆, z⁆ = x`.
+Let $`A`, $`B` and $`C` be square-zero integral matrices with $`[A, C] = 0`, $`[[A, B], C] = A`,
+$`[A, [A, B]] = 0` and $`[B, [B, A]] = 0`, the relations between the root vectors $`e_{\alpha}`,
+$`e_{\beta}` and $`e_{-\beta}` of two adjacent simple roots acting on a minuscule weight basis. Over
+every commutative ring $`R`, the unipotent units $`x = 1 + u \cdot A`, $`y = 1 + v \cdot B` and
+$`z = 1 + w \cdot C` then satisfy $`[[x, y], z] = 1 + (u v w) \cdot A`. In particular, taking
+$`v = w = 1` gives $`[[x, y], z] = x`.
 
-The hypotheses are stated over `ℤ`, where the identity `⁅A, ⁅A, B⁆⁆ = -2 (A * B * A)` for a
-square-zero `A` can be divided by two, so the conclusion also holds in characteristic two.
+The hypotheses are stated over $`\mathbb{Z}`, where the identity
+$`[A, [A, B]] = -2 (A \cdot B \cdot A)` for a square-zero $`A` can be divided by two, so the
+conclusion also holds in characteristic two.
 
 ## Main results
 
-* `Matrix.mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero`: for integral matrices,
-  `A * A = 0` and `⁅A, ⁅A, B⁆⁆ = 0` give `A * B * A = 0`.
-* `Matrix.coe_commutatorElement_eq_one_add_smul_lie_add_smul_mul_mul`: the one-sided
-  relation `↑⁅x, y⁆ = 1 + st [A,B] + st² BAB`, retaining the double-bond correction.
-* `Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`: the nested commutator
-  identity `↑⁅⁅x, y⁆, z⁆ = 1 + (u * v * w) • A` for the unipotent units above.
+* {forward}`Matrix.mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero`: for integral matrices,
+  $`A \cdot A = 0` and $`[A, [A, B]] = 0` give $`A \cdot B \cdot A = 0`.
+* {forward}`Matrix.coe_commutatorElement_eq_one_add_smul_lie_add_smul_mul_mul`: the one-sided
+  relation $`[x, y] = 1 + st [A,B] + st^2 BAB`, retaining the double-bond correction.
+* {forward}`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`: the nested commutator
+  identity $`[[x, y], z] = 1 + (u v w) \cdot A` for the unipotent units above.
 -/
 
 public section
@@ -42,8 +47,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For integral matrices, `A * A = 0` and `⁅A, ⁅A, B⁆⁆ = 0` force `A * B * A = 0`: the nested
-bracket equals `-2 (A * B * A)`, and integer entries have no two-torsion. -/
+/-- For integral matrices, $`A \cdot A = 0` and {lean}`⁅A, ⁅A, B⁆⁆ = 0` force
+$`A \cdot B \cdot A = 0`: the nested bracket equals {lean}`-2 • (A * B * A)`, and integer entries
+have no two-torsion. -/
 theorem mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero (A B : Matrix ι ι ℤ)
     (hA : A * A = 0) (hAB : ⁅A, ⁅A, B⁆⁆ = 0) : A * B * A = 0 := by
   have hpoly : ⁅A, ⁅A, B⁆⁆ = A * A * B + B * (A * A) - (A * B * A + A * B * A) := by
@@ -55,9 +61,9 @@ theorem mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero (A B : Matrix ι 
   simp only [Matrix.add_apply, Matrix.zero_apply] at hentry ⊢
   omega
 
-/-- **Commutator with a possible quadratic root parameter.** For square-zero integral matrices
-`A`, `B` with `⁅A, ⁅A, B⁆⁆ = 0`, the commutator of `1 + s A` and `1 + t B` is
-`1 + st [A,B] + st² BAB` over every commutative ring. Only the integral calculation cancels two;
+/-- *Commutator with a possible quadratic root parameter.* For square-zero integral matrices
+{lean}`A`, {lean}`B` with {lean}`⁅A, ⁅A, B⁆⁆ = 0`, the commutator of $`1 + s A` and $`1 + t B` is
+$`1 + st [A,B] + st^2 BAB` over every commutative ring. Only the integral calculation cancels two;
 no assumption on the characteristic of the value ring is needed. -/
 theorem coe_commutatorElement_eq_one_add_smul_lie_add_smul_mul_mul
     (A B : Matrix ι ι ℤ) (hA : A * A = 0) (hB : B * B = 0)
@@ -93,7 +99,8 @@ theorem coe_commutatorElement_eq_one_add_smul_lie_add_smul_mul_mul
   · simp only [smul_mul_assoc, mul_smul_comm, hBB, smul_zero]
   · simp only [smul_mul_assoc, mul_smul_comm, hABA, smul_zero]
 
-/-- The products of `A`, `B`, `C` and `⁅A, B⁆` that vanish under the adjacent-root relations. -/
+/-- The products of {lean}`A`, {lean}`B`, {lean}`C` and {lean}`⁅A, B⁆` that vanish under the
+adjacent-root relations. -/
 private theorem mul_eq_zero_relations_of_lie_lie_eq_zero (A B C : Matrix ι ι ℤ)
     (hA : A * A = 0) (hB : B * B = 0) (hC : C * C = 0)
     (hAC : ⁅A, C⁆ = 0) (hABC : ⁅⁅A, B⁆, C⁆ = A)
@@ -117,10 +124,11 @@ private theorem mul_eq_zero_relations_of_lie_lie_eq_zero (A B C : Matrix ι ι �
     mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero ⁅A, B⁆ C hD hDDC,
     mul_mul_eq_zero_of_mul_self_eq_zero_of_lie_lie_eq_zero C ⁅A, B⁆ hC hCCD⟩
 
-/-- **Nested commutator of square-zero unipotents.** Let `A`, `B` and `C` be square-zero integral
-matrices with `⁅A, C⁆ = 0`, `⁅⁅A, B⁆, C⁆ = A`, `⁅A, ⁅A, B⁆⁆ = 0` and `⁅B, ⁅B, A⁆⁆ = 0`. Over any
-commutative ring, the units `x = 1 + u • A`, `y = 1 + v • B` and `z = 1 + w • C` satisfy
-`↑⁅⁅x, y⁆, z⁆ = 1 + (u * v * w) • A`. -/
+/-- *Nested commutator of square-zero unipotents.* Let {lean}`A`, {lean}`B` and {lean}`C` be
+square-zero integral matrices with {lean}`⁅A, C⁆ = 0`, {lean}`⁅⁅A, B⁆, C⁆ = A`,
+{lean}`⁅A, ⁅A, B⁆⁆ = 0` and {lean}`⁅B, ⁅B, A⁆⁆ = 0`. Over any commutative ring, the units
+$`x = 1 + u \cdot A`, $`y = 1 + v \cdot B` and $`z = 1 + w \cdot C` satisfy
+$`[[x, y], z] = 1 + (u v w) \cdot A`. -/
 theorem coe_commutatorElement_commutatorElement_eq_one_add_smul (A B C : Matrix ι ι ℤ)
     (hA : A * A = 0) (hB : B * B = 0) (hC : C * C = 0)
     (hAC : ⁅A, C⁆ = 0) (hABC : ⁅⁅A, B⁆, C⁆ = A)

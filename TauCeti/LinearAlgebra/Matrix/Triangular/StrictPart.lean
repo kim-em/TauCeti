@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strictly lower and upper triangular parts of a matrix
 
-For a square matrix `A` with ordered indices, `strictLowerPart A` keeps the entries `A i j` with
-`j < i` and `strictUpperPart A` keeps the entries with `i < j`; all other entries are `0`. With
-`D = diagonal A.diag`, `L = strictLowerPart A` and `U = strictUpperPart A`, a square matrix splits
-as `A = D + L + U`. This splitting is the base of the Jacobi and the successive over-relaxation
-iterations.
+For a square matrix $`A` with ordered indices, {forward}`Matrix.strictLowerPart` of $`A` keeps the
+entries $`A(i, j)` with $`j < i` and {forward}`Matrix.strictUpperPart` of $`A` keeps the entries
+with $`i < j`; all other entries are $`0`. With $`D` the matrix {name}`Matrix.diagonal` of
+{name}`Matrix.diag` of $`A`, $`L = \operatorname{strictLowerPart}(A)` and
+$`U = \operatorname{strictUpperPart}(A)`, a square matrix splits as $`A = D + L + U`. This splitting
+is the base of the Jacobi and the successive over-relaxation iterations.
 
 ## Main declarations
 
-* `Matrix.strictLowerPart A`, `Matrix.strictUpperPart A`: the strictly lower and upper triangular
-  parts of `A`.
-* `Matrix.isLowerTriangular_strictLowerPart`, `Matrix.isUpperTriangular_strictUpperPart`: the two
-  parts are triangular.
-* `Matrix.conjTranspose_strictLowerPart`, `Matrix.conjTranspose_strictUpperPart`: conjugate
-  transposition exchanges the two parts, so `Lᴴ = U` for a Hermitian matrix.
-* `Matrix.diagonal_diag_add_strictLowerPart_add_strictUpperPart`: `D + L + U = A`.
+* {forward}`Matrix.strictLowerPart` of $`A`, {forward}`Matrix.strictUpperPart` of $`A`: the strictly
+  lower and upper triangular parts of $`A`.
+* {forward}`Matrix.isLowerTriangular_strictLowerPart`,
+  {forward}`Matrix.isUpperTriangular_strictUpperPart`: the two parts are triangular.
+* {forward}`Matrix.conjTranspose_strictLowerPart`, {forward}`Matrix.conjTranspose_strictUpperPart`:
+  conjugate transposition exchanges the two parts, so $`L^{\mathsf{H}} = U` for a Hermitian matrix.
+* {forward}`Matrix.diagonal_diag_add_strictLowerPart_add_strictUpperPart`: $`D + L + U = A`.
 -/
 
 public section
@@ -37,13 +41,13 @@ section Parts
 
 variable [Zero R] [LT ι] [DecidableLT ι]
 
-/-- The strictly lower triangular part of a square matrix: the entries `A i j` with `j < i`, and
-`0` elsewhere. -/
+/-- The strictly lower triangular part of a square matrix: the entries $`A(i, j)` with $`j < i`, and
+$`0` elsewhere. -/
 def strictLowerPart (A : Matrix ι ι R) : Matrix ι ι R :=
   of fun i j ↦ if j < i then A i j else 0
 
-/-- The strictly upper triangular part of a square matrix: the entries `A i j` with `i < j`, and
-`0` elsewhere. -/
+/-- The strictly upper triangular part of a square matrix: the entries $`A(i, j)` with $`i < j`, and
+$`0` elsewhere. -/
 def strictUpperPart (A : Matrix ι ι R) : Matrix ι ι R :=
   of fun i j ↦ if i < j then A i j else 0
 
@@ -65,8 +69,8 @@ section ConjTranspose
 
 variable [LT ι] [DecidableLT ι] [AddMonoid R] [StarAddMonoid R]
 
-/-- The conjugate transpose of the strictly lower triangular part of `A` is the strictly upper
-triangular part of `Aᴴ`. -/
+/-- The conjugate transpose of the strictly lower triangular part of {lean}`A` is the strictly upper
+triangular part of {lean}`Aᴴ`. -/
 @[simp]
 theorem conjTranspose_strictLowerPart (A : Matrix ι ι R) :
     (strictLowerPart A)ᴴ = strictUpperPart Aᴴ := by
@@ -74,8 +78,8 @@ theorem conjTranspose_strictLowerPart (A : Matrix ι ι R) :
   simp only [conjTranspose_apply, strictLowerPart_apply, strictUpperPart_apply]
   split_ifs <;> simp
 
-/-- The conjugate transpose of the strictly upper triangular part of `A` is the strictly lower
-triangular part of `Aᴴ`. -/
+/-- The conjugate transpose of the strictly upper triangular part of {lean}`A` is the strictly lower
+triangular part of {lean}`Aᴴ`. -/
 @[simp]
 theorem conjTranspose_strictUpperPart (A : Matrix ι ι R) :
     (strictUpperPart A)ᴴ = strictLowerPart Aᴴ := by

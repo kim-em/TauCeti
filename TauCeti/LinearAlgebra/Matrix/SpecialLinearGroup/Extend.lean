@@ -7,44 +7,56 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by the identity on special linear groups
 
-Over a commutative ring `R`, an embedding `e : n ↪ m` of finite index types extends a matrix
-`u ∈ SL n R` by the identity: the entry of the extension at `(e i, e j)` is `u i j`, and every row
-and column outside the range of `e` is that of the identity matrix. This is the restriction of
-`Function.Embedding.extendGL` to determinant-one matrices, which it preserves since extension by
-the identity does not change the determinant. For the two inclusions into `m ⊕ k` it gives the
-block diagonal embeddings `u ↦ u ⊕ 1` and `u ↦ 1 ⊕ u`, and for `Fin.castLEEmb` the
-stabilization `SLₘ(R) → SLₙ(R)`, `m ≤ n`.
+Over a commutative ring $`R`, an embedding $`e : n \hookrightarrow m` of finite index types extends
+a matrix $`u \in \operatorname{SL} n R` by the identity: the entry of the extension at
+$`(e(i), e(j))` is $`u(i, j)`, and every row and column outside the range of $`e` is that of the
+identity matrix. This is the restriction of {name}`Function.Embedding.extendGL` to determinant-one
+matrices, which it preserves since extension by the identity does not change the determinant. For
+the two inclusions into $`m \oplus k` it gives the block diagonal embeddings $`u \mapsto u \oplus 1`
+and $`u \mapsto 1 \oplus u`, and for {name}`Fin.castLEEmb` the stabilization
+$`\operatorname{SL}_m(R) \to \operatorname{SL}_n(R)`, $`m \le n`.
 
 Extension commutes with ring homomorphisms applied to the entries, so it maps the principal
-congruence subgroup `SL_n(R, ker f)`, the kernel of `SL n R → SL n S` along `f : R →+* S`, into
-`SL_m(R, ker f)`. This is how a homomorphism defined on a congruence subgroup of larger rank,
-such as one on `SLₙ(A, I)` for `n ≥ 3`, is evaluated on matrices of smaller rank.
+congruence subgroup $`\operatorname{SL}_n(R, \ker f)`, the kernel of
+$`\operatorname{SL} n R \to \operatorname{SL} n S` along a ring homomorphism $`f` from $`R` to $`S`,
+into $`\operatorname{SL}_m(R, \ker f)`. This is how a homomorphism defined on a congruence subgroup
+of larger rank, such as one on $`\operatorname{SL}_n(A, I)` for $`n \ge 3`, is evaluated on matrices
+of smaller rank.
 
 ## Main definitions
 
-* `Function.Embedding.extendSL`: extension by the identity `SL n R →* SL m R` along `n ↪ m`.
-* `Function.Embedding.extendSLKer`: its restriction to the kernels of reduction along a ring
-  homomorphism `f`, the principal congruence subgroups.
+* {forward}`Function.Embedding.extendSL`: extension by the identity a monoid homomorphism from
+  $`\operatorname{SL} n R` to $`\operatorname{SL} m R` along $`n \hookrightarrow m`.
+* {forward}`Function.Embedding.extendSLKer`: its restriction to the kernels of reduction along a
+  ring homomorphism $`f`, the principal congruence subgroups.
 
 ## Main results
 
-* `Function.Embedding.toGL_extendSL`: the extension in `GL m R` is `Function.Embedding.extendGL`.
-* `Function.Embedding.extendSL_apply_eq_iff`: the extension is characterized by its entries.
-* `Function.Embedding.extendSL_injective`: extension by the identity is injective.
-* `Function.Embedding.extendSL_refl`, `Function.Embedding.extendSL_trans`: extension along the
-  identity is the identity, and successive extensions compose along the embeddings.
-* `Function.Embedding.coe_extendSL_inl`, `Function.Embedding.coe_extendSL_inr`: along the
-  inclusions into `m ⊕ k` the extension is the block diagonal matrix `u ⊕ 1`, resp. `1 ⊕ u`.
-* `Function.Embedding.extendSL_transvection`: extension sends `eᵢⱼ(c)` to `e_{e i, e j}(c)`.
-* `Function.Embedding.toGL_extendSL_mem_elementarySubgroup`: extension preserves having an
+* {forward}`Function.Embedding.toGL_extendSL`: the extension in $`\operatorname{GL}(m, R)` is
+  {name}`Function.Embedding.extendGL`.
+* {forward}`Function.Embedding.extendSL_apply_eq_iff`: the extension is characterized by its
+  entries.
+* {forward}`Function.Embedding.extendSL_injective`: extension by the identity is injective.
+* {forward}`Function.Embedding.extendSL_refl`, {forward}`Function.Embedding.extendSL_trans`:
+  extension along the identity is the identity, and successive extensions compose along the
+  embeddings.
+* {forward}`Function.Embedding.coe_extendSL_inl`, {forward}`Function.Embedding.coe_extendSL_inr`:
+  along the inclusions into $`m \oplus k` the extension is the block diagonal matrix $`u \oplus 1`,
+  resp. $`1 \oplus u`.
+* {forward}`Function.Embedding.extendSL_transvection`: extension sends $`e_{ij}(c)` to
+  $`e_{e i, e j}(c)`.
+* {forward}`Function.Embedding.toGL_extendSL_mem_elementarySubgroup`: extension preserves having an
   elementary image in the general linear group.
-* `Function.Embedding.map_extendSL`: extension commutes with ring homomorphisms.
-* `Function.Embedding.extendSLKer_conjNormal`: on principal congruence subgroups, extension
-  intertwines conjugation by `x` and by the extension of `x`.
+* {forward}`Function.Embedding.map_extendSL`: extension commutes with ring homomorphisms.
+* {forward}`Function.Embedding.extendSLKer_conjNormal`: on principal congruence subgroups, extension
+  intertwines conjugation by $`x` and by the extension of $`x`.
 -/
 
 public section
@@ -56,10 +68,11 @@ namespace Function.Embedding
 variable {n m p : Type*} [DecidableEq n] [Fintype n] [DecidableEq m] [Fintype m]
   [DecidableEq p] [Fintype p] (e : n ↪ m) (R : Type*) [CommRing R]
 
-/-- **Extension by the identity** along an embedding `e : n ↪ m` of finite index types, on special
-linear groups: the matrix `Function.Embedding.extendGL` of `u ∈ SL n R`, with entry `u i j` at
-`(e i, e j)` and the rows and columns of the identity matrix outside the range of `e`. It has
-determinant one since extension by the identity does not change the determinant. -/
+/-- *Extension by the identity* along an embedding $`e : n \hookrightarrow m` of finite index types,
+on special linear groups: the matrix {name}`Function.Embedding.extendGL` of
+$`u \in \operatorname{SL} n R`, with entry $`u(i, j)` at $`(e(i), e(j))` and the rows and columns of
+the identity matrix outside the range of {lean}`e`. It has determinant one since extension by the
+identity does not change the determinant. -/
 def extendSL : SpecialLinearGroup n R →* SpecialLinearGroup m R where
   toFun u := ⟨e.extendGL R (SpecialLinearGroup.toGL u), by
     rw [← GeneralLinearGroup.val_det_apply, det_extendGL, GeneralLinearGroup.val_det_apply]
@@ -73,41 +86,42 @@ def extendSL : SpecialLinearGroup n R →* SpecialLinearGroup m R where
 
 variable {e R}
 
-/-- The underlying matrix of `e.extendSL R u` is that of `e.extendGL R u`. -/
+/-- The underlying matrix of {lean}`e.extendSL R u` is that of {lean}`e.extendGL R u`. -/
 theorem coe_extendSL (u : SpecialLinearGroup n R) :
     (e.extendSL R u : Matrix m m R) = (e.extendGL R (SpecialLinearGroup.toGL u) : Matrix m m R) :=
   (rfl)
 
-/-- In `GL m R`, the extension by the identity of `u ∈ SL n R` is that of `u` as an element of
-`GL n R`. -/
+/-- In {lean}`GL m R`, the extension by the identity of $`u \in \operatorname{SL} n R` is that of
+{lean}`u` as an element of {lean}`GL n R`. -/
 @[simp]
 theorem toGL_extendSL (u : SpecialLinearGroup n R) :
     SpecialLinearGroup.toGL (e.extendSL R u) = e.extendGL R (SpecialLinearGroup.toGL u) :=
   Units.ext <| by rw [SpecialLinearGroup.coe_GL_coe_matrix, coe_extendSL]
 
-/-- The entries of `e.extendSL R u` on the range of `e` are those of `u`. -/
+/-- The entries of {lean}`e.extendSL R u` on the range of {lean}`e` are those of {lean}`u`. -/
 @[simp]
 theorem coe_extendSL_apply_apply (u : SpecialLinearGroup n R) (i j : n) :
     (e.extendSL R u : Matrix m m R) (e i) (e j) = u i j := by
   rw [coe_extendSL, coe_extendGL_apply_apply, SpecialLinearGroup.coe_GL_coe_matrix]
 
-/-- A row of `e.extendSL R u` outside the range of `e` is the corresponding row of the identity
-matrix. -/
+/-- A row of {lean}`e.extendSL R u` outside the range of {lean}`e` is the corresponding row of the
+identity matrix. -/
 theorem coe_extendSL_apply_of_notMem_left (u : SpecialLinearGroup n R) {i : m}
     (hi : i ∉ Set.range e) (j : m) :
     (e.extendSL R u : Matrix m m R) i j = (1 : Matrix m m R) i j :=
   coe_extendGL_apply_of_notMem_left _ hi j
 
-/-- A column of `e.extendSL R u` outside the range of `e` is the corresponding column of the
-identity matrix. -/
+/-- A column of {lean}`e.extendSL R u` outside the range of {lean}`e` is the corresponding column of
+the identity matrix. -/
 theorem coe_extendSL_apply_of_notMem_right (u : SpecialLinearGroup n R) (i : m) {j : m}
     (hj : j ∉ Set.range e) :
     (e.extendSL R u : Matrix m m R) i j = (1 : Matrix m m R) i j :=
   coe_extendGL_apply_of_notMem_right _ i hj
 
-/-- Characterization of `e.extendSL R u` by its entries: a matrix `v ∈ SL m R` is the extension
-of `u` exactly when its entries at `(e i, e j)` are those of `u` and its entries in every other
-row or column are those of the identity matrix. -/
+/-- Characterization of {lean}`e.extendSL R u` by its entries: a matrix
+$`v \in \operatorname{SL} m R` is the extension of {lean}`u` exactly when its entries at
+$`(e(i), e(j))` are those of {lean}`u` and its entries in every other row or column are those of the
+identity matrix. -/
 theorem extendSL_apply_eq_iff {u : SpecialLinearGroup n R} {v : SpecialLinearGroup m R} :
     e.extendSL R u = v ↔ (∀ i j, (v : Matrix m m R) (e i) (e j) = u i j) ∧
       ∀ i j, i ∉ Set.range e ∨ j ∉ Set.range e →
@@ -139,8 +153,8 @@ theorem extendSL_trans (e' : m ↪ p) :
   ext u : 1
   simp
 
-/-- Extension by the identity along the left inclusion `m ↪ m ⊕ p` is the block diagonal matrix
-`u ⊕ 1`. -/
+/-- Extension by the identity along the left inclusion $`m \hookrightarrow m \oplus p` is the block
+diagonal matrix $`u \oplus 1`. -/
 @[simp]
 theorem coe_extendSL_inl (u : SpecialLinearGroup m R) :
     ((inl : m ↪ m ⊕ p).extendSL R u : Matrix (m ⊕ p) (m ⊕ p) R) =
@@ -148,8 +162,8 @@ theorem coe_extendSL_inl (u : SpecialLinearGroup m R) :
   rw [coe_extendSL, extendGL_inl_apply, TauCeti.coe_fromBlocksGL]
   simp
 
-/-- Extension by the identity along the right inclusion `p ↪ m ⊕ p` is the block diagonal matrix
-`1 ⊕ u`. -/
+/-- Extension by the identity along the right inclusion $`p \hookrightarrow m \oplus p` is the block
+diagonal matrix $`1 \oplus u`. -/
 @[simp]
 theorem coe_extendSL_inr (u : SpecialLinearGroup p R) :
     ((inr : p ↪ m ⊕ p).extendSL R u : Matrix (m ⊕ p) (m ⊕ p) R) =
@@ -157,8 +171,8 @@ theorem coe_extendSL_inr (u : SpecialLinearGroup p R) :
   rw [coe_extendSL, extendGL_inr_apply, TauCeti.coe_fromBlocksGL]
   simp
 
-/-- Extension by the identity sends the transvection `eᵢⱼ(c)` to the transvection
-`e_{e i, e j}(c)`. -/
+/-- Extension by the identity sends the transvection $`e_{ij}(c)` to the transvection
+$`e_{e i, e j}(c)`. -/
 @[simp]
 theorem extendSL_transvection {i j : n} (hij : i ≠ j) (c : R) :
     e.extendSL R (SpecialLinearGroup.transvection hij c) =
@@ -175,8 +189,8 @@ theorem map_extendSL {S : Type*} [CommRing S] (f : R →+* S) (u : SpecialLinear
   exact (extendGL_map f _).symm
 
 variable (e) in
-/-- Extension by the identity maps matrices with elementary image in `GL n R` to matrices with
-elementary image in `GL m R`. -/
+/-- Extension by the identity maps matrices with elementary image in {lean}`GL n R` to matrices with
+elementary image in {lean}`GL m R`. -/
 theorem toGL_extendSL_mem_elementarySubgroup {u : SpecialLinearGroup n R}
     (hu : SpecialLinearGroup.toGL u ∈ TauCeti.elementarySubgroup n R) :
     SpecialLinearGroup.toGL (e.extendSL R u) ∈ TauCeti.elementarySubgroup m R := by
@@ -191,8 +205,9 @@ theorem extendSL_mem_ker_map {S : Type*} [CommRing S] {f : R →+* S}
   rw [MonoidHom.mem_ker, map_extendSL, MonoidHom.mem_ker.1 hu, map_one]
 
 variable (e) in
-/-- **Extension by the identity on principal congruence subgroups**: the restriction of
-`Function.Embedding.extendSL` to the kernels of reduction along a ring homomorphism `f`. -/
+/-- *Extension by the identity on principal congruence subgroups*: the restriction of
+{name}`Function.Embedding.extendSL` to the kernels of reduction along a ring homomorphism {lean}`f`.
+-/
 def extendSLKer {S : Type*} [CommRing S] (f : R →+* S) :
     (SpecialLinearGroup.map (n := n) f).ker →* (SpecialLinearGroup.map (n := m) f).ker :=
   ((e.extendSL R).comp (Subgroup.subtype _)).codRestrict _ fun u ↦
@@ -212,8 +227,8 @@ theorem extendSLKer_extendSLKer {S : Type*} [CommRing S] (f : R →+* S) (e' : m
     e'.extendSLKer f (e.extendSLKer f u) = (e.trans e').extendSLKer f u :=
   Subtype.ext (extendSL_extendSL e' (u : SpecialLinearGroup n R))
 
-/-- Extension by the identity on principal congruence subgroups intertwines conjugation by `x` and
-by its extension. -/
+/-- Extension by the identity on principal congruence subgroups intertwines conjugation by {lean}`x`
+and by its extension. -/
 @[simp]
 theorem extendSLKer_conjNormal {S : Type*} [CommRing S] (f : R →+* S) (x : SpecialLinearGroup n R)
     (u : (SpecialLinearGroup.map (n := n) f).ker) :

@@ -9,48 +9,55 @@ public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centralizer of `diag(1, -1, …, -1)` in a special orthogonal group
+# The centralizer of $`\operatorname{diag}(1, -1, \ldots, -1)` in a special orthogonal group
 
-An orthogonal matrix `B` of size `m` has determinant `det B` with `(det B)² = 1`, so the
-block-diagonal matrix `diag(det B, B)` of size `m + 1`, with `det B` in the corner indexed by `0`,
-is special orthogonal. This gives an injective group morphism
-`O(m) →* SO(m + 1)`, `B ↦ diag(det B, B)` (`Matrix.SpecialOrthogonalGroup.detBlockSucc`), over
-any commutative ring.
+An orthogonal matrix $`B` of size $`m` has determinant $`\det B` with $`(\det B)^2 = 1`, so the
+block-diagonal matrix $`\operatorname{diag}(\det B, B)` of size $`m + 1`, with $`\det B` in the
+corner indexed by $`0`, is special orthogonal. This gives an injective group morphism
+$`O(m) \to_{*} \operatorname{SO}(m + 1)`, $`B \mapsto \operatorname{diag}(\det B, B)`
+({forward}`Matrix.SpecialOrthogonalGroup.detBlockSucc`), over any commutative ring.
 
-Its image consists of the special orthogonal matrices whose column `0` vanishes below the corner
-(`Matrix.SpecialOrthogonalGroup.mem_range_detBlockSucc_iff`): such a matrix is `diag(c, B)` with
-`B` orthogonal, and `c det B = 1` together with `(det B)² = 1` forces `c = det B`. When two is a
-non-zero-divisor, these are exactly the matrices commuting with
-`D = diag(1, -1, …, -1)` (`TauCeti.commute_diagonal_cons_one_neg_one_iff`): an entry `A i j`
-commutes past `D` exactly when `D i i = D j j` or `A i j = 0`. So whenever `D` is special
-orthogonal, as for `m` even, its centralizer in `SO(m + 1)` is a copy of `O(m)`
-(`Matrix.SpecialOrthogonalGroup.range_detBlockSucc_eq_centralizer`,
-`Matrix.SpecialOrthogonalGroup.centralizerMulEquiv`).
+Its image consists of the special orthogonal matrices whose column $`0` vanishes below the corner
+({forward}`Matrix.SpecialOrthogonalGroup.mem_range_detBlockSucc_iff`): such a matrix is
+$`\operatorname{diag}(c, B)` with $`B` orthogonal, and $`c \det B = 1` together with
+$`(\det B)^2 = 1` forces $`c = \det B`. When two is a non-zero-divisor, these are exactly the
+matrices commuting with $`D = \operatorname{diag}(1, -1, \ldots, -1)`
+({name}`TauCeti.commute_diagonal_cons_one_neg_one_iff`): an entry $`A_{ij}` commutes past $`D`
+exactly when $`D_{ii} = D_{jj}` or $`A_{ij} = 0`. So whenever $`D` is special orthogonal, as for
+$`m` even, its centralizer in $`\operatorname{SO}(m + 1)` is a copy of $`O(m)`
+({forward}`Matrix.SpecialOrthogonalGroup.range_detBlockSucc_eq_centralizer`,
+{forward}`Matrix.SpecialOrthogonalGroup.centralizerMulEquiv`).
 
-For `m = 2` this is the centralizer of the rotation `u = diag(1, -1, -1)` by the angle `π` in
-`SO(3)`: it is `O(2)`, which is disconnected over `ℝ`. So, unlike the stabilizers of elements of
-the Lie algebra of a compact connected Lie group, centralizers of group elements need not be
-connected; the topological statements are in `TauCeti.Topology.Algebra.OrthogonalGroup`.
+For $`m = 2` this is the centralizer of the rotation $`u = \operatorname{diag}(1, -1, -1)` by the
+angle $`\pi` in $`\operatorname{SO}(3)`: it is $`O(2)`, which is disconnected over $`\mathbb{R}`.
+So, unlike the stabilizers of elements of the Lie algebra of a compact connected Lie group,
+centralizers of group elements need not be connected; the topological statements are in
+{module -checked}`TauCeti.Topology.Algebra.OrthogonalGroup`.
 
 ## Main definitions
 
-* `Matrix.SpecialOrthogonalGroup.detBlockSucc`: the embedding `B ↦ diag(det B, B)` of `O(m)` in
-  `SO(m + 1)`.
-* `Matrix.SpecialOrthogonalGroup.centralizerMulEquiv`: the centralizer of `diag(1, -1, …, -1)` in
-  `SO(m + 1)` is isomorphic to `O(m)`.
+* {forward}`Matrix.SpecialOrthogonalGroup.detBlockSucc`: the embedding
+  $`B \mapsto \operatorname{diag}(\det B, B)` of $`O(m)` in $`\operatorname{SO}(m + 1)`.
+* {forward}`Matrix.SpecialOrthogonalGroup.centralizerMulEquiv`: the centralizer of
+  $`\operatorname{diag}(1, -1, \ldots, -1)` in $`\operatorname{SO}(m + 1)` is isomorphic to $`O(m)`.
 
 ## Main results
 
-* `Matrix.SpecialOrthogonalGroup.mem_range_detBlockSucc_iff`: the image of `detBlockSucc` is the
-  set of special orthogonal matrices whose column `0` vanishes below the corner.
-* `Matrix.SpecialOrthogonalGroup.range_detBlockSucc_eq_centralizer`: the image of `detBlockSucc`
-  is the centralizer of `diag(1, -1, …, -1)`.
+* {forward}`Matrix.SpecialOrthogonalGroup.mem_range_detBlockSucc_iff`: the image of
+  {forward (full := Matrix.SpecialOrthogonalGroup.detBlockSucc)}`detBlockSucc` is the set of special
+  orthogonal matrices whose column $`0` vanishes below the corner.
+* {forward}`Matrix.SpecialOrthogonalGroup.range_detBlockSucc_eq_centralizer`: the image of
+  {forward (full := Matrix.SpecialOrthogonalGroup.detBlockSucc)}`detBlockSucc` is the centralizer of
+  $`\operatorname{diag}(1, -1, \ldots, -1)`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 2 (centralizers of tori and of elements).
 -/
 
@@ -67,10 +74,10 @@ namespace SpecialOrthogonalGroup
 attribute [local instance] starRingOfComm
 
 variable (R m) in
-/-- The **embedding** `B ↦ diag(det B, B)` of the orthogonal group `O(m)` in the special orthogonal
-group `SO(m + 1)`: the determinant of `B` occupies the corner indexed by `0`, and `B` the indices
-`Fin.succ`. It is `Matrix.UnitaryGroup.prodBlockSucc` applied to `(det B, B)`, for the trivial
-star. -/
+/-- The *embedding* $`B \mapsto \operatorname{diag}(\det B, B)` of the orthogonal group $`O(m)` in
+the special orthogonal group $`\operatorname{SO}(m + 1)`: the determinant of $`B` occupies the
+corner indexed by $`0`, and $`B` the indices {name}`Fin.succ`. It is
+{name}`Matrix.UnitaryGroup.prodBlockSucc` applied to $`(\det B, B)`, for the trivial star. -/
 def detBlockSucc : orthogonalGroup (Fin m) R →* specialOrthogonalGroup (Fin (m + 1)) R :=
   (((unitaryGroup (Fin (m + 1)) R).subtype.comp ((UnitaryGroup.prodBlockSucc R m).comp
     (UnitaryGroup.detUnitary.prod (MonoidHom.id _)))).codRestrict _ fun B ↦
@@ -78,7 +85,8 @@ def detBlockSucc : orthogonalGroup (Fin m) R →* specialOrthogonalGroup (Fin (m
         ⟨(UnitaryGroup.prodBlockSucc R m (UnitaryGroup.detUnitary B, B)).property, by
           simpa using TauCeti.det_mul_self_of_mem_orthogonalGroup B.property⟩)
 
-/-- The matrix `diag(det B, B)` is `Matrix.UnitaryGroup.prodBlockSucc` applied to `(det B, B)`. -/
+/-- The matrix $`\operatorname{diag}(\det B, B)` is {name}`Matrix.UnitaryGroup.prodBlockSucc`
+applied to $`(\det B, B)`. -/
 theorem coe_detBlockSucc_eq_prodBlockSucc (B : orthogonalGroup (Fin m) R) :
     (detBlockSucc R m B : Matrix (Fin (m + 1)) (Fin (m + 1)) R) =
       UnitaryGroup.prodBlockSucc R m (UnitaryGroup.detUnitary B, B) :=
@@ -116,7 +124,7 @@ theorem detBlockSucc_apply_succ_succ (B : orthogonalGroup (Fin m) R) (i j : Fin 
       (B : Matrix (Fin m) (Fin m) R) i j := by
   rw [coe_detBlockSucc_eq_prodBlockSucc, UnitaryGroup.prodBlockSucc_apply_succ_succ]
 
-/-- The lower-right block of `diag(det B, B)` is `B`. -/
+/-- The lower-right block of $`\operatorname{diag}(\det B, B)` is {lean}`B`. -/
 theorem submatrix_succ_succ_detBlockSucc (B : orthogonalGroup (Fin m) R) :
     (detBlockSucc R m B : Matrix (Fin (m + 1)) (Fin (m + 1)) R).submatrix Fin.succ Fin.succ =
       B := by
@@ -124,18 +132,20 @@ theorem submatrix_succ_succ_detBlockSucc (B : orthogonalGroup (Fin m) R) :
   simp
 
 variable (R m) in
-/-- The embedding `B ↦ diag(det B, B)` of `O(m)` in `SO(m + 1)` is injective. -/
+/-- The embedding $`B \mapsto \operatorname{diag}(\det B, B)` of $`O(m)` in
+$`\operatorname{SO}(m + 1)` is injective. -/
 theorem detBlockSucc_injective : Function.Injective (detBlockSucc R m) := fun A B h ↦ by
   have := congrArg (fun g : specialOrthogonalGroup (Fin (m + 1)) R ↦
     (g : Matrix (Fin (m + 1)) (Fin (m + 1)) R).submatrix Fin.succ Fin.succ) h
   simp only [submatrix_succ_succ_detBlockSucc] at this
   exact Subtype.ext this
 
-/-- **The image of `B ↦ diag(det B, B)`.** A special orthogonal matrix of size `m + 1` is
-`diag(det B, B)` for an orthogonal `B` exactly when the entries of its column `0` vanish below the
-corner. Such a matrix is a block-diagonal unitary matrix `diag(c, B)` for the trivial star
-(`Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`), and `c det B = 1` with `(det B)² = 1` gives
-`c = det B`. -/
+/-- *The image of $`B \mapsto \operatorname{diag}(\det B, B)`.* A special orthogonal matrix of size
+$`m + 1` is $`\operatorname{diag}(\det B, B)` for an orthogonal $`B` exactly when the entries of its
+column $`0` vanish below the corner. Such a matrix is a block-diagonal unitary matrix
+$`\operatorname{diag}(c, B)` for the trivial star
+({name}`Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`), and $`c \det B = 1` with
+$`(\det B)^2 = 1` gives $`c = \det B`. -/
 theorem mem_range_detBlockSucc_iff {g : specialOrthogonalGroup (Fin (m + 1)) R} :
     g ∈ (detBlockSucc R m).range ↔
       ∀ i : Fin m, (g : Matrix (Fin (m + 1)) (Fin (m + 1)) R) i.succ 0 = 0 := by
@@ -159,10 +169,11 @@ theorem mem_range_detBlockSucc_iff {g : specialOrthogonalGroup (Fin (m + 1)) R} 
       _ = (B : Matrix (Fin m) (Fin m) R).det := by rw [← mul_assoc, hdet, one_mul]
   exact ⟨B, Subtype.ext (by rw [coe_detBlockSucc_eq_prodBlockSucc, ← hc, hcoe])⟩
 
-/-- **The centralizer of `diag(1, -1, …, -1)` in `SO(m + 1)` is `O(m)`.** When two is a
-non-zero-divisor and `u` is the special orthogonal matrix `diag(1, -1, …, -1)`, as for `m` even,
-the special orthogonal matrices commuting with `u` are exactly the matrices `diag(det B, B)` with
-`B` orthogonal. -/
+/-- *The centralizer of $`\operatorname{diag}(1, -1, \ldots, -1)` in $`\operatorname{SO}(m + 1)` is
+$`O(m)`.* When two is a non-zero-divisor and {lean}`u` is the special orthogonal matrix
+$`\operatorname{diag}(1, -1, \ldots, -1)`, as for {lean}`m` even, the special orthogonal matrices
+commuting with {lean}`u` are exactly the matrices $`\operatorname{diag}(\det B, B)` with $`B`
+orthogonal. -/
 theorem range_detBlockSucc_eq_centralizer (h2 : IsRegular (2 : R))
     {u : specialOrthogonalGroup (Fin (m + 1)) R}
     (hu : (u : Matrix (Fin (m + 1)) (Fin (m + 1)) R) = diagonal (Fin.cons 1 fun _ ↦ -1)) :
@@ -174,10 +185,11 @@ theorem range_detBlockSucc_eq_centralizer (h2 : IsRegular (2 : R))
   obtain ⟨B, rfl⟩ := mem_range_detBlockSucc_iff.2 hg
   exact detBlockSucc_apply_zero_succ B
 
-/-- **The centralizer of `diag(1, -1, …, -1)` in `SO(m + 1)` is isomorphic to `O(m)`**, through
-`B ↦ diag(det B, B)`, when two is a non-zero-divisor and `u = diag(1, -1, …, -1)` is special
-orthogonal. For `m = 2` this identifies the centralizer of `diag(1, -1, -1)` in `SO(3)` with
-`O(2)`. -/
+/-- *The centralizer of $`\operatorname{diag}(1, -1, \ldots, -1)` in $`\operatorname{SO}(m + 1)` is
+isomorphic to $`O(m)`*, through $`B \mapsto \operatorname{diag}(\det B, B)`, when two is a
+non-zero-divisor and $`u = \operatorname{diag}(1, -1, \ldots, -1)` is special orthogonal. For
+$`m = 2` this identifies the centralizer of $`\operatorname{diag}(1, -1, -1)` in
+$`\operatorname{SO}(3)` with $`O(2)`. -/
 noncomputable def centralizerMulEquiv (h2 : IsRegular (2 : R))
     {u : specialOrthogonalGroup (Fin (m + 1)) R}
     (hu : (u : Matrix (Fin (m + 1)) (Fin (m + 1)) R) = diagonal (Fin.cons 1 fun _ ↦ -1)) :
@@ -185,7 +197,7 @@ noncomputable def centralizerMulEquiv (h2 : IsRegular (2 : R))
   (MulEquiv.subgroupCongr (range_detBlockSucc_eq_centralizer h2 hu).symm).trans
     (MonoidHom.ofInjective (detBlockSucc_injective R m)).symm
 
-/-- The inverse of `centralizerMulEquiv` is `B ↦ diag(det B, B)`. -/
+/-- The inverse of {name}`centralizerMulEquiv` is $`B \mapsto \operatorname{diag}(\det B, B)`. -/
 @[simp]
 theorem coe_centralizerMulEquiv_symm_apply (h2 : IsRegular (2 : R))
     {u : specialOrthogonalGroup (Fin (m + 1)) R}
@@ -196,7 +208,7 @@ theorem coe_centralizerMulEquiv_symm_apply (h2 : IsRegular (2 : R))
   rw [centralizerMulEquiv, MulEquiv.symm_trans_apply, MulEquiv.symm_symm,
     MulEquiv.subgroupCongr_symm_apply, MonoidHom.ofInjective_apply]
 
-/-- `centralizerMulEquiv` sends a matrix of the centralizer to its lower-right block. -/
+/-- {name}`centralizerMulEquiv` sends a matrix of the centralizer to its lower-right block. -/
 @[simp]
 theorem coe_centralizerMulEquiv_apply (h2 : IsRegular (2 : R))
     {u : specialOrthogonalGroup (Fin (m + 1)) R}

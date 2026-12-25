@@ -11,40 +11,44 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Transvection
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.TitsSystem
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.UpperTriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard split Tits systems of the special linear groups
 
-Over every field `k`, the standard Tits system of `SLₙ₊₁(k)` is
-*split*: the subgroup `U` of upper-unitriangular matrices is a nilpotent, hence solvable, normal
-subgroup of the upper-triangular subgroup `B`, and the diagonal torus `B ∩ N` is a complement of
-`U` in `B`. Every upper-triangular matrix of determinant one is the product of an
-upper-unitriangular matrix and its diagonal part, and a diagonal upper-unitriangular matrix is the
-identity: both facts are read off the diagonal projection
-`TauCeti.SpecialLinear.UpperTriangular.diagonalProjection` of `B`, whose kernel is `U`.
+Over every field $`k`, the standard Tits system of $`\operatorname{SL}_{n+1}(k)` is _split_: the
+subgroup $`U` of upper-unitriangular matrices is a nilpotent, hence solvable, normal subgroup of the
+upper-triangular subgroup $`B`, and the diagonal torus $`B \cap N` is a complement of $`U` in $`B`.
+Every upper-triangular matrix of determinant one is the product of an upper-unitriangular matrix and
+its diagonal part, and a diagonal upper-unitriangular matrix is the identity: both facts are read
+off the diagonal projection {name}`TauCeti.SpecialLinear.UpperTriangular.diagonalProjection` of
+$`B`, whose kernel is $`U`.
 
 The Weyl group of this split Tits system is the symmetric group on the coordinates, which is
-irreducible. The normal core `Z = ⋂ g B g⁻¹` of `B` consists of diagonal matrices, so
-`Z ∩ U = 1`, and `U ≠ 1` as soon as there are at least two coordinates. These are the hypotheses
-on the Tits system in Tits's simplicity criterion
-`TauCeti.SplitTitsSystem.isSimpleGroup_derivedCentralQuotient`.
+irreducible. The normal core $`Z = \bigcap g B g^{-1}` of $`B` consists of diagonal matrices, so
+$`Z \cap U = 1`, and $`U \ne 1` as soon as there are at least two coordinates. These are the
+hypotheses on the Tits system in Tits's simplicity criterion
+{name}`TauCeti.SplitTitsSystem.isSimpleGroup_derivedCentralQuotient`.
 
 ## Main declarations
 
-* `TauCeti.slSplitTitsSystem`: the standard split Tits system of `SLₙ₊₁(k)`.
-* `TauCeti.mem_slSplitTitsSystem_subgroupU_iff`: its `U` consists of the upper-unitriangular
-  matrices.
-* `TauCeti.slSplitTitsSystem_toTitsSystem`: its underlying Tits system is the standard one, whose
-  Weyl group is irreducible by `TauCeti.isIrreducible_slTitsSystem`.
-* `TauCeti.normalCore_inf_slSplitTitsSystem_subgroupU`: the normal core of `B` meets `U`
+* {forward}`TauCeti.slSplitTitsSystem`: the standard split Tits system of
+  $`\operatorname{SL}_{n+1}(k)`.
+* {forward}`TauCeti.mem_slSplitTitsSystem_subgroupU_iff`: its $`U` consists of the
+  upper-unitriangular matrices.
+* {forward}`TauCeti.slSplitTitsSystem_toTitsSystem`: its underlying Tits system is the standard one,
+  whose Weyl group is irreducible by {name}`TauCeti.isIrreducible_slTitsSystem`.
+* {forward}`TauCeti.normalCore_inf_slSplitTitsSystem_subgroupU`: the normal core of $`B` meets $`U`
   trivially.
-* `TauCeti.slSplitTitsSystem_subgroupU_ne_bot`: `U` is nontrivial when there are at least two
-  coordinates.
+* {forward}`TauCeti.slSplitTitsSystem_subgroupU_ne_bot`: $`U` is nontrivial when there are at least
+  two coordinates.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), Chapters 8 and 11.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), Chapters 8 and 11.
 * B. Conrad, handout on Tits systems for Math 249B (Stanford, Winter 2016), the definition of a
   split BN-pair.
 -/
@@ -61,10 +65,10 @@ noncomputable section
 
 variable (k : Type u) [Field k] (n : ℕ)
 
-/-- The **standard split Tits system** of `SLₙ₊₁(k)`: the standard Tits system
-`TauCeti.slTitsSystem`, whose `B` is the upper-triangular subgroup and whose `N` is the subgroup
-of monomial matrices, together with the subgroup `U` of upper-unitriangular matrices. The
-complement `B ∩ N` of `U` in `B` is the diagonal torus. -/
+/-- The *standard split Tits system* of $`\operatorname{SL}_{n+1}(k)`: the standard Tits system
+{name}`TauCeti.slTitsSystem`, whose $`B` is the upper-triangular subgroup and whose $`N` is the
+subgroup of monomial matrices, together with the subgroup $`U` of upper-unitriangular matrices. The
+complement $`B \cap N` of $`U` in $`B` is the diagonal torus. -/
 def slSplitTitsSystem : SplitTitsSystem (SpecialLinearGroup (Fin (n + 1)) k) where
   toTitsSystem := slTitsSystem k n
   subgroupU := (upperUnitriangularGroup (Fin (n + 1)) k).comap SpecialLinearGroup.toGL
@@ -86,22 +90,22 @@ def slSplitTitsSystem : SplitTitsSystem (SpecialLinearGroup (Fin (n + 1)) k) whe
     rw [slTitsSystem_subgroupB_inf_subgroupN]
     exact SpecialLinear.UpperTriangular.comap_upperUnitriangularGroup_inf_diagonalTorus
 
-/-- The Tits system underlying the standard split Tits system of `SLₙ₊₁(k)` is the standard Tits
-system. -/
+/-- The Tits system underlying the standard split Tits system of $`\operatorname{SL}_{n+1}(k)` is
+the standard Tits system. -/
 @[simp]
 theorem slSplitTitsSystem_toTitsSystem :
     (slSplitTitsSystem k n).toTitsSystem = slTitsSystem k n :=
   (rfl)
 
-/-- The `U` subgroup of the standard split Tits system of `SLₙ₊₁(k)` is the preimage of the
-upper-unitriangular subgroup of `GLₙ₊₁(k)`. -/
+/-- The $`U` subgroup of the standard split Tits system of $`\operatorname{SL}_{n+1}(k)` is the
+preimage of the upper-unitriangular subgroup of $`\operatorname{GL}_{n+1}(k)`. -/
 theorem slSplitTitsSystem_subgroupU :
     (slSplitTitsSystem k n).subgroupU =
       (upperUnitriangularGroup (Fin (n + 1)) k).comap SpecialLinearGroup.toGL :=
   (rfl)
 
-/-- An element of `SLₙ₊₁(k)` lies in the `U` subgroup of the standard split Tits system exactly
-when it is upper unitriangular. -/
+/-- An element of $`\operatorname{SL}_{n+1}(k)` lies in the $`U` subgroup of the standard split Tits
+system exactly when it is upper unitriangular. -/
 @[simp]
 theorem mem_slSplitTitsSystem_subgroupU_iff {g : SpecialLinearGroup (Fin (n + 1)) k} :
     g ∈ (slSplitTitsSystem k n).subgroupU ↔
@@ -109,8 +113,8 @@ theorem mem_slSplitTitsSystem_subgroupU_iff {g : SpecialLinearGroup (Fin (n + 1)
   rw [slSplitTitsSystem_subgroupU, Subgroup.mem_comap, UpperUnitriangularGroup.mem_iff,
     SpecialLinearGroup.coe_GL_coe_matrix]
 
-/-- **In the standard split Tits system of `SLₙ₊₁(k)`, the normal core `Z = ⋂ g B g⁻¹` of `B`
-meets `U` trivially**: the matrices in `Z` are diagonal. -/
+/-- *In the standard split Tits system of $`\operatorname{SL}_{n+1}(k)`, the normal core
+$`Z = \bigcap g B g^{-1}` of $`B` meets $`U` trivially*: the matrices in $`Z` are diagonal. -/
 theorem normalCore_inf_slSplitTitsSystem_subgroupU :
     (slSplitTitsSystem k n).subgroupB.normalCore ⊓ (slSplitTitsSystem k n).subgroupU = ⊥ := by
   rw [slSplitTitsSystem_toTitsSystem, normalCore_slTitsSystem_subgroupB,
@@ -119,8 +123,8 @@ theorem normalCore_inf_slSplitTitsSystem_subgroupU :
     MonoidHom.ker_eq_bot_iff]
   exact SpecialLinearGroup.toGL_injective
 
-/-- The `U` subgroup of the standard split Tits system of `SLₙ₊₁(k)` is nontrivial when there are
-at least two coordinates: it contains the transvection `1 + E₀ₙ`. -/
+/-- The $`U` subgroup of the standard split Tits system of $`\operatorname{SL}_{n+1}(k)` is
+nontrivial when there are at least two coordinates: it contains the transvection $`1 + E_{0n}`. -/
 theorem slSplitTitsSystem_subgroupU_ne_bot (hn : n ≠ 0) :
     (slSplitTitsSystem k n).subgroupU ≠ ⊥ := by
   have h0 : (0 : Fin (n + 1)) < Fin.last n := Fin.pos_iff_ne_zero.mpr (by simpa using hn)

@@ -10,14 +10,21 @@ public import Mathlib.GroupTheory.Solvable
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.Basic
 import Mathlib.GroupTheory.Nilpotent
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Congruence kernels of `SL₂(ℤ/p^kℤ) →* SL₂(𝔽_p)`
+# Congruence kernels of the monoid homomorphism from
+$`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})` to $`\operatorname{SL}_2(\mathbb{F}_p)`
 
-For a prime `p` and `1 ≤ k`, the kernel of reduction modulo `p` on `SL₂(ℤ/p^kℤ)` has order
-`p^{3(k - 1)}` (`card_ker_map_zmod_prime_pow`). Consequently it is a finite `p`-group
-(`isPGroup_ker_map_zmod_prime_pow`), hence nilpotent and solvable
-(`isSolvable_ker_map_zmod_prime_pow`).
+For a prime $`p` and $`1 \le k`, the kernel of reduction modulo $`p` on
+$`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})` has order $`p^{3(k - 1)}`
+({forward (full := Matrix.SpecialLinearGroup.card_ker_map_zmod_prime_pow)}`card_ker_map_zmod_prime_pow`).
+Consequently it is a finite $`p`-group
+({forward (full := Matrix.SpecialLinearGroup.isPGroup_ker_map_zmod_prime_pow)}`isPGroup_ker_map_zmod_prime_pow`),
+hence nilpotent and solvable
+({forward (full := Matrix.SpecialLinearGroup.isSolvable_ker_map_zmod_prime_pow)}`isSolvable_ker_map_zmod_prime_pow`).
 -/
 
 public section
@@ -26,8 +33,9 @@ namespace Matrix.SpecialLinearGroup
 
 open scoped MatrixGroups
 
-/-- For prime `p` and `1 ≤ k`, the kernel of reduction `SL₂(ℤ/p^kℤ) →* SL₂(𝔽_p)` has order
-`p^{3(k - 1)}`. -/
+/-- For prime {lean}`p` and $`1 \le k`, the kernel of reduction the monoid homomorphism from
+$`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})` to $`\operatorname{SL}_2(\mathbb{F}_p)` has order
+$`p^{3(k - 1)}`. -/
 theorem card_ker_map_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
     Nat.card (map (ZMod.castHom (dvd_pow_self p (by omega)) (ZMod p)) :
       SL(2, ZMod (p ^ k)) →* SL(2, ZMod p)).ker = p ^ (3 * (k - 1)) := by
@@ -39,13 +47,17 @@ theorem card_ker_map_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
   refine Nat.mul_right_cancel (Nat.card_pos (α := SL(2, ZMod p))) ?_
   rw [hlag, mul_comm (k - 1)]
 
-/-- For prime `p` and `1 ≤ k`, the kernel of `SL₂(ℤ/p^kℤ) →* SL₂(𝔽_p)` is a `p`-group. -/
+/-- For prime {lean}`p` and $`1 \le k`, the kernel of the monoid homomorphism from
+$`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})` to $`\operatorname{SL}_2(\mathbb{F}_p)` is a
+{lean}`p`-group. -/
 theorem isPGroup_ker_map_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
     IsPGroup p (map (ZMod.castHom (dvd_pow_self p (by omega)) (ZMod p)) :
       SL(2, ZMod (p ^ k)) →* SL(2, ZMod p)).ker :=
   IsPGroup.of_card (card_ker_map_zmod_prime_pow hp hk)
 
-/-- For prime `p` and `1 ≤ k`, the kernel of `SL₂(ℤ/p^kℤ) →* SL₂(𝔽_p)` is solvable. -/
+/-- For prime {lean}`p` and $`1 \le k`, the kernel of the monoid homomorphism from
+$`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})` to $`\operatorname{SL}_2(\mathbb{F}_p)` is
+solvable. -/
 theorem isSolvable_ker_map_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
     Group.IsSolvable (map (ZMod.castHom (dvd_pow_self p (by omega)) (ZMod p)) :
       SL(2, ZMod (p ^ k)) →* SL(2, ZMod p)).ker := by

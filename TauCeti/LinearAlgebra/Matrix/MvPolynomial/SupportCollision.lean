@@ -15,20 +15,20 @@ set_option doc.verso true
 
 The support monomials of the generic determinant are the products along column permutations.
 If, on every square matrix of rows from a set of unit-valued points, two distinct support
-monomials have equal `q`-th powers, the points lie in boundedly many loci with a fixed ratio of
+monomials have equal $`q`-th powers, the points lie in boundedly many loci with a fixed ratio of
 two coordinates. Within each locus one coordinate is then determined by the others.
 
 This is the intersection step of the determinant method for small points, as in
-W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4, and the determinant
-construction of E. Bombieri and U. Zannier, _Algebraic points on subvarieties of $`\mathbb{G}_m^n`_,
-Theorem 1.
+W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4, and the
+determinant construction of E. Bombieri and U. Zannier, _Algebraic points on subvarieties of
+$`\mathbb{G}_m^n`_, Theorem 1.
 
 ## Main results
 
-* `Matrix.not_injective_perm_prod_pow_of_det_support_collision`: a collision of two support
-  monomials after a `q`-th power makes the powered permutation products non-injective.
-* `Set.exists_finset_coordinate_eq_mul_cover_of_det_support_collision`: the resulting cover by
-  at most `(n!)² q` coordinate-ratio loci.
+* {forward}`Matrix.not_injective_perm_prod_pow_of_det_support_collision`: a collision of two support
+  monomials after a $`q`-th power makes the powered permutation products non-injective.
+* {forward}`Set.exists_finset_coordinate_eq_mul_cover_of_det_support_collision`: the resulting cover
+  by at most $`(n!)^2 q` coordinate-ratio loci.
 -/
 
 public section

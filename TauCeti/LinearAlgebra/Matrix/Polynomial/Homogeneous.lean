@@ -11,49 +11,57 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.Matrix.MulVec.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous matrices of polynomials
 
-Let the basis vectors of the free `R[X]`-modules `n → R[X]` and `m → R[X]` carry degrees
-`gn j` and `gm i` in a torsion-free additive group `ι`, with `X` lowering degrees by a nonzero
-`d : ι`, so that `X ^ k` times the `i`-th basis vector has degree `gm i - k • d`. A matrix
-`M : Matrix m n R[X]` is homogeneous of degree zero for these gradings when every term `X ^ k` of
-an entry `M i j` satisfies `gm i - k • d = gn j`: it sends each `X ^ l e_j` to a sum of terms
-`X ^ (k + l) e_i` of the same degree. Gradings of Floer chain complexes over `𝔽₂[U]` are of this
-form, with `U` lowering the Maslov grading by two, and a shift of degree is absorbed into `gn`.
+Let the basis vectors of the free $`R[X]`-modules $`n \to R[X]` and $`m \to R[X]` carry degrees
+$`\operatorname{gn}(j)` and $`\operatorname{gm}(i)` in a torsion-free additive group $`\iota`, with
+$`X` lowering degrees by a nonzero $`d : \iota`, so that $`X^k` times the $`i`-th basis vector has
+degree $`gm i - k \cdot d`. A matrix $`M \in \operatorname{Matrix}(m, n, R[X])` is homogeneous of
+degree zero for these gradings when every term $`X^k` of an entry $`M(i, j)` satisfies
+$`gm i - k \cdot d = gn j`: it sends each $`X^l e_j` to a sum of terms $`X^{k + l} e_i` of the same
+degree. Gradings of Floer chain complexes over $`\mathbb{F}_2[U]` are of this form, with $`U`
+lowering the Maslov grading by two, and a shift of degree is absorbed into $`\operatorname{gn}`.
 
-Setting `X = 0` reduces such a matrix to the matrix of its constant coefficients. This file proves
+Setting $`X = 0` reduces such a matrix to the matrix of its constant coefficients. This file proves
 the graded Nakayama lemma for these matrices: a homogeneous matrix acts bijectively exactly when
 its reduction does
-(`Matrix.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective_of_coeff_ne_zero`).
+({forward}`Matrix.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective_of_coeff_ne_zero`).
 
-* **Square matrices.** In the Leibniz expansion of the determinant of a square homogeneous matrix,
-  the term of a permutation `σ` has exponents `k` with `k • d = ∑ i, (g (σ i) - g i) = 0`, so it
-  is a constant. Hence the determinant is the constant determinant of the reduction
-  (`Matrix.det_eq_C_det_map_constantCoeff_of_coeff_ne_zero`), and the matrix is invertible exactly
-  when its reduction is (`Matrix.isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero`).
-* **Rectangular matrices.** The reduction of `M` only joins basis vectors of equal degrees, so a
-  two-sided inverse of it does too, and its constant lift `N` makes `M * N` and `N * M` square
-  homogeneous matrices reducing to the identity. These are invertible, so `M` acts bijectively.
+* *Square matrices.* In the Leibniz expansion of the determinant of a square homogeneous matrix, the
+  term of a permutation $`\sigma` has exponents $`k` with
+  $`k \cdot d = \sum_i (g(\sigma(i)) - g(i)) = 0`, so it is a constant. Hence the determinant is the
+  constant determinant of the reduction
+  ({forward}`Matrix.det_eq_C_det_map_constantCoeff_of_coeff_ne_zero`), and the matrix is invertible
+  exactly when its reduction is
+  ({forward}`Matrix.isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero`).
+* *Rectangular matrices.* The reduction of $`M` only joins basis vectors of equal degrees, so a
+  two-sided inverse of it does too, and its constant lift $`N` makes $`M \cdot N` and $`N \cdot M`
+  square homogeneous matrices reducing to the identity. These are invertible, so $`M` acts
+  bijectively.
 
-Without the grading the statement fails: multiplication by `1 + X` on `R[X]` reduces to the
-identity but is not surjective. Over `R⟦X⟧` no grading is needed
-(`PowerSeries.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective`).
+Without the grading the statement fails: multiplication by $`1 + X` on $`R[X]` reduces to the
+identity but is not surjective. Over $`R[\![X]\!]` no grading is needed
+({name (scope := "TauCeti.RingTheory.PowerSeries.Matrix.Basic")}`PowerSeries.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective`).
 
 ## Main results
 
-* `Matrix.det_eq_C_det_map_constantCoeff_of_coeff_ne_zero`: a square homogeneous matrix has
+* {forward}`Matrix.det_eq_C_det_map_constantCoeff_of_coeff_ne_zero`: a square homogeneous matrix has
   constant determinant, the determinant of its reduction.
-* `Matrix.isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero`: a square homogeneous matrix is
-  invertible exactly when its reduction is.
-* `Matrix.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective_of_coeff_ne_zero`: a
+* {forward}`Matrix.isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero`: a square homogeneous
+  matrix is invertible exactly when its reduction is.
+* {forward}`Matrix.mulVec_bijective_iff_mulVec_map_constantCoeff_bijective_of_coeff_ne_zero`: a
   rectangular homogeneous matrix acts bijectively exactly when its reduction does.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
-  and Monographs 208, 2015, Appendix A (graded modules over `𝔽[U]` and Nakayama's lemma for them).
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
+  and Monographs 208, 2015, Appendix A (graded modules over $`\mathbb{F}[U]` and Nakayama's lemma
+  for them).
 -/
 
 public section
@@ -64,8 +72,8 @@ namespace Matrix
 
 variable {ι R : Type*} [AddCommGroup ι] [CommRing R] {d : ι}
 
-/-- The terms of a product of polynomials whose factors have terms `X ^ k` only with
-`k • d = w a` have exponents `k` with `k • d = ∑ a, w a`. -/
+/-- The terms of a product of polynomials whose factors have terms $`X^k` only with
+$`k \cdot d = w a` have exponents {lean}`k` with {lean}`k • d = ∑ a ∈ s, w a`. -/
 private theorem nsmul_eq_sum_of_coeff_prod_ne_zero {α : Type*} {s : Finset α} {p : α → R[X]}
     {w : α → ι} (hp : ∀ a ∈ s, ∀ k, (p a).coeff k ≠ 0 → k • d = w a) {k : ℕ}
     (hk : (∏ a ∈ s, p a).coeff k ≠ 0) : k • d = ∑ a ∈ s, w a := by
@@ -86,9 +94,9 @@ private theorem nsmul_eq_sum_of_coeff_prod_ne_zero {α : Type*} {s : Finset α} 
 
 variable [IsAddTorsionFree ι]
 
-/-- **A square homogeneous matrix of polynomials has constant determinant.** If every term `X ^ k`
-of an entry `M i j` satisfies `g i = g j + k • d`, with `d ≠ 0`, then the determinant of `M` is the
-constant determinant of its matrix of constant coefficients. -/
+/-- *A square homogeneous matrix of polynomials has constant determinant.* If every term $`X^k` of
+an entry $`M(i, j)` satisfies $`g i = g j + k \cdot d`, with $`d \ne 0`, then the determinant of
+{lean}`M` is the constant determinant of its matrix of constant coefficients. -/
 theorem det_eq_C_det_map_constantCoeff_of_coeff_ne_zero {n : Type*} [Fintype n] [DecidableEq n]
     (hd : d ≠ 0) (g : n → ι) {M : Matrix n n R[X]}
     (hM : ∀ i j k, (M i j).coeff k ≠ 0 → g i = g j + k • d) :
@@ -109,8 +117,8 @@ theorem det_eq_C_det_map_constantCoeff_of_coeff_ne_zero {n : Type*} [Fintype n] 
   rw [eq_C_of_natDegree_le_zero h0, ← constantCoeff_apply, RingHom.map_det,
     RingHom.mapMatrix_apply]
 
-/-- **A square homogeneous matrix of polynomials is invertible exactly when its matrix of constant
-coefficients is.** -/
+/-- *A square homogeneous matrix of polynomials is invertible exactly when its matrix of constant
+coefficients is.* -/
 theorem isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero {n : Type*} [Fintype n]
     [DecidableEq n] (hd : d ≠ 0) (g : n → ι) {M : Matrix n n R[X]}
     (hM : ∀ i j k, (M i j).coeff k ≠ 0 → g i = g j + k • d) :
@@ -118,10 +126,10 @@ theorem isUnit_iff_isUnit_map_constantCoeff_of_coeff_ne_zero {n : Type*} [Fintyp
   rw [isUnit_iff_isUnit_det, det_eq_C_det_map_constantCoeff_of_coeff_ne_zero hd g hM, isUnit_C,
     ← isUnit_iff_isUnit_det]
 
-/-- **Graded Nakayama lemma for matrices of polynomials.** Let `M` be a matrix of polynomials
-which is homogeneous: every term `X ^ k` of an entry `M i j` satisfies `gm i = gn j + k • d`, with
-`d ≠ 0`. Then `M` acts bijectively on vectors exactly when its matrix of constant coefficients
-does. -/
+/-- *Graded Nakayama lemma for matrices of polynomials.* Let {lean}`M` be a matrix of polynomials
+which is homogeneous: every term $`X^k` of an entry $`M(i, j)` satisfies $`gm i = gn j + k \cdot d`,
+with $`d \ne 0`. Then {lean}`M` acts bijectively on vectors exactly when its matrix of constant
+coefficients does. -/
 theorem mulVec_bijective_iff_mulVec_map_constantCoeff_bijective_of_coeff_ne_zero {m n : Type*}
     [Finite m] [Fintype n] (hd : d ≠ 0) (gm : m → ι) (gn : n → ι) {M : Matrix m n R[X]}
     (hM : ∀ i j k, (M i j).coeff k ≠ 0 → gm i = gn j + k • d) :

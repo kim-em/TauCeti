@@ -15,6 +15,8 @@ import Mathlib.Logic.Equiv.Fintype
 import TauCeti.LinearAlgebra.Basis.Exact
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Diagonalization of possibly singular matrices over a PID
 
@@ -22,16 +24,16 @@ Every square matrix over a principal ideal domain admits unimodular row and colu
 transformations to a diagonal matrix, including matrices with nontrivial kernel.
 No divisibility ordering or normalization of the diagonal entries is asserted.
 
-The construction uses Mathlib's `Submodule.smithNormalForm` on the image. Since the
+The construction uses Mathlib's {name}`Submodule.smithNormalForm` on the image. Since the
 image is free, its basis lifts along the matrix map; adjoining a basis of the kernel
 gives a basis of the source. A finite permutation aligns the lifted basis with the
 image's diagonal positions. Thus zero diagonal positions are retained, as required
 when computing fixed modules of integral automorphisms after scalar extension.
 
 The basis-level Smith form is due to Mathlib's finite-free PID development. The
-kernel/image basis assembly uses `Module.Basis.ofExactLift`. The matrix
-conversion uses `Module.Basis.toMatrix_eq_diagonal_iff`, change-of-basis identities and
-`Equiv.Perm.exists_extending_pair` to align the nonzero diagonal positions.
+kernel/image basis assembly uses {name}`Module.Basis.ofExactLift`. The matrix
+conversion uses {name}`Module.Basis.toMatrix_eq_diagonal_iff`, change-of-basis identities and
+{name}`Equiv.Perm.exists_extending_pair` to align the nonzero diagonal positions.
 -/
 
 public section

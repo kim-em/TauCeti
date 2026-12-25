@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Intertwiners of upper triangular matrices
 
@@ -20,9 +22,9 @@ public section
 
 namespace Matrix
 
-/-- Over a commutative semiring where nonzero factors can be cancelled, if upper triangular
-matrices `A` and `B` satisfy `A i i ≠ B j j` whenever `j < i`, then every intertwiner `P`
-satisfying `A * P = P * B` is upper triangular. -/
+/-- Over a commutative semiring where nonzero factors can be cancelled, if upper triangular matrices
+{lean}`A` and {lean}`B` satisfy {lean}`A i i ≠ B j j` whenever $`j < i`, then every intertwiner
+{lean}`P` satisfying $`A \cdot P = P \cdot B` is upper triangular. -/
 theorem IsUpperTriangular.isUpperTriangular_of_mul_eq_mul {ι R : Type*}
     [Fintype ι] [LinearOrder ι] [CommSemiring R] [IsRightCancelMulZero R] {A B P : Matrix ι ι R}
     (hA : A.IsUpperTriangular) (hB : B.IsUpperTriangular) (hP : A * P = P * B)

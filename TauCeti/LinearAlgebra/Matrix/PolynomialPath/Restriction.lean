@@ -8,14 +8,18 @@ module
 public import TauCeti.LinearAlgebra.Matrix.PolynomialPath.CompactPowers
 import TauCeti.LinearAlgebra.Matrix.Idempotent.CompactPowers
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants on invariant subspaces
 
-Let a polynomial matrix path `R` start at the identity. Suppose that `R t = a t * s t`,
-the powers of `a t` lie in a compact set, and `s t` commutes with `R t`.
-On a nonzero subspace invariant under `R`, let `s t` act by a positive scalar `r t`.
-Then `eventually_weight_ge_one` gives `1 ≤ r t` for all sufficiently large `t`.
+Let a polynomial matrix path $`R` start at the identity. Suppose that $`R(t) = a(t) \cdot s(t)`, the
+powers of $`a(t)` lie in a compact set, and $`s(t)` commutes with $`R(t)`. On a nonzero subspace
+invariant under $`R`, let $`s(t)` act by a positive scalar $`r(t)`. Then
+{forward (full := TauCeti.Polynomial.eventually_weight_ge_one)}`eventually_weight_ge_one` gives
+$`1 \le r t` for all sufficiently large $`t`.
 -/
 
 public section

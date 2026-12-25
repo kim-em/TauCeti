@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Swap
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate rotations in the special orthogonal group
@@ -18,14 +21,16 @@ interface for arguments with the standard representation of a special orthogonal
 
 ## Main declarations
 
-* `TauCeti.Matrix.SpecialOrthogonalGroup.coordinateRotation`: the signed coordinate transposition.
-* `TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn`: its square, negating two coordinates.
-* `TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn_mul_self`: a coordinate half-turn is an
-  involution.
+* {forward}`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateRotation`: the signed coordinate
+  transposition.
+* {forward}`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn`: its square, negating two
+  coordinates.
+* {forward}`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn_mul_self`: a coordinate
+  half-turn is an involution.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3.
 -/
 
 public section
@@ -39,9 +44,9 @@ variable {R : Type*} [CommRing R]
 
 attribute [local instance] starRingOfComm
 
-/-- The special orthogonal matrix which sends the `i`-th basis vector to the `j`-th basis
-vector, sends the `j`-th basis vector to the negative of the `i`-th basis vector, and fixes the
-remaining basis vectors. -/
+/-- The special orthogonal matrix which sends the {lean}`i`-th basis vector to the {lean}`j`-th
+basis vector, sends the {lean}`j`-th basis vector to the negative of the {lean}`i`-th basis vector,
+and fixes the remaining basis vectors. -/
 def coordinateRotation (i j : n) (hij : i ≠ j) : Matrix.specialOrthogonalGroup n R :=
   ⟨Matrix.swap R i j * Matrix.diagonal (Function.update 1 j (-1)), by
     rw [← coe_orthogonalDiagonalReflection, mem_specialOrthogonalGroup_iff, det_mul,
@@ -67,7 +72,7 @@ theorem coordinateRotation_mulVec (i j : n) (hij : i ≠ j) (w : n → R) (a : n
     Equiv.swap_apply_def, Pi.one_apply]
   grind
 
-/-- A coordinate rotation sends the `i`-th basis vector to the `j`-th basis vector. -/
+/-- A coordinate rotation sends the {lean}`i`-th basis vector to the {lean}`j`-th basis vector. -/
 @[simp]
 theorem coordinateRotation_col_left (i j : n) (hij : i ≠ j) :
     (coordinateRotation (R := R) i j hij : Matrix n n R).col i = Pi.single j 1 := by
@@ -75,8 +80,8 @@ theorem coordinateRotation_col_left (i j : n) (hij : i ≠ j) :
   rw [← Matrix.mulVec_single_one, coordinateRotation_mulVec]
   grind
 
-/-- A coordinate rotation sends the `j`-th basis vector to the negative of the `i`-th basis
-vector. -/
+/-- A coordinate rotation sends the {lean}`j`-th basis vector to the negative of the {lean}`i`-th
+basis vector. -/
 @[simp]
 theorem coordinateRotation_col_right (i j : n) (hij : i ≠ j) :
     (coordinateRotation (R := R) i j hij : Matrix n n R).col j = -Pi.single i 1 := by

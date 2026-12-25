@@ -10,6 +10,9 @@ import TauCeti.Algebra.Group.Hom.Defs
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Projectivization.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary unitary group acts transitively on isotropic points
@@ -25,23 +28,27 @@ The result concerns the transvection-generated subgroup itself, not just the ful
 group. It is a step towards generation and the use of the transvection subgroups in Iwasawa's
 criterion; it does not assert that the elementary group is the full special isometry group.
 
-Two nonorthogonal isotropic vectors in `U^⊥` are joined up to a scalar by a transvection fixing `U`
-(`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero`), two
-isotropic vectors in `U^⊥` paired nontrivially with an intermediate isotropic vector in `U^⊥` are
-joined by the product of two such elements — namely
-`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero_of_ne_zero`
-— and orthogonal vectors in `u^⊥` off `K ∙ u` are joined by constructing such an intermediate
-vector (`Matrix.exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_zero`), giving
-transitivity up to scalar (`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_smul`) and on
-isotropic points (`Matrix.isPretransitive_elementaryUnitaryGroup`).
-The transvection step follows the symplectic argument of
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transitivity`, in particular
-`TauCeti.GLSymplecticFin.coe_symplecticTransvection_sub_mulVec`.
+Two nonorthogonal isotropic vectors in $`U^\perp` are joined up to a scalar by a transvection fixing
+$`U`
+({forward}`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero`),
+two isotropic vectors in $`U^\perp` paired nontrivially with an intermediate isotropic vector in
+$`U^\perp` are joined by the product of two such elements — namely
+{forward}`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero_of_ne_zero`
+— and orthogonal vectors in $`u^\perp` off $`K \cdot u` are joined by constructing such an
+intermediate vector
+({forward}`Matrix.exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_zero`),
+giving transitivity up to scalar
+({forward}`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_smul`) and on isotropic points
+({forward}`Matrix.isPretransitive_elementaryUnitaryGroup`). The transvection step follows the
+symplectic argument of
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transitivity`, in
+particular
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transitivity")}`TauCeti.GLSymplecticFin.coe_symplecticTransvection_sub_mulVec`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11.
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11.
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -84,7 +91,7 @@ instance normal_elementaryUnitaryGroup : (Q.elementaryUnitaryGroup σ).Normal :=
   exact hle hx
 
 /-- Any unitary transvection along an isotropic vector (zero or nonzero) that belongs to
-`Q.specialIsometryGroup σ` lies in `Q.elementaryUnitaryGroup σ`. -/
+{lean}`Q.specialIsometryGroup σ` lies in {lean}`Q.elementaryUnitaryGroup σ`. -/
 theorem mk_mem_elementaryUnitaryGroup_of_coe_eq_unitaryTransvection {g : SpecialLinearGroup n K}
     (hg : g ∈ Q.specialIsometryGroup σ) {v : n → K} (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0) {a : K}
     (hga : (g : Matrix n n K) = Q.unitaryTransvection σ v a) :
@@ -95,8 +102,8 @@ theorem mk_mem_elementaryUnitaryGroup_of_coe_eq_unitaryTransvection {g : Special
     exact unitaryTransvectionSubgroup_le_elementaryUnitaryGroup ⟨_, hp⟩
       ((mem_unitaryTransvectionSubgroup_mk_iff hv0 hp).mpr ⟨a, hga⟩)
 
-/-- An admissible unitary transvection along an isotropic vector `v` gives an element of
-`Q.elementaryUnitaryGroup σ` with matrix `Q.unitaryTransvection σ v a`. -/
+/-- An admissible unitary transvection along an isotropic vector {lean}`v` gives an element of
+{lean}`Q.elementaryUnitaryGroup σ` with matrix {lean}`Q.unitaryTransvection σ v a`. -/
 theorem exists_mem_elementaryUnitaryGroup_coe_eq_unitaryTransvection
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) {v : n → K}
     (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0) {a : K} (ha : a + ε * σ a = 0) :
@@ -105,10 +112,10 @@ theorem exists_mem_elementaryUnitaryGroup_coe_eq_unitaryTransvection
   obtain ⟨g, hg, hga⟩ := exists_mem_specialIsometryGroup_coe_eq_unitaryTransvection hσ hQ hv ha
   exact ⟨⟨g, hg⟩, mk_mem_elementaryUnitaryGroup_of_coe_eq_unitaryTransvection hg hv hga, hga⟩
 
-/-- **A unitary transvection joins two isotropic vectors.** If `σ` is an involution, `Q` is
-`ε`-Hermitian, and `x` and `y` are isotropic with `h(y, x) ≠ 0` and `h(x, y) + h(y, x) = 0`, then
-the unitary transvection along `y - x` with parameter `h(y, x)⁻¹` lies in the elementary unitary
-group and sends `x` to `y`. -/
+/-- *A unitary transvection joins two isotropic vectors.* If {lean}`σ` is an involution, {lean}`Q`
+is {lean}`ε`-Hermitian, and {lean}`x` and {lean}`y` are isotropic with $`h(y, x) \ne 0` and
+$`h(x, y) + h(y, x) = 0`, then the unitary transvection along $`y - x` with parameter
+$`h(y, x)^{-1}` lies in the elementary unitary group and sends {lean}`x` to {lean}`y`. -/
 theorem exists_elementaryUnitaryGroup_coe_eq_unitaryTransvection_sub_and_mulVec_eq
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) {x y : n → K}
     (hx : (σ ∘ x) ⬝ᵥ (Q *ᵥ x) = 0) (hy : (σ ∘ y) ⬝ᵥ (Q *ᵥ y) = 0)
@@ -135,11 +142,11 @@ theorem exists_elementaryUnitaryGroup_coe_eq_unitaryTransvection_sub_and_mulVec_
   refine ⟨⟨t, ht⟩, hta, ?_⟩
   simp [hta, unitaryTransvection_mulVec, hx, ← hb, inv_mul_cancel₀ hyx]
 
-/-- **Connecting two non-orthogonal isotropic vectors while fixing an orthogonal set.** Let `σ` be
-an involution and let `Q` be an `ε`-Hermitian matrix. If some nonzero `d` satisfies
-`d + ε * σ d = 0` and `x, y` are isotropic vectors with `h(y, x) ≠ 0` that are orthogonal to every
-vector in `U`, then some element of `Q.elementaryUnitaryGroup σ` fixes every vector in `U` and
-sends `x` to a nonzero scalar multiple of `y`. -/
+/-- *Connecting two non-orthogonal isotropic vectors while fixing an orthogonal set.* Let {lean}`σ`
+be an involution and let {lean}`Q` be an {lean}`ε`-Hermitian matrix. If some nonzero $`d` satisfies
+$`d + \varepsilon \cdot \sigma(d) = 0` and $`x, y` are isotropic vectors with $`h(y, x) \ne 0` that
+are orthogonal to every vector in {lean}`U`, then some element of {lean}`Q.elementaryUnitaryGroup σ`
+fixes every vector in {lean}`U` and sends {lean}`x` to a nonzero scalar multiple of {lean}`y`. -/
 theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (hadm : ∃ d ≠ 0, d + ε * σ d = 0) {U : Set (n → K)} {x y : n → K}
@@ -175,11 +182,12 @@ theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_n
   simp [hga, unitaryTransvection_mulVec, (comp_dotProduct_mulVec_eq_zero_comm hσ hQ).mp (hxU u hu),
     (comp_dotProduct_mulVec_eq_zero_comm hσ hQ).mp (hyU u hu)]
 
-/-- **Connecting two isotropic vectors via an intermediate isotropic vector while fixing an
-orthogonal set.** Let `σ` be an involution and let `Q` be an `ε`-Hermitian matrix. If some nonzero
-`d` satisfies `d + ε * σ d = 0` and `x, z, y` are isotropic vectors orthogonal to every vector in
-`U` with `h(z, x) ≠ 0` and `h(y, z) ≠ 0`, then some element of `Q.elementaryUnitaryGroup σ` fixes
-every vector in `U` and sends `x` to a nonzero scalar multiple of `y`. -/
+/-- *Connecting two isotropic vectors via an intermediate isotropic vector while fixing an
+orthogonal set.* Let {lean}`σ` be an involution and let {lean}`Q` be an {lean}`ε`-Hermitian matrix.
+If some nonzero $`d` satisfies $`d + \varepsilon \cdot \sigma(d) = 0` and $`x, z, y` are isotropic
+vectors orthogonal to every vector in {lean}`U` with $`h(z, x) \ne 0` and $`h(y, z) \ne 0`, then
+some element of {lean}`Q.elementaryUnitaryGroup σ` fixes every vector in {lean}`U` and sends
+{lean}`x` to a nonzero scalar multiple of {lean}`y`. -/
 theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_ne_zero_of_ne_zero
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (hadm : ∃ d ≠ 0, d + ε * σ d = 0) {U : Set (n → K)} {x z y : n → K}
@@ -200,11 +208,12 @@ theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_n
     fun u hu ↦ by rw [coe_mul_specialIsometryGroup_mulVec, ht₁U u hu, ht₂U u hu],
     by rw [coe_mul_specialIsometryGroup_mulVec, ht₁x, mulVec_smul, ht₂z, smul_smul]⟩
 
-/-- **Connecting two isotropic vectors in `u^⊥` off `K ∙ u`.** Let `σ` be an involution, let `Q` be
-an invertible `ε`-Hermitian matrix, and suppose that the trace `t ↦ t + ε σ(t)` is onto the
-elements `s` with `σ(s) = ε s` and has a nonzero kernel element. If `x` and `y` are isotropic
-vectors outside `K ∙ u` with `h(u, x) = 0` and `h(u, y) = 0`, then an elementary unitary
-element fixes `u` and sends `x` to a nonzero multiple of `y`. -/
+/-- *Connecting two isotropic vectors in {lean}`u^⊥` off $`K \cdot u`.* Let {lean}`σ` be an
+involution, let {lean}`Q` be an invertible {lean}`ε`-Hermitian matrix, and suppose that the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+and has a nonzero kernel element. If {lean}`x` and {lean}`y` are isotropic vectors outside
+$`K \cdot u` with $`h(u, x) = 0` and $`h(u, y) = 0`, then an elementary unitary element fixes
+{lean}`u` and sends {lean}`x` to a nonzero multiple of {lean}`y`. -/
 theorem exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_zero
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)
@@ -243,11 +252,12 @@ theorem exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_ze
       hσ hQ hadm hx hz hy (Set.forall_mem_singleton.mpr hux) (Set.forall_mem_singleton.mpr huz)
       (Set.forall_mem_singleton.mpr huy) hzx hyz
 
-/-- **The elementary unitary group is transitive up to scalar on nonzero isotropic vectors.** Let
-`σ` be an involution, let `Q` be an invertible `ε`-Hermitian matrix, and suppose that the trace
-`t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s` and has a nonzero kernel element. For
-any nonzero isotropic vectors `x` and `y`, some element of `Q.elementaryUnitaryGroup σ` sends `x`
-to a nonzero scalar multiple of `y`. -/
+/-- *The elementary unitary group is transitive up to scalar on nonzero isotropic vectors.* Let
+{lean}`σ` be an involution, let {lean}`Q` be an invertible {lean}`ε`-Hermitian matrix, and suppose
+that the trace $`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with
+$`\sigma(s) = \varepsilon s` and has a nonzero kernel element. For any nonzero isotropic vectors
+{lean}`x` and {lean}`y`, some element of {lean}`Q.elementaryUnitaryGroup σ` sends {lean}`x` to a
+nonzero scalar multiple of {lean}`y`. -/
 theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_smul (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)

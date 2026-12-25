@@ -10,47 +10,50 @@ public import TauCeti.Analysis.Matrix.MulVecNorm
 import TauCeti.Algebra.Order.GroupWithZero.Pi
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Collatz–Wielandt bound and weighted row sums
 
-Let `A` be an entrywise nonnegative square matrix over a linearly ordered semifield and `v` a vector
-with strictly positive entries such that `A v ≤ r v`. The Collatz–Wielandt bound says that
-`t y ≤ A y` for a nonzero nonnegative vector `y` forces `t ≤ r`. Applied to the vector of norms of
-an eigenvector, it bounds the norm of every eigenvalue of a matrix `A` over a normed field whose
-entry norms are dominated by a real matrix `B` with `B v ≤ r v`.
+Let $`A` be an entrywise nonnegative square matrix over a linearly ordered semifield and $`v` a
+vector with strictly positive entries such that $`A v \le r v`. The Collatz–Wielandt bound says that
+$`t y \le A y` for a nonzero nonnegative vector $`y` forces $`t \le r`. Applied to the vector of
+norms of an eigenvector, it bounds the norm of every eigenvalue of a matrix $`A` over a normed field
+whose entry norms are dominated by a real matrix $`B` with $`B v \le r v`.
 
-With `B` the matrix of entry norms of `A`, this becomes a bound on the spectral radius by weighted
-row sums. If positive weights `w` satisfy `∑ j, ‖A i j‖ * w j ≤ r * w i` for every row, then the
-spectral radius of `A` over its base field is at most `ENNReal.ofReal r`; with a nonempty index type
-and `w = 1`, `r` can be the largest row sum `∑ j, ‖A i j‖`. Strict inequalities
-`∑ j, ‖A i j‖ * w j < w i` for nonnegative `w` imply that the spectral radius is less than `1`. On
-an empty index type these row hypotheses are vacuous, the spectral radius is zero, and
-`ENNReal.ofReal r` is also zero when `r` is negative.
+With $`B` the matrix of entry norms of $`A`, this becomes a bound on the spectral radius by weighted
+row sums. If positive weights $`w` satisfy $`\sum_j \|A_{ij}\| \, w_j \le r \, w_i` for every row,
+then the spectral radius of $`A` over its base field is at most {forward_lean}`ENNReal.ofReal r`;
+with a nonempty index type and $`w = 1`, $`r` can be the largest row sum $`\sum_j \|A_{ij}\|`.
+Strict inequalities $`\sum_j \|A_{ij}\| \, w_j < w_i` for nonnegative $`w` imply that the spectral
+radius is less than $`1`. On an empty index type these row hypotheses are vacuous, the spectral
+radius is zero, and {forward_lean}`ENNReal.ofReal r` is also zero when $`r` is negative.
 
-None of these statements assumes strict positivity of `A` or the existence of a Perron
+None of these statements assumes strict positivity of $`A` or the existence of a Perron
 eigenvector.
 
 ## Main results
 
-* `Matrix.le_of_smul_le_mulVec`: the Collatz–Wielandt bound against a positive vector.
-* `Matrix.norm_le_of_norm_le_of_mulVec_le_smul`: if a real matrix `B` dominates the entry norms of
-  `A` and `B v ≤ r v` for a strictly positive vector `v`, then every eigenvalue of `A` has norm at
-  most `r`.
-* `Matrix.norm_le_of_mulVec_le_smul`: if `A v ≤ r v` for a strictly positive vector `v` and an
-  entrywise nonnegative real matrix `A`, then every complex eigenvalue of `A` has modulus at most
-  `r`.
-* `Matrix.spectralRadius_le_ofReal_of_sum_norm_mul_le`: the spectral radius of `A` over its base
-  field is at most `ENNReal.ofReal r` when positive weights `w` satisfy
-  `∑ j, ‖A i j‖ * w j ≤ r * w i` for every row `i`.
-* `Matrix.spectralRadius_lt_one_of_sum_norm_mul_lt`: the spectral radius of `A` over its base field
-  is less than `1` when nonnegative weights `w` satisfy `∑ j, ‖A i j‖ * w j < w i` for every row
-  `i`.
+* {forward}`Matrix.le_of_smul_le_mulVec`: the Collatz–Wielandt bound against a positive vector.
+* {forward}`Matrix.norm_le_of_norm_le_of_mulVec_le_smul`: if a real matrix $`B` dominates the entry
+  norms of $`A` and $`B v \le r v` for a strictly positive vector $`v`, then every eigenvalue of
+  $`A` has norm at most $`r`.
+* {forward}`Matrix.norm_le_of_mulVec_le_smul`: if $`A v \le r v` for a strictly positive vector $`v`
+  and an entrywise nonnegative real matrix $`A`, then every complex eigenvalue of $`A` has modulus
+  at most $`r`.
+* {forward}`Matrix.spectralRadius_le_ofReal_of_sum_norm_mul_le`: the spectral radius of $`A` over
+  its base field is at most {forward_lean}`ENNReal.ofReal r` when positive weights $`w` satisfy
+  $`\sum_j \|A_{ij}\| \, w_j \le r \, w_i` for every row $`i`.
+* {forward}`Matrix.spectralRadius_lt_one_of_sum_norm_mul_lt`: the spectral radius of $`A` over its
+  base field is less than $`1` when nonnegative weights $`w` satisfy
+  $`\sum_j \|A_{ij}\| \, w_j < w_i` for every row $`i`.
 
 ## References
 
-* E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006), Chapter 1.
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* E. Seneta, _Non-negative Matrices and Markov Chains_, Springer (2006), Chapter 1.
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Section 8.1.
 -/
 
@@ -67,9 +70,9 @@ section OrderedSemifield
 variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] {A : Matrix n n K}
   {v y : n → K} {r t : K}
 
-/-- **Collatz–Wielandt bound.** Let `A` be entrywise nonnegative with `A v ≤ r v` for a vector `v`
-all of whose entries are strictly positive. If `t y ≤ A y` entrywise for some nonzero nonnegative
-vector `y`, then `t ≤ r`. -/
+/-- *Collatz–Wielandt bound.* Let {lean}`A` be entrywise nonnegative with $`A v \le r v` for a
+vector {lean}`v` all of whose entries are strictly positive. If $`t y \le A y` entrywise for some
+nonzero nonnegative vector {lean}`y`, then $`t \le r`. -/
 theorem le_of_smul_le_mulVec (hA : ∀ i j, 0 ≤ A i j) (hv : ∀ i, 0 < v i)
     (hAv : A *ᵥ v ≤ r • v) (hy : 0 ≤ y) (hy0 : y ≠ 0) (h : t • y ≤ A *ᵥ y) : t ≤ r := by
   obtain ⟨j, hj⟩ := Function.ne_iff.1 hy0
@@ -95,9 +98,9 @@ section Real
 
 variable {v : n → ℝ} {r : ℝ}
 
-/-- If a real matrix `B` dominates a matrix `A` over a normed field entrywise,
-`‖A i j‖ ≤ B i j`, and `B v ≤ r v` for a vector `v` with strictly positive entries, then `r`
-bounds the norm of every eigenvalue of `A`. -/
+/-- If a real matrix {lean}`B` dominates a matrix {lean}`A` over a normed field entrywise,
+$`\|A i j\| \le B i j`, and $`B v \le r v` for a vector {lean}`v` with strictly positive entries,
+then {lean}`r` bounds the norm of every eigenvalue of {lean}`A`. -/
 theorem norm_le_of_norm_le_of_mulVec_le_smul {𝕜 : Type*} [NormedField 𝕜] (A : Matrix n n 𝕜)
     {B : Matrix n n ℝ} (hAB : ∀ i j, ‖A i j‖ ≤ B i j) (hv : ∀ i, 0 < v i)
     (hBv : B *ᵥ v ≤ r • v) {μ : 𝕜} {z : n → 𝕜} (hz : z ≠ 0)
@@ -106,20 +109,22 @@ theorem norm_le_of_norm_le_of_mulVec_le_smul {𝕜 : Type*} [NormedField 𝕜] (
     (fun _ => norm_nonneg _) (fun h => hz (funext fun i => norm_eq_zero.1 (congrFun h i)))
     (norm_smul_le_mulVec_norm_of_norm_le hAB hAz)
 
-/-- If `A v ≤ r v` for a vector `v` with strictly positive entries and an entrywise nonnegative
-real matrix `A`, then `r` bounds the modulus of every complex eigenvalue. -/
+/-- If $`A v \le r v` for a vector {lean}`v` with strictly positive entries and an entrywise
+nonnegative real matrix {lean}`A`, then {lean}`r` bounds the modulus of every complex eigenvalue. -/
 theorem norm_le_of_mulVec_le_smul {A : Matrix n n ℝ} (hA : ∀ i j, 0 ≤ A i j)
     (hv : ∀ i, 0 < v i) (hAv : A *ᵥ v ≤ r • v) {μ : ℂ} {z : n → ℂ} (hz : z ≠ 0)
     (hAz : A.map (↑) *ᵥ z = μ • z) : ‖μ‖ ≤ r :=
   norm_le_of_norm_le_of_mulVec_le_smul _
     (fun i j => by rw [map_apply, Complex.norm_of_nonneg (hA i j)]) hv hAv hz hAz
 
-/-- **Weighted row-sum bound on the spectral radius.** If positive weights `w` satisfy
-`∑ j, ‖A i j‖ * w j ≤ r * w i` for every row `i` of a square matrix `A` over a normed field `𝕜`,
-then the spectral radius of `A` over `𝕜` is at most `ENNReal.ofReal r`. For a real matrix `A`, its
-full spectral radius is bounded by taking `𝕜 = ℂ` and `A.map (↑)`. For a nonempty index type and
-`w = 1`, `r` can be the largest row sum `∑ j, ‖A i j‖`. If the index type is empty, the row
-hypotheses hold vacuously and the spectral radius is zero. -/
+/-- *Weighted row-sum bound on the spectral radius.* If positive weights {lean}`w` satisfy
+$`\sum_j \|A_{ij}\| \, w_j \le r \, w_i` for every row $`i` of a square matrix {lean}`A` over a
+normed field {lean}`𝕜`, then the spectral radius of {lean}`A` over {lean}`𝕜` is at most
+{lean}`ENNReal.ofReal r`. For a real matrix {lean}`A`, its full spectral radius is bounded by taking
+$`\mathbb{k} = \mathbb{C}` and $`A` mapped entrywise by the coercion $`\mathbb{R} \to \mathbb{C}`
+via {name}`Matrix.map`. For a nonempty index type and $`w = 1`, {lean}`r` can be the largest row sum
+$`\sum_j \|A_{ij}\|`. If the index type is empty, the row hypotheses hold vacuously and the spectral
+radius is zero. -/
 theorem spectralRadius_le_ofReal_of_sum_norm_mul_le {𝕜 : Type*} [NormedField 𝕜]
     (A : Matrix n n 𝕜) {w : n → ℝ} (hw : ∀ i, 0 < w i)
     (h : ∀ i, ∑ j, ‖A i j‖ * w j ≤ r * w i) : spectralRadius 𝕜 A ≤ ENNReal.ofReal r := by
@@ -132,10 +137,11 @@ theorem spectralRadius_le_ofReal_of_sum_norm_mul_le {𝕜 : Type*} [NormedField 
     (fun i j => (map_apply ..).ge) hw (fun i => ?_) hz hAz
   simpa only [mulVec_apply_eq_sum, map_apply, Pi.smul_apply, smul_eq_mul] using h i
 
-/-- If nonnegative weights `w` satisfy the strict inequalities `∑ j, ‖A i j‖ * w j < w i` for every
-row `i` of a square matrix `A` over a normed field `𝕜`, then the spectral radius of `A` over `𝕜` is
-less than `1`. For a real matrix `A`, its full spectral radius is bounded by taking `𝕜 = ℂ` and
-`A.map (↑)`. -/
+/-- If nonnegative weights {lean}`w` satisfy the strict inequalities
+$`\sum_j \|A_{ij}\| \, w_j < w_i` for every row $`i` of a square matrix {lean}`A` over a normed
+field {lean}`𝕜`, then the spectral radius of {lean}`A` over {lean}`𝕜` is less than $`1`. For a real
+matrix {lean}`A`, its full spectral radius is bounded by taking $`\mathbb{k} = \mathbb{C}` and $`A`
+mapped entrywise by the coercion $`\mathbb{R} \to \mathbb{C}` via {name}`Matrix.map`. -/
 theorem spectralRadius_lt_one_of_sum_norm_mul_lt {𝕜 : Type*} [NormedField 𝕜]
     (A : Matrix n n 𝕜) {w : n → ℝ} (hw : ∀ i, 0 ≤ w i) (h : ∀ i, ∑ j, ‖A i j‖ * w j < w i) :
     spectralRadius 𝕜 A < 1 := by

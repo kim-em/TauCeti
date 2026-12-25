@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A basis of the orthogonal complement of a frame
 
-Let `A` be a stably finite semiring (for instance a commutative semiring) with a map `σ : A → A`
-(of any type `S`), and write `Mᴴ = (M.map σ)ᵀ`. Let `J` be a square matrix indexed by `ν` and `g`
-a square matrix such that `G = gᴴ J g` has a left inverse `H`. Split the columns of `g` along an
-equivalence `e : β ⊕ α ≃ ν` into a frame `n = g_{·, β}` and the rest, and put `k = g H_{·, α}` and
-`λ = (gᴴ J)_{α, ·}`. Then
+Let $`A` be a stably finite semiring (for instance a commutative semiring) with a map
+$`\sigma : A \to A` (of any type $`S`), and write $`M^{\mathsf{H}} = \sigma(M)^{\mathsf{T}}` (with
+$`\sigma` applied entrywise). Let $`J` be a square matrix indexed by $`\nu` and $`g` a square matrix
+such that $`G = g^{\mathsf{H}} J g` has a left inverse $`H`. Split the columns of $`g` along an
+equivalence $`e : \beta \oplus \alpha \simeq \nu` into a frame $`n = g_{\cdot, \beta}` and the rest,
+and put $`k = g H_{\cdot, \alpha}` and $`\lambda = (g^{\mathsf{H}} J)_{\alpha, \cdot}`. Then
 
-* `λ k = 1` (`Matrix.submatrix_mul_mul_submatrix_eq_one`) and `nᴴ J k = 0`
-  (`Matrix.transpose_map_submatrix_mul_mul_eq_zero`);
-* every matrix `F` with `nᴴ J F = 0` is `k (λ F)`, and every vector `u` with `nᴴ J u = 0` is
-  `k (λ u)` (`Matrix.eq_mul_of_mul_eq_zero`, `Matrix.eq_mulVec_of_mulVec_eq_zero`), so the
-  columns of `k` are a basis of the `J`-orthogonal complement of the columns of `n`.
+* $`\lambda k = 1` ({forward}`Matrix.submatrix_mul_mul_submatrix_eq_one`) and
+  $`n^{\mathsf{H}} J k = 0` ({forward}`Matrix.transpose_map_submatrix_mul_mul_eq_zero`);
+* every matrix $`F` with $`n^{\mathsf{H}} J F = 0` is $`k (\lambda F)`, and every vector $`u` with
+  $`n^{\mathsf{H}} J u = 0` is $`k (\lambda u)` ({forward}`Matrix.eq_mul_of_mul_eq_zero`,
+  {forward}`Matrix.eq_mulVec_of_mulVec_eq_zero`), so the columns of $`k` are a basis of the
+  $`J`-orthogonal complement of the columns of $`n`.
 
-Jacobi's identity between the Gram determinants of `n` and of `k` is in
-`TauCeti/LinearAlgebra/Matrix/Determinant/OrthogonalComplement.lean`.
+Jacobi's identity between the Gram determinants of $`n` and of $`k` is in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Determinant.OrthogonalComplement`.
 
 ## Main results
 
-* `Matrix.submatrix_mul_mul_submatrix_eq_one`, `Matrix.transpose_map_submatrix_mul_mul_eq_zero`:
-  `λ k = 1` and `nᴴ J k = 0`.
-* `Matrix.eq_mul_of_mul_eq_zero`, `Matrix.eq_mulVec_of_mulVec_eq_zero`: the columns of `k` span
-  the `J`-orthogonal complement of `n`.
+* {forward}`Matrix.submatrix_mul_mul_submatrix_eq_one`,
+  {forward}`Matrix.transpose_map_submatrix_mul_mul_eq_zero`: $`\lambda k = 1` and
+  $`n^{\mathsf{H}} J k = 0`.
+* {forward}`Matrix.eq_mul_of_mul_eq_zero`, {forward}`Matrix.eq_mulVec_of_mulVec_eq_zero`: the
+  columns of $`k` span the $`J`-orthogonal complement of $`n`.
 -/
 
 public section
@@ -41,13 +47,15 @@ namespace Matrix
 variable {A : Type*} [Semiring A] [IsStablyFiniteRing A] {S : Type*} [FunLike S A A] {σ : S}
   {ν β α γ : Type*} [Fintype ν] [DecidableEq ν] {J g H : Matrix ν ν A}
 
-/-- `H * G = 1` for `G = gᴴ J g` makes `g` invertible, with inverse `H gᴴ J`. -/
+/-- $`H \cdot G = 1` for $`G = g^{\mathsf{H}} J g` makes {lean}`g` invertible, with inverse
+$`H g^{\mathsf{H}} J`. -/
 private theorem mul_mul_eq_one (hH : H * ((g.map σ)ᵀ * J * g) = 1) :
     g * (H * ((g.map σ)ᵀ * J)) = 1 :=
   mul_eq_one_comm.1 (by rw [Matrix.mul_assoc, hH])
 
-/-- With `G = gᴴ J g`, `H * G = 1` and a splitting `e : β ⊕ α ≃ ν`, the matrix
-`λ = (gᴴ J)_{α, ·}` is a left inverse of `k = g H_{·, α}`. -/
+/-- With $`G = g^{\mathsf{H}} J g`, $`H \cdot G = 1` and a splitting
+$`e : \beta \oplus \alpha \simeq \nu`, the matrix $`\lambda = (g^{\mathsf{H}} J)_{\alpha, \cdot}` is
+a left inverse of $`k = g H_{\cdot, \alpha}`. -/
 theorem submatrix_mul_mul_submatrix_eq_one [DecidableEq α] (hH : H * ((g.map σ)ᵀ * J * g) = 1)
     (e : β ⊕ α ≃ ν) :
     ((g.map σ)ᵀ * J).submatrix (e ∘ Sum.inr) id * (g * H.submatrix id (e ∘ Sum.inr)) = 1 := by
@@ -59,8 +67,9 @@ theorem submatrix_mul_mul_submatrix_eq_one [DecidableEq α] (hH : H * ((g.map σ
   rw [← Matrix.mul_assoc]
   exact mul_eq_one_comm.1 hH
 
-/-- With `G = gᴴ J g` and `H * G = 1`, let `n = g_{·, β}` and `k = g H_{·, α}` for a splitting
-`e : β ⊕ α ≃ ν`. The columns of `k` are `J`-orthogonal to those of `n`: `nᴴ J k = 0`. -/
+/-- With $`G = g^{\mathsf{H}} J g` and $`H \cdot G = 1`, let $`n = g_{\cdot, \beta}` and
+$`k = g H_{\cdot, \alpha}` for a splitting $`e : \beta \oplus \alpha \simeq \nu`. The columns of
+$`k` are {lean}`J`-orthogonal to those of $`n`: $`n^{\mathsf{H}} J k = 0`. -/
 theorem transpose_map_submatrix_mul_mul_eq_zero (hH : H * ((g.map σ)ᵀ * J * g) = 1)
     (e : β ⊕ α ≃ ν) :
     ((g.submatrix id (e ∘ Sum.inl)).map σ)ᵀ * J * (g * H.submatrix id (e ∘ Sum.inr)) = 0 := by
@@ -71,8 +80,10 @@ theorem transpose_map_submatrix_mul_mul_eq_zero (hH : H * ((g.map σ)ᵀ * J * g
     transpose_map_submatrix_mul_mul_submatrix, ← Matrix.mul_assoc, mul_eq_one_comm.1 hH]
   exact Matrix.ext fun _ _ ↦ one_apply_ne fun h ↦ Sum.inl_ne_inr (e.injective h)
 
-/-- With `G = gᴴ J g` and `H * G = 1`, let `n = g_{·, β}` and `k = g H_{·, α}` for a splitting
-`e : β ⊕ α ≃ ν`. Every vector `u` with `nᴴ J u = 0` is `k (λ u)` for `λ = (gᴴ J)_{α, ·}`. -/
+/-- With $`G = g^{\mathsf{H}} J g` and $`H \cdot G = 1`, let $`n = g_{\cdot, \beta}` and
+$`k = g H_{\cdot, \alpha}` for a splitting $`e : \beta \oplus \alpha \simeq \nu`. Every vector
+{lean}`u` with $`n^{\mathsf{H}} J u = 0` is $`k (\lambda u)` for
+$`\lambda = (g^{\mathsf{H}} J)_{\alpha, \cdot}`. -/
 theorem eq_mulVec_of_mulVec_eq_zero [Fintype α] (hH : H * ((g.map σ)ᵀ * J * g) = 1)
     (e : β ⊕ α ≃ ν) {u : ν → A}
     (hu : (((g.submatrix id (e ∘ Sum.inl)).map σ)ᵀ * J) *ᵥ u = 0) :
@@ -85,9 +96,11 @@ theorem eq_mulVec_of_mulVec_eq_zero [Fintype α] (hH : H * ((g.map σ)ᵀ * J * 
       rw [mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, mul_mul_eq_one hH, one_mulVec]
     _ = _ := by rw [mulVec_eq_mulVec_comp_of_comp_eq_zero e hx, mulVec_mulVec]
 
-/-- With `G = gᴴ J g` and `H * G = 1`, let `n = g_{·, β}` and `k = g H_{·, α}` for a splitting
-`e : β ⊕ α ≃ ν`. Every matrix `F` with `nᴴ J F = 0` is `k (λ F)` for `λ = (gᴴ J)_{α, ·}`: this is
-`Matrix.eq_mulVec_of_mulVec_eq_zero` for each column of `F`. -/
+/-- With $`G = g^{\mathsf{H}} J g` and $`H \cdot G = 1`, let $`n = g_{\cdot, \beta}` and
+$`k = g H_{\cdot, \alpha}` for a splitting $`e : \beta \oplus \alpha \simeq \nu`. Every matrix
+{lean}`F` with $`n^{\mathsf{H}} J F = 0` is $`k (\lambda F)` for
+$`\lambda = (g^{\mathsf{H}} J)_{\alpha, \cdot}`: this is {name}`Matrix.eq_mulVec_of_mulVec_eq_zero`
+for each column of {lean}`F`. -/
 theorem eq_mul_of_mul_eq_zero [Fintype α] {F : Matrix ν γ A} (hH : H * ((g.map σ)ᵀ * J * g) = 1)
     (e : β ⊕ α ≃ ν) (hF : ((g.submatrix id (e ∘ Sum.inl)).map σ)ᵀ * J * F = 0) :
     F = (g * H.submatrix id (e ∘ Sum.inr)) * ((g.map σ)ᵀ * J * F).submatrix (e ∘ Sum.inr) id := by

@@ -14,6 +14,9 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.Kronecker.MulLeftMulRight
 public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Basic
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sylvester determinant and a normalized solution
@@ -24,8 +27,8 @@ change of basis up to conjugation, including at a singular operator.
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*, Ann. of
-  Math. **160** (2004), Lemmas 3.2–3.4.
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_, Ann. of
+  Math. *160* (2004), Lemmas 3.2–3.4.
 -/
 
 public section
@@ -36,7 +39,8 @@ open scoped Kronecker
 section CommRing
 variable {R n : Type*} [CommRing R] [DecidableEq n]
 
-/-- The matrix of `A ↦ Y * A - A * X` on `n × n` matrices, indexed by `n × n`. -/
+/-- The matrix of $`A \mapsto Y \cdot A - A \cdot X` on $`n \times n` matrices, indexed by
+$`n \times n`. -/
 def sylvesterOpMatrix (Y X : Matrix n n R) : Matrix (n × n) (n × n) R :=
   Y ⊗ₖ 1 - 1 ⊗ₖ Xᵀ
 
@@ -46,21 +50,22 @@ theorem sylvesterOpMatrix_def (Y X : Matrix n n R) :
 
 variable [Fintype n]
 
-/-- `sylvesterOpMatrix Y X` acts on the vectorized transpose `vec Aᵀ` as the Sylvester operator
-`A ↦ Y * A - A * X`. -/
+/-- {lean}`sylvesterOpMatrix Y X` acts on the vectorized transpose {lean}`vec Aᵀ` as the Sylvester
+operator $`A \mapsto Y \cdot A - A \cdot X`. -/
 theorem sylvesterOpMatrix_mulVec (Y X A : Matrix n n R) :
     sylvesterOpMatrix Y X *ᵥ vec Aᵀ = vec (Y * A - A * X)ᵀ := by
   rw [sylvesterOpMatrix, sub_mulVec, kronecker_mulVec_vec, kronecker_mulVec_vec]
   simp [transpose_mul]
 
-/-- The determinant of the Sylvester operator `A ↦ Y * A - A * X`. -/
+/-- The determinant of the Sylvester operator $`A \mapsto Y \cdot A - A \cdot X`. -/
 def sylvesterDet (Y X : Matrix n n R) : R := (sylvesterOpMatrix Y X).det
 
-/-- The Sylvester determinant is the determinant of `sylvesterOpMatrix`. -/
+/-- The Sylvester determinant is the determinant of {name}`sylvesterOpMatrix`. -/
 theorem sylvesterDet_def (Y X : Matrix n n R) :
     sylvesterDet Y X = (sylvesterOpMatrix Y X).det := (rfl)
 
-/-- The adjugate solution to `Y * Λ - Λ * X = sylvesterDet Y X • 1`. -/
+/-- The adjugate solution to
+$`Y \cdot \Lambda - \Lambda \cdot X = \operatorname{sylvesterDet}(Y, X) \cdot 1`. -/
 def sylvesterAdj (Y X : Matrix n n R) : Matrix n n R :=
   of (Function.curry (cramer (sylvesterOpMatrix Y X) (Function.uncurry (1 : Matrix n n R))))
 
@@ -81,19 +86,19 @@ open Matrix
 
 variable {R S n : Type*} [CommRing R] [CommRing S] [DecidableEq n]
 
-/-- Mapping entries by a ring homomorphism commutes with forming `sylvesterOpMatrix`. -/
+/-- Mapping entries by a ring homomorphism commutes with forming {name}`sylvesterOpMatrix`. -/
 @[simp] theorem map_sylvesterOpMatrix (f : R →+* S) (Y X : Matrix n n R) :
     (sylvesterOpMatrix Y X).map f = sylvesterOpMatrix (Y.map f) (X.map f) := by
   ext ⟨i, j⟩ ⟨k, l⟩; simp [sylvesterOpMatrix_def, Matrix.one_apply, apply_ite f]
 
 variable [Fintype n]
 
-/-- Ring homomorphisms commute with `sylvesterDet`. -/
+/-- Ring homomorphisms commute with {name}`sylvesterDet`. -/
 @[simp] theorem map_sylvesterDet (f : R →+* S) (Y X : Matrix n n R) :
     f (sylvesterDet Y X) = sylvesterDet (Y.map f) (X.map f) := by
   simp only [sylvesterDet_def, map_det, mapMatrix_apply, map_sylvesterOpMatrix]
 
-/-- Ring homomorphisms commute with `sylvesterAdj`. -/
+/-- Ring homomorphisms commute with {name}`sylvesterAdj`. -/
 @[simp] theorem map_sylvesterAdj (f : R →+* S) (Y X : Matrix n n R) :
     (sylvesterAdj Y X).map f = sylvesterAdj (Y.map f) (X.map f) := by
   ext i j
@@ -110,7 +115,7 @@ open scoped Kronecker
 section CommRing
 variable {R n : Type*} [CommRing R] [DecidableEq n] [Fintype n]
 
-/-- `Y * sylvesterAdj Y X - sylvesterAdj Y X * X = sylvesterDet Y X • 1`. -/
+/-- {lean}`Y * sylvesterAdj Y X - sylvesterAdj Y X * X = sylvesterDet Y X • 1`. -/
 theorem mul_sylvesterAdj_sub_sylvesterAdj_mul (Y X : Matrix n n R) :
     Y * sylvesterAdj Y X - sylvesterAdj Y X * X = sylvesterDet Y X • 1 := by
   apply transpose_injective; rw [← vec_inj, ← sylvesterOpMatrix_mulVec]
@@ -157,8 +162,8 @@ theorem isUnit_sylvesterDet_of_isCoprime {X Y : Matrix n n R}
   (isUnit_sylvesterDet_iff_isUnit_mulLeft_sub_mulRight Y X).2
     (isUnit_mulLeft_sub_mulRight_of_isCoprime h)
 
-/-- Swapping the two arguments of `sylvesterDet` multiplies the determinant by
-`(-1) ^ Fintype.card (n × n)`. -/
+/-- Swapping the two arguments of {name}`sylvesterDet` multiplies the determinant by
+{lean}`(-1) ^ Fintype.card (n × n)`. -/
 theorem sylvesterDet_eq_neg_one_pow_mul (X Y : Matrix n n R) :
     sylvesterDet X Y = (-1) ^ Fintype.card (n × n) * sylvesterDet Y X := by
   have hmat : sylvesterOpMatrix X Y =
@@ -197,14 +202,15 @@ theorem sylvesterDet_ne_zero_iff_bijective_sylvesterMap (Y X : Matrix n n K) :
   rw [← isUnit_iff_ne_zero, isUnit_sylvesterDet_iff_isUnit_mulLeft_sub_mulRight,
     Module.End.isUnit_iff]
 
-/-- The rational candidate `Λ = (sylvesterDet Y X)⁻¹ • sylvesterAdj Y X` for `Y * Λ - Λ * X = 1`.
-When `sylvesterDet Y X ≠ 0`, it solves `Y * Λ - Λ * X = 1` (`sylvesterSol_spec`),
-uniquely by `eq_sylvesterSol_of_mul_sub_mul_eq`. When
-`sylvesterDet Y X = 0`, the totalized formula evaluates to `0`. -/
+/-- The rational candidate $`\Lambda` = {lean}`(sylvesterDet Y X)⁻¹ • sylvesterAdj Y X` for
+$`Y \cdot \Lambda - \Lambda \cdot X = 1`. When {lean}`sylvesterDet Y X ≠ 0`, it solves
+$`Y \cdot \Lambda - \Lambda \cdot X = 1` ({forward}`sylvesterSol_spec`), uniquely by
+{forward}`eq_sylvesterSol_of_mul_sub_mul_eq`. When {lean}`sylvesterDet Y X = 0`, the totalized
+formula evaluates to $`0`. -/
 noncomputable def sylvesterSol (Y X : Matrix n n K) : Matrix n n K :=
   (sylvesterDet Y X)⁻¹ • sylvesterAdj Y X
 
-/-- Unfolding lemma for `sylvesterSol`. -/
+/-- Unfolding lemma for {name}`sylvesterSol`. -/
 theorem sylvesterSol_def (Y X : Matrix n n K) :
     sylvesterSol Y X = (sylvesterDet Y X)⁻¹ • sylvesterAdj Y X := by rfl
 
@@ -214,18 +220,21 @@ theorem sylvesterSol_eq_zero_of_sylvesterDet_eq_zero {Y X : Matrix n n K}
     sylvesterSol Y X = 0 := by
   simp [sylvesterSol_def, h]
 
-/-- When `sylvesterDet Y X ≠ 0`, `sylvesterSol Y X` solves `Y * Λ - Λ * X = 1`. -/
+/-- When {lean}`sylvesterDet Y X ≠ 0`, {lean}`sylvesterSol Y X` solves
+$`Y \cdot \Lambda - \Lambda \cdot X = 1`. -/
 theorem sylvesterSol_spec {Y X : Matrix n n K} (h : sylvesterDet Y X ≠ 0) :
     Y * sylvesterSol Y X - sylvesterSol Y X * X = 1 := by
   simp only [sylvesterSol, mul_smul_comm, smul_mul_assoc, ← smul_sub,
     mul_sylvesterAdj_sub_sylvesterAdj_mul, smul_smul, inv_mul_cancel₀ h, one_smul]
 
-/-- Uniqueness of the solution to `Y * Λ - Λ * X = 1` when `sylvesterDet Y X ≠ 0`. -/
+/-- Uniqueness of the solution to $`Y \cdot \Lambda - \Lambda \cdot X = 1` when
+{lean}`sylvesterDet Y X ≠ 0`. -/
 theorem eq_sylvesterSol_of_mul_sub_mul_eq {Y X Λ : Matrix n n K} (h : sylvesterDet Y X ≠ 0)
     (hΛ : Y * Λ - Λ * X = 1) : Λ = sylvesterSol Y X :=
   ((sylvesterDet_ne_zero_iff_bijective_sylvesterMap Y X).mp h).1 (by simp [hΛ, sylvesterSol_spec h])
 
-/-- Formula for `(sylvesterSol Y X)⁻¹` in terms of `sylvesterDet Y X` and `sylvesterAdj Y X`. -/
+/-- Formula for {lean}`(sylvesterSol Y X)⁻¹` in terms of {lean}`sylvesterDet Y X` and
+{lean}`sylvesterAdj Y X`. -/
 theorem inv_sylvesterSol (Y X : Matrix n n K) :
     (sylvesterSol Y X)⁻¹ = (sylvesterDet Y X * (sylvesterAdj Y X).det⁻¹) •
       (sylvesterAdj Y X).adjugate := by

@@ -8,24 +8,30 @@ module
 public import Mathlib.Data.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.RealRotation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block matrices of signs and plane rotations
 
-The real normal form of an orthogonal matrix is block diagonal, with `1 × 1` blocks `±1` and
-`2 × 2` rotation blocks `!![cos θ, -sin θ; sin θ, cos θ]`. This file defines that block matrix,
-with arbitrary real diagonal entries, and computes its Gram matrix and determinant.
+The real normal form of an orthogonal matrix is block diagonal, with $`1 \times 1` blocks $`\pm1`
+and $`2 \times 2` rotation blocks
+$`\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}`. This file
+defines that block matrix, with arbitrary real diagonal entries, and computes its Gram matrix and
+determinant.
 
 ## Main definitions
 
-* `TauCeti.diagonalRotationBlockMatrix ε θ`: the block matrix with diagonal entries `ε j` and
-  `2 × 2` rotation blocks `Matrix.SpecialOrthogonalGroup.planeRotation (θ k)`.
+* {forward}`TauCeti.diagonalRotationBlockMatrix` applied to ε and θ: the block matrix with diagonal
+  entries $`\varepsilon j` and $`2 \times 2` rotation blocks
+  {name}`Matrix.SpecialOrthogonalGroup.planeRotation` applied to θ k.
 
 ## Main results
 
-* `TauCeti.diagonalRotationBlockMatrix_mem_orthogonalGroup_iff`: the block matrix is orthogonal
-  exactly when every `ε j` is `±1`.
-* `TauCeti.det_diagonalRotationBlockMatrix`: its determinant is `∏ j, ε j`.
+* {forward}`TauCeti.diagonalRotationBlockMatrix_mem_orthogonalGroup_iff`: the block matrix is
+  orthogonal exactly when every $`\varepsilon j` is $`\pm1`.
+* {forward}`TauCeti.det_diagonalRotationBlockMatrix`: its determinant is $`\prod_j \varepsilon(j)`.
 -/
 
 public section
@@ -36,11 +42,13 @@ namespace TauCeti
 
 variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
 
-/-- The block matrix with the diagonal entries `ε j` on the first summand of the index, and, for
-each `k`, the rotation block `planeRotation (θ k) = !![cos (θ k), -sin (θ k); sin (θ k), cos (θ k)]`
-on the coordinates `(0, k)` and `(1, k)`. It is orthogonal exactly when every `ε j` is `±1`
-(`TauCeti.diagonalRotationBlockMatrix_mem_orthogonalGroup_iff`). With every `ε j = ±1` and every
-angle `θ k ∈ (0, π)`, it has the shape of the real normal form of an orthogonal matrix. -/
+/-- The block matrix with the diagonal entries $`\varepsilon j` on the first summand of the index,
+and, for each $`k`, the rotation block
+{lean}`∀ k, (planeRotation (θ k) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos (θ k), -Real.sin (θ k); Real.sin (θ k), Real.cos (θ k)]`
+on the coordinates $`(0, k)` and $`(1, k)`. It is orthogonal exactly when every $`\varepsilon j` is
+$`\pm1` ({forward}`TauCeti.diagonalRotationBlockMatrix_mem_orthogonalGroup_iff`). With every
+$`\varepsilon j = \pm1` and every angle $`\theta k \in (0, \pi)`, it has the shape of the real
+normal form of an orthogonal matrix. -/
 noncomputable def diagonalRotationBlockMatrix (ε : ι → ℝ) (θ : κ → ℝ) :
     Matrix (ι ⊕ Fin 2 × κ) (ι ⊕ Fin 2 × κ) ℝ :=
   fromBlocks (diagonal ε) 0 0
@@ -48,8 +56,9 @@ noncomputable def diagonalRotationBlockMatrix (ε : ι → ℝ) (θ : κ → ℝ
 
 variable (ε : ι → ℝ) (θ : κ → ℝ)
 
-/-- The block form of `diagonalRotationBlockMatrix ε θ`: the diagonal matrix of the `ε j` and the
-block diagonal matrix of the rotation blocks `planeRotation (θ k)`. -/
+/-- The block form of {lean}`diagonalRotationBlockMatrix ε θ`: the diagonal matrix of the
+$`\varepsilon j` and the block diagonal matrix of the rotation blocks
+$`\operatorname{planeRotation}(\theta(k))`. -/
 theorem diagonalRotationBlockMatrix_def :
     diagonalRotationBlockMatrix ε θ =
       fromBlocks (diagonal ε) 0 0
@@ -77,8 +86,8 @@ theorem diagonalRotationBlockMatrix_apply_inr_inr (k l : Fin 2 × κ) :
       blockDiagonal (fun k ↦ (planeRotation (θ k) : Matrix (Fin 2) (Fin 2) ℝ)) k l := by
   simp only [diagonalRotationBlockMatrix, fromBlocks_apply₂₂]
 
-/-- The Gram matrix of the columns of `diagonalRotationBlockMatrix ε θ`: the rotation blocks are
-orthogonal, so only the squares of the diagonal entries `ε j` remain. -/
+/-- The Gram matrix of the columns of {lean}`diagonalRotationBlockMatrix ε θ`: the rotation blocks
+are orthogonal, so only the squares of the diagonal entries $`\varepsilon j` remain. -/
 theorem diagonalRotationBlockMatrix_transpose_mul_self [Fintype ι] [Fintype κ] :
     (diagonalRotationBlockMatrix ε θ)ᵀ * diagonalRotationBlockMatrix ε θ =
       fromBlocks (diagonal fun j ↦ ε j * ε j) 0 0 1 := by
@@ -90,8 +99,8 @@ theorem diagonalRotationBlockMatrix_transpose_mul_self [Fintype ι] [Fintype κ]
     transpose_zero, Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
   exact congrArg (fromBlocks _ 0 0) blockDiagonal_one
 
-/-- The block matrix `diagonalRotationBlockMatrix ε θ` is orthogonal exactly when every diagonal
-entry `ε j` is `1` or `-1`. -/
+/-- The block matrix {lean}`diagonalRotationBlockMatrix ε θ` is orthogonal exactly when every
+diagonal entry $`\varepsilon j` is $`1` or $`-1`. -/
 theorem diagonalRotationBlockMatrix_mem_orthogonalGroup_iff [Fintype ι] [Fintype κ] :
     diagonalRotationBlockMatrix ε θ ∈ orthogonalGroup (ι ⊕ Fin 2 × κ) ℝ ↔
       ∀ j, ε j = 1 ∨ ε j = -1 := by
@@ -99,8 +108,8 @@ theorem diagonalRotationBlockMatrix_mem_orthogonalGroup_iff [Fintype ι] [Fintyp
     fromBlocks_inj]
   simp only [and_true, ← diagonal_one, diagonal_eq_diagonal_iff, ← mul_self_eq_one_iff]
 
-/-- The determinant of `diagonalRotationBlockMatrix ε θ` is the product of its diagonal entries
-`ε j`: every rotation block has determinant `1`. -/
+/-- The determinant of {lean}`diagonalRotationBlockMatrix ε θ` is the product of its diagonal
+entries $`\varepsilon j`: every rotation block has determinant $`1`. -/
 theorem det_diagonalRotationBlockMatrix [Fintype ι] [Fintype κ] :
     (diagonalRotationBlockMatrix ε θ).det = ∏ j, ε j := by
   have hdet (t : ℝ) : (planeRotation t : Matrix (Fin 2) (Fin 2) ℝ).det = 1 :=

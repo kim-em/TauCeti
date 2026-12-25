@@ -7,17 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict Cauchy-Schwarz inequality for a positive definite matrix
 
-Mathlib's `Matrix.PosDef.star_dotProduct_mulVec_mul_le` is the Cauchy-Schwarz inequality
-`star (x* A y) * (x* A y) ≤ (x* A x) * (y* A y)` for a positive definite matrix `A`. This file
-proves that the inequality is strict when `x` and `y` are linearly independent.
+Mathlib's {name}`Matrix.PosDef.star_dotProduct_mulVec_mul_le` is the Cauchy-Schwarz inequality
+$`\operatorname{star}(x^*(A, y)) \cdot (x^*(A, y)) \le (x^*(A, x)) \cdot (y^*(A, y))` for a positive
+definite matrix $`A`. This file proves that the inequality is strict when $`x` and $`y` are linearly
+independent.
 
 ## Main statements
 
-* `Matrix.PosDef.star_dotProduct_mulVec_mul_lt`: the strict Cauchy-Schwarz inequality for
+* {forward}`Matrix.PosDef.star_dotProduct_mulVec_mul_lt`: the strict Cauchy-Schwarz inequality for
   linearly independent vectors.
 -/
 
@@ -28,8 +32,9 @@ namespace Matrix.PosDef
 variable {n R : Type*} [Fintype n] [CommRing R] [PartialOrder R] [StarRing R]
   [IsOrderedAddMonoid R] [PosMulReflectLT R] [Nontrivial R]
 
-/-- The **strict Cauchy-Schwarz inequality** for a positive definite matrix: for linearly
-independent `x` and `y`, `star (x* A y) * (x* A y) < (x* A x) * (y* A y)`. -/
+/-- The *strict Cauchy-Schwarz inequality* for a positive definite matrix: for linearly independent
+{lean}`x` and {lean}`y`,
+$`\operatorname{star}(x^*(A, y)) \cdot (x^*(A, y)) < (x^*(A, x)) \cdot (y^*(A, y))`. -/
 theorem star_dotProduct_mulVec_mul_lt {A : Matrix n n R} (hA : A.PosDef) {x y : n → R}
     (hxy : LinearIndependent R ![x, y]) :
     star (star x ⬝ᵥ A *ᵥ y) * (star x ⬝ᵥ A *ᵥ y) <

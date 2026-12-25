@@ -9,93 +9,127 @@ public import TauCeti.Data.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary groups of an orthogonal sum of forms
 
-The orthogonal sum of sesquilinear forms with Gram matrices `A` (on `m`) and `D` (on `n`) is the
-form on `m ⊕ n` with the block-diagonal Gram matrix `fromBlocks A 0 0 D`; for diagonal forms it is
-the diagonal form of the concatenated entries (`Matrix.diagonal_comp_sumElim`). Congruence by a
-block-diagonal matrix acts blockwise:
-`diag(x, y)ᴴ * diag(A, D) * diag(x, y) = diag(xᴴ * A * x, yᴴ * D * y)`
-(`Matrix.conjTranspose_fromBlocks_mul_fromBlocks_mul_fromBlocks`). Hence a block-diagonal invertible
-matrix `diag(g, h)` preserves the sum of the forms exactly when `g` preserves the form of `A` and
-`h` that of `D` (`Matrix.fromBlocksGL_mem_unitaryGroupOf_iff`).
+The orthogonal sum of sesquilinear forms with Gram matrices $`A` (on $`m`) and $`D` (on $`n`) is the
+form on $`m \oplus n` with the block-diagonal Gram matrix $`\operatorname{fromBlocks}(A, 0, 0, D)`;
+for diagonal forms it is the diagonal form of the concatenated entries
+({name}`Matrix.diagonal_comp_sumElim`). Congruence by a block-diagonal matrix acts blockwise:
+$`\operatorname{diag}(x, y)^H \cdot \operatorname{diag}(A, D) \cdot \operatorname{diag}(x, y) = \operatorname{diag}(x^H \cdot A \cdot x, y^H \cdot D \cdot y)`
+({name}`Matrix.conjTranspose_fromBlocks_mul_fromBlocks_mul_fromBlocks`). Hence a block-diagonal
+invertible matrix $`\operatorname{diag}(g, h)` preserves the sum of the forms exactly when $`g`
+preserves the form of $`A` and $`h` that of $`D`
+({forward}`Matrix.fromBlocksGL_mem_unitaryGroupOf_iff`).
 
-For `A = 1` and `D = 1` this underlies the block-diagonal sum of unitary matrices
-`Matrix.UnitaryGroup.sum`, and for `A = 1`, `D = -1` the embedding of `U(p) × U(q)` in `U(p, q)`
-(`TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`). Over a CM field it gives the
-block-diagonal elements of the adelic unitary group of an orthogonal sum of hermitian spaces.
+For $`A = 1` and $`D = 1` this underlies the block-diagonal sum of unitary matrices
+{name (scope := "TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block")}`Matrix.UnitaryGroup.sum`, and
+for $`A = 1`, $`D = -1` the embedding of $`U(p) \times U(q)` in $`U(p, q)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup")}`TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`).
+Over a CM field it gives the block-diagonal elements of the adelic unitary group of an orthogonal
+sum of hermitian spaces.
 
-The block-diagonal embedding `Matrix.unitaryGroupOf.fromBlocksHom` sends `(g, h)` to `diag(g, h)`,
-with left and right factor embeddings `fromBlocksInl` (`g ↦ diag(g, 1)`) and
-`fromBlocksInr` (`h ↦ diag(1, h)`). The image of `fromBlocksHom` consists of the elements
-whose off-diagonal blocks vanish. When `D` (respectively `A`) is left-regular, an element of
-`U(diag(A, D))` lies in the image of `fromBlocksInl` (respectively `fromBlocksInr`)
-exactly when its second (respectively first) block of columns is that of the identity matrix: the
-remaining off-diagonal block is killed by `D` (respectively `A`) in the form-preservation equation.
+The block-diagonal embedding {forward}`Matrix.unitaryGroupOf.fromBlocksHom` sends $`(g, h)` to
+$`\operatorname{diag}(g, h)`, with left and right factor embeddings
+{forward (full := Matrix.unitaryGroupOf.fromBlocksInl)}`fromBlocksInl`
+($`g \mapsto \operatorname{diag}(g, 1)`) and
+{forward (full := Matrix.unitaryGroupOf.fromBlocksInr)}`fromBlocksInr`
+($`h \mapsto \operatorname{diag}(1, h)`). The image of
+{forward (full := Matrix.unitaryGroupOf.fromBlocksHom)}`fromBlocksHom` consists of the elements
+whose off-diagonal blocks vanish. When $`D` (respectively $`A`) is left-regular, an element of
+$`U(\operatorname{diag}(A, D))` lies in the image of
+{forward (full := Matrix.unitaryGroupOf.fromBlocksInl)}`fromBlocksInl` (respectively
+{forward (full := Matrix.unitaryGroupOf.fromBlocksInr)}`fromBlocksInr`) exactly when its second
+(respectively first) block of columns is that of the identity matrix: the remaining off-diagonal
+block is killed by $`D` (respectively $`A`) in the form-preservation equation.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.fromBlocksHom A D`: the block-diagonal embedding
-  `U(A) × U(D) →* U(diag(A, D))`.
-* `Matrix.unitaryGroupOf.fromBlocksInl A D`: the left factor embedding `g ↦ diag(g, 1)`.
-* `Matrix.unitaryGroupOf.fromBlocksInr A D`: the right factor embedding `h ↦ diag(1, h)`.
+* {forward}`Matrix.unitaryGroupOf.fromBlocksHom` of $`A` and $`D`: the block-diagonal embedding
+  $`U(A) \times U(D) \to U(\operatorname{diag}(A, D))` (a monoid homomorphism).
+* {forward}`Matrix.unitaryGroupOf.fromBlocksInl` of $`A` and $`D`: the left factor embedding
+  $`g \mapsto \operatorname{diag}(g, 1)`.
+* {forward}`Matrix.unitaryGroupOf.fromBlocksInr` of $`A` and $`D`: the right factor embedding
+  $`h \mapsto \operatorname{diag}(1, h)`.
 
 ## Main results
 
-* `Matrix.fromBlocksGL_mem_unitaryGroupOf_iff`: `diag(g, h)` preserves `diag(A, D)` exactly when
-  `g` preserves `A` and `h` preserves `D`.
-* `Matrix.mem_unitaryGroupOf_fromBlocks_iff`: an element of `GL (m ⊕ n) R` preserves `diag(A, D)`
-  exactly when the four blocks of the form-preservation equation hold.
-* `Matrix.unitaryGroupOf.mem_range_fromBlocksHom_iff`: the image of `fromBlocksHom` consists of
-  the elements whose off-diagonal blocks vanish.
-* `Matrix.unitaryGroupOf.mem_range_fromBlocksInl_iff`: for left-regular `D`, the image of
-  `fromBlocksInl` consists of the elements whose second block of columns is that of `1`.
-* `Matrix.unitaryGroupOf.mem_range_fromBlocksInr_iff`: for left-regular `A`, the image of
-  `fromBlocksInr` consists of the elements whose first block of columns is that of `1`.
-* `Matrix.unitaryGroupOf.toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl`: for left-regular `D`,
-  `g` and `h` have the same second block of columns if and only if `g⁻¹ * h` lies in the image of
-  `fromBlocksInl`.
-* `Matrix.unitaryGroupOf.quotientFromBlocksInlEquiv`: the left cosets of the image of
-  `fromBlocksInl` are equivalent to the attainable second blocks of columns. For a
-  one-dimensional second summand these are last columns, so a sum over cosets can be indexed by
-  last columns without counting any column twice.
-* `Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one`,
-  `Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul`,
-  `Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₁`,
-  `Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₂`: algebraic identities for
-  `w * fromBlocksInl A D g * w⁻¹ - 1` and its action on `w.toCols₁` and `w.toCols₂`.
-* `Matrix.unitaryGroupOf.sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl`: for
-  left-regular `D`, an element `g ∈ U(fromBlocks A 0 0 D)` fixes `w.toCols₂` if and only if
-  `g = w * fromBlocksInl A D y * w⁻¹` for some `y ∈ U(A)`.
+* {forward}`Matrix.fromBlocksGL_mem_unitaryGroupOf_iff`: $`\operatorname{diag}(g, h)` preserves
+  $`\operatorname{diag}(A, D)` exactly when $`g` preserves $`A` and $`h` preserves $`D`.
+* {forward}`Matrix.mem_unitaryGroupOf_fromBlocks_iff`: an element of
+  $`\operatorname{GL} (m \oplus n) R` preserves $`\operatorname{diag}(A, D)` exactly when the four
+  blocks of the form-preservation equation hold.
+* {forward}`Matrix.unitaryGroupOf.mem_range_fromBlocksHom_iff`: the image of
+  {forward (full := Matrix.unitaryGroupOf.fromBlocksHom)}`fromBlocksHom` consists of the elements
+  whose off-diagonal blocks vanish.
+* {forward}`Matrix.unitaryGroupOf.mem_range_fromBlocksInl_iff`: for left-regular $`D`, the image of
+  {forward (full := Matrix.unitaryGroupOf.fromBlocksInl)}`fromBlocksInl` consists of the elements
+  whose second block of columns is that of $`1`.
+* {forward}`Matrix.unitaryGroupOf.mem_range_fromBlocksInr_iff`: for left-regular $`A`, the image of
+  {forward (full := Matrix.unitaryGroupOf.fromBlocksInr)}`fromBlocksInr` consists of the elements
+  whose first block of columns is that of $`1`.
+* {forward}`Matrix.unitaryGroupOf.toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl`: for left-regular
+  $`D`, $`g` and $`h` have the same second block of columns if and only if $`g^{-1} \cdot h` lies in
+  the image of {forward (full := Matrix.unitaryGroupOf.fromBlocksInl)}`fromBlocksInl`.
+* {forward}`Matrix.unitaryGroupOf.quotientFromBlocksInlEquiv`: the left cosets of the image of
+  {forward (full := Matrix.unitaryGroupOf.fromBlocksInl)}`fromBlocksInl` are equivalent to the
+  attainable second blocks of columns. For a one-dimensional second summand these are last columns,
+  so a sum over cosets can be indexed by last columns without counting any column twice.
+* {forward}`Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one`,
+  {forward}`Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul`,
+  {forward}`Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₁`,
+  {forward}`Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₂`: algebraic identities for
+  $`w \cdot \operatorname{fromBlocksInl}(A, D, g) \cdot w^{-1} - 1` and its action on
+  {name}`Matrix.toCols₁` of $`w` and {name}`Matrix.toCols₂` of $`w`.
+* {forward}`Matrix.unitaryGroupOf.sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl`: for
+  left-regular $`D`, an element $`g \in U(\operatorname{fromBlocks}(A, 0, 0, D))` fixes
+  {name}`Matrix.toCols₂` of $`w` if and only if
+  $`g = w \cdot \operatorname{fromBlocksInl}(A, D, y) \cdot w^{-1}` for some $`y \in U(A)`.
 
 ## Attribution
 
-The column characterizations `mem_range_fromBlocksInl_iff` and `mem_range_fromBlocksInr_iff` are
-adapted from `New.U.mem_range_sum_left` and `New.U.mem_range_sum_right` in
-`src/Lib/Adelic/Unitary/RationalPoints.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized here from invertible forms over
-commutative star rings to left-regular forms over arbitrary star rings.
+The column characterizations
+{forward (full := Matrix.unitaryGroupOf.mem_range_fromBlocksInl_iff)}`mem_range_fromBlocksInl_iff`
+and
+{forward (full := Matrix.unitaryGroupOf.mem_range_fromBlocksInr_iff)}`mem_range_fromBlocksInr_iff`
+are adapted from the source's lemma on the range of the left sum embedding and the source's lemma on
+the range of the right sum embedding in [src/Lib/Adelic/Unitary/RationalPoints.lean][RationalPoints]
+of grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized here from invertible forms over commutative star rings to left-regular forms over
+arbitrary star rings.
 
-The coset description `toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl` and
-`quotientFromBlocksInlEquiv` follow the last-column criterion
-`New.Space.IsLastColumn.inv_mul_mem_range` in
-`grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean` of the same repository
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-stated here for block Gram matrices without an adelic frame; they are adapted from
-TauCetiProject/TauCeti#50256 by sqrt-of-2.
+The coset description
+{forward (full := Matrix.unitaryGroupOf.toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl)}`toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl`
+and {forward (full := Matrix.unitaryGroupOf.quotientFromBlocksInlEquiv)}`quotientFromBlocksInlEquiv`
+follow the last-column criterion lemma of grh-lean in
+[grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
+the same repository (commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), stated here for block Gram matrices without an adelic frame; they
+are adapted from TauCetiProject/TauCeti#50256 by sqrt-of-2.
 
-The conjugated block-inclusion identities `conj_fromBlocksInl_sub_one`,
-`conj_fromBlocksInl_sub_one_mul`, `conj_fromBlocksInl_sub_one_mul_toCols₁`,
-`conj_fromBlocksInl_sub_one_mul_toCols₂`, and
-`sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl` are adapted from `conj_inl_sub_one`,
-`conj_inl_sub_one_mul`, and `New.DiscreteSeries.IsPosition.exists_conj_inl_eq` in
-`src/New/Appendix/DiscreteSeries/PositionGroup.lean` of the same repository (commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `ℂ`, diagonal sign matrices, and `n = Unit` to arbitrary star rings and
-left-regular block forms `D`.
+The conjugated block-inclusion identities
+{forward (full := Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one)}`conj_fromBlocksInl_sub_one`,
+{forward (full := Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul)}`conj_fromBlocksInl_sub_one_mul`,
+{forward (full := Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₁)}`conj_fromBlocksInl_sub_one_mul_toCols₁`,
+{forward (full := Matrix.unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₂)}`conj_fromBlocksInl_sub_one_mul_toCols₂`,
+and
+{forward (full := Matrix.unitaryGroupOf.sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl)}`sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl`
+are adapted from the source's identity for the conjugated left inclusion minus one, its variant
+multiplied by a column block, and the source's existence lemma for conjugates of the left inclusion
+in [src/New/Appendix/DiscreteSeries/PositionGroup.lean][PositionGroup] of the same repository
+(commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized from $`\mathbb{C}`, diagonal sign matrices, and
+{forward_lean}`n = Unit` to arbitrary star rings and left-regular block forms $`D`.
+
+[RationalPoints]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/RationalPoints.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[PositionGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean
 -/
 
 public section
@@ -109,16 +143,18 @@ variable {m n R : Type*}
 variable [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] [Ring R] [StarRing R]
   {A : Matrix m m R} {D : Matrix n n R}
 
-/-- **A block-diagonal matrix preserves an orthogonal sum of forms** exactly when its blocks
-preserve the summands: `diag(g, h) ∈ U(diag(A, D))` if and only if `g ∈ U(A)` and `h ∈ U(D)`. -/
+/-- *A block-diagonal matrix preserves an orthogonal sum of forms* exactly when its blocks preserve
+the summands: $`\operatorname{diag}(g, h) \in U(\operatorname{diag}(A, D))` if and only if
+$`g \in U(A)` and $`h \in U(D)`. -/
 theorem fromBlocksGL_mem_unitaryGroupOf_iff {g : GL m R} {h : GL n R} :
     fromBlocksGL (g, h) ∈ unitaryGroupOf (fromBlocks A 0 0 D) ↔
       g ∈ unitaryGroupOf A ∧ h ∈ unitaryGroupOf D := by
   simp only [mem_unitaryGroupOf_iff, coe_fromBlocksGL, star_eq_conjTranspose,
     conjTranspose_fromBlocks_mul_fromBlocks_mul_fromBlocks, fromBlocks_inj, true_and]
 
-/-- **Blockwise form preservation for an orthogonal sum**: `g ∈ U(diag(A, D))` exactly when the four
-blocks of `gᴴ * diag(A, D) * g`, computed from the blocks of `g`, are those of `diag(A, D)`. -/
+/-- *Blockwise form preservation for an orthogonal sum*: $`g \in U(\operatorname{diag}(A, D))`
+exactly when the four blocks of $`g^H \cdot \operatorname{diag}(A, D) \cdot g`, computed from the
+blocks of {lean}`g`, are those of $`\operatorname{diag}(A, D)`. -/
 theorem mem_unitaryGroupOf_fromBlocks_iff {g : GL (m ⊕ n) R} :
     g ∈ unitaryGroupOf (fromBlocks A 0 0 D) ↔
       (g : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₁ᴴ * A * (g : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₁ +
@@ -142,19 +178,21 @@ namespace unitaryGroupOf
 
 variable (A D)
 
-/-- The **block-diagonal embedding** `(g, h) ↦ diag(g, h)` of `U(A) × U(D)` into the unitary group
-of the orthogonal sum `fromBlocks A 0 0 D`. -/
+/-- The *block-diagonal embedding* $`(g, h) \mapsto \operatorname{diag}(g, h)` of
+$`U(A) \times U(D)` into the unitary group of the orthogonal sum {lean}`fromBlocks A 0 0 D`. -/
 def fromBlocksHom :
     unitaryGroupOf A × unitaryGroupOf D →* unitaryGroupOf (fromBlocks A 0 0 D) :=
   MonoidHom.codRestrict
     (fromBlocksGL.comp ((unitaryGroupOf A).subtype.prodMap (unitaryGroupOf D).subtype)) _
     fun g ↦ fromBlocksGL_mem_unitaryGroupOf_iff.2 ⟨g.1.property, g.2.property⟩
 
-/-- The **left factor embedding** `g ↦ diag(g, 1)` of `U(A)` into `U(fromBlocks A 0 0 D)`. -/
+/-- The *left factor embedding* $`g \mapsto \operatorname{diag}(g, 1)` of $`U(A)` into
+$`U(\operatorname{fromBlocks}(A, 0, 0, D))`. -/
 def fromBlocksInl : unitaryGroupOf A →* unitaryGroupOf (fromBlocks A 0 0 D) :=
   (fromBlocksHom A D).comp (MonoidHom.inl _ _)
 
-/-- The **right factor embedding** `h ↦ diag(1, h)` of `U(D)` into `U(fromBlocks A 0 0 D)`. -/
+/-- The *right factor embedding* $`h \mapsto \operatorname{diag}(1, h)` of $`U(D)` into
+$`U(\operatorname{fromBlocks}(A, 0, 0, D))`. -/
 def fromBlocksInr : unitaryGroupOf D →* unitaryGroupOf (fromBlocks A 0 0 D) :=
   (fromBlocksHom A D).comp (MonoidHom.inr _ _)
 
@@ -193,22 +231,25 @@ theorem toBlocks₂₂_fromBlocksHom (a : unitaryGroupOf A) (d : unitaryGroupOf 
       ((d : GL n R) : Matrix n n R) := by
   simp
 
-/-- The block-diagonal embedding `U(A) × U(D) →* U(diag(A, D))` is injective. -/
+/-- The block-diagonal embedding $`U(A) \times U(D) \to U(\operatorname{diag}(A, D))` (a monoid
+homomorphism) is injective. -/
 theorem fromBlocksHom_injective : Function.Injective (fromBlocksHom A D) := by
   intro x y hxy
   have h := fromBlocksGL_injective (congrArg Subtype.val hxy)
   exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
 
-/-- The left factor embedding `U(A) →* U(diag(A, D))` is injective. -/
+/-- The left factor embedding $`U(A) \to U(\operatorname{diag}(A, D))` (a monoid homomorphism) is
+injective. -/
 theorem fromBlocksInl_injective : Function.Injective (fromBlocksInl A D) :=
   fromBlocksHom_injective.comp fun _ _ h ↦ congrArg Prod.fst h
 
-/-- The right factor embedding `U(D) →* U(diag(A, D))` is injective. -/
+/-- The right factor embedding $`U(D) \to U(\operatorname{diag}(A, D))` (a monoid homomorphism) is
+injective. -/
 theorem fromBlocksInr_injective : Function.Injective (fromBlocksInr A D) :=
   fromBlocksHom_injective.comp fun _ _ h ↦ congrArg Prod.snd h
 
-/-- An element of `U(fromBlocks A 0 0 D)` lies in the image of `fromBlocksHom A D` if and only if
-both of its off-diagonal blocks vanish. -/
+/-- An element of $`U(\operatorname{fromBlocks}(A, 0, 0, D))` lies in the image of
+{lean}`fromBlocksHom A D` if and only if both of its off-diagonal blocks vanish. -/
 theorem mem_range_fromBlocksHom_iff {g : unitaryGroupOf (fromBlocks A 0 0 D)} :
     g ∈ (fromBlocksHom A D).range ↔
       ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₂ = 0 ∧
@@ -218,8 +259,8 @@ theorem mem_range_fromBlocksHom_iff {g : unitaryGroupOf (fromBlocks A 0 0 D)} :
   have hmem := fromBlocksGL_mem_unitaryGroupOf_iff.1 (huv.symm ▸ g.property)
   exact ⟨(⟨u, hmem.1⟩, ⟨v, hmem.2⟩), Subtype.ext huv⟩
 
-/-- If `g ∈ U(fromBlocks A 0 0 D)` has second column block equal to that of `1`, then `D` kills
-its lower-left block `toBlocks₂₁`. -/
+/-- If $`g \in U(\operatorname{fromBlocks}(A, 0, 0, D))` has second column block equal to that of
+$`1`, then {lean}`D` kills its lower-left block {name}`toBlocks₂₁`. -/
 private theorem mul_toBlocks₂₁_eq_zero_of_toCols₂_eq {g : unitaryGroupOf (fromBlocks A 0 0 D)}
     (hcols : ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toCols₂ = fromRows 0 1) :
     D * ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₂₁ = 0 := by
@@ -227,8 +268,8 @@ private theorem mul_toBlocks₂₁_eq_zero_of_toCols₂_eq {g : unitaryGroupOf (
   have h := (mem_unitaryGroupOf_fromBlocks_iff.1 g.property).2.2.1
   simpa [h₁₂, h₂₂] using h
 
-/-- If `g ∈ U(fromBlocks A 0 0 D)` has first column block equal to that of `1`, then `A` kills
-its upper-right block `toBlocks₁₂`. -/
+/-- If $`g \in U(\operatorname{fromBlocks}(A, 0, 0, D))` has first column block equal to that of
+$`1`, then {lean}`A` kills its upper-right block {name}`toBlocks₁₂`. -/
 private theorem mul_toBlocks₁₂_eq_zero_of_toCols₁_eq {g : unitaryGroupOf (fromBlocks A 0 0 D)}
     (hcols : ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toCols₁ = fromRows 1 0) :
     A * ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₂ = 0 := by
@@ -236,9 +277,9 @@ private theorem mul_toBlocks₁₂_eq_zero_of_toCols₁_eq {g : unitaryGroupOf (
   have h := (mem_unitaryGroupOf_fromBlocks_iff.1 g.property).2.1
   simpa [h₁₁, h₂₁] using h
 
-/-- If `D` is left-regular, an element of `U(fromBlocks A 0 0 D)` lies in the image of
-`fromBlocksInl A D` (`g ↦ diag(g, 1)`) if and only if its second block of columns is that of
-the identity matrix. -/
+/-- If {lean}`D` is left-regular, an element of $`U(\operatorname{fromBlocks}(A, 0, 0, D))` lies in
+the image of {lean}`fromBlocksInl A D` ($`g \mapsto \operatorname{diag}(g, 1)`) if and only if its
+second block of columns is that of the identity matrix. -/
 theorem mem_range_fromBlocksInl_iff (hD : IsLeftRegular D)
     {g : unitaryGroupOf (fromBlocks A 0 0 D)} :
     g ∈ (fromBlocksInl A D).range ↔
@@ -255,9 +296,9 @@ theorem mem_range_fromBlocksInl_iff (hD : IsLeftRegular D)
     rw [← toBlocks₂₂_fromBlocksHom a d, had]; exact hblocks.2)
   exact ⟨a, by rw [fromBlocksInl_apply, ← hd]; exact had⟩
 
-/-- If `A` is left-regular, an element of `U(fromBlocks A 0 0 D)` lies in the image of
-`fromBlocksInr A D` (`h ↦ diag(1, h)`) if and only if its first block of columns is that of
-the identity matrix. -/
+/-- If {lean}`A` is left-regular, an element of $`U(\operatorname{fromBlocks}(A, 0, 0, D))` lies in
+the image of {lean}`fromBlocksInr A D` ($`h \mapsto \operatorname{diag}(1, h)`) if and only if its
+first block of columns is that of the identity matrix. -/
 theorem mem_range_fromBlocksInr_iff (hA : IsLeftRegular A)
     {g : unitaryGroupOf (fromBlocks A 0 0 D)} :
     g ∈ (fromBlocksInr A D).range ↔
@@ -274,8 +315,8 @@ theorem mem_range_fromBlocksInr_iff (hA : IsLeftRegular A)
     rw [← toBlocks₁₁_fromBlocksHom a d, had]; exact hblocks.1)
   exact ⟨d, by rw [fromBlocksInr_apply, ← ha]; exact had⟩
 
-/-- If `D` is left regular, two unitary matrices `g`, `h` have the same right columns exactly when
-`g⁻¹ * h` lies in the embedded first summand. -/
+/-- If {lean}`D` is left regular, two unitary matrices {lean}`g`, {lean}`h` have the same right
+columns exactly when $`g^{-1} \cdot h` lies in the embedded first summand. -/
 theorem toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl (hD : IsLeftRegular D)
     (g h : unitaryGroupOf (fromBlocks A 0 0 D)) :
     ((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toCols₂ =
@@ -297,8 +338,8 @@ theorem toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl (hD : IsLeftRegular D)
     simpa only [← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul] using
       (congrArg (((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R) * ·) he).symm
 
-/-- If `D` is left regular, the left cosets of the embedded first summand are equivalent to the
-attainable right column blocks. The forward map reads the right columns of a representative. -/
+/-- If {lean}`D` is left regular, the left cosets of the embedded first summand are equivalent to
+the attainable right column blocks. The forward map reads the right columns of a representative. -/
 noncomputable def quotientFromBlocksInlEquiv (hD : IsLeftRegular D) :
     unitaryGroupOf (fromBlocks A 0 0 D) ⧸ (fromBlocksInl A D).range ≃
       Set.range fun g : unitaryGroupOf (fromBlocks A 0 0 D) ↦
@@ -307,7 +348,7 @@ noncomputable def quotientFromBlocksInlEquiv (hD : IsLeftRegular D) :
     (toCols₂_eq_iff_inv_mul_mem_range_fromBlocksInl hD g h).symm).trans
     (Setoid.quotientKerEquivRange _)
 
-/-- The equivalence sends the coset of `g` to the right columns of `g`. -/
+/-- The equivalence sends the coset of {lean}`g` to the right columns of {lean}`g`. -/
 @[simp] theorem coe_quotientFromBlocksInlEquiv_mk (hD : IsLeftRegular D)
     (g : unitaryGroupOf (fromBlocks A 0 0 D)) :
     (quotientFromBlocksInlEquiv hD (QuotientGroup.mk g)).val =
@@ -316,8 +357,9 @@ noncomputable def quotientFromBlocksInlEquiv (hD : IsLeftRegular D) :
   -- the map on it
   (rfl)
 
-/-- For `w ∈ U(fromBlocks A 0 0 D)` and `g ∈ U(A)`,
-`w * diag(g, 1) * w⁻¹ - 1 = w * diag(g - 1, 0) * w⁻¹`. -/
+/-- For $`w \in U(\operatorname{fromBlocks}(A, 0, 0, D))` and $`g \in U(A)`,
+$`w \cdot \operatorname{diag}(g, 1) \cdot w^{-1} - 1 = w \cdot \operatorname{diag}(g - 1, 0) \cdot w^{-1}`.
+-/
 theorem conj_fromBlocksInl_sub_one (w : unitaryGroupOf (fromBlocks A 0 0 D))
     (g : unitaryGroupOf A) :
     (((w * fromBlocksInl A D g * w⁻¹ :
@@ -335,8 +377,9 @@ theorem conj_fromBlocksInl_sub_one (w : unitaryGroupOf (fromBlocks A 0 0 D))
   rw [← hblock, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one]
   simp [Matrix.mul_assoc]
 
-/-- For `w ∈ U(fromBlocks A 0 0 D)` and `g ∈ U(A)`,
-`(w * diag(g, 1) * w⁻¹ - 1) * w = w * diag(g - 1, 0)`. -/
+/-- For $`w \in U(\operatorname{fromBlocks}(A, 0, 0, D))` and $`g \in U(A)`,
+$`(w \cdot \operatorname{diag}(g, 1) \cdot w^{-1} - 1) \cdot w = w \cdot \operatorname{diag}(g - 1, 0)`.
+-/
 theorem conj_fromBlocksInl_sub_one_mul (w : unitaryGroupOf (fromBlocks A 0 0 D))
     (g : unitaryGroupOf A) :
     ((((w * fromBlocksInl A D g * w⁻¹ :
@@ -348,8 +391,9 @@ theorem conj_fromBlocksInl_sub_one_mul (w : unitaryGroupOf (fromBlocks A 0 0 D))
   rw [conj_fromBlocksInl_sub_one w g, Matrix.mul_assoc, Subgroup.coe_inv, Units.inv_mul,
     Matrix.mul_one]
 
-/-- For `w ∈ U(fromBlocks A 0 0 D)` and `g ∈ U(A)`, `w * fromBlocksInl A D g * w⁻¹ - 1` acts on
-the first column block `w.toCols₁` by right multiplication by `g - 1`. -/
+/-- For $`w \in U(\operatorname{fromBlocks}(A, 0, 0, D))` and $`g \in U(A)`,
+$`w \cdot \operatorname{fromBlocksInl}(A, D, g) \cdot w^{-1} - 1` acts on the first column block
+{name}`Matrix.toCols₁` of $`w` by right multiplication by $`g - 1`. -/
 theorem conj_fromBlocksInl_sub_one_mul_toCols₁ (w : unitaryGroupOf (fromBlocks A 0 0 D))
     (g : unitaryGroupOf A) :
     ((((w * fromBlocksInl A D g * w⁻¹ :
@@ -363,8 +407,9 @@ theorem conj_fromBlocksInl_sub_one_mul_toCols₁ (w : unitaryGroupOf (fromBlocks
   conv_lhs => rw [← fromCols_toCols ((w : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R)]
   rw [fromCols_mul_fromRows, Matrix.mul_zero, add_zero]
 
-/-- For `w ∈ U(fromBlocks A 0 0 D)` and `g ∈ U(A)`, the conjugate `w * fromBlocksInl A D g * w⁻¹`
-fixes the second column block `w.toCols₂`. -/
+/-- For $`w \in U(\operatorname{fromBlocks}(A, 0, 0, D))` and $`g \in U(A)`, the conjugate
+{lean}`w * fromBlocksInl A D g * w⁻¹` fixes the second column block {name}`Matrix.toCols₂` of $`w`.
+-/
 theorem conj_fromBlocksInl_sub_one_mul_toCols₂ (w : unitaryGroupOf (fromBlocks A 0 0 D))
     (g : unitaryGroupOf A) :
     ((((w * fromBlocksInl A D g * w⁻¹ :
@@ -375,9 +420,11 @@ theorem conj_fromBlocksInl_sub_one_mul_toCols₂ (w : unitaryGroupOf (fromBlocks
     ← fromCols_fromRows_eq_fromBlocks (((g : GL m R) : Matrix m m R) - 1), toCols₂_fromCols,
     fromRows_zero, Matrix.mul_zero]
 
-/-- When `D` is left-regular, an element `g ∈ U(fromBlocks A 0 0 D)` fixes `w.toCols₂`
-(`(g - 1) * w.toCols₂ = 0`) if and only if `g = w * fromBlocksInl A D y * w⁻¹` for some
-`y ∈ U(A)`. -/
+/-- When {lean}`D` is left-regular, an element $`g \in U(\operatorname{fromBlocks}(A, 0, 0, D))`
+fixes {name}`Matrix.toCols₂` of $`w`
+({lean}`(((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R) - 1) * ((w : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R).toCols₂ = 0`)
+if and only if $`g = w \cdot \operatorname{fromBlocksInl}(A, D, y) \cdot w^{-1}` for some
+$`y \in U(A)`. -/
 theorem sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl (hD : IsLeftRegular D)
     (w : unitaryGroupOf (fromBlocks A 0 0 D)) {g : unitaryGroupOf (fromBlocks A 0 0 D)} :
     (((g : GL (m ⊕ n) R) : Matrix (m ⊕ n) (m ⊕ n) R) - 1) *

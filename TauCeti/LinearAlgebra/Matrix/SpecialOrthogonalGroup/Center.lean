@@ -7,21 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation
 
+set_option doc.verso true
+
 /-!
 # The center of the special orthogonal matrix group
 
 In dimension at least three, over a commutative ring where two is a non-zero-divisor, the matrices
 commuting with the special orthogonal group are exactly the scalar matrices. Consequently its
-center consists of the scalar matrices `c • 1` with `c² = 1` and `c^n = 1`. In odd dimension
+center consists of the scalar matrices $`c \cdot 1` with $`c^2 = 1` and $`c^n = 1`. In odd dimension
 the center is trivial. The ring may have nilpotents, so these statements also detect the
 scheme-theoretic center when applied to algebra-valued points.
 
 The argument uses the signed coordinate rotations and their half-turns from
-`TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation`.
+{module}`TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3 and Chapter 21.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3 and Chapter 21.
 -/
 
 public section

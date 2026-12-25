@@ -35,22 +35,24 @@ matrices (Fine–Herstein). This is {forward}`TauCeti.nilpotent_matrix_count`; i
 space.
 
 The proof follows Crabb. Every endomorphism $`f` of an $`n`-dimensional space $`V` has a Fitting
-decomposition $`V = U \oplus W` into its generalized kernel `U = ⨆ i, ker (f ^ i)`, on which it is
-nilpotent, and its stable range `W = ⨅ i, range (f ^ i)`, on which it is invertible. Write
-$`A = K^k` and $`B = K^{n - k}`. A frame $`e : A \times B \simeq V` together with a nilpotent $`a`
-on $`A` and an automorphism $`b` of $`B` determines the endomorphism `e.conj (a.prodMap b)`, and the
-triples giving $`f` correspond to the pairs of isomorphisms $`A \simeq U` and $`B \simeq W`.
-Counting the triples in two ways gives
+decomposition $`V = U \oplus W` into its generalized kernel $`U = \sup_i \ker(f^i)`, on which it is
+nilpotent, and its stable range $`W = \inf_i \operatorname{range}(f^i)`, on which it is invertible.
+Write $`A = K^k` and $`B = K^{n - k}`. A frame $`e : A \times B \simeq V` together with a nilpotent
+$`a` on $`A` and an automorphism $`b` of $`B` determines the endomorphism
+$`e \circ (a \times b) \circ e^{-1}`, and the triples giving $`f` correspond to the pairs of
+isomorphisms $`A \simeq U` and $`B \simeq W`. Counting the triples in two ways gives
 {forward}`TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`: the number of endomorphisms whose
-generalized kernel has dimension $`k`, multiplied by $`|\operatorname{GL}_k|`, is `|GLₙ| · |Nilₖ|`.
-Summing over $`k`, `∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, and the same identity holds
-with `|Nilₖ|` replaced by $`q^{k \cdot (k - 1)}`; comparing the two identities at $`n` and $`n - 1`
-gives the count.
+generalized kernel has dimension $`k`, multiplied by $`|\operatorname{GL}_k|`, is
+$`|\operatorname{GL}_n| \cdot |\operatorname{Nil}_k|`. Summing over $`k`,
+$`\sum_{k \le n} |\operatorname{Nil}_k| / |\operatorname{GL}_k| = q^{n^2} / |\operatorname{GL}_n|`,
+and the same identity holds with $`|\operatorname{Nil}_k|` replaced by $`q^{k \cdot (k - 1)}`;
+comparing the two identities at $`n` and $`n - 1` gives the count.
 
 ## Main results
 
 * {forward}`TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`: the endomorphisms of $`V` with a
-  $`k`-dimensional generalized kernel number `|GLₙ| · |Nilₖ| / |GLₖ|`.
+  $`k`-dimensional generalized kernel number
+  $`|\operatorname{GL}_n| \cdot |\operatorname{Nil}_k| / |\operatorname{GL}_k|`.
 * {forward}`TauCeti.nilpotent_matrix_count`: there are $`q^{n \cdot (n - 1)}` nilpotent
   $`n \times n` matrices over a field with $`q` elements.
 * {forward}`TauCeti.natCard_isNilpotent_end`: an $`n`-dimensional space over a field with $`q`
@@ -112,7 +114,8 @@ private def BlockData.equivProd :
   toFun t := (t.frame, ⟨t.nil, t.isNilpotent_nil⟩, t.aut)
   invFun p := ⟨p.1, p.2.1.val, p.2.1.property, p.2.2⟩
 
-/-- The endomorphism `e.conj (a.prodMap b)` of {lean}`V` determined by block data $`(e, a, b)`. -/
+/-- The endomorphism $`e \circ (a \times b) \circ e^{-1}` of {lean}`V` determined by block data
+$`(e, a, b)`. -/
 private noncomputable def BlockData.toEnd (t : BlockData K V A B) : Module.End K V :=
   t.frame.conj (t.nil.prodMap t.aut.toLinearMap)
 
@@ -176,7 +179,8 @@ private theorem toEnd_fittingBlockData (f : Module.End K V)
   rw [BlockData.toEnd_apply, fittingBlockData_frame_apply, fittingBlockData_frame_apply,
     apply_fittingBlockData_nil, apply_fittingBlockData_aut, map_add]
 
-/-- *The fibres of block data.* The block data $`(e, a, b)` with `e.conj (a.prodMap b) = f`
+/-- *The fibres of block data.* The block data $`(e, a, b)` with the conjugate
+{name}`LinearEquiv.conj` by $`e` of {name}`LinearMap.prodMap` of $`a` and $`b` equal to {lean}`f`
 correspond to the pairs of isomorphisms from {lean}`A` and {lean}`B` onto the generalized kernel and
 the stable range of {lean}`f`. -/
 private noncomputable def blockDataFiberEquiv (f : Module.End K V) :
@@ -269,9 +273,10 @@ end Fibre
 variable {K : Type*} [Field K] [Finite K]
 
 /-- *Endomorphisms with a generalized kernel of given dimension.* Over a finite field, the
-endomorphisms of an $`n`-dimensional space whose generalized kernel `⨆ i, ker (f ^ i)` has dimension
-$`k \le n`, multiplied by $`|\operatorname{GL}_k|`, number `|GLₙ| · |Nilₖ|`, where `Nilₖ` is the set
-of nilpotent $`k \times k` matrices. -/
+endomorphisms of an $`n`-dimensional space whose generalized kernel $`\sup_i \ker(f^i)` has
+dimension $`k \le n`, multiplied by $`|\operatorname{GL}_k|`, number
+$`|\operatorname{GL}_n| \cdot |\operatorname{Nil}_k|`, where $`\operatorname{Nil}_k` is the set of
+nilpotent $`k \times k` matrices. -/
 theorem natCard_finrank_iSup_ker_pow_mul_natCard_GL (V : Type*) [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] {k : ℕ} (hk : k ≤ finrank K V) :
     Nat.card {f : Module.End K V // finrank K ↥(⨆ i, ker (f ^ i)) = k} *
@@ -314,8 +319,8 @@ private theorem sum_pow_div_natCard_GL (n : ℕ) :
     ring
 
 /-- *The Crabb identity for nilpotent matrices.* Over a finite field,
-`∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, where `Nilₖ` is the set of nilpotent $`k \times k`
-matrices. -/
+$`\sum_{k \le n} |\operatorname{Nil}_k| / |\operatorname{GL}_k| = q^{n^2} / |\operatorname{GL}_n|`,
+where $`\operatorname{Nil}_k` is the set of nilpotent $`k \times k` matrices. -/
 private theorem sum_natCard_isNilpotent_div_natCard_GL (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1),
         (Nat.card {a : Matrix (Fin k) (Fin k) K // IsNilpotent a} : ℚ) /

@@ -13,25 +13,31 @@ import TauCeti.Algebra.Group.Hom.Defs
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic rescalings and Siegel transformations from unitary transvections
 
-For an involution `σ` of a field `K` and an invertible `ε`-Hermitian `Q` (`(Q.map σ)ᵀ = ε • Q`)
-with `B(x, y) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)`, when `ε * ε = 1` and `∃ d ≠ 0, d + ε * σ d = 0`,
-`Matrix.elementaryUnitaryGroup Q σ` contains hyperbolic rescalings by nonzero `σ`-fixed scalars
-(`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_smul_and_inv_smul_and_eq_self`). When in
-addition `t ↦ t + ε σ(t)` is onto `{s : K | σ s = ε * s}` and either `σ` fixes a scalar outside
-`{0, 1}`, `Fintype.card n ≤ 2`, or `Q` has Witt index at least two, every admissible
-`Matrix.siegelTransvection Q σ ε u w c` in `Q.specialIsometryGroup σ` along isotropic `u` with
-`B(u, w) = 0` lies in `Q.elementaryUnitaryGroup σ`
-(`Matrix.mk_mem_elementaryUnitaryGroup_of_coe_eq_siegelTransvection`), feeding
-`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Iwasawa`.
+For an involution $`\sigma` of a field $`K` and an invertible $`\varepsilon`-Hermitian $`Q`
+($`(Q^{\sigma})^{\mathsf{T}} = \varepsilon \cdot Q`) with $`B(x, y) = (\sigma \circ x) \cdot (Q y)`,
+when $`\varepsilon \cdot \varepsilon = 1` and
+$`\exists d \ne 0,\ d + \varepsilon \cdot \sigma(d) = 0`, {name}`Matrix.elementaryUnitaryGroup`
+(for $`Q` and $`\sigma`) contains hyperbolic rescalings by nonzero $`\sigma`-fixed scalars
+({forward}`Matrix.exists_mem_elementaryUnitaryGroup_mulVec_eq_smul_and_inv_smul_and_eq_self`). When
+in addition $`t \mapsto t + \varepsilon \sigma(t)` is onto
+$`\{s \in K \mid \sigma(s) = \varepsilon \cdot s\}` and either $`\sigma` fixes a scalar outside
+$`\{0, 1\}`, {name}`Fintype.card` n at most 2, or $`Q` has Witt index at least two, every admissible
+{name}`Matrix.siegelTransvection` with arguments Q σ ε u w c in {name}`Matrix.specialIsometryGroup`
+of Q and σ along isotropic $`u` with $`B(u, w) = 0` lies in {name}`Matrix.elementaryUnitaryGroup` of
+Q and σ ({forward}`Matrix.mk_mem_elementaryUnitaryGroup_of_coe_eq_siegelTransvection`), feeding
+{module -checked}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Iwasawa`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11 (§10.4, §11.4).
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11 (§10.4, §11.4).
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -71,10 +77,11 @@ private theorem exists_mem_elementary_w_hyperbolic (hσ : Function.Involutive σ
       mul_comm (u * d), hud]
   · simp [← mulVec_mulVec, hc₁, hc₂, unitaryTransvection_mulVec, hex, hfx]
 
-/-- **Hyperbolic rescaling lies in the elementary unitary group.** For involutive `σ`, `ε`-Hermitian
-`Q` with `ε * ε = 1` and `∃ d ≠ 0, d + ε * σ d = 0`, isotropic `e, f` with `B(e, f) = 1`, and
-`a ≠ 0` fixed by `σ`, some `h ∈ Q.elementaryUnitaryGroup σ` sends `e ↦ a • e`, `f ↦ a⁻¹ • f`, and
-fixes `{e, f}ᗮ`. -/
+/-- *Hyperbolic rescaling lies in the elementary unitary group.* For involutive {lean}`σ`,
+{lean}`ε`-Hermitian {lean}`Q` with $`\varepsilon \cdot \varepsilon = 1` and
+{lean}`∃ d ≠ 0, d + ε * σ d = 0`, isotropic $`e, f` with $`B(e, f) = 1`, and $`a \ne 0` fixed by
+{lean}`σ`, some $`h` in {lean}`Q.elementaryUnitaryGroup σ` sends $`e \mapsto a \cdot e`,
+$`f \mapsto a^{-1} \cdot f`, and fixes $`\{e, f\}^{\perp}`. -/
 theorem exists_mem_elementaryUnitaryGroup_mulVec_eq_smul_and_inv_smul_and_eq_self
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1)
     (hadm : ∃ d ≠ 0, d + ε * σ d = 0) {e f : n → K} (he : (σ ∘ e) ⬝ᵥ (Q *ᵥ e) = 0)
@@ -250,11 +257,12 @@ private theorem siegelTransvection_mem_elementary_of_witt_two {u w : n → K} (h
 
 end SiegelGen
 
-/-- **Every Siegel transformation in `Q.specialIsometryGroup σ` lies in the elementary unitary
-group.** For involutive `σ` and invertible `ε`-Hermitian `Q` with surjective `ε`-trace, nonzero
-skew-trace, and either a `σ`-fixed scalar outside `{0, 1}`, `Fintype.card n ≤ 2`, or Witt index at
-least two, any `s ∈ Q.specialIsometryGroup σ` equal to `Q.siegelTransvection σ ε u w c` with `u`
-isotropic and `B(u, w) = 0` belongs to `Q.elementaryUnitaryGroup σ`. -/
+/-- *Every Siegel transformation in {lean}`Q.specialIsometryGroup σ` lies in the elementary unitary
+group.* For involutive {lean}`σ` and invertible {lean}`ε`-Hermitian {lean}`Q` with surjective
+{lean}`ε`-trace, nonzero skew-trace, and either a {lean}`σ`-fixed scalar outside $`\{0, 1\}`,
+{lean}`Fintype.card n ≤ 2`, or Witt index at least two, any {lean}`s ∈ Q.specialIsometryGroup σ`
+equal to {lean}`Q.siegelTransvection σ ε u w c` with {lean}`u` isotropic and $`B(u, w) = 0` belongs
+to {lean}`Q.elementaryUnitaryGroup σ`. -/
 theorem mk_mem_elementaryUnitaryGroup_of_coe_eq_siegelTransvection
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)

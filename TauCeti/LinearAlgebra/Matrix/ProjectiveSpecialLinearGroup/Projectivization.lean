@@ -9,37 +9,42 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `PSL(n, K)` as a subset of the projective space of matrices
+# $`\operatorname{PSL}(n, K)` as a subset of the projective space of matrices
 
-A matrix of `SL(n, K)` is nonzero, so it spans a line of the matrix space and defines a point of
-the projective space `ℙ K (Matrix n n K)`. Central elements of `SL(n, K)` are scalar matrices, so
-this point only depends on the class of the matrix in `PSL(n, K) = SL(n, K) ⧸ Z(SL(n, K))`. This
-gives a map `Matrix.ProjectiveSpecialLinearGroup.toProjectivization`, which is injective: if two
-matrices of determinant one are proportional, the factor is an `n`-th root of unity, and the
-corresponding scalar matrix is central.
+A matrix of $`\operatorname{SL}(n, K)` is nonzero, so it spans a line of the matrix space and
+defines a point of the projective space $`\mathbb{P}(K, \operatorname{Matrix}(n, n, K))`. Central
+elements of $`\operatorname{SL}(n, K)` are scalar matrices, so this point only depends on the class
+of the matrix in $`\operatorname{PSL}(n, K) = \operatorname{SL}(n, K) / Z(\operatorname{SL}(n, K))`.
+This gives a map {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization`, which is
+injective: if two matrices of determinant one are proportional, the factor is an $`n`-th root of
+unity, and the corresponding scalar matrix is central.
 
-Since `det (c • A) = c ^ n * det A`, whether `det A` vanishes only depends on the line of `A`
-(`Matrix.det_rep_mk_ne_zero_iff`), and the line of a nonzero matrix `A` lies in the image exactly
-when `det A` is the `n`-th power of a unit. Over an algebraically closed field the image is the
-whole locus `{x | x.rep.det ≠ 0}` of lines of invertible matrices; for `n = 2` this is the
-complement of the determinant quadric in `ℙ³`. Over `ℂ` the map is a homeomorphism onto this
-open locus, which is proved in
-`TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.Projectivization`.
+Since $`\det (c \cdot A) = c^n \cdot \det A`, whether $`\det A` vanishes only depends on the line of
+$`A` ({forward}`Matrix.det_rep_mk_ne_zero_iff`), and the line of a nonzero matrix $`A` lies in the
+image exactly when $`\det A` is the $`n`-th power of a unit. Over an algebraically closed field the
+image is the whole locus $`\{x \mid \det(\operatorname{rep}(x)) \neq 0\}` of lines of invertible
+matrices; for $`n = 2` this is the complement of the determinant quadric in $`\mathbb{P}^3`. Over
+$`\mathbb{C}` the map is a homeomorphism onto this open locus, which is proved in
+{module -checked}`TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.Projectivization`.
 
 ## Main declarations
 
-* `Matrix.ProjectiveSpecialLinearGroup.toProjectivization`: the map `PSL(n, K) → ℙ K (Matrix n n K)`
-  sending the class of `A` to the line of `A`.
-* `Matrix.ProjectiveSpecialLinearGroup.toProjectivization_injective`: it is injective.
-* `Matrix.ProjectiveSpecialLinearGroup.mk_mem_range_toProjectivization_iff`: the line of `A` lies
-  in its image exactly when `det A` is the `n`-th power of a unit.
-* `Matrix.ProjectiveSpecialLinearGroup.range_toProjectivization`: over an algebraically closed
-  field the image is the locus of lines of invertible matrices.
-* `Matrix.ProjectiveSpecialLinearGroup.toProjectivization_mul_of_eq_mk`,
-  `Matrix.ProjectiveSpecialLinearGroup.toProjectivization_inv_of_eq_mk`: products and inverses
-  are computed on any representing matrices, the inverse through the adjugate.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization`: the map
+  $`\operatorname{PSL}(n, K) \to \mathbb{P}(K, \operatorname{Matrix}(n, n, K))` sending the class of
+  $`A` to the line of $`A`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_injective`: it is injective.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mk_mem_range_toProjectivization_iff`: the line of
+  $`A` lies in its image exactly when $`\det A` is the $`n`-th power of a unit.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.range_toProjectivization`: over an algebraically
+  closed field the image is the locus of lines of invertible matrices.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_mul_of_eq_mk`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_inv_of_eq_mk`: products and
+  inverses are computed on any representing matrices, the inverse through the adjugate.
 -/
 
 public section
@@ -53,7 +58,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 namespace ProjectiveSpecialLinearGroup
 
 omit [Nonempty n] in
-/-- `A⁻¹ * B` is the scalar matrix `r` exactly when `B = r • A`. -/
+/-- $`A^{-1} \cdot B` is the scalar matrix {lean}`r` exactly when $`B = r \cdot A`. -/
 private theorem scalar_eq_coe_inv_mul_iff {R : Type*} [CommRing R] {A B : SpecialLinearGroup n R}
     {r : R} : scalar n r = ((A⁻¹ * B : SpecialLinearGroup n R) : Matrix n n R) ↔
       (B : Matrix n n R) = r • (A : Matrix n n R) := by
@@ -66,7 +71,8 @@ private theorem scalar_eq_coe_inv_mul_iff {R : Type*} [CommRing R] {A B : Specia
     rw [h, Matrix.mul_smul, adjugate_mul, A.det_coe, one_smul]
 
 omit [Nonempty n] in
-/-- Two matrices of `SL(n, R)` which are proportional define the same element of `PSL(n, R)`. -/
+/-- Two matrices of $`\operatorname{SL}(n, R)` which are proportional define the same element of
+$`\operatorname{PSL}(n, R)`. -/
 theorem coe_eq_coe_of_coe_eq_smul {R : Type*} [CommRing R] {A B : SpecialLinearGroup n R} {c : R}
     (h : (B : Matrix n n R) = c • (A : Matrix n n R)) :
     (A : ProjectiveSpecialLinearGroup n R) = B := by
@@ -80,8 +86,9 @@ section Field
 variable {K : Type*} [Field K]
 
 variable (n K) in
-/-- The point of the projective space of `n × n` matrices defined by an element of `PSL(n, K)`:
-the line spanned by any matrix of `SL(n, K)` representing it. -/
+/-- The point of the projective space of $`n \times n` matrices defined by an element of
+$`\operatorname{PSL}(n, K)`: the line spanned by any matrix of $`\operatorname{SL}(n, K)`
+representing it. -/
 def toProjectivization : ProjectiveSpecialLinearGroup n K → ℙ K (Matrix n n K) :=
   Quotient.lift (fun A : SpecialLinearGroup n K ↦ .mk K (A : Matrix n n K) A.coe_ne_zero)
     fun A B h ↦ by
@@ -97,7 +104,8 @@ theorem toProjectivization_mk (A : SpecialLinearGroup n K) :
     toProjectivization n K A = .mk K (A : Matrix n n K) A.coe_ne_zero :=
   (rfl)
 
-/-- An element of `PSL(n, K)` is determined by the line of its representing matrices. -/
+/-- An element of $`\operatorname{PSL}(n, K)` is determined by the line of its representing
+matrices. -/
 theorem toProjectivization_injective : Function.Injective (toProjectivization n K) := by
   intro g h hgh
   induction g using QuotientGroup.induction_on with | H A => ?_
@@ -112,16 +120,16 @@ theorem _root_.Matrix.det_rep_mk_ne_zero_iff {A : Matrix n n K} (hA : A ≠ 0) :
   obtain ⟨a, ha⟩ := Projectivization.exists_smul_eq_mk_rep K A hA
   rw [← ha, Units.smul_def, det_smul, mul_ne_zero_iff, and_iff_right (pow_ne_zero _ a.ne_zero)]
 
-/-- If `c ^ n = det A` for a nonzero `c`, then `c⁻¹ • A` is a matrix of `SL(n, K)` whose class
-maps to the line of `A`. -/
+/-- If $`c^n = \det A` for a nonzero {lean}`c`, then $`c^{-1} \cdot A` is a matrix of
+$`\operatorname{SL}(n, K)` whose class maps to the line of {lean}`A`. -/
 theorem exists_coe_eq_inv_smul_of_pow_eq_det {A : Matrix n n K} (hA : A ≠ 0) {c : K} (hc0 : c ≠ 0)
     (hc : c ^ Fintype.card n = A.det) : ∃ B : SpecialLinearGroup n K,
       (B : Matrix n n K) = c⁻¹ • A ∧ toProjectivization n K B = .mk K A hA := by
   refine ⟨⟨c⁻¹ • A, by simp [← hc, hc0]⟩, rfl, ?_⟩
   exact (Projectivization.mk_eq_mk_iff' K _ _ _ _).2 ⟨c⁻¹, rfl⟩
 
-/-- The line of a nonzero matrix `A` comes from `PSL(n, K)` exactly when `det A` is the `n`-th
-power of a unit. -/
+/-- The line of a nonzero matrix {lean}`A` comes from $`\operatorname{PSL}(n, K)` exactly when
+{lean}`det A` is the {lean}`n`-th power of a unit. -/
 theorem mk_mem_range_toProjectivization_iff {A : Matrix n n K} (hA : A ≠ 0) :
     Projectivization.mk K A hA ∈ Set.range (toProjectivization n K) ↔
       ∃ c : Kˣ, (c : K) ^ Fintype.card n = A.det := by
@@ -136,8 +144,8 @@ theorem mk_mem_range_toProjectivization_iff {A : Matrix n n K} (hA : A ≠ 0) :
     obtain ⟨B, -, hB⟩ := exists_coe_eq_inv_smul_of_pow_eq_det hA c.ne_zero hc
     exact ⟨B, hB⟩
 
-/-- Over an algebraically closed field, the image of `PSL(n, K)` in the projective space of
-matrices is the locus of lines of invertible matrices. -/
+/-- Over an algebraically closed field, the image of $`\operatorname{PSL}(n, K)` in the projective
+space of matrices is the locus of lines of invertible matrices. -/
 theorem range_toProjectivization [IsAlgClosed K] :
     Set.range (toProjectivization n K) = {x | x.rep.det ≠ 0} := by
   ext x
@@ -150,8 +158,9 @@ theorem range_toProjectivization [IsAlgClosed K] :
     obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq A.det (Fintype.card_pos (α := n))
     exact ⟨Units.mk0 c (by rintro rfl; exact h (by rw [← hc, zero_pow Fintype.card_ne_zero])), hc⟩
 
-/-- If `g` and `h` are the lines of `A` and `B`, then `g * h` is the line of `A * B`: the matrices
-representing `g` and `h` in `SL(n, K)` are nonzero multiples of `A` and `B`. -/
+/-- If {lean}`g` and {lean}`h` are the lines of {lean}`A` and {lean}`B`, then $`g \cdot h` is the
+line of $`A \cdot B`: the matrices representing {lean}`g` and {lean}`h` in
+$`\operatorname{SL}(n, K)` are nonzero multiples of {lean}`A` and {lean}`B`. -/
 theorem toProjectivization_mul_of_eq_mk {g h : ProjectiveSpecialLinearGroup n K}
     {A B : Matrix n n K} {hA : A ≠ 0} {hB : B ≠ 0}
     (hg : toProjectivization n K g = .mk K A hA) (hh : toProjectivization n K h = .mk K B hB) :
@@ -167,9 +176,9 @@ theorem toProjectivization_mul_of_eq_mk {g h : ProjectiveSpecialLinearGroup n K}
   rw [← QuotientGroup.mk_mul, toProjectivization_mk]
   exact (Projectivization.mk_eq_mk_iff' K _ _ _ _).2 ⟨a * b, hprod.symm⟩
 
-/-- If `g` is the line of `A`, then `g⁻¹` is the line of the adjugate of `A`: the inverse of a
-matrix of determinant one is its adjugate, and the adjugate of a multiple of `A` is a multiple of
-the adjugate of `A`. -/
+/-- If {lean}`g` is the line of {lean}`A`, then $`g^{-1}` is the line of the adjugate of {lean}`A`:
+the inverse of a matrix of determinant one is its adjugate, and the adjugate of a multiple of
+{lean}`A` is a multiple of the adjugate of {lean}`A`. -/
 theorem toProjectivization_inv_of_eq_mk {g : ProjectiveSpecialLinearGroup n K} {A : Matrix n n K}
     {hA : A ≠ 0} (hg : toProjectivization n K g = .mk K A hA) :
     ∃ hA' : A.adjugate ≠ 0, toProjectivization n K g⁻¹ = .mk K A.adjugate hA' := by

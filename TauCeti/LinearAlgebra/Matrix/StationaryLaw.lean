@@ -11,30 +11,33 @@ public import TauCeti.LinearAlgebra.Matrix.Communication
 import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stationary law of an irreducible Q-matrix
 
-Let `Q` be a Q-matrix (`Matrix.IsQMatrix`) on a finite set of states, the rate matrix of a
+Let $`Q` be a Q-matrix ({name}`Matrix.IsQMatrix`) on a finite set of states, the rate matrix of a
 continuous-time Markov chain, and suppose that it is an irreducible generator
-(`Matrix.IsIrreducibleGenerator`): every state leads to every state through positive rates.
-A row vector `π` with `π ᵥ* Q = 0` is a stationary vector of the chain; a stationary vector
+({name}`Matrix.IsIrreducibleGenerator`): every state leads to every state through positive rates.
+A row vector $`\pi` with $`\pi Q = 0` is a stationary vector of the chain; a stationary vector
 with nonnegative entries summing to one is a stationary law. This file shows that when the set of
 states is nonempty there is exactly one stationary law, and that all its entries are strictly
 positive. No aperiodicity condition enters: the statement concerns the rates only.
 
 More precisely, the stationary vectors of an irreducible Q-matrix form a line, spanned by any
-nonzero one (`Matrix.IsQMatrix.exists_eq_smul_of_vecMul_eq_zero`), and that line contains a
+nonzero one ({forward}`Matrix.IsQMatrix.exists_eq_smul_of_vecMul_eq_zero`), and that line contains a
 vector with strictly positive entries. Hence a stationary vector whose entries sum to one, of any
 sign a priori, is the stationary law, and so it is strictly positive.
 
 Existence comes from the arborescence sums of the rates, which give a strictly positive stationary
-vector (`TauCeti.arborescenceSum_vecMul_of_sum_eq_zero`). Uniqueness is the Perron–Frobenius
-theorem applied to the transpose of the uniformized matrix `1 + r⁻¹ • Q`, for a rate `r > 0`
-at least every total jump rate: that matrix is irreducible
-(`Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`), and `π ᵥ* Q = 0` says exactly that `π`
-is fixed by it (`Matrix.vecMul_uniformized_eq_self_iff`). All statements hold over any linearly
-ordered field.
+vector ({name}`TauCeti.arborescenceSum_vecMul_of_sum_eq_zero`). Uniqueness is the Perron–Frobenius
+theorem applied to the transpose of the uniformized matrix $`1 + r^{-1} \cdot Q`, for a rate
+$`r > 0` at least every total jump rate: that matrix is irreducible
+({name}`Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`), and $`\pi Q = 0` says exactly that
+$`\pi` is fixed by it ({name}`Matrix.vecMul_uniformized_eq_self_iff`). All statements hold over any
+linearly ordered field.
 
 Together, existence and uniqueness give the Markov chain tree theorem for Q-matrices: the
 stationary law is the vector of arborescence sums of the rates divided by their total. An
@@ -42,32 +45,32 @@ arborescence uses no diagonal entry, so only the off-diagonal rates enter this f
 
 ## Main results
 
-* `Matrix.IsMetzler.arborescenceSum_pos`: the arborescence sums of an irreducible generator with
-  nonnegative off-diagonal entries, such as an irreducible Q-matrix, are strictly positive.
-* `Matrix.IsQMatrix.exists_stationary`: an irreducible Q-matrix on a nonempty set of states has a
-  stationary vector with strictly positive entries summing to one.
-* `Matrix.IsQMatrix.exists_eq_smul_of_vecMul_eq_zero`: every stationary vector of an irreducible
-  Q-matrix is a multiple of any nonzero one.
-* `Matrix.IsQMatrix.eq_of_vecMul_eq_zero`: two stationary vectors whose entries sum to one are
-  equal.
-* `Matrix.IsQMatrix.pos_of_vecMul_eq_zero`: a stationary vector whose entries sum to one has
-  strictly positive entries.
-* `Matrix.IsQMatrix.existsUnique_stationary`: an irreducible Q-matrix on a nonempty set of states
-  has exactly one stationary law.
-* `Matrix.IsQMatrix.eq_arborescenceSum_div_of_vecMul_eq_zero`: a stationary vector whose entries
-  sum to one is the vector of arborescence sums divided by their total.
-* `Matrix.IsQMatrix.stationary_iff_eq_arborescenceSum_div`: the Markov chain tree theorem for an
-  irreducible Q-matrix, the formula for its stationary law.
+* {forward}`Matrix.IsMetzler.arborescenceSum_pos`: the arborescence sums of an irreducible generator
+  with nonnegative off-diagonal entries, such as an irreducible Q-matrix, are strictly positive.
+* {forward}`Matrix.IsQMatrix.exists_stationary`: an irreducible Q-matrix on a nonempty set of states
+  has a stationary vector with strictly positive entries summing to one.
+* {forward}`Matrix.IsQMatrix.exists_eq_smul_of_vecMul_eq_zero`: every stationary vector of an
+  irreducible Q-matrix is a multiple of any nonzero one.
+* {forward}`Matrix.IsQMatrix.eq_of_vecMul_eq_zero`: two stationary vectors whose entries sum to one
+  are equal.
+* {forward}`Matrix.IsQMatrix.pos_of_vecMul_eq_zero`: a stationary vector whose entries sum to one
+  has strictly positive entries.
+* {forward}`Matrix.IsQMatrix.existsUnique_stationary`: an irreducible Q-matrix on a nonempty set of
+  states has exactly one stationary law.
+* {forward}`Matrix.IsQMatrix.eq_arborescenceSum_div_of_vecMul_eq_zero`: a stationary vector whose
+  entries sum to one is the vector of arborescence sums divided by their total.
+* {forward}`Matrix.IsQMatrix.stationary_iff_eq_arborescenceSum_div`: the Markov chain tree theorem
+  for an irreducible Q-matrix, the formula for its stationary law.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979, Section 1.1, p. 3, for the
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979, Section 1.1, p. 3, for the
   existence and uniqueness of the equilibrium distribution of an irreducible process on a finite
   state space.
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, American
-  Mathematical Society, 2017, Section 20.1, for the uniformized matrix `1 + r⁻¹ • Q` and its
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, American
+  Mathematical Society, 2017, Section 20.1, for the uniformized matrix $`1 + r^{-1} \cdot Q` and its
   stationary vectors.
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press,
   2016, §4.4 and Exercise 4.12 (the Markov chain tree theorem for stochastic matrices).
 -/
 
@@ -94,8 +97,8 @@ end IsMetzler
 
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] {Q : Matrix n n R}
 
-/-- A rate at least every total jump rate of a Q-matrix makes its uniformized matrix irreducible
-and the stationary vectors of `Q` its fixed vectors; this packages the transposed form used with
+/-- A rate at least every total jump rate of a Q-matrix makes its uniformized matrix irreducible and
+the stationary vectors of {lean}`Q` its fixed vectors; this packages the transposed form used with
 the Perron–Frobenius theorem. -/
 private theorem IsQMatrix.exists_isIrreducible_transpose (hQ : Q.IsQMatrix)
     (hirr : Q.IsIrreducibleGenerator) :
@@ -133,8 +136,8 @@ private theorem IsQMatrix.stationary_arborescenceSum_div [DecidableEq n] [Nonemp
       funext fun i ↦ by rw [Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
     rw [ha, smul_vecMul, ha0, smul_zero]
 
-/-- **Existence of a stationary law.** An irreducible Q-matrix on a nonempty set of states has a
-stationary vector `π`, `π ᵥ* Q = 0`, whose entries are strictly positive and sum to one. -/
+/-- *Existence of a stationary law.* An irreducible Q-matrix on a nonempty set of states has a
+stationary vector $`\pi`, $`\pi Q = 0`, whose entries are strictly positive and sum to one. -/
 theorem IsQMatrix.exists_stationary [Nonempty n] (hQ : Q.IsQMatrix)
     (hirr : Q.IsIrreducibleGenerator) :
     ∃ π : n → R, (∀ i, 0 < π i) ∧ ∑ i, π i = 1 ∧ π ᵥ* Q = 0 := by
@@ -142,8 +145,8 @@ theorem IsQMatrix.exists_stationary [Nonempty n] (hQ : Q.IsQMatrix)
   -- The vector of arborescence sums of the rates, normalized, is such a vector.
   exact ⟨_, hQ.stationary_arborescenceSum_div hirr⟩
 
-/-- The stationary vectors of an irreducible Q-matrix form a line: every vector `w` with
-`w ᵥ* Q = 0` is a multiple of any nonzero vector `v` with `v ᵥ* Q = 0`. -/
+/-- The stationary vectors of an irreducible Q-matrix form a line: every vector {lean}`w` with
+{lean}`w ᵥ* Q = 0` is a multiple of any nonzero vector {lean}`v` with {lean}`v ᵥ* Q = 0`. -/
 theorem IsQMatrix.exists_eq_smul_of_vecMul_eq_zero (hQ : Q.IsQMatrix)
     (hirr : Q.IsIrreducibleGenerator) {v w : n → R} (hv0 : v ≠ 0) (hv : v ᵥ* Q = 0)
     (hw : w ᵥ* Q = 0) : ∃ c : R, w = c • v := by
@@ -157,7 +160,7 @@ theorem IsQMatrix.exists_eq_smul_of_vecMul_eq_zero (hQ : Q.IsQMatrix)
   have ha : a ≠ 0 := by rintro rfl; exact hv0 (zero_smul R π)
   exact ⟨b / a, by rw [smul_smul, div_mul_cancel₀ b ha]⟩
 
-/-- **Uniqueness of the stationary law.** For an irreducible Q-matrix, two stationary vectors
+/-- *Uniqueness of the stationary law.* For an irreducible Q-matrix, two stationary vectors
 whose entries sum to one are equal; no sign condition is needed. -/
 theorem IsQMatrix.eq_of_vecMul_eq_zero (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducibleGenerator)
     {π ν : n → R} (hπ : ∑ i, π i = 1) (hπQ : π ᵥ* Q = 0) (hν : ∑ i, ν i = 1)
@@ -167,7 +170,7 @@ theorem IsQMatrix.eq_of_vecMul_eq_zero (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducibl
   have hc : c = 1 := by simpa [← mul_sum, hπ] using hν
   rw [hc, one_smul]
 
-/-- **Positivity of the stationary law.** For an irreducible Q-matrix, a stationary vector whose
+/-- *Positivity of the stationary law.* For an irreducible Q-matrix, a stationary vector whose
 entries sum to one has strictly positive entries. -/
 theorem IsQMatrix.pos_of_vecMul_eq_zero (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducibleGenerator)
     {π : n → R} (hπ : ∑ i, π i = 1) (hπQ : π ᵥ* Q = 0) (i : n) : 0 < π i := by
@@ -176,9 +179,9 @@ theorem IsQMatrix.pos_of_vecMul_eq_zero (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducib
   rw [hQ.eq_of_vecMul_eq_zero hirr hπ hπQ hνsum hνQ]
   exact hν i
 
-/-- **The stationary law of an irreducible Q-matrix.** An irreducible Q-matrix on a nonempty set
-of states has exactly one stationary law: one vector `π` with nonnegative entries summing to one
-and `π ᵥ* Q = 0`. Its entries are strictly positive (`Matrix.IsQMatrix.pos_of_vecMul_eq_zero`). -/
+/-- *The stationary law of an irreducible Q-matrix.* An irreducible Q-matrix on a nonempty set of
+states has exactly one stationary law: one vector $`\pi` with nonnegative entries summing to one and
+$`\pi Q = 0`. Its entries are strictly positive ({name}`Matrix.IsQMatrix.pos_of_vecMul_eq_zero`). -/
 theorem IsQMatrix.existsUnique_stationary [Nonempty n] (hQ : Q.IsQMatrix)
     (hirr : Q.IsIrreducibleGenerator) :
     ∃! π : n → R, (∀ i, 0 ≤ π i) ∧ ∑ i, π i = 1 ∧ π ᵥ* Q = 0 := by
@@ -187,7 +190,7 @@ theorem IsQMatrix.existsUnique_stationary [Nonempty n] (hQ : Q.IsQMatrix)
     fun ν ⟨_, hνsum, hνQ⟩ ↦ hQ.eq_of_vecMul_eq_zero hirr hνsum hνQ hsum hπQ⟩
 
 /-- For an irreducible Q-matrix, a stationary vector whose entries sum to one, of any sign a
-priori, is the vector of arborescence sums of `Q` divided by their total. -/
+priori, is the vector of arborescence sums of {lean}`Q` divided by their total. -/
 theorem IsQMatrix.eq_arborescenceSum_div_of_vecMul_eq_zero [DecidableEq n] (hQ : Q.IsQMatrix)
     (hirr : Q.IsIrreducibleGenerator) {π : n → R} (hπ : ∑ i, π i = 1) (hπQ : π ᵥ* Q = 0)
     (i : n) : π i = TauCeti.arborescenceSum Q i / ∑ j, TauCeti.arborescenceSum Q j := by
@@ -195,9 +198,9 @@ theorem IsQMatrix.eq_arborescenceSum_div_of_vecMul_eq_zero [DecidableEq n] (hQ :
   obtain ⟨-, hsum, hQ0⟩ := hQ.stationary_arborescenceSum_div hirr
   exact congr_fun (hQ.eq_of_vecMul_eq_zero hirr hπ hπQ hsum hQ0) i
 
-/-- **The Markov chain tree theorem for a Q-matrix.** A vector is a stationary law of an
-irreducible Q-matrix on a nonempty set of states, that is, it has nonnegative entries summing to
-one and `π ᵥ* Q = 0`, exactly when its entries are the arborescence sums of `Q` divided by their
+/-- *The Markov chain tree theorem for a Q-matrix.* A vector is a stationary law of an irreducible
+Q-matrix on a nonempty set of states, that is, it has nonnegative entries summing to one and
+{lean}`π ᵥ* Q = 0`, exactly when its entries are the arborescence sums of {lean}`Q` divided by their
 total. -/
 theorem IsQMatrix.stationary_iff_eq_arborescenceSum_div [DecidableEq n] [Nonempty n]
     (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducibleGenerator) (π : n → R) :
@@ -213,8 +216,8 @@ section Examples
 
 /-! ### Examples
 
-The two-state Q-matrix `[[-1, 1], [2, -2]]` is irreducible, and its arborescence sums are `2`
-and `1`, so its stationary law is `(2/3, 1/3)`. Irreducibility is needed for uniqueness: for the
+The two-state Q-matrix $`[[-1, 1], [2, -2]]` is irreducible, and its arborescence sums are $`2`
+and $`1`, so its stationary law is $`(2/3, 1/3)`. Irreducibility is needed for uniqueness: for the
 zero matrix on two states, which is a Q-matrix but not an irreducible generator, every probability
 vector is stationary. -/
 

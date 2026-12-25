@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Unit rows in the left kernel of rectangular matrices
 
@@ -22,11 +24,13 @@ first matrix has a nonzero right null vector.
 
 ## Provenance
 
-The common-kernel argument adapts `New.Exchange.exists_unit_dotProduct_col_eq_zero` from
-[lsernau/grh-lean, `NegativeIndices.lean` at `72fead1`][negative-indices]
+The common-kernel argument adapts
+[New.Exchange.exists\_unit\_dotProduct\_col\_eq\_zero][NegativeIndices-78] from
+[lsernau/grh-lean, NegativeIndices.lean at commit 72fead1][negative-indices]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [negative-indices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean
+[NegativeIndices-78]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean#L78
 -/
 
 public section

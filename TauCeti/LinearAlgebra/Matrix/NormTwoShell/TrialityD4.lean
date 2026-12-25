@@ -8,28 +8,32 @@ module
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.TypeD
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover.Reindex
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered signed root orbits of D₄ triality
 
-The twelve positive roots are listed in simple-root coordinates numbered as in `CartanMatrix.D`,
-with the central vertex at index `2`. Together with their negatives they enumerate the entire
-norm-two shell. The numbered triality `(0 3 1)` has six orbits on the positive roots.
+The twelve positive roots are listed in simple-root coordinates numbered as in
+{name}`CartanMatrix.D`, with the central vertex at index $`2`. Together with their negatives they
+enumerate the entire norm-two shell. The numbered triality $`(0\ 3\ 1)` has six orbits on the
+positive roots.
 
-`TauCeti.D4Triality.rootEquiv` proves completeness of the enumeration using
-`TauCeti.typeDNormTwoShellEquiv`. `TauCeti.D4Triality.sameCycle_next_iff` identifies exactly
-its root orbits. `TauCeti.D4Triality.minimalPeriod_representative` certifies their actual
-lengths, and `TauCeti.D4Triality.prod_rootSign_orbit` computes monodromy over those lengths.
-`TauCeti.D4Triality.inversionSign_root` computes the pinning signs from the
-ordered sign cover, and `TauCeti.D4Triality.orbitCoeff_next` gives the coefficients of the
-signed invariant root vectors. The two nonconstant sign patterns cannot be omitted when
-constructing the fixed Lie algebra. The finite coordinate, index, and sign tables are exposed
-for exact certificate computation; the shell-enumerating equivalence remains abstract.
+{forward}`TauCeti.D4Triality.rootEquiv` proves completeness of the enumeration using
+{name}`TauCeti.typeDNormTwoShellEquiv`. {forward}`TauCeti.D4Triality.sameCycle_next_iff` identifies
+exactly its root orbits. {forward}`TauCeti.D4Triality.minimalPeriod_representative` certifies their
+actual lengths, and {forward}`TauCeti.D4Triality.prod_rootSign_orbit` computes monodromy over those
+lengths. {forward}`TauCeti.D4Triality.inversionSign_root` computes the pinning signs from the
+ordered sign cover, and {forward}`TauCeti.D4Triality.orbitCoeff_next` gives the coefficients of the
+signed invariant root vectors. The two nonconstant sign patterns cannot be omitted when constructing
+the fixed Lie algebra. The finite coordinate, index, and sign tables are exposed for exact
+certificate computation; the shell-enumerating equivalence remains abstract.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -45,7 +49,7 @@ open _root_.Matrix
     ![0, 1, 1, 1], ![1, 1, 1, 0], ![1, 0, 1, 1],
     ![1, 1, 1, 1], ![1, 1, 2, 1]]
 
-/-- `false` selects a positive root and `true` its negative. -/
+/-- {name}`false` selects a positive root and {name}`true` its negative. -/
 def root (negative : Bool) (i : Fin 12) : (CartanMatrix.D 4).normTwoShell :=
   ⟨if negative then -positiveRoot i else positiveRoot i, by
     rw [mem_normTwoShell]

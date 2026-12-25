@@ -25,19 +25,21 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Neg
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 
+set_option doc.verso true
+
 /-!
 # Inertia of symmetric matrices by Descartes' rule of signs
 
-For a symmetric matrix with characteristic polynomial `p`, the positive and negative
-indices over any ordered real closed extension are the sign variations of `p(X)` and
-`p(-X)`. The multiplicity of zero gives the nullity. All three quantities can therefore
-be read off over the original ring. For a matrix of size `N`, the traces of powers
-`1` through `N` determine all three by `Matrix.charpoly_eq_of_trace_pow_eq`.
+For a symmetric matrix with characteristic polynomial $`p`, the positive and negative
+indices over any ordered real closed extension are the sign variations of $`p(X)` and
+$`p(-X)`. The multiplicity of zero gives the nullity. All three quantities can therefore
+be read off over the original ring. For a matrix of size $`N`, the traces of powers
+$`1` through $`N` determine all three by {name}`Matrix.charpoly_eq_of_trace_pow_eq`.
 
 The spectral theorem gives an orthogonal diagonalization, so the weights in Sylvester's
 law of inertia are precisely the characteristic roots with multiplicity. Descartes' rule
 is exact for this split polynomial. For the signature formula in terms of power traces
-see Basu, Pollack and Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Proposition
+see Basu, Pollack and Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Proposition
 8.20 and Algorithm 8.18, pp. 300–301.
 -/
 
@@ -119,7 +121,7 @@ theorem sigPos_toQuadraticForm'_eq_signVariations_charpoly (hA : A.IsSymm) :
   simp [Set.ncard_eq_toFinset_card', ← Finset.filter_val]
 
 /-- The negative index of a symmetric matrix over a real closed field counts the
-variations after replacing `X` by `-X` in its characteristic polynomial. -/
+variations after replacing {name}`X` by $`-X` in its characteristic polynomial. -/
 theorem sigNeg_toQuadraticForm'_eq_signVariations_charpoly_comp_neg_X (hA : A.IsSymm) :
     sigNeg A.toQuadraticForm' = (A.charpoly.comp (-X)).signVariations := by
   have hscalar : (-1 : R[X]) ^ Fintype.card n = C ((-1 : R) ^ Fintype.card n) := by simp
@@ -129,7 +131,7 @@ theorem sigNeg_toQuadraticForm'_eq_signVariations_charpoly_comp_neg_X (hA : A.Is
 
 variable {K : Type*} [CommRing K] [LinearOrder K] {H : Matrix n n K} {ι : K →+* R}
 
-/-- **Inertia from the characteristic polynomial.** In any ordered real closed extension,
+/-- *Inertia from the characteristic polynomial.* In any ordered real closed extension,
 the two indices and nullity of a symmetric matrix are determined by the coefficients
 over the original ring. This includes matrices of size zero. -/
 theorem inertia_eq_signVariations_charpoly (hH : H.IsSymm) (hι : StrictMono ι) :
@@ -147,8 +149,8 @@ theorem inertia_eq_signVariations_charpoly (hH : H.IsSymm) (hι : StrictMono ι)
     simpa only [map_zero, rootMultiplicity_eq_natTrailingDegree'] using
       (eq_rootMultiplicity_map (p := H.charpoly) hι.injective 0).symm
 
-/-- **Inertia from power traces.** Two symmetric matrices of the same size with matching
-traces of powers `1` through `n` have equal inertia, even when the two matrices are
+/-- *Inertia from power traces.* Two symmetric matrices of the same size with matching
+traces of powers $`1` through {lean}`n` have equal inertia, even when the two matrices are
 interpreted in different ordered real closed extensions. -/
 theorem inertia_eq_of_trace_pow_eq {m S : Type*} [Fintype m] [DecidableEq m] [Field S]
     [LinearOrder S] [IsStrictOrderedRing S] [IsRealClosed S] {G : Matrix m m K} {κ : K →+* S}

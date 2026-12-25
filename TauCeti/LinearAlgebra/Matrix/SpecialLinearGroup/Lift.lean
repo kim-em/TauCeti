@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting special-linear matrices
@@ -22,18 +25,18 @@ lift; in particular, upper-triangular determinant-one matrices lift to upper-tri
 
 ## Main declarations
 
-* `Matrix.SpecialLinearGroup.toGL_map`: entrywise scalar change is compatible with the
+* {forward}`Matrix.SpecialLinearGroup.toGL_map`: entrywise scalar change is compatible with the
   inclusion into the general linear group.
-* `Matrix.SpecialLinearGroup.exists_map_eq_of_map_eq`: a lift of a determinant-one matrix
+* {forward}`Matrix.SpecialLinearGroup.exists_map_eq_of_map_eq`: a lift of a determinant-one matrix
   corrects to a determinant-one lift with at least the same vanishing entries.
-* `Matrix.SpecialLinearGroup.map_surjective`: a surjective ring homomorphism that reflects units
-  is surjective on special-linear groups.
-* `Matrix.SpecialLinearGroup.exists_isUpperTriangular_map_eq`: the same holds for
+* {forward}`Matrix.SpecialLinearGroup.map_surjective`: a surjective ring homomorphism that reflects
+  units is surjective on special-linear groups.
+* {forward}`Matrix.SpecialLinearGroup.exists_isUpperTriangular_map_eq`: the same holds for
   upper-triangular determinant-one matrices.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 2.
 -/
 
 public section

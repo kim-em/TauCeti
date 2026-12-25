@@ -12,22 +12,24 @@ import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.Tactic.Linarith
 import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.NegSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-semidefinite matrix algebra
 
-This file supplements Mathlib's `Matrix.PosSemidef` API for matrices indexed by arbitrary types.
-It provides constant matrices, finite Schur products, Schur powers,
-products of weights over unions and symmetric differences of finite sets, the quadratic-form
-characterization, and conversion of quadratic forms to nonnegative reals.
-It also gives block matrix-vector constraints over commutative star-ordered rings with a
-proper star: a null vector of a diagonal block is a null vector of the block above or below it.
-In particular, a zero lower-right diagonal block forces both off-diagonal blocks to vanish.
-Over the same rings, `0 ≤ A ≤ B` forces every null vector of `B` to be a null vector of `A`.
-Over an ordered ring with trivial star, the sum of all entries of a positive-semidefinite matrix
-is at most its size times its trace.
-Over any partially ordered star ring in which addition is monotone (`AddLeftMono`), a block
-diagonal matrix `fromBlocks A 0 0 D` is positive semidefinite exactly when both of its diagonal
+This file supplements Mathlib's {name}`Matrix.PosSemidef` API for matrices indexed by arbitrary
+types. It provides constant matrices, finite Schur products, Schur powers, products of weights over
+unions and symmetric differences of finite sets, the quadratic-form characterization, and conversion
+of quadratic forms to nonnegative reals. It also gives block matrix-vector constraints over
+commutative star-ordered rings with a proper star: a null vector of a diagonal block is a null
+vector of the block above or below it. In particular, a zero lower-right diagonal block forces both
+off-diagonal blocks to vanish. Over the same rings, $`0 \le A \le B` forces every null vector of
+$`B` to be a null vector of $`A`. Over an ordered ring with trivial star, the sum of all entries of
+a positive-semidefinite matrix is at most its size times its trace. Over any partially ordered star
+ring in which addition is monotone ({name}`AddLeftMono`), a block diagonal matrix
+$`\operatorname{fromBlocks}(A, 0, 0, D)` is positive semidefinite exactly when both of its diagonal
 blocks are; hence, in the Loewner order, two block matrices with the same off-diagonal blocks
 compare exactly when their diagonal blocks do. Neither statement needs finite index types.
 
@@ -37,77 +39,80 @@ but do not depend on Tau Ceti's positive-definite-function theory.
 The positive-weights inequality bounds the dot-product square of the weighted vector sum
 by the sum of the weighted quadratic forms. Its real case is used in Friedrichs’
 stability theorem (P. D. Lax,
-*Hyperbolic Partial Differential Equations*, 2006, Theorem 8.1, p. 85), with the weights
-`(2n)⁻¹ ± (μ/2) A`, which are positive semidefinite for symmetric `A` with
-`n μ |⟪A ξ, ξ⟫| ≤ |ξ|²`.
+_Hyperbolic Partial Differential Equations_, 2006, Theorem 8.1, p. 85), with the weights
+$`(2n)^{-1} \pm (\mu/2) A`, which are positive semidefinite for symmetric $`A` with
+$`n \mu |\langle A \xi, \xi \rangle| \le |\xi|^2`.
 
-For the McKay matrix `M` of a finite subgroup of `SU(2)`, the vector of irreducible
-dimensions satisfies `M *ᵥ δ = 2 • δ`. The resulting positive semidefiniteness of `2 • 1 - M`
-is used in the affine Dynkin classification.
+For the McKay matrix $`M` of a finite subgroup of $`\operatorname{SU}(2)`, the vector of irreducible
+dimensions satisfies $`M \delta = 2 \delta`. The resulting positive semidefiniteness of
+$`2 \cdot 1 - M` is used in the affine Dynkin classification.
 
 ## References
 
-* R. Steinberg, *Finite subgroups of SU₂, Dynkin diagrams and affine Coxeter elements*,
+* R. Steinberg, _Finite subgroups of SU₂, Dynkin diagrams and affine Coxeter elements_,
   Pacific J. Math. 118 (1985), §1.
-* J. McKay, *Graphs, singularities, and finite groups* (1980).
+* J. McKay, _Graphs, singularities, and finite groups_ (1980).
 
 ## Main declarations
 
-* `TauCeti.star_sum_mulVec_dotProduct_self_le`: the positive-weights inequality.
-* `Matrix.IsSymm.posSemidef_smul_one_add` and `Matrix.IsSymm.posSemidef_smul_one_sub`:
-  `c ± A` is positive semidefinite when the quadratic form of the real symmetric matrix `A` is
-  bounded by `c |ξ|²` from the appropriate side.
-* `Matrix.IsSymm.dotProduct_smul_one_sub_mulVec_nonneg_of_pos_eigenvector` and
-  `Matrix.IsSymm.posSemidef_smul_one_sub_of_pos_eigenvector`: an eigenvalue with a strictly
+* {forward}`TauCeti.star_sum_mulVec_dotProduct_self_le`: the positive-weights inequality.
+* {forward}`Matrix.IsSymm.posSemidef_smul_one_add` and
+  {forward}`Matrix.IsSymm.posSemidef_smul_one_sub`: $`c \pm A` is positive semidefinite when the
+  quadratic form of the real symmetric matrix $`A` is bounded by $`c |\xi|^2` from the appropriate
+  side.
+* {forward}`Matrix.IsSymm.dotProduct_smul_one_sub_mulVec_nonneg_of_pos_eigenvector` and
+  {forward}`Matrix.IsSymm.posSemidef_smul_one_sub_of_pos_eigenvector`: an eigenvalue with a strictly
   positive eigenvector gives a positive semidefinite shift for a symmetric matrix with
   nonnegative off-diagonal entries.
-* `Matrix.posSemidef_vecMulVec_self`: the outer product `vecMulVec a a` over a ring with trivial
-  star.
-* `TauCeti.posSemidef_const_one` and `TauCeti.posSemidef_const_of_nonneg`: constant matrices.
-* `TauCeti.posSemidef_iff_finite_sum`: the quadratic-form characterization.
-* `Matrix.posSemidef_iff_forall_posSemidef_submatrix`: an arbitrary-index matrix is positive
-  semidefinite exactly when all its submatrices at tuples of indices are.
-* `Matrix.PosSemidef.sum_entries_nonneg`: the sum of all entries of a finite positive-semidefinite
-  matrix is nonnegative.
-* `TauCeti.posSemidef_schur_finset_prod` and `Matrix.PosSemidef.hadamard_pow`: finite Schur
-  products and Schur powers.
-* `Matrix.PosSemidef.sum_sum_mul_nonneg`: the entrywise pairing `∑ i, ∑ j, A i j * B i j` of two
-  positive-semidefinite matrices is nonnegative.
-* `TauCeti.posSemidef_prod_union`: the matrix `(i, j) ↦ ∏_{a ∈ L i ∪ L j} w a` for weights in
-  `[0, 1]`.
-* `TauCeti.posSemidef_prod_symmDiff`: the matrix `(i, j) ↦ ∏_{a ∈ L i ∆ L j} w a` for weights in
-  `[-1, 1]`.
-* `Matrix.PosSemidef.toBlocks₁₁`, `Matrix.PosSemidef.toBlocks₂₂` and
-  `Matrix.PosSemidef.overlapping_blocks`: positivity of principal blocks.
-* `Matrix.PosSemidef.fromBlocks_zero_zero`: positivity of the block-diagonal matrix
-  `fromBlocks A 0 0 D`.
-* `Matrix.PosSemidef.toBlocks₁₂_mulVec_eq_zero` and
-  `Matrix.PosSemidef.toBlocks₂₁_mulVec_eq_zero`: block null-vector constraints.
-* `Matrix.PosSemidef.add_apply_eq_zero_of_two_rows`: two columns that cancel on their two
+* {forward}`Matrix.posSemidef_vecMulVec_self`: the outer product $`\operatorname{vecMulVec}(a, a)`
+  over a ring with trivial star.
+* {forward}`TauCeti.posSemidef_const_one` and {forward}`TauCeti.posSemidef_const_of_nonneg`:
+  constant matrices.
+* {forward}`TauCeti.posSemidef_iff_finite_sum`: the quadratic-form characterization.
+* {forward}`Matrix.posSemidef_iff_forall_posSemidef_submatrix`: an arbitrary-index matrix is
+  positive semidefinite exactly when all its submatrices at tuples of indices are.
+* {forward}`Matrix.PosSemidef.sum_entries_nonneg`: the sum of all entries of a finite
+  positive-semidefinite matrix is nonnegative.
+* {forward}`TauCeti.posSemidef_schur_finset_prod` and {forward}`Matrix.PosSemidef.hadamard_pow`:
+  finite Schur products and Schur powers.
+* {forward}`Matrix.PosSemidef.sum_sum_mul_nonneg`: the entrywise pairing
+  $`\sum_{i} \sum_{j} A(i, j) B(i, j)` of two positive-semidefinite matrices is nonnegative.
+* {forward}`TauCeti.posSemidef_prod_union`: the matrix
+  $`(i, j) \mapsto \prod_{a \in L i \cup L j} w a` for weights in $`[0, 1]`.
+* {forward}`TauCeti.posSemidef_prod_symmDiff`: the matrix
+  $`(i, j) \mapsto \prod_{a \in L(i) \mathbin{\Delta} L(j)} w(a)` for weights in $`[-1, 1]`.
+* {forward}`Matrix.PosSemidef.toBlocks₁₁`, {forward}`Matrix.PosSemidef.toBlocks₂₂` and
+  {forward}`Matrix.PosSemidef.overlapping_blocks`: positivity of principal blocks.
+* {forward}`Matrix.PosSemidef.fromBlocks_zero_zero`: positivity of the block-diagonal matrix
+  $`\operatorname{fromBlocks}(A, 0, 0, D)`.
+* {forward}`Matrix.PosSemidef.toBlocks₁₂_mulVec_eq_zero` and
+  {forward}`Matrix.PosSemidef.toBlocks₂₁_mulVec_eq_zero`: block null-vector constraints.
+* {forward}`Matrix.PosSemidef.add_apply_eq_zero_of_two_rows`: two columns that cancel on their two
   principal rows cancel on every row.
-* `Matrix.PosSemidef.toBlocks₁₂_eq_zero_of_toBlocks₂₂_eq_zero` and
-  `Matrix.PosSemidef.toBlocks₂₁_eq_zero_of_toBlocks₂₂_eq_zero`: zero off-diagonal blocks
+* {forward}`Matrix.PosSemidef.toBlocks₁₂_eq_zero_of_toBlocks₂₂_eq_zero` and
+  {forward}`Matrix.PosSemidef.toBlocks₂₁_eq_zero_of_toBlocks₂₂_eq_zero`: zero off-diagonal blocks
   when the lower-right diagonal block is zero.
-* `Matrix.PosSemidef.dotProduct_mulVec_le_of_sub`: a positive-semidefinite difference
+* {forward}`Matrix.PosSemidef.dotProduct_mulVec_le_of_sub`: a positive-semidefinite difference
   orders the two quadratic forms.
-* `Matrix.PosSemidef.mulVec_eq_zero_of_posSemidef_sub`: null vectors of `B` are null vectors of
-  `A` when `A` and `B - A` are positive semidefinite.
-* `Matrix.PosSemidef.sum_sum_le_card_mul_trace`: `∑ i, ∑ j, A i j ≤ card n * trace A`.
-* `Matrix.PosSemidef.trace_pos`, `Matrix.PosSemidef.re_trace_pos`: a nonzero
-  positive-semidefinite matrix over an `RCLike` field has positive trace.
-* `Matrix.PosSemidef.posDef_of_det_ne_zero`: over a linearly ordered commutative ring with
+* {forward}`Matrix.PosSemidef.mulVec_eq_zero_of_posSemidef_sub`: null vectors of $`B` are null
+  vectors of $`A` when $`A` and $`B - A` are positive semidefinite.
+* {forward}`Matrix.PosSemidef.sum_sum_le_card_mul_trace`:
+  $`\sum_{i} \sum_{j} A(i, j) \le \operatorname{card}(n) \cdot \operatorname{trace}(A)`.
+* {forward}`Matrix.PosSemidef.trace_pos`, {forward}`Matrix.PosSemidef.re_trace_pos`: a nonzero
+  positive-semidefinite matrix over an {name}`RCLike` field has positive trace.
+* {forward}`Matrix.PosSemidef.posDef_of_det_ne_zero`: over a linearly ordered commutative ring with
   trivial star, a positive semidefinite matrix with nonzero determinant is positive definite.
-* `Matrix.PosSemidef.posDef_add_smul_one`: adding `t • 1` with `t > 0` to a positive-semidefinite
-  matrix makes it positive definite.
-* `Matrix.posSemidef_fromBlocks_zero₁₂_zero₂₁_iff`: positivity of a block diagonal matrix.
-* `Matrix.fromBlocks_le_fromBlocks_iff`: the Loewner order between block matrices with equal
-  off-diagonal blocks.
+* {forward}`Matrix.PosSemidef.posDef_add_smul_one`: adding $`t \cdot 1` with $`t > 0` to a
+  positive-semidefinite matrix makes it positive definite.
+* {forward}`Matrix.posSemidef_fromBlocks_zero₁₂_zero₂₁_iff`: positivity of a block diagonal matrix.
+* {forward}`Matrix.fromBlocks_le_fromBlocks_iff`: the Loewner order between block matrices with
+  equal off-diagonal blocks.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., 2003,
   Chapter 2 (partitioned covariance matrices and conditional Gaussian distributions).
 -/
 
@@ -122,7 +127,7 @@ universe u v w
 
 variable {α : Type v}
 
-/-- The constant matrix with value `1` is positive semidefinite. -/
+/-- The constant matrix with value $`1` is positive semidefinite. -/
 theorem posSemidef_const_one {R : Type u}
     [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R] :
     Matrix.PosSemidef (fun _ _ : α => (1 : R)) := by
@@ -181,8 +186,8 @@ theorem posSemidef_schur_finset_prod {ι : Type w} {s : Finset ι}
   exact Finset.prod_induction K Matrix.PosSemidef
     (fun _ _ hA hB => hA.hadamard hB) posSemidef_const_one hK
 
-/-- For weights `w` in `[0, 1]` and finite sets `L i`, the matrix
-`(i, j) ↦ ∏_{a ∈ L i ∪ L j} w a` is positive semidefinite. -/
+/-- For weights {lean}`w` in $`[0, 1]` and finite sets $`L(i)`, the matrix
+$`(i, j) \mapsto \prod_{a \in L i \cup L j} w a` is positive semidefinite. -/
 theorem posSemidef_prod_union {ι : Type w} [DecidableEq α] (L : ι → Finset α)
     {w : α → ℝ} (hw₀ : ∀ a, 0 ≤ w a) (hw₁ : ∀ a, w a ≤ 1) :
     Matrix.PosSemidef (fun i j => ∏ a ∈ L i ∪ L j, w a) := by
@@ -216,9 +221,10 @@ theorem posSemidef_prod_union {ι : Type w} [DecidableEq α] (L : ι → Finset 
   rw [heq]
   exact posSemidef_schur_finset_prod fun a _ => (hfactor a).submatrix Subtype.val
 
-/-- For real weights `w` in `[-1, 1]` and finite sets `L i`, the matrix
-`(i, j) ↦ ∏_{a ∈ L i ∆ L j} w a` is positive semidefinite. For constant weight `w ≡ r` this is
-the kernel `r ^ #(L i ∆ L j)` of the symmetric-difference metric. -/
+/-- For real weights {lean}`w` in $`[-1, 1]` and finite sets $`L(i)`, the matrix
+$`(i, j) \mapsto \prod_{a \in L(i) \mathbin{\Delta} L(j)} w(a)` is positive semidefinite. For
+constant weight $`w \equiv r` this is the kernel $`r^{\#(L(i) \mathbin{\Delta} L(j))}` of the
+symmetric-difference metric. -/
 theorem posSemidef_prod_symmDiff {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq α] (L : ι → Finset α)
     {w : α → ℝ} (hw : ∀ a, |w a| ≤ 1) :
     Matrix.PosSemidef (fun i j => ((∏ a ∈ symmDiff (L i) (L j), w a : ℝ) : 𝕜)) := by
@@ -268,7 +274,7 @@ theorem posSemidef_prod_symmDiff {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq α
 
 end TauCeti
 
-/-- **Positive semidefiniteness through tuple submatrices.** A matrix indexed by an arbitrary
+/-- *Positive semidefiniteness through tuple submatrices.* A matrix indexed by an arbitrary
 type is positive semidefinite exactly when its submatrices at all tuples of indices are, repeated
 indices allowed. -/
 theorem Matrix.posSemidef_iff_forall_posSemidef_submatrix {S R : Type*} [Ring R] [PartialOrder R]
@@ -278,8 +284,9 @@ theorem Matrix.posSemidef_iff_forall_posSemidef_submatrix {S R : Type*} [Ring R]
     fun s ↦ ⟨⟨_, Subtype.val ∘ s.equivFin.symm⟩, fun y hy ↦ ⟨s.equivFin ⟨y, hy⟩, by simp⟩⟩).trans
       ⟨fun h n x ↦ h ⟨n, x⟩, fun h p ↦ h p.1 p.2⟩
 
-/-- Over a ring with trivial star, such as `ℝ`, the outer product `vecMulVec a a` is positive
-semidefinite. This is `Matrix.posSemidef_vecMulVec_self_star` without the `star`. -/
+/-- Over a ring with trivial star, such as $`\mathbb{R}`, the outer product {lean}`vecMulVec a a` is
+positive semidefinite. This is {name}`Matrix.posSemidef_vecMulVec_self_star` without the
+{name}`star`. -/
 theorem Matrix.posSemidef_vecMulVec_self {n R : Type*} [Ring R] [PartialOrder R] [StarRing R]
     [StarOrderedRing R] [TrivialStar R] (a : n → R) : (vecMulVec a a).PosSemidef := by
   simpa using posSemidef_vecMulVec_self_star a
@@ -297,9 +304,9 @@ theorem Matrix.PosSemidef.hadamard_pow {α 𝕜 : Type*} [RCLike 𝕜] {K : α �
         rw [Matrix.hadamard_apply, Matrix.of_apply, Matrix.of_apply, pow_succ]
       exact heq ▸ ih.hadamard hK
 
-/-- The entrywise pairing `∑ i, ∑ j, A i j * B i j` of two positive-semidefinite matrices is
-nonnegative. It is the sum of the entries of the Schur product `A ⊙ B`, which is positive
-semidefinite; for real symmetric matrices it is the trace of `A * B`. -/
+/-- The entrywise pairing {lean}`∑ i, ∑ j, A i j * B i j` of two positive-semidefinite matrices is
+nonnegative. It is the sum of the entries of the Schur product $`A \odot B`, which is positive
+semidefinite; for real symmetric matrices it is the trace of $`A \cdot B`. -/
 theorem Matrix.PosSemidef.sum_sum_mul_nonneg {n 𝕜 : Type*} [Fintype n] [RCLike 𝕜]
     {A B : Matrix n n 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
     0 ≤ ∑ i, ∑ j, A i j * B i j := by
@@ -308,7 +315,7 @@ theorem Matrix.PosSemidef.sum_sum_mul_nonneg {n 𝕜 : Type*} [Fintype n] [RCLik
 
 namespace Matrix.PosSemidef
 
-/-- The sum of all entries of a finite positive-semidefinite matrix `M` is nonnegative,
+/-- The sum of all entries of a finite positive-semidefinite matrix {lean}`M` is nonnegative,
 by evaluating its quadratic form at the all-ones vector. -/
 theorem sum_entries_nonneg {n R : Type*} [Fintype n] [Ring R] [PartialOrder R] [StarRing R]
     {M : Matrix n n R} (hM : M.PosSemidef) : 0 ≤ ∑ i, ∑ j, M i j := by
@@ -345,7 +352,7 @@ theorem overlapping_blocks
     ext i j
     cases i <;> cases j <;> simp [submatrix_apply, conjTranspose_apply]
 
-/-- The block-diagonal matrix `fromBlocks A 0 0 D` of two positive-semidefinite matrices is
+/-- The block-diagonal matrix {lean}`fromBlocks A 0 0 D` of two positive-semidefinite matrices is
 positive semidefinite. -/
 theorem fromBlocks_zero_zero [AddLeftMono R] {A : Matrix m m R}
     {D : Matrix n n R} (hA : A.PosSemidef) (hD : D.PosSemidef) :
@@ -470,15 +477,15 @@ theorem add_apply_eq_zero_of_two_rows {J : Type*} {A : Matrix J J R}
   have h := congrFun (hB.toBlocks₂₁_mulVec_eq_zero htop) ()
   simpa [B, f, Matrix.mulVec, dotProduct, Matrix.toBlocks₂₁, Fin.sum_univ_two] using h
 
-/-- If `B - A` is positive semidefinite, the quadratic form of `A` is bounded above
-by that of `B` at every vector. Neither matrix needs to be positive semidefinite. -/
+/-- If $`B - A` is positive semidefinite, the quadratic form of {lean}`A` is bounded above
+by that of {lean}`B` at every vector. Neither matrix needs to be positive semidefinite. -/
 theorem dotProduct_mulVec_le_of_sub {n R : Type*} [Fintype n] [Ring R] [PartialOrder R]
     [StarRing R] [AddLeftMono R] {A B : Matrix n n R} (h : (B - A).PosSemidef) (x : n → R) :
     star x ⬝ᵥ A *ᵥ x ≤ star x ⬝ᵥ B *ᵥ x := by
   simpa only [sub_mulVec, dotProduct_sub, sub_nonneg] using h.dotProduct_mulVec_nonneg x
 
-/-- If `A` and `B - A` are positive semidefinite, that is `0 ≤ A ≤ B` in the Loewner order, then
-every null vector of `B` is a null vector of `A`. -/
+/-- If {lean}`A` and $`B - A` are positive semidefinite, that is $`0 \le A \le B` in the Loewner
+order, then every null vector of {lean}`B` is a null vector of {lean}`A`. -/
 theorem mulVec_eq_zero_of_posSemidef_sub [Fintype ι] {A B : Matrix ι ι R} (hA : A.PosSemidef)
     (hBA : (B - A).PosSemidef) {x : ι → R} (hx : B *ᵥ x = 0) : A *ᵥ x = 0 := by
   have h := hBA.dotProduct_mulVec_le_of_sub x
@@ -526,9 +533,11 @@ end Matrix.PosSemidef
 
 namespace Matrix.PosSemidef
 
-/-- Over an ordered ring with trivial star, the sum of all entries of a positive-semidefinite
-matrix is at most its size times its trace: `∑ i, ∑ j, A i j ≤ card n * trace A`. Equivalently,
-the quadratic form of `A` at the all-ones vector is at most `card n * trace A`. -/
+/-- Over an ordered ring with trivial star, the sum of all entries of a positive-semidefinite matrix
+is at most its size times its trace:
+$`\sum_{i} \sum_{j} A(i, j) \le \operatorname{card}(n) \cdot \operatorname{trace}(A)`. Equivalently,
+the quadratic form of {lean}`A` at the all-ones vector is at most
+$`\operatorname{card} n \cdot \operatorname{trace}(A)`. -/
 theorem sum_sum_le_card_mul_trace {n R : Type*} [Fintype n] [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [StarRing R] [TrivialStar R] {A : Matrix n n R}
     (hA : A.PosSemidef) : ∑ i, ∑ j, A i j ≤ Fintype.card n * A.trace := by
@@ -547,8 +556,8 @@ section BlockDiagonal
 
 variable {ι κ R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
 
-/-- A block diagonal matrix `fromBlocks A 0 0 D` is positive semidefinite if and only if both
-diagonal blocks `A` and `D` are. -/
+/-- A block diagonal matrix {lean}`fromBlocks A 0 0 D` is positive semidefinite if and only if both
+diagonal blocks {lean}`A` and {lean}`D` are. -/
 @[simp]
 theorem posSemidef_fromBlocks_zero₁₂_zero₂₁_iff {A : Matrix ι ι R} {D : Matrix κ κ R} :
     (fromBlocks A 0 0 D).PosSemidef ↔ A.PosSemidef ∧ D.PosSemidef := by
@@ -557,9 +566,9 @@ theorem posSemidef_fromBlocks_zero₁₂_zero₂₁_iff {A : Matrix ι ι R} {D 
     fun ⟨hA, hD⟩ ↦ hA.fromBlocks_zero_zero hD⟩
 
 open scoped MatrixOrder in
-/-- In the Loewner order, two block matrices with the same off-diagonal blocks `B` and `C`
-compare exactly when their diagonal blocks do:
-`fromBlocks A B C D ≤ fromBlocks A' B C D' ↔ A ≤ A' ∧ D ≤ D'`. -/
+/-- In the Loewner order, two block matrices with the same off-diagonal blocks {lean}`B` and
+{lean}`C` compare exactly when their diagonal blocks do:
+{lean}`fromBlocks A B C D ≤ fromBlocks A' B C D' ↔ A ≤ A' ∧ D ≤ D'`. -/
 @[simp]
 theorem fromBlocks_le_fromBlocks_iff {𝕜 : Type*} [RCLike 𝕜] {A A' : Matrix ι ι 𝕜}
     {B : Matrix ι κ 𝕜} {C : Matrix κ ι 𝕜} {D D' : Matrix κ κ 𝕜} :
@@ -609,8 +618,8 @@ end TauCeti
 
 namespace Matrix.IsSymm
 
-/-- If the quadratic form of a real symmetric matrix `A` is bounded below by `-c |ξ|²`, then
-`c + A` is positive semidefinite. -/
+/-- If the quadratic form of a real symmetric matrix {lean}`A` is bounded below by $`-c |\xi|^2`,
+then $`c + A` is positive semidefinite. -/
 theorem posSemidef_smul_one_add {d : Type*} [Fintype d] [DecidableEq d] {A : Matrix d d ℝ}
     (hA : A.IsSymm) {c : ℝ} (h : ∀ ξ : d → ℝ, -(ξ ⬝ᵥ (A *ᵥ ξ)) ≤ c * (ξ ⬝ᵥ ξ)) :
     (c • (1 : Matrix d d ℝ) + A).PosSemidef := by
@@ -620,8 +629,8 @@ theorem posSemidef_smul_one_add {d : Type*} [Fintype d] [DecidableEq d] {A : Mat
     smul_eq_mul]
   linarith [h ξ]
 
-/-- If the quadratic form of a real symmetric matrix `A` is bounded above by `c |ξ|²`, then
-`c - A` is positive semidefinite. -/
+/-- If the quadratic form of a real symmetric matrix {lean}`A` is bounded above by $`c |\xi|^2`,
+then $`c - A` is positive semidefinite. -/
 theorem posSemidef_smul_one_sub {d : Type*} [Fintype d] [DecidableEq d] {A : Matrix d d ℝ}
     (hA : A.IsSymm) {c : ℝ} (h : ∀ ξ : d → ℝ, ξ ⬝ᵥ (A *ᵥ ξ) ≤ c * (ξ ⬝ᵥ ξ)) :
     (c • (1 : Matrix d d ℝ) - A).PosSemidef := by
@@ -629,8 +638,9 @@ theorem posSemidef_smul_one_sub {d : Type*} [Fintype d] [DecidableEq d] {A : Mat
     hA.neg.posSemidef_smul_one_add fun ξ ↦ by
       simpa only [neg_mulVec, dotProduct_neg, neg_neg] using h ξ
 
-/-- If `M` is symmetric with nonnegative off-diagonal entries and has a strictly positive
-eigenvector `δ` with eigenvalue `a`, the quadratic form of `a • 1 - M` is nonnegative. -/
+/-- If {lean}`M` is symmetric with nonnegative off-diagonal entries and has a strictly positive
+eigenvector {lean}`δ` with eigenvalue {lean}`a`, the quadratic form of $`a \cdot 1 - M` is
+nonnegative. -/
 theorem dotProduct_smul_one_sub_mulVec_nonneg_of_pos_eigenvector {ι K : Type*}
     [Fintype ι] [DecidableEq ι] [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {M : Matrix ι ι K} (hM : M.IsSymm) (hn : ∀ i j, i ≠ j → 0 ≤ M i j)
@@ -647,9 +657,9 @@ theorem dotProduct_smul_one_sub_mulVec_nonneg_of_pos_eigenvector {ι K : Type*}
     dotProduct_mulVec_nonpos_of_mulVec_eq_zero hoff hδ hright hleft x
   rwa [← neg_sub, neg_mulVec, dotProduct_neg, neg_nonneg]
 
-/-- For a symmetric matrix `M` with nonnegative off-diagonal entries and a strictly positive
-eigenvector `δ` with eigenvalue `a`, the shift `a • 1 - M` is positive semidefinite.
-The McKay application is the case `a = 2` in Steinberg (1985), §1. -/
+/-- For a symmetric matrix {lean}`M` with nonnegative off-diagonal entries and a strictly positive
+eigenvector {lean}`δ` with eigenvalue {lean}`a`, the shift $`a \cdot 1 - M` is positive
+semidefinite. The McKay application is the case $`a = 2` in Steinberg (1985), §1. -/
 theorem posSemidef_smul_one_sub_of_pos_eigenvector {ι K : Type*}
     [Fintype ι] [DecidableEq ι] [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     [StarRing K] [TrivialStar K] {M : Matrix ι ι K} (hM : M.IsSymm)

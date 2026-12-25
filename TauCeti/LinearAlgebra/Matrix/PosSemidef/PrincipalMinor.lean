@@ -11,27 +11,31 @@ public import TauCeti.LinearAlgebra.Matrix.Minor
 import Mathlib.Analysis.Matrix.PosDef
 import TauCeti.LinearAlgebra.Matrix.Determinant.AddSmulOne
 import TauCeti.LinearAlgebra.Matrix.PosDef.Sylvester
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal minors and semidefiniteness
 
-Over an `RCLike` field, such as `ℝ` or `ℂ`, a Hermitian matrix is positive semidefinite exactly
-when every principal minor is nonnegative. For semidefiniteness the leading principal minors do
-not suffice: `diag(0, -1)` has leading minors `1, 0, 0` and is not positive semidefinite.
+Over an {name}`RCLike` field, such as $`\mathbb{R}` or $`\mathbb{C}`, a Hermitian matrix is positive
+semidefinite exactly when every principal minor is nonnegative. For semidefiniteness the leading
+principal minors do not suffice: $`\operatorname{diag}(0, -1)` has leading minors $`1, 0, 0` and is
+not positive semidefinite.
 
 ## Main statements
 
-* `Matrix.posSemidef_iff_forall_principalMinor_nonneg`: over an `RCLike` field, a Hermitian
-  matrix is positive semidefinite if and only if every principal minor is nonnegative.
+* {forward}`Matrix.posSemidef_iff_forall_principalMinor_nonneg`: over an {name}`RCLike` field, a
+  Hermitian matrix is positive semidefinite if and only if every principal minor is nonnegative.
 
 ## Proof
 
-For the converse of the semidefinite criterion, fix `t > 0`. Every principal minor of
-`A + t • 1` on a set `s` is at least `t ^ #s > 0`
-(`Matrix.pow_card_le_principalMinor_add_smul_one`), so `A + t • 1` is positive definite
-(`Matrix.posDef_iff_forall_principalMinor_pos`, which reduces to Sylvester's criterion
-`Matrix.posDef_iff_forall_det_leadingMinor_pos` on each finite set of indices). The positive
-semidefinite matrices form a closed set, and `A` is the limit of `A + t • 1` as `t → 0`.
+For the converse of the semidefinite criterion, fix $`t > 0`. Every principal minor of
+$`A + t \cdot 1` on a set $`s` is at least $`t^{|s|} > 0`
+({name}`Matrix.pow_card_le_principalMinor_add_smul_one`), so $`A + t \cdot 1` is positive definite
+({name}`Matrix.posDef_iff_forall_principalMinor_pos`, which reduces to Sylvester's criterion
+{name}`Matrix.posDef_iff_forall_det_leadingMinor_pos` on each finite set of indices). The positive
+semidefinite matrices form a closed set, and $`A` is the limit of $`A + t \cdot 1` as $`t \to 0`.
 -/
 
 public section
@@ -41,8 +45,8 @@ open Filter Topology
 namespace Matrix
 
 open scoped ComplexOrder in
-/-- A Hermitian matrix over `ℝ` or `ℂ` is positive semidefinite if and only if its principal
-minor on every finite set of indices is nonnegative. -/
+/-- A Hermitian matrix over $`\mathbb{R}` or $`\mathbb{C}` is positive semidefinite if and only if
+its principal minor on every finite set of indices is nonnegative. -/
 theorem posSemidef_iff_forall_principalMinor_nonneg {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq ι]
     {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) :
     A.PosSemidef ↔ ∀ s : Finset ι, 0 ≤ A.principalMinor s := by

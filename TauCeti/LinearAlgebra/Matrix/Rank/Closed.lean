@@ -11,47 +11,55 @@ public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 public import TauCeti.LinearAlgebra.Matrix.Rank
 public import TauCeti.Topology.Algebra.MvPolynomial.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds are closed conditions
 
-For a matrix `Z` and `r : ℕ`, the condition `rank Z ≤ r` says that every `(r + 1) × (r + 1)` minor
-of `Z` vanishes (`Matrix.rank_le_iff_forall_det_submatrix_eq_zero`). Each such minor is a
-polynomial in the entries of `Z`, with integer coefficients, and so is each minor of a power
-`Z ^ j` of a square matrix. Hence the conditions `rank Z ≤ r` and `rank (Z ^ j) ≤ r` are Zariski
-closed: they pass from a set of matrices to every point of the zero locus of the polynomials
-vanishing on that set. Over a field with continuous ring operations and closed points, such as
-`ℂ`, they are also closed in the usual topology. The Zariski closure is expressed through
-Mathlib's `MvPolynomial.zeroLocus` and `MvPolynomial.vanishingIdeal`. Conversely, the vanishing of
-the minors of a fixed size cuts out exactly a rank bound: the zero locus of Mathlib's determinantal
-ideal of `t`-minors of the generic matrix is the set of matrices of rank less than the
-cardinality of `t`, the determinantal variety.
+For a matrix $`Z` and $`r : \mathbb{N}`, the condition $`\operatorname{rank} Z \le r` says that
+every $`(r + 1) \times (r + 1)` minor of $`Z` vanishes
+({name}`Matrix.rank_le_iff_forall_det_submatrix_eq_zero`). Each such minor is a polynomial in the
+entries of $`Z`, with integer coefficients, and so is each minor of a power $`Z^j` of a square
+matrix. Hence the conditions $`\operatorname{rank} Z \le r` and $`\operatorname{rank} (Z^j) \le r`
+are Zariski closed: they pass from a set of matrices to every point of the zero locus of the
+polynomials vanishing on that set. Over a field with continuous ring operations and closed points,
+such as $`\mathbb{C}`, they are also closed in the usual topology. The Zariski closure is expressed
+through Mathlib's {name}`MvPolynomial.zeroLocus` and {name}`MvPolynomial.vanishingIdeal`.
+Conversely, the vanishing of the minors of a fixed size cuts out exactly a rank bound: the zero
+locus of Mathlib's determinantal ideal of $`t`-minors of the generic matrix is the set of matrices
+of rank less than the cardinality of $`t`, the determinantal variety.
 
-The same holds for a linear family `φ : V →ₗ[K] M →ₗ[K] N` of linear maps between
-finite-dimensional spaces, read in the coordinates of a basis of the parameter space `V`: the
-entries of the matrix of `φ x` are linear in the coordinates of `x`, so its minors are polynomials
-in them. The bound `rank (φ x) ≤ p` is therefore Zariski closed in `x`. Over an infinite field the
-complementary condition `p ≤ rank (φ x)` cuts out a Zariski-open set, which is Zariski dense as
-soon as it is nonempty, because a nonzero polynomial cannot vanish on the complement of a
-hypersurface. For the adjoint representation of a Lie algebra this gives the openness and density
-of the elements whose centralizer has minimal dimension.
+The same holds for a linear family $`\varphi`, a $`K`-linear map from $`V` to the $`K`-linear maps
+from $`M` to $`N`, of linear maps between finite-dimensional spaces, read in the coordinates of a
+basis of the parameter space $`V`: the entries of the matrix of $`\varphi x` are linear in the
+coordinates of $`x`, so its minors are polynomials in them. The bound
+$`\operatorname{rank}(\varphi(x)) \le p` is therefore Zariski closed in $`x`. Over an infinite field
+the complementary condition $`p \le \operatorname{rank}(\varphi(x))` cuts out a Zariski-open set,
+which is Zariski dense as soon as it is nonempty, because a nonzero polynomial cannot vanish on the
+complement of a hypersurface. For the adjoint representation of a Lie algebra this gives the
+openness and density of the elements whose centralizer has minimal dimension.
 
 ## Main results
 
-* `Matrix.rank_le_of_mem_zeroLocus_vanishingIdeal` and
-  `Matrix.rank_pow_le_of_mem_zeroLocus_vanishingIdeal`: a bound on the rank of a matrix, or of its
-  `j`-th power, holding on a set of matrices holds on its Zariski closure.
-* `Matrix.uncurry_mem_zeroLocus_determinantalIdeal_iff`: the zero locus of the ideal of `t`-minors
-  of the generic matrix consists of the matrices of rank less than `card t`.
-* `Matrix.isClosed_setOfPred_rank_le` and `Matrix.isClosed_setOfPred_rank_pow_le`: the matrices of
-  rank at most `r`, and the square matrices `Z` with `rank (Z ^ j) ≤ r`, form closed sets.
-* `Matrix.isOpen_setOfPred_mulVec_surjective`: full row rank is an open condition on matrices.
-* `LinearMap.exists_eval_eq_det_submatrix`: each minor of the matrix of a linear family `φ x` is a
-  polynomial in the coordinates of `x`.
-* `LinearMap.finrank_range_le_of_mem_zeroLocus_vanishingIdeal`: a rank bound on a linear family
-  of linear maps passes to the Zariski closure in the coordinates of the parameter.
-* `LinearMap.vanishingIdeal_setOfPred_le_finrank_range_eq_bot`: over an infinite field, a nonempty
-  locus `p ≤ rank (φ x)` is Zariski dense.
+* {forward}`Matrix.rank_le_of_mem_zeroLocus_vanishingIdeal` and
+  {forward}`Matrix.rank_pow_le_of_mem_zeroLocus_vanishingIdeal`: a bound on the rank of a matrix, or
+  of its $`j`-th power, holding on a set of matrices holds on its Zariski closure.
+* {forward}`Matrix.uncurry_mem_zeroLocus_determinantalIdeal_iff`: the zero locus of the ideal of
+  $`t`-minors of the generic matrix consists of the matrices of rank less than
+  $`\operatorname{card} t`.
+* {forward}`Matrix.isClosed_setOfPred_rank_le` and {forward}`Matrix.isClosed_setOfPred_rank_pow_le`:
+  the matrices of rank at most $`r`, and the square matrices $`Z` with
+  $`\operatorname{rank} (Z^j) \le r`, form closed sets.
+* {forward}`Matrix.isOpen_setOfPred_mulVec_surjective`: full row rank is an open condition on
+  matrices.
+* {forward}`LinearMap.exists_eval_eq_det_submatrix`: each minor of the matrix of a linear family
+  $`\varphi x` is a polynomial in the coordinates of $`x`.
+* {forward}`LinearMap.finrank_range_le_of_mem_zeroLocus_vanishingIdeal`: a rank bound on a linear
+  family of linear maps passes to the Zariski closure in the coordinates of the parameter.
+* {forward}`LinearMap.vanishingIdeal_setOfPred_le_finrank_range_eq_bot`: over an infinite field, a
+  nonempty locus $`p \le \operatorname{rank}(\varphi(x))` is Zariski dense.
 -/
 
 public section
@@ -67,8 +75,9 @@ section Zariski
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 omit [Fintype n] [DecidableEq n] in
-/-- **Rank bounds are Zariski closed.** If `rank Z ≤ r` for every matrix `Z` of a set `S`, then
-`rank Y ≤ r` for every `Y` on which all polynomials vanishing on `S` vanish. -/
+/-- *Rank bounds are Zariski closed.* If $`\operatorname{rank} Z \le r` for every matrix $`Z` of a
+set {lean}`S`, then {lean}`rank Y ≤ r` for every {lean}`Y` on which all polynomials vanishing on
+{lean}`S` vanish. -/
 theorem rank_le_of_mem_zeroLocus_vanishingIdeal [Finite n] {m : Type*} [Finite m]
     {S : Set (Matrix m n K)} {r : ℕ} (hS : ∀ Z ∈ S, Z.rank ≤ r) {Y : Matrix m n K}
     (hY : Function.uncurry Y ∈ zeroLocus K (vanishingIdeal k (Function.uncurry '' S))) :
@@ -85,9 +94,9 @@ theorem rank_le_of_mem_zeroLocus_vanishingIdeal [Finite n] {m : Type*} [Finite m
     (rank_le_iff_forall_det_submatrix_eq_zero.1 (hS Z hZ) a b)
 
 omit [Fintype n] [DecidableEq n] in
-/-- **The determinantal variety.** A matrix lies in the zero locus of the determinantal ideal of
-`t`-minors of the generic matrix exactly when its rank is less than the cardinality of `t`. For
-`t = Fin (r + 1)` this is the set of matrices of rank at most `r`. -/
+/-- *The determinantal variety.* A matrix lies in the zero locus of the determinantal ideal of
+{lean}`t`-minors of the generic matrix exactly when its rank is less than the cardinality of
+{lean}`t`. For {forward_lean}`t = Fin (r + 1)` this is the set of matrices of rank at most $`r`. -/
 theorem uncurry_mem_zeroLocus_determinantalIdeal_iff [Finite n] {m t : Type*} [Finite m]
     [Fintype t] [DecidableEq t] {Y : Matrix m n K} :
     Function.uncurry Y ∈ zeroLocus K (determinantalIdeal k m n t) ↔ Y.rank < Fintype.card t := by
@@ -117,8 +126,9 @@ theorem uncurry_mem_zeroLocus_determinantalIdeal_iff [Finite n] {m t : Type*} [F
     exact h.not_ge
       ((rank_of_det_ne_zero hdet).symm.trans_le (rank_submatrix_le_of_finite_width Y row col))
 
-/-- **Rank bounds are Zariski closed.** If `rank (Z ^ j) ≤ r` for every matrix `Z` of a set `S`,
-then `rank (Y ^ j) ≤ r` for every `Y` on which all polynomials vanishing on `S` vanish. -/
+/-- *Rank bounds are Zariski closed.* If $`\operatorname{rank} (Z^j) \le r` for every matrix $`Z` of
+a set {lean}`S`, then {lean}`rank (Y ^ j) ≤ r` for every {lean}`Y` on which all polynomials
+vanishing on {lean}`S` vanish. -/
 theorem rank_pow_le_of_mem_zeroLocus_vanishingIdeal {S : Set (Matrix n n K)} {j r : ℕ}
     (hS : ∀ Z ∈ S, (Z ^ j).rank ≤ r) {Y : Matrix n n K}
     (hY : Function.uncurry Y ∈ zeroLocus K (vanishingIdeal k (Function.uncurry '' S))) :
@@ -141,7 +151,7 @@ variable {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] [T1Spa
 
 omit [Fintype n] [DecidableEq n] in
 /-- Over a field with continuous ring operations and closed points, the matrices of rank at most
-`r` form a closed set. -/
+{lean}`r` form a closed set. -/
 theorem isClosed_setOfPred_rank_le [Finite n] {m : Type*} [Finite m] (r : ℕ) :
     IsClosed {A : Matrix m n K | A.rank ≤ r} := by
   refine isClosed_of_closure_subset fun Y hY ↦ rank_le_of_mem_zeroLocus_vanishingIdeal
@@ -152,11 +162,12 @@ theorem isClosed_setOfPred_rank_le [Finite n] {m : Type*} [Finite m] (r : ℕ) :
   exact mem_closure_image huncurry.continuousAt hY
 
 omit [DecidableEq n] in
-/-- Over a field with continuous ring operations and closed points, surjectivity of `A.mulVec` is
-an open condition on matrices `A`. When `m` is infinite the condition never holds
-(`Matrix.finite_of_mulVec_surjective`); when `m` is finite and nonempty, full row rank is the
-complement of the closed condition `rank A ≤ card m - 1`; when `m` is empty, `A.mulVec` is always
-surjective. -/
+/-- Over a field with continuous ring operations and closed points, surjectivity of
+{name}`Matrix.mulVec` of $`A` is an open condition on matrices $`A`. When {lean}`m` is infinite the
+condition never holds ({name}`Matrix.finite_of_mulVec_surjective`); when {lean}`m` is finite and
+nonempty, full row rank is the complement of the closed condition
+$`\operatorname{rank} A \le \operatorname{card} m - 1`; when {lean}`m` is empty,
+{name}`Matrix.mulVec` of $`A` is always surjective. -/
 theorem isOpen_setOfPred_mulVec_surjective {m : Type*} :
     IsOpen {A : Matrix m n K | Function.Surjective A.mulVec} := by
   by_cases hm : Finite m
@@ -175,8 +186,8 @@ theorem isOpen_setOfPred_mulVec_surjective {m : Type*} :
     simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, mulVec_surjective_iff_rank_eq_card]
     omega
 
-/-- Over a field with continuous ring operations and closed points, the matrices `Z` with
-`rank (Z ^ j) ≤ r` form a closed set. -/
+/-- Over a field with continuous ring operations and closed points, the matrices $`Z` with
+$`\operatorname{rank} (Z^j) \le r` form a closed set. -/
 theorem isClosed_setOfPred_rank_pow_le (j r : ℕ) :
     IsClosed {Z : Matrix n n K | (Z ^ j).rank ≤ r} :=
   (isClosed_setOfPred_rank_le r).preimage (continuous_pow j)
@@ -209,9 +220,10 @@ theorem exists_map_eval_eq_toMatrix {κ κ' : Type*} [Fintype κ] [DecidableEq �
   ext r c
   simp [Matrix.sum_apply, mul_comm]
 
-/-- The minors of the matrices of a linear family of linear maps are polynomials in the
-coordinates of the parameter: for bases `bM` and `bN` and row and column selections `r` and `c`,
-some polynomial `q` evaluates at the `b`-coordinates of `x` to the minor of the matrix of `φ x`. -/
+/-- The minors of the matrices of a linear family of linear maps are polynomials in the coordinates
+of the parameter: for bases {lean}`bM` and {lean}`bN` and row and column selections {lean}`r` and
+{lean}`c`, some polynomial $`q` evaluates at the {lean}`b`-coordinates of $`x` to the minor of the
+matrix of $`\varphi x`. -/
 theorem exists_eval_eq_det_submatrix {κ κ' : Type*} [Fintype κ] [DecidableEq κ]
     [Finite κ'] (bM : Module.Basis κ K M) (bN : Module.Basis κ' K N) {p : ℕ} (r : Fin p → κ')
     (c : Fin p → κ) :
@@ -223,10 +235,11 @@ theorem exists_eval_eq_det_submatrix {κ κ' : Type*} [Fintype κ] [DecidableEq 
 
 variable [FiniteDimensional K M] [FiniteDimensional K N]
 
-/-- **Rank bounds on a linear family are Zariski closed.** Let `φ` be a linear family of linear
-maps parametrized by a vector space `V` with basis `b`. If `rank (φ y) ≤ p` for every `y` in a set
-`S`, then `rank (φ x) ≤ p` for every `x` whose coordinates lie in the common zero locus of the
-polynomials vanishing on the coordinates of `S`. -/
+/-- *Rank bounds on a linear family are Zariski closed.* Let {lean}`φ` be a linear family of linear
+maps parametrized by a vector space {lean}`V` with basis {lean}`b`. If
+$`\operatorname{rank}(\varphi(y)) \le p` for every $`y` in a set {lean}`S`, then
+{lean}`rank (φ x) ≤ p` for every {lean}`x` whose coordinates lie in the common zero locus of the
+polynomials vanishing on the coordinates of {lean}`S`. -/
 theorem finrank_range_le_of_mem_zeroLocus_vanishingIdeal {S : Set V} {p : ℕ}
     (hS : ∀ y ∈ S, Module.finrank K (range (φ y)) ≤ p) {x : V}
     (hx : b.equivFun x ∈ zeroLocus K (vanishingIdeal K (b.equivFun '' S))) :
@@ -244,9 +257,9 @@ theorem finrank_range_le_of_mem_zeroLocus_vanishingIdeal {S : Set V} {p : ℕ}
   exact Matrix.rank_le_iff_forall_det_submatrix_eq_zero.1
     (((φ y).rank_toMatrix bM bN).trans_le (hS y hy)) r c
 
-/-- **A nonempty rank lower bound locus is Zariski dense.** Over an infinite field, if some member
-of a linear family `φ` of linear maps has rank at least `p`, then the only polynomial vanishing on
-the coordinates of every `x` with `p ≤ rank (φ x)` is zero. -/
+/-- *A nonempty rank lower bound locus is Zariski dense.* Over an infinite field, if some member of
+a linear family {lean}`φ` of linear maps has rank at least {lean}`p`, then the only polynomial
+vanishing on the coordinates of every $`x` with $`p \le \operatorname{rank}(\varphi(x))` is zero. -/
 theorem vanishingIdeal_setOfPred_le_finrank_range_eq_bot [Infinite K] {p : ℕ} {x₀ : V}
     (hx₀ : p ≤ Module.finrank K (range (φ x₀))) :
     vanishingIdeal K (b.equivFun '' {x | p ≤ Module.finrank K (range (φ x))}) = ⊥ := by

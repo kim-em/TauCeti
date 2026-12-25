@@ -26,56 +26,67 @@ import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smith normal form over `ℤ` with special linear transformations
+# Smith normal form over $`\mathbb{Z}` with special linear transformations
 
 Every square integer matrix with positive determinant can be brought to diagonal form with
 positive diagonal entries in which each entry divides the next, using row and column
 operations of determinant one:
 
-* `Matrix.exists_smith_normal_form_of_det_pos`: for `A : Matrix (Fin n) (Fin n) ℤ` with
-  `0 < A.det` there are `L R : SpecialLinearGroup (Fin n) ℤ` and a positive `d : Fin n → ℤ`,
-  monotone under divisibility, with `L * A * R = diagonal d`.
-* `Matrix.exists_smith_normal_form_of_det_ne_zero`: without a sign assumption, the same positive
-  diagonal is obtained using general-linear transformations.
-* `Matrix.smith_normal_form_unique`: two nonnegative chained diagonals in the same
-  `GL_n(ℤ)`-equivalence class are equal, so the invariant factors of `A` are well defined.
-* `Matrix.invariant_factor_zero_dvd_entries`: the first entry of a chained diagonal form
-  divides every entry of `A`. The converse direction, and the general fact both rest on, are
-  `Matrix.dvd_diag_of_dvd_entries` and `Matrix.dvd_mul_mul_apply` in
-  `TauCeti/LinearAlgebra/Matrix/Divisibility.lean` — neither carries a Smith-normal-form
+* {forward}`Matrix.exists_smith_normal_form_of_det_pos`: for
+  {forward_lean (ns := Matrix)}`(A : Matrix (Fin n) (Fin n) ℤ)` with
+  {forward_lean (ns := Matrix)}`0 < (A : Matrix (Fin n) (Fin n) ℤ).det` there are
+  $`L, R \in \operatorname{SpecialLinearGroup}(\operatorname{Fin}(n), \mathbb{Z})` and a positive
+  {forward_lean (ns := Matrix)}`(d : Fin n → ℤ)`, monotone under divisibility, with
+  $`L \cdot A \cdot R = \operatorname{diagonal}(d)`.
+* {forward}`Matrix.exists_smith_normal_form_of_det_ne_zero`: without a sign assumption, the same
+  positive diagonal is obtained using general-linear transformations.
+* {forward}`Matrix.smith_normal_form_unique`: two nonnegative chained diagonals in the same
+  $`\operatorname{GL}_n(\mathbb{Z})`-equivalence class are equal, so the invariant factors of $`A`
+  are well defined.
+* {forward}`Matrix.invariant_factor_zero_dvd_entries`: the first entry of a chained diagonal form
+  divides every entry of $`A`. The converse direction, and the general fact both rest on, are
+  {name}`Matrix.dvd_diag_of_dvd_entries` and {name}`Matrix.dvd_mul_mul_apply` in
+  {module}`TauCeti.LinearAlgebra.Matrix.Divisibility` — neither carries a Smith-normal-form
   hypothesis, so neither lives here.
-* `Matrix.associated_invariant_factor_zero_gcd` and `Matrix.invariant_factor_zero_eq_gcd`: hence
-  the first entry is an associate of the gcd of the entries of `A`, and equals it once its sign
-  is known — so it is readable off the matrix without choosing a factorisation.
-* `Matrix.exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff`: consequently a nonsingular `2 × 2`
-  integer matrix is determined up to `SL₂(ℤ)`-equivalence by its determinant and the common
-  divisors of its entries.
+* {forward}`Matrix.associated_invariant_factor_zero_gcd` and
+  {forward}`Matrix.invariant_factor_zero_eq_gcd`: hence the first entry is an associate of the gcd
+  of the entries of $`A`, and equals it once its sign is known — so it is readable off the matrix
+  without choosing a factorisation.
+* {forward}`Matrix.exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff`: consequently a nonsingular
+  $`2 \times 2` integer matrix is determined up to $`\operatorname{SL}_2(\mathbb{Z})`-equivalence by
+  its determinant and the common divisors of its entries.
 
-`Matrix.exists_mul_mul_eq_diagonal` in
-`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal` diagonalises over a PID with transformations
-of unit determinant, allowing singular matrices; this file refines its nonsingular case over `ℤ`
-in three ways that the general result does not
-give: the transforming matrices have determinant `1` (not merely unit
-determinant), the diagonal entries are positive, and successive entries divide each other
-(the invariant-factor chain).  The proof first diagonalises using the general theorem,
-corrects signs, and then establishes the divisibility chain by repeated Bézout pivot steps
-on `2 × 2` blocks.
+{name}`Matrix.exists_mul_mul_eq_diagonal` in
+{module}`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal` diagonalises over a PID with
+transformations of unit determinant, allowing singular matrices; this file refines its nonsingular
+case over $`\mathbb{Z}` in three ways that the general result does not give: the transforming
+matrices have determinant $`1` (not merely unit determinant), the diagonal entries are positive, and
+successive entries divide each other (the invariant-factor chain). The proof first diagonalises
+using the general theorem, corrects signs, and then establishes the divisibility chain by repeated
+Bézout pivot steps on $`2 \times 2` blocks.
 
 This is the elementary divisor theorem in the form needed for the theory of Hecke rings of
-`GL_n`: it produces the diagonal double coset representatives of Shimura, chapter 3.
+$`\operatorname{GL}_n`: it produces the diagonal double coset representatives of Shimura, chapter 3.
 
-Ported from the AINTLIB `LeanModularForms` project (Chris Birkbeck), Apache-2.0, at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`: the diagonalisation and uniqueness half from
-[`LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean`](https://github.com/CBirkbeck/AINTLIB)
-— the pure-matrix part of that file, its Hecke-theoretic part being ported separately on top of
-the arithmetic Hecke triple — and the content characterisation from
-[`HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`](https://github.com/CBirkbeck/AINTLIB).
+Ported from the AINTLIB LeanModularForms project (Chris Birkbeck), Apache-2.0, at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]: the diagonalisation and uniqueness half
+from [LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean][AINTLIB-DiagonalCosets] —
+the pure-matrix part of that file, its Hecke-theoretic part being ported separately on top of the
+arithmetic Hecke triple — and the content characterisation from
+[HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean][AINTLIB-AtkinLehner].
 
 ## References
 
-* Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §3.2
+* Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §3.2
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-DiagonalCosets]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean
+[AINTLIB-AtkinLehner]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean
 -/
 
 public section
@@ -87,8 +98,8 @@ variable {n : ℕ}
 /-! ## Diagonalisation with special linear transformations -/
 
 /-- The diagonal matrix flipping the sign of the zeroth coordinate. It is an involution of
-determinant `-1`, so multiplying by it reverses the sign of a determinant without disturbing the
-`SL`/`GL` bookkeeping elsewhere. -/
+determinant $`-1`, so multiplying by it reverses the sign of a determinant without disturbing the
+$`\operatorname{SL}`/$`\operatorname{GL}` bookkeeping elsewhere. -/
 private def coordFlip (n : ℕ) [NeZero n] : Matrix (Fin n) (Fin n) ℤ :=
   diagonal (Function.update 1 0 (-1))
 
@@ -102,10 +113,10 @@ private lemma coordFlip_mul_self (n : ℕ) [NeZero n] : coordFlip n * coordFlip 
   · subst h; by_cases hi : i = 0 <;> simp [hi]
   · simp [h]
 
-/-- Given `L * A * Q = diag(d)` with `d` positive and `det(L) * det(Q) = 1`, produce
-`SL_n(ℤ)` matrices `L', Q'` with `L' * A * Q' = diag(d)`. When both determinants are
-already `+1` the original matrices work; when both are `-1` a coordinate-flip corrects
-the signs. -/
+/-- Given $`L \cdot A \cdot Q = \operatorname{diag}(d)` with {lean}`d` positive and
+$`\det(L) \cdot \det(Q) = 1`, produce $`\operatorname{SL}_n(\mathbb{Z})` matrices $`L', Q'` with
+$`L' \cdot A \cdot Q' = \operatorname{diag}(d)`. When both determinants are already $`+1` the
+original matrices work; when both are $`-1` a coordinate-flip corrects the signs. -/
 private lemma sign_correct_unit_transform (A : Matrix (Fin n) (Fin n) ℤ) (d : Fin n → ℤ)
     (L_mat Q_mat : Matrix (Fin n) (Fin n) ℤ)
     (hL_eq : L_mat * A * Q_mat = diagonal d) (hLQ_one : L_mat.det * Q_mat.det = 1) :
@@ -143,8 +154,8 @@ private lemma sign_correct_unit_transform (A : Matrix (Fin n) (Fin n) ℤ) (d : 
         coordFlip n * (L_mat * A * Q_mat) * coordFlip n from by
       simp only [mul_assoc], hL_eq, hflip_diag]
 
-/-- **A diagonal matrix with nonzero entries in a strictly ordered commutative ring splits as a
-self-inverse matrix of unit determinant times a positive diagonal.** -/
+/-- *A diagonal matrix with nonzero entries in a strictly ordered commutative ring splits as a
+self-inverse matrix of unit determinant times a positive diagonal.* -/
 private lemma exists_involution_isUnit_det_mul_diagonal_pos {ι R : Type*} [Fintype ι]
     [DecidableEq ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a : ι → R}
     (ha_ne : ∀ i, a i ≠ 0) :
@@ -162,9 +173,10 @@ private lemma exists_involution_isUnit_det_mul_diagonal_pos {ι R : Type*} [Fint
     ext i
     exact (sign_mul_abs (a i)).symm
 
-/-- Refine a unit-determinant diagonalization `P * A * Q = diag a` (with `a i ≠ 0`) of a
-positive-determinant matrix to an `SL_n(ℤ)`-diagonalization with the positive diagonal `|a|`:
-absorb the signs of `a` into a diagonal `±1` matrix, then sign-correct the unit factors. -/
+/-- Refine a unit-determinant diagonalization $`P \cdot A \cdot Q = \operatorname{diag}(a)` (with
+$`a i \ne 0`) of a positive-determinant matrix to an
+$`\operatorname{SL}_n(\mathbb{Z})`-diagonalization with the positive diagonal $`|a|`: absorb the
+signs of {lean}`a` into a diagonal $`\pm1` matrix, then sign-correct the unit factors. -/
 private lemma exists_SL_diagonal_of_unit_diagonalization (A P Q : Matrix (Fin n) (Fin n) ℤ)
     (a : Fin n → ℤ) (hdet : 0 < A.det) (ha_ne : ∀ i, a i ≠ 0) (hP_unit : IsUnit P.det)
     (hQ_unit : IsUnit Q.det) (hdiag : P * A * Q = diagonal a) :
@@ -196,8 +208,8 @@ private lemma exists_SL_diagonal_of_unit_diagonalization (A P Q : Matrix (Fin n)
       nlinarith
   exact ⟨d, hd_pos, sign_correct_unit_transform A d L_mat Q hL_eq hLQ_one⟩
 
-/-- Every integer matrix with positive determinant is `SL_n(ℤ)`-equivalent to a positive
-diagonal. -/
+/-- Every integer matrix with positive determinant is $`\operatorname{SL}_n(\mathbb{Z})`-equivalent
+to a positive diagonal. -/
 private theorem exists_diagonal_of_det_pos (A : Matrix (Fin n) (Fin n) ℤ) (hdet : 0 < A.det) :
     ∃ (d : Fin n → ℤ) (_ : ∀ i, 0 < d i), ∃ (L R : SpecialLinearGroup (Fin n) ℤ),
       (L : Matrix (Fin n) (Fin n) ℤ) * A * (R : Matrix (Fin n) (Fin n) ℤ) =
@@ -214,9 +226,9 @@ private theorem exists_diagonal_of_det_pos (A : Matrix (Fin n) (Fin n) ℤ) (hde
 
 /-! ## The divisibility chain
 
-Bézout pivot steps on `2 × 2` blocks replace a pair of diagonal entries `a, b` by
-`gcd a b` and `(a / g) * (b / g) * g`, strictly decreasing the head entry unless it already
-divides `b`.  Iterating produces a diagonal in which each entry divides the next. -/
+Bézout pivot steps on $`2 \times 2` blocks replace a pair of diagonal entries $`a, b` by
+$`\gcd(a, b)` and $`(a / g) \cdot (b / g) \cdot g`, strictly decreasing the head entry unless it
+already divides $`b`. Iterating produces a diagonal in which each entry divides the next. -/
 
 private noncomputable def finEquivSum (k : ℕ) : Fin (k + 2) ≃ Fin 2 ⊕ Fin k :=
   (Fin.castOrderIso (by omega : k + 2 = 2 + k)).toEquiv.trans finSumFinEquiv.symm
@@ -291,9 +303,10 @@ private lemma gcd_natAbs_lt_left_of_not_dvd (a b : ℤ) (ha : 0 < a) (hndvd : ¬
     have h2 : a.gcd b = a.natAbs := by omega
     exact Int.natAbs_dvd_natAbs.mp (h2 ▸ Nat.gcd_dvd_right a.natAbs b.natAbs)))
 
-/-- Embedding a `2 × 2` left/right multiplication into `Fin (k + 2)` via an equivalence `e`:
-the block matrices `(fromBlocks L22 0 0 1).submatrix e e` act on `diagonal d` exactly as `L22`,
-`R22` act on the `2 × 2` head block (selected by `e.symm ∘ inl`), leaving the tail untouched. -/
+/-- Embedding a $`2 \times 2` left/right multiplication into {lean}`Fin (k + 2)` via an equivalence
+{lean}`e`: the block matrices {lean}`(fromBlocks L22 0 0 1).submatrix e e` act on {lean}`diagonal d`
+exactly as {lean}`L22`, {lean}`R22` act on the $`2 \times 2` head block (selected by
+{lean}`e.symm ∘ Sum.inl`), leaving the tail untouched. -/
 private lemma blockEmbed_mul_diagonal_eq (k : ℕ) (e : Fin (k + 2) ≃ Fin 2 ⊕ Fin k)
     (d d' : Fin (k + 2) → ℤ) (L22 R22 H H' : Matrix (Fin 2) (Fin 2) ℤ)
     (hH : diagonal (fun i : Fin 2 ↦ (d ∘ e.symm) (Sum.inl i)) = H)
@@ -328,9 +341,10 @@ private lemma blockEmbed_mul_diagonal_eq (k : ℕ) (e : Fin (k + 2) ≃ Fin 2 �
   · rw [hH, hmul, hH']
   · congr 1; ext i; exact (htail i).symm
 
-/-- The pivot step on positions `0` and `j₁` (chosen by an equivalence `e` sending
-`0 ↦ inl 0`, `j₁ ↦ inl 1`): conjugating `diagonal d` by the embedded Bézout matrices replaces the
-entries `a = d 0`, `b = d j₁` by `gcd a b` and `(a/g)(b/g)g`, leaving all other entries fixed. -/
+/-- The pivot step on positions $`0` and {lean}`j₁` (chosen by an equivalence {lean}`e` sending
+$`0 \mapsto \operatorname{inl}(0)`, $`j_1 \mapsto \operatorname{inl}(1)`): conjugating
+{lean}`diagonal d` by the embedded Bézout matrices replaces the entries {lean}`a = d 0`,
+{lean}`b = d j₁` by {lean}`gcd a b` and $`(a/g)(b/g)g`, leaving all other entries fixed. -/
 private lemma gcd_step_matrix_eq (k : ℕ) (e : Fin (k + 2) ≃ Fin 2 ⊕ Fin k) (j₁ : Fin (k + 2))
     (d d' : Fin (k + 2) → ℤ) (a b : ℤ) (hda : d (0 : Fin (k + 2)) = a) (hdb : d j₁ = b)
     (hd'0 : d' (0 : Fin (k + 2)) = ↑(a.gcd b))
@@ -462,9 +476,9 @@ private lemma fin1Sum_symm_inr (k : ℕ) (i : Fin k) :
     (fin1Sum k).symm (Sum.inr i) = ⟨i.val + 1, by omega⟩ :=
   (fin1Sum k).symm_apply_eq.mpr (fin1Sum_succ k i).symm
 
-/-- **A diagonal reindexed by the head-tail splitting is the block diagonal of its head entry and
-its tail.** Under `fin1Sum k`, the diagonal matrix of `f ∘ (fin1Sum k).symm` is the block diagonal
-with the `1 × 1` block `f 0` and the tail block `fun i ↦ f (i + 1)`. -/
+/-- *A diagonal reindexed by the head-tail splitting is the block diagonal of its head entry and its
+tail.* Under {lean}`fin1Sum k`, the diagonal matrix of {lean}`f ∘ (fin1Sum k).symm` is the block
+diagonal with the $`1 \times 1` block {lean}`f 0` and the tail block {lean}`fun i ↦ f (i + 1)`. -/
 private lemma diagonal_comp_fin1Sum_symm {α : Type*} [Zero α] {k : ℕ} (f : Fin (k + 1) → α) :
     diagonal (f ∘ (fin1Sum k).symm) =
       fromBlocks (diagonal (fun _ : Fin 1 ↦ f 0)) 0 0
@@ -556,9 +570,9 @@ private lemma slSuccEmbed_mul_diagonal (k : ℕ) (d : Fin (k + 2) → ℤ)
     rw [h0, htail]
   rw [h_out_decomp, hmul]
 
-/-- Prepending a head entry `c` that divides every entry of `d_tail'` to a divisibility chain
-again yields a divisibility chain: the head step is `c ∣ d_tail' 0`, the later steps are the
-tail chain. -/
+/-- Prepending a head entry {lean}`c` that divides every entry of {lean}`d_tail'` to a divisibility
+chain again yields a divisibility chain: the head step is {lean}`c ∣ d_tail' 0`, the later steps are
+the tail chain. -/
 private lemma divChain_prepend (k : ℕ) (c : ℤ) (d_tail' : Fin (k + 1) → ℤ)
     (hc : ∀ i, c ∣ d_tail' i)
     (htail : ∀ (i : ℕ) (hi : i + 1 < k + 1), d_tail' ⟨i, by omega⟩ ∣ d_tail' ⟨i + 1, hi⟩)
@@ -581,8 +595,9 @@ private lemma divChain_prepend (k : ℕ) (c : ℤ) (d_tail' : Fin (k + 1) → �
     change d_tail' ⟨i, by omega⟩ ∣ d_tail' ⟨i + 1, by omega⟩
     exact htail i (by omega)
 
-/-- Assuming the divisibility-chain normalisation in dimension `k + 1`, every positive diagonal of
-length `k + 2` is `SL`-equivalent to a positive diagonal in divisibility-chain form. -/
+/-- Assuming the divisibility-chain normalisation in dimension $`k + 1`, every positive diagonal of
+length $`k + 2` is $`\operatorname{SL}`-equivalent to a positive diagonal in divisibility-chain
+form. -/
 private lemma exists_divChain_of_pos_diagonal_succ {k : ℕ}
     (ih : ∀ d : Fin (k + 1) → ℤ, (∀ i, 0 < d i) →
       ∃ (d' : Fin (k + 1) → ℤ) (_ : ∀ i, 0 < d' i)
@@ -645,7 +660,7 @@ private lemma exists_divChain_of_pos_diagonal (d : Fin n → ℤ) (hd : ∀ i, 0
     | zero => exact fun d hd ↦ ⟨d, hd, fun i hi ↦ by omega, 1, 1, by simp⟩
     | succ k => exact exists_divChain_of_pos_diagonal_succ ih
 
-/-- Successive divisibility upgrades to divisibility along any `i ≤ j`. -/
+/-- Successive divisibility upgrades to divisibility along any $`i \le j`. -/
 private lemma dvd_of_le_of_chain {d : Fin n → ℤ}
     (hchain : ∀ (i : ℕ) (hi : i + 1 < n), d ⟨i, by omega⟩ ∣ d ⟨i + 1, hi⟩)
     {i j : Fin n} (hij : i ≤ j) : d i ∣ d j := by
@@ -656,10 +671,10 @@ private lemma dvd_of_le_of_chain {d : Fin n → ℤ}
   | zero => intro _; exact dvd_rfl
   | succ m ih => exact fun ht ↦ dvd_trans (ih (by omega)) (hchain (i.val + m) ht)
 
-/-- **Smith normal form over `ℤ` with special linear transformations.** Every square integer
-matrix `A` with positive determinant can be brought to diagonal form by determinant-one row and
-column operations, with positive diagonal entries each dividing the next (the invariant
-factors of `A`). -/
+/-- *Smith normal form over $`\mathbb{Z}` with special linear transformations.* Every square integer
+matrix {lean}`A` with positive determinant can be brought to diagonal form by determinant-one row
+and column operations, with positive diagonal entries each dividing the next (the invariant factors
+of {lean}`A`). -/
 theorem exists_smith_normal_form_of_det_pos (A : Matrix (Fin n) (Fin n) ℤ) (hA : 0 < A.det) :
     ∃ (L R : SpecialLinearGroup (Fin n) ℤ) (d : Fin n → ℤ), (∀ i, 0 < d i) ∧
       (∀ ⦃i j : Fin n⦄, i ≤ j → d i ∣ d j) ∧
@@ -674,13 +689,13 @@ theorem exists_smith_normal_form_of_det_pos (A : Matrix (Fin n) (Fin n) ℤ) (hA
     _ = ↑L₁ * diagonal d₀ * ↑R₁ := by rw [hLR₀]
     _ = diagonal d := hLR₁
 
-/-- **Smith normal form for every nonsingular integer matrix.** Every square integer matrix with
+/-- *Smith normal form for every nonsingular integer matrix.* Every square integer matrix with
 nonzero determinant is equivalent under general-linear row and column operations to a positive
 diagonal whose entries form a divisibility chain.
 
 When the determinant is positive, the transformations can be chosen special linear by
-`exists_smith_normal_form_of_det_pos`. For a negative determinant, changing the sign of one row
-makes it positive; the resulting single-coordinate sign matrix is absorbed into the left
+{name}`exists_smith_normal_form_of_det_pos`. For a negative determinant, changing the sign of one
+row makes it positive; the resulting single-coordinate sign matrix is absorbed into the left
 general-linear factor. -/
 theorem exists_smith_normal_form_of_det_ne_zero (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : A.det ≠ 0) :
@@ -711,11 +726,12 @@ theorem exists_smith_normal_form_of_det_ne_zero (A : Matrix (Fin n) (Fin n) ℤ)
 
 /-! ## Uniqueness of the invariant factors
 
-The partial products `d 0 * ⋯ * d (k-1)` of a chained diagonal are determined by the
-`GL_n(ℤ)`-equivalence class, by a Cauchy–Binet expansion of the leading `k × k` minor. -/
+The partial products $`d(0) \cdot \cdots \cdot d(k-1)` of a chained diagonal are determined by the
+$`\operatorname{GL}_n(\mathbb{Z})`-equivalence class, by a Cauchy–Binet expansion of the leading
+$`k \times k` minor. -/
 
-/-- One direction of the invariant-factor comparison: the case `c₂ = 1` of
-`Matrix.prod_castLE_mul_prod_castLE_dvd_of_mul_diagonal_mul_diagonal_mul_eq`. -/
+/-- One direction of the invariant-factor comparison: the case $`c_2 = 1` of
+{name}`Matrix.prod_castLE_mul_prod_castLE_dvd_of_mul_diagonal_mul_diagonal_mul_eq`. -/
 private lemma prod_take_dvd_of_mul_diagonal_mul_eq {c d : Fin n → ℤ}
     (hc : ∀ ⦃i j : Fin n⦄, i ≤ j → c i ∣ c j) (P Q : Matrix (Fin n) (Fin n) ℤ)
     (hcd : P * diagonal c * Q = diagonal d) (k : ℕ) (hk : k ≤ n) :
@@ -727,10 +743,10 @@ private lemma prod_take_dvd_of_mul_diagonal_mul_eq {c d : Fin n → ℤ}
   -- `Fin.castLE hk j` is by definition the element `⟨j.val, _⟩` of `Fin n`
   exact h
 
-/-- **Uniqueness of the Smith normal form**: two nonnegative diagonals with divisibility
-chains in the same `GL_n(ℤ)`-equivalence class are equal — including singular forms, whose
-chains vanish from the first zero on.  Together with
-`Matrix.exists_smith_normal_form_of_det_pos` this makes the invariant factors of a
+/-- *Uniqueness of the Smith normal form*: two nonnegative diagonals with divisibility chains in the
+same $`\operatorname{GL}_n(\mathbb{Z})`-equivalence class are equal — including singular forms,
+whose chains vanish from the first zero on. Together with
+{name}`Matrix.exists_smith_normal_form_of_det_pos` this makes the invariant factors of a
 positive-determinant integer matrix well defined. -/
 theorem smith_normal_form_unique {c d : Fin n → ℤ} (hc_pos : ∀ i, 0 ≤ c i)
     (hd_pos : ∀ i, 0 ≤ d i) (hc : ∀ ⦃i j : Fin n⦄, i ≤ j → c i ∣ c j)
@@ -771,27 +787,32 @@ theorem smith_normal_form_unique {c d : Fin n → ℤ} (hc_pos : ∀ i, 0 ≤ c 
 /-! ## The first entry of a chained diagonal form is the content
 
 The first entry of a chained diagonal form is a common divisor of the entries of the original
-matrix, and every common divisor divides it — so it is an **associate** of the gcd of the
+matrix, and every common divisor divides it — so it is an *associate* of the gcd of the
 entries (equal to it up to a unit), and in particular depends only on the matrix and not on the
-chosen factorisation. Over `ℤ`, where the units are `±1`, the nonnegativity that
-`Matrix.exists_smith_normal_form_of_det_pos` supplies pins the sign and the equality is
+chosen factorisation. Over $`\mathbb{Z}`, where the units are $`\pm1`, the nonnegativity that
+{forward}`Matrix.exists_smith_normal_form_of_det_pos` supplies pins the sign and the equality is
 exact.
 
-Adapted from [AINTLIB](https://github.com/CBirkbeck/AINTLIB) (Chris Birkbeck), Apache-2.0, at
-commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`,
-`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`. The source states the two
-divisibility directions privately at `Fin 2` as `snf_first_dvd_entry₂` and
-`dvd_snf_first_of_dvd_entries`, proved by entrywise cofactor algebra; the proofs here are a
-re-derivation at general `n`, where inverting the unimodular factors removes the need for that
-algebra. -/
+Adapted from [AINTLIB](https://github.com/CBirkbeck/AINTLIB) (Chris Birkbeck), Apache-2.0, at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f],
+[LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean][AtkinLehner]. The source states
+the two divisibility directions privately at {lean}`Fin 2` as a lemma that the first
+Smith-normal-form entry divides each entry and a lemma that a common divisor of the entries divides
+the first Smith-normal-form entry, proved by entrywise cofactor algebra; the proofs here are a
+re-derivation at general $`n`, where inverting the unimodular factors removes the need for that
+algebra.
 
-/-- **The first entry of a chained diagonal form divides every entry.** If
-`L * A * R = diagonal d` with `L`, `R` unimodular and `d 0` dividing every `d k`, then `d 0`
-divides every entry of `A`.
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AtkinLehner]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean
+-/
 
-Inverting the unimodular factors writes `A = L⁻¹ * diagonal d * R⁻¹`, and `d 0` divides every
-entry of `diagonal d`, so `dvd_mul_mul_apply` carries it to every entry of `A`. No step is
-integer-specific, so this holds over any commutative semiring. -/
+/-- *The first entry of a chained diagonal form divides every entry.* If
+{lean}`L * A * R = diagonal d` with {lean}`L`, {lean}`R` unimodular and {lean}`d 0` dividing every
+$`d(k)`, then {lean}`d 0` divides every entry of {lean}`A`.
+
+Inverting the unimodular factors writes {lean}`A = L⁻¹ * diagonal d * R⁻¹`, and {lean}`d 0` divides
+every entry of {lean}`diagonal d`, so {name}`dvd_mul_mul_apply` carries it to every entry of
+{lean}`A`. No step is integer-specific, so this holds over any commutative semiring. -/
 theorem invariant_factor_zero_dvd_entries {S : Type*} [CommSemiring S] [NeZero n]
     (A : Matrix (Fin n) (Fin n) S) (d : Fin n → S) (hd0 : ∀ k, d 0 ∣ d k)
     (L R : GeneralLinearGroup (Fin n) S)
@@ -803,14 +824,15 @@ theorem invariant_factor_zero_dvd_entries {S : Type*} [CommSemiring S] [NeZero n
   · simpa using hd0 p
   · simp [diagonal_apply_ne _ hpq]
 
-/-- **The first entry is an associate of the content.** It equals the gcd of the entries up to
+/-- *The first entry is an associate of the content.* It equals the gcd of the entries up to
 a unit, so up to that unit it is determined by the matrix alone — the factorisation may be
 chosen freely.
 
-`Matrix.smith_normal_form_unique` says the whole chained diagonal is determined; this says the
+{name}`Matrix.smith_normal_form_unique` says the whole chained diagonal is determined; this says the
 first entry is determined, up to a unit, by something directly readable off the matrix. The
-hypotheses are exactly what `Finset.gcd` needs; over `ℤ` they hold by instance, and
-`Matrix.invariant_factor_zero_eq_gcd` then pins the sign when `d 0` is known nonnegative. -/
+hypotheses are exactly what {name}`Finset.gcd` needs; over $`\mathbb{Z}` they hold by instance, and
+{forward}`Matrix.invariant_factor_zero_eq_gcd` then pins the sign when {lean}`d 0` is known
+nonnegative. -/
 theorem associated_invariant_factor_zero_gcd {S : Type*} [CommSemiring S]
     [NormalizedGCDMonoid S] [NeZero n] (A : Matrix (Fin n) (Fin n) S) (d : Fin n → S)
     (hd0 : ∀ k, d 0 ∣ d k) (L R : GeneralLinearGroup (Fin n) S)
@@ -822,12 +844,12 @@ theorem associated_invariant_factor_zero_gcd {S : Type*} [CommSemiring S]
     (dvd_diag_of_dvd_entries A _ d _ _ h
       (fun i j ↦ Finset.gcd_dvd (Finset.mem_univ (i, j))) 0)
 
-/-- **The first entry *is* the content**, once its sign is known. This is the integer
-specialization of `Matrix.associated_invariant_factor_zero_gcd`: `Finset.gcd` over `ℤ` is
-normalized, so nonnegativity of `d 0` — which `Matrix.exists_smith_normal_form_of_det_pos`
-supplies — upgrades the associate relation to an equality, and consumers need not redo the
-sign argument. The sign is the only integer-specific part; the two results above hold over a
-commutative semiring and a normalized GCD monoid respectively. -/
+/-- *The first entry _is_ the content*, once its sign is known. This is the integer specialization
+of {name}`Matrix.associated_invariant_factor_zero_gcd`: {name}`Finset.gcd` over $`\mathbb{Z}` is
+normalized, so nonnegativity of {lean}`d 0` — which
+{name}`Matrix.exists_smith_normal_form_of_det_pos` supplies — upgrades the associate relation to an
+equality, and consumers need not redo the sign argument. The sign is the only integer-specific part;
+the two results above hold over a commutative semiring and a normalized GCD monoid respectively. -/
 theorem invariant_factor_zero_eq_gcd [NeZero n] (A : Matrix (Fin n) (Fin n) ℤ)
     (d : Fin n → ℤ) (hd0 : ∀ k, d 0 ∣ d k) (hnonneg : 0 ≤ d 0)
     (L R : GeneralLinearGroup (Fin n) ℤ)
@@ -864,13 +886,13 @@ private theorem exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff_of_pos
     (by rw [hprodA, hprodB, hdet])
   exact exists_SL_mul_mul_eq_of_mul_mul_eq (hA_snf.trans (by rw [hd]; exact hB_snf.symm))
 
-/-- **The `2 × 2` elementary divisor classification.** Two nonsingular integer matrices with
+/-- *The $`2 \times 2` elementary divisor classification.* Two nonsingular integer matrices with
 the same determinant, whose entries have the same common divisors, are equivalent under
-`SL₂(ℤ)` on both sides: `P * A * Q = B`.
+$`\operatorname{SL}_2(\mathbb{Z})` on both sides: $`P \cdot A \cdot Q = B`.
 
-At size two the invariant factors are the content `d₀` and `det / d₀`, and the hypothesis says
+At size two the invariant factors are the content $`d_0` and $`\det / d_0`, and the hypothesis says
 exactly that the contents agree. For negative determinant, multiplying both matrices on the left
-by `diag(-1, 1)` reduces to the positive case. -/
+by $`\operatorname{diag}(-1, 1)` reduces to the positive case. -/
 theorem exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : A.det ≠ 0) (hdet : B.det = A.det)
     (hdvd : ∀ e : ℤ, (∀ i j, e ∣ A i j) ↔ ∀ i j, e ∣ B i j) :

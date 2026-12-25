@@ -8,37 +8,40 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 public import TauCeti.Data.ZMod.MonoidHomEquiv
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A graph automorphism on the special linear group
 
-The signed reverse-inverse-transpose automorphism of `GL_{r+1}` preserves determinant one. This
-file restricts it to an involutive automorphism of `SL_{r+1}`. Its matrix formula is inherited
-from `TauCeti.typeAGraphAutomorphism`, so the conjugating signs still make the action on the
-standard type-A pinning sign-free.
+The signed reverse-inverse-transpose automorphism of $`\operatorname{GL}_{r+1}` preserves
+determinant one. This file restricts it to an involutive automorphism of $`\operatorname{SL}_{r+1}`.
+Its matrix formula is inherited from {name}`TauCeti.typeAGraphAutomorphism`, so the conjugating
+signs still make the action on the standard type-A pinning sign-free.
 
 ## Main declarations
 
-* `Matrix.SpecialLinearGroup.typeAGraphAutomorphism`: signed reverse inverse transpose on
-  `SL_{r+1}`.
-* `Matrix.SpecialLinearGroup.toGL_typeAGraphAutomorphism`: compatibility with the ambient
-  automorphism of `GL_{r+1}`.
-* `Matrix.SpecialLinearGroup.coe_typeAGraphAutomorphism`: the matrix `Q (adj g)ᵀ Qᵀ` of the
-  graph automorphism.
-* `Matrix.SpecialLinearGroup.typeAGraphAutomorphism_transvection_of_ne`: its action on every
-  root subgroup.
-* `Matrix.SpecialLinearGroup.typeAGraphAutomorphism_typeAGraphAutomorphism` and
-  `Matrix.SpecialLinearGroup.typeAGraphAutomorphism_mul_self`: the involution equations.
-* `Matrix.SpecialLinearGroup.typeAGraphAutomorphism_comp_map_comp_self`: twisting an entrywise
-  ring endomorphism by the graph automorphism and squaring gives the entrywise square.
-* `Matrix.SpecialLinearGroup.typeAGraphAction`: the action of `C₂ = Multiplicative (ZMod 2)` on
-  `SL_{r+1}` whose generator acts by the graph automorphism, for semidirect products
-  `SL_{r+1} ⋊ C₂`.
+* {forward}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism`: signed reverse inverse transpose on
+  $`\operatorname{SL}_{r+1}`.
+* {forward}`Matrix.SpecialLinearGroup.toGL_typeAGraphAutomorphism`: compatibility with the ambient
+  automorphism of $`\operatorname{GL}_{r+1}`.
+* {forward}`Matrix.SpecialLinearGroup.coe_typeAGraphAutomorphism`: the matrix
+  $`Q \operatorname{adj}(g)^T Q^T` of the graph automorphism.
+* {forward}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism_transvection_of_ne`: its action on
+  every root subgroup.
+* {forward}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism_typeAGraphAutomorphism` and
+  {forward}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism_mul_self`: the involution equations.
+* {forward}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism_comp_map_comp_self`: twisting an
+  entrywise ring endomorphism by the graph automorphism and squaring gives the entrywise square.
+* {forward}`Matrix.SpecialLinearGroup.typeAGraphAction`: the action of
+  {forward_lean}`C₂ = Multiplicative (ZMod 2)` on $`\operatorname{SL}_{r+1}` whose generator acts by
+  the graph automorphism, for semidirect products $`\operatorname{SL}_{r+1} \rtimes C_2`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 12.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 12.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -89,8 +92,9 @@ private theorem toGL_typeAGraphAutomorphismToSL
   intro i j
   rfl
 
-/-- **The signed reverse-inverse-transpose automorphism of `SL_{r+1}`.** This is the restriction
-of `TauCeti.typeAGraphAutomorphism` from the general linear group to determinant-one matrices. -/
+/-- *The signed reverse-inverse-transpose automorphism of $`\operatorname{SL}_{r+1}`.* This is the
+restriction of {name}`TauCeti.typeAGraphAutomorphism` from the general linear group to
+determinant-one matrices. -/
 noncomputable def typeAGraphAutomorphism :
     Matrix.SpecialLinearGroup (Fin (r + 1)) A ≃*
       Matrix.SpecialLinearGroup (Fin (r + 1)) A where
@@ -125,9 +129,9 @@ theorem toGL_typeAGraphAutomorphism
   toGL_typeAGraphAutomorphismToSL r A g
 
 variable {A} in
-/-- The matrix of the special-linear graph automorphism is `Q (adj g)ᵀ Qᵀ`, where
-`Q = TauCeti.typeAGraphConjugator r A` is the signed reversal matrix: in `SL` the inverse is the
-adjugate, and `Q⁻¹ = Qᵀ`. -/
+/-- The matrix of the special-linear graph automorphism is $`Q \operatorname{adj}(g)^T Q^T`, where
+$`Q` = {lean}`TauCeti.typeAGraphConjugator r A` is the signed reversal matrix: in
+$`\operatorname{SL}` the inverse is the adjugate, and $`Q^{-1} = Q^T`. -/
 theorem coe_typeAGraphAutomorphism (g : Matrix.SpecialLinearGroup (Fin (r + 1)) A) :
     (typeAGraphAutomorphism r A g : Matrix (Fin (r + 1)) (Fin (r + 1)) A) =
       (TauCeti.typeAGraphConjugator r A : Matrix (Fin (r + 1)) (Fin (r + 1)) A) *
@@ -137,8 +141,9 @@ theorem coe_typeAGraphAutomorphism (g : Matrix.SpecialLinearGroup (Fin (r + 1)) 
     ← TauCeti.typeAGraphConjugator_inv_eq_transpose]
   simp [TauCeti.typeAGraphAutomorphism_apply, Matrix.inv_def]
 
-/-- The special-linear graph automorphism sends the transvection at `ε_i - ε_j` to the
-transvection at `ε_{rev j} - ε_{rev i}`, with the sign from the signed conjugator. -/
+/-- The special-linear graph automorphism sends the transvection at $`\varepsilon_i - \varepsilon_j`
+to the transvection at $`\varepsilon_{\operatorname{rev}(j)} - \varepsilon_{\operatorname{rev}(i)}`,
+with the sign from the signed conjugator. -/
 @[simp]
 theorem typeAGraphAutomorphism_transvection_of_ne {i j : Fin (r + 1)}
     (hij : i ≠ j) (c : A) :
@@ -172,14 +177,14 @@ theorem typeAGraphAutomorphism_transvection_lower (i : Fin r) (c : A) :
     TauCeti.toGL_transvection_eq_transvectionUnit]
   exact TauCeti.typeAGraphAutomorphism_transvectionUnit_lower r i c
 
-/-- Applying the special-linear type-`A` graph automorphism twice is the identity. -/
+/-- Applying the special-linear type-{lean}`A` graph automorphism twice is the identity. -/
 @[simp]
 theorem typeAGraphAutomorphism_typeAGraphAutomorphism
     (g : Matrix.SpecialLinearGroup (Fin (r + 1)) A) :
     typeAGraphAutomorphism r A (typeAGraphAutomorphism r A g) = g :=
   (typeAGraphAutomorphism r A).left_inv g
 
-/-- The special-linear type-`A` graph automorphism has order dividing two. -/
+/-- The special-linear type-{lean}`A` graph automorphism has order dividing two. -/
 @[simp]
 theorem typeAGraphAutomorphism_mul_self :
     typeAGraphAutomorphism r A * typeAGraphAutomorphism r A = 1 := by
@@ -187,16 +192,16 @@ theorem typeAGraphAutomorphism_mul_self :
   intro g
   exact typeAGraphAutomorphism_typeAGraphAutomorphism r A g
 
-/-- **The action of `C₂` on `SL_{r+1}` through the graph automorphism**: the generator
-`ofAdd 1` of `C₂ = Multiplicative (ZMod 2)` acts by
-`Matrix.SpecialLinearGroup.typeAGraphAutomorphism`. It is the action defining the semidirect
-product `SL_{r+1} ⋊ C₂`. -/
+/-- *The action of $`C_2` on $`\operatorname{SL}_{r+1}` through the graph automorphism*: the
+generator $`\operatorname{ofAdd}(1)` of {forward_lean}`C₂ = Multiplicative (ZMod 2)` acts by
+{name}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism`. It is the action defining the semidirect
+product $`\operatorname{SL}_{r+1} \rtimes C_2`. -/
 noncomputable def typeAGraphAction :
     Multiplicative (ZMod 2) →* MulAut (Matrix.SpecialLinearGroup (Fin (r + 1)) A) :=
   (TauCeti.zmodMonoidHomEquiv 2 _).symm
     ⟨typeAGraphAutomorphism r A, by rw [sq, typeAGraphAutomorphism_mul_self]⟩
 
-/-- The generator of `C₂` acts on `SL_{r+1}` by the graph automorphism. -/
+/-- The generator of $`C_2` acts on $`\operatorname{SL}_{r+1}` by the graph automorphism. -/
 @[simp]
 theorem typeAGraphAction_ofAdd_one :
     typeAGraphAction r A (.ofAdd 1) = typeAGraphAutomorphism r A :=
@@ -213,10 +218,12 @@ theorem map_typeAGraphAutomorphism {B : Type*} [CommRing B] (f : A →+* B)
   exact TauCeti.map_typeAGraphAutomorphism f r (toGL g)
 
 variable {A} in
-/-- **The square of a graph-twisted entrywise ring endomorphism is the entrywise square.** Since
-the graph automorphism is an involution commuting with entrywise ring maps, applying
-`g ↦ θ (g.map σ)` twice is `g ↦ g.map (σ ∘ σ)`. For `σ` the `q`-power Frobenius this is the
-relation that the square of the Steinberg map of `²A_r(q)` is the `q²`-power Frobenius. -/
+/-- *The square of a graph-twisted entrywise ring endomorphism is the entrywise square.* Since the
+graph automorphism is an involution commuting with entrywise ring maps, applying
+$`g \mapsto \theta(\sigma(g))`, with $`\sigma` applied entrywise twice is
+{lean}`fun g : SpecialLinearGroup (Fin (r + 1)) A => g.map (σ.comp σ)`. For {lean}`σ` the $`q`-power
+Frobenius this is the relation that the square of the Steinberg map of $`{}^2A_r(q)` is the
+$`q^2`-power Frobenius. -/
 theorem typeAGraphAutomorphism_comp_map_comp_self (σ : A →+* A) :
     ((typeAGraphAutomorphism r A : SpecialLinearGroup (Fin (r + 1)) A →*
           SpecialLinearGroup (Fin (r + 1)) A).comp (map σ)).comp

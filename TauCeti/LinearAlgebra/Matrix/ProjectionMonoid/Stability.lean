@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix stability of the projection monoid and of `K₀`
+# Matrix stability of the projection monoid and of $`K_0`
 
-Let `R` be a star ring and `n` a finite type. For `i : n`, the **corner embedding**
-`R → M_n(R)`, `r ↦ r eᵢᵢ` (`Matrix.singleNonUnitalStarRingHom R i`), is a nonunital star ring
-homomorphism. It induces isomorphisms `V(R) ≃+ V(M_n(R))`
-(`TauCeti.ProjectionMonoid.cornerEquiv`) and `K₀(R) ≃+ K₀(M_n(R))`
-(`TauCeti.ProjectionKZero.cornerEquiv`), whatever the corner `i`.
+Let $`R` be a star ring and $`n` a finite type. For $`i : n`, the *corner embedding*
+$`R \to M_n(R)`, $`r \mapsto r e_{ii}` ({name}`Matrix.singleNonUnitalStarRingHom` applied to $`R`
+and $`i`), is a nonunital star ring homomorphism. It induces isomorphisms
+$`V(R) \simeq_{+} V(M_n(R))` ({forward}`TauCeti.ProjectionMonoid.cornerEquiv`) and
+$`K_0(R) \simeq_{+} K_0(M_n(R))` ({forward}`TauCeti.ProjectionKZero.cornerEquiv`), whatever the
+corner $`i`.
 
-The proof goes through the identification `M_k(M_n(R)) ≅ M_{k × n}(R)` of Mathlib's
-`Matrix.comp`, under which two projections over `M_n(R)` are Murray–von Neumann equivalent exactly
-when their flattenings over `R` are (`Matrix.isMurrayVonNeumannEquivalent_comp_iff`). The
-flattening of the entrywise corner image of a projection `p` over `R` is equivalent to `p`
-(`Matrix.isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom`). This gives
-injectivity of the induced map on `V`, and surjectivity because every projection `P` over
-`M_n(R)` is then equivalent to the corner image of its flattening, which also describes the inverse
-(`TauCeti.ProjectionMonoid.cornerEquiv_symm_mk`).
+The proof goes through the identification $`M_k(M_n(R)) \cong M_{k \times n}(R)` of Mathlib's
+{name}`Matrix.comp`, under which two projections over $`M_n(R)` are Murray–von Neumann equivalent
+exactly when their flattenings over $`R` are ({name}`Matrix.isMurrayVonNeumannEquivalent_comp_iff`).
+The flattening of the entrywise corner image of a projection $`p` over $`R` is equivalent to $`p`
+({name}`Matrix.isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom`). This gives
+injectivity of the induced map on $`V`, and surjectivity because every projection $`P` over
+$`M_n(R)` is then equivalent to the corner image of its flattening, which also describes the inverse
+({forward}`TauCeti.ProjectionMonoid.cornerEquiv_symm_mk`).
 
 ## Main declarations
 
-* `TauCeti.ProjectionMonoid.cornerEquiv`: `V(R) ≃+ V(M_n(R))`.
-* `TauCeti.ProjectionKZero.cornerEquiv`: `K₀(R) ≃+ K₀(M_n(R))`.
+* {forward}`TauCeti.ProjectionMonoid.cornerEquiv`: $`V(R) \simeq_{+} V(M_n(R))`.
+* {forward}`TauCeti.ProjectionKZero.cornerEquiv`: $`K_0(R) \simeq_{+} K_0(M_n(R))`.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
-  Cambridge University Press (2000), Section 6.4 (stability of `K₀`).
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
+  Cambridge University Press (2000), Section 6.4 (stability of $`K_0`).
 -/
 
 public section
@@ -46,7 +50,7 @@ variable {R : Type*} [NonUnitalSemiring R] [StarRing R] {n : Type*} [Fintype n] 
 
 namespace ProjectionMonoid
 
-/-- Every class in `V(M_n(R))` is the image of the class of its flattening. -/
+/-- Every class in $`V(M_n(R))` is the image of the class of its flattening. -/
 private theorem mk_eq_map_singleNonUnitalStarRingHom {k : Type*} [Fintype k]
     {P : Matrix k k (Matrix n n R)} (hP : IsStarProjection P) (i : n) :
     mk P hP = map (singleNonUnitalStarRingHom R i)
@@ -56,7 +60,7 @@ private theorem mk_eq_map_singleNonUnitalStarRingHom {k : Type*} [Fintype k]
   exact isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom
     (isStarProjection_comp_iff.2 hP) i
 
-/-- The corner embedding induces a bijection `V(R) → V(M_n(R))`. -/
+/-- The corner embedding induces a bijection $`V(R) \to V(M_n(R))`. -/
 theorem map_singleNonUnitalStarRingHom_bijective (i : n) :
     Function.Bijective (map (singleNonUnitalStarRingHom R i)) := by
   refine ⟨fun x y hxy ↦ ?_, fun z ↦ ?_⟩
@@ -70,7 +74,8 @@ theorem map_singleNonUnitalStarRingHom_bijective (i : n) :
   · induction z using ind with | mk _ P hP => ?_
     exact ⟨_, (mk_eq_map_singleNonUnitalStarRingHom hP i).symm⟩
 
-/-- **Matrix stability of `V`.** The corner embedding `r ↦ r eᵢᵢ` induces `V(R) ≃+ V(M_n(R))`. -/
+/-- *Matrix stability of $`V`.* The corner embedding $`r \mapsto r e_{ii}` induces
+$`V(R) \simeq_{+} V(M_n(R))`. -/
 noncomputable def cornerEquiv (i : n) : ProjectionMonoid R ≃+ ProjectionMonoid (Matrix n n R) :=
   AddEquiv.ofBijective (map (singleNonUnitalStarRingHom R i))
     (map_singleNonUnitalStarRingHom_bijective i)
@@ -80,7 +85,7 @@ theorem cornerEquiv_apply (i : n) (x : ProjectionMonoid R) :
     cornerEquiv i x = map (singleNonUnitalStarRingHom R i) x :=
   (rfl)
 
-/-- The inverse of the stability isomorphism sends the class of a projection over `M_n(R)` to the
+/-- The inverse of the stability isomorphism sends the class of a projection over $`M_n(R)` to the
 class of its flattening. -/
 @[simp]
 theorem cornerEquiv_symm_mk (i : n) {k : Type*} [Fintype k] {P : Matrix k k (Matrix n n R)}
@@ -92,12 +97,13 @@ end ProjectionMonoid
 
 namespace ProjectionKZero
 
-/-- **Matrix stability of `K₀`.** The corner embedding `r ↦ r eᵢᵢ` induces
-`K₀(R) ≃+ K₀(M_n(R))`. -/
+/-- *Matrix stability of $`K_0`.* The corner embedding $`r \mapsto r e_{ii}` induces
+$`K_0(R) \simeq_{+} K_0(M_n(R))`. -/
 noncomputable def cornerEquiv (i : n) : ProjectionKZero R ≃+ ProjectionKZero (Matrix n n R) :=
   GrothendieckAddGroup.congr (ProjectionMonoid.cornerEquiv i)
 
-/-- The stability isomorphism `K₀(R) ≃+ K₀(M_n(R))` is induced by the corner embedding. -/
+/-- The stability isomorphism $`K_0(R) \simeq_{+} K_0(M_n(R))` is induced by the corner embedding.
+-/
 @[simp]
 theorem cornerEquiv_apply (i : n) (x : ProjectionKZero R) :
     cornerEquiv i x = map (singleNonUnitalStarRingHom R i) x :=
@@ -107,9 +113,9 @@ theorem cornerEquiv_apply (i : n) (x : ProjectionKZero R) :
 
 -- Not `@[simp]`: the simp normal form of `Algebra.GrothendieckAddGroup.of x` is
 -- `AddLocalization.addMonoidOf ⊤ x`, as for `TauCeti.ProjectionKZero.map_of`.
-/-- On the image of `V(M_n(R))`, the inverse of the stability isomorphism on `K₀` is that on `V`,
-which sends the class of a projection to the class of its flattening
-(`TauCeti.ProjectionMonoid.cornerEquiv_symm_mk`). -/
+/-- On the image of $`V(M_n(R))`, the inverse of the stability isomorphism on $`K_0` is that on
+$`V`, which sends the class of a projection to the class of its flattening
+({name}`TauCeti.ProjectionMonoid.cornerEquiv_symm_mk`). -/
 theorem cornerEquiv_symm_of (i : n) (x : ProjectionMonoid (Matrix n n R)) :
     (cornerEquiv i).symm (GrothendieckAddGroup.of x) =
       GrothendieckAddGroup.of ((ProjectionMonoid.cornerEquiv i).symm x) := by

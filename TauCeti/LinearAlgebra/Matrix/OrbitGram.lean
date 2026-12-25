@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.OfMulAction
 public import TauCeti.RepresentationTheory.OfMulAction.OrbitBasis
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
+set_option doc.verso true
+
 /-!
 # Gram geometry of orbit averages
 

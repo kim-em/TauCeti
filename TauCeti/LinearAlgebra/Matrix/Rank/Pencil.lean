@@ -9,39 +9,46 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds along a pencil
 
-A *pencil* is an affine line `t ↦ A + t • B` of matrices or linear maps. Each minor of `A + t • B`
-is a polynomial in `t`, so the condition `rank (A + t • B) ≤ p` either holds for every `t` or
-fails for all but finitely many `t`: a polynomial with infinitely many roots is zero. This is the
-one-parameter case of the Zariski closedness of rank bounds in
-`TauCeti.LinearAlgebra.Matrix.Rank.Closed`, stated over any field and without coordinates on the
-source.
+A _pencil_ is an affine line $`t \mapsto A + t \cdot B` of matrices or linear maps. Each minor of
+$`A + t \cdot B` is a polynomial in $`t`, so the condition
+$`\operatorname{rank} (A + t \cdot B) \le p` either holds for every $`t` or fails for all but
+finitely many $`t`: a polynomial with infinitely many roots is zero. This is the one-parameter case
+of the Zariski closedness of rank bounds in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Rank.Closed`, stated over any field and without
+coordinates on the source.
 
-Dividing `f + t • g` by `t` and letting `t → ∞` turns a bound on the pencil into a bound on its
-direction `g`. Algebraically, the bound for infinitely many `t` passes to the reversed pencil
-`g + s • f`, where it then holds at `s = 0`. The same argument tolerates a fixed summand `W` that
-is not rescaled: a bound on `range (f + t • g) ⊔ W` for infinitely many `t` bounds
-`range g ⊔ W`. This is the linear-algebraic heart of the Lefschetz–Whitehead rank estimate,
-Lemma 2 of Łojasiewicz's triangulation of semianalytic sets, where `W` is spanned by the
-derivative in the line parameter.
+Dividing $`f + t \cdot g` by $`t` and letting $`t \to \infty` turns a bound on the pencil into a
+bound on its direction $`g`. Algebraically, the bound for infinitely many $`t` passes to the
+reversed pencil $`g + s \cdot f`, where it then holds at $`s = 0`. The same argument tolerates a
+fixed summand $`W` that is not rescaled: a bound on $`\operatorname{range}(f + t \cdot g) \sqcup W`
+for infinitely many $`t` bounds $`\operatorname{range}(g) \sqcup W`. This is the linear-algebraic
+heart of the Lefschetz–Whitehead rank estimate, Lemma 2 of Łojasiewicz's triangulation of
+semianalytic sets, where $`W` is spanned by the derivative in the line parameter.
 
 ## Main results
 
-* `Matrix.rank_add_smul_le_of_infinite`: a rank bound on a matrix pencil holding at infinitely
-  many parameters holds at every parameter.
-* `LinearMap.finrank_range_add_smul_le_of_infinite`: the same for a pencil of linear maps into a
-  finite-dimensional space.
-* `LinearMap.finrank_range_sup_le_of_infinite`: a bound on `range (f + t • g) ⊔ W` at infinitely
-  many `t` bounds `range g ⊔ W`.
-* `LinearMap.finrank_range_lt_of_infinite`: if moreover `v ∉ range g`, then a bound `p` on
-  `range (f + t • g) ⊔ K ∙ v` at infinitely many `t` forces `finrank (range g) < p`.
+* {forward}`Matrix.rank_add_smul_le_of_infinite`: a rank bound on a matrix pencil holding at
+  infinitely many parameters holds at every parameter.
+* {forward}`LinearMap.finrank_range_add_smul_le_of_infinite`: the same for a pencil of linear maps
+  into a finite-dimensional space.
+* {forward}`LinearMap.finrank_range_sup_le_of_infinite`: a bound on
+  $`\operatorname{range}(f + t \cdot g) \sqcup W` at infinitely many $`t` bounds
+  $`\operatorname{range}(g) \sqcup W`.
+* {forward}`LinearMap.finrank_range_lt_of_infinite`: if moreover
+  $`v \notin \operatorname{range}(g)`, then a bound $`p` on
+  $`\operatorname{range}(f + t \cdot g) \sqcup K \bullet v` at infinitely many $`t` forces
+  $`\operatorname{finrank}(\operatorname{range}(g)) < p`.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) 18
   (1964), 449–474, §2, Lemma 2.
 -/
 
@@ -53,9 +60,9 @@ namespace Matrix
 
 variable {m n K : Type*} [Finite m] [Finite n] [Field K]
 
-/-- **Rank bounds along a matrix pencil.** If `rank (A + t • B) ≤ p` for infinitely many scalars
-`t`, then it holds for every `t`: each `(p + 1) × (p + 1)` minor of `A + t • B` is a polynomial
-in `t` with infinitely many roots, hence zero. -/
+/-- *Rank bounds along a matrix pencil.* If {lean}`rank (A + t • B) ≤ p` for infinitely many scalars
+{lean}`t`, then it holds for every {lean}`t`: each $`(p + 1) \times (p + 1)` minor of
+$`A + t \cdot B` is a polynomial in {lean}`t` with infinitely many roots, hence zero. -/
 theorem rank_add_smul_le_of_infinite {A B : Matrix m n K} {p : ℕ}
     (h : {t : K | (A + t • B).rank ≤ p}.Infinite) (t : K) : (A + t • B).rank ≤ p := by
   have := Fintype.ofFinite n
@@ -78,10 +85,10 @@ namespace LinearMap
 variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   [FiniteDimensional K N]
 
-/-- **Rank bounds along a pencil of linear maps.** If `finrank (range (f + t • g)) ≤ p` for
-infinitely many scalars `t`, then it holds for every `t`. The source need not be
-finite-dimensional: both maps factor through the quotient by `ker f ⊓ ker g`, which embeds into
-`N × N`. -/
+/-- *Rank bounds along a pencil of linear maps.* If {lean}`finrank (range (f + t • g)) ≤ p` for
+infinitely many scalars {lean}`t`, then it holds for every {lean}`t`. The source need not be
+finite-dimensional: both maps factor through the quotient by {lean}`ker f ⊓ ker g`, which embeds
+into $`N \times N`. -/
 theorem finrank_range_add_smul_le_of_infinite {f g : M →ₗ[K] N} {p : ℕ}
     (h : {t : K | finrank K (range (f + t • g)) ≤ p}.Infinite) (t : K) :
     finrank K (range (f + t • g)) ≤ p := by
@@ -105,10 +112,11 @@ theorem finrank_range_add_smul_le_of_infinite {f g : M →ₗ[K] N} {p : ℕ}
   simp only [hrank] at h ⊢
   exact Matrix.rank_add_smul_le_of_infinite h t
 
-/-- **Rank bounds pass to the direction of a pencil.** If `range (f + t • g) ⊔ W` has dimension at
-most `p` for infinitely many scalars `t`, then so does `range g ⊔ W`. For `t ≠ 0` the range of
-`f + t • g` is that of `g + t⁻¹ • f`, so the reversed pencil `g + s • f` satisfies the bound at
-infinitely many `s` and hence at `s = 0`. -/
+/-- *Rank bounds pass to the direction of a pencil.* If
+$`\operatorname{range}(f + t \cdot g) \sqcup W` has dimension at most {lean}`p` for infinitely many
+scalars $`t`, then so does {lean}`range g ⊔ W`. For $`t \ne 0` the range of $`f + t \cdot g` is that
+of $`g + t^{-1} \cdot f`, so the reversed pencil $`g + s \cdot f` satisfies the bound at infinitely
+many $`s` and hence at $`s = 0`. -/
 theorem finrank_range_sup_le_of_infinite {f g : M →ₗ[K] N} {W : Submodule K N} {p : ℕ}
     (h : {t : K | finrank K ↥(range (f + t • g) ⊔ W) ≤ p}.Infinite) :
     finrank K ↥(range g ⊔ W) ≤ p := by
@@ -129,8 +137,9 @@ theorem finrank_range_sup_le_of_infinite {f g : M →ₗ[K] N} {W : Submodule K 
   have h0 := finrank_range_add_smul_le_of_infinite hinf 0
   rwa [hrange, zero_smul, add_zero] at h0
 
-/-- **The rank drop of a transverse direction.** If `v ∉ range g` and `range (f + t • g) ⊔ K ∙ v`
-has dimension at most `p` for infinitely many scalars `t`, then `finrank (range g) < p`. -/
+/-- *The rank drop of a transverse direction.* If {lean}`v ∉ range g` and
+$`\operatorname{range}(f + t \cdot g) \sqcup K \bullet v` has dimension at most {lean}`p` for
+infinitely many scalars $`t`, then {lean}`finrank (range g) < p`. -/
 theorem finrank_range_lt_of_infinite {f g : M →ₗ[K] N} {v : N} (hv : v ∉ range g) {p : ℕ}
     (h : {t : K | finrank K ↥(range (f + t • g) ⊔ K ∙ v) ≤ p}.Infinite) :
     finrank K (range g) < p := by

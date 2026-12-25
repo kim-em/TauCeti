@@ -8,41 +8,58 @@ module
 public import Mathlib.Basic.Real.Basic
 public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps into `PSL(2, ℝ)`
+# Maps into $`\operatorname{PSL}(2, \mathbb{R})`
 
-The algebraic maps connecting the matrix groups of the modular theory to `PSL(2, ℝ)`:
+The algebraic maps connecting the matrix groups of the modular theory to
+$`\operatorname{PSL}(2, \mathbb{R})`:
 
-* `sl2zToPSL2R : SL(2, ℤ) →* PSL(2, ℝ)` — cast entries to `ℝ`, then project; its kernel is
-  the center of `SL(2, ℤ)` (`sl2zToPSL2R_ker`), since an integer matrix casts to a real
-  scalar matrix iff it is itself scalar. In particular it identifies `g` and `-g`
-  (`sl2zToPSL2R_neg`).
-* `psl2zToPSL2R : PSL(2, ℤ) →* PSL(2, ℝ)` — the injective descent
-  (`psl2zToPSL2R_injective`); both maps have the same range
-  (`TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R`), the projection of the image of `SL(2, ℤ)`
-  in `SL(2, ℝ)` (`TauCeti.range_psl2zToPSL2R_eq_map_range`), so the image of every subgroup of
-  `SL(2, ℤ)` lies in that range (`Subgroup.map_sl2zToPSL2R_le_range_psl2zToPSL2R`).
-* The image of `H ≤ SL(2, ℤ)` has index `[SL(2, ℤ) : ±H]` in the level-one group
-  (`Subgroup.relIndex_map_sl2zToPSL2R`), and it is the image of `±H`
-  (`Subgroup.map_withCenter_sl2zToPSL2R`) and the projection of the image of `H` in `SL(2, ℝ)`
-  (`Subgroup.map_mk'_map_specialLinearGroupMap`), which contains `-1` only if `H` does
-  (`Subgroup.neg_one_notMem_map_specialLinearGroupMap`). When `H` is normal, its image is
-  normalized by the image of `SL(2, ℤ)` (`Subgroup.conjAct_sl2zToPSL2R_smul_map`), so it is a
-  normal subgroup of the level-one group (`Subgroup.normal_subgroupOf_map_sl2zToPSL2R`).
-* `TauCeti.pslS : PSL(2, ℝ)` — the image of `ModularGroup.S` (`pslS_eq_mk`), squaring to the
-  identity (`pslS_mul_self`, `pslS_inv`).
+* {forward}`sl2zToPSL2R`, a monoid hom
+  $`\operatorname{SL}(2, \mathbb{Z}) \to \operatorname{PSL}(2, \mathbb{R})` — cast entries to
+  $`\mathbb{R}`, then project; its kernel is the center of $`\operatorname{SL}(2, \mathbb{Z})`
+  ({forward}`sl2zToPSL2R_ker`), since an integer matrix casts to a real scalar matrix iff it is
+  itself scalar. In particular it identifies $`g` and $`-g` ({forward}`sl2zToPSL2R_neg`).
+* {forward}`psl2zToPSL2R`, a monoid hom
+  $`\operatorname{PSL}(2, \mathbb{Z}) \to \operatorname{PSL}(2, \mathbb{R})` — the injective descent
+  ({forward}`psl2zToPSL2R_injective`); both maps have the same range
+  ({forward}`TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R`), the projection of the image of
+  $`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{SL}(2, \mathbb{R})`
+  ({forward}`TauCeti.range_psl2zToPSL2R_eq_map_range`), so the image of every subgroup of
+  $`\operatorname{SL}(2, \mathbb{Z})` lies in that range
+  ({forward}`Subgroup.map_sl2zToPSL2R_le_range_psl2zToPSL2R`).
+* The image of $`H \le \operatorname{SL}(2, \mathbb{Z})` has index
+  $`[\operatorname{SL}(2, \mathbb{Z}) : \pm H]` in the level-one group
+  ({forward}`Subgroup.relIndex_map_sl2zToPSL2R`), and it is the image of $`\pm H`
+  ({forward}`Subgroup.map_withCenter_sl2zToPSL2R`) and the projection of the image of $`H` in
+  $`\operatorname{SL}(2, \mathbb{R})` ({forward}`Subgroup.map_mk'_map_specialLinearGroupMap`), which
+  contains $`-1` only if $`H` does ({forward}`Subgroup.neg_one_notMem_map_specialLinearGroupMap`).
+  When $`H` is normal, its image is normalized by the image of $`\operatorname{SL}(2, \mathbb{Z})`
+  ({forward}`Subgroup.conjAct_sl2zToPSL2R_smul_map`), so it is a normal subgroup of the level-one
+  group ({forward}`Subgroup.normal_subgroupOf_map_sl2zToPSL2R`).
+* {forward}`TauCeti.pslS`, an element of $`\operatorname{PSL}(2, \mathbb{R})` —
+  the image of {name}`ModularGroup.S`
+  ({forward (full := TauCeti.pslS_eq_mk)}`pslS_eq_mk`), squaring to the identity
+  ({forward (full := TauCeti.pslS_mul_self)}`pslS_mul_self`,
+  {forward (full := TauCeti.pslS_inv)}`pslS_inv`).
 
-The determinant-one rescaling of real matrices of positive determinant, `Matrix.GLPos.toSL` and
-`Matrix.GLPos.toPSL`, is in `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Basic`.
+The determinant-one rescaling of real matrices of positive determinant,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Basic")}`Matrix.GLPos.toSL`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Basic")}`Matrix.GLPos.toPSL`,
+is in {module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Basic`.
 
 The actions of these groups on the upper half-plane, and the compatibility of these maps
-with them, are in `TauCeti/Analysis/Complex/UpperHalfPlane/PSL/Action.lean`.
+with them, are in {module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action`.
 
-`sl2zToPSL2R` and `psl2zToPSL2R` are split out of the AINTLIB
-`LeanModularForms` port (`LeanModularForms/Modularforms/PSL2Action.lean`,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>); `pslS` is not part
-of that port. All are pure matrix-group algebra with no dependence on `ℍ`.
+{forward}`sl2zToPSL2R` and {forward}`psl2zToPSL2R` are split out of the AINTLIB LeanModularForms
+port (the file LeanModularForms/Modularforms/PSL2Action.lean,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`);
+{forward (full := TauCeti.pslS)}`pslS` is not part of that port. All are pure matrix-group algebra
+with no dependence on $`\mathbb{H}`.
 -/
 
 public section
@@ -53,8 +70,10 @@ open scoped MatrixGroups Pointwise
 
 open Matrix.SpecialLinearGroup
 
-/-- The lift `SL(2, ℤ) →* PSL(2, ℝ)`: cast `SL(2, ℤ)` entries to `ℝ` via
-`SpecialLinearGroup.map (Int.castRingHom ℝ)`, then project to the `±I`-quotient. -/
+/-- The lift {lean}`SL(2, ℤ) →* PSL(2, ℝ)`: cast $`\operatorname{SL}(2, \mathbb{Z})` entries to
+$`\mathbb{R}` via
+{lean}`(Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ))`, then project to
+the $`\pm I`-quotient. -/
 def sl2zToPSL2R : SL(2, ℤ) →* PSL(2, ℝ) :=
   (QuotientGroup.mk' (Subgroup.center SL(2, ℝ))).comp
     (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))
@@ -122,23 +141,23 @@ private lemma map_intCast_mem_center_of_g_mem_center (g : SL(2, ℤ))
   · rw [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij] at h_ij ⊢
     exact_mod_cast h_ij
 
-/-- The kernel of `sl2zToPSL2R` is the center of `SL(2, ℤ)`: an integer matrix
-casts to a real scalar matrix iff it is itself a scalar matrix. -/
+/-- The kernel of {name}`sl2zToPSL2R` is the center of $`\operatorname{SL}(2, \mathbb{Z})`: an
+integer matrix casts to a real scalar matrix iff it is itself a scalar matrix. -/
 theorem sl2zToPSL2R_ker : sl2zToPSL2R.ker = Subgroup.center SL(2, ℤ) := by
   ext g
   simp only [MonoidHom.mem_ker, sl2zToPSL2R_apply, QuotientGroup.eq_one_iff]
   exact ⟨g_mem_center_of_map_intCast_mem_center g, map_intCast_mem_center_of_g_mem_center g⟩
 
-/-- Negating a matrix of `SL(2, ℤ)` does not change its image in `PSL(2, ℝ)`, since `-1` lies in
-the kernel `sl2zToPSL2R_ker`. -/
+/-- Negating a matrix of $`\operatorname{SL}(2, \mathbb{Z})` does not change its image in
+$`\operatorname{PSL}(2, \mathbb{R})`, since $`-1` lies in the kernel {name}`sl2zToPSL2R_ker`. -/
 theorem sl2zToPSL2R_neg (g : SL(2, ℤ)) : sl2zToPSL2R (-g) = sl2zToPSL2R g := by
   have h : sl2zToPSL2R (-1) = 1 := MonoidHom.mem_ker.mp
     (sl2zToPSL2R_ker ▸ Subgroup.mem_center_iff.mpr fun h ↦ by rw [neg_one_mul, mul_neg_one])
   rw [← neg_one_mul, map_mul, h, one_mul]
 
-/-- The descended hom `PSL(2, ℤ) →* PSL(2, ℝ)`. `sl2zToPSL2R` factors through
-`PSL(2, ℤ) = SL(2, ℤ) ⧸ center SL(2, ℤ)` since integer scalar matrices map into
-`center SL(2, ℝ)`. -/
+/-- The descended hom {lean}`PSL(2, ℤ) →* PSL(2, ℝ)`. {name}`sl2zToPSL2R` factors through
+{forward_lean (ns := Subgroup)}`PSL(2, ℤ) = (SL(2, ℤ) ⧸ center SL(2, ℤ))` since integer scalar
+matrices map into {forward_lean (ns := Subgroup)}`center SL(2, ℝ)`. -/
 def psl2zToPSL2R : PSL(2, ℤ) →* PSL(2, ℝ) :=
   QuotientGroup.lift (Subgroup.center SL(2, ℤ)) sl2zToPSL2R fun x hx ↦ by
     rwa [sl2zToPSL2R_ker]
@@ -147,15 +166,17 @@ def psl2zToPSL2R : PSL(2, ℤ) →* PSL(2, ℝ) :=
     psl2zToPSL2R (↑g : PSL(2, ℤ)) = sl2zToPSL2R g :=
   QuotientGroup.lift_mk' _ _ g
 
-/-- `psl2zToPSL2R` is injective: its kernel is the image of
-`sl2zToPSL2R.ker = center SL(2, ℤ)` under the `PSL(2, ℤ)`-projection, which is `⊥`. -/
+/-- {name}`psl2zToPSL2R` is injective: its kernel is the image of
+{forward_lean (ns := Subgroup)}`sl2zToPSL2R.ker = center SL(2, ℤ)` under the
+$`\operatorname{PSL}(2, \mathbb{Z})`-projection, which is {lean}`(⊥ : Subgroup PSL(2, ℤ))`. -/
 theorem psl2zToPSL2R_injective : Function.Injective psl2zToPSL2R :=
   QuotientGroup.injective_lift_iff _ _ _ |>.2 sl2zToPSL2R_ker.symm
 
 namespace TauCeti
 
-/-- The images in `PSL(2, ℝ)` of `SL(2, ℤ)` and its projective quotient are the same.
-This identifies the effective ambient group for finite-index modular subgroups. -/
+/-- The images in $`\operatorname{PSL}(2, \mathbb{R})` of $`\operatorname{SL}(2, \mathbb{Z})` and
+its projective quotient are the same. This identifies the effective ambient group for finite-index
+modular subgroups. -/
 theorem range_sl2zToPSL2R_eq_range_psl2zToPSL2R :
     sl2zToPSL2R.range = psl2zToPSL2R.range := by
   ext x
@@ -166,16 +187,18 @@ theorem range_sl2zToPSL2R_eq_range_psl2zToPSL2R :
     induction g using QuotientGroup.induction_on with
     | H g => exact ⟨g, by simp⟩
 
-/-- The image of `PSL(2, ℤ)` in `PSL(2, ℝ)` is the projection of the image of `SL(2, ℤ)` in
-`SL(2, ℝ)`. -/
+/-- The image of $`\operatorname{PSL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, \mathbb{R})` is the
+projection of the image of $`\operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{SL}(2, \mathbb{R})`. -/
 theorem range_psl2zToPSL2R_eq_map_range :
     psl2zToPSL2R.range =
       (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ)).range.map
         (QuotientGroup.mk' (Subgroup.center SL(2, ℝ))) := by
   rw [← range_sl2zToPSL2R_eq_range_psl2zToPSL2R, MonoidHom.map_range, sl2zToPSL2R]
 
-/-- The image in `PSL(2, ℝ)` of a subgroup of `SL(2, ℤ)` lies in the effective level-one
-group `psl2zToPSL2R.range`. -/
+/-- The image in $`\operatorname{PSL}(2, \mathbb{R})` of a subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` lies in the effective level-one group
+{lean}`psl2zToPSL2R.range`. -/
 theorem _root_.Subgroup.map_sl2zToPSL2R_le_range_psl2zToPSL2R (Γ : Subgroup SL(2, ℤ)) :
     Γ.map sl2zToPSL2R ≤ psl2zToPSL2R.range :=
   range_sl2zToPSL2R_eq_range_psl2zToPSL2R ▸ Γ.map_le_range sl2zToPSL2R
@@ -186,49 +209,55 @@ namespace Subgroup
 
 variable (H : Subgroup SL(2, ℤ))
 
-/-- **The arithmetic index of a modular subgroup.** The image of `H ≤ SL(2, ℤ)` in `PSL(2, ℝ)`
-has index `[SL(2, ℤ) : ±H]` in the image of `SL(2, ℤ)`, since `sl2zToPSL2R` has kernel `{±I}`. -/
+/-- *The arithmetic index of a modular subgroup.* The image of
+$`H \le \operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, \mathbb{R})` has index
+$`[\operatorname{SL}(2, \mathbb{Z}) : \pm H]` in the image of $`\operatorname{SL}(2, \mathbb{Z})`,
+since {name}`sl2zToPSL2R` has kernel $`\{\pm I\}`. -/
 theorem relIndex_map_sl2zToPSL2R :
     (H.map sl2zToPSL2R).relIndex psl2zToPSL2R.range = H.withCenter.index := by
   rw [← TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R, ← index_comap, comap_map_eq,
     sl2zToPSL2R_ker, withCenter_def]
 
-/-- Adjoining `-1` does not change the image in `PSL(2, ℝ)`: the image of `±H` is that of `H`,
-since `sl2zToPSL2R` has kernel `{±I}`. -/
+/-- Adjoining $`-1` does not change the image in $`\operatorname{PSL}(2, \mathbb{R})`: the image of
+$`\pm H` is that of {lean}`H`, since {name}`sl2zToPSL2R` has kernel $`\{\pm I\}`. -/
 @[simp]
 theorem map_withCenter_sl2zToPSL2R : H.withCenter.map sl2zToPSL2R = H.map sl2zToPSL2R := by
   rw [withCenter_def, map_sup, ← sl2zToPSL2R_ker, map_ker_self, sup_bot_eq]
 
-/-- The image of `H` in `PSL(2, ℝ)` is the projection of its image in `SL(2, ℝ)`, since
-`sl2zToPSL2R` casts the entries to `ℝ` and then projects. -/
+/-- The image of {lean}`H` in $`\operatorname{PSL}(2, \mathbb{R})` is the projection of its image in
+$`\operatorname{SL}(2, \mathbb{R})`, since {name}`sl2zToPSL2R` casts the entries to $`\mathbb{R}`
+and then projects. -/
 theorem map_mk'_map_specialLinearGroupMap :
     (H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))).map
         (QuotientGroup.mk' (center SL(2, ℝ))) = H.map sl2zToPSL2R :=
   map_map _ _ _
 
-/-- If `-1 ∉ H`, then `-1` is not in the image of `H` in `SL(2, ℝ)`, since casting the entries to
-`ℝ` is injective. -/
+/-- If $`-1 \notin H`, then $`-1` is not in the image of {lean}`H` in
+$`\operatorname{SL}(2, \mathbb{R})`, since casting the entries to $`\mathbb{R}` is injective. -/
 theorem neg_one_notMem_map_specialLinearGroupMap (hH : -1 ∉ H) :
     -1 ∉ H.map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)) := by
   rintro ⟨γ, hγ, h⟩
   rw [← Matrix.SpecialLinearGroup.map_neg_one (Int.castRingHom ℝ)] at h
   exact hH (Matrix.SpecialLinearGroup.map_injective (Int.castRingHom ℝ).injective_int h ▸ hγ)
 
-/-- The image in `PSL(2, ℝ)` of every element of `SL(2, ℤ)` normalizes the image of a normal
-subgroup of `SL(2, ℤ)`. -/
+/-- The image in $`\operatorname{PSL}(2, \mathbb{R})` of every element of
+$`\operatorname{SL}(2, \mathbb{Z})` normalizes the image of a normal subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem conjAct_sl2zToPSL2R_smul_map [H.Normal] (γ : SL(2, ℤ)) :
     ConjAct.toConjAct (sl2zToPSL2R γ) • H.map sl2zToPSL2R = H.map sl2zToPSL2R :=
   conjAct_pointwise_smul_eq_self (le_normalizer_map sl2zToPSL2R
     (mem_map_of_mem _ (by rw [normalizer_eq_top]; trivial)))
 
-/-- The image in `PSL(2, ℝ)` of a normal subgroup of `SL(2, ℤ)` is normal in the level-one
-group, which is the range of `sl2zToPSL2R` (`Subgroup.normal_subgroupOf_map_range`). -/
+/-- The image in $`\operatorname{PSL}(2, \mathbb{R})` of a normal subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` is normal in the level-one group, which is the range of
+{name}`sl2zToPSL2R` ({name}`Subgroup.normal_subgroupOf_map_range`). -/
 instance normal_subgroupOf_map_sl2zToPSL2R [H.Normal] :
     ((H.map sl2zToPSL2R).subgroupOf psl2zToPSL2R.range).Normal := by
   rw [← TauCeti.range_sl2zToPSL2R_eq_range_psl2zToPSL2R]
   infer_instance
 
-/-- A finite-index subgroup of `SL(2, ℤ)` has finite-index image in the level-one group. -/
+/-- A finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})` has finite-index image in the
+level-one group. -/
 instance isFiniteRelIndex_map_sl2zToPSL2R [H.FiniteIndex] :
     (H.map sl2zToPSL2R).IsFiniteRelIndex psl2zToPSL2R.range :=
   ⟨H.relIndex_map_sl2zToPSL2R ▸ FiniteIndex.index_ne_zero⟩
@@ -237,13 +266,13 @@ end Subgroup
 
 namespace ModularGroup
 
-/-- `ModularGroup.S` is its own inverse in `PSL(2, ℤ)`. -/
+/-- {name}`ModularGroup.S` is its own inverse in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 theorem S_inv_PSL2Z :
     (_root_.ModularGroup.S : PSL(2, ℤ))⁻¹ = (_root_.ModularGroup.S : PSL(2, ℤ)) := by
   -- `S⁻¹ = -S` in `SL(2, ℤ)`, and negation does not change the class in `PSL(2, ℤ)`
   rw [← QuotientGroup.mk_inv, _root_.ModularGroup.S_inv, Matrix.ProjectiveSpecialLinearGroup.mk_neg]
 
-/-- `ModularGroup.S` squares to the identity in `PSL(2, ℤ)`. -/
+/-- {name}`ModularGroup.S` squares to the identity in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp]
 theorem S_mul_S_PSL2Z :
     (_root_.ModularGroup.S : PSL(2, ℤ)) * (_root_.ModularGroup.S : PSL(2, ℤ)) = 1 :=
@@ -253,27 +282,28 @@ end ModularGroup
 
 namespace TauCeti
 
-/-- The image of `ModularGroup.S` (the matrix `!![0, -1; 1, 0]`, representing the Möbius map
-`z ↦ -1/z`) in `PSL(2, ℝ)`. -/
+/-- The image of {name}`ModularGroup.S` (the matrix {lean}`!![0, -1; 1, 0]`, representing the Möbius
+map $`z \mapsto -1/z`) in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 noncomputable def pslS : PSL(2, ℝ) := psl2zToPSL2R (_root_.ModularGroup.S : PSL(2, ℤ))
 
 -- The body of `pslS` is not `@[expose]`d, so modules importing this one rewrite through this
 -- equation (e.g. `PSL/Action.lean`'s `pslS_smul`) rather than unfolding the definition.
-/-- `pslS` is the image of `ModularGroup.S` under `psl2zToPSL2R`. -/
+/-- {name}`pslS` is the image of {name}`ModularGroup.S` under {name}`psl2zToPSL2R`. -/
 theorem pslS_def : pslS = psl2zToPSL2R (_root_.ModularGroup.S : PSL(2, ℤ)) := by rfl
 
-/-- `pslS` is the class in `PSL(2, ℝ)` of the real matrix of `ModularGroup.S`. -/
+/-- {name}`pslS` is the class in $`\operatorname{PSL}(2, \mathbb{R})` of the real matrix of
+{name}`ModularGroup.S`. -/
 theorem pslS_eq_mk :
     pslS = ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) _root_.ModularGroup.S :
       SL(2, ℝ)) : PSL(2, ℝ)) := by
   rw [pslS_def, psl2zToPSL2R_mk, sl2zToPSL2R_apply]
 
-/-- `pslS` squares to the identity of `PSL(2, ℝ)`. -/
+/-- {name}`pslS` squares to the identity of $`\operatorname{PSL}(2, \mathbb{R})`. -/
 @[simp]
 theorem pslS_mul_self : pslS * pslS = 1 := by
   rw [pslS, ← map_mul, _root_.ModularGroup.S_mul_S_PSL2Z, map_one]
 
-/-- `pslS` is its own inverse. -/
+/-- {name}`pslS` is its own inverse. -/
 @[simp]
 theorem pslS_inv : pslS⁻¹ = pslS := inv_eq_of_mul_eq_one_right pslS_mul_self
 

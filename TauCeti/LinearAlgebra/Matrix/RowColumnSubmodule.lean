@@ -10,26 +10,29 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with prescribed row and column subspaces
 
-The matrices whose columns lie in `S` and whose rows lie in `T` form a submodule over a
+The matrices whose columns lie in $`S` and whose rows lie in $`T` form a submodule over a
 semiring. Over a field, if the column index type is finite, this submodule is linearly
-equivalent to `S ⊗[K] T`. The equivalence uses the coordinates of the rows in a basis of
-`T`. It applies to the row and column conditions in the complete bipartite Tanner code.
+equivalent to $`S \otimes_{K} T`. The equivalence uses the coordinates of the rows in a basis of
+$`T`. It applies to the row and column conditions in the complete bipartite Tanner code.
 
 ## Main results
 
-* `Submodule.rowColumnSubmodule`: the submodule given by the row and column conditions.
-* `Submodule.tensorProductRowColumnEquiv`: the linear equivalence from the tensor product.
-* `Submodule.finrank_rowColumnSubmodule`: the finite-rank formula for this submodule.
+* {forward}`Submodule.rowColumnSubmodule`: the submodule given by the row and column conditions.
+* {forward}`Submodule.tensorProductRowColumnEquiv`: the linear equivalence from the tensor product.
+* {forward}`Submodule.finrank_rowColumnSubmodule`: the finite-rank formula for this submodule.
 
 ## References
 
-* `TensorProduct.equivFinsuppOfBasisRight` expresses a tensor in a basis of its right factor.
-* `Module.Basis.sum_repr` reconstructs a row from its basis coordinates.
-* `Module.finrank_tensorProduct` gives the finite rank of the tensor product.
+* {name}`TensorProduct.equivFinsuppOfBasisRight` expresses a tensor in a basis of its right factor.
+* {name}`Module.Basis.sum_repr` reconstructs a row from its basis coordinates.
+* {name}`Module.finrank_tensorProduct` gives the finite rank of the tensor product.
 -/
 
 public section
@@ -45,7 +48,7 @@ section Semiring
 
 variable [Semiring K]
 
-/-- The submodule of matrices with columns in `S` and rows in `T`. -/
+/-- The submodule of matrices with columns in {lean}`S` and rows in {lean}`T`. -/
 def rowColumnSubmodule (S : Submodule K (m → K)) (T : Submodule K (n → K)) :
     Submodule K (Matrix m n K) where
   carrier := {A | (∀ j, (fun i => A i j) ∈ S) ∧ ∀ i, A i ∈ T}
@@ -57,7 +60,7 @@ def rowColumnSubmodule (S : Submodule K (m → K)) (T : Submodule K (n → K)) :
     rintro c A ⟨hc, hr⟩
     exact ⟨fun j => S.smul_mem c (hc j), fun i => T.smul_mem c (hr i)⟩
 
-/-- Membership means that every column lies in `S` and every row lies in `T`. -/
+/-- Membership means that every column lies in {lean}`S` and every row lies in {lean}`T`. -/
 @[simp] theorem mem_rowColumnSubmodule_iff
     (S : Submodule K (m → K)) (T : Submodule K (n → K)) (A : Matrix m n K) :
     A ∈ S.rowColumnSubmodule T ↔ (∀ j, (fun i => A i j) ∈ S) ∧ ∀ i, A i ∈ T :=
@@ -161,7 +164,8 @@ private theorem rowColumnBasisMap_bijective {ι : Type*} [Fintype ι] [Finite n]
     simpa only [hcoord, Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply,
       Pi.smul_apply, smul_eq_mul] using hsum
 
-/-- The tensor product of `S` and `T` is linearly equivalent to the constrained matrix space. -/
+/-- The tensor product of {lean}`S` and {lean}`T` is linearly equivalent to the constrained matrix
+space. -/
 noncomputable def tensorProductRowColumnEquiv [Finite n]
     (S : Submodule K (m → K)) (T : Submodule K (n → K)) :
     (S ⊗[K] T) ≃ₗ[K] rowColumnSubmodule S T := by

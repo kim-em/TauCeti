@@ -7,16 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar, diagonal and determinant facts for orthogonal matrices
 
-A scalar matrix `c • 1` over a nonempty index type lies in the orthogonal group of the standard
-symmetric form only when `c ^ 2 = 1`. For an empty index type every scalar qualifies.
+A scalar matrix $`c \cdot 1` over a nonempty index type lies in the orthogonal group of the standard
+symmetric form only when $`c^2 = 1`. For an empty index type every scalar qualifies.
 
-Over a ring without zero divisors an orthogonal matrix has determinant `1` or `-1`, and both values
-occur as soon as the index type is nonempty: the diagonal reflection negating one coordinate is an
-orthogonal matrix of determinant `-1`.
+Over a ring without zero divisors an orthogonal matrix has determinant $`1` or $`-1`, and both
+values occur as soon as the index type is nonempty: the diagonal reflection negating one coordinate
+is an orthogonal matrix of determinant $`-1`.
 
 Permutation matrices are orthogonal, and a matrix is orthogonal exactly when it preserves the dot
 product. The columns of an orthogonal matrix are orthonormal for the dot product. The special
@@ -26,31 +29,37 @@ are the orthogonal matrices.
 
 ## Main definitions
 
-* `TauCeti.orthogonalDiagonalReflection`: the diagonal orthogonal matrix negating one coordinate.
-* `Matrix.specialOrthogonalGroup.toOrthogonalGroup`: the inclusion `SO(n) →* O(n)`.
+* {forward}`TauCeti.orthogonalDiagonalReflection`: the diagonal orthogonal matrix negating one
+  coordinate.
+* {forward}`Matrix.specialOrthogonalGroup.toOrthogonalGroup`: the inclusion the monoid homomorphism
+  from $`\operatorname{SO}(n)` to $`\operatorname{O}(n)`.
 
 ## Main declarations
 
-* `TauCeti.sq_eq_one_of_smul_one_mem_orthogonalGroup`: a scalar orthogonal matrix over a nonempty
-  index type has scalar a square root of one.
-* `TauCeti.det_mul_self_of_mem_orthogonalGroup`: the determinant of an orthogonal matrix squares to
-  one.
-* `TauCeti.det_eq_one_or_neg_one_of_mem_orthogonalGroup`: the determinant of an orthogonal matrix
-  is `1` or `-1`.
-* `TauCeti.det_orthogonalDiagonalReflection`: the diagonal reflection has determinant `-1`.
-* `TauCeti.orthogonalDiagonalReflection_mul_self`: the diagonal reflection is an involution.
-* `Matrix.permMatrix_mem_orthogonalGroup`: a permutation matrix is orthogonal.
-* `Matrix.mem_orthogonalGroup_iff_dotProduct_mulVec`: a matrix is orthogonal exactly when it
-  preserves the dot product.
-* `Matrix.sum_mulVec_sq_of_mem_orthogonalGroup`: an orthogonal matrix preserves `∑ xᵢ²`.
-* `Matrix.col_dotProduct_col_of_mem_orthogonalGroup`: the columns of an orthogonal matrix are
-  orthonormal.
-* `Matrix.coe_orthogonalGroup_inv`, `Matrix.coe_specialOrthogonalGroup_inv`: the inverse of an
-  orthogonal matrix is its transpose.
-* `Matrix.GeneralLinearGroup.mem_unitarySubgroup_iff_mem_orthogonalGroup`: for a trivial star
-  operation, the unitary elements of `GL n R` are the orthogonal matrices.
-* `Matrix.GeneralLinearGroup.det_eq_one_or_neg_one_of_mem_unitarySubgroup`: over a ring without
-  zero divisors with trivial star, a unitary element of `GL n R` has determinant `1` or `-1`.
+* {forward}`TauCeti.sq_eq_one_of_smul_one_mem_orthogonalGroup`: a scalar orthogonal matrix over a
+  nonempty index type has scalar a square root of one.
+* {forward}`TauCeti.det_mul_self_of_mem_orthogonalGroup`: the determinant of an orthogonal matrix
+  squares to one.
+* {forward}`TauCeti.det_eq_one_or_neg_one_of_mem_orthogonalGroup`: the determinant of an orthogonal
+  matrix is $`1` or $`-1`.
+* {forward}`TauCeti.det_orthogonalDiagonalReflection`: the diagonal reflection has determinant
+  $`-1`.
+* {forward}`TauCeti.orthogonalDiagonalReflection_mul_self`: the diagonal reflection is an
+  involution.
+* {forward}`Matrix.permMatrix_mem_orthogonalGroup`: a permutation matrix is orthogonal.
+* {forward}`Matrix.mem_orthogonalGroup_iff_dotProduct_mulVec`: a matrix is orthogonal exactly when
+  it preserves the dot product.
+* {forward}`Matrix.sum_mulVec_sq_of_mem_orthogonalGroup`: an orthogonal matrix preserves
+  $`\sum_i x_i^2`.
+* {forward}`Matrix.col_dotProduct_col_of_mem_orthogonalGroup`: the columns of an orthogonal matrix
+  are orthonormal.
+* {forward}`Matrix.coe_orthogonalGroup_inv`, {forward}`Matrix.coe_specialOrthogonalGroup_inv`: the
+  inverse of an orthogonal matrix is its transpose.
+* {forward}`Matrix.GeneralLinearGroup.mem_unitarySubgroup_iff_mem_orthogonalGroup`: for a trivial
+  star operation, the unitary elements of $`\operatorname{GL}(n, R)` are the orthogonal matrices.
+* {forward}`Matrix.GeneralLinearGroup.det_eq_one_or_neg_one_of_mem_unitarySubgroup`: over a ring
+  without zero divisors with trivial star, a unitary element of $`\operatorname{GL}(n, R)` has
+  determinant $`1` or $`-1`.
 -/
 
 public section
@@ -58,7 +67,7 @@ public section
 namespace TauCeti
 
 /-- A scalar matrix preserving the standard symmetric form has scalar a square root of one,
-provided the index type is nonempty: the orthogonality relation reads `c ^ 2 • 1 = 1`. -/
+provided the index type is nonempty: the orthogonality relation reads $`c^2 \cdot 1 = 1`. -/
 theorem sq_eq_one_of_smul_one_mem_orthogonalGroup {n : Type*} [Fintype n] [DecidableEq n]
     [Nonempty n] {R : Type*} [CommRing R] {c : R}
     (h : c • (1 : Matrix n n R) ∈ Matrix.orthogonalGroup n R) : c ^ 2 = 1 := by
@@ -67,15 +76,15 @@ theorem sq_eq_one_of_smul_one_mem_orthogonalGroup {n : Type*} [Fintype n] [Decid
   simpa [sq] using hentry
 
 /-- The determinant of an orthogonal matrix squares to one: the orthogonality relation
-`Aᵀ * A = 1` gives `det A * det A = 1`. -/
+$`A^T \cdot A = 1` gives $`\det A \cdot \det A = 1`. -/
 theorem det_mul_self_of_mem_orthogonalGroup {n : Type*} [Fintype n] [DecidableEq n]
     {R : Type*} [CommRing R] {A : Matrix n n R} (hA : A ∈ Matrix.orthogonalGroup n R) :
     A.det * A.det = 1 := by
   have h := congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff n R).1 hA)
   rwa [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
 
-/-- Over a ring without zero divisors, the determinant of an orthogonal matrix is `1` or `-1`, since
-`det A * det A = 1` (`TauCeti.det_mul_self_of_mem_orthogonalGroup`). -/
+/-- Over a ring without zero divisors, the determinant of an orthogonal matrix is $`1` or $`-1`,
+since $`\det A \cdot \det A = 1` ({name}`TauCeti.det_mul_self_of_mem_orthogonalGroup`). -/
 theorem det_eq_one_or_neg_one_of_mem_orthogonalGroup {n : Type*} [Fintype n] [DecidableEq n]
     {R : Type*} [CommRing R] [NoZeroDivisors R] {A : Matrix n n R}
     (hA : A ∈ Matrix.orthogonalGroup n R) : A.det = 1 ∨ A.det = -1 :=
@@ -85,9 +94,9 @@ section DiagonalReflection
 
 variable {n : Type*} [Fintype n] [DecidableEq n] (R : Type*) [CommRing R]
 
-/-- The diagonal reflection negating the coordinate `i`: the diagonal matrix with entry `-1` at
-`i` and `1` elsewhere, an orthogonal matrix of determinant `-1`
-(`TauCeti.det_orthogonalDiagonalReflection`). -/
+/-- The diagonal reflection negating the coordinate {lean}`i`: the diagonal matrix with entry $`-1`
+at {lean}`i` and $`1` elsewhere, an orthogonal matrix of determinant $`-1`
+({forward}`TauCeti.det_orthogonalDiagonalReflection`). -/
 def orthogonalDiagonalReflection (i : n) : Matrix.orthogonalGroup n R :=
   ⟨Matrix.diagonal (Function.update 1 i (-1)), by
     rw [Matrix.mem_orthogonalGroup_iff, Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal,
@@ -96,15 +105,15 @@ def orthogonalDiagonalReflection (i : n) : Matrix.orthogonalGroup n R :=
     funext j
     by_cases hj : j = i <;> simp [hj]⟩
 
-/-- The diagonal reflection negating the coordinate `i` has underlying matrix the diagonal matrix
-with entry `-1` at `i` and `1` elsewhere. -/
+/-- The diagonal reflection negating the coordinate {lean}`i` has underlying matrix the diagonal
+matrix with entry $`-1` at {lean}`i` and $`1` elsewhere. -/
 @[simp]
 theorem coe_orthogonalDiagonalReflection (i : n) :
     (orthogonalDiagonalReflection R i : Matrix n n R) =
       Matrix.diagonal (Function.update 1 i (-1)) :=
   (rfl)
 
-/-- The diagonal reflection negating one coordinate has determinant `-1`. -/
+/-- The diagonal reflection negating one coordinate has determinant $`-1`. -/
 theorem det_orthogonalDiagonalReflection (i : n) :
     (orthogonalDiagonalReflection R i : Matrix n n R).det = -1 := by
   rw [coe_orthogonalDiagonalReflection, Matrix.det_diagonal,
@@ -128,8 +137,8 @@ end TauCeti
 
 namespace Matrix
 
-/-- A permutation matrix is orthogonal. This is `Matrix.permMatrix_mem_unitary` for the
-trivial star operation `starRingOfComm`, which defines `Matrix.orthogonalGroup`. -/
+/-- A permutation matrix is orthogonal. This is {name}`Matrix.permMatrix_mem_unitary` for the
+trivial star operation {name}`starRingOfComm`, which defines {name}`Matrix.orthogonalGroup`. -/
 theorem permMatrix_mem_orthogonalGroup {n : Type*} [Fintype n] [DecidableEq n] (R : Type*)
     [CommRing R] (σ : Equiv.Perm n) : σ.permMatrix R ∈ orthogonalGroup n R :=
   letI := starRingOfComm (R := R)
@@ -147,14 +156,14 @@ theorem mem_orthogonalGroup_iff_dotProduct_mulVec {n R : Type*} [Fintype n] [Dec
     rw [Matrix.mul_apply, Matrix.one_apply]
     simpa [dotProduct, Pi.single_apply, eq_comm] using hij
 
-/-- An orthogonal matrix preserves the sum of squares `∑ xᵢ²`. -/
+/-- An orthogonal matrix preserves the sum of squares $`\sum_i x_i^2`. -/
 theorem sum_mulVec_sq_of_mem_orthogonalGroup {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] {A : Matrix n n R} (hA : A ∈ orthogonalGroup n R) (x : n → R) :
     ∑ i, (A *ᵥ x) i ^ 2 = ∑ i, x i ^ 2 := by
   simpa [dotProduct, sq] using mem_orthogonalGroup_iff_dotProduct_mulVec.mp hA x x
 
 /-- The columns of an orthogonal matrix are orthonormal for the dot product: the dot product of
-columns `i` and `j` is the `(i, j)` entry of the identity matrix. -/
+columns {lean}`i` and {lean}`j` is the $`(i, j)` entry of the identity matrix. -/
 theorem col_dotProduct_col_of_mem_orthogonalGroup {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] {A : Matrix n n R} (hA : A ∈ orthogonalGroup n R) (i j : n) :
     A.col i ⬝ᵥ A.col j = (1 : Matrix n n R) i j := by
@@ -162,18 +171,21 @@ theorem col_dotProduct_col_of_mem_orthogonalGroup {n R : Type*} [Fintype n] [Dec
   rfl
 
 /-- The inverse of an orthogonal matrix is its transpose. This is not a simp lemma: the simp normal
-form of `↑A⁻¹` is `star ↑A`, by `Matrix.UnitaryGroup.inv_val`. -/
+form of {lean}`↑A⁻¹` is {lean}`star ↑A`, by {name}`Matrix.UnitaryGroup.inv_val`. -/
 theorem coe_orthogonalGroup_inv {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (A : orthogonalGroup n R) :
     ((A⁻¹ : orthogonalGroup n R) : Matrix n n R) = (A : Matrix n n R)ᵀ :=
   left_inv_eq_right_inv (congrArg Subtype.val (inv_mul_cancel A))
     ((mem_orthogonalGroup_iff _ _).1 A.property)
 
-/-- The inclusion `SO(n) →* O(n)` of the special orthogonal group into the orthogonal group.
-Mathlib defines `Matrix.orthogonalGroup` and `Matrix.specialOrthogonalGroup` as abbreviations for
-`Matrix.unitaryGroup` and `Matrix.specialUnitaryGroup` under the trivial star `starRingOfComm`, so
-this is `Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup` for that star. It leaves the
-underlying matrix unchanged (`Matrix.specialOrthogonalGroup.coe_toOrthogonalGroup`). -/
+/-- The inclusion the monoid homomorphism from $`\operatorname{SO}(n)` to $`\operatorname{O}(n)` of
+the special orthogonal group into the orthogonal group. Mathlib defines
+{name}`Matrix.orthogonalGroup` and {name}`Matrix.specialOrthogonalGroup` as abbreviations for
+{name}`Matrix.unitaryGroup` and {name}`Matrix.specialUnitaryGroup` under the trivial star
+{name}`starRingOfComm`, so this is {name}`Submonoid.inclusion` applied to
+{name (full := Matrix.specialUnitaryGroup_le_unitaryGroup)}`specialUnitaryGroup_le_unitaryGroup` for
+that star. It leaves the underlying matrix unchanged
+({forward}`Matrix.specialOrthogonalGroup.coe_toOrthogonalGroup`). -/
 def specialOrthogonalGroup.toOrthogonalGroup {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] : specialOrthogonalGroup n R →* orthogonalGroup n R :=
   letI := starRingOfComm (R := R)
@@ -198,15 +210,16 @@ end Matrix
 
 namespace Matrix.GeneralLinearGroup
 
-/-- For a trivial star operation, the unitary elements of `GL n R` are the orthogonal matrices. -/
+/-- For a trivial star operation, the unitary elements of {lean}`GL n R` are the orthogonal
+matrices. -/
 theorem mem_unitarySubgroup_iff_mem_orthogonalGroup {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [StarRing R] [TrivialStar R] {M : GL n R} :
     M ∈ unitarySubgroup (GL n R) ↔ (M : Matrix n n R) ∈ orthogonalGroup n R := by
   rw [mem_orthogonalGroup_iff, ← conjTranspose_eq_transpose_of_trivial]
   simp [Units.unitary_eq, mem_unitaryGroup_iff, star_eq_conjTranspose]
 
-/-- Over a ring without zero divisors with trivial star, a unitary element of `GL n R` (an element
-of `O(n)`) has determinant `1` or `-1`. -/
+/-- Over a ring without zero divisors with trivial star, a unitary element of {lean}`GL n R` (an
+element of $`O(n)`) has determinant $`1` or $`-1`. -/
 theorem det_eq_one_or_neg_one_of_mem_unitarySubgroup {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [NoZeroDivisors R] [StarRing R] [TrivialStar R] {g : GL n R}
     (hg : g ∈ unitarySubgroup (GL n R)) :

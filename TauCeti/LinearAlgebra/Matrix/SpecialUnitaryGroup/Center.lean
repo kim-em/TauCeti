@@ -12,39 +12,49 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The center of the special unitary group `SU(n)`
+# The center of the special unitary group $`\operatorname{SU}(n)`
 
-Over `𝕜 = ℝ` or `ℂ`, every `card n`-th root of unity `c` yields a central scalar matrix
-`Matrix.specialUnitaryGroup.scalarCenter` in `SU(n, 𝕜)`. Over `ℂ`, these are all the central
-elements (`Matrix.specialUnitaryGroup.mem_center_iff`): testing against diagonal matrices with
-entries `I, -I, 1, …` forces a central matrix to be diagonal, and testing against signed swap
-matrices forces all diagonal entries to be equal, hence a scalar `c` satisfying `c ^ card n = 1`
-from `det = 1`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, every $`\operatorname{card} n`-th root of unity
+$`c` yields a central scalar matrix {forward}`Matrix.specialUnitaryGroup.scalarCenter` in
+$`\operatorname{SU}(n, \mathbb{k})`. Over $`\mathbb{C}`, these are all the central elements
+({forward}`Matrix.specialUnitaryGroup.mem_center_iff`): testing against diagonal matrices with
+entries $`I, -I, 1, \ldots` forces a central matrix to be diagonal, and testing against signed swap
+matrices forces all diagonal entries to be equal, hence a scalar $`c` satisfying
+$`c^{\operatorname{card} n} = 1` from $`\det = 1`.
 
-When `n` is nonempty, `Matrix.specialUnitaryGroup.centerEquivRootsOfUnity` identifies the center
-`Z(SU(n, ℂ))` multiplicatively with `rootsOfUnity (Fintype.card n) ℂ`.
+When $`n` is nonempty, {forward}`Matrix.specialUnitaryGroup.centerEquivRootsOfUnity` identifies the
+center $`Z(\operatorname{SU}(n, \mathbb{C}))` multiplicatively with
+{name}`rootsOfUnity` of {name}`Fintype.card` $`n` in {lean}`ℂ`.
 
 ## Main declarations
 
-* `Matrix.specialUnitaryGroup.scalarCenter` and `Matrix.specialUnitaryGroup.coe_scalarCenter`:
-  over `ℝ` or `ℂ`, construct a central element of `SU(n)` from a `card n`-th root of unity.
-* `Matrix.specialUnitaryGroup.mem_center_iff`: over `ℂ`, a special unitary matrix is central in
-  `SU(n)` if and only if it is a scalar matrix whose scalar is a `card n`-th root of unity.
-* `Matrix.specialUnitaryGroup.commute_coe_of_mem_center`,
-  `Matrix.specialUnitaryGroup.mul_mul_star_of_mem_center`, and
-  `Matrix.specialUnitaryGroup.star_mul_mul_of_mem_center`: over `ℂ`, a central element commutes
-  with every matrix, so it drops out of conjugations by `z * a`.
-* `Matrix.specialUnitaryGroup.centerEquivRootsOfUnity`,
-  `Matrix.specialUnitaryGroup.scalar_centerEquivRootsOfUnity`,
-  `Matrix.specialUnitaryGroup.diagonal_centerEquivRootsOfUnity`,
-  `Matrix.specialUnitaryGroup.coe_centerEquivRootsOfUnity_eq_diag`,
-  `Matrix.specialUnitaryGroup.coe_centerEquivRootsOfUnity_symm`, and
-  `Matrix.specialUnitaryGroup.centerEquivRootsOfUnity_eq_iff`: over `ℂ` with nonempty index
-  type `n`, multiplicative identification of `Z(SU(n))` with `rootsOfUnity (card n) ℂ` and its
-  scalar-matrix evaluation lemmas.
-* `Matrix.specialUnitaryGroup.finite_center`: over `ℂ`, the center of `SU(n)` is finite.
+* {forward}`Matrix.specialUnitaryGroup.scalarCenter` and
+  {forward}`Matrix.specialUnitaryGroup.coe_scalarCenter`: over $`\mathbb{R}` or $`\mathbb{C}`,
+  construct a central element of $`\operatorname{SU}(n)` from a $`\operatorname{card} n`-th root of
+  unity.
+* {forward}`Matrix.specialUnitaryGroup.mem_center_iff`: over $`\mathbb{C}`, a special unitary matrix
+  is central in $`\operatorname{SU}(n)` if and only if it is a scalar matrix whose scalar is a
+  $`\operatorname{card} n`-th root of unity.
+* {forward}`Matrix.specialUnitaryGroup.commute_coe_of_mem_center`,
+  {forward}`Matrix.specialUnitaryGroup.mul_mul_star_of_mem_center`, and
+  {forward}`Matrix.specialUnitaryGroup.star_mul_mul_of_mem_center`: over $`\mathbb{C}`, a central
+  element commutes with every matrix, so it drops out of conjugations by $`z \cdot a`.
+* {forward}`Matrix.specialUnitaryGroup.centerEquivRootsOfUnity`,
+  {forward}`Matrix.specialUnitaryGroup.scalar_centerEquivRootsOfUnity`,
+  {forward}`Matrix.specialUnitaryGroup.diagonal_centerEquivRootsOfUnity`,
+  {forward}`Matrix.specialUnitaryGroup.coe_centerEquivRootsOfUnity_eq_diag`,
+  {forward}`Matrix.specialUnitaryGroup.coe_centerEquivRootsOfUnity_symm`, and
+  {forward}`Matrix.specialUnitaryGroup.centerEquivRootsOfUnity_eq_iff`: over $`\mathbb{C}` with
+  nonempty index type $`n`, multiplicative identification of $`Z(\operatorname{SU}(n))` with
+  $`\operatorname{rootsOfUnity}(\operatorname{card} n, \mathbb{C})` and its scalar-matrix evaluation
+  lemmas.
+* {forward}`Matrix.specialUnitaryGroup.finite_center`: over $`\mathbb{C}`, the center of
+  $`\operatorname{SU}(n)` is finite.
 -/
 
 public section
@@ -59,8 +69,8 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Construct a central special unitary matrix over `ℝ` or `ℂ` from a `card n`-th root of
-unity `c`. -/
+/-- Construct a central special unitary matrix over $`\mathbb{R}` or $`\mathbb{C}` from a
+$`\operatorname{card} n`-th root of unity {lean}`c`. -/
 def scalarCenter {c : 𝕜} (hc : c ^ Fintype.card n = 1) :
     Subgroup.center (specialUnitaryGroup n 𝕜) :=
   ⟨⟨scalar n c, mem_specialUnitaryGroup_iff.mpr ⟨by
@@ -76,7 +86,7 @@ def scalarCenter {c : 𝕜} (hc : c ^ Fintype.card n = 1) :
       simpa [Submonoid.coe_mul, scalar_apply] using
         (scalar_commute c (Commute.all c) (B : Matrix n n 𝕜)).symm.eq⟩
 
-/-- Coercing `scalarCenter hc` to a matrix yields the scalar matrix `scalar n c`. -/
+/-- Coercing {lean}`scalarCenter hc` to a matrix yields the scalar matrix {lean}`scalar n c`. -/
 @[simp]
 theorem coe_scalarCenter {c : 𝕜} (hc : c ^ Fintype.card n = 1) :
     ((scalarCenter hc : specialUnitaryGroup n 𝕜) : Matrix n n 𝕜) = scalar n c :=
@@ -86,7 +96,8 @@ end RCLike
 
 section Complex
 
-/-- A diagonal test matrix in `SU(n, ℂ)` with `I` at `i`, `-I` at `j`, and `1` elsewhere. -/
+/-- A diagonal test matrix in $`\operatorname{SU}(n, \mathbb{C})` with $`I` at {lean}`i`, $`-I` at
+{lean}`j`, and $`1` elsewhere. -/
 private def diagITest {i j : n} (hij : i ≠ j) : specialUnitaryGroup n ℂ :=
   let d : n → ℂ := Function.update (Function.update (1 : n → ℂ) i Complex.I) j (-Complex.I)
   ⟨diagonal d, mem_specialUnitaryGroup_iff.mpr ⟨by
@@ -105,7 +116,8 @@ private def diagITest {i j : n} (hij : i ≠ j) : specialUnitaryGroup n ℂ :=
       (1 : n → ℂ) Complex.I
     simp [d, h1, h2]⟩⟩
 
-/-- A signed-swap test matrix in `SU(n, ℂ)` swapping `i` and `j` with a sign at `j`. -/
+/-- A signed-swap test matrix in $`\operatorname{SU}(n, \mathbb{C})` swapping {lean}`i` and
+{lean}`j` with a sign at {lean}`j`. -/
 private def signedSwapTest {i j : n} (hij : i ≠ j) : specialUnitaryGroup n ℂ :=
   let Rmat : Matrix n n ℂ :=
     (Equiv.swap i j).permMatrix ℂ * diagonal (Function.update (1 : n → ℂ) j (-1))
@@ -116,8 +128,9 @@ private def signedSwapTest {i j : n} (hij : i ≠ j) : specialUnitaryGroup n ℂ
       Finset.prod_update_of_mem (Finset.mem_univ j)]
     simp⟩⟩
 
-/-- **The center of `SU(n, ℂ)`.** A special unitary matrix over `ℂ` is central in `SU(n)` exactly
-when it is a scalar matrix whose scalar is a `card n`-th root of unity. -/
+/-- *The center of $`\operatorname{SU}(n, \mathbb{C})`.* A special unitary matrix over $`\mathbb{C}`
+is central in $`\operatorname{SU}(n)` exactly when it is a scalar matrix whose scalar is a
+$`\operatorname{card} n`-th root of unity. -/
 theorem mem_center_iff {A : specialUnitaryGroup n ℂ} :
     A ∈ Subgroup.center (specialUnitaryGroup n ℂ) ↔
       ∃ c : ℂ, c ^ Fintype.card n = 1 ∧ scalar n c = (A : Matrix n n ℂ) := by
@@ -152,14 +165,16 @@ theorem mem_center_iff {A : specialUnitaryGroup n ℂ} :
   · have h : A = (scalarCenter hc : specialUnitaryGroup n ℂ) := Subtype.ext hscalar.symm
     exact h ▸ (scalarCenter hc).property
 
-/-- A central element of `SU(n, ℂ)`, being a scalar matrix, commutes with every matrix. -/
+/-- A central element of $`\operatorname{SU}(n, \mathbb{C})`, being a scalar matrix, commutes with
+every matrix. -/
 theorem commute_coe_of_mem_center {z : specialUnitaryGroup n ℂ}
     (hz : z ∈ Subgroup.center (specialUnitaryGroup n ℂ)) (M : Matrix n n ℂ) :
     Commute (z : Matrix n n ℂ) M := by
   obtain ⟨c, -, hc⟩ := mem_center_iff.mp hz
   exact hc ▸ scalar_commute c (Commute.all c) M
 
-/-- Conjugating a matrix by `z * a`, with `z` central in `SU(n, ℂ)`, is conjugating it by `a`. -/
+/-- Conjugating a matrix by $`z \cdot a`, with {lean}`z` central in
+$`\operatorname{SU}(n, \mathbb{C})`, is conjugating it by {lean}`a`. -/
 theorem mul_mul_star_of_mem_center {z : specialUnitaryGroup n ℂ}
     (hz : z ∈ Subgroup.center (specialUnitaryGroup n ℂ)) (a : specialUnitaryGroup n ℂ)
     (M : Matrix n n ℂ) :
@@ -173,8 +188,8 @@ theorem mul_mul_star_of_mem_center {z : specialUnitaryGroup n ℂ}
         Unitary.mul_star_self_of_mem (specialUnitaryGroup_le_unitaryGroup z.property),
         Matrix.mul_one]
 
-/-- Conjugating a matrix by `(z * a)⁻¹`, with `z` central in `SU(n, ℂ)`, is conjugating it by
-`a⁻¹`. -/
+/-- Conjugating a matrix by $`(z \cdot a)^{-1}`, with {lean}`z` central in
+$`\operatorname{SU}(n, \mathbb{C})`, is conjugating it by $`a^{-1}`. -/
 theorem star_mul_mul_of_mem_center {z : specialUnitaryGroup n ℂ}
     (hz : z ∈ Subgroup.center (specialUnitaryGroup n ℂ)) (a : specialUnitaryGroup n ℂ)
     (M : Matrix n n ℂ) :
@@ -188,8 +203,9 @@ theorem star_mul_mul_of_mem_center {z : specialUnitaryGroup n ℂ}
         Unitary.star_mul_self_of_mem (specialUnitaryGroup_le_unitaryGroup z.property),
         Matrix.one_mul]
 
-/-- Over `ℂ` with a nonempty index type `n`, the center of `SU(n, ℂ)` is multiplicatively
-equivalent to the group `rootsOfUnity (Fintype.card n) ℂ` of `card n`-th roots of unity. -/
+/-- Over $`\mathbb{C}` with a nonempty index type {lean}`n`, the center of
+$`\operatorname{SU}(n, \mathbb{C})` is multiplicatively equivalent to the group
+{lean}`rootsOfUnity (Fintype.card n) ℂ` of $`\operatorname{card} n`-th roots of unity. -/
 noncomputable def centerEquivRootsOfUnity [Nonempty n] :
     Subgroup.center (specialUnitaryGroup n ℂ) ≃* rootsOfUnity (Fintype.card n) ℂ where
   toFun A :=
@@ -211,8 +227,8 @@ noncomputable def centerEquivRootsOfUnity [Nonempty n] :
     ext
     simp [← ha, ← hb, scalar_apply]
 
-/-- An element of `Z(SU(n, ℂ))` (with `n` nonempty) is the scalar matrix determined by its image
-under `centerEquivRootsOfUnity`. -/
+/-- An element of $`Z(\operatorname{SU}(n, \mathbb{C}))` (with {lean}`n` nonempty) is the scalar
+matrix determined by its image under {name}`centerEquivRootsOfUnity`. -/
 theorem scalar_centerEquivRootsOfUnity [Nonempty n]
     (A : Subgroup.center (specialUnitaryGroup n ℂ)) :
     scalar n ((centerEquivRootsOfUnity A : ℂˣ) : ℂ) =
@@ -220,9 +236,9 @@ theorem scalar_centerEquivRootsOfUnity [Nonempty n]
   obtain ⟨c, _, hscal⟩ := mem_center_iff.mp A.property
   simp [centerEquivRootsOfUnity, ← hscal, scalar_apply]
 
-/-- Reconstructing a diagonal scalar matrix from a central element's `centerEquivRootsOfUnity`
-coordinate recovers the underlying matrix (so `simp` reduces `scalar n _` via
-`Matrix.scalar_apply`). -/
+/-- Reconstructing a diagonal scalar matrix from a central element's {name}`centerEquivRootsOfUnity`
+coordinate recovers the underlying matrix (so {tactic}`simp` reduces {lean}`scalar n (_ : ℂ)` via
+{name}`Matrix.scalar_apply`). -/
 @[simp]
 theorem diagonal_centerEquivRootsOfUnity [Nonempty n]
     (A : Subgroup.center (specialUnitaryGroup n ℂ)) :
@@ -230,8 +246,8 @@ theorem diagonal_centerEquivRootsOfUnity [Nonempty n]
       ((A : specialUnitaryGroup n ℂ) : Matrix n n ℂ) := by
   rw [← Matrix.scalar_apply, scalar_centerEquivRootsOfUnity]
 
-/-- The diagonal entries of a central element of `SU(n, ℂ)` equal its `centerEquivRootsOfUnity`
-coordinate. -/
+/-- The diagonal entries of a central element of $`\operatorname{SU}(n, \mathbb{C})` equal its
+{name}`centerEquivRootsOfUnity` coordinate. -/
 theorem coe_centerEquivRootsOfUnity_eq_diag [Nonempty n]
     (A : Subgroup.center (specialUnitaryGroup n ℂ)) (i : n) :
     ((centerEquivRootsOfUnity A : ℂˣ) : ℂ) =
@@ -239,7 +255,8 @@ theorem coe_centerEquivRootsOfUnity_eq_diag [Nonempty n]
   have h := congr_fun₂ (scalar_centerEquivRootsOfUnity A) i i
   simpa [scalar_apply] using h
 
-/-- Evaluating `centerEquivRootsOfUnity.symm ζ` as a matrix yields `scalar n ((ζ : ℂˣ) : ℂ)`. -/
+/-- Evaluating {lean}`centerEquivRootsOfUnity.symm ζ` as a matrix yields
+{lean}`scalar n ((ζ : ℂˣ) : ℂ)`. -/
 @[simp]
 theorem coe_centerEquivRootsOfUnity_symm [Nonempty n]
     (ζ : rootsOfUnity (Fintype.card n) ℂ) :
@@ -247,8 +264,9 @@ theorem coe_centerEquivRootsOfUnity_symm [Nonempty n]
       scalar n ((ζ : ℂˣ) : ℂ) := by
   simp [centerEquivRootsOfUnity]
 
-/-- A central element of `SU(n, ℂ)` corresponds to `ζ : rootsOfUnity (Fintype.card n) ℂ` under
-`centerEquivRootsOfUnity` if and only if its matrix is `scalar n ((ζ : ℂˣ) : ℂ)`. -/
+/-- A central element of $`\operatorname{SU}(n, \mathbb{C})` corresponds to
+{lean}`ζ : rootsOfUnity (Fintype.card n) ℂ` under {name}`centerEquivRootsOfUnity` if and only if its
+matrix is {lean}`scalar n ((ζ : ℂˣ) : ℂ)`. -/
 theorem centerEquivRootsOfUnity_eq_iff [Nonempty n]
     {A : Subgroup.center (specialUnitaryGroup n ℂ)} {ζ : rootsOfUnity (Fintype.card n) ℂ} :
     centerEquivRootsOfUnity A = ζ ↔
@@ -259,8 +277,8 @@ theorem centerEquivRootsOfUnity_eq_iff [Nonempty n]
   · rw [← MulEquiv.eq_symm_apply]
     exact Subtype.ext <| Subtype.ext <| by rw [h, coe_centerEquivRootsOfUnity_symm]
 
-/-- Over `ℂ`, the center of `SU(n)` is finite: it is trivial when `n` is empty, and the group of
-`card n`-th roots of unity otherwise. -/
+/-- Over $`\mathbb{C}`, the center of $`\operatorname{SU}(n)` is finite: it is trivial when
+{lean}`n` is empty, and the group of $`\operatorname{card} n`-th roots of unity otherwise. -/
 instance finite_center : Finite (Subgroup.center (specialUnitaryGroup n ℂ)) := by
   cases isEmpty_or_nonempty n
   · infer_instance

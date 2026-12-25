@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Polynomial.Tail
 public import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.LinearAlgebra.Matrix.Trace.CompactPowers
 
+set_option doc.verso true
+
 /-!
 # Compact powers on a polynomial matrix path
 

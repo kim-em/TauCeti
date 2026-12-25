@@ -17,6 +17,8 @@ import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Positive definiteness from Northcott finiteness
 
@@ -28,7 +30,7 @@ height pairings, where finiteness is supplied by Northcott's theorem.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.9.
 -/
 
 public section

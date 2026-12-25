@@ -10,32 +10,36 @@ public import Mathlib.LinearAlgebra.Matrix.Transvection
 import Mathlib.RingTheory.Localization.FractionRing
 import TauCeti.Data.Matrix.Basis
 import TauCeti.RingTheory.Localization.IntegerMultiple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of additive functions of nonsingular matrices
 
-`Matrix.eq_zero_of_map_mul_of_diagonal_of_transvection` shows that an additive function on
+{forward}`Matrix.eq_zero_of_map_mul_of_diagonal_of_transvection` shows that an additive function on
 nonsingular matrices over a domain vanishes if it vanishes on nonsingular diagonal matrices and
 transvections. The proof clears denominators to apply Mathlib's diagonal-transvection induction
 over the fraction field.
 
-The file also records the `(i, j)` entry identity `Matrix.one_add_single_apply_same` for
-`1 + Matrix.single i j c` (`i ≠ j`), the action `Matrix.toLin'_transvection_single` of a
+The file also records the $`(i, j)` entry identity {forward}`Matrix.one_add_single_apply_same` for
+$`1 + c E_{ij}` ($`i \ne j`), the action {forward}`Matrix.toLin'_transvection_single` of a
 transvection on the standard basis vectors, the column-update formula
-`Matrix.mul_one_add_single_apply` and the unit-pivot elimination formula
-`Matrix.mul_one_add_single_neg_inv_mul_apply_eq_zero` for right multiplication by `1 + c E_{ab}`,
-the determinant `Matrix.det_toSquareBlock_transvection` of a diagonal block of a transvection, and
-`TauCeti.exists_map_diagonal_mul_transvection_mul_diagonal_eq_smul_transvection`, which
-writes a scalar multiple of a transvection over a field `K` with entry `x / t` as the image of a
-transvection over `A` with entry `x` between two diagonal matrices with nonzero entries.
+{forward}`Matrix.mul_one_add_single_apply` and the unit-pivot elimination formula
+{forward}`Matrix.mul_one_add_single_neg_inv_mul_apply_eq_zero` for right multiplication by
+$`1 + c E_{ab}`, the determinant {forward}`Matrix.det_toSquareBlock_transvection` of a diagonal
+block of a transvection, and
+{forward}`TauCeti.exists_map_diagonal_mul_transvection_mul_diagonal_eq_smul_transvection`, which
+writes a scalar multiple of a transvection over a field $`K` with entry $`x / t` as the image of a
+transvection over $`A` with entry $`x` between two diagonal matrices with nonzero entries.
 -/
 
 public section
 
 namespace Matrix
 
-/-- An elementary transvection fixes every standard basis vector except the `j`-th one, which it
-moves by `c` times the `i`-th one. -/
+/-- An elementary transvection fixes every standard basis vector except the {lean}`j`-th one, which
+it moves by {lean}`c` times the {lean}`i`-th one. -/
 theorem toLin'_transvection_single {n A : Type*} [Fintype n] [DecidableEq n] [CommRing A]
     (i j a : n) (c : A) :
     toLin' (transvection i j c) (Pi.single a 1) =
@@ -46,30 +50,30 @@ theorem toLin'_transvection_single {n A : Type*} [Fintype n] [DecidableEq n] [Co
     simp [transvection, Matrix.single_apply, Matrix.one_apply, h, Pi.single_apply]
   all_goals grind
 
-/-- The `(i, j)` entry of `1 + Matrix.single i j c` (`i ≠ j`) is `c`. -/
+/-- The $`(i, j)` entry of {lean}`1 + Matrix.single i j c` ($`i \ne j`) is {lean}`c`. -/
 theorem one_add_single_apply_same {n : Type*} [DecidableEq n] {A : Type*}
     [Semiring A] {i j : n} (hij : i ≠ j) (c : A) :
     (1 + Matrix.single i j c : Matrix n n A) i j = c := by
   rw [Matrix.add_apply, Matrix.one_apply_ne hij, Matrix.single_apply_same, zero_add]
 
-/-- Multiplying a matrix on the right by `1 + Matrix.single a b c` adds `M i a * c` to column `b`
-and leaves all other columns unchanged. -/
+/-- Multiplying a matrix on the right by {lean}`1 + Matrix.single a b c` adds {lean}`M i a * c` to
+column {lean}`b` and leaves all other columns unchanged. -/
 theorem mul_one_add_single_apply {m n A : Type*} [DecidableEq n] [Fintype n] [NonAssocSemiring A]
     (M : Matrix m n A) (a b : n) (c : A) (i : m) (j : n) :
     (M * (1 + Matrix.single a b c : Matrix n n A)) i j =
       M i j + if j = b then M i a * c else 0 := by
   rw [Matrix.mul_add, Matrix.mul_one, Matrix.add_apply, Matrix.mul_single_apply]
 
-/-- Multiplying a matrix `M` on the right by `1 + Matrix.single a b (-(↑u⁻¹ * M i b))` clears
-the `(i, b)` entry whenever `M i a = u` is a unit. -/
+/-- Multiplying a matrix {lean}`M` on the right by {lean}`1 + Matrix.single a b (-(↑u⁻¹ * M i b))`
+clears the $`(i, b)` entry whenever {lean}`M i a = u` is a unit. -/
 theorem mul_one_add_single_neg_inv_mul_apply_eq_zero {m n A : Type*} [DecidableEq n] [Fintype n]
     [Ring A] (M : Matrix m n A) {a b : n} {i : m} {u : Aˣ} (hu : M i a = u) :
     (M * (1 + Matrix.single a b (-(↑u⁻¹ * M i b)) : Matrix n n A)) i b = 0 := by
   rw [mul_one_add_single_apply, ite_eq_left rfl, hu, mul_neg, ← mul_assoc, Units.mul_inv, one_mul,
     add_neg_cancel]
 
-/-- A diagonal block of a transvection `transvection i j c` (`i ≠ j`) has determinant `1`: it is
-the transvection between the same indices when both lie in the block, and the identity
+/-- A diagonal block of a transvection {lean}`transvection i j c` ($`i \ne j`) has determinant $`1`:
+it is the transvection between the same indices when both lie in the block, and the identity
 otherwise. -/
 theorem det_toSquareBlock_transvection {n β A : Type*} [Fintype n] [DecidableEq n]
     [DecidableEq β] [CommRing A] {i j : n} (hij : i ≠ j) (c : A) (b : n → β) (k : β) :
@@ -91,9 +95,9 @@ namespace TauCeti
 
 open Matrix
 
-/-- Up to the scalar `t`, the transvection over a field `K` with entry `x / t` is the image of a
-transvection over `A` with entry `x`, multiplied on both sides by diagonal matrices with nonzero
-entries. -/
+/-- Up to the scalar {lean}`t`, the transvection over a field {lean}`K` with entry $`x / t` is the
+image of a transvection over {lean}`A` with entry {lean}`x`, multiplied on both sides by diagonal
+matrices with nonzero entries. -/
 theorem exists_map_diagonal_mul_transvection_mul_diagonal_eq_smul_transvection {A K ι : Type*}
     [CommRing A] [Field K] [Algebra A K] [Fintype ι] [DecidableEq ι] {i j : ι} (hij : i ≠ j)
     (x : A) {t : A} (ht : algebraMap A K t ≠ 0) :
@@ -126,9 +130,10 @@ section Rigidity
 
 variable {A ι : Type*} [CommRing A] [IsDomain A] [Fintype ι] [DecidableEq ι]
 
-/-- **Rigidity of additive functions of nonsingular matrices.** Over a domain `A`, a function `g`
-on square matrices with `g (M * N) = g M + g N` for nonsingular `M` and `N`, vanishing on
-nonsingular diagonal matrices and on transvections, vanishes on every nonsingular matrix. -/
+/-- *Rigidity of additive functions of nonsingular matrices.* Over a domain {lean}`A`, a function
+{lean}`g` on square matrices with $`g(M \cdot N) = g(M) + g(N)` for nonsingular {lean}`M` and $`N`,
+vanishing on nonsingular diagonal matrices and on transvections, vanishes on every nonsingular
+matrix. -/
 theorem eq_zero_of_map_mul_of_diagonal_of_transvection {G : Type*}
     [AddZeroClass G] (g : Matrix ι ι A → G)
     (hmul : ∀ M N : Matrix ι ι A, M.det ≠ 0 → N.det ≠ 0 → g (M * N) = g M + g N)

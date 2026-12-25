@@ -24,7 +24,7 @@ set_option doc.verso true
 
 Let $`A` be a square matrix over a linearly ordered commutative ring whose off-diagonal entries
 are nonnegative, and suppose that $`A` kills a vector $`m` with strictly positive entries on both
-sides (for a symmetric matrix, `A m = 0` suffices). Then the quadratic form of $`A` is negative
+sides (for a symmetric matrix, $`A m = 0` suffices). Then the quadratic form of $`A` is negative
 semidefinite, and when the positive-entry graph of $`A` is connected it vanishes exactly on the
 vectors $`x` proportional to $`m`, that is, with $`m_j x_i = m_i x_j` for all $`i` and $`j`
 ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)).
@@ -35,11 +35,11 @@ statement is the source of the negative definiteness of the intersection form on
 supported on a proper subset of the components, which drives the classification of
 configurations of components.
 
-The proof is the first proof of the Stacks Project: for $`x = (m_i y_i)_i`, the relations
-`A m = 0` and $`m^T A = 0` turn the quadratic form into
-`2 xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`, in which every term with $`i \ne j` is nonnegative and
-every term with $`i = j` vanishes. Over a ring, an arbitrary vector $`x` is not of this form, but
-its multiple by `∏ₖ mₖ` is.
+The proof is the first proof of the Stacks Project: for $`x = (m_i y_i)_i`, the relations $`A m = 0`
+and $`m^T A = 0` turn the quadratic form into
+$`2 x^T A x = -\sum_{i,j} a_{ij} m_i m_j (y_i - y_j)^2`, in which every term with $`i \ne j` is
+nonnegative and every term with $`i = j` vanishes. Over a ring, an arbitrary vector $`x` is not of
+this form, but its multiple by $`\prod_k m_k` is.
 
 Over a noncommutative ring the criterion can fail for coefficients that are not central (see the
 section on integer coefficients), and the identity above produces $`x^T A x + x^T A^T x` instead of
@@ -77,8 +77,8 @@ open Finset
 variable {C K : Type*} [Fintype C]
 
 /-- If a matrix {lean}`A` over a commutative ring kills a vector {lean}`m` on both sides, then its
-quadratic form at the vector `m * y = (mᵢ yᵢ)ᵢ` is given by
-`2 (m * y)ᵀ A (m * y) = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`. -/
+quadratic form at the vector $`m * y = (m_i y_i)_i` is given by
+$`2 (m * y)^T A (m * y) = -\sum_{i,j} a_{ij} m_i m_j (y_i - y_j)^2`. -/
 theorem two_mul_dotProduct_mulVec_eq_neg_sum [CommRing K] {A : Matrix C C K} {m : C → K}
     (hAm : A *ᵥ m = 0) (hmA : m ᵥ* A = 0) (y : C → K) :
     2 * ((m * y) ⬝ᵥ A *ᵥ (m * y)) = -∑ i, ∑ j, A i j * m i * m j * (y i - y j) ^ 2 := by
@@ -108,7 +108,8 @@ private lemma mul_sq_sub_nonneg [Ring K] [LinearOrder K] [IsOrderedRing K]
 
 /-- The identity {name}`Matrix.two_mul_dotProduct_mulVec_eq_neg_sum` at an arbitrary vector
 {lean}`x`: if a matrix {lean}`A` over a commutative ring kills {lean}`m` on both sides, then
-`(∏ₖ mₖ) • x = m * y` for some $`y` with `2 (∏ₖ mₖ)² xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`. -/
+$`(\prod_k m_k) \cdot x = m * y` for some $`y` with
+$`2 (\prod_k m_k)^2 x^T A x = -\sum_{i,j} a_{ij} m_i m_j (y_i - y_j)^2`. -/
 private lemma exists_prod_smul_eq_mul_and_two_mul_eq_neg_sum [CommRing K]
     {A : Matrix C C K} {m : C → K} (hAm : A *ᵥ m = 0) (hmA : m ᵥ* A = 0) (x : C → K) :
     ∃ y, (∏ k, m k) • x = m * y ∧
@@ -184,7 +185,7 @@ theorem dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero {A : Matrix C C K}
     exact (mul_eq_zero.mp h₀).resolve_left (pow_ne_zero 2 (hm i₀).ne')
 
 /-- Under the hypotheses of {name}`Matrix.dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero`, the
-kernel of {lean}`A` consists of the vectors proportional to {lean}`m`: `A x = 0` exactly when
+kernel of {lean}`A` consists of the vectors proportional to {lean}`m`: $`A x = 0` exactly when
 $`m_j x_i = m_i x_j` for all $`i` and $`j` ([Stacks, Tag
 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem mulVec_eq_zero_iff_of_mulVec_eq_zero {A : Matrix C C K}
@@ -218,7 +219,7 @@ The coefficients cannot be arbitrary. Let $`K` be a noncommutative ring with a l
 it a strict ordered ring, such as Hilbert's ordered skew field, and let $`t > 0` and $`x` in $`K`
 not commute (if $`t` and $`x` do not commute, neither do $`-t` and $`x`, so $`t` can be taken
 positive). The symmetric matrix {forward_lean}`!![-t ^ 2, t; t, -1]` kills $`(1, t)` on both sides,
-yet its quadratic form at `(2 x, x t + t x)` is $`(x t - t x)^2`, which is positive:
+yet its quadratic form at $`(2 x, x t + t x)` is $`(x t - t x)^2`, which is positive:
 $`x t - t x \ne 0`, and nonzero squares are positive in a linearly ordered strict ordered ring. So
 the commutative-ring results above do not extend to such rings as stated. -/
 
@@ -235,9 +236,10 @@ private lemma sum_mul_mul_eq_zero {A : Matrix C C ℤ} {m : C → ℤ} (hAm : A 
   · have h : ∑ i, m i * A i j = 0 := by simpa [vecMul, dotProduct] using congrFun hmA j
     simp only [mul_comm (A _ j), ← sum_mul, h, zero_mul]
 
-/-- Scaling an arbitrary vector {lean}`x` by the integer `∏ₖ mₖ` puts it in the form $`(m_i y_i)_i`,
-and the quadratic form of an integer matrix {lean}`A` at such a vector is `∑ᵢⱼ aᵢⱼ mᵢ mⱼ yᵢ yⱼ`: the
-integer coefficients commute with the entries of $`y`, which need not commute with each other. -/
+/-- Scaling an arbitrary vector {lean}`x` by the integer $`\prod_k m_k` puts it in the form
+$`(m_i y_i)_i`, and the quadratic form of an integer matrix {lean}`A` at such a vector is
+$`\sum_{i,j} a_{ij} m_i m_j y_i y_j`: the integer coefficients commute with the entries of $`y`,
+which need not commute with each other. -/
 private lemma exists_prod_smul_eq_mul_and_smul_eq_sum (A : Matrix C C ℤ) (m : C → ℤ)
     (x : C → K) :
     ∃ y : C → K, (∏ k, m k) • x = (fun i ↦ (m i : K) * y i) ∧
@@ -452,7 +454,7 @@ theorem dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero [LinearOrder
 /-- Under the hypotheses of
 {name}`Matrix.dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`, the kernel of {lean}`A`
 over a ring with a linear order making it a strict ordered ring ({name}`IsStrictOrderedRing`),
-commutative or not, consists of the vectors proportional to {lean}`m`: `A x = 0` exactly when
+commutative or not, consists of the vectors proportional to {lean}`m`: $`A x = 0` exactly when
 $`m_j x_i = m_i x_j` for all $`i` and $`j` ([Stacks, Tag
 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero [LinearOrder K]

@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular matrix coordinates
@@ -130,17 +133,18 @@ section CommRing
 
 variable [Fintype ι] {S : Type*} [CommRing S]
 
-/-- For any matrix `T`, extend the strict lower entries `x` by zero on the upper triangle to form
-`K = schurMatrixEquiv (0, x)`, then read the strict lower entries of `K * T - T * K`.
-When `T` is upper triangular, any matrix with strict lower entries `x` gives the same result by
-`Matrix.IsUpperTriangular.schurLowerCommutator_eq`. -/
+/-- For any matrix {lean}`T`, extend the strict lower entries $`x` by zero on the upper triangle to
+form $`K = \operatorname{schurMatrixEquiv}(0, x)`, then read the strict lower entries of
+$`K \cdot T - T \cdot K`. When {lean}`T` is upper triangular, any matrix with strict lower entries
+$`x` gives the same result by {forward}`Matrix.IsUpperTriangular.schurLowerCommutator_eq`. -/
 def _root_.Matrix.schurLowerCommutator (T : Matrix ι ι S) :
     (SchurLowerIndex ι → S) →ₗ[S] (SchurLowerIndex ι → S) :=
   let L := schurMatrixEquiv.toLinearMap.comp (LinearMap.inr S _ _)
   let P := (LinearMap.snd S _ _).comp schurMatrixEquiv.symm.toLinearMap
   P.comp (((LinearMap.mulRight S T).comp L) - ((LinearMap.mulLeft S T).comp L))
 
-/-- Evaluate the strict-lower commutator at the entry indexed by the transposed position `ij`. -/
+/-- Evaluate the strict-lower commutator at the entry indexed by the transposed position {lean}`ij`.
+-/
 theorem _root_.Matrix.schurLowerCommutator_apply (T : Matrix ι ι S)
     (x : SchurLowerIndex ι → S) (ij : SchurLowerIndex ι) :
     schurLowerCommutator T x ij =

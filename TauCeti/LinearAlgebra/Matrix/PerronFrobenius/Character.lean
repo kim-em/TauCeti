@@ -8,17 +8,21 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import TauCeti.LinearAlgebra.Basis.Basic
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius–Perron character of a transitive ℤ₊-ring
 
-Let `R` be a ring with a finite nonempty `ℤ`-basis `b` whose structure constants are nonnegative:
-every product `b i * b j` is a nonnegative integer combination of basis elements (a **ℤ₊-ring**
-in the sense of Etingof–Gelaki–Nikshych–Ostrik). Suppose it is **transitive** on one side: every
-basis element occurs in `b j * s` for every `j`, where `s = ∑ i, b i` is the sum of the basis.
-Then `R` has exactly one character `χ : R →+* ℝ` taking nonnegative values on the basis, and
-its values on the basis are strictly positive. Its value at an element `x` with nonnegative
-coordinates is the spectral radius of the matrix of left multiplication by `x`.
+Let $`R` be a ring with a finite nonempty $`\mathbb{Z}`-basis $`b` whose structure constants are
+nonnegative: every product $`b(i) \cdot b(j)` is a nonnegative integer combination of basis elements
+(a *ℤ₊-ring* in the sense of Etingof–Gelaki–Nikshych–Ostrik). Suppose it is *transitive* on one
+side: every basis element occurs in $`b(j) \cdot s` for every $`j`, where $`s = \sum_i b(i)` is the
+sum of the basis. Then $`R` has exactly one character $`\chi`, a ring homomorphism from $`R` to
+$`\mathbb{R}`, taking nonnegative values on the basis, and its values on the basis are strictly
+positive. Its value at an element $`x` with nonnegative coordinates is the spectral radius of the
+matrix of left multiplication by $`x`.
 
 This is the character that defines the Frobenius–Perron dimension of a fusion category, whose
 Grothendieck ring is a transitive ℤ₊-ring with basis the classes of the simple objects. The
@@ -30,29 +34,30 @@ afterwards is its value at an element with nonnegative coordinates identified wi
 radius of the corresponding left-multiplication matrix.
 
 The construction follows Etingof–Gelaki–Nikshych–Ostrik. The matrix of right multiplication by
-`s` has strictly positive entries, so by the Perron–Frobenius theorem it has an eigenvector `v`
+$`s` has strictly positive entries, so by the Perron–Frobenius theorem it has an eigenvector $`v`
 with positive entries whose eigenline contains every eigenvector for the same eigenvalue. Left
 multiplications commute with right multiplications, so each of them preserves that eigenline, and
-the scalar by which left multiplication by `x` acts on `v` is the character. Uniqueness comes from
+the scalar by which left multiplication by $`x` acts on $`v` is the character. Uniqueness comes from
 the transposed matrix: the values of any character on the basis form an eigenvector of it, so when
 they are nonnegative they are positive, and any two such eigenvectors are proportional.
 
 ## Main results
 
-* `Module.Basis.exists_ringHom_apply_pos`: a transitive ℤ₊-ring of finite nonzero rank has a
-  character which is positive on the basis.
-* `Module.Basis.existsUnique_ringHom_nonneg`: it is the only character which is nonnegative on the
-  basis.
-* `Module.Basis.ringHom_eq_of_nonneg` and `Module.Basis.ringHom_apply_pos_of_nonneg`: two
-  characters which are nonnegative on the basis are equal, and such a character is positive on the
-  basis. These need only transitivity, not the nonnegativity of the structure constants.
-* `Module.Basis.spectralRadius_leftMulMatrix`: its value at an element with nonnegative
+* {forward}`Module.Basis.exists_ringHom_apply_pos`: a transitive ℤ₊-ring of finite nonzero rank has
+  a character which is positive on the basis.
+* {forward}`Module.Basis.existsUnique_ringHom_nonneg`: it is the only character which is nonnegative
+  on the basis.
+* {forward}`Module.Basis.ringHom_eq_of_nonneg` and
+  {forward}`Module.Basis.ringHom_apply_pos_of_nonneg`: two characters which are nonnegative on the
+  basis are equal, and such a character is positive on the basis. These need only transitivity, not
+  the nonnegativity of the structure constants.
+* {forward}`Module.Basis.spectralRadius_leftMulMatrix`: its value at an element with nonnegative
   coordinates is the spectral radius of the matrix of left multiplication by that element.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
-  Monographs **205**, AMS (2015), Section 3.3 (Proposition 3.3.6: Frobenius–Perron dimensions of
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
+  Monographs *205*, AMS (2015), Section 3.3 (Proposition 3.3.6: Frobenius–Perron dimensions of
   a transitive ℤ₊-ring).
 -/
 
@@ -119,8 +124,8 @@ variable (ht : ∀ j l, 0 < ∑ i, b.repr (b j * b i) l)
 
 include ht
 
-/-- If every basis element occurs in `b j * ∑ i, b i` for every `j`, then a character to `ℝ`
-which is nonnegative on the basis is positive on the basis. -/
+/-- If every basis element occurs in $`b(j) \cdot \sum_i b(i)` for every $`j`, then a character to
+$`\mathbb{R}` which is nonnegative on the basis is positive on the basis. -/
 theorem ringHom_apply_pos_of_nonneg {χ : R →+* ℝ} (hχ : ∀ i, 0 ≤ χ (b i)) (i : ι) :
     0 < χ (b i) := by
   classical
@@ -128,9 +133,9 @@ theorem ringHom_apply_pos_of_nonneg {χ : R →+* ℝ} (hχ : ∀ i, 0 ≤ χ (b
     (b.addMonoidHom_comp_ne_zero χ)
     (rightMulSum_transpose_mulVec b χ) i
 
-/-- **Uniqueness of the Frobenius–Perron character.** If every basis element occurs in
-`b j * ∑ i, b i` for every `j`, then two characters to `ℝ` which are nonnegative on the basis are
-equal. -/
+/-- *Uniqueness of the Frobenius–Perron character.* If every basis element occurs in
+$`b(j) \cdot \sum_i b(i)` for every $`j`, then two characters to $`\mathbb{R}` which are nonnegative
+on the basis are equal. -/
 theorem ringHom_eq_of_nonneg {χ ψ : R →+* ℝ} (hχ : ∀ i, 0 ≤ χ (b i)) (hψ : ∀ i, 0 ≤ ψ (b i)) :
     χ = ψ := by
   classical
@@ -157,9 +162,9 @@ variable (hb : ∀ i j l, 0 ≤ b.repr (b i * b j) l) (ht : ∀ j l, 0 < ∑ i, 
 
 include hb ht
 
-/-- A ring with a finite nonempty `ℤ`-basis with nonnegative structure constants, such that every
-basis element occurs in `b j * ∑ i, b i` for every `j`, has a character to `ℝ` taking positive
-values on the basis. -/
+/-- A ring with a finite nonempty $`\mathbb{Z}`-basis with nonnegative structure constants, such
+that every basis element occurs in $`b(j) \cdot \sum_i b(i)` for every $`j`, has a character to
+$`\mathbb{R}` taking positive values on the basis. -/
 theorem exists_ringHom_apply_pos [Nonempty ι] : ∃ χ : R →+* ℝ, ∀ i, 0 < χ (b i) := by
   classical
   have hQ := rightMulSum_pos b ht
@@ -188,16 +193,17 @@ theorem exists_ringHom_apply_pos [Nonempty ι] : ∃ χ : R →+* ℝ, ∀ i, 0 
   exact Finset.sum_pos' (fun j _ ↦ mul_nonneg (by simpa [leftMulReal_apply] using hb i j i₀)
     (hv j).le) ⟨j, Finset.mem_univ j, mul_pos (by simpa [leftMulReal_apply] using hj) (hv j)⟩
 
-/-- **The Frobenius–Perron character.** A ring with a finite nonempty `ℤ`-basis with nonnegative
-structure constants, such that every basis element occurs in `b j * ∑ i, b i` for every `j`, has
-exactly one character to `ℝ` which is nonnegative on the basis. -/
+/-- *The Frobenius–Perron character.* A ring with a finite nonempty $`\mathbb{Z}`-basis with
+nonnegative structure constants, such that every basis element occurs in $`b(j) \cdot \sum_i b(i)`
+for every $`j`, has exactly one character to $`\mathbb{R}` which is nonnegative on the basis. -/
 theorem existsUnique_ringHom_nonneg [Nonempty ι] : ∃! χ : R →+* ℝ, ∀ i, 0 ≤ χ (b i) :=
   let ⟨χ, hχ⟩ := exists_ringHom_apply_pos b hb ht
   ⟨χ, fun i ↦ (hχ i).le, fun _ hψ ↦ ringHom_eq_of_nonneg b ht hψ fun i ↦ (hχ i).le⟩
 
-/-- **The Frobenius–Perron character is a spectral radius.** If `χ` is a character of a transitive
-ℤ₊-ring which is nonnegative on the basis, then for every `x` with nonnegative coordinates, `χ x`
-is the spectral radius of the matrix of left multiplication by `x`. -/
+/-- *The Frobenius–Perron character is a spectral radius.* If {lean}`χ` is a character of a
+transitive ℤ₊-ring which is nonnegative on the basis, then for every {lean}`x` with nonnegative
+coordinates, {lean}`χ x` is the spectral radius of the matrix of left multiplication by {lean}`x`.
+-/
 theorem spectralRadius_leftMulMatrix [DecidableEq ι] {χ : R →+* ℝ} (hχ : ∀ i, 0 ≤ χ (b i))
     {x : R} (hx : ∀ i, 0 ≤ b.repr x i) :
     spectralRadius ℂ ((Algebra.leftMulMatrix b x).map (Int.cast : ℤ → ℂ)) =

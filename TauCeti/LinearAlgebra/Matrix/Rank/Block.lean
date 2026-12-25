@@ -8,30 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Dimension.Localization
 import TauCeti.LinearAlgebra.Matrix.Rank.ERank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank of block triangular matrices over a domain
 
-Over a commutative domain, the column space of the block diagonal matrix `[[A, 0], [0, D]]`
-corresponds to the product of the column spaces of `A` and `D`, so its rank is
-`rank A + rank D`. If `L A = C`, a row operation takes the columns of `[[A, 0], [0, D]]` to the
-columns of `[[A, 0], [C, D]]` and keeps the rank. For the ranks in `ℕ∞`, the block diagonal
-formula needs no finite index type, and the triangular formula needs only a finite row index `m`
-of `A` (for the product `L A`). For the ranks in `ℕ`, also the column index `q` of `D` is finite.
-A permutation of the column blocks gives the off-diagonal formula
-`rank [[0, B], [C, 0]] = rank B + rank C`.
+Over a commutative domain, the column space of the block diagonal matrix $`[[A, 0], [0, D]]`
+corresponds to the product of the column spaces of $`A` and $`D`, so its rank is
+$`\operatorname{rank} A + \operatorname{rank} D`. If $`L A = C`, a row operation takes the columns
+of $`[[A, 0], [0, D]]` to the columns of $`[[A, 0], [C, D]]` and keeps the rank. For the ranks in
+{lean}`ℕ∞`, the block diagonal formula needs no finite index type, and the triangular formula needs
+only a finite row index $`m` of $`A` (for the product $`L A`). For the ranks in $`\mathbb{N}`, also
+the column index $`q` of $`D` is finite. A permutation of the column blocks gives the off-diagonal
+formula $`\operatorname{rank} [[0, B], [C, 0]] = \operatorname{rank} B + \operatorname{rank} C`.
 
 ## Main statements
 
-* `Matrix.eRank_fromBlocks_zero₁₂_zero₂₁`: `eRank [[A, 0], [0, D]] = eRank A + eRank D`.
-* `Matrix.rank_fromBlocks_zero₁₂_zero₂₁`: `rank [[A, 0], [0, D]] = rank A + rank D` for finite
+* {forward}`Matrix.eRank_fromBlocks_zero₁₂_zero₂₁`:
+  $`\operatorname{eRank} [[A, 0], [0, D]] = \operatorname{eRank} A + \operatorname{eRank} D`.
+* {forward}`Matrix.rank_fromBlocks_zero₁₂_zero₂₁`:
+  $`\operatorname{rank} [[A, 0], [0, D]] = \operatorname{rank} A + \operatorname{rank} D` for finite
   column index types.
-* `Matrix.rank_fromBlocks_zero₁₁_zero₂₂`: `rank [[0, B], [C, 0]] = rank B + rank C` for finite
+* {forward}`Matrix.rank_fromBlocks_zero₁₁_zero₂₂`:
+  $`\operatorname{rank} [[0, B], [C, 0]] = \operatorname{rank} B + \operatorname{rank} C` for finite
   column index types.
-* `Matrix.eRank_fromBlocks_zero₁₂_of_mul_eq`: `eRank [[A, 0], [C, D]] = eRank A + eRank D`
-  when `L A = C`.
-* `Matrix.rank_fromBlocks_zero₁₂_of_mul_eq`: `rank [[A, 0], [C, D]] = rank A + rank D` when
-  `L A = C`.
+* {forward}`Matrix.eRank_fromBlocks_zero₁₂_of_mul_eq`:
+  $`\operatorname{eRank} [[A, 0], [C, D]] = \operatorname{eRank} A + \operatorname{eRank} D` when
+  $`L A = C`.
+* {forward}`Matrix.rank_fromBlocks_zero₁₂_of_mul_eq`:
+  $`\operatorname{rank} [[A, 0], [C, D]] = \operatorname{rank} A + \operatorname{rank} D` when
+  $`L A = C`.
 -/
 
 public section
@@ -42,8 +50,8 @@ namespace Matrix
 
 variable {m n p q R : Type*} [CommRing R]
 
-/-- Over a commutative domain, the rank in `ℕ∞` of the block diagonal matrix `[[A, 0], [0, D]]` is
-`eRank A + eRank D`, for index types of any size. -/
+/-- Over a commutative domain, the rank in {lean}`ℕ∞` of the block diagonal matrix
+$`[[A, 0], [0, D]]` is {lean}`eRank A + eRank D`, for index types of any size. -/
 theorem eRank_fromBlocks_zero₁₂_zero₂₁ [IsDomain R] (A : Matrix m p R) (D : Matrix n q R) :
     (fromBlocks A 0 0 D).eRank = A.eRank + D.eRank := by
   let e := LinearEquiv.sumArrowLequivProdArrow m n R R
@@ -74,16 +82,16 @@ theorem eRank_fromBlocks_zero₁₂_zero₂₁ [IsDomain R] (A : Matrix m p R) (
   simp only [← toENat_cRank, cRank]
   rw [h, map_add, hA, hD]
 
-/-- Over a commutative domain, the rank of the block diagonal matrix `[[A, 0], [0, D]]` is
-`rank A + rank D` when the column index types `p` and `q` are finite. -/
+/-- Over a commutative domain, the rank of the block diagonal matrix $`[[A, 0], [0, D]]` is
+{lean}`rank A + rank D` when the column index types {lean}`p` and {lean}`q` are finite. -/
 theorem rank_fromBlocks_zero₁₂_zero₂₁ [IsDomain R] [Finite p] [Finite q] (A : Matrix m p R)
     (D : Matrix n q R) : (fromBlocks A 0 0 D).rank = A.rank + D.rank := by
   rw [← eRank_toNat_eq_rank, eRank_fromBlocks_zero₁₂_zero₂₁,
     ENat.toNat_add (eRank_ne_top_of_finite_width A) (eRank_ne_top_of_finite_width D),
     eRank_toNat_eq_rank, eRank_toNat_eq_rank]
 
-/-- Over a commutative domain, the rank of the off-diagonal block matrix `[[0, B], [C, 0]]` is
-`rank B + rank C` when the column index types `n` and `q` are finite. -/
+/-- Over a commutative domain, the rank of the off-diagonal block matrix $`[[0, B], [C, 0]]` is
+{lean}`rank B + rank C` when the column index types {lean}`n` and {lean}`q` are finite. -/
 @[simp]
 theorem rank_fromBlocks_zero₁₁_zero₂₂ [IsDomain R] [Finite n] [Finite q] (B : Matrix m q R)
     (C : Matrix p n R) : (fromBlocks 0 B C 0).rank = B.rank + C.rank := by
@@ -91,8 +99,8 @@ theorem rank_fromBlocks_zero₁₁_zero₂₂ [IsDomain R] [Finite n] [Finite q]
   simpa only [Equiv.coe_refl, Equiv.sumComm_apply, fromBlocks_submatrix_sum_swap_right,
     submatrix_id_id] using rank_fromBlocks_zero₁₂_zero₂₁ B C
 
-/-- Over a commutative domain, if `L A = C`, then the rank in `ℕ∞` of `[[A, 0], [C, D]]` is
-`eRank A + eRank D`. Only the row index `m` of `A` is finite. -/
+/-- Over a commutative domain, if $`L A = C`, then the rank in {lean}`ℕ∞` of $`[[A, 0], [C, D]]` is
+{lean}`eRank A + eRank D`. Only the row index {lean}`m` of {lean}`A` is finite. -/
 theorem eRank_fromBlocks_zero₁₂_of_mul_eq [IsDomain R] [Fintype m] (A : Matrix m p R)
     {C : Matrix n p R} (D : Matrix n q R) {L : Matrix n m R} (hL : L * A = C) :
     (fromBlocks A 0 C D).eRank = A.eRank + D.eRank := by
@@ -108,9 +116,10 @@ theorem eRank_fromBlocks_zero₁₂_of_mul_eq [IsDomain R] [Fintype m] (A : Matr
   simp only [← toENat_cRank, cRank]
   rw [hcol, range_comp, ← LinearEquiv.coe_toLinearMap, ← map_span, LinearEquiv.rank_map_eq]
 
-/-- Over a commutative domain, if `L A = C`, that is the rows of `C` are combinations of the rows
-of `A` with the coefficients `L`, then `[[A, 0], [C, D]]` has rank `rank A + rank D`. The row
-index `m` of `A` and the column index `q` of `D` are finite; `n` and `p` need not be finite. -/
+/-- Over a commutative domain, if $`L A = C`, that is the rows of {lean}`C` are combinations of the
+rows of {lean}`A` with the coefficients {lean}`L`, then $`[[A, 0], [C, D]]` has rank
+{lean}`rank A + rank D`. The row index {lean}`m` of {lean}`A` and the column index {lean}`q` of
+{lean}`D` are finite; {lean}`n` and {lean}`p` need not be finite. -/
 theorem rank_fromBlocks_zero₁₂_of_mul_eq [IsDomain R] [Fintype m] [Finite q] (A : Matrix m p R)
     {C : Matrix n p R} (D : Matrix n q R) {L : Matrix n m R} (hL : L * A = C) :
     (fromBlocks A 0 C D).rank = A.rank + D.rank := by

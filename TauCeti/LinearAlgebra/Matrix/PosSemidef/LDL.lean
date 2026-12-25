@@ -12,50 +12,57 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `LDLᴴ` factorizations of positive-semidefinite matrices
+# $`L D L^{\mathsf{H}}` factorizations of positive-semidefinite matrices
 
-Let `K` be a field with a partial order and a star ring structure making it a star-ordered ring,
-for instance `ℚ` or `ℝ`. This file proves that every positive-semidefinite matrix `M` over `K`
-indexed by a finite linear order factors as `M = L * diagonal d * Lᴴ` with `L` lower
-unitriangular and `0 ≤ d` (`Matrix.PosSemidef.exists_LDL`), and conversely that every such
-product is positive semidefinite (`Matrix.posSemidef_iff_exists_LDL`). When the star is trivial,
-as over `ℚ` and `ℝ`, `Lᴴ` is the transpose `Lᵀ` (`Matrix.conjTranspose_eq_transpose_of_trivial`).
+Let $`K` be a field with a partial order and a star ring structure making it a star-ordered ring,
+for instance $`\mathbb{Q}` or $`\mathbb{R}`. This file proves that every positive-semidefinite
+matrix $`M` over $`K` indexed by a finite linear order factors as
+$`M = L \operatorname{diagonal}(d) L^{\mathsf{H}}` with $`L` lower unitriangular and $`0 \le d`
+({forward}`Matrix.PosSemidef.exists_LDL`), and conversely that every such product is positive
+semidefinite ({forward}`Matrix.posSemidef_iff_exists_LDL`). When the star is trivial, as over
+$`\mathbb{Q}` and $`\mathbb{R}`, $`L^{\mathsf{H}}` is the transpose $`L^T`
+({name}`Matrix.conjTranspose_eq_transpose_of_trivial`).
 
-The factors are built over `K` itself, by symmetric Gaussian elimination: if the pivot `M 0 0`
-is nonzero, the first column of `L` is the first column of `M` divided by the pivot, and the
+The factors are built over $`K` itself, by symmetric Gaussian elimination: if the pivot $`M(0, 0)`
+is nonzero, the first column of $`L` is the first column of $`M` divided by the pivot, and the
 remaining factors come from the Schur complement of the pivot. A zero pivot of a
 positive-semidefinite matrix has a zero column below it, since the corresponding unit vector is a
-null vector of its quadratic form (`Matrix.PosSemidef.dotProduct_mulVec_zero_iff`), so then the
-first column of `L` is the first unit vector and the Schur complement is the lower-right block
-itself. In particular a positive-semidefinite matrix with rational entries has a factorization
-with rational `L` and `d`, which is an exact certificate of its semidefiniteness.
+null vector of its quadratic form ({name}`Matrix.PosSemidef.dotProduct_mulVec_zero_iff`), so then
+the first column of $`L` is the first unit vector and the Schur complement is the lower-right block
+itself. In particular a positive-semidefinite matrix with rational entries has a factorization with
+rational $`L` and $`d`, which is an exact certificate of its semidefiniteness.
 
-Mathlib's `LDL.lower_conj_diag` gives such a factorization for positive-definite matrices over
-`ℝ` or `ℂ`, where every pivot is positive. Here pivots may vanish, and the coefficients are an
-arbitrary star-ordered field.
+Mathlib's {name (scope := "Mathlib.Analysis.Matrix.LDL")}`LDL.lower_conj_diag` gives such a
+factorization for positive-definite matrices over $`\mathbb{R}` or $`\mathbb{C}`, where every pivot
+is positive. Here pivots may vanish, and the coefficients are an arbitrary star-ordered field.
 
-Since a factorization over `K` is carried to one over `R` by a monotone ring homomorphism
-`K →+* R` that commutes with the stars, such homomorphisms preserve positive semidefiniteness
-(`Matrix.PosSemidef.map`). In particular a rational positive-semidefinite matrix stays positive
-semidefinite in every linearly ordered star-ordered field, such as `ℝ`
-(`Matrix.PosSemidef.map_ratCast`). Conversely, the quadratic form of a rational matrix at a
+Since a factorization over $`K` is carried to one over $`R` by a monotone ring homomorphism from
+$`K` to $`R` that commutes with the stars, such homomorphisms preserve positive semidefiniteness
+({forward}`Matrix.PosSemidef.map`). In particular a rational positive-semidefinite matrix stays
+positive semidefinite in every linearly ordered star-ordered field, such as $`\mathbb{R}`
+({forward}`Matrix.PosSemidef.map_ratCast`). Conversely, the quadratic form of a rational matrix at a
 rational vector is the cast of its quadratic form over such a field, so the cast also reflects
-positive semidefiniteness (`Matrix.posSemidef_map_ratCast_iff`); more generally so does every
-star-commuting ring homomorphism that reflects the order (`Matrix.posSemidef_map_iff`).
+positive semidefiniteness ({forward}`Matrix.posSemidef_map_ratCast_iff`); more generally so does
+every star-commuting ring homomorphism that reflects the order
+({forward}`Matrix.posSemidef_map_iff`).
 
 ## Main results
 
-* `Matrix.PosSemidef.exists_LDL`: every positive-semidefinite matrix is `L * diagonal d * Lᴴ`
-  with `L` lower unitriangular and `0 ≤ d`.
-* `Matrix.posSemidef_iff_exists_LDL`: positive semidefiniteness is equivalent to the existence of
-  such a factorization.
-* `Matrix.PosSemidef.map`, `Matrix.PosSemidef.map_ratCast`: monotone star-preserving ring
-  homomorphisms, and in particular casts from `ℚ`, preserve positive semidefiniteness.
-* `Matrix.posSemidef_map_iff`, `Matrix.posSemidef_map_ratCast_iff`: star-commuting ring
-  homomorphisms that reflect the order, and in particular casts from `ℚ`, also reflect positive
+* {forward}`Matrix.PosSemidef.exists_LDL`: every positive-semidefinite matrix is
+  $`L \operatorname{diagonal}(d) L^{\mathsf{H}}` with $`L` lower unitriangular and $`0 \le d`.
+* {forward}`Matrix.posSemidef_iff_exists_LDL`: positive semidefiniteness is equivalent to the
+  existence of such a factorization.
+* {forward}`Matrix.PosSemidef.map`, {forward}`Matrix.PosSemidef.map_ratCast`: monotone
+  star-preserving ring homomorphisms, and in particular casts from $`\mathbb{Q}`, preserve positive
   semidefiniteness.
+* {forward}`Matrix.posSemidef_map_iff`, {forward}`Matrix.posSemidef_map_ratCast_iff`: star-commuting
+  ring homomorphisms that reflect the order, and in particular casts from $`\mathbb{Q}`, also
+  reflect positive semidefiniteness.
 -/
 
 public section
@@ -67,16 +74,17 @@ open OrderDual
 variable {K : Type*} [Field K] [PartialOrder K] [StarRing K] [StarOrderedRing K]
 
 omit [PartialOrder K] [StarOrderedRing K] in
-/-- In a Hermitian matrix indexed by `Fin (n + 1)`, multipliers `l` of the first column,
-`M 0 0 * l i = M i.succ 0`, also give the first row. -/
+/-- In a Hermitian matrix indexed by {lean}`Fin (n + 1)`, multipliers {lean}`l` of the first column,
+{lean}`∀ i, M 0 0 * l i = M i.succ 0`, also give the first row. -/
 private theorem IsHermitian.apply_zero_succ {n : ℕ} {M : Matrix (Fin (n + 1)) (Fin (n + 1)) K}
     (hM : M.IsHermitian) {l : Fin n → K} (hal : ∀ i, M 0 0 * l i = M i.succ 0) (j : Fin n) :
     M 0 j.succ = M 0 0 * star (l j) := by
   rw [← hM.apply 0 0, ← star_mul', hal, hM.apply]
 
 omit [StarOrderedRing K] in
-/-- The Schur complement of the pivot `M 0 0` in a positive-semidefinite matrix indexed by
-`Fin (n + 1)` is positive semidefinite, for multipliers `l` with `M 0 0 * l i = M i.succ 0`. -/
+/-- The Schur complement of the pivot {lean}`M 0 0` in a positive-semidefinite matrix indexed by
+{lean}`Fin (n + 1)` is positive semidefinite, for multipliers {lean}`l` with
+{lean}`∀ i, M 0 0 * l i = M i.succ 0`. -/
 private theorem PosSemidef.schur_posSemidef {n : ℕ} {M : Matrix (Fin (n + 1)) (Fin (n + 1)) K}
     (hM : M.PosSemidef) {l : Fin n → K} (hal : ∀ i, M 0 0 * l i = M i.succ 0) :
     (of fun i j : Fin n ↦ M i.succ j.succ - M 0 0 * l i * star (l j)).PosSemidef := by
@@ -103,9 +111,9 @@ private theorem PosSemidef.schur_posSemidef {n : ℕ} {M : Matrix (Fin (n + 1)) 
   linear_combination -(l i * star (l j)) * mul_inv_mul_cancel (M 0 0)
 
 omit [PartialOrder K] [StarOrderedRing K] in
-/-- A factorization of a Hermitian matrix indexed by `Fin (n + 1)`, assembled from multipliers
-`l` with `M 0 0 * l i = M i.succ 0` and a factorization of the Schur complement of the pivot
-`M 0 0`. -/
+/-- A factorization of a Hermitian matrix indexed by {lean}`Fin (n + 1)`, assembled from multipliers
+{lean}`l` with {lean}`∀ i, M 0 0 * l i = M i.succ 0` and a factorization of the Schur complement of
+the pivot {lean}`M 0 0`. -/
 private theorem IsHermitian.eq_mul_diagonal_mul_conjTranspose_of_schur {n : ℕ}
     {M : Matrix (Fin (n + 1)) (Fin (n + 1)) K} (hM : M.IsHermitian) {l : Fin n → K}
     (hal : ∀ i, M 0 0 * l i = M i.succ 0) {L : Matrix (Fin n) (Fin n) K} {d : Fin n → K}
@@ -129,7 +137,8 @@ private theorem IsHermitian.eq_mul_diagonal_mul_conjTranspose_of_schur {n : ℕ}
       hS']
   all_goals ring
 
-/-- The `LDLᴴ` factorization for matrices indexed by `Fin n`, by induction on `n`. -/
+/-- The $`L D L^{\mathsf{H}}` factorization for matrices indexed by {lean}`Fin n`, by induction on
+{lean}`n`. -/
 private theorem PosSemidef.exists_LDL_fin {n : ℕ} {M : Matrix (Fin n) (Fin n) K}
     (hM : M.PosSemidef) :
     ∃ (L : Matrix (Fin n) (Fin n) K) (d : Fin n → K),
@@ -163,10 +172,11 @@ private theorem PosSemidef.exists_LDL_fin {n : ℕ} {M : Matrix (Fin n) (Fin n) 
       · simpa using hM.diag_nonneg
       · simpa using hd _
 
-/-- **`LDLᴴ` factorization of a positive-semidefinite matrix.** A positive-semidefinite matrix
-over a star-ordered field, indexed by a finite linear order, factors as `L * diagonal d * Lᴴ`
-with `L` lower unitriangular and `0 ≤ d`. The factors have entries in the same field, so a
-rational positive-semidefinite matrix has a rational factorization. -/
+/-- *$`L D L^{\mathsf{H}}` factorization of a positive-semidefinite matrix.* A positive-semidefinite
+matrix over a star-ordered field, indexed by a finite linear order, factors as
+$`L \operatorname{diagonal}(d) L^{\mathsf{H}}` with $`L` lower unitriangular and $`0 \le d`. The
+factors have entries in the same field, so a rational positive-semidefinite matrix has a rational
+factorization. -/
 theorem PosSemidef.exists_LDL {ι : Type*} [Fintype ι] [LinearOrder ι] {M : Matrix ι ι K}
     (hM : M.PosSemidef) :
     ∃ (L : Matrix ι ι K) (d : ι → K),
@@ -183,9 +193,9 @@ theorem PosSemidef.exists_LDL {ι : Type*} [Fintype ι] [LinearOrder ι] {M : Ma
     simp [← submatrix_mul_equiv _ _ _ e.symm.toEquiv, submatrix_diagonal _ _ e.symm.injective,
       conjTranspose_submatrix]
 
-/-- A matrix over a star-ordered field, indexed by a finite linear order, is positive
-semidefinite if and only if it factors as `L * diagonal d * Lᴴ` with `L` lower unitriangular and
-`0 ≤ d`. -/
+/-- A matrix over a star-ordered field, indexed by a finite linear order, is positive semidefinite
+if and only if it factors as $`L \operatorname{diagonal}(d) L^{\mathsf{H}}` with $`L` lower
+unitriangular and $`0 \le d`. -/
 theorem posSemidef_iff_exists_LDL {ι : Type*} [Fintype ι] [LinearOrder ι] {M : Matrix ι ι K} :
     M.PosSemidef ↔ ∃ (L : Matrix ι ι K) (d : ι → K),
       L.IsLowerTriangular ∧ (∀ i, L i i = 1) ∧ 0 ≤ d ∧ M = L * diagonal d * Lᴴ := by
@@ -208,7 +218,7 @@ theorem PosSemidef.map {n R : Type*} [Ring R] [PartialOrder R] [StarRing R]
   exact (PosSemidef.diagonal fun i ↦ by simpa using hf (hd i)).mul_mul_conjTranspose_same _
 
 /-- The cast of a positive-semidefinite rational matrix to a linearly ordered star-ordered field,
-such as `ℝ`, is positive semidefinite. -/
+such as $`\mathbb{R}`, is positive semidefinite. -/
 theorem PosSemidef.map_ratCast {n F : Type*} [Field F] [LinearOrder F] [IsOrderedRing F]
     [StarRing F] [StarOrderedRing F] {M : Matrix n n ℚ} (hM : M.PosSemidef) :
     (M.map ((↑) : ℚ → F)).PosSemidef :=
@@ -235,7 +245,7 @@ theorem posSemidef_map_iff {n R : Type*} [Ring R] [PartialOrder R] [StarRing R]
   · exact funext (f.map_mulVec _ x)
 
 /-- A rational matrix is positive semidefinite if and only if its cast to a linearly ordered
-star-ordered field, such as `ℝ`, is positive semidefinite. -/
+star-ordered field, such as $`\mathbb{R}`, is positive semidefinite. -/
 @[simp]
 theorem posSemidef_map_ratCast_iff {n F : Type*} [Field F] [LinearOrder F] [IsOrderedRing F]
     [StarRing F] [StarOrderedRing F] {M : Matrix n n ℚ} :

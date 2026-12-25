@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import TauCeti.LinearAlgebra.Matrix.Transvection.Invariant
 
+set_option doc.verso true
+
 /-!
 # Fixed vectors of the special linear group
 

@@ -8,26 +8,28 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus and Weyl representative of the rank-one unitary group
 
-For an involution `σ` of a commutative ring, consider the determinant-one isometries of
-`Q = !![0, 0, 1; 0, -1, 0; 1, 0, 0]`. The diagonal torus is parametrized by units `t` as
-`diag(t, σ(t)/t, 1/σ(t))`. The signed reversal matrix itself is a determinant-one isometry,
-is an involution, and conjugates the torus parameter to `1/σ(t)`.
+For an involution $`\sigma` of a commutative ring, consider the determinant-one isometries of
+{forward_lean}`Q = !![0, 0, 1; 0, -1, 0; 1, 0, 0]`. The diagonal torus is parametrized by units $`t`
+as $`\operatorname{diag}(t, \sigma(t)/t, 1/\sigma(t))`. The signed reversal matrix itself is a
+determinant-one isometry, is an involution, and conjugates the torus parameter to $`1/\sigma(t)`.
 
 The parametrization exhausts all diagonal determinant-one isometries over any commutative ring.
 These formulas supply the torus and a fixed representative of the nontrivial relative Weyl element
-of `SU₃`.
-They work in characteristic two as well as odd characteristic. The diagonal subgroup and its
-normalization by the signed reversal are defined for any ring endomorphism `σ`; involutivity is
-needed only for the unit parametrization and its exhaustion theorem.
+of $`\operatorname{SU}_3`. They work in characteristic two as well as odd characteristic. The
+diagonal subgroup and its normalization by the signed reversal are defined for any ring endomorphism
+$`\sigma`; involutivity is needed only for the unit parametrization and its exhaustion theorem.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -43,8 +45,8 @@ protected abbrev Group :=
   ↥((typeAGraphConjugator 2 R : Matrix (Fin 3) (Fin 3) R).specialIsometryGroup σ)
 
 /-- The matrix of a product of isometries is the product of their matrices. The carrier of
-`TauCeti.UnitaryRankOne.Group` is indexed by `Fin (2 + 1)`, so `Subgroup.coe_mul` and
-`Matrix.SpecialLinearGroup.coe_mul` do not rewrite the `Fin 3` matrix coercion. -/
+{name}`TauCeti.UnitaryRankOne.Group` is indexed by {lean}`Fin (2 + 1)`, so {name}`Subgroup.coe_mul`
+and {name}`Matrix.SpecialLinearGroup.coe_mul` do not rewrite the {lean}`Fin 3` matrix coercion. -/
 @[simp]
 theorem coe_mul (g h : UnitaryRankOne.Group R σ) :
     (((g * h : UnitaryRankOne.Group R σ) : SpecialLinearGroup (Fin 3) R) :
@@ -92,7 +94,8 @@ private theorem toGL_torusSL (t : Rˣ) :
   rw [← Matrix.SpecialLinearGroup.toGLKerEquiv_apply_coe]
   simp [torusSL]
 
-/-- The diagonal torus parametrization `t ↦ diag(t, σ(t)/t, 1/σ(t))`. -/
+/-- The diagonal torus parametrization
+$`t \mapsto \operatorname{diag}(t, \sigma(t)/t, 1/\sigma(t))`. -/
 def torusHom (hσ : Function.Involutive σ) : Rˣ →* UnitaryRankOne.Group R σ :=
   (torusSL R σ).codRestrict _ fun t => by
     apply (mem_group_iff R σ _).mpr
@@ -189,7 +192,7 @@ theorem weyl_mul_self : weyl R σ * weyl R σ = 1 := by
 theorem weyl_inv : (weyl R σ)⁻¹ = weyl R σ :=
   inv_eq_of_mul_eq_one_right (weyl_mul_self R σ)
 
-/-- Weyl conjugation maps the torus parameter `t` to `σ(t)⁻¹`. -/
+/-- Weyl conjugation maps the torus parameter {lean}`t` to $`\sigma(t)^{-1}`. -/
 @[simp]
 theorem weyl_mul_torusHom_mul_weyl (hσ : Function.Involutive σ) (t : Rˣ) :
     weyl R σ * torusHom R σ hσ t * weyl R σ =

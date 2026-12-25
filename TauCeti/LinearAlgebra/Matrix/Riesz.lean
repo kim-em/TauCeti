@@ -7,22 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz representation for a coordinate sesquilinear form
 
-For a square matrix `J : Matrix n n R` over a commutative `StarRing R`, the sesquilinear form
-`⟨x, y⟩_J = star x ⬝ᵥ J *ᵥ y` is conjugate-linear in its first argument. The **Riesz vector** of an
-`R`-linear functional `L : (n → R) →ₗ[R] R` is
-`Matrix.rieszVector J L = J⁻¹ *ᵥ fun i ↦ star (L (Pi.single i 1))`.
+For a square matrix {forward_lean (ns := Matrix)}`(J : Matrix n n R)` over a commutative
+{name}`StarRing` $`R`, the sesquilinear form
+$`\langle x, y\rangle_J = \operatorname{star}(x) \cdot (J y)` is conjugate-linear in its first
+argument. The *Riesz vector* of an $`R`-linear functional $`L` from $`n \to R` to $`R` is
+$`\operatorname{rieszVector}(J, L) = J^{-1} \cdot (i \mapsto \operatorname{star}(L(\operatorname{Pi.single}(i, 1))))`
+({forward}`Matrix.rieszVector_def`).
 
-When `J` is invertible (`IsUnit J.det`), `rieszVector J L` is the unique vector `v` with
-`star x ⬝ᵥ J *ᵥ v = star (L x)` for all `x` (`Matrix.star_dotProduct_mulVec_rieszVector`,
-`Matrix.rieszVector_eq_iff_forall_star_dotProduct_mulVec`); when `J` is also Hermitian, it is the
-unique `v` with `star v ⬝ᵥ J *ᵥ x = L x` (`Matrix.IsHermitian.star_rieszVector_dotProduct_mulVec`,
-`Matrix.IsHermitian.rieszVector_eq_iff_forall_star_dotProduct_mulVec`). Any map preserving
-`⟨·, ·⟩_J` transports Riesz vectors (`Matrix.rieszVector_eq_of_isometry`,
-`Matrix.rieszVector_eq_smul_of_isometry`).
+When $`J` is invertible ({name}`IsUnit` of {name}`Matrix.det` $`J`), {forward}`Matrix.rieszVector`
+of $`J` and $`L` is the unique vector $`v` with
+$`\operatorname{star}(x) \cdot (J v) = \operatorname{star}(L(x))` for all $`x`
+({forward}`Matrix.star_dotProduct_mulVec_rieszVector`,
+{forward}`Matrix.rieszVector_eq_iff_forall_star_dotProduct_mulVec`); when $`J` is also Hermitian, it
+is the unique $`v` with $`\operatorname{star}(v) \cdot (J x) = L(x)`
+({forward}`Matrix.IsHermitian.star_rieszVector_dotProduct_mulVec`,
+{forward}`Matrix.IsHermitian.rieszVector_eq_iff_forall_star_dotProduct_mulVec`). Any map preserving
+$`\langle\cdot, \cdot\rangle_J` transports Riesz vectors
+({forward}`Matrix.rieszVector_eq_of_isometry`, {forward}`Matrix.rieszVector_eq_smul_of_isometry`).
 -/
 
 public section
@@ -31,14 +39,15 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [StarRing R]
 
-/-- The **Riesz vector** `J⁻¹ *ᵥ fun i ↦ star (L (Pi.single i 1))` of `L : (n → R) →ₗ[R] R` for
-the form `⟨x, y⟩_J = star x ⬝ᵥ J *ᵥ y`. For invertible `J` it is the unique `v` with
-`star x ⬝ᵥ J *ᵥ v = star (L x)` for all `x`, and for invertible Hermitian `J` it satisfies
-`star v ⬝ᵥ J *ᵥ x = L x`. -/
+/-- The *Riesz vector* {lean}`J⁻¹ *ᵥ fun i ↦ star (L (Pi.single i 1))` of
+{lean}`L : (n → R) →ₗ[R] R` for the form
+$`\langle x, y\rangle_J = \operatorname{star}(x) \cdot (J y)`. For invertible {lean}`J` it is the
+unique $`v` with $`\operatorname{star}(x) \cdot (J v) = \operatorname{star}(L(x))` for all $`x`, and
+for invertible Hermitian {lean}`J` it satisfies $`\operatorname{star}(v) \cdot (J x) = L(x)`. -/
 noncomputable def rieszVector (J : Matrix n n R) (L : (n → R) →ₗ[R] R) : n → R :=
   J⁻¹ *ᵥ fun i ↦ star (L (Pi.single i 1))
 
-/-- Definitional formula for `Matrix.rieszVector`. -/
+/-- Definitional formula for {name}`Matrix.rieszVector`. -/
 theorem rieszVector_def (J : Matrix n n R) (L : (n → R) →ₗ[R] R) :
     rieszVector J L = J⁻¹ *ᵥ fun i ↦ star (L (Pi.single i 1)) :=
   (rfl)
@@ -60,15 +69,15 @@ theorem rieszVector_smul (J : Matrix n n R) (c : R) (L : (n → R) →ₗ[R] R) 
     rieszVector J (c • L) = star c • rieszVector J L := by
   rw [rieszVector_def, rieszVector_def, ← mulVec_smul]; congr 1; ext i; simp
 
-/-- For `J = 1`, the `i`-th coordinate of the Riesz vector is `star (L (Pi.single i 1))`. -/
+/-- For $`J = 1`, the Riesz vector is {lean}`fun i ↦ star (L (Pi.single i 1))`. -/
 @[simp]
 theorem rieszVector_one (L : (n → R) →ₗ[R] R) :
     rieszVector 1 L = fun i ↦ star (L (Pi.single i 1)) := by simp [rieszVector_def]
 
 variable {J : Matrix n n R} {L : (n → R) →ₗ[R] R}
 
-/-- **Right-slot Riesz representation**: for invertible `J`,
-`star x ⬝ᵥ J *ᵥ rieszVector J L = star (L x)` for every `x : n → R`. -/
+/-- *Right-slot Riesz representation*: for invertible {lean}`J`,
+{lean}`star x ⬝ᵥ J *ᵥ rieszVector J L = star (L x)` for every $`x : n \to R`. -/
 @[simp]
 theorem star_dotProduct_mulVec_rieszVector (hJ : IsUnit J.det) (L : (n → R) →ₗ[R] R) (x : n → R) :
     star x ⬝ᵥ J *ᵥ rieszVector J L = star (L x) := by
@@ -80,8 +89,8 @@ theorem star_dotProduct_mulVec_rieszVector (hJ : IsUnit J.det) (L : (n → R) �
         conv_rhs => rw [pi_eq_sum_univ' x, map_sum]
         simp only [map_smul, smul_eq_mul]
 
-/-- For invertible `J`, `rieszVector J L` is the unique vector `v` satisfying
-`star x ⬝ᵥ J *ᵥ v = star (L x)` for all `x : n → R`. -/
+/-- For invertible {lean}`J`, {lean}`rieszVector J L` is the unique vector {lean}`v` satisfying
+$`\operatorname{star}(x) \cdot (J v) = \operatorname{star}(L(x))` for all $`x : n \to R`. -/
 theorem rieszVector_eq_iff_forall_star_dotProduct_mulVec (hJ : IsUnit J.det) {v : n → R} :
     rieszVector J L = v ↔ ∀ x, star x ⬝ᵥ J *ᵥ v = star (L x) := by
   refine ⟨fun h x ↦ h ▸ star_dotProduct_mulVec_rieszVector hJ L x, fun h ↦ ?_⟩
@@ -89,16 +98,16 @@ theorem rieszVector_eq_iff_forall_star_dotProduct_mulVec (hJ : IsUnit J.det) {v 
     ext i; simpa [dotProduct, Pi.single_apply, apply_ite star] using h (Pi.single i 1)
   rw [rieszVector_def, ← hJv, mulVec_mulVec, nonsing_inv_mul _ hJ, one_mulVec]
 
-/-- **Left-slot Riesz representation**: for invertible Hermitian `J`,
-`star (rieszVector J L) ⬝ᵥ J *ᵥ x = L x` for every `x : n → R`. -/
+/-- *Left-slot Riesz representation*: for invertible Hermitian {lean}`J`,
+{lean}`star (rieszVector J L) ⬝ᵥ J *ᵥ x = L x` for every $`x : n \to R`. -/
 @[simp]
 theorem IsHermitian.star_rieszVector_dotProduct_mulVec (hJ : J.IsHermitian) (hdet : IsUnit J.det)
     (L : (n → R) →ₗ[R] R) (x : n → R) :
     star (rieszVector J L) ⬝ᵥ J *ᵥ x = L x := by
   rw [← hJ.star_dotProduct_mulVec_comm, star_dotProduct_mulVec_rieszVector hdet, star_star]
 
-/-- For invertible Hermitian `J`, `rieszVector J L` is the unique vector `v` satisfying
-`star v ⬝ᵥ J *ᵥ x = L x` for all `x : n → R`. -/
+/-- For invertible Hermitian {lean}`J`, {lean}`rieszVector J L` is the unique vector {lean}`v`
+satisfying $`\operatorname{star}(v) \cdot (J x) = L(x)` for all $`x : n \to R`. -/
 theorem IsHermitian.rieszVector_eq_iff_forall_star_dotProduct_mulVec (hJ : J.IsHermitian)
     (hdet : IsUnit J.det) {v : n → R} :
     rieszVector J L = v ↔ ∀ x, star v ⬝ᵥ J *ᵥ x = L x := by
@@ -107,9 +116,10 @@ theorem IsHermitian.rieszVector_eq_iff_forall_star_dotProduct_mulVec (hJ : J.IsH
   · rw [← hJ.star_dotProduct_mulVec_comm, h x, star_star]
   · rw [← star_star (star x ⬝ᵥ J *ᵥ v), hJ.star_dotProduct_mulVec_comm, h x]
 
-/-- **Equivariance of the Riesz vector under a form-preserving map**: if `J` is invertible,
-`T : (n → R) → (n → R)` preserves `⟨u, v⟩_J = star u ⬝ᵥ J *ᵥ v`, and `L' (T x) = L x` for all
-`x`, then `rieszVector J L' = T (rieszVector J L)`. -/
+/-- *Equivariance of the Riesz vector under a form-preserving map*: if {lean}`J` is invertible,
+$`T : (n \to R) \to (n \to R)` preserves
+$`\langle u, v\rangle_J = \operatorname{star}(u) \cdot (J v)`, and $`L'(T(x)) = L(x)` for all $`x`,
+then {lean}`rieszVector J L' = T (rieszVector J L)`. -/
 theorem rieszVector_eq_of_isometry (hJ : IsUnit J.det) {L L' : (n → R) →ₗ[R] R}
     {T : (n → R) → (n → R)} (hiso : ∀ u v, star (T u) ⬝ᵥ J *ᵥ T v = star u ⬝ᵥ J *ᵥ v)
     (hL : ∀ x, L' (T x) = L x) :
@@ -118,9 +128,9 @@ theorem rieszVector_eq_of_isometry (hJ : IsUnit J.det) {L L' : (n → R) →ₗ[
   obtain ⟨u, rfl⟩ := (bijective_of_isometry hJ hiso).surjective ζ
   rw [hiso, star_dotProduct_mulVec_rieszVector hJ, hL]
 
-/-- **Equivariance of the Riesz vector under a unitary scalar twist**: if `J` is invertible,
-`star c * c = 1`, `T : (n → R) → (n → R)` preserves `⟨u, v⟩_J`, and `L' (c • T x) = L x` for all
-`x`, then `rieszVector J L' = c • T (rieszVector J L)`. -/
+/-- *Equivariance of the Riesz vector under a unitary scalar twist*: if {lean}`J` is invertible,
+{lean}`star c * c = 1`, $`T : (n \to R) \to (n \to R)` preserves $`\langle u, v\rangle_J`, and
+$`L'(c \cdot T(x)) = L(x)` for all $`x`, then {lean}`rieszVector J L' = c • T (rieszVector J L)`. -/
 theorem rieszVector_eq_smul_of_isometry (hJ : IsUnit J.det) {L L' : (n → R) →ₗ[R] R}
     {c : R} (hc : star c * c = 1) {T : (n → R) → (n → R)}
     (hiso : ∀ u v, star (T u) ⬝ᵥ J *ᵥ T v = star u ⬝ᵥ J *ᵥ v)

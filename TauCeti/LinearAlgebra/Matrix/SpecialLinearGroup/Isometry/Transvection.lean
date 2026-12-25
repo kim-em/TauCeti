@@ -10,64 +10,75 @@ public import TauCeti.LinearAlgebra.Matrix.SiegelTransvection
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary transvection groups of isotropic points
 
-Let `h(x, y) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)` be the `σ`-sesquilinear form of a Gram matrix `Q`
-(`Matrix.specialIsometryGroup`), and `τ_{v,a} = 1 + a v (vᵀ ^ σ Q)` the unitary transvection
-`Matrix.unitaryTransvection Q σ v a`. When `v` is isotropic, `h(v, v) = 0`, the matrix `τ_{v,a}`
-has determinant one, and if `σ` is an involution and `Q` is `ε`-Hermitian, `(Q ^ σ)ᵀ = ε • Q`, it
-lies in the special isometry group when `a + ε σ(a) = 0`. Over a field, for a nondegenerate `Q` and
-`v ≠ 0`, only then. For a Hermitian form (`ε = 1`) the admissible parameters are the elements of
-trace zero. An isometry `g` conjugates `τ_{v,a}` to `τ_{g v,a}`. More generally, the Siegel
-transformation `S(u, w, c)` (`Matrix.siegelTransvection`) along an isotropic `u` with
-`h(u, w) = 0` lies in the special isometry group when `c + ε σ(c) + ε h(w, w) = 0`, and
-is conjugated by `g` to `S(g u, g w, c)`.
+Let $`h(x, y) = (\sigma \circ x) \cdot (Q y)` be the $`\sigma`-sesquilinear form of a Gram matrix
+$`Q` ({name}`Matrix.specialIsometryGroup`), and $`\tau_{v,a} = 1 + a v (v^{T})^{\sigma} Q` the
+unitary transvection {forward_lean}`Matrix.unitaryTransvection Q σ v a`. When $`v` is isotropic,
+$`h(v, v) = 0`, the matrix $`\tau_{v,a}` has determinant one, and if $`\sigma` is an involution
+and $`Q` is $`\varepsilon`-Hermitian, $`(Q^{\sigma})^T = \varepsilon \cdot Q`, it lies in the
+special isometry group when $`a + \varepsilon \sigma(a) = 0`. Over a field, for a nondegenerate
+$`Q` and $`v \ne 0`, only then. For a Hermitian form ($`\varepsilon = 1`) the admissible
+parameters are the elements of trace zero. An isometry $`g` conjugates $`\tau_{v,a}` to
+$`\tau_{g v,a}`. More generally, the Siegel transformation $`S(u, w, c)`
+({name}`Matrix.siegelTransvection`) along an isotropic $`u` with $`h(u, w) = 0` lies in the
+special isometry group when $`c + \varepsilon \sigma(c) + \varepsilon h(w, w) = 0`, and is
+conjugated by $`g` to $`S(g u, g w, c)`.
 
-To an isotropic point `p` of projective space this attaches the group
-`Matrix.unitaryTransvectionSubgroup Q σ p` of isometries that are unitary transvections along a
-representative of `p`. It does not depend on the representative, it is abelian, and conjugation
-by an isometry `g` carries it to the group of `g • p`. These are the commutativity and conjugacy
-axioms of an Iwasawa structure (`MulAction.IwasawaStructure`) for the action of a special unitary
-group on its isotropic points, the action from which the simplicity of the projective special
-unitary groups is deduced.
+To an isotropic point $`p` of projective space this attaches the group
+{forward_lean}`Matrix.unitaryTransvectionSubgroup Q σ p` of isometries that are unitary
+transvections along a representative of $`p`. It does not depend on the representative, it is
+abelian, and conjugation by an isometry $`g` carries it to the group of $`g \cdot p`. These are
+the commutativity and conjugacy axioms of an Iwasawa structure
+({name (scope := "Mathlib.GroupTheory.GroupAction.Iwasawa")}`MulAction.IwasawaStructure`) for the
+action of a special unitary group on its isotropic points, the action from which the simplicity of
+the projective special unitary groups is deduced.
 
 The Iwasawa structure of the symplectic groups in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Iwasawa`, built from the symplectic
-transvections of `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transvection`, served
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Iwasawa`, built from
+the symplectic transvections of
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transvection`, served
 as the model for this file.
 
 ## Main definitions
 
-* `Matrix.unitaryTransvectionSubgroup Q σ p`: the unitary transvections along an isotropic point.
+* {forward_lean}`Matrix.unitaryTransvectionSubgroup Q σ p`: the unitary transvections along an
+  isotropic point.
 
 ## Main results
 
-* `Matrix.exists_mem_specialIsometryGroup_coe_eq_unitaryTransvection` and
-  `Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection`: admissible unitary
-  transvections `τ_{v,a}` and Siegel transformations `S(u, w, c)` lie in the special isometry
+* {forward}`Matrix.exists_mem_specialIsometryGroup_coe_eq_unitaryTransvection` and
+  {forward}`Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection`: admissible unitary
+  transvections $`\tau_{v,a}` and Siegel transformations $`S(u, w, c)` lie in the special isometry
   group.
-* `Matrix.exists_coe_eq_unitaryTransvection_iff` and
-  `Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_iff`: for a nondegenerate
-  `ε`-Hermitian `Q`, `τ_{v,a}` and `S(u, w, c)` are isometries exactly when their parameters
-  satisfy `a + ε σ(a) = 0` and `c + ε σ(c) + ε h(w, w) = 0`.
-* `Matrix.coe_mul_unitaryTransvection_mul_coe_inv` and
-  `Matrix.coe_mul_siegelTransvection_mul_coe_inv`: an isometry `g` conjugates `τ_{v,a}` to
-  `τ_{g v,a}` and `S(u, w, c)` to `S(g u, g w, c)`.
-* `Matrix.coe_inv_specialIsometryGroup_eq_unitaryTransvection` and
-  `Matrix.coe_inv_specialIsometryGroup_eq_siegelTransvection`: explicit matrices for the inverses
-  of unitary transvections and Siegel transformations in `Q.specialIsometryGroup σ`.
-* `Matrix.coe_commutatorElement_eq_unitaryTransvection_of_mulVec_eq_smul` and
-  `Matrix.coe_commutatorElement_eq_unitaryTransvection_of_coe_eq_siegelTransvection`: explicit
-  unitary transvection matrices for commutators in `Q.specialIsometryGroup σ` of an
+* {forward}`Matrix.exists_coe_eq_unitaryTransvection_iff` and
+  {forward}`Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_iff`: for a
+  nondegenerate $`\varepsilon`-Hermitian $`Q`, $`\tau_{v,a}` and $`S(u, w, c)` are isometries
+  exactly when their parameters satisfy $`a + \varepsilon \sigma(a) = 0` and
+  $`c + \varepsilon \sigma(c) + \varepsilon h(w, w) = 0`.
+* {forward}`Matrix.coe_mul_unitaryTransvection_mul_coe_inv` and
+  {forward}`Matrix.coe_mul_siegelTransvection_mul_coe_inv`: an isometry $`g` conjugates
+  $`\tau_{v,a}` to $`\tau_{g v,a}` and $`S(u, w, c)` to $`S(g u, g w, c)`.
+* {forward}`Matrix.coe_inv_specialIsometryGroup_eq_unitaryTransvection` and
+  {forward}`Matrix.coe_inv_specialIsometryGroup_eq_siegelTransvection`: explicit matrices for the
+  inverses of unitary transvections and Siegel transformations in
+  {forward_lean}`Matrix.specialIsometryGroup Q σ`.
+* {forward}`Matrix.coe_commutatorElement_eq_unitaryTransvection_of_mulVec_eq_smul` and
+  {forward}`Matrix.coe_commutatorElement_eq_unitaryTransvection_of_coe_eq_siegelTransvection`:
+  explicit unitary transvection matrices for commutators in
+  {forward_lean}`Matrix.specialIsometryGroup Q σ` of an
   isotropic-vector rescaling with a transvection and of two Siegel transformations.
-* `Matrix.unitaryTransvectionSubgroup_smul`: `T(g • p) = g T(p) g⁻¹`.
+* {forward}`Matrix.unitaryTransvectionSubgroup_smul`: $`T(g \cdot p) = g T(p) g^{-1}`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11.
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11.
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -82,7 +93,7 @@ section CommRing
 
 variable [CommRing K] {Q : Matrix n n K} {σ : K →+* K}
 
-/-- **An isometry conjugates `τ_{v,a}` to `τ_{g v,a}`.** -/
+/-- *An isometry conjugates $`\tau_{v,a}` to $`\tau_{g v,a}`.* -/
 theorem coe_mul_unitaryTransvection_mul_coe_inv {g : SpecialLinearGroup n K}
     (hg : g ∈ Q.specialIsometryGroup σ) (v : n → K) (a : K) :
     (g : Matrix n n K) * Q.unitaryTransvection σ v a * ((g⁻¹ : SpecialLinearGroup n K) :
@@ -90,9 +101,9 @@ theorem coe_mul_unitaryTransvection_mul_coe_inv {g : SpecialLinearGroup n K}
   by rw [mul_unitaryTransvection (mem_specialIsometryGroup_iff.mp hg), Matrix.mul_assoc,
     ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, Matrix.mul_one]
 
-/-- **Admissible unitary transvections are isometries.** If `σ` is an involution, `Q` is
-`ε`-Hermitian, `v` is isotropic and `a + ε σ(a) = 0`, then `τ_{v,a}` is the matrix of an element of
-the special isometry group of `Q`. -/
+/-- *Admissible unitary transvections are isometries.* If {lean}`σ` is an involution, {lean}`Q` is
+{lean}`ε`-Hermitian, {lean}`v` is isotropic and $`a + \varepsilon \sigma(a) = 0`, then $`\tau_{v,a}`
+is the matrix of an element of the special isometry group of {lean}`Q`. -/
 theorem exists_mem_specialIsometryGroup_coe_eq_unitaryTransvection (hσ : Function.Involutive σ)
     {ε : K} (hQ : (Q.map σ)ᵀ = ε • Q) {v : n → K} (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0) {a : K}
     (ha : a + ε * σ a = 0) :
@@ -102,7 +113,7 @@ theorem exists_mem_specialIsometryGroup_coe_eq_unitaryTransvection (hσ : Functi
   rw [mem_specialIsometryGroup_iff, SpecialLinearGroup.coe_mk]
   exact transpose_map_unitaryTransvection_mul_mul_self hσ hQ hv ha
 
-/-- **An isometry conjugates `S(u, w, c)` to `S(g u, g w, c)`.** -/
+/-- *An isometry conjugates $`S(u, w, c)` to $`S(g u, g w, c)`.* -/
 theorem coe_mul_siegelTransvection_mul_coe_inv {g : SpecialLinearGroup n K}
     (hg : g ∈ Q.specialIsometryGroup σ) (ε : K) (u w : n → K) (c : K) :
     (g : Matrix n n K) * Q.siegelTransvection σ ε u w c *
@@ -111,7 +122,7 @@ theorem coe_mul_siegelTransvection_mul_coe_inv {g : SpecialLinearGroup n K}
   rw [mul_siegelTransvection (mem_specialIsometryGroup_iff.mp hg), Matrix.mul_assoc,
     ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, Matrix.mul_one]
 
-/-- **Admissible Siegel transformations belong to the special isometry group.** -/
+/-- *Admissible Siegel transformations belong to the special isometry group.* -/
 theorem exists_mem_specialIsometryGroup_coe_eq_siegelTransvection (hσ : Function.Involutive σ)
     {ε : K} (hQ : (Q.map σ)ᵀ = ε • Q) {u w : n → K} (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)
     (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0) {c : K}
@@ -123,8 +134,8 @@ theorem exists_mem_specialIsometryGroup_coe_eq_siegelTransvection (hσ : Functio
       (transpose_map_siegelTransvection_mul_mul_self hσ hQ hu huw hc),
     rfl⟩
 
-/-- The inverse in `Q.specialIsometryGroup σ` of a Siegel transformation `S(u, w, c)` with
-`B(u, u) = B(u, w) = B(w, u) = 0` has matrix `S(u, -w, -c - ε B(w, w))`. -/
+/-- The inverse in {lean}`Q.specialIsometryGroup σ` of a Siegel transformation $`S(u, w, c)` with
+$`B(u, u) = B(u, w) = B(w, u) = 0` has matrix $`S(u, -w, -c - \varepsilon B(w, w))`. -/
 theorem coe_inv_specialIsometryGroup_eq_siegelTransvection {s : Q.specialIsometryGroup σ} {ε : K}
     {u w : n → K} (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0) (huw : (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0)
     (hwu : (σ ∘ w) ⬝ᵥ (Q *ᵥ u) = 0) {c : K}
@@ -135,8 +146,8 @@ theorem coe_inv_specialIsometryGroup_eq_siegelTransvection {s : Q.specialIsometr
     rw [hcs]
     exact siegelTransvection_mul_siegelTransvection_neg_eq_one hu huw hwu c
 
-/-- The inverse in `Q.specialIsometryGroup σ` of a unitary transvection `τ_{v,a}` along an
-isotropic vector `v` has matrix `τ_{v,-a}`. -/
+/-- The inverse in {lean}`Q.specialIsometryGroup σ` of a unitary transvection $`\tau_{v,a}` along an
+isotropic vector {lean}`v` has matrix $`\tau_{v,-a}`. -/
 theorem coe_inv_specialIsometryGroup_eq_unitaryTransvection {t : Q.specialIsometryGroup σ}
     {v : n → K} (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0) {a : K}
     (hct : ((t : SpecialLinearGroup n K) : Matrix n n K) = Q.unitaryTransvection σ v a) :
@@ -146,8 +157,9 @@ theorem coe_inv_specialIsometryGroup_eq_unitaryTransvection {t : Q.specialIsomet
     rw [hct, unitaryTransvection_mul_unitaryTransvection hv, add_neg_cancel,
       unitaryTransvection_zero]
 
-/-- If `g : Q.specialIsometryGroup σ` scales an isotropic vector `v` by `c` and `t` has matrix
-`τ_{v,a}`, then the commutator `⁅g, t⁆` has matrix `τ_{v, a (c σ(c) - 1)}`. -/
+/-- If {lean}`g : Q.specialIsometryGroup σ` scales an isotropic vector {lean}`v` by {lean}`c` and
+{lean}`t` has matrix $`\tau_{v,a}`, then the commutator {lean}`⁅g, t⁆` has matrix
+$`\tau_{v, a (c \sigma(c) - 1)}`. -/
 theorem coe_commutatorElement_eq_unitaryTransvection_of_mulVec_eq_smul
     {g t : Q.specialIsometryGroup σ} {v : n → K} {c a : K}
     (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0)
@@ -162,9 +174,9 @@ theorem coe_commutatorElement_eq_unitaryTransvection_of_mulVec_eq_smul
   congr 1
   ring
 
-/-- The commutator in `Q.specialIsometryGroup σ` of two Siegel transformations `S(u, w₁, c₁)` and
-`S(u, w₂, c₂)` along an isotropic `u` orthogonal on both sides to `w₁` and `w₂` has matrix
-`τ_{u, ε (h(w₂, w₁) - h(w₁, w₂))}`. -/
+/-- The commutator in {lean}`Q.specialIsometryGroup σ` of two Siegel transformations
+$`S(u, w_1, c_1)` and $`S(u, w_2, c_2)` along an isotropic {lean}`u` orthogonal on both sides to
+{lean}`w₁` and {lean}`w₂` has matrix $`\tau_{u, \varepsilon (h(w_2, w_1) - h(w_1, w_2))}`. -/
 theorem coe_commutatorElement_eq_unitaryTransvection_of_coe_eq_siegelTransvection
     {s₁ s₂ : Q.specialIsometryGroup σ} {ε c₁ c₂ : K} {u w₁ w₂ : n → K}
     (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)
@@ -190,9 +202,9 @@ section Field
 variable [Field K] {Q : Matrix n n K} {σ : K →+* K}
 
 variable (Q σ) in
-/-- **The unitary transvection group of an isotropic point** `p`: the isometries that are unitary
-transvections `τ_{v,a}` along a representative `v` of `p`. It does not depend on the
-representative (`Matrix.mem_unitaryTransvectionSubgroup_mk_iff`), and is abelian. -/
+/-- *The unitary transvection group of an isotropic point* {lean}`p`: the isometries that are
+unitary transvections $`\tau_{v,a}` along a representative $`v` of {lean}`p`. It does not depend on
+the representative ({forward}`Matrix.mem_unitaryTransvectionSubgroup_mk_iff`), and is abelian. -/
 def unitaryTransvectionSubgroup (p : Q.isotropicPoints σ) :
     Subgroup (Q.specialIsometryGroup σ) where
   carrier := {g | ∃ a : K, ((g : SpecialLinearGroup n K) : Matrix n n K) =
@@ -208,8 +220,8 @@ def unitaryTransvectionSubgroup (p : Q.isotropicPoints σ) :
     exact ⟨-a,
       coe_inv_specialIsometryGroup_eq_unitaryTransvection (comp_rep_dotProduct_mulVec_rep p) ha⟩
 
-/-- An isometry lies in the transvection group of `p` exactly when it is a unitary transvection
-along the chosen representative of `p`. -/
+/-- An isometry lies in the transvection group of {lean}`p` exactly when it is a unitary
+transvection along the chosen representative of {lean}`p`. -/
 theorem mem_unitaryTransvectionSubgroup_iff {p : Q.isotropicPoints σ}
     {g : Q.specialIsometryGroup σ} :
     g ∈ Q.unitaryTransvectionSubgroup σ p ↔
@@ -217,8 +229,8 @@ theorem mem_unitaryTransvectionSubgroup_iff {p : Q.isotropicPoints σ}
         Q.unitaryTransvection σ (p : ℙ K (n → K)).rep a :=
   Iff.rfl
 
-/-- **The transvection group does not depend on the representative**: an isometry lies in the
-transvection group of the point `[v]` exactly when it is a unitary transvection along `v`. -/
+/-- *The transvection group does not depend on the representative*: an isometry lies in the
+transvection group of the point $`[v]` exactly when it is a unitary transvection along {lean}`v`. -/
 @[simp]
 theorem mem_unitaryTransvectionSubgroup_mk_iff {v : n → K} (hv : v ≠ 0)
     (hp : Projectivization.mk K v hv ∈ Q.isotropicPoints σ) {g : Q.specialIsometryGroup σ} :
@@ -229,7 +241,7 @@ theorem mem_unitaryTransvectionSubgroup_mk_iff {v : n → K} (hv : v ≠ 0)
   dsimp only
   rw [← hc, Units.smul_def, exists_eq_unitaryTransvection_smul_iff c.ne_zero]
 
-/-- **The transvection group of an isotropic point is abelian.** -/
+/-- *The transvection group of an isotropic point is abelian.* -/
 instance (p : Q.isotropicPoints σ) : IsMulCommutative (Q.unitaryTransvectionSubgroup σ p) :=
   ⟨⟨fun x y ↦ by
     obtain ⟨a, ha⟩ := x.property
@@ -245,7 +257,7 @@ instance (p : Q.isotropicPoints σ) : IsMulCommutative (Q.unitaryTransvectionSub
         unitaryTransvection_mul_unitaryTransvection hv, add_comm]
     exact Subtype.ext (specialIsometryGroup_ext h)⟩⟩
 
-/-- **Conjugation moves transvection groups along the action**: `T(g • p) = g T(p) g⁻¹`. -/
+/-- *Conjugation moves transvection groups along the action*: $`T(g \cdot p) = g T(p) g^{-1}`. -/
 theorem unitaryTransvectionSubgroup_smul (g : Q.specialIsometryGroup σ)
     (p : Q.isotropicPoints σ) :
     Q.unitaryTransvectionSubgroup σ (g • p) =
@@ -291,9 +303,9 @@ theorem unitaryTransvectionSubgroup_smul (g : Q.specialIsometryGroup σ)
 
 variable {ε : K}
 
-/-- **Every admissible parameter gives an isometry.** If `σ` is an involution and `Q` is
-`ε`-Hermitian, then for every `a` with `a + ε σ(a) = 0` the transvection `τ_{v,a}` along the
-representative `v` of an isotropic point lies in its transvection group. -/
+/-- *Every admissible parameter gives an isometry.* If {lean}`σ` is an involution and {lean}`Q` is
+{lean}`ε`-Hermitian, then for every {lean}`a` with $`a + \varepsilon \sigma(a) = 0` the transvection
+$`\tau_{v,a}` along the representative $`v` of an isotropic point lies in its transvection group. -/
 theorem exists_coe_eq_unitaryTransvection (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     (p : Q.isotropicPoints σ) {a : K} (ha : a + ε * σ a = 0) :
     ∃ g : Q.unitaryTransvectionSubgroup σ p,
@@ -303,10 +315,10 @@ theorem exists_coe_eq_unitaryTransvection (hσ : Function.Involutive σ) (hQ : (
     (comp_rep_dotProduct_mulVec_rep p) ha
   exact ⟨⟨⟨g, hg⟩, a, hga⟩, hga⟩
 
-/-- **The parameters of the transvection group of an isotropic point.** If `σ` is an involution
-and `Q` is a nondegenerate `ε`-Hermitian matrix, the transvection `τ_{v,a}` along the
-representative `v` of an isotropic point is an isometry exactly when `a + ε σ(a) = 0`. For a
-Hermitian form these are the elements of trace zero. -/
+/-- *The parameters of the transvection group of an isotropic point.* If {lean}`σ` is an involution
+and {lean}`Q` is a nondegenerate {lean}`ε`-Hermitian matrix, the transvection $`\tau_{v,a}` along
+the representative $`v` of an isotropic point is an isometry exactly when
+$`a + \varepsilon \sigma(a) = 0`. For a Hermitian form these are the elements of trace zero. -/
 theorem exists_coe_eq_unitaryTransvection_iff (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0) (p : Q.isotropicPoints σ) (a : K) :
     (∃ g : Q.unitaryTransvectionSubgroup σ p,
@@ -319,10 +331,11 @@ theorem exists_coe_eq_unitaryTransvection_iff (hσ : Function.Involutive σ)
   exact h.resolve_right
     (vecMulVec_mulVec_comp_vecMul_ne_zero hσ.injective hdet (p : ℙ K (n → K)).rep_ne_zero)
 
-/-- **The parameters of Siegel transformations in the special isometry group.** If `σ` is an
-involution and `Q` is a nondegenerate `ε`-Hermitian matrix, the Siegel transformation `S(u, w, c)`
-along a nonzero isotropic vector `u` with `h(u, w) = 0` belongs to `Q.specialIsometryGroup σ` if
-and only if `c + ε * σ c + ε * h(w, w) = 0`. -/
+/-- *The parameters of Siegel transformations in the special isometry group.* If {lean}`σ` is an
+involution and {lean}`Q` is a nondegenerate {lean}`ε`-Hermitian matrix, the Siegel transformation
+$`S(u, w, c)` along a nonzero isotropic vector {lean}`u` with $`h(u, w) = 0` belongs to
+{lean}`Q.specialIsometryGroup σ` if and only if
+$`c + \varepsilon \cdot \sigma(c) + \varepsilon \cdot h(w, w) = 0`. -/
 theorem exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_iff
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     {u w : n → K} (hu0 : u ≠ 0) (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)

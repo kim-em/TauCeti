@@ -15,13 +15,15 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.OfReal
 
+set_option doc.verso true
+
 /-!
 # Trace bounds from a compact set of matrix powers
 
 Suppose that arbitrarily large powers of a real square matrix lie in a fixed compact set.
 Every eigenvalue then has modulus at most one. Hence the absolute trace is at most the
 dimension. If the trace equals the dimension, the matrix is the identity.
-For every matrix `B` with `(M - 1) ^ 2 * B = 0`, we also obtain `(M - 1) * B = 0`.
+For every matrix $`B` with $`(M - 1)^2 \cdot B = 0`, we also obtain $`(M - 1) \cdot B = 0`.
 -/
 
 public section

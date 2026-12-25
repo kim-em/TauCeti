@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.Trace.Square
 public import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # The trace bound for a symmetric Riccati equation
 

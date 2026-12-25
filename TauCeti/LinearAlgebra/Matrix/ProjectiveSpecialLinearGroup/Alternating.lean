@@ -11,12 +11,16 @@ public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 import Mathlib.Data.Nat.Prime.Factorial
 import TauCeti.Data.Nat.Factorial.Basic
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Non-isomorphism between alternating groups and `PSL₂(𝔽_ℓ)`
+# Non-isomorphism between alternating groups and $`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})`
 
-No alternating group `A_α` with `Nat.card α ≥ 6` is isomorphic to `PSL₂(𝔽_ℓ)` for any prime `ℓ`
-(`Matrix.ProjectiveSpecialLinearGroup.isEmpty_alternatingGroup_mulEquiv`).
+No alternating group $`A_{\alpha}` with {forward_lean}`Nat.card α ≥ 6` is isomorphic to
+$`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})` for any prime $`\mathcal{l}`
+({forward}`Matrix.ProjectiveSpecialLinearGroup.isEmpty_alternatingGroup_mulEquiv`).
 -/
 
 public section
@@ -25,8 +29,8 @@ open scoped MatrixGroups
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- No alternating group `A_α` with `Nat.card α ≥ 6` is isomorphic to `PSL(2, ZMod ℓ)` for any
-prime `ℓ`. -/
+/-- No alternating group $`A_{\alpha}` with {lean}`Nat.card α ≥ 6` is isomorphic to
+{lean}`PSL(2, ZMod ℓ)` for any prime {lean}`ℓ`. -/
 theorem isEmpty_alternatingGroup_mulEquiv {α : Type*} [Fintype α] [DecidableEq α]
     (hα : 6 ≤ Nat.card α) {ℓ : ℕ} (hℓ : ℓ.Prime) :
     IsEmpty (alternatingGroup α ≃* PSL(2, ZMod ℓ)) := ⟨fun e ↦ by

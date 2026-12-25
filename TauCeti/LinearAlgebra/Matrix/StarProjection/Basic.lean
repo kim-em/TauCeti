@@ -10,47 +10,52 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.Data.Matrix.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix star projections
 
-A matrix projection is a square matrix `p` over a star ring with `p * p = p` and `pᴴ = p`. This
-file records facts about matrix projections that do not depend on comparing projections.
+A matrix projection is a square matrix $`p` over a star ring with $`p \cdot p = p` and $`p^H = p`.
+This file records facts about matrix projections that do not depend on comparing projections.
 Applying a star ring homomorphism to the entries of a matrix projection gives a matrix projection;
-conversely, along an injective star ring homomorphism, a matrix projection whose entries lie in
-its range is the image of a matrix projection. The flattening `M_k(M_n(R)) ≅ M_{k × n}(R)` of
-Mathlib's `Matrix.comp` preserves and reflects matrix projections.
-If `a` is self-adjoint and `a * b = 0`, then rectangular matrices whose columns lie in the ranges
-of `a` and `b` are orthogonal: `vᴴ * w = 0`, and likewise for rows.
-Over a star-ordered proper star ring, such as `ℂ` or a C⋆-algebra with its spectral order,
-`vᴴ * v = 0` forces `v = 0` for rectangular matrices (`Matrix.conjTranspose_mul_self_eq_zero`).
-Hence a rectangular matrix `v` whose initial element `vᴴ * v` is a projection is a partial
-isometry, `v * vᴴ * v = v`. When `vᴴ * v = 1`, the range projection `v * vᴴ` is a star
-projection and the reflection `2 • (v * vᴴ) - 1` fixes `v` by left multiplication.
+conversely, along an injective star ring homomorphism, a matrix projection whose entries lie in its
+range is the image of a matrix projection. The flattening $`M_k(M_n(R)) \cong M_{k \times n}(R)` of
+Mathlib's {name}`Matrix.comp` preserves and reflects matrix projections. If $`a` is self-adjoint and
+$`a \cdot b = 0`, then rectangular matrices whose columns lie in the ranges of $`a` and $`b` are
+orthogonal: $`v^H \cdot w = 0`, and likewise for rows. Over a star-ordered proper star ring, such as
+$`\mathbb{C}` or a C⋆-algebra with its spectral order, $`v^H \cdot v = 0` forces $`v = 0` for
+rectangular matrices ({name}`Matrix.conjTranspose_mul_self_eq_zero`). Hence a rectangular matrix
+$`v` whose initial element $`v^H \cdot v` is a projection is a partial isometry,
+$`v \cdot v^H \cdot v = v`. When $`v^H \cdot v = 1`, the range projection $`v \cdot v^H` is a star
+projection and the reflection $`2 (v \cdot v^H) - 1` fixes $`v` by left multiplication.
 
 ## Main statements
 
-* `IsStarProjection.matrix_map`: the entrywise image of a matrix projection under a star ring
-  homomorphism is a matrix projection.
-* `IsStarProjection.exists_isStarProjection_matrix_map_eq`: along an injective star ring
+* {forward}`IsStarProjection.matrix_map`: the entrywise image of a matrix projection under a star
+  ring homomorphism is a matrix projection.
+* {forward}`IsStarProjection.exists_isStarProjection_matrix_map_eq`: along an injective star ring
   homomorphism, a matrix projection with entries in its range is the image of a matrix projection.
-* `Matrix.isStarProjection_comp_iff`: flattening preserves and reflects matrix projections.
-* `Matrix.conjTranspose_mul_eq_zero_of_mul_eq_zero` and
-  `Matrix.mul_conjTranspose_eq_zero_of_mul_eq_zero`: if `a * b = 0` and `a` (respectively `b`)
-  is self-adjoint, then rectangular matrices with columns (respectively rows) in the ranges of
-  `a` and `b` are orthogonal.
-* `Matrix.isStarProjection_diagonal_iff` and `Matrix.isStarProjection_diagonal_indicator_one`: a
-  diagonal matrix is a star projection iff every diagonal entry is a star projection, and the
-  coordinate projector `diagonal (s.indicator 1)` is a star projection. (The coordinate-projection
-  statement is adapted from `isStarProjection_coordProj` in
-  `src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean` of `lsernau/grh-lean`, commit `72fead1`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC.)
-* `Matrix.exists_isStarProjection_rank_eq`: over a field, `Matrix m m K` has a star projection of
-  every rank `r ≤ card m`.
-* `IsStarProjection.diag_nonneg`: over a star-ordered ring, the diagonal entries of a matrix
-  projection are nonnegative.
-* `Matrix.mul_conjTranspose_mul_self_eq_of_isStarProjection`: over a star-ordered proper star
-  ring, a matrix `v` with `vᴴ * v` a projection is a partial isometry.
+* {forward}`Matrix.isStarProjection_comp_iff`: flattening preserves and reflects matrix projections.
+* {forward}`Matrix.conjTranspose_mul_eq_zero_of_mul_eq_zero` and
+  {forward}`Matrix.mul_conjTranspose_eq_zero_of_mul_eq_zero`: if $`a \cdot b = 0` and $`a`
+  (respectively $`b`) is self-adjoint, then rectangular matrices with columns (respectively rows) in
+  the ranges of $`a` and $`b` are orthogonal.
+* {forward}`Matrix.isStarProjection_diagonal_iff` and
+  {forward}`Matrix.isStarProjection_diagonal_indicator_one`: a diagonal matrix is a star projection
+  iff every diagonal entry is a star projection, and the coordinate projector
+  {name}`Matrix.diagonal` of the {name}`Set.indicator` of $`s` with value $`1` is a star projection.
+  (The coordinate-projection statement is adapted from the source's coordinate-projection lemma in
+  [src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean)
+  of [lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit 72fead1, Apache 2.0,
+  Copyright 2026 Anthropic, PBC.)
+* {forward}`Matrix.exists_isStarProjection_rank_eq`: over a field, {forward_lean}`Matrix m m K` has
+  a star projection of every rank $`r \le \operatorname{card} m`.
+* {forward}`IsStarProjection.diag_nonneg`: over a star-ordered ring, the diagonal entries of a
+  matrix projection are nonnegative.
+* {forward}`Matrix.mul_conjTranspose_mul_self_eq_of_isStarProjection`: over a star-ordered proper
+  star ring, a matrix $`v` with $`v^H \cdot v` a projection is a partial isometry.
 -/
 
 public section
@@ -59,14 +64,15 @@ namespace Matrix
 
 variable {m n R : Type*} [Fintype m] [Fintype n]
 
-/-- The range projection of a rectangular matrix `v` with `vᴴ * v = 1` is a star projection. -/
+/-- The range projection of a rectangular matrix {lean}`v` with {lean}`vᴴ * v = 1` is a star
+projection. -/
 theorem isStarProjection_mul_conjTranspose_of_conjTranspose_mul_self_eq_one
     [Semiring R] [StarRing R] [DecidableEq n] (v : Matrix m n R) (hv : vᴴ * v = 1) :
     IsStarProjection (v * vᴴ) := by
   refine ⟨?_, (isHermitian_mul_conjTranspose_self v).isSelfAdjoint⟩
   rw [IsIdempotentElem, Matrix.mul_assoc, ← Matrix.mul_assoc vᴴ, hv, Matrix.one_mul]
 
-/-- The reflection across the range of `v` fixes `v` when `vᴴ * v = 1`. -/
+/-- The reflection across the range of {lean}`v` fixes {lean}`v` when {lean}`vᴴ * v = 1`. -/
 theorem two_nsmul_mul_conjTranspose_sub_one_mul_eq_self
     [Ring R] [Star R] [DecidableEq m] [DecidableEq n] (v : Matrix m n R) (hv : vᴴ * v = 1) :
     (2 • (v * vᴴ) - 1) * v = v := by
@@ -82,8 +88,8 @@ theorem _root_.IsStarProjection.matrix_map {S F : Type*} [NonUnitalNonAssocSemir
   ⟨by rw [IsIdempotentElem, ← Matrix.map_mul, hp.isIdempotentElem.eq],
     (IsHermitian.map hp.isSelfAdjoint f fun _ ↦ map_star f _).isSelfAdjoint⟩
 
-/-- Along an injective star ring homomorphism `f`, a matrix projection whose entries lie in the
-range of `f` is the entrywise image of a matrix projection. -/
+/-- Along an injective star ring homomorphism {lean}`f`, a matrix projection whose entries lie in
+the range of {lean}`f` is the entrywise image of a matrix projection. -/
 theorem _root_.IsStarProjection.exists_isStarProjection_matrix_map_eq {S F : Type*}
     [NonUnitalNonAssocSemiring R] [Star R] [NonUnitalNonAssocSemiring S] [Star S] [FunLike F R S]
     [NonUnitalRingHomClass F R S] [StarHomClass F R S] {p : Matrix m m S}
@@ -115,8 +121,8 @@ theorem isStarProjection_diagonal_indicator_one [NonAssocSemiring R] [StarRing R
   isStarProjection_diagonal_iff.2 fun i ↦ by
     by_cases hi : i ∈ s <;> simp [hi, IsStarProjection.one, IsStarProjection.zero]
 
-/-- Over a field, a square matrix algebra has a star projection of every rank `r ≤ card m`: a
-coordinate projector onto `r` of the coordinates. -/
+/-- Over a field, a square matrix algebra has a star projection of every rank
+$`r \le \operatorname{card} m`: a coordinate projector onto {lean}`r` of the coordinates. -/
 theorem exists_isStarProjection_rank_eq {K : Type*} [Field K] [StarRing K] {r : ℕ}
     (hr : r ≤ Fintype.card m) : ∃ p : Matrix m m K, IsStarProjection p ∧ p.rank = r := by
   classical
@@ -136,16 +142,18 @@ theorem isStarProjection_comp_iff {L : Type*} [Fintype L] {p : Matrix m m (Matri
   simp only [isStarProjection_iff, IsIdempotentElem, ← isHermitian_iff_isSelfAdjoint,
     isHermitian_comp_iff, ← comp_mul, (comp m m L L R).injective.eq_iff]
 
-/-- If `a` is self-adjoint and `a * b = 0`, then matrices `v` and `w` with `a * v = v` and
-`b * w = w` (columns in the ranges of `a` and `b`) satisfy `vᴴ * w = 0`. -/
+/-- If {lean}`a` is self-adjoint and $`a \cdot b = 0`, then matrices {lean}`v` and {lean}`w` with
+$`a \cdot v = v` and $`b \cdot w = w` (columns in the ranges of {lean}`a` and {lean}`b`) satisfy
+{lean}`vᴴ * w = 0`. -/
 theorem conjTranspose_mul_eq_zero_of_mul_eq_zero {k l : Type*} {a b : Matrix n n R}
     (ha : IsSelfAdjoint a) {v : Matrix n k R} {w : Matrix n l R} (hv : a * v = v)
     (hw : b * w = w) (hab : a * b = 0) : vᴴ * w = 0 := by
   rw [← hv, ← hw, conjTranspose_mul, ← star_eq_conjTranspose a, ha.star_eq, Matrix.mul_assoc,
     ← Matrix.mul_assoc a, hab, Matrix.zero_mul, Matrix.mul_zero]
 
-/-- If `b` is self-adjoint and `a * b = 0`, then matrices `v` and `w` with `v * a = v` and
-`w * b = w` (rows in the ranges of `a` and `b`) satisfy `v * wᴴ = 0`. -/
+/-- If {lean}`b` is self-adjoint and $`a \cdot b = 0`, then matrices {lean}`v` and {lean}`w` with
+$`v \cdot a = v` and $`w \cdot b = w` (rows in the ranges of {lean}`a` and {lean}`b`) satisfy
+{lean}`v * wᴴ = 0`. -/
 theorem mul_conjTranspose_eq_zero_of_mul_eq_zero {k l : Type*} {a b : Matrix m m R}
     (hb : IsSelfAdjoint b) {v : Matrix k m R} {w : Matrix l m R} (hv : v * a = v)
     (hw : w * b = w) (hab : a * b = 0) : v * wᴴ = 0 := by
@@ -166,8 +174,8 @@ section StarOrderedRing
 
 variable [NonUnitalRing R] [StarRing R] [PartialOrder R] [StarOrderedRing R] [IsProperStar R]
 
-/-- Over a star-ordered proper star ring, a rectangular matrix `v` whose initial element `vᴴ * v` is
-a projection is a partial isometry. -/
+/-- Over a star-ordered proper star ring, a rectangular matrix {lean}`v` whose initial element
+{lean}`vᴴ * v` is a projection is a partial isometry. -/
 theorem mul_conjTranspose_mul_self_eq_of_isStarProjection {v : Matrix n m R}
     (h : IsStarProjection (vᴴ * v)) : v * vᴴ * v = v := by
   have hp : vᴴ * (v * (vᴴ * v)) = vᴴ * v := by

@@ -14,38 +14,57 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility, saturation, and endomorphism transport for spanning matrix factorizations
 
-This file collects the abstract linear-algebra steps used in the frame theorem for period
-matrices of Kisin modules and crystalline representations, where `f : A →+* B` models an
-inclusion of period rings, `φA` and `φB` are compatible Frobenius endomorphisms, `e` is a
-period scalar, and `Q : Matrix d d A` spans solutions of a matrix equation `U *ᵥ y = e • f ∘ x`.
+This file collects the abstract linear-algebra steps used in the frame theorem for period matrices
+of Kisin modules and crystalline representations, where a ring homomorphism $`f` from $`A` to $`B`
+models an inclusion of period rings, $`\varphi_A` and $`\varphi_B` are compatible Frobenius
+endomorphisms, $`e` is a period scalar, and a $`d \times d` matrix $`Q` over $`A` spans solutions of
+a matrix equation $`U \cdot y = e \cdot (f \circ x)`.
 
 ## Main results
 
-* `RingHom.exists_mul_eq_and_map_dvd`: from `U * U' = f (e * τ) • 1`, matrix-level spanning of
-  `U * Y = f e • X.map f` by `Q`, `q * f p = 1`, and `p`-power approximations of `U` modulo
-  `f (e * τ * t)`, we obtain `L` with `Q * L = τ • 1` and `Q.map f ∣ U`.
-* `RingHom.exists_mul_map_eq_smul_of_spanning`: given `Q` spanning `sB`-solutions of
-  `U *ᵥ y = f e • f ∘ x` over a base semiring `S`, transports `C.map f * U.map φB = U * F` along
-  `U * Z = f e • Q.map f` to `Q * M.map iSA = r • (C * Q.map φA)`.
-* `RingHom.exists_map_eq_mul_of_dvd_mulVec_of_spanning`: given an arbitrary scalar `e : B` and `Q`
-  spanning `sB`-solutions of `U *ᵥ y = e • f ∘ x` over `S`, proves that `s` becomes `p`-divisible
-  after applying `iSA` (i.e. `iSA (s i) = iSA (p * s' i)`) when `Q.mulVec` is injective and
-  `f (iSA p)` is invertible in the subsemiring containing `Z`.
-* `RingHom.eq_smul_mul_map_of_map_eq_self`: when `f` is injective, `f e` is left-regular,
-  `U * Z = f e • Q.map f`, `Z.map φB = Z`, `C.map f * U.map φB = U`, and `φA e = e * r`, then
-  `Q = r • (C * Q.map φA)`.
+* {forward}`RingHom.exists_mul_eq_and_map_dvd`: from $`U \cdot U' = f(e \cdot \tau) \cdot 1`,
+  matrix-level spanning of $`U \cdot Y = f(e) \cdot \operatorname{map}(f, X)` by $`Q`,
+  $`q \cdot f(p) = 1`, and $`p`-power approximations of $`U` modulo $`f(e \cdot \tau \cdot t)`, we
+  obtain $`L` with $`Q \cdot L = \tau \cdot 1` and $`\operatorname{map}(f, Q) \mid U`.
+* {forward}`RingHom.exists_mul_map_eq_smul_of_spanning`: given $`Q` spanning $`s_B`-solutions of
+  $`U \cdot y = f(e) \cdot (f \circ x)` over a base semiring $`S`, transports
+  $`\operatorname{map}(f, C) \cdot \operatorname{map}(\varphi_B, U) = U \cdot F` along
+  $`U \cdot Z = f(e) \cdot \operatorname{map}(f, Q)` to
+  $`Q \cdot \operatorname{map}(\operatorname{iSA}, M) = r \cdot (C \cdot \operatorname{map}(\varphi_A, Q))`.
+* {forward}`RingHom.exists_map_eq_mul_of_dvd_mulVec_of_spanning`: given an arbitrary scalar $`e : B`
+  and $`Q` spanning $`s_B`-solutions of $`U \cdot y = e \cdot (f \circ x)` over $`S`, proves that
+  $`s` becomes $`p`-divisible after applying $`\operatorname{iSA}` (i.e.
+  $`\operatorname{iSA}(s(i)) = \operatorname{iSA}(p \cdot s'(i))`) when {name}`Matrix.mulVec` of
+  $`Q` is injective and $`f(\operatorname{iSA}(p))` is invertible in the subsemiring containing
+  $`Z`.
+* {forward}`RingHom.eq_smul_mul_map_of_map_eq_self`: when $`f` is injective, $`f(e)` is
+  left-regular, $`U \cdot Z = f(e) \cdot \operatorname{map}(f, Q)`,
+  $`\operatorname{map}(\varphi_B, Z) = Z`,
+  $`\operatorname{map}(f, C) \cdot \operatorname{map}(\varphi_B, U) = U`, and
+  $`\varphi_A(e) = e \cdot r`, then $`Q = r \cdot (C \cdot \operatorname{map}(\varphi_A, Q))`.
 
 ## References
 
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean` (`exists_mul_eq_tau_pow_and_map_dvd`,
-  `exists_mul_map_eq_frobenius_smul`, `constantCoeff_eq_zero_of_p_dvd_mulVec`,
-  `IsPeriodMatrix.exists_eq_mul_smul_of_forall_smul_eq`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame]
+  (the source's lemma factoring off a power of τ,
+  [exists\_mul\_map\_eq\_frobenius\_smul][PeriodMatrixFrame-319],
+  [constantCoeff\_eq\_zero\_of\_p\_dvd\_mulVec][PeriodMatrixFrame-373] and
+  [IsPeriodMatrix.exists\_eq\_mul\_smul\_of\_forall\_smul\_eq][PeriodMatrixFrame-400]).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixFrame]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean
+[PeriodMatrixFrame-319]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean#L319
+[PeriodMatrixFrame-373]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean#L373
+[PeriodMatrixFrame-400]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean#L400
 -/
 
 public section
@@ -58,9 +77,10 @@ section ApproxDivisibility
 
 variable {d A B : Type*} [Fintype d] [DecidableEq d] [Semiring A] [CommRing B]
 
-/-- If `U * U' = f (e * τ) • 1`, `Q` spans matrix solutions of `U * Y = f e • X.map f`,
-`q * f p = 1`, and each entry of `U` admits a `p`-power approximation modulo `f (e * τ * t)`, then
-`Q * L = τ • 1` for some `L` over `A` and `Q.map f ∣ U`. -/
+/-- If {lean}`U * U' = f (e * τ) • 1`, {lean}`Q` spans matrix solutions of
+$`U \cdot Y = f(e) \cdot \operatorname{map}(f, X)`, {lean}`q * f p = 1`, and each entry of {lean}`U`
+admits a {lean}`p`-power approximation modulo {lean}`f (e * τ * t)`, then
+$`Q \cdot L = \tau \cdot 1` for some $`L` over {lean}`A` and {lean}`Q.map f ∣ U`. -/
 theorem exists_mul_eq_and_map_dvd (f : A →+* B) {U U' : Matrix d d B} {Q : Matrix d d A}
     {e τ t p : A} {q : B} (hqp : q * f p = 1) (hUU' : U * U' = f (e * τ) • (1 : Matrix d d B))
     (hQ : ∀ {X : Matrix d d A} {Y : Matrix d d B},
@@ -126,10 +146,12 @@ section SpanningTransport
 variable {d S B SB : Type*} [Fintype d] [Semiring S] [CommSemiring B]
   [SetLike SB B] [SubsemiringClass SB B]
 
-/-- If `U * Z = f e • Q.map f` with `Z` over `sB`, endomorphisms `φA`, `φB` intertwining `f`
-preserve `sB` and satisfy `C.map f * U.map φB = U * F` (`F` over `sB`) and
-`w * f (φA e) = f (e * r)` (`w ∈ sB`), and `Q` spans `sB`-solutions of `U *ᵥ y = f e • f ∘ x` over
-`S`, then `Q * M.map iSA = r • (C * Q.map φA)` for some `M : Matrix d d S`. -/
+/-- If {lean}`U * Z = f e • Q.map f` with {lean}`Z` over {lean}`sB`, endomorphisms {lean}`φA`,
+{lean}`φB` intertwining {lean}`f` preserve {lean}`sB` and satisfy {lean}`C.map f * U.map φB = U * F`
+({lean}`F` over {lean}`sB`) and {lean}`w * f (φA e) = f (e * r)` ({lean}`w ∈ sB`), and {lean}`Q`
+spans {lean}`sB`-solutions of $`U \cdot y = f(e) \cdot (f \circ x)` over {lean}`S`, then
+$`Q \cdot \operatorname{map}(\operatorname{iSA}, M) = r \cdot (C \cdot \operatorname{map}(\varphi_A, Q))`
+for some a $`d \times d` matrix $`M` over {lean}`S`. -/
 theorem exists_mul_map_eq_smul_of_spanning {A : Type*} [Semiring A] (iSA : S →+* A) (f : A →+* B)
     {φA : A →+* A}
     {φB : B →+* B} (hφ : ∀ a, φB (f a) = f (φA a)) (sB : SB) (hφB : ∀ b ∈ sB, φB b ∈ sB)
@@ -160,9 +182,11 @@ theorem exists_mul_map_eq_smul_of_spanning {A : Type*} [Semiring A] (iSA : S →
   rw [hrow]
   exact hm j
 
-/-- If `Q.mulVec` is injective, `U * Z = e • Q.map f` with `Z` over `sB`, `q ∈ sB` satisfies
-`q * f (iSA p) = 1`, and `Q` spans `sB`-solutions of `U *ᵥ y = e • f ∘ x` over `S`, then
-`iSA p ∣ (Q *ᵥ (iSA ∘ s)) j` for all `j` yields `s' : d → S` with `iSA (s i) = iSA (p * s' i)`. -/
+/-- If {lean}`Q.mulVec` is injective, {lean}`U * Z = e • Q.map f` with {lean}`Z` over {lean}`sB`,
+{lean}`q ∈ sB` satisfies {lean}`q * f (iSA p) = 1`, and {lean}`Q` spans {lean}`sB`-solutions of
+$`U \cdot y = e \cdot (f \circ x)` over {lean}`S`, then
+$`\operatorname{iSA}(p) \mid (Q \cdot (\operatorname{iSA} \circ s))(j)` for all $`j` yields
+$`s' : d \to S` with $`\operatorname{iSA}(s(i)) = \operatorname{iSA}(p \cdot s'(i))`. -/
 theorem exists_map_eq_mul_of_dvd_mulVec_of_spanning {A : Type*} [CommSemiring A] (iSA : S →+* A)
     (f : A →+* B) (sB : SB)
     {U Z : Matrix d d B} {Q : Matrix d d A} {e : B} {p : S} {q : B}
@@ -187,9 +211,9 @@ theorem exists_map_eq_mul_of_dvd_mulVec_of_spanning {A : Type*} [CommSemiring A]
 
 end SpanningTransport
 
-/-- If `f : A →+* B` is injective, `f e` is left-regular, `U * Z = f e • Q.map f`, and
-endomorphisms `φA`, `φB` intertwining `f` satisfy `Z.map φB = Z`, `C.map f * U.map φB = U`, and
-`φA e = e * r`, then `Q = r • (C * Q.map φA)`. -/
+/-- If {lean}`f : A →+* B` is injective, {lean}`f e` is left-regular, {lean}`U * Z = f e • Q.map f`,
+and endomorphisms {lean}`φA`, {lean}`φB` intertwining {lean}`f` satisfy {lean}`Z.map φB = Z`,
+{lean}`C.map f * U.map φB = U`, and {lean}`φA e = e * r`, then {lean}`Q = r • (C * Q.map φA)`. -/
 theorem eq_smul_mul_map_of_map_eq_self {d A B : Type*} [Fintype d] [Semiring A]
     [CommSemiring B] (f : A →+* B) (hf : Function.Injective f) {φA : A →+* A} {φB : B →+* B}
     (hφ : ∀ a, φB (f a) = f (φA a)) {U Z : Matrix d d B} {Q C : Matrix d d A} {e r : A}

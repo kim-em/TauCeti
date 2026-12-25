@@ -9,46 +9,52 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of a square matrix over a linearly ordered field
 
-The *signature* of a square matrix `A` over a linearly ordered field is the difference between
-the two indices of inertia of the quadratic form `x ↦ x ⬝ᵥ A *ᵥ x`, that is Mathlib's
-`sigPos A.toQuadraticForm' - sigNeg A.toQuadraticForm'`. Only the symmetric part of `A` is
-visible to that form, so the signature of `A` agrees with the signature of `A + Aᵀ`.
+The _signature_ of a square matrix $`A` over a linearly ordered field is the difference between the
+two indices of inertia of the quadratic form $`x \mapsto x \cdot A x`, that is Mathlib's
+$`\operatorname{sigPos}(Q_A) - \operatorname{sigNeg}(Q_A)`, where $`Q_A` is the quadratic form of
+$`A`. Only the symmetric part of $`A` is visible to that form, so the signature of $`A` agrees with
+the signature of $`A + A^T`.
 
 The three properties that make the signature computable are proved here: it is invariant under
-congruence `A ↦ P * A * Pᵀ` by a matrix with unit determinant, it is additive along a block
-diagonal, and on a diagonal matrix it counts the positive entries against the negative ones.
+congruence $`A \mapsto P \cdot A \cdot P^T` by a matrix with unit determinant, it is additive along
+a block diagonal, and on a diagonal matrix it counts the positive entries against the negative ones.
 Together these evaluate the signature of any matrix diagonalised by an explicit congruence.
 
 For an integral symmetric bilinear form presented as a lattice,
-`TauCeti.IntegralLattice.signature` records the finer triple `(n₊, n₀, n₋)`; the definition
-here is the basis-level matrix counterpart, which is what a congruence class of matrices — such
-as the S-equivalence class of a Seifert matrix — offers.
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Signature")}`TauCeti.IntegralLattice.signature`
+records the finer triple $`(n_+, n_0, n_-)`; the definition here is the basis-level matrix
+counterpart, which is what a congruence class of matrices — such as the S-equivalence class of a
+Seifert matrix — offers.
 
 ## Main definitions
 
-* `Matrix.signature`: the difference of the two indices of inertia.
+* {forward}`Matrix.signature`: the difference of the two indices of inertia.
 
 ## Main results
 
-* `Matrix.signature_congr`: invariance under congruence by a matrix with unit determinant.
-* `Matrix.signature_submatrix_equiv_self`: invariance under an equivalence of the coordinate type.
-* `LinearMap.BilinForm.signature_toMatrix`: the matrix of a bilinear form in any basis has the
-  signature of its quadratic form.
-* `Matrix.signature_fromBlocks_zero`: additivity along a block diagonal.
-* `Matrix.signature_diagonal`: the signature of a diagonal matrix as a sum of signs.
-* `Matrix.signature_hyperbolicGram`: the hyperbolic plane has signature zero.
-* `Matrix.signature_eq_of_congr_diagonal`: the signature read off an explicit diagonalising
+* {forward}`Matrix.signature_congr`: invariance under congruence by a matrix with unit determinant.
+* {forward}`Matrix.signature_submatrix_equiv_self`: invariance under an equivalence of the
+  coordinate type.
+* {forward}`LinearMap.BilinForm.signature_toMatrix`: the matrix of a bilinear form in any basis has
+  the signature of its quadratic form.
+* {forward}`Matrix.signature_fromBlocks_zero`: additivity along a block diagonal.
+* {forward}`Matrix.signature_diagonal`: the signature of a diagonal matrix as a sum of signs.
+* {forward}`Matrix.signature_hyperbolicGram`: the hyperbolic plane has signature zero.
+* {forward}`Matrix.signature_eq_of_congr_diagonal`: the signature read off an explicit diagonalising
   congruence.
-* `Matrix.signature_add_transpose`: the signature of `A + Aᵀ` is the signature of `A`.
-* `Matrix.signature_smul_of_pos`: positive scaling does not change the signature.
+* {forward}`Matrix.signature_add_transpose`: the signature of $`A + A^T` is the signature of $`A`.
+* {forward}`Matrix.signature_smul_of_pos`: positive scaling does not change the signature.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -61,15 +67,15 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-- The signature of a square matrix over a linearly ordered field: the positive index of
-inertia of the quadratic form `x ↦ x ⬝ᵥ A *ᵥ x` minus its negative index.
+inertia of the quadratic form $`x \mapsto x \cdot A x` minus its negative index.
 
-Only the symmetric part of `A` contributes, by `Matrix.signature_add_transpose`.
+Only the symmetric part of {lean}`A` contributes, by {forward}`Matrix.signature_add_transpose`.
 
-The quadratic form of a matrix does not depend on the decidability of equality on the index
-type, so the local decider here is invisible: `Matrix.signature_def` identifies the definition
-with the one read off any `DecidableEq ι` instance. Keeping it local leaves `DecidableEq` out
-of the statements that do not mention `Matrix.toQuadraticForm'`, `Matrix.diagonal` or
-`Matrix.det` themselves. -/
+The quadratic form of a matrix does not depend on the decidability of equality on the index type, so
+the local decider here is invisible: {forward}`Matrix.signature_def` identifies the definition with
+the one read off any {lean}`DecidableEq ι` instance. Keeping it local leaves {name}`DecidableEq` out
+of the statements that do not mention {name}`Matrix.toQuadraticForm'`, {name}`Matrix.diagonal` or
+{name}`Matrix.det` themselves. -/
 noncomputable def signature (A : Matrix ι ι 𝕜) : ℤ :=
   letI := Classical.decEq ι
   (_root_.sigPos A.toQuadraticForm' : ℤ) - (_root_.sigNeg A.toQuadraticForm' : ℤ)
@@ -86,8 +92,8 @@ theorem signature_eq_of_equivalent [DecidableEq ι] [DecidableEq κ] {A : Matrix
     signature A = signature B := by
   rw [signature_def, signature_def, h.sigPos_eq, h.sigNeg_eq]
 
-/-- **Congruence invariance of the signature.** Replacing `A` by `P * A * Pᵀ` for a matrix `P`
-with unit determinant does not change the signature. -/
+/-- *Congruence invariance of the signature.* Replacing {lean}`A` by $`P \cdot A \cdot P^T` for a
+matrix {lean}`P` with unit determinant does not change the signature. -/
 theorem signature_congr [DecidableEq ι] {P : Matrix ι ι 𝕜} (hP : IsUnit P.det)
     (A : Matrix ι ι 𝕜) : signature (P * A * Pᵀ) = signature A :=
   signature_eq_of_equivalent ⟨isometryEquivCongr hP A⟩
@@ -99,9 +105,9 @@ theorem signature_submatrix_equiv_self (e : ι ≃ κ) (A : Matrix ι ι 𝕜) :
   classical
   exact signature_eq_of_equivalent ⟨isometryEquivReindex e A⟩
 
-/-- **The signature of a Gram matrix.** The matrix of a bilinear form in a basis has the signature
-of the quadratic form of the bilinear form, by `LinearMap.BilinForm.sigPos_toMatrix` and
-`LinearMap.BilinForm.sigNeg_toMatrix`. -/
+/-- *The signature of a Gram matrix.* The matrix of a bilinear form in a basis has the signature
+of the quadratic form of the bilinear form, by {name}`LinearMap.BilinForm.sigPos_toMatrix` and
+{name}`LinearMap.BilinForm.sigNeg_toMatrix`. -/
 theorem _root_.LinearMap.BilinForm.signature_toMatrix {M : Type*} [AddCommGroup M] [Module 𝕜 M]
     [DecidableEq ι] (b : Module.Basis ι 𝕜 M) (B : LinearMap.BilinForm 𝕜 M) :
     signature (LinearMap.BilinForm.toMatrix b B) =
@@ -143,7 +149,7 @@ section StrictOrdered
 
 variable [IsStrictOrderedRing 𝕜]
 
-/-- The signature of a matrix is the signature of its symmetrisation `A + Aᵀ`. -/
+/-- The signature of a matrix is the signature of its symmetrisation $`A + A^T`. -/
 @[simp]
 theorem signature_add_transpose (A : Matrix ι ι 𝕜) : signature (A + Aᵀ) = signature A := by
   classical
@@ -158,7 +164,7 @@ theorem signature_smul_of_pos {c : 𝕜} (hc : 0 < c) (A : Matrix ι ι 𝕜) :
   rw [signature_def, signature_def, toQuadraticForm'_smul,
     QuadraticForm.sigPos_smul_of_pos _ hc, QuadraticForm.sigNeg_smul_of_pos _ hc]
 
-/-- **Additivity of the signature along a block diagonal.** -/
+/-- *Additivity of the signature along a block diagonal.* -/
 @[simp]
 theorem signature_fromBlocks_zero (A : Matrix ι ι 𝕜) (B : Matrix κ κ 𝕜) :
     signature (fromBlocks A 0 0 B) = signature A + signature B := by
@@ -170,7 +176,7 @@ theorem signature_fromBlocks_zero (A : Matrix ι ι 𝕜) (B : Matrix κ κ 𝕜
   push_cast
   ring
 
-/-- **The signature of a diagonal matrix** counts its positive entries against its negative
+/-- *The signature of a diagonal matrix* counts its positive entries against its negative
 ones. -/
 @[simp]
 theorem signature_diagonal [DecidableEq ι] (d : ι → 𝕜) :
@@ -186,14 +192,14 @@ theorem signature_diagonal [DecidableEq ι] (d : ι → 𝕜) :
   · simp [h]
   · simp [h, h.not_gt]
 
-/-- **The signature from an explicit diagonalising congruence.** -/
+/-- *The signature from an explicit diagonalising congruence.* -/
 theorem signature_eq_of_congr_diagonal [DecidableEq ι] {P A : Matrix ι ι 𝕜} (hP : IsUnit P.det)
     {d : ι → 𝕜} (h : P * A * Pᵀ = diagonal d) :
     signature A = ∑ i, if 0 < d i then (1 : ℤ) else if d i < 0 then -1 else 0 := by
   rw [← signature_congr hP A, h, signature_diagonal]
 
 /-- The Gram matrix of a hyperbolic plane has signature zero: it is congruent to
-`diagonal ![2, -2]`. -/
+{lean}`diagonal ![2, -2]`. -/
 @[simp]
 theorem signature_hyperbolicGram :
     signature (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) 𝕜) = 0 := by

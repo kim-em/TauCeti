@@ -9,16 +9,18 @@ public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 public import TauCeti.NumberTheory.ArithmeticFunction.DedekindPsi
 import TauCeti.Data.Nat.Totient
 
+set_option doc.verso true
+
 /-!
 # Counting primitive upper-triangular representatives
 
-Over a factor pair `a * d = |n|`, primitivity requires the upper-right entry modulo `d` to be
-coprime to `gcd a d`. The gcd–totient divisor formula for Dedekind's ψ counts these residues.
+Over a factor pair $`a \cdot d = |n|`, primitivity requires the upper-right entry modulo $`d` to be
+coprime to $`\gcd(a, d)`. The gcd–totient divisor formula for Dedekind's ψ counts these residues.
 
 ## Provenance
 
-The divisor-sum argument adapts Xiangmiao Yin’s
-[count of Cox representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
+The divisor-sum argument adapts Xiangmiao Yin’s [count of Cox
+representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
 -/
 
 public section
@@ -27,7 +29,7 @@ open Matrix
 
 namespace FixedDetMatrices
 
-/-- The primitive representatives of determinant `n` are counted by Dedekind's ψ of `|n|`. -/
+/-- The primitive representatives of determinant {lean}`n` are counted by Dedekind's ψ of $`|n|`. -/
 theorem card_primitiveReps (n : ℤ) :
     ((primitiveReps n).card : ℤ) = ArithmeticFunction.dedekindPsi n.natAbs := by
   classical

@@ -12,29 +12,34 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 import TauCeti.Algebra.Star.Pi
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group of a matrix as the isometry group of its form
 
-Let `A` be a square matrix over a commutative semiring `R` with an involution `star`, with
-sesquilinear form `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y` on `n → R`, the form
-`Matrix.toLinearMapₛₗ₂' R (starRingEnd R) (RingHom.id R) A`. An invertible matrix `g` lies in the
-unitary group `unitaryGroupOf A` exactly when `x ↦ g *ᵥ x` preserves this form
-(`Matrix.mem_unitaryGroupOf_iff_forall_dotProduct`), so `x ↦ g *ᵥ x` identifies `unitaryGroupOf A`
-with the isometry group of the form. No assumption on `A` is needed: neither hermitian symmetry
-nor nondegeneracy.
+Let $`A` be a square matrix over a commutative semiring $`R` with an involution {name}`star`, with
+sesquilinear form $`\langle x, y \rangle = \operatorname{star}(x) \cdot_{v} (A \ast_{v} y)` on
+$`n \to R`, the form {name}`Matrix.toLinearMapₛₗ₂'` applied to $`R`, {name}`starRingEnd` of $`R`,
+{name}`RingHom.id` of $`R` and $`A`. An invertible matrix $`g` lies in the unitary group
+$`\operatorname{unitaryGroupOf}(A)` exactly when $`x \mapsto g \ast_{v} x` preserves this form
+({name}`Matrix.mem_unitaryGroupOf_iff_forall_dotProduct`), so $`x \mapsto g \ast_{v} x` identifies
+$`\operatorname{unitaryGroupOf}(A)` with the isometry group of the form. No assumption on $`A` is
+needed: neither hermitian symmetry nor nondegeneracy.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.equivIsometryGroup`: the isomorphism of `unitaryGroupOf A` with the
-  isometry group of the form of `A`.
+* {forward}`Matrix.unitaryGroupOf.equivIsometryGroup`: the isomorphism of
+  $`\operatorname{unitaryGroupOf}(A)` with the isometry group of the form of $`A`.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.equivIsometryGroup_apply`: the isometry of `g ∈ unitaryGroupOf A` is
-  `x ↦ g *ᵥ x`.
-* `Matrix.unitaryGroupOf.coe_equivIsometryGroup_symm`: over a commutative ring, the invertible
-  matrix of an isometry `e` is its matrix `(Pi.basisFun R n).toGL e` in the standard basis.
+* {forward}`Matrix.unitaryGroupOf.equivIsometryGroup_apply`: the isometry of
+  $`g \in \operatorname{unitaryGroupOf}(A)` is $`x \mapsto g \ast_{v} x`.
+* {forward}`Matrix.unitaryGroupOf.coe_equivIsometryGroup_symm`: over a commutative ring, the
+  invertible matrix of an isometry $`e` is its matrix `(Pi.basisFun R n).toGL e` in the standard
+  basis.
 -/
 
 public section
@@ -49,10 +54,12 @@ section CommSemiring
 
 variable [CommSemiring R] [StarRing R]
 
-/-- **The unitary group of a matrix is the isometry group of its form.** For a square matrix `A`,
-`unitaryGroupOf A` is isomorphic to the isometry group of the sesquilinear form
-`⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y` of `A`, an element `g` acting on `n → R` by `x ↦ g *ᵥ x`
-(`equivIsometryGroup_apply`). It is the restriction of `TauCeti.matrixLinearEquiv`. -/
+/-- *The unitary group of a matrix is the isometry group of its form.* For a square matrix
+{lean}`A`, {lean}`unitaryGroupOf A` is isomorphic to the isometry group of the sesquilinear form
+$`\langle x, y \rangle = \operatorname{star}(x) \cdot_{v} (A \ast_{v} y)` of {lean}`A`, an element
+$`g` acting on $`n \to R` by $`x \mapsto g \ast_{v} x` ({forward}`equivIsometryGroup_apply`). It is
+the restriction of {name}`TauCeti.matrixLinearEquiv`.
+-/
 noncomputable def equivIsometryGroup (A : Matrix n n R) :
     unitaryGroupOf A ≃*
       (Matrix.toLinearMapₛₗ₂' R (starRingEnd R) (RingHom.id R) A).isometryGroup :=
@@ -66,7 +73,8 @@ noncomputable def equivIsometryGroup (A : Matrix n n R) :
       simp only [MulEquiv.trans_apply, TauCeti.matrixGeneralLinearEquiv_apply,
         Matrix.toLinearMapₛₗ₂'_apply', TauCeti.starRingEnd_comp_eq_star]
 
-/-- The isometry of the form of `A` given by `g ∈ unitaryGroupOf A` is `x ↦ g *ᵥ x`. -/
+/-- The isometry of the form of {lean}`A` given by $`g \in \operatorname{unitaryGroupOf}(A)` is
+$`x \mapsto g \ast_{v} x`. -/
 @[simp]
 theorem equivIsometryGroup_apply (A : Matrix n n R) (g : unitaryGroupOf A) (x : n → R) :
     (equivIsometryGroup A g : (n → R) ≃ₗ[R] (n → R)) x = ((g : GL n R) : Matrix n n R) *ᵥ x := by
@@ -80,8 +88,8 @@ section CommRing
 
 variable [CommRing R] [StarRing R]
 
-/-- The invertible matrix of an isometry `e` of the form of `A` is its matrix
-`(Pi.basisFun R n).toGL e` in the standard basis. -/
+/-- The invertible matrix of an isometry {lean}`e` of the form of {lean}`A` is its matrix
+{lean}`(Pi.basisFun R n).toGL e` in the standard basis. -/
 @[simp]
 theorem coe_equivIsometryGroup_symm (A : Matrix n n R)
     (e : (Matrix.toLinearMapₛₗ₂' R (starRingEnd R) (RingHom.id R) A).isometryGroup) :

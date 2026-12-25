@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.PolynomialPath.JointWeights
 
+set_option doc.verso true
+
 /-!
 # Selecting a noncontracting split factor
 
@@ -45,8 +47,8 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 include hp h0 hne hprod hc hd hs hr
 
-/-- For all sufficiently large `t`, the split factor `s t` differs from the identity
-and every real eigenvalue of `s t` is at least one. -/
+/-- For all sufficiently large $`t`, the split factor $`s(t)` differs from the identity
+and every real eigenvalue of $`s(t)` is at least one. -/
 theorem eventually_noncontracting_split :
     ∀ᶠ t in atTop, s t ≠ 1 ∧
       ∀ (r : ℝ) (v : κ → ℝ), v ≠ 0 → (s t).val *ᵥ v = r • v → 1 ≤ r := by

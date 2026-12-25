@@ -12,23 +12,28 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabellings of matrices
 
-A simultaneous permutation of rows and columns fixing a matrix continues to fix it
-under every power. This applies in particular to automorphisms of an integral Gram matrix.
-A matrix with constant diagonal that is related to a `2 × 2` matrix by a relabelling of its index
-type is determined by the two off-diagonal entries at the two relabelled nodes. A matrix indexed
-by `Fin 1 ⊕ Fin 1`, relabelled along `finSumFinEquiv`, is the `2 × 2` matrix of its four entries.
+A simultaneous permutation of rows and columns fixing a matrix continues to fix it under every
+power. This applies in particular to automorphisms of an integral Gram matrix. A matrix with
+constant diagonal that is related to a $`2 \times 2` matrix by a relabelling of its index type is
+determined by the two off-diagonal entries at the two relabelled nodes. A matrix indexed by
+{lean}`Fin 1 ⊕ Fin 1`, relabelled along {name}`finSumFinEquiv`, is the $`2 \times 2` matrix of its
+four entries.
 
 ## Main results
 
-* `Matrix.reindex_pow_eq_self`: powers of a relabelling fixing a matrix fix it.
-* `Matrix.forall_eq_of_apply_offDiag`, `Matrix.forall_eq_of_apply_offDiag_two`: entrywise
-  agreement with a `2 × 2` matrix through a relabelling, from the two off-diagonal entries.
-* `Matrix.reindex_finSumFinEquiv_fin_one`: a `Fin 1 ⊕ Fin 1` matrix relabelled along
-  `finSumFinEquiv` is `!![a, b; c, d]`.
+* {forward}`Matrix.reindex_pow_eq_self`: powers of a relabelling fixing a matrix fix it.
+* {forward}`Matrix.forall_eq_of_apply_offDiag`, {forward}`Matrix.forall_eq_of_apply_offDiag_two`:
+  entrywise agreement with a $`2 \times 2` matrix through a relabelling, from the two off-diagonal
+  entries.
+* {forward}`Matrix.reindex_finSumFinEquiv_fin_one`: a {lean}`Fin 1 ⊕ Fin 1` matrix relabelled along
+  {name}`finSumFinEquiv` is {forward_lean}`!![a, b; c, d]`.
 -/
 
 public section
@@ -47,9 +52,9 @@ theorem reindex_pow_eq_self {I J R : Type*} (B : Matrix I J R)
     rw [pow_succ', pow_succ', Equiv.Perm.mul_def, Equiv.Perm.mul_def, ← reindex_trans]
     exact (congrArg (reindex σ τ) ih).trans h
 
-/-- **Entrywise agreement with a two-node matrix is four equations, and two of them are
-automatic.** If `A` and `C` both have constant diagonal `d`, only the two off-diagonal entries have
-to be matched by hand. -/
+/-- *Entrywise agreement with a two-node matrix is four equations, and two of them are automatic.*
+If {lean}`A` and {lean}`C` both have constant diagonal {lean}`d`, only the two off-diagonal entries
+have to be matched by hand. -/
 theorem forall_eq_of_apply_offDiag {B R : Type*} {A : Matrix B B R} {C : Matrix (Fin 2) (Fin 2) R}
     {d : R} (hA : ∀ i, A i i = d) (e : B ≃ Fin 2) (hC : ∀ i, C i i = d)
     (h01 : A (e.symm 0) (e.symm 1) = C 0 1) (h10 : A (e.symm 1) (e.symm 0) = C 1 0) (i j : B) :
@@ -62,9 +67,10 @@ theorem forall_eq_of_apply_offDiag {B R : Type*} {A : Matrix B B R} {C : Matrix 
   · simpa using h10
   · simpa using (hA _).trans (hC 1).symm
 
-/-- **Entrywise agreement with a standard two-node matrix.** Given a relabelling `e : B ≃ Fin 2`
-and the two off-diagonal entries `a`, `b` of `A` at the nodes `e.symm 0`, `e.symm 1`, a matrix `A`
-with constant diagonal `d` agrees with `!![d, a; b, d]` through `e`. -/
+/-- *Entrywise agreement with a standard two-node matrix.* Given a relabelling {lean}`e : B ≃ Fin 2`
+and the two off-diagonal entries {lean}`a`, {lean}`b` of {lean}`A` at the nodes {lean}`e.symm 0`,
+{lean}`e.symm 1`, a matrix {lean}`A` with constant diagonal {lean}`d` agrees with
+{lean}`!![d, a; b, d]` through {lean}`e`. -/
 theorem forall_eq_of_apply_offDiag_two {B R : Type*} {A : Matrix B B R} {d a b : R}
     (hA : ∀ i, A i i = d) (e : B ≃ Fin 2) (h01 : A (e.symm 0) (e.symm 1) = a)
     (h10 : A (e.symm 1) (e.symm 0) = b) (i j : B) :
@@ -72,8 +78,9 @@ theorem forall_eq_of_apply_offDiag_two {B R : Type*} {A : Matrix B B R} {d a b :
   forall_eq_of_apply_offDiag hA e (fun i ↦ by fin_cases i <;> rfl) (by simpa using h01)
     (by simpa using h10) i j
 
-/-- **A `Fin 1 ⊕ Fin 1` matrix as a `2 × 2` matrix**: relabelling `M = [[a, b], [c, d]]`, indexed
-by `Fin 1 ⊕ Fin 1`, along `finSumFinEquiv` gives the `2 × 2` matrix `!![a, b; c, d]`. -/
+/-- *A {lean}`Fin 1 ⊕ Fin 1` matrix as a $`2 \times 2` matrix*: relabelling $`M = [[a, b], [c, d]]`,
+indexed by {lean}`Fin 1 ⊕ Fin 1`, along {name}`finSumFinEquiv` gives the $`2 \times 2` matrix
+{forward_lean}`!![a, b; c, d]`. -/
 theorem reindex_finSumFinEquiv_fin_one {R : Type*} (M : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) R) :
     M.reindex finSumFinEquiv finSumFinEquiv =
       !![M (.inl 0) (.inl 0), M (.inl 0) (.inr 0); M (.inr 0) (.inl 0), M (.inr 0) (.inr 0)] := by

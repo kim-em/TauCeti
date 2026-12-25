@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric matrix quadratic forms
@@ -17,30 +20,30 @@ This file records the expansion of a symmetric matrix quadratic form along a lin
 first-order inequality at a minimizer on the standard simplex. It also expands the form when
 a single coordinate is updated, as used to complete squares in Gaussian conditional densities.
 
-For a symmetric matrix `M` over a field with `2 ≠ 0`, the quadratic function
-`q v = v ⬝ᵥ M *ᵥ v / 2 - b ⬝ᵥ v` satisfies
-`q v - q w = (v - w) ⬝ᵥ M *ᵥ (v - w) / 2` whenever `M *ᵥ w = b`.
-For real positive semidefinite `M`, its minimizers are exactly the solutions of `M *ᵥ u = b`.
-For symmetric `G` over a field with `2 ≠ 0`, the generalized Tikhonov functional
-`(y - A v) ⬝ᵥ G *ᵥ (y - A v) / 2 + v ⬝ᵥ D *ᵥ v / 2` has this shape with
-`M = D + Aᵀ G A` and `b = Aᵀ G y`, up to a constant.
+For a symmetric matrix $`M` over a field with $`2 \ne 0`, the quadratic function
+$`q(v) = v \cdot M v / 2 - b \cdot v` satisfies
+$`q(v) - q(w) = (v - w) \cdot M (v - w) / 2` whenever $`M w = b`.
+For real positive semidefinite $`M`, its minimizers are exactly the solutions of $`M u = b`.
+For symmetric $`G` over a field with $`2 \ne 0`, the generalized Tikhonov functional
+$`(y - A v) \cdot G (y - A v) / 2 + v \cdot D v / 2` has this shape with
+$`M = D + A^T G A` and $`b = A^T G y`, up to a constant.
 
 ## Main results
 
-* `Matrix.IsSymm.dotProduct_mulVec_div_two_sub_sub`: completing the square.
-* `Matrix.PosSemidef.forall_dotProduct_mulVec_div_two_sub_le_iff`: the minimizers of a positive
-  semidefinite quadratic function are the solutions of `M *ᵥ u = b`.
-* `Matrix.IsSymm.dotProduct_sub_mulVec_div_two_add`: the generalized Tikhonov functional as a
-  quadratic function.
+* {forward}`Matrix.IsSymm.dotProduct_mulVec_div_two_sub_sub`: completing the square.
+* {forward}`Matrix.PosSemidef.forall_dotProduct_mulVec_div_two_sub_le_iff`: the minimizers of a
+  positive semidefinite quadratic function are the solutions of $`M u = b`.
+* {forward}`Matrix.IsSymm.dotProduct_sub_mulVec_div_two_add`: the generalized Tikhonov functional as
+  a quadratic function.
 
-* `Matrix.IsSymm.update_sub_dotProduct_mulVec`: expands the quadratic form after replacing
+* {forward}`Matrix.IsSymm.update_sub_dotProduct_mulVec`: expands the quadratic form after replacing
   a single coordinate of a centred vector.
 
-* `Matrix.IsSymm.dotProduct_mulVec_add_smul`: over a commutative semiring, expands the quadratic
-  form of a symmetric matrix along a line.
-* `Matrix.IsSymm.mulVec_apply_le_of_isMinOn`: over a linearly ordered field, at a simplex
-  minimizer, a coordinate of `M y` in the support of `y` is no larger than any other coordinate
-  of `M y`.
+* {forward}`Matrix.IsSymm.dotProduct_mulVec_add_smul`: over a commutative semiring, expands the
+  quadratic form of a symmetric matrix along a line.
+* {forward}`Matrix.IsSymm.mulVec_apply_le_of_isMinOn`: over a linearly ordered field, at a simplex
+  minimizer, a coordinate of $`M y` in the support of $`y` is no larger than any other coordinate
+  of $`M y`.
 -/
 
 public section
@@ -51,7 +54,8 @@ open Finset
 
 variable {n R : Type*} [Fintype n]
 
-/-- The quadratic form of a symmetric matrix along the line through `y` in the direction `d`. -/
+/-- The quadratic form of a symmetric matrix along the line through {lean}`y` in the direction
+{lean}`d`. -/
 lemma dotProduct_mulVec_add_smul [CommSemiring R] {M : Matrix n n R} (hM : M.IsSymm)
     (y d : n → R) (t : R) :
     (y + t • d) ⬝ᵥ M *ᵥ (y + t • d) =
@@ -60,8 +64,8 @@ lemma dotProduct_mulVec_add_smul [CommSemiring R] {M : Matrix n n R} (hM : M.IsS
     dotProduct_smul, smul_eq_mul, hM.dotProduct_mulVec_comm (x := y) (y := d)]
   ring
 
-/-- At a minimizer `y` of the quadratic form of a symmetric matrix on the standard simplex, the
-entry `(M y)ᵢ` at a coordinate in the support of `y` is the smallest entry of `M y`. -/
+/-- At a minimizer {lean}`y` of the quadratic form of a symmetric matrix on the standard simplex,
+the entry $`(M y)_i` at a coordinate in the support of {lean}`y` is the smallest entry of $`M y`. -/
 lemma mulVec_apply_le_of_isMinOn [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     {M : Matrix n n R} (hM : M.IsSymm) {y : n → R} (hy : 0 ≤ y ∧ ∑ k, y k = 1)
     (hmin : IsMinOn (fun z ↦ z ⬝ᵥ M *ᵥ z) {z | 0 ≤ z ∧ ∑ k, z k = 1} y)
@@ -95,9 +99,9 @@ lemma mulVec_apply_le_of_isMinOn [Field R] [LinearOrder R] [IsStrictOrderedRing 
   have htc : t * (|c| + 1) ≤ -a := (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
   nlinarith [hkey t ht (min_le_left _ _), le_abs_self c]
 
-/-- The quadratic form `(x − μ)ᵀQ(x − μ)` along the fibre at site `i`: with `a` the centred
-configuration with `a i = 0` and `t = y − μ_i`, it is `aᵀQa + 2 t ∑_{j ≠ i} Q_{ij}(x_j − μ_j)
-+ Q_{ii} t²`. -/
+/-- The quadratic form $`(x - \mu)^TQ(x - \mu)` along the fibre at site {lean}`i`: with $`a` the
+centred configuration with $`a(i) = 0` and $`t = y - \mu_i`, it is
+$`a^T Q a + 2 t \sum_{j \ne i} Q_{ij}(x_j - \mu_j) + Q_{ii} t^2`. -/
 theorem update_sub_dotProduct_mulVec [CommRing R] [DecidableEq n]
     {Q : Matrix n n R} (hQ : Q.IsSymm) (μ x : n → R) (i : n) (y : R) :
     (Function.update x i y - μ) ⬝ᵥ Q *ᵥ (Function.update x i y - μ) =
@@ -126,9 +130,9 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Completing the square.** For a symmetric matrix `M` over a field with `2 ≠ 0`
-and `M *ᵥ w = b`, the quadratic function `q v = v ⬝ᵥ M *ᵥ v / 2 - b ⬝ᵥ v` satisfies
-`q v - q w = (v - w) ⬝ᵥ M *ᵥ (v - w) / 2`. -/
+/-- *Completing the square.* For a symmetric matrix {lean}`M` over a field with $`2 \ne 0`
+and {lean}`M *ᵥ w = b`, the quadratic function $`q(v) = v \cdot M v / 2 - b \cdot v` satisfies
+$`q(v) - q(w) = (v - w) \cdot M (v - w) / 2`. -/
 theorem IsSymm.dotProduct_mulVec_div_two_sub_sub {𝕜 : Type*} [Field 𝕜] [NeZero (2 : 𝕜)]
     {M : Matrix ι ι 𝕜}
     (hM : M.IsSymm) {b w : ι → 𝕜} (hw : M *ᵥ w = b) (v : ι → 𝕜) :
@@ -141,9 +145,9 @@ theorem IsSymm.dotProduct_mulVec_div_two_sub_sub {𝕜 : Type*} [Field 𝕜] [Ne
   field_simp
   ring
 
-/-- **The minimizers of a positive semidefinite quadratic function.** For a real positive
-semidefinite matrix `M`, the function `v ↦ v ⬝ᵥ M *ᵥ v / 2 - b ⬝ᵥ v` is minimal at `u` exactly
-when `M *ᵥ u = b`. -/
+/-- *The minimizers of a positive semidefinite quadratic function.* For a real positive semidefinite
+matrix {lean}`M`, the function {lean}`fun v ↦ v ⬝ᵥ M *ᵥ v / 2 - b ⬝ᵥ v` is minimal at {lean}`u`
+exactly when {lean}`M *ᵥ u = b`. -/
 theorem PosSemidef.forall_dotProduct_mulVec_div_two_sub_le_iff {M : Matrix ι ι ℝ}
     (hM : M.PosSemidef) (b u : ι → ℝ) :
     (∀ v, u ⬝ᵥ M *ᵥ u / 2 - b ⬝ᵥ u ≤ v ⬝ᵥ M *ᵥ v / 2 - b ⬝ᵥ v) ↔ M *ᵥ u = b := by
@@ -168,9 +172,10 @@ theorem PosSemidef.forall_dotProduct_mulVec_div_two_sub_le_iff {M : Matrix ι ι
     simp only [star_trivial] at hnn
     linarith
 
-/-- **The generalized Tikhonov functional as a quadratic function.** For a symmetric matrix `G`
-over a field with `2 ≠ 0`, `(y - A v) ⬝ G (y - A v) / 2 + v ⬝ D v / 2` is the quadratic function
-`v ⬝ (D + Aᵀ G A) v / 2 - (Aᵀ G y) ⬝ v` plus the constant `y ⬝ G y / 2`. -/
+/-- *The generalized Tikhonov functional as a quadratic function.* For a symmetric matrix {lean}`G`
+over a field with $`2 \ne 0`, {lean}`(y - A *ᵥ v) ⬝ᵥ G *ᵥ (y - A *ᵥ v) / 2 + v ⬝ᵥ D *ᵥ v / 2` is the
+quadratic function $`v \cdot (D + A^T G A) v / 2 - (A^T G y) \cdot v` plus the constant
+$`y \cdot G y / 2`. -/
 theorem IsSymm.dotProduct_sub_mulVec_div_two_add {κ 𝕜 : Type*} [Fintype κ] [Field 𝕜]
     [NeZero (2 : 𝕜)] {G : Matrix κ κ 𝕜} (hG : G.IsSymm) (A : Matrix κ ι 𝕜) (D : Matrix ι ι 𝕜)
     (y : κ → 𝕜) (v : ι → 𝕜) :

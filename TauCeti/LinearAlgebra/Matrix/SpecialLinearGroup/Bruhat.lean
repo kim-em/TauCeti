@@ -8,13 +8,16 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Borel
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unique Bruhat coordinates and fixed-point descent for `SL₂`
+# Unique Bruhat coordinates and fixed-point descent for $`\operatorname{SL}_2`
 
-The big cell of `SL₂(R)` has unique coordinates `u(x) S b`, where `u(x)` is upper
-unipotent, `S = !![0, -1; 1, 0]`, and `b` is upper triangular. These coordinates work over
-any commutative ring, with the big cell detected by an invertible lower-left entry. Moving the
+The big cell of $`\operatorname{SL}_2(R)` has unique coordinates $`u(x) S b`, where $`u(x)` is upper
+unipotent, {forward_lean}`S = !![0, -1; 1, 0]`, and $`b` is upper triangular. These coordinates work
+over any commutative ring, with the big cell detected by an invertible lower-left entry. Moving the
 Weyl representative to the right, a matrix is the product of an upper unipotent matrix and a lower
 triangular one exactly when its lower-right entry is a unit.
 
@@ -26,7 +29,7 @@ is essential to this descent.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11, Theorem 33, for descent by
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11, Theorem 33, for descent by
   uniqueness of Bruhat factors.
 -/
 
@@ -38,7 +41,7 @@ namespace TauCeti.SL2Borel
 
 variable {R A : Type*} [CommRing R] [CommRing A]
 
-/-- The normalized big-cell product `u(x) S b`, with left factor upper unipotent. -/
+/-- The normalized big-cell product $`u(x) S b`, with left factor upper unipotent. -/
 def bruhat (x : R) (b : SL2Borel R) : SL(2, R) :=
   (mk 1 x : SL(2, R)) * ((ModularGroup.S : SL(2, ℤ)) : SL(2, R)) * b
 
@@ -147,7 +150,7 @@ theorem existsUnique_bruhat (g : SL(2, R)) (hg : IsUnit (g 1 0)) :
   bruhat_injective.existsUnique_iff_exists.mpr ((exists_bruhat_iff g).mpr hg)
 
 /-- Entrywise coefficient mapping preserves normalized Bruhat coordinates; in particular, the
-chosen Weyl representative `S` is preserved. -/
+chosen Weyl representative $`S` is preserved. -/
 @[simp]
 theorem map_bruhat (φ : R →+* A) (x : R) (b : SL2Borel R) :
     Matrix.SpecialLinearGroup.map φ (bruhat x b) = bruhat (φ x) (map φ b) := by
@@ -172,8 +175,9 @@ theorem existsUnique_fixed_bruhat (φ : R →+* R) (g : SL(2, R))
     rw [← map_bruhat, hp, hfix]
   exact ⟨p, ⟨hf.1, hf.2, hp⟩, fun q hq => huniq q hq.2.2⟩
 
-/-- The two Bruhat cells descend to the fixed subgroup of `SL₂` over a field: a fixed matrix
-is either in the fixed Borel, or has unique fixed unipotent and Borel factors in the big cell. -/
+/-- The two Bruhat cells descend to the fixed subgroup of $`\operatorname{SL}_2` over a field: a
+fixed matrix is either in the fixed Borel, or has unique fixed unipotent and Borel factors in the
+big cell. -/
 theorem mem_or_existsUnique_fixed_bruhat {K : Type*} [Field K] (φ : K →+* K) (g : SL(2, K))
     (hfix : Matrix.SpecialLinearGroup.map φ g = g) :
     g ∈ SL2Borel K ∨ ∃! p : K × SL2Borel K,

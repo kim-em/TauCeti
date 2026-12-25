@@ -8,25 +8,29 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.LinearAlgebra.Matrix.Block.Kernel
 import Mathlib.LinearAlgebra.Dimension.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nullity theorem
 
-Let `M` on `m ⊕ n` by `p ⊕ q` and `N` on `p ⊕ q` by `m ⊕ n` be inverse to each other over a
-commutative domain, with the finite index types `m`, `n`, `p` and `q`. The kernel of the corner
-`M₁₂` of `M` (rows `m`, columns `q`) is linearly equivalent to the kernel of the complementary
-corner `N₁₂` of `N` (rows `p`, columns `n`) (`Matrix.kerToBlocks₁₂Equiv`). So the two corners
-have the same nullity.
+Let $`M` on $`m \oplus n` by $`p \oplus q` and $`N` on $`p \oplus q` by $`m \oplus n` be inverse to
+each other over a commutative domain, with the finite index types $`m`, $`n`, $`p` and $`q`. The
+kernel of the corner $`M_{12}` of $`M` (rows $`m`, columns $`q`) is linearly equivalent to the
+kernel of the complementary corner $`N_{12}` of $`N` (rows $`p`, columns $`n`)
+({name}`Matrix.kerToBlocks₁₂Equiv`). So the two corners have the same nullity.
 
 ## Main statements
 
-* `Matrix.rank_toBlocks₁₂_add_card`: the nullity theorem, `rank M₁₂ + |n| = rank N₁₂ + |q|`.
+* {forward}`Matrix.rank_toBlocks₁₂_add_card`: the nullity theorem,
+  $`\operatorname{rank} M_{12} + |n| = \operatorname{rank} N_{12} + |q|`.
 
 ## References
 
-* S. H. Kulkarni, *The null space theorem*, Linear Algebra Appl. 472 (2015), 97–105,
+* S. H. Kulkarni, _The null space theorem_, Linear Algebra Appl. 472 (2015), 97–105,
   Theorem 1.1.
-* G. Strang, T. Nguyen, *The interplay of ranks of submatrices*, SIAM Rev. 46 (2004), 637–646.
+* G. Strang, T. Nguyen, _The interplay of ranks of submatrices_, SIAM Rev. 46 (2004), 637–646.
 -/
 
 public section
@@ -38,10 +42,12 @@ namespace Matrix
 variable {m n p q R : Type*} [Fintype m] [Fintype n] [Fintype p] [Fintype q]
   [DecidableEq m] [DecidableEq n] [DecidableEq p] [DecidableEq q] [CommRing R] [IsDomain R]
 
-/-- **The nullity theorem.** Let `M` on `m ⊕ n` by `p ⊕ q` and `N` on `p ⊕ q` by `m ⊕ n` be
-inverse to each other over a commutative domain, with the finite index types `m`, `n`, `p` and
-`q`. Then the corner `M₁₂` (rows `m`, columns `q`) and the complementary corner `N₁₂` (rows `p`,
-columns `n`) have the same nullity: `rank M₁₂ + |n| = rank N₁₂ + |q|`. -/
+/-- *The nullity theorem.* Let {lean}`M` on $`m \oplus n` by $`p \oplus q` and {lean}`N` on
+$`p \oplus q` by $`m \oplus n` be inverse to each other over a commutative domain, with the finite
+index types {lean}`m`, {lean}`n`, {lean}`p` and {lean}`q`. Then the corner $`M_{12}` (rows
+{lean}`m`, columns {lean}`q`) and the complementary corner $`N_{12}` (rows {lean}`p`, columns
+{lean}`n`) have the same nullity:
+$`\operatorname{rank} M_{12} + |n| = \operatorname{rank} N_{12} + |q|`. -/
 theorem rank_toBlocks₁₂_add_card (M : Matrix (m ⊕ n) (p ⊕ q) R)
     {N : Matrix (p ⊕ q) (m ⊕ n) R} (hMN : M * N = 1) (hNM : N * M = 1) :
     M.toBlocks₁₂.rank + Fintype.card n = N.toBlocks₁₂.rank + Fintype.card q := by

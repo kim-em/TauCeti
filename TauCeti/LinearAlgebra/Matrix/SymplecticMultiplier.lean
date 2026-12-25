@@ -8,73 +8,94 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.SymplecticGroup
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices scaling the symplectic form: similitude factors and the rank-two determinant
 
-`Matrix.J l R` is the standard symplectic form on `l ⊕ l`, and `Matrix.symplecticGroup` collects
-the matrices preserving it, `Aᵀ * J * A = J`. This file records what happens one step out, when
-`A` merely *scales* the form. In every rank it collects the basic facts about the scaling factor
-(the similitude factor); in the rank-two case — `l` a singleton — the scaling factor is forced to
+For an index type $`l` and a commutative ring $`R`, {name}`Matrix.J` is the standard symplectic
+form $`J` on $`l \oplus l`, and {name}`Matrix.symplecticGroup` collects the matrices preserving it,
+$`A^{\mathsf T} J A = J`. This file records what happens one step out, when
+$`A` merely _scales_ the form. In every rank it collects the basic facts about the scaling factor
+(the similitude factor); in the rank-two case — $`l` a singleton — the scaling factor is forced to
 be the determinant.
 
-    Aᵀ * J l R * A = A.det • J l R,     and hence     Aᵀ * J l R * A = d • J l R ↔ A.det = d.
+$$`A^{\mathsf T} J_{l,R}\, A = \det(A) \bullet J_{l,R},
+\qquad\text{and hence}\qquad
+A^{\mathsf T} J_{l,R}\, A = d \bullet J_{l,R} \iff \det(A) = d.`
 
 The second form, read left to right, is the useful one. A pairing on a rank-two module known to
 scale by some quantity under a given endomorphism identifies that quantity as the determinant,
 without computing it — and, since only the one endomorphism appears, without any additivity in it.
 
-For larger `l` the corresponding conclusion is `A.det = d ^ Fintype.card l`. When `A` is
-invertible and `d` is a unit, it holds in every rank without any Pfaffian: this is
-`TauCeti.GSp.det_eq_multiplier_pow`, which factors a similitude through the Siegel cocharacter
-and Mathlib's `Matrix.SymplecticGroup.det_eq_one`. For arbitrary `A` and `d` the usual proof goes
-through the Pfaffian; there is none in this Mathlib, and the cheap determinant argument yields
-only `A.det ^ 2 = (d ^ Fintype.card l) ^ 2`, which is strictly weaker over a general commutative
-ring. This file proves the determinant identity for arbitrary `A` only in the rank-two case.
+For larger $`l` the corresponding conclusion is $`\det(A) = d^{\lvert l \rvert}`. When $`A` is
+invertible and $`d` is a unit, it holds in every rank without any Pfaffian: this is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.Basic")}`TauCeti.GSp.det_eq_multiplier_pow`,
+which factors a similitude through the Siegel cocharacter and Mathlib's
+{name}`SymplecticGroup.det_eq_one`. For arbitrary $`A` and $`d` the usual proof goes through the
+Pfaffian; there is none in this Mathlib, and the cheap determinant argument yields only
+$`\det(A)^2 = (d^{\lvert l \rvert})^2`, which is strictly weaker over a general commutative ring.
+This file proves the determinant identity for arbitrary $`A` only in the rank-two case.
 
-In every rank, the factor `c` in `M J Mᵀ = c • J` is unique when `l` is nonempty, multiplies
-under products, and for invertible `M` is also the factor in `Mᵀ J M = c • J`; the block-diagonal
-matrix `diag(1, c • 1)` scales `J` by `c`. These are the facts behind the multiplier of the
-symplectic similitude group.
+In every rank, the factor $`c` in $`M J M^{\mathsf T} = c \bullet J` is unique when $`l` is
+nonempty, multiplies under products, and for invertible $`M` is also the factor in
+$`M^{\mathsf T} J M = c \bullet J`; the block-diagonal matrix $`\operatorname{diag}(1, c \bullet 1)`
+scales $`J` by $`c`. These are the facts behind the multiplier of the symplectic similitude group.
 
 ## Main results
 
-* `Matrix.smul_J_injective` and `Matrix.eq_of_mul_J_mul_transpose_eq`: for nonempty `l`, the
-  factor by which a matrix scales `J` is unique.
-* `Matrix.mul_mul_J_mul_transpose_eq_mul_smul`: the scaling factors multiply under products.
-* `Matrix.mul_J_mul_transpose_eq_inv_smul_of_mul_eq_one`: a left inverse of a matrix scaling
-  `J` by a unit `c` scales `J` by `c⁻¹`.
-* `Matrix.map_mul_J_mul_transpose_map_eq_smul`: a ring morphism carries a matrix scaling `J` by
-  `c` to one scaling `J` by the image of `c`.
-* `Matrix.fromBlocks_one_smul_one_mul_J_mul_transpose`: `diag(1, c • 1)` scales `J` by `c`.
-* `Matrix.transpose_mul_J_mul_eq_smul_iff_toBlocks`: `Mᵀ J M = c • J` in terms of the blocks of
-  `M`.
-* `Matrix.transpose_mul_J_mul_of_mul_J_mul_transpose` and
-  `Matrix.GeneralLinearGroup.mul_J_mul_transpose_eq_smul_iff`: for an invertible matrix,
-  `M J Mᵀ = c • J` and `Mᵀ J M = c • J` are equivalent.
-* `Matrix.transpose_mul_J_mul_eq_det_smul`: `Aᵀ J A = det A • J`.
-* `Matrix.transpose_mul_J_mul_eq_smul_iff`: the multiplier is the determinant.
-* `Matrix.det_eq_of_symplectic_adjoint_of_mul_eq_smul_one`: the same, from an adjoint `B` with
-  `Aᵀ J = J B` and `B A = d • 1`.
-* `Matrix.mem_symplecticGroup_iff_det_eq_one`: in rank two the symplectic matrices are the
-  matrices of determinant one, `Sp(2, R) = SL(2, R)`.
+* {forward}`Matrix.smul_J_injective` and {forward}`Matrix.eq_of_mul_J_mul_transpose_eq`: for
+  nonempty $`l`, the factor by which a matrix scales $`J` is unique.
+* {forward}`Matrix.mul_mul_J_mul_transpose_eq_mul_smul`: the scaling factors multiply under
+  products.
+* {forward}`Matrix.mul_J_mul_transpose_eq_inv_smul_of_mul_eq_one`: a left inverse of a matrix
+  scaling $`J` by a unit $`c` scales $`J` by $`c^{-1}`.
+* {forward}`Matrix.map_mul_J_mul_transpose_map_eq_smul`: a ring morphism carries a matrix scaling
+  $`J` by $`c` to one scaling $`J` by the image of $`c`.
+* {forward}`Matrix.fromBlocks_one_smul_one_mul_J_mul_transpose`:
+  $`\operatorname{diag}(1, c \bullet 1)` scales $`J` by $`c`.
+* {forward}`Matrix.transpose_mul_J_mul_eq_smul_iff_toBlocks`: $`M^{\mathsf T} J M = c \bullet J`
+  in terms of the blocks of $`M`.
+* {forward}`Matrix.transpose_mul_J_mul_of_mul_J_mul_transpose` and
+  {forward}`Matrix.GeneralLinearGroup.mul_J_mul_transpose_eq_smul_iff`: for an invertible matrix,
+  $`M J M^{\mathsf T} = c \bullet J` and $`M^{\mathsf T} J M = c \bullet J` are equivalent.
+* {forward}`Matrix.transpose_mul_J_mul_eq_det_smul`: $`A^{\mathsf T} J A = \det(A) \bullet J`.
+* {forward}`Matrix.transpose_mul_J_mul_eq_smul_iff`: the multiplier is the determinant.
+* {forward}`Matrix.det_eq_of_symplectic_adjoint_of_mul_eq_smul_one`: the same, from an adjoint
+  $`B` with $`A^{\mathsf T} J = J B` and $`B A = d \bullet 1`.
+* {forward}`Matrix.mem_symplecticGroup_iff_det_eq_one`: in rank two the symplectic matrices are
+  the matrices of determinant one, $`\mathrm{Sp}(2, R) = \mathrm{SL}(2, R)`.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (Apache-2.0), revision `513e83879e2f`, file
-`HasseWeil/WeilPairing/PairingDet.lean`, theorems `transpose_mul_symJ_mul`,
-`det_eq_of_symplectic_adjoint` and `det_eq_of_symplectic_scaling`. The last is an implication in
-the source and is stated here as an equivalence, the converse being immediate.
+Ported from the AINTLIB [HasseWeil][HasseWeil] project (Apache-2.0), revision
+[513e83879e2f][AINTLIB-513e838], file [HasseWeil/WeilPairing/PairingDet.lean][PairingDet],
+theorems [transpose\_mul\_symJ\_mul][PairingDet-33],
+[det\_eq\_of\_symplectic\_adjoint][PairingDet-43] and
+[det\_eq\_of\_symplectic\_scaling][PairingDet-69]. The last is an implication in the source and is
+stated here as an equivalence, the converse being immediate.
 
-The source states them for a matrix of its own,
-`symJ : Matrix (Fin 2) (Fin 2) F := !![0, 1; -1, 0]`. That definition is **replaced** by Mathlib's
-canonical `Matrix.J`, which the statements here are about, so nothing standing for `symJ` is
-added. The two differ by a sign: `Matrix.J l R` is
-`fromBlocks 0 (-1) 1 0`, which in rank two reads `!![0, -1; 1, 0]`. The identities are insensitive
-to it, both sides being linear in the form.
+The source states them for a matrix of its own, [symJ][PairingDet-30], defined over a commutative
+ring $`F` as the $`2 \times 2` matrix $`\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}`. That
+definition is _replaced_ by Mathlib's canonical {name}`Matrix.J`, which the statements here are
+about, so nothing standing for the source's matrix is added. The two differ by a sign:
+{name}`Matrix.J` is the block matrix ({name}`Matrix.fromBlocks`)
+$`\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, which in rank two reads as the $`2 \times 2`
+matrix with these entries. The identities are insensitive to it, both sides being linear in the
+form.
 The source's elliptic-curve reading — the scaling being the Weil pairing's
-`e (A S) (A T) = e S T ^ deg A`, and the conclusion `det = deg` — is likewise not reproduced, no
-curve occurring in any statement here.
+$`e(A S, A T) = e(S, T)^{\deg A}`, and the conclusion $`\det = \deg` — is likewise not
+reproduced, no curve occurring in any statement here.
+
+[HasseWeil]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[PairingDet]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean
+[PairingDet-30]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean#L30
+[PairingDet-33]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean#L33
+[PairingDet-43]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean#L43
+[PairingDet-69]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean#L69
 -/
 
 public section
@@ -85,7 +106,7 @@ section Similitude
 
 variable {l R : Type*} [DecidableEq l] [CommRing R]
 
-/-- For nonempty `l`, the scalar multiples of `J` determine the scalar. -/
+/-- For nonempty {lean}`l`, the scalar multiples of {name}`J` determine the scalar. -/
 theorem smul_J_injective [Nonempty l] : Function.Injective fun c : R ↦ c • J l R := by
   intro c d h
   obtain ⟨i⟩ := ‹Nonempty l›
@@ -93,13 +114,13 @@ theorem smul_J_injective [Nonempty l] : Function.Injective fun c : R ↦ c • J
 
 variable [Fintype l]
 
-/-- **The similitude factor is unique**: two scalars by which a matrix scales `J` agree. -/
+/-- *The similitude factor is unique*: two scalars by which a matrix scales {name}`J` agree. -/
 theorem eq_of_mul_J_mul_transpose_eq [Nonempty l] {M : Matrix (l ⊕ l) (l ⊕ l) R} {c d : R}
     (hc : M * J l R * Mᵀ = c • J l R) (hd : M * J l R * Mᵀ = d • J l R) : c = d :=
   smul_J_injective (hc.symm.trans hd)
 
-/-- **Similitudes compose**: if `M` scales `J` by `a` and `N` scales `J` by `b`, then `M * N`
-scales `J` by `a * b`. -/
+/-- *Similitudes compose*: if {lean}`M` scales {name}`J` by {lean}`a` and {lean}`N` scales {name}`J`
+by {lean}`b`, then $`M \cdot N` scales {name}`J` by $`a \cdot b`. -/
 theorem mul_mul_J_mul_transpose_eq_mul_smul {M N : Matrix (l ⊕ l) (l ⊕ l) R} {a b : R}
     (hM : M * J l R * Mᵀ = a • J l R) (hN : N * J l R * Nᵀ = b • J l R) :
     M * N * J l R * (M * N)ᵀ = (a * b) • J l R := by
@@ -108,8 +129,8 @@ theorem mul_mul_J_mul_transpose_eq_mul_smul {M N : Matrix (l ⊕ l) (l ⊕ l) R}
     _ = (a * b) • J l R := by
         rw [hN, Matrix.mul_smul, Matrix.smul_mul, hM, smul_smul, mul_comm]
 
-/-- **Inverses of similitudes**: if `N` is a left inverse of `M` and `M` scales `J` by a unit `c`,
-then `N` scales `J` by `c⁻¹`. -/
+/-- *Inverses of similitudes*: if {lean}`N` is a left inverse of {lean}`M` and {lean}`M` scales
+{name}`J` by a unit {lean}`c`, then {lean}`N` scales {name}`J` by $`c^{-1}`. -/
 theorem mul_J_mul_transpose_eq_inv_smul_of_mul_eq_one {M N : Matrix (l ⊕ l) (l ⊕ l) R}
     (hNM : N * M = 1) {c : Rˣ} (h : M * J l R * Mᵀ = (c : R) • J l R) :
     N * J l R * Nᵀ = ((c⁻¹ : Rˣ) : R) • J l R := by
@@ -121,21 +142,22 @@ theorem mul_J_mul_transpose_eq_inv_smul_of_mul_eq_one {M N : Matrix (l ⊕ l) (l
     _ = ((c⁻¹ : Rˣ) : R) • J l R := by
         rw [hNM, Matrix.one_mul, transpose_one, Matrix.mul_one]
 
-/-- **Similitudes map to similitudes**: if `M` scales `J` by `c`, then its entrywise image under a
-ring morphism `f` scales `J` by `f c`. -/
+/-- *Similitudes map to similitudes*: if {lean}`M` scales {name}`J` by {lean}`c`, then its entrywise
+image under a ring morphism {lean}`f` scales {name}`J` by {lean}`f c`. -/
 theorem map_mul_J_mul_transpose_map_eq_smul {S : Type*} [CommRing S] (f : R →+* S)
     {M : Matrix (l ⊕ l) (l ⊕ l) R} {c : R} (h : M * J l R * Mᵀ = c • J l R) :
     M.map f * J l S * (M.map f)ᵀ = f c • J l S := by
   simpa [Matrix.map_mul, Matrix.transpose_map, Matrix.map_smul', map_J] using
     congrArg (Matrix.map · f) h
 
-/-- The block-diagonal matrix `diag(1, c • 1)` scales `J` by `c`. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(1, c \cdot 1)` scales {name}`J` by {lean}`c`. -/
 theorem fromBlocks_one_smul_one_mul_J_mul_transpose (c : R) :
     fromBlocks (1 : Matrix l l R) 0 0 (c • 1) * J l R *
         (fromBlocks (1 : Matrix l l R) 0 0 (c • 1))ᵀ = c • J l R := by
   simp [Matrix.J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_smul]
 
-/-- If `N` is a left inverse of `M` and `M J Mᵀ = c • J`, then also `Mᵀ J M = c • J`. -/
+/-- If {lean}`N` is a left inverse of {lean}`M` and $`M J M^T = c \cdot J`, then also
+$`M^T J M = c \cdot J`. -/
 theorem transpose_mul_J_mul_of_mul_J_mul_transpose {M N : Matrix (l ⊕ l) (l ⊕ l) R}
     (hNM : N * M = 1) {c : R} (h : M * J l R * Mᵀ = c • J l R) :
     Mᵀ * J l R * M = c • J l R := by
@@ -154,9 +176,11 @@ theorem transpose_mul_J_mul_of_mul_J_mul_transpose {M N : Matrix (l ⊕ l) (l �
     _ = c • J l R := by
         rw [J_squared, neg_neg, Matrix.mul_one, Matrix.mul_assoc, hNM, Matrix.mul_one]
 
-/-- **The block relations of a similitude.** A matrix `M = [[A, B], [C, D]]` satisfies
-`Mᵀ J M = c • J` exactly when `Aᵀ C = Cᵀ A`, `Bᵀ D = Dᵀ B` and `Aᵀ D - Cᵀ B = c • 1`. For `c = 1`
-this is `SymplecticGroup.mem_iff_toBlocks`. -/
+/-- *The block relations of a similitude.* A matrix $`M = [[A, B], [C, D]]` satisfies
+$`M^T J M = c \cdot J` exactly when $`A^T C = C^T A`, $`B^T D = D^T B` and
+$`A^T D - C^T B = c \cdot 1`. For $`c = 1` this is
+{name (scope := "TauCeti.LinearAlgebra.SymplecticGroup")}`Matrix.SymplecticGroup.mem_iff_toBlocks`.
+-/
 theorem transpose_mul_J_mul_eq_smul_iff_toBlocks {M : Matrix (l ⊕ l) (l ⊕ l) R} {c : R} :
     Mᵀ * J l R * M = c • J l R ↔
       M.toBlocks₁₁ᵀ * M.toBlocks₂₁ = M.toBlocks₂₁ᵀ * M.toBlocks₁₁ ∧
@@ -180,8 +204,8 @@ theorem transpose_mul_J_mul_eq_smul_iff_toBlocks {M : Matrix (l ⊕ l) (l ⊕ l)
   · rintro ⟨h₁, h₂, h₃⟩
     exact ⟨h₁.symm, h₃, by rw [h₃, transpose_smul, transpose_one], h₂.symm⟩
 
-/-- For an invertible matrix, `M J Mᵀ = c • J` and `Mᵀ J M = c • J` are equivalent, for every
-scalar `c`. -/
+/-- For an invertible matrix, $`M J M^T = c \cdot J` and $`M^T J M = c \cdot J` are equivalent, for
+every scalar {lean}`c`. -/
 theorem GeneralLinearGroup.mul_J_mul_transpose_eq_smul_iff (M : GL (l ⊕ l) R) (c : R) :
     (M : Matrix (l ⊕ l) (l ⊕ l) R) * J l R * (M : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ = c • J l R ↔
       (M : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ * J l R * (M : Matrix (l ⊕ l) (l ⊕ l) R) = c • J l R := by
@@ -196,30 +220,31 @@ end Similitude
 
 variable {l R : Type*} [DecidableEq l] [Fintype l] [Unique l] [CommRing R]
 
-/-- **A rank-two matrix scales the standard symplectic form by its determinant.** -/
+/-- *A rank-two matrix scales the standard symplectic form by its determinant.* -/
 @[simp]
 theorem transpose_mul_J_mul_eq_det_smul (A : Matrix (l ⊕ l) (l ⊕ l) R) :
     Aᵀ * J l R * A = A.det • J l R := by
   ext (i | i) (j | j) <;>
     simp [det_sum_unique A, J, Matrix.mul_apply, Unique.eq_default i, Unique.eq_default j] <;> ring
 
-/-- **The symplectic multiplier of a rank-two matrix is its determinant.** `A` scales the standard
-symplectic form by `d` exactly when `A.det = d`. Only `A` appears: no adjoint, and no additivity
-in `A`. -/
+/-- *The symplectic multiplier of a rank-two matrix is its determinant.* {lean}`A` scales the
+standard symplectic form by {lean}`d` exactly when {lean}`A.det = d`. Only {lean}`A` appears: no
+adjoint, and no additivity in {lean}`A`. -/
 theorem transpose_mul_J_mul_eq_smul_iff {A : Matrix (l ⊕ l) (l ⊕ l) R} {d : R} :
     Aᵀ * J l R * A = d • J l R ↔ A.det = d := by
   rw [transpose_mul_J_mul_eq_det_smul]
   refine ⟨fun h => ?_, by rintro rfl; rfl⟩
   simpa [J] using congrFun₂ h (Sum.inr default) (Sum.inl default)
 
-/-- **`Sp(2, R) = SL(2, R)`**: a rank-two matrix is symplectic exactly when its determinant is
-one. In higher rank only the forward implication holds (`SymplecticGroup.det_eq_one`). -/
+/-- *$`\operatorname{Sp}(2, R) = \operatorname{SL}(2, R)`*: a rank-two matrix is symplectic exactly
+when its determinant is one. In higher rank only the forward implication holds
+({name}`SymplecticGroup.det_eq_one`). -/
 theorem mem_symplecticGroup_iff_det_eq_one {A : Matrix (l ⊕ l) (l ⊕ l) R} :
     A ∈ symplecticGroup l R ↔ A.det = 1 := by
   rw [SymplecticGroup.mem_iff', ← transpose_mul_J_mul_eq_smul_iff, one_smul]
 
-/-- **The determinant from a symplectic adjoint.** If `B` is adjoint to `A` for the form, meaning
-`Aᵀ J = J B`, and `B A = d • 1`, then `det A = d`. -/
+/-- *The determinant from a symplectic adjoint.* If {lean}`B` is adjoint to {lean}`A` for the form,
+meaning $`A^T J = J B`, and $`B A = d \cdot 1`, then {lean}`det A = d`. -/
 theorem det_eq_of_symplectic_adjoint_of_mul_eq_smul_one {A B : Matrix (l ⊕ l) (l ⊕ l) R} {d : R}
     (hadj : Aᵀ * J l R = J l R * B) (hBA : B * A = d • (1 : Matrix (l ⊕ l) (l ⊕ l) R)) :
     A.det = d :=

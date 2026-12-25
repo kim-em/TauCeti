@@ -9,37 +9,44 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic rules for the quadratic form of a matrix
 
-Elementary rules for Mathlib's `Matrix.toQuadraticForm'` — evaluation, its behaviour under
+Elementary rules for Mathlib's {name}`Matrix.toQuadraticForm'` — evaluation, its behaviour under
 scaling, addition, negation, transposition and on diagonal matrices — together with the
 isometries of the attached forms induced by congruence, block diagonals and reindexing. They are
 kept apart from the signature theory so that consumers needing only these rules do not import it.
 
 ## Main definitions
 
-* `Matrix.isometryEquivCongr`: congruence by a matrix with unit determinant is an isometry.
-* `Matrix.isometryEquivFromBlocks`: a block-diagonal matrix gives the product of the forms.
-* `Matrix.isometryEquivReindex`: reindexing transports the coordinates of the form.
-* `Matrix.isometryEquivFromBlocksOfMulEq`: if `A` is symmetric and `A U = B`, the coordinate
-  change `(u, v) ↦ (u + U v, v)` is an isometry from the form of `[[A, B], [Bᵀ, D]]` onto the
-  product of the forms of `A` and of `D - Bᵀ U`.
+* {forward}`Matrix.isometryEquivCongr`: congruence by a matrix with unit determinant is an isometry.
+* {forward}`Matrix.isometryEquivFromBlocks`: a block-diagonal matrix gives the product of the forms.
+* {forward}`Matrix.isometryEquivReindex`: reindexing transports the coordinates of the form.
+* {forward}`Matrix.isometryEquivFromBlocksOfMulEq`: if $`A` is symmetric and $`A U = B`, the
+  coordinate change $`(u, v) \mapsto (u + U v, v)` is an isometry from the form of
+  $`[[A, B], [B^T, D]]` onto the product of the forms of $`A` and of $`D - B^T U`.
 
 ## Main results
 
-* `Matrix.toQuadraticForm'_apply`: the form evaluated at a vector is `x ⬝ᵥ A *ᵥ x`.
-* `Matrix.toQuadraticForm'_apply_eq_sum_sum`: the same as the double sum `∑ᵢⱼ Aᵢⱼ xᵢ xⱼ`.
-* `Matrix.toQuadraticForm'_smul`: scaling a matrix scales its quadratic form.
-* `Matrix.toQuadraticForm'_add`: the quadratic form is additive in the matrix.
-* `Matrix.toQuadraticForm'_transpose`: a matrix and its transpose carry the same form.
-* `Matrix.toQuadraticForm'_add_transpose`: the form of `A + Aᵀ` is twice the form of `A`.
-* `Matrix.toQuadraticForm'_single`: the form at a standard basis vector is the diagonal entry.
-* `Matrix.toQuadraticForm'_diagonal`: a diagonal matrix gives a weighted sum of squares.
-* `Matrix.isometryEquivCongr_apply`, `Matrix.isometryEquivFromBlocks_apply`,
-  `Matrix.isometryEquivFromBlocksOfMulEq_apply`,
-  `Matrix.isometryEquivFromBlocksOfMulEq_symm_apply`: the coordinate rules of these isometries.
+* {forward}`Matrix.toQuadraticForm'_apply`: the form evaluated at a vector is $`x \cdot (A x)`.
+* {forward}`Matrix.toQuadraticForm'_apply_eq_sum_sum`: the same as the double sum
+  $`\sum_{i,j} A_{ij} x_i x_j`.
+* {forward}`Matrix.toQuadraticForm'_smul`: scaling a matrix scales its quadratic form.
+* {forward}`Matrix.toQuadraticForm'_add`: the quadratic form is additive in the matrix.
+* {forward}`Matrix.toQuadraticForm'_transpose`: a matrix and its transpose carry the same form.
+* {forward}`Matrix.toQuadraticForm'_add_transpose`: the form of $`A + A^T` is twice the form of
+  $`A`.
+* {forward}`Matrix.toQuadraticForm'_single`: the form at a standard basis vector is the diagonal
+  entry.
+* {forward}`Matrix.toQuadraticForm'_diagonal`: a diagonal matrix gives a weighted sum of squares.
+* {forward}`Matrix.isometryEquivCongr_apply`, {forward}`Matrix.isometryEquivFromBlocks_apply`,
+  {forward}`Matrix.isometryEquivFromBlocksOfMulEq_apply`,
+  {forward}`Matrix.isometryEquivFromBlocksOfMulEq_symm_apply`: the coordinate rules of these
+  isometries.
 -/
 
 public section
@@ -57,7 +64,7 @@ theorem toQuadraticForm'_apply (A : Matrix ι ι R) (x : ι → R) :
   simp [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply']
 
 /-- The quadratic form attached to a matrix, evaluated at a vector, as the double sum
-`∑ᵢⱼ Aᵢⱼ xᵢ xⱼ`. -/
+$`\sum_{i,j} A_{ij} x_i x_j`. -/
 theorem toQuadraticForm'_apply_eq_sum_sum (A : Matrix ι ι R) (x : ι → R) :
     A.toQuadraticForm' x = ∑ i, ∑ j, A i j * (x i * x j) := by
   simp only [toQuadraticForm'_apply, dotProduct, mulVec, Finset.mul_sum]
@@ -82,12 +89,12 @@ theorem toQuadraticForm'_transpose (A : Matrix ι ι R) :
   ext x
   rw [toQuadraticForm'_apply, toQuadraticForm'_apply, dotProduct_transpose_mulVec]
 
-/-- The quadratic form of `A + Aᵀ` is twice the quadratic form of `A`. -/
+/-- The quadratic form of $`A + A^T` is twice the quadratic form of {lean}`A`. -/
 theorem toQuadraticForm'_add_transpose (A : Matrix ι ι R) :
     (A + Aᵀ).toQuadraticForm' = (2 : R) • A.toQuadraticForm' := by
   rw [toQuadraticForm'_add, toQuadraticForm'_transpose, two_smul]
 
-/-- The quadratic form of `-A` is the negative of the quadratic form of `A`. -/
+/-- The quadratic form of $`-A` is the negative of the quadratic form of {lean}`A`. -/
 @[simp]
 theorem toQuadraticForm'_neg (A : Matrix ι ι R) :
     (-A).toQuadraticForm' = -A.toQuadraticForm' := by
@@ -118,7 +125,7 @@ noncomputable def isometryEquivCongr {P : Matrix ι ι R} (hP : IsUnit P.det) (A
     simp [toQuadraticForm'_apply, toLin_eq_toLin', ← mulVec_mulVec, dotProduct_mulVec,
       mulVec_transpose]
 
-/-- The isometry `Matrix.isometryEquivCongr` sends `x` to `Pᵀ x`. -/
+/-- The isometry {name}`Matrix.isometryEquivCongr` sends {lean}`x` to $`P^T x`. -/
 @[simp]
 theorem isometryEquivCongr_apply {P : Matrix ι ι R} (hP : IsUnit P.det) (A : Matrix ι ι R)
     (x : ι → R) : isometryEquivCongr hP A x = Pᵀ *ᵥ x := by
@@ -137,7 +144,8 @@ def isometryEquivFromBlocks (A : Matrix ι ι R) (B : Matrix κ κ R) :
       ext <;> simp
     simp [toQuadraticForm'_apply, huv, fromBlocks_mulVec, sumElim_dotProduct_sumElim]
 
-/-- The isometry `Matrix.isometryEquivFromBlocks` sends `x` to `(x ∘ Sum.inl, x ∘ Sum.inr)`. -/
+/-- The isometry {name}`Matrix.isometryEquivFromBlocks` sends {lean}`x` to
+{lean}`(x ∘ Sum.inl, x ∘ Sum.inr)`. -/
 @[simp]
 theorem isometryEquivFromBlocks_apply (A : Matrix ι ι R) (B : Matrix κ κ R) (x : ι ⊕ κ → R) :
     isometryEquivFromBlocks A B x = (x ∘ Sum.inl, x ∘ Sum.inr) := by
@@ -157,9 +165,9 @@ section SchurComplement
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- If `A` is symmetric and `A U = B`, then the coordinate change `(u, v) ↦ (u + U v, v)` is an
-isometry from the quadratic form of `[[A, B], [Bᵀ, D]]` onto the product of the quadratic forms
-of `A` and of `D - Bᵀ U`. -/
+/-- If {lean}`A` is symmetric and $`A U = B`, then the coordinate change
+$`(u, v) \mapsto (u + U v, v)` is an isometry from the quadratic form of $`[[A, B], [B^T, D]]` onto
+the product of the quadratic forms of {lean}`A` and of $`D - B^T U`. -/
 noncomputable def isometryEquivFromBlocksOfMulEq (A : Matrix m m R) {B : Matrix m n R}
     (D : Matrix n n R) {U : Matrix m n R} (hA : Aᵀ = A) (hU : A * U = B) :
     (fromBlocks A B Bᵀ D).toQuadraticForm'.IsometryEquiv
@@ -168,7 +176,8 @@ noncomputable def isometryEquivFromBlocksOfMulEq (A : Matrix m m R) {B : Matrix 
     ((isometryEquivCongr (P := fromBlocks 1 0 Uᵀ 1) (by simp [det_fromBlocks_zero₁₂])
       (fromBlocks A 0 0 (D - Bᵀ * U))).trans (isometryEquivFromBlocks A (D - Bᵀ * U)))
 
-/-- The isometry `Matrix.isometryEquivFromBlocksOfMulEq` sends `x = (u, v)` to `(u + U v, v)`. -/
+/-- The isometry {name}`Matrix.isometryEquivFromBlocksOfMulEq` sends $`x = (u, v)` to
+$`(u + U v, v)`. -/
 @[simp]
 theorem isometryEquivFromBlocksOfMulEq_apply (A : Matrix m m R) {B : Matrix m n R}
     (D : Matrix n n R) {U : Matrix m n R} (hA : Aᵀ = A) (hU : A * U = B) (x : m ⊕ n → R) :
@@ -178,8 +187,8 @@ theorem isometryEquivFromBlocksOfMulEq_apply (A : Matrix m m R) {B : Matrix m n 
     IsometryEquiv.ofEq_apply, isometryEquivCongr_apply, isometryEquivFromBlocks_apply]
   ext i <;> simp [fromBlocks_transpose, fromBlocks_mulVec]
 
-/-- The inverse of `Matrix.isometryEquivFromBlocksOfMulEq` sends `(u, v)` to the vector with the
-blocks `u - U v` and `v`. -/
+/-- The inverse of {name}`Matrix.isometryEquivFromBlocksOfMulEq` sends $`(u, v)` to the vector with
+the blocks $`u - U v` and $`v`. -/
 @[simp]
 theorem isometryEquivFromBlocksOfMulEq_symm_apply (A : Matrix m m R) {B : Matrix m n R}
     (D : Matrix n n R) {U : Matrix m n R} (hA : Aᵀ = A) (hU : A * U = B)

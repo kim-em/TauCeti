@@ -16,21 +16,27 @@ import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Primitive
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transvection generation and the Iwasawa structure of a special unitary group
 
-For involutive `σ` on `K` and invertible `ε`-Hermitian `Q` with surjective `ε`-trace, nonzero
-skew-trace, nonempty `Matrix.isotropicPoints Q σ`, and either a `σ`-fixed scalar outside `{0, 1}`,
-`Fintype.card n ≤ 2`, or Witt index at least two, we prove `Matrix.elementaryUnitaryGroup_eq_top`
-and `Matrix.iSup_unitaryTransvectionSubgroup` and construct `Matrix.unitaryIwasawaStructure`.
+For involutive $`\sigma` on $`K` and invertible $`\varepsilon`-Hermitian $`Q` with surjective
+$`\varepsilon`-trace, nonzero skew-trace, a nonempty set {name}`Matrix.isotropicPoints` of
+isotropic points of $`Q`, and either a $`\sigma`-fixed scalar outside $`\{0, 1\}`,
+$`\operatorname{card}(n) \le 2`, or Witt index at least two, we prove
+{forward}`Matrix.elementaryUnitaryGroup_eq_top` and
+{forward}`Matrix.iSup_unitaryTransvectionSubgroup` and construct
+{forward}`Matrix.unitaryIwasawaStructure`.
 
 ## References
 
-* K. Iwasawa, *Über die Einfachheit der speziellen projektiven Gruppen*, Proc. Imp. Acad. Tokyo
-  **17** (1941), 57--59.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11 (§10.4, §11.4).
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
+* K. Iwasawa, _Über die Einfachheit der speziellen projektiven Gruppen_, Proc. Imp. Acad. Tokyo
+  *17* (1941), 57--59.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11 (§10.4, §11.4).
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
 -/
 
 public section
@@ -528,7 +534,7 @@ variable (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : 
     ∃ u w : n → K, u ≠ 0 ∧ w ∉ K ∙ u ∧ (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0 ∧
       (σ ∘ w) ⬝ᵥ (Q *ᵥ w) = 0 ∧ (σ ∘ u) ⬝ᵥ (Q *ᵥ w) = 0)
 include hσ hQ hdet htr hadm hgen in
-/-- **The elementary unitary group is the full special unitary group.** -/
+/-- *The elementary unitary group is the full special unitary group.* -/
 theorem elementaryUnitaryGroup_eq_top : Q.elementaryUnitaryGroup σ = ⊤ := by
   obtain ⟨e, f, he₀, -, he, hf, hef, hfe⟩ :=
     exists_comp_dotProduct_mulVec_eq_zero_and_eq_one_of_nonempty_isotropicPoints hσ hQ hdet htr
@@ -548,12 +554,12 @@ theorem elementaryUnitaryGroup_eq_top : Q.elementaryUnitaryGroup σ = ⊤ := by
         mulVec_smul, hr₂e], by rw [coe_mul_specialIsometryGroup_mulVec, hr₂f], by simp⟩ le_rfl)
 
 include hσ hQ hdet htr hadm hgen in
-/-- **Unitary transvections generate the special unitary group.** -/
+/-- *Unitary transvections generate the special unitary group.* -/
 theorem iSup_unitaryTransvectionSubgroup :
     ⨆ p : Q.isotropicPoints σ, Q.unitaryTransvectionSubgroup σ p = ⊤ :=
   elementaryUnitaryGroup_eq_iSup.symm.trans (elementaryUnitaryGroup_eq_top hσ hQ hdet htr hadm hgen)
 
-/-- **The Iwasawa structure of a special unitary group on its isotropic points.** -/
+/-- *The Iwasawa structure of a special unitary group on its isotropic points.* -/
 def unitaryIwasawaStructure :
     MulAction.IwasawaStructure (Q.specialIsometryGroup σ) (Q.isotropicPoints σ) where
   T := Q.unitaryTransvectionSubgroup σ
@@ -561,7 +567,8 @@ def unitaryIwasawaStructure :
   is_conj := unitaryTransvectionSubgroup_smul
   is_generator := iSup_unitaryTransvectionSubgroup hσ hQ hdet htr hadm hgen
 
-/-- The subgroups of `Matrix.unitaryIwasawaStructure` are `Matrix.unitaryTransvectionSubgroup`. -/
+/-- The subgroups of {name}`Matrix.unitaryIwasawaStructure` are
+{name}`Matrix.unitaryTransvectionSubgroup`. -/
 @[simp]
 theorem unitaryIwasawaStructure_T (p : Q.isotropicPoints σ) :
     (Q.unitaryIwasawaStructure hσ hQ hdet htr hadm hgen).T p = Q.unitaryTransvectionSubgroup σ p :=

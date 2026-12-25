@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one downdates of positive definite matrices
 
-For a real positive definite matrix `M`, the rank-one downdate `M - t v vᵀ` stays positive
-definite exactly when `t vᵀ M⁻¹ v < 1` (`Matrix.PosDef.sub_smul_vecMulVec_iff`). The proof of
-positivity is the Cauchy–Schwarz inequality `(vᵀ x)² ≤ (vᵀ M⁻¹ v)(xᵀ M x)` in the inner product
-defined by `M`; for the converse, the downdate is not positive on `M⁻¹ v`.
+For a real positive definite matrix $`M`, the rank-one downdate $`M - t v v^T` stays positive
+definite exactly when $`t v^T M^{-1} v < 1` ({forward}`Matrix.PosDef.sub_smul_vecMulVec_iff`). The
+proof of positivity is the Cauchy–Schwarz inequality $`(v^T x)^2 \le (v^T M^{-1} v)(x^T M x)` in the
+inner product defined by $`M`; for the converse, the downdate is not positive on $`M^{-1} v`.
 
 Together with the trace form of the Sherman–Morrison formula,
-`Matrix.trace_inv_sub_smul_vecMulVec`, this controls how the trace of the inverse of a positive
-definite matrix moves under a rank-one change, as in the barrier potential argument of Batson,
-Spielman and Srivastava.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic")}`Matrix.trace_inv_sub_smul_vecMulVec`,
+this controls how the trace of the inverse of a positive definite matrix moves under a rank-one
+change, as in the barrier potential argument of Batson, Spielman and Srivastava.
 
 ## References
 
-* J. Batson, D. A. Spielman, N. Srivastava, *Twice-Ramanujan sparsifiers*, SIAM J. Comput. 41
+* J. Batson, D. A. Spielman, N. Srivastava, _Twice-Ramanujan sparsifiers_, SIAM J. Comput. 41
   (2012), 1704–1721, proofs of Lemmas 3.3 and 3.4.
 -/
 
@@ -33,8 +36,8 @@ namespace Matrix.PosDef
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {M : Matrix n n ℝ}
 
-/-- **Rank-one downdates of a positive definite matrix.** For a real positive definite `M`, the
-matrix `M - t v vᵀ` is positive definite exactly when `t vᵀ M⁻¹ v < 1`. -/
+/-- *Rank-one downdates of a positive definite matrix.* For a real positive definite {lean}`M`, the
+matrix $`M - t v v^T` is positive definite exactly when $`t v^T M^{-1} v < 1`. -/
 theorem sub_smul_vecMulVec_iff (hM : M.PosDef) (t : ℝ) (v : n → ℝ) :
     (M - t • vecMulVec v v).PosDef ↔ t * (v ⬝ᵥ (M⁻¹ *ᵥ v)) < 1 := by
   have hMu : M * M⁻¹ = 1 := mul_nonsing_inv M ((isUnit_iff_isUnit_det M).mp hM.isUnit)

@@ -7,20 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational eigenspaces after scalar extension
 
-For a matrix `M` over a commutative `k`-algebra `Q`, `rationalEigenspace` consists of the vectors
-over `k` that become eigenvectors of `M` after scalar extension to `Q`: it is the preimage of the
-eigenspace `Module.End.eigenspace M.mulVecLin s` under `k^n → Q^n`. If `M` is diagonalized by an
-invertible matrix over `k`, these eigenspaces span `k^n`.
+For a matrix $`M` over a commutative $`k`-algebra $`Q`,
+{forward (full := Matrix.rationalEigenspace)}`rationalEigenspace` consists of the vectors over $`k`
+that become eigenvectors of $`M` after scalar extension to $`Q`: it is the preimage of the
+eigenspace $`\operatorname{eigenspace}(\operatorname{mulVecLin}(M), s)` under $`k^n \to Q^n`. If
+$`M` is diagonalized by an invertible matrix over $`k`, these eigenspaces span $`k^n`.
 
 ## Main declarations
 
-* `Matrix.rationalEigenspace`: the subspace of rational eigenvectors.
-* `Matrix.mem_rationalEigenspace`: its membership criterion after scalar extension.
-* `Matrix.iSup_rationalEigenspace_eq_top`: spanning under rational diagonalization.
+* {forward}`Matrix.rationalEigenspace`: the subspace of rational eigenvectors.
+* {forward}`Matrix.mem_rationalEigenspace`: its membership criterion after scalar extension.
+* {forward}`Matrix.iSup_rationalEigenspace_eq_top`: spanning under rational diagonalization.
 -/
 
 public section
@@ -33,8 +37,9 @@ section CommSemiring
 
 variable [CommSemiring k] [Algebra k Q]
 
-/-- The `k`-subspace of rational vectors which the matrix `M` over `Q` scales by `s`: the preimage
-of the `s`-eigenspace of `M` under scalar extension `k^n → Q^n`. -/
+/-- The {lean}`k`-subspace of rational vectors which the matrix {lean}`M` over {lean}`Q` scales by
+{lean}`s`: the preimage of the {lean}`s`-eigenspace of {lean}`M` under scalar extension
+$`k^n \to Q^n`. -/
 def rationalEigenspace {n : Type*} [Fintype n] (M : Matrix n n Q) (s : Q) :
     Submodule k (n → k) :=
   ((Module.End.eigenspace M.mulVecLin s).restrictScalars k).comap
@@ -52,8 +57,8 @@ end CommSemiring
 
 variable [CommRing k] [Algebra k Q]
 
-/-- If `P₀` diagonalizes `M` with eigenvalues in the image of `e`, the corresponding rational
-eigenspaces span because they contain the columns of `P₀`. -/
+/-- If {lean}`P₀` diagonalizes {lean}`M` with eigenvalues in the image of {lean}`e`, the
+corresponding rational eigenspaces span because they contain the columns of {lean}`P₀`. -/
 theorem iSup_rationalEigenspace_eq_top {n ι : Type*} [Fintype n] [DecidableEq n]
     {M : Matrix n n Q} {P₀ : Matrix n n k} (hP₀ : IsUnit P₀) (e : ι → Q) {t : n → ι}
     (h : M * P₀.map (algebraMap k Q) = P₀.map (algebraMap k Q) * diagonal fun i ↦ e (t i)) :

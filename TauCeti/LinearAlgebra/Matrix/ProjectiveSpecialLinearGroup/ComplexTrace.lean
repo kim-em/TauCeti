@@ -11,15 +11,17 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
+set_option doc.verso true
+
 /-!
 # Traces of torsion elements of the complex projective special linear group
 
-A lift of a nonidentity finite-order element of `PSL(2, ℂ)` has real trace strictly between
-`-2` and `2`. Its eigenvalues are reciprocal roots of unity. The endpoints would give a
-scalar or a parabolic element, and parabolic elements have infinite order.
+A lift of a nonidentity finite-order element of $`\operatorname{PSL}(2, \mathbb{C})` has real trace
+strictly between $`-2` and $`2`. Its eigenvalues are reciprocal roots of unity. The endpoints would
+give a scalar or a parabolic element, and parabolic elements have infinite order.
 
 For the classification of Möbius transformations by trace, see J. Elstrodt, F. Grunewald
-and J. Mennicke, *Groups Acting on Hyperbolic Space*, Chapter 1.
+and J. Mennicke, _Groups Acting on Hyperbolic Space_, Chapter 1.
 -/
 
 public section
@@ -28,8 +30,8 @@ open scoped MatrixGroups ComplexConjugate
 
 open Matrix Matrix.ProjectiveSpecialLinearGroup
 
-/-- The trace of either lift of a nonidentity torsion element of `PSL(2, ℂ)` lies in the
-open real interval `(-2, 2)`. -/
+/-- The trace of either lift of a nonidentity torsion element of
+$`\operatorname{PSL}(2, \mathbb{C})` lies in the open real interval $`(-2, 2)`. -/
 theorem IsOfFinOrder.trace_mem_image_ofReal_Ioo {A : SL(2, ℂ)}
     (hfin : IsOfFinOrder (A : PSL(2, ℂ))) (hne : (A : PSL(2, ℂ)) ≠ 1) :
     A.val.trace ∈ Complex.ofReal '' Set.Ioo (-2) 2 := by

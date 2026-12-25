@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Traces across a coordinate cut
 

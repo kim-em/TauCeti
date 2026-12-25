@@ -31,7 +31,7 @@ $`((g_1, g_2) \cdot f)(X) = f(g_1^{-1} \cdot X \cdot g_2)`.
 
 * {forward}`Matrix.mvPolynomialSubst` $`A` $`B`: the algebra endomorphism
   $`f \mapsto f(A \cdot X \cdot B)` of $`\operatorname{MvPolynomial}(m \times n, R)`.
-* `TauCeti.mvPolynomialMatrixRep R ι`: the representation of
+* {forward_lean}`TauCeti.mvPolynomialMatrixRep R ι`: the representation of
   $`\operatorname{GL} \iota R \times \operatorname{GL} \iota R` on
   $`\operatorname{MvPolynomial}(\iota \times \iota, R)` by
   $`(g_1, g_2) \cdot f = f(g_1^{-1} \cdot X \cdot g_2)`.

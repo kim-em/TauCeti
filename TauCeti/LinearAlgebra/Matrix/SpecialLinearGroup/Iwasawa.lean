@@ -7,48 +7,60 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Iwasawa
 public import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwasawa decomposition of `SL n ℝ`
+# The Iwasawa decomposition of $`\operatorname{SL} n \mathbb{R}`
 
-Every real matrix of determinant one factors uniquely as `g = k a u`, with `k` special orthogonal,
-`a` diagonal with positive diagonal entries and determinant one, and `u` upper unitriangular, and
-the three factors depend continuously on `g`. This is the Iwasawa decomposition `G = K A N` of the
-real Lie group `G = SL n ℝ`, with maximal compact subgroup `K = SO(n)`, `A` the positive
-diagonal matrices of determinant one, and `N` the upper unitriangular matrices.
+Every real matrix of determinant one factors uniquely as $`g = k a u`, with $`k` special orthogonal,
+$`a` diagonal with positive diagonal entries and determinant one, and $`u` upper unitriangular, and
+the three factors depend continuously on $`g`. This is the Iwasawa decomposition $`G = K A N` of the
+real Lie group $`G = \operatorname{SL} n \mathbb{R}`, with maximal compact subgroup
+$`K = \operatorname{SO}(n)`, $`A` the positive diagonal matrices of determinant one, and $`N` the
+upper unitriangular matrices.
 
-The three factors are the preimages under `Matrix.SpecialLinearGroup.toGL` of the three factors
-`unitarySubgroup (GL (Fin n) ℝ)`, `TauCeti.posDiagonalSubgroup (Fin n) ℝ` and
-`TauCeti.upperUnitriangularGroup (Fin n) ℝ` of the Iwasawa decomposition `TauCeti.iwasawaHomeomorph`
-of `GL n ℝ`; the first preimage is `SO(n)` by `TauCeti.toGL_mem_unitarySubgroup_iff`. The
-homeomorphism `TauCeti.iwasawaSLHomeomorph n : K × A × N ≃ₜ SL n ℝ` is given by multiplication, and
-its inverse is the restriction of the inverse for `GL n ℝ`
-(`TauCeti.iwasawaHomeomorph_symm_toGL`).
+The three factors are the preimages under {name}`Matrix.SpecialLinearGroup.toGL` of the three
+factors {forward_lean}`unitarySubgroup (GL (Fin n) ℝ)`,
+{forward_lean}`TauCeti.posDiagonalSubgroup (Fin n) ℝ` and
+{forward_lean}`TauCeti.upperUnitriangularGroup (Fin n) ℝ` of the Iwasawa decomposition
+{name}`TauCeti.iwasawaHomeomorph` of $`\operatorname{GL} n \mathbb{R}`; the first preimage is
+$`\operatorname{SO}(n)` by {name}`TauCeti.toGL_mem_unitarySubgroup_iff`. The homeomorphism
+{forward_lean}`TauCeti.iwasawaSLHomeomorph n` from $`K \times A \times N` to
+$`\operatorname{SL} n \mathbb{R}` is given by multiplication, and its inverse is the restriction of
+the inverse for $`\operatorname{GL} n \mathbb{R}`
+({forward}`TauCeti.iwasawaHomeomorph_symm_toGL`).
 
 ## The restriction
 
-Let `g = k a u` be the decomposition of `g` in `GL n ℝ`. The factor `u` has determinant one, `a`
-has positive determinant, and `k` has determinant `±1`, being orthogonal. So `det g = 1` forces
-`det k = det a = 1`: the three factors already lie in `SL n ℝ`, and the decomposition of `GL n ℝ`
-restricts to `SL n ℝ`. Continuity of the factors follows from continuity for `GL n ℝ`, because
-`SL n ℝ` carries the topology induced along `toGL` (`Matrix.SpecialLinearGroup.isEmbedding_toGL`).
+Let $`g = k a u` be the decomposition of $`g` in $`\operatorname{GL} n \mathbb{R}`. The factor $`u`
+has determinant one, $`a` has positive determinant, and $`k` has determinant $`\pm1`, being
+orthogonal. So $`\det g = 1` forces $`\det k = \det a = 1`: the three factors already lie in
+$`\operatorname{SL} n \mathbb{R}`, and the decomposition of $`\operatorname{GL} n \mathbb{R}`
+restricts to $`\operatorname{SL} n \mathbb{R}`. Continuity of the factors follows from continuity
+for $`\operatorname{GL} n \mathbb{R}`, because $`\operatorname{SL} n \mathbb{R}` carries the
+topology induced along {name (full := Matrix.SpecialLinearGroup.toGL)}`toGL`
+({name}`Matrix.SpecialLinearGroup.isEmbedding_toGL`).
 
 ## Main definitions
 
-* `TauCeti.iwasawaSLHomeomorph n`: the Iwasawa decomposition, the homeomorphism
-  `SO(n) × A × N ≃ₜ SL n ℝ` sending `(k, a, u)` to `k a u`.
+* {forward_lean}`TauCeti.iwasawaSLHomeomorph n`: the Iwasawa decomposition, the homeomorphism from
+  $`\operatorname{SO}(n) \times A \times N` to $`\operatorname{SL} n \mathbb{R}` sending
+  $`(k, a, u)` to $`k a u`.
 
 ## Main results
 
-* `TauCeti.iwasawaSLHomeomorph_apply`: the decomposition multiplies the three factors.
-* `TauCeti.iwasawaHomeomorph_symm_toGL`: the factors of a determinant-one matrix in `GL n ℝ` are
-  the images of its factors in `SL n ℝ`.
-* `Matrix.SpecialLinearGroup.existsUnique_iwasawa`: every real matrix of determinant one is
-  uniquely `k a u`.
+* {forward}`TauCeti.iwasawaSLHomeomorph_apply`: the decomposition multiplies the three factors.
+* {forward}`TauCeti.iwasawaHomeomorph_symm_toGL`: the factors of a determinant-one matrix in
+  $`\operatorname{GL} n \mathbb{R}` are the images of its factors in
+  $`\operatorname{SL} n \mathbb{R}`.
+* {forward}`Matrix.SpecialLinearGroup.existsUnique_iwasawa`: every real matrix of determinant one is
+  uniquely $`k a u`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Birkhäuser, 2002,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Birkhäuser, 2002,
   Section VI.4 (the Iwasawa decomposition).
 -/
 
@@ -62,8 +74,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- If `k a u` has determinant one, for `k` orthogonal, `a` positive diagonal and `u` upper
-unitriangular, then `k` and `a` have determinant one. -/
+/-- If $`k a u` has determinant one, for {lean}`k` orthogonal, {lean}`a` positive diagonal and
+{lean}`u` upper unitriangular, then {lean}`k` and {lean}`a` have determinant one. -/
 private theorem det_eq_one_of_det_mul_mul_eq_one {k a u : GL (Fin n) ℝ}
     (hk : k ∈ unitarySubgroup (GL (Fin n) ℝ)) (ha : a ∈ posDiagonalSubgroup (Fin n) ℝ)
     (hu : u ∈ upperUnitriangularGroup (Fin n) ℝ)
@@ -82,7 +94,7 @@ private theorem det_eq_one_of_det_mul_mul_eq_one {k a u : GL (Fin n) ℝ}
   · exact ⟨hk₁, by rwa [hk₁, one_mul] at h⟩
   · linarith
 
-/-- The Iwasawa factors in `GL n ℝ` of a matrix of determinant one. -/
+/-- The Iwasawa factors in $`\operatorname{GL} n \mathbb{R}` of a matrix of determinant one. -/
 private def slFactors (g : SpecialLinearGroup (Fin n) ℝ) :
     unitarySubgroup (GL (Fin n) ℝ) × posDiagonalSubgroup (Fin n) ℝ ×
       upperUnitriangularGroup (Fin n) ℝ :=
@@ -107,15 +119,15 @@ private theorem det_slFactors_unitriangular (g : SpecialLinearGroup (Fin n) ℝ)
     rw [GeneralLinearGroup.val_det_apply, Units.val_one,
       (UpperUnitriangularGroup.mem_iff.1 (slFactors g).2.2.property).det_eq_one]
 
-/-- The special orthogonal factor of the Iwasawa decomposition of `g`. -/
+/-- The special orthogonal factor of the Iwasawa decomposition of {lean}`g`. -/
 private def slOrthogonal (g : SpecialLinearGroup (Fin n) ℝ) : SpecialLinearGroup (Fin n) ℝ :=
   toGLKerEquiv.symm ⟨(slFactors g).1, (det_slFactors g).1⟩
 
-/-- The positive diagonal factor of the Iwasawa decomposition of `g`. -/
+/-- The positive diagonal factor of the Iwasawa decomposition of {lean}`g`. -/
 private def slDiagonal (g : SpecialLinearGroup (Fin n) ℝ) : SpecialLinearGroup (Fin n) ℝ :=
   toGLKerEquiv.symm ⟨(slFactors g).2.1, (det_slFactors g).2⟩
 
-/-- The upper unitriangular factor of the Iwasawa decomposition of `g`. -/
+/-- The upper unitriangular factor of the Iwasawa decomposition of {lean}`g`. -/
 private def slUnitriangular (g : SpecialLinearGroup (Fin n) ℝ) : SpecialLinearGroup (Fin n) ℝ :=
   toGLKerEquiv.symm ⟨(slFactors g).2.2, det_slFactors_unitriangular g⟩
 
@@ -131,8 +143,9 @@ private theorem toGL_slUnitriangular (g : SpecialLinearGroup (Fin n) ℝ) :
     toGL (slUnitriangular g) = (slFactors g).2.2 :=
   congrArg Subtype.val (toGLKerEquiv.apply_symm_apply _)
 
-/-- The Iwasawa factors in `GL n ℝ` of `k a u` are `k`, `a` and `u`, for `k`, `a`, `u` in the three
-factors of `SL n ℝ`. -/
+/-- The Iwasawa factors in $`\operatorname{GL} n \mathbb{R}` of $`k a u` are {lean}`k`, {lean}`a`
+and {lean}`u`, for {lean}`k`, {lean}`a`, {lean}`u` in the three factors of
+$`\operatorname{SL} n \mathbb{R}`. -/
 private theorem slFactors_mul_mul {k a u : SpecialLinearGroup (Fin n) ℝ}
     (hk : toGL k ∈ unitarySubgroup (GL (Fin n) ℝ)) (ha : toGL a ∈ posDiagonalSubgroup (Fin n) ℝ)
     (hu : toGL u ∈ upperUnitriangularGroup (Fin n) ℝ) :
@@ -142,10 +155,11 @@ private theorem slFactors_mul_mul {k a u : SpecialLinearGroup (Fin n) ℝ}
       MonoidHom.id_apply, map_mul]
 
 variable (n) in
-/-- **The Iwasawa decomposition of `SL n ℝ`.** Multiplication `(k, a, u) ↦ k a u` is a
-homeomorphism from the product of the special orthogonal group, the positive diagonal matrices of
-determinant one and the upper unitriangular matrices onto `SL n ℝ`. The three factors are the
-preimages under `toGL` of the three factors of the Iwasawa decomposition of `GL n ℝ`. -/
+/-- *The Iwasawa decomposition of $`\operatorname{SL} n \mathbb{R}`.* Multiplication
+$`(k, a, u) \mapsto k a u` is a homeomorphism from the product of the special orthogonal group, the
+positive diagonal matrices of determinant one and the upper unitriangular matrices onto
+$`\operatorname{SL} n \mathbb{R}`. The three factors are the preimages under {name}`toGL` of the
+three factors of the Iwasawa decomposition of $`\operatorname{GL} n \mathbb{R}`. -/
 def iwasawaSLHomeomorph :
     (unitarySubgroup (GL (Fin n) ℝ)).comap (toGL : SpecialLinearGroup (Fin n) ℝ →* _) ×
         (posDiagonalSubgroup (Fin n) ℝ).comap (toGL : SpecialLinearGroup (Fin n) ℝ →* _) ×
@@ -187,7 +201,7 @@ def iwasawaSLHomeomorph :
         continuous_subtypeVal.comp (continuous_snd.comp (continuous_snd.comp hF))
     exact (hK.subtype_mk _).prodMk ((hA.subtype_mk _).prodMk (hU.subtype_mk _))
 
-/-- The Iwasawa decomposition of `SL n ℝ` multiplies its three factors. -/
+/-- The Iwasawa decomposition of $`\operatorname{SL} n \mathbb{R}` multiplies its three factors. -/
 @[simp]
 theorem iwasawaSLHomeomorph_apply
     (x : (unitarySubgroup (GL (Fin n) ℝ)).comap (toGL : SpecialLinearGroup (Fin n) ℝ →* _) ×
@@ -196,8 +210,10 @@ theorem iwasawaSLHomeomorph_apply
     iwasawaSLHomeomorph n x = x.1 * x.2.1 * x.2.2 :=
   (rfl)
 
-/-- **The Iwasawa decomposition of `GL n ℝ` restricts to `SL n ℝ`**: the factors in `GL n ℝ` of a
-matrix of determinant one are the images under `toGL` of its factors in `SL n ℝ`. -/
+/-- *The Iwasawa decomposition of $`\operatorname{GL} n \mathbb{R}` restricts to
+$`\operatorname{SL} n \mathbb{R}`*: the factors in $`\operatorname{GL} n \mathbb{R}` of a matrix of
+determinant one are the images under {name}`toGL` of its factors in
+$`\operatorname{SL} n \mathbb{R}`. -/
 theorem iwasawaHomeomorph_symm_toGL (g : SpecialLinearGroup (Fin n) ℝ) :
     (iwasawaHomeomorph ℝ n).symm (toGL g) =
       (⟨toGL ((iwasawaSLHomeomorph n).symm g).1, ((iwasawaSLHomeomorph n).symm g).1.property⟩,
@@ -215,8 +231,8 @@ namespace Matrix.SpecialLinearGroup
 
 open TauCeti
 
-/-- **Every real matrix of determinant one is uniquely `k a u`**, with `k` special orthogonal, `a`
-diagonal with positive diagonal entries and `u` upper unitriangular, all three of determinant
+/-- *Every real matrix of determinant one is uniquely $`k a u`*, with $`k` special orthogonal, $`a`
+diagonal with positive diagonal entries and $`u` upper unitriangular, all three of determinant
 one. -/
 theorem existsUnique_iwasawa {n : ℕ} (g : SpecialLinearGroup (Fin n) ℝ) :
     ∃! x : (unitarySubgroup (GL (Fin n) ℝ)).comap (toGL : SpecialLinearGroup (Fin n) ℝ →* _) ×

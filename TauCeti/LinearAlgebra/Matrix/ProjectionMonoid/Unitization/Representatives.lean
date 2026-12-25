@@ -10,24 +10,28 @@ public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Representatives of nonunital K₀ with equal scalar parts
 
-Let `ε : A⁺ → R` be the augmentation of a star algebra over a commutative star ring.
-When projections over `R` cancel, `[p] - [q]` belongs to `K₀(A)` exactly when `ε(p) ∼ ε(q)`
-by `TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation`.
-For equivalent scalar parts,
-`Matrix.isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_star`
-gives a scalar unitary conjugating `p ⊕ 0` to a projection with scalar part `0 ⊕ ε(q)`.
+Let $`\varepsilon : A^+ \to R` be the augmentation of a star algebra over a commutative star ring.
+When projections over $`R` cancel, $`[p] - [q]` belongs to $`K_0(A)` exactly when
+$`\varepsilon(p) \sim \varepsilon(q)` by
+{name}`TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation`. For equivalent
+scalar parts,
+{name}`Matrix.isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_star` gives a
+scalar unitary conjugating $`p \oplus 0` to a projection with scalar part
+$`0 \oplus \varepsilon(q)`.
 
-Even without cancellation, `TauCeti.ProjectionKZero.exists_eq_sub_one` writes each class
-as `[p] - [1]`. By `TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_exists_one`, adjoining a
+Even without cancellation, {name}`TauCeti.ProjectionKZero.exists_eq_sub_one` writes each class
+as $`[p] - [1]`. By {name}`TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_exists_one`, adjoining a
 common identity block makes the scalar projections equivalent. Conjugation then gives
-`[e] - [0 ⊕ 1]` with `ε(e) = 0 ⊕ 1`, as needed for the trace pairing.
+$`[e] - [0 \oplus 1]` with $`\varepsilon(e) = 0 \oplus 1`, as needed for the trace pairing.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed. (1998), §§5.4–5.5.
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed. (1998), §§5.4–5.5.
 -/
 
 public section
@@ -58,7 +62,7 @@ private theorem isMurrayVonNeumannEquivalent_map_iff_exists_unitary_conj
   simp [Matrix.map_mul, Matrix.star_map, fromBlocks_map, hu]
 
 /-- When scalar projections cancel, a scalar unitary can make the scalar parts of
-`p ⊕ 0` and `0 ⊕ q` identical exactly when `[p] - [q]` belongs to `K₀(A)`. -/
+$`p \oplus 0` and $`0 \oplus q` identical exactly when $`[p] - [q]` belongs to $`K_0(A)`. -/
 theorem of_mk_sub_of_mk_mem_iff_exists_unitary_conj_scalar_parts_eq [DecidableEq m]
     [DecidableEq n] (hc : HasProjectionCancellation R) (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
@@ -74,7 +78,7 @@ theorem of_mk_sub_of_mk_mem_iff_exists_unitary_conj_scalar_parts_eq [DecidableEq
     isMurrayVonNeumannEquivalent_map_iff_exists_unitary_conj hp]
   simp [fromBlocks_map]
 
-/-- **Standard representatives for nonunital K₀.** Every class is a difference `[e] - [0 ⊕ 1]`
+/-- *Standard representatives for nonunital K₀.* Every class is a difference $`[e] - [0 \oplus 1]`
 with the second projection equal to the scalar part of the first. -/
 theorem exists_eq_sub_inl_fromBlocks_zero_one (x : UnitizationKZero R A) :
     ∃ (k l : ℕ) (e : Matrix (Fin k ⊕ Fin l) (Fin k ⊕ Fin l) (Unitization R A))

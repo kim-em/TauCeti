@@ -8,20 +8,23 @@ module
 public import Mathlib.RingTheory.IntegralDomain
 public import TauCeti.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite subgroups of `SO(2)` are cyclic
+# Finite subgroups of $`\operatorname{SO}(2)` are cyclic
 
-Over an integral domain `R` in which `2 ≠ 0`, the group `SO(2, R)` embeds into the units of the
-algebraic closure `L` of the fraction field of `R`: choosing a square root `i` of `-1` in `L`, the
-map `!![a, b; -b, a] ↦ a + i b` is `Matrix.SpecialOrthogonalGroup.finTwoMulEquivUnits` over `L`.
-Finite subgroups of the units of a field are cyclic, hence so is every finite group embedding into
-`SO(2, R)`.
+Over an integral domain $`R` in which $`2 \ne 0`, the group $`\operatorname{SO}(2, R)` embeds into
+the units of the algebraic closure $`L` of the fraction field of $`R`: choosing a square root $`i`
+of $`-1` in $`L`, the map $`\begin{pmatrix} a & b \\ -b & a \end{pmatrix} \mapsto a + i b` is
+{name}`Matrix.SpecialOrthogonalGroup.finTwoMulEquivUnits` over $`L`. Finite subgroups of the units
+of a field are cyclic, hence so is every finite group embedding into $`\operatorname{SO}(2, R)`.
 
 ## Main declarations
 
-* `TauCeti.Matrix.SpecialOrthogonalGroup.isCyclic_of_injective_specialOrthogonalGroup_fin_two`:
-  a finite group embedding into `SO(2, R)` is cyclic.
+* {forward}`TauCeti.Matrix.SpecialOrthogonalGroup.isCyclic_of_injective_specialOrthogonalGroup_fin_two`:
+  a finite group embedding into $`\operatorname{SO}(2, R)` is cyclic.
 -/
 
 public section
@@ -32,9 +35,10 @@ attribute [local instance] starRingOfComm
 
 variable {R : Type*} [CommRing R]
 
-/-- Over an integral domain in which `2 ≠ 0`, **a finite group embedding into `SO(2)` is
-cyclic**: `!![a, b; -b, a] ↦ a + i b` embeds `SO(2)` into the units of an algebraically closed
-field containing a square root `i` of `-1`. -/
+/-- Over an integral domain in which $`2 \ne 0`, *a finite group embedding into
+$`\operatorname{SO}(2)` is cyclic*: $`\begin{pmatrix} a & b \\ -b & a \end{pmatrix} \mapsto a + i b`
+embeds $`\operatorname{SO}(2)` into the units of an algebraically closed field containing a square
+root $`i` of $`-1`. -/
 theorem isCyclic_of_injective_specialOrthogonalGroup_fin_two [IsDomain R] [NeZero (2 : R)]
     {G : Type*} [Group G] [Finite G] (f : G →* _root_.Matrix.specialOrthogonalGroup (Fin 2) R)
     (hf : Function.Injective f) : IsCyclic G := by

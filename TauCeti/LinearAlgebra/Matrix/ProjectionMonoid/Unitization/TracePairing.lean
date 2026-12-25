@@ -7,28 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.TracePairing
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace pairings on the nonunital `K₀`-group, through the unitization
+# Trace pairings on the nonunital $`K_0`-group, through the unitization
 
-For a nonunital star algebra `A` over a commutative star ring `K`, a tracial `f : A →+ M` and an
-additive `g : K →+ M` on the scalars, `f⁺ (r, a) = g r + f a` is tracial on the forced
-unitization `A⁺ = Unitization K A` (`Unitization.traceExtension`). Restricting its trace
-pairing (`TauCeti.ProjectionKZero.tracePairing`) to `K₀(A) = ker (K₀(A⁺) → K₀(K))` gives
-the pairing of `f` with the nonunital `K₀`-group (`TauCeti.UnitizationKZero.tracePairing`), which
-does not depend on `g` (`TauCeti.UnitizationKZero.tracePairing_traceExtension`): the `g`-part of
-the pairing factors through `K₀(A⁺) → K₀(K)`
-(`TauCeti.ProjectionKZero.tracePairing_traceExtension_eq_add`), which vanishes on `K₀(A)`. For
-`τ⁺(a + λ) = τ(a) + λ` take `g = id`.
+For a nonunital star algebra $`A` over a commutative star ring $`K`, a tracial additive map $`f`
+from $`A` to $`M` and an additive map $`g` from $`K` to $`M` on the scalars,
+$`f^+ (r, a) = g r + f a` is tracial on the forced unitization $`A^+ =`
+{forward_lean}`Unitization K A`
+({name}`Unitization.traceExtension`). Restricting its trace pairing
+({name}`TauCeti.ProjectionKZero.tracePairing`) to $`K_0(A) = \ker (K_0(A^+) \to K_0(K))` gives the
+pairing of $`f` with the nonunital $`K_0`-group ({forward}`TauCeti.UnitizationKZero.tracePairing`),
+which does not depend on $`g` ({forward}`TauCeti.UnitizationKZero.tracePairing_traceExtension`): the
+$`g`-part of the pairing factors through $`K_0(A^+) \to K_0(K)`
+({forward}`TauCeti.ProjectionKZero.tracePairing_traceExtension_eq_add`), which vanishes on
+$`K_0(A)`. For $`\tau^+(a + \lambda) = \tau(a) + \lambda` take $`g = \operatorname{id}`.
 
-On a class `[e] − [p]` with `e` a projection over `A⁺` and `p` a projection over `K`, the pairing
-is `∑ i, f ((e i i).snd)` (`TauCeti.UnitizationKZero.tracePairing_of_mk_sub_inl_of_mk`); when `p`
-is the scalar part of `e`, this is the trace of `e − p`, whose entries lie in `A`. The pairing is
-natural for star homomorphisms (`TauCeti.UnitizationKZero.tracePairing_comp_map`).
+On a class $`[e] - [p]` with $`e` a projection over $`A^+` and $`p` a projection over $`K`, the
+pairing is $`\sum_i f(\operatorname{snd}(e_{i i}))`
+({forward}`TauCeti.UnitizationKZero.tracePairing_of_mk_sub_inl_of_mk`); when $`p` is the scalar part
+of $`e`, this is the trace of $`e - p`, whose entries lie in $`A`. The pairing is natural for star
+homomorphisms ({forward}`TauCeti.UnitizationKZero.tracePairing_comp_map`).
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §6.9.
 -/
 
@@ -47,9 +53,9 @@ variable {K A B M : Type*} [CommSemiring K] [StarRing K] [NonUnitalSemiring A] [
 
 namespace ProjectionKZero
 
-/-- **The scalar part of an extended trace pairing.** The trace pairing of
-`f⁺ (r, a) = g r + f a` on `K₀(A⁺)` is that of `(r, a) ↦ f a` plus the pairing of `g` on `K₀(K)`
-composed with the augmentation `K₀(A⁺) → K₀(K)`. -/
+/-- *The scalar part of an extended trace pairing.* The trace pairing of $`f^+ (r, a) = g r + f a`
+on $`K_0(A^+)` is that of $`(r, a) \mapsto f a` plus the pairing of {lean}`g` on $`K_0(K)` composed
+with the augmentation $`K_0(A^+) \to K_0(K)`. -/
 theorem tracePairing_traceExtension_eq_add (g : K →+ M) (f : A →+ M)
     (hf : ∀ a b, f (a * b) = f (b * a)) :
     tracePairing (Unitization.traceExtension g f) (Unitization.traceExtension_mul_comm g hf) =
@@ -66,16 +72,16 @@ end ProjectionKZero
 
 namespace UnitizationKZero
 
-/-- The **trace pairing of the nonunital `K₀`-group** `K₀(A) →+ M` of a tracial additive map
-`f : A →+ M`: the trace pairing of `f⁺ (r, a) = f a` on `K₀(A⁺)`, restricted to
-`K₀(A) = ker (K₀(A⁺) → K₀(K))`. Any other value on the scalars gives the same pairing
-(`TauCeti.UnitizationKZero.tracePairing_traceExtension`). -/
+/-- The *trace pairing of the nonunital $`K_0`-group* (an additive map from $`K_0(A)` to $`M`) of a
+tracial additive map {lean}`f : A →+ M`: the trace pairing of $`f^+ (r, a) = f a` on $`K_0(A^+)`,
+restricted to $`K_0(A) = \ker (K_0(A^+) \to K_0(K))`. Any other value on the scalars gives the same
+pairing ({forward}`TauCeti.UnitizationKZero.tracePairing_traceExtension`). -/
 def tracePairing (f : A →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) :
     UnitizationKZero K A →+ M :=
   (ProjectionKZero.tracePairing (Unitization.traceExtension 0 f)
     (Unitization.traceExtension_mul_comm 0 hf)).comp (UnitizationKZero K A).subtype
 
-/-- Unfolding `TauCeti.UnitizationKZero.tracePairing`. -/
+/-- Unfolding {name}`TauCeti.UnitizationKZero.tracePairing`. -/
 theorem tracePairing_apply (f : A →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
     (x : UnitizationKZero K A) :
     tracePairing f hf x =
@@ -83,15 +89,15 @@ theorem tracePairing_apply (f : A →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
         (Unitization.traceExtension_mul_comm 0 hf) (x : ProjectionKZero (_root_.Unitization K A)) :=
   (rfl)
 
-/-- The nonunital trace pairing depends only on the map `f`. -/
+/-- The nonunital trace pairing depends only on the map {lean}`f`. -/
 theorem tracePairing_congr {f f' : A →+ M} (h : f = f') (hf : ∀ a b, f (a * b) = f (b * a))
     (hf' : ∀ a b, f' (a * b) = f' (b * a)) :
     tracePairing (K := K) f hf = tracePairing f' hf' := by
   subst h
   rfl
 
-/-- **Independence of the scalar values.** For any `g : K →+ M`, the trace pairing of
-`f⁺ (r, a) = g r + f a` restricts on `K₀(A)` to the nonunital trace pairing of `f`. -/
+/-- *Independence of the scalar values.* For any {lean}`g : K →+ M`, the trace pairing of
+$`f^+ (r, a) = g r + f a` restricts on $`K_0(A)` to the nonunital trace pairing of {lean}`f`. -/
 theorem tracePairing_traceExtension (g : K →+ M) (f : A →+ M)
     (hf : ∀ a b, f (a * b) = f (b * a)) (x : UnitizationKZero K A) :
     ProjectionKZero.tracePairing (Unitization.traceExtension g f)
@@ -101,10 +107,11 @@ theorem tracePairing_traceExtension (g : K →+ M) (f : A →+ M)
     AddMonoidHom.comp_apply, (mem_iff _).1 x.property, _root_.map_zero, add_zero,
     tracePairing_apply]
 
-/-- **The pairing on a representative.** Let `e` be a projection over `A⁺` and `p` a projection
-over `K`. If `[e] − [p]` lies in `K₀(A)`, the trace pairing sends it to `∑ i, f ((e i i).snd)`.
-When `p` is the scalar part of `e` (`TauCeti.UnitizationKZero.of_mk_sub_inl_of_mk_mem`), this is
-the trace of `e − p`, whose entries lie in `A`. -/
+/-- *The pairing on a representative.* Let {lean}`e` be a projection over $`A^+` and {lean}`p` a
+projection over {lean}`K`. If $`[e] - [p]` lies in $`K_0(A)`, the trace pairing sends it to
+{lean}`∑ i, f ((e i i).snd)`. When {lean}`p` is the scalar part of {lean}`e`
+({name}`TauCeti.UnitizationKZero.of_mk_sub_inl_of_mk_mem`), this is the trace of $`e - p`, whose
+entries lie in {lean}`A`. -/
 theorem tracePairing_of_mk_sub_inl_of_mk (f : A →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
     {e : Matrix m m (_root_.Unitization K A)} (he : IsStarProjection e) {p : Matrix m m K}
     (hp : IsStarProjection p)
@@ -115,8 +122,9 @@ theorem tracePairing_of_mk_sub_inl_of_mk (f : A →+ M) (hf : ∀ a b, f (a * b)
     ProjectionKZero.tracePairing_of_mk, ProjectionKZero.tracePairing_of_mk]
   simp [_root_.Unitization.algebraMap_eq_inl]
 
-/-- **Naturality.** For a star homomorphism `φ : A → B` and a tracial `f : B →+ M`, the pairing of
-`f ∘ φ` is the pairing of `f` composed with `φ_* : K₀(A) → K₀(B)`. -/
+/-- *Naturality.* For a star homomorphism $`\varphi : A \to B` and a tracial {lean}`f : B →+ M`, the
+pairing of $`f \circ \varphi` is the pairing of {lean}`f` composed with
+$`\varphi_* : K_0(A) \to K_0(B)` ({lean}`map φ`). -/
 theorem tracePairing_comp_map (φ : A →⋆ₙₐ[K] B) (f : B →+ M)
     (hf : ∀ a b, f (a * b) = f (b * a)) :
     tracePairing (f.comp φ.toNonUnitalAlgHom.toAddMonoidHom)

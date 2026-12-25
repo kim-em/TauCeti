@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Analysis.Fourier.FiniteAbelian.ModuleDual
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Partial Fourier transform in a block of matrix columns
 
@@ -20,9 +22,12 @@ contragrediently on the Fourier rows. Nonzero transformed values retain left-inv
 of the fixed block if the original datum is supported on left-invertible matrices.
 
 At a diagonal corner of two theta-lift paths, the moving columns are those of the added line.
-This is the column transform in `New.Data.Corner.IsTurn.exists_isPathDatum`,
-in `grh/src/New/Determinant/AuxiliaryForms/Turns.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+This is the column transform in the source's lemma New.Data.Corner.IsTurn.exists\_isPathDatum,
+in [grh/src/New/Determinant/AuxiliaryForms/Turns.lean][Turns] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Turns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/Turns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,16 +43,16 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- The unnormalized Fourier transform in the second block of columns of a matrix datum,
-leaving the first block `x` fixed. The dual variable `z` pairs with the second block `v`
-by `trace (z * v)`. -/
+/-- The unnormalized Fourier transform in the second block of columns of a matrix datum, leaving the
+first block {lean}`x` fixed. The dual variable {lean}`z` pairs with the second block $`v` by
+{tactic}`trace (z * v)`. -/
 def columnFourier (ψ : AddChar R S) (f : Matrix b (a ⊕ t) R → S)
     (x : Matrix b a R) (z : Matrix t b R) : S :=
   ψ.fourierTransform (fun v ↦ f (fromCols x v))
     ((traceLinearMap t R R).comp (mulLeftLinearMap t R z))
 
-/-- The column transform is the finite Fourier transform of the datum on completions of `x`,
-evaluated at the trace functional associated to `z`. -/
+/-- The column transform is the finite Fourier transform of the datum on completions of {lean}`x`,
+evaluated at the trace functional associated to {lean}`z`. -/
 theorem columnFourier_def (ψ : AddChar R S) (f : Matrix b (a ⊕ t) R → S)
     (x : Matrix b a R) (z : Matrix t b R) :
     ψ.columnFourier f x z = ψ.fourierTransform (fun v ↦ f (fromCols x v))
@@ -104,8 +109,8 @@ theorem exists_mul_eq_one_of_columnFourier_ne_zero [DecidableEq a]
   exact ⟨L.toRows₁, hblock⟩
 
 /-- The partial Fourier transform transports a matrix covariance law through the added columns.
-The target basis change `u` acts on the Fourier rows by right multiplication; the source
-matrix `k` acts only on the retained columns. The scalar in the original law is unchanged. -/
+The target basis change {lean}`u` acts on the Fourier rows by right multiplication; the source
+matrix {lean}`k` acts only on the retained columns. The scalar in the original law is unchanged. -/
 theorem mul_columnFourier_eq_of_mul_fromBlocks [Fintype a]
     (ψ : AddChar R S) (u : (Matrix b b R)ˣ) (k : Matrix a a R) {c : S}
     {f g : Matrix b (a ⊕ t) R → S}

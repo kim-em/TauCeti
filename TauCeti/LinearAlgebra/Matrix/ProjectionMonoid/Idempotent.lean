@@ -7,22 +7,27 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Monoid
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From projections to idempotents
 
-A rectangular matrix `v` with `vᴴ * v = p` and `v * vᴴ = q` exhibits the matrix projections `p` and
-`q` as equivalent idempotents, through `x = vᴴ` and `y = v`
-(`Matrix.IsMurrayVonNeumannEquivalent.idempotentEquivalent`). So the class of a projection in the
-projection monoid `V(R)` determines its class in the idempotent monoid of `R`, which for a ring `R`
-is the monoid of isomorphism classes of finitely generated projective `R`-modules. This gives a
-monoid homomorphism `TauCeti.ProjectionMonoid.toIdempotentMonoid : V(R) →+ IdempotentMonoid R`,
-natural for star ring homomorphisms. Over a unital C⋆-algebra it is an isomorphism; see
-`TauCeti/Analysis/CStarAlgebra/Projection/ProjectiveModule.lean`.
+A rectangular matrix $`v` with $`v^{\mathsf{H}} v = p` and $`v v^{\mathsf{H}} = q` exhibits the
+matrix projections $`p` and $`q` as equivalent idempotents, through $`x = v^{\mathsf{H}}` and
+$`y = v` ({forward}`Matrix.IsMurrayVonNeumannEquivalent.idempotentEquivalent`). So the class of a
+projection in the projection monoid $`V(R)` determines its class in the idempotent monoid of $`R`,
+which for a ring $`R` is the monoid of isomorphism classes of finitely generated projective
+$`R`-modules. This gives a monoid homomorphism
+{forward}`TauCeti.ProjectionMonoid.toIdempotentMonoid` of type
+$`V(R) \to_{+} \operatorname{IdempotentMonoid}(R)`, natural for star ring homomorphisms. Over a
+unital C⋆-algebra it is an isomorphism; see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Projection.ProjectiveModule`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Propositions 4.6.2 and 4.6.4.
 -/
 
@@ -34,8 +39,8 @@ namespace Matrix
 
 variable {R m n : Type*} [Fintype m] [Fintype n] [NonUnitalSemiring R] [StarRing R]
 
-/-- **Murray–von Neumann equivalence implies algebraic equivalence.** If `v` implements `p ∼ q`,
-then `p = vᴴ * v` and `q = v * vᴴ` are equivalent idempotents. -/
+/-- *Murray–von Neumann equivalence implies algebraic equivalence.* If $`v` implements $`p \sim q`,
+then $`p = v^{\mathsf{H}} v` and $`q = v v^{\mathsf{H}}` are equivalent idempotents. -/
 theorem IsMurrayVonNeumannEquivalent.idempotentEquivalent {p : Matrix m m R} {q : Matrix n n R}
     (h : IsMurrayVonNeumannEquivalent p q) : IdempotentEquivalent p q := by
   obtain ⟨hp, hq, v, hvp, hvq⟩ := h
@@ -51,8 +56,8 @@ namespace ProjectionMonoid
 variable {R S : Type*} [NonUnitalSemiring R] [StarRing R] [NonUnitalSemiring S] [StarRing S]
   {m : Type*} [Fintype m]
 
-/-- The function `V(R) → IdempotentMonoid R` sending the class of a projection to its class as an
-idempotent. -/
+/-- The function $`V(R) \to \operatorname{IdempotentMonoid}(R)` sending the class of a projection to
+its class as an idempotent. -/
 private noncomputable def toIdempotentMonoidFun : ProjectionMonoid R → IdempotentMonoid R :=
   lift (fun p hp ↦ IdempotentMonoid.mk p hp.isIdempotentElem) fun _ _ h ↦
     IdempotentMonoid.mk_eq_mk h.idempotentEquivalent
@@ -63,8 +68,9 @@ private theorem toIdempotentMonoidFun_mk {p : Matrix m m R} (hp : IsStarProjecti
   exact IdempotentMonoid.mk_eq_mk
     (hp.isMurrayVonNeumannEquivalent_reindex _).symm.idempotentEquivalent
 
-/-- **Projections as idempotents.** The monoid homomorphism `V(R) →+ IdempotentMonoid R` sending
-the class of a matrix projection to its class as an idempotent matrix. -/
+/-- *Projections as idempotents.* The monoid homomorphism
+{lean}`ProjectionMonoid R →+ IdempotentMonoid R` sending the class of a matrix
+projection to its class as an idempotent matrix. -/
 noncomputable def toIdempotentMonoid : ProjectionMonoid R →+ IdempotentMonoid R where
   toFun := toIdempotentMonoidFun
   map_zero' := by
@@ -75,15 +81,15 @@ noncomputable def toIdempotentMonoid : ProjectionMonoid R →+ IdempotentMonoid 
     rw [← mk_fromBlocks, toIdempotentMonoidFun_mk, toIdempotentMonoidFun_mk,
       toIdempotentMonoidFun_mk, IdempotentMonoid.mk_add_mk]
 
-/-- `TauCeti.ProjectionMonoid.toIdempotentMonoid` sends the class of a projection to its class as
-an idempotent. -/
+/-- {name}`TauCeti.ProjectionMonoid.toIdempotentMonoid` sends the class of a projection to its class
+as an idempotent. -/
 @[simp]
 theorem toIdempotentMonoid_mk {p : Matrix m m R} (hp : IsStarProjection p) :
     toIdempotentMonoid (mk p hp) = IdempotentMonoid.mk p hp.isIdempotentElem :=
   toIdempotentMonoidFun_mk hp
 
-/-- An idempotent matrix `e` and a projection `p` with `e * p = p` and `p * e = e` have the same
-class as idempotents: `e = p * e` and `p = e * p`. -/
+/-- An idempotent matrix {lean}`e` and a projection {lean}`p` with $`e \cdot p = p` and
+$`p \cdot e = e` have the same class as idempotents: $`e = p \cdot e` and $`p = e \cdot p`. -/
 theorem toIdempotentMonoid_mk_eq_mk {e p : Matrix m m R} (he : IsIdempotentElem e)
     (hp : IsStarProjection p) (hep : e * p = p) (hpe : p * e = e) :
     toIdempotentMonoid (mk p hp) = IdempotentMonoid.mk e he := by
@@ -91,7 +97,7 @@ theorem toIdempotentMonoid_mk_eq_mk {e p : Matrix m m R} (he : IsIdempotentElem 
     idempotentEquivalent_iff_exists_mul_eq hp.isIdempotentElem he]
   exact ⟨e, p, hep, hpe⟩
 
-/-- **Naturality.** Passing from projections to idempotents commutes with the maps induced by a
+/-- *Naturality.* Passing from projections to idempotents commutes with the maps induced by a
 star ring homomorphism. -/
 @[simp]
 theorem map_toIdempotentMonoid (f : R →⋆ₙ+* S) (x : ProjectionMonoid R) :
@@ -100,7 +106,7 @@ theorem map_toIdempotentMonoid (f : R →⋆ₙ+* S) (x : ProjectionMonoid R) :
   induction x using ind with
   | mk _ p hp => simp [IdempotentMonoid.map_mk]
 
-/-- **Naturality**, as an equality of monoid homomorphisms. -/
+/-- *Naturality*, as an equality of monoid homomorphisms. -/
 theorem toIdempotentMonoid_comp_map (f : R →⋆ₙ+* S) :
     toIdempotentMonoid.comp (map f) =
       (IdempotentMonoid.map f.toNonUnitalRingHom).comp toIdempotentMonoid :=

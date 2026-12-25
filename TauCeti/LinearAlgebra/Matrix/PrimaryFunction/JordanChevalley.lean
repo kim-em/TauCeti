@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.JordanChevalley.Matrix
 public import TauCeti.LinearAlgebra.Matrix.PrimaryFunction.ScalarOn
 
+set_option doc.verso true
+
 /-!
 # Generalized-eigenspace evaluation and the multiplicative Jordan decomposition
 
 Over a perfect field, an invertible matrix and its semisimple part share the same maximal
-generalized eigenspaces (`Matrix.GeneralLinearGroup.maxGenEigenspace_semisimplePart`). Hence
-`Matrix.scalarOn` takes the same value on both.
+generalized eigenspaces ({name}`Matrix.GeneralLinearGroup.maxGenEigenspace_semisimplePart`). Hence
+{name}`Matrix.scalarOn` takes the same value on both.
 -/
 
 public section

@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Euclidean.Circle
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.Angle
 
+set_option doc.verso true
+
 /-!
 # Plane rotations in angular coordinates on the unit circle
 
-The homeomorphism `TauCeti.circleSphereHomeomorph` sends addition of the angle of a
+The homeomorphism {name}`TauCeti.circleSphereHomeomorph` sends addition of the angle of a
 rotation to its matrix action. This identifies the directions in the plane motion
 group's circle model with the unit vectors used in polar coordinates.
 -/

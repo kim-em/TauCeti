@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover.Reindex
 public import TauCeti.LinearAlgebra.Matrix.Reindex
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Orders of pinned relabellings of the ordered sign cover
 
 A permutation preserving a symmetric integral Gram matrix acts on its ordered sign
-cover by `Matrix.SignCover.reindex`. This is the lift preserving the simple lifts,
+cover by {name}`Matrix.SignCover.reindex`. This is the lift preserving the simple lifts,
 with the inversion signs built into its definition. Its powers are the pinned lifts
 of the corresponding permutation powers, and its order is exactly the order of the
 permutation. In particular no extra central sign appears after a full period.
@@ -23,7 +25,7 @@ can have different orders. No positive-definiteness or diagonal hypothesis is ne
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.8.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.8.
 -/
 
 public section

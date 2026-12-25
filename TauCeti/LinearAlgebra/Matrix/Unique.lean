@@ -7,22 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Star equivalence for `1 × 1` matrices
+# Star equivalence for $`1 \times 1` matrices
 
-For a singleton index type `m` (`[Unique m]`) and a non-unital, non-associative semiring `A`
-equipped with a `Star` operation, reading off the unique entry upgrades `Matrix.uniqueRingEquiv` to
-a `⋆`-ring equivalence `Matrix.uniqueStarRingEquiv : Matrix m m A ≃⋆+* A`.
+For a singleton index type $`m` ({forward_lean}`[Unique m]`) and a non-unital, non-associative
+semiring $`A` equipped with a {name}`Star` operation, reading off the unique entry upgrades
+{name}`Matrix.uniqueRingEquiv` to a $`\star`-ring equivalence
+{forward_lean}`Matrix.uniqueStarRingEquiv : Matrix m m A ≃⋆+* A`.
 
-The equivalence takes `[Fintype m]` as an explicit typeclass argument alongside `[Unique m]` so
-that the multiplication instance on `Matrix m m A` agrees definitionally with any ambient
-`Fintype m` instance (such as on `Fin 1`), while still synthesizing automatically from `[Unique m]`
-when no separate `Fintype m` is in scope.
+The equivalence takes {forward_lean}`[Fintype m]` as an explicit typeclass argument alongside
+{forward_lean}`[Unique m]` so that the multiplication instance on {forward_lean}`Matrix m m A`
+agrees definitionally with any ambient {forward_lean}`Fintype m` instance (such as on
+{lean}`Fin 1`), while still synthesizing automatically from {forward_lean}`[Unique m]` when no
+separate {forward_lean}`Fintype m` is in scope.
 
 ## Main definitions
 
-* `Matrix.uniqueStarRingEquiv`: the `⋆`-ring equivalence `Matrix m m A ≃⋆+* A` for `[Unique m]`.
+* {forward}`Matrix.uniqueStarRingEquiv`: the $`\star`-ring equivalence from
+  $`\operatorname{Matrix}(m, m, A)` to $`A` for {forward_lean}`[Unique m]`.
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace Matrix
 
 variable {m A : Type*} [Fintype m] [Unique m] [NonUnitalNonAssocSemiring A] [Star A]
 
-/-- `M₁(A)` and `A` are equivalent as `⋆`-rings by reading off the unique entry. -/
+/-- $`M_1(A)` and {lean}`A` are equivalent as $`\star`-rings by reading off the unique entry. -/
 def uniqueStarRingEquiv : Matrix m m A ≃⋆+* A where
   __ := uniqueAddEquiv
   map_mul' M N := by

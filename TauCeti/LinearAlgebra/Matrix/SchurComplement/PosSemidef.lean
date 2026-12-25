@@ -7,45 +7,53 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Albert's criterion and the shorted matrix
 
-Let `M = [[A, B], [Bᴴ, D]]` be a block matrix and `U` any matrix with `A U = B`. When `A` is
-Hermitian, the congruence by `[[1, U], [0, 1]]` carries the block-diagonal matrix
-`[[A, 0], [0, D - Bᴴ U]]` to `M`. Hence `M` is positive semidefinite exactly when `A` and
-`D - Bᴴ U` are; no block need be invertible.
+Let $`M = [[A, B], [B^{\mathsf{H}}, D]]` be a block matrix and $`U` any matrix with $`A U = B`. When
+$`A` is Hermitian, the congruence by $`[[1, U], [0, 1]]` carries the block-diagonal matrix
+$`[[A, 0], [0, D - B^{\mathsf{H}} U]]` to $`M`. Hence $`M` is positive semidefinite exactly when
+$`A` and $`D - B^{\mathsf{H}} U` are; no block need be invertible.
 
-A positive-semidefinite `M` always admits such a `U`: the kernel of `A` lies in the kernel of
-`Bᴴ`, so for every generalized inverse `G` of `A`, that is every `G` with `A G A = A`, the
-identity `A G B = B` holds and `U = G B` works. This gives **Albert's criterion**: `M` is positive
-semidefinite exactly when `A` is, `A G B = B`, and the generalized Schur complement
-`D - Bᴴ G B` is positive semidefinite. For a positive-definite `A` and `G = A⁻¹` this recovers
-Mathlib's `Matrix.PosSemidef.fromBlocks₁₁`. The criterion holds over every commutative
-star-ordered ring with a proper star, in particular over `ℝ` and `ℂ`.
+A positive-semidefinite $`M` always admits such a $`U`: the kernel of $`A` lies in the kernel of
+$`B^{\mathsf{H}}`, so for every generalized inverse $`G` of $`A`, that is every $`G` with
+$`A G A = A`, the identity $`A G B = B` holds and $`U = G B` works. This gives *Albert's criterion*:
+$`M` is positive semidefinite exactly when $`A` is, $`A G B = B`, and the generalized Schur
+complement $`D - B^{\mathsf{H}} G B` is positive semidefinite. For a positive-definite $`A` and
+$`G = A^{-1}` this recovers Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.PosDef")}`Matrix.PosSemidef.fromBlocks₁₁`. The
+criterion holds over every commutative star-ordered ring with a proper star, in particular over
+$`\mathbb{R}` and $`\mathbb{C}`.
 
-Over `ℝ` or `ℂ`, with the Loewner order, the matrices `X` for which `M - [[0, 0], [0, X]]` is
-positive semidefinite are exactly those below `D - Bᴴ U`. So the generalized Schur complement
-`D - Bᴴ G B` of a positive-semidefinite `M` is the greatest of them: the **shorted matrix** of
-`M` (Krein; Anderson and Trapp).
+Over $`\mathbb{R}` or $`\mathbb{C}`, with the Loewner order, the matrices $`X` for which
+$`M - [[0, 0], [0, X]]` is positive semidefinite are exactly those below $`D - B^{\mathsf{H}} U`. So
+the generalized Schur complement $`D - B^{\mathsf{H}} G B` of a positive-semidefinite $`M` is the
+greatest of them: the *shorted matrix* of $`M` (Krein; Anderson and Trapp).
 
 ## Main results
 
-* `Matrix.posSemidef_fromBlocks_iff_of_mul_eq`: if `A * U = B`, then `[[A, B], [Bᴴ, D]]` is
-  positive semidefinite exactly when `A` and `D - Bᴴ * U` are.
-* `Matrix.PosSemidef.mul_mul_eq_of_fromBlocks`: in a positive-semidefinite `[[A, B], [Bᴴ, D]]`,
-  every generalized inverse `G` of `A` satisfies `A * G * B = B`.
-* `Matrix.posSemidef_fromBlocks_iff`: **Albert's criterion** with a generalized inverse.
-* `Matrix.setOf_posSemidef_fromBlocks_sub_eq_Iic`: the matrices `X` with
-  `[[A, B], [Bᴴ, D]] - [[0, 0], [0, X]]` positive semidefinite form the Loewner interval below
-  `D - Bᴴ * U`.
-* `Matrix.PosSemidef.isGreatest_shorted`: the generalized Schur complement is the shorted matrix.
+* {forward}`Matrix.posSemidef_fromBlocks_iff_of_mul_eq`: if $`A \cdot U = B`, then
+  $`[[A, B], [B^{\mathsf{H}}, D]]` is positive semidefinite exactly when $`A` and
+  $`D - B^{\mathsf{H}} \cdot U` are.
+* {forward}`Matrix.PosSemidef.mul_mul_eq_of_fromBlocks`: in a positive-semidefinite
+  $`[[A, B], [B^{\mathsf{H}}, D]]`, every generalized inverse $`G` of $`A` satisfies
+  $`A \cdot G \cdot B = B`.
+* {forward}`Matrix.posSemidef_fromBlocks_iff`: *Albert's criterion* with a generalized inverse.
+* {forward}`Matrix.setOf_posSemidef_fromBlocks_sub_eq_Iic`: the matrices $`X` with
+  $`[[A, B], [B^{\mathsf{H}}, D]] - [[0, 0], [0, X]]` positive semidefinite form the Loewner
+  interval below $`D - B^{\mathsf{H}} \cdot U`.
+* {forward}`Matrix.PosSemidef.isGreatest_shorted`: the generalized Schur complement is the shorted
+  matrix.
 
 ## References
 
 * A. Albert, *Conditions for positive and nonnegative definiteness in terms of
   pseudoinverses*, SIAM J. Appl. Math. 17 (1969), 434–440.
-* W. N. Anderson, Jr. and G. E. Trapp, *Shorted operators. II*, SIAM J. Appl. Math. 28 (1975),
+* W. N. Anderson, Jr. and G. E. Trapp, _Shorted operators. II_, SIAM J. Appl. Math. 28 (1975),
   60–71.
 * J. Friedrich, M. Günther, L. Klotz, *A generalized Schur complement for non-negative
   operators on linear spaces*, arXiv:1708.01545 (2017), Theorem 6.1 and Corollary 6.3.
@@ -65,7 +73,7 @@ section Ring
 
 variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
 
-/-- `Matrix.posSemidef_fromBlocks_iff_of_mul_eq` for a finite trailing index type. -/
+/-- {forward}`Matrix.posSemidef_fromBlocks_iff_of_mul_eq` for a finite trailing index type. -/
 private theorem posSemidef_fromBlocks_iff_of_mul_eq_aux [Finite n] {A : Matrix m m R}
     {B : Matrix m n R} {D : Matrix n n R} {U : Matrix m n R} (hU : A * U = B) :
     (fromBlocks A B Bᴴ D).PosSemidef ↔ A.PosSemidef ∧ (D - Bᴴ * U).PosSemidef := by
@@ -92,9 +100,10 @@ private theorem posSemidef_fromBlocks_iff_of_mul_eq_aux [Finite n] {A : Matrix m
       posSemidef_fromBlocks_zero₁₂_zero₂₁_iff]
     exact ⟨hA, hS⟩
 
-/-- **Positive semidefiniteness through a generalized Schur complement.** If `A * U = B`, then
-the block matrix `[[A, B], [Bᴴ, D]]` is positive semidefinite exactly when `A` and
-`D - Bᴴ * U` are. No block need be invertible, and the trailing index type may be infinite. -/
+/-- *Positive semidefiniteness through a generalized Schur complement.* If $`A \cdot U = B`, then
+the block matrix $`[[A, B], [B^{\mathsf{H}}, D]]` is positive semidefinite exactly when {lean}`A`
+and {lean}`D - Bᴴ * U` are. No block need be invertible, and the trailing index type may be
+infinite. -/
 theorem posSemidef_fromBlocks_iff_of_mul_eq {A : Matrix m m R} {B : Matrix m n R}
     {D : Matrix n n R} {U : Matrix m n R} (hU : A * U = B) :
     (fromBlocks A B Bᴴ D).PosSemidef ↔ A.PosSemidef ∧ (D - Bᴴ * U).PosSemidef := by
@@ -119,9 +128,9 @@ section StarOrderedRing
 variable {R : Type*} [CommRing R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
   [IsProperStar R]
 
-/-- In a positive-semidefinite block matrix `[[A, B], [Bᴴ, D]]`, every generalized inverse `G`
-of `A`, that is every `G` with `A * G * A = A`, satisfies `A * G * B = B`: the range of `B` lies
-in the range of `A`. -/
+/-- In a positive-semidefinite block matrix $`[[A, B], [B^{\mathsf{H}}, D]]`, every generalized
+inverse {lean}`G` of {lean}`A`, that is every {lean}`G` with $`A \cdot G \cdot A = A`, satisfies
+$`A \cdot G \cdot B = B`: the range of {lean}`B` lies in the range of {lean}`A`. -/
 theorem PosSemidef.mul_mul_eq_of_fromBlocks {A G : Matrix m m R} {B : Matrix m n R}
     {D : Matrix n n R} (h : (fromBlocks A B Bᴴ D).PosSemidef) (hG : A * G * A = A) :
     A * G * B = B := by
@@ -141,10 +150,10 @@ theorem PosSemidef.mul_mul_eq_of_fromBlocks {A G : Matrix m m R} {B : Matrix m n
   rw [Matrix.mul_sub, Matrix.mul_one, sub_eq_zero, ← Matrix.mul_assoc] at hB
   simpa [conjTranspose_mul, hA, Matrix.mul_assoc] using (congrArg (·ᴴ) hB).symm
 
-/-- **Albert's criterion.** For any generalized inverse `G` of `A`, that is any `G` with
-`A * G * A = A`, the block matrix `[[A, B], [Bᴴ, D]]` is positive semidefinite exactly when `A` is,
-`A * G * B = B`, and the generalized Schur complement `D - Bᴴ * G * B` is positive
-semidefinite. -/
+/-- *Albert's criterion.* For any generalized inverse {lean}`G` of {lean}`A`, that is any {lean}`G`
+with $`A \cdot G \cdot A = A`, the block matrix $`[[A, B], [B^{\mathsf{H}}, D]]` is positive
+semidefinite exactly when {lean}`A` is, $`A \cdot G \cdot B = B`, and the generalized Schur
+complement {lean}`D - Bᴴ * G * B` is positive semidefinite. -/
 theorem posSemidef_fromBlocks_iff {A G : Matrix m m R} {B : Matrix m n R} {D : Matrix n n R}
     (hG : A * G * A = A) :
     (fromBlocks A B Bᴴ D).PosSemidef ↔
@@ -164,9 +173,9 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- If `A` is positive semidefinite and `A * U = B`, then the matrices `X` for which
-`[[A, B], [Bᴴ, D]] - [[0, 0], [0, X]]` is positive semidefinite are, in the Loewner order,
-exactly those below `D - Bᴴ * U`. -/
+/-- If {lean}`A` is positive semidefinite and $`A \cdot U = B`, then the matrices $`X` for which
+$`[[A, B], [B^{\mathsf{H}}, D]] - [[0, 0], [0, X]]` is positive semidefinite are, in the Loewner
+order, exactly those below {lean}`D - Bᴴ * U`. -/
 theorem setOf_posSemidef_fromBlocks_sub_eq_Iic {A : Matrix m m 𝕜} {B : Matrix m n 𝕜}
     {D : Matrix n n 𝕜} {U : Matrix m n 𝕜} (hA : A.PosSemidef) (hU : A * U = B) :
     {X : Matrix n n 𝕜 | (fromBlocks A B Bᴴ D - fromBlocks 0 0 0 X).PosSemidef} =
@@ -178,9 +187,9 @@ theorem setOf_posSemidef_fromBlocks_sub_eq_Iic {A : Matrix m m 𝕜} {B : Matrix
     sub_right_comm]
   exact and_iff_right hA
 
-/-- **The shorted matrix.** If `M = [[A, B], [Bᴴ, D]]` is positive semidefinite and
-`A * G * A = A`, then the generalized Schur complement `D - Bᴴ * G * B` is, in the Loewner order,
-the greatest `X` for which `M - [[0, 0], [0, X]]` is positive semidefinite. -/
+/-- *The shorted matrix.* If $`M = [[A, B], [B^{\mathsf{H}}, D]]` is positive semidefinite and
+$`A \cdot G \cdot A = A`, then the generalized Schur complement {lean}`D - Bᴴ * G * B` is, in the
+Loewner order, the greatest $`X` for which $`M - [[0, 0], [0, X]]` is positive semidefinite. -/
 theorem PosSemidef.isGreatest_shorted {A G : Matrix m m 𝕜} {B : Matrix m n 𝕜}
     {D : Matrix n n 𝕜} (h : (fromBlocks A B Bᴴ D).PosSemidef) (hG : A * G * A = A) :
     IsGreatest {X : Matrix n n 𝕜 | (fromBlocks A B Bᴴ D - fromBlocks 0 0 0 X).PosSemidef}

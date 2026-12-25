@@ -8,13 +8,15 @@ module
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
+set_option doc.verso true
+
 /-!
 # The Eilenberg swindle for projection classes
 
-Suppose an endomorphism `φ` of a star semiring decomposes as the orthogonal sum of the identity
-and another copy of `φ`, embedded by two isometries. Then `V(φ)(x)` absorbs `x` under addition
-for every projection class `x`. Thus the Grothendieck group vanishes even though the projection
-monoid need not be cancellative.
+Suppose an endomorphism $`\varphi` of a star semiring decomposes as the orthogonal sum of the
+identity and another copy of $`\varphi`, embedded by two isometries. Then $`V(\varphi)(x)` absorbs
+$`x` under addition for every projection class $`x`. Thus the Grothendieck group vanishes even
+though the projection monoid need not be cancellative.
 
 The motivating example is countable amplification of bounded operators, splitting off the
 first summand. This is the algebraic step of the shift argument in B. Blackadar, *K-Theory
@@ -29,8 +31,8 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] [StarRing R] {φ : R →⋆ₙ+* R} {s t : R}
 
-/-- If `φ` is the sum of the identity and itself in orthogonal isometric corners, then
-`V(φ)(x)` absorbs `x` for every matrix projection class. -/
+/-- If {lean}`φ` is the sum of the identity and itself in orthogonal isometric corners, then
+$`V(\varphi)(x)` absorbs {lean}`x` for every matrix projection class. -/
 theorem ProjectionMonoid.add_map_eq_of_isometries (hs : star s * s = 1)
     (ht : star t * t = 1) (hst : star s * t = 0)
     (hφ : ∀ a, φ a = s * a * star s + t * φ a * star t) (x : ProjectionMonoid R) :
@@ -54,8 +56,8 @@ theorem ProjectionMonoid.add_map_eq_of_isometries (hs : star s * s = 1)
       (w := fromCols S T) (by rw [hw, Matrix.one_mul])
     rwa [he] at h
 
-/-- **Eilenberg swindle.** A star semiring admitting an endomorphism that absorbs the
-identity in orthogonal isometric corners has trivial projection `K₀`. -/
+/-- *Eilenberg swindle.* A star semiring admitting an endomorphism that absorbs the
+identity in orthogonal isometric corners has trivial projection $`K_0`. -/
 theorem ProjectionKZero.subsingleton_of_isometries (hs : star s * s = 1)
     (ht : star t * t = 1) (hst : star s * t = 0)
     (hφ : ∀ a, φ a = s * a * star s + t * φ a * star t) :

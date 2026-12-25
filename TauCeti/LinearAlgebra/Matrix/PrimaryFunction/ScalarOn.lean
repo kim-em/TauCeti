@@ -18,49 +18,58 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Submodule.EqOn
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of functions on generalized eigenspaces of a matrix
 
-Given a square matrix `A : Matrix n n K` over a field `K` and a function `φ : K → R` valued in a
-commutative `K`-algebra `R`, `Matrix.scalarOn A φ` is the matrix over `R` acting on each
-generalized `μ`-eigenspace of `A` as scalar multiplication by `φ μ` whenever the generalized
-eigenspaces of `A` span `n → K` (for instance, when `K` is algebraically closed).
+Given a square matrix {forward_lean (ns := Matrix)}`(A : Matrix n n K)` over a field $`K` and a
+function $`\varphi : K \to R` valued in a commutative $`K`-algebra $`R`,
+$`\operatorname{scalarOn}(A, \varphi)` is the matrix over $`R` acting on each generalized
+$`\mu`-eigenspace of $`A` as scalar multiplication by $`\varphi \mu` whenever the generalized
+eigenspaces of $`A` span $`n \to K` (for instance, when $`K` is algebraically closed).
 
-This construction delegates the eigenspace projection decomposition to `Module.End.scalarOn`
-on `A.mulVecLin`, lifts each projection matrix into `Matrix n n R`, and weights it by `φ μ`;
-for `R = K` its linear map is `Module.End.scalarOn A.mulVecLin φ` (`Matrix.mulVecLin_scalarOn`).
-It is additive and multiplicative in `φ`. When the generalized eigenspaces of `A` span, it
-behaves as a unital algebra homomorphism from `K → R` to `Matrix n n R` (`Matrix.scalarOn_one`,
-`Matrix.scalarOn_mul`) and yields invertible matrices (`Matrix.scalarOnGL`) when `φ` takes unit
-values on the eigenvalues of `A`; otherwise it is `0`. It commutes with conjugation and
-transposition, acts blockwise on block-diagonal matrices whose blocks have spanning generalized
-eigenspaces, relates `A⁻¹.scalarOn φ` to `A.scalarOn (fun μ ↦ φ μ⁻¹)`, and describes how
-Kronecker products act on tensor products of (generalized) eigenvectors.
+This construction delegates the eigenspace projection decomposition to {name}`Module.End.scalarOn`
+on {name}`Matrix.mulVecLin` of $`A`, lifts each projection matrix into {forward_lean}`Matrix n n R`,
+and weights it by $`\varphi \mu`; for $`R = K` its linear map is {name}`Module.End.scalarOn` applied
+to {name}`Matrix.mulVecLin` of $`A` and to $`\varphi` ({forward}`Matrix.mulVecLin_scalarOn`).
+It is additive and multiplicative in $`\varphi`. When the generalized eigenspaces of $`A` span,
+it behaves as a unital algebra homomorphism from $`K \to R` to
+{forward_lean}`Matrix n n R` ({forward}`Matrix.scalarOn_one`, {forward}`Matrix.scalarOn_mul`) and
+yields invertible matrices ({forward}`Matrix.scalarOnGL`) when $`\varphi` takes unit values on the
+eigenvalues of $`A`; otherwise it is $`0`. It commutes with conjugation and transposition, acts
+blockwise on block-diagonal matrices whose blocks have spanning generalized eigenspaces, relates
+$`\operatorname{scalarOn}(A^{-1}, \varphi)` to
+$`\operatorname{scalarOn}(A, \mu \mapsto \varphi(\mu^{-1}))`, and describes how Kronecker products
+act on tensor products of (generalized) eigenvectors.
 
 ## Main definitions
 
-* `Matrix.scalarOn`: the matrix over `R` acting on each generalized `μ`-eigenspace of `A` by
-  `φ μ`.
-* `Matrix.scalarOnGL`: the general linear group element attached to `Matrix.scalarOn` when the
-  generalized eigenspaces of `A` span and `φ` is unit-valued on the eigenvalues of `A`.
+* {forward}`Matrix.scalarOn`: the matrix over $`R` acting on each generalized $`\mu`-eigenspace of
+  $`A` by $`\varphi \mu`.
+* {forward}`Matrix.scalarOnGL`: the general linear group element attached to
+  {forward}`Matrix.scalarOn` when the generalized eigenspaces of $`A` span and $`\varphi` is
+  unit-valued on the eigenvalues of $`A`.
 
 ## Main results
 
-* `Matrix.scalarOn_mulVec_of_mem_maxGenEigenspace`, `Matrix.eq_scalarOn_iff`: characteristic
-  action on generalized eigenspaces and uniqueness.
-* `Matrix.mulVecLin_scalarOn`: comparison with `Module.End.scalarOn` for `R = K`.
-* `Matrix.scalarOn_one`, `Matrix.scalarOn_mul`, `Matrix.scalarOn_algebraMap_of_isSemisimple`,
-  `Matrix.map_scalarOn`: algebraic and functorial laws.
-* `Matrix.scalarOn_eq_zero`: `Matrix.scalarOn` vanishes when the generalized eigenspaces do not
-  span.
-* `Matrix.mul_scalarOn_of_mul_eq`, `Matrix.scalarOn_conj`, `Matrix.commute_map_scalarOn`:
-  intertwining, conjugation, and commutation.
-* `Matrix.scalarOn_fromBlocks`, `Matrix.scalarOn_diagonal`, `Matrix.scalarOn_scalar`,
-  `Matrix.transpose_scalarOn`, `Matrix.GeneralLinearGroup.scalarOn_inv`:
-  compatibility with block-diagonal, diagonal, scalar matrices, transposition, and the inverse
-  of an invertible matrix.
-* `Matrix.kronecker_scalarOn_mulVec`, `Matrix.scalarOn_kronecker_mulVec`:
+* {forward}`Matrix.scalarOn_mulVec_of_mem_maxGenEigenspace`, {forward}`Matrix.eq_scalarOn_iff`:
+  characteristic action on generalized eigenspaces and uniqueness.
+* {forward}`Matrix.mulVecLin_scalarOn`: comparison with {name}`Module.End.scalarOn` for $`R = K`.
+* {forward}`Matrix.scalarOn_one`, {forward}`Matrix.scalarOn_mul`,
+  {forward}`Matrix.scalarOn_algebraMap_of_isSemisimple`, {forward}`Matrix.map_scalarOn`: algebraic
+  and functorial laws.
+* {forward}`Matrix.scalarOn_eq_zero`: {forward}`Matrix.scalarOn` vanishes when the generalized
+  eigenspaces do not span.
+* {forward}`Matrix.mul_scalarOn_of_mul_eq`, {forward}`Matrix.scalarOn_conj`,
+  {forward}`Matrix.commute_map_scalarOn`: intertwining, conjugation, and commutation.
+* {forward}`Matrix.scalarOn_fromBlocks`, {forward}`Matrix.scalarOn_diagonal`,
+  {forward}`Matrix.scalarOn_scalar`, {forward}`Matrix.transpose_scalarOn`,
+  {forward}`Matrix.GeneralLinearGroup.scalarOn_inv`: compatibility with block-diagonal, diagonal,
+  scalar matrices, transposition, and the inverse of an invertible matrix.
+* {forward}`Matrix.kronecker_scalarOn_mulVec`, {forward}`Matrix.scalarOn_kronecker_mulVec`:
   action of Kronecker products on tensor products of (generalized) eigenvectors.
 -/
 
@@ -78,17 +87,18 @@ variable {K R S : Type*} [Field K] [CommSemiring R] [Algebra K R] [CommSemiring 
 section Definition
 
 open scoped Classical in
-/-- Given `A : Matrix n n K` and `φ : K → R` with `R` a commutative `K`-algebra, the matrix
-over `R` acting on each generalized `μ`-eigenspace of `A` as scalar multiplication by `φ μ`,
-when the generalized eigenspaces of `A` span `n → K`. If they do not span, `A.scalarOn φ = 0`
-(`Matrix.scalarOn_eq_zero`). -/
+/-- Given {lean}`A : Matrix n n K` and $`\varphi : K \to R` with {lean}`R` a commutative
+{lean}`K`-algebra, the matrix over {lean}`R` acting on each generalized $`\mu`-eigenspace of
+{lean}`A` as scalar multiplication by $`\varphi \mu`, when the generalized eigenspaces of {lean}`A`
+span $`n \to K`. If they do not span, {lean}`A.scalarOn φ = 0` ({forward}`Matrix.scalarOn_eq_zero`).
+-/
 noncomputable def scalarOn (A : Matrix n n K) (φ : K → R) : Matrix n n R :=
   ∑ α ∈ (minpoly K A).roots.toFinset,
     φ α • (LinearMap.toMatrix' (Module.End.scalarOn A.mulVecLin (Pi.single α 1))).map
       (algebraMap K R)
 
 open scoped Classical in
-/-- The defining formula for `Matrix.scalarOn`. -/
+/-- The defining formula for {name}`Matrix.scalarOn`. -/
 theorem scalarOn_def (A : Matrix n n K) (φ : K → R) :
     A.scalarOn φ =
       ∑ α ∈ (minpoly K A).roots.toFinset,
@@ -96,8 +106,8 @@ theorem scalarOn_def (A : Matrix n n K) (φ : K → R) :
           (algebraMap K R) :=
   (rfl)
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn φ` acts on a generalized
-`μ`-eigenvector of `A` as scalar multiplication by `φ μ`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn φ` acts on a generalized
+{lean}`μ`-eigenvector of {lean}`A` as scalar multiplication by {lean}`φ μ`. -/
 theorem scalarOn_mulVec_of_mem_maxGenEigenspace {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (φ : K → R) {μ : K} {v : n → K}
     (hv : v ∈ maxGenEigenspace A.mulVecLin μ) :
@@ -119,8 +129,8 @@ theorem scalarOn_mulVec_of_mem_maxGenEigenspace {A : Matrix n n K}
   rw [scalarOn_def, sum_mulVec]
   simp only [smul_mulVec, hterm, smul_ite, smul_zero, Finset.sum_ite_eq', hμ, ↓reduceIte]
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn φ` acts on an eigenvector `v` of
-`A` with eigenvalue `μ` as scalar multiplication by `φ μ`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn φ` acts on an eigenvector
+{lean}`v` of {lean}`A` with eigenvalue {lean}`μ` as scalar multiplication by {lean}`φ μ`. -/
 theorem scalarOn_mulVec_of_mulVec_eq_smul {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (φ : K → R) {μ : K} {v : n → K}
     (hv : A *ᵥ v = μ • v) :
@@ -128,8 +138,9 @@ theorem scalarOn_mulVec_of_mulVec_eq_smul {A : Matrix n n K}
   scalarOn_mulVec_of_mem_maxGenEigenspace hA φ
     (eigenspace_le_maxGenEigenspace (mem_eigenspace_iff.mpr hv))
 
-/-- When the generalized eigenspaces of `A` span, a matrix over `R` equals `A.scalarOn φ` if and
-only if it acts by `φ μ` on every generalized `μ`-eigenvector of `A`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, a matrix over {lean}`R` equals
+{lean}`A.scalarOn φ` if and only if it acts by $`\varphi \mu` on every generalized
+$`\mu`-eigenvector of {lean}`A`. -/
 theorem eq_scalarOn_iff {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (φ : K → R) (M : Matrix n n R) :
     M = A.scalarOn φ ↔
@@ -143,7 +154,7 @@ end Definition
 
 section Algebra
 
-/-- `A.scalarOn φ` depends only on the values of `φ` at the eigenvalues of `A`. -/
+/-- {lean}`A.scalarOn φ` depends only on the values of {lean}`φ` at the eigenvalues of {lean}`A`. -/
 theorem scalarOn_congr {A : Matrix n n K} {φ ψ : K → R}
     (h : ∀ μ, HasEigenvalue A.mulVecLin μ → φ μ = ψ μ) :
     A.scalarOn φ = A.scalarOn ψ := by
@@ -168,14 +179,14 @@ theorem scalarOn_smul (A : Matrix n n K) (r : R) (φ : K → R) :
   classical
   simp [scalarOn, Finset.smul_sum, smul_smul]
 
-/-- When the generalized eigenspaces of `A` do not span, `A.scalarOn φ` is `0`. -/
+/-- When the generalized eigenspaces of {lean}`A` do not span, {lean}`A.scalarOn φ` is $`0`. -/
 theorem scalarOn_eq_zero {A : Matrix n n K} (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ ≠ ⊤)
     (φ : K → R) : A.scalarOn φ = 0 := by
   classical
   simp [scalarOn_def, Module.End.scalarOn_eq_zero hA]
 
-/-- For a `K`-valued function `φ`, the linear map of `A.scalarOn φ` is the endomorphism
-`Module.End.scalarOn A.mulVecLin φ`. -/
+/-- For a {lean}`K`-valued function {lean}`φ`, the linear map of {lean}`A.scalarOn φ` is the
+endomorphism {lean}`Module.End.scalarOn A.mulVecLin φ`. -/
 theorem mulVecLin_scalarOn (A : Matrix n n K) (φ : K → K) :
     (A.scalarOn φ).mulVecLin = Module.End.scalarOn A.mulVecLin φ := by
   by_cases hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤
@@ -184,8 +195,8 @@ theorem mulVecLin_scalarOn (A : Matrix n n K) (φ : K → K) :
     simpa using scalarOn_mulVec_of_mem_maxGenEigenspace hA φ hv
   · rw [scalarOn_eq_zero hA, Module.End.scalarOn_eq_zero hA, mulVecLin_zero]
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn` sends the constant function `1`
-to the identity matrix. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn (R := R)` sends the
+constant function $`1` to the identity matrix. -/
 @[simp]
 theorem scalarOn_one [DecidableEq n] {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) :
@@ -195,16 +206,16 @@ theorem scalarOn_one [DecidableEq n] {A : Matrix n n K}
   intro _ v _
   simp
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn` sends the constant function `r`
-to the scalar matrix `r • 1`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn (R := R)` sends the
+constant function {lean}`r` to the scalar matrix $`r \cdot 1`. -/
 theorem scalarOn_const [DecidableEq n] {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (r : R) :
     A.scalarOn (fun _ ↦ r) = r • 1 := by
   have hconst : r • (1 : K → R) = fun _ ↦ r := funext fun _ ↦ mul_one r
   simpa only [hconst, scalarOn_one hA] using scalarOn_smul A r (1 : K → R)
 
-/-- `A.scalarOn` is multiplicative in the function. When the generalized eigenspaces of `A` do
-not span, both sides vanish (`Matrix.scalarOn_eq_zero`). -/
+/-- {lean}`A.scalarOn (R := R)` is multiplicative in the function. When the generalized eigenspaces
+of {lean}`A` do not span, both sides vanish ({name}`Matrix.scalarOn_eq_zero`). -/
 @[simp]
 theorem scalarOn_mul (A : Matrix n n K) (φ ψ : K → R) :
     A.scalarOn (φ * ψ) = A.scalarOn φ * A.scalarOn ψ := by
@@ -218,8 +229,8 @@ theorem scalarOn_mul (A : Matrix n n K) (φ ψ : K → R) :
     scalarOn_mulVec_of_mem_maxGenEigenspace hA φ hv, Pi.mul_apply, smul_smul, mul_comm]
 
 open scoped Classical in
-/-- For a semisimple matrix `A` whose eigenspaces span, `A.scalarOn (algebraMap K R)` recovers
-`A` over `R`. -/
+/-- For a semisimple matrix {lean}`A` whose eigenspaces span, {lean}`A.scalarOn (algebraMap K R)`
+recovers {lean}`A` over {lean}`R`. -/
 theorem scalarOn_algebraMap_of_isSemisimple {A : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (hAs : IsSemisimple A.mulVecLin) :
     A.scalarOn (algebraMap K R) = A.map (algebraMap K R) := by
@@ -235,7 +246,8 @@ theorem scalarOn_algebraMap_of_isSemisimple {A : Matrix n n K}
   refine Finset.sum_congr rfl fun α _ ↦ ?_
   rw [RingHom.mapMatrix_apply, Matrix.map_smul' _ _ _ (map_mul _), Algebra.smul_def]
 
-/-- Entrywise application of a `K`-algebra homomorphism commutes with `Matrix.scalarOn`. -/
+/-- Entrywise application of a {lean}`K`-algebra homomorphism commutes with {name}`Matrix.scalarOn`.
+-/
 @[simp]
 theorem map_scalarOn (f : R →ₐ[K] S) (A : Matrix n n K) (φ : K → R) :
     (A.scalarOn φ).map f = A.scalarOn (f ∘ φ) := by
@@ -253,9 +265,9 @@ section Units
 
 variable [DecidableEq n]
 
-/-- The invertible matrix over `R` acting on each generalized `μ`-eigenspace of `A` by `φ μ`,
-when the generalized eigenspaces of `A` span and `φ` takes unit values at every eigenvalue
-of `A`. -/
+/-- The invertible matrix over {lean}`R` acting on each generalized $`\mu`-eigenspace of {lean}`A`
+by $`\varphi \mu`, when the generalized eigenspaces of {lean}`A` span and {lean}`φ` takes unit
+values at every eigenvalue of {lean}`A`. -/
 noncomputable def scalarOnGL (A : Matrix n n K)
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤) (φ : K → R)
     (hφ : ∀ μ, HasEigenvalue A.mulVecLin μ → IsUnit (φ μ)) : GL n R where
@@ -281,15 +293,15 @@ theorem coe_inv_scalarOnGL (A : Matrix n n K) (hA : ⨆ μ, maxGenEigenspace A.m
       A.scalarOn (fun μ ↦ Ring.inverse (φ μ)) :=
   (rfl)
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn φ` is invertible if `φ` takes unit
-values on the eigenvalues of `A`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn φ` is invertible if
+{lean}`φ` takes unit values on the eigenvalues of {lean}`A`. -/
 theorem isUnit_scalarOn {A : Matrix n n K} (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤)
     (φ : K → R) (hφ : ∀ μ, HasEigenvalue A.mulVecLin μ → IsUnit (φ μ)) :
     IsUnit (A.scalarOn φ) :=
   ⟨scalarOnGL A hA φ hφ, rfl⟩
 
-/-- When the generalized eigenspaces of `A` span, `A.scalarOn φ` is invertible exactly when
-`φ` takes unit values on the eigenvalues of `A`. -/
+/-- When the generalized eigenspaces of {lean}`A` span, {lean}`A.scalarOn φ` is invertible exactly
+when {lean}`φ` takes unit values on the eigenvalues of {lean}`A`. -/
 theorem isUnit_scalarOn_iff {A : Matrix n n K} (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤)
     (φ : K → R) : IsUnit (A.scalarOn φ) ↔ ∀ μ, HasEigenvalue A.mulVecLin μ → IsUnit (φ μ) := by
   refine ⟨?_, isUnit_scalarOn hA φ⟩
@@ -313,8 +325,9 @@ end Units
 
 section Structural
 
-/-- When the generalized eigenspaces of `A` and of `B` span, any intertwiner `P * A = B * P` over
-`K` also intertwines `A.scalarOn φ` and `B.scalarOn φ`. -/
+/-- When the generalized eigenspaces of {lean}`A` and of {lean}`B` span, any intertwiner
+$`P \cdot A = B \cdot P` over {lean}`K` also intertwines {lean}`A.scalarOn φ` and
+{lean}`B.scalarOn φ`. -/
 theorem mul_scalarOn_of_mul_eq {A : Matrix n n K} {B : Matrix m m K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤)
     (hB : ⨆ μ, maxGenEigenspace B.mulVecLin μ = ⊤) {P : Matrix m n K} (hP : P * A = B * P)
@@ -327,7 +340,7 @@ theorem mul_scalarOn_of_mul_eq {A : Matrix n n K} {B : Matrix m m K}
     scalarOn_mulVec_of_mem_maxGenEigenspace hA φ hv, mulVec_smul, hPv,
     scalarOn_mulVec_of_mem_maxGenEigenspace hB φ (mulVec_mem_maxGenEigenspace_of_mul_eq hP hv)]
 
-/-- `Matrix.scalarOn` is equivariant under conjugation by `GL n K`. -/
+/-- {name}`Matrix.scalarOn` is equivariant under conjugation by {lean}`GL n K`. -/
 theorem scalarOn_conj [DecidableEq n] (A : Matrix n n K) (P : GL n K) (φ : K → R) :
     ((P : Matrix n n K) * A * ((P⁻¹ : GL n K) : Matrix n n K)).scalarOn φ =
       (P : Matrix n n K).map (algebraMap K R) * A.scalarOn φ *
@@ -354,7 +367,8 @@ theorem scalarOn_conj [DecidableEq n] (A : Matrix n n K) (P : GL n K) (φ : K �
     rw [scalarOn_eq_zero hA, scalarOn_eq_zero hB]
     simp
 
-/-- Any matrix commuting with `A` over `K` commutes with `A.scalarOn φ` over `R`. -/
+/-- Any matrix commuting with {lean}`A` over {lean}`K` commutes with {lean}`A.scalarOn φ` over
+{lean}`R`. -/
 theorem commute_map_scalarOn {A P : Matrix n n K} (hP : Commute P A) (φ : K → R) :
     Commute (P.map (algebraMap K R)) (A.scalarOn φ) := by
   by_cases hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤
@@ -362,7 +376,7 @@ theorem commute_map_scalarOn {A P : Matrix n n K} (hP : Commute P A) (φ : K →
   · rw [scalarOn_eq_zero hA]
     exact Commute.zero_right _
 
-/-- `Matrix.scalarOn` acts entrywise on diagonal matrices. -/
+/-- {name}`Matrix.scalarOn` acts entrywise on diagonal matrices. -/
 @[simp]
 theorem scalarOn_diagonal [DecidableEq n] (d : n → K) (φ : K → R) :
     (diagonal d).scalarOn φ = diagonal (φ ∘ d) := by
@@ -383,13 +397,14 @@ theorem scalarOn_diagonal [DecidableEq n] (d : n → K) (φ : K → R) :
       exact mul_right_cancel₀ hvi hi
     rw [hdi]
 
-/-- `Matrix.scalarOn` maps a scalar matrix `Matrix.scalar n c` to `Matrix.scalar n (φ c)`. -/
+/-- {name}`Matrix.scalarOn` maps a scalar matrix {lean}`Matrix.scalar n c` to
+{lean}`Matrix.scalar n (φ c)`. -/
 theorem scalarOn_scalar [DecidableEq n] (c : K) (φ : K → R) :
     (Matrix.scalar n c).scalarOn φ = Matrix.scalar n (φ c) := by
   rw [Matrix.scalar_apply, scalarOn_diagonal, Matrix.scalar_apply]
   exact congrArg diagonal (funext fun _ ↦ Function.comp_apply)
 
-/-- `Matrix.scalarOn` acts blockwise on block-diagonal matrices whose blocks have spanning
+/-- {name}`Matrix.scalarOn` acts blockwise on block-diagonal matrices whose blocks have spanning
 generalized eigenspaces. -/
 theorem scalarOn_fromBlocks
     {A : Matrix m m K} {B : Matrix n n K}
@@ -416,7 +431,7 @@ theorem scalarOn_fromBlocks
     _ = _ := by rw [← hmul1, ← hmul2, fromCols_fromRows_eq_fromBlocks]
 
 
-/-- Transposition commutes with `Matrix.scalarOn`. -/
+/-- Transposition commutes with {name}`Matrix.scalarOn`. -/
 @[simp]
 theorem transpose_scalarOn (A : Matrix n n K) (φ : K → R) :
     (A.scalarOn φ)ᵀ = Aᵀ.scalarOn φ := by
@@ -439,9 +454,9 @@ theorem transpose_scalarOn (A : Matrix n n K) (φ : K → R) :
       mt iSup_maxGenEigenspace_transpose_eq_top_iff.mp hA
     rw [scalarOn_eq_zero hA, scalarOn_eq_zero hAT, transpose_zero]
 
-/-- When the generalized eigenspaces of `A` and of `B` span, the Kronecker product
-`A.scalarOn φ ⊗ₖ B.scalarOn ψ` acts on a tensor product of generalized eigenvectors of `A` and `B`
-by `φ μ * ψ ν`. -/
+/-- When the generalized eigenspaces of {lean}`A` and of {lean}`B` span, the Kronecker product
+{lean}`A.scalarOn φ ⊗ₖ B.scalarOn ψ` acts on a tensor product of generalized eigenvectors of
+{lean}`A` and {lean}`B` by {lean}`φ μ * ψ ν`. -/
 theorem kronecker_scalarOn_mulVec
     {A : Matrix m m K} {B : Matrix n n K}
     (hA : ⨆ μ, maxGenEigenspace A.mulVecLin μ = ⊤)
@@ -460,8 +475,8 @@ theorem kronecker_scalarOn_mulVec
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- When the generalized eigenspaces of `A ⊗ₖ B` span, `(A ⊗ₖ B).scalarOn θ` acts on a tensor
-product of eigenvectors of `A` and `B` by `θ (μ * ν)`. -/
+/-- When the generalized eigenspaces of {lean}`A ⊗ₖ B` span, {lean}`(A ⊗ₖ B).scalarOn θ` acts on a
+tensor product of eigenvectors of {lean}`A` and {lean}`B` by {lean}`θ (μ * ν)`. -/
 theorem scalarOn_kronecker_mulVec
     {A : Matrix m m K} {B : Matrix n n K}
     (hAB : ⨆ μ, maxGenEigenspace (A ⊗ₖ B).mulVecLin μ = ⊤) (θ : K → R) {μ ν : K}
@@ -480,7 +495,8 @@ namespace GeneralLinearGroup
 
 variable [DecidableEq n]
 
-/-- `Matrix.scalarOn` on `A⁻¹` applies the inverted spectral function `μ ↦ φ μ⁻¹` to `A`. -/
+/-- {name}`Matrix.scalarOn` on $`A^{-1}` applies the inverted spectral function
+$`\mu \mapsto \varphi \mu^{-1}` to {lean}`A`. -/
 theorem scalarOn_inv (A : GL n K) (φ : K → R) :
     ((A⁻¹ : GL n K) : Matrix n n K).scalarOn φ = (A : Matrix n n K).scalarOn (fun μ ↦ φ μ⁻¹) := by
   by_cases hA : ⨆ μ, maxGenEigenspace (A : Matrix n n K).mulVecLin μ = ⊤

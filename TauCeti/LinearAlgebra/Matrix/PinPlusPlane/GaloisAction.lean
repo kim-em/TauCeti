@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action on the square root of two in the `Pin⁺` lift
+# The action on the square root of two in the $`\operatorname{Pin}^+` lift
 
-The lift `pinLift` depends on a square root `r2` of two. Changing this root to its negative
-multiplies the lift of `w : WreathC2` by `(-1) ^ (coordC w).val`: only the swap coordinate
-contributes. Consequently an automorphism sending `r2` to `(-1) ^ ε.val * r2` acts on the
-lift by the sign `(-1) ^ (ε * coordC w).val`.
+The lift {name}`TauCeti.pinLift` depends on a square root $`r_2` of two. Changing this root to its
+negative multiplies the lift of $`w` in {name}`TauCeti.WreathC2` by
+$`(-1)^{\operatorname{coordC}(w)}`: only the swap coordinate contributes. Consequently an
+automorphism sending $`r_2` to $`(-1)^{\varepsilon} \cdot r_2` acts on the lift by the sign
+$`(-1)^{\varepsilon \cdot \operatorname{coordC}(w)}`.
 
-`pinLift_mul_map_mul_inv` computes the resulting twisted factor set. In addition to the
-ordinary dihedral factor set, its exponent contains `ε * coordC h`. For the induced
-representation of a quadratic extension, these are the characters of two and of the
-extension, respectively. This is the cochain calculation that produces the cup-product
-correction in the Evens norm of a Kummer class.
+{forward (full := TauCeti.pinLift_mul_map_mul_inv)}`pinLift_mul_map_mul_inv` computes the resulting
+twisted factor set. In addition to the ordinary dihedral factor set, its exponent contains
+$`\varepsilon \cdot \operatorname{coordC}(h)`. For the induced representation of a quadratic
+extension, these are the characters of two and of the extension, respectively. This is the cochain
+calculation that produces the cup-product correction in the Evens norm of a Kummer class.
 
 The naturality statements hold for field homomorphisms; no topology or Galois group is needed.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section

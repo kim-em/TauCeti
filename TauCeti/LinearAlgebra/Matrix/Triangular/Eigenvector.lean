@@ -10,22 +10,26 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Matrix.Triangular.OrderedProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitriangular joint eigenvectors of commuting triangular matrices
 
-Let `T` be a finite partially ordered set and `X i`, for `i` in an index type `ι`, a family of
-pairwise commuting square matrices indexed by `T` that are lower triangular for the partial order:
-the entry `X i s t` vanishes unless `t ≤ s`, so `X i` sends the basis vector `e_t` to
-`X i t t • e_t` plus a combination of the `e_s` with `t < s`. Suppose the diagonal entries
-separate comparable indices by units: whenever `t < u` some `X i t t - X i u u` is a unit. Then
-every `t` has a unique joint eigenvector `triangularEigenvector X t` of the form
-`e_t + ∑ (t < s), a_s • e_s`, and its eigenvalue for `X i` is the diagonal entry `X i t t`.
+Let $`T` be a finite partially ordered set and $`X(i)`, for $`i` in an index type $`\iota`, a family
+of pairwise commuting square matrices indexed by $`T` that are lower triangular for the partial
+order: the entry $`X(i, s, t)` vanishes unless $`t \le s`, so $`X(i)` sends the basis vector $`e_t`
+to $`X i t t \cdot e_t` plus a combination of the $`e_s` with $`t < s`. Suppose the diagonal entries
+separate comparable indices by units: whenever $`t < u` some $`X(i, t, t) - X(i, u, u)` is a unit.
+Then every $`t` has a unique joint eigenvector {forward}`TauCeti.triangularEigenvector` applied to
+$`X` and $`t` of the form $`e_t + \sum_{t < s} a_s \cdot e_s`, and its eigenvalue for $`X(i)` is the
+diagonal entry $`X(i, t, t)`.
 
-When the diagonal entries separate all pairs of distinct indices and a matrix `G` is invariant, in
-the sense that `(X i)ᵀ * G = G * X i` for every `i`, these eigenvectors are orthogonal for the
-bilinear form of `G`. The change of basis to them is unitriangular, so the determinant of `G` is
-the product of the values of the form on the eigenvectors.
+When the diagonal entries separate all pairs of distinct indices and a matrix $`G` is invariant, in
+the sense that $`X(i)^{\mathsf{T}} G = G \, X(i)` for every $`i`, these eigenvectors are orthogonal
+for the bilinear form of $`G`. The change of basis to them is unitriangular, so the determinant of
+$`G` is the product of the values of the form on the eigenvectors.
 
 This is the linear algebra behind the seminormal bases and the Gram determinants of cellular
 algebras equipped with a family of Jucys–Murphy elements: the cell representation of each
@@ -34,26 +38,29 @@ invariant under it.
 
 ## Main definitions
 
-* `TauCeti.triangularEigenvector X t`: a joint eigenvector `e_t + ∑ (t < s), a_s • e_s` of the
-  family `X` when one exists, and `0` when there is none.
-* `TauCeti.triangularEigenbasis`: the unitriangular joint eigenvectors, as a basis of `T → R`.
+* {forward}`TauCeti.triangularEigenvector` applied to $`X` and $`t`: a joint eigenvector
+  $`e_t + \sum_{t < s} a_s \cdot e_s` of the family $`X` when one exists, and $`0` when there is
+  none.
+* {forward}`TauCeti.triangularEigenbasis`: the unitriangular joint eigenvectors, as a basis of
+  $`T \to R`.
 
 ## Main results
 
-* `TauCeti.triangularEigenvector_spec`, `TauCeti.triangularEigenvector_eq_zero`: the choice made
-  by `TauCeti.triangularEigenvector` for an arbitrary family.
-* `TauCeti.triangularEigenvector_apply_self`, `TauCeti.triangularEigenvector_apply_of_not_le`,
-  `TauCeti.mulVec_triangularEigenvector`: the defining properties of the eigenvector.
-* `TauCeti.eq_triangularEigenvector`: its uniqueness.
-* `TauCeti.triangularEigenbasis_apply`: the vectors of the eigenbasis are the eigenvectors.
-* `TauCeti.triangularEigenvector_dotProduct_mulVec_eq_zero`: the eigenvectors are orthogonal for
-  an invariant bilinear form.
-* `TauCeti.det_eq_prod_triangularEigenvector_dotProduct_mulVec`: the determinant of an invariant
-  matrix is the product of its values on the eigenvectors.
+* {forward}`TauCeti.triangularEigenvector_spec`, {forward}`TauCeti.triangularEigenvector_eq_zero`:
+  the choice made by {forward}`TauCeti.triangularEigenvector` for an arbitrary family.
+* {forward}`TauCeti.triangularEigenvector_apply_self`,
+  {forward}`TauCeti.triangularEigenvector_apply_of_not_le`,
+  {forward}`TauCeti.mulVec_triangularEigenvector`: the defining properties of the eigenvector.
+* {forward}`TauCeti.eq_triangularEigenvector`: its uniqueness.
+* {forward}`TauCeti.triangularEigenbasis_apply`: the vectors of the eigenbasis are the eigenvectors.
+* {forward}`TauCeti.triangularEigenvector_dotProduct_mulVec_eq_zero`: the eigenvectors are
+  orthogonal for an invariant bilinear form.
+* {forward}`TauCeti.det_eq_prod_triangularEigenvector_dotProduct_mulVec`: the determinant of an
+  invariant matrix is the product of its values on the eigenvectors.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*, J. Reine Angew. Math.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
   619 (2008), 141–173, Section 3.
 -/
 
@@ -72,20 +79,20 @@ section Semiring
 variable [Semiring R]
 
 open Classical in
-/-- The **unitriangular joint eigenvector** at `t` of a family `X` of square matrices: the vector
-`v` with `v t = 1`, supported on the indices `s ≥ t`, and with `X i *ᵥ v = X i t t • v` for every
-`i`. When the matrices commute, are lower triangular (`X i s r = 0` unless `r ≤ s`) and their
-diagonal entries separate comparable indices by units, such a vector exists and is unique
-(`TauCeti.eq_triangularEigenvector`). In general this chooses a vector with these properties
-whenever one exists, and is `0` when none exists. -/
+/-- The *unitriangular joint eigenvector* at {lean}`t` of a family {lean}`X` of square matrices: the
+vector $`v` with $`v(t) = 1`, supported on the indices $`s \ge t`, and with
+$`X(i) \, v = X(i, t, t) \cdot v` for every $`i`. When the matrices commute, are lower triangular
+($`X(i, s, r) = 0` unless $`r \le s`) and their diagonal entries separate comparable indices by
+units, such a vector exists and is unique ({forward}`TauCeti.eq_triangularEigenvector`). In general
+this chooses a vector with these properties whenever one exists, and is $`0` when none exists. -/
 noncomputable def triangularEigenvector (X : ι → Matrix T T R) (t : T) : T → R :=
   if h : ∃ v : T → R, v t = 1 ∧ (∀ s, ¬ t ≤ s → v s = 0) ∧ ∀ i, X i *ᵥ v = X i t t • v then
     h.choose
   else 0
 
-/-- When some vector `v` has `v t = 1`, is supported on the indices `s ≥ t`, and is an eigenvector
-of each `X i` for the diagonal entry `X i t t`, the vector `triangularEigenvector X t` has these
-properties. -/
+/-- When some vector $`v` has $`v(t) = 1`, is supported on the indices $`s \ge t`, and is an
+eigenvector of each $`X(i)` for the diagonal entry $`X(i, t, t)`, the vector
+{lean}`triangularEigenvector X t` has these properties. -/
 theorem triangularEigenvector_spec {X : ι → Matrix T T R} {t : T}
     (h : ∃ v : T → R, v t = 1 ∧ (∀ s, ¬ t ≤ s → v s = 0) ∧ ∀ i, X i *ᵥ v = X i t t • v) :
     triangularEigenvector X t t = 1 ∧ (∀ s, ¬ t ≤ s → triangularEigenvector X t s = 0) ∧
@@ -93,8 +100,9 @@ theorem triangularEigenvector_spec {X : ι → Matrix T T R} {t : T}
   rw [triangularEigenvector, dite_eq_left h]
   exact h.choose_spec
 
-/-- When no vector `v` has `v t = 1`, is supported on the indices `s ≥ t`, and is an eigenvector
-of each `X i` for the diagonal entry `X i t t`, the vector `triangularEigenvector X t` is `0`. -/
+/-- When no vector $`v` has $`v(t) = 1`, is supported on the indices $`s \ge t`, and is an
+eigenvector of each $`X(i)` for the diagonal entry $`X(i, t, t)`, the vector
+{lean}`triangularEigenvector X t` is $`0`. -/
 theorem triangularEigenvector_eq_zero {X : ι → Matrix T T R} {t : T}
     (h : ¬ ∃ v : T → R, v t = 1 ∧ (∀ s, ¬ t ≤ s → v s = 0) ∧ ∀ i, X i *ᵥ v = X i t t • v) :
     triangularEigenvector X t = 0 := by
@@ -104,9 +112,9 @@ end Semiring
 
 variable [CommRing R] {X : ι → Matrix T T R}
 
-/-- Two vectors supported on the indices `s ≥ t`, agreeing at `t`, and both joint eigenvectors of
-`X` with the eigenvalues `X i t t`, are equal, provided `X` is lower triangular and its diagonal
-entries separate `t` from the larger indices by units. -/
+/-- Two vectors supported on the indices $`s \ge t`, agreeing at {lean}`t`, and both joint
+eigenvectors of {lean}`X` with the eigenvalues $`X(i, t, t)`, are equal, provided {lean}`X` is lower
+triangular and its diagonal entries separate {lean}`t` from the larger indices by units. -/
 private theorem eq_of_joint_eigenvector (hX : ∀ i s r, ¬ r ≤ s → X i s r = 0)
     (hsep : ∀ s u, s < u → ∃ i, IsUnit (X i s s - X i u u)) {t : T} {v w : T → R}
     (hvw : v t = w t) (hv : ∀ s, ¬ t ≤ s → v s = 0) (hw : ∀ s, ¬ t ≤ s → w s = 0)
@@ -130,8 +138,9 @@ private theorem eq_of_joint_eigenvector (hX : ∀ i s r, ¬ r ≤ s → X i s r 
   refine hm0 (hi.mul_right_injective ?_)
   simp only [mul_zero, sub_mul, key, sub_self]
 
-/-- The existence of the unitriangular joint eigenvector, as the image of `e_t` under the product
-of the commuting factors `(X i t t - X i u u)⁻¹ • (X i - X i u u)`, one for each `u > t`. -/
+/-- The existence of the unitriangular joint eigenvector, as the image of $`e_t` under the product
+of the commuting factors $`(X i t t - X i u u)^{-1} \cdot (X i - X i u u)`, one for each $`u > t`.
+-/
 private theorem exists_joint_eigenvector (hX : ∀ i s r, ¬ r ≤ s → X i s r = 0)
     (hcomm : ∀ i j, Commute (X i) (X j)) (hsep : ∀ s u, s < u → ∃ i, IsUnit (X i s s - X i u u))
     (t : T) :
@@ -185,32 +194,33 @@ variable (hX : ∀ i s r, ¬ r ≤ s → X i s r = 0) (hcomm : ∀ i j, Commute 
   (hsep : ∀ s u, s < u → ∃ i, IsUnit (X i s s - X i u u))
 include hX hcomm hsep
 
-/-- The unitriangular joint eigenvector at `t` has coordinate `1` at `t`. -/
+/-- The unitriangular joint eigenvector at {lean}`t` has coordinate $`1` at {lean}`t`. -/
 theorem triangularEigenvector_apply_self (t : T) : triangularEigenvector X t t = 1 :=
   (triangularEigenvector_spec (exists_joint_eigenvector hX hcomm hsep t)).1
 
-/-- The unitriangular joint eigenvector at `t` is supported on the indices `s ≥ t`. -/
+/-- The unitriangular joint eigenvector at {lean}`t` is supported on the indices $`s \ge t`. -/
 theorem triangularEigenvector_apply_of_not_le {t s : T} (hts : ¬ t ≤ s) :
     triangularEigenvector X t s = 0 :=
   (triangularEigenvector_spec (exists_joint_eigenvector hX hcomm hsep t)).2.1 s hts
 
-/-- The unitriangular joint eigenvector at `t` is an eigenvector of `X i` for the diagonal entry
-`X i t t`. -/
+/-- The unitriangular joint eigenvector at {lean}`t` is an eigenvector of {lean}`X i` for the
+diagonal entry {lean}`X i t t`. -/
 theorem mulVec_triangularEigenvector (i : ι) (t : T) :
     X i *ᵥ triangularEigenvector X t = X i t t • triangularEigenvector X t :=
   (triangularEigenvector_spec (exists_joint_eigenvector hX hcomm hsep t)).2.2 i
 
-/-- The change of basis to the unitriangular joint eigenvectors, the matrix whose column `t` is
-`triangularEigenvector X t`, has determinant `1`. -/
+/-- The change of basis to the unitriangular joint eigenvectors, the matrix whose column $`t` is
+{forward}`TauCeti.triangularEigenvector` applied to $`X` and $`t`, has determinant $`1`. -/
 private theorem det_of_triangularEigenvector [DecidableEq T] :
     (Matrix.of fun s t ↦ triangularEigenvector X t s).det = 1 := by
   rw [det_eq_prod_diag_of_apply_eq_zero_of_not_le fun s t hts ↦ by
     simp [triangularEigenvector_apply_of_not_le hX hcomm hsep hts]]
   simp [triangularEigenvector_apply_self hX hcomm hsep]
 
-/-- The **unitriangular joint eigenbasis** of a commuting family `X` of lower triangular matrices
-whose diagonal entries separate comparable indices by units: the basis of `T → R` whose vector
-at `t` is `triangularEigenvector X t` (`TauCeti.triangularEigenbasis_apply`). -/
+/-- The *unitriangular joint eigenbasis* of a commuting family {lean}`X` of lower triangular
+matrices whose diagonal entries separate comparable indices by units: the basis of $`T \to R` whose
+vector at $`t` is {forward}`TauCeti.triangularEigenvector` applied to $`X` and $`t`
+({forward}`TauCeti.triangularEigenbasis_apply`). -/
 noncomputable def triangularEigenbasis : Module.Basis T R (T → R) :=
   letI := Classical.decEq T
   letI : Invertible (Matrix.of fun s t ↦ triangularEigenvector X t s).det :=
@@ -218,7 +228,8 @@ noncomputable def triangularEigenbasis : Module.Basis T R (T → R) :=
   (Pi.basisFun R T).map <|
     (Matrix.of fun s t ↦ triangularEigenvector X t s).toLinearEquiv' (invertibleOfDetInvertible _)
 
-/-- The vector at `t` of the unitriangular joint eigenbasis is `triangularEigenvector X t`. -/
+/-- The vector at {lean}`t` of the unitriangular joint eigenbasis is
+{lean}`triangularEigenvector X t`. -/
 @[simp]
 theorem triangularEigenbasis_apply (t : T) :
     triangularEigenbasis hX hcomm hsep t = triangularEigenvector X t := by
@@ -230,10 +241,10 @@ theorem triangularEigenbasis_apply (t : T) :
 
 end Eigenvector
 
-/-- **Uniqueness of the unitriangular joint eigenvector**: a vector with coordinate `1` at `t`,
-supported on the indices `s ≥ t`, and an eigenvector of each `X i` for the diagonal entry
-`X i t t`, is `triangularEigenvector X t`, provided `X` is lower triangular and its diagonal
-entries separate comparable indices by units. No commutativity is needed. -/
+/-- *Uniqueness of the unitriangular joint eigenvector*: a vector with coordinate $`1` at {lean}`t`,
+supported on the indices $`s \ge t`, and an eigenvector of each $`X(i)` for the diagonal entry
+$`X(i, t, t)`, is {lean}`triangularEigenvector X t`, provided {lean}`X` is lower triangular and its
+diagonal entries separate comparable indices by units. No commutativity is needed. -/
 theorem eq_triangularEigenvector (hX : ∀ i s r, ¬ r ≤ s → X i s r = 0)
     (hsep : ∀ s u, s < u → ∃ i, IsUnit (X i s s - X i u u)) {t : T} {v : T → R} (hvt : v t = 1)
     (hv : ∀ s, ¬ t ≤ s → v s = 0) (hve : ∀ i, X i *ᵥ v = X i t t • v) :
@@ -248,8 +259,8 @@ variable (hX : ∀ i s r, ¬ r ≤ s → X i s r = 0)
   {G : Matrix T T R} (hG : ∀ i, (X i)ᵀ * G = G * X i)
 include hX hcomm hsep hG
 
-/-- The unitriangular joint eigenvectors of distinct indices are orthogonal for the bilinear form
-of a matrix `G` invariant under the family, provided the diagonal entries separate all pairs of
+/-- The unitriangular joint eigenvectors of distinct indices are orthogonal for the bilinear form of
+a matrix {lean}`G` invariant under the family, provided the diagonal entries separate all pairs of
 distinct indices by units. -/
 theorem triangularEigenvector_dotProduct_mulVec_eq_zero {s t : T} (hst : s ≠ t) :
     triangularEigenvector X s ⬝ᵥ (G *ᵥ triangularEigenvector X t) = 0 := by
@@ -264,10 +275,10 @@ theorem triangularEigenvector_dotProduct_mulVec_eq_zero {s t : T} (hst : s ≠ t
   refine hi.mul_right_injective ?_
   simp only [mul_zero, sub_mul, key, sub_self]
 
-/-- **The determinant of an invariant matrix**: if `G` is invariant under a commuting family `X`
-of lower triangular matrices whose diagonal entries separate all pairs of distinct indices by
-units, then `det G` is the product of the values of the bilinear form of `G` on the unitriangular
-joint eigenvectors. -/
+/-- *The determinant of an invariant matrix*: if {lean}`G` is invariant under a commuting family
+{lean}`X` of lower triangular matrices whose diagonal entries separate all pairs of distinct indices
+by units, then {lean}`det G` is the product of the values of the bilinear form of {lean}`G` on the
+unitriangular joint eigenvectors. -/
 theorem det_eq_prod_triangularEigenvector_dotProduct_mulVec [DecidableEq T] :
     G.det = ∏ t, triangularEigenvector X t ⬝ᵥ (G *ᵥ triangularEigenvector X t) := by
   have hsep' : ∀ s u, s < u → ∃ i, IsUnit (X i s s - X i u u) := fun s u h ↦ hsep s u h.ne

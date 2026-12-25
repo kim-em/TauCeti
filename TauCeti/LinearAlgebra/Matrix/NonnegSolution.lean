@@ -17,51 +17,56 @@ import TauCeti.Logic.Function.Extend
 import TauCeti.LinearAlgebra.Matrix.MaximalMinor
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative solutions of linear systems
 
-This file collects four facts about the nonnegative solutions `x ≥ 0` of a linear system
-`A *ᵥ x = b`, the fibres counted by vector partition functions.
+This file collects four facts about the nonnegative solutions $`x \ge 0` of a linear system
+$`A x = b`, the fibres counted by vector partition functions.
 
-* **Integer heights.** The columns of an integer matrix `A` admit a strictly positive integer
-  functional `h`, that is `0 < (h ᵥ* A) j` for every column `j`, exactly when `A` has no nonzero
-  nonnegative vector in its kernel: over `ℕ`, or equivalently over any linearly ordered ring. This
-  is Gordan's theorem with the denominators of the functional cleared, obtained from the integer
-  form of Tucker's theorem `TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`.
-* **Basic solutions.** If an integer matrix `A` has linearly independent rows, then every vector
-  `A *ᵥ x` with `x` nonnegative over a linearly ordered field is a nonnegative combination of the
-  columns of some column basis (`Matrix.ColumnBasis`). Carathéodory's theorem for cones
-  `TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn` applied to the columns gives a nonnegative
-  solution with linearly independent support, which extends to a column basis.
-* **Integral basic solutions.** If an integer matrix `A` has linearly independent rows and each
-  of its maximal minors is `0`, `1` or `-1`, then every integer right-hand side `b` with a
-  nonnegative solution over a linearly ordered field has a solution in natural numbers: the
-  square submatrix of the column basis of a basic solution has determinant `±1`, so Cramer's rule
-  makes the solution integral. Totally unimodular matrices (`Matrix.IsTotallyUnimodular`)
-  satisfy the minor hypothesis, by `Matrix.isTotallyUnimodular_iff_fintype` applied to the rows
-  `id`.
-* **Unit determinants.** If each nonnegative real solution of `B *ᵥ z = d` with `d` integral is
-  integral for a square integer matrix `B`, then `det B` is a unit.
+* *Integer heights.* The columns of an integer matrix $`A` admit a strictly positive integer
+  functional $`h`, that is $`0 < (h A)_j` for every column $`j`, exactly when $`A` has no nonzero
+  nonnegative vector in its kernel: over $`\mathbb{N}`, or equivalently over any linearly ordered
+  ring. This is Gordan's theorem with the denominators of the functional cleared, obtained from the
+  integer form of Tucker's theorem
+  {name}`TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`.
+* *Basic solutions.* If an integer matrix $`A` has linearly independent rows, then every vector
+  $`A x` with $`x` nonnegative over a linearly ordered field is a nonnegative combination of the
+  columns of some column basis ({name}`Matrix.ColumnBasis`). Carathéodory's theorem for cones
+  {name}`TauCeti.exists_nonneg_sum_smul_eq_and_linearIndepOn` applied to the columns gives a
+  nonnegative solution with linearly independent support, which extends to a column basis.
+* *Integral basic solutions.* If an integer matrix $`A` has linearly independent rows and each of
+  its maximal minors is $`0`, $`1` or $`-1`, then every integer right-hand side $`b` with a
+  nonnegative solution over a linearly ordered field has a solution in natural numbers: the square
+  submatrix of the column basis of a basic solution has determinant $`\pm1`, so Cramer's rule makes
+  the solution integral. Totally unimodular matrices ({name}`Matrix.IsTotallyUnimodular`) satisfy
+  the minor hypothesis, by {name}`Matrix.isTotallyUnimodular_iff_fintype` applied to the rows
+  {name}`id`.
+* *Unit determinants.* If each nonnegative real solution of $`B z = d` with $`d` integral is
+  integral for a square integer matrix $`B`, then $`\det B` is a unit.
 
-Both hypotheses of the third result are needed: the `1 × 1` matrix `[2]` has the nonnegative
-solution `1 / 2` for `b = 1`, and the `2 × 1` matrix with rows `[2]` and `[0]`, which has no
-nonzero maximal minor, has the nonnegative solution `1 / 2` for `b = (1, 0)`, while neither
+Both hypotheses of the third result are needed: the $`1 \times 1` matrix $`[2]` has the nonnegative
+solution $`1 / 2` for $`b = 1`, and the $`2 \times 1` matrix with rows $`[2]` and $`[0]`, which has
+no nonzero maximal minor, has the nonnegative solution $`1 / 2` for $`b = (1, 0)`, while neither
 system has an integer solution.
 
 ## Main results
 
-* `Matrix.exists_pos_vecMul_iff`, `Matrix.exists_pos_vecMul_iff_forall_nonneg`: integer heights.
-* `Matrix.exists_columnBasis_submatrix_mulVec_eq_of_nonneg`: basic solutions.
-* `Matrix.exists_natCast_mulVec_eq_of_nonneg`: integral basic solutions.
-* `Matrix.isUnit_det_of_forall_nonneg_mulVec_eq_intCast`,
-  `Matrix.det_ne_zero_of_forall_nonneg_mulVec_eq_intCast`: unit determinants.
+* {forward}`Matrix.exists_pos_vecMul_iff`, {forward}`Matrix.exists_pos_vecMul_iff_forall_nonneg`:
+  integer heights.
+* {forward}`Matrix.exists_columnBasis_submatrix_mulVec_eq_of_nonneg`: basic solutions.
+* {forward}`Matrix.exists_natCast_mulVec_eq_of_nonneg`: integral basic solutions.
+* {forward}`Matrix.isUnit_det_of_forall_nonneg_mulVec_eq_intCast`,
+  {forward}`Matrix.det_ne_zero_of_forall_nonneg_mulVec_eq_intCast`: unit determinants.
 
 ## References
 
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986, §7.7 (Carathéodory's
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, 1986, §7.7 (Carathéodory's
   theorem) and §19.1 (unimodular matrices and integral polyhedra, Theorem 19.2).
-* J. A. De Loera and B. Sturmfels, *Algebraic unimodular counting*, Math. Program. **96** (2003),
+* J. A. De Loera and B. Sturmfels, _Algebraic unimodular counting_, Math. Program. *96* (2003),
   183–203, §1.
 -/
 
@@ -77,8 +82,8 @@ section Height
 
 variable [Fintype κ]
 
-/-- **Integer heights.** An integer matrix has an integer functional `h` strictly positive on
-each of its columns exactly when the only natural-number vector in its kernel is `0`. -/
+/-- *Integer heights.* An integer matrix has an integer functional $`h` strictly positive on
+each of its columns exactly when the only natural-number vector in its kernel is $`0`. -/
 theorem exists_pos_vecMul_iff (A : Matrix κ ι ℤ) :
     (∃ h : κ → ℤ, ∀ j, 0 < (h ᵥ* A) j) ↔
       ∀ c : ι → ℕ, A *ᵥ (fun j => (c j : ℤ)) = 0 → c = 0 := by
@@ -108,10 +113,10 @@ theorem exists_pos_vecMul_iff (A : Matrix κ ι ℤ) :
       exact Finset.sum_congr rfl fun k _ => mul_comm _ _
     simpa [hm, hx] using hpos j
 
-/-- **Integer heights**, real form. An integer matrix has an integer functional `h` strictly
-positive on each of its columns exactly when, over a linearly ordered ring `K`, the only
-nonnegative vector in its kernel is `0`. For `K = ℝ` this says that the cone spanned by the
-columns is pointed and contains no column `0`. -/
+/-- *Integer heights*, real form. An integer matrix has an integer functional $`h` strictly positive
+on each of its columns exactly when, over a linearly ordered ring {lean}`K`, the only nonnegative
+vector in its kernel is $`0`. For $`K = \mathbb{R}` this says that the cone spanned by the columns
+is pointed and contains no column $`0`. -/
 theorem exists_pos_vecMul_iff_forall_nonneg [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
     (A : Matrix κ ι ℤ) :
     (∃ h : κ → ℤ, ∀ j, 0 < (h ᵥ* A) j) ↔
@@ -136,9 +141,9 @@ section Field
 
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Basic solutions.** Let `A` be an integer matrix with linearly independent rows. If `x` is
-nonnegative over a linearly ordered field, then `A *ᵥ x` is a nonnegative combination of the
-columns of some column basis `e` of `A`. -/
+/-- *Basic solutions.* Let {lean}`A` be an integer matrix with linearly independent rows. If
+{lean}`x` is nonnegative over a linearly ordered field, then $`A x` is a nonnegative combination
+of the columns of some column basis $`e` of {lean}`A`. -/
 theorem exists_columnBasis_submatrix_mulVec_eq_of_nonneg [Fintype κ] [DecidableEq κ]
     {A : Matrix κ ι ℤ} (hA : LinearIndependent ℤ A.row) {x : ι → K} (hx : 0 ≤ x) :
     ∃ (e : A.ColumnBasis) (z : κ → K), 0 ≤ z ∧
@@ -159,10 +164,10 @@ theorem exists_columnBasis_submatrix_mulVec_eq_of_nonneg [Fintype κ] [Decidable
   refine ⟨e, y ∘ e, fun k => hy (e k), ?_⟩
   rw [← mulVec_extend_zero e.injective, ← hext, hyx]
 
-/-- **Integral basic solutions.** Let `A` be an integer matrix with linearly independent rows all of
-whose maximal minors are `0`, `1` or `-1`. If an integer vector `b` is the image `A *ᵥ x` of a
-nonnegative vector `x` over a linearly ordered field, then it is the image of a vector of natural
-numbers. -/
+/-- *Integral basic solutions.* Let {lean}`A` be an integer matrix with linearly independent rows
+all of whose maximal minors are $`0`, $`1` or $`-1`. If an integer vector {lean}`b` is the image
+$`A x` of a nonnegative vector {lean}`x` over a linearly ordered field, then it is the image of a
+vector of natural numbers. -/
 theorem exists_natCast_mulVec_eq_of_nonneg [Fintype κ] [DecidableEq κ] (A : Matrix κ ι ℤ)
     (hA : LinearIndependent ℤ A.row)
     (hunit : ∀ e : κ → ι, Injective e → (A.submatrix id e).det ∈ Set.range SignType.cast)
@@ -193,8 +198,8 @@ theorem exists_natCast_mulVec_eq_of_nonneg [Fintype κ] [DecidableEq κ] (A : Ma
 
 end Field
 
-/-- A square integer matrix `B` has a nonzero determinant if each nonnegative real solution `z`
-of `B z = d` with `d` integral is integral. -/
+/-- A square integer matrix {lean}`B` has a nonzero determinant if each nonnegative real solution
+$`z` of $`B z = d` with $`d` integral is integral. -/
 theorem det_ne_zero_of_forall_nonneg_mulVec_eq_intCast {k : Type*} [Fintype k] [DecidableEq k]
     {B : Matrix k k ℤ}
     (h : ∀ z : k → ℝ, 0 ≤ z → ∀ d : k → ℤ, B.map ((↑) : ℤ → ℝ) *ᵥ z = (fun i => (d i : ℝ)) →
@@ -235,8 +240,8 @@ theorem det_ne_zero_of_forall_nonneg_mulVec_eq_intCast {k : Type*} [Fintype k] [
   have h2' : 2 * (v - N j) = 1 := by exact_mod_cast h2
   omega
 
-/-- A square integer matrix `B` has a unit determinant if each nonnegative real solution `z` of
-`B z = d` with `d` integral is integral. -/
+/-- A square integer matrix {lean}`B` has a unit determinant if each nonnegative real solution $`z`
+of $`B z = d` with $`d` integral is integral. -/
 theorem isUnit_det_of_forall_nonneg_mulVec_eq_intCast {k : Type*} [Fintype k] [DecidableEq k]
     {B : Matrix k k ℤ}
     (h : ∀ z : k → ℝ, 0 ≤ z → ∀ d : k → ℤ, B.map ((↑) : ℤ → ℝ) *ᵥ z = (fun i => (d i : ℝ)) →

@@ -11,47 +11,57 @@ import Mathlib.RingTheory.LocalRing.Basic
 import TauCeti.Data.Matrix.Basic
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature condition for a family of matrices
 
-Let `ρ : O → B` be a function to a commutative ring and `m : O → Matrix n n B` a family of square
-matrices, for instance the matrices by which the elements of a ring `O` act on a tangent space,
-and `ρ` a character of `O`. For `b b' : O` the family satisfies the *signature condition*
-`TauCeti.HasSignature ρ m b b'` if some vector `X` with a unit entry is a common eigenvector,
-`m a *ᵥ X = ρ a • X` for every `a`, and `m b - ρ b' • 1 = vecMulVec X ξ` is the outer product
-`X ξᵀ` for some vector `ξ`.
+Let $`\rho : O \to B` be a function to a commutative ring and
+$`m : O \to \operatorname{Matrix}(n, n, B)` a family of square matrices, for instance the matrices
+by which the elements of a ring $`O` act on a tangent space, and $`\rho` a character of $`O`. For
+$`b, b' : O` the family satisfies the _signature condition_ {forward}`TauCeti.HasSignature` for ρ,
+m, b and b' if some vector $`X` with a unit entry is a common eigenvector,
+$`m(a) X = \rho(a) \cdot X` for every $`a`, and
+$`m(b) - \rho(b') \cdot 1 = \operatorname{vecMulVec}(X, \xi)` is the outer product $`X \xi^T` for
+some vector $`\xi`.
 
-The condition is preserved by ring homomorphisms. It also passes from a family of ring
-homomorphisms `σ k : B →+* D k` without a common nonzero kernel element to every local ring in
-which `ρ b - ρ b'` becomes a unit: writing `M = m b - ρ b' • 1`, the condition implies the
-polynomial identities `M i j * M k l = M i l * M k j`, `m a * M = ρ a • M` and
-`trace M = ρ b - ρ b'`, which hold in `B` as soon as they hold after each `σ k`; over a local
-ring in which the trace of `M` is a unit some diagonal entry `M i i` is a unit, and the column
-`i` of `M` is then a suitable vector `X`. Over a field, the condition says that the image of `M`
-lies in the line spanned by a nonzero common eigenvector.
+The condition is preserved by ring homomorphisms. It also passes from a family of ring homomorphisms
+$`\sigma k` from $`B` to $`D k` without a common nonzero kernel element to every local ring in which
+$`\rho b - \rho b'` becomes a unit: writing $`M = m b - \rho b' \cdot 1`, the condition implies the
+polynomial identities $`M(i, j) \cdot M(k, l) = M(i, l) \cdot M(k, j)`,
+$`m(a) \cdot M = \rho(a) \cdot M` and {tactic}`trace M = ρ b - ρ b'`, which hold in $`B` as soon as
+they hold after each $`\sigma k`; over a local ring in which the trace of $`M` is a unit some
+diagonal entry $`M(i, i)` is a unit, and the column $`i` of $`M` is then a suitable vector $`X`.
+Over a field, the condition says that the image of $`M` lies in the line spanned by a nonzero common
+eigenvector.
 
 ## Main definitions
 
-* `TauCeti.HasSignature ρ m b b'`: the signature condition.
+* {forward}`TauCeti.HasSignature` for ρ, m, b and b': the signature condition.
 
 ## Main results
 
-* `TauCeti.HasSignature.map`: the signature condition is preserved by ring homomorphisms.
-* `TauCeti.HasSignature.of_forall_map`: if the signature condition holds after each member of a
-  family of ring homomorphisms `σ k : B →+* D k` without a common nonzero kernel element, it
-  holds after every ring homomorphism `φ : B →+* C` to a local ring with `φ (ρ b - ρ b')` a unit.
-* `TauCeti.hasSignature_iff_exists_common_eigenvector_span`: over a field, the signature
+* {forward}`TauCeti.HasSignature.map`: the signature condition is preserved by ring homomorphisms.
+* {forward}`TauCeti.HasSignature.of_forall_map`: if the signature condition holds after each member
+  of a family of ring homomorphisms $`\sigma k` from $`B` to $`D k` without a common nonzero kernel
+  element, it holds after every ring homomorphism $`\varphi` from $`B` to a local ring $`C` with
+  $`\varphi(\rho(b) - \rho(b'))` a unit.
+* {forward}`TauCeti.hasSignature_iff_exists_common_eigenvector_span`: over a field, the signature
   condition in terms of a nonzero common eigenvector whose span contains the image of
-  `m b - ρ b' • 1`.
-* `TauCeti.hasSignature_iff_of_linearEquiv`: over a field, the same for linear maps `F a` of a
-  space `V` with `T (F a v) = m a *ᵥ T v` for a linear isomorphism `T : V ≃ Kⁿ`.
+  $`m b - \rho b' \cdot 1`.
+* {forward}`TauCeti.hasSignature_iff_of_linearEquiv`: over a field, the same for linear maps $`F(a)`
+  of a space $`V` with $`T(F(a)(v)) = m(a) T(v)` for a linear isomorphism $`T : V \simeq K^n`.
 
 ## References
 
-* The definition and the descent statement correspond to `New.HasSignature` and
-  `New.HasSignature.of_points` in the folder `grh` of https://github.com/lsernau/grh-lean at
-  commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+* The definition and the descent statement correspond to New.HasSignature and
+  [New.HasSignature.of\_points][TangentCoordinates-222] in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[TangentCoordinates-222]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/AbelianScheme/TangentCoordinates.lean#L222
 -/
 
 public section
@@ -62,14 +72,15 @@ open Matrix
 
 variable {O B C n : Type*} [CommRing B] [CommRing C] [Fintype n] [DecidableEq n]
 
-/-- The *signature condition* for matrices `m a` and scalars `ρ a`, at `b b' : O`: some vector
-`X` with a unit entry satisfies `m a *ᵥ X = ρ a • X` for all `a`, and `m b - ρ b' • 1` is the
-outer product `vecMulVec X ξ` for some vector `ξ`. -/
+/-- The _signature condition_ for matrices $`m(a)` and scalars $`\rho a`, at $`b, b' : O`: some
+vector $`X` with a unit entry satisfies $`m(a) X = \rho(a) \cdot X` for all $`a`, and
+{lean}`m b - ρ b' • 1` is the outer product $`\operatorname{vecMulVec}(X, \xi)` for some vector
+$`\xi`. -/
 def HasSignature (ρ : O → B) (m : O → Matrix n n B) (b b' : O) : Prop :=
   ∃ X ξ : n → B, (∃ i, IsUnit (X i)) ∧ (∀ a, m a *ᵥ X = ρ a • X) ∧
     m b - ρ b' • (1 : Matrix n n B) = vecMulVec X ξ
 
-/-- Unfolding lemma for `TauCeti.HasSignature`. -/
+/-- Unfolding lemma for {name}`TauCeti.HasSignature`. -/
 theorem hasSignature_iff {ρ : O → B} {m : O → Matrix n n B} {b b' : O} :
     HasSignature ρ m b b' ↔ ∃ X ξ : n → B, (∃ i, IsUnit (X i)) ∧
       (∀ a, m a *ᵥ X = ρ a • X) ∧ m b - ρ b' • (1 : Matrix n n B) = vecMulVec X ξ :=
@@ -85,9 +96,9 @@ theorem HasSignature.map {ρ : O → B} {m : O → Matrix n n B} {b b' : O}
   rw [← RingHom.map_mulVec, hX, Pi.smul_apply, smul_eq_mul, map_mul, Pi.smul_apply, smul_eq_mul,
     Function.comp_apply]
 
-/-- The polynomial identities satisfied by `M = m b - ρ b' • 1` and `t = ρ b - ρ b'` under the
-signature condition: the `2 × 2` minors of `M` vanish, `m a * M = ρ a • M`, and
-`trace M = t`. -/
+/-- The polynomial identities satisfied by $`M = m b - \rho b' \cdot 1` and $`t = \rho b - \rho b'`
+under the signature condition: the $`2 \times 2` minors of {lean}`M` vanish,
+$`m(a) \cdot M = \rho(a) \cdot M`, and {lean}`trace M = t`. -/
 private def Identities (ρ : O → B) (m : O → Matrix n n B) (M : Matrix n n B) (t : B) : Prop :=
   (∀ i j k l, M i j * M k l = M i l * M k j) ∧ (∀ a, m a * M = ρ a • M) ∧ trace M = t
 
@@ -138,9 +149,9 @@ private theorem Identities.of_forall_map {ι : Type*} {D : ι → Type*} [∀ k,
     exact (h s).2.2
 
 omit [DecidableEq n] in
-/-- Over a local ring, the identities with `t` a unit give the data of the signature condition:
-a common eigenvector `X` of the `m a`, with eigenvalues `ρ a` and a unit entry, such that `M` is
-an outer product `vecMulVec X ξ`. -/
+/-- Over a local ring, the identities with {lean}`t` a unit give the data of the signature
+condition: a common eigenvector $`X` of the $`m(a)`, with eigenvalues $`\rho a` and a unit entry,
+such that {lean}`M` is an outer product $`\operatorname{vecMulVec}(X, \xi)`. -/
 private theorem Identities.exists_vecMulVec [IsLocalRing C] {ρ : O → C}
     {m : O → Matrix n n C} {M : Matrix n n C} {t : C} (h : Identities ρ m M t) (ht : IsUnit t) :
     ∃ X ξ : n → C, (∃ i, IsUnit (X i)) ∧ (∀ a, m a *ᵥ X = ρ a • X) ∧ M = vecMulVec X ξ := by
@@ -153,9 +164,9 @@ private theorem Identities.exists_vecMulVec [IsLocalRing C] {ρ : O → C}
   refine ⟨M.col i, _, ⟨i, hi⟩, fun a ↦ ?_, eq_vecMulVec_of_isUnit_apply h₁ hi⟩
   rw [← col_mul_eq_mulVec_col, h₂, col_smul, Pi.smul_apply]
 
-/-- If the signature condition holds after each ring homomorphism `σ k : B →+* D k`, and the
-`σ k` have no common nonzero kernel element, then it holds after every ring homomorphism
-`φ : B →+* C` to a local ring with `φ (ρ b - ρ b')` a unit. -/
+/-- If the signature condition holds after each ring homomorphism $`\sigma k` from $`B` to $`D k`,
+and the $`\sigma k` have no common nonzero kernel element, then it holds after every ring
+homomorphism {lean}`φ : B →+* C` to a local ring with {lean}`φ (ρ b - ρ b')` a unit. -/
 theorem HasSignature.of_forall_map {ι : Type*} {D : ι → Type*} [∀ k, CommRing (D k)]
     [IsLocalRing C] {ρ : O → B} {m : O → Matrix n n B} {b b' : O} (σ : ∀ k, B →+* D k)
     (hσ : ∀ x, (∀ k, σ k x = 0) → x = 0)
@@ -168,8 +179,9 @@ theorem HasSignature.of_forall_map {ι : Type*} {D : ι → Type*} [∀ k, CommR
   obtain ⟨X, ξ, hX, hmX, hM⟩ := (hB.map φ).exists_vecMulVec hφ
   exact ⟨X, ξ, hX, hmX, by rw [← map_sub_smul_one, hM]⟩
 
-/-- Over a field, the signature condition says that some nonzero common eigenvector `Y`, with
-`m a *ᵥ Y = ρ a • Y` for all `a`, spans a line containing the image of `m b - ρ b' • 1`. -/
+/-- Over a field, the signature condition says that some nonzero common eigenvector $`Y`, with
+$`m(a) Y = \rho(a) \cdot Y` for all $`a`, spans a line containing the image of
+{lean}`m b - ρ b' • 1`. -/
 theorem hasSignature_iff_exists_common_eigenvector_span {K : Type*} [Field K] {ρ : O → K}
     {m : O → Matrix n n K} {b b' : O} :
     HasSignature ρ m b b' ↔ ∃ Y : n → K, Y ≠ 0 ∧ (∀ a, m a *ᵥ Y = ρ a • Y) ∧
@@ -183,10 +195,11 @@ theorem hasSignature_iff_exists_common_eigenvector_span {K : Type*} [Field K] {�
     obtain ⟨ξ, hξ⟩ := forall_mulVec_mem_span_singleton_iff.mp hM
     exact ⟨Y, ξ, ⟨i, hi.isUnit⟩, hmY, hξ⟩
 
-/-- **The signature condition for linear maps with given matrices.** Over a field, let `F a` be
-linear maps of a space `V` and `T : V ≃ Kⁿ` a linear isomorphism with `T (F a v) = m a *ᵥ T v`.
-Then the matrices `m a` satisfy the signature condition if and only if some `Y ≠ 0` in `V` has
-`F a Y = ρ a • Y` for all `a` and `F b - ρ b'` maps `V` into the line `K Y`. -/
+/-- *The signature condition for linear maps with given matrices.* Over a field, let $`F(a)` be
+linear maps of a space {lean}`V` and $`T : V \simeq K^n` a linear isomorphism with
+$`T(F(a)(v)) = m(a) T(v)`. Then the matrices $`m(a)` satisfy the signature condition if and only if
+some $`Y \ne 0` in {lean}`V` has $`F a Y = \rho a \cdot Y` for all $`a` and $`F b - \rho b'` maps
+{lean}`V` into the line $`K Y`. -/
 theorem hasSignature_iff_of_linearEquiv {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     {ρ : O → K} {m : O → Matrix n n K} {b b' : O} (F : O → V →ₗ[K] V) (T : V ≃ₗ[K] (n → K))
     (hT : ∀ a v, T (F a v) = m a *ᵥ T v) :

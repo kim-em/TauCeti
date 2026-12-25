@@ -16,40 +16,45 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 -- `linear_combination` solves the entry identities that make a matrix scalar.
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational canonical form in size two
 
-A `2 × 2` matrix over a field is scalar or **cyclic**: as soon as it is not scalar some vector `v`
-is not an eigenvector, and `v, M *ᵥ v` is then a basis in which `M` becomes the companion matrix
-`!![0, -det M; 1, trace M]` of its characteristic polynomial `X² - (trace M) X + det M`. That is
-the rational canonical form in size two, proved here at the level of matrices; the conjugacy
-classification of `GL₂(F)` it yields is in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`.
+A $`2 \times 2` matrix over a field is scalar or *cyclic*: as soon as it is not scalar some vector
+$`v` is not an eigenvector, and $`v, M v` is then a basis in which $`M` becomes the companion matrix
+$`\begin{pmatrix} 0 & -\det M \\ 1 & \operatorname{trace}(M) \end{pmatrix}` of its characteristic
+polynomial $`X^2 - (\operatorname{trace}(M))(X) + \det M`. That is the rational canonical form in
+size two, proved here at the level of matrices; the conjugacy classification of
+$`\operatorname{GL}_2(F)` it yields is in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`.
 
-Being scalar is spelled `M ∈ Set.range (Matrix.scalar (Fin 2))`, as in
-`TauCeti.LinearAlgebra.Matrix.Commute`, and unfolded by
-`TauCeti.mem_range_scalar_fin_two_iff`; that file's commutant computation is the companion result,
-describing the centralizer of a non-scalar matrix rather than its normal form.
+Being scalar is spelled $`M` lying in the {name}`Set.range` of {name}`Matrix.scalar` on
+{lean}`Fin 2`, as in {module}`TauCeti.LinearAlgebra.Matrix.Commute`, and unfolded by
+{name}`TauCeti.mem_range_scalar_fin_two_iff`; that file's commutant computation is the companion
+result, describing the centralizer of a non-scalar matrix rather than its normal form.
 
 ## Main definitions
 
-* `TauCeti.companionFinTwo`: the companion matrix `!![0, -d; 1, t]` of `X² - t X + d`.
+* {forward}`TauCeti.companionFinTwo`: the companion matrix {forward_lean}`!![0, -d; 1, t]` of
+  $`X^2 - t X + d`.
 
 ## Main results
 
-* `TauCeti.exists_forall_mulVec_ne_smul`: a non-scalar `2 × 2` matrix over a semiring has a vector
-  that is not an eigenvector; over a field such a vector is cyclic.
-* `TauCeti.exists_det_mulVec_ne_zero_fin_two`: a non-scalar `2 × 2` matrix `M` over a commutative
-  ring has a vector `v` such that the determinant of `v` and `M *ᵥ v` is not zero.
-* `TauCeti.exists_det_ne_zero_mul_eq_mul_companionFinTwo`: **rational canonical form in size two**,
-  a non-scalar `2 × 2` matrix over a commutative ring is intertwined, by a matrix of nonzero
-  determinant, with the companion matrix of its characteristic polynomial; over a field it is
-  similar to it.
+* {forward}`TauCeti.exists_forall_mulVec_ne_smul`: a non-scalar $`2 \times 2` matrix over a semiring
+  has a vector that is not an eigenvector; over a field such a vector is cyclic.
+* {forward}`TauCeti.exists_det_mulVec_ne_zero_fin_two`: a non-scalar $`2 \times 2` matrix $`M` over
+  a commutative ring has a vector $`v` such that the determinant of $`v` and $`M v` is not zero.
+* {forward}`TauCeti.exists_det_ne_zero_mul_eq_mul_companionFinTwo`: *rational canonical form in size
+  two*, a non-scalar $`2 \times 2` matrix over a commutative ring is intertwined, by a matrix of
+  nonzero determinant, with the companion matrix of its characteristic polynomial; over a field it
+  is similar to it.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 1.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 1.
 -/
 
 public section
@@ -64,10 +69,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (t d : R)
 
-/-- **The companion matrix** `!![0, -d; 1, t]` of the monic quadratic `X² - t X + d`: the matrix of
-multiplication by `X` on `R[X] ⧸ (X² - t X + d)` in the basis `1, X`. Its trace is `t` and its
-determinant is `d`, so it is the normal form that the classification of `2 × 2` matrices runs
-on. -/
+/-- *The companion matrix* {lean}`!![0, -d; 1, t]` of the monic quadratic $`X^2 - t X + d`: the
+matrix of multiplication by $`X` on $`R[X] / (X^2 - t X + d)` in the basis $`1, X`. Its trace is
+{lean}`t` and its determinant is {lean}`d`, so it is the normal form that the classification of
+$`2 \times 2` matrices runs on. -/
 def companionFinTwo : Matrix (Fin 2) (Fin 2) R := !![0, -d; 1, t]
 
 /-- The companion matrix, spelled out entrywise. -/
@@ -81,7 +86,7 @@ theorem det_companionFinTwo : (companionFinTwo t d).det = d := by
 theorem trace_companionFinTwo : (companionFinTwo t d).trace = t := by
   simp [companionFinTwo, Matrix.trace_fin_two_of]
 
-/-- **A companion matrix is never scalar**: its lower-left entry is `1`. -/
+/-- *A companion matrix is never scalar*: its lower-left entry is $`1`. -/
 theorem companionFinTwo_notMem_range_scalar [Nontrivial R] :
     companionFinTwo t d ∉ Set.range (Matrix.scalar (Fin 2)) := by
   rw [mem_range_scalar_fin_two_iff]
@@ -96,8 +101,8 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {M : Matrix (Fin 2) (Fin 2) R}
 
-/-- **A non-scalar `2 × 2` matrix has a vector that is not an eigenvector.** Over a field such a
-vector `v` is cyclic: `v, M *ᵥ v` is a basis. -/
+/-- *A non-scalar $`2 \times 2` matrix has a vector that is not an eigenvector.* Over a field such a
+vector $`v` is cyclic: $`v, M v` is a basis. -/
 theorem exists_forall_mulVec_ne_smul (hM : M ∉ Set.range (Matrix.scalar (Fin 2))) :
     ∃ v : Fin 2 → R, ∀ c : R, M *ᵥ v ≠ c • v := by
   by_contra! hcon
@@ -120,9 +125,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {M : Matrix (Fin 2) (Fin 2) R}
 
-/-- A non-scalar `2 × 2` matrix over a commutative ring has a vector `v` such that the determinant
-of `v` and `M *ᵥ v` is not zero. Over a field this says that `v` is a **cyclic vector**: `v` and
-`M *ᵥ v` form a basis. -/
+/-- A non-scalar $`2 \times 2` matrix over a commutative ring has a vector $`v` such that the
+determinant of $`v` and $`M v` is not zero. Over a field this says that $`v` is a *cyclic vector*:
+$`v` and $`M v` form a basis. -/
 theorem exists_det_mulVec_ne_zero_fin_two (hM : M ∉ Set.range (Matrix.scalar (Fin 2))) :
     ∃ v : Fin 2 → R, (of ![v, M *ᵥ v]).det ≠ 0 := by
   by_contra! h
@@ -133,15 +138,17 @@ theorem exists_det_mulVec_ne_zero_fin_two (hM : M ∉ Set.range (Matrix.scalar (
     simpa [mulVec, dotProduct] using h ![1, 1]
   exact hM (mem_range_scalar_fin_two_iff.2 ⟨h01, h10, by linear_combination h10 - h01 - h11⟩)
 
-/-- **Rational canonical form in size two.** A non-scalar `2 × 2` matrix `M` over a commutative
-ring is intertwined, by a matrix of nonzero determinant, with the companion matrix of its
-characteristic polynomial `X² - (trace M) X + det M`. Over a field the intertwiner is invertible,
-so `M` is similar to that companion matrix.
+/-- *Rational canonical form in size two.* A non-scalar $`2 \times 2` matrix {lean}`M` over a
+commutative ring is intertwined, by a matrix of nonzero determinant, with the companion matrix of
+its characteristic polynomial $`X^2 - (\operatorname{trace}(M))(X) + \det M`. Over a field the
+intertwiner is invertible, so {lean}`M` is similar to that companion matrix.
 
-The statement is an intertwining identity of matrices rather than a conjugacy in `GL₂`: it holds
-over any commutative ring, where a nonzero determinant need not make the intertwiner invertible,
-and for an `M` that is not itself invertible. For an element of `GL₂` over a field, the conjugacy
-form is `TauCeti.isConj_companionGL`. -/
+The statement is an intertwining identity of matrices rather than a conjugacy in
+$`\operatorname{GL}_2`: it holds over any commutative ring, where a nonzero determinant need not
+make the intertwiner invertible, and for an {lean}`M` that is not itself invertible. For an element
+of $`\operatorname{GL}_2` over a field, the conjugacy form is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes")}`TauCeti.isConj_companionGL`.
+-/
 theorem exists_det_ne_zero_mul_eq_mul_companionFinTwo
     (hM : M ∉ Set.range (Matrix.scalar (Fin 2))) :
     ∃ P : Matrix (Fin 2) (Fin 2) R,

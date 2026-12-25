@@ -8,68 +8,75 @@ module
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.Basic
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm-two shell of the Cartan matrix of type `D`
+# The norm-two shell of the Cartan matrix of type $`D`
 
-Let `B = CartanMatrix.D n`, `n ≥ 4`, be the Cartan matrix of type `Dₙ` on the simple-root lattice
-`Q = Fin n → ℤ`. In the classical coordinates `eₘ` of `ℤⁿ` the simple roots, numbered as in
-`CartanMatrix.D`, are the fork root `α₀ = e_(n-2) + e_(n-1)` and `αₖ = e_(n-1-k) - e_(n-k)` for
-`1 ≤ k` (`TauCeti.DynkinType.typeDSimpleRoot`, with zero-based indices). The matrix
-`TauCeti.typeDSimpleRootMatrix n hn` has these roots as its columns, so it sends a vector `a` of `Q`
-to its classical coordinates `∑ₖ aₖ αₖ`, and `B = Dᵀ D` for that matrix `D`
-(`TauCeti.transpose_typeDSimpleRootMatrix_mul_self`): the Gram pairing of `Q` is the standard dot
-product of the classical coordinates.
+Let $`B` = {forward_lean}`CartanMatrix.D n`, $`n \ge 4`, be the Cartan matrix of type $`D_n` on the
+simple-root lattice {forward_lean}`Q = Fin n → ℤ`. In the classical coordinates $`e_m` of
+$`\mathbb{Z}^n` the simple roots, numbered as in {name}`CartanMatrix.D`, are the fork root
+$`\alpha_0 = e_{n-2} + e_{n-1}` and $`\alpha_k = e_{n-1-k} - e_{n-k}` for $`1 \le k`
+({name}`TauCeti.DynkinType.typeDSimpleRoot`, with zero-based indices). The matrix
+{name}`TauCeti.typeDSimpleRootMatrix` applied to $`n` and the hypothesis $`hn` has these roots as
+its columns, so it sends a vector $`a` of $`Q` to its classical coordinates $`\sum_k a_k \alpha_k`,
+and $`B = D^T D` for that matrix $`D` ({forward}`TauCeti.transpose_typeDSimpleRootMatrix_mul_self`):
+the Gram pairing of $`Q` is the standard dot product of the classical coordinates.
 
-The main result is that the classical coordinates identify the norm-two shell of `B`, the roots of
-`Dₙ`, with the integral vectors of squared length two, the classical roots `±eₚ ± e_q`, `p ≠ q`
-(`TauCeti.typeDNormTwoShellEquiv`). The inverse reads off the coefficients of a classical root in
-the simple roots, so the composite with the root enumeration of the pinned root datum
-`TauCeti.DynkinType.typeDSimplyConnectedRootDatum n hn` sends each root index to its coroot
-(`TauCeti.coe_typeDNormTwoShellEquiv_typeDRootEquiv`).
+The main result is that the classical coordinates identify the norm-two shell of $`B`, the roots of
+$`D_n`, with the integral vectors of squared length two, the classical roots $`\pm e_p \pm e_q`,
+$`p \ne q` ({forward}`TauCeti.typeDNormTwoShellEquiv`). The inverse reads off the coefficients of a
+classical root in the simple roots, so the composite with the root enumeration of the pinned root
+datum {name}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum` applied to $`n` and the hypothesis
+$`hn` sends each root index to its coroot
+({forward}`TauCeti.coe_typeDNormTwoShellEquiv_typeDRootEquiv`).
 
-The file also evaluates the ordered sign form `Matrix.orderedSignForm B` of the ordered sign
-cover of `B`. For the order of `Fin n`, the nonzero strictly lower entries of `B` are the `-1`s of
-the two fork bonds `(2, 0)` and `(2, 1)` and of the chain bonds `(k + 1, k)` for `2 ≤ k`
-(`TauCeti.orderedSignForm_cartanMatrix_D`, which holds for every `n`). Writing
-`Sₖ(u) = ∑_{m ≤ k} uₘ` for the partial sums of classical coordinates, the simple-root coefficients
-of a vector are `a_(n-1-k) = Sₖ(D a)` for `k ≤ n - 3`, and the two fork coefficients add up to
-`S_(n-2)(D a)`. Since the order of `Fin n` runs against the classical coordinates, the ordered form
-of `a` and `b` is `-∑_{k < n - 2} S_(k+1)(D b) Sₖ(D a)`
-(`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_range`),
-with no division by `2`, although the simple-root coefficients of a classical vector involve
-halving. Expanding the partial sums, the coefficient of `(D b)ₚ (D a)_q` in minus the ordered form
-is `n - 2 - max (p - 1) q`, truncated at zero
-(`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_sum`); by bilinearity this evaluates the ordered
-sign on any two classical roots.
+The file also evaluates the ordered sign form {name}`Matrix.orderedSignForm` $`B` of the ordered
+sign cover of $`B`. For the order of {forward_lean}`Fin n`, the nonzero strictly lower entries of
+$`B` are the $`-1`s of the two fork bonds $`(2, 0)` and $`(2, 1)` and of the chain bonds
+$`(k + 1, k)` for $`2 \le k` ({forward}`TauCeti.orderedSignForm_cartanMatrix_D`, which holds for
+every $`n`). Writing $`S_k(u) = \sum_{m \le k} u_m` for the partial sums of classical coordinates,
+the simple-root coefficients of a vector are $`a_{n-1-k} = S_k(D a)` for $`k \le n - 3`, and the two
+fork coefficients add up to $`S_{n-2}(D a)`. Since the order of {forward_lean}`Fin n` runs against
+the classical coordinates, the ordered form of $`a` and $`b` is
+$`-\sum_{k < n - 2} S_{k+1}(D b) S_k(D a)`
+({forward}`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_range`), with no division by $`2`, although
+the simple-root coefficients of a classical vector involve halving. Expanding the partial sums, the
+coefficient of $`(D b)_p (D a)_q` in minus the ordered form is
+{forward_lean}`n - 2 - max (p - 1) q`, truncated at zero
+({forward}`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_sum`); by bilinearity this evaluates the
+ordered sign on any two classical roots.
 
 ## Main definitions
 
-* `TauCeti.typeDSimpleRootMatrix`: the simple roots of `Dₙ` as columns in `ℤⁿ`.
-* `TauCeti.typeDNormTwoShellEquiv`: the classical roots of `Dₙ` enumerate the norm-two shell of
-  `CartanMatrix.D n`.
+* {forward}`TauCeti.typeDSimpleRootMatrix`: the simple roots of $`D_n` as columns in
+  $`\mathbb{Z}^n`.
+* {forward}`TauCeti.typeDNormTwoShellEquiv`: the classical roots of $`D_n` enumerate the norm-two
+  shell of {forward_lean}`CartanMatrix.D n`.
 
 ## Main results
 
-* `TauCeti.dotProduct_cartanMatrix_D_mulVec`: the Gram pairing of `CartanMatrix.D n` is the dot
-  product of the classical coordinates.
-* `TauCeti.mem_normTwoShell_cartanMatrix_D_iff`: a vector is a root exactly when its classical
-  coordinates have squared length two.
-* `TauCeti.coe_typeDNormTwoShellEquiv_typeDRootEquiv`: the shell vector of the classical root with
-  index `k` is the coroot of the pinned root datum with index `k`.
-* `TauCeti.sum_filter_typeDSimpleRootMatrix_mulVec_of_add_two_lt` and
-  `TauCeti.sum_filter_typeDSimpleRootMatrix_mulVec_fork`: the partial sums of the classical
+* {forward}`TauCeti.dotProduct_cartanMatrix_D_mulVec`: the Gram pairing of
+  {forward_lean}`CartanMatrix.D n` is the dot product of the classical coordinates.
+* {forward}`TauCeti.mem_normTwoShell_cartanMatrix_D_iff`: a vector is a root exactly when its
+  classical coordinates have squared length two.
+* {forward}`TauCeti.coe_typeDNormTwoShellEquiv_typeDRootEquiv`: the shell vector of the classical
+  root with index $`k` is the coroot of the pinned root datum with index $`k`.
+* {forward}`TauCeti.sum_filter_typeDSimpleRootMatrix_mulVec_of_add_two_lt` and
+  {forward}`TauCeti.sum_filter_typeDSimpleRootMatrix_mulVec_fork`: the partial sums of the classical
   coordinates recover the simple-root coefficients.
-* `TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_range` and
-  `TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_sum`: the ordered sign form in classical
+* {forward}`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_range` and
+  {forward}`TauCeti.orderedSignForm_cartanMatrix_D_eq_sum_sum`: the ordered sign form in classical
   coordinates.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 * I. B. Frenkel and V. G. Kac, *Basic representations of affine Lie algebras and dual resonance
-  models*, Invent. Math. **62** (1980), 23--66.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.8.
+  models*, Invent. Math. *62* (1980), 23--66.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.8.
 -/
 
 public section
@@ -82,10 +89,10 @@ variable {n : ℕ} (hn : 4 ≤ n)
 
 /-! ### Classical coordinates -/
 
-/-- The simple roots of type `Dₙ` in the standard coordinates `eₘ` of `ℤⁿ`: the column at the
-vertex `k` is the simple root `TauCeti.DynkinType.typeDSimpleRoot n _ k`, numbered as in
-`CartanMatrix.D`, that is `e_(n-1-k) - e_(n-k)` for `1 ≤ k` and `e_(n-2) + e_(n-1)` at the fork
-vertex `0`. -/
+/-- The simple roots of type $`D_n` in the standard coordinates $`e_m` of $`\mathbb{Z}^n`: the
+column at the vertex $`k` is the simple root
+{forward_lean}`TauCeti.DynkinType.typeDSimpleRoot n _ k`, numbered as in {name}`CartanMatrix.D`,
+that is $`e_{n-1-k} - e_{n-k}` for $`1 \le k` and $`e_{n-2} + e_{n-1}` at the fork vertex $`0`. -/
 def typeDSimpleRootMatrix (n : ℕ) (hn : 4 ≤ n) : Matrix (Fin n) (Fin n) ℤ :=
   (Matrix.of (typeDSimpleRoot n (le_trans (by norm_num) hn)))ᵀ
 
@@ -94,32 +101,32 @@ theorem typeDSimpleRootMatrix_apply (m k : Fin n) :
     typeDSimpleRootMatrix n hn m k = typeDSimpleRoot n (by omega) k m :=
   (rfl)
 
-/-- The classical coordinates of a vector of `Q` are the combination `∑ₖ aₖ αₖ` of the simple
-roots. -/
+/-- The classical coordinates of a vector of $`Q` are the combination $`\sum_k a_k \alpha_k` of the
+simple roots. -/
 theorem typeDSimpleRootMatrix_mulVec (a : Fin n → ℤ) :
     typeDSimpleRootMatrix n hn *ᵥ a = ∑ k, a k • typeDSimpleRoot n (by omega) k := by
   rw [typeDSimpleRootMatrix, mulVec_transpose, vecMul_eq_sum]
   rfl
 
-/-- The classical coordinates of the simple root `αₖ` of `Q`. -/
+/-- The classical coordinates of the simple root $`\alpha_k` of $`Q`. -/
 theorem typeDSimpleRootMatrix_mulVec_single (k : Fin n) :
     typeDSimpleRootMatrix n hn *ᵥ Pi.single k 1 = typeDSimpleRoot n (by omega) k := by
   ext m
   rw [mulVec_single_one, col_apply, typeDSimpleRootMatrix_apply]
 
-/-- **The Cartan matrix of type `Dₙ` is the Gram matrix of the simple roots.** -/
+/-- *The Cartan matrix of type $`D_n` is the Gram matrix of the simple roots.* -/
 theorem transpose_typeDSimpleRootMatrix_mul_self :
     (typeDSimpleRootMatrix n hn)ᵀ * typeDSimpleRootMatrix n hn = CartanMatrix.D n := by
   rw [typeDSimpleRootMatrix, transpose_transpose, typeDSimpleRoot_mul_transpose_self (by omega)]
 
-/-- The Gram pairing of `CartanMatrix.D n` is the dot product of the classical coordinates. -/
+/-- The Gram pairing of {lean}`CartanMatrix.D n` is the dot product of the classical coordinates. -/
 theorem dotProduct_cartanMatrix_D_mulVec (a b : Fin n → ℤ) :
     a ⬝ᵥ CartanMatrix.D n *ᵥ b =
       (typeDSimpleRootMatrix n hn *ᵥ a) ⬝ᵥ (typeDSimpleRootMatrix n hn *ᵥ b) := by
   rw [← transpose_typeDSimpleRootMatrix_mul_self hn, ← mulVec_mulVec, dotProduct_mulVec,
     vecMul_transpose]
 
-/-- The simple-root coefficients of the classical coordinates of `a` are `a`. -/
+/-- The simple-root coefficients of the classical coordinates of {lean}`a` are {lean}`a`. -/
 @[simp]
 theorem typeDSimpleRootCoordinates_typeDSimpleRootMatrix_mulVec (a : Fin n → ℤ) :
     typeDSimpleRootCoordinates n (by omega) (typeDSimpleRootMatrix n hn *ᵥ a) = a :=
@@ -133,7 +140,7 @@ theorem typeDSimpleRootMatrix_mulVec_typeDSimpleRootCoordinates {v : Fin n → �
   rw [typeDSimpleRootMatrix_mulVec]
   exact sum_smul_typeDSimpleRootCoordinates (by omega) hv
 
-/-- The classical coordinates determine the vector: `a ↦ D *ᵥ a` is injective. -/
+/-- The classical coordinates determine the vector: $`a \mapsto D a` is injective. -/
 theorem typeDSimpleRootMatrix_mulVec_injective :
     Function.Injective (typeDSimpleRootMatrix n hn).mulVec :=
   Function.LeftInverse.injective (g := typeDSimpleRootCoordinates n (by omega))
@@ -141,16 +148,16 @@ theorem typeDSimpleRootMatrix_mulVec_injective :
 
 /-! ### The roots -/
 
-/-- **A vector of `Q` is a root of `Dₙ` exactly when its classical coordinates have squared
-length two.** -/
+/-- *A vector of $`Q` is a root of $`D_n` exactly when its classical coordinates have squared
+length two.* -/
 theorem mem_normTwoShell_cartanMatrix_D_iff {a : Fin n → ℤ} :
     a ∈ (CartanMatrix.D n).normTwoShell ↔
       (typeDSimpleRootMatrix n hn *ᵥ a) ⬝ᵥ (typeDSimpleRootMatrix n hn *ᵥ a) = 2 := by
   rw [mem_normTwoShell, dotProduct_cartanMatrix_D_mulVec hn]
 
-/-- **The roots of type `Dₙ` are the classical roots** `±eₚ ± e_q`, `p ≠ q`, the integral vectors of
-squared length two: a classical root corresponds to its coefficients in the simple roots, and a
-vector of the norm-two shell of `CartanMatrix.D n` to its classical coordinates. -/
+/-- *The roots of type $`D_n` are the classical roots* $`\pm e_p \pm e_q`, $`p \ne q`, the integral
+vectors of squared length two: a classical root corresponds to its coefficients in the simple roots,
+and a vector of the norm-two shell of {lean}`CartanMatrix.D n` to its classical coordinates. -/
 def typeDNormTwoShellEquiv : TypeDRoot n ≃ (CartanMatrix.D n).normTwoShell where
   toFun x := ⟨typeDSimpleRootCoordinates n (by omega) x.val, by
     rw [mem_normTwoShell_cartanMatrix_D_iff hn,
@@ -172,9 +179,10 @@ theorem coe_typeDNormTwoShellEquiv_symm_apply (a : (CartanMatrix.D n).normTwoShe
     ((typeDNormTwoShellEquiv hn).symm a : Fin n → ℤ) = typeDSimpleRootMatrix n hn *ᵥ a.val :=
   (rfl)
 
-/-- **The root of `Dₙ` with index `k` is the coroot with index `k` of the pinned root datum**
-`TauCeti.DynkinType.typeDSimplyConnectedRootDatum n hn`, in simple-coroot coordinates; the Cartan
-matrix being symmetric, this is also the `k`-th classical root in simple-root coordinates. -/
+/-- *The root of $`D_n` with index {lean}`k` is the coroot with index {lean}`k` of the pinned root
+datum* {lean}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum n hn`, in simple-coroot coordinates;
+the Cartan matrix being symmetric, this is also the {lean}`k`-th classical root in simple-root
+coordinates. -/
 theorem coe_typeDNormTwoShellEquiv_typeDRootEquiv (k : Fin (2 * n * (n - 1))) :
     (typeDNormTwoShellEquiv hn (typeDRootEquiv n hn k) : Fin n → ℤ) =
       (typeDSimplyConnectedRootDatum n hn).coroot k := by
@@ -182,11 +190,11 @@ theorem coe_typeDNormTwoShellEquiv_typeDRootEquiv (k : Fin (2 * n * (n - 1))) :
 
 /-! ### Partial sums of classical coordinates -/
 
-/-- The partial sum `∑_{m ≤ K} (αⱼ)ₘ` of the classical coordinates of the simple root `αⱼ`,
-indexed by the Bourbaki position `j' = n - 1 - j` of the node `j`
-(`TauCeti.sum_filter_typeDSimpleRoot`): the chain root `e_j' - e_(j'+1)` contributes `1` exactly
-at `K = j'`, and each of the two coordinates of the fork root `e_(n-2) + e_(n-1)` contributes `1`
-once `K` reaches it. -/
+/-- The partial sum $`\sum_{m \le K} (\alpha_j)_m` of the classical coordinates of the simple root
+$`\alpha_j`, indexed by the Bourbaki position $`j' = n - 1 - j` of the node {lean}`j`
+({forward}`TauCeti.sum_filter_typeDSimpleRoot`): the chain root $`e_j' - e_{j'+1}` contributes $`1`
+exactly at $`K = j'`, and each of the two coordinates of the fork root $`e_{n-2} + e_{n-1}`
+contributes $`1` once {lean}`K` reaches it. -/
 private def typeDSimpleRootPartialSum (n : ℕ) (j : Fin n) (K : ℕ) : ℤ :=
   if j.val + 1 < n then (if j.val = K then 1 else 0)
   else (if n ≤ K + 2 then 1 else 0) + (if n ≤ K + 1 then 1 else 0)
@@ -208,7 +216,7 @@ private theorem sum_filter_typeDSimpleRoot (j : Fin n) (K : ℕ) :
       Finset.mem_univ, true_and]
     split_ifs <;> omega
 
-/-- The partial sums of the classical coordinates of a vector `a` of `Q`, in terms of its
+/-- The partial sums of the classical coordinates of a vector {lean}`a` of $`Q`, in terms of its
 simple-root coefficients. -/
 private theorem sum_filter_typeDSimpleRootMatrix_mulVec (a : Fin n → ℤ) (K : ℕ) :
     ∑ m : Fin n with m.val ≤ K, (typeDSimpleRootMatrix n hn *ᵥ a) m =
@@ -217,8 +225,8 @@ private theorem sum_filter_typeDSimpleRootMatrix_mulVec (a : Fin n → ℤ) (K :
     Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_comm
 
-/-- **Away from the fork, the partial sums of the classical coordinates are the simple-root
-coefficients**: `∑_{m ≤ K} (D a)ₘ = a_(n-1-K)` for `K ≤ n - 3`. -/
+/-- *Away from the fork, the partial sums of the classical coordinates are the simple-root
+coefficients*: $`\sum_{m \le K} (D a)_m = a_{n-1-K}` for $`K \le n - 3`. -/
 theorem sum_filter_typeDSimpleRootMatrix_mulVec_of_add_two_lt (a : Fin n → ℤ) {K : ℕ}
     (hK : K + 2 < n) :
     ∑ m : Fin n with m.val ≤ K, (typeDSimpleRootMatrix n hn *ᵥ a) m =
@@ -233,8 +241,8 @@ theorem sum_filter_typeDSimpleRootMatrix_mulVec_of_add_two_lt (a : Fin n → ℤ
     split_ifs <;> omega
   · simp
 
-/-- **At the fork, the partial sum of the classical coordinates is the sum of the two fork
-coefficients**: `∑_{m ≤ n - 2} (D a)ₘ = a_1 + a_0`. -/
+/-- *At the fork, the partial sum of the classical coordinates is the sum of the two fork
+coefficients*: $`\sum_{m \le n - 2} (D a)_m = a_1 + a_0`. -/
 theorem sum_filter_typeDSimpleRootMatrix_mulVec_fork (a : Fin n → ℤ) :
     ∑ m : Fin n with m.val ≤ n - 2, (typeDSimpleRootMatrix n hn *ᵥ a) m =
       a ⟨1, by omega⟩ + a ⟨0, by omega⟩ := by
@@ -252,8 +260,9 @@ theorem sum_filter_typeDSimpleRootMatrix_mulVec_fork (a : Fin n → ℤ) :
 
 /-! ### The ordered sign form -/
 
-/-- **The ordered form of `CartanMatrix.D n`**: its nonzero strictly lower entries are the `-1`s of
-the two fork bonds `(2, 0)` and `(2, 1)` and of the chain bonds `(k + 1, k)` with `2 ≤ k`. -/
+/-- *The ordered form of {lean}`CartanMatrix.D n`*: its nonzero strictly lower entries are the
+$`-1`s of the two fork bonds $`(2, 0)` and $`(2, 1)` and of the chain bonds $`(k + 1, k)` with
+$`2 \le k`. -/
 theorem orderedSignForm_cartanMatrix_D (a b : Fin n → ℤ) :
     orderedSignForm (CartanMatrix.D n) a b =
       -∑ i : Fin n, ∑ j : Fin n,
@@ -264,10 +273,11 @@ theorem orderedSignForm_cartanMatrix_D (a b : Fin n → ℤ) :
   simp only [CartanMatrix.D, of_apply, Fin.ext_iff, Fin.lt_def]
   split_ifs <;> first | omega | ring
 
-/-- The coefficients of the ordered form in partial sums: summed over `k < n - 2`, the products of
-the partial sums `∑_{m ≤ k + 1} (αᵢ)ₘ` and `∑_{m ≤ k} (αⱼ)ₘ` of two simple roots at Bourbaki
-positions `i` and `j` (`TauCeti.typeDSimpleRootPartialSum`) pair the chain position `j ≤ n - 3`
-with the next position `j + 1`, and also with the fork position `n - 1` when `j = n - 3`. -/
+/-- The coefficients of the ordered form in partial sums: summed over $`k < n - 2`, the products of
+the partial sums $`\sum_{m \le k + 1} (\alpha_i)_m` and $`\sum_{m \le k} (\alpha_j)_m` of two simple
+roots at Bourbaki positions {lean}`i` and {lean}`j` ({name}`TauCeti.typeDSimpleRootPartialSum`) pair
+the chain position $`j \le n - 3` with the next position $`j + 1`, and also with the fork position
+$`n - 1` when $`j = n - 3`. -/
 private theorem sum_range_partialSum_mul_partialSum (i j : Fin n) :
     ∑ k ∈ Finset.range (n - 2),
         typeDSimpleRootPartialSum n i (k + 1) * typeDSimpleRootPartialSum n j k =
@@ -285,10 +295,11 @@ private theorem sum_range_partialSum_mul_partialSum (i j : Fin n) :
   · rw [Finset.sum_eq_zero fun k hk ↦ by rw [Finset.mem_range] at hk; split_ifs <;> omega]
     split_ifs <;> omega
 
-/-- **The ordered form of `CartanMatrix.D n` in classical coordinates.** Writing
-`Sₖ(u) = ∑_{m ≤ k} uₘ` for the partial sums of the classical coordinates, the ordered form of `a`
-and `b` is `-∑_{k < n - 2} S_(k+1)(D b) Sₖ(D a)`. The order of `Fin n` runs from the fork to the
-end of the chain, against the order of the classical coordinates, which is why `b` comes first. -/
+/-- *The ordered form of {lean}`CartanMatrix.D n` in classical coordinates.* Writing
+$`S_k(u) = \sum_{m \le k} u_m` for the partial sums of the classical coordinates, the ordered form
+of {lean}`a` and {lean}`b` is $`-\sum_{k < n - 2} S_{k+1}(D b) S_k(D a)`. The order of {lean}`Fin n`
+runs from the fork to the end of the chain, against the order of the classical coordinates, which is
+why {lean}`b` comes first. -/
 theorem orderedSignForm_cartanMatrix_D_eq_sum_range (a b : Fin n → ℤ) :
     orderedSignForm (CartanMatrix.D n) a b =
       -∑ k ∈ Finset.range (n - 2),
@@ -308,9 +319,10 @@ theorem orderedSignForm_cartanMatrix_D_eq_sum_range (a b : Fin n → ℤ) :
   have := j.isLt
   split_ifs <;> first | omega | ring
 
-/-- **The ordered form of `CartanMatrix.D n` in classical coordinates, coefficientwise.** The
-coefficient of `(D b)ₚ (D a)_q` in `-orderedSignForm (CartanMatrix.D n) a b` is the number
-`n - 2 - max (p - 1) q` (truncated at zero) of indices `k < n - 2` with `p ≤ k + 1` and `q ≤ k`. -/
+/-- *The ordered form of {lean}`CartanMatrix.D n` in classical coordinates, coefficientwise.* The
+coefficient of $`(D b)_p (D a)_q` in {lean}`-orderedSignForm (CartanMatrix.D n) a b` is the number
+{forward_lean}`n - 2 - max (p - 1) q` (truncated at zero) of indices $`k < n - 2` with
+$`p \le k + 1` and $`q \le k`. -/
 theorem orderedSignForm_cartanMatrix_D_eq_sum_sum (a b : Fin n → ℤ) :
     orderedSignForm (CartanMatrix.D n) a b =
       -∑ p : Fin n, ∑ q : Fin n, (typeDSimpleRootMatrix n hn *ᵥ b) p *

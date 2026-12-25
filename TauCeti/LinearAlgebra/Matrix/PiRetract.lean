@@ -13,38 +13,45 @@ import TauCeti.Data.Matrix.Basis
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Trace.Idempotent
 import Mathlib.LinearAlgebra.Matrix.SemiringInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwiners and retracts for homomorphisms of products of matrix algebras
 
-Let `f : (Π i, M_{d i}(K)) → M_N(K)` and `f' : (Π i, M_{d i}(K)) → M_n(K)` be algebra homomorphisms
-out of a finite product of matrix algebras over a field `K`, where `f` need not be unital and `f'`
-is unital. Whenever for every block `i` and index `b : d i` the rank of `f' (E^i_{b, b})` is at
-most that of `f (E^i_{b, b})`, there exist intertwining matrices `P : Matrix N n K` and
-`Q : Matrix n N K` with `Q * P = 1`, `f z * P = P * f' z`, and `f' z * Q = Q * f z` for all `z`.
+Let $`f : (\Pi i, M_{d i}(K)) \to M_N(K)` and $`f' : (\Pi i, M_{d i}(K)) \to M_n(K)` be algebra
+homomorphisms out of a finite product of matrix algebras over a field $`K`, where $`f` need not be
+unital and $`f'` is unital. Whenever for every block $`i` and index $`b : d(i)` the rank of
+$`f' (E^i_{b, b})` is at most that of $`f (E^i_{b, b})`, there exist intertwining matrices
+{forward_lean (ns := Matrix)}`(P : Matrix N n K)` and
+{forward_lean (ns := Matrix)}`(Q : Matrix n N K)` with $`Q \cdot P = 1`,
+$`f(z) \cdot P = P \cdot f'(z)`, and $`f'(z) \cdot Q = Q \cdot f(z)` for all $`z`.
 
 ## Main results
 
-* `Matrix.exists_piMatrix_retract`: rank criterion for `f'` to be a retract of `f` (allowing empty
-  blocks `d i` and non-unital `f`).
-* `Matrix.isUnit_of_mul_eq_one_of_mul_eq_mul`: if `Q * P = 1` and `B * Q = Q * U` with `U`
-  invertible, then `B` is invertible (its inverse is `Q * U⁻¹ * P`).
-* `Matrix.exists_piMatrix_retract_of_trace_eq_one`: characteristic-zero specialization when every
-  `f (E^i_{b, b})` is nonzero and every `f' (E^i_{b, b})` has trace `1`.
+* {forward}`Matrix.exists_piMatrix_retract`: rank criterion for $`f'` to be a retract of $`f`
+  (allowing empty blocks $`d(i)` and non-unital $`f`).
+* {forward}`Matrix.isUnit_of_mul_eq_one_of_mul_eq_mul`: if $`Q \cdot P = 1` and
+  $`B \cdot Q = Q \cdot U` with $`U` invertible, then $`B` is invertible (its inverse is
+  $`Q \cdot U^{-1} \cdot P`).
+* {forward}`Matrix.exists_piMatrix_retract_of_trace_eq_one`: characteristic-zero specialization when
+  every $`f (E^i_{b, b})` is nonzero and every $`f' (E^i_{b, b})` has trace $`1`.
 
 ## Provenance
 
-Adapted from `New.exists_piMatrix_retract` in
-`src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean` and
-`New.exists_retract_of_trace_map_piMatrixUnit_eq_one` in `src/Lib/GaloisRep/Main/CuspidalTypes.lean`
+Adapted from the source's retract theorem in
+[src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean)
+and the source's trace-one retract lemma in
+[src/Lib/GaloisRep/Main/CuspidalTypes.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Main/CuspidalTypes.lean)
 of [grh-lean](https://github.com/lsernau/grh-lean) (commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Generalized to arbitrary finite index types (including empty blocks), non-unital `f`, and two-sided
-intertwining for both `P` and `Q`.
+cf8d57980d503952316f62ee86a46790e7d60e8c, Apache 2.0, Copyright 2026 Anthropic, PBC). Generalized
+to arbitrary finite index types (including empty blocks), non-unital $`f`, and two-sided
+intertwining for both $`P` and $`Q`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Springer GTM 131 (2001), §3.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Springer GTM 131 (2001), §3.
 -/
 
 public section
@@ -61,11 +68,12 @@ variable {K ι N n : Type*} {d : ι → Type*} [Field K] [Finite ι] [DecidableE
   [FunLike F' (Π i, Matrix (d i) (d i) K) (Matrix n n K)]
   [AlgHomClass F' K (Π i, Matrix (d i) (d i) K) (Matrix n n K)]
 
-/-- Let `f` (not necessarily unital) and `f'` (unital) be `K`-algebra homomorphisms from
-`Π i, M_{d i}(K)` to `M_N(K)` and `M_n(K)`. If `(f' (E^i_{b, b})).rank ≤ (f (E^i_{b, b})).rank`
-for every `i` and `b : d i`, then `f'` is a retract of `f`: there exist `P` and `Q` with
-`Q * P = 1`, `f z * P = P * f' z`, and `f' z * Q = Q * f z` for all `z`. Empty blocks `d i` are
-allowed. -/
+/-- Let {lean}`f` (not necessarily unital) and {lean}`f'` (unital) be {lean}`K`-algebra
+homomorphisms from $`\Pi i, M_{d i}(K)` to $`M_N(K)` and $`M_n(K)`. If
+$`\operatorname{rank}(f'(E^i_{b, b})) \le \operatorname{rank}(f(E^i_{b, b}))` for every $`i` and
+$`b : d(i)`, then {lean}`f'` is a retract of {lean}`f`: there exist $`P` and $`Q` with
+$`Q \cdot P = 1`, $`f(z) \cdot P = P \cdot f'(z)`, and $`f'(z) \cdot Q = Q \cdot f(z)` for all $`z`.
+Empty blocks $`d(i)` are allowed. -/
 theorem exists_piMatrix_retract (f : F) (f' : F')
     (h_rank : ∀ i (b : d i),
       (f' (Pi.single i (single b b 1))).rank ≤ (f (Pi.single i (single b b 1))).rank) :
@@ -100,10 +108,10 @@ theorem exists_piMatrix_retract (f : F) (f' : F')
         rw [hU i, ← map_mul, ← map_mul, ← Pi.single_mul, ← Pi.single_mul]; simp
     _ = 1 := by simp_rw [← map_sum]; rw [h_sum, map_one]
 
-/-- Over a field of characteristic zero, if `f` kills no diagonal block unit `E^i_{b, b}` and `f'`
-maps every diagonal block unit `E^i_{b, b}` to a matrix of trace `1`, then `f'` is a retract of
-`f`: there exist `P` and `Q` with `Q * P = 1`, `f z * P = P * f' z`, and `f' z * Q = Q * f z`
-for all `z`. -/
+/-- Over a field of characteristic zero, if {lean}`f` kills no diagonal block unit $`E^i_{b, b}` and
+{lean}`f'` maps every diagonal block unit $`E^i_{b, b}` to a matrix of trace $`1`, then {lean}`f'`
+is a retract of {lean}`f`: there exist $`P` and $`Q` with $`Q \cdot P = 1`,
+$`f(z) \cdot P = P \cdot f'(z)`, and $`f'(z) \cdot Q = Q \cdot f(z)` for all $`z`. -/
 theorem exists_piMatrix_retract_of_trace_eq_one [CharZero K] (f : F) (f' : F')
     (hf_ne : ∀ i (b : d i), f (Pi.single i (single b b 1)) ≠ 0)
     (hf'_trace : ∀ i (b : d i), (f' (Pi.single i (single b b 1))).trace = 1) :
@@ -125,8 +133,8 @@ theorem exists_piMatrix_retract_of_trace_eq_one [CharZero K] (f : F) (f' : F')
 
 end Retract
 
-/-- If `Q * P = 1` and `B * Q = Q * U` with `U` invertible, then `B` is invertible: its inverse is
-`Q * U⁻¹ * P`. -/
+/-- If $`Q \cdot P = 1` and $`B \cdot Q = Q \cdot U` with {lean}`U` invertible, then {lean}`B` is
+invertible: its inverse is $`Q \cdot U^{-1} \cdot P`. -/
 theorem isUnit_of_mul_eq_one_of_mul_eq_mul {m N K : Type*} [Fintype m] [DecidableEq m]
     [Fintype N] [DecidableEq N] [CommSemiring K] {P : Matrix N m K} {Q : Matrix m N K}
     (hQP : Q * P = 1) (U : GL N K) {B : Matrix m m K} (h : B * Q = Q * (U : Matrix N N K)) :

@@ -8,16 +8,21 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit isometry between frames with the same Gram matrix
 
-For a Hermitian `J` and frames `X`, `Y = X M` with the same invertible Gram matrix
-`G = Xᴴ J X = Yᴴ J Y`, the matrix `Matrix.frameTransport J X Y = 1 + (Y - X) G⁻¹ Xᴴ J` carries `X`
-to `Y` (`Matrix.frameTransport_mul`) and is an isometry of `J`
-(`Matrix.conjTranspose_frameTransport_mul_mul`). Unlike Witt's theorem
-(`Matrix.unitaryGroupOf.exists_mem_mul_eq_of_conjTranspose_mul_mul_eq`), this is a formula in
-`X` and `Y`, so it depends continuously on the frames where `Xᴴ J X` is invertible.
+For a Hermitian $`J` and frames $`X`, $`Y = X M` with the same invertible Gram matrix
+$`G = X^{\mathsf{H}} J X = Y^{\mathsf{H}} J Y`, the matrix
+{forward}`Matrix.frameTransport` $`J\,X\,Y = 1 + (Y - X) G^{-1} X^{\mathsf{H}} J` carries $`X` to
+$`Y` ({forward}`Matrix.frameTransport_mul`) and is an isometry of $`J`
+({forward}`Matrix.conjTranspose_frameTransport_mul_mul`). Unlike Witt's theorem
+({name (scope := "TauCeti.LinearAlgebra.Matrix.UnitaryGroup.QuasiReflection")}`Matrix.unitaryGroupOf.exists_mem_mul_eq_of_conjTranspose_mul_mul_eq`),
+this is a formula in $`X` and $`Y`, so it depends continuously on the frames where
+$`X^{\mathsf{H}} J X` is invertible.
 -/
 
 public section
@@ -27,22 +32,24 @@ namespace Matrix
 variable {n m R : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [CommRing R]
   [StarRing R] {J : Matrix n n R} {X Y : Matrix n m R}
 
-/-- The matrix `1 + (Y - X) (Xᴴ J X)⁻¹ Xᴴ J`, an isometry of the Hermitian form `J` carrying the
-frame `X` to `Y` when they have the same invertible Gram matrix and `Y` lies in the span of `X`. -/
+/-- The matrix {lean}`1 + (Y - X) * (Xᴴ * J * X)⁻¹ * Xᴴ * J`, an isometry of the Hermitian form
+{lean}`J` carrying the frame {lean}`X` to {lean}`Y` when they have the same invertible Gram matrix
+and {lean}`Y` lies in the span of {lean}`X`. -/
 noncomputable def frameTransport (J : Matrix n n R) (X Y : Matrix n m R) : Matrix n n R :=
   1 + (Y - X) * (Xᴴ * J * X)⁻¹ * Xᴴ * J
 
 theorem frameTransport_def (J : Matrix n n R) (X Y : Matrix n m R) :
     frameTransport J X Y = 1 + (Y - X) * (Xᴴ * J * X)⁻¹ * Xᴴ * J := (rfl)
 
-/-- If the Gram matrix `Xᴴ J X` is invertible, `Matrix.frameTransport J X Y` carries `X` to `Y`. -/
+/-- If the Gram matrix $`X^{\mathsf{H}} J X` is invertible, {lean}`Matrix.frameTransport J X Y`
+carries {lean}`X` to {lean}`Y`. -/
 theorem frameTransport_mul (hG : IsUnit (Xᴴ * J * X).det) : frameTransport J X Y * X = Y := by
   rw [frameTransport_def, Matrix.add_mul, Matrix.one_mul, Matrix.mul_assoc, Matrix.mul_assoc,
     Matrix.mul_assoc, ← Matrix.mul_assoc Xᴴ, nonsing_inv_mul _ hG, Matrix.mul_one, add_sub_cancel]
 
-/-- If `J` is Hermitian, `Y = X M` and `Y` has the same Gram matrix as `X`, then
-`Matrix.frameTransport J X Y` is an isometry of `J`. (If the Gram matrix is singular, the
-transport is `1`.) -/
+/-- If {lean}`J` is Hermitian, $`Y = X M` and {lean}`Y` has the same Gram matrix as {lean}`X`, then
+{lean}`Matrix.frameTransport J X Y` is an isometry of {lean}`J`. (If the Gram matrix is singular,
+the transport is $`1`.) -/
 theorem conjTranspose_frameTransport_mul_mul (hJ : J.IsHermitian) {M : Matrix m m R}
     (hY : Y = X * M) (hgram : Yᴴ * J * Y = Xᴴ * J * X) :
     (frameTransport J X Y)ᴴ * J * frameTransport J X Y = J := by

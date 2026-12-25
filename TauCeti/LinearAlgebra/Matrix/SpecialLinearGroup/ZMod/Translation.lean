@@ -9,29 +9,34 @@ public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugate powers of the standard translation of `SL₂(ℤ/n)`
+# Conjugate powers of the standard translation of $`\operatorname{SL}_2(\mathbb{Z}/n)`
 
-The standard translation `!![1, 1; 0, 1]` of `SL₂(ℤ/n)` is the transvection with parameter `1`, so
-its `m`-th power is the transvection `!![1, m; 0, 1]`. For a unit `u` modulo `n`, conjugation by
-`diag(u, u⁻¹)` multiplies the parameter of an upper transvection by `u²`. So the translation is
-conjugate to its `u²`-th power, and in every representation of `SL₂(ℤ/n)` the two act with the same
-eigenvalues and multiplicities. This holds for every transvection with parameter `1` in
-`SL_N(ℤ/n)`.
+The standard translation {lean}`!![1, 1; 0, 1]` of $`\operatorname{SL}_2(\mathbb{Z}/n)` is the
+transvection with parameter $`1`, so its $`m`-th power is the transvection
+{forward_lean}`!![1, m; 0, 1]`. For a unit $`u` modulo $`n`, conjugation by
+$`\operatorname{diag}(u, u^{-1})` multiplies the parameter of an upper transvection by $`u^2`. So
+the translation is conjugate to its $`u^2`-th power, and in every representation of
+$`\operatorname{SL}_2(\mathbb{Z}/n)` the two act with the same eigenvalues and multiplicities. This
+holds for every transvection with parameter $`1` in $`\operatorname{SL}_N(\mathbb{Z}/n)`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.isConj_transvection_one_pow_val_sq`: the transvection with parameter
-  `1` is conjugate to its `u²`-th power for every unit `u` modulo `n`.
+* {forward}`Matrix.SpecialLinearGroup.isConj_transvection_one_pow_val_sq`: the transvection with
+  parameter $`1` is conjugate to its $`u^2`-th power for every unit $`u` modulo $`n`.
 -/
 
 public section
 
 namespace Matrix.SpecialLinearGroup
 
-/-- **The transvection with parameter `1` is conjugate to its `u²`-th power** for every unit `u`
-modulo `n`. For the upper transvection of `SL₂(ℤ/n)` this is the translation `!![1, 1; 0, 1]`. -/
+/-- *The transvection with parameter $`1` is conjugate to its $`u^2`-th power* for every unit
+{lean}`u` modulo {lean}`n`. For the upper transvection of $`\operatorname{SL}_2(\mathbb{Z}/n)` this
+is the translation {lean}`!![1, 1; 0, 1]`. -/
 theorem isConj_transvection_one_pow_val_sq {n : ℕ} {N : Type*} [Fintype N] [DecidableEq N]
     {i j : N} (hij : i ≠ j) (u : (ZMod n)ˣ) :
     IsConj (transvection hij (1 : ZMod n))

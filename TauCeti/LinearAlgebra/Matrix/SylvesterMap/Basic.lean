@@ -9,50 +9,59 @@ public import Mathlib.LinearAlgebra.Matrix.Bilinear
 public import TauCeti.LinearAlgebra.Eigenspace.Intertwining
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sylvester operator on matrices
 
-For square matrices `A` of size `m` and `B` of size `n` over a commutative ring, the Sylvester
-map `Matrix.sylvesterMap A B` is the linear map `X ↦ A * X - X * B` on `m × n` matrices, the
-difference of `Matrix.mulLeftLinearMap` and `Matrix.mulRightLinearMap`. Its equation
-`A * X - X * B = C` is the Sylvester equation.
+For square matrices $`A` of size $`m` and $`B` of size $`n` over a commutative ring, the Sylvester
+map {forward}`Matrix.sylvesterMap` of $`A` and $`B` is the linear map
+$`X \mapsto A \cdot X - X \cdot B` on $`m \times n` matrices, the difference of
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Bilinear")}`Matrix.mulLeftLinearMap` and
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Bilinear")}`Matrix.mulRightLinearMap`. Its equation
+$`A \cdot X - X \cdot B = C` is the Sylvester equation.
 
 Over an algebraically closed field the spectrum of the Sylvester map is the set of differences
-`λ - μ` of an eigenvalue `λ` of `A` and an eigenvalue `μ` of `B`, so the Sylvester equation has a
-unique solution for every right side exactly when `A` and `B` have no common eigenvalue. Both
-statements fail over `ℝ`: the rotation `A = !![0, -1; 1, 0]` has no real eigenvalue, yet
-`X ↦ A * X - X * A` kills `X = 1`. When `m` or `n` is empty both spectra of the conclusion are
-empty and the map is bijective.
+$`\lambda - \mu` of an eigenvalue $`\lambda` of $`A` and an eigenvalue $`\mu` of $`B`, so the
+Sylvester equation has a unique solution for every right side exactly when $`A` and $`B` have no
+common eigenvalue. Both statements fail over $`\mathbb{R}`: the rotation
+{forward_lean}`A = !![0, -1; 1, 0]` has no real eigenvalue, yet $`X \mapsto A \cdot X - X \cdot A`
+kills $`X = 1`. When $`m` or $`n` is empty both spectra of the conclusion are empty and the map is
+bijective.
 
-The inclusion of the spectrum in the set of differences rests on an abstract statement: if a
-nonzero linear map `X : E → F` from a finite-dimensional space satisfies `A ∘ X = X ∘ B + z • X`,
-then `z = a - b` for spectral values `a` of `A` and `b` of `B`. The reverse inclusion uses the
-rank-one matrices `u vᵀ` built from right and left eigenvectors of `A` and `B`, respectively.
+The inclusion of the spectrum in the set of differences rests on an abstract statement: if a nonzero
+linear map $`X : E \to F` from a finite-dimensional space satisfies
+$`A \circ X = X \circ B + z \cdot X`, then $`z = a - b` for spectral values $`a` of $`A` and $`b` of
+$`B`. The reverse inclusion uses the rank-one matrices $`u v^T` built from right and left
+eigenvectors of $`A` and $`B`, respectively.
 
 ## Main results
 
-* `Matrix.sylvesterMap A B`: the Sylvester map `X ↦ A * X - X * B`.
-* `Matrix.image2_sub_subset_spectrum_sylvesterMap`: over any field, differences of eigenvalues
-  belong to the Sylvester spectrum.
-* `Matrix.disjoint_spectrum_of_bijective_sylvesterMap`: over any field, bijectivity implies
+* {forward}`Matrix.sylvesterMap` of $`A` and $`B`: the Sylvester map
+  $`X \mapsto A \cdot X - X \cdot B`.
+* {forward}`Matrix.image2_sub_subset_spectrum_sylvesterMap`: over any field, differences of
+  eigenvalues belong to the Sylvester spectrum.
+* {forward}`Matrix.disjoint_spectrum_of_bijective_sylvesterMap`: over any field, bijectivity implies
   disjoint spectra.
-* `Matrix.spectrum_sylvesterMap`: over an algebraically closed field, the spectrum of the
-  Sylvester map is `{λ - μ | λ ∈ σ(A), μ ∈ σ(B)}`.
-* `Matrix.bijective_sylvesterMap_iff`: over an algebraically closed field, the Sylvester map is
-  bijective if and only if the spectra of `A` and `B` are disjoint.
+* {forward}`Matrix.spectrum_sylvesterMap`: over an algebraically closed field, the spectrum of the
+  Sylvester map is $`\{\lambda - \mu \mid \lambda \in \sigma(A), \mu \in \sigma(B)\}`.
+* {forward}`Matrix.bijective_sylvesterMap_iff`: over an algebraically closed field, the Sylvester
+  map is bijective if and only if the spectra of $`A` and $`B` are disjoint.
 
 ## References
 
-* G. W. Stewart, J.-G. Sun, *Matrix Perturbation Theory*, Academic Press, 1990: Theorem V.1.3,
+* G. W. Stewart, J.-G. Sun, _Matrix Perturbation Theory_, Academic Press, 1990: Theorem V.1.3,
   p. 222, and Corollary V.1.4, p. 223.
-* N. J. Higham, *Functions of Matrices*, SIAM, 2008: Lemma 15.1, p. 370 (with `B` replaced by
-  `-B`).
+* N. J. Higham, _Functions of Matrices_, SIAM, 2008: Lemma 15.1, p. 370 (with $`B` replaced by
+  $`-B`).
 
-The definition and the spectrum computation are adapted from the Lean project `lean-NASC`
+The definition and the spectrum computation are adapted from the Lean project lean-NASC
 (https://github.com/bjbraams/lean-NASC), file
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean` (`sylvesterLinearMap`,
-`exists_sub_mem_spectrum_of_intertwining`, `spectrum_sylvesterLinearMap`).
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean (its Sylvester linear map definition,
+{name (full := Module.End.exists_sub_mem_spectrum_of_intertwining)}`exists_sub_mem_spectrum_of_intertwining`,
+its theorem on the spectrum of the Sylvester linear map).
 -/
 
 public section
@@ -68,19 +77,20 @@ section CommRing
 
 variable [CommRing R]
 
-/-- The *Sylvester map* `X ↦ A * X - X * B` on `m × n` matrices, for square matrices `A` of size
-`m` and `B` of size `n`. Its equation `sylvesterMap A B X = C` is the Sylvester equation. -/
+/-- The _Sylvester map_ $`X \mapsto A \cdot X - X \cdot B` on $`m \times n` matrices, for square
+matrices {lean}`A` of size {lean}`m` and {lean}`B` of size {lean}`n`. Its equation
+{lean}`fun (X C : Matrix m n R) => sylvesterMap A B X = C` is the Sylvester equation. -/
 def sylvesterMap (A : Matrix m m R) (B : Matrix n n R) :
     Matrix m n R →ₗ[R] Matrix m n R :=
   mulLeftLinearMap n R A - mulRightLinearMap m R B
 
-/-- The Sylvester map is the difference of left multiplication by `A` and right multiplication
-by `B`. -/
+/-- The Sylvester map is the difference of left multiplication by {lean}`A` and right multiplication
+by {lean}`B`. -/
 theorem sylvesterMap_def (A : Matrix m m R) (B : Matrix n n R) :
     sylvesterMap A B = mulLeftLinearMap n R A - mulRightLinearMap m R B :=
   (rfl)
 
-/-- The Sylvester map sends `X` to `A * X - X * B`. -/
+/-- The Sylvester map sends {lean}`X` to $`A \cdot X - X \cdot B`. -/
 @[simp]
 theorem sylvesterMap_apply (A : Matrix m m R) (B : Matrix n n R) (X : Matrix m n R) :
     sylvesterMap A B X = A * X - X * B :=
@@ -96,8 +106,8 @@ end CommRing
 
 variable {K : Type*} [Field K] [DecidableEq m] [DecidableEq n]
 
-/-- Over any field, each difference of a spectral value of `A` and a spectral value of `B`
-belongs to the spectrum of the Sylvester map. -/
+/-- Over any field, each difference of a spectral value of {lean}`A` and a spectral value of
+{lean}`B` belongs to the spectrum of the Sylvester map. -/
 theorem image2_sub_subset_spectrum_sylvesterMap (A : Matrix m m K) (B : Matrix n n K) :
     image2 (· - ·) (spectrum K A) (spectrum K B) ⊆ spectrum K (sylvesterMap A B) := by
   rintro _ ⟨a, ha, b, hb, rfl⟩
@@ -116,8 +126,8 @@ theorem image2_sub_subset_spectrum_sylvesterMap (A : Matrix m m K) (B : Matrix n
     · simp [hu.2, hv.2]
   exact (Module.End.hasEigenvalue_of_hasEigenvector hX).mem_spectrum
 
-/-- Over any field, bijectivity of the Sylvester map implies that the spectra of `A` and `B`
-are disjoint. -/
+/-- Over any field, bijectivity of the Sylvester map implies that the spectra of {lean}`A` and
+{lean}`B` are disjoint. -/
 theorem disjoint_spectrum_of_bijective_sylvesterMap (A : Matrix m m K) (B : Matrix n n K)
     (h : Function.Bijective (sylvesterMap A B)) : Disjoint (spectrum K A) (spectrum K B) := by
   have hzero : (0 : K) ∉ spectrum K (sylvesterMap A B) :=
@@ -128,9 +138,9 @@ theorem disjoint_spectrum_of_bijective_sylvesterMap (A : Matrix m m K) (B : Matr
 
 variable [IsAlgClosed K]
 
-/-- **The spectrum of the Sylvester map.** Over an algebraically closed field, the spectrum of
-`X ↦ A * X - X * B` is the set of differences `λ - μ` of an eigenvalue `λ` of `A` and an
-eigenvalue `μ` of `B`. -/
+/-- *The spectrum of the Sylvester map.* Over an algebraically closed field, the spectrum of
+$`X \mapsto A \cdot X - X \cdot B` is the set of differences $`\lambda - \mu` of an eigenvalue
+$`\lambda` of {lean}`A` and an eigenvalue $`\mu` of {lean}`B`. -/
 theorem spectrum_sylvesterMap (A : Matrix m m K) (B : Matrix n n K) :
     spectrum K (sylvesterMap A B) = image2 (· - ·) (spectrum K A) (spectrum K B) := by
   apply Set.Subset.antisymm
@@ -148,9 +158,9 @@ theorem spectrum_sylvesterMap (A : Matrix m m K) (B : Matrix n n K) :
     exact hz ▸ mem_image2_of_mem ha hb
   · exact image2_sub_subset_spectrum_sylvesterMap A B
 
-/-- **Unique solvability of the Sylvester equation.** Over an algebraically closed field,
-`A * X - X * B = C` has a unique solution `X` for every right side `C` if and only if `A` and `B`
-have no common eigenvalue. -/
+/-- *Unique solvability of the Sylvester equation.* Over an algebraically closed field,
+$`A \cdot X - X \cdot B = C` has a unique solution $`X` for every right side $`C` if and only if
+{lean}`A` and {lean}`B` have no common eigenvalue. -/
 theorem bijective_sylvesterMap_iff (A : Matrix m m K) (B : Matrix n n K) :
     Function.Bijective (sylvesterMap A B) ↔ Disjoint (spectrum K A) (spectrum K B) := by
   refine ⟨disjoint_spectrum_of_bijective_sylvesterMap A B, fun h ↦ ?_⟩

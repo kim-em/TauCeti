@@ -13,29 +13,33 @@ public import TauCeti.GroupTheory.Perm.Cycle.Coeff
 -- The finite certificates evaluate the existing private coordinate table and numbered permutation.
 import all TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.Basic
 import all TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed root orbits of the E₆ diagram reversal
 
 The existing seventy-two Bourbaki-numbered coroots enumerate the entire norm-two shell of
-`CartanMatrix.E 6`, in simple-root coordinates. The numbered diagram reversal acts on this
-list by `TauCeti.E6Shell.reversal`. Its forty-eight orbits have explicit representatives:
+{lean}`CartanMatrix.E 6`, in simple-root coordinates. The numbered diagram reversal acts on this
+list by {forward}`TauCeti.E6Shell.reversal`. Its forty-eight orbits have explicit representatives:
 twenty-four singleton orbits and twenty-four pairs. The first twenty-four representatives
 are positive roots and the remaining ones are their negatives.
 
-The ordered-cover lift is not the unsigned root permutation. `rootSign` records every
-inversion sign: fourteen pairs have sign minus one at both ends. Every singleton has sign
-one, so all root cycles have positive monodromy. These certificates supply the root indices
-and signs for constructing invariant root vectors, without identifying the resulting fixed
-integral lattice with a normalized folded Chevalley lattice.
+The ordered-cover lift is not the unsigned root permutation.
+{forward (full := TauCeti.E6Shell.rootSign)}`rootSign` records every inversion sign: fourteen pairs
+have sign minus one at both ends. Every singleton has sign one, so all root cycles have positive
+monodromy. These certificates supply the root indices and signs for constructing invariant root
+vectors, without identifying the resulting fixed integral lattice with a normalized folded Chevalley
+lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate V.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8–7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate V.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8–7.9.
 
-The root coordinates are reused from `TauCeti.DynkinType.e6Coroot`; no second root table is
-introduced. The sign convention is `Matrix.inversionSign`, not a choice of signs on orbits.
+The root coordinates are reused from {name}`TauCeti.DynkinType.e6Coroot`; no second root table is
+introduced. The sign convention is {name}`Matrix.inversionSign`, not a choice of signs on orbits.
 -/
 
 public section

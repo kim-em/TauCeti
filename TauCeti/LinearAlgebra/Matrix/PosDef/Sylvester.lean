@@ -10,23 +10,27 @@ public import TauCeti.LinearAlgebra.Matrix.LU
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Algebra.Order.Star.Basic
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sylvester’s criterion
 
 ## Main results
 
-* `Matrix.posDef_iff_forall_det_leadingMinor_pos`: a Hermitian matrix over a star-ordered
+* {forward}`Matrix.posDef_iff_forall_det_leadingMinor_pos`: a Hermitian matrix over a star-ordered
   field is positive definite exactly when all its leading principal minors are positive.
-* `Matrix.PosDef.posDef_iff_det_pos_of_toBlocks₁₁`: a Hermitian matrix with a positive definite
-  leading block and at most one additional row and column is positive definite exactly when
+* {forward}`Matrix.PosDef.posDef_iff_det_pos_of_toBlocks₁₁`: a Hermitian matrix with a positive
+  definite leading block and at most one additional row and column is positive definite exactly when
   its determinant is positive.
-* `Matrix.posDef_iff_forall_principalMinor_pos`: a Hermitian matrix over a star-ordered field is
-  positive definite exactly when its principal minor on every finite set of indices is positive.
+* {forward}`Matrix.posDef_iff_forall_principalMinor_pos`: a Hermitian matrix over a star-ordered
+  field is positive definite exactly when its principal minor on every finite set of indices is
+  positive.
 
 ## References
 
-* Jun Lu, *Numerical Matrix Decomposition*, arXiv:2107.02579, v7 (December 2024),
+* Jun Lu, _Numerical Matrix Decomposition_, arXiv:2107.02579, v7 (December 2024),
   Theorem 3.17, p. 77.
 -/
 
@@ -34,7 +38,7 @@ public section
 
 namespace Matrix
 
-/-- A Hermitian matrix `T` obtained by bordering a positive definite leading block by
+/-- A Hermitian matrix {lean}`T` obtained by bordering a positive definite leading block by
 at most one row and column is positive definite exactly when its determinant is positive. -/
 theorem PosDef.posDef_iff_det_pos_of_toBlocks₁₁ {𝕜 m l : Type*} [Field 𝕜] [PartialOrder 𝕜]
     [StarRing 𝕜] [StarOrderedRing 𝕜] [Fintype m] [DecidableEq m] [Fintype l] [DecidableEq l]
@@ -66,9 +70,9 @@ theorem PosDef.posDef_iff_det_pos_of_toBlocks₁₁ {𝕜 m l : Type*} [Field �
   have hblock : (fromBlocks A B Bᴴ D).PosSemidef := (fromBlocks₁₁ B D hA).mpr hSsemidef
   exact hblock.posDef_iff_det_ne_zero.mpr hdet.ne'
 
-/-- Sylvester’s criterion: a Hermitian matrix over a star-ordered field (for example `ℝ` or
-`ℂ` with its standard star order) is positive definite exactly when every leading principal
-minor is positive, including the empty minor. For the real symmetric case, see Jun Lu,
+/-- Sylvester’s criterion: a Hermitian matrix over a star-ordered field (for example $`\mathbb{R}`
+or $`\mathbb{C}` with its standard star order) is positive definite exactly when every leading
+principal minor is positive, including the empty minor. For the real symmetric case, see Jun Lu,
 Theorem 3.17, in the module references. -/
 theorem posDef_iff_forall_det_leadingMinor_pos {𝕜 : Type*} [Field 𝕜] [PartialOrder 𝕜] [StarRing 𝕜]
     [StarOrderedRing 𝕜] {n : ℕ}

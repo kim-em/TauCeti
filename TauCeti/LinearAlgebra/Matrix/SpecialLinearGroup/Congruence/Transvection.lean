@@ -6,33 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transvections in principal congruence subgroups of `SLι`
+# Transvections in principal congruence subgroups of $`\operatorname{SL}_\iota`
 
-Let `A` be a commutative ring, `I` an ideal of `A`, and write `SLι(A, I)` for the principal
-congruence subgroup of level `I`, the kernel of reduction `SLι(A) → SLι(A ⧸ I)`. Its off-diagonal
-entries lie in `I` and its diagonal entries are congruent to `1` modulo `I`. For `t ∈ I` the
-transvection `eᵢⱼ(t) = 1 + t Eᵢⱼ` lies in `SLι(A, I)`; these are the generators of the relative
-elementary subgroup `Eι(A, I)` as a normal subgroup of `Eι(A)`.
+Let $`A` be a commutative ring, $`I` an ideal of $`A`, and write $`\operatorname{SL}_\iota(A, I)`
+for the principal congruence subgroup of level $`I`, the kernel of reduction
+$`\operatorname{SL}_\iota(A) \to \operatorname{SL}_\iota(A / I)`. Its off-diagonal entries lie in
+$`I` and its diagonal entries are congruent to $`1` modulo $`I`. For $`t \in I` the transvection
+$`e_{ij}(t) = 1 + t E_{ij}` lies in $`\operatorname{SL}_\iota(A, I)`; these are the generators of
+the relative elementary subgroup $`E_\iota(A, I)` as a normal subgroup of $`E_\iota(A)`.
 
-If there is a third index `l`, then `eᵢⱼ(t)` is the commutator of `eᵢₗ(t) ∈ SLι(A, I)` with the
-elementary matrix `eₗⱼ(1)`. Hence a homomorphism on `SLι(A, I)` that is invariant under
-conjugation by elementary matrices kills every such transvection.
+If there is a third index $`l`, then $`e_{ij}(t)` is the commutator of
+$`e_{il}(t) \in \operatorname{SL}_\iota(A, I)` with the elementary matrix $`e_{lj}(1)`. Hence a
+homomorphism on $`\operatorname{SL}_\iota(A, I)` that is invariant under conjugation by elementary
+matrices kills every such transvection.
 
 ## Main definitions
 
-* `Matrix.SpecialLinearGroup.transvectionKer`: the transvection `eᵢⱼ(t)`, `t ∈ I`, as an
-  element of `SLι(A, I)`.
+* {forward}`Matrix.SpecialLinearGroup.transvectionKer`: the transvection $`e_{ij}(t)`, $`t \in I`,
+  as an element of $`\operatorname{SL}_\iota(A, I)`.
 
 ## Main results
 
-* `Function.Embedding.extendSLKer_transvectionKer`: extension by the identity along `e : ι ↪ κ`
-  sends `eᵢⱼ(t)` to `e_{e i, e j}(t)`.
-* `TauCeti.map_transvectionKer_eq_one`, `TauCeti.map_eq_one_of_coe_eq_transvection`: a
-  homomorphism on `SLι(A, I)` invariant under conjugation by elementary matrices kills the
-  transvections of `SLι(A, I)` that have a third index;
-  `TauCeti.map_transvectionKer_eq_one_of_three_le_card` finds that index when `3 ≤ card ι`.
+* {forward}`Function.Embedding.extendSLKer_transvectionKer`: extension by the identity along
+  $`e : \iota \hookrightarrow \kappa` sends $`e_{ij}(t)` to $`e_{e i, e j}(t)`.
+* {forward}`TauCeti.map_transvectionKer_eq_one`,
+  {forward}`TauCeti.map_eq_one_of_coe_eq_transvection`: a homomorphism on
+  $`\operatorname{SL}_\iota(A, I)` invariant under conjugation by elementary matrices kills the
+  transvections of $`\operatorname{SL}_\iota(A, I)` that have a third index;
+  {forward}`TauCeti.map_transvectionKer_eq_one_of_three_le_card` finds that index when
+  $`3 \le \operatorname{card} \iota`.
 -/
 
 public section
@@ -43,7 +50,8 @@ namespace Matrix.SpecialLinearGroup
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Type*} [CommRing A] {I : Ideal A}
 
-/-- The transvection `eᵢⱼ(t) = 1 + t Eᵢⱼ` with `t ∈ I`, as an element of `SLι(A, I)`. -/
+/-- The transvection $`e_{ij}(t) = 1 + t E_{ij}` with $`t \in I`, as an element of
+$`\operatorname{SL}_\iota(A, I)`. -/
 def transvectionKer {i j : ι} (hij : i ≠ j) {t : A} (ht : t ∈ I) :
     (map (n := ι) (Ideal.Quotient.mk I)).ker :=
   ⟨transvection hij t, mem_ker_map_quotientMk_iff.2 fun a b ↦ by
@@ -51,8 +59,8 @@ def transvectionKer {i j : ι} (hij : i ≠ j) {t : A} (ht : t ∈ I) :
     split_ifs
     exacts [ht, I.zero_mem]⟩
 
-/-- The underlying matrix of `Matrix.SpecialLinearGroup.transvectionKer` is the transvection
-`eᵢⱼ(t)`. -/
+/-- The underlying matrix of {name}`Matrix.SpecialLinearGroup.transvectionKer` is the transvection
+$`e_{ij}(t)`. -/
 @[simp]
 theorem coe_transvectionKer {i j : ι} (hij : i ≠ j) {t : A} (ht : t ∈ I) :
     ((transvectionKer hij ht : (map (n := ι) (Ideal.Quotient.mk I)).ker) :
@@ -66,8 +74,8 @@ namespace Function.Embedding
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] {A : Type*}
   [CommRing A] {I : Ideal A}
 
-/-- Extension by the identity sends a transvection of `SLι(A, I)` to the transvection at the image
-indices. -/
+/-- Extension by the identity sends a transvection of $`\operatorname{SL}_\iota(A, I)` to the
+transvection at the image indices. -/
 @[simp]
 theorem extendSLKer_transvectionKer (e : ι ↪ κ) {i j : ι} (hij : i ≠ j) {t : A} (ht : t ∈ I) :
     e.extendSLKer (Ideal.Quotient.mk I) (SpecialLinearGroup.transvectionKer hij ht) =
@@ -83,9 +91,10 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Type*} [CommRing A] {I : Ideal A}
   {C : Type*} [Group C]
 
-/-- **Relative transvections are killed.** A homomorphism on `SLι(A, I)` invariant under
-conjugation by elementary matrices kills the transvection `eᵢⱼ(t)`, `t ∈ I`, provided there is a
-third index `l`: `eᵢⱼ(t)` is the commutator of `eᵢₗ(t)` with the elementary matrix `eₗⱼ(1)`. -/
+/-- *Relative transvections are killed.* A homomorphism on $`\operatorname{SL}_\iota(A, I)`
+invariant under conjugation by elementary matrices kills the transvection $`e_{ij}(t)`, $`t \in I`,
+provided there is a third index {lean}`l`: $`e_{ij}(t)` is the commutator of $`e_{il}(t)` with the
+elementary matrix $`e_{lj}(1)`. -/
 theorem map_transvectionKer_eq_one
     {κ : (SpecialLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker →* C}
     (hκ : ∀ x : SpecialLinearGroup ι A, SpecialLinearGroup.toGL x ∈ elementarySubgroup ι A →
@@ -108,8 +117,8 @@ theorem map_transvectionKer_eq_one
     group
   rw [h, map_mul, hκ _ hy, map_inv, mul_inv_cancel]
 
-/-- **Relative transvections are killed** when `ι` has at least three elements, so that a third
-index is always available for `TauCeti.map_transvectionKer_eq_one`. -/
+/-- *Relative transvections are killed* when {lean}`ι` has at least three elements, so that a third
+index is always available for {name}`TauCeti.map_transvectionKer_eq_one`. -/
 theorem map_transvectionKer_eq_one_of_three_le_card (hι : 3 ≤ Fintype.card ι)
     {κ : (SpecialLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker →* C}
     (hκ : ∀ x : SpecialLinearGroup ι A, SpecialLinearGroup.toGL x ∈ elementarySubgroup ι A →
@@ -121,8 +130,10 @@ theorem map_transvectionKer_eq_one_of_three_le_card (hι : 3 ≤ Fintype.card ι
   rw [Finset.mem_insert, Finset.mem_singleton, not_or] at hl
   exact map_transvectionKer_eq_one hκ hij (Ne.symm hl.1) hl.2 ht
 
-/-- **Relative transvections are killed**, for an element of `SLι(A, I)` given as a transvection
-`eᵢⱼ(t)` of `SLι(A)`: then `t ∈ I`, and `TauCeti.map_transvectionKer_eq_one` applies. -/
+/-- *Relative transvections are killed*, for an element of $`\operatorname{SL}_\iota(A, I)` given as
+a transvection $`e_{ij}(t)` of $`\operatorname{SL}_\iota(A)`: then $`t \in I`, and
+{name}`TauCeti.map_transvectionKer_eq_one` applies.
+-/
 theorem map_eq_one_of_coe_eq_transvection
     {κ : (SpecialLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker →* C}
     (hκ : ∀ x : SpecialLinearGroup ι A, SpecialLinearGroup.toGL x ∈ elementarySubgroup ι A →

@@ -11,49 +11,54 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pfaffian of a matrix
 
-The **Pfaffian** of a square matrix `A` over a commutative ring, indexed by a finite linear
-order `α`, is the signed sum over the perfect matchings `D` of `α`
+The *Pfaffian* of a square matrix $`A` over a commutative ring, indexed by a finite linear
+order $`\alpha`, is the signed sum over the perfect matchings $`D` of $`\alpha`
 
-`pfaffian A = ∑ D, (-1) ^ (number of crossings of D) * ∏ (arcs x < D x), A x (D x)`.
+$`\operatorname{pfaffian}(A) = \sum_{D} (-1)^{\text{number of crossings of } D} \prod_{\text{arcs } x < D(x)} A(x, D(x))`.
 
 It reads only the entries above the diagonal, so it is defined for every square matrix; for an
-alternating matrix (`Aᵀ = -A` with zero diagonal) its square is the determinant (Cayley; Haber,
+alternating matrix ($`A^T = -A` with zero diagonal) its square is the determinant (Cayley; Haber,
 Theorem 4). This file sets up the definition with the rules needed to compute with it: the
 values on an empty type and on a type of odd cardinality, compatibility with ring
 homomorphisms and scalar multiplication, invariance under order-preserving relabelling, and the
 expansion along the first row,
 
-`pfaffian A = ∑_{j = 1}^{n + 1} (-1) ^ (j - 1) * A 0 j * pfaffian A'_j`,
+$`\operatorname{pfaffian}(A) = \sum_{j = 1}^{n + 1} (-1)^{j - 1} A(0, j) \operatorname{pfaffian}(A'_j)`,
 
-where `A'_j` is `A` with rows and columns `0` and `j` removed. The sign is the parity of the
-number of points strictly between `0` and `j`, which is the parity of the number of arcs that
-the arc `{0, j}` crosses.
+where $`A'_j` is $`A` with rows and columns $`0` and $`j` removed. The sign is the parity of the
+number of points strictly between $`0` and $`j`, which is the parity of the number of arcs that
+the arc $`\{0, j\}` crosses.
 
 ## Main definitions
 
-* `Matrix.pfaffian A`: the Pfaffian of `A`, as a signed sum over perfect matchings.
+* {forward}`Matrix.pfaffian` $`A`: the Pfaffian of $`A`, as a signed sum over perfect matchings.
 
 ## Main results
 
-* `Matrix.pfaffian_eq_sum_mul_pfaffian_submatrix`: expansion along the row of the least index.
-* `Matrix.pfaffian_succ_row`: expansion along the first row of a matrix indexed by
-  `Fin (n + 2)`.
-* `Matrix.pfaffian_fin_two`, `Matrix.pfaffian_fin_four`: the Pfaffians of `2 × 2` and `4 × 4`
-  matrices.
-* `Matrix.pfaffian_map`, `Matrix.pfaffian_smul`, `Matrix.pfaffian_submatrix_orderIso`.
-* `Matrix.pfaffian_submatrix_perm`: simultaneous permutation of rows and columns scales
+* {forward}`Matrix.pfaffian_eq_sum_mul_pfaffian_submatrix`: expansion along the row of the least
+  index.
+* {forward}`Matrix.pfaffian_succ_row`: expansion along the first row of a matrix indexed by
+  {forward_lean}`Fin (n + 2)`.
+* {forward}`Matrix.pfaffian_fin_two`, {forward}`Matrix.pfaffian_fin_four`: the Pfaffians of
+  $`2 \times 2` and $`4 \times 4` matrices.
+* {forward}`Matrix.pfaffian_map`, {forward}`Matrix.pfaffian_smul`,
+  {forward}`Matrix.pfaffian_submatrix_orderIso`.
+* {forward}`Matrix.pfaffian_submatrix_perm`: simultaneous permutation of rows and columns scales
   the Pfaffian by the permutation sign for skew-symmetric off-diagonal entries.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, (10)–(12) for the definition
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, (10)–(12) for the definition
   as a sum over perfect matchings.
-* A. Yu. Kitaev, *Unpaired Majorana fermions in quantum wires*, Physics-Uspekhi 44 (2001),
-  the example after (20) for the `4 × 4` Pfaffian.
+* A. Yu. Kitaev, _Unpaired Majorana fermions in quantum wires_, Physics-Uspekhi 44 (2001),
+  the example after (20) for the $`4 \times 4` Pfaffian.
 -/
 
 public section
@@ -64,9 +69,9 @@ namespace Matrix
 
 variable {α β R S : Type*} [Fintype α] [LinearOrder α] [CommRing R]
 
-/-- The **Pfaffian** of a square matrix indexed by a finite linear order: the sum over the
-perfect matchings `D` of `α` of `(-1) ^ (number of crossings of D)` times the product of the
-entries `A x (D x)` over the arcs `x < D x` of `D`. -/
+/-- The *Pfaffian* of a square matrix indexed by a finite linear order: the sum over the perfect
+matchings $`D` of {lean}`α` of $`(-1)^{\text{number of crossings of } D}` times the product of the
+entries $`A(x, D(x))` over the arcs $`x < D(x)` of $`D`. -/
 def pfaffian (A : Matrix α α R) : R :=
   ∑ D : PerfectMatching α, (-1) ^ D.val.matchingCrossings * D.weight fun x y ↦ A x y
 
@@ -76,12 +81,12 @@ theorem pfaffian_def (A : Matrix α α R) :
       ∑ D : PerfectMatching α, (-1) ^ D.val.matchingCrossings * D.weight fun x y ↦ A x y :=
   (rfl)
 
-/-- The Pfaffian of a matrix indexed by an empty type is `1`. -/
+/-- The Pfaffian of a matrix indexed by an empty type is $`1`. -/
 @[simp]
 theorem pfaffian_of_isEmpty [IsEmpty α] (A : Matrix α α R) : A.pfaffian = 1 := by
   simp [pfaffian_def, Equiv.Perm.matchingCrossings_def]
 
-/-- The Pfaffian of a matrix indexed by a type of odd cardinality is `0`: there is no perfect
+/-- The Pfaffian of a matrix indexed by a type of odd cardinality is $`0`: there is no perfect
 matching. -/
 theorem pfaffian_eq_zero_of_odd_card (A : Matrix α α R) (h : Odd (Fintype.card α)) :
     A.pfaffian = 0 := by
@@ -94,8 +99,8 @@ theorem pfaffian_map [CommRing S] (f : R →+* S) (A : Matrix α α R) :
   simp only [pfaffian_def, map_sum, map_mul, map_pow, map_neg, map_one,
     PerfectMatching.map_weight, map_apply]
 
-/-- Scaling a matrix by `r` scales its Pfaffian by `r` to the number of arcs of a perfect
-matching. -/
+/-- Scaling a matrix by {lean}`r` scales its Pfaffian by {lean}`r` to the number of arcs of a
+perfect matching. -/
 @[simp]
 theorem pfaffian_smul (r : R) (A : Matrix α α R) :
     (r • A).pfaffian = r ^ (Fintype.card α / 2) * A.pfaffian := by
@@ -116,7 +121,7 @@ theorem pfaffian_submatrix_orderIso [Fintype β] [LinearOrder β] (A : Matrix α
     PerfectMatching.weight_congr_orderIso]
   simp only [submatrix_apply]
 
-/-- Use matrix entries on the arcs of `D` and comparison signs between distinct arcs,
+/-- Use matrix entries on the arcs of {lean}`D` and comparison signs between distinct arcs,
 with zero on the diagonal. -/
 private def arcKernel (A : Matrix α α R) (D : PerfectMatching α) (r : α → α) (i j : α) : R :=
   if i = j then 0 else if D.val i = j then A i j else if r j < r i then -1 else 1
@@ -129,7 +134,7 @@ private theorem arcKernel_apply (A : Matrix α α R) (D : PerfectMatching α) (r
       if i = j then 0 else if D.val i = j then A i j else if r j < r i then -1 else 1 :=
   rfl
 
-/-- The kernel product gives the signed term of `D` for any ordering of the arcs. -/
+/-- The kernel product gives the signed term of {lean}`D` for any ordering of the arcs. -/
 private theorem prod_arcKernel {n : ℕ} (A : Matrix (Fin n) (Fin n) R)
     (D : PerfectMatching (Fin n)) (r : Fin n → Fin n)
     (hr : ∀ i, r (D.val i) = r i) (hi : ∀ i j, r i = r j → i = j ∨ D.val i = j) :
@@ -155,7 +160,7 @@ private theorem prod_arcKernel {n : ℕ} (A : Matrix (Fin n) (Fin n) R)
   · simp [arcKernel_apply, ← h, hr, (D.apply_ne i).symm]
   · simp [arcKernel_apply, hij.ne, h]
 
-/-- For a matrix indexed by `Fin n` with skew-symmetric off-diagonal entries, simultaneously
+/-- For a matrix indexed by {lean}`Fin n` with skew-symmetric off-diagonal entries, simultaneously
 permuting rows and columns multiplies its Pfaffian by the sign of the permutation. -/
 private theorem pfaffian_submatrix_perm_fin {n : ℕ} (A : Matrix (Fin n) (Fin n) R)
     (σ : Equiv.Perm (Fin n)) (hA : ∀ i j, i ≠ j → A j i = -A i j) :
@@ -208,8 +213,8 @@ theorem pfaffian_submatrix_perm (A : Matrix α α R) (σ : Equiv.Perm α)
   have hsign : τ.sign = σ.sign := Equiv.Perm.sign_permCongr _ _
   rwa [hsub, pfaffian_submatrix_orderIso, pfaffian_submatrix_orderIso, hsign] at h
 
-/-- The term of a perfect matching `D` in the Pfaffian, with the arc at the least index `a`
-split off. -/
+/-- The term of a perfect matching {lean}`D` in the Pfaffian, with the arc at the least index
+{lean}`a` split off. -/
 private theorem neg_one_pow_mul_weight_eq_of_isBot (A : Matrix α α R) {a : α} (ha : IsBot a)
     (D : PerfectMatching α) :
     ((-1) ^ D.val.matchingCrossings * D.weight fun x y ↦ A x y) =
@@ -221,9 +226,9 @@ private theorem neg_one_pow_mul_weight_eq_of_isBot (A : Matrix α α R) {a : α}
   simp only [submatrix_apply]
   ring
 
-/-- **Expansion of the Pfaffian along the row of the least index** `a`: the sum over the partner
-`b` of `a` of `(-1) ^ (number of indices strictly between a and b)` times `A a b` times the
-Pfaffian of the matrix with rows and columns `a` and `b` removed. -/
+/-- *Expansion of the Pfaffian along the row of the least index* {lean}`a`: the sum over the partner
+$`b` of {lean}`a` of $`(-1)^{\text{number of indices strictly between } a \text{ and } b}` times
+$`A(a, b)` times the Pfaffian of the matrix with rows and columns {lean}`a` and $`b` removed. -/
 theorem pfaffian_eq_sum_mul_pfaffian_submatrix (A : Matrix α α R) {a : α} (ha : IsBot a) :
     A.pfaffian = ∑ b : {b : α // b ≠ a}, (-1) ^ #{x | a < x ∧ x < (b : α)} * A a b *
       (A.submatrix (Subtype.val : {x : α // x ≠ a ∧ x ≠ b} → α) Subtype.val).pfaffian := by
@@ -239,10 +244,10 @@ theorem pfaffian_eq_sum_mul_pfaffian_submatrix (A : Matrix α α R) {a : α} (ha
   -- The two sides agree up to the `Fintype` instances on the index types of the sums.
   congr!
 
-/-- **Expansion of the Pfaffian along the first row.** For a matrix indexed by `Fin (n + 2)`,
-the arc at `0` joins it to `j + 1` for some `j : Fin (n + 1)`, which contributes the sign
-`(-1) ^ j` and the Pfaffian of the matrix with rows and columns `0` and `j + 1` removed, the
-remaining indices in increasing order. -/
+/-- *Expansion of the Pfaffian along the first row.* For a matrix indexed by {lean}`Fin (n + 2)`,
+the arc at $`0` joins it to $`j + 1` for some $`j` of type {lean}`Fin (n + 1)`, which contributes
+the sign $`(-1)^j` and the Pfaffian of the matrix with rows and columns $`0` and $`j + 1` removed,
+the remaining indices in increasing order. -/
 theorem pfaffian_succ_row {n : ℕ} (A : Matrix (Fin (n + 2)) (Fin (n + 2)) R) :
     A.pfaffian = ∑ j : Fin (n + 1), (-1) ^ (j : ℕ) * A 0 j.succ *
       (A.submatrix (fun i ↦ (j.succAbove i).succ) fun i ↦ (j.succAbove i).succ).pfaffian := by
@@ -268,12 +273,12 @@ theorem pfaffian_succ_row {n : ℕ} (A : Matrix (Fin (n + 2)) (Fin (n + 2)) R) :
     Fin.card_Ioo, he]
   simp
 
-/-- The Pfaffian of a `2 × 2` matrix is its entry above the diagonal. -/
+/-- The Pfaffian of a $`2 \times 2` matrix is its entry above the diagonal. -/
 theorem pfaffian_fin_two (A : Matrix (Fin 2) (Fin 2) R) : A.pfaffian = A 0 1 := by
   simp [pfaffian_succ_row]
 
-/-- The Pfaffian of a `4 × 4` matrix. The middle term, from the matching `{0, 2}, {1, 3}`
-whose two arcs cross, carries the sign `-1`. -/
+/-- The Pfaffian of a $`4 \times 4` matrix. The middle term, from the matching $`\{0, 2\}, \{1, 3\}`
+whose two arcs cross, carries the sign $`-1`. -/
 theorem pfaffian_fin_four (A : Matrix (Fin 4) (Fin 4) R) :
     A.pfaffian = A 0 1 * A 2 3 - A 0 2 * A 1 3 + A 0 3 * A 1 2 := by
   simp [pfaffian_succ_row, Fin.sum_univ_succ]

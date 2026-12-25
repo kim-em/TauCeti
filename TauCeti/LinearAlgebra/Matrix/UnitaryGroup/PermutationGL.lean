@@ -7,22 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary permutation matrices as invertible matrices
 
-A permutation is embedded in the unitary group by `Matrix.permutationUnitary` and in the general
-linear group by `TauCeti.permutationGL`. This file records that the two embeddings agree once a
-unitary matrix is viewed as an invertible matrix via `Unitary.toUnits`
-(`TauCeti.toUnits_permutationUnitary`). It is kept apart from both definitions so that the basic
-unitary-group file does not import the diagonal-normalizer theory where `permutationGL` lives.
+A permutation is embedded in the unitary group by {name}`Matrix.permutationUnitary` and in the
+general linear group by {name}`TauCeti.permutationGL`. This file records that the two embeddings
+agree once a unitary matrix is viewed as an invertible matrix via {name}`Unitary.toUnits`
+({forward}`TauCeti.toUnits_permutationUnitary`). It is kept apart from both definitions so that the
+basic unitary-group file does not import the diagonal-normalizer theory where
+{name (full := TauCeti.permutationGL)}`permutationGL` lives.
 
 ## Main results
 
-* `TauCeti.toUnits_permutationUnitary`: as an invertible matrix, `Matrix.permutationUnitary σ`
-  is `TauCeti.permutationGL σ`.
-* `TauCeti.permutationGL_mem_unitarySubgroup`: permutation matrices lie in the unitary subgroup
-  of the general linear group.
+* {forward}`TauCeti.toUnits_permutationUnitary`: as an invertible matrix,
+  {lean}`Matrix.permutationUnitary σ` is {lean}`TauCeti.permutationGL (ι := Fin 2) σ`.
+* {forward}`TauCeti.permutationGL_mem_unitarySubgroup`: permutation matrices lie in the unitary
+  subgroup of the general linear group.
 -/
 
 public section
@@ -40,7 +44,7 @@ theorem toUnits_permutationUnitary {R : Type*} [CommRing R] [StarRing R] {ι : T
   Units.ext <| by rw [Unitary.val_toUnits_apply, permutationGL_coe, coe_permutationUnitary]
 
 /-- A permutation matrix lies in the unitary subgroup of the general linear group; over a ring
-with trivial star, such as `ℝ`, this is the orthogonal group. -/
+with trivial star, such as $`\mathbb{R}`, this is the orthogonal group. -/
 theorem permutationGL_mem_unitarySubgroup {R : Type*} [Semiring R] [StarRing R] {ι : Type*}
     [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) :
     permutationGL σ ∈ unitarySubgroup (GL ι R) := by

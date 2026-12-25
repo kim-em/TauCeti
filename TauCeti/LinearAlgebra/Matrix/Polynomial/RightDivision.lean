@@ -9,45 +9,55 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.Polynomial.Div
 import TauCeti.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right evaluation and division of matrix polynomials
 
-For a square matrix polynomial `A : Matrix n n R[X]` over a commutative ring `R`, identifying
-`Matrix n n R[X]` with `(Matrix n n R)[X]` via `matPolyEquiv` defines right evaluation at a matrix
-`B : Matrix n n R` (`Matrix.evalRight`) and right Euclidean division by `charmatrix B = z I - B`
-(`Matrix.divByCharmatrixRight`) in terms of polynomial evaluation and `Polynomial.divByMonicRight`.
+For a square matrix polynomial $`A \in \operatorname{Matrix}(n, n, R[X])` over a commutative ring
+$`R`, identifying $`\operatorname{Matrix}(n, n, R[X])` with $`(\operatorname{Matrix}(n, n, R))[X]`
+via {name}`matPolyEquiv` defines right evaluation at a matrix
+{forward_lean (ns := Matrix)}`(B : Matrix n n R)` ({forward}`Matrix.evalRight`) and right Euclidean
+division by $`\operatorname{charmatrix}(B) = z(I) - B` ({forward}`Matrix.divByCharmatrixRight`) in
+terms of polynomial evaluation and {name}`Polynomial.divByMonicRight`.
 
-Right evaluation `Matrix.evalRight` works over any commutative semiring `R`. When
-`B = V * diagonal a * V⁻¹` for an invertible matrix `V` and `a : n → R`, right evaluation of `A` at
-`B` vanishes if and only if each column `j` of `V` lies in the kernel of `A(a j)`
-(`Matrix.evalRight_conj_diagonal_eq_zero_iff`). Over a commutative ring `R`, right Euclidean
-division gives `A.divByCharmatrixRight B * charmatrix B + (A.evalRight B).map C = A`, so `A` has
-`charmatrix B` as a right divisor if and only if `A.evalRight B = 0`.
+Right evaluation {forward}`Matrix.evalRight` works over any commutative semiring $`R`. When
+$`B = V \cdot \operatorname{diagonal}(a) \cdot V^{-1}` for an invertible matrix $`V` and
+$`a : n \to R`, right evaluation of $`A` at $`B` vanishes if and only if each column $`j` of $`V`
+lies in the kernel of $`A(a(j))` ({forward}`Matrix.evalRight_conj_diagonal_eq_zero_iff`). Over a
+commutative ring $`R`, right Euclidean division gives
+$`\operatorname{divByCharmatrixRight}(A, B) \cdot \operatorname{charmatrix}(B) + \operatorname{map}(\operatorname{evalRight}(A, B), C) = A`,
+so $`A` has $`\operatorname{charmatrix}(B)` as a right divisor if and only if
+$`\operatorname{evalRight}(A, B) = 0`.
 
 ## Main definitions
 
-* `Matrix.evalRight`: right evaluation of a matrix polynomial `A` at a matrix `B`.
-* `Matrix.divByCharmatrixRight`: right quotient of `A` by `charmatrix B`.
+* {forward}`Matrix.evalRight`: right evaluation of a matrix polynomial $`A` at a matrix $`B`.
+* {forward}`Matrix.divByCharmatrixRight`: right quotient of $`A` by $`\operatorname{charmatrix}(B)`.
 
 ## Main results
 
-* `Matrix.evalRight_conj_diagonal_eq_zero_iff`: `A.evalRight (V * diagonal a * V⁻¹) = 0` if and
-  only if column `j` of `V` lies in `ker A(a j)` for every `j`.
-* `Matrix.divByCharmatrixRight_mul_add_evalRight`, `Matrix.mul_charmatrix_add_map_C_eq_iff`:
-  existence and uniqueness of right Euclidean division by `charmatrix B`.
-* `Matrix.exists_mul_charmatrix_iff_evalRight_eq_zero`: `A` has `charmatrix B` as a right divisor
-  if and only if `A.evalRight B = 0`.
-* `Matrix.leadingCoeff_matPolyEquiv_divByCharmatrixRight`,
-  `Matrix.monic_matPolyEquiv_divByCharmatrixRight`,
-  `Matrix.natDegree_matPolyEquiv_divByCharmatrixRight`: leading-coefficient, monicity, and
-  degree formulas for `A.divByCharmatrixRight B`.
+* {forward}`Matrix.evalRight_conj_diagonal_eq_zero_iff`:
+  $`\operatorname{evalRight}(A, V \cdot \operatorname{diagonal}(a) \cdot V^{-1}) = 0` if and only if
+  column $`j` of $`V` lies in $`\ker A(a(j))` for every $`j`.
+* {forward}`Matrix.divByCharmatrixRight_mul_add_evalRight`,
+  {forward}`Matrix.mul_charmatrix_add_map_C_eq_iff`: existence and uniqueness of right Euclidean
+  division by $`\operatorname{charmatrix}(B)`.
+* {forward}`Matrix.exists_mul_charmatrix_iff_evalRight_eq_zero`: $`A` has
+  $`\operatorname{charmatrix}(B)` as a right divisor if and only if
+  $`\operatorname{evalRight}(A, B) = 0`.
+* {forward}`Matrix.leadingCoeff_matPolyEquiv_divByCharmatrixRight`,
+  {forward}`Matrix.monic_matPolyEquiv_divByCharmatrixRight`,
+  {forward}`Matrix.natDegree_matPolyEquiv_divByCharmatrixRight`: leading-coefficient, monicity, and
+  degree formulas for $`\operatorname{divByCharmatrixRight}(A, B)`.
 
 ## References
 
-* I. Gohberg, P. Lancaster, and L. Rodman, *Matrix Polynomials*, Academic Press (1982),
+* I. Gohberg, P. Lancaster, and L. Rodman, _Matrix Polynomials_, Academic Press (1982),
   for right division and the right-divisor criterion for matrix polynomials (cited in
-  Borodin, *Ann. of Math.* **160** (2004), Lemma 3.2).
+  Borodin, _Ann. of Math._ *160* (2004), Lemma 3.2).
 -/
 
 public section
@@ -60,12 +70,12 @@ section CommSemiring
 
 variable {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
 
-/-- Right evaluation of a matrix polynomial `A = ∑ k, A_k z^k` at a matrix `B`, defined as
-`∑ k, A_k * B^k` via `matPolyEquiv`. -/
+/-- Right evaluation of a matrix polynomial $`A = \sum_k A_k z^k` at a matrix {lean}`B`, defined as
+$`\sum_k A_k B^k` via {name}`matPolyEquiv`. -/
 noncomputable def evalRight (A : Matrix n n R[X]) (B : Matrix n n R) : Matrix n n R :=
   (matPolyEquiv A).eval B
 
-/-- Unfolding lemma for `Matrix.evalRight`. -/
+/-- Unfolding lemma for {name}`Matrix.evalRight`. -/
 theorem evalRight_def (A : Matrix n n R[X]) (B : Matrix n n R) :
     A.evalRight B = (matPolyEquiv A).eval B := (rfl)
 
@@ -74,12 +84,13 @@ theorem evalRight_def (A : Matrix n n R[X]) (B : Matrix n n R) :
 theorem evalRight_zero (B : Matrix n n R) : (0 : Matrix n n R[X]).evalRight B = 0 := by
   simp [evalRight]
 
-/-- Right evaluation of the identity matrix polynomial is `1`. -/
+/-- Right evaluation of the identity matrix polynomial is $`1`. -/
 @[simp]
 theorem evalRight_one (B : Matrix n n R) : (1 : Matrix n n R[X]).evalRight B = 1 := by
   simp [evalRight]
 
-/-- Right evaluation of the variable matrix polynomial `diagonal (fun _ => X)` at `B` is `B`. -/
+/-- Right evaluation of the variable matrix polynomial {lean}`(diagonal fun _ : n => (X : R[X]))` at
+{lean}`B` is {lean}`B`. -/
 @[simp]
 theorem evalRight_diagonal_X (B : Matrix n n R) :
     (diagonal fun _ : n => (X : R[X])).evalRight B = B := by
@@ -102,8 +113,8 @@ theorem evalRight_map_C_mul (L : Matrix n n R) (A : Matrix n n R[X]) (B : Matrix
     (L.map C * A).evalRight B = L * A.evalRight B := by
   simp [evalRight, eval_C_mul]
 
-/-- Scalar multiplication by a polynomial `p : R[X]` multiplies right evaluation at `B` on the
-right by `aeval B p`. -/
+/-- Scalar multiplication by a polynomial $`p : R[X]` multiplies right evaluation at {lean}`B` on
+the right by {lean}`aeval B p`. -/
 @[simp]
 theorem evalRight_smul (p : R[X]) (A : Matrix n n R[X]) (B : Matrix n n R) :
     (p • A).evalRight B = A.evalRight B * aeval B p := by
@@ -115,7 +126,8 @@ theorem evalRight_smul (p : R[X]) (A : Matrix n n R[X]) (B : Matrix n n R) :
   rw [RingHom.id_apply, coeff_map]
   exact Algebra.commute_algebraMap_left _ _
 
-/-- Right evaluation at a scalar matrix `r • 1` is entrywise polynomial evaluation at `r`. -/
+/-- Right evaluation at a scalar matrix $`r \cdot 1` is entrywise polynomial evaluation at
+{lean}`r`. -/
 theorem evalRight_scalar (A : Matrix n n R[X]) (r : R) :
     A.evalRight (scalar n r) = A.map (eval r) := by
   rw [evalRight, matPolyEquiv_eval_eq_map]
@@ -126,18 +138,18 @@ theorem evalRight_diagonal_const (A : Matrix n n R[X]) (r : R) :
     A.evalRight (diagonal fun _ => r) = A.map (eval r) := by
   rw [← scalar_apply, evalRight_scalar]
 
-/-- Right evaluation at `0` is entrywise polynomial evaluation at `0`. -/
+/-- Right evaluation at $`0` is entrywise polynomial evaluation at $`0`. -/
 @[simp]
 theorem evalRight_at_zero (A : Matrix n n R[X]) : A.evalRight 0 = A.map (eval 0) := by
   simpa using evalRight_scalar A 0
 
-/-- Right evaluation at `1` is entrywise polynomial evaluation at `1`. -/
+/-- Right evaluation at $`1` is entrywise polynomial evaluation at $`1`. -/
 @[simp]
 theorem evalRight_at_one (A : Matrix n n R[X]) : A.evalRight 1 = A.map (eval 1) := by
   simpa using evalRight_scalar A 1
 
-/-- Right evaluation at `V * diagonal a * V⁻¹` multiplied on the right by `V` evaluates `A` at
-`a j` on column `j` of `V`. -/
+/-- Right evaluation at {lean}`V * diagonal a * V⁻¹` multiplied on the right by {lean}`V` evaluates
+{lean}`A` at {lean}`a j` on column {lean}`j` of {lean}`V`. -/
 theorem evalRight_conj_diagonal_mul_apply (A : Matrix n n R[X]) (V : GL n R) (a : n → R)
     (i j : n) :
     (A.evalRight (V.val * diagonal a * V⁻¹.val) * V.val) i j =
@@ -162,8 +174,8 @@ theorem evalRight_conj_diagonal_mul_apply (A : Matrix n n R[X]) (V : GL n R) (a 
     rw [matPolyEquiv_coeff_apply]
     ring
 
-/-- Right evaluation at `V * diagonal a * V⁻¹` vanishes if and only if each column `j` of `V`
-lies in `ker A(a j)`. -/
+/-- Right evaluation at {lean}`V * diagonal a * V⁻¹` vanishes if and only if each column $`j` of
+{lean}`V` lies in $`\ker A(a(j))`. -/
 theorem evalRight_conj_diagonal_eq_zero_iff (A : Matrix n n R[X]) (V : GL n R) (a : n → R) :
     A.evalRight (V.val * diagonal a * V⁻¹.val) = 0 ↔
       ∀ j, A.map (eval (a j)) *ᵥ (fun r => V.val r j) = 0 := by
@@ -199,52 +211,53 @@ theorem evalRight_sub (A₁ A₂ : Matrix n n R[X]) (B : Matrix n n R) :
     (A₁ - A₂).evalRight B = A₁.evalRight B - A₂.evalRight B := by
   simp [evalRight]
 
-/-- Right evaluation of `charmatrix M` at `B` equals `B - M`. -/
+/-- Right evaluation of {lean}`charmatrix M` at {lean}`B` equals $`B - M`. -/
 @[simp↓]
 theorem evalRight_charmatrix (M B : Matrix n n R) :
     (charmatrix M).evalRight B = B - M := by
   rw [evalRight, matPolyEquiv_charmatrix, eval_sub, eval_X, eval_C]
 
-/-- Right evaluation of `D * charmatrix B` at `B` vanishes. -/
+/-- Right evaluation of {lean}`D * charmatrix B` at {lean}`B` vanishes. -/
 @[simp↓]
 theorem evalRight_mul_charmatrix_self (D : Matrix n n R[X]) (B : Matrix n n R) :
     (D * charmatrix B).evalRight B = 0 := by
   rw [evalRight, map_mul, matPolyEquiv_charmatrix, eval_mul_X_sub_C]
 
-/-- Right quotient of a matrix polynomial `A` by `charmatrix B = z I - B`. -/
+/-- Right quotient of a matrix polynomial {lean}`A` by $`\operatorname{charmatrix}(B) = z(I) - B`.
+-/
 noncomputable def divByCharmatrixRight (A : Matrix n n R[X]) (B : Matrix n n R) :
     Matrix n n R[X] :=
   matPolyEquiv.symm ((matPolyEquiv A).divByMonicRight (X - C B))
 
-/-- Unfolding lemma for `Matrix.divByCharmatrixRight`. -/
+/-- Unfolding lemma for {name}`Matrix.divByCharmatrixRight`. -/
 theorem divByCharmatrixRight_def (A : Matrix n n R[X]) (B : Matrix n n R) :
     A.divByCharmatrixRight B = matPolyEquiv.symm ((matPolyEquiv A).divByMonicRight (X - C B)) :=
   (rfl)
 
-/-- Right division of `0` by `charmatrix B` yields `0`. -/
+/-- Right division of $`0` by {lean}`charmatrix B` yields $`0`. -/
 @[simp]
 theorem divByCharmatrixRight_zero (B : Matrix n n R) :
     (0 : Matrix n n R[X]).divByCharmatrixRight B = 0 := by
   simp [divByCharmatrixRight]
 
-/-- Right division by `charmatrix B` is additive. -/
+/-- Right division by {lean}`charmatrix B` is additive. -/
 theorem divByCharmatrixRight_add (A₁ A₂ : Matrix n n R[X]) (B : Matrix n n R) :
     (A₁ + A₂).divByCharmatrixRight B =
       A₁.divByCharmatrixRight B + A₂.divByCharmatrixRight B := by
   simp [divByCharmatrixRight, add_divByMonicRight]
 
-/-- Right division by `charmatrix B` commutes with negation. -/
+/-- Right division by {lean}`charmatrix B` commutes with negation. -/
 theorem divByCharmatrixRight_neg (A : Matrix n n R[X]) (B : Matrix n n R) :
     (-A).divByCharmatrixRight B = -(A.divByCharmatrixRight B) := by
   simp [divByCharmatrixRight, neg_divByMonicRight]
 
-/-- Right division by `charmatrix B` respects subtraction. -/
+/-- Right division by {lean}`charmatrix B` respects subtraction. -/
 theorem divByCharmatrixRight_sub (A₁ A₂ : Matrix n n R[X]) (B : Matrix n n R) :
     (A₁ - A₂).divByCharmatrixRight B =
       A₁.divByCharmatrixRight B - A₂.divByCharmatrixRight B := by
   simp [divByCharmatrixRight, sub_divByMonicRight]
 
-/-- Right division of a constant matrix polynomial by `charmatrix B` is `0`. -/
+/-- Right division of a constant matrix polynomial by {lean}`charmatrix B` is $`0`. -/
 @[simp↓]
 theorem divByCharmatrixRight_map_C (M B : Matrix n n R) :
     (M.map C).divByCharmatrixRight B = 0 := by
@@ -258,13 +271,14 @@ theorem divByCharmatrixRight_map_C (M B : Matrix n n R) :
     exact lt_of_le_of_lt degree_C_le (WithBot.coe_lt_coe.mpr Nat.zero_lt_one)
   simpa [divByCharmatrixRight] using (divByMonicRight_eq_zero_iff (monic_X_sub_C B)).mpr hlt
 
-/-- Right division of `1` by `charmatrix B` yields `0`. -/
+/-- Right division of $`1` by {lean}`charmatrix B` yields $`0`. -/
 @[simp]
 theorem divByCharmatrixRight_one (B : Matrix n n R) :
     (1 : Matrix n n R[X]).divByCharmatrixRight B = 0 := by
   rw [← Matrix.map_one C (map_zero C) (map_one C), divByCharmatrixRight_map_C]
 
-/-- Left multiplication by a constant matrix commutes with right division by `charmatrix B`. -/
+/-- Left multiplication by a constant matrix commutes with right division by {lean}`charmatrix B`.
+-/
 @[simp↓]
 theorem divByCharmatrixRight_map_C_mul (L : Matrix n n R) (A : Matrix n n R[X])
     (B : Matrix n n R) :
@@ -272,8 +286,8 @@ theorem divByCharmatrixRight_map_C_mul (L : Matrix n n R) (A : Matrix n n R[X])
   apply matPolyEquiv.injective
   simp [divByCharmatrixRight, matPolyEquiv_map_C, C_mul_divByMonicRight]
 
-/-- Right Euclidean division by `charmatrix B`:
-`A.divByCharmatrixRight B * charmatrix B + (A.evalRight B).map C = A`. -/
+/-- Right Euclidean division by {lean}`charmatrix B`:
+{lean}`A.divByCharmatrixRight B * charmatrix B + (A.evalRight B).map C = A`. -/
 theorem divByCharmatrixRight_mul_add_evalRight (A : Matrix n n R[X]) (B : Matrix n n R) :
     A.divByCharmatrixRight B * charmatrix B + (A.evalRight B).map C = A := by
   apply matPolyEquiv.injective
@@ -282,13 +296,13 @@ theorem divByCharmatrixRight_mul_add_evalRight (A : Matrix n n R[X]) (B : Matrix
   simpa [divByCharmatrixRight, evalRight, matPolyEquiv_charmatrix, matPolyEquiv_map_C,
     add_comm] using h
 
-/-- If `A.evalRight B = 0`, then `A.divByCharmatrixRight B * charmatrix B = A`. -/
+/-- If {lean}`A.evalRight B = 0`, then {lean}`A.divByCharmatrixRight B * charmatrix B = A`. -/
 theorem divByCharmatrixRight_mul_charmatrix_eq {A : Matrix n n R[X]} {B : Matrix n n R}
     (h : A.evalRight B = 0) : A.divByCharmatrixRight B * charmatrix B = A := by
   have hdiv := divByCharmatrixRight_mul_add_evalRight A B
   rwa [h, Matrix.map_zero _ C_0, add_zero] at hdiv
 
-/-- Right division by `charmatrix B` cancels right multiplication by `charmatrix B`. -/
+/-- Right division by {lean}`charmatrix B` cancels right multiplication by {lean}`charmatrix B`. -/
 @[simp↓]
 theorem mul_divByCharmatrixRight_cancel (D : Matrix n n R[X]) (B : Matrix n n R) :
     (D * charmatrix B).divByCharmatrixRight B = D := by
@@ -296,9 +310,9 @@ theorem mul_divByCharmatrixRight_cancel (D : Matrix n n R[X]) (B : Matrix n n R)
   simp only [divByCharmatrixRight, AlgEquiv.apply_symm_apply, map_mul, matPolyEquiv_charmatrix]
   exact mul_divByMonicRight_cancel_right (matPolyEquiv D) (monic_X_sub_C B)
 
-/-- Uniqueness of right Euclidean division by `charmatrix B`:
-`D * charmatrix B + M.map C = A` if and only if `D = A.divByCharmatrixRight B` and
-`M = A.evalRight B`. -/
+/-- Uniqueness of right Euclidean division by {lean}`charmatrix B`:
+{lean}`D * charmatrix B + M.map C = A` if and only if {lean}`D = A.divByCharmatrixRight B` and
+{lean}`M = A.evalRight B`. -/
 theorem mul_charmatrix_add_map_C_eq_iff {A D : Matrix n n R[X]} {B M : Matrix n n R} :
     D * charmatrix B + M.map C = A ↔ D = A.divByCharmatrixRight B ∧ M = A.evalRight B := by
   refine ⟨?_, ?_⟩
@@ -310,53 +324,53 @@ theorem mul_charmatrix_add_map_C_eq_iff {A D : Matrix n n R[X]} {B M : Matrix n 
   · rintro ⟨rfl, rfl⟩
     exact divByCharmatrixRight_mul_add_evalRight A B
 
-/-- Right division of `charmatrix M` by `charmatrix B` yields `1` (in particular, dividing
-`charmatrix B` by itself yields `1`). -/
+/-- Right division of {lean}`charmatrix M` by {lean}`charmatrix B` yields $`1` (in particular,
+dividing {lean}`charmatrix B` by itself yields $`1`). -/
 @[simp↓]
 theorem divByCharmatrixRight_charmatrix (M B : Matrix n n R) :
     (charmatrix M).divByCharmatrixRight B = 1 :=
   (mul_charmatrix_add_map_C_eq_iff (D := 1) (M := B - M).mp <| matPolyEquiv.injective <| by
     simp [matPolyEquiv_charmatrix, matPolyEquiv_map_C, sub_add_sub_cancel]).1.symm
 
-/-- Right division of the variable matrix polynomial `diagonal (fun _ => X)` by `charmatrix B`
-yields `1`. -/
+/-- Right division of the variable matrix polynomial {lean}`(diagonal fun _ : n => (X : R[X]))` by
+{lean}`charmatrix B` yields $`1`. -/
 @[simp]
 theorem divByCharmatrixRight_diagonal_X (B : Matrix n n R) :
     (diagonal fun _ : n => (X : R[X])).divByCharmatrixRight B = 1 := by
   rw [← scalar_apply, ← charmatrix_zero, divByCharmatrixRight_charmatrix]
 
-/-- A matrix polynomial `A` has `charmatrix B` as a right factor if and only if
-`A.evalRight B = 0`. -/
+/-- A matrix polynomial {lean}`A` has {lean}`charmatrix B` as a right factor if and only if
+{lean}`A.evalRight B = 0`. -/
 theorem exists_mul_charmatrix_iff_evalRight_eq_zero (A : Matrix n n R[X]) (B : Matrix n n R) :
     (∃ D, A = D * charmatrix B) ↔ A.evalRight B = 0 := by
   refine ⟨?_, fun h => ⟨A.divByCharmatrixRight B, (divByCharmatrixRight_mul_charmatrix_eq h).symm⟩⟩
   rintro ⟨D, rfl⟩
   exact evalRight_mul_charmatrix_self D B
 
-/-- Explicit coefficient formula for `A.divByCharmatrixRight B`. -/
+/-- Explicit coefficient formula for {lean}`A.divByCharmatrixRight B`. -/
 theorem coeff_divByCharmatrixRight (A : Matrix n n R[X]) (B : Matrix n n R) (i j : n) (k : ℕ) :
     (A.divByCharmatrixRight B i j).coeff k =
       (∑ m ∈ Finset.Icc (k + 1) (matPolyEquiv A).natDegree,
         (matPolyEquiv A).coeff m * B ^ (m - (k + 1))) i j := by
   rw [divByCharmatrixRight, matPolyEquiv_symm_apply_coeff, coeff_divByMonicRight_X_sub_C]
 
-/-- Dividing a matrix polynomial of nonzero degree on the right by `charmatrix B` preserves its
-leading coefficient. -/
+/-- Dividing a matrix polynomial of nonzero degree on the right by {lean}`charmatrix B` preserves
+its leading coefficient. -/
 theorem leadingCoeff_matPolyEquiv_divByCharmatrixRight {A : Matrix n n R[X]} {B : Matrix n n R}
     (hA : (matPolyEquiv A).degree ≠ 0) :
     (matPolyEquiv (A.divByCharmatrixRight B)).leadingCoeff = (matPolyEquiv A).leadingCoeff := by
   rw [divByCharmatrixRight, AlgEquiv.apply_symm_apply]
   exact leadingCoeff_divByMonicRight_X_sub_C (matPolyEquiv A) hA B
 
-/-- Dividing a monic matrix polynomial of nonzero degree on the right by `charmatrix B`
+/-- Dividing a monic matrix polynomial of nonzero degree on the right by {lean}`charmatrix B`
 preserves monicity. -/
 theorem monic_matPolyEquiv_divByCharmatrixRight {A : Matrix n n R[X]} {B : Matrix n n R}
     (hA : (matPolyEquiv A).Monic) (hdeg : (matPolyEquiv A).degree ≠ 0) :
     (matPolyEquiv (A.divByCharmatrixRight B)).Monic := by
   rw [Monic, leadingCoeff_matPolyEquiv_divByCharmatrixRight hdeg, hA.leadingCoeff]
 
-/-- Dividing a matrix polynomial on the right by `charmatrix B` reduces its natural degree by `1`
-(with truncated subtraction). -/
+/-- Dividing a matrix polynomial on the right by {lean}`charmatrix B` reduces its natural degree by
+$`1` (with truncated subtraction). -/
 theorem natDegree_matPolyEquiv_divByCharmatrixRight (A : Matrix n n R[X]) (B : Matrix n n R) :
     (matPolyEquiv (A.divByCharmatrixRight B)).natDegree = (matPolyEquiv A).natDegree - 1 := by
   rcases subsingleton_or_nontrivial (Matrix n n R) with _ | _

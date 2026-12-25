@@ -12,37 +12,42 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Householder reflections over a star ring
 
-Let `α` be a star ring that is an algebra over a commutative ring `R` with trivial star, such as
-the quaternions over `ℝ`. For a vector `v` with Hermitian square `vᴴ v = s ∈ R` and a scalar `c`
-with `c² s = 2 c`, the matrix `H = 1 - c v vᴴ` is Hermitian and squares to the identity, hence
-is unitary. For `s` invertible and `c = 2 / s` this is the Householder reflection in `v`. No
-commutativity of `α` is assumed.
+Let $`\alpha` be a star ring that is an algebra over a commutative ring $`R` with trivial star, such
+as the quaternions over $`\mathbb{R}`. For a vector $`v` with Hermitian square
+$`v^{\mathsf{H}} v = s \in R` and a scalar $`c` with $`c^2 s = 2 c`, the matrix
+$`H = 1 - c v v^{\mathsf{H}}` is Hermitian and squares to the identity, hence is unitary. For $`s`
+invertible and $`c = 2 / s` this is the Householder reflection in $`v`. No commutativity of
+$`\alpha` is assumed.
 
-Over `ℝ` or `ℂ`, a Householder reflection and a diagonal phase correction give a special unitary
-matrix with a prescribed `i`-th column `y`, for a unit vector `y` with `yᵢ ≠ 0`. Let
-`ω = yᵢ / |yᵢ|` be the phase of `yᵢ`, and `u = ω eᵢ + y`, so that `uᴴ u = 2 + 2 |yᵢ|`. The
-reflection `R = 1 - (1 + |yᵢ|)⁻¹ u uᴴ` in `u` sends `-ω eᵢ` to `y`, because `⟪-ω eᵢ, y⟫ = -|yᵢ|`
-is real, and it has determinant `-1`. For an index `j ≠ i`, the diagonal matrix `D` with entries
-`-ω` at `i`, `conj ω` at `j` and `1` elsewhere sends `eᵢ` to `-ω eᵢ` and also has determinant `-1`.
-So `R D` is special unitary with `i`-th column `y`. Its entries involve only the coordinates of
-`y`, their conjugates, `ω` and `(1 + |yᵢ|)⁻¹`.
+Over $`\mathbb{R}` or $`\mathbb{C}`, a Householder reflection and a diagonal phase correction give a
+special unitary matrix with a prescribed $`i`-th column $`y`, for a unit vector $`y` with
+$`y_i \ne 0`. Let $`\omega = y_i / |y_i|` be the phase of $`y_i`, and $`u = \omega e_i + y`, so that
+$`u^{\mathsf{H}} u = 2 + 2 |y_i|`. The reflection $`R = 1 - (1 + |y_i|)^{-1} u u^{\mathsf{H}}` in
+$`u` sends $`-\omega e_i` to $`y`, because $`\langle -\omega e_i, y \rangle = -|y_i|` is real, and
+it has determinant $`-1`. For an index $`j \ne i`, the diagonal matrix $`D` with entries $`-\omega`
+at $`i`, $`\operatorname{conj}(\omega)` at $`j` and $`1` elsewhere sends $`e_i` to $`-\omega e_i`
+and also has determinant $`-1`. So $`R D` is special unitary with $`i`-th column $`y`. Its entries
+involve only the coordinates of $`y`, their conjugates, $`\omega` and $`(1 + |y_i|)^{-1}`.
 
 ## Main definitions
 
-* `Matrix.householderSpecialUnitaryAxis`, `Matrix.householderSpecialUnitaryDiag`: the axis `u` of
-  the reflection and the diagonal entries of the phase correction `D`.
-* `Matrix.householderSpecialUnitary`: the matrix `R D`.
+* {forward}`Matrix.householderSpecialUnitaryAxis`, {forward}`Matrix.householderSpecialUnitaryDiag`:
+  the axis $`u` of the reflection and the diagonal entries of the phase correction $`D`.
+* {forward}`Matrix.householderSpecialUnitary`: the matrix $`R D`.
 
 ## Main results
 
-* `Matrix.one_sub_smul_vecMulVec_mem_unitary`: the matrix `1 - c v vᴴ` is unitary when
-  `vᴴ v = s` and `c² s = 2 c`.
-* `Matrix.householderSpecialUnitary_mem_specialUnitaryGroup`: `R D` is special unitary.
-* `Matrix.householderSpecialUnitary_mulVec_single`: the `i`-th column of `R D` is `y`.
+* {forward}`Matrix.one_sub_smul_vecMulVec_mem_unitary`: the matrix $`1 - c v v^{\mathsf{H}}` is
+  unitary when $`v^{\mathsf{H}} v = s` and $`c^2 s = 2 c`.
+* {forward}`Matrix.householderSpecialUnitary_mem_specialUnitaryGroup`: $`R D` is special unitary.
+* {forward}`Matrix.householderSpecialUnitary_mulVec_single`: the $`i`-th column of $`R D` is $`y`.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace Matrix
 variable {R α n : Type*} [CommRing R] [StarRing R] [TrivialStar R] [Ring α] [StarRing α]
   [Algebra R α] [StarModule R α] [Fintype n] [DecidableEq n]
 
-/-- **A Householder reflection is unitary.** If `vᴴ v = s` and `c² s = 2 c`, then
-`H = 1 - c v vᴴ` is a Hermitian involution, hence unitary. -/
+/-- *A Householder reflection is unitary.* If $`v^{\mathsf{H}} v = s` and $`c^2 s = 2 c`, then
+$`H = 1 - c v v^{\mathsf{H}}` is a Hermitian involution, hence unitary. -/
 theorem one_sub_smul_vecMulVec_mem_unitary {v : n → α} {s c : R}
     (hvv : star v ⬝ᵥ v = algebraMap R α s) (hc : c * c * s = 2 * c) :
     1 - c • vecMulVec v (star v) ∈ unitary (Matrix n n α) := by
@@ -76,18 +81,18 @@ section SpecialUnitary
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {i j : ι} {y : ι → 𝕜}
 
-/-- The axis `ω eᵢ + y` of the Householder reflection that sends `-ω eᵢ` to `y`, for the phase
-`ω = yᵢ / |yᵢ|` of the coordinate `yᵢ`. -/
+/-- The axis $`\omega e_i + y` of the Householder reflection that sends $`-\omega e_i` to {lean}`y`,
+for the phase $`\omega = y_i / |y_i|` of the coordinate $`y_i`. -/
 noncomputable def householderSpecialUnitaryAxis (i : ι) (y : ι → 𝕜) : ι → 𝕜 :=
   (‖y i‖⁻¹ • y i) • Pi.single i 1 + y
 
-/-- The diagonal entries `-ω` at `i`, `conj ω` at `j` and `1` elsewhere, for the phase
-`ω = yᵢ / |yᵢ|` of the coordinate `yᵢ`. -/
+/-- The diagonal entries $`-\omega` at {lean}`i`, $`\operatorname{conj}(\omega)` at {lean}`j` and
+$`1` elsewhere, for the phase $`\omega = y_i / |y_i|` of the coordinate $`y_i`. -/
 noncomputable def householderSpecialUnitaryDiag (i j : ι) (y : ι → 𝕜) : ι → 𝕜 :=
   Function.update (Function.update 1 j (star (‖y i‖⁻¹ • y i))) i (-(‖y i‖⁻¹ • y i))
 
 omit [Fintype ι] in
-/-- The `k`-th coordinate of the axis `ω eᵢ + y`. -/
+/-- The {lean}`k`-th coordinate of the axis $`\omega e_i + y`. -/
 @[simp]
 theorem householderSpecialUnitaryAxis_apply (i : ι) (y : ι → 𝕜) (k : ι) :
     householderSpecialUnitaryAxis i y k =
@@ -95,17 +100,19 @@ theorem householderSpecialUnitaryAxis_apply (i : ι) (y : ι → 𝕜) (k : ι) 
   simp [householderSpecialUnitaryAxis]
 
 omit [Fintype ι] in
-/-- The diagonal entries are `-ω` at `i`, `conj ω` at `j ≠ i` and `1` elsewhere. -/
+/-- The diagonal entries are $`-\omega` at {lean}`i`, $`\operatorname{conj}(\omega)` at $`j \ne i`
+and $`1` elsewhere. -/
 theorem householderSpecialUnitaryDiag_apply (i j : ι) (y : ι → 𝕜) (k : ι) :
     householderSpecialUnitaryDiag i j y k =
       if k = i then -(‖y i‖⁻¹ • y i) else if k = j then star (‖y i‖⁻¹ • y i) else 1 := by
   simp [householderSpecialUnitaryDiag, Function.update_apply]
 
-/-- **A special unitary matrix with prescribed `i`-th column `y`.** The diagonal matrix
-`diag(-ω, conj ω, 1, …, 1)` (entries at `i` and `j`) followed by the Householder reflection in the
-axis `ω eᵢ + y`, for the phase `ω = yᵢ / |yᵢ|`. For a unit vector `y` with `yᵢ ≠ 0` and `j ≠ i`
-it is special unitary (`Matrix.householderSpecialUnitary_mem_specialUnitaryGroup`) with `i`-th
-column `y` (`Matrix.householderSpecialUnitary_mulVec_single`). -/
+/-- *A special unitary matrix with prescribed {lean}`i`-th column {lean}`y`.* The diagonal matrix
+$`\operatorname{diag}(-\omega, \operatorname{conj}(\omega), 1, \ldots, 1)` (entries at {lean}`i` and
+{lean}`j`) followed by the Householder reflection in the axis $`\omega e_i + y`, for the phase
+$`\omega = y_i / |y_i|`. For a unit vector {lean}`y` with $`y_i \ne 0` and $`j \ne i` it is special
+unitary ({forward}`Matrix.householderSpecialUnitary_mem_specialUnitaryGroup`) with {lean}`i`-th
+column {lean}`y` ({forward}`Matrix.householderSpecialUnitary_mulVec_single`). -/
 noncomputable def householderSpecialUnitary (i j : ι) (y : ι → 𝕜) : Matrix ι ι 𝕜 :=
   (1 - (1 + ‖y i‖)⁻¹ • vecMulVec (householderSpecialUnitaryAxis i y)
     (star (householderSpecialUnitaryAxis i y))) * diagonal (householderSpecialUnitaryDiag i j y)
@@ -113,7 +120,8 @@ noncomputable def householderSpecialUnitary (i j : ι) (y : ι → 𝕜) : Matri
 private theorem ofReal_one_add_norm_ne_zero (z : 𝕜) : ((1 + ‖z‖ : ℝ) : 𝕜) ≠ 0 :=
   RCLike.ofReal_ne_zero.2 (by positivity)
 
-/-- The Hermitian square of the axis `ω eᵢ + y` of a unit vector `y` is `2 + 2 |yᵢ|`. -/
+/-- The Hermitian square of the axis $`\omega e_i + y` of a unit vector {lean}`y` is $`2 + 2 |y_i|`.
+-/
 private theorem star_householderSpecialUnitaryAxis_dotProduct_self (hy : star y ⬝ᵥ y = 1)
     (hi : y i ≠ 0) :
     star (householderSpecialUnitaryAxis i y) ⬝ᵥ householderSpecialUnitaryAxis i y =
@@ -130,7 +138,8 @@ private theorem star_householderSpecialUnitaryAxis_dotProduct_self (hy : star y 
   push_cast
   linear_combination h₁ + h₂ + h₃
 
-/-- The Householder reflection in the axis `ω eᵢ + y` of a unit vector `y` is unitary. -/
+/-- The Householder reflection in the axis $`\omega e_i + y` of a unit vector {lean}`y` is unitary.
+-/
 private theorem householderReflection_mem_unitary (hy : star y ⬝ᵥ y = 1) (hi : y i ≠ 0) :
     1 - (1 + ‖y i‖)⁻¹ • vecMulVec (householderSpecialUnitaryAxis i y)
       (star (householderSpecialUnitaryAxis i y)) ∈ unitary (Matrix ι ι 𝕜) := by
@@ -139,8 +148,8 @@ private theorem householderReflection_mem_unitary (hy : star y ⬝ᵥ y = 1) (hi
   have : (1 + ‖y i‖) ≠ 0 := by positivity
   field_simp
 
-/-- The Householder reflection in the axis `ω eᵢ + y` of a unit vector `y` has determinant
-`-1`. -/
+/-- The Householder reflection in the axis $`\omega e_i + y` of a unit vector {lean}`y` has
+determinant $`-1`. -/
 private theorem det_householderReflection (hy : star y ⬝ᵥ y = 1) (hi : y i ≠ 0) :
     (1 - (1 + ‖y i‖)⁻¹ • vecMulVec (householderSpecialUnitaryAxis i y)
       (star (householderSpecialUnitaryAxis i y))).det = -1 := by
@@ -170,8 +179,8 @@ private theorem det_diagonal_householderSpecialUnitaryDiag (hi : y i ≠ 0) (hji
   simp only [Pi.one_apply, Finset.prod_const_one, mul_one]
   rw [neg_mul, mul_comm, RCLike.star_inv_norm_smul_mul_self hi]
 
-/-- For a unit vector `y` with `yᵢ ≠ 0` and an index `j ≠ i`, the matrix
-`Matrix.householderSpecialUnitary i j y` is special unitary. -/
+/-- For a unit vector {lean}`y` with $`y_i \ne 0` and an index $`j \ne i`, the matrix
+{lean}`Matrix.householderSpecialUnitary i j y` is special unitary. -/
 theorem householderSpecialUnitary_mem_specialUnitaryGroup (hy : star y ⬝ᵥ y = 1) (hi : y i ≠ 0)
     (hji : j ≠ i) : householderSpecialUnitary i j y ∈ specialUnitaryGroup ι 𝕜 := by
   rw [mem_specialUnitaryGroup_iff]
@@ -181,8 +190,9 @@ theorem householderSpecialUnitary_mem_specialUnitaryGroup (hy : star y ⬝ᵥ y 
     det_diagonal_householderSpecialUnitaryDiag hi hji]
   norm_num
 
-/-- The `i`-th column of `Matrix.householderSpecialUnitary i j y` is `y` when `yᵢ ≠ 0`: the
-diagonal factor sends `eᵢ` to `-ω eᵢ`, and the reflection sends `-ω eᵢ` to `y`. -/
+/-- The {lean}`i`-th column of {lean}`Matrix.householderSpecialUnitary i j y` is {lean}`y` when
+$`y_i \ne 0`: the diagonal factor sends $`e_i` to $`-\omega e_i`, and the reflection sends
+$`-\omega e_i` to {lean}`y`. -/
 theorem householderSpecialUnitary_mulVec_single (hi : y i ≠ 0) :
     householderSpecialUnitary i j y *ᵥ Pi.single i 1 = y := by
   have h₁ := RCLike.star_inv_norm_smul_mul_self hi
@@ -210,8 +220,9 @@ theorem householderSpecialUnitary_mulVec_single (hi : y i ≠ 0) :
     simp
   · simp [hk]
 
-/-- The entries of `Matrix.householderSpecialUnitary i j y`, for the axis `u` and the diagonal
-entries `d`: the `(k, l)` entry is `(δₖₗ - (1 + |yᵢ|)⁻¹ uₖ conj uₗ) dₗ`. -/
+/-- The entries of {lean}`Matrix.householderSpecialUnitary i j y`, for the axis $`u` and the
+diagonal entries $`d`: the $`(k, l)` entry is
+$`(\delta_{kl} - (1 + |y_i|)^{-1} u_k \operatorname{conj}(u_l)) d_l`. -/
 theorem householderSpecialUnitary_apply (k l : ι) :
     householderSpecialUnitary i j y k l =
       ((1 : Matrix ι ι 𝕜) k l - (1 + ‖y i‖)⁻¹ • (householderSpecialUnitaryAxis i y k *

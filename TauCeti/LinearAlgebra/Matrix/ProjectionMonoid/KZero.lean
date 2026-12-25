@@ -7,55 +7,63 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Basic
 public import TauCeti.RingTheory.GrothendieckRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projection `K₀`-group
+# The projection $`K_0`-group
 
-Let `R` be a star ring. Its *projection `K₀`-group* `K₀(R)` is the Grothendieck group of the
-projection monoid `V(R)` (`TauCeti.ProjectionMonoid R`), the matrix projections over `R` of all
-finite sizes modulo Murray–von Neumann equivalence under block sum. For a unital C⋆-algebra `A`
-this is the operator `K₀`-group of `A`. For a nonunital algebra the operator `K₀`-group is
-defined differently, through the unitization, and does not agree with this group in general.
+Let $`R` be a star ring. Its _projection $`K_0`-group_ $`K_0(R)` is the Grothendieck group of the
+projection monoid $`V(R)` ({name}`TauCeti.ProjectionMonoid` of $`R`), the matrix projections over
+$`R` of all finite sizes modulo Murray–von Neumann equivalence under block sum. For a unital
+C⋆-algebra $`A` this is the operator $`K_0`-group of $`A`. For a nonunital algebra the operator
+$`K_0`-group is defined differently, through the unitization, and does not agree with this group in
+general.
 
-Write `[p]` for the image in `K₀(R)` of the class of a matrix projection `p`, that is
-`Algebra.GrothendieckAddGroup.of (TauCeti.ProjectionMonoid.mk p hp)`. No cancellation is assumed
-in `V(R)`, so `[p] = [q]` does not force `p` and `q` to be equivalent; it holds exactly when
-`p ⊕ r` and `q ⊕ r` are equivalent for some matrix projection `r`. Over a unital star ring `r`
-can be taken to be an identity matrix, and every element of `K₀(R)` is `[p] - [1ₗ]` for a matrix
-projection `p` and the identity matrix `1ₗ` of some size `l`.
+Write $`[p]` for the image in $`K_0(R)` of the class of a matrix projection $`p`, that is
+{name}`Algebra.GrothendieckAddGroup.of` applied to {name}`TauCeti.ProjectionMonoid.mk` of $`p` and
+the proof $`hp`. No cancellation is assumed in $`V(R)`, so $`[p] = [q]` does not force $`p` and $`q`
+to be equivalent; it holds exactly when $`p \oplus r` and $`q \oplus r` are equivalent for some
+matrix projection $`r`. Over a unital star ring $`r` can be taken to be an identity matrix, and
+every element of $`K_0(R)` is $`[p] - [1_l]` for a matrix projection $`p` and the identity matrix
+$`1_l` of some size $`l`.
 
-The universal property of `K₀(R)` is that of the Grothendieck group: an additive monoid
-homomorphism from `V(R)` to an abelian group extends uniquely along the class map, by
-`Algebra.GrothendieckAddGroup.lift` (with `Algebra.GrothendieckAddGroup.lift_apply_of` and
-`Algebra.GrothendieckAddGroup.addHom_ext`).
+The universal property of $`K_0(R)` is that of the Grothendieck group: an additive monoid
+homomorphism from $`V(R)` to an abelian group extends uniquely along the class map, by
+{name}`Algebra.GrothendieckAddGroup.lift` (with {name}`Algebra.GrothendieckAddGroup.lift_apply_of`
+and {name}`Algebra.GrothendieckAddGroup.addHom_ext`).
 
 ## Main definitions
 
-* `TauCeti.ProjectionKZero R`: the group `K₀(R)`, the Grothendieck group of `V(R)`.
-* `TauCeti.ProjectionKZero.map f`: the homomorphism `K₀(R) →+ K₀(S)` induced entrywise by a star
-  ring homomorphism `f : R →⋆ₙ+* S`, unital or not.
-* `TauCeti.ProjectionKZero.mapEquiv e`: the isomorphism `K₀(R) ≃+ K₀(S)` induced by a star ring
-  isomorphism `e : R ≃⋆+* S`.
+* {forward}`TauCeti.ProjectionKZero` of $`R`: the group $`K_0(R)`, the Grothendieck group of
+  $`V(R)`.
+* {forward}`TauCeti.ProjectionKZero.map` of $`f`: the homomorphism $`K_0(R) \to K_0(S)` of additive
+  groups induced entrywise by a star ring homomorphism $`f` from $`R` to $`S`, unital or not.
+* {forward}`TauCeti.ProjectionKZero.mapEquiv` of $`e`: the isomorphism $`K_0(R) \simeq_{+} K_0(S)`
+  of additive groups induced by a star ring isomorphism $`e` from $`R` to $`S`.
 
 ## Main statements
 
-* `TauCeti.ProjectionKZero.exists_eq_sub`: every element of `K₀(R)` is `[p] - [q]` for matrix
-  projections `p` and `q`.
-* `TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff`: `[p] = [q]` exactly when `p ⊕ r ∼ q ⊕ r` for some
-  matrix projection `r`.
-* `TauCeti.ProjectionKZero.of_mk_sub_of_mk_eq_of_mk_sub_of_mk_iff`: `[p] - [q] = [p'] - [q']`
-  exactly when `p ⊕ q' ⊕ r ∼ p' ⊕ q ⊕ r` for some matrix projection `r`.
-* `TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_exists_one`: over a unital star ring, `[p] = [q]`
-  exactly when `p ⊕ 1ₖ ∼ q ⊕ 1ₖ` for some `k`.
-* `TauCeti.ProjectionKZero.exists_eq_sub_one`: over a unital star ring, every element of `K₀(R)`
-  is `[p] - [1ₗ]`.
-* `TauCeti.ProjectionKZero.map_id` and `TauCeti.ProjectionKZero.map_comp`: functoriality.
+* {forward}`TauCeti.ProjectionKZero.exists_eq_sub`: every element of $`K_0(R)` is $`[p] - [q]` for
+  matrix projections $`p` and $`q`.
+* {forward}`TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff`: $`[p] = [q]` exactly when
+  $`p \oplus r \sim q \oplus r` for some matrix projection $`r`.
+* {forward}`TauCeti.ProjectionKZero.of_mk_sub_of_mk_eq_of_mk_sub_of_mk_iff`:
+  $`[p] - [q] = [p'] - [q']` exactly when $`p \oplus q' \oplus r \sim p' \oplus q \oplus r` for some
+  matrix projection $`r`.
+* {forward}`TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_exists_one`: over a unital star ring,
+  $`[p] = [q]` exactly when $`p \oplus 1_k \sim q \oplus 1_k` for some $`k`.
+* {forward}`TauCeti.ProjectionKZero.exists_eq_sub_one`: over a unital star ring, every element of
+  $`K_0(R)` is $`[p] - [1_l]`.
+* {forward}`TauCeti.ProjectionKZero.map_id` and {forward}`TauCeti.ProjectionKZero.map_comp`:
+  functoriality.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Definition 5.3.1.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 3.1, in particular Proposition 3.1.7.
 -/
 
@@ -67,9 +75,9 @@ namespace TauCeti
 
 variable (R : Type*) [NonUnitalSemiring R] [StarRing R]
 
-/-- The **projection `K₀`-group** of a star ring `R`: the Grothendieck group of the projection
-monoid `V(R)` of matrix projections modulo Murray–von Neumann equivalence. For a unital
-C⋆-algebra this is its operator `K₀`-group. -/
+/-- The *projection $`K_0`-group* of a star ring {lean}`R`: the Grothendieck group of the projection
+monoid $`V(R)` of matrix projections modulo Murray–von Neumann equivalence. For a unital
+C⋆-algebra this is its operator $`K_0`-group. -/
 abbrev ProjectionKZero : Type _ :=
   GrothendieckAddGroup (ProjectionMonoid R)
 
@@ -77,8 +85,8 @@ namespace ProjectionKZero
 
 variable {R} {m n m' n' : Type*} [Fintype m] [Fintype n] [Fintype m'] [Fintype n']
 
-/-- **Generation by differences.** Every element of `K₀(R)` is `[p] - [q]` for matrix
-projections `p` and `q`. -/
+/-- *Generation by differences.* Every element of $`K_0(R)` is $`[p] - [q]` for matrix
+projections $`p` and $`q`. -/
 theorem exists_eq_sub (x : ProjectionKZero R) :
     ∃ (k l : ℕ) (p : Matrix (Fin k) (Fin k) R) (hp : IsStarProjection p)
       (q : Matrix (Fin l) (Fin l) R) (hq : IsStarProjection q),
@@ -89,9 +97,9 @@ theorem exists_eq_sub (x : ProjectionKZero R) :
   obtain ⟨l, q, hq, rfl⟩ := ProjectionMonoid.exists_eq_mk b
   exact ⟨k, l, p, hp, q, hq, rfl⟩
 
-/-- **Equality criterion.** Matrix projections `p` and `q`, of possibly different sizes, have the
-same class in `K₀(R)` exactly when `p ⊕ r` and `q ⊕ r` are Murray–von Neumann equivalent for some
-matrix projection `r`. -/
+/-- *Equality criterion.* Matrix projections {lean}`p` and {lean}`q`, of possibly different sizes,
+have the same class in $`K_0(R)` exactly when $`p \oplus r` and $`q \oplus r` are Murray–von Neumann
+equivalent for some matrix projection $`r`. -/
 theorem of_mk_eq_of_mk_iff {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
     (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp) : ProjectionKZero R) =
@@ -111,9 +119,9 @@ theorem of_mk_eq_of_mk_iff {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarPro
     rw [← ProjectionMonoid.mk_fromBlocks, ← ProjectionMonoid.mk_fromBlocks]
     exact ProjectionMonoid.mk_eq_mk h
 
-/-- **Equality criterion for differences.** For matrix projections `p`, `q`, `p'` and `q'`,
-`[p] - [q] = [p'] - [q']` in `K₀(R)` exactly when `p ⊕ q' ⊕ r` and `p' ⊕ q ⊕ r` are
-Murray–von Neumann equivalent for some matrix projection `r`. -/
+/-- *Equality criterion for differences.* For matrix projections {lean}`p`, {lean}`q`, {lean}`p'`
+and {lean}`q'`, $`[p] - [q] = [p'] - [q']` in $`K_0(R)` exactly when $`p \oplus q' \oplus r` and
+$`p' \oplus q \oplus r` are Murray–von Neumann equivalent for some matrix projection $`r`. -/
 theorem of_mk_sub_of_mk_eq_of_mk_sub_of_mk_iff {p : Matrix m m R} {q : Matrix n n R}
     {p' : Matrix m' m' R} {q' : Matrix n' n' R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hp' : IsStarProjection p') (hq' : IsStarProjection q') :
@@ -131,9 +139,9 @@ section Ring
 
 variable {A : Type*} [Ring A] [StarRing A]
 
-/-- **Stable equivalence.** Over a unital star ring, matrix projections `p` and `q` have the same
-class in `K₀(A)` exactly when `p ⊕ 1ₖ` and `q ⊕ 1ₖ` are Murray–von Neumann equivalent for the
-identity matrix `1ₖ` of some size `k`. -/
+/-- *Stable equivalence.* Over a unital star ring, matrix projections {lean}`p` and {lean}`q` have
+the same class in $`K_0(A)` exactly when $`p \oplus 1_k` and $`q \oplus 1_k` are Murray–von Neumann
+equivalent for the identity matrix $`1_k` of some size $`k`. -/
 theorem of_mk_eq_of_mk_iff_exists_one {p : Matrix m m A} {q : Matrix n n A}
     (hp : IsStarProjection p) (hq : IsStarProjection q) :
     (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp) : ProjectionKZero A) =
@@ -151,8 +159,8 @@ theorem of_mk_eq_of_mk_iff_exists_one {p : Matrix m m A} {q : Matrix n n A}
     ← add_assoc, ← add_assoc, ← ProjectionMonoid.mk_fromBlocks hp hr,
     ← ProjectionMonoid.mk_fromBlocks hq hr, ProjectionMonoid.mk_eq_mk h]
 
-/-- **Generation by differences, unital form.** Over a unital star ring, every element of `K₀(A)`
-is `[p] - [1ₗ]` for a matrix projection `p` and the identity matrix `1ₗ` of some size `l`. -/
+/-- *Generation by differences, unital form.* Over a unital star ring, every element of $`K_0(A)`
+is $`[p] - [1_l]` for a matrix projection $`p` and the identity matrix $`1_l` of some size $`l`. -/
 theorem exists_eq_sub_one (x : ProjectionKZero A) :
     ∃ (k : ℕ) (p : Matrix (Fin k) (Fin k) A) (hp : IsStarProjection p) (l : ℕ),
       x = GrothendieckAddGroup.of (ProjectionMonoid.mk p hp) -
@@ -171,29 +179,30 @@ section map
 
 variable {S T : Type*} [NonUnitalSemiring S] [StarRing S] [NonUnitalSemiring T] [StarRing T]
 
-/-- **Functoriality.** A star ring homomorphism `f : R →⋆ₙ+* S`, unital or not, applied to
-matrix entries induces a homomorphism `K₀(R) →+ K₀(S)`, the extension of
-`TauCeti.ProjectionMonoid.map f` to the Grothendieck groups. -/
+/-- *Functoriality.* A star ring homomorphism {lean}`f : R →⋆ₙ+* S`, unital or not, applied to
+matrix entries induces a homomorphism $`K_0(R) \to K_0(S)` of additive groups, the extension of
+{lean}`TauCeti.ProjectionMonoid.map f` to the Grothendieck groups. -/
 noncomputable def map (f : R →⋆ₙ+* S) : ProjectionKZero R →+ ProjectionKZero S :=
   GrothendieckAddGroup.lift
     ((GrothendieckAddGroup.of : ProjectionMonoid S →+ _).comp (ProjectionMonoid.map f))
 
 -- Not `@[simp]`: the simp normal form of `Algebra.GrothendieckAddGroup.of x` is
 -- `AddLocalization.addMonoidOf ⊤ x`, as for `Algebra.GrothendieckAddGroup.lift_apply_of`.
-/-- On the image of `V(R)`, `TauCeti.ProjectionKZero.map f` is `TauCeti.ProjectionMonoid.map f`.
+/-- On the image of $`V(R)`, {lean}`TauCeti.ProjectionKZero.map f` is
+{lean}`TauCeti.ProjectionMonoid.map f`.
 -/
 theorem map_of (f : R →⋆ₙ+* S) (x : ProjectionMonoid R) :
     map f (GrothendieckAddGroup.of x) = GrothendieckAddGroup.of (ProjectionMonoid.map f x) :=
   GrothendieckAddGroup.lift_apply_of _ x
 
-/-- The image under `TauCeti.ProjectionKZero.map f` of the class of `p` is the class of the
-entrywise image of `p`. -/
+/-- The image under {lean}`TauCeti.ProjectionKZero.map f` of the class of {lean}`p` is the class of
+the entrywise image of {lean}`p`. -/
 theorem map_of_mk (f : R →⋆ₙ+* S) {p : Matrix m m R} (hp : IsStarProjection p) :
     map f (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp)) =
       GrothendieckAddGroup.of (ProjectionMonoid.mk (p.map f) (hp.matrix_map f)) := by
   rw [map_of, ProjectionMonoid.map_mk]
 
-/-- The identity homomorphism induces the identity of `K₀(R)`. -/
+/-- The identity homomorphism induces the identity of $`K_0(R)`. -/
 @[simp]
 theorem map_id : map (NonUnitalStarRingHom.id R) = AddMonoidHom.id (ProjectionKZero R) :=
   GrothendieckAddGroup.addHom_ext fun x ↦ by
@@ -206,31 +215,33 @@ theorem map_comp (g : S →⋆ₙ+* T) (f : R →⋆ₙ+* S) :
     rw [AddMonoidHom.comp_apply, map_of, map_of, map_of, ProjectionMonoid.map_comp,
       AddMonoidHom.comp_apply]
 
-/-- Applying the homomorphisms induced by `f` and then by `g` on `K₀` is applying the
+/-- Applying the homomorphisms induced by {lean}`f` and then by {lean}`g` on $`K_0` is applying the
 homomorphism induced by their composite. -/
 theorem map_map (g : S →⋆ₙ+* T) (f : R →⋆ₙ+* S) (x : ProjectionKZero R) :
     map g (map f x) = map (g.comp f) x := by
   rw [map_comp, AddMonoidHom.comp_apply]
 
-/-- If a star ring homomorphism vanishes, so does the homomorphism it induces on `K₀`. -/
+/-- If a star ring homomorphism vanishes, so does the homomorphism it induces on $`K_0`. -/
 theorem map_eq_zero_of_forall_eq_zero {f : R →⋆ₙ+* S} (hf : ∀ r, f r = 0) : map f = 0 :=
   GrothendieckAddGroup.addHom_ext fun x ↦ by
     rw [map_of, ProjectionMonoid.map_eq_zero_of_forall_eq_zero hf, map_zero,
       AddMonoidHom.zero_apply]
 
-/-- **Invariance under isomorphism.** A star ring isomorphism `e : R ≃⋆+* S` induces an
-isomorphism `K₀(R) ≃+ K₀(S)`, with inverse induced by `e.symm`. -/
+/-- *Invariance under isomorphism.* A star ring isomorphism {lean}`e : R ≃⋆+* S` induces an
+isomorphism $`K_0(R) \simeq_{+} K_0(S)` of additive groups, with inverse induced by {lean}`e.symm`.
+-/
 noncomputable def mapEquiv (e : R ≃⋆+* S) : ProjectionKZero R ≃+ ProjectionKZero S :=
   AddMonoidHom.toAddEquiv (map e) (map e.symm)
     (by rw [← map_comp, ← map_id]; exact congrArg map (NonUnitalStarRingHom.ext e.symm_apply_apply))
     (by rw [← map_comp, ← map_id]; exact congrArg map (NonUnitalStarRingHom.ext e.apply_symm_apply))
 
-/-- The isomorphism induced by `e : R ≃⋆+* S` is `TauCeti.ProjectionKZero.map e`. -/
+/-- The isomorphism induced by {lean}`e : R ≃⋆+* S` is {name}`TauCeti.ProjectionKZero.map` of $`e`.
+-/
 @[simp]
 theorem mapEquiv_apply (e : R ≃⋆+* S) (x : ProjectionKZero R) : mapEquiv e x = map e x :=
   (rfl)
 
-/-- The inverse of the isomorphism induced by `e : R ≃⋆+* S` is induced by `e.symm`. -/
+/-- The inverse of the isomorphism induced by {lean}`e : R ≃⋆+* S` is induced by {lean}`e.symm`. -/
 @[simp]
 theorem mapEquiv_symm_apply (e : R ≃⋆+* S) (x : ProjectionKZero S) :
     (mapEquiv e).symm x = map e.symm x :=

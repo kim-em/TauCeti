@@ -15,37 +15,44 @@ import Mathlib.LinearAlgebra.Matrix.Vec
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trace pairing `tr (Aᵀ * B)` of matrices
+# The trace pairing $`tr (A^T \cdot B)` of matrices
 
-The trace pairing `A : B = tr (Aᵀ * B)` is the entrywise (Frobenius) contraction
-`∑ i, ∑ j, A i j * B i j` of two matrices of the same shape. This file collects its
+The trace pairing $`A : B = tr (A^T \cdot B)` is the entrywise (Frobenius) contraction
+$`\sum_i \sum_j A_{ij} B_{ij}` of two matrices of the same shape. This file collects its
 coordinate-free properties over rings without a star structure, spelled with Mathlib's
-`Matrix.trace`, transpose and multiplication.
+{name}`Matrix.trace`, transpose and multiplication.
 
-Bilinearity is Mathlib's `Matrix.trace_add`, `Matrix.trace_smul`, `Matrix.add_mul` and
-`Matrix.transpose_add`; compatibility with transposition, `tr (Aᵀ * B) = tr (A * Bᵀ)`, is
-Mathlib's `Matrix.trace_transpose_mul` applied to `A` and `Bᵀ`.
+Bilinearity is Mathlib's {name}`Matrix.trace_add`, {name}`Matrix.trace_smul`, {name}`Matrix.add_mul`
+and {name}`Matrix.transpose_add`; compatibility with transposition,
+$`tr (A^T \cdot B) = tr (A \cdot B^T)`, is Mathlib's {name}`Matrix.trace_transpose_mul` applied to
+$`A` and $`B^T`.
 
 ## Main results
 
-* `Matrix.trace_transpose_mul_eq_sum`: the trace pairing is the sum of entrywise products.
-* `Matrix.trace_transpose_mul_comm`: the trace pairing is symmetric.
-* `Matrix.sum_mul_transpose_eq_neg_of_skew`: transposition negates the pairing with a skew matrix.
-* `Matrix.sum_mul_antisymmetrize_eq_of_skew`: the pairing with a skew matrix depends only on the
-  skew part of the other matrix.
-* `Matrix.IsSymm.trace_transpose_mul_eq_zero`: symmetric and skew-symmetric matrices are
+* {forward}`Matrix.trace_transpose_mul_eq_sum`: the trace pairing is the sum of entrywise products.
+* {forward}`Matrix.trace_transpose_mul_comm`: the trace pairing is symmetric.
+* {forward}`Matrix.sum_mul_transpose_eq_neg_of_skew`: transposition negates the pairing with a skew
+  matrix.
+* {forward}`Matrix.sum_mul_antisymmetrize_eq_of_skew`: the pairing with a skew matrix depends only
+  on the skew part of the other matrix.
+* {forward}`Matrix.IsSymm.trace_transpose_mul_eq_zero`: symmetric and skew-symmetric matrices are
   orthogonal for the trace pairing.
-* `Matrix.trace_transpose_mul_self_nonneg`, `Matrix.trace_transpose_mul_self_eq_zero_iff`: over a
-  strictly ordered ring the trace pairing is positive definite.
-* `Matrix.mul_self_le_trace_transpose_mul_self`: the trace pairing of a matrix with itself bounds
-  the square of each entry.
-* `Matrix.trace_transpose_mul_of_transpose_mul_eq_one`: the congruence `A ↦ O A Oᵀ` by a matrix
-  with orthonormal columns, in particular by an orthogonal matrix, preserves the trace pairing.
-* `Matrix.exists_trace_transpose_mul_orthogonal_projection_commute`: over an ordered field, a
-  subspace of matrices has a projection that is orthogonal for the trace pairing and commutes
-  with each map that has an adjoint and preserves the subspace together with its adjoint.
+* {forward}`Matrix.trace_transpose_mul_self_nonneg`,
+  {forward}`Matrix.trace_transpose_mul_self_eq_zero_iff`: over a strictly ordered ring the trace
+  pairing is positive definite.
+* {forward}`Matrix.mul_self_le_trace_transpose_mul_self`: the trace pairing of a matrix with itself
+  bounds the square of each entry.
+* {forward}`Matrix.trace_transpose_mul_of_transpose_mul_eq_one`: the congruence $`A \mapsto O A O^T`
+  by a matrix with orthonormal columns, in particular by an orthogonal matrix, preserves the trace
+  pairing.
+* {forward}`Matrix.exists_trace_transpose_mul_orthogonal_projection_commute`: over an ordered field,
+  a subspace of matrices has a projection that is orthogonal for the trace pairing and commutes with
+  each map that has an adjoint and preserves the subspace together with its adjoint.
 -/
 
 public section
@@ -54,13 +61,14 @@ namespace Matrix
 
 variable {l m n R : Type*} [Fintype m] [Fintype n]
 
-/-- The trace pairing `tr (Aᵀ * B)` is the sum `∑ i, ∑ j, A i j * B i j` of entrywise products. -/
+/-- The trace pairing $`tr (A^T \cdot B)` is the sum {lean}`∑ i, ∑ j, A i j * B i j` of entrywise
+products. -/
 theorem trace_transpose_mul_eq_sum [AddCommMonoid R] [Mul R] (A B : Matrix m n R) :
     (Aᵀ * B).trace = ∑ i, ∑ j, A i j * B i j := by
   simp only [trace, diag, Matrix.mul_apply, transpose_apply]
   exact Finset.sum_comm
 
-/-- The trace pairing is symmetric: `tr (Aᵀ * B) = tr (Bᵀ * A)`. -/
+/-- The trace pairing is symmetric: $`tr (A^T \cdot B) = tr (B^T \cdot A)`. -/
 theorem trace_transpose_mul_comm [AddCommMonoid R] [CommMagma R] (A B : Matrix m n R) :
     (Aᵀ * B).trace = (Bᵀ * A).trace := by
   rw [← trace_transpose, transpose_mul, transpose_transpose]
@@ -98,8 +106,8 @@ theorem trace_transpose_mul_self_nonneg [Ring R] [LinearOrder R] [IsOrderedRing 
   rw [trace_transpose_mul_eq_sum]
   exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => mul_self_nonneg (A i j)
 
-/-- Over an ordered ring the square of each entry of `A` is at most the trace pairing
-`tr (Aᵀ * A)`, the sum of the squares of all entries. -/
+/-- Over an ordered ring the square of each entry of {lean}`A` is at most the trace pairing
+$`tr (A^T \cdot A)`, the sum of the squares of all entries. -/
 theorem mul_self_le_trace_transpose_mul_self [Ring R] [LinearOrder R] [IsOrderedRing R]
     (A : Matrix m n R) (i : m) (j : n) : A i j * A i j ≤ (Aᵀ * A).trace := by
   rw [trace_transpose_mul_eq_sum]
@@ -116,9 +124,10 @@ theorem trace_transpose_mul_self_eq_zero_iff [Ring R] [LinearOrder R] [IsStrictO
     {A : Matrix m n R} : (Aᵀ * A).trace = 0 ↔ A = 0 := by
   rw [← vec_dotProduct_vec, dotProduct_self_eq_zero, vec_eq_zero_iff]
 
-/-- Applying the congruence `A ↦ O A Oᵀ` to both arguments, for a matrix `O` with
-orthonormal columns, `Oᵀ * O = 1`, preserves the trace pairing. This applies to every
-orthogonal matrix, reflections included, through `Matrix.mem_orthogonalGroup_iff'`. -/
+/-- Applying the congruence $`A \mapsto O A O^T` to both arguments, for a matrix {lean}`O` with
+orthonormal columns, $`O^T \cdot O = 1`, preserves the trace pairing. This applies to every
+orthogonal matrix, reflections included, through
+{name (scope := "Mathlib.LinearAlgebra.UnitaryGroup")}`Matrix.mem_orthogonalGroup_iff'`. -/
 theorem trace_transpose_mul_of_transpose_mul_eq_one [Fintype l] [DecidableEq n] [CommSemiring R]
     {O : Matrix l n R} (hO : Oᵀ * O = 1) (A B : Matrix n n R) :
     ((O * A * Oᵀ)ᵀ * (O * B * Oᵀ)).trace = (Aᵀ * B).trace := by
@@ -127,11 +136,11 @@ theorem trace_transpose_mul_of_transpose_mul_eq_one [Fintype l] [DecidableEq n] 
     rw [← Matrix.mul_assoc Oᵀ O, hO, Matrix.one_mul]
   rw [h, trace_mul_cycle, ← Matrix.mul_assoc, hO, Matrix.one_mul]
 
-/-- **Equivariant orthogonal projection for the trace pairing.** Let `S` be a subspace of the
-`m × n` matrices over an ordered field. There is a projection `P` onto `S` that is orthogonal for
-the trace pairing `tr (Xᵀ * Y)`. It commutes with each map `T` that preserves `S`, if `T` has an
-adjoint `U` for the trace pairing that also preserves `S`. The map `T` need not be given as
-linear: the adjoint identity makes it additive. -/
+/-- *Equivariant orthogonal projection for the trace pairing.* Let {lean}`S` be a subspace of the
+$`m \times n` matrices over an ordered field. There is a projection $`P` onto {lean}`S` that is
+orthogonal for the trace pairing $`tr (X^T \cdot Y)`. It commutes with each map $`T` that preserves
+{lean}`S`, if $`T` has an adjoint $`U` for the trace pairing that also preserves {lean}`S`. The map
+$`T` need not be given as linear: the adjoint identity makes it additive. -/
 theorem exists_trace_transpose_mul_orthogonal_projection_commute {K : Type*} [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] (S : Submodule K (Matrix m n K)) :
     ∃ P : Matrix m n K →ₗ[K] Matrix m n K, (∀ X, P X ∈ S) ∧ (∀ X ∈ S, P X = X) ∧

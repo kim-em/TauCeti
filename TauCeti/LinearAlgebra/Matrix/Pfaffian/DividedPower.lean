@@ -11,80 +11,91 @@ import Mathlib.Algebra.Module.BigOperators
 import TauCeti.Algebra.BigOperators.Ring.List
 import TauCeti.Data.Fin.IncreasingPairs
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divided powers of a two-form are Pfaffians
 
-Let `ν 0, …, ν (2 n - 1)` be elements of an `R`-algebra `A` which anticommute and square to zero,
-such as the generators of an exterior algebra or degree-one classes in the cohomology ring of a
-torus, and let `M` be a square matrix over the commutative ring `R`. The quadratic element
+Let $`\nu 0, \ldots, \nu (2 n - 1)` be elements of an $`R`-algebra $`A` which anticommute and square
+to zero, such as the generators of an exterior algebra or degree-one classes in the cohomology ring
+of a torus, and let $`M` be a square matrix over the commutative ring $`R`. The quadratic element
 
-`u = ∑_{i < j} M i j • (ν i * ν j)`
+$`u = \sum_{i < j} M(i, j) \cdot (\nu(i) \nu(j))`
 
-has divided powers `u^[k] = u ^ k / k!` without denominators (`TauCeti.pairDividedPower`). Its
-top divided power is the Pfaffian of `M` times the ordered product of the generators:
+has divided powers $`u^k = u^k / k!` without denominators ({name}`TauCeti.pairDividedPower`). Its
+top divided power is the Pfaffian of $`M` times the ordered product of the generators:
 
-`u^[n] = pfaffian M • (ν 0 * ν 1 * ⋯ * ν (2 n - 1))`
+$`u^{[n]} = \operatorname{pfaffian}(M) \cdot (\nu(0) \nu(1) \cdots \nu(2 n - 1))`
 
-(`TauCeti.pairDividedPower_eq_pfaffian_smul_prod_ofFn`). Each set of `n` pairwise disjoint pairs
-covering the indices is a perfect matching, and reordering its product of generators into
-increasing order gives the sign of the matching. For instance, when `n = 1` the top divided
-power `u` is `M 0 1 • (ν 0 * ν 1)` (`TauCeti.pairDividedPower_fin_two`), and when `n = 2` it is
-`(M 0 1 * M 2 3 - M 0 2 * M 1 3 + M 0 3 * M 1 2) • (ν 0 * ν 1 * ν 2 * ν 3)`
-(`TauCeti.pairDividedPower_fin_four`).
+({forward}`TauCeti.pairDividedPower_eq_pfaffian_smul_prod_ofFn`). Each set of $`n` pairwise disjoint
+pairs covering the indices is a perfect matching, and reordering its product of generators into
+increasing order gives the sign of the matching. For instance, when $`n = 1` the top divided power
+$`u` is $`M(0, 1) \cdot (\nu(0) \cdot \nu(1))` ({forward}`TauCeti.pairDividedPower_fin_two`), and
+when $`n = 2` it is
+$`(M(0, 1) \cdot M(2, 3) - M(0, 2) \cdot M(1, 3) + M(0, 3) \cdot M(1, 2)) \cdot (\nu(0) \cdot \nu(1) \cdot \nu(2) \cdot \nu(3))`
+({forward}`TauCeti.pairDividedPower_fin_four`).
 
-In the exterior algebra `⋀ M` with no `ℤ`-torsion, the divided power `u ^ n / n!` of the two-form
-`u = ∑_{i < j} B i j • (v i ∧ v j)` in `2 n` vectors is therefore
-`pfaffian B • (v 0 ∧ ⋯ ∧ v (2 n - 1))`
-(`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`). On the integral
-cohomology `⋀ H¹(T; ℤ)` of a torus `T` of dimension `2 n`, the pairing of `u ^ n / n!` with the
-fundamental class is the Pfaffian of the coefficient matrix of `u` in a positively oriented
-basis. This is the pairing that computes the jump of the Seiberg–Witten invariant without loop
-insertions across the wall when `b₂⁺ = 1`, for the class `u = ½ ∑_{i < j} ⟨l ⌣ αᵢ ⌣ αⱼ, [X]⟩ νᵢ νⱼ`
+In the exterior algebra $`\bigwedge M` with no $`\mathbb{Z}`-torsion, the divided power $`u^n / n!`
+of the two-form $`u = \sum_{i < j} B i j \cdot (v i \land v j)` in $`2 n` vectors is therefore
+$`\operatorname{pfaffian}(B) \cdot (v(0) \land \cdots \land v(2 n - 1))`
+({forward}`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`). On the
+integral cohomology $`\bigwedge H^1(T; \mathbb{Z})` of a torus $`T` of dimension $`2 n`, the pairing
+of $`u^n / n!` with the fundamental class is the Pfaffian of the coefficient matrix of $`u` in a
+positively oriented basis. This is the pairing that computes the jump of the Seiberg–Witten
+invariant without loop insertions across the wall when $`b_2^+ = 1`, for the class
+$`u = \tfrac{1}{2} \sum_{i < j} \langle l \smile \alpha_i \smile \alpha_j, [X]\rangle \nu_i \nu_j`
 on the Picard torus.
 
-More generally, for generators indexed by any finite linear order, every monomial of every
-divided power is a Pfaffian: `u^[k]` is the sum, over the sets `s` of `2 k` indices, of the
-Pfaffian of the principal minor of `M` on `s` times the product of the `ν i`, `i ∈ s`, in
-increasing order (`TauCeti.pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn`). The coefficient of
-each monomial is thus the signed sum over the decompositions of its index set into `k` disjoint
-pairs, and is integral, with no division by `k!`. Multiplying `u^[k]` on the left by the product
-of the generators outside a set `T` of `2 k` indices keeps only the monomial of `T`
-(`TauCeti.prod_ofFn_mul_pairDividedPower_eq_pfaffian_smul`). On the Picard torus `𝕋`, when the
-loops `γ₁, …, γ_r` are basis loops, so that `ν(γ₁ ∧ ⋯ ∧ γ_r)` is the product of the generators
-outside `T`, this computes the pairing `⟨ν(γ₁ ∧ ⋯ ∧ γ_r) u^k / k!, [𝕋]⟩` of the
-wall-crossing formula with `r` loop insertions: it is `± pfaffian M_T`, the Pfaffian of the minor
-complementary to the insertions, with the sign of reordering `ν_{Tᶜ} * ν_T` into increasing order.
+More generally, for generators indexed by any finite linear order, every monomial of every divided
+power is a Pfaffian: $`u^k` is the sum, over the sets $`s` of $`2 k` indices, of the Pfaffian of the
+principal minor of $`M` on $`s` times the product of the $`\nu i`, $`i \in s`, in increasing order
+({forward}`TauCeti.pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn`). The coefficient of each
+monomial is thus the signed sum over the decompositions of its index set into $`k` disjoint pairs,
+and is integral, with no division by $`k!`. Multiplying $`u^k` on the left by the product of the
+generators outside a set $`T` of $`2 k` indices keeps only the monomial of $`T`
+({forward}`TauCeti.prod_ofFn_mul_pairDividedPower_eq_pfaffian_smul`). On the Picard torus
+$`\mathbb{T}`, when the loops $`\gamma_1, \ldots, \gamma_r` are basis loops, so that
+$`\nu(\gamma_1 \land \cdots \land \gamma_r)` is the product of the generators outside $`T`, this
+computes the pairing
+$`\langle\nu(\gamma_1 \land \cdots \land \gamma_r) u^k / k!, [\mathbb{T}]\rangle` of the
+wall-crossing formula with $`r` loop insertions: it is $`\pm \operatorname{pfaffian}(M_T)`, the
+Pfaffian of the minor complementary to the insertions, with the sign of reordering
+$`\nu_{T^c} \cdot \nu_T` into increasing order.
 
-The top case is proved by expanding along the generator `ν 0`. The pairs `(0, j)` contribute
-`∑_j M 0 j • ν 0 * ν j * u'^[n - 1]`, where `u'` collects the pairs not containing `0`; the
-pairs containing `j` are killed by `ν j`, the remaining pairs give the Pfaffian of the matrix
-with rows and columns `0` and `j` removed by induction, and moving `ν j` into place costs the
-sign `(-1) ^ (j - 1)`. This is the expansion of the Pfaffian along its first row
-(`Matrix.pfaffian_succ_row`). The general case groups the sets of `k` pairwise disjoint pairs by
-the set `s` of their `2 k` endpoints; the pairs inside `s` are the increasing pairs of positions
-in `s`, so each group is the top divided power of the restriction of `u` to `s`.
+The top case is proved by expanding along the generator $`\nu 0`. The pairs $`(0, j)` contribute
+$`\sum_j M(0, j) \cdot \nu(0) \nu(j) u'^{[n - 1]}`, where $`u'` collects the pairs not containing
+$`0`; the pairs containing $`j` are killed by $`\nu j`, the remaining pairs give the Pfaffian of the
+matrix with rows and columns $`0` and $`j` removed by induction, and moving $`\nu j` into place
+costs the sign $`(-1)^{j - 1}`. This is the expansion of the Pfaffian along its first row
+({name}`Matrix.pfaffian_succ_row`). The general case groups the sets of $`k` pairwise disjoint pairs
+by the set $`s` of their $`2 k` endpoints; the pairs inside $`s` are the increasing pairs of
+positions in $`s`, so each group is the top divided power of the restriction of $`u` to $`s`.
 
 ## Main results
 
-* `TauCeti.pairDividedPower_eq_pfaffian_smul_prod_ofFn`: `u^[n] = pfaffian M • ∏ᵢ ν i`.
-* `TauCeti.pairDividedPower_fin_two`, `TauCeti.pairDividedPower_fin_four`: the cases `n = 1` and
-  `n = 2`.
-* `TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`:
-  `u ^ n / n! = pfaffian B • (v 0 ∧ ⋯ ∧ v (2 n - 1))` in an exterior algebra.
-* `TauCeti.pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn`:
-  `u^[k] = ∑_{#s = 2 k} pfaffian M_s • ν_s`, with `M_s` the principal minor on `s` and `ν_s` the
-  ordered product of the generators in `s`.
-* `TauCeti.prod_ofFn_mul_pairDividedPower_eq_pfaffian_smul`:
-  `ν_{Tᶜ} * u^[k] = pfaffian M_T • (ν_{Tᶜ} * ν_T)` for a set `T` of `2 k` indices.
-* `TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_sum_pfaffian_smul_ιMulti`: the expansion
-  of `u ^ k / k!` in an exterior algebra.
+* {forward}`TauCeti.pairDividedPower_eq_pfaffian_smul_prod_ofFn`:
+  $`u^{[n]} = \operatorname{pfaffian}(M) \cdot \prod_i \nu(i)`.
+* {forward}`TauCeti.pairDividedPower_fin_two`, {forward}`TauCeti.pairDividedPower_fin_four`: the
+  cases $`n = 1` and $`n = 2`.
+* {forward}`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`:
+  $`u^n / n! = \operatorname{pfaffian}(B) \cdot (v(0) \land \cdots \land v(2 n - 1))` in an exterior
+  algebra.
+* {forward}`TauCeti.pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn`:
+  $`u^{[k]} = \sum_{\#s = 2 k} \operatorname{pfaffian}(M_s) \cdot \nu_s`, with $`M_s` the principal
+  minor on $`s` and $`\nu_s` the ordered product of the generators in $`s`.
+* {forward}`TauCeti.prod_ofFn_mul_pairDividedPower_eq_pfaffian_smul`:
+  $`\nu_{T^c} \cdot u^k = \operatorname{pfaffian}(M_T) \cdot (\nu_{T^c} \cdot \nu_T)` for a set $`T`
+  of $`2 k` indices.
+* {forward}`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_sum_pfaffian_smul_ιMulti`: the
+  expansion of $`u^k / k!` in an exterior algebra.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1` and the
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1` and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832.
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*: the Pfaffian as the
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_: the Pfaffian as the
   coefficient of the top exterior power of a two-form.
 -/
 
@@ -96,8 +107,8 @@ namespace TauCeti
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The statement of `pairDividedPower_eq_pfaffian_smul_prod_ofFn`, for a number of generators
-`m = 2 n`, by induction on `n`. -/
+/-- The statement of {forward}`pairDividedPower_eq_pfaffian_smul_prod_ofFn`, for a number of
+generators $`m = 2 n`, by induction on {lean}`n`. -/
 private theorem pairDividedPower_eq_pfaffian_smul_prod_ofFn_aux :
     ∀ (n m : ℕ), m = 2 * n → ∀ {ν : Fin m → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0),
       (∀ i, ν i * ν i = 0) → ∀ (M : Matrix (Fin m) (Fin m) R),
@@ -146,9 +157,10 @@ private theorem pairDividedPower_eq_pfaffian_smul_prod_ofFn_aux :
       obtain ⟨_, h⟩ := hp'
       exact Fin.succ_ne_zero _ (congrArg Prod.fst h).symm
 
-/-- **The top divided power of a two-form is its Pfaffian.** For anticommuting square-zero
-elements `ν 0, …, ν (2 n - 1)` and a matrix `M`, the `n`-th divided power of
-`u = ∑_{i < j} M i j • (ν i * ν j)` is `pfaffian M • (ν 0 * ⋯ * ν (2 n - 1))`. -/
+/-- *The top divided power of a two-form is its Pfaffian.* For anticommuting square-zero elements
+$`\nu 0, \ldots, \nu (2 n - 1)` and a matrix {lean}`M`, the {lean}`n`-th divided power of
+$`u = \sum_{i < j} M(i, j) \cdot (\nu(i) \nu(j))` is
+$`\operatorname{pfaffian}(M) \cdot (\nu(0) \cdots \nu(2 n - 1))`. -/
 theorem pairDividedPower_eq_pfaffian_smul_prod_ofFn {n : ℕ} {ν : Fin (2 * n) → A}
     (hν : ∀ i j, ν i * ν j + ν j * ν i = 0) (hν₀ : ∀ i, ν i * ν i = 0)
     (M : Matrix (Fin (2 * n)) (Fin (2 * n)) R) :
@@ -156,17 +168,17 @@ theorem pairDividedPower_eq_pfaffian_smul_prod_ofFn {n : ℕ} {ν : Fin (2 * n) 
       M.pfaffian • (List.ofFn ν).prod :=
   pairDividedPower_eq_pfaffian_smul_prod_ofFn_aux n _ rfl hν hν₀ M
 
-/-- For two generators the divided power `u^[1] = u` is `M 0 1 • (ν 0 * ν 1)`, the Pfaffian of a
-`2 × 2` matrix times the product of the generators. -/
+/-- For two generators the divided power {forward_lean}`u^[1] = u` is {lean}`M 0 1 • (ν 0 * ν 1)`,
+the Pfaffian of a $`2 \times 2` matrix times the product of the generators. -/
 theorem pairDividedPower_fin_two {ν : Fin 2 → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (M : Matrix (Fin 2) (Fin 2) R) :
     pairDividedPower hν (fun p ↦ M p.1 p.2) {p | p.1 < p.2} 1 = M 0 1 • (ν 0 * ν 1) := by
   rw [pairDividedPower_one, sum_filter, Fintype.sum_prod_type]
   simp [Fin.sum_univ_two]
 
-/-- For four generators the divided power `u^[2] = u ^ 2 / 2` is
-`(M 0 1 * M 2 3 - M 0 2 * M 1 3 + M 0 3 * M 1 2) • (ν 0 * ν 1 * ν 2 * ν 3)`, the Pfaffian of a
-`4 × 4` matrix times the product of the generators. -/
+/-- For four generators the divided power $`u^{[2]} = u^2 / 2` is
+{lean}`(M 0 1 * M 2 3 - M 0 2 * M 1 3 + M 0 3 * M 1 2) • (ν 0 * ν 1 * ν 2 * ν 3)`, the Pfaffian of a
+$`4 \times 4` matrix times the product of the generators. -/
 theorem pairDividedPower_fin_four {ν : Fin 4 → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) (M : Matrix (Fin 4) (Fin 4) R) :
     pairDividedPower hν (fun p ↦ M p.1 p.2) {p | p.1 < p.2} 2 =
@@ -181,9 +193,9 @@ section Minors
 variable {ι : Type*} [LinearOrder ι] [Fintype ι] {ν : ι → A}
 
 omit [Fintype ι] in
-/-- The top divided power of the part of `u` supported on a finset `s` of `2 k` indices is the
-Pfaffian of the principal minor of `M` on `s` times the ordered product of the generators indexed
-by `s`. -/
+/-- The top divided power of the part of $`u` supported on a finset {lean}`s` of $`2 k` indices is
+the Pfaffian of the principal minor of {lean}`M` on {lean}`s` times the ordered product of the
+generators indexed by {lean}`s`. -/
 private theorem pairDividedPower_map_orderEmbOfFin (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) (M : Matrix ι ι R) {k : ℕ} {s : Finset ι} (hs : s.card = 2 * k) :
     pairDividedPower hν (fun p ↦ M p.1 p.2)
@@ -202,12 +214,12 @@ private theorem pairDividedPower_map_orderEmbOfFin (hν : ∀ i j, ν i * ν j +
   convert top _ hs (ν' := ν ∘ s.orderEmbOfFin rfl) (fun i j ↦ hν _ _) (fun i ↦ hν₀ _)
     (M.submatrix (s.orderEmbOfFin rfl) (s.orderEmbOfFin rfl)) using 2 <;> ext <;> simp
 
-/-- **Every monomial of a divided power of a two-form is a Pfaffian.** For anticommuting
-square-zero elements `ν i`, indexed by a finite linear order, and a matrix `M`, the `k`-th divided
-power of `u = ∑_{i < j} M i j • (ν i * ν j)` is the sum, over the sets `s` of `2 k` indices, of the
-Pfaffian of the principal minor of `M` on `s` times the product of the `ν i`, `i ∈ s`, in increasing
-order. So the coefficient of each monomial is the signed sum over the decompositions of its index
-set into `k` disjoint pairs. -/
+/-- *Every monomial of a divided power of a two-form is a Pfaffian.* For anticommuting square-zero
+elements $`\nu i`, indexed by a finite linear order, and a matrix {lean}`M`, the {lean}`k`-th
+divided power of $`u = \sum_{i < j} M(i, j) \cdot (\nu(i) \nu(j))` is the sum, over the sets $`s` of
+$`2 k` indices, of the Pfaffian of the principal minor of {lean}`M` on $`s` times the product of the
+$`\nu i`, $`i \in s`, in increasing order. So the coefficient of each monomial is the signed sum
+over the decompositions of its index set into {lean}`k` disjoint pairs. -/
 theorem pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) (M : Matrix ι ι R) (k : ℕ) :
     pairDividedPower hν (fun p ↦ M p.1 p.2) {p | p.1 < p.2} k =
@@ -245,10 +257,11 @@ theorem pairDividedPower_eq_sum_pfaffian_smul_prod_ofFn (hν : ∀ i j, ν i * �
   · obtain ⟨ht, hnd⟩ := mem_filter.1 ht
     exact mem_powersetCard.2 ⟨subset_univ _, by rw [card_e hnd, (mem_powersetCard.1 ht).2]⟩
 
-/-- **Pairing with the complementary monomial.** Multiplying the `k`-th divided power of
-`u = ∑_{i < j} M i j • (ν i * ν j)` on the left by the ordered product of the generators outside a
-set `T` of `2 k` indices keeps only the monomial of `T`, with the Pfaffian of the principal minor of
-`M` on `T` as coefficient: every other monomial shares a generator with the left factor. -/
+/-- *Pairing with the complementary monomial.* Multiplying the {lean}`k`-th divided power of
+$`u = \sum_{i < j} M(i, j) \cdot (\nu(i) \nu(j))` on the left by the ordered product of the
+generators outside a set {lean}`T` of $`2 k` indices keeps only the monomial of {lean}`T`, with the
+Pfaffian of the principal minor of {lean}`M` on {lean}`T` as coefficient: every other monomial
+shares a generator with the left factor. -/
 theorem prod_ofFn_mul_pairDividedPower_eq_pfaffian_smul (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) (M : Matrix ι ι R) {T : Finset ι} {k : ℕ} (hT : T.card = 2 * k) :
     (List.ofFn (ν ∘ Tᶜ.orderEmbOfFin rfl)).prod *
@@ -288,9 +301,9 @@ open _root_.ExteriorAlgebra
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [HasUniqueDiv (_root_.ExteriorAlgebra R M)]
 
-/-- **`u ^ n / n!` is the Pfaffian times the volume element.** In the exterior algebra, the
-`n`-th divided power of the two-form `u = ∑_{i < j} B i j • (v i ∧ v j)` in `2 n` vectors is
-`pfaffian B • (v 0 ∧ ⋯ ∧ v (2 n - 1))`. -/
+/-- *$`u^n / n!` is the Pfaffian times the volume element.* In the exterior algebra, the
+{lean}`n`-th divided power of the two-form $`u = \sum_{i < j} B i j \cdot (v i \land v j)` in $`2 n`
+vectors is $`\operatorname{pfaffian}(B) \cdot (v(0) \land \cdots \land v(2 n - 1))`. -/
 theorem coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti {n : ℕ} (v : Fin (2 * n) → M)
     (B : Matrix (Fin (2 * n)) (Fin (2 * n)) R) {u : CliffordAlgebra.even (0 : QuadraticForm R M)}
     (hu : (u : _root_.ExteriorAlgebra R M) =
@@ -301,10 +314,11 @@ theorem coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti {n : ℕ} (v : Fin (
   rw [coe_evenDividedPowers_dpow_eq_pairDividedPower v (fun p ↦ B p.1 p.2) _ hu,
     pairDividedPower_eq_pfaffian_smul_prod_ofFn _ (fun i ↦ ι_sq_zero (v i)) B, ιMulti_apply]
 
-/-- **Every monomial of `u ^ k / k!` is a Pfaffian.** In the exterior algebra, the `k`-th divided
-power of the two-form `u = ∑_{i < j} B i j • (v i ∧ v j)` in vectors indexed by a finite linear
-order is the sum, over the sets `s` of `2 k` indices, of the Pfaffian of the principal minor of `B`
-on `s` times the wedge product of the `v i`, `i ∈ s`, in increasing order. -/
+/-- *Every monomial of $`u^k / k!` is a Pfaffian.* In the exterior algebra, the {lean}`k`-th divided
+power of the two-form $`u = \sum_{i < j} B i j \cdot (v i \land v j)` in vectors indexed by a finite
+linear order is the sum, over the sets $`s` of $`2 k` indices, of the Pfaffian of the principal
+minor of {lean}`B` on $`s` times the wedge product of the $`v(i)`, $`i \in s`, in increasing order.
+-/
 theorem coe_evenDividedPowers_dpow_eq_sum_pfaffian_smul_ιMulti {κ : Type*} [LinearOrder κ]
     [Fintype κ] (v : κ → M) (B : Matrix κ κ R) {u : CliffordAlgebra.even (0 : QuadraticForm R M)}
     (hu : (u : _root_.ExteriorAlgebra R M) =

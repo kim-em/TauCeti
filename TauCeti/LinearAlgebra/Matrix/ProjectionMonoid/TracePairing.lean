@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace pairings on projection `K₀`-groups
+# Trace pairings on projection $`K_0`-groups
 
-Let `R` be a star ring and `f : R →+ M` an additive map into an abelian group with
-`f (a * b) = f (b * a)`, a *tracial* map. Its unnormalized matrix trace `f_m(p) = ∑ i, f (p i i)`
-takes the same value on Murray–von Neumann equivalent matrix projections of any sizes and is
-additive under block sum, so it induces the **trace pairing**
-`f_* : K₀(R) →+ M` on the projection `K₀`-group (`TauCeti.ProjectionKZero.tracePairing`), natural
-under star ring homomorphisms (`TauCeti.ProjectionKZero.tracePairing_comp_map`). Neither
-positivity nor linearity enters.
+Let $`R` be a star ring and $`f : R \to M` an additive map into an abelian group with
+$`f(a \cdot b) = f(b \cdot a)`, a _tracial_ map. Its unnormalized matrix trace
+$`f_m(p) = \sum_i f(p_{ii})` takes the same value on Murray–von Neumann equivalent matrix
+projections of any sizes and is additive under block sum, so it induces the *trace pairing*
+$`f_* : K_0(R) \to M` on the projection $`K_0`-group
+({forward}`TauCeti.ProjectionKZero.tracePairing`), natural under star ring homomorphisms
+({forward}`TauCeti.ProjectionKZero.tracePairing_comp_map`). Neither positivity nor linearity enters.
 
 On a product, the pairing is computed summand by summand
-(`TauCeti.ProjectionKZero.tracePairing_prod`): this is the decomposition
-`x = inl_* (fst_* x) + inr_* (snd_* x)` of `K₀(R × S) ≃+ K₀(R) × K₀(S)` together with naturality.
+({forward}`TauCeti.ProjectionKZero.tracePairing_prod`): this is the decomposition
+$`x = \operatorname{inl}_*(\operatorname{fst}_*(x)) + \operatorname{inr}_*(\operatorname{snd}_*(x))`
+of $`K_0(R \times S) \simeq_{+} K_0(R) \times K_0(S)` together with naturality.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §6.9.
 -/
 
@@ -41,7 +45,7 @@ namespace ProjectionKZero
 variable {R S M : Type*} [NonUnitalSemiring R] [StarRing R] [NonUnitalSemiring S] [StarRing S]
   [AddCommGroup M] {m : Type*} [Fintype m]
 
-/-- The unnormalized matrix trace of a tracial additive map, as a function on `V(R)`. -/
+/-- The unnormalized matrix trace of a tracial additive map, as a function on $`V(R)`. -/
 private def traceFun (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) : ProjectionMonoid R → M :=
   ProjectionMonoid.lift (fun p _ ↦ ∑ i, f (p i i)) fun _ _ h ↦ h.sum_map_eq f hf
 
@@ -50,7 +54,7 @@ private theorem traceFun_mk (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
   rw [traceFun, ProjectionMonoid.lift_mk_of_equiv _ _ hp (Fintype.equivFin m)]
   exact ((hp.isMurrayVonNeumannEquivalent_reindex _).sum_map_eq f hf).symm
 
-/-- The unnormalized matrix trace on `V(R)`, as an additive monoid homomorphism. -/
+/-- The unnormalized matrix trace on $`V(R)`, as an additive monoid homomorphism. -/
 private def traceMonoidHom (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) :
     ProjectionMonoid R →+ M where
   toFun := traceFun f hf
@@ -63,19 +67,20 @@ private def traceMonoidHom (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) 
     rw [← ProjectionMonoid.mk_fromBlocks, traceFun_mk, traceFun_mk, traceFun_mk]
     simp [Fintype.sum_sum_type]
 
-/-- The **trace pairing** `f_* : K₀(R) →+ M` of a tracial additive map `f : R →+ M`, induced by
-the unnormalized matrix trace `f_m(p) = ∑ i, f (p i i)`. -/
+/-- The *trace pairing* $`f_* : K_0(R) \to M` of a tracial additive map {lean}`f : R →+ M`, induced
+by the unnormalized matrix trace $`f_m(p) = \sum_i f(p_{ii})`. -/
 def tracePairing (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) : ProjectionKZero R →+ M :=
   GrothendieckAddGroup.lift (traceMonoidHom f hf)
 
-/-- The trace pairing sends the class of `p` to `∑ i, f (p i i)`. -/
+/-- The trace pairing sends the class of {lean}`p` to {lean}`∑ i, f (p i i)`. -/
 theorem tracePairing_of_mk (f : R →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) {p : Matrix m m R}
     (hp : IsStarProjection p) :
     tracePairing f hf (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp)) = ∑ i, f (p i i) :=
   (GrothendieckAddGroup.lift_apply_of _ _).trans (traceFun_mk f hf hp)
 
-/-- **Naturality.** For a star ring homomorphism `φ : R → S` and a tracial `f : S →+ M`, the
-pairing of `f ∘ φ` is the pairing of `f` composed with `φ_* : K₀(R) → K₀(S)`. -/
+/-- *Naturality.* For a star ring homomorphism $`\varphi : R \to S` and a tracial
+{lean}`f : S →+ M`, the pairing of $`f \circ \varphi` is the pairing of {lean}`f` composed with
+$`\varphi_* : K_0(R) \to K_0(S)`. -/
 theorem tracePairing_comp_map (φ : R →⋆ₙ+* S) (f : S →+ M) (hf : ∀ a b, f (a * b) = f (b * a)) :
     tracePairing (f.comp φ.toNonUnitalRingHom.toAddMonoidHom)
         (fun a b ↦ by simpa using hf (φ a) (φ b)) =
@@ -86,14 +91,16 @@ theorem tracePairing_comp_map (φ : R →⋆ₙ+* S) (f : S →+ M) (hf : ∀ a 
     rw [AddMonoidHom.comp_apply, map_of_mk, tracePairing_of_mk, tracePairing_of_mk]
     simp
 
-/-- The trace pairing depends only on the map `f`. -/
+/-- The trace pairing depends only on the map {lean}`f`. -/
 theorem tracePairing_congr {f f' : R →+ M} (h : f = f') (hf : ∀ a b, f (a * b) = f (b * a))
     (hf' : ∀ a b, f' (a * b) = f' (b * a)) : tracePairing f hf = tracePairing f' hf' := by
   subst h
   rfl
 
-/-- **The trace pairing of a product is computed summand by summand**: for a tracial
-`f : R × S →+ M`, `f_* x = (f ∘ inl)_* (fst_* x) + (f ∘ inr)_* (snd_* x)`. -/
+/-- *The trace pairing of a product is computed summand by summand*: for a tracial
+{lean}`f : R × S →+ M`,
+$`f_*(x) = (f \circ \operatorname{inl})_*(\operatorname{fst}_*(x)) + (f \circ \operatorname{inr})_*(\operatorname{snd}_*(x))`.
+-/
 theorem tracePairing_prod (f : R × S →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
     (x : ProjectionKZero (R × S)) :
     tracePairing f hf x =

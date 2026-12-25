@@ -8,29 +8,36 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.LinearAlgebra.Matrix.QuasiNewton.Basic
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverses of the BFGS and DFP updates
 
-If `B` is invertible, `sᵀ y ≠ 0` and `sᵀ B s ≠ 0`, the inverse of the BFGS update of a Hessian
-approximation `B` is the inverse BFGS update of `B⁻¹`. If `sᵀ y ≠ 0` and `yᵀ B⁻¹ y ≠ 0`, the
-inverse of the DFP update of `B` is the inverse DFP update of `B⁻¹`. The identity behind both is
-`bfgsUpdate B s y * bfgsInvUpdate H s y = 1` for every right inverse `H` of `B`, under the
-conditions `sᵀ y ≠ 0` and `sᵀ B s ≠ 0` of the secant equation. The DFP statement follows by the
-duality `dfpInvUpdate H s y = bfgsUpdate H y s`. No symmetry of `B` is needed.
+If $`B` is invertible, $`s^T y \ne 0` and $`s^T B s \ne 0`, the inverse of the BFGS update of a
+Hessian approximation $`B` is the inverse BFGS update of $`B^{-1}`. If $`s^T y \ne 0` and
+$`y^T B^{-1} y \ne 0`, the inverse of the DFP update of $`B` is the inverse DFP update of $`B^{-1}`.
+The identity behind both is
+$`\operatorname{bfgsUpdate}(B, s, y) \cdot \operatorname{bfgsInvUpdate}(H, s, y) = 1` for every
+right inverse $`H` of $`B`, under the conditions $`s^T y \ne 0` and $`s^T B s \ne 0` of the secant
+equation. The DFP statement follows by the duality
+$`\operatorname{dfpInvUpdate}(H, s, y) = \operatorname{bfgsUpdate}(H, y, s)`. No symmetry of $`B` is
+needed.
 
 ## Main results
 
-* `Matrix.bfgsUpdate_mul_bfgsInvUpdate`: if `B H = 1`, `sᵀ y ≠ 0` and `sᵀ B s ≠ 0`, then
-  `bfgsUpdate B s y * bfgsInvUpdate H s y = 1`.
-* `Matrix.inv_bfgsUpdate`: for `B` invertible, `sᵀ y ≠ 0` and `sᵀ B s ≠ 0`,
-  `(bfgsUpdate B s y)⁻¹ = bfgsInvUpdate B⁻¹ s y`.
-* `Matrix.inv_dfpUpdate`: for `sᵀ y ≠ 0` and `yᵀ B⁻¹ y ≠ 0`,
-  `(dfpUpdate B s y)⁻¹ = dfpInvUpdate B⁻¹ s y`.
+* {forward}`Matrix.bfgsUpdate_mul_bfgsInvUpdate`: if $`B H = 1`, $`s^T y \ne 0` and
+  $`s^T B s \ne 0`, then
+  $`\operatorname{bfgsUpdate}(B, s, y) \cdot \operatorname{bfgsInvUpdate}(H, s, y) = 1`.
+* {forward}`Matrix.inv_bfgsUpdate`: for $`B` invertible, $`s^T y \ne 0` and $`s^T B s \ne 0`,
+  $`\operatorname{bfgsUpdate}(B, s, y)^{-1} = \operatorname{bfgsInvUpdate}(B^{-1}, s, y)`.
+* {forward}`Matrix.inv_dfpUpdate`: for $`s^T y \ne 0` and $`y^T B^{-1} y \ne 0`,
+  $`\operatorname{dfpUpdate}(B, s, y)^{-1} = \operatorname{dfpInvUpdate}(B^{-1}, s, y)`.
 
 ## References
 
-* J. E. Dennis and J. J. Moré, *Quasi-Newton methods, motivation and theory*, SIAM Review 19
+* J. E. Dennis and J. J. Moré, _Quasi-Newton methods, motivation and theory_, SIAM Review 19
   (1977), 46-89: Theorems 7.7 and 7.8.
 -/
 
@@ -41,7 +48,8 @@ namespace Matrix
 variable {𝕜 ι : Type*} [Field 𝕜] [Fintype ι] [DecidableEq ι]
 
 /-- The BFGS update times the inverse BFGS update of a right inverse is the identity: if
-`B * H = 1`, `sᵀ y ≠ 0` and `sᵀ B s ≠ 0`, then `bfgsUpdate B s y * bfgsInvUpdate H s y = 1`. -/
+$`B \cdot H = 1`, $`s^T y \ne 0` and $`s^T B s \ne 0`, then
+{lean}`bfgsUpdate B s y * bfgsInvUpdate H s y = 1`. -/
 @[simp]
 theorem bfgsUpdate_mul_bfgsInvUpdate (B : Matrix ι ι 𝕜) {H : Matrix ι ι 𝕜} (hBH : B * H = 1)
     {s y : ι → 𝕜} (hsy : s ⬝ᵥ y ≠ 0) (hsBs : s ⬝ᵥ (B *ᵥ s) ≠ 0) :
@@ -71,17 +79,18 @@ theorem bfgsUpdate_mul_bfgsInvUpdate (B : Matrix ι ι 𝕜) {H : Matrix ι ι �
   rw [bfgsInvUpdate_def]
   simp only [Matrix.mul_add, ← Matrix.mul_assoc, h1, h2, h3, h4, sub_add_cancel]
 
-/-- **The inverse of the BFGS update.** If `B` is invertible, `sᵀ y ≠ 0` and `sᵀ B s ≠ 0`, then
-the inverse of `bfgsUpdate B s y` is the inverse BFGS update `bfgsInvUpdate B⁻¹ s y`. -/
+/-- *The inverse of the BFGS update.* If {lean}`B` is invertible, $`s^T y \ne 0` and
+$`s^T B s \ne 0`, then the inverse of {lean}`bfgsUpdate B s y` is the inverse BFGS update
+{lean}`bfgsInvUpdate B⁻¹ s y`. -/
 @[simp]
 theorem inv_bfgsUpdate (B : Matrix ι ι 𝕜) (hB : B.det ≠ 0) {s y : ι → 𝕜} (hsy : s ⬝ᵥ y ≠ 0)
     (hsBs : s ⬝ᵥ (B *ᵥ s) ≠ 0) : (bfgsUpdate B s y)⁻¹ = bfgsInvUpdate B⁻¹ s y :=
   inv_eq_right_inv
     (bfgsUpdate_mul_bfgsInvUpdate B (mul_nonsing_inv B (isUnit_iff_ne_zero.2 hB)) hsy hsBs)
 
-/-- **The inverse of the DFP update.** If `sᵀ y ≠ 0` and `yᵀ B⁻¹ y ≠ 0`, then the inverse of
-`dfpUpdate B s y` is the inverse DFP update `dfpInvUpdate B⁻¹ s y`. The second condition forces
-`B` to be invertible, since otherwise `B⁻¹ = 0`. -/
+/-- *The inverse of the DFP update.* If $`s^T y \ne 0` and $`y^T B^{-1} y \ne 0`, then the inverse
+of {lean}`dfpUpdate B s y` is the inverse DFP update {lean}`dfpInvUpdate B⁻¹ s y`. The second
+condition forces {lean}`B` to be invertible, since otherwise $`B^{-1} = 0`. -/
 @[simp]
 theorem inv_dfpUpdate (B : Matrix ι ι 𝕜) {s y : ι → 𝕜} (hsy : s ⬝ᵥ y ≠ 0)
     (hyBy : y ⬝ᵥ (B⁻¹ *ᵥ y) ≠ 0) : (dfpUpdate B s y)⁻¹ = dfpInvUpdate B⁻¹ s y := by

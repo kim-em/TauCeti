@@ -8,27 +8,35 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace normalization of positive definite matrices
 
-Every positive definite matrix `G` on a nonempty finite index type over `ℝ` or `ℂ` has strictly
-positive real trace, as does `G⁻¹`. Rescaling `G` by `√(Tr G⁻¹ / Tr G)` therefore produces a
-positive definite scalar multiple `c • G` satisfying `(c • G).trace = (c • G)⁻¹.trace`. This is the
-normalization that fixes the Woronowicz matrix in weighted Schur orthogonality.
+Every positive definite matrix $`G` on a nonempty finite index type over $`\mathbb{R}` or
+$`\mathbb{C}` has strictly positive real trace, as does $`G^{-1}`. Rescaling $`G` by
+$`\sqrt{\operatorname{Tr} G^{-1} / \operatorname{Tr} G}` therefore produces a positive definite
+scalar multiple $`c \cdot G` satisfying
+$`\operatorname{Tr}(c \cdot G) = \operatorname{Tr}((c \cdot G)^{-1})`. This is the normalization
+that fixes the Woronowicz matrix in weighted Schur orthogonality.
 
-Over `ℝ`, shifting a positive definite matrix `X` by `δ I` with `δ > 0` strictly lowers the trace
-of its inverse (`Matrix.PosDef.trace_inv_add_smul_one_lt`): `X⁻¹ - (X + δ I)⁻¹` is
-`δ ((X + δ I) X)⁻¹`, and `(X + δ I) X = X² + δ X` is positive definite. In eigenvalues this is
-`∑ᵢ 1 / (λᵢ + δ) < ∑ᵢ 1 / λᵢ`.
+Over $`\mathbb{R}`, shifting a positive definite matrix $`X` by $`\delta I` with $`\delta > 0`
+strictly lowers the trace of its inverse ({forward}`Matrix.PosDef.trace_inv_add_smul_one_lt`):
+$`X^{-1} - (X + \delta I)^{-1}` is $`\delta ((X + \delta I) X)^{-1}`, and
+$`(X + \delta I) X = X^2 + \delta X` is positive definite. In eigenvalues this is
+$`\sum_i \frac{1}{\lambda_i + \delta} < \sum_i \frac{1}{\lambda_i}`.
 
-A real positive semidefinite `P` defines the semi-inner product `(X, Y) ↦ tr (Xᴴ P Y)` on square
-matrices, and its Cauchy–Schwarz inequality at `X = 1` reads `tr (P N)² ≤ tr P · tr (Nᴴ P N)`
-(`Matrix.PosSemidef.sq_trace_mul_le`).
+A real positive semidefinite $`P` defines the semi-inner product
+$`(X, Y) \mapsto \operatorname{tr}(X^{\mathsf{H}} P Y)` on square matrices, and its Cauchy–Schwarz
+inequality at $`X = 1` reads
+$`\operatorname{tr}(P N)^2 \le \operatorname{tr} P \cdot \operatorname{tr}(N^{\mathsf{H}} P N)`
+({forward}`Matrix.PosSemidef.sq_trace_mul_le`).
 
 ## References
 
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Theorem 1.4.2.
 -/
 
@@ -38,8 +46,10 @@ open scoped ComplexOrder
 
 namespace Matrix.PosDef
 
-/-- Every positive definite matrix on a nonempty finite index type over `ℝ` or `ℂ` can be rescaled
-by a positive scalar `c` so that `(c • G).trace = (c • G)⁻¹.trace`. -/
+/-- Every positive definite matrix on a nonempty finite index type over $`\mathbb{R}` or
+$`\mathbb{C}` can be rescaled by a positive scalar $`c` so that
+$`\operatorname{Tr}(c \cdot G) = \operatorname{Tr}((c \cdot G)^{-1})`.
+-/
 theorem exists_pos_smul_trace_eq_inv_trace {K ι : Type*} [RCLike K] [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {G : Matrix ι ι K} (hG : G.PosDef) :
     ∃ c : K, 0 < c ∧ (c • G).PosDef ∧ (c • G)⁻¹ = c⁻¹ • G⁻¹ ∧
@@ -66,8 +76,8 @@ theorem exists_pos_smul_trace_eq_inv_trace {K ι : Type*} [RCLike K] [Fintype ι
   rw [hFt_inv, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul, ← hsq,
     ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hc_ne, one_mul]
 
-/-- Shifting a real positive definite matrix `X` by `δ I` with `δ > 0` strictly lowers the trace
-of its inverse: `tr (X + δ I)⁻¹ < tr X⁻¹`. -/
+/-- Shifting a real positive definite matrix {lean}`X` by $`\delta I` with $`\delta > 0` strictly
+lowers the trace of its inverse: $`tr (X + \delta I)^{-1} < tr X^{-1}`. -/
 theorem trace_inv_add_smul_one_lt {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     {X : Matrix n n ℝ} (hX : X.PosDef) {δ : ℝ} (hδ : 0 < δ) :
     (X + δ • 1)⁻¹.trace < X⁻¹.trace := by
@@ -89,8 +99,9 @@ end Matrix.PosDef
 
 namespace Matrix.PosSemidef
 
-/-- **Cauchy–Schwarz for the trace weighted by a positive semidefinite matrix.** For a real
-positive semidefinite `P` and every real square matrix `N`, `tr (P N)² ≤ tr P · tr (Nᴴ P N)`. -/
+/-- *Cauchy–Schwarz for the trace weighted by a positive semidefinite matrix.* For a real positive
+semidefinite {lean}`P` and every real square matrix {lean}`N`,
+$`\operatorname{tr}(P N)^2 \le \operatorname{tr} P \cdot \operatorname{tr}(N^{\mathsf{H}} P N)`. -/
 theorem sq_trace_mul_le {n : Type*} [Fintype n] {P : Matrix n n ℝ} (hP : P.PosSemidef)
     (N : Matrix n n ℝ) : (P * N).trace ^ 2 ≤ P.trace * (Nᴴ * P * N).trace := by
   classical

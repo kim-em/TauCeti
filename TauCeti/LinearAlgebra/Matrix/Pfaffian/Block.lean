@@ -13,27 +13,32 @@ import Mathlib.Order.Interval.Finset.Fin
 import TauCeti.Data.Fintype.BigOperators
 import TauCeti.Data.Matrix.Block
 import TauCeti.Order.Sum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pfaffians of block matrices
 
-The Pfaffian of a block matrix indexed by `α ⊕ₗ β`, in lexicographic block order (all of `α`
-before all of `β`), in the two cases where it is computed from the blocks.
+The Pfaffian of a block matrix indexed by {forward_lean}`α ⊕ₗ β`, in lexicographic block order (all
+of $`\alpha` before all of $`\beta`), in the two cases where it is computed from the blocks.
 
-* `Matrix.pfaffian_fromBlocks_zero₁₂`: when the upper-right block vanishes, the Pfaffian is
-  `pfaffian A * pfaffian D`, the product of the Pfaffians of the diagonal blocks. The Pfaffian
-  reads only the entries above the diagonal, so the lower-left block is arbitrary; for a skew
-  matrix it vanishes too, and this is the Pfaffian of the block-diagonal matrix `A ⊕ D`.
-* `Matrix.pfaffian_fromBlocks_offDiagonal`: for an off-diagonal skew block matrix, the Pfaffian
-  is `(-1) ^ (n * (n - 1) / 2) * det M`, where `M` is the upper-right block and
-  `n = Fintype.card α` is its size.
+* {forward}`Matrix.pfaffian_fromBlocks_zero₁₂`: when the upper-right block vanishes, the Pfaffian is
+  $`\operatorname{pfaffian}(A) \cdot \operatorname{pfaffian}(D)`, the product of the Pfaffians of
+  the diagonal blocks. The Pfaffian reads only the entries above the diagonal, so the lower-left
+  block is arbitrary; for a skew matrix it vanishes too, and this is the Pfaffian of the
+  block-diagonal matrix $`A \oplus D`.
+* {forward}`Matrix.pfaffian_fromBlocks_offDiagonal`: for an off-diagonal skew block matrix, the
+  Pfaffian is $`(-1)^{n \cdot (n - 1) / 2} \cdot \det M`, where $`M` is the upper-right block and
+  $`n = \lvert \alpha \rvert` (the cardinality {name}`Fintype.card` of $`\alpha`) is its
+  size.
 
-The block restriction identity is `Matrix.fromBlocks_offDiagonal_submatrix_sumMap`.
-The lexicographic deletion order isomorphism is `OrderIso.sumLexFinSuccAbove`.
+The block restriction identity is {name}`Matrix.fromBlocks_offDiagonal_submatrix_sumMap`.
+The lexicographic deletion order isomorphism is {name}`OrderIso.sumLexFinSuccAbove`.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, §2 for the Pfaffian of a
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, §2 for the Pfaffian of a
   block-diagonal matrix, and (16) for the Pfaffian of an off-diagonal block matrix.
 -/
 
@@ -45,9 +50,9 @@ namespace Matrix
 
 variable {α R : Type*} [Fintype α] [LinearOrder α] [CommRing R]
 
-/-- Deleting the left indices `a` and `j` from a block matrix with zero upper-right block
-leaves the block matrix of the same shape, whose upper-left block is `A` with rows and columns
-`a` and `j` deleted. -/
+/-- Deleting the left indices {lean}`a` and {lean}`j` from a block matrix with zero upper-right
+block leaves the block matrix of the same shape, whose upper-left block is {lean}`A` with rows and
+columns {lean}`a` and {lean}`j` deleted. -/
 private theorem pfaffian_fromBlocks_zero₁₂_submatrix_ne {β : Type*} [Fintype β] [LinearOrder β]
     (A : Matrix α α R) (C : Matrix β α R) (D : Matrix β β R) (a j : α) :
     (((fromBlocks A 0 C D).submatrix ofLex ofLex).submatrix
@@ -80,9 +85,9 @@ private theorem pfaffian_fromBlocks_zero₁₂_submatrix_ne {β : Type*} [Fintyp
     simp [he]
 
 /-- The Pfaffian of a block matrix whose upper-right block is zero, in lexicographic block
-order, is the product of the Pfaffians of its two diagonal blocks. The lower-left block `C` is
-arbitrary, since the Pfaffian reads only the entries above the diagonal; taking `C = 0` gives
-the Pfaffian of the block-diagonal matrix `A ⊕ D` (Haber, §2). -/
+order, is the product of the Pfaffians of its two diagonal blocks. The lower-left block {lean}`C` is
+arbitrary, since the Pfaffian reads only the entries above the diagonal; taking $`C = 0` gives
+the Pfaffian of the block-diagonal matrix $`A \oplus D` (Haber, §2). -/
 @[simp]
 theorem pfaffian_fromBlocks_zero₁₂ {β : Type*} [Fintype β] [LinearOrder β]
     (A : Matrix α α R) (C : Matrix β α R) (D : Matrix β β R) :
@@ -122,7 +127,7 @@ theorem pfaffian_fromBlocks_zero₁₂ {β : Type*} [Fintype β] [LinearOrder β
   exact congrArg _ ((pfaffian_fromBlocks_zero₁₂_submatrix_ne A C D a j).trans (ih _ hT _ _ rfl))
 
 /-- Expanding the Pfaffian along the first left row leaves only right partners, with the
-same minors as in the determinant expansion and an extra factor of `(-1) ^ n`. -/
+same minors as in the determinant expansion and an extra factor of $`(-1)^n`. -/
 private theorem pfaffian_fromBlocks_offDiagonal_succ {n : ℕ}
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
     ((fromBlocks 0 M (-Mᵀ) 0).submatrix ofLex ofLex).pfaffian =
@@ -164,7 +169,7 @@ private theorem pfaffian_fromBlocks_offDiagonal_succ {n : ℕ}
 
 /-- The Pfaffian of a skew block matrix with zero diagonal blocks, in lexicographic block
 order, is the determinant of its upper-right block times the sign
-`(-1) ^ (n * (n - 1) / 2)`, where `n = Fintype.card α` (Haber, (16)). -/
+$`(-1)^{n \cdot (n - 1) / 2}`, where $`n` = {lean}`Fintype.card α` (Haber, (16)). -/
 theorem pfaffian_fromBlocks_offDiagonal (M : Matrix α α R) :
     ((fromBlocks 0 M (-Mᵀ) 0).submatrix ofLex ofLex).pfaffian =
       (-1) ^ (Fintype.card α * (Fintype.card α - 1) / 2) * M.det := by

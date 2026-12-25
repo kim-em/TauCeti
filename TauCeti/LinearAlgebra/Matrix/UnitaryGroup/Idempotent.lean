@@ -9,20 +9,25 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Idempotent
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting unitary groups along self-adjoint idempotents
 
-Let `R` be a commutative ring with involution and `e` an idempotent of `R` with `star e = e`. The
-**cut** of `g ∈ GL_n(R)` along `e` is `e g + (1 - e) 1` (`IsIdempotentElem.cutGL`): over a
-product of rings and for `e` the indicator of some factors, it is `g` on those factors and `1` on
-the others. The cut of an element of the unitary group `unitaryGroupOf A` of any square matrix `A`
-lies in `unitaryGroupOf A`.
+Let $`R` be a commutative ring with involution and $`e` an idempotent of $`R` with
+$`\operatorname{star}(e) = e`. The *cut* of $`g \in \operatorname{GL}_n(R)` along $`e` is
+$`e g + (1 - e) 1` ({name}`IsIdempotentElem.cutGL`): over a product of rings and for $`e` the
+indicator of some factors, it is $`g` on those factors and $`1` on the others. The cut of an element
+of the unitary group $`\operatorname{unitaryGroupOf}(A)` of any square matrix $`A` lies in
+$`\operatorname{unitaryGroupOf}(A)`.
 
 ## Main results
 
-* `IsIdempotentElem.cutGL_mem_unitaryGroupOf`: the cut of an element of `unitaryGroupOf A` along a
-  self-adjoint idempotent lies in `unitaryGroupOf A`.
+* {forward}`IsIdempotentElem.cutGL_mem_unitaryGroupOf`: the cut of an element of
+  $`\operatorname{unitaryGroupOf}(A)` along a self-adjoint idempotent lies in
+  $`\operatorname{unitaryGroupOf}(A)`.
 -/
 
 public section
@@ -31,8 +36,9 @@ open Matrix
 
 variable {R n : Type*} [CommRing R] [StarRing R] [Fintype n] [DecidableEq n] {e : R}
 
-/-- **Cuts preserve unitary groups.** For an idempotent `e` with `star e = e`, the cut
-`e g + (1 - e) 1` of an element `g` of `unitaryGroupOf A` along `e` lies in `unitaryGroupOf A`. -/
+/-- *Cuts preserve unitary groups.* For an idempotent {lean}`e` with {lean}`star e = e`, the cut
+$`e g + (1 - e) 1` of an element {lean}`g` of {lean}`unitaryGroupOf A` along {lean}`e` lies in
+{lean}`unitaryGroupOf A`. -/
 theorem IsIdempotentElem.cutGL_mem_unitaryGroupOf (he : IsIdempotentElem e)
     (hse : Star.star e = e) {A : Matrix n n R} {g : GL n R} (hg : g ∈ unitaryGroupOf A) :
     he.cutGL g ∈ unitaryGroupOf A := by

@@ -7,59 +7,69 @@ module
 
 public import Mathlib.Algebra.Star.Orthogonal
 public import TauCeti.LinearAlgebra.Matrix.MurrayVonNeumann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projection monoid `V(R)`
+# The projection monoid $`V(R)`
 
-Let `R` be a star ring. The *projection monoid* `V(R)` is the set of matrix projections over `R`
+Let $`R` be a star ring. The _projection monoid_ $`V(R)` is the set of matrix projections over $`R`
 of all finite sizes modulo Murray–von Neumann equivalence, with addition induced by block sum and
-zero the class of the zero projection. For a C⋆-algebra `A`, this is the monoid `V(A)` whose
-Grothendieck group is the operator `K₀`-group of `A` when `A` is unital.
+zero the class of the zero projection. For a C⋆-algebra $`A`, this is the monoid $`V(A)` whose
+Grothendieck group is the operator $`K_0`-group of $`A` when $`A` is unital.
 
 Since Murray–von Neumann equivalence compares matrices of different sizes through rectangular
 matrices, the class of a projection does not depend on the size in which it is written: padding by
-zero blocks and reindexing do not change it. The class of `p : Matrix m m R` for an arbitrary
-finite index type `m` is `TauCeti.ProjectionMonoid.mk p hp`, and two classes are equal exactly when
-the projections are Murray–von Neumann equivalent. Cancellation is not assumed and fails in
-general: for the bounded operators on an infinite-dimensional separable Hilbert space,
-`[1] + [1] = [1]` while `[1] ≠ 0`.
+zero blocks and reindexing do not change it. The class of {forward_lean}`p : Matrix m m R` for an
+arbitrary finite index type $`m` is {forward}`TauCeti.ProjectionMonoid.mk` applied to $`p` and a
+proof $`hp` that $`p` is a projection, and two classes are equal exactly when the projections are
+Murray–von Neumann equivalent. Cancellation is not assumed and fails in general: for the bounded
+operators on an infinite-dimensional separable Hilbert space, $`[1] + [1] = [1]` while
+$`[1] \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.ProjectionMonoid R`: the commutative monoid `V(R)` of matrix projections over `R`
-  modulo Murray–von Neumann equivalence.
-* `TauCeti.ProjectionMonoid.mk p hp`: the class in `V(R)` of a projection `p : Matrix m m R`
-  indexed by any finite type `m`.
-* `TauCeti.ProjectionMonoid.lift f hf`: the function out of `V(R)` induced by a function `f` on
-  projections in `Matrix (Fin k) (Fin k) R` that is invariant under Murray–von Neumann equivalence.
-* `TauCeti.ProjectionMonoid.map f`: the monoid homomorphism `V(R) →+ V(S)` induced entrywise by a
-  star ring homomorphism `f : R →⋆ₙ+* S`.
+* {forward}`TauCeti.ProjectionMonoid` of $`R`: the commutative monoid $`V(R)` of matrix projections
+  over $`R` modulo Murray–von Neumann equivalence.
+* {forward}`TauCeti.ProjectionMonoid.mk` applied to $`p` and $`hp`: the class in $`V(R)` of a
+  projection {forward_lean}`p : Matrix m m R` indexed by any finite type $`m`.
+* {forward}`TauCeti.ProjectionMonoid.lift` applied to $`f` and $`hf`: the function out of $`V(R)`
+  induced by a function $`f` on projections in {forward_lean}`Matrix (Fin k) (Fin k) R` that is
+  invariant under Murray–von Neumann equivalence.
+* {forward}`TauCeti.ProjectionMonoid.map` applied to $`f`: the monoid homomorphism from $`V(R)` to
+  $`V(S)` induced entrywise by a star ring homomorphism $`f` from $`R` to $`S`.
 
 ## Main statements
 
-* `TauCeti.ProjectionMonoid.mk_eq_mk_iff`: two matrix projections, of possibly different sizes,
-  have the same class exactly when they are Murray–von Neumann equivalent.
-* `TauCeti.ProjectionMonoid.mk_eq_mk_iff_fromBlocks`: the same criterion after padding both
+* {forward}`TauCeti.ProjectionMonoid.mk_eq_mk_iff`: two matrix projections, of possibly different
+  sizes, have the same class exactly when they are Murray–von Neumann equivalent.
+* {forward}`TauCeti.ProjectionMonoid.mk_eq_mk_iff_fromBlocks`: the same criterion after padding both
   projections by zero blocks to a common size.
-* `TauCeti.ProjectionMonoid.mk_reindex` and `TauCeti.ProjectionMonoid.mk_fromBlocks_zero`: the
-  class is invariant under reindexing and under padding by a zero block.
-* `TauCeti.ProjectionMonoid.mk_fromBlocks`: the class of a block sum is the sum of the classes.
-* `TauCeti.ProjectionMonoid.mk_add_of_mul_eq_zero`: `[p + q] = [p] + [q]` for orthogonal
-  projections `p` and `q`.
-* `TauCeti.ProjectionMonoid.mk_sum_of_pairwise_isStarOrtho`: the same for a finite family of
-  pairwise star-orthogonal projections.
-* `TauCeti.ProjectionMonoid.mk_eq_zero_iff`: a projection has class zero exactly when it is zero.
-* `TauCeti.ProjectionMonoid.mk_one`: over a unital star ring, the identity matrix of size `n` has
-  class `n • [1]`.
-* `TauCeti.ProjectionMonoid.mk_add_mk_one_sub`: over a ring, `[p] + [1 - p] = [1]`.
-* `TauCeti.ProjectionMonoid.mk_mul_mul_star`: unitary conjugation does not change the class.
-* `TauCeti.ProjectionMonoid.map_id` and `TauCeti.ProjectionMonoid.map_comp`: functoriality.
+* {forward}`TauCeti.ProjectionMonoid.mk_reindex` and
+  {forward}`TauCeti.ProjectionMonoid.mk_fromBlocks_zero`: the class is invariant under reindexing
+  and under padding by a zero block.
+* {forward}`TauCeti.ProjectionMonoid.mk_fromBlocks`: the class of a block sum is the sum of the
+  classes.
+* {forward}`TauCeti.ProjectionMonoid.mk_add_of_mul_eq_zero`: $`[p + q] = [p] + [q]` for orthogonal
+  projections $`p` and $`q`.
+* {forward}`TauCeti.ProjectionMonoid.mk_sum_of_pairwise_isStarOrtho`: the same for a finite family
+  of pairwise star-orthogonal projections.
+* {forward}`TauCeti.ProjectionMonoid.mk_eq_zero_iff`: a projection has class zero exactly when it is
+  zero.
+* {forward}`TauCeti.ProjectionMonoid.mk_one`: over a unital star ring, the identity matrix of size
+  $`n` has class $`n \cdot [1]`.
+* {forward}`TauCeti.ProjectionMonoid.mk_add_mk_one_sub`: over a ring, $`[p] + [1 - p] = [1]`.
+* {forward}`TauCeti.ProjectionMonoid.mk_mul_mul_star`: unitary conjugation does not change the
+  class.
+* {forward}`TauCeti.ProjectionMonoid.map_id` and {forward}`TauCeti.ProjectionMonoid.map_comp`:
+  functoriality.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Definitions 5.1.1 and 5.1.2.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 2.3.
 -/
 
@@ -72,9 +82,9 @@ namespace TauCeti
 
 variable (R : Type*) [NonUnitalSemiring R] [StarRing R]
 
-/-- A **matrix projection** over `R`: a star projection in the square matrix algebra
-`Matrix (Fin n) (Fin n) R` of some finite size `n`. These represent the elements of the projection
-monoid `TauCeti.ProjectionMonoid R`. -/
+/-- A *matrix projection* over {lean}`R`: a star projection in the square matrix algebra
+{forward_lean}`Matrix (Fin n) (Fin n) R` of some finite size $`n`. These represent the elements of
+the projection monoid {lean}`TauCeti.ProjectionMonoid R`. -/
 private structure MatrixProjection where
   /-- The size of the matrix. -/
   size : ℕ
@@ -88,9 +98,9 @@ private instance MatrixProjection.setoid : Setoid (MatrixProjection R) where
   r p q := IsMurrayVonNeumannEquivalent p.matrix q.matrix
   iseqv := ⟨fun p ↦ .refl p.isStarProjection, .symm, .trans⟩
 
-/-- The **projection monoid** `V(R)`: matrix projections over `R` of all finite sizes modulo
+/-- The *projection monoid* $`V(R)`: matrix projections over {lean}`R` of all finite sizes modulo
 Murray–von Neumann equivalence. Its addition is induced by block sum, see
-`TauCeti.ProjectionMonoid.mk_fromBlocks`. -/
+{forward}`TauCeti.ProjectionMonoid.mk_fromBlocks`. -/
 def ProjectionMonoid : Type _ :=
   Quotient (MatrixProjection.setoid R)
 
@@ -98,9 +108,9 @@ namespace ProjectionMonoid
 
 variable {R} {m n : Type*} [Fintype m] [Fintype n]
 
-/-- The class in `V(R)` of a projection `p` in the square matrices indexed by a finite type `m`.
-It is computed by transporting `p` along `Fintype.equivFin m`, and does not depend on this choice
-(`TauCeti.ProjectionMonoid.mk_reindex`). -/
+/-- The class in $`V(R)` of a projection {lean}`p` in the square matrices indexed by a finite type
+{lean}`m`. It is computed by transporting {lean}`p` along {lean}`Fintype.equivFin m`, and does not
+depend on this choice ({forward}`TauCeti.ProjectionMonoid.mk_reindex`). -/
 noncomputable def mk (p : Matrix m m R) (hp : IsStarProjection p) : ProjectionMonoid R :=
   Quotient.mk _ ⟨Fintype.card m, reindex (Fintype.equivFin m) (Fintype.equivFin m) p,
     (hp.isMurrayVonNeumannEquivalent_reindex _).isStarProjection_right⟩
@@ -109,8 +119,8 @@ private theorem quotientMk_eq_mk (p : MatrixProjection R) :
     (Quotient.mk _ p : ProjectionMonoid R) = mk p.matrix p.isStarProjection :=
   Quotient.sound (p.isStarProjection.isMurrayVonNeumannEquivalent_reindex _)
 
-/-- **Equality criterion.** Two matrix projections, of possibly different sizes, have the same
-class in `V(R)` exactly when they are Murray–von Neumann equivalent. -/
+/-- *Equality criterion.* Two matrix projections, of possibly different sizes, have the same
+class in $`V(R)` exactly when they are Murray–von Neumann equivalent. -/
 @[simp]
 theorem mk_eq_mk_iff {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) : mk p hp = mk q hq ↔ IsMurrayVonNeumannEquivalent p q := by
@@ -120,21 +130,21 @@ theorem mk_eq_mk_iff {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjectio
   · exact ((hp.isMurrayVonNeumannEquivalent_reindex _).symm.trans h).trans
       (hq.isMurrayVonNeumannEquivalent_reindex _)
 
-/-- Murray–von Neumann equivalent projections have the same class in `V(R)`. -/
+/-- Murray–von Neumann equivalent projections have the same class in $`V(R)`. -/
 theorem mk_eq_mk {p : Matrix m m R} {q : Matrix n n R} (h : IsMurrayVonNeumannEquivalent p q) :
     mk p h.isStarProjection_left = mk q h.isStarProjection_right :=
   (mk_eq_mk_iff _ _).2 h
 
-/-- Every element of `V(R)` is the class of a projection in `Matrix (Fin n) (Fin n) R` for some
-`n`. -/
+/-- Every element of $`V(R)` is the class of a projection in
+{forward_lean}`Matrix (Fin n) (Fin n) R` for some $`n`. -/
 @[elab_as_elim]
 theorem ind {motive : ProjectionMonoid R → Prop}
     (mk : ∀ (n : ℕ) (p : Matrix (Fin n) (Fin n) R) (hp : IsStarProjection p), motive (mk p hp))
     (x : ProjectionMonoid R) : motive x :=
   Quotient.ind (fun p ↦ quotientMk_eq_mk p ▸ mk p.size p.matrix p.isStarProjection) x
 
-/-- Every element of `V(R)` is the class of a projection in `Matrix (Fin n) (Fin n) R` for some
-`n`. -/
+/-- Every element of $`V(R)` is the class of a projection in
+{forward_lean}`Matrix (Fin n) (Fin n) R` for some $`n`. -/
 theorem exists_eq_mk (x : ProjectionMonoid R) :
     ∃ (n : ℕ) (p : Matrix (Fin n) (Fin n) R) (hp : IsStarProjection p), x = mk p hp := by
   induction x using ind with
@@ -147,7 +157,8 @@ theorem mk_reindex {p : Matrix m m R} (hp : IsStarProjection p) (e : m ≃ n) :
   (mk_eq_mk (hp.isMurrayVonNeumannEquivalent_reindex e)).symm
 
 /-- The class of a projection does not depend on how its index type is labelled. This is
-`TauCeti.ProjectionMonoid.mk_reindex` in the `submatrix` form that `simp` produces. -/
+{name}`TauCeti.ProjectionMonoid.mk_reindex` in the {name}`submatrix` form that {tactic}`simp`
+produces. -/
 @[simp]
 theorem mk_submatrix {p : Matrix m m R} (hp : IsStarProjection p) (e : n ≃ m) :
     mk (p.submatrix e e) (hp.isMurrayVonNeumannEquivalent_reindex e.symm).isStarProjection_right =
@@ -161,21 +172,22 @@ variable {α : Sort*} (f : ∀ {k : ℕ} (p : Matrix (Fin k) (Fin k) R), IsStarP
     (hp : IsStarProjection p) (hq : IsStarProjection q), IsMurrayVonNeumannEquivalent p q →
       f p hp = f q hq)
 
-/-- **Universal property.** A function on projections in `Matrix (Fin k) (Fin k) R`, over all sizes
-`k`, that takes the same value on Murray–von Neumann equivalent projections induces a function
-out of `V(R)`. -/
+/-- *Universal property.* A function on projections in {forward_lean}`Matrix (Fin k) (Fin k) R`,
+over all sizes $`k`, that takes the same value on Murray–von Neumann equivalent projections induces
+a function out of $`V(R)`. -/
 def lift : ProjectionMonoid R → α :=
   Quotient.lift (fun p ↦ f p.matrix p.isStarProjection) fun _ _ h ↦ hf _ _ h
 
-/-- The function `TauCeti.ProjectionMonoid.lift f hf` sends the class of a projection in
-`Matrix (Fin k) (Fin k) R` to its value under `f`. -/
+/-- The function {lean}`TauCeti.ProjectionMonoid.lift f hf` sends the class of a projection in
+{lean}`Matrix (Fin k) (Fin k) R` to its value under {lean}`f`. -/
 @[simp]
 theorem lift_mk {k : ℕ} {p : Matrix (Fin k) (Fin k) R} (hp : IsStarProjection p) :
     lift @f @hf (mk p hp) = f p hp :=
   hf _ _ (hp.isMurrayVonNeumannEquivalent_reindex _).symm
 
-/-- The function `TauCeti.ProjectionMonoid.lift f hf` sends the class of a projection indexed by
-any finite type `m` to the value under `f` of any relabelling of it by `Fin k`. -/
+/-- The function {lean}`TauCeti.ProjectionMonoid.lift f hf` sends the class of a projection indexed
+by any finite type {lean}`m` to the value under {lean}`f` of any relabelling of it by {lean}`Fin k`.
+-/
 theorem lift_mk_of_equiv {p : Matrix m m R} (hp : IsStarProjection p) {k : ℕ} (e : m ≃ Fin k) :
     lift @f @hf (mk p hp) =
       f (reindex e e p) (hp.isMurrayVonNeumannEquivalent_reindex e).isStarProjection_right := by
@@ -187,11 +199,11 @@ as a side goal. -/
 
 end lift
 
-/-- The zero of `V(R)` is the class of the zero projection. -/
+/-- The zero of $`V(R)` is the class of the zero projection. -/
 noncomputable instance : Zero (ProjectionMonoid R) :=
   ⟨mk (0 : Matrix (Fin 0) (Fin 0) R) (.zero _)⟩
 
-/-- Unfolds the `Zero` instance. -/
+/-- Unfolds the {name}`Zero` instance. -/
 private theorem zero_def :
     (0 : ProjectionMonoid R) = mk (0 : Matrix (Fin 0) (Fin 0) R) (.zero _) :=
   rfl
@@ -207,7 +219,7 @@ theorem mk_eq_zero_iff {p : Matrix m m R} (hp : IsStarProjection p) : mk p hp = 
 theorem mk_zero : mk (0 : Matrix m m R) (.zero _) = 0 :=
   (mk_eq_zero_iff _).2 rfl
 
-/-- Over the zero ring every matrix is zero, so `V(R)` has only one element. -/
+/-- Over the zero ring every matrix is zero, so $`V(R)` has only one element. -/
 instance [Subsingleton R] : Subsingleton (ProjectionMonoid R) where
   allEq x y := by
     induction x using ind with | mk _ p hp => ?_
@@ -215,28 +227,28 @@ instance [Subsingleton R] : Subsingleton (ProjectionMonoid R) where
     rw [(mk_eq_zero_iff hp).2 (Matrix.ext fun _ _ ↦ Subsingleton.elim _ _),
       (mk_eq_zero_iff hq).2 (Matrix.ext fun _ _ ↦ Subsingleton.elim _ _)]
 
-/-- The addition of `V(R)`, induced by block sum of representatives. -/
+/-- The addition of $`V(R)`, induced by block sum of representatives. -/
 @[no_expose] noncomputable instance : Add (ProjectionMonoid R) where
   add := Quotient.lift₂
     (fun p q ↦ mk (fromBlocks p.matrix 0 0 q.matrix)
       (p.isStarProjection.fromBlocks_zero₁₂_zero₂₁ q.isStarProjection))
     fun _ _ _ _ h₁ h₂ ↦ (mk_eq_mk_iff _ _).2 (h₁.fromBlocks h₂)
 
-/-- Unfolds `TauCeti.ProjectionMonoid.mk`. -/
+/-- Unfolds {name}`TauCeti.ProjectionMonoid.mk`. -/
 private theorem mk_def {p : Matrix m m R} (hp : IsStarProjection p) :
     mk p hp = Quotient.mk _ ⟨Fintype.card m, reindex (Fintype.equivFin m) (Fintype.equivFin m) p,
       (hp.isMurrayVonNeumannEquivalent_reindex _).isStarProjection_right⟩ :=
   rfl
 
-/-- Unfolds the `Add` instance on classes of representatives. -/
+/-- Unfolds the {name}`Add` instance on classes of representatives. -/
 private theorem quotientMk_add_quotientMk (p q : MatrixProjection R) :
     @HAdd.hAdd (ProjectionMonoid R) (ProjectionMonoid R) _ _ (Quotient.mk _ p) (Quotient.mk _ q) =
       mk (fromBlocks p.matrix 0 0 q.matrix)
         (p.isStarProjection.fromBlocks_zero₁₂_zero₂₁ q.isStarProjection) :=
   rfl
 
-/-- **Additivity.** The class of the block sum `p ⊕ q` is the sum of the classes of `p` and
-`q`. -/
+/-- *Additivity.* The class of the block sum $`p \oplus q` is the sum of the classes of {lean}`p`
+and {lean}`q`. -/
 @[simp]
 theorem mk_fromBlocks {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
@@ -245,8 +257,8 @@ theorem mk_fromBlocks {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjecti
   exact mk_eq_mk ((hp.isMurrayVonNeumannEquivalent_reindex _).fromBlocks
     (hq.isMurrayVonNeumannEquivalent_reindex _))
 
-/-- **Orthogonal sums.** The class of the sum of orthogonal projections `p` and `q` is the sum of
-their classes. -/
+/-- *Orthogonal sums.* The class of the sum of orthogonal projections {lean}`p` and {lean}`q` is the
+sum of their classes. -/
 theorem mk_add_of_mul_eq_zero {p q : Matrix m m R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hpq : p * q = 0) :
     mk (p + q) (hp.add hq hpq) = mk p hp + mk q hq := by
@@ -256,23 +268,23 @@ theorem mk_add_of_mul_eq_zero {p q : Matrix m m R} (hp : IsStarProjection p)
     (by rw [fromBlocks_multiply]; simp)
   simpa only [fromBlocks_add, add_zero, zero_add] using h
 
-/-- **Padding by zero.** Padding a projection by a zero block of any size does not change its
+/-- *Padding by zero.* Padding a projection by a zero block of any size does not change its
 class. -/
 theorem mk_fromBlocks_zero {p : Matrix m m R} (hp : IsStarProjection p) :
     mk (fromBlocks p 0 0 (0 : Matrix n n R)) (hp.fromBlocks_zero₁₂_zero₂₁ (.zero _)) =
       mk p hp :=
   ((mk_eq_mk_iff _ _).2 hp.isMurrayVonNeumannEquivalent_fromBlocks_zero).symm
 
-/-- **Padding by zero.** Padding a projection by a zero block of any size does not change its
+/-- *Padding by zero.* Padding a projection by a zero block of any size does not change its
 class. -/
 theorem mk_zero_fromBlocks {p : Matrix m m R} (hp : IsStarProjection p) :
     mk (fromBlocks (0 : Matrix n n R) 0 0 p)
       ((IsStarProjection.zero _).fromBlocks_zero₁₂_zero₂₁ hp) = mk p hp :=
   ((mk_eq_mk_iff _ _).2 hp.isMurrayVonNeumannEquivalent_zero_fromBlocks).symm
 
-/-- **Equality criterion at a common size.** Projections `p : Matrix m m R` and `q : Matrix n n R`
-have the same class exactly when their paddings `p ⊕ 0` and `0 ⊕ q` by zero blocks, both indexed
-by `m ⊕ n`, are Murray–von Neumann equivalent. -/
+/-- *Equality criterion at a common size.* Projections {lean}`p : Matrix m m R` and
+{lean}`q : Matrix n n R` have the same class exactly when their paddings $`p \oplus 0` and
+$`0 \oplus q` by zero blocks, both indexed by $`m \oplus n`, are Murray–von Neumann equivalent. -/
 theorem mk_eq_mk_iff_fromBlocks {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
     mk p hp = mk q hq ↔
@@ -282,7 +294,7 @@ theorem mk_eq_mk_iff_fromBlocks {p : Matrix m m R} {q : Matrix n n R} (hp : IsSt
     ((IsStarProjection.zero _).fromBlocks_zero₁₂_zero₂₁ hq), mk_fromBlocks_zero,
     mk_zero_fromBlocks]
 
-/-- `V(R)` is a commutative monoid under block sum, with the zero projection as zero. -/
+/-- $`V(R)` is a commutative monoid under block sum, with the zero projection as zero. -/
 noncomputable instance : AddCommMonoid (ProjectionMonoid R) where
   add_assoc x y z := by
     induction x using ind with | mk _ p hp => ?_
@@ -303,7 +315,7 @@ noncomputable instance : AddCommMonoid (ProjectionMonoid R) where
     exact isMurrayVonNeumannEquivalent_fromBlocks_comm hp hq
   nsmul := nsmulRec
 
-/-- **Finite orthogonal sums.** The class of a finite sum of pairwise star-orthogonal projections
+/-- *Finite orthogonal sums.* The class of a finite sum of pairwise star-orthogonal projections
 is the sum of their classes. -/
 theorem mk_sum_of_pairwise_isStarOrtho {ι : Type*} {s : Finset ι} {p : ι → Matrix m m R}
     (hp : ∀ i, IsStarProjection (p i)) (h : (s : Set ι).Pairwise ((· ⋆⟂ ·) on p)) :
@@ -325,8 +337,8 @@ theorem mk_sum_of_pairwise_isStarOrtho {ι : Type*} {s : Finset ι} {p : ι → 
           exact Finset.sum_insert ha
       _ = _ := by rw [mk_add_of_mul_eq_zero (hp a) hsum horth, ih hs, Finset.sum_insert ha]
 
-/-- Over a unital star ring, the identity matrix indexed by `m` has class `card m • [1]`, where
-`[1]` is the class of the identity matrix of size one. -/
+/-- Over a unital star ring, the identity matrix indexed by {lean}`m` has class
+$`\operatorname{card} m \cdot [1]`, where $`[1]` is the class of the identity matrix of size one. -/
 theorem mk_one {A : Type*} [Semiring A] [StarRing A] [DecidableEq m] :
     mk (1 : Matrix m m A) (.one _) =
       Fintype.card m • mk (1 : Matrix (Fin 1) (Fin 1) A) (.one _) := by
@@ -346,8 +358,8 @@ theorem mk_one {A : Type*} [Semiring A] [StarRing A] [DecidableEq m] :
   rw [← h]
   exact mk_eq_mk e
 
-/-- Over a ring, the classes of a projection `p` and of its complement `1 - p` add up to the class
-of the identity matrix. -/
+/-- Over a ring, the classes of a projection {lean}`p` and of its complement $`1 - p` add up to the
+class of the identity matrix. -/
 theorem mk_add_mk_one_sub {A : Type*} [Ring A] [StarRing A] [DecidableEq m] {p : Matrix m m A}
     (hp : IsStarProjection p) :
     mk p hp + mk (1 - p) hp.one_sub = mk (1 : Matrix m m A) (.one _) := by
@@ -366,7 +378,7 @@ section map
 
 variable {S T : Type*} [NonUnitalSemiring S] [StarRing S] [NonUnitalSemiring T] [StarRing T]
 
-/-- The function `V(R) → V(S)` induced entrywise by a star ring homomorphism. -/
+/-- The function $`V(R) \to V(S)` induced entrywise by a star ring homomorphism. -/
 private noncomputable def mapFun (f : R →⋆ₙ+* S) : ProjectionMonoid R → ProjectionMonoid S :=
   lift (fun p hp ↦ mk (p.map f) (hp.matrix_map f)) fun _ _ h ↦ (mk_eq_mk_iff _ _).2 (h.map f)
 
@@ -375,8 +387,8 @@ private theorem mapFun_mk (f : R →⋆ₙ+* S) {p : Matrix m m R} (hp : IsStarP
   rw [mapFun, ← mk_reindex hp (Fintype.equivFin m), lift_mk]
   exact mk_eq_mk ((hp.isMurrayVonNeumannEquivalent_reindex _).map f).symm
 
-/-- **Functoriality.** A star ring homomorphism `f : R →⋆ₙ+* S`, applied to matrix entries,
-induces a monoid homomorphism `V(R) →+ V(S)`. -/
+/-- *Functoriality.* A star ring homomorphism {lean}`f : R →⋆ₙ+* S`, applied to matrix entries,
+induces a monoid homomorphism from $`V(R)` to $`V(S)`. -/
 noncomputable def map (f : R →⋆ₙ+* S) : ProjectionMonoid R →+ ProjectionMonoid S where
   toFun := mapFun f
   map_zero' := by
@@ -387,14 +399,14 @@ noncomputable def map (f : R →⋆ₙ+* S) : ProjectionMonoid R →+ Projection
     rw [← mk_fromBlocks, mapFun_mk, mapFun_mk, mapFun_mk, ← mk_fromBlocks]
     simp only [fromBlocks_map, Matrix.map_zero _ (map_zero f)]
 
-/-- The image under `TauCeti.ProjectionMonoid.map f` of the class of `p` is the class of the
-entrywise image of `p`. -/
+/-- The image under {lean}`TauCeti.ProjectionMonoid.map f` of the class of {lean}`p` is the class of
+the entrywise image of {lean}`p`. -/
 @[simp]
 theorem map_mk (f : R →⋆ₙ+* S) {p : Matrix m m R} (hp : IsStarProjection p) :
     map f (mk p hp) = mk (p.map f) (hp.matrix_map f) :=
   mapFun_mk f hp
 
-/-- The identity homomorphism induces the identity of `V(R)`. -/
+/-- The identity homomorphism induces the identity of $`V(R)`. -/
 @[simp]
 theorem map_id : map (NonUnitalStarRingHom.id R) = AddMonoidHom.id (ProjectionMonoid R) := by
   ext x
@@ -408,13 +420,13 @@ theorem map_comp (g : S →⋆ₙ+* T) (f : R →⋆ₙ+* S) :
   induction x using ind with
   | mk _ p hp => simp [Matrix.map_map]
 
-/-- Applying the homomorphisms induced by `f` and then by `g` on `V` is applying the homomorphism
-induced by their composite. -/
+/-- Applying the homomorphisms induced by {lean}`f` and then by {lean}`g` on $`V` is applying the
+homomorphism induced by their composite. -/
 theorem map_map (g : S →⋆ₙ+* T) (f : R →⋆ₙ+* S) (x : ProjectionMonoid R) :
     map g (map f x) = map (g.comp f) x := by
   rw [map_comp, AddMonoidHom.comp_apply]
 
-/-- If a star ring homomorphism vanishes, so does the homomorphism it induces on `V`. -/
+/-- If a star ring homomorphism vanishes, so does the homomorphism it induces on $`V`. -/
 theorem map_eq_zero_of_forall_eq_zero {f : R →⋆ₙ+* S} (hf : ∀ r, f r = 0)
     (x : ProjectionMonoid R) : map f x = 0 := by
   induction x using ind with

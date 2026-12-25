@@ -8,39 +8,45 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariant-subspace and centralizer subgroups of `SU(n)`
+# Invariant-subspace and centralizer subgroups of $`\operatorname{SU}(n)`
 
-This file provides two general subgroup constructions for `Matrix.specialUnitaryGroup n α` over any
-commutative star ring `α`:
+This file provides two general subgroup constructions for $`\operatorname{SU}(n, \alpha)` over any
+commutative star ring $`\alpha`:
 
-* `Submodule.specialUnitaryStabilizer V`: the subgroup of special unitary matrices leaving a
-  submodule `V : Submodule α (n → α)` invariant under `Matrix.toLin'`. Inversion closure holds over
-  any commutative ring by Cayley–Hamilton (`Matrix.nonsing_inv_mem` applied to the subalgebra of
-  matrices preserving `V`).
-* `Matrix.specialUnitaryCentralizer M`: the subgroup of special unitary matrices commuting with a
-  matrix `M : Matrix n n α`.
+* {forward}`Submodule.specialUnitaryStabilizer` of $`V`: the subgroup of special unitary matrices
+  leaving a submodule {forward_lean}`(V : Submodule α (n → α))` invariant under
+  {name}`Matrix.toLin'`. Inversion closure holds over any commutative ring by Cayley–Hamilton
+  ({name}`Matrix.nonsing_inv_mem` applied
+  to the subalgebra of matrices preserving $`V`).
+* {forward}`Matrix.specialUnitaryCentralizer` of $`M`: the subgroup of special unitary matrices
+  commuting with a matrix {forward_lean}`(M : Matrix n n α)`.
 
-Each subgroup comes with its `@[simp]` membership characterization
-(`Submodule.mem_specialUnitaryStabilizer_iff`, `Matrix.mem_specialUnitaryCentralizer_iff`) and a
-closure-lifting lemma (`Submodule.forall_mem_closure_toLin'_mem`,
-`Matrix.forall_mem_closure_commute`).
+Each subgroup comes with its {attr}`@[simp]` membership characterization
+({forward}`Submodule.mem_specialUnitaryStabilizer_iff`,
+{forward}`Matrix.mem_specialUnitaryCentralizer_iff`) and a closure-lifting lemma
+({forward}`Submodule.forall_mem_closure_toLin'_mem`, {forward}`Matrix.forall_mem_closure_commute`).
 
 ## Main declarations
 
-* `Submodule.specialUnitaryStabilizer`, `Submodule.mem_specialUnitaryStabilizer_iff`, and
-  `Submodule.forall_mem_closure_toLin'_mem`
-* `Matrix.specialUnitaryCentralizer`, `Matrix.mem_specialUnitaryCentralizer_iff`, and
-  `Matrix.forall_mem_closure_commute`
-* `Matrix.specialUnitaryGroup.coe_commutatorElement`: the commutator `⁅A, B⁆` in `SU(n, α)` is the
-  matrix `A B Aᴴ Bᴴ`.
-* `Matrix.specialUnitaryGroup.star_mul_self` and `Matrix.specialUnitaryGroup.mul_star_self`:
-  elements of `SU(n, α)` are unitary, `Aᴴ A = 1` and `A Aᴴ = 1`.
-* `Matrix.specialUnitaryGroup.instSubsingleton`: `SU(n, α)` is a subsingleton whenever `n` is a
-  subsingleton.
-* `Matrix.specialUnitaryGroup.coe_inv_of_coe_eq_smul_one`: over a field, the inverse of a special
-  unitary scalar matrix `ζ • 1` is `ζ⁻¹ • 1`.
+* {forward}`Submodule.specialUnitaryStabilizer`,
+  {forward}`Submodule.mem_specialUnitaryStabilizer_iff`, and
+  {forward}`Submodule.forall_mem_closure_toLin'_mem`
+* {forward}`Matrix.specialUnitaryCentralizer`, {forward}`Matrix.mem_specialUnitaryCentralizer_iff`,
+  and {forward}`Matrix.forall_mem_closure_commute`
+* {forward}`Matrix.specialUnitaryGroup.coe_commutatorElement`: the commutator $`[A, B]` in
+  $`\operatorname{SU}(n, \alpha)` is the matrix $`A B A^{\mathsf{H}} B^{\mathsf{H}}`.
+* {forward}`Matrix.specialUnitaryGroup.star_mul_self` and
+  {forward}`Matrix.specialUnitaryGroup.mul_star_self`: elements of $`\operatorname{SU}(n, \alpha)`
+  are unitary, $`A^{\mathsf{H}} A = 1` and $`A A^{\mathsf{H}} = 1`.
+* {forward}`Matrix.specialUnitaryGroup.instSubsingleton`: $`\operatorname{SU}(n, \alpha)` is a
+  subsingleton whenever $`n` is a subsingleton.
+* {forward}`Matrix.specialUnitaryGroup.coe_inv_of_coe_eq_smul_one`: over a field, the inverse of a
+  special unitary scalar matrix $`\zeta \cdot 1` is $`\zeta^{-1} \cdot 1`.
 -/
 
 public section
@@ -51,8 +57,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {α : Type*} [CommRing α] [Sta
 
 namespace Submodule
 
-/-- The subgroup of `SU(n, α)` leaving a submodule `V : Submodule α (n → α)` invariant under
-`Matrix.toLin'`. -/
+/-- The subgroup of $`\operatorname{SU}(n, \alpha)` leaving a submodule
+{lean}`V : Submodule α (n → α)` invariant under {name}`Matrix.toLin'`. -/
 def specialUnitaryStabilizer (V : Submodule α (n → α)) :
     Subgroup (Matrix.specialUnitaryGroup n α) where
   carrier := {a | ∀ v ∈ V, Matrix.toLin' (a : Matrix n n α) v ∈ V}
@@ -75,16 +81,16 @@ def specialUnitaryStabilizer (V : Submodule α (n → α)) :
       (Matrix.inv_eq_right_inv (congrArg Subtype.val (mul_inv_cancel a))).symm
     simpa [S, hcoe] using hinv
 
-/-- An element of `SU(n, α)` belongs to `V.specialUnitaryStabilizer` if and only if it maps `V`
-into itself under `Matrix.toLin'`. -/
+/-- An element of $`\operatorname{SU}(n, \alpha)` belongs to {lean}`V.specialUnitaryStabilizer` if
+and only if it maps {lean}`V` into itself under {name}`Matrix.toLin'`. -/
 @[simp]
 theorem mem_specialUnitaryStabilizer_iff {V : Submodule α (n → α)}
     {a : Matrix.specialUnitaryGroup n α} :
     a ∈ V.specialUnitaryStabilizer ↔ ∀ v ∈ V, Matrix.toLin' (a : Matrix n n α) v ∈ V :=
   Iff.rfl
 
-/-- If every element of `S ⊆ SU(n, α)` leaves `V` invariant under `Matrix.toLin'`, then so does
-every element of the subgroup generated by `S`. -/
+/-- If every element of $`S \subseteq \operatorname{SU}(n, \alpha)` leaves {lean}`V` invariant under
+{name}`Matrix.toLin'`, then so does every element of the subgroup generated by {lean}`S`. -/
 theorem forall_mem_closure_toLin'_mem (V : Submodule α (n → α))
     (S : Set (Matrix.specialUnitaryGroup n α))
     (hS : ∀ a ∈ S, ∀ v ∈ V, Matrix.toLin' (a : Matrix n n α) v ∈ V) :
@@ -95,7 +101,8 @@ end Submodule
 
 namespace Matrix
 
-/-- The subgroup of `SU(n, α)` consisting of matrices commuting with `M : Matrix n n α`. -/
+/-- The subgroup of $`\operatorname{SU}(n, \alpha)` consisting of matrices commuting with
+{lean}`M : Matrix n n α`. -/
 def specialUnitaryCentralizer (M : Matrix n n α) : Subgroup (specialUnitaryGroup n α) where
   carrier := {a | Commute M (a : Matrix n n α)}
   one_mem' := Commute.one_right M
@@ -113,15 +120,15 @@ def specialUnitaryCentralizer (M : Matrix n n α) : Subgroup (specialUnitaryGrou
     rw [← map_inv, hcoe] at hinv
     exact hinv
 
-/-- An element of `SU(n, α)` belongs to `M.specialUnitaryCentralizer` if and only if it commutes
-with `M`. -/
+/-- An element of $`\operatorname{SU}(n, \alpha)` belongs to {lean}`M.specialUnitaryCentralizer` if
+and only if it commutes with {lean}`M`. -/
 @[simp]
 theorem mem_specialUnitaryCentralizer_iff {M : Matrix n n α} {a : specialUnitaryGroup n α} :
     a ∈ M.specialUnitaryCentralizer ↔ Commute M (a : Matrix n n α) :=
   Iff.rfl
 
-/-- If `M` commutes with every element of `S ⊆ SU(n, α)`, then `M` commutes with every element of
-the subgroup generated by `S`. -/
+/-- If {lean}`M` commutes with every element of $`S \subseteq \operatorname{SU}(n, \alpha)`, then
+{lean}`M` commutes with every element of the subgroup generated by {lean}`S`. -/
 theorem forall_mem_closure_commute (M : Matrix n n α) (S : Set (specialUnitaryGroup n α))
     (hS : ∀ a ∈ S, Commute M (a : Matrix n n α)) :
     ∀ u ∈ Subgroup.closure S, Commute M (u : Matrix n n α) :=
@@ -129,7 +136,8 @@ theorem forall_mem_closure_commute (M : Matrix n n α) (S : Set (specialUnitaryG
 
 namespace specialUnitaryGroup
 
-/-- A commutator in `SU(n, α)`, read as a matrix: `⁅A, B⁆ = A B Aᴴ Bᴴ`. -/
+/-- A commutator in $`\operatorname{SU}(n, \alpha)`, read as a matrix:
+$`[A, B] = A B A^{\mathsf{H}} B^{\mathsf{H}}`. -/
 @[simp]
 theorem coe_commutatorElement (A B : specialUnitaryGroup n α) :
     ((⁅A, B⁆ : specialUnitaryGroup n α) : Matrix n n α) =
@@ -137,18 +145,19 @@ theorem coe_commutatorElement (A B : specialUnitaryGroup n α) :
   rw [commutatorElement_def, ← star_eq_inv, ← star_eq_inv]
   simp only [Submonoid.coe_mul, specialUnitaryGroup.coe_star]
 
-/-- An element `A` of `SU(n, α)` satisfies `Aᴴ A = 1`. -/
+/-- An element {lean}`A` of $`\operatorname{SU}(n, \alpha)` satisfies $`A^{\mathsf{H}} A = 1`. -/
 theorem star_mul_self (A : specialUnitaryGroup n α) :
     star (A : Matrix n n α) * (A : Matrix n n α) = 1 :=
   Unitary.star_mul_self_of_mem (specialUnitaryGroup_le_unitaryGroup A.property)
 
-/-- An element `A` of `SU(n, α)` satisfies `A Aᴴ = 1`. -/
+/-- An element {lean}`A` of $`\operatorname{SU}(n, \alpha)` satisfies $`A A^{\mathsf{H}} = 1`. -/
 theorem mul_star_self (A : specialUnitaryGroup n α) :
     (A : Matrix n n α) * star (A : Matrix n n α) = 1 :=
   Unitary.mul_star_self_of_mem (specialUnitaryGroup_le_unitaryGroup A.property)
 
-/-- When the index type `n` is a subsingleton, `SU(n, α)` is a subsingleton (empty `n` gives a
-single `0 × 0` matrix, and a unique index forces the single entry to equal `det = 1`). -/
+/-- When the index type {lean}`n` is a subsingleton, $`\operatorname{SU}(n, \alpha)` is a
+subsingleton (empty {lean}`n` gives a single $`0 \times 0` matrix, and a unique index forces the
+single entry to equal $`\det = 1`). -/
 instance instSubsingleton [Subsingleton n] : Subsingleton (specialUnitaryGroup n α) where
   allEq a b := by
     rcases isEmpty_or_nonempty n with _ | _
@@ -161,9 +170,10 @@ instance instSubsingleton [Subsingleton n] : Subsingleton (specialUnitaryGroup n
         rwa [det_unique, Unique.default_eq i] at hd
       rw [hdet a, hdet b]
 
-/-- Over a field, if an element of `SU(n, K)` is the scalar matrix `ζ • 1`, its inverse is
-`ζ⁻¹ • 1`. No hypothesis on `ζ` is needed: for nonempty `n` the matrix `ζ • 1` is invertible, so
-`ζ ≠ 0`, and for empty `n` all matrices coincide. -/
+/-- Over a field, if an element of $`\operatorname{SU}(n, K)` is the scalar matrix $`\zeta \cdot 1`,
+its inverse is $`\zeta^{-1} \cdot 1`. No hypothesis on {lean}`ζ` is needed: for nonempty {lean}`n`
+the matrix $`\zeta \cdot 1` is invertible, so $`\zeta \ne 0`, and for empty {lean}`n` all matrices
+coincide. -/
 theorem coe_inv_of_coe_eq_smul_one {K : Type*} [Field K] [StarRing K] {ζ : K}
     {a : specialUnitaryGroup n K} (ha : (a : Matrix n n K) = ζ • 1) :
     ((a⁻¹ : specialUnitaryGroup n K) : Matrix n n K) = ζ⁻¹ • 1 := by

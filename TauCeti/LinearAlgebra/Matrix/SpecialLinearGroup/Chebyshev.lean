@@ -7,33 +7,38 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Powers in `SL(2, R)` through Chebyshev polynomials
+# Powers in $`\operatorname{SL}(2, R)` through Chebyshev polynomials
 
-Over a commutative ring `R`, an element `A ∈ SL(2, R)` satisfies `A + A⁻¹ = tr A • 1`, so its
-integer powers obey the recurrence `A ^ (n + 1) + A ^ (n - 1) = tr A • A ^ n`. This is the
-recurrence of Mathlib's rescaled Chebyshev polynomials of the second kind
-`Polynomial.Chebyshev.S` (with `S_n(2 cos θ) sin θ = sin ((n + 1) θ)`), and for every `n : ℤ`
+Over a commutative ring $`R`, an element $`A \in \operatorname{SL}(2, R)` satisfies
+$`A + A^{-1} = tr A \cdot 1`, so its integer powers obey the recurrence
+$`A^{n + 1} + A^{n - 1} = tr A \cdot A^n`. This is the recurrence of Mathlib's rescaled Chebyshev
+polynomials of the second kind {name}`Polynomial.Chebyshev.S` (with
+$`S_n(2 \cos \theta) \sin \theta = \sin ((n + 1) \theta)`), and for every $`n : \mathbb{Z}`
 
-`A ^ n = S_{n - 1}(tr A) • A - S_{n - 2}(tr A) • 1`.
+$`A^n = S_{n - 1}(tr A) \cdot A - S_{n - 2}(tr A) \cdot 1`.
 
-Taking traces gives `tr (A ^ n) = C_n(tr A)` with the rescaled Chebyshev polynomials of the first
-kind `Polynomial.Chebyshev.C` (with `C_n(2 cos θ) = 2 cos (n θ)`), and, when `2` is invertible,
-`tr (A ^ n) = 2 T_n(tr A / 2)`. No division by `2` is needed for the first two formulas, so they
-hold over every commutative ring, including in characteristic two. They express the trace of a
-power of a word in `SL(2, R)` through the trace of the word, as needed to compute trace
-polynomials of words and the traces of the elements of a character variety of `SL(2)`.
+Taking traces gives $`tr (A^n) = C_n(tr A)` with the rescaled Chebyshev polynomials of the first
+kind {name}`Polynomial.Chebyshev.C` (with $`C_n(2 \cos \theta) = 2 \cos(n \theta)`), and, when $`2`
+is invertible, $`tr (A^n) = 2 T_n(tr A / 2)`. No division by $`2` is needed for the first two
+formulas, so they hold over every commutative ring, including in characteristic two. They express
+the trace of a power of a word in $`\operatorname{SL}(2, R)` through the trace of the word, as
+needed to compute trace polynomials of words and the traces of the elements of a character variety
+of $`\operatorname{SL}(2)`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.coe_zpow_add_one_add_coe_zpow_sub_one_fin_two`: the recurrence
-  `A ^ (n + 1) + A ^ (n - 1) = tr A • A ^ n`.
-* `Matrix.SpecialLinearGroup.coe_zpow_eq_chebyshevS_fin_two`:
-  `A ^ n = S_{n - 1}(tr A) • A - S_{n - 2}(tr A) • 1`.
-* `Matrix.SpecialLinearGroup.trace_zpow_eq_chebyshevC_fin_two`: `tr (A ^ n) = C_n(tr A)`.
-* `Matrix.SpecialLinearGroup.trace_zpow_eq_two_mul_chebyshevT_fin_two`: when `2` is invertible,
-  `tr (A ^ n) = 2 T_n(tr A / 2)`.
+* {forward}`Matrix.SpecialLinearGroup.coe_zpow_add_one_add_coe_zpow_sub_one_fin_two`: the recurrence
+  $`A^{n + 1} + A^{n - 1} = tr A \cdot A^n`.
+* {forward}`Matrix.SpecialLinearGroup.coe_zpow_eq_chebyshevS_fin_two`:
+  $`A^n = S_{n - 1}(tr A) \cdot A - S_{n - 2}(tr A) \cdot 1`.
+* {forward}`Matrix.SpecialLinearGroup.trace_zpow_eq_chebyshevC_fin_two`: $`tr (A^n) = C_n(tr A)`.
+* {forward}`Matrix.SpecialLinearGroup.trace_zpow_eq_two_mul_chebyshevT_fin_two`: when $`2` is
+  invertible, $`tr (A^n) = 2 T_n(tr A / 2)`.
 
 ## References
 
@@ -54,7 +59,8 @@ namespace Matrix.SpecialLinearGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- The integer powers of `A ∈ SL(2, R)` satisfy `A ^ (n + 1) + A ^ (n - 1) = tr A • A ^ n`. -/
+/-- The integer powers of $`A \in \operatorname{SL}(2, R)` satisfy
+$`A^{n + 1} + A^{n - 1} = tr A \cdot A^n`. -/
 theorem coe_zpow_add_one_add_coe_zpow_sub_one_fin_two (A : SL(2, R)) (n : ℤ) :
     ((A ^ (n + 1) : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) +
         ((A ^ (n - 1) : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
@@ -66,9 +72,9 @@ theorem coe_zpow_add_one_add_coe_zpow_sub_one_fin_two (A : SL(2, R)) (n : ℤ) :
   simp only [coe_mul] at hadd hsub
   rw [hadd, hsub, ← mul_add, coe_add_coe_inv_fin_two, Matrix.mul_smul, mul_one]
 
-/-- **Powers through Chebyshev polynomials**: for `A ∈ SL(2, R)` and every `n : ℤ`,
-`A ^ n = S_{n - 1}(tr A) • A - S_{n - 2}(tr A) • 1`, with Mathlib's rescaled Chebyshev
-polynomials of the second kind `Polynomial.Chebyshev.S`. -/
+/-- *Powers through Chebyshev polynomials*: for $`A \in \operatorname{SL}(2, R)` and every
+$`n : \mathbb{Z}`, $`A^n = S_{n - 1}(tr A) \cdot A - S_{n - 2}(tr A) \cdot 1`, with Mathlib's
+rescaled Chebyshev polynomials of the second kind {name}`Polynomial.Chebyshev.S`. -/
 theorem coe_zpow_eq_chebyshevS_fin_two (A : SL(2, R)) (n : ℤ) :
     ((A ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
       (Chebyshev.S R (n - 1)).eval (A : Matrix (Fin 2) (Fin 2) R).trace •
@@ -102,8 +108,9 @@ theorem coe_zpow_eq_chebyshevS_fin_two (A : SL(2, R)) (n : ℤ) :
     linear_combination (norm := module) h - h₁ + (A : Matrix (Fin 2) (Fin 2) R).trace • h₀ -
       e • (A : Matrix (Fin 2) (Fin 2) R) + e' • (1 : Matrix (Fin 2) (Fin 2) R)
 
-/-- The trace of the `n`-th power of `A ∈ SL(2, R)` is `C_n(tr A)`, for every `n : ℤ`, with
-Mathlib's rescaled Chebyshev polynomials of the first kind `Polynomial.Chebyshev.C`. -/
+/-- The trace of the {lean}`n`-th power of $`A \in \operatorname{SL}(2, R)` is $`C_n(tr A)`, for
+every $`n : \mathbb{Z}`, with Mathlib's rescaled Chebyshev polynomials of the first kind
+{name}`Polynomial.Chebyshev.C`. -/
 theorem trace_zpow_eq_chebyshevC_fin_two (A : SL(2, R)) (n : ℤ) :
     ((A ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (Chebyshev.C R n).eval (A : Matrix (Fin 2) (Fin 2) R).trace := by
@@ -115,9 +122,9 @@ theorem trace_zpow_eq_chebyshevC_fin_two (A : SL(2, R)) (n : ℤ) :
     Nat.cast_ofNat]
   ring
 
-/-- When `2` is invertible in `R`, the trace of the `n`-th power of `A ∈ SL(2, R)` is
-`2 T_n(tr A / 2)`, with Mathlib's Chebyshev polynomials of the first kind
-`Polynomial.Chebyshev.T`. -/
+/-- When $`2` is invertible in {lean}`R`, the trace of the {lean}`n`-th power of
+$`A \in \operatorname{SL}(2, R)` is $`2 T_n(tr A / 2)`, with Mathlib's Chebyshev polynomials of the
+first kind {name}`Polynomial.Chebyshev.T`. -/
 theorem trace_zpow_eq_two_mul_chebyshevT_fin_two [Invertible (2 : R)] (A : SL(2, R)) (n : ℤ) :
     ((A ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       2 * (Chebyshev.T R n).eval (⅟2 * (A : Matrix (Fin 2) (Fin 2) R).trace) := by

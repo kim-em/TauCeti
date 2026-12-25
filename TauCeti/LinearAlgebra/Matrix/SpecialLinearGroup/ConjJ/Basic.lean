@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors, Wentao Li
 module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation by a coordinate reflection in the special linear group
 
-Conjugating a two-by-two matrix by `diag(-1, 1)` negates both off-diagonal entries and
-preserves its determinant. The canonical `conjJ` operation is available over every commutative
-ring, for modular-form conjugation and reflection of binary quadratic forms.
+Conjugating a two-by-two matrix by $`\operatorname{diag}(-1, 1)` negates both off-diagonal entries
+and preserves its determinant. The canonical
+{forward (full := Matrix.SpecialLinearGroup.conjJ)}`conjJ` operation is available over every
+commutative ring, for modular-form conjugation and reflection of binary quadratic forms.
 -/
 
 public section
@@ -24,7 +28,8 @@ namespace Matrix.SpecialLinearGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- Conjugation by the coordinate reflection `diag(-1, 1)` in `SL₂(R)`. -/
+/-- Conjugation by the coordinate reflection $`\operatorname{diag}(-1, 1)` in
+$`\operatorname{SL}_2(R)`. -/
 def conjJ (γ : SL(2, R)) : SL(2, R) :=
   .mk !![γ 0 0, -γ 0 1; -γ 1 0, γ 1 1] (by
     simpa only [Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val_zero,
@@ -33,7 +38,8 @@ def conjJ (γ : SL(2, R)) : SL(2, R) :=
 @[simp] theorem coe_conjJ (γ : SL(2, R)) :
     (conjJ γ : Matrix (Fin 2) (Fin 2) R) = !![γ 0 0, -γ 0 1; -γ 1 0, γ 1 1] := (rfl)
 
-/-- `conjJ γ` is the matrix product `diag(-1, 1) * γ * diag(-1, 1)`. -/
+/-- {lean}`conjJ γ` is the matrix product
+$`\operatorname{diag}(-1, 1) \cdot \gamma \cdot \operatorname{diag}(-1, 1)`. -/
 theorem coe_conjJ_eq_mul (γ : SL(2, R)) :
     (conjJ γ : Matrix (Fin 2) (Fin 2) R) =
       !![-1, 0; 0, 1] * (γ : Matrix (Fin 2) (Fin 2) R) * !![-1, 0; 0, 1] := by
@@ -85,7 +91,7 @@ def conjJMulAut : MulAut (SL(2, R)) where
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- Coordinate conjugation negates the modular inversion `ModularGroup.S`. -/
+/-- Coordinate conjugation negates the modular inversion {name}`ModularGroup.S`. -/
 @[simp] theorem conjJ_S : conjJ _root_.ModularGroup.S = -_root_.ModularGroup.S := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [_root_.ModularGroup.coe_S]

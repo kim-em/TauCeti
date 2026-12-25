@@ -9,34 +9,42 @@ public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Action
 
 import TauCeti.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugacy classes in `ℤ² ⋊ G` for `G` acting through `SL(2, ℤ)`
+# Conjugacy classes in $`\mathbb{Z}^2 \rtimes G` for $`G` acting through
+$`\operatorname{SL}(2, \mathbb{Z})`
 
-Let `ι : G →* SL(2, ℤ)` and form `ℤ² ⋊ G` with `G` acting on column vectors through `ι`
-(`TauCeti.slTwoAction`). This file reduces the ICC condition of Murray and von Neumann's factor
-theorem for `ℤ² ⋊ G` to a statement about `G`-orbits on `ℤ²`.
+Let $`\iota` be a monoid homomorphism from $`G` to $`\mathrm{SL}(2, \mathbb{Z})` and form
+$`\mathbb{Z}^2 \rtimes G` with $`G` acting on column vectors through $`\iota`
+({name}`TauCeti.slTwoAction`). This file reduces the ICC condition of Murray and von Neumann's
+factor theorem for $`\mathbb{Z}^2 \rtimes G` to a statement about $`G`-orbits on $`\mathbb{Z}^2`.
 
-An element `(n, g)` with `ι g ≠ 1` has an infinite conjugacy class with no hypothesis on `G`:
-conjugating by translations `w ∈ ℤ²` changes `n` by `w - ι g • w`, and `1 - ι g` is a nonzero
-integer matrix, so its image is infinite. The conjugacy class of a translation `v ∈ ℤ²` is the
-`G`-orbit of `v`, again with no hypothesis on `G`. So for injective `ι`, the group `ℤ² ⋊ G` is ICC
-exactly when every nonzero vector of `ℤ²` has an infinite `G`-orbit. That nonamenable `G` have
-this property is proved in `TauCeti.GroupTheory.SemidirectProduct.SpecialLinear`.
+An element $`(n, g)` with $`\iota g \ne 1` has an infinite conjugacy class with no hypothesis on
+$`G`: conjugating by translations $`w \in \mathbb{Z}^2` changes $`n` by $`w - \iota g \cdot w`, and
+$`1 - \iota g` is a nonzero integer matrix, so its image is infinite. The conjugacy class of a
+translation $`v \in \mathbb{Z}^2` is the $`G`-orbit of $`v`, again with no hypothesis on $`G`. So
+for injective $`\iota`, the group $`\mathbb{Z}^2 \rtimes G` is ICC exactly when every nonzero vector
+of $`\mathbb{Z}^2` has an infinite $`G`-orbit. That nonamenable $`G` have this property is proved in
+{module -checked}`TauCeti.GroupTheory.SemidirectProduct.SpecialLinear`.
 
 ## Main statements
 
-* `TauCeti.infinite_setOf_isConj_inl_semidirectProduct_slTwo_iff`: the conjugacy class of a
-  translation `v` is infinite exactly when its `G`-orbit is.
-* `TauCeti.infinite_setOf_isConj_semidirectProduct_slTwo_of_map_right_ne_one`: elements whose
-  linear part maps to a nontrivial element of `SL(2, ℤ)` have infinite conjugacy classes.
-* `TauCeti.forall_infinite_setOf_isConj_semidirectProduct_slTwo_iff_of_injective`: for injective
-  `ι`, the group `ℤ² ⋊ G` is ICC exactly when every nonzero vector has an infinite orbit.
+* {forward}`TauCeti.infinite_setOf_isConj_inl_semidirectProduct_slTwo_iff`: the conjugacy class of a
+  translation $`v` is infinite exactly when its $`G`-orbit is.
+* {forward}`TauCeti.infinite_setOf_isConj_semidirectProduct_slTwo_of_map_right_ne_one`: elements
+  whose linear part maps to a nontrivial element of $`\operatorname{SL}(2, \mathbb{Z})` have
+  infinite conjugacy classes.
+* {forward}`TauCeti.forall_infinite_setOf_isConj_semidirectProduct_slTwo_iff_of_injective`: for
+  injective $`\iota`, the group $`\mathbb{Z}^2 \rtimes G` is ICC exactly when every nonzero vector
+  has an infinite orbit.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Example 18.1.5 and
-  Theorem 18.3.2, where `ℤ² ⋊ F_n` is used as an ICC group.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Example 18.1.5 and
+  Theorem 18.3.2, where $`\mathbb{Z}^2 \rtimes F_n` is used as an ICC group.
 -/
 
 public section
@@ -50,8 +58,8 @@ section Conjugacy
 
 variable {G : Type*} [Group G] {ι : G →* SL(2, ℤ)}
 
-/-- The conjugacy class of the translation by `v` in `ℤ² ⋊ G` is infinite exactly when the orbit
-of `v` under `G` is infinite. -/
+/-- The conjugacy class of the translation by {lean}`v` in $`\mathbb{Z}^2 \rtimes G` is infinite
+exactly when the orbit of {lean}`v` under {lean}`G` is infinite. -/
 theorem infinite_setOf_isConj_inl_semidirectProduct_slTwo_iff (v : Fin 2 → ℤ) :
     {y : Multiplicative (Fin 2 → ℤ) ⋊[slTwoAction.comp ι] G |
         IsConj (inl (ofAdd v)) y}.Infinite ↔
@@ -72,8 +80,9 @@ theorem infinite_setOf_isConj_inl_semidirectProduct_slTwo_iff (v : Fin 2 → ℤ
       exact congrArg inl (toAdd.injective (by simp [slTwoAction_apply]))
   rw [hconj, Set.infinite_image_iff fun _ _ _ _ h => ofAdd.injective (inl_injective h)]
 
-/-- An element of `ℤ² ⋊ G` whose linear part acts nontrivially on `ℤ²` has an infinite conjugacy
-class: conjugating by translations already produces infinitely many conjugates. -/
+/-- An element of $`\mathbb{Z}^2 \rtimes G` whose linear part acts nontrivially on $`\mathbb{Z}^2`
+has an infinite conjugacy class: conjugating by translations already produces infinitely many
+conjugates. -/
 theorem infinite_setOf_isConj_semidirectProduct_slTwo_of_map_right_ne_one
     {x : Multiplicative (Fin 2 → ℤ) ⋊[slTwoAction.comp ι] G} (hx : ι x.right ≠ 1) :
     {y | IsConj x y}.Infinite := by
@@ -93,8 +102,8 @@ theorem infinite_setOf_isConj_semidirectProduct_slTwo_of_map_right_ne_one
   simp only [hleft, add_right_inj] at this
   exact smul_left_injective ℤ hd this
 
-/-- For injective `ι`, every nontrivial conjugacy class of `ℤ² ⋊ G` is infinite exactly when every
-nonzero vector of `ℤ²` has an infinite `G`-orbit. -/
+/-- For injective {lean}`ι`, every nontrivial conjugacy class of $`\mathbb{Z}^2 \rtimes G` is
+infinite exactly when every nonzero vector of $`\mathbb{Z}^2` has an infinite {lean}`G`-orbit. -/
 theorem forall_infinite_setOf_isConj_semidirectProduct_slTwo_iff_of_injective
     (hι : Function.Injective ι) :
     (∀ x : Multiplicative (Fin 2 → ℤ) ⋊[slTwoAction.comp ι] G, x ≠ 1 →

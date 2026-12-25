@@ -15,80 +15,88 @@ import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definiteness over the rationals
 
-For an integer matrix, positive definiteness over `ℤ` is equivalent to positive definiteness
-after casting its entries to `ℚ`. This lets results about rational quadratic forms certify
-positive definiteness of integer matrices, and conversely. Likewise a rational matrix is positive
-definite exactly when its cast to `ℝ`, or to any linearly ordered field whose order is its star
-order, is: a symmetric rational matrix is congruent over `ℚ` to a diagonal one, and congruence by
-an invertible matrix and the positivity of diagonal entries both survive the cast.
+For an integer matrix, positive definiteness over $`\mathbb{Z}` is equivalent to positive
+definiteness after casting its entries to $`\mathbb{Q}`. This lets results about rational quadratic
+forms certify positive definiteness of integer matrices, and conversely. Likewise a rational matrix
+is positive definite exactly when its cast to $`\mathbb{R}`, or to any linearly ordered field whose
+order is its star order, is: a symmetric rational matrix is congruent over $`\mathbb{Q}` to a
+diagonal one, and congruence by an invertible matrix and the positivity of diagonal entries both
+survive the cast.
 
 The file also records the standard way of certifying a rational matrix as positive definite: write
-it as `Bᴴ * B` for an explicit `B`, and check that it is invertible. Two general facts about
-`Matrix.PosDef` are recorded alongside, since Mathlib does not state them: over any ring, a matrix
-on an empty index type is positive definite, which is what the rank-zero members of the classical
-Cartan families need; and over an ordered star ring, a block-diagonal matrix is positive definite
-exactly when its blocks are. So is the `1 × 1` criterion: such a matrix over a nontrivial
-star-ordered ring without zero divisors is positive definite exactly when its single entry is
-positive. So is the positive definiteness of `1 + A Aᴴ` over a star-ordered ring with a proper
-star, such as `ℝ`, and the positive definiteness of a two-block diagonal matrix
-`fromBlocks A 0 0 D` exactly when both diagonal blocks are positive definite, and, over a field,
-the Schur complement criterion for positive definiteness of `fromBlocks A B Bᴴ D`. On at most two
-indices over a linearly ordered ring with trivial star, a symmetric matrix is positive definite if
-its diagonal entries and order-two principal minors are positive.
+it as $`B^{\mathsf{H}} B` for an explicit $`B`, and check that it is invertible. Two general facts
+about {name}`Matrix.PosDef` are recorded alongside, since Mathlib does not state them: over any
+ring, a matrix on an empty index type is positive definite, which is what the rank-zero members of
+the classical Cartan families need; and over an ordered star ring, a block-diagonal matrix is
+positive definite exactly when its blocks are. So is the $`1 \times 1` criterion: such a matrix over
+a nontrivial star-ordered ring without zero divisors is positive definite exactly when its single
+entry is positive. So is the positive definiteness of $`1 + A A^{\mathsf{H}}` over a star-ordered
+ring with a proper star, such as $`\mathbb{R}`, and the positive definiteness of a two-block
+diagonal matrix $`\operatorname{fromBlocks}(A, 0, 0, D)` exactly when both diagonal blocks are
+positive definite, and, over a field, the Schur complement criterion for positive definiteness of
+$`\operatorname{fromBlocks}(A, B, B^{\mathsf{H}}, D)`. On at most two indices over a linearly
+ordered ring with trivial star, a symmetric matrix is positive definite if its diagonal entries and
+order-two principal minors are positive.
 
 ## Main results
 
-* `Matrix.PosDef.of_isEmpty`: a matrix on an empty index type is positive definite.
-* `Matrix.posDef_blockDiagonal'_iff`, `Matrix.posDef_blockDiagonal_iff`: a block-diagonal matrix
-  (with blocks of varying or uniform sizes) is positive definite exactly when
+* {forward}`Matrix.PosDef.of_isEmpty`: a matrix on an empty index type is positive definite.
+* {forward}`Matrix.posDef_blockDiagonal'_iff`, {forward}`Matrix.posDef_blockDiagonal_iff`: a
+  block-diagonal matrix (with blocks of varying or uniform sizes) is positive definite exactly when
   its blocks are.
-* `Matrix.posDef_of_forall_fiber`: a matrix vanishing between distinct fibres of a map is positive
-  definite when its square block on every fibre is.
-* `Matrix.posDef_fin_one_iff`: a `1 × 1` matrix is positive definite exactly when its single
-  entry is positive.
-* `Matrix.IsSymm.posDef_of_card_le_two`: positive diagonal entries and order-two principal
+* {forward}`Matrix.posDef_of_forall_fiber`: a matrix vanishing between distinct fibres of a map is
+  positive definite when its square block on every fibre is.
+* {forward}`Matrix.posDef_fin_one_iff`: a $`1 \times 1` matrix is positive definite exactly when its
+  single entry is positive.
+* {forward}`Matrix.IsSymm.posDef_of_card_le_two`: positive diagonal entries and order-two principal
   minors imply positive definiteness on at most two indices.
-* `Matrix.posDef_one_add_mul_conjTranspose`: `1 + A Aᴴ` is positive definite over a star-ordered
-  ring with a proper star.
-* `Matrix.posDef_one_sub_conjTranspose_mul_iff`: `1 - Zᴴ * Z` and `1 - Z * Zᴴ` are positive
-  definite simultaneously.
-* `Matrix.posDef_fromBlocks_zero₁₂_zero₂₁_iff`: a block diagonal matrix is positive definite
-  exactly when both diagonal blocks are.
-* `Matrix.posDef_fromBlocks₂₂_iff`: over a field, a block matrix whose lower diagonal block is
-  positive definite is positive definite exactly when its Schur complement is.
-* `Matrix.posDef_submatrix_equiv`: reindexing along an equivalence preserves positive
+* {forward}`Matrix.posDef_one_add_mul_conjTranspose`: $`1 + A A^{\mathsf{H}}` is positive definite
+  over a star-ordered ring with a proper star.
+* {forward}`Matrix.posDef_one_sub_conjTranspose_mul_iff`: $`1 - Z^{\mathsf{H}} Z` and
+  $`1 - Z Z^{\mathsf{H}}` are positive definite simultaneously.
+* {forward}`Matrix.posDef_fromBlocks_zero₁₂_zero₂₁_iff`: a block diagonal matrix is positive
+  definite exactly when both diagonal blocks are.
+* {forward}`Matrix.posDef_fromBlocks₂₂_iff`: over a field, a block matrix whose lower diagonal block
+  is positive definite is positive definite exactly when its Schur complement is.
+* {forward}`Matrix.posDef_submatrix_equiv`: reindexing along an equivalence preserves positive
   definiteness.
-* `Matrix.IsHermitian.posDef_one_add_mul_self`: `1 + A²` is positive definite for Hermitian `A`
-  over such a ring.
-* `Matrix.PosDef.one_of_star_mul_self_pos` and
-  `Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos`: `1`, and `Aᴴ * A` for an injective
-  `A`, are positive definite over a star ring with a translation-invariant order in which
-  `star x * x > 0` for `x ≠ 0`, not necessarily the star order.
-* `TauCeti.Matrix.posDef_map_intCast`: an integer matrix that is positive definite over `ℤ` is
-  positive definite over `ℚ`.
-* `TauCeti.Matrix.posDef_map_intCast_iff`: positive definiteness over `ℤ` and over `ℚ` agree.
-* `TauCeti.Matrix.posDef_map_ratCast_iff`: positive definiteness over `ℚ` and over `ℝ` agree, and
-  more generally over any linearly ordered field with the star order.
-* `TauCeti.Matrix.posDef_conjTranspose_mul_self_of_isUnit`: an invertible rational matrix of the
-  form `Bᴴ * B` is positive definite.
-* `Matrix.PosDef.trivialStar`: over a linearly ordered field, a positive definite matrix on a
-  nonempty index type forces the star to be trivial.
-* `Matrix.PosDef.exists_sq_le_of_dotProduct_mulVec_le`: for a positive definite matrix `S`, the
-  vectors `c` with `c ⬝ᵥ S *ᵥ c ≤ c ⬝ᵥ w` have uniformly bounded coordinates.
-* `Matrix.PosDef.eq_of_eq_smul_of_trace_eq_trace_inv`: two positive definite scalar multiples
-  with `Tr M = Tr M⁻¹` are equal.
-* `Matrix.PosDef.mul_mul_conjTranspose_same_eq_zero_iff`: for positive definite `S`, the
-  congruence `M S Mᴴ` vanishes exactly when `M` does.
-* `Matrix.PosDef.dotProduct_mulVec_eq_zero_iff`: the quadratic form of a positive definite matrix
-  vanishes only at `0`.
-* `Matrix.PosDef.inv_add_conjTranspose_mul_inv_mul`: for positive definite `P` and positive
-  semidefinite `R`, the information matrix `P⁻¹ + Cᴴ R⁻¹ C` is positive definite.
-* `Matrix.PosSemidef.mul_mul_transpose_same`: over a ring with trivial star, a congruence
-  `M S Mᵀ` of a positive semidefinite matrix is positive semidefinite.
+* {forward}`Matrix.IsHermitian.posDef_one_add_mul_self`: $`1 + A^2` is positive definite for
+  Hermitian $`A` over such a ring.
+* {forward}`Matrix.PosDef.one_of_star_mul_self_pos` and
+  {forward}`Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos`: $`1`, and
+  $`A^{\mathsf{H}} A` for an injective $`A`, are positive definite over a star ring with a
+  translation-invariant order in which {forward_lean}`star x * x > 0` for $`x \ne 0`, not
+  necessarily the star order.
+* {forward}`TauCeti.Matrix.posDef_map_intCast`: an integer matrix that is positive definite over
+  $`\mathbb{Z}` is positive definite over $`\mathbb{Q}`.
+* {forward}`TauCeti.Matrix.posDef_map_intCast_iff`: positive definiteness over $`\mathbb{Z}` and
+  over $`\mathbb{Q}` agree.
+* {forward}`TauCeti.Matrix.posDef_map_ratCast_iff`: positive definiteness over $`\mathbb{Q}` and
+  over $`\mathbb{R}` agree, and more generally over any linearly ordered field with the star order.
+* {forward}`TauCeti.Matrix.posDef_conjTranspose_mul_self_of_isUnit`: an invertible rational matrix
+  of the form $`B^{\mathsf{H}} B` is positive definite.
+* {forward}`Matrix.PosDef.trivialStar`: over a linearly ordered field, a positive definite matrix on
+  a nonempty index type forces the star to be trivial.
+* {forward}`Matrix.PosDef.exists_sq_le_of_dotProduct_mulVec_le`: for a positive definite matrix
+  $`S`, the vectors $`c` with $`c \cdot (S c) \le c \cdot w` have uniformly bounded coordinates.
+* {forward}`Matrix.PosDef.eq_of_eq_smul_of_trace_eq_trace_inv`: two positive definite scalar
+  multiples with $`\operatorname{Tr} M = \operatorname{Tr} M^{-1}` are equal.
+* {forward}`Matrix.PosDef.mul_mul_conjTranspose_same_eq_zero_iff`: for positive definite $`S`, the
+  congruence $`M S M^{\mathsf{H}}` vanishes exactly when $`M` does.
+* {forward}`Matrix.PosDef.dotProduct_mulVec_eq_zero_iff`: the quadratic form of a positive definite
+  matrix vanishes only at $`0`.
+* {forward}`Matrix.PosDef.inv_add_conjTranspose_mul_inv_mul`: for positive definite $`P` and
+  positive semidefinite $`R`, the information matrix $`P^{-1} + C^{\mathsf{H}} R^{-1} C` is positive
+  definite.
+* {forward}`Matrix.PosSemidef.mul_mul_transpose_same`: over a ring with trivial star, a congruence
+  $`M S M^T` of a positive semidefinite matrix is positive semidefinite.
 -/
 
 public section
@@ -122,8 +130,8 @@ theorem posDef_one_sub_conjTranspose_mul_iff {m n 𝕜 : Type*}
     (posDef_one_sub_conjTranspose_mul (Z := Zᴴ)
       (by simpa only [conjTranspose_conjTranspose] using h))
 
-/-- A block diagonal matrix `fromBlocks A 0 0 D` is positive definite if and only if both
-diagonal blocks `A` and `D` are. -/
+/-- A block diagonal matrix {lean}`fromBlocks A 0 0 D` is positive definite if and only if both
+diagonal blocks {lean}`A` and {lean}`D` are. -/
 @[simp]
 theorem posDef_fromBlocks_zero₁₂_zero₂₁_iff {m n R : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [AddLeftMono R] {A : Matrix m m R} {D : Matrix n n R} :
@@ -154,9 +162,9 @@ theorem posDef_fromBlocks_zero₁₂_zero₂₁_iff {m n R : Type*} [Ring R] [Pa
   · exact add_pos_of_pos_of_nonneg (hA'.2 hl)
       ((hD.posSemidef.submatrix ((↑) : p.2 → n)).dotProduct_mulVec_nonneg _)
 
-/-- Over a field, a Hermitian block matrix `fromBlocks A B Bᴴ D` with `D` positive definite is
-positive definite exactly when the Schur complement `A - B * D⁻¹ * Bᴴ` is. This is the positive
-definite counterpart of `Matrix.PosDef.fromBlocks₂₂`. -/
+/-- Over a field, a Hermitian block matrix {lean}`fromBlocks A B Bᴴ D` with {lean}`D` positive
+definite is positive definite exactly when the Schur complement {lean}`A - B * D⁻¹ * Bᴴ` is. This is
+the positive definite counterpart of {name}`Matrix.PosDef.fromBlocks₂₂`. -/
 theorem posDef_fromBlocks₂₂_iff {m n 𝕜 : Type*} [Finite m] [Fintype n] [DecidableEq n]
     [Field 𝕜] [PartialOrder 𝕜] [StarRing 𝕜] [StarOrderedRing 𝕜] [IsProperStar 𝕜]
     (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) {D : Matrix n n 𝕜} (hD : D.PosDef) [Invertible D] :
@@ -202,14 +210,14 @@ private theorem exists_intCast_eq_mul_of_ne_zero [Finite n] {x : n → ℚ} (hx 
     simpa [hc0] using hi.symm
   exact ⟨(c : ℤ), z, nonZeroDivisors.coe_ne_zero c, hzne, hz⟩
 
-/-- **A matrix on an empty index type is vacuously positive definite.** This is what the
-rank-zero members of the classical Cartan families `A 0`, `B 0`, `C 0` and `D 0` need. -/
+/-- *A matrix on an empty index type is vacuously positive definite.* This is what the
+rank-zero members of the classical Cartan families $`A_0`, $`B_0`, $`C_0` and $`D_0` need. -/
 theorem _root_.Matrix.PosDef.of_isEmpty {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
     [IsEmpty n] (A : _root_.Matrix n n R) : A.PosDef :=
   ⟨_root_.Matrix.ext fun i _ ↦ isEmptyElim i,
     fun _ hx ↦ (hx (Finsupp.ext fun i ↦ isEmptyElim i)).elim⟩
 
-/-- The finite case of `Matrix.posDef_blockDiagonal'_iff`, where the quadratic form of a
+/-- The finite case of {forward}`Matrix.posDef_blockDiagonal'_iff`, where the quadratic form of a
 block-diagonal matrix is the sum of the quadratic forms of its blocks. -/
 private theorem posDef_blockDiagonal'_of_finite {R o : Type*} {m : o → Type*} [Ring R]
     [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R] [Finite o] [∀ k, Finite (m k)]
@@ -228,8 +236,8 @@ private theorem posDef_blockDiagonal'_of_finite {R o : Type*} {m : o → Type*} 
   exact Finset.sum_pos' (fun l _ ↦ (hM l).posSemidef.dotProduct_mulVec_nonneg _)
     ⟨k, Finset.mem_univ _, (hM k).dotProduct_mulVec_pos (Function.ne_iff.2 ⟨i, hik⟩)⟩
 
-/-- **A block-diagonal matrix with blocks of varying sizes is positive definite exactly when each
-of its blocks is.** There may be infinitely many blocks, each of any size: positive definiteness
+/-- *A block-diagonal matrix with blocks of varying sizes is positive definite exactly when each
+of its blocks is.* There may be infinitely many blocks, each of any size: positive definiteness
 is checked on the finitely many blocks met by each finite principal submatrix. -/
 @[simp]
 theorem _root_.Matrix.posDef_blockDiagonal'_iff {R o : Type*} {m : o → Type*} [Ring R]
@@ -254,7 +262,7 @@ theorem _root_.Matrix.posDef_blockDiagonal'_iff {R o : Type*} {m : o → Type*} 
   simp only [f, _root_.Matrix.submatrix_blockDiagonal'_sigmaMap M Subtype.val_injective]
   exact posDef_blockDiagonal'_of_finite fun k ↦ (hM k.val).submatrix Subtype.val_injective
 
-/-- **A block-diagonal matrix is positive definite exactly when each of its blocks is.** -/
+/-- *A block-diagonal matrix is positive definite exactly when each of its blocks is.* -/
 @[simp]
 theorem _root_.Matrix.posDef_blockDiagonal_iff {R m o : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [IsOrderedAddMonoid R] [DecidableEq o] {M : o → _root_.Matrix m m R} :
@@ -268,9 +276,9 @@ theorem _root_.Matrix.posDef_blockDiagonal_iff {R m o : Type*} [Ring R] [Partial
   rw [← he]
   exact _root_.Matrix.posDef_submatrix_equiv e
 
-/-- **A matrix that is block diagonal along the fibres of a map is positive definite when each of
-its blocks is.** If `M i j = 0` whenever `b i ≠ b j`, and the square block of `M` on every fibre
-`{i // b i = c}` is positive definite, then so is `M`. -/
+/-- *A matrix that is block diagonal along the fibres of a map is positive definite when each of its
+blocks is.* If $`M_{i j} = 0` whenever $`b i \ne b j`, and the square block of {lean}`M` on every
+fibre $`\{ i \mid b(i) = c \}` is positive definite, then so is {lean}`M`. -/
 theorem _root_.Matrix.posDef_of_forall_fiber {R m ι : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [IsOrderedAddMonoid R] {M : _root_.Matrix m m R} (b : m → ι)
     (hM : ∀ i j, b i ≠ b j → M i j = 0)
@@ -281,24 +289,25 @@ theorem _root_.Matrix.posDef_of_forall_fiber {R m ι : Type*} [Ring R] [PartialO
   exact (_root_.Matrix.posDef_submatrix_equiv (Equiv.sigmaFiberEquiv b).symm).mpr
     (_root_.Matrix.posDef_blockDiagonal'_iff.mpr hpd)
 
-/-- **`1 + A Aᴴ` is positive definite** for every matrix `A` over a star-ordered ring with a
-proper star, such as `ℝ` or `ℂ`: it is the identity plus the positive semidefinite `A Aᴴ`. -/
+/-- *$`1 + A A^{\mathsf{H}}` is positive definite* for every matrix {lean}`A` over a star-ordered
+ring with a proper star, such as $`\mathbb{R}` or $`\mathbb{C}`: it is the identity plus the
+positive semidefinite {lean}`A * Aᴴ`. -/
 theorem _root_.Matrix.posDef_one_add_mul_conjTranspose {m R : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [StarOrderedRing R] [IsProperStar R] [Fintype m] [DecidableEq n]
     (A : _root_.Matrix n m R) : (1 + A * Aᴴ).PosDef :=
   _root_.Matrix.PosDef.one.add_posSemidef (_root_.Matrix.posSemidef_self_mul_conjTranspose A)
 
-/-- **`1 + A²` is positive definite** for every Hermitian matrix `A` over a star-ordered ring with
-a proper star, such as a real symmetric matrix: it is `1 + A Aᴴ`. -/
+/-- *$`1 + A^2` is positive definite* for every Hermitian matrix {lean}`A` over a star-ordered ring
+with a proper star, such as a real symmetric matrix: it is $`1 + A A^{\mathsf{H}}`. -/
 theorem _root_.Matrix.IsHermitian.posDef_one_add_mul_self {R : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [StarOrderedRing R] [IsProperStar R] [Fintype n] [DecidableEq n]
     {A : _root_.Matrix n n R} (hA : A.IsHermitian) : (1 + A * A).PosDef := by
   simpa only [hA.eq] using _root_.Matrix.posDef_one_add_mul_conjTranspose A
 
-/-- **The identity matrix is positive definite** over a star ring with a translation-invariant
-partial order in which `star x * x` is positive for every nonzero `x`. Unlike in
-`Matrix.PosDef.one`, the order need not be the star order: `ℤ[X]` with the trivial star, ordered by
-the sign of the leading coefficient, is an example. -/
+/-- *The identity matrix is positive definite* over a star ring with a translation-invariant partial
+order in which $`\operatorname{star}(x) \cdot x` is positive for every nonzero $`x`. Unlike in
+{name}`Matrix.PosDef.one`, the order need not be the star order: $`\mathbb{Z}[X]` with the trivial
+star, ordered by the sign of the leading coefficient, is an example. -/
 theorem _root_.Matrix.PosDef.one_of_star_mul_self_pos {R : Type*} [Ring R] [PartialOrder R]
     [StarRing R] [IsOrderedAddMonoid R] [DecidableEq n]
     (h : ∀ x : R, x ≠ 0 → 0 < star x * x) : (1 : _root_.Matrix n n R).PosDef := by
@@ -313,9 +322,10 @@ theorem _root_.Matrix.PosDef.one_of_star_mul_self_pos {R : Type*} [Ring R] [Part
   · simp [hj]
   · exact (h _ hj).le
 
-/-- **`Aᴴ * A` is positive definite for an injective `A`** over a star ring with a
-translation-invariant partial order in which `star x * x` is positive for every nonzero `x`. This
-generalizes `Matrix.PosDef.conjTranspose_mul_self`, whose order is the star order. -/
+/-- *{lean}`Aᴴ * A` is positive definite for an injective {lean}`A`* over a star ring with a
+translation-invariant partial order in which $`\operatorname{star}(x) \cdot x` is positive for every
+nonzero $`x`. This generalizes {name}`Matrix.PosDef.conjTranspose_mul_self`, whose order is the star
+order. -/
 theorem _root_.Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos {m R : Type*} [Ring R]
     [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R] [Fintype m] [Fintype n]
     (h : ∀ x : R, x ≠ 0 → 0 < star x * x) (A : _root_.Matrix m n R)
@@ -323,8 +333,8 @@ theorem _root_.Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos {m R : 
   classical
   simpa using (_root_.Matrix.PosDef.one_of_star_mul_self_pos h).conjTranspose_mul_mul_same hA
 
-/-- A `1 × 1` matrix over a nontrivial star-ordered ring without zero divisors, such as `ℝ` or
-`ℂ`, is positive definite exactly when its single entry is positive. -/
+/-- A $`1 \times 1` matrix over a nontrivial star-ordered ring without zero divisors, such as
+$`\mathbb{R}` or $`\mathbb{C}`, is positive definite exactly when its single entry is positive. -/
 @[simp]
 theorem _root_.Matrix.posDef_fin_one_iff {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
     [StarOrderedRing R] [NoZeroDivisors R] [Nontrivial R] (M : _root_.Matrix (Fin 1) (Fin 1) R) :
@@ -381,8 +391,8 @@ theorem _root_.Matrix.IsSymm.posDef_of_card_le_two {R : Type*} [Ring R] [LinearO
       Fintype.sum_subsingleton _ i, mul_left_comm] using
       mul_pos (hdiag i) (mul_self_pos.mpr hxi)
 
-/-- The finite case of `TauCeti.Matrix.posDef_map_intCast`, where positive definiteness can be
-tested against ordinary vectors. -/
+/-- The finite case of {forward}`TauCeti.Matrix.posDef_map_intCast`, where positive definiteness can
+be tested against ordinary vectors. -/
 private theorem posDef_map_intCast_of_finite [Finite n] {A : Matrix n n ℤ} (hA : A.PosDef) :
     (A.map (Int.cast : ℤ → ℚ)).PosDef := by
   classical
@@ -406,7 +416,8 @@ private theorem posDef_map_intCast_of_finite [Finite n] {A : Matrix n n ℤ} (hA
   have hsq : (0 : ℚ) < (c : ℚ) ^ 2 := by positivity
   exact (mul_pos_iff_of_pos_left hsq).mp hpos
 
-/-- **An integer matrix positive definite over `ℤ` is positive definite over `ℚ`.** -/
+/-- *An integer matrix positive definite over $`\mathbb{Z}` is positive definite over
+$`\mathbb{Q}`.* -/
 theorem posDef_map_intCast {A : Matrix n n ℤ} (hA : A.PosDef) :
     (A.map (Int.cast : ℤ → ℚ)).PosDef := by
   classical
@@ -427,8 +438,9 @@ theorem posDef_map_intCast {A : Matrix n n ℤ} (hA : A.PosDef) :
   rw [← hmap]
   simpa [Finsupp.sum_mapDomain_index, add_mul, mul_add] using hsub.2 hne
 
-/-- **An integer matrix is positive definite over `ℤ` exactly when its cast to `ℚ` is positive
-definite.** This transfers positive definiteness results between integer and rational matrices. -/
+/-- *An integer matrix is positive definite over $`\mathbb{Z}` exactly when its cast to
+$`\mathbb{Q}` is positive definite.* This transfers positive definiteness results between integer
+and rational matrices. -/
 theorem posDef_map_intCast_iff {A : Matrix n n ℤ} :
     (A.map (Int.cast : ℤ → ℚ)).PosDef ↔ A.PosDef := by
   refine ⟨fun hA ↦ ⟨?_, fun x hx ↦ ?_⟩, posDef_map_intCast⟩
@@ -445,8 +457,9 @@ theorem posDef_map_intCast_iff {A : Matrix n n ℤ} :
       implies_true] at h
     exact_mod_cast h
 
-/-- **A rational matrix is positive definite exactly when its cast to `ℝ` is**, and more generally
-its cast to any linearly ordered field `K` whose order is the star order of the trivial star. -/
+/-- *A rational matrix is positive definite exactly when its cast to $`\mathbb{R}` is*, and more
+generally its cast to any linearly ordered field {lean}`K` whose order is the star order of the
+trivial star. -/
 theorem posDef_map_ratCast_iff {K : Type*} [Field K] [LinearOrder K] [StarRing K]
     [StarOrderedRing K] [Finite n] {A : Matrix n n ℚ} :
     (A.map (Rat.cast : ℚ → K)).PosDef ↔ A.PosDef := by
@@ -474,13 +487,14 @@ theorem posDef_map_ratCast_iff {K : Type*} [Field K] [LinearOrder K] [StarRing K
     · ext i j
       simpa using h.isHermitian.apply i j
 
-/-- **An invertible rational matrix of the form `Bᴴ * B` is positive definite.** Being of that
+/-- *An invertible rational matrix of the form {lean}`Bᴴ * B` is positive definite.* Being of that
 form gives positive *semi*definiteness for free; invertibility upgrades it, by way of the
-injectivity hypothesis of `Matrix.PosDef.conjTranspose_mul_self`.
+injectivity hypothesis of {name}`Matrix.PosDef.conjTranspose_mul_self`.
 
-Mathlib's `Matrix.PosSemidef.posDef_iff_isUnit` says the same thing in one step, but only over an
-`RCLike` field, which `ℚ` is not; `Matrix.PosDef.conjTranspose_mul_self` is the criterion that does
-apply here, needing only `StarOrderedRing` and `NoZeroDivisors`. -/
+Mathlib's {name}`Matrix.PosSemidef.posDef_iff_isUnit` says the same thing in one step, but only over
+an {name (scope := "Mathlib.Analysis.RCLike.Basic")}`RCLike` field, which $`\mathbb{Q}` is not;
+{name}`Matrix.PosDef.conjTranspose_mul_self` is the criterion that does apply here, needing only
+{name}`StarOrderedRing` and {name}`NoZeroDivisors`. -/
 theorem posDef_conjTranspose_mul_self_of_isUnit {m : Type*} [Fintype m] [Fintype n]
     [DecidableEq n] (B : _root_.Matrix m n ℚ) (hunit : IsUnit (Bᴴ * B)) : (Bᴴ * B).PosDef := by
   refine _root_.Matrix.PosDef.conjTranspose_mul_self B fun x y hxy ↦ ?_
@@ -527,9 +541,9 @@ section TrivialStar
 
 variable {B K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [StarRing K]
 
-/-- **A positive definite matrix on a nonempty index type forces the star of `K` to be trivial.**
-This supplies the `TrivialStar K` instance, so that the ordinary quadratic-form results over a
-linearly ordered commutative ring apply to such a matrix. -/
+/-- *A positive definite matrix on a nonempty index type forces the star of {lean}`K` to be
+trivial.* This supplies the {lean}`TrivialStar K` instance, so that the ordinary quadratic-form
+results over a linearly ordered commutative ring apply to such a matrix. -/
 theorem trivialStar [Nonempty B] {S : Matrix B B K} (hS : S.PosDef) : TrivialStar K := by
   classical
   -- If `s ≠ star s`, the vector supported at one index with entry `s - star s` has a
@@ -550,9 +564,9 @@ end TrivialStar
 variable {B K : Type*} [Fintype B] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [StarRing K]
 
-/-- **A positive definite quadratic inequality bounds every coordinate.** For a positive definite
-matrix `S` and a linear functional `w`, the vectors `c` with `c ⬝ᵥ S *ᵥ c ≤ c ⬝ᵥ w` have squared
-coordinates bounded independently of `c`. -/
+/-- *A positive definite quadratic inequality bounds every coordinate.* For a positive definite
+matrix {lean}`S` and a linear functional {lean}`w`, the vectors $`c` with
+$`c \cdot (S c) \le c \cdot w` have squared coordinates bounded independently of $`c`. -/
 theorem exists_sq_le_of_dotProduct_mulVec_le {S : Matrix B B K} (hS : S.PosDef) (w : B → K) :
     ∃ M : K, ∀ c : B → K, c ⬝ᵥ S *ᵥ c ≤ c ⬝ᵥ w → ∀ k, c k ^ 2 ≤ M := by
   classical
@@ -575,8 +589,8 @@ theorem exists_sq_le_of_dotProduct_mulVec_le {S : Matrix B B K} (hS : S.PosDef) 
     _ ≤ F z z * ∑ k, F (u k) (u k) := mul_le_mul_of_nonneg_left
         (Finset.single_le_sum (fun j _ ↦ hnonneg (u j)) (Finset.mem_univ k)) (hnonneg z)
 
-/-- If two positive definite matrices satisfy `F = c • G` and both are normalized by
-`Tr M = Tr M⁻¹`, then `F = G`. -/
+/-- If two positive definite matrices satisfy $`F = c \cdot G` and both are normalized by
+$`\operatorname{Tr} M = \operatorname{Tr} M^{-1}`, then $`F = G`. -/
 theorem eq_of_eq_smul_of_trace_eq_trace_inv {n K : Type*} [Fintype n] [DecidableEq n]
     [Field K] [PartialOrder K] [StarRing K] [IsOrderedCancelAddMonoid K]
     {F G : Matrix n n K} {c : K} (hF : F.PosDef) (hG : G.PosDef) (hFG : F = c • G)
@@ -612,8 +626,9 @@ section MulMulConjTranspose
 
 variable {m n R : Type*} [Fintype n] [Ring R] [PartialOrder R] [StarRing R]
 
-/-- A congruence `M S Mᴴ` of a positive definite matrix `S` vanishes only when `M` does: the
-diagonal entry in row `i` is the quadratic form of `S` at the conjugate of the `i`-th row. -/
+/-- A congruence $`M S M^{\mathsf{H}}` of a positive definite matrix {lean}`S` vanishes only when
+{lean}`M` does: the diagonal entry in row $`i` is the quadratic form of {lean}`S` at the conjugate
+of the $`i`-th row. -/
 theorem mul_mul_conjTranspose_same_eq_zero_iff {S : Matrix n n R} (hS : S.PosDef)
     {M : Matrix m n R} : M * S * Mᴴ = 0 ↔ M = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
@@ -629,8 +644,8 @@ theorem mul_mul_conjTranspose_same_eq_zero_iff {S : Matrix n n R} (hS : S.PosDef
   rw [hrow] at hdiag
   simp [hdiag] at hpos
 
-/-- The quadratic form `star w ⬝ᵥ S *ᵥ w` of a positive definite matrix `S` vanishes only at
-`w = 0`. -/
+/-- The quadratic form {lean}`star w ⬝ᵥ S *ᵥ w` of a positive definite matrix {lean}`S` vanishes
+only at $`w = 0`. -/
 theorem dotProduct_mulVec_eq_zero_iff {S : Matrix n n R} (hS : S.PosDef) {w : n → R} :
     star w ⬝ᵥ S *ᵥ w = 0 ↔ w = 0 := by
   refine ⟨fun h ↦ by_contra fun hw ↦ ?_, fun h ↦ by simp [h]⟩
@@ -638,8 +653,8 @@ theorem dotProduct_mulVec_eq_zero_iff {S : Matrix n n R} (hS : S.PosDef) {w : n 
 
 end MulMulConjTranspose
 
-/-- If `P` is positive definite and `R` positive semidefinite, the information matrix
-`P⁻¹ + Cᴴ R⁻¹ C` is positive definite. -/
+/-- If {lean}`P` is positive definite and {lean}`R` positive semidefinite, the information matrix
+$`P^{-1} + C^{\mathsf{H}} R^{-1} C` is positive definite. -/
 theorem inv_add_conjTranspose_mul_inv_mul {m n K : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] [Field K] [PartialOrder K] [StarRing K] [AddLeftMono K]
     {P : Matrix n n K} (hP : P.PosDef) {R : Matrix m m K} (hR : R.PosSemidef)
@@ -650,8 +665,9 @@ end Matrix.PosDef
 
 namespace Matrix.PosSemidef
 
-/-- Over a ring with trivial star, a congruence `M S Mᵀ` of a positive semidefinite matrix `S` is
-positive semidefinite: this is `Matrix.PosSemidef.mul_mul_conjTranspose_same` with `Mᴴ = Mᵀ`. -/
+/-- Over a ring with trivial star, a congruence $`M S M^T` of a positive semidefinite matrix
+{lean}`S` is positive semidefinite: this is {name}`Matrix.PosSemidef.mul_mul_conjTranspose_same`
+with {lean}`Mᴴ = Mᵀ`. -/
 theorem mul_mul_transpose_same {m n R : Type*} [Fintype n] [Ring R] [PartialOrder R]
     [StarRing R] [TrivialStar R] {S : Matrix n n R} (hS : S.PosSemidef) (M : Matrix m n R) :
     (M * S * Mᵀ).PosSemidef := by

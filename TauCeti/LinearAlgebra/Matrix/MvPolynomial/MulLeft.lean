@@ -22,13 +22,13 @@ set_option doc.verso true
 
 Let $`R` be a commutative semiring and {forward_lean (ns := Matrix)}`(z : Matrix m' m R)` a
 rectangular matrix. Write $`X` for the generic $`m \times n` matrix, whose entries are the variables
-of `MvPolynomial (m × n) R`. The algebra map {forward}`Matrix.mvPolynomialMulLeft` applied to $`z`
-from {name}`MvPolynomial` in the variables $`m' \times n` over $`R` to {name}`MvPolynomial` in the
-variables $`m \times n` over $`R` replaces the variables of the generic $`m' \times n` matrix by the
-entries of the $`m' \times n` matrix $`z \cdot X`. It acts on the rows only, so it commutes with
-renaming the columns, and it turns a product $`g \cdot z` into the composite of the two
-substitutions in the opposite order. Evaluating the image of $`f` at a matrix $`Y` evaluates $`f` at
-$`z \cdot Y`.
+of {forward_lean (ns := Matrix)}`MvPolynomial (m × n) R`. The algebra map
+{forward}`Matrix.mvPolynomialMulLeft` applied to $`z` from {name}`MvPolynomial` in the variables
+$`m' \times n` over $`R` to {name}`MvPolynomial` in the variables $`m \times n` over $`R` replaces
+the variables of the generic $`m' \times n` matrix by the entries of the $`m' \times n` matrix
+$`z \cdot X`. It acts on the rows only, so it commutes with renaming the columns, and it turns a
+product $`g \cdot z` into the composite of the two substitutions in the opposite order. Evaluating
+the image of $`f` at a matrix $`Y` evaluates $`f` at $`z \cdot Y`.
 
 This is the action of matrices on the rows of the polynomial model of the dual Weyl modules
 ({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basic")}`TauCeti.DualWeylModule.mvPolynomialMulLeft_mem_dualWeylModule`).
@@ -39,7 +39,8 @@ This is the action of matrices on the rows of the polynomial model of the dual W
   in the variables $`m' \times n` over $`R` to {name}`MvPolynomial` in the variables $`m \times n`
   over $`R` replacing the generic $`m' \times n` matrix by $`z \cdot X`.
 * {forward}`Matrix.prodMvPolynomialMulLeft` applied to $`z`: the multi-place blockwise left matrix
-  action on `MvPolynomial (Σ τ : Φ, m' τ × n τ) R`.
+  action on
+  {forward_lean (ns := Matrix)}`MvPolynomial (Σ τ : Φ, m' τ × n τ) R`.
 
 ## Main results
 
@@ -53,8 +54,8 @@ This is the action of matrices on the rows of the polynomial model of the dual W
   {forward}`Matrix.rename_sigmaMk_mvPolynomialMulLeft_mvPolynomialMinor_id`, and
   {forward}`Matrix.rename_sigmaMk_mvPolynomialMinor`: a square $`g` multiplies a maximal minor by
   $`\det g`, a rectangular $`g` sends the all-rows minor on columns $`c` to the determinant of the
-  square product `g.map C * (mvPolynomialX m n R).submatrix id c`, and the same identities lift to a
-  single place of a multi-place polynomial ring.
+  square product {forward_lean (ns := Matrix)}`g.map C * (mvPolynomialX m n R).submatrix id c`,
+  and the same identities lift to a single place of a multi-place polynomial ring.
 * {forward}`Matrix.mvPolynomialMulLeft_mvPolynomialMinor_eq_sum`: by the Cauchy–Binet formula, a
   rectangular $`g` sends a minor to a combination of minors, with the minors of $`g` as
   coefficients.
@@ -196,7 +197,7 @@ theorem mvPolynomialMulLeft_mvPolynomialMinor_id_eq_det {R : Type*} [CommRing R]
   rw [mvPolynomialMulLeft_def, aeval_mvPolynomialMinor,
     submatrix_mul _ _ _ id _ Function.bijective_id, submatrix_id_id]
 
-/-- The single-place image under `rename (Sigma.mk τ)` of
+/-- The single-place image under {lean}`rename (R := R) (Sigma.mk (β := fun τ ↦ m τ × n τ) τ)` of
 {lean}`mvPolynomialMulLeft ξ (mvPolynomialMinor R id c)` equals the determinant of the square
 product
 {lean}`ξ.map C * Matrix.of (fun (i : m τ) (l : k) ↦ (X ⟨τ, i, c l⟩ : MvPolynomial (Σ τ, m τ × n τ) R))`
@@ -211,8 +212,8 @@ theorem rename_sigmaMk_mvPolynomialMulLeft_mvPolynomialMinor_id {R Φ : Type*} [
     MvPolynomial.algebraMap_eq, map_rename_sigmaMk_submatrix_mvPolynomialX]
   simp only [id_eq]
 
-/-- The single-place image under `rename (Sigma.mk τ)` of {lean}`mvPolynomialMinor R r c` equals the
-determinant of the square product
+/-- The single-place image under {lean}`rename (R := R) (Sigma.mk (β := fun τ ↦ m τ × n τ) τ)` of
+{lean}`mvPolynomialMinor R r c` equals the determinant of the square product
 {lean}`((1 : Matrix (m τ) (m τ) R).submatrix r id).map C * Matrix.of (fun (i : m τ) (l : k) ↦ (X ⟨τ, i, c l⟩ : MvPolynomial (Σ τ, m τ × n τ) R))`
 in the multi-place polynomial ring. -/
 theorem rename_sigmaMk_mvPolynomialMinor {R Φ : Type*} [CommRing R] {m n : Φ → Type*}

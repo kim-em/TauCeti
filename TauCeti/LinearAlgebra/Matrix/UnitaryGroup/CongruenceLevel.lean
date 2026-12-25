@@ -11,41 +11,51 @@ public import TauCeti.RingTheory.Hilbert90.TameLevel
 public import TauCeti.RingTheory.ProfiniteRing
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.RingTheory.Hilbert90.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split cocycles at a principal congruence level
 
-Let `O` be a profinite commutative ring with involution (`TauCeti.IsProfiniteRing O`), `R` an
-`O`-algebra with compatible involution such that `ι = algebraMap O R` is injective. Let
-`σ : R →+* R` commute with `star`, and let `τ : O →+* O` satisfy `ι ∘ τ = σ ∘ ι` (so `τ` commutes
-with `star` too), have an element `e` of trace `∑ i < p, τ ^ i e = 1`, fix some `c` with
-`c - star c` a unit, and be tame (`TauCeti.TameHilbert90.IsTameAtLevel`) at a `star`-fixed level
-`m`. Let
-`u, v` satisfy `ι m * v = ι u`, `ι u * v = v` and `u * m = m`, so that `ι u` is an idempotent
-(`IsIdempotentElem.of_mul_eq_of_mul_eq`), and let `L` be the group of unitary `g` over `R` such
-that `v • (g - 1)` has entries in `O`.
+Let $`O` be a profinite commutative ring with involution ({name}`TauCeti.IsProfiniteRing` of $`O`),
+$`R` an $`O`-algebra with compatible involution such that $`\iota`, the map {name}`algebraMap` from
+$`O` to $`R`, is injective. Let $`\sigma`, a ring endomorphism of $`R`, commute with {name}`star`,
+and let $`\tau`, a ring endomorphism of $`O`, satisfy $`\iota \circ \tau = \sigma \circ \iota` (so
+$`\tau` commutes with {name}`star` too), have an element $`e` of trace
+$`\sum_{i < p} \tau^i(e) = 1`, fix some $`c` with $`c - \operatorname{star}(c)` a unit, and be tame
+({name}`TauCeti.TameHilbert90.IsTameAtLevel`) at a {name}`star`-fixed level $`m`. Let $`u, v`
+satisfy $`\iota(m) \cdot v = \iota(u)`, $`\iota(u) \cdot v = v` and $`u \cdot m = m`, so that
+$`\iota u` is an idempotent ({name}`IsIdempotentElem.of_mul_eq_of_mul_eq`), and let $`L` be the
+group of unitary $`g` over $`R` such that $`v \cdot (g - 1)` has entries in $`O`.
 
-For `s ∈ L`, the matrix `1 + m • Y`, where `ι Y = v • (s - 1)`, is a unitary lift over `O` of the
-cut of `s` at `ι u`. If `s` has twisted norm `1`, so does this lift, and Hilbert 90 at the level `m`
-(`IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`, in
-`TauCeti.TameHilbert90`) splits it by a unitary `1 + m • W`, whose image in `R` lies in `L` and
-splits `s` on the support of `ι u`.
+For $`s \in L`, the matrix $`1 + m \cdot Y`, where $`\iota Y = v \cdot (s - 1)`, is a unitary lift
+over $`O` of the cut of $`s` at $`\iota u`. If $`s` has twisted norm $`1`, so does this lift, and
+Hilbert 90 at the level $`m`
+({name (full := TauCeti.TameHilbert90.IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing)}`IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`,
+in the namespace of {name}`TauCeti.TameHilbert90.IsTameAtLevel`) splits it by a unitary
+$`1 + m \cdot W`, whose image in $`R` lies in $`L` and splits $`s` on the support of $`\iota u`.
 
 ## Main results
 
-* `Matrix.twistedCocycleSplitsOn_unitaryCuts_of_congruence`: the cocycles of `L` for the entrywise
-  action of `σ` split on the support of `ι u`
-  (`MonoidHom.TwistedCocycleSplitsOn (Matrix.unitaryCuts hu) (Matrix.unitaryMap σ hσ) p {true} L`).
+* {forward}`Matrix.twistedCocycleSplitsOn_unitaryCuts_of_congruence`: the cocycles of $`L` for the
+  entrywise action of $`\sigma` split on the support of $`\iota u`
+  ({name}`MonoidHom.TwistedCocycleSplitsOn` applied to {name}`Matrix.unitaryCuts` hu,
+  {name}`Matrix.unitaryMap` σ hσ, p, $`\{\mathrm{true}\}` and L).
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean`, declaration
-`New.cocyclesSplit_and_isMatchingPair_of_congruence` (its first conclusion). Here `ι` need only be
-injective rather than `O` integrally closed in `R`; `u * M = m` is replaced by `u * m = m`; the
-tameness `IsTameAtLevel τ p 0` is replaced by the trace-one element `e`; the `σ`-stability of `L`
-and the commutation of `τ` with `star` (which follows from that of `σ`) are not assumed.
+[grh/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean][CongruenceLevelMatching],
+declaration the source's theorem on split cocycles and matching pairs at a congruence level (its
+first conclusion). Here $`\iota` need only be injective rather than $`O` integrally closed in $`R`;
+$`u \cdot M = m` is replaced by $`u \cdot m = m`; the tameness
+{name (full := TauCeti.TameHilbert90.IsTameAtLevel)}`IsTameAtLevel` for τ and p at level 0 is
+replaced by the trace-one element $`e`; the $`\sigma`-stability of $`L` and the commutation of
+$`\tau` with {name}`star` (which follows from that of $`\sigma`) are not assumed.
+
+[CongruenceLevelMatching]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean
 -/
 
 public section
@@ -57,12 +67,15 @@ namespace Matrix
 variable {O R n : Type*} [CommRing O] [StarRing O] [CommRing R]
   [StarRing R] [Algebra O R] [StarModule O R] [Fintype n] [DecidableEq n]
 
-/-- The lift in `Matrix.twistedCocycleSplitsOn_unitaryCuts_of_congruence`. Let `O` be profinite,
-`ι = algebraMap O R` injective with `ι ∘ τ = σ ∘ ι`, and `τ` tame at the `star`-fixed level `m`,
-with an element of trace `1` and fixing some `c` with `c - star c` a unit. Let
-`ι m * v = ι u`, `ι u * v = v`, `star v = v` and `σ (ι u) = ι u`. If `s` is unitary of twisted
-norm `1` with `ι Y = v • (s - 1)`, then some unitary `t = 1 + ι m • ι W` over `R`, with `W` over
-`O`, satisfies `cut s * σ t = t`, the cut being taken at `ι u`. -/
+/-- The lift in {forward}`Matrix.twistedCocycleSplitsOn_unitaryCuts_of_congruence`. Let {lean}`O` be
+profinite, $`\iota`, the map {name}`algebraMap` from $`O` to $`R`, injective with
+$`\iota \circ \tau = \sigma \circ \iota`, and {lean}`τ` tame at the {name}`star`-fixed level
+{lean}`m`, with an element of trace $`1` and fixing some {lean}`c` with {lean}`c - star c` a unit.
+Let $`\iota(m) \cdot v = \iota(u)`, $`\iota(u) \cdot v = v`, {lean}`star v = v` and
+$`\sigma(\iota(u)) = \iota(u)`. If {lean}`s` is unitary of twisted norm $`1` with
+$`\iota Y = v \cdot (s - 1)`, then some unitary $`t = 1 + \iota m \cdot \iota W` over {lean}`R`,
+with $`W` over {lean}`O`, satisfies $`\operatorname{cut}(s) \cdot \sigma(t) = t`, the cut being
+taken at $`\iota u`. -/
 private theorem exists_unitary_cut_mul_map_eq [IsProfiniteRing O]
     (h_inj : Function.Injective (algebraMap O R)) {τ : O →+* O} {p : ℕ} {m e c u : O}
     (h_tame : IsTameAtLevel τ p m) (he : ∑ i ∈ Finset.range p, (τ ^ i) e = 1) (hc : τ c = c)
@@ -123,13 +136,15 @@ private theorem exists_unitary_cut_mul_map_eq [IsProfiniteRing O]
   simpa only [U, unitaryCuts_true_apply, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
     RingHom.mapMatrix_apply] using h
 
-/-- **Split cocycles at a congruence level.** Let `O` be profinite (`TauCeti.IsProfiniteRing O`)
-and let `τ` be tame at the `star`-fixed level `m`, with
-an element of trace `1` and fixing some `c` with `c - star c` a unit, and let the injective
-`ι = algebraMap O R` carry `τ` to `σ`, which commutes with `star`. Let `ι m * v = ι u`,
-`ι u * v = v` and `u * m = m`, and let `L` be the group of unitary `g` such that `v • (g - 1)`
-has entries in `O`. Then the cocycles of `L` for the entrywise action of `σ` split on the support
-of the idempotent `ι u` (see `Matrix.twistedCocycleSplitsOn_unitaryCuts_iff`). -/
+/-- *Split cocycles at a congruence level.* Let {lean}`O` be profinite
+({lean}`TauCeti.IsProfiniteRing O`) and let {lean}`τ` be tame at the {name}`star`-fixed level
+{lean}`m`, with an element of trace $`1` and fixing some {lean}`c` with {lean}`c - star c` a unit,
+and let the injective $`\iota`, the map {name}`algebraMap` from $`O` to $`R`, carry {lean}`τ` to
+{lean}`σ`, which commutes with {name}`star`. Let $`\iota(m) \cdot v = \iota(u)`,
+$`\iota(u) \cdot v = v` and $`u \cdot m = m`, and let {lean}`L` be the group of unitary $`g` such
+that $`v \cdot (g - 1)` has entries in {lean}`O`. Then the cocycles of {lean}`L` for the entrywise
+action of {lean}`σ` split on the support of the idempotent $`\iota u` (see
+{name}`Matrix.twistedCocycleSplitsOn_unitaryCuts_iff`). -/
 theorem twistedCocycleSplitsOn_unitaryCuts_of_congruence [IsProfiniteRing O]
     (h_inj : Function.Injective (algebraMap O R)) {τ : O →+* O} {p : ℕ} {m e c u : O}
     (h_tame : IsTameAtLevel τ p m) (he : ∑ i ∈ Finset.range p, (τ ^ i) e = 1) (hc : τ c = c)

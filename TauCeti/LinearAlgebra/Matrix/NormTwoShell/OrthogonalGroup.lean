@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Group.Action.End
 import Mathlib.Data.Fintype.Perm
 import TauCeti.LinearAlgebra.Span.GroupAction
 
+set_option doc.verso true
+
 /-!
 # The orthogonal action on an integral norm-two shell
 

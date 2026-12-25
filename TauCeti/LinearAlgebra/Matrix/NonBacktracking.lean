@@ -13,78 +13,92 @@ import TauCeti.Combinatorics.TraceWord.Bipartite.Open
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Trace.Pow
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-backtracking walk matrices
 
-For a square matrix `H` over a semiring, read as edge weights of a directed graph on the index
-type, `Matrix.nonbacktrackingPow H k` sums the weights `∏ₜ H (w t) (w (t + 1))` of the walks
-`w` of length `k` that never step straight back, `w (t + 2) ≠ w t`. Without this condition the sum
-would be `H ^ k`. For the Hermitian dilation of a rectangular matrix `Y`, the row block of the
-non-backtracking walk matrix of length `2 * l` is the matrix `T(l)` of Bai and Yin, whose norm
-bounds control the spectrum of `Y * Yᴴ` around `1 + c` when the columns have squared norms
-near `c`.
+For a square matrix $`H` over a semiring, read as edge weights of a directed graph on the index
+type, {forward}`Matrix.nonbacktrackingPow` of $`H` and $`k` sums the weights
+$`\prod_t H(w(t), w(t + 1))` of the walks $`w` of length $`k` that never step straight back,
+$`w (t + 2) \ne w t`. Without this condition the sum would be $`H^k`. For the Hermitian dilation of
+a rectangular matrix $`Y`, the row block of the non-backtracking walk matrix of length $`2 \cdot l`
+is the matrix $`T(l)` of Bai and Yin, whose norm bounds control the spectrum of $`Y \cdot Y^H`
+around $`1 + c` when the columns have squared norms near $`c`.
 
-Walk matrices of this kind satisfy a three-term recursion. A walk of length `k + 2` is a walk of
-length `k + 1` with one more step in front, except that the new step must not be undone by the
-next one. The correction subtracts the walks that step forward and straight back. A second
-correction returns the walks that step forward, back and forward again along the same edge, which
-the first correction removed twice. To keep the recursion closed, `Matrix.nonbacktrackingMul G H k`
-weighs the first step by a second matrix `G` and continues with a non-backtracking walk of `H`
-of length `k` that does not undo it.
+Walk matrices of this kind satisfy a three-term recursion. A walk of length $`k + 2` is a walk of
+length $`k + 1` with one more step in front, except that the new step must not be undone by the next
+one. The correction subtracts the walks that step forward and straight back. A second correction
+returns the walks that step forward, back and forward again along the same edge, which the first
+correction removed twice. To keep the recursion closed, {forward}`Matrix.nonbacktrackingMul` of
+$`G`, $`H` and $`k` weighs the first step by a second matrix $`G` and continues with a
+non-backtracking walk of $`H` of length $`k` that does not undo it.
 
 ## Main definitions
 
-* `Matrix.nonbacktrackingPow H k`: the non-backtracking walk matrix of length `k`.
-* `Matrix.nonbacktrackingMul G H k`: a step weighted by `G` followed by a non-backtracking walk of
-  `H` of length `k` that does not step back.
-* `Matrix.nonbacktrackingCorrection H k`: the correction term of the non-backtracking recursion.
+* {forward}`Matrix.nonbacktrackingPow` of $`H` and $`k`: the non-backtracking walk matrix of length
+  $`k`.
+* {forward}`Matrix.nonbacktrackingMul` of $`G`, $`H` and $`k`: a step weighted by $`G` followed by a
+  non-backtracking walk of $`H` of length $`k` that does not step back.
+* {forward}`Matrix.nonbacktrackingCorrection` of $`H` and $`k`: the correction term of the
+  non-backtracking recursion.
 
 ## Main results
 
-* `Matrix.nonbacktrackingPow_apply` and `Matrix.nonbacktrackingMul_apply`: the entries of
-  `nonbacktrackingPow H k` and `nonbacktrackingMul G H k` are sums over non-backtracking walks.
-* `Matrix.nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply`: for a block matrix with zero
+* {forward}`Matrix.nonbacktrackingPow_apply` and {forward}`Matrix.nonbacktrackingMul_apply`: the
+  entries of $`\operatorname{nonbacktrackingPow}(H, k)` and
+  $`\operatorname{nonbacktrackingMul}(G, H, k)` are sums over non-backtracking walks.
+* {forward}`Matrix.nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply`: for a block matrix with zero
   diagonal blocks, such as the Hermitian dilation of a rectangular matrix, only the walks
   alternating between the two blocks of indices contribute.
-* `Matrix.toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_two_mul_apply`: entry `(a, a')`
-  of the row block of the walk matrix of even length `2 * l` of `fromBlocks 0 B C 0` sums over a
-  row word `u : Fin (l + 1) → m` starting at `u 0 = a` and ending at `u l = a'` and a column word
-  `v : Fin l → n`, consecutive rows and consecutive columns being distinct, the products
-  `∏ₜ B (u t) (v t) * C (v t) (u (t + 1))`. The walks summed are the open bipartite words
-  `TauCeti.openBipartiteWord u v`. For the Hermitian dilation of a rectangular matrix these are the
-  entries of the matrices `T(l)` of Bai and Yin.
-* `Matrix.trace_pow_toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂`: the trace of the
-  `r`-th power of that row block for `l = k + 1` sums over closed row and column words of length
-  `r * (k + 1)` that change at every step, except the columns at the joins of the `r` blocks. These
-  are the trace moments of the matrices `T(k + 1)`.
-* `Matrix.nonbacktrackingMul_add_two`: writing `B k` for `nonbacktrackingPow H k` and `G ⋆ B k`
-  for `nonbacktrackingMul G H k`, the recursion
-  `G ⋆ B (k + 2) = G * B (k + 2) - D_G * B (k + 1) + G' ⋆ B k`, where
-  `D_G = diagonal (G * H).diag` carries the weights `∑ w, G i w * H w i` of the steps going back
-  and forth, and `G'` reweighs the first step by `H w i * H i w`.
-* `Matrix.nonbacktrackingPow_add_three`: its case `G = H`, the non-backtracking recursion
-  `B (k + 3) = H * B (k + 2) - D * B (k + 1) + H' ⋆ B k` with `D = diagonal (H * H).diag`.
-* `Matrix.nonbacktrackingPow_add_two`: the recursion `B (k + 2) = H * B (k + 1) - D * B k + E k`
-  for all `k`, with the correction `E k = nonbacktrackingCorrection H k`.
-* `Matrix.map_nonbacktrackingPow`: entrywise ring homomorphisms commute with the walk matrices.
-* `Matrix.transpose_nonbacktrackingPow` and `Matrix.conjTranspose_nonbacktrackingPow`: reversing
-  the walks gives `(nonbacktrackingPow H k)ᵀ = nonbacktrackingPow Hᵀ k` over a commutative semiring,
-  and its conjugate form, so the walk matrices of a Hermitian matrix are Hermitian
-  (`Matrix.isHermitian_nonbacktrackingPow`). In particular the matrices `T(l)` of Bai and Yin are
-  Hermitian, which lets trace moments bound their operator norms.
+* {forward}`Matrix.toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_two_mul_apply`: entry
+  $`(a, a')` of the row block of the walk matrix of even length $`2 \cdot l` of
+  $`\operatorname{fromBlocks}(0, B, C, 0)` sums over a row word
+  $`u : \operatorname{Fin}(l + 1) \to m` starting at $`u(0) = a` and ending at $`u(l) = a'` and a
+  column word $`v : \operatorname{Fin}(l) \to n`, consecutive rows and consecutive columns being
+  distinct, the products $`\prod_t B(u(t), v(t)) \cdot C(v(t), u(t + 1))`. The walks summed are the
+  open bipartite words {forward_lean}`TauCeti.openBipartiteWord u v`. For the Hermitian dilation of
+  a rectangular matrix these are the entries of the matrices $`T(l)` of Bai and Yin.
+* {forward}`Matrix.trace_pow_toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂`: the trace of
+  the $`r`-th power of that row block for $`l = k + 1` sums over closed row and column words of
+  length $`r \cdot (k + 1)` that change at every step, except the columns at the joins of the $`r`
+  blocks. These are the trace moments of the matrices $`T(k + 1)`.
+* {forward}`Matrix.nonbacktrackingMul_add_two`: writing $`B(k)` for
+  $`\operatorname{nonbacktrackingPow}(H, k)` and $`G \star B(k)` for
+  $`\operatorname{nonbacktrackingMul}(G, H, k)`, the recursion
+  $`G \star B(k + 2) = G \cdot B(k + 2) - D_G \cdot B(k + 1) + G' \star B(k)`, where
+  $`D_G = \operatorname{diagonal}(\operatorname{diag}(G \cdot H))` carries the weights
+  $`\sum_w G(i, w) \cdot H(w, i)` of the steps going back and forth, and $`G'` reweighs the first
+  step by $`H(w, i) \cdot H(i, w)`.
+* {forward}`Matrix.nonbacktrackingPow_add_three`: its case $`G = H`, the non-backtracking recursion
+  $`B(k + 3) = H \cdot B(k + 2) - D \cdot B(k + 1) + H' \star B(k)` with
+  $`D = \operatorname{diagonal}(\operatorname{diag}(H \cdot H))`.
+* {forward}`Matrix.nonbacktrackingPow_add_two`: the recursion
+  $`B(k + 2) = H \cdot B(k + 1) - D \cdot B(k) + E(k)` for all $`k`, with the correction
+  $`E(k) = \operatorname{nonbacktrackingCorrection}(H, k)`.
+* {forward}`Matrix.map_nonbacktrackingPow`: entrywise ring homomorphisms commute with the walk
+  matrices.
+* {forward}`Matrix.transpose_nonbacktrackingPow` and
+  {forward}`Matrix.conjTranspose_nonbacktrackingPow`: reversing the walks gives
+  $`(\operatorname{nonbacktrackingPow}(H, k))^T = \operatorname{nonbacktrackingPow}(H^T, k)` over a
+  commutative semiring, and its conjugate form, so the walk matrices of a Hermitian matrix are
+  Hermitian ({forward}`Matrix.isHermitian_nonbacktrackingPow`). In particular the matrices $`T(l)`
+  of Bai and Yin are Hermitian, which lets trace moments bound their operator norms.
 
 ## References
 
 * Z. D. Bai and Y. Q. Yin, *Limit of the smallest eigenvalue of a large dimensional sample
   covariance matrix*, Ann. Probab. 21 (1993), 1275–1294.
-* N. Alon, I. Benjamini, E. Lubetzky and S. Sodin, *Non-backtracking random walks mix faster*,
+* N. Alon, I. Benjamini, E. Lubetzky and S. Sodin, _Non-backtracking random walks mix faster_,
   Commun. Contemp. Math. 9 (2007), 585–603.
-* The restriction of the walk sums of `fromBlocks 0 B C 0` to alternating walks follows the closed
-  Tau Ceti pull request [#45943](https://github.com/TauCetiProject/TauCeti/pull/45943). Its parity
-  lemma for nonzero-weight walks and its walk sum for the row block are the antecedents of
-  `Matrix.isLeft_eq_iff_even_of_fromBlocks_zero₁₁_zero₂₂_ne_zero` and
-  `Matrix.nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply`.
+* The restriction of the walk sums of $`\operatorname{fromBlocks}(0, B, C, 0)` to alternating walks
+  follows the closed Tau Ceti pull request
+  [#45943](https://github.com/TauCetiProject/TauCeti/pull/45943). Its parity lemma for
+  nonzero-weight walks and its walk sum for the row block are the antecedents of
+  {name}`Matrix.isLeft_eq_iff_even_of_fromBlocks_zero₁₁_zero₂₂_ne_zero` and
+  {forward}`Matrix.nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply`.
 -/
 
 public section
@@ -99,31 +113,33 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The weights of the non-backtracking walks of length `k` whose first step does not go to `f`.
-The recursion prepends a step from `i` to `w ≠ f`, and forbids the next step to return to `i`. -/
+/-- The weights of the non-backtracking walks of length $`k` whose first step does not go to $`f`.
+The recursion prepends a step from $`i` to $`w \ne f`, and forbids the next step to return to $`i`.
+-/
 private def nonbacktrackingAux (H : Matrix ι ι R) : ℕ → Option ι → Matrix ι ι R
   | 0, _ => 1
   | k + 1, f => of fun i j ↦ ∑ w with some w ≠ f, H i w * nonbacktrackingAux H k (some i) w j
 
-/-- **The non-backtracking walk matrix of length `k`.** Its entry `(i, j)` is the sum of the
-weights `∏ₜ H (w t) (w (t + 1))` of the walks `w` of length `k` from `i` to `j` that never step
-straight back, `w (t + 2) ≠ w t` (`Matrix.nonbacktrackingPow_apply`). -/
+/-- *The non-backtracking walk matrix of length {lean}`k`.* Its entry $`(i, j)` is the sum of the
+weights $`\prod_t H(w(t), w(t + 1))` of the walks $`w` of length {lean}`k` from $`i` to $`j` that
+never step straight back, $`w (t + 2) \ne w t` ({forward}`Matrix.nonbacktrackingPow_apply`). -/
 def nonbacktrackingPow (H : Matrix ι ι R) (k : ℕ) : Matrix ι ι R :=
   nonbacktrackingAux H k none
 
-/-- A step weighted by `G` followed by a non-backtracking walk of `H` of length `k` that does not
-step back. Its entry `(i, j)` sums `G i w` times the weight of each non-backtracking walk of `H` of
-length `k` from `w` to `j` whose first step does not return to `i`. For `G = H` this is the
-non-backtracking walk matrix of length `k + 1` (`Matrix.nonbacktrackingPow_succ`). -/
+/-- A step weighted by {lean}`G` followed by a non-backtracking walk of {lean}`H` of length
+{lean}`k` that does not step back. Its entry $`(i, j)` sums $`G(i, w)` times the weight of each
+non-backtracking walk of {lean}`H` of length {lean}`k` from $`w` to $`j` whose first step does not
+return to $`i`. For $`G = H` this is the non-backtracking walk matrix of length $`k + 1`
+({forward}`Matrix.nonbacktrackingPow_succ`). -/
 def nonbacktrackingMul (G H : Matrix ι ι R) (k : ℕ) : Matrix ι ι R :=
   of fun i j ↦ ∑ w, G i w * nonbacktrackingAux H k (some i) w j
 
-/-- The only walk of length zero from `i` ends at `i`. -/
+/-- The only walk of length zero from $`i` ends at $`i`. -/
 @[simp]
 theorem nonbacktrackingPow_zero (H : Matrix ι ι R) : nonbacktrackingPow H 0 = 1 := (rfl)
 
-/-- A non-backtracking walk of length `k + 1` is a first step followed by a non-backtracking walk of
-length `k` that does not step back. -/
+/-- A non-backtracking walk of length $`k + 1` is a first step followed by a non-backtracking walk
+of length {lean}`k` that does not step back. -/
 theorem nonbacktrackingPow_succ (H : Matrix ι ι R) (k : ℕ) :
     nonbacktrackingPow H (k + 1) = nonbacktrackingMul H H k := by
   ext i j
@@ -140,10 +156,10 @@ theorem nonbacktrackingMul_zero (G H : Matrix ι ι R) : nonbacktrackingMul G H 
 theorem nonbacktrackingPow_one (H : Matrix ι ι R) : nonbacktrackingPow H 1 = H := by
   rw [nonbacktrackingPow_succ, nonbacktrackingMul_zero]
 
-/-- **The correction of the non-backtracking recursion** `Matrix.nonbacktrackingPow_add_two`. It
-vanishes for `k = 0`. For `k + 1` it is a step from `i` to `w` weighted by
-`H i w * (H w i * H i w)`, for the walks that traverse the edge between `i` and `w` three times in a
-row, followed by a non-backtracking walk of length `k` that does not step back. -/
+/-- *The correction of the non-backtracking recursion* {forward}`Matrix.nonbacktrackingPow_add_two`.
+It vanishes for $`k = 0`. For $`k + 1` it is a step from $`i` to $`w` weighted by
+$`H(i, w) \cdot (H(w, i) \cdot H(i, w))`, for the walks that traverse the edge between $`i` and $`w`
+three times in a row, followed by a non-backtracking walk of length $`k` that does not step back. -/
 def nonbacktrackingCorrection (H : Matrix ι ι R) : ℕ → Matrix ι ι R
   | 0 => 0
   | k + 1 => nonbacktrackingMul (of fun i w ↦ H i w * (H w i * H i w)) H k
@@ -153,7 +169,7 @@ def nonbacktrackingCorrection (H : Matrix ι ι R) : ℕ → Matrix ι ι R
 theorem nonbacktrackingCorrection_zero (H : Matrix ι ι R) : nonbacktrackingCorrection H 0 = 0 :=
   (rfl)
 
-/-- The correction of the recursion for the walks of length `k + 3` is the weight of the walks
+/-- The correction of the recursion for the walks of length $`k + 3` is the weight of the walks
 traversing their first edge three times. -/
 theorem nonbacktrackingCorrection_succ (H : Matrix ι ι R) (k : ℕ) :
     nonbacktrackingCorrection H (k + 1) =
@@ -164,7 +180,7 @@ section Map
 
 variable {S : Type*} [Semiring S]
 
-/-- The weights of the walks whose first step avoids `o` are carried along a ring
+/-- The weights of the walks whose first step avoids {lean}`o` are carried along a ring
 homomorphism. -/
 private theorem nonbacktrackingAux_map (f : R →+* S) (H : Matrix ι ι R) (k : ℕ) (o : Option ι)
     (i j : ι) : nonbacktrackingAux (H.map f) k o i j = f (nonbacktrackingAux H k o i j) := by
@@ -209,7 +225,8 @@ section Ring
 
 variable [Ring R]
 
-/-- Forbidding the first step to go to `f` removes the walks that start with the step to `f`. -/
+/-- Forbidding the first step to go to {lean}`f` removes the walks that start with the step to
+{lean}`f`. -/
 private theorem nonbacktrackingAux_succ_some (H : Matrix ι ι R) (k : ℕ) (f w j : ι) :
     nonbacktrackingAux H (k + 1) (some f) w j =
       nonbacktrackingPow H (k + 1) w j - H w f * nonbacktrackingAux H k (some w) f j := by
@@ -217,9 +234,9 @@ private theorem nonbacktrackingAux_succ_some (H : Matrix ι ι R) (k : ℕ) (f w
     reduceCtorEq, not_false_eq_true, filter_true]
   rw [filter_ne', sum_erase_eq_sub (mem_univ f)]
 
-/-- **The recursion for a weighted first step.** The non-backtracking walks of length `k + 2`
-after a step weighted by `G` are all the walks after that step, minus those stepping straight
-back, which carry the weight `D_G i = ∑ w, G i w * H w i`, plus those stepping back and then
+/-- *The recursion for a weighted first step.* The non-backtracking walks of length $`k + 2` after a
+step weighted by {lean}`G` are all the walks after that step, minus those stepping straight back,
+which carry the weight $`D_G(i) = \sum_w G(i, w) \cdot H(w, i)`, plus those stepping back and then
 forward along the same edge again, which were subtracted twice. -/
 theorem nonbacktrackingMul_add_two (G H : Matrix ι ι R) (k : ℕ) :
     nonbacktrackingMul G H (k + 2) =
@@ -232,7 +249,7 @@ theorem nonbacktrackingMul_add_two (G H : Matrix ι ι R) (k : ℕ) :
     sum_mul, mul_assoc, (rfl : k + 1 + 1 = k + 2)]
   abel
 
-/-- The step weighted by `G` followed by a walk of length one that does not step back. -/
+/-- The step weighted by {lean}`G` followed by a walk of length one that does not step back. -/
 theorem nonbacktrackingMul_one (G H : Matrix ι ι R) :
     nonbacktrackingMul G H 1 = G * H - diagonal (G * H).diag := by
   ext i j
@@ -243,13 +260,13 @@ theorem nonbacktrackingMul_one (G H : Matrix ι ι R) :
     mul_one, mul_zero]
   split_ifs <;> simp
 
-/-- The non-backtracking walk matrix of length two is `H * H` minus the steps forward and straight
-back, that is, `H * H` with its diagonal removed. -/
+/-- The non-backtracking walk matrix of length two is $`H \cdot H` minus the steps forward and
+straight back, that is, $`H \cdot H` with its diagonal removed. -/
 theorem nonbacktrackingPow_two (H : Matrix ι ι R) :
     nonbacktrackingPow H 2 = H * H - diagonal (H * H).diag := by
   rw [nonbacktrackingPow_succ, nonbacktrackingMul_one]
 
-/-- **The non-backtracking recursion.** The walks of length `k + 3` are the walks of length `k + 2`
+/-- *The non-backtracking recursion.* The walks of length $`k + 3` are the walks of length $`k + 2`
 with a step in front, minus those whose second step undoes the first, plus those that then traverse
 the same edge a third time. -/
 theorem nonbacktrackingPow_add_three (H : Matrix ι ι R) (k : ℕ) :
@@ -258,9 +275,10 @@ theorem nonbacktrackingPow_add_three (H : Matrix ι ι R) (k : ℕ) :
         nonbacktrackingMul (of fun i w ↦ H i w * (H w i * H i w)) H k := by
   rw [nonbacktrackingPow_succ, nonbacktrackingMul_add_two]
 
-/-- **The non-backtracking recursion with its correction.** For every `k`,
-`B (k + 2) = H * B (k + 1) - D * B k + E k`, where `D = diagonal (H * H).diag` and
-`E k = nonbacktrackingCorrection H k` vanishes for `k = 0`. -/
+/-- *The non-backtracking recursion with its correction.* For every {lean}`k`,
+$`B(k + 2) = H \cdot B(k + 1) - D \cdot B(k) + E(k)`, where
+$`D = \operatorname{diagonal}(\operatorname{diag}(H \cdot H))` and
+$`E(k) = \operatorname{nonbacktrackingCorrection}(H, k)` vanishes for $`k = 0`. -/
 theorem nonbacktrackingPow_add_two (H : Matrix ι ι R) (k : ℕ) :
     nonbacktrackingPow H (k + 2) =
       H * nonbacktrackingPow H (k + 1) - diagonal (H * H).diag * nonbacktrackingPow H k +
@@ -274,8 +292,8 @@ end Ring
 section Walks
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- A walk starting with a step to `v 0` from `i` never steps straight back exactly when `v` never
-does and its second vertex `v 1` differs from `i`. -/
+/-- A walk starting with a step to {lean}`v 0` from {lean}`i` never steps straight back exactly when
+{lean}`v` never does and its second vertex {lean}`v 1` differs from {lean}`i`. -/
 private theorem forall_cons_ne_iff {k : ℕ} (i : ι) (v : Fin (k + 1) → ι) :
     (∀ s t : Fin (k + 2), (s : ℕ) + 2 = t →
         (Fin.cons i v : Fin (k + 2) → ι) s ≠ (Fin.cons i v : Fin (k + 2) → ι) t) ↔
@@ -301,7 +319,7 @@ private theorem forall_cons_ne_iff {k : ℕ} (i : ι) (v : Fin (k + 1) → ι) :
 
 variable [CommSemiring R]
 
-/-- The walk sum behind `nonbacktrackingAux`, with the first step avoiding `f`. -/
+/-- The walk sum behind {name}`nonbacktrackingAux`, with the first step avoiding {lean}`f`. -/
 private theorem nonbacktrackingAux_apply (H : Matrix ι ι R) (k : ℕ) (f : Option ι) (i j : ι) :
     nonbacktrackingAux H k f i j =
       ∑ w : Fin (k + 1) → ι with w 0 = i ∧ w (Fin.last k) = j ∧
@@ -339,9 +357,9 @@ private theorem nonbacktrackingAux_apply (H : Matrix ι ι R) (k : ℕ) (f : Opt
       | succ t => simpa [(Fin.ext (by simpa using ht) : t = 0)] using h.1
     · simpa using h.2.2 1 (by simp)
 
-/-- **Non-backtracking walk sums.** Entry `(i, j)` of `nonbacktrackingPow H k` is the sum over the
-walks `w : Fin (k + 1) → ι` from `i` to `j` with `w s ≠ w t` whenever `t = s + 2` of the products
-`∏ₜ H (w t) (w (t + 1))`. -/
+/-- *Non-backtracking walk sums.* Entry $`(i, j)` of {lean}`nonbacktrackingPow H k` is the sum over
+the walks $`w : \operatorname{Fin}(k + 1) \to \iota` from {lean}`i` to {lean}`j` with $`w s \ne w t`
+whenever $`t = s + 2` of the products $`\prod_t H(w(t), w(t + 1))`. -/
 theorem nonbacktrackingPow_apply (H : Matrix ι ι R) (k : ℕ) (i j : ι) :
     nonbacktrackingPow H k i j =
       ∑ w : Fin (k + 1) → ι with w 0 = i ∧ w (Fin.last k) = j ∧
@@ -349,9 +367,10 @@ theorem nonbacktrackingPow_apply (H : Matrix ι ι R) (k : ℕ) (i j : ι) :
         ∏ t : Fin k, H (w t.castSucc) (w t.succ) := by
   simp [nonbacktrackingPow, nonbacktrackingAux_apply]
 
-/-- **Weighted non-backtracking walk sums.** Entry `(i, j)` of `nonbacktrackingMul G H k` is the sum
-over `w` of `G i w` times the sum over the non-backtracking walks `v : Fin (k + 1) → ι` from `w` to
-`j` whose first step does not return to `i` of the products `∏ₜ H (v t) (v (t + 1))`. -/
+/-- *Weighted non-backtracking walk sums.* Entry $`(i, j)` of {lean}`nonbacktrackingMul G H k` is
+the sum over $`w` of $`G(i, w)` times the sum over the non-backtracking walks
+$`v : \operatorname{Fin}(k + 1) \to \iota` from $`w` to {lean}`j` whose first step does not return
+to {lean}`i` of the products $`\prod_t H(v(t), v(t + 1))`. -/
 theorem nonbacktrackingMul_apply (G H : Matrix ι ι R) (k : ℕ) (i j : ι) :
     nonbacktrackingMul G H k i j =
       ∑ w, G i w * ∑ v : Fin (k + 1) → ι with v 0 = w ∧ v (Fin.last k) = j ∧
@@ -365,11 +384,12 @@ section Blocks
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
   (B : Matrix m n R) (C : Matrix n m R)
 
-/-- **Only alternating walks contribute.** For `H = fromBlocks 0 B C 0` on `m ⊕ n`, entry `(x, y)`
-of `nonbacktrackingPow H k` is the sum over the non-backtracking walks from `x` to `y` that are on
-the side of `x` exactly at even times, since every other walk takes a step of weight zero. For the
-Hermitian dilation of a rectangular matrix and a row `x = Sum.inl a`, these are the walks visiting
-rows at even times and columns at odd times. -/
+/-- *Only alternating walks contribute.* For $`H = \operatorname{fromBlocks}(0, B, C, 0)` on
+$`m \oplus n`, entry $`(x, y)` of $`\operatorname{nonbacktrackingPow}(H, k)` is the sum over the
+non-backtracking walks from {lean}`x` to {lean}`y` that are on the side of {lean}`x` exactly at even
+times, since every other walk takes a step of weight zero. For the Hermitian dilation of a
+rectangular matrix and a row {forward_lean}`x = Sum.inl a`, these are the walks visiting rows at
+even times and columns at odd times. -/
 theorem nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply (k : ℕ) (x y : m ⊕ n) :
     nonbacktrackingPow (fromBlocks 0 B C 0) k x y =
       ∑ w : Fin (k + 1) → m ⊕ n with w 0 = x ∧ w (Fin.last k) = y ∧
@@ -385,13 +405,14 @@ theorem nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_apply (k : ℕ) (x y
   exact isLeft_eq_iff_even_of_fromBlocks_zero₁₁_zero₂₂_ne_zero
     (fun t h ↦ hne (prod_eq_zero (mem_univ t) h)) t
 
-/-- **Row and column words.** For `H = fromBlocks 0 B C 0` on `m ⊕ n`, entry `(a, a')` of the row
-block of `nonbacktrackingPow H (2 * l)` is the sum over the row words `u : Fin (l + 1) → m` from `a`
-to `a'` and the column words `v : Fin l → n` of the products
-`∏ₜ B (u t) (v t) * C (v t) (u (t + 1))`, where consecutive rows are distinct and consecutive
-columns are distinct. These pairs are the non-backtracking walks
-`u 0, v 0, u 1, v 1, …, v (l - 1), u l` from `a` to `a'`, the open bipartite words
-`TauCeti.openBipartiteWord u v`, read off at even and odd times. -/
+/-- *Row and column words.* For $`H = \operatorname{fromBlocks}(0, B, C, 0)` on $`m \oplus n`, entry
+$`(a, a')` of the row block of $`\operatorname{nonbacktrackingPow}(H, 2 \cdot l)` is the sum over
+the row words $`u : \operatorname{Fin}(l + 1) \to m` from {lean}`a` to {lean}`a'` and the column
+words $`v : \operatorname{Fin}(l) \to n` of the products
+$`\prod_t B(u(t), v(t)) \cdot C(v(t), u(t + 1))`, where consecutive rows are distinct and
+consecutive columns are distinct. These pairs are the non-backtracking walks
+$`u 0, v 0, u 1, v 1, \ldots, v (l - 1), u l` from {lean}`a` to {lean}`a'`, the open bipartite words
+{forward_lean}`TauCeti.openBipartiteWord u v`, read off at even and odd times. -/
 theorem toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂_two_mul_apply (l : ℕ) (a a' : m) :
     (nonbacktrackingPow (fromBlocks 0 B C 0) (2 * l)).toBlocks₁₁ a a' =
       ∑ uv : (Fin (l + 1) → m) × (Fin l → n) with uv.1 0 = a ∧ uv.1 (Fin.last l) = a' ∧
@@ -429,14 +450,14 @@ section ClosedWords
 
 variable {α β : Type*} {r k : ℕ}
 
-/-- The closed row and column words read off `r` consecutive blocks of `k + 1` steps: position
-`i` of block `b` reads row `i` and column `i` of the `b`-th block. -/
+/-- The closed row and column words read off {lean}`r` consecutive blocks of $`k + 1` steps:
+position $`i` of block $`b` reads row $`i` and column $`i` of the $`b`-th block. -/
 private def concatBlocks (g : Fin r → (Fin (k + 2) → α) × (Fin (k + 1) → β)) :
     (Fin (r * (k + 1)) → α) × (Fin (r * (k + 1)) → β) :=
   (fun t ↦ (g (finProdFinEquiv.symm t).1).1 (finProdFinEquiv.symm t).2.castSucc,
     fun t ↦ (g (finProdFinEquiv.symm t).1).2 (finProdFinEquiv.symm t).2)
 
-/-- The `b`-th block of closed row and column words: its row word ends at the first row of the
+/-- The {lean}`b`-th block of closed row and column words: its row word ends at the first row of the
 cyclically next block. -/
 private def cutBlocks (uv : (Fin (r * (k + 1)) → α) × (Fin (r * (k + 1)) → β)) (b : Fin r) :
     (Fin (k + 2) → α) × (Fin (k + 1) → β) :=
@@ -473,8 +494,8 @@ private theorem snd_cutBlocks (uv : (Fin (r * (k + 1)) → α) × (Fin (r * (k +
     (cutBlocks uv b).2 i = uv.2 (finProdFinEquiv (b, i)) := by
   simp only [cutBlocks]
 
-/-- The row after position `i` of block `b` is row `i + 1` of that block: within the block by
-definition, and at the last position by the first row of the next block. -/
+/-- The row after position {lean}`i` of block {lean}`b` is row $`i + 1` of that block: within the
+block by definition, and at the last position by the first row of the next block. -/
 private theorem fst_cutBlocks_succ (uv : (Fin (r * (k + 1)) → α) × (Fin (r * (k + 1)) → β))
     (b : Fin r) (i : Fin (k + 1)) :
     (cutBlocks uv b).1 i.succ = uv.1 (finRotate _ (finProdFinEquiv (b, i))) := by
@@ -484,7 +505,7 @@ private theorem fst_cutBlocks_succ (uv : (Fin (r * (k + 1)) → α) × (Fin (r *
       fst_cutBlocks_castSucc]
 
 /-- When each block ends at the first row of the cyclically next block, the row after position
-`i` of block `b` in the concatenated closed word is row `i + 1` of that block. -/
+{lean}`i` of block {lean}`b` in the concatenated closed word is row $`i + 1` of that block. -/
 private theorem fst_concatBlocks_finRotate {g : Fin r → (Fin (k + 2) → α) × (Fin (k + 1) → β)}
     (hg : ∀ b, (g b).1 (Fin.last (k + 1)) = (g (finRotate r b)).1 0) (b : Fin r)
     (i : Fin (k + 1)) :
@@ -548,14 +569,15 @@ private theorem cutBlocks_ne {uv : (Fin (r * (k + 1)) → α) × (Fin (r * (k + 
 
 end ClosedWords
 
-/-- **Traces of powers of the row blocks as closed words.** For `H = fromBlocks 0 B C 0` on
-`m ⊕ n` and `r ≠ 0`, the trace of the `r`-th power of the row block of
-`nonbacktrackingPow H (2 * (k + 1))` is the sum over the closed row words `u` and column words `v`
-of length `r * (k + 1)`, read cyclically, of the products `∏ₜ B (u t) (v t) * C (v t) (u (t + 1))`.
-The words are joined from `r` blocks of `k + 1` steps. Consecutive rows are always distinct, and
-consecutive columns are distinct within each block, that is, except where position `t` is the last
-one of its block, `t.modNat = Fin.last k`. For the Hermitian dilation of a rectangular matrix
-these are the trace moments of the matrices `T(k + 1)` of Bai and Yin. -/
+/-- *Traces of powers of the row blocks as closed words.* For
+$`H = \operatorname{fromBlocks}(0, B, C, 0)` on $`m \oplus n` and $`r \ne 0`, the trace of the
+{lean}`r`-th power of the row block of $`\operatorname{nonbacktrackingPow}(H, 2 \cdot (k + 1))` is
+the sum over the closed row words $`u` and column words $`v` of length $`r \cdot (k + 1)`, read
+cyclically, of the products $`\prod_t B(u(t), v(t)) \cdot C(v(t), u(t + 1))`. The words are joined
+from {lean}`r` blocks of $`k + 1` steps. Consecutive rows are always distinct, and consecutive
+columns are distinct within each block, that is, except where position $`t` is the last one of its
+block, {name}`Fin.modNat` of $`t` equal to {lean}`Fin.last k`. For the Hermitian dilation of a
+rectangular matrix these are the trace moments of the matrices $`T(k + 1)` of Bai and Yin. -/
 theorem trace_pow_toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂ {r : ℕ} (hr : r ≠ 0)
     (k : ℕ) :
     ((nonbacktrackingPow (fromBlocks 0 B C 0) (2 * (k + 1))).toBlocks₁₁ ^ r).trace =
@@ -600,9 +622,9 @@ section Reversal
 
 variable [CommSemiring R]
 
-/-- **Reversed walks.** The transpose of the non-backtracking walk matrix of `H` is the
-non-backtracking walk matrix of `Hᵀ`: reversing a walk from `j` to `i` keeps it
-non-backtracking and turns each step weight `H a b` into `Hᵀ b a`. -/
+/-- *Reversed walks.* The transpose of the non-backtracking walk matrix of {lean}`H` is the
+non-backtracking walk matrix of $`H^T`: reversing a walk from $`j` to $`i` keeps it
+non-backtracking and turns each step weight $`H(a, b)` into $`H^T b a`. -/
 @[simp]
 theorem transpose_nonbacktrackingPow (H : Matrix ι ι R) (k : ℕ) :
     (nonbacktrackingPow H k)ᵀ = nonbacktrackingPow Hᵀ k := by
@@ -623,8 +645,8 @@ theorem transpose_nonbacktrackingPow (H : Matrix ι ι R) (k : ℕ) :
     Fin.rev_castSucc, hprod]
   exact if_congr (by tauto) rfl rfl
 
-/-- **Reversed walks with conjugate weights.** The conjugate transpose of the non-backtracking walk
-matrix of `H` is the non-backtracking walk matrix of `Hᴴ`. -/
+/-- *Reversed walks with conjugate weights.* The conjugate transpose of the non-backtracking walk
+matrix of {lean}`H` is the non-backtracking walk matrix of {lean}`Hᴴ`. -/
 @[simp]
 theorem conjTranspose_nonbacktrackingPow [StarRing R] (H : Matrix ι ι R) (k : ℕ) :
     (nonbacktrackingPow H k)ᴴ = nonbacktrackingPow Hᴴ k := by

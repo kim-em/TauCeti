@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of spectral radii of nonnegative matrices
@@ -16,47 +19,50 @@ import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
 The spectral radius is monotone under entrywise domination by a nonnegative real matrix, and
 strictly monotone below an irreducible one.
 
-* If `A` is a square matrix over a normed field `𝕜` and `B` a real square matrix with
-  `‖A i j‖ ≤ B i j` for all `i, j`, then the spectral radius of `A` over `𝕜` is at most that of
-  `B`. For an eigenvector `z` of `A` for `μ`, the vector of norms `‖z‖` satisfies
-  `‖μ‖ ‖z‖ ≤ B ‖z‖` entrywise, and the Collatz–Wielandt bound turns this into `‖μ‖ ≤ ρ(B)`.
-  More generally, the same holds when `B` only dominates the norms of a diagonal similarity
-  `D⁻¹ * A * D` with `D` positive, as `u = D⁻¹ ‖z‖` then satisfies `‖μ‖ u ≤ B u`.
-* If `B` is irreducible, `0 ≤ A ≤ B` entrywise and `A ≠ B`, then `ρ(A) < ρ(B)`. The weak
-  inequality is the previous comparison. If equality held, a nonnegative Perron eigenvector `x` of
-  `A` would satisfy `ρ(B) x = A x ≤ B x`, so by subinvariance it would be an eigenvector of `B` for
-  `ρ(B)`, hence strictly positive, and then `(B - A) x = 0` forces `A = B`.
+* If $`A` is a square matrix over a normed field $`\mathbb{k}` and $`B` a real square matrix with
+  $`\|A i j\| \le B i j` for all $`i, j`, then the spectral radius of $`A` over $`\mathbb{k}` is at
+  most that of $`B`. For an eigenvector $`z` of $`A` for $`\mu`, the vector of norms $`\|z\|`
+  satisfies $`\|\mu\| \|z\| \le B \|z\|` entrywise, and the Collatz–Wielandt bound turns this into
+  $`\|\mu\| \le \rho(B)`. More generally, the same holds when $`B` only dominates the norms of a
+  diagonal similarity $`D^{-1} \cdot A \cdot D` with $`D` positive, as $`u = D^{-1} \|z\|` then
+  satisfies $`\|\mu\| u \le B u`.
+* If $`B` is irreducible, $`0 \le A \le B` entrywise and $`A \ne B`, then $`\rho(A) < \rho(B)`. The
+  weak inequality is the previous comparison. If equality held, a nonnegative Perron eigenvector
+  $`x` of $`A` would satisfy $`\rho(B) x = A x \le B x`, so by subinvariance it would be an
+  eigenvector of $`B` for $`\rho(B)`, hence strictly positive, and then $`(B - A) x = 0` forces
+  $`A = B`.
 
 Irreducibility cannot be dropped from the strict comparison: the identity matrix of size two is
-reducible and dominates `diag(1, 0)`, with the same spectral radius `1`. Nor can the nonnegativity
-of `A`: the irreducible matrix `[[0, 1], [1, 0]]` dominates its negative, again with the same
-spectral radius `1`.
+reducible and dominates $`\operatorname{diag}(1, 0)`, with the same spectral radius $`1`. Nor can
+the nonnegativity of $`A`: the irreducible matrix $`[[0, 1], [1, 0]]` dominates its negative, again
+with the same spectral radius $`1`.
 
-In the general comparison, the left side is `spectralRadius 𝕜 A`, the spectral radius over `𝕜`,
-which only sees the eigenvalues of `A` lying in `𝕜`; the full spectral radius of a real matrix `A`
-is obtained with `𝕜 = ℂ` and `A.map (↑)`. Otherwise, spectral radii of real matrices (in particular
-of `B`) are taken over `ℂ`, as in the rest of the Perron–Frobenius theory.
-These comparisons drive the convergence theory of regular splittings `A = M - N` of a matrix and
+In the general comparison, the left side is $`\operatorname{spectralRadius}(\mathbb{k}, A)`, the
+spectral radius over $`\mathbb{k}`, which only sees the eigenvalues of $`A` lying in $`\mathbb{k}`;
+the full spectral radius of a real matrix $`A` is obtained with $`\mathbb{k} = \mathbb{C}` and the
+entrywise coercion of $`A` to a complex matrix. Otherwise, spectral radii of real matrices (in
+particular of $`B`) are taken over $`\mathbb{C}`, as in the rest of the Perron–Frobenius theory.
+These comparisons drive the convergence theory of regular splittings $`A = M - N` of a matrix and
 the Stein–Rosenberg theorem comparing the Jacobi and Gauss–Seidel iterations.
 
 ## Main results
 
-* `Matrix.spectralRadius_le_spectralRadius_of_norm_mul_le`: `ρ(A) ≤ ρ(B)` when
-  `‖A i j‖ * d j ≤ d i * B i j` for a vector `d` with positive entries, a comparison after the
-  diagonal similarity by `diagonal d`.
-* `Matrix.spectralRadius_le_spectralRadius_of_norm_le`: `ρ(A) ≤ ρ(B)` when `‖A i j‖ ≤ B i j`, with
-  `ρ(A)` the spectral radius over the base field of `A`.
-* `Matrix.spectralRadius_le_spectralRadius_of_nonneg_of_le`: `ρ(A) ≤ ρ(B)` for real matrices with
-  `0 ≤ A ≤ B` entrywise.
-* `Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne`: `ρ(A) < ρ(B)` for an irreducible `B`
-  and `0 ≤ A ≤ B` entrywise with `A ≠ B`.
+* {forward}`Matrix.spectralRadius_le_spectralRadius_of_norm_mul_le`: $`\rho(A) \le \rho(B)` when
+  $`\|A i j\| \cdot d j \le d i \cdot B i j` for a vector $`d` with positive entries, a comparison
+  after the diagonal similarity by $`\operatorname{diagonal}(d)`.
+* {forward}`Matrix.spectralRadius_le_spectralRadius_of_norm_le`: $`\rho(A) \le \rho(B)` when
+  $`\|A i j\| \le B i j`, with $`\rho(A)` the spectral radius over the base field of $`A`.
+* {forward}`Matrix.spectralRadius_le_spectralRadius_of_nonneg_of_le`: $`\rho(A) \le \rho(B)` for
+  real matrices with $`0 \le A \le B` entrywise.
+* {forward}`Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne`: $`\rho(A) < \rho(B)` for an
+  irreducible $`B` and $`0 \le A \le B` entrywise with $`A \ne B`.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM (2003), Theorem 1.28
-  (the comparison for real `0 ≤ A ≤ B`).
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
-  Section 8.1 (the comparison under `‖A i j‖ ≤ B i j`) and Section 8.4 (Wielandt's theorem, which
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM (2003), Theorem 1.28
+  (the comparison for real $`0 \le A \le B`).
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013), Section
+  8.1 (the comparison under $`\|A i j\| \le B i j`) and Section 8.4 (Wielandt's theorem, which
   contains the strict comparison below an irreducible matrix).
 -/
 
@@ -68,12 +74,13 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- **Weighted comparison of spectral radii.** Let `A` be a square matrix over a normed field `𝕜`,
-`B` a real square matrix and `d` a vector with positive entries such that
-`‖A i j‖ * d j ≤ d i * B i j` for all `i, j`, that is, `B` dominates entrywise the norms of
-`D⁻¹ * A * D` for `D = diagonal d`. Then the spectral radius of `A` over `𝕜` is at most that of `B`,
-viewed as a complex matrix. For an eigenvector `z` of `A` for `μ`, the weighted vector of norms
-`u i = ‖z i‖ / d i` satisfies `‖μ‖ u ≤ B u` entrywise. -/
+/-- *Weighted comparison of spectral radii.* Let {lean}`A` be a square matrix over a normed field
+{lean}`𝕜`, {lean}`B` a real square matrix and {lean}`d` a vector with positive entries such that
+$`\|A i j\| \cdot d j \le d i \cdot B i j` for all $`i, j`, that is, {lean}`B` dominates entrywise
+the norms of $`D^{-1} \cdot A \cdot D` for $`D = \operatorname{diagonal}(d)`. Then the spectral
+radius of {lean}`A` over {lean}`𝕜` is at most that of {lean}`B`, viewed as a complex matrix. For an
+eigenvector $`z` of {lean}`A` for $`\mu`, the weighted vector of norms $`u i = \|z i\| / d i`
+satisfies $`\|\mu\| u \le B u` entrywise. -/
 theorem spectralRadius_le_spectralRadius_of_norm_mul_le {𝕜 : Type*} [NormedField 𝕜]
     {A : Matrix n n 𝕜} {B : Matrix n n ℝ} {d : n → ℝ} (hd : ∀ i, 0 < d i)
     (h : ∀ i j, ‖A i j‖ * d j ≤ d i * B i j) :
@@ -106,28 +113,30 @@ theorem spectralRadius_le_spectralRadius_of_norm_mul_le {𝕜 : Type*} [NormedFi
   rw [← ofReal_norm]
   exact ofReal_le_spectralRadius_of_smul_le_mulVec hB hu hu0 hle
 
-/-- **Comparison of spectral radii.** If a real square matrix `B` dominates a square matrix `A`
-over a normed field `𝕜` entrywise, `‖A i j‖ ≤ B i j`, then the spectral radius of `A` over `𝕜` (the
-largest norm of an eigenvalue of `A` lying in `𝕜`) is at most that of `B`, viewed as a complex
-matrix. For a real matrix `A`, its full spectral radius is bounded by taking `𝕜 = ℂ` and
-`A.map (↑)`. -/
+/-- *Comparison of spectral radii.* If a real square matrix {lean}`B` dominates a square matrix
+{lean}`A` over a normed field {lean}`𝕜` entrywise, $`\|A i j\| \le B i j`, then the spectral radius
+of {lean}`A` over {lean}`𝕜` (the largest norm of an eigenvalue of {lean}`A` lying in {lean}`𝕜`) is
+at most that of {lean}`B`, viewed as a complex matrix. For a real matrix {lean}`A`, its full
+spectral radius is bounded by taking $`\mathbb{k} = \mathbb{C}` and the entrywise coercion of $`A`
+to a complex matrix. -/
 theorem spectralRadius_le_spectralRadius_of_norm_le {𝕜 : Type*} [NormedField 𝕜]
     {A : Matrix n n 𝕜} {B : Matrix n n ℝ} (h : ∀ i j, ‖A i j‖ ≤ B i j) :
     spectralRadius 𝕜 A ≤ spectralRadius ℂ (B.map (↑) : Matrix n n ℂ) :=
   spectralRadius_le_spectralRadius_of_norm_mul_le (d := 1) (fun _ => one_pos) fun i j => by
     simpa using h i j
 
-/-- **Monotonicity of the spectral radius.** If `0 ≤ A ≤ B` entrywise for real square matrices,
-then the spectral radius of `A` is at most that of `B`, both viewed as complex matrices. -/
+/-- *Monotonicity of the spectral radius.* If $`0 \le A \le B` entrywise for real square matrices,
+then the spectral radius of {lean}`A` is at most that of {lean}`B`, both viewed as complex matrices.
+-/
 theorem spectralRadius_le_spectralRadius_of_nonneg_of_le {A B : Matrix n n ℝ}
     (hA : ∀ i j, 0 ≤ A i j) (hAB : ∀ i j, A i j ≤ B i j) :
     spectralRadius ℂ (A.map (↑) : Matrix n n ℂ) ≤ spectralRadius ℂ (B.map (↑) : Matrix n n ℂ) :=
   spectralRadius_le_spectralRadius_of_norm_le fun i j => by
     simpa [Complex.norm_real, abs_of_nonneg (hA i j)] using hAB i j
 
-/-- **Strict comparison of spectral radii.** If `B` is an irreducible real square matrix and
-`0 ≤ A ≤ B` entrywise with `A ≠ B`, then the spectral radius of `A` is strictly smaller than that of
-`B`, both viewed as complex matrices. -/
+/-- *Strict comparison of spectral radii.* If {lean}`B` is an irreducible real square matrix and
+$`0 \le A \le B` entrywise with $`A \ne B`, then the spectral radius of {lean}`A` is strictly
+smaller than that of {lean}`B`, both viewed as complex matrices. -/
 theorem spectralRadius_lt_spectralRadius_of_le_of_ne {A B : Matrix n n ℝ} (hB : B.IsIrreducible)
     (hA : ∀ i j, 0 ≤ A i j) (hAB : ∀ i j, A i j ≤ B i j) (hne : A ≠ B) :
     spectralRadius ℂ (A.map (↑) : Matrix n n ℂ) < spectralRadius ℂ (B.map (↑) : Matrix n n ℂ) := by

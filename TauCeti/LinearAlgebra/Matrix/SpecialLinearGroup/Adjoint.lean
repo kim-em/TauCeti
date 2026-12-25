@@ -11,34 +11,44 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugation action of `SL₂` on trace-zero matrices
+# The conjugation action of $`\operatorname{SL}_2` on trace-zero matrices
 
-The group `SL₂(F)` acts by conjugation on the trace-zero `2 × 2` matrices `𝔰𝔩₂(F)`, the adjoint
-representation. Over a field in which `2 ≠ 0` this representation is irreducible: a nonzero
-subspace of trace-zero matrices stable under conjugation by `SL₂(F)` is all of `𝔰𝔩₂(F)`.
+The group $`\operatorname{SL}_2(F)` acts by conjugation on the trace-zero $`2 \times 2` matrices
+$`\mathfrak{sl}_2(F)`, the adjoint representation. Over a field in which $`2 \ne 0` this
+representation is irreducible: a nonzero subspace of trace-zero matrices stable under conjugation by
+$`\operatorname{SL}_2(F)` is all of $`\mathfrak{sl}_2(F)`.
 
-Conjugating a nonzero trace-zero matrix by the upper unipotent matrices `[[1, ±1], [0, 1]]` and
-subtracting produces a nonzero multiple of `E = [[0, 1], [0, 0]]`; this is where `2 ≠ 0` enters.
-Conjugating `E` by `[[0, 1], [-1, 0]]` and by `[[1, 0], [1, 1]]` then produces
-`F = [[0, 0], [1, 0]]` and `H = [[1, 0], [0, -1]]`, which together with `E` span `𝔰𝔩₂(F)`.
+Conjugating a nonzero trace-zero matrix by the upper unipotent matrices $`[[1, \pm1], [0, 1]]` and
+subtracting produces a nonzero multiple of $`E = [[0, 1], [0, 0]]`; this is where $`2 \ne 0` enters.
+Conjugating $`E` by $`[[0, 1], [-1, 0]]` and by $`[[1, 0], [1, 1]]` then produces
+$`F = [[0, 0], [1, 0]]` and $`H = [[1, 0], [0, -1]]`, which together with $`E` span
+$`\mathfrak{sl}_2(F)`.
 
-Over `𝔽_ℓ` this irreducibility drives Serre's lifting lemma for closed subgroups of `SL₂(ℤ_ℓ)`:
-the successive layers `Γ(ℓᵏ) / Γ(ℓᵏ⁺¹)` of a subgroup of `SL₂(ℤ_ℓ)` that surjects onto
-`SL₂(𝔽_ℓ)` are subspaces of `𝔰𝔩₂(𝔽_ℓ)` stable under `SL₂(𝔽_ℓ)`-conjugation. In characteristic
-`2` the statement fails, since the scalar matrices are then trace-zero and conjugation-invariant.
+Over $`\mathbb{F}_{\mathcal{l}}` this irreducibility drives Serre's lifting lemma for closed
+subgroups of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`: the successive layers
+$`\Gamma(\mathcal{l}^k) / \Gamma(\mathcal{l}^{k+1})` of a subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` that surjects onto
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` are subspaces of
+$`\mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})` stable under
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`-conjugation. In characteristic $`2` the statement
+fails, since the scalar matrices are then trace-zero and conjugation-invariant.
 
 ## Main results
 
-* `TauCeti.eq_ker_traceLinearMap_of_conj_mem`: over a field with `2 ≠ 0`, a nonzero subspace of
-  trace-zero `2 × 2` matrices stable under conjugation by `SL₂(F)` is the space of all trace-zero
-  matrices.
+* {forward}`TauCeti.eq_ker_traceLinearMap_of_conj_mem`: over a field with $`2 \ne 0`, a nonzero
+  subspace of trace-zero $`2 \times 2` matrices stable under conjugation by
+  $`\operatorname{SL}_2(F)` is the space of all trace-zero matrices.
 
 ## References
 
-* J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, IV-23, Lemma 3 (the
-  irreducibility of the adjoint representation of `SL₂(𝔽_ℓ)` for odd `ℓ`).
+* J.-P. Serre, _Abelian ℓ-adic representations and elliptic curves_, IV-23, Lemma 3 (the
+  irreducibility of the adjoint representation of $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`
+  for odd $`\mathcal{l}`).
 -/
 
 public section
@@ -51,7 +61,7 @@ open scoped MatrixGroups
 
 variable {F : Type*} [Field F]
 
-/-- Conjugating by a determinant-one matrix `M`, written with its adjugate as inverse, keeps a
+/-- Conjugating by a determinant-one matrix {lean}`M`, written with its adjugate as inverse, keeps a
 conjugation-stable subspace. -/
 private theorem mul_mul_adjugate_mem {V : Submodule F (Matrix (Fin 2) (Fin 2) F)}
     (hconj : ∀ (g : SL(2, F)) (X : Matrix (Fin 2) (Fin 2) F), X ∈ V →
@@ -60,9 +70,10 @@ private theorem mul_mul_adjugate_mem {V : Submodule F (Matrix (Fin 2) (Fin 2) F)
     M * X * M.adjugate ∈ V := by
   simpa [SpecialLinearGroup.coe_inv] using hconj (.mk M hM) X hX
 
-/-- A nonzero subspace of trace-zero `2 × 2` matrices over a field with `2 ≠ 0` that is stable
-under conjugation by `SL₂(F)` contains `E = [[0, 1], [0, 0]]`: conjugating a nonzero element by
-`[[1, ±1], [0, 1]]` and subtracting it produces a nonzero multiple of `E`. -/
+/-- A nonzero subspace of trace-zero $`2 \times 2` matrices over a field with $`2 \ne 0` that is
+stable under conjugation by $`\operatorname{SL}_2(F)` contains $`E = [[0, 1], [0, 0]]`: conjugating
+a nonzero element by $`[[1, \pm1], [0, 1]]` and subtracting it produces a nonzero multiple of $`E`.
+-/
 private theorem upper_mem_of_conj_mem (h2 : (2 : F) ≠ 0)
     {V : Submodule F (Matrix (Fin 2) (Fin 2) F)}
     (hV : V ≤ LinearMap.ker (traceLinearMap (Fin 2) F F)) (hV0 : V ≠ ⊥)
@@ -105,9 +116,10 @@ private theorem upper_mem_of_conj_mem (h2 : (2 : F) ≠ 0)
     · simp
     · simp
 
-/-- **The adjoint representation of `SL₂` is irreducible** away from characteristic `2`: over a
-field `F` with `2 ≠ 0`, a nonzero subspace `V` of trace-zero `2 × 2` matrices that is stable under
-conjugation by `SL₂(F)` is the space of all trace-zero matrices. -/
+/-- *The adjoint representation of $`\operatorname{SL}_2` is irreducible* away from characteristic
+$`2`: over a field {lean}`F` with $`2 \ne 0`, a nonzero subspace {lean}`V` of trace-zero
+$`2 \times 2` matrices that is stable under conjugation by $`\operatorname{SL}_2(F)` is the space of
+all trace-zero matrices. -/
 theorem eq_ker_traceLinearMap_of_conj_mem (h2 : (2 : F) ≠ 0)
     {V : Submodule F (Matrix (Fin 2) (Fin 2) F)}
     (hV : V ≤ LinearMap.ker (traceLinearMap (Fin 2) F F)) (hV0 : V ≠ ⊥)

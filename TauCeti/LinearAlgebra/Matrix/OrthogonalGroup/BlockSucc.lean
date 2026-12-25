@@ -8,39 +8,47 @@ module
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.LinearAlgebra.Matrix.BlockSucc
 public import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-left block embedding of an orthogonal group in the next one
 
-An orthogonal matrix of size `n` becomes one of size `n + 1` by placing it in the upper-left block
-and filling the last row and column with those of the identity matrix.  That map on matrices is
-`Matrix.blockSucc`, from `TauCeti/LinearAlgebra/Matrix/BlockSucc.lean`; it commutes with the
-transpose and is multiplicative and unital, so it carries orthogonal matrices to orthogonal
+An orthogonal matrix of size $`n` becomes one of size $`n + 1` by placing it in the upper-left block
+and filling the last row and column with those of the identity matrix. That map on matrices is
+{name}`Matrix.blockSucc`, from {module}`TauCeti.LinearAlgebra.Matrix.BlockSucc`; it commutes with
+the transpose and is multiplicative and unital, so it carries orthogonal matrices to orthogonal
 matrices -- and, being injective, only orthogonal ones to orthogonal ones
-(`Matrix.blockSucc_mem_orthogonalGroup_iff`).  The induced **block inclusion**
-`TauCeti.orthogonalBlockSucc : O(n, k) →* O(n + 1, k)` is the step of the chain
-`O(1, k) ⊂ O(2, k) ⊂ ⋯` along which the orthogonal groups of the coordinate dot product are
-restricted; it is the orthogonal counterpart of `TauCeti.glBlockSucc`.
+({forward}`Matrix.blockSucc_mem_orthogonalGroup_iff`). The induced *block inclusion*
+{forward}`TauCeti.orthogonalBlockSucc`, a group homomorphism from $`O(n, k)` to $`O(n + 1, k)`, is
+the step of the chain $`O(1, k) \subset O(2, k) \subset \cdots` along which the orthogonal groups of
+the coordinate dot product are restricted; it is the orthogonal counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ")}`TauCeti.glBlockSucc`.
 
 The image of the inclusion is exactly the stabilizer of the last basis vector
-(`TauCeti.exists_orthogonalBlockSucc_eq_iff_mulVec_single`), and this is a place where orthogonality
-is doing real work: fixing the last basis vector says only that the last *column* of the matrix is
-that vector, and it takes `Mᵀ * M = 1` to read off that the last *row* is too.  The corresponding
-statement for `TauCeti.glBlockSucc` is false, the stabilizer of the last basis vector in
-`GL (Fin (n + 1)) k` being the much larger group of matrices with arbitrary last row.
+({forward}`TauCeti.exists_orthogonalBlockSucc_eq_iff_mulVec_single`), and this is a place where
+orthogonality is doing real work: fixing the last basis vector says only that the last _column_ of
+the matrix is that vector, and it takes $`M^T \cdot M = 1` to read off that the last _row_ is too.
+The corresponding statement for
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ")}`TauCeti.glBlockSucc`
+is false, the stabilizer of the last basis vector in
+$`\operatorname{GL}(\operatorname{Fin}(n + 1), k)` being the much larger group of matrices with
+arbitrary last row.
 
 ## Main definitions
 
-* `TauCeti.orthogonalBlockSucc`: the induced group homomorphism
-  `Matrix.orthogonalGroup (Fin n) k →* Matrix.orthogonalGroup (Fin (n + 1)) k`.
+* {forward}`TauCeti.orthogonalBlockSucc`: the induced group homomorphism from
+  {name}`Matrix.orthogonalGroup` of $`\operatorname{Fin}(n)` over $`k` to
+  {name}`Matrix.orthogonalGroup` of $`\operatorname{Fin}(n + 1)` over $`k`.
 
 ## Main results
 
-* `Matrix.blockSucc_mem_orthogonalGroup_iff`: the extension of a matrix is orthogonal exactly when
-  the matrix is.
-* `TauCeti.orthogonalBlockSucc_injective`: the block inclusion is injective.
-* `TauCeti.exists_orthogonalBlockSucc_eq_iff_mulVec_single`: an orthogonal matrix of size `n + 1` is
-  an extension exactly when it fixes the last basis vector.
+* {forward}`Matrix.blockSucc_mem_orthogonalGroup_iff`: the extension of a matrix is orthogonal
+  exactly when the matrix is.
+* {forward}`TauCeti.orthogonalBlockSucc_injective`: the block inclusion is injective.
+* {forward}`TauCeti.exists_orthogonalBlockSucc_eq_iff_mulVec_single`: an orthogonal matrix of size
+  $`n + 1` is an extension exactly when it fixes the last basis vector.
 -/
 
 public section
@@ -53,10 +61,11 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 attribute [local instance] starRingOfComm
 
-/-- **The extension of a matrix is orthogonal exactly when the matrix is.**  Extending commutes
-with the transpose (`Matrix.transpose_blockSucc`) and with products (`Matrix.blockSucc_mul`) and
-takes the identity matrix to the identity matrix, so `Matrix.blockSucc M * (Matrix.blockSucc M)ᵀ`
-is the extension of `M * Mᵀ`; the reverse implication is the injectivity of the extension. -/
+/-- *The extension of a matrix is orthogonal exactly when the matrix is.* Extending commutes with
+the transpose ({name}`Matrix.transpose_blockSucc`) and with products ({name}`Matrix.blockSucc_mul`)
+and takes the identity matrix to the identity matrix, so
+{lean}`Matrix.blockSucc M * (Matrix.blockSucc M)ᵀ` is the extension of $`M \cdot M^T`; the reverse
+implication is the injectivity of the extension. -/
 @[simp]
 theorem blockSucc_mem_orthogonalGroup_iff {M : Matrix (Fin n) (Fin n) k} :
     blockSucc M ∈ orthogonalGroup (Fin (n + 1)) k ↔ M ∈ orthogonalGroup (Fin n) k := by
@@ -74,10 +83,12 @@ variable (k : Type u) [CommRing k] (n : ℕ)
 
 attribute [local instance] starRingOfComm
 
-/-- **The orthogonal block inclusion** `O(n, k) →* O(n + 1, k)`: an orthogonal matrix is placed in
-the upper-left block and the last basis vector is fixed.  This is the step of the chain
-`O(1, k) ⊂ O(2, k) ⊂ ⋯` along which representations of the orthogonal groups are restricted, the
-orthogonal counterpart of `TauCeti.glBlockSucc`. -/
+/-- *The orthogonal block inclusion* from $`O(n, k)` to $`O(n + 1, k)`, a group homomorphism: an
+orthogonal matrix is placed in the upper-left block and the last basis vector is fixed. This is the
+step of the chain $`O(1, k) \subset O(2, k) \subset \cdots` along which representations of the
+orthogonal groups are restricted, the orthogonal counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ")}`TauCeti.glBlockSucc`.
+-/
 def orthogonalBlockSucc :
     Matrix.orthogonalGroup (Fin n) k →* Matrix.orthogonalGroup (Fin (n + 1)) k where
   toFun g := ⟨blockSucc (g : Matrix (Fin n) (Fin n) k),
@@ -92,8 +103,8 @@ theorem coe_orthogonalBlockSucc (g : Matrix.orthogonalGroup (Fin n) k) :
       blockSucc (g : Matrix (Fin n) (Fin n) k) :=
   (rfl)
 
-/-- The orthogonal block inclusion is injective, so it really embeds `O(n, k)` in `O(n + 1, k)` and
-the chain `O(1, k) ⊂ O(2, k) ⊂ ⋯` is a chain of subgroups. -/
+/-- The orthogonal block inclusion is injective, so it really embeds $`O(n, k)` in $`O(n + 1, k)`
+and the chain $`O(1, k) \subset O(2, k) \subset \cdots` is a chain of subgroups. -/
 theorem orthogonalBlockSucc_injective : Function.Injective (orthogonalBlockSucc k n) := by
   intro g h hgh
   refine Subtype.ext (blockSucc_injective ?_)
@@ -104,15 +115,16 @@ theorem orthogonalBlockSucc_injective : Function.Injective (orthogonalBlockSucc 
 
 /-! ### The image of the inclusion -/
 
-/-- **The image of the orthogonal block inclusion is the stabilizer of the last basis vector.**  An
-extended matrix clearly fixes the last basis vector.  Conversely, fixing it says that the last
-*column* is the last basis vector, and for an **orthogonal** matrix that already forces the last
-*row* to be the last basis vector as well — the last row is read off `Mᵀ * M = 1` once the last
+/-- *The image of the orthogonal block inclusion is the stabilizer of the last basis vector.* An
+extended matrix clearly fixes the last basis vector. Conversely, fixing it says that the last
+_column_ is the last basis vector, and for an *orthogonal* matrix that already forces the last _row_
+to be the last basis vector as well — the last row is read off $`M^T \cdot M = 1` once the last
 column is known — so the matrix is the extension of its upper-left block.
 
-This is where orthogonality is doing the work: the subgroup of `GL (Fin (n + 1)) k` fixing the last
-basis vector is much larger than the image of `TauCeti.glBlockSucc`, since nothing there constrains
-the last row. -/
+This is where orthogonality is doing the work: the subgroup of {lean}`GL (Fin (n + 1)) k` fixing the
+last basis vector is much larger than the image of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ")}`TauCeti.glBlockSucc`,
+since nothing there constrains the last row. -/
 theorem exists_orthogonalBlockSucc_eq_iff_mulVec_single
     (g : Matrix.orthogonalGroup (Fin (n + 1)) k) :
     (∃ h : Matrix.orthogonalGroup (Fin n) k, orthogonalBlockSucc k n h = g) ↔

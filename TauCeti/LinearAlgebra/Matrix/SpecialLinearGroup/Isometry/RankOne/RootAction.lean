@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.RankOne.Points
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Unitary.Basic
 
+set_option doc.verso true
+
 /-!
 # The upper root group on the rank-one unitary points
 
@@ -20,8 +22,8 @@ The results hold over any field with an involution, including characteristic two
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -125,7 +127,7 @@ theorem upperRootHom_smul_point (a : HeisenbergGroup.unitarySubgroup σ)
   ext i
   fin_cases i <;> simp <;> ring
 
-/-- The orbit of `[0 : 0 : 1]` records the two free root parameters. -/
+/-- The orbit of $`[0 : 0 : 1]` records the two free root parameters. -/
 @[simp]
 theorem upperRootHom_smul_origin (a : HeisenbergGroup.unitarySubgroup σ) :
     upperRootHom K σ a • origin K σ =
@@ -157,7 +159,7 @@ variable (hσ : Function.Involutive σ)
 
 include hσ
 
-/-- Every affine isotropic point is the image of `[0 : 0 : 1]` under a unique upper
+/-- Every affine isotropic point is the image of $`[0 : 0 : 1]` under a unique upper
 root element. -/
 theorem existsUnique_upperRootHom_smul_origin (p :
     (typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ)

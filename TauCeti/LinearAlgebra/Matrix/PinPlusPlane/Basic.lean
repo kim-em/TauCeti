@@ -10,77 +10,91 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.Data.ZMod.Pow
 public import TauCeti.GroupTheory.GroupExtension.DihedralSixteen
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Pin⁺` model of the plane and the lift of `C₂ ≀ C₂` to `D₁₆`
+# The $`\operatorname{Pin}^+` model of the plane and the lift of $`C_2 \wr C_2` to $`D_{16}`
 
-Over a field `F` with `2 ≠ 0`, the Clifford algebra of the plane `F²` with the unit form
-`⟨1, 1⟩` is the matrix algebra `M₂(F)`, with generators `e₁ = diag(1, −1)` and
-`e₂ = [[0, 1], [1, 0]]` (`TauCeti.pinE1`, `TauCeti.pinE2`): they satisfy `e₁² = e₂² = +1` and
-`e₁ e₂ = −e₂ e₁`, so that the vector `y₀ e₁ + y₁ e₂` (`TauCeti.pinVec`) squares to `y₀² + y₁²`.
-The generators and their transport along ring homomorphisms are defined over arbitrary rings.
-An orthogonal matrix `x` acts on these vectors by the
-twisted adjoint action `v ↦ det(x) · x v xᵀ`; a **`Pin⁺` lift** of `w` is an orthogonal `x` whose
-twisted action is `w` (`TauCeti.IsPinLift`). With the sign, a unit vector lifts its own
-reflection (`TauCeti.isPinLift_pinVec`). Lifts multiply, invert and are carried by ring
-homomorphisms, such as a Galois action on the entries; an orthogonal `x` lifts exactly one `w`
-(`TauCeti.IsPinLift.unique`), and over a domain in which `2 ≠ 0` two lifts of the same `w` differ by
-a sign (`TauCeti.IsPinLift.eq_or_eq_neg`). The sign matrix `diag((−1)^{ε₀}, (−1)^{ε₁})` has the
-diagonal lift `e₁^{ε₀} e₂^{ε₁}` (`TauCeti.pinDiagonalLift`), whose products carry the sign
-`(−1)^{ε₁ ε'₀}` (`TauCeti.pinDiagonalLift_mul`).
+Over a field $`F` with $`2 \ne 0`, the Clifford algebra of the plane $`F^2` with the unit form
+$`\langle1, 1\rangle` is the matrix algebra $`M_2(F)`, with generators
+$`e_1 = \operatorname{diag}(1, -1)` and $`e_2 = [[0, 1], [1, 0]]` ({forward}`TauCeti.pinE1`,
+{forward}`TauCeti.pinE2`): they satisfy $`e_1^2 = e_2^2 = +1` and $`e_1 e_2 = -e_2 e_1`, so that the
+vector $`y_0 e_1 + y_1 e_2` ({forward}`TauCeti.pinVec`) squares to $`y_0^2 + y_1^2`. The generators
+and their transport along ring homomorphisms are defined over arbitrary rings. An orthogonal matrix
+$`x` acts on these vectors by the twisted adjoint action $`v \mapsto \det(x) \cdot x v x^T`; a
+*$`\operatorname{Pin}^+` lift* of $`w` is an orthogonal $`x` whose twisted action is $`w`
+({forward}`TauCeti.IsPinLift`). With the sign, a unit vector lifts its own reflection
+({forward}`TauCeti.isPinLift_pinVec`). Lifts multiply, invert and are carried by ring homomorphisms,
+such as a Galois action on the entries; an orthogonal $`x` lifts exactly one $`w`
+({forward}`TauCeti.IsPinLift.unique`), and over a domain in which $`2 \ne 0` two lifts of the same
+$`w` differ by a sign ({forward}`TauCeti.IsPinLift.eq_or_eq_neg`). The sign matrix
+$`\operatorname{diag}((-1)^{\varepsilon_0}, (-1)^{\varepsilon_1})` has the diagonal lift
+$`e_1^{\varepsilon_0} e_2^{\varepsilon_1}` ({forward}`TauCeti.pinDiagonalLift`), whose products
+carry the sign $`(-1)^{\varepsilon_1 \varepsilon'_0}` ({forward}`TauCeti.pinDiagonalLift_mul`).
 
-The wreath product `C₂ ≀ C₂` acts on `F²` by signed permutations (`TauCeti.wreathSignedPerm`).
-For a square root `r2` of `2`, the unit vector `t = (e₁ − e₂)/√2` (`TauCeti.pinT`) lifts the swap,
-`e₁ t = r2⁻¹ · [[1, −1], [1, 1]]` has order `8` (over `ℝ` with `r2 = √2 > 0` it is the rotation
-by `π/4`), and `r ↦ e₁ t`, `f ↦ t` is a homomorphism
-`TauCeti.pinDihedral` from the dihedral group `D₁₆` of order sixteen into `M₂(F)`. It lies over
-the quotient map `D₁₆ → C₂ ≀ C₂` (`TauCeti.isPinLift_pinDihedral`), and through the section
-`TauCeti.wreathSection` it gives a lift `TauCeti.pinLift` of `C₂ ≀ C₂` whose factor set is the
-`D₁₆` extension cocycle `c_{D₁₆}` read as a sign (`TauCeti.pinLift_mul_mul_inv`).
+The wreath product $`C_2 \wr C_2` acts on $`F^2` by signed permutations
+({forward}`TauCeti.wreathSignedPerm`). For a square root $`r_2` of $`2`, the unit vector
+$`t = (e_1 - e_2)/\sqrt{2}` ({forward}`TauCeti.pinT`) lifts the swap,
+$`e_1 t = r_2^{-1} \cdot [[1, -1], [1, 1]]` has order $`8` (over $`\mathbb{R}` with
+$`r_2 = \sqrt{2} > 0` it is the rotation by $`\pi/4`), and $`r \mapsto e_1 t`, $`f \mapsto t` is a
+homomorphism {forward}`TauCeti.pinDihedral` from the dihedral group $`D_{16}` of order sixteen into
+$`M_2(F)`. It lies over the quotient map $`D_{16} \to C_2 \wr C_2`
+({forward}`TauCeti.isPinLift_pinDihedral`), and through the section {name}`TauCeti.wreathSection` it
+gives a lift {forward}`TauCeti.pinLift` of $`C_2 \wr C_2` whose factor set is the $`D_{16}`
+extension cocycle $`c_{D_{16}}` read as a sign ({forward}`TauCeti.pinLift_mul_mul_inv`).
 
-The signs matter. With `e_i² = +1` the lift of `C₂ ≀ C₂` is the dihedral group `D₁₆` of `Pin⁺`
-and not the quaternion group `Q₁₆`; this is the convention of Mathlib's `CliffordAlgebra` for the
-form `⟨1, 1⟩`, but not that of `CliffordAlgebra.pinGroup`, a vector in which has `Q v = −1`. The
-model is therefore stated in explicit matrices. It is the model in which Serre's second proof of
-his Théorème 1′ computes the Evens norm of a Kummer class, at `n = 2`.
+The signs matter. With $`e_i^2 = +1` the lift of $`C_2 \wr C_2` is the dihedral group $`D_{16}` of
+$`\operatorname{Pin}^+` and not the quaternion group $`Q_{16}`; this is the convention of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Basic")}`CliffordAlgebra` for the form
+$`\langle1, 1\rangle`, but not that of
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup")}`CliffordAlgebra.pinGroup`, a
+vector in which has $`Q v = -1`. The model is therefore stated in explicit matrices. It is the model
+in which Serre's second proof of his Théorème 1′ computes the Evens norm of a Kummer class, at
+$`n = 2`.
 
 ## Main definitions
 
-* `TauCeti.pinE1`, `TauCeti.pinE2`: the Clifford generators of `M₂(R)`.
-* `TauCeti.pinVec`: the vector `y₀ e₁ + y₁ e₂`, as a linear map.
-* `TauCeti.IsPinLift`: `x` is a `Pin⁺` lift of `w`.
-* `TauCeti.pinDiagonalLift`: the lift `e₁^{ε₀} e₂^{ε₁}` of a diagonal sign matrix.
-* `TauCeti.wreathSignedPerm`: the signed-permutation representation
-  `(a, b, c) ↦ diag((−1)^a, (−1)^b) · e₂^c` of `C₂ ≀ C₂`.
-* `TauCeti.pinT`: the unit vector `(e₁ − e₂)/√2`.
-* `TauCeti.pinDihedral`: the homomorphism `D₁₆ → M₂(F)`, `r ↦ e₁ t`, `f ↦ t`.
-* `TauCeti.pinLift`: the lift `C₂ ≀ C₂ → M₂(F)` through `TauCeti.wreathSection`.
+* {forward}`TauCeti.pinE1`, {forward}`TauCeti.pinE2`: the Clifford generators of $`M_2(R)`.
+* {forward}`TauCeti.pinVec`: the vector $`y_0 e_1 + y_1 e_2`, as a linear map.
+* {forward}`TauCeti.IsPinLift`: $`x` is a $`\operatorname{Pin}^+` lift of $`w`.
+* {forward}`TauCeti.pinDiagonalLift`: the lift $`e_1^{\varepsilon_0} e_2^{\varepsilon_1}` of a
+  diagonal sign matrix.
+* {forward}`TauCeti.wreathSignedPerm`: the signed-permutation representation
+  $`(a, b, c) \mapsto \operatorname{diag}((-1)^a, (-1)^b) \cdot e_2^c` of $`C_2 \wr C_2`.
+* {forward}`TauCeti.pinT`: the unit vector $`(e_1 - e_2)/\sqrt{2}`.
+* {forward}`TauCeti.pinDihedral`: the homomorphism $`D_{16} \to M_2(F)`, $`r \mapsto e_1 t`,
+  $`f \mapsto t`.
+* {forward}`TauCeti.pinLift`: the lift $`C_2 \wr C_2 \to M_2(F)` through
+  {name}`TauCeti.wreathSection`.
 
 ## Main results
 
-* `TauCeti.pinE1_mul_self`, `TauCeti.pinE2_mul_self`, `TauCeti.pinE1_mul_pinE2`,
-  `TauCeti.pinVec_mul_self`: the Clifford relations.
-* `TauCeti.isPinLift_pinVec`: a unit vector lifts its own reflection.
-* `TauCeti.isPinLift_iff`: a lift is checked on the generators `e₁` and `e₂`.
-* `TauCeti.wreathSignedPerm_mem_orthogonalGroup`: the signed permutations are orthogonal.
-* `TauCeti.IsPinLift.mul`, `TauCeti.IsPinLift.inv`, `TauCeti.IsPinLift.map`: lifts multiply,
-  invert, and are natural in the coefficient ring.
-* `TauCeti.IsPinLift.unique`, `TauCeti.IsPinLift.eq_or_eq_neg`: a lift determines what it lifts,
-  and two lifts of the same matrix differ by a sign.
-* `TauCeti.isPinLift_pinDiagonalLift`, `TauCeti.pinDiagonalLift_mul`: the diagonal lift and its
-  factor set `(−1)^{ε₁ ε'₀}`; it is defined over the prime ring (`TauCeti.map_pinDiagonalLift`).
-* `TauCeti.pinE1_mul_pinT_pow_four`: `(e₁ t)⁴ = −1`.
-* `TauCeti.isPinLift_pinDihedral`: `pinDihedral z` lifts the signed permutation of the image
-  of `z` in `C₂ ≀ C₂`.
-* `TauCeti.pinLift_mul_pinLift` and `TauCeti.pinLift_mul_mul_inv`: the factor set of `pinLift` is
-  `(−1)^{c_{D₁₆}}`.
+* {forward}`TauCeti.pinE1_mul_self`, {forward}`TauCeti.pinE2_mul_self`,
+  {forward}`TauCeti.pinE1_mul_pinE2`, {forward}`TauCeti.pinVec_mul_self`: the Clifford relations.
+* {forward}`TauCeti.isPinLift_pinVec`: a unit vector lifts its own reflection.
+* {forward}`TauCeti.isPinLift_iff`: a lift is checked on the generators $`e_1` and $`e_2`.
+* {forward}`TauCeti.wreathSignedPerm_mem_orthogonalGroup`: the signed permutations are orthogonal.
+* {forward}`TauCeti.IsPinLift.mul`, {forward}`TauCeti.IsPinLift.inv`,
+  {forward}`TauCeti.IsPinLift.map`: lifts multiply, invert, and are natural in the coefficient ring.
+* {forward}`TauCeti.IsPinLift.unique`, {forward}`TauCeti.IsPinLift.eq_or_eq_neg`: a lift determines
+  what it lifts, and two lifts of the same matrix differ by a sign.
+* {forward}`TauCeti.isPinLift_pinDiagonalLift`, {forward}`TauCeti.pinDiagonalLift_mul`: the diagonal
+  lift and its factor set $`(-1)^{\varepsilon_1 \varepsilon'_0}`; it is defined over the prime ring
+  ({forward}`TauCeti.map_pinDiagonalLift`).
+* {forward}`TauCeti.pinE1_mul_pinT_pow_four`: $`(e_1 t)^4 = -1`.
+* {forward}`TauCeti.isPinLift_pinDihedral`: {forward}`TauCeti.pinDihedral` at $`z` lifts the signed
+  permutation of the image of $`z` in $`C_2 \wr C_2`.
+* {forward}`TauCeti.pinLift_mul_pinLift` and {forward}`TauCeti.pinLift_mul_mul_inv`: the factor set
+  of {forward (full := TauCeti.pinLift)}`pinLift` is $`(-1)^{c_{D_{16}}}`.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
-  651–676: the groups `Pin⁺`, and the second proof of Théorème 1′.
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
+  651–676: the groups $`\operatorname{Pin}^+`, and the second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256: the extension `D₁₆` of `C₂ ≀ C₂`.
+  réelles*, Invent. Math. *78* (1984), 223–256: the extension $`D_{16}` of $`C_2 \wr C_2`.
 -/
 
 public section
@@ -93,41 +107,42 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **The first Clifford generator** `e₁ = diag(1, −1)` of `M₂(R)`. -/
+/-- *The first Clifford generator* $`e_1 = \operatorname{diag}(1, -1)` of $`M_2(R)`. -/
 def pinE1 : Matrix (Fin 2) (Fin 2) R := !![1, 0; 0, -1]
 
-/-- **The second Clifford generator** `e₂ = [[0, 1], [1, 0]]` of `M₂(R)`, which is also the
+/-- *The second Clifford generator* $`e_2 = [[0, 1], [1, 0]]` of $`M_2(R)`, which is also the
 permutation matrix of the swap. -/
 def pinE2 : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, 0]
 
-/-- The entries of `e₁`. -/
+/-- The entries of $`e_1`. -/
 theorem pinE1_def : (pinE1 : Matrix (Fin 2) (Fin 2) R) = !![1, 0; 0, -1] := (rfl)
 
-/-- The entries of `e₂`. -/
+/-- The entries of $`e_2`. -/
 theorem pinE2_def : (pinE2 : Matrix (Fin 2) (Fin 2) R) = !![0, 1; 1, 0] := (rfl)
 
-/-- `e₁² = +1`: with this sign the lift of `C₂ ≀ C₂` is `D₁₆` and not `Q₁₆`. -/
+/-- $`e_1^2 = +1`: with this sign the lift of $`C_2 \wr C_2` is $`D_{16}` and not $`Q_{16}`. -/
 @[simp]
 theorem pinE1_mul_self : (pinE1 : Matrix (Fin 2) (Fin 2) R) * pinE1 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE1, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- `e₂² = +1`. -/
+/-- $`e_2^2 = +1`. -/
 @[simp]
 theorem pinE2_mul_self : (pinE2 : Matrix (Fin 2) (Fin 2) R) * pinE2 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE2, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- `e₁ e₂ = −e₂ e₁`. -/
+/-- $`e_1 e_2 = -e_2 e_1`. -/
 theorem pinE1_mul_pinE2 : (pinE1 : Matrix (Fin 2) (Fin 2) R) * pinE2 = -(pinE2 * pinE1) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE1, pinE2, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- Conjugating a diagonal matrix by the swap `e₂` exchanges its two entries. -/
+/-- Conjugating a diagonal matrix by the swap $`e_2` exchanges its two entries. -/
 theorem pinE2_mul_diagonal (d : Fin 2 → R) :
     pinE2 * diagonal d = diagonal ![d 1, d 0] * pinE2 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE2, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **The signed-permutation representation of `C₂ ≀ C₂`,**
-`(a, b, c) ↦ diag((−1)^a, (−1)^b) · e₂^c`: the base coordinates are signs and the top coordinate
-swaps the two coordinates of `R²`. Its value on coordinates is `TauCeti.wreathSignedPerm_mk`. -/
+/-- *The signed-permutation representation of $`C_2 \wr C_2`,*
+$`(a, b, c) \mapsto \operatorname{diag}((-1)^a, (-1)^b) \cdot e_2^c`: the base coordinates are signs
+and the top coordinate swaps the two coordinates of $`R^2`. Its value on coordinates is
+{forward}`TauCeti.wreathSignedPerm_mk`. -/
 def wreathSignedPerm : WreathC2 →* Matrix (Fin 2) (Fin 2) R where
   toFun g := diagonal ![(-1) ^ (coordA g).val, (-1) ^ (coordB g).val] * pinE2 ^ (coordC g).val
   map_one' := by
@@ -155,20 +170,21 @@ def wreathSignedPerm : WreathC2 →* Matrix (Fin 2) (Fin 2) R where
         pinE2_mul_diagonal, ← mul_assoc, hA, hB]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hdiag]
 
-/-- The signed permutation of `g` is `diag((−1)^a, (−1)^b) · e₂^c` on its coordinates. -/
+/-- The signed permutation of {lean}`g` is $`\operatorname{diag}((-1)^a, (-1)^b) \cdot e_2^c` on its
+coordinates. -/
 theorem wreathSignedPerm_apply (g : WreathC2) :
     (wreathSignedPerm g : Matrix (Fin 2) (Fin 2) R) =
       diagonal ![(-1) ^ (coordA g).val, (-1) ^ (coordB g).val] * pinE2 ^ (coordC g).val :=
   (rfl)
 
-/-- The signed permutation of `(a, b, c)` is `diag((−1)^a, (−1)^b) · e₂^c`. -/
+/-- The signed permutation of $`(a, b, c)` is $`\operatorname{diag}((-1)^a, (-1)^b) \cdot e_2^c`. -/
 @[simp]
 theorem wreathSignedPerm_mk (a b c : ZMod 2) :
     (wreathSignedPerm (mk a b c) : Matrix (Fin 2) (Fin 2) R) =
       diagonal ![(-1) ^ a.val, (-1) ^ b.val] * pinE2 ^ c.val := by
   rw [wreathSignedPerm_apply, coordA_mk, coordB_mk, coordC_mk]
 
-/-- The swap `s = (0, 0, 1)` acts as the permutation matrix `e₂`. -/
+/-- The swap $`s = (0, 0, 1)` acts as the permutation matrix $`e_2`. -/
 @[simp]
 theorem wreathSignedPerm_wreathSwap :
     (wreathSignedPerm wreathSwap : Matrix (Fin 2) (Fin 2) R) = pinE2 := by
@@ -176,12 +192,13 @@ theorem wreathSignedPerm_wreathSwap :
     ZMod.val_one, pow_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE2, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **The diagonal lift** `e₁^{ε₀} e₂^{ε₁}` of the sign matrix `diag((−1)^{ε₀}, (−1)^{ε₁})`
-(`TauCeti.isPinLift_pinDiagonalLift`). -/
+/-- *The diagonal lift* $`e_1^{\varepsilon_0} e_2^{\varepsilon_1}` of the sign matrix
+$`\operatorname{diag}((-1)^{\varepsilon_0}, (-1)^{\varepsilon_1})`
+({forward}`TauCeti.isPinLift_pinDiagonalLift`). -/
 def pinDiagonalLift (ε : Fin 2 → ZMod 2) : Matrix (Fin 2) (Fin 2) R :=
   pinE1 ^ (ε 0).val * pinE2 ^ (ε 1).val
 
-/-- The diagonal lift of `ε` is `e₁^{ε₀} e₂^{ε₁}`. -/
+/-- The diagonal lift of {lean}`ε` is $`e_1^{\varepsilon_0} e_2^{\varepsilon_1}`. -/
 theorem pinDiagonalLift_def (ε : Fin 2 → ZMod 2) :
     (pinDiagonalLift ε : Matrix (Fin 2) (Fin 2) R) = pinE1 ^ (ε 0).val * pinE2 ^ (ε 1).val :=
   (rfl)
@@ -191,9 +208,9 @@ theorem pinDiagonalLift_def (ε : Fin 2 → ZMod 2) :
 theorem pinDiagonalLift_zero : (pinDiagonalLift 0 : Matrix (Fin 2) (Fin 2) R) = 1 := by
   simp [pinDiagonalLift_def]
 
-/-- **The product of two diagonal lifts,**
-`e₁^a e₂^b · e₁^{a'} e₂^{b'} = (−1)^{b a'} e₁^{a + a'} e₂^{b + b'}`: this is where `e₁² = e₂² = +1`
-and `e₁ e₂ = −e₂ e₁` enter. -/
+/-- *The product of two diagonal lifts,*
+$`e_1^a e_2^b \cdot e_1^{a'} e_2^{b'} = (-1)^{b a'} e_1^{a + a'} e_2^{b + b'}`: this is where
+$`e_1^2 = e_2^2 = +1` and $`e_1 e_2 = -e_2 e_1` enter. -/
 @[simp]
 theorem pinDiagonalLift_mul (ε ε' : Fin 2 → ZMod 2) :
     (pinDiagonalLift ε : Matrix (Fin 2) (Fin 2) R) * pinDiagonalLift ε' =
@@ -215,12 +232,12 @@ theorem pinDiagonalLift_mul (ε ε' : Fin 2 → ZMod 2) :
 
 variable {S : Type*} [Ring S]
 
-/-- The generator `e₁` is defined over the prime ring. -/
+/-- The generator $`e_1` is defined over the prime ring. -/
 @[simp]
 theorem map_pinE1 (φ : R →+* S) : (pinE1 : Matrix (Fin 2) (Fin 2) R).map φ = pinE1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE1]
 
-/-- The generator `e₂` is defined over the prime ring. -/
+/-- The generator $`e_2` is defined over the prime ring. -/
 @[simp]
 theorem map_pinE2 (φ : R →+* S) : (pinE2 : Matrix (Fin 2) (Fin 2) R).map φ = pinE2 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinE2]
@@ -237,14 +254,14 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The vector** `y₀ e₁ + y₁ e₂` of the plane `R²` inside its Clifford model `M₂(R)`. -/
+/-- *The vector* $`y_0 e_1 + y_1 e_2` of the plane $`R^2` inside its Clifford model $`M_2(R)`. -/
 def pinVec : (Fin 2 → R) →ₗ[R] Matrix (Fin 2) (Fin 2) R :=
   (LinearMap.proj 0).smulRight pinE1 + (LinearMap.proj 1).smulRight pinE2
 
-/-- The vector `pinVec y` is `y₀ e₁ + y₁ e₂`. -/
+/-- The vector {lean}`pinVec y` is $`y_0 e_1 + y_1 e_2`. -/
 theorem pinVec_apply (y : Fin 2 → R) : pinVec y = y 0 • pinE1 + y 1 • pinE2 := (rfl)
 
-/-- The vector `y₀ e₁ + y₁ e₂` is the symmetric matrix `[[y₀, y₁], [y₁, −y₀]]`. -/
+/-- The vector $`y_0 e_1 + y_1 e_2` is the symmetric matrix $`[[y_0, y_1], [y_1, -y_0]]`. -/
 theorem pinVec_eq (y : Fin 2 → R) : pinVec y = !![y 0, y 1; y 1, -y 0] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pinVec_apply, pinE1, pinE2]
 
@@ -258,14 +275,14 @@ theorem pinVec_injective :
     cons_val_fin_one] at h0 h1
   ext i; fin_cases i <;> assumption
 
-/-- **The Clifford relation** `v² = q(v) · 1` for the unit form `q(y) = y₀² + y₁²`. -/
+/-- *The Clifford relation* $`v^2 = q(v) \cdot 1` for the unit form $`q(y) = y_0^2 + y_1^2`. -/
 @[simp]
 theorem pinVec_mul_self (y : Fin 2 → R) : pinVec y * pinVec y = (y ⬝ᵥ y) • 1 := by
   rw [pinVec_eq]
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, dotProduct] <;> ring
 
-/-- **The polarized Clifford relation** `u v + v u = 2 ⟨u, v⟩ · 1`. -/
+/-- *The polarized Clifford relation* $`u v + v u = 2 \langle u, v\rangle \cdot 1`. -/
 theorem pinVec_mul_add_pinVec_mul (y z : Fin 2 → R) :
     pinVec y * pinVec z + pinVec z * pinVec y = (2 * (y ⬝ᵥ z)) • 1 := by
   rw [pinVec_eq, pinVec_eq]
@@ -278,8 +295,8 @@ theorem pinVec_transpose (y : Fin 2 → R) : (pinVec y)ᵀ = pinVec y := by
   rw [pinVec_eq]
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
-/-- **The signed permutations are orthogonal:** `diag((−1)^a, (−1)^b) · e₂^c` has orthonormal
-rows. -/
+/-- *The signed permutations are orthogonal:* $`\operatorname{diag}((-1)^a, (-1)^b) \cdot e_2^c` has
+orthonormal rows. -/
 theorem wreathSignedPerm_mem_orthogonalGroup (g : WreathC2) :
     (wreathSignedPerm g : Matrix (Fin 2) (Fin 2) R) ∈ orthogonalGroup (Fin 2) R := by
   rw [mem_orthogonalGroup_iff, wreathSignedPerm_apply]
@@ -289,25 +306,29 @@ theorem wreathSignedPerm_mem_orthogonalGroup (g : WreathC2) :
     ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [pinE2, ZMod.val_one, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The determinant of the vector `y` is `−q(y) = −(y₀² + y₁²)`. -/
+/-- The determinant of the vector {lean}`y` is $`-q(y) = -(y_0^2 + y_1^2)`. -/
 @[simp]
 theorem det_pinVec (y : Fin 2 → R) : (pinVec y).det = -(y ⬝ᵥ y) := by
   rw [pinVec_eq, det_fin_two_of]
   simp [dotProduct, Fin.sum_univ_two]
   ring
 
-/-- **`x` is a `Pin⁺` lift of `w`:** `x` is orthogonal and its twisted adjoint action
-`v ↦ det(x) · x v xᵀ` on the vectors `TauCeti.pinVec y` is `w`. Over a field an orthogonal
-`2 × 2` matrix is even when its determinant is `1` and odd when it is `−1`, so this action is
-`v ↦ (−1)^{|x|} x v x⁻¹`; without the sign, `e₁` would act as `diag(1, −1)`, the reflection in
-the wrong line.
+/-- *{lean}`x` is a $`\operatorname{Pin}^+` lift of {lean}`w`:* {lean}`x` is orthogonal and its
+twisted adjoint action $`v \mapsto \det(x) \cdot x v x^T` on the vectors {name}`TauCeti.pinVec`
+applied to $`y` is {lean}`w`. Over a field an orthogonal $`2 \times 2` matrix is even when its
+determinant is $`1` and odd when it is $`-1`, so this action is $`v \mapsto (-1)^{|x|} x v x^{-1}`;
+without the sign, $`e_1` would act as $`\operatorname{diag}(1, -1)`, the reflection in the wrong
+line.
 
-This is not Mathlib's `CliffordAlgebra.pinGroup`: a vector in that group has `Q v = −1` and
-squares to `−1`, which lifts `C₂ ≀ C₂` to the quaternion group `Q₁₆` rather than to `D₁₆`. -/
+This is not Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup")}`CliffordAlgebra.pinGroup`: a
+vector in that group has $`Q v = -1` and squares to $`-1`, which lifts $`C_2 \wr C_2` to the
+quaternion group $`Q_{16}` rather than to $`D_{16}`. -/
 structure IsPinLift (x w : Matrix (Fin 2) (Fin 2) R) : Prop where
-  /-- A `Pin⁺` lift is orthogonal. -/
+  /-- A $`\operatorname{Pin}^+` lift is orthogonal. -/
   mem_orthogonalGroup : x ∈ orthogonalGroup (Fin 2) R
-  /-- The twisted adjoint action of a `Pin⁺` lift of `w` on vectors is `w`. -/
+  /-- The twisted adjoint action of a $`\operatorname{Pin}^+` lift of {lean}`w` on vectors is
+  {lean}`w`. -/
   det_smul_mul_pinVec_mul_transpose (y : Fin 2 → R) :
     x.det • (x * pinVec y * xᵀ) = pinVec (w *ᵥ y)
 
@@ -331,8 +352,9 @@ theorem IsPinLift.pow {x w : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w) (n : 
   | zero => simpa using IsPinLift.one
   | succ n ih => simpa [pow_succ] using ih.mul h
 
-/-- **A unit vector lifts its own reflection** `v ↦ v − 2 ⟨u, v⟩ u`: the vector `u` squares to
-`1`, has determinant `−1`, and `u v u = 2 ⟨u, v⟩ u − v` by the Clifford relation. -/
+/-- *A unit vector lifts its own reflection* $`v \mapsto v - 2 \langle u, v\rangle u`: the vector
+{lean}`u` squares to $`1`, has determinant $`-1`, and $`u v u = 2 \langle u, v\rangle u - v` by the
+Clifford relation. -/
 theorem isPinLift_pinVec {u : Fin 2 → R} (hu : u ⬝ᵥ u = 1) :
     IsPinLift (pinVec u) (1 - (2 : R) • vecMulVec u u) := by
   have hsq : pinVec u * pinVec u = 1 := by rw [pinVec_mul_self, hu, one_smul]
@@ -347,7 +369,7 @@ theorem isPinLift_pinVec {u : Fin 2 → R} (hu : u ⬝ᵥ u = 1) :
     vecMulVec_mulVec, op_smul_eq_smul, smul_smul, map_sub, map_smul]
   module
 
-/-- **`e₁` lifts `diag(−1, 1)`,** the reflection in the second coordinate axis. -/
+/-- *$`e_1` lifts $`\operatorname{diag}(-1, 1)`,* the reflection in the second coordinate axis. -/
 theorem isPinLift_pinE1 : IsPinLift (pinE1 : Matrix (Fin 2) (Fin 2) R) (diagonal ![-1, 1]) := by
   have h := isPinLift_pinVec (R := R) (u := ![1, 0]) (by simp)
   have hv : pinVec ![(1 : R), 0] = pinE1 := by simp [pinVec_apply]
@@ -355,7 +377,7 @@ theorem isPinLift_pinE1 : IsPinLift (pinE1 : Matrix (Fin 2) (Fin 2) R) (diagonal
     ext i j; fin_cases i <;> fin_cases j <;> norm_num [vecMulVec_apply, Matrix.one_apply]
   rwa [hv, hw] at h
 
-/-- **`e₂` lifts `diag(1, −1)`,** the reflection in the first coordinate axis. -/
+/-- *$`e_2` lifts $`\operatorname{diag}(1, -1)`,* the reflection in the first coordinate axis. -/
 theorem isPinLift_pinE2 : IsPinLift (pinE2 : Matrix (Fin 2) (Fin 2) R) (diagonal ![1, -1]) := by
   have h := isPinLift_pinVec (R := R) (u := ![0, 1]) (by simp)
   have hv : pinVec ![(0 : R), 1] = pinE2 := by simp [pinVec_apply]
@@ -363,8 +385,9 @@ theorem isPinLift_pinE2 : IsPinLift (pinE2 : Matrix (Fin 2) (Fin 2) R) (diagonal
     ext i j; fin_cases i <;> fin_cases j <;> norm_num [vecMulVec_apply, Matrix.one_apply]
   rwa [hv, hw] at h
 
-/-- **The diagonal lift** `e₁^{ε₀} e₂^{ε₁}` lifts `diag((−1)^{ε₀}, (−1)^{ε₁})`, since `e₁` lifts
-`diag(−1, 1)` and `e₂` lifts `diag(1, −1)`. -/
+/-- *The diagonal lift* $`e_1^{\varepsilon_0} e_2^{\varepsilon_1}` lifts
+$`\operatorname{diag}((-1)^{\varepsilon_0}, (-1)^{\varepsilon_1})`, since $`e_1` lifts
+$`\operatorname{diag}(-1, 1)` and $`e_2` lifts $`\operatorname{diag}(1, -1)`. -/
 theorem isPinLift_pinDiagonalLift (ε : Fin 2 → ZMod 2) :
     IsPinLift (pinDiagonalLift ε : Matrix (Fin 2) (Fin 2) R)
       (diagonal fun i => (-1) ^ (ε i).val) := by
@@ -373,8 +396,9 @@ theorem isPinLift_pinDiagonalLift (ε : Fin 2 → ZMod 2) :
   convert h using 2
   ext i; fin_cases i <;> simp
 
-/-- **A `Pin⁺` lift is checked on the two generators:** `x` lifts `w` if and only if `x` is
-orthogonal and its twisted action sends `e₁` and `e₂` to the vectors of the two columns of `w`. -/
+/-- *A $`\operatorname{Pin}^+` lift is checked on the two generators:* {lean}`x` lifts {lean}`w` if
+and only if {lean}`x` is orthogonal and its twisted action sends $`e_1` and $`e_2` to the vectors of
+the two columns of {lean}`w`. -/
 theorem isPinLift_iff {x w : Matrix (Fin 2) (Fin 2) R} :
     IsPinLift x w ↔ x ∈ orthogonalGroup (Fin 2) R ∧
       x.det • (x * pinE1 * xᵀ) = pinVec (wᵀ 0) ∧ x.det • (x * pinE2 * xᵀ) = pinVec (wᵀ 1) := by
@@ -389,7 +413,8 @@ theorem isPinLift_iff {x w : Matrix (Fin 2) (Fin 2) R} :
     simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, smul_add]
     rw [smul_comm x.det (y 0), smul_comm x.det (y 1)]
 
-/-- **The target of a `Pin⁺` lift is unique:** an orthogonal `x` has only one twisted action. -/
+/-- *The target of a $`\operatorname{Pin}^+` lift is unique:* an orthogonal {lean}`x` has only one
+twisted action. -/
 theorem IsPinLift.unique {x w w' : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w)
     (h' : IsPinLift x w') : w = w' := by
   rw [isPinLift_iff] at h h'
@@ -411,8 +436,8 @@ private theorem pinVec_of_transpose_eq_of_trace_eq_zero {M : Matrix (Fin 2) (Fin
   rw [pinVec_eq]
   ext i j; fin_cases i <;> fin_cases j <;> simp [h10, h11]
 
-/-- **Every orthogonal matrix is a `Pin⁺` lift of something:** its twisted action preserves the
-vectors, which are the symmetric matrices of trace zero. -/
+/-- *Every orthogonal matrix is a $`\operatorname{Pin}^+` lift of something:* its twisted action
+preserves the vectors, which are the symmetric matrices of trace zero. -/
 private theorem exists_isPinLift_of_mem_orthogonalGroup {x : Matrix (Fin 2) (Fin 2) R}
     (hx : x ∈ orthogonalGroup (Fin 2) R) : ∃ w, IsPinLift x w := by
   have hxx : xᵀ * x = 1 := (mem_orthogonalGroup_iff' _ _).1 hx
@@ -429,7 +454,7 @@ private theorem exists_isPinLift_of_mem_orthogonalGroup {x : Matrix (Fin 2) (Fin
   refine ⟨(of ![y₁, y₂])ᵀ, isPinLift_iff.2 ⟨hx, ?_, ?_⟩⟩ <;>
     simpa only [transpose_transpose, of_apply, cons_val_zero, cons_val_one, cons_val_fin_one]
 
-/-- **Lifts invert:** the inverse `x⁻¹ = xᵀ` of a lift of `w` lifts `w⁻¹`. -/
+/-- *Lifts invert:* the inverse $`x^{-1} = x^T` of a lift of {lean}`w` lifts $`w^{-1}`. -/
 theorem IsPinLift.inv {x w : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w) :
     IsPinLift x⁻¹ w⁻¹ := by
   have hxx : x * xᵀ = 1 := (mem_orthogonalGroup_iff _ _).1 h.mem_orthogonalGroup
@@ -441,13 +466,13 @@ theorem IsPinLift.inv {x w : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w) :
 
 variable {S : Type*} [CommRing S]
 
-/-- The vector `y₀ e₁ + y₁ e₂` is natural in the coefficient ring. -/
+/-- The vector $`y_0 e_1 + y_1 e_2` is natural in the coefficient ring. -/
 @[simp]
 theorem map_pinVec (φ : R →+* S) (y : Fin 2 → R) : (pinVec y).map φ = pinVec (φ ∘ y) := by
   rw [pinVec_eq, pinVec_eq]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- **Lifts are carried by ring homomorphisms,** in particular by a Galois action on the entries. -/
+/-- *Lifts are carried by ring homomorphisms,* in particular by a Galois action on the entries. -/
 theorem IsPinLift.map (φ : R →+* S) {x w : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w) :
     IsPinLift (x.map φ) (w.map φ) := by
   obtain ⟨hx, h1, h2⟩ := isPinLift_iff.1 h
@@ -472,9 +497,9 @@ section IsDomain
 
 variable {R : Type*} [CommRing R] [IsDomain R] [NeZero (2 : R)]
 
-/-- The entry equations for a `Pin⁺` lift of the identity: from the `e₁`, `e₂` generator
-equations and the orthogonality equations on the entries `a b c d` of a `2 × 2` matrix, the matrix
-is the scalar `a` with `a * a = 1`. -/
+/-- The entry equations for a $`\operatorname{Pin}^+` lift of the identity: from the $`e_1`, $`e_2`
+generator equations and the orthogonality equations on the entries {lean}`a`, {lean}`b`, {lean}`c`,
+{lean}`d` of a $`2 \times 2` matrix, the matrix is the scalar {lean}`a` with $`a \cdot a = 1`. -/
 private theorem entries_eq_of_pin_equations {a b c d : R}
     (e1 : (a * d - b * c) * (a * a - b * b) = 1) (e2 : (a * d - b * c) * (2 * (a * b)) = 0)
     (e3 : (a * d - b * c) * (a * d + b * c) = 1) (o1 : a * a + c * c = 1)
@@ -502,9 +527,9 @@ private theorem entries_eq_of_pin_equations {a b c d : R}
     exact e1
   exact ⟨hb, hc, by linear_combination (-d) * o2 + a * had, o2⟩
 
-/-- The `Pin⁺` lifts of the identity are `±1`: of determinant `1` such a lift commutes with `e₁` and
-`e₂` and is a scalar, and of determinant `−1` it would anticommute with both, which no orthogonal
-matrix does when `2 ≠ 0`. -/
+/-- The $`\operatorname{Pin}^+` lifts of the identity are $`\pm1`: of determinant $`1` such a lift
+commutes with $`e_1` and $`e_2` and is a scalar, and of determinant $`-1` it would anticommute with
+both, which no orthogonal matrix does when $`2 \ne 0`. -/
 private theorem eq_one_or_eq_neg_one_of_isPinLift_one {z : Matrix (Fin 2) (Fin 2) R}
     (h : IsPinLift z 1) : z = 1 ∨ z = -1 := by
   obtain ⟨hz, h1, h2⟩ := isPinLift_iff.1 h
@@ -550,8 +575,8 @@ private theorem eq_one_or_eq_neg_one_of_isPinLift_one {z : Matrix (Fin 2) (Fin 2
   · exact Or.inl (one_fin_two (α := R)).symm
   · exact Or.inr (by ext i j; fin_cases i <;> fin_cases j <;> simp)
 
-/-- **Two `Pin⁺` lifts of the same `w` differ by a sign:** `x' x⁻¹` lifts the identity, hence is
-`±1`. -/
+/-- *Two $`\operatorname{Pin}^+` lifts of the same {lean}`w` differ by a sign:* $`x' x^{-1}` lifts
+the identity, hence is $`\pm1`. -/
 theorem IsPinLift.eq_or_eq_neg {x x' w : Matrix (Fin 2) (Fin 2) R} (h : IsPinLift x w)
     (h' : IsPinLift x' w) : x' = x ∨ x' = -x := by
   have hdet : IsUnit x.det :=
@@ -571,16 +596,17 @@ section Field
 
 variable {F : Type*} [Field F] [NeZero (2 : F)] {r2 : F}
 
-/-- **The unit vector `t = (e₁ − e₂)/√2`** of the Clifford model, for a square root `r2` of `2`.
-Its reflection is the swap of the two coordinates (`TauCeti.isPinLift_pinT`). -/
+/-- *The unit vector $`t = (e_1 - e_2)/\sqrt{2}`* of the Clifford model, for a square root
+{lean}`r2` of $`2`. Its reflection is the swap of the two coordinates
+({forward}`TauCeti.isPinLift_pinT`). -/
 noncomputable def pinT (r2 : F) : Matrix (Fin 2) (Fin 2) F := pinVec ![r2⁻¹, -r2⁻¹]
 
 omit [NeZero (2 : F)] in
-/-- `t = r2⁻¹ (e₁ − e₂)`. -/
+/-- $`t = r_2^{-1} (e_1 - e_2)`. -/
 theorem pinT_def (r2 : F) : pinT r2 = r2⁻¹ • (pinE1 - pinE2) := by
   simp [pinT, pinVec_apply, sub_eq_add_neg]
 
-/-- `(r2⁻¹, −r2⁻¹)` is a unit vector. -/
+/-- $`(r_2^{-1}, -r_2^{-1})` is a unit vector. -/
 private theorem dotProduct_pinTVec (hr2 : r2 ^ 2 = 2) :
     ![r2⁻¹, -r2⁻¹] ⬝ᵥ ![r2⁻¹, -r2⁻¹] = 1 := by
   have hr : r2 ≠ 0 := ne_zero_pow two_ne_zero (hr2 ▸ two_ne_zero)
@@ -589,12 +615,12 @@ private theorem dotProduct_pinTVec (hr2 : r2 ^ 2 = 2) :
   field_simp
   linear_combination -hr2
 
-/-- `t² = +1`. -/
+/-- $`t^2 = +1`. -/
 @[simp]
 theorem pinT_mul_self (hr2 : r2 ^ 2 = 2) : pinT r2 * pinT r2 = 1 := by
   rw [pinT, pinVec_mul_self, dotProduct_pinTVec hr2, one_smul]
 
-/-- **`t` lifts the swap** `e₂`, its reflection. -/
+/-- *$`t` lifts the swap* $`e_2`, its reflection. -/
 theorem isPinLift_pinT (hr2 : r2 ^ 2 = 2) : IsPinLift (pinT r2) pinE2 := by
   have h := isPinLift_pinVec (dotProduct_pinTVec hr2)
   have hr : r2 ≠ 0 := ne_zero_pow two_ne_zero (hr2 ▸ two_ne_zero)
@@ -604,9 +630,9 @@ theorem isPinLift_pinT (hr2 : r2 ^ 2 = 2) : IsPinLift (pinT r2) pinE2 := by
       first | linear_combination hr2 | linear_combination -hr2
   rwa [hw] at h
 
-/-- **`(e₁ t)⁴ = −1`,** since `e₁ t = r2⁻¹ · [[1, −1], [1, 1]]` squares to `[[0, −1], [1, 0]]`.
-So `e₁ t` has order `8`, the characteristic not being two; over `ℝ` with `r2 = √2 > 0` it is the
-rotation by `π/4`. -/
+/-- *$`(e_1 t)^4 = -1`,* since $`e_1 t = r_2^{-1} \cdot [[1, -1], [1, 1]]` squares to
+$`[[0, -1], [1, 0]]`. So $`e_1 t` has order $`8`, the characteristic not being two; over
+$`\mathbb{R}` with $`r_2 = \sqrt{2} > 0` it is the rotation by $`\pi/4`. -/
 theorem pinE1_mul_pinT_pow_four (hr2 : r2 ^ 2 = 2) : (pinE1 * pinT r2) ^ 4 = -1 := by
   have hr : r2 ≠ 0 := ne_zero_pow two_ne_zero (hr2 ▸ two_ne_zero)
   have hsq : (pinE1 * pinT r2) ^ 2 = !![0, -1; 1, 0] := by
@@ -619,47 +645,49 @@ theorem pinE1_mul_pinT_pow_four (hr2 : r2 ^ 2 = 2) : (pinE1 * pinT r2) ^ 4 = -1 
       rw [hsq]
       ext i j; fin_cases i <;> fin_cases j <;> simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The second involution `t e₁ t` of the dihedral presentation. -/
+/-- The second involution $`t e_1 t` of the dihedral presentation. -/
 private theorem pinT_mul_pinE1_mul_pinT_mul_self (hr2 : r2 ^ 2 = 2) :
     pinT r2 * pinE1 * pinT r2 * (pinT r2 * pinE1 * pinT r2) = 1 := by
   simp only [← mul_assoc]
   rw [mul_assoc _ (pinT r2) (pinT r2), pinT_mul_self hr2, mul_one, mul_assoc _ pinE1 pinE1,
     pinE1_mul_self, mul_one, pinT_mul_self hr2]
 
-/-- The product of the two involutions `t` and `t e₁ t` is `e₁ t`. -/
+/-- The product of the two involutions $`t` and $`t e_1 t` is $`e_1 t`. -/
 private theorem pinT_mul_pinT_mul_pinE1_mul_pinT (hr2 : r2 ^ 2 = 2) :
     pinT r2 * (pinT r2 * pinE1 * pinT r2) = pinE1 * pinT r2 := by
   rw [← mul_assoc, ← mul_assoc, pinT_mul_self hr2, one_mul]
 
-/-- **The dihedral group `D₁₆` in `M₂(F)`,** on Mathlib's `DihedralGroup 8`: `r ↦ e₁ t`, of
-order `8` (the rotation by `π/4` over `ℝ` with `r2 = √2 > 0`), and `f = sr 0 ↦ t`, so that
-`r i ↦ (e₁ t)^i` and `sr i ↦ t (e₁ t)^i` (`TauCeti.pinDihedral_r`, `TauCeti.pinDihedral_sr`).
-It is `TauCeti.dihedralHom` at the two involutions `t` and `t e₁ t`, whose product `e₁ t`
-satisfies `(e₁ t)⁸ = 1` by `TauCeti.pinE1_mul_pinT_pow_four`. -/
+/-- *The dihedral group $`D_{16}` in $`M_2(F)`,* on Mathlib's {lean}`DihedralGroup 8`:
+$`r \mapsto e_1 t`, of order $`8` (the rotation by $`\pi/4` over $`\mathbb{R}` with
+$`r_2 = \sqrt{2} > 0`), and $`f = sr 0 \mapsto t`, so that $`r i \mapsto (e_1 t)^i` and
+$`sr i \mapsto t (e_1 t)^i` ({forward}`TauCeti.pinDihedral_r`, {forward}`TauCeti.pinDihedral_sr`).
+It is {name}`TauCeti.dihedralHom` at the two involutions $`t` and $`t e_1 t`, whose product $`e_1 t`
+satisfies $`(e_1 t)^8 = 1` by {name}`TauCeti.pinE1_mul_pinT_pow_four`. -/
 noncomputable def pinDihedral (hr2 : r2 ^ 2 = 2) : DihedralGroup 8 →* Matrix (Fin 2) (Fin 2) F :=
   dihedralHom (pinT_mul_self hr2) (pinT_mul_pinE1_mul_pinT_mul_self hr2) (by
     rw [pinT_mul_pinT_mul_pinE1_mul_pinT hr2, ← neg_one_sq, ← pinE1_mul_pinT_pow_four hr2,
       ← pow_mul])
 
-/-- The rotation `r i` maps to `(e₁ t)^i`. -/
+/-- The rotation {lean}`r i` maps to $`(e_1 t)^i`. -/
 @[simp]
 theorem pinDihedral_r (hr2 : r2 ^ 2 = 2) (i : ZMod 8) :
     pinDihedral hr2 (r i) = (pinE1 * pinT r2) ^ i.val := by
   simp only [pinDihedral, dihedralHom_r_units, ZMod.cast_eq_val, zpow_natCast,
     Units.val_pow_eq_pow_val, Units.val_mul, pinT_mul_pinT_mul_pinE1_mul_pinT hr2]
 
-/-- The reflection `sr i` maps to `t (e₁ t)^i`. -/
+/-- The reflection {lean}`sr i` maps to $`t (e_1 t)^i`. -/
 @[simp]
 theorem pinDihedral_sr (hr2 : r2 ^ 2 = 2) (i : ZMod 8) :
     pinDihedral hr2 (sr i) = pinT r2 * (pinE1 * pinT r2) ^ i.val := by
   rw [← pinDihedral_r hr2 i, pinDihedral, dihedralHom_sr_units, dihedralHom_r_units]
 
-/-- The central element `r⁴` of `D₁₆` maps to `−1`. -/
+/-- The central element $`r^4` of $`D_{16}` maps to $`-1`. -/
 theorem pinDihedral_r_four (hr2 : r2 ^ 2 = 2) : pinDihedral hr2 (r 4) = -1 := by
   rw [pinDihedral_r, ZMod.val_ofNat_of_lt (by norm_num), pinE1_mul_pinT_pow_four hr2]
 
-/-- **`D₁₆` lies over `C₂ ≀ C₂`:** `pinDihedral z` is a `Pin⁺` lift of the signed permutation of
-the image of `z` under `TauCeti.dihedralToWreath`. -/
+/-- *$`D_{16}` lies over $`C_2 \wr C_2`:* {forward}`TauCeti.pinDihedral` at $`z` is a
+$`\operatorname{Pin}^+` lift of the signed permutation of the image of {lean}`z` under
+{name}`TauCeti.dihedralToWreath`. -/
 theorem isPinLift_pinDihedral (hr2 : r2 ^ 2 = 2) (z : DihedralGroup 8) :
     IsPinLift (pinDihedral hr2 z) (wreathSignedPerm (dihedralToWreath z)) := by
   -- On the generators: `e₁ t` lifts `diag(−1, 1) · e₂` and `t` lifts `e₂`.
@@ -678,13 +706,15 @@ theorem isPinLift_pinDihedral (hr2 : r2 ^ 2 = 2) (z : DihedralGroup 8) :
   · rw [← zero_add i, ← sr_mul_r, map_mul, map_mul, map_mul]
     exact hs.mul (by simpa using hpow i.val)
 
-/-- **The lift of `C₂ ≀ C₂` into `D₁₆`** through the section `TauCeti.wreathSection`,
-`(u s)ⁱ sʲ ↦ (e₁ t)ⁱ tʲ`. It lifts the signed permutations (`TauCeti.isPinLift_pinLift`), and its
-factor set is `(−1)^{c_{D₁₆}}` (`TauCeti.pinLift_mul_mul_inv`). -/
+/-- *The lift of $`C_2 \wr C_2` into $`D_{16}`* through the section {name}`TauCeti.wreathSection`,
+$`(u s)^i s^j \mapsto (e_1 t)^i t^j`. It lifts the signed permutations
+({forward}`TauCeti.isPinLift_pinLift`), and its factor set is $`(-1)^{c_{D_{16}}}`
+({forward}`TauCeti.pinLift_mul_mul_inv`). -/
 noncomputable def pinLift (hr2 : r2 ^ 2 = 2) (g : WreathC2) : Matrix (Fin 2) (Fin 2) F :=
   pinDihedral hr2 (wreathSection g)
 
-/-- `pinLift g` is the image under `TauCeti.pinDihedral` of the section value `wreathSection g`. -/
+/-- {lean}`pinLift hr2 g` is the image under {name}`TauCeti.pinDihedral` of the section value
+{lean}`wreathSection g`. -/
 theorem pinLift_def (hr2 : r2 ^ 2 = 2) (g : WreathC2) :
     pinLift hr2 g = pinDihedral hr2 (wreathSection g) :=
   (rfl)
@@ -694,15 +724,17 @@ theorem pinLift_def (hr2 : r2 ^ 2 = 2) (g : WreathC2) :
 theorem pinLift_one (hr2 : r2 ^ 2 = 2) : pinLift hr2 1 = 1 := by
   rw [pinLift_def, wreathSection_one, map_one]
 
-/-- `pinLift g` is a `Pin⁺` lift of the signed permutation of `g`. -/
+/-- {lean}`pinLift hr2 g` is a $`\operatorname{Pin}^+` lift of the signed permutation of {lean}`g`.
+-/
 theorem isPinLift_pinLift (hr2 : r2 ^ 2 = 2) (g : WreathC2) :
     IsPinLift (pinLift hr2 g) (wreathSignedPerm g) := by
   rw [pinLift_def]
   simpa using isPinLift_pinDihedral hr2 (wreathSection g)
 
-/-- **`pinLift` is multiplicative up to the sign `(−1)^{c_{D₁₆}}`:**
-`pinLift g · pinLift h = (−1)^{c_{D₁₆}(g, h)} · pinLift (g h)`, the image of
-`TauCeti.wreathSection_mul_wreathSection` under `TauCeti.pinDihedral`, which sends `r⁴` to `−1`. -/
+/-- *{name}`pinLift` is multiplicative up to the sign $`(-1)^{c_{D_{16}}}`:*
+$`\operatorname{pinLift}(g) \cdot \operatorname{pinLift}(h) = (-1)^{c_{D_{16}}(g, h)} \cdot \operatorname{pinLift}(g h)`,
+the image of {name}`TauCeti.wreathSection_mul_wreathSection` under {name}`TauCeti.pinDihedral`,
+which sends $`r^4` to $`-1`. -/
 theorem pinLift_mul_pinLift (hr2 : r2 ^ 2 = 2) (g h : WreathC2) :
     pinLift hr2 g * pinLift hr2 h = (-1) ^ (wreathD16Cocycle (g, h)).val * pinLift hr2 (g * h) := by
   rw [pinLift_def, pinLift_def, pinLift_def, ← map_mul, wreathSection_mul_wreathSection, map_mul]
@@ -714,9 +746,10 @@ theorem pinLift_mul_pinLift (hr2 : r2 ^ 2 = 2) (g h : WreathC2) :
   · rw [h0, ZMod.val_zero, Nat.cast_zero, mul_zero, ← one_def, map_one, pow_zero]
   · rw [h1, ZMod.val_one, Nat.cast_one, mul_one, pow_one, pinDihedral_r_four]
 
-/-- **The factor set of `pinLift` is `c_{D₁₆}`,** the `D₁₆` extension cocycle
-`TauCeti.wreathD16Cocycle` read as a sign:
-`pinLift g · pinLift h · pinLift (g h)⁻¹ = (−1)^{c_{D₁₆}(g, h)}`. -/
+/-- *The factor set of {name}`pinLift` is $`c_{D_{16}}`,* the $`D_{16}` extension cocycle
+{name}`TauCeti.wreathD16Cocycle` read as a sign:
+$`\operatorname{pinLift}(g) \cdot \operatorname{pinLift}(h) \cdot \operatorname{pinLift}(g h)^{-1} = (-1)^{c_{D_{16}}(g, h)}`.
+-/
 theorem pinLift_mul_mul_inv (hr2 : r2 ^ 2 = 2) (g h : WreathC2) :
     pinLift hr2 g * pinLift hr2 h * (pinLift hr2 (g * h))⁻¹ =
       (-1) ^ (wreathD16Cocycle (g, h)).val := by

@@ -7,28 +7,37 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import TauCeti.Analysis.Fourier.FiniteAbelian.ModuleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform on square matrices for the trace pairing
 
-For an additive character `ψ` of a finite commutative semiring `R` with values in a commutative
-semiring `Λ`, `AddChar.traceFourier ψ f y = ∑ x, f x * ψ (Tr (y x))` is the unnormalized Fourier
-transform of a function `f` on `n × n` matrices over `R` for the trace pairing
-`(y, x) ↦ Tr (y x)`, `AddChar.traceFourier_apply`. The transform is `Λ`-linear in `f`.
+For an additive character $`\psi` of a finite commutative semiring $`R` with values in a commutative
+semiring $`\Lambda`,
+$`\operatorname{traceFourier}(\psi, f, y) = \sum_x f(x) \, \psi(\operatorname{Tr}(y x))` is the
+unnormalized Fourier transform of a function $`f` on $`n \times n` matrices over $`R` for the trace
+pairing $`(y, x) \mapsto \operatorname{Tr}(y x)`, {forward}`AddChar.traceFourier_apply`. The
+transform is $`\Lambda`-linear in $`f`.
 
-When `R` is a ring, `ψ` is primitive and `Λ` is a domain, the trace pairing is orthogonal:
-the sum of `ψ (Tr (y x))` over all `x` vanishes for every nonzero `y`,
-`AddChar.IsPrimitive.sum_trace_mul_eq_zero`. This is the orthogonality relation behind Fourier
-inversion on matrices.
+When $`R` is a ring, $`\psi` is primitive and $`\Lambda` is a domain, the trace pairing is
+orthogonal: the sum of $`\psi(\operatorname{Tr}(y(x)))` over all $`x` vanishes for every nonzero
+$`y`, {forward}`AddChar.IsPrimitive.sum_trace_mul_eq_zero`. This is the orthogonality relation
+behind Fourier inversion on matrices.
 
 ## Provenance
 
-The orthogonality relation adapts `New.sum_addChar_trace_mul` (file
-`src/Lib/General/Analysis/FiniteFourier.lean`) of L. Alpöge's Lean formalization of the
-Riemann hypothesis for Dirichlet L-functions,
-https://github.com/leanprover-community/riemann-hypothesis
-(commit `af5639fc3c5697fd8050d3fb58515e2efc606139`), there stated for complex values and
-rectangular matrices. The transform here is `AddChar.fourierTransform` for the trace functional.
+The orthogonality relation adapts the source's lemma on sums of an additive character over traces of
+matrix products (file [src/Lib/General/Analysis/FiniteFourier.lean][FiniteFourier]) of L. Alpöge's
+Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
+https://github.com/leanprover-community/riemann-hypothesis (commit
+[af5639fc3c5697fd8050d3fb58515e2efc606139][riemannhypothesis-af5639f]), there stated for complex
+values and rectangular matrices. The transform here is {name}`AddChar.fourierTransform` for the
+trace functional.
+
+[FiniteFourier]: https://github.com/leanprover-community/riemann-hypothesis/blob/af5639fc3c5697fd8050d3fb58515e2efc606139/src/Lib/General/Analysis/FiniteFourier.lean
+[riemannhypothesis-af5639f]: https://github.com/leanprover-community/riemann-hypothesis/tree/af5639fc3c5697fd8050d3fb58515e2efc606139
 -/
 
 public section
@@ -78,8 +87,8 @@ end CommSemiring
 
 variable [CommRing R]
 
-/-- For a primitive additive character with values in a domain, the trace pairing is
-orthogonal: the sum of `ψ (Tr (y x))` over all square matrices `x` vanishes when `y ≠ 0`. -/
+/-- For a primitive additive character with values in a domain, the trace pairing is orthogonal: the
+sum of $`\psi(\operatorname{Tr}(y(x)))` over all square matrices $`x` vanishes when $`y \ne 0`. -/
 theorem IsPrimitive.sum_trace_mul_eq_zero [CommRing Λ] [IsDomain Λ] {ψ : AddChar R Λ}
     (hψ : ψ.IsPrimitive) {y : Matrix n n R} (hy : y ≠ 0) :
     ∑ x : Matrix n n R, ψ (y * x).trace = 0 := by

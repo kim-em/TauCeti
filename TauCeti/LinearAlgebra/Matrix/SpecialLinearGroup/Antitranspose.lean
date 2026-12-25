@@ -7,21 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.Matrix.Antitranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antitranspose on the special linear group
 
-The antitranspose `(a b; c d) ↦ (d b; c a)`, the reflection of a matrix in its antidiagonal,
-preserves determinants and reverses products, so it restricts to an anti-involution of
-`SL(m, R)`. On `SL(2, ℤ)` it fixes the translation `T`.
+The antitranspose
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mapsto \begin{pmatrix} d & b \\ c & a \end{pmatrix}`,
+the reflection of a matrix in its antidiagonal, preserves determinants and reverses products, so it
+restricts to an anti-involution of $`\operatorname{SL}(m, R)`. On
+$`\operatorname{SL}(2, \mathbb{Z})` it fixes the translation $`T`.
 
 ## Main declarations
 
-* `Matrix.SpecialLinearGroup.antitranspose`: the antitranspose on `SL(m, R)`.
-* `Matrix.SpecialLinearGroup.antitranspose_mul`: it reverses products.
-* `Matrix.SpecialLinearGroup.antitranspose_inv`: it commutes with inversion.
-* `Matrix.SpecialLinearGroup.antitranspose_antitranspose`: it is an involution.
-* `Matrix.SpecialLinearGroup.antitranspose_T`: it fixes `ModularGroup.T`.
+* {forward}`Matrix.SpecialLinearGroup.antitranspose`: the antitranspose on
+  $`\operatorname{SL}(m, R)`.
+* {forward}`Matrix.SpecialLinearGroup.antitranspose_mul`: it reverses products.
+* {forward}`Matrix.SpecialLinearGroup.antitranspose_inv`: it commutes with inversion.
+* {forward}`Matrix.SpecialLinearGroup.antitranspose_antitranspose`: it is an involution.
+* {forward}`Matrix.SpecialLinearGroup.antitranspose_T`: it fixes {name}`ModularGroup.T`.
 -/
 
 public section
@@ -59,7 +65,8 @@ theorem antitranspose_inv (g : SL(m, R)) : antitranspose g⁻¹ = (antitranspose
 theorem antitranspose_antitranspose (g : SL(m, R)) : antitranspose (antitranspose g) = g :=
   Subtype.ext (Matrix.antitranspose_antitranspose _)
 
-/-- The antitranspose fixes the translation `T = (1 1; 0 1)`. -/
+/-- The antitranspose fixes the translation {name}`ModularGroup.T`
+$`= \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`. -/
 @[simp]
 theorem antitranspose_T : antitranspose ModularGroup.T = ModularGroup.T := by
   ext i j

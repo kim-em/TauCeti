@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.RowCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rows and columns of matrices
 
-`Matrix.updateCol_mul_updateCol_apply_self` computes the replaced column of a product of matrices
-with the same column replaced, when the new column of the right factor is `1` at that index and
-supported on a set of rows together with it. `Matrix.eq_transpose_of_fin_one` writes a matrix with
-one column as the transpose of the row matrix of that column.
-`Matrix.submatrix_zero_succAbove_of_vecCons` and `Matrix.submatrix_succ_succAbove_of_vecCons`
-delete a column of the matrix `(v, A)` obtained by prepending a column `v` to `A`.
-`Matrix.mul_of_label_eq_of_label_mul` assembles an intertwining identity row by row when the
-left multiplier preserves the row labels.
+{forward}`Matrix.updateCol_mul_updateCol_apply_self` computes the replaced column of a product of
+matrices with the same column replaced, when the new column of the right factor is $`1` at that
+index and supported on a set of rows together with it. {forward}`Matrix.eq_transpose_of_fin_one`
+writes a matrix with one column as the transpose of the row matrix of that column.
+{forward}`Matrix.submatrix_zero_succAbove_of_vecCons` and
+{forward}`Matrix.submatrix_succ_succAbove_of_vecCons` delete a column of the matrix $`(v, A)`
+obtained by prepending a column $`v` to $`A`. {forward}`Matrix.mul_of_label_eq_of_label_mul`
+assembles an intertwining identity row by row when the left multiplier preserves the row labels.
 
-For the single column `vc = replicateCol ι v` of a vector `v` (`ι` with one element) and a square
-matrix `A`, `Matrix.conjTranspose_replicateCol_mul_mul_replicateCol` computes the `1 × 1` matrix
-`vcᴴ A vc` as the scalar `star v ⬝ᵥ A *ᵥ v`, the value at `v` of the sesquilinear form of `A`, and
-`Matrix.replicateCol_mul_conjTranspose_replicateCol_mul` the rank-one matrix `vc (vcᴴ A)` as
-`vecMulVec v (star v ᵥ* A)`.
+For the single column $`vc = \operatorname{replicateCol}(\iota, v)` of a vector $`v` ($`\iota` with
+one element) and a square matrix $`A`,
+{forward}`Matrix.conjTranspose_replicateCol_mul_mul_replicateCol` computes the $`1 \times 1` matrix
+$`vc^{\mathsf{H}} A \, vc` as the scalar $`\operatorname{star}(v) \cdot_{v} (A \ast_{v} v)`, the
+value at $`v` of the sesquilinear form of $`A`, and
+{forward}`Matrix.replicateCol_mul_conjTranspose_replicateCol_mul` the rank-one matrix
+$`vc \, (vc^{\mathsf{H}} A)` as
+$`\operatorname{vecMulVec}(v, \operatorname{vecMul}(\operatorname{star}(v), A))`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Replacing column `i` of `P` by `v` makes the `i`-th diagonal entry of the
-congruence of `b` equal to the value of its form at `v`. -/
+/-- Replacing column {lean}`i` of {lean}`P` by {lean}`v` makes the {lean}`i`-th diagonal entry of
+the congruence of {lean}`b` equal to the value of its form at {lean}`v`. -/
 @[simp]
 theorem conjTranspose_mul_mul_updateCol_apply_self {m n R : Type*} [Fintype m]
     [DecidableEq n] [NonUnitalSemiring R] [Star R]
@@ -40,8 +46,8 @@ theorem conjTranspose_mul_mul_updateCol_apply_self {m n R : Type*} [Fintype m]
   rw [mul_mul_apply, ← updateRow_conjTranspose, updateRow_self,
     ← updateRow_transpose, updateRow_self]
 
-/-- The column `a` of a product of matrices with replaced columns `a`, when the new column `y` of
-the right factor is `1` at `a` and supported on `S ∪ {a}`. -/
+/-- The column {lean}`a` of a product of matrices with replaced columns {lean}`a`, when the new
+column {lean}`y` of the right factor is $`1` at {lean}`a` and supported on {lean}`S ∪ {a}`. -/
 theorem updateCol_mul_updateCol_apply_self {l p T : Type*} [NonAssocSemiring T] [Fintype p]
     [DecidableEq p] {J : Matrix l p T} {H : Matrix p p T} (a : p) (x : l → T) (y : p → T)
     (S : Finset p) (haS : a ∉ S) (hya : y a = 1) (hy : ∀ k, k ∉ S → k ≠ a → y k = 0) (i : l) :
@@ -59,23 +65,23 @@ theorem updateCol_mul_updateCol_apply_self {l p T : Type*} [NonAssocSemiring T] 
     ← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
   simp
 
-/-- A matrix with one column is the transpose of the row matrix of its column `0`. -/
+/-- A matrix with one column is the transpose of the row matrix of its column $`0`. -/
 theorem eq_transpose_of_fin_one {m R : Type*} (A : Matrix m (Fin 1) R) :
     A = (of ![fun r => A r 0])ᵀ := by
   ext r c
   fin_cases c
   rfl
 
-/-- Deleting the first column of the matrix `(v, A)`, with first column `v` followed by the
-columns of `A`, gives back `A`. -/
+/-- Deleting the first column of the matrix $`(v, A)`, with first column {lean}`v` followed by the
+columns of {lean}`A`, gives back {lean}`A`. -/
 theorem submatrix_zero_succAbove_of_vecCons {m R : Type*} (v : m → R) {p : ℕ}
     (A : Matrix m (Fin p) R) :
     (of fun r ↦ vecCons (v r) (A r)).submatrix id (0 : Fin (p + 1)).succAbove = A := by
   ext r c
   simp
 
-/-- Deleting the column `i + 1` of the matrix `(v, A)` gives `(v, A')`, where `A'` is `A` with its
-column `i` deleted. -/
+/-- Deleting the column $`i + 1` of the matrix $`(v, A)` gives $`(v, A')`, where $`A'` is {lean}`A`
+with its column {lean}`i` deleted. -/
 theorem submatrix_succ_succAbove_of_vecCons {m R : Type*} (v : m → R) {p : ℕ}
     (A : Matrix m (Fin (p + 1)) R) (i : Fin (p + 1)) :
     (of fun r ↦ vecCons (v r) (A r)).submatrix id i.succ.succAbove =
@@ -108,8 +114,9 @@ section Form
 
 variable {ι m R : Type*} [Unique ι] [Fintype m] [Semiring R] [StarRing R]
 
-/-- For the column `vc = replicateCol ι v` of a vector `v`, the `1 × 1` matrix `vcᴴ A vc` is the
-scalar `star v ⬝ᵥ A *ᵥ v`, the value at `v` of the sesquilinear form of `A`. -/
+/-- For the column $`vc = \operatorname{replicateCol}(\iota, v)` of a vector {lean}`v`, the
+$`1 \times 1` matrix $`vc^{\mathsf{H}} A \, vc` is the scalar {lean}`star v ⬝ᵥ A *ᵥ v`, the value at
+{lean}`v` of the sesquilinear form of {lean}`A`. -/
 theorem conjTranspose_replicateCol_mul_mul_replicateCol [DecidableEq ι] (v : m → R)
     (A : Matrix m m R) :
     (replicateCol ι v)ᴴ * A * replicateCol ι v = (star v ⬝ᵥ A *ᵥ v) • (1 : Matrix ι ι R) := by
@@ -118,8 +125,8 @@ theorem conjTranspose_replicateCol_mul_mul_replicateCol [DecidableEq ι] (v : m 
   rw [Matrix.mul_assoc, ← replicateCol_mulVec, conjTranspose_replicateCol]
   simp [Matrix.mul_apply, dotProduct]
 
-/-- For the column `vc = replicateCol ι v` of a vector `v`, the rank-one matrix `vc (vcᴴ A)` is
-`vecMulVec v (star v ᵥ* A)`. -/
+/-- For the column $`vc = \operatorname{replicateCol}(\iota, v)` of a vector {lean}`v`, the rank-one
+matrix $`vc \, (vc^{\mathsf{H}} A)` is {lean}`vecMulVec v (star v ᵥ* A)`. -/
 theorem replicateCol_mul_conjTranspose_replicateCol_mul (v : m → R) (A : Matrix m m R) :
     replicateCol ι v * ((replicateCol ι v)ᴴ * A) = vecMulVec v (star v ᵥ* A) := by
   rw [vecMulVec_eq ι, replicateRow_vecMul, conjTranspose_replicateCol]

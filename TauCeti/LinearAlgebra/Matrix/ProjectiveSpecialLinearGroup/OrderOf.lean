@@ -11,35 +11,41 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hyperbolic elements of `PSL(2)` have infinite order, and torsion is elliptic
+# Hyperbolic elements of $`\operatorname{PSL}(2)` have infinite order, and torsion is elliptic
 
-Over a commutative ring without zero divisors the center of `SL(2, R)` is `{±1}`, so
-`PSL(2, R) = SL(2, R) ⧸ {±1}` and the trace of a matrix of `SL(2, R)` is determined up to sign by
-its class in `PSL(2, R)`. Over a linearly ordered commutative ring, an element of `PSL(2, R)` whose
-representatives have trace of absolute value greater than `2` — a hyperbolic element, in the sense
-of `Matrix.IsHyperbolic` — has infinite order. Since parabolic elements also have infinite order
-(`Matrix.ProjectiveSpecialLinearGroup.IsParabolic.not_isOfFinOrder`), every nontrivial element of
-finite order of `PSL(2, R)` has elliptic representatives: their trace has absolute value less
-than `2`.
+Over a commutative ring without zero divisors the center of $`\operatorname{SL}(2, R)` is
+$`\{\pm 1\}`, so $`\operatorname{PSL}(2, R) = \operatorname{SL}(2, R) / \{\pm 1\}` and the trace of
+a matrix of $`\operatorname{SL}(2, R)` is determined up to sign by its class in
+$`\operatorname{PSL}(2, R)`. Over a linearly ordered commutative ring, an element of
+$`\operatorname{PSL}(2, R)` whose representatives have trace of absolute value greater than $`2` — a
+hyperbolic element, in the sense of {name}`Matrix.IsHyperbolic` — has infinite order. Since
+parabolic elements also have infinite order
+({name}`Matrix.ProjectiveSpecialLinearGroup.IsParabolic.not_isOfFinOrder`), every nontrivial element
+of finite order of $`\operatorname{PSL}(2, R)` has elliptic representatives: their trace has
+absolute value less than $`2`.
 
-The matrix computations behind this are in `TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`. The
-elliptic counterpart over `ℝ`, for traces `± 2 cos (π / k)`, is in
-`TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic`.
+The matrix computations behind this are in {module}`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`. The
+elliptic counterpart over $`\mathbb{R}`, for traces $`\pm 2 \cos (\pi / k)`, is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic`.
 
 ## Main results
 
-* `Matrix.ProjectiveSpecialLinearGroup.not_isOfFinOrder_mk_of_two_lt_abs_trace`: if
-  `2 < |trace A|`, then the class of `A` has infinite order.
-* `Matrix.ProjectiveSpecialLinearGroup.not_isOfFinOrder_mk_of_isHyperbolic`: the same, for `A`
-  hyperbolic in the sense of `Matrix.IsHyperbolic`.
-* `Matrix.ProjectiveSpecialLinearGroup.isElliptic_of_isOfFinOrder_mk`: a matrix of `SL(2, R)`
-  whose class in `PSL(2, R)` is nontrivial of finite order is elliptic.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.not_isOfFinOrder_mk_of_two_lt_abs_trace`: if
+  $`2 < |\operatorname{trace}(A)|`, then the class of $`A` has infinite order.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.not_isOfFinOrder_mk_of_isHyperbolic`: the same, for
+  $`A` hyperbolic in the sense of {name}`Matrix.IsHyperbolic`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isElliptic_of_isOfFinOrder_mk`: a matrix of
+  $`\operatorname{SL}(2, R)` whose class in $`\operatorname{PSL}(2, R)` is nontrivial of finite
+  order is elliptic.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.1.
 -/
 
@@ -51,10 +57,10 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A **hyperbolic element of `PSL(2, R)` has infinite order**: if a matrix of `SL(2, R)` has
-trace of absolute value greater than `2`, then its class in `PSL(2, R)` has infinite order, since
-every nonzero power of the matrix again has trace of absolute value greater than `2`, while `±1`
-have trace `±2`. -/
+/-- A *hyperbolic element of $`\operatorname{PSL}(2, R)` has infinite order*: if a matrix of
+$`\operatorname{SL}(2, R)` has trace of absolute value greater than $`2`, then its class in
+$`\operatorname{PSL}(2, R)` has infinite order, since every nonzero power of the matrix again has
+trace of absolute value greater than $`2`, while $`\pm1` have trace $`\pm2`. -/
 theorem not_isOfFinOrder_mk_of_two_lt_abs_trace {A : SL(2, R)}
     (h : 2 < |(A : Matrix (Fin 2) (Fin 2) R).trace|) : ¬ IsOfFinOrder (A : PSL(2, R)) := by
   rw [isOfFinOrder_iff_pow_eq_one]
@@ -65,16 +71,17 @@ theorem not_isOfFinOrder_mk_of_two_lt_abs_trace {A : SL(2, R)}
   rw [← SpecialLinearGroup.coe_pow] at htr
   rcases hpow with hpow | hpow <;> simp [hpow] at htr
 
-/-- If a matrix of `SL(2, R)` is hyperbolic, in the sense of `Matrix.IsHyperbolic`, then its class
-in `PSL(2, R)` has infinite order. -/
+/-- If a matrix of $`\operatorname{SL}(2, R)` is hyperbolic, in the sense of
+{name}`Matrix.IsHyperbolic`, then its class in $`\operatorname{PSL}(2, R)` has infinite order. -/
 theorem not_isOfFinOrder_mk_of_isHyperbolic {A : SL(2, R)}
     (h : (A : Matrix (Fin 2) (Fin 2) R).IsHyperbolic) : ¬ IsOfFinOrder (A : PSL(2, R)) :=
   not_isOfFinOrder_mk_of_two_lt_abs_trace ((isHyperbolic_iff_two_lt_abs_trace A.det_coe).1 h)
 
-/-- **Torsion in `PSL(2, R)` is elliptic**: if the class of a matrix `A` of `SL(2, R)` is a
-nontrivial element of finite order of `PSL(2, R)`, then `A` is elliptic, that is,
-`|trace A| < 2`. A larger trace makes the class hyperbolic, and the trace `± 2` makes it trivial
-or parabolic; both hyperbolic and parabolic elements have infinite order. -/
+/-- *Torsion in $`\operatorname{PSL}(2, R)` is elliptic*: if the class of a matrix {lean}`A` of
+$`\operatorname{SL}(2, R)` is a nontrivial element of finite order of $`\operatorname{PSL}(2, R)`,
+then {lean}`A` is elliptic, that is, {lean}`|Matrix.trace (A : Matrix (Fin 2) (Fin 2) R)| < 2`. A
+larger trace makes the class hyperbolic, and the trace $`\pm 2` makes it trivial or parabolic; both
+hyperbolic and parabolic elements have infinite order. -/
 theorem isElliptic_of_isOfFinOrder_mk {A : SL(2, R)} (h : IsOfFinOrder (A : PSL(2, R)))
     (h1 : (A : PSL(2, R)) ≠ 1) : (A : Matrix (Fin 2) (Fin 2) R).IsElliptic := by
   rw [isElliptic_iff_abs_trace_lt_two A.det_coe]

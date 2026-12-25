@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Star.Projection.Equiv
 public import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition of star projections
@@ -14,7 +17,7 @@ public import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 Over commutative coefficients, transposition induces an involutive permutation of the
 star projections.
 
-* `Matrix.isStarProjection_transpose_iff`: transposition preserves and reflects matrix
+* {forward}`Matrix.isStarProjection_transpose_iff`: transposition preserves and reflects matrix
   projections over commutative coefficients.
 -/
 

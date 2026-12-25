@@ -9,25 +9,30 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 import TauCeti.Data.List.OfFn
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace of a Hermitian square
 
 The trace of the square of a Hermitian complex matrix is the sum of its squared entry norms. The
 trace of the product of a Hermitian and a skew-Hermitian matrix is purely imaginary
-(`Matrix.IsHermitian.re_trace_mul_eq_zero_of_conjTranspose_eq_neg`), and the trace of the product of
-two skew-Hermitian matrices is real (`Matrix.im_trace_mul_eq_zero_of_conjTranspose_eq_neg`).
-Over a commutative star ring, the star of `tr(z B)` for a Hermitian `B` is `tr(zᴴ B)`
-(`Matrix.IsHermitian.star_trace_mul`). Over any star ring, the star of the trace of a product of
-Hermitian matrices is the trace of their product in the reverse order
-(`Matrix.star_trace_list_ofFn_prod_of_isHermitian`).
+({forward}`Matrix.IsHermitian.re_trace_mul_eq_zero_of_conjTranspose_eq_neg`), and the trace of the
+product of two skew-Hermitian matrices is real
+({forward}`Matrix.im_trace_mul_eq_zero_of_conjTranspose_eq_neg`). Over a commutative star ring, the
+star of $`\operatorname{tr}(z B)` for a Hermitian $`B` is $`\operatorname{tr}(z^{\mathsf{H}} B)`
+({forward}`Matrix.IsHermitian.star_trace_mul`). Over any star ring, the star of the trace of a
+product of Hermitian matrices is the trace of their product in the reverse order
+({forward}`Matrix.star_trace_list_ofFn_prod_of_isHermitian`).
 -/
 
 public section
 
 namespace Matrix
 
-/-- The star of the trace `tr(z B)` of a product with a Hermitian matrix `B` is `tr(zᴴ B)`. -/
+/-- The star of the trace $`\operatorname{tr}(z B)` of a product with a Hermitian matrix {lean}`B`
+is $`\operatorname{tr}(z^{\mathsf{H}} B)`. -/
 theorem IsHermitian.star_trace_mul {R p : Type*} [NonUnitalNonAssocCommSemiring R] [StarRing R]
     [Fintype p] {B : Matrix p p R} (hB : B.IsHermitian) (z : Matrix p p R) :
     star (z * B).trace = (zᴴ * B).trace := by
@@ -51,8 +56,8 @@ theorem IsHermitian.trace_mul_self_eq_sum_norm_sq {ι : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   rw [← hA.apply j i, Complex.star_def, Complex.mul_conj']
 
-/-- The trace `tr(H X)` of the product of a Hermitian matrix `H` and a skew-Hermitian matrix `X`
-is purely imaginary. -/
+/-- The trace $`\operatorname{tr}(H X)` of the product of a Hermitian matrix {lean}`H` and a
+skew-Hermitian matrix {lean}`X` is purely imaginary. -/
 theorem IsHermitian.re_trace_mul_eq_zero_of_conjTranspose_eq_neg {𝕜 ι : Type*} [RCLike 𝕜]
     [Fintype ι] {H X : Matrix ι ι 𝕜} (hH : H.IsHermitian) (hX : Xᴴ = -X) :
     RCLike.re (H * X).trace = 0 := by
@@ -62,7 +67,8 @@ theorem IsHermitian.re_trace_mul_eq_zero_of_conjTranspose_eq_neg {𝕜 ι : Type
   simp only [RCLike.star_def, RCLike.conj_re, map_neg] at this
   linarith
 
-/-- The trace `tr(X Y)` of the product of two skew-Hermitian matrices `X` and `Y` is real. -/
+/-- The trace $`\operatorname{tr}(X Y)` of the product of two skew-Hermitian matrices {lean}`X` and
+{lean}`Y` is real. -/
 theorem im_trace_mul_eq_zero_of_conjTranspose_eq_neg {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
     {X Y : Matrix ι ι 𝕜} (hX : Xᴴ = -X) (hY : Yᴴ = -Y) :
     RCLike.im (X * Y).trace = 0 :=

@@ -13,18 +13,21 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.Basic
 import TauCeti.GroupTheory.Perm.Cycle.Enumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entries and traces of matrix powers as sums over walks
 
-For a square matrix `A` over a commutative semiring, the `(i, j)` entry of `A ^ (k + 1)` is the
-sum, over all walks `i = v₀ → v₁ → ⋯ → vₖ → vₖ₊₁ = j` of `k + 1` steps, of the products
-`A v₀ v₁ * A v₁ v₂ * ⋯ * A vₖ vₖ₊₁` of the entries along the walk. Taking the trace closes the
-walks up: for `k ≠ 0`,
+For a square matrix $`A` over a commutative semiring, the $`(i, j)` entry of $`A^{k + 1}` is the
+sum, over all walks $`i = v_0 \to v_1 \to \cdots \to v_k \to v_{k+1} = j` of $`k + 1` steps, of the
+products $`A(v_0, v_1) \cdot A(v_1, v_2) \cdot \cdots \cdot A(v_k, v_{k+1})` of the entries along
+the walk. Taking the trace closes the walks up: for $`k \ne 0`,
 
-`trace (A ^ k) = ∑ w : Fin k → ι, ∏ t, A (w t) (w (t + 1))`,
+{tactic}`trace (A ^ k) = ∑ w : Fin k → ι, ∏ t, A (w t) (w (t + 1))`,
 
-where the indices of the closed walk `w` are read cyclically through `finRotate k`.
+where the indices of the closed walk $`w` are read cyclically through {forward_lean}`finRotate k`.
 
 This is the trace-word expansion on which the moment method for random matrices rests: the
 expected moments of a random matrix are expanded into expectations of products of entries
@@ -32,22 +35,25 @@ indexed by closed walks, which are then analysed combinatorially.
 
 ## Main results
 
-* `Matrix.pow_succ_apply_eq_sum_prod`: the entries of `A ^ (k + 1)` as sums over walks.
-* `Matrix.trace_pow_eq_sum_prod`: the trace of `A ^ k`, `k ≠ 0`, as a sum over closed walks.
-* `Matrix.trace_mul_pow_eq_sum_prod`: the analogous expansion for a rectangular product.
-* `Matrix.trace_mul_conjTranspose_pow_eq_sum_prod`: the trace of `(X * Xᴴ) ^ k` for a rectangular
-  matrix `X`, `k ≠ 0`, as a sum over closed walks alternating between row and column indices.
-* `Matrix.list_ofFn_prod_apply`, `Matrix.trace_list_ofFn_prod`: entries and trace of a product of
-  indexed matrices along `List.ofFn` as sums over walks and closed cyclic walks.
-* `Matrix.trace_list_ofFn_prod_mul_trace_list_ofFn_prod`: the product of the traces of two such
-  products as a sum over pairs of closed cyclic walks.
-* `Matrix.sum_prod_apply_perm_eq_prod_trace_list_ofFn_orbit`: splits the cyclic coordinate sum of
-  matrices over the orbits of a permutation into a product, over the orbits, of traces of the
+* {forward}`Matrix.pow_succ_apply_eq_sum_prod`: the entries of $`A^{k + 1}` as sums over walks.
+* {forward}`Matrix.trace_pow_eq_sum_prod`: the trace of $`A^k`, $`k \ne 0`, as a sum over closed
+  walks.
+* {forward}`Matrix.trace_mul_pow_eq_sum_prod`: the analogous expansion for a rectangular product.
+* {forward}`Matrix.trace_mul_conjTranspose_pow_eq_sum_prod`: the trace of $`(X X^{\mathsf{H}})^k`
+  for a rectangular matrix $`X`, $`k \ne 0`, as a sum over closed walks alternating between row and
+  column indices.
+* {forward}`Matrix.list_ofFn_prod_apply`, {forward}`Matrix.trace_list_ofFn_prod`: entries and trace
+  of a product of indexed matrices along {name}`List.ofFn` as sums over walks and closed cyclic
+  walks.
+* {forward}`Matrix.trace_list_ofFn_prod_mul_trace_list_ofFn_prod`: the product of the traces of two
+  such products as a sum over pairs of closed cyclic walks.
+* {forward}`Matrix.sum_prod_apply_perm_eq_prod_trace_list_ofFn_orbit`: splits the cyclic coordinate
+  sum of matrices over the orbits of a permutation into a product, over the orbits, of traces of the
   ordered matrix products along each orbit.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3.
 -/
 
@@ -57,9 +63,9 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
 
-/-- The `(i, j)` entry of `A ^ (k + 1)` is the sum, over the interior vertices `w` of the walks
-of `k + 1` steps from `i` to `j`, of the product of the entries of `A` along the walk
-`i, w 0, …, w (k - 1), j`. -/
+/-- The $`(i, j)` entry of $`A^{k + 1}` is the sum, over the interior vertices $`w` of the walks of
+$`k + 1` steps from {lean}`i` to {lean}`j`, of the product of the entries of {lean}`A` along the
+walk $`i, w 0, \ldots, w (k - 1), j`. -/
 theorem pow_succ_apply_eq_sum_prod (A : Matrix ι ι R) (k : ℕ) (i j : ι) :
     (A ^ (k + 1)) i j = ∑ w : Fin k → ι,
       ∏ t : Fin (k + 1),
@@ -74,10 +80,10 @@ theorem pow_succ_apply_eq_sum_prod (A : Matrix ι ι R) (k : ℕ) (i j : ι) :
     rw [Fin.consEquiv_apply, ← Fin.cons_snoc_eq_snoc_cons, Fin.prod_univ_succ (n := k + 1)]
     simp
 
-/-- **Trace-word expansion.** For `k ≠ 0`, the trace of `A ^ k` is the sum, over all closed walks
-`w : Fin k → ι` of length `k`, of the product of the entries of `A` along the steps
-`w t → w (t + 1)`, the indices being read cyclically. For `k = 0` the left side is the size of `ι`
-while the right side is `1`. -/
+/-- *Trace-word expansion.* For $`k \ne 0`, the trace of $`A^k` is the sum, over all closed walks
+$`w : \operatorname{Fin}(k) \to \iota` of length {lean}`k`, of the product of the entries of
+{lean}`A` along the steps $`w t \to w (t + 1)`, the indices being read cyclically. For $`k = 0` the
+left side is the size of {lean}`ι` while the right side is $`1`. -/
 theorem trace_pow_eq_sum_prod (A : Matrix ι ι R) {k : ℕ} (hk : k ≠ 0) :
     (A ^ k).trace = ∑ w : Fin k → ι, ∏ t, A (w t) (w (finRotate k t)) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
@@ -85,9 +91,9 @@ theorem trace_pow_eq_sum_prod (A : Matrix ι ι R) {k : ℕ} (hk : k ≠ 0) :
   rw [← (Fin.consEquiv fun _ ↦ ι).sum_comp, Fintype.sum_prod_type]
   simp [Fin.consEquiv_apply]
 
-/-- **Trace-word expansion of a rectangular product.** For `k ≠ 0`, the trace of
-`(A * B) ^ k` is the sum over closed walks alternating between the row and column indices
-of `A`, with factors from `A` on the outward steps and from `B` on the return steps. -/
+/-- *Trace-word expansion of a rectangular product.* For $`k \ne 0`, the trace of $`(A \cdot B)^k`
+is the sum over closed walks alternating between the row and column indices of {lean}`A`, with
+factors from {lean}`A` on the outward steps and from {lean}`B` on the return steps. -/
 theorem trace_mul_pow_eq_sum_prod {κ : Type*} [Fintype κ]
     (A : Matrix ι κ R) (B : Matrix κ ι R) {k : ℕ} (hk : k ≠ 0) :
     ((A * B) ^ k).trace = ∑ u : Fin k → ι, ∑ v : Fin k → κ,
@@ -95,18 +101,19 @@ theorem trace_mul_pow_eq_sum_prod {κ : Type*} [Fintype κ]
   rw [trace_pow_eq_sum_prod _ hk]
   simp only [Matrix.mul_apply, Finset.prod_univ_sum, Fintype.piFinset_univ]
 
-/-- **Trace-word expansion of `X * Xᴴ`.** For a rectangular matrix `X` and `k ≠ 0`, the trace of
-`(X * Xᴴ) ^ k` is the sum, over the closed walks `u 0, v 0, u 1, v 1, …, v (k - 1), u 0`
-alternating between row indices `u : Fin k → ι` and column indices `v : Fin k → κ`, of the
-products of the entries `X (u t) (v t)` and `star (X (u (t + 1)) (v t))` read along the walk,
-the row indices being read cyclically. -/
+/-- *Trace-word expansion of {lean}`X * Xᴴ`.* For a rectangular matrix {lean}`X` and $`k \ne 0`, the
+trace of {lean}`(X * Xᴴ) ^ k` is the sum, over the closed walks
+$`u 0, v 0, u 1, v 1, \ldots, v (k - 1), u 0` alternating between row indices $`u` of type
+{lean}`Fin k → ι` and column indices $`v : \operatorname{Fin}(k) \to \kappa`, of the products of the
+entries $`X(u(t), v(t))` and $`\operatorname{star}(X(u(t + 1), v(t)))` read along the walk, the row
+indices being read cyclically. -/
 theorem trace_mul_conjTranspose_pow_eq_sum_prod [Star R] {κ : Type*} [Fintype κ]
     (X : Matrix ι κ R) {k : ℕ} (hk : k ≠ 0) :
     ((X * Xᴴ) ^ k).trace = ∑ u : Fin k → ι, ∑ v : Fin k → κ,
       ∏ t, X (u t) (v t) * star (X (u (finRotate k t)) (v t)) := by
   simpa only [conjTranspose_apply] using trace_mul_pow_eq_sum_prod X Xᴴ hk
 
-/-- Entries of a product of `k + 1` matrices as sums over intermediate index paths. -/
+/-- Entries of a product of $`k + 1` matrices as sums over intermediate index paths. -/
 theorem list_ofFn_prod_apply {κ R : Type*} [Fintype κ] [DecidableEq κ] [CommSemiring R]
     {k : ℕ} (A : Fin (k + 1) → Matrix κ κ R) (i j : κ) :
     (List.ofFn A).prod i j =
@@ -133,7 +140,7 @@ theorem list_ofFn_prod_apply {κ R : Type*} [Fintype κ] [DecidableEq κ] [CommS
     rw [Fin.consEquiv_apply, ← Fin.cons_snoc_eq_snoc_cons, Fin.prod_univ_succ (n := k + 1)]
     simp
 
-/-- The trace of a product of `k` matrices (`k ≠ 0`) as a cyclic path sum. -/
+/-- The trace of a product of {lean}`k` matrices ($`k \ne 0`) as a cyclic path sum. -/
 theorem trace_list_ofFn_prod {κ R : Type*} [Fintype κ] [DecidableEq κ] [CommSemiring R]
     {k : ℕ} [NeZero k] (A : Fin k → Matrix κ κ R) :
     (List.ofFn A).prod.trace =
@@ -148,7 +155,7 @@ theorem trace_list_ofFn_prod {κ R : Type*} [Fintype κ] [DecidableEq κ] [CommS
   refine congrArg (A t (@Fin.cons m (fun _ ↦ κ) i d t)) ?_
   refine Fin.lastCases ?_ (fun s ↦ ?_) t <;> simp
 
-/-- The product of the traces of two products of matrices (`k₁ ≠ 0`, `k₂ ≠ 0`) as a sum over
+/-- The product of the traces of two products of matrices ($`k_1 \ne 0`, $`k_2 \ne 0`) as a sum over
 pairs of closed cyclic walks. -/
 theorem trace_list_ofFn_prod_mul_trace_list_ofFn_prod {κ R : Type*} [Fintype κ] [DecidableEq κ]
     [CommSemiring R] {k₁ k₂ : ℕ} [NeZero k₁] [NeZero k₂] (A : Fin k₁ → Matrix κ κ R)

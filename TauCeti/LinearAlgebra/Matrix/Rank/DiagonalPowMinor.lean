@@ -21,69 +21,95 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Algebra.Polynomial.DivX.Aeval
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power minors of diagonal-variable matrix products
 
-For a matrix `x : Matrix N N R` over a commutative ring `R` and a labelling `c : N → ι`, consider
-`y = diagonal (X ∘ c) * x.map C` over `MvPolynomial ι R`. Each `m`-th power minor `y.powMinor m a`
-is homogeneous of degree `∑ i : Fin m, (i : ℕ)`. Thus if `e : ι → M` has `Finsupp.weight e`
-injective on degree `∑ i : Fin m, (i : ℕ)`, the vanishing of `powMinor` for the specialized matrix
-over `AddMonoidAlgebra R M` (in particular `LaurentPolynomial R = AddMonoidAlgebra R ℤ`) forces
-`y.powMinor m a = 0`.
+For a matrix {forward_lean}`(x : Matrix N N R)` over a commutative ring $`R` and a labelling
+$`c : N \to \iota`, consider
+$`y = \operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)` over {name}`MvPolynomial`
+in variables $`\iota` with coefficients in $`R`.
+Each $`m`-th power minor {name}`Matrix.powMinor` of $`y` at $`m` and $`a` is homogeneous of degree
+{forward_lean}`∑ i : Fin m, (i : ℕ)`. Thus if $`e : \iota \to M` has {name}`Finsupp.weight` $`e`
+injective on degree {forward_lean}`∑ i : Fin m, (i : ℕ)`, the vanishing of {name}`Matrix.powMinor`
+for the specialized matrix over {name}`AddMonoidAlgebra` of $`R` and $`M` (in particular
+{forward_lean}`∀ (R : Type) [CommRing R], LaurentPolynomial R = AddMonoidAlgebra R ℤ`) forces
+$`\operatorname{powMinor}(y, m, a) = 0`.
 
-When `R` is an integral domain, `c : N → ι` is surjective, `x ∈ GL N R`, and
-`m ≤ Fintype.card ι + 1`, the vanishing of all `y.powMinor m a` forces `Fintype.card ι < m` and
-forces `x⁻¹` to be scalar on each fiber of `c`.
+When $`R` is an integral domain, $`c : N \to \iota` is surjective, $`x \in \operatorname{GL} N R`,
+and $`m \le \operatorname{card}(\iota) + 1`, the vanishing of all {name}`Matrix.powMinor` of $`y` at
+$`m` and $`a` forces $`\operatorname{card}(\iota) < m` and forces $`x^{-1}` to be
+scalar on each fiber of $`c`.
 
 ## Main results
 
-* `Matrix.isHomogeneous_powMinor_diagonal_X_mul`: each `powMinor` of `diagonal (X ∘ c) * x.map C`
-  is homogeneous of degree `∑ i : Fin m, (i : ℕ)`.
-* `Matrix.powMinor_diagonal_X_mul_eq_zero_of_powMinor_diagonal_single_eq_zero`: specialization along
-  an injective weight map `Finsupp.weight e` reflects the vanishing of `powMinor`.
-* `Matrix.totalDegree_optionEquivLeft_symm_charpoly_diagonal_X_mul_le`: the characteristic
-  polynomial of `diagonal (X ∘ c) * x.map C`, viewed in `MvPolynomial (Option ι) R`, has total
-  degree at most `Fintype.card N`.
-* `Matrix.inv_scalar_on_blocks_of_aeval_diagonal_X_mul_eq_zero`: if a polynomial `p` killing
-  `diagonal (X ∘ c) * x.map C` has nonzero `∏ i, X i` coefficient in `p.coeff 0`, then `x⁻¹` is
-  scalar on each fiber of `c`.
-* `Matrix.totalDegree_optionEquivLeft_symm_le_natDegree_of_dvd_charpoly_diagonal_X_mul`: any factor
-  `p` of `(diagonal (X ∘ c) * x.map C).charpoly` over an integral domain has total degree at most
-  `p.natDegree` when viewed in `MvPolynomial (Option ι) R`.
-* `Matrix.natDegree_eq_card_and_coeff_coeff_zero_ne_zero_of_dvd_charpoly_diagonal_X_mul`: a factor
-  `p` of `(diagonal (X ∘ c) * x.map C).charpoly` of degree at most `Fintype.card ι` killing
-  `diagonal (X ∘ c) * x.map C` (with `c` surjective and `x ∈ GL N R`) has degree `Fintype.card ι`
-  and nonzero squarefree monomial `∏ i, X i` in `p.coeff 0`.
-* `Matrix.card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_X_mul_eq_zero`: vanishing of all
-  `m`-th power minors for `m ≤ Fintype.card ι + 1` forces `Fintype.card ι < m` and `x⁻¹` scalar on
-  each fiber of `c`.
-* `Matrix.card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_single_eq_zero`: the corresponding
-  criterion over `AddMonoidAlgebra R M` under weight injectivity in degree `∑ i : Fin m, (i : ℕ)`.
-* `Matrix.exists_surjective_comp_eq_of_powMinor_diagonal_single_eq_zero`: the analogous vanishing
-  for `diagonal (fun p ↦ single (κ p) 1)` writes `κ = e ∘ c`, `c` onto, if every `e i` occurs.
+* {forward}`Matrix.isHomogeneous_powMinor_diagonal_X_mul`: each {name}`Matrix.powMinor` of
+  $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)` is homogeneous of degree
+  {forward_lean}`∑ i : Fin m, (i : ℕ)`.
+* {forward}`Matrix.powMinor_diagonal_X_mul_eq_zero_of_powMinor_diagonal_single_eq_zero`:
+  specialization along an injective weight map {name}`Finsupp.weight` $`e` reflects the vanishing of
+  {name}`Matrix.powMinor`.
+* {forward}`Matrix.totalDegree_optionEquivLeft_symm_charpoly_diagonal_X_mul_le`: the characteristic
+  polynomial of $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)`, viewed in
+  {name}`MvPolynomial` over $`R` in variables $`\operatorname{Option}(\iota)`, has total degree
+  at most {name}`Fintype.card` $`N`.
+* {forward}`Matrix.inv_scalar_on_blocks_of_aeval_diagonal_X_mul_eq_zero`: if a polynomial $`p`
+  killing $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)` has nonzero
+  $`\prod_i X_i` coefficient in $`\operatorname{coeff}(p, 0)`, then $`x^{-1}` is scalar on each
+  fiber of $`c`.
+* {forward}`Matrix.totalDegree_optionEquivLeft_symm_le_natDegree_of_dvd_charpoly_diagonal_X_mul`:
+  any factor $`p` of
+  $`\operatorname{charpoly}(\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C))` over
+  an integral domain has total degree at most {name}`Polynomial.natDegree` of $`p` when viewed in
+  {name}`MvPolynomial` over $`R` in variables $`\operatorname{Option}(\iota)`.
+* {forward}`Matrix.natDegree_eq_card_and_coeff_coeff_zero_ne_zero_of_dvd_charpoly_diagonal_X_mul`: a
+  factor $`p` of
+  $`\operatorname{charpoly}(\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C))` of
+  degree at most {name}`Fintype.card` ι killing
+  $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)` (with $`c` surjective and
+  $`x \in \operatorname{GL} N R`) has degree {name}`Fintype.card` ι and nonzero squarefree monomial
+  $`\prod_i X_i` in $`\operatorname{coeff}(p, 0)`.
+* {forward}`Matrix.card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_X_mul_eq_zero`: vanishing
+  of all $`m`-th power minors for $`m \le \operatorname{card}(\iota) + 1` forces
+  $`\operatorname{card}(\iota) < m` and $`x^{-1}` scalar on each fiber of $`c`.
+* {forward}`Matrix.card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_single_eq_zero`: the
+  corresponding criterion over {name}`AddMonoidAlgebra` of $`R` and $`M` under weight injectivity in
+  degree {forward_lean}`∑ i : Fin m, (i : ℕ)`.
+* {forward}`Matrix.exists_surjective_comp_eq_of_powMinor_diagonal_single_eq_zero`: the analogous
+  vanishing for $`\operatorname{diagonal}(p \mapsto \operatorname{single}(\kappa(p), 1))` writes
+  $`\kappa = e \circ c`, $`c` onto, if every $`e(i)` occurs.
 
 ## References
 
 * N. Boston, H. W. Lenstra, Jr., and K. A. Ribet, *Quotients of group rings arising from
   two-dimensional representations*, C. R. Acad. Sci. Paris Sér. I Math. 312 (1991), 323–328.
-* M. Harris and R. Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties*,
+* M. Harris and R. Taylor, _The Geometry and Cohomology of Some Simple Shimura Varieties_,
   Annals of Mathematics Studies 151, Princeton University Press, 2001, §VII.1.8.
 
 ## Provenance
 
 Ported from the community Riemann Hypothesis repository
-(<https://github.com/leanprover-community/riemann-hypothesis> at commit `bc0e48a9c6`, Apache 2.0),
-file `src/Lib/GaloisRep/KillingPolynomials.lean` (`New.isHomogeneous_powMinor_diagonal_X_mul`,
-`New.powMinor_diagonal_X_mul_eq_zero`, `New.HasNoSmallRelations.inv_scalar_on_blocks`), which
-descends from `grh-lean` (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026
-Anthropic, PBC). The port follows the earlier Tau Ceti port in
-<https://github.com/TauCetiProject/TauCeti/pull/51981>. Generalized from `Fin n → ℤ` over a normed
-field to an arbitrary index type `ι`, an arbitrary additive commutative monoid `M` of weights, and
-any integral domain `R`.
-`Matrix.exists_surjective_comp_eq_of_powMinor_diagonal_single_eq_zero` is adapted from
-`New.exists_surjective_comp_eq_of_powMinor_diagonal_eq_zero` of that `grh-lean` file (commit
-`72fead102f`), from integer weights over a normed field to unique-sums weights over a domain.
+({url}`https://github.com/leanprover-community/riemann-hypothesis` at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0), file
+[src/Lib/GaloisRep/KillingPolynomials.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/GaloisRep/KillingPolynomials.lean)
+(the source's homogeneity lemma for power minors, the source's vanishing lemma for power minors, the
+source's lemma that the inverse is scalar on blocks), which descends from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+Apache 2.0, Copyright 2026 Anthropic, PBC). The port follows the earlier Tau Ceti port in
+{url}`https://github.com/TauCetiProject/TauCeti/pull/51981`. Generalized from
+{forward_lean}`Fin n → ℤ` over a normed field to an arbitrary index type $`\iota`, an arbitrary
+additive commutative monoid $`M` of weights, and any integral domain $`R`.
+{forward}`Matrix.exists_surjective_comp_eq_of_powMinor_diagonal_single_eq_zero` is adapted from
+[New.exists_surjective_comp_eq_of_powMinor_diagonal_eq_zero][grhlean-377] of that
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) file (commit [72fead102f][grhlean-72fead1]), from integer
+weights over a normed field to unique-sums weights over a domain.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[grhlean-377]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/KillingPolynomials.lean#L377
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -96,8 +122,8 @@ section CommRing
 
 variable {N ι R M : Type*} [Fintype N] [DecidableEq N] [CommRing R]
 
-/-- Each minor `powMinor` of order `m` of `diagonal (X ∘ c) * x.map C` over `MvPolynomial ι R` is
-homogeneous of degree `∑ i : Fin m, (i : ℕ)`. -/
+/-- Each minor {name}`powMinor` of order {lean}`m` of {lean}`diagonal (X ∘ c) * x.map C` over
+{lean}`MvPolynomial ι R` is homogeneous of degree {lean}`∑ i : Fin m, (i : ℕ)`. -/
 theorem isHomogeneous_powMinor_diagonal_X_mul (c : N → ι) (x : Matrix N N R) (m : ℕ)
     (a : Fin m → N × N) :
     ((diagonal (X ∘ c) * x.map C).powMinor m a).IsHomogeneous (∑ i : Fin m, (i : ℕ)) := by
@@ -120,10 +146,11 @@ theorem isHomogeneous_powMinor_diagonal_X_mul (c : N → ι) (x : Matrix N N R) 
   simp only [submatrix_apply, id_eq, powRows_apply]
   exact (IsHomogeneous.prod (h := fun (i : Fin m) _ ↦ hy (σ i) (a i).fst (a i).snd)).C_mul _
 
-/-- If `Finsupp.weight e` is injective on exponent vectors of degree `∑ i : Fin m, (i : ℕ)` and the
-`m`-th power minor `powMinor` of `diagonal (fun p ↦ single (e (c p)) 1) * x.map singleZeroRingHom`
-over `AddMonoidAlgebra R M` vanishes at `a`, then the corresponding minor of
-`diagonal (X ∘ c) * x.map C` over `MvPolynomial ι R` vanishes as well. -/
+/-- If {name}`Finsupp.weight` $`e` is injective on exponent vectors of degree
+{lean}`∑ i : Fin m, (i : ℕ)` and the {lean}`m`-th power minor {name}`powMinor` of
+{lean}`diagonal (fun p ↦ AddMonoidAlgebra.single (e (c p)) (1 : R)) * (x : Matrix N N R).map AddMonoidAlgebra.singleZeroRingHom`
+over {lean}`AddMonoidAlgebra R M` vanishes at {lean}`a`, then the corresponding minor of
+{lean}`diagonal (X ∘ c) * x.map C` over {lean}`MvPolynomial ι R` vanishes as well. -/
 theorem powMinor_diagonal_X_mul_eq_zero_of_powMinor_diagonal_single_eq_zero [AddCommMonoid M]
     {c : N → ι} {e : ι → M} {x : Matrix N N R} {m : ℕ} {a : Fin m → N × N}
     (he : {α : ι →₀ ℕ | α.degree = ∑ i : Fin m, (i : ℕ)}.InjOn (Finsupp.weight e))
@@ -157,8 +184,9 @@ theorem powMinor_diagonal_X_mul_eq_zero_of_powMinor_diagonal_single_eq_zero [Add
   rw [h_zero] at h_support
   simpa using h_support.symm
 
-/-- Viewed in `MvPolynomial (Option ι) R` via `(optionEquivLeft R ι).symm`, the characteristic
-polynomial of `diagonal (X ∘ c) * x.map C` has total degree at most `Fintype.card N`. -/
+/-- Viewed in {lean}`MvPolynomial (Option ι) R` via {lean}`(optionEquivLeft R ι).symm`, the
+characteristic polynomial of {lean}`diagonal (X ∘ c) * x.map C` has total degree at most
+{lean}`Fintype.card N`. -/
 theorem totalDegree_optionEquivLeft_symm_charpoly_diagonal_X_mul_le (c : N → ι)
     (x : Matrix N N R) :
     ((optionEquivLeft R ι).symm (diagonal (X ∘ c) * x.map C).charpoly).totalDegree ≤
@@ -182,10 +210,11 @@ theorem totalDegree_optionEquivLeft_symm_charpoly_diagonal_X_mul_le (c : N → �
   rw [h_det]
   simpa using totalDegree_det_le hM
 
-/-- If `x ∈ GL N R` over a commutative ring without zero divisors and a polynomial `p` killing
-`diagonal (X ∘ c) * x.map C` has nonzero squarefree monomial `∏ i, X i` in `p.coeff 0`, then `x⁻¹`
-is scalar on each fiber of `c`: for `a ≠ b` with `c a = c b`, `x⁻¹ a b = 0` and
-`x⁻¹ a a = x⁻¹ b b`. -/
+/-- If $`x \in \operatorname{GL} N R` over a commutative ring without zero divisors and a polynomial
+{lean}`p` killing $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)` has nonzero
+squarefree monomial $`\prod_i X_i` in {lean}`p.coeff 0`, then $`x^{-1}` is scalar on each fiber of
+{lean}`c`: for $`a \ne b` with {lean}`c a = c b`, {lean}`x⁻¹ a b = 0` and {lean}`x⁻¹ a a = x⁻¹ b b`.
+-/
 theorem inv_scalar_on_blocks_of_aeval_diagonal_X_mul_eq_zero [Finite ι] [NoZeroDivisors R]
     {c : N → ι} {x : GL N R} {p : Polynomial (MvPolynomial ι R)}
     (hp_root : Polynomial.aeval (diagonal (X ∘ c) * (x : Matrix N N R).map C) p = 0)
@@ -244,8 +273,9 @@ section Domain
 
 variable {N ι R M : Type*} [Fintype N] [DecidableEq N] [CommRing R] [IsDomain R]
 
-/-- Over an integral domain `R`, any factor `p` of `(diagonal (X ∘ c) * x.map C).charpoly` has
-total degree at most `p.natDegree` when viewed in `MvPolynomial (Option ι) R`. -/
+/-- Over an integral domain {lean}`R`, any factor {lean}`p` of
+{lean}`(diagonal (X ∘ c) * x.map C).charpoly` has total degree at most {lean}`p.natDegree` when
+viewed in {lean}`MvPolynomial (Option ι) R`. -/
 theorem totalDegree_optionEquivLeft_symm_le_natDegree_of_dvd_charpoly_diagonal_X_mul
     {c : N → ι} {x : Matrix N N R} {p : Polynomial (MvPolynomial ι R)}
     (hdvd : p ∣ (diagonal (X ∘ c) * x.map C).charpoly) :
@@ -270,10 +300,13 @@ theorem totalDegree_optionEquivLeft_symm_le_natDegree_of_dvd_charpoly_diagonal_X
 
 variable [Fintype ι]
 
-/-- Let `R` be an integral domain, `c : N → ι` surjective, and `x ∈ GL N R`. If a factor `p` of
-`(diagonal (X ∘ c) * x.map C).charpoly` of degree at most `Fintype.card ι` kills
-`diagonal (X ∘ c) * x.map C`, then `p.natDegree = Fintype.card ι` and the squarefree monomial
-`∏ i, X i` has nonzero coefficient in `p.coeff 0`. -/
+/-- Let {lean}`R` be an integral domain, $`c : N \to \iota` surjective, and
+$`x \in \operatorname{GL} N R`. If a factor {lean}`p` of
+$`\operatorname{charpoly}(\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C))` of
+degree at most {lean}`Fintype.card ι` kills
+$`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)`, then
+{lean}`p.natDegree = Fintype.card ι` and the squarefree monomial $`\prod_i X_i` has nonzero
+coefficient in {lean}`p.coeff 0`. -/
 theorem natDegree_eq_card_and_coeff_coeff_zero_ne_zero_of_dvd_charpoly_diagonal_X_mul {c : N → ι}
     (hc : Function.Surjective c) {x : GL N R} {p : Polynomial (MvPolynomial ι R)}
     (hdvd : p ∣ (diagonal (X ∘ c) * (x : Matrix N N R).map C).charpoly)
@@ -319,10 +352,11 @@ theorem natDegree_eq_card_and_coeff_coeff_zero_ne_zero_of_dvd_charpoly_diagonal_
     omega
   exact ⟨by omega, hα_one ▸ hα⟩
 
-/-- Let `R` be an integral domain, `c : N → ι` surjective, `x ∈ GL N R`, and
-`m ≤ Fintype.card ι + 1`. If every `m`-th power minor `powMinor` of `diagonal (X ∘ c) * x.map C`
-vanishes, then `Fintype.card ι < m`, and `x⁻¹` is scalar on each fiber of `c`: for `a ≠ b` with
-`c a = c b`, `x⁻¹ a b = 0` and `x⁻¹ a a = x⁻¹ b b`. -/
+/-- Let {lean}`R` be an integral domain, $`c : N \to \iota` surjective,
+$`x \in \operatorname{GL} N R`, and {lean}`m ≤ Fintype.card ι + 1`. If every {lean}`m`-th power
+minor {name}`powMinor` of $`\operatorname{diagonal}(X \circ c) \cdot \operatorname{map}(x, C)`
+vanishes, then {lean}`Fintype.card ι < m`, and $`x^{-1}` is scalar on each fiber of {lean}`c`: for
+$`a \ne b` with $`c(a) = c(b)`, $`x^{-1} a b = 0` and $`x^{-1} a a = x^{-1} b b`. -/
 theorem card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_X_mul_eq_zero {c : N → ι}
     (hc : Function.Surjective c) {x : GL N R} {m : ℕ} (hm : m ≤ Fintype.card ι + 1)
     (h_vanish : ∀ a : Fin m → N × N,
@@ -353,11 +387,13 @@ theorem card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_X_mul_eq_zero {c :
   rw [← h_inv_K, ← h_inv_K]
   exact h_diag
 
-/-- Over `AddMonoidAlgebra R M` (including `LaurentPolynomial R = AddMonoidAlgebra R ℤ`), if
-`Finsupp.weight e` is injective on exponent vectors of degree `∑ i : Fin m, (i : ℕ)`, `c : N → ι`
-is surjective, `x ∈ GL N R`, and `m ≤ Fintype.card ι + 1`, then the vanishing of all `m`-th power
-minors `powMinor` of `diagonal (fun p ↦ single (e (c p)) 1) * x.map singleZeroRingHom` forces
-`Fintype.card ι < m` and forces `x⁻¹` to be scalar on each fiber of `c`. -/
+/-- Over {lean}`AddMonoidAlgebra R M` (including
+{lean}`LaurentPolynomial R = AddMonoidAlgebra R ℤ`), if {name}`Finsupp.weight` $`e` is injective on
+exponent vectors of degree {lean}`∑ i : Fin m, (i : ℕ)`, $`c : N \to \iota` is surjective,
+$`x \in \operatorname{GL} N R`, and {lean}`m ≤ Fintype.card ι + 1`, then the vanishing of all
+{lean}`m`-th power minors {name}`powMinor` of
+{lean}`diagonal (fun p ↦ AddMonoidAlgebra.single (e (c p)) (1 : R)) * (x : Matrix N N R).map AddMonoidAlgebra.singleZeroRingHom`
+forces {lean}`Fintype.card ι < m` and forces $`x^{-1}` to be scalar on each fiber of {lean}`c`. -/
 theorem card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_single_eq_zero [AddCommMonoid M]
     {c : N → ι} (hc : Function.Surjective c) {e : ι → M} {x : GL N R} {m : ℕ}
     (hm : m ≤ Fintype.card ι + 1)
@@ -370,9 +406,11 @@ theorem card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_single_eq_zero [Ad
   card_lt_and_inv_scalar_on_blocks_of_powMinor_diagonal_X_mul_eq_zero hc hm fun a ↦
     powMinor_diagonal_X_mul_eq_zero_of_powMinor_diagonal_single_eq_zero he (h_vanish a)
 
-/-- Over `AddMonoidAlgebra R M` with `M` having unique sums, if the distinct weights `e i` occur
-among the `κ p` and all minors `powMinor` of order `Fintype.card ι + 1` of
-`diagonal (fun p ↦ single (κ p) 1)` vanish, then `κ = e ∘ c` for a surjective `c : N → ι`. -/
+/-- Over {lean}`AddMonoidAlgebra R M` with {lean}`M` having unique sums, if the distinct weights
+$`e(i)` occur among the $`\kappa p` and all minors {name}`powMinor` of order
+{lean}`Fintype.card ι + 1` of
+$`\operatorname{diagonal}(p \mapsto \operatorname{single}(\kappa(p), 1))` vanish, then
+$`\kappa = e \circ c` for a surjective $`c : N \to \iota`. -/
 theorem exists_surjective_comp_eq_of_powMinor_diagonal_single_eq_zero [AddCommMonoid M]
     [UniqueSums M] {e : ι → M} (he : Function.Injective e) {κ : N → M}
     (hκ : ∀ i, e i ∈ Set.range κ)

@@ -13,27 +13,32 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Commute
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stabilizers of nonzero vectors in `SL(2, R)` are commutative
+# Stabilizers of nonzero vectors in $`\operatorname{SL}(2, R)` are commutative
 
-Over a commutative ring `R` without zero divisors, an element `A ∈ SL(2, R)` fixing a nonzero
-column vector `v` has trace `2`: `1 - A` kills `v`, so `det (1 - A) = 2 - tr A` vanishes. Two
-such elements `A = 1 + N` and `B = 1 + M` fixing the same `v` commute: the `2 × 2` minors
-comparing the entries of `N` and `M` vanish after multiplication by either coordinate of `v`,
-hence vanish, and together with `tr N = tr M = 0` they force `N M = M N`.
+Over a commutative ring $`R` without zero divisors, an element $`A \in \operatorname{SL}(2, R)`
+fixing a nonzero column vector $`v` has trace $`2`: $`1 - A` kills $`v`, so
+$`\det (1 - A) = 2 - \operatorname{tr} A` vanishes. Two such elements $`A = 1 + N` and $`B = 1 + M`
+fixing the same $`v` commute: the $`2 \times 2` minors comparing the entries of $`N` and $`M` vanish
+after multiplication by either coordinate of $`v`, hence vanish, and together with
+$`\operatorname{tr} N = \operatorname{tr} M = 0` they force $`N M = M N`.
 
-Over `ℤ` the stabilizer of a nonzero vector is therefore a commutative, hence amenable, subgroup
-of `SL(2, ℤ)`. This is what makes every orbit of a nonamenable subgroup on `ℤ² \ {0}` infinite.
+Over $`\mathbb{Z}` the stabilizer of a nonzero vector is therefore a commutative, hence amenable,
+subgroup of $`\operatorname{SL}(2, \mathbb{Z})`. This is what makes every orbit of a nonamenable
+subgroup on $`\mathbb{Z}^2 \setminus \{0\}` infinite.
 
 ## Main statements
 
-* `Matrix.SpecialLinearGroup.trace_eq_two_of_smul_eq_self`: an element of `SL(2, R)` fixing a
-  nonzero vector has trace `2`.
-* `Matrix.SpecialLinearGroup.commute_of_smul_eq_self`: two elements of `SL(2, R)` fixing the
-  same nonzero vector commute.
-* `Matrix.SpecialLinearGroup.isMulCommutative_stabilizer`: the stabilizer of a nonzero vector in
-  `SL(2, R)` is commutative.
+* {forward}`Matrix.SpecialLinearGroup.trace_eq_two_of_smul_eq_self`: an element of
+  $`\operatorname{SL}(2, R)` fixing a nonzero vector has trace $`2`.
+* {forward}`Matrix.SpecialLinearGroup.commute_of_smul_eq_self`: two elements of
+  $`\operatorname{SL}(2, R)` fixing the same nonzero vector commute.
+* {forward}`Matrix.SpecialLinearGroup.isMulCommutative_stabilizer`: the stabilizer of a nonzero
+  vector in $`\operatorname{SL}(2, R)` is commutative.
 -/
 
 public section
@@ -44,12 +49,13 @@ namespace Matrix.SpecialLinearGroup
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 
-/-- An element of `R` whose products with both coordinates of a nonzero vector vanish is zero. -/
+/-- An element of {lean}`R` whose products with both coordinates of a nonzero vector vanish is zero.
+-/
 private theorem eq_zero_of_mul_eq_zero_of_ne_zero {v : Fin 2 → R} (hv : v ≠ 0) {e : R}
     (h0 : v 0 * e = 0) (h1 : v 1 * e = 0) : e = 0 :=
   (smul_eq_zero.1 (funext fun i => by fin_cases i <;> simp [mul_comm e, h0, h1])).resolve_right hv
 
-/-- An element of `SL(2, R)` fixing a nonzero vector has trace `2`. -/
+/-- An element of $`\operatorname{SL}(2, R)` fixing a nonzero vector has trace $`2`. -/
 theorem trace_eq_two_of_smul_eq_self {v : Fin 2 → R} (hv : v ≠ 0) {A : SL(2, R)}
     (hA : A • v = v) : (A : Matrix (Fin 2) (Fin 2) R).trace = 2 := by
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hv
@@ -62,7 +68,7 @@ theorem trace_eq_two_of_smul_eq_self {v : Fin 2 → R} (hv : v ≠ 0) {A : SL(2,
   rw [Matrix.det_one_sub_eq_two_sub_trace_of_det_eq_one A.det_coe] at hdet
   exact (sub_eq_zero.1 hdet).symm
 
-/-- Two elements of `SL(2, R)` fixing the same nonzero vector commute. -/
+/-- Two elements of $`\operatorname{SL}(2, R)` fixing the same nonzero vector commute. -/
 theorem commute_of_smul_eq_self {v : Fin 2 → R} (hv : v ≠ 0) {A B : SL(2, R)}
     (hA : A • v = v) (hB : B • v = v) : Commute A B := by
   have tA := trace_eq_two_of_smul_eq_self hv hA
@@ -91,7 +97,7 @@ theorem commute_of_smul_eq_self {v : Fin 2 → R} (hv : v ≠ 0) {A B : SL(2, R)
   · linear_combination -2 * hE1 - A 0 1 * tB + B 0 1 * tA
   · linear_combination 2 * hE2 - A 1 0 * tB + B 1 0 * tA
 
-/-- The stabilizer of a nonzero vector in `SL(2, R)` is commutative. -/
+/-- The stabilizer of a nonzero vector in $`\operatorname{SL}(2, R)` is commutative. -/
 theorem isMulCommutative_stabilizer {v : Fin 2 → R} (hv : v ≠ 0) :
     IsMulCommutative (MulAction.stabilizer SL(2, R) v) :=
   ⟨⟨fun A B => Subtype.ext (commute_of_smul_eq_self hv A.property B.property).eq⟩⟩

@@ -8,29 +8,33 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative reflections of matrices
 
-A square matrix `J` over a ring `R` is a **negative reflection** (`Matrix.IsNegReflection J`) if
-`J = vecMulVec u w - 1` with `w ⬝ᵥ u = 2`. Unconditionally over any ring, `J` is an involution
-(`Matrix.IsNegReflection.mul_self`); over a field of characteristic different from `2` (more
-generally when `2` is invertible in `R`), `J + 1` has rank one and `J` fixes a line while negating
-a complementary hyperplane.
+A square matrix $`J` over a ring $`R` is a *negative reflection* ({forward}`Matrix.IsNegReflection`
+of $`J`) if $`J = \operatorname{vecMulVec}(u, w) - 1` with $`w \cdot u = 2`. Unconditionally over
+any ring, $`J` is an involution ({forward}`Matrix.IsNegReflection.mul_self`); over a field of
+characteristic different from $`2` (more generally when $`2` is invertible in $`R`), $`J + 1` has
+rank one and $`J` fixes a line while negating a complementary hyperplane.
 
-We prove that negative reflections are involutions (`Matrix.IsNegReflection.mul_self`), are
-preserved by conjugation in `GL n R` (`Matrix.IsNegReflection.conj`,
-`Matrix.isNegReflection_conj_iff`), include the standard
-diagonal negative reflections `diagonal (Pi.single i 2) - 1`
-(`Matrix.isNegReflection_diagonal_single_sub_one`), and over a commutative ring without zero
-divisors and `(2 : R) ≠ 0` are classified among matrices commuting with an injective diagonal
-matrix (`Matrix.IsNegReflection.exists_eq_diagonal_single_sub_one_of_commute_diagonal`).
+We prove that negative reflections are involutions ({forward}`Matrix.IsNegReflection.mul_self`), are
+preserved by conjugation in $`\operatorname{GL}(n, R)` ({forward}`Matrix.IsNegReflection.conj`,
+{forward}`Matrix.isNegReflection_conj_iff`), include the standard diagonal negative reflections
+$`\operatorname{diagonal}(\operatorname{Pi.single}(i, 2)) - 1`
+({forward}`Matrix.isNegReflection_diagonal_single_sub_one`), and over
+a commutative ring without zero divisors and $`(2 : R) \ne 0` are classified among matrices
+commuting with an injective diagonal matrix
+({forward}`Matrix.IsNegReflection.exists_eq_diagonal_single_sub_one_of_commute_diagonal`).
 
 ## References
 
-* lsernau/grh-lean (`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0),
-  `src/Lib/Shimura/Transfer/MarkedPairs.lean`: `New.Variety.IsReflection`, generalized to
-  arbitrary rings.
+* lsernau/grh-lean (commit [72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207), Apache 2.0),
+  [src/Lib/Shimura/Transfer/MarkedPairs.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Shimura/Transfer/MarkedPairs.lean):
+  the source's reflection predicate New.Variety.IsReflection, generalized to arbitrary rings.
 -/
 
 public section
@@ -41,18 +45,19 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A matrix `J` is a **negative reflection** if `J = vecMulVec u w - 1` with `w ⬝ᵥ u = 2`
-(so `J + 1` has rank at most one and `J * J = 1`; over a field of characteristic different from `2`,
-`J + 1` has rank one and `J` fixes a line while negating a complementary hyperplane). -/
+/-- A matrix {lean}`J` is a *negative reflection* if $`J = \operatorname{vecMulVec}(u, w) - 1` with
+$`w \cdot u = 2` (so $`J + 1` has rank at most one and $`J \cdot J = 1`; over a field of
+characteristic different from $`2`, $`J + 1` has rank one and {lean}`J` fixes a line while negating
+a complementary hyperplane). -/
 def IsNegReflection {R : Type*} [Ring R] (J : Matrix n n R) : Prop :=
   ∃ u w : n → R, w ⬝ᵥ u = 2 ∧ J = vecMulVec u w - 1
 
-/-- Characterization of `Matrix.IsNegReflection` in terms of outer-product witnesses. -/
+/-- Characterization of {name}`Matrix.IsNegReflection` in terms of outer-product witnesses. -/
 theorem isNegReflection_iff {R : Type*} [Ring R] {J : Matrix n n R} :
     IsNegReflection J ↔ ∃ u w : n → R, w ⬝ᵥ u = 2 ∧ J = vecMulVec u w - 1 :=
   Iff.rfl
 
-/-- Every negative reflection is an involution: `J * J = 1`. -/
+/-- Every negative reflection is an involution: $`J \cdot J = 1`. -/
 @[simp]
 theorem IsNegReflection.mul_self {R : Type*} [Ring R] {J : Matrix n n R}
     (hJ : IsNegReflection J) : J * J = 1 := by
@@ -61,7 +66,7 @@ theorem IsNegReflection.mul_self {R : Type*} [Ring R] {J : Matrix n n R}
     (by simpa only [Units.val_one, one_add_one_eq_two] using hdot)
   simpa only [inv_one, Units.val_one, one_smul, ← neg_sub (1 : Matrix n n R), neg_mul_neg] using h
 
-/-- Negative reflections are preserved by conjugation in `GL n R`. -/
+/-- Negative reflections are preserved by conjugation in {lean}`GL n R`. -/
 theorem IsNegReflection.conj {R : Type*} [Ring R] {J : Matrix n n R}
     (hJ : IsNegReflection J) (P : GL n R) :
     IsNegReflection (P.val * J * (P⁻¹).val) := by
@@ -70,7 +75,8 @@ theorem IsNegReflection.conj {R : Type*} [Ring R] {J : Matrix n n R}
   · rw [dotProduct_mulVec, vecMul_vecMul, Units.inv_mul, vecMul_one, hdot]
   · rw [mul_sub, sub_mul, mul_one, mul_vecMulVec, vecMulVec_mul, Units.mul_inv]
 
-/-- A conjugate of `J` in `GL n R` is a negative reflection if and only if `J` is. -/
+/-- A conjugate of {lean}`J` in {lean}`GL n R` is a negative reflection if and only if {lean}`J` is.
+-/
 @[simp]
 theorem isNegReflection_conj_iff {R : Type*} [Ring R] {J : Matrix n n R} (P : GL n R) :
     IsNegReflection (P.val * J * (P⁻¹).val) ↔ IsNegReflection J := by
@@ -79,7 +85,8 @@ theorem isNegReflection_conj_iff {R : Type*} [Ring R] {J : Matrix n n R} (P : GL
   rwa [Matrix.mul_assoc, Matrix.mul_assoc, Units.mul_inv P⁻¹, Matrix.mul_one,
     ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul] at h'
 
-/-- The diagonal negative reflection `diagonal (Pi.single i 2) - 1` is a negative reflection. -/
+/-- The diagonal negative reflection {lean}`diagonal (Pi.single i 2) - 1` is a negative reflection.
+-/
 theorem isNegReflection_diagonal_single_sub_one {R : Type*} [Ring R] (i : n) :
     IsNegReflection (diagonal (Pi.single i (2 : R)) - 1) := by
   refine isNegReflection_iff.mpr
@@ -87,8 +94,9 @@ theorem isNegReflection_diagonal_single_sub_one {R : Type*} [Ring R] (i : n) :
   congr 1; ext a b; by_cases ha : a = i <;> by_cases hb : b = i <;>
     simp [ha, hb, Ne.symm, diagonal_apply, vecMulVec_apply]
 
-/-- Over a commutative ring without zero divisors and `(2 : R) ≠ 0`, any negative reflection
-commuting with `diagonal ρ` (for injective `ρ`) equals `diagonal (Pi.single i 2) - 1` for some `i`.
+/-- Over a commutative ring without zero divisors and $`(2 : R) \ne 0`, any negative reflection
+commuting with {lean}`diagonal ρ` (for injective {lean}`ρ`) lies in the range of
+{lean}`fun i : n => diagonal (Pi.single i (2 : R)) - 1`.
 -/
 theorem IsNegReflection.exists_eq_diagonal_single_sub_one_of_commute_diagonal
     {R : Type*} [CommRing R] [NoZeroDivisors R] {ρ : n → R} {J : Matrix n n R}

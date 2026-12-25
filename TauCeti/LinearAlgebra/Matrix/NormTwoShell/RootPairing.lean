@@ -13,55 +13,62 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
 public import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.Algebra.Algebra.Pi
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root system of the norm-two shell
 
-Let `B` be a positive definite integer matrix indexed by a finite type `I`, read as the Gram
-matrix of the lattice `I → ℤ` with the pairing `⟪a, b⟫ = a ⬝ᵥ B *ᵥ b`. Its norm-two shell
-`Φ = {a | ⟪a, a⟫ = 2}` (`Matrix.normTwoShell`) is a finite set, stable under the reflections
-`x ↦ x - ⟪x, a⟫ a` in its own vectors. This file makes it a root pairing: over a commutative ring
-`k` of characteristic zero, the vectors of `Φ` are the roots in `I → k`, the vector `B *ᵥ a` is the
-coroot of the root `a`, and the pairing of `M = N = I → k` is the dot product, so that the Cartan
-integer of two roots is their lattice pairing `⟪a, b⟫`.
+Let $`B` be a positive definite integer matrix indexed by a finite type $`I`, read as the Gram
+matrix of the lattice $`I \to \mathbb{Z}` with the pairing $`\langle a, b \rangle = a \cdot B b`.
+Its norm-two shell $`\Phi = \{a \mid \langle a, a \rangle = 2\}` ({name}`Matrix.normTwoShell`) is a
+finite set, stable under the reflections $`x \mapsto x - \langle x, a \rangle a` in its own vectors.
+This file makes it a root pairing: over a commutative ring $`k` of characteristic zero, the vectors
+of $`\Phi` are the roots in $`I \to k`, the vector $`B a` is the coroot of the root $`a`, and the
+pairing of $`M = N = I \to k` is the dot product, so that the Cartan integer of two roots is their
+lattice pairing $`\langle a, b \rangle`.
 
-The root pairing is indexed by `Φ` itself, so by construction its roots are exactly the integral
-vectors of norm two. It is crystallographic, and reduced over a domain. When `Φ` spans the lattice,
-for instance when the diagonal entries of `B` are `2` so that the coordinate vectors are roots, the
-roots span `I → k`, and over a field it is a root system. When
-moreover the off-diagonal entries of `B` are nonpositive, as for the Cartan matrix of a simply
-laced Dynkin diagram or the symmetrized Cartan matrix `2I - (A + Aᵀ)` of a quiver with positive
-definite Tits form, the coordinate vectors form a base whose Cartan matrix is `B` itself, and the
-root system is irreducible when the diagram of `B` is connected. This irreducibility only needs
-diagonal `2`, independently of the sign condition on the off-diagonal entries.
+The root pairing is indexed by $`\Phi` itself, so by construction its roots are exactly the integral
+vectors of norm two. It is crystallographic, and reduced over a domain. When $`\Phi` spans the
+lattice, for instance when the diagonal entries of $`B` are $`2` so that the coordinate vectors are
+roots, the roots span $`I \to k`, and over a field it is a root system. When moreover the
+off-diagonal entries of $`B` are nonpositive, as for the Cartan matrix of a simply laced Dynkin
+diagram or the symmetrized Cartan matrix $`2I - (A + A^T)` of a quiver with positive definite Tits
+form, the coordinate vectors form a base whose Cartan matrix is $`B` itself, and the root system is
+irreducible when the diagram of $`B` is connected. This irreducibility only needs diagonal $`2`,
+independently of the sign condition on the off-diagonal entries.
 
 ## Main definitions
 
-* `Matrix.PosDef.normTwoShellRootPairing`: the root pairing on the norm-two shell.
-* `Matrix.PosDef.normTwoShellBase`: the base of coordinate vectors of the root pairing, for
-  diagonal `2` and nonpositive off-diagonal entries.
-* `Matrix.PosDef.normTwoShellBaseEquiv`: the vertices `I` index the simple roots of this base.
+* {forward}`Matrix.PosDef.normTwoShellRootPairing`: the root pairing on the norm-two shell.
+* {forward}`Matrix.PosDef.normTwoShellBase`: the base of coordinate vectors of the root pairing, for
+  diagonal $`2` and nonpositive off-diagonal entries.
+* {forward}`Matrix.PosDef.normTwoShellBaseEquiv`: the vertices $`I` index the simple roots of this
+  base.
 
 ## Main results
 
-* `Matrix.PosDef.exists_root_normTwoShellRootPairing_eq_iff`: an integral vector is a root
+* {forward}`Matrix.PosDef.exists_root_normTwoShellRootPairing_eq_iff`: an integral vector is a root
   exactly when it belongs to the norm-two shell.
-* `Matrix.PosDef.pairingIn_normTwoShellRootPairing`: the Cartan integer of two roots is their
-  lattice pairing.
-* `Matrix.PosDef.isRootSystem_normTwoShellRootPairing`: over a field, the roots and coroots span
-  when the norm-two shell spans the lattice, for instance for diagonal `2`.
-* `Matrix.PosDef.height_normTwoShellBase`: the height is the sum of the integer coordinates.
-* `Matrix.PosDef.isPos_normTwoShellBase_iff`: positive roots are the nonnegative shell vectors.
-* `Matrix.PosDef.cartanMatrix_normTwoShellBase`: the Cartan matrix of the base is `B`.
-* `Matrix.PosDef.isIrreducible_normTwoShellRootPairing`: over a field and for diagonal `2`, the
-  root system is irreducible when the diagram of `B` is connected.
+* {forward}`Matrix.PosDef.pairingIn_normTwoShellRootPairing`: the Cartan integer of two roots is
+  their lattice pairing.
+* {forward}`Matrix.PosDef.isRootSystem_normTwoShellRootPairing`: over a field, the roots and coroots
+  span when the norm-two shell spans the lattice, for instance for diagonal $`2`.
+* {forward}`Matrix.PosDef.height_normTwoShellBase`: the height is the sum of the integer
+  coordinates.
+* {forward}`Matrix.PosDef.isPos_normTwoShellBase_iff`: positive roots are the nonnegative shell
+  vectors.
+* {forward}`Matrix.PosDef.cartanMatrix_normTwoShellBase`: the Cartan matrix of the base is $`B`.
+* {forward}`Matrix.PosDef.isIrreducible_normTwoShellRootPairing`: over a field and for diagonal
+  $`2`, the root system is irreducible when the diagram of $`B` is connected.
 
 ## References
 
-* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
+* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
   Russian Math. Surveys 28 (1973), §2, where the roots of a positive definite integral quadratic
   form are made a root system in this way.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Proposition 5.10.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Proposition 5.10.
 -/
 
 public noncomputable section
@@ -78,7 +85,7 @@ section CommRing
 
 variable (hB : B.PosDef) (k : Type*) [CommRing k] [CharZero k]
 
-/-- The roots of the norm-two shell, as vectors of `I → k`. -/
+/-- The roots of the norm-two shell, as vectors of $`I \to k`. -/
 private def shellRoot : B.normTwoShell ↪ (I → k) :=
   ⟨fun a i ↦ (a.val i : k), fun _ _ h ↦ Subtype.ext (Int.cast_injective.comp_left h)⟩
 
@@ -86,8 +93,8 @@ private theorem shellRoot_apply (a : B.normTwoShell) :
     shellRoot k a = fun i ↦ (a.val i : k) := (rfl)
 
 include hB in
-/-- The coroots of the norm-two shell, the vectors `B *ᵥ a` of `I → k`; they are distinct because
-`B` is nondegenerate. -/
+/-- The coroots of the norm-two shell, the vectors $`B a` of $`I \to k`; they are distinct because
+{lean}`B` is nondegenerate. -/
 private def shellCoroot : B.normTwoShell ↪ (I → k) :=
   ⟨fun a i ↦ ((B *ᵥ a.val) i : k),
     fun _ _ h ↦ Subtype.ext (hB.mulVec_injective (Int.cast_injective.comp_left h))⟩
@@ -96,7 +103,8 @@ private theorem shellCoroot_apply (a : B.normTwoShell) :
     shellCoroot hB k a = fun i ↦ ((B *ᵥ a.val) i : k) := (rfl)
 
 include hB in
-/-- Reflection of the norm-two shell in its vector `a`, the involution `b ↦ b - ⟪b, a⟫ a`. -/
+/-- Reflection of the norm-two shell in its vector {lean}`a`, the involution
+$`b \mapsto b - \langle b, a \rangle a`. -/
 private def shellReflection (a : B.normTwoShell) : Equiv.Perm B.normTwoShell :=
   Involutive.toPerm
     (fun b ↦ ⟨b.val - (b.val ⬝ᵥ B *ᵥ a.val) • a.val,
@@ -110,10 +118,11 @@ private def shellReflection (a : B.normTwoShell) : Equiv.Perm B.normTwoShell :=
 private theorem coe_shellReflection_apply (a b : B.normTwoShell) :
     (shellReflection hB a b : I → ℤ) = b.val - (b.val ⬝ᵥ B *ᵥ a.val) • a.val := (rfl)
 
-/-- **The root pairing of the norm-two shell.** For a positive definite integer matrix `B`, the
-vectors `a` with `a ⬝ᵥ B *ᵥ a = 2`, read in `I → k`, are the roots, and the vector `B *ᵥ a` is the
-coroot of the root `a`, for the dot product pairing of `I → k` with itself. Reflection in a root
-`a` is `x ↦ x - ⟪x, a⟫ a`, which preserves the lattice form and hence the shell. -/
+/-- *The root pairing of the norm-two shell.* For a positive definite integer matrix {lean}`B`, the
+vectors $`a` with $`a \cdot B a = 2`, read in $`I \to k`, are the roots, and the vector $`B a` is
+the coroot of the root $`a`, for the dot product pairing of $`I \to k` with itself. Reflection in a
+root $`a` is $`x \mapsto x - \langle x, a \rangle a`, which preserves the lattice form and hence the
+shell. -/
 def normTwoShellRootPairing : RootPairing B.normTwoShell k (I → k) (I → k) where
   toLinearMap := dotProductBilin k k
   root := shellRoot k
@@ -178,7 +187,7 @@ instance : (hB.normTwoShellRootPairing k).IsCrystallographic where
   exists_value a b := ⟨a.val ⬝ᵥ B *ᵥ b.val, by
     rw [pairing_normTwoShellRootPairing, algebraMap_int_eq, eq_intCast]⟩
 
-/-- **The Cartan integer of two roots of the norm-two shell is their lattice pairing.** -/
+/-- *The Cartan integer of two roots of the norm-two shell is their lattice pairing.* -/
 @[simp]
 theorem pairingIn_normTwoShellRootPairing (a b : B.normTwoShell) :
     (hB.normTwoShellRootPairing k).pairingIn ℤ a b = a.val ⬝ᵥ B *ᵥ b.val := by
@@ -186,7 +195,7 @@ theorem pairingIn_normTwoShellRootPairing (a b : B.normTwoShell) :
   rw [RootPairing.algebraMap_pairingIn, pairing_normTwoShellRootPairing, algebraMap_int_eq,
     eq_intCast]
 
-/-- The roots span once the norm-two shell spans the lattice `I → ℤ`. -/
+/-- The roots span once the norm-two shell spans the lattice $`I \to \mathbb{Z}`. -/
 @[simp]
 theorem rootSpan_normTwoShellRootPairing_eq_top (hspan : span ℤ B.normTwoShell = ⊤) :
     (hB.normTwoShellRootPairing k).rootSpan k = ⊤ := by
@@ -199,13 +208,14 @@ theorem rootSpan_normTwoShellRootPairing_eq_top (hspan : span ℤ B.normTwoShell
 
 variable [DecidableEq I] (hdiag : ∀ i, B i i = 2)
 
-/-- The root of the coordinate vector `Pi.single i 1` is the coordinate vector of `I → k`. -/
+/-- The root of the coordinate vector {lean}`(Pi.single i 1 : I → k)` is the coordinate vector of
+$`I \to k`. -/
 theorem root_normTwoShellRootPairing_normTwoShellSimple (i : I) :
     (hB.normTwoShellRootPairing k).root (normTwoShellSimple hdiag i) = Pi.single i 1 := by
   ext j
   simp [Pi.single_apply]
 
-/-- The roots of the coordinate vectors are the standard basis of `I → k`. -/
+/-- The roots of the coordinate vectors are the standard basis of $`I \to k`. -/
 theorem root_comp_normTwoShellSimple :
     (hB.normTwoShellRootPairing k).root ∘ normTwoShellSimple hdiag = Pi.basisFun k I := by
   ext i : 1
@@ -241,7 +251,7 @@ instance : (hB.normTwoShellRootPairing k).IsReduced :=
 
 variable [DecidableEq I] (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0)
 
-/-- **The base of coordinate vectors.** When the diagonal entries of `B` are `2` and its
+/-- *The base of coordinate vectors.* When the diagonal entries of {lean}`B` are $`2` and its
 off-diagonal entries are nonpositive, the coordinate vectors form a base of the root pairing of the
 norm-two shell. -/
 def normTwoShellBase : (hB.normTwoShellRootPairing k).Base :=
@@ -275,7 +285,8 @@ theorem support_normTwoShellBase :
   have := hB.finite_normTwoShell.to_subtype
   exact RootPairing.Base.mkOfPairwiseLEZero_support _ _ _ _ _
 
-/-- **The vertices index the simple roots**: `i` is sent to the coordinate vector `Pi.single i 1`.
+/-- *The vertices index the simple roots*: $`i` is sent to the coordinate vector {name}`Pi.single`
+applied to $`i` and $`1`.
 -/
 def normTwoShellBaseEquiv : I ≃ (hB.normTwoShellBase k hdiag hoff).support :=
   (Equiv.ofInjective _ (normTwoShellSimple_injective hdiag)).trans
@@ -321,7 +332,7 @@ theorem isPos_normTwoShellBase_iff (a : B.normTwoShell) :
     rw [RootPairing.Base.isPos_iff', height_normTwoShellBase]
     exact Finset.sum_nonneg fun i _ ↦ hpos i
 
-/-- **The Cartan matrix of the base of coordinate vectors is `B`.** -/
+/-- *The Cartan matrix of the base of coordinate vectors is {lean}`B`.* -/
 @[simp]
 theorem cartanMatrix_normTwoShellBase (i j : I) :
     (hB.normTwoShellBase k hdiag hoff).cartanMatrix (hB.normTwoShellBaseEquiv k hdiag hoff i)
@@ -332,15 +343,16 @@ end Domain
 
 variable (hB : B.PosDef) (k : Type*) [Field k] [CharZero k]
 
-/-- Over a field the roots and coroots span once the norm-two shell spans the lattice `I → ℤ`. -/
+/-- Over a field the roots and coroots span once the norm-two shell spans the lattice
+$`I \to \mathbb{Z}`. -/
 theorem isRootSystem_normTwoShellRootPairing (hspan : span ℤ B.normTwoShell = ⊤) :
     (hB.normTwoShellRootPairing k).IsRootSystem := by
   have := hB.finite_normTwoShell.fintype
   have hsp := hB.rootSpan_normTwoShellRootPairing_eq_top k hspan
   exact ⟨hsp, ((hB.normTwoShellRootPairing k).rootSpan_eq_top_iff).mp hsp⟩
 
-/-- **Over a field, for diagonal `2`, the root system of the norm-two shell is irreducible when the
-diagram of `B` is connected.** No sign condition on the off-diagonal entries is needed. -/
+/-- *Over a field, for diagonal $`2`, the root system of the norm-two shell is irreducible when the
+diagram of {lean}`B` is connected.* No sign condition on the off-diagonal entries is needed. -/
 theorem isIrreducible_normTwoShellRootPairing (hdiag : ∀ i, B i i = 2)
     (hconn : (TauCeti.diagramGraph B).Connected) :
     (hB.normTwoShellRootPairing k).IsIrreducible := by

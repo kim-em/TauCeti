@@ -7,34 +7,39 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered products of upper-triangular matrices
 
-If `N₀, …, N_{n-1}` are upper-triangular `n × n` matrices and the `t`-th factor vanishes at the
-`t`-th diagonal entry, then the ordered product `N₀ * ⋯ * N_{n-1}` is zero. With all factors equal
-this is the nilpotence of a strictly upper-triangular matrix; in general it is the matrix form of
-the fact that `N_t` maps the `t + 1`-st space of the standard flag into the `t`-th one.
+If $`N_0, \ldots, N_{n-1}` are upper-triangular $`n \times n` matrices and the $`t`-th factor
+vanishes at the $`t`-th diagonal entry, then the ordered product $`N_0 \cdot \cdots \cdot N_{n-1}`
+is zero. With all factors equal this is the nilpotence of a strictly upper-triangular matrix; in
+general it is the matrix form of the fact that $`N_t` maps the $`t + 1`-st space of the standard
+flag into the $`t`-th one.
 
-For upper-triangular matrices `M₀, …, M_{n-1}` with diagonal entries `d_t = M_t t t`, taking
-`N_t = M_t - d_t • 1` shows that `(M₀ - d₀) ⋯ (M_{n-1} - d_{n-1}) = 0`: these are the
+For upper-triangular matrices $`M_0, \ldots, M_{n-1}` with diagonal entries $`d_t = M_t t t`, taking
+$`N_t = M_t - d_t \cdot 1` shows that $`(M_0 - d_0) \cdots (M_{n-1} - d_{n-1}) = 0`: these are the
 ordered-product equations of a simultaneously triangularized representation.
 
 The same holds for commuting matrices that are lower triangular for a partial order on the indices
-(`X s r = 0` unless `r ≤ s`): the product of such matrices over a finite upper set `S`, whose factor
-attached to `u` vanishes at the `u`-th diagonal entry, kills every vector supported on `S`.
+($`X(s, r) = 0` unless $`r \le s`): the product of such matrices over a finite upper set $`S`, whose
+factor attached to $`u` vanishes at the $`u`-th diagonal entry, kills every vector supported on
+$`S`.
 
 ## Main results
 
-* `Matrix.list_prod_ofFn_apply_eq_zero_of_isUpperTriangular`: the rows of index at least `s` of the
-  ordered product vanish when its `t`-th factor vanishes at the `s + t`-th diagonal entry and the
-  factors reach the last index.
-* `Matrix.list_prod_ofFn_eq_zero_of_isUpperTriangular`: the ordered product `N₀ * ⋯ * N_{n-1}`
-  vanishes when `N_t` vanishes at the `t`-th diagonal entry.
-* `Matrix.noncommProd_mulVec_eq_zero_of_isUpperSet`: the partial-order form, for a commuting
-  product over an upper set.
-* `Matrix.noncommProd_triangular`: a commuting product of matrices lower triangular for a partial
-  order is lower triangular, with diagonal entry `1` wherever every factor has one.
+* {forward}`Matrix.list_prod_ofFn_apply_eq_zero_of_isUpperTriangular`: the rows of index at least
+  $`s` of the ordered product vanish when its $`t`-th factor vanishes at the $`s + t`-th diagonal
+  entry and the factors reach the last index.
+* {forward}`Matrix.list_prod_ofFn_eq_zero_of_isUpperTriangular`: the ordered product
+  $`N_0 \cdot \cdots \cdot N_{n-1}` vanishes when $`N_t` vanishes at the $`t`-th diagonal entry.
+* {forward}`Matrix.noncommProd_mulVec_eq_zero_of_isUpperSet`: the partial-order form, for a
+  commuting product over an upper set.
+* {forward}`Matrix.noncommProd_triangular`: a commuting product of matrices lower triangular for a
+  partial order is lower triangular, with diagonal entry $`1` wherever every factor has one.
 -/
 
 public section
@@ -43,8 +48,9 @@ namespace Matrix
 
 variable {S : Type*} [Semiring S] {n : ℕ}
 
-/-- In an ordered product of `m` upper-triangular matrices whose `t`-th factor vanishes at the
-`s + t`-th diagonal entry, the rows of index at least `s` vanish, provided `n ≤ s + m`. -/
+/-- In an ordered product of {lean}`m` upper-triangular matrices whose $`t`-th factor vanishes at
+the $`s + t`-th diagonal entry, the rows of index at least {lean}`s` vanish, provided
+$`n \le s + m`. -/
 theorem list_prod_ofFn_apply_eq_zero_of_isUpperTriangular {m : ℕ}
     {N : Fin m → Matrix (Fin n) (Fin n) S} (htri : ∀ t, (N t).IsUpperTriangular) (s : ℕ)
     (hdiag : ∀ (t : Fin m) (i : Fin n), i.val = s + t.val → N t i i = 0) (hsm : n ≤ s + m)
@@ -64,8 +70,8 @@ theorem list_prod_ofFn_apply_eq_zero_of_isUpperTriangular {m : ℕ}
           rw [hdiag 0 l (by simp only [Fin.val_zero]; omega), zero_mul]
         · exact absurd (Fin.lt_def.mp hli) (by omega)
 
-/-- **The ordered product of a flag of nilpotent steps vanishes.** If each `N t` is upper
-triangular with `N t t t = 0`, then `N 0 * N 1 * ⋯ * N (n - 1) = 0`. -/
+/-- *The ordered product of a flag of nilpotent steps vanishes.* If each $`N(t)` is upper
+triangular with $`N(t)_{t,t} = 0`, then $`N(0) \cdot N(1) \cdot \cdots \cdot N(n - 1) = 0`. -/
 theorem list_prod_ofFn_eq_zero_of_isUpperTriangular {N : Fin n → Matrix (Fin n) (Fin n) S}
     (htri : ∀ t, (N t).IsUpperTriangular) (hdiag : ∀ t, N t t t = 0) :
     (List.ofFn N).prod = 0 := by
@@ -82,11 +88,11 @@ variable {T R : Type*} [Fintype T] [PartialOrder T]
 
 variable [Semiring R] [DecidableEq T]
 
-/-- **Products over an upper set kill it**: let `F u` be pairwise commuting matrices, lower
-triangular for the partial order, and let `S` be a finite upper set such that `F u u u = 0` for
-every `u ∈ S`. Then the product of the `F u` over `S` kills every vector supported on `S`. This is
-the partial-order form of the fact that `(N - d₀) ⋯ (N - dₙ₋₁)` vanishes for a triangular `N` with
-diagonal entries `dₖ`. -/
+/-- *Products over an upper set kill it*: let $`F(u)` be pairwise commuting matrices, lower
+triangular for the partial order, and let {lean}`S` be a finite upper set such that
+$`F(u)_{u,u} = 0` for every $`u \in S`. Then the product of the $`F(u)` over {lean}`S` kills every
+vector supported on {lean}`S`. This is the partial-order form of the fact that
+$`(N - d_0) \cdots (N - d_{n-1})` vanishes for a triangular $`N` with diagonal entries $`d_k`. -/
 theorem noncommProd_mulVec_eq_zero_of_isUpperSet {F : T → Matrix T T R}
     (hF : ∀ u s r, ¬ r ≤ s → F u s r = 0) (S : Finset T)
     (comm : (S : Set T).Pairwise (Function.onFun Commute F)) (hS : IsUpperSet (S : Set T))
@@ -114,7 +120,7 @@ theorem noncommProd_mulVec_eq_zero_of_isUpperSet {F : T → Matrix T T R}
           fun hsS ↦ hs (mem_erase.2 ⟨hsm, hsS⟩)
 
 /-- A product of commuting matrices, lower triangular for a partial order on the indices, whose
-diagonal entries at `t` are `1` is lower triangular with diagonal entry `1` at `t`. -/
+diagonal entries at {lean}`t` are $`1` is lower triangular with diagonal entry $`1` at {lean}`t`. -/
 theorem noncommProd_triangular {F : T → Matrix T T R} (hF : ∀ u s r, ¬ r ≤ s → F u s r = 0)
     (S : Finset T) (comm : (S : Set T).Pairwise (Function.onFun Commute F)) {t : T}
     (hdiag : ∀ u ∈ S, F u t t = 1) :

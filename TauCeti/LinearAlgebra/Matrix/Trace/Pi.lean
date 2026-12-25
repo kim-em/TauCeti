@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tracial forms on products of matrix algebras
@@ -16,15 +19,19 @@ of that block. The coefficients can be arbitrary scalars in a commutative semiri
 
 ## Provenance
 
-`LinearMap.exists_apply_eq_sum_mul_trace_of_map_mul_comm` adapts the matrix-unit calculation in
-`New.exists_rep_of_trace` in `src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`
-in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
+{forward}`LinearMap.exists_apply_eq_sum_mul_trace_of_map_mul_comm` adapts the matrix-unit
+calculation in the source's lemma on representations with a given trace in
+[src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations] in
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
 Copyright 2026 Anthropic, PBC). Arbitrary finite index types and semiring scalars are new here.
 
 ## References
 
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

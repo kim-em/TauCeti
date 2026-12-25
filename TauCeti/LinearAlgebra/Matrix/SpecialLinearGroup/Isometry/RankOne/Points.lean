@@ -10,23 +10,24 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 public import TauCeti.LinearAlgebra.Projectivization.AffineChart
 import TauCeti.FieldTheory.Finite.PowAddSelf
 
+set_option doc.verso true
+
 /-!
 # Coordinates on the rank-one unitary isotropic points
 
-For the signed reversal form in dimension three, every isotropic point other than
-`[1 : 0 : 0]` has unique coordinates `[z : x : 1]`, with
-`z + σ(z) = σ(x) x`. This identifies the isotropic-point permutation domain of `SU₃`
-(type `²A₂`, twisted rank one) with a point at infinity and an affine trace equation.
-In the finite unitary setting, these two parts are the Borel orbits used in the Bruhat
-decomposition, including in characteristic two. The parametrization works for any field
-endomorphism; involutivity is needed only to interpret the form as a unitary form.
-Over a field of order `q²` with the `q`-power involution, there are exactly `q³ + 1`
-isotropic points.
+For the signed reversal form in dimension three, every isotropic point other than $`[1 : 0 : 0]` has
+unique coordinates $`[z : x : 1]`, with $`z + \sigma(z) = \sigma(x) x`. This identifies the
+isotropic-point permutation domain of $`\operatorname{SU}_3` (type $`{}^2A_2`, twisted rank one)
+with a point at infinity and an affine trace equation. In the finite unitary setting, these two
+parts are the Borel orbits used in the Bruhat decomposition, including in characteristic two. The
+parametrization works for any field endomorphism; involutivity is needed only to interpret the form
+as a unitary form. Over a field of order $`q^2` with the $`q`-power involution, there are exactly
+$`q^3 + 1` isotropic points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 13 (the unitary groups).
-* D. E. Taylor, *The Geometry of the Classical Groups*, Chapter 10.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 13 (the unitary groups).
+* D. E. Taylor, _The Geometry of the Classical Groups_, Chapter 10.
 -/
 
 public section
@@ -39,14 +40,14 @@ namespace TauCeti.UnitaryRankOne
 variable {K : Type*} [Field K] {σ : K →+* K}
 
 variable (K σ) in
-/-- The distinguished isotropic point `[1 : 0 : 0]`. -/
+/-- The distinguished isotropic point $`[1 : 0 : 0]`. -/
 def infinity : (typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ :=
   ⟨Projectivization.mk K ![1, 0, 0] (by simp), by
     rw [Matrix.mk_mem_isotropicPoints_iff, dotProduct_typeAGraphConjugator_two_mulVec]
     simp⟩
 
 variable (K σ) in
-/-- An affine isotropic point `[z : x : 1]`, with its trace equation. -/
+/-- An affine isotropic point $`[z : x : 1]`, with its trace equation. -/
 def point (c : {c : K × K // c.1 + σ c.1 = σ c.2 * c.2}) :
     (typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ :=
   ⟨Projectivization.mk K ![c.val.1, c.val.2, 1] (by
@@ -72,18 +73,20 @@ theorem coe_point (c : {c : K × K // c.1 + σ c.1 = σ c.2 * c.2}) :
         simp at this) := (rfl)
 
 variable (K σ) in
-/-- The isotropic point `[0 : 0 : 1]`, the image of the point at infinity under the Weyl
-representative (`TauCeti.UnitaryRankOne.weyl_smul_infinity`). -/
+/-- The isotropic point $`[0 : 0 : 1]`, the image of the point at infinity under the Weyl
+representative
+({name (scope := "TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.RankOne.Bruhat")}`TauCeti.UnitaryRankOne.weyl_smul_infinity`).
+-/
 def origin : (typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ :=
   point K σ ⟨(0, 0), by simp⟩
 
 variable (K σ) in
-/-- The isotropic point `[0 : 0 : 1]` is the affine point with coordinates `(0, 0)`. -/
+/-- The isotropic point $`[0 : 0 : 1]` is the affine point with coordinates $`(0, 0)`. -/
 theorem origin_eq_point : origin K σ = point K σ ⟨(0, 0), by simp⟩ :=
   (rfl)
 
 variable (K σ) in
-/-- The homogeneous coordinates of the isotropic point `[0 : 0 : 1]`. -/
+/-- The homogeneous coordinates of the isotropic point $`[0 : 0 : 1]`. -/
 theorem coe_origin :
     (origin K σ : ℙ K (Fin 3 → K)) = Projectivization.mk K ![0, 0, 1] (by simp) := by
   rw [origin_eq_point, coe_point]
@@ -129,13 +132,13 @@ theorem infinity_ne_point (c : {c : K × K // c.1 + σ c.1 = σ c.2 * c.2}) :
   (point_ne_infinity c).symm
 
 variable (K σ) in
-/-- The isotropic point `[0 : 0 : 1]` is not the point at infinity. -/
+/-- The isotropic point $`[0 : 0 : 1]` is not the point at infinity. -/
 @[simp]
 theorem origin_ne_infinity : origin K σ ≠ infinity K σ :=
   point_ne_infinity _
 
 variable (K σ) in
-/-- The point at infinity is not the isotropic point `[0 : 0 : 1]`. -/
+/-- The point at infinity is not the isotropic point $`[0 : 0 : 1]`. -/
 @[simp]
 theorem infinity_ne_origin : infinity K σ ≠ origin K σ :=
   (origin_ne_infinity K σ).symm
@@ -211,7 +214,7 @@ theorem point_affineChart {p :
     fin_cases i <;> rfl
 
 /-- Every non-infinite isotropic point has normalized affine coordinates satisfying the trace
-equation. No condition on `σ` beyond being a field endomorphism is needed. -/
+equation. No condition on {lean}`σ` beyond being a field endomorphism is needed. -/
 theorem exists_point {p :
     (typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ}
     (hp : p ≠ infinity K σ) : ∃ c, point K σ c = p :=
@@ -265,9 +268,9 @@ theorem isotropicPointsEquiv_symm_apply_of_ne_infinity {p :
         affineChart_add_map_eq p⟩ := by
   rw [Equiv.symm_apply_eq, isotropicPointsEquiv_some, point_affineChart hp]
 
-/-- Over a field of order `q²` with `σ(a) = a ^ q`, the dimension-three signed reversal form
-has `q³ + 1` isotropic points, the permutation domain for `SU₃(q)` (twisted rank one).
-This includes its point at infinity and also holds in characteristic two. -/
+/-- Over a field of order $`q^2` with $`\sigma(a) = a^q`, the dimension-three signed reversal form
+has $`q^3 + 1` isotropic points, the permutation domain for $`\operatorname{SU}_3(q)` (twisted rank
+one). This includes its point at infinity and also holds in characteristic two. -/
 theorem natCard_isotropicPoints {q : ℕ}
     (hK : Nat.card K = q ^ 2) (hσ : ∀ a, σ a = a ^ q) :
     Nat.card ((typeAGraphConjugator 2 K : Matrix (Fin 3) (Fin 3) K).isotropicPoints σ) =

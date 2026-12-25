@@ -7,30 +7,37 @@ module
 
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.LinearAlgebra.Matrix.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of transvections and commuting opposite transvections
 
-The `m`-th power of the elementary transvection `transvection i j c` is `transvection i j (m * c)`.
-For `i ≠ j`, the opposite transvections `transvection i j a` and `transvection j i b` commute
-exactly when `a * b = 0`; in `M₂(R)` these are `[[1, a], [0, 1]]` and `[[1, 0], [b, 1]]`. Over a
-reduced ring of characteristic `p`, such as `𝔽_p`, this shows that the `m`-th powers of
-`[[1, 1], [0, 1]]` and `[[1, 0], [1, 1]]` commute exactly when `p ∣ m`, so the power commutator
-identity `[x^m, y^m] = 1` fails in `GL₂(𝔽_p)` for every `m` prime to `p`.
+The $`m`-th power of the elementary transvection $`\operatorname{transvection}(i, j, c)` is
+$`\operatorname{transvection}(i, j, m \cdot c)`. For $`i \ne j`, the opposite transvections
+$`\operatorname{transvection}(i, j, a)` and $`\operatorname{transvection}(j, i, b)` commute exactly
+when $`a \cdot b = 0`; in $`M_2(R)` these are $`[[1, a], [0, 1]]` and $`[[1, 0], [b, 1]]`. Over a
+reduced ring of characteristic $`p`, such as $`\mathbb{F}_p`, this shows that the $`m`-th powers of
+$`[[1, 1], [0, 1]]` and $`[[1, 0], [1, 1]]` commute exactly when $`p \mid m`, so the power
+commutator identity $`[x^m, y^m] = 1` fails in $`\operatorname{GL}_2(\mathbb{F}_p)` for every $`m`
+prime to $`p`.
 
 ## Main results
 
-* `Matrix.transvection_pow`: `transvection i j c ^ m = transvection i j (m * c)`.
-* `Matrix.commute_transvection_transvection_iff`: for `i ≠ j`, `transvection i j a` and
-  `transvection j i b` commute exactly when `a * b = 0`.
-* `Matrix.commute_transvection_pow_transvection_pow_iff_dvd`: over a reduced ring of
-  characteristic `p`, the `m`-th powers of `transvection i j 1` and `transvection j i 1` commute
-  exactly when `p ∣ m`.
+* {forward}`Matrix.transvection_pow`:
+  $`\operatorname{transvection}(i, j, c)^m = \operatorname{transvection}(i, j, m \cdot c)`.
+* {forward}`Matrix.commute_transvection_transvection_iff`: for $`i \ne j`,
+  $`\operatorname{transvection}(i, j, a)` and $`\operatorname{transvection}(j, i, b)` commute
+  exactly when $`a \cdot b = 0`.
+* {forward}`Matrix.commute_transvection_pow_transvection_pow_iff_dvd`: over a reduced ring of
+  characteristic $`p`, the $`m`-th powers of $`\operatorname{transvection}(i, j, 1)` and
+  $`\operatorname{transvection}(j, i, 1)` commute exactly when $`p \mid m`.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
-  199 (2024), where the identity `[x^m, y^m] = 1` for finite linear groups is used.
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
+  199 (2024), where the identity $`[x^m, y^m] = 1` for finite linear groups is used.
 -/
 
 public section
@@ -39,7 +46,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The `m`-th power of a transvection is the transvection with `m` times the coefficient. -/
+/-- The {lean}`m`-th power of a transvection is the transvection with {lean}`m` times the
+coefficient. -/
 @[simp]
 theorem transvection_pow {i j : n} (h : i ≠ j) (c : R) (m : ℕ) :
     transvection i j c ^ m = transvection i j ((m : R) * c) := by
@@ -48,8 +56,9 @@ theorem transvection_pow {i j : n} (h : i ≠ j) (c : R) (m : ℕ) :
   | succ m ih =>
     rw [pow_succ, ih, transvection_mul_transvection_same i j h, Nat.cast_succ, add_one_mul]
 
-/-- The opposite transvections `transvection i j a` and `transvection j i b` commute exactly when
-`a * b = 0`. In `M₂(R)` these are `[[1, a], [0, 1]]` and `[[1, 0], [b, 1]]`. -/
+/-- The opposite transvections {lean}`transvection i j a` and {lean}`transvection j i b` commute
+exactly when $`a \cdot b = 0`. In $`M_2(R)` these are $`[[1, a], [0, 1]]` and $`[[1, 0], [b, 1]]`.
+-/
 theorem commute_transvection_transvection_iff {i j : n} (h : i ≠ j) (a b : R) :
     Commute (transvection i j a) (transvection j i b) ↔ a * b = 0 := by
   rw [commute_iff_eq]
@@ -60,10 +69,11 @@ theorem commute_transvection_transvection_iff {i j : n} (h : i ≠ j) (a b : R) 
   · intro hab
     simp [transvection, Matrix.add_mul, Matrix.mul_add, hab, mul_comm b a, add_comm, add_left_comm]
 
-/-- **The power commutator identity fails in `GL₂(𝔽_p)` for exponents prime to `p`**: over a
-reduced ring of characteristic `p`, the `m`-th powers of the opposite transvections
-`transvection i j 1` and `transvection j i 1` commute exactly when `p ∣ m`. In `M₂(R)` these are
-`[[1, 1], [0, 1]]` and `[[1, 0], [1, 1]]`. -/
+/-- *The power commutator identity fails in $`\operatorname{GL}_2(\mathbb{F}_p)` for exponents prime
+to {lean}`p`*: over a reduced ring of characteristic {lean}`p`, the {lean}`m`-th powers of the
+opposite transvections $`\operatorname{transvection}(i, j, 1)` and
+$`\operatorname{transvection}(j, i, 1)` commute exactly when $`p \mid m`. In $`M_2(R)` these are
+$`[[1, 1], [0, 1]]` and $`[[1, 0], [1, 1]]`. -/
 theorem commute_transvection_pow_transvection_pow_iff_dvd [IsReduced R] (p : ℕ) [CharP R p]
     {i j : n} (h : i ≠ j) (m : ℕ) :
     Commute (transvection i j (1 : R) ^ m) (transvection j i 1 ^ m) ↔ p ∣ m := by

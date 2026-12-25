@@ -7,40 +7,44 @@ module
 
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices vanishing below a superdiagonal
 
-A square matrix `M` indexed by `Fin n` vanishes strictly below its `r`-th superdiagonal when its
-entries `M i j` with `j < i + r` are zero. For `r = 0` this says that `M` is upper triangular,
-for `r = 1` that `M` is strictly upper triangular, and for `r ≥ n` it forces `M = 0`. These
-conditions are closed under sums, differences and scalar multiples, so they cut out the support
-submodules `N_r = Matrix.vanishesBelowSubmodule S r` of the matrices. Products add them: if `M`
-vanishes below the `r`-th superdiagonal and `N` below the `s`-th, then `M * N` vanishes below the
-`(r + s)`-th, so `N_r * N_s ≤ N_(r+s)` and `M ^ k` vanishes below the `(r * k)`-th. This is the
-matrix calculation behind the lower central series of the upper-unitriangular groups and behind
-the exponents of their superdiagonal subgroups.
+A square matrix $`M` indexed by {forward_lean}`Fin n` vanishes strictly below its $`r`-th
+superdiagonal when its entries $`M(i, j)` with $`j < i + r` are zero. For $`r = 0` this says that
+$`M` is upper triangular, for $`r = 1` that $`M` is strictly upper triangular, and for $`r \ge n` it
+forces $`M = 0`. These conditions are closed under sums, differences and scalar multiples, so they
+cut out the support submodules $`N_r` = {forward_lean}`Matrix.vanishesBelowSubmodule S r` of the
+matrices. Products add them: if $`M` vanishes below the $`r`-th superdiagonal and $`N` below the
+$`s`-th, then $`M \cdot N` vanishes below the $`(r + s)`-th, so $`N_r \cdot N_s \le N_{r+s}` and
+$`M^k` vanishes below the $`(r \cdot k)`-th. This is the matrix calculation behind the lower central
+series of the upper-unitriangular groups and behind the exponents of their superdiagonal subgroups.
 
 ## Main declarations
 
-* `Matrix.VanishesBelow`: a matrix vanishes strictly below its `r`-th superdiagonal.
-* `Matrix.vanishesBelow_zero_iff`: vanishing below the `0`-th superdiagonal is being upper
+* {forward}`Matrix.VanishesBelow`: a matrix vanishes strictly below its $`r`-th superdiagonal.
+* {forward}`Matrix.vanishesBelow_zero_iff`: vanishing below the $`0`-th superdiagonal is being upper
   triangular.
-* `Matrix.VanishesBelow.eq_zero`: vanishing below the `r`-th superdiagonal with `n ≤ r` forces
-  the matrix to vanish.
-* `Matrix.VanishesBelow.mul`: products add the number of forced zero superdiagonals, and
-  `Matrix.VanishesBelow.mul_apply_eq_mul`: up to the `(r + s)`-th superdiagonal, an entry of
-  the product is a single product of entries.
-* `Matrix.VanishesBelow.pow`: the `k`-th power multiplies it by `k`.
-* `Matrix.VanishesBelow.mul_isUpperTriangular`: right multiplication by an upper-triangular
+* {forward}`Matrix.VanishesBelow.eq_zero`: vanishing below the $`r`-th superdiagonal with $`n \le r`
+  forces the matrix to vanish.
+* {forward}`Matrix.VanishesBelow.mul`: products add the number of forced zero superdiagonals, and
+  {forward}`Matrix.VanishesBelow.mul_apply_eq_mul`: up to the $`(r + s)`-th superdiagonal, an entry
+  of the product is a single product of entries.
+* {forward}`Matrix.VanishesBelow.pow`: the $`k`-th power multiplies it by $`k`.
+* {forward}`Matrix.VanishesBelow.mul_isUpperTriangular`: right multiplication by an upper-triangular
   matrix preserves it.
-* `Matrix.vanishesBelowSubmodule`: the support submodule `N_r` of the matrices vanishing below
-  the `r`-th superdiagonal, with `Matrix.vanishesBelowSubmodule_mul_le`
-  (`N_r * N_s ≤ N_(r+s)`) and `Matrix.vanishesBelowSubmodule_eq_bot` (`N_r = 0` for `n ≤ r`).
+* {forward}`Matrix.vanishesBelowSubmodule`: the support submodule $`N_r` of the matrices vanishing
+  below the $`r`-th superdiagonal, with {forward}`Matrix.vanishesBelowSubmodule_mul_le`
+  ($`N_r \cdot N_s \le N_{r+s}`) and {forward}`Matrix.vanishesBelowSubmodule_eq_bot` ($`N_r = 0` for
+  $`n \le r`).
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, §4, p. 13,
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, §4, p. 13,
   for the support submodules.
 -/
 
@@ -56,18 +60,19 @@ section Zero
 
 variable [Zero R]
 
-/-- A matrix vanishes strictly below its `r`-th superdiagonal: its entries `M i j` with
-`j < i + r` are zero. This is the calculation behind
-`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`. -/
+/-- A matrix vanishes strictly below its {lean}`r`-th superdiagonal: its entries $`M(i, j)` with
+$`j < i + r` are zero. This is the calculation behind
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Nilpotent")}`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`.
+-/
 def VanishesBelow (r : ℕ) (M : Matrix (Fin n) (Fin n) R) : Prop :=
   ∀ i j, j.val < i.val + r → M i j = 0
 
-/-- Unfolding `VanishesBelow`. -/
+/-- Unfolding {name}`VanishesBelow`. -/
 theorem vanishesBelow_iff {r : ℕ} {M : Matrix (Fin n) (Fin n) R} :
     VanishesBelow r M ↔ ∀ i j, j.val < i.val + r → M i j = 0 :=
   Iff.rfl
 
-/-- An entry strictly below the `r`-th superdiagonal of a matrix vanishing there is zero. -/
+/-- An entry strictly below the {lean}`r`-th superdiagonal of a matrix vanishing there is zero. -/
 theorem VanishesBelow.apply_eq_zero {r : ℕ} {M : Matrix (Fin n) (Fin n) R}
     (hM : VanishesBelow r M) {i j : Fin n} (hij : j.val < i.val + r) : M i j = 0 :=
   hM i j hij
@@ -78,19 +83,20 @@ theorem VanishesBelow.zero (r : ℕ) :
   intro i j _
   rfl
 
-/-- Vanishing below the `s`-th superdiagonal implies vanishing below the `r`-th for `r ≤ s`. -/
+/-- Vanishing below the {lean}`s`-th superdiagonal implies vanishing below the {lean}`r`-th for
+$`r \le s`. -/
 theorem VanishesBelow.mono {r s : ℕ} {M : Matrix (Fin n) (Fin n) R}
     (hM : VanishesBelow s M) (hrs : r ≤ s) : VanishesBelow r M := by
   intro i j hij
   exact hM i j (by omega)
 
-/-- Vanishing below the `0`-th superdiagonal means being upper triangular. -/
+/-- Vanishing below the $`0`-th superdiagonal means being upper triangular. -/
 theorem vanishesBelow_zero_iff {M : Matrix (Fin n) (Fin n) R} :
     VanishesBelow 0 M ↔ M.IsUpperTriangular := by
   simp only [vanishesBelow_iff, Nat.add_zero, Matrix.IsUpperTriangular, Matrix.BlockTriangular,
     id, Fin.lt_def]
 
-/-- A matrix vanishing below the `r`-th superdiagonal with `n ≤ r` is zero. -/
+/-- A matrix vanishing below the {lean}`r`-th superdiagonal with $`n \le r` is zero. -/
 theorem VanishesBelow.eq_zero {r : ℕ} {M : Matrix (Fin n) (Fin n) R}
     (hM : VanishesBelow r M) (hnr : n ≤ r) : M = 0 := by
   ext i j
@@ -138,8 +144,9 @@ theorem VanishesBelow.mul [NonUnitalNonAssocSemiring R] {r s : ℕ}
   · rw [hM i k hik, zero_mul]
   · rw [hN k j (by omega), mul_zero]
 
-/-- If `M` vanishes below the `r`-th superdiagonal and `N` below the `s`-th, then up to the
-`(r + s)`-th superdiagonal only the term of `(M * N) i j` through `k = i + r` can be nonzero. -/
+/-- If {lean}`M` vanishes below the {lean}`r`-th superdiagonal and {lean}`N` below the {lean}`s`-th,
+then up to the $`(r + s)`-th superdiagonal only the term of {lean}`(M * N) i j` through $`k = i + r`
+can be nonzero. -/
 theorem VanishesBelow.mul_apply_eq_mul [NonUnitalNonAssocSemiring R] {r s : ℕ}
     {M N : Matrix (Fin n) (Fin n) R} (hM : VanishesBelow r M) (hN : VanishesBelow s N)
     {i j k : Fin n} (hk : (k : ℕ) = i + r) (hj : (j : ℕ) ≤ i + r + s) :
@@ -151,21 +158,21 @@ theorem VanishesBelow.mul_apply_eq_mul [NonUnitalNonAssocSemiring R] {r s : ℕ}
   · rw [hM i k' hik, zero_mul]
   · rw [hN k' j (by omega), mul_zero]
 
-/-- The identity matrix vanishes below the `0`-th superdiagonal. -/
+/-- The identity matrix vanishes below the $`0`-th superdiagonal. -/
 theorem VanishesBelow.one [Zero R] [One R] :
     VanishesBelow 0 (1 : Matrix (Fin n) (Fin n) R) :=
   vanishesBelow_zero_iff.2 blockTriangular_one
 
-/-- The `k`-th power of a matrix vanishing below the `r`-th superdiagonal vanishes below the
-`(r * k)`-th. -/
+/-- The {lean}`k`-th power of a matrix vanishing below the {lean}`r`-th superdiagonal vanishes below
+the $`(r \cdot k)`-th. -/
 theorem VanishesBelow.pow [Semiring R] {r : ℕ} {M : Matrix (Fin n) (Fin n) R}
     (hM : VanishesBelow r M) (k : ℕ) : VanishesBelow (r * k) (M ^ k) := by
   induction k with
   | zero => simpa using VanishesBelow.one
   | succ k ih => simpa [pow_succ, Nat.mul_succ] using ih.mul hM
 
-/-- A power `M ^ k` of a matrix vanishing below the `r`-th superdiagonal is zero once
-`n ≤ r * k`. -/
+/-- A power $`M^k` of a matrix vanishing below the {lean}`r`-th superdiagonal is zero once
+$`n \le r \cdot k`. -/
 theorem VanishesBelow.pow_eq_zero [Semiring R] {r k : ℕ} {M : Matrix (Fin n) (Fin n) R}
     (hM : VanishesBelow r M) (hnrk : n ≤ r * k) : M ^ k = 0 :=
   (hM.pow k).eq_zero hnrk
@@ -188,8 +195,8 @@ section Submodule
 
 variable (S : Type*) [Semiring S] [AddCommMonoid R] [Module S R]
 
-/-- The support submodule `N_r` of the matrices vanishing strictly below their `r`-th
-superdiagonal, that is, of the `M` with `M i j = 0` whenever `j < i + r`. -/
+/-- The support submodule $`N_r` of the matrices vanishing strictly below their {lean}`r`-th
+superdiagonal, that is, of the $`M` with $`M(i, j) = 0` whenever $`j < i + r`. -/
 def vanishesBelowSubmodule (r : ℕ) : Submodule S (Matrix (Fin n) (Fin n) R) where
   carrier := {M | VanishesBelow r M}
   add_mem' hM hN := hM.add hN
@@ -198,7 +205,7 @@ def vanishesBelowSubmodule (r : ℕ) : Submodule S (Matrix (Fin n) (Fin n) R) wh
 
 variable {S}
 
-/-- Membership in the support submodule `N_r` is vanishing below the `r`-th superdiagonal. -/
+/-- Membership in the support submodule $`N_r` is vanishing below the {lean}`r`-th superdiagonal. -/
 @[simp]
 theorem mem_vanishesBelowSubmodule {r : ℕ} {M : Matrix (Fin n) (Fin n) R} :
     M ∈ vanishesBelowSubmodule S r ↔ VanishesBelow r M :=
@@ -209,14 +216,14 @@ theorem vanishesBelowSubmodule_antitone :
     Antitone (vanishesBelowSubmodule (R := R) (n := n) S) :=
   fun _ _ hrs _ hM ↦ VanishesBelow.mono hM hrs
 
-/-- The support submodule `N_r` is zero for `n ≤ r`. -/
+/-- The support submodule $`N_r` is zero for $`n \le r`. -/
 theorem vanishesBelowSubmodule_eq_bot {r : ℕ} (hnr : n ≤ r) :
     vanishesBelowSubmodule (R := R) (n := n) S r = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun _ hM ↦ VanishesBelow.eq_zero hM hnr
 
 end Submodule
 
-/-- Products of support submodules add their indices: `N_r * N_s ≤ N_(r+s)`. -/
+/-- Products of support submodules add their indices: $`N_r \cdot N_s \le N_{r+s}`. -/
 theorem vanishesBelowSubmodule_mul_le {S : Type*} [CommSemiring S] [Semiring R] [Algebra S R]
     (r s : ℕ) :
     vanishesBelowSubmodule (R := R) (n := n) S r * vanishesBelowSubmodule S s ≤

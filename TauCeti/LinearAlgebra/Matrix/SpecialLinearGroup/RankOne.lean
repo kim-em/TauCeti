@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
+set_option doc.verso true
+
 /-!
 # Images of homomorphisms from SL₂
 
@@ -16,7 +18,8 @@ determined by its values on them. These carrier-independent facts support
 the rank-one subgroup constructions for the E₇ minuscule and F₄ short-root carriers.
 
 The argument generalizes the containment and image proofs in
-`TauCeti.Algebra.Lie.E7.Minuscule.RankOne.Basic`, using `Matrix.SL2.transvection_induction`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.RankOne.Basic`, using
+{name}`Matrix.SL2.transvection_induction`.
 -/
 
 public section

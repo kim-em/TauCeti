@@ -8,36 +8,43 @@ module
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial trace of a matrix on a product index
 
-For a square matrix `Y` with rows and columns indexed by `m × n`, the *partial trace over the
-second factor* is the `m × m` matrix `Matrix.partialTraceRight Y` with entries
-`∑ k, Y (i, k) (j, k)`, the sum of the diagonal blocks `Matrix.blockDiag Y k`. When the index
-`m × n` labels the monomial basis of a tensor product of two finite-dimensional spaces, this is
-the partial trace `Tr₂` of quantum mechanics, which forgets the second subsystem.
+For a square matrix $`Y` with rows and columns indexed by $`m \times n`, the *partial trace over the
+second factor* is the $`m \times m` matrix {forward}`Matrix.partialTraceRight` $`Y` with entries
+$`\sum_k Y((i, k), (j, k))`, the sum of the diagonal blocks {forward_lean}`Matrix.blockDiag Y k`.
+When the index $`m \times n` labels the monomial basis of a tensor product of two finite-dimensional
+spaces, this is the partial trace $`\operatorname{Tr}_2` of quantum mechanics, which forgets the
+second subsystem.
 
-The partial trace preserves the trace, `Matrix.trace_partialTraceRight`, sends a Kronecker product
-`A ⊗ₖ B` to `Tr B • A`, `Matrix.partialTraceRight_kronecker`, sends `1` to `card n • 1`,
-`Matrix.partialTraceRight_one`, sends a block-diagonal matrix to the sum of its blocks,
-`Matrix.partialTraceRight_blockDiagonal`, and is a bimodule map over the first factor:
-`Tr₂ ((A ⊗ₖ 1) * Y * (B ⊗ₖ 1)) = A * Tr₂ Y * B`
-(`Matrix.partialTraceRight_kronecker_one_mul`, `Matrix.partialTraceRight_mul_kronecker_one`). It
-commutes with conjugate transposition and preserves positive semidefiniteness, since each
-diagonal block is a compression of `Y`.
+The partial trace preserves the trace, {forward}`Matrix.trace_partialTraceRight`, sends a Kronecker
+product $`A \otimes_k B` to $`\operatorname{Tr} B \cdot A`,
+{forward}`Matrix.partialTraceRight_kronecker`, sends $`1` to $`\operatorname{card} n \cdot 1`,
+{forward}`Matrix.partialTraceRight_one`, sends a block-diagonal matrix to the sum of its blocks,
+{forward}`Matrix.partialTraceRight_blockDiagonal`, and is a bimodule map over the first factor:
+$`\operatorname{Tr}_2((A \otimes_k 1) Y (B \otimes_k 1)) = A \operatorname{Tr}_2(Y) B`
+({forward}`Matrix.partialTraceRight_kronecker_one_mul`,
+{forward}`Matrix.partialTraceRight_mul_kronecker_one`). It commutes with conjugate transposition and
+preserves positive semidefiniteness, since each diagonal block is a compression of $`Y`.
 
-Symmetrically, the *partial trace over the first factor* is the `n × n` matrix
-`Matrix.partialTraceLeft Y` with entries `∑ k, Y (k, i) (k, j)`, the partial trace `Tr₁` that
-forgets the first subsystem. It has the mirror-image properties: it preserves the trace and
-positive semidefiniteness, sends `A ⊗ₖ B` to `Tr A • B`, and is a bimodule map over the second
-factor, `Tr₁ ((1 ⊗ₖ A) * Y * (1 ⊗ₖ B)) = A * Tr₁ Y * B`. Together, `Tr₂ ρ` and `Tr₁ ρ` are the two
-reduced density matrices of a state `ρ` of a bipartite system. Over a nonempty traced factor both
-partial traces also preserve positive definiteness.
+Symmetrically, the _partial trace over the first factor_ is the $`n \times n` matrix
+{forward}`Matrix.partialTraceLeft` $`Y` with entries $`\sum_k Y((k, i), (k, j))`, the partial trace
+$`\operatorname{Tr}_1` that forgets the first subsystem. It has the mirror-image properties: it
+preserves the trace and positive semidefiniteness, sends $`A \otimes_k B` to
+$`\operatorname{Tr} A \cdot B`, and is a bimodule map over the second factor,
+$`\operatorname{Tr}_1((1 \otimes_k A) Y (1 \otimes_k B)) = A \operatorname{Tr}_1(Y) B`. Together,
+$`\operatorname{Tr}_2 \rho` and $`\operatorname{Tr}_1 \rho` are the two reduced density matrices of
+a state $`\rho` of a bipartite system. Over a nonempty traced factor both partial traces also
+preserve positive definiteness.
 
-On a tripartite system indexed by `(m × n) × o`, regrouped to `m × (n × o)` by
-`Equiv.prodAssoc`, the partial traces over the first and third factors commute, and tracing out
-the third factor of `A ⊗ₖ Y` traces out the second factor of `Y`.
+On a tripartite system indexed by $`(m \times n) \times o`, regrouped to $`m \times (n \times o)` by
+{name}`Equiv.prodAssoc`, the partial traces over the first and third factors commute, and tracing
+out the third factor of $`A \otimes_k Y` traces out the second factor of $`Y`.
 -/
 
 public section
@@ -52,8 +59,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid R]
 
-/-- The **partial trace** over the second factor of a square matrix indexed by `m × n`: the
-`m × m` matrix with entries `∑ k, Y (i, k) (j, k)`, the sum of the diagonal blocks of `Y`. -/
+/-- The *partial trace* over the second factor of a square matrix indexed by $`m \times n`: the
+$`m \times m` matrix with entries $`\sum_k Y((i, k), (j, k))`, the sum of the diagonal blocks of
+{lean}`Y`. -/
 def partialTraceRight (Y : Matrix (m × n) (m × n) R) : Matrix m m R :=
   ∑ k, blockDiag Y k
 
@@ -103,14 +111,14 @@ end AddCommMonoid
 
 section Semiring
 
-/-- The partial trace of a Kronecker product `A ⊗ₖ B` is `Tr B • A`. -/
+/-- The partial trace of a Kronecker product {lean}`A ⊗ₖ B` is $`\operatorname{Tr} B \cdot A`. -/
 @[simp]
 theorem partialTraceRight_kronecker [CommSemiring R] (A : Matrix m m R) (B : Matrix n n R) :
     partialTraceRight (A ⊗ₖ B) = trace B • A := by
   ext
   simp [trace, Finset.sum_mul, mul_comm (A _ _)]
 
-/-- The partial trace of the identity is `card n • 1`. -/
+/-- The partial trace of the identity is $`\operatorname{card} n \cdot 1`. -/
 @[simp]
 theorem partialTraceRight_one [NonAssocSemiring R] [DecidableEq m] [DecidableEq n] :
     partialTraceRight (1 : Matrix (m × n) (m × n) R) = (Fintype.card n : R) • 1 := by
@@ -120,7 +128,7 @@ theorem partialTraceRight_one [NonAssocSemiring R] [DecidableEq m] [DecidableEq 
 variable [Semiring R] [Fintype m] [DecidableEq n]
 
 /-- The partial trace is left linear over the first factor:
-`Tr₂ ((A ⊗ₖ 1) * Y) = A * Tr₂ Y`. -/
+$`\operatorname{Tr}_2((A \otimes_k 1) Y) = A \operatorname{Tr}_2(Y)`. -/
 theorem partialTraceRight_kronecker_one_mul (A : Matrix m m R) (Y : Matrix (m × n) (m × n) R) :
     partialTraceRight ((A ⊗ₖ (1 : Matrix n n R)) * Y) = A * partialTraceRight Y := by
   ext i j
@@ -129,7 +137,7 @@ theorem partialTraceRight_kronecker_one_mul (A : Matrix m m R) (Y : Matrix (m ×
   simp [Matrix.one_apply, Finset.mul_sum]
 
 /-- The partial trace is right linear over the first factor:
-`Tr₂ (Y * (B ⊗ₖ 1)) = Tr₂ Y * B`. -/
+$`\operatorname{Tr}_2(Y (B \otimes_k 1)) = \operatorname{Tr}_2(Y) B`. -/
 theorem partialTraceRight_mul_kronecker_one (Y : Matrix (m × n) (m × n) R) (B : Matrix m m R) :
     partialTraceRight (Y * (B ⊗ₖ (1 : Matrix n n R))) = partialTraceRight Y * B := by
   ext i j
@@ -140,7 +148,7 @@ theorem partialTraceRight_mul_kronecker_one (Y : Matrix (m × n) (m × n) R) (B 
 end Semiring
 
 /-- The partial trace of a positive semidefinite matrix is positive semidefinite: it is the sum of
-the compressions of `Y` to the diagonal blocks. -/
+the compressions of {lean}`Y` to the diagonal blocks. -/
 theorem PosSemidef.partialTraceRight [Ring R] [PartialOrder R] [StarRing R]
     [AddLeftMono R] {Y : Matrix (m × n) (m × n) R} (hY : Y.PosSemidef) :
     Y.partialTraceRight.PosSemidef := by
@@ -173,9 +181,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid R]
 
-/-- The **partial trace** over the first factor of a square matrix indexed by `m × n`: the
-`n × n` matrix with entries `∑ k, Y (k, i) (k, j)`, the sum of the compressions of `Y` to the
-blocks `{k} × n`. -/
+/-- The *partial trace* over the first factor of a square matrix indexed by $`m \times n`: the
+$`n \times n` matrix with entries $`\sum_k Y((k, i), (k, j))`, the sum of the compressions of
+{lean}`Y` to the blocks $`\{k\} \times n`. -/
 def partialTraceLeft (Y : Matrix (m × n) (m × n) R) : Matrix n n R :=
   ∑ k, Y.submatrix (k, ·) (k, ·)
 
@@ -219,14 +227,15 @@ end AddCommMonoid
 
 section Semiring
 
-/-- The partial trace over the first factor of a Kronecker product `A ⊗ₖ B` is `Tr A • B`. -/
+/-- The partial trace over the first factor of a Kronecker product {lean}`A ⊗ₖ B` is
+$`\operatorname{Tr} A \cdot B`. -/
 @[simp]
 theorem partialTraceLeft_kronecker [Semiring R] (A : Matrix m m R) (B : Matrix n n R) :
     partialTraceLeft (A ⊗ₖ B) = trace A • B := by
   ext
   simp [trace, Finset.sum_mul]
 
-/-- The partial trace over the first factor of the identity is `card m • 1`. -/
+/-- The partial trace over the first factor of the identity is $`\operatorname{card} m \cdot 1`. -/
 @[simp]
 theorem partialTraceLeft_one [NonAssocSemiring R] [DecidableEq m] [DecidableEq n] :
     partialTraceLeft (1 : Matrix (m × n) (m × n) R) = (Fintype.card m : R) • 1 := by
@@ -236,7 +245,7 @@ theorem partialTraceLeft_one [NonAssocSemiring R] [DecidableEq m] [DecidableEq n
 variable [Semiring R] [Fintype n] [DecidableEq m]
 
 /-- The partial trace over the first factor is left linear over the second factor:
-`Tr₁ ((1 ⊗ₖ A) * Y) = A * Tr₁ Y`. -/
+$`\operatorname{Tr}_1((1 \otimes_k A) Y) = A \operatorname{Tr}_1(Y)`. -/
 theorem partialTraceLeft_one_kronecker_mul (A : Matrix n n R) (Y : Matrix (m × n) (m × n) R) :
     partialTraceLeft (((1 : Matrix m m R) ⊗ₖ A) * Y) = A * partialTraceLeft Y := by
   ext i j
@@ -244,7 +253,7 @@ theorem partialTraceLeft_one_kronecker_mul (A : Matrix n n R) (Y : Matrix (m × 
   simpa [Matrix.one_apply, Finset.mul_sum] using Finset.sum_comm (β := R)
 
 /-- The partial trace over the first factor is right linear over the second factor:
-`Tr₁ (Y * (1 ⊗ₖ B)) = Tr₁ Y * B`. -/
+$`\operatorname{Tr}_1(Y (1 \otimes_k B)) = \operatorname{Tr}_1(Y) B`. -/
 theorem partialTraceLeft_mul_one_kronecker (Y : Matrix (m × n) (m × n) R) (B : Matrix n n R) :
     partialTraceLeft (Y * ((1 : Matrix m m R) ⊗ₖ B)) = partialTraceLeft Y * B := by
   ext i j
@@ -254,7 +263,7 @@ theorem partialTraceLeft_mul_one_kronecker (Y : Matrix (m × n) (m × n) R) (B :
 end Semiring
 
 /-- The partial trace over the first factor of a positive semidefinite matrix is positive
-semidefinite: it is the sum of the compressions of `Y` to the blocks `{k} × n`. -/
+semidefinite: it is the sum of the compressions of {lean}`Y` to the blocks $`\{k\} \times n`. -/
 theorem PosSemidef.partialTraceLeft [Ring R] [PartialOrder R] [StarRing R]
     [AddLeftMono R] {Y : Matrix (m × n) (m × n) R} (hY : Y.PosSemidef) :
     Y.partialTraceLeft.PosSemidef :=
@@ -278,8 +287,8 @@ section Assoc
 variable {o : Type*} [Fintype m] [Fintype o]
 
 omit [Fintype n] [Fintype m] in
-/-- On a tripartite system, tracing out the third factor of `A ⊗ₖ Y`, regrouped from
-`m × (n × o)` to `(m × n) × o`, traces out the second factor of `Y`. -/
+/-- On a tripartite system, tracing out the third factor of {lean}`A ⊗ₖ Y`, regrouped from
+$`m \times (n \times o)` to $`(m \times n) \times o`, traces out the second factor of {lean}`Y`. -/
 theorem partialTraceRight_reindex_prodAssoc_symm_kronecker [NonUnitalNonAssocSemiring R]
     (A : Matrix m m R) (Y : Matrix (n × o) (n × o) R) :
     partialTraceRight
@@ -289,9 +298,9 @@ theorem partialTraceRight_reindex_prodAssoc_symm_kronecker [NonUnitalNonAssocSem
   simp [Finset.mul_sum]
 
 omit [Fintype n] in
-/-- On a tripartite system indexed by `(m × n) × o`, tracing out the third and then the first
-factor gives the same reduced matrix of the middle factor as tracing out the first factor, after
-regrouping to `m × (n × o)`, and then the third. -/
+/-- On a tripartite system indexed by $`(m \times n) \times o`, tracing out the third and then the
+first factor gives the same reduced matrix of the middle factor as tracing out the first factor,
+after regrouping to $`m \times (n \times o)`, and then the third. -/
 theorem partialTraceRight_partialTraceLeft_reindex_prodAssoc [AddCommMonoid R]
     (Y : Matrix ((m × n) × o) ((m × n) × o) R) :
     partialTraceRight

@@ -7,37 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic and matrix orthogonal groups
 
 When multiplication by two is injective in the base ring, a linear automorphism preserves the
 standard quadratic form exactly when its matrix is orthogonal. The equivalence
-`TauCeti.standardOrthogonalGroupEquiv` bundles this criterion, with inverse given by matrix-vector
-multiplication. Adding determinant one
-identifies the two special orthogonal groups. These criteria transfer quadratic-space results
-to the matrix models of the classical groups.
+{forward}`TauCeti.standardOrthogonalGroupEquiv` bundles this criterion, with inverse given by
+matrix-vector multiplication. Adding determinant one identifies the two special orthogonal groups.
+These criteria transfer quadratic-space results to the matrix models of the classical groups.
 
-A quadratic form `Q` is compared with the matrix groups only along a specified isometry `e` to the
-standard form: transporting along `e` and then taking coordinate matrices identifies `O(Q)` and
-`SO(Q)` with the matrix orthogonal and special orthogonal groups. Without such an isometry the
-matrix groups are the wrong models: in a basis with Gram matrix `D`, the matrices of the
-isometries of `Q` are those with `Aᵀ D A = D`, not `Aᵀ A = 1`.
+A quadratic form $`Q` is compared with the matrix groups only along a specified isometry $`e` to the
+standard form: transporting along $`e` and then taking coordinate matrices identifies $`O(Q)` and
+$`\operatorname{SO}(Q)` with the matrix orthogonal and special orthogonal groups. Without such an
+isometry the matrix groups are the wrong models: in a basis with Gram matrix $`D`, the matrices of
+the isometries of $`Q` are those with $`A^T D A = D`, not $`A^T A = 1`.
 
 The criteria apply to any finite index type, including the empty type, and to rings such as
-`ℤ` where two is regular but not invertible.
+$`\mathbb{Z}` where two is regular but not invertible.
 
 ## Main results
 
-* `TauCeti.toMatrix_mem_orthogonalGroup_iff`: the coordinate criterion for the orthogonal group.
-* `TauCeti.toMatrix_mem_specialOrthogonalGroup_iff`: the coordinate criterion for the special
-  orthogonal group.
-* `TauCeti.standardOrthogonalGroupEquiv` and `TauCeti.standardSpecialOrthogonalGroupEquiv`: the
-  orthogonal and special orthogonal groups of the standard form are the matrix groups.
-* `TauCeti.orthogonalGroupEquivMatrix` and `TauCeti.specialOrthogonalGroupEquivMatrix`: the
-  comparisons of `O(Q)` and `SO(Q)` with the matrix groups along an isometry to the standard form,
-  with `orthogonalGroupEquivMatrix_refl` and `orthogonalGroupEquivMatrix_trans` (and their special
-  orthogonal versions) for the identity and composite isometries.
+* {forward}`TauCeti.toMatrix_mem_orthogonalGroup_iff`: the coordinate criterion for the orthogonal
+  group.
+* {forward}`TauCeti.toMatrix_mem_specialOrthogonalGroup_iff`: the coordinate criterion for the
+  special orthogonal group.
+* {forward}`TauCeti.standardOrthogonalGroupEquiv` and
+  {forward}`TauCeti.standardSpecialOrthogonalGroupEquiv`: the orthogonal and special orthogonal
+  groups of the standard form are the matrix groups.
+* {forward}`TauCeti.orthogonalGroupEquivMatrix` and
+  {forward}`TauCeti.specialOrthogonalGroupEquivMatrix`: the comparisons of $`O(Q)` and
+  $`\operatorname{SO}(Q)` with the matrix groups along an isometry to the standard form, with
+  {forward (full := TauCeti.orthogonalGroupEquivMatrix_refl)}`orthogonalGroupEquivMatrix_refl` and
+  {forward (full := TauCeti.orthogonalGroupEquivMatrix_trans)}`orthogonalGroupEquivMatrix_trans`
+  (and their special orthogonal versions) for the identity and composite isometries.
 -/
 
 public section
@@ -54,8 +60,10 @@ variable {R : Type u} [CommRing R] {n : Type v} [Fintype n] [DecidableEq n]
 
 /-- The quadratic form of the identity matrix sends a vector to its dot product with itself.
 
-This is not a `simp` lemma: `TauCeti.PDE.toQuadraticForm'_one` already normalises the same
-left-hand side to `‖ξ‖ ^ 2` on `EuclideanSpace ℝ n`, and the two cannot both be simp-normal. -/
+This is not a {tactic}`simp` lemma:
+{name (scope := "TauCeti.Analysis.PDE.Ellipticity.BilinearForm")}`TauCeti.PDE.toQuadraticForm'_one`
+already normalises the same left-hand side to $`\|\xi\|^2` on
+$`\operatorname{EuclideanSpace}(\mathbb{R}, n)`, and the two cannot both be simp-normal. -/
 theorem toQuadraticForm'_one_apply (x : n → R) :
     Matrix.toQuadraticForm' (1 : Matrix n n R) x = x ⬝ᵥ x := by
   simp [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply']
@@ -176,9 +184,9 @@ section Isometry
 
 variable {V : Type*} [AddCommGroup V] [Module R V] {Q : QuadraticForm R V}
 
-/-- An isometry from `Q` to the standard quadratic form identifies the orthogonal group of `Q`
-with the matrix orthogonal group: an automorphism is sent to the matrix of its conjugate by the
-isometry. -/
+/-- An isometry from {lean}`Q` to the standard quadratic form identifies the orthogonal group of
+{lean}`Q` with the matrix orthogonal group: an automorphism is sent to the matrix of its conjugate
+by the isometry. -/
 noncomputable def orthogonalGroupEquivMatrix (h2 : IsSMulRegular R (2 : R))
     (e : Q.IsometryEquiv (Matrix.toQuadraticForm' (1 : Matrix n n R))) :
     QuadraticMap.orthogonalGroup Q ≃* Matrix.orthogonalGroup n R :=
@@ -250,9 +258,9 @@ theorem det_orthogonalGroupEquivMatrix (h2 : IsSMulRegular R (2 : R))
     ← LinearEquiv.coe_det, ← _root_.QuadraticMap.orthogonalDet_apply,
     e.orthogonalDet_orthogonalGroupCongr]
 
-/-- An isometry from `Q` to the standard quadratic form identifies the special orthogonal group
-of `Q` with the matrix special orthogonal group: an automorphism is sent to the matrix of its
-conjugate by the isometry. -/
+/-- An isometry from {lean}`Q` to the standard quadratic form identifies the special orthogonal
+group of {lean}`Q` with the matrix special orthogonal group: an automorphism is sent to the matrix
+of its conjugate by the isometry. -/
 noncomputable def specialOrthogonalGroupEquivMatrix (h2 : IsSMulRegular R (2 : R))
     (e : Q.IsometryEquiv (Matrix.toQuadraticForm' (1 : Matrix n n R))) :
     QuadraticMap.specialOrthogonalGroup Q ≃* Matrix.specialOrthogonalGroup n R :=

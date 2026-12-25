@@ -11,34 +11,41 @@ public import Mathlib.Combinatorics.Quiver.Path.Vertices
 import Mathlib.Data.List.OfFn
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Group.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path weights of a square matrix
 
-For a square matrix `M` indexed by `α` and a word `w` of length `n + 1` in `α`, the path weight
-`M.pathWeight w` is the product `∏ k, M (w k) (w (k + 1))` of the entries of `M` along `w`.
-Summing the path weights of the words starting at `i` gives the `i`-th row sum `(M ^ n *ᵥ 1) i`
-of `M ^ n`: prepending `i` to a word starting at `j` multiplies its weight by `M i j`, which is the
-recursion `M ^ (n + 1) *ᵥ 1 = M *ᵥ (M ^ n *ᵥ 1)`.
+For a square matrix $`M` indexed by $`\alpha` and a word $`w` of length $`n + 1` in $`\alpha`, the
+path weight {forward}`Matrix.pathWeight` of $`M` and $`w` is the product
+$`\prod_k M(w(k), w(k + 1))` of the entries of $`M` along $`w`. Summing the path weights of the
+words starting at $`i` gives the $`i`-th row sum $`(M^n *_v 1)(i)` of $`M^n`: prepending $`i` to a
+word starting at $`j` multiplies its weight by $`M(i, j)`, which is the recursion
+$`M^{n + 1} *_v 1 = M *_v (M^n *_v 1)`.
 
-The additive version `M.walkWeight w = ∑ k, M (w k) (w (k + 1))` is the weight of the walk `w` in
-the weighted digraph with an arc `i → j` of weight `M i j`; over `WithBot R` it is the weight that
-max-plus matrix powers maximize.
+The additive version $`\operatorname{walkWeight}(M, w) = \sum_k M(w(k), w(k + 1))` is the weight of
+the walk $`w` in the weighted digraph with an arc $`i \to j` of weight $`M(i, j)`; over
+{forward_lean}`WithBot R` it is the weight that max-plus matrix powers maximize.
 
 The quiver-path comparison lemmas identify these word weights with Mathlib's additive
 path weights, in both directions, while preserving the vertex list.
 
 ## Main definitions
 
-* `Matrix.pathWeight M w`: the product `∏ k, M (w k) (w (k + 1))` along a word `w`.
-* `Matrix.cycleWeight M c`: the sum along a nonempty word read cyclically.
-* `Matrix.walkWeight M w`: the sum `∑ k, M (w k) (w (k + 1))` along a word `w`.
+* {forward}`Matrix.pathWeight` of $`M` and $`w`: the product $`\prod_k M(w(k), w(k + 1))` along a
+  word $`w`.
+* {forward}`Matrix.cycleWeight` of $`M` and $`c`: the sum along a nonempty word read cyclically.
+* {forward}`Matrix.walkWeight` of $`M` and $`w`: the sum $`\sum_k M(w(k), w(k + 1))` along a word
+  $`w`.
 
 ## Main results
 
-* `Matrix.sum_pathWeight_cons`: the path weights of words starting at `i` sum to `(M ^ n *ᵥ 1) i`.
-* `Matrix.sum_pathWeight`: all path weights of words of length `n + 1` sum to
-  `∑ i, (M ^ n *ᵥ 1) i`.
+* {forward}`Matrix.sum_pathWeight_cons`: the path weights of words starting at $`i` sum to
+  $`(M^n *_v 1)(i)`.
+* {forward}`Matrix.sum_pathWeight`: all path weights of words of length $`n + 1` sum to
+  $`\sum_i (M^n *_v 1)(i)`.
 -/
 
 public section
@@ -53,11 +60,11 @@ section CommMonoid
 
 variable [CommMonoid R]
 
-/-- The product `∏ k, M (w k) (w (k + 1))` of the entries of `M` along a word `w` of length
-`n + 1`. -/
-@[to_additive walkWeight /-- The sum `∑ k, M (w k) (w (k + 1))` of the entries of `M` along a
-word `w` of length `n + 1`: the weight of the walk `w 0 → w 1 → ⋯ → w n` of length `n` when
-`M i j` is the weight of the arc `i → j`. -/]
+/-- The product {lean}`∏ k, M (w k) (w (k + 1))` of the entries of {lean}`M` along a word {lean}`w`
+of length $`n + 1`. -/
+@[to_additive walkWeight /-- The sum {lean}`∑ k, M (w k) (w (k + 1))` of the entries of {lean}`M`
+along a word {lean}`w` of length $`n + 1`: the weight of the walk $`w 0 \to w 1 \to \cdots \to w n`
+of length {lean}`n` when $`M(i, j)` is the weight of the arc $`i \to j`. -/]
 def pathWeight (M : Matrix α α R) {n : ℕ} (w : Fin (n + 1) → α) : R :=
   ∏ k : Fin n, M (w k.castSucc) (w k.succ)
 
@@ -66,7 +73,7 @@ theorem pathWeight_def (M : Matrix α α R) {n : ℕ} (w : Fin (n + 1) → α) :
     M.pathWeight w = ∏ k : Fin n, M (w k.castSucc) (w k.succ) :=
   (rfl)
 
-/-- A word of length `1` has no transitions, so its path weight is the empty product `1`. -/
+/-- A word of length $`1` has no transitions, so its path weight is the empty product $`1`. -/
 @[to_additive (attr := simp) walkWeight_fin_one
 /-- A word of length `1` has no transitions, so its walk weight is the empty sum `0`. -/]
 theorem pathWeight_fin_one (M : Matrix α α R) (w : Fin 1 → α) : M.pathWeight w = 1 := by
@@ -78,7 +85,8 @@ theorem pathWeight_cons (M : Matrix α α R) {n : ℕ} (i : α) (w : Fin (n + 1)
   simp only [pathWeight_def, Fin.prod_univ_succ, Fin.castSucc_zero, Fin.cons_zero,
     Fin.castSucc_succ, Fin.cons_succ]
 
-/-- Appending `j` to a word multiplies its path weight by the entry from its last letter to `j`. -/
+/-- Appending {lean}`j` to a word multiplies its path weight by the entry from its last letter to
+{lean}`j`. -/
 @[to_additive (attr := simp) walkWeight_snoc
 /-- Appending `j` to a word adds to its walk weight the entry from its last letter to `j`. -/]
 theorem pathWeight_snoc (M : Matrix α α R) {n : ℕ} (w : Fin (n + 1) → α) (j : α) :
@@ -86,8 +94,9 @@ theorem pathWeight_snoc (M : Matrix α α R) {n : ℕ} (w : Fin (n + 1) → α) 
   simp only [pathWeight_def, Fin.prod_univ_castSucc, Fin.snoc_castSucc, Fin.succ_castSucc,
     Fin.succ_last, Fin.snoc_last]
 
-/-- If every transition `i → j` of a word satisfies `M i j * x j = x i`, then the path weight of
-the word times the value of `x` at its last letter is the value of `x` at its first letter. -/
+/-- If every transition $`i \to j` of a word satisfies $`M(i, j) \cdot x(j) = x(i)`, then the path
+weight of the word times the value of {lean}`x` at its last letter is the value of {lean}`x` at its
+first letter. -/
 @[to_additive walkWeight_add_eq_of_forall_add_eq
 /-- If every arc `i → j` of a walk satisfies `M i j + x j = x i`, then the weight of the walk is
 the change of `x` between its ends: `M.walkWeight w + x (w (Fin.last n)) = x (w 0)`. -/]
@@ -139,7 +148,7 @@ theorem cycleWeight_init (A : Matrix α α R) {k : ℕ} (w : Fin (k + 2) → α)
     simpa only [Fin.init_def, Fin.castSucc_zero] using h.symm
   rw [hzero, Fin.snoc_init_self]
 
-/-- Rotating a closed walk, so that it starts at its vertex `s`, keeps its weight. -/
+/-- Rotating a closed walk, so that it starts at its vertex {lean}`s`, keeps its weight. -/
 theorem cycleWeight_comp_add_right (A : Matrix α α R) {k : ℕ} (c : Fin (k + 1) → α)
     (s : Fin (k + 1)) : A.cycleWeight (fun t ↦ c (t + s)) = A.cycleWeight c := by
   simp only [cycleWeight_def, add_right_comm _ (1 : Fin (k + 1)) s]
@@ -202,7 +211,8 @@ end Quiver
 
 variable [Fintype α] [DecidableEq α] [CommSemiring R]
 
-/-- The path weights of the words of length `n + 1` starting at `i` sum to `(M ^ n *ᵥ 1) i`. -/
+/-- The path weights of the words of length $`n + 1` starting at {lean}`i` sum to
+{lean}`(M ^ n *ᵥ 1) i`. -/
 theorem sum_pathWeight_cons (M : Matrix α α R) (n : ℕ) (i : α) :
     ∑ w : Fin n → α, M.pathWeight (Fin.cons i w : Fin (n + 1) → α) = (M ^ n *ᵥ 1) i := by
   induction n generalizing i with
@@ -213,7 +223,7 @@ theorem sum_pathWeight_cons (M : Matrix α α R) (n : ℕ) (i : α) :
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     simp only [Fin.consEquiv_apply, pathWeight_cons, Fin.cons_zero, ← Finset.mul_sum, ih]
 
-/-- All path weights of words of length `n + 1` sum to `∑ i, (M ^ n *ᵥ 1) i`. -/
+/-- All path weights of words of length $`n + 1` sum to {lean}`∑ i, (M ^ n *ᵥ 1) i`. -/
 theorem sum_pathWeight (M : Matrix α α R) (n : ℕ) :
     ∑ w : Fin (n + 1) → α, M.pathWeight w = ∑ i, (M ^ n *ᵥ 1) i := by
   rw [← (Fin.consEquiv fun _ ↦ α).sum_comp, Fintype.sum_prod_type]

@@ -10,38 +10,44 @@ public import TauCeti.LinearAlgebra.Matrix.Polynomial.RightDivision
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Separable
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank.KernelFinrankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel-line right linear factors of matrix polynomials
 
-For a square matrix polynomial `A : Matrix n n R[X]` over a commutative ring `R`, `A` has right
-linear factor `charmatrix (V * diagonal a * V⁻¹)` for an invertible matrix `V` and `a : n → R` if
-and only if each column `j` of `V` lies in the kernel of `A(a j)`
-(`Matrix.exists_mul_charmatrix_conj_diagonal_iff`).
+For a square matrix polynomial $`A : \operatorname{Matrix}(n, n, R[X])` over a commutative ring
+$`R`, $`A` has right linear factor
+$`\operatorname{charmatrix}(V \cdot \operatorname{diagonal}(a) \cdot V^{-1})` for an invertible
+matrix $`V` and $`a : n \to R` if and only if each column $`j` of $`V` lies in the kernel of
+$`A(a(j))` ({forward}`Matrix.exists_mul_charmatrix_conj_diagonal_iff`).
 
-Over a field `K`, if the points `a j` are distinct and each kernel `ker A(a j)` is
-one-dimensional, then there is at most one pair `(B, D)` in `A = D * charmatrix B` with
-`B.charpoly = ∏ j, (X - C (a j))`
-(`Matrix.eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one`). Given an invertible matrix `V` of
-kernel generators and one-dimensional kernels `ker A(a j)` (which forces the `a j` to be
-distinct), there exists a unique such pair `(B, D)`
-(`Matrix.existsUnique_eq_mul_charmatrix_of_mulVec_eq_zero`).
+Over a field $`K`, if the points $`a(j)` are distinct and each kernel $`\ker A(a(j))` is
+one-dimensional, then there is at most one pair $`(B, D)` in
+$`A = D \cdot \operatorname{charmatrix}(B)` with
+$`\operatorname{charpoly}(B) = \prod_j (X - C(a(j)))`
+({forward}`Matrix.eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one`). Given an invertible matrix
+$`V` of kernel generators and one-dimensional kernels $`\ker A(a(j))` (which forces the $`a(j)` to
+be distinct), there exists a unique such pair $`(B, D)`
+({forward}`Matrix.existsUnique_eq_mul_charmatrix_of_mulVec_eq_zero`).
 
 ## Main results
 
-* `Matrix.exists_mul_charmatrix_conj_diagonal_iff`: `A` has right factor
-  `charmatrix (V * diagonal a * V⁻¹)` if and only if column `j` of `V` lies in `ker A(a j)`.
-* `Matrix.eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one`,
-  `Matrix.existsUnique_eq_mul_charmatrix_of_mulVec_eq_zero`: uniqueness (and existence given an
-  invertible matrix of kernel generators) of the kernel-line right factor `charmatrix B` and its
-  polynomial quotient `D` (which is monic when `A` is monic of positive degree, by
-  `Matrix.monic_matPolyEquiv_divByCharmatrixRight`).
+* {forward}`Matrix.exists_mul_charmatrix_conj_diagonal_iff`: $`A` has right factor
+  $`\operatorname{charmatrix}(V \cdot \operatorname{diagonal}(a) \cdot V^{-1})` if and only if
+  column $`j` of $`V` lies in $`\ker A(a(j))`.
+* {forward}`Matrix.eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one`,
+  {forward}`Matrix.existsUnique_eq_mul_charmatrix_of_mulVec_eq_zero`: uniqueness (and existence
+  given an invertible matrix of kernel generators) of the kernel-line right factor
+  $`\operatorname{charmatrix}(B)` and its polynomial quotient $`D` (which is monic when $`A` is
+  monic of positive degree, by {name}`Matrix.monic_matPolyEquiv_divByCharmatrixRight`).
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*,
-  Ann. of Math. **160** (2004), Lemmas 2.3, 3.2–3.4, 3.11, 4.2–4.3, and Proposition 4.8.
-* I. Gohberg, P. Lancaster, and L. Rodman, *Matrix Polynomials*, Academic Press (1982),
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_,
+  Ann. of Math. *160* (2004), Lemmas 2.3, 3.2–3.4, 3.11, 4.2–4.3, and Proposition 4.8.
+* I. Gohberg, P. Lancaster, and L. Rodman, _Matrix Polynomials_, Academic Press (1982),
   for the right-divisor criterion (cited in Borodin, Lemma 3.2).
 -/
 
@@ -55,8 +61,9 @@ section CommRing
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- A matrix polynomial `A` has right linear factor `charmatrix (V * diagonal a * V⁻¹)` if and
-only if column `j` of `V` lies in `ker A(a j)` for every `j`. -/
+/-- A matrix polynomial {lean}`A` has right linear factor
+$`\operatorname{charmatrix}(V \cdot \operatorname{diagonal}(a) \cdot V^{-1})` if and only if column
+$`j` of {lean}`V` lies in $`\ker A(a(j))` for every $`j`. -/
 theorem exists_mul_charmatrix_conj_diagonal_iff (A : Matrix n n R[X]) (V : GL n R)
     (a : n → R) :
     (∃ D, A = D * charmatrix (V.val * diagonal a * V⁻¹.val)) ↔
@@ -70,8 +77,8 @@ section FieldTheory
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
-/-- Uniqueness of `(B, D)` in `A = D * charmatrix B` when `B` has distinct eigenvalues `a j`
-and each `ker A(a j)` is one-dimensional. -/
+/-- Uniqueness of $`(B, D)` in $`A = D \cdot \operatorname{charmatrix}(B)` when $`B` has distinct
+eigenvalues $`a(j)` and each $`\ker A(a(j))` is one-dimensional. -/
 theorem eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one
     {A D₁ D₂ : Matrix n n K[X]} {B₁ B₂ : Matrix n n K} {a : n → K}
     (ha : Function.Injective a)
@@ -109,9 +116,10 @@ theorem eq_and_eq_of_mul_charmatrix_eq_of_finrank_ker_eq_one
     simpa only [mul_divByCharmatrixRight_cancel] using hprod
   exact ⟨hB, hD⟩
 
-/-- Given an invertible matrix `V` whose columns lie in the one-dimensional kernels
-`ker A(a j)`, there is a unique pair `(B, D)` with `B.charpoly = ∏ j, (X - C (a j))` and
-`A = D * charmatrix B`. -/
+/-- Given an invertible matrix {lean}`V` whose columns lie in the one-dimensional kernels
+$`\ker A(a(j))`, there is a unique pair $`(B, D)` with
+$`\operatorname{charpoly}(B) = \prod_j (X - C(a(j)))` and
+$`A = D \cdot \operatorname{charmatrix}(B)`. -/
 theorem existsUnique_eq_mul_charmatrix_of_mulVec_eq_zero {A : Matrix n n K[X]} {a : n → K}
     (hker : ∀ j, Module.finrank K (LinearMap.ker (A.map (eval (a j))).mulVecLin) = 1)
     (V : GL n K) (hV : ∀ j, A.map (eval (a j)) *ᵥ (fun r => V.val r j) = 0) :

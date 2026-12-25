@@ -8,47 +8,52 @@ module
 public import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import Mathlib.LinearAlgebra.Matrix.Integer
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate bounds for definite quadratic forms and their isometries
 
-For a positive definite matrix `S` over a linearly ordered field, every coordinate of a vector is
-controlled by its quadratic value: `c k ^ 2 ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹ k k`, and summing over `k`,
+For a positive definite matrix $`S` over a linearly ordered field, every coordinate of a vector is
+controlled by its quadratic value: $`c_k^2 \le (c \cdot S c) \, (S^{-1})_{kk}`, and summing over
+$`k`,
 
-  `c ⬝ᵥ c ≤ (c ⬝ᵥ S *ᵥ c) * trace S⁻¹`.
+  $`c \cdot c \le (c \cdot S c) \operatorname{trace}(S^{-1})`.
 
-Indeed `c k = c ⬝ᵥ S *ᵥ u` for the column `u = S⁻¹ eₖ`, whose quadratic value is `S⁻¹ k k`, so
-this is the Cauchy–Schwarz inequality for the inner product given by `S`. The trace bound is
-weaker than the eigenvalue bound `λ_min(S) (c ⬝ᵥ c) ≤ c ⬝ᵥ S *ᵥ c`, since
-`λ_min(S)⁻¹ ≤ trace S⁻¹`, but its right side is a rational expression in the entries of `S`, so it
-is explicit over `ℚ`.
+Indeed $`c_k = c \cdot S u` for the column $`u = S^{-1} e_k`, whose quadratic value is
+$`S^{-1} k k`, so this is the Cauchy–Schwarz inequality for the inner product given by $`S`. The
+trace bound is weaker than the eigenvalue bound $`\lambda_{\min}(S) \, (c \cdot c) \le c \cdot S c`,
+since $`\lambda_{\min}(S)^{-1} \le \operatorname{trace}(S^{-1})`, but its right side is a rational
+expression in the entries of $`S`, so it is explicit over $`\mathbb{Q}`.
 
-Applied to the columns `vᵢ` of a matrix `P` with `Pᵀ * Q * P = Q'`, whose quadratic values are
-the diagonal entries `Q' i i`, it bounds every column of an isometry between definite forms
-explicitly: `vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹`. For negative definite `Q` both factors on the right
-change sign, so the same bound holds. For integer matrices this bounds every entry of an integral
-isometry between two definite integral forms by an explicit rational number, so that all such
-isometries can be listed by a finite search.
+Applied to the columns $`v_i` of a matrix $`P` with $`P^T \cdot Q \cdot P = Q'`, whose quadratic
+values are the diagonal entries $`Q'_{ii}`, it bounds every column of an isometry between definite
+forms explicitly: $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})`. For negative definite
+$`Q` both factors on the right change sign, so the same bound holds. For integer matrices this
+bounds every entry of an integral isometry between two definite integral forms by an explicit
+rational number, so that all such isometries can be listed by a finite search.
 
 ## Main results
 
-* `Matrix.PosDef.sq_le_dotProduct_mulVec_mul_inv_apply`: `c k ^ 2 ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹ k k`.
-* `Matrix.PosDef.dotProduct_self_le_dotProduct_mulVec_mul_trace_inv`:
-  `c ⬝ᵥ c ≤ (c ⬝ᵥ S *ᵥ c) * trace S⁻¹`.
-* `Matrix.exists_pos_mul_sum_sq_le_dotProduct_mulVec`: uniform positivity,
-  `c ∑ᵢ xᵢ² ≤ x ⬝ᵥ S *ᵥ x` for some `c > 0`, for any `S`, symmetric or not, with positive
+* {forward}`Matrix.PosDef.sq_le_dotProduct_mulVec_mul_inv_apply`:
+  $`c_k^2 \le (c \cdot S c) \, (S^{-1})_{kk}`.
+* {forward}`Matrix.PosDef.dotProduct_self_le_dotProduct_mulVec_mul_trace_inv`:
+  $`c \cdot c \le (c \cdot S c) \operatorname{trace}(S^{-1})`.
+* {forward}`Matrix.exists_pos_mul_sum_sq_le_dotProduct_mulVec`: uniform positivity,
+  $`c \sum_i x_i^2 \le x \cdot S x` for some $`c > 0`, for any $`S`, symmetric or not, with positive
   quadratic form.
-* `Matrix.PosDef.dotProduct_col_self_le_mul_trace_inv` and
-  `Matrix.dotProduct_col_self_le_mul_trace_inv_of_posDef_neg`: the column bound
-  `vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹` for `Pᵀ * Q * P = Q'` with `Q` positive, respectively negative,
-  definite.
-* `Matrix.PosDef.intCast_dotProduct_col_self_le_mul_trace_inv` and
-  `Matrix.intCast_dotProduct_col_self_le_mul_trace_inv_of_posDef_neg`: the same bounds for
+* {forward}`Matrix.PosDef.dotProduct_col_self_le_mul_trace_inv` and
+  {forward}`Matrix.dotProduct_col_self_le_mul_trace_inv_of_posDef_neg`: the column bound
+  $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})` for $`P^T \cdot Q \cdot P = Q'` with
+  $`Q` positive, respectively negative, definite.
+* {forward}`Matrix.PosDef.intCast_dotProduct_col_self_le_mul_trace_inv` and
+  {forward}`Matrix.intCast_dotProduct_col_self_le_mul_trace_inv_of_posDef_neg`: the same bounds for
   integer matrices, with the trace of the rational inverse.
 
 ## References
 
-* S. Bastl et al., *Algorithms in 4-manifold topology*, arXiv:2411.08775v2, §6, proof of
+* S. Bastl et al., _Algorithms in 4-manifold topology_, arXiv:2411.08775v2, §6, proof of
   Lemma 6.5.
 -/
 
@@ -63,8 +68,8 @@ variable {m n K : Type*} [Fintype m] [DecidableEq m] [Field K] [LinearOrder K]
 
 namespace PosDef
 
-/-- **A positive definite quadratic form bounds each coordinate.** For positive definite `S`,
-`c k ^ 2 ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹ k k`. -/
+/-- *A positive definite quadratic form bounds each coordinate.* For positive definite {lean}`S`,
+{lean}`c k ^ 2 ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹ k k`. -/
 theorem sq_le_dotProduct_mulVec_mul_inv_apply {S : Matrix m m K} (hS : S.PosDef) (c : m → K)
     (k : m) : c k ^ 2 ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹ k k := by
   have : Nonempty m := ⟨k⟩
@@ -81,8 +86,8 @@ theorem sq_le_dotProduct_mulVec_mul_inv_apply {S : Matrix m m K} (hS : S.PosDef)
   simp only [star_trivial] at hCS
   rwa [hcu, huu, ← sq] at hCS
 
-/-- **The trace of the inverse bounds the squared length by the quadratic value.** For positive
-definite `S`, `c ⬝ᵥ c ≤ (c ⬝ᵥ S *ᵥ c) * trace S⁻¹`. -/
+/-- *The trace of the inverse bounds the squared length by the quadratic value.* For positive
+definite {lean}`S`, {lean}`c ⬝ᵥ c ≤ (c ⬝ᵥ S *ᵥ c) * trace S⁻¹`. -/
 theorem dotProduct_self_le_dotProduct_mulVec_mul_trace_inv {S : Matrix m m K} (hS : S.PosDef)
     (c : m → K) : c ⬝ᵥ c ≤ (c ⬝ᵥ S *ᵥ c) * S⁻¹.trace := by
   rw [trace, Finset.mul_sum, dotProduct]
@@ -92,9 +97,9 @@ theorem dotProduct_self_le_dotProduct_mulVec_mul_trace_inv {S : Matrix m m K} (h
 end PosDef
 
 omit [DecidableEq m] [StarRing K] in
-/-- **A positive quadratic form is uniformly positive.** If `0 < x ⬝ᵥ S *ᵥ x` for every `x ≠ 0`,
-then there is `c > 0` with `c ∑ᵢ xᵢ² ≤ x ⬝ᵥ S *ᵥ x` for every vector `x`. The matrix `S` need not
-be symmetric: the form only sees `S + Sᵀ`. -/
+/-- *A positive quadratic form is uniformly positive.* If $`0 < x \cdot S x` for every $`x \ne 0`,
+then there is $`c > 0` with $`c \sum_i x_i^2 \le x \cdot S x` for every vector $`x`. The matrix
+{lean}`S` need not be symmetric: the form only sees $`S + S^T`. -/
 theorem exists_pos_mul_sum_sq_le_dotProduct_mulVec {S : Matrix m m K}
     (hS : ∀ x : m → K, x ≠ 0 → 0 < x ⬝ᵥ S *ᵥ x) :
     ∃ c > 0, ∀ x : m → K, c * ∑ i, x i ^ 2 ≤ x ⬝ᵥ S *ᵥ x := by
@@ -118,9 +123,9 @@ theorem exists_pos_mul_sum_sq_le_dotProduct_mulVec {S : Matrix m m K}
     _ ≤ _ := h
     _ = _ := by ring
 
-/-- **Columns of an isometry into a positive definite form are bounded.** If `Pᵀ * Q * P = Q'`
-with `Q` positive definite, then the `i`-th column `vᵢ` of `P` satisfies
-`vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹`. -/
+/-- *Columns of an isometry into a positive definite form are bounded.* If
+$`P^T \cdot Q \cdot P = Q'` with {lean}`Q` positive definite, then the {lean}`i`-th column $`v_i` of
+{lean}`P` satisfies $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})`. -/
 theorem PosDef.dotProduct_col_self_le_mul_trace_inv {Q : Matrix m m K} (hQ : Q.PosDef)
     {P : Matrix m n K} {Q' : Matrix n n K} (hP : Pᵀ * Q * P = Q') (i : n) :
     P.col i ⬝ᵥ P.col i ≤ Q' i i * Q⁻¹.trace := by
@@ -128,9 +133,10 @@ theorem PosDef.dotProduct_col_self_le_mul_trace_inv {Q : Matrix m m K} (hQ : Q.P
   rw [← hP, mul_mul_apply]
   simpa only [col_def] using h
 
-/-- **Columns of an isometry into a negative definite form are bounded.** If `Pᵀ * Q * P = Q'`
-with `-Q` positive definite, then the `i`-th column `vᵢ` of `P` satisfies
-`vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹`; both factors on the right are nonpositive. -/
+/-- *Columns of an isometry into a negative definite form are bounded.* If
+$`P^T \cdot Q \cdot P = Q'` with $`-Q` positive definite, then the {lean}`i`-th column $`v_i` of
+{lean}`P` satisfies $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})`; both factors on the
+right are nonpositive. -/
 theorem dotProduct_col_self_le_mul_trace_inv_of_posDef_neg {Q : Matrix m m K} (hQ : (-Q).PosDef)
     {P : Matrix m n K} {Q' : Matrix n n K} (hP : Pᵀ * Q * P = Q') (i : n) :
     P.col i ⬝ᵥ P.col i ≤ Q' i i * Q⁻¹.trace := by
@@ -140,9 +146,11 @@ theorem dotProduct_col_self_le_mul_trace_inv_of_posDef_neg {Q : Matrix m m K} (h
   have hP' : Pᵀ * -Q * P = -Q' := by rw [Matrix.mul_neg, Matrix.neg_mul, hP]
   simpa [hinv, trace_neg] using hQ.dotProduct_col_self_le_mul_trace_inv hP' i
 
-/-- **Columns of an integral isometry into a positive definite form are bounded.** If integer
-matrices satisfy `Pᵀ * Q * P = Q'` with `Q` positive definite, then the `i`-th column `vᵢ` of `P`
-satisfies `vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹`, the inverse taken over `ℚ`. -/
+/-- *Columns of an integral isometry into a positive definite form are bounded.* If integer matrices
+satisfy $`P^T \cdot Q \cdot P = Q'` with {lean}`Q` positive definite, then the {lean}`i`-th column
+$`v_i` of {lean}`P` satisfies $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})`, the inverse
+taken over $`\mathbb{Q}`.
+-/
 theorem PosDef.intCast_dotProduct_col_self_le_mul_trace_inv {Q : Matrix m m ℤ} (hQ : Q.PosDef)
     {P : Matrix m n ℤ} {Q' : Matrix n n ℤ} (hP : Pᵀ * Q * P = Q') (i : n) :
     ((P.col i ⬝ᵥ P.col i : ℤ) : ℚ) ≤ Q' i i * (Q.map (Int.cast : ℤ → ℚ))⁻¹.trace := by
@@ -151,9 +159,11 @@ theorem PosDef.intCast_dotProduct_col_self_le_mul_trace_inv {Q : Matrix m m ℤ}
       (P := P.map (↑)) (Q' := Q'.map (↑))
       (by rw [← hP, map_mul_intCast, map_mul_intCast, transpose_map]) i
 
-/-- **Columns of an integral isometry into a negative definite form are bounded.** If integer
-matrices satisfy `Pᵀ * Q * P = Q'` with `-Q` positive definite, then the `i`-th column `vᵢ` of
-`P` satisfies `vᵢ ⬝ᵥ vᵢ ≤ Q' i i * trace Q⁻¹`, the inverse taken over `ℚ`. -/
+/-- *Columns of an integral isometry into a negative definite form are bounded.* If integer matrices
+satisfy $`P^T \cdot Q \cdot P = Q'` with $`-Q` positive definite, then the {lean}`i`-th column
+$`v_i` of {lean}`P` satisfies $`v_i \cdot v_i \le Q'_{ii} \operatorname{trace}(Q^{-1})`, the inverse
+taken over $`\mathbb{Q}`.
+-/
 theorem intCast_dotProduct_col_self_le_mul_trace_inv_of_posDef_neg {Q : Matrix m m ℤ}
     (hQ : (-Q).PosDef) {P : Matrix m n ℤ} {Q' : Matrix n n ℤ} (hP : Pᵀ * Q * P = Q') (i : n) :
     ((P.col i ⬝ᵥ P.col i : ℤ) : ℚ) ≤ Q' i i * (Q.map (Int.cast : ℤ → ℚ))⁻¹.trace := by

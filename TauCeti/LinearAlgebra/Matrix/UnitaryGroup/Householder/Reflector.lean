@@ -9,32 +9,37 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Householder reflectors introduce zeros
 
-The Householder reflector in a vector `v` over `ℝ` or `ℂ` is the identity-Gram case of
-`Matrix.unitaryGroupOf.reflection`: its underlying matrix is `I - 2 v vᴴ / (vᴴ v)`, including
-`I` when `v = 0`. Its formula, action, and involution laws are supplied by the existing
-reflection API in `TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection`.
+The Householder reflector in a vector $`v` over $`\mathbb{R}` or $`\mathbb{C}` is the identity-Gram
+case of {name}`Matrix.unitaryGroupOf.reflection`: its underlying matrix is
+$`I - 2 v v^{H} / (v^{H} v)`, including $`I` when $`v = 0`. Its formula, action, and involution laws
+are supplied by the existing reflection API in
+{module}`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection`.
 
-For every vector `x` and index `i₀`, let `r = ‖x‖₂`, and let `ω` be a phase, `|ω| = 1`, with
-`conj ω * x i₀ = |x i₀|` (any phase when `x i₀ = 0`). The reflector in
-`v = x + ω r e_{i₀}` sends `x` to `-ω r e_{i₀}`, a multiple `γ` of the coordinate vector with
-`|γ| = ‖x‖₂`. The phase makes `vᴴ x = r² + r |x i₀|` real, which a real choice of the multiple
-does not achieve over `ℂ`.
+For every vector $`x` and index $`i_0`, let $`r = \|x\|_2`, and let $`\omega` be a phase,
+$`|\omega| = 1`, with $`\overline{\omega} \cdot x(i_0) = |x(i_0)|` (any phase when $`x i_0 = 0`).
+The reflector in $`v = x + \omega r e_{i_0}` sends $`x` to $`-\omega r e_{i_0}`, a multiple
+$`\gamma` of the coordinate vector with $`|\gamma| = \|x\|_2`. The phase makes
+$`v^{H} x = r^2 + r |x(i_0)|` real, which a real choice of the multiple does not achieve over
+$`\mathbb{C}`.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.reflection_add_smul_single_mulVec`: the reflector in
-  `x + ω ‖x‖₂ e_{i₀}` sends `x` to `-ω ‖x‖₂ e_{i₀}`.
-* `Matrix.unitaryGroupOf.exists_reflection_mulVec_eq_single`: some reflector maps `x` to a
-  multiple `γ` of the `i₀`-th coordinate vector, with `|γ|² = ‖x‖₂²`.
+* {forward}`Matrix.unitaryGroupOf.reflection_add_smul_single_mulVec`: the reflector in
+  $`x + \omega \|x\|_2 e_{i_0}` sends $`x` to $`-\omega \|x\|_2 e_{i_0}`.
+* {forward}`Matrix.unitaryGroupOf.exists_reflection_mulVec_eq_single`: some reflector maps $`x` to a
+  multiple $`\gamma` of the $`i_0`-th coordinate vector, with $`|\gamma|^2 = \|x\|_2^2`.
 
 ## References
 
-* G. H. Golub, C. F. Van Loan, *Matrix Computations*, 4th ed., §5.1.2.
-* L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, Lecture 10.
+* G. H. Golub, C. F. Van Loan, _Matrix Computations_, 4th ed., §5.1.2.
+* L. N. Trefethen, D. Bau, _Numerical Linear Algebra_, Lecture 10.
 -/
 
 public section
@@ -45,8 +50,9 @@ namespace Matrix.unitaryGroupOf
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- **Householder reflectors introduce zeros.** Let `r = ‖x‖₂` and let `ω` be a phase with
-`conj ω * x i₀ = |x i₀|`. The reflector in `x + ω r e_{i₀}` sends `x` to `-ω r e_{i₀}`. -/
+/-- *Householder reflectors introduce zeros.* Let $`r = \|x\|_2` and let {lean}`ω` be a phase with
+$`\overline{\omega} \cdot x(i_0) = |x(i_0)|`. The reflector in $`x + \omega r e_{i_0}` sends
+{lean}`x` to $`-\omega r e_{i_0}`. -/
 theorem reflection_add_smul_single_mulVec {x : n → 𝕜} {i₀ : n} {ω : 𝕜}
     (hω : star ω * ω = 1) (hωx : star ω * x i₀ = ‖x i₀‖) :
     ((reflection (isHermitian_one (α := 𝕜))
@@ -89,9 +95,9 @@ theorem reflection_add_smul_single_mulVec {x : n → 𝕜} {i₀ : n} {ω : 𝕜
   rw [reflection_mulVec_eq_sub _ hne (by simp only [one_mulVec, hvv, hvx])]
   simp [hv, ← Pi.single_smul', Pi.single_neg]
 
-/-- **Householder reflectors introduce zeros.** For every vector `x` and index `i₀`, some
-Householder reflector maps `x` to a multiple `γ` of the `i₀`-th coordinate vector, with
-`|γ|² = ‖x‖₂²`. -/
+/-- *Householder reflectors introduce zeros.* For every vector {lean}`x` and index {lean}`i₀`, some
+Householder reflector maps {lean}`x` to a multiple $`\gamma` of the {lean}`i₀`-th coordinate vector,
+with $`|\gamma|^2 = \|x\|_2^2`. -/
 theorem exists_reflection_mulVec_eq_single (x : n → 𝕜) (i₀ : n) :
     ∃ (v : n → 𝕜) (γ : 𝕜),
       ((reflection (isHermitian_one (α := 𝕜)) v : GL n 𝕜) : Matrix n n 𝕜) *ᵥ x = Pi.single i₀ γ ∧

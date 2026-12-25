@@ -12,57 +12,68 @@ public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic
 import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm-two shell of the Cartan matrix of type `A`
+# The norm-two shell of the Cartan matrix of type $`A`
 
-Let `B = CartanMatrix.A r` be the Cartan matrix of type `A_r` on the simple-root lattice
-`Q = Fin r → ℤ`. The simple root `αₖ` is `εₖ - εₖ₊₁` in the standard coordinates `εₘ` of
-`ℤ^{r+1}`; the matrix `TauCeti.typeASimpleRootMatrix r` records these columns, and
-`B = Dᵀ D` for that matrix `D` (`TauCeti.transpose_typeASimpleRootMatrix_mul_self`), so the Gram
-pairing of `Q` is the standard dot product of the classical coordinates.
+Let $`B` = {forward_lean}`CartanMatrix.A r` be the Cartan matrix of type $`A_r` on the simple-root
+lattice {forward_lean}`Q = Fin r → ℤ`. The simple root $`\alpha_k` is
+$`\varepsilon_k - \varepsilon_{k+1}` in the standard coordinates $`\varepsilon_m` of
+$`\mathbb{Z}^{r+1}`; the matrix {forward_lean}`TauCeti.typeASimpleRootMatrix r` records these
+columns, and $`B = D^T D` for that matrix $`D`
+({forward}`TauCeti.transpose_typeASimpleRootMatrix_mul_self`), so the Gram pairing of $`Q` is the
+standard dot product of the classical coordinates.
 
-The vector of `Q` with classical coordinates `ε_p - ε_q` is `TauCeti.typeAPairRoot r p q`: its
-coordinate at the vertex `k` is `1` for `p ≤ k < q`, `-1` for `q ≤ k < p`, and `0` otherwise, so
-for `p < q` it is the interval root `α_p + ⋯ + α_(q-1)`. The main result is that these vectors,
-for `p ≠ q`, are exactly the norm-two shell of `B`, that is, the roots of `A_r`
-(`TauCeti.typeANormTwoShellEquiv`). A norm-two vector `a` has classical coordinates `D a` of
-squared length `2` and coordinate sum `0`. By the classification of the integer vectors of squared
-length `2` (`TauCeti.DynkinType.TypeDRoot.exists_eq_single_sub_or_add_or_neg_add`), the sum
-condition leaves only the shape `ε_p - ε_q`.
+The vector of $`Q` with classical coordinates $`\varepsilon_p - \varepsilon_q` is
+{forward_lean}`TauCeti.typeAPairRoot r p q`: its coordinate at the vertex $`k` is $`1` for
+$`p \le k < q`, $`-1` for $`q \le k < p`, and $`0` otherwise, so for $`p < q` it is the interval
+root $`\alpha_p + \cdots + \alpha_{q-1}`. The main result is that these vectors, for $`p \ne q`, are
+exactly the norm-two shell of $`B`, that is, the roots of $`A_r`
+({forward}`TauCeti.typeANormTwoShellEquiv`). A norm-two vector $`a` has classical coordinates $`D a`
+of squared length $`2` and coordinate sum $`0`. By the classification of the integer vectors of
+squared length $`2` ({name}`TauCeti.DynkinType.TypeDRoot.exists_eq_single_sub_or_add_or_neg_add`),
+the sum condition leaves only the shape $`\varepsilon_p - \varepsilon_q`.
 
-The file also evaluates the ordered sign form `Matrix.orderedSignForm B` of the ordered sign
-cover on two such roots (`TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot`). For the order of
-`Fin r`, the only nonzero strictly lower entries of `B` are the `-1`s just below the diagonal,
-so the form of `a` and `b` is minus the sum `∑ₖ a (k + 1) * b k` of products of adjacent
-coordinates. These are the facts on which the comparison of the signed shell Lie algebra of `A_r`
-with the trace-zero matrices rests.
+The file also evaluates the ordered sign form {name}`Matrix.orderedSignForm` $`B` of the ordered
+sign cover on two such roots ({forward}`TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot`). For
+the order of {forward_lean}`Fin r`, the only nonzero strictly lower entries of $`B` are the $`-1`s
+just below the diagonal, so the form of $`a` and $`b` is minus the sum $`\sum_k a(k + 1) \cdot b(k)`
+of products of adjacent coordinates. These are the facts on which the comparison of the signed shell
+Lie algebra of $`A_r` with the trace-zero matrices rests.
 
 ## Main definitions
 
-* `TauCeti.typeASimpleRootMatrix`: the simple roots of `A_r` as columns in `ℤ^{r+1}`.
-* `TauCeti.typeAPairRoot`: the simple-root coordinates of `ε_p - ε_q`.
-* `TauCeti.typeANormTwoShellEquiv`: the ordered pairs of distinct indices enumerate the norm-two
-  shell of `CartanMatrix.A r`.
+* {forward}`TauCeti.typeASimpleRootMatrix`: the simple roots of $`A_r` as columns in
+  $`\mathbb{Z}^{r+1}`.
+* {forward}`TauCeti.typeAPairRoot`: the simple-root coordinates of $`\varepsilon_p - \varepsilon_q`.
+* {forward}`TauCeti.typeANormTwoShellEquiv`: the ordered pairs of distinct indices enumerate the
+  norm-two shell of {forward_lean}`CartanMatrix.A r`.
 
 ## Main results
 
-* `TauCeti.dotProduct_cartanMatrix_A_mulVec`: the Gram pairing of `CartanMatrix.A r` is the dot
-  product of the classical coordinates.
-* `TauCeti.typeASimpleRootMatrix_mulVec_typeAPairRoot`: the classical coordinates of
-  `typeAPairRoot r p q` are `ε_p - ε_q`.
-* `TauCeti.typeAPairRoot_dotProduct_cartanMatrix_A_mulVec`: the pairing of two pair roots.
-* `TauCeti.exists_typeAPairRoot_eq_of_mem_normTwoShell`: every root is a pair root.
-* `TauCeti.normTwoShellCongr_graphPermA_typeAPairRoot`: the reversal `TauCeti.graphPermA r` of
-  the chain carries the root `ε_p - ε_q` to `ε_(rev q) - ε_(rev p)`.
-* `TauCeti.typeAPairRoot_eq_coroot`: the pair roots are the coroots of the pinned root datum
-  `TauCeti.DynkinType.typeASimplyConnectedRootDatum r`, with the same index pairs.
-* `TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot`: the ordered sign form on pair roots.
+* {forward}`TauCeti.dotProduct_cartanMatrix_A_mulVec`: the Gram pairing of
+  {forward_lean}`CartanMatrix.A r` is the dot product of the classical coordinates.
+* {forward}`TauCeti.typeASimpleRootMatrix_mulVec_typeAPairRoot`: the classical coordinates of
+  {forward_lean (ns := TauCeti)}`typeAPairRoot r p q` are $`\varepsilon_p - \varepsilon_q`.
+* {forward}`TauCeti.typeAPairRoot_dotProduct_cartanMatrix_A_mulVec`: the pairing of two pair roots.
+* {forward}`TauCeti.exists_typeAPairRoot_eq_of_mem_normTwoShell`: every root is a pair root.
+* {forward}`TauCeti.normTwoShellCongr_graphPermA_typeAPairRoot`: the reversal
+  {forward_lean}`TauCeti.graphPermA r` of the chain carries the root
+  $`\varepsilon_p - \varepsilon_q` to
+  $`\varepsilon_{\operatorname{rev}(q)} - \varepsilon_{\operatorname{rev}(p)}`.
+* {forward}`TauCeti.typeAPairRoot_eq_coroot`: the pair roots are the coroots of the pinned root
+  datum {forward_lean}`TauCeti.DynkinType.typeASimplyConnectedRootDatum r`, with the same index
+  pairs.
+* {forward}`TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot`: the ordered sign form on pair
+  roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §12.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §12.1.
 -/
 
 public section
@@ -75,8 +86,8 @@ variable (r : ℕ)
 
 /-! ### Classical coordinates -/
 
-/-- The simple roots of type `A_r` in the standard coordinates `εₘ` of `ℤ^{r+1}`: the column at
-the vertex `k` is `εₖ - εₖ₊₁`. -/
+/-- The simple roots of type $`A_r` in the standard coordinates $`\varepsilon_m` of
+$`\mathbb{Z}^{r+1}`: the column at the vertex $`k` is $`\varepsilon_k - \varepsilon_{k+1}`. -/
 def typeASimpleRootMatrix : Matrix (Fin (r + 1)) (Fin r) ℤ :=
   .of fun m k ↦ (if m = k.castSucc then 1 else 0) - if m = k.succ then 1 else 0
 
@@ -86,7 +97,8 @@ theorem typeASimpleRootMatrix_apply (m : Fin (r + 1)) (k : Fin r) :
       (if m = k.castSucc then 1 else 0) - if m = k.succ then 1 else 0 :=
   (rfl)
 
-/-- **The Cartan matrix of type `A_r` is the Gram matrix of the simple roots** `εₖ - εₖ₊₁`. -/
+/-- *The Cartan matrix of type $`A_r` is the Gram matrix of the simple roots*
+$`\varepsilon_k - \varepsilon_{k+1}`. -/
 theorem transpose_typeASimpleRootMatrix_mul_self :
     (typeASimpleRootMatrix r)ᵀ * typeASimpleRootMatrix r = CartanMatrix.A r := by
   ext i j
@@ -96,14 +108,14 @@ theorem transpose_typeASimpleRootMatrix_mul_self :
   simp only [CartanMatrix.A, of_apply, Fin.ext_iff, Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> omega
 
-/-- The Gram pairing of `CartanMatrix.A r` is the dot product of the classical coordinates. -/
+/-- The Gram pairing of {lean}`CartanMatrix.A r` is the dot product of the classical coordinates. -/
 theorem dotProduct_cartanMatrix_A_mulVec (a b : Fin r → ℤ) :
     a ⬝ᵥ CartanMatrix.A r *ᵥ b =
       (typeASimpleRootMatrix r *ᵥ a) ⬝ᵥ (typeASimpleRootMatrix r *ᵥ b) := by
   rw [← transpose_typeASimpleRootMatrix_mul_self, ← mulVec_mulVec, dotProduct_mulVec,
     vecMul_transpose]
 
-/-- The classical coordinates of a vector of `Q` sum to zero. -/
+/-- The classical coordinates of a vector of $`Q` sum to zero. -/
 theorem sum_typeASimpleRootMatrix_mulVec_eq_zero (a : Fin r → ℤ) :
     ∑ m, (typeASimpleRootMatrix r *ᵥ a) m = 0 := by
   simp only [mulVec, dotProduct, typeASimpleRootMatrix_apply, sub_mul, ite_mul, one_mul,
@@ -112,7 +124,7 @@ theorem sum_typeASimpleRootMatrix_mulVec_eq_zero (a : Fin r → ℤ) :
   conv_rhs => rw [Finset.sum_comm]
   simp
 
-/-- The classical coordinates determine the vector: `a ↦ D *ᵥ a` is injective. -/
+/-- The classical coordinates determine the vector: $`a \mapsto D a` is injective. -/
 theorem typeASimpleRootMatrix_mulVec_injective :
     Function.Injective (typeASimpleRootMatrix r).mulVec := by
   intro a b hab
@@ -124,9 +136,9 @@ theorem typeASimpleRootMatrix_mulVec_injective :
 
 /-! ### The roots -/
 
-/-- **The root `ε_p - ε_q` of type `A_r`**, in simple-root coordinates: its coordinate at the
-vertex `k` is `1` if `p ≤ k < q`, `-1` if `q ≤ k < p`, and `0` otherwise. For `p < q` it is the
-interval root `α_p + ⋯ + α_(q-1)`. -/
+/-- *The root $`\varepsilon_p - \varepsilon_q` of type $`A_r`*, in simple-root coordinates: its
+coordinate at the vertex $`k` is $`1` if $`p \le k < q`, $`-1` if $`q \le k < p`, and $`0`
+otherwise. For $`p < q` it is the interval root $`\alpha_p + \cdots + \alpha_{q-1}`. -/
 def typeAPairRoot (p q : Fin (r + 1)) : Fin r → ℤ :=
   fun k ↦ (if p ≤ k.castSucc then 1 else 0) - if q ≤ k.castSucc then 1 else 0
 
@@ -135,7 +147,7 @@ theorem typeAPairRoot_apply (p q : Fin (r + 1)) (k : Fin r) :
       (if p ≤ k.castSucc then 1 else 0) - if q ≤ k.castSucc then 1 else 0 :=
   (rfl)
 
-/-- The simple root `αₖ` is the pair root `ε_k - ε_(k+1)`. -/
+/-- The simple root $`\alpha_k` is the pair root $`\varepsilon_k - \varepsilon_{k+1}`. -/
 theorem typeAPairRoot_castSucc_succ (k : Fin r) :
     typeAPairRoot r k.castSucc k.succ = Pi.single k 1 := by
   ext j
@@ -154,7 +166,8 @@ theorem typeAPairRoot_add_typeAPairRoot (p q s : Fin (r + 1)) :
   ext k
   simp [typeAPairRoot_apply]
 
-/-- **The classical coordinates of `typeAPairRoot r p q` are `ε_p - ε_q`.** -/
+/-- *The classical coordinates of {lean}`typeAPairRoot r p q` are $`\varepsilon_p - \varepsilon_q`.*
+-/
 theorem typeASimpleRootMatrix_mulVec_typeAPairRoot (p q : Fin (r + 1)) :
     typeASimpleRootMatrix r *ᵥ typeAPairRoot r p q = Pi.single p 1 - Pi.single q 1 := by
   -- With `f m = [p ≤ m] - [q ≤ m]` and `f' m = [p < m] - [q < m]`, the coordinate at `m` is
@@ -182,7 +195,8 @@ theorem typeASimpleRootMatrix_mulVec_typeAPairRoot (p q : Fin (r + 1)) :
     h₁, h₂, f, f', Pi.sub_apply, Pi.single_apply]
   split_ifs <;> first | rfl | (simp_all [lt_iff_le_and_ne]; done) | omega
 
-/-- **The pairing of two pair roots** is the dot product of `ε_p - ε_q` and `ε_p' - ε_q'`. -/
+/-- *The pairing of two pair roots* is the dot product of $`\varepsilon_p - \varepsilon_q` and
+$`\varepsilon_p' - \varepsilon_q'`. -/
 theorem typeAPairRoot_dotProduct_cartanMatrix_A_mulVec (p q p' q' : Fin (r + 1)) :
     typeAPairRoot r p q ⬝ᵥ CartanMatrix.A r *ᵥ typeAPairRoot r p' q' =
       (if p = p' then 1 else 0) - (if p = q' then 1 else 0) - (if q = p' then 1 else 0) +
@@ -214,8 +228,9 @@ theorem typeAPairRoot_inj {p q p' q' : Fin (r + 1)} (hpq : p ≠ q) :
   · simp only [hne, ↓reduceIte] at hq
     split_ifs at hq <;> omega
 
-/-- The reversal of the chain relabels the type-`A` root `ε_p - ε_q`, in simple-root coordinates,
-as the root `ε_(rev q) - ε_(rev p)`. -/
+/-- The reversal of the chain relabels the type-$`A` root $`\varepsilon_p - \varepsilon_q`, in
+simple-root coordinates, as the root
+$`\varepsilon_{\operatorname{rev}(q)} - \varepsilon_{\operatorname{rev}(p)}`. -/
 @[simp]
 theorem typeAPairRoot_comp_graphPermA (p q : Fin (r + 1)) :
     typeAPairRoot r p q ∘ graphPermA r = typeAPairRoot r q.rev p.rev := by
@@ -227,8 +242,8 @@ theorem typeAPairRoot_comp_graphPermA (p q : Fin (r + 1)) :
     Fin.val_castSucc, Fin.val_rev]
   split_ifs <;> omega
 
-/-- The reversal of the chain carries the root `ε_p - ε_q` of the norm-two shell to the root
-`ε_(rev q) - ε_(rev p)`. -/
+/-- The reversal of the chain carries the root $`\varepsilon_p - \varepsilon_q` of the norm-two
+shell to the root $`\varepsilon_{\operatorname{rev}(q)} - \varepsilon_{\operatorname{rev}(p)}`. -/
 @[simp]
 theorem normTwoShellCongr_graphPermA_typeAPairRoot {p q : Fin (r + 1)} (hpq : p ≠ q) :
     normTwoShellCongr (reindex_cartanMatrix_A_graphPermA r)
@@ -238,16 +253,16 @@ theorem normTwoShellCongr_graphPermA_typeAPairRoot {p q : Fin (r + 1)} (hpq : p 
   Subtype.ext <| by
     rw [coe_normTwoShellCongr_apply, graphPermA_symm, typeAPairRoot_comp_graphPermA]
 
-/-- **The pair root of `(p, q)` is the coroot of the pinned root datum of type `A_r`** indexed by
-`(p, q)`, in simple-coroot coordinates; the Cartan matrix being symmetric, this is also the root
-`ε_p - ε_q` in simple-root coordinates. -/
+/-- *The pair root of $`(p, q)` is the coroot of the pinned root datum of type $`A_r`* indexed by
+$`(p, q)`, in simple-coroot coordinates; the Cartan matrix being symmetric, this is also the root
+$`\varepsilon_p - \varepsilon_q` in simple-root coordinates. -/
 theorem typeAPairRoot_eq_coroot (p : DynkinType.TypeAIndex r) :
     typeAPairRoot r p.val.1 p.val.2 =
       (DynkinType.typeASimplyConnectedRootDatum r).coroot (DynkinType.typeAIndexEquiv r p) := by
   ext k
   rw [DynkinType.coroot_typeAIndexEquiv, typeAPairRoot_apply]
 
-/-- **Every root of type `A_r` is a pair root.** -/
+/-- *Every root of type $`A_r` is a pair root.* -/
 theorem exists_typeAPairRoot_eq_of_mem_normTwoShell {a : Fin r → ℤ}
     (ha : a ∈ (CartanMatrix.A r).normTwoShell) :
     ∃ p q, p ≠ q ∧ typeAPairRoot r p q = a := by
@@ -264,10 +279,10 @@ theorem exists_typeAPairRoot_eq_of_mem_normTwoShell {a : Fin r → ℤ}
     rw [h] at hsum
     simp [Finset.sum_add_distrib] at hsum
 
-/-- **The roots of type `A_r` are enumerated by the ordered pairs of distinct indices** of
-`Fin (r + 1)`, the pair `(p, q)` giving the root `ε_p - ε_q`. These are the index pairs of the
-pinned root datum `DynkinType.typeASimplyConnectedRootDatum r`, whose coroot at `(p, q)` is this
-root (`TauCeti.typeAPairRoot_eq_coroot`). -/
+/-- *The roots of type $`A_r` are enumerated by the ordered pairs of distinct indices* of
+{lean}`Fin (r + 1)`, the pair $`(p, q)` giving the root $`\varepsilon_p - \varepsilon_q`. These are
+the index pairs of the pinned root datum {lean}`DynkinType.typeASimplyConnectedRootDatum r`, whose
+coroot at $`(p, q)` is this root ({name}`TauCeti.typeAPairRoot_eq_coroot`). -/
 noncomputable def typeANormTwoShellEquiv :
     DynkinType.TypeAIndex r ≃ (CartanMatrix.A r).normTwoShell :=
   Equiv.ofBijective
@@ -284,14 +299,14 @@ theorem coe_typeANormTwoShellEquiv_apply (p : DynkinType.TypeAIndex r) :
     (typeANormTwoShellEquiv r p : Fin r → ℤ) = typeAPairRoot r p.val.1 p.val.2 :=
   (rfl)
 
-/-- The root of the pair `(p, q)` is `ε_p - ε_q`. -/
+/-- The root of the pair $`(p, q)` is $`\varepsilon_p - \varepsilon_q`. -/
 @[simp]
 theorem typeANormTwoShellEquiv_mk {p q : Fin (r + 1)} (hpq : p ≠ q) :
     typeANormTwoShellEquiv r ⟨(p, q), hpq⟩ =
       ⟨typeAPairRoot r p q, typeAPairRoot_mem_normTwoShell r hpq⟩ :=
   (rfl)
 
-/-- The pair of indices of the root `ε_p - ε_q`. -/
+/-- The pair of indices of the root $`\varepsilon_p - \varepsilon_q`. -/
 @[simp]
 theorem typeANormTwoShellEquiv_symm_mk {p q : Fin (r + 1)} (hpq : p ≠ q) :
     (typeANormTwoShellEquiv r).symm ⟨typeAPairRoot r p q, typeAPairRoot_mem_normTwoShell r hpq⟩ =
@@ -300,8 +315,8 @@ theorem typeANormTwoShellEquiv_symm_mk {p q : Fin (r + 1)} (hpq : p ≠ q) :
 
 /-! ### The ordered sign form -/
 
-/-- **The ordered form of `CartanMatrix.A r`**: its only nonzero strictly lower entries are the
-`-1`s just below the diagonal. -/
+/-- *The ordered form of {lean}`CartanMatrix.A r`*: its only nonzero strictly lower entries are the
+$`-1`s just below the diagonal. -/
 theorem orderedSignForm_cartanMatrix_A (a b : Fin r → ℤ) :
     orderedSignForm (CartanMatrix.A r) a b =
       -∑ i : Fin r, ∑ j : Fin r, if j.val + 1 = i.val then a i * b j else 0 := by
@@ -310,7 +325,7 @@ theorem orderedSignForm_cartanMatrix_A (a b : Fin r → ℤ) :
   simp only [CartanMatrix.A, of_apply, Fin.ext_iff, Fin.lt_def]
   split_ifs <;> first | omega | ring
 
-/-- The indicator vector of the vertices `k` with `x ≤ k`. -/
+/-- The indicator vector of the vertices $`k` with $`x \le k`. -/
 private def typeAStep (x : Fin (r + 1)) : Fin r → ℤ :=
   fun k ↦ if x ≤ k.castSucc then 1 else 0
 
@@ -318,7 +333,7 @@ private theorem typeAPairRoot_eq_sub (p q : Fin (r + 1)) :
     typeAPairRoot r p q = typeAStep r p - typeAStep r q :=
   (rfl)
 
-/-- The ordered form of two step vectors is minus the number of vertices `k ≥ max x (y + 1)`. -/
+/-- The ordered form of two step vectors is minus the number of vertices $`k \ge \max x (y + 1)`. -/
 private theorem orderedSignForm_typeAStep (x y : Fin (r + 1)) :
     orderedSignForm (CartanMatrix.A r) (typeAStep r x) (typeAStep r y) =
       -((r - max (x : ℕ) (y + 1) : ℕ) : ℤ) := by
@@ -347,9 +362,10 @@ private theorem orderedSignForm_typeAStep (x y : Fin (r + 1)) :
   · rintro ⟨h, hi⟩
     exact ⟨⟨i, hi⟩, h, rfl⟩
 
-/-- **The ordered form of `CartanMatrix.A r` on two roots.** Writing `c x y = r - max x (y + 1)`
-for the number of vertices `k` with `x ≤ k` and `y ≤ k - 1`, the ordered form of `ε_p - ε_q`
-and `ε_p' - ε_q'` is `c p q' + c q p' - c p p' - c q q'`. -/
+/-- *The ordered form of {lean}`CartanMatrix.A r` on two roots.* Writing
+$`c(x, y) = r - \max(x, y + 1)` for the number of vertices $`k` with $`x \le k` and $`y \le k - 1`,
+the ordered form of $`\varepsilon_p - \varepsilon_q` and $`\varepsilon_p' - \varepsilon_q'` is
+$`c(p, q') + c(q, p') - c(p, p') - c(q, q')`. -/
 theorem orderedSignForm_cartanMatrix_A_typeAPairRoot (p q p' q' : Fin (r + 1)) :
     orderedSignForm (CartanMatrix.A r) (typeAPairRoot r p q) (typeAPairRoot r p' q') =
       ((r - max (p : ℕ) (q' + 1) : ℕ) : ℤ) + ((r - max (q : ℕ) (p' + 1) : ℕ) : ℤ) -

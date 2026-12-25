@@ -6,38 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entries of two-sided products with block triangular matrices
 
-Let `o : ι → ℤ` be injective and `b`, `c` block triangular for `o`, so that `b k l = 0` and
-`c k l = 0` whenever `o l < o k`. Multiplying a matrix `y` on the left by `b` and on the right by
-`c` changes its entry `(i, j)` only by entries of `y` further below the diagonal, in the sense
-that `o i - o j < o k - o l`. So if `y` vanishes at all of those entries, then the entry `(i, j)`
-of `b * y * c` is `b i i * y i j * c j j`.
+Let $`o : \iota \to \mathbb{Z}` be injective and $`b`, $`c` block triangular for $`o`, so that
+$`b(k, l) = 0` and $`c(k, l) = 0` whenever $`o(l) < o(k)`. Multiplying a matrix $`y` on the left by
+$`b` and on the right by $`c` changes its entry $`(i, j)` only by entries of $`y` further below the
+diagonal, in the sense that $`o(i) - o(j) < o(k) - o(l)`. So if $`y` vanishes at all of those
+entries, then the entry $`(i, j)` of $`b \cdot y \cdot c` is $`b(i, i) \cdot y(i, j) \cdot c(j, j)`.
 
 ## Main results
 
-* `Matrix.BlockTriangular.mul_mul_apply_of_apply_eq_zero`: the entry `(i, j)` of `b * y * c` is
-  `b i i * y i j * c j j` when `y` vanishes further below the diagonal than `(i, j)`.
+* {forward}`Matrix.BlockTriangular.mul_mul_apply_of_apply_eq_zero`: the entry $`(i, j)` of
+  $`b \cdot y \cdot c` is $`b(i, i) \cdot y(i, j) \cdot c(j, j)` when $`y` vanishes further below
+  the diagonal than $`(i, j)`.
 
 ## Provenance
 
-Adapted from `New.IsBorelMatrix.mul_mul_inv_apply` in
-`src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean` of
-leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+Adapted from the source's lemma on multiplying by a Borel matrix and its inverse in
+[src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
-https://github.com/lsernau/grh-lean), for any block triangular `b` and `c` over a semiring in
-place of a Borel matrix and its inverse over `ℂ`.
+https://github.com/lsernau/grh-lean), for any block triangular $`b` and $`c` over a semiring in
+place of a Borel matrix and its inverse over $`\mathbb{C}`.
+
+[FlagDensities]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
 
 namespace Matrix
 
-/-- Let `o` be injective and `b`, `c` block triangular for `o`. If `y` vanishes at all entries
-further below the diagonal than `(i, j)`, then the entry `(i, j)` of `b * y * c` is
-`b i i * y i j * c j j`. -/
+/-- Let {lean}`o` be injective and {lean}`b`, {lean}`c` block triangular for {lean}`o`. If {lean}`y`
+vanishes at all entries further below the diagonal than $`(i, j)`, then the entry $`(i, j)` of
+$`b \cdot y \cdot c` is {lean}`b i i * y i j * c j j`. -/
 theorem BlockTriangular.mul_mul_apply_of_apply_eq_zero {ι R : Type*} [Fintype ι]
     [NonUnitalNonAssocSemiring R] {o : ι → ℤ} (ho : Function.Injective o) {b c y : Matrix ι ι R}
     (hb : b.BlockTriangular o) (hc : c.BlockTriangular o) {i j : ι}

@@ -9,23 +9,27 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of an integral matrix is integral
 
-Let `k` be a field which is an `R`-algebra. A square matrix `M` over `k` that is integral over
-`R`, in the `R`-algebra of matrices, has a trace integral over `R`. Over an algebraic closure the
+Let $`k` be a field which is an $`R`-algebra. A square matrix $`M` over $`k` that is integral over
+$`R`, in the $`R`-algebra of matrices, has a trace integral over $`R`. Over an algebraic closure the
 trace is the sum of the roots of the characteristic polynomial; each root lies in the spectrum, so
-the spectral mapping inclusion makes it a root of any monic polynomial over `R` killing `M`.
+the spectral mapping inclusion makes it a root of any monic polynomial over $`R` killing $`M`.
 
-Over an integrally closed `R` with fraction field `k` this places the trace in `R`, which is how
+Over an integrally closed $`R` with fraction field $`k` this places the trace in $`R`, which is how
 traces of integral elements of a noncommutative finite-dimensional algebra are controlled.
 
 ## Main results
 
-* `Matrix.isIntegral_of_isRoot_charpoly`: the roots of the characteristic polynomial of a matrix
-  integral over `R` are integral over `R`.
-* `Matrix.isIntegral_trace`: the trace of a matrix integral over `R` is integral over `R`.
+* {forward}`Matrix.isIntegral_of_isRoot_charpoly`: the roots of the characteristic polynomial of a
+  matrix integral over $`R` are integral over $`R`.
+* {forward}`Matrix.isIntegral_trace`: the trace of a matrix integral over $`R` is integral over
+  $`R`.
 -/
 
 public section
@@ -36,8 +40,9 @@ namespace Matrix
 
 variable {R k n : Type*} [CommRing R] [Field k] [Algebra R k] [Fintype n] [DecidableEq n]
 
-/-- Every root of the characteristic polynomial of a matrix integral over `R` is integral over `R`:
-it lies in the spectrum, so it is killed by every monic polynomial over `R` killing the matrix. -/
+/-- Every root of the characteristic polynomial of a matrix integral over {lean}`R` is integral over
+{lean}`R`: it lies in the spectrum, so it is killed by every monic polynomial over {lean}`R` killing
+the matrix. -/
 theorem isIntegral_of_isRoot_charpoly {M : Matrix n n k}
     (hM : IsIntegral R M) {μ : k} (hμ : M.charpoly.IsRoot μ) : IsIntegral R μ := by
   obtain ⟨p, hpm, hp⟩ := hM
@@ -51,8 +56,8 @@ theorem isIntegral_of_isRoot_charpoly {M : Matrix n n k}
     eval_map_algebraMap] at hσ
   exact ⟨p, hpm, by rwa [← aeval_def]⟩
 
-/-- **The trace of an integral matrix is integral.** If a square matrix `M` over a field `k` is
-integral over `R`, then so is its trace. -/
+/-- *The trace of an integral matrix is integral.* If a square matrix {lean}`M` over a field
+{lean}`k` is integral over {lean}`R`, then so is its trace. -/
 theorem isIntegral_trace {M : Matrix n n k} (hM : IsIntegral R M) : IsIntegral R M.trace := by
   let K := AlgebraicClosure k
   have hM' : IsIntegral R (M.map (algebraMap k K)) :=

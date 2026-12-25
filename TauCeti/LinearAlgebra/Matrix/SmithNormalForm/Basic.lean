@@ -11,50 +11,58 @@ import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import TauCeti.LinearAlgebra.Matrix.CornerBlockSucc
 import TauCeti.RingTheory.Valuation.FinsetDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Smith normal forms
 
-Over a commutative ring in which divisibility is total (`PreValuationRing`), for instance a
+Over a commutative ring in which divisibility is total ({name}`PreValuationRing`), for instance a
 valuation domain such as a discrete valuation ring or the non-noetherian valuation ring of a valued
-field such as `ℂ` with the absolute value pulled back from `PadicAlgCl ℓ`, or `ZMod (p ^ n)` for a
-prime `p`, every square matrix has a Smith normal form: unimodular row and column operations bring
-it to a diagonal matrix whose entries form a divisibility chain `s₀ ∣ s₁ ∣ ⋯`. Singular matrices
-are included: zero entries appear at the end of the chain.
+field such as $`\mathbb{C}` with the absolute value pulled back from
+$`\operatorname{PadicAlgCl}(\ell)`, or {forward_lean}`ZMod (p ^ n)` for a prime $`p`, every square
+matrix has a Smith normal form: unimodular row and column operations bring it to a diagonal matrix
+whose entries form a divisibility chain $`s_0 \mid s_1 \mid \cdots`. Singular matrices are included:
+zero entries appear at the end of the chain.
 
 The proof is elimination. Of finitely many elements of such a ring one divides all the others,
 since divisibility is total. Move such an entry of the matrix to the corner, clear its row and
 column, and treat the block that is left, all of whose entries are multiples of the corner entry.
 
-Over a principal ideal domain, `Matrix.exists_mul_mul_eq_diagonal` in
-`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal` diagonalises without a divisibility chain;
-its refinement over `ℤ`, with transformations of determinant `1` and a positive diagonal, is in
-`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int`. The characterisation of the invariant
-factors by minors is in `TauCeti.LinearAlgebra.Matrix.InvariantFactor`.
+Over a principal ideal domain,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal")}`Matrix.exists_mul_mul_eq_diagonal`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal` diagonalises without a
+divisibility chain; its refinement over $`\mathbb{Z}`, with transformations of determinant $`1` and
+a positive diagonal, is in {module -checked}`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int`. The
+characterisation of the invariant factors by minors is in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.InvariantFactor`.
 
 ## Main results
 
-* `Matrix.exists_smith_normal_form_of_preValuationRing`: over a commutative ring with total
+* {forward}`Matrix.exists_smith_normal_form_of_preValuationRing`: over a commutative ring with total
   divisibility, a square matrix is equivalent to a diagonal matrix whose entries form a
   divisibility chain.
-* `Matrix.exists_mul_mul_eq_diagonal_of_preValuationRing`: the same for matrices indexed by any
-  finite type, without the divisibility chain.
-* `Matrix.exists_mul_mul_eq_of_mul_submatrix_mul_eq`: over any commutative ring, if a matrix with
-  permuted rows and columns is equivalent to `D` by transformations of unit determinant, so is the
-  matrix itself.
+* {forward}`Matrix.exists_mul_mul_eq_diagonal_of_preValuationRing`: the same for matrices indexed by
+  any finite type, without the divisibility chain.
+* {forward}`Matrix.exists_mul_mul_eq_of_mul_submatrix_mul_eq`: over any commutative ring, if a
+  matrix with permuted rows and columns is equivalent to $`D` by transformations of unit
+  determinant, so is the matrix itself.
 
 ## References
 
 The elimination proof is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
 Copyright 2026 Anthropic PBC) at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean`: `New.IsValuationPair.smith_normal_form`
-(induction on the size, bringing a pivot that divides every entry to the corner) and its
-elimination step `New.exists_eq_mul_diagonal_mul_of_pivot_dvd` (clearing the pivot's row and
-column). There the subring is a valuation pair inside a larger ring and the pivot comes from
-`New.IsValuationPair.exists_pivot_dvd`; here the ring is any commutative ring in which divisibility
-is total (`PreValuationRing`), the pivot is chosen by
-`TauCeti.PreValuationRing.exists_forall_dvd`, and the divisibility chain `s₀ ∣ s₁ ∣ ⋯`, which
-grh-lean does not state, is added.
+[grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean][IntegralLattices]: the source's Smith
+normal form theorem for valuation pairs (induction on the size, bringing a pivot that divides every
+entry to the corner) and its elimination step the source's pivot elimination lemma (clearing the
+pivot's row and column). There the subring is a valuation pair inside a larger ring and the pivot
+comes from the source's pivot-existence lemma for valuation pairs; here the ring is any commutative
+ring in which divisibility is total ({name}`PreValuationRing`), the pivot is chosen by
+{name}`TauCeti.PreValuationRing.exists_forall_dvd`, and the divisibility chain
+$`s_0 \mid s_1 \mid \cdots`, which grh-lean does not state, is added.
+
+[IntegralLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean
 -/
 
 public section
@@ -63,10 +71,11 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- **Equivalence is unchanged by permuting rows and columns.** If `L * A.submatrix σ τ * Q = D`
-with `L`, `Q` of unit determinant, then `L' * A * Q' = D` for some `L'`, `Q'` of unit determinant,
-namely `L` with its columns permuted by `σ⁻¹` and `Q` with its rows permuted by `τ⁻¹`, whose
-determinants are those of `L` and `Q` up to sign. The matrix `D` is arbitrary. -/
+/-- *Equivalence is unchanged by permuting rows and columns.* If {lean}`L * A.submatrix σ τ * Q = D`
+with {lean}`L`, {lean}`Q` of unit determinant, then $`L' \cdot A \cdot Q' = D` for some $`L'`, $`Q'`
+of unit determinant, namely {lean}`L` with its columns permuted by $`\sigma^{-1}` and {lean}`Q` with
+its rows permuted by $`\tau^{-1}`, whose determinants are those of {lean}`L` and {lean}`Q` up to
+sign. The matrix {lean}`D` is arbitrary. -/
 theorem exists_mul_mul_eq_of_mul_submatrix_mul_eq {n : Type*} [Fintype n] [DecidableEq n]
     {A L Q D : Matrix n n R} (σ τ : Equiv.Perm n) (hL : IsUnit L.det) (hQ : IsUnit Q.det)
     (h : L * A.submatrix σ τ * Q = D) :
@@ -83,9 +92,10 @@ theorem exists_mul_mul_eq_of_mul_submatrix_mul_eq {n : Type*} [Fintype n] [Decid
           simp
       _ = _ := by simp
 
-/-- One elimination step. If every entry of `A` is the multiple `A 0 0 * w k l` of the corner
-entry, then unimodular row and column operations bring `A` to the block diagonal matrix
-`diag(A 0 0, A 0 0 • B)`, where `B k l = w (k + 1) (l + 1) - w (k + 1) 0 * w 0 (l + 1)`. -/
+/-- One elimination step. If every entry of {lean}`A` is the multiple $`A(0, 0) \cdot w(k, l)` of
+the corner entry, then unimodular row and column operations bring {lean}`A` to the block diagonal
+matrix $`\operatorname{diag}(A(0, 0), A(0, 0) \cdot B)`, where
+$`B(k, l) = w(k + 1, l + 1) - w(k + 1, 0) \cdot w(0, l + 1)`. -/
 private theorem exists_mul_mul_eq_cornerBlockSucc {n : ℕ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
     (w : Fin (n + 1) → Fin (n + 1) → R) (hw : ∀ k l, A k l = A 0 0 * w k l) :
@@ -117,10 +127,11 @@ private theorem exists_mul_mul_eq_cornerBlockSucc {n : ℕ}
       hw i.succ j.succ]
     ring
 
-/-- **Smith normal form over a valuation ring.** Every square matrix over a commutative ring in
-which divisibility is total, for instance a valuation domain such as a discrete valuation ring, has
-a Smith normal form: there are `L`, `Q` of unit determinant and a divisibility chain
-`s₀ ∣ s₁ ∣ ⋯` with `L * A * Q = diagonal s`. Zero diagonal entries are allowed. -/
+/-- *Smith normal form over a valuation ring.* Every square matrix over a commutative ring in which
+divisibility is total, for instance a valuation domain such as a discrete valuation ring, has a
+Smith normal form: there are $`L`, $`Q` of unit determinant and a divisibility chain
+$`s_0 \mid s_1 \mid \cdots` with $`L \cdot A \cdot Q = \operatorname{diagonal}(s)`. Zero diagonal
+entries are allowed. -/
 theorem exists_smith_normal_form_of_preValuationRing [PreValuationRing R] :
     ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) R),
       ∃ (L Q : Matrix (Fin n) (Fin n) R) (s : Fin n → R), IsUnit L.det ∧ IsUnit Q.det ∧

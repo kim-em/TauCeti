@@ -14,21 +14,25 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RingTheory.MatrixPolynomialAlgebra
 import Mathlib.RingTheory.Polynomial.Ideal
 import TauCeti.LinearAlgebra.Matrix.Determinant.KernelDivisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant divisibility and simple-root kernels of matrix polynomials
 
-For a square matrix polynomial `A : Matrix n n K[X]` over a field `K` and a scalar `a : K`, the
-linear factor `(X - C a) ^ dim ker A(a)` divides `A.det`
-(`Matrix.X_sub_C_pow_finrank_ker_dvd_det`). In particular, at a simple root of `A.det`
-(`A.det.rootMultiplicity a = 1`), the evaluation matrix `A(a)` has a one-dimensional kernel
-(`Matrix.finrank_ker_eval_eq_one_of_rootMultiplicity_eq_one`).
+For a square matrix polynomial $`A` in $`\operatorname{Matrix}(n, n, K[X])` over a field $`K` and a
+scalar $`a : K`, the linear factor $`(X - C(a))^{\dim \ker A(a)}` divides $`\det A`
+({forward}`Matrix.X_sub_C_pow_finrank_ker_dvd_det`). In particular, at a simple root of $`\det A`
+($`\operatorname{rootMultiplicity}(a, \det A) = 1`), the evaluation matrix $`A(a)` has a
+one-dimensional kernel ({forward}`Matrix.finrank_ker_eval_eq_one_of_rootMultiplicity_eq_one`).
 
 ## Main results
 
-* `Matrix.X_sub_C_pow_finrank_ker_dvd_det`: `(X - C a) ^ dim ker A(a)` divides `A.det`.
-* `Matrix.finrank_ker_eval_eq_one_of_rootMultiplicity_eq_one`: if `A.det.rootMultiplicity a = 1`,
-  then `dim ker A(a) = 1`.
+* {forward}`Matrix.X_sub_C_pow_finrank_ker_dvd_det`: $`(X - C(a))^{\dim \ker A(a)}` divides
+  $`\det A`.
+* {forward}`Matrix.finrank_ker_eval_eq_one_of_rootMultiplicity_eq_one`: if
+  $`\operatorname{rootMultiplicity}(a, \det A) = 1`, then $`\dim \ker A(a) = 1`.
 -/
 
 public section
@@ -39,14 +43,14 @@ namespace Matrix
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
-/-- The polynomial `(X - C a) ^ dim ker A(a)` divides `A.det`. -/
+/-- The polynomial $`(X - C(a))^{\dim \ker A(a)}` divides {lean}`A.det`. -/
 theorem X_sub_C_pow_finrank_ker_dvd_det (A : Matrix n n K[X]) (a : K) :
     (X - C a) ^ Module.finrank K (LinearMap.ker (A.map (eval a)).mulVecLin) ∣ A.det := by
   rw [← coe_evalRingHom a]
   exact pow_finrank_ker_map_dvd_det (f := evalRingHom a) (ker_evalRingHom a).le
     (fun c => ⟨C c, eval_C⟩) A
 
-/-- A simple root of `A.det` has a one-dimensional kernel `ker A(a)`. -/
+/-- A simple root of {lean}`A.det` has a one-dimensional kernel $`\ker A(a)`. -/
 theorem finrank_ker_eval_eq_one_of_rootMultiplicity_eq_one {A : Matrix n n K[X]} {a : K}
     (hmul : A.det.rootMultiplicity a = 1) :
     Module.finrank K (LinearMap.ker (A.map (eval a)).mulVecLin) = 1 := by

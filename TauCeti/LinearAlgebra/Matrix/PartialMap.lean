@@ -6,34 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products with the matrix of a partial map on indices
 
-A partial map on basis indices, given by a map `σ : n → m` defined on the indices satisfying a
-predicate `p`, has the `0`/`1` matrix `X` with `X a b = if p b ∧ a = σ b then 1 else 0`: column
-`b` is the standard basis vector at `σ b` when `p b` holds, and zero otherwise. Raising and
-lowering matrices of a weight basis have this shape, with `σ` a reflection of the indices.
+A partial map on basis indices, given by a map $`\sigma : n \to m` defined on the indices satisfying
+a predicate $`p`, has the $`0`/$`1` matrix $`X` with
+$`X(a, b) = \begin{cases} 1 & \text{if } p(b) \land a = \sigma(b) \\ 0 & \text{otherwise} \end{cases}`:
+column $`b` is the standard basis vector at $`\sigma b` when $`p(b)` holds, and zero otherwise.
+Raising and lowering matrices of a weight basis have this shape, with $`\sigma` a reflection of the
+indices.
 
-The lemmas here evaluate the matrix products with such an `X` entrywise, and more generally with
-a weighted matrix `X a b = if p b ∧ a = σ b then ε b else 0`, whose column `b` is `ε b` times the
-standard basis vector at `σ b`; the raising and lowering matrices of a sum of a module and its
-dual have this shape with signs `ε`. Multiplying by `X` on the
-right selects a column; multiplying on the left selects a row once `σ` is an involution, so that
-`a = σ b` exactly when `b = σ a`; and the combination `∑ d, X d c • N d` of a family of matrices
-selects the member at `σ c`.
+The lemmas here evaluate the matrix products with such an $`X` entrywise, and more generally with a
+weighted matrix
+$`X(a, b) = \begin{cases} \varepsilon(b) & \text{if } p(b) \land a = \sigma(b) \\ 0 & \text{otherwise} \end{cases}`,
+whose column $`b` is $`\varepsilon b` times the standard basis vector at $`\sigma b`; the raising
+and lowering matrices of a sum of a module and its dual have this shape with signs $`\varepsilon`.
+Multiplying by $`X` on the right selects a column; multiplying on the left selects a row once
+$`\sigma` is an involution, so that $`a = \sigma b` exactly when $`b = \sigma a`; and the
+combination $`\sum_d X(d, c) \cdot N(d)` of a family of matrices selects the member at $`\sigma c`.
 
-Mathlib's `PEquiv.toMatrix_mul_apply` and `PEquiv.mul_toMatrix_apply` are the corresponding
-statements for the matrix of a bundled partial equivalence; the lemmas here take the entries of
-`X` as a hypothesis instead, as they arise from explicit raising and lowering matrices.
+Mathlib's {name (scope := "Mathlib.Data.Matrix.PEquiv")}`PEquiv.toMatrix_mul_apply` and
+{name (scope := "Mathlib.Data.Matrix.PEquiv")}`PEquiv.mul_toMatrix_apply` are the corresponding
+statements for the matrix of a bundled partial equivalence; the lemmas here take the entries of $`X`
+as a hypothesis instead, as they arise from explicit raising and lowering matrices.
 
 ## Main results
 
-* `Matrix.mul_apply_of_apply_eq_ite_left`: the entries of `X * N` for an involution `σ`.
-* `Matrix.mul_apply_of_apply_eq_ite_right`: the entries of `N * X`.
-* `Matrix.sum_smul_apply_of_apply_eq_ite`: the entries of `∑ d, X d c • N d`.
-* `Matrix.mul_apply_of_apply_eq_ite_weight_left`, `Matrix.mul_apply_of_apply_eq_ite_weight_right`
-  and `Matrix.sum_smul_apply_of_apply_eq_ite_weight`: the same three for a weighted matrix.
+* {forward}`Matrix.mul_apply_of_apply_eq_ite_left`: the entries of $`X \cdot N` for an involution
+  $`\sigma`.
+* {forward}`Matrix.mul_apply_of_apply_eq_ite_right`: the entries of $`N \cdot X`.
+* {forward}`Matrix.sum_smul_apply_of_apply_eq_ite`: the entries of $`\sum_d X(d, c) \cdot N(d)`.
+* {forward}`Matrix.mul_apply_of_apply_eq_ite_weight_left`,
+  {forward}`Matrix.mul_apply_of_apply_eq_ite_weight_right` and
+  {forward}`Matrix.sum_smul_apply_of_apply_eq_ite_weight`: the same three for a weighted matrix.
 -/
 
 public section
@@ -42,8 +51,9 @@ namespace Matrix
 
 variable {l m n o α : Type*} [NonAssocSemiring α] {p : n → Prop} [DecidablePred p]
 
-/-- Multiplying on the left by a weighted matrix of an involutive partial map `σ` on indices picks
-out row `σ a`, scaled by the weight of column `σ a`, provided `σ a` lies in the domain. -/
+/-- Multiplying on the left by a weighted matrix of an involutive partial map {lean}`σ` on indices
+picks out row {lean}`σ a`, scaled by the weight of column {lean}`σ a`, provided {lean}`σ a` lies in
+the domain. -/
 theorem mul_apply_of_apply_eq_ite_weight_left [Fintype n] [DecidableEq n] {X : Matrix n n α}
     {σ : n → n} {ε : n → α} (hσ : Function.Involutive σ)
     (hX : ∀ a b, X a b = if p b ∧ a = σ b then ε b else 0) (N : Matrix n o α) (a : n) (b : o) :
@@ -57,15 +67,16 @@ theorem mul_apply_of_apply_eq_ite_weight_left [Fintype n] [DecidableEq n] {X : M
     · exact zero_mul _
   · simp
 
-/-- Multiplying on the left by the matrix of an involutive partial map `σ` on indices picks out
-row `σ a`, provided `σ a` lies in the domain. -/
+/-- Multiplying on the left by the matrix of an involutive partial map {lean}`σ` on indices picks
+out row {lean}`σ a`, provided {lean}`σ a` lies in the domain. -/
 theorem mul_apply_of_apply_eq_ite_left [Fintype n] [DecidableEq n] {X : Matrix n n α}
     {σ : n → n} (hσ : Function.Involutive σ) (hX : ∀ a b, X a b = if p b ∧ a = σ b then 1 else 0)
     (N : Matrix n o α) (a : n) (b : o) : (X * N) a b = if p (σ a) then N (σ a) b else 0 := by
   simpa using mul_apply_of_apply_eq_ite_weight_left (ε := fun _ => 1) hσ hX N a b
 
-/-- Multiplying on the right by a weighted matrix of a partial map `σ` on indices picks out column
-`σ b`, scaled by the weight of column `b`, provided `b` lies in the domain. -/
+/-- Multiplying on the right by a weighted matrix of a partial map {lean}`σ` on indices picks out
+column {lean}`σ b`, scaled by the weight of column {lean}`b`, provided {lean}`b` lies in the domain.
+-/
 theorem mul_apply_of_apply_eq_ite_weight_right [Fintype m] [DecidableEq m] {X : Matrix m n α}
     {σ : n → m} {ε : n → α} (hX : ∀ a b, X a b = if p b ∧ a = σ b then ε b else 0)
     (N : Matrix l m α) (a : l) (b : n) :
@@ -79,16 +90,16 @@ theorem mul_apply_of_apply_eq_ite_weight_right [Fintype m] [DecidableEq m] {X : 
     · exact mul_zero _
   · simp
 
-/-- Multiplying on the right by the matrix of a partial map `σ` on indices picks out column `σ b`,
-provided `b` lies in the domain. -/
+/-- Multiplying on the right by the matrix of a partial map {lean}`σ` on indices picks out column
+{lean}`σ b`, provided {lean}`b` lies in the domain. -/
 theorem mul_apply_of_apply_eq_ite_right [Fintype m] [DecidableEq m] {X : Matrix m n α} {σ : n → m}
     (hX : ∀ a b, X a b = if p b ∧ a = σ b then 1 else 0) (N : Matrix l m α) (a : l) (b : n) :
     (N * X) a b = if p b then N a (σ b) else 0 := by
   simpa using mul_apply_of_apply_eq_ite_weight_right (ε := fun _ => 1) hX N a b
 
-/-- Combining a family of matrices with the coefficients of column `c` of a weighted matrix of a
-partial map `σ` on indices picks out the member at `σ c`, scaled by the weight of column `c`,
-provided `c` lies in the domain. -/
+/-- Combining a family of matrices with the coefficients of column {lean}`c` of a weighted matrix of
+a partial map {lean}`σ` on indices picks out the member at {lean}`σ c`, scaled by the weight of
+column {lean}`c`, provided {lean}`c` lies in the domain. -/
 theorem sum_smul_apply_of_apply_eq_ite_weight [Fintype m] [DecidableEq m] {X : Matrix m n α}
     {σ : n → m} {ε : n → α} (hX : ∀ a b, X a b = if p b ∧ a = σ b then ε b else 0)
     (N : m → Matrix l o α) (c : n) (a : l) (b : o) :
@@ -102,8 +113,9 @@ theorem sum_smul_apply_of_apply_eq_ite_weight [Fintype m] [DecidableEq m] {X : M
     · exact zero_smul _ _
   · simp
 
-/-- Combining a family of matrices with the coefficients of column `c` of the matrix of a partial
-map `σ` on indices picks out the member at `σ c`, provided `c` lies in the domain. -/
+/-- Combining a family of matrices with the coefficients of column {lean}`c` of the matrix of a
+partial map {lean}`σ` on indices picks out the member at {lean}`σ c`, provided {lean}`c` lies in the
+domain. -/
 theorem sum_smul_apply_of_apply_eq_ite [Fintype m] [DecidableEq m] {X : Matrix m n α} {σ : n → m}
     (hX : ∀ a b, X a b = if p b ∧ a = σ b then 1 else 0) (N : m → Matrix l o α) (c : n) (a : l)
     (b : o) : (∑ d, X d c • N d) a b = if p c then N (σ c) a b else 0 := by

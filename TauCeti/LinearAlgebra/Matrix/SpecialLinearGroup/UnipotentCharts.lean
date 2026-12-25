@@ -10,15 +10,17 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
-/-!
-# Two upper-unipotent charts of `SL₂`
+set_option doc.verso true
 
-The first-column map has sections `s_a = [[a, 0], [c, a⁻¹]]` when `a` is a unit and
-`s_c = [[a, -c⁻¹], [c, 0]]` when `c` is a unit. Right multiplication by
-`n(t) = [[1, t], [0, 1]]` gives mutually inverse parameterizations of the corresponding
-matrix charts, over every commutative ring. Their fiber coordinates are `a⁻¹b` and `c⁻¹d`.
-On the overlap the sections differ by `n(-a⁻¹c⁻¹)` and the fiber coordinates satisfy
-`u_c = u_a + a⁻¹c⁻¹`.
+/-!
+# Two upper-unipotent charts of $`\operatorname{SL}_2`
+
+The first-column map has sections $`s_a = [[a, 0], [c, a^{-1}]]` when $`a` is a unit and
+$`s_c = [[a, -c^{-1}], [c, 0]]` when $`c` is a unit. Right multiplication by
+$`n(t) = [[1, t], [0, 1]]` gives mutually inverse parameterizations of the corresponding
+matrix charts, over every commutative ring. Their fiber coordinates are $`a^{-1}b` and $`c^{-1}d`.
+On the overlap the sections differ by $`n(-a^{-1}c^{-1})` and the fiber coordinates satisfy
+$`u_c = u_a + a^{-1}c^{-1}`.
 
 The formulas commute with changes of rings and intertwine right upper-unipotent translation
 with addition in the fiber coordinate. These are the algebra-valued chart formulas for the
@@ -26,14 +28,15 @@ first-column additive torsor. This file does not construct the scheme chart isom
 Over a general ring a unimodular pair need not have either coordinate a unit, so these two
 charts are used locally on the base rather than as a cover of its set of ring-valued points.
 
-Written in root-subgroup coordinates, the upper-left chart is the big cell `U⁻TU⁺` of `SL₂`:
-an element `g` with `g₀₀ = a` a unit is `x₁₀(g₁₀a⁻¹) h(a) x₀₁(a⁻¹g₀₁)`, where `x₁₀` and `x₀₁`
-are the lower and upper transvections and `h(a) = diag(a, a⁻¹)`, and these three coordinates are
+Written in root-subgroup coordinates, the upper-left chart is the big cell $`U^{-}TU^{+}` of
+$`\operatorname{SL}_2`: an element $`g` with $`g_{00} = a` a unit is
+$`x_{10}(g_{10}a^{-1}) h(a) x_{01}(a^{-1}g_{01})`, where $`x_{10}` and $`x_{01}` are the lower and
+upper transvections and $`h(a) = \operatorname{diag}(a, a^{-1})`, and these three coordinates are
 unique.
 
 ## References
 
-* I. Hedén, *Affine extensions of principal additive bundles over a punctured surface*,
+* I. Hedén, _Affine extensions of principal additive bundles over a punctured surface_,
   arXiv:1407.7638, §§1 and 3.
 -/
 
@@ -87,8 +90,8 @@ theorem coe_lowerLeftSection_mul_transvection (a : R) (c : Rˣ) (t : R) :
   fin_cases i <;> fin_cases j <;>
     simp [coe_mul, transvection_coe, Matrix.mul_apply, Fin.sum_univ_two, mul_comm, add_comm]
 
-/-- The upper-left section at `(a, g₁₀)` translated by the fiber coordinate `a⁻¹g₀₁`
-recovers `g` exactly when `g₀₀ = a`. -/
+/-- The upper-left section at $`(a, g_{10})` translated by the fiber coordinate $`a^{-1}g_{01}`
+recovers {lean}`g` exactly when $`g_{00} = a`. -/
 theorem upperLeftSection_mul_transvection_eq_iff (g : SL(2, R)) (a : Rˣ) :
     upperLeftSection a (g 1 0) * transvection (zero_ne_one : (0 : Fin 2) ≠ 1)
       ((a⁻¹ : Rˣ) * g 0 1) = g ↔ g 0 0 = a := by
@@ -106,8 +109,8 @@ theorem upperLeftSection_mul_transvection_eq_iff (g : SL(2, R)) (a : Rˣ) :
   · simp [mul_assoc, mul_comm (g 0 1)]
   · linear_combination -(↑(a⁻¹) : R) * hdet + g 1 1 * a.inv_mul
 
-/-- The lower-left section at `(g₀₀, c)` translated by the fiber coordinate `c⁻¹g₁₁`
-recovers `g` exactly when `g₁₀ = c`. -/
+/-- The lower-left section at $`(g_{00}, c)` translated by the fiber coordinate $`c^{-1}g_{11}`
+recovers {lean}`g` exactly when $`g_{10} = c`. -/
 theorem lowerLeftSection_mul_transvection_eq_iff (g : SL(2, R)) (c : Rˣ) :
     lowerLeftSection (g 0 0) c * transvection (zero_ne_one : (0 : Fin 2) ≠ 1)
       ((c⁻¹ : Rˣ) * g 1 1) = g ↔ g 1 0 = c := by
@@ -145,13 +148,13 @@ noncomputable def upperLeftChartEquiv :
     · simp [mul_comm t, ← mul_assoc]
 
 /-- The upper-left chart records the invertible entry, the other first-column entry,
-and `a⁻¹b`. -/
+and $`a^{-1}b`. -/
 theorem upperLeftChartEquiv_apply (g : {g : SL(2, R) // IsUnit (g 0 0)}) :
     upperLeftChartEquiv g =
       (g.property.unit, g.val 1 0, (g.property.unit⁻¹ : Rˣ) * g.val 0 1) :=
   (rfl)
 
-/-- The inverse upper-left chart is multiplication of its section by `n(t)`. -/
+/-- The inverse upper-left chart is multiplication of its section by $`n(t)`. -/
 @[simp]
 theorem coe_upperLeftChartEquiv_symm_apply (a : Rˣ) (c t : R) :
     ((upperLeftChartEquiv (R := R)).symm (a, c, t)).val =
@@ -174,13 +177,13 @@ noncomputable def lowerLeftChartEquiv :
       Matrix.cons_val_zero, Matrix.cons_val_one]
     simp [mul_comm t, ← mul_assoc]
 
-/-- The lower-left chart records the first-column entries and `c⁻¹d`. -/
+/-- The lower-left chart records the first-column entries and $`c^{-1}d`. -/
 theorem lowerLeftChartEquiv_apply (g : {g : SL(2, R) // IsUnit (g 1 0)}) :
     lowerLeftChartEquiv g =
       (g.val 0 0, g.property.unit, (g.property.unit⁻¹ : Rˣ) * g.val 1 1) :=
   (rfl)
 
-/-- The inverse lower-left chart is multiplication of its section by `n(t)`. -/
+/-- The inverse lower-left chart is multiplication of its section by $`n(t)`. -/
 @[simp]
 theorem coe_lowerLeftChartEquiv_symm_apply (a : R) (c : Rˣ) (t : R) :
     ((lowerLeftChartEquiv (R := R)).symm (a, c, t)).val =
@@ -202,7 +205,7 @@ theorem coe_lowerLeftChartEquiv_symm_add_eq_mul_transvection (a : R) (c : Rˣ) (
   simp only [coe_lowerLeftChartEquiv_symm_apply, transvection_add, mul_assoc]
 
 /-- On the overlap, the lower-left section is the upper-left section translated by
-`-a⁻¹c⁻¹`. -/
+$`-a^{-1}c^{-1}`. -/
 theorem lowerLeftSection_eq_upperLeftSection_mul_transvection (a c : Rˣ) :
     lowerLeftSection (a : R) c = upperLeftSection a (c : R) *
       transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (-((a⁻¹ : Rˣ) : R) * (c⁻¹ : Rˣ)) := by
@@ -215,7 +218,7 @@ theorem lowerLeftSection_eq_upperLeftSection_mul_transvection (a c : Rˣ) :
   · linear_combination (↑(c⁻¹) : R) * a.inv_mul
   · linear_combination (↑(a⁻¹) : R) * c.mul_inv
 
-/-- The additive fiber coordinates differ by `a⁻¹c⁻¹` on the overlap. -/
+/-- The additive fiber coordinates differ by $`a^{-1}c^{-1}` on the overlap. -/
 theorem inv_mul_apply_one_one_eq_inv_mul_apply_zero_one_add (g : SL(2, R)) (a c : Rˣ)
     (ha : g 0 0 = a) (hc : g 1 0 = c) :
     (c⁻¹ : Rˣ) * g 1 1 = (a⁻¹ : Rˣ) * g 0 1 + (a⁻¹ : Rˣ) * (c⁻¹ : Rˣ) := by
@@ -225,7 +228,7 @@ theorem inv_mul_apply_one_one_eq_inv_mul_apply_zero_one_add (g : SL(2, R)) (a c 
     (↑(c⁻¹) : R) * g 1 1 * a.inv_mul + (↑(a⁻¹) : R) * g 0 1 * c.inv_mul
 
 /-- The upper-left section is a lower transvection times the diagonal matrix of its unit:
-`[[a, 0], [c, a⁻¹]] = x₁₀(ca⁻¹) h(a)`. -/
+$`[[a, 0], [c, a^{-1}]] = x_{10}(ca^{-1}) h(a)`. -/
 theorem upperLeftSection_eq_transvection_mul_diag2nUnit (a : Rˣ) (c : R) :
     upperLeftSection a c = transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (c * (a⁻¹ : Rˣ)) *
       diag2nUnit (zero_ne_one : (0 : Fin 2) ≠ 1) a := by
@@ -233,8 +236,8 @@ theorem upperLeftSection_eq_transvection_mul_diag2nUnit (a : Rˣ) (c : R) :
   fin_cases i <;> fin_cases j <;>
     simp [coe_mul, transvection_coe, Matrix.mul_apply, Fin.sum_univ_two, mul_assoc]
 
-/-- **The big cell of `SL₂`.** An element whose upper-left entry is the unit `a` is
-`x₁₀(g₁₀a⁻¹) h(a) x₀₁(a⁻¹g₀₁)`. -/
+/-- *The big cell of $`\operatorname{SL}_2`.* An element whose upper-left entry is the unit
+{lean}`a` is $`x_{10}(g_{10}a^{-1}) h(a) x_{01}(a^{-1}g_{01})`. -/
 theorem transvection_mul_diag2nUnit_mul_transvection_eq (g : SL(2, R)) (a : Rˣ)
     (ha : g 0 0 = a) :
     transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (g 1 0 * (a⁻¹ : Rˣ)) *
@@ -243,7 +246,7 @@ theorem transvection_mul_diag2nUnit_mul_transvection_eq (g : SL(2, R)) (a : Rˣ)
   rw [← upperLeftSection_eq_transvection_mul_diag2nUnit]
   exact (upperLeftSection_mul_transvection_eq_iff g a).2 ha
 
-/-- The big-cell coordinates `(c, a, b)` of `x₁₀(c) h(a) x₀₁(b)` are determined by the
+/-- The big-cell coordinates $`(c, a, b)` of $`x_{10}(c) h(a) x_{01}(b)` are determined by the
 product. -/
 theorem transvection_mul_diag2nUnit_mul_transvection_inj {c c' : R} {a a' : Rˣ} {b b' : R} :
     transvection (one_ne_zero : (1 : Fin 2) ≠ 0) c *
@@ -268,8 +271,8 @@ theorem transvection_mul_diag2nUnit_mul_transvection_inj {c c' : R} {a a' : Rˣ}
   obtain ⟨rfl, hc, rfl⟩ := hp
   exact ⟨(Units.mul_left_inj a).1 hc, rfl, rfl⟩
 
-/-- **Unique big-cell coordinates.** An element of `SL₂(R)` with invertible upper-left entry is
-`x₁₀(c) h(a) x₀₁(b)` for exactly one `(c, a, b)`. -/
+/-- *Unique big-cell coordinates.* An element of $`\operatorname{SL}_2(R)` with invertible
+upper-left entry is $`x_{10}(c) h(a) x_{01}(b)` for exactly one $`(c, a, b)`. -/
 theorem existsUnique_transvection_mul_diag2nUnit_mul_transvection_eq (g : SL(2, R))
     (hg : IsUnit (g 0 0)) :
     ∃! p : R × Rˣ × R, transvection (one_ne_zero : (1 : Fin 2) ≠ 0) p.1 *

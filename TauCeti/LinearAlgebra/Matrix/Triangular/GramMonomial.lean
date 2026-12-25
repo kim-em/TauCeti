@@ -9,24 +9,28 @@ public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomials in the entries of a lower-triangular Gram matrix
 
-For a lower-triangular matrix `L`, the entry `(L * Lᵀ) i j` is the sum of `L i k * L j k` over
-the columns `k ≤ min i j`. Hence a monomial `∏ (L * Lᵀ) i j ^ n (i, j)` expands into a finite sum
-of monomials in the entries of `L`. The expansion is indexed by choosing one such column for every
-occurrence of every entry `(i, j)`. The multi-index of the resulting monomial in `L` counts how
-often each entry of `L` is selected, and it is supported on or below the diagonal.
+For a lower-triangular matrix $`L`, the entry $`(L \cdot L^T)(i, j)` is the sum of
+$`L(i, k) \cdot L(j, k)` over the columns $`k \le \min i j`. Hence a monomial
+$`\prod_{(i, j)} (L \cdot L^T)(i, j)^{n(i, j)}` expands into a finite sum of monomials in the
+entries of $`L`. The expansion is indexed by choosing one such column for every occurrence of every
+entry $`(i, j)`. The multi-index of the resulting monomial in $`L` counts how often each entry of
+$`L` is selected, and it is supported on or below the diagonal.
 
-This reduces moments of entries of `L * Lᵀ` to moments of monomials in the entries of `L`, for
-any lower-triangular factor.
+This reduces moments of entries of $`L \cdot L^T` to moments of monomials in the entries of $`L`,
+for any lower-triangular factor.
 
 ## Main results
 
-* `TauCeti.mulTransposeExpansionChoice`: the column choices indexing the expansion.
-* `TauCeti.mulTransposeExpansionPower`: the multi-index in `L` of the term for one choice.
-* `Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`: the monomial expansion.
+* {forward}`TauCeti.mulTransposeExpansionChoice`: the column choices indexing the expansion.
+* {forward}`TauCeti.mulTransposeExpansionPower`: the multi-index in $`L` of the term for one choice.
+* {forward}`Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`: the monomial expansion.
 -/
 
 public section
@@ -37,13 +41,13 @@ namespace TauCeti
 
 variable {ι : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- A choice, for every occurrence of every entry `(i, j)` in a monomial in the entries of
-`L * Lᵀ`, of a column `k ≤ min i j` of the lower-triangular factor `L`. -/
+/-- A choice, for every occurrence of every entry $`(i, j)` in a monomial in the entries of
+$`L \cdot L^T`, of a column $`k \le \min i j` of the lower-triangular factor $`L`. -/
 abbrev mulTransposeExpansionChoice (n : ι × ι → ℕ) :=
   (ij : ι × ι) → Fin (n ij) → {k : ι // k ≤ min ij.1 ij.2}
 
-/-- The entry of `L` selected by one side of one occurrence: occurrence `r` of `(i, j)` with
-chosen column `k` contributes the factors `L i k` and `L j k`. -/
+/-- The entry of $`L` selected by one side of one occurrence: occurrence $`r` of $`(i, j)` with
+chosen column $`k` contributes the factors $`L(i, k)` and $`L(j, k)`. -/
 private def mulTransposeExpansionIndex {n : ι × ι → ℕ} (c : mulTransposeExpansionChoice n)
     (a : (Σ ij, Fin (n ij)) × Fin 2) : ι × ι :=
   (if a.2 = 0 then a.1.1.1 else a.1.1.2, c a.1.1 a.1.2)
@@ -72,16 +76,16 @@ private theorem mulTransposeExpansionIndex_snd_le {n : ι × ι → ℕ}
   · exact h.trans (min_le_left _ _)
   · exact h.trans (min_le_right _ _)
 
-/-- The multi-index in the entries of `L` of the term of the expansion of a monomial in the
-entries of `L * Lᵀ` given by a column choice. -/
+/-- The multi-index in the entries of $`L` of the term of the expansion of a monomial in the
+entries of $`L \cdot L^T` given by a column choice. -/
 def mulTransposeExpansionPower {n : ι × ι → ℕ}
     (c : mulTransposeExpansionChoice n) (q : ι × ι) : ℕ :=
   ∑ ij, ∑ r : Fin (n ij),
     ((if (ij.1, (c ij r : ι)) = q then 1 else 0) +
       if (ij.2, (c ij r : ι)) = q then 1 else 0)
 
-/-- The multi-index counts, over all occurrences, how often `q` is the left factor `(i, k)` or
-the right factor `(j, k)` selected by the chosen column `k`. -/
+/-- The multi-index counts, over all occurrences, how often {lean}`q` is the left factor $`(i, k)`
+or the right factor $`(j, k)` selected by the chosen column $`k`. -/
 theorem mulTransposeExpansionPower_eq_sum {n : ι × ι → ℕ}
     (c : mulTransposeExpansionChoice n) (q : ι × ι) :
     mulTransposeExpansionPower c q =
@@ -117,8 +121,8 @@ theorem mulTransposeExpansionPower_zero (c : mulTransposeExpansionChoice (0 : ι
   funext q
   simp [mulTransposeExpansionPower]
 
-/-- A term of the expansion, written as paired factors `L i k * L j k`, is the monomial in the
-entries of `L` with multi-index `mulTransposeExpansionPower c`. -/
+/-- A term of the expansion, written as paired factors $`L(i, k) \cdot L(j, k)`, is the monomial in
+the entries of {lean}`L` with multi-index {lean}`mulTransposeExpansionPower c`. -/
 private theorem prod_apply_mul_apply_eq_prod_pow {M : Type*} [CommMonoid M]
     (L : Matrix ι ι M) {n : ι × ι → ℕ} (c : mulTransposeExpansionChoice n) :
     (∏ a : Σ ij, Fin (n ij), L a.1.1 (c a.1 a.2) * L a.1.2 (c a.1 a.2)) =
@@ -139,9 +143,9 @@ open TauCeti
 
 variable {ι R : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- A monomial in the entries of `L * Lᵀ` for lower-triangular `L` is the finite sum, over all
-choices of a column `k ≤ min i j` for each occurrence of each entry `(i, j)`, of the
-corresponding monomials in the entries of `L`. -/
+/-- A monomial in the entries of $`L \cdot L^T` for lower-triangular {lean}`L` is the finite sum,
+over all choices of a column $`k \le \min i j` for each occurrence of each entry $`(i, j)`, of the
+corresponding monomials in the entries of {lean}`L`. -/
 theorem prod_mul_transpose_apply_pow_eq_sum [CommSemiring R] {L : Matrix ι ι R}
     (hL : L.IsLowerTriangular) (n : ι × ι → ℕ) :
     (∏ ij, (L * Lᵀ) ij.1 ij.2 ^ n ij) =

@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of formal power series
 
-Let `A` be a square matrix over a nontrivial ring `R`, indexed by a finite type `ι`, and let
-`M = (1 + X²) I - X A` in the ring of matrices of formal power series over `R`. This file proves
-that no column of a right inverse of `M` has polynomial entries
-(`Matrix.exists_coeff_ne_zero_of_one_add_X_sq_smul_sub_X_smul_mul_eq_one`); in particular `M` has
-no polynomial right inverse unless `ι` is empty. Indeed the coefficient matrices of a right inverse
-`N` satisfy `N_{n+2} = A N_{n+1} - N_n`, so if a column of them vanishes from some degree on, then
-it vanishes in every degree by descending induction, against `N_0 = I`.
+Let $`A` be a square matrix over a nontrivial ring $`R`, indexed by a finite type $`\iota`, and let
+$`M = (1 + X^2) I - X A` in the ring of matrices of formal power series over $`R`. This file proves
+that no column of a right inverse of $`M` has polynomial entries
+({forward}`Matrix.exists_coeff_ne_zero_of_one_add_X_sq_smul_sub_X_smul_mul_eq_one`); in particular
+$`M` has no polynomial right inverse unless $`\iota` is empty. Indeed the coefficient matrices of a
+right inverse $`N` satisfy $`N_{n+2} = A N_{n+1} - N_n`, so if a column of them vanishes from some
+degree on, then it vanishes in every degree by descending induction, against $`N_0 = I`.
 
 ## Main results
 
-* `Matrix.exists_coeff_ne_zero_of_one_add_X_sq_smul_sub_X_smul_mul_eq_one`: every column of a
-  right inverse of `(1 + X²) I - X A` has nonzero coefficients in arbitrarily high degree.
+* {forward}`Matrix.exists_coeff_ne_zero_of_one_add_X_sq_smul_sub_X_smul_mul_eq_one`: every column of
+  a right inverse of $`(1 + X^2) I - X A` has nonzero coefficients in arbitrarily high degree.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
-  Res. Lett. 14 (2007), Section 3, where `(1 + X²) I - X A` is the Hilbert-series denominator of a
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
+  Res. Lett. 14 (2007), Section 3, where $`(1 + X^2) I - X A` is the Hilbert-series denominator of a
   preprojective algebra.
 -/
 
@@ -37,10 +40,10 @@ namespace Matrix
 
 open PowerSeries
 
-/-- **No column of a right inverse of `(1 + X²) I - X A` is polynomial.** If
-`((1 + X²) I - X A) N = I` for a matrix `A` over a nontrivial ring `R`, then for every column `j`
-and every degree `d`, some entry of the `j`-th column of `N` has a nonzero coefficient in a degree
-`n ≥ d`. -/
+/-- *No column of a right inverse of $`(1 + X^2) I - X A` is polynomial.* If
+$`((1 + X^2) I - X A) N = I` for a matrix {lean}`A` over a nontrivial ring {lean}`R`, then for every
+column {lean}`j` and every degree {lean}`d`, some entry of the {lean}`j`-th column of {lean}`N` has
+a nonzero coefficient in a degree $`n \ge d`. -/
 theorem exists_coeff_ne_zero_of_one_add_X_sq_smul_sub_X_smul_mul_eq_one {R ι : Type*} [Ring R]
     [Nontrivial R] [Fintype ι] [DecidableEq ι] (A : Matrix ι ι R) {N : Matrix ι ι R⟦X⟧}
     (hN : (((1 : R⟦X⟧) + X ^ 2) • (1 : Matrix ι ι R⟦X⟧) - (X : R⟦X⟧) • A.map C) * N = 1)

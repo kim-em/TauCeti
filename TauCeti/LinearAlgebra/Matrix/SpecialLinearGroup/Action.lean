@@ -7,17 +7,21 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 public import Mathlib.Algebra.Group.Equiv.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral special linear action on the plane
 
-`TauCeti.slTwoAction` packages column multiplication by `SL₂(ℤ)` as automorphisms of the
-multiplicative copy of `ℤ²`, so that it can be used in `SemidirectProduct`. Its application
-lemma identifies it with Mathlib's existing action on column vectors.
+{forward}`TauCeti.slTwoAction` packages column multiplication by $`\operatorname{SL}_2(\mathbb{Z})`
+as automorphisms of the multiplicative copy of $`\mathbb{Z}^2`, so that it can be used in
+semidirect products. Its application lemma identifies it with Mathlib's existing action on column
+vectors.
 
 The upper and lower unipotent subgroups act by shears. We compute their action and their
 fixed vectors, and show that their only common fixed vector is zero. In particular, the
-upper shear sends `(0, 1)` to `(1, 1)` and fixes `(1, 0)`, distinguishing column multiplication
+upper shear sends $`(0, 1)` to $`(1, 1)` and fixes $`(1, 0)`, distinguishing column multiplication
 from the row-vector convention.
 -/
 
@@ -27,8 +31,9 @@ namespace TauCeti
 
 open Matrix Multiplicative
 
-/-- The column-vector action of `SL₂(ℤ)` on the multiplicative copy of `ℤ²`.
-This is the homomorphism used to form the semidirect product `ℤ² ⋊ SL₂(ℤ)`. -/
+/-- The column-vector action of $`\operatorname{SL}_2(\mathbb{Z})` on the multiplicative copy of
+$`\mathbb{Z}^2`. This is the homomorphism used to form the semidirect product
+$`\mathbb{Z}^2 \rtimes \operatorname{SL}_2(\mathbb{Z})`. -/
 def slTwoAction : SpecialLinearGroup (Fin 2) ℤ →* MulAut (Multiplicative (Fin 2 → ℤ)) where
   toFun g := AddEquiv.toMultiplicative (SpecialLinearGroup.toLin' g).toAddEquiv
   map_one' := by
@@ -50,8 +55,8 @@ theorem slTwoAction_apply_eq_mulVec (g : SpecialLinearGroup (Fin 2) ℤ)
     toAdd (slTwoAction g v) = (g : Matrix (Fin 2) (Fin 2) ℤ).mulVec (toAdd v) := by
   rw [slTwoAction_apply, SpecialLinearGroup.smul_def, Matrix.smul_eq_mulVec]
 
-/-- The upper unipotent matrix with parameter `n` adds `n` times the second coordinate to
-the first coordinate. -/
+/-- The upper unipotent matrix with parameter {lean}`n` adds {lean}`n` times the second coordinate
+to the first coordinate. -/
 @[simp]
 theorem slTwoAction_upper (n x y : ℤ) :
     slTwoAction (SpecialLinearGroup.transvection (by decide : (0 : Fin 2) ≠ 1) n)
@@ -60,7 +65,7 @@ theorem slTwoAction_upper (n x y : ℤ) :
   ext i
   fin_cases i <;> simp
 
-/-- The lower unipotent matrix with parameter `n` adds `n` times the first coordinate to
+/-- The lower unipotent matrix with parameter {lean}`n` adds {lean}`n` times the first coordinate to
 the second coordinate. -/
 @[simp]
 theorem slTwoAction_lower (n x y : ℤ) :
@@ -100,7 +105,8 @@ theorem slTwoAction_lower_eq_self_iff {n : ℤ} (hn : n ≠ 0)
     ext i
     fin_cases i <;> simp [hv]
 
-/-- The only vector fixed by all of `SL₂(ℤ)` is zero, or `1` in the multiplicative copy. -/
+/-- The only vector fixed by all of $`\operatorname{SL}_2(\mathbb{Z})` is zero, or $`1` in the
+multiplicative copy. -/
 @[simp]
 theorem slTwoAction_fixed_iff (v : Multiplicative (Fin 2 → ℤ)) :
     (∀ g : SpecialLinearGroup (Fin 2) ℤ, slTwoAction g v = v) ↔ v = 1 := by

@@ -6,28 +6,31 @@ Authors: Codex
 module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-dimensional special orthogonal group
 
-Over a commutative ring containing an element `i` with `i ^ 2 = -1` and a chosen half, the
+Over a commutative ring containing an element $`i` with $`i^2 = -1` and a chosen half, the
 special orthogonal group of the standard form in dimension two is the unit group. The
 equivalence sends
 
-`!![a, b; -b, a]` to the unit `a + i * b`.
+{forward_lean}`!![a, b; -b, a]` to the unit $`a + i \cdot b`.
 
 This is the elementary matrix form of the splitness of the even-dimensional standard
 orthogonal group in rank one.  Keeping the explicit formulas available is useful when a
-one-parameter family in `SO₂` must be evaluated over a Laurent polynomial ring.
+one-parameter family in $`\operatorname{SO}_2` must be evaluated over a Laurent polynomial ring.
 
 ## Main declaration
 
-* `Matrix.SpecialOrthogonalGroup.finTwoMulEquivUnits`: the explicit equivalence
-  `SO₂(R) ≃* Rˣ`.
+* {forward}`Matrix.SpecialOrthogonalGroup.finTwoMulEquivUnits`: the explicit equivalence
+  $`\operatorname{SO}_2(R) \simeq_{*} R^\times`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.c.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.c.
 -/
 
 public section
@@ -216,7 +219,7 @@ theorem finTwoToUnit_map {S : Type*} [CommRing S] (f : R →+* S)
         f (M.val 0 0) + f (i * M.val 0 1) := by rw [map_mul]
     _ = f (M.val 0 0 + i * M.val 0 1) := (map_add f _ _).symm
 
-/-- Over a commutative ring containing a square root of `-1` and a half, the standard
+/-- Over a commutative ring containing a square root of $`-1` and a half, the standard
 two-dimensional special orthogonal group is the group of units. -/
 noncomputable def finTwoMulEquivUnits (i half : R) (hi : i ^ 2 = -1)
     (hhalf : 2 * half = 1) : Matrix.specialOrthogonalGroup (Fin 2) R ≃* Rˣ where
@@ -227,7 +230,7 @@ noncomputable def finTwoMulEquivUnits (i half : R) (hi : i ^ 2 = -1)
   map_mul' := finTwoToUnit_mul i hi
 
 /-- The explicit equivalence from two-dimensional special orthogonal matrices to units is given
-by `finTwoToUnit`. -/
+by {name}`finTwoToUnit`. -/
 @[simp]
 theorem finTwoMulEquivUnits_apply (i half : R) (hi : i ^ 2 = -1)
     (hhalf : 2 * half = 1) (M : Matrix.specialOrthogonalGroup (Fin 2) R) :
@@ -235,14 +238,14 @@ theorem finTwoMulEquivUnits_apply (i half : R) (hi : i ^ 2 = -1)
   (rfl)
 
 /-- The inverse of the explicit equivalence from two-dimensional special orthogonal matrices to
-units is given by `finTwoOfUnit`. -/
+units is given by {name}`finTwoOfUnit`. -/
 @[simp]
 theorem finTwoMulEquivUnits_symm_apply (i half : R) (hi : i ^ 2 = -1)
     (hhalf : 2 * half = 1) (u : Rˣ) :
     (finTwoMulEquivUnits i half hi hhalf).symm u = finTwoOfUnit i half hi hhalf u :=
   (rfl)
 
-/-- The unit `1` determines the identity two-dimensional special orthogonal matrix. -/
+/-- The unit $`1` determines the identity two-dimensional special orthogonal matrix. -/
 @[simp]
 theorem finTwoOfUnit_one (i half : R) (hi : i ^ 2 = -1) (hhalf : 2 * half = 1) :
     finTwoOfUnit i half hi hhalf 1 = 1 :=

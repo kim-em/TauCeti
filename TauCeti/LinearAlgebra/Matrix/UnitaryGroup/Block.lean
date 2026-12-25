@@ -12,70 +12,81 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import TauCeti.Algebra.Star.PartialIsometry
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-diagonal embeddings of unitary, special unitary and special orthogonal groups
 
-For natural numbers `r` and `m`, a matrix `B` of size `m` gives the block-diagonal matrix
-`diag(1_r, B)` of size `r + m`, the identity block occupying the first `r` coordinates of
-`Fin (r + m)` (through `finSumFinEquiv`). This is a block matrix `Matrix.fromBlocks 1 0 0 B`,
-and it is unitary, respectively special unitary or special orthogonal, exactly when `B` is, since
-its determinant is that of `B`. So it embeds `U(m)` in `U(r + m)`, `SU(m)` in `SU(r + m)` and
-`SO(m)` in `SO(r + m)`.
+For natural numbers $`r` and $`m`, a matrix $`B` of size $`m` gives the block-diagonal matrix
+$`\operatorname{diag}(1_r, B)` of size $`r + m`, the identity block occupying the first $`r`
+coordinates of {forward_lean}`Fin (r + m)` (through {name}`finSumFinEquiv`). This is a block matrix
+$`\begin{pmatrix} 1 & 0 \\ 0 & B \end{pmatrix}`, and it is unitary, respectively special unitary or
+special orthogonal, exactly when $`B` is, since its determinant is that of $`B`. So it embeds
+$`U(m)` in $`U(r + m)`, $`\operatorname{SU}(m)` in $`\operatorname{SU}(r + m)` and
+$`\operatorname{SO}(m)` in $`\operatorname{SO}(r + m)`.
 
-Its image is the subgroup fixing the first `r` standard basis vectors
-(`Matrix.UnitaryGroup.mem_range_fromBlocksOne_iff`,
-`Matrix.specialUnitaryGroup.mem_range_fromBlocksOne_iff`,
-`Matrix.SpecialOrthogonalGroup.mem_range_fromBlocksOne_iff`): a unitary matrix whose first `r`
-columns are standard basis vectors also has those standard basis vectors as its first `r` rows,
-since its inverse is its conjugate transpose. This identifies the stabilizer of an orthonormal
-`r`-frame, the subgroup by which the unitary and special orthogonal groups are divided to obtain
+Its image is the subgroup fixing the first $`r` standard basis vectors
+({forward}`Matrix.UnitaryGroup.mem_range_fromBlocksOne_iff`,
+{forward}`Matrix.specialUnitaryGroup.mem_range_fromBlocksOne_iff`,
+{forward}`Matrix.SpecialOrthogonalGroup.mem_range_fromBlocksOne_iff`): a unitary matrix whose first
+$`r` columns are standard basis vectors also has those standard basis vectors as its first $`r`
+rows, since its inverse is its conjugate transpose. This identifies the stabilizer of an orthonormal
+$`r`-frame, the subgroup by which the unitary and special orthogonal groups are divided to obtain
 the manifolds of orthonormal frames.
 
-Similarly, a unitary scalar `c` and a unitary matrix `B` of size `m` give the block-diagonal
-unitary matrix `diag(c, B)` of size `m + 1`, with `c` in the corner indexed by `0`. This embeds
-`U(1) × U(m)` in `U(m + 1)`, and its image consists of the unitary matrices whose column `0` is a
-multiple of `e₀` (`Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`): the stabilizer of the line
-spanned by `e₀`.
+Similarly, a unitary scalar $`c` and a unitary matrix $`B` of size $`m` give the block-diagonal
+unitary matrix $`\operatorname{diag}(c, B)` of size $`m + 1`, with $`c` in the corner indexed by
+$`0`. This embeds $`U(1) \times U(m)` in $`U(m + 1)`, and its image consists of the unitary matrices
+whose column $`0` is a multiple of $`e_0`
+({forward}`Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`): the stabilizer of the line spanned by
+$`e_0`.
 
-A partial isometry `v`, with `v v⋆ v = v`, dilates to the unitary block matrix
-`[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` (`IsStarPartialIsometry.fromBlocks_mem_unitary`), which
-conjugates `diag(1, 0)` to `diag(vv⋆, 1 - v⋆v)`
-(`IsStarPartialIsometry.fromBlocks_mul_fromBlocks_mul_star`). This computes the index map of
-`K`-theory on a unitary that lifts to a partial isometry.
+A partial isometry $`v`, with $`v v^\star v = v`, dilates to the unitary block matrix
+$`\begin{pmatrix} v & 1 - vv^\star \\ 1 - v^\star v & v^\star \end{pmatrix}`
+({forward}`IsStarPartialIsometry.fromBlocks_mem_unitary`), which conjugates
+$`\operatorname{diag}(1, 0)` to $`\operatorname{diag}(vv^\star, 1 - v^\star v)`
+({forward}`IsStarPartialIsometry.fromBlocks_mul_fromBlocks_mul_star`). This computes the index map
+of $`K`-theory on a unitary that lifts to a partial isometry.
 
 ## Main definitions
 
-* `Matrix.UnitaryGroup.fromBlocksOne`: the embedding `B ↦ diag(1_r, B)` of `U(m)` in `U(r + m)`.
-* `Matrix.specialUnitaryGroup.fromBlocksOne`: the embedding of `SU(m)` in `SU(r + m)`.
-* `Matrix.SpecialOrthogonalGroup.fromBlocksOne`: the embedding of `SO(m)` in `SO(r + m)`, which is
-  `Matrix.specialUnitaryGroup.fromBlocksOne` for the trivial star.
-* `Matrix.UnitaryGroup.sum`: the block-diagonal sum `diag(U, V)` of two unitary matrices, as a
-  group morphism `U(n) × U(m) →* U(n + m)`.
-* `Matrix.UnitaryGroup.blockDiagonal`: the block-diagonal embedding `diag(U k)` of a family of
-  unitary matrices, as a group morphism `U(m)^o →* U(m × o)`.
-* `Matrix.UnitaryGroup.prodBlockSucc`: the embedding `(c, B) ↦ diag(c, B)` of `U(1) × U(m)` in
-  `U(m + 1)`.
+* {forward}`Matrix.UnitaryGroup.fromBlocksOne`: the embedding
+  $`B \mapsto \operatorname{diag}(1_r, B)` of $`U(m)` in $`U(r + m)`.
+* {forward}`Matrix.specialUnitaryGroup.fromBlocksOne`: the embedding of $`\operatorname{SU}(m)` in
+  $`\operatorname{SU}(r + m)`.
+* {forward}`Matrix.SpecialOrthogonalGroup.fromBlocksOne`: the embedding of $`\operatorname{SO}(m)`
+  in $`\operatorname{SO}(r + m)`, which is {forward}`Matrix.specialUnitaryGroup.fromBlocksOne` for
+  the trivial star.
+* {forward}`Matrix.UnitaryGroup.sum`: the block-diagonal sum $`\operatorname{diag}(U, V)` of two
+  unitary matrices, as a group morphism from $`U(n) \times U(m)` to $`U(n + m)`.
+* {forward}`Matrix.UnitaryGroup.blockDiagonal`: the block-diagonal embedding
+  $`\operatorname{diag}(U(k))` of a family of unitary matrices, as a group morphism
+  from $`U(m)^o` to $`U(m \times o)`.
+* {forward}`Matrix.UnitaryGroup.prodBlockSucc`: the embedding
+  $`(c, B) \mapsto \operatorname{diag}(c, B)` of $`U(1) \times U(m)` in $`U(m + 1)`.
 
 ## Main results
 
-* `Matrix.fromBlocks_zero_zero_mem_unitary_iff`,
-  `Matrix.reindex_fromBlocks_zero_zero_mem_unitary_iff`: `diag(A, B)`, possibly reindexed,
-  is unitary exactly when both `A` and `B` are.
-* `Matrix.blockDiagonal_mem_unitary_iff`: the block-diagonal matrix of a family of square blocks
-  is unitary exactly when every block is.
-* `IsStarPartialIsometry.fromBlocks_mem_unitary`,
-  `IsStarPartialIsometry.fromBlocks_mul_fromBlocks_mul_star`: the unitary dilation
-  `[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` of a partial isometry `v` conjugates `diag(1, 0)` to
-  `diag(vv⋆, 1 - v⋆v)`.
-* `Matrix.UnitaryGroup.mem_range_fromBlocksOne_iff`,
-  `Matrix.specialUnitaryGroup.mem_range_fromBlocksOne_iff`,
-  `Matrix.SpecialOrthogonalGroup.mem_range_fromBlocksOne_iff`: the image of the embedding is the
-  subgroup fixing the first `r` standard basis vectors.
-* `Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`: the image of `U(1) × U(m)` is the subgroup of
-  unitary matrices whose column `0` vanishes below the corner.
-* `Matrix.UnitaryGroup.mem_range_sum_iff`: the image of the block-diagonal sum
-  `U(n) × U(m) → U(n + m)` is the subgroup of unitary matrices whose off-diagonal blocks vanish.
+* {forward}`Matrix.fromBlocks_zero_zero_mem_unitary_iff`,
+  {forward}`Matrix.reindex_fromBlocks_zero_zero_mem_unitary_iff`: $`\operatorname{diag}(A, B)`,
+  possibly reindexed, is unitary exactly when both $`A` and $`B` are.
+* {forward}`Matrix.blockDiagonal_mem_unitary_iff`: the block-diagonal matrix of a family of square
+  blocks is unitary exactly when every block is.
+* {forward}`IsStarPartialIsometry.fromBlocks_mem_unitary`,
+  {forward}`IsStarPartialIsometry.fromBlocks_mul_fromBlocks_mul_star`: the unitary dilation
+  $`\begin{pmatrix} v & 1 - vv^\star \\ 1 - v^\star v & v^\star \end{pmatrix}` of a partial isometry
+  $`v` conjugates $`\operatorname{diag}(1, 0)` to $`\operatorname{diag}(vv^\star, 1 - v^\star v)`.
+* {forward}`Matrix.UnitaryGroup.mem_range_fromBlocksOne_iff`,
+  {forward}`Matrix.specialUnitaryGroup.mem_range_fromBlocksOne_iff`,
+  {forward}`Matrix.SpecialOrthogonalGroup.mem_range_fromBlocksOne_iff`: the image of the embedding
+  is the subgroup fixing the first $`r` standard basis vectors.
+* {forward}`Matrix.UnitaryGroup.mem_range_prodBlockSucc_iff`: the image of $`U(1) \times U(m)` is
+  the subgroup of unitary matrices whose column $`0` vanishes below the corner.
+* {forward}`Matrix.UnitaryGroup.mem_range_sum_iff`: the image of the block-diagonal sum
+  $`U(n) \times U(m) \to U(n + m)` is the subgroup of unitary matrices whose off-diagonal blocks
+  vanish.
 -/
 
 public section
@@ -90,8 +101,8 @@ section Semiring
 
 variable {α : Type*} [Semiring α] [StarRing α]
 
-/-- The block-diagonal matrix `diag(M k)` of a family of square blocks is unitary exactly when
-every block `M k` is unitary. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(M(k))` of a family of square blocks is unitary
+exactly when every block $`M(k)` is unitary. -/
 @[simp]
 theorem blockDiagonal_mem_unitary_iff {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o]
     [DecidableEq o] {M : o → Matrix m m α} :
@@ -107,7 +118,8 @@ section Ring
 
 variable {α : Type*} [Ring α] [StarRing α]
 
-/-- The block-diagonal matrix `diag(A, B)` is unitary exactly when both blocks are unitary. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(A, B)` is unitary exactly when both blocks are
+unitary. -/
 theorem fromBlocks_zero_zero_mem_unitary_iff {l n : Type*} [Fintype l] [DecidableEq l]
     [Fintype n] [DecidableEq n] {A : Matrix l l α} {B : Matrix n n α} :
     fromBlocks A 0 0 B ∈ unitary (Matrix (l ⊕ n) (l ⊕ n) α) ↔
@@ -117,8 +129,8 @@ theorem fromBlocks_zero_zero_mem_unitary_iff {l n : Type*} [Fintype l] [Decidabl
     ← fromBlocks_one, fromBlocks_inj, true_and]
   exact and_and_and_comm
 
-/-- A reindexed block-diagonal matrix `diag(A, B)` is unitary exactly when both blocks are
-unitary. -/
+/-- A reindexed block-diagonal matrix $`\operatorname{diag}(A, B)` is unitary exactly when both
+blocks are unitary. -/
 theorem reindex_fromBlocks_zero_zero_mem_unitary_iff {l n p : Type*} [Fintype l]
     [DecidableEq l] [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p] (e : l ⊕ n ≃ p)
     {A : Matrix l l α} {B : Matrix n n α} :
@@ -130,8 +142,9 @@ section PartialIsometry
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The star of `[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` is `[[v⋆, 1 - v⋆v], [1 - vv⋆, v]]`, since its
-off-diagonal blocks are self-adjoint. -/
+/-- The star of $`\begin{pmatrix} v & 1 - vv^\star \\ 1 - v^\star v & v^\star \end{pmatrix}` is
+$`\begin{pmatrix} v^\star & 1 - v^\star v \\ 1 - vv^\star & v \end{pmatrix}`, since its off-diagonal
+blocks are self-adjoint. -/
 private theorem star_fromBlocks_one_sub (v : Matrix n n α) :
     star (fromBlocks v (1 - v * star v) (1 - star v * v) (star v)) =
       fromBlocks (star v) (1 - star v * v) (1 - v * star v) v := by
@@ -141,8 +154,8 @@ private theorem star_fromBlocks_one_sub (v : Matrix n n α) :
     (IsSelfAdjoint.sub (.one _) (.mul_star_self v)).isHermitian.eq
   rw [star_fromBlocks, h₁, h₂, star_star]
 
-/-- **The unitary dilation of a partial isometry.** For a partial isometry `v`, the block matrix
-`[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` is unitary. -/
+/-- *The unitary dilation of a partial isometry.* For a partial isometry {lean}`v`, the block matrix
+$`\begin{pmatrix} v & 1 - vv^\star \\ 1 - v^\star v & v^\star \end{pmatrix}` is unitary. -/
 theorem _root_.IsStarPartialIsometry.fromBlocks_mem_unitary {v : Matrix n n α}
     (hv : IsStarPartialIsometry v) :
     fromBlocks v (1 - v * star v) (1 - star v * v) (star v) ∈
@@ -154,8 +167,10 @@ theorem _root_.IsStarPartialIsometry.fromBlocks_mem_unitary {v : Matrix n n α}
   simp only [mul_sub, sub_mul, mul_one, one_mul, ← mul_assoc, h₁, h₂, fromBlocks_inj]
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> abel
 
-/-- The unitary dilation `[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` of a partial isometry `v` conjugates
-`diag(1, 0)` to `diag(vv⋆, 1 - v⋆v)`. -/
+/-- The unitary dilation
+$`\begin{pmatrix} v & 1 - vv^\star \\ 1 - v^\star v & v^\star \end{pmatrix}` of a partial isometry
+{lean}`v` conjugates $`\operatorname{diag}(1, 0)` to
+$`\operatorname{diag}(vv^\star, 1 - v^\star v)`. -/
 theorem _root_.IsStarPartialIsometry.fromBlocks_mul_fromBlocks_mul_star {v : Matrix n n α}
     (hv : IsStarPartialIsometry v) :
     fromBlocks v (1 - v * star v) (1 - star v * v) (star v) * fromBlocks 1 0 0 0 *
@@ -178,8 +193,9 @@ namespace UnitaryGroup
 variable (α) (r : ℕ) {m : ℕ}
 
 variable (m) in
-/-- The **block-diagonal embedding** `B ↦ diag(1_r, B)` of the unitary group `U(m)` in
-`U(r + m)`: the identity block occupies the first `r` coordinates of `Fin (r + m)`. -/
+/-- The *block-diagonal embedding* $`B \mapsto \operatorname{diag}(1_r, B)` of the unitary group
+$`U(m)` in $`U(r + m)`: the identity block occupies the first {lean}`r` coordinates of
+{lean}`Fin (r + m)`. -/
 def fromBlocksOne : unitaryGroup (Fin m) α →* unitaryGroup (Fin (r + m)) α where
   toFun B := ⟨reindex finSumFinEquiv finSumFinEquiv (fromBlocks 1 0 0 (B : Matrix _ _ α)),
     submatrix_equiv_mem_unitary.2 (fromBlocks_zero_zero_mem_unitary_iff.2 ⟨one_mem _,
@@ -223,7 +239,8 @@ theorem fromBlocksOne_injective : Function.Injective (fromBlocksOne α r m) := f
   UnitaryGroup.ext A B fun k l ↦ by
     simpa using congrFun (congrFun (congrArg Subtype.val h) (natAdd r k)) (natAdd r l)
 
-/-- The block-diagonal embedding preserves determinants: `det (diag(1_r, B)) = det B`. -/
+/-- The block-diagonal embedding preserves determinants:
+$`\det(\operatorname{diag}(1_r, B)) = \det B`. -/
 @[simp]
 theorem det_fromBlocksOne (B : unitaryGroup (Fin m) α) :
     (fromBlocksOne α r m B : Matrix (Fin (r + m)) (Fin (r + m)) α).det =
@@ -232,9 +249,9 @@ theorem det_fromBlocksOne (B : unitaryGroup (Fin m) α) :
 
 variable {α r}
 
-/-- **The block-diagonal unitary matrices are the stabilizer of the first `r` basis vectors**:
-a unitary matrix of size `r + m` lies in the image of `U(m)` exactly when it fixes the standard
-basis vectors `e₀, …, e_{r-1}`. -/
+/-- *The block-diagonal unitary matrices are the stabilizer of the first {lean}`r` basis vectors*:
+a unitary matrix of size $`r + m` lies in the image of $`U(m)` exactly when it fixes the standard
+basis vectors $`e_0, \ldots, e_{r-1}`. -/
 theorem mem_range_fromBlocksOne_iff {A : unitaryGroup (Fin (r + m)) α} :
     A ∈ (fromBlocksOne α r m).range ↔
       ∀ i : Fin r, A.val *ᵥ Pi.single (castAdd m i) 1 = Pi.single (castAdd m i) 1 := by
@@ -286,9 +303,10 @@ private theorem finSumFinEquiv_trans_finCongr_symm_succ (j : Fin m) :
   simp
 
 variable (α m) in
-/-- The **block-diagonal embedding** `(c, B) ↦ diag(c, B)` of `U(1) × U(m)` in `U(m + 1)`: the
-unitary scalar `c` occupies the corner indexed by `0`, and `B` the indices `Fin.succ`. It is the
-block matrix `Matrix.fromBlocks c 0 0 B`, reindexed along `Fin 1 ⊕ Fin m ≃ Fin (m + 1)`. -/
+/-- The *block-diagonal embedding* $`(c, B) \mapsto \operatorname{diag}(c, B)` of
+$`U(1) \times U(m)` in $`U(m + 1)`: the unitary scalar $`c` occupies the corner indexed by $`0`, and
+$`B` the indices {name}`Fin.succ`. It is the block matrix {name}`Matrix.fromBlocks` with blocks
+$`c`, $`0`, $`0` and $`B`, reindexed along {lean}`Fin 1 ⊕ Fin m ≃ Fin (m + 1)`. -/
 def prodBlockSucc : unitary α × unitaryGroup (Fin m) α →* unitaryGroup (Fin (m + 1)) α where
   toFun cB := ⟨reindex (finSumFinEquiv.trans (finCongr (add_comm 1 m)))
       (finSumFinEquiv.trans (finCongr (add_comm 1 m)))
@@ -310,7 +328,7 @@ theorem coe_prodBlockSucc (cB : unitary α × unitaryGroup (Fin m) α) :
         (fromBlocks (diagonal fun _ ↦ (cB.1 : α)) 0 0 (cB.2 : Matrix _ _ α)) :=
   (rfl)
 
-/-- The determinant of `diag(c, B)` is `c * det B`. -/
+/-- The determinant of $`\operatorname{diag}(c, B)` is $`c \cdot \det B`. -/
 @[simp]
 theorem det_prodBlockSucc (cB : unitary α × unitaryGroup (Fin m) α) :
     (prodBlockSucc α m cB : Matrix (Fin (m + 1)) (Fin (m + 1)) α).det =
@@ -344,7 +362,7 @@ theorem prodBlockSucc_apply_succ_succ (cB : unitary α × unitaryGroup (Fin m) �
   rw [coe_prodBlockSucc, reindex_apply, submatrix_apply, finSumFinEquiv_trans_finCongr_symm_succ,
     finSumFinEquiv_trans_finCongr_symm_succ, fromBlocks_apply₂₂]
 
-/-- The block-diagonal embedding of `U(1) × U(m)` in `U(m + 1)` is injective. -/
+/-- The block-diagonal embedding of $`U(1) \times U(m)` in $`U(m + 1)` is injective. -/
 theorem prodBlockSucc_injective : Function.Injective (prodBlockSucc α m) := by
   rintro ⟨c, B⟩ ⟨c', B'⟩ h
   have h' := congrArg Subtype.val h
@@ -352,10 +370,10 @@ theorem prodBlockSucc_injective : Function.Injective (prodBlockSucc α m) := by
   · simpa using congrFun (congrFun h' 0) 0
   · simpa using congrFun (congrFun h' i.succ) j.succ
 
-/-- **The block-diagonal unitary matrices `diag(c, B)` are those whose first column is a multiple
-of `e₀`**: a unitary matrix of size `m + 1` lies in the image of `U(1) × U(m)` exactly when its
-entries below the corner in the column `0` vanish. The entries to the right of the corner then
-vanish too, since the inverse of a unitary matrix is its conjugate transpose. -/
+/-- *The block-diagonal unitary matrices $`\operatorname{diag}(c, B)` are those whose first column
+is a multiple of $`e_0`*: a unitary matrix of size $`m + 1` lies in the image of $`U(1) \times U(m)`
+exactly when its entries below the corner in the column $`0` vanish. The entries to the right of the
+corner then vanish too, since the inverse of a unitary matrix is its conjugate transpose. -/
 theorem mem_range_prodBlockSucc_iff {A : unitaryGroup (Fin (m + 1)) α} :
     A ∈ (prodBlockSucc α m).range ↔
       ∀ i : Fin m, (A : Matrix (Fin (m + 1)) (Fin (m + 1)) α) i.succ 0 = 0 := by
@@ -397,8 +415,8 @@ namespace UnitaryGroup
 
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 
-/-- The **block-diagonal sum** `diag(U, V)` of two unitary matrices, as a group morphism
-`U(n) × U(m) →* U(n + m)`. -/
+/-- The *block-diagonal sum* $`\operatorname{diag}(U, V)` of two unitary matrices, as a group
+morphism from $`U(n) \times U(m)` to $`U(n + m)`. -/
 def sum : unitaryGroup n α × unitaryGroup m α →* unitaryGroup (n ⊕ m) α where
   toFun p := ⟨fromBlocks (p.1 : Matrix n n α) 0 0 (p.2 : Matrix m m α), by
     rw [mem_unitaryGroup_iff, star_eq_conjTranspose, fromBlocks_conjTranspose, fromBlocks_multiply,
@@ -419,8 +437,9 @@ theorem sum_injective : Function.Injective (sum : unitaryGroup n α × unitaryGr
     obtain ⟨h₁, -, -, h₂⟩ := fromBlocks_inj.1 (congrArg Subtype.val h)
     exact Prod.ext (Subtype.ext h₁) (Subtype.ext h₂)
 
-/-- The image of the block-diagonal sum `U(n) × U(m) → U(n + m)` consists of the unitary matrices
-whose two off-diagonal blocks vanish: the diagonal blocks of such a matrix are then unitary. -/
+/-- The image of the block-diagonal sum $`U(n) \times U(m) \to U(n + m)` consists of the unitary
+matrices whose two off-diagonal blocks vanish: the diagonal blocks of such a matrix are then
+unitary. -/
 theorem mem_range_sum_iff {U : unitaryGroup (n ⊕ m) α} :
     U ∈ (sum : unitaryGroup n α × unitaryGroup m α →* _).range ↔
       (U : Matrix (n ⊕ m) (n ⊕ m) α).toBlocks₁₂ = 0 ∧
@@ -435,8 +454,8 @@ theorem mem_range_sum_iff {U : unitaryGroup (n ⊕ m) α} :
 
 variable {o : Type*} [Fintype o] [DecidableEq o]
 
-/-- The **block-diagonal embedding** `(U k)ₖ ↦ diag(U k)` of a family of unitary matrices, as a
-group morphism `U(m)^o →* U(m × o)`. -/
+/-- The *block-diagonal embedding* $`(U(k))_k \mapsto \operatorname{diag}(U(k))` of a family of
+unitary matrices, as a group morphism from $`U(m)^o` to $`U(m \times o)`. -/
 def blockDiagonal : (o → unitaryGroup m α) →* unitaryGroup (m × o) α where
   toFun U := ⟨Matrix.blockDiagonal fun k ↦ (U k : Matrix m m α),
     blockDiagonal_mem_unitary_iff.2 fun k ↦ (U k).property⟩
@@ -463,8 +482,9 @@ namespace specialUnitaryGroup
 variable (α) (r : ℕ) {m : ℕ}
 
 variable (m) in
-/-- The **block-diagonal embedding** `B ↦ diag(1_r, B)` of the special unitary group `SU(m)` in
-`SU(r + m)`: the identity block occupies the first `r` coordinates of `Fin (r + m)`. -/
+/-- The *block-diagonal embedding* $`B \mapsto \operatorname{diag}(1_r, B)` of the special unitary
+group $`\operatorname{SU}(m)` in $`\operatorname{SU}(r + m)`: the identity block occupies the first
+{lean}`r` coordinates of {lean}`Fin (r + m)`. -/
 def fromBlocksOne : specialUnitaryGroup (Fin m) α →* specialUnitaryGroup (Fin (r + m)) α where
   toFun B := ⟨reindex finSumFinEquiv finSumFinEquiv (fromBlocks 1 0 0 (B : Matrix _ _ α)),
     submatrix_equiv_mem_unitary.2
@@ -514,9 +534,9 @@ theorem fromBlocksOne_injective : Function.Injective (fromBlocksOne α r m) := f
 
 variable {α r}
 
-/-- **The block-diagonal special unitary matrices are the stabilizer of the first `r` basis
-vectors**: a special unitary matrix of size `r + m` lies in the image of `SU(m)` exactly when it
-fixes the standard basis vectors `e₀, …, e_{r-1}`. -/
+/-- *The block-diagonal special unitary matrices are the stabilizer of the first {lean}`r` basis
+vectors*: a special unitary matrix of size $`r + m` lies in the image of $`\operatorname{SU}(m)`
+exactly when it fixes the standard basis vectors $`e_0, \ldots, e_{r-1}`. -/
 theorem mem_range_fromBlocksOne_iff {A : specialUnitaryGroup (Fin (r + m)) α} :
     A ∈ (fromBlocksOne α r m).range ↔
       ∀ i : Fin r, A.val *ᵥ Pi.single (castAdd m i) 1 = Pi.single (castAdd m i) 1 := by
@@ -545,9 +565,10 @@ attribute [local instance] starRingOfComm
 variable (R : Type*) [CommRing R] (r : ℕ) {m : ℕ}
 
 variable (m) in
-/-- The **block-diagonal embedding** `B ↦ diag(1_r, B)` of the special orthogonal group `SO(m)`
-in `SO(r + m)`: the identity block occupies the first `r` coordinates of `Fin (r + m)`. It is the
-special unitary embedding `Matrix.specialUnitaryGroup.fromBlocksOne` for the trivial star. -/
+/-- The *block-diagonal embedding* $`B \mapsto \operatorname{diag}(1_r, B)` of the special
+orthogonal group $`\operatorname{SO}(m)` in $`\operatorname{SO}(r + m)`: the identity block occupies
+the first {lean}`r` coordinates of {lean}`Fin (r + m)`. It is the special unitary embedding
+{name}`Matrix.specialUnitaryGroup.fromBlocksOne` for the trivial star. -/
 def fromBlocksOne :
     specialOrthogonalGroup (Fin m) R →* specialOrthogonalGroup (Fin (r + m)) R :=
   specialUnitaryGroup.fromBlocksOne R r m
@@ -595,9 +616,9 @@ theorem fromBlocksOne_injective : Function.Injective (fromBlocksOne R r m) :=
 
 variable {R r}
 
-/-- **The block-diagonal special orthogonal matrices are the stabilizer of the first `r` basis
-vectors**: a special orthogonal matrix of size `r + m` lies in the image of `SO(m)` exactly when
-it fixes the standard basis vectors `e₀, …, e_{r-1}`. -/
+/-- *The block-diagonal special orthogonal matrices are the stabilizer of the first {lean}`r` basis
+vectors*: a special orthogonal matrix of size $`r + m` lies in the image of $`\operatorname{SO}(m)`
+exactly when it fixes the standard basis vectors $`e_0, \ldots, e_{r-1}`. -/
 theorem mem_range_fromBlocksOne_iff {A : specialOrthogonalGroup (Fin (r + m)) R} :
     A ∈ (fromBlocksOne R r m).range ↔
       ∀ i : Fin r, A.val *ᵥ Pi.single (castAdd m i) 1 = Pi.single (castAdd m i) 1 :=

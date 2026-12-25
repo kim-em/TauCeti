@@ -15,70 +15,81 @@ import TauCeti.LinearAlgebra.Matrix.Nondegenerate
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.Projectivization.Action
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of a special unitary group on its isotropic points
 
-Let `σ` be an involution of a field `K`, let `Q` be an invertible `ε`-Hermitian matrix,
-`(Q ^ σ)ᵀ = ε • Q`, and write `B(x, y) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)` for its sesquilinear form. The
-special isometry group `Matrix.specialIsometryGroup Q σ` acts on the isotropic points
-`Matrix.isotropicPoints Q σ` of projective space; under the two trace hypotheses of
-`Matrix.isPretransitive_isotropicPoints` (`t ↦ t + ε σ(t)` is onto `{s | σ(s) = ε s}` and has a
+Let $`\sigma` be an involution of a field $`K`, let $`Q` be an invertible $`\varepsilon`-Hermitian
+matrix, $`(Q^{\sigma})^T = \varepsilon \cdot Q`, and write
+$`B(x, y) = (\sigma \circ x) \cdot_v (Q *_v y)` for its sesquilinear form. The special isometry
+group {forward_lean}`Matrix.specialIsometryGroup Q σ` acts on the isotropic points
+{forward_lean}`Matrix.isotropicPoints Q σ` of projective space; under the two trace hypotheses
+of {name}`Matrix.isPretransitive_isotropicPoints`
+($`t \mapsto t + \varepsilon \sigma(t)` is onto $`\{s \mid \sigma(s) = \varepsilon s\}` and has a
 nonzero kernel element), this action is transitive and has central kernel when nonempty. This file
-proves that it is **primitive** (`Matrix.isPreprimitive_isotropicPoints`). Through
-`MulAction.IsPreprimitive.isQuasiPreprimitive`, this supplies the quasiprimitivity input of
-Iwasawa's simplicity criterion `MulAction.IwasawaStructure.isSimpleGroup` for the projective
-special unitary groups.
+proves that it is *primitive* ({forward}`Matrix.isPreprimitive_isotropicPoints`). Through
+{name}`MulAction.IsPreprimitive.isQuasiPreprimitive`, this supplies the quasiprimitivity input of
+Iwasawa's simplicity criterion
+{name (scope := "Mathlib.GroupTheory.GroupAction.Iwasawa")}`MulAction.IwasawaStructure.isSimpleGroup`
+for the projective special unitary groups.
 
-The stabilizer in `SU(Q)` of an isotropic point `[u]` preserves orthogonality to `[u]`, so on the
-remaining isotropic points it has at most two orbits: those `[x] ≠ [u]` with `B(u, x) = 0` and
-those with `B(u, x) ≠ 0`. Unlike in the symplectic case, unitary transvections alone do not exhaust
-the second orbit: in Witt index one (for instance `SU_3(q)`), `u^⊥ / K ∙ u` is anisotropic, so the
-only unitary transvections fixing `u` are those along `u`, which cannot act transitively on the
-isotropic points outside `u^⊥`. Instead, the two stabilizer orbits come from two families of
-special isometries:
+The stabilizer in $`\operatorname{SU}(Q)` of an isotropic point $`[u]` preserves orthogonality to
+$`[u]`, so on the remaining isotropic points it has at most two orbits: those $`[x] \ne [u]` with
+$`B(u, x) = 0` and those with $`B(u, x) \ne 0`. Unlike in the symplectic case, unitary transvections
+alone do not exhaust the second orbit: in Witt index one (for instance $`\operatorname{SU}_3(q)`),
+$`u^{\perp} / K \cdot u` is anisotropic, so the only unitary transvections fixing $`u` are those
+along $`u`, which cannot act transitively on the isotropic points outside $`u^{\perp}`. Instead, the
+two stabilizer orbits come from two families of special isometries:
 
-* **Non-orthogonal orbit (`B(u, x) ≠ 0` and `B(u, y) ≠ 0`).** After normalizing `u` to `u'` with
-  `B(u', x) = 1` and rescaling `y` so that `B(u', y) = 1`, the Siegel transformation
-  `Matrix.siegelTransvection Q σ ε u' (y - x - c' • u') c'` with `c' = ε B(x, y)` lies in
-  `Q.specialIsometryGroup σ`, fixes `u`, and sends `x` to `y`; rescaling `u'` back to `u` via
-  `Matrix.siegelTransvection_smul_left` exhibits it as an admissible Siegel transformation along `u`
-  (`Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self_and_mulVec_eq`)
-  without using either trace hypothesis or nondegeneracy of `Q`.
-* **Orthogonal orbit (`B(u, x) = 0` and `B(u, y) = 0`, off `K ∙ u`).** When `B(y, x) ≠ 0`, a
-  unitary transvection along `c • y - x` fixes `u` (since `c • y - x ∈ u^⊥`) and sends `x` to
-  `c • y`; when `B(y, x) = 0`, two such steps pass through an isotropic vector `v + a • x ∈ u^⊥`
-  paired nontrivially with both `x` and `y`
-  (`Matrix.exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_zero` in
-  `TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Isometry/Elementary.lean`).
+* *Non-orthogonal orbit ($`B(u, x) \ne 0` and $`B(u, y) \ne 0`).* After normalizing $`u` to $`u'`
+  with $`B(u', x) = 1` and rescaling $`y` so that $`B(u', y) = 1`, the Siegel transformation
+  {forward_lean}`Matrix.siegelTransvection Q σ ε u' (y - x - c' • u') c'` with
+  $`c' = \varepsilon B(x, y)` lies in {forward_lean}`Matrix.specialIsometryGroup Q σ`, fixes $`u`,
+  and sends $`x` to $`y`; rescaling $`u'` back to $`u` via
+  {name}`Matrix.siegelTransvection_smul_left` exhibits it as an admissible Siegel transformation
+  along $`u`
+  ({forward}`Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self_and_mulVec_eq`)
+  without using either trace hypothesis or nondegeneracy of $`Q`.
+* *Orthogonal orbit ($`B(u, x) = 0` and $`B(u, y) = 0`, off $`K \cdot u`).* When $`B(y, x) \ne 0`, a
+  unitary transvection along $`c \cdot y - x` fixes $`u` (since $`c \cdot y - x \in u^{\perp}`) and
+  sends $`x` to $`c \cdot y`; when $`B(y, x) = 0`, two such steps pass through an isotropic vector
+  $`v + a \cdot x \in u^{\perp}` paired nontrivially with both $`x` and $`y`
+  ({name}`Matrix.exists_elementaryUnitaryGroup_mulVec_eq_self_and_mulVec_eq_smul_of_eq_zero` in
+  {module}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Elementary`).
 
-Together these give `Matrix.exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul`: the
-stabilizer of `u` connects `[x]` to `[y]` whenever both lie off `K ∙ u` and `B(u, x) = 0` holds
-for both or for neither. Any block containing two distinct isotropic points `[u] ≠ [x]` is
-therefore invariant under the stabilizer of each of its points, meets both orbits when both are
-nonempty (via an isotropic vector `v + c • u ∈ x^⊥ \ u^⊥` if `B(u, x) = 0`, or `[y]` / `[y + u]` if
-`B(u, x) ≠ 0`), and so equals the whole space of isotropic points. No rank or Witt-index hypothesis
-is needed.
+Together these give
+{forward}`Matrix.exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul`: the stabilizer
+of $`u` connects $`[x]` to $`[y]` whenever both lie off $`K \cdot u` and $`B(u, x) = 0` holds for
+both or for neither. Any block containing two distinct isotropic points $`[u] \ne [x]` is therefore
+invariant under the stabilizer of each of its points, meets both orbits when both are nonempty (via
+an isotropic vector $`v + c \cdot u \in x^{\perp} \setminus u^{\perp}` if $`B(u, x) = 0`, or $`[y]`
+/ $`[y + u]` if $`B(u, x) \ne 0`), and so equals the whole space of isotropic points. No rank or
+Witt-index hypothesis is needed.
 
 The block-closure argument is modeled on the symplectic case in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Primitive`.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Primitive`.
 
 ## Main results
 
-* `Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self_and_mulVec_eq`:
-  an admissible Siegel transformation along an isotropic `u` in `Q.specialIsometryGroup σ` fixes `u`
-  and sends an isotropic `x` to an isotropic `y` whenever `B(u, x) = B(u, y) ≠ 0`.
-* `Matrix.exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul`: the stabilizer of an
-  isotropic `u` sends an isotropic `x ∉ K ∙ u` to a nonzero multiple of an isotropic `y ∉ K ∙ u`
-  whenever `B(u, x) = 0 ↔ B(u, y) = 0`.
-* `Matrix.isPreprimitive_isotropicPoints`: `Q.specialIsometryGroup σ` acts primitively on
-  `Q.isotropicPoints σ`.
+* {forward}`Matrix.exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self_and_mulVec_eq`:
+  an admissible Siegel transformation along an isotropic $`u` in
+  {forward_lean}`Matrix.specialIsometryGroup Q σ` fixes
+  $`u` and sends an isotropic $`x` to an isotropic $`y` whenever $`B(u, x) = B(u, y) \ne 0`.
+* {forward}`Matrix.exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul`: the
+  stabilizer of an isotropic $`u` sends an isotropic $`x \notin K \cdot u` to a nonzero multiple of
+  an isotropic $`y \notin K \cdot u` whenever $`B(u, x) = 0 \leftrightarrow B(u, y) = 0`.
+* {forward}`Matrix.isPreprimitive_isotropicPoints`:
+  {forward_lean}`Matrix.specialIsometryGroup Q σ` acts primitively on
+  {forward_lean}`Matrix.isotropicPoints Q σ`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapters 10 and 11.
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapter 11.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapters 10 and 11.
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapter 11.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
 -/
 
 public section
@@ -93,11 +104,12 @@ variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K] {Q : Matrix n n K} 
 
 /-! ### Stabilizer orbits on isotropic vectors -/
 
-/-- **An admissible Siegel transformation joins two isotropic vectors at a given nonzero pairing
-with `u`.** Let `σ` be an involution and let `Q` be an `ε`-Hermitian matrix. If `u`, `x`, `y` are
-isotropic and `B(u, x) = B(u, y) ≠ 0`, then for some `w` orthogonal to `u` and some `c` with
-`c + ε σ(c) + ε B(w, w) = 0`, the Siegel transformation `S(u, w, c)` lies in
-`Q.specialIsometryGroup σ`, fixes `u`, and sends `x` to `y`. -/
+/-- *An admissible Siegel transformation joins two isotropic vectors at a given nonzero pairing with
+{lean}`u`.* Let {lean}`σ` be an involution and let {lean}`Q` be an {lean}`ε`-Hermitian matrix. If
+{lean}`u`, {lean}`x`, {lean}`y` are isotropic and $`B(u, x) = B(u, y) \ne 0`, then for some $`w`
+orthogonal to {lean}`u` and some $`c` with $`c + \varepsilon \sigma(c) + \varepsilon B(w, w) = 0`,
+the Siegel transformation $`S(u, w, c)` lies in {lean}`Q.specialIsometryGroup σ`, fixes {lean}`u`,
+and sends {lean}`x` to {lean}`y`. -/
 theorem exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self_and_mulVec_eq
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q)
     {u x y : n → K} (hu : (σ ∘ u) ⬝ᵥ (Q *ᵥ u) = 0)
@@ -158,12 +170,14 @@ theorem exists_mem_specialIsometryGroup_coe_eq_siegelTransvection_mulVec_eq_self
       sub_zero]
     abel
 
-/-- **The stabilizer of an isotropic vector `u` is projectively transitive on both orthogonality
-classes off `K ∙ u`.** Let `σ` be an involution, let `Q` be an invertible `ε`-Hermitian matrix, and
-suppose that the trace `t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s` and has a
-nonzero kernel element. If `u`, `x`, `y` are isotropic vectors with `x ∉ K ∙ u`, `y ∉ K ∙ u`, and
-`B(u, x) = 0 ↔ B(u, y) = 0`, then some element of `Q.specialIsometryGroup σ` fixes `u` and sends
-`x` to a nonzero scalar multiple of `y`. -/
+/-- *The stabilizer of an isotropic vector {lean}`u` is projectively transitive on both
+orthogonality classes off $`K \cdot u`.* Let {lean}`σ` be an involution, let {lean}`Q` be an
+invertible {lean}`ε`-Hermitian matrix, and suppose that the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+and has a nonzero kernel element. If {lean}`u`, {lean}`x`, {lean}`y` are isotropic vectors with
+$`x \notin K \cdot u`, $`y \notin K \cdot u`, and $`B(u, x) = 0 \leftrightarrow B(u, y) = 0`, then
+some element of {lean}`Q.specialIsometryGroup σ` fixes {lean}`u` and sends {lean}`x` to a nonzero
+scalar multiple of {lean}`y`. -/
 theorem exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul
     (hσ : Function.Involutive σ) (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)
@@ -193,12 +207,12 @@ theorem exists_mem_specialIsometryGroup_mulVec_eq_self_and_mulVec_eq_smul
 
 /-! ### Block closure and primitivity -/
 
-/-- Package a nonzero isotropic vector as an element of `Q.isotropicPoints σ`. -/
+/-- Package a nonzero isotropic vector as an element of {lean}`Q.isotropicPoints σ`. -/
 private def isotropicPointMk {v : n → K} (hv₀ : v ≠ 0) (hv : (σ ∘ v) ⬝ᵥ (Q *ᵥ v) = 0) :
     Q.isotropicPoints σ :=
   ⟨Projectivization.mk K v hv₀, (mk_mem_isotropicPoints_iff hv₀).mpr hv⟩
 
-/-- **A block contains each stabilizer orbit that it meets.** -/
+/-- *A block contains each stabilizer orbit that it meets.* -/
 private theorem isotropicPointMk_mem_of_isBlock (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)
@@ -226,8 +240,9 @@ private theorem isotropicPointMk_mem_of_isBlock (hσ : Function.Involutive σ)
   rw [hgy_pt, ← hgB]
   exact Set.smul_mem_smul_set hxB
 
-/-- **Non-orthogonal block closure.** If a block `B` contains two isotropic points `[u]` and `[x]`
-with `B(u, x) ≠ 0`, then `B` contains every isotropic point `[y]` off `K ∙ u`. -/
+/-- *Non-orthogonal block closure.* If a block {lean}`B` contains two isotropic points $`[u]` and
+$`[x]` with $`B(u, x) \ne 0`, then {lean}`B` contains every isotropic point $`[y]` off $`K \cdot u`.
+-/
 private theorem isotropicPointMk_mem_of_isBlock_of_ne_zero (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hε : ε * ε = 1) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0)
@@ -269,10 +284,11 @@ private theorem isotropicPointMk_mem_of_isBlock_of_ne_zero (hσ : Function.Invol
   exact isotropicPointMk_mem_of_isBlock hσ hQ hdet htr hadm hB hu₀ hu hs hy hs_span hy_span
     huB hsB (iff_of_true hsu huy)
 
-/-- **The special unitary group acts primitively on its isotropic points.** Let `σ` be an
-involution, let `Q` be an invertible `ε`-Hermitian matrix, and suppose that the trace
-`t ↦ t + ε σ(t)` is onto the elements `s` with `σ(s) = ε s` and has a nonzero kernel element.
-Then `Matrix.specialIsometryGroup Q σ` acts primitively on `Matrix.isotropicPoints Q σ`. -/
+/-- *The special unitary group acts primitively on its isotropic points.* Let {lean}`σ` be an
+involution, let {lean}`Q` be an invertible {lean}`ε`-Hermitian matrix, and suppose that the trace
+$`t \mapsto t + \varepsilon \sigma(t)` is onto the elements $`s` with $`\sigma(s) = \varepsilon s`
+and has a nonzero kernel element. Then {lean}`Matrix.specialIsometryGroup Q σ` acts primitively on
+{lean}`Matrix.isotropicPoints Q σ`. -/
 theorem isPreprimitive_isotropicPoints (hσ : Function.Involutive σ)
     (hQ : (Q.map σ)ᵀ = ε • Q) (hdet : Q.det ≠ 0)
     (htr : ∀ s, σ s = ε * s → ∃ t, t + ε * σ t = s) (hadm : ∃ d ≠ 0, d + ε * σ d = 0) :

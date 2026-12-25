@@ -8,35 +8,44 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Algebra.Group.Subgroup.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose lattice of a linear map
 
-For a linear map `L : ℝ^ι → ℝ^κ`, the **transpose lattice** `Lᵀ ℤ^κ ⊆ ℝ^ι`
-(`ContinuousLinearMap.transposeLattice`) is the subgroup of vectors `v` whose one-form `v ⬝ᵥ ·` is
-an integral combination `∑ᵢ nᵢ Lᵢ` of the components of `L`. When `L` is invertible, it is the
-lattice with basis the rows of the matrix of `L`.
+For a linear map $`L : \mathbb{R}^{\iota} \to \mathbb{R}^{\kappa}`, the *transpose lattice*
+$`L^T \mathbb{Z}^{\kappa} \subseteq \mathbb{R}^{\iota}`
+({forward}`ContinuousLinearMap.transposeLattice`) is the subgroup of vectors $`v` whose one-form
+$`v \cdot (\,\cdot\,)` is an integral combination $`\sum_i n_i L_i` of the components of $`L`. When
+$`L` is invertible, it is the lattice with basis the rows of the matrix of $`L`.
 
-This file shows that the lattice determines `L` up to a change of basis by `GL(ι, ℤ)`.
+This file shows that the lattice determines $`L` up to a change of basis by
+$`\operatorname{GL}(\iota, \mathbb{Z})`.
 
 ## Main results
 
-* `Matrix.exists_generalLinearGroup_mulVec_eq_of_mulVec_eq`: if `L' = M L` and `L = N L'` for
-  integer matrices `M`, `N` and `L` is onto, then `M` is an element of `GL(κ, ℤ)`.
-* `ContinuousLinearMap.transposeLattice_le_iff`: `L₁ᵀ ℤ^κ₁ ⊆ L₂ᵀ ℤ^κ₂` exactly when
-  `L₁ = N L₂` for an integer matrix `N`.
-* `ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq`: two linear
-  maps, the first injective, with the same transpose lattice differ by an element of `GL(ι, ℤ)`.
-* `ContinuousLinearMap.transposeLattice_toLin'_comp`: conversely, composing with an element of
-  `GL(κ, ℤ)` does not change the transpose lattice.
-* `ContinuousLinearMap.transposeLattice_comp_toLin'`: for mutually inverse matrices `A` and `B`,
-  `(L B)ᵀ ℤ^κ` is the preimage of `Lᵀ ℤ^κ` under `w ↦ w A`.
-* `ContinuousLinearMap.closure_range_proj_comp_le_iff`: for linear maps `L₁`, `L₂` to `ℝ^κ` and
-  `ℝ^κ'` on any space, the components of `L₁` lie in the subgroup spanned by those of `L₂` exactly
-  when `L₁ = N L₂` for an integer matrix `N`.
-* `ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_closure_range_proj_comp_eq`: two
-  linear maps to `ℝ^κ`, the first onto, whose components span the same subgroup of covectors differ
-  by an element of `GL(κ, ℤ)`.
+* {forward}`Matrix.exists_generalLinearGroup_mulVec_eq_of_mulVec_eq`: if $`L' = M L` and $`L = N L'`
+  for integer matrices $`M`, $`N` and $`L` is onto, then $`M` is an element of
+  $`\operatorname{GL}(\kappa, \mathbb{Z})`.
+* {forward}`ContinuousLinearMap.transposeLattice_le_iff`:
+  $`L_1^T \mathbb{Z}^{\kappa}_1 \subseteq L_2^T \mathbb{Z}^{\kappa}_2` exactly when $`L_1 = N L_2`
+  for an integer matrix $`N`.
+* {forward}`ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq`: two
+  linear maps, the first injective, with the same transpose lattice differ by an element of
+  $`\operatorname{GL}(\iota, \mathbb{Z})`.
+* {forward}`ContinuousLinearMap.transposeLattice_toLin'_comp`: conversely, composing with an element
+  of $`\operatorname{GL}(\kappa, \mathbb{Z})` does not change the transpose lattice.
+* {forward}`ContinuousLinearMap.transposeLattice_comp_toLin'`: for mutually inverse matrices $`A`
+  and $`B`, $`(L B)^T \mathbb{Z}^{\kappa}` is the preimage of $`L^T \mathbb{Z}^{\kappa}` under
+  $`w \mapsto w A`.
+* {forward}`ContinuousLinearMap.closure_range_proj_comp_le_iff`: for linear maps $`L_1`, $`L_2` to
+  $`\mathbb{R}^{\kappa}` and $`\mathbb{R}^{\kappa'}` on any space, the components of $`L_1` lie in
+  the subgroup spanned by those of $`L_2` exactly when $`L_1 = N L_2` for an integer matrix $`N`.
+* {forward}`ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_closure_range_proj_comp_eq`:
+  two linear maps to $`\mathbb{R}^{\kappa}`, the first onto, whose components span the same subgroup
+  of covectors differ by an element of $`\operatorname{GL}(\kappa, \mathbb{Z})`.
 -/
 
 public section
@@ -47,8 +56,9 @@ namespace Matrix
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **Mutually inverse integer changes of basis.** If `L' = M L` and `L = N L'` for integer
-matrices `M`, `N` and the map `L` is onto, then `N M = 1`, so `M` is an element of `GL(κ, ℤ)`. -/
+/-- *Mutually inverse integer changes of basis.* If $`L' = M L` and $`L = N L'` for integer matrices
+{lean}`M`, {lean}`N` and the map {lean}`L` is onto, then $`N M = 1`, so {lean}`M` is an element of
+$`\operatorname{GL}(\kappa, \mathbb{Z})`. -/
 theorem exists_generalLinearGroup_mulVec_eq_of_mulVec_eq {F : Type*}
     {L L' : F → κ → ℝ} (hL : Surjective L) {M N : Matrix κ κ ℤ}
     (hM : ∀ w, L' w = M.map (↑) *ᵥ L w) (hN : ∀ w, L w = N.map (↑) *ᵥ L' w) :
@@ -70,8 +80,10 @@ namespace ContinuousLinearMap
 
 variable {ι κ κ' : Type*} [Fintype ι] [Fintype κ] [Fintype κ']
 
-/-- The **transpose lattice** `Lᵀ ℤ^κ ⊆ ℝ^ι` of a linear map `L : ℝ^ι → ℝ^κ`: the vectors `v` whose
-one-form `v ⬝ᵥ ·` is an integral combination `∑ᵢ nᵢ Lᵢ` of the components of `L`. -/
+/-- The *transpose lattice* $`L^T \mathbb{Z}^{\kappa} \subseteq \mathbb{R}^{\iota}` of a linear map
+$`L : \mathbb{R}^{\iota} \to \mathbb{R}^{\kappa}`: the vectors $`v` whose one-form
+$`v \cdot (\,\cdot\,)` is an integral combination $`\sum_i n_i L_i` of the components of {lean}`L`.
+-/
 def transposeLattice (L : (ι → ℝ) →L[ℝ] (κ → ℝ)) : AddSubgroup (ι → ℝ) where
   carrier := {v | ∃ n : κ → ℤ, ∀ w, v ⬝ᵥ w = ∑ i, n i * L w i}
   add_mem' := by
@@ -82,14 +94,14 @@ def transposeLattice (L : (ι → ℝ) →L[ℝ] (κ → ℝ)) : AddSubgroup (ι
     rintro v ⟨n, hn⟩
     exact ⟨-n, fun w ↦ by simp [hn]⟩
 
-/-- A vector lies in `Lᵀ ℤ^κ` exactly when its one-form is an integral combination of the
-components of `L`. -/
+/-- A vector lies in $`L^T \mathbb{Z}^{\kappa}` exactly when its one-form is an integral combination
+of the components of {lean}`L`. -/
 @[simp]
 theorem mem_transposeLattice {L : (ι → ℝ) →L[ℝ] (κ → ℝ)} {v : ι → ℝ} :
     v ∈ L.transposeLattice ↔ ∃ n : κ → ℤ, ∀ w, v ⬝ᵥ w = ∑ i, n i * L w i :=
   Iff.rfl
 
-/-- `∑ᵢ nᵢ (N x)ᵢ = ∑ₖ (n N)ₖ xₖ` for an integer matrix `N`. -/
+/-- $`\sum_i n_i (N x)_i = \sum_k (n N)_k x_k` for an integer matrix {lean}`N`. -/
 private theorem sum_intCast_mul_map_intCast_mulVec (N : Matrix κ κ' ℤ) (n : κ → ℤ)
     (x : κ' → ℝ) :
     ∑ i, (n i : ℝ) * (N.map (↑) *ᵥ x) i = ∑ k, ((n ᵥ* N) k : ℝ) * x k := by
@@ -97,8 +109,8 @@ private theorem sum_intCast_mul_map_intCast_mulVec (N : Matrix κ κ' ℤ) (n : 
     Int.cast_mul, Matrix.map_apply, mul_assoc]
   exact Finset.sum_comm
 
-/-- **Comparing transpose lattices.** The lattice `L₁ᵀ ℤ^κ` lies in `L₂ᵀ ℤ^κ'` exactly when
-`L₁ = N L₂` for an integer matrix `N`. -/
+/-- *Comparing transpose lattices.* The lattice $`L_1^T \mathbb{Z}^{\kappa}` lies in
+$`L_2^T \mathbb{Z}^{\kappa'}` exactly when $`L_1 = N L_2` for an integer matrix $`N`. -/
 theorem transposeLattice_le_iff {L₁ : (ι → ℝ) →L[ℝ] (κ → ℝ)} {L₂ : (ι → ℝ) →L[ℝ] (κ' → ℝ)} :
     L₁.transposeLattice ≤ L₂.transposeLattice ↔
       ∃ N : Matrix κ κ' ℤ, ∀ w, L₁ w = N.map (↑) *ᵥ L₂ w := by
@@ -120,9 +132,10 @@ theorem transposeLattice_le_iff {L₁ : (ι → ℝ) →L[ℝ] (κ → ℝ)} {L�
     rintro ⟨N, hN⟩ v ⟨n, hn⟩
     exact ⟨n ᵥ* N, fun w ↦ by rw [hn, hN, sum_intCast_mul_map_intCast_mulVec]⟩
 
-/-- **Two bases of one lattice differ by an element of `GL(ι, ℤ)`.** If the injective linear map
-`L` and the linear map `L'` have the same transpose lattice `Lᵀ ℤ^ι = L'ᵀ ℤ^ι`, then `L' = M L`
-for an invertible integer matrix `M`. -/
+/-- *Two bases of one lattice differ by an element of $`\operatorname{GL}(\iota, \mathbb{Z})`.* If
+the injective linear map {lean}`L` and the linear map {lean}`L'` have the same transpose lattice
+$`L^T \mathbb{Z}^{\iota} = L'^T \mathbb{Z}^{\iota}`, then $`L' = M L` for an invertible integer
+matrix $`M`. -/
 theorem exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq [DecidableEq ι]
     {L L' : (ι → ℝ) →L[ℝ] (ι → ℝ)} (hL : Injective L)
     (h : L.transposeLattice = L'.transposeLattice) :
@@ -132,8 +145,9 @@ theorem exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq [DecidableEq 
   exact exists_generalLinearGroup_mulVec_eq_of_mulVec_eq
     (LinearMap.injective_iff_surjective (f := (L : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))).1 hL) hM hN
 
-/-- **Changing the basis by `GL(κ, ℤ)` preserves the transpose lattice.** For an invertible integer
-matrix `M`, the maps `M L` and `L` have the same transpose lattice. -/
+/-- *Changing the basis by $`\operatorname{GL}(\kappa, \mathbb{Z})` preserves the transpose
+lattice.* For an invertible integer matrix {lean}`M`, the maps $`M L` and {lean}`L` have the same
+transpose lattice. -/
 theorem transposeLattice_toLin'_comp [DecidableEq κ] (M : GL κ ℤ) (L : (ι → ℝ) →L[ℝ] (κ → ℝ)) :
     ((Matrix.toLin' ((M : Matrix κ κ ℤ).map (↑))).toContinuousLinearMap.comp L).transposeLattice =
       L.transposeLattice := by
@@ -148,8 +162,8 @@ theorem transposeLattice_toLin'_comp [DecidableEq κ] (M : GL κ ℤ) (L : (ι �
     ← hmap, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.map_one _ Int.cast_zero
     Int.cast_one, one_mulVec]
 
-/-- **Changing the basis by `GL(κ, ℤ)` preserves the transpose lattice**, stated with
-`Matrix.mulVecLin`, the simp normal form of `Matrix.toLin'`. -/
+/-- *Changing the basis by $`\operatorname{GL}(\kappa, \mathbb{Z})` preserves the transpose
+lattice*, stated with {name}`Matrix.mulVecLin`, the simp normal form of {name}`Matrix.toLin'`. -/
 @[simp]
 theorem transposeLattice_mulVecLin_comp [DecidableEq κ] (M : GL κ ℤ)
     (L : (ι → ℝ) →L[ℝ] (κ → ℝ)) :
@@ -157,9 +171,9 @@ theorem transposeLattice_mulVecLin_comp [DecidableEq κ] (M : GL κ ℤ)
       L.transposeLattice :=
   transposeLattice_toLin'_comp M L
 
-/-- **Transpose lattices under a linear change of coordinates.** For mutually inverse square
-matrices `A` and `B`, the transpose lattice of `L B` is the preimage of that of `L` under
-`w ↦ w A`, that is `(L B)ᵀ ℤ^κ = (Aᵀ)⁻¹ (Lᵀ ℤ^κ)`. -/
+/-- *Transpose lattices under a linear change of coordinates.* For mutually inverse square matrices
+{lean}`A` and {lean}`B`, the transpose lattice of $`L B` is the preimage of that of {lean}`L` under
+$`w \mapsto w A`, that is $`(L B)^T \mathbb{Z}^{\kappa} = (A^T)^{-1} (L^T \mathbb{Z}^{\kappa})`. -/
 theorem transposeLattice_comp_toLin' [DecidableEq ι] (L : (ι → ℝ) →L[ℝ] (κ → ℝ))
     {A B : Matrix ι ι ℝ} (hAB : A * B = 1) :
     (L.comp (Matrix.toLin' B).toContinuousLinearMap).transposeLattice =
@@ -175,9 +189,10 @@ theorem transposeLattice_comp_toLin' [DecidableEq ι] (L : (ι → ℝ) →L[ℝ
     rw [← h, ← dotProduct_mulVec, mulVec_mulVec, hAB, one_mulVec]
 
 omit [Fintype κ] in
-/-- **Comparing the subgroups spanned by the components.** For linear maps `L₁ : F → ℝ^κ` and
-`L₂ : F → ℝ^κ'`, the components `(L₁)ᵢ` lie in the subgroup of covectors spanned by the components
-`(L₂)ₖ` exactly when `L₁ = N L₂` for an integer matrix `N`. -/
+/-- *Comparing the subgroups spanned by the components.* For linear maps
+$`L_1 : F \to \mathbb{R}^{\kappa}` and $`L_2 : F \to \mathbb{R}^{\kappa'}`, the components
+$`(L_1)_i` lie in the subgroup of covectors spanned by the components $`(L_2)_k` exactly when
+$`L_1 = N L_2` for an integer matrix $`N`. -/
 theorem closure_range_proj_comp_le_iff {F : Type*} [TopologicalSpace F] [AddCommGroup F]
     [Module ℝ F] {L₁ : F →L[ℝ] (κ → ℝ)} {L₂ : F →L[ℝ] (κ' → ℝ)} :
     AddSubgroup.closure (Set.range fun i ↦ (proj i : (κ → ℝ) →L[ℝ] ℝ).comp L₁) ≤
@@ -196,9 +211,10 @@ theorem closure_range_proj_comp_le_iff {F : Type*} [TopologicalSpace F] [AddComm
     simp [hN, mulVec, dotProduct]
 
 omit [Fintype ι] in
-/-- **Two bases of one subgroup of covectors differ by an element of `GL(κ, ℤ)`.** If the linear
-maps `L, L' : F → ℝ^κ`, the first onto, have components spanning the same subgroup of covectors,
-then `L' = M L` for an invertible integer matrix `M`. -/
+/-- *Two bases of one subgroup of covectors differ by an element of
+$`\operatorname{GL}(\kappa, \mathbb{Z})`.* If the linear maps $`L, L' : F \to \mathbb{R}^{\kappa}`,
+the first onto, have components spanning the same subgroup of covectors, then $`L' = M L` for an
+invertible integer matrix $`M`. -/
 theorem exists_generalLinearGroup_mulVec_eq_of_closure_range_proj_comp_eq [DecidableEq κ]
     {F : Type*} [TopologicalSpace F] [AddCommGroup F] [Module ℝ F] {L L' : F →L[ℝ] (κ → ℝ)}
     (hL : Surjective L)

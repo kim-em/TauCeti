@@ -10,46 +10,53 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Interlacing
 import TauCeti.Analysis.Matrix.Eigenvalues.Order
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of a generalized Schur complement
 
-Let `M = [[A, B], [Bᴴ, D]]` be a positive-semidefinite block matrix over `ℝ` or `ℂ`, and let
-`S = D - Bᴴ G B` be a generalized Schur complement of `A`, formed with any generalized inverse
-`G` of `A` (any `G` with `A G A = A`). With the eigenvalues `λ₀ ≥ λ₁ ≥ ⋯` sorted decreasingly and
-repeated by multiplicity, the eigenvalues of `S` are squeezed between those of `M`:
+Let $`M = \begin{pmatrix} A & B \\ B^H & D \end{pmatrix}` be a positive-semidefinite block matrix
+over $`\mathbb{R}` or $`\mathbb{C}`, and let $`S = D - B^H G B` be a generalized Schur complement of
+$`A`, formed with any generalized inverse $`G` of $`A` (any $`G` with $`A G A = A`). With the
+eigenvalues $`\lambda_0 \ge \lambda_1 \ge \cdots` sorted decreasingly and repeated by multiplicity,
+the eigenvalues of $`S` are squeezed between those of $`M`:
 
-`λ_{i + rank A}(M) ≤ λᵢ(S) ≤ λᵢ(M)` for every `i < card n`,
+$`\lambda_{i + \operatorname{rank} A}(M) \le \lambda_i(S) \le \lambda_i(M)` for every
+$`i < \operatorname{card} n`,
 
-the left inequality whenever `i + rank A < card m + card n`. For a positive-definite `A` and
-`G = A⁻¹` the shift `rank A` is `card m`, and these are interlacing inequalities for the Schur
-complement `M / A` in the sense of Smith.
+the left inequality whenever
+$`i + \operatorname{rank} A < \operatorname{card} m + \operatorname{card} n`. For a
+positive-definite $`A` and $`G = A^{-1}` the shift $`\operatorname{rank} A` is
+$`\operatorname{card} m`, and these are interlacing inequalities for the Schur complement $`M / A`
+in the sense of Smith.
 
-Both bounds compare `M` with the padded matrix `Z = [[0, 0], [0, S]]`, whose sorted
-eigenvalues are those of `S` followed by zeros
-(`Matrix.PosSemidef.eigenvalues₀_fromBlocks_zero₁₁_zero₁₂_zero₂₁`). Since `S` is the shorted
-matrix of `M`, `Z ≤ M` in the Loewner order, which gives the upper bound. The difference
-`M - Z = [[A, B], [Bᴴ, Bᴴ G B]]` has rank `rank A` by Guttman's rank formula, so rank
-interlacing gives the lower bound.
+Both bounds compare $`M` with the padded matrix $`Z = [[0, 0], [0, S]]`, whose sorted eigenvalues
+are those of $`S` followed by zeros
+({name}`Matrix.PosSemidef.eigenvalues₀_fromBlocks_zero₁₁_zero₁₂_zero₂₁`). Since $`S` is the shorted
+matrix of $`M`, $`Z \le M` in the Loewner order, which gives the upper bound. The difference
+$`M - Z = \begin{pmatrix} A & B \\ B^H & B^H G B \end{pmatrix}` has rank $`\operatorname{rank} A` by
+Guttman's rank formula, so rank interlacing gives the lower bound.
 
-As elsewhere in the Schur-complement API, the results are first stated for any `U` with
-`A U = B` and the complement `D - Bᴴ U`; a generalized inverse `G` gives `U = G B`.
+As elsewhere in the Schur-complement API, the results are first stated for any $`U` with
+$`A U = B` and the complement $`D - B^H U`; a generalized inverse $`G` gives $`U = G B`.
 
 ## Main results
 
-* `Matrix.IsHermitian.eigenvalues₀_schur_le_of_mul_eq`,
-  `Matrix.PosSemidef.eigenvalues₀_schur_le`: `λᵢ(S) ≤ λⱼ(M)` for `j ≤ i`. With `U`, this needs
-  only a Hermitian `M` whose block `A` is positive semidefinite.
-* `Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_schur_of_mul_eq`,
-  `Matrix.PosSemidef.eigenvalues₀_le_eigenvalues₀_schur`: `λⱼ(M) ≤ λᵢ(S)` for
-  `i + rank A ≤ j`. With `U`, this needs only a Hermitian `M` whose complement `D - Bᴴ U` is
-  positive semidefinite.
+* {forward}`Matrix.IsHermitian.eigenvalues₀_schur_le_of_mul_eq`,
+  {forward}`Matrix.PosSemidef.eigenvalues₀_schur_le`: $`\lambda_i(S) \le \lambda_j(M)` for
+  $`j \le i`. With $`U`, this needs only a Hermitian $`M` whose block $`A` is positive semidefinite.
+* {forward}`Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_schur_of_mul_eq`,
+  {forward}`Matrix.PosSemidef.eigenvalues₀_le_eigenvalues₀_schur`: $`\lambda_j(M) \le \lambda_i(S)`
+  for $`i + \operatorname{rank} A \le j`. With $`U`, this needs only a Hermitian $`M` whose
+  complement $`D - B^H U` is positive semidefinite.
 
 ## References
 
-* R. L. Smith, *Some interlacing properties of the Schur complement of a Hermitian matrix*,
+* R. L. Smith, _Some interlacing properties of the Schur complement of a Hermitian matrix_,
   Linear Algebra Appl. 177 (1992), 137–144.
-* G. P. H. Styan, *Schur complements and linear statistical models*, in Proceedings of the First
+* G. P. H. Styan, _Schur complements and linear statistical models_, in Proceedings of the First
   International Tampere Seminar on Linear Statistical Models and their Applications (1983),
   University of Tampere (1985), 37–75.
 -/
@@ -63,10 +70,11 @@ namespace Matrix
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
   {A : Matrix m m 𝕜} {B : Matrix m n 𝕜} {D : Matrix n n 𝕜} {U : Matrix m n 𝕜}
 
-/-- **Upper bound for the eigenvalues of a generalized Schur complement.** If
-`M = [[A, B], [Bᴴ, D]]` is Hermitian, `A` is positive semidefinite and `A * U = B`, then each
-sorted eigenvalue of `D - Bᴴ * U` is at most the sorted eigenvalue of `M` of the same index:
-`λᵢ(D - Bᴴ U) ≤ λⱼ(M)` whenever `j ≤ i`. -/
+/-- *Upper bound for the eigenvalues of a generalized Schur complement.* If
+$`M = \begin{pmatrix} A & B \\ B^H & D \end{pmatrix}` is Hermitian, {lean}`A` is positive
+semidefinite and $`A \cdot U = B`, then each sorted eigenvalue of {lean}`D - Bᴴ * U` is at most the
+sorted eigenvalue of $`M` of the same index: $`\lambda_i(D - B^H U) \le \lambda_j(M)` whenever
+$`j \le i`. -/
 theorem IsHermitian.eigenvalues₀_schur_le_of_mul_eq (hM : (Matrix.fromBlocks A B Bᴴ D).IsHermitian)
     (hA : A.PosSemidef) (hU : A * U = B) (hS : (D - Bᴴ * U).IsHermitian)
     {i : Fin (Fintype.card n)} {j : Fin (Fintype.card (m ⊕ n))} (hji : (j : ℕ) ≤ i) :
@@ -85,10 +93,11 @@ theorem IsHermitian.eigenvalues₀_schur_le_of_mul_eq (hM : (Matrix.fromBlocks A
     _ ≤ hM.eigenvalues₀ k := hZ.eigenvalues₀_le_eigenvalues₀_of_le hZM k
     _ ≤ hM.eigenvalues₀ j := hM.eigenvalues₀_antitone (Fin.le_def.2 hji)
 
-/-- **Lower bound for the eigenvalues of a generalized Schur complement.** If
-`M = [[A, B], [Bᴴ, D]]` is Hermitian, `A * U = B` and `D - Bᴴ * U` is positive semidefinite,
-then the sorted eigenvalues of `D - Bᴴ * U` are bounded below by those of `M` shifted by
-`rank A`: `λⱼ(M) ≤ λᵢ(D - Bᴴ U)` whenever `i + rank A ≤ j`. -/
+/-- *Lower bound for the eigenvalues of a generalized Schur complement.* If
+$`M = \begin{pmatrix} A & B \\ B^H & D \end{pmatrix}` is Hermitian, $`A \cdot U = B` and
+{lean}`D - Bᴴ * U` is positive semidefinite, then the sorted eigenvalues of {lean}`D - Bᴴ * U` are
+bounded below by those of $`M` shifted by {lean}`rank A`: $`\lambda_j(M) \le \lambda_i(D - B^H U)`
+whenever {lean}`i + rank A ≤ j`. -/
 theorem IsHermitian.eigenvalues₀_le_eigenvalues₀_schur_of_mul_eq
     (hM : (Matrix.fromBlocks A B Bᴴ D).IsHermitian) (hU : A * U = B)
     (hS : (D - Bᴴ * U).PosSemidef)
@@ -112,9 +121,10 @@ theorem IsHermitian.eigenvalues₀_le_eigenvalues₀_schur_of_mul_eq
         rw [hS.eigenvalues₀_fromBlocks_zero₁₁_zero₁₂_zero₂₁ hZ k]
         simp [k]
 
-/-- **Upper bound for the eigenvalues of a generalized Schur complement.** If
-`M = [[A, B], [Bᴴ, D]]` is positive semidefinite and `G` is a generalized inverse of `A`, that
-is `A * G * A = A`, then `λᵢ(D - Bᴴ G B) ≤ λⱼ(M)` whenever `j ≤ i`. -/
+/-- *Upper bound for the eigenvalues of a generalized Schur complement.* If
+$`M = \begin{pmatrix} A & B \\ B^H & D \end{pmatrix}` is positive semidefinite and {lean}`G` is a
+generalized inverse of {lean}`A`, that is $`A \cdot G \cdot A = A`, then
+$`\lambda_i(D - B^H G B) \le \lambda_j(M)` whenever $`j \le i`. -/
 theorem PosSemidef.eigenvalues₀_schur_le {G : Matrix m m 𝕜}
     (hM : (fromBlocks A B Bᴴ D).PosSemidef) (hG : A * G * A = A)
     (hS : (D - Bᴴ * G * B).IsHermitian) {i : Fin (Fintype.card n)}
@@ -125,9 +135,10 @@ theorem PosSemidef.eigenvalues₀_schur_le {G : Matrix m m 𝕜}
   rw [hS.eigenvalues₀_congr (by rw [Matrix.mul_assoc]) hS']
   exact hM.isHermitian.eigenvalues₀_schur_le_of_mul_eq (by simpa using hM.toBlocks₁₁) hU hS' hji
 
-/-- **Lower bound for the eigenvalues of a generalized Schur complement.** If
-`M = [[A, B], [Bᴴ, D]]` is positive semidefinite and `G` is a generalized inverse of `A`, that
-is `A * G * A = A`, then `λⱼ(M) ≤ λᵢ(D - Bᴴ G B)` whenever `i + rank A ≤ j`. -/
+/-- *Lower bound for the eigenvalues of a generalized Schur complement.* If
+$`M = \begin{pmatrix} A & B \\ B^H & D \end{pmatrix}` is positive semidefinite and {lean}`G` is a
+generalized inverse of {lean}`A`, that is $`A \cdot G \cdot A = A`, then
+$`\lambda_j(M) \le \lambda_i(D - B^H G B)` whenever {lean}`i + rank A ≤ j`. -/
 theorem PosSemidef.eigenvalues₀_le_eigenvalues₀_schur {G : Matrix m m 𝕜}
     (hM : (fromBlocks A B Bᴴ D).PosSemidef) (hG : A * G * A = A)
     (hS : (D - Bᴴ * G * B).IsHermitian) {i : Fin (Fintype.card n)}

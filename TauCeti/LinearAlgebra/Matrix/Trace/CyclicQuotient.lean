@@ -10,35 +10,40 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Algebra.Algebra.CyclicQuotient
 import Mathlib.Algebra.CharP.Lemmas
 import TauCeti.Algebra.Algebra.PPowerCommutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix traces and the commutator submodule
 
 The trace of a finite square matrix whose entries form an additive commutative monoid with a
-commutative multiplication is invariant under exchanging the two factors of a product.  Hence the
-trace of a multiplicative `k`-linear map `f` to such matrices kills the commutator submodule
-`TauCeti.commutatorSubmodule` over the semiring `k`: an element `x` with `(f x).trace ≠ 0` does
-not lie in it.  When `k` is a ring, such an `x` therefore has nonzero class in the cyclic quotient
-`TauCeti.cyclicQuotient k A`, which is `A / [A, A]`.
+commutative multiplication is invariant under exchanging the two factors of a product. Hence the
+trace of a multiplicative $`k`-linear map $`f` to such matrices kills the commutator submodule
+{name}`TauCeti.commutatorSubmodule` over the semiring $`k`: an element $`x` with
+$`\operatorname{tr}(f(x)) \ne 0` does not lie in it. When $`k` is a ring, such an $`x` therefore has
+nonzero class in the cyclic quotient {name}`TauCeti.cyclicQuotient` of $`k` and $`A`, which is
+$`A / [A, A]`.
 
-For matrices over a commutative ring `R` the commutator submodule is exactly the kernel of the
-trace: the matrix units `E_ij` with `i ≠ j` and the differences `E_ii - E_jj` are commutators. In
-characteristic `p` this gives `tr (a ^ (p ^ m)) = (tr a) ^ (p ^ m)` (Webb, Lemma 9.3.1(iii)), as
-the `p ^ m`-th power map is additive modulo commutators.
+For matrices over a commutative ring $`R` the commutator submodule is exactly the kernel of the
+trace: the matrix units $`E_{ij}` with $`i \ne j` and the differences $`E_{ii} - E_{jj}` are
+commutators. In characteristic $`p` this gives $`tr (a^{p^m}) = (tr a)^{p^m}` (Webb, Lemma
+9.3.1(iii)), as the $`p^m`-th power map is additive modulo commutators.
 
 ## Main results
 
-* `TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule`: for a multiplicative `k`-linear map `f`
-  from `A` to square matrices with finitely many indices and entries in a commutative magma `R`
-  which is an additive `k`-module, the trace of `f x` vanishes for every `x` in the commutator
-  submodule over `k`.
-* `TauCeti.commutatorSubmodule_matrix_eq_ker_trace`: `[M_n(R), M_n(R)] = ker tr`.
-* `TauCeti.mem_commutatorSubmodule_matrix_iff`: `a ∈ [M_n(R), M_n(R)] ↔ tr a = 0`.
-* `TauCeti.trace_pow_char_pow`: `tr (a ^ (p ^ m)) = (tr a) ^ (p ^ m)` in characteristic `p`.
+* {forward}`TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule`: for a multiplicative $`k`-linear
+  map $`f` from $`A` to square matrices with finitely many indices and entries in a commutative
+  magma $`R` which is an additive $`k`-module, the trace of $`f(x)` vanishes for every $`x` in the
+  commutator submodule over $`k`.
+* {forward}`TauCeti.commutatorSubmodule_matrix_eq_ker_trace`: $`[M_n(R), M_n(R)] = \ker tr`.
+* {forward}`TauCeti.mem_commutatorSubmodule_matrix_iff`:
+  $`a \in [M_n(R), M_n(R)] \leftrightarrow tr a = 0`.
+* {forward}`TauCeti.trace_pow_char_pow`: $`tr (a^{p^m}) = (tr a)^{p^m}` in characteristic $`p`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Lemma 9.3.1.
 -/
 
@@ -46,10 +51,11 @@ public section
 
 namespace TauCeti
 
-/-- **The trace of a matrix representation kills commutators**: if `f` is a multiplicative
-`k`-linear map to square matrices with finitely many indices and entries in `R`, where `R` is an
-additive `k`-module with a commutative (not necessarily distributive or associative)
-multiplication, then the trace of `f x` vanishes for every `x` in the commutator submodule. -/
+/-- *The trace of a matrix representation kills commutators*: if {lean}`f` is a multiplicative
+{lean}`k`-linear map to square matrices with finitely many indices and entries in {lean}`R`, where
+{lean}`R` is an additive {lean}`k`-module with a commutative (not necessarily distributive or
+associative) multiplication, then the trace of {lean}`f x` vanishes for every {lean}`x` in the
+commutator submodule. -/
 theorem trace_map_eq_zero_of_mem_commutatorSubmodule {k A n R F : Type*} [Semiring k]
     [NonUnitalNonAssocRing A] [Module k A] [Fintype n] [AddCommMonoid R] [CommMagma R]
     [Module k R] [FunLike F A (Matrix n n R)] [MulHomClass F A (Matrix n n R)]
@@ -112,8 +118,8 @@ theorem mem_commutatorSubmodule_matrix_iff {a : Matrix n n R} :
 variable [DecidableEq n] (p : ℕ) [hp : Fact p.Prime] [CharP R p]
 
 include hp in
-/-- In characteristic `p`, the trace of the `p ^ m`-th power of a matrix is the `p ^ m`-th power of
-its trace (Webb, Lemma 9.3.1(iii)). -/
+/-- In characteristic {lean}`p`, the trace of the $`p^m`-th power of a matrix is the $`p^m`-th power
+of its trace (Webb, Lemma 9.3.1(iii)). -/
 theorem trace_pow_char_pow (a : Matrix n n R) (m : ℕ) :
     trace (a ^ p ^ m) = trace a ^ p ^ m := by
   classical

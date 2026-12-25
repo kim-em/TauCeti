@@ -8,24 +8,27 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A nonsingular principal submatrix of full rank
 
-A symmetric matrix `M` over a field has a nonsingular principal submatrix whose order is the rank
-of `M`: choose a set `Y` of indices whose rows form a basis of the row space. A vector `z` in the
-kernel of the principal submatrix on `Y`, extended by zero, is orthogonal to the rows indexed by
-`Y`, hence to every row; by symmetry, the combination `∑ y ∈ Y, z y • M y` of rows is then zero,
-and `z = 0` by the independence of these rows.
+A symmetric matrix $`M` over a field has a nonsingular principal submatrix whose order is the rank
+of $`M`: choose a set $`Y` of indices whose rows form a basis of the row space. A vector $`z` in the
+kernel of the principal submatrix on $`Y`, extended by zero, is orthogonal to the rows indexed by
+$`Y`, hence to every row; by symmetry, the combination $`\sum_{y \in Y} z(y) \cdot M(y)` of rows is
+then zero, and $`z = 0` by the independence of these rows.
 
-For instance, if `θ` is an eigenvalue of a real symmetric matrix `A` of multiplicity `k`, the
-principal submatrix of `θ I - A` on some `n - k` indices is nonsingular. For an adjacency matrix
-this produces the star sets of `θ`.
+For instance, if $`\theta` is an eigenvalue of a real symmetric matrix $`A` of multiplicity $`k`,
+the principal submatrix of $`\theta I - A` on some $`n - k` indices is nonsingular. For an adjacency
+matrix this produces the star sets of $`\theta`.
 
 ## Main results
 
-* `Matrix.IsSymm.exists_card_eq_rank_isUnit_det_submatrix`: a symmetric matrix over a field has a
-  principal submatrix of order its rank with unit determinant.
+* {forward}`Matrix.IsSymm.exists_card_eq_rank_isUnit_det_submatrix`: a symmetric matrix over a field
+  has a principal submatrix of order its rank with unit determinant.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace Matrix
 
 variable {K n : Type*} [Field K] [Finite n] [DecidableEq n]
 
-/-- A symmetric matrix `M` over a field has a nonsingular principal submatrix whose order is its
-rank: for some set `Y` of `rank M` indices, the principal submatrix of `M` on `Y` has unit
-determinant. -/
+/-- A symmetric matrix {lean}`M` over a field has a nonsingular principal submatrix whose order is
+its rank: for some set $`Y` of {lean}`rank M` indices, the principal submatrix of {lean}`M` on $`Y`
+has unit determinant. -/
 theorem IsSymm.exists_card_eq_rank_isUnit_det_submatrix {M : Matrix n n K} (hM : M.IsSymm) :
     ∃ Y : Finset n, #Y = M.rank ∧ IsUnit (M.submatrix ((↑) : Y → n) (↑)).det := by
   have := Fintype.ofFinite n

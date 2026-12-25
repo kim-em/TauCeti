@@ -11,27 +11,31 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential growth of the entry sums of powers of a matrix
 
-For a real square matrix `M`, the sums `∑ i, (M ^ n *ᵥ 1) i` of all entries of its powers grow
-exponentially at most like the spectral radius `ρ` of `M` viewed as a complex matrix: each row sum
-of `M ^ n` is bounded by the `L∞` operator norm of `M ^ n`, whose `n`-th roots tend to `ρ` by
-Gelfand's formula. If `M` is entrywise nonnegative, `ρ` is also the real spectral radius
-`spectralRadius ℝ M` (`Matrix.spectralRadius_real_eq_of_nonneg`), and the sums grow at least like
-`ρ`, by the Perron–Frobenius theorem: a nonzero nonnegative eigenvector `v` for `ρ` gives
-`ρ ^ n ∑ v ≤ (∑ v) ∑ i, (M ^ n *ᵥ 1) i`. So for a nonnegative matrix the upper exponential growth
-of these sums is exactly `log ρ`.
+For a real square matrix $`M`, the sums $`\sum_i (M^n \mathbf{1})_i` of all entries of its powers
+grow exponentially at most like the spectral radius $`\rho` of $`M` viewed as a complex matrix: each
+row sum of $`M^n` is bounded by the $`L^\infty` operator norm of $`M^n`, whose $`n`-th roots tend to
+$`\rho` by Gelfand's formula. If $`M` is entrywise nonnegative, $`\rho` is also the real spectral
+radius $`\operatorname{spectralRadius}(\mathbb{R}, M)`
+({name}`Matrix.spectralRadius_real_eq_of_nonneg`), and the sums grow at least like $`\rho`, by the
+Perron–Frobenius theorem: a nonzero nonnegative eigenvector $`v` for $`\rho` gives
+$`\rho^n \sum v \le \left(\sum v\right) \sum_i (M^n \mathbf{1})_i`. So for a nonnegative matrix the
+upper exponential growth of these sums is exactly $`\log \rho`.
 
 ## Main results
 
-* `Matrix.expGrowthSup_sum_pow_mulVec_le`: the entry sums of `M ^ n` grow at most like the
-  spectral radius of `M` viewed as a complex matrix.
-* `Matrix.log_le_expGrowthInf_sum_pow_mulVec`: for a nonnegative matrix they grow at least like
-  the spectral radius.
-* `Matrix.expGrowthSup_sum_pow_mulVec_eq`: for a nonnegative matrix their upper exponential growth
-  is `log (spectralRadius ℝ M)`.
+* {forward}`Matrix.expGrowthSup_sum_pow_mulVec_le`: the entry sums of $`M^n` grow at most like the
+  spectral radius of $`M` viewed as a complex matrix.
+* {forward}`Matrix.log_le_expGrowthInf_sum_pow_mulVec`: for a nonnegative matrix they grow at least
+  like the spectral radius.
+* {forward}`Matrix.expGrowthSup_sum_pow_mulVec_eq`: for a nonnegative matrix their upper exponential
+  growth is $`\log(\operatorname{spectralRadius}(\mathbb{R}, M))`.
 -/
 
 public section
@@ -43,8 +47,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The entry sums `∑ i, (M ^ k *ᵥ 1) i` of the powers of a real square matrix grow at most like
-the spectral radius of `M` viewed as a complex matrix. -/
+/-- The entry sums {lean}`fun k ↦ ∑ i, (M ^ k *ᵥ 1) i` of the powers of a real square matrix grow at
+most like the spectral radius of {lean}`M` viewed as a complex matrix. -/
 theorem expGrowthSup_sum_pow_mulVec_le (M : Matrix n n ℝ) :
     expGrowthSup (fun k ↦ ENNReal.ofReal (∑ i, (M ^ k *ᵥ 1) i)) ≤
       ENNReal.log (spectralRadius ℂ (M.map (↑) : Matrix n n ℂ)) := by
@@ -74,8 +78,8 @@ theorem expGrowthSup_sum_pow_mulVec_le (M : Matrix n n ℝ) :
         expGrowthSup_le_of_eventually_le (ENNReal.natCast_ne_top _) (Eventually.of_forall hbound)
     _ = _ := expGrowthSup_eq_log_of_tendsto_rpow (spectrum.gelfand_formula N)
 
-/-- The entry sums `∑ i, (M ^ k *ᵥ 1) i` of the powers of an entrywise nonnegative real square
-matrix grow at least like its spectral radius, by the Perron–Frobenius theorem. -/
+/-- The entry sums {lean}`fun k ↦ ∑ i, (M ^ k *ᵥ 1) i` of the powers of an entrywise nonnegative
+real square matrix grow at least like its spectral radius, by the Perron–Frobenius theorem. -/
 theorem log_le_expGrowthInf_sum_pow_mulVec {M : Matrix n n ℝ} (hM : ∀ i j, 0 ≤ M i j) :
     ENNReal.log (spectralRadius ℂ (M.map (↑) : Matrix n n ℂ)) ≤
       expGrowthInf (fun k ↦ ENNReal.ofReal (∑ i, (M ^ k *ᵥ 1) i)) := by
@@ -99,8 +103,10 @@ theorem log_le_expGrowthInf_sum_pow_mulVec {M : Matrix n n ℝ} (hM : ∀ i j, 0
   rw [← ENNReal.ofReal_pow hr]
   exact ENNReal.ofReal_le_ofReal (le_of_mul_le_mul_right (by linarith [hle k]) hD)
 
-/-- For an entrywise nonnegative real square matrix `M`, the entry sums `∑ i, (M ^ k *ᵥ 1) i` of
-its powers have upper exponential growth `log (spectralRadius ℝ M)`. -/
+/-- For an entrywise nonnegative real square matrix {lean}`M`, the entry sums
+{lean}`fun k ↦ ∑ i, (M ^ k *ᵥ 1) i` of its powers have upper exponential growth
+$`\log(\operatorname{spectralRadius}(\mathbb{R}, M))`.
+-/
 theorem expGrowthSup_sum_pow_mulVec_eq {M : Matrix n n ℝ} (hM : ∀ i j, 0 ≤ M i j) :
     expGrowthSup (fun k ↦ ENNReal.ofReal (∑ i, (M ^ k *ᵥ 1) i)) =
       ENNReal.log (spectralRadius ℝ M) := by

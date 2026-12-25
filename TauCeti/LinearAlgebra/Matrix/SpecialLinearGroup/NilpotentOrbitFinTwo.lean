@@ -12,34 +12,41 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The nilpotent conjugation orbits of `SL(2, ℝ)`
+# The nilpotent conjugation orbits of $`\operatorname{SL}(2, \mathbb{R})`
 
-A `2 × 2` matrix `Y` has trace zero and determinant zero exactly when it is nilpotent, and then its
-off-diagonal entries satisfy `Y₀₁ Y₁₀ = -Y₀₀²`, so they have opposite signs. Hence the punctured
-nilpotent cone `{Y | tr Y = 0, det Y = 0, Y ≠ 0}` of `2 × 2` matrices over a linearly ordered
-commutative ring such as `ℝ` is the disjoint union of the half with `Y₀₁ ≥ 0 ≥ Y₁₀` and the half
-with `Y₀₁ ≤ 0 ≤ Y₁₀` (`Matrix.setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union` and
-`Matrix.disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero`, in
-`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`).
+A $`2 \times 2` matrix $`Y` has trace zero and determinant zero exactly when it is nilpotent, and
+then its off-diagonal entries satisfy $`Y_{01} Y_{10} = -Y_{00}^2`, so they have opposite signs.
+Hence the punctured nilpotent cone $`\{Y \mid \operatorname{tr} Y = 0,\ \det Y = 0,\ Y \ne 0\}` of
+$`2 \times 2` matrices over a linearly ordered commutative ring such as $`\mathbb{R}` is the
+disjoint union of the half with $`Y_{01} \ge 0 \ge Y_{10}` and the half with
+$`Y_{01} \le 0 \le Y_{10}` ({name}`Matrix.setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union` and
+{name}`Matrix.disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero`, in
+{module}`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`).
 
-Conjugating `E = [[0, 1], [0, 0]]` (`Matrix.single 0 1 1`) by `g = [[a, b], [c, d]]` in
-`SL(2, R)`, over any commutative ring `R`, gives `g E g⁻¹ = [[-a c, a²], [-c², a c]]`. So over `ℝ`
-the conjugation orbit of `E` is the first half and the orbit of `-E` is the second half.
+Conjugating $`E = [[0, 1], [0, 0]]` ({lean}`Matrix.single 0 1 1`) by $`g = [[a, b], [c, d]]` in
+$`\operatorname{SL}(2, R)`, over any commutative ring $`R`, gives
+$`g E g^{-1} = [[-a c, a^2], [-c^2, a c]]`. So over $`\mathbb{R}` the conjugation orbit of $`E` is
+the first half and the orbit of $`-E` is the second half.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.coe_mul_single_mul_coe_inv`: `g E g⁻¹ = [[-a c, a²], [-c², a c]]` in
-  `SL(2, R)` over any commutative ring `R`.
-* `Matrix.SpecialLinearGroup.range_coe_mul_single_mul_coe_inv`: the conjugation orbit of `E` in
-  `SL(2, ℝ)` is the half of the punctured nilpotent cone with `Y₀₁ ≥ 0 ≥ Y₁₀`.
-* `Matrix.SpecialLinearGroup.range_coe_mul_neg_single_mul_coe_inv`: the conjugation orbit of `-E`
-  is the half with `Y₀₁ ≤ 0 ≤ Y₁₀`.
+* {forward}`Matrix.SpecialLinearGroup.coe_mul_single_mul_coe_inv`:
+  $`g E g^{-1} = [[-a c, a^2], [-c^2, a c]]` in $`\operatorname{SL}(2, R)` over any commutative ring
+  $`R`.
+* {forward}`Matrix.SpecialLinearGroup.range_coe_mul_single_mul_coe_inv`: the conjugation orbit of
+  $`E` in $`\operatorname{SL}(2, \mathbb{R})` is the half of the punctured nilpotent cone with
+  $`Y_{01} \ge 0 \ge Y_{10}`.
+* {forward}`Matrix.SpecialLinearGroup.range_coe_mul_neg_single_mul_coe_inv`: the conjugation orbit
+  of $`-E` is the half with $`Y_{01} \le 0 \le Y_{10}`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -51,8 +58,8 @@ namespace Matrix
 
 namespace SpecialLinearGroup
 
-/-- Conjugating `E = [[0, 1], [0, 0]]` by `g = [[a, b], [c, d]]` in `SL(2, R)`, over any
-commutative ring `R`, gives `[[-a c, a²], [-c², a c]]`. -/
+/-- Conjugating $`E = [[0, 1], [0, 0]]` by $`g = [[a, b], [c, d]]` in $`\operatorname{SL}(2, R)`,
+over any commutative ring {lean}`R`, gives $`[[-a c, a^2], [-c^2, a c]]`. -/
 theorem coe_mul_single_mul_coe_inv {R : Type*} [CommRing R] (g : SL(2, R)) :
     (g : Matrix (Fin 2) (Fin 2) R) * single 0 1 1 * ((g⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
       !![-(g 0 0 * g 1 0), g 0 0 ^ 2; -(g 1 0 ^ 2), g 0 0 * g 1 0] := by
@@ -60,8 +67,9 @@ theorem coe_mul_single_mul_coe_inv {R : Type*} [CommRing R] (g : SL(2, R)) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, single_apply] <;> ring
 
-/-- Every nonzero trace-zero matrix of determinant zero with `Y₀₁ ≥ 0 ≥ Y₁₀` is conjugate to
-`E = [[0, 1], [0, 0]]` in `SL(2, ℝ)`, written with the formula of `coe_mul_single_mul_coe_inv`. -/
+/-- Every nonzero trace-zero matrix of determinant zero with $`Y_{01} \ge 0 \ge Y_{10}` is conjugate
+to $`E = [[0, 1], [0, 0]]` in $`\operatorname{SL}(2, \mathbb{R})`, written with the formula of
+{name}`coe_mul_single_mul_coe_inv`. -/
 private theorem exists_eq_of_trace_eq_zero_of_det_eq_zero {Y : Matrix (Fin 2) (Fin 2) ℝ}
     (htr : Y.trace = 0) (hdet : Y.det = 0) (hne : Y ≠ 0) (hy : 0 ≤ Y 0 1) (hz : Y 1 0 ≤ 0) :
     ∃ g : SL(2, ℝ), !![-(g 0 0 * g 1 0), g 0 0 ^ 2; -(g 1 0 ^ 2), g 0 0 * g 1 0] = Y := by
@@ -93,8 +101,9 @@ private theorem exists_eq_of_trace_eq_zero_of_det_eq_zero {Y : Matrix (Fin 2) (F
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [hac, ha, hc, h11]
 
-/-- **The conjugation orbit of `E = [[0, 1], [0, 0]]` in `SL(2, ℝ)`** is one half of the punctured
-nilpotent cone: the nonzero trace-zero matrices of determinant zero with `Y₀₁ ≥ 0 ≥ Y₁₀`. -/
+/-- *The conjugation orbit of $`E = [[0, 1], [0, 0]]` in $`\operatorname{SL}(2, \mathbb{R})`* is one
+half of the punctured nilpotent cone: the nonzero trace-zero matrices of determinant zero with
+$`Y_{01} \ge 0 \ge Y_{10}`. -/
 theorem range_coe_mul_single_mul_coe_inv :
     Set.range (fun g : SL(2, ℝ) ↦ (g : Matrix (Fin 2) (Fin 2) ℝ) * single 0 1 1 *
         ((g⁻¹ : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ)) =
@@ -114,8 +123,8 @@ theorem range_coe_mul_single_mul_coe_inv :
   · rintro ⟨htr, hdet, hne, hy, hz⟩
     exact exists_eq_of_trace_eq_zero_of_det_eq_zero htr hdet hne hy hz
 
-/-- The conjugation orbit of `-E` in `SL(2, ℝ)` is the other half of the punctured nilpotent cone,
-the matrices with `Y₀₁ ≤ 0 ≤ Y₁₀`. -/
+/-- The conjugation orbit of $`-E` in $`\operatorname{SL}(2, \mathbb{R})` is the other half of the
+punctured nilpotent cone, the matrices with $`Y_{01} \le 0 \le Y_{10}`. -/
 theorem range_coe_mul_neg_single_mul_coe_inv :
     Set.range (fun g : SL(2, ℝ) ↦ (g : Matrix (Fin 2) (Fin 2) ℝ) * -single 0 1 1 *
         ((g⁻¹ : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ)) =

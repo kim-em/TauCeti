@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Elementary
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Weyl.Basic
 
+set_option doc.verso true
+
 /-! # Unit-parameter Weyl elements of the special linear group
 
 The three-transvection Weyl word exchanges two coordinate root subgroups. Its two
@@ -53,7 +55,7 @@ private theorem toGL_transvectionWeylUnit (hij : i ≠ j) (t : Rˣ) :
   simp only [transvectionWeylUnit, IndexedSteinbergGroup.w_def, map_mul,
     IndexedSteinbergGroup.toGL_x, toGL_transvection_eq_transvectionUnit]
 
-/-- The Weyl word has the block `[[0,t],[-t⁻¹,0]]` at its distinguished coordinates and is the
+/-- The Weyl word has the block $`[[0,t],[-t^{-1},0]]` at its distinguished coordinates and is the
 identity on all other coordinates. -/
 theorem coe_transvectionWeylUnit (hij : i ≠ j) (t : Rˣ) :
     ((transvectionWeylUnit hij t : SpecialLinearGroup n R) : Matrix n n R) =
@@ -65,7 +67,7 @@ theorem coe_transvectionWeylUnit (hij : i ≠ j) (t : Rˣ) :
   rw [toGL_transvectionWeylUnit]
   exact IndexedSteinbergGroup.coe_toGL_w hij t
 
-/-- Conjugation by the unit-parameter Weyl word exchanges the root and rescales by `-t⁻²`. -/
+/-- Conjugation by the unit-parameter Weyl word exchanges the root and rescales by $`-t^{-2}`. -/
 @[simp]
 theorem transvectionWeylUnit_mul_transvection_mul_inv (hij : i ≠ j) (t : Rˣ) (a : R) :
     transvectionWeylUnit hij t * transvection hij a * (transvectionWeylUnit hij t)⁻¹ =
@@ -91,7 +93,7 @@ theorem transvectionWeylUnit_mul_transvection_mul_inv (hij : i ≠ j) (t : Rˣ) 
       simp [v, hij, hij.symm, pow_two, mul_comm, mul_left_comm]
 
 /-- Conjugation by the unit-parameter Weyl word exchanges the opposite root and rescales
-by `-t²`. -/
+by $`-t^2`. -/
 @[simp]
 theorem transvectionWeylUnit_mul_transvection_symm_mul_inv (hij : i ≠ j) (t : Rˣ) (a : R) :
     transvectionWeylUnit hij t * transvection hij.symm a * (transvectionWeylUnit hij t)⁻¹ =

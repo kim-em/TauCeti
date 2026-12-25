@@ -7,25 +7,29 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix of a semilinear map
 
-Let `σ : R →+* R` be a ring endomorphism of a commutative ring, let `Φ : V → V` be a
-`σ`-semilinear map and let `e` be a finite basis of `V`. The matrix of `Φ` in `e` is
-`A = e.toMatrix (Φ ∘ e)` (Mathlib's `Basis.toMatrix`), whose `i`-th column holds the coordinates
-of `Φ (e i)`. Since `Φ` is only semilinear, applying `Φ` multiplies coordinates by `A` after
-applying `σ` to them, so the matrix of `Φ ^ n` is the `n`-fold Frobenius norm
-`A σ(A) ⋯ σⁿ⁻¹(A)` of `A` (Tau Ceti's `MonoidHom.twistedNorm`).
+Let $`\sigma` be a ring endomorphism of a commutative ring, let $`\Phi : V \to V` be a
+$`\sigma`-semilinear map and let $`e` be a finite basis of $`V`. The matrix of $`\Phi` in $`e` is
+$`A = \operatorname{toMatrix}_e(\Phi \circ e)` (Mathlib's
+{name (full := Module.Basis.toMatrix)}`Basis.toMatrix`), whose $`i`-th column holds the coordinates
+of $`\Phi(e(i))`. Since $`\Phi` is only semilinear, applying $`\Phi` multiplies coordinates by $`A`
+after applying $`\sigma` to them, so the matrix of $`\Phi^n` is the $`n`-fold Frobenius norm
+$`A \sigma(A) \cdots \sigma^{n-1}(A)` of $`A` (Tau Ceti's {name}`MonoidHom.twistedNorm`).
 
 ## Main results
 
-* `LinearMap.repr_apply_eq_sum_toMatrix`: the coordinates of `Φ y` are `A` applied to `σ` of the
-  coordinates of `y`.
-* `LinearMap.repr_iterate_eq_twistedNorm`: the columns of the `n`-fold Frobenius norm of `A` are
-  the coordinates of `Φ ^ n (e i)`.
-* `LinearMap.twistedNorm_toMatrix_eq_diagonal`: if `Φ ^ r` is diagonal on `e`, the `r`-fold
-  Frobenius norm of `A` is the corresponding diagonal matrix.
+* {forward}`LinearMap.repr_apply_eq_sum_toMatrix`: the coordinates of $`\Phi y` are $`A` applied to
+  $`\sigma` of the coordinates of $`y`.
+* {forward}`LinearMap.repr_iterate_eq_twistedNorm`: the columns of the $`n`-fold Frobenius norm of
+  $`A` are the coordinates of $`\Phi^n(e(i))`.
+* {forward}`LinearMap.twistedNorm_toMatrix_eq_diagonal`: if $`\Phi^r` is diagonal on $`e`, the
+  $`r`-fold Frobenius norm of $`A` is the corresponding diagonal matrix.
 -/
 
 public section
@@ -37,16 +41,16 @@ namespace LinearMap
 variable {R V ι : Type*} [CommRing R] [AddCommGroup V] [Module R V] {σ : R →+* R} [Fintype ι]
   {Φ : V →ₛₗ[σ] V} {e : Basis ι R V}
 
-/-- The coordinates of `Φ y` in the basis `e` are the matrix `e.toMatrix (Φ ∘ e)` of `Φ` applied
-to `σ` of the coordinates of `y`. -/
+/-- The coordinates of {lean}`Φ y` in the basis {lean}`e` are the matrix {lean}`e.toMatrix (Φ ∘ e)`
+of {lean}`Φ` applied to {lean}`σ` of the coordinates of {lean}`y`. -/
 theorem repr_apply_eq_sum_toMatrix (y : V) (j : ι) :
     e.repr (Φ y) j = ∑ k, e.toMatrix (Φ ∘ e) j k * σ (e.repr y k) := by
   conv_lhs => rw [← e.sum_repr y]
   simp only [map_sum, map_smulₛₗ, sum_apply, smul_apply, smul_eq_mul,
     RingHom.id_apply, Basis.toMatrix_apply, Function.comp_apply, mul_comm]
 
-/-- The columns of the `n`-fold Frobenius norm `A σ(A) ⋯ σⁿ⁻¹(A)` of the matrix
-`A = e.toMatrix (Φ ∘ e)` of `Φ` are the coordinates of `Φ ^ n (e i)`. -/
+/-- The columns of the {lean}`n`-fold Frobenius norm $`A \sigma(A) \cdots \sigma^{n-1}(A)` of the
+matrix $`A` = {lean}`e.toMatrix (Φ ∘ e)` of {lean}`Φ` are the coordinates of {lean}`Φ^[n] (e i)`. -/
 theorem repr_iterate_eq_twistedNorm [DecidableEq ι] (n : ℕ) (i j : ι) :
     e.repr (Φ^[n] (e i)) j =
       MonoidHom.twistedNorm (σ.mapMatrix : Matrix ι ι R →+* Matrix ι ι R).toMonoidHom n
@@ -58,9 +62,9 @@ theorem repr_iterate_eq_twistedNorm [DecidableEq ι] (n : ℕ) (i j : ι) :
       Matrix.mul_apply]
     simp [ih]
 
-/-- If `Φ ^ r` is diagonal on the basis `e` with entries `d i`, then the `r`-fold Frobenius norm
-`A σ(A) ⋯ σʳ⁻¹(A)` of the matrix `A = e.toMatrix (Φ ∘ e)` of `Φ` is the diagonal matrix of the
-`d i`. -/
+/-- If $`\Phi^r` is diagonal on the basis {lean}`e` with entries $`d(i)`, then the {lean}`r`-fold
+Frobenius norm $`A \sigma(A) \cdots \sigma^{r-1}(A)` of the matrix $`A` = {lean}`e.toMatrix (Φ ∘ e)`
+of {lean}`Φ` is the diagonal matrix of the $`d(i)`. -/
 theorem twistedNorm_toMatrix_eq_diagonal [DecidableEq ι] {r : ℕ} {d : ι → R}
     (he : ∀ i, Φ^[r] (e i) = d i • e i) :
     MonoidHom.twistedNorm (σ.mapMatrix : Matrix ι ι R →+* Matrix ι ι R).toMonoidHom r

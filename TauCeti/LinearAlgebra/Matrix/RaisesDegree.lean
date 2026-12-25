@@ -14,53 +14,58 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.NoncommRing
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices raising a degree and recovery of ordered unipotent coordinates
 
-Give the index set `η` of a square matrix an integer degree `deg : η → ℤ`. A matrix `X`
-*raises the degree by at least `d`*, `Matrix.RaisesDegree deg d X`, when every nonzero entry
-`X r s` has `deg s + d ≤ deg r`. These conditions form a multiplicative filtration of the matrix
-ring: degrees add under multiplication.
+Give the index set $`\eta` of a square matrix an integer degree $`\deg : \eta \to \mathbb{Z}`. A
+matrix $`X` _raises the degree by at least $`d`_, {forward}`Matrix.RaisesDegree` $`\deg` $`d` $`X`,
+when every nonzero entry $`X(r, s)` has $`\deg s + d \le \deg r`. These conditions form a
+multiplicative filtration of the matrix ring: degrees add under multiplication.
 
-The main result is a uniqueness theorem for ordered products of one-parameter families of the
-shape `x i t = 1 + t • X i + (higher-degree terms)`, the shape of a root subgroup of a Chevalley
-group written in a weight basis. Suppose the basis indices carry weights `wt : η → G`, that each
-`X i` shifts weights by exactly `α i`, that the weights `α i` occurring in a list `l` are distinct
-and of positive degree for an additive `degree : G →+ ℤ`, and that `c • X i = 0` forces `c = 0`.
-Then the ordered product `∏_{i ∈ l} x i (u i)` determines every parameter `u i`
-(`TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`). The proof compares the two products modulo the
-matrices raising the degree by more than the smallest degree at which the parameters differ;
-at that degree the product is the sum of its linear terms `u i • X i`, which are independent
-because they shift weights differently. No commutator formula is used.
+The main result is a uniqueness theorem for ordered products of one-parameter families of the shape
+$`x(i, t) = 1 + t \cdot X(i) + (\text{higher-degree terms})`, the shape of a root subgroup of a
+Chevalley group written in a weight basis. Suppose the basis indices carry weights
+$`wt : \eta \to G`, that each $`X(i)` shifts weights by exactly $`\alpha i`, that the weights
+$`\alpha i` occurring in a list $`l` are distinct and of positive degree for an additive
+homomorphism $`\operatorname{degree} : G \to \mathbb{Z}`, and that $`c \cdot X i = 0` forces
+$`c = 0`. Then the ordered product $`\prod_{i \in l} x(i, u(i))` determines every parameter $`u(i)`
+({forward}`TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`). The proof compares the two products
+modulo the matrices raising the degree by more than the smallest degree at which the parameters
+differ; at that degree the product is the sum of its linear terms $`u i \cdot X i`, which are
+independent because they shift weights differently. No commutator formula is used.
 
 ## Main declarations
 
-* `Matrix.RaisesDegree`: the degree-raising condition, with its closure properties.
-* `Matrix.RaisesDegree.mul`: degrees add under multiplication.
-* `Matrix.RaisesDegree.inv`: the inverse of a matrix raising the degree by at least `0` raises it
-  by at least `0`.
-* `Matrix.RaisesDegree.isNilpotent`, `Matrix.RaisesDegree.trace_eq_zero`: a matrix raising the
-  degree by a positive amount is nilpotent and has trace zero.
-* `Matrix.RaisesDegree.isUnit_one_add_of_sub_one`: adding the identity to a matrix that differs
-  from the identity by a strictly degree-raising matrix gives a unit when `2` is a unit.
-* `Matrix.RaisesDegree.eq_zero_of_lt`: a matrix raising the degree by more than
-  `2 * ∑ i, |deg i|` is zero.
-* `Matrix.exists_conjTranspose_mul_mul_one_add_mul_eq`: if `a + star a = 1` and `T` raises the
-  degree by at least `1` with `Tᴴ * B = B * T`, some `n` with `n - 1` raising the degree by at
-  least `1` has `nᴴ * (B * (1 + T)) * n = B`.
-* `Matrix.RaisesDegree.of_shift`: a matrix shifting weights by `a` raises their degree by
-  `degree a`.
-* `Matrix.RaisesDegree.submatrix`: the condition is preserved under reindexing.
-* `TauCeti.Matrix.raisesDegree_list_prod_sub`: the leading-degree congruence for an ordered product.
-* `TauCeti.Matrix.parameters_mem_of_list_prod_mem`: integral recovery inside a subalgebra.
-* `TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`: an ordered product of graded unipotent
-  families determines its parameters.
+* {forward}`Matrix.RaisesDegree`: the degree-raising condition, with its closure properties.
+* {forward}`Matrix.RaisesDegree.mul`: degrees add under multiplication.
+* {forward}`Matrix.RaisesDegree.inv`: the inverse of a matrix raising the degree by at least $`0`
+  raises it by at least $`0`.
+* {forward}`Matrix.RaisesDegree.isNilpotent`, {forward}`Matrix.RaisesDegree.trace_eq_zero`: a matrix
+  raising the degree by a positive amount is nilpotent and has trace zero.
+* {forward}`Matrix.RaisesDegree.isUnit_one_add_of_sub_one`: adding the identity to a matrix that
+  differs from the identity by a strictly degree-raising matrix gives a unit when $`2` is a unit.
+* {forward}`Matrix.RaisesDegree.eq_zero_of_lt`: a matrix raising the degree by more than
+  $`2 \cdot \sum_{i} \lvert \deg(i) \rvert` is zero.
+* {forward}`Matrix.exists_conjTranspose_mul_mul_one_add_mul_eq`: if {forward_lean}`a + star a = 1`
+  and $`T` raises the degree by at least $`1` with $`T^{\mathsf{H}} B = B T`, some $`n` with
+  $`n - 1` raising the degree by at least $`1` has $`n^{\mathsf{H}} (B (1 + T)) n = B`.
+* {forward}`Matrix.RaisesDegree.of_shift`: a matrix shifting weights by $`a` raises their degree by
+  $`\operatorname{degree}(a)`.
+* {forward}`Matrix.RaisesDegree.submatrix`: the condition is preserved under reindexing.
+* {forward}`TauCeti.Matrix.raisesDegree_list_prod_sub`: the leading-degree congruence for an ordered
+  product.
+* {forward}`TauCeti.Matrix.parameters_mem_of_list_prod_mem`: integral recovery inside a subalgebra.
+* {forward}`TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`: an ordered product of graded
+  unipotent families determines its parameters.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.3.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.3.3.
 -/
 
 public section
@@ -73,12 +78,12 @@ section Zero
 
 variable [Zero A] {X : Matrix η η A}
 
-/-- A square matrix **raises the degree `deg` by at least `d`** when each of its nonzero entries
-`X r s` satisfies `deg s + d ≤ deg r`. -/
+/-- A square matrix *raises the degree {lean}`deg` by at least {lean}`d`* when each of its nonzero
+entries $`X(r, s)` satisfies $`\deg s + d \le \deg r`. -/
 def RaisesDegree (deg : η → ℤ) (d : ℤ) (X : Matrix η η A) : Prop :=
   ∀ r s, X r s ≠ 0 → deg s + d ≤ deg r
 
-/-- Unfolding `Matrix.RaisesDegree` into its entrywise condition. -/
+/-- Unfolding {name}`Matrix.RaisesDegree` into its entrywise condition. -/
 theorem raisesDegree_iff : RaisesDegree deg d X ↔ ∀ r s, X r s ≠ 0 → deg s + d ≤ deg r :=
   Iff.rfl
 
@@ -87,8 +92,8 @@ theorem RaisesDegree.apply_eq_zero (hX : RaisesDegree deg d X) {r s : η}
     (hrs : deg r < deg s + d) : X r s = 0 :=
   not_not.mp fun hne ↦ (hX r s hne).not_gt hrs
 
-/-- Vanishing at column-minus-row grade gaps smaller than `d` implies that the matrix
-raises the negated grading by at least `d`. -/
+/-- Vanishing at column-minus-row grade gaps smaller than {lean}`d` implies that the matrix
+raises the negated grading by at least {lean}`d`. -/
 theorem raisesDegree_neg_of_apply_eq_zero {μ : η → ℤ}
     (hX : ∀ r s, μ s - μ r < d → X r s = 0) :
     RaisesDegree (fun i ↦ -μ i) d X := by
@@ -108,27 +113,27 @@ theorem raisesDegree_one [One A] [DecidableEq η] (hd : d ≤ 0) :
   obtain rfl : r = s := by_contra fun hrs ↦ h (one_apply_ne hrs)
   omega
 
-/-- Raising the degree by at least `d` implies raising it by at least any `d' ≤ d`. -/
+/-- Raising the degree by at least {lean}`d` implies raising it by at least any $`d' \le d`. -/
 theorem RaisesDegree.mono (hX : RaisesDegree deg d X) (hd : d' ≤ d) : RaisesDegree deg d' X :=
   fun r s h ↦ (add_le_add_right hd _).trans (hX r s h)
 
-/-- A matrix shifting weights `wt : η → G` by exactly `a` raises the degree `degree ∘ wt` by
-`degree a`. -/
+/-- A matrix shifting weights $`wt : \eta \to G` by exactly {lean}`a` raises the degree
+{lean}`degree ∘ wt` by {lean}`degree a`. -/
 theorem RaisesDegree.of_shift {G : Type*} [AddCommGroup G] {wt : η → G} (degree : G →+ ℤ)
     {a : G} (hX : ∀ r s, X r s ≠ 0 → wt r = wt s + a) :
     RaisesDegree (degree ∘ wt) (degree a) X := by
   intro r s h
   simp [hX r s h]
 
-/-- Reindexing preserves the degree condition: if `X` raises `deg` by at least `d`, then
-`X.submatrix f f` raises `deg ∘ f` by at least `d`. -/
+/-- Reindexing preserves the degree condition: if {lean}`X` raises {lean}`deg` by at least
+{lean}`d`, then {lean}`X.submatrix f f` raises $`\deg \circ f` by at least {lean}`d`. -/
 theorem RaisesDegree.submatrix (hX : RaisesDegree deg d X) {η' : Type*} (f : η' → η) :
     RaisesDegree (deg ∘ f) d (X.submatrix f f) :=
   fun r s hrs ↦ hX (f r) (f s) hrs
 
 end Zero
 
-/-- Matrices raising the degree by at least `d` are closed under addition. -/
+/-- Matrices raising the degree by at least {lean}`d` are closed under addition. -/
 theorem RaisesDegree.add [AddZeroClass A] {X Y : Matrix η η A} (hX : RaisesDegree deg d X)
     (hY : RaisesDegree deg d Y) : RaisesDegree deg d (X + Y) := by
   intro r s h
@@ -136,12 +141,12 @@ theorem RaisesDegree.add [AddZeroClass A] {X Y : Matrix η η A} (hX : RaisesDeg
   · exact hY r s fun hY0 ↦ h (by simp [hXrs, hY0])
   · exact hX r s hXrs
 
-/-- Matrices raising the degree by at least `d` are closed under negation. -/
+/-- Matrices raising the degree by at least {lean}`d` are closed under negation. -/
 theorem RaisesDegree.neg [NegZeroClass A] {X : Matrix η η A} (hX : RaisesDegree deg d X) :
     RaisesDegree deg d (-X) :=
   fun r s h ↦ hX r s fun h0 ↦ h (by simp [h0])
 
-/-- Matrices raising the degree by at least `d` are closed under subtraction. -/
+/-- Matrices raising the degree by at least {lean}`d` are closed under subtraction. -/
 theorem RaisesDegree.sub [SubNegZeroMonoid A] {X Y : Matrix η η A} (hX : RaisesDegree deg d X)
     (hY : RaisesDegree deg d Y) : RaisesDegree deg d (X - Y) := by
   intro r s h
@@ -149,8 +154,8 @@ theorem RaisesDegree.sub [SubNegZeroMonoid A] {X Y : Matrix η η A} (hX : Raise
   · exact hY r s fun hY0 ↦ h (by simp [hXrs, hY0])
   · exact hX r s hXrs
 
-/-- If `X` raises the degree `deg` by at least `d`, then its conjugate transpose `Xᴴ` raises the
-opposite degree `-deg` by at least `d`. -/
+/-- If {lean}`X` raises the degree {lean}`deg` by at least {lean}`d`, then its conjugate transpose
+{lean}`Xᴴ` raises the opposite degree $`-\deg` by at least {lean}`d`. -/
 theorem RaisesDegree.conjTranspose [AddMonoid A] [StarAddMonoid A] {X : Matrix η η A}
     (hX : RaisesDegree deg d X) : RaisesDegree (-deg) d Xᴴ := by
   intro r s h
@@ -158,18 +163,19 @@ theorem RaisesDegree.conjTranspose [AddMonoid A] [StarAddMonoid A] {X : Matrix �
   simp only [Pi.neg_apply]
   omega
 
-/-- A matrix differing from the identity by a matrix that raises the degree by at least `0`
-raises the degree by at least `0` itself. -/
+/-- A matrix differing from the identity by a matrix that raises the degree by at least $`0`
+raises the degree by at least $`0` itself. -/
 theorem RaisesDegree.of_sub_one [AddGroupWithOne A] [DecidableEq η] {Y : Matrix η η A}
     (hY : RaisesDegree deg 0 (Y - 1)) : RaisesDegree deg 0 Y := by
   simpa using hY.add (raisesDegree_one deg le_rfl)
 
-/-- Matrices raising the degree by at least `d` are closed under left scalar multiplication. -/
+/-- Matrices raising the degree by at least {lean}`d` are closed under left scalar multiplication.
+-/
 theorem RaisesDegree.smul [MulZeroClass A] {X : Matrix η η A} (hX : RaisesDegree deg d X) (c : A) :
     RaisesDegree deg d (c • X) :=
   fun r s h ↦ hX r s fun h0 ↦ h (by simp [h0])
 
-/-- Matrices raising the degree by at least `d` are closed under finite sums. -/
+/-- Matrices raising the degree by at least {lean}`d` are closed under finite sums. -/
 theorem RaisesDegree.sum [AddCommMonoid A] {ι : Type*} {s : Finset ι} {X : ι → Matrix η η A}
     (hX : ∀ i ∈ s, RaisesDegree deg d (X i)) : RaisesDegree deg d (∑ i ∈ s, X i) := by
   intro r t h
@@ -177,7 +183,7 @@ theorem RaisesDegree.sum [AddCommMonoid A] {ι : Type*} {s : Finset ι} {X : ι 
   obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   exact hX i hi r t hne
 
-/-- **Degrees add under multiplication.** -/
+/-- *Degrees add under multiplication.* -/
 theorem RaisesDegree.mul [NonUnitalNonAssocSemiring A] [Fintype η] {X Y : Matrix η η A}
     (hX : RaisesDegree deg d X) (hY : RaisesDegree deg d' Y) :
     RaisesDegree deg (d + d') (X * Y) := by
@@ -188,15 +194,15 @@ theorem RaisesDegree.mul [NonUnitalNonAssocSemiring A] [Fintype η] {X Y : Matri
   have hs := hY t s (right_ne_zero_of_mul hne)
   omega
 
-/-- Raising the degree by at least `max d d'` is raising it by at least `d` and by at least
-`d'`. -/
+/-- Raising the degree by at least {lean}`max d d'` is raising it by at least {lean}`d` and by at
+least {lean}`d'`. -/
 theorem raisesDegree_max_iff [Zero A] {X : Matrix η η A} :
     RaisesDegree deg (max d d') X ↔ RaisesDegree deg d X ∧ RaisesDegree deg d' X := by
   simp only [raisesDegree_iff, ← forall_and]
   refine forall₃_congr fun r s _ ↦ ?_
   omega
 
-/-- Matrices differing from the identity by a matrix raising the degree by at least `d ≥ 0` are
+/-- Matrices differing from the identity by a matrix raising the degree by at least $`d \ge 0` are
 closed under multiplication. -/
 theorem RaisesDegree.mul_sub_one [Ring A] [Fintype η] [DecidableEq η] {X Y : Matrix η η A}
     (hX : RaisesDegree deg d (X - 1)) (hY : RaisesDegree deg d (Y - 1)) (hd : 0 ≤ d) :
@@ -205,7 +211,7 @@ theorem RaisesDegree.mul_sub_one [Ring A] [Fintype η] [DecidableEq η] {X Y : M
   rw [h]
   exact (((hX.mul hY).mono (by omega)).add hX).add hY
 
-/-- A matrix raises the degree by at least `0` exactly when it is block triangular for the
+/-- A matrix raises the degree by at least $`0` exactly when it is block triangular for the
 blocks of equal degree, ordered by decreasing degree. -/
 theorem raisesDegree_zero_iff_blockTriangular [Zero A] {X : Matrix η η A} :
     RaisesDegree deg 0 X ↔ X.BlockTriangular (OrderDual.toDual ∘ deg) := by
@@ -214,7 +220,7 @@ theorem raisesDegree_zero_iff_blockTriangular [Zero A] {X : Matrix η η A} :
   exact ⟨fun h i j hij ↦ by_contra fun hne ↦ (h i j hne).not_gt hij,
     fun h i j hne ↦ le_of_not_gt fun hlt ↦ hne (h hlt)⟩
 
-/-- The inverse of a matrix raising the degree by at least `0` raises it by at least `0`. -/
+/-- The inverse of a matrix raising the degree by at least $`0` raises it by at least $`0`. -/
 theorem RaisesDegree.inv [CommRing A] [Fintype η] [DecidableEq η] {X : Matrix η η A}
     (hX : RaisesDegree deg 0 X) : RaisesDegree deg 0 X⁻¹ := by
   rw [raisesDegree_zero_iff_blockTriangular] at hX ⊢
@@ -247,14 +253,14 @@ theorem RaisesDegree.isNilpotent [Semiring A] [Fintype η] [DecidableEq η] {X :
   isNilpotent_of_apply_eq_zero_of_le (b := OrderDual.toDual ∘ deg) fun i j hij ↦
     hX.apply_eq_zero (lt_of_le_of_lt (OrderDual.toDual_le_toDual.mp hij) (by omega))
 
-/-- If `X - 1` strictly raises the degree and `2` is a unit, then `1 + X` is a unit. -/
+/-- If $`X - 1` strictly raises the degree and $`2` is a unit, then $`1 + X` is a unit. -/
 theorem RaisesDegree.isUnit_one_add_of_sub_one [Ring A] [Fintype η] [DecidableEq η]
     {X : Matrix η η A} (hX : RaisesDegree deg d (X - 1)) (hd : 0 < d)
     (h2 : IsUnit (2 : Matrix η η A)) : IsUnit (1 + X) := by
   have h := (hX.isNilpotent hd).isUnit_add_left_of_commute h2 (Commute.ofNat_right _ 2)
   rwa [← one_add_one_eq_two, add_assoc, add_sub_cancel] at h
 
-/-- A matrix raising the degree by more than `2 * ∑ i, |deg i|` vanishes: no pair of indices
+/-- A matrix raising the degree by more than {lean}`2 * ∑ i, |deg i|` vanishes: no pair of indices
 is that far apart in degree. -/
 theorem RaisesDegree.eq_zero_of_lt [Zero A] [Fintype η] {X : Matrix η η A}
     (hd : 2 * ∑ i, |deg i| < d) (hX : RaisesDegree deg d X) : X = 0 := by
@@ -269,10 +275,10 @@ theorem RaisesDegree.eq_zero_of_lt [Zero A] [Fintype η] {X : Matrix η η A}
   have := neg_abs_le (deg s)
   omega
 
-/-- **Removing a self-adjoint error of positive degree.** Let `a + star a = 1` and let `T` raise
-the degree by at least `1` and be self-adjoint for `B`: `Tᴴ * B = B * T`. Then some `n` with
-`n - 1` raising the degree by at least `1` carries `B * (1 + T)` to `B`. This iterative removal
-of the error follows a suggestion of the Tau Ceti contributor `witeg4`. -/
+/-- *Removing a self-adjoint error of positive degree.* Let {lean}`a + star a = 1` and let {lean}`T`
+raise the degree by at least $`1` and be self-adjoint for {lean}`B`: {lean}`Tᴴ * B = B * T`. Then
+some $`n` with $`n - 1` raising the degree by at least $`1` carries $`B \cdot (1 + T)` to {lean}`B`.
+This iterative removal of the error follows a suggestion of the Tau Ceti contributor witeg4. -/
 theorem exists_conjTranspose_mul_mul_one_add_mul_eq [CommRing A] [StarRing A] [Fintype η]
     [DecidableEq η] {a : A} (ha : a + star a = 1) {B T : Matrix η η A}
     (hT : RaisesDegree deg 1 T) (hTB : Tᴴ * B = B * T) :
@@ -344,7 +350,7 @@ variable (hx : ∀ i ∈ l, ∀ t, RaisesDegree (degree ∘ wt) (degree (α i) +
 include hX hx
 
 omit [Fintype η] in
-/-- Each factor differs from the identity by a matrix raising the degree by `degree (α i)`. -/
+/-- Each factor differs from the identity by a matrix raising the degree by {lean}`degree (α i)`. -/
 private theorem raisesDegree_sub_one {i : ι} (hi : i ∈ l) (t : A) :
     RaisesDegree (degree ∘ wt) (degree (α i)) (x i t - 1) := by
   have h : x i t - 1 = (x i t - 1 - t • X i) + t • X i := by abel
@@ -374,7 +380,7 @@ private theorem raisesDegree_list_prod_sub_one (u : ι → A) :
     exact ((hj.mul hP0).mono (by omega)).add hP
 
 omit [Fintype η] [DecidableEq η] hpos hx in
-/-- The linear terms of degree `n` raise the degree by `n`. -/
+/-- The linear terms of degree {lean}`n` raise the degree by {lean}`n`. -/
 private theorem raisesDegree_sum_linear (n : ℤ) (u : ι → A) :
     RaisesDegree (degree ∘ wt) n
       (((l.filter fun i ↦ degree (α i) = n).map fun i ↦ u i • X i).sum) := by
@@ -390,9 +396,9 @@ private theorem raisesDegree_sum_linear (n : ℤ) (u : ι → A) :
       exact hXj.add (ih hX.2)
     · exact ih hX.2
 
-/-- **The key congruence.** Modulo matrices raising the degree by more than `n`, an ordered product
-is the ordered product of its factors of degree less than `n`, plus the linear terms of its factors
-of degree exactly `n`. -/
+/-- *The key congruence.* Modulo matrices raising the degree by more than {lean}`n`, an ordered
+product is the ordered product of its factors of degree less than {lean}`n`, plus the linear terms
+of its factors of degree exactly {lean}`n`. -/
 theorem raisesDegree_list_prod_sub (n : ℤ) (u : ι → A) :
     RaisesDegree (degree ∘ wt) (n + 1)
       ((l.map fun i ↦ x i (u i)).prod -
@@ -527,13 +533,13 @@ end CoordinateRecovery
 variable [Fintype η] [DecidableEq η] [Ring A]
 variable {ι G : Type*} [AddCommGroup G]
 
-/-- **An ordered product of graded unipotent families determines its parameters.**
+/-- *An ordered product of graded unipotent families determines its parameters.*
 
-Let the basis indices carry weights `wt : η → G`, let `X i` shift weights by exactly `α i`, and
-let `x i t` agree with `1 + t • X i` up to a matrix raising the degree by more than
-`degree (α i)`. If the weights `α i` along the list `l` are distinct and of positive degree, and
-`c • X i = 0` only for `c = 0`, then two ordered products `∏_{i ∈ l} x i (u i)` agree exactly when
-the parameters agree along `l`. -/
+Let the basis indices carry weights $`wt : \eta \to G`, let $`X(i)` shift weights by exactly
+$`\alpha i`, and let $`x(i, t)` agree with $`1 + t \cdot X i` up to a matrix raising the degree by
+more than $`\operatorname{degree}(\alpha(i))`. If the weights $`\alpha i` along the list {lean}`l`
+are distinct and of positive degree, and $`c \cdot X i = 0` only for $`c = 0`, then two ordered
+products $`\prod_{i \in l} x(i, u(i))` agree exactly when the parameters agree along {lean}`l`. -/
 theorem list_prod_map_inj_of_raisesDegree (wt : η → G) (degree : G →+ ℤ) (α : ι → G)
     (x : ι → A → Matrix η η A) (X : ι → Matrix η η A) {l : List ι}
     (hl : (l.map α).Nodup) (hpos : ∀ i ∈ l, 0 < degree (α i))

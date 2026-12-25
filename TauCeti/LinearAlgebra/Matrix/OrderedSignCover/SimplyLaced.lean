@@ -7,24 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered sign cover of a simply laced lattice
 
-For a symmetric simply laced Gram matrix `B` (`Matrix.IsSimplyLaced`), such as the Cartan matrix
-of a simply laced Dynkin diagram, the off-diagonal entries are `0` or `-1`, the negative of the
-number of bonds. The canonical section `a ↦ (a, 1)` of the ordered sign cover `Matrix.SignCover B`
-is a homomorphism exactly when every strictly lower entry of `B` is even
-(`Matrix.forall_canonicalSection_signFactorSet_mul_iff`), so here exactly when the diagram has no
-bonds.
+For a symmetric simply laced Gram matrix $`B` ({name}`Matrix.IsSimplyLaced`), such as the Cartan
+matrix of a simply laced Dynkin diagram, the off-diagonal entries are $`0` or $`-1`, the negative of
+the number of bonds. The canonical section $`a \mapsto (a, 1)` of the ordered sign cover
+{name}`Matrix.SignCover` of $`B` is a homomorphism exactly when every strictly lower entry of $`B`
+is even ({name}`Matrix.forall_canonicalSection_signFactorSet_mul_iff`), so here exactly when the
+diagram has no bonds.
 
-This is kept apart from `TauCeti.LinearAlgebra.Matrix.OrderedSignCover` so that the general cover
-does not import the theory of Cartan matrices.
+This is kept apart from {module}`TauCeti.LinearAlgebra.Matrix.OrderedSignCover` so that the general
+cover does not import the theory of Cartan matrices.
 
 ## Main results
 
-* `Matrix.forall_canonicalSection_signFactorSet_mul_iff_of_isSimplyLaced`: for a symmetric simply
-  laced `B`, the section `a ↦ (a, 1)` is a homomorphism exactly when `B` is diagonal.
+* {forward}`Matrix.forall_canonicalSection_signFactorSet_mul_iff_of_isSimplyLaced`: for a symmetric
+  simply laced $`B`, the section $`a \mapsto (a, 1)` is a homomorphism exactly when $`B` is
+  diagonal.
 -/
 
 public section
@@ -37,10 +41,10 @@ variable {I : Type*} [Fintype I] [LinearOrder I] (B : Matrix I I ℤ)
 
 attribute [local instance] trivialMulDistribMulAction
 
-/-- **For a simply laced Gram matrix, the canonical section of the ordered sign cover is a
-homomorphism exactly when the diagram has no bonds.** Here `B` is symmetric and simply laced, with
-off-diagonal entries `0` or `-1`, the negative of the number of bonds, as for the Cartan matrix of a
-simply laced Dynkin diagram. -/
+/-- *For a simply laced Gram matrix, the canonical section of the ordered sign cover is a
+homomorphism exactly when the diagram has no bonds.* Here {lean}`B` is symmetric and simply laced,
+with off-diagonal entries $`0` or $`-1`, the negative of the number of bonds, as for the Cartan
+matrix of a simply laced Dynkin diagram. -/
 theorem forall_canonicalSection_signFactorSet_mul_iff_of_isSimplyLaced (hB : B.IsSymm)
     (hsl : B.IsSimplyLaced) :
     (∀ a b : Multiplicative (I → ℤ), (signFactorSet B).canonicalSection (a * b) =

@@ -13,21 +13,23 @@ import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.FromBlocks
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.Block
 
+set_option doc.verso true
+
 /-!
 # Cayley's Pfaffian identity
 
-For a matrix with `Aᵀ = -A` and zero diagonal over a commutative ring, the square of its
+For a matrix with $`A^T = -A` and zero diagonal over a commutative ring, the square of its
 Pfaffian is its determinant. Thus its Pfaffian is a unit if and only if its determinant is a unit.
 Over a reduced ring they also vanish simultaneously.
 
-The proof uses congruence to turn the block diagonal matrix with blocks `A` and `-A` into an
+The proof uses congruence to turn the block diagonal matrix with blocks $`A` and $`-A` into an
 off-diagonal block matrix. This gives the identity for a generic alternating matrix over an
 integer polynomial ring, where the powers of two introduced by congruence can be cancelled.
 Specializing the indeterminates gives the identity over every commutative ring.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, Theorem 4,
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, Theorem 4,
   for Cayley’s identity relating the determinant to the square of the Pfaffian.
 -/
 
@@ -113,8 +115,8 @@ private theorem pfaffian_sq_fin {R : Type*} [CommRing R] (m : ℕ) (A : Matrix (
   have hres := congrArg φ hgen
   rwa [map_pow, ← pfaffian_map, hAmap, RingHom.map_det, RingHom.mapMatrix_apply, hAmap] at hres
 
-/-- **Cayley's theorem.** For an alternating matrix `A` (`Aᵀ = -A` with zero diagonal) over any
-commutative ring, `A.pfaffian ^ 2 = A.det`. -/
+/-- *Cayley's theorem.* For an alternating matrix {lean}`A` ($`A^T = -A` with zero diagonal) over
+any commutative ring, {lean}`A.pfaffian ^ 2 = A.det`. -/
 theorem pfaffian_sq (A : Matrix α α R) (hAs : Aᵀ = -A) (hAd : ∀ i, A i i = 0) :
     A.pfaffian ^ 2 = A.det := by
   let e := Fintype.orderIsoFinOfCardEq α rfl

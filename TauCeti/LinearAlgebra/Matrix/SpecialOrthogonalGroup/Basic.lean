@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Action
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise maps of special orthogonal matrices
@@ -15,19 +18,20 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 A ring homomorphism maps a special orthogonal matrix entrywise to a special orthogonal matrix.
 This expresses the functoriality of special orthogonal groups under coefficient-ring maps and
 supports their base-change constructions. The construction is modelled on Mathlib's
-`Matrix.SpecialLinearGroup.map`.
+{name}`Matrix.SpecialLinearGroup.map`.
 
 Over an index type with at most one element the special orthogonal group is trivial, as is
-Mathlib's special linear group (`Matrix.SpecialLinearGroup.subsingleton_of_subsingleton`).
+Mathlib's special linear group ({name}`Matrix.SpecialLinearGroup.subsingleton_of_subsingleton`).
 
 ## Main declarations
 
-* `Matrix.SpecialOrthogonalGroup.map`: entrywise mapping of special orthogonal matrices.
-* `Matrix.SpecialOrthogonalGroup.submatrix_equiv_mem_iff`: simultaneous reindexing preserves
-  special orthogonality.
-* `Matrix.SpecialOrthogonalGroup.mem_stabilizer_iff_mulVec_eq_self`: membership in the stabilizer
-  of a vector under the natural action of `SO(n)`.
-* `Matrix.SpecialOrthogonalGroup.subsingleton_of_subsingleton`: `SO(n)` is trivial for `n ≤ 1`.
+* {forward}`Matrix.SpecialOrthogonalGroup.map`: entrywise mapping of special orthogonal matrices.
+* {forward}`Matrix.SpecialOrthogonalGroup.submatrix_equiv_mem_iff`: simultaneous reindexing
+  preserves special orthogonality.
+* {forward}`Matrix.SpecialOrthogonalGroup.mem_stabilizer_iff_mulVec_eq_self`: membership in the
+  stabilizer of a vector under the natural action of $`\operatorname{SO}(n)`.
+* {forward}`Matrix.SpecialOrthogonalGroup.subsingleton_of_subsingleton`: $`\operatorname{SO}(n)` is
+  trivial for $`n \le 1`.
 -/
 
 public section
@@ -39,13 +43,13 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 attribute [local instance] starRingOfComm
 
-/-- An element of `SO(n)` fixes a vector exactly when its matrix does. -/
+/-- An element of $`\operatorname{SO}(n)` fixes a vector exactly when its matrix does. -/
 theorem mem_stabilizer_iff_mulVec_eq_self {v : n → R} {g : specialOrthogonalGroup n R} :
     g ∈ MulAction.stabilizer (specialOrthogonalGroup n R) v ↔ (g : Matrix n n R) *ᵥ v = v := by
   rw [MulAction.mem_stabilizer_iff, Submonoid.smul_def, smul_eq_mulVec]
 
 /-- Reindexing both axes along the same equivalence preserves and reflects membership in
-`Matrix.specialOrthogonalGroup`. -/
+{name}`Matrix.specialOrthogonalGroup`. -/
 @[simp]
 theorem submatrix_equiv_mem_iff {m : Type*} [Fintype m] [DecidableEq m]
     {A : Matrix n n R} (e : m ≃ n) :

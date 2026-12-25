@@ -8,49 +8,62 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Int.Order.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted derivations from lower-triangular `2 × 2` matrices
+# Twisted derivations from lower-triangular $`2 \times 2` matrices
 
-For an `R`-algebra `A` and an algebra endomorphism `σ : A →ₐ[R] A`, lower-triangular `2 × 2`
-matrices of the form `!![a, 0; d a, σ a]` multiply as
+For an $`R`-algebra $`A` and an algebra endomorphism $`\sigma` of $`A`, lower-triangular
+$`2 \times 2` matrices of the form $`\begin{pmatrix} a & 0 \\ d(a) & \sigma(a) \end{pmatrix}`
+multiply as
 
-`!![a, 0; d a, σ a] * !![b, 0; d b, σ b] = !![a * b, 0; d a * b + σ a * d b, σ (a * b)]`.
+$`\begin{pmatrix} a & 0 \\ d(a) & \sigma(a) \end{pmatrix} \begin{pmatrix} b & 0 \\ d(b) & \sigma(b) \end{pmatrix} = \begin{pmatrix} a b & 0 \\ d(a) b + \sigma(a) d(b) & \sigma(a b) \end{pmatrix}`.
 
-Multiplicativity of `a ↦ !![a, 0; d a, σ a]` is therefore equivalent to the `σ`-twisted Leibniz
-rule `d (a * b) = d a * b + σ a * d b`. Consequently, to extend a generator assignment
-`δ : V →ₗ[R] A` along `g : V →ₗ[R] A` to a `σ`-twisted derivation of a presented algebra `A`, one
-forms `TauCeti.triangularDerivationMap g σ δ : V →ₗ[R] Matrix (Fin 2) (Fin 2) A`, lifts it to an
-algebra homomorphism `Φ : A →ₐ[R] Matrix (Fin 2) (Fin 2) A` by the algebra's universal property,
-and extracts the lower-left `(1, 0)` entry via `TauCeti.triangularDerivation Φ`.
+Multiplicativity of $`a \mapsto \begin{pmatrix} a & 0 \\ d(a) & \sigma(a) \end{pmatrix}` is
+therefore equivalent to the $`\sigma`-twisted Leibniz rule
+$`d(a \cdot b) = d(a) \cdot b + \sigma(a) \cdot d(b)`. Consequently, to extend a generator
+assignment $`\delta` (an $`R`-linear map from $`V` to $`A`) along an $`R`-linear map $`g` from
+$`V` to $`A` to a $`\sigma`-twisted derivation of a presented algebra $`A`, one forms the
+$`R`-linear map {forward}`TauCeti.triangularDerivationMap` of $`g`, $`\sigma` and $`\delta`, from
+$`V` to the $`2 \times 2` matrices over $`A`, lifts it to an algebra homomorphism $`\Phi` from
+$`A` to the $`2 \times 2` matrices over $`A` by the algebra's universal property, and extracts the
+lower-left $`(1, 0)` entry via the map {forward}`TauCeti.triangularDerivation` applied to $`\Phi`.
 
-When the generator images obey `ℤˣ`-signed commutation relations compatible with `σ`,
-`TauCeti.triangularDerivationMap_mul_eq_smul_mul` shows that the resulting matrices obey the same
-commutation relation. Once `Φ` is known to be lower-triangular with diagonal `(x, σ x)` on an
-algebra generating set `s` (`Algebra.adjoin R s = ⊤`), `TauCeti.triangularDerivation_mul` deduces
-that shape on all of `A` by `Algebra.adjoin_induction` and yields the `σ`-twisted Leibniz rule.
+When the generator images obey $`\mathbb{Z}^x`-signed commutation relations compatible with
+$`\sigma`, {forward}`TauCeti.triangularDerivationMap_mul_eq_smul_mul` shows that the resulting
+matrices obey the same commutation relation. Once $`\Phi` is known to be lower-triangular with
+diagonal $`(x, \sigma x)` on an algebra generating set $`s` (its {name}`Algebra.adjoin` over $`R`
+is $`\top`), {forward}`TauCeti.triangularDerivation_mul` deduces that shape on all of $`A` by
+{name}`Algebra.adjoin_induction` and yields the $`\sigma`-twisted Leibniz rule.
 
-Compared to `TauCeti.SigmaDerivation.ofMatrix` (`TauCeti.Algebra.OreExtension.Triangular`), which
-packages the upper-right entry of a matrix representation as an Ore-extension `SigmaDerivation`
-once its diagonal entries are already known on all of `A`, this module stays below Ore-extension
-and signed-algebra theory and supplies both the generator-level matrix map (with signed commutation)
-and the generating-set criterion for the twisted Leibniz rule.
+Compared to
+{name (scope := "TauCeti.Algebra.OreExtension.Triangular")}`TauCeti.SigmaDerivation.ofMatrix`
+({module -checked}`TauCeti.Algebra.OreExtension.Triangular`), which packages the upper-right entry
+of a matrix representation as an Ore-extension
+{name (scope := "TauCeti.Algebra.OreExtension.Triangular")}`TauCeti.SigmaDerivation` once its
+diagonal entries are already known on all of $`A`, this module stays below Ore-extension and
+signed-algebra theory and supplies both the generator-level matrix map (with signed commutation) and
+the generating-set criterion for the twisted Leibniz rule.
 
 ## Main definitions
 
-* `TauCeti.triangularDerivationMap`: the lower-triangular `2 × 2` matrix map
-  `x ↦ !![g x, 0; δ x, σ (g x)]`.
-* `TauCeti.triangularDerivation`: the lower-left `(1, 0)` entry of an algebra homomorphism
-  `A →ₐ[R] Matrix (Fin 2) (Fin 2) A`.
+* {forward}`TauCeti.triangularDerivationMap`: the lower-triangular $`2 \times 2` matrix map
+  $`x \mapsto \begin{pmatrix} g(x) & 0 \\ \delta(x) & \sigma(g(x)) \end{pmatrix}`.
+* {forward}`TauCeti.triangularDerivation`: the lower-left $`(1, 0)` entry of an algebra homomorphism
+  from $`A` to the $`2 \times 2` matrices over $`A`.
 
 ## Main results
 
-* `TauCeti.triangularDerivationMap_apply`: evaluation of `triangularDerivationMap` at a generator.
-* `TauCeti.triangularDerivationMap_mul_eq_smul_mul`: signed commutation for lower-triangular
-  derivation matrices.
-* `TauCeti.triangularDerivation_apply`: evaluation of `triangularDerivation` as the `(1, 0)` entry.
-* `TauCeti.triangularDerivation_mul`: the `σ`-twisted Leibniz rule for a lower-triangular matrix
-  representation verified on an algebra generating set.
+* {forward}`TauCeti.triangularDerivationMap_apply`: evaluation of
+  {forward (full := TauCeti.triangularDerivationMap)}`triangularDerivationMap` at a generator.
+* {forward}`TauCeti.triangularDerivationMap_mul_eq_smul_mul`: signed commutation for
+  lower-triangular derivation matrices.
+* {forward}`TauCeti.triangularDerivation_apply`: evaluation of
+  {forward (full := TauCeti.triangularDerivation)}`triangularDerivation` as the $`(1, 0)` entry.
+* {forward}`TauCeti.triangularDerivation_mul`: the $`\sigma`-twisted Leibniz rule for a
+  lower-triangular matrix representation verified on an algebra generating set.
 -/
 
 public section
@@ -59,8 +72,9 @@ namespace TauCeti
 
 variable {R A : Type*} [CommSemiring R]
 
-/-- The lower-triangular `2 × 2` matrix map `x ↦ !![g x, 0; δ x, σ (g x)]` used to extend a
-generator assignment `δ` to a `σ`-twisted derivation along a generator map `g`. -/
+/-- The lower-triangular $`2 \times 2` matrix map
+$`x \mapsto \begin{pmatrix} g(x) & 0 \\ \delta(x) & \sigma(g(x)) \end{pmatrix}` used to extend a
+generator assignment {lean}`δ` to a {lean}`σ`-twisted derivation along a generator map {lean}`g`. -/
 def triangularDerivationMap {V : Type*} [AddCommMonoid V] [Module R V] [Semiring A] [Algebra R A]
     (g : V →ₗ[R] A) (σ : A →ₐ[R] A) (δ : V →ₗ[R] A) :
     V →ₗ[R] Matrix (Fin 2) (Fin 2) A where
@@ -72,15 +86,16 @@ def triangularDerivationMap {V : Type*} [AddCommMonoid V] [Module R V] [Semiring
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- Evaluation of `triangularDerivationMap` at a generator. -/
+/-- Evaluation of {name}`triangularDerivationMap` at a generator. -/
 @[simp]
 theorem triangularDerivationMap_apply {V : Type*} [AddCommMonoid V] [Module R V]
     [Semiring A] [Algebra R A] (g : V →ₗ[R] A) (σ : A →ₐ[R] A) (δ : V →ₗ[R] A) (x : V) :
     triangularDerivationMap g σ δ x = !![g x, 0; δ x, σ (g x)] := (rfl)
 
-/-- Lower-triangular derivation matrices satisfy the same signed commutation relation as `g x` and
-`g y` whenever `δ x` and `δ y` satisfy the shifted signed commutation relations with `g y` and
-`g x` and `σ` scales `g x` and `g y` by the corresponding signs. -/
+/-- Lower-triangular derivation matrices satisfy the same signed commutation relation as {lean}`g x`
+and {lean}`g y` whenever {lean}`δ x` and {lean}`δ y` satisfy the shifted signed commutation
+relations with {lean}`g y` and {lean}`g x` and {lean}`σ` scales {lean}`g x` and {lean}`g y` by the
+corresponding signs. -/
 theorem triangularDerivationMap_mul_eq_smul_mul {V : Type*} [AddCommMonoid V] [Module R V]
     [Ring A] [Algebra R A] (g : V →ₗ[R] A) (σ : A →ₐ[R] A) (δ : V →ₗ[R] A)
     {x y : V} {s₁ s₂ c : ℤˣ}
@@ -103,22 +118,26 @@ theorem triangularDerivationMap_mul_eq_smul_mul {V : Type*} [AddCommMonoid V] [M
       rw [← map_mul σ, ← map_mul σ, hgg, Units.smul_def, Units.smul_def, map_zsmul]
     simpa [Matrix.mul_apply, Fin.sum_univ_two] using h11
 
-/-- The lower-left `(1, 0)` entry of a `2 × 2` matrix-valued algebra map `Φ : A →ₐ[R] Mat₂(A)`.
-When `Φ` is lower-triangular with diagonal `(x, σ x)` on algebra generators, this linear map is a
-`σ`-twisted derivation (`triangularDerivation_mul`). -/
+/-- The lower-left $`(1, 0)` entry of a $`2 \times 2` matrix-valued algebra map
+{lean}`(Φ : A →ₐ[R] Matrix (Fin 2) (Fin 2) A)`. When {lean}`Φ` is lower-triangular with diagonal
+$`(x, \sigma x)` on algebra generators, this linear map is a $`\sigma`-twisted derivation
+({forward}`triangularDerivation_mul`).
+-/
 def triangularDerivation [Semiring A] [Algebra R A]
     (Φ : A →ₐ[R] Matrix (Fin 2) (Fin 2) A) : A →ₗ[R] A :=
   Matrix.entryLinearMap R A (1 : Fin 2) (0 : Fin 2) ∘ₗ Φ.toLinearMap
 
-/-- Evaluation of `triangularDerivation` as the lower-left matrix entry. -/
+/-- Evaluation of {name}`triangularDerivation` as the lower-left matrix entry. -/
 @[simp]
 theorem triangularDerivation_apply [Semiring A] [Algebra R A]
     (Φ : A →ₐ[R] Matrix (Fin 2) (Fin 2) A) (a : A) :
     triangularDerivation Φ a = Φ a 1 0 := (rfl)
 
-/-- **Twisted Leibniz rule for a lower-triangular matrix representation**: if
-`Φ : A →ₐ[R] Mat₂(A)` acts as `x ↦ !![x, 0; _, σ x]` on an algebra generating set `s` of `A`,
-then its lower-left entry satisfies `d (a * b) = d a * b + σ a * d b`. -/
+/-- *Twisted Leibniz rule for a lower-triangular matrix representation*: if $`\Phi` (an $`R`-algebra
+map from $`A` to $`\operatorname{Mat}_2(A)`) acts as
+$`x \mapsto \begin{pmatrix} x & 0 \\ * & \sigma(x) \end{pmatrix}` on an algebra generating set
+{lean}`s` of {lean}`A`, then its lower-left entry satisfies
+$`d(a \cdot b) = d(a) \cdot b + \sigma(a) \cdot d(b)`. -/
 theorem triangularDerivation_mul [Semiring A] [Algebra R A]
     (σ : A →ₐ[R] A) {Φ : A →ₐ[R] Matrix (Fin 2) (Fin 2) A} {s : Set A}
     (hs : Algebra.adjoin R s = ⊤)

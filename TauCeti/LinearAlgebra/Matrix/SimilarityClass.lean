@@ -20,102 +20,129 @@ import TauCeti.LinearAlgebra.BilinearForm.PolynomialQuotient
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similarity classes of square matrices of all sizes
 
-A *similarity class* over a field `k` is a size `n` together with a conjugacy class of
-`n × n` matrices over `k` under `GL_n(k)`. Every endomorphism `g` of a finite-dimensional
-`k`-vector space `V`, invertible or not, has a similarity class `ofEnd g`, its matrix in any
-basis; two endomorphisms have the same class exactly when a linear isomorphism intertwines them.
-These classes index the class functions on all square matrices of the Hall algebra
-(`TauCeti.HallAlgebra`).
+A _similarity class_ over a field $`k` is a size $`n` together with a conjugacy class of
+$`n \times n` matrices over $`k` under $`\operatorname{GL}_n(k)`. Every endomorphism $`g` of a
+finite-dimensional $`k`-vector space $`V`, invertible or not, has a similarity class
+{forward (full := TauCeti.SimilarityClass.ofEnd)}`ofEnd` $`g`, its matrix in any basis; two
+endomorphisms have the same class exactly when a linear isomorphism intertwines them. These classes
+index the class functions on all square matrices of the Hall algebra
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Basic")}`TauCeti.HallAlgebra`).
 
 ## Main definitions
 
-* `TauCeti.SimilarityClass k`: the similarity classes of square matrices over `k` of all sizes,
-  as `Σ n, ConjClasses (Matrix (Fin n) (Fin n) k)`.
-* `TauCeti.SimilarityClass.ofEnd g`: the class of an endomorphism `g`.
-* `TauCeti.SimilarityClass.rep c`: a chosen endomorphism of `Fin c.dim → k` in the class `c`.
-* `TauCeti.SimilarityClass.charpoly c`: the characteristic polynomial of a class.
-* `TauCeti.SimilarityClass.map σ`: entrywise transport `SimilarityClass k₁ ≃ SimilarityClass k₂`
-  along a field isomorphism `σ : k₁ ≃+* k₂`.
+* {forward}`TauCeti.SimilarityClass` $`k`: the similarity classes of square matrices over $`k` of
+  all sizes, as
+  $`\Sigma_n \operatorname{ConjClasses}(\operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), k))`.
+* {forward}`TauCeti.SimilarityClass.ofEnd` $`g`: the class of an endomorphism $`g`.
+* {forward}`TauCeti.SimilarityClass.rep` $`c`: a chosen endomorphism of
+  $`\operatorname{Fin}(c.\mathrm{dim}) \to k` in the class $`c`.
+* {forward}`TauCeti.SimilarityClass.charpoly` $`c`: the characteristic polynomial of a class.
+* {forward}`TauCeti.SimilarityClass.map` $`\sigma`: entrywise transport
+  $`\operatorname{SimilarityClass}(k_1) \simeq \operatorname{SimilarityClass}(k_2)` along a field
+  isomorphism $`\sigma : k_1 \simeq_{+*} k_2`.
 
 ## Main results
 
-* `TauCeti.SimilarityClass.ofEnd_eq_iff`: two endomorphisms have the same class if and only if a
-  linear isomorphism intertwines them.
-* `TauCeti.SimilarityClass.ofEnd_toLin'_leftMulMatrix`: the left-multiplication matrix
-  `Algebra.leftMulMatrix b x` in a finite basis has the same similarity class as
-  `Algebra.lmul k L x`.
-* `TauCeti.SimilarityClass.ofEnd_prodMap_congr`, `TauCeti.SimilarityClass.ofEnd_prodMap_comm`,
-  `TauCeti.SimilarityClass.ofEnd_prodMap_rep_left`,
-  `TauCeti.SimilarityClass.ofEnd_prodMap_rep_right`,
-  `TauCeti.SimilarityClass.ofEnd_prodMap_mulLeft_cons`: direct sums of endomorphisms respect
-  similarity classes, commute, absorb chosen representatives, and combine left multiplications along
-  `Fin.cons`.
-* `TauCeti.SimilarityClass.ofEnd_invtRestrict_eq_of_injective`,
-  `TauCeti.SimilarityClass.ofEnd_invtQuot_eq_of_surjective`: classes of the endomorphisms induced
-  on invariant subspaces and quotients (`Module.End.invtRestrict`, `Module.End.invtQuot`), computed
-  through an injective or surjective intertwining map.
-* `TauCeti.SimilarityClass.ofEnd_invtQuot_invtRestrict_comap_mkQ`: for invariant subspaces
-  `U ≤ W`, the class of `g` on `W ⧸ U` computed in `V ⧸ U` (third isomorphism theorem).
-* `TauCeti.SimilarityClass.ofEnd_dualMap`: every endomorphism of a finite-dimensional vector
-  space is similar to its transpose. The proof identifies `V` with a product of cyclic
-  `k[X]`-modules `k[X] ⧸ (p)` and each of these with its dual through a nondegenerate form
-  `(x, y) ↦ L (x * y)` (`Ideal.exists_nondegenerate_mul_form`).
-* `TauCeti.SimilarityClass.ofEnd_invtRestrict_dualAnnihilator`,
-  `TauCeti.SimilarityClass.ofEnd_invtQuot_dualAnnihilator`: the transpose of `g` on the annihilator
-  of an invariant subspace `W`, and on the quotient by it, has the class of `g` on `V ⧸ W`, and on
-  `W`.
-* `TauCeti.SimilarityClass.ofEnd_toLin'_fromBlocks`: a block upper triangular matrix has the
-  class of the corresponding block map `Module.End.blockTriangular`.
-* `TauCeti.SimilarityClass.isConj_of_ofEnd_toLin'_eq`: invertible matrices of the same class are
-  conjugate in `GL n k`.
-* `Matrix.isConj_transpose`: every square matrix over a field is conjugate to its transpose;
-  `Matrix.GeneralLinearGroup.isConj_transpose` is the same statement in the general linear group.
-* `TauCeti.SimilarityClass.ofEnd_blockTriangular_of_isSemisimple`: a semisimple block triangular
-  map is similar to its block diagonal part.
-* `TauCeti.SimilarityClass.ofEnd_blockTriangular_eq_of_sylvester`: on a Fitting component
-  `C = ker T` of `g`, a block triangular map with diagonal blocks `g|_C` and `g|_{V / C}` whose
-  corner `x` is `g|_C ∘ y - y ∘ g|_{V / C}` for some `y` is similar to `g`; by
-  `Module.End.exists_sylvester_eq` every corner has this form.
-* `TauCeti.SimilarityClass.map_mk`, `TauCeti.SimilarityClass.dim_map`,
-  `TauCeti.SimilarityClass.map_refl`, `TauCeti.SimilarityClass.map_trans`,
-  `TauCeti.SimilarityClass.map_symm`, `TauCeti.SimilarityClass.map_ofEnd_of_semilinear`,
-  `TauCeti.SimilarityClass.map_ofEnd_mulVecLin`,
-  `TauCeti.SimilarityClass.map_ofEnd_invtRestrict`,
-  `TauCeti.SimilarityClass.map_ofEnd_invtQuot`: functoriality of `SimilarityClass.map` and
-  compatibility with semilinearly intertwined endomorphisms, invariant restrictions, and
-  invariant quotients.
+* {forward}`TauCeti.SimilarityClass.ofEnd_eq_iff`: two endomorphisms have the same class if and only
+  if a linear isomorphism intertwines them.
+* {forward}`TauCeti.SimilarityClass.ofEnd_toLin'_leftMulMatrix`: the left-multiplication matrix
+  {name}`Algebra.leftMulMatrix` of $`x` in a finite basis $`b` has the same similarity class as
+  {name}`Algebra.lmul` of $`x` in the $`k`-algebra $`L`.
+* {forward}`TauCeti.SimilarityClass.ofEnd_prodMap_congr`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_prodMap_comm`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_prodMap_rep_left`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_prodMap_rep_right`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_prodMap_mulLeft_cons`: direct sums of endomorphisms
+  respect similarity classes, commute, absorb chosen representatives, and combine left
+  multiplications along {name}`Fin.cons`.
+* {forward}`TauCeti.SimilarityClass.ofEnd_invtRestrict_eq_of_injective`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_invtQuot_eq_of_surjective`: classes of the endomorphisms
+  induced on invariant subspaces and quotients ({name}`Module.End.invtRestrict`,
+  {name}`Module.End.invtQuot`), computed through an injective or surjective intertwining map.
+* {forward}`TauCeti.SimilarityClass.ofEnd_invtQuot_invtRestrict_comap_mkQ`: for invariant subspaces
+  $`U \le W`, the class of $`g` on $`W / U` computed in $`V / U` (third isomorphism theorem).
+* {forward}`TauCeti.SimilarityClass.ofEnd_dualMap`: every endomorphism of a finite-dimensional
+  vector space is similar to its transpose. The proof identifies $`V` with a product of cyclic
+  $`k[X]`-modules $`k[X] / (p)` and each of these with its dual through a nondegenerate form
+  $`(x, y) \mapsto L(x \cdot y)` ({name}`Ideal.exists_nondegenerate_mul_form`).
+* {forward}`TauCeti.SimilarityClass.ofEnd_invtRestrict_dualAnnihilator`,
+  {forward}`TauCeti.SimilarityClass.ofEnd_invtQuot_dualAnnihilator`: the transpose of $`g` on the
+  annihilator of an invariant subspace $`W`, and on the quotient by it, has the class of $`g` on
+  $`V / W`, and on $`W`.
+* {forward}`TauCeti.SimilarityClass.ofEnd_toLin'_fromBlocks`: a block upper triangular matrix has
+  the class of the corresponding block map {name}`Module.End.blockTriangular`.
+* {forward}`TauCeti.SimilarityClass.isConj_of_ofEnd_toLin'_eq`: invertible matrices of the same
+  class are conjugate in $`\operatorname{GL}(n, k)`.
+* {forward}`Matrix.isConj_transpose`: every square matrix over a field is conjugate to its
+  transpose; {forward}`Matrix.GeneralLinearGroup.isConj_transpose` is the same statement in the
+  general linear group.
+* {forward}`TauCeti.SimilarityClass.ofEnd_blockTriangular_of_isSemisimple`: a semisimple block
+  triangular map is similar to its block diagonal part.
+* {forward}`TauCeti.SimilarityClass.ofEnd_blockTriangular_eq_of_sylvester`: on a Fitting component
+  $`C = \ker T` of $`g`, a block triangular map with diagonal blocks $`g|_C` and $`g|_{V / C}` whose
+  corner $`x` is $`g|_C \circ y - y \circ g|_{V / C}` for some $`y` is similar to $`g`; by
+  {name}`Module.End.exists_sylvester_eq` every corner has this form.
+* {forward}`TauCeti.SimilarityClass.map_mk`, {forward}`TauCeti.SimilarityClass.dim_map`,
+  {forward}`TauCeti.SimilarityClass.map_refl`, {forward}`TauCeti.SimilarityClass.map_trans`,
+  {forward}`TauCeti.SimilarityClass.map_symm`,
+  {forward}`TauCeti.SimilarityClass.map_ofEnd_of_semilinear`,
+  {forward}`TauCeti.SimilarityClass.map_ofEnd_mulVecLin`,
+  {forward}`TauCeti.SimilarityClass.map_ofEnd_invtRestrict`,
+  {forward}`TauCeti.SimilarityClass.map_ofEnd_invtQuot`: functoriality of
+  {forward (full := TauCeti.SimilarityClass.map)}`SimilarityClass.map` and compatibility with
+  semilinearly intertwined endomorphisms, invariant restrictions, and invariant quotients.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447, §1.
-* The similarity classes `New.SimClass`, `New.simClassOf`, `New.SimClass.charpoly`, and the lemmas
-  `New.simClassOf_eq_iff`, `New.simClassOf_endOnSub`, `New.simClassOf_endOnQuot`,
-  `New.simClassOf_endOnSub_comap`, `New.simClassOf_endOnQuot_comap` and
-  `New.simClassOf_eq_dualMap` of
-  `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic PBC), here with `Mathlib`'s `ConjClasses` of matrices as
-  the carrier.
-* Adapted from grh-lean as above: `New.simClassOf_submatrix` in
-  `src/Lib/LocalGL/Green/HallAlgebra.lean`.
-* Adapted from grh-lean as above: the similarity of a semisimple block triangular map with its
-  block diagonal part from `src/Lib/LocalGL/Green/CuspidalFunctions.lean`, here proved with an
-  invariant complement of the first summand rather than with a projection.
-* Adapted from the same file: the conjugation of a block triangular map to `g` through a solution
+* The similarity classes the source's similarity class type, the source's class of an endomorphism,
+  the source's characteristic polynomial of a class, and the lemmas the source's criterion for equal
+  classes, the source's lemma on restrictions to invariant subspaces, the source's lemma on induced
+  maps on quotients, the source's restriction lemma along a comap, the source's quotient lemma along
+  a comap and the source's lemma on dual maps of
+  [src/Lib/LocalGL/Green/HallAlgebra.lean][HallAlgebra] in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), here with
+  Mathlib's {name}`ConjClasses` of matrices as the carrier.
+* Adapted from grh-lean as above: the source's lemma on submatrices in
+  [src/Lib/LocalGL/Green/HallAlgebra.lean][HallAlgebra].
+* Adapted from grh-lean as above: the similarity of a semisimple block triangular map with its block
+  diagonal part from [src/Lib/LocalGL/Green/CuspidalFunctions.lean][CuspidalFunctions], here proved
+  with an invariant complement of the first summand rather than with a projection.
+* Adapted from the same file: the conjugation of a block triangular map to $`g` through a solution
   of the Sylvester equation on a Fitting component, from the proof of
-  `New.Hall.IsCuspidal.exists_charpoly_eq_pow`, here with `Submodule.liftQ` instead of
-  `quotKerEquivRange`.
-* Adapted from grh-lean as above (commit `72fead102f663d5c7a407964a13dc0cf9d977207`):
-  `simClassOf_prodMap_mulLeft` in `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean`, for
-  `ofEnd_prodMap_mulLeft_cons` and the accompanying `ofEnd_prodMap` helper lemmas.
-* Adapted from grh-lean as above (commit `72fead102f663d5c7a407964a13dc0cf9d977207`):
-  `New.evalGL_labelChar_map` in `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean`,
-  extracting `SimilarityClass.map` and its semilinear-intertwining and invariant-subspace
-  functoriality lemmas for arbitrary field isomorphisms `σ : k₁ ≃+* k₂`.
+  [New.Hall.IsCuspidal.exists\_charpoly\_eq\_pow][CuspidalFunctions-296], here with
+  {name}`Submodule.liftQ` instead of {name}`LinearMap.quotKerEquivRange`.
+* Adapted from grh-lean as above (commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]): the source's lemma on direct sums of
+  left multiplications in
+  [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters], for
+  {forward (full := TauCeti.SimilarityClass.ofEnd_prodMap_mulLeft_cons)}`ofEnd_prodMap_mulLeft_cons`
+  and the accompanying helper lemmas
+  {forward (full := TauCeti.SimilarityClass.ofEnd_prodMap_congr)}`ofEnd_prodMap_congr`,
+  {forward (full := TauCeti.SimilarityClass.ofEnd_prodMap_comm)}`ofEnd_prodMap_comm`,
+  {forward (full := TauCeti.SimilarityClass.ofEnd_prodMap_rep_left)}`ofEnd_prodMap_rep_left` and
+  {forward (full := TauCeti.SimilarityClass.ofEnd_prodMap_rep_right)}`ofEnd_prodMap_rep_right`.
+* Adapted from grh-lean as above (commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]): the source's lemma on evaluating
+  label characters along field maps in
+  [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters], extracting
+  {forward (full := TauCeti.SimilarityClass.map)}`SimilarityClass.map` and its
+  semilinear-intertwining and invariant-subspace functoriality lemmas for arbitrary field
+  isomorphisms $`\sigma : k_1 \simeq_{+*} k_2`.
+
+[HallAlgebra]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean
+[CuspidalFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/CuspidalFunctions.lean
+[CuspidalFunctions-296]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/CuspidalFunctions.lean#L296
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
 -/
 
 public section
@@ -124,8 +151,8 @@ open Module Polynomial
 
 namespace TauCeti
 
-/-- The similarity classes of square matrices over `k` of all sizes, invertible or not: a size
-`n` with a conjugacy class of `n × n` matrices under `GL_n(k)`. -/
+/-- The similarity classes of square matrices over {lean}`k` of all sizes, invertible or not: a size
+$`n` with a conjugacy class of $`n \times n` matrices under $`\operatorname{GL}_n(k)`. -/
 abbrev SimilarityClass (k : Type*) [Field k] : Type _ :=
   Σ n : ℕ, ConjClasses (Matrix (Fin n) (Fin n) k)
 
@@ -141,17 +168,18 @@ section OfEnd
 variable {V V' : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
   [AddCommGroup V'] [Module k V'] [Module.Finite k V']
 
-/-- The similarity class of an endomorphism `g` of a finite-dimensional vector space: the class of
-its matrix in a basis. It does not depend on the basis (`ofEnd_eq_mk_toMatrix`). -/
+/-- The similarity class of an endomorphism {lean}`g` of a finite-dimensional vector space: the
+class of its matrix in a basis. It does not depend on the basis ({forward}`ofEnd_eq_mk_toMatrix`).
+-/
 noncomputable def ofEnd (g : Module.End k V) : SimilarityClass k :=
   ⟨finrank k V, .mk (LinearMap.toMatrix (finBasis k V) (finBasis k V) g)⟩
 
-/-- The class of an endomorphism of `V` has size `finrank k V`. -/
+/-- The class of an endomorphism of {lean}`V` has size {lean}`finrank k V`. -/
 @[simp]
 theorem dim_ofEnd (g : Module.End k V) : (ofEnd g).dim = finrank k V :=
   (rfl)
 
-/-- The class of `g` is the conjugacy class of the matrix of `g` in any basis. -/
+/-- The class of {lean}`g` is the conjugacy class of the matrix of {lean}`g` in any basis. -/
 theorem ofEnd_eq_mk_toMatrix {n : ℕ} (b : Basis (Fin n) k V) (g : Module.End k V) :
     ofEnd g = ⟨n, .mk (LinearMap.toMatrix b b g)⟩ := by
   obtain rfl : finrank k V = n := by simpa using finrank_eq_card_basis b
@@ -164,13 +192,15 @@ theorem ofEnd_eq_mk_toMatrix {n : ℕ} (b : Basis (Fin n) k V) (g : Module.End k
       ← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix b (finBasis k V) b (finBasis k V)]
     simp
 
-/-- The class of the endomorphism `toLin' M` of `Fin n → k` is the conjugacy class of `M`. -/
+/-- The class of the endomorphism {lean}`Matrix.toLin' M` of {lean}`Fin n → k` is the conjugacy
+class of {lean}`M`. -/
 theorem ofEnd_toLin' {n : ℕ} (M : Matrix (Fin n) (Fin n) k) :
     ofEnd (Matrix.toLin' M) = ⟨n, .mk M⟩ := by
   rw [ofEnd_eq_mk_toMatrix (Pi.basisFun k (Fin n)), LinearMap.toMatrix_eq_toMatrix',
     Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin]
 
-/-- The class of the endomorphism `M.mulVecLin` of `Fin n → k` is the conjugacy class of `M`. -/
+/-- The class of the endomorphism {lean}`M.mulVecLin` of {lean}`Fin n → k` is the conjugacy class of
+{lean}`M`. -/
 @[simp]
 theorem ofEnd_mulVecLin {n : ℕ} (M : Matrix (Fin n) (Fin n) k) :
     ofEnd M.mulVecLin = ⟨n, .mk M⟩ :=
@@ -186,7 +216,7 @@ theorem ofEnd_eq_of_apply_eq {g : Module.End k V} {g' : Module.End k V'} (e : V 
   ext i j
   simp [LinearMap.toMatrix_apply, he]
 
-/-- The class of `e.conj g` is the class of `g`. -/
+/-- The class of {lean}`e.conj g` is the class of {lean}`g`. -/
 @[simp]
 theorem ofEnd_conj (e : V ≃ₗ[k] V') (g : Module.End k V) : ofEnd (e.conj g) = ofEnd g :=
   (ofEnd_eq_of_apply_eq e (by simp)).symm
@@ -222,7 +252,8 @@ theorem ofEnd_one_eq_ofEnd_one (h : finrank k V = finrank k V') :
     ofEnd (1 : Module.End k V) = ofEnd (1 : Module.End k V') :=
   ofEnd_eq_of_apply_eq (LinearEquiv.ofFinrankEq V V' h) fun _ ↦ rfl
 
-/-- The similarity class of `LinearMap.id` is the identity class `ofEnd 1`. -/
+/-- The similarity class of {name}`LinearMap.id` is the identity class
+{lean}`ofEnd (1 : Module.End k V)`. -/
 @[simp]
 theorem ofEnd_id : ofEnd (LinearMap.id : Module.End k V) = ofEnd (1 : Module.End k V) :=
   rfl
@@ -234,8 +265,9 @@ theorem ofEnd_eq_of_finrank_eq_zero {g : Module.End k V} {g' : Module.End k V'}
   have := finrank_zero_iff.1 h'
   exact ofEnd_eq_of_apply_eq (LinearEquiv.ofSubsingleton V V') (fun _ ↦ Subsingleton.elim _ _)
 
-/-- Expressing left multiplication by `x : L` in a finite `k`-basis `b : Module.Basis ι k L` via
-`Algebra.leftMulMatrix b` preserves its similarity class. -/
+/-- Expressing left multiplication by $`x : L` in a finite {lean}`k`-basis
+{lean}`b : Module.Basis ι k L` via {lean}`Algebra.leftMulMatrix b` preserves its similarity class.
+-/
 theorem ofEnd_toLin'_leftMulMatrix {L ι : Type*} [Ring L] [Algebra k L] [Module.Finite k L]
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k L) (x : L) :
     ofEnd (Matrix.toLin' (Algebra.leftMulMatrix b x)) = ofEnd (Algebra.lmul k L x) :=
@@ -267,9 +299,9 @@ theorem ofEnd_prodMap_comm {V W : Type*} [AddCommGroup V] [Module k V] [FiniteDi
     ofEnd (f.prodMap g) = ofEnd (g.prodMap f) :=
   ofEnd_eq_of_apply_eq (LinearEquiv.prodComm k V W) fun ⟨_, _⟩ ↦ rfl
 
-/-- The direct sum of left multiplication by `a₀` on `A 0` and componentwise left multiplication
-by `a` on `∀ j : Fin b, A j.succ` has the same similarity class as componentwise left
-multiplication by `Fin.cons a₀ a` on `∀ j : Fin (b + 1), A j`. -/
+/-- The direct sum of left multiplication by {lean}`a₀` on {lean}`A 0` and componentwise left
+multiplication by {lean}`a` on {lean}`∀ j : Fin b, A j.succ` has the same similarity class as
+componentwise left multiplication by {lean}`Fin.cons a₀ a` on {lean}`∀ j : Fin (b + 1), A j`. -/
 theorem ofEnd_prodMap_mulLeft_cons {b : ℕ} (A : Fin (b + 1) → Type*)
     [∀ j, Ring (A j)] [∀ j, Algebra k (A j)] [∀ j, FiniteDimensional k (A j)]
     (a₀ : A 0) (a : ∀ j : Fin b, A j.succ) :
@@ -280,11 +312,11 @@ theorem ofEnd_prodMap_mulLeft_cons {b : ℕ} (A : Fin (b + 1) → Type*)
 
 end OfEnd
 
-/-- A chosen endomorphism of `Fin c.dim → k` in the class `c`. -/
+/-- A chosen endomorphism of {lean}`Fin c.dim → k` in the class {lean}`c`. -/
 noncomputable def rep (c : SimilarityClass k) : Module.End k (Fin c.dim → k) :=
   Matrix.toLin' (Classical.choose (ConjClasses.exists_rep c.2))
 
-/-- The chosen endomorphism `c.rep` lies in the class `c`. -/
+/-- The chosen endomorphism {lean}`c.rep` lies in the class {lean}`c`. -/
 @[simp]
 theorem ofEnd_rep (c : SimilarityClass k) : ofEnd c.rep = c := by
   rw [rep, ofEnd_toLin', Classical.choose_spec (ConjClasses.exists_rep c.2)]
@@ -307,7 +339,8 @@ theorem ofEnd_prodMap_rep_right {V W : Type*} [AddCommGroup V] [Module k V] [Fin
     ofEnd (f.prodMap (ofEnd g).rep) = ofEnd (f.prodMap g) :=
   ofEnd_prodMap_congr rfl (ofEnd_rep (ofEnd g))
 
-/-- The chosen representative of the class of `g` is the identity exactly when `g` is. -/
+/-- The chosen representative of the class of {lean}`g` is the identity exactly when {lean}`g` is.
+-/
 @[simp]
 theorem rep_ofEnd_eq_one_iff {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
     {g : Module.End k V} : (ofEnd g).rep = 1 ↔ g = 1 :=
@@ -315,7 +348,7 @@ theorem rep_ofEnd_eq_one_iff {V : Type*} [AddCommGroup V] [Module k V] [Module.F
   ⟨fun h ↦ LinearMap.ext fun x ↦ by simpa [h] using (he (e.symm x)).symm,
     fun h ↦ LinearMap.ext fun y ↦ e.injective (by simpa [h] using he y)⟩
 
-/-- Two classes of size `0` are equal. -/
+/-- Two classes of size $`0` are equal. -/
 theorem eq_of_dim_eq_zero {c c' : SimilarityClass k} (h : c.dim = 0) (h' : c'.dim = 0) :
     c = c' := by
   rw [← ofEnd_rep c, ← ofEnd_rep c']
@@ -325,7 +358,7 @@ theorem eq_of_dim_eq_zero {c c' : SimilarityClass k} (h : c.dim = 0) (h' : c'.di
 noncomputable def charpoly (c : SimilarityClass k) : k[X] :=
   c.rep.charpoly
 
-/-- The characteristic polynomial of the class of `g` is that of `g`. -/
+/-- The characteristic polynomial of the class of {lean}`g` is that of {lean}`g`. -/
 @[simp]
 theorem charpoly_ofEnd {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
     (g : Module.End k V) : (ofEnd g).charpoly = g.charpoly := by
@@ -346,8 +379,8 @@ variable {V V' : Type*} [AddCommGroup V] [Module k V] [AddCommGroup V'] [Module 
 
 variable [Module.Finite k V] [Module.Finite k V']
 
-/-- If `p` is surjective with kernel `W` and intertwines `g` with `g'`, then `g` induces on `V ⧸ W`
-an endomorphism of the class of `g'`. -/
+/-- If {lean}`p` is surjective with kernel {lean}`W` and intertwines {lean}`g` with {lean}`g'`, then
+{lean}`g` induces on $`V / W` an endomorphism of the class of {lean}`g'`. -/
 theorem ofEnd_invtQuot_eq_of_surjective (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' (p x))
     {W : Submodule k V} (hW : W ∈ g.invtSubmodule) (h_surj : Function.Surjective p)
     (h_ker : LinearMap.ker p = W) : ofEnd (g.invtQuot hW) = ofEnd g' := by
@@ -357,8 +390,8 @@ theorem ofEnd_invtQuot_eq_of_surjective (p : V →ₗ[k] V') (hp : ∀ x, p (g x
   induction x using Submodule.Quotient.induction_on with
   | H v => simpa using hp v
 
-/-- If `p` is injective with image `U` and intertwines `g` with `g'`, then `g'` restricts on `U` to
-an endomorphism of the class of `g`. -/
+/-- If {lean}`p` is injective with image {lean}`U` and intertwines {lean}`g` with {lean}`g'`, then
+{lean}`g'` restricts on {lean}`U` to an endomorphism of the class of {lean}`g`. -/
 theorem ofEnd_invtRestrict_eq_of_injective (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' (p x))
     {U : Submodule k V'} (hU : U ∈ g'.invtSubmodule) (h_inj : Function.Injective p)
     (h_range : LinearMap.range p = U) : ofEnd (g'.invtRestrict hU) = ofEnd g := by
@@ -366,8 +399,9 @@ theorem ofEnd_invtRestrict_eq_of_injective (p : V →ₗ[k] V') (hp : ∀ x, p (
     (LinearEquiv.ofInjective p h_inj ≪≫ₗ LinearEquiv.ofEq _ _ h_range) fun x ↦ ?_).symm
   exact Subtype.ext (by simpa using hp x)
 
-/-- For an injective map `p` intertwining `g` with `g'`, and a `g'`-invariant subspace `U` in the
-image of `p`, the restrictions of `g` to `p⁻¹(U)` and of `g'` to `U` have the same class. -/
+/-- For an injective map {lean}`p` intertwining {lean}`g` with {lean}`g'`, and a
+{lean}`g'`-invariant subspace {lean}`U` in the image of {lean}`p`, the restrictions of {lean}`g` to
+$`p^{-1}(U)` and of {lean}`g'` to {lean}`U` have the same class. -/
 theorem ofEnd_invtRestrict_comap (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' (p x))
     (h_inj : Function.Injective p) {U : Submodule k V'} (hU : U ∈ g'.invtSubmodule)
     (h_le : U ≤ LinearMap.range p) :
@@ -376,8 +410,9 @@ theorem ofEnd_invtRestrict_comap (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' 
   ofEnd_eq_of_apply_eq (Submodule.comap_equiv_self_of_inj_of_le h_inj h_le)
     fun x ↦ Subtype.ext (by simpa using hp x)
 
-/-- For a surjective map `p` intertwining `g` with `g'`, and a `g'`-invariant subspace `U`, the
-maps induced by `g` on `V ⧸ p⁻¹(U)` and by `g'` on `V' ⧸ U` have the same class. -/
+/-- For a surjective map {lean}`p` intertwining {lean}`g` with {lean}`g'`, and a
+{lean}`g'`-invariant subspace {lean}`U`, the maps induced by {lean}`g` on $`V / p^{-1}(U)` and by
+{lean}`g'` on $`V' / U` have the same class. -/
 theorem ofEnd_invtQuot_comap (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' (p x))
     (h_surj : Function.Surjective p) {U : Submodule k V'} (hU : U ∈ g'.invtSubmodule) :
     ofEnd (g.invtQuot (Submodule.comap_mem_invtSubmodule p hp hU)) = ofEnd (g'.invtQuot hU) :=
@@ -385,9 +420,9 @@ theorem ofEnd_invtQuot_comap (p : V →ₗ[k] V') (hp : ∀ x, p (g x) = g' (p x
   ofEnd_invtQuot_eq_of_surjective (U.mkQ ∘ₗ p) (fun x ↦ by simp [hp]) _
     (U.mkQ_surjective.comp h_surj) (by simp [LinearMap.ker_comp])
 
-/-- For `g`-invariant subspaces `U ≤ W`, with `W` the preimage of a subspace `W'` of `V ⧸ U`, the
-map that `g` induces on `W ⧸ U` has the class of the restriction to `W'` of the map induced by
-`g` on `V ⧸ U`. -/
+/-- For {lean}`g`-invariant subspaces $`U \le W`, with $`W` the preimage of a subspace {lean}`W'` of
+$`V / U`, the map that {lean}`g` induces on $`W / U` has the class of the restriction to {lean}`W'`
+of the map induced by {lean}`g` on $`V / U`. -/
 theorem ofEnd_invtQuot_invtRestrict_comap_mkQ {U : Submodule k V} (hU : U ∈ g.invtSubmodule)
     {W' : Submodule k (V ⧸ U)} (hW' : W' ∈ (g.invtQuot hU).invtSubmodule) :
     ofEnd ((g.invtRestrict (Submodule.comap_mem_invtSubmodule U.mkQ
@@ -426,7 +461,7 @@ theorem ofEnd_toLin'_submatrix {m n : Type*} [Fintype m] [DecidableEq m] [Fintyp
       LinearMap.funLeft]
 
 /-- The class of a block upper triangular matrix is that of the block map
-`(v, w) ↦ (A v + M w, C w)`. -/
+$`(v, w) \mapsto (A v + M w, C w)`. -/
 theorem ofEnd_toLin'_fromBlocks {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq n₁] [Fintype n₂]
     [DecidableEq n₂] (A : Matrix n₁ n₁ k) (M : Matrix n₁ n₂ k) (C : Matrix n₂ n₂ k) :
     ofEnd (Matrix.toLin' (Matrix.fromBlocks A M 0 C)) =
@@ -439,7 +474,7 @@ theorem ofEnd_toLin'_fromBlocks {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq 
       funext (LinearEquiv.sumArrowLequivProdArrow_apply_snd y)
     ext <;> simp [Matrix.fromBlocks_mulVec, Module.End.blockTriangular_apply, h₁, h₂]
 
-/-- Elements of `GL n k` whose matrices have the same similarity class are conjugate. -/
+/-- Elements of {lean}`GL n k` whose matrices have the same similarity class are conjugate. -/
 theorem isConj_of_ofEnd_toLin'_eq {n : Type*} [Fintype n] [DecidableEq n] {g h : GL n k}
     (hgh : ofEnd (Matrix.toLin' (g : Matrix n n k)) = ofEnd (Matrix.toLin' (h : Matrix n n k))) :
     IsConj g h := by
@@ -462,8 +497,8 @@ theorem dim_ofEnd_blockTriangular (a : Module.End k V) (b : Module.End k W) (x :
   simp [dim_ofEnd, Module.finrank_prod]
 
 open Module.End (blockTriangular blockTriangular_apply) in
-/-- A semisimple block upper triangular map `(v, w) ↦ (a v + x w, b w)` is similar to the block
-diagonal map `a ⊕ b`. -/
+/-- A semisimple block upper triangular map $`(v, w) \mapsto (a v + x w, b w)` is similar to the
+block diagonal map $`a \oplus b`. -/
 theorem ofEnd_blockTriangular_of_isSemisimple {a : Module.End k V} {b : Module.End k W}
     {x : W →ₗ[k] V} (h : (blockTriangular a b x).IsSemisimple) :
     ofEnd (blockTriangular a b x) = ofEnd (a.prodMap b) := by
@@ -507,8 +542,9 @@ variable {g T : Module.End k V} {C : Submodule k V} (hC : C ∈ g.invtSubmodule)
   (hCT : LinearMap.ker T = C) (hN : IsCompl C (LinearMap.range T))
 
 include hCT hN in
-/-- With `y` solving the Sylvester equation `g|_C ∘ y - y ∘ g|_{V / C} = x`, the block map with
-upper right block `x` is similar to `g`, by `(c, [v]) ↦ c + y [v] + T v`. -/
+/-- With {lean}`y` solving the Sylvester equation $`g|_C \circ y - y \circ g|_{V / C} = x`, the
+block map with upper right block {lean}`x` is similar to {lean}`g`, by
+$`(c, [v]) \mapsto c + y [v] + T v`. -/
 theorem ofEnd_blockTriangular_eq_of_sylvester (hgT : Commute g T)
     {x y : (V ⧸ C) →ₗ[k] C} (hxy : g.invtRestrict hC ∘ₗ y - y ∘ₗ g.invtQuot hC = x) :
     ofEnd (blockTriangular (g.invtRestrict hC) (g.invtQuot hC) x) = ofEnd g := by
@@ -584,8 +620,8 @@ theorem SimilarityClass.ofEnd_dualMap {V : Type*} [AddCommGroup V] [Module k V]
   simp [D, LinearMap.BilinForm.toDual, LinearMap.ext_iff, E, ← Module.AEval'.X_smul_of,
     smul_mul_assoc, mul_smul_comm]
 
-/-- The transpose of `g` on the annihilator of a `g`-invariant subspace `W` has the class of the map
-induced by `g` on `V ⧸ W`. -/
+/-- The transpose of {lean}`g` on the annihilator of a {lean}`g`-invariant subspace {lean}`W` has
+the class of the map induced by {lean}`g` on $`V / W`. -/
 theorem SimilarityClass.ofEnd_invtRestrict_dualAnnihilator {V : Type*} [AddCommGroup V]
     [Module k V] [Module.Finite k V] {g : Module.End k V} {W : Submodule k V}
     (hW : W ∈ g.invtSubmodule) :
@@ -597,8 +633,9 @@ theorem SimilarityClass.ofEnd_invtRestrict_dualAnnihilator {V : Type*} [AddCommG
     (LinearMap.dualMap_injective_of_surjective W.mkQ_surjective) W.range_dualMap_mkQ_eq,
     ofEnd_dualMap]
 
-/-- The map induced by the transpose of `g` on the quotient by the annihilator of a `g`-invariant
-subspace `W` has the class of the restriction of `g` to `W`. -/
+/-- The map induced by the transpose of {lean}`g` on the quotient by the annihilator of a
+{lean}`g`-invariant subspace {lean}`W` has the class of the restriction of {lean}`g` to {lean}`W`.
+-/
 theorem SimilarityClass.ofEnd_invtQuot_dualAnnihilator {V : Type*} [AddCommGroup V]
     [Module k V] [Module.Finite k V] {g : Module.End k V} {W : Submodule k V}
     (hW : W ∈ g.invtSubmodule) :
@@ -619,7 +656,7 @@ variable {k₁ k₂ : Type*} [Field k₁] [Field k₂]
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- Entrywise application of a field isomorphism `σ : k₁ ≃+* k₂` on similarity classes. -/
+/-- Entrywise application of a field isomorphism {lean}`σ : k₁ ≃+* k₂` on similarity classes. -/
 def map (σ : k₁ ≃+* k₂) : SimilarityClass k₁ ≃ SimilarityClass k₂ where
   toFun c := ⟨c.fst, ConjClasses.map (RingHom.mapMatrix σ.toRingHom).toMonoidHom c.snd⟩
   invFun c := ⟨c.fst, ConjClasses.map (RingHom.mapMatrix σ.symm.toRingHom).toMonoidHom c.snd⟩
@@ -630,26 +667,28 @@ def map (σ : k₁ ≃+* k₂) : SimilarityClass k₁ ≃ SimilarityClass k₂ w
     obtain ⟨M, rfl⟩ := ConjClasses.mk_surjective c
     exact Sigma.ext rfl (heq_of_eq (congrArg ConjClasses.mk (by ext i j; simp)))
 
-/-- `SimilarityClass.map σ` acts entrywise on a matrix representative `⟨n, ConjClasses.mk M⟩`. -/
+/-- {lean}`SimilarityClass.map σ` acts entrywise on a matrix representative
+{lean}`(⟨n, ConjClasses.mk M⟩ : SimilarityClass k₁)`.
+-/
 @[simp]
 theorem map_mk (σ : k₁ ≃+* k₂) {n : ℕ} (M : Matrix (Fin n) (Fin n) k₁) :
     map σ ⟨n, ConjClasses.mk M⟩ = ⟨n, ConjClasses.mk (M.map σ)⟩ := by rfl
 
-/-- `SimilarityClass.map σ` preserves matrix dimension. -/
+/-- {lean}`SimilarityClass.map σ` preserves matrix dimension. -/
 @[simp]
 theorem dim_map (σ : k₁ ≃+* k₂) (c : SimilarityClass k₁) : (map σ c).dim = c.dim := by
   rcases c with ⟨n, c⟩
   obtain ⟨M, rfl⟩ := ConjClasses.mk_surjective c
   rw [map_mk]
 
-/-- `SimilarityClass.map` sends the identity ring isomorphism to the identity equivalence. -/
+/-- {name}`SimilarityClass.map` sends the identity ring isomorphism to the identity equivalence. -/
 @[simp]
 theorem map_refl : map (RingEquiv.refl k₁) = Equiv.refl (SimilarityClass k₁) := by
   refine Equiv.ext fun ⟨n, c⟩ ↦ ?_
   obtain ⟨M, rfl⟩ := ConjClasses.mk_surjective c
   simp [map_mk]
 
-/-- `SimilarityClass.map` respects composition of field isomorphisms. -/
+/-- {name}`SimilarityClass.map` respects composition of field isomorphisms. -/
 @[simp]
 theorem map_trans {k₃ : Type*} [Field k₃] (σ : k₁ ≃+* k₂) (τ : k₂ ≃+* k₃) :
     map (σ.trans τ) = (map σ).trans (map τ) := by
@@ -657,23 +696,26 @@ theorem map_trans {k₃ : Type*} [Field k₃] (σ : k₁ ≃+* k₂) (τ : k₂ 
   obtain ⟨M, rfl⟩ := ConjClasses.mk_surjective c
   simp [map_mk, Matrix.map_map]
 
-/-- The inverse of `SimilarityClass.map σ` is `SimilarityClass.map σ.symm`. -/
+/-- The inverse of {lean}`SimilarityClass.map σ` is {lean}`SimilarityClass.map σ.symm`. -/
 @[simp]
 theorem map_symm (σ : k₁ ≃+* k₂) : (map σ).symm = map σ.symm := Equiv.ext fun _ ↦ rfl
 
-/-- Applying `SimilarityClass.map σ.symm` after `SimilarityClass.map σ` is the identity. -/
+/-- Applying {lean}`SimilarityClass.map σ.symm` after {lean}`SimilarityClass.map σ` is the identity.
+-/
 @[simp]
 theorem map_symm_map (σ : k₁ ≃+* k₂) (c : SimilarityClass k₁) :
     map σ.symm (map σ c) = c := by
   rw [← map_symm, Equiv.symm_apply_apply]
 
-/-- Applying `SimilarityClass.map σ` after `SimilarityClass.map σ.symm` is the identity. -/
+/-- Applying {lean}`SimilarityClass.map σ` after {lean}`SimilarityClass.map σ.symm` is the identity.
+-/
 @[simp]
 theorem map_map_symm (σ : k₁ ≃+* k₂) (c : SimilarityClass k₂) :
     map σ (map σ.symm c) = c := by
   rw [← map_symm, Equiv.apply_symm_apply]
 
-/-- Endomorphisms intertwined by a bijective `σ`-semilinear map have `map σ`-related classes. -/
+/-- Endomorphisms intertwined by a bijective {lean}`σ`-semilinear map have {lean}`map σ`-related
+classes. -/
 theorem map_ofEnd_of_semilinear {σ : k₁ ≃+* k₂}
     {V₁ V₂ : Type*} [AddCommGroup V₁] [Module k₁ V₁] [Module.Finite k₁ V₁]
     [AddCommGroup V₂] [Module k₂ V₂] [Module.Finite k₂ V₂]
@@ -698,15 +740,15 @@ theorem map_ofEnd_of_semilinear {σ : k₁ ≃+* k₂}
   rw [LinearMap.toMatrix_apply, hb₂, he', hrep]
   simp [LinearMap.toMatrix_apply]
 
-/-- `SimilarityClass.map σ` sends the class of `M.mulVecLin` to the class of
-`(M.map σ).mulVecLin`. -/
+/-- {lean}`SimilarityClass.map σ` sends the class of {lean}`M.mulVecLin` to the class of
+{lean}`(M.map σ).mulVecLin`. -/
 @[simp]
 theorem map_ofEnd_mulVecLin (σ : k₁ ≃+* k₂) {n : Type*} [Fintype n] (M : Matrix n n k₁) :
     map σ (ofEnd M.mulVecLin) = ofEnd (M.map σ).mulVecLin :=
   let e := LinearEquiv.piCongrRightₛₗ fun _ : n ↦ σ.toSemilinearEquiv
   map_ofEnd_of_semilinear e.toLinearMap e.bijective (Matrix.piCongrRightₛₗ_mulVecLin σ M)
 
-/-- `SimilarityClass.map σ` maps the characteristic polynomial by `σ`. -/
+/-- {lean}`SimilarityClass.map σ` maps the characteristic polynomial by {lean}`σ`. -/
 @[simp]
 theorem charpoly_map (σ : k₁ ≃+* k₂) (c : SimilarityClass k₁) :
     (map σ c).charpoly = c.charpoly.map (σ : k₁ →+* k₂) := by
@@ -715,8 +757,8 @@ theorem charpoly_map (σ : k₁ ≃+* k₂) (c : SimilarityClass k₁) :
   simpa [← ofEnd_mulVecLin, charpoly_ofEnd, Matrix.charpoly_mulVecLin] using
     Matrix.charpoly_map M (σ : k₁ →+* k₂)
 
-/-- `SimilarityClass.map σ` carries the class of `g₁.invtRestrict` on `W` to the class of
-`g₂.invtRestrict` on `Module.End.invtSubmoduleEquiv e he W`. -/
+/-- {lean}`SimilarityClass.map σ` carries the class of {lean}`g₁.invtRestrict` on {lean}`W` to the
+class of {lean}`g₂.invtRestrict` on {lean}`Module.End.invtSubmoduleEquiv e he W`. -/
 theorem map_ofEnd_invtRestrict {σ : k₁ ≃+* k₂}
     {V₁ V₂ : Type*} [AddCommGroup V₁] [Module k₁ V₁] [Module.Finite k₁ V₁]
     [AddCommGroup V₂] [Module k₂ V₂] [Module.Finite k₂ V₂]
@@ -729,8 +771,8 @@ theorem map_ofEnd_invtRestrict {σ : k₁ ≃+* k₂}
   map_ofEnd_of_semilinear eW.toLinearMap eW.bijective fun ⟨x, hx⟩ ↦ Subtype.ext <| by
     simp [eW, Module.End.coe_invtRestrict_apply, he]
 
-/-- `SimilarityClass.map σ` carries the class of `g₁.invtQuot` on `W` to the class of
-`g₂.invtQuot` on `Module.End.invtSubmoduleEquiv e he W`. -/
+/-- {lean}`SimilarityClass.map σ` carries the class of {lean}`g₁.invtQuot` on {lean}`W` to the class
+of {lean}`g₂.invtQuot` on {lean}`Module.End.invtSubmoduleEquiv e he W`. -/
 theorem map_ofEnd_invtQuot {σ : k₁ ≃+* k₂}
     {V₁ V₂ : Type*} [AddCommGroup V₁] [Module k₁ V₁] [Module.Finite k₁ V₁]
     [AddCommGroup V₂] [Module k₂ V₂] [Module.Finite k₂ V₂]
@@ -752,13 +794,14 @@ end TauCeti
 
 namespace TauCeti.SimilarityClass
 
-/-- The similarity class of an `n × n` matrix `M` has dimension `Fintype.card n`. -/
+/-- The similarity class of an $`n \times n` matrix {lean}`M` has dimension {lean}`Fintype.card n`.
+-/
 theorem dim_ofEnd_toLin' {k n : Type*} [Field k] [Fintype n] [DecidableEq n] (M : Matrix n n k) :
     (ofEnd (Matrix.toLin' M)).dim = Fintype.card n := by
   rw [dim_ofEnd, Module.finrank_fintype_fun_eq_card]
 
-/-- An endomorphism `f` is invertible if and only if the representative of its similarity class
-`ofEnd f` is invertible. -/
+/-- An endomorphism {lean}`f` is invertible if and only if the representative of its similarity
+class {lean}`ofEnd f` is invertible. -/
 @[simp]
 theorem isUnit_rep_ofEnd_iff {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
     [Module.Finite k V] (f : Module.End k V) :
@@ -769,14 +812,15 @@ theorem isUnit_rep_ofEnd_iff {k V : Type*} [Field k] [AddCommGroup V] [Module k 
       simpa [LinearEquiv.conj_apply] using (he (e.symm x)).symm
   exact (isUnit_map_iff (LinearEquiv.conjRingEquiv e) _).symm.trans (by rw [← hconj])
 
-/-- The similarity class of an invertible matrix `g : GL n k` has an invertible representative. -/
+/-- The similarity class of an invertible matrix {lean}`g : GL n k` has an invertible
+representative. -/
 theorem isUnit_rep_ofEnd_toLin' {k n : Type*} [Field k] [Fintype n] [DecidableEq n] (g : GL n k) :
     IsUnit (ofEnd (Matrix.toLin' (g : Matrix n n k))).rep := by
   rw [isUnit_rep_ofEnd_iff, Matrix.toLin'_apply', ← Matrix.GeneralLinearGroup.coe_toLin]
   exact (Matrix.GeneralLinearGroup.toLin g).isUnit
 
-/-- A similarity class `c` has an invertible representative if and only if it is the class of some
-`g : GL (Fin c.dim) k`. -/
+/-- A similarity class {lean}`c` has an invertible representative if and only if it is the class of
+some $`g` in {lean}`GL (Fin c.dim) k`. -/
 theorem isUnit_rep_iff {k : Type*} [Field k] (c : SimilarityClass k) :
     IsUnit c.rep ↔
       ∃ g : GL (Fin c.dim) k, ofEnd (Matrix.toLin' (g : Matrix (Fin c.dim) (Fin c.dim) k)) = c := by
@@ -788,8 +832,9 @@ theorem isUnit_rep_iff {k : Type*} [Field k] (c : SimilarityClass k) :
     rw [← hg]
     exact isUnit_rep_ofEnd_toLin' g
 
-/-- If a block upper-triangular matrix `fromBlocks A M 0 B` has an invertible similarity-class
-representative, then both diagonal blocks `A` and `B` are invertible. -/
+/-- If a block upper-triangular matrix $`\operatorname{fromBlocks}(A, M, 0, B)` has an invertible
+similarity-class representative, then both diagonal blocks {lean}`A` and {lean}`B` are invertible.
+-/
 theorem isUnit_of_isUnit_rep_ofEnd_fromBlocks_zero₂₁ {k n₁ n₂ : Type*} [Field k]
     [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
     {A : Matrix n₁ n₁ k} {M : Matrix n₁ n₂ k} {B : Matrix n₂ n₂ k}
@@ -821,7 +866,7 @@ theorem isConj_transpose {K : Type*} [Field K] (A : Matrix n n K) : IsConj A A�
     (MonoidHom.ofClass (toLinAlgEquiv' (R := K) (n := n)).symm).map_isConj h
 
 /-- An invertible matrix over a field is conjugate to its transpose in the general linear group;
-see `Matrix.isConj_transpose` for arbitrary square matrices. -/
+see {name}`Matrix.isConj_transpose` for arbitrary square matrices. -/
 theorem GeneralLinearGroup.isConj_transpose {K : Type*} [Field K] (g : GL n K) :
     IsConj g (GeneralLinearGroup.transposeMulEquiv n g).unop := by
   obtain ⟨c, hc⟩ := Matrix.isConj_transpose (g : Matrix n n K)

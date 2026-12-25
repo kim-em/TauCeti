@@ -9,23 +9,26 @@ public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting special orthogonal matrices
 
-When `2` is invertible, a special orthogonal matrix lifts across a quotient by a square-zero
-ideal. An orthogonal matrix is one preserving the Gram matrix `1`, so the lifting of matrices
+When $`2` is invertible, a special orthogonal matrix lifts across a quotient by a square-zero
+ideal. An orthogonal matrix is one preserving the Gram matrix $`1`, so the lifting of matrices
 preserving a symmetric Gram matrix with unit determinant,
-`Matrix.exists_map_eq_of_mem_isometryMatrices_map`, gives an orthogonal lift.
+{name}`Matrix.exists_map_eq_of_mem_isometryMatrices_map`, gives an orthogonal lift.
 
 The lift's determinant squares to one and is congruent to one modulo the ideal. Invertibility of
-`2` then forces its determinant to equal one (`Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`), so the
-lift is special orthogonal.
+$`2` then forces its determinant to equal one ({name}`Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`), so
+the lift is special orthogonal.
 
 ## Main declarations
 
-* `Matrix.SpecialOrthogonalGroup.map_quotient_mk_surjective_of_sq_eq_bot`: special orthogonal
-  matrices lift across square-zero quotients when `2` is invertible.
+* {forward}`Matrix.SpecialOrthogonalGroup.map_quotient_mk_surjective_of_sq_eq_bot`: special
+  orthogonal matrices lift across square-zero quotients when $`2` is invertible.
 
 ## References
 
@@ -47,7 +50,7 @@ variable {R : Type u} [CommRing R]
 attribute [local instance] starRingOfComm
 
 /-- Every special orthogonal matrix modulo a square-zero ideal lifts to a special orthogonal
-matrix when `2` is invertible in the coefficient ring. -/
+matrix when $`2` is invertible in the coefficient ring. -/
 theorem map_quotient_mk_surjective_of_sq_eq_bot [Invertible (2 : R)]
     (I : Ideal R) (hI : I ^ 2 = (⊥ : Ideal R)) :
     Function.Surjective

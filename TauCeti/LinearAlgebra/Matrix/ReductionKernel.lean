@@ -19,49 +19,56 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Vec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Small integral lifts of a one-dimensional kernel modulo `p`
+# Small integral lifts of a one-dimensional kernel modulo $`p`
 
-Let `A` be an integer matrix whose entries are bounded by `B`, and let `p` be a prime with
-`N! * B ^ N < p`, where `N` is the number of columns. Suppose that the kernel of the reduction of
-`A` modulo `p` is a line, spanned by `x`. Then `x` lifts, up to a nonzero scalar, to a primitive
-integer vector `v` with `A *ᵥ v = 0` and entries bounded by `N! * max B 1 ^ N`
-(`Matrix.exists_primitive_mulVec_eq_zero_of_ker_map_eq_span`).
+Let $`A` be an integer matrix whose entries are bounded by $`B`, and let $`p` be a prime with
+$`N! \cdot B^N < p`, where $`N` is the number of columns. Suppose that the kernel of the reduction
+of $`A` modulo $`p` is a line, spanned by $`x`. Then $`x` lifts, up to a nonzero scalar, to a
+primitive integer vector $`v` with $`A v = 0` and entries bounded by $`N! \cdot \max(B, 1)^N`
+({forward}`Matrix.exists_primitive_mulVec_eq_zero_of_ker_map_eq_span`).
 
-The reduction has rank `N - 1`, so after adjoining a standard basis vector `eⱼ` with `x j ≠ 0` to
-`N - 1` independent rows, one obtains a square integer matrix `M` whose determinant is nonzero
-modulo `p`. A row of the adjugate of `Mᵀ` is the vector of cofactors along the adjoined row: it
-pairs each row of `A` with the determinant of a square matrix all of whose rows are rows of `A`.
-Such a determinant is divisible by `p`, since `x` is in the kernel of its reduction, and is
-smaller than `p` in absolute value by the Leibniz-expansion bound `N! * B ^ N` (`Matrix.det_le`),
-so it vanishes. Its
-pairing with `eⱼ` is `det M`, which is nonzero modulo `p`. Dividing the cofactor vector by the
-gcd of its entries makes it primitive without changing its reduction up to a unit.
+The reduction has rank $`N - 1`, so after adjoining a standard basis vector $`e_j` with $`x j \ne 0`
+to $`N - 1` independent rows, one obtains a square integer matrix $`M` whose determinant is nonzero
+modulo $`p`. A row of the adjugate of $`M^T` is the vector of cofactors along the adjoined row: it
+pairs each row of $`A` with the determinant of a square matrix all of whose rows are rows of $`A`.
+Such a determinant is divisible by $`p`, since $`x` is in the kernel of its reduction, and is
+smaller than $`p` in absolute value by the Leibniz-expansion bound $`N! \cdot B^N`
+({name}`Matrix.det_le`), so it vanishes. Its pairing with $`e_j` is $`\det M`, which is nonzero
+modulo $`p`. Dividing the cofactor vector by the gcd of its entries makes it primitive without
+changing its reduction up to a unit.
 
-For square matrices of size `n`, a subspace of matrices over `ZMod p` in which every invertible
-element is a multiple of one invertible `X` is the line through `X`, once `p > n`
-(`Submodule.eq_span_singleton_of_mem_of_det_ne_zero`). Thus a unique invertible projective
-solution `X` of small integral linear equations has a primitive integral representative `Q` of
-small height, with `det Q` prime to `p`
-(`Matrix.exists_primitive_mulVec_vec_eq_zero_of_unique_det_ne_zero`). This reconstruction is how
-an element of `PGL₂(𝔽_p)` cut out by a few small congruences is identified with the reduction of
-an integral matrix of determinant prime to `p`, for instance in arguments of Bakker and Tsimerman
-on curves in products of modular curves. Since a nonzero minor modulo `p` is a nonzero integer,
-the rational solutions also form a line, so the primitive `Q` is unique up to sign. For even `n`,
-in particular `n = 2`, `det (-Q) = det Q`, so `det Q` is determined, sign included. For `n = 2`, a
-primitive `Q` and `diagonal ![1, det Q]` have the same determinant and only units as common
-divisors of their entries, so the elementary divisor classification
-`Matrix.exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff` writes `Q` as `U * diagonal ![1, det Q] * V`
-with `U` and `V` in `SL₂(ℤ)`.
+For square matrices of size $`n`, a subspace of matrices over {forward_lean}`ZMod p` in which every
+invertible element is a multiple of one invertible $`X` is the line through $`X`, once $`p > n`
+({name}`Submodule.eq_span_singleton_of_mem_of_det_ne_zero`). Thus a unique invertible projective
+solution $`X` of small integral linear equations has a primitive integral representative $`Q` of
+small height, with $`\det Q` prime to $`p`
+({forward}`Matrix.exists_primitive_mulVec_vec_eq_zero_of_unique_det_ne_zero`). This reconstruction
+is how an element of $`\operatorname{PGL}_2(\mathbb{F}_p)` cut out by a few small congruences is
+identified with the reduction of an integral matrix of determinant prime to $`p`, for instance in
+arguments of Bakker and Tsimerman on curves in products of modular curves. Since a nonzero minor
+modulo $`p` is a nonzero integer, the rational solutions also form a line, so the primitive $`Q` is
+unique up to sign. For even $`n`, in particular $`n = 2`, $`\det (-Q) = \det Q`, so $`\det Q` is
+determined, sign included. For $`n = 2`, a primitive $`Q` and
+{forward_lean (ns := Matrix)}`diagonal ![1, det (Q : Matrix (Fin 2) (Fin 2) ℤ)]` have the same
+determinant and only units as common divisors of their entries, so the elementary divisor
+classification
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int")}`Matrix.exists_SL_mul_mul_eq_of_det_eq_of_dvd_iff`
+writes $`Q` as
+{forward_lean (ns := Matrix)}`(U : Matrix (Fin 2) (Fin 2) ℤ) * diagonal ![1, det (Q : Matrix (Fin 2) (Fin 2) ℤ)] * V`
+with $`U` and $`V` in $`\operatorname{SL}_2(\mathbb{Z})`.
 
 ## Main results
 
-* `Matrix.exists_primitive_mulVec_eq_zero_of_ker_map_eq_span`: a one-dimensional kernel modulo
-  `p` of a small integer matrix lifts to a small primitive integral kernel vector.
-* `Matrix.exists_primitive_mulVec_vec_eq_zero_of_unique_det_ne_zero`: a unique invertible
-  projective solution modulo `p` of small integral linear equations in the entries of a square
-  matrix lifts to a small primitive integral solution of determinant prime to `p`.
+* {forward}`Matrix.exists_primitive_mulVec_eq_zero_of_ker_map_eq_span`: a one-dimensional kernel
+  modulo $`p` of a small integer matrix lifts to a small primitive integral kernel vector.
+* {forward}`Matrix.exists_primitive_mulVec_vec_eq_zero_of_unique_det_ne_zero`: a unique invertible
+  projective solution modulo $`p` of small integral linear equations in the entries of a square
+  matrix lifts to a small primitive integral solution of determinant prime to $`p`.
 
 ## References
 
@@ -79,9 +86,9 @@ namespace Matrix
 variable {ι κ : Type*} [Finite ι] [Fintype κ] {p : ℕ} [Fact p.Prime]
 
 omit [Finite ι] in
-/-- A square integer matrix all of whose rows are rows of `A` has determinant zero, if the
-reduction of `A` modulo `p` has a nonzero kernel vector and `p` exceeds the bound
-`N! * B ^ N` on such determinants. -/
+/-- A square integer matrix all of whose rows are rows of {lean}`A` has determinant zero, if the
+reduction of {lean}`A` modulo {lean}`p` has a nonzero kernel vector and {lean}`p` exceeds the bound
+$`N! \cdot B^N` on such determinants. -/
 private theorem det_eq_zero_of_forall_exists_eq_row [DecidableEq κ] {A : Matrix ι κ ℤ} {B : ℕ}
     (hA : ∀ i j, |A i j| ≤ B) (hp : (Fintype.card κ)! * B ^ Fintype.card κ < p)
     {x : κ → ZMod p} (hx : x ≠ 0) (hAx : A.map (Int.castRingHom (ZMod p)) *ᵥ x = 0)
@@ -102,9 +109,9 @@ private theorem mulVec_eq_zero_of_ker_eq_span {R : Type*} [CommRing R] {A : Matr
     {x : κ → R} (hker : LinearMap.ker A.mulVecLin = R ∙ x) : A *ᵥ x = 0 := by
   simpa using (hker ▸ Submodule.mem_span_singleton_self x : x ∈ LinearMap.ker A.mulVecLin)
 
-/-- If the kernel of the reduction of `A` modulo `p` is the line through `x`, there is a square
-integer matrix `M` with a row `Pi.single j₀ 1`, whose other rows are rows of `A`, and whose
-determinant is nonzero modulo `p`. -/
+/-- If the kernel of the reduction of {lean}`A` modulo {lean}`p` is the line through {lean}`x`,
+there is a square integer matrix $`M` with a row {name}`Pi.single` j₀ 1, whose other rows are rows
+of {lean}`A`, and whose determinant is nonzero modulo {lean}`p`. -/
 private theorem exists_det_map_ne_zero [DecidableEq κ] {A : Matrix ι κ ℤ} {x : κ → ZMod p}
     (hx : x ≠ 0)
     (hker : LinearMap.ker (A.map (Int.castRingHom (ZMod p))).mulVecLin = ZMod p ∙ x) :
@@ -154,9 +161,9 @@ private theorem exists_det_map_ne_zero [DecidableEq κ] {A : Matrix ι κ ℤ} {
       ((linearIndependent_option'.2 ⟨hli, hnot⟩).comp σ σ.injective))).ne_zero
 
 omit [Finite ι] in
-/-- Dividing an integral kernel vector `w` of `A`, whose reduction is a multiple of `x` and is
-nonzero modulo `p`, by the gcd of its entries gives a primitive integral kernel vector, no larger
-than `w`, whose reduction is a nonzero multiple of `x`. -/
+/-- Dividing an integral kernel vector {lean}`w` of {lean}`A`, whose reduction is a multiple of
+{lean}`x` and is nonzero modulo {lean}`p`, by the gcd of its entries gives a primitive integral
+kernel vector, no larger than {lean}`w`, whose reduction is a nonzero multiple of {lean}`x`. -/
 private theorem exists_primitive_of_mulVec_eq_zero {A : Matrix ι κ ℤ} {w : κ → ℤ}
     (hAw : A *ᵥ w = 0) {x : κ → ZMod p} (hwx : (fun j ↦ (w j : ZMod p)) ∈ ZMod p ∙ x) {j₀ : κ}
     (hwj₀ : (w j₀ : ZMod p) ≠ 0) {C : ℤ} (hC : ∀ j, |w j| ≤ C) :
@@ -184,11 +191,11 @@ private theorem exists_primitive_of_mulVec_eq_zero {A : Matrix ι κ ℤ} {w : �
     simp only [Pi.smul_apply, smul_eq_mul, hwv', Int.cast_mul] at hj ⊢
     rw [mul_assoc, hj, inv_mul_cancel_left₀ hd]
 
-/-- **Small integral lift of a one-dimensional kernel modulo `p`.** Let `A` be an integer matrix
-with `N` columns and entries bounded by `B`, and `p` a prime with `N! * B ^ N < p`. If the kernel
-of the reduction of `A` modulo `p` is the line through `x ≠ 0`, then there is a primitive integer
-vector `v` with `A *ᵥ v = 0`, entries bounded by `N! * max B 1 ^ N`, and reduction a nonzero
-multiple of `x`. -/
+/-- *Small integral lift of a one-dimensional kernel modulo {lean}`p`.* Let {lean}`A` be an integer
+matrix with $`N` columns and entries bounded by {lean}`B`, and {lean}`p` a prime with
+$`N! \cdot B^N < p`. If the kernel of the reduction of {lean}`A` modulo {lean}`p` is the line
+through $`x \ne 0`, then there is a primitive integer vector $`v` with $`A v = 0`, entries bounded
+by $`N! \cdot \max(B, 1)^N`, and reduction a nonzero multiple of {lean}`x`. -/
 theorem exists_primitive_mulVec_eq_zero_of_ker_map_eq_span (A : Matrix ι κ ℤ) {B : ℕ}
     (hA : ∀ i j, |A i j| ≤ B) (hp : (Fintype.card κ)! * B ^ Fintype.card κ < p)
     {x : κ → ZMod p} (hx : x ≠ 0)
@@ -232,13 +239,14 @@ theorem exists_primitive_mulVec_eq_zero_of_ker_map_eq_span (A : Matrix ι κ ℤ
     simpa [hAw, Function.comp_def] using ((Int.castRingHom (ZMod p)).map_mulVec A w i).symm
   exact exists_primitive_of_mulVec_eq_zero hAw hwker hwj₀ hwbound
 
-/-- **Small primitive lift of a unique invertible projective solution.** Let `A` be a system of
-integral linear equations in the entries of an `n × n` matrix, with coefficients bounded by `B`;
-each row of `A` is one equation, read against the vectorization `Matrix.vec`. Let `p` be a prime
-with `N! * max B 1 ^ N < p` for `N = n²`. Suppose that `X` is an invertible solution modulo `p`
-and that every invertible solution modulo `p` is a multiple of `X`. Then there is a primitive
-integral solution `Q` with entries bounded by `N! * max B 1 ^ N`, whose reduction is a nonzero
-multiple of `X`; in particular `p` does not divide `det Q`. -/
+/-- *Small primitive lift of a unique invertible projective solution.* Let {lean}`A` be a system of
+integral linear equations in the entries of an $`n \times n` matrix, with coefficients bounded by
+{lean}`B`; each row of {lean}`A` is one equation, read against the vectorization {name}`Matrix.vec`.
+Let {lean}`p` be a prime with $`N! \cdot \max(B, 1)^N < p` for $`N = n^2`. Suppose that {lean}`X` is
+an invertible solution modulo {lean}`p` and that every invertible solution modulo {lean}`p` is a
+multiple of {lean}`X`. Then there is a primitive integral solution $`Q` with entries bounded by
+$`N! \cdot \max(B, 1)^N`, whose reduction is a nonzero multiple of {lean}`X`; in particular
+{lean}`p` does not divide $`\det Q`. -/
 theorem exists_primitive_mulVec_vec_eq_zero_of_unique_det_ne_zero {n : Type*} [Fintype n]
     [DecidableEq n] [Nonempty n] (A : Matrix ι (n × n) ℤ) {B : ℕ} (hA : ∀ i j, |A i j| ≤ B)
     (hp : (Fintype.card (n × n))! * max B 1 ^ Fintype.card (n × n) < p)

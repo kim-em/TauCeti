@@ -9,19 +9,22 @@ public import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plane rotations with nonzero entries
 
-A point `(c, s)` of the unit circle in a commutative ring gives the plane rotation
-`!![c, -s; s, c]`, an orthogonal matrix. Extended by the identity it is an orthogonal `n × n`
-matrix for every `n ≥ 2` whose first row has the entries `c` and `-s`. So as soon as `c * s ≠ 0`
-there is an orthogonal matrix `A` and labels `a ≠ b` with `A a a * A a b ≠ 0`: an orthogonal
-matrix that is not a signed permutation matrix.
+A point $`(c, s)` of the unit circle in a commutative ring gives the plane rotation
+{forward_lean}`!![c, -s; s, c]`, an orthogonal matrix. Extended by the identity it is an orthogonal
+$`n \times n` matrix for every $`n \ge 2` whose first row has the entries $`c` and $`-s`. So as soon
+as $`c \cdot s \ne 0` there is an orthogonal matrix $`A` and labels $`a \ne b` with
+$`A(a, a) \cdot A(a, b) \ne 0`: an orthogonal matrix that is not a signed permutation matrix.
 
 ## Main results
 
-* `TauCeti.exists_orthogonal_apply_mul_apply_ne_zero`: such an orthogonal matrix exists.
+* {forward}`TauCeti.exists_orthogonal_apply_mul_apply_ne_zero`: such an orthogonal matrix exists.
 -/
 
 public section
@@ -30,8 +33,9 @@ open Matrix
 
 namespace TauCeti
 
-/-- In dimension at least two, a plane rotation through `c` and `s` is an orthogonal matrix with
-`A a a * A a b ≠ 0` for two distinct labels `a` and `b`, as soon as `c * s ≠ 0`. -/
+/-- In dimension at least two, a plane rotation through $`c` and $`s` is an orthogonal matrix with
+$`A(a, a) \cdot A(a, b) \ne 0` for two distinct labels $`a` and $`b`, as soon as $`c \cdot s \ne 0`.
+-/
 theorem exists_orthogonal_apply_mul_apply_ne_zero {R : Type*} [CommRing R] {n : ℕ} (hn : 2 ≤ n)
     (hrot : ∃ c s : R, c ^ 2 + s ^ 2 = 1 ∧ c * s ≠ 0) :
     ∃ A : Matrix (Fin n) (Fin n) R, Aᵀ * A = 1 ∧ ∃ a b, a ≠ b ∧ A a a * A a b ≠ 0 := by

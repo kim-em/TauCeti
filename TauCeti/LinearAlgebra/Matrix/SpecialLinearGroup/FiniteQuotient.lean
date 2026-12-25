@@ -8,19 +8,21 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 
+set_option doc.verso true
+
 /-!
 # Special linear groups have no finite quotients in characteristic zero
 
-Every homomorphism from `SL n F` to a finite group is trivial when `F` has characteristic
-zero. More generally, the target may be any monoid with finitely many units. The same
-conclusion holds in any characteristic when the number of target units is nonzero in `F`.
-In characteristic zero, each elementary root subgroup is a copy of the divisible additive
-group of `F`, and these subgroups generate `SL n F`.
-No topology or continuity assumption is needed.
+Every homomorphism from $`\operatorname{SL}(n, F)` to a finite group is trivial when $`F` has
+characteristic zero. More generally, the target may be any monoid with finitely many units. The same
+conclusion holds in any characteristic when the number of target units is nonzero in $`F`. In
+characteristic zero, each elementary root subgroup is a copy of the divisible additive group of
+$`F`, and these subgroups generate $`\operatorname{SL}(n, F)`. No topology or continuity assumption
+is needed.
 
-This is the algebraic reason that a finite representation of a general linear group over
-a characteristic-zero field sees only its determinant. It applies in particular to
-finite-dimensional representations over finite coefficient fields of `GL₂(ℚ_p)`.
+This is the algebraic reason that a finite representation of a general linear group over a
+characteristic-zero field sees only its determinant. It applies in particular to finite-dimensional
+representations over finite coefficient fields of $`\operatorname{GL}_2(\mathbb{Q}_p)`.
 
 ## References
 

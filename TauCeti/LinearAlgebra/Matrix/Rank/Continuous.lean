@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 public import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Rank invariance for continuous families of idempotents
 
@@ -22,7 +24,7 @@ projection selecting a subrepresentation, so its multiplicity can be computed at
 parameter. No inner product, self-adjointness or characteristic-zero assumption is needed.
 
 The proofs use the closed rank bounds and the complementary-rank identity from
-`TauCeti.LinearAlgebra.Matrix.Rank`.
+{module}`TauCeti.LinearAlgebra.Matrix.Rank`.
 -/
 
 public section

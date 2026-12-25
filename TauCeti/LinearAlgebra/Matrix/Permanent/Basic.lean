@@ -9,18 +9,20 @@ public import Mathlib.LinearAlgebra.Matrix.Permanent
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.GroupTheory.Perm.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Expansion and reindexing of the permanent
 
 The permanent expands along any column by deleting that column and each possible row.
-The minors use the order-preserving maps `Fin.succAbove`. Independent equivalences of the
+The minors use the order-preserving maps {name}`Fin.succAbove`. Independent equivalences of the
 row and column indices preserve the permanent. These identities support iterated Gaussian
 covariance contractions. The product of the permanents on complementary sets enumerates
 the permutations preserving those sets.
 
-The column expansion adapts Mathlib's `Matrix.det_succ_column_zero`, `Matrix.det_succ_row`,
-and `Matrix.det_succ_column` in `Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`,
-with the alternating signs omitted.
+The column expansion adapts Mathlib's {name}`Matrix.det_succ_column_zero`,
+{name}`Matrix.det_succ_row`, and {name}`Matrix.det_succ_column` in
+{module}`Mathlib.LinearAlgebra.Matrix.Determinant.Basic`, with the alternating signs omitted.
 -/
 
 public section

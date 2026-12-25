@@ -7,31 +7,37 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses of principal blocks
 
-Let `Q` be a square matrix over a commutative ring and `A` a finite set of indices whose
-principal block `Q_{AA}` is invertible. Splitting the rows `Q_{A,·}` of `Q` into the columns in
-`A` and the columns outside `A`, the vector `Q_{AA}⁻¹ (Q v)_A` is `v_A` plus
-`Q_{AA}⁻¹ Q_{A,-A} v_{-A}`. This is the block-inverse identity behind conditioning a Gaussian
+Let $`Q` be a square matrix over a commutative ring and $`A` a finite set of indices whose principal
+block $`Q_{AA}` is invertible. Splitting the rows $`Q_{A,\cdot}` of $`Q` into the columns in $`A`
+and the columns outside $`A`, the vector $`Q_{AA}^{-1} (Q v)_A` is $`v_A` plus
+$`Q_{AA}^{-1} Q_{A,-A} v_{-A}`. This is the block-inverse identity behind conditioning a Gaussian
 vector through its precision matrix.
 
-It also records the covariance and cross-product identities for these normalized rows, and, for
-a selection `e : r → n` of rows of an `n × r` matrix `x` whose square block
-`x' = x.submatrix e id` is invertible, that the rows `e` of `x * x'⁻¹` form the identity matrix.
+It also records the covariance and cross-product identities for these normalized rows, and, for a
+selection $`e : r \to n` of rows of an $`n \times r` matrix $`x` whose square block
+$`x' = \operatorname{submatrix}(x, e, \operatorname{id})` is invertible, that the rows $`e` of
+$`x \cdot x'^{-1}` form the identity matrix.
 
 ## Main results
 
-* `Matrix.inv_submatrix_mulVec_submatrix_mulVec_apply`: the entries of `Q_{AA}⁻¹ (Q v)_A`.
-* `Matrix.inv_submatrix_mul_mul_inv_mul_transpose`: normalized rows transport `Q⁻¹` to `Q_{AA}⁻¹`.
-* `Matrix.inv_submatrix_mul_mul_inv_mul_transpose_submatrix_eq_zero`: the cross product with
-  coordinate selectors outside the block vanishes.
-* `Matrix.submatrix_mul_nonsing_inv_submatrix`: the rows `e` of `x * x'⁻¹` form the identity
-  matrix, entrywise `Matrix.mul_nonsing_inv_submatrix_apply`.
+* {forward}`Matrix.inv_submatrix_mulVec_submatrix_mulVec_apply`: the entries of
+  $`Q_{AA}^{-1} (Q v)_A`.
+* {forward}`Matrix.inv_submatrix_mul_mul_inv_mul_transpose`: normalized rows transport $`Q^{-1}` to
+  $`Q_{AA}^{-1}`.
+* {forward}`Matrix.inv_submatrix_mul_mul_inv_mul_transpose_submatrix_eq_zero`: the cross product
+  with coordinate selectors outside the block vanishes.
+* {forward}`Matrix.submatrix_mul_nonsing_inv_submatrix`: the rows $`e` of $`x \cdot x'^{-1}` form
+  the identity matrix, entrywise {forward}`Matrix.mul_nonsing_inv_submatrix_apply`.
 
-The statement is adapted from `MSSS/Lattice/GaussianMarkov.lean` of
-<https://github.com/bjbraams/lean-MSSS>, with blocks indexed by finite sets.
+The statement is adapted from the file MSSS/Lattice/GaussianMarkov.lean of
+{url}`https://github.com/bjbraams/lean-MSSS`, with blocks indexed by finite sets.
 -/
 
 public section
@@ -43,8 +49,9 @@ namespace Matrix
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [CommRing α]
 
-/-- **Entries of the precision residual.** If the principal block `Q_{AA}` is invertible, the
-`a`-th entry of `Q_{AA}⁻¹ (Q v)_A` is `v_a + ∑_{j ∉ A} (Q_{AA}⁻¹ Q_{A,-A})_{aj} v_j`. -/
+/-- *Entries of the precision residual.* If the principal block $`Q_{AA}` is invertible, the
+{lean}`a`-th entry of $`Q_{AA}^{-1} (Q v)_A` is
+$`v_a + \sum_{j \notin A} (Q_{AA}^{-1} Q_{A,-A})_{aj} v_j`. -/
 theorem inv_submatrix_mulVec_submatrix_mulVec_apply {Q : Matrix ι ι α} {A : Finset ι}
     (hQ : IsUnit (Q.submatrix ((↑) : A → ι) ((↑) : A → ι)).det) (v : ι → α) (a : A) :
     ((Q.submatrix ((↑) : A → ι) ((↑) : A → ι))⁻¹ *ᵥ (Q.submatrix ((↑) : A → ι) id *ᵥ v)) a =
@@ -113,14 +120,15 @@ section RowSelection
 
 variable {r n : Type*} [Fintype r] [DecidableEq r] {e : r → n} {x : Matrix n r α}
 
-/-- If the block `x' = x.submatrix e id` of the rows `e` of `x` is invertible, the rows `e` of
-`x * x'⁻¹` form the identity matrix. -/
+/-- If the block $`x' = \operatorname{submatrix}(x, e, \operatorname{id})` of the rows {lean}`e` of
+{lean}`x` is invertible, the rows {lean}`e` of $`x \cdot x'^{-1}` form the identity matrix. -/
 theorem submatrix_mul_nonsing_inv_submatrix (h : IsUnit (x.submatrix e id).det) :
     (x * (x.submatrix e id)⁻¹).submatrix e id = 1 := by
   rw [submatrix_mul _ _ _ id _ Function.bijective_id, submatrix_id_id, mul_nonsing_inv _ h]
 
-/-- If the block `x' = x.submatrix e id` of the rows `e` of `x` is invertible, the entry of
-`x * x'⁻¹` at the row `e c` and the column `b` is the entry `(c, b)` of the identity matrix. -/
+/-- If the block $`x' = \operatorname{submatrix}(x, e, \operatorname{id})` of the rows {lean}`e` of
+{lean}`x` is invertible, the entry of $`x \cdot x'^{-1}` at the row {lean}`e c` and the column
+{lean}`b` is the entry $`(c, b)` of the identity matrix. -/
 theorem mul_nonsing_inv_submatrix_apply (h : IsUnit (x.submatrix e id).det) (c b : r) :
     (x * (x.submatrix e id)⁻¹) (e c) b = (1 : Matrix r r α) c b :=
   congrFun₂ (submatrix_mul_nonsing_inv_submatrix h) c b

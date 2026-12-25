@@ -12,31 +12,37 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinants `det (1 - A ^ n)` of a `2 × 2` matrix of determinant `± 1`
+# The determinants $`\det (1 - A^n)` of a $`2 \times 2` matrix of determinant $`\pm 1`
 
-Let `A` be a `2 × 2` matrix over a linearly ordered commutative ring, with trace `τ` and
-determinant `δ = ± 1`. The condition `τ ≠ 0` and `1 + δ ≤ |τ|` determines the sign of
-`det (1 - A ^ n)` for every `n`. For a real matrix it holds when `A` is hyperbolic, which is
-`1 + δ < |τ|` (`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`), and it also admits
-`|τ| = 2` for `δ = 1`. With `σ` the sign of `τ`, the traces `sₙ = σⁿ tr (A ^ n)` of the powers
-of `σ A` satisfy `s₀ = 2`, `s₁ = |τ|` and `sₙ₊₂ = |τ| sₙ₊₁ - δ sₙ`, so `1 + δⁿ ≤ sₙ`. Since
-`det (1 - A ^ n) = 1 - tr (A ^ n) + δⁿ`, this gives
+Let $`A` be a $`2 \times 2` matrix over a linearly ordered commutative ring, with trace $`\tau` and
+determinant $`\delta = \pm 1`. The condition $`\tau \ne 0` and $`1 + \delta \le |\tau|` determines
+the sign of $`\det (1 - A^n)` for every $`n`. For a real matrix it holds when $`A` is hyperbolic,
+which is $`1 + \delta < |\tau|`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo.UnitCircle")}`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`),
+and it also admits $`|\tau| = 2` for $`\delta = 1`. With $`\sigma` the sign of $`\tau`, the traces
+$`s_n = \sigma^n tr (A^n)` of the powers of $`\sigma A` satisfy $`s_0 = 2`, $`s_1 = |\tau|` and
+$`s_{n+2} = |\tau| s_{n+1} - \delta s_n`, so $`1 + \delta^n \le s_n`. Since
+$`\det (1 - A^n) = 1 - tr (A^n) + \delta^n`, this gives
 
-`|det (1 - A ^ n)| = σⁿ (tr (A ^ n) - 1 - δⁿ)`
+$`|\det (1 - A^n)| = \sigma^n (tr (A^n) - 1 - \delta^n)`
 
-(`Matrix.abs_det_one_sub_pow_fin_two`). For an integer matrix, `|det (1 - A ^ n)|` is the number
-of fixed points of the `n`-th iterate of the endomorphism of the torus `ℝ² / ℤ²` that `A` induces,
-so this expresses those counts through the traces of the powers of `A`. Without the condition the
-formula fails: the rotation `!![0, -1; 1, 0]` has `τ = 0`, and `!![0, 1; -1, 1]`, of order six,
-has `δ = 1` and `τ = 1`.
+({forward}`Matrix.abs_det_one_sub_pow_fin_two`). For an integer matrix, $`|\det (1 - A^n)|` is the
+number of fixed points of the $`n`-th iterate of the endomorphism of the torus
+$`\mathbb{R}^2 / \mathbb{Z}^2` that $`A` induces, so this expresses those counts through the traces
+of the powers of $`A`. Without the condition the formula fails: the rotation {lean}`!![0, -1; 1, 0]`
+has $`\tau = 0`, and {lean}`!![0, 1; -1, 1]`, of order six, has $`\delta = 1` and $`\tau = 1`.
 
 ## Main results
 
-* `Matrix.abs_det_one_sub_pow_fin_two`: if `|det A| = 1`, `trace A ≠ 0` and
-  `1 + det A ≤ |trace A|`, then `|det (1 - A ^ n)| = σⁿ (tr (A ^ n) - 1 - (det A)ⁿ)` with `σ` the
-  sign of `trace A`.
+* {forward}`Matrix.abs_det_one_sub_pow_fin_two`: if $`|\det A| = 1`, {tactic}`trace A ≠ 0` and
+  $`1 + \det A \le |\operatorname{trace} A|`, then
+  $`|\det (1 - A^n)| = \sigma^n (tr (A^n) - 1 - (\det A)^n)` with $`\sigma` the sign of
+  {tactic}`trace A`.
 
 ## References
 
@@ -53,9 +59,9 @@ section Ordered
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- For a `2 × 2` matrix `A` with `|det A| = 1`, `trace A ≠ 0` and `1 + det A ≤ |trace A|`, the
-traces `sₙ = σⁿ tr (A ^ n)` of the powers of `σ A`, where `σ` is the sign of `trace A`, satisfy
-`1 + (det A)ⁿ ≤ sₙ`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` with {lean}`|det A| = 1`, {lean}`trace A ≠ 0` and
+{lean}`1 + det A ≤ |trace A|`, the traces $`s_n = \sigma^n tr (A^n)` of the powers of $`\sigma A`,
+where $`\sigma` is the sign of {lean}`trace A`, satisfy $`1 + (\det A)^n \le s_n`. -/
 private theorem one_add_det_pow_le_sign_pow_mul_trace_pow {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : |A.det| = 1) (htr : A.trace ≠ 0) (h : 1 + A.det ≤ |A.trace|) (n : ℕ) :
     1 + A.det ^ n ≤ (SignType.sign A.trace : R) ^ n * (A ^ n).trace := by
@@ -101,15 +107,16 @@ private theorem one_add_det_pow_le_sign_pow_mul_trace_pow {A : Matrix (Fin 2) (F
     · rw [ho.neg_one_pow]
       linarith [(hpos n).1]
 
-/-- **The determinants `det (1 - A ^ n)` of a `2 × 2` matrix of determinant `± 1`.** If a `2 × 2`
-matrix `A` over a linearly ordered commutative ring has `|det A| = 1`, `trace A ≠ 0` and
-`1 + det A ≤ |trace A|`, then for every `n`, with `σ` the sign of `trace A`,
+/-- *The determinants {lean}`det (1 - A ^ n)` of a $`2 \times 2` matrix of determinant $`\pm 1`.* If
+a $`2 \times 2` matrix {lean}`A` over a linearly ordered commutative ring has {lean}`|det A| = 1`,
+{lean}`trace A ≠ 0` and {lean}`1 + det A ≤ |trace A|`, then for every {lean}`n`, with $`\sigma` the
+sign of {lean}`trace A`,
 
-`|det (1 - A ^ n)| = σⁿ (tr (A ^ n) - 1 - (det A)ⁿ)`.
+$`|\det (1 - A^n)| = \sigma^n (tr (A^n) - 1 - (\det A)^n)`.
 
-The condition holds when no complex eigenvalue of `A` has modulus one
-(`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`), and also for `|trace A| = 2` when
-`det A = 1`. -/
+The condition holds when no complex eigenvalue of {lean}`A` has modulus one
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo.UnitCircle")}`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`),
+and also for {lean}`|trace A| = 2` when {lean}`det A = 1`. -/
 theorem abs_det_one_sub_pow_fin_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : |A.det| = 1)
     (htr : A.trace ≠ 0) (h : 1 + A.det ≤ |A.trace|) (n : ℕ) :
     |(1 - A ^ n).det| = (SignType.sign A.trace : R) ^ n * ((A ^ n).trace - 1 - A.det ^ n) := by

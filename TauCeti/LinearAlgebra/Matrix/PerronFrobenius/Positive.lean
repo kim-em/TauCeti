@@ -12,26 +12,30 @@ public import TauCeti.LinearAlgebra.Eigenspace.Matrix
 public import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.CollatzWielandt
 import TauCeti.LinearAlgebra.Matrix.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Perron–Frobenius theorem for positive matrices
 
 A square real matrix all of whose entries are strictly positive has an eigenvector all of whose
-entries are strictly positive, for a positive eigenvalue `r`, the **Perron root**. This eigenvector
-is unique up to a scalar: every eigenvector for `r`, of any sign, is a multiple of it, and every
+entries are strictly positive, for a positive eigenvalue $`r`, the *Perron root*. This eigenvector
+is unique up to a scalar: every eigenvector for $`r`, of any sign, is a multiple of it, and every
 nonzero entrywise nonnegative eigenvector, for any eigenvalue, is a positive multiple of it.
-Finally `r` is the spectral radius: every complex eigenvalue has modulus at most `r`, and `r` is
-the only one of modulus `r`.
+Finally $`r` is the spectral radius: every complex eigenvalue has modulus at most $`r`, and $`r` is
+the only one of modulus $`r`.
 
 The comparison arguments work over any linearly ordered semifield; the eigenspace statement for
-vectors of arbitrary sign uses a linearly ordered field. Their heart is the Collatz–Wielandt
-bound `Matrix.le_of_smul_le_mulVec`, from the module
-`TauCeti.LinearAlgebra.Matrix.PerronFrobenius.CollatzWielandt`: if `A` is entrywise nonnegative and
-`A v ≤ r v` with `v` strictly positive, then `t y ≤ A y` for a nonzero nonnegative `y` forces
-`t ≤ r`. This bound, and with it the spectral radius statement, needs only nonnegativity of `A`
-once a strictly positive eigenvector is given. Existence is specific to `ℝ`: the Perron root is the
-largest `t` for which some point `x` of the standard simplex (Mathlib's `Convexity.StdSimplex`)
-satisfies `t x ≤ A x`, and the maximum exists by compactness.
+vectors of arbitrary sign uses a linearly ordered field. Their heart is the Collatz–Wielandt bound
+{name}`Matrix.le_of_smul_le_mulVec`, from the module
+{module}`TauCeti.LinearAlgebra.Matrix.PerronFrobenius.CollatzWielandt`: if $`A` is entrywise
+nonnegative and $`A v \le r v` with $`v` strictly positive, then $`t y \le A y` for a nonzero
+nonnegative $`y` forces $`t \le r`. This bound, and with it the spectral radius statement, needs
+only nonnegativity of $`A` once a strictly positive eigenvector is given. Existence is specific to
+$`\mathbb{R}`: the Perron root is the largest $`t` for which some point $`x` of the standard simplex
+(Mathlib's {name}`Convexity.StdSimplex`) satisfies $`t x \le A x`, and the maximum exists by
+compactness.
 
 These are the statements used to define the Frobenius–Perron dimension of a transitive based ring:
 there one applies them to the matrix of multiplication by the sum of all basis elements, which is
@@ -40,25 +44,26 @@ the other structure matrices act on the Perron eigenvector by scalars.
 
 ## Main results
 
-* `Matrix.exists_eq_smul_of_mulVec_eq_smul`: for a strictly positive matrix, the eigenspace of a
-  strictly positive eigenvector is spanned by it.
-* `Matrix.eq_of_mulVec_eq_smul_of_nonneg` and `Matrix.exists_pos_eq_smul_of_mulVec_eq_smul`:
-  a nonzero nonnegative eigenvector of a strictly positive matrix has the Perron root as
-  eigenvalue, and is a positive multiple of the Perron eigenvector.
-* `Matrix.exists_mulVec_eq_smul_of_pos`: a strictly positive real matrix has a strictly positive
-  eigenvector with positive eigenvalue.
-* `Matrix.spectralRadius_eq_of_mulVec_eq_smul_of_forall_norm_le`: an eigenvalue of a
+* {forward}`Matrix.exists_eq_smul_of_mulVec_eq_smul`: for a strictly positive matrix, the eigenspace
+  of a strictly positive eigenvector is spanned by it.
+* {forward}`Matrix.eq_of_mulVec_eq_smul_of_nonneg` and
+  {forward}`Matrix.exists_pos_eq_smul_of_mulVec_eq_smul`: a nonzero nonnegative eigenvector of a
+  strictly positive matrix has the Perron root as eigenvalue, and is a positive multiple of the
+  Perron eigenvector.
+* {forward}`Matrix.exists_mulVec_eq_smul_of_pos`: a strictly positive real matrix has a strictly
+  positive eigenvector with positive eigenvalue.
+* {forward}`Matrix.spectralRadius_eq_of_mulVec_eq_smul_of_forall_norm_le`: an eigenvalue of a
   real eigenvector that bounds the modulus of every complex eigenvalue is the spectral radius.
-* `Matrix.spectralRadius_eq_of_mulVec_eq_smul`: the eigenvalue of a strictly positive eigenvector
-  of a nonnegative real matrix is its spectral radius.
-* `Matrix.eq_of_norm_eq_of_mulVec_eq_smul`: the Perron root of a strictly positive matrix is its
-  only complex eigenvalue of maximal modulus.
+* {forward}`Matrix.spectralRadius_eq_of_mulVec_eq_smul`: the eigenvalue of a strictly positive
+  eigenvector of a nonnegative real matrix is its spectral radius.
+* {forward}`Matrix.eq_of_norm_eq_of_mulVec_eq_smul`: the Perron root of a strictly positive matrix
+  is its only complex eigenvalue of maximal modulus.
 
 ## References
 
-* E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006), Chapter 1.
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
-  Monographs **205**, AMS (2015), Sections 3.2 (the Frobenius–Perron theorem) and 3.3
+* E. Seneta, _Non-negative Matrices and Markov Chains_, Springer (2006), Chapter 1.
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
+  Monographs *205*, AMS (2015), Sections 3.2 (the Frobenius–Perron theorem) and 3.3
   (Frobenius–Perron dimensions).
 -/
 
@@ -133,9 +138,9 @@ section OrderedField
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {A : Matrix n n K}
   {v w : n → K} {r μ : K}
 
-/-- For a strictly positive matrix, the eigenspace of an eigenvector `v` with strictly positive
-entries is spanned by `v`: every eigenvector for the same eigenvalue, of any sign, is a multiple
-of `v`. -/
+/-- For a strictly positive matrix, the eigenspace of an eigenvector {lean}`v` with strictly
+positive entries is spanned by {lean}`v`: every eigenvector for the same eigenvalue, of any sign, is
+a multiple of {lean}`v`. -/
 theorem exists_eq_smul_of_mulVec_eq_smul (hA : ∀ i j, 0 < A i j) (hv : ∀ i, 0 < v i)
     (hAv : A *ᵥ v = r • v) (hAw : A *ᵥ w = r • w) : ∃ c : K, w = c • v := by
   classical
@@ -150,9 +155,10 @@ theorem exists_eq_smul_of_mulVec_eq_smul (hA : ∀ i j, 0 < A i j) (hv : ∀ i, 
   · exact hij ▸ .refl
   · exact .single ⟨hij, (hoff hij).symm ▸ hA i j⟩
 
-/-- If `r x ≤ A x` for a nonzero nonnegative vector `x` and a strictly positive matrix `A`, but `x`
-is not an eigenvector for `r`, then some probability vector `y` satisfies `(r + ε) y ≤ A y` for
-some `ε > 0`: namely `A x`, rescaled. -/
+/-- If $`r x \le A x` for a nonzero nonnegative vector {lean}`x` and a strictly positive matrix
+{lean}`A`, but {lean}`x` is not an eigenvector for {lean}`r`, then some probability vector $`y`
+satisfies $`(r + \varepsilon) y \le A y` for some $`\varepsilon > 0`: namely {lean}`A *ᵥ x`,
+rescaled. -/
 private theorem exists_add_smul_le_mulVec {x : n → K} (hA : ∀ i j, 0 < A i j) (hx : 0 ≤ x)
     (hx0 : x ≠ 0) (hxr : r • x ≤ A *ᵥ x) (hne : A *ᵥ x ≠ r • x) :
     ∃ ε : K, 0 < ε ∧ ∃ y : n → K, 0 ≤ y ∧ ∑ i, y i = 1 ∧ (r + ε) • y ≤ A *ᵥ y := by
@@ -182,8 +188,9 @@ section Real
 
 variable {A : Matrix n n ℝ} {v : n → ℝ} {r : ℝ}
 
-/-- If `t x ≤ A x` for a point `x` of the standard simplex and a nonnegative matrix `A`, then `t` is
-at most the sum of the entries of `A`. This bounds the set maximized in the existence proof. -/
+/-- If $`t x \le A x` for a point {lean}`x` of the standard simplex and a nonnegative matrix
+{lean}`A`, then {lean}`t` is at most the sum of the entries of {lean}`A`. This bounds the set
+maximized in the existence proof. -/
 private theorem le_sum_of_smul_le_mulVec (hA : ∀ i j, 0 ≤ A i j) {x : n → ℝ} {t : ℝ}
     (hx : x ∈ Set.range fun s : StdSimplex ℝ n => ⇑s.weights) (h : t • x ≤ A *ᵥ x) :
     t ≤ ∑ i, ∑ j, A i j := by
@@ -193,9 +200,9 @@ private theorem le_sum_of_smul_le_mulVec (hA : ∀ i j, 0 ≤ A i j) {x : n → 
     _ ≤ ∑ i, ∑ j, A i j := Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
         mul_le_of_le_one_right (hA i j) (s.weights_apply_le_one j)
 
-/-- The pairs `(x, t)` with `x` in the standard simplex, `t ∈ [0, M]` and `t x ≤ A x` form a compact
-set. When `A` is strictly positive, `n` is nonempty and `M` is the sum of the entries of `A`, the
-Perron root is the largest `t` occurring in it. -/
+/-- The pairs $`(x, t)` with $`x` in the standard simplex, $`t \in [0, M]` and $`t x \le A x` form a
+compact set. When {lean}`A` is strictly positive, {lean}`n` is nonempty and {lean}`M` is the sum of
+the entries of {lean}`A`, the Perron root is the largest $`t` occurring in it. -/
 private theorem isCompact_setOf_smul_le_mulVec (A : Matrix n n ℝ) (M : ℝ) :
     IsCompact ((Set.range fun s : StdSimplex ℝ n => ⇑s.weights) ×ˢ Set.Icc 0 M ∩
       {p | p.2 • p.1 ≤ A *ᵥ p.1}) :=
@@ -203,14 +210,14 @@ private theorem isCompact_setOf_smul_le_mulVec (A : Matrix n n ℝ) (M : ℝ) :
     isCompact_Icc).inter_right <| isClosed_le (continuous_snd.smul continuous_fst)
       (continuous_const.matrix_mulVec continuous_fst)
 
-/-- **Perron–Frobenius theorem for positive matrices**, existence: a real square matrix whose
+/-- *Perron–Frobenius theorem for positive matrices*, existence: a real square matrix whose
 entries are all strictly positive has an eigenvector whose entries are all strictly positive, for a
 strictly positive eigenvalue.
 
-When `n` is nonempty, this eigenvalue is the spectral radius
-(`Matrix.spectralRadius_eq_of_mulVec_eq_smul`), and the eigenvector is unique up to a scalar
-(`Matrix.exists_eq_smul_of_mulVec_eq_smul`).  For empty `n` the statement holds trivially, with
-the zero vector. -/
+When {lean}`n` is nonempty, this eigenvalue is the spectral radius
+({forward}`Matrix.spectralRadius_eq_of_mulVec_eq_smul`), and the eigenvector is unique up to a
+scalar ({name}`Matrix.exists_eq_smul_of_mulVec_eq_smul`). For empty {lean}`n` the statement holds
+trivially, with the zero vector. -/
 theorem exists_mulVec_eq_smul_of_pos (hA : ∀ i j, 0 < A i j) :
     ∃ r : ℝ, 0 < r ∧ ∃ v : n → ℝ, (∀ i, 0 < v i) ∧ A *ᵥ v = r • v := by
   classical
@@ -246,9 +253,9 @@ theorem exists_mulVec_eq_smul_of_pos (hA : ∀ i j, 0 < A i j) :
   rw [heig] at h
   exact pos_of_mul_pos_left h (hx i₀)
 
-/-- If `A v = r v` for a strictly positive real matrix `A` and a vector `v` with strictly positive
-entries, then the moduli of the entries of a complex eigenvector of `A` for an eigenvalue of
-modulus `r` form an eigenvector for `r`. -/
+/-- If {lean}`A *ᵥ v = r • v` for a strictly positive real matrix {lean}`A` and a vector {lean}`v`
+with strictly positive entries, then the moduli of the entries of a complex eigenvector of {lean}`A`
+for an eigenvalue of modulus {lean}`r` form an eigenvector for {lean}`r`. -/
 private theorem mulVec_norm_eq_smul_of_norm_eq (hA : ∀ i j, 0 < A i j) (hv : ∀ i, 0 < v i)
     (hAv : A *ᵥ v = r • v) {μ : ℂ} {z : n → ℂ} (hz : z ≠ 0) (hAz : A.map (↑) *ᵥ z = μ • z)
     (hμ : ‖μ‖ = r) : (A *ᵥ fun i => ‖z i‖) = r • fun i => ‖z i‖ := by
@@ -262,9 +269,10 @@ private theorem mulVec_norm_eq_smul_of_norm_eq (hA : ∀ i j, 0 < A i j) (hv : �
     simp at hw1
   linarith [le_of_smul_le_mulVec (fun i j => (hA i j).le) hv hAv.le hw hw0 hwA]
 
-/-- **Perron–Frobenius**: the Perron root `r` of a strictly positive real square matrix is its only
-complex eigenvalue of modulus `r`. Together with `Matrix.norm_le_of_mulVec_le_smul`, every other
-complex eigenvalue has modulus strictly smaller than `r`. -/
+/-- *Perron–Frobenius*: the Perron root {lean}`r` of a strictly positive real square matrix is its
+only complex eigenvalue of modulus {lean}`r`. Together with
+{name}`Matrix.norm_le_of_mulVec_le_smul`, every other complex eigenvalue has modulus strictly
+smaller than {lean}`r`. -/
 theorem eq_of_norm_eq_of_mulVec_eq_smul (hA : ∀ i j, 0 < A i j) (hv : ∀ i, 0 < v i)
     (hAv : A *ᵥ v = r • v) {μ : ℂ} {z : n → ℂ} (hz : z ≠ 0) (hAz : A.map (↑) *ᵥ z = μ • z)
     (hμ : ‖μ‖ = r) : μ = r := by
@@ -307,9 +315,9 @@ theorem eq_of_norm_eq_of_mulVec_eq_smul (hA : ∀ i j, 0 < A i j) (hv : ∀ i, 0
   push_cast at hcz hcs ⊢
   linear_combination (-μ) * hcz - c * hs' + hcs + (‖s‖ : ℂ) * hs''
 
-/-- If a real square matrix `A` has a nonzero real eigenvector for an eigenvalue `r`, and `r`
-bounds the modulus of every complex eigenvalue of `A`, then `r` is the spectral radius of `A`,
-viewed as a complex matrix. -/
+/-- If a real square matrix {lean}`A` has a nonzero real eigenvector for an eigenvalue {lean}`r`,
+and {lean}`r` bounds the modulus of every complex eigenvalue of {lean}`A`, then {lean}`r` is the
+spectral radius of {lean}`A`, viewed as a complex matrix. -/
 theorem spectralRadius_eq_of_mulVec_eq_smul_of_forall_norm_le (hv0 : v ≠ 0)
     (hAv : A *ᵥ v = r • v)
     (hμ : ∀ (μ : ℂ) (z : n → ℂ), z ≠ 0 → A.map (↑) *ᵥ z = μ • z → ‖μ‖ ≤ r) :
@@ -334,10 +342,11 @@ theorem spectralRadius_eq_of_mulVec_eq_smul_of_forall_norm_le (hv0 : v ≠ 0)
       (mem_spectrum_iff_exists_mulVec_eq_smul.2 ⟨_, hz, hAz⟩) ?_
     rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg hr]
 
-/-- **Perron–Frobenius**: the eigenvalue `r` of an eigenvector with strictly positive entries of an
-entrywise nonnegative real square matrix is the spectral radius of the matrix, viewed as a complex
-matrix. Together with `Matrix.exists_mulVec_eq_smul_of_pos`, a strictly positive matrix has its
-spectral radius as an eigenvalue, with an eigenvector whose entries are strictly positive. -/
+/-- *Perron–Frobenius*: the eigenvalue {lean}`r` of an eigenvector with strictly positive entries of
+an entrywise nonnegative real square matrix is the spectral radius of the matrix, viewed as a
+complex matrix. Together with {name}`Matrix.exists_mulVec_eq_smul_of_pos`, a strictly positive
+matrix has its spectral radius as an eigenvalue, with an eigenvector whose entries are strictly
+positive. -/
 theorem spectralRadius_eq_of_mulVec_eq_smul [Nonempty n] (hA : ∀ i j, 0 ≤ A i j)
     (hv : ∀ i, 0 < v i) (hAv : A *ᵥ v = r • v) :
     spectralRadius ℂ (A.map (↑) : Matrix n n ℂ) = ENNReal.ofReal r := by

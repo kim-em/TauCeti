@@ -8,18 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of products with an inverse
 
-For an invertible matrix `G` and any square matrix `P`, the trace of `G⁻¹ (Pᵀ G + G P)` is
-`2 trace P`. This is the algebra that turns Jacobi's formula into the derivative of a Gram
-determinant: if a Gram matrix varies as `dG = Pᵀ G + G P`, then `d (det G) = 2 det G trace P`.
+For an invertible matrix $`G` and any square matrix $`P`, the trace of $`G^{-1}(P^{T} G + G P)` is
+$`2 \operatorname{trace}(P)`. This is the algebra that turns Jacobi's formula into the derivative of
+a Gram determinant: if a Gram matrix varies as $`dG = P^{T} G + G P`, then
+$`d(\det G) = 2 \det G \operatorname{trace}(P)`.
 
 ## Main results
 
-* `Matrix.trace_nonsing_inv_mul_transpose_mul_add_mul`: `trace (G⁻¹ (Pᵀ G + G P)) = 2 trace P`.
-* `LinearMap.trace_ringInverse_mul_eq_matrix_trace`: the matrix formula for `trace (A⁻¹ B)`.
+* {forward}`Matrix.trace_nonsing_inv_mul_transpose_mul_add_mul`:
+  $`\operatorname{trace}(G^{-1}(P^{T} G + G P)) = 2 \operatorname{trace}(P)`.
+* {forward}`LinearMap.trace_ringInverse_mul_eq_matrix_trace`: the matrix formula for
+  {tactic}`trace (A⁻¹ B)`.
 -/
 
 public section
@@ -28,7 +34,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- For an invertible matrix `G`, the trace of `G⁻¹ (Pᵀ G + G P)` is `2 trace P`. -/
+/-- For an invertible matrix {lean}`G`, the trace of $`G^{-1}(P^{T} G + G P)` is
+$`2 \operatorname{trace}(P)`. -/
 theorem trace_nonsing_inv_mul_transpose_mul_add_mul {G : Matrix n n R} (hG : IsUnit G.det)
     (P : Matrix n n R) : (G⁻¹ * (Pᵀ * G + G * P)).trace = 2 * P.trace := by
   rw [Matrix.mul_add, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hG,
@@ -41,8 +48,8 @@ namespace LinearMap
 
 variable {ι R M : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The trace of the ring inverse of `A` composed with `B` equals the trace of the corresponding
-matrix product. -/
+/-- The trace of the ring inverse of {lean}`A` composed with {lean}`B` equals the trace of the
+corresponding matrix product. -/
 theorem trace_ringInverse_mul_eq_matrix_trace (b : Module.Basis ι R M) (A B : M →ₗ[R] M) :
     trace R M (Ring.inverse A * B) = Matrix.trace ((toMatrix b b A)⁻¹ * toMatrix b b B) := by
   rw [trace_eq_matrix_trace R b, toMatrix_mul, toMatrix_ringInverse]

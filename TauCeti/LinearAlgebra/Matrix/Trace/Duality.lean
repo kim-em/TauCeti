@@ -7,17 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace duality for square matrices
 
-Over a commutative semiring `R`, every linear functional `f` on `n × n` matrices is of the form
-`x ↦ Tr (ρ x)` for a unique matrix `ρ`, `LinearMap.existsUnique_trace_mul_eq`: the entries of `ρ`
-are the values of `f` on the matrix units.
+Over a commutative semiring $`R`, every linear functional $`f` on $`n \times n` matrices is of the
+form $`x \mapsto \operatorname{Tr}(\rho x)` for a unique matrix $`\rho`,
+{forward}`LinearMap.existsUnique_trace_mul_eq`: the entries of $`\rho` are the values of $`f` on the
+matrix units.
 
-A square matrix `M` is scalar exactly when the functional `x ↦ Tr (M x)` is tracial, that is
-`Tr (M a b) = Tr (M b a)` for all `a, b`, `Matrix.mem_range_scalar_iff_trace_mul_mul_comm`:
-by nondegeneracy of the trace form such an `M` commutes with every matrix.
+A square matrix $`M` is scalar exactly when the functional $`x \mapsto \operatorname{Tr}(M x)` is
+tracial, that is $`\operatorname{Tr}(M(a, b)) = \operatorname{Tr}(M(b, a))` for all $`a, b`,
+{forward}`Matrix.mem_range_scalar_iff_trace_mul_mul_comm`: by nondegeneracy of the trace form such
+an $`M` commutes with every matrix.
 -/
 
 public section
@@ -26,8 +31,8 @@ namespace LinearMap
 
 variable {n R : Type*} [Fintype n] [CommSemiring R]
 
-/-- **Trace duality.** Every linear functional on square matrices is `x ↦ Tr (ρ x)` for a unique
-matrix `ρ`. -/
+/-- *Trace duality.* Every linear functional on square matrices is
+$`x \mapsto \operatorname{Tr}(\rho x)` for a unique matrix $`\rho`. -/
 theorem existsUnique_trace_mul_eq (f : Matrix n n R →ₗ[R] R) :
     ∃! ρ : Matrix n n R, ∀ x, f x = (ρ * x).trace := by
   classical
@@ -46,7 +51,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommSemiring R]
 
-/-- A square matrix `M` is scalar exactly when `Tr (M a b) = Tr (M b a)` for all `a, b`. -/
+/-- A square matrix {lean}`M` is scalar exactly when
+$`\operatorname{Tr}(M(a, b)) = \operatorname{Tr}(M(b, a))` for all $`a, b`. -/
 theorem mem_range_scalar_iff_trace_mul_mul_comm {M : Matrix n n R} :
     M ∈ Set.range (scalar n) ↔ ∀ a b : Matrix n n R, (M * a * b).trace = (M * b * a).trace := by
   refine ⟨?_, fun h => mem_range_scalar_of_commute_single fun i j _ => ?_⟩

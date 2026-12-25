@@ -8,49 +8,53 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation matrices: multiplication, basis action, nonnegative sums, and an indicator
 
-Multiplying a matrix on the left by `Matrix.permMatrixHom σ` permutes its rows by `σ.symm`, and
-multiplying on the right permutes its columns by `σ`. In the standard basis
-`Finsupp.basisSingleOne`, `Matrix.permMatrixHom σ` is the matrix of the permutation endomorphism
-`Finsupp.lmapDomain R R σ`. Over a nontrivial coefficient ring, the permutation matrix determines
-the permutation.
+Multiplying a matrix on the left by $`\operatorname{permMatrixHom}(\sigma)` permutes its rows by
+$`\sigma^{-1}`, and multiplying on the right permutes its columns by $`\sigma`. In the standard
+basis {name}`Finsupp.basisSingleOne`, $`\operatorname{permMatrixHom}(\sigma)` is the matrix of the
+permutation endomorphism $`\operatorname{lmapDomain}(R, R, \sigma)`. Over a nontrivial coefficient
+ring, the permutation matrix determines the permutation.
 
 Each permutation's weight bounds the entries on its diagonal in a nonnegative weighted
 sum of permutation matrices. This lets support arguments recover a whole permutation
 diagonal from a positive weight. A positively weighted combination of permutations, each
-lying in the support of a matrix `K` and together covering it, has the zero pattern of `K`.
+lying in the support of a matrix $`K` and together covering it, has the zero pattern of $`K`.
 
-The permutation-matrix indicator `Matrix.permIndicator` is a polynomial in the entries of a
-square matrix that, at a `0`/`1` matrix, is `1` at the permutation matrices and `0` elsewhere,
-one row or column at a time by `Finset.sum_ite_mem_mul_prod_erase_one_sub_ite_mem`. Multiplying
-by it turns a sum over the `0`/`1` matrices into a sum over the permutations, as in the witnesses
-of Valiant's class `VNP` that sum over permutations.
+The permutation-matrix indicator {forward}`Matrix.permIndicator` is a polynomial in the entries of a
+square matrix that, at a $`0`/$`1` matrix, is $`1` at the permutation matrices and $`0` elsewhere,
+one row or column at a time by {name}`Finset.sum_ite_mem_mul_prod_erase_one_sub_ite_mem`.
+Multiplying by it turns a sum over the $`0`/$`1` matrices into a sum over the permutations, as in
+the witnesses of Valiant's class $`\mathrm{VNP}` that sum over permutations.
 
 ## Main results
 
-* `Equiv.Perm.permMatrix_nonneg`: every entry of a permutation matrix is nonnegative.
-* `Equiv.Perm.permMatrix_injective`, `Equiv.Perm.permMatrix_inj`: over a nontrivial coefficient
-  ring, a permutation is determined by its permutation matrix.
-* `Matrix.permMatrixHom_mul`, `Matrix.permMatrixHom_mul_apply`: multiplying on the left by
-  `permMatrixHom σ` permutes rows by `σ.symm`.
-* `Matrix.mul_permMatrixHom`, `Matrix.mul_permMatrixHom_apply`: multiplying on the right by
-  `permMatrixHom σ` permutes columns by `σ`.
-* `Matrix.diagonal_mul_permMatrix`: moving a diagonal matrix past a permutation matrix relabels
-  its diagonal entries.
-* `LinearMap.toMatrix_basisSingleOne_lmapDomain`: in `Finsupp.basisSingleOne`, the matrix of
-  `Finsupp.lmapDomain R R σ` is `Matrix.permMatrixHom σ`.
-* `Matrix.weight_le_sum_permMatrix`: a nonnegative weighted sum of permutation matrices has entries
-  on each included diagonal at least as large as that permutation's weight.
-* `Matrix.sum_smul_permMatrix_apply_eq_zero_iff`: a positively weighted sum of permutations
-  covering the support of `K` has the zero pattern of `K`.
-* `Matrix.permIndicator`: the permutation-matrix indicator of a square matrix;
-  `Matrix.permIndicator_of_ite_mem` evaluates it at the indicator matrix of a set of positions.
-* `Matrix.permIndicator_permMatrix`: the indicator is `1` at a permutation matrix.
-* `Matrix.sum_permIndicator_mul`: weighting a sum over the `0`/`1` matrices by the indicator keeps
-  only the permutation matrices.
+* {forward}`Equiv.Perm.permMatrix_nonneg`: every entry of a permutation matrix is nonnegative.
+* {forward}`Equiv.Perm.permMatrix_injective`, {forward}`Equiv.Perm.permMatrix_inj`: over a
+  nontrivial coefficient ring, a permutation is determined by its permutation matrix.
+* {forward}`Matrix.permMatrixHom_mul`, {forward}`Matrix.permMatrixHom_mul_apply`: multiplying on the
+  left by $`\operatorname{permMatrixHom}(\sigma)` permutes rows by $`\sigma^{-1}`.
+* {forward}`Matrix.mul_permMatrixHom`, {forward}`Matrix.mul_permMatrixHom_apply`: multiplying on the
+  right by $`\operatorname{permMatrixHom}(\sigma)` permutes columns by $`\sigma`.
+* {forward}`Matrix.diagonal_mul_permMatrix`: moving a diagonal matrix past a permutation matrix
+  relabels its diagonal entries.
+* {forward}`LinearMap.toMatrix_basisSingleOne_lmapDomain`: in {name}`Finsupp.basisSingleOne`, the
+  matrix of $`\operatorname{lmapDomain}(R, R, \sigma)` is $`\operatorname{permMatrixHom}(\sigma)`.
+* {forward}`Matrix.weight_le_sum_permMatrix`: a nonnegative weighted sum of permutation matrices has
+  entries on each included diagonal at least as large as that permutation's weight.
+* {forward}`Matrix.sum_smul_permMatrix_apply_eq_zero_iff`: a positively weighted sum of permutations
+  covering the support of $`K` has the zero pattern of $`K`.
+* {forward}`Matrix.permIndicator`: the permutation-matrix indicator of a square matrix;
+  {forward}`Matrix.permIndicator_of_ite_mem` evaluates it at the indicator matrix of a set of
+  positions.
+* {forward}`Matrix.permIndicator_permMatrix`: the indicator is $`1` at a permutation matrix.
+* {forward}`Matrix.sum_permIndicator_mul`: weighting a sum over the $`0`/$`1` matrices by the
+  indicator keeps only the permutation matrices.
 -/
 
 public section
@@ -82,34 +86,37 @@ end Equiv.Perm
 
 namespace Matrix
 
-/-- Multiplying a matrix on the left by `permMatrixHom σ` permutes its rows by `σ.symm`. -/
+/-- Multiplying a matrix on the left by $`\operatorname{permMatrixHom}(\sigma)` permutes its rows by
+{lean}`σ.symm`. -/
 theorem permMatrixHom_mul {m k R : Type*} [Fintype m] [DecidableEq m] [NonAssocSemiring R]
     (σ : Equiv.Perm m) (M : Matrix m k R) :
     permMatrixHom (R := R) σ * M = M.submatrix σ.symm id := by
   rw [permMatrixHom_apply, Equiv.Perm.permMatrix, PEquiv.toMatrix_toPEquiv_mul, Equiv.Perm.inv_def]
 
-/-- Entrywise form of `Matrix.permMatrixHom_mul`:
-`(permMatrixHom σ * M) i j = M (σ.symm i) j`. -/
+/-- Entrywise form of {name}`Matrix.permMatrixHom_mul`:
+{lean}`(permMatrixHom (R := R) σ * M) i j = M (σ.symm i) j`. -/
 theorem permMatrixHom_mul_apply {m k R : Type*} [Fintype m] [DecidableEq m] [NonAssocSemiring R]
     (σ : Equiv.Perm m) (M : Matrix m k R) (i : m) (j : k) :
     (permMatrixHom (R := R) σ * M) i j = M (σ.symm i) j := by
   rw [permMatrixHom_mul, submatrix_apply, id]
 
-/-- Multiplying a matrix on the right by `permMatrixHom σ` permutes its columns by `σ`. -/
+/-- Multiplying a matrix on the right by $`\operatorname{permMatrixHom}(\sigma)` permutes its
+columns by {lean}`σ`. -/
 theorem mul_permMatrixHom {l m R : Type*} [Fintype m] [DecidableEq m] [NonAssocSemiring R]
     (M : Matrix l m R) (σ : Equiv.Perm m) :
     M * permMatrixHom (R := R) σ = M.submatrix id σ := by
   rw [permMatrixHom_apply, Equiv.Perm.permMatrix, PEquiv.mul_toMatrix_toPEquiv, Equiv.Perm.inv_def,
     Equiv.symm_symm]
 
-/-- Entrywise form of `Matrix.mul_permMatrixHom`: `(M * permMatrixHom σ) i j = M i (σ j)`. -/
+/-- Entrywise form of {name}`Matrix.mul_permMatrixHom`:
+$`(M \cdot \operatorname{permMatrixHom}(\sigma))(i, j) = M(i, \sigma(j))`. -/
 theorem mul_permMatrixHom_apply {l m R : Type*} [Fintype m] [DecidableEq m] [NonAssocSemiring R]
     (M : Matrix l m R) (σ : Equiv.Perm m) (i : l) (j : m) :
     (M * permMatrixHom (R := R) σ) i j = M i (σ j) := by
   rw [mul_permMatrixHom, submatrix_apply, id]
 
-/-- Moving a diagonal matrix past the permutation matrix of `σ` relabels its diagonal entries by
-`σ.symm`. -/
+/-- Moving a diagonal matrix past the permutation matrix of {lean}`σ` relabels its diagonal entries
+by {lean}`σ.symm`. -/
 theorem diagonal_mul_permMatrix {m R : Type*} [Fintype m] [DecidableEq m] [NonAssocSemiring R]
     (σ : Equiv.Perm m) (x : m → R) :
     diagonal x * σ.permMatrix R = σ.permMatrix R * diagonal (x ∘ σ.symm) := by
@@ -126,8 +133,8 @@ end Matrix
 
 namespace LinearMap
 
-/-- In the standard basis `Finsupp.basisSingleOne`, the matrix of the permutation endomorphism
-`Finsupp.lmapDomain R R σ` is `Matrix.permMatrixHom σ`. -/
+/-- In the standard basis {name}`Finsupp.basisSingleOne`, the matrix of the permutation endomorphism
+{lean}`Finsupp.lmapDomain R R σ` is $`\operatorname{permMatrixHom}(\sigma)`. -/
 theorem toMatrix_basisSingleOne_lmapDomain {n R : Type*} [CommSemiring R] [Fintype n]
     [DecidableEq n] (σ : Equiv.Perm n) :
     LinearMap.toMatrix Finsupp.basisSingleOne Finsupp.basisSingleOne
@@ -156,9 +163,9 @@ end Matrix
 
 namespace Matrix
 
-/-- A combination of permutation matrices over a set `s` of permutations with positive weights
-`w`, each of which stays inside the support of `K` and which together cover the support, has the
-zero pattern of `K`. -/
+/-- A combination of permutation matrices over a set {lean}`s` of permutations with positive weights
+{lean}`w`, each of which stays inside the support of {lean}`K` and which together cover the support,
+has the zero pattern of {lean}`K`. -/
 theorem sum_smul_permMatrix_apply_eq_zero_iff {n α R : Type*} [DecidableEq n] [Zero α]
     [Semiring R] [PartialOrder R] [IsOrderedRing R] {K : Matrix n n α}
     {s : Finset (Equiv.Perm n)} {w : Equiv.Perm n → R} (hw : ∀ σ ∈ s, 0 < w σ)
@@ -193,10 +200,10 @@ section PermIndicator
 
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A]
 
-/-- The permutation-matrix indicator of a square matrix `M`: the product over the rows `a` of
-`∑_t M a t ∏_{u ≠ t} (1 - M a u)` times the same product over the columns. At a `0`/`1` matrix it
-is `1` exactly when every row and every column has a single `1`, that is, at a permutation matrix
-(`Matrix.permIndicator_of_ite_mem`). -/
+/-- The permutation-matrix indicator of a square matrix {lean}`M`: the product over the rows $`a` of
+$`\sum_t M a t \prod_{u \ne t} (1 - M a u)` times the same product over the columns. At a $`0`/$`1`
+matrix it is $`1` exactly when every row and every column has a single $`1`, that is, at a
+permutation matrix ({forward}`Matrix.permIndicator_of_ite_mem`). -/
 def permIndicator (M : Matrix ι ι A) : A :=
   (∏ a, ∑ t, M a t * ∏ u ∈ univ.erase t, (1 - M a u)) *
     ∏ t, ∑ a, M a t * ∏ b ∈ univ.erase a, (1 - M b t)
@@ -212,8 +219,9 @@ theorem _root_.RingHom.map_permIndicator {B F : Type*} [CommRing B] [FunLike F A
     f M.permIndicator = (M.map f).permIndicator := by
   simp [permIndicator_apply, map_prod, map_sum]
 
-/-- At the indicator matrix of `T ⊆ ι × ι`, `Matrix.permIndicator` is `1` when `T` is the graph
-`{(τ t, t)}` of a permutation `τ`, and `0` otherwise. -/
+/-- At the indicator matrix of $`T \subseteq \iota \times \iota`, {name}`Matrix.permIndicator` is
+$`1` when {lean}`T` is the graph $`\{(\tau(t), t)\}` of a permutation $`\tau`, and $`0` otherwise.
+-/
 theorem permIndicator_of_ite_mem (T : Finset (ι × ι)) :
     (of fun a t ↦ if (a, t) ∈ T then (1 : A) else 0).permIndicator =
       if ∃ τ : Perm ι, ∀ a t, (a, t) ∈ T ↔ a = τ t then 1 else 0 := by
@@ -243,7 +251,7 @@ theorem permIndicator_of_ite_mem (T : Finset (ι × ι)) :
   · ext a
     simp [hτ]
 
-/-- The permutation-matrix indicator is `1` at a permutation matrix. -/
+/-- The permutation-matrix indicator is $`1` at a permutation matrix. -/
 @[simp]
 theorem permIndicator_permMatrix (σ : Perm ι) : (σ.permMatrix A).permIndicator = 1 := by
   have h : σ.permMatrix A = of fun a t ↦ if (a, t) ∈ ({p | σ p.1 = p.2} : Finset (ι × ι)) then
@@ -251,8 +259,9 @@ theorem permIndicator_permMatrix (σ : Perm ι) : (σ.permMatrix A).permIndicato
   rw [h, permIndicator_of_ite_mem, ite_eq_left_iff]
   exact fun hn ↦ absurd ⟨σ⁻¹, fun a t ↦ by simp [Perm.inv_def, eq_symm_apply]⟩ hn
 
-/-- Summing `permIndicator · G` over the `0`/`1` matrices keeps exactly the permutation
-matrices: the sum is that of `G` at the permutation matrices `τ.permMatrix A`. -/
+/-- Summing {name}`Matrix.permIndicator` times {lean}`G` over the $`0`/$`1` matrices keeps exactly
+the permutation matrices: the sum is that of {lean}`G` at the permutation matrices
+$`\operatorname{permMatrix}(\tau, A)`. -/
 theorem sum_permIndicator_mul (G : Matrix ι ι A → A) :
     ∑ T : Finset (ι × ι), (of fun a t ↦ if (a, t) ∈ T then (1 : A) else 0).permIndicator *
         G (of fun a t ↦ if (a, t) ∈ T then 1 else 0) =

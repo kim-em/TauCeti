@@ -19,115 +19,126 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 import TauCeti.LinearAlgebra.Matrix.Determinant.SeparatingRows
 import TauCeti.LinearAlgebra.Matrix.Rank.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix rank
 
-This file records general results relating matrix rank to the corresponding linear maps,
-minors and change of scalars. In particular, over an integral domain a finite family of
-rows is linearly independent exactly when one of its maximal minors is nonzero, and over a field
-the rank is the largest size of a nonzero minor. Over a star-ordered field, the source of `A`
-splits into the kernel of `A` and the range of its conjugate transpose `Aᴴ`; read in a basis, this
+This file records general results relating matrix rank to the corresponding linear maps, minors and
+change of scalars. In particular, over an integral domain a finite family of rows is linearly
+independent exactly when one of its maximal minors is nonzero, and over a field the rank is the
+largest size of a nonzero minor. Over a star-ordered field, the source of $`A` splits into the
+kernel of $`A` and the range of its conjugate transpose $`A^{\mathsf{H}}`; read in a basis, this
 splits a space into the common kernel and the sum of the ranges of a family of operators that are
 self-adjoint for the Hermitian form making the basis orthonormal.
 
 ## Main results
 
-* `LinearIndependent.exists_det_submatrix_ne_zero` selects a nonzero maximal minor from
+* {forward}`LinearIndependent.exists_det_submatrix_ne_zero` selects a nonzero maximal minor from
   finitely many independent rows over a nontrivial commutative ring, with arbitrary columns.
-* `Matrix.linearIndependent_row_iff_exists_det_submatrix_ne_zero`: over an integral domain, the
-  rows are linearly independent exactly when some maximal minor is nonzero.
-* `Matrix.exists_det_submatrix_ne_zero_of_linearIndepOn`: over a field, for a matrix with
+* {forward}`Matrix.linearIndependent_row_iff_exists_det_submatrix_ne_zero`: over an integral domain,
+  the rows are linearly independent exactly when some maximal minor is nonzero.
+* {forward}`Matrix.exists_det_submatrix_ne_zero_of_linearIndepOn`: over a field, for a matrix with
   independent rows, independent columns extend to a column basis with a nonzero maximal minor.
-* `Matrix.linearIndependent_row_of_map`: row independence over a domain lifts along every ring
-  homomorphism of domains, such as a reduction `ℤ → ZMod ℓ`.
-* `Matrix.le_rank_iff_exists_det_submatrix_ne_zero` and
-  `Matrix.rank_le_iff_forall_det_submatrix_eq_zero`: over a field, the rank is at least `p`
-  exactly when some `p × p` minor is nonzero, and at most `p` exactly when every
-  `(p + 1) × (p + 1)` minor vanishes.
-* `Matrix.finrank_ker_mulVecLin` and `Matrix.finrank_ker_mulVecLin_of_linearIndependent_rows`: the
-  kernel dimension of a matrix over a field (in general, and with independent rows).
-* `Matrix.finrank_ker_mulVecLin_map`: the kernel dimension is unchanged by a homomorphism of fields
-  applied to the entries.
-* `Matrix.finrank_ker_mulVecLin_le_card`: the kernel dimension of a matrix over a field is at most
-  its number of columns.
-* `Matrix.rank_eq_of_ker_mulVecLin_eq`: over a field, matrices with the same kernel have the same
-  rank; conversely, rows of a matrix with the same rank as the matrix cut out its kernel
-  (`Matrix.ker_mulVecLin_submatrix_eq_of_rank_eq`).
-* `Matrix.ker_mulVecLin_eq_span_of_dotProduct_eq_zero`: for an independent family `x` orthogonal
-  to the independent rows of a matrix `A`, with complementary sizes, the kernel of `A` is the span
-  of `x`.
-* `Matrix.rank_map`: the rank is unchanged by a homomorphism of fields applied to the entries.
-* `Matrix.rank_mul_eq_left_of_mul_mul_eq_self`: for an inner inverse `D` of `A` (`A D A = A`),
-  the product `A D` has the rank of `A`.
-* `Matrix.le_rank_map_intCast_of_isUnit_submatrix`: an integer matrix with a square submatrix of
-  size `t` invertible over some field, such as `ZMod p`, has rank at least `t` over every field of
-  characteristic zero.
-* `Matrix.ker_mulVecLin_transpose_mul_diagonal_mul` and
-  `Matrix.rank_transpose_mul_diagonal_mul`: positive diagonal weights preserve the kernel and
-  rank of a Gram matrix over a linearly ordered ring and field, respectively.
-* `Matrix.isCompl_ker_mulVecLin_transpose_mul_diagonal_range_map`: the weighted transpose kernel
-  and column range of a matrix over a linearly ordered field remain complementary after mapping
-  its entries to any field.
-* `Matrix.linearIndependent_map_algebraMap_row_iff`: row independence is unchanged by a faithful
-  scalar extension to a domain.
-* `Matrix.linearIndependent_rat_row_iff`: the case of integer matrices extended to `ℚ`.
-* `Matrix.rank_eq_card_iff_vecMul_injective` characterizes full row rank by injectivity of right
-  multiplication by the matrix.
-* `Matrix.rank_eq_card_iff_mulVec_injective` characterizes full column rank by injectivity of
-  matrix-vector multiplication.
-* `Matrix.finite_of_mulVec_surjective`: a matrix whose `mulVec` is surjective has finitely many
-  rows.
-* `Matrix.mulVec_surjective_iff_linearIndependent_row`: over a field, `A.mulVec` is surjective
-  exactly when the rows of `A` are linearly independent.
-* `Matrix.toLin_surjective_iff_linearIndependent_row`: the same surjectivity criterion in any
-  pair of finite bases, using `Matrix.repr_toLin`.
-* `Matrix.rank_left_factor_eq` and `Matrix.range_left_factor_eq`: an exact-rank
+* {forward}`Matrix.linearIndependent_row_of_map`: row independence over a domain lifts along every
+  ring homomorphism of domains, such as a reduction {forward_lean}`ℤ → ZMod ℓ`.
+* {forward}`Matrix.le_rank_iff_exists_det_submatrix_ne_zero` and
+  {forward}`Matrix.rank_le_iff_forall_det_submatrix_eq_zero`: over a field, the rank is at least
+  $`p` exactly when some $`p \times p` minor is nonzero, and at most $`p` exactly when every
+  $`(p + 1) \times (p + 1)` minor vanishes.
+* {forward}`Matrix.finrank_ker_mulVecLin` and
+  {forward}`Matrix.finrank_ker_mulVecLin_of_linearIndependent_rows`: the kernel dimension of a
+  matrix over a field (in general, and with independent rows).
+* {forward}`Matrix.finrank_ker_mulVecLin_map`: the kernel dimension is unchanged by a homomorphism
+  of fields applied to the entries.
+* {forward}`Matrix.finrank_ker_mulVecLin_le_card`: the kernel dimension of a matrix over a field is
+  at most its number of columns.
+* {forward}`Matrix.rank_eq_of_ker_mulVecLin_eq`: over a field, matrices with the same kernel have
+  the same rank; conversely, rows of a matrix with the same rank as the matrix cut out its kernel
+  ({forward}`Matrix.ker_mulVecLin_submatrix_eq_of_rank_eq`).
+* {forward}`Matrix.ker_mulVecLin_eq_span_of_dotProduct_eq_zero`: for an independent family $`x`
+  orthogonal to the independent rows of a matrix $`A`, with complementary sizes, the kernel of $`A`
+  is the span of $`x`.
+* {forward}`Matrix.rank_map`: the rank is unchanged by a homomorphism of fields applied to the
+  entries.
+* {forward}`Matrix.rank_mul_eq_left_of_mul_mul_eq_self`: for an inner inverse $`D` of $`A`
+  ($`A D A = A`), the product $`A D` has the rank of $`A`.
+* {forward}`Matrix.le_rank_map_intCast_of_isUnit_submatrix`: an integer matrix with a square
+  submatrix of size $`t` invertible over some field, such as {forward_lean}`ZMod p`, has rank at
+  least $`t` over every field of characteristic zero.
+* {forward}`Matrix.ker_mulVecLin_transpose_mul_diagonal_mul` and
+  {forward}`Matrix.rank_transpose_mul_diagonal_mul`: positive diagonal weights preserve the kernel
+  and rank of a Gram matrix over a linearly ordered ring and field, respectively.
+* {forward}`Matrix.isCompl_ker_mulVecLin_transpose_mul_diagonal_range_map`: the weighted transpose
+  kernel and column range of a matrix over a linearly ordered field remain complementary after
+  mapping its entries to any field.
+* {forward}`Matrix.linearIndependent_map_algebraMap_row_iff`: row independence is unchanged by a
+  faithful scalar extension to a domain.
+* {forward}`Matrix.linearIndependent_rat_row_iff`: the case of integer matrices extended to
+  $`\mathbb{Q}`.
+* {forward}`Matrix.rank_eq_card_iff_vecMul_injective` characterizes full row rank by injectivity of
+  right multiplication by the matrix.
+* {forward}`Matrix.rank_eq_card_iff_mulVec_injective` characterizes full column rank by injectivity
+  of matrix-vector multiplication.
+* {forward}`Matrix.finite_of_mulVec_surjective`: a matrix whose {name}`Matrix.mulVec` is surjective
+  has finitely many rows.
+* {forward}`Matrix.mulVec_surjective_iff_linearIndependent_row`: over a field, {name}`Matrix.mulVec`
+  of $`A` is surjective exactly when the rows of $`A` are linearly independent.
+* {forward}`Matrix.toLin_surjective_iff_linearIndependent_row`: the same surjectivity criterion in
+  any pair of finite bases, using {name}`Matrix.repr_toLin`.
+* {forward}`Matrix.rank_left_factor_eq` and {forward}`Matrix.range_left_factor_eq`: an exact-rank
   factorization gives a full-column-rank left factor with the same column range.
-* `Matrix.rank_mul_eq_right_of_rank_eq_card`: left multiplication by a full-column-rank matrix
-  preserves rank.
-* `LinearMap.rank_toMatrix`: the rank of the matrix of a linear map is the dimension of its range.
-* `TauCeti.natCard_matrix_rank_eq_natCard_linearMap_finrank_range`: right multiplication by the
-  transpose identifies the counts of matrices and coordinate linear maps of a given rank.
-* `LinearMap.finrank_range_eq_of_toMatrix_eq_transpose`: over a field, maps with transposed
+* {forward}`Matrix.rank_mul_eq_right_of_rank_eq_card`: left multiplication by a full-column-rank
+  matrix preserves rank.
+* {forward}`LinearMap.rank_toMatrix`: the rank of the matrix of a linear map is the dimension of its
+  range.
+* {forward}`TauCeti.natCard_matrix_rank_eq_natCard_linearMap_finrank_range`: right multiplication by
+  the transpose identifies the counts of matrices and coordinate linear maps of a given rank.
+* {forward}`LinearMap.finrank_range_eq_of_toMatrix_eq_transpose`: over a field, maps with transposed
   matrices have ranges of the same dimension.
-* `Matrix.natCard_range_mulVec_eq_pow_rank`: the column space of a matrix over a field `K` has
-  `|K| ^ rank` elements.
-* `Matrix.rank_conjAct_smul` and `Matrix.rank_neg`: conjugation by an invertible matrix and
-  negation preserve the rank.
-* `Matrix.rank_mul_inv_sub_one` and `Matrix.finrank_range_mulVecLin_sub_mulVecLin`: for an
-  invertible `h`, the displacement `A h⁻¹ - 1` has the rank of the difference `A - h`, as a matrix
-  and as a linear map.
-* `Matrix.rank_mul_sub_one_comm`: for an invertible `X`, the displacements `X Y - 1` and `Y X - 1`
-  have the same rank.
-* `Matrix.rank_add_le`: over a field, the rank of a sum is at most the sum of the ranks.
-* `Matrix.cRank_sum_vecMulVec_le`: over a commutative semiring with the strong rank condition (with
-  no finiteness assumption on row or column index types), the cardinal rank of a finite sum of outer
-  products `vecMulVec (u i) (v i)` is at most the number of terms.
-* `Matrix.cRank_eq_lift_mk_of_diag_ne_zero_of_offDiag_eq_zero`: over a semiring with the strong rank
-  condition and right cancellation of nonzero elements, a square matrix with nonzero diagonal
-  entries and zero off-diagonal entries has cardinal rank equal to the lifted cardinality of its
-  index type.
-* `Matrix.rank_vecMulVec_eq_one_of_isUnit`: a rank-one product `vecMulVec w v` with a unit entry
-  has rank exactly one.
-* `Matrix.IsIdempotentElem.rank_one_sub_add_rank`, `Matrix.IsIdempotentElem.rank_add` and
-  `Matrix.OrthogonalIdempotents.rank_sum`: over a field, the ranks of `e` and `1 - e` add up to
-  the size of the matrix, and the rank of a sum of orthogonal idempotent matrices is the sum of
-  their ranks.
-* `Matrix.rank_conjTranspose_of_field` and
-  `Matrix.rank_mul_conjTranspose_self_sub_mul_conjTranspose_self_le`: over a field with a star ring
-  structure, the conjugate transpose preserves the rank and `rank (X Xᴴ - Y Yᴴ) ≤ 2 * rank (X - Y)`.
-* `Matrix.rank_eq_zero_iff`: over a field, a matrix has rank zero exactly when it is zero.
-* `Matrix.exists_eq_mul_fin_rank`: a rectangular matrix factors through `Fin A.rank`.
-* `Matrix.exists_eq_mul_of_rank_le` and `Matrix.rank_le_iff_exists_eq_mul`: a matrix has rank at
-  most `r` exactly when it factors through `Fin r`.
-* `Matrix.rank_le_iff_exists_mul_mul_eq`: over a field, `A'.rank ≤ A.rank` iff
-  `U' * A * U = A'` for some matrices `U'` and `U`.
-* `Matrix.isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose`: over a star-ordered field the
-  kernel of `A` and the range of `Aᴴ` are complementary, and
-  `Matrix.isCompl_iInf_ker_mulVecLin_iSup_range_mulVecLin_conjTranspose` is the same for a finite
-  family of matrices.
-* `LinearMap.isCompl_iInf_ker_iSup_range_of_isHermitian_toMatrix`: a finite family of
+* {forward}`Matrix.natCard_range_mulVec_eq_pow_rank`: the column space of a matrix over a field $`K`
+  has $`|K|^{\operatorname{rank}}` elements.
+* {forward}`Matrix.rank_conjAct_smul` and {forward}`Matrix.rank_neg`: conjugation by an invertible
+  matrix and negation preserve the rank.
+* {forward}`Matrix.rank_mul_inv_sub_one` and
+  {forward}`Matrix.finrank_range_mulVecLin_sub_mulVecLin`: for an invertible $`h`, the displacement
+  $`A h^{-1} - 1` has the rank of the difference $`A - h`, as a matrix and as a linear map.
+* {forward}`Matrix.rank_mul_sub_one_comm`: for an invertible $`X`, the displacements $`X Y - 1` and
+  $`Y X - 1` have the same rank.
+* {forward}`Matrix.rank_add_le`: over a field, the rank of a sum is at most the sum of the ranks.
+* {forward}`Matrix.cRank_sum_vecMulVec_le`: over a commutative semiring with the strong rank
+  condition (with no finiteness assumption on row or column index types), the cardinal rank of a
+  finite sum of outer products $`\operatorname{vecMulVec}(u(i), v(i))` is at most the number of
+  terms.
+* {forward}`Matrix.cRank_eq_lift_mk_of_diag_ne_zero_of_offDiag_eq_zero`: over a semiring with the
+  strong rank condition and right cancellation of nonzero elements, a square matrix with nonzero
+  diagonal entries and zero off-diagonal entries has cardinal rank equal to the lifted cardinality
+  of its index type.
+* {forward}`Matrix.rank_vecMulVec_eq_one_of_isUnit`: a rank-one product
+  $`\operatorname{vecMulVec}(w, v)` with a unit entry has rank exactly one.
+* {forward}`Matrix.IsIdempotentElem.rank_one_sub_add_rank`,
+  {forward}`Matrix.IsIdempotentElem.rank_add` and {forward}`Matrix.OrthogonalIdempotents.rank_sum`:
+  over a field, the ranks of $`e` and $`1 - e` add up to the size of the matrix, and the rank of a
+  sum of orthogonal idempotent matrices is the sum of their ranks.
+* {forward}`Matrix.rank_conjTranspose_of_field` and
+  {forward}`Matrix.rank_mul_conjTranspose_self_sub_mul_conjTranspose_self_le`: over a field with a
+  star ring structure, the conjugate transpose preserves the rank and
+  $`\operatorname{rank}(X X^{\mathsf{H}} - Y Y^{\mathsf{H}}) \le 2 \cdot \operatorname{rank}(X - Y)`.
+* {forward}`Matrix.rank_eq_zero_iff`: over a field, a matrix has rank zero exactly when it is zero.
+* {forward}`Matrix.exists_eq_mul_fin_rank`: a rectangular matrix factors through
+  $`\operatorname{Fin}(\operatorname{rank} A)`.
+* {forward}`Matrix.exists_eq_mul_of_rank_le` and {forward}`Matrix.rank_le_iff_exists_eq_mul`: a
+  matrix has rank at most $`r` exactly when it factors through {forward_lean}`Fin r`.
+* {forward}`Matrix.rank_le_iff_exists_mul_mul_eq`: over a field,
+  $`\operatorname{rank} A' \le \operatorname{rank} A` iff $`U' \cdot A \cdot U = A'` for some
+  matrices $`U'` and $`U`.
+* {forward}`Matrix.isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose`: over a star-ordered field
+  the kernel of $`A` and the range of $`A^{\mathsf{H}}` are complementary, and
+  {forward}`Matrix.isCompl_iInf_ker_mulVecLin_iSup_range_mulVecLin_conjTranspose` is the same for a
+  finite family of matrices.
+* {forward}`LinearMap.isCompl_iInf_ker_iSup_range_of_isHermitian_toMatrix`: a finite family of
   endomorphisms with Hermitian matrices in a common basis splits the space into their common kernel
   and the sum of their ranges.
 
@@ -137,9 +148,11 @@ public section
 
 namespace Matrix
 
-/-- **The kernel shrinks**: let `β, δ` satisfy the isotropy relation `βᴴ δ + δᴴ β = 0`, and let
-`w` be in the kernel of `δ` with `(β w)ᵢ ≠ 0`. Replacing the `i`-th row of `δ` by `c` times the
-`i`-th row of `β`, for `c ≠ 0`, gives a matrix whose kernel is strictly contained in that of `δ`. -/
+/-- *The kernel shrinks*: let $`\beta, \delta` satisfy the isotropy relation
+{lean}`βᴴ * δ + δᴴ * β = 0`, and let {lean}`w` be in the kernel of {lean}`δ` with
+$`(\beta w)_i \ne 0`. Replacing the {lean}`i`-th row of {lean}`δ` by {lean}`c` times the
+{lean}`i`-th row of {lean}`β`, for $`c \ne 0`, gives a matrix whose kernel is strictly contained in
+that of {lean}`δ`. -/
 theorem ker_mulVecLin_row_replacement_lt {K p q : Type*} [CommRing K] [IsDomain K] [StarRing K]
     [Fintype p] [DecidableEq p] [Fintype q] {β δ : Matrix p q K} (hiso : βᴴ * δ + δᴴ * β = 0)
     {w : q → K}
@@ -226,7 +239,7 @@ theorem rank_sub_le_one_of_row_eq {R m n : Type*} [CommRing R] [StrongRankCondit
   rw [hsub]
   exact rank_vecMulVec_le _ _
 
-/-- A rank-one product `vecMulVec w v` with a unit entry has rank exactly one. -/
+/-- A rank-one product {lean}`vecMulVec w v` with a unit entry has rank exactly one. -/
 theorem rank_vecMulVec_eq_one_of_isUnit {R m n : Type*} [CommRing R] [StrongRankCondition R]
     [Finite n] {w : m → R} {v : n → R} {i : m} {j : n} (h : IsUnit (vecMulVec w v i j)) :
     (vecMulVec w v).rank = 1 := by
@@ -240,8 +253,8 @@ section LinearIndependent
 
 variable {m n R : Type*} [Fintype m] [DecidableEq m] [Finite n]
 
-/-- **Column basis extension.** For a matrix with linearly independent rows over a field, every
-linearly independent set of columns extends to a column basis: an embedding `e` of the rows into
+/-- *Column basis extension.* For a matrix with linearly independent rows over a field, every
+linearly independent set of columns extends to a column basis: an embedding $`e` of the rows into
 the columns whose range contains the set and whose square submatrix is invertible. -/
 theorem exists_det_submatrix_ne_zero_of_linearIndepOn {K : Type*} [Field K] {A : Matrix m n K}
     (hA : LinearIndependent K A.row) {s : Set n} (hs : LinearIndepOn K A.col s) :
@@ -285,8 +298,8 @@ theorem _root_.LinearIndependent.exists_det_submatrix_ne_zero {m n R : Type*} [F
   exact ⟨⟨g, injective_col_indices_of_det_submatrix_ne_zero hN⟩, hN⟩
 
 omit [Fintype m] [DecidableEq m] in
-/-- The rows of a matrix over `R` are linearly independent over a domain `S` containing `R`
-exactly when they are linearly independent over `R`. -/
+/-- The rows of a matrix over {lean}`R` are linearly independent over a domain {lean}`S` containing
+{lean}`R` exactly when they are linearly independent over {lean}`R`. -/
 theorem linearIndependent_map_algebraMap_row_iff {S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [FaithfulSMul R S] [IsDomain S] {A : Matrix m n R} :
     LinearIndependent S (A.map (algebraMap R S)).row ↔ LinearIndependent R A.row :=
@@ -313,12 +326,12 @@ theorem linearIndependent_row_iff_exists_det_submatrix_ne_zero [CommRing R] [IsD
   exact linearIndependent_rows_of_det_ne_zero hdet
 
 omit [Fintype m] [DecidableEq m] in
-/-- **Row independence lifts along a ring homomorphism of domains.** If the rows of `A.map f` are
-linearly independent over `S`, then the rows of `A` are linearly independent over `R`, for every
-ring homomorphism `f`, injective or not (for instance the reduction `ℤ → ZMod ℓ`): a nonzero
-maximal minor of `A.map f` lifts to a nonzero maximal minor of `A` on the same columns.
-`Matrix.linearIndependent_map_algebraMap_row_iff` is the converse for a faithful scalar extension
-to a domain. -/
+/-- *Row independence lifts along a ring homomorphism of domains.* If the rows of {lean}`A.map f`
+are linearly independent over {lean}`S`, then the rows of {lean}`A` are linearly independent over
+{lean}`R`, for every ring homomorphism {lean}`f`, injective or not (for instance the reduction
+{forward_lean}`ℤ → ZMod ℓ`): a nonzero maximal minor of {lean}`A.map f` lifts to a nonzero maximal
+minor of {lean}`A` on the same columns. {name}`Matrix.linearIndependent_map_algebraMap_row_iff` is
+the converse for a faithful scalar extension to a domain. -/
 theorem linearIndependent_row_of_map {S : Type*} [Finite m] [CommRing R] [IsDomain R]
     [CommRing S] [IsDomain S] (f : R →+* S) {A : Matrix m n R}
     (h : LinearIndependent S (A.map f).row) : LinearIndependent R A.row := by
@@ -329,8 +342,8 @@ theorem linearIndependent_row_of_map {S : Type*} [Finite m] [CommRing R] [IsDoma
     ⟨e, det_submatrix_ne_zero_of_map f he⟩
 
 omit [Fintype m] [DecidableEq m] [Finite n] in
-/-- **Rank and minors.** Over a field, a matrix has rank at least `p` exactly when one of its
-`p × p` minors is nonzero. -/
+/-- *Rank and minors.* Over a field, a matrix has rank at least {lean}`p` exactly when one of its
+$`p \times p` minors is nonzero. -/
 theorem le_rank_iff_exists_det_submatrix_ne_zero {K : Type*} [Field K] [Finite m] [Finite n]
     {A : Matrix m n K} {p : ℕ} :
     p ≤ A.rank ↔ ∃ (r : Fin p ↪ m) (c : Fin p ↪ n), (A.submatrix r c).det ≠ 0 := by
@@ -353,8 +366,8 @@ theorem le_rank_iff_exists_det_submatrix_ne_zero {K : Type*} [Field K] [Finite m
     simpa [rank_of_det_ne_zero h] using rank_submatrix_le_of_finite_width A r c
 
 omit [Fintype m] [DecidableEq m] [Finite n] in
-/-- Over a field, a matrix has rank at most `p` exactly when all of its `(p + 1) × (p + 1)` minors
-vanish. -/
+/-- Over a field, a matrix has rank at most {lean}`p` exactly when all of its
+$`(p + 1) \times (p + 1)` minors vanish. -/
 theorem rank_le_iff_forall_det_submatrix_eq_zero {K : Type*} [Field K] [Finite m] [Finite n]
     {A : Matrix m n K} {p : ℕ} :
     A.rank ≤ p ↔ ∀ (r : Fin (p + 1) ↪ m) (c : Fin (p + 1) ↪ n), (A.submatrix r c).det = 0 := by
@@ -374,9 +387,9 @@ theorem rank_map_le_rank_map_of_ker_le {K L : Type*} [CommRing R] [Field K] [Fie
   exact RingHom.mem_ker.mp (hker (RingHom.mem_ker.mpr h))
 
 omit [Fintype m] [DecidableEq m] [Finite n] in
-/-- **Integer rank witnesses.** If a square submatrix of size `t` of an integer matrix becomes
-invertible over some field `S`, for instance `ZMod p` for a prime `p`, then the matrix has rank at
-least `t` over every field of characteristic zero. -/
+/-- *Integer rank witnesses.* If a square submatrix of size {lean}`t` of an integer matrix becomes
+invertible over some field {lean}`S`, for instance {forward_lean}`ZMod p` for a prime $`p`, then the
+matrix has rank at least {lean}`t` over every field of characteristic zero. -/
 theorem le_rank_map_intCast_of_isUnit_submatrix {K S : Type*} [Field K] [CharZero K] [Field S]
     [Finite m] [Finite n] (A : Matrix m n ℤ) {t : ℕ} (e : Fin t → m) (c : Fin t → n)
     (h : IsUnit ((A.map (Int.castRingHom S)).submatrix e c)) :
@@ -398,8 +411,8 @@ theorem rank_map {K L : Type*} [Field K] [Field L] [Finite m] [Finite n] (A : Ma
     simp only [le_rank_iff_exists_det_submatrix_ne_zero, det_submatrix_map_ne_zero_iff φ.injective]
 
 omit [Fintype m] [DecidableEq m] in
-/-- The rows of an integer matrix are linearly independent over `ℚ` exactly when they are linearly
-independent over `ℤ`. -/
+/-- The rows of an integer matrix are linearly independent over $`\mathbb{Q}` exactly when they are
+linearly independent over $`\mathbb{Z}`. -/
 theorem linearIndependent_rat_row_iff {A : Matrix m n ℤ} :
     LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row ↔ LinearIndependent ℤ A.row :=
   linearIndependent_map_algebraMap_row_iff
@@ -408,8 +421,8 @@ end LinearIndependent
 
 section KernelDimension
 
-/-- **Rank-nullity for a matrix over a field.** The kernel of `A.mulVecLin` has dimension equal to
-its number of columns minus its rank. -/
+/-- *Rank-nullity for a matrix over a field.* The kernel of {lean}`A.mulVecLin` has dimension equal
+to its number of columns minus its rank. -/
 theorem finrank_ker_mulVecLin {K m ι : Type*} [Field K] [Fintype ι] (A : Matrix m ι K) :
     Module.finrank K (LinearMap.ker A.mulVecLin) = Fintype.card ι - A.rank := by
   have h := A.mulVecLin.finrank_range_add_finrank_ker
@@ -435,7 +448,8 @@ theorem rank_eq_of_ker_mulVecLin_eq {K m m' ι : Type*} [Field K] [Fintype ι] {
   have := B.rank_le_card_width
   omega
 
-/-- Over a field, rows of a matrix `A` with the same rank as `A` cut out the kernel of `A`. -/
+/-- Over a field, rows of a matrix {lean}`A` with the same rank as {lean}`A` cut out the kernel of
+{lean}`A`. -/
 theorem ker_mulVecLin_submatrix_eq_of_rank_eq {K m m' ι : Type*} [Field K] [Fintype ι]
     {A : Matrix m ι K} {P : m' → m} (h : (A.submatrix P id).rank = A.rank) :
     LinearMap.ker (A.submatrix P id).mulVecLin = LinearMap.ker A.mulVecLin := by
@@ -466,9 +480,10 @@ theorem finrank_ker_mulVecLin_of_linearIndependent_rows {K m ι : Type*} [Field 
     Module.finrank K (LinearMap.ker A.mulVecLin) = Fintype.card ι - Fintype.card m := by
   rw [finrank_ker_mulVecLin, hA.rank_matrix]
 
-/-- Let `x : m → ι → K` be a linearly independent family of vectors, and `A` a matrix with
-linearly independent rows, with `#m + #n = #ι` where `n` indexes the rows of `A`, such that every
-`x i` has dot product zero with every row of `A`. Then the kernel of `A` is the span of `x`. -/
+/-- Let $`x : m \to \iota \to K` be a linearly independent family of vectors, and {lean}`A` a matrix
+with linearly independent rows, with $`\#m + \#n = \#\iota` where {lean}`n` indexes the rows of
+{lean}`A`, such that every $`x(i)` has dot product zero with every row of {lean}`A`. Then the kernel
+of {lean}`A` is the span of {lean}`x`. -/
 theorem ker_mulVecLin_eq_span_of_dotProduct_eq_zero {K ι m n : Type*} [Field K] [Fintype ι]
     [Fintype m] [Fintype n] (hmn : Fintype.card m + Fintype.card n = Fintype.card ι)
     {x : m → ι → K} {A : Matrix n ι K} (hx : LinearIndependent K x)
@@ -490,7 +505,7 @@ section WeightedGram
 
 /-- A Gram matrix with strictly positive diagonal weights has the same kernel as the original
 matrix over a linearly ordered commutative ring. This is the weighted analogue of
-`Matrix.ker_mulVecLin_transpose_mul_self`. -/
+{name}`Matrix.ker_mulVecLin_transpose_mul_self`. -/
 theorem ker_mulVecLin_transpose_mul_diagonal_mul {R m n : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [Fintype m] [Fintype n] [DecidableEq m]
     (A : Matrix m n R) (w : m → R) (hw : ∀ i, 0 < w i) :
@@ -511,7 +526,7 @@ theorem ker_mulVecLin_transpose_mul_diagonal_mul {R m n : Type*} [CommRing R] [L
 
 /-- A Gram matrix with strictly positive diagonal weights has the same rank as the original
 matrix over a linearly ordered field. This is the weighted analogue of
-`Matrix.rank_transpose_mul_self`. -/
+{name}`Matrix.rank_transpose_mul_self`. -/
 theorem rank_transpose_mul_diagonal_mul {R m n : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [Fintype m] [Finite n] [DecidableEq m]
     (A : Matrix m n R) (w : m → R) (hw : ∀ i, 0 < w i) :
@@ -567,15 +582,15 @@ end FullColumnRank
 
 section FiniteRows
 
-/-- If `A.mulVec` is surjective, then `A` has finitely many rows: a finite-dimensional space
-cannot surject onto the infinite-dimensional space `m → K`. -/
+/-- If {lean}`A.mulVec` is surjective, then {lean}`A` has finitely many rows: a finite-dimensional
+space cannot surject onto the infinite-dimensional space $`m \to K`. -/
 theorem finite_of_mulVec_surjective {K : Type*} [Field K] {m n : Type*} [Fintype n]
     (A : Matrix m n K) (h : Function.Surjective A.mulVec) : Finite m := by
   have : Module.Finite K (m → K) := Module.Finite.of_surjective (mulVecLin A) h
   classical
   exact (Pi.linearIndependent_single_one m K).finite
 
-/-- Over a field, `A.mulVec` is surjective exactly when the rows of `A` are linearly
+/-- Over a field, {lean}`A.mulVec` is surjective exactly when the rows of {lean}`A` are linearly
 independent. -/
 theorem mulVec_surjective_iff_linearIndependent_row {K : Type*} [Field K] {m n : Type*}
     [Finite m] [Fintype n] {A : Matrix m n K} :
@@ -591,7 +606,7 @@ section ExactRankFactorization
 
 variable {R m n : Type*} [CommSemiring R] [StrongRankCondition R] [Finite n]
 
-/-- If `M = L * C` has rank equal to the number of columns of `L`, then `L`
+/-- If $`M = L \cdot C` has rank equal to the number of columns of {lean}`L`, then {lean}`L`
 has full column rank. This holds over a commutative semiring with the strong rank condition;
 the row index type need not be finite. -/
 theorem rank_left_factor_eq {ι : Type*} [Fintype ι]
@@ -605,7 +620,8 @@ theorem rank_left_factor_eq {ι : Type*} [Fintype ι]
 
 end ExactRankFactorization
 
-/-- If `D` is an inner inverse of `A` (`A D A = A`), then `A D` has the rank of `A`. -/
+/-- If {lean}`D` is an inner inverse of {lean}`A` ($`A D A = A`), then $`A D` has the rank of
+{lean}`A`. -/
 theorem rank_mul_eq_left_of_mul_mul_eq_self {R m n : Type*} [CommSemiring R]
     [StrongRankCondition R] [Fintype m] [Fintype n] {A : Matrix m n R} {D : Matrix n m R}
     (h : A * D * A = A) : (A * D).rank = A.rank := by
@@ -614,8 +630,8 @@ theorem rank_mul_eq_left_of_mul_mul_eq_self {R m n : Type*} [CommSemiring R]
   exact rank_mul_le_left _ _
 
 /-- Over a commutative semiring with the strong rank condition, the cardinal rank of a finite sum of
-outer products `vecMulVec (u i) (v i)` is at most the number of terms, with no finiteness assumption
-on the row or column index types. -/
+outer products $`\operatorname{vecMulVec}(u(i), v(i))` is at most the number of terms, with no
+finiteness assumption on the row or column index types. -/
 theorem cRank_sum_vecMulVec_le {R m n ι : Type*} [CommSemiring R] [StrongRankCondition R]
     (s : Finset ι) (u : ι → m → R) (v : ι → n → R) :
     (∑ i ∈ s, vecMulVec (u i) (v i)).cRank ≤ s.card := by
@@ -690,8 +706,8 @@ end ExactRankFactorRange
 
 section ToMatrix
 
-/-- Over a field, the map represented by `A` in finite bases `v` and `w` is surjective
-exactly when the rows of `A` are linearly independent. -/
+/-- Over a field, the map represented by {lean}`A` in finite bases {lean}`v` and {lean}`w` is
+surjective exactly when the rows of {lean}`A` are linearly independent. -/
 theorem toLin_surjective_iff_linearIndependent_row {K V W m n : Type*}
     [Field K] [AddCommMonoid V] [Module K V] [AddCommMonoid W] [Module K W]
     [Fintype n] [DecidableEq n] [Finite m] (A : Matrix m n K)
@@ -705,8 +721,9 @@ theorem toLin_surjective_iff_linearIndependent_row {K V W m n : Type*}
     ← Function.Surjective.of_comp_iff _ v.equivFun.surjective, ← hcoords,
     Function.Surjective.of_comp_iff' w.equivFun.bijective]
 
-/-- Over a semiring, with finitely many columns, matrices of rank `r` and standard-coordinate
-linear maps of rank `r` have the same cardinality via right multiplication by the transpose. -/
+/-- Over a semiring, with finitely many columns, matrices of rank {lean}`r` and standard-coordinate
+linear maps of rank {lean}`r` have the same cardinality via right multiplication by the transpose.
+-/
 theorem _root_.TauCeti.natCard_matrix_rank_eq_natCard_linearMap_finrank_range
     (K m n : Type*) [Semiring K] [Finite n] (r : ℕ) :
     Nat.card {A : Matrix m n K // A.rank = r} =
@@ -729,8 +746,9 @@ theorem _root_.LinearMap.rank_toMatrix {R M₁ M₂ : Type*} [CommSemiring R] [A
     (LinearMap.toMatrix v₁ v₂ f).rank = Module.finrank R (LinearMap.range f) := by
   rw [rank_eq_finrank_range_toLin _ v₂ v₁, toLin_toMatrix]
 
-/-- If the matrix of `g` in bases `e'`, `e` is the transpose of the matrix of `f` in bases `c`,
-`c'`, then the ranges of `f` and `g` have the same dimension. -/
+/-- If the matrix of {lean}`g` in bases {lean}`e'`, {lean}`e` is the transpose of the matrix of
+{lean}`f` in bases {lean}`c`, {lean}`c'`, then the ranges of {lean}`f` and {lean}`g` have the same
+dimension. -/
 theorem _root_.LinearMap.finrank_range_eq_of_toMatrix_eq_transpose {K V V' W W' : Type*}
     [Field K] [AddCommMonoid V] [Module K V] [AddCommMonoid V'] [Module K V'] [AddCommMonoid W]
     [Module K W] [AddCommMonoid W'] [Module K W'] {ι ι' : Type*} [Fintype ι] [DecidableEq ι]
@@ -768,24 +786,24 @@ theorem rank_inv_sub_inv {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     rank_mul_eq_right_of_isUnit_det _ _ (isUnit_nonsing_inv_det _ hdetP),
     ← neg_sub P Q, rank_neg]
 
-/-- For an invertible `h`, the displacement `A h⁻¹ - 1` has the same rank as the difference
-`A - h`, which is the displacement multiplied on the right by `h`. -/
+/-- For an invertible {lean}`h`, the displacement $`A h^{-1} - 1` has the same rank as the
+difference $`A - h`, which is the displacement multiplied on the right by {lean}`h`. -/
 theorem rank_mul_inv_sub_one {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (A : Matrix n n R) (h : GL n R) : (A * (h⁻¹ : GL n R) - 1).rank = (A - h).rank := by
   rw [← rank_mul_eq_left_of_isUnit_det (h : Matrix n n R) _ (isUnits_det_units h), Matrix.sub_mul,
     Matrix.one_mul, Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one,
     Matrix.mul_one]
 
-/-- For an invertible `X`, the displacements `X Y - 1` and `Y X - 1` have the same rank: they are
-conjugate by `X`. -/
+/-- For an invertible {lean}`X`, the displacements $`X Y - 1` and $`Y X - 1` have the same rank:
+they are conjugate by {lean}`X`. -/
 theorem rank_mul_sub_one_comm {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (X : GL n R) (Y : Matrix n n R) : ((X : Matrix n n R) * Y - 1).rank = (Y * X - 1).rank := by
   rw [← rank_conjAct_smul (ConjAct.toConjAct X⁻¹), ConjAct.units_smul_def,
     ConjAct.ofConjAct_toConjAct]
   simp [Matrix.mul_sub, Matrix.sub_mul, ← Matrix.mul_assoc]
 
-/-- For an invertible `h`, the range of the linear map `A - h` has dimension the rank of the
-displacement `A h⁻¹ - 1`. -/
+/-- For an invertible {lean}`h`, the range of the linear map $`A - h` has dimension the rank of the
+displacement $`A h^{-1} - 1`. -/
 theorem finrank_range_mulVecLin_sub_mulVecLin {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] (A : Matrix n n R) (h : GL n R) :
     Module.finrank R (A.mulVecLin - (h : Matrix n n R).mulVecLin).range =
@@ -826,16 +844,17 @@ theorem rank_eq_zero_iff {A : Matrix m n K} : A.rank = 0 ↔ A = 0 := by
   rw [← finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot,
     ← mulVecLin_zero, mulVecLin_inj]
 
-/-- Over a field, if `P + e + Q = 1` then the ranks of `P`, `e` and `Q` add up to at least the
-size of the matrices. -/
+/-- Over a field, if $`P + e + Q = 1` then the ranks of {lean}`P`, {lean}`e` and {lean}`Q` add up to
+at least the size of the matrices. -/
 lemma card_le_rank_add_rank_add_rank [Fintype m] [DecidableEq m] (P e Q : Matrix m m K)
     (h : P + e + Q = 1) : Fintype.card m ≤ P.rank + e.rank + Q.rank := by
   rw [← rank_one (R := K) (n := m), ← h]
   exact (rank_add_le _ _).trans (Nat.add_le_add_right (rank_add_le _ _) _)
 
-/-- Over a field, let `e` be an idempotent and `A₁`, `A₂` matrices with `e A₁ = 0`, `A₂ e = 0` and
-`A₂ A₁ = 0`. Then the ranks of `e`, `A₁` and `A₂` add up to at most the size of `e`: the images of
-`e` and `A₁` are independent and both lie in the kernel of `A₂`. -/
+/-- Over a field, let {lean}`e` be an idempotent and {lean}`A₁`, {lean}`A₂` matrices with
+$`e A_1 = 0`, $`A_2 e = 0` and $`A_2 A_1 = 0`. Then the ranks of {lean}`e`, {lean}`A₁` and
+{lean}`A₂` add up to at most the size of {lean}`e`: the images of {lean}`e` and {lean}`A₁` are
+independent and both lie in the kernel of {lean}`A₂`. -/
 lemma rank_add_rank_add_rank_le [Fintype m] {a c : Type*} [Finite a] (e : Matrix m m K)
     (A₁ : Matrix m a K) (A₂ : Matrix c m K) (he : e * e = e) (h₁ : e * A₁ = 0) (h₂ : A₂ * e = 0)
     (h₃ : A₂ * A₁ = 0) : e.rank + A₁.rank + A₂.rank ≤ Fintype.card m := by
@@ -873,8 +892,8 @@ lemma rank_add_rank_add_rank_eq_card [Fintype m] [DecidableEq m]
   have hτ := rank_mul_le_right τ A₂
   omega
 
-/-- The ranks of an idempotent matrix `e` and of the complementary idempotent `1 - e` add up to
-the size of the matrix: this is the decomposition `e + (1 - e) = 1` with `e (1 - e) = 0`. -/
+/-- The ranks of an idempotent matrix {lean}`e` and of the complementary idempotent $`1 - e` add up
+to the size of the matrix: this is the decomposition $`e + (1 - e) = 1` with $`e(1 - e) = 0`. -/
 theorem IsIdempotentElem.rank_one_sub_add_rank [Fintype m] [DecidableEq m] {e : Matrix m m K}
     (he : IsIdempotentElem e) : (1 - e).rank + e.rank = Fintype.card m := by
   have h := rank_add_rank_add_rank_eq_card e (1 - e) (0 : Matrix m m K) 1 0 he.eq
@@ -882,9 +901,9 @@ theorem IsIdempotentElem.rank_one_sub_add_rank [Fintype m] [DecidableEq m] {e : 
   rw [rank_zero, add_zero] at h
   omega
 
-/-- The rank of the sum of two idempotent matrices `p` and `q` with `p * q = 0` and `q * p = 0`
-is the sum of their ranks: `p`, `q` and `1 - p - q` are mutually annihilating, and `p + q` is the
-idempotent complementary to `1 - p - q`. -/
+/-- The rank of the sum of two idempotent matrices {lean}`p` and {lean}`q` with $`p \cdot q = 0` and
+$`q \cdot p = 0` is the sum of their ranks: {lean}`p`, {lean}`q` and $`1 - p - q` are mutually
+annihilating, and $`p + q` is the idempotent complementary to $`1 - p - q`. -/
 theorem IsIdempotentElem.rank_add [Fintype m] {p q : Matrix m m K}
     (hp : IsIdempotentElem p) (hq : IsIdempotentElem q) (hpq : p * q = 0) (hqp : q * p = 0) :
     (p + q).rank = p.rank + q.rank := by
@@ -916,9 +935,11 @@ section Field
 
 variable {K : Type*} [Field K] {ι₀ ι₁ ι₂ : Type*} [Fintype ι₀] [Fintype ι₁] [Fintype ι₂]
 
-/-- **Ranks in a split complex over a field.** Let `B * A = 0` over a field, and suppose that the
-middle term `K^{ι₁}` is split by matrices `I`, `P` with `P I = 1`, `B I = 0`, `P A = 0` and
-`I P + A σ + τ B = 1`. Then `rank A + rank B + |k| = |ι₁|`: the cohomology has dimension `|k|`. -/
+/-- *Ranks in a split complex over a field.* Let $`B \cdot A = 0` over a field, and suppose that the
+middle term $`K^{\iota_1}` is split by matrices {lean}`I`, {lean}`P` with {lean}`P * I = 1`,
+{lean}`B * I = 0`, {lean}`P * A = 0` and $`I P + A \sigma + \tau B = 1`. Then
+$`\operatorname{rank} A + \operatorname{rank} B + |k| = |\iota_1|`: the cohomology has dimension
+$`|k|`. -/
 theorem rank_add_rank_add_card_eq {k : Type*} [Fintype k] [DecidableEq k] [DecidableEq ι₁]
     (A : Matrix ι₁ ι₀ K) (B : Matrix ι₂ ι₁ K) (I : Matrix ι₁ k K) (P : Matrix k ι₁ K)
     (σ : Matrix ι₀ ι₁ K) (τ : Matrix ι₁ ι₂ K) (hBA : B * A = 0) (hPI : P * I = 1)
@@ -939,15 +960,16 @@ theorem rank_add_rank_add_card_eq {k : Type*} [Fintype k] [DecidableEq k] [Decid
 end Field
 
 omit [Finite n] in
-/-- The column space of a matrix over a field `K` has `|K| ^ rank` elements. Over an infinite
-field both sides are `0` unless the rank is `0`. -/
+/-- The column space of a matrix over a field {lean}`K` has $`|K|^{\operatorname{rank}}` elements.
+Over an infinite field both sides are $`0` unless the rank is $`0`. -/
 theorem natCard_range_mulVec_eq_pow_rank [Fintype n] (A : Matrix m n K) :
     Nat.card (Set.range A.mulVec) = Nat.card K ^ A.rank := by
   rw [← finrank_range_mulVecLin, ← Module.natCard_eq_pow_finrank, ← coe_mulVecLin,
     ← LinearMap.coe_range, SetLike.coe_sort_coe]
 
-/-- Every matrix with finitely many columns over a field factors through a space whose dimension
-is its rank. The factorization also applies to a rank-zero matrix, with inner index type `Fin 0`. -/
+/-- Every matrix with finitely many columns over a field factors through a space whose dimension is
+its rank. The factorization also applies to a rank-zero matrix, with inner index type {lean}`Fin 0`.
+-/
 theorem exists_eq_mul_fin_rank (A : Matrix m n K) :
     ∃ (L : Matrix m (Fin A.rank) K) (R : Matrix (Fin A.rank) n K), A = L * R := by
   classical
@@ -963,7 +985,7 @@ theorem exists_eq_mul_fin_rank (A : Matrix m n K) :
   refine ⟨LinearMap.toMatrix' l, LinearMap.toMatrix' r, ?_⟩
   rw [← LinearMap.toMatrix'_comp, h, Matrix.toMatrix'_mulVecLin]
 
-/-- A rank bound gives a factorization through `Fin r`, padding an exact-rank factorization
+/-- A rank bound gives a factorization through {lean}`Fin r`, padding an exact-rank factorization
 with zero columns and rows when necessary. -/
 theorem exists_eq_mul_of_rank_le (A : Matrix m n K) {r : ℕ} (h : A.rank ≤ r) :
     ∃ (L : Matrix m (Fin r) K) (R : Matrix (Fin r) n K), A = L * R := by
@@ -976,21 +998,22 @@ theorem exists_eq_mul_of_rank_le (A : Matrix m n K) {r : ℕ} (h : A.rank ≤ r)
   simpa only [submatrix_mul_equiv, fromCols_mul_fromRows, Matrix.zero_mul, add_zero,
     submatrix_id_id] using hA
 
-/-- Matrix rank is at most `r` if and only if the matrix is a product with inner index `Fin r`.
-In particular, rank is the least possible inner dimension of a factorization. -/
+/-- Matrix rank is at most {lean}`r` if and only if the matrix is a product with inner index
+{lean}`Fin r`. In particular, rank is the least possible inner dimension of a factorization. -/
 theorem rank_le_iff_exists_eq_mul (A : Matrix m n K) (r : ℕ) :
     A.rank ≤ r ↔ ∃ (L : Matrix m (Fin r) K) (R : Matrix (Fin r) n K), A = L * R := by
   refine ⟨A.exists_eq_mul_of_rank_le, ?_⟩
   rintro ⟨L, R, rfl⟩
   exact (rank_mul_le_left L R).trans (by simpa using L.rank_le_card_width)
 
-/-- A matrix `A'` over a field has rank at most that of `A` if and only if `A'` factors through
-`A` on both sides: `U' * A * U = A'` for some matrices `U'` and `U`.
+/-- A matrix {lean}`A'` over a field has rank at most that of {lean}`A` if and only if {lean}`A'`
+factors through {lean}`A` on both sides: $`U' \cdot A \cdot U = A'` for some matrices $`U'` and
+$`U`.
 
-Adapted from `New.exists_mul_mul_eq_of_rank_le` in
-`src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+Adapted from the source's rank factorization lemma in
+[src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit cf8d57980d503952316f62ee86a46790e7d60e8c,
+Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 theorem rank_le_iff_exists_mul_mul_eq {M N : Type*} [Fintype M] [Fintype N]
     {A : Matrix M N K} {A' : Matrix m n K} :
     A'.rank ≤ A.rank ↔ ∃ (U' : Matrix m M K) (U : Matrix N n K), U' * A * U = A' := by
@@ -1020,10 +1043,11 @@ section StarOrderedField
 variable {R : Type*} [Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
   {m n : Type*} [Fintype m] [Fintype n]
 
-/-- **The kernel of a matrix and the range of its conjugate transpose are complementary** over a
-star-ordered field, such as `ℚ`, `ℝ` or `ℂ` (with `ComplexOrder`). Some such hypothesis is
-needed: over `ZMod 2`, the kernel of the `1 × 2` matrix `!![1, 1]` and the range of its transpose
-are both the line spanned by `![1, 1]`. -/
+/-- *The kernel of a matrix and the range of its conjugate transpose are complementary* over a
+star-ordered field, such as $`\mathbb{Q}`, $`\mathbb{R}` or $`\mathbb{C}`
+(with {lit}`open scoped ComplexOrder`). Some such hypothesis is needed: over {lean}`ZMod 2`, the
+kernel of the $`1 \times 2` matrix {lean}`!![1, 1]` and the range of its transpose are both the line
+spanned by {lean}`![1, 1]`. -/
 theorem isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose (A : Matrix m n R) :
     IsCompl (LinearMap.ker A.mulVecLin) (LinearMap.range Aᴴ.mulVecLin) := by
   refine (Submodule.isCompl_iff_disjoint _ _ ?_).mpr ?_
@@ -1038,9 +1062,10 @@ theorem isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose (A : Matrix m n R) :
     rw [ker_mulVecLin_conjTranspose_mul_self] at hy
     exact hy
 
-/-- **The common kernel of a finite family of matrices and the sum of the ranges of their conjugate
-transposes are complementary** over a star-ordered field. This is
-`Matrix.isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose` for the matrix stacking the family. -/
+/-- *The common kernel of a finite family of matrices and the sum of the ranges of their conjugate
+transposes are complementary* over a star-ordered field. This is
+{name}`Matrix.isCompl_ker_mulVecLin_range_mulVecLin_conjTranspose` for the matrix stacking the
+family. -/
 theorem isCompl_iInf_ker_mulVecLin_iSup_range_mulVecLin_conjTranspose {ι : Type*} [Finite ι]
     (A : ι → Matrix m n R) :
     IsCompl (⨅ i, LinearMap.ker (A i).mulVecLin) (⨆ i, LinearMap.range (A i)ᴴ.mulVecLin) := by
@@ -1091,8 +1116,8 @@ section StarField
 
 variable {R : Type*} [Field R] [StarRing R] {m n : Type*} [Finite m] [Fintype n]
 
-/-- The rank of the difference of two Gram matrices `X * Xᴴ` and `Y * Yᴴ` is at most twice the
-rank of the difference of the factors. -/
+/-- The rank of the difference of two Gram matrices {lean}`X * Xᴴ` and {lean}`Y * Yᴴ` is at most
+twice the rank of the difference of the factors. -/
 theorem rank_mul_conjTranspose_self_sub_mul_conjTranspose_self_le (X Y : Matrix m n R) :
     (X * Xᴴ - Y * Yᴴ).rank ≤ 2 * (X - Y).rank := by
   have h : X * Xᴴ - Y * Yᴴ = (X - Y) * Xᴴ + Y * (X - Y)ᴴ := by
@@ -1106,11 +1131,12 @@ end StarField
 end Matrix
 
 open Matrix in
-/-- **Self-adjoint operators split off their common kernel.** Over a star-ordered field, let `f`
-be a finite family of endomorphisms whose matrices in a basis `b` are Hermitian, that is, which are
-self-adjoint for the Hermitian form making `b` orthonormal. Then their common kernel and the sum of
-their ranges are complementary. This is
-`Matrix.isCompl_iInf_ker_mulVecLin_iSup_range_mulVecLin_conjTranspose` read in the basis `b`. -/
+/-- *Self-adjoint operators split off their common kernel.* Over a star-ordered field, let {lean}`f`
+be a finite family of endomorphisms whose matrices in a basis {lean}`b` are Hermitian, that is,
+which are self-adjoint for the Hermitian form making {lean}`b` orthonormal. Then their common kernel
+and the sum of their ranges are complementary. This is
+{name}`Matrix.isCompl_iInf_ker_mulVecLin_iSup_range_mulVecLin_conjTranspose` read in the basis
+{lean}`b`. -/
 theorem LinearMap.isCompl_iInf_ker_iSup_range_of_isHermitian_toMatrix {R V ι P : Type*} [Field R]
     [PartialOrder R] [StarRing R] [StarOrderedRing R] [AddCommGroup V] [Module R V] [Fintype ι]
     [DecidableEq ι] [Finite P] (b : Module.Basis ι R V) (f : P → V →ₗ[R] V)

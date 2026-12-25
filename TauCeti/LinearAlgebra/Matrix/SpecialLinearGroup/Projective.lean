@@ -10,6 +10,9 @@ public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.QuotientGroup.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective special linear groups: extension of scalars and lifted subgroups
@@ -17,47 +20,54 @@ import TauCeti.GroupTheory.QuotientGroup.Index
 This file defines the map on projective special linear groups induced by a ring homomorphism
 and proves its identity, composition, and representative formulas.
 
-It then records how subgroups of `PSL(n, R) = SL(n, R) ⧸ Z(SL(n, R))` correspond to subgroups of
-`SL(n, R)`. The full preimage `Γ.liftSL` of `Γ ≤ PSL(n, R)` contains the centre, has the same
-index as `Γ`, maps back onto `Γ`, and is compatible with conjugation; this is the correspondence
-theorem `QuotientGroup.comapMk'OrderIso` read for the projective special linear group. For
-`Γ ≤ SL(n, R)` the preimage of its image is `Γ.withCenter`, and the image has the index of `Γ`
-when `Γ` contains the centre.
+It then records how subgroups of
+$`\operatorname{PSL}(n, R) = \operatorname{SL}(n, R) / Z(\operatorname{SL}(n, R))` correspond to
+subgroups of $`\operatorname{SL}(n, R)`. The full preimage $`\operatorname{liftSL}(\Gamma)` of
+$`\Gamma \le \operatorname{PSL}(n, R)` contains the centre, has the same index as $`\Gamma`, maps
+back onto $`\Gamma`, and is compatible with conjugation; this is the correspondence theorem
+{name}`QuotientGroup.comapMk'OrderIso` read for the projective special linear group. For
+$`\Gamma \le \operatorname{SL}(n, R)` the preimage of its image is
+$`\operatorname{withCenter}(\Gamma)`, and the image has the index of $`\Gamma` when $`\Gamma`
+contains the centre.
 
-In rank two over a ring without zero divisors the centre is `{±I}`, so containing the centre
-means containing `-I`. The image of `Γ ≤ SL(2, R)` in `PSL(2, R)` then has the index of `Γ` when
-`-I ∈ Γ` and half of it otherwise, and has finite index exactly when `Γ` does. For `R = ℤ` this
-is the dictionary between subgroups of the modular group `PSL(2, ℤ)` and the subgroups of
-`SL(2, ℤ)` containing `-I`, and between the index of a subgroup of `SL(2, ℤ)` and its projective
-index.
+In rank two over a ring without zero divisors the centre is $`\{\pm I\}`, so containing the centre
+means containing $`-I`. The image of $`\Gamma \le \operatorname{SL}(2, R)` in
+$`\operatorname{PSL}(2, R)` then has the index of $`\Gamma` when $`-I \in \Gamma` and half of it
+otherwise, and has finite index exactly when $`\Gamma` does. For $`R = \mathbb{Z}` this is the
+dictionary between subgroups of the modular group $`\operatorname{PSL}(2, \mathbb{Z})` and the
+subgroups of $`\operatorname{SL}(2, \mathbb{Z})` containing $`-I`, and between the index of a
+subgroup of $`\operatorname{SL}(2, \mathbb{Z})` and its projective index.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.projectiveMap`: extension of scalars on projective special linear
+* {forward}`TauCeti.SpecialLinear.projectiveMap`: extension of scalars on projective special linear
   groups.
-* `TauCeti.SpecialLinear.projectiveMap_mk`: the action on quotient representatives.
-* `Subgroup.liftSL`: the full preimage in `SL(n, R)` of a subgroup of `PSL(n, R)`.
-* `Subgroup.map_liftSL`, `Subgroup.liftSL_map`: the image of `Γ.liftSL` is `Γ`, and the preimage
-  of the image of `Γ ≤ SL(n, R)` is `Γ.withCenter`.
-* `Subgroup.index_liftSL`: `Γ.liftSL` has the index of `Γ`.
-* `Subgroup.normalCore_liftSL` and `Subgroup.quotientNormalCoreLiftSLEquiv`: the normal core
-  of `Γ.liftSL` is `Γ.normalCore.liftSL`, giving the canonical isomorphism
-  `(SL(n, R) ⧸ Γ.liftSL.normalCore) ≃* (PSL(n, R) ⧸ Γ.normalCore)`.
-* `Subgroup.liftSL_conjAct_smul`: lifting commutes with conjugation.
-* `Subgroup.index_map_mk'_of_center_le`: the image in `PSL(n, R)` of a subgroup of `SL(n, R)`
-  containing the centre has the same index.
-* `Matrix.SpecialLinearGroup.index_map_mk'_of_neg_one_mem` and
-  `Matrix.SpecialLinearGroup.two_mul_index_map_mk'_of_neg_one_notMem`: the index of the image in
-  `PSL(2, R)` of a subgroup of `SL(2, R)`.
-* `Matrix.SpecialLinearGroup.finiteIndex_map_mk'_center_iff`: that image has finite index exactly
-  when the subgroup does.
-* `Matrix.ProjectiveSpecialLinearGroup.isMulTorsionFree_map_toPGL`: a torsion-free subgroup
-  of `PSL(n, R)` has torsion-free image in `PGL(n, R)`.
+* {forward}`TauCeti.SpecialLinear.projectiveMap_mk`: the action on quotient representatives.
+* {forward}`Subgroup.liftSL`: the full preimage in $`\operatorname{SL}(n, R)` of a subgroup of
+  $`\operatorname{PSL}(n, R)`.
+* {forward}`Subgroup.map_liftSL`, {forward}`Subgroup.liftSL_map`: the image of
+  $`\operatorname{liftSL}(\Gamma)` is $`\Gamma`, and the preimage of the image of
+  $`\Gamma \le \operatorname{SL}(n, R)` is $`\operatorname{withCenter}(\Gamma)`.
+* {forward}`Subgroup.index_liftSL`: $`\operatorname{liftSL}(\Gamma)` has the index of $`\Gamma`.
+* {forward}`Subgroup.normalCore_liftSL` and {forward}`Subgroup.quotientNormalCoreLiftSLEquiv`: the
+  normal core of $`\operatorname{liftSL}(\Gamma)` is
+  $`\operatorname{liftSL}(\operatorname{normalCore}(\Gamma))`, giving the canonical isomorphism
+  $`\operatorname{SL}(n, R) / \operatorname{normalCore}(\operatorname{liftSL}(\Gamma)) \simeq_{*} \operatorname{PSL}(n, R) / \operatorname{normalCore}(\Gamma)`.
+* {forward}`Subgroup.liftSL_conjAct_smul`: lifting commutes with conjugation.
+* {forward}`Subgroup.index_map_mk'_of_center_le`: the image in $`\operatorname{PSL}(n, R)` of a
+  subgroup of $`\operatorname{SL}(n, R)` containing the centre has the same index.
+* {forward}`Matrix.SpecialLinearGroup.index_map_mk'_of_neg_one_mem` and
+  {forward}`Matrix.SpecialLinearGroup.two_mul_index_map_mk'_of_neg_one_notMem`: the index of the
+  image in $`\operatorname{PSL}(2, R)` of a subgroup of $`\operatorname{SL}(2, R)`.
+* {forward}`Matrix.SpecialLinearGroup.finiteIndex_map_mk'_center_iff`: that image has finite index
+  exactly when the subgroup does.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isMulTorsionFree_map_toPGL`: a torsion-free subgroup
+  of $`\operatorname{PSL}(n, R)` has torsion-free image in $`\operatorname{PGL}(n, R)`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
-  Mathematics 228, Springer, 2005, §1.2 (the index of `Γ` and of `±Γ`).
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
+  Mathematics 228, Springer, 2005, §1.2 (the index of $`\Gamma` and of $`\pm\Gamma`).
 -/
 
 public section
@@ -156,9 +166,10 @@ section Lift
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
 
-/-- The full preimage in `SL(n, R)` of a subgroup `Γ` of the projective special linear group
-`PSL(n, R) = SL(n, R) ⧸ Z(SL(n, R))` under the quotient map by the centre: the matrices whose
-class modulo the centre lies in `Γ`. -/
+/-- The full preimage in $`\operatorname{SL}(n, R)` of a subgroup {lean}`Γ` of the projective
+special linear group
+$`\operatorname{PSL}(n, R) = \operatorname{SL}(n, R) / Z(\operatorname{SL}(n, R))` under the
+quotient map by the centre: the matrices whose class modulo the centre lies in {lean}`Γ`. -/
 def liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     Subgroup (SpecialLinearGroup n R) :=
   Γ.comap (QuotientGroup.mk' (center (SpecialLinearGroup n R)))
@@ -169,30 +180,32 @@ theorem liftSL_def (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
 
 variable {Γ Γ' : Subgroup (ProjectiveSpecialLinearGroup n R)}
 
-/-- A matrix lies in the lift of `Γ` exactly when its class in `PSL(n, R)` lies in `Γ`. -/
+/-- A matrix lies in the lift of {lean}`Γ` exactly when its class in $`\operatorname{PSL}(n, R)`
+lies in {lean}`Γ`. -/
 @[simp]
 theorem mem_liftSL {g : SpecialLinearGroup n R} :
     g ∈ Γ.liftSL ↔ (g : ProjectiveSpecialLinearGroup n R) ∈ Γ := Iff.rfl
 
-/-- The lift is the subgroup underlying the image of `Γ` under the correspondence theorem
-`QuotientGroup.comapMk'OrderIso`, which bundles lifting as an order isomorphism onto the
-subgroups of `SL(n, R)` containing the centre. -/
+/-- The lift is the subgroup underlying the image of {lean}`Γ` under the correspondence theorem
+{name}`QuotientGroup.comapMk'OrderIso`, which bundles lifting as an order isomorphism onto the
+subgroups of $`\operatorname{SL}(n, R)` containing the centre. -/
 theorem liftSL_eq_comapMk'OrderIso (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     Γ.liftSL = (QuotientGroup.comapMk'OrderIso (center (SpecialLinearGroup n R)) Γ :
       Subgroup (SpecialLinearGroup n R)) := (rfl)
 
-/-- Every lift contains the centre of `SL(n, R)`. -/
+/-- Every lift contains the centre of $`\operatorname{SL}(n, R)`. -/
 theorem center_le_liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     center (SpecialLinearGroup n R) ≤ Γ.liftSL :=
   QuotientGroup.le_comap_mk' _ Γ
 
-/-- The image of the lift of `Γ` in `PSL(n, R)` is `Γ` itself. -/
+/-- The image of the lift of {lean}`Γ` in $`\operatorname{PSL}(n, R)` is {lean}`Γ` itself. -/
 @[simp]
 theorem map_liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     Γ.liftSL.map (QuotientGroup.mk' (center (SpecialLinearGroup n R))) = Γ :=
   map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective _) Γ
 
-/-- The lift of the image of `Γ ≤ SL(n, R)` in `PSL(n, R)` is `Γ` with the centre adjoined. -/
+/-- The lift of the image of $`\Gamma \le \operatorname{SL}(n, R)` in $`\operatorname{PSL}(n, R)` is
+{lean}`Γ` with the centre adjoined. -/
 @[simp]
 theorem liftSL_map (Γ : Subgroup (SpecialLinearGroup n R)) :
     (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup n R)))).liftSL = Γ.withCenter := by
@@ -203,12 +216,12 @@ theorem liftSL_map (Γ : Subgroup (SpecialLinearGroup n R)) :
 theorem liftSL_le_liftSL_iff : Γ.liftSL ≤ Γ'.liftSL ↔ Γ ≤ Γ' :=
   comap_le_comap_of_surjective (QuotientGroup.mk'_surjective _)
 
-/-- Distinct subgroups of `PSL(n, R)` have distinct lifts. -/
+/-- Distinct subgroups of $`\operatorname{PSL}(n, R)` have distinct lifts. -/
 theorem liftSL_injective :
     Function.Injective (liftSL : Subgroup (ProjectiveSpecialLinearGroup n R) → _) :=
   comap_injective (QuotientGroup.mk'_surjective _)
 
-/-- The lifts are exactly the subgroups of `SL(n, R)` containing the centre. -/
+/-- The lifts are exactly the subgroups of $`\operatorname{SL}(n, R)` containing the centre. -/
 theorem range_liftSL :
     Set.range (liftSL : Subgroup (ProjectiveSpecialLinearGroup n R) → _) =
       {Γ | center (SpecialLinearGroup n R) ≤ Γ} := by
@@ -223,13 +236,15 @@ theorem range_liftSL :
 theorem liftSL_top : (⊤ : Subgroup (ProjectiveSpecialLinearGroup n R)).liftSL = ⊤ :=
   comap_top _
 
-/-- The lift of the trivial subgroup is the centre of `SL(n, R)`, which need not be trivial. -/
+/-- The lift of the trivial subgroup is the centre of $`\operatorname{SL}(n, R)`, which need not be
+trivial. -/
 @[simp]
 theorem liftSL_bot :
     (⊥ : Subgroup (ProjectiveSpecialLinearGroup n R)).liftSL = center (SpecialLinearGroup n R) :=
   QuotientGroup.ker_mk' _
 
-/-- The lift of `Γ` has the same index in `SL(n, R)` as `Γ` has in `PSL(n, R)`. -/
+/-- The lift of {lean}`Γ` has the same index in $`\operatorname{SL}(n, R)` as {lean}`Γ` has in
+$`\operatorname{PSL}(n, R)`. -/
 @[simp]
 theorem index_liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     Γ.liftSL.index = Γ.index :=
@@ -239,15 +254,15 @@ instance (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) [Γ.FiniteIndex] :
     Γ.liftSL.FiniteIndex :=
   inferInstanceAs (Γ.comap (QuotientGroup.mk' (center (SpecialLinearGroup n R)))).FiniteIndex
 
-/-- The image in `PSL(n, R)` of a subgroup `Γ` of `SL(n, R)` containing the centre has the index
-of `Γ`. -/
+/-- The image in $`\operatorname{PSL}(n, R)` of a subgroup {lean}`Γ` of $`\operatorname{SL}(n, R)`
+containing the centre has the index of {lean}`Γ`. -/
 theorem index_map_mk'_of_center_le {Γ : Subgroup (SpecialLinearGroup n R)}
     (h : center (SpecialLinearGroup n R) ≤ Γ) :
     (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup n R)))).index = Γ.index :=
   index_map_eq _ (QuotientGroup.mk'_surjective _) <| by rwa [QuotientGroup.ker_mk']
 
-/-- Lifting commutes with conjugation: the lift of the conjugate of `Γ` by the class of `g` is the
-conjugate of the lift of `Γ` by `g`. -/
+/-- Lifting commutes with conjugation: the lift of the conjugate of {lean}`Γ` by the class of
+{lean}`g` is the conjugate of the lift of {lean}`Γ` by {lean}`g`. -/
 theorem liftSL_conjAct_smul (g : SpecialLinearGroup n R)
     (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     (ConjAct.toConjAct (g : ProjectiveSpecialLinearGroup n R) • Γ).liftSL =
@@ -256,15 +271,17 @@ theorem liftSL_conjAct_smul (g : SpecialLinearGroup n R)
   simp only [mem_pointwise_smul_iff_inv_smul_mem, mem_liftSL, ← map_inv, ConjAct.toConjAct_smul,
     QuotientGroup.mk_mul, QuotientGroup.mk_inv]
 
-/-- The normal core of the lift of `Γ` is the lift of the normal core of `Γ`. -/
+/-- The normal core of the lift of {lean}`Γ` is the lift of the normal core of {lean}`Γ`. -/
 theorem normalCore_liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     Γ.liftSL.normalCore = Γ.normalCore.liftSL :=
   normalCore_comap_of_forall_exists_mul_eq _ fun g ↦
     let ⟨x, hx⟩ := QuotientGroup.mk'_surjective _ g
     ⟨x, 1, one_mem _, by rw [mul_one]; exact hx⟩
 
-/-- The quotient of `SL(n, R)` by the normal core of `Γ.liftSL` is canonically isomorphic to the
-quotient of `PSL(n, R)` by the normal core of `Γ`, since `SL(n, R) →* PSL(n, R)` is surjective. -/
+/-- The quotient of $`\operatorname{SL}(n, R)` by the normal core of {lean}`Γ.liftSL` is canonically
+isomorphic to the quotient of $`\operatorname{PSL}(n, R)` by the normal core of {lean}`Γ`, since the
+quotient homomorphism from $`\operatorname{SL}(n, R)` to $`\operatorname{PSL}(n, R)` is surjective.
+-/
 noncomputable def quotientNormalCoreLiftSLEquiv (Γ : Subgroup (ProjectiveSpecialLinearGroup n R)) :
     (SpecialLinearGroup n R ⧸ Γ.liftSL.normalCore) ≃*
       (ProjectiveSpecialLinearGroup n R ⧸ Γ.normalCore) :=
@@ -277,7 +294,7 @@ noncomputable def quotientNormalCoreLiftSLEquiv (Γ : Subgroup (ProjectiveSpecia
   QuotientGroup.liftEquiv Γ.liftSL.normalCore
     ((QuotientGroup.mk'_surjective _).comp (QuotientGroup.mk'_surjective _)) hker
 
-/-- Evaluation of `Subgroup.quotientNormalCoreLiftSLEquiv` on coset representatives. -/
+/-- Evaluation of {name}`Subgroup.quotientNormalCoreLiftSLEquiv` on coset representatives. -/
 @[simp]
 theorem quotientNormalCoreLiftSLEquiv_mk (Γ : Subgroup (ProjectiveSpecialLinearGroup n R))
     (g : SpecialLinearGroup n R) :
@@ -292,7 +309,7 @@ section FinTwo
 
 variable {R : Type*} [CommRing R]
 
-/-- The lift of a subgroup of `PSL(2, R)` contains `-I`, which is central. -/
+/-- The lift of a subgroup of $`\operatorname{PSL}(2, R)` contains $`-I`, which is central. -/
 theorem neg_one_mem_liftSL (Γ : Subgroup (ProjectiveSpecialLinearGroup (Fin 2) R)) :
     (-1 : SpecialLinearGroup (Fin 2) R) ∈ Γ.liftSL :=
   center_le_liftSL Γ <| mem_center_iff.mpr fun g ↦ by rw [mul_neg_one, neg_one_mul]
@@ -309,20 +326,22 @@ variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 
 variable {Γ : Subgroup (SpecialLinearGroup (Fin 2) R)}
 
-/-- A subgroup of `SL(2, R)` containing `-I` is the lift of its image in `PSL(2, R)`. -/
+/-- A subgroup of $`\operatorname{SL}(2, R)` containing $`-I` is the lift of its image in
+$`\operatorname{PSL}(2, R)`. -/
 theorem liftSL_map_of_neg_one_mem (h : (-1 : SpecialLinearGroup (Fin 2) R) ∈ Γ) :
     (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup (Fin 2) R)))).liftSL = Γ := by
   rw [liftSL_map, withCenter_eq_self_iff, center_le_iff_neg_one_mem]
   exact h
 
-/-- The image in `PSL(2, R)` of a subgroup `Γ` of `SL(2, R)` containing `-I` has the index of
-`Γ`. -/
+/-- The image in $`\operatorname{PSL}(2, R)` of a subgroup {lean}`Γ` of $`\operatorname{SL}(2, R)`
+containing $`-I` has the index of {lean}`Γ`. -/
 theorem index_map_mk'_of_neg_one_mem (h : (-1 : SpecialLinearGroup (Fin 2) R) ∈ Γ) :
     (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup (Fin 2) R)))).index = Γ.index :=
   index_map_mk'_of_center_le <| center_le_iff_neg_one_mem.mpr h
 
-/-- The image in `PSL(2, R)` of a subgroup `Γ` of `SL(2, R)` not containing `-I` has half the
-index of `Γ`: the cosets of `Γ` pair up into the cosets of `±Γ`. -/
+/-- The image in $`\operatorname{PSL}(2, R)` of a subgroup {lean}`Γ` of $`\operatorname{SL}(2, R)`
+not containing $`-I` has half the index of {lean}`Γ`: the cosets of {lean}`Γ` pair up into the
+cosets of $`\pm\Gamma`. -/
 theorem two_mul_index_map_mk'_of_neg_one_notMem
     (h : (-1 : SpecialLinearGroup (Fin 2) R) ∉ Γ) :
     2 * (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup (Fin 2) R)))).index =
@@ -330,8 +349,8 @@ theorem two_mul_index_map_mk'_of_neg_one_notMem
   rw [index_map_mk'_eq_index_sup, ← withCenter_def,
     index_eq_two_mul_index_withCenter_of_neg_one_notMem h]
 
-/-- The image in `PSL(2, R)` of a subgroup of `SL(2, R)` has finite index exactly when the
-subgroup does. -/
+/-- The image in $`\operatorname{PSL}(2, R)` of a subgroup of $`\operatorname{SL}(2, R)` has finite
+index exactly when the subgroup does. -/
 theorem finiteIndex_map_mk'_center_iff :
     (Γ.map (QuotientGroup.mk' (center (SpecialLinearGroup (Fin 2) R)))).FiniteIndex ↔
       Γ.FiniteIndex := by
@@ -344,7 +363,8 @@ end Matrix.SpecialLinearGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- A torsion-free subgroup of `PSL(n, R)` has torsion-free image in `PGL(n, R)`. -/
+/-- A torsion-free subgroup of $`\operatorname{PSL}(n, R)` has torsion-free image in
+$`\operatorname{PGL}(n, R)`. -/
 instance isMulTorsionFree_map_toPGL {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (Γ : Subgroup (ProjectiveSpecialLinearGroup n R))
     [IsMulTorsionFree Γ] : IsMulTorsionFree (Γ.map toPGL) :=
@@ -353,9 +373,11 @@ instance isMulTorsionFree_map_toPGL {n R : Type*} [Fintype n] [DecidableEq n] [C
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {F : Type*} [Field F] [IsAlgClosed F]
 
-/-- The inverse of Mathlib's isomorphism `PGL(n, F) ≃* PSL(n, F)` over an algebraically closed
-field is the natural map `PSL(n, F) → PGL(n, F)`, for every index type `n`, including the empty
-one, where Mathlib's `isoPSLOfAlgClosed` takes a junk branch. -/
+/-- The inverse of Mathlib's isomorphism
+$`\operatorname{PGL}(n, F) \simeq_{*} \operatorname{PSL}(n, F)` over an algebraically closed field
+is the natural map $`\operatorname{PSL}(n, F) \to \operatorname{PGL}(n, F)`, for every index type
+{lean}`n`, including the empty one, where Mathlib's {name}`isoPSLOfAlgClosed` takes a junk branch.
+-/
 @[simp]
 theorem isoPSLOfAlgClosed_symm_apply (x : ProjectiveSpecialLinearGroup n F) :
     (isoPSLOfAlgClosed (n := n) (F := F)).symm x = toPGL x := by

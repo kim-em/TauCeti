@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Realify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular matrices with real diagonal
@@ -15,14 +18,15 @@ The resulting real associative subalgebra retains arbitrary complex off-diagonal
 
 ## Main definitions
 
-* `TauCeti.upperTriangularRealDiagonal`: the set of upper-triangular matrices with real diagonal.
-* `TauCeti.upperTriangularRealDiagonalSubalgebra`: the real associative subalgebra.
-* `Matrix.isUpperTriangular_interleavedRealifyAlgHom`: preservation of upper triangularity for
-  matrices in `TauCeti.upperTriangularRealDiagonalSubalgebra`.
+* {forward}`TauCeti.upperTriangularRealDiagonal`: the set of upper-triangular matrices with real
+  diagonal.
+* {forward}`TauCeti.upperTriangularRealDiagonalSubalgebra`: the real associative subalgebra.
+* {forward}`Matrix.isUpperTriangular_interleavedRealifyAlgHom`: preservation of upper triangularity
+  for matrices in {forward}`TauCeti.upperTriangularRealDiagonalSubalgebra`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter I, §5,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter I, §5,
   Corollary 1.30, p.22, for the real triangular algebra motivating split solvability.
 -/
 

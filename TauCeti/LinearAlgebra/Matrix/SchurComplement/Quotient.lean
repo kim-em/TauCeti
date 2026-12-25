@@ -7,22 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
 import TauCeti.Data.Matrix.ColumnRowPartitioned
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient formula for Schur complements
 
-For a square matrix `M` on `m ⊕ n` over a commutative ring, `Matrix.schurCompl M` is the Schur
-complement `M₂₂ - M₂₁ M₁₁⁻¹ M₁₂` of the leading block `M₁₁`. Let `M` be a matrix on
-`(l ⊕ m) ⊕ n`, let `E` be its leading block on `l ⊕ m` and `K` the leading block of `E` on `l`.
-If `det K` and `det E` are units, the quotient formula (the Crabtree-Haynsworth quotient
-property) says `(M / K) / (E / K) = M / E`. Here `M / K` is taken
-after the index type is reassociated to `l ⊕ (m ⊕ n)`, and the leading block of `M / K` on `m` is
-`E / K`. The proof writes the blocks of `M` explicitly and expands `E⁻¹` with the block-inverse
-formula `Matrix.inv_fromBlocks₁₁_eq`.
+For a square matrix $`M` on $`m \oplus n` over a commutative ring, {name}`Matrix.schurCompl` applied
+to $`M` is the Schur complement $`M_{22} - M_{21} M_{11}^{-1} M_{12}` of the leading block
+$`M_{11}`. Let $`M` be a matrix on $`(l \oplus m) \oplus n`, let $`E` be its leading block on
+$`l \oplus m` and $`K` the leading block of $`E` on $`l`. If $`\det K` and $`\det E` are units, the
+quotient formula (the Crabtree-Haynsworth quotient property) says $`(M / K) / (E / K) = M / E`. Here
+$`M / K` is taken after the index type is reassociated to $`l \oplus (m \oplus n)`, and the leading
+block of $`M / K` on $`m` is $`E / K`. The proof writes the blocks of $`M` explicitly and expands
+$`E^{-1}` with the block-inverse formula {name}`Matrix.inv_fromBlocks₁₁_eq`.
 
 ## Main statements
 
-* `Matrix.schurCompl_schurCompl`: the quotient formula `(M / K) / (E / K) = M / E`.
+* {forward}`Matrix.schurCompl_schurCompl`: the quotient formula $`(M / K) / (E / K) = M / E`.
 
 ## References
 
@@ -60,11 +63,11 @@ private theorem schurCompl_schurCompl_fromBlocks (K : Matrix l l R) (F₁ : Matr
     Matrix.neg_mul, Matrix.mul_assoc]
   abel
 
-/-- **The quotient formula** (Crabtree-Haynsworth). Let `M` be a matrix on `(l ⊕ m) ⊕ n` with
-leading block `E` on `l ⊕ m`, and let `K` be the leading block of `E` on `l`. If `det K` and
-`det E` are units, then the Schur complement of `E` in `M` is the Schur complement of `E / K` in
-`M / K`. Here `M / K` is taken after the index type is reassociated to `l ⊕ (m ⊕ n)`, and its
-leading block on `m` is `E / K`. -/
+/-- *The quotient formula* (Crabtree-Haynsworth). Let {lean}`M` be a matrix on
+$`(l \oplus m) \oplus n` with leading block $`E` on $`l \oplus m`, and let $`K` be the leading block
+of $`E` on {lean}`l`. If $`\det K` and $`\det E` are units, then the Schur complement of $`E` in
+{lean}`M` is the Schur complement of $`E / K` in $`M / K`. Here $`M / K` is taken after the index
+type is reassociated to $`l \oplus (m \oplus n)`, and its leading block on {lean}`m` is $`E / K`. -/
 theorem schurCompl_schurCompl (M : Matrix ((l ⊕ m) ⊕ n) ((l ⊕ m) ⊕ n) R)
     (hK : IsUnit M.toBlocks₁₁.toBlocks₁₁.det) (hE : IsUnit M.toBlocks₁₁.det) :
     schurCompl (schurCompl (M.submatrix (Equiv.sumAssoc l m n).symm

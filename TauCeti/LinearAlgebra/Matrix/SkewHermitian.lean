@@ -10,30 +10,39 @@ public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real coordinates on skew-Hermitian matrices
 
-The skew-Hermitian complex matrices `X`, with `Xᴴ = -X`, form a real vector space of the same
-dimension as the real matrices. The real linear equivalence `Matrix.skewAdjointCoords` sends `X` to
-the real matrix with entries `re (X a b) + im (X a b)`. Since `X b a = -conj (X a b)`, the entries
-`(a, b)` and `(b, a)` of this real matrix determine `X a b`, and the inverse sends a real matrix
-`y` to the matrix with entries `((1 + i) * y a b - (1 - i) * y b a) / 2`.
+The skew-Hermitian complex matrices $`X`, with $`X^\dagger = -X`, form a real vector space of the
+same dimension as the real matrices. The real linear equivalence {forward}`Matrix.skewAdjointCoords`
+sends $`X` to the real matrix with entries
+$`\operatorname{re}(X(a, b)) + \operatorname{im}(X(a, b))`. Since
+$`X(b, a) = -\operatorname{conj}(X(a, b))`, the entries $`(a, b)` and $`(b, a)` of this real matrix
+determine $`X(a, b)`, and the inverse sends a real matrix $`y` to the matrix with entries
+$`((1 + i) \cdot y(a, b) - (1 - i) \cdot y(b, a)) / 2`.
 
 ## Main definitions and results
 
-* `Matrix.skewAdjointCoords`: the real linear equivalence of the skew-Hermitian complex matrices
-  with the real matrices.
-* `Matrix.skewAdjointCoords_apply`, `Matrix.coe_skewAdjointCoords_symm_apply`: its entries and
-  those of its inverse.
+* {forward}`Matrix.skewAdjointCoords`: the real linear equivalence of the skew-Hermitian complex
+  matrices with the real matrices.
+* {forward}`Matrix.skewAdjointCoords_apply`, {forward}`Matrix.coe_skewAdjointCoords_symm_apply`: its
+  entries and those of its inverse.
 
 ## Provenance
 
-Adapted from `New.skewCoords` and `New.skewOfReal` in
-`src/Lib/General/LinearAlgebra/HermitianMatrices.lean` of leanprover-community/riemann-hypothesis
-at `bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean), without their normalising factor `√2` off the
-diagonal, and as a single linear equivalence on `skewAdjoint.submodule ℝ (Matrix n n ℂ)`.
+Adapted from the source's coordinate map and the source's inverse map in
+[src/Lib/General/LinearAlgebra/HermitianMatrices.lean][HermitianMatrices] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), without their normalising factor $`\sqrt{2}` off the diagonal,
+and as a single linear equivalence on {forward_lean}`skewAdjoint.submodule ℝ (Matrix n n ℂ)`.
+
+[HermitianMatrices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/LinearAlgebra/HermitianMatrices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -44,9 +53,10 @@ namespace Matrix
 
 variable {n : Type*}
 
-/-- Real coordinates on the skew-Hermitian matrices: the entry `(a, b)` of the coordinate matrix of
-`X` is `re (X a b) + im (X a b)`. Since `X b a = -conj (X a b)`, the entries `(a, b)` and `(b, a)`
-of the coordinate matrix determine `X a b`. -/
+/-- Real coordinates on the skew-Hermitian matrices: the entry $`(a, b)` of the coordinate matrix of
+$`X` is $`\operatorname{re}(X(a, b)) + \operatorname{im}(X(a, b))`. Since
+$`X(b, a) = -\operatorname{conj}(X(a, b))`, the entries $`(a, b)` and $`(b, a)` of the coordinate
+matrix determine $`X(a, b)`. -/
 noncomputable def skewAdjointCoords :
     skewAdjoint.submodule ℝ (Matrix n n ℂ) ≃ₗ[ℝ] Matrix n n ℝ where
   toFun X := of fun a b ↦ ((X : Matrix n n ℂ) a b).re + ((X : Matrix n n ℂ) a b).im

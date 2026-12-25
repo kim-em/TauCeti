@@ -19,43 +19,58 @@ import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order of special linear groups over `ℤ/Nℤ`
+# The order of special linear groups over $`\mathbb{Z}/N\mathbb{Z}`
 
-The order of `SL₂(ℤ/Nℤ)` is `N³ ∏_{p ∣ N} (1 - 1/p²)`. It is the index of the principal congruence
-subgroup `Γ(N)` in `SL₂(ℤ)`, and for `N ≥ 3` twice the index in `PSL₂(ℤ)` of the image of `Γ(N)`,
-the order of `SL₂(ℤ/Nℤ)/{±1}`.
+The order of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` is $`N^3 \prod_{p \mid N} (1 - 1/p^2)`.
+It is the index of the principal congruence subgroup $`\Gamma(N)` in
+$`\operatorname{SL}_2(\mathbb{Z})`, and for $`N \ge 3` twice the index in
+$`\operatorname{PSL}_2(\mathbb{Z})` of the image of $`\Gamma(N)`, the order of
+$`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})/\{\pm 1\}`.
 
-The formula comes from two reductions, valid for `SL n` of any size:
+The formula comes from two reductions, valid for $`\operatorname{SL} n` of any size:
 
-* **Prime powers.** The reduction `ℤ/mʳ → ℤ/m` is a surjective local homomorphism with kernel of
-  order `m ^ (r - 1)`. Along such a map the orders of `GL n` and of the units are multiplied by
-  `|ker| ^ (n²)` and `|ker|`, so that of `SL n = ker det` is multiplied by `|ker| ^ (n² - 1)`.
-* **Coprime moduli.** By the Chinese remainder theorem `SL n (ℤ/abℤ) ≃* SL n (ℤ/aℤ) × SL n (ℤ/bℤ)`
-  for coprime `a` and `b`.
+* *Prime powers.* The reduction $`\mathbb{Z}/m^r \to \mathbb{Z}/m` is a surjective local
+  homomorphism with kernel of order $`m^{r - 1}`. Along such a map the orders of
+  $`\operatorname{GL} n` and of the units are multiplied by $`|\ker|^{n^2}` and $`|\ker|`, so that
+  of $`\operatorname{SL} n = \ker \det` is multiplied by $`|\ker|^{n^2 - 1}`.
+* *Coprime moduli.* By the Chinese remainder theorem
+  $`\operatorname{SL} n (\mathbb{Z}/ab\mathbb{Z}) \simeq_{*} \operatorname{SL} n (\mathbb{Z}/a\mathbb{Z}) \times \operatorname{SL} n (\mathbb{Z}/b\mathbb{Z})`
+  (a multiplicative isomorphism) for coprime $`a` and $`b`.
 
-Combined with `|SL₂(𝔽_p)| = p (p² - 1)` this gives the closed formula, stated with denominators
-cleared. At `N = 0` both sides vanish, since `SL n R` is infinite for an infinite ring `R` and
-`n ≥ 2`.
+Combined with $`|\operatorname{SL}_2(\mathbb{F}_p)| = p (p^2 - 1)` this gives the closed formula,
+stated with denominators cleared. At $`N = 0` both sides vanish, since $`\operatorname{SL}(n, R)` is
+infinite for an infinite ring $`R` and $`n \ge 2`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.instInfinite`: `SL n R` is infinite for infinite `R` and `n ≥ 2`.
-* `Matrix.natCard_SL_eq_natCard_ker_pow_mul`: `|SL n R| = |ker f| ^ (n² - 1) · |SL n S|` for a
-  surjective local homomorphism `f : R →+* S` out of a finite ring.
-* `Matrix.natCard_SL_zmod_pow`: `|SL n (ℤ/mʳ)| = m ^ ((r - 1)(n² - 1)) · |SL n (ℤ/m)|`.
-* `Matrix.natCard_SL_zmod_mul`: `|SL n (ℤ/ab)| = |SL n (ℤ/a)| · |SL n (ℤ/b)|` for coprime `a`, `b`.
-* `Matrix.natCard_SL_zmod_eq_prod_factorization`: the order of `SL n (ℤ/N)` as a product over the
-  prime powers exactly dividing `N`.
-* `TauCeti.natCard_SL_fin_two`, `TauCeti.natCard_SL_fin_two_zmod`: `|SL₂(𝔽_q)| = q (q² - 1)`.
-* `TauCeti.natCard_SL_fin_two_zmod_prime_pow`: `|SL₂(ℤ/p^kℤ)| = p^(3k - 2) (p² - 1)` for `1 ≤ k`.
-* `TauCeti.natCard_SL_fin_two_zmod_mul_prod_primeFactors`: `|SL₂(ℤ/N)| = N³ ∏_{p ∣ N} (1 - 1/p²)`.
+* {forward}`Matrix.SpecialLinearGroup.instInfinite`: $`\operatorname{SL}(n, R)` is infinite for
+  infinite $`R` and $`n \ge 2`.
+* {forward}`Matrix.natCard_SL_eq_natCard_ker_pow_mul`:
+  $`|\operatorname{SL} n R| = |\ker f|^{n^2 - 1} \cdot |\operatorname{SL} n S|` for a surjective
+  local ring homomorphism $`f \colon R \to S` out of a finite ring.
+* {forward}`Matrix.natCard_SL_zmod_pow`:
+  $`|\operatorname{SL} n (\mathbb{Z}/m^r)| = m^{(r - 1)(n^2 - 1)} \cdot |\operatorname{SL} n (\mathbb{Z}/m)|`.
+* {forward}`Matrix.natCard_SL_zmod_mul`:
+  $`|\operatorname{SL} n (\mathbb{Z}/ab)| = |\operatorname{SL} n (\mathbb{Z}/a)| \cdot |\operatorname{SL} n (\mathbb{Z}/b)|`
+  for coprime $`a`, $`b`.
+* {forward}`Matrix.natCard_SL_zmod_eq_prod_factorization`: the order of
+  $`\operatorname{SL} n (\mathbb{Z}/N)` as a product over the prime powers exactly dividing $`N`.
+* {forward}`TauCeti.natCard_SL_fin_two`, {forward}`TauCeti.natCard_SL_fin_two_zmod`:
+  $`|\operatorname{SL}_2(\mathbb{F}_q)| = q (q^2 - 1)`.
+* {forward}`TauCeti.natCard_SL_fin_two_zmod_prime_pow`:
+  $`|\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})| = p^{3k - 2} (p^2 - 1)` for $`1 \le k`.
+* {forward}`TauCeti.natCard_SL_fin_two_zmod_mul_prod_primeFactors`:
+  $`|\operatorname{SL}_2(\mathbb{Z}/N)| = N^3 \prod_{p \mid N} (1 - 1/p^2)`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
-  Springer, 2005, §1.2 (the index of `Γ(N)`).
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
+  Springer, 2005, §1.2 (the index of $`\Gamma(N)`).
 -/
 
 public section
@@ -64,8 +79,8 @@ open scoped MatrixGroups
 
 namespace Matrix.SpecialLinearGroup
 
-/-- `SL n R` is infinite when `R` is and `n` has two distinct indices `i ≠ j`: the transvections
-`1 + c E_{ij}` are pairwise distinct. -/
+/-- $`\operatorname{SL}(n, R)` is infinite when {lean}`R` is and {lean}`n` has two distinct indices
+$`i \ne j`: the transvections $`1 + c E_{ij}` are pairwise distinct. -/
 instance instInfinite {n R : Type*} [Fintype n] [DecidableEq n] [Nontrivial n] [CommRing R]
     [Infinite R] : Infinite (SpecialLinearGroup n R) := by
   obtain ⟨i, j, hij⟩ := exists_pair_ne n
@@ -79,10 +94,12 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The order of `SL n` along a surjective local homomorphism.** If `f : R →+* S` is a
-surjective homomorphism of commutative rings that reflects units and `R` is finite, then
-`|SL n R| = |ker f| ^ (n² - 1) · |SL n S|`. The general linear groups and the unit groups grow by
-the factors `|ker f| ^ (n²)` and `|ker f|`, and `SL n` is the kernel of the surjective determinant.
+/-- *The order of $`\operatorname{SL} n` along a surjective local homomorphism.* If
+{lean}`f : R →+* S` is a surjective homomorphism of commutative rings that reflects units and
+{lean}`R` is finite, then
+$`|\operatorname{SL} n R| = |\ker f|^{n^2 - 1} \cdot |\operatorname{SL} n S|`. The general linear
+groups and the unit groups grow by the factors $`|\ker f|^{n^2}` and $`|\ker f|`, and
+$`\operatorname{SL} n` is the kernel of the surjective determinant.
 -/
 theorem natCard_SL_eq_natCard_ker_pow_mul {R S : Type*} [CommRing R] [CommRing S] [Finite R]
     (f : R →+* S) [IsLocalHom f] (hf : Function.Surjective f) :
@@ -106,9 +123,10 @@ theorem natCard_SL_eq_natCard_ker_pow_mul {R S : Type*} [CommRing R] [CommRing S
     rw [hR]
     ring
 
-/-- **The order of `SL n` over `ℤ/mʳ`**: for `r ≠ 0`,
-`|SL n (ℤ/mʳ)| = m ^ ((r - 1)(n² - 1)) · |SL n (ℤ/m)|`. At `m = 0` both sides are the order of
-`SL n ℤ`, which vanishes when the power of `m` does, as `SL n ℤ` is then infinite. -/
+/-- *The order of $`\operatorname{SL} n` over $`\mathbb{Z}/m^r`*: for $`r \ne 0`,
+$`|\operatorname{SL} n (\mathbb{Z}/m^r)| = m^{(r - 1)(n^2 - 1)} \cdot |\operatorname{SL} n (\mathbb{Z}/m)|`.
+At $`m = 0` both sides are the order of $`\operatorname{SL} n \mathbb{Z}`, which vanishes when the
+power of {lean}`m` does, as $`\operatorname{SL} n \mathbb{Z}` is then infinite. -/
 theorem natCard_SL_zmod_pow {m r : ℕ} (hr : r ≠ 0) :
     Nat.card (SpecialLinearGroup n (ZMod (m ^ r))) =
       m ^ ((r - 1) * (Fintype.card n * Fintype.card n - 1)) *
@@ -130,16 +148,20 @@ theorem natCard_SL_zmod_pow {m r : ℕ} (hr : r ≠ 0) :
   rw [natCard_SL_eq_natCard_ker_pow_mul _ (ZMod.castHom_surjective (dvd_pow_self m hr)),
     ZMod.natCard_ker_castHom m (pow_sub_one_mul hr m) hm, pow_mul]
 
-/-- **The order of `SL n (ℤ/N)` is multiplicative in `N`**: for coprime `a` and `b`, the Chinese
-remainder theorem gives `SL n (ℤ/ab) ≃* SL n (ℤ/a) × SL n (ℤ/b)`. -/
+/-- *The order of $`\operatorname{SL} n (\mathbb{Z}/N)` is multiplicative in $`N`*: for coprime
+{lean}`a` and {lean}`b`, the Chinese remainder theorem gives a multiplicative isomorphism between
+$`\operatorname{SL} n (\mathbb{Z}/ab)` and
+$`\operatorname{SL} n (\mathbb{Z}/a) \times \operatorname{SL} n (\mathbb{Z}/b)`. -/
 theorem natCard_SL_zmod_mul {a b : ℕ} (hab : a.Coprime b) :
     Nat.card (SpecialLinearGroup n (ZMod (a * b))) =
       Nat.card (SpecialLinearGroup n (ZMod a)) * Nat.card (SpecialLinearGroup n (ZMod b)) := by
   rw [← Nat.card_prod]
   exact Nat.card_congr (SpecialLinearGroup.chineseRemainder n hab).toEquiv
 
-/-- **The order of `SL n (ℤ/N)`** as a product over the prime factorization of `N ≠ 0`:
-`|SL n (ℤ/N)| = ∏_{pᵏ ∥ N} p ^ ((k - 1)(n² - 1)) · |SL n (𝔽_p)|`. -/
+/-- *The order of $`\operatorname{SL} n (\mathbb{Z}/N)`* as a product over the prime factorization
+of $`N \ne 0`:
+$`|\operatorname{SL} n (\mathbb{Z}/N)| = \prod_{p^k \parallel N} p^{(k - 1)(n^2 - 1)} \cdot |\operatorname{SL} n (\mathbb{F}_p)|`.
+-/
 theorem natCard_SL_zmod_eq_prod_factorization {N : ℕ} (hN : N ≠ 0) :
     Nat.card (SpecialLinearGroup n (ZMod N)) = N.factorization.prod fun p k ↦
       p ^ ((k - 1) * (Fintype.card n * Fintype.card n - 1)) *
@@ -154,8 +176,8 @@ end Matrix
 
 namespace TauCeti
 
-/-- **The order of `SL₂` over a field** `𝔽_q` is `q (q² - 1)`. For an infinite field both sides
-vanish. -/
+/-- *The order of $`\operatorname{SL}_2` over a field* $`\mathbb{F}_q` is $`q (q^2 - 1)`. For an
+infinite field both sides vanish. -/
 theorem natCard_SL_fin_two (F : Type*) [Field F] :
     Nat.card SL(2, F) = Nat.card F * (Nat.card F ^ 2 - 1) := by
   rcases finite_or_infinite F with _ | _
@@ -166,12 +188,13 @@ theorem natCard_SL_fin_two (F : Type*) [Field F] :
     ring
   · simp [Nat.card_eq_zero_of_infinite]
 
-/-- **The order of `SL₂(𝔽_p)`** is `p (p² - 1)`. -/
+/-- *The order of $`\operatorname{SL}_2(\mathbb{F}_p)`* is $`p (p^2 - 1)`. -/
 theorem natCard_SL_fin_two_zmod (p : ℕ) [Fact p.Prime] :
     Nat.card SL(2, ZMod p) = p * (p ^ 2 - 1) := by
   rw [natCard_SL_fin_two, Nat.card_zmod]
 
-/-- **The order of `SL₂(ℤ/p^kℤ)`** for a prime `p` and `1 ≤ k` is `p ^ (3 * k - 2) * (p ^ 2 - 1)`.
+/-- *The order of $`\operatorname{SL}_2(\mathbb{Z}/p^k\mathbb{Z})`* for a prime {lean}`p` and
+$`1 \le k` is $`p^{3 \cdot k - 2} \cdot (p^2 - 1)`.
 -/
 theorem natCard_SL_fin_two_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
     Nat.card SL(2, ZMod (p ^ k)) = p ^ (3 * k - 2) * (p ^ 2 - 1) := by
@@ -180,8 +203,9 @@ theorem natCard_SL_fin_two_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤
     ← mul_assoc, ← pow_succ]
   congr 1; exact congrArg (p ^ ·) (by omega)
 
-/-- **The order of `SL₂(ℤ/Nℤ)`** is `N³ ∏_{p ∣ N} (1 - 1/p²)`, here with the denominators
-cleared. At `N = 0` both sides vanish, since `SL₂(ℤ)` is infinite. -/
+/-- *The order of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})`* is
+$`N^3 \prod_{p \mid N} (1 - 1/p^2)`, here with the denominators cleared. At $`N = 0` both sides
+vanish, since $`\operatorname{SL}_2(\mathbb{Z})` is infinite. -/
 theorem natCard_SL_fin_two_zmod_mul_prod_primeFactors (N : ℕ) :
     Nat.card SL(2, ZMod N) * ∏ p ∈ N.primeFactors, p ^ 2 =
       N ^ 3 * ∏ p ∈ N.primeFactors, (p ^ 2 - 1) := by

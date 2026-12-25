@@ -21,108 +21,127 @@ import TauCeti.Algebra.Algebra.Subalgebra.Matrix
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring matrices through a column range
 
-A matrix `L'` factors as `L * G` whenever each of its columns belongs to the range of
-matrix-vector multiplication by `L`. The column index type of `L'` need not be finite. Over an
-`S`-algebra, if the columns of `L'` lie in the `S`-span of those of `L`, the factor `G` can be taken
-over `S`; for a subalgebra `S` and `L` with a left inverse, two matrices whose columns span the
-same `S`-submodule then differ by an invertible matrix over `S`. Over a field, a matrix with
-independent columns has a left inverse. We also give a criterion, splitting off the top row, for
-the column range of a matrix to be a given submodule.
+A matrix $`L'` factors as $`L \cdot G` whenever each of its columns belongs to the range of
+matrix-vector multiplication by $`L`. The column index type of $`L'` need not be finite. Over an
+$`S`-algebra, if the columns of $`L'` lie in the $`S`-span of those of $`L`, the factor $`G` can be
+taken over $`S`; for a subalgebra $`S` and $`L` with a left inverse, two matrices whose columns span
+the same $`S`-submodule then differ by an invertible matrix over $`S`. Over a field, a matrix with
+independent columns has a left inverse. We also give a criterion, splitting off the top row, for the
+column range of a matrix to be a given submodule.
 
-Over an arbitrary semiring `R` (not necessarily commutative), this file also collects the basic
-properties of row ranges `LinearMap.range M.vecMulLinear` and right-module column ranges
-`LinearMap.range (M.mulVecBilin R Rᵐᵒᵖ)` (over `Rᵐᵒᵖ`): functoriality under entrywise ring
-homomorphisms, block-diagonal decompositions, the equivalence between row ranges over `Rᵐᵒᵖ` and
-column ranges over `R`, finiteness, `Matrix.submatrix`, the identity matrix
-`1 : Matrix m m R`, and column-range `finrank` formulas under `StrongRankCondition Rᵐᵒᵖ`.
+Over an arbitrary semiring $`R` (not necessarily commutative), this file also collects the basic
+properties of row ranges {name}`LinearMap.range` of {name}`Matrix.vecMulLinear` $`M` and
+right-module column ranges, {name}`LinearMap.range` of {name}`Matrix.mulVecBilin` $`M` (over
+$`R^{mop}`): functoriality under entrywise ring homomorphisms, block-diagonal decompositions, the
+equivalence between row ranges over $`R^{mop}` and column ranges over $`R`, finiteness,
+{name}`Matrix.submatrix`, the identity matrix $`1 : \operatorname{Matrix}(m, m, R)`, and
+column-range {name}`Module.finrank` formulas under {name}`StrongRankCondition` for $`R^{mop}`.
 
-Over a field, a vector `v` lies in the column range of `A` exactly when it is orthogonal, for the
-dot product, to every `z` with `z ᵥ* A = 0` (the Fredholm alternative): a linear functional
-vanishing on the range is a dot product with such a `z`.
+Over a field, a vector $`v` lies in the column range of $`A` exactly when it is orthogonal, for the
+dot product, to every $`z` with $`z^{\top} A = 0` (the Fredholm alternative): a linear functional
+vanishing on the range is a dot product with such a $`z`.
 
 ## Main definitions
 
-* `Matrix.rangeVecMulLinearMap`, `Matrix.rangeVecMulLinearEquiv`, and
-  `Matrix.rangeMulVecBilinMap`: semilinear maps and equivalences on row and column ranges induced
-  by applying a ring homomorphism or ring equivalence coordinatewise.
-* `Matrix.rangeVecMulLinearFromBlocksEquiv` and `Matrix.rangeMulVecBilinFromBlocksEquiv`: product
-  decompositions for the row and column ranges of `Matrix.fromBlocks e 0 0 f`.
-* `Matrix.rangeVecMulLinearTransposeMapOpEquiv`: `Rᵐᵒᵖ`-linear isomorphism identifying the row
-  range of `eᵀ.map MulOpposite.op` with the column range of `e`.
-* `Matrix.rangeMulVecBilinSubmatrixEquiv`: `Rᵐᵒᵖ`-linear isomorphism of column ranges when both
-  rows and columns are reindexed along equivalences via `Matrix.submatrix`.
-* `Matrix.rangeMulVecBilinOneEquiv` and `Matrix.rangeMulVecBilinSingleOneEquiv`: the column ranges
-  of `1 : Matrix m m R` and of a diagonal matrix unit `Eᵢᵢ` are `m → Rᵐᵒᵖ` and `Rᵐᵒᵖ`.
-* `Matrix.rangeMulVecBilinOfUniqueEquivSpan`: the column range of the `1 × 1` matrix
-  `Matrix.uniqueRingEquiv.symm a` with entry `a` is the principal right ideal `aR`.
+* {forward}`Matrix.rangeVecMulLinearMap`, {forward}`Matrix.rangeVecMulLinearEquiv`, and
+  {forward}`Matrix.rangeMulVecBilinMap`: semilinear maps and equivalences on row and column ranges
+  induced by applying a ring homomorphism or ring equivalence coordinatewise.
+* {forward}`Matrix.rangeVecMulLinearFromBlocksEquiv` and
+  {forward}`Matrix.rangeMulVecBilinFromBlocksEquiv`: product decompositions for the row and column
+  ranges of {name}`Matrix.fromBlocks` applied to $`e`, $`0`, $`0`, $`f`.
+* {forward}`Matrix.rangeVecMulLinearTransposeMapOpEquiv`: $`R^{mop}`-linear isomorphism identifying
+  the row range of $`e^{\top}` mapped entrywise by {name}`MulOpposite.op` with the column range of
+  $`e`.
+* {forward}`Matrix.rangeMulVecBilinSubmatrixEquiv`: $`R^{mop}`-linear isomorphism of column ranges
+  when both rows and columns are reindexed along equivalences via {name}`Matrix.submatrix`.
+* {forward}`Matrix.rangeMulVecBilinOneEquiv` and {forward}`Matrix.rangeMulVecBilinSingleOneEquiv`:
+  the column ranges of $`1 : \operatorname{Matrix}(m, m, R)` and of a diagonal matrix unit $`E_{ii}`
+  are $`m \to R^{mop}` and $`R^{mop}`.
+* {forward}`Matrix.rangeMulVecBilinOfUniqueEquivSpan`: the column range of the $`1 \times 1` matrix
+  {name}`RingEquiv.symm` of {name}`Matrix.uniqueRingEquiv` applied to $`a` with entry $`a` is the
+  principal right ideal $`aR`.
 
 ## Main result
 
-* `Matrix.col_mem_range_mulVecLin`: every column of `L` lies in the range of `L.mulVecLin`.
-* `Matrix.mul_eq_zero_iff_range_mulVecLin_le_ker`: `A * y = 0` iff the column range of `y` lies in
-  the kernel of `A.mulVecLin`.
-* `Matrix.range_mulVecLin_transpose_of_cons_cons`: the column range of the matrix with columns
-  `u` and `v` is the span of `u` and `v`.
-* `Matrix.row_mem_range_vecMulLinear`: every row of `e` lies in the range of `e.vecMulLinear`.
-* `Matrix.col_mem_range_mulVecBilin`: every column of `M` lies in the range of
-  `M.mulVecBilin R Rᵐᵒᵖ`.
-* `Matrix.mem_range_vecMulLinear_fromBlocks_iff` and `Matrix.mem_range_mulVecBilin_fromBlocks_iff`:
-  membership in the row and column ranges of a block-diagonal matrix.
-* `Matrix.mem_range_mulVecBilin_iff_op_comp`: membership in the column range of `M` in terms of
-  the row range of `Mᵀ.map op`.
-* `Matrix.finite_range_mulVecBilin`: the column range of a matrix with finitely many columns is a
-  finitely generated right `R`-module.
-* `Matrix.finrank_range_mulVecBilin_one` and `Matrix.finrank_range_mulVecBilin_single_one`:
-  column-range `finrank` of `1` and of diagonal matrix units `Eᵢᵢ` under
-  `StrongRankCondition Rᵐᵒᵖ`.
-* `Matrix.exists_mul_eq_of_range_le`: construct the right factor from column preimages.
-* `Matrix.exists_mul_GL_eq_of_range_le`: over a field, the right factor can be taken invertible
-  when the matrices have the same column index type and the matrix being factored has full
-  column rank.
-* `Matrix.exists_mul_map_eq_of_span_le`: if the columns of `C` lie in the `S`-span of those of
-  `B`, then `C = B U` with `U` over `S`.
-* `Matrix.mem_span_col_iff`, `Matrix.mem_span_col_one_iff` and
-  `Matrix.GeneralLinearGroup.mem_span_col_iff_mulVec_inv_mem`: membership in the `S`-span of the
-  columns of a matrix, of the identity matrix, and of an invertible matrix `w`, where it means that
-  `w⁻¹ x` has entries in `S`, for a subalgebra `S`; so `w⁻¹ B` has entries in `S` when the columns
-  of `B` lie in that span (`Matrix.GeneralLinearGroup.inv_mul_mem_matrix_of_col_mem_span`).
-* `Matrix.coe_span_col_eq_image` and `Matrix.GeneralLinearGroup.coe_span_col_eq_preimage`: the
-  `S`-span of the columns of `M` is the image of `Sⁿ` under `M`, and for invertible `w` it is the
-  preimage of `Sⁿ` under `w⁻¹`.
-* `Matrix.exists_eq_mul_map_of_span_col_eq` and
-  `Matrix.GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq`: a left-invertible matrix is
-  determined up to `GL(S)` on the right by the `S`-span of its columns.
-* `Matrix.linearCombination_col_eq_mulVec`: an `S`-linear combination of the columns of a matrix
-  over an `S`-algebra `A` is a matrix-vector product.
-* `Submodule.span_image_algebraMap_eq_range_mulVecLin`: the `A`-span of the image of a submodule `U`
-  of `m → R` is the column space over `A` of the matrix of a basis of `U`.
-* `Matrix.exists_mul_eq_one_of_linearIndependent_col`,
-  `Matrix.exists_mul_map_mul_eq_one_of_linearIndependent_col`: over a field, a matrix with
+* {forward}`Matrix.col_mem_range_mulVecLin`: every column of $`L` lies in the range of
+  {name}`Matrix.mulVecLin` $`L`.
+* {forward}`Matrix.mul_eq_zero_iff_range_mulVecLin_le_ker`: $`A \cdot y = 0` iff the column range of
+  $`y` lies in the kernel of {name}`Matrix.mulVecLin` $`A`.
+* {forward}`Matrix.range_mulVecLin_transpose_of_cons_cons`: the column range of the matrix with
+  columns $`u` and $`v` is the span of $`u` and $`v`.
+* {forward}`Matrix.row_mem_range_vecMulLinear`: every row of $`e` lies in the range of
+  {name}`Matrix.vecMulLinear` $`e`.
+* {forward}`Matrix.col_mem_range_mulVecBilin`: every column of $`M` lies in the range of
+  {name}`Matrix.mulVecBilin` $`M` (over $`R^{mop}`).
+* {forward}`Matrix.mem_range_vecMulLinear_fromBlocks_iff` and
+  {forward}`Matrix.mem_range_mulVecBilin_fromBlocks_iff`: membership in the row and column ranges of
+  a block-diagonal matrix.
+* {forward}`Matrix.mem_range_mulVecBilin_iff_op_comp`: membership in the column range of $`M` in
+  terms of the row range of $`M^{\top}` mapped entrywise by {name}`MulOpposite.op`.
+* {forward}`Matrix.finite_range_mulVecBilin`: the column range of a matrix with finitely many
+  columns is a finitely generated right $`R`-module.
+* {forward}`Matrix.finrank_range_mulVecBilin_one` and
+  {forward}`Matrix.finrank_range_mulVecBilin_single_one`: column-range {name}`Module.finrank` of
+  $`1` and of diagonal matrix units $`E_{ii}` under {name}`StrongRankCondition` for $`R^{mop}`.
+* {forward}`Matrix.exists_mul_eq_of_range_le`: construct the right factor from column preimages.
+* {forward}`Matrix.exists_mul_GL_eq_of_range_le`: over a field, the right factor can be taken
+  invertible when the matrices have the same column index type and the matrix being factored has
+  full column rank.
+* {forward}`Matrix.exists_mul_map_eq_of_span_le`: if the columns of $`C` lie in the $`S`-span of
+  those of $`B`, then $`C = B U` with $`U` over $`S`.
+* {forward}`Matrix.mem_span_col_iff`, {forward}`Matrix.mem_span_col_one_iff` and
+  {forward}`Matrix.GeneralLinearGroup.mem_span_col_iff_mulVec_inv_mem`: membership in the $`S`-span
+  of the columns of a matrix, of the identity matrix, and of an invertible matrix $`w`, where it
+  means that $`w^{-1} x` has entries in $`S`, for a subalgebra $`S`; so $`w^{-1} B` has entries in
+  $`S` when the columns of $`B` lie in that span
+  ({forward}`Matrix.GeneralLinearGroup.inv_mul_mem_matrix_of_col_mem_span`).
+* {forward}`Matrix.coe_span_col_eq_image` and
+  {forward}`Matrix.GeneralLinearGroup.coe_span_col_eq_preimage`: the $`S`-span of the columns of
+  $`M` is the image of $`S^n` under $`M`, and for invertible $`w` it is the preimage of $`S^n` under
+  $`w^{-1}`.
+* {forward}`Matrix.exists_eq_mul_map_of_span_col_eq` and
+  {forward}`Matrix.GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq`: a left-invertible matrix is
+  determined up to $`\operatorname{GL}(S)` on the right by the $`S`-span of its columns.
+* {forward}`Matrix.linearCombination_col_eq_mulVec`: an $`S`-linear combination of the columns of a
+  matrix over an $`S`-algebra $`A` is a matrix-vector product.
+* {forward}`Submodule.span_image_algebraMap_eq_range_mulVecLin`: the $`A`-span of the image of a
+  submodule $`U` of $`m \to R` is the column space over $`A` of the matrix of a basis of $`U`.
+* {forward}`Matrix.exists_mul_eq_one_of_linearIndependent_col`,
+  {forward}`Matrix.exists_mul_map_mul_eq_one_of_linearIndependent_col`: over a field, a matrix with
   independent columns has a left inverse, and so does its product with an invertible matrix over
   an algebra.
-* `Submodule.exists_matrix_mul_eq_one_range_mulVecLin_eq`: over a field, every subspace `L ≤ m → K`
-  admits a left-invertible basis matrix `y : Matrix m (Fin (Module.finrank K L)) K`.
-* `Matrix.mul_left_cancel_of_mulVec_injective`, `Matrix.mul_left_cancel_iff_of_mulVec_injective`:
-  cancel an injective left factor even for matrices with an empty output-column index type.
-* `Matrix.mulVec_injective_of_mul_eq_one`: a matrix with a left inverse has injective `mulVec`.
-* `Matrix.range_mulVecLin_eq_of_succ`: a matrix with columns in a submodule `L` of `R^(n+1)` has
-  column range `L` if it reaches every vector of `L` below the top row and every vector of `L`
-  supported on the top row.
-* `Matrix.mem_range_mulVecLin_iff_forall_vecMul_eq_zero`: over a field, `v` is in the column range
-  of `A` if and only if `z ⬝ᵥ v = 0` whenever `z ᵥ* A = 0`.
-* `Matrix.mem_range_mulVecLin_transpose_iff`: over a field, the row space of `A` (the range of
-  `Aᵀ`) consists of the vectors orthogonal to the kernel of `A` for the dot product.
-* `Matrix.forall_mulVec_mem_span_singleton_iff`: the column range of `A` lies in the line spanned
-  by `y` if and only if `A` is an outer product `vecMulVec y ξ`.
-* `TauCeti.mem_span_col_fromBlocks_zero_iff`, `TauCeti.mem_span_col_fromBlocks_neg_iff`: the
-  spans of the columns of the block matrices `[M, 0; 0, N]` and `[X, -c; Y, c]`, the latter
-  `L₁ × L₂` when `c` spans `L₁ ∩ L₂` and `X + Y` spans `L₁ + L₂`, for arbitrary column families.
-* `TauCeti.exists_det_mul_det_eq_of_span_col_eq_inf_of_span_col_eq_sup`: if `c Sⁿ = w₁ Sⁿ ∩ w₂ Sⁿ`
-  and `d Sⁿ = w₁ Sⁿ + w₂ Sⁿ`, then `det c · det d = det w₁ · det w₂` up to a unit of `S`.
+* {forward}`Submodule.exists_matrix_mul_eq_one_range_mulVecLin_eq`: over a field, every subspace
+  $`L \le m \to K` admits a left-invertible basis matrix
+  $`y : \operatorname{Matrix}(m, \operatorname{Fin}(\operatorname{finrank}(K, L)), K)`.
+* {forward}`Matrix.mul_left_cancel_of_mulVec_injective`,
+  {forward}`Matrix.mul_left_cancel_iff_of_mulVec_injective`: cancel an injective left factor even
+  for matrices with an empty output-column index type.
+* {forward}`Matrix.mulVec_injective_of_mul_eq_one`: a matrix with a left inverse has injective
+  {name}`Matrix.mulVec`.
+* {forward}`Matrix.range_mulVecLin_eq_of_succ`: a matrix with columns in a submodule $`L` of
+  $`R^{n+1}` has column range $`L` if it reaches every vector of $`L` below the top row and every
+  vector of $`L` supported on the top row.
+* {forward}`Matrix.mem_range_mulVecLin_iff_forall_vecMul_eq_zero`: over a field, $`v` is in the
+  column range of $`A` if and only if $`z \cdot v = 0` whenever $`z^{\top} A = 0`.
+* {forward}`Matrix.mem_range_mulVecLin_transpose_iff`: over a field, the row space of $`A` (the
+  range of $`A^T`) consists of the vectors orthogonal to the kernel of $`A` for the dot product.
+* {forward}`Matrix.forall_mulVec_mem_span_singleton_iff`: the column range of $`A` lies in the line
+  spanned by $`y` if and only if $`A` is an outer product $`\operatorname{vecMulVec}(y, \xi)`.
+* {forward}`TauCeti.mem_span_col_fromBlocks_zero_iff`,
+  {forward}`TauCeti.mem_span_col_fromBlocks_neg_iff`: the spans of the columns of the block matrices
+  $`\begin{pmatrix} M & 0 \\ 0 & N \end{pmatrix}` and
+  $`\begin{pmatrix} X & -c \\ Y & c \end{pmatrix}`, the latter $`L_1 \times L_2` when $`c` spans
+  $`L_1 \cap L_2` and $`X + Y` spans $`L_1 + L_2`, for arbitrary column families.
+* {forward}`TauCeti.exists_det_mul_det_eq_of_span_col_eq_inf_of_span_col_eq_sup`: if
+  $`c S^n = w_1 S^n \cap w_2 S^n` and $`d S^n = w_1 S^n + w_2 S^n`, then
+  $`\det c \cdot \det d = \det w_1 \cdot \det w_2` up to a unit of $`S`.
 -/
 
 public section
@@ -133,7 +152,7 @@ section LeftCancellation
 
 variable {R m ι κ : Type*} [NonUnitalSemiring R] [Fintype ι]
 
-/-- If matrix-vector multiplication by `L` is injective, multiplication by `L`
+/-- If matrix-vector multiplication by {lean}`L` is injective, multiplication by {lean}`L`
 cancels on the left, even when the right-hand matrices have no columns. -/
 theorem mul_left_cancel_of_mulVec_injective
     {L : Matrix m ι R} (hL : Function.Injective L.mulVec)
@@ -145,14 +164,14 @@ theorem mul_left_cancel_of_mulVec_injective
   · let : Inhabited κ := ⟨Classical.choice hNonempty⟩
     exact (mul_right_injective_iff_mulVec_injective.mpr hL) hXY
 
-/-- If matrix-vector multiplication by `L` is injective, then `L * X = L * Y` exactly when `X = Y`,
-even when the right-hand matrices have no columns. -/
+/-- If matrix-vector multiplication by {lean}`L` is injective, then $`L \cdot X = L \cdot Y` exactly
+when $`X = Y`, even when the right-hand matrices have no columns. -/
 theorem mul_left_cancel_iff_of_mulVec_injective
     {L : Matrix m ι R} (hL : Function.Injective L.mulVec) {X Y : Matrix ι κ R} :
     L * X = L * Y ↔ X = Y :=
   ⟨mul_left_cancel_of_mulVec_injective hL, congrArg (L * ·)⟩
 
-/-- If `L * M = 1`, then matrix-vector multiplication by `M` is injective. -/
+/-- If $`L \cdot M = 1`, then matrix-vector multiplication by {lean}`M` is injective. -/
 theorem mulVec_injective_of_mul_eq_one {R m n : Type*} [Semiring R] [Fintype m] [Fintype n]
     [DecidableEq n] {L : Matrix n m R} {M : Matrix m n R} (h : L * M = 1) :
     Function.Injective M.mulVec :=
@@ -162,17 +181,24 @@ end LeftCancellation
 
 variable {R m ι κ : Type*} [CommSemiring R] [Fintype ι]
 
-/-- Every column of `L` lies in the range of matrix-vector multiplication by `L`. -/
+/-- Every column of {lean}`L` lies in the range of matrix-vector multiplication by {lean}`L`. -/
 theorem col_mem_range_mulVecLin (L : Matrix m ι R) (j : ι) :
     L.col j ∈ LinearMap.range L.mulVecLin := by
   classical
   exact ⟨Pi.single j 1, by rw [mulVecLin_apply, mulVec_single_one]⟩
 
-/-- The product `A * y` vanishes if and only if the column span of `y` lies in the kernel of
-`A.mulVecLin`. Adapted from `New.Filling.mul_eq_zero_of_colSpan_le_ker` in
-`src/New/Spanning/RemainingTerms/SiegelLemma.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+/-- The product $`A \cdot y` vanishes if and only if the column span of {lean}`y` lies in the kernel
+of {lean}`A.mulVecLin`. Adapted from
+[New.Filling.mul_eq_zero_of_colSpan_le_ker][SiegelLemma-74] in
+[src/New/Spanning/RemainingTerms/SiegelLemma.lean][SiegelLemma] of grh-lean
+(https://github.com/lsernau/grh-lean, revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[SiegelLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SiegelLemma-74]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean#L74
+-/
 theorem mul_eq_zero_iff_range_mulVecLin_le_ker {σ : Type*} [Fintype κ]
     {A : Matrix σ ι R} {y : Matrix ι κ R} :
     A * y = 0 ↔ LinearMap.range y.mulVecLin ≤ LinearMap.ker A.mulVecLin := by
@@ -180,14 +206,15 @@ theorem mul_eq_zero_iff_range_mulVecLin_le_ker {σ : Type*} [Fintype κ]
   rw [LinearMap.range_le_ker_iff, ← Matrix.mulVecLin_mul, ← Matrix.toLin'_apply',
     LinearEquiv.map_eq_zero_iff]
 
-/-- The column range of the matrix with the two columns `u` and `v` is the span of `u` and `v`. -/
+/-- The column range of the matrix with the two columns {lean}`u` and {lean}`v` is the span of
+{lean}`u` and {lean}`v`. -/
 theorem range_mulVecLin_transpose_of_cons_cons (u v : m → R) :
     LinearMap.range (of ![u, v])ᵀ.mulVecLin = Submodule.span R {u, v} := by
   rw [range_mulVecLin, col_transpose, row_def, ← range_cons_cons_empty u v ![]]
   exact congrArg (fun f ↦ Submodule.span R (Set.range f)) (funext₂ (of_apply ![u, v]))
 
-/-- If every column of `L'` lies in the range of `L`, then `L' = L * G` for some `G`.
-The index type of the columns of `L'` need not be finite. -/
+/-- If every column of {lean}`L'` lies in the range of {lean}`L`, then $`L' = L \cdot G` for some
+$`G`. The index type of the columns of {lean}`L'` need not be finite. -/
 theorem exists_mul_eq_of_range_le {L : Matrix m ι R} {L' : Matrix m κ R}
     (h : ∀ j : κ, L'.col j ∈ LinearMap.range L.mulVecLin) :
     ∃ G : Matrix ι κ R, L * G = L' := by
@@ -198,9 +225,10 @@ theorem exists_mul_eq_of_range_le {L : Matrix m ι R} {L' : Matrix m κ R}
   ext i j
   simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct] using congrFun (hv j) i
 
-/-- Let `A` be an `S`-algebra. If the columns of `C` lie in the `S`-span of the columns of `B`,
-then `C = B U` for a matrix `U` with entries in `S`. Adapted from
-`New.Filling.exists_isIntMatrix_mul_eq` in `src/New/Spanning/RemainingTerms/Discriminants.lean`
+/-- Let {lean}`A` be an {lean}`S`-algebra. If the columns of {lean}`C` lie in the {lean}`S`-span of
+the columns of {lean}`B`, then $`C = B U` for a matrix $`U` with entries in {lean}`S`. Adapted from
+the source's lemma factoring a matrix through an integral matrix in
+[src/New/Spanning/RemainingTerms/Discriminants.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/RemainingTerms/Discriminants.lean)
 of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 theorem exists_mul_map_eq_of_span_le {S A : Type*} [CommSemiring S] [CommSemiring A]
     [Algebra S A] {B : Matrix m ι A} {C : Matrix m κ A}
@@ -219,8 +247,8 @@ section SubalgebraSpan
 variable {T A : Type*} [CommSemiring T] [CommSemiring A] [Algebra T A] {S : Subalgebra T A}
   {o : Type*}
 
-/-- A vector lies in the `S`-span of the columns of a matrix `M` exactly when it is `M y` for a
-vector `y` with entries in `S`. -/
+/-- A vector lies in the {lean}`S`-span of the columns of a matrix {lean}`M` exactly when it is
+$`M y` for a vector $`y` with entries in {lean}`S`. -/
 theorem mem_span_col_iff [Fintype o] {M : Matrix m o A} {x : m → A} :
     x ∈ Submodule.span S (Set.range M.col) ↔ ∃ y : o → A, (∀ j, y j ∈ S) ∧ M *ᵥ y = x := by
   rw [Submodule.mem_span_range_iff_exists_fun]
@@ -232,15 +260,16 @@ theorem mem_span_col_iff [Fintype o] {M : Matrix m o A} {x : m → A} :
     refine ⟨fun j ↦ ⟨y j, hy j⟩, funext fun i ↦ ?_⟩
     simp [mulVec, dotProduct, Finset.sum_apply, Subalgebra.smul_def, mul_comm]
 
-/-- The `S`-span of the columns of a matrix `M` is the image of `Sⁿ` under `M`. -/
+/-- The {lean}`S`-span of the columns of a matrix {lean}`M` is the image of $`S^n` under {lean}`M`.
+-/
 theorem coe_span_col_eq_image [Fintype o] (M : Matrix m o A) :
     (Submodule.span S (Set.range M.col) : Set (m → A)) =
       (M *ᵥ ·) '' Set.univ.pi fun _ ↦ (S : Set A) := by
   ext x
   simp [mem_span_col_iff, Set.mem_image]
 
-/-- `x` lies in the `S`-span of the columns of `w ∈ GL_n(A)` exactly when `w⁻¹ x` has entries
-in `S`. -/
+/-- {lean}`x` lies in the {lean}`S`-span of the columns of $`w \in \operatorname{GL}_n(A)` exactly
+when $`w^{-1} x` has entries in {lean}`S`. -/
 theorem GeneralLinearGroup.mem_span_col_iff_mulVec_inv_mem [Fintype o] [DecidableEq o]
     (w : GL o A) {x : o → A} :
     x ∈ Submodule.span S (Set.range (w : Matrix o o A).col) ↔
@@ -252,15 +281,16 @@ theorem GeneralLinearGroup.mem_span_col_iff_mulVec_inv_mem [Fintype o] [Decidabl
   · intro h
     exact ⟨_, h, by rw [mulVec_mulVec, Units.mul_inv, one_mulVec]⟩
 
-/-- The `S`-span of the columns of `w ∈ GL_n(A)` is the preimage of `Sⁿ` under `w⁻¹`. -/
+/-- The {lean}`S`-span of the columns of $`w \in \operatorname{GL}_n(A)` is the preimage of $`S^n`
+under $`w^{-1}`. -/
 theorem GeneralLinearGroup.coe_span_col_eq_preimage [Fintype o] [DecidableEq o] (w : GL o A) :
     (Submodule.span S (Set.range (w : Matrix o o A).col) : Set (o → A)) =
       (((w⁻¹ : GL o A) : Matrix o o A) *ᵥ ·) ⁻¹' Set.univ.pi fun _ ↦ (S : Set A) := by
   ext x
   simp [mem_span_col_iff_mulVec_inv_mem]
 
-/-- If every column of `B` lies in the `S`-span of the columns of `w ∈ GL_n(A)`, then `w⁻¹ B` has
-entries in `S`. -/
+/-- If every column of {lean}`B` lies in the {lean}`S`-span of the columns of
+$`w \in \operatorname{GL}_n(A)`, then $`w^{-1} B` has entries in {lean}`S`. -/
 theorem GeneralLinearGroup.inv_mul_mem_matrix_of_col_mem_span [Fintype o] [DecidableEq o]
     (w : GL o A) {B : Matrix o o A}
     (hB : ∀ j, B.col j ∈ Submodule.span S (Set.range (w : Matrix o o A).col)) :
@@ -268,7 +298,7 @@ theorem GeneralLinearGroup.inv_mul_mem_matrix_of_col_mem_span [Fintype o] [Decid
   simpa [mulVec, dotProduct, Matrix.mul_apply] using
     (mem_span_col_iff_mulVec_inv_mem w).1 (hB j) i
 
-/-- The `S`-span of the columns of the identity matrix is `Sⁿ`. -/
+/-- The {lean}`S`-span of the columns of the identity matrix is $`S^n`. -/
 @[simp]
 theorem mem_span_col_one_iff [Finite o] [DecidableEq o] {x : o → A} :
     x ∈ Submodule.span S (Set.range (1 : Matrix o o A).col) ↔ ∀ i, x i ∈ S := by
@@ -281,8 +311,8 @@ section SubalgebraSpanRing
 
 variable {T A : Type*} [CommRing T] [CommRing A] [Algebra T A] {S : Subalgebra T A} {o : Type*}
 
-/-- Let `B` be a matrix with a left inverse. If the columns of `B` and of `C` span the same
-`S`-submodule, then `C = B k` for an invertible matrix `k` over `S`. -/
+/-- Let {lean}`B` be a matrix with a left inverse. If the columns of {lean}`B` and of {lean}`C` span
+the same {lean}`S`-submodule, then $`C = B k` for an invertible matrix $`k` over {lean}`S`. -/
 theorem exists_eq_mul_map_of_span_col_eq [Fintype m] [Fintype o] [DecidableEq o]
     {B C : Matrix m o A} (hB : ∃ l : Matrix o m A, l * B = 1)
     (h : Submodule.span S (Set.range B.col) = Submodule.span S (Set.range C.col)) :
@@ -301,8 +331,8 @@ theorem exists_eq_mul_map_of_span_col_eq [Fintype m] [Fintype o] [DecidableEq o]
       _ = 1 := by rw [hU, hV, hl]
   exact ⟨⟨U, V, hUV, mul_eq_one_comm.1 hUV⟩, hU.symm⟩
 
-/-- Two invertible matrices whose columns span the same `S`-submodule differ by an invertible
-matrix over `S` on the right. -/
+/-- Two invertible matrices whose columns span the same {lean}`S`-submodule differ by an invertible
+matrix over {lean}`S` on the right. -/
 theorem GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq [Fintype o] [DecidableEq o]
     {u u' : GL o A}
     (h : Submodule.span S (Set.range (u : Matrix o o A).col) =
@@ -313,8 +343,9 @@ theorem GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq [Fintype o] [Decidab
 
 end SubalgebraSpanRing
 
-/-- Let `A` be an `S`-algebra. The `S`-linear combination of the columns of `B` with coefficients
-`d` is `B` applied to the image of `d` in `A`. -/
+/-- Let {lean}`A` be an {lean}`S`-algebra. The {lean}`S`-linear combination of the columns of
+{lean}`B` with coefficients {lean}`d` is {lean}`B` applied to the image of {lean}`d` in {lean}`A`.
+-/
 theorem linearCombination_col_eq_mulVec {S A : Type*} [CommSemiring S] [Semiring A]
     [Algebra S A] (B : Matrix m ι A) (d : ι → S) :
     Fintype.linearCombination S B.col d = B *ᵥ fun j ↦ algebraMap S A (d j) := by
@@ -322,8 +353,9 @@ theorem linearCombination_col_eq_mulVec {S A : Type*} [CommSemiring S] [Semiring
   simp [Fintype.linearCombination_apply, Finset.sum_apply, Algebra.smul_def, mulVec, dotProduct,
     Algebra.commutes]
 
-/-- Let `A` be an `R`-algebra and `b` a basis of a submodule `U` of `m → R`. The `A`-span of the
-coordinatewise image of `U` in `m → A` is the column space over `A` of the matrix of `b`. -/
+/-- Let {lean}`A` be an {lean}`R`-algebra and {lean}`b` a basis of a submodule {lean}`U` of
+$`m \to R`. The {lean}`A`-span of the coordinatewise image of {lean}`U` in $`m \to A` is the column
+space over {lean}`A` of the matrix of {lean}`b`. -/
 theorem _root_.Submodule.span_image_algebraMap_eq_range_mulVecLin {A : Type*} [CommSemiring A]
     [Algebra R A] (U : Submodule R (m → R)) (b : Module.Basis ι R U) :
     Submodule.span A ((fun (v : m → R) k ↦ algebraMap R A (v k)) '' U) =
@@ -350,8 +382,9 @@ section Field
 variable {K m n : Type*} [Field K] [Fintype m] [Fintype n]
 
 omit [Fintype m] in
-/-- If `x` has full column rank and its column space is contained in that of `y`, then `x`
-is `y` times an invertible matrix on the right, provided they have the same column index type. -/
+/-- If {lean}`x` has full column rank and its column space is contained in that of {lean}`y`, then
+{lean}`x` is {lean}`y` times an invertible matrix on the right, provided they have the same column
+index type. -/
 theorem exists_mul_GL_eq_of_range_le [DecidableEq n] {x y : Matrix m n K}
     (hx : Function.Injective x.mulVecLin) (h : LinearMap.range x.mulVecLin ≤
       LinearMap.range y.mulVecLin) : ∃ t : GL n K, y * (t : Matrix n n K) = x := by
@@ -362,8 +395,9 @@ theorem exists_mul_GL_eq_of_range_le [DecidableEq n] {x y : Matrix m n K}
   obtain ⟨g, rfl⟩ := mulVec_injective_iff_isUnit.mp ht_inj
   exact ⟨g, ht⟩
 
-/-- **The Fredholm alternative for matrices.** Over a field, `v` lies in the column range of `A`
-if and only if it is orthogonal, for the dot product, to every `z` with `z ᵥ* A = 0`. -/
+/-- *The Fredholm alternative for matrices.* Over a field, {lean}`v` lies in the column range of
+{lean}`A` if and only if it is orthogonal, for the dot product, to every $`z` with
+$`z^{\top} A = 0`. -/
 theorem mem_range_mulVecLin_iff_forall_vecMul_eq_zero (A : Matrix m n K) (v : m → K) :
     v ∈ LinearMap.range A.mulVecLin ↔ ∀ z, z ᵥ* A = 0 → z ⬝ᵥ v = 0 := by
   classical
@@ -378,10 +412,10 @@ theorem mem_range_mulVecLin_iff_forall_vecMul_eq_zero (A : Matrix m n K) (v : m 
     rwa [dotProductEquiv_apply_apply, mulVecLin_apply, dotProduct_mulVec,
       dotProduct_single_one] at this
 
-/-- **The row space is the orthogonal complement of the kernel.** Over a field, a vector lies in
-the range of `Aᵀ` exactly when its dot product with every vector of the kernel of `A` vanishes.
-This is the Fredholm alternative `Matrix.mem_range_mulVecLin_iff_forall_vecMul_eq_zero` for
-`Aᵀ`. -/
+/-- *The row space is the orthogonal complement of the kernel.* Over a field, a vector lies in the
+range of $`A^T` exactly when its dot product with every vector of the kernel of {lean}`A` vanishes.
+This is the Fredholm alternative {name}`Matrix.mem_range_mulVecLin_iff_forall_vecMul_eq_zero` for
+$`A^T`. -/
 theorem mem_range_mulVecLin_transpose_iff (A : Matrix m n K) (f : n → K) :
     f ∈ LinearMap.range Aᵀ.mulVecLin ↔ ∀ g ∈ LinearMap.ker A.mulVecLin, f ⬝ᵥ g = 0 := by
   simp_rw [mem_range_mulVecLin_iff_forall_vecMul_eq_zero, LinearMap.mem_ker, mulVecLin_apply,
@@ -399,11 +433,12 @@ theorem exists_mul_eq_one_of_linearIndependent_col [Finite n] [DecidableEq n] {x
   rw [← Matrix.toMatrix'_mulVecLin x, ← LinearMap.toMatrix'_comp, hg,
     LinearMap.toMatrix'_id]
 
-/-- Let `A` be a `K`-algebra. If `x` is a matrix over the field `K` with linearly independent
-columns and `a` is an invertible matrix over `A`, then `x a`, read over `A`, has a left inverse.
-Adapted from `New.Filling.hasLeftInv_finAdeleMatrix_mul` in
-`src/New/Spanning/RemainingTerms/Discriminants.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+/-- Let {lean}`A` be a {lean}`K`-algebra. If {lean}`x` is a matrix over the field {lean}`K` with
+linearly independent columns and {lean}`a` is an invertible matrix over {lean}`A`, then $`x a`, read
+over {lean}`A`, has a left inverse. Adapted from the source's lemma that such a product of
+finite-adele matrices has a left inverse in
+[src/New/Spanning/RemainingTerms/Discriminants.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/RemainingTerms/Discriminants.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 theorem exists_mul_map_mul_eq_one_of_linearIndependent_col {A : Type*} [CommRing A]
     [Algebra K A] [DecidableEq n] {x : Matrix m n K} (hx : LinearIndependent K x.col)
     (a : GL n A) : ∃ l : Matrix n m A, l * (x.map (algebraMap K A) * (a : Matrix n n A)) = 1 := by
@@ -414,12 +449,18 @@ theorem exists_mul_map_mul_eq_one_of_linearIndependent_col {A : Type*} [CommRing
   exact a.inv_mul
 
 omit [Fintype n] in
-/-- For a finite index type `m`, every subspace `L` of `m → K` has a basis matrix
-`y : Matrix m (Fin (Module.finrank K L)) K` admitting a left inverse `l` (`l * y = 1`) and having
-column span `L`. Factored out of the proof of `New.Filling.exists_isKernelExtension` in
-`src/New/Spanning/RemainingTerms/SiegelLemma.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+/-- For a finite index type {lean}`m`, every subspace {lean}`L` of $`m \to K` has a basis matrix
+$`y : \operatorname{Matrix}(m, \operatorname{Fin}(\operatorname{finrank}(K, L)), K)` admitting a
+left inverse $`l` ($`l \cdot y = 1`) and having column span {lean}`L`. Factored out of the proof of
+the source's kernel-extension lemma in
+[src/New/Spanning/RemainingTerms/SiegelLemma.lean][SiegelLemma] of grh-lean
+(https://github.com/lsernau/grh-lean, revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[SiegelLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem _root_.Submodule.exists_matrix_mul_eq_one_range_mulVecLin_eq (L : Submodule K (m → K)) :
     ∃ (y : Matrix m (Fin (Module.finrank K L)) K) (l : Matrix (Fin (Module.finrank K L)) m K),
       l * y = 1 ∧ LinearMap.range y.mulVecLin = L := by
@@ -441,9 +482,9 @@ section Succ
 
 variable {R ι : Type*} [CommRing R] [Fintype ι]
 
-/-- A matrix `H` with columns in a submodule `L` of `R^(n+1)` has column range `L` if every vector
-of `L` agrees with a vector of the column range below the top row, and every vector of `L`
-supported on the top row lies in the column range. -/
+/-- A matrix {lean}`H` with columns in a submodule {lean}`L` of $`R^{n+1}` has column range
+{lean}`L` if every vector of {lean}`L` agrees with a vector of the column range below the top row,
+and every vector of {lean}`L` supported on the top row lies in the column range. -/
 theorem range_mulVecLin_eq_of_succ {n : ℕ} {L : Submodule R (Fin (n + 1) → R)}
     {H : Matrix (Fin (n + 1)) ι R} (hcol : ∀ j, H.col j ∈ L)
     (htail : ∀ x ∈ L, ∃ c, ∀ i : Fin n, (H *ᵥ c) i.succ = x i.succ)
@@ -470,8 +511,8 @@ section OuterProduct
 
 variable {R m n : Type*} [CommSemiring R] [Fintype n]
 
-/-- Every vector `A *ᵥ v` lies in the line spanned by `y` if and only if `A` is an outer product
-`vecMulVec y ξ`. -/
+/-- Every vector $`A v` lies in the line spanned by {lean}`y` if and only if {lean}`A` is an outer
+product $`\operatorname{vecMulVec}(y, \xi)`. -/
 theorem forall_mulVec_mem_span_singleton_iff {A : Matrix m n R} {y : m → R} :
     (∀ v, A *ᵥ v ∈ Submodule.span R {y}) ↔ ∃ ξ, A = vecMulVec y ξ := by
   classical
@@ -500,9 +541,10 @@ theorem row_mem_range_vecMulLinear (e : Matrix ι κ A) (i : ι) :
   classical
   exact ⟨Pi.single i 1, Matrix.single_one_vecMul i e⟩
 
-/-- The `f`-semilinear map between the ranges of right multiplication of row vectors by a matrix
-`e` and by its entrywise image `e.map f` under a ring homomorphism `f`, applying `f` to every
-coordinate. For an idempotent `e` this is the map `Aⁿ e → Bⁿ f(e)`. -/
+/-- The {lean}`f`-semilinear map between the ranges of right multiplication of row vectors by a
+matrix {lean}`e` and by its entrywise image {lean}`e.map f` under a ring homomorphism {lean}`f`,
+applying {lean}`f` to every coordinate. For an idempotent {lean}`e` this is the map
+$`A^n e \to B^n f(e)`. -/
 def rangeVecMulLinearMap {B : Type*} [Semiring B] (e : Matrix ι ι' A) (f : A →+* B) :
     range e.vecMulLinear →ₛₗ[f] range (e.map f).vecMulLinear where
   toFun v := ⟨f ∘ v, by
@@ -516,8 +558,9 @@ theorem coe_rangeVecMulLinearMap_apply {B : Type*} [Semiring B] (e : Matrix ι �
     (v : range e.vecMulLinear) : (e.rangeVecMulLinearMap f v : ι' → B) = f ∘ v :=
   (rfl)
 
-/-- A ring equivalence `σ : A ≃+* B` induces a `σ`-semilinear isomorphism between the row ranges
-of a rectangular matrix `e` and of `e.map σ`, using `rangeVecMulLinearMap` in both directions. -/
+/-- A ring equivalence {lean}`σ : A ≃+* B` induces a {lean}`σ`-semilinear isomorphism between the
+row ranges of a rectangular matrix {lean}`e` and of {lean}`e.map σ`, using
+{name}`rangeVecMulLinearMap` in both directions. -/
 def rangeVecMulLinearEquiv {B : Type*} [Semiring B] (e : Matrix ι ι' A) (σ : A ≃+* B) :
     haveI := RingHomInvPair.of_ringEquiv σ
     haveI := RingHomInvPair.of_ringEquiv_symm σ
@@ -549,7 +592,8 @@ section FromBlocks
 variable [Fintype κ]
 
 /-- A row vector lies in the range of right multiplication by the block-diagonal matrix
-`Matrix.fromBlocks e 0 0 f` exactly when its two parts lie in the ranges of `e` and of `f`. -/
+{lean}`Matrix.fromBlocks e 0 0 f` exactly when its two parts lie in the ranges of {lean}`e` and of
+{lean}`f`. -/
 theorem mem_range_vecMulLinear_fromBlocks_iff {e : Matrix ι ι' A} {f : Matrix κ κ' A}
     {v : ι' ⊕ κ' → A} :
     v ∈ range (fromBlocks e 0 0 f).vecMulLinear ↔
@@ -563,8 +607,8 @@ theorem mem_range_vecMulLinear_fromBlocks_iff {e : Matrix ι ι' A} {f : Matrix 
     refine ⟨Sum.elim a b, ?_⟩
     rw [← Sum.elim_comp_inl_inr v, ← ha, ← hb]; simp [vecMul_fromBlocks]
 
-/-- **Block sums of matrices.** The range of right multiplication by the block-diagonal matrix
-`Matrix.fromBlocks e 0 0 f` is the product of the ranges of `e` and of `f`. -/
+/-- *Block sums of matrices.* The range of right multiplication by the block-diagonal matrix
+{lean}`Matrix.fromBlocks e 0 0 f` is the product of the ranges of {lean}`e` and of {lean}`f`. -/
 def rangeVecMulLinearFromBlocksEquiv (e : Matrix ι ι' A) (f : Matrix κ κ' A) :
     range (fromBlocks e 0 0 f).vecMulLinear ≃ₗ[A]
       range e.vecMulLinear × range f.vecMulLinear where
@@ -614,9 +658,9 @@ theorem col_mem_range_mulVecBilin (M : Matrix ι' ι R) (j : ι) :
   classical
   exact ⟨Pi.single j 1, by rw [mulVecBilin_apply, mulVec_single_one]⟩
 
-/-- **Columns as rows over the opposite ring.** For `e : Matrix ι' ι R`, the column range
-`range (e.mulVecBilin R Rᵐᵒᵖ)` is `Rᵐᵒᵖ`-linearly isomorphic via coordinatewise `unop` to the
-row range of `eᵀ.map op` over `Rᵐᵒᵖ`. -/
+/-- *Columns as rows over the opposite ring.* For {lean}`e : Matrix ι' ι R`, the column range
+{lean}`range (e.mulVecBilin R Rᵐᵒᵖ)` is $`R^{mop}`-linearly isomorphic via coordinatewise
+{name}`unop` to the row range of {lean}`eᵀ.map op` over $`R^{mop}`. -/
 def rangeVecMulLinearTransposeMapOpEquiv (e : Matrix ι' ι R) :
     range (eᵀ.map MulOpposite.op).vecMulLinear ≃ₗ[Rᵐᵒᵖ] range (mulVecBilin R Rᵐᵒᵖ e) :=
   let L' : (ι' → Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ] (ι' → R) :=
@@ -643,8 +687,8 @@ theorem coe_rangeVecMulLinearTransposeMapOpEquiv_symm_apply (M : Matrix ι' ι R
       coe_rangeVecMulLinearTransposeMapOpEquiv_apply]
   ext i; simp
 
-/-- A column vector `v` lies in the column range of `M` iff `op ∘ v` lies in the row range of
-`Mᵀ.map op`. -/
+/-- A column vector {lean}`v` lies in the column range of {lean}`M` iff $`op \circ v` lies in the
+row range of {lean}`Mᵀ.map op`. -/
 theorem mem_range_mulVecBilin_iff_op_comp {M : Matrix ι' ι R} {v : ι' → R} :
     v ∈ range (M.mulVecBilin R Rᵐᵒᵖ) ↔ op ∘ v ∈ range (M.transpose.map op).vecMulLinear := by
   refine ⟨fun hv ↦ ?_, fun hw ↦ ?_⟩
@@ -653,13 +697,14 @@ theorem mem_range_mulVecBilin_iff_op_comp {M : Matrix ι' ι R} {v : ι' → R} 
   · convert (rangeVecMulLinearTransposeMapOpEquiv M ⟨op ∘ v, hw⟩).property using 1
     ext i; simp
 
-/-- The column range of any matrix with finitely many columns is finitely generated over `Rᵐᵒᵖ`. -/
+/-- The column range of any matrix with finitely many columns is finitely generated over $`R^{mop}`.
+-/
 instance finite_range_mulVecBilin (M : Matrix ι' ι R) :
     Module.Finite Rᵐᵒᵖ (range (M.mulVecBilin R Rᵐᵒᵖ)) :=
   Module.Finite.equiv (rangeVecMulLinearTransposeMapOpEquiv M)
 
-/-- Applying `f : R →+* S` entrywise gives a `RingHom.op f`-semilinear map between the column
-ranges of `M` and `M.map f`. -/
+/-- Applying {lean}`f : R →+* S` entrywise gives a {lean}`RingHom.op f`-semilinear map between the
+column ranges of {lean}`M` and {lean}`M.map f`. -/
 def rangeMulVecBilinMap {S : Type*} [Semiring S] (M : Matrix ι' ι R) (f : R →+* S) :
     range (M.mulVecBilin R Rᵐᵒᵖ) →ₛₗ[RingHom.op f] range ((M.map f).mulVecBilin S Sᵐᵒᵖ) :=
   ((rangeVecMulLinearTransposeMapOpEquiv (M.map f)).toLinearMap.comp
@@ -673,8 +718,8 @@ theorem coe_rangeMulVecBilinMap_apply {S : Type*} [Semiring S] (M : Matrix ι' �
     (v : range (M.mulVecBilin R Rᵐᵒᵖ)) :
     (M.rangeMulVecBilinMap f v : ι' → S) = f ∘ v := by ext i; simp [rangeMulVecBilinMap]
 
-/-- Reindexing rows and columns via `Matrix.submatrix` induces an `Rᵐᵒᵖ`-linear isomorphism
-between column ranges, acting by precomposition with `σ`. -/
+/-- Reindexing rows and columns via {name}`Matrix.submatrix` induces an $`R^{mop}`-linear
+isomorphism between column ranges, acting by precomposition with {lean}`σ`. -/
 def rangeMulVecBilinSubmatrixEquiv {ι₂ ι₂' : Type*} [Fintype ι₂] (M : Matrix ι' ι R)
     (σ : ι₂' ≃ ι') (τ : ι₂ ≃ ι) :
     range (M.mulVecBilin R Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ] range ((M.submatrix σ τ).mulVecBilin R Rᵐᵒᵖ) where
@@ -715,8 +760,8 @@ section FromBlocks
 
 variable [Fintype ι] [Fintype κ]
 
-/-- A column vector lies in the column range of `Matrix.fromBlocks e 0 0 f` iff its two halves
-lie in the column ranges of `e` and `f`. -/
+/-- A column vector lies in the column range of {lean}`Matrix.fromBlocks e 0 0 f` iff its two halves
+lie in the column ranges of {lean}`e` and {lean}`f`. -/
 theorem mem_range_mulVecBilin_fromBlocks_iff {e : Matrix ι' ι R} {f : Matrix κ' κ R}
     {v : ι' ⊕ κ' → R} :
     v ∈ range ((fromBlocks e 0 0 f).mulVecBilin R Rᵐᵒᵖ) ↔
@@ -728,8 +773,8 @@ theorem mem_range_mulVecBilin_fromBlocks_iff {e : Matrix ι' ι R} {f : Matrix �
     mem_range_mulVecBilin_iff_op_comp]
   rfl
 
-/-- **Block sums on column ranges.** The column range of `Matrix.fromBlocks e 0 0 f` is the
-product of the column ranges of `e` and `f`. -/
+/-- *Block sums on column ranges.* The column range of {lean}`Matrix.fromBlocks e 0 0 f` is the
+product of the column ranges of {lean}`e` and {lean}`f`. -/
 def rangeMulVecBilinFromBlocksEquiv (e : Matrix ι' ι R) (f : Matrix κ' κ R) :
     range ((fromBlocks e 0 0 f).mulVecBilin R Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ]
       range (e.mulVecBilin R Rᵐᵒᵖ) × range (f.mulVecBilin R Rᵐᵒᵖ) :=
@@ -763,7 +808,8 @@ end FromBlocks
 
 end ColumnRange
 
-/-- The column range of `1 : Matrix m m R` is `Rᵐᵒᵖ`-linearly isomorphic to `m → Rᵐᵒᵖ`. -/
+/-- The column range of {lean}`1 : Matrix m m R` is $`R^{mop}`-linearly isomorphic to
+$`m \to R^{mop}`. -/
 def rangeMulVecBilinOneEquiv (m R : Type*) [Semiring R] [Fintype m] [DecidableEq m] :
     LinearMap.range ((1 : Matrix m m R).mulVecBilin R Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ] (m → Rᵐᵒᵖ) where
   toFun v := MulOpposite.op ∘ v
@@ -783,8 +829,9 @@ theorem coe_rangeMulVecBilinOneEquiv_symm_apply {m R : Type*} [Semiring R] [Fint
     [DecidableEq m] (v : m → Rᵐᵒᵖ) :
     ((rangeMulVecBilinOneEquiv m R).symm v : m → R) = MulOpposite.unop ∘ v := (rfl)
 
-/-- When `Rᵐᵒᵖ` has the strong rank condition, `range ((1 : Matrix m m R).mulVecBilin R Rᵐᵒᵖ)`
-has right `R`-rank `Fintype.card m`. -/
+/-- When $`R^{mop}` has the strong rank condition,
+{lean}`LinearMap.range ((1 : Matrix m m R).mulVecBilin R Rᵐᵒᵖ)` has right {lean}`R`-rank
+{lean}`Fintype.card m`. -/
 @[simp]
 theorem finrank_range_mulVecBilin_one (R : Type*) [Semiring R] [StrongRankCondition Rᵐᵒᵖ]
     (m : Type*) [Fintype m] [DecidableEq m] :
@@ -792,8 +839,8 @@ theorem finrank_range_mulVecBilin_one (R : Type*) [Semiring R] [StrongRankCondit
       Fintype.card m :=
   (rangeMulVecBilinOneEquiv m R).finrank_eq.trans (Module.finrank_fintype_fun_eq_card Rᵐᵒᵖ)
 
-/-- The column range of a diagonal matrix unit `Eᵢᵢ` is `Rᵐᵒᵖ`-linearly isomorphic to `Rᵐᵒᵖ`,
-via coordinate evaluation at `i` and `Pi.single i`. -/
+/-- The column range of a diagonal matrix unit $`E_{ii}` is $`R^{mop}`-linearly isomorphic to
+$`R^{mop}`, via coordinate evaluation at {lean}`i` and {name}`Pi.single` at {lean}`i`. -/
 def rangeMulVecBilinSingleOneEquiv (R : Type*) [Semiring R] {m : Type*} [Fintype m]
     [DecidableEq m] (i : m) :
     LinearMap.range ((single i i (1 : R)).mulVecBilin R Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ] Rᵐᵒᵖ where
@@ -822,7 +869,8 @@ theorem coe_rangeMulVecBilinSingleOneEquiv_symm_apply (R : Type*) [Semiring R] {
     ((rangeMulVecBilinSingleOneEquiv R i).symm r : m → R) =
       Pi.single i (MulOpposite.unop r) := (rfl)
 
-/-- When `Rᵐᵒᵖ` has the strong rank condition, the column range of `Eᵢᵢ` has right `R`-rank `1`.
+/-- When $`R^{mop}` has the strong rank condition, the column range of $`E_{ii}` has right
+{lean}`R`-rank $`1`.
 -/
 @[simp]
 theorem finrank_range_mulVecBilin_single_one (R : Type*) [Semiring R] [StrongRankCondition Rᵐᵒᵖ]
@@ -830,9 +878,9 @@ theorem finrank_range_mulVecBilin_single_one (R : Type*) [Semiring R] [StrongRan
     Module.finrank Rᵐᵒᵖ (LinearMap.range ((single i i (1 : R)).mulVecBilin R Rᵐᵒᵖ)) = 1 :=
   (rangeMulVecBilinSingleOneEquiv R i).finrank_eq.trans (Module.finrank_self Rᵐᵒᵖ)
 
-/-- The column range of the `1 × 1` matrix `Matrix.uniqueRingEquiv.symm a` with entry `a` is the
-principal right ideal `aR`, a submodule of `Rᵐᵒᵖ`: a column is sent to the opposite of its unique
-entry. -/
+/-- The column range of the $`1 \times 1` matrix {name}`RingEquiv.symm` of
+{name}`Matrix.uniqueRingEquiv` applied to $`a` with entry {lean}`a` is the principal right ideal
+$`aR`, a submodule of $`R^{mop}`: a column is sent to the opposite of its unique entry. -/
 def rangeMulVecBilinOfUniqueEquivSpan (R : Type*) [Semiring R] (m : Type*) [Unique m] (a : R) :
     LinearMap.range ((uniqueRingEquiv.symm a : Matrix m m R).mulVecBilin R Rᵐᵒᵖ) ≃ₗ[Rᵐᵒᵖ]
       Submodule.span Rᵐᵒᵖ {MulOpposite.op a} where
@@ -872,8 +920,8 @@ open Matrix
 
 section SpanColSupInf
 
-/-- The `R`-span of the columns of the block-diagonal matrix of `M` and `N` is the product of the
-spans of the columns of `M` and of `N`. -/
+/-- The {lean}`R`-span of the columns of the block-diagonal matrix of {lean}`M` and {lean}`N` is the
+product of the spans of the columns of {lean}`M` and of {lean}`N`. -/
 theorem mem_span_col_fromBlocks_zero_iff {R A : Type*} [Semiring R] [AddCommMonoid A] [Module R A]
     {m m' o o' : Type*} {M : Matrix m o A} {N : Matrix m' o' A} {v : m ⊕ m' → A} :
     v ∈ Submodule.span R (Set.range (fromBlocks M 0 0 N).col) ↔
@@ -896,10 +944,11 @@ theorem mem_span_col_fromBlocks_zero_iff {R A : Type*} [Semiring R] [AddCommMono
   have h₂ : (e v).2 = v ∘ Sum.inr := funext (LinearEquiv.sumArrowLequivProdArrow_apply_snd v)
   rw [h₁, h₂]
 
-/-- **The block matrix `[X, -c; Y, c]` spans `L₁ × L₂`.** Let `L₁`, `L₂` be `R`-submodules of
-`Aᵐ`, let the columns of `c` span `L₁ ∩ L₂`, and let `X` and `Y` have columns in `L₁` and in `L₂`
-such that the columns of `X + Y` span `L₁ + L₂`. Then the columns of `[X, -c; Y, c]` span
-`L₁ × L₂`. -/
+/-- *The block matrix $`\begin{pmatrix} X & -c \\ Y & c \end{pmatrix}` spans $`L_1 \times L_2`.* Let
+{lean}`L₁`, {lean}`L₂` be {lean}`R`-submodules of $`A^m`, let the columns of {lean}`c` span
+$`L_1 \cap L_2`, and let {lean}`X` and {lean}`Y` have columns in {lean}`L₁` and in {lean}`L₂` such
+that the columns of $`X + Y` span $`L_1 + L_2`. Then the columns of
+$`\begin{pmatrix} X & -c \\ Y & c \end{pmatrix}` span $`L_1 \times L_2`. -/
 theorem mem_span_col_fromBlocks_neg_iff {R A : Type*} [Ring R] [AddCommGroup A] [Module R A]
     {m o p : Type*} {L₁ L₂ : Submodule R (m → A)} {X Y : Matrix m o A} {c : Matrix m p A}
     (hX : ∀ j, X.col j ∈ L₁) (hY : ∀ j, Y.col j ∈ L₂)
@@ -952,10 +1001,11 @@ variable {T A : Type*} [CommRing T] [CommRing A] [Algebra T A] {S : Subalgebra T
   {n : Type*} [Fintype n] [DecidableEq n]
 
 open GeneralLinearGroup in
-/-- **The determinants of the sum and the intersection of two lattices.** Let the columns of
-`w₁`, `w₂ ∈ GL_n(A)` span the `S`-modules `L₁ = w₁ Sⁿ` and `L₂ = w₂ Sⁿ`, and let the columns of
-`c`, `d ∈ GL_n(A)` span `L₁ ∩ L₂` and `L₁ + L₂`. Then `det c · det d = det w₁ · det w₂ · t` for a
-unit `t` of `S`. -/
+/-- *The determinants of the sum and the intersection of two lattices.* Let the columns of
+{lean}`w₁`, $`w_2 \in \operatorname{GL}_n(A)` span the {lean}`S`-modules $`L_1 = w_1 S^n` and
+$`L_2 = w_2 S^n`, and let the columns of {lean}`c`, $`d \in \operatorname{GL}_n(A)` span
+$`L_1 \cap L_2` and $`L_1 + L_2`. Then $`\det c \cdot \det d = \det w_1 \cdot \det w_2 \cdot t` for
+a unit $`t` of {lean}`S`. -/
 theorem exists_det_mul_det_eq_of_span_col_eq_inf_of_span_col_eq_sup {w₁ w₂ c d : GL n A}
     (hc : Submodule.span S (Set.range (c : Matrix n n A).col) =
       Submodule.span S (Set.range (w₁ : Matrix n n A).col) ⊓

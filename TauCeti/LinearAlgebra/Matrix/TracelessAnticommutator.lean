@@ -11,12 +11,15 @@ import Mathlib.Tactic.Abel
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The traceless anticommutator of square matrices
 
-For matrix size `d`, subtracting `(2 * Ring.inverse d) tr(XY)` times the identity from
-`XY + YX` gives a symmetric bilinear operation. If `d` is a unit, the result has trace zero.
-For nonunit `d`, the operation reduces to `XY + YX`.
+For matrix size $`d`, subtracting $`2 \operatorname{Ring.inverse}(d) \operatorname{tr}(XY)`
+times the identity from $`XY + YX` gives a symmetric bilinear operation. If $`d` is a unit,
+the result has trace zero.
+For nonunit $`d`, the operation reduces to $`XY + YX`.
 Conjugation by any invertible matrix preserves the operation.
 -/
 

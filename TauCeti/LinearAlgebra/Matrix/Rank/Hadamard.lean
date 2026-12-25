@@ -8,47 +8,54 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Hadamard
 public import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Algebra.BigOperators.Finset.Pairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks of entrywise products
 
-Over a field, the rank of the entrywise (Hadamard) product `A ⊙ B` is at most `rk A · rk B`,
-and the rank of the entrywise square `A ⊙ A` is at most `rk A (rk A + 1) / 2`. These bounds
-are the linear-algebraic input of the absolute bound for association schemes, from the proof of
-Theorem 2.3.3 of Brouwer, Cohen and Neumaier. The bounds are stated for finitely many columns.
-Without any finiteness they fail: the identity matrix on `ℕ` has the junk rank `0`, but its
-entrywise product with a matrix of rank one has rank one.
+Over a field, the rank of the entrywise (Hadamard) product $`A \odot B` is at most
+$`rk A \cdot rk B`, and the rank of the entrywise square $`A \odot A` is at most
+$`\operatorname{rk}(A, \operatorname{rk}(A) + 1) / 2`. These bounds are the linear-algebraic input
+of the absolute bound for association schemes, from the proof of Theorem 2.3.3 of Brouwer, Cohen and
+Neumaier. The bounds are stated for finitely many columns. Without any finiteness they fail: the
+identity matrix on $`\mathbb{N}` has the junk rank $`0`, but its entrywise product with a matrix of
+rank one has rank one.
 
-The proof factors `A = L * R` and `B = L' * R'` through `Fin (rk A)` and `Fin (rk B)`. The
-entrywise product of two products is again a product, through the product of the two inner
-index types (`Matrix.mul_hadamard_mul` in `TauCeti.LinearAlgebra.Matrix.Hadamard`). For
-`A ⊙ A` the inner sum is symmetric in the two indices, so the diagonal pairs `(a, a)` and the
-pairs `(a, b)` with `a < b` suffice (`TauCeti.sum_symmetric_pairs`); there are
-`(rk A + 1).choose 2` of them.
+The proof factors $`A = L \cdot R` and $`B = L' \cdot R'` through
+$`\operatorname{Fin}(\operatorname{rk}(A))` and $`\operatorname{Fin}(\operatorname{rk}(B))`. The
+entrywise product of two products is again a product, through the product of the two inner index
+types ({name}`Matrix.mul_hadamard_mul` in {module}`TauCeti.LinearAlgebra.Matrix.Hadamard`). For
+$`A \odot A` the inner sum is symmetric in the two indices, so the diagonal pairs $`(a, a)` and the
+pairs $`(a, b)` with $`a < b` suffice ({name}`TauCeti.sum_symmetric_pairs`); there are
+$`\binom{\operatorname{rk}(A) + 1}{2}` of them.
 
 ## Main results
 
-* `Matrix.rank_hadamard_le`: `rk (A ⊙ B) ≤ rk A · rk B`.
-* `Matrix.two_mul_rank_hadamard_self_le`: `2 rk (A ⊙ A) ≤ rk A (rk A + 1)`.
-* `Matrix.card_le_choose_of_isUnit_hadamard_self`: the absolute bound. If a square matrix `A`
-  has rank at most `d` and its entrywise square is invertible, then `A` has at most
-  `(d + 1).choose 2` rows.
-* `Matrix.two_mul_card_le_rank_mul_rank_add_three`: the absolute bound for two-distance
-  matrices. A square matrix with constant diagonal `d`, off-diagonal entries in `{a, b}` with
-  `d ∉ {a, b}`, and all column sums of squares equal to the same nonzero `e` has a number of
-  rows `N` with `2 N ≤ rk M (rk M + 3)`.
-* `Matrix.two_mul_card_le_rank_mul_of_mul_diagonal_mul_transpose`: if `α ↦ A diag(α) Aᵀ` is
-  injective, then `A` has at most `rk A (rk A + 1) / 2` columns, over every field.
+* {forward}`Matrix.rank_hadamard_le`: $`rk (A \odot B) \le rk A \cdot rk B`.
+* {forward}`Matrix.two_mul_rank_hadamard_self_le`:
+  $`2 \operatorname{rk}(A \odot A) \le \operatorname{rk}(A) (\operatorname{rk}(A) + 1)`.
+* {forward}`Matrix.card_le_choose_of_isUnit_hadamard_self`: the absolute bound. If a square matrix
+  $`A` has rank at most $`d` and its entrywise square is invertible, then $`A` has at most
+  {forward_lean}`(d + 1).choose 2` rows.
+* {forward}`Matrix.two_mul_card_le_rank_mul_rank_add_three`: the absolute bound for two-distance
+  matrices. A square matrix with constant diagonal $`d`, off-diagonal entries in $`\{a, b\}` with
+  $`d \notin \{a, b\}`, and all column sums of squares equal to the same nonzero $`e` has a number
+  of rows $`N` with $`2 N \le \operatorname{rk}(M) (\operatorname{rk}(M) + 3)`.
+* {forward}`Matrix.two_mul_card_le_rank_mul_of_mul_diagonal_mul_transpose`: if
+  $`\alpha \mapsto A \operatorname{diag}(\alpha) A^\top` is injective, then $`A` has at most
+  $`\operatorname{rk}(A, \operatorname{rk}(A) + 1) / 2` columns, over every field.
 
 ## References
 
-* A. E. Brouwer, A. M. Cohen, A. Neumaier, *Distance-Regular Graphs*, Ergebnisse der Mathematik
+* A. E. Brouwer, A. M. Cohen, A. Neumaier, _Distance-Regular Graphs_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete (3) 18, Springer, 1989, Theorem 2.3.3, p. 51.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §9.1.8
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §9.1.8
   and Theorem 10.6.7.
-* F. K. Bell, P. Rowlinson, *On the multiplicities of graph eigenvalues*, Bull. London Math. Soc.
+* F. K. Bell, P. Rowlinson, _On the multiplicities of graph eigenvalues_, Bull. London Math. Soc.
   35 (2003) 401–408.
-* D. Cvetković, P. Rowlinson, S. Simić, *Spectral Generalizations of Line Graphs*, Cambridge
+* D. Cvetković, P. Rowlinson, S. Simić, _Spectral Generalizations of Line Graphs_, Cambridge
   University Press, 2004, Theorem 5.3.1.
 -/
 
@@ -60,8 +67,8 @@ section Field
 
 variable {m n K : Type*} [Finite n] [Field K]
 
-/-- **The rank of an entrywise product.** Over a field, for matrices with finitely many columns,
-`rk (A ⊙ B) ≤ rk A · rk B`. -/
+/-- *The rank of an entrywise product.* Over a field, for matrices with finitely many columns,
+$`rk (A \odot B) \le rk A \cdot rk B`. -/
 theorem rank_hadamard_le (A B : Matrix m n K) : (A ⊙ B).rank ≤ A.rank * B.rank := by
   obtain ⟨L, R, hA⟩ := A.exists_eq_mul_fin_rank
   obtain ⟨L', R', hB⟩ := B.exists_eq_mul_fin_rank
@@ -71,8 +78,8 @@ theorem rank_hadamard_le (A B : Matrix m n K) : (A ⊙ B).rank ≤ A.rank * B.ra
   refine (rank_mul_le_left _ _).trans ((rank_le_card_width _).trans ?_)
   simp
 
-/-- There are `r (r + 1) / 2` pairs `(a, b)` in `Fin r` with `a ≤ b`: the `r` diagonal pairs and
-the pairs with `a < b`. -/
+/-- There are $`r(r + 1) / 2` pairs $`(a, b)` in {lean}`Fin r` with $`a \le b`: the {lean}`r`
+diagonal pairs and the pairs with $`a < b`. -/
 private theorem two_mul_card_fin_sum_lt (r : ℕ) :
     2 * Fintype.card (Fin r ⊕ {p : Fin r × Fin r // p.1 < p.2}) = r * (r + 1) := by
   have hcard : Fintype.card (Fin r ⊕ {p : Fin r × Fin r // p.1 < p.2}) = (r + 1).choose 2 := by
@@ -81,8 +88,8 @@ private theorem two_mul_card_fin_sum_lt (r : ℕ) :
   rw [hcard, Nat.choose_two_right, Nat.add_sub_cancel, mul_comm (r + 1),
     Nat.mul_div_cancel' (Nat.even_mul_succ_self r).two_dvd]
 
-/-- **The rank of an entrywise square.** Over a field, for a matrix with finitely many columns,
-`2 rk (A ⊙ A) ≤ rk A (rk A + 1)`. -/
+/-- *The rank of an entrywise square.* Over a field, for a matrix with finitely many columns,
+$`2 \operatorname{rk}(A \odot A) \le \operatorname{rk}(A) (\operatorname{rk}(A) + 1)`. -/
 theorem two_mul_rank_hadamard_self_le (A : Matrix m n K) :
     2 * (A ⊙ A).rank ≤ A.rank * (A.rank + 1) := by
   obtain ⟨L, R, hA⟩ := A.exists_eq_mul_fin_rank
@@ -103,10 +110,10 @@ theorem two_mul_rank_hadamard_self_le (A : Matrix m n K) :
         exact Nat.mul_le_mul_left _ ((rank_mul_le_left _ _).trans (rank_le_card_width _))
     _ = A.rank * (A.rank + 1) := two_mul_card_fin_sum_lt A.rank
 
-/-- **The absolute bound.** If a square matrix of rank at most `d` has an invertible entrywise
-square, then it has at most `(d + 1).choose 2` rows. This is the step of the absolute bound of
-Delsarte, Goethals and Seidel that turns `Matrix.two_mul_rank_hadamard_self_le` into a bound on
-the size of a family of vectors from its Gram matrix. -/
+/-- *The absolute bound.* If a square matrix of rank at most {lean}`d` has an invertible entrywise
+square, then it has at most {lean}`(d + 1).choose 2` rows. This is the step of the absolute bound of
+Delsarte, Goethals and Seidel that turns {name}`Matrix.two_mul_rank_hadamard_self_le` into a bound
+on the size of a family of vectors from its Gram matrix. -/
 theorem card_le_choose_of_isUnit_hadamard_self [Fintype m] [DecidableEq m] {A : Matrix m m K}
     (h : IsUnit (A ⊙ A)) {d : ℕ} (hd : A.rank ≤ d) : Fintype.card m ≤ (d + 1).choose 2 := by
   have h2 := two_mul_rank_hadamard_self_le A
@@ -115,10 +122,10 @@ theorem card_le_choose_of_isUnit_hadamard_self [Fintype m] [DecidableEq m] {A : 
     mul_comm (d + 1)]
   exact h2.trans (Nat.mul_le_mul hd (Nat.add_le_add_right hd 1))
 
-/-- **The absolute bound for two-distance matrices.** Let `M` be a square matrix over a field
-with constant diagonal `d`, off-diagonal entries in `{a, b}` where `d ∉ {a, b}`, and whose
-columns all have the same nonzero sum of squares `e`. Then `2 N ≤ rk M (rk M + 3)`, where `N` is
-the number of rows. -/
+/-- *The absolute bound for two-distance matrices.* Let {lean}`M` be a square matrix over a field
+with constant diagonal {lean}`d`, off-diagonal entries in $`\{a, b\}` where $`d \notin \{a, b\}`,
+and whose columns all have the same nonzero sum of squares {lean}`e`. Then
+$`2 N \le \operatorname{rk}(M) (\operatorname{rk}(M) + 3)`, where $`N` is the number of rows. -/
 theorem two_mul_card_le_rank_mul_rank_add_three [Fintype m] {M : Matrix m m K}
     {a b d e : K} (hdiag : ∀ i, M i i = d) (hoff : ∀ i j, i ≠ j → M i j = a ∨ M i j = b)
     (hda : d ≠ a) (hdb : d ≠ b) (hcol : ∀ j, ∑ i, M i j ^ 2 = e) (he : e ≠ 0) :
@@ -164,8 +171,9 @@ open Finset
 
 variable {m n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 
-/-- **The rank bound for an injective congruence by diagonal matrices** (Bell–Rowlinson). If
-`α ↦ A diag(α) Aᵀ` is injective, then `2 |n| ≤ rk A (rk A + 1)`. The field is arbitrary. -/
+/-- *The rank bound for an injective congruence by diagonal matrices* (Bell–Rowlinson). If
+$`\alpha \mapsto A \operatorname{diag}(\alpha) A^\top` is injective, then
+$`2 |n| \le rk A (rk A + 1)`. The field is arbitrary. -/
 theorem two_mul_card_le_rank_mul_of_mul_diagonal_mul_transpose (A : Matrix m n K)
     (h : ∀ α : n → K, A * diagonal α * Aᵀ = 0 → α = 0) :
     2 * Fintype.card n ≤ A.rank * (A.rank + 1) := by

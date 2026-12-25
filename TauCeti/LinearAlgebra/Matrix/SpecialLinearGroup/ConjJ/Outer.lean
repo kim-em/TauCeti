@@ -10,34 +10,41 @@ public import TauCeti.GroupTheory.Automorphism.Outer.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjJ.Basic
 public import TauCeti.LinearAlgebra.Matrix.Transvection.FinTwo
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# When conjugation by a coordinate reflection is an inner automorphism of `SL₂`
+# When conjugation by a coordinate reflection is an inner automorphism of $`\operatorname{SL}_2`
 
-Conjugation by the coordinate reflection `diag(-1, 1)` is an automorphism of `SL₂(R)`
-(`Matrix.SpecialLinearGroup.conjJMulAut`), although `diag(-1, 1)` has determinant `-1`. It is inner
-exactly when `-1` is a square in `R`
-(`Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_eq_one_iff`). If `-1 = c * c`, conjugation by
-`c • diag(-1, 1) ∈ SL₂(R)` has the same effect. Conversely, if conjugation by `g ∈ SL₂(R)` agrees
-with it, then `diag(-1, 1) · g` commutes with the two standard transvections, so it is a scalar `c`
-(`Matrix.mem_range_scalar_of_commute_transvection_and_transpose_fin_two`), and
-`1 = det g = -c ^ 2`.
+Conjugation by the coordinate reflection $`\operatorname{diag}(-1, 1)` is an automorphism of
+$`\operatorname{SL}_2(R)` ({name}`Matrix.SpecialLinearGroup.conjJMulAut`), although
+$`\operatorname{diag}(-1, 1)` has determinant $`-1`. It is inner exactly when $`-1` is a square in
+$`R` ({forward}`Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_eq_one_iff`). If
+$`-1 = c \cdot c`, conjugation by $`c \cdot \operatorname{diag}(-1, 1) \in \operatorname{SL}_2(R)`
+has the same effect. Conversely, if conjugation by $`g \in \operatorname{SL}_2(R)` agrees with it,
+then $`\operatorname{diag}(-1, 1) \cdot g` commutes with the two standard transvections, so it is a
+scalar $`c` ({name}`Matrix.mem_range_scalar_of_commute_transvection_and_transpose_fin_two`), and
+$`1 = \det g = -c^2`.
 
-Since conjugation by `diag(-1, 1)` is an involution, its outer class has order two exactly when
-`-1` is not a square. This holds over every linearly ordered ring, such as `ℤ`, so conjugation by
-`diag(-1, 1)` (equivalently, by `diag(1, -1)`) is an outer automorphism of `SL₂(ℤ)` of order two in
-`OuterAut SL₂(ℤ)`. Under `SL₂(ℤ) ≅ Mod_{1,0}` it is the automorphism induced by an
-orientation-reversing homeomorphism of the torus.
+Since conjugation by $`\operatorname{diag}(-1, 1)` is an involution, its outer class has order two
+exactly when $`-1` is not a square. This holds over every linearly ordered ring, such as
+$`\mathbb{Z}`, so conjugation by $`\operatorname{diag}(-1, 1)` (equivalently, by
+$`\operatorname{diag}(1, -1)`) is an outer automorphism of $`\operatorname{SL}_2(\mathbb{Z})` of
+order two in $`\operatorname{OuterAut}(\operatorname{SL}_2(\mathbb{Z}))`. Under
+$`\operatorname{SL}_2(\mathbb{Z}) \cong \operatorname{Mod}_{1,0}` it is the automorphism induced by
+an orientation-reversing homeomorphism of the torus.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_eq_one_iff`: conjugation by `diag(-1, 1)` is
-  inner on `SL₂(R)` exactly when `-1` is a square in `R`.
-* `Matrix.SpecialLinearGroup.orderOf_outerAut_mk_conjJMulAut_eq_two_iff`: its outer class has
-  order two exactly when `-1` is not a square in `R`.
-* `Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_ne_one` and
-  `Matrix.SpecialLinearGroup.orderOf_outerAut_mk_conjJMulAut`: over a linearly ordered ring, such
-  as `ℤ`, it is not inner and its outer class has order two.
+* {forward}`Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_eq_one_iff`: conjugation by
+  $`\operatorname{diag}(-1, 1)` is inner on $`\operatorname{SL}_2(R)` exactly when $`-1` is a square
+  in $`R`.
+* {forward}`Matrix.SpecialLinearGroup.orderOf_outerAut_mk_conjJMulAut_eq_two_iff`: its outer class
+  has order two exactly when $`-1` is not a square in $`R`.
+* {forward}`Matrix.SpecialLinearGroup.outerAut_mk_conjJMulAut_ne_one` and
+  {forward}`Matrix.SpecialLinearGroup.orderOf_outerAut_mk_conjJMulAut`: over a linearly ordered
+  ring, such as $`\mathbb{Z}`, it is not inner and its outer class has order two.
 -/
 
 public section
@@ -49,22 +56,24 @@ namespace Matrix.SpecialLinearGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- The coordinate reflection `diag(-1, 1)` squares to the identity. -/
+/-- The coordinate reflection $`\operatorname{diag}(-1, 1)` squares to the identity. -/
 private theorem reflection_mul_self :
     (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R) * !![-1, 0; 0, 1] = 1 := by
   simp [Matrix.one_fin_two]
 
-/-- The scaled reflection `c • diag(-1, 1)`, of determinant `-c ^ 2`, as an element of `SL₂(R)`
-when `-1 = c * c`. -/
+/-- The scaled reflection $`c \cdot \operatorname{diag}(-1, 1)`, of determinant $`-c^2`, as an
+element of $`\operatorname{SL}_2(R)` when $`-1 = c \cdot c`. -/
 private def scaledReflection {c : R} (hc : -1 = c * c) : SL(2, R) :=
   .mk (c • !![-1, 0; 0, 1]) (by simp [det_fin_two, ← hc])
 
-/-- The underlying matrix of `scaledReflection hc` is `c • diag(-1, 1)`. -/
+/-- The underlying matrix of {lean}`scaledReflection hc` is $`c \cdot \operatorname{diag}(-1, 1)`.
+-/
 private theorem coe_scaledReflection {c : R} (hc : -1 = c * c) :
     (scaledReflection hc : Matrix (Fin 2) (Fin 2) R) = c • !![-1, 0; 0, 1] :=
   rfl
 
-/-- **Conjugation by `diag(-1, 1)` is inner on `SL₂(R)` exactly when `-1` is a square in `R`.** -/
+/-- *Conjugation by $`\operatorname{diag}(-1, 1)` is inner on $`\operatorname{SL}_2(R)` exactly when
+$`-1` is a square in {lean}`R`.* -/
 theorem outerAut_mk_conjJMulAut_eq_one_iff :
     ((conjJMulAut : MulAut (SL(2, R))) : TauCeti.OuterAut (SL(2, R))) = 1 ↔
       IsSquare (-1 : R) := by
@@ -107,8 +116,9 @@ theorem outerAut_mk_conjJMulAut_eq_one_iff :
     have hS : (scaledReflection hc : Matrix (Fin 2) (Fin 2) R) = c • D := coe_scaledReflection hc
     simp [hconj, hS, Matrix.mul_assoc, hD, -coe_conjJ]
 
-/-- The outer class of conjugation by `diag(-1, 1)` has order two in `OuterAut SL₂(R)` exactly
-when `-1` is not a square in `R`. -/
+/-- The outer class of conjugation by $`\operatorname{diag}(-1, 1)` has order two in
+$`\operatorname{OuterAut}(\operatorname{SL}_2(R))` exactly when $`-1` is not a square in {lean}`R`.
+-/
 theorem orderOf_outerAut_mk_conjJMulAut_eq_two_iff :
     orderOf ((conjJMulAut : MulAut (SL(2, R))) : TauCeti.OuterAut (SL(2, R))) = 2 ↔
       ¬IsSquare (-1 : R) := by
@@ -120,14 +130,16 @@ section LinearOrder
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Conjugation by `diag(-1, 1)` is an outer automorphism of `SL₂(R)`** over a linearly ordered
-ring, such as `ℤ`, since `-1` is not a square there. -/
+/-- *Conjugation by $`\operatorname{diag}(-1, 1)` is an outer automorphism of
+$`\operatorname{SL}_2(R)`* over a linearly ordered ring, such as $`\mathbb{Z}`, since $`-1` is not a
+square there. -/
 theorem outerAut_mk_conjJMulAut_ne_one :
     ((conjJMulAut : MulAut (SL(2, R))) : TauCeti.OuterAut (SL(2, R))) ≠ 1 :=
   outerAut_mk_conjJMulAut_eq_one_iff.not.mpr TauCeti.not_isSquare_neg_one
 
-/-- Over a linearly ordered ring, such as `ℤ`, the outer class of conjugation by `diag(-1, 1)` has
-order two in `OuterAut SL₂(R)`. -/
+/-- Over a linearly ordered ring, such as $`\mathbb{Z}`, the outer class of conjugation by
+$`\operatorname{diag}(-1, 1)` has order two in $`\operatorname{OuterAut}(\operatorname{SL}_2(R))`.
+-/
 theorem orderOf_outerAut_mk_conjJMulAut :
     orderOf ((conjJMulAut : MulAut (SL(2, R))) : TauCeti.OuterAut (SL(2, R))) = 2 :=
   orderOf_outerAut_mk_conjJMulAut_eq_two_iff.mpr TauCeti.not_isSquare_neg_one

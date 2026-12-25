@@ -7,62 +7,75 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal compact subgroups of the real and complex special linear groups
 
-For `𝕜 = ℝ` or `ℂ` and a finite index type `ι`, the unitary matrices of determinant one form a
-compact subgroup of `SL ι 𝕜`: the preimage `(unitarySubgroup (GL ι 𝕜)).comap toGL` of the unitary
-subgroup of `GL ι 𝕜` under the inclusion `toGL : SL ι 𝕜 →* GL ι 𝕜`. Over `ℝ` it is the special
-orthogonal group `SO(n)`, and over `ℂ` the special unitary group `SU(n)`. It is the largest compact
-subgroup of `SL ι 𝕜` up to conjugacy:
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and a finite index type $`\iota`, the unitary
+matrices of determinant one form a compact subgroup of $`\operatorname{SL} \iota \mathbb{k}`: the
+preimage
+$`\operatorname{toGL}^{-1}(\operatorname{unitarySubgroup}(\operatorname{GL} \iota \mathbb{k}))` of
+the unitary subgroup of $`\operatorname{GL} \iota \mathbb{k}` under the inclusion homomorphism
+{name (full := Matrix.SpecialLinearGroup.toGL)}`toGL` from $`\operatorname{SL} \iota \mathbb{k}`
+to $`\operatorname{GL} \iota \mathbb{k}`. Over $`\mathbb{R}` it is the special orthogonal group
+$`\operatorname{SO}(n)`, and over $`\mathbb{C}` the special unitary group $`\operatorname{SU}(n)`.
+It is the largest compact subgroup of $`\operatorname{SL} \iota \mathbb{k}` up to conjugacy:
 
-* **maximality**: a compact subgroup of `SL ι 𝕜` containing it is equal to it;
-* **conjugacy**: every compact subgroup of `SL ι 𝕜` is conjugate into it by an element of
-  `SL ι 𝕜`.
+* *maximality*: a compact subgroup of $`\operatorname{SL} \iota \mathbb{k}` containing it is equal
+  to it;
+* *conjugacy*: every compact subgroup of $`\operatorname{SL} \iota \mathbb{k}` is conjugate into it
+  by an element of $`\operatorname{SL} \iota \mathbb{k}`.
 
-Together these say that the maximal compact subgroups of `SL ι 𝕜` are exactly the
-`SL ι 𝕜`-conjugates of the determinant-one unitary matrices. In particular `SU(n)` is a maximal
-compact subgroup of its complexification `SL(n, ℂ)`, and `SO(n)` is the maximal compact subgroup of
-`SL(n, ℝ)` occurring in its Cartan, Iwasawa and `KAK` decompositions.
+Together these say that the maximal compact subgroups of $`\operatorname{SL} \iota \mathbb{k}` are
+exactly the $`\operatorname{SL} \iota \mathbb{k}`-conjugates of the determinant-one unitary
+matrices. In particular $`\operatorname{SU}(n)` is a maximal compact subgroup of its
+complexification $`\operatorname{SL}(n, \mathbb{C})`, and $`\operatorname{SO}(n)` is the maximal
+compact subgroup of $`\operatorname{SL}(n, \mathbb{R})` occurring in its Cartan, Iwasawa and $`KAK`
+decompositions.
 
-Both statements are deduced from their counterparts for `GL ι 𝕜` in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact`.
+Both statements are deduced from their counterparts for $`\operatorname{GL} \iota \mathbb{k}` in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact`.
 
-For maximality, the unitary factor `V` of the polar decomposition `g = P V` of a matrix of
+For maximality, the unitary factor $`V` of the polar decomposition $`g = P V` of a matrix of
 determinant one again has determinant one
-(`Matrix.GeneralLinearGroup.det_polarUnitary_of_det_eq_one`). So a compact subgroup of `SL ι 𝕜`
-containing the determinant-one unitary matrices contains `V` along with `g`, and the polar-factor
-argument `Matrix.GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem` shows
-that `g` is unitary.
+({name}`Matrix.GeneralLinearGroup.det_polarUnitary_of_det_eq_one`). So a compact subgroup of
+$`\operatorname{SL} \iota \mathbb{k}` containing the determinant-one unitary matrices contains $`V`
+along with $`g`, and the polar-factor argument
+{name}`Matrix.GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem` shows that
+$`g` is unitary.
 
-For conjugacy, Weyl's unitarian trick provides `h : GL ι 𝕜` conjugating a compact subgroup of
-`SL ι 𝕜` into the unitary matrices
-(`Matrix.GeneralLinearGroup.exists_conj_smul_le_unitarySubgroup`), but `h` need not have
-determinant one. Write `h = c V g` with `c` a scalar, `V` unitary and `g` of determinant one
-(`Matrix.GeneralLinearGroup.exists_scalar_mul_mul_toGL_eq`: for `V` the unitary factor of the polar
-decomposition of `h`, the determinant of `V⁻¹ h` is the positive real number `‖det h‖`). Conjugation
-by the central scalar `c` is trivial and conjugation by `V` preserves unitarity, so `g` already
-conjugates the subgroup into the unitary matrices.
+For conjugacy, Weyl's unitarian trick provides $`h : \operatorname{GL} \iota \mathbb{k}` conjugating
+a compact subgroup of $`\operatorname{SL} \iota \mathbb{k}` into the unitary matrices
+({name}`Matrix.GeneralLinearGroup.exists_conj_smul_le_unitarySubgroup`), but $`h` need not have
+determinant one. Write $`h = c V g` with $`c` a scalar, $`V` unitary and $`g` of determinant one
+({name}`Matrix.GeneralLinearGroup.exists_scalar_mul_mul_toGL_eq`: for $`V` the unitary factor of the
+polar decomposition of $`h`, the determinant of $`V^{-1} h` is the positive real number
+$`\|\det h\|`). Conjugation by the central scalar $`c` is trivial and conjugation by $`V` preserves
+unitarity, so $`g` already conjugates the subgroup into the unitary matrices.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.isCompact_comap_unitarySubgroup`: the determinant-one unitary matrices
-  form a compact subgroup of `SL ι 𝕜`.
-* `Matrix.SpecialLinearGroup.eq_comap_unitarySubgroup_of_isCompact_of_le`: a compact subgroup of
-  `SL ι 𝕜` containing every determinant-one unitary matrix consists of determinant-one unitary
+* {forward}`Matrix.SpecialLinearGroup.isCompact_comap_unitarySubgroup`: the determinant-one unitary
+  matrices form a compact subgroup of $`\operatorname{SL} \iota \mathbb{k}`.
+* {forward}`Matrix.SpecialLinearGroup.eq_comap_unitarySubgroup_of_isCompact_of_le`: a compact
+  subgroup of $`\operatorname{SL} \iota \mathbb{k}` containing every determinant-one unitary matrix
+  consists of determinant-one unitary matrices.
+* {forward}`Matrix.SpecialLinearGroup.maximal_isCompact_comap_unitarySubgroup`: the determinant-one
+  unitary matrices form a maximal compact subgroup of $`\operatorname{SL} \iota \mathbb{k}`.
+* {forward}`Matrix.SpecialLinearGroup.exists_conj_smul_le_comap_unitarySubgroup`: every compact
+  subgroup of $`\operatorname{SL} \iota \mathbb{k}` is conjugate, by an element of
+  $`\operatorname{SL} \iota \mathbb{k}`, into the determinant-one unitary matrices.
+* {forward}`Matrix.SpecialLinearGroup.maximal_isCompact_iff`: the maximal compact subgroups of
+  $`\operatorname{SL} \iota \mathbb{k}` are exactly the conjugates of the determinant-one unitary
   matrices.
-* `Matrix.SpecialLinearGroup.maximal_isCompact_comap_unitarySubgroup`: the determinant-one unitary
-  matrices form a maximal compact subgroup of `SL ι 𝕜`.
-* `Matrix.SpecialLinearGroup.exists_conj_smul_le_comap_unitarySubgroup`: every compact subgroup of
-  `SL ι 𝕜` is conjugate, by an element of `SL ι 𝕜`, into the determinant-one unitary matrices.
-* `Matrix.SpecialLinearGroup.maximal_isCompact_iff`: the maximal compact subgroups of `SL ι 𝕜`
-  are exactly the conjugates of the determinant-one unitary matrices.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Chapter VI.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Section 2.5.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Chapter VI.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Section 2.5.
 -/
 
 public section
@@ -74,17 +87,18 @@ variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 namespace Matrix.SpecialLinearGroup
 
-/-- **The determinant-one unitary matrices form a compact subgroup of `SL ι 𝕜`**, over `ℝ` or
-`ℂ`: the inclusion of `SL ι 𝕜` in `GL ι 𝕜` is a closed embedding and the unitary subgroup of
-`GL ι 𝕜` is compact. -/
+/-- *The determinant-one unitary matrices form a compact subgroup of
+$`\operatorname{SL} \iota \mathbb{k}`*, over $`\mathbb{R}` or $`\mathbb{C}`: the inclusion of
+$`\operatorname{SL} \iota \mathbb{k}` in {lean}`GL ι 𝕜` is a closed embedding and the unitary
+subgroup of {lean}`GL ι 𝕜` is compact. -/
 theorem isCompact_comap_unitarySubgroup :
     IsCompact (((unitarySubgroup (GL ι 𝕜)).comap toGL : Subgroup (SpecialLinearGroup ι 𝕜)) :
       Set (SpecialLinearGroup ι 𝕜)) :=
   isClosedEmbedding_toGL.isCompact_preimage GeneralLinearGroup.isCompact_unitarySubgroup
 
-/-- **The determinant-one unitary matrices form a maximal compact subgroup of `SL ι 𝕜`**, in the
-elementwise form: an element of a compact subgroup containing every determinant-one unitary matrix
-is unitary. -/
+/-- *The determinant-one unitary matrices form a maximal compact subgroup of
+$`\operatorname{SL} \iota \mathbb{k}`*, in the elementwise form: an element of a compact subgroup
+containing every determinant-one unitary matrix is unitary. -/
 theorem mem_comap_unitarySubgroup_of_isCompact_of_le {K : Subgroup (SpecialLinearGroup ι 𝕜)}
     (hK : IsCompact (K : Set (SpecialLinearGroup ι 𝕜)))
     (hUK : (unitarySubgroup (GL ι 𝕜)).comap toGL ≤ K) {g : SpecialLinearGroup ι 𝕜}
@@ -98,18 +112,20 @@ theorem mem_comap_unitarySubgroup_of_isCompact_of_le {K : Subgroup (SpecialLinea
   exact GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem
     (Subgroup.isCompact_map hK _ continuous_toGL) ⟨g, hg, rfl⟩ ⟨V, hVK, hV⟩
 
-/-- **The determinant-one unitary matrices form a maximal compact subgroup of `SL ι 𝕜`.** A compact
-subgroup containing every determinant-one unitary matrix is the subgroup of determinant-one
-unitary matrices. Over `ℝ` this is the special orthogonal group `SO(n)`, and over `ℂ` the special
-unitary group `SU(n)`. -/
+/-- *The determinant-one unitary matrices form a maximal compact subgroup of
+$`\operatorname{SL} \iota \mathbb{k}`.* A compact subgroup containing every determinant-one unitary
+matrix is the subgroup of determinant-one unitary matrices. Over $`\mathbb{R}` this is the special
+orthogonal group $`\operatorname{SO}(n)`, and over $`\mathbb{C}` the special unitary group
+$`\operatorname{SU}(n)`. -/
 theorem eq_comap_unitarySubgroup_of_isCompact_of_le {K : Subgroup (SpecialLinearGroup ι 𝕜)}
     (hK : IsCompact (K : Set (SpecialLinearGroup ι 𝕜)))
     (hUK : (unitarySubgroup (GL ι 𝕜)).comap toGL ≤ K) :
     K = (unitarySubgroup (GL ι 𝕜)).comap toGL :=
   le_antisymm (fun _ hg ↦ mem_comap_unitarySubgroup_of_isCompact_of_le hK hUK hg) hUK
 
-/-- **The determinant-one unitary matrices form a maximal compact subgroup of `SL ι 𝕜`**, stated in
-the lattice of subgroups of `SL ι 𝕜`. -/
+/-- *The determinant-one unitary matrices form a maximal compact subgroup of
+$`\operatorname{SL} \iota \mathbb{k}`*, stated in the lattice of subgroups of
+$`\operatorname{SL} \iota \mathbb{k}`. -/
 theorem maximal_isCompact_comap_unitarySubgroup :
     Maximal (fun H : Subgroup (SpecialLinearGroup ι 𝕜) ↦
         IsCompact (H : Set (SpecialLinearGroup ι 𝕜)))
@@ -117,8 +133,10 @@ theorem maximal_isCompact_comap_unitarySubgroup :
   ⟨isCompact_comap_unitarySubgroup, fun _ hK hUK ↦
     (eq_comap_unitarySubgroup_of_isCompact_of_le hK hUK).le⟩
 
-/-- **Every compact subgroup of `SL ι 𝕜` is conjugate into the determinant-one unitary matrices**
-by an element of `SL ι 𝕜`. Over `ℝ` the target is `SO(n)`, and over `ℂ` it is `SU(n)`. -/
+/-- *Every compact subgroup of $`\operatorname{SL} \iota \mathbb{k}` is conjugate into the
+determinant-one unitary matrices* by an element of $`\operatorname{SL} \iota \mathbb{k}`. Over
+$`\mathbb{R}` the target is $`\operatorname{SO}(n)`, and over $`\mathbb{C}` it is
+$`\operatorname{SU}(n)`. -/
 theorem exists_conj_smul_le_comap_unitarySubgroup {K : Subgroup (SpecialLinearGroup ι 𝕜)}
     (hK : IsCompact (K : Set (SpecialLinearGroup ι 𝕜))) :
     ∃ g : SpecialLinearGroup ι 𝕜,
@@ -142,9 +160,10 @@ theorem exists_conj_smul_le_comap_unitarySubgroup {K : Subgroup (SpecialLinearGr
     ← Subgroup.mul_mem_cancel_left _ hV, ← Subgroup.mul_mem_cancel_right _ (inv_mem hV), hconj]
   exact hhk
 
-/-- **The maximal compact subgroups of `SL ι 𝕜` are the conjugates of the determinant-one unitary
-matrices.** Over `ℝ` these are the conjugates of the special orthogonal group `SO(n)`, and over `ℂ`
-of the special unitary group `SU(n)`. -/
+/-- *The maximal compact subgroups of $`\operatorname{SL} \iota \mathbb{k}` are the conjugates of
+the determinant-one unitary matrices.* Over $`\mathbb{R}` these are the conjugates of the special
+orthogonal group $`\operatorname{SO}(n)`, and over $`\mathbb{C}` of the special unitary group
+$`\operatorname{SU}(n)`. -/
 theorem maximal_isCompact_iff {K : Subgroup (SpecialLinearGroup ι 𝕜)} :
     Maximal (fun H : Subgroup (SpecialLinearGroup ι 𝕜) ↦
         IsCompact (H : Set (SpecialLinearGroup ι 𝕜))) K ↔

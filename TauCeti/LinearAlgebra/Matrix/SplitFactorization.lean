@@ -9,16 +9,21 @@ public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import TauCeti.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso true
+
 /-!
 # Split rank factorizations
 
 An invertible maximal minor gives a split rank factorization. Split factorizations of the
-differentials give an idempotent cutting out homology, compatibly with extension of scalars.
-Adapted from `WeilConjectures/LinearAlgebra/Matrix/SplitFactorization.lean` in
+differentials give an idempotent cutting out homology, compatibly with extension of scalars. Adapted
+from [WeilConjectures/LinearAlgebra/Matrix/SplitFactorization.lean][SplitFactorization] in
 [WeilConjectures](https://github.com/formal-arithmetic-geometry/weil-conjectures), revision
-`a762b776d63676e8be90bf4f609614ad067333a9` (original formalization by Claude),
-via the Jacobian formalization by Axel Delaval, Jie Xu and Shitan Xu.
-Original source notice: Copyright (c) 2026 Claude. All rights reserved.
+[a762b776d63676e8be90bf4f609614ad067333a9][weilconjectures-a762b77] (original formalization by
+Claude), via the Jacobian formalization by Axel Delaval, Jie Xu and Shitan Xu. Original source
+notice: Copyright (c) 2026 Claude. All rights reserved.
+
+[SplitFactorization]: https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/a762b776d63676e8be90bf4f609614ad067333a9/WeilConjectures/LinearAlgebra/Matrix/SplitFactorization.lean
+[weilconjectures-a762b77]: https://github.com/formal-arithmetic-geometry/weil-conjectures/tree/a762b776d63676e8be90bf4f609614ad067333a9
 -/
 
 public section
@@ -39,9 +44,10 @@ structure IsSplitFactorization {S : Type*} [Semiring S] {a b r : Type*}
   left_inv : L' * L = 1
   right_inv : M * M' = 1
 
-/-- **Split rank factorisation.** Let `A` be a matrix over a commutative ring with an invertible
-`ρ × ρ` minor `B` (rows `e₁`, columns `e₂`) and all of whose `(ρ + 1) × (ρ + 1)` minors vanish.
-Then there are factors `A = L * M` with `L' * L = 1` and `M * M' = 1`. -/
+/-- *Split rank factorisation.* Let {lean}`A` be a matrix over a commutative ring with an invertible
+$`\rho \times \rho` minor $`B` (rows {lean}`e₁`, columns {lean}`e₂`) and all of whose
+$`(\rho + 1) \times (\rho + 1)` minors vanish. Then there are factors $`A = L \cdot M` with
+$`L' \cdot L = 1` and $`M \cdot M' = 1`. -/
 theorem exists_mul_eq_of_isUnit_det_submatrix (A : Matrix m n R) {ρ : ℕ} (e₁ : Fin ρ → m)
     (e₂ : Fin ρ → n) (hB : IsUnit (A.submatrix e₁ e₂).det)
     (hA : ∀ (f₁ : Fin (ρ + 1) ↪ m) (f₂ : Fin (ρ + 1) ↪ n), (A.submatrix f₁ f₂).det = 0) :
@@ -89,7 +95,7 @@ theorem exists_mul_eq_of_isUnit_det_submatrix (A : Matrix m n R) {ρ : ℕ} (e�
 
 end MaximalMinor
 
-/-! ### Splitting the middle term of a complex of free modules -/
+/-! ## Splitting the middle term of a complex of free modules -/
 
 section SplitSemiring
 
@@ -99,8 +105,8 @@ variable {R : Type*} [Semiring R] {a b c ρ₁ ρ₂ : Type*} [Fintype a] [Finty
   {L₁ : Matrix b ρ₁ R} {M₁ : Matrix ρ₁ a R} {L₁' : Matrix ρ₁ b R} {M₁' : Matrix a ρ₁ R}
   {L₂ : Matrix c ρ₂ R} {M₂ : Matrix ρ₂ b R} {L₂' : Matrix ρ₂ c R} {M₂' : Matrix b ρ₂ R}
 
-/-- With split factorisations `A₁ = L₁ M₁` and `A₂ = L₂ M₂` of two composable matrices with
-`A₂ A₁ = 0`, also `M₂ L₁ = 0`. -/
+/-- With split factorisations $`A_1 = L_1 M_1` and $`A_2 = L_2 M_2` of two composable matrices with
+$`A_2 A_1 = 0`, also $`M_2 L_1 = 0`. -/
 lemma mul_eq_zero_of_isSplitFactorization (h : A₂ * A₁ = 0)
     (h₁ : IsSplitFactorization A₁ L₁ M₁ L₁' M₁')
     (h₂ : IsSplitFactorization A₂ L₂ M₂ L₂' M₂') : M₂ * L₁ = 0 := by
@@ -123,7 +129,7 @@ section Projector
 variable [Fintype b] [Fintype ρ₁] [Fintype ρ₂] [DecidableEq b]
   (L₁ : Matrix b ρ₁ R) (L₁' : Matrix ρ₁ b R) (M₂ : Matrix ρ₂ b R) (M₂' : Matrix b ρ₂ R)
 
-/-- The idempotent `(1 - L₁ L₁') (1 - M₂' M₂)` cutting out the cohomology of a complex of free
+/-- The idempotent $`(1 - L_1 L_1') (1 - M_2' M_2)` cutting out the cohomology of a complex of free
 modules in the middle degree, given split factorisations of the two differentials. -/
 def splitIdempotent : Matrix b b R := (1 - L₁ * L₁') * (1 - M₂' * M₂)
 
@@ -265,7 +271,8 @@ section SemiringRank
 variable {S K : Type*} [Semiring S] [CommSemiring K] [StrongRankCondition K] (ψ : S →+* K)
   {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
 
-/-- The rank at `ψ` of a matrix with a split rank factorisation through `ρ` is `|ρ|`. -/
+/-- The rank at {lean}`ψ` of a matrix with a split rank factorisation through {lean}`ρ` is
+$`|\rho|`. -/
 lemma rank_map_eq_of_isSplitFactorization {ρ : Type*} [Fintype ρ] [DecidableEq ρ]
     {B : Matrix ι₂ ι₁ S}
     {L : Matrix ι₂ ρ S} {M : Matrix ρ ι₁ S} {L' : Matrix ρ ι₂ S} {M' : Matrix ι₁ ρ S}
@@ -288,10 +295,10 @@ section RingRank
 variable {S K : Type*} [Ring S] [Field K] (ψ : S →+* K)
   {ι₀ ι₁ ι₂ : Type*} [Fintype ι₀] [Fintype ι₁] [Fintype ι₂]
 
-/-- **Ranks at a point of an exact complex.** Let `B * A = 0`, where `B = L M` has a split rank
-factorisation, and suppose that the complex is exact at `S^{ι₁}`: every square matrix `X` with
-`B X = 0` is of the form `A V`. Then for every ring homomorphism `ψ` to a field, the ranks of `A`
-and `B` at `ψ` add up to `|ι₁|`. -/
+/-- *Ranks at a point of an exact complex.* Let $`B \cdot A = 0`, where {lean}`B = L * M` has a
+split rank factorisation, and suppose that the complex is exact at $`S^{\iota_1}`: every square
+matrix $`X` with $`B X = 0` is of the form $`A V`. Then for every ring homomorphism {lean}`ψ` to a
+field, the ranks of {lean}`A` and {lean}`B` at {lean}`ψ` add up to $`|\iota_1|`. -/
 theorem rank_map_add_rank_map_eq_of_exact (A : Matrix ι₁ ι₀ S) (B : Matrix ι₂ ι₁ S)
     (hBA : B * A = 0) {ρ : Type*} [Fintype ρ] [DecidableEq ρ] {L : Matrix ι₂ ρ S}
     {M : Matrix ρ ι₁ S} {L' : Matrix ρ ι₂ S} {M' : Matrix ι₁ ρ S}

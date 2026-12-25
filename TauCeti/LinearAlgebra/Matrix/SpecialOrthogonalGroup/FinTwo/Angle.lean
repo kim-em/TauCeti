@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.RealRotation
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle of a plane rotation
 
-The first column of a matrix in `SO(2)` determines its counterclockwise rotation angle
-`Matrix.SpecialOrthogonalGroup.rotAngle` modulo `2π`. Its principal representative
-reconstructs the matrix via `Matrix.SpecialOrthogonalGroup.planeRotation`. Composition of
+The first column of a matrix in $`\operatorname{SO}(2)` determines its counterclockwise rotation
+angle {forward}`Matrix.SpecialOrthogonalGroup.rotAngle` modulo $`2\pi`. Its principal representative
+reconstructs the matrix via {name}`Matrix.SpecialOrthogonalGroup.planeRotation`. Composition of
 rotations therefore acts by addition on angular coordinates.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.1, p. 165. For a prior formalization see B. Braams, *lean-SFVK*,
-`SFVK/MotionGroups/Polar.lean`.
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
+§4.1.1, p. 165. For a prior formalization see B. Braams, _lean-SFVK_,
+[SFVK/MotionGroups/Polar.lean](https://github.com/bjbraams/lean-SFVK/blob/0358f705f78736169bb63c9bc78c7e6ec5c72faf/SFVK/MotionGroups/Polar.lean).
 -/
 
 public section
 
 namespace Matrix.SpecialOrthogonalGroup
 
-/-- The counterclockwise angle of a plane rotation, modulo `2π`. -/
+/-- The counterclockwise angle of a plane rotation, modulo $`2\pi`. -/
 noncomputable def rotAngle (k : specialOrthogonalGroup (Fin 2) ℝ) : Real.Angle :=
   (Complex.arg ⟨k.val 0 0, k.val 1 0⟩ : Real.Angle)
 
@@ -35,7 +38,7 @@ theorem rotAngle_def (k : specialOrthogonalGroup (Fin 2) ℝ) :
     rotAngle k = (Complex.arg ⟨k.val 0 0, k.val 1 0⟩ : Real.Angle) :=
   (rfl)
 
-/-- Reading the angle of a rotation recovers its parameter modulo `2π`. -/
+/-- Reading the angle of a rotation recovers its parameter modulo $`2\pi`. -/
 @[simp]
 theorem rotAngle_planeRotation (θ : ℝ) : rotAngle (planeRotation θ) = θ := by
   simpa [rotAngle_def, coe_planeRotation, Complex.mk_eq_add_mul_I] using
@@ -59,7 +62,7 @@ theorem planeRotation_toReal_rotAngle (k : specialOrthogonalGroup (Fin 2) ℝ) :
 theorem planeRotation_surjective : Function.Surjective planeRotation :=
   fun k ↦ ⟨(rotAngle k).toReal, planeRotation_toReal_rotAngle k⟩
 
-/-- The angle modulo `2π` determines a plane rotation uniquely. -/
+/-- The angle modulo $`2\pi` determines a plane rotation uniquely. -/
 theorem rotAngle_injective : Function.Injective rotAngle :=
   Function.LeftInverse.injective (g := fun θ : Real.Angle ↦ planeRotation θ.toReal)
     planeRotation_toReal_rotAngle
@@ -70,7 +73,7 @@ theorem rotAngle_inj {k l : specialOrthogonalGroup (Fin 2) ℝ} :
     rotAngle k = rotAngle l ↔ k = l :=
   rotAngle_injective.eq_iff
 
-/-- Two real parameters give the same rotation exactly when they agree modulo `2π`. -/
+/-- Two real parameters give the same rotation exactly when they agree modulo $`2\pi`. -/
 theorem planeRotation_eq_planeRotation_iff {θ φ : ℝ} :
     planeRotation θ = planeRotation φ ↔ (θ : Real.Angle) = φ := by
   rw [← rotAngle_inj, rotAngle_planeRotation, rotAngle_planeRotation]
@@ -89,7 +92,7 @@ theorem sin_rotAngle (k : specialOrthogonalGroup (Fin 2) ℝ) :
   obtain ⟨θ, rfl⟩ := planeRotation_surjective k
   simp
 
-/-- The angle varies continuously with the rotation when read modulo `2π`. -/
+/-- The angle varies continuously with the rotation when read modulo $`2\pi`. -/
 @[fun_prop]
 theorem continuous_rotAngle : Continuous rotAngle := by
   let z : specialOrthogonalGroup (Fin 2) ℝ → ℂ := fun k ↦ ⟨k.val 0 0, k.val 1 0⟩
@@ -105,7 +108,7 @@ theorem continuous_rotAngle : Continuous rotAngle := by
   rw [funext rotAngle_def]
   exact (Complex.continuousAt_arg_coe_angle hne).comp hz.continuousAt
 
-/-- The angle of a product is the sum of the angles modulo `2π`. -/
+/-- The angle of a product is the sum of the angles modulo $`2\pi`. -/
 @[simp]
 theorem rotAngle_mul (k l : specialOrthogonalGroup (Fin 2) ℝ) :
     rotAngle (k * l) = rotAngle k + rotAngle l := by
@@ -135,7 +138,7 @@ noncomputable def rotAngleHom :
   map_one' := congrArg Multiplicative.ofAdd rotAngle_one
   map_mul' k l := congrArg Multiplicative.ofAdd (rotAngle_mul k l)
 
-/-- The underlying angle of the circle homomorphism, viewed in `Real.Angle`. -/
+/-- The underlying angle of the circle homomorphism, viewed in {name}`Real.Angle`. -/
 theorem rotAngleHom_apply (k : specialOrthogonalGroup (Fin 2) ℝ) :
     (rotAngleHom k).toAdd = rotAngle k := (rfl)
 

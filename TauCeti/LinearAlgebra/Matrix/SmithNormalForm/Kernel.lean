@@ -10,22 +10,25 @@ public import Mathlib.LinearAlgebra.FixedSubmodule
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Algebra.Module.Submodule.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel coordinates from a diagonalization
 
-A specified diagonalization `L * M * Q = diagonal d` gives kernel coordinates after
-any change of coefficient rings. Zero entries of the original diagonal give free
-coordinates; each remaining entry gives its annihilator in the new ring. In
-particular, a nonzero integral entry may contribute new kernel vectors after reduction.
+A specified diagonalization $`L \cdot M \cdot Q = \operatorname{diagonal}(d)` gives kernel
+coordinates after any change of coefficient rings. Zero entries of the original diagonal give free
+coordinates; each remaining entry gives its annihilator in the new ring. In particular, a nonzero
+integral entry may contribute new kernel vectors after reduction.
 
-The transformations are retained explicitly: coordinates are read using `Q⁻¹`, and
-vectors are reconstructed using `Q`. No flatness or injectivity of the coefficient
-map is needed. Applying this to `M = γ - 1` computes fixed vectors of a lattice action.
-The diagonal step, `RingHom.diagonalKerEquiv`, works over commutative semirings.
+The transformations are retained explicitly: coordinates are read using $`Q^{-1}`, and
+vectors are reconstructed using $`Q`. No flatness or injectivity of the coefficient
+map is needed. Applying this to $`M = \gamma - 1` computes fixed vectors of a lattice action.
+The diagonal step, {forward}`RingHom.diagonalKerEquiv`, works over commutative semirings.
 
-We use Mathlib's `Submodule.torsionBy`, its general linear group and restriction of
-linear equivalences to submodules. See Bourbaki, *Algebra*, Chapter VII, §4,
+We use Mathlib's {name}`Submodule.torsionBy`, its general linear group and restriction of
+linear equivalences to submodules. See Bourbaki, _Algebra_, Chapter VII, §4,
 for elementary divisors and diagonal presentations over principal ideal domains.
 -/
 
@@ -38,7 +41,7 @@ namespace RingHom
 variable {R A ι : Type*} [CommSemiring R] [CommSemiring A] [Fintype ι] [DecidableEq ι]
 
 /-- The specialized diagonal kernel has free coordinates at the original zero entries and
-annihilator coordinates at the original nonzero entries. No injectivity of `f` is required. -/
+annihilator coordinates at the original nonzero entries. No injectivity of {lean}`f` is required. -/
 noncomputable def diagonalKerEquiv (f : R →+* A) (d : ι → R) :
     LinearMap.ker (diagonal (f ∘ d)).mulVecLin ≃ₗ[A]
       ({i // d i = 0} → A) ×
@@ -138,7 +141,7 @@ theorem mulVec_eq_zero_iff_of_diagonalization (M : Matrix ι ι R)
 
 /-- Given a diagonalization, the kernel over a new coefficient ring is the product of
 free coordinates at the original zero entries and annihilators at the other entries.
-The partition is made before applying `f`, so entries killed by `f` are retained. -/
+The partition is made before applying {lean}`f`, so entries killed by {lean}`f` are retained. -/
 noncomputable def kerEquivProdTorsionOfDiagonalization (M : Matrix ι ι R)
     (L Q : GeneralLinearGroup ι R) (d : ι → R)
     (h : (L : Matrix ι ι R) * M * (Q : Matrix ι ι R) = diagonal d)
@@ -210,7 +213,7 @@ theorem kerEquivProdTorsionOfDiagonalization_symm_apply
     LinearEquiv.coe_ofEq_apply, toLinearEquiv_basisFun_apply]
   rw [funext (f.diagonalKerEquiv_symm_apply d z)]
 
-/-- Fixed vectors after specialization, computed from a diagonalization of `γ - 1`.
+/-- Fixed vectors after specialization, computed from a diagonalization of $`\gamma - 1`.
 The nonzero diagonal factors retain all torsion in the coefficient ring. -/
 noncomputable def fixedEquivOfDiagonalization (γ : Matrix ι ι R)
     (U V : GeneralLinearGroup ι R) (d : ι → R)

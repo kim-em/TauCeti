@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive scalar multiples of positive (semi)definite matrices
 
-Mathlib's `Matrix.PosSemidef.smul` and `Matrix.PosDef.smul` show that a nonnegative, respectively
-positive, scalar multiple of a positive semidefinite, respectively positive definite, matrix keeps
-that property. Over `ℝ` or `ℂ` a positive scalar can be cancelled again, so both become iffs.
+Mathlib's {name}`Matrix.PosSemidef.smul` and {name}`Matrix.PosDef.smul` show that a nonnegative,
+respectively positive, scalar multiple of a positive semidefinite, respectively positive definite,
+matrix keeps that property. Over $`\mathbb{R}` or $`\mathbb{C}` a positive scalar can be cancelled
+again, so both become iffs.
 
 ## Main results
 
-* `Matrix.posSemidef_smul_iff_of_pos`, `Matrix.posDef_smul_iff_of_pos`: a positive scalar
-  multiple of a matrix is positive semidefinite, or positive definite, exactly when the matrix is.
+* {forward}`Matrix.posSemidef_smul_iff_of_pos`, {forward}`Matrix.posDef_smul_iff_of_pos`: a positive
+  scalar multiple of a matrix is positive semidefinite, or positive definite, exactly when the
+  matrix is.
 -/
 
 public section
@@ -29,13 +34,13 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] {A : Matrix ι ι 𝕜} {r : 𝕜}
 
-/-- Multiplying a matrix by a positive scalar `r` does not change whether it is positive
+/-- Multiplying a matrix by a positive scalar {lean}`r` does not change whether it is positive
 semidefinite. -/
 theorem posSemidef_smul_iff_of_pos (hr : 0 < r) : (r • A).PosSemidef ↔ A.PosSemidef := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.smul hr.le⟩
   simpa [smul_smul, inv_mul_cancel₀ hr.ne'] using h.smul (RCLike.inv_pos.mpr hr).le
 
-/-- Multiplying a matrix by a positive scalar `r` does not change whether it is positive
+/-- Multiplying a matrix by a positive scalar {lean}`r` does not change whether it is positive
 definite. -/
 theorem posDef_smul_iff_of_pos (hr : 0 < r) : (r • A).PosDef ↔ A.PosDef := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.smul hr⟩

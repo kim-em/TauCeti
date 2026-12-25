@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Order.OrderDual
 
+set_option doc.verso true
+
 /-!
 # Strict triangular parts inside blocks
 
@@ -21,7 +23,8 @@ public section
 
 namespace Matrix
 
-/-- The strict upper part for a ranking `o`, restricted to entries within the same block of `ε`. -/
+/-- The strict upper part for a ranking {lean}`o`, restricted to entries within the same block of
+{lean}`ε`. -/
 def blockStrictUpperPart {ι α β R : Type*} [Zero R] [LT α] [DecidableLT α]
     [DecidableEq β] (Z : Matrix ι ι R) (ε : ι → β) (o : ι → α) : Matrix ι ι R :=
   of fun i j ↦ if ε i = ε j ∧ o i < o j then Z i j else 0

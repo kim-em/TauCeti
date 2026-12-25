@@ -11,60 +11,79 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.Commute
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parabolic elements of `PSL(2, R)`
+# Parabolic elements of $`\operatorname{PSL}(2, R)`
 
-Mathlib classifies `2 × 2` matrices as parabolic, elliptic or hyperbolic
-(`Matrix.IsParabolic`, with the dot-notation synonym `Matrix.GeneralLinearGroup.IsParabolic`).
-Being parabolic is invariant under multiplication by a central scalar of square one, such as
-negation (`Matrix.isParabolic_neg_iff`), so it descends to the projective special linear group
-`PSL(2, R) = SL(2, R) ⧸ center`, which is `SL(2, R) ⧸ {±1}` over a ring without zero divisors.
-This is the notion of a parabolic Möbius transformation which does not depend on a choice of
-matrix representative.
+Mathlib classifies $`2 \times 2` matrices as parabolic, elliptic or hyperbolic
+({name}`Matrix.IsParabolic`, with the dot-notation synonym
+{name}`Matrix.GeneralLinearGroup.IsParabolic`). Being parabolic is invariant under multiplication by
+a central scalar of square one, such as negation ({name}`Matrix.isParabolic_neg_iff`), so it
+descends to the projective special linear group
+$`\operatorname{PSL}(2, R) = \operatorname{SL}(2, R) / \operatorname{center}`, which is
+$`\operatorname{SL}(2, R) / \{\pm 1\}` over a ring without zero divisors. This is the notion of a
+parabolic Möbius transformation which does not depend on a choice of matrix representative.
 
-The model parabolic elements are the translations `upperRightHom x`, the classes of the
-transvections `!![1, x; 0, 1]`, which act on the projective line by `z ↦ z + x`. Over a field
-of characteristic other than two every parabolic element of `PSL(2, K)` is conjugate to one of
-them; that classification, which runs through the action on the projective line, is in
-`TauCeti.Topology.Compactification.OnePoint.ProjectiveLine`.
+The model parabolic elements are the translations
+{forward}`Matrix.ProjectiveSpecialLinearGroup.upperRightHom` applied to $`x`, the classes of the
+transvections {forward_lean}`!![1, x; 0, 1]`, which act on the projective line by
+$`z \mapsto z + x`. Over a field of characteristic other than two every parabolic element of
+$`\operatorname{PSL}(2, K)` is conjugate to one of them; that classification, which runs through the
+action on the projective line, is in
+{module -checked}`TauCeti.Topology.Compactification.OnePoint.ProjectiveLine`.
 
 ## Main declarations
 
-* `Matrix.ProjectiveSpecialLinearGroup.mk_inv_mul_mul`: projection to `PSL(2, R)` preserves
-  conjugation, with the inverse on the left, and `mk_neg`: negating a matrix does not change its
-  class.
-* `Matrix.ProjectiveSpecialLinearGroup.mk_eq_mk_iff`: over a ring without zero divisors, two
-  matrices of `SL(2, R)` have the same class exactly when they agree up to sign.
-* `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`: an element of `PSL(2, R)` is parabolic when
-  it has a parabolic representative, and `isParabolic_mk_iff`: then every representative is.
-* `Matrix.ProjectiveSpecialLinearGroup.eq_one_or_isParabolic_of_trace_sq_eq_four`: a matrix of
-  `SL(2, R)` with `tr² = 4` has trivial or parabolic class.
-* `Matrix.ProjectiveSpecialLinearGroup.isParabolic_conj_iff`: parabolicity is invariant under
-  conjugation, `isParabolic_inv_iff`: under inversion, and `IsParabolic.pow`, `IsParabolic.zpow`,
-  `IsParabolic.orderOf_eq_zero`, `IsParabolic.not_isOfFinOrder`: under nonzero powers and infinite
-  order over characteristic-zero domains.
-* `Matrix.ProjectiveSpecialLinearGroup.upperRightHom`: the translations `x ↦ !![1, x; 0, 1]`, as
-  an injective additive character `R → PSL(2, R)`, parabolic exactly away from `x = 0`
-  (`isParabolic_upperRightHom_iff`); `mk_mul_upperRightHom_mul_inv`: conjugation by an
-  upper-triangular matrix rescales translations by the square of its top-left entry;
-  `mul_zpow_mul_inv_eq_upperRightHom`: a conjugate of a translation by `w` has its `n`-th power
-  conjugate to the translation by `n * w`.
-* `Matrix.ProjectiveSpecialLinearGroup.lowerLeftHom`: the lower transvections
-  `c ↦ !![1, 0; c, 1]`, as an additive character `R → PSL(2, R)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mk_inv_mul_mul`: projection to
+  $`\operatorname{PSL}(2, R)` preserves conjugation, with the inverse on the left, and
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.mk_neg)}`mk_neg`: negating a matrix does not
+  change its class.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mk_eq_mk_iff`: over a ring without zero divisors,
+  two matrices of $`\operatorname{SL}(2, R)` have the same class exactly when they agree up to sign.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.IsParabolic`: an element of
+  $`\operatorname{PSL}(2, R)` is parabolic when it has a parabolic representative, and
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.isParabolic_mk_iff)}`isParabolic_mk_iff`:
+  then every representative is.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.eq_one_or_isParabolic_of_trace_sq_eq_four`: a matrix
+  of $`\operatorname{SL}(2, R)` with $`tr^2 = 4` has trivial or parabolic class.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isParabolic_conj_iff`: parabolicity is invariant
+  under conjugation,
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.isParabolic_inv_iff)}`isParabolic_inv_iff`:
+  under inversion, and
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.IsParabolic.pow)}`IsParabolic.pow`,
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.IsParabolic.zpow)}`IsParabolic.zpow`,
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.IsParabolic.orderOf_eq_zero)}`IsParabolic.orderOf_eq_zero`,
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.IsParabolic.not_isOfFinOrder)}`IsParabolic.not_isOfFinOrder`:
+  under nonzero powers and infinite order over characteristic-zero domains.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.upperRightHom`: the translations
+  $`x \mapsto \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}`, as an injective additive character
+  $`R \to \operatorname{PSL}(2, R)`, parabolic exactly away from $`x = 0`
+  ({forward (full := Matrix.ProjectiveSpecialLinearGroup.isParabolic_upperRightHom_iff)}`isParabolic_upperRightHom_iff`);
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.mk_mul_upperRightHom_mul_inv)}`mk_mul_upperRightHom_mul_inv`:
+  conjugation by an upper-triangular matrix rescales translations by the square of its top-left
+  entry;
+  {forward (full := Matrix.ProjectiveSpecialLinearGroup.mul_zpow_mul_inv_eq_upperRightHom)}`mul_zpow_mul_inv_eq_upperRightHom`:
+  a conjugate of a translation by $`w` has its $`n`-th power conjugate to the translation by
+  $`n \cdot w`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.lowerLeftHom`: the lower transvections
+  $`c \mapsto \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}`, as an additive character
+  $`R \to \operatorname{PSL}(2, R)`.
 
-* `Matrix.ProjectiveSpecialLinearGroup.mk_eq_upperRightHom`: an upper-triangular matrix with
-  equal diagonal entries represents the translation by the product of its top-row entries.
-* `Matrix.ProjectiveSpecialLinearGroup.exists_eq_upperRightHom_of_commute`: an element commuting
-  with a nonzero translation is a translation, in any characteristic.
-* `Matrix.ProjectiveSpecialLinearGroup.trace_commutatorElement_sub_two_of_mk_eq_upperRightHom`:
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mk_eq_upperRightHom`: an upper-triangular matrix
+  with equal diagonal entries represents the translation by the product of its top-row entries.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.exists_eq_upperRightHom_of_commute`: an element
+  commuting with a nonzero translation is a translation, in any characteristic.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.trace_commutatorElement_sub_two_of_mk_eq_upperRightHom`:
   the commutator trace of a translation lift and another special linear matrix.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §4.3.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §2.1.
 -/
 
@@ -76,25 +95,26 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- Projection to `PSL(2, R)` preserves conjugation, with the inverse on the left. -/
+/-- Projection to $`\operatorname{PSL}(2, R)` preserves conjugation, with the inverse on the left.
+-/
 theorem mk_inv_mul_mul (S Y : SL(2, R)) :
     ((S⁻¹ * Y * S : SL(2, R)) : PSL(2, R)) = (S : PSL(2, R))⁻¹ * Y * S := by
   rw [QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv]
 
-/-- Negating a special linear matrix does not change its class in `PSL(2, R)`. -/
+/-- Negating a special linear matrix does not change its class in $`\operatorname{PSL}(2, R)`. -/
 @[simp]
 theorem mk_neg (A : SL(2, R)) : ((-A : SL(2, R)) : PSL(2, R)) = A := by
   rw [QuotientGroup.eq_iff_div_mem, ← neg_one_mul A, mul_div_cancel_right]
   exact Subgroup.mem_center_iff.mpr fun g ↦ by rw [neg_one_mul, mul_neg_one]
 
-/-- An element of `PSL(2, R)` is *parabolic* when it is the class of a parabolic matrix of
-`SL(2, R)`; then every representative is parabolic
-(`Matrix.ProjectiveSpecialLinearGroup.isParabolic_mk_iff`). -/
+/-- An element of $`\operatorname{PSL}(2, R)` is _parabolic_ when it is the class of a parabolic
+matrix of $`\operatorname{SL}(2, R)`; then every representative is parabolic
+({forward}`Matrix.ProjectiveSpecialLinearGroup.isParabolic_mk_iff`). -/
 def IsParabolic (g : PSL(2, R)) : Prop :=
   ∃ a : SL(2, R), (a : PSL(2, R)) = g ∧ (a : GL (Fin 2) R).IsParabolic
 
-/-- The class of a matrix of `SL(2, R)` is parabolic exactly when the matrix is: two
-representatives of a class differ by a central scalar whose square is `1`, which preserves
+/-- The class of a matrix of $`\operatorname{SL}(2, R)` is parabolic exactly when the matrix is: two
+representatives of a class differ by a central scalar whose square is $`1`, which preserves
 parabolicity. -/
 @[simp]
 theorem isParabolic_mk_iff (a : SL(2, R)) :
@@ -112,7 +132,7 @@ theorem isParabolic_mk_iff (a : SL(2, R)) :
   rw [GeneralLinearGroup.IsParabolic, SpecialLinearGroup.coe_GL_coe_matrix, hab]
   exact Matrix.isParabolic_smul_of_isUnit (IsUnit.of_mul_eq_one r (by rw [← sq, hr2])) hpar
 
-/-- Parabolicity is invariant under conjugation in `PSL(2, R)`. -/
+/-- Parabolicity is invariant under conjugation in $`\operatorname{PSL}(2, R)`. -/
 @[simp]
 theorem isParabolic_conj_iff (g h : PSL(2, R)) :
     IsParabolic (g * h * g⁻¹) ↔ IsParabolic h := by
@@ -122,13 +142,15 @@ theorem isParabolic_conj_iff (g h : PSL(2, R)) :
     isParabolic_mk_iff, isParabolic_mk_iff, map_mul, map_mul, map_inv,
     GeneralLinearGroup.isParabolic_conj_iff]
 
-/-- Parabolicity is invariant under conjugation in `PSL(2, R)`, with the inverse on the left. -/
+/-- Parabolicity is invariant under conjugation in $`\operatorname{PSL}(2, R)`, with the inverse on
+the left. -/
 @[simp]
 theorem isParabolic_conj_iff' (g h : PSL(2, R)) :
     IsParabolic (g⁻¹ * h * g) ↔ IsParabolic h := by
   simpa using isParabolic_conj_iff g⁻¹ h
 
-/-- The identity of `PSL(2, R)` is not parabolic: a parabolic matrix is not scalar. -/
+/-- The identity of $`\operatorname{PSL}(2, R)` is not parabolic: a parabolic matrix is not scalar.
+-/
 @[simp]
 theorem not_isParabolic_one : ¬ IsParabolic (1 : PSL(2, R)) := by
   rw [← QuotientGroup.mk_one, isParabolic_mk_iff, map_one]
@@ -138,8 +160,9 @@ theorem IsParabolic.ne_one {g : PSL(2, R)} (hg : IsParabolic g) : g ≠ 1 := by
   rintro rfl
   exact not_isParabolic_one hg
 
-/-- Parabolicity is invariant under inversion in `PSL(2, R)`: the inverse of a matrix of
-`SL(2, R)` is its adjugate, which has the same trace and is scalar exactly when the matrix is. -/
+/-- Parabolicity is invariant under inversion in $`\operatorname{PSL}(2, R)`: the inverse of a
+matrix of $`\operatorname{SL}(2, R)` is its adjugate, which has the same trace and is scalar exactly
+when the matrix is. -/
 @[simp]
 theorem isParabolic_inv_iff {g : PSL(2, R)} : IsParabolic g⁻¹ ↔ IsParabolic g := by
   induction g using QuotientGroup.induction_on with | H a => ?_
@@ -154,15 +177,15 @@ alias ⟨_, IsParabolic.inv⟩ := isParabolic_inv_iff
 
 variable [NoZeroDivisors R]
 
-/-- Two matrices of `SL(2, R)` have the same class in `PSL(2, R)` exactly when they are equal up
-to sign. -/
+/-- Two matrices of $`\operatorname{SL}(2, R)` have the same class in $`\operatorname{PSL}(2, R)`
+exactly when they are equal up to sign. -/
 theorem mk_eq_mk_iff {a b : SL(2, R)} : (a : PSL(2, R)) = b ↔ b = a ∨ b = -a := by
   rw [QuotientGroup.eq, SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one, inv_mul_eq_one,
     inv_mul_eq_iff_eq_mul, mul_neg_one, eq_comm (a := a)]
 
-/-- The class of a matrix of `SL(2, R)` with `tr² = 4` is the identity or parabolic: the
-discriminant `tr² - 4` vanishes, so the matrix is parabolic unless it is scalar, and a scalar
-matrix of determinant one is `±1`. -/
+/-- The class of a matrix of $`\operatorname{SL}(2, R)` with $`tr^2 = 4` is the identity or
+parabolic: the discriminant $`tr^2 - 4` vanishes, so the matrix is parabolic unless it is scalar,
+and a scalar matrix of determinant one is $`\pm1`. -/
 theorem eq_one_or_isParabolic_of_trace_sq_eq_four {a : SL(2, R)}
     (h : (a : Matrix (Fin 2) (Fin 2) R).trace ^ 2 = 4) :
     (a : PSL(2, R)) = 1 ∨ IsParabolic (a : PSL(2, R)) := by
@@ -179,7 +202,7 @@ theorem eq_one_or_isParabolic_of_trace_sq_eq_four {a : SL(2, R)}
     · exact Or.inr (Subtype.ext (by rw [SpecialLinearGroup.coe_neg, ← hr]; simp))
   · exact Or.inr ⟨hs, by ring⟩
 
-/-- A nonzero power of a parabolic element of `PSL(2, R)` is parabolic. -/
+/-- A nonzero power of a parabolic element of $`\operatorname{PSL}(2, R)` is parabolic. -/
 theorem IsParabolic.pow [CharZero R] {g : PSL(2, R)} (hg : IsParabolic g)
     {n : ℕ} (hn : n ≠ 0) : IsParabolic (g ^ n) := by
   suffices hpos : ∀ b : SL(2, R), IsParabolic (b : PSL(2, R)) →
@@ -223,26 +246,27 @@ theorem IsParabolic.pow [CharZero R] {g : PSL(2, R)} (hg : IsParabolic g)
         Matrix.trace_sub, htr]; simp
     rw [Matrix.discr_fin_two, (b ^ n).det_coe, htrn]; ring
 
-/-- A nonzero integer power of a parabolic element of `PSL(2, R)` is parabolic. -/
+/-- A nonzero integer power of a parabolic element of $`\operatorname{PSL}(2, R)` is parabolic. -/
 theorem IsParabolic.zpow [CharZero R] {g : PSL(2, R)} (hg : IsParabolic g)
     {n : ℤ} (hn : n ≠ 0) : IsParabolic (g ^ n) := by
   obtain ⟨m, rfl | rfl⟩ := n.eq_nat_or_neg <;>
     simpa only [zpow_neg, zpow_natCast, isParabolic_inv_iff] using hg.pow (by simpa using hn)
 
-/-- A parabolic element of `PSL(2, R)` has infinite order (`orderOf g = 0`): its nonzero powers are
-parabolic, so none of them is the identity. -/
+/-- A parabolic element of $`\operatorname{PSL}(2, R)` has infinite order ({lean}`orderOf g = 0`):
+its nonzero powers are parabolic, so none of them is the identity. -/
 theorem IsParabolic.orderOf_eq_zero [CharZero R] {g : PSL(2, R)}
     (hg : IsParabolic g) : orderOf g = 0 :=
   orderOf_eq_zero_iff'.2 fun _ hn ↦ (hg.pow hn.ne').ne_one
 
-/-- A parabolic element of `PSL(2, R)` does not have finite order. -/
+/-- A parabolic element of $`\operatorname{PSL}(2, R)` does not have finite order. -/
 theorem IsParabolic.not_isOfFinOrder [CharZero R] {g : PSL(2, R)}
     (hg : IsParabolic g) : ¬ IsOfFinOrder g :=
   orderOf_eq_zero_iff.mp hg.orderOf_eq_zero
 
 omit [NoZeroDivisors R] in
-/-- The translation `upperRightHom x ∈ PSL(2, R)`, the class of the transvection
-`!![1, x; 0, 1]`; it acts on the projective line by `z ↦ z + x`. -/
+/-- The translation $`\operatorname{upperRightHom}(x) \in \operatorname{PSL}(2, R)`, the class of
+the transvection {forward_lean}`!![1, x; 0, 1]`; it acts on the projective line by
+$`z \mapsto z + x`. -/
 def upperRightHom : AddChar R PSL(2, R) where
   toFun x := (SpecialLinearGroup.transvection (zero_ne_one' (Fin 2)) x : PSL(2, R))
   map_zero_eq_one' := by simp [SpecialLinearGroup.transvection_coeff_zero]
@@ -255,8 +279,8 @@ theorem upperRightHom_apply (x : R) :
   (rfl)
 
 omit [NoZeroDivisors R] in
-/-- The lower transvection `lowerLeftHom c ∈ PSL(2, R)`, the class of `!![1, 0; c, 1]`; it acts on
-the projective line by `z ↦ z / (c z + 1)`. -/
+/-- The lower transvection $`\operatorname{lowerLeftHom}(c) \in \operatorname{PSL}(2, R)`, the class
+of {forward_lean}`!![1, 0; c, 1]`; it acts on the projective line by $`z \mapsto z / (c z + 1)`. -/
 def lowerLeftHom : AddChar R PSL(2, R) where
   toFun c := (SpecialLinearGroup.transvection (zero_ne_one' (Fin 2)).symm c : PSL(2, R))
   map_zero_eq_one' := by simp [SpecialLinearGroup.transvection_coeff_zero]
@@ -270,9 +294,10 @@ theorem lowerLeftHom_apply (c : R) :
   (rfl)
 
 omit [NoZeroDivisors R] in
-/-- Distinct translations are distinct in `PSL(2, R)`: if the classes of two transvections are
-equal, then the transvections differ by a central factor, which is the transvection of the
-difference of their parameters, and a transvection is central only when its parameter is zero. -/
+/-- Distinct translations are distinct in $`\operatorname{PSL}(2, R)`: if the classes of two
+transvections are equal, then the transvections differ by a central factor, which is the
+transvection of the difference of their parameters, and a transvection is central only when its
+parameter is zero. -/
 theorem upperRightHom_injective : Function.Injective (upperRightHom : AddChar R PSL(2, R)) := by
   intro x y h
   rwa [upperRightHom_apply, upperRightHom_apply, QuotientGroup.eq,
@@ -280,8 +305,8 @@ theorem upperRightHom_injective : Function.Injective (upperRightHom : AddChar R 
     SpecialLinearGroup.transvection_mem_center_iff, neg_add_eq_zero] at h
 
 omit [NoZeroDivisors R] in
-/-- If `σ` conjugates `γ` to the translation by `w`, it conjugates `γ ^ n` to the translation by
-`n * w`. -/
+/-- If {lean}`σ` conjugates {lean}`γ` to the translation by {lean}`w`, it conjugates $`\gamma^n` to
+the translation by $`n \cdot w`. -/
 theorem mul_zpow_mul_inv_eq_upperRightHom {σ γ : PSL(2, R)} {w : R}
     (h : σ * γ * σ⁻¹ = upperRightHom w) (n : ℤ) :
     σ * γ ^ n * σ⁻¹ = upperRightHom (n * w) := by
@@ -374,9 +399,11 @@ theorem isParabolic_upperRightHom_iff {x : R} : IsParabolic (upperRightHom x) �
     exact fun hs ↦ hx (by simpa using (TauCeti.mem_range_scalar_fin_two_iff.1 hs).1)
 
 omit [NoZeroDivisors R] in
-/-- If `T` represents `upperRightHom x`, that is `T = r • !![1, x; 0, 1]` for a central scalar `r`
-with `r ^ 2 = 1` (so `T = ±!![1, x; 0, 1]` when `R` has no zero divisors), then
-`tr ⁅T, X⁆ - 2 = x² c²`, where `c` is the lower-left entry of `X`. -/
+/-- If {lean}`T` represents {lean}`upperRightHom x`, that is
+$`T = r \cdot \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}` for a central scalar $`r` with
+$`r^2 = 1` (so $`T = \pm\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}` when {lean}`R` has no zero
+divisors), then $`\operatorname{tr}[T, X] - 2 = x^2 c^2`, where $`c` is the lower-left entry of
+{lean}`X`. -/
 theorem trace_commutatorElement_sub_two_of_mk_eq_upperRightHom {T : SL(2, R)} {x : R}
     (hT : (T : PSL(2, R)) = upperRightHom x) (X : SL(2, R)) :
     ((⁅T, X⁆ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace - 2 = x ^ 2 * X 1 0 ^ 2 := by

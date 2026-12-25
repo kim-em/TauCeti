@@ -7,30 +7,39 @@ module
 
 public import TauCeti.Algebra.Star.StarRingHom
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projection monoid and `K₀` of a finite product
+# The projection monoid and $`K_0` of a finite product
 
-Let `R : ι → Type*` be a finite family of star rings. A matrix over `∀ i, R i` is a family of
-matrices over the `R i`, and a matrix projection `P` over `∀ i, R i` is the sum of its components
-embedded through the single-coordinate inclusions `R i → ∀ i, R i`. These summands are pairwise
-star-orthogonal, so their classes add up to the class of `P`
-(`TauCeti.ProjectionMonoid.sum_map_single_map_eval`). Hence the evaluations `∀ i, R i → R i`
-induce isomorphisms `V(∀ i, R i) ≃+ ∀ i, V(R i)` (`TauCeti.ProjectionMonoid.piEquiv`) and
-`K₀(∀ i, R i) ≃+ ∀ i, K₀(R i)` (`TauCeti.ProjectionKZero.piEquiv`), with inverses the sums of the
-maps induced by the inclusions. This is the finite-product form of
-`TauCeti.ProjectionMonoid.prodEquiv` and `TauCeti.ProjectionKZero.prodEquiv`.
+Let $`R : \iota \to \mathrm{Type}` be a finite family of star rings. A matrix over
+$`\forall i,\ R(i)` is a family of matrices over the $`R(i)`, and a matrix projection $`P` over
+$`\forall i,\ R(i)` is the sum of its components embedded through the single-coordinate inclusions
+$`R(i) \to \forall i,\ R(i)`. These summands are pairwise star-orthogonal, so their classes add up
+to the class of $`P` ({forward}`TauCeti.ProjectionMonoid.sum_map_single_map_eval`). Hence the
+evaluations $`\forall i,\ R(i) \to R(i)` induce isomorphisms
+$`V(\forall i,\ R(i)) \simeq_{+} \forall i,\ V(R(i))` ({forward}`TauCeti.ProjectionMonoid.piEquiv`)
+and $`K_0(\forall i,\ R(i)) \simeq_{+} \forall i,\ K_0(R(i))`
+({forward}`TauCeti.ProjectionKZero.piEquiv`), with inverses the sums of the maps induced by the
+inclusions. This is the finite-product form of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Prod")}`TauCeti.ProjectionMonoid.prodEquiv`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Prod")}`TauCeti.ProjectionKZero.prodEquiv`.
 
 ## Main statements
 
-* `TauCeti.ProjectionMonoid.sum_map_single_map_eval`: every class in `V(∀ i, R i)` is the sum of
-  the images under the inclusions of its images under the evaluations.
-* `TauCeti.ProjectionMonoid.piEquiv`: `V(∀ i, R i) ≃+ ∀ i, V(R i)`.
-* `TauCeti.ProjectionKZero.piEquiv`: `K₀(∀ i, R i) ≃+ ∀ i, K₀(R i)`.
+* {forward}`TauCeti.ProjectionMonoid.sum_map_single_map_eval`: every class in $`V(\forall i,\ R(i))`
+  is the sum of the images under the inclusions of its images under the evaluations.
+* {forward}`TauCeti.ProjectionMonoid.piEquiv`:
+  $`V(\forall i,\ R(i)) \simeq_{+} \forall i,\ V(R(i))`.
+* {forward}`TauCeti.ProjectionKZero.piEquiv`:
+  $`K_0(\forall i,\ R(i)) \simeq_{+} \forall i,\ K_0(R(i))`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §5.2.
 -/
 
@@ -48,13 +57,14 @@ namespace ProjectionMonoid
 
 variable {m : Type*} [Fintype m]
 
-/-- The evaluation at `i` undoes the inclusion of the coordinate `i` on `V`. -/
+/-- The evaluation at {lean}`i` undoes the inclusion of the coordinate {lean}`i` on $`V`. -/
 @[simp]
 theorem map_eval_map_single_self (i : ι) (x : ProjectionMonoid (R i)) :
     map (NonUnitalStarRingHom.eval R i) (map (NonUnitalStarRingHom.single R i) x) = x := by
   rw [map_map, NonUnitalStarRingHom.eval_comp_single_self, map_id, AddMonoidHom.id_apply]
 
-/-- The evaluation at `j` kills the image of the inclusion of a different coordinate `i` on `V`.
+/-- The evaluation at {lean}`j` kills the image of the inclusion of a different coordinate {lean}`i`
+on $`V`.
 -/
 @[simp]
 theorem map_eval_map_single_of_ne {i j : ι} (h : j ≠ i) (x : ProjectionMonoid (R i)) :
@@ -64,8 +74,8 @@ theorem map_eval_map_single_of_ne {i j : ι} (h : j ≠ i) (x : ProjectionMonoid
 
 variable [Fintype ι]
 
-/-- Every class in `V(∀ i, R i)` is the sum of the images under the inclusions of its images under
-the evaluations. -/
+/-- Every class in $`V(\forall i,\ R(i))` is the sum of the images under the inclusions of its
+images under the evaluations. -/
 theorem sum_map_single_map_eval (x : ProjectionMonoid (∀ i, R i)) :
     ∑ i, map (NonUnitalStarRingHom.single R i) (map (NonUnitalStarRingHom.eval R i) x) = x := by
   induction x using ind with
@@ -96,8 +106,9 @@ theorem sum_map_single_map_eval (x : ProjectionMonoid (∀ i, R i)) :
     simp only [hsum]
 
 variable (R) in
-/-- **The projection monoid of a finite product**: `V(∀ i, R i) ≃+ ∀ i, V(R i)`, induced by the
-evaluations, with inverse the sum of the maps induced by the single-coordinate inclusions. -/
+/-- *The projection monoid of a finite product*:
+$`V(\forall i,\ R(i)) \simeq_{+} \forall i,\ V(R(i))`, induced by the evaluations, with inverse the
+sum of the maps induced by the single-coordinate inclusions. -/
 noncomputable def piEquiv : ProjectionMonoid (∀ i, R i) ≃+ ∀ i, ProjectionMonoid (R i) where
   toFun x i := map (NonUnitalStarRingHom.eval R i) x
   invFun y := ∑ i, map (NonUnitalStarRingHom.single R i) (y i)
@@ -108,21 +119,23 @@ noncomputable def piEquiv : ProjectionMonoid (∀ i, R i) ≃+ ∀ i, Projection
       (by simp), map_eval_map_single_self]
   map_add' x y := funext fun i ↦ by simp
 
-/-- The isomorphism `V(∀ i, R i) ≃+ ∀ i, V(R i)` is induced by the evaluations. -/
+/-- The isomorphism $`V(\forall i,\ R(i)) \simeq_{+} \forall i,\ V(R(i))` is induced by the
+evaluations. -/
 @[simp]
 theorem piEquiv_apply (x : ProjectionMonoid (∀ i, R i)) (i : ι) :
     piEquiv R x i = map (NonUnitalStarRingHom.eval R i) x :=
   (rfl)
 
-/-- The inverse of `V(∀ i, R i) ≃+ ∀ i, V(R i)` is the sum of the maps induced by the inclusions.
+/-- The inverse of $`V(\forall i,\ R(i)) \simeq_{+} \forall i,\ V(R(i))` is the sum of the maps
+induced by the inclusions.
 -/
 @[simp]
 theorem piEquiv_symm_apply (y : ∀ i, ProjectionMonoid (R i)) :
     (piEquiv R).symm y = ∑ i, map (NonUnitalStarRingHom.single R i) (y i) :=
   (rfl)
 
-/-- The class in `∀ i, V(R i)` of a matrix projection over `∀ i, R i` is the family of the classes
-of its components. -/
+/-- The class in $`\forall i,\ V(R(i))` of a matrix projection over {lean}`∀ i, R i` is the family
+of the classes of its components. -/
 theorem piEquiv_mk {p : Matrix m m (∀ i, R i)} (hp : IsStarProjection p) (i : ι) :
     piEquiv R (mk p hp) i = mk (p.map (NonUnitalStarRingHom.eval R i)) (hp.matrix_map _) :=
   map_mk _ hp
@@ -136,12 +149,15 @@ open ProjectionMonoid
 variable [Fintype ι]
 
 variable (R) in
-/-- **`K₀` of a finite product**: `K₀(∀ i, R i) ≃+ ∀ i, K₀(R i)`, the group completion of
-`TauCeti.ProjectionMonoid.piEquiv` followed by `Algebra.GrothendieckAddGroup.piEquiv`. -/
+/-- *$`K_0` of a finite product*: $`K_0(\forall i,\ R(i)) \simeq_{+} \forall i,\ K_0(R(i))`, the
+group completion of {name}`TauCeti.ProjectionMonoid.piEquiv` followed by
+{name}`Algebra.GrothendieckAddGroup.piEquiv`.
+-/
 noncomputable def piEquiv : ProjectionKZero (∀ i, R i) ≃+ ∀ i, ProjectionKZero (R i) :=
   (GrothendieckAddGroup.congr (ProjectionMonoid.piEquiv R)).trans GrothendieckAddGroup.piEquiv
 
-/-- The isomorphism `K₀(∀ i, R i) ≃+ ∀ i, K₀(R i)` is induced by the evaluations. -/
+/-- The isomorphism $`K_0(\forall i,\ R(i)) \simeq_{+} \forall i,\ K_0(R(i))` is induced by the
+evaluations. -/
 @[simp]
 theorem piEquiv_apply (x : ProjectionKZero (∀ i, R i)) (i : ι) :
     piEquiv R x i = map (NonUnitalStarRingHom.eval R i) x := by
@@ -154,8 +170,8 @@ theorem piEquiv_apply (x : ProjectionKZero (∀ i, R i)) (i : ι) :
       simp only [ProjectionMonoid.piEquiv_apply]
   exact DFunLike.congr_fun h x
 
-/-- The inverse of `K₀(∀ i, R i) ≃+ ∀ i, K₀(R i)` is the sum of the maps induced by the
-inclusions. -/
+/-- The inverse of $`K_0(\forall i,\ R(i)) \simeq_{+} \forall i,\ K_0(R(i))` is the sum of the maps
+induced by the inclusions. -/
 @[simp]
 theorem piEquiv_symm_apply (y : ∀ i, ProjectionKZero (R i)) :
     (piEquiv R).symm y = ∑ i, map (NonUnitalStarRingHom.single R i) (y i) := by
@@ -168,8 +184,8 @@ theorem piEquiv_symm_apply (y : ∀ i, ProjectionKZero (R i)) :
 
 -- Not `@[simp]`: the simp normal form of `Algebra.GrothendieckAddGroup.of x` is
 -- `AddLocalization.addMonoidOf ⊤ x`, as for `TauCeti.ProjectionKZero.map_of_mk`.
-/-- The class in `∀ i, K₀(R i)` of a matrix projection over `∀ i, R i` is the family of the
-classes of its components. -/
+/-- The class in $`\forall i,\ K_0(R(i))` of a matrix projection over {lean}`∀ i, R i` is the family
+of the classes of its components. -/
 theorem piEquiv_of_mk {m : Type*} [Fintype m] {p : Matrix m m (∀ i, R i)}
     (hp : IsStarProjection p) (i : ι) :
     piEquiv R (GrothendieckAddGroup.of (mk p hp)) i =

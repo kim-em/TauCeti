@@ -8,16 +8,19 @@ module
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 import TauCeti.Analysis.Matrix.SpectralPower
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Neumann series criterion for nonnegative matrices
 
-For an entrywise nonnegative real square matrix `B`, its complexification has spectral radius
-less than one if and only if `1 - B` is invertible with entrywise nonnegative inverse. This
-criterion recognizes nonsingular M-matrices of the form `1 - B`. Rescaling, if the spectral radius
-of `P` is less than `c`, then `c - P` is a nonsingular M-matrix, so some vector `x` with positive
-entries has `P x < c x` entrywise. Scaling a real matrix by `c` scales the spectral radius of its
-complexification by `|c|` (`Matrix.spectralRadius_map_smul`).
+For an entrywise nonnegative real square matrix $`B`, its complexification has spectral radius less
+than one if and only if $`1 - B` is invertible with entrywise nonnegative inverse. This criterion
+recognizes nonsingular M-matrices of the form $`1 - B`. Rescaling, if the spectral radius of $`P` is
+less than $`c`, then $`c - P` is a nonsingular M-matrix, so some vector $`x` with positive entries
+has $`P x < c x` entrywise. Scaling a real matrix by $`c` scales the spectral radius of its
+complexification by $`|c|` ({forward}`Matrix.spectralRadius_map_smul`).
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [DecidableEq n] in
-/-- Scaling a real square matrix by `c` scales the spectral radius of its complexification by
-`|c|`. -/
+/-- Scaling a real square matrix by {lean}`c` scales the spectral radius of its complexification by
+$`|c|`. -/
 theorem spectralRadius_map_smul (c : ℝ) (X : Matrix n n ℝ) :
     spectralRadius ℂ ((c • X).map ((↑) : ℝ → ℂ)) =
       ENNReal.ofReal |c| * spectralRadius ℂ (X.map ((↑) : ℝ → ℂ)) := by
@@ -41,9 +44,9 @@ theorem spectralRadius_map_smul (c : ℝ) (X : Matrix n n ℝ) :
     simp
   rw [hmap, spectralRadius_smul, ← ofReal_norm, Complex.norm_real, Real.norm_eq_abs]
 
-/-- For an entrywise nonnegative real square matrix `B`, the spectral radius of its
-complexification is less than one if and only if `1 - B` is a unit with entrywise nonnegative
-inverse. This is the nonsingular M-matrix criterion for `1 - B` (Saad, *Iterative Methods for
+/-- For an entrywise nonnegative real square matrix {lean}`B`, the spectral radius of its
+complexification is less than one if and only if $`1 - B` is a unit with entrywise nonnegative
+inverse. This is the nonsingular M-matrix criterion for $`1 - B` (Saad, *Iterative Methods for
 Sparse Linear Systems*, Theorem 1.29). -/
 theorem spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg
     {B : Matrix n n ℝ} (hB : ∀ i j, 0 ≤ B i j) :
@@ -76,9 +79,9 @@ theorem spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg
     exact hv₀ (le_antisymm hle₀ hv)
 
 omit [DecidableEq n] in
-/-- If an entrywise nonnegative real square matrix `P` has spectral radius (of its
-complexification) less than `c`, then some vector `x` with positive entries satisfies
-`(P *ᵥ x) i < c * x i` for every `i`. -/
+/-- If an entrywise nonnegative real square matrix {lean}`P` has spectral radius (of its
+complexification) less than {lean}`c`, then some vector $`x` with positive entries satisfies
+$`(P x)_i < c \, x_i` for every $`i`. -/
 theorem exists_pos_mulVec_lt_of_spectralRadius_lt {P : Matrix n n ℝ} (hP : ∀ i j, 0 ≤ P i j)
     {c : ℝ} (hlt : spectralRadius ℂ (P.map ((↑) : ℝ → ℂ)) < ENNReal.ofReal c) :
     ∃ x : n → ℝ, (∀ i, 0 < x i) ∧ ∀ i, (P *ᵥ x) i < c * x i := by

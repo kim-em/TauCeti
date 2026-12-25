@@ -14,41 +14,48 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.Alternating.Congruence
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.DividedPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pfaffian under congruence
 
-For an alternating matrix `A` (that is, `Aᵀ = -A` with zero diagonal) and an arbitrary square
-matrix `B` over a commutative ring, the Pfaffian transforms under congruence by the determinant:
+For an alternating matrix $`A` (that is, $`A^T = -A` with zero diagonal) and an arbitrary square
+matrix $`B` over a commutative ring, the Pfaffian transforms under congruence by the determinant:
 
-`Pf (B * A * Bᵀ) = det B * Pf A`
+$`\operatorname{Pf}(B A B^T) = \det B \cdot \operatorname{Pf}(A)`
 
-(`Matrix.pfaffian_mul_mul_transpose`). Consequently a matrix of determinant one preserves the
-Pfaffian of every alternating matrix, which is why `SL₂ₙ` acts on alternating forms by
-isometries of the Pfaffian, and a matrix `h` with `h J hᵀ = r J` for an alternating `J` of size
-`2n` and Pfaffian one has determinant `rⁿ` (`Matrix.det_eq_pow_of_mul_mul_transpose_eq_smul`).
+({forward}`Matrix.pfaffian_mul_mul_transpose`). Consequently a matrix of determinant one preserves
+the Pfaffian of every alternating matrix, which is why $`\operatorname{SL}_{2n}` acts on alternating
+forms by isometries of the Pfaffian, and a matrix $`h` with $`h J h^T = r J` for an alternating $`J`
+of size $`2n` and Pfaffian one has determinant $`r^n`
+({forward}`Matrix.det_eq_pow_of_mul_mul_transpose_eq_smul`).
 
 The proof reads the Pfaffian off the top divided power of a two-form in an exterior algebra
-(`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`). Write `νᵢ` for
-the generators of the exterior algebra of `R²ⁿ` and `μₖ = ∑ᵢ Bᵢₖ νᵢ`. The two-form with
-coefficients `A` in the `μₖ` is the two-form with coefficients `B A Bᵀ` in the `νᵢ`
-(`Matrix.sum_lt_mul_mul_transpose_apply_smul_mul`), so its top divided power is both
-`Pf (B A Bᵀ) ν₁ ⋯ ν₂ₙ` and `Pf A μ₁ ⋯ μ₂ₙ = Pf A det B ν₁ ⋯ ν₂ₙ`. Divided powers in the exterior
-algebra are only available when it has no `ℤ`-torsion, so the identity is first proved for
-such coefficient rings and then transported from the polynomial ring over `ℤ` in the entries of
-a generic matrix and a generic alternating matrix to every commutative ring.
+({name}`TauCeti.ExteriorAlgebra.coe_evenDividedPowers_dpow_eq_pfaffian_smul_ιMulti`). Write $`\nu_i`
+for the generators of the exterior algebra of $`R^{2n}` and $`\mu_k = \sum_i B_{ik} \nu_i`. The
+two-form with coefficients $`A` in the $`\mu_k` is the two-form with coefficients $`B A B^T` in the
+$`\nu_i` ({name}`Matrix.sum_lt_mul_mul_transpose_apply_smul_mul`), so its top divided power is both
+$`\operatorname{Pf}(B A B^T) \nu_1 \cdots \nu_{2n}` and
+$`\operatorname{Pf}(A) \mu_1 \cdots \mu_{2n} = \operatorname{Pf}(A) \det B \nu_1 \cdots \nu_{2n}`.
+Divided powers in the exterior algebra are only available when it has no $`\mathbb{Z}`-torsion, so
+the identity is first proved for such coefficient rings and then transported from the polynomial
+ring over $`\mathbb{Z}` in the entries of a generic matrix and a generic alternating matrix to every
+commutative ring.
 
 ## Main results
 
-* `Matrix.pfaffian_mul_mul_transpose`: `Pf (B * A * Bᵀ) = det B * Pf A` for alternating `A`.
-* `Matrix.det_eq_pow_of_mul_mul_transpose_eq_smul`: a similitude `h J hᵀ = r J` of an alternating
-  form `J` of size `2n` whose Pfaffian is a non-zero-divisor has `det h = rⁿ`.
+* {forward}`Matrix.pfaffian_mul_mul_transpose`:
+  $`\operatorname{Pf}(B A B^T) = \det B \cdot \operatorname{Pf}(A)` for alternating $`A`.
+* {forward}`Matrix.det_eq_pow_of_mul_mul_transpose_eq_smul`: a similitude $`h J h^T = r J` of an
+  alternating form $`J` of size $`2n` whose Pfaffian is a non-zero-divisor has $`\det h = r^n`.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, for
-  `Pf (B A Bᵀ) = det B Pf A` and the Pfaffian as the coefficient of the top exterior power of a
-  two-form.
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, for
+  $`\operatorname{Pf}(B A B^T) = \det B \operatorname{Pf}(A)` and the Pfaffian as the coefficient of
+  the top exterior power of a two-form.
 -/
 
 public section
@@ -61,7 +68,7 @@ variable {α R : Type*} [CommRing R]
 
 open ExteriorAlgebra in
 /-- The Pfaffian under congruence when the exterior algebra has divided powers, that is, when
-`R` has no `ℤ`-torsion. -/
+{lean}`R` has no $`\mathbb{Z}`-torsion. -/
 private theorem pfaffian_mul_mul_transpose_of_hasUniqueDiv [HasUniqueDiv R] {n : ℕ}
     (B A : Matrix (Fin (2 * n)) (Fin (2 * n)) R) (hA : Aᵀ = -A) (hA₀ : ∀ i, A i i = 0) :
     (B * A * Bᵀ).pfaffian = B.det * A.pfaffian := by
@@ -92,8 +99,8 @@ private theorem pfaffian_mul_mul_transpose_of_hasUniqueDiv [HasUniqueDiv R] {n :
     smul_eq_mul, mul_one, e, Pi.basisFun_det_apply, hw, det_transpose] at h₃
   rw [h₃, mul_comm]
 
-/-- The Pfaffian under congruence for matrices indexed by `Fin (2 * n)`, transported from the
-generic case over a polynomial ring over `ℤ`. -/
+/-- The Pfaffian under congruence for matrices indexed by {lean}`Fin (2 * n)`, transported from the
+generic case over a polynomial ring over $`\mathbb{Z}`. -/
 private theorem pfaffian_mul_mul_transpose_fin {n : ℕ}
     (B A : Matrix (Fin (2 * n)) (Fin (2 * n)) R) (hA : Aᵀ = -A) (hA₀ : ∀ i, A i i = 0) :
     (B * A * Bᵀ).pfaffian = B.det * A.pfaffian := by
@@ -114,8 +121,9 @@ private theorem pfaffian_mul_mul_transpose_fin {n : ℕ}
     pfaffian_mul_mul_transpose_of_hasUniqueDiv B' A' (transpose_ofStrictUpper _)
       (ofStrictUpper_apply_diag _)]
 
-/-- **The Pfaffian under congruence**: for an alternating matrix `A` (with `Aᵀ = -A` and zero
-diagonal) and any square matrix `B`, `Pf (B * A * Bᵀ) = det B * Pf A`. -/
+/-- *The Pfaffian under congruence*: for an alternating matrix {lean}`A` (with $`A^T = -A` and zero
+diagonal) and any square matrix {lean}`B`,
+$`\operatorname{Pf}(B A B^T) = \det B \cdot \operatorname{Pf}(A)`. -/
 theorem pfaffian_mul_mul_transpose [Fintype α] [LinearOrder α] (B A : Matrix α α R)
     (hA : Aᵀ = -A) (hA₀ : ∀ i, A i i = 0) :
     (B * A * Bᵀ).pfaffian = B.det * A.pfaffian := by
@@ -132,9 +140,9 @@ theorem pfaffian_mul_mul_transpose [Fintype α] [LinearOrder α] (B A : Matrix �
       pfaffian_submatrix_orderIso] at h
   · simp [pfaffian_eq_zero_of_odd_card _ h]
 
-/-- **Similitudes of an alternating form have determinant a power of the multiplier**: if `J` is
-alternating of size `2n` with Pfaffian a non-zero-divisor (for instance `Pf J = 1`) and
-`h J hᵀ = r J`, then `det h = rⁿ`. -/
+/-- *Similitudes of an alternating form have determinant a power of the multiplier*: if {lean}`J` is
+alternating of size $`2n` with Pfaffian a non-zero-divisor (for instance
+$`\operatorname{Pf}(J) = 1`) and $`h J h^T = r J`, then $`\det h = r^n`. -/
 theorem det_eq_pow_of_mul_mul_transpose_eq_smul [Fintype α] [LinearOrder α] {h J : Matrix α α R}
     {r : R} (hJ : Jᵀ = -J) (hJ₀ : ∀ i, J i i = 0) (hPf : J.pfaffian ∈ nonZeroDivisors R)
     (hh : h * J * hᵀ = r • J) : h.det = r ^ (Fintype.card α / 2) := by

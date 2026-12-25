@@ -8,41 +8,45 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix rank and matchings of the nonzero pattern
 
-A *matching* of positions of a matrix `A : Matrix m n K` is a finite set `E` of positions
-`(i, j)` no two of which lie in the same row or in the same column, that is, both projections
-`Prod.fst` and `Prod.snd` are injective on `E`. It is a matching of a relation `r : m → n → Prop`
-when `r i j` holds at every position `(i, j) ∈ E`.
+A _matching_ of positions of a matrix $`A : \operatorname{Matrix}(m, n, K)` is a finite set $`E` of
+positions $`(i, j)` no two of which lie in the same row or in the same column, that is, both
+projections {name}`Prod.fst` and {name}`Prod.snd` are injective on $`E`. It is a matching of a
+relation $`r : m \to n \to \operatorname{Prop}` when $`r(i, j)` holds at every position
+$`(i, j) \in E`.
 
-Over a field the rank of a matrix is bounded by the size of a matching of its nonzero entries
-(its *term rank*): a nonzero `p × p` minor has a nonzero term in its Leibniz expansion, and the
-entries of that term occupy a matching of `p` positions. Conversely, a matrix whose nonzero
-entries are exactly the positions of a matching `E` has a diagonal `#E × #E` minor with nonzero
-diagonal, so its rank is `#E`. Together, for a relation `r` between rows and columns, the largest
-rank of a matrix with nonzero entries only in `r` is the largest size of a matching of `r`.
+Over a field the rank of a matrix is bounded by the size of a matching of its nonzero entries (its
+_term rank_): a nonzero $`p \times p` minor has a nonzero term in its Leibniz expansion, and the
+entries of that term occupy a matching of $`p` positions. Conversely, a matrix whose nonzero entries
+are exactly the positions of a matching $`E` has a diagonal $`\#E \times \#E` minor with nonzero
+diagonal, so its rank is $`\#E`. Together, for a relation $`r` between rows and columns, the largest
+rank of a matrix with nonzero entries only in $`r` is the largest size of a matching of $`r`.
 
 This computes the generic rank of a matrix whose entries are independent coordinates on a
 prescribed pattern, such as the commuting operators of opposite degree between two adjacent grades
 of a graded nilpotent operator: the maximal rank is the matching number of the pattern, and it is
-attained by setting the coordinates of a maximum matching to `1` and all others to `0`.
+attained by setting the coordinates of a maximum matching to $`1` and all others to $`0`.
 
 ## Main results
 
-* `Matrix.exists_matching_card_eq_rank`: the nonzero entries of a matrix over a field contain a
-  matching with as many positions as the rank.
-* `Matrix.rank_eq_card_of_ne_zero_iff_mem`: a matrix whose nonzero entries are exactly the
-  positions of a matching `E` has rank `#E`.
-* `Matrix.exists_le_rank_iff_exists_matching`: some matrix with nonzero entries only in a relation
-  `r` has rank at least `p` exactly when `r` has a matching of at least `p` positions.
+* {forward}`Matrix.exists_matching_card_eq_rank`: the nonzero entries of a matrix over a field
+  contain a matching with as many positions as the rank.
+* {forward}`Matrix.rank_eq_card_of_ne_zero_iff_mem`: a matrix whose nonzero entries are exactly the
+  positions of a matching $`E` has rank $`\#E`.
+* {forward}`Matrix.exists_le_rank_iff_exists_matching`: some matrix with nonzero entries only in a
+  relation $`r` has rank at least $`p` exactly when $`r` has a matching of at least $`p` positions.
 
 ## References
 
-* J. Edmonds, *Systems of distinct representatives and linear algebra*, J. Res. Nat. Bur.
-  Standards Sect. B **71B** (1967), 241–245.
-* R. A. Brualdi, H. J. Ryser, *Combinatorial Matrix Theory*, Encyclopedia Math. Appl. **39**,
+* J. Edmonds, _Systems of distinct representatives and linear algebra_, J. Res. Nat. Bur.
+  Standards Sect. B *71B* (1967), 241–245.
+* R. A. Brualdi, H. J. Ryser, _Combinatorial Matrix Theory_, Encyclopedia Math. Appl. *39*,
   Cambridge Univ. Press, 1991, §1.2.
 -/
 
@@ -54,9 +58,9 @@ namespace Matrix
 
 variable {m n K : Type*}
 
-/-- Two positions of a matching `E` share their row exactly when they are equal, so a position
-taking its row from one member of `E` and its column from another lies in `E` only when the two
-members coincide. -/
+/-- Two positions of a matching {lean}`E` share their row exactly when they are equal, so a position
+taking its row from one member of {lean}`E` and its column from another lies in {lean}`E` only when
+the two members coincide. -/
 private theorem eq_of_mk_mem {E : Finset (m × n)} (h₁ : Set.InjOn Prod.fst (E : Set (m × n)))
     (h₂ : Set.InjOn Prod.snd (E : Set (m × n))) {e f : m × n} (he : e ∈ E) (hf : f ∈ E)
     (hef : (e.1, f.2) ∈ E) : e = f :=
@@ -64,9 +68,9 @@ private theorem eq_of_mk_mem {E : Finset (m × n)} (h₁ : Set.InjOn Prod.fst (E
 
 variable [Field K] [Finite m] [Finite n]
 
-/-- **Rank and the term rank.** The nonzero entries of a matrix over a field contain a matching
-with as many positions as the rank: a set `E` of positions `(i, j)` with `A i j ≠ 0`, no two in the
-same row or in the same column, with `#E = A.rank`. -/
+/-- *Rank and the term rank.* The nonzero entries of a matrix over a field contain a matching with
+as many positions as the rank: a set $`E` of positions $`(i, j)` with $`A i j \ne 0`, no two in the
+same row or in the same column, with $`\#E` equal to {lean}`A.rank`. -/
 theorem exists_matching_card_eq_rank (A : Matrix m n K) :
     ∃ E : Finset (m × n), (∀ e ∈ E, A e.1 e.2 ≠ 0) ∧ Set.InjOn Prod.fst (E : Set (m × n)) ∧
       Set.InjOn Prod.snd (E : Set (m × n)) ∧ #E = A.rank := by
@@ -88,8 +92,8 @@ theorem exists_matching_card_eq_rank (A : Matrix m n K) :
     rintro _ ⟨k, rfl⟩ _ ⟨l, rfl⟩ hkl
     rw [c.injective hkl]
 
-/-- A matrix over a field whose nonzero entries are exactly the positions of a matching `E` has
-rank `#E`. -/
+/-- A matrix over a field whose nonzero entries are exactly the positions of a matching {lean}`E`
+has rank {lean}`#E`. -/
 theorem rank_eq_card_of_ne_zero_iff_mem {A : Matrix m n K} {E : Finset (m × n)}
     (h₁ : Set.InjOn Prod.fst (E : Set (m × n))) (h₂ : Set.InjOn Prod.snd (E : Set (m × n)))
     (hA : ∀ i j, A i j ≠ 0 ↔ (i, j) ∈ E) : A.rank = #E := by
@@ -120,9 +124,9 @@ theorem rank_eq_card_of_ne_zero_iff_mem {A : Matrix m n K} {E : Finset (m × n)}
   rw [hdiag, det_diagonal]
   exact prod_ne_zero_iff.2 fun k _ => (hA _ _).2 (e k).property
 
-/-- **Maximal rank on a pattern.** For a relation `r` between rows and columns, some matrix over a
-field whose nonzero entries all lie in `r` has rank at least `p` exactly when `r` has a matching
-of at least `p` positions. -/
+/-- *Maximal rank on a pattern.* For a relation {lean}`r` between rows and columns, some matrix over
+a field whose nonzero entries all lie in {lean}`r` has rank at least {lean}`p` exactly when
+{lean}`r` has a matching of at least {lean}`p` positions. -/
 theorem exists_le_rank_iff_exists_matching {r : m → n → Prop} {p : ℕ} :
     (∃ A : Matrix m n K, (∀ i j, A i j ≠ 0 → r i j) ∧ p ≤ A.rank) ↔
       ∃ E : Finset (m × n), (∀ e ∈ E, r e.1 e.2) ∧ Set.InjOn Prod.fst (E : Set (m × n)) ∧

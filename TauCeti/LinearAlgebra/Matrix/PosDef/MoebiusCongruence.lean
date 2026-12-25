@@ -11,26 +11,32 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.RCLike.UnitBall
 import TauCeti.LinearAlgebra.Matrix.PosDef.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius congruence for matrix contractions
 
-Let `T` and `X` be square matrices over `ℝ` or `ℂ` with `T (1 + conj γ X) = γ + X`, so that `T` is
-the image of `X` under the Möbius map `x ↦ (γ + x) / (1 + conj γ x)` of the unit disc. For
-`‖γ‖ < 1` the factor `U = 1 + conj γ X` is invertible
-(`TauCeti.isUnit_one_add_smul_of_mul_eq`), and `U` is a congruence between the identity defects:
-`Uᴴ (1 - Tᴴ T) U = (1 - ‖γ‖²) (1 - Xᴴ X)`
-(`TauCeti.star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq`). So `1 - Tᴴ * T` and
-`1 - Xᴴ * X` are positive semidefinite together, and positive definite together: the Möbius map
-preserves contractions and strict contractions. This is the matrix step of the Schur algorithm.
+Let $`T` and $`X` be square matrices over $`\mathbb{R}` or $`\mathbb{C}` with
+$`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X`, so that $`T` is the image of $`X` under the
+Möbius map $`x \mapsto (\gamma + x) / (1 + \operatorname{conj}(\gamma) x)` of the unit disc. For
+$`\|\gamma\| < 1` the factor $`U = 1 + \operatorname{conj}(\gamma, X)` is invertible
+({forward}`TauCeti.isUnit_one_add_smul_of_mul_eq`), and $`U` is a congruence between the identity
+defects: $`U^{\mathsf{H}} (1 - T^{\mathsf{H}} T) U = (1 - \|\gamma\|^2) (1 - X^{\mathsf{H}} X)`
+({forward}`TauCeti.star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq`). So
+$`1 - T^{\mathsf{H}} T` and $`1 - X^{\mathsf{H}} X` are positive semidefinite together, and positive
+definite together: the Möbius map preserves contractions and strict contractions. This is the matrix
+step of the Schur algorithm.
 
 ## Main results
 
-* `TauCeti.isUnit_one_add_smul_of_mul_eq`: the factor `1 + conj γ X` is invertible.
-* `TauCeti.star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq`: the congruence identity.
-* `TauCeti.posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`,
-  `TauCeti.posDef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`: the identity defects of `T` and
-  `X` are positive semidefinite, and positive definite, together.
+* {forward}`TauCeti.isUnit_one_add_smul_of_mul_eq`: the factor $`1 + \operatorname{conj}(\gamma, X)`
+  is invertible.
+* {forward}`TauCeti.star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq`: the congruence identity.
+* {forward}`TauCeti.posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`,
+  {forward}`TauCeti.posDef_one_sub_conjTranspose_mul_self_iff_of_mul_eq`: the identity defects of
+  $`T` and $`X` are positive semidefinite, and positive definite, together.
 -/
 
 public section
@@ -44,7 +50,8 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] {γ : 𝕜}
 
 variable [Fintype ι] [DecidableEq ι] {T X : Matrix ι ι 𝕜}
 
-/-- If `T (1 + conj γ X) = γ + X` with `‖γ‖ < 1`, then the factor `1 + conj γ X` is invertible. -/
+/-- If $`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X` with $`\|\gamma\| < 1`, then the factor
+$`1 + \operatorname{conj}(\gamma, X)` is invertible. -/
 theorem isUnit_one_add_smul_of_mul_eq (hγ : ‖γ‖ < 1)
     (h : T * (1 + starRingEnd 𝕜 γ • X) = γ • 1 + X) : IsUnit (1 + starRingEnd 𝕜 γ • X) := by
   -- `U v = 0` forces `(γ + X) v = T U v = 0`, and together these give `(1 - ‖γ‖²) v = 0`.
@@ -57,8 +64,10 @@ theorem isUnit_one_add_smul_of_mul_eq (hγ : ‖γ‖ < 1)
   exact (smul_eq_zero.mp this).resolve_left
     (RCLike.one_sub_conj_mul_self_ne_zero_of_norm_lt_one hγ)
 
-/-- **Möbius congruence for matrix contractions.** If `T (1 + conj γ X) = γ + X`, then the factor
-`U = 1 + conj γ X` satisfies `Uᴴ (1 - Tᴴ T) U = (1 - ‖γ‖²) (1 - Xᴴ X)`. -/
+/-- *Möbius congruence for matrix contractions.* If
+$`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X`, then the factor
+$`U = 1 + \operatorname{conj}(\gamma, X)` satisfies
+$`U^{\mathsf{H}} (1 - T^{\mathsf{H}} T) U = (1 - \|\gamma\|^2) (1 - X^{\mathsf{H}} X)`. -/
 theorem star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq
     (h : T * (1 + starRingEnd 𝕜 γ • X) = γ • 1 + X) :
     star (1 + starRingEnd 𝕜 γ • X) * (1 - Tᴴ * T) * (1 + starRingEnd 𝕜 γ • X) =
@@ -77,8 +86,8 @@ theorem star_mul_one_sub_conjTranspose_mul_self_mul_of_mul_eq
   rw [hγ']
   module
 
-/-- If `T (1 + conj γ X) = γ + X` with `‖γ‖ < 1`, then `1 - Tᴴ * T` is positive semidefinite
-exactly when `1 - Xᴴ * X` is. -/
+/-- If $`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X` with $`\|\gamma\| < 1`, then
+{lean}`1 - Tᴴ * T` is positive semidefinite exactly when {lean}`1 - Xᴴ * X` is. -/
 theorem posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq (hγ : ‖γ‖ < 1)
     (h : T * (1 + starRingEnd 𝕜 γ • X) = γ • 1 + X) :
     (1 - Tᴴ * T).PosSemidef ↔ (1 - Xᴴ * X).PosSemidef := by
@@ -87,8 +96,8 @@ theorem posSemidef_one_sub_conjTranspose_mul_self_iff_of_mul_eq (hγ : ‖γ‖ 
     posSemidef_smul_iff_of_pos
       (RCLike.ofReal_pos.mpr (sub_pos.mpr (pow_lt_one₀ (norm_nonneg γ) hγ two_ne_zero)))]
 
-/-- If `T (1 + conj γ X) = γ + X` with `‖γ‖ < 1`, then `1 - Tᴴ * T` is positive definite exactly
-when `1 - Xᴴ * X` is. -/
+/-- If $`T(1 + \operatorname{conj}(\gamma, X)) = \gamma + X` with $`\|\gamma\| < 1`, then
+{lean}`1 - Tᴴ * T` is positive definite exactly when {lean}`1 - Xᴴ * X` is. -/
 theorem posDef_one_sub_conjTranspose_mul_self_iff_of_mul_eq (hγ : ‖γ‖ < 1)
     (h : T * (1 + starRingEnd 𝕜 γ • X) = γ • 1 + X) :
     (1 - Tᴴ * T).PosDef ↔ (1 - Xᴴ * X).PosDef := by

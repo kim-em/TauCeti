@@ -16,41 +16,46 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.Matrix.Symmetric.BorderRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # MacWilliams's count of symmetric matrices of each rank over a finite field
 
-Let `F` be a finite field with `q` elements and let `N(n, k)` be the number of symmetric `n × n`
-matrices over `F` of rank `k`. Every characteristic is allowed: the diagonal is unrestricted, so in
-characteristic two the alternating matrices are counted together with the others.
+Let $`F` be a finite field with $`q` elements and let $`N(n, k)` be the number of symmetric
+$`n \times n` matrices over $`F` of rank $`k`. Every characteristic is allowed: the diagonal is
+unrestricted, so in characteristic two the alternating matrices are counted together with the
+others.
 
-A symmetric `(n + 1) × (n + 1)` matrix is a symmetric `n × n` matrix `S` bordered by a column `v`,
-its transpose and a corner `a`. When `S` has rank `r`, the border has rank `r` for `q ^ r` of the
-pairs `(v, a)`, rank `r + 1` for `(q - 1) q ^ r` of them and rank `r + 2` for the remaining
-`q ^ (n + 1) - q ^ (r + 1)`: a column in the range of `S` has one corner keeping the rank, and a
-column outside it raises the rank by two. Grouping by `r` gives the recurrence
-`N(n + 1, k) = ∑_{r ≤ n} N(n, r) c(n, r, k)` with these coefficients. MacWilliams's product
-`P(s, k) = ∏_{i=1}^{⌊k/2⌋} q^(2i) / (q^(2i) - 1) · ∏_{i=0}^{k-1} (q^(s-i) - 1)` satisfies the same
-recurrence and the same initial row, so `N(s, k) = P(s, k)` for all `s` and `k`.
+A symmetric $`(n + 1) \times (n + 1)` matrix is a symmetric $`n \times n` matrix $`S` bordered by a
+column $`v`, its transpose and a corner $`a`. When $`S` has rank $`r`, the border has rank $`r` for
+$`q^r` of the pairs $`(v, a)`, rank $`r + 1` for $`(q - 1) q^r` of them and rank $`r + 2` for the
+remaining $`q^{n + 1} - q^{r + 1}`: a column in the range of $`S` has one corner keeping the rank,
+and a column outside it raises the rank by two. Grouping by $`r` gives the recurrence
+$`N(n + 1, k) = \sum_{r \le n} N(n, r) c(n, r, k)` with these coefficients. MacWilliams's product
+$`P(s, k) = \prod_{i=1}^{\lfloor k/2\rfloor} q^{2i} / (q^{2i} - 1) \cdot \prod_{i=0}^{k-1} (q^{s-i} - 1)`
+satisfies the same recurrence and the same initial row, so $`N(s, k) = P(s, k)` for all $`s` and
+$`k`.
 
 ## Main results
 
-* `Matrix.IsSymm.natCard_rank_fromBlocks_eq`: the number of borders `(v, a)` of a symmetric `S`
-  giving each rank.
-* `Matrix.natCard_isSymm_rank_congr`: the number of symmetric matrices of each rank is invariant
-  under relabelling the indices.
-* `Matrix.natCard_isSymm_rank_sum_unit` and `Matrix.natCard_isSymm_rank_succ`: the recurrence for
-  the number of symmetric matrices of each rank.
-* `TauCeti.prod_mul_prod_pow_sub_one_succ_eq_sum`: MacWilliams's product satisfies the same
+* {forward}`Matrix.IsSymm.natCard_rank_fromBlocks_eq`: the number of borders $`(v, a)` of a
+  symmetric $`S` giving each rank.
+* {forward}`Matrix.natCard_isSymm_rank_congr`: the number of symmetric matrices of each rank is
+  invariant under relabelling the indices.
+* {forward}`Matrix.natCard_isSymm_rank_sum_unit` and {forward}`Matrix.natCard_isSymm_rank_succ`: the
+  recurrence for the number of symmetric matrices of each rank.
+* {forward}`TauCeti.prod_mul_prod_pow_sub_one_succ_eq_sum`: MacWilliams's product satisfies the same
   recurrence.
-* `Matrix.natCard_isSymm_rank_eq_prod`: **MacWilliams's formula** for the number of symmetric
-  `ι × ι` matrices of rank `k`, for any finite index type `ι`.
+* {forward}`Matrix.natCard_isSymm_rank_eq_prod`: *MacWilliams's formula* for the number of symmetric
+  $`\iota \times \iota` matrices of rank $`k`, for any finite index type $`\iota`.
 
 ## References
 
-* R. P. Stanley, *Spanning trees and a conjecture of Kontsevich*, Ann. Comb. 2 (1998), 351–363,
+* R. P. Stanley, _Spanning trees and a conjecture of Kontsevich_, Ann. Comb. 2 (1998), 351–363,
   §4, First proof (J. MacWilliams), equations (4.2)–(4.3).
-* J. MacWilliams, *Orthogonal matrices over finite fields*, Amer. Math. Monthly 76 (1969),
+* J. MacWilliams, _Orthogonal matrices over finite fields_, Amer. Math. Monthly 76 (1969),
   152–164.
 -/
 
@@ -65,9 +70,9 @@ section Finite
 variable {F n : Type*} [Field F] [Finite F] [Fintype n] {S : Matrix n n F}
 
 open Classical in
-/-- The number of corners `a` for which bordering a symmetric `S` by the column `v` has rank `k`:
-for `v` in the range of `S` one corner keeps the rank and the others raise it by one, and for `v`
-outside the range every corner raises it by two. -/
+/-- The number of corners $`a` for which bordering a symmetric {lean}`S` by the column {lean}`v` has
+rank {lean}`k`: for {lean}`v` in the range of {lean}`S` one corner keeps the rank and the others
+raise it by one, and for {lean}`v` outside the range every corner raises it by two. -/
 private theorem IsSymm.natCard_corner_rank_eq (hS : S.IsSymm) (v : n → F) (k : ℕ) :
     Nat.card {a : F // (Matrix.fromBlocks S (replicateCol Unit v) (replicateRow Unit v)
       (of fun _ _ => a)).rank = k} =
@@ -95,10 +100,10 @@ private theorem IsSymm.natCard_corner_rank_eq (hS : S.IsSymm) (v : n → F) (k :
       simp
     · simp [show S.rank + 2 ≠ k from fun e => h e.symm]
 
-/-- **The rank fibres of the borders of a symmetric matrix.** If `S` is a symmetric `n × n` matrix
-of rank `r` over a field with `q` elements, the pairs `(v, a)` for which the border
-`[[S, v], [vᵀ, a]]` has rank `k` number `q ^ r` if `k = r`, `(q - 1) q ^ r` if `k = r + 1`,
-`q ^ (n + 1) - q ^ (r + 1)` if `k = r + 2`, and none otherwise. -/
+/-- *The rank fibres of the borders of a symmetric matrix.* If {lean}`S` is a symmetric
+$`n \times n` matrix of rank $`r` over a field with $`q` elements, the pairs $`(v, a)` for which the
+border $`[[S, v], [v^T, a]]` has rank {lean}`k` number $`q^r` if $`k = r`, $`(q - 1) q^r` if
+$`k = r + 1`, $`q^{n + 1} - q^{r + 1}` if $`k = r + 2`, and none otherwise. -/
 theorem IsSymm.natCard_rank_fromBlocks_eq (hS : S.IsSymm) (k : ℕ) :
     Nat.card {p : (n → F) × F // (Matrix.fromBlocks S (replicateCol Unit p.1)
       (replicateRow Unit p.1) (of fun _ _ => p.2)).rank = k} =
@@ -127,7 +132,8 @@ theorem IsSymm.natCard_rank_fromBlocks_eq (hS : S.IsSymm) (k : ℕ) :
 
 end Finite
 
-/-- The number of symmetric matrices of rank `k` is invariant under relabelling the indices. -/
+/-- The number of symmetric matrices of rank {lean}`k` is invariant under relabelling the indices.
+-/
 theorem natCard_isSymm_rank_congr (R : Type*) {ι κ : Type*} [Semiring R] (e : ι ≃ κ) (k : ℕ) :
     Nat.card {M : Matrix ι ι R // M.IsSymm ∧ M.rank = k} =
       Nat.card {M : Matrix κ κ R // M.IsSymm ∧ M.rank = k} :=
@@ -139,10 +145,11 @@ variable (F : Type*) [Field F]
 
 variable [Finite F]
 
-/-- **The symmetric rank count recurrence.** Group the symmetric matrices on `ι ⊕ Unit` of rank
-`k` by the rank `r` of their principal `ι × ι` block: each symmetric block of rank `r` has
-`q ^ r`, `(q - 1) q ^ r` or `q ^ (n + 1) - q ^ (r + 1)` borders of rank `k` according as
-`k = r`, `r + 1` or `r + 2`, where `n` is the cardinality of `ι` and `q` that of the field. -/
+/-- *The symmetric rank count recurrence.* Group the symmetric matrices on {lean}`ι ⊕ Unit` of rank
+{lean}`k` by the rank $`r` of their principal $`\iota \times \iota` block: each symmetric block of
+rank $`r` has $`q^r`, $`(q - 1) q^r` or $`q^{n + 1} - q^{r + 1}` borders of rank {lean}`k` according
+as $`k = r`, $`r + 1` or $`r + 2`, where $`n` is the cardinality of {lean}`ι` and $`q` that of the
+field. -/
 theorem natCard_isSymm_rank_sum_unit (ι : Type*) [Fintype ι] (k : ℕ) :
     Nat.card {M : Matrix (ι ⊕ Unit) (ι ⊕ Unit) F // M.IsSymm ∧ M.rank = k} =
       ∑ r ∈ range (Fintype.card ι + 1),
@@ -181,10 +188,10 @@ theorem natCard_isSymm_rank_sum_unit (ι : Type*) [Fintype ι] (k : ℕ) :
           Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter
             (fun S : Matrix ι ι F => S.IsSymm) (fun S => S.rank = r))]
 
-/-- **The symmetric rank count recurrence** for `(n + 1) × (n + 1)` matrices over a field with `q`
-elements: `N(n + 1, k) = ∑_{r ≤ n} N(n, r) c(n, r, k)`, where `N(n, r)` counts the symmetric
-`n × n` matrices of rank `r` and `c(n, r, k)` is `q ^ r`, `(q - 1) q ^ r` or
-`q ^ (n + 1) - q ^ (r + 1)` according as `k = r`, `r + 1` or `r + 2`, and zero otherwise. -/
+/-- *The symmetric rank count recurrence* for $`(n + 1) \times (n + 1)` matrices over a field with
+$`q` elements: $`N(n + 1, k) = \sum_{r \le n} N(n, r) c(n, r, k)`, where $`N(n, r)` counts the
+symmetric $`n \times n` matrices of rank $`r` and $`c(n, r, k)` is $`q^r`, $`(q - 1) q^r` or
+$`q^{n + 1} - q^{r + 1}` according as $`k = r`, $`r + 1` or $`r + 2`, and zero otherwise. -/
 theorem natCard_isSymm_rank_succ (n k : ℕ) :
     Nat.card {M : Matrix (Fin (n + 1)) (Fin (n + 1)) F // M.IsSymm ∧ M.rank = k} =
       ∑ r ∈ range (n + 1),
@@ -209,7 +216,7 @@ open Finset
 
 section Product
 
-/-- Evaluate a sum against the border coefficients, for a sequence vanishing beyond `n`. -/
+/-- Evaluate a sum against the border coefficients, for a sequence vanishing beyond {lean}`n`. -/
 private theorem sum_mul_borderCoeff (q n k : ℕ) (g : ℕ → ℚ) (hg : ∀ t, n < t → g t = 0) :
     ∑ r ∈ range (n + 1), g r * ((if k = r then q ^ r
       else if k = r + 1 then (q - 1) * q ^ r
@@ -226,17 +233,18 @@ private theorem sum_mul_borderCoeff (q n k : ℕ) (g : ℕ → ℚ) (hg : ∀ t,
   refine sum_congr rfl fun r _ => ?_
   split_ifs <;> first | omega | simp
 
-/-- MacWilliams's product `∏_{i=1}^{⌊t/2⌋} q^(2i) / (q^(2i) - 1) · ∏_{i=0}^{t-1} (q^(s-i) - 1)`. -/
+/-- MacWilliams's product
+$`\prod_{i=1}^{\lfloor t/2\rfloor} q^{2i} / (q^{2i} - 1) \cdot \prod_{i=0}^{t-1} (q^{s-i} - 1)`. -/
 private def symmRankProd (q s t : ℕ) : ℚ :=
   (∏ i ∈ range (t / 2), (q : ℚ) ^ (2 * (i + 1)) / ((q : ℚ) ^ (2 * (i + 1)) - 1)) *
     ∏ i ∈ range t, ((q : ℚ) ^ (s - i) - 1)
 
-/-- MacWilliams's product vanishes beyond the diagonal, through its factor `q ^ 0 - 1`. -/
+/-- MacWilliams's product vanishes beyond the diagonal, through its factor $`q^0 - 1`. -/
 private theorem symmRankProd_of_lt {q s t : ℕ} (h : s < t) : symmRankProd q s t = 0 := by
   rw [symmRankProd, prod_eq_zero (mem_range.mpr h) (by simp), mul_zero]
 
-/-- The three-term recurrence of MacWilliams's product in the range `2 ≤ k ≤ n`, written with
-`n = j + 1 + m` and `k = j + 2`. -/
+/-- The three-term recurrence of MacWilliams's product in the range $`2 \le k \le n`, written with
+$`n = j + 1 + m` and $`k = j + 2`. -/
 private theorem symmRankProd_add_two {q : ℕ} (hq : 2 ≤ q) (j m : ℕ) :
     symmRankProd q (j + 1 + m + 1) (j + 1 + 1) =
       symmRankProd q (j + 1 + m) (j + 1 + 1) * (q : ℚ) ^ (j + 1 + 1) +
@@ -302,10 +310,10 @@ private theorem symmRankProd_succ_eq_sum {q : ℕ} (hq : 2 ≤ q) (n k : ℕ) :
   rw [hc, Nat.cast_mul, Nat.cast_sub (Nat.one_le_of_lt hq), Nat.cast_pow, Nat.cast_one]
   exact symmRankProd_add_two hq j m
 
-/-- **The symmetric rank product recurrence.** For every integer `q ≥ 2`, MacWilliams's product
-`P(s, t) = ∏_{i=1}^{⌊t/2⌋} q^(2i) / (q^(2i) - 1) · ∏_{i=0}^{t-1} (q^(s-i) - 1)` satisfies
-`P(n + 1, k) = ∑_{r ≤ n} P(n, r) c(n, r, k)` with the coefficients `c(n, r, k)` of
-`Matrix.natCard_isSymm_rank_succ`. It need not be a prime power. -/
+/-- *The symmetric rank product recurrence.* For every integer $`q \ge 2`, MacWilliams's product
+$`P(s, t) = \prod_{i=1}^{\lfloor t/2\rfloor} q^{2i} / (q^{2i} - 1) \cdot \prod_{i=0}^{t-1} (q^{s-i} - 1)`
+satisfies $`P(n + 1, k) = \sum_{r \le n} P(n, r) c(n, r, k)` with the coefficients $`c(n, r, k)` of
+{name}`Matrix.natCard_isSymm_rank_succ`. It need not be a prime power. -/
 theorem prod_mul_prod_pow_sub_one_succ_eq_sum {q : ℕ} (hq : 2 ≤ q) (n k : ℕ) :
     let P : ℕ → ℕ → ℚ := fun s t =>
       (∏ i ∈ range (t / 2), (q : ℚ) ^ (2 * (i + 1)) / ((q : ℚ) ^ (2 * (i + 1)) - 1)) *
@@ -324,7 +332,7 @@ namespace Matrix
 
 open Finset
 
-/-- MacWilliams's formula for `s × s` matrices, by induction on `s`. -/
+/-- MacWilliams's formula for $`s \times s` matrices, by induction on {lean}`s`. -/
 private theorem natCard_isSymm_rank_eq_prod_fin (F : Type*) [Field F] [Finite F] (s k : ℕ) :
     (Nat.card {M : Matrix (Fin s) (Fin s) F // M.IsSymm ∧ M.rank = k} : ℚ) =
       (∏ i ∈ range (k / 2), (Nat.card F : ℚ) ^ (2 * (i + 1)) /
@@ -349,10 +357,10 @@ private theorem natCard_isSymm_rank_eq_prod_fin (F : Type*) [Field F] [Finite F]
     simp only at h
     exact h.symm
 
-/-- **MacWilliams's formula.** Over a finite field with `q` elements, the number of symmetric
-`ι × ι` matrices of rank `k`, where `ι` has `s` elements, is
-`∏_{i=1}^{⌊k/2⌋} q^(2i) / (q^(2i) - 1) · ∏_{i=0}^{k-1} (q^(s-i) - 1)`.
-For `k > s` both sides vanish. -/
+/-- *MacWilliams's formula.* Over a finite field with $`q` elements, the number of symmetric
+$`\iota \times \iota` matrices of rank {lean}`k`, where {lean}`ι` has $`s` elements, is
+$`\prod_{i=1}^{\lfloor k/2\rfloor} q^{2i} / (q^{2i} - 1) \cdot \prod_{i=0}^{k-1} (q^{s-i} - 1)`.
+For $`k > s` both sides vanish. -/
 theorem natCard_isSymm_rank_eq_prod (F ι : Type*) [Field F] [Finite F] [Fintype ι] (k : ℕ) :
     (Nat.card {M : Matrix ι ι F // M.IsSymm ∧ M.rank = k} : ℚ) =
       (∏ i ∈ range (k / 2), (Nat.card F : ℚ) ^ (2 * (i + 1)) /

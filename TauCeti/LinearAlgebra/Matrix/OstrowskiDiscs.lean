@@ -13,26 +13,31 @@ import Mathlib.LinearAlgebra.Matrix.Gershgorin
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.BrauerOvals
 import TauCeti.LinearAlgebra.Matrix.MulVec.EigenvectorRowNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ostrowski's eigenvalue discs
 
-For a square matrix `A` over a normed field, write `R i = ∑ k ∈ univ.erase i, ‖A i k‖` for the
-deleted sum of row `i` and `C i = ∑ k ∈ univ.erase i, ‖A k i‖` for the deleted sum of column `i`.
-Geršgorin's theorem places every eigenvalue `μ` of `A` in a disc `‖μ - A i i‖ ≤ R i`, and applied
-to the transpose, in a disc `‖μ - A i i‖ ≤ C i`. Ostrowski's theorem interpolates between the two:
-for every exponent `0 ≤ α ≤ 1`, every eigenvalue lies in a disc
-`‖μ - A i i‖ ≤ R i ^ α * C i ^ (1 - α)`, the powers being real powers (`Real.rpow`).
+For a square matrix $`A` over a normed field, write $`R(i) = \sum_{k \ne i} \|A(i, k)\|` for the
+deleted sum of row $`i` and $`C(i) = \sum_{k \ne i} \|A(k, i)\|` for the deleted sum of column $`i`.
+Geršgorin's theorem places every eigenvalue $`\mu` of $`A` in a disc $`\|\mu - A i i\| \le R i`, and
+applied to the transpose, in a disc $`\|\mu - A i i\| \le C i`. Ostrowski's theorem interpolates
+between the two: for every exponent $`0 \le \alpha \le 1`, every eigenvalue lies in a disc
+$`\|\mu - A(i, i)\| \le R(i)^{\alpha} \cdot C(i)^{1 - \alpha}`, the powers being real powers
+({name}`Real.rpow`).
 
-For `α < 1` the theorem follows from the weighted Hölder inequality
-`Real.inner_le_weight_mul_Lp_of_nonneg` with exponent `(1 - α)⁻¹`; the endpoint `α = 1` is
-Geršgorin's theorem `eigenvalue_mem_ball`, and the endpoint `α = 0` is Geršgorin's theorem for the
-transpose of `A`.
+For $`\alpha < 1` the theorem follows from the weighted Hölder inequality
+{name}`Real.inner_le_weight_mul_Lp_of_nonneg` with exponent $`(1 - \alpha)^{-1}`; the endpoint
+$`\alpha = 1` is Geršgorin's theorem {name}`eigenvalue_mem_ball`, and the endpoint $`\alpha = 0` is
+Geršgorin's theorem for the transpose of $`A`.
 
 ## Main results
 
-* `Matrix.exists_norm_sub_diag_le_rpow_mul_rpow`: **Ostrowski's theorem** — for `0 ≤ α ≤ 1` and
-  an eigenvalue `μ` of `A`, some index `i` has `‖μ - A i i‖ ≤ R i ^ α * C i ^ (1 - α)`.
+* {forward}`Matrix.exists_norm_sub_diag_le_rpow_mul_rpow`: *Ostrowski's theorem* — for
+  $`0 \le \alpha \le 1` and an eigenvalue $`\mu` of $`A`, some index $`i` has
+  $`\|\mu - A(i, i)\| \le R(i)^{\alpha} \cdot C(i)^{1 - \alpha}`.
 
 ## References
 
@@ -48,8 +53,9 @@ namespace Matrix
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [NormedField K]
 
-/-- Ostrowski's theorem in terms of the Hölder exponent `p = (1 - α)⁻¹`: for `1 ≤ p`, every
-eigenvalue `μ` of `A` satisfies `‖μ - A i i‖ ≤ R i ^ (1 - p⁻¹) * C i ^ p⁻¹` for some `i`. -/
+/-- Ostrowski's theorem in terms of the Hölder exponent $`p = (1 - \alpha)^{-1}`: for $`1 \le p`,
+every eigenvalue {lean}`μ` of {lean}`A` satisfies
+$`\|\mu - A(i, i)\| \le R(i)^{1 - p^{-1}} \cdot C(i)^{p^{-1}}` for some $`i`. -/
 private theorem exists_norm_sub_diag_le_rpow_one_sub_inv_mul_rpow_inv {A : Matrix n n K} {μ : K}
     (hμ : μ ∈ spectrum K A) {p : ℝ} (hp : 1 ≤ p) :
     ∃ i, ‖μ - A i i‖ ≤
@@ -92,9 +98,10 @@ private theorem exists_norm_sub_diag_le_rpow_one_sub_inv_mul_rpow_inv {A : Matri
     exact sum_comm' fun i k ↦ by simp [ne_comm]
   exact (sum_lt_sum (fun i _ ↦ hle i) ⟨i, mem_univ i, hlt i hxi⟩).ne' hsum
 
-/-- **Ostrowski's theorem**: for an exponent `0 ≤ α ≤ 1`, every eigenvalue `μ` of a square matrix
-`A` over a normed field lies in some disc `‖μ - A i i‖ ≤ R i ^ α * C i ^ (1 - α)`, where `R i`
-and `C i` are the deleted sums of the norms of the entries of row `i` and column `i`. -/
+/-- *Ostrowski's theorem*: for an exponent $`0 \le \alpha \le 1`, every eigenvalue {lean}`μ` of a
+square matrix {lean}`A` over a normed field lies in some disc
+$`\|\mu - A(i, i)\| \le R(i)^{\alpha} \cdot C(i)^{1 - \alpha}`, where $`R(i)` and $`C(i)` are the
+deleted sums of the norms of the entries of row $`i` and column $`i`. -/
 theorem exists_norm_sub_diag_le_rpow_mul_rpow {A : Matrix n n K} {μ : K} (hμ : μ ∈ spectrum K A)
     {α : ℝ} (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) :
     ∃ i, ‖μ - A i i‖ ≤

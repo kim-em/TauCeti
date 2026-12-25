@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Algebra.Ring.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Rectangular partial isometries
 
@@ -17,7 +19,7 @@ projections. The coefficients may lie in any star-ordered ring with proper star.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, §4.6.
+* B. Blackadar, _K-Theory for Operator Algebras_, §4.6.
 -/
 
 public section

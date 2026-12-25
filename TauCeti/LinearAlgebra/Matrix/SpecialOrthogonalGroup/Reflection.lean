@@ -11,55 +11,62 @@ import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.QuadraticForm
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection matrices for the standard symmetric form
 
-The reflection of `Rⁿ` in the hyperplane orthogonal to a vector `v` has the matrix
-`1 - c • vecMulVec v v`, where the scalar `c` satisfies `c * (v ⬝ᵥ v) = 2`. Carrying the scalar
-as data rather than as `2 * ⅟(v ⬝ᵥ v)` makes the construction available over any commutative
-ring in which the norm of `v` happens to be invertible, makes it visibly natural in the
-coefficient ring, and makes the invariance of a reflection under rescaling its vector a
-one-line computation: putting `μ²c` on the unscaled-vector side gives the same matrix as
-putting `c` on the side whose vector is scaled by `μ`.
+The reflection of $`R^n` in the hyperplane orthogonal to a vector $`v` has the matrix
+$`1 - c \cdot \operatorname{vecMulVec}(v, v)`, where the scalar $`c` satisfies $`c (v \cdot v) = 2`.
+Carrying the scalar as data rather than as $`2 \cdot (v \cdot v)^{-1}` makes the construction
+available over any commutative ring in which the norm of $`v` happens to be invertible, makes it
+visibly natural in the coefficient ring, and makes the invariance of a reflection under rescaling
+its vector a one-line computation: putting $`\mu^2c` on the unscaled-vector side gives the same
+matrix as putting $`c` on the side whose vector is scaled by $`\mu`.
 
-Products of two such matrices are exactly the generators of the special orthogonal group
-supplied by `TauCeti.closure_reflection_mul_eq_matrixSpecialOrthogonalGroup`, once
-`toMatrix'_reflection` identifies the coordinate matrix of the reflection of the standard
-quadratic form with `reflectionMatrix`. They are packaged here as `TauCeti.reflectionPair`.
+Products of two such matrices are exactly the generators of the special orthogonal group supplied by
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Generation")}`TauCeti.closure_reflection_mul_eq_matrixSpecialOrthogonalGroup`,
+once {forward (full := TauCeti.toMatrix'_reflection)}`toMatrix'_reflection` identifies the
+coordinate matrix of the reflection of the standard quadratic form with
+{forward (full := TauCeti.reflectionMatrix)}`reflectionMatrix`. They are packaged here as
+{forward}`TauCeti.reflectionPair`.
 
-The last and largest section of the file builds one-parameter families joining such a product to
-the identity. Over an algebraically closed
-field of characteristic different from two, `exists_laurentPath_reflectionMatrix_mul` produces
-for every product of two reflections a single special orthogonal matrix over the Laurent
-polynomials `K[T;T⁻¹]` together with two units `a` and `b` of `K`, such that specializing the
-parameter `T` to `a` gives the identity and specializing it to `b` gives the given product; a
-specialization is any `K`-algebra map `K[T;T⁻¹] →ₐ[K] K`, so the units are exactly the
-admissible parameter values. The family reflects first in `v` and then in a vector moving
-through the plane spanned by `v` and `w`, chosen so that the moving vector has invertible norm
-throughout, and the two parameters are those at which the moving vector becomes proportional to
-`v`, respectively to `w`. Consuming these families is what proves the special orthogonal group
+The last and largest section of the file builds one-parameter families joining such a product to the
+identity. Over an algebraically closed field of characteristic different from two,
+{forward (full := TauCeti.exists_laurentPath_reflectionMatrix_mul)}`exists_laurentPath_reflectionMatrix_mul`
+produces for every product of two reflections a single special orthogonal matrix over the Laurent
+polynomials $`K[T;T^{-1}]` together with two units $`a` and $`b` of $`K`, such that specializing the
+parameter $`T` to $`a` gives the identity and specializing it to $`b` gives the given product; a
+specialization is any $`K`-algebra map from $`K[T;T^{-1}]` to $`K`, so the units are exactly the
+admissible parameter values. The family reflects first in $`v` and then in a vector moving through
+the plane spanned by $`v` and $`w`, chosen so that the moving vector has invertible norm throughout,
+and the two parameters are those at which the moving vector becomes proportional to $`v`,
+respectively to $`w`. Consuming these families is what proves the special orthogonal group
 geometrically connected: an idempotent regular function on the group is constant once right
-translation by every rational point fixes it, a point joined to the identity by such a family
-fixes every idempotent, and the generation theorem reduces the rational points to be handled to
-the products of two reflections.
+translation by every rational point fixes it, a point joined to the identity by such a family fixes
+every idempotent, and the generation theorem reduces the rational points to be handled to the
+products of two reflections.
 
 ## Main declarations
 
-* `TauCeti.reflectionMatrix`: the matrix of a reflection, with its normalizing scalar as data.
-* `TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`: Householder reflections carry a
-  vector over a linearly ordered field to a multiple of a basis vector of the same length.
-* `TauCeti.reflectionPair`: the product of two reflections, as a special orthogonal matrix.
-* `TauCeti.toMatrix'_reflection`: `reflectionMatrix` is the coordinate matrix of the reflection
-  of the standard quadratic form.
-* `TauCeti.exists_laurentPath_reflectionMatrix_mul`: over an algebraically closed field of
+* {forward}`TauCeti.reflectionMatrix`: the matrix of a reflection, with its normalizing scalar as
+  data.
+* {forward}`TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`: Householder reflections carry
+  a vector over a linearly ordered field to a multiple of a basis vector of the same length.
+* {forward}`TauCeti.reflectionPair`: the product of two reflections, as a special orthogonal matrix.
+* {forward}`TauCeti.toMatrix'_reflection`:
+  {forward (full := TauCeti.reflectionMatrix)}`reflectionMatrix` is the coordinate matrix of the
+  reflection of the standard quadratic form.
+* {forward}`TauCeti.exists_laurentPath_reflectionMatrix_mul`: over an algebraically closed field of
   characteristic different from two, every product of two reflections is joined to the identity
   by a one-parameter family of special orthogonal matrices over the Laurent polynomials.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
-* J. S. Milne, *Algebraic Groups* (2017), §2.3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3.
 -/
 
 public section
@@ -75,9 +82,9 @@ variable {R : Type u} [CommRing R] {S : Type w} [CommRing S]
 
 attribute [local instance] starRingOfComm
 
-/-- The matrix of the reflection of `Rⁿ` in the hyperplane orthogonal to `v`, for a scalar `c`
-playing the role of `2 / (v ⬝ᵥ v)`. It is a reflection precisely when `c * (v ⬝ᵥ v) = 2`, which
-is not part of the definition. -/
+/-- The matrix of the reflection of $`R^n` in the hyperplane orthogonal to {lean}`v`, for a scalar
+{lean}`c` playing the role of $`2 / (v \cdot v)`. It is a reflection precisely when
+$`c (v \cdot v) = 2`, which is not part of the definition. -/
 def reflectionMatrix (v : n → R) (c : R) : Matrix n n R := 1 - c • vecMulVec v v
 
 @[simp]
@@ -97,8 +104,8 @@ theorem map_reflectionMatrix (f : R →+* S) (v : n → R) (c : R) :
   ext i j
   simp [reflectionMatrix_apply, apply_ite f]
 
-/-- Scaling the vector by `μ` with scalar `c` gives the same matrix as keeping the vector
-unchanged and using scalar `μ²c`. -/
+/-- Scaling the vector by {lean}`μ` with scalar {lean}`c` gives the same matrix as keeping the
+vector unchanged and using scalar $`\mu^2c`. -/
 theorem reflectionMatrix_smul (v : n → R) (c μ : R) :
     reflectionMatrix (fun i => μ * v i) c = reflectionMatrix v (μ * μ * c) := by
   ext i j
@@ -106,7 +113,7 @@ theorem reflectionMatrix_smul (v : n → R) (c μ : R) :
   ring_nf
 
 /-- A reflection matrix is a rank-one perturbation of the identity, so the calculus of
-`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec` applies to it. -/
+{Lean.Doc.module}`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec` applies to it. -/
 theorem reflectionMatrix_eq_one_sub_vecMulVec (v : n → R) (c : R) :
     reflectionMatrix v c = 1 - vecMulVec (c • v) v := by
   rw [reflectionMatrix, smul_vecMulVec]
@@ -126,7 +133,7 @@ theorem reflectionMatrix_mem_orthogonalGroup [Fintype n] {v : n → R} {c : R}
   rw [Matrix.mem_orthogonalGroup_iff, transpose_reflectionMatrix]
   exact reflectionMatrix_mul_self hc
 
-/-- **A reflection matrix has determinant `-1`.** -/
+/-- *A reflection matrix has determinant $`-1`.* -/
 @[simp]
 theorem det_reflectionMatrix [Fintype n] {v : n → R} {c : R} (hc : c * (v ⬝ᵥ v) = 2) :
     (reflectionMatrix v c).det = -1 := by
@@ -141,7 +148,7 @@ section QuadraticForm
 variable [Fintype n]
 
 /-- The reflection of the standard quadratic form in a vector of invertible norm has
-`reflectionMatrix` as its coordinate matrix. -/
+{name}`reflectionMatrix` as its coordinate matrix. -/
 theorem toMatrix'_reflection (v : n → R)
     [Invertible (Matrix.toQuadraticForm' (1 : Matrix n n R) v)] :
     LinearMap.toMatrix'
@@ -157,7 +164,7 @@ theorem toMatrix'_reflection (v : n → R)
 end QuadraticForm
 
 variable [Fintype n] in
-/-- A reflection matrix acts on a vector `x` by `x ↦ x - c (v ⬝ᵥ x) v`. -/
+/-- A reflection matrix acts on a vector {lean}`x` by $`x \mapsto x - c (v \cdot x) v`. -/
 theorem reflectionMatrix_mulVec (v : n → R) (c : R) (x : n → R) :
     reflectionMatrix v c *ᵥ x = x - (c * (v ⬝ᵥ x)) • v := by
   rw [reflectionMatrix_eq_one_sub_vecMulVec, sub_mulVec, one_mulVec, vecMulVec_mulVec]
@@ -165,8 +172,8 @@ theorem reflectionMatrix_mulVec (v : n → R) (c : R) (x : n → R) :
   simp [mul_comm, mul_left_comm]
 
 variable [Fintype n] in
-/-- The reflection in `u` followed by the reflection in `u + w` takes a unit vector `u` to a unit
-vector `w`, provided `(u + w) ⬝ᵥ (u + w) ≠ 0`. -/
+/-- The reflection in {lean}`u` followed by the reflection in $`u + w` takes a unit vector {lean}`u`
+to a unit vector {lean}`w`, provided {lean}`(u + w) ⬝ᵥ (u + w) ≠ 0`. -/
 theorem reflectionMatrix_add_mulVec_reflectionMatrix_mulVec {K : Type*} [Field K] {u w : n → K}
     (hu : u ⬝ᵥ u = 1) (hw : w ⬝ᵥ w = 1) (hv : (u + w) ⬝ᵥ (u + w) ≠ 0) :
     reflectionMatrix (u + w) (2 / ((u + w) ⬝ᵥ (u + w))) *ᵥ (reflectionMatrix u 2 *ᵥ u) = w := by
@@ -186,9 +193,9 @@ theorem reflectionMatrix_add_mulVec_reflectionMatrix_mulVec {K : Type*} [Field K
   module
 
 variable [Fintype n] in
-/-- **Householder reflections.** Over a linearly ordered field, if `s * s = c ⬝ᵥ c` then some
-orthogonal matrix, a reflection or the identity, carries `c` to `s` times the basis vector at
-`i₀`. -/
+/-- *Householder reflections.* Over a linearly ordered field, if {lean}`s * s = c ⬝ᵥ c` then some
+orthogonal matrix, a reflection or the identity, carries {lean}`c` to {lean}`s` times the basis
+vector at {lean}`i₀`. -/
 theorem exists_mem_orthogonalGroup_mulVec_eq_smul_single {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {c : n → K} {s : K} (hs : s * s = c ⬝ᵥ c) (i₀ : n) :
     ∃ A ∈ Matrix.orthogonalGroup n K, A *ᵥ c = s • Pi.single i₀ 1 := by
@@ -226,7 +233,7 @@ theorem reflectionMatrix_mul_mem_specialOrthogonalGroup {v w : n → R} {c d : R
         (reflectionMatrix_mem_orthogonalGroup hd),
       by rw [Matrix.det_mul, det_reflectionMatrix hc, det_reflectionMatrix hd]; ring⟩
 
-/-- **The product of the reflections in two vectors with supplied normalizing scalars**, as an
+/-- *The product of the reflections in two vectors with supplied normalizing scalars*, as an
 element of the matrix special orthogonal group of the standard symmetric form. The scalars satisfy
 the displayed equations with the respective norms. -/
 def reflectionPair (v w : n → R) (c d : R) (hc : c * (v ⬝ᵥ v) = 2) (hd : d * (w ⬝ᵥ w) = 2) :
@@ -268,7 +275,7 @@ variable {K : Type u} [Field K]
 /-- The constant Laurent-polynomial vector attached to a vector over the coefficient field. -/
 private noncomputable def constVector (v : n → K) : n → K[T;T⁻¹] := fun i => C (v i)
 
-/-- The Laurent-polynomial vector `X • v + Y • w`. Its two coefficients travel along the
+/-- The Laurent-polynomial vector $`X \cdot v + Y \cdot w`. Its two coefficients travel along the
 family, and each endpoint of the family is a parameter at which one of them vanishes. -/
 private noncomputable def pathVector (v w : n → K) (X Y : K[T;T⁻¹]) : n → K[T;T⁻¹] :=
   fun i => X * C (v i) + Y * C (w i)
@@ -292,7 +299,7 @@ private theorem pathVector_dotProduct [Fintype n] (v w : n → K) (X Y X' Y' : K
   ring
 
 /-- Away from the endpoints only the coefficients of the path vector move, so a coefficient-field
-point of the family is the product of the reflection in `v` and the reflection in the
+point of the family is the product of the reflection in {lean}`v` and the reflection in the
 specialized path vector. -/
 private theorem map_reflectionMatrix_mul [Fintype n] (φ : K[T;T⁻¹] →ₐ[K] K) (v w : n → K) (c : K)
     (X Y E : K[T;T⁻¹]) :
@@ -329,9 +336,9 @@ private theorem reflectionMatrix_comp_pathVector_right (φ : K[T;T⁻¹] →ₐ[
       apply_laurentPolynomial_C_self, hX, zero_mul, zero_add]
   rw [h, reflectionMatrix_smul, hd]
 
-/-- Assembling a one-parameter family from path data: a coefficient pair `(X, Y)` for the
-moving vector, a normalizing scalar `E`, and two parameters at which one of the coefficients
-vanishes and the surviving reflection is the reflection in `v`, respectively in `w`. -/
+/-- Assembling a one-parameter family from path data: a coefficient pair $`(X, Y)` for the
+moving vector, a normalizing scalar {lean}`E`, and two parameters at which one of the coefficients
+vanishes and the surviving reflection is the reflection in {lean}`v`, respectively in {lean}`w`. -/
 private theorem exists_laurentPath_of_pathData [Fintype n] {v w : n → K}
     {c d : K} (hc : c * (v ⬝ᵥ v) = 2) (X Y E : K[T;T⁻¹]) (a b : Kˣ)
     (hE : E * (pathVector v w X Y ⬝ᵥ pathVector v w X Y) = 2)
@@ -362,8 +369,9 @@ private theorem exists_laurentPath_of_pathData [Fintype n] {v w : n → K}
       reflectionMatrix (pathVector v w X Y) E).map (φ : K[T;T⁻¹] →+* K) = _
     rw [map_reflectionMatrix_mul, reflectionMatrix_comp_pathVector_right φ hX hY]
 
-/-- **The degenerate case.** If `(v ⬝ᵥ w)² = (v ⬝ᵥ v)(w ⬝ᵥ w)`, there is a one-parameter family in
-`SO(n, K[T;T⁻¹])` from `1` to the product of the reflections in `v` and `w`. -/
+/-- *The degenerate case.* If $`(v \cdot w)^2 = (v \cdot v)(w \cdot w)`, there is a one-parameter
+family in $`\operatorname{SO}(n, K[T;T^{-1}])` from $`1` to the product of the reflections in
+{lean}`v` and {lean}`w`. -/
 private theorem exists_laurentPath_reflectionMatrix_mul_of_degenerate [Fintype n]
     [NeZero (2 : K)] {v w : n → K} {c d : K} (hc : c * (v ⬝ᵥ v) = 2) (hqv : v ⬝ᵥ v ≠ 0)
     (hqw : w ⬝ᵥ w ≠ 0) (hcv : c = 2 / (v ⬝ᵥ v)) (hdw : d = 2 / (w ⬝ᵥ w))
@@ -411,8 +419,8 @@ private theorem exists_laurentPath_reflectionMatrix_mul_of_degenerate [Fintype n
     field_simp
 
 omit [DecidableEq n] in
-/-- The squared norm of the moving vector in the nondegenerate case, where `s * s` is the
-discriminant `(v ⬝ᵥ w) * (v ⬝ᵥ w) - (v ⬝ᵥ v) * (w ⬝ᵥ w)`. -/
+/-- The squared norm of the moving vector in the nondegenerate case, where $`s \cdot s` is the
+discriminant {lean}`(v ⬝ᵥ w) * (v ⬝ᵥ w) - (v ⬝ᵥ v) * (w ⬝ᵥ w)`. -/
 private theorem pathVector_dotProduct_nondegenerate [Fintype n] {v w : n → K} {s : K}
     (hs : s * s = (v ⬝ᵥ w) * (v ⬝ᵥ w) - (v ⬝ᵥ v) * (w ⬝ᵥ w)) :
     pathVector v w (-C (v ⬝ᵥ w) + C s + T 1 * (-C (v ⬝ᵥ w) - C s))
@@ -429,8 +437,8 @@ private theorem pathVector_dotProduct_nondegenerate [Fintype n] {v w : n → K} 
   rw [hRHS]
   linear_combination (C (v ⬝ᵥ v) * (1 + T 1) * (1 + T 1)) * hC
 
-/-- The normalizing scalar `E = -(2 a s²)⁻¹ T⁻¹` of the nondegenerate path satisfies
-`E * (-(4 a s²) T) = 2`, where `-(4 a s²) T` is the squared norm of the moving vector. -/
+/-- The normalizing scalar $`E = -(2 a s^2)^{-1} T^{-1}` of the nondegenerate path satisfies
+$`E \cdot (-(4 a s^2) T) = 2`, where $`-(4 a s^2) T` is the squared norm of the moving vector. -/
 private theorem laurent_normalization_eq_two [NeZero (2 : K)] {a s : K} (ha : a ≠ 0)
     (hs0 : s ≠ 0) :
     C (-(2 * a * (s * s))⁻¹) * T (-1) * (C (-(4 * a * (s * s))) * T 1) = (2 : K[T;T⁻¹]) := by
@@ -448,7 +456,7 @@ private theorem laurent_normalization_eq_two [NeZero (2 : K)] {a s : K} (ha : a 
           ring]
         exact map_ofNat C 2
 
-/-- At the parameter `-1` of the nondegenerate path, the moving vector is proportional to `v`. -/
+/-- At the parameter $`-1` of the nondegenerate path, the moving vector is proportional to $`v`. -/
 private theorem eval_nondegenerate_of_eq_neg_one [NeZero (2 : K)] {a b s : K} (ha : a ≠ 0)
     (hs0 : s ≠ 0) (φ : K[T;T⁻¹] →ₐ[K] K) (hφ : φ (T 1) = -1) :
     φ (C a + T 1 * C a) = 0 ∧
@@ -471,8 +479,9 @@ private theorem eval_nondegenerate_of_eq_neg_one [NeZero (2 : K)] {a b s : K} (h
   rw [hX, hEv]
   field_simp
 
-/-- At the parameter `-(b - s) / (b + s)` of the nondegenerate path, the moving vector is
-proportional to `w`; here `a = v ⬝ᵥ v`, `b = v ⬝ᵥ w`, `q = w ⬝ᵥ w` and `(b + s) (b - s) = a q`. -/
+/-- At the parameter $`-(b - s) / (b + s)` of the nondegenerate path, the moving vector is
+proportional to $`w`; here $`a = v \cdot v`, $`b = v \cdot w`, $`q = w \cdot w` and
+$`(b + s) (b - s) = a q`. -/
 private theorem eval_nondegenerate_of_eq_div [NeZero (2 : K)] {a b s q : K} (ha : a ≠ 0)
     (hq : q ≠ 0) (hs0 : s ≠ 0) (hbps : b + s ≠ 0) (hbms : b - s ≠ 0)
     (hfac : (b + s) * (b - s) = a * q) (φ : K[T;T⁻¹] →ₐ[K] K) (u : Kˣ)
@@ -502,10 +511,11 @@ private theorem eval_nondegenerate_of_eq_div [NeZero (2 : K)] {a b s q : K} (ha 
   rw [hY, hEv, hms]
   field_simp
 
-/-- **The nondegenerate case.** Over an algebraically closed field, if
-`(v ⬝ᵥ w)² - (v ⬝ᵥ v)(w ⬝ᵥ w) ≠ 0`, there is a one-parameter family in `SO(n, K[T;T⁻¹])` from `1`
-to the product of the reflections in `v` and `w`. The plane spanned by `v` and `w` has an isotropic
-basis `e`, `f`, and `e + t • f` sweeps out its anisotropic lines as `t` runs through the units. -/
+/-- *The nondegenerate case.* Over an algebraically closed field, if
+$`(v \cdot w)^2 - (v \cdot v)(w \cdot w) \ne 0`, there is a one-parameter family in
+$`\operatorname{SO}(n, K[T;T^{-1}])` from $`1` to the product of the reflections in {lean}`v` and
+{lean}`w`. The plane spanned by {lean}`v` and {lean}`w` has an isotropic basis $`e`, $`f`, and
+$`e + t \cdot f` sweeps out its anisotropic lines as $`t` runs through the units. -/
 private theorem exists_laurentPath_reflectionMatrix_mul_of_nondegenerate [Fintype n]
     [NeZero (2 : K)] [IsAlgClosed K] {v w : n → K} {c d : K} (hc : c * (v ⬝ᵥ v) = 2)
     (hqv : v ⬝ᵥ v ≠ 0) (hqw : w ⬝ᵥ w ≠ 0) (hcv : c = 2 / (v ⬝ᵥ v)) (hdw : d = 2 / (w ⬝ᵥ w))
@@ -537,16 +547,16 @@ private theorem exists_laurentPath_reflectionMatrix_mul_of_nondegenerate [Fintyp
       (Units.val_mk0 _) hφ
     exact ⟨hX, by rw [hdw, hE]⟩
 
-/-- **Every product of two reflections is joined to the identity by a one-parameter family of
-special orthogonal matrices over the Laurent polynomials.**
+/-- *Every product of two reflections is joined to the identity by a one-parameter family of
+special orthogonal matrices over the Laurent polynomials.*
 
-Both reflection vectors are anisotropic, so they span either a degenerate or a nondegenerate
-plane. In the degenerate case the two vectors are joined, up to scaling, by an affine line of
-vectors of constant norm. In the nondegenerate case the plane has, over an algebraically closed
-field, a basis of two isotropic vectors `e` and `f`, and `e + t • f` runs through every
-anisotropic line of the plane as `t` runs through the units. Reflecting first in `v` and then in
-the moving vector gives the family, and its two endpoints are the parameters at which the moving
-vector is proportional to `v`, respectively to `w`. -/
+Both reflection vectors are anisotropic, so they span either a degenerate or a nondegenerate plane.
+In the degenerate case the two vectors are joined, up to scaling, by an affine line of vectors of
+constant norm. In the nondegenerate case the plane has, over an algebraically closed field, a basis
+of two isotropic vectors $`e` and $`f`, and $`e + t \cdot f` runs through every anisotropic line of
+the plane as $`t` runs through the units. Reflecting first in {lean}`v` and then in the moving
+vector gives the family, and its two endpoints are the parameters at which the moving vector is
+proportional to {lean}`v`, respectively to {lean}`w`. -/
 theorem exists_laurentPath_reflectionMatrix_mul [Fintype n] [NeZero (2 : K)] [IsAlgClosed K]
     {v w : n → K} {c d : K} (hc : c * (v ⬝ᵥ v) = 2) (hd : d * (w ⬝ᵥ w) = 2) :
     ∃ (M : Matrix.specialOrthogonalGroup n K[T;T⁻¹]) (a b : Kˣ),

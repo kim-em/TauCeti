@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Trace.Pi
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing an integral tracial form by matrices
@@ -22,21 +25,25 @@ arbitrary finite index types.
 
 ## Main results
 
-* `LinearMap.exists_algHom_trace_eq_pi_matrix` realizes the form by matrices indexed by any
+* {forward}`LinearMap.exists_algHom_trace_eq_pi_matrix` realizes the form by matrices indexed by any
   finite type whose cardinality is its value at one.
 
 ## Provenance
 
-`LinearMap.exists_algHom_trace_eq_pi_matrix` adapts the repeated-block construction
-of `New.exists_rep_of_trace` in `src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`
-in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The algebra-homomorphism formulation over commutative semirings
-is new here.
+{forward}`LinearMap.exists_algHom_trace_eq_pi_matrix` adapts the repeated-block construction of
+the source's trace-realization lemma in
+[src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations] in
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The algebra-homomorphism formulation over commutative semirings is
+new here.
 
 ## References
 
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

@@ -14,39 +14,45 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
 import TauCeti.Algebra.Ring.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-stochastic matrices: transition couplings and discounted resolvents
 
-Given two vectors `p q : ι → R` on a finite index type with equal total sum and `q` nonnegative
-over a linearly ordered field, `Matrix.exists_mem_rowStochastic_vecMul_eq` constructs a
-row-stochastic matrix `M ∈ Matrix.rowStochastic R ι` satisfying `p ᵥ* M = q` whose off-diagonal
-transported mass from each index `i` equals `max (p i - q i) 0`.
+Given two vectors $`p q : \iota \to R` on a finite index type with equal total sum and $`q`
+nonnegative over a linearly ordered field, {forward}`Matrix.exists_mem_rowStochastic_vecMul_eq`
+constructs a row-stochastic matrix $`M` (a member of {name}`Matrix.rowStochastic`) satisfying
+$`p M = q` whose off-diagonal transported mass from each index $`i` equals
+$`\max(p(i) - q(i), 0)`.
 
-For probability distributions on `ι`, this yields an optimal Markov transition kernel mapping `p`
-to `q` whose total probability of changing state equals the total-variation distance
-`∑ i, max (p i - q i) 0 = (1 / 2) ∑ i, |p i - q i|`.
+For probability distributions on $`\iota`, this yields an optimal Markov transition kernel mapping
+$`p` to $`q` whose total probability of changing state equals the total-variation distance
+$`\sum_i \max(p(i) - q(i), 0) = \frac{1}{2} \sum_i |p(i) - q(i)|`.
 
-For a row-stochastic matrix `P` and a discount `0 ≤ c < 1`, the matrix `1 - c • P` is
-invertible, and its inverse `Ring.inverse (1 - c • P)`, the discounted resolvent
-`∑ₙ cⁿ Pⁿ`, has nonnegative entries and row sums `(1 - c)⁻¹`. These facts are proved by the
-discrete maximum principle `Matrix.nonneg_of_eq_add_smul_mulVec`, without norms or series: a
-solution of `x = b + c • P *ᵥ x` with `b ≥ 0` is nonnegative, because at a minimal coordinate
-`x i ≥ c x i`.
+For a row-stochastic matrix $`P` and a discount $`0 \le c < 1`, the matrix $`1 - c \cdot P` is
+invertible, and its inverse $`(1 - c \cdot P)^{-1}` (as {name}`Ring.inverse`), the discounted
+resolvent $`\sum_n c^n P^n`, has nonnegative entries and row sums $`(1 - c)^{-1}`. These facts
+are proved by the discrete maximum principle {forward}`Matrix.nonneg_of_eq_add_smul_mulVec`,
+without norms or series: a solution of $`x = b + c \cdot (P x)` with $`b \ge 0` is nonnegative,
+because at a minimal coordinate $`x i \ge c x i`.
 
 ## Main results
 
-* `Matrix.exists_mem_rowStochastic_vecMul_eq`: existence of a row-stochastic transition matrix
-  mapping `p` to `q` with minimal off-diagonal mass `p i * (1 - M i i) = max (p i - q i) 0`.
-* `Matrix.isUnit_one_sub_smul_of_mem_rowStochastic`: `1 - c • P` is a unit for `0 ≤ c < 1`.
-* `Matrix.ringInverse_one_sub_smul_nonneg`: the entries of `Ring.inverse (1 - c • P)` are
+* {forward}`Matrix.exists_mem_rowStochastic_vecMul_eq`: existence of a row-stochastic transition
+  matrix mapping $`p` to $`q` with minimal off-diagonal mass
+  $`p(i) \cdot (1 - M(i, i)) = \max(p(i) - q(i), 0)`.
+* {forward}`Matrix.isUnit_one_sub_smul_of_mem_rowStochastic`: $`1 - c \cdot P` is a unit for
+  $`0 \le c < 1`.
+* {forward}`Matrix.ringInverse_one_sub_smul_nonneg`: the entries of $`(1 - c \cdot P)^{-1}` are
   nonnegative.
-* `Matrix.ringInverse_one_sub_smul_mulVec_one`: the row sums of `Ring.inverse (1 - c • P)` are
-  `(1 - c)⁻¹`.
-* `Matrix.eq_one_of_map_mulVec_eq_smul_of_apply_eq`: viewed over an algebra without zero
+* {forward}`Matrix.ringInverse_one_sub_smul_mulVec_one`: the row sums of $`(1 - c \cdot P)^{-1}`
+  are $`(1 - c)^{-1}`.
+* {forward}`Matrix.eq_one_of_map_mulVec_eq_smul_of_apply_eq`: viewed over an algebra without zero
   divisors, a row-stochastic matrix fixes the constant vectors
-  (`Matrix.map_mulVec_const_of_mem_rowStochastic`), so a nonzero constant eigenvector has
-  eigenvalue `1`.
+  ({forward}`Matrix.map_mulVec_const_of_mem_rowStochastic`), so a nonzero constant eigenvector has
+  eigenvalue $`1`.
 -/
 
 public section
@@ -55,9 +61,10 @@ namespace Matrix
 
 open Finset
 
-/-- Given vectors `p q : ι → R` with equal total sum and `q` nonnegative over a linearly ordered
-field, there exists a row-stochastic matrix `M` satisfying `p ᵥ* M = q` such that each index `i`
-transports mass `p i * (1 - M i i) = max (p i - q i) 0` off the diagonal. -/
+/-- Given vectors $`p q : \iota \to R` with equal total sum and {lean}`q` nonnegative over a
+linearly ordered field, there exists a row-stochastic matrix $`M` satisfying $`p M = q` such that
+each index $`i` transports mass $`p(i) \cdot (1 - M(i, i)) = \max(p(i) - q(i), 0)` off the diagonal.
+-/
 theorem exists_mem_rowStochastic_vecMul_eq {R ι : Type*} [Fintype ι] [DecidableEq ι]
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] {p q : ι → R}
     (hsum : ∑ i, p i = ∑ i, q i) (hq : ∀ i, 0 ≤ q i) :
@@ -157,8 +164,8 @@ section ConstantVector
 variable {R 𝕜 n : Type*} [Fintype n] [DecidableEq n] [CommSemiring R] [PartialOrder R]
   [IsOrderedRing R] [CommSemiring 𝕜] [Algebra R 𝕜] {P : Matrix n n R}
 
-/-- A row-stochastic matrix over `R`, viewed over an `R`-algebra `𝕜`, fixes the constant
-vectors. -/
+/-- A row-stochastic matrix over {lean}`R`, viewed over an {lean}`R`-algebra {lean}`𝕜`, fixes the
+constant vectors. -/
 @[simp]
 theorem map_mulVec_const_of_mem_rowStochastic (hP : P ∈ rowStochastic R n) (a : 𝕜) :
     P.map (algebraMap R 𝕜) *ᵥ (fun _ ↦ a) = fun _ ↦ a := by
@@ -166,8 +173,8 @@ theorem map_mulVec_const_of_mem_rowStochastic (hP : P ∈ rowStochastic R n) (a 
   simp only [mulVec, dotProduct, map_apply, ← Finset.sum_mul, ← map_sum,
     sum_row_of_mem_rowStochastic hP, map_one, one_mul]
 
-/-- A nonzero constant eigenvector of a row-stochastic matrix over `R`, viewed over an `R`-algebra
-`𝕜` without zero divisors, has eigenvalue `1`. -/
+/-- A nonzero constant eigenvector of a row-stochastic matrix over {lean}`R`, viewed over an
+{lean}`R`-algebra {lean}`𝕜` without zero divisors, has eigenvalue $`1`. -/
 theorem eq_one_of_map_mulVec_eq_smul_of_apply_eq [IsDomain 𝕜] (hP : P ∈ rowStochastic R n)
     {v : n → 𝕜} (hv : v ≠ 0) {c : 𝕜} (hc : P.map (algebraMap R 𝕜) *ᵥ v = c • v)
     (hconst : ∀ i j, v i = v j) : c = 1 := by
@@ -184,8 +191,8 @@ section Resolvent
 variable {R n : Type*} [Fintype n] [DecidableEq n] [Field R] [LinearOrder R]
   [IsStrictOrderedRing R] {P : Matrix n n R} {c : R}
 
-/-- **Discrete maximum principle.** For a row-stochastic matrix `P` and `0 ≤ c < 1`, a solution
-of `x = b + c • P *ᵥ x` with nonnegative `b` is nonnegative. -/
+/-- *Discrete maximum principle.* For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, a
+solution of {lean}`x = b + c • P *ᵥ x` with nonnegative {lean}`b` is nonnegative. -/
 theorem nonneg_of_eq_add_smul_mulVec (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c) (hc₁ : c < 1)
     {b x : n → R} (hb : 0 ≤ b) (hx : x = b + c • P *ᵥ x) : 0 ≤ x := by
   cases isEmpty_or_nonempty n
@@ -207,7 +214,8 @@ theorem nonneg_of_eq_add_smul_mulVec (hP : P ∈ rowStochastic R n) (hc₀ : 0 �
     exact (mul_nonneg_iff_of_pos_left (sub_pos.2 hc₁)).1 h
   exact fun i ↦ h₀.trans (hmin i)
 
-/-- For a row-stochastic matrix `P` and `0 ≤ c < 1`, the matrix `1 - c • P` is a unit. -/
+/-- For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, the matrix $`1 - c \cdot P` is a unit.
+-/
 theorem isUnit_one_sub_smul_of_mem_rowStochastic (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c)
     (hc₁ : c < 1) : IsUnit (1 - c • P) := by
   have key (z : n → R) (hz : (1 - c • P) *ᵥ z = 0) : 0 ≤ z :=
@@ -220,32 +228,32 @@ theorem isUnit_one_sub_smul_of_mem_rowStochastic (hP : P ∈ rowStochastic R n) 
   have h₂ := key (y - x) (by rw [mulVec_sub, hxy, sub_self])
   exact le_antisymm (sub_nonneg.1 h₂) (sub_nonneg.1 h₁)
 
-/-- For a row-stochastic matrix `P` and `0 ≤ c < 1`, the resolvent `Ring.inverse (1 - c • P)`
-maps nonnegative vectors to nonnegative vectors. -/
+/-- For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, the resolvent
+{lean}`Ring.inverse (1 - c • P)` maps nonnegative vectors to nonnegative vectors. -/
 theorem ringInverse_one_sub_smul_mulVec_nonneg (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c)
     (hc₁ : c < 1) {b : n → R} (hb : 0 ≤ b) : 0 ≤ Ring.inverse (1 - c • P) *ᵥ b := by
   refine nonneg_of_eq_add_smul_mulVec hP hc₀ hc₁ hb ?_
   conv_lhs => rw [Ring.inverse_one_sub_eq (isUnit_one_sub_smul_of_mem_rowStochastic hP hc₀ hc₁)]
   rw [add_mulVec, one_mulVec, smul_mul_assoc, smul_mulVec, mulVec_mulVec]
 
-/-- For a row-stochastic matrix `P` and `0 ≤ c < 1`, the entries of the resolvent
-`Ring.inverse (1 - c • P)` are nonnegative. -/
+/-- For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, the entries of the resolvent
+{lean}`Ring.inverse (1 - c • P)` are nonnegative. -/
 theorem ringInverse_one_sub_smul_nonneg (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c)
     (hc₁ : c < 1) (i j : n) : 0 ≤ Ring.inverse (1 - c • P) i j := by
   have h := ringInverse_one_sub_smul_mulVec_nonneg hP hc₀ hc₁
     (b := Pi.single j 1) (Pi.single_nonneg.2 zero_le_one) i
   rwa [mulVec_single_one] at h
 
-/-- For a row-stochastic matrix `P` and `0 ≤ c < 1`, the entries of `P * Ring.inverse (1 - c • P)`
-are nonnegative. -/
+/-- For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, the entries of
+{lean}`P * Ring.inverse (1 - c • P)` are nonnegative. -/
 theorem mul_ringInverse_one_sub_smul_nonneg (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c)
     (hc₁ : c < 1) (i j : n) : 0 ≤ (P * Ring.inverse (1 - c • P)) i j := by
   rw [Matrix.mul_apply]
   exact Finset.sum_nonneg fun k _ ↦
     mul_nonneg (hP.1 i k) (ringInverse_one_sub_smul_nonneg hP hc₀ hc₁ k j)
 
-/-- For a row-stochastic matrix `P` and `0 ≤ c < 1`, the resolvent `Ring.inverse (1 - c • P)`
-has row sums `(1 - c)⁻¹`. -/
+/-- For a row-stochastic matrix {lean}`P` and $`0 \le c < 1`, the resolvent
+{lean}`Ring.inverse (1 - c • P)` has row sums $`(1 - c)^{-1}`. -/
 theorem ringInverse_one_sub_smul_mulVec_one (hP : P ∈ rowStochastic R n) (hc₀ : 0 ≤ c)
     (hc₁ : c < 1) : Ring.inverse (1 - c • P) *ᵥ 1 = (1 - c)⁻¹ • 1 := by
   have hu := isUnit_one_sub_smul_of_mem_rowStochastic hP hc₀ hc₁

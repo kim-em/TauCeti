@@ -15,24 +15,31 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Alternating
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Solvable
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.CongruenceKernel
 import TauCeti.LinearAlgebra.Projectivization.PSL.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition factors of `SL₂(ℤ/Nℤ)` and non-isomorphism with alternating groups
+# Composition factors of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` and non-isomorphism with
+alternating groups
 
 This file gives a necessary condition on the nonabelian simple subnormal sections of
-`SL₂(ℤ/Nℤ)` (`N ≠ 0`) and rules out alternating groups of degree `≥ 6`:
+$`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` ($`N \ne 0`) and rules out alternating groups of
+degree $`\ge 6`:
 
-* `Matrix.SpecialLinearGroup.exists_prime_dvd_psl_mulEquiv_of_hasSubnormalSection`: every
-  nonabelian simple subnormal section of `SL₂(ℤ/Nℤ)` (`N ≠ 0`) is isomorphic to `PSL₂(𝔽_ℓ)` for
-  a prime `ℓ ≥ 5` dividing `N`.
-* `Matrix.SpecialLinearGroup.not_hasSubnormalSection_alternatingGroup`: no alternating group `A_α`
-  with `6 ≤ Nat.card α` occurs as a subnormal section of `SL₂(ℤ/Nℤ)` (`N ≠ 0`).
+* {forward}`Matrix.SpecialLinearGroup.exists_prime_dvd_psl_mulEquiv_of_hasSubnormalSection`: every
+  nonabelian simple subnormal section of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` ($`N \ne 0`)
+  is isomorphic to $`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})` for a prime
+  $`\mathcal{l} \ge 5` dividing $`N`.
+* {forward}`Matrix.SpecialLinearGroup.not_hasSubnormalSection_alternatingGroup`: no alternating
+  group $`A_{\alpha}` with {forward_lean}`6 ≤ Nat.card α` occurs as a subnormal section of
+  $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` ($`N \ne 0`).
 
 ## References
 
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton University
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton University
   Press, 1971, §1.6.
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer, 2005, §1.2.
 -/
 
@@ -42,9 +49,11 @@ open scoped MatrixGroups
 
 namespace Matrix.SpecialLinearGroup
 
-/-- **Necessary condition on nonabelian simple composition factors of `SL₂(ℤ/Nℤ)`.** For
-`N ≠ 0`, every nonabelian simple group `S` occurring as a subnormal section of `SL₂(ℤ/Nℤ)` is
-isomorphic to `PSL₂(𝔽_ℓ)` for a prime `ℓ ≥ 5` dividing `N`. -/
+/-- *Necessary condition on nonabelian simple composition factors of
+$`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})`.* For $`N \ne 0`, every nonabelian simple group
+{lean}`S` occurring as a subnormal section of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` is
+isomorphic to $`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})` for a prime $`\mathcal{l} \ge 5`
+dividing {lean}`N`. -/
 theorem exists_prime_dvd_psl_mulEquiv_of_hasSubnormalSection {N : ℕ} (hN : N ≠ 0) {S : Type*}
     [Group S] [IsSimpleGroup S] (hnc : ¬ IsMulCommutative S)
     (hS : TauCeti.HasSubnormalSection SL(2, ZMod N) S) :
@@ -74,8 +83,8 @@ theorem exists_prime_dvd_psl_mulEquiv_of_hasSubnormalSection {N : ℕ} (hN : N �
       ProjectiveSpecialLinearGroup.isSimpleGroup_of_four_le_natCard (by rw [Nat.card_zmod]; omega)
     exact ⟨ℓ, hℓ_prime, hℓ5, hℓ_dvd, hpsl.nonempty_mulEquiv_of_isSimpleGroup⟩
 
-/-- **No alternating group `A_α` of degree `≥ 6` occurs as a subnormal section of `SL₂(ℤ/Nℤ)`**
-(`N ≠ 0`). -/
+/-- *No alternating group $`A_{\alpha}` of degree $`\ge 6` occurs as a subnormal section of
+$`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})`* ($`N \ne 0`). -/
 theorem not_hasSubnormalSection_alternatingGroup {N : ℕ} (hN : N ≠ 0) {α : Type*}
     [Fintype α] [DecidableEq α] (hα : 6 ≤ Nat.card α) :
     ¬ TauCeti.HasSubnormalSection SL(2, ZMod N) (alternatingGroup α) := fun hsec ↦ by

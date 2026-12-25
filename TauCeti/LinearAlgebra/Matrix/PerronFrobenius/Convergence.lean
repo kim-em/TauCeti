@@ -13,30 +13,34 @@ import TauCeti.Algebra.Ring.Commute
 import TauCeti.Analysis.Matrix.SpectralPower
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the normalized powers of a primitive matrix
 
-Let `A` be a primitive real matrix with Perron root `r`, right Perron vector `v` and left Perron
-vector `u`, both strictly positive. Then `A ^ k / r ^ k` converges to the rank-one projection
-`v uᵀ / (u ⬝ᵥ v)` (`Matrix.IsPrimitive.tendsto_inv_pow_smul_pow`).
+Let $`A` be a primitive real matrix with Perron root $`r`, right Perron vector $`v` and left Perron
+vector $`u`, both strictly positive. Then $`A^k / r^k` converges to the rank-one projection
+$`v u^{\mathsf{T}} / (u \cdot v)` ({forward}`Matrix.IsPrimitive.tendsto_inv_pow_smul_pow`).
 
-Write `P = v uᵀ / (u ⬝ᵥ v)` and `R = A - r P`. Then `P` is idempotent, commutes with `A`, and
-`P R = R P = 0`, so `A ^ (k + 1) = r ^ (k + 1) P + R ^ (k + 1)`. A nonzero complex eigenvalue of
-`R` is an eigenvalue of `A` with an eigenvector killed by `P`. It is not `r`, since every complex
-eigenvector of `A` at `r` is a multiple of `v`; so it has modulus less than `r` by strict
-dominance (`Matrix.IsPrimitive.norm_lt_of_mulVec_eq_smul`). The spectral radius of `R / r` is
-therefore less than one, and its powers tend to zero
-(`Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`).
+Write $`P = v u^{\mathsf{T}} / (u \cdot v)` and $`R = A - r P`. Then $`P` is idempotent, commutes
+with $`A`, and $`P R = R P = 0`, so $`A^{k + 1} = r^{k + 1} P + R^{k + 1}`. A nonzero complex
+eigenvalue of $`R` is an eigenvalue of $`A` with an eigenvector killed by $`P`. It is not $`r`,
+since every complex eigenvector of $`A` at $`r` is a multiple of $`v`; so it has modulus less than
+$`r` by strict dominance ({name}`Matrix.IsPrimitive.norm_lt_of_mulVec_eq_smul`). The spectral radius
+of $`R / r` is therefore less than one, and its powers tend to zero
+({name}`Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`).
 
 ## Main results
 
-* `Matrix.IsPrimitive.tendsto_inv_pow_smul_pow`: `A ^ k / r ^ k → v uᵀ / (u ⬝ᵥ v)`.
+* {forward}`Matrix.IsPrimitive.tendsto_inv_pow_smul_pow`:
+  $`A^k / r^k \to v u^{\mathsf{T}} / (u \cdot v)`.
 
 ## References
 
-* E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006), Chapter 1, Theorem 1.2.
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* E. Seneta, _Non-negative Matrices and Markov Chains_, Springer (2006), Chapter 1, Theorem 1.2.
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Lemma 8.2.7 and Theorem 8.5.1.
 -/
 
@@ -50,8 +54,9 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {A : Matrix n n ℝ} {u v : n → ℝ} {r : ℝ}
 
-/-- If `A = r P + R` with `P = v uᵀ / (u ⬝ᵥ v)` the Perron projection of a primitive matrix and
-`P R = 0`, then every complex eigenvalue of `R` has modulus less than `r`. -/
+/-- If $`A = r P + R` with $`P = v u^{\mathsf{T}} / (u \cdot v)` the Perron projection of a
+primitive matrix and $`P R = 0`, then every complex eigenvalue of {lean}`R` has modulus less than
+{lean}`r`. -/
 private theorem IsPrimitive.norm_lt_of_mulVec_eq_smul_of_perron_mul_eq_zero
     (hA : A.IsPrimitive) (hv : ∀ i, 0 < v i) (hAv : A *ᵥ v = r • v) (huv : 0 < u ⬝ᵥ v)
     (hr : 0 < r) {R : Matrix n n ℝ} (hA1 : A = r • ((u ⬝ᵥ v)⁻¹ • vecMulVec v u) + R)
@@ -92,8 +97,10 @@ private theorem IsPrimitive.norm_lt_of_mulVec_eq_smul_of_perron_mul_eq_zero
     exact Complex.ofReal_ne_zero.2 (mul_ne_zero (inv_ne_zero huv.ne') (hv i₀).ne')
   · exact hA.norm_lt_of_mulVec_eq_smul hv hAv hz hAz hevr
 
-/-- With `A = r P + R` as in `norm_lt_of_mulVec_eq_smul_of_perron_mul_eq_zero`, the powers of
-`R / r` tend to zero: the complex eigenvalues of `R / r` have modulus less than one. -/
+/-- With $`A = r P + R` as in
+{name (full := Matrix.IsPrimitive.norm_lt_of_mulVec_eq_smul_of_perron_mul_eq_zero)}`norm_lt_of_mulVec_eq_smul_of_perron_mul_eq_zero`,
+the powers of $`R / r` tend to zero: the complex eigenvalues of $`R / r` have modulus less than one.
+-/
 private theorem IsPrimitive.isTopologicallyNilpotent_of_perron_mul_eq_zero [Nonempty n]
     (hA : A.IsPrimitive) (hv : ∀ i, 0 < v i) (hAv : A *ᵥ v = r • v) (huv : 0 < u ⬝ᵥ v)
     (hr : 0 < r) {R : Matrix n n ℝ} (hA1 : A = r • ((u ⬝ᵥ v)⁻¹ • vecMulVec v u) + R)
@@ -114,9 +121,9 @@ private theorem IsPrimitive.isTopologicallyNilpotent_of_perron_mul_eq_zero [None
   rw [ENNReal.coe_one, ← ofReal_norm]
   exact ENNReal.ofReal_lt_one.2 (by nlinarith [norm_nonneg μ])
 
-/-- **Perron–Frobenius convergence.** Let `A` be a primitive real matrix with `A v = r v` and
-`u A = r u` for strictly positive vectors `u` and `v`. Then `A ^ k / r ^ k` converges to the
-rank-one projection `v uᵀ / (u ⬝ᵥ v)`. -/
+/-- *Perron–Frobenius convergence.* Let {lean}`A` be a primitive real matrix with $`A v = r v` and
+$`u A = r u` for strictly positive vectors {lean}`u` and {lean}`v`. Then $`A^k / r^k` converges to
+the rank-one projection $`v u^{\mathsf{T}} / (u \cdot v)`. -/
 theorem IsPrimitive.tendsto_inv_pow_smul_pow (hA : A.IsPrimitive) (hv : ∀ i, 0 < v i)
     (hAv : A *ᵥ v = r • v) (hu : ∀ i, 0 < u i) (huA : u ᵥ* A = r • u) :
     Tendsto (fun k : ℕ ↦ (r ^ k)⁻¹ • A ^ k) atTop (𝓝 ((u ⬝ᵥ v)⁻¹ • vecMulVec v u)) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.BlockSucc
 
+set_option doc.verso true
+
 /-!
 # Stabilization of special orthogonal matrices
 

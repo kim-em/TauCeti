@@ -12,33 +12,40 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors and invariant subspaces of transvections
 
-The transvection `transvection i j c` adds `c` times the `j`-th coordinate of a vector to its
-`i`-th coordinate (`Matrix.transvection_mulVec`). So it fixes a vector `v` exactly when
-`c * v j = 0`; when `c` is not a zero divisor and `i ≠ j`, its fixed vectors form the coordinate
-hyperplane `{v | v j = 0}`. In `K²` the two opposite unipotents `[[1, a], [0, 1]]` and
-`[[1, 0], [b, 1]]` with `a, b ≠ 0` therefore have the distinct fixed lines `K e₀` and `K e₁`.
-They have no common invariant line: the only subspaces of `K²` stable under both are `0` and
-`K²` (`Matrix.eq_bot_or_eq_top_of_transvection_mulVec_mem`). Since this holds over every field,
-any group containing two such matrices acts absolutely irreducibly on `K²`.
+The transvection $`\operatorname{transvection}(i, j, c)` adds $`c` times the $`j`-th coordinate of a
+vector to its $`i`-th coordinate ({forward}`Matrix.transvection_mulVec`). So it fixes a vector $`v`
+exactly when $`c \cdot v(j) = 0`; when $`c` is not a zero divisor and $`i \ne j`, its fixed vectors
+form the coordinate hyperplane $`\{v \mid v(j) = 0\}`. In $`K^2` the two opposite unipotents
+$`[[1, a], [0, 1]]` and $`[[1, 0], [b, 1]]` with $`a, b \ne 0` therefore have the distinct fixed
+lines $`K e_0` and $`K e_1`. They have no common invariant line: the only subspaces of $`K^2` stable
+under both are $`0` and $`K^2` ({forward}`Matrix.eq_bot_or_eq_top_of_transvection_mulVec_mem`).
+Since this holds over every field, any group containing two such matrices acts absolutely
+irreducibly on $`K^2`.
 
-The image of `transvection i j c` minus the identity is the line spanned by
-`Pi.single i c` (`Matrix.range_mulVecLin_transvection_sub_one`). Over a domain with `c ≠ 0`, the
-quotient of `n → R` by this line has rank `card n - 1`
-(`Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one`).
+The image of $`\operatorname{transvection}(i, j, c)` minus the identity is the line spanned by
+{name}`Pi.single` applied to $`i` and $`c` ({forward}`Matrix.range_mulVecLin_transvection_sub_one`).
+Over a domain with $`c \ne 0`, the quotient of $`n \to R` by this line has rank
+$`\operatorname{card} n - 1`
+({forward}`Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one`).
 
 ## Main results
 
-* `Matrix.transvection_mulVec`: `transvection i j c *ᵥ v = v + Pi.single i (c * v j)`.
-* `Matrix.transvection_mulVec_eq_self_iff`: the fixed vectors of a transvection.
-* `Matrix.range_mulVecLin_transvection_sub_one`: the image of a transvection minus the identity.
-* `Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one`: over a domain, the quotient by
-  that image has rank `card n - 1` when `c ≠ 0`.
-* `Matrix.eq_bot_or_eq_top_of_transvection_mulVec_mem`: opposite nontrivial transvections have no
-  common invariant subspace in `K²` other than `0` and `K²`.
+* {forward}`Matrix.transvection_mulVec`:
+  {forward_lean (ns := Matrix)}`transvection i j c *ᵥ v = v + Pi.single i (c * v j)`.
+* {forward}`Matrix.transvection_mulVec_eq_self_iff`: the fixed vectors of a transvection.
+* {forward}`Matrix.range_mulVecLin_transvection_sub_one`: the image of a transvection minus the
+  identity.
+* {forward}`Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one`: over a domain, the
+  quotient by that image has rank $`\operatorname{card} n - 1` when $`c \ne 0`.
+* {forward}`Matrix.eq_bot_or_eq_top_of_transvection_mulVec_mem`: opposite nontrivial transvections
+  have no common invariant subspace in $`K^2` other than $`0` and $`K^2`.
 -/
 
 public section
@@ -49,8 +56,8 @@ section CommRing
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- `transvection i j c` adds `c` times the `j`-th coordinate of a vector to its `i`-th
-coordinate. -/
+/-- {lean}`transvection i j c` adds {lean}`c` times the {lean}`j`-th coordinate of a vector to its
+{lean}`i`-th coordinate. -/
 theorem transvection_mulVec (i j : n) (c : R) (v : n → R) :
     transvection i j c *ᵥ v = v + Pi.single i (c * v j) := by
   ext k
@@ -58,13 +65,14 @@ theorem transvection_mulVec (i j : n) (c : R) (v : n → R) :
   · simp [transvection, add_mulVec, single_mulVec]
   · simp [transvection, add_mulVec, single_mulVec, hk]
 
-/-- A transvection `transvection i j c` fixes a vector `v` exactly when `c * v j = 0`. -/
+/-- A transvection {lean}`transvection i j c` fixes a vector {lean}`v` exactly when
+{lean}`c * v j = 0`. -/
 theorem transvection_mulVec_eq_self_iff (i j : n) (c : R) (v : n → R) :
     transvection i j c *ᵥ v = v ↔ c * v j = 0 := by
   rw [transvection_mulVec, add_eq_left, Pi.single_eq_zero_iff]
 
-/-- The image of `transvection i j c` minus the identity is the line spanned by
-`Pi.single i c`. -/
+/-- The image of {lean}`transvection i j c` minus the identity is the line spanned by
+{name}`Pi.single` applied to $`i` and $`c`. -/
 theorem range_mulVecLin_transvection_sub_one (i j : n) (c : R) :
     LinearMap.range ((transvection i j c).mulVecLin - 1) = R ∙ Pi.single i c := by
   have key (w : n → R) : ((transvection i j c).mulVecLin - 1) w = w j • Pi.single i c := by
@@ -73,9 +81,9 @@ theorem range_mulVecLin_transvection_sub_one (i j : n) (c : R) :
   simp only [LinearMap.mem_range, key, Submodule.mem_span_singleton]
   exact ⟨fun ⟨w, hw⟩ ↦ ⟨w j, hw⟩, fun ⟨r, hr⟩ ↦ ⟨Pi.single j r, by simpa using hr⟩⟩
 
-/-- Over a domain, the quotient of `n → R` by the image of `transvection i j c` minus the
-identity has rank `card n - 1` when `c ≠ 0`, whether or not `c` is a unit. On `R²` this rank is
-one. -/
+/-- Over a domain, the quotient of $`n \to R` by the image of {lean}`transvection i j c` minus the
+identity has rank $`\operatorname{card} n - 1` when $`c \ne 0`, whether or not {lean}`c` is a unit.
+On $`R^2` this rank is one. -/
 theorem finrank_quotient_range_mulVecLin_transvection_sub_one [IsDomain R] (i j : n) {c : R}
     (hc : c ≠ 0) :
     Module.finrank R ((n → R) ⧸ LinearMap.range ((transvection i j c).mulVecLin - 1)) =
@@ -94,8 +102,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **Opposite transvections have no common invariant line in `K²`.** If `a ≠ 0` and `b ≠ 0`, a
-subspace of `K²` stable under both `[[1, a], [0, 1]]` and `[[1, 0], [b, 1]]` is `0` or `K²`. -/
+/-- *Opposite transvections have no common invariant line in $`K^2`.* If $`a \ne 0` and $`b \ne 0`,
+a subspace of $`K^2` stable under both $`[[1, a], [0, 1]]` and $`[[1, 0], [b, 1]]` is $`0` or
+$`K^2`. -/
 theorem eq_bot_or_eq_top_of_transvection_mulVec_mem {a b : K} (ha : a ≠ 0) (hb : b ≠ 0)
     {W : Submodule K (Fin 2 → K)} (hWa : ∀ v ∈ W, transvection 0 1 a *ᵥ v ∈ W)
     (hWb : ∀ v ∈ W, transvection 1 0 b *ᵥ v ∈ W) : W = ⊥ ∨ W = ⊤ := by

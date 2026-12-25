@@ -15,176 +15,207 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.CharP.Two
 import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace identities for `2 × 2` matrices
+# Trace identities for $`2 \times 2` matrices
 
-By the Cayley–Hamilton theorem in size two, a `2 × 2` matrix `A` satisfies
-`A ^ 2 = (trace A) • A - (det A) • 1`, so its powers obey the linear recurrence
-`A ^ (n + 2) = (trace A) • A ^ (n + 1) - (det A) • A ^ n`, and so do their traces. Over a linearly
-ordered commutative ring this controls the powers of a hyperbolic matrix of determinant one: if
-`2 < trace A` then the traces of the powers of `A` increase strictly, so `2 < trace (A ^ n)` for
-every `n ≠ 0`; hence if `2 < |trace A|` then `2 < |trace (A ^ n)|` for every `n ≠ 0`. In particular
-no nonzero power of such a matrix is `± 1`. For determinant one, `2 < |trace A|` is equivalent to
-Mathlib's `Matrix.IsHyperbolic A`, whose discriminant is `trace A ^ 2 - 4`.
+By the Cayley–Hamilton theorem in size two, a $`2 \times 2` matrix $`A` satisfies
+$`A^2 = (\operatorname{trace}(A)) \cdot A - (\det A) \cdot 1`, so its powers obey the linear
+recurrence $`A^{n + 2} = (\operatorname{trace}(A)) \cdot A^{n + 1} - (\det A) \cdot A^n`, and so do
+their traces. Over a linearly ordered commutative ring this controls the powers of a hyperbolic
+matrix of determinant one: if $`2 < \operatorname{trace}(A)` then the traces of the powers of $`A`
+increase strictly, so $`2 < \operatorname{trace}(A^n)` for every $`n \ne 0`; hence if
+$`2 < |\operatorname{trace}(A)|` then $`2 < |\operatorname{trace}(A^n)|` for every $`n \ne 0`. In
+particular no nonzero power of such a matrix is $`\pm 1`. For determinant one,
+$`2 < |\operatorname{trace}(A)|` is equivalent to Mathlib's {name}`Matrix.IsHyperbolic` applied to
+$`A`, whose discriminant is {tactic}`trace A ^ 2 - 4`.
 
-Every power of `A` is a combination `a • A - b • 1`, whose discriminant is `a ^ 2` times that of
-`A`; so if `|trace A| ≤ 2` and `det A = 1` then `|trace (A ^ n)| ≤ 2` for every `n`. Since
-`det (1 - A ^ n) = 2 - trace (A ^ n)` for determinant one, this gives the sign of `det (1 - A ^ n)`,
-which decides whether `1` is an eigenvalue of `A ^ n`, for all iterates at once: it is negative for
-`2 < trace A`, alternates as `(-1) ^ (n + 1)` for `trace A < -2`, and is nonnegative for
-`|trace A| ≤ 2`. Hence, when `A ^ n` is nondegenerate, the sign of `det (1 - A ^ n)` is that of
-`det (1 - A)` for `n` odd and the product of the signs of `det (1 ∓ A)` for `n` even; and, when
-`det (1 + A ^ n) ≠ 0`, the sign of `det (1 + A ^ n)` is that of `det (1 + A)` for `n` odd and `+`
-for `n` even, since `det (1 + A ^ 2) = (trace A) ^ 2`.
+Every power of $`A` is a combination $`a \cdot A - b \cdot 1`, whose discriminant is $`a^2` times
+that of $`A`; so if $`|\operatorname{trace}(A)| \le 2` and $`\det A = 1` then
+$`|\operatorname{trace}(A^n)| \le 2` for every $`n`. Since
+$`\det(1 - A^n) = 2 - \operatorname{trace}(A^n)` for determinant one, this gives the sign of
+$`\det (1 - A^n)`, which decides whether $`1` is an eigenvalue of $`A^n`, for all iterates at once:
+it is negative for $`2 < \operatorname{trace}(A)`, alternates as $`(-1)^{n + 1}` for
+{tactic}`trace A < -2`, and is nonnegative for $`|\operatorname{trace}(A)| \le 2`. Hence, when
+$`A^n` is nondegenerate, the sign of $`\det (1 - A^n)` is that of $`\det (1 - A)` for $`n` odd and
+the product of the signs of $`\det (1 \mp A)` for $`n` even; and, when $`\det (1 + A^n) \ne 0`, the
+sign of $`\det (1 + A^n)` is that of $`\det (1 + A)` for $`n` odd and $`+` for $`n` even, since
+$`\det(1 + A^2) = (\operatorname{trace}(A))^2`.
 
-Over a field, if `trace A ≠ 0` and `A ^ 2 = c • 1` then `trace A • A = (c + det A) • 1`, so `A`
-is scalar. In characteristic two `A ^ 2` has trace `(trace A) ^ 2`, so by induction `A` is scalar
-as soon as some power `A ^ 2 ^ n` is.
+Over a field, if {tactic}`trace A ≠ 0` and $`A^2 = c \cdot 1` then
+{tactic}`trace A • A = (c + det A) • 1`, so $`A` is scalar. In characteristic two $`A^2` has trace
+$`(\operatorname{trace}(A))^2`, so by induction $`A` is scalar as soon as some power $`A^{2^n}` is.
 
-The **Fricke trace identity** expresses the trace of a commutator in `SL(2, R)` through the traces
-of the two matrices and of their product:
-`tr ⁅A, B⁆ = tr A ^ 2 + tr B ^ 2 + tr (A B) ^ 2 - tr A tr B tr (A B) - 2`. Alternatively, the
-trace of a commutator differs from `2` by minus the determinant of the additive commutator:
-`tr ⁅A, B⁆ - 2 = -det (A B - B A)`, since `⁅A, B⁆ - 1 = (A B - B A) A⁻¹ B⁻¹` and
-`det (M - 1) = 2 - tr M` for `M ∈ SL(2, R)`.
+The *Fricke trace identity* expresses the trace of a commutator in $`\operatorname{SL}(2, R)`
+through the traces of the two matrices and of their product:
+$`\operatorname{tr}[A, B] = (\operatorname{tr} A)^2 + (\operatorname{tr} B)^2 + (\operatorname{tr}(A B))^2 - \operatorname{tr} A \operatorname{tr} B \operatorname{tr}(A B) - 2`.
+Alternatively, the trace of a commutator differs from $`2` by minus the determinant of the additive
+commutator: $`\operatorname{tr}[A, B] - 2 = -\det(A B - B A)`, since
+$`[A, B] - 1 = (A B - B A) A^{-1} B^{-1}` and $`\det (M - 1) = 2 - \operatorname{tr} M` for
+$`M \in \operatorname{SL}(2, R)`.
 
-In `SL(2, R)` the inverse `A⁻¹` is the adjugate `tr A • 1 - A`, so `A + A⁻¹ = tr A • 1`, and
-`tr A⁻¹ = tr A`, `tr (A⁻¹ B) = tr A tr B - tr (A B)` and `tr (A⁻¹ B⁻¹) = tr (A B)`; in `GL(2, R)`,
-`A + det A • A⁻¹ = tr A • 1` and `tr A⁻¹ = (det A)⁻¹ tr A`. These reduce the trace of a word in two
-matrices of `SL(2, R)` to the three traces `tr A`, `tr B`, `tr (A B)`. For three `2 × 2` matrices,
-the traces of `A B C` and `A C B` have a sum and a product given by polynomials in the traces and
-determinants of `A`, `B`, `C` and the traces of their pairwise products; in `SL(2, R)` these are
-the **Fricke relations**, which make `tr (A B C)` and `tr (A C B)` the two roots of a monic
-quadratic over the six traces `tr A, tr B, tr C, tr (A B), tr (B C), tr (A C)`.
+In $`\operatorname{SL}(2, R)` the inverse $`A^{-1}` is the adjugate $`tr A \cdot 1 - A`, so
+$`A + A^{-1} = tr A \cdot 1`, and $`tr A^{-1} = tr A`,
+$`\operatorname{tr}(A^{-1} B) = \operatorname{tr} A \operatorname{tr} B - \operatorname{tr}(A B)`
+and $`tr(A^{-1}(B^{-1})) = tr(A(B))`; in $`\operatorname{GL}(2, R)`,
+$`A + \det A \cdot A^{-1} = tr A \cdot 1` and $`tr A^{-1} = (\det A)^{-1} tr A`. These reduce the
+trace of a word in two matrices of $`\operatorname{SL}(2, R)` to the three traces
+$`\operatorname{tr} A`, $`\operatorname{tr} B`, $`\operatorname{tr}(A(B))`. For three $`2 \times 2`
+matrices, the traces of $`A B C` and $`A C B` have a sum and a product given by polynomials in the
+traces and determinants of $`A`, $`B`, $`C` and the traces of their pairwise products; in
+$`\operatorname{SL}(2, R)` these are the *Fricke relations*, which make
+$`\operatorname{tr}(A(B, C))` and $`\operatorname{tr}(A(C, B))` the two roots of a monic quadratic
+over the six traces
+$`\operatorname{tr} A, \operatorname{tr} B, \operatorname{tr} C, \operatorname{tr}(A(B)), \operatorname{tr}(B(C)), \operatorname{tr}(A(C))`.
 
-For an invertible `2 × 2` matrix `g` over a commutative ring, `det g • g⁻¹` is the adjugate
-`tr g • 1 - g`, so multiplying by `h` and taking traces gives the rank-two trace identity
-`det g * tr (g⁻¹ h) - tr g * tr h + tr (g h) = 0` in `GL₂(A)`. Together with `tr 1 = 2`,
-`tr (g h) = tr (h g)` and multiplicativity of `det`, it is what the pair
-`(tr ∘ ρ, det ∘ ρ)` of a representation `ρ : Γ →* GL₂(A)` satisfies.
+For an invertible $`2 \times 2` matrix $`g` over a commutative ring, $`\det g \cdot g^{-1}` is the
+adjugate $`tr g \cdot 1 - g`, so multiplying by $`h` and taking traces gives the rank-two trace
+identity $`\det g \cdot tr(g^{-1}(h)) - tr g \cdot tr h + tr(g(h)) = 0` in
+$`\operatorname{GL}_2(A)`. Together with $`\operatorname{tr} 1 = 2`,
+$`\operatorname{tr}(g(h)) = \operatorname{tr}(h(g))` and multiplicativity of $`\det`, it is what the
+pair $`(tr \circ \rho, \det \circ \rho)` of a representation $`\rho`, a monoid homomorphism from
+$`\Gamma` to $`\operatorname{GL}_2(A)` satisfies.
 
-These are the matrix inputs for reading off the order of an element of `SL(2, R)` or `PSL(2, R)`
-from its trace, and for recognizing a commutator as hyperbolic. The real elliptic case, where the
-trace is `2 cos θ`, is in `TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic`.
+These are the matrix inputs for reading off the order of an element of $`\operatorname{SL}(2, R)` or
+$`\operatorname{PSL}(2, R)` from its trace, and for recognizing a commutator as hyperbolic. The real
+elliptic case, where the trace is $`2 \cos \theta`, is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic`.
 
-For a ring map `ρ : S → M₂(A)` sending an idempotent `e` to `diag(1, 0)`, the traces of
-`ρ(e u)` and `ρ((1 - e) u)` are the diagonal entries of `ρ(u)`, and the trace of
-`ρ(e y (1 - e) z)` is the product of the upper right entry of `ρ(y)` and the lower left entry of
-`ρ(z)`. These read the entries of a matrix realization of a pseudocharacter off its trace.
+For a ring map $`\rho : S \to M_2(A)` sending an idempotent $`e` to $`\operatorname{diag}(1, 0)`,
+the traces of $`\rho(e u)` and $`\rho((1 - e) u)` are the diagonal entries of $`\rho(u)`, and the
+trace of $`\rho(e y (1 - e) z)` is the product of the upper right entry of $`\rho(y)` and the lower
+left entry of $`\rho(z)`. These read the entries of a matrix realization of a pseudocharacter off
+its trace.
 
 ## Main results
 
-* `Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two`: the Cayley–Hamilton identity in size two.
-* `Matrix.pow_add_two_fin_two`, `Matrix.trace_pow_add_two_fin_two`: the Cayley–Hamilton recurrence
-  for the powers of a `2 × 2` matrix and for their traces.
-* `Matrix.mul_add_mul_eq_fin_two`: the polarized Cayley–Hamilton identity, expressing the
-  anticommutator `A * B + B * A` through traces; hence
-  `Matrix.mul_eq_neg_mul_of_trace_eq_zero_fin_two`: traceless matrices with traceless product
-  anticommute.
-* `Matrix.trace_mul_mul_add_trace_mul_mul_fin_two`,
-  `Matrix.trace_mul_mul_mul_trace_mul_mul_fin_two`: the sum and the product of `tr (A B C)` and
-  `tr (A C B)` for three `2 × 2` matrices.
-* `Matrix.two_lt_trace_pow`, `Matrix.two_lt_abs_trace_pow`: the nonzero powers of a
-  determinant-one matrix of trace (respectively absolute trace) greater than `2` again have that
+* {forward}`Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two`: the Cayley–Hamilton identity in size
+  two.
+* {forward}`Matrix.pow_add_two_fin_two`, {forward}`Matrix.trace_pow_add_two_fin_two`: the
+  Cayley–Hamilton recurrence for the powers of a $`2 \times 2` matrix and for their traces.
+* {forward}`Matrix.mul_add_mul_eq_fin_two`: the polarized Cayley–Hamilton identity, expressing the
+  anticommutator $`A \cdot B + B \cdot A` through traces; hence
+  {forward}`Matrix.mul_eq_neg_mul_of_trace_eq_zero_fin_two`: traceless matrices with traceless
+  product anticommute.
+* {forward}`Matrix.trace_mul_mul_add_trace_mul_mul_fin_two`,
+  {forward}`Matrix.trace_mul_mul_mul_trace_mul_mul_fin_two`: the sum and the product of
+  $`\operatorname{tr}(A(B, C))` and $`\operatorname{tr}(A(C, B))` for three $`2 \times 2` matrices.
+* {forward}`Matrix.two_lt_trace_pow`, {forward}`Matrix.two_lt_abs_trace_pow`: the nonzero powers of
+  a determinant-one matrix of trace (respectively absolute trace) greater than $`2` again have that
   property.
-* `Matrix.exists_pow_eq_smul_sub_smul_one_fin_two`, `Matrix.discr_smul_sub_smul_one_fin_two`,
-  `Matrix.exists_discr_pow_eq_sq_mul_fin_two`: the powers of a `2 × 2` matrix are combinations of
-  the matrix and `1`, and their discriminants are square multiples of its discriminant.
-* `Matrix.det_one_sub_eq_two_sub_trace_of_det_eq_one`,
-  `Matrix.det_one_add_eq_two_add_trace_of_det_eq_one`: `det (1 ∓ A) = 2 ∓ trace A` for a
-  determinant-one matrix `A`.
-* `Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`: `det (1 + A) = 4` for a determinant-one
-  matrix `A` with eigenvalue `1`.
-* `Matrix.det_sq_sub_smul_one_fin_two`:
-  `det (A ^ 2 - s • 1) = (det A + s) ^ 2 - s * (trace A) ^ 2`; hence
-  `Matrix.det_sq_sub_smul_one_fin_two_of_det_eq`: for `det A = q s` this is
-  `s ((q + 1) ^ 2 s - (trace A) ^ 2)`.
-* `Matrix.det_one_add_sq_of_det_one_add_eq_zero`: `det (1 + A ^ 2) = 2 + 2 (det A) ^ 2` for a
-  matrix `A` with eigenvalue `-1`, that is with `det (1 + A) = 0`.
-* `Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_zero_fin_two`:
-  over a field, for `det A = q s` with `q ≠ 0` and `s ≠ 0`, the characteristic polynomial of `A` is
-  `(X - a) (X - q a)` for some `a` exactly when `A ^ 2 - s • 1` is singular and `s` is a square.
-* `Matrix.mul_eq_neg_sq_of_trace_eq_zero_of_det_eq_zero_fin_two`: `Y₀₁ Y₁₀ = -Y₀₀²` for a `2 × 2`
-  matrix of trace zero and determinant zero.
-* `Matrix.eq_zero_of_isDiag_of_trace_eq_zero_of_det_eq_zero_fin_two`: such a matrix that is
+* {forward}`Matrix.exists_pow_eq_smul_sub_smul_one_fin_two`,
+  {forward}`Matrix.discr_smul_sub_smul_one_fin_two`,
+  {forward}`Matrix.exists_discr_pow_eq_sq_mul_fin_two`: the powers of a $`2 \times 2` matrix are
+  combinations of the matrix and $`1`, and their discriminants are square multiples of its
+  discriminant.
+* {forward}`Matrix.det_one_sub_eq_two_sub_trace_of_det_eq_one`,
+  {forward}`Matrix.det_one_add_eq_two_add_trace_of_det_eq_one`:
+  $`\det(1 \mp A) = 2 \mp \operatorname{trace}(A)` for a determinant-one matrix $`A`.
+* {forward}`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`: $`\det (1 + A) = 4` for a
+  determinant-one matrix $`A` with eigenvalue $`1`.
+* {forward}`Matrix.det_sq_sub_smul_one_fin_two`:
+  $`\det(A^2 - s \cdot 1) = (\det A + s)^2 - s (\operatorname{trace}(A))^2`; hence
+  {forward}`Matrix.det_sq_sub_smul_one_fin_two_of_det_eq`: for $`\det A = q s` this is
+  $`s ((q + 1)^2 s - (\operatorname{trace}(A))^2)`.
+* {forward}`Matrix.det_one_add_sq_of_det_one_add_eq_zero`: $`\det (1 + A^2) = 2 + 2 (\det A)^2` for
+  a matrix $`A` with eigenvalue $`-1`, that is with $`\det (1 + A) = 0`.
+* {forward}`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_zero_fin_two`:
+  over a field, for $`\det A = q s` with $`q \ne 0` and $`s \ne 0`, the characteristic polynomial of
+  $`A` is $`(X - a)(X - q a)` for some $`a` exactly when $`A^2 - s \cdot 1` is singular and $`s` is
+  a square.
+* {forward}`Matrix.mul_eq_neg_sq_of_trace_eq_zero_of_det_eq_zero_fin_two`:
+  $`Y_{01} Y_{10} = -Y_{00}^2` for a $`2 \times 2` matrix of trace zero and determinant zero.
+* {forward}`Matrix.eq_zero_of_isDiag_of_trace_eq_zero_of_det_eq_zero_fin_two`: such a matrix that is
   diagonal is zero.
-* `Matrix.setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union`,
-  `Matrix.disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero`: over a linearly ordered commutative
-  ring, the punctured nilpotent cone `{Y | tr Y = 0, det Y = 0, Y ≠ 0}` is the disjoint union of
-  the half with `Y₀₁ ≥ 0 ≥ Y₁₀` and the half with `Y₀₁ ≤ 0 ≤ Y₁₀`.
-* `Matrix.mem_range_scalar_of_sq_mem_range_scalar_of_trace_ne_zero_fin_two`: over a field, a
-  `2 × 2` matrix with nonzero trace and a scalar square is scalar.
-* `Matrix.mem_range_scalar_of_pow_two_pow_mem_range_scalar_fin_two`: in characteristic two, a
-  `2 × 2` matrix with nonzero trace and a scalar `2 ^ n`-th power is scalar.
-* `Matrix.trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two`: a determinant-one matrix is not
-  both traceless and symmetric.
-* `Matrix.abs_trace_pow_le_two`: the powers of a determinant-one matrix of trace at most `2` in
-  absolute value again have this property.
-* `Matrix.det_one_sub_pow_neg_of_two_lt_trace`, `Matrix.det_one_sub_pow_neg_of_trace_lt_neg_two`,
-  `Matrix.det_one_sub_pow_pos_of_trace_lt_neg_two`,
-  `Matrix.det_one_sub_pow_nonneg_of_abs_trace_le_two`: the sign of `det (1 - A ^ n)` for a
-  determinant-one matrix `A`, according to its trace.
-* `Matrix.sign_det_one_sub_pow_of_trace_lt_neg_two`: for a determinant-one matrix of trace less
-  than `-2`, the sign of `det (1 - A ^ n)` is `(-1) ^ (n + 1)` for `n ≠ 0`.
-* `Matrix.det_one_sub_pow_ne_zero_of_two_lt_abs_trace`: for a determinant-one matrix of trace of
-  absolute value greater than `2`, every nonzero power `A ^ n` has `det (1 - A ^ n) ≠ 0`.
-* `Matrix.abs_trace_le_two_of_det_one_sub_pow_eq_zero`,
-  `Matrix.det_one_add_nonneg_of_det_one_sub_pow_eq_zero`: conversely, a determinant-one matrix with
-  a nonzero power of eigenvalue `1` has trace of absolute value at most `2`, so `det (1 + A) ≥ 0`.
-* `Matrix.trace_pow_eq_two_of_trace_eq_two`: the powers of a determinant-one matrix of trace `2`
-  have trace `2`.
-* `Matrix.sign_det_one_sub_pow_succ_of_det_eq_one`: for a determinant-one matrix, the signs of
-  `det (1 - A ^ n)` over the nondegenerate powers follow a geometric sequence.
-* `Matrix.sign_det_one_sub_pow_of_odd`, `Matrix.sign_det_one_sub_pow_of_even`,
-  `Matrix.sign_det_one_add_pow_of_odd`, `Matrix.sign_det_one_add_pow_of_even`: the signs of
-  `det (1 ∓ A ^ n)` for a determinant-one matrix, according to the parity of `n`.
-* `Matrix.isHyperbolic_iff_two_lt_abs_trace`: a determinant-one matrix is hyperbolic exactly when
-  its trace has absolute value greater than `2`.
-* `Matrix.isElliptic_iff_abs_trace_lt_two`: a determinant-one matrix is elliptic exactly when its
-  trace has absolute value less than `2`.
-* `Matrix.IsElliptic.map_intCast`: an elliptic integer matrix is elliptic in every linearly
+* {forward}`Matrix.setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union`,
+  {forward}`Matrix.disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero`: over a linearly ordered
+  commutative ring, the punctured nilpotent cone
+  $`\{Y \mid \operatorname{tr} Y = 0, \det Y = 0, Y \ne 0\}` is the disjoint union of the half with
+  $`Y_{01} \ge 0 \ge Y_{10}` and the half with $`Y_{01} \le 0 \le Y_{10}`.
+* {forward}`Matrix.mem_range_scalar_of_sq_mem_range_scalar_of_trace_ne_zero_fin_two`: over a field,
+  a $`2 \times 2` matrix with nonzero trace and a scalar square is scalar.
+* {forward}`Matrix.mem_range_scalar_of_pow_two_pow_mem_range_scalar_fin_two`: in characteristic two,
+  a $`2 \times 2` matrix with nonzero trace and a scalar $`2^n`-th power is scalar.
+* {forward}`Matrix.trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two`: a determinant-one matrix is
+  not both traceless and symmetric.
+* {forward}`Matrix.abs_trace_pow_le_two`: the powers of a determinant-one matrix of trace at most
+  $`2` in absolute value again have this property.
+* {forward}`Matrix.det_one_sub_pow_neg_of_two_lt_trace`,
+  {forward}`Matrix.det_one_sub_pow_neg_of_trace_lt_neg_two`,
+  {forward}`Matrix.det_one_sub_pow_pos_of_trace_lt_neg_two`,
+  {forward}`Matrix.det_one_sub_pow_nonneg_of_abs_trace_le_two`: the sign of $`\det (1 - A^n)` for a
+  determinant-one matrix $`A`, according to its trace.
+* {forward}`Matrix.sign_det_one_sub_pow_of_trace_lt_neg_two`: for a determinant-one matrix of trace
+  less than $`-2`, the sign of $`\det (1 - A^n)` is $`(-1)^{n + 1}` for $`n \ne 0`.
+* {forward}`Matrix.det_one_sub_pow_ne_zero_of_two_lt_abs_trace`: for a determinant-one matrix of
+  trace of absolute value greater than $`2`, every nonzero power $`A^n` has $`\det (1 - A^n) \ne 0`.
+* {forward}`Matrix.abs_trace_le_two_of_det_one_sub_pow_eq_zero`,
+  {forward}`Matrix.det_one_add_nonneg_of_det_one_sub_pow_eq_zero`: conversely, a determinant-one
+  matrix with a nonzero power of eigenvalue $`1` has trace of absolute value at most $`2`, so
+  $`\det (1 + A) \ge 0`.
+* {forward}`Matrix.trace_pow_eq_two_of_trace_eq_two`: the powers of a determinant-one matrix of
+  trace $`2` have trace $`2`.
+* {forward}`Matrix.sign_det_one_sub_pow_succ_of_det_eq_one`: for a determinant-one matrix, the signs
+  of $`\det (1 - A^n)` over the nondegenerate powers follow a geometric sequence.
+* {forward}`Matrix.sign_det_one_sub_pow_of_odd`, {forward}`Matrix.sign_det_one_sub_pow_of_even`,
+  {forward}`Matrix.sign_det_one_add_pow_of_odd`, {forward}`Matrix.sign_det_one_add_pow_of_even`: the
+  signs of $`\det (1 \mp A^n)` for a determinant-one matrix, according to the parity of $`n`.
+* {forward}`Matrix.isHyperbolic_iff_two_lt_abs_trace`: a determinant-one matrix is hyperbolic
+  exactly when its trace has absolute value greater than $`2`.
+* {forward}`Matrix.isElliptic_iff_abs_trace_lt_two`: a determinant-one matrix is elliptic exactly
+  when its trace has absolute value less than $`2`.
+* {forward}`Matrix.IsElliptic.map_intCast`: an elliptic integer matrix is elliptic in every linearly
   ordered commutative ring.
-* `Matrix.SpecialLinearGroup.sq_eq_neg_one_of_trace_eq_zero`,
-  `Matrix.SpecialLinearGroup.pow_three_eq_neg_one_of_trace_eq_one`: an element of `SL(2, R)` of
-  trace `0` squares to `-1`, and one of trace `1` has cube `-1`, as for `S = !![0, -1; 1, 0]` and
-  `S * T = !![0, -1; 1, 1]` in `SL(2, ℤ)`.
-* `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`: the Fricke trace identity.
-* `Matrix.SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two`: the trace of a commutator
-  through the determinant of the additive commutator.
-* `Matrix.GeneralLinearGroup.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_mul_fin_two`:
-  `det g * tr (g⁻¹ h) - tr g * tr h + tr (g h) = 0` in `GL₂(A)`.
-* `Matrix.GeneralLinearGroup.coe_add_det_smul_coe_inv_fin_two`,
-  `Matrix.GeneralLinearGroup.trace_inv_fin_two`: `A + det A • A⁻¹ = tr A • 1` and
-  `tr A⁻¹ = (det A)⁻¹ tr A` in `GL₂(R)`.
-* `Matrix.SpecialLinearGroup.coe_add_coe_inv_fin_two`,
-  `Matrix.SpecialLinearGroup.trace_inv_fin_two`, `Matrix.SpecialLinearGroup.trace_inv_mul_fin_two`,
-  `Matrix.SpecialLinearGroup.trace_mul_inv_fin_two`,
-  `Matrix.SpecialLinearGroup.trace_inv_mul_inv_fin_two`,
-  `Matrix.SpecialLinearGroup.trace_sq_mul_fin_two`: the basic trace identities of `SL(2, R)`.
-* `Matrix.SpecialLinearGroup.trace_inv_mul_inv_mul_mul_fin_two`: the Fricke identity for the
-  commutator `A⁻¹ B⁻¹ A B`.
-* `Matrix.SpecialLinearGroup.trace_commutatorElement_eq_two_iff_fin_two`: a commutator has trace
-  `2` exactly when the additive commutator has determinant zero.
-* `Matrix.SpecialLinearGroup.trace_mul_mul_add_trace_mul_mul_fin_two`,
-  `Matrix.SpecialLinearGroup.trace_mul_mul_mul_trace_mul_mul_fin_two`: the three-generator Fricke
-  relations for the sum `tr (A B C) + tr (A C B)` and the product `tr (A B C) * tr (A C B)` in
-  `SL(2, R)`.
-* `Matrix.trace_apply_mul_of_apply_eq`, `Matrix.trace_apply_one_sub_mul_of_apply_eq`,
-  `Matrix.trace_apply_mul_mul_one_sub_mul_of_apply_eq`: for a ring map `ρ : S → M₂(A)` with
-  `ρ(e) = diag(1, 0)`, the traces of `ρ(e u)`, `ρ((1 - e) u)` and `ρ(e y (1 - e) z)` are the
-  entries `ρ(u)₀₀`, `ρ(u)₁₁` and the product `ρ(y)₀₁ ρ(z)₁₀`.
+* {forward}`Matrix.SpecialLinearGroup.sq_eq_neg_one_of_trace_eq_zero`,
+  {forward}`Matrix.SpecialLinearGroup.pow_three_eq_neg_one_of_trace_eq_one`: an element of
+  $`\operatorname{SL}(2, R)` of trace $`0` squares to $`-1`, and one of trace $`1` has cube $`-1`,
+  as for {forward_lean}`S = !![0, -1; 1, 0]` and {forward_lean}`S * T = !![0, -1; 1, 1]` in
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`: the Fricke trace identity.
+* {forward}`Matrix.SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two`: the trace of a
+  commutator through the determinant of the additive commutator.
+* {forward}`Matrix.GeneralLinearGroup.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_mul_fin_two`:
+  $`\det g \cdot tr(g^{-1}(h)) - tr g \cdot tr h + tr(g(h)) = 0` in $`\operatorname{GL}_2(A)`.
+* {forward}`Matrix.GeneralLinearGroup.coe_add_det_smul_coe_inv_fin_two`,
+  {forward}`Matrix.GeneralLinearGroup.trace_inv_fin_two`: $`A + \det A \cdot A^{-1} = tr A \cdot 1`
+  and $`tr A^{-1} = (\det A)^{-1} tr A` in $`\operatorname{GL}_2(R)`.
+* {forward}`Matrix.SpecialLinearGroup.coe_add_coe_inv_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_inv_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_inv_mul_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_mul_inv_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_inv_mul_inv_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_sq_mul_fin_two`: the basic trace identities of
+  $`\operatorname{SL}(2, R)`.
+* {forward}`Matrix.SpecialLinearGroup.trace_inv_mul_inv_mul_mul_fin_two`: the Fricke identity for
+  the commutator $`A^{-1} B^{-1} A B`.
+* {forward}`Matrix.SpecialLinearGroup.trace_commutatorElement_eq_two_iff_fin_two`: a commutator has
+  trace $`2` exactly when the additive commutator has determinant zero.
+* {forward}`Matrix.SpecialLinearGroup.trace_mul_mul_add_trace_mul_mul_fin_two`,
+  {forward}`Matrix.SpecialLinearGroup.trace_mul_mul_mul_trace_mul_mul_fin_two`: the three-generator
+  Fricke relations for the sum $`\operatorname{tr}(A(B, C)) + \operatorname{tr}(A(C, B))` and the
+  product $`\operatorname{tr}(A(B, C)) \cdot \operatorname{tr}(A(C, B))` in
+  $`\operatorname{SL}(2, R)`.
+* {forward}`Matrix.trace_apply_mul_of_apply_eq`,
+  {forward}`Matrix.trace_apply_one_sub_mul_of_apply_eq`,
+  {forward}`Matrix.trace_apply_mul_mul_one_sub_mul_of_apply_eq`: for a ring map
+  $`\rho : S \to M_2(A)` with $`\rho(e) = \operatorname{diag}(1, 0)`, the traces of $`\rho(e u)`,
+  $`\rho((1 - e) u)` and $`\rho(e y (1 - e) z)` are the entries $`\rho(u)_{00}`, $`\rho(u)_{11}` and
+  the product $`\rho(y)_{01} \rho(z)_{10}`.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
-  Press, 1992, §2.1 (the classification of elements of `PSL(2, ℝ)` by their trace).
-* William M. Goldman, *Trace coordinates on Fricke spaces of some simple hyperbolic surfaces*,
-  in *Handbook of Teichmüller theory, Vol. II*, EMS, 2009, §2 (the basic trace identities and the
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago Press,
+  1992, §2.1 (the classification of elements of $`\operatorname{PSL}(2, \mathbb{R})` by their
+  trace).
+* William M. Goldman, _Trace coordinates on Fricke spaces of some simple hyperbolic surfaces_,
+  in _Handbook of Teichmüller theory, Vol. II_, EMS, 2009, §2 (the basic trace identities and the
   trace of a commutator) and §5.1 (the sum and product relations for three generators).
 * H. Vogt, *Sur les invariants fondamentaux des équations différentielles linéaires du second
-  ordre*, Ann. Sci. École Norm. Sup. (3) 6 (1889), supplement, S3–S71, n° 1, formula (2) and
-  n° 3, equation (11) (the trace identities of `SL(2)` and the product relation for three
+  ordre*, Ann. Sci. École Norm. Sup. (3) 6 (1889), supplement, S3–S71, n° 1, formula (2) and n° 3,
+  equation (11) (the trace identities of $`\operatorname{SL}(2)` and the product relation for three
   generators).
 * G. Chenevier, arXiv:0809.0415v2, Lemma 1.9, p. 11 (the rank-two trace identity).
 -/
@@ -197,27 +228,28 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Cayley–Hamilton in size two**: a `2 × 2` matrix `A` satisfies
-`A ^ 2 = (trace A) • A - (det A) • 1`. -/
+/-- *Cayley–Hamilton in size two*: a $`2 \times 2` matrix {lean}`A` satisfies
+{lean}`A ^ 2 = (trace A) • A - (det A) • 1`. -/
 theorem sq_eq_trace_smul_sub_det_smul_one_fin_two (A : Matrix (Fin 2) (Fin 2) R) :
     A ^ 2 = A.trace • A - A.det • 1 := by
   have h := A.mul_adjugate
   rw [adjugate_fin_two_eq_trace_smul_one_sub, mul_sub, Matrix.mul_smul, mul_one] at h
   rw [sq, ← h, sub_sub_cancel]
 
-/-- **Cayley–Hamilton in size two**, as a recurrence for the powers of a `2 × 2` matrix. -/
+/-- *Cayley–Hamilton in size two*, as a recurrence for the powers of a $`2 \times 2` matrix. -/
 theorem pow_add_two_fin_two (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     A ^ (n + 2) = A.trace • A ^ (n + 1) - A.det • A ^ n := by
   rw [pow_add, sq_eq_trace_smul_sub_det_smul_one_fin_two, mul_sub, Matrix.mul_smul,
     Matrix.mul_smul, mul_one, pow_succ]
 
-/-- The traces of the powers of a `2 × 2` matrix satisfy the Cayley–Hamilton recurrence. -/
+/-- The traces of the powers of a $`2 \times 2` matrix satisfy the Cayley–Hamilton recurrence. -/
 theorem trace_pow_add_two_fin_two (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     (A ^ (n + 2)).trace = A.trace * (A ^ (n + 1)).trace - A.det * (A ^ n).trace := by
   rw [pow_add_two_fin_two, trace_sub, trace_smul, trace_smul, smul_eq_mul, smul_eq_mul]
 
-/-- If a `2 × 2` matrix of determinant one has trace `2`, then so does every power of it: the
-recurrence `tr A ^ (n + 2) = 2 tr A ^ (n + 1) - tr A ^ n` starts at `tr 1 = tr A = 2`. -/
+/-- If a $`2 \times 2` matrix of determinant one has trace $`2`, then so does every power of it: the
+recurrence $`tr A^{n + 2} = 2 tr A^{n + 1} - tr A^n` starts at
+$`\operatorname{tr} 1 = \operatorname{tr} A = 2`. -/
 theorem trace_pow_eq_two_of_trace_eq_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
     (htr : A.trace = 2) (n : ℕ) : (A ^ n).trace = 2 := by
   induction n using Nat.twoStepInduction with
@@ -225,8 +257,8 @@ theorem trace_pow_eq_two_of_trace_eq_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : 
   | one => simpa using htr
   | more n h₀ h₁ => rw [trace_pow_add_two_fin_two, h₀, h₁, htr, hdet]; ring
 
-/-- **Polarized Cayley–Hamilton in size two**: for `2 × 2` matrices `A` and `B`,
-`A * B + B * A = trace A • B + trace B • A + (trace (A * B) - trace A * trace B) • 1`. -/
+/-- *Polarized Cayley–Hamilton in size two*: for $`2 \times 2` matrices {lean}`A` and {lean}`B`,
+{lean}`A * B + B * A = trace A • B + trace B • A + (trace (A * B) - trace A * trace B) • 1`. -/
 theorem mul_add_mul_eq_fin_two (A B : Matrix (Fin 2) (Fin 2) R) :
     A * B + B * A =
       A.trace • B + B.trace • A + ((A * B).trace - A.trace * B.trace) • (1 : Matrix _ _ R) := by
@@ -234,7 +266,7 @@ theorem mul_add_mul_eq_fin_two (A B : Matrix (Fin 2) (Fin 2) R) :
   fin_cases i <;> fin_cases j <;>
     simp [trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- Two traceless `2 × 2` matrices whose product is traceless anticommute. -/
+/-- Two traceless $`2 \times 2` matrices whose product is traceless anticommute. -/
 theorem mul_eq_neg_mul_of_trace_eq_zero_fin_two {A B : Matrix (Fin 2) (Fin 2) R}
     (hA : A.trace = 0) (hB : B.trace = 0) (hAB : (A * B).trace = 0) : A * B = -(B * A) := by
   have h := mul_add_mul_eq_fin_two A B
@@ -242,9 +274,10 @@ theorem mul_eq_neg_mul_of_trace_eq_zero_fin_two {A B : Matrix (Fin 2) (Fin 2) R}
   simp only [zero_smul, add_zero, mul_zero, sub_zero] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **The three-matrix sum relation in size two**: for `2 × 2` matrices `A`, `B`, `C`, the traces of
-the two products `A B C` and `A C B` sum to
-`tr A tr (B C) + tr B tr (A C) + tr C tr (A B) - tr A tr B tr C`. -/
+/-- *The three-matrix sum relation in size two*: for $`2 \times 2` matrices {lean}`A`, {lean}`B`,
+{lean}`C`, the traces of the two products $`A B C` and $`A C B` sum to
+$`\operatorname{tr} A \operatorname{tr}(B C) + \operatorname{tr} B \operatorname{tr}(A C) + \operatorname{tr} C \operatorname{tr}(A B) - \operatorname{tr} A \operatorname{tr} B \operatorname{tr} C`.
+-/
 theorem trace_mul_mul_add_trace_mul_mul_fin_two (A B C : Matrix (Fin 2) (Fin 2) R) :
     (A * B * C).trace + (A * C * B).trace =
       A.trace * (B * C).trace + B.trace * (A * C).trace + C.trace * (A * B).trace -
@@ -255,10 +288,11 @@ theorem trace_mul_mul_add_trace_mul_mul_fin_two (A B C : Matrix (Fin 2) (Fin 2) 
     ← mul_assoc] at h
   linear_combination h
 
-/-- **The three-matrix product relation in size two**: for `2 × 2` matrices `A`, `B`, `C`, the
-product of the traces of `A B C` and `A C B` is a polynomial in the traces of `A`, `B`, `C`, of
-their pairwise products, and in their determinants. For matrices of determinant one this is the
-product relation of `Matrix.SpecialLinearGroup.trace_mul_mul_mul_trace_mul_mul_fin_two`. -/
+/-- *The three-matrix product relation in size two*: for $`2 \times 2` matrices {lean}`A`,
+{lean}`B`, {lean}`C`, the product of the traces of $`A B C` and $`A C B` is a polynomial in the
+traces of {lean}`A`, {lean}`B`, {lean}`C`, of their pairwise products, and in their determinants.
+For matrices of determinant one this is the product relation of
+{forward}`Matrix.SpecialLinearGroup.trace_mul_mul_mul_trace_mul_mul_fin_two`. -/
 theorem trace_mul_mul_mul_trace_mul_mul_fin_two (A B C : Matrix (Fin 2) (Fin 2) R) :
     (A * B * C).trace * (A * C * B).trace =
       A.det * (B * C).trace ^ 2 + B.det * (A * C).trace ^ 2 + C.det * (A * B).trace ^ 2 +
@@ -269,8 +303,8 @@ theorem trace_mul_mul_mul_trace_mul_mul_fin_two (A B C : Matrix (Fin 2) (Fin 2) 
   simp only [trace_fin_two, det_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
-/-- Every power of a `2 × 2` matrix `A` is a linear combination `a • A - b • 1` of `A` and `1`, by
-the Cayley–Hamilton identity in size two. -/
+/-- Every power of a $`2 \times 2` matrix {lean}`A` is a linear combination $`a \cdot A - b \cdot 1`
+of {lean}`A` and $`1`, by the Cayley–Hamilton identity in size two. -/
 theorem exists_pow_eq_smul_sub_smul_one_fin_two (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     ∃ a b : R, A ^ n = a • A - b • 1 := by
   induction n with
@@ -282,7 +316,8 @@ theorem exists_pow_eq_smul_sub_smul_one_fin_two (A : Matrix (Fin 2) (Fin 2) R) (
       smul_mul_assoc, one_mul]
     module
 
-/-- The discriminant of the `2 × 2` matrix `a • A - b • 1` is `a ^ 2` times that of `A`. -/
+/-- The discriminant of the $`2 \times 2` matrix $`a \cdot A - b \cdot 1` is $`a^2` times that of
+{lean}`A`. -/
 theorem discr_smul_sub_smul_one_fin_two (A : Matrix (Fin 2) (Fin 2) R) (a b : R) :
     (a • A - b • 1).discr = a ^ 2 * A.discr := by
   simp only [discr_fin_two, TauCeti.Matrix.det_smul_sub_smul_one_fin_two, trace_sub, trace_smul,
@@ -304,35 +339,36 @@ theorem isParabolic_smul_of_isUnit {r : R} (hr : IsUnit r)
     by_cases hij : i = j <;> simp [Matrix.scalar_apply, hij]
   · simpa [h.2] using discr_smul_sub_smul_one_fin_two m u 0
 
-/-- The discriminant of a power of a `2 × 2` matrix `A` is a square multiple of the discriminant
-of `A`. In particular a power of an elliptic matrix is not hyperbolic, and a power of a hyperbolic
-matrix is not elliptic. -/
+/-- The discriminant of a power of a $`2 \times 2` matrix {lean}`A` is a square multiple of the
+discriminant of {lean}`A`. In particular a power of an elliptic matrix is not hyperbolic, and a
+power of a hyperbolic matrix is not elliptic. -/
 theorem exists_discr_pow_eq_sq_mul_fin_two (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     ∃ a : R, (A ^ n).discr = a ^ 2 * A.discr := by
   obtain ⟨a, b, h⟩ := exists_pow_eq_smul_sub_smul_one_fin_two A n
   exact ⟨a, by rw [h, discr_smul_sub_smul_one_fin_two]⟩
 
-/-- For a `2 × 2` matrix `A` of determinant one, `det (1 - A) = 2 - trace A`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one, {lean}`det (1 - A) = 2 - trace A`. -/
 theorem det_one_sub_eq_two_sub_trace_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) : (1 - A).det = 2 - A.trace := by
   rw [det_one_sub_fin_two, hdet]
   ring
 
-/-- For a `2 × 2` matrix `A` of determinant one, `det (1 + A) = 2 + trace A`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one, {lean}`det (1 + A) = 2 + trace A`. -/
 theorem det_one_add_eq_two_add_trace_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) : (1 + A).det = 2 + A.trace := by
   rw [det_one_add_fin_two, hdet]
   ring
 
-/-- For a `2 × 2` matrix `A` of determinant one with eigenvalue `1`, that is `det (1 - A) = 0`,
-`trace A = 2` and so `det (1 + A) = 4`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one with eigenvalue $`1`, that is
+{lean}`det (1 - A) = 0`, {lean}`trace A = 2` and so {lean}`det (1 + A) = 4`. -/
 theorem det_one_add_eq_four_of_det_one_sub_eq_zero {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (h : (1 - A).det = 0) : (1 + A).det = 4 := by
   rw [det_one_sub_eq_two_sub_trace_of_det_eq_one hdet] at h
   rw [det_one_add_eq_two_add_trace_of_det_eq_one hdet]
   linear_combination -h
 
-/-- For a `2 × 2` matrix `A` of determinant one, `det (1 + A ^ 2) = (trace A) ^ 2`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one,
+{lean}`det (1 + A ^ 2) = (trace A) ^ 2`. -/
 theorem det_one_add_sq_eq_trace_sq_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) : (1 + A ^ 2).det = A.trace ^ 2 := by
   rw [det_one_add_eq_two_add_trace_of_det_eq_one (by rw [det_pow, hdet, one_pow]),
@@ -341,16 +377,17 @@ theorem det_one_add_sq_eq_trace_sq_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     Nat.cast_ofNat]
   ring
 
-/-- For a `2 × 2` matrix `A` and a scalar `s`,
-`det (A ^ 2 - s • 1) = (det A + s) ^ 2 - s * (trace A) ^ 2`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` and a scalar {lean}`s`,
+{lean}`det (A ^ 2 - s • 1) = (det A + s) ^ 2 - s * (trace A) ^ 2`. -/
 theorem det_sq_sub_smul_one_fin_two (A : Matrix (Fin 2) (Fin 2) R) (s : R) :
     (A ^ 2 - s • 1).det = (A.det + s) ^ 2 - s * A.trace ^ 2 := by
   rw [sq_eq_trace_smul_sub_det_smul_one_fin_two, sub_sub, ← add_smul,
     TauCeti.Matrix.det_smul_sub_smul_one_fin_two]
   ring
 
-/-- For a `2 × 2` matrix `A` with eigenvalue `-1`, that is with `det (1 + A) = 0`,
-`det (1 + A ^ 2) = 2 + 2 (det A) ^ 2`: the trace of `A` is `-1 - det A`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` with eigenvalue $`-1`, that is with
+{lean}`det (1 + A) = 0`, $`\det (1 + A^2) = 2 + 2 (\det A)^2`: the trace of {lean}`A` is
+{lean}`-1 - det A`. -/
 theorem det_one_add_sq_of_det_one_add_eq_zero {A : Matrix (Fin 2) (Fin 2) R}
     (h : (1 + A).det = 0) : (1 + A ^ 2).det = 2 + 2 * A.det ^ 2 := by
   have e := det_sq_sub_smul_one_fin_two A (-1)
@@ -359,22 +396,22 @@ theorem det_one_add_sq_of_det_one_add_eq_zero {A : Matrix (Fin 2) (Fin 2) R}
   rw [e, show A.trace = -1 - A.det by linear_combination h]
   ring
 
-/-- For a `2 × 2` matrix `A` of determinant `q s`,
-`det (A ^ 2 - s • 1) = s ((q + 1) ^ 2 s - (trace A) ^ 2)`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant {lean}`q * s`,
+{lean}`(A ^ 2 - s • 1).det = s * ((q + 1) ^ 2 * s - A.trace ^ 2)`. -/
 theorem det_sq_sub_smul_one_fin_two_of_det_eq (A : Matrix (Fin 2) (Fin 2) R) {q s : R}
     (h : A.det = q * s) : (A ^ 2 - s • 1).det = s * ((q + 1) ^ 2 * s - A.trace ^ 2) := by
   rw [det_sq_sub_smul_one_fin_two, h]
   ring
 
-/-- The off-diagonal entries of a `2 × 2` matrix of trace zero and determinant zero satisfy
-`Y₀₁ Y₁₀ = -Y₀₀²`. -/
+/-- The off-diagonal entries of a $`2 \times 2` matrix of trace zero and determinant zero satisfy
+$`Y_{01} Y_{10} = -Y_{00}^2`. -/
 theorem mul_eq_neg_sq_of_trace_eq_zero_of_det_eq_zero_fin_two {Y : Matrix (Fin 2) (Fin 2) R}
     (htr : Y.trace = 0) (hdet : Y.det = 0) : Y 0 1 * Y 1 0 = -Y 0 0 ^ 2 := by
   rw [trace_fin_two] at htr
   rw [det_fin_two] at hdet
   linear_combination Y 0 0 * htr - hdet
 
-/-- A diagonal `2 × 2` matrix of trace zero and determinant zero is zero. -/
+/-- A diagonal $`2 \times 2` matrix of trace zero and determinant zero is zero. -/
 theorem eq_zero_of_isDiag_of_trace_eq_zero_of_det_eq_zero_fin_two [NoZeroDivisors R]
     {Y : Matrix (Fin 2) (Fin 2) R} (hdiag : Y.IsDiag) (htr : Y.trace = 0) (hdet : Y.det = 0) :
     Y = 0 := by
@@ -391,7 +428,7 @@ theorem eq_zero_of_isDiag_of_trace_eq_zero_of_det_eq_zero_fin_two [NoZeroDivisor
   fin_cases i <;> fin_cases j <;> simp [h00, h01, h10, h11]
 
 open scoped MatrixGroups in
-/-- An element of `SL(2, R)` of trace `0` squares to `-1`. -/
+/-- An element of $`\operatorname{SL}(2, R)` of trace $`0` squares to $`-1`. -/
 theorem SpecialLinearGroup.sq_eq_neg_one_of_trace_eq_zero {A : SL(2, R)}
     (h : (A : Matrix (Fin 2) (Fin 2) R).trace = 0) : A ^ 2 = -1 := by
   refine Subtype.ext ?_
@@ -400,7 +437,7 @@ theorem SpecialLinearGroup.sq_eq_neg_one_of_trace_eq_zero {A : SL(2, R)}
   simp
 
 open scoped MatrixGroups in
-/-- An element of `SL(2, R)` of trace `1` has cube `-1`. -/
+/-- An element of $`\operatorname{SL}(2, R)` of trace $`1` has cube $`-1`. -/
 theorem SpecialLinearGroup.pow_three_eq_neg_one_of_trace_eq_one {A : SL(2, R)}
     (h : (A : Matrix (Fin 2) (Fin 2) R).trace = 1) : A ^ 3 = -1 := by
   refine Subtype.ext ?_
@@ -417,8 +454,8 @@ open Polynomial
 
 variable {K : Type*} [Field K]
 
-/-- A `2 × 2` matrix with nonzero trace whose square is scalar is itself scalar: if
-`A ^ 2 = c • 1`, Cayley–Hamilton gives `trace A • A = (c + det A) • 1`. -/
+/-- A $`2 \times 2` matrix with nonzero trace whose square is scalar is itself scalar: if
+$`A^2 = c \cdot 1`, Cayley–Hamilton gives {tactic}`trace A • A = (c + det A) • 1`. -/
 theorem mem_range_scalar_of_sq_mem_range_scalar_of_trace_ne_zero_fin_two
     {A : Matrix (Fin 2) (Fin 2) K} (htr : A.trace ≠ 0)
     (hA : A ^ 2 ∈ Set.range (scalar (Fin 2))) : A ∈ Set.range (scalar (Fin 2)) := by
@@ -431,10 +468,11 @@ theorem mem_range_scalar_of_sq_mem_range_scalar_of_trace_ne_zero_fin_two
   rw [scalar_apply, ← smul_one_eq_diagonal, mul_smul, ← hA', smul_smul, inv_mul_cancel₀ htr,
     one_smul]
 
-/-- **Eigenvalues of ratio `q` through `A ^ 2 - s`.** A `2 × 2` matrix `A` over a field with
-`det A = q s`, where `q ≠ 0` and `s ≠ 0`, has characteristic polynomial `(X - a) (X - q a)` for
-some `a` exactly when `A ^ 2 - s • 1` is singular and `s` is a square. Over an algebraically closed
-field the square condition always holds, and it follows from the first one unless `q = -1`. -/
+/-- *Eigenvalues of ratio {lean}`q` through $`A^2 - s`.* A $`2 \times 2` matrix {lean}`A` over a
+field with $`\det A = q s`, where $`q \ne 0` and $`s \ne 0`, has characteristic polynomial
+$`(X - a)(X - q a)` for some $`a` exactly when $`A^2 - s \cdot 1` is singular and {lean}`s` is a
+square. Over an algebraically closed field the square condition always holds, and it follows from
+the first one unless $`q = -1`. -/
 theorem exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_zero_fin_two
     (A : Matrix (Fin 2) (Fin 2) K) {q s : K} (hq : q ≠ 0) (hs : s ≠ 0) (hA : A.det = q * s) :
     (∃ a, A.charpoly = (X - C a) * (X - C (q * a))) ↔
@@ -444,7 +482,7 @@ theorem exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_ze
 
 variable [CharP K 2]
 
-/-- In characteristic two, a `2 × 2` matrix with nonzero trace whose `2 ^ n`-th power is scalar
+/-- In characteristic two, a $`2 \times 2` matrix with nonzero trace whose $`2^n`-th power is scalar
 is itself scalar. -/
 theorem mem_range_scalar_of_pow_two_pow_mem_range_scalar_fin_two
     {A : Matrix (Fin 2) (Fin 2) K} (htr : A.trace ≠ 0) {n : ℕ}
@@ -466,8 +504,9 @@ section Ordered
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A `2 × 2` matrix `A` of determinant one is not both traceless and symmetric:
-`trace A ≠ 0` or `A₁₀ - A₀₁ ≠ 0`. Otherwise its determinant would be `-A₀₀² - A₀₁² ≤ 0`. -/
+/-- A $`2 \times 2` matrix {lean}`A` of determinant one is not both traceless and symmetric:
+{lean}`trace A ≠ 0` or $`A_{10} - A_{01} \ne 0`. Otherwise its determinant would be
+$`-A_{00}^2 - A_{01}^2 \le 0`. -/
 theorem trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) : A.trace ≠ 0 ∨ A 1 0 - A 0 1 ≠ 0 := by
   by_contra! h
@@ -476,8 +515,9 @@ theorem trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two {A : Matrix (Fin 2) (
   rw [show A 1 1 = -A 0 0 by linarith [h.1], show A 1 0 = A 0 1 by linarith [h.2]] at hdet
   nlinarith [sq_nonneg (A 0 0), sq_nonneg (A 0 1)]
 
-/-- Over a linearly ordered commutative ring, the punctured nilpotent cone of `2 × 2` matrices is
-the union of the half with `Y₀₁ ≥ 0 ≥ Y₁₀` and the half with `Y₀₁ ≤ 0 ≤ Y₁₀`. -/
+/-- Over a linearly ordered commutative ring, the punctured nilpotent cone of $`2 \times 2` matrices
+is the union of the half with $`Y_{01} \ge 0 \ge Y_{10}` and the half with
+$`Y_{01} \le 0 \le Y_{10}`. -/
 theorem setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union :
     {Y : Matrix (Fin 2) (Fin 2) R | Y.trace = 0 ∧ Y.det = 0 ∧ Y ≠ 0} =
       {Y | Y.trace = 0 ∧ Y.det = 0 ∧ Y ≠ 0 ∧ 0 ≤ Y 0 1 ∧ Y 1 0 ≤ 0} ∪
@@ -495,8 +535,9 @@ theorem setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union :
     · exact .inr ⟨htr, hdet, hne, h, h'⟩
   · rintro (⟨htr, hdet, hne, -⟩ | ⟨htr, hdet, hne, -⟩) <;> exact ⟨htr, hdet, hne⟩
 
-/-- Over a linearly ordered commutative ring, the half of the punctured nilpotent cone of `2 × 2`
-matrices with `Y₀₁ ≥ 0 ≥ Y₁₀` and the half with `Y₀₁ ≤ 0 ≤ Y₁₀` are disjoint. -/
+/-- Over a linearly ordered commutative ring, the half of the punctured nilpotent cone of
+$`2 \times 2` matrices with $`Y_{01} \ge 0 \ge Y_{10}` and the half with $`Y_{01} \le 0 \le Y_{10}`
+are disjoint. -/
 theorem disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero :
     Disjoint
       {Y : Matrix (Fin 2) (Fin 2) R | Y.trace = 0 ∧ Y.det = 0 ∧ Y ≠ 0 ∧ 0 ≤ Y 0 1 ∧ Y 1 0 ≤ 0}
@@ -507,8 +548,8 @@ theorem disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero :
     simp [IsDiag, Pairwise, Fin.forall_fin_two, le_antisymm hy' hy, le_antisymm hz hz']
   exact hne (eq_zero_of_isDiag_of_trace_eq_zero_of_det_eq_zero_fin_two hdiag htr hdet)
 
-/-- If a `2 × 2` matrix of determinant one has trace greater than `2`, then so does every nonzero
-power of it: the traces of the powers increase strictly. -/
+/-- If a $`2 \times 2` matrix of determinant one has trace greater than $`2`, then so does every
+nonzero power of it: the traces of the powers increase strictly. -/
 theorem two_lt_trace_pow {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) (htr : 2 < A.trace)
     {n : ℕ} (hn : n ≠ 0) : 2 < (A ^ n).trace := by
   have key (m : ℕ) : 2 ≤ (A ^ m).trace ∧ (A ^ m).trace < (A ^ (m + 1)).trace := by
@@ -521,8 +562,8 @@ theorem two_lt_trace_pow {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) (htr 
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   exact (key m).1.trans_lt (key m).2
 
-/-- If a `2 × 2` matrix of determinant one has trace of absolute value greater than `2`, then so
-does every nonzero power of it. In particular no nonzero power of it is `1` or `-1`. -/
+/-- If a $`2 \times 2` matrix of determinant one has trace of absolute value greater than $`2`, then
+so does every nonzero power of it. In particular no nonzero power of it is $`1` or $`-1`. -/
 theorem two_lt_abs_trace_pow {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
     (htr : 2 < |A.trace|) {n : ℕ} (hn : n ≠ 0) : 2 < |(A ^ n).trace| := by
   rcases lt_abs.mp htr with h | h
@@ -535,30 +576,31 @@ theorem two_lt_abs_trace_pow {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
     · rw [hn'.neg_pow, trace_neg] at h'
       exact h'.trans_le (neg_le_abs _)
 
-/-- A `2 × 2` matrix of determinant one is hyperbolic, in the sense of `Matrix.IsHyperbolic`,
-exactly when its trace has absolute value greater than `2`: its discriminant is
-`trace A ^ 2 - 4`. -/
+/-- A $`2 \times 2` matrix of determinant one is hyperbolic, in the sense of
+{name}`Matrix.IsHyperbolic`, exactly when its trace has absolute value greater than $`2`: its
+discriminant is {lean}`trace A ^ 2 - 4`. -/
 theorem isHyperbolic_iff_two_lt_abs_trace {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) :
     A.IsHyperbolic ↔ 2 < |A.trace| := by
   rw [IsHyperbolic, discr_fin_two, hdet, mul_one, sub_pos, show (4 : R) = 2 ^ 2 by norm_num,
     sq_lt_sq, abs_two]
 
-/-- A `2 × 2` matrix of determinant one is elliptic, in the sense of `Matrix.IsElliptic`, exactly
-when its trace has absolute value less than `2`: its discriminant is `trace A ^ 2 - 4`. -/
+/-- A $`2 \times 2` matrix of determinant one is elliptic, in the sense of
+{name}`Matrix.IsElliptic`, exactly when its trace has absolute value less than $`2`: its
+discriminant is {lean}`trace A ^ 2 - 4`. -/
 theorem isElliptic_iff_abs_trace_lt_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) :
     A.IsElliptic ↔ |A.trace| < 2 := by
   rw [IsElliptic, discr_fin_two, hdet, mul_one, sub_neg, show (4 : R) = 2 ^ 2 by norm_num,
     sq_lt_sq, abs_two]
 
-/-- An elliptic `2 × 2` integer matrix stays elliptic in every linearly ordered commutative ring:
-its discriminant is cast from `ℤ`, and the cast preserves negativity. -/
+/-- An elliptic $`2 \times 2` integer matrix stays elliptic in every linearly ordered commutative
+ring: its discriminant is cast from $`\mathbb{Z}`, and the cast preserves negativity. -/
 theorem IsElliptic.map_intCast {A : Matrix (Fin 2) (Fin 2) ℤ} (h : A.IsElliptic) :
     (A.map ((↑) : ℤ → R)).IsElliptic := by
   rw [IsElliptic, discr_fin_two, ← Int.cast_lt_zero (R := R)] at h
   simpa [IsElliptic, discr_fin_two, trace_fin_two, det_fin_two] using h
 
-/-- If a `2 × 2` matrix of determinant one has trace of absolute value at most `2`, then so does
-every power of it. -/
+/-- If a $`2 \times 2` matrix of determinant one has trace of absolute value at most $`2`, then so
+does every power of it. -/
 theorem abs_trace_pow_le_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
     (htr : |A.trace| ≤ 2) (n : ℕ) : |(A ^ n).trace| ≤ 2 := by
   obtain ⟨a, ha⟩ := exists_discr_pow_eq_sq_mul_fin_two A n
@@ -567,15 +609,15 @@ theorem abs_trace_pow_le_two {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
   have hle : (A ^ n).trace ^ 2 ≤ 2 ^ 2 := by nlinarith [sq_nonneg a]
   simpa using sq_le_sq.1 hle
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace greater than `2`, then
-`det (1 - A ^ n) < 0` for every `n ≠ 0`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace greater than $`2`, then
+{lean}`det (1 - A ^ n) < 0` for every $`n \ne 0`. -/
 theorem det_one_sub_pow_neg_of_two_lt_trace {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1)
     (htr : 2 < A.trace) {n : ℕ} (hn : n ≠ 0) : (1 - A ^ n).det < 0 := by
   rw [det_one_sub_fin_two, det_pow, hdet, one_pow]
   linarith [two_lt_trace_pow hdet htr hn]
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace less than `-2`, then
-`det (1 - A ^ n) < 0` for every even `n ≠ 0`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace less than $`-2`, then
+{lean}`det (1 - A ^ n) < 0` for every even $`n \ne 0`. -/
 theorem det_one_sub_pow_neg_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (htr : A.trace < -2) {n : ℕ} (hn : Even n) (hn₀ : n ≠ 0) :
     (1 - A ^ n).det < 0 := by
@@ -583,8 +625,8 @@ theorem det_one_sub_pow_neg_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
   exact det_one_sub_pow_neg_of_two_lt_trace (by simp [det_neg, hdet])
     (by rw [trace_neg]; linarith) hn₀
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace less than `-2`, then
-`0 < det (1 - A ^ n)` for every odd `n`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace less than $`-2`, then
+{lean}`0 < det (1 - A ^ n)` for every odd {lean}`n`. -/
 theorem det_one_sub_pow_pos_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (htr : A.trace < -2) {n : ℕ} (hn : Odd n) : 0 < (1 - A ^ n).det := by
   -- `A ^ n = -(-A) ^ n`, and the trace of `(-A) ^ n` is greater than `2`.
@@ -594,15 +636,15 @@ theorem det_one_sub_pow_pos_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
   rw [det_one_sub_fin_two, det_pow, hdet, one_pow]
   linarith
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace of absolute value at most `2`, then
-`0 ≤ det (1 - A ^ n)` for every `n`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace of absolute value at most $`2`,
+then {lean}`0 ≤ det (1 - A ^ n)` for every {lean}`n`. -/
 theorem det_one_sub_pow_nonneg_of_abs_trace_le_two {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (htr : |A.trace| ≤ 2) (n : ℕ) : 0 ≤ (1 - A ^ n).det := by
   rw [det_one_sub_fin_two, det_pow, hdet, one_pow]
   linarith [(abs_le.1 (abs_trace_pow_le_two hdet htr n)).2]
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace less than `-2`, then the sign of
-`det (1 - A ^ n)` is `(-1) ^ (n + 1)` for every `n ≠ 0`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace less than $`-2`, then the sign
+of {lean}`det (1 - A ^ n)` is $`(-1)^{n + 1}` for every $`n \ne 0`. -/
 theorem sign_det_one_sub_pow_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (htr : A.trace < -2) {n : ℕ} (hn : n ≠ 0) :
     (SignType.sign (1 - A ^ n).det : ℤ) = (-1) ^ (n + 1) := by
@@ -614,8 +656,9 @@ theorem sign_det_one_sub_pow_of_trace_lt_neg_two {A : Matrix (Fin 2) (Fin 2) R}
       ho.add_one.neg_one_pow]
     simp
 
-/-- If a `2 × 2` matrix `A` of determinant one has trace of absolute value greater than `2`, then
-`det (1 - A ^ n) ≠ 0` for every `n ≠ 0`: no nonzero power of `A` has eigenvalue `1`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has trace of absolute value greater than
+$`2`, then {lean}`det (1 - A ^ n) ≠ 0` for every $`n \ne 0`: no nonzero power of {lean}`A` has
+eigenvalue $`1`. -/
 theorem det_one_sub_pow_ne_zero_of_two_lt_abs_trace {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) (htr : 2 < |A.trace|) {n : ℕ} (hn : n ≠ 0) : (1 - A ^ n).det ≠ 0 := by
   rw [det_one_sub_fin_two, det_pow, hdet, one_pow]
@@ -623,26 +666,28 @@ theorem det_one_sub_pow_ne_zero_of_two_lt_abs_trace {A : Matrix (Fin 2) (Fin 2) 
   have h₂ : (A ^ n).trace = 2 := by linear_combination -h
   simpa [h₂] using two_lt_abs_trace_pow hdet htr hn
 
-/-- If a `2 × 2` matrix `A` of determinant one has a nonzero power with eigenvalue `1`, that is
-`det (1 - A ^ n) = 0` for some `n ≠ 0`, then `|trace A| ≤ 2`. This is the contrapositive of
-`Matrix.det_one_sub_pow_ne_zero_of_two_lt_abs_trace`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has a nonzero power with eigenvalue $`1`,
+that is {lean}`det (1 - A ^ n) = 0` for some $`n \ne 0`, then {lean}`|trace A| ≤ 2`. This is the
+contrapositive of {name}`Matrix.det_one_sub_pow_ne_zero_of_two_lt_abs_trace`. -/
 theorem abs_trace_le_two_of_det_one_sub_pow_eq_zero {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) {n : ℕ} (hn : n ≠ 0) (h : (1 - A ^ n).det = 0) : |A.trace| ≤ 2 :=
   not_lt.1 fun htr ↦ det_one_sub_pow_ne_zero_of_two_lt_abs_trace hdet htr hn h
 
-/-- If a `2 × 2` matrix `A` of determinant one has a nonzero power with eigenvalue `1`, that is
-`det (1 - A ^ n) = 0` for some `n ≠ 0`, then `0 ≤ det (1 + A)`, since `det (1 + A) = 2 + trace A`
-and `|trace A| ≤ 2`. So `det (1 + A) > 0` unless `-1` is an eigenvalue of `A`. -/
+/-- If a $`2 \times 2` matrix {lean}`A` of determinant one has a nonzero power with eigenvalue $`1`,
+that is {lean}`det (1 - A ^ n) = 0` for some $`n \ne 0`, then {lean}`0 ≤ det (1 + A)`, since
+{lean}`det (1 + A) = 2 + trace A` and {lean}`|trace A| ≤ 2`. So {lean}`det (1 + A) > 0` unless $`-1`
+is an eigenvalue of {lean}`A`. -/
 theorem det_one_add_nonneg_of_det_one_sub_pow_eq_zero {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) {n : ℕ} (hn : n ≠ 0) (h : (1 - A ^ n).det = 0) : 0 ≤ (1 + A).det := by
   rw [det_one_add_eq_two_add_trace_of_det_eq_one hdet]
   linarith [(abs_le.1 (abs_trace_le_two_of_det_one_sub_pow_eq_zero hdet hn h)).1]
 
-/-- For a `2 × 2` matrix `A` of determinant one, the signs of `det (1 - A ^ n)` over the
-nondegenerate powers follow a geometric sequence: if `det (1 - A ^ (k + 1)) ≠ 0`, then
-`sgn det (1 - A ^ (k + 1)) = sgn det (1 - A) * σ ^ k`, where `σ = -1` if `det (1 + A) < 0` (that
-is, if `trace A < -2`) and `σ = 1` otherwise. Only the power `A ^ (k + 1)` needs to be
-nondegenerate; it forces `A` to be nondegenerate as well. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one, the signs of $`\det (1 - A^n)` over the
+nondegenerate powers follow a geometric sequence: if {lean}`det (1 - A ^ (k + 1)) ≠ 0`, then
+$`\operatorname{sgn} \det (1 - A^{k + 1}) = \operatorname{sgn} \det (1 - A) \cdot \sigma^k`, where
+$`\sigma = -1` if {lean}`det (1 + A) < 0` (that is, if {lean}`trace A < -2`) and $`\sigma = 1`
+otherwise. Only the power $`A^{k + 1}` needs to be nondegenerate; it forces {lean}`A` to be
+nondegenerate as well. -/
 theorem sign_det_one_sub_pow_succ_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     (hdet : A.det = 1) {k : ℕ} (hk : (1 - A ^ (k + 1)).det ≠ 0) :
     (SignType.sign (1 - A ^ (k + 1)).det : ℤ) =
@@ -671,8 +716,8 @@ theorem sign_det_one_sub_pow_succ_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) R}
     sign_pos (a := (1 - A).det) (by simpa using hpos 1 hA)]
   simp
 
-/-- For a `2 × 2` matrix `A` of determinant one and an odd `n` with `A ^ n` nondegenerate, the
-sign of `det (1 - A ^ n)` is that of `det (1 - A)`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one and an odd {lean}`n` with $`A^n`
+nondegenerate, the sign of {lean}`det (1 - A ^ n)` is that of {lean}`det (1 - A)`. -/
 theorem sign_det_one_sub_pow_of_odd {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) {n : ℕ}
     (hn : Odd n) (h : (1 - A ^ n).det ≠ 0) :
     SignType.sign (1 - A ^ n).det = SignType.sign (1 - A).det := by
@@ -684,8 +729,8 @@ theorem sign_det_one_sub_pow_of_odd {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det
   -- The cast `SignType → ℤ` is injective.
   exact (by decide : Function.Injective ((↑) : SignType → ℤ)) hk
 
-/-- For a `2 × 2` matrix `A` of determinant one and an odd `n` with `det (1 + A ^ n) ≠ 0`, the
-sign of `det (1 + A ^ n)` is that of `det (1 + A)`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one and an odd {lean}`n` with
+{lean}`det (1 + A ^ n) ≠ 0`, the sign of {lean}`det (1 + A ^ n)` is that of {lean}`det (1 + A)`. -/
 theorem sign_det_one_add_pow_of_odd {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) {n : ℕ}
     (hn : Odd n) (h : (1 + A ^ n).det ≠ 0) :
     SignType.sign (1 + A ^ n).det = SignType.sign (1 + A).det := by
@@ -694,8 +739,9 @@ theorem sign_det_one_add_pow_of_odd {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det
     (by rwa [hn.neg_pow, sub_neg_eq_add])
   rwa [hn.neg_pow, sub_neg_eq_add, sub_neg_eq_add] at hneg
 
-/-- For a `2 × 2` matrix `A` of determinant one and an even `n` with `det (1 + A ^ n) ≠ 0`,
-`det (1 + A ^ n)` is positive: for `n = 2 m` it is `(trace (A ^ m)) ^ 2`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one and an even {lean}`n` with
+{lean}`det (1 + A ^ n) ≠ 0`, {lean}`det (1 + A ^ n)` is positive: for $`n = 2 m` it is
+$`(\operatorname{trace}(A^m))^2`. -/
 theorem sign_det_one_add_pow_of_even {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) {n : ℕ}
     (hn : Even n) (h : (1 + A ^ n).det ≠ 0) : SignType.sign (1 + A ^ n).det = 1 := by
   obtain ⟨m, rfl⟩ := hn
@@ -704,9 +750,9 @@ theorem sign_det_one_add_pow_of_even {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.de
   rw [hsq] at h ⊢
   exact sign_pos ((sq_nonneg _).lt_of_ne' h)
 
-/-- For a `2 × 2` matrix `A` of determinant one and an even `n` with `A ^ n` nondegenerate (so
-`n ≠ 0`), the sign of `det (1 - A ^ n)` is the product of the signs of `det (1 - A)` and
-`det (1 + A)`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one and an even {lean}`n` with $`A^n`
+nondegenerate (so $`n \ne 0`), the sign of {lean}`det (1 - A ^ n)` is the product of the signs of
+{lean}`det (1 - A)` and {lean}`det (1 + A)`. -/
 theorem sign_det_one_sub_pow_of_even {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.det = 1) {n : ℕ}
     (hn : Even n) (h : (1 - A ^ n).det ≠ 0) :
     SignType.sign (1 - A ^ n).det = SignType.sign (1 - A).det * SignType.sign (1 + A).det := by
@@ -736,8 +782,9 @@ theorem sign_det_one_sub_pow_of_even {A : Matrix (Fin 2) (Fin 2) R} (hdet : A.de
 end Ordered
 
 open scoped commutatorElement MatrixGroups in
-/-- The **Fricke trace identity**: the trace of the commutator `A * B * A⁻¹ * B⁻¹` of two matrices
-of `SL(2, R)` is `tr A ^ 2 + tr B ^ 2 + tr (A * B) ^ 2 - tr A * tr B * tr (A * B) - 2`. -/
+/-- The *Fricke trace identity*: the trace of the commutator $`A \cdot B \cdot A^{-1} \cdot B^{-1}`
+of two matrices of $`\operatorname{SL}(2, R)` is
+$`tr A^2 + tr B^2 + tr (A \cdot B)^2 - tr A \cdot tr B \cdot tr (A \cdot B) - 2`. -/
 theorem SpecialLinearGroup.trace_commutatorElement_fin_two {R : Type*} [CommRing R]
     (A B : SL(2, R)) :
     ((⁅A, B⁆ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
@@ -755,8 +802,9 @@ theorem SpecialLinearGroup.trace_commutatorElement_fin_two {R : Type*} [CommRing
     (A 0 0 ^ 2 + 2 * A 0 1 * A 1 0 + A 1 1 ^ 2) * hB
 
 open scoped commutatorElement MatrixGroups in
-/-- The trace of the commutator `A * B * A⁻¹ * B⁻¹` of two matrices of `SL(2, R)` differs from `2`
-by minus the determinant of their additive commutator: `tr ⁅A, B⁆ - 2 = -det (A B - B A)`. -/
+/-- The trace of the commutator $`A \cdot B \cdot A^{-1} \cdot B^{-1}` of two matrices of
+$`\operatorname{SL}(2, R)` differs from $`2` by minus the determinant of their additive commutator:
+$`\operatorname{tr}[A, B] - 2 = -\det(A B - B A)`. -/
 theorem SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two {R : Type*} [CommRing R]
     (A B : SL(2, R)) :
     ((⁅A, B⁆ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace - 2 =
@@ -770,8 +818,8 @@ theorem SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two {R : Type*} [
     cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
   linear_combination 2 * (A 0 0 * A 1 1 - A 0 1 * A 1 0) * hB + 2 * hA
 
-/-- **The rank-two trace identity.** For `g h ∈ GL₂(A)`,
-`det g * tr (g⁻¹ h) - tr g * tr h + tr (g h) = 0`. -/
+/-- *The rank-two trace identity.* For $`g h \in \operatorname{GL}_2(A)`,
+$`\det g \cdot tr(g^{-1}(h)) - tr g \cdot tr h + tr(g(h)) = 0`. -/
 theorem GeneralLinearGroup.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_mul_fin_two
     {A : Type*} [CommRing A] (g h : GL (Fin 2) A) :
     (g : Matrix (Fin 2) (Fin 2) A).det * ((g⁻¹ : GL (Fin 2) A) * h : Matrix (Fin 2) (Fin 2) A).trace
@@ -783,8 +831,8 @@ theorem GeneralLinearGroup.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_m
     smul_eq_mul] at key
   linear_combination key
 
-/-- For `A ∈ GL₂(R)`, `A + det A • A⁻¹ = tr A • 1`: the adjugate of `A` is both `det A • A⁻¹` and
-`tr A • 1 - A`. -/
+/-- For $`A \in \operatorname{GL}_2(R)`, $`A + \det A \cdot A^{-1} = tr A \cdot 1`: the adjugate of
+{lean}`A` is both $`\det A \cdot A^{-1}` and $`tr A \cdot 1 - A`. -/
 theorem GeneralLinearGroup.coe_add_det_smul_coe_inv_fin_two {R : Type*} [CommRing R]
     (A : GL (Fin 2) R) :
     (A : Matrix (Fin 2) (Fin 2) R) +
@@ -793,7 +841,7 @@ theorem GeneralLinearGroup.coe_add_det_smul_coe_inv_fin_two {R : Type*} [CommRin
   rw [← adjugate_eq_det_smul_of_mul_eq_one (Units.mul_inv A),
     adjugate_fin_two_eq_trace_smul_one_sub, add_sub_cancel]
 
-/-- For `A ∈ GL₂(R)`, `tr A⁻¹ = (det A)⁻¹ tr A`. -/
+/-- For $`A \in \operatorname{GL}_2(R)`, $`tr A^{-1} = (\det A)^{-1} tr A`. -/
 theorem GeneralLinearGroup.trace_inv_fin_two {R : Type*} [CommRing R] (A : GL (Fin 2) R) :
     ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace =
       ((GeneralLinearGroup.det A)⁻¹ : Rˣ) * (A : Matrix (Fin 2) (Fin 2) R).trace := by
@@ -805,7 +853,7 @@ theorem GeneralLinearGroup.trace_inv_fin_two {R : Type*} [CommRing R] (A : GL (F
   linear_combination (((GeneralLinearGroup.det A)⁻¹ : Rˣ) : R) * h -
     ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace * hd
 
-/-! ### Traces of words in `SL(2, R)` -/
+/-! ### Traces of words in $`\operatorname{SL}(2, R)` -/
 
 namespace SpecialLinearGroup
 
@@ -813,14 +861,14 @@ open scoped commutatorElement MatrixGroups
 
 variable {R : Type*} [CommRing R]
 
-/-- **Cayley–Hamilton for `SL(2, R)`**: `A + A⁻¹ = tr A • 1`, since `A⁻¹` is the adjugate
-`tr A • 1 - A`. -/
+/-- *Cayley–Hamilton for $`\operatorname{SL}(2, R)`*: $`A + A^{-1} = tr A \cdot 1`, since $`A^{-1}`
+is the adjugate $`tr A \cdot 1 - A`. -/
 theorem coe_add_coe_inv_fin_two (A : SL(2, R)) :
     (A : Matrix (Fin 2) (Fin 2) R) + ((A⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
       (A : Matrix (Fin 2) (Fin 2) R).trace • 1 := by
   rw [coe_inv, adjugate_fin_two_eq_trace_smul_one_sub, add_sub_cancel]
 
-/-- An element of `SL(2, R)` and its inverse have the same trace. -/
+/-- An element of $`\operatorname{SL}(2, R)` and its inverse have the same trace. -/
 theorem trace_inv_fin_two (A : SL(2, R)) :
     ((A⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (A : Matrix (Fin 2) (Fin 2) R).trace := by
@@ -828,15 +876,18 @@ theorem trace_inv_fin_two (A : SL(2, R)) :
   simp only [Fintype.card_fin, smul_eq_mul]
   ring
 
-/-- The basic trace identity of `SL(2, R)`: `tr (A⁻¹ B) = tr A tr B - tr (A B)`. -/
+/-- The basic trace identity of $`\operatorname{SL}(2, R)`:
+$`\operatorname{tr}(A^{-1} B) = \operatorname{tr} A \operatorname{tr} B - \operatorname{tr}(A B)`.
+-/
 theorem trace_inv_mul_fin_two (A B : SL(2, R)) :
     ((A⁻¹ * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (A : Matrix (Fin 2) (Fin 2) R).trace * (B : Matrix (Fin 2) (Fin 2) R).trace -
         ((A * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace := by
   rw [coe_mul, coe_mul, coe_inv, trace_adjugate_mul_fin_two]
 
-/-- The basic trace identity of `SL(2, R)`, inverting the right factor:
-`tr (A B⁻¹) = tr A tr B - tr (A B)`. -/
+/-- The basic trace identity of $`\operatorname{SL}(2, R)`, inverting the right factor:
+$`\operatorname{tr}(A B^{-1}) = \operatorname{tr} A \operatorname{tr} B - \operatorname{tr}(A B)`.
+-/
 theorem trace_mul_inv_fin_two (A B : SL(2, R)) :
     ((A * B⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (A : Matrix (Fin 2) (Fin 2) R).trace * (B : Matrix (Fin 2) (Fin 2) R).trace -
@@ -848,14 +899,15 @@ theorem trace_mul_inv_fin_two (A B : SL(2, R)) :
   rw [trace_mul_comm (A : Matrix (Fin 2) (Fin 2) R) ((B⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R)]
   linear_combination h
 
-/-- In `SL(2, R)`, `tr (A⁻¹ B⁻¹) = tr (A B)`. -/
+/-- In $`\operatorname{SL}(2, R)`, $`tr(A^{-1}(B^{-1})) = tr(A(B))`. -/
 theorem trace_inv_mul_inv_fin_two (A B : SL(2, R)) :
     ((A⁻¹ * B⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       ((A * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace := by
   rw [trace_inv_mul_fin_two, trace_inv_fin_two, trace_mul_inv_fin_two]
   ring
 
-/-- In `SL(2, R)`, `tr (A ^ 2 B) = tr A tr (A B) - tr B`. -/
+/-- In $`\operatorname{SL}(2, R)`,
+$`\operatorname{tr}(A^2 B) = \operatorname{tr} A \operatorname{tr}(A B) - \operatorname{tr} B`. -/
 theorem trace_sq_mul_fin_two (A B : SL(2, R)) :
     ((A ^ 2 * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (A : Matrix (Fin 2) (Fin 2) R).trace *
@@ -866,9 +918,9 @@ theorem trace_sq_mul_fin_two (A B : SL(2, R)) :
   rw [h]
   ring
 
-/-- The **Fricke trace identity** for the commutator `A⁻¹ B⁻¹ A B` of the relator of a surface
-group: its trace is `tr A ^ 2 + tr B ^ 2 + tr (A B) ^ 2 - tr A tr B tr (A B) - 2`, as for the
-commutator `A B A⁻¹ B⁻¹` in `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`. -/
+/-- The *Fricke trace identity* for the commutator $`A^{-1} B^{-1} A B` of the relator of a surface
+group: its trace is $`tr A^2 + tr B^2 + tr (A B)^2 - tr A tr B tr (A B) - 2`, as for the commutator
+$`A B A^{-1} B^{-1}` in {name}`Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`. -/
 theorem trace_inv_mul_inv_mul_mul_fin_two (A B : SL(2, R)) :
     ((A⁻¹ * B⁻¹ * A * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
       (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 + (B : Matrix (Fin 2) (Fin 2) R).trace ^ 2 +
@@ -880,15 +932,16 @@ theorem trace_inv_mul_inv_mul_mul_fin_two (A B : SL(2, R)) :
   rwa [commutatorElement_def, inv_inv, inv_inv, trace_inv_fin_two, trace_inv_fin_two,
     trace_inv_mul_inv_fin_two] at h
 
-/-- The commutator of `A, B ∈ SL(2, R)` has trace `2` exactly when the additive commutator
-`A B - B A` has determinant zero. -/
+/-- The commutator of $`A, B \in \operatorname{SL}(2, R)` has trace $`2` exactly when the additive
+commutator {lean}`(A : Matrix (Fin 2) (Fin 2) R) * B - B * A` has determinant zero. -/
 theorem trace_commutatorElement_eq_two_iff_fin_two (A B : SL(2, R)) :
     ((⁅A, B⁆ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace = 2 ↔
       ((A : Matrix (Fin 2) (Fin 2) R) * B - B * A).det = 0 := by
   rw [← sub_eq_zero, trace_commutatorElement_sub_two_fin_two, neg_eq_zero]
 
-/-- **The three-generator Fricke relation, sum**: for `A, B, C ∈ SL(2, R)`,
-`tr (A B C) + tr (A C B) = tr A tr (B C) + tr B tr (A C) + tr C tr (A B) - tr A tr B tr C`. -/
+/-- *The three-generator Fricke relation, sum*: for $`A, B, C \in \operatorname{SL}(2, R)`,
+$`\operatorname{tr}(A B C) + \operatorname{tr}(A C B) = \operatorname{tr} A \operatorname{tr}(B C) + \operatorname{tr} B \operatorname{tr}(A C) + \operatorname{tr} C \operatorname{tr}(A B) - \operatorname{tr} A \operatorname{tr} B \operatorname{tr} C`.
+-/
 theorem trace_mul_mul_add_trace_mul_mul_fin_two (A B C : SL(2, R)) :
     ((A * B * C : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace +
         ((A * C * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
@@ -903,11 +956,12 @@ theorem trace_mul_mul_add_trace_mul_mul_fin_two (A B C : SL(2, R)) :
   simp only [coe_mul]
   exact Matrix.trace_mul_mul_add_trace_mul_mul_fin_two _ _ _
 
-/-- **The three-generator Fricke relation, product**: for `A, B, C ∈ SL(2, R)`, with `x, y, z` the
-traces of `A, B, C` and `u, v, w` those of `A B, B C, A C`,
-`tr (A B C) * tr (A C B) = x² + y² + z² + u² + v² + w² - x y u - y z v - x z w + u v w - 4`.
-Together with `Matrix.SpecialLinearGroup.trace_mul_mul_add_trace_mul_mul_fin_two`, it says that
-`tr (A B C)` and `tr (A C B)` are the two roots of a monic quadratic over the six traces. -/
+/-- *The three-generator Fricke relation, product*: for $`A, B, C \in \operatorname{SL}(2, R)`, with
+$`x, y, z` the traces of $`A, B, C` and $`u, v, w` those of $`A B, B C, A C`,
+$`tr(A(B, C)) \cdot tr(A(C, B)) = x^2 + y^2 + z^2 + u^2 + v^2 + w^2 - x(y, u) - y(z, v) - x(z, w) + u(v, w) - 4`.
+Together with {name}`Matrix.SpecialLinearGroup.trace_mul_mul_add_trace_mul_mul_fin_two`, it says
+that $`\operatorname{tr}(A(B, C))` and $`\operatorname{tr}(A(C, B))` are the two roots of a monic
+quadratic over the six traces. -/
 theorem trace_mul_mul_mul_trace_mul_mul_fin_two (A B C : SL(2, R)) :
     ((A * B * C : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace *
         ((A * C * B : SL(2, R)) : Matrix (Fin 2) (Fin 2) R).trace =
@@ -941,19 +995,20 @@ variable {A S F : Type*} [Ring A] [Ring S] [FunLike F S (Matrix (Fin 2) (Fin 2) 
   [RingHomClass F S (Matrix (Fin 2) (Fin 2) A)] {e : S} (ρ : F) (hρe : ρ e = !![1, 0; 0, 0])
 include hρe
 
-/-- If `ρ(e) = diag(1, 0)`, the trace coordinate `tr ρ(e u)` is the upper left entry of `ρ(u)`. -/
+/-- If $`\rho(e) = \operatorname{diag}(1, 0)`, the trace coordinate $`tr \rho(e u)` is the upper
+left entry of $`\rho(u)`. -/
 theorem trace_apply_mul_of_apply_eq (u : S) : (ρ (e * u)).trace = ρ u 0 0 := by
   rw [map_mul, hρe, eta_fin_two (ρ u)]
   simp [trace_fin_two]
 
-/-- If `ρ(e) = diag(1, 0)`, the trace coordinate `tr ρ((1 - e) u)` is the lower right entry of
-`ρ(u)`. -/
+/-- If $`\rho(e) = \operatorname{diag}(1, 0)`, the trace coordinate $`tr \rho((1 - e) u)` is the
+lower right entry of $`\rho(u)`. -/
 theorem trace_apply_one_sub_mul_of_apply_eq (u : S) : (ρ ((1 - e) * u)).trace = ρ u 1 1 := by
   rw [map_mul, map_sub, map_one, hρe, eta_fin_two (ρ u)]
   simp [trace_fin_two, one_fin_two]
 
-/-- If `ρ(e) = diag(1, 0)`, the off-diagonal pairing `tr ρ(e y (1 - e) z)` is the product of the
-upper right entry of `ρ(y)` and the lower left entry of `ρ(z)`. -/
+/-- If $`\rho(e) = \operatorname{diag}(1, 0)`, the off-diagonal pairing $`tr \rho(e y (1 - e) z)` is
+the product of the upper right entry of $`\rho(y)` and the lower left entry of $`\rho(z)`. -/
 theorem trace_apply_mul_mul_one_sub_mul_of_apply_eq (y z : S) :
     (ρ (e * y * (1 - e) * z)).trace = ρ y 0 1 * ρ z 1 0 := by
   rw [map_mul, map_mul, map_mul, map_sub, map_one, hρe, eta_fin_two (ρ y), eta_fin_two (ρ z)]

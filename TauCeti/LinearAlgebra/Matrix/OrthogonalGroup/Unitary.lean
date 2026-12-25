@@ -7,13 +7,16 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.OfReal
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real orthogonal group in the complex unitary group
 
-A real orthogonal matrix `g ∈ O(n)` is unitary as a complex matrix
-(`Matrix.map_ofReal_mem_unitaryGroup`), and the entrywise coercion is multiplicative, so `O(n)`
-is a subgroup of `U(n)`.
+A real orthogonal matrix $`g \in O(n)` is unitary as a complex matrix
+({name}`Matrix.map_ofReal_mem_unitaryGroup`), and the entrywise coercion is multiplicative, so
+$`O(n)` is a subgroup of $`U(n)`.
 
 This subgroup is large enough to have only scalar matrices in its commutant: the diagonal
 reflections and the transpositions generate every matrix unit, so a complex matrix commuting with
@@ -22,13 +25,13 @@ complex matrix under real orthogonal conjugation forces its mean to be scalar.
 
 ## Main definitions
 
-* `TauCeti.orthogonalComplexMatrix`: the complex unitary matrix of `g ∈ O(n)`, as a monoid
-  morphism `O(n) →* U(n)`.
+* {forward}`TauCeti.orthogonalComplexMatrix`: the complex unitary matrix of $`g \in O(n)`, as a
+  monoid morphism from $`O(n)` to $`U(n)`.
 
 ## Main results
 
-* `TauCeti.mem_range_scalar_of_forall_commute_orthogonalComplexMatrix`: a complex matrix commuting
-  with every `orthogonalComplexMatrix g` is scalar.
+* {forward}`TauCeti.mem_range_scalar_of_forall_commute_orthogonalComplexMatrix`: a complex matrix
+  commuting with every {forward}`TauCeti.orthogonalComplexMatrix` $`g` is scalar.
 -/
 
 public section
@@ -41,19 +44,19 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The complex matrix of an element of `O(n)`, a unitary matrix. -/
+/-- The complex matrix of an element of $`O(n)`, a unitary matrix. -/
 def orthogonalComplexMatrix : orthogonalGroup n ℝ →* unitaryGroup n ℂ where
   toFun g := ⟨(g : Matrix n n ℝ).map (↑), map_ofReal_mem_unitaryGroup g.property⟩
   map_one' := Subtype.ext map_ofReal_one
   map_mul' g h := Subtype.ext (by simp)
 
-/-- The entries of the complex matrix of `g ∈ O(n)`. -/
+/-- The entries of the complex matrix of $`g \in O(n)`. -/
 @[simp]
 theorem orthogonalComplexMatrix_apply (g : orthogonalGroup n ℝ) (i j : n) :
     (orthogonalComplexMatrix g : Matrix n n ℂ) i j = ((g : Matrix n n ℝ) i j : ℂ) := by
   simp [orthogonalComplexMatrix]
 
-/-- The complex matrix of `g ∈ O(n)` is the entrywise coercion of its real matrix. -/
+/-- The complex matrix of $`g \in O(n)` is the entrywise coercion of its real matrix. -/
 theorem coe_orthogonalComplexMatrix (g : orthogonalGroup n ℝ) :
     (orthogonalComplexMatrix g : Matrix n n ℂ) = (g : Matrix n n ℝ).map (↑) :=
   (rfl)

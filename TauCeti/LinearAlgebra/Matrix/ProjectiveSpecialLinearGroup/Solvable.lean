@@ -10,16 +10,21 @@ public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 import Mathlib.LinearAlgebra.Projectivization.Action
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solvability of `PSL(n, R)`
+# Solvability of $`\operatorname{PSL}(n, R)`
 
-`PSL(n, R)` is the quotient of `SL(n, R)` by its abelian center, so `PSL(n, R)` is solvable if
-and only if `SL(n, R)` is solvable (`TauCeti.Matrix.ProjectiveSpecialLinearGroup.isSolvable_iff`).
+$`\operatorname{PSL}(n, R)` is the quotient of $`\operatorname{SL}(n, R)` by its abelian center, so
+$`\operatorname{PSL}(n, R)` is solvable if and only if $`\operatorname{SL}(n, R)` is solvable
+({forward}`TauCeti.Matrix.ProjectiveSpecialLinearGroup.isSolvable_iff`).
 
-Over a finite field `F` with at most three elements (`𝔽₂` or `𝔽₃`), the projective line `ℙ¹(F)` has
-at most four points, so `PSL₂(F)` embeds faithfully into a solvable symmetric group and is solvable
-(`TauCeti.Matrix.ProjectiveSpecialLinearGroup.isSolvable_fin_two_of_natCard_le_three`).
+Over a finite field $`F` with at most three elements ($`\mathbb{F}_2` or $`\mathbb{F}_3`), the
+projective line $`\mathbb{P}^1(F)` has at most four points, so $`\operatorname{PSL}_2(F)` embeds
+faithfully into a solvable symmetric group and is solvable
+({forward}`TauCeti.Matrix.ProjectiveSpecialLinearGroup.isSolvable_fin_two_of_natCard_le_three`).
 -/
 
 public section
@@ -28,15 +33,17 @@ open scoped LinearAlgebra.Projectivization MatrixGroups
 
 namespace TauCeti.Matrix.ProjectiveSpecialLinearGroup
 
-/-- Since `PSL(n, R)` is the quotient of `SL(n, R)` by its abelian center, `PSL(n, R)` is solvable
-if and only if `SL(n, R)` is solvable. -/
+/-- Since $`\operatorname{PSL}(n, R)` is the quotient of $`\operatorname{SL}(n, R)` by its abelian
+center, $`\operatorname{PSL}(n, R)` is solvable if and only if $`\operatorname{SL}(n, R)` is
+solvable. -/
 theorem isSolvable_iff (n : Type*) [Fintype n] [DecidableEq n] (R : Type*) [CommRing R] :
     Group.IsSolvable (_root_.Matrix.ProjectiveSpecialLinearGroup n R) ↔
       Group.IsSolvable (_root_.Matrix.SpecialLinearGroup n R) :=
   ⟨fun _ ↦ Group.isSolvable_of_subgroup_quotient
     (Subgroup.center (_root_.Matrix.SpecialLinearGroup n R)), fun _ ↦ inferInstance⟩
 
-/-- Over a finite field `F` with `Nat.card F ≤ 3`, `PSL₂(F)` is solvable. -/
+/-- Over a finite field {lean}`F` with {lean}`Nat.card F ≤ 3`, $`\operatorname{PSL}_2(F)` is
+solvable. -/
 theorem isSolvable_fin_two_of_natCard_le_three (F : Type*) [Field F] [Finite F]
     (hF : Nat.card F ≤ 3) : Group.IsSolvable PSL(2, F) := by
   have hcard : Nat.card (ℙ F (Fin 2 → F)) ≤ 4 := by

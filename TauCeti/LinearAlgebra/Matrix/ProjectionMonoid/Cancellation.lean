@@ -6,37 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection cancellation
 
-A star ring `R` has *projection cancellation* when matrix projections `p`, `q` and `r` over `R`
-with `p ⊕ r ∼ q ⊕ r` (Murray–von Neumann equivalence of the block sums, of possibly different
-sizes) satisfy `p ∼ q`. This is exactly cancellativity of the projection monoid `V(R)`, and
-exactly injectivity of the class map `V(R) → K₀(R)`; under it, two matrix projections have the
-same class in `K₀(R)` if and only if they are equivalent. Over a unital star ring it suffices to
-cancel identity matrices `r = 1ₖ`, since `r ⊕ (1 - r) ∼ 1ₖ`.
+A star ring $`R` has _projection cancellation_ when matrix projections $`p`, $`q` and $`r` over $`R`
+with $`p \oplus r \sim q \oplus r` (Murray–von Neumann equivalence of the block sums, of possibly
+different sizes) satisfy $`p \sim q`. This is exactly cancellativity of the projection monoid
+$`V(R)`, and exactly injectivity of the class map $`V(R) \to K_0(R)`; under it, two matrix
+projections have the same class in $`K_0(R)` if and only if they are equivalent. Over a unital star
+ring it suffices to cancel identity matrices $`r = 1_k`, since $`r \oplus (1 - r) \sim 1_k`.
 
-Cancellation is not automatic: for a Cuntz pair in `O₂`, `1 ⊕ 1 ∼ 1 = 1 ⊕ 0` while `1 ≁ 0`. Over
-`ℝ` or `ℂ` (any `RCLike` field) it holds (`TauCeti.hasProjectionCancellation_rclike` in
-`TauCeti.Analysis.Matrix.ProjectionCancellation`), since matrix projections there are equivalent
-exactly when they have the same rank, and rank is additive on block sums.
+Cancellation is not automatic: for a Cuntz pair in $`O_2`, $`1 \oplus 1 \sim 1 = 1 \oplus 0` while
+$`1 \not\sim 0`. Over $`\mathbb{R}` or $`\mathbb{C}` (any
+{name (scope := "TauCeti.Analysis.Matrix.ProjectionCancellation")}`RCLike` field) it holds
+({name (scope := "TauCeti.Analysis.Matrix.ProjectionCancellation")}`TauCeti.hasProjectionCancellation_rclike`
+in {module -checked}`TauCeti.Analysis.Matrix.ProjectionCancellation`), since matrix projections
+there are equivalent exactly when they have the same rank, and rank is additive on block sums.
 
 ## Main definitions
 
-* `TauCeti.HasProjectionCancellation R`: projection cancellation for the star ring `R`.
+* {forward}`TauCeti.HasProjectionCancellation` of $`R`: projection cancellation for the star ring
+  $`R`.
 
 ## Main statements
 
-* `Matrix.IsMurrayVonNeumannEquivalent.fromBlocks_right_cancel`: if `V(R)` is cancellative, then
-  `p ⊕ r ∼ q ⊕ r` implies `p ∼ q` for matrix projections indexed by arbitrary finite types.
-* `TauCeti.hasProjectionCancellation_iff_isCancelAdd`: projection cancellation is cancellativity
-  of `V(R)`.
-* `TauCeti.hasProjectionCancellation_iff_grothendieckAddGroupOf_injective`: projection
-  cancellation is injectivity of the class map `V(R) → K₀(R)`.
-* `TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation`: under projection
-  cancellation, `[p] = [q]` in `K₀(R)` exactly when `p ∼ q`.
-* `TauCeti.hasProjectionCancellation_iff_one`: over a unital star ring, cancelling identity
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.fromBlocks_right_cancel`: if $`V(R)` is
+  cancellative, then $`p \oplus r \sim q \oplus r` implies $`p \sim q` for matrix projections
+  indexed by arbitrary finite types.
+* {forward}`TauCeti.hasProjectionCancellation_iff_isCancelAdd`: projection cancellation is
+  cancellativity of $`V(R)`.
+* {forward}`TauCeti.hasProjectionCancellation_iff_grothendieckAddGroupOf_injective`: projection
+  cancellation is injectivity of the class map $`V(R) \to K_0(R)`.
+* {forward}`TauCeti.ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation`: under
+  projection cancellation, $`[p] = [q]` in $`K_0(R)` exactly when $`p \sim q`.
+* {forward}`TauCeti.hasProjectionCancellation_iff_one`: over a unital star ring, cancelling identity
   matrices suffices.
 
 ## References
@@ -53,9 +60,9 @@ namespace TauCeti
 
 variable (R : Type*) [NonUnitalSemiring R] [StarRing R]
 
-/-- A star ring `R` has **projection cancellation** when matrix projections `p`, `q`, `r` over
-`R` with `p ⊕ r ∼ q ⊕ r` satisfy `p ∼ q`, where `∼` is Murray–von Neumann equivalence of matrix
-projections of possibly different sizes. -/
+/-- A star ring {lean}`R` has *projection cancellation* when matrix projections $`p`, $`q`, $`r`
+over {lean}`R` with $`p \oplus r \sim q \oplus r` satisfy $`p \sim q`, where $`\sim` is Murray–von
+Neumann equivalence of matrix projections of possibly different sizes. -/
 def HasProjectionCancellation : Prop :=
   ∀ ⦃k l j : ℕ⦄ (p : Matrix (Fin k) (Fin k) R) (q : Matrix (Fin l) (Fin l) R)
     (r : Matrix (Fin j) (Fin j) R),
@@ -64,8 +71,9 @@ def HasProjectionCancellation : Prop :=
 
 variable {R} {m n l : Type*} [Fintype m] [Fintype n] [Fintype l]
 
-/-- `HasProjectionCancellation R` holds exactly when `p ⊕ r ∼ q ⊕ r` implies `p ∼ q` for all
-matrix projections `p`, `q`, `r` over `R` indexed by `Fin k`, `Fin l` and `Fin j`. -/
+/-- {lean}`HasProjectionCancellation R` holds exactly when $`p \oplus r \sim q \oplus r` implies
+$`p \sim q` for all matrix projections $`p`, $`q`, $`r` over {lean}`R` indexed by
+{forward_lean}`Fin k`, {forward_lean}`Fin l` and {forward_lean}`Fin j`. -/
 theorem hasProjectionCancellation_iff :
     HasProjectionCancellation R ↔
       ∀ ⦃k l j : ℕ⦄ (p : Matrix (Fin k) (Fin k) R) (q : Matrix (Fin l) (Fin l) R)
@@ -74,8 +82,8 @@ theorem hasProjectionCancellation_iff :
           IsMurrayVonNeumannEquivalent p q :=
   Iff.rfl
 
-/-- If `p ⊕ r ∼ q ⊕ r`, then `p`, `q` and `r` are projections and `[p] + [r] = [q] + [r]` in
-`V(R)`. -/
+/-- If $`p \oplus r \sim q \oplus r`, then {lean}`p`, {lean}`q` and {lean}`r` are projections and
+$`[p] + [r] = [q] + [r]` in $`V(R)`. -/
 theorem ProjectionMonoid.exists_mk_add_mk_eq_mk_add_mk_of_isMurrayVonNeumannEquivalent
     {p : Matrix m m R} {q : Matrix n n R} {r : Matrix l l R}
     (hpqr : IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 r) (fromBlocks q 0 0 r)) :
@@ -87,8 +95,8 @@ theorem ProjectionMonoid.exists_mk_add_mk_eq_mk_add_mk_of_isMurrayVonNeumannEqui
   rw [← mk_fromBlocks, ← mk_fromBlocks]
   exact mk_eq_mk hpqr
 
-/-- If `V(R)` is cancellative, then `p ⊕ r ∼ q ⊕ r` implies `p ∼ q` for matrix projections indexed
-by arbitrary finite types. -/
+/-- If $`V(R)` is cancellative, then $`p \oplus r \sim q \oplus r` implies $`p \sim q` for matrix
+projections indexed by arbitrary finite types. -/
 theorem _root_.Matrix.IsMurrayVonNeumannEquivalent.fromBlocks_right_cancel
     [IsCancelAdd (ProjectionMonoid R)] {p : Matrix m m R} {q : Matrix n n R} {r : Matrix l l R}
     (hpqr : IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 r) (fromBlocks q 0 0 r)) :
@@ -97,7 +105,7 @@ theorem _root_.Matrix.IsMurrayVonNeumannEquivalent.fromBlocks_right_cancel
     ProjectionMonoid.exists_mk_add_mk_eq_mk_add_mk_of_isMurrayVonNeumannEquivalent hpqr
   exact (ProjectionMonoid.mk_eq_mk_iff hp hq).1 (add_right_cancel e)
 
-/-- **Projection cancellation is cancellativity of `V(R)`.** -/
+/-- *Projection cancellation is cancellativity of $`V(R)`.* -/
 theorem hasProjectionCancellation_iff_isCancelAdd :
     HasProjectionCancellation R ↔ IsCancelAdd (ProjectionMonoid R) := by
   refine ⟨fun h ↦ ?_, fun _ _ _ _ _ _ _ ↦ IsMurrayVonNeumannEquivalent.fromBlocks_right_cancel⟩
@@ -111,7 +119,7 @@ theorem hasProjectionCancellation_iff_isCancelAdd :
     exact ProjectionMonoid.mk_eq_mk (h p q r hxy)⟩
   exact AddCommMagma.IsRightCancelAdd.toIsCancelAdd _
 
-/-- **Projection cancellation is injectivity of the class map `V(R) → K₀(R)`.** -/
+/-- *Projection cancellation is injectivity of the class map $`V(R) \to K_0(R)`.* -/
 theorem hasProjectionCancellation_iff_grothendieckAddGroupOf_injective :
     HasProjectionCancellation R ↔
       Function.Injective (GrothendieckAddGroup.of : ProjectionMonoid R →+ ProjectionKZero R) := by
@@ -123,8 +131,8 @@ theorem hasProjectionCancellation_iff_grothendieckAddGroupOf_injective :
 
 namespace HasProjectionCancellation
 
-/-- Under projection cancellation, `p ⊕ r ∼ q ⊕ r` implies `p ∼ q` for matrix projections indexed
-by arbitrary finite types. -/
+/-- Under projection cancellation, $`p \oplus r \sim q \oplus r` implies $`p \sim q` for matrix
+projections indexed by arbitrary finite types. -/
 theorem isMurrayVonNeumannEquivalent (h : HasProjectionCancellation R) {p : Matrix m m R}
     {q : Matrix n n R} {r : Matrix l l R}
     (hpqr : IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 r) (fromBlocks q 0 0 r)) :
@@ -134,7 +142,7 @@ theorem isMurrayVonNeumannEquivalent (h : HasProjectionCancellation R) {p : Matr
 
 end HasProjectionCancellation
 
-/-- Under projection cancellation, matrix projections have the same class in `K₀(R)` exactly
+/-- Under projection cancellation, matrix projections have the same class in $`K_0(R)` exactly
 when they are Murray–von Neumann equivalent. -/
 theorem ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation
     (h : HasProjectionCancellation R) {p : Matrix m m R} {q : Matrix n n R}
@@ -145,9 +153,9 @@ theorem ProjectionKZero.of_mk_eq_of_mk_iff_of_hasProjectionCancellation
   rw [(hasProjectionCancellation_iff_grothendieckAddGroupOf_injective.1 h).eq_iff,
     ProjectionMonoid.mk_eq_mk_iff]
 
-/-- **Cancelling identity matrices suffices.** A unital star ring has projection cancellation
-exactly when `p ⊕ 1ⱼ ∼ q ⊕ 1ⱼ` implies `p ∼ q` for all matrix projections `p`, `q` and all
-sizes `j` of the identity matrix `1ⱼ`. -/
+/-- *Cancelling identity matrices suffices.* A unital star ring has projection cancellation exactly
+when $`p \oplus 1_j \sim q \oplus 1_j` implies $`p \sim q` for all matrix projections $`p`, $`q` and
+all sizes $`j` of the identity matrix $`1_j`. -/
 theorem hasProjectionCancellation_iff_one {A : Type*} [Ring A] [StarRing A] :
     HasProjectionCancellation A ↔
       ∀ ⦃k l j : ℕ⦄ (p : Matrix (Fin k) (Fin k) A) (q : Matrix (Fin l) (Fin l) A),
@@ -162,7 +170,7 @@ theorem hasProjectionCancellation_iff_one {A : Type*} [Ring A] [StarRing A] :
     ((ProjectionKZero.of_mk_eq_of_mk_iff hp hq).2 ⟨j, r, hpqr⟩)
   exact h p q h'
 
-/-- The zero ring has projection cancellation: `V(R)` has a single element. -/
+/-- The zero ring has projection cancellation: $`V(R)` has a single element. -/
 theorem hasProjectionCancellation_of_subsingleton [Subsingleton R] :
     HasProjectionCancellation R :=
   hasProjectionCancellation_iff_isCancelAdd.2

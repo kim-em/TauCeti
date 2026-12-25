@@ -12,53 +12,59 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Frame
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.CrossProduct
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The axis of a rotation of `ℝ³`
+# The axis of a rotation of $`\mathbb{R}^3`
 
-**Euler's rotation theorem** says that every rotation of three-dimensional space is a rotation
-about an axis: it fixes a line pointwise. In matrix form, a matrix `g` with `g gᵀ = 1` and
-`det g = 1` in odd dimension satisfies `det (g - 1) = 0`, because
+*Euler's rotation theorem* says that every rotation of three-dimensional space is a rotation
+about an axis: it fixes a line pointwise. In matrix form, a matrix $`g` with $`g g^T = 1` and
+$`\det g = 1` in odd dimension satisfies $`\det (g - 1) = 0`, because
 
-`det (g - 1) = det (g (1 - g)ᵀ) = det (1 - g) = (-1) ^ n det (g - 1) = -det (g - 1)`.
+$`\det (g - 1) = \det (g (1 - g)^T) = \det (1 - g) = (-1)^n \det (g - 1) = -\det (g - 1)`.
 
-So over an integral domain in which `2 ≠ 0`, the matrix `g` fixes a nonzero vector, and over `ℝ`
-a unit vector.
+So over an integral domain in which $`2 \ne 0`, the matrix $`g` fixes a nonzero vector, and over
+$`\mathbb{R}` a unit vector.
 
-A nonidentity rotation of `ℝ³` fixes exactly two unit vectors, the two endpoints `±v` of its axis
-on the unit sphere. The reason is that a rotation `g` of `R³` fixing two vectors `u` and `w` also
-fixes their cross product, since rotations preserve the cross product, so `g` fixes the frame matrix
-`ofFrame u w` with columns `u`, `w` and `u ⨯₃ w`. The determinant of that frame is
-`(u ⨯₃ w) ⬝ᵥ (u ⨯₃ w)`; when it is regular, so is the frame, and cancelling it from
-`g * ofFrame u w = ofFrame u w` forces `g = 1`. Over a linearly ordered commutative ring, two
-vectors of equal squared length with `(u ⨯₃ w) ⬝ᵥ (u ⨯₃ w) = 0` are equal or opposite
-(`TauCeti.eq_or_eq_neg_of_cross_dotProduct_eq_zero`).
+A nonidentity rotation of $`\mathbb{R}^3` fixes exactly two unit vectors, the two endpoints $`\pm v`
+of its axis on the unit sphere. The reason is that a rotation $`g` of $`R^3` fixing two vectors $`u`
+and $`w` also fixes their cross product, since rotations preserve the cross product, so $`g` fixes
+the frame matrix $`\operatorname{ofFrame}(u, w)` with columns $`u`, $`w` and $`u \times w`. The
+determinant of that frame is $`(u \times w) \cdot (u \times w)`; when it is regular, so is the
+frame, and cancelling it from $`g \cdot \operatorname{ofFrame}(u, w) = \operatorname{ofFrame}(u, w)`
+forces $`g = 1`. Over a linearly ordered commutative ring, two vectors of equal squared length with
+$`(u \times w) \cdot (u \times w) = 0` are equal or opposite
+({name}`TauCeti.eq_or_eq_neg_of_cross_dotProduct_eq_zero`).
 
 These are the facts about single rotations that the pole-counting argument for finite rotation
-groups rests on; see `TauCeti/LinearAlgebra/Matrix/SpecialOrthogonalGroup/Pole.lean`.
+groups rests on; see {module -checked}`TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Pole`.
 
 ## Main results
 
-* `Matrix.det_sub_one_eq_zero_of_mem_specialOrthogonalGroup`: in odd dimension, `det (g - 1) = 0`
-  for a rotation `g`, over any commutative ring in which `2` is regular.
-* `Matrix.exists_ne_zero_mulVec_eq_self_of_mem_specialOrthogonalGroup`: in odd dimension, a
-  rotation over an integral domain in which `2 ≠ 0` fixes a nonzero vector.
-* `Matrix.eq_one_of_mem_specialOrthogonalGroup_of_mulVec_eq_self_of_isRegular_cross_dotProduct`: a
-  rotation of `R³` fixing `u` and `w` with `(u ⨯₃ w) ⬝ᵥ (u ⨯₃ w)` regular is the identity.
-* `Matrix.eq_or_eq_neg_of_mem_specialOrthogonalGroup_of_mulVec_eq_self`: a nonidentity rotation of
-  `R³`, over a linearly ordered commutative ring `R`, fixing two vectors of equal squared length
-  fixes them as two points of one axis: they are equal or opposite.
-* `Matrix.setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`: over a linearly ordered
-  commutative ring `R`, the vectors fixed by a nonidentity rotation of `R³` with the squared length
-  of a fixed vector `v` are exactly `v` and `-v`.
-* `Matrix.exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGroup`:
-  **Euler's rotation theorem**, in odd dimension every rotation over `ℝ` fixes a unit vector.
-* `Matrix.exists_setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`: the unit vectors
-  fixed by a nonidentity rotation of `ℝ³` are exactly a pair `{v, -v}`.
+* {forward}`Matrix.det_sub_one_eq_zero_of_mem_specialOrthogonalGroup`: in odd dimension,
+  $`\det (g - 1) = 0` for a rotation $`g`, over any commutative ring in which $`2` is regular.
+* {forward}`Matrix.exists_ne_zero_mulVec_eq_self_of_mem_specialOrthogonalGroup`: in odd dimension, a
+  rotation over an integral domain in which $`2 \ne 0` fixes a nonzero vector.
+* {forward}`Matrix.eq_one_of_mem_specialOrthogonalGroup_of_mulVec_eq_self_of_isRegular_cross_dotProduct`:
+  a rotation of $`R^3` fixing $`u` and $`w` with $`(u \times w) \cdot (u \times w)` regular is the
+  identity.
+* {forward}`Matrix.eq_or_eq_neg_of_mem_specialOrthogonalGroup_of_mulVec_eq_self`: a nonidentity
+  rotation of $`R^3`, over a linearly ordered commutative ring $`R`, fixing two vectors of equal
+  squared length fixes them as two points of one axis: they are equal or opposite.
+* {forward}`Matrix.setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`: over a linearly
+  ordered commutative ring $`R`, the vectors fixed by a nonidentity rotation of $`R^3` with the
+  squared length of a fixed vector $`v` are exactly $`v` and $`-v`.
+* {forward}`Matrix.exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGroup`:
+  *Euler's rotation theorem*, in odd dimension every rotation over $`\mathbb{R}` fixes a unit
+  vector.
+* {forward}`Matrix.exists_setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`: the unit
+  vectors fixed by a nonidentity rotation of $`\mathbb{R}^3` are exactly a pair $`\{v, -v\}`.
 
 ## References
 
-* M. Artin, *Algebra*, second edition, Pearson, 2011, Section 5.1 (Euler's rotation theorem) and
+* M. Artin, _Algebra_, second edition, Pearson, 2011, Section 5.1 (Euler's rotation theorem) and
   Section 6.12 (the poles of a rotation).
 -/
 
@@ -72,8 +78,8 @@ section CommRing
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- **Euler's rotation theorem, determinant form.** In odd dimension, a rotation `g` satisfies
-`det (g - 1) = 0`, over any commutative ring in which `2` is regular. -/
+/-- *Euler's rotation theorem, determinant form.* In odd dimension, a rotation {lean}`g` satisfies
+{lean}`det (g - 1) = 0`, over any commutative ring in which $`2` is regular. -/
 theorem det_sub_one_eq_zero_of_mem_specialOrthogonalGroup (h2 : IsRegular (2 : R))
     (hn : Odd (Fintype.card n)) {g : Matrix n n R} (hg : g ∈ specialOrthogonalGroup n R) :
     (g - 1).det = 0 := by
@@ -87,8 +93,8 @@ theorem det_sub_one_eq_zero_of_mem_specialOrthogonalGroup (h2 : IsRegular (2 : R
     rw [det_mul, hdet, one_mul, det_transpose, det_neg, hn.neg_one_pow, neg_one_mul]
   exact h2.left (by linear_combination hneg : 2 * (g - 1).det = 2 * 0)
 
-/-- **A rotation of `R³` fixing two vectors is the identity**, as soon as the cross product of the
-two vectors has regular square. Over `ℝ` the hypothesis says that the vectors are linearly
+/-- *A rotation of $`R^3` fixing two vectors is the identity*, as soon as the cross product of the
+two vectors has regular square. Over $`\mathbb{R}` the hypothesis says that the vectors are linearly
 independent. -/
 theorem eq_one_of_mem_specialOrthogonalGroup_of_mulVec_eq_self_of_isRegular_cross_dotProduct
     {g : Matrix (Fin 3) (Fin 3) R} (hg : g ∈ specialOrthogonalGroup (Fin 3) R) {u w : Fin 3 → R}
@@ -99,8 +105,8 @@ theorem eq_one_of_mem_specialOrthogonalGroup_of_mulVec_eq_self_of_isRegular_cros
   exact hF.right (show g * ofFrame u w = 1 * ofFrame u w by
     rw [← ofFrame_mulVec_mulVec hg, hu, hw, one_mul])
 
-/-- In odd dimension, **a rotation over an integral domain in which `2 ≠ 0` fixes a nonzero
-vector**. -/
+/-- In odd dimension, *a rotation over an integral domain in which $`2 \ne 0` fixes a nonzero
+vector*. -/
 theorem exists_ne_zero_mulVec_eq_self_of_mem_specialOrthogonalGroup [IsDomain R] [NeZero (2 : R)]
     (hn : Odd (Fintype.card n)) {g : Matrix n n R} (hg : g ∈ specialOrthogonalGroup n R) :
     ∃ v ≠ 0, g *ᵥ v = v := by
@@ -112,9 +118,9 @@ section Ordered
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **A nonidentity rotation of `R³` fixing two vectors of equal squared length fixes them as
-points of one axis at the same distance from the origin**: they are equal or opposite. Here `R`
-is a linearly ordered commutative ring, such as `ℝ`. -/
+/-- *A nonidentity rotation of $`R^3` fixing two vectors of equal squared length fixes them as
+points of one axis at the same distance from the origin*: they are equal or opposite. Here {lean}`R`
+is a linearly ordered commutative ring, such as $`\mathbb{R}`. -/
 theorem eq_or_eq_neg_of_mem_specialOrthogonalGroup_of_mulVec_eq_self
     {g : Matrix (Fin 3) (Fin 3) R} (hg : g ∈ specialOrthogonalGroup (Fin 3) R) (hg1 : g ≠ 1)
     {u w : Fin 3 → R} (huw : u ⬝ᵥ u = w ⬝ᵥ w) (hu : g *ᵥ u = u) (hw : g *ᵥ w = w) :
@@ -123,8 +129,9 @@ theorem eq_or_eq_neg_of_mem_specialOrthogonalGroup_of_mulVec_eq_self
   exact eq_one_of_mem_specialOrthogonalGroup_of_mulVec_eq_self_of_isRegular_cross_dotProduct hg
     hu hw (IsRegular.of_ne_zero h)
 
-/-- **The vectors fixed by a nonidentity rotation `g` of `R³` with the squared length of a fixed
-vector `v` are exactly `v` and `-v`**, over a linearly ordered commutative ring `R`. -/
+/-- *The vectors fixed by a nonidentity rotation {lean}`g` of $`R^3` with the squared length of a
+fixed vector {lean}`v` are exactly {lean}`v` and $`-v`*, over a linearly ordered commutative ring
+{lean}`R`. -/
 theorem setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup
     {g : Matrix (Fin 3) (Fin 3) R} (hg : g ∈ specialOrthogonalGroup (Fin 3) R) (hg1 : g ≠ 1)
     {v : Fin 3 → R} (hgv : g *ᵥ v = v) : {w | w ⬝ᵥ w = v ⬝ᵥ v ∧ g *ᵥ w = w} = {v, -v} := by
@@ -138,8 +145,8 @@ end Ordered
 
 end CommRing
 
-/-- **Euler's rotation theorem**: in odd dimension, and in particular in `ℝ³`, every rotation
-over `ℝ` fixes a unit vector. -/
+/-- *Euler's rotation theorem*: in odd dimension, and in particular in $`\mathbb{R}^3`, every
+rotation over $`\mathbb{R}` fixes a unit vector. -/
 theorem exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGroup {n : Type*}
     [Fintype n] [DecidableEq n] (hn : Odd (Fintype.card n)) {g : Matrix n n ℝ}
     (hg : g ∈ specialOrthogonalGroup n ℝ) : ∃ v, v ⬝ᵥ v = 1 ∧ g *ᵥ v = v := by
@@ -151,8 +158,8 @@ theorem exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGro
   field_simp
   exact (Real.sq_sqrt hpos.le).symm
 
-/-- **The unit vectors fixed by a nonidentity rotation of `ℝ³` are a pair `{v, -v}`**, the two
-endpoints of its axis on the unit sphere. -/
+/-- *The unit vectors fixed by a nonidentity rotation of $`\mathbb{R}^3` are a pair $`\{v, -v\}`*,
+the two endpoints of its axis on the unit sphere. -/
 theorem exists_setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup
     {g : Matrix (Fin 3) (Fin 3) ℝ} (hg : g ∈ specialOrthogonalGroup (Fin 3) ℝ) (hg1 : g ≠ 1) :
     ∃ v, v ⬝ᵥ v = 1 ∧ {w | w ⬝ᵥ w = 1 ∧ g *ᵥ w = w} = {v, -v} := by

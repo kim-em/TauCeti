@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.Rank
 public import TauCeti.Topology.Algebra.MvPolynomial.Zariski.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
+set_option doc.verso true
+
 /-!
 # Simultaneous generic ranks of polynomial matrix families
 
@@ -25,7 +27,7 @@ graded path ranks.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math.
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math.
   Extra Vol. ICM 1998, III, 409–417, §2.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.

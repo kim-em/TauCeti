@@ -19,81 +19,96 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import TauCeti.GroupTheory.GroupAction.CardCommute
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The poles of a finite group of rotations
 
-Let `K` be a group of rotations of `ℝ³`, a subgroup of `SO(3) = Matrix.specialOrthogonalGroup
-(Fin 3) ℝ`, acting on `ℝ³` by matrix multiplication. A **pole** of `K` is a unit vector fixed by
-some nonidentity element of `K`: a point where the axis of a nonidentity rotation of `K` meets the
-unit sphere. The poles form a `K`-stable subset of `ℝ³`, since `k` carries the poles of `g` to the
-poles of `k g k⁻¹`, so `K` permutes them (`TauCeti.Matrix.SpecialOrthogonalGroup.poles`).
+Let $`K` be a group of rotations of $`\mathbb{R}^3`, a subgroup of $`\operatorname{SO}(3)`, that is
+{lean}`Matrix.specialOrthogonalGroup (Fin 3) ℝ`, acting on $`\mathbb{R}^3` by matrix multiplication.
+A **pole** of $`K` is a unit vector fixed by some nonidentity element of $`K`: a point where the
+axis of a nonidentity rotation of $`K` meets the unit sphere. The poles form a $`K`-stable subset of
+$`\mathbb{R}^3`, since $`k` carries the poles of $`g` to the poles of $`k g k^{-1}`, so $`K`
+permutes them ({forward}`TauCeti.Matrix.SpecialOrthogonalGroup.poles`).
 
 A nonidentity rotation fixes exactly two unit vectors, the two endpoints of its axis
-(`Matrix.exists_setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`). So the poles come in
-antipodal pairs `{p, -p}`, when `K` is finite it has finitely many poles, and every nonidentity
-element of `K` fixes exactly two of them. Counting the fixed points of all elements of `K` on the
-pole set with Burnside's lemma gives
+({name}`Matrix.exists_setOf_mulVec_eq_self_eq_pair_of_mem_specialOrthogonalGroup`). So the poles
+come in antipodal pairs $`\{p, -p\}`, when $`K` is finite it has finitely many poles, and every
+nonidentity element of $`K` fixes exactly two of them. Counting the fixed points of all elements of
+$`K` on the pole set with Burnside's lemma gives
 
-`|P| + 2 (|K| - 1) = s |K|`,
+$`|P| + 2 (|K| - 1) = s |K|`,
 
-where `P` is the pole set and `s` the number of `K`-orbits on it. If the orbits have stabilizers of
-orders `m₁, …, mₛ`, the class formula `|P| = Σⱼ |K| / mⱼ`
-(`TauCeti.card_eq_finsum_card_group_div_cardStabilizerOnOrbit`) turns this into the **pole-orbit
-equation**
+where $`P` is the pole set and $`s` the number of $`K`-orbits on it. If the orbits have stabilizers
+of orders $`m_1, \ldots, m_s`, the class formula $`|P| = \Sigma_j |K| / m_j`
+({name}`TauCeti.card_eq_finsum_card_group_div_cardStabilizerOnOrbit`) turns this into the
+*pole-orbit equation*
 
-`Σⱼ (1 - 1 / mⱼ) = 2 - 2 / |K|`.
+$`\Sigma_j (1 - 1 / m_j) = 2 - 2 / |K|`.
 
-Every stabilizer of a pole contains a nonidentity rotation, so `mⱼ ≥ 2` and each summand lies in
-`[1/2, 1)`, while for nontrivial `K` the right side lies in `[1, 2)`; hence `s = 2` or `s = 3`. When
-`s = 2` the equation forces `m₁ = m₂ = |K|`, so all of `K` fixes every pole: this is the case of a
-group of rotations about a single axis. When `s = 3`, ordering the stabilizer orders as
-`m₁ ≤ m₂ ≤ m₃`, the equation reads `1/m₁ + 1/m₂ + 1/m₃ = 1 + 2/|K| > 1`, whose solutions are
-classified in Mathlib (`Rat.one_lt_one_div_add_one_div_add_one_div_iff`). Since every `mⱼ ≥ 2`, the
-triple is `(2, 2, n)`, `(2, 3, 3)`, `(2, 3, 4)` or `(2, 3, 5)`, and the equation then fixes
-`|K| = 2n, 12, 24, 60`: these are the orders of the dihedral, tetrahedral, octahedral and
-icosahedral rotation groups. In particular a finite group of rotations with three orbits of poles
-has even order, so a finite group of rotations of odd order fixes each of its poles. This is the
-start of the classical classification of the finite subgroups of `SO(3)`, and through the double
-cover `SU(2) → SO(3)` of those of `SU(2)`.
+Every stabilizer of a pole contains a nonidentity rotation, so $`m_j \ge 2` and each summand lies in
+$`[1/2, 1)`, while for nontrivial $`K` the right side lies in $`[1, 2)`; hence $`s = 2` or $`s = 3`.
+When $`s = 2` the equation forces $`m_1 = m_2 = |K|`, so all of $`K` fixes every pole: this is the
+case of a group of rotations about a single axis. When $`s = 3`, ordering the stabilizer orders as
+$`m_1 \le m_2 \le m_3`, the equation reads $`1/m_1 + 1/m_2 + 1/m_3 = 1 + 2/|K| > 1`, whose solutions
+are classified in Mathlib ({name}`Rat.one_lt_one_div_add_one_div_add_one_div_iff`). Since every
+$`m_j \ge 2`, the triple is $`(2, 2, n)`, $`(2, 3, 3)`, $`(2, 3, 4)` or $`(2, 3, 5)`, and the
+equation then fixes $`|K| = 2n, 12, 24, 60`: these are the orders of the dihedral, tetrahedral,
+octahedral and icosahedral rotation groups. In particular a finite group of rotations with three
+orbits of poles has even order, so a finite group of rotations of odd order fixes each of its poles.
+This is the start of the classical classification of the finite subgroups of
+$`\operatorname{SO}(3)`, and through the double cover
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` of those of $`\operatorname{SU}(2)`.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.Matrix.SpecialOrthogonalGroup`.
+All declarations are in the namespace TauCeti.Matrix.SpecialOrthogonalGroup.
 
-* `poles K`: the poles of a group `K` of rotations, as a `K`-stable subset of `ℝ³`.
+* {forward_lean (ns := TauCeti.Matrix.SpecialOrthogonalGroup.poles)}`poles K`: the poles of a group
+  $`K` of rotations, as a $`K`-stable subset of $`\mathbb{R}^3`.
 
 ## Main results
 
-* `neg_mem_poles`, `poles.stabilizer_neg`: the antipode `-p` of a pole `p` is a pole with the
-  same stabilizer.
-* `fixedBy_poles_eq_pair`, `exists_fixedBy_poles_eq_pair`: the poles fixed by a nonidentity
-  element of `K` are a pair `{p, -p}`, and `card_fixedBy_poles`: there are exactly two of them.
-* `nonempty_poles_iff`: `K` has a pole exactly when it is nontrivial.
-* `one_lt_cardStabilizerOnOrbit_poles`: for finite `K`, every orbit of poles has a stabilizer of
-  order at least `2`.
-* `smul_eq_or_eq_neg_of_natCard_orbit_le_two`: for finite `K`, a pole with at most two images
-  spans a line preserved by `K`.
-* `card_poles_add_two_mul`: the double count `|P| + 2 (|K| - 1) = s |K|`.
-* `finsum_one_sub_inv_cardStabilizerOnOrbit_poles_eq_two_sub_two_div_card`: the pole-orbit
-  equation `Σⱼ (1 - 1 / mⱼ) = 2 - 2 / |K|`, with the stabilizer orders read off as
-  `TauCeti.cardStabilizerOnOrbit`.
-* `card_orbitRel_quotient_poles_eq_two_or_three`: a nontrivial finite group of rotations has two
-  or three orbits of poles.
-* `stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two`: if there are two orbits, every pole
-  is fixed by all of `K`, and `isCyclic_of_card_orbitRel_quotient_poles_eq_two`: `K` is then cyclic.
-* `exists_equiv_cardStabilizerOnOrbit_poles_of_card_orbitRel_quotient_poles_eq_three`: if there
-  are three orbits, their stabilizer orders and the order of `K` are `(2, 2, n; 2n)`,
-  `(2, 3, 3; 12)`, `(2, 3, 4; 24)` or `(2, 3, 5; 60)`.
-* `even_card_of_card_orbitRel_quotient_poles_eq_three`: if there are three orbits, `K` has even
-  order.
-* `stabilizer_eq_top_of_odd_card`: a finite group of rotations of odd order fixes each of its poles.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.neg_mem_poles)}`neg_mem_poles`,
+  {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.poles.stabilizer_neg)}`poles.stabilizer_neg`:
+  the antipode $`-p` of a pole $`p` is a pole with the same stabilizer.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.fixedBy_poles_eq_pair)}`fixedBy_poles_eq_pair`,
+  {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.exists_fixedBy_poles_eq_pair)}`exists_fixedBy_poles_eq_pair`:
+  the poles fixed by a nonidentity element of $`K` are a pair $`\{p, -p\}`, and
+  {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.card_fixedBy_poles)}`card_fixedBy_poles`:
+  there are exactly two of them.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.nonempty_poles_iff)}`nonempty_poles_iff`:
+  $`K` has a pole exactly when it is nontrivial.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.one_lt_cardStabilizerOnOrbit_poles)}`one_lt_cardStabilizerOnOrbit_poles`:
+  for finite $`K`, every orbit of poles has a stabilizer of order at least $`2`.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.smul_eq_or_eq_neg_of_natCard_orbit_le_two)}`smul_eq_or_eq_neg_of_natCard_orbit_le_two`:
+  for finite $`K`, a pole with at most two images spans a line preserved by $`K`.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.card_poles_add_two_mul)}`card_poles_add_two_mul`:
+  the double count $`|P| + 2 (|K| - 1) = s |K|`.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.finsum_one_sub_inv_cardStabilizerOnOrbit_poles_eq_two_sub_two_div_card)}`finsum_one_sub_inv_cardStabilizerOnOrbit_poles_eq_two_sub_two_div_card`:
+  the pole-orbit equation $`\Sigma_j (1 - 1 / m_j) = 2 - 2 / |K|`, with the stabilizer orders read
+  off as {name}`TauCeti.cardStabilizerOnOrbit`.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.card_orbitRel_quotient_poles_eq_two_or_three)}`card_orbitRel_quotient_poles_eq_two_or_three`:
+  a nontrivial finite group of rotations has two or three orbits of poles.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two)}`stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two`:
+  if there are two orbits, every pole is fixed by all of $`K`, and
+  {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.isCyclic_of_card_orbitRel_quotient_poles_eq_two)}`isCyclic_of_card_orbitRel_quotient_poles_eq_two`:
+  $`K` is then cyclic.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.exists_equiv_cardStabilizerOnOrbit_poles_of_card_orbitRel_quotient_poles_eq_three)}`exists_equiv_cardStabilizerOnOrbit_poles_of_card_orbitRel_quotient_poles_eq_three`:
+  if there are three orbits, their stabilizer orders and the order of $`K` are $`(2, 2, n; 2n)`,
+  $`(2, 3, 3; 12)`, $`(2, 3, 4; 24)` or $`(2, 3, 5; 60)`.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.even_card_of_card_orbitRel_quotient_poles_eq_three)}`even_card_of_card_orbitRel_quotient_poles_eq_three`:
+  if there are three orbits, $`K` has even order.
+* {forward (full := TauCeti.Matrix.SpecialOrthogonalGroup.stabilizer_eq_top_of_odd_card)}`stabilizer_eq_top_of_odd_card`:
+  a finite group of rotations of odd order fixes each of its poles.
 * The stabilizer of a pole is cyclic, an instance deduced from
-  `isCyclic_stabilizer_of_ne_zero`.
+  {name (full := TauCeti.Matrix.SpecialOrthogonalGroup.isCyclic_stabilizer_of_ne_zero)}`isCyclic_stabilizer_of_ne_zero`.
 
 ## References
 
-* M. Artin, *Algebra*, second edition, Pearson, 2011, Section 6.12 (the finite subgroups of the
+* M. Artin, _Algebra_, second edition, Pearson, 2011, Section 6.12 (the finite subgroups of the
   rotation group, counted through their poles).
 -/
 
@@ -105,8 +120,8 @@ namespace TauCeti.Matrix.SpecialOrthogonalGroup
 
 variable {K : Subgroup (specialOrthogonalGroup (Fin 3) ℝ)}
 
-/-- The **poles** of a group `K` of rotations of `ℝ³`: the unit vectors fixed by some nonidentity
-element of `K`, as a `K`-stable subset of `ℝ³`. -/
+/-- The *poles* of a group {lean}`K` of rotations of $`\mathbb{R}^3`: the unit vectors fixed by some
+nonidentity element of {lean}`K`, as a {lean}`K`-stable subset of $`\mathbb{R}^3`. -/
 def poles (K : Subgroup (specialOrthogonalGroup (Fin 3) ℝ)) : SubMulAction K (Fin 3 → ℝ) where
   carrier := {p | p ⬝ᵥ p = 1 ∧ ∃ g : K, g ≠ 1 ∧ g • p = p}
   smul_mem' k p := by
@@ -149,7 +164,7 @@ instance : InvolutiveNeg (poles K) where
 theorem coe_neg (p : poles K) : ((-p : poles K) : Fin 3 → ℝ) = -p :=
   rfl
 
-/-- An element of `K` acts on a pole by multiplying it by its matrix. -/
+/-- An element of {lean}`K` acts on a pole by multiplying it by its matrix. -/
 theorem coe_smul_eq_mulVec (k : K) (p : poles K) :
     ((k • p : poles K) : Fin 3 → ℝ) =
       ((k : specialOrthogonalGroup (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ p :=
@@ -159,7 +174,7 @@ theorem coe_smul_eq_mulVec (k : K) (p : poles K) :
 theorem neg_ne_self (p : poles K) : -p ≠ p :=
   mt (congrArg Subtype.val) (_root_.neg_ne_self.mpr (coe_ne_zero p))
 
-/-- The action of `K` on the poles commutes with the antipodal map. -/
+/-- The action of {lean}`K` on the poles commutes with the antipodal map. -/
 @[simp]
 theorem smul_neg (k : K) (p : poles K) : k • -p = -(k • p) :=
   Subtype.ext (by
@@ -167,16 +182,16 @@ theorem smul_neg (k : K) (p : poles K) : k • -p = -(k • p) :=
 
 /-- A pole and its antipode have the same stabilizer.
 
-Not a `simp` lemma: `simp` tries `IsCancelSMul.stabilizer_eq_bot` on both sides, whose instance
-search times out in large environments. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` tries {name}`IsCancelSMul.stabilizer_eq_bot` on both
+sides, whose instance search times out in large environments. -/
 theorem stabilizer_neg (p : poles K) : stabilizer K (-p) = stabilizer K p := by
   ext k
   simp only [mem_stabilizer_iff, smul_neg, neg_inj]
 
 end poles
 
-/-- **The poles fixed by a nonidentity element `g` of `K` are a pole `p` fixed by `g` and its
-antipode `-p`.** -/
+/-- *The poles fixed by a nonidentity element {lean}`g` of {lean}`K` are a pole {lean}`p` fixed by
+{lean}`g` and its antipode $`-p`.* -/
 theorem fixedBy_poles_eq_pair {g : K} (hg : g ≠ 1) {p : poles K} (hgp : g • p = p) :
     fixedBy (poles K) g = {p, -p} := by
   have hgp' : g • (p : Fin 3 → ℝ) = p := by rw [← SubMulAction.val_smul, hgp]
@@ -191,8 +206,8 @@ theorem fixedBy_poles_eq_pair {g : K} (hg : g ≠ 1) {p : poles K} (hgp : g • 
     SubMulAction.val_smul, poles.coe_neg, Subgroup.smul_def, Submonoid.smul_def, smul_eq_mulVec,
     hq]
 
-/-- **A nonidentity element of `K` fixes a pair `{p, -p}` of poles**, the two endpoints of its axis
-on the unit sphere. -/
+/-- *A nonidentity element of {lean}`K` fixes a pair $`\{p, -p\}` of poles*, the two endpoints of
+its axis on the unit sphere. -/
 theorem exists_fixedBy_poles_eq_pair {g : K} (hg : g ≠ 1) :
     ∃ p : poles K, fixedBy (poles K) g = {p, -p} := by
   obtain ⟨v, hv, hgv⟩ := exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGroup
@@ -201,12 +216,12 @@ theorem exists_fixedBy_poles_eq_pair {g : K} (hg : g ≠ 1) :
   exact ⟨⟨v, hv, g, hg, hgv'⟩,
     fixedBy_poles_eq_pair hg (Subtype.ext (by rw [SubMulAction.val_smul]; exact hgv'))⟩
 
-/-- **A nonidentity element of `K` fixes exactly two poles.** -/
+/-- *A nonidentity element of {lean}`K` fixes exactly two poles.* -/
 theorem card_fixedBy_poles {g : K} (hg : g ≠ 1) : Nat.card (fixedBy (poles K) g) = 2 := by
   obtain ⟨p, hp⟩ := exists_fixedBy_poles_eq_pair hg
   rw [Nat.card_coe_set_eq, hp, Set.ncard_pair (poles.neg_ne_self p).symm]
 
-/-- **A group of rotations has a pole exactly when it is nontrivial.** -/
+/-- *A group of rotations has a pole exactly when it is nontrivial.* -/
 theorem nonempty_poles_iff : Nonempty (poles K) ↔ Nontrivial K := by
   refine ⟨fun ⟨⟨_, _, g, hg, _⟩⟩ ↦ nontrivial_of_ne g 1 hg, fun _ ↦ ?_⟩
   obtain ⟨g, hg⟩ := exists_ne (1 : K)
@@ -219,7 +234,7 @@ instance [Nontrivial K] : Nonempty (poles K) :=
 instance [Subsingleton K] : IsEmpty (poles K) :=
   not_nonempty_iff.mp fun h ↦ not_nontrivial K (nonempty_poles_iff.mp h)
 
-/-- **A finite group of rotations has finitely many poles.** -/
+/-- *A finite group of rotations has finitely many poles.* -/
 instance [Finite K] : Finite (poles K) := by
   -- Each nonidentity element contributes the two endpoints of its axis.
   refine Set.finite_univ_iff.mp ((Set.finite_iUnion
@@ -238,11 +253,11 @@ instance (p : poles K) : Nontrivial (stabilizer K p) := by
   exact ⟨⟨g, mem_stabilizer_iff.mpr (Subtype.ext (by rw [SubMulAction.val_smul, hgp]))⟩, 1,
     fun h ↦ hg ((Subgroup.mk_eq_one _).mp h)⟩
 
-/-- **A pole with at most two images spans an invariant axis.** If the orbit of a pole `p` of a
-finite group `K` of rotations has at most two points, then every element of `K` fixes `p` or sends
-it to its antipode `-p`, so `K` preserves the line through `p`. The orbits of poles of a cyclic
-group of rotations are single points, and a dihedral group of order `2n` has the orbit `{p, -p}`
-of the endpoints of its axis of order `n`. -/
+/-- *A pole with at most two images spans an invariant axis.* If the orbit of a pole {lean}`p` of a
+finite group {lean}`K` of rotations has at most two points, then every element of {lean}`K` fixes
+{lean}`p` or sends it to its antipode $`-p`, so {lean}`K` preserves the line through {lean}`p`. The
+orbits of poles of a cyclic group of rotations are single points, and a dihedral group of order
+$`2n` has the orbit $`\{p, -p\}` of the endpoints of its axis of order $`n`. -/
 theorem smul_eq_or_eq_neg_of_natCard_orbit_le_two [Finite K] {p : poles K}
     (hp : Nat.card (orbit K p) ≤ 2) (k : K) : k • p = p ∨ k • p = -p := by
   refine or_iff_not_imp_left.mpr fun hkp ↦ ?_
@@ -261,13 +276,13 @@ theorem smul_eq_or_eq_neg_of_natCard_orbit_le_two [Finite K] {p : poles K}
   rw [fixedBy_poles_eq_pair (fun h ↦ hg (Subtype.ext h)) hgp] at hmem
   exact hmem.resolve_left hkp
 
-/-- **The stabilizer of a pole is cyclic**, for a finite group of rotations: it is a finite group
-of rotations about the axis through the pole (`isCyclic_stabilizer_of_ne_zero`). -/
+/-- *The stabilizer of a pole is cyclic*, for a finite group of rotations: it is a finite group
+of rotations about the axis through the pole ({name}`isCyclic_stabilizer_of_ne_zero`). -/
 instance [Finite K] (p : poles K) : IsCyclic (stabilizer K p) := by
   rw [SubMulAction.stabilizer_of_subMul]
   exact isCyclic_stabilizer_of_ne_zero K (poles.coe_ne_zero p)
 
-/-- **Every orbit of poles has a stabilizer of order at least `2`**, for a finite group of
+/-- *Every orbit of poles has a stabilizer of order at least $`2`*, for a finite group of
 rotations: the stabilizer of a pole contains a nonidentity rotation. -/
 theorem one_lt_cardStabilizerOnOrbit_poles [Finite K] (ω : orbitRel.Quotient K (poles K)) :
     1 < cardStabilizerOnOrbit ω := by
@@ -276,8 +291,8 @@ theorem one_lt_cardStabilizerOnOrbit_poles [Finite K] (ω : orbitRel.Quotient K 
   exact Finite.one_lt_card
 
 variable (K) in
-/-- **The double count of fixed poles.** For a finite group `K` of rotations with pole set `P` and
-`s` orbits of poles, `|P| + 2 (|K| - 1) = s |K|`. -/
+/-- *The double count of fixed poles.* For a finite group {lean}`K` of rotations with pole set $`P`
+and $`s` orbits of poles, $`|P| + 2 (|K| - 1) = s |K|`. -/
 theorem card_poles_add_two_mul [Finite K] :
     Nat.card (poles K) + 2 * (Nat.card K - 1) =
       Nat.card (orbitRel.Quotient K (poles K)) * Nat.card K := by
@@ -297,8 +312,9 @@ theorem card_poles_add_two_mul [Finite K] :
   simp
 
 variable (K) in
-/-- **The pole-orbit equation.** For a finite group `K` of rotations of `ℝ³`, the orders `m_ω` of
-the stabilizers of its orbits `ω` of poles satisfy `Σ_ω (1 - 1 / m_ω) = 2 - 2 / |K|`. -/
+/-- *The pole-orbit equation.* For a finite group {lean}`K` of rotations of $`\mathbb{R}^3`, the
+orders $`m_{\omega}` of the stabilizers of its orbits $`\omega` of poles satisfy
+$`\Sigma_{\omega} (1 - 1 / m_{\omega}) = 2 - 2 / |K|`. -/
 theorem finsum_one_sub_inv_cardStabilizerOnOrbit_poles_eq_two_sub_two_div_card [Finite K] :
     ∑ᶠ ω : orbitRel.Quotient K (poles K), (1 - (cardStabilizerOnOrbit ω : ℚ)⁻¹) =
       2 - 2 / Nat.card K := by
@@ -322,8 +338,8 @@ theorem finsum_one_sub_inv_cardStabilizerOnOrbit_poles_eq_two_sub_two_div_card [
   field_simp
   linear_combination -hcount
 
-/-- For a finite group `K` of rotations, each term `1 - 1 / m_ω` of the pole-orbit equation lies
-in `[1/2, 1 - 1/|K|]`. -/
+/-- For a finite group {lean}`K` of rotations, each term $`1 - 1 / m_{\omega}` of the pole-orbit
+equation lies in $`[1/2, 1 - 1/|K|]`. -/
 private theorem one_sub_inv_cardStabilizerOnOrbit_mem [Finite K]
     (ω : orbitRel.Quotient K (poles K)) :
     (1 : ℚ) / 2 ≤ 1 - (cardStabilizerOnOrbit ω : ℚ)⁻¹ ∧
@@ -337,7 +353,7 @@ private theorem one_sub_inv_cardStabilizerOnOrbit_mem [Finite K]
   · linarith [inv_anti₀ (by linarith) hle]
 
 variable (K) in
-/-- **A nontrivial finite group of rotations has two or three orbits of poles.** -/
+/-- *A nontrivial finite group of rotations has two or three orbits of poles.* -/
 theorem card_orbitRel_quotient_poles_eq_two_or_three [Finite K] [Nontrivial K] :
     Nat.card (orbitRel.Quotient K (poles K)) = 2 ∨
       Nat.card (orbitRel.Quotient K (poles K)) = 3 := by
@@ -370,8 +386,8 @@ theorem card_orbitRel_quotient_poles_eq_two_or_three [Finite K] [Nontrivial K] :
   have hs2' : 2 ≤ s := by exact_mod_cast hs2
   omega
 
-/-- **In the two-orbit case, every pole is fixed by all of `K`.** If a finite group `K` of
-rotations has exactly two orbits of poles, then the stabilizer of every pole is `K`. -/
+/-- *In the two-orbit case, every pole is fixed by all of {lean}`K`.* If a finite group {lean}`K` of
+rotations has exactly two orbits of poles, then the stabilizer of every pole is {lean}`K`. -/
 theorem stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two [Finite K]
     (h : Nat.card (orbitRel.Quotient K (poles K)) = 2) (p : poles K) : stabilizer K p = ⊤ := by
   classical
@@ -402,8 +418,9 @@ theorem stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two [Finite K]
   rw [cardStabilizerOnOrbit_mk, sub_eq_zero, _root_.inv_inj, Nat.cast_inj] at hterm
   exact (Subgroup.card_eq_iff_eq_top _).mp hterm
 
-/-- **In the two-orbit case, `K` is cyclic.** If a finite group `K` of rotations has exactly two
-orbits of poles, then `K` fixes every pole, so it is the stabilizer of a pole, which is cyclic. -/
+/-- *In the two-orbit case, {lean}`K` is cyclic.* If a finite group {lean}`K` of rotations has
+exactly two orbits of poles, then {lean}`K` fixes every pole, so it is the stabilizer of a pole,
+which is cyclic. -/
 theorem isCyclic_of_card_orbitRel_quotient_poles_eq_two [Finite K]
     (h : Nat.card (orbitRel.Quotient K (poles K)) = 2) : IsCyclic K := by
   obtain ⟨ω⟩ : Nonempty (orbitRel.Quotient K (poles K)) := (Nat.card_pos_iff.mp (by omega)).1
@@ -411,9 +428,9 @@ theorem isCyclic_of_card_orbitRel_quotient_poles_eq_two [Finite K]
     ← stabilizer_eq_top_of_card_orbitRel_quotient_poles_eq_two h ω.out]
   infer_instance
 
-/-- The solutions of the three-orbit pole equation. If `2 ≤ a ≤ b ≤ c` and
-`1/a + 1/b + 1/c = 1 + 2/N` with `N > 0`, then `(a, b, c; N)` is `(2, 2, c; 2c)`, `(2, 3, 3; 12)`,
-`(2, 3, 4; 24)` or `(2, 3, 5; 60)`. -/
+/-- The solutions of the three-orbit pole equation. If $`2 \le a \le b \le c` and
+$`1/a + 1/b + 1/c = 1 + 2/N` with $`N > 0`, then $`(a, b, c; N)` is $`(2, 2, c; 2c)`,
+$`(2, 3, 3; 12)`, $`(2, 3, 4; 24)` or $`(2, 3, 5; 60)`. -/
 private theorem eq_of_inv_add_inv_add_inv_eq_one_add_two_div {a b c N : ℕ} (ha : 2 ≤ a)
     (hab : a ≤ b) (hbc : b ≤ c) (hN : 0 < N)
     (h : (a : ℚ)⁻¹ + (b : ℚ)⁻¹ + (c : ℚ)⁻¹ = 1 + 2 / N) :
@@ -448,10 +465,10 @@ private theorem eq_of_inv_add_inv_add_inv_eq_one_add_two_div {a b c N : ℕ} (ha
       linarith
 
 variable (K) in
-/-- **The three-orbit case of the pole-orbit equation.** If a finite group `K` of rotations has
-three orbits of poles, they can be listed as `e 0`, `e 1`, `e 2` so that their stabilizer orders
-and the order of `K` are `(2, 2, n; 2n)`, `(2, 3, 3; 12)`, `(2, 3, 4; 24)` or `(2, 3, 5; 60)`: the
-dihedral, tetrahedral, octahedral and icosahedral cases. -/
+/-- *The three-orbit case of the pole-orbit equation.* If a finite group {lean}`K` of rotations has
+three orbits of poles, they can be listed as $`e(0)`, $`e(1)`, $`e(2)` so that their stabilizer
+orders and the order of {lean}`K` are $`(2, 2, n; 2n)`, $`(2, 3, 3; 12)`, $`(2, 3, 4; 24)` or
+$`(2, 3, 5; 60)`: the dihedral, tetrahedral, octahedral and icosahedral cases. -/
 theorem exists_equiv_cardStabilizerOnOrbit_poles_of_card_orbitRel_quotient_poles_eq_three
     [Finite K] (h : Nat.card (orbitRel.Quotient K (poles K)) = 3) :
     ∃ e : Fin 3 ≃ orbitRel.Quotient K (poles K),
@@ -479,8 +496,8 @@ theorem exists_equiv_cardStabilizerOnOrbit_poles_of_card_orbitRel_quotient_poles
   linarith
 
 variable (K) in
-/-- **A group of rotations with three orbits of poles has even order.** For an infinite group this
-holds because `Nat.card K = 0`. -/
+/-- *A group of rotations with three orbits of poles has even order.* For an infinite group this
+holds because {lean}`Nat.card K = 0`. -/
 theorem even_card_of_card_orbitRel_quotient_poles_eq_three
     (h : Nat.card (orbitRel.Quotient K (poles K)) = 3) : Even (Nat.card K) := by
   obtain hK | hK := finite_or_infinite K
@@ -490,7 +507,7 @@ theorem even_card_of_card_orbitRel_quotient_poles_eq_three
     all_goals rw [he.2.2.2]; decide
   · simp [Nat.card_eq_zero_of_infinite]
 
-/-- **A finite group of rotations of odd order fixes each of its poles**: it has two orbits of
+/-- *A finite group of rotations of odd order fixes each of its poles*: it has two orbits of
 poles, since three orbits force even order, so it is a group of rotations about a single axis. -/
 theorem stabilizer_eq_top_of_odd_card (hK : Odd (Nat.card K)) (p : poles K) :
     stabilizer K p = ⊤ := by

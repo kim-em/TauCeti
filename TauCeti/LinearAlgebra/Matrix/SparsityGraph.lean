@@ -7,26 +7,31 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph of a square matrix
 
-The sparsity pattern of a square matrix `A` with index type `ι` is recorded by the simple graph
-`Matrix.matrixGraph A` on `ι`, in which distinct indices `i` and `j` are adjacent when `A i j ≠ 0`
-or `A j i ≠ 0`. Symmetric elimination on `A` is modelled by elimination on this graph; see
-`SimpleGraph.filledGraph`.
+The sparsity pattern of a square matrix $`A` with index type $`\iota` is recorded by the simple
+graph {forward}`Matrix.matrixGraph` $`A` on $`\iota`, in which distinct indices $`i` and $`j` are
+adjacent when $`A i j \ne 0` or $`A j i \ne 0`. Symmetric elimination on $`A` is modelled by
+elimination on this graph; see
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Chordal.FilledGraph")}`SimpleGraph.filledGraph`.
 
 ## Main definitions
 
-* `Matrix.matrixGraph A`: the graph of the off-diagonal nonzero entries of `A`.
+* {forward}`Matrix.matrixGraph` $`A`: the graph of the off-diagonal nonzero entries of $`A`.
 
 ## Main results
 
-* `Matrix.matrixGraph_adj`: the adjacency of the graph of a matrix.
-* `Matrix.matrixGraph_le_iff`: the graph of a matrix lies in `G` exactly when the matrix vanishes
-  off the edges of `G`.
-* `Matrix.matrixGraph_transpose`: a matrix and its transpose have the same graph.
-* `Matrix.matrixGraph_map`: an injective zero-preserving map of the entries keeps the graph.
+* {forward}`Matrix.matrixGraph_adj`: the adjacency of the graph of a matrix.
+* {forward}`Matrix.matrixGraph_le_iff`: the graph of a matrix lies in $`G` exactly when the matrix
+  vanishes off the edges of $`G`.
+* {forward}`Matrix.matrixGraph_transpose`: a matrix and its transpose have the same graph.
+* {forward}`Matrix.matrixGraph_map`: an injective zero-preserving map of the entries keeps the
+  graph.
 
 ## References
 
@@ -40,25 +45,25 @@ namespace Matrix
 
 variable {ι R : Type*} [Zero R]
 
-/-- The **graph of a square matrix**: distinct indices `i` and `j` are adjacent when
-`A i j ≠ 0` or `A j i ≠ 0`. -/
+/-- The *graph of a square matrix*: distinct indices $`i` and $`j` are adjacent when
+$`A i j \ne 0` or $`A j i \ne 0`. -/
 def matrixGraph (A : Matrix ι ι R) : SimpleGraph ι :=
   SimpleGraph.fromRel fun i j ↦ A i j ≠ 0
 
-/-- The graph of a matrix is the graph of the relation `A i j ≠ 0`. -/
+/-- The graph of a matrix is the graph of the relation $`A i j \ne 0`. -/
 theorem matrixGraph_def (A : Matrix ι ι R) :
     matrixGraph A = SimpleGraph.fromRel fun i j ↦ A i j ≠ 0 :=
   (rfl)
 
-/-- Distinct indices `i` and `j` are adjacent in the graph of `A` when `A i j ≠ 0` or
-`A j i ≠ 0`. -/
+/-- Distinct indices {lean}`i` and {lean}`j` are adjacent in the graph of {lean}`A` when
+{lean}`A i j ≠ 0` or {lean}`A j i ≠ 0`. -/
 @[simp]
 theorem matrixGraph_adj {A : Matrix ι ι R} {i j : ι} :
     (matrixGraph A).Adj i j ↔ i ≠ j ∧ (A i j ≠ 0 ∨ A j i ≠ 0) :=
   SimpleGraph.fromRel_adj _ i j
 
-/-- The graph of a matrix lies in a graph `G` exactly when the matrix vanishes off the edges
-of `G`. -/
+/-- The graph of a matrix lies in a graph {lean}`G` exactly when the matrix vanishes off the edges
+of {lean}`G`. -/
 theorem matrixGraph_le_iff {A : Matrix ι ι R} {G : SimpleGraph ι} :
     matrixGraph A ≤ G ↔ ∀ i j, i ≠ j → ¬G.Adj i j → A i j = 0 := by
   refine ⟨fun h i j hij hG ↦ ?_, fun h i j hA ↦ ?_⟩

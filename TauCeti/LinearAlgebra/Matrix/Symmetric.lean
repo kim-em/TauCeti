@@ -21,97 +21,112 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms, idempotents, and the number of symmetric matrices
 
-For a symmetric matrix `A` over a commutative ring, every congruent matrix `P A Pᵀ` is symmetric,
-and the quadratic form `x ↦ xᵀ A x` satisfies the polarization identities
-`(x ± y)ᵀ A (x ± y) = xᵀ A x + yᵀ A y ± 2 xᵀ A y`. If moreover `A` is invertible, translating `x`
-by `A y` changes the quadratic form of `A⁻¹` by
-`(x + A y)ᵀ A⁻¹ (x + A y) = xᵀ A⁻¹ x + 2 xᵀ y + yᵀ A y`. The matrix `N M⁻¹` is symmetric
-whenever `Mᵀ N` is. Over a commutative semiring, a right inverse of a symmetric
-matrix up to a cancellable scalar is symmetric.
+For a symmetric matrix $`A` over a commutative ring, every congruent matrix $`P A P^T` is symmetric,
+and the quadratic form $`x \mapsto x^T A x` satisfies the polarization identities
+$`(x \pm y)^T A (x \pm y) = x^T A x + y^T A y \pm 2 x^T A y`. If moreover $`A` is invertible,
+translating $`x` by $`A y` changes the quadratic form of $`A^{-1}` by
+$`(x + A y)^T A^{-1} (x + A y) = x^T A^{-1} x + 2 x^T y + y^T A y`. The matrix $`N M^{-1}` is
+symmetric whenever $`M^T N` is. Over a commutative semiring, a right inverse of a symmetric matrix
+up to a cancellable scalar is symmetric.
 
-For a symmetric integer matrix `A` and an integer vector `m`, the quadratic form
-`mᵀ A m = ∑ᵢⱼ mᵢ mⱼ aᵢⱼ` agrees modulo two with `∑ᵢ mᵢ aᵢᵢ`: its off-diagonal part is even
-because the summand is symmetric under swapping the indices, and `mᵢ² ≡ mᵢ` modulo two. In
-particular `∑ᵢ mᵢ aᵢᵢ` is even whenever `mᵀ A m = 0`, for instance whenever `A m = 0`.
+For a symmetric integer matrix $`A` and an integer vector $`m`, the quadratic form
+$`m^T A m = \sum_{i j} m_i m_j a_{ij}` agrees modulo two with $`\sum_i m_i a_{ii}`: its off-diagonal
+part is even because the summand is symmetric under swapping the indices, and $`m_i^2 \equiv m_i`
+modulo two. In particular $`\sum_i m_i a_{ii}` is even whenever $`m^T A m = 0`, for instance
+whenever $`A m = 0`.
 
 A symmetric idempotent matrix fixes each of its rows, since each row is also a column.
 
 If a symmetric matrix over an ordered ring has nonpositive off-diagonal entries and constant row
-sums `d` on a block `O`, the Laplacian identity
-`∑_{i, i' ∈ O} A i i' (sᵢ - sᵢ')² = 2 (d ∑ sᵢ² - ∑_{i, i' ∈ O} sᵢ A i i' sᵢ')` bounds the quadratic
-form on `O` below by `d ∑ sᵢ²`.
+sums $`d` on a block $`O`, the Laplacian identity
+$`\sum_{i, i' \in O} A(i, i') (s_i - s_{i'})^2 = 2 (d \sum s_i^2 - \sum_{i, i' \in O} s_i A(i, i') s_{i'})`
+bounds the quadratic form on $`O` below by $`d \sum s_i^2`.
 
-A symmetric matrix whose entries are divisible by `c` is `c • F` for a symmetric `F`; if its
-diagonal entries are also divisible by `2 * c`, it is `c • (D + Dᵀ)`, the shape in which even
-forms enter Hensel-type arguments when `2` is not a unit. The inverse of an invertible symmetric
-matrix with even diagonal has even diagonal, and the trace of the product of two symmetric
+A symmetric matrix whose entries are divisible by $`c` is $`c \cdot F` for a symmetric $`F`; if its
+diagonal entries are also divisible by $`2 \cdot c`, it is $`c \cdot (D + D^T)`, the shape in which
+even forms enter Hensel-type arguments when $`2` is not a unit. The inverse of an invertible
+symmetric matrix with even diagonal has even diagonal, and the trace of the product of two symmetric
 matrices, one of them with even diagonal, is even.
 
-If `G` is symmetric and `G * H = a • 1`, a symmetric perturbation `G - (a * r) • E` with `2 ∣ r`
-has determinant `(1 + 2 r t) det G`, provided `H` or `E` has even diagonal. Indeed
-`G - (a * r) • E = G * (1 - r • (H * E))`, so to first order the determinant changes by
-`-r tr(E H) det G`; since `det G • H = a • adjugate G` is symmetric, this term is `-2 r s det G`
-for some `s`. No cancellation is needed, so `a` may be a zero divisor.
+If $`G` is symmetric and $`G \cdot H = a \cdot 1`, a symmetric perturbation
+$`G - (a \cdot r) \cdot E` with $`2 \mid r` has determinant $`(1 + 2 r t) \det G`, provided $`H` or
+$`E` has even diagonal. Indeed $`G - (a \cdot r) \cdot E = G \cdot (1 - r \cdot (H \cdot E))`, so to
+first order the determinant changes by $`-r \operatorname{tr}(E H) \det G`; since
+$`\det G \cdot H = a \cdot \operatorname{adjugate}(G)` is symmetric, this term is $`-2 r s \det G`
+for some $`s`. No cancellation is needed, so $`a` may be a zero divisor.
 
-A symmetric `n × n` matrix is determined by its entries on and above the diagonal, that is by a
-function on the unordered pairs `Sym2 n`, so there are `#R ^ (n (n + 1) / 2)` of them. For
-linearly ordered indices, the diagonal entries and the entries strictly above the diagonal can be
-chosen freely. More generally, for an alternating matrix `Q` the solutions `S` of `S - Sᵀ = Q` are
-determined in the same way by their entries on and above the diagonal, in every characteristic.
+A symmetric $`n \times n` matrix is determined by its entries on and above the diagonal, that is by
+a function on the unordered pairs {forward_lean}`Sym2 n`, so there are $`\#R^{n (n + 1) / 2}` of
+them. For linearly ordered indices, the diagonal entries and the entries strictly above the diagonal
+can be chosen freely. More generally, for an alternating matrix $`Q` the solutions $`S` of
+$`S - S^T = Q` are determined in the same way by their entries on and above the diagonal, in every
+characteristic.
 
-A symmetric matrix on `ι ⊕ Unit` is the same as a symmetric matrix on `ι` together with a border
-column and a corner, the transpose of the column filling the last row.
+A symmetric matrix on {forward_lean}`ι ⊕ Unit` is the same as a symmetric matrix on $`\iota`
+together with a border column and a corner, the transpose of the column filling the last row.
 
-Over a commutative star semiring, a star-invariant congruence `Jᵀ * G * J = H` with `H` symmetric
-preserves the star-bilinear pairing: `(J *ᵥ v) ⬝ᵥ G *ᵥ star (J *ᵥ v) = star v ⬝ᵥ H *ᵥ v`.
+Over a commutative star semiring, a star-invariant congruence $`J^T \cdot G \cdot J = H` with $`H`
+symmetric preserves the star-bilinear pairing:
+$`(J v) \cdot G \, \operatorname{star}(J v) = \operatorname{star}(v) \cdot H v`.
 
 ## Main results
 
-* `Matrix.isSymm_vecMulVec_self`: the outer product `v vᵀ` of a vector with itself is symmetric.
-* `Function.Even.isSymm_of_sub`: for an even function `γ` the matrix `(γ(xᵢ - xⱼ))` is symmetric.
-* `Matrix.IsSymm.mul_mul_transpose`: a congruence `P A Pᵀ` of a symmetric matrix is symmetric.
-* `Matrix.IsSymm.inv_transpose_mul_mul`: if `A` is symmetric, then so is `(Fᵀ A F)⁻¹`.
-* `Matrix.IsSymm.of_mul_eq_smul_one`: if `G` is symmetric and `G * H = a • 1` with `a` regular,
-  then `H` is symmetric.
-* `Matrix.isSymm_mul_nonsing_inv_of_transpose_mul_eq`: `N M⁻¹` is symmetric when `Mᵀ N` is.
-* `Matrix.IsSymm.add_dotProduct_mulVec_add` and `Matrix.IsSymm.sub_dotProduct_mulVec_sub`: the
-  polarization identities for a symmetric matrix.
-* `Matrix.IsSymm.add_mulVec_dotProduct_inv_mulVec_add_mulVec`: for an invertible symmetric `A`,
-  `(x + A y)ᵀ A⁻¹ (x + A y) = xᵀ A⁻¹ x + 2 xᵀ y + yᵀ A y`.
-* `Matrix.IsSymm.dotProduct_eq_zero_of_mem_eigenspace`: distinct eigenspaces of a symmetric matrix
-  are orthogonal.
-* `Matrix.IsSymm.even_sum_mul_diag_iff_even_dotProduct_mulVec`: if `A` is a symmetric integer
-  matrix then `∑ᵢ mᵢ aᵢᵢ` is even if and only if `mᵀ A m` is.
-* `Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`: if `A` is a symmetric integer
-  matrix and `mᵀ A m = 0`, then `∑ᵢ mᵢ aᵢᵢ` is even.
-* `Matrix.IsSymm.mulVec_row_of_isIdempotentElem`: a symmetric idempotent matrix fixes its rows.
-* `Matrix.IsSymm.mul_sum_sq_le`: with nonpositive off-diagonal entries and constant row sums `d`
-  on a block `O`, `d ∑_{i ∈ O} sᵢ² ≤ ∑_{i, i' ∈ O} sᵢ A i i' sᵢ'`.
-* `Matrix.IsSymm.exists_eq_smul`: a symmetric matrix with entries divisible by `c` is `c • F` for a
-  symmetric `F`.
-* `Matrix.IsSymm.exists_eq_smul_add_transpose`: a symmetric matrix with entries divisible by `c`
-  and diagonal entries divisible by `2 * c` is `c • (D + Dᵀ)`.
-* `Matrix.IsSymm.two_dvd_inv_apply_self`: the inverse of a symmetric matrix with even diagonal has
-  even diagonal.
-* `Matrix.IsSymm.two_dvd_trace_mul`: the trace of the product of two symmetric matrices, the second
-  with even diagonal, is even.
-* `Matrix.IsSymm.exists_det_sub_smul_eq_mul_det`: perturbing a symmetric matrix with an inverse up
-  to the scalar `a` by `(a * r) • E` multiplies its determinant by an element of `1 + 2 r R`.
-* `Matrix.natCard_isSymm`: the number of symmetric `n × n` matrices over `R` is
-  `Nat.card R ^ (n + 1).choose 2`.
-* `Matrix.isSymmSumUnitEquiv`: a symmetric matrix on `ι ⊕ Unit` is a symmetric matrix on `ι`
-  bordered by a column, its transpose and a corner.
-* `Matrix.isSymmDiagUpperEquiv`: a symmetric matrix on a linearly ordered index type is the same as
-  a free choice of its diagonal entries and its entries strictly above the diagonal;
-  `Matrix.isSymmDiagUpperIndex` names the parameter that each entry equals.
-* `Matrix.subTransposeEqEquiv`: for an alternating `Q`, the solutions of `S - Sᵀ = Q` are
-  parametrized by the functions on `Sym2 n`.
-* `Matrix.dotProduct_mulVec_star_mulVec`: a star-invariant congruence `Jᵀ * G * J = H` with `H`
-  symmetric preserves the star-bilinear pairing.
+* {forward}`Matrix.isSymm_vecMulVec_self`: the outer product $`v v^T` of a vector with itself is
+  symmetric.
+* {forward}`Function.Even.isSymm_of_sub`: for an even function $`\gamma` the matrix
+  $`(\gamma(x_i - x_j))` is symmetric.
+* {forward}`Matrix.IsSymm.mul_mul_transpose`: a congruence $`P A P^T` of a symmetric matrix is
+  symmetric.
+* {forward}`Matrix.IsSymm.inv_transpose_mul_mul`: if $`A` is symmetric, then so is
+  $`(F^T A F)^{-1}`.
+* {forward}`Matrix.IsSymm.of_mul_eq_smul_one`: if $`G` is symmetric and $`G \cdot H = a \cdot 1`
+  with $`a` regular, then $`H` is symmetric.
+* {forward}`Matrix.isSymm_mul_nonsing_inv_of_transpose_mul_eq`: $`N M^{-1}` is symmetric when
+  $`M^T N` is.
+* {forward}`Matrix.IsSymm.add_dotProduct_mulVec_add` and
+  {forward}`Matrix.IsSymm.sub_dotProduct_mulVec_sub`: the polarization identities for a symmetric
+  matrix.
+* {forward}`Matrix.IsSymm.add_mulVec_dotProduct_inv_mulVec_add_mulVec`: for an invertible symmetric
+  $`A`, $`(x + A y)^T A^{-1} (x + A y) = x^T A^{-1} x + 2 x^T y + y^T A y`.
+* {forward}`Matrix.IsSymm.dotProduct_eq_zero_of_mem_eigenspace`: distinct eigenspaces of a symmetric
+  matrix are orthogonal.
+* {forward}`Matrix.IsSymm.even_sum_mul_diag_iff_even_dotProduct_mulVec`: if $`A` is a symmetric
+  integer matrix then $`\sum_i m_i a_{ii}` is even if and only if $`m^T A m` is.
+* {forward}`Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`: if $`A` is a symmetric
+  integer matrix and $`m^T A m = 0`, then $`\sum_i m_i a_{ii}` is even.
+* {forward}`Matrix.IsSymm.mulVec_row_of_isIdempotentElem`: a symmetric idempotent matrix fixes its
+  rows.
+* {forward}`Matrix.IsSymm.mul_sum_sq_le`: with nonpositive off-diagonal entries and constant row
+  sums $`d` on a block $`O`, $`d \sum_{i \in O} s_i^2 \le \sum_{i, i' \in O} s_i A i i' s_i'`.
+* {forward}`Matrix.IsSymm.exists_eq_smul`: a symmetric matrix with entries divisible by $`c` is
+  $`c \cdot F` for a symmetric $`F`.
+* {forward}`Matrix.IsSymm.exists_eq_smul_add_transpose`: a symmetric matrix with entries divisible
+  by $`c` and diagonal entries divisible by $`2 \cdot c` is $`c \cdot (D + D^T)`.
+* {forward}`Matrix.IsSymm.two_dvd_inv_apply_self`: the inverse of a symmetric matrix with even
+  diagonal has even diagonal.
+* {forward}`Matrix.IsSymm.two_dvd_trace_mul`: the trace of the product of two symmetric matrices,
+  the second with even diagonal, is even.
+* {forward}`Matrix.IsSymm.exists_det_sub_smul_eq_mul_det`: perturbing a symmetric matrix with an
+  inverse up to the scalar $`a` by $`(a \cdot r) \cdot E` multiplies its determinant by an element
+  of $`1 + 2 r R`.
+* {forward}`Matrix.natCard_isSymm`: the number of symmetric $`n \times n` matrices over $`R` is
+  {forward_lean}`Nat.card R ^ (n + 1).choose 2`.
+* {forward}`Matrix.isSymmSumUnitEquiv`: a symmetric matrix on {forward_lean}`ι ⊕ Unit` is a
+  symmetric matrix on $`\iota` bordered by a column, its transpose and a corner.
+* {forward}`Matrix.isSymmDiagUpperEquiv`: a symmetric matrix on a linearly ordered index type is the
+  same as a free choice of its diagonal entries and its entries strictly above the diagonal;
+  {forward}`Matrix.isSymmDiagUpperIndex` names the parameter that each entry equals.
+* {forward}`Matrix.subTransposeEqEquiv`: for an alternating $`Q`, the solutions of $`S - S^T = Q`
+  are parametrized by the functions on {forward_lean}`Sym2 n`.
+* {forward}`Matrix.dotProduct_mulVec_star_mulVec`: a star-invariant congruence
+  $`J^T \cdot G \cdot J = H` with $`H` symmetric preserves the star-bilinear pairing.
 -/
 
 public section
@@ -120,23 +135,24 @@ namespace Matrix
 
 open Finset
 
-/-- The outer product `v vᵀ` of a vector `v` with itself is symmetric. -/
+/-- The outer product $`v v^T` of a vector {lean}`v` with itself is symmetric. -/
 theorem isSymm_vecMulVec_self {n α : Type*} [CommMagma α] (v : n → α) :
     (vecMulVec v v).IsSymm :=
   transpose_vecMulVec v v
 
-/-- For an even `γ` and points `x : ι → G`, the matrix `(γ(xᵢ - xⱼ))` is symmetric. -/
+/-- For an even {lean}`γ` and points $`x : \iota \to G`, the matrix $`(\gamma(x_i - x_j))` is
+symmetric. -/
 theorem _root_.Function.Even.isSymm_of_sub {G R ι : Type*} [SubtractionMonoid G] {γ : G → R}
     (heven : Function.Even γ) (x : ι → G) :
     (of fun i j ↦ γ (x i - x j)).IsSymm :=
   IsSymm.ext fun i j ↦ by simp only [of_apply, ← neg_sub (x i), heven.eq]
 
-/-- A congruence `P A Pᵀ` of a symmetric matrix `A` is symmetric. -/
+/-- A congruence $`P A P^T` of a symmetric matrix {lean}`A` is symmetric. -/
 theorem IsSymm.mul_mul_transpose {m n R : Type*} [Fintype n] [NonUnitalCommSemiring R]
     {A : Matrix n n R} (hA : A.IsSymm) (P : Matrix m n R) : (P * A * Pᵀ).IsSymm := by
   rw [IsSymm, transpose_mul, transpose_mul, transpose_transpose, hA.eq, Matrix.mul_assoc]
 
-/-- If `A` is symmetric, then so is `(Fᵀ A F)⁻¹`. -/
+/-- If {lean}`A` is symmetric, then so is $`(F^T A F)^{-1}`. -/
 theorem IsSymm.inv_transpose_mul_mul {m n R : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     [CommRing R] {A : Matrix n n R} (hA : A.IsSymm) (F : Matrix n m R) :
     ((Fᵀ * A * F)⁻¹).IsSymm := by
@@ -153,9 +169,9 @@ theorem IsSymm.of_mul_eq_smul_one {n R : Type*} [Fintype n] [DecidableEq n] [Com
   refine IsSymm.ext fun i j ↦ ha ?_
   simpa only [Matrix.smul_apply, smul_eq_mul, transpose_apply] using h.apply j i
 
-/-- If `Mᵀ N` is symmetric, then so is `N M⁻¹`. For a frame `M + i N` of a Lagrangian subspace
-of `ℂⁿ` with invertible `M`, this is the symmetric matrix whose graph is the Lagrangian. When `M`
-is singular, `M⁻¹ = 0`. -/
+/-- If $`M^T N` is symmetric, then so is $`N M^{-1}`. For a frame $`M + i N` of a Lagrangian
+subspace of $`\mathbb{C}^n` with invertible {lean}`M`, this is the symmetric matrix whose graph is
+the Lagrangian. When {lean}`M` is singular, $`M^{-1} = 0`. -/
 theorem isSymm_mul_nonsing_inv_of_transpose_mul_eq {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] {M N : Matrix n n R} (h : Mᵀ * N = Nᵀ * M) : (N * M⁻¹).IsSymm := by
   by_cases hM : IsUnit M.det
@@ -185,8 +201,8 @@ theorem IsSymm.sub_dotProduct_mulVec_sub {ι R : Type*} [Fintype ι] [CommRing R
     dotProduct_neg, neg_neg]
   ring
 
-/-- Translating `x` by `A y` in the quadratic form of the inverse of an invertible symmetric
-matrix: `(x + A y)ᵀ A⁻¹ (x + A y) = xᵀ A⁻¹ x + 2 xᵀ y + yᵀ A y`. -/
+/-- Translating {lean}`x` by $`A y` in the quadratic form of the inverse of an invertible symmetric
+matrix: $`(x + A y)^T A^{-1} (x + A y) = x^T A^{-1} x + 2 x^T y + y^T A y`. -/
 theorem IsSymm.add_mulVec_dotProduct_inv_mulVec_add_mulVec {ι R : Type*} [Fintype ι]
     [DecidableEq ι] [CommRing R] {A : Matrix ι ι R} (hA : A.IsSymm) (hdet : IsUnit A.det)
     (x y : ι → R) :
@@ -201,8 +217,8 @@ theorem IsSymm.add_mulVec_dotProduct_inv_mulVec_add_mulVec {ι R : Type*} [Finty
     dotProduct_comm (A *ᵥ y) y]
   ring
 
-/-- **Distinct eigenspaces of a symmetric matrix are orthogonal** for the dot product, over a ring
-without zero divisors: `ν (u ⬝ᵥ v) = u ⬝ᵥ A v = v ⬝ᵥ A u = μ (u ⬝ᵥ v)`. -/
+/-- *Distinct eigenspaces of a symmetric matrix are orthogonal* for the dot product, over a ring
+without zero divisors: $`\nu (u \cdot v) = u \cdot A v = v \cdot A u = \mu (u \cdot v)`. -/
 theorem IsSymm.dotProduct_eq_zero_of_mem_eigenspace {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [CommRing R] [NoZeroDivisors R] {A : Matrix ι ι R} (hA : A.IsSymm) {μ ν : R} (h : μ ≠ ν)
     {u v : ι → R} (hu : u ∈ Module.End.eigenspace A.toLin' μ)
@@ -213,8 +229,9 @@ theorem IsSymm.dotProduct_eq_zero_of_mem_eigenspace {ι R : Type*} [Fintype ι] 
     ← sub_eq_zero, ← sub_mul] at key
   exact (mul_eq_zero.1 key).resolve_left (sub_ne_zero.2 h.symm)
 
-/-- If `A` is a symmetric integer matrix and `m` is an integer vector, then `∑ᵢ mᵢ aᵢᵢ` has the
-same parity as the quadratic form `mᵀ A m`. The individual terms `mᵢ aᵢᵢ` need not be even. -/
+/-- If {lean}`A` is a symmetric integer matrix and {lean}`m` is an integer vector, then
+$`\sum_i m_i a_{ii}` has the same parity as the quadratic form $`m^T A m`. The individual terms
+$`m_i a_{ii}` need not be even. -/
 theorem IsSymm.even_sum_mul_diag_iff_even_dotProduct_mulVec {ι : Type*} [Fintype ι]
     {A : Matrix ι ι ℤ} (hA : A.IsSymm) (m : ι → ℤ) :
     Even (∑ i, m i * A i i) ↔ Even (m ⬝ᵥ A *ᵥ m) := by
@@ -242,15 +259,16 @@ theorem IsSymm.even_sum_mul_diag_iff_even_dotProduct_mulVec {ι : Type*} [Fintyp
   rw [hsum, Int.even_add]
   exact ⟨fun h ↦ iff_of_true h (hcorr.add hoff), fun h ↦ h.mpr (hcorr.add hoff)⟩
 
-/-- If `A` is a symmetric integer matrix and `m` is an integer vector with `mᵀ A m = 0`, then
-`∑ᵢ mᵢ aᵢᵢ` is even. The individual terms `mᵢ aᵢᵢ` need not be even. -/
+/-- If {lean}`A` is a symmetric integer matrix and {lean}`m` is an integer vector with
+$`m^T A m = 0`, then $`\sum_i m_i a_{ii}` is even. The individual terms $`m_i a_{ii}` need not be
+even. -/
 theorem IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero {ι : Type*} [Fintype ι]
     {A : Matrix ι ι ℤ} (hA : A.IsSymm) {m : ι → ℤ} (hm : m ⬝ᵥ A *ᵥ m = 0) :
     Even (∑ i, m i * A i i) :=
   (hA.even_sum_mul_diag_iff_even_dotProduct_mulVec m).2 (hm ▸ Even.zero)
 
-/-- A symmetric idempotent matrix fixes each of its rows, since the row `A i` is also the column
-`A *ᵥ Pi.single i 1`. -/
+/-- A symmetric idempotent matrix fixes each of its rows, since the row {lean}`A i` is also the
+column $`A` applied by {name}`Matrix.mulVec` to {name}`Pi.single` $`i` $`1`. -/
 theorem IsSymm.mulVec_row_of_isIdempotentElem {ι R : Type*} [Fintype ι] [Semiring R]
     {A : Matrix ι ι R} (hS : A.IsSymm) (hI : IsIdempotentElem A) (i : ι) : A *ᵥ A i = A i := by
   classical
@@ -259,10 +277,11 @@ theorem IsSymm.mulVec_row_of_isIdempotentElem {ι R : Type*} [Fintype ι] [Semir
     rw [mulVec_single_one, col_apply, hS.apply]
   rw [← hcol, mulVec_mulVec, hI.eq]
 
-/-- **A Laplacian bound on a block with constant row sums.** If a symmetric matrix `A` over an
-ordered commutative ring has nonpositive off-diagonal entries and constant row sums `d` on a
-finite set `O` of indices, then `d ∑_{i ∈ O} sᵢ² ≤ ∑_{i, i' ∈ O} sᵢ A i i' sᵢ'`. Twice the
-difference is `-∑_{i, i' ∈ O} A i i' (sᵢ - sᵢ')²`. -/
+/-- *A Laplacian bound on a block with constant row sums.* If a symmetric matrix {lean}`A` over an
+ordered commutative ring has nonpositive off-diagonal entries and constant row sums {lean}`d` on a
+finite set {lean}`O` of indices, then
+$`d \sum_{i \in O} s_i^2 \le \sum_{i, i' \in O} s_i A i i' s_i'`. Twice the difference is
+$`-\sum_{i, i' \in O} A i i' (s_i - s_i')^2`. -/
 theorem IsSymm.mul_sum_sq_le {ι R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {A : Matrix ι ι R} (hA : A.IsSymm) (hoff : ∀ i j, i ≠ j → A i j ≤ 0) {O : Finset ι}
     {d : R} (hrow : ∀ i ∈ O, ∑ i' ∈ O, A i i' = d) (s : ι → R) :
@@ -288,8 +307,8 @@ theorem IsSymm.mul_sum_sq_le {ι R : Type*} [CommRing R] [LinearOrder R] [IsStri
       · exact mul_nonpos_of_nonpos_of_nonneg (hoff i i' h) (sq_nonneg _)
   linarith
 
-/-- A symmetric matrix all of whose entries are divisible by `c` is `c • F` for a symmetric
-matrix `F`. -/
+/-- A symmetric matrix all of whose entries are divisible by {lean}`c` is $`c \cdot F` for a
+symmetric matrix $`F`. -/
 theorem IsSymm.exists_eq_smul {n R : Type*} [Semigroup R] {E : Matrix n n R} (hE : E.IsSymm)
     (c : R) (h : ∀ i i', c ∣ E i i') : ∃ F : Matrix n n R, F.IsSymm ∧ E = c • F := by
   -- Divide the entries by `c` through one function `R → R`, so that the quotient stays symmetric.
@@ -297,8 +316,8 @@ theorem IsSymm.exists_eq_smul {n R : Type*} [Semigroup R] {E : Matrix n n R} (hE
   choose! s hs using fun x (hx : c ∣ x) ↦ dvd_def.mp hx
   exact ⟨E.map s, hE.map s, Matrix.ext fun i i' ↦ by simpa using hs _ (h i i')⟩
 
-/-- A symmetric matrix all of whose entries are divisible by `c`, and whose diagonal entries are
-divisible by `2 * c`, is `c • (D + Dᵀ)` for some matrix `D`. -/
+/-- A symmetric matrix all of whose entries are divisible by {lean}`c`, and whose diagonal entries
+are divisible by $`2 \cdot c`, is $`c \cdot (D + D^T)` for some matrix $`D`. -/
 theorem IsSymm.exists_eq_smul_add_transpose {n R : Type*} [CommRing R] {E : Matrix n n R}
     (hE : E.IsSymm) (c : R) (h₁ : ∀ i i', c ∣ E i i') (h₂ : ∀ i, 2 * c ∣ E i i) :
     ∃ D : Matrix n n R, E = c • (D + Dᵀ) := by
@@ -315,8 +334,8 @@ theorem IsSymm.exists_eq_smul_add_transpose {n R : Type*} [CommRing R] {E : Matr
     rw [transpose_apply] at hsymm
     simp [not_lt_of_gt h, h.ne', h, ← hsymm, he]
 
-/-- The inverse of a symmetric matrix with even diagonal has even diagonal. When `det U` is not a
-unit, `U⁻¹ = 0` by Mathlib's convention and the claim is trivial. -/
+/-- The inverse of a symmetric matrix with even diagonal has even diagonal. When {lean}`det U` is
+not a unit, $`U^{-1} = 0` by Mathlib's convention and the claim is trivial. -/
 theorem IsSymm.two_dvd_inv_apply_self {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     {U : Matrix n n R} (hU : U.IsSymm) (hd : ∀ i, 2 ∣ U i i) (i : n) :
     2 ∣ U⁻¹ i i := by
@@ -335,7 +354,7 @@ theorem IsSymm.two_dvd_inv_apply_self {n R : Type*} [Fintype n] [DecidableEq n] 
   exact dvd_mul_right _ _
 
 /-- The trace of the product of two symmetric matrices, the second with even diagonal, is even:
-the off-diagonal terms `H i i' * E i' i` and `H i' i * E i i'` agree. -/
+the off-diagonal terms $`H(i, i') \cdot E(i', i)` and $`H(i', i) \cdot E(i, i')` agree. -/
 theorem IsSymm.two_dvd_trace_mul {n R : Type*} [Fintype n] [CommRing R] {H E : Matrix n n R}
     (hH : H.IsSymm) (hE : E.IsSymm) (hd : ∀ i, 2 ∣ E i i) : 2 ∣ (H * E).trace := by
   obtain ⟨D, hD⟩ := hE.exists_eq_smul_add_transpose 1 (fun _ _ ↦ one_dvd _) (by simpa using hd)
@@ -344,12 +363,13 @@ theorem IsSymm.two_dvd_trace_mul {n R : Type*} [Fintype n] [CommRing R] {H E : M
     rw [← trace_transpose, transpose_mul, transpose_transpose, hH.eq, trace_mul_comm]
   exact ⟨(H * D).trace, by rw [hD, Matrix.mul_add, trace_add, hDt, two_mul]⟩
 
-/-- **Determinants of symmetric perturbations.** Let `G` be symmetric with `G * H = a • 1`, and let
-`E` be symmetric, with `H` or `E` of even diagonal. If `2 ∣ r`, then
-`det (G - (a * r) • E) = (1 + 2 r t) det G` for some `t`. For instance, if the entries of the
-symmetric matrix `G` lie in `ℤ_[2]` and `G` is perturbed by `2 a` times a symmetric matrix, where
-`a • G⁻¹` is integral with even diagonal, then the determinant changes by a factor `1 + 4 t`: its
-unit part is unchanged modulo `4`. -/
+/-- *Determinants of symmetric perturbations.* Let {lean}`G` be symmetric with
+$`G \cdot H = a \cdot 1`, and let {lean}`E` be symmetric, with {lean}`H` or {lean}`E` of even
+diagonal. If $`2 \mid r`, then $`\det(G - (a \cdot r) \cdot E) = (1 + 2 r t) \det G` for some $`t`.
+For instance, if the entries of the symmetric matrix {lean}`G` lie in $`\mathbb{Z}_2` and {lean}`G`
+is perturbed by $`2 a` times a symmetric matrix, where $`a \cdot G^{-1}` is integral with even
+diagonal, then the determinant changes by a factor $`1 + 4 t`: its unit part is unchanged modulo
+$`4`. -/
 theorem IsSymm.exists_det_sub_smul_eq_mul_det {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] {G H E : Matrix n n R} {a r : R} (hG : G.IsSymm) (hE : E.IsSymm)
     (hGH : G * H = a • 1) (hd : (∀ i, 2 ∣ H i i) ∨ ∀ i, 2 ∣ E i i) (hr : 2 ∣ r) :
@@ -389,8 +409,9 @@ theorem IsSymm.exists_det_sub_smul_eq_mul_det {n R : Type*} [Fintype n] [Decidab
   rw [hfac, det_mul, hc]
   linear_combination (-(2 * k)) * hs
 
-/-- **The number of symmetric matrices**: a symmetric `n × n` matrix over `R` is a function on the
-unordered pairs of indices, so there are `Nat.card R ^ (n + 1).choose 2` of them. -/
+/-- *The number of symmetric matrices*: a symmetric $`n \times n` matrix over {lean}`R` is a
+function on the unordered pairs of indices, so there are
+{forward_lean}`Nat.card R ^ (n + 1).choose 2` of them. -/
 theorem natCard_isSymm (n R : Type*) [Fintype n] :
     Nat.card {M : Matrix n n R // M.IsSymm} = Nat.card R ^ (Fintype.card n + 1).choose 2 := by
   classical
@@ -404,8 +425,8 @@ section SumUnit
 
 variable (α ι : Type*)
 
-/-- A symmetric matrix on `ι ⊕ Unit` is a symmetric matrix on `ι` bordered by a column, its
-transpose and a corner. -/
+/-- A symmetric matrix on {lean}`ι ⊕ Unit` is a symmetric matrix on {lean}`ι` bordered by a column,
+its transpose and a corner. -/
 def isSymmSumUnitEquiv :
     {M : Matrix (ι ⊕ Unit) (ι ⊕ Unit) α // M.IsSymm} ≃
       {S : Matrix ι ι α // S.IsSymm} × (ι → α) × α where
@@ -424,26 +445,27 @@ def isSymmSumUnitEquiv :
 
 variable {α ι}
 
-/-- The symmetric block of a symmetric matrix on `ι ⊕ Unit` is its `ι × ι` block. -/
+/-- The symmetric block of a symmetric matrix on {lean}`ι ⊕ Unit` is its $`\iota \times \iota`
+block. -/
 @[simp]
 theorem coe_isSymmSumUnitEquiv_apply_fst (M : {M : Matrix (ι ⊕ Unit) (ι ⊕ Unit) α // M.IsSymm}) :
     ((isSymmSumUnitEquiv α ι M).1 : Matrix ι ι α) = M.val.toBlocks₁₁ :=
   (rfl)
 
-/-- The border column of a symmetric matrix on `ι ⊕ Unit` is its last column. -/
+/-- The border column of a symmetric matrix on {lean}`ι ⊕ Unit` is its last column. -/
 @[simp]
 theorem isSymmSumUnitEquiv_apply_snd_fst (M : {M : Matrix (ι ⊕ Unit) (ι ⊕ Unit) α // M.IsSymm}) :
     (isSymmSumUnitEquiv α ι M).2.1 = fun i => M.val (.inl i) (.inr ()) :=
   (rfl)
 
-/-- The corner of a symmetric matrix on `ι ⊕ Unit` is its last diagonal entry. -/
+/-- The corner of a symmetric matrix on {lean}`ι ⊕ Unit` is its last diagonal entry. -/
 @[simp]
 theorem isSymmSumUnitEquiv_apply_snd_snd (M : {M : Matrix (ι ⊕ Unit) (ι ⊕ Unit) α // M.IsSymm}) :
     (isSymmSumUnitEquiv α ι M).2.2 = M.val (.inr ()) (.inr ()) :=
   (rfl)
 
-/-- The symmetric matrix with block `S`, border column `v` and corner `a` is
-`[[S, v], [vᵀ, a]]`. -/
+/-- The symmetric matrix with block $`S`, border column $`v` and corner $`a` is
+$`[[S, v], [v^T, a]]`. -/
 @[simp]
 theorem coe_isSymmSumUnitEquiv_symm_apply (p : {S : Matrix ι ι α // S.IsSymm} × (ι → α) × α) :
     ((isSymmSumUnitEquiv α ι).symm p : Matrix (ι ⊕ Unit) (ι ⊕ Unit) α) =
@@ -461,13 +483,13 @@ section Index
 
 variable {n}
 
-/-- The parameter of `isSymmDiagUpperEquiv` that the entry at `(i, j)` of a symmetric matrix
-equals: the diagonal parameter `.inl i` if `i = j`, and otherwise the parameter
-`.inr (min i j, max i j)` strictly above the diagonal. -/
+/-- The parameter of {forward}`isSymmDiagUpperEquiv` that the entry at $`(i, j)` of a symmetric
+matrix equals: the diagonal parameter {name}`Matrix` if $`i = j`, and otherwise the parameter
+{name}`Sum.inr` of $`(\min(i, j), \max(i, j))` strictly above the diagonal. -/
 def isSymmDiagUpperIndex (i j : n) : n ⊕ {p : n × n // p.1 < p.2} :=
   if h : i = j then .inl i else .inr ⟨(min i j, max i j), min_lt_max.mpr h⟩
 
-/-- The entries at `(i, j)` and `(j, i)` of a symmetric matrix are the same parameter. -/
+/-- The entries at $`(i, j)` and $`(j, i)` of a symmetric matrix are the same parameter. -/
 theorem isSymmDiagUpperIndex_comm (i j : n) :
     isSymmDiagUpperIndex i j = isSymmDiagUpperIndex j i := by
   unfold isSymmDiagUpperIndex
@@ -475,24 +497,25 @@ theorem isSymmDiagUpperIndex_comm (i j : n) :
   · subst h; rfl
   · simp [h, Ne.symm h, min_comm, max_comm]
 
-/-- The entry at `(i, i)` of a symmetric matrix is the diagonal parameter at `i`. -/
+/-- The entry at $`(i, i)` of a symmetric matrix is the diagonal parameter at {lean}`i`. -/
 @[simp]
 theorem isSymmDiagUpperIndex_self (i : n) : isSymmDiagUpperIndex i i = .inl i := by
   simp [isSymmDiagUpperIndex]
 
-/-- The entry at `(i, j)`, `i < j`, of a symmetric matrix is the parameter at the pair `(i, j)`. -/
+/-- The entry at $`(i, j)`, $`i < j`, of a symmetric matrix is the parameter at the pair $`(i, j)`.
+-/
 theorem isSymmDiagUpperIndex_of_lt {i j : n} (h : i < j) :
     isSymmDiagUpperIndex i j = .inr ⟨(i, j), h⟩ := by
   simp [isSymmDiagUpperIndex, h.ne, min_eq_left h.le, max_eq_right h.le]
 
-/-- The entry at `(i, j)` of a symmetric matrix is the diagonal parameter at `a` exactly when
-`i = j = a`. -/
+/-- The entry at $`(i, j)` of a symmetric matrix is the diagonal parameter at {lean}`a` exactly when
+$`i = j = a`. -/
 theorem isSymmDiagUpperIndex_eq_inl_iff {i j a : n} :
     isSymmDiagUpperIndex i j = .inl a ↔ i = j ∧ j = a := by
   grind [isSymmDiagUpperIndex]
 
-/-- The entry at `(i, j)` of a symmetric matrix is the parameter at a pair `p` strictly above the
-diagonal exactly when `(i, j)` is `p` or its swap. -/
+/-- The entry at $`(i, j)` of a symmetric matrix is the parameter at a pair {lean}`p` strictly above
+the diagonal exactly when $`(i, j)` is {lean}`p` or its swap. -/
 theorem isSymmDiagUpperIndex_eq_inr_iff {i j : n} {p : {p : n × n // p.1 < p.2}} :
     isSymmDiagUpperIndex i j = .inr p ↔
       (i = p.val.1 ∧ j = p.val.2) ∨ (i = p.val.2 ∧ j = p.val.1) := by
@@ -522,35 +545,35 @@ def isSymmDiagUpperEquiv :
 
 variable {α n}
 
-/-- The diagonal parameter of a symmetric matrix at `i` is its entry at `(i, i)`. -/
+/-- The diagonal parameter of a symmetric matrix at {lean}`i` is its entry at $`(i, i)`. -/
 @[simp]
 theorem isSymmDiagUpperEquiv_apply_inl (A : {A : Matrix n n α // A.IsSymm}) (i : n) :
     isSymmDiagUpperEquiv α n A (.inl i) = A.val i i :=
   (rfl)
 
-/-- The parameter of a symmetric matrix at a pair `i < j` is its entry at `(i, j)`. -/
+/-- The parameter of a symmetric matrix at a pair $`i < j` is its entry at $`(i, j)`. -/
 @[simp]
 theorem isSymmDiagUpperEquiv_apply_inr (A : {A : Matrix n n α // A.IsSymm})
     (p : {p : n × n // p.1 < p.2}) :
     isSymmDiagUpperEquiv α n A (.inr p) = A.val p.val.1 p.val.2 :=
   (rfl)
 
-/-- The symmetric matrix with parameters `m` has the entry `m (isSymmDiagUpperIndex i j)` at
-`(i, j)`. -/
+/-- The symmetric matrix with parameters {lean}`m` has the entry
+{lean}`m (isSymmDiagUpperIndex i j)` at $`(i, j)`. -/
 @[simp]
 theorem coe_isSymmDiagUpperEquiv_symm_apply (m : n ⊕ {p : n × n // p.1 < p.2} → α) (i j : n) :
     ((isSymmDiagUpperEquiv α n).symm m).val i j = m (isSymmDiagUpperIndex i j) :=
   (rfl)
 
-/-- Above the diagonal, the symmetric matrix with parameters `m` has the entry `m (.inr (i, j))`
-at `(i, j)`. -/
+/-- Above the diagonal, the symmetric matrix with parameters {lean}`m` has the entry
+{lean}`m (.inr ⟨(i, j), h⟩)` at $`(i, j)`. -/
 theorem coe_isSymmDiagUpperEquiv_symm_apply_of_lt (m : n ⊕ {p : n × n // p.1 < p.2} → α)
     {i j : n} (h : i < j) :
     ((isSymmDiagUpperEquiv α n).symm m).val i j = m (.inr ⟨(i, j), h⟩) := by
   rw [coe_isSymmDiagUpperEquiv_symm_apply, isSymmDiagUpperIndex_of_lt h]
 
-/-- Below the diagonal, the symmetric matrix with parameters `m` has the entry `m (.inr (j, i))`
-at `(i, j)`. -/
+/-- Below the diagonal, the symmetric matrix with parameters {lean}`m` has the entry
+{lean}`m (.inr ⟨(j, i), h⟩)` at $`(i, j)`. -/
 theorem coe_isSymmDiagUpperEquiv_symm_apply_of_gt (m : n ⊕ {p : n × n // p.1 < p.2} → α)
     {i j : n} (h : j < i) :
     ((isSymmDiagUpperEquiv α n).symm m).val i j = m (.inr ⟨(j, i), h⟩) := by
@@ -562,11 +585,11 @@ section SubTranspose
 
 variable {n R : Type*} [AddCommGroup R] [LinearOrder n] {Q : Matrix n n R}
 
-/-- For an alternating matrix `Q`, with `Qᵀ = -Q` and zero diagonal, the solutions `S` of
-`S - Sᵀ = Q` are parametrized by their entries on and above the diagonal, that is by a function on
-the unordered pairs `Sym2 n`: the solution attached to `g` is the symmetric matrix of `g` plus the
-strictly lower triangular part of `Q`. No division by two is involved, so this holds with entries
-in every additive commutative group, including rings of characteristic two. -/
+/-- For an alternating matrix {lean}`Q`, with $`Q^T = -Q` and zero diagonal, the solutions $`S` of
+$`S - S^T = Q` are parametrized by their entries on and above the diagonal, that is by a function on
+the unordered pairs {lean}`Sym2 n`: the solution attached to $`g` is the symmetric matrix of $`g`
+plus the strictly lower triangular part of {lean}`Q`. No division by two is involved, so this holds
+with entries in every additive commutative group, including rings of characteristic two. -/
 def subTransposeEqEquiv (hQ : Qᵀ = -Q) (hQd : ∀ i, Q i i = 0) :
     {S : Matrix n n R // S - Sᵀ = Q} ≃ (Sym2 n → R) where
   toFun S := Sym2.lift ⟨fun i j => S.val (min i j) (max i j), fun i j => by
@@ -592,14 +615,14 @@ def subTransposeEqEquiv (hQ : Qᵀ = -Q) (hQd : ∀ i, Q i i = 0) :
       · simp [h]
       · simp [h, Sym2.eq_swap]
 
-/-- The parameter of a solution of `S - Sᵀ = Q` records its entries on and above the diagonal. -/
+/-- The parameter of a solution of $`S - S^T = Q` records its entries on and above the diagonal. -/
 theorem subTransposeEqEquiv_apply_mk_of_le (hQ : Qᵀ = -Q) (hQd : ∀ i, Q i i = 0)
     (S : {S : Matrix n n R // S - Sᵀ = Q}) {i j : n} (h : i ≤ j) :
     subTransposeEqEquiv hQ hQd S s(i, j) = S.val i j := by
   simp [subTransposeEqEquiv, h]
 
-/-- The solution of `S - Sᵀ = Q` with parameter `g` has entries `g s(i, j)` on and above the
-diagonal, and `g s(i, j) + Q i j` below it. -/
+/-- The solution of $`S - S^T = Q` with parameter {lean}`g` has entries {lean}`g s(i, j)` on and
+above the diagonal, and {lean}`g s(i, j) + Q i j` below it. -/
 @[simp]
 theorem coe_subTransposeEqEquiv_symm_apply (hQ : Qᵀ = -Q) (hQd : ∀ i, Q i i = 0)
     (g : Sym2 n → R) (i j : n) :
@@ -608,8 +631,8 @@ theorem coe_subTransposeEqEquiv_symm_apply (hQ : Qᵀ = -Q) (hQd : ∀ i, Q i i 
 
 end SubTranspose
 
-/-- A star-invariant congruence `Jᵀ * G * J = H` with `H` symmetric preserves the star-bilinear
-pairing: `(J *ᵥ v) ⬝ᵥ G *ᵥ star (J *ᵥ v) = star v ⬝ᵥ H *ᵥ v`. -/
+/-- A star-invariant congruence $`J^T \cdot G \cdot J = H` with {lean}`H` symmetric preserves the
+star-bilinear pairing: {lean}`(J *ᵥ v) ⬝ᵥ G *ᵥ star (J *ᵥ v) = star v ⬝ᵥ H *ᵥ v`. -/
 theorem dotProduct_mulVec_star_mulVec {m n R : Type*} [Fintype m] [Fintype n]
     [CommSemiring R] [StarRing R]
     {G : Matrix m m R} {H : Matrix n n R} {J : Matrix m n R}

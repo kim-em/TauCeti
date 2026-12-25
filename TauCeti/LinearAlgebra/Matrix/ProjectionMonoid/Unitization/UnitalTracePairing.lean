@@ -7,21 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.UnitalComparison
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.TracePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace pairings on unital algebras
 
-For a unital `A`, the nonunital `K₀`-group `K₀(A)`, the kernel of `K₀(A⁺) → K₀(R)`, is the
-projection `K₀`-group of `A` (`TauCeti.UnitizationKZero.unitalEquiv`), and the two trace pairings
-of a tracial `f : A →+ M` agree under this isomorphism
-(`TauCeti.UnitizationKZero.tracePairing_unitalEquiv`). The isomorphism is induced by `A⁺ → A`,
-`(r, a) ↦ r • 1 + a` (`TauCeti.UnitizationKZero.unitalEquiv_apply_eq_map`), along which `f` pulls
-back to the extension `f⁺ (r, a) = f (r • 1) + f a`, and the scalar values of an extension do not
-change the nonunital pairing (`TauCeti.UnitizationKZero.tracePairing_traceExtension`).
+For a unital $`A`, the nonunital $`K_0`-group $`K_0(A)`, the kernel of $`K_0(A^+) \to K_0(R)`, is
+the projection $`K_0`-group of $`A` ({name}`TauCeti.UnitizationKZero.unitalEquiv`), and the two
+trace pairings of a tracial a map $`f` that is an additive monoid homomorphism from $`A` to $`M`
+agree under this isomorphism ({forward}`TauCeti.UnitizationKZero.tracePairing_unitalEquiv`). The
+isomorphism is induced by $`A^+ \to A`, $`(r, a) \mapsto r \cdot 1 + a`
+({name}`TauCeti.UnitizationKZero.unitalEquiv_apply_eq_map`), along which $`f` pulls back to the
+extension $`f^+ (r, a) = f (r \cdot 1) + f a`, and the scalar values of an extension do not change
+the nonunital pairing ({name}`TauCeti.UnitizationKZero.tracePairing_traceExtension`).
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §6.9.
 -/
 
@@ -34,9 +38,11 @@ namespace UnitizationKZero
 variable {R A M : Type*} [CommSemiring R] [StarRing R] [Ring A] [StarRing A] [Algebra R A]
   [StarModule R A] [AddCommGroup M]
 
-/-- **The trace pairings of a unital algebra agree.** For a unital `A` and a tracial
-`f : A →+ M`, the pairing of `f` on the projection `K₀`-group, applied to the image of
-`x ∈ K₀(A)` under `K₀(A) ≃+ K₀ᵖ(A)`, is the nonunital trace pairing of `f` at `x`. -/
+/-- *The trace pairings of a unital algebra agree.* For a unital {lean}`A` and a tracial
+{lean}`f : A →+ M`, the pairing of {lean}`f` on the projection $`K_0`-group, applied to the image of
+$`x \in K_0(A)` under the additive isomorphism $`K_0(A) \simeq_{+} K_0^{p}(A)`, is the nonunital
+trace pairing of {lean}`f` at {lean}`x`.
+-/
 theorem tracePairing_unitalEquiv (f : A →+ M) (hf : ∀ a b, f (a * b) = f (b * a))
     (x : UnitizationKZero R A) :
     ProjectionKZero.tracePairing f hf (unitalEquiv R A x) = tracePairing f hf x := by

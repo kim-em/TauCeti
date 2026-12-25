@@ -9,14 +9,16 @@ public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Right cancellation by a matrix pencil
 
-A pencil `A + X B` acts injectively by right multiplication on matrices of polynomials
-if `B` acts injectively on coefficient matrices. In particular the monic pencil `A + X I`
+A pencil $`A + X B` acts injectively by right multiplication on matrices of polynomials
+if $`B` acts injectively on coefficient matrices. In particular the monic pencil $`A + X I`
 can be cancelled even over a noncommutative ring with zero divisors. This is the cancellation
 used when a central indeterminate is adjoined in the quantum Jacobi identity; see
-L. Alpöge's `Formalism.FourierDecayAlt.Qr.QJacobi`.
+L. Alpöge's the external module Formalism.FourierDecayAlt.Qr.QJacobi.
 -/
 
 public section

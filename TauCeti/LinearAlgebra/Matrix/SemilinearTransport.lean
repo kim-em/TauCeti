@@ -8,37 +8,47 @@ module
 public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear transport of matrix factorizations
 
-This module transports a scaled matrix factorization across a pair of intertwined ring
-endomorphisms `mA : A →+* A` and `mB : B →+* B` (`mB ∘ f = f ∘ mA`), such as a Frobenius or
-Galois twist (`Matrix.mul_smul_mul_map_eq_smul_map_of_mul_eq`).
+This module transports a scaled matrix factorization across a pair of intertwined ring endomorphisms
+$`\operatorname{mA}` of $`A` and $`\operatorname{mB}` of $`B`
+($`\operatorname{mB} \circ f = f \circ \operatorname{mA}`), such as a Frobenius or Galois twist
+({forward}`Matrix.mul_smul_mul_map_eq_smul_map_of_mul_eq`).
 
-Mathematically, if `U` factors `Q` up to `E ^ h` via `U * Z = f E ^ h • Q.map f`, and the
-endomorphism action transforms `U` by `ρ.map f * U.map mB = U * F` while changing `mA E` to
-`E * r` via `w * f (mA E) = f (E * r)`, then the twisted frame `w ^ h • (F * Z.map mB)` factors
-the twisted matrix `r ^ h • (ρ * Q.map mA)` up to `E ^ h`. This is applied in period-matrix and
+Mathematically, if $`U` factors $`Q` up to $`E^h` via $`U Z = f(E)^h \cdot f(Q)` (with $`f` applied
+entrywise), and the endomorphism action transforms $`U` by $`f(\rho) \, \operatorname{mB}(U) = U F`
+(maps applied entrywise) while changing $`\operatorname{mA}(E)` to $`E \cdot r` via
+$`w \cdot f(\operatorname{mA}(E)) = f(E \cdot r)`, then the twisted frame
+$`w^h \cdot (F \, \operatorname{mB}(Z))` factors the twisted matrix
+$`r^h \cdot (\rho \, \operatorname{mA}(Q))` up to $`E^h`. This is applied in period-matrix and
 semilinear frame constructions to transport integrality and divisibility of a matrix factorization
 under Frobenius and Galois actions.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean` (`mul_smul_mul_smul_eq_smul_map_of_mul_eq`).
+Adapted from the grh-lean project (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame]
+(the source's lemma transporting a scaled matrix factorization).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixFrame]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean
 -/
 
 public section
 
 namespace Matrix
 
-/-- Semilinear transport of a scaled matrix factorization along intertwined endomorphisms `mA`
-and `mB` (`mB ∘ f = f ∘ mA`): if `U` factors `Q` up to `E ^ h` (`U * Z = f E ^ h • Q.map f`),
-`U` intertwines `ρ` and `F` (`ρ.map f * U.map mB = U * F`), and `w * f (mA E) = f (E * r)`,
-then the twisted frame `w ^ h • (F * Z.map mB)` factors `r ^ h • (ρ * Q.map mA)` up to
-`E ^ h`. -/
+/-- Semilinear transport of a scaled matrix factorization along intertwined endomorphisms {lean}`mA`
+and {lean}`mB` ({lean}`mB ∘ f = f ∘ mA`): if {lean}`U` factors {lean}`Q` up to $`E^h`
+({lean}`U * Z = f E ^ h • Q.map f`), {lean}`U` intertwines {lean}`ρ` and {lean}`F`
+({lean}`ρ.map f * U.map mB = U * F`), and {lean}`w * f (mA E) = f (E * r)`, then the twisted frame
+{lean}`w ^ h • (F * Z.map mB)` factors {lean}`r ^ h • (ρ * Q.map mA)` up to $`E^h`. -/
 theorem mul_smul_mul_map_eq_smul_map_of_mul_eq {d A B : Type*} [Fintype d]
     [Semiring A] [CommSemiring B] (f : A →+* B) (mA : A →+* A) (mB : B →+* B)
     (hm : ∀ a : A, mB (f a) = f (mA a)) {U Z F : Matrix d d B} {Q ρ : Matrix d d A}

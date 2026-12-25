@@ -11,17 +11,20 @@ public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
 public import Mathlib.LinearAlgebra.Semisimple
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes of square matrices
 
 Evaluating a polynomial at the transpose of a square matrix gives the transpose of its value
-(`Matrix.aeval_transpose`). This is the image of `Polynomial.aeval_algHom_apply` under Mathlib's
-`Matrix.transposeAlgEquiv` to the opposite ring. Consequently a square matrix over a field and its
-transpose have the same minimal polynomial (`Matrix.minpoly_transpose`).
-A square matrix over a field acts semisimply on column vectors exactly when its transpose does,
-since their minimal polynomials agree.
-Transposition also preserves the nilpotency class (`Matrix.nilpotencyClass_transpose`).
+({forward}`Matrix.aeval_transpose`). This is the image of {name}`Polynomial.aeval_algHom_apply`
+under Mathlib's {name}`Matrix.transposeAlgEquiv` to the opposite ring. Consequently a square matrix
+over a field and its transpose have the same minimal polynomial
+({forward}`Matrix.minpoly_transpose`). A square matrix over a field acts semisimply on column
+vectors exactly when its transpose does, since their minimal polynomials agree. Transposition also
+preserves the nilpotency class ({forward}`Matrix.nilpotencyClass_transpose`).
 -/
 
 public section

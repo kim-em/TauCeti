@@ -8,14 +8,18 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Analysis.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized determinants
 
-`Matrix.pseudoDet` is the signed trailing coefficient of a matrix's characteristic polynomial.
-For a Hermitian matrix over `RCLike` it is the product of the nonzero eigenvalues, so it remains
-positive for singular positive semidefinite matrices, as required for improper Gaussian densities.
-It agrees with the determinant on nonsingular matrices and is `1` for the zero matrix.
+{forward}`Matrix.pseudoDet` is the signed trailing coefficient of a matrix's characteristic
+polynomial. For a Hermitian matrix over {name}`RCLike` it is the product of the nonzero eigenvalues,
+so it remains positive for singular positive semidefinite matrices, as required for improper
+Gaussian densities. It agrees with the determinant on nonsingular matrices and is $`1` for the zero
+matrix.
 -/
 
 public section
@@ -29,25 +33,26 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- The **generalized determinant** `|Q|*`, the product of the nonzero eigenvalues for a
-Hermitian matrix over `RCLike`: up to sign, the lowest nonzero coefficient of the characteristic
-polynomial. It is `1` for the zero matrix. -/
+/-- The *generalized determinant* $`|Q|\cdot`, the product of the nonzero eigenvalues for a
+Hermitian matrix over {name}`RCLike`: up to sign, the lowest nonzero coefficient of the
+characteristic polynomial. It is $`1` for the zero matrix. -/
 def pseudoDet (Q : Matrix ι ι R) : R :=
   (-1) ^ (Fintype.card ι - Q.charpoly.natTrailingDegree) * Q.charpoly.trailingCoeff
 
-/-- Unfolding `pseudoDet`. -/
+/-- Unfolding {name}`pseudoDet`. -/
 theorem pseudoDet_def (Q : Matrix ι ι R) :
     pseudoDet Q =
       (-1) ^ (Fintype.card ι - Q.charpoly.natTrailingDegree) * Q.charpoly.trailingCoeff :=
   (rfl)
 
-/-- The generalized determinant of the zero matrix is `1`. -/
+/-- The generalized determinant of the zero matrix is $`1`. -/
 @[simp]
 theorem pseudoDet_zero : pseudoDet (0 : Matrix ι ι R) = 1 := by
   nontriviality R
   simp [pseudoDet_def, charpoly_zero, natTrailingDegree_X_pow, trailingCoeff_X_pow]
 
-/-- For Hermitian `Q`, the generalized determinant is the product of the nonzero eigenvalues. -/
+/-- For Hermitian {lean}`Q`, the generalized determinant is the product of the nonzero eigenvalues.
+-/
 theorem IsHermitian.pseudoDet_eq_prod_eigenvalues {𝕜 : Type*} [RCLike 𝕜]
     {Q : Matrix ι ι 𝕜} (hQ : Q.IsHermitian) :
     pseudoDet Q = ∏ i with hQ.eigenvalues i ≠ 0, (hQ.eigenvalues i : 𝕜) := by
