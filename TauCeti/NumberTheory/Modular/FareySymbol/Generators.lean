@@ -22,39 +22,55 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular generators attached to a Farey symbol
 
-To each side `(a / b, c / d)` of a Farey symbol `F` (`c * b - a * d = 1`) and each free-paired
-couple of sides `(a / b, c / d)`, `(a' / b', c' / d')`, Kulkarni attaches determinant-one integral
-matrices `evenGenerator`, `oddGenerator`, and `freeGenerator`, factored via `M = !![a, c; b, d]` as
-`M · S · M⁻¹`, `M · !![1, -1; 1, 0] · M⁻¹`, `M' · S · M⁻¹`, or via `sideSL = !![-a, c; -b, d]` in
-`SL(2, ℤ)` as `sideSL · S⁻¹ · sideSL⁻¹`, `sideSL · R⁻¹ · sideSL⁻¹`, `sideSL' · S⁻¹ · sideSL⁻¹`.
+To each side $`(a / b, c / d)` of a Farey symbol $`F` ($`c \cdot b - a \cdot d = 1`) and each
+free-paired couple of sides $`(a / b, c / d)`, $`(a' / b', c' / d')`, Kulkarni attaches
+determinant-one integral matrices
+{forward (full := TauCeti.FareySymbol.evenGenerator)}`evenGenerator`,
+{forward (full := TauCeti.FareySymbol.oddGenerator)}`oddGenerator`, and
+{forward (full := TauCeti.FareySymbol.freeGenerator)}`freeGenerator`, factored via
+{forward_lean}`M = !![a, c; b, d]` as $`M \cdot S \cdot M^{-1}`,
+$`M \cdot \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix} \cdot M^{-1}`, $`M' \cdot S \cdot M^{-1}`,
+or via {forward (full := TauCeti.FareySymbol.sideSL)}`sideSL`
+$`= \begin{pmatrix} -a & c \\ -b & d \end{pmatrix}` in $`\operatorname{SL}(2, \mathbb{Z})` as
+$`\operatorname{sideSL} \cdot S^{-1} \cdot \operatorname{sideSL}^{-1}`,
+$`\operatorname{sideSL} \cdot R^{-1} \cdot \operatorname{sideSL}^{-1}`,
+$`\operatorname{sideSL}' \cdot S^{-1} \cdot \operatorname{sideSL}^{-1}`.
 
 ## Main definitions and results
 
-* `TauCeti.FareySymbol.evenGenerator`, `TauCeti.FareySymbol.oddGenerator`,
-  `TauCeti.FareySymbol.freeGenerator`: `2 × 2` integral side generator matrices.
-* `TauCeti.FareySymbol.sideSL`, `TauCeti.FareySymbol.evenSL`, `TauCeti.FareySymbol.oddSL`,
-  `TauCeti.FareySymbol.freeSL`: `SL(2, ℤ)` lifts, projective orders `2` and `3`, and `freeSL_inv`.
-* `TauCeti.FareySymbol.cuspOfEndpoint`, `TauCeti.FareySymbol.evenFixedPoint`,
-  `TauCeti.FareySymbol.oddFixedPoint`: `OnePoint ℚ` cusps and `ℍ` elliptic fixed points.
-* `TauCeti.FareySymbol.isParabolic_coe_freeSideSL_iff`,
-  `TauCeti.FareySymbol.isHyperbolic_coe_freeSideSL_iff`,
-  `TauCeti.FareySymbol.not_isOfFinOrder_coe_freeSideSL`: parabolic/hyperbolic dichotomy.
-* `TauCeti.FareySymbol.group`, `TauCeti.FareySymbol.group_translate`,
-  `TauCeti.FareySymbol.group_reflect`, `TauCeti.FareySymbol.group_levelOne`,
-  `TauCeti.FareySymbol.comap_group_gamma0Two`, `TauCeti.FareySymbol.comap_group_gammaTwo_le`,
-  `TauCeti.FareySymbol.comap_group_gammaTwo`.
+* {forward}`TauCeti.FareySymbol.evenGenerator`, {forward}`TauCeti.FareySymbol.oddGenerator`,
+  {forward}`TauCeti.FareySymbol.freeGenerator`: $`2 \times 2` integral side generator matrices.
+* {forward}`TauCeti.FareySymbol.sideSL`, {forward}`TauCeti.FareySymbol.evenSL`,
+  {forward}`TauCeti.FareySymbol.oddSL`, {forward}`TauCeti.FareySymbol.freeSL`:
+  $`\operatorname{SL}(2, \mathbb{Z})` lifts, projective orders $`2` and $`3`, and
+  {forward (full := TauCeti.FareySymbol.freeSL_inv)}`freeSL_inv`.
+* {forward}`TauCeti.FareySymbol.cuspOfEndpoint`, {forward}`TauCeti.FareySymbol.evenFixedPoint`,
+  {forward}`TauCeti.FareySymbol.oddFixedPoint`: {lean}`OnePoint ℚ` cusps and $`\mathbb{H}` elliptic
+  fixed points.
+* {forward}`TauCeti.FareySymbol.isParabolic_coe_freeSideSL_iff`,
+  {forward}`TauCeti.FareySymbol.isHyperbolic_coe_freeSideSL_iff`,
+  {forward}`TauCeti.FareySymbol.not_isOfFinOrder_coe_freeSideSL`: parabolic/hyperbolic dichotomy.
+* {forward}`TauCeti.FareySymbol.group`, {forward}`TauCeti.FareySymbol.group_translate`,
+  {forward}`TauCeti.FareySymbol.group_reflect`, {forward}`TauCeti.FareySymbol.group_levelOne`,
+  {forward}`TauCeti.FareySymbol.comap_group_gamma0Two`,
+  {forward}`TauCeti.FareySymbol.comap_group_gammaTwo_le`,
+  {forward}`TauCeti.FareySymbol.comap_group_gammaTwo`.
 
 ## References
 
 * R. S. Kulkarni, *An arithmetic-geometric method in the study of the subgroups of the modular
-  group*, Amer. J. Math. **113** (1991), no. 6, 1053–1133, §§2–3.
-* C. A. Kurth and L. Long, *Computations with finite index subgroups of `PSL₂(ℤ)` using Farey
-  symbols*, in *Advances in Algebra and Combinatorics* (World Scientific, 2008), 225–242,
-  `arXiv:0710.1835v1`, §3.3, Theorem 3.
+  group*, Amer. J. Math. *113* (1991), no. 6, 1053–1133, §§2–3.
+* C. A. Kurth and L. Long, *Computations with finite index subgroups of
+  $`\operatorname{PSL}_2(\mathbb{Z})` using Farey symbols*, in _Advances in Algebra and
+  Combinatorics_ (World Scientific, 2008), 225–242,
+  [arXiv:0710.1835v1](https://arxiv.org/abs/0710.1835v1), §3.3, Theorem 3.
 -/
 
 public section
@@ -66,13 +82,15 @@ namespace TauCeti.FareySymbol
 
 /-! ### Integral side generator matrices -/
 
-/-- The even generator matrix `M · S · M⁻¹` (`M = !![a, c; b, d]`) of a side `(a / b, c / d)`. -/
+/-- The even generator matrix $`M \cdot S \cdot M^{-1}` ({forward_lean}`M = !![a, c; b, d]`) of a
+side $`(a / b, c / d)`. -/
 def evenGenerator (a b c d : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-(a * b + c * d), a ^ 2 + c ^ 2; -(b ^ 2 + d ^ 2), a * b + c * d]
 theorem evenGenerator_def (a b c d : ℤ) : evenGenerator a b c d =
     !![-(a * b + c * d), a ^ 2 + c ^ 2; -(b ^ 2 + d ^ 2), a * b + c * d] := (rfl)
 
-/-- The odd generator matrix `M · !![1, -1; 1, 0] · M⁻¹` of a side `(a / b, c / d)`. -/
+/-- The odd generator matrix $`M \cdot \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix} \cdot M^{-1}`
+of a side $`(a / b, c / d)`. -/
 def oddGenerator (a b c d : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-(a * b + a * d + c * d), a ^ 2 + a * c + c ^ 2;
      -(b ^ 2 + b * d + d ^ 2), a * b + b * c + c * d]
@@ -80,7 +98,8 @@ theorem oddGenerator_def (a b c d : ℤ) : oddGenerator a b c d =
     !![-(a * b + a * d + c * d), a ^ 2 + a * c + c ^ 2;
        -(b ^ 2 + b * d + d ^ 2), a * b + b * c + c * d] := (rfl)
 
-/-- The free generator matrix `M' · S · M⁻¹` pairing `(a / b, c / d)` and `(a' / b', c' / d')`. -/
+/-- The free generator matrix $`M' \cdot S \cdot M^{-1}` pairing $`(a / b, c / d)` and
+$`(a' / b', c' / d')`. -/
 def freeGenerator (a b c d a' b' c' d' : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-(a' * b + c' * d), a * a' + c * c'; -(b * b' + d * d'), a * b' + c * d']
 theorem freeGenerator_def (a b c d a' b' c' d' : ℤ) : freeGenerator a b c d a' b' c' d' =
@@ -107,50 +126,61 @@ theorem freeGenerator_def (a b c d a' b' c' d' : ℤ) : freeGenerator a b c d a'
     freeGenerator a b c d a b c d = evenGenerator a b c d := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [freeGenerator, evenGenerator, sq]
 
-/-- Factorization `M · S · (-adjugate M) = evenGenerator a b c d` for `M = !![a, c; b, d]`. -/
+/-- Factorization
+$`M \cdot S \cdot (-\operatorname{adjugate}(M)) = \operatorname{evenGenerator}(a, b, c, d)` for
+{forward_lean}`M = !![a, c; b, d]`. -/
 theorem evenGenerator_eq_mul_S_mul_neg_adjugate (a b c d : ℤ) : evenGenerator a b c d =
     !![a, c; b, d] * (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) * -adjugate !![a, c; b, d] := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [evenGenerator, ModularGroup.coe_S, Matrix.adjugate_fin_two] <;> ring
-/-- Factorization `M · !![1, -1; 1, 0] · (-adjugate M) = oddGenerator a b c d`. -/
+/-- Factorization
+$`M \cdot \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix} \cdot (-\operatorname{adjugate}(M)) = \operatorname{oddGenerator}(a, b, c, d)`.
+-/
 theorem oddGenerator_eq_mul_mul_neg_adjugate (a b c d : ℤ) :
     oddGenerator a b c d = !![a, c; b, d] * !![1, -1; 1, 0] * -adjugate !![a, c; b, d] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [oddGenerator, Matrix.adjugate_fin_two] <;> ring
-/-- Factorization `M' · S · (-adjugate M) = freeGenerator a b c d a' b' c' d'`. -/
+/-- Factorization
+$`M' \cdot S \cdot (-\operatorname{adjugate}(M)) = \operatorname{freeGenerator}(a, b, c, d, a', b', c', d')`.
+-/
 theorem freeGenerator_eq_mul_S_mul_neg_adjugate (a b c d a' b' c' d' : ℤ) :
     freeGenerator a b c d a' b' c' d' = !![a', c'; b', d'] *
       (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) * -adjugate !![a, c; b, d] := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [freeGenerator, ModularGroup.coe_S, Matrix.adjugate_fin_two] <;> ring
 
-/-! ### Unimodular `SL(2, ℤ)` lifts and projective orders -/
+/-! ### Unimodular $`\operatorname{SL}(2, \mathbb{Z})` lifts and projective orders -/
 
-/-- Positive-determinant lift `!![-a, c; -b, d] ∈ SL(2, ℤ)` mapping `(∞, 0)` to `(a / b, c / d)`. -/
+/-- Positive-determinant lift
+$`\begin{pmatrix} -a & c \\ -b & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` mapping
+$`(\infty, 0)` to $`(a / b, c / d)`. -/
 def sideSL {a b c d : ℤ} (h : c * b - a * d = 1) : SL(2, ℤ) :=
   .mk !![-a, c; -b, d] (by simp [Matrix.det_fin_two]; linarith)
 @[simp] theorem coe_sideSL {a b c d : ℤ} (h : c * b - a * d = 1) :
     (sideSL h : Matrix (Fin 2) (Fin 2) ℤ) = !![-a, c; -b, d] := (rfl)
 
-/-- `S⁻¹` is the positive-determinant lift `sideSL` of the side `(0 / 1, 1 / 0)`. -/
+/-- $`S^{-1}` is the positive-determinant lift {name}`sideSL` of the side $`(0 / 1, 1 / 0)`. -/
 theorem S_inv_eq_sideSL :
     ModularGroup.S⁻¹ = sideSL (a := 0) (b := 1) (c := 1) (d := 0) (by ring) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [sideSL, ModularGroup.coe_S]
-/-- `R⁻¹` is the positive-determinant lift `sideSL` of the side `(-1 / 1, 1 / 0)`. -/
+/-- $`R^{-1}` is the positive-determinant lift {name}`sideSL` of the side $`(-1 / 1, 1 / 0)`. -/
 theorem R_inv_eq_sideSL :
     TauCeti.ModularGroup.R⁻¹ = sideSL (a := -1) (b := 1) (c := 1) (d := 0) (by ring) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [sideSL, TauCeti.ModularGroup.coe_R]
 
-/-- The `SL(2, ℤ)` lift of `evenGenerator` on a unimodular side `c * b - a * d = 1`. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` lift of {name}`evenGenerator` on a unimodular side
+$`c \cdot b - a \cdot d = 1`. -/
 def evenSL {a b c d : ℤ} (h : c * b - a * d = 1) : SL(2, ℤ) :=
   .mk (evenGenerator a b c d) (by rw [det_evenGenerator, h, one_pow])
 @[simp] theorem coe_evenSL {a b c d : ℤ} (h : c * b - a * d = 1) :
     (evenSL h : Matrix (Fin 2) (Fin 2) ℤ) = evenGenerator a b c d := (rfl)
-/-- The `SL(2, ℤ)` lift of `oddGenerator` on a unimodular side `c * b - a * d = 1`. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` lift of {name}`oddGenerator` on a unimodular side
+$`c \cdot b - a \cdot d = 1`. -/
 def oddSL {a b c d : ℤ} (h : c * b - a * d = 1) : SL(2, ℤ) :=
   .mk (oddGenerator a b c d) (by rw [det_oddGenerator, h, one_pow])
 @[simp] theorem coe_oddSL {a b c d : ℤ} (h : c * b - a * d = 1) :
     (oddSL h : Matrix (Fin 2) (Fin 2) ℤ) = oddGenerator a b c d := (rfl)
-/-- The `SL(2, ℤ)` lift of `freeGenerator` on two unimodular sides. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` lift of {name}`freeGenerator` on two unimodular sides.
+-/
 def freeSL {a b c d a' b' c' d' : ℤ} (h : c * b - a * d = 1)
     (h' : c' * b' - a' * d' = 1) : SL(2, ℤ) :=
   .mk (freeGenerator a b c d a' b' c' d') (by rw [det_freeGenerator, h, h', mul_one])
@@ -158,19 +188,22 @@ def freeSL {a b c d a' b' c' d' : ℤ} (h : c * b - a * d = 1)
     (h' : c' * b' - a' * d' = 1) :
     (freeSL h h' : Matrix (Fin 2) (Fin 2) ℤ) = freeGenerator a b c d a' b' c' d' := (rfl)
 
-/-- Conjugation factorization `evenSL h = sideSL h · S⁻¹ · (sideSL h)⁻¹` in `SL(2, ℤ)`. -/
+/-- Conjugation factorization {lean}`evenSL h = sideSL h * ModularGroup.S⁻¹ * (sideSL h)⁻¹` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem evenSL_eq_conj_S_inv {a b c d : ℤ} (h : c * b - a * d = 1) :
     evenSL h = sideSL h * ModularGroup.S⁻¹ * (sideSL h)⁻¹ := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [evenGenerator, ModularGroup.coe_S, Matrix.adjugate_fin_two] <;> ring
 
-/-- Conjugation factorization `oddSL h = sideSL h · R⁻¹ · (sideSL h)⁻¹` in `SL(2, ℤ)`. -/
+/-- Conjugation factorization {lean}`oddSL h = sideSL h * TauCeti.ModularGroup.R⁻¹ * (sideSL h)⁻¹`
+in $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem oddSL_eq_conj_R_inv {a b c d : ℤ} (h : c * b - a * d = 1) :
     oddSL h = sideSL h * TauCeti.ModularGroup.R⁻¹ * (sideSL h)⁻¹ := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [oddGenerator, TauCeti.ModularGroup.coe_R, Matrix.adjugate_fin_two] <;> ring
 
-/-- Factorization `freeSL h h' = sideSL h' · S⁻¹ · (sideSL h)⁻¹` in `SL(2, ℤ)`. -/
+/-- Factorization {lean}`freeSL h h' = sideSL h' * ModularGroup.S⁻¹ * (sideSL h)⁻¹` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem freeSL_eq_sideSL_mul_S_inv_mul_inv {a b c d a' b' c' d' : ℤ}
     (h : c * b - a * d = 1) (h' : c' * b' - a' * d' = 1) :
     freeSL h h' = sideSL h' * ModularGroup.S⁻¹ * (sideSL h)⁻¹ := by
@@ -195,7 +228,8 @@ theorem freeSL_eq_sideSL_mul_S_inv_mul_inv {a b c d a' b' c' d' : ℤ}
 @[simp] theorem coe_oddSL_pow_three {a b c d : ℤ} (h : c * b - a * d = 1) :
     (oddSL h : PSL(2, ℤ)) ^ 3 = 1 := by
   rw [← QuotientGroup.mk_pow, oddSL_pow_three, Matrix.ProjectiveSpecialLinearGroup.mk_neg]; rfl
-/-- Reversing the order of a free pair replaces `freeSL` by `-freeSL⁻¹` in `SL(2, ℤ)`. -/
+/-- Reversing the order of a free pair replaces {name}`freeSL` by $`-\operatorname{freeSL}^{-1}` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 @[simp] theorem freeSL_inv {a b c d a' b' c' d' : ℤ}
     (h : c * b - a * d = 1) (h' : c' * b' - a' * d' = 1) : (freeSL h h')⁻¹ = -freeSL h' h := by
   rw [freeSL_eq_sideSL_mul_S_inv_mul_inv h h', freeSL_eq_sideSL_mul_S_inv_mul_inv h' h]
@@ -205,23 +239,24 @@ theorem freeSL_eq_sideSL_mul_S_inv_mul_inv {a b c d a' b' c' d' : ℤ}
     (freeSL h h' : PSL(2, ℤ))⁻¹ = freeSL h' h := by
   rw [← QuotientGroup.mk_inv, freeSL_inv, Matrix.ProjectiveSpecialLinearGroup.mk_neg]
 
-/-- Every even side generator has exact order `2` in `PSL(2, ℤ)`. -/
+/-- Every even side generator has exact order $`2` in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp] theorem orderOf_coe_evenSL {a b c d : ℤ} (h : c * b - a * d = 1) :
     orderOf (evenSL h : PSL(2, ℤ)) = 2 := by
   rw [evenSL_eq_conj_S_inv, QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv,
     QuotientGroup.mk_inv, ← MulAut.conj_apply, MulEquiv.orderOf_eq, orderOf_inv,
     TauCeti.ModularGroup.orderOf_coe_S]
 
-/-- Every odd side generator has exact order `3` in `PSL(2, ℤ)`. -/
+/-- Every odd side generator has exact order $`3` in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp] theorem orderOf_coe_oddSL {a b c d : ℤ} (h : c * b - a * d = 1) :
     orderOf (oddSL h : PSL(2, ℤ)) = 3 := by
   rw [oddSL_eq_conj_R_inv, QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv,
     QuotientGroup.mk_inv, ← MulAut.conj_apply, MulEquiv.orderOf_eq, orderOf_inv,
     TauCeti.ModularGroup.orderOf_coe_R]
 
-/-! ### Möbius action on rational cusps and `∞` -/
+/-! ### Möbius action on rational cusps and $`\infty` -/
 
-/-- The cusp in `OnePoint ℚ` of `(a, b) ∈ ℤ × ℤ`: `∞` when `b = 0` and `a / b` otherwise. -/
+/-- The cusp in {lean}`OnePoint ℚ` of $`(a, b) \in \mathbb{Z} \times \mathbb{Z}`: $`\infty` when
+$`b = 0` and $`a / b` otherwise. -/
 def cuspOfEndpoint (p : ℤ × ℤ) : OnePoint ℚ := if p.2 = 0 then ∞ else ((p.1 : ℚ) / (p.2 : ℚ))
 theorem cuspOfEndpoint_def (p : ℤ × ℤ) :
     cuspOfEndpoint p = if p.2 = 0 then ∞ else ((p.1 : ℚ) / (p.2 : ℚ)) := (rfl)
@@ -229,7 +264,8 @@ theorem cuspOfEndpoint_def (p : ℤ × ℤ) :
 theorem cuspOfEndpoint_of_ne_zero {a b : ℤ} (hb : b ≠ 0) :
     cuspOfEndpoint (a, b) = (((a : ℚ) / (b : ℚ) : ℚ) : OnePoint ℚ) := ite_eq_right hb
 
-/-- Nonzero pairs `(a, b)` and `(c, d)` represent the same cusp iff `c * b - a * d = 0`. -/
+/-- Nonzero pairs $`(a, b)` and $`(c, d)` represent the same cusp iff $`c \cdot b - a \cdot d = 0`.
+-/
 theorem cuspOfEndpoint_eq_iff {p q : ℤ × ℤ} (hp : p ≠ (0, 0)) (hq : q ≠ (0, 0)) :
     cuspOfEndpoint p = cuspOfEndpoint q ↔ q.1 * p.2 - p.1 * q.2 = 0 := by
   rcases p with ⟨a, b⟩; rcases q with ⟨c, d⟩; by_cases hb : b = 0 <;> by_cases hd : d = 0
@@ -242,14 +278,14 @@ theorem cuspOfEndpoint_eq_iff {p q : ℤ × ℤ} (hp : p ≠ (0, 0)) (hq : q ≠
       div_eq_div_iff ((Int.cast_ne_zero (α := ℚ)).mpr hb) ((Int.cast_ne_zero (α := ℚ)).mpr hd)]
     norm_cast; omega
 
-/-- `sideSL h` maps `∞ ∈ OnePoint ℚ` to the left endpoint `a / b`. -/
+/-- {lean}`sideSL h` maps {lean}`(∞ : OnePoint ℚ)` to the left endpoint $`a / b`. -/
 @[simp] theorem sideSL_smul_infty {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (sideSL h) • (∞ : OnePoint ℚ) = cuspOfEndpoint (a, b) := by
   rw [OnePoint.smul_infty_eq_ite, SpecialLinearGroup.coe_mapGL_int_rat_fin_two]
   simp only [coe_sideSL, of_apply, cons_val_zero, cons_val_one, cons_val_fin_one, Int.cast_neg]
   rcases eq_or_ne b 0 with rfl | hb <;> simp [cuspOfEndpoint, neg_div_neg_eq, *]
 
-/-- `sideSL h` maps `0 ∈ OnePoint ℚ` to the right endpoint `c / d`. -/
+/-- {lean}`sideSL h` maps {lean}`((0 : ℚ) : OnePoint ℚ)` to the right endpoint $`c / d`. -/
 @[simp] theorem sideSL_smul_zero {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (sideSL h) • ((0 : ℚ) : OnePoint ℚ) = cuspOfEndpoint (c, d) := by
   rw [OnePoint.smul_some_eq_ite, SpecialLinearGroup.coe_mapGL_int_rat_fin_two]
@@ -257,7 +293,7 @@ theorem cuspOfEndpoint_eq_iff {p q : ℤ × ℤ} (hp : p ≠ (0, 0)) (hq : q ≠
     zero_add]
   rcases eq_or_ne d 0 with rfl | hd <;> simp [cuspOfEndpoint, *]
 
-/-- `sideSL h` maps `-1 ∈ OnePoint ℚ` to the mediant `(a + c) / (b + d)`. -/
+/-- {lean}`sideSL h` maps {lean}`((-1 : ℚ) : OnePoint ℚ)` to the mediant $`(a + c) / (b + d)`. -/
 @[simp] theorem sideSL_smul_neg_one {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (sideSL h) • ((-1 : ℚ) : OnePoint ℚ) =
       cuspOfEndpoint (a + c, b + d) := by
@@ -268,43 +304,43 @@ theorem cuspOfEndpoint_eq_iff {p q : ℤ × ℤ} (hp : p ≠ (0, 0)) (hq : q ≠
     [simp [cuspOfEndpoint, hbd, (by exact_mod_cast hbd : (b : ℚ) + d = 0)];
      simp [cuspOfEndpoint, hbd, (by exact_mod_cast hbd : (b : ℚ) + d ≠ 0)]]
 
-/-- `evenSL` carries the left endpoint `a / b` to the right endpoint `c / d`. -/
+/-- {name}`evenSL` carries the left endpoint $`a / b` to the right endpoint $`c / d`. -/
 @[simp] theorem evenSL_smul_left {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (evenSL h) • cuspOfEndpoint (a, b) = cuspOfEndpoint (c, d) := by
   rw [← sideSL_smul_infty h, evenSL_eq_conj_S_inv, map_mul, map_mul, map_inv _ (sideSL h),
     mul_smul, mul_smul, inv_smul_smul, S_inv_eq_sideSL, sideSL_smul_infty]; simp [cuspOfEndpoint]
-/-- `evenSL` carries the right endpoint `c / d` back to the left endpoint `a / b`. -/
+/-- {name}`evenSL` carries the right endpoint $`c / d` back to the left endpoint $`a / b`. -/
 @[simp] theorem evenSL_smul_right {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (evenSL h) • cuspOfEndpoint (c, d) = cuspOfEndpoint (a, b) := by
   rw [← sideSL_smul_zero h, evenSL_eq_conj_S_inv, map_mul, map_mul, map_inv _ (sideSL h),
     mul_smul, mul_smul, inv_smul_smul, S_inv_eq_sideSL, sideSL_smul_zero]
   exact sideSL_smul_infty h
-/-- `oddSL` carries `a / b` to the mediant `(a + c) / (b + d)`. -/
+/-- {name}`oddSL` carries $`a / b` to the mediant $`(a + c) / (b + d)`. -/
 @[simp] theorem oddSL_smul_left {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (oddSL h) • cuspOfEndpoint (a, b) =
       cuspOfEndpoint (a + c, b + d) := by
   rw [← sideSL_smul_infty h, oddSL_eq_conj_R_inv, map_mul, map_mul, map_inv _ (sideSL h),
     mul_smul, mul_smul, inv_smul_smul, R_inv_eq_sideSL, sideSL_smul_infty]; simp [cuspOfEndpoint]
-/-- `oddSL` carries the mediant `(a + c) / (b + d)` to `c / d`. -/
+/-- {name}`oddSL` carries the mediant $`(a + c) / (b + d)` to $`c / d`. -/
 @[simp] theorem oddSL_smul_mediant {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (oddSL h) • cuspOfEndpoint (a + c, b + d) =
       cuspOfEndpoint (c, d) := by
   rw [← sideSL_smul_neg_one h, oddSL_eq_conj_R_inv, map_mul, map_mul, map_inv _ (sideSL h),
     mul_smul, mul_smul, inv_smul_smul, R_inv_eq_sideSL, sideSL_smul_neg_one]; simp [cuspOfEndpoint]
-/-- `oddSL` carries `c / d` back to `a / b`. -/
+/-- {name}`oddSL` carries $`c / d` back to $`a / b`. -/
 @[simp] theorem oddSL_smul_right {a b c d : ℤ} (h : c * b - a * d = 1) :
     SpecialLinearGroup.mapGL ℚ (oddSL h) • cuspOfEndpoint (c, d) = cuspOfEndpoint (a, b) := by
   rw [← sideSL_smul_zero h, oddSL_eq_conj_R_inv, map_mul, map_mul, map_inv _ (sideSL h),
     mul_smul, mul_smul, inv_smul_smul, R_inv_eq_sideSL, sideSL_smul_zero]
   exact sideSL_smul_infty h
-/-- `freeSL` carries `a / b` to `c' / d'`. -/
+/-- {name}`freeSL` carries $`a / b` to $`c' / d'`. -/
 @[simp] theorem freeSL_smul_left {a b c d a' b' c' d' : ℤ}
     (h : c * b - a * d = 1) (h' : c' * b' - a' * d' = 1) :
     SpecialLinearGroup.mapGL ℚ (freeSL h h') • cuspOfEndpoint (a, b) = cuspOfEndpoint (c', d') := by
   rw [← sideSL_smul_infty h, freeSL_eq_sideSL_mul_S_inv_mul_inv, map_mul, map_mul,
     map_inv _ (sideSL h), mul_smul, mul_smul, inv_smul_smul, S_inv_eq_sideSL, sideSL_smul_infty]
   simp [cuspOfEndpoint]
-/-- `freeSL` carries `c / d` to `a' / b'`. -/
+/-- {name}`freeSL` carries $`c / d` to $`a' / b'`. -/
 @[simp] theorem freeSL_smul_right {a b c d a' b' c' d' : ℤ}
     (h : c * b - a * d = 1) (h' : c' * b' - a' * d' = 1) :
     SpecialLinearGroup.mapGL ℚ (freeSL h h') • cuspOfEndpoint (c, d) = cuspOfEndpoint (a', b') := by
@@ -312,40 +348,44 @@ theorem cuspOfEndpoint_eq_iff {p q : ℤ × ℤ} (hp : p ≠ (0, 0)) (hq : q ≠
     map_inv _ (sideSL h), mul_smul, mul_smul, inv_smul_smul, S_inv_eq_sideSL, sideSL_smul_zero]
   exact sideSL_smul_infty h'
 
-/-! ### Elliptic fixed points in `ℍ` -/
+/-! ### Elliptic fixed points in $`\mathbb{H}` -/
 
-/-- The fixed point `M · (-i) ∈ ℍ` of `evenSL h` on the geodesic `(a / b, c / d)`. -/
+/-- The fixed point $`M \cdot (-i) \in \mathbb{H}` of {lean}`evenSL h` on the geodesic
+$`(a / b, c / d)`. -/
 noncomputable def evenFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) : ℍ :=
   sideSL h • UpperHalfPlane.I
 theorem evenFixedPoint_def {a b c d : ℤ} (h : c * b - a * d = 1) :
     evenFixedPoint h = sideSL h • UpperHalfPlane.I := (rfl)
 
-/-- Complex coordinate `M · (-i)` of `evenFixedPoint h` (`M = !![a, c; b, d]`). -/
+/-- Complex coordinate $`M \cdot (-i)` of {lean}`evenFixedPoint h`
+({forward_lean}`M = !![a, c; b, d]`). -/
 theorem coe_evenFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
     (evenFixedPoint h : ℂ) = ((a : ℂ) * (-Complex.I) + c) / ((b : ℂ) * (-Complex.I) + d) := by
   rw [evenFixedPoint, UpperHalfPlane.coe_specialLinearGroup_apply]
   simp [sideSL, mul_neg, neg_mul]
 
-/-- On the side `(-1 / 0, 0 / 1)`, `evenFixedPoint` is `i ∈ ℍ`. -/
+/-- On the side $`(-1 / 0, 0 / 1)`, {name}`evenFixedPoint` is $`i \in \mathbb{H}`. -/
 @[simp] theorem evenFixedPoint_neg_one_zero_zero_one :
     evenFixedPoint (a := -1) (b := 0) (c := 0) (d := 1) (by ring) = UpperHalfPlane.I :=
   UpperHalfPlane.ext (by simp [coe_evenFixedPoint])
 
 -- Not `@[simp]`: `simpNF` rewrites the LHS via `ModularGroup.sl_moeb` to the `GL (Fin 2) ℝ` action.
-/-- `evenSL h` fixes `evenFixedPoint h` in `ℍ`. -/
+/-- {lean}`evenSL h` fixes {lean}`evenFixedPoint h` in $`\mathbb{H}`. -/
 theorem evenSL_smul_evenFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
     evenSL h • evenFixedPoint h = evenFixedPoint h := by
   have hSI : ModularGroup.S⁻¹ • UpperHalfPlane.I = UpperHalfPlane.I :=
     inv_smul_eq_iff.mpr (ModularGroup.stabilizer_I.mpr (by simp)).symm
   rw [evenFixedPoint, evenSL_eq_conj_S_inv, mul_smul, mul_smul, inv_smul_smul, hSI]
 
-/-- The fixed point `M · e^{-πi/3} ∈ ℍ` of `oddSL h` associated to an odd side `(a / b, c / d)`. -/
+/-- The fixed point $`M \cdot e^{-\pi i/3} \in \mathbb{H}` of {lean}`oddSL h` associated to an odd
+side $`(a / b, c / d)`. -/
 noncomputable def oddFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) : ℍ :=
   sideSL h • UpperHalfPlane.ρ
 theorem oddFixedPoint_def {a b c d : ℤ} (h : c * b - a * d = 1) :
     oddFixedPoint h = sideSL h • UpperHalfPlane.ρ := (rfl)
 
-/-- Complex coordinate `M · e^{-πi/3}` of `oddFixedPoint h` (`M = !![a, c; b, d]`). -/
+/-- Complex coordinate $`M \cdot e^{-\pi i/3}` of {lean}`oddFixedPoint h`
+({forward_lean}`M = !![a, c; b, d]`). -/
 theorem coe_oddFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
     (oddFixedPoint h : ℂ) =
       ((a : ℂ) * Complex.exp (-((Real.pi / 3 : ℝ) : ℂ) * Complex.I) + c) /
@@ -360,7 +400,7 @@ theorem coe_oddFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
   ring
 
 -- Not `@[simp]`: `simpNF` rewrites the LHS via `ModularGroup.sl_moeb` to the `GL (Fin 2) ℝ` action.
-/-- `oddSL h` fixes `oddFixedPoint h` in `ℍ`. -/
+/-- {lean}`oddSL h` fixes {lean}`oddFixedPoint h` in $`\mathbb{H}`. -/
 theorem oddSL_smul_oddFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
     oddSL h • oddFixedPoint h = oddFixedPoint h := by
   have hRρ : TauCeti.ModularGroup.R⁻¹ • UpperHalfPlane.ρ = UpperHalfPlane.ρ :=
@@ -369,39 +409,45 @@ theorem oddSL_smul_oddFixedPoint {a b c d : ℤ} (h : c * b - a * d = 1) :
 
 /-! ### Side-indexed generators and the hyperbolic/parabolic dichotomy -/
 
-/-- The `SL(2, ℤ)` lift carrying `(∞, 0)` to side `i` of `F`. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` lift carrying $`(\infty, 0)` to side {lean}`i` of
+{lean}`F`. -/
 def sideLiftSL (F : FareySymbol) (i : Fin F.labels.length) : SL(2, ℤ) :=
   sideSL (F.unimodular_endpoints i)
 theorem sideLiftSL_def (F : FareySymbol) (i : Fin F.labels.length) :
     F.sideLiftSL i = sideSL (F.unimodular_endpoints i) := (rfl)
-/-- The even generator in `SL(2, ℤ)` attached to side `i` of `F`. -/
+/-- The even generator in $`\operatorname{SL}(2, \mathbb{Z})` attached to side {lean}`i` of
+{lean}`F`. -/
 def evenSideSL (F : FareySymbol) (i : Fin F.labels.length) : SL(2, ℤ) :=
   evenSL (F.unimodular_endpoints i)
 theorem evenSideSL_def (F : FareySymbol) (i : Fin F.labels.length) :
     F.evenSideSL i = evenSL (F.unimodular_endpoints i) := (rfl)
-/-- The odd generator in `SL(2, ℤ)` attached to side `i` of `F`. -/
+/-- The odd generator in $`\operatorname{SL}(2, \mathbb{Z})` attached to side {lean}`i` of
+{lean}`F`. -/
 def oddSideSL (F : FareySymbol) (i : Fin F.labels.length) : SL(2, ℤ) :=
   oddSL (F.unimodular_endpoints i)
 theorem oddSideSL_def (F : FareySymbol) (i : Fin F.labels.length) :
     F.oddSideSL i = oddSL (F.unimodular_endpoints i) := (rfl)
-/-- The free generator in `SL(2, ℤ)` pairing side `i` with side `j` of `F`. -/
+/-- The free generator in $`\operatorname{SL}(2, \mathbb{Z})` pairing side {lean}`i` with side
+{lean}`j` of {lean}`F`. -/
 def freeSideSL (F : FareySymbol) (i j : Fin F.labels.length) : SL(2, ℤ) :=
   freeSL (F.unimodular_endpoints i) (F.unimodular_endpoints j)
 theorem freeSideSL_def (F : FareySymbol) (i j : Fin F.labels.length) :
     F.freeSideSL i j = freeSL (F.unimodular_endpoints i) (F.unimodular_endpoints j) := (rfl)
-/-- Reversing the order of a side pair negates the inverse of `freeSideSL` in `SL(2, ℤ)`. -/
+/-- Reversing the order of a side pair negates the inverse of {name}`freeSideSL` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 @[simp] theorem freeSideSL_inv (F : FareySymbol) (i j : Fin F.labels.length) :
     (F.freeSideSL i j)⁻¹ = -F.freeSideSL j i := freeSL_inv _ _
-/-- Reversing the order of a side pair inverts `freeSideSL` in `PSL(2, ℤ)`. -/
+/-- Reversing the order of a side pair inverts {name}`freeSideSL` in
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp] theorem coe_freeSideSL_inv (F : FareySymbol) (i j : Fin F.labels.length) :
     (F.freeSideSL i j : PSL(2, ℤ))⁻¹ = F.freeSideSL j i := coe_freeSL_inv _ _
 
-/-- The left cusp in `OnePoint ℚ` of side `i` of `F`. -/
+/-- The left cusp in {lean}`OnePoint ℚ` of side {lean}`i` of {lean}`F`. -/
 def leftCusp (F : FareySymbol) (i : Fin F.labels.length) : OnePoint ℚ :=
   cuspOfEndpoint (F.leftEndpoint i)
 theorem leftCusp_def (F : FareySymbol) (i : Fin F.labels.length) :
     F.leftCusp i = cuspOfEndpoint (F.leftEndpoint i) := (rfl)
-/-- The right cusp in `OnePoint ℚ` of side `i` of `F`. -/
+/-- The right cusp in {lean}`OnePoint ℚ` of side {lean}`i` of {lean}`F`. -/
 def rightCusp (F : FareySymbol) (i : Fin F.labels.length) : OnePoint ℚ :=
   cuspOfEndpoint (F.rightEndpoint i)
 theorem rightCusp_def (F : FareySymbol) (i : Fin F.labels.length) :
@@ -433,7 +479,7 @@ theorem rightCusp_def (F : FareySymbol) (i : Fin F.labels.length) :
     SpecialLinearGroup.mapGL ℚ (F.freeSideSL i j) • F.rightCusp i = F.leftCusp j :=
   freeSL_smul_right _ _
 
-/-- Two sides `i` and `j` of `F` share a cusp in `OnePoint ℚ`. -/
+/-- Two sides {lean}`i` and {lean}`j` of {lean}`F` share a cusp in {lean}`OnePoint ℚ`. -/
 def SharesCusp (F : FareySymbol) (i j : Fin F.labels.length) : Prop :=
   F.leftCusp i = F.leftCusp j ∨ F.leftCusp i = F.rightCusp j ∨
     F.rightCusp i = F.leftCusp j ∨ F.rightCusp i = F.rightCusp j
@@ -448,7 +494,8 @@ theorem SharesCusp.symm {F : FareySymbol} {i j : Fin F.labels.length}
 theorem sharesCusp_comm {F : FareySymbol} {i j : Fin F.labels.length} :
     F.SharesCusp i j ↔ F.SharesCusp j i := ⟨SharesCusp.symm, SharesCusp.symm⟩
 
-/-- For `i < j`, `F.SharesCusp i j` iff `i + 1 = j` or `(i, j) = (0, F.xs.length)` (at `∞`). -/
+/-- For $`i < j`, {lean}`F.SharesCusp i j` iff $`i + 1 = j` or
+{lean}`(i.val, j.val) = (0, F.xs.length)` (at $`\infty`). -/
 theorem sharesCusp_iff_of_lt {F : FareySymbol} {i j : Fin F.labels.length} (hij : i < j) :
     F.SharesCusp i j ↔ i.val + 1 = j.val ∨ (i.val = 0 ∧ j.val = F.xs.length) := by
   have := F.labels_length; have := F.endpoints_length
@@ -462,7 +509,8 @@ theorem sharesCusp_iff_of_lt {F : FareySymbol} {i j : Fin F.labels.length} (hij 
     hep (by omega)]
   omega
 
-/-- For `i < j` and `1 < F.xs.length`, `F.freeSideSL i j ≠ -1` in `SL(2, ℤ)`. -/
+/-- For $`i < j` and {lean}`1 < F.xs.length`, {lean}`F.freeSideSL i j ≠ -1` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem freeSideSL_ne_neg_one {F : FareySymbol} {i j : Fin F.labels.length}
     (hxs : 1 < F.xs.length) (hij : i < j) : F.freeSideSL i j ≠ -1 := by
   intro hneg; have := F.labels_length; have := F.endpoints_length
@@ -537,7 +585,8 @@ private theorem trace_freeSideSL_of_lt_of_sharesCusp {F : FareySymbol}
   have hY1 : sideCross (F.rightEndpoint i) (F.rightEndpoint j) = 1 := by simpa [hX1] using hid
   rw [htr, hX1, hY1]; rfl
 
-/-- Ordered sides `i < j` sharing a cusp (`1 < F.xs.length`) give a parabolic `F.freeSideSL i j`. -/
+/-- Ordered sides $`i < j` sharing a cusp ({lean}`1 < F.xs.length`) give a parabolic
+{lean}`F.freeSideSL i j`. -/
 theorem isParabolic_coe_freeSideSL_of_lt_of_sharesCusp {F : FareySymbol}
     {i j : Fin F.labels.length} (hxs : 1 < F.xs.length) (hij : i < j) (hsc : F.SharesCusp i j) :
     Matrix.ProjectiveSpecialLinearGroup.IsParabolic (F.freeSideSL i j : PSL(2, ℤ)) := by
@@ -549,7 +598,8 @@ theorem isParabolic_coe_freeSideSL_of_lt_of_sharesCusp {F : FareySymbol}
   · simpa [htr] using congrArg (fun g : SL(2, ℤ) ↦ (g : Matrix (Fin 2) (Fin 2) ℤ).trace) hone
   · exact F.freeSideSL_ne_neg_one hxs hij hneg
 
-/-- Ordered sides `i < j` with `¬ F.SharesCusp i j` give hyperbolic `F.freeSideSL i j`. -/
+/-- Ordered sides $`i < j` with {lean}`¬ F.SharesCusp i j` give hyperbolic {lean}`F.freeSideSL i j`.
+-/
 theorem isHyperbolic_coe_freeSideSL_of_lt_of_not_sharesCusp {F : FareySymbol}
     {i j : Fin F.labels.length} (hij : i < j) (hnsc : ¬ F.SharesCusp i j) :
     (F.freeSideSL i j : Matrix (Fin 2) (Fin 2) ℤ).IsHyperbolic := by
@@ -570,7 +620,8 @@ theorem isHyperbolic_coe_freeSideSL_of_lt_of_not_sharesCusp {F : FareySymbol}
   rw [isHyperbolic_iff_two_lt_abs_trace (F.freeSideSL i j).det_coe, htr, abs_neg,
     abs_of_nonneg (by omega)]; omega
 
-/-- For `i ≠ j` and `1 < F.xs.length`, `F.freeSideSL i j` is parabolic iff `F.SharesCusp i j`. -/
+/-- For $`i \ne j` and {lean}`1 < F.xs.length`, {lean}`F.freeSideSL i j` is parabolic iff
+{lean}`F.SharesCusp i j`. -/
 theorem isParabolic_coe_freeSideSL_iff {F : FareySymbol} {i j : Fin F.labels.length}
     (hxs : 1 < F.xs.length) (hne : i ≠ j) :
     Matrix.ProjectiveSpecialLinearGroup.IsParabolic (F.freeSideSL i j : PSL(2, ℤ)) ↔
@@ -588,7 +639,7 @@ theorem isParabolic_coe_freeSideSL_iff {F : FareySymbol} {i j : Fin F.labels.len
       GeneralLinearGroup.IsParabolic, SpecialLinearGroup.coe_GL_coe_matrix] at hpar
     exact (F.isHyperbolic_coe_freeSideSL_of_lt_of_not_sharesCusp hij hsc).ne hpar.2.symm
 
-/-- `F.freeSideSL i j` is hyperbolic iff sides `i` and `j` do not share a cusp. -/
+/-- {lean}`F.freeSideSL i j` is hyperbolic iff sides {lean}`i` and {lean}`j` do not share a cusp. -/
 theorem isHyperbolic_coe_freeSideSL_iff {F : FareySymbol} {i j : Fin F.labels.length} :
     (F.freeSideSL i j : Matrix (Fin 2) (Fin 2) ℤ).IsHyperbolic ↔ ¬ F.SharesCusp i j := by
   rcases eq_or_ne i j with rfl | hne
@@ -609,7 +660,8 @@ theorem isHyperbolic_coe_freeSideSL_iff {F : FareySymbol} {i j : Fin F.labels.le
       trace_freeSideSL_of_lt_of_sharesCusp hij hsc]
   · exact ⟨fun _ ↦ hsc, fun _ ↦ F.isHyperbolic_coe_freeSideSL_of_lt_of_not_sharesCusp hij hsc⟩
 
-/-- For `i ≠ j` and `1 < F.xs.length`, `F.freeSideSL i j` is either hyperbolic or parabolic. -/
+/-- For $`i \ne j` and {lean}`1 < F.xs.length`, {lean}`F.freeSideSL i j` is either hyperbolic or
+parabolic. -/
 theorem isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL {F : FareySymbol}
     {i j : Fin F.labels.length} (hxs : 1 < F.xs.length) (hne : i ≠ j) :
     (F.freeSideSL i j : Matrix (Fin 2) (Fin 2) ℤ).IsHyperbolic ∨
@@ -617,7 +669,7 @@ theorem isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL {F : FareySymb
   (em (F.SharesCusp i j)).symm.imp
     F.isHyperbolic_coe_freeSideSL_iff.mpr (F.isParabolic_coe_freeSideSL_iff hxs hne).mpr
 
-/-- Every free-pair generator of `F` is either hyperbolic or parabolic. -/
+/-- Every free-pair generator of {lean}`F` is either hyperbolic or parabolic. -/
 theorem isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL_of_free_pair {F : FareySymbol}
     {i j : Fin F.labels.length} {l : ℕ} (hne : i ≠ j) (hi : F.labels[i] = .free l) :
     (F.freeSideSL i j : Matrix (Fin 2) (Fin 2) ℤ).IsHyperbolic ∨
@@ -625,7 +677,8 @@ theorem isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL_of_free_pair {
   F.isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL
     (F.one_lt_xs_length_of_free_mem (hi ▸ List.getElem_mem ..)) hne
 
-/-- For `i ≠ j` and `1 < F.xs.length`, `(F.freeSideSL i j : PSL(2, ℤ))` has infinite order. -/
+/-- For $`i \ne j` and {lean}`1 < F.xs.length`, {lean}`(F.freeSideSL i j : PSL(2, ℤ))` has infinite
+order. -/
 theorem not_isOfFinOrder_coe_freeSideSL {F : FareySymbol} {i j : Fin F.labels.length}
     (hxs : 1 < F.xs.length) (hne : i ≠ j) : ¬ IsOfFinOrder (F.freeSideSL i j : PSL(2, ℤ)) :=
   (F.isHyperbolic_coe_freeSideSL_or_isParabolic_coe_freeSideSL hxs hne).elim
@@ -634,7 +687,8 @@ theorem not_isOfFinOrder_coe_freeSideSL {F : FareySymbol} {i j : Fin F.labels.le
 
 /-! ### The generated modular subgroup and its symmetries -/
 
-/-- The generating set of `F` in `PSL(2, ℤ)` (even, odd, and distinct free-paired generators). -/
+/-- The generating set of {lean}`F` in $`\operatorname{PSL}(2, \mathbb{Z})` (even, odd, and distinct
+free-paired generators). -/
 def generatorSet (F : FareySymbol) : Set PSL(2, ℤ) :=
   {g | ∃ i, (F.labels[i] = .even ∧ g = F.evenSideSL i) ∨
     (F.labels[i] = .odd ∧ g = F.oddSideSL i) ∨
@@ -648,7 +702,8 @@ theorem generatorSet_def (F : FareySymbol) : F.generatorSet =
       (F.labels[i] = .odd ∧ g = F.oddSideSL i) ∨
       ∃ j l, i ≠ j ∧ F.labels[i] = .free l ∧ F.labels[j] = .free l ∧ g = F.freeSideSL i j := Iff.rfl
 
-/-- The oriented generating set of `F` in `PSL(2, ℤ)`, taking only `i < j` for each free pair. -/
+/-- The oriented generating set of {lean}`F` in $`\operatorname{PSL}(2, \mathbb{Z})`, taking only
+$`i < j` for each free pair. -/
 def orderedGeneratorSet (F : FareySymbol) : Set PSL(2, ℤ) :=
   {g | ∃ i, (F.labels[i] = .even ∧ g = F.evenSideSL i) ∨
     (F.labels[i] = .odd ∧ g = F.oddSideSL i) ∨
@@ -662,7 +717,8 @@ theorem orderedGeneratorSet_def (F : FareySymbol) : F.orderedGeneratorSet =
       (F.labels[i] = .odd ∧ g = F.oddSideSL i) ∨
       ∃ j l, i < j ∧ F.labels[i] = .free l ∧ F.labels[j] = .free l ∧ g = F.freeSideSL i j := Iff.rfl
 
-/-- **The modular subgroup generated by a Farey symbol `F`** inside `PSL(2, ℤ)`. -/
+/-- *The modular subgroup generated by a Farey symbol {lean}`F`* inside
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 def group (F : FareySymbol) : Subgroup PSL(2, ℤ) := Subgroup.closure F.generatorSet
 theorem group_def (F : FareySymbol) : F.group = Subgroup.closure F.generatorSet := (rfl)
 theorem coe_evenSideSL_mem_group {F : FareySymbol} {i : Fin F.labels.length}
@@ -676,7 +732,7 @@ theorem coe_freeSideSL_mem_group {F : FareySymbol} {i j : Fin F.labels.length} {
     (F.freeSideSL i j : PSL(2, ℤ)) ∈ F.group :=
   Subgroup.subset_closure ⟨i, Or.inr (Or.inr ⟨j, l, hne, hi, hj, rfl⟩)⟩
 
-/-- Keeping only `i < j` for each free pair generates the same subgroup `F.group`. -/
+/-- Keeping only $`i < j` for each free pair generates the same subgroup {lean}`F.group`. -/
 theorem group_eq_closure_orderedGeneratorSet (F : FareySymbol) :
     F.group = Subgroup.closure F.orderedGeneratorSet := by
   refine le_antisymm (by
@@ -691,7 +747,8 @@ theorem group_eq_closure_orderedGeneratorSet (F : FareySymbol) :
     (Subgroup.closure_mono fun g ⟨i, h⟩ ↦ ⟨i, h.imp id (Or.imp id fun ⟨j, l, hij, hi, hj, hg⟩ ↦
       ⟨j, l, hij.ne, hi, hj, hg⟩)⟩)
 
-/-- Agreement of `F.group` with closure of the matrix-equality specification in `SL(2, ℤ)`. -/
+/-- Agreement of {lean}`F.group` with closure of the matrix-equality specification in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem group_eq_closure_matrix (F : FareySymbol) :
     F.group = Subgroup.closure (((↑) : SL(2, ℤ) → PSL(2, ℤ)) '' {g : SL(2, ℤ) |
       ∃ i : Fin F.labels.length,
@@ -712,26 +769,30 @@ theorem group_eq_closure_matrix (F : FareySymbol) :
     · exact ⟨i, Or.inr (Or.inl ⟨hi, congrArg _ (Subtype.ext hg)⟩)⟩
     · exact ⟨i, Or.inr (Or.inr ⟨j, l, hne, hi, hj, congrArg _ (Subtype.ext hg)⟩)⟩
 
-/-- Translating `F` by `k ∈ ℤ` multiplies every `sideLiftSL` on the left by `T ^ k`. -/
+/-- Translating {lean}`F` by $`k \in \mathbb{Z}` multiplies every {name}`sideLiftSL` on the left by
+$`T^k`. -/
 theorem sideLiftSL_translate (k : ℤ) (F : FareySymbol) (i : Fin (F.translate k).labels.length) :
     (F.translate k).sideLiftSL i = ModularGroup.T ^ k * F.sideLiftSL (i.cast (by simp)) := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [sideLiftSL_def, ModularGroup.coe_T_zpow, leftEndpoint_translate, rightEndpoint_translate]
   ring
 
-/-- Translating `F` by `k ∈ ℤ` conjugates `evenSideSL` by `T ^ k` in `SL(2, ℤ)`. -/
+/-- Translating {lean}`F` by $`k \in \mathbb{Z}` conjugates {name}`evenSideSL` by $`T^k` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem evenSideSL_translate (k : ℤ) (F : FareySymbol) (i : Fin (F.translate k).labels.length) :
     (F.translate k).evenSideSL i =
       ModularGroup.T ^ k * F.evenSideSL (i.cast (by simp)) * (ModularGroup.T ^ k)⁻¹ := by
   rw [evenSideSL_def, evenSideSL_def, evenSL_eq_conj_S_inv, evenSL_eq_conj_S_inv, ← sideLiftSL_def,
     sideLiftSL_translate, _root_.mul_inv_rev]; simp [sideLiftSL_def, mul_assoc]
-/-- Translating `F` by `k ∈ ℤ` conjugates `oddSideSL` by `T ^ k` in `SL(2, ℤ)`. -/
+/-- Translating {lean}`F` by $`k \in \mathbb{Z}` conjugates {name}`oddSideSL` by $`T^k` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem oddSideSL_translate (k : ℤ) (F : FareySymbol) (i : Fin (F.translate k).labels.length) :
     (F.translate k).oddSideSL i =
       ModularGroup.T ^ k * F.oddSideSL (i.cast (by simp)) * (ModularGroup.T ^ k)⁻¹ := by
   rw [oddSideSL_def, oddSideSL_def, oddSL_eq_conj_R_inv, oddSL_eq_conj_R_inv, ← sideLiftSL_def,
     sideLiftSL_translate, _root_.mul_inv_rev]; simp [sideLiftSL_def, mul_assoc]
-/-- Translating `F` by `k ∈ ℤ` conjugates `freeSideSL` by `T ^ k` in `SL(2, ℤ)`. -/
+/-- Translating {lean}`F` by $`k \in \mathbb{Z}` conjugates {name}`freeSideSL` by $`T^k` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem freeSideSL_translate (k : ℤ) (F : FareySymbol) (i j : Fin (F.translate k).labels.length) :
     (F.translate k).freeSideSL i j =
       ModularGroup.T ^ k * F.freeSideSL (i.cast (by simp)) (j.cast (by simp)) *
@@ -740,7 +801,8 @@ theorem freeSideSL_translate (k : ℤ) (F : FareySymbol) (i j : Fin (F.translate
     freeSL_eq_sideSL_mul_S_inv_mul_inv, ← sideLiftSL_def, ← sideLiftSL_def, sideLiftSL_translate,
     sideLiftSL_translate, _root_.mul_inv_rev]; simp [sideLiftSL_def, mul_assoc]
 
-/-- **Translation covariance**: `(F.translate k).group` is `F.group` conjugated by `T ^ k`. -/
+/-- *Translation covariance*: {lean}`(F.translate k).group` is {lean}`F.group` conjugated by $`T^k`.
+-/
 theorem group_translate (k : ℤ) (F : FareySymbol) : (F.translate k).group =
     F.group.map (MulAut.conj ((ModularGroup.T : PSL(2, ℤ)) ^ k)).toMonoidHom := by
   suffices hle : ∀ (m : ℤ) (G : FareySymbol), (G.translate m).group ≤
@@ -767,26 +829,33 @@ theorem group_translate (k : ℤ) (F : FareySymbol) : (F.translate k).group =
       (by simpa using hi) (by simpa using hj), ?_⟩
     rw [MulEquiv.coe_toMonoidHom, MulAut.conj_apply]; simp [freeSideSL_translate]
 
-/-- Reflecting `F` replaces side `i`'s lift by `conjJ (F.sideLiftSL i.rev) * S⁻¹`. -/
+/-- Reflecting {lean}`F` replaces side {lean}`i`'s lift by
+{lean}`SpecialLinearGroup.conjJ (F.sideLiftSL (i.rev.cast (by simp))) * ModularGroup.S⁻¹`. -/
 theorem sideLiftSL_reflect (F : FareySymbol) (i : Fin F.reflect.labels.length) :
     F.reflect.sideLiftSL i =
       SpecialLinearGroup.conjJ (F.sideLiftSL (i.rev.cast (by simp))) * ModularGroup.S⁻¹ := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [sideLiftSL_def, S_inv_eq_sideSL, F.leftEndpoint_reflect i, F.rightEndpoint_reflect i]
 
-/-- Reflecting `F` sends `evenSideSL i` to `-conjJ (F.evenSideSL i.rev)` in `SL(2, ℤ)`. -/
+/-- Reflecting {lean}`F` sends {forward_lean}`evenSideSL i` to
+{lean}`-SpecialLinearGroup.conjJ (F.evenSideSL (i.rev.cast (by simp)))` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem evenSideSL_reflect (F : FareySymbol) (i : Fin F.reflect.labels.length) :
     F.reflect.evenSideSL i = -SpecialLinearGroup.conjJ (F.evenSideSL (i.rev.cast (by simp))) := by
   rw [evenSideSL_def, evenSideSL_def, evenSL_eq_conj_S_inv, evenSL_eq_conj_S_inv, ← sideLiftSL_def,
     ← sideLiftSL_def, sideLiftSL_reflect]; simp [_root_.mul_inv_rev, mul_assoc]
-/-- Reflecting `F` sends `oddSideSL i` to `(conjJ (F.oddSideSL i.rev))⁻¹` in `SL(2, ℤ)`. -/
+/-- Reflecting {lean}`F` sends {forward_lean}`oddSideSL i` to
+{lean}`(SpecialLinearGroup.conjJ (F.oddSideSL (i.rev.cast (by simp))))⁻¹` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem oddSideSL_reflect (F : FareySymbol) (i : Fin F.reflect.labels.length) :
     F.reflect.oddSideSL i = SpecialLinearGroup.conjJ (F.oddSideSL (i.rev.cast (by simp)))⁻¹ := by
   rw [oddSideSL_def, oddSideSL_def, oddSL_eq_conj_R_inv, oddSL_eq_conj_R_inv, ← sideLiftSL_def,
     ← sideLiftSL_def, sideLiftSL_reflect]
   simp only [_root_.mul_inv_rev, inv_inv, SpecialLinearGroup.conjJ_mul,
     SpecialLinearGroup.conjJ_inv, ← TauCeti.ModularGroup.S_inv_mul_R_inv_mul_S, mul_assoc]
-/-- Reflecting `F` sends `freeSideSL i j` to `-conjJ (F.freeSideSL i.rev j.rev)` in `SL(2, ℤ)`. -/
+/-- Reflecting {lean}`F` sends {forward_lean}`freeSideSL i j` to
+{lean}`-SpecialLinearGroup.conjJ (F.freeSideSL (i.rev.cast (by simp)) (j.rev.cast (by simp)))` in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem freeSideSL_reflect (F : FareySymbol) (i j : Fin F.reflect.labels.length) :
     F.reflect.freeSideSL i j =
       -SpecialLinearGroup.conjJ (F.freeSideSL (i.rev.cast (by simp)) (j.rev.cast (by simp))) := by
@@ -794,7 +863,9 @@ theorem freeSideSL_reflect (F : FareySymbol) (i j : Fin F.reflect.labels.length)
     freeSL_eq_sideSL_mul_S_inv_mul_inv, ← sideLiftSL_def, ← sideLiftSL_def, ← sideLiftSL_def,
     ← sideLiftSL_def, sideLiftSL_reflect, sideLiftSL_reflect]; simp [_root_.mul_inv_rev, mul_assoc]
 
-/-- **Reflection covariance**: reflecting `F` maps `F.group` by `conjJ` descended to `PSL(2, ℤ)`. -/
+/-- *Reflection covariance*: reflecting {lean}`F` maps {lean}`F.group` by
+{name (full := Matrix.SpecialLinearGroup.conjJ)}`conjJ` descended to
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 theorem group_reflect (F : FareySymbol) :
     F.reflect.group = F.group.map (QuotientGroup.congr _ _ SpecialLinearGroup.conjJMulAut
       (Subgroup.characteristic_iff_map_eq.1 inferInstance _)).toMonoidHom := by
@@ -823,8 +894,8 @@ theorem group_reflect (F : FareySymbol) :
 
 /-! ### Concrete subgroup identifications -/
 
-/-- If `-1 ∈ K` and `F.orderedGeneratorSet` maps into `K / {±1}`, the `SL(2, ℤ)` preimage of
-`F.group` is contained in `K`. -/
+/-- If $`-1 \in K` and {lean}`F.orderedGeneratorSet` maps into $`K / \{\pm 1\}`, the
+$`\operatorname{SL}(2, \mathbb{Z})` preimage of {lean}`F.group` is contained in {lean}`K`. -/
 theorem comap_group_le {F : FareySymbol} {K : Subgroup SL(2, ℤ)}
     (hneg : (-1 : SL(2, ℤ)) ∈ K) (hgen : F.orderedGeneratorSet ⊆
       (K.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) : Set PSL(2, ℤ))) :
@@ -841,17 +912,18 @@ private theorem neg_one_mem_comap_group (F : FareySymbol) :
     (-1 : SL(2, ℤ)) ∈ F.group.comap (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) := by
   simp [Subgroup.mem_comap, QuotientGroup.mk'_apply, one_mem]
 
-/-- The even generator on side `0` of `levelOne` (`(-1 / 0, 0 / 1)`) is `S⁻¹`. -/
+/-- The even generator on side $`0` of {name}`levelOne` ($`(-1 / 0, 0 / 1)`) is $`S^{-1}`. -/
 theorem evenSideSL_levelOne_zero : levelOne.evenSideSL ⟨0, by simp⟩ = ModularGroup.S⁻¹ := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [evenSideSL_def, evenGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def,
       ModularGroup.coe_S]
-/-- The odd generator on side `1` of `levelOne` (`(0 / 1, 1 / 0)`) is `-U`. -/
+/-- The odd generator on side $`1` of {name}`levelOne` ($`(0 / 1, 1 / 0)`) is $`-U`. -/
 theorem oddSideSL_levelOne_one : levelOne.oddSideSL ⟨1, by simp⟩ = -TauCeti.ModularGroup.U := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [oddSideSL_def, oddGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def]
 
-/-- The level-one Farey symbol generates the full modular group `PSL(2, ℤ)`. -/
+/-- The level-one Farey symbol generates the full modular group
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp] theorem group_levelOne : levelOne.group = ⊤ := by
   rw [eq_top_iff, ← TauCeti.ModularGroup.closure_coe_S_coe_T, Subgroup.closure_le]
   have hS : (ModularGroup.S : PSL(2, ℤ)) ∈ levelOne.group := by
@@ -868,19 +940,21 @@ theorem oddSideSL_levelOne_one : levelOne.oddSideSL ⟨1, by simp⟩ = -TauCeti.
   rw [← inv_inv (ModularGroup.T : PSL(2, ℤ)), hTinv]
   exact inv_mem (mul_mem (inv_mem hS) hU)
 
-/-- The free generator pairing sides `0` and `2` of `gamma0Two` is `-T`. -/
+/-- The free generator pairing sides $`0` and $`2` of {name}`gamma0Two` is $`-T`. -/
 theorem freeSideSL_gamma0Two :
     gamma0Two.freeSideSL ⟨0, by simp⟩ ⟨2, by simp⟩ = -ModularGroup.T := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [freeSideSL_def, freeGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def,
       ModularGroup.coe_T]
-/-- The even generator on side `1` (`(0 / 1, 1 / 1)`) of `gamma0Two` is `!![-1, 1; -2, 1]`. -/
+/-- The even generator on side $`1` ($`(0 / 1, 1 / 1)`) of {name}`gamma0Two` is
+{lean}`!![-1, 1; -2, 1]`. -/
 theorem coe_evenSideSL_gamma0Two :
     (gamma0Two.evenSideSL ⟨1, by simp⟩ : Matrix (Fin 2) (Fin 2) ℤ) = !![-1, 1; -2, 1] := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [evenSideSL_def, evenGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def]
 
-/-- The preimage of `gamma0Two.group` in `SL(2, ℤ)` is `CongruenceSubgroup.Gamma0 2`. -/
+/-- The preimage of {lean}`gamma0Two.group` in $`\operatorname{SL}(2, \mathbb{Z})` is
+{lean}`CongruenceSubgroup.Gamma0 2`. -/
 theorem comap_group_gamma0Two :
     gamma0Two.group.comap (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) =
       CongruenceSubgroup.Gamma0 2 := by
@@ -917,28 +991,29 @@ theorem comap_group_gamma0Two :
       first | exact e (by decide) (mul_mem hneg1 ha) | exact e (by decide) (one_mem H) |
         exact e (by decide) (mul_mem (inv_mem ha) (inv_mem hb))⟩
 
-/-- The index of `gamma0Two.group` in `PSL(2, ℤ)` is `3`. -/
+/-- The index of {lean}`gamma0Two.group` in $`\operatorname{PSL}(2, \mathbb{Z})` is $`3`. -/
 @[simp] theorem index_group_gamma0Two : gamma0Two.group.index = 3 := by
   rw [← Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective _),
     comap_group_gamma0Two]
   exact CongruenceSubgroup.Gamma0_prime_index 2 Nat.prime_two
 
-/-- The outer free generator pairing sides `0` and `3` of `gammaTwo` is `-T²`. -/
+/-- The outer free generator pairing sides $`0` and $`3` of {name}`gammaTwo` is $`-T^2`. -/
 theorem freeSideSL_gammaTwo_outer :
     gammaTwo.freeSideSL ⟨0, by simp⟩ ⟨3, by simp⟩ = -(ModularGroup.T ^ 2) := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [freeSideSL_def, freeGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def,
       ModularGroup.coe_T, sq]
-/-- The inner free generator pairing sides `1` and `2` of `gammaTwo` is `-!![3, -2; 2, -1]`. -/
+/-- The inner free generator pairing sides $`1` and $`2` of {name}`gammaTwo` is
+{lean}`-!![3, -2; 2, -1]`. -/
 theorem coe_freeSideSL_gammaTwo_inner :
     (gammaTwo.freeSideSL ⟨1, by simp⟩ ⟨2, by simp⟩ : Matrix (Fin 2) (Fin 2) ℤ) =
       -!![3, -2; 2, -1] := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [freeSideSL_def, freeGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def]
 
-/-- If `K` contains `-1` and the two free generators of `gammaTwo`, `-T²` (sides `0` and `3`) and
-`-!![3, -2; 2, -1]` (sides `1` and `2`), then the `SL(2, ℤ)` preimage of `gammaTwo.group` is
-contained in `K`. -/
+/-- If {lean}`K` contains $`-1` and the two free generators of {name}`gammaTwo`, $`-T^2` (sides $`0`
+and $`3`) and {lean}`-!![3, -2; 2, -1]` (sides $`1` and $`2`), then the
+$`\operatorname{SL}(2, \mathbb{Z})` preimage of {lean}`gammaTwo.group` is contained in {lean}`K`. -/
 theorem comap_group_gammaTwo_le {K : Subgroup SL(2, ℤ)} (hneg : (-1 : SL(2, ℤ)) ∈ K)
     (ha : -(ModularGroup.T ^ 2) ∈ K) (hb : gammaTwo.freeSideSL ⟨1, by simp⟩ ⟨2, by simp⟩ ∈ K) :
     gammaTwo.group.comap (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ≤ K := by
@@ -958,7 +1033,8 @@ theorem comap_group_gammaTwo_le {K : Subgroup SL(2, ℤ)} (hneg : (-1 : SL(2, �
           rw [freeSideSL_gammaTwo_outer, QuotientGroup.mk'_apply]⟩
       | exact ⟨_, hb, QuotientGroup.mk'_apply _ _⟩
 
-/-- The preimage of `gammaTwo.group` in `SL(2, ℤ)` is `CongruenceSubgroup.Gamma 2`. -/
+/-- The preimage of {lean}`gammaTwo.group` in $`\operatorname{SL}(2, \mathbb{Z})` is
+{lean}`CongruenceSubgroup.Gamma 2`. -/
 theorem comap_group_gammaTwo :
     gammaTwo.group.comap (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) =
       CongruenceSubgroup.Gamma 2 := by
@@ -989,18 +1065,20 @@ theorem comap_group_gammaTwo :
         exact e (by decide) (mul_mem (mul_mem hneg1 (inv_mem ha)) hb) |
         exact e (by decide) (mul_mem hneg1 (inv_mem ha))⟩
 
-/-- The even generator on side `0` (`(-1 / 0, 0 / 1)`) of `indexSeven43` is `S⁻¹`. -/
+/-- The even generator on side $`0` ($`(-1 / 0, 0 / 1)`) of {name}`indexSeven43` is $`S^{-1}`. -/
 theorem evenSideSL_indexSeven43 : indexSeven43.evenSideSL ⟨0, by simp⟩ = ModularGroup.S⁻¹ := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [evenSideSL_def, evenGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def,
       ModularGroup.coe_S]
-/-- The free generator pairing sides `1` and `3` of `indexSeven43` is `-!![3, -1; 1, 0]`. -/
+/-- The free generator pairing sides $`1` and $`3` of {name}`indexSeven43` is
+{lean}`-!![3, -1; 1, 0]`. -/
 theorem coe_freeSideSL_indexSeven43 :
     (indexSeven43.freeSideSL ⟨1, by simp⟩ ⟨3, by simp⟩ : Matrix (Fin 2) (Fin 2) ℤ) =
       -!![3, -1; 1, 0] := by
   ext p q; fin_cases p <;> fin_cases q <;>
     simp [freeSideSL_def, freeGenerator_def, leftEndpoint_def, rightEndpoint_def, endpoints_def]
-/-- The odd generator on side `2` (`(1 / 1, 2 / 1)`) of `indexSeven43` is `!![-4, 7; -3, 5]`. -/
+/-- The odd generator on side $`2` ($`(1 / 1, 2 / 1)`) of {name}`indexSeven43` is
+{lean}`!![-4, 7; -3, 5]`. -/
 theorem coe_oddSideSL_indexSeven43 :
     (indexSeven43.oddSideSL ⟨2, by simp⟩ : Matrix (Fin 2) (Fin 2) ℤ) = !![-4, 7; -3, 5] := by
   ext p q; fin_cases p <;> fin_cases q <;>

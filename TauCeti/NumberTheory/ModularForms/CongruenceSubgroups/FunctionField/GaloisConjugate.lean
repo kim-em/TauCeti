@@ -19,73 +19,85 @@ import TauCeti.NumberTheory.ModularForms.CuspComplementDescent
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Galois conjugates of modular forms of level `N`
+# Galois conjugates of modular forms of level $`N`
 
-Let `σ` be an automorphism of `ℂ`; it need not be continuous. For a modular form
-`f = ∑ aₙ qⁿ` of weight `k` on `Γ(N)`, expanded at `∞` in `q = exp (2 π i τ / N)`, there is a
-modular form of weight `k` on `Γ(N)` with expansion `∑ σ(aₙ) qⁿ`
-(`ModularForm.exists_qExpansion_eq_map`); if `f` is a cusp form, so is this conjugate
-(`CuspForm.exists_qExpansion_eq_map`), and the same holds for weak forms, which may have poles at
-the cusps (`TauCeti.IsWeakForm.exists_laurentQExpansion_eq_mapRingHom`). As `σ` is not continuous,
-the conjugate is not computed from the values of `f`. It is obtained from the action of `σ` on
-the field `ℂ(X(M))` of modular functions of level `M` through their Fourier coefficients
-(`TauCeti.modularFunctionCoeffAction`), which preserves the functions without poles on `ℍ`
-(`TauCeti.forall_ne_infty_modularFunctionCoeffAction_iff`).
+Let $`\sigma` be an automorphism of $`\mathbb{C}`; it need not be continuous. For a modular form
+$`f = \sum a_n q^n` of weight $`k` on $`\Gamma(N)`, expanded at $`\infty` in
+$`q = \exp(2 \pi i \tau / N)`, there is a modular form of weight $`k` on $`\Gamma(N)` with expansion
+$`\sum \sigma(a_n) q^n` ({forward}`ModularForm.exists_qExpansion_eq_map`); if $`f` is a cusp form,
+so is this conjugate ({forward}`CuspForm.exists_qExpansion_eq_map`), and the same holds for weak
+forms, which may have poles at the cusps
+({forward}`TauCeti.IsWeakForm.exists_laurentQExpansion_eq_mapRingHom`). As $`\sigma` is not
+continuous, the conjugate is not computed from the values of $`f`. It is obtained from the action of
+$`\sigma` on the field $`\mathbb{C}(X(M))` of modular functions of level $`M` through their Fourier
+coefficients ({name}`TauCeti.modularFunctionCoeffAction`), which preserves the functions without
+poles on $`\mathbb{H}` ({name}`TauCeti.forall_ne_infty_modularFunctionCoeffAction_iff`).
 
-**Construction.** Put `M = 12 N`. The quotient `u = f / η^{2k}` has weight zero and is invariant
-under `Γ(M)`, on which `η^{2k}` is invariant in weight `k`; since `η` has no zeros on `ℍ`, `u` is
-an element of `ℂ(X(M))` without poles on `ℍ`, and so is its conjugate `u^σ`. The conjugate of
-`f` is `c η^{2k} u^σ`, holomorphic on `ℍ`. The constant `c` corrects the expansion of `η^{2k}`,
-which `σ` multiplies by a twelfth root of unity: its twelfth power is the expansion of `Δ^k`,
-whose coefficients are integers.
+*Construction.* Put $`M = 12 N`. The quotient $`u = f / \eta^{2k}` has weight zero and is invariant
+under $`\Gamma(M)`, on which $`\eta^{2k}` is invariant in weight $`k`; since $`\eta` has no zeros on
+$`\mathbb{H}`, $`u` is an element of $`\mathbb{C}(X(M))` without poles on $`\mathbb{H}`, and so is
+its conjugate $`u^{\sigma}`. The conjugate of $`f` is $`c \eta^{2k} u^{\sigma}`, holomorphic on
+$`\mathbb{H}`. The constant $`c` corrects the expansion of $`\eta^{2k}`, which $`\sigma` multiplies
+by a twelfth root of unity: its twelfth power is the expansion of $`\Delta^k`, whose coefficients
+are integers.
 
-**Modularity.** Let `σ (ζ_M) = ζ_M ^ d` and, for `γ ∈ SL(2, ℤ)`, let
-`γ' ≡ diag(1, d) γ diag(1, d)⁻¹` modulo `M`. The coefficient action is twisted by `diag(1, d)`
-under fractional linear maps (`TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`),
-so the translate by `γ` of the conjugate of `f` is the conjugate of `f ∣[k] γ'`: the multiplier
-`σ(ε(γ')^{2k})` that `σ` puts on `u` is the multiplier `ε(γ)^{2k}` of `η^{2k}`
-(`TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`). For `γ ∈ Γ(N)` also `γ' ∈ Γ(N)`,
-so the conjugate is invariant under `Γ(N)`; and its expansion at every cusp is the conjugate of an
-expansion of `f` at another cusp, so it is bounded, or vanishes, at every cusp when `f` is. As
-`f ∣[k] γ'` only depends on `γ'` modulo `N`, the translate laws are stated with `d` and the relation
-between `γ` and `γ'` taken modulo `N`.
+*Modularity.* Let $`\sigma (\zeta_M) = \zeta_M^d` and, for
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, let
+$`\gamma' \equiv \operatorname{diag}(1, d) \gamma \operatorname{diag}(1, d)^{-1}` modulo $`M`. The
+coefficient action is twisted by $`\operatorname{diag}(1, d)` under fractional linear maps
+({name}`TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`), so the translate by
+$`\gamma` of the conjugate of $`f` is the conjugate of $`f \mid[k] \gamma'`: the multiplier
+$`\sigma(\varepsilon(\gamma')^{2k})` that $`\sigma` puts on $`u` is the multiplier
+$`\varepsilon(\gamma)^{2k}` of $`\eta^{2k}`
+({name}`TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`). For $`\gamma \in \Gamma(N)`
+also $`\gamma' \in \Gamma(N)`, so the conjugate is invariant under $`\Gamma(N)`; and its expansion
+at every cusp is the conjugate of an expansion of $`f` at another cusp, so it is bounded, or
+vanishes, at every cusp when $`f` is. As $`f \mid[k] \gamma'` only depends on $`\gamma'` modulo
+$`N`, the translate laws are stated with $`d` and the relation between $`\gamma` and $`\gamma'`
+taken modulo $`N`.
 
-**Level `Γ₁(N)`.** For `γ ∈ Γ₀(N)` the partner `γ'` modulo `N` lies in `Γ₀(N)` and has the same
-lower right entry modulo `N`. So the conjugate of a cusp form on `Γ₁(N)`, built on `Γ(N)`, is
-again invariant under `Γ₁(N)`, and conjugation commutes with every diamond operator
-(`CuspForm.exists_qExpansion_diamondOpCusp_eq_map`), in the variable `q = exp (2 π i τ)`.
+*Level $`\Gamma_1(N)`.* For $`\gamma \in \Gamma_0(N)` the partner $`\gamma'` modulo $`N` lies in
+$`\Gamma_0(N)` and has the same lower right entry modulo $`N`. So the conjugate of a cusp form on
+$`\Gamma_1(N)`, built on $`\Gamma(N)`, is again invariant under $`\Gamma_1(N)`, and conjugation
+commutes with every diamond operator ({forward}`CuspForm.exists_qExpansion_diamondOpCusp_eq_map`),
+in the variable $`q = \exp(2 \pi i \tau)`.
 
 ## Main results
 
-* `TauCeti.IsWeakForm.exists_laurentQExpansion_eq_mapRingHom`: the conjugate of a weak form on
-  `Γ(N)`.
-* `ModularForm.exists_qExpansion_eq_map`: the conjugate of a modular form on `Γ(N)`.
-* `CuspForm.exists_qExpansion_eq_map`: the conjugate of a cusp form on `Γ(N)`.
-* `TauCeti.IsWeakForm.exists_laurentQExpansion_slash_eq_mapRingHom`,
-  `ModularForm.exists_qExpansion_slash_eq_map`, `CuspForm.exists_qExpansion_slash_eq_map`: the
-  translates of these conjugates, with the explicit relation between `γ` and `γ'` modulo `N` and
-  the exponent `d` with `σ (ζ_N) = ζ_N ^ d`.
-* `CuspForm.exists_qExpansion_diamondOpCusp_eq_map`: the conjugate of a cusp form on `Γ₁(N)`,
-  with the expansions at `∞` of all its diamond translates.
-* `ModularForm.qExpansion_slash_coeff_mem`, `ModularForm.isAlgebraic_qExpansion_slash_coeff`: a
-  subfield of `ℂ` containing `ζ_N` and the coefficients at `∞` of a form on a group containing
-  `Γ(N)` contains its coefficients at every cusp; in particular, algebraicity at `∞` propagates
-  to every cusp.
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansion_eq_map`: the conjugate of a cusp form of
-  nebentypus `χ` has nebentypus `σ ∘ χ`.
+* {forward}`TauCeti.IsWeakForm.exists_laurentQExpansion_eq_mapRingHom`: the conjugate of a weak form
+  on $`\Gamma(N)`.
+* {forward}`ModularForm.exists_qExpansion_eq_map`: the conjugate of a modular form on $`\Gamma(N)`.
+* {forward}`CuspForm.exists_qExpansion_eq_map`: the conjugate of a cusp form on $`\Gamma(N)`.
+* {forward}`TauCeti.IsWeakForm.exists_laurentQExpansion_slash_eq_mapRingHom`,
+  {forward}`ModularForm.exists_qExpansion_slash_eq_map`,
+  {forward}`CuspForm.exists_qExpansion_slash_eq_map`: the translates of these conjugates, with the
+  explicit relation between $`\gamma` and $`\gamma'` modulo $`N` and the exponent $`d` with
+  $`\sigma (\zeta_N) = \zeta_N^d`.
+* {forward}`CuspForm.exists_qExpansion_diamondOpCusp_eq_map`: the conjugate of a cusp form on
+  $`\Gamma_1(N)`, with the expansions at $`\infty` of all its diamond translates.
+* {forward}`ModularForm.qExpansion_slash_coeff_mem`,
+  {forward}`ModularForm.isAlgebraic_qExpansion_slash_coeff`: a subfield of $`\mathbb{C}` containing
+  $`\zeta_N` and the coefficients at $`\infty` of a form on a group containing $`\Gamma(N)` contains
+  its coefficients at every cusp; in particular, algebraicity at $`\infty` propagates to every cusp.
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_eq_map`: the conjugate of a cusp form of
+  nebentypus $`\chi` has nebentypus $`\sigma \circ \chi`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
-  University Press, 1971, §§6.1–6.2, for the action of `Aut(ℂ)` on modular functions of level
-  `N` through their Fourier coefficients, which this file extends to forms of weight `k`.
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
+  University Press, 1971, §§6.1–6.2, for the action of $`\operatorname{Aut}(\mathbb{C})` on modular
+  functions of level $`N` through their Fourier coefficients, which this file extends to forms of
+  weight $`k`.
 
-The construction of the conjugates on `Γ(N)`, with their translate laws and supporting results,
-is that of David Roe's (roed-math) Tau Ceti contribution
-[#46675](https://github.com/TauCetiProject/TauCeti/pull/46675); the transfer to `Γ₁(N)` and the
-diamond operators is new here.
+The construction of the conjugates on $`\Gamma(N)`, with their translate laws and supporting
+results, is that of David Roe's (roed-math) Tau Ceti contribution
+[#46675](https://github.com/TauCetiProject/TauCeti/pull/46675); the transfer to $`\Gamma_1(N)` and
+the diamond operators is new here.
 -/
 
 public noncomputable section
@@ -98,7 +110,7 @@ namespace TauCeti
 
 variable {N : ℕ} {k : ℤ} {f : ℍ → ℂ}
 
-/-- `f / η ^ (2 k)` is holomorphic when `f` is. -/
+/-- $`f / \eta^{2 k}` is holomorphic when {lean}`f` is. -/
 private theorem mdifferentiable_div_eta_zpow (hf : MDiff f) :
     MDiff fun τ : ℍ ↦ f τ / η τ ^ (2 * k) := by
   have h := hf.mul (ModularForm.mdifferentiable_eta_zpow (-(2 * k)))
@@ -106,8 +118,8 @@ private theorem mdifferentiable_div_eta_zpow (hf : MDiff f) :
   funext τ
   rw [Pi.mul_apply, zpow_neg, div_eq_mul_inv]
 
-/-- For a weak form `f` of weight `k` on `Γ(N)`, the translates of `f / η ^ (2 k)` grow at most
-exponentially at `i∞`. -/
+/-- For a weak form {lean}`f` of weight {lean}`k` on $`\Gamma(N)`, the translates of
+$`f / \eta^{2 k}` grow at most exponentially at $`i\infty`. -/
 private theorem exists_isBigO_div_eta_zpow_smul (hf : IsWeakForm (Gamma N) k f) (γ : SL(2, ℤ)) :
     ∃ c : ℝ, (fun τ : ℍ ↦ f (γ • τ) / η (γ • τ : ℍ) ^ (2 * k)) =O[atImInfty]
       fun τ ↦ Real.exp (c * τ.im) := by
@@ -122,10 +134,10 @@ private theorem exists_isBigO_div_eta_zpow_smul (hf : IsWeakForm (Gamma N) k f) 
 variable [NeZero N]
 
 variable (k) in
-/-- **The modular function `f / η ^ (2 k)` of level `12 N`.** For a weak form `f` of weight `k`
-on `Γ(N)`, the quotient `f / η ^ (2 k)` has weight zero and is invariant under `Γ(12 N)`, since
-`η ^ (2 k)` is invariant there in weight `k`; it is holomorphic on the upper half-plane and of
-exponential growth at every cusp. -/
+/-- *The modular function $`f / \eta^{2 k}` of level $`12 N`.* For a weak form {lean}`f` of weight
+{lean}`k` on $`\Gamma(N)`, the quotient $`f / \eta^{2 k}` has weight zero and is invariant under
+$`\Gamma(12 N)`, since $`\eta^{2 k}` is invariant there in weight {lean}`k`; it is holomorphic on
+the upper half-plane and of exponential growth at every cusp. -/
 private def divEtaZPow (hf : IsWeakForm (Gamma N) k f) :
     MeromorphicFunction ((Gamma (12 * N)).map sl2zToPSL2R).CompactifiedQuotient :=
   (Gamma (12 * N)).meromorphicFunctionOfInvariant (fun τ ↦ f τ / η τ ^ (2 * k))
@@ -141,8 +153,9 @@ private theorem divEtaZPow_ofQuotient_mk (hf : IsWeakForm (Gamma N) k f) (τ : �
     divEtaZPow k hf (ofQuotient (Quotient.mk _ τ)) = ((f τ / η τ ^ (2 * k) : ℂ) : OnePoint ℂ) :=
   Subgroup.meromorphicFunctionOfInvariant_ofQuotient_mk _ _ _ _ τ
 
-/-- **Fractional linear maps on `f / η ^ (2 k)`.** Composing `f / η ^ (2 k)` with `γ ∈ SL(2, ℤ)`
-gives `ε(γ) ^ (-2 k)` times the quotient `(f ∣[k] γ) / η ^ (2 k)`. -/
+/-- *Fractional linear maps on $`f / \eta^{2 k}`.* Composing $`f / \eta^{2 k}` with
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` gives $`\varepsilon(\gamma)^{-2 k}` times the
+quotient $`(f \mid[k] \gamma) / \eta^{2 k}`. -/
 private theorem unop_modularFunctionAction_divEtaZPow (hf : IsWeakForm (Gamma N) k f)
     (γ : SL(2, ℤ)) :
     unop (modularFunctionAction (12 * N) γ) (divEtaZPow k hf) =
@@ -153,7 +166,7 @@ private theorem unop_modularFunctionAction_divEtaZPow (hf : IsWeakForm (Gamma N)
       MeromorphicFunction.mul_apply_of_eq_coe (by rw [MeromorphicFunction.coe_algebraMap])
         (divEtaZPow_ofQuotient_mk _ τ), ModularForm.div_eta_smul_zpow_two_mul]
 
-/-- The conjugate `(f / η ^ (2 k))^σ` has no pole on the upper half-plane. -/
+/-- The conjugate $`(f / \eta^{2 k})^{\sigma}` has no pole on the upper half-plane. -/
 private theorem coeffAction_divEtaZPow_ne_infty (σ : ℂ ≃+* ℂ) (hf : IsWeakForm (Gamma N) k f)
     (τ : ℍ) :
     modularFunctionCoeffAction (12 * N) σ (divEtaZPow k hf) (ofQuotient (Quotient.mk _ τ)) ≠ ∞ :=
@@ -161,8 +174,8 @@ private theorem coeffAction_divEtaZPow_ne_infty (σ : ℂ ≃+* ℂ) (hf : IsWea
     (fun τ ↦ by rw [divEtaZPow_ofQuotient_mk]; exact OnePoint.coe_ne_infty _) τ
 
 variable (k) in
-/-- The function `η ^ (2 k) (f / η ^ (2 k))^σ` on the upper half-plane, which is the conjugate of
-`f` up to a twelfth root of unity. -/
+/-- The function $`\eta^{2 k} (f / \eta^{2 k})^{\sigma}` on the upper half-plane, which is the
+conjugate of {lean}`f` up to a twelfth root of unity. -/
 private def conjAux (σ : ℂ ≃+* ℂ) (hf : IsWeakForm (Gamma N) k f) (τ : ℍ) : ℂ :=
   η τ ^ (2 * k) * (modularFunctionCoeffAction (12 * N) σ (divEtaZPow k hf)).finitePart
     (ofQuotient (Quotient.mk _ τ))
@@ -180,10 +193,11 @@ private theorem mdifferentiable_conjAux (σ : ℂ ≃+* ℂ) (hf : IsWeakForm (G
       (coeffAction_divEtaZPow_ne_infty σ hf τ)).comp τ
         ((mdifferentiable_ofQuotient _).comp τ (Subgroup.mdifferentiable_quotientMk _ τ))
 
-/-- **The translates of the conjugate.** Let `σ (ζ_{12N}) = ζ_{12N} ^ d` and let
-`γ' diag(1, d) = diag(1, d) γ` modulo `12 N`. Then the translate by `γ` of the conjugate of `f` is
-the conjugate of the translate `f ∣[k] γ'`: the twist `σ (ε(γ') ^ (2 k))` that `σ` puts on the
-transformation of `f / η ^ (2 k)` is the factor `ε(γ) ^ (2 k)` of `η ^ (2 k)`. -/
+/-- *The translates of the conjugate.* Let $`\sigma (\zeta_{12N}) = \zeta_{12N}^d` and let
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo $`12 N`. Then the
+translate by {lean}`γ` of the conjugate of {lean}`f` is the conjugate of the translate
+$`f \mid[k] \gamma'`: the twist $`\sigma (\varepsilon(\gamma')^{2 k})` that {name}`σ` puts on the
+transformation of $`f / \eta^{2 k}` is the factor $`\varepsilon(\gamma)^{2 k}` of $`\eta^{2 k}`. -/
 private theorem conjAux_slash {σ : ℂ ≃+* ℂ} {d : (ZMod (12 * N))ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod (12 * N))) = ZMod.stdAddChar (d : ZMod (12 * N)))
     (hf : IsWeakForm (Gamma N) k f) {γ γ' : SL(2, ℤ)}
@@ -219,10 +233,11 @@ private theorem conjAux_slash {σ : ℂ ≃+* ℂ} {d : (ZMod (12 * N))ˣ}
     hε, ModularGroup.denom_apply, zpow_neg]
   field_simp
 
-/-! ### Laurent expansions at `∞` -/
+/-! ### Laurent expansions at $`\infty` -/
 
 omit [NeZero N] in
-/-- `24 ∣ 2 k · 12 N`, so `η ^ (2 k)` has period `12 N` (`ModularForm.periodic_eta_zpow`). -/
+/-- $`24 \mid 2 k \cdot 12 N`, so $`\eta^{2 k}` has period $`12 N`
+({name}`ModularForm.periodic_eta_zpow`). -/
 private theorem dvd_two_mul_twelve_mul : (24 : ℤ) ∣ 2 * k * ((12 * N : ℕ) : ℤ) :=
   ⟨k * N, by push_cast; ring⟩
 
@@ -247,7 +262,8 @@ private theorem finitePart_divEtaZPow (hf : IsWeakForm (Gamma N) k f) (τ : ℍ)
     (divEtaZPow k hf).finitePart (ofQuotient (Quotient.mk _ τ)) = f τ / η τ ^ (2 * k) :=
   MeromorphicFunction.finitePart_of_eq_coe (divEtaZPow_ofQuotient_mk hf τ)
 
-/-- A weak form on `Γ(N)` is the product of `η ^ (2 k)` and the pullback of `f / η ^ (2 k)`. -/
+/-- A weak form on $`\Gamma(N)` is the product of $`\eta^{2 k}` and the pullback of
+$`f / \eta^{2 k}`. -/
 private theorem eq_eta_zpow_mul_finitePart (hf : IsWeakForm (Gamma N) k f) :
     f = (fun τ : ℍ ↦ η τ ^ (2 * k)) *
       fun τ ↦ (divEtaZPow k hf).finitePart (ofQuotient (Quotient.mk _ τ)) := by
@@ -255,8 +271,8 @@ private theorem eq_eta_zpow_mul_finitePart (hf : IsWeakForm (Gamma N) k f) :
   rw [Pi.mul_apply, finitePart_divEtaZPow,
     mul_div_cancel₀ _ (zpow_ne_zero _ (_root_.ModularForm.eta_ne_zero τ.im_pos))]
 
-/-- The Laurent expansion at period `12 N` of a weak form on `Γ(N)` factors through
-`f = η ^ (2 k) (f / η ^ (2 k))`. -/
+/-- The Laurent expansion at period $`12 N` of a weak form on $`\Gamma(N)` factors through
+$`f = \eta^{2 k} (f / \eta^{2 k})`. -/
 private theorem laurentQExpansion_eq_mul (hf : IsWeakForm (Gamma N) k f) :
     TauCeti.UpperHalfPlane.laurentQExpansion ((12 * N : ℕ) : ℝ) f =
       TauCeti.UpperHalfPlane.laurentQExpansion ((12 * N : ℕ) : ℝ) (fun τ : ℍ ↦ η τ ^ (2 * k)) *
@@ -289,9 +305,9 @@ private theorem periodic_conjAux (σ : ℂ ≃+* ℂ) (hf : IsWeakForm (Gamma N)
   conjAux_def σ hf ▸
     (ModularForm.periodic_eta_zpow dvd_two_mul_twelve_mul).mul (periodic_finitePart_ofQuotient _)
 
-/-- **The conjugate of the expansion of `η ^ (2 k)`.** Applying `σ` to the coefficients of the
-expansion of `η ^ (2 k)` at period `12 N` multiplies it by a constant: the twelfth power
-of that expansion is the expansion of `Δ ^ k`, which has integer coefficients, so the ratio is a
+/-- *The conjugate of the expansion of $`\eta^{2 k}`.* Applying {name}`σ` to the coefficients of the
+expansion of $`\eta^{2 k}` at period $`12 N` multiplies it by a constant: the twelfth power
+of that expansion is the expansion of $`\Delta^k`, which has integer coefficients, so the ratio is a
 twelfth root of unity. -/
 private theorem exists_mapRingHom_laurentQExpansion_eta_zpow (σ : ℂ →+* ℂ) :
     ∃ c : ℂ, HahnSeries.mapRingHom σ
@@ -356,19 +372,19 @@ private theorem conjAux_congr (σ : ℂ ≃+* ℂ) {f₁ f₂ : ℍ → ℂ} (hf
   rfl
 
 omit [NeZero N] in
-/-- A weak form on `Γ(N)` has period `12 N`. -/
+/-- A weak form on $`\Gamma(N)` has period $`12 N`. -/
 private theorem IsWeakForm.periodic_twelve_mul (hf : IsWeakForm (Gamma N) k f) :
     Function.Periodic (f ∘ ofComplex) ((12 * N : ℕ) : ℝ) := by
   simpa [mul_comm] using hf.periodic_level.nat_mul 12
 
-/-- The cusp function of a weak form on `Γ(N)` at period `12 N` is meromorphic at `0`. -/
+/-- The cusp function of a weak form on $`\Gamma(N)` at period $`12 N` is meromorphic at $`0`. -/
 private theorem IsWeakForm.meromorphicAt_twelve_mul (hf : IsWeakForm (Gamma N) k f) :
     _root_.MeromorphicAt (cuspFunction ((12 * N : ℕ) : ℝ) f) 0 := by
   simpa using TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_pnat_mul
     (Nat.cast_pos.2 (NeZero.pos N)) hf.periodic_level hf.meromorphicAt_cuspFunction_level 12
 
-/-- The Laurent expansion at period `12 N` of a weak form on `Γ(N)` is its expansion at period
-`N` in the variable `q ^ 12`. -/
+/-- The Laurent expansion at period $`12 N` of a weak form on $`\Gamma(N)` is its expansion at
+period {lean}`N` in the variable $`q^{12}`. -/
 private theorem IsWeakForm.laurentQExpansion_twelve_mul (hf : IsWeakForm (Gamma N) k f) :
     TauCeti.UpperHalfPlane.laurentQExpansion ((12 * N : ℕ) : ℝ) f =
       LaurentSeries.expand ℂ 12 (TauCeti.UpperHalfPlane.laurentQExpansion N f) := by
@@ -376,10 +392,12 @@ private theorem IsWeakForm.laurentQExpansion_twelve_mul (hf : IsWeakForm (Gamma 
     TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul hf.periodic_level
       hf.meromorphicAt_cuspFunction_level 12
 
-/-- **Conjugates of weak forms, with their translates.** Let `σ (ζ_{12N}) = ζ_{12N} ^ d`. For a
-weak form `f` of weight `k` on `Γ(N)`, some weak form `g` of weight `k` on `Γ(N)` has, whenever
-`γ' diag(1, d) = diag(1, d) γ` modulo `12 N`, the `σ`-conjugate of the expansion of `f ∣[k] γ'` at
-period `12 N` as the expansion of `g ∣[k] γ`. -/
+/-- *Conjugates of weak forms, with their translates.* Let $`\sigma (\zeta_{12N}) = \zeta_{12N}^d`.
+For a weak form {lean}`f` of weight {lean}`k` on $`\Gamma(N)`, some weak form $`g` of weight
+{lean}`k` on $`\Gamma(N)` has, whenever
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo $`12 N`, the
+{name}`σ`-conjugate of the expansion of $`f \mid[k] \gamma'` at period $`12 N` as the expansion of
+$`g \mid[k] \gamma`. -/
 private theorem IsWeakForm.exists_conj {σ : ℂ ≃+* ℂ} {d : (ZMod (12 * N))ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod (12 * N))) = ZMod.stdAddChar (d : ZMod (12 * N)))
     (hf : IsWeakForm (Gamma N) k f) :
@@ -425,8 +443,8 @@ private theorem IsWeakForm.exists_conj {σ : ℂ ≃+* ℂ} {d : (ZMod (12 * N))
 
 variable {F : Type*} [FunLike F ℍ ℂ]
 
-/-- The Laurent expansions at every cusp, at period `12 N`, of a modular form on `Γ(N)` have no
-negative powers. -/
+/-- The Laurent expansions at every cusp, at period $`12 N`, of a modular form on $`\Gamma(N)` have
+no negative powers. -/
 private theorem orderTop_laurentQExpansion_slash_nonneg [ModularFormClass F (Gamma N) k] (f : F)
     (γ : SL(2, ℤ)) :
     0 ≤ (TauCeti.UpperHalfPlane.laurentQExpansion ((12 * N : ℕ) : ℝ) (⇑f ∣[k] γ)).orderTop := by
@@ -435,17 +453,17 @@ private theorem orderTop_laurentQExpansion_slash_nonneg [ModularFormClass F (Gam
   exact (UpperHalfPlane.analyticAt_cuspFunction_zero twelve_mul_pos hf.periodic_twelve_mul
     hf.mdifferentiable (ModularFormClass.bdd_at_infty_slash f γ)).meromorphicOrderAt_nonneg
 
-/-- The cusp functions at period `N` of the translates of a modular form on `Γ(N)` are analytic at
-`0`. -/
+/-- The cusp functions at period {lean}`N` of the translates of a modular form on $`\Gamma(N)` are
+analytic at $`0`. -/
 private theorem analyticAt_cuspFunction_slash [ModularFormClass F (Gamma N) k] (f : F)
     (γ : SL(2, ℤ)) : AnalyticAt ℂ (cuspFunction N (⇑f ∣[k] γ)) 0 := by
   simpa only [CongruenceSubgroup.strictLevel_Gamma] using
     ModularFormClass.analyticAt_cuspFunction_slash (Γ := Gamma N) f γ
 
-/-- **Conjugates of modular forms, with their translates.** The conjugate of a modular form of
-level `N` is a modular form, and the expansion of its translate by `γ` at period `12 N` is the
-conjugate of that of the translate of the original form by `γ'`, when
-`γ' diag(1, d) = diag(1, d) γ` modulo `12 N`. -/
+/-- *Conjugates of modular forms, with their translates.* The conjugate of a modular form of level
+{lean}`N` is a modular form, and the expansion of its translate by $`\gamma` at period $`12 N` is
+the conjugate of that of the translate of the original form by $`\gamma'`, when
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo $`12 N`. -/
 private theorem exists_conj_modularForm [ModularFormClass F (Gamma N) k] (f : F)
     {σ : ℂ ≃+* ℂ} {d : (ZMod (12 * N))ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod (12 * N))) = ZMod.stdAddChar (d : ZMod (12 * N))) :
@@ -469,10 +487,12 @@ private theorem exists_conj_modularForm [ModularFormClass F (Gamma N) k] (f : F)
   obtain ⟨G, rfl⟩ := (exists_modularForm_coe_eq_iff).2 ⟨hg, hbdd⟩
   exact ⟨G, hγ⟩
 
-/-- **The twist modulo `N`.** If `σ (ζ_N) = ζ_N ^ d`, then `σ (ζ_{12N}) = ζ_{12N} ^ e` for a
-unit `e` modulo `12 N` reducing to `d`. So when `γ' diag(1, d) = diag(1, d) γ` modulo `N`, some
-`γ''` with `γ'' diag(1, e) = diag(1, e) γ` modulo `12 N` has `γ'⁻¹ γ'' ∈ Γ(N)` and therefore
-translates weak forms on `Γ(N)` as `γ'` does. -/
+/-- *The twist modulo {lean}`N`.* If $`\sigma (\zeta_N) = \zeta_N^d`, then
+$`\sigma (\zeta_{12N}) = \zeta_{12N}^e` for a unit $`e` modulo $`12 N` reducing to {lean}`d`. So
+when $`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo {lean}`N`, some
+$`\gamma''` with $`\gamma'' \operatorname{diag}(1, e) = \operatorname{diag}(1, e) \gamma` modulo
+$`12 N` has $`\gamma'^{-1} \gamma'' \in \Gamma(N)` and therefore translates weak forms on
+$`\Gamma(N)` as $`\gamma'` does. -/
 private theorem exists_twist_twelve_mul {σ : ℂ ≃+* ℂ} {d : (ZMod N)ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N)) :
     ∃ e : (ZMod (12 * N))ˣ,
@@ -509,8 +529,8 @@ private theorem exists_twist_twelve_mul {σ : ℂ ≃+* ℂ} {d : (ZMod N)ˣ}
       (Matrix.SpecialLinearGroup.conjDiagonal_eq_iff d).2 h]
   exact Gamma_mem'.2 (by rw [map_mul, map_inv, hγ, inv_mul_cancel])
 
-/-- Transfer the translate law from period `12 N` to period `N`, replacing a lifted partner
-by any partner with the same slash action on weak forms of level `N`. -/
+/-- Transfer the translate law from period $`12 N` to period {lean}`N`, replacing a lifted partner
+by any partner with the same slash action on weak forms of level {lean}`N`. -/
 private theorem laurentQExpansion_slash_eq_mapRingHom_of_twelve_mul {g : ℍ → ℂ}
     (hf : IsWeakForm (Gamma N) k f) (hg : IsWeakForm (Gamma N) k g)
     {σ : ℂ →+* ℂ} {e : (ZMod (12 * N))ˣ} (γ γ' : SL(2, ℤ))
@@ -538,12 +558,13 @@ private theorem laurentQExpansion_slash_eq_mapRingHom_of_twelve_mul {g : ℍ →
   rw [← hslash, ← (hg.slash_of_normal γ).laurentQExpansion_twelve_mul, hγ γ'' h'',
     (hf.slash_of_normal γ'').laurentQExpansion_twelve_mul, LaurentSeries.mapRingHom_expand]
 
-/-- **Galois conjugates of weak forms, with their translates.** Let `σ` be an automorphism of `ℂ`,
-which need not be continuous, with `σ (ζ_N) = ζ_N ^ d` for `ζ_N = exp (2 π i / N)`.
-For a weak form `f` of weight `k` on `Γ(N)` there is a weak form `g` of weight `k` on `Γ(N)` such
-that, whenever `γ' diag(1, d) = diag(1, d) γ` modulo `N`, the Laurent expansion of `g ∣[k] γ`
-at `∞`, in `q = exp (2 π i τ / N)`, is obtained by applying `σ` to every coefficient of that of
-`f ∣[k] γ'`. -/
+/-- *Galois conjugates of weak forms, with their translates.* Let {name}`σ` be an automorphism of
+$`\mathbb{C}`, which need not be continuous, with $`\sigma (\zeta_N) = \zeta_N^d` for
+$`\zeta_N = \exp(2 \pi i / N)`. For a weak form {lean}`f` of weight {lean}`k` on $`\Gamma(N)` there
+is a weak form $`g` of weight {lean}`k` on $`\Gamma(N)` such that, whenever
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo {lean}`N`, the
+Laurent expansion of $`g \mid[k] \gamma` at $`\infty`, in $`q = \exp(2 \pi i \tau / N)`, is obtained
+by applying {name}`σ` to every coefficient of that of $`f \mid[k] \gamma'`. -/
 theorem IsWeakForm.exists_laurentQExpansion_slash_eq_mapRingHom {σ : ℂ ≃+* ℂ}
     {d : (ZMod N)ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N))
@@ -560,10 +581,11 @@ theorem IsWeakForm.exists_laurentQExpansion_slash_eq_mapRingHom {σ : ℂ ≃+* 
   exact ⟨g, hg, fun γ γ' h ↦
     laurentQExpansion_slash_eq_mapRingHom_of_twelve_mul hf hg γ γ' (htwist γ γ' h) (hγ γ)⟩
 
-/-- **Galois conjugates of weak forms.** For a weak form `f` of weight `k` on `Γ(N)` and an
-automorphism `σ` of `ℂ`, which need not be continuous, there is a weak form of weight `k` on
-`Γ(N)` whose Laurent expansion at `∞`, in `q = exp (2 π i τ / N)`, is obtained by applying `σ` to
-every coefficient of that of `f`. -/
+/-- *Galois conjugates of weak forms.* For a weak form {lean}`f` of weight {lean}`k` on $`\Gamma(N)`
+and an automorphism {name}`σ` of $`\mathbb{C}`, which need not be continuous, there is a weak form
+of weight {lean}`k` on $`\Gamma(N)` whose Laurent expansion at $`\infty`, in
+$`q = \exp(2 \pi i \tau / N)`, is obtained by applying {name}`σ` to every coefficient of that of
+{lean}`f`. -/
 theorem IsWeakForm.exists_laurentQExpansion_eq_mapRingHom (hf : IsWeakForm (Gamma N) k f)
     (σ : ℂ ≃+* ℂ) :
     ∃ g : ℍ → ℂ, IsWeakForm (Gamma N) k g ∧
@@ -581,12 +603,13 @@ open TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Galois conjugates of modular forms of level `N`, with their translates.** Let `σ` be an
-automorphism of `ℂ`, which need not be continuous, with `σ (ζ_N) = ζ_N ^ d` for
-`ζ_N = exp (2 π i / N)`. For a modular form `f` of weight `k` on `Γ(N)` there is a modular
-form `g` of weight `k` on `Γ(N)` such that, whenever `γ' diag(1, d) = diag(1, d) γ` modulo
-`N`, the `q`-expansion of `g ∣[k] γ` at `∞`, in `q = exp (2 π i τ / N)`, is obtained by
-applying `σ` to every coefficient of that of `f ∣[k] γ'`. -/
+/-- *Galois conjugates of modular forms of level {lean}`N`, with their translates.* Let {name}`σ` be
+an automorphism of $`\mathbb{C}`, which need not be continuous, with $`\sigma (\zeta_N) = \zeta_N^d`
+for $`\zeta_N = \exp(2 \pi i / N)`. For a modular form {lean}`f` of weight {lean}`k` on $`\Gamma(N)`
+there is a modular form $`g` of weight {lean}`k` on $`\Gamma(N)` such that, whenever
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo {lean}`N`, the
+$`q`-expansion of $`g \mid[k] \gamma` at $`\infty`, in $`q = \exp(2 \pi i \tau / N)`, is obtained by
+applying {name}`σ` to every coefficient of that of $`f \mid[k] \gamma'`. -/
 theorem exists_qExpansion_slash_eq_map (f : ModularForm (Gamma N) k) {σ : ℂ ≃+* ℂ}
     {d : (ZMod N)ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N)) :
@@ -604,10 +627,11 @@ theorem exists_qExpansion_slash_eq_map (f : ModularForm (Gamma N) k) {σ : ℂ �
       (ModularFormClass.isWeakForm f) (ModularFormClass.isWeakForm g) γ γ'
       (htwist γ γ' h) (hγ γ))
 
-/-- **Galois conjugates of modular forms of level `N`.** For a modular form `f` of weight `k` on
-`Γ(N)` and an automorphism `σ` of `ℂ`, which need not be continuous, there is a modular form of
-weight `k` on `Γ(N)` whose `q`-expansion at `∞`, in `q = exp (2 π i τ / N)`, is obtained by
-applying `σ` to every coefficient of that of `f`. -/
+/-- *Galois conjugates of modular forms of level {lean}`N`.* For a modular form {lean}`f` of weight
+{lean}`k` on $`\Gamma(N)` and an automorphism {name}`σ` of $`\mathbb{C}`, which need not be
+continuous, there is a modular form of weight {lean}`k` on $`\Gamma(N)` whose $`q`-expansion at
+$`\infty`, in $`q = \exp(2 \pi i \tau / N)`, is obtained by applying {name}`σ` to every coefficient
+of that of {lean}`f`. -/
 theorem exists_qExpansion_eq_map (f : ModularForm (Gamma N) k) (σ : ℂ ≃+* ℂ) :
     ∃ g : ModularForm (Gamma N) k,
       qExpansion N g = PowerSeries.map (σ : ℂ →+* ℂ) (qExpansion N f) := by
@@ -619,9 +643,9 @@ section CoefficientField
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)}
 
-/-- If the coefficients at `∞` of a form on a group containing `Γ(N)` lie in a subfield
-containing the standard primitive `N`-th root of unity, then so do all the coefficients of its
-slashes by `SL₂(ℤ)`, read at the common period `N`. -/
+/-- If the coefficients at $`\infty` of a form on a group containing $`\Gamma(N)` lie in a subfield
+containing the standard primitive {lean}`N`-th root of unity, then so do all the coefficients of its
+slashes by $`\operatorname{SL}_2(\mathbb{Z})`, read at the common period {lean}`N`. -/
 theorem qExpansion_slash_coeff_mem (f : ModularForm Γ k)
     (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ) (K : Subfield ℂ)
     (hζ : ZMod.stdAddChar (1 : ZMod N) ∈ K)
@@ -653,8 +677,8 @@ theorem qExpansion_slash_coeff_mem (f : ModularForm Γ k)
   simpa only [hgf, coe_restrict, PowerSeries.coeff_map, RingHom.coe_coe,
     AlgEquiv.coe_toRingEquiv] using h.symm
 
-/-- Algebraicity of the expansion at `∞` of a form on a group containing `Γ(N)` implies
-algebraicity at every cusp, using the common period `N`. -/
+/-- Algebraicity of the expansion at $`\infty` of a form on a group containing $`\Gamma(N)` implies
+algebraicity at every cusp, using the common period {lean}`N`. -/
 theorem isAlgebraic_qExpansion_slash_coeff (f : ModularForm Γ k)
     (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hf : ∀ n, IsAlgebraic ℚ ((qExpansion N f).coeff n)) (γ : SL(2, ℤ)) (n : ℕ) :
@@ -676,12 +700,13 @@ open TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Galois conjugates of cusp forms of level `N`, with their translates.** Let `σ` be an
-automorphism of `ℂ`, which need not be continuous, with `σ (ζ_N) = ζ_N ^ d` for
-`ζ_N = exp (2 π i / N)`. For a cusp form `f` of weight `k` on `Γ(N)` there is a cusp form
-`g` of weight `k` on `Γ(N)` such that, whenever `γ' diag(1, d) = diag(1, d) γ` modulo `N`, the
-`q`-expansion of `g ∣[k] γ` at `∞`, in `q = exp (2 π i τ / N)`, is obtained by applying `σ` to
-every coefficient of that of `f ∣[k] γ'`. -/
+/-- *Galois conjugates of cusp forms of level {lean}`N`, with their translates.* Let {name}`σ` be an
+automorphism of $`\mathbb{C}`, which need not be continuous, with $`\sigma (\zeta_N) = \zeta_N^d`
+for $`\zeta_N = \exp(2 \pi i / N)`. For a cusp form {lean}`f` of weight {lean}`k` on $`\Gamma(N)`
+there is a cusp form $`g` of weight {lean}`k` on $`\Gamma(N)` such that, whenever
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo {lean}`N`, the
+$`q`-expansion of $`g \mid[k] \gamma` at $`\infty`, in $`q = \exp(2 \pi i \tau / N)`, is obtained by
+applying {name}`σ` to every coefficient of that of $`f \mid[k] \gamma'`. -/
 theorem exists_qExpansion_slash_eq_map (f : CuspForm (Gamma N) k) {σ : ℂ ≃+* ℂ}
     {d : (ZMod N)ˣ}
     (hd : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N)) :
@@ -722,10 +747,11 @@ theorem exists_qExpansion_slash_eq_map (f : CuspForm (Gamma N) k) {σ : ℂ ≃+
       (ModularFormClass.isWeakForm f) (ModularFormClass.isWeakForm G) γ γ'
       (htwist γ γ' h) (hγ γ))
 
-/-- **Galois conjugates of cusp forms of level `N`.** For a cusp form `f` of weight `k` on `Γ(N)`
-and an automorphism `σ` of `ℂ`, which need not be continuous, there is a cusp form of weight `k`
-on `Γ(N)` whose `q`-expansion at `∞`, in `q = exp (2 π i τ / N)`, is obtained by applying `σ` to
-every coefficient of that of `f`. -/
+/-- *Galois conjugates of cusp forms of level {lean}`N`.* For a cusp form {lean}`f` of weight
+{lean}`k` on $`\Gamma(N)` and an automorphism {name}`σ` of $`\mathbb{C}`, which need not be
+continuous, there is a cusp form of weight {lean}`k` on $`\Gamma(N)` whose $`q`-expansion at
+$`\infty`, in $`q = \exp(2 \pi i \tau / N)`, is obtained by applying {name}`σ` to every coefficient
+of that of {lean}`f`. -/
 theorem exists_qExpansion_eq_map (f : CuspForm (Gamma N) k) (σ : ℂ ≃+* ℂ) :
     ∃ g : CuspForm (Gamma N) k,
       qExpansion N g = PowerSeries.map (σ : ℂ →+* ℂ) (qExpansion N f) := by
@@ -735,7 +761,7 @@ theorem exists_qExpansion_eq_map (f : CuspForm (Gamma N) k) (σ : ℂ ≃+* ℂ)
 
 end CuspForm
 
-/-! ### Cusp forms on `Γ₁(N)` and the diamond operators -/
+/-! ### Cusp forms on $`\Gamma_1(N)` and the diamond operators -/
 
 namespace CuspForm
 
@@ -745,11 +771,11 @@ variable {N : ℕ} {k : ℤ}
 
 variable [NeZero N]
 
-/-- **Galois conjugates of cusp forms on `Γ₁(N)`, with the diamond operators.** For a cusp form
-`f` of weight `k` on `Γ₁(N)` and an automorphism `σ` of `ℂ`, which need not be continuous, there
-is a cusp form `g` of weight `k` on `Γ₁(N)` such that for every unit `e` modulo `N` the
-`q`-expansion of `⟨e⟩ g` at `∞` is obtained by applying `σ` to every coefficient of that of
-`⟨e⟩ f`. -/
+/-- *Galois conjugates of cusp forms on $`\Gamma_1(N)`, with the diamond operators.* For a cusp form
+{lean}`f` of weight {lean}`k` on $`\Gamma_1(N)` and an automorphism {name}`σ` of $`\mathbb{C}`,
+which need not be continuous, there is a cusp form $`g` of weight {lean}`k` on $`\Gamma_1(N)` such
+that for every unit $`e` modulo {lean}`N` the $`q`-expansion of $`\langle e\rangle g` at $`\infty`
+is obtained by applying {name}`σ` to every coefficient of that of $`\langle e\rangle f`. -/
 theorem exists_qExpansion_diamondOpCusp_eq_map (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)
     (σ : ℂ ≃+* ℂ) :
     ∃ g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k, ∀ e : (ZMod N)ˣ,
@@ -808,9 +834,10 @@ open Matrix.SpecialLinearGroup
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The conjugate of a form of nebentypus `χ` has nebentypus `σ ∘ χ`.** For `f ∈ S_k(N, χ)` and
-an automorphism `σ` of `ℂ`, some `g ∈ S_k(N, σ ∘ χ)` has the `q`-expansion of `f` with `σ`
-applied to every coefficient. -/
+/-- *The conjugate of a form of nebentypus {lean}`χ` has nebentypus $`\sigma \circ \chi`.* For
+$`f \in S_k(N, \chi)` and an automorphism {name}`σ` of $`\mathbb{C}`, some
+$`g \in S_k(N, \sigma \circ \chi)` has the $`q`-expansion of {lean}`f` with {name}`σ` applied to
+every coefficient. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_eq_map {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) (σ : ℂ ≃+* ℂ) :
     ∃ g ∈ cuspFormCharSpace k ((Units.map σ.toMonoidHom).comp χ),

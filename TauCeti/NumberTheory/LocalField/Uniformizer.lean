@@ -7,36 +7,40 @@ module
 
 public import TauCeti.NumberTheory.LocalField.NormalizedValuation
 public import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizers of a nonarchimedean local field
 
 This file records the uniformizer predicate for a nonarchimedean local field.  It is formulated
-on `Kˣ`, where the normalized valuation is defined.  The characterization below connects it with
+on $`K^x`, where the normalized valuation is defined.  The characterization below connects it with
 the irreducible elements of the ring of integers, the convention used by the local-fields
 infrastructure.
 
-An element of `𝒪[K]` with the valuation of an irreducible element is itself irreducible
-(`TauCeti.irreducible_of_valuation_eq`); this does not need `K` to be a local field.
+An element of $`\mathcal{O}[K]` with the valuation of an irreducible element is itself irreducible
+({forward}`TauCeti.irreducible_of_valuation_eq`); this does not need $`K` to be a local field.
 
-The last result only needs `𝒪[K]` to be a discrete valuation ring. It recognises uniformizers
-without choosing one: an element of `𝒪[K]` has valuation at least that of every element of
-valuation below `1` exactly when it does not lie in `𝓂[K] ^ 2`
-(`TauCeti.forall_valuation_le_iff_notMem_maximalIdeal_sq`); for an element of `𝓂[K]` this says it
-has the valuation of a uniformizer.
+The last result only needs $`\mathcal{O}[K]` to be a discrete valuation ring. It recognises
+uniformizers without choosing one: an element of $`\mathcal{O}[K]` has valuation at least that of
+every element of valuation below $`1` exactly when it does not lie in $`\mathcal{m}[K]^2`
+({forward}`TauCeti.forall_valuation_le_iff_notMem_maximalIdeal_sq`); for an element of
+$`\mathcal{m}[K]` this says it has the valuation of a uniformizer.
 
-Mathlib names that valuation without choosing an element: `ValuativeRel.uniformizer K` is the
-largest value below `1`, and its integer powers decrease (`TauCeti.uniformizer_zpow_anti`). An
-irreducible element of `𝒪[K]` has this valuation
-(`TauCeti.valuation_eq_uniformizer_of_irreducible`), for any valued field with a discrete value
-group. In a nonarchimedean local field the valuation of a unit `x` is therefore
-`uniformizer K ^ v_K(x)` (`TauCeti.valuation_eq_uniformizer_zpow`), and the closed balls
-`{x | valuation K x ≤ uniformizer K ^ m}`, the fractional ideals `𝓂[K] ^ m` for `m : ℤ`, form a
-neighbourhood basis of `0` (`TauCeti.hasBasis_nhds_zero_valuation_le_uniformizer_zpow`). As
-additive subgroups (`Valuation.leAddSubgroup`) these balls are compact
-(`TauCeti.isCompact_leAddSubgroup`), they decrease as `m` grows
-(`TauCeti.leAddSubgroup_uniformizer_zpow_antitone`), and every compact subset of `K` lies in one
-of them (`IsCompact.exists_subset_setOf_valuation_le_uniformizer_zpow`).
+Mathlib names that valuation without choosing an element: {name}`ValuativeRel.uniformizer` of $`K`
+is the largest value below $`1`, and its integer powers decrease
+({forward}`TauCeti.uniformizer_zpow_anti`). An irreducible element of $`\mathcal{O}[K]` has this
+valuation ({forward}`TauCeti.valuation_eq_uniformizer_of_irreducible`), for any valued field with a
+discrete value group. In a nonarchimedean local field the valuation of a unit $`x` is therefore
+$`\operatorname{uniformizer}(K)^{v_K(x)}` ({forward}`TauCeti.valuation_eq_uniformizer_zpow`), and
+the closed balls $`\{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^m\}`,
+the fractional ideals $`\mathcal{m}[K]^m` for $`m : \mathbb{Z}`, form a neighbourhood basis of $`0`
+({forward}`TauCeti.hasBasis_nhds_zero_valuation_le_uniformizer_zpow`). As additive subgroups
+({name}`Valuation.leAddSubgroup`) these balls are compact
+({forward}`TauCeti.isCompact_leAddSubgroup`), they decrease as $`m` grows
+({forward}`TauCeti.leAddSubgroup_uniformizer_zpow_antitone`), and every compact subset of $`K` lies
+in one of them ({forward}`IsCompact.exists_subset_setOf_valuation_le_uniformizer_zpow`).
 -/
 
 public section
@@ -50,14 +54,14 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [ValuativeRel K]
 
-/-- An element of `𝒪[K]` with the valuation of an irreducible element is irreducible. -/
+/-- An element of $`\mathcal{O}[K]` with the valuation of an irreducible element is irreducible. -/
 theorem irreducible_of_valuation_eq {ϖ c : 𝒪[K]} (hϖ : Irreducible ϖ)
     (h : valuation K (c : K) = valuation K (ϖ : K)) : Irreducible c :=
   have hv := Valuation.integer.integers (valuation K)
   (associated_of_dvd_dvd (hv.dvd_iff_le.2 h.le) (hv.dvd_iff_le.2 h.ge)).irreducible hϖ
 
-/-- An irreducible element of `𝒪[K]` has valuation `ValuativeRel.uniformizer K`, the largest
-value below `1`. -/
+/-- An irreducible element of $`\mathcal{O}[K]` has valuation {lean}`ValuativeRel.uniformizer K`,
+the largest value below $`1`. -/
 theorem valuation_eq_uniformizer_of_irreducible [IsDiscrete K] {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) :
     valuation K (ϖ : K) = uniformizer K := by
   have hv := Valuation.integer.integers (valuation K)
@@ -74,7 +78,7 @@ theorem valuation_eq_uniformizer_of_irreducible [IsDiscrete K] {ϖ : 𝒪[K]} (h
   · have hd1 : valuation K (d : K) = 1 := hv.isUnit_iff_valuation_eq_one.1 hd'
     exact hlt.ne (by rw [hd, MulMemClass.coe_mul, map_mul, hd1, mul_one])
 
-/-- The integer powers of `ValuativeRel.uniformizer K` decrease as the exponent grows. -/
+/-- The integer powers of {lean}`ValuativeRel.uniformizer K` decrease as the exponent grows. -/
 theorem uniformizer_zpow_anti [IsDiscrete K] [IsNontrivial K] :
     Antitone fun n : ℤ ↦ uniformizer K ^ n :=
   zpow_right_anti₀ uniformizer_pos uniformizer_lt_one.le
@@ -138,29 +142,30 @@ theorem exists_isUniformizer : ∃ π : Kˣ, IsUniformizer (K := K) π := by
   refine ⟨Units.mk0 (ϖ : K) (fun h => hϖ.ne_zero (Subtype.ext h)), ?_⟩
   exact (isUniformizer_iff_exists_irreducible K _).2 ⟨ϖ, hϖ, rfl⟩
 
-/-- A uniformizer has valuation `ValuativeRel.uniformizer K`. -/
+/-- A uniformizer has valuation {lean}`ValuativeRel.uniformizer K`. -/
 theorem IsUniformizer.valuation_eq {π : Kˣ} (hπ : IsUniformizer K π) :
     valuation K (π : K) = uniformizer K := by
   obtain ⟨ϖ, hϖ, h⟩ := (isUniformizer_iff_exists_irreducible K π).1 hπ
   rw [← h]
   exact valuation_eq_uniformizer_of_irreducible hϖ
 
-/-- The valuation of a unit `x` is `uniformizer K ^ v_K(x)`, for the normalized valuation `v_K`. -/
+/-- The valuation of a unit {lean}`x` is $`\operatorname{uniformizer}(K)^{v_K(x)}`, for the
+normalized valuation $`v_K`. -/
 theorem valuation_eq_uniformizer_zpow (x : Kˣ) :
     valuation K (x : K) = uniformizer K ^ (normalizedValuation K x).toAdd := by
   obtain ⟨π, hπ⟩ := exists_isUniformizer K
   rw [← hπ.valuation_eq]
   exact (toAdd_normalizedValuation_eq_iff_valuation_eq_zpow hπ _ x).1 rfl
 
-/-- A unit `x` lies in the fractional ideal `𝓂[K] ^ m`, the closed ball of radius
-`uniformizer K ^ m`, exactly when `m ≤ v_K(x)`. -/
+/-- A unit {lean}`x` lies in the fractional ideal $`\mathcal{m}[K]^m`, the closed ball of radius
+{lean}`uniformizer K ^ m`, exactly when $`m \le v_K(x)`. -/
 theorem valuation_le_uniformizer_zpow_iff (x : Kˣ) (m : ℤ) :
     valuation K (x : K) ≤ uniformizer K ^ m ↔ m ≤ (normalizedValuation K x).toAdd := by
   rw [valuation_eq_uniformizer_zpow, zpow_le_zpow_iff_right_of_lt_one₀ uniformizer_pos
     uniformizer_lt_one]
 
-/-- Multiplication by a unit `b` maps the fractional ideal `𝓂[K] ^ m` onto
-`𝓂[K] ^ (m + v_K(b))`. -/
+/-- Multiplication by a unit {lean}`b` maps the fractional ideal $`\mathcal{m}[K]^m` onto
+$`\mathcal{m}[K]^{m + v_K(b)}`. -/
 theorem valuation_mul_le_uniformizer_zpow_iff (b : Kˣ) (x : K) (m : ℤ) :
     valuation K (b * x) ≤ uniformizer K ^ (m + (normalizedValuation K b).toAdd) ↔
       valuation K x ≤ uniformizer K ^ m := by
@@ -169,8 +174,10 @@ theorem valuation_mul_le_uniformizer_zpow_iff (b : Kˣ) (x : K) (m : ℤ) :
   exact mul_le_mul_iff_right₀ (zpow_pos uniformizer_pos _)
 
 variable (K) in
-/-- The closed balls `{x | valuation K x ≤ uniformizer K ^ m}`, for `m : ℤ`, which are the
-fractional ideals `𝓂[K] ^ m`, form a neighbourhood basis of `0`. -/
+/-- The closed balls
+$`\{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^m\}`, for
+$`m : \mathbb{Z}`, which are the fractional ideals $`\mathcal{m}[K]^m`, form a neighbourhood basis
+of $`0`. -/
 theorem hasBasis_nhds_zero_valuation_le_uniformizer_zpow :
     (𝓝 (0 : K)).HasBasis (fun _ : ℤ ↦ True)
       fun m ↦ {x | valuation K x ≤ uniformizer K ^ m} := by
@@ -188,24 +195,25 @@ theorem hasBasis_nhds_zero_valuation_le_uniformizer_zpow :
       fun x (hx : valuation K x < _) ↦ hx.le⟩
 
 variable (K) in
-/-- The additive subgroup `(valuation K).leAddSubgroup γ`, the closed ball
-`{x | valuation K x ≤ γ}`, is compact. -/
+/-- The additive subgroup {lean}`(valuation K).leAddSubgroup γ`, the closed ball
+{lean}`{x | valuation K x ≤ γ}`, is compact. -/
 theorem isCompact_leAddSubgroup (γ : ValueGroupWithZero K) :
     IsCompact ((valuation K).leAddSubgroup γ : Set K) := by
   rw [Valuation.coe_leAddSubgroup]
   exact isCompact_closedBall K γ
 
 variable (K) in
-/-- The fractional ideals `𝓂[K] ^ n`, the closed balls `{x | valuation K x ≤ uniformizer K ^ n}`,
-decrease as `n` increases. -/
+/-- The fractional ideals $`\mathcal{m}[K]^n`, the closed balls
+$`\{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^n\}`, decrease as $`n`
+increases. -/
 theorem leAddSubgroup_uniformizer_zpow_antitone :
     Antitone fun n : ℤ ↦ ((valuation K).leAddSubgroup (uniformizer K ^ n) : Set K) :=
   fun _ _ h ↦ SetLike.coe_subset_coe.2 <| (valuation K).leAddSubgroup_monotone <|
     uniformizer_zpow_anti h
 
-/-- Every compact subset of `K` lies in some fractional ideal `𝓂[K] ^ n`, the closed ball
-`{x | valuation K x ≤ uniformizer K ^ n}`: these balls are open, increase as `n` decreases, and
-cover `K`. -/
+/-- Every compact subset of {lean}`K` lies in some fractional ideal $`\mathcal{m}[K]^n`, the closed
+ball $`\{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^n\}`: these balls
+are open, increase as $`n` decreases, and cover {lean}`K`. -/
 theorem _root_.IsCompact.exists_subset_setOf_valuation_le_uniformizer_zpow {s : Set K}
     (hs : IsCompact s) : ∃ n : ℤ, s ⊆ {x | valuation K x ≤ uniformizer K ^ n} := by
   let U : ℤ → Set K := fun n ↦ (valuation K).leAddSubgroup (uniformizer K ^ n)
@@ -225,9 +233,10 @@ section DiscreteValuationRing
 
 variable [IsDiscreteValuationRing 𝒪[K]]
 
-/-- An element `c` of `𝒪[K]` has valuation at least that of every element of valuation below `1`
-exactly when it does not lie in the square of the maximal ideal. For `c ∈ 𝓂[K]` this says that `c`
-has the largest valuation below `1`, that of a uniformizer. -/
+/-- An element {lean}`c` of $`\mathcal{O}[K]` has valuation at least that of every element of
+valuation below $`1` exactly when it does not lie in the square of the maximal ideal. For
+$`c \in \mathcal{m}[K]` this says that {lean}`c` has the largest valuation below $`1`, that of a
+uniformizer. -/
 theorem forall_valuation_le_iff_notMem_maximalIdeal_sq {c : 𝒪[K]} :
     (∀ y : K, valuation K y < 1 → valuation K y ≤ valuation K c) ↔ c ∉ 𝓂[K] ^ 2 := by
   constructor

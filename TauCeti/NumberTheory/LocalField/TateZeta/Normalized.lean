@@ -10,78 +10,91 @@ public import TauCeti.NumberTheory.LocalField.TateZeta.Eigendistribution
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.NumberTheory.LocalField.Unramified.Character
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalized zeta distributions `z₀(s, ω)` over a nonarchimedean local field
+# The normalized zeta distributions $`z_0(s, \omega)` over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, `ν` a Haar measure
-on `Kˣ`, `ω : Kˣ → ℂˣ` a quasi-character of exponent `r` and `ω_s = |·| ^ s`. The zeta
-distribution `z(s, ω) : f ↦ z(s, ω; f)` on the test functions `S(K)`
-(`TauCeti.TateZeta.localZetaFunctional`) is only defined on the half-plane `re s + r > 0`. Following
-Kudla, this file constructs for **every** `s ∈ ℂ` a nonzero `ω ω_s`-eigendistribution `z₀(s, ω)`,
-depending holomorphically on `s`, which is `L(s, ω)⁻¹ z(s, ω)` on the half-plane:
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, $`\nu` a Haar
+measure on $`K^x`, $`\omega : K^x \to \mathbb{C}^x` a quasi-character of exponent $`r` and
+$`\omega_s = |\cdot|^s`. The zeta distribution $`z(s, \omega) : f \mapsto z(s, \omega; f)` on the
+test functions $`S(K)` ({name}`TauCeti.TateZeta.localZetaFunctional`) is only defined on the
+half-plane $`\operatorname{re} s + r > 0`. Following Kudla, this file constructs for *every*
+$`s \in \mathbb{C}` a nonzero $`\omega \omega_s`-eigendistribution $`z_0(s, \omega)`, depending
+holomorphically on $`s`, which is $`L(s, \omega)^{-1} z(s, \omega)` on the half-plane:
 
-* the **regularized zeta distribution** `R_s(f) = z(s, ω; f - f(0) 1_𝒪)`
-  (`TauCeti.TateZeta.regularizedZetaFunctional`). As `f - f(0) 1_𝒪` vanishes near `0` and far
-  out, the integral converges absolutely for every `s` and is a Laurent polynomial in `q ^ (-s)`.
-  It agrees with `z(s, ω)` on test functions vanishing at `0`, and `z(s, ω) = R_s + z(s, ω; 1_𝒪) δ₀`
-  on the half-plane. For `ω = 1` and `s = 0` it is Kudla's lift `λ₀(f) = ∫ (f - f(0) 1_𝒪) d^×x`
-  (3.12) of the multiplicative Haar measure: it is invariant under `𝒪[K]ˣ`, and translating by a
-  uniformizer `ϖ` changes it by `-ν(𝒪[K]ˣ) δ₀` (3.13). In particular the Haar measure `d^×x` on
-  `Kˣ` is the restriction of no `Kˣ`-invariant distribution on `S(K)`
-  (`TauCeti.TateZeta.exists_apply_extendByZeroUnits_ne_integral`), since the indicator of `𝒪[K]ˣ`
-  is the difference of `1_𝒪` and its translate by `ϖ`.
-* the **normalized zeta distribution** `z₀(s, ω)` (`TauCeti.TateZeta.normalizedZetaFunctional`).
-  For ramified `ω` (nontrivial on `𝒪[K]ˣ`) it is `R_s`, which is then already an
-  eigendistribution and equals `z(s, ω)` on the half-plane, where `z(s, ω; 1_𝒪) = 0`: the local
-  `L`-factor is `1` (3.16). For unramified `ω` it is Kudla's (3.5)
-  `z₀(s, ω)(f) = z(s, ω; f - f(ϖ⁻¹ ·))`, the regularized distribution of the difference
-  `f - f(ϖ⁻¹ ·)`, which vanishes near `0`; equivalently
-  `z₀(s, ω) = (1 - ω(ϖ) q ^ (-s)) R_s + ν(𝒪[K]ˣ) δ₀`, which does not depend on `ϖ`. On the
-  half-plane `z(s, ω) = L(s, ω) z₀(s, ω)` with `L(s, ω) = (1 - ω(ϖ) q ^ (-s))⁻¹` (3.6), and
-  `z₀(s, ω)(1_𝒪) = ν(𝒪[K]ˣ)` for every `s` (3.8).
+* the *regularized zeta distribution* $`R_s(f) = z(s, \omega; f - f(0) 1_{\mathcal{O}})`
+  ({forward}`TauCeti.TateZeta.regularizedZetaFunctional`). As $`f - f(0) 1_{\mathcal{O}}` vanishes
+  near $`0` and far out, the integral converges absolutely for every $`s` and is a Laurent
+  polynomial in $`q^{-s}`. It agrees with $`z(s, \omega)` on test functions vanishing at $`0`, and
+  $`z(s, \omega) = R_s + z(s, \omega; 1_{\mathcal{O}}) \delta_0` on the half-plane. For
+  $`\omega = 1` and $`s = 0` it is Kudla's lift
+  $`\lambda_0(f) = \int (f - f(0) 1_{\mathcal{O}}) \, d^{\times}x` (3.12) of the multiplicative Haar
+  measure: it is invariant under $`\mathcal{O}[K]^x`, and translating by a uniformizer $`\varpi`
+  changes it by $`-\nu(\mathcal{O}[K]^x) \delta_0` (3.13). In particular the Haar measure
+  $`d^{\times}x` on $`K^x` is the restriction of no $`K^x`-invariant distribution on $`S(K)`
+  ({forward}`TauCeti.TateZeta.exists_apply_extendByZeroUnits_ne_integral`), since the indicator of
+  $`\mathcal{O}[K]^x` is the difference of $`1_{\mathcal{O}}` and its translate by $`\varpi`.
+* the *normalized zeta distribution* $`z_0(s, \omega)`
+  ({forward}`TauCeti.TateZeta.normalizedZetaFunctional`). For ramified $`\omega` (nontrivial on
+  $`\mathcal{O}[K]^x`) it is $`R_s`, which is then already an eigendistribution and equals
+  $`z(s, \omega)` on the half-plane, where $`z(s, \omega; 1_{\mathcal{O}}) = 0`: the local
+  $`L`-factor is $`1` (3.16). For unramified $`\omega` it is Kudla's (3.5)
+  $`z_0(s, \omega)(f) = z(s, \omega; f - f(\varpi^{-1} \cdot))`, the regularized distribution of the
+  difference $`f - f(\varpi^{-1} \cdot)`, which vanishes near $`0`; equivalently
+  $`z_0(s, \omega) = (1 - \omega(\varpi) q^{-s}) R_s + \nu(\mathcal{O}[K]^x) \delta_0`, which does
+  not depend on $`\varpi`. On the half-plane $`z(s, \omega) = L(s, \omega) z_0(s, \omega)` with
+  $`L(s, \omega) = (1 - \omega(\varpi) q^{-s})^{-1}` (3.6), and
+  $`z_0(s, \omega)(1_{\mathcal{O}}) = \nu(\mathcal{O}[K]^x)` for every $`s` (3.8).
 
-Consequently `z₀(s, ω)` is a nonzero element of `S′(ω ω_s)` for every `s`, and every
-quasi-character `ω` has a nonzero eigendistribution `z₀(0, ω) ∈ S′(ω)`. At the poles of
-`L(s, ω)`, where `ω ω_s = 1`, it is `ν(𝒪[K]ˣ) δ₀`.
+Consequently $`z_0(s, \omega)` is a nonzero element of $`S'(\omega \omega_s)` for every $`s`, and
+every quasi-character $`\omega` has a nonzero eigendistribution $`z_0(0, \omega) \in S'(\omega)`. At
+the poles of $`L(s, \omega)`, where $`\omega \omega_s = 1`, it is $`\nu(\mathcal{O}[K]^x) \delta_0`.
 
 ## Main definitions
 
-* `TauCeti.TateZeta.indicatorInteger K`: the test function `1_𝒪`.
-* `TauCeti.TateZeta.regularizedZetaFunctional ν ω s`: the distribution
-  `f ↦ z(s, ω; f - f(0) 1_𝒪)`.
-* `TauCeti.TateZeta.normalizedZetaFunctional ν ω s`: Kudla's normalized zeta distribution
-  `z₀(s, ω)`.
+* {forward}`TauCeti.TateZeta.indicatorInteger` K: the test function $`1_{\mathcal{O}}`.
+* {forward}`TauCeti.TateZeta.regularizedZetaFunctional` ν ω s: the distribution
+  $`f \mapsto z(s, \omega; f - f(0) 1_{\mathcal{O}})`.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional` ν ω s: Kudla's normalized zeta distribution
+  $`z_0(s, \omega)`.
 
 ## Main results
 
-* `TauCeti.TateZeta.localZetaFunctional_eq_regularizedZetaFunctional_add`:
-  `z(s, ω) = R_s + z(s, ω; 1_𝒪) δ₀` on `re s + r > 0`.
-* `TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep`: the translation law
-  `R_s(f(a⁻¹ ·)) = ω(a) |a| ^ s R_s(f) + f(0) R_s(1_𝒪(a⁻¹ ·))` of the regularized distribution.
-* `TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep_of_mem_unitFiltration_zero`,
-  `TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep_of_isUniformizer`: its
+* {forward}`TauCeti.TateZeta.localZetaFunctional_eq_regularizedZetaFunctional_add`:
+  $`z(s, \omega) = R_s + z(s, \omega; 1_{\mathcal{O}}) \delta_0` on $`\operatorname{re} s + r > 0`.
+* {forward}`TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep`: the translation law
+  $`R_s(f(a^{-1} \cdot)) = \omega(a) |a|^s R_s(f) + f(0) R_s(1_{\mathcal{O}}(a^{-1} \cdot))` of the
+  regularized distribution.
+* {forward}`TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep_of_mem_unitFiltration_zero`,
+  {forward}`TauCeti.TateZeta.regularizedZetaFunctional_compactlySupportedRep_of_isUniformizer`: its
   special cases (3.13) under units and uniformizers.
-* `TauCeti.TateZeta.exists_apply_extendByZeroUnits_ne_integral`: no invariant distribution
-  restricts to the Haar measure on `Kˣ`.
-* `TauCeti.TateZeta.normalizedZetaFunctional_of_unramified`,
-  `TauCeti.TateZeta.normalizedZetaFunctional_apply_of_unramified`,
-  `TauCeti.TateZeta.normalizedZetaFunctional_of_ramified`: the two descriptions of `z₀(s, ω)`.
-* `TauCeti.TateZeta.normalizedZetaFunctional_mem_eigendistributions`: `z₀(s, ω) ∈ S′(ω ω_s)`.
-* `TauCeti.TateZeta.differentiable_normalizedZetaFunctional_apply`: `s ↦ z₀(s, ω)(f)` is entire.
-* `TauCeti.TateZeta.smul_localZetaFunctional_eq_normalizedZetaFunctional_of_unramified`,
-  `TauCeti.TateZeta.localZetaFunctional_eq_normalizedZetaFunctional_of_ramified`:
-  `z(s, ω) = L(s, ω) z₀(s, ω)` on the half-plane of convergence.
-* `TauCeti.TateZeta.normalizedZetaFunctional_indicatorInteger_of_unramified`:
-  `z₀(s, ω)(1_𝒪) = ν(𝒪[K]ˣ)`.
-* `TauCeti.TateZeta.normalizedZetaFunctional_ne_zero`, `TauCeti.TateZeta.eigendistributions_ne_bot`:
-  `z₀(s, ω) ≠ 0`, so `S′(ω) ≠ 0` for every quasi-character `ω`.
-* `TauCeti.TateZeta.normalizedZetaFunctional_eq_smul_evalₗ_zero`: `z₀(s, ω) = ν(𝒪[K]ˣ) δ₀` when
-  `ω ω_s = 1`.
+* {forward}`TauCeti.TateZeta.exists_apply_extendByZeroUnits_ne_integral`: no invariant distribution
+  restricts to the Haar measure on $`K^x`.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional_of_unramified`,
+  {forward}`TauCeti.TateZeta.normalizedZetaFunctional_apply_of_unramified`,
+  {forward}`TauCeti.TateZeta.normalizedZetaFunctional_of_ramified`: the two descriptions of
+  $`z_0(s, \omega)`.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional_mem_eigendistributions`:
+  $`z_0(s, \omega) \in S'(\omega \omega_s)`.
+* {forward}`TauCeti.TateZeta.differentiable_normalizedZetaFunctional_apply`:
+  $`s \mapsto z_0(s, \omega)(f)` is entire.
+* {forward}`TauCeti.TateZeta.smul_localZetaFunctional_eq_normalizedZetaFunctional_of_unramified`,
+  {forward}`TauCeti.TateZeta.localZetaFunctional_eq_normalizedZetaFunctional_of_ramified`:
+  $`z(s, \omega) = L(s, \omega) z_0(s, \omega)` on the half-plane of convergence.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional_indicatorInteger_of_unramified`:
+  $`z_0(s, \omega)(1_{\mathcal{O}}) = \nu(\mathcal{O}[K]^x)`.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional_ne_zero`,
+  {forward}`TauCeti.TateZeta.eigendistributions_ne_bot`: $`z_0(s, \omega) \ne 0`, so
+  $`S'(\omega) \ne 0` for every quasi-character $`\omega`.
+* {forward}`TauCeti.TateZeta.normalizedZetaFunctional_eq_smul_evalₗ_zero`:
+  $`z_0(s, \omega) = \nu(\mathcal{O}[K]^x) \delta_0` when $`\omega \omega_s = 1`.
 
 ## References
 
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, pp. 115–119, (3.5)–(3.17).
 -/
 
@@ -98,10 +111,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 /-- The local zeta integral `z(s, ω; f)` for `ν` and the normalized absolute value. -/
 local notation "𝔷[" ν "]" => localZetaIntegral ν (fun x ↦ (normalizedAbsoluteValue _ x : ℝ))
 
-/-! ### The test function `1_𝒪` -/
+/-! ### The test function $`1_{\mathcal{O}}` -/
 
 variable (K) in
-/-- The indicator `1_𝒪` of the ring of integers, as a test function in `S(K)`. -/
+/-- The indicator $`1_{\mathcal{O}}` of the ring of integers, as a test function in $`S(K)`. -/
 def indicatorInteger : compactlySupported ℂ K ℂ :=
   ⟨⟨(𝒪[K] : Set K).indicator 1, isLocallyConstant_indicator_integer K⟩,
     mem_compactlySupported.2 (hasCompactSupport_indicator_integer K)⟩
@@ -113,7 +126,7 @@ theorem coe_indicatorInteger :
   (rfl)
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- Translating `1_𝒪` by a unit of `𝒪[K]` leaves it unchanged. -/
+/-- Translating $`1_{\mathcal{O}}` by a unit of $`\mathcal{O}[K]` leaves it unchanged. -/
 theorem compactlySupportedRep_indicatorInteger_of_mem_unitFiltration_zero {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) :
     compactlySupportedRep ℂ Kˣ K ℂ u (indicatorInteger K) = indicatorInteger K := by
@@ -122,7 +135,7 @@ theorem compactlySupportedRep_indicatorInteger_of_mem_unitFiltration_zero {u : K
   exact indicator_integer_mul_of_mem_unitFiltration_zero (inv_mem hu) x
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- `f - f(a⁻¹ ·)` vanishes at `0`. -/
+/-- $`f - f(a^{-1} \cdot)` vanishes at $`0`. -/
 private theorem sub_compactlySupportedRep_apply_zero (a : Kˣ) (f : compactlySupported ℂ K ℂ) :
     ((f - compactlySupportedRep ℂ Kˣ K ℂ a f : compactlySupported ℂ K ℂ) :
       LocallyConstant K ℂ) 0 = 0 := by
@@ -134,7 +147,8 @@ private theorem sub_compactlySupportedRep_apply_zero (a : Kˣ) (f : compactlySup
 variable (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ) (s : ℂ)
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- `f - f(0) 1_𝒪` is continuous and vanishes on all but finitely many valuation shells. -/
+/-- $`f - f(0) 1_{\mathcal{O}}` is continuous and vanishes on all but finitely many valuation
+shells. -/
 private theorem continuous_sub_indicator_and_exists_forall_valuationShell
     (f : compactlySupported ℂ K ℂ) :
     Continuous (fun x ↦ (f : LocallyConstant K ℂ) x -
@@ -147,7 +161,7 @@ private theorem continuous_sub_indicator_and_exists_forall_valuationShell
     exists_forall_valuationShell_sub_indicator_eq_zero
       (f : LocallyConstant K ℂ).isLocallyConstant (mem_compactlySupported.1 f.property)⟩
 
-/-- The integrand of `z(s, ω; f - f(0) 1_𝒪)` is integrable for every `s`. -/
+/-- The integrand of $`z(s, \omega; f - f(0) 1_{\mathcal{O}})` is integrable for every {lean}`s`. -/
 private theorem integrable_sub_indicator (f : compactlySupported ℂ K ℂ) :
     Integrable (fun x : Kˣ ↦ ((f : LocallyConstant K ℂ) x - (f : LocallyConstant K ℂ) 0 *
       (𝒪[K] : Set K).indicator 1 (x : K)) * (ω x : ℂ) *
@@ -155,9 +169,10 @@ private theorem integrable_sub_indicator (f : compactlySupported ℂ K ℂ) :
   obtain ⟨hc, a, b, hab⟩ := continuous_sub_indicator_and_exists_forall_valuationShell f
   exact integrable_of_forall_valuationShell ν ω hc hab s
 
-/-- **The regularized zeta distribution** `R_s : f ↦ z(s, ω; f - f(0) 1_𝒪)` on `S(K)`. Since
-`f - f(0) 1_𝒪` vanishes near `0`, the integral converges absolutely for every `s ∈ ℂ`. For
-`ω = 1` and `s = 0` it is Kudla's lift `λ₀` of the Haar measure on `Kˣ`. -/
+/-- *The regularized zeta distribution* $`R_s : f \mapsto z(s, \omega; f - f(0) 1_{\mathcal{O}})` on
+$`S(K)`. Since $`f - f(0) 1_{\mathcal{O}}` vanishes near $`0`, the integral converges absolutely for
+every $`s \in \mathbb{C}`. For $`\omega = 1` and $`s = 0` it is Kudla's lift $`\lambda_0` of the
+Haar measure on $`K^x`. -/
 def regularizedZetaFunctional : Module.Dual ℂ (compactlySupported ℂ K ℂ) where
   toFun f := 𝔷[ν] ω (fun x ↦ (f : LocallyConstant K ℂ) x -
     (f : LocallyConstant K ℂ) 0 * (𝒪[K] : Set K).indicator 1 x) s
@@ -180,15 +195,15 @@ theorem regularizedZetaFunctional_apply (f : compactlySupported ℂ K ℂ) :
       (f : LocallyConstant K ℂ) 0 * (𝒪[K] : Set K).indicator 1 x) s :=
   (rfl)
 
-/-- On a test function vanishing at `0`, the regularized distribution is the zeta integral. -/
+/-- On a test function vanishing at $`0`, the regularized distribution is the zeta integral. -/
 theorem regularizedZetaFunctional_apply_of_apply_zero {f : compactlySupported ℂ K ℂ}
     (hf : (f : LocallyConstant K ℂ) 0 = 0) :
     regularizedZetaFunctional ν ω s f = 𝔷[ν] ω (f : LocallyConstant K ℂ) s := by
   rw [regularizedZetaFunctional_apply]
   simp [hf]
 
-/-- On the extension by zero of a test function on `Kˣ`, the regularized distribution is the zeta
-integral: `R_s` restricts to `ω(x) |x| ^ s d^×x` on `C_c^∞(Kˣ)`. -/
+/-- On the extension by zero of a test function on $`K^x`, the regularized distribution is the zeta
+integral: $`R_s` restricts to $`\omega(x) |x|^s \, d^{\times}x` on $`C_c^{\infty}(K^x)`. -/
 theorem regularizedZetaFunctional_apply_extendByZeroUnits (f : compactlySupported ℂ Kˣ ℂ) :
     regularizedZetaFunctional ν ω s (extendByZeroUnits ℂ K ℂ f) =
       ∫ x, (f : LocallyConstant Kˣ ℂ) x * (ω x : ℂ) *
@@ -197,7 +212,7 @@ theorem regularizedZetaFunctional_apply_extendByZeroUnits (f : compactlySupporte
     (extendByZeroUnits_apply_of_not_isUnit f not_isUnit_zero), localZetaIntegral_def]
   simp only [extendByZeroUnits_apply_val]
 
-/-- `R_s` vanishes on `1_𝒪`. -/
+/-- $`R_s` vanishes on $`1_{\mathcal{O}}`. -/
 @[simp]
 theorem regularizedZetaFunctional_indicatorInteger :
     regularizedZetaFunctional ν ω s (indicatorInteger K) = 0 := by
@@ -205,14 +220,15 @@ theorem regularizedZetaFunctional_indicatorInteger :
   simp only [Set.indicator_of_mem (zero_mem 𝒪[K]), Pi.one_apply, one_mul, sub_self]
   simp [localZetaIntegral_def]
 
-/-- `s ↦ R_s(f)` is entire: it is a Laurent polynomial in `q ^ (-s)`. -/
+/-- $`s \mapsto R_s(f)` is entire: it is a Laurent polynomial in $`q^{-s}`. -/
 theorem differentiable_regularizedZetaFunctional_apply (f : compactlySupported ℂ K ℂ) :
     Differentiable ℂ fun s ↦ regularizedZetaFunctional ν ω s f := by
   obtain ⟨hc, a, b, hab⟩ := continuous_sub_indicator_and_exists_forall_valuationShell f
   exact differentiable_localZetaIntegral_of_forall_valuationShell ν ω hc hab
 
-/-- **The zeta distribution in terms of the regularized one.** On the half-plane `re s + r > 0`
-of absolute convergence, `z(s, ω) = R_s + z(s, ω; 1_𝒪) δ₀`. -/
+/-- *The zeta distribution in terms of the regularized one.* On the half-plane
+{forward_lean}`re s + r > 0` of absolute convergence,
+$`z(s, \omega) = R_s + z(s, \omega; 1_{\mathcal{O}}) \delta_0`. -/
 theorem localZetaFunctional_eq_regularizedZetaFunctional_add {s : ℂ}
     (hs : 0 < s.re + characterExponent K ω) :
     localZetaFunctional ν ω hs = regularizedZetaFunctional ν ω s +
@@ -230,8 +246,8 @@ theorem localZetaFunctional_eq_regularizedZetaFunctional_add {s : ℂ}
     LinearMap.add_apply, LinearMap.smul_apply, regularizedZetaFunctional_apply,
     compactlySupported.evalₗ_apply, smul_eq_mul, mul_comm]
 
-/-- On test functions vanishing at `0`, the regularized distribution is an `ω ω_s`-eigenvector:
-`R_s(f(a⁻¹ ·)) = ω(a) |a| ^ s R_s(f)`. -/
+/-- On test functions vanishing at $`0`, the regularized distribution is an
+$`\omega \omega_s`-eigenvector: $`R_s(f(a^{-1} \cdot)) = \omega(a) |a|^s R_s(f)`. -/
 theorem regularizedZetaFunctional_compactlySupportedRep_of_apply_zero (a : Kˣ)
     {f : compactlySupported ℂ K ℂ} (hf : (f : LocallyConstant K ℂ) 0 = 0) :
     regularizedZetaFunctional ν ω s (compactlySupportedRep ℂ Kˣ K ℂ a f) =
@@ -243,8 +259,9 @@ theorem regularizedZetaFunctional_compactlySupportedRep_of_apply_zero (a : Kˣ)
     regularizedZetaFunctional_apply_of_apply_zero _ _ _ hf, coe_compactlySupportedRep_units,
     localZetaIntegral_comp_inv_mul]
 
-/-- **The translation law of `R_s`.** Translating a test function `f` by `a ∈ Kˣ` multiplies
-`R_s(f)` by `ω(a) |a| ^ s`, up to the defect `f(0) R_s(1_𝒪(a⁻¹ ·))`. -/
+/-- *The translation law of $`R_s`.* Translating a test function {lean}`f` by $`a \in K^x`
+multiplies $`R_s(f)` by $`\omega(a) |a|^s`, up to the defect
+$`f(0) R_s(1_{\mathcal{O}}(a^{-1} \cdot))`. -/
 theorem regularizedZetaFunctional_compactlySupportedRep (a : Kˣ) (f : compactlySupported ℂ K ℂ) :
     regularizedZetaFunctional ν ω s (compactlySupportedRep ℂ Kˣ K ℂ a f) =
       ((ω * normalizedAbsCpowCharacter K s) a : ℂ) * regularizedZetaFunctional ν ω s f +
@@ -264,8 +281,8 @@ theorem regularizedZetaFunctional_compactlySupportedRep (a : Kˣ) (f : compactly
   rw [map_add, map_smul, map_add, map_smul,
     regularizedZetaFunctional_compactlySupportedRep_of_apply_zero _ _ _ a hk, smul_eq_mul, hRf]
 
-/-- **`R_s` under units.** Translating by `u ∈ 𝒪[K]ˣ` multiplies `R_s` by `ω(u)`: for `ω = 1` the
-lift `λ₀` is `𝒪[K]ˣ`-invariant. -/
+/-- *$`R_s` under units.* Translating by $`u \in \mathcal{O}[K]^x` multiplies $`R_s` by
+$`\omega(u)`: for $`\omega = 1` the lift $`\lambda_0` is $`\mathcal{O}[K]^x`-invariant. -/
 theorem regularizedZetaFunctional_compactlySupportedRep_of_mem_unitFiltration_zero {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) (f : compactlySupported ℂ K ℂ) :
     regularizedZetaFunctional ν ω s (compactlySupportedRep ℂ Kˣ K ℂ u f) =
@@ -275,7 +292,8 @@ theorem regularizedZetaFunctional_compactlySupportedRep_of_mem_unitFiltration_ze
     regularizedZetaFunctional_indicatorInteger, mul_zero, add_zero]
   simp [coe_normalizedAbsCpowCharacter_apply, normalizedAbsoluteValue_of_mem_unitFiltration_zero hu]
 
-/-- `R_s(1_𝒪(ϖ⁻¹ ·)) = -∫_{𝒪[K]ˣ} ω dν` for a uniformizer `ϖ`. -/
+/-- $`R_s(1_{\mathcal{O}}(\varpi^{-1} \cdot)) = -\int_{\mathcal{O}[K]^x} \omega \, d\nu` for a
+uniformizer {lean}`ϖ`. -/
 private theorem regularizedZetaFunctional_compactlySupportedRep_indicatorInteger_of_isUniformizer
     {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) :
     regularizedZetaFunctional ν ω s (compactlySupportedRep ℂ Kˣ K ℂ ϖ (indicatorInteger K)) =
@@ -293,9 +311,11 @@ private theorem regularizedZetaFunctional_compactlySupportedRep_indicatorInteger
   · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]
     simp
 
-/-- **Kudla's (3.13).** For unramified `ω` and a uniformizer `ϖ`, translating by `ϖ` gives
-`R_s(f(ϖ⁻¹ ·)) = ω(ϖ) q ^ (-s) R_s(f) - ν(𝒪[K]ˣ) f(0)`. For `ω = 1` and `s = 0` this is
-`r′(ϖ) λ₀ = λ₀ - ν(𝒪[K]ˣ) δ₀`: the lift `λ₀` of the Haar measure is not invariant. -/
+/-- *Kudla's (3.13).* For unramified {lean}`ω` and a uniformizer {lean}`ϖ`, translating by {lean}`ϖ`
+gives $`R_s(f(\varpi^{-1} \cdot)) = \omega(\varpi) q^{-s} R_s(f) - \nu(\mathcal{O}[K]^x) f(0)`. For
+$`\omega = 1` and $`s = 0` this is
+$`r'(\varpi) \lambda_0 = \lambda_0 - \nu(\mathcal{O}[K]^x) \delta_0`: the lift $`\lambda_0` of the
+Haar measure is not invariant. -/
 theorem regularizedZetaFunctional_compactlySupportedRep_of_isUniformizer
     {ω : Kˣ →ₜ* ℂˣ} (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ)
     (f : compactlySupported ℂ K ℂ) :
@@ -312,7 +332,7 @@ theorem regularizedZetaFunctional_compactlySupportedRep_of_isUniformizer
     coe_normalizedAbsCpowCharacter_apply_of_isUniformizer s hϖ, Complex.real_smul, mul_one]
   ring
 
-/-- For ramified `ω`, `R_s` vanishes on every translate of `1_𝒪`. -/
+/-- For ramified {lean}`ω`, $`R_s` vanishes on every translate of $`1_{\mathcal{O}}`. -/
 private theorem regularizedZetaFunctional_compactlySupportedRep_indicatorInteger_of_ramified
     {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) (a : Kˣ) :
     regularizedZetaFunctional ν ω s
@@ -323,7 +343,8 @@ private theorem regularizedZetaFunctional_compactlySupportedRep_indicatorInteger
   simp only [coe_compactlySupportedRep_units, coe_indicatorInteger, mul_left_comm _ (v : K),
     indicator_integer_mul_of_mem_unitFiltration_zero hv]
 
-/-- **The ramified translation law.** For ramified `ω`, `R_s` is an `ω ω_s`-eigendistribution. -/
+/-- *The ramified translation law.* For ramified {lean}`ω`, $`R_s` is an
+$`\omega \omega_s`-eigendistribution. -/
 theorem regularizedZetaFunctional_mem_eigendistributions_of_ramified
     {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) :
     regularizedZetaFunctional ν ω s ∈
@@ -333,11 +354,12 @@ theorem regularizedZetaFunctional_mem_eigendistributions_of_ramified
     regularizedZetaFunctional_compactlySupportedRep_indicatorInteger_of_ramified ν s hω, mul_zero,
     add_zero, MonoidHom.coe_ofClass]
 
-/-! ### The Haar measure on `Kˣ` does not extend to an invariant distribution -/
+/-! ### The Haar measure on $`K^x` does not extend to an invariant distribution -/
 
-/-- **`d^×x` has no invariant extension.** No `Kˣ`-invariant distribution `T` on `S(K)` restricts
-to the Haar measure `ν` on `C_c^∞(Kˣ)`: `T` vanishes on the extension by zero of the indicator of
-`𝒪[K]ˣ`, which is `1_𝒪 - 1_𝒪(ϖ⁻¹ ·)`, while `ν(𝒪[K]ˣ) > 0`. -/
+/-- *$`d^{\times}x` has no invariant extension.* No $`K^x`-invariant distribution {lean}`T` on
+$`S(K)` restricts to the Haar measure {lean}`ν` on $`C_c^{\infty}(K^x)`: {lean}`T` vanishes on the
+extension by zero of the indicator of $`\mathcal{O}[K]^x`, which is
+$`1_{\mathcal{O}} - 1_{\mathcal{O}}(\varpi^{-1} \cdot)`, while $`\nu(\mathcal{O}[K]^x) > 0`. -/
 theorem exists_apply_extendByZeroUnits_ne_integral {T : Module.Dual ℂ (compactlySupported ℂ K ℂ)}
     (hT : T ∈ eigendistributions (1 : Kˣ →* ℂˣ)) :
     ∃ f : compactlySupported ℂ Kˣ ℂ,
@@ -373,11 +395,13 @@ theorem exists_apply_extendByZeroUnits_ne_integral {T : Module.Dual ℂ (compact
 
 /-! ### The normalized zeta distribution -/
 
-/-- **Kudla's normalized zeta distribution** `z₀(s, ω)`, for every `s ∈ ℂ`. For ramified `ω` it is
-the regularized distribution `R_s : f ↦ z(s, ω; f - f(0) 1_𝒪)`; for unramified `ω` it is
-Kudla's (3.5) `f ↦ z(s, ω; f - f(ϖ⁻¹ ·))`, computed with a chosen uniformizer `ϖ`, on which it
-does not depend (`TauCeti.TateZeta.normalizedZetaFunctional_apply_of_unramified`). On the
-half-plane of convergence it is `L(s, ω)⁻¹ z(s, ω)`. -/
+/-- *Kudla's normalized zeta distribution* $`z_0(s, \omega)`, for every $`s \in \mathbb{C}`. For
+ramified {lean}`ω` it is the regularized distribution
+$`R_s : f \mapsto z(s, \omega; f - f(0) 1_{\mathcal{O}})`; for unramified {lean}`ω` it is Kudla's
+(3.5) $`f \mapsto z(s, \omega; f - f(\varpi^{-1} \cdot))`, computed with a chosen uniformizer
+$`\varpi`, on which it does not depend
+({forward}`TauCeti.TateZeta.normalizedZetaFunctional_apply_of_unramified`). On the half-plane of
+convergence it is $`L(s, \omega)^{-1} z(s, \omega)`. -/
 def normalizedZetaFunctional : Module.Dual ℂ (compactlySupported ℂ K ℂ) :=
   open Classical in
   if unitFiltration K 0 ≤ ω.ker then
@@ -387,13 +411,13 @@ def normalizedZetaFunctional : Module.Dual ℂ (compactlySupported ℂ K ℂ) :=
 
 variable {ω}
 
-/-- **Ramified `z₀`.** For ramified `ω`, `z₀(s, ω) = R_s`. -/
+/-- *Ramified $`z_0`.* For ramified {lean}`ω`, $`z_0(s, \omega) = R_s`. -/
 theorem normalizedZetaFunctional_of_ramified (hω : ¬ unitFiltration K 0 ≤ ω.ker) :
     normalizedZetaFunctional ν ω s = regularizedZetaFunctional ν ω s := by
   simp only [normalizedZetaFunctional, hω, ↓reduceIte]
 
-/-- The unramified branch of `z₀(s, ω)`, unfolded at the chosen uniformizer `ϖ₀`:
-`z₀(s, ω) f = R_s (f - f(ϖ₀⁻¹ ·))`. -/
+/-- The unramified branch of $`z_0(s, \omega)`, unfolded at the chosen uniformizer $`\varpi_0`:
+$`z_0(s, \omega) f = R_s (f - f(\varpi_0^{-1} \cdot))`. -/
 private theorem normalizedZetaFunctional_apply_of_unramified_choose
     (hω : unitFiltration K 0 ≤ ω.ker) (f : compactlySupported ℂ K ℂ) :
     normalizedZetaFunctional ν ω s f = regularizedZetaFunctional ν ω s
@@ -401,8 +425,8 @@ private theorem normalizedZetaFunctional_apply_of_unramified_choose
   simp only [normalizedZetaFunctional, hω, ↓reduceIte, LinearMap.comp_apply, LinearMap.sub_apply,
     LinearMap.id_apply]
 
-/-- **Unramified `z₀`.** For unramified `ω` and any uniformizer `ϖ`,
-`z₀(s, ω) = (1 - ω(ϖ) q ^ (-s)) R_s + ν(𝒪[K]ˣ) δ₀`. -/
+/-- *Unramified $`z_0`.* For unramified {lean}`ω` and any uniformizer {lean}`ϖ`,
+$`z_0(s, \omega) = (1 - \omega(\varpi) q^{-s}) R_s + \nu(\mathcal{O}[K]^x) \delta_0`. -/
 theorem normalizedZetaFunctional_of_unramified (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) :
     normalizedZetaFunctional ν ω s =
@@ -422,8 +446,8 @@ theorem normalizedZetaFunctional_of_unramified (hω : unitFiltration K 0 ≤ ω.
     smul_eq_mul]
   ring
 
-/-- **Kudla's (3.5).** For unramified `ω` and any uniformizer `ϖ`,
-`z₀(s, ω)(f) = z(s, ω; f - f(ϖ⁻¹ ·))`: the integrand vanishes near `0`. -/
+/-- *Kudla's (3.5).* For unramified {lean}`ω` and any uniformizer {lean}`ϖ`,
+$`z_0(s, \omega)(f) = z(s, \omega; f - f(\varpi^{-1} \cdot))`: the integrand vanishes near $`0`. -/
 theorem normalizedZetaFunctional_apply_of_unramified (hω : unitFiltration K 0 ≤ ω.ker)
     {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) (f : compactlySupported ℂ K ℂ) :
     normalizedZetaFunctional ν ω s f = 𝔷[ν] ω (fun x ↦ (f : LocallyConstant K ℂ) x -
@@ -441,7 +465,7 @@ theorem normalizedZetaFunctional_apply_of_unramified (hω : unitFiltration K 0 �
     smul_eq_mul]
   ring
 
-/-- **`z₀(s, ω)` is an `ω ω_s`-eigendistribution** for every `s ∈ ℂ`. -/
+/-- *$`z_0(s, \omega)` is an $`\omega \omega_s`-eigendistribution* for every $`s \in \mathbb{C}`. -/
 theorem normalizedZetaFunctional_mem_eigendistributions (ω : Kˣ →ₜ* ℂˣ) :
     normalizedZetaFunctional ν ω s ∈
       eigendistributions ((ω * normalizedAbsCpowCharacter K s : Kˣ →ₜ* ℂˣ) : Kˣ →* ℂˣ) := by
@@ -461,7 +485,8 @@ theorem normalizedZetaFunctional_mem_eigendistributions (ω : Kˣ →ₜ* ℂˣ)
   · rw [normalizedZetaFunctional_of_ramified ν s hω]
     exact regularizedZetaFunctional_mem_eigendistributions_of_ramified ν s hω
 
-/-- **`z₀` is holomorphic**: `s ↦ z₀(s, ω)(f)` is entire, for every test function `f`. -/
+/-- *$`z_0` is holomorphic*: $`s \mapsto z_0(s, \omega)(f)` is entire, for every test function
+{lean}`f`. -/
 theorem differentiable_normalizedZetaFunctional_apply (ω : Kˣ →ₜ* ℂˣ)
     (f : compactlySupported ℂ K ℂ) :
     Differentiable ℂ fun s ↦ normalizedZetaFunctional ν ω s f := by
@@ -475,8 +500,8 @@ theorem differentiable_normalizedZetaFunctional_apply (ω : Kˣ →ₜ* ℂˣ)
   · simp_rw [normalizedZetaFunctional_of_ramified ν _ hω]
     exact differentiable_regularizedZetaFunctional_apply ν ω f
 
-/-- **Ramified local theory (3.16).** For ramified `ω` and `re s + r > 0`, `z(s, ω) = z₀(s, ω)`:
-the local `L`-factor is `1`. -/
+/-- *Ramified local theory (3.16).* For ramified {lean}`ω` and {forward_lean}`re s + r > 0`,
+$`z(s, \omega) = z_0(s, \omega)`: the local $`L`-factor is $`1`. -/
 theorem localZetaFunctional_eq_normalizedZetaFunctional_of_ramified
     (hω : ¬ unitFiltration K 0 ≤ ω.ker) {s : ℂ} (hs : 0 < s.re + characterExponent K ω) :
     localZetaFunctional ν ω hs = normalizedZetaFunctional ν ω s := by
@@ -484,8 +509,9 @@ theorem localZetaFunctional_eq_normalizedZetaFunctional_of_ramified
     localZetaIntegral_indicator_integer_of_ramified ν hω, zero_smul, add_zero,
     normalizedZetaFunctional_of_ramified ν s hω]
 
-/-- **Unramified local theory (3.6).** For unramified `ω`, a uniformizer `ϖ` and
-`re s + r > 0`, `(1 - ω(ϖ) q ^ (-s)) z(s, ω) = z₀(s, ω)`, that is `z(s, ω) = L(s, ω) z₀(s, ω)`. -/
+/-- *Unramified local theory (3.6).* For unramified {lean}`ω`, a uniformizer {lean}`ϖ` and
+{forward_lean}`re s + r > 0`, $`(1 - \omega(\varpi) q^{-s}) z(s, \omega) = z_0(s, \omega)`, that is
+$`z(s, \omega) = L(s, \omega) z_0(s, \omega)`. -/
 theorem smul_localZetaFunctional_eq_normalizedZetaFunctional_of_unramified
     (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) {s : ℂ}
     (hs : 0 < s.re + characterExponent K ω) :
@@ -497,8 +523,9 @@ theorem smul_localZetaFunctional_eq_normalizedZetaFunctional_of_unramified
     normalizedZetaFunctional_of_unramified ν s hω hϖ, smul_add, smul_smul, mul_left_comm,
     mul_inv_cancel₀ hX, mul_one]
 
-/-- **Kudla's (3.8).** For unramified `ω`, `z₀(s, ω)(1_𝒪) = ν(𝒪[K]ˣ)` for every `s`; with the
-Haar measure `TauCeti.unitsHaar K` this is `1`. -/
+/-- *Kudla's (3.8).* For unramified {lean}`ω`,
+$`z_0(s, \omega)(1_{\mathcal{O}}) = \nu(\mathcal{O}[K]^x)` for every {lean}`s`; with the Haar
+measure {lean}`TauCeti.unitsHaar K` this is $`1`. -/
 theorem normalizedZetaFunctional_indicatorInteger_of_unramified
     (hω : unitFiltration K 0 ≤ ω.ker) :
     normalizedZetaFunctional ν ω s (indicatorInteger K) = ν.real (unitFiltration K 0 : Set Kˣ) := by
@@ -506,8 +533,9 @@ theorem normalizedZetaFunctional_indicatorInteger_of_unramified
   rw [normalizedZetaFunctional_of_unramified ν s hω hϖ]
   simp [regularizedZetaFunctional_indicatorInteger, coe_indicatorInteger]
 
-/-- **`z₀(s, ω)` is nonzero** for every `s ∈ ℂ`: it takes the value `ν(𝒪[K]ˣ)` at `1_𝒪` for
-unramified `ω`, and the value `ν(U(K, c(ω)))` at Tate's test vector for ramified `ω`. -/
+/-- *$`z_0(s, \omega)` is nonzero* for every $`s \in \mathbb{C}`: it takes the value
+$`\nu(\mathcal{O}[K]^x)` at $`1_{\mathcal{O}}` for unramified {lean}`ω`, and the value
+$`\nu(U(K, c(\omega)))` at Tate's test vector for ramified {lean}`ω`. -/
 theorem normalizedZetaFunctional_ne_zero (ω : Kˣ →ₜ* ℂˣ) : normalizedZetaFunctional ν ω s ≠ 0 := by
   intro h
   by_cases hω : unitFiltration K 0 ≤ ω.ker
@@ -520,8 +548,8 @@ theorem normalizedZetaFunctional_ne_zero (ω : Kˣ →ₜ* ℂˣ) : normalizedZe
     exact (measureReal_unitFiltration_pos ν _).ne' (ofReal_eq_zero.1
       ((localZetaIntegral_gammaTestFunction ω ν s).symm.trans this))
 
-/-- **Every quasi-character has a nonzero eigendistribution**: `z₀(0, ω)` is a nonzero element of
-`S′(ω)`. -/
+/-- *Every quasi-character has a nonzero eigendistribution*: $`z_0(0, \omega)` is a nonzero element
+of $`S'(\omega)`. -/
 theorem eigendistributions_ne_bot (ω : Kˣ →ₜ* ℂˣ) :
     eigendistributions (G₀ := K) (ω : Kˣ →* ℂˣ) ≠ ⊥ := by
   have hz := normalizedZetaFunctional_mem_eigendistributions (unitsHaar K) 0 ω
@@ -532,8 +560,9 @@ theorem eigendistributions_ne_bot (ω : Kˣ →ₜ* ℂˣ) :
   exact fun h ↦ normalizedZetaFunctional_ne_zero (unitsHaar K) 0 ω
     ((Submodule.eq_bot_iff _).1 h _ hz)
 
-/-- **`z₀` at the poles of `L(s, ω)`.** If `ω ω_s = 1`, then `z₀(s, ω) = ν(𝒪[K]ˣ) δ₀`; for
-instance `z₀(0, 1) = δ₀` with the Haar measure `TauCeti.unitsHaar K`. -/
+/-- *$`z_0` at the poles of $`L(s, \omega)`.* If $`\omega \omega_s = 1`, then
+$`z_0(s, \omega) = \nu(\mathcal{O}[K]^x) \delta_0`; for instance $`z_0(0, 1) = \delta_0` with the
+Haar measure {lean}`TauCeti.unitsHaar K`. -/
 theorem normalizedZetaFunctional_eq_smul_evalₗ_zero
     (h : ω * normalizedAbsCpowCharacter K s = 1) :
     normalizedZetaFunctional ν ω s =

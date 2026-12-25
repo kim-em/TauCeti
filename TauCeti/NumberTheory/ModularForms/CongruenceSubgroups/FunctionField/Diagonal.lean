@@ -8,47 +8,56 @@ module
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.CoeffAction
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.Action
 public import TauCeti.Analysis.Complex.RootsOfUnity.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `diag(1, d)` on the modular function field `F_N`
+# The action of $`\operatorname{diag}(1, d)` on the modular function field $`F_N`
 
-Every element `F` of the field `F_N` of modular functions of level `N` has its Laurent expansion
-at `∞`, in `q = exp (2πiτ / N)`, with coefficients in `ℚ(ζ_N)`, where `ζ_N = exp (2πi / N)`. For a
-unit `d` modulo `N`, applying the automorphism `ζ_N ↦ ζ_N^d` of `ℚ(ζ_N)` to these coefficients
-gives the expansion of another element of `F_N`. This constructs the diagonal subgroup action
-(`TauCeti.modularFunctionFieldDiagAction`). We compute its joint fixed points with the separate
-`SL(2, ℤ/Nℤ)` right action.
+Every element $`F` of the field $`F_N` of modular functions of level $`N` has its Laurent expansion
+at $`\infty`, in $`q = \exp(2\pi i\tau / N)`, with coefficients in $`\mathbb{Q}(\zeta_N)`, where
+$`\zeta_N = \exp(2\pi i / N)`. For a unit $`d` modulo $`N`, applying the automorphism
+$`\zeta_N \mapsto \zeta_N^d` of $`\mathbb{Q}(\zeta_N)` to these coefficients gives the expansion of
+another element of $`F_N`. This constructs the diagonal subgroup action
+({forward}`TauCeti.modularFunctionFieldDiagAction`). We compute its joint fixed points with the
+separate $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` right action.
 
-The coefficient automorphism is the restriction to `ℚ(ζ_N)` of any field endomorphism `σ` of `ℂ`
-with `σ ζ_N = ζ_N^d`. Such a `σ` exists (`Units.exists_ringEquiv_apply_stdAddChar_one`), and its
-restriction depends only on `d`. We restrict the coefficient action
-`TauCeti.modularFunctionCoeffAction` on `ℂ(X(N))` to `F_N`; its Laurent coefficients remain in
-`ℚ(ζ_N)`. The generator formulas and rational fixed points follow from the upstream Fricke
-and coefficient descent lemmas.
+The coefficient automorphism is the restriction to $`\mathbb{Q}(\zeta_N)` of any field endomorphism
+$`\sigma` of $`\mathbb{C}` with $`\sigma \zeta_N = \zeta_N^d`. Such a $`\sigma` exists
+({name}`Units.exists_ringEquiv_apply_stdAddChar_one`), and its restriction depends only on $`d`. We
+restrict the coefficient action {name}`TauCeti.modularFunctionCoeffAction` on $`\mathbb{C}(X(N))` to
+$`F_N`; its Laurent coefficients remain in $`\mathbb{Q}(\zeta_N)`. The generator formulas and
+rational fixed points follow from the upstream Fricke and coefficient descent lemmas.
 
-An element of `F_N` is fixed by every `diag(1, d)` exactly when its expansion has rational
-coefficients, because the field fixed by all automorphisms of `ℂ` is `ℚ` and every automorphism
-of `ℂ` sends `ζ_N` to some `ζ_N^d`. Together with the fixed field `ℚ(ζ_N)(j)` of `SL(2, ℤ/Nℤ)`,
-the joint fixed points of these two separate actions are exactly the level-one field
-`F₁ = ℚ(j)`.
+An element of $`F_N` is fixed by every $`\operatorname{diag}(1, d)` exactly when its expansion has
+rational coefficients, because the field fixed by all automorphisms of $`\mathbb{C}` is
+$`\mathbb{Q}` and every automorphism of $`\mathbb{C}` sends $`\zeta_N` to some $`\zeta_N^d`.
+Together with the fixed field $`\mathbb{Q}(\zeta_N)(j)` of
+$`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, the joint fixed points of these two separate
+actions are exactly the level-one field $`F_1 = \mathbb{Q}(j)`.
 
 ## Main declarations
 
-* `TauCeti.modularFunctionFieldDiagAction`: the action of `(ℤ/Nℤ)ˣ` on `F_N` by `diag(1, d)`.
-* `TauCeti.laurentQExpansion_modularFunctionFieldDiagAction`: `diag(1, d)` applies to every
-  Laurent coefficient a field endomorphism `σ` of `ℂ` with `σ ζ_N = ζ_N^d`.
-* `TauCeti.modularFunctionFieldDiagAction_modularFunctionFieldConst`,
-  `TauCeti.modularFunctionFieldDiagAction_modularFunctionFieldMapOfLevelOne` and
-  `TauCeti.modularFunctionFieldDiagAction_frickeModularFunction`: the action on the generators.
-* `TauCeti.modularFunctionFieldDiagAction_injective`: the action is faithful.
-* `TauCeti.forall_modularFunctionFieldDiagAction_apply_eq_iff`: the fixed elements are those with
-  rational Laurent coefficients.
-* `TauCeti.mem_fieldRange_modularFunctionFieldMapOfLevelOne_iff`: the elements fixed by
-  `SL(2, ℤ/Nℤ)` and by every `diag(1, d)` form the level-one field `ℚ(j)`.
+* {forward}`TauCeti.modularFunctionFieldDiagAction`: the action of
+  $`(\mathbb{Z}/N\mathbb{Z})^\times` on $`F_N` by $`\operatorname{diag}(1, d)`.
+* {forward}`TauCeti.laurentQExpansion_modularFunctionFieldDiagAction`: $`\operatorname{diag}(1, d)`
+  applies to every Laurent coefficient a field endomorphism $`\sigma` of $`\mathbb{C}` with
+  $`\sigma \zeta_N = \zeta_N^d`.
+* {forward}`TauCeti.modularFunctionFieldDiagAction_modularFunctionFieldConst`,
+  {forward}`TauCeti.modularFunctionFieldDiagAction_modularFunctionFieldMapOfLevelOne` and
+  {forward}`TauCeti.modularFunctionFieldDiagAction_frickeModularFunction`: the action on the
+  generators.
+* {forward}`TauCeti.modularFunctionFieldDiagAction_injective`: the action is faithful.
+* {forward}`TauCeti.forall_modularFunctionFieldDiagAction_apply_eq_iff`: the fixed elements are
+  those with rational Laurent coefficients.
+* {forward}`TauCeti.mem_fieldRange_modularFunctionFieldMapOfLevelOne_iff`: the elements fixed by
+  $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` and by every $`\operatorname{diag}(1, d)` form the
+  level-one field $`\mathbb{Q}(j)`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §6.1.
 -/
 
@@ -62,7 +71,7 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- The coefficient action preserves the arithmetic subfield `F_N`. -/
+/-- The coefficient action preserves the arithmetic subfield $`F_N`. -/
 private theorem modularFunctionCoeffAction_mem_modularFunctionField (σ : ℂ ≃+* ℂ)
     (F : modularFunctionField N) : modularFunctionCoeffAction N σ F ∈ modularFunctionField N := by
   obtain ⟨d, hd⟩ := ZMod.exists_map_stdAddChar_one_eq (N := N) σ
@@ -97,7 +106,7 @@ private theorem laurentQExpansion_coeffActionRestrict {σ : ℂ ≃+* ℂ} {τ :
   exact (d.coe_cyclotomicConjugate hσ ⟨_, mem_modularFunctionField.mp F.property n⟩).symm.trans
     (d.coe_cyclotomicConjugate hτ ⟨_, mem_modularFunctionField.mp F.property n⟩)
 
-/-- Equality in `F_N` can be checked on Laurent expansions at infinity. -/
+/-- Equality in $`F_N` can be checked on Laurent expansions at infinity. -/
 private theorem eq_of_laurentQExpansion_eq {F G : modularFunctionField N}
     (h : laurentQExpansion (cuspDatumInftyGamma N) F =
       laurentQExpansion (cuspDatumInftyGamma N) G) : F = G :=
@@ -112,10 +121,10 @@ private theorem diagLift_apply (d : (ZMod N)ˣ) :
   Classical.choose_spec d.exists_ringEquiv_apply_stdAddChar_one
 
 variable (N) in
-/-- **The action of `diag(1, d)` on `F_N`.** Restrict the coefficient action
-`TauCeti.modularFunctionCoeffAction` at an automorphism sending `ζ_N` to `ζ_N^d`.
-The restriction is independent of this choice. Since `(ℤ/Nℤ)ˣ` is commutative, the
-multiplication order needs no opposite. -/
+/-- *The action of $`\operatorname{diag}(1, d)` on $`F_N`.* Restrict the coefficient action
+{name}`TauCeti.modularFunctionCoeffAction` at an automorphism sending $`\zeta_N` to $`\zeta_N^d`.
+The restriction is independent of this choice. Since $`(\mathbb{Z}/N\mathbb{Z})^\times` is
+commutative, the multiplication order needs no opposite. -/
 def modularFunctionFieldDiagAction :
     (ZMod N)ˣ →* (modularFunctionField N ≃+* modularFunctionField N) where
   toFun d := coeffActionRestrict (diagLift d)
@@ -136,9 +145,10 @@ def modularFunctionFieldDiagAction :
       laurentQExpansion_coeffActionRestrict hτ hτ, HahnSeries.mapRingHom_comp,
       RingHom.comp_apply]
 
-/-- **`diag(1, d)` acts on Laurent coefficients.** If `σ` is a field endomorphism of `ℂ` with
-`σ ζ_N = ζ_N^d`, the Laurent expansion at `∞` of the image of `F` under `diag(1, d)` is the
-expansion of `F` with `σ` applied to every coefficient. -/
+/-- *$`\operatorname{diag}(1, d)` acts on Laurent coefficients.* If {lean}`σ` is a field
+endomorphism of $`\mathbb{C}` with $`\sigma \zeta_N = \zeta_N^d`, the Laurent expansion at $`\infty`
+of the image of {lean}`F` under $`\operatorname{diag}(1, d)` is the expansion of {lean}`F` with
+{lean}`σ` applied to every coefficient. -/
 theorem laurentQExpansion_modularFunctionFieldDiagAction {σ : ℂ →+* ℂ} {d : (ZMod N)ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N))
     (F : modularFunctionField N) :
@@ -158,8 +168,8 @@ theorem coe_modularFunctionFieldDiagAction_apply {σ : ℂ ≃+* ℂ} {d : (ZMod
   rw [laurentQExpansion_modularFunctionFieldDiagAction (σ := (σ : ℂ →+* ℂ)) hσ,
     laurentQExpansion_modularFunctionCoeffAction]
 
-/-- `diag(1, d)` sends the constant `c ∈ ℚ(ζ_N)` to `σ c`, for any field endomorphism `σ` of `ℂ`
-with `σ ζ_N = ζ_N^d`. -/
+/-- $`\operatorname{diag}(1, d)` sends the constant $`c \in \mathbb{Q}(\zeta_N)` to {lean}`σ c`, for
+any field endomorphism {lean}`σ` of $`\mathbb{C}` with $`\sigma \zeta_N = \zeta_N^d`. -/
 theorem coe_modularFunctionFieldDiagAction_modularFunctionFieldConst {σ : ℂ →+* ℂ}
     {d : (ZMod N)ˣ} (hσ : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N))
     (c : Subfield.closure {z : ℂ | z ^ N = 1}) :
@@ -183,8 +193,8 @@ theorem modularFunctionFieldDiagAction_modularFunctionFieldConst (d : (ZMod N)ˣ
     (diagLift_apply d), coe_modularFunctionFieldConst_apply,
     d.coe_cyclotomicConjugate (diagLift_apply d)]
 
-/-- `diag(1, d)` fixes every function pulled back from the level-one arithmetic field `ℚ(j)`;
-in particular it fixes `j`. -/
+/-- $`\operatorname{diag}(1, d)` fixes every function pulled back from the level-one arithmetic
+field $`\mathbb{Q}(j)`; in particular it fixes $`j`. -/
 @[simp]
 theorem modularFunctionFieldDiagAction_modularFunctionFieldMapOfLevelOne (d : (ZMod N)ˣ)
     (F : coeffSubfield ModularGroup.cuspDatumInfty ⊥) :
@@ -199,7 +209,7 @@ theorem modularFunctionFieldDiagAction_modularFunctionFieldMapOfLevelOne (d : (Z
   exact (compactifiedQuotientComap_mem_coeffSubfield_iff (D := cuspDatumInftyGamma N) _
     (by simp)).mpr F.property
 
-/-- `diag(1, d)` sends the Fricke function `f_(a₀, a₁)` to `f_(a₀, d a₁)`. -/
+/-- $`\operatorname{diag}(1, d)` sends the Fricke function $`f_{a_0, a_1}` to $`f_{a_0, d a_1}`. -/
 @[simp]
 theorem modularFunctionFieldDiagAction_frickeModularFunction (d : (ZMod N)ˣ)
     (a : Fin 2 → ZMod N) :
@@ -211,8 +221,8 @@ theorem modularFunctionFieldDiagAction_frickeModularFunction (d : (ZMod N)ˣ)
   exact modularFunctionCoeffAction_frickeMeromorphicFunction
     (σ := diagLift d) (diagLift_apply d) a
 
-/-- **The action of `diag(1, d)` is faithful**: only `d = 1` acts trivially, since `diag(1, d)`
-sends the constant `ζ_N` to `ζ_N^d`. -/
+/-- *The action of $`\operatorname{diag}(1, d)` is faithful*: only $`d = 1` acts trivially, since
+$`\operatorname{diag}(1, d)` sends the constant $`\zeta_N` to $`\zeta_N^d`. -/
 theorem modularFunctionFieldDiagAction_injective :
     Function.Injective (modularFunctionFieldDiagAction N) := by
   refine (injective_iff_map_eq_one _).mpr fun d hd ↦
@@ -222,8 +232,8 @@ theorem modularFunctionFieldDiagAction_injective :
 
 /-! ### Fixed fields -/
 
-/-- **The elements fixed by every `diag(1, d)`** are those whose Laurent expansion at `∞` has
-rational coefficients. -/
+/-- *The elements fixed by every $`\operatorname{diag}(1, d)`* are those whose Laurent expansion at
+$`\infty` has rational coefficients. -/
 theorem forall_modularFunctionFieldDiagAction_apply_eq_iff {F : modularFunctionField N} :
     (∀ d, modularFunctionFieldDiagAction N d F = F) ↔
       (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) ∈
@@ -243,9 +253,11 @@ theorem forall_modularFunctionFieldDiagAction_apply_eq_iff {F : modularFunctionF
     rw [coe_modularFunctionFieldDiagAction_apply (σ := diagLift d) (diagLift_apply d)]
     exact hF σ
 
-/-- **The elements fixed by `SL(2, ℤ/Nℤ)` and every `diag(1, d)` form `ℚ(j)`.** An element of
-`F_N` is fixed by every `g ∈ SL(2, ℤ/Nℤ)`, acting by fractional linear maps, and by every
-`diag(1, d)` exactly when it is pulled back from the level-one field `ℚ(j)`. -/
+/-- *The elements fixed by $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` and every
+$`\operatorname{diag}(1, d)` form $`\mathbb{Q}(j)`.* An element of $`F_N` is fixed by every
+$`g \in \operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, acting by fractional linear maps, and by
+every $`\operatorname{diag}(1, d)` exactly when it is pulled back from the level-one field
+$`\mathbb{Q}(j)`. -/
 theorem mem_fieldRange_modularFunctionFieldMapOfLevelOne_iff {F : modularFunctionField N} :
     F ∈ (modularFunctionFieldMapOfLevelOne N).fieldRange ↔
       (∀ g : SL(2, ZMod N), unop (modularFunctionFieldActionZMod N g) F = F) ∧

@@ -8,35 +8,41 @@ module
 public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
 public import Mathlib.LinearAlgebra.Span.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open subgroups of units span a finite extension of `ℚ_[p]`
+# Open subgroups of units span a finite extension of $`\mathbb{Q}_p`
 
-Let `K` be a finite extension of `ℚ_[p]`. This file shows that every open subgroup `I` of the unit
-group `𝒪[K]ˣ` spans `K` as a `ℚ_[p]`-vector space. Consequently a `ℚ_[p]`-algebra homomorphism out
-of `K` is determined by its values on `I`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p`. This file shows that every open subgroup $`I` of
+the unit group $`\mathcal{O}[K]^x` spans $`K` as a $`\mathbb{Q}_p`-vector space. Consequently a
+$`\mathbb{Q}_p`-algebra homomorphism out of $`K` is determined by its values on $`I`.
 
-The image of `I` in `K` is an open neighbourhood of `1`, so it contains `1 + x` for every `x`
-close enough to `0`; then `x = (1 + x) - 1` lies in the span. Every element of `K` is brought that
-close to `0` by a power of `p`, which is invertible in `ℚ_[p]`.
+The image of $`I` in $`K` is an open neighbourhood of $`1`, so it contains $`1 + x` for every $`x`
+close enough to $`0`; then $`x = (1 + x) - 1` lies in the span. Every element of $`K` is brought
+that close to $`0` by a power of $`p`, which is invertible in $`\mathbb{Q}_p`.
 
 This is the form in which a homomorphism of unit groups pins down a field embedding: two
-`ℚ_[p]`-algebra homomorphisms out of `K` (in particular, via `RingHom.toPadicAlgHom`, any two ring
-homomorphisms into a finite extension of `ℚ_[p]`) that agree on an open subgroup of units, as
-when both are read off a character of the Galois group through the Artin map, are equal.
+$`\mathbb{Q}_p`-algebra homomorphisms out of $`K` (in particular, via
+{name (scope := "TauCeti.NumberTheory.LocalField.FiniteExtension.PadicRingHom")}`RingHom.toPadicAlgHom`,
+any two ring homomorphisms into a finite extension of $`\mathbb{Q}_p`) that agree on an open
+subgroup of units, as when both are read off a character of the Galois group through the Artin map,
+are equal.
 
 ## Main results
 
-* `TauCeti.span_units_eq_top`: an open subgroup of `𝒪[K]ˣ` spans `K` over `ℚ_[p]`.
-* `TauCeti.algHom_ext_of_eqOn_units`: two `ℚ_[p]`-algebra homomorphisms out of `K` that agree
-  on an open subgroup of `𝒪[K]ˣ` are equal.
+* {forward}`TauCeti.span_units_eq_top`: an open subgroup of $`\mathcal{O}[K]^x` spans $`K` over
+  $`\mathbb{Q}_p`.
+* {forward}`TauCeti.algHom_ext_of_eqOn_units`: two $`\mathbb{Q}_p`-algebra homomorphisms out of $`K`
+  that agree on an open subgroup of $`\mathcal{O}[K]^x` are equal.
 
 ## References
 
-* S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*, Internat. J.
-  Math. **8** (1997), Lemma 4.1.
-* S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
-  J. London Math. Soc. (2) **112** (2025), Lemma 6.1.
+* S. Mochizuki, _A version of the Grothendieck conjecture for p-adic local fields_, Internat. J.
+  Math. *8* (1997), Lemma 4.1.
+* S.-H. Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
+  J. London Math. Soc. (2) *112* (2025), Lemma 6.1.
 -/
 
 public section
@@ -49,9 +55,9 @@ variable {p : ℕ} [Fact p.Prime]
   {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [FinitePadicExtension K p]
 
-/-- **An open subgroup of units spans** [Mochizuki 1997, Lem. 4.1; Hyeon 2025, Lem. 6.1]. For a
-finite extension `K` of `ℚ_[p]` and an open subgroup `I` of `𝒪[K]ˣ`, the image of `I` in `K` spans
-`K` as a `ℚ_[p]`-vector space. -/
+/-- *An open subgroup of units spans* \[Mochizuki 1997, Lem. 4.1; Hyeon 2025, Lem. 6.1\]. For a
+finite extension {lean}`K` of $`\mathbb{Q}_p` and an open subgroup {lean}`I` of $`\mathcal{O}[K]^x`,
+the image of {lean}`I` in {lean}`K` spans {lean}`K` as a $`\mathbb{Q}_p`-vector space. -/
 theorem span_units_eq_top (I : Subgroup 𝒪[K]ˣ) (hI : IsOpen (I : Set 𝒪[K]ˣ)) :
     Submodule.span ℚ_[p] ((fun u : 𝒪[K]ˣ ↦ ((u : 𝒪[K]) : K)) '' I) = ⊤ := by
   set S := (fun u : 𝒪[K]ˣ ↦ ((u : 𝒪[K]) : K)) '' I
@@ -80,9 +86,9 @@ theorem span_units_eq_top (I : Subgroup 𝒪[K]ˣ) (hI : IsOpen (I : Set 𝒪[K]
   convert Submodule.smul_mem _ ((p : ℚ_[p]) ^ k)⁻¹ hmem using 1
   simp [Algebra.smul_def, NeZero.ne (p : K)]
 
-/-- **Algebra homomorphisms are determined on an open subgroup of units.** Two `ℚ_[p]`-algebra
-homomorphisms out of a finite extension `K` of `ℚ_[p]` that agree on an open subgroup of
-`𝒪[K]ˣ` are equal. -/
+/-- *Algebra homomorphisms are determined on an open subgroup of units.* Two $`\mathbb{Q}_p`-algebra
+homomorphisms out of a finite extension {lean}`K` of $`\mathbb{Q}_p` that agree on an open subgroup
+of $`\mathcal{O}[K]^x` are equal. -/
 theorem algHom_ext_of_eqOn_units {Ω : Type*} [Semiring Ω] [Algebra ℚ_[p] Ω]
     (I : Subgroup 𝒪[K]ˣ) (hI : IsOpen (I : Set 𝒪[K]ˣ)) (f g : K →ₐ[ℚ_[p]] Ω)
     (hfg : ∀ u ∈ I, f ((u : 𝒪[K]) : K) = g ((u : 𝒪[K]) : K)) : f = g :=

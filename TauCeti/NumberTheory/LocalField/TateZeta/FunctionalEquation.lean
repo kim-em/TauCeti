@@ -19,90 +19,106 @@ import TauCeti.NumberTheory.LocalField.Units.FormMeasure
 import TauCeti.NumberTheory.LocalField.Units.Shell
 import TauCeti.Topology.Algebra.AddChar
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's local functional equation over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field (of either characteristic) with residue field of
-cardinality `q` and normalized absolute value `|·|`, `μ` an additive Haar measure on `K`, `ν` a
-Haar measure on `Kˣ`, `ψ` an additive character of `K` with values in the unit circle, and
-`ω : Kˣ → ℂˣ` a quasi-character of exponent `r` (`‖ω(x)‖ = |x| ^ r`). The test
-functions are the locally constant compactly supported `f : K → ℂ` (the Schwartz–Bruhat space
-`S(K)`), and the Fourier transform is the one with Tate's positive kernel,
+Let $`K` be a nonarchimedean local field (of either characteristic) with residue field of
+cardinality $`q` and normalized absolute value $`|\cdot|`, $`\mu` an additive Haar measure on $`K`,
+$`\nu` a Haar measure on $`K^x`, $`\psi` an additive character of $`K` with values in the unit
+circle, and $`\omega : K^x \to \mathbb{C}^x` a quasi-character of exponent $`r`
+($`\|\omega(x)\| = |x|^r`). The test functions are the locally constant compactly supported
+$`f : K \to \mathbb{C}` (the Schwartz–Bruhat space $`S(K)`), and the Fourier transform is the one
+with Tate's positive kernel,
 
-`𝓕f(y) = ∫ ψ(x y) f(x) dμ(x)`,
+$`\mathcal{F}f(y) = \int \psi(x y) f(x) \, d\mu(x)`,
 
-which is Mathlib's `Fourier.fourierIntegral ψ⁻¹ μ`: Mathlib's transform for `ψ` has the negative
-kernel `ψ(-(x y))`, and `ψ⁻¹(-(x y)) = ψ(x y)`. By
-`TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure`, `𝓕` maps `S(K)` to itself when `ψ` is
-continuous and nontrivial. Write
-`z(s, ω; f) = ∫_{Kˣ} f(x) ω(x) |x| ^ s dν(x)` (`TauCeti.TateZeta.localZetaIntegral`), which
-converges for `re s + r > 0`.
+which is Mathlib's {name}`Fourier.fourierIntegral` for $`\psi^{-1}` and $`\mu`: Mathlib's transform
+for $`\psi` has the negative kernel $`\psi(-(x y))`, and $`\psi^{-1}(-(x y)) = \psi(x y)`. By
+{module}`TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure`, $`\mathcal{F}` maps $`S(K)` to
+itself when $`\psi` is continuous and nontrivial. Write
+$`z(s, \omega; f) = \int_{K^x} f(x) \omega(x) |x|^s \, d\nu(x)`
+({name}`TauCeti.TateZeta.localZetaIntegral`), which converges for $`\operatorname{re} s + r > 0`.
 
-Tate's setting is a continuous nontrivial `ψ`, but the symmetric identity, the local functional
-equation and the holomorphy of `γ` below hold for every `ψ`: if `ψ` is discontinuous, `𝓕f`
-vanishes off `0`, and if `ψ = 1`, `𝓕f` is a constant, whose zeta integral `z(1 - s, ω⁻¹; 𝓕f)` is
-`0` on `re s + r < 1` (the integral diverges unless the constant is `0`). In both cases both sides
-of the functional equation are `0`, and so is `γ(s, ω, ψ)` below on `re s + r < 1`.
+Tate's setting is a continuous nontrivial $`\psi`, but the symmetric identity, the local functional
+equation and the holomorphy of $`\gamma` below hold for every $`\psi`: if $`\psi` is discontinuous,
+$`\mathcal{F}f` vanishes off $`0`, and if $`\psi = 1`, $`\mathcal{F}f` is a constant, whose zeta
+integral $`z(1 - s, \omega^{-1}; \mathcal{F}f)` is $`0` on $`\operatorname{re} s + r < 1` (the
+integral diverges unless the constant is $`0`). In both cases both sides of the functional equation
+are $`0`, and so is $`\gamma(s, \omega, \psi)` below on $`\operatorname{re} s + r < 1`.
 
-**Tate's local functional equation.** For `f, g ∈ S(K)` and `0 < re s + r < 1`,
+*Tate's local functional equation.* For $`f, g \in S(K)` and $`0 < \operatorname{re} s + r < 1`,
 
-`z(s, ω; f) z(1 - s, ω⁻¹; 𝓕g) = z(s, ω; g) z(1 - s, ω⁻¹; 𝓕f)`.
+$`z(s, \omega; f) z(1 - s, \omega^{-1}; \mathcal{F}g) = z(s, \omega; g) z(1 - s, \omega^{-1}; \mathcal{F}f)`.
 
-The proof is Tate's. Since `ω(u) |u| ^ s · ω⁻¹(u) |u| ^ (1 - s) = |u|`, the substitution
-`v = u t` turns the left side into `∫_t (∫_u f(u) 𝓕g(u t) |u| dν(u)) ω⁻¹(t) |t| ^ (1 - s) dν(t)`
-(`TauCeti.integral_mul_integral_eq_integral_integral_mul`). The measure `|u| dν(u)` is a
-positive multiple of `μ` on `Kˣ`
-(`TauCeti.exists_pos_forall_integral_eq_smul_integral_units`), so the inner integral is
-a multiple of `∫ f(x) 𝓕g(x t) dμ(x) = ∫∫ f(x) g(y) ψ(x y t) dμ(x) dμ(y)`, which is symmetric
-in `f` and `g` (`AddChar.integral_mul_fourierIntegral_mul_comm`).
+The proof is Tate's. Since $`\omega(u) |u|^s \cdot \omega^{-1}(u) |u|^{1 - s} = |u|`, the
+substitution $`v = u t` turns the left side into
+$`\int_t \left(\int_u f(u) \mathcal{F}g(u t) |u| \, d\nu(u)\right) \omega^{-1}(t) |t|^{1 - s} \, d\nu(t)`
+({name}`TauCeti.integral_mul_integral_eq_integral_integral_mul`). The measure $`|u| \, d\nu(u)` is a
+positive multiple of $`\mu` on $`K^x`
+({name}`TauCeti.exists_pos_forall_integral_eq_smul_integral_units`), so the inner integral is a
+multiple of
+$`\int f(x) \mathcal{F}g(x t) \, d\mu(x) = \iint f(x) g(y) \psi(x y t) \, d\mu(x) \, d\mu(y)`, which
+is symmetric in $`f` and $`g` ({name}`AddChar.integral_mul_fourierIntegral_mul_comm`).
 
-Evaluating at Tate's test vector `f₀ = 1_{U(K, c(ω))}`, the indicator of the unit subgroup on
-which `ω` is trivial (`c(ω)` the conductor exponent), whose zeta integral is the constant
-`ν(U(K, c(ω))) ≠ 0`, gives the **gamma factor** `γ(s, ω, ψ) = z(1 - s, ω⁻¹; 𝓕f₀) / z(s, ω; f₀)`
-and the functional equation `z(1 - s, ω⁻¹; 𝓕f) = γ(s, ω, ψ) z(s, ω; f)` for all `f`. The factor
-does not depend on `ν`, it is holomorphic on `re s + r < 1`, and it is the only constant with this
-property. Rescaling `μ` by `c` rescales `𝓕`, hence `γ`, by `c`.
+Evaluating at Tate's test vector $`f_0 = 1_{U(K, c(\omega))}`, the indicator of the unit subgroup on
+which $`\omega` is trivial ($`c(\omega)` the conductor exponent), whose zeta integral is the
+constant $`\nu(U(K, c(\omega))) \ne 0`, gives the *gamma factor*
+$`\gamma(s, \omega, \psi) = z(1 - s, \omega^{-1}; \mathcal{F}f_0) / z(s, \omega; f_0)` and the
+functional equation $`z(1 - s, \omega^{-1}; \mathcal{F}f) = \gamma(s, \omega, \psi) z(s, \omega; f)`
+for all $`f`. The factor does not depend on $`\nu`, it is holomorphic on
+$`\operatorname{re} s + r < 1`, and it is the only constant with this property. Rescaling $`\mu` by
+$`c` rescales $`\mathcal{F}`, hence $`\gamma`, by $`c`.
 
-For unramified `ω`, continuous nontrivial `ψ` of conductor exponent `0` and `μ(𝒪[K]) = 1`, `1_𝒪`
-is its own transform, so `γ(s, ω, ψ) = L(1 - s, ω⁻¹) / L(s, ω)` with
-`L(s, ω) = (1 - ω(ϖ) q ^ (-s))⁻¹` on the half-plane `re s + r < 1`: the `ε`-factor is `1`.
+For unramified $`\omega`, continuous nontrivial $`\psi` of conductor exponent $`0` and
+$`\mu(\mathcal{O}[K]) = 1`, $`1_{\mathcal{O}}` is its own transform, so
+$`\gamma(s, \omega, \psi) = L(1 - s, \omega^{-1}) / L(s, \omega)` with
+$`L(s, \omega) = (1 - \omega(\varpi) q^{-s})^{-1}` on the half-plane $`\operatorname{re} s + r < 1`:
+the $`\varepsilon`-factor is $`1`.
 
 ## Main definitions
 
-* `TauCeti.TateZeta.gammaTestFunction ω`: Tate's test vector `1_{U(K, c(ω))}`.
-* `TauCeti.TateZeta.gammaFactor ω μ ψ s`: the gamma factor `γ(s, ω, ψ)`.
+* {forward}`TauCeti.TateZeta.gammaTestFunction` ω: Tate's test vector $`1_{U(K, c(\omega))}`.
+* {forward}`TauCeti.TateZeta.gammaFactor` ω μ ψ s: the gamma factor $`\gamma(s, \omega, \psi)`.
 
 ## Main results
 
-* `TauCeti.TateZeta.localZetaIntegral_mul_localZetaIntegral_fourierIntegral_comm`: Tate's
-  symmetric identity on the strip `0 < re s + r < 1`.
-* `TauCeti.TateZeta.localZetaIntegral_functional_equation`:
-  `z(1 - s, ω⁻¹; 𝓕f) = γ(s, ω, ψ) z(s, ω; f)` on the strip, for every Haar measure `ν`.
-* `TauCeti.TateZeta.eq_gammaFactor_of_forall`, `TauCeti.TateZeta.gammaFactor_eq`: uniqueness of
-  `γ` and its independence of `ν`.
-* `TauCeti.TateZeta.differentiableOn_gammaFactor`: `γ` is holomorphic on `re s + r < 1`.
-* `TauCeti.TateZeta.gammaFactor_of_unramified`: the unramified computation on `re s + r < 1`,
-  from `AddChar.fourierIntegral_indicator_integer`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_mul_localZetaIntegral_fourierIntegral_comm`: Tate's
+  symmetric identity on the strip $`0 < \operatorname{re} s + r < 1`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_functional_equation`:
+  $`z(1 - s, \omega^{-1}; \mathcal{F}f) = \gamma(s, \omega, \psi) z(s, \omega; f)` on the strip, for
+  every Haar measure $`\nu`.
+* {forward}`TauCeti.TateZeta.eq_gammaFactor_of_forall`, {forward}`TauCeti.TateZeta.gammaFactor_eq`:
+  uniqueness of $`\gamma` and its independence of $`\nu`.
+* {forward}`TauCeti.TateZeta.differentiableOn_gammaFactor`: $`\gamma` is holomorphic on
+  $`\operatorname{re} s + r < 1`.
+* {forward}`TauCeti.TateZeta.gammaFactor_of_unramified`: the unramified computation on
+  $`\operatorname{re} s + r < 1`, from {name}`AddChar.fourierIntegral_indicator_integer`.
 
-The continuations are in `TauCeti.NumberTheory.LocalField.TateZeta.Continuation`. For ramified
-`ω`, the zeta integrals and `γ` agree on their half-planes with entire functions. For unramified
-`ω` they need not: `z(s, 1; 1_𝒪)` is `ν(𝒪[K]ˣ) (1 - q ^ (-s))⁻¹`, with a pole at `s = 0`. There
-`L(s, ω)⁻¹ z(s, ω; f)` and `L(1 - s, ω⁻¹)⁻¹ γ(s, ω, ψ)` agree with entire functions. For every
-`ω`, the zeta integrals and `γ` agree on their half-planes with meromorphic functions.
+The continuations are in {module -checked}`TauCeti.NumberTheory.LocalField.TateZeta.Continuation`.
+For ramified $`\omega`, the zeta integrals and $`\gamma` agree on their half-planes with entire
+functions. For unramified $`\omega` they need not: $`z(s, 1; 1_{\mathcal{O}})` is
+$`\nu(\mathcal{O}[K]^x) (1 - q^{-s})^{-1}`, with a pole at $`s = 0`. There
+$`L(s, \omega)^{-1} z(s, \omega; f)` and $`L(1 - s, \omega^{-1})^{-1} \gamma(s, \omega, \psi)` agree
+with entire functions. For every $`\omega`, the zeta integrals and $`\gamma` agree on their
+half-planes with meromorphic functions.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.4, Lemma 2.4.2 and Theorem 2.4.1.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.4, Lemma 2.4.2 and Theorem 2.4.1.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, (3.23)–(3.26).
-* The argument follows `localTate_existsUnique`, `localZeta_correlation`, `local_fourier_pair` and
-  `local_integral_module` in `RiemannMasullo/Ch03_IdelicZeta/Sec3.lean` of the Riemann–Masullo
+* The argument follows the source's existence-and-uniqueness theorem for the local Tate equation,
+  its local zeta correlation lemma, its local Fourier pair lemma and its local integral module lemma
+  in its file on the idelic zeta function (chapter 3, section 3) of the Riemann–Masullo
   formalization (https://github.com/mccorvie/riemann-masullo), which proves the equation at the
   completions of a number field for Bruhat's Schwartz–Bruhat space, with the kernel
-  `conj ψ(x y)` and the measures of Tate's thesis. Here `K` is any nonarchimedean local field,
-  the measures are arbitrary Haar measures and the kernel is `ψ(x y)`.
+  $`\overline{\psi(x y)}` and the measures of Tate's thesis. Here $`K` is any nonarchimedean local
+  field, the measures are arbitrary Haar measures and the kernel is $`\psi(x y)`.
 -/
 
 public section
@@ -129,9 +145,9 @@ section FunctionalEquation
 variable (μ : Measure K) [μ.IsAddHaarMeasure] (ν : Measure Kˣ) [ν.IsHaarMeasure]
   {ψ : AddChar K Circle}
 
-/-- Tate's correlation: on the strip, `z(s, ω; f) z(1 - s, ω⁻¹; 𝓕g)` is the integral over `t` of
-`c⁻¹ ∫ f(x) 𝓕g(x t) dμ(x)` against `ω⁻¹(t) |t| ^ (1 - s) dν(t)`, where `c` relates `μ` to
-`|u| dν(u)`. -/
+/-- Tate's correlation: on the strip, $`z(s, \omega; f) z(1 - s, \omega^{-1}; \mathcal{F}g)` is the
+integral over $`t` of $`c^{-1} \int f(x) \mathcal{F}g(x t) \, d\mu(x)` against
+$`\omega^{-1}(t) |t|^{1 - s} \, d\nu(t)`, where {lean}`c` relates {lean}`μ` to $`|u| \, d\nu(u)`. -/
 private theorem localZetaIntegral_mul_fourier_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (ω : Kˣ →ₜ* ℂˣ) {c : ℝ} (hc : 0 < c) (hμν : ∀ h : K → ℂ,
       ∫ x, h x ∂μ = c • ∫ u : Kˣ, h u * ((normalizedAbsoluteValue K (u : K) : ℝ) : ℂ) ∂ν)
@@ -173,10 +189,11 @@ private theorem localZetaIntegral_mul_fourier_eq (hψ : Continuous ψ) (h1 : ψ 
   linear_combination A * hpow + A * (U ^ s * U ^ (1 - s)) * hωu
 
 omit [μ.IsAddHaarMeasure] [ν.IsHaarMeasure] in
-/-- Outside Tate's setting, that is for `ψ` trivial or discontinuous, `z(1 - s, ω⁻¹; 𝓕f) = 0`
-on the half-plane `re s + r < 1` for every locally constant compactly supported `f`. For
-discontinuous `ψ`, `𝓕f` vanishes off `0`. For `ψ = 1`, `𝓕f` is a constant, invariant under a
-uniformizer `ϖ`, while `ω⁻¹(ϖ) |ϖ| ^ (1 - s)` has norm `< 1`. -/
+/-- Outside Tate's setting, that is for {lean}`ψ` trivial or discontinuous,
+$`z(1 - s, \omega^{-1}; \mathcal{F}f) = 0` on the half-plane {forward_lean}`re s + r < 1` for every
+locally constant compactly supported {lean}`f`. For discontinuous {lean}`ψ`, $`\mathcal{F}f`
+vanishes off $`0`. For $`\psi = 1`, $`\mathcal{F}f` is a constant, invariant under a uniformizer
+$`\varpi`, while $`\omega^{-1}(\varpi) |\varpi|^{1 - s}` has norm $`< 1`. -/
 private theorem localZetaIntegral_fourierIntegral_eq_zero [μ.IsAddRightInvariant]
     [ν.IsMulLeftInvariant] (hψ : ¬ Continuous ψ ∨ ψ = 1) (ω : Kˣ →ₜ* ℂˣ) {f : K → ℂ}
     (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) {s : ℂ}
@@ -195,11 +212,13 @@ private theorem localZetaIntegral_fourierIntegral_eq_zero [μ.IsAddRightInvarian
   simp only [h, norm_one, lt_self_iff_false] at hlt
 
 variable (ψ) in
-/-- **Tate's local functional equation, symmetric form.** For test functions `f`, `g` on `K` and
-`s` in the strip `0 < re s + r < 1`, where `r` is the exponent of `ω`,
-`z(s, ω; f) z(1 - s, ω⁻¹; 𝓕g) = z(s, ω; g) z(1 - s, ω⁻¹; 𝓕f)`, for every Haar measure `ν` on
-`Kˣ`, every additive Haar measure `μ` and the Fourier transform `𝓕f(y) = ∫ ψ(x y) f(x) dμ(x)`.
-Tate's setting is a continuous nontrivial `ψ`; for any other `ψ` both sides are `0`. -/
+/-- *Tate's local functional equation, symmetric form.* For test functions {lean}`f`, {lean}`g` on
+{lean}`K` and {lean}`s` in the strip $`0 < \operatorname{re} s + r < 1`, where $`r` is the exponent
+of {lean}`ω`,
+$`z(s, \omega; f) z(1 - s, \omega^{-1}; \mathcal{F}g) = z(s, \omega; g) z(1 - s, \omega^{-1}; \mathcal{F}f)`,
+for every Haar measure {lean}`ν` on $`K^x`, every additive Haar measure {lean}`μ` and the Fourier
+transform $`\mathcal{F}f(y) = \int \psi(x y) f(x) \, d\mu(x)`. Tate's setting is a continuous
+nontrivial {lean}`ψ`; for any other {lean}`ψ` both sides are $`0`. -/
 theorem localZetaIntegral_mul_localZetaIntegral_fourierIntegral_comm (ω : Kˣ →ₜ* ℂˣ)
     {f g : K → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f)
     (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) {s : ℂ}
@@ -223,21 +242,21 @@ end FunctionalEquation
 
 variable (ω : Kˣ →ₜ* ℂˣ)
 
-/-- **Tate's test vector** for a quasi-character `ω`: the indicator of the unit subgroup
-`U(K, c(ω))`, on which `ω` is trivial, `c(ω)` being the conductor exponent. -/
+/-- *Tate's test vector* for a quasi-character {lean}`ω`: the indicator of the unit subgroup
+$`U(K, c(\omega))`, on which {lean}`ω` is trivial, $`c(\omega)` being the conductor exponent. -/
 def gammaTestFunction : K → ℂ :=
   (Units.val '' (unitFiltration K (ClassFieldTheory.characterConductorExp K ω) : Set Kˣ)).indicator
     1
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- Tate's test vector is the indicator of the image of `U(K, c(ω))` in `K`. -/
+/-- Tate's test vector is the indicator of the image of $`U(K, c(\omega))` in {lean}`K`. -/
 theorem gammaTestFunction_def :
     gammaTestFunction ω = (Units.val '' (unitFiltration K
       (ClassFieldTheory.characterConductorExp K ω) : Set Kˣ)).indicator 1 := by
   rw [gammaTestFunction]
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- On units, Tate's test vector is the indicator of `U(K, c(ω))` in `Kˣ`. -/
+/-- On units, Tate's test vector is the indicator of $`U(K, c(\omega))` in $`K^x`. -/
 @[simp]
 theorem gammaTestFunction_apply_val (u : Kˣ) :
     gammaTestFunction ω u =
@@ -261,21 +280,22 @@ theorem hasCompactSupport_gammaTestFunction : HasCompactSupport (gammaTestFuncti
     fun _ hx ↦ indicator_of_notMem hx _
 
 omit [BorelSpace K] in
-/-- The Fourier transform `𝓕f₀` of Tate's test vector is locally constant. -/
+/-- The Fourier transform $`\mathcal{F}f_0` of Tate's test vector is locally constant. -/
 theorem isLocallyConstant_fourierIntegral_gammaTestFunction {ψ : AddChar K Circle}
     (hψ : Continuous ψ) (μ : Measure K) : IsLocallyConstant (𝓕[ψ, μ] (gammaTestFunction ω)) :=
   AddChar.isLocallyConstant_fourierIntegral (AddChar.continuous_inv hψ) μ
     (hasCompactSupport_gammaTestFunction ω)
 
-/-- The Fourier transform `𝓕f₀` of Tate's test vector has compact support, for every nontrivial
-`ψ`: for a discontinuous one, it vanishes off `0`. -/
+/-- The Fourier transform $`\mathcal{F}f_0` of Tate's test vector has compact support, for every
+nontrivial {lean}`ψ`: for a discontinuous one, it vanishes off $`0`. -/
 theorem hasCompactSupport_fourierIntegral_gammaTestFunction {ψ : AddChar K Circle}
     (h1 : ψ ≠ 1) (μ : Measure K) [μ.IsAddRightInvariant] :
     HasCompactSupport (𝓕[ψ, μ] (gammaTestFunction ω)) :=
   AddChar.hasCompactSupport_fourierIntegral (inv_ne_one.2 h1) μ
     (isLocallyConstant_gammaTestFunction ω) (hasCompactSupport_gammaTestFunction ω)
 
-/-- The zeta integral of Tate's test vector is the volume of `U(K, c(ω))`, for every `s`. -/
+/-- The zeta integral of Tate's test vector is the volume of $`U(K, c(\omega))`, for every
+{lean}`s`. -/
 @[simp]
 theorem localZetaIntegral_gammaTestFunction (ν : Measure Kˣ) (s : ℂ) :
     𝔷[ν] ω (gammaTestFunction ω) s =
@@ -295,22 +315,26 @@ theorem localZetaIntegral_gammaTestFunction (ν : Measure Kˣ) (s : ℂ) :
   · rw [indicator_of_notMem hu, indicator_of_notMem hu]
     simp
 
-/-- **The local gamma factor** `γ(s, ω, ψ)` for the Fourier transform with kernel `ψ(x y)` and
-additive measure `μ`: the ratio `z(1 - s, ω⁻¹; 𝓕f₀) / z(s, ω; f₀)` at Tate's test vector `f₀`,
-computed with the Haar measure `TauCeti.unitsHaar K` (it does not depend on this choice, see
-`TauCeti.TateZeta.gammaFactor_eq`).
+/-- *The local gamma factor* $`\gamma(s, \omega, \psi)` for the Fourier transform with kernel
+$`\psi(x y)` and additive measure {lean}`μ`: the ratio
+$`z(1 - s, \omega^{-1}; \mathcal{F}f_0) / z(s, \omega; f_0)` at Tate's test vector $`f_0`, computed
+with the Haar measure {lean}`TauCeti.unitsHaar K` (it does not depend on this choice, see
+{forward}`TauCeti.TateZeta.gammaFactor_eq`).
 
-The definition uses the Bochner integral `z(1 - s, ω⁻¹; 𝓕f₀)`, so it is the gamma factor only on
-the half-plane `re s + r < 1` (`r` the exponent of `ω`) where that integral converges; outside it
-the value is meaningless. The continuation beyond this half-plane is given by
-`TauCeti.TateZeta.exists_differentiable_eqOn_gammaFactor_of_ramified`,
-`TauCeti.TateZeta.exists_differentiable_eqOn_mul_gammaFactor_of_unramified` and
-`TauCeti.TateZeta.exists_meromorphic_eqOn_gammaFactor`. -/
+The definition uses the Bochner integral $`z(1 - s, \omega^{-1}; \mathcal{F}f_0)`, so it is the
+gamma factor only on the half-plane {forward_lean}`re s + r < 1` ($`r` the exponent of {lean}`ω`)
+where that integral converges; outside it the value is meaningless. The continuation beyond this
+half-plane is given by
+{name (scope := "TauCeti.NumberTheory.LocalField.TateZeta.Continuation")}`TauCeti.TateZeta.exists_differentiable_eqOn_gammaFactor_of_ramified`,
+{name (scope := "TauCeti.NumberTheory.LocalField.TateZeta.Continuation")}`TauCeti.TateZeta.exists_differentiable_eqOn_mul_gammaFactor_of_unramified`
+and
+{name (scope := "TauCeti.NumberTheory.LocalField.TateZeta.Continuation")}`TauCeti.TateZeta.exists_meromorphic_eqOn_gammaFactor`.
+-/
 def gammaFactor (μ : Measure K) (ψ : AddChar K Circle) (s : ℂ) : ℂ :=
   𝔷[unitsHaar K] ω⁻¹ (𝓕[ψ, μ] (gammaTestFunction ω)) (1 - s) /
     (unitsHaar K).real (unitFiltration K (ClassFieldTheory.characterConductorExp K ω))
 
-/-- The gamma factor may be computed with any Haar measure `ν` on `Kˣ`. -/
+/-- The gamma factor may be computed with any Haar measure {lean}`ν` on $`K^x`. -/
 theorem gammaFactor_eq (μ : Measure K) (ψ : AddChar K Circle) (ν : Measure Kˣ)
     [ν.IsHaarMeasure] (s : ℂ) :
     gammaFactor ω μ ψ s = 𝔷[ν] ω⁻¹ (𝓕[ψ, μ] (gammaTestFunction ω)) (1 - s) /
@@ -328,10 +352,11 @@ variable (μ : Measure K) [μ.IsAddHaarMeasure] (ν : Measure Kˣ) [ν.IsHaarMea
   {ψ : AddChar K Circle}
 
 variable (ψ) in
-/-- **Tate's local functional equation.** For every locally constant compactly supported `f` on
-`K` and `s` in the strip `0 < re s + r < 1`, where `r` is the exponent of `ω`,
-`z(1 - s, ω⁻¹; 𝓕f) = γ(s, ω, ψ) z(s, ω; f)`, for every Haar measure `ν` on `Kˣ`. Tate's setting
-is a continuous nontrivial `ψ`; for any other `ψ` both sides are `0`. -/
+/-- *Tate's local functional equation.* For every locally constant compactly supported {lean}`f` on
+{lean}`K` and {lean}`s` in the strip $`0 < \operatorname{re} s + r < 1`, where $`r` is the exponent
+of {lean}`ω`, $`z(1 - s, \omega^{-1}; \mathcal{F}f) = \gamma(s, \omega, \psi) z(s, \omega; f)`, for
+every Haar measure {lean}`ν` on $`K^x`. Tate's setting is a continuous nontrivial {lean}`ψ`; for any
+other {lean}`ψ` both sides are $`0`. -/
 theorem localZetaIntegral_functional_equation {f : K → ℂ} (hf : IsLocallyConstant f)
     (hfc : HasCompactSupport f) {s : ℂ}
     (hs₀ : 0 < s.re + characterExponent K ω) (hs₁ : s.re + characterExponent K ω < 1) :
@@ -344,8 +369,9 @@ theorem localZetaIntegral_functional_equation {f : K → ℂ} (hf : IsLocallyCon
   linear_combination -h
 
 omit [μ.IsAddHaarMeasure] in
-/-- **Uniqueness of the gamma factor.** A constant `γ` with `z(1 - s, ω⁻¹; 𝓕f) = γ z(s, ω; f)`
-for all test functions `f` is `γ(s, ω, ψ)`. -/
+/-- *Uniqueness of the gamma factor.* A constant {lean}`γ` with
+$`z(1 - s, \omega^{-1}; \mathcal{F}f) = \gamma \, z(s, \omega; f)` for all test functions $`f` is
+$`\gamma(s, \omega, \psi)`. -/
 theorem eq_gammaFactor_of_forall {s γ : ℂ} (hγ : ∀ f : K → ℂ, IsLocallyConstant f →
       HasCompactSupport f → 𝔷[ν] ω⁻¹ (𝓕[ψ, μ] f) (1 - s) = γ * 𝔷[ν] ω f s) :
     γ = gammaFactor ω μ ψ s := by
@@ -355,8 +381,9 @@ theorem eq_gammaFactor_of_forall {s γ : ℂ} (hγ : ∀ f : K → ℂ, IsLocall
 
 omit [μ.IsAddHaarMeasure] in
 variable (ψ) in
-/-- **Outside Tate's setting the gamma factor vanishes.** For `ψ` trivial or discontinuous,
-`γ(s, ω, ψ) = 0` on the half-plane `re s + r < 1`, where `r` is the exponent of `ω`. -/
+/-- *Outside Tate's setting the gamma factor vanishes.* For {lean}`ψ` trivial or discontinuous,
+$`\gamma(s, \omega, \psi) = 0` on the half-plane {forward_lean}`re s + r < 1`, where $`r` is the
+exponent of {lean}`ω`. -/
 theorem gammaFactor_eq_zero_of_not_continuous_or_eq_one [μ.IsAddRightInvariant]
     (hψ : ¬ Continuous ψ ∨ ψ = 1)
     {s : ℂ} (hs : s.re + characterExponent K ω < 1) : gammaFactor ω μ ψ s = 0 := by
@@ -365,10 +392,10 @@ theorem gammaFactor_eq_zero_of_not_continuous_or_eq_one [μ.IsAddRightInvariant]
 
 omit [μ.IsAddHaarMeasure] in
 variable (ψ) in
-/-- **Holomorphy of the gamma factor.** `s ↦ γ(s, ω, ψ)` is holomorphic on the half-plane
-`re s + r < 1`, where `r` is the exponent of `ω`; on the strip `0 < re s + r < 1` it is the
-ratio of the two sides of Tate's functional equation. For `ψ` trivial or discontinuous it is `0`
-on the half-plane. -/
+/-- *Holomorphy of the gamma factor.* $`s \mapsto \gamma(s, \omega, \psi)` is holomorphic on the
+half-plane {forward_lean}`re s + r < 1`, where $`r` is the exponent of {lean}`ω`; on the strip
+$`0 < \operatorname{re} s + r < 1` it is the ratio of the two sides of Tate's functional equation.
+For {lean}`ψ` trivial or discontinuous it is $`0` on the half-plane. -/
 theorem differentiableOn_gammaFactor [μ.IsAddRightInvariant] :
     DifferentiableOn ℂ (gammaFactor ω μ ψ) {s | s.re + characterExponent K ω < 1} := by
   by_cases hψ : ¬ Continuous ψ ∨ ψ = 1
@@ -384,10 +411,11 @@ theorem differentiableOn_gammaFactor [μ.IsAddRightInvariant] :
 
 /-! ### The unramified gamma factor -/
 
-/-- **The unramified gamma factor.** If `ω` is unramified, `ψ` is continuous and nontrivial of
-conductor exponent `0` and `μ(𝒪[K]) = 1`, then on the half-plane `re s + r < 1`,
-`γ(s, ω, ψ) = (1 - ω(ϖ) q ^ (-s)) (1 - ω(ϖ)⁻¹ q ^ (-(1 - s)))⁻¹ = L(1 - s, ω⁻¹) / L(s, ω)`, so
-that the epsilon factor is `1`. -/
+/-- *The unramified gamma factor.* If {lean}`ω` is unramified, {lean}`ψ` is continuous and
+nontrivial of conductor exponent $`0` and $`\mu(\mathcal{O}[K]) = 1`, then on the half-plane
+{forward_lean}`re s + r < 1`,
+$`\gamma(s, \omega, \psi) = (1 - \omega(\varpi) q^{-s}) (1 - \omega(\varpi)^{-1} q^{-(1 - s)})^{-1} = L(1 - s, \omega^{-1}) / L(s, \omega)`,
+so that the epsilon factor is $`1`. -/
 theorem gammaFactor_of_unramified (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hψ0 : ψ.conductorExponent = 0) (hμ : μ 𝒪[K] = 1) (hω : unitFiltration K 0 ≤ ω.ker)
     {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) {s : ℂ} (hs₁ : s.re + characterExponent K ω < 1) :

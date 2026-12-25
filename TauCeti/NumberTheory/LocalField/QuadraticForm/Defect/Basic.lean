@@ -13,81 +13,89 @@ public import TauCeti.NumberTheory.LocalField.Squares
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
 public import TauCeti.NumberTheory.LocalField.Uniformizer
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic defect
 
-Let `K` be a nonarchimedean local field with ring of integers `𝒪[K]`. The quadratic defect of
-`a : Kˣ` is O'Meara's fractional ideal
+Let $`K` be a nonarchimedean local field with ring of integers $`\mathcal{O}[K]`. The quadratic
+defect of $`a : K^x` is O'Meara's fractional ideal
 
-`𝔡(a) = ⋂_{ξ ∈ K} (a - ξ²) 𝒪[K]`,
+$`\mathfrak{d}(a) = \bigcap_{\xi \in K} (a - \xi^2) \mathcal{O}[K]`,
 
-which measures how well `a` can be approximated by squares of `K`. Its exponent is
-`δ(a) = sup_{ξ ∈ K} v_K(a - ξ²) ∈ ℤ ∪ {⊤}` for the normalized valuation `v_K`.
+which measures how well $`a` can be approximated by squares of $`K`. Its exponent is
+$`\delta(a) = \sup_{\xi \in K} v_K(a - \xi^2) \in \mathbb{Z} \cup \{\top\}` for the normalized
+valuation $`v_K`.
 
-`FractionalIdeal` is a lattice without infima of infinite families, so the defect is defined as
-the greatest lower bound of the principal fractional ideals `(a - ξ²) 𝒪[K]`, and
-`TauCeti.isGLB_quadraticDefect` records that property. The infimum is attained: the approximation
-orders `v_K(a - ξ²)` of a nonsquare are bounded, because a sequence of better and better
-approximations would have a common point in the compact closed ball of radius
-`max 1 (valuation K a)`, giving a square root of `a`.
-Consequently the defect of a nonsquare is the principal fractional ideal `𝓂[K] ^ δ(a)`, while the
-defect of a square is `0` and its exponent is `⊤`.
+{name}`FractionalIdeal` is a lattice without infima of infinite families, so the defect is defined
+as the greatest lower bound of the principal fractional ideals $`(a - \xi^2) \mathcal{O}[K]`, and
+{forward}`TauCeti.isGLB_quadraticDefect` records that property. The infimum is attained: the
+approximation orders $`v_K(a - \xi^2)` of a nonsquare are bounded, because a sequence of better and
+better approximations would have a common point in the compact closed ball of radius
+$`\max(1, \operatorname{valuation}(K, a))`, giving a square root of $`a`. Consequently the defect of
+a nonsquare is the principal fractional ideal $`\mathcal{m}[K]^{\delta}(a)`, while the defect of a
+square is $`0` and its exponent is {lean}`(⊤ : WithTop ℤ)`.
 
-The results here are the calculus of the defect used to compute Hilbert symbols over `K`: the
-defect vanishes exactly on squares, it scales by `c²` when `a` is multiplied by `c²`, the defect of
-an integral element is integral, and the defect of an element of odd valuation `v_K(a)` is
-`a 𝒪[K]`. None of that needs a hypothesis on the residue characteristic.
+The results here are the calculus of the defect used to compute Hilbert symbols over $`K`: the
+defect vanishes exactly on squares, it scales by $`c^2` when $`a` is multiplied by $`c^2`, the
+defect of an integral element is integral, and the defect of an element of odd valuation $`v_K(a)`
+is $`a \mathcal{O}[K]`. None of that needs a hypothesis on the residue characteristic.
 
-The classification below additionally assumes `(2 : K) ≠ 0`. For `e = v_K(2)` and a unit `u`,
-`𝔡(u)` runs through the list `0`, `4 𝒪[K] = 𝓂[K]^{2e}`, and `𝓂[K]^{2k+1}` for `0 ≤ k < e`, with
-the value `0` occurring exactly when `u` is a square. If `u` is not a square, `δ(u)` is `2e` or an
-odd number below `2e`. The upper bound is the sharp local square theorem, and the parity is an
-approximation argument: below depth `2e` the cross term `2 ξ π^k s` is negligible, so an
-approximation of even order can always be improved using that the residue field is perfect of
-characteristic two. Every listed value is
-attained: sharpness supplies the value `2e`, and `1 + π^(2k+1)` has defect exponent `2k+1`.
-Every nonsquare radicand, including one of negative valuation, has a square multiple that is
-a uniformizer or a unit of maximal or positive odd defect.
+The classification below additionally assumes $`(2 : K) \ne 0`. For $`e = v_K(2)` and a unit $`u`,
+$`\mathfrak{d}(u)` runs through the list $`0`, $`4 \mathcal{O}[K] = \mathcal{m}[K]^{2e}`, and
+$`\mathcal{m}[K]^{2k+1}` for $`0 \le k < e`, with the value $`0` occurring exactly when $`u` is a
+square. If $`u` is not a square, $`\delta(u)` is $`2e` or an odd number below $`2e`. The upper bound
+is the sharp local square theorem, and the parity is an approximation argument: below depth $`2e`
+the cross term $`2 \xi \pi^k s` is negligible, so an approximation of even order can always be
+improved using that the residue field is perfect of characteristic two. Every listed value is
+attained: sharpness supplies the value $`2e`, and $`1 + \pi^{2k+1}` has defect exponent $`2k+1`.
+Every nonsquare radicand, including one of negative valuation, has a square multiple that is a
+uniformizer or a unit of maximal or positive odd defect.
 
 ## Main definitions
 
-* `TauCeti.quadraticDefect`: the quadratic defect `𝔡(a)`, a fractional ideal of `𝒪[K]`.
-* `TauCeti.defectExponent`: its exponent `δ(a) : WithTop ℤ`.
+* {forward}`TauCeti.quadraticDefect`: the quadratic defect $`\mathfrak{d}(a)`, a fractional ideal of
+  $`\mathcal{O}[K]`.
+* {forward}`TauCeti.defectExponent`: its exponent $`\delta(a)`, an element of {lean}`WithTop ℤ`.
 
 ## Main results
 
-* `TauCeti.isGLB_quadraticDefect`: `𝔡(a)` is the greatest lower bound of the ideals
-  `(a - ξ²) 𝒪[K]`, and `TauCeti.exists_quadraticDefect_eq_spanSingleton`: it is one of them.
-* `TauCeti.quadraticDefect_eq_zero_iff` and `TauCeti.defectExponent_eq_top_iff`: the defect
-  detects squares; `TauCeti.exists_defectExponent_eq_coe`: a nonsquare has a finite defect
-  exponent.
-* `TauCeti.quadraticDefect_eq_maximalIdeal_zpow`: `𝔡(a) = 𝓂[K] ^ δ(a)` for a nonsquare `a`, and
-  `TauCeti.quadraticDefect_eq_spanSingleton_of_defectExponent_eq`: `𝔡(a) = c 𝒪[K]` whenever
-  `v_K(c) = δ(a)`.
-* `TauCeti.quadraticDefect_mul_sq` and `TauCeti.defectExponent_mul_sq`: behaviour under
-  multiplication by a square.
-* `TauCeti.quadraticDefect_of_odd` and `TauCeti.defectExponent_of_odd`: the defect of
-  an element of odd valuation.
-* `TauCeti.defectExponent_le_two_mul_natCastValuation`: the defect exponent of a nonsquare unit
-  is at most `2 v_K(2)`.
-* `TauCeti.dyadicLevel_ne_zero_of_defectExponent_eq`: a unit of positive defect exponent forces
-  `v_K(2) ≠ 0`.
-* `TauCeti.defectExponent_eq_two_mul_natCastValuation_or_odd` and
-  `TauCeti.quadraticDefect_eq_maximalIdeal_zpow_or_odd`: the possible defects of a unit.
-* `TauCeti.exists_mul_sq_cases_of_not_isSquare`: the three-case normalization of a nonsquare
-  radicand, with an explicit square-rescaling witness.
-* `TauCeti.exists_unit_defectExponent_eq_two_mul_natCastValuation` and
-  `TauCeti.defectExponent_one_add_pow_odd`: every entry in that list is attained, with an explicit
-  representative for each odd exponent.
-* `TauCeti.defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration`: every nonsquare in
-  `U(K, 2 v_K(2))` has the maximal defect exponent `2 v_K(2)`.
-* `TauCeti.exists_eisenstein_coefficients_of_defectExponent_eq_odd`: Eisenstein coefficients
-  `t = 2b / π^k ∈ 𝓂[K]` and irreducible `c = (b² - u) / π^(2k)` from an odd unit defect.
+* {forward}`TauCeti.isGLB_quadraticDefect`: $`\mathfrak{d}(a)` is the greatest lower bound of the
+  ideals $`(a - \xi^2) \mathcal{O}[K]`, and
+  {forward}`TauCeti.exists_quadraticDefect_eq_spanSingleton`: it is one of them.
+* {forward}`TauCeti.quadraticDefect_eq_zero_iff` and {forward}`TauCeti.defectExponent_eq_top_iff`:
+  the defect detects squares; {forward}`TauCeti.exists_defectExponent_eq_coe`: a nonsquare has a
+  finite defect exponent.
+* {forward}`TauCeti.quadraticDefect_eq_maximalIdeal_zpow`:
+  $`\mathfrak{d}(a) = \mathcal{m}[K]^{\delta}(a)` for a nonsquare $`a`, and
+  {forward}`TauCeti.quadraticDefect_eq_spanSingleton_of_defectExponent_eq`:
+  $`\mathfrak{d}(a) = c \mathcal{O}[K]` whenever $`v_K(c) = \delta(a)`.
+* {forward}`TauCeti.quadraticDefect_mul_sq` and {forward}`TauCeti.defectExponent_mul_sq`: behaviour
+  under multiplication by a square.
+* {forward}`TauCeti.quadraticDefect_of_odd` and {forward}`TauCeti.defectExponent_of_odd`: the defect
+  of an element of odd valuation.
+* {forward}`TauCeti.defectExponent_le_two_mul_natCastValuation`: the defect exponent of a nonsquare
+  unit is at most $`2 v_K(2)`.
+* {forward}`TauCeti.dyadicLevel_ne_zero_of_defectExponent_eq`: a unit of positive defect exponent
+  forces $`v_K(2) \ne 0`.
+* {forward}`TauCeti.defectExponent_eq_two_mul_natCastValuation_or_odd` and
+  {forward}`TauCeti.quadraticDefect_eq_maximalIdeal_zpow_or_odd`: the possible defects of a unit.
+* {forward}`TauCeti.exists_mul_sq_cases_of_not_isSquare`: the three-case normalization of a
+  nonsquare radicand, with an explicit square-rescaling witness.
+* {forward}`TauCeti.exists_unit_defectExponent_eq_two_mul_natCastValuation` and
+  {forward}`TauCeti.defectExponent_one_add_pow_odd`: every entry in that list is attained, with an
+  explicit representative for each odd exponent.
+* {forward}`TauCeti.defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration`: every
+  nonsquare in $`U(K, 2 v_K(2))` has the maximal defect exponent $`2 v_K(2)`.
+* {forward}`TauCeti.exists_eisenstein_coefficients_of_defectExponent_eq_odd`: Eisenstein
+  coefficients $`t = 2b / \pi^k \in \mathcal{m}[K]` and irreducible $`c = (b^2 - u) / \pi^{2k}` from
+  an odd unit defect.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, in particular 63:1 and 63:2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, in particular 63:1 and 63:2.
 -/
 
 public section
@@ -100,8 +108,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The set of `ξ` whose square approximates `a` to within the valuation of `y`, restricted to
-`ξ` with `v(ξ²) ≤ v(a)`, is closed. -/
+/-- The set of $`\xi` whose square approximates {lean}`a` to within the valuation of {lean}`y`,
+restricted to $`\xi` with $`v(\xi^2) \le v(a)`, is closed. -/
 private theorem isClosed_approx (a y : K) :
     IsClosed {ξ : K | valuation K (ξ ^ 2) ≤ valuation K a ∧
       valuation K (a - ξ ^ 2) ≤ valuation K y} := by
@@ -112,8 +120,8 @@ private theorem isClosed_approx (a y : K) :
     exact h.preimage hf
   exact (hclosed _ (by fun_prop) a).inter (hclosed _ (by fun_prop) y)
 
-/-- The set of `ξ` whose square approximates `a` to within the valuation of `y`, restricted to
-`ξ` with `v(ξ²) ≤ v(a)`, is compact. -/
+/-- The set of $`\xi` whose square approximates {lean}`a` to within the valuation of {lean}`y`,
+restricted to $`\xi` with $`v(\xi^2) \le v(a)`, is compact. -/
 private theorem isCompact_approx (a y : K) :
     IsCompact {ξ : K | valuation K (ξ ^ 2) ≤ valuation K a ∧
       valuation K (a - ξ ^ 2) ≤ valuation K y} := by
@@ -125,8 +133,8 @@ private theorem isCompact_approx (a y : K) :
   rw [map_pow] at hξ
   exact le_trans (by simpa using pow_le_pow_right₀ h1.le one_le_two) hξ
 
-/-- The approximation orders of a nonsquare by squares are bounded: there is a nonzero `y`
-whose valuation bounds every `v(a - ξ²)` from below. -/
+/-- The approximation orders of a nonsquare by squares are bounded: there is a nonzero $`y`
+whose valuation bounds every $`v(a - \xi^2)` from below. -/
 private theorem exists_forall_valuation_le_valuation_sub_sq {a : K} (ha : ¬IsSquare a) :
     ∃ y : Kˣ, ∀ ξ : K, valuation K (y : K) ≤ valuation K (a - ξ ^ 2) := by
   have ha0 : a ≠ 0 := by rintro rfl; exact ha ⟨0, by simp⟩
@@ -167,7 +175,8 @@ private theorem exists_forall_valuation_le_valuation_sub_sq {a : K} (ha : ¬IsSq
   rw [Units.val_mk0, map_mul] at h
   exact (mul_lt_of_lt_one_right ((valuation K).pos_iff.mpr hsub) hr1).not_ge h
 
-/-- The approximation orders `v_K(a - ξ²)` of `a` by squares, for the `ξ` with `a ≠ ξ²`. -/
+/-- The approximation orders $`v_K(a - \xi^2)` of {lean}`a` by squares, for the $`\xi` with
+$`a \ne \xi^2`. -/
 private def approxOrders (a : Kˣ) : Set ℤ :=
   {n | ∃ ξ : K, ∃ x : Kˣ, (x : K) = a - ξ ^ 2 ∧ (normalizedValuation K x).toAdd = n}
 
@@ -184,13 +193,13 @@ private theorem bddAbove_approxOrders {a : Kˣ} (ha : ¬IsSquare a) :
   exact hy ξ
 
 open Classical in
-/-- The **defect exponent** `δ(a) = sup_{ξ ∈ K} v_K(a - ξ²)` of `a : Kˣ`, where `v_K` is the
-normalized valuation. It is `⊤` exactly when `a` is a square; otherwise the supremum is attained,
-see `TauCeti.exists_defectExponent_eq`. -/
+/-- The *defect exponent* $`\delta(a) = \sup_{\xi \in K} v_K(a - \xi^2)` of $`a : K^x`, where $`v_K`
+is the normalized valuation. It is {lean}`(⊤ : WithTop ℤ)` exactly when {lean}`a` is a square;
+otherwise the supremum is attained, see {forward}`TauCeti.exists_defectExponent_eq`. -/
 def defectExponent (a : Kˣ) : WithTop ℤ :=
   if IsSquare a then ⊤ else ((sSup (approxOrders a) : ℤ) : WithTop ℤ)
 
-/-- The defect exponent is `⊤` exactly on squares. -/
+/-- The defect exponent is {lean}`(⊤ : WithTop ℤ)` exactly on squares. -/
 @[simp]
 theorem defectExponent_eq_top_iff {a : Kˣ} : defectExponent a = ⊤ ↔ IsSquare a := by
   unfold defectExponent
@@ -209,8 +218,8 @@ theorem not_isSquare_of_defectExponent_eq {a : Kˣ} {d : ℤ}
   rw [hd] at htop
   exact WithTop.coe_ne_top htop
 
-/-- A square root `x` of a unit `a` with finite defect exponent does not lie in the base field,
-since `a` is not a square. -/
+/-- A square root {lean}`x` of a unit {lean}`a` with finite defect exponent does not lie in the base
+field, since {lean}`a` is not a square. -/
 theorem notMem_range_algebraMap_of_defectExponent_eq {L : Type*} [Field L] [Algebra K L]
     {a : Kˣ} {x : L} (hx2 : x ^ 2 = algebraMap K L (a : K)) {d : ℤ}
     (hd : defectExponent a = d) : x ∉ Set.range (algebraMap K L) := by
@@ -218,7 +227,7 @@ theorem notMem_range_algebraMap_of_defectExponent_eq {L : Type*} [Field L] [Alge
   exact not_isSquare_of_defectExponent_eq hd (Units.isSquare_coe_iff.mp
     ⟨c, (algebraMap K L).injective (by simpa [sq] using hx2.symm)⟩)
 
-/-- Every approximation order `v_K(a - ξ²)` is at most the defect exponent. -/
+/-- Every approximation order $`v_K(a - \xi^2)` is at most the defect exponent. -/
 theorem le_defectExponent (a : Kˣ) (ξ : K) (x : Kˣ) (hx : (x : K) = a - ξ ^ 2) :
     ((normalizedValuation K x).toAdd : WithTop ℤ) ≤ defectExponent a := by
   unfold defectExponent
@@ -226,7 +235,7 @@ theorem le_defectExponent (a : Kˣ) (ξ : K) (x : Kˣ) (hx : (x : K) = a - ξ ^ 
   · exact le_top
   · exact WithTop.coe_le_coe.mpr (le_csSup (bddAbove_approxOrders h) ⟨ξ, x, hx, rfl⟩)
 
-/-- The defect exponent of a nonsquare is attained by some approximation `ξ²` of `a`. -/
+/-- The defect exponent of a nonsquare is attained by some approximation $`\xi^2` of {lean}`a`. -/
 theorem exists_defectExponent_eq {a : Kˣ} (ha : ¬IsSquare a) :
     ∃ ξ : K, ∃ x : Kˣ, (x : K) = a - ξ ^ 2 ∧
       ((normalizedValuation K x).toAdd : WithTop ℤ) = defectExponent a := by
@@ -234,13 +243,13 @@ theorem exists_defectExponent_eq {a : Kˣ} (ha : ¬IsSquare a) :
   refine ⟨ξ, x, hx, ?_⟩
   rw [defectExponent, ite_eq_right ha, hn]
 
-/-- The valuation of `a` is at most its defect exponent, by the approximation `ξ = 0`. -/
+/-- The valuation of {lean}`a` is at most its defect exponent, by the approximation $`\xi = 0`. -/
 theorem toAdd_normalizedValuation_le_defectExponent (a : Kˣ) :
     ((normalizedValuation K a).toAdd : WithTop ℤ) ≤ defectExponent a :=
   le_defectExponent a 0 a (by simp)
 
-/-- An approximation `x = a - ξ²` of a nonsquare attaining the defect exponent has the
-smallest valuation among all `a - η²`. -/
+/-- An approximation $`x = a - \xi^2` of a nonsquare attaining the defect exponent has the
+smallest valuation among all $`a - \eta^2`. -/
 private theorem valuation_le_valuation_sub_sq_of_eq {a : Kˣ} (ha : ¬IsSquare a) {x : Kˣ}
     (hx : ((normalizedValuation K x).toAdd : WithTop ℤ) = defectExponent a) (η : K) :
     valuation K (x : K) ≤ valuation K ((a : K) - η ^ 2) := by
@@ -250,8 +259,8 @@ private theorem valuation_le_valuation_sub_sq_of_eq {a : Kˣ} (ha : ¬IsSquare a
   rw [← hx, WithTop.coe_le_coe, toAdd_normalizedValuation_le_iff_valuation_le] at h
   simpa using h
 
-/-- For every `a : Kˣ` some `ξ` makes `a - ξ²` of smallest valuation. For a square, `ξ` is a
-square root of `a`. -/
+/-- For every $`a : K^x` some $`\xi` makes $`a - \xi^2` of smallest valuation. For a square, $`\xi`
+is a square root of {lean}`a`. -/
 private theorem exists_forall_valuation_sub_sq_le (a : Kˣ) :
     ∃ ξ₀ : K, ∀ ξ : K, valuation K ((a : K) - ξ₀ ^ 2) ≤ valuation K ((a : K) - ξ ^ 2) := by
   by_cases ha : IsSquare a
@@ -260,7 +269,8 @@ private theorem exists_forall_valuation_sub_sq_le (a : Kˣ) :
   obtain ⟨ξ₀, x₀, hx₀, h₀⟩ := exists_defectExponent_eq ha
   exact ⟨ξ₀, fun ξ => hx₀ ▸ valuation_le_valuation_sub_sq_of_eq ha h₀ ξ⟩
 
-/-- The fractional ideal `𝔡(a)` exists: the family `(a - ξ²) 𝒪[K]` has a least member. -/
+/-- The fractional ideal $`\mathfrak{d}(a)` exists: the family $`(a - \xi^2) \mathcal{O}[K]` has a
+least member. -/
 private theorem exists_isGLB (a : Kˣ) : ∃ 𝔡 : FractionalIdeal (nonZeroDivisors 𝒪[K]) K,
     IsGLB (Set.range fun ξ : K => FractionalIdeal.spanSingleton _ ((a : K) - ξ ^ 2)) 𝔡 := by
   obtain ⟨ξ₀, h₀⟩ := exists_forall_valuation_sub_sq_le a
@@ -268,40 +278,41 @@ private theorem exists_isGLB (a : Kˣ) : ∃ 𝔡 : FractionalIdeal (nonZeroDivi
   rintro _ ⟨ξ, rfl⟩
   exact spanSingleton_le_spanSingleton_iff_valuation_le.mpr (h₀ ξ)
 
-/-- The **quadratic defect** `𝔡(a) = ⋂_{ξ ∈ K} (a - ξ²) 𝒪[K]` of `a : Kˣ`, the greatest
-fractional ideal of `𝒪[K]` contained in every principal fractional ideal `(a - ξ²) 𝒪[K]`. -/
+/-- The *quadratic defect* $`\mathfrak{d}(a) = \bigcap_{\xi \in K} (a - \xi^2) \mathcal{O}[K]` of
+$`a : K^x`, the greatest fractional ideal of $`\mathcal{O}[K]` contained in every principal
+fractional ideal $`(a - \xi^2) \mathcal{O}[K]`. -/
 def quadraticDefect (a : Kˣ) : FractionalIdeal (nonZeroDivisors 𝒪[K]) K :=
   (exists_isGLB a).choose
 
 /-- The quadratic defect is the greatest lower bound of the principal fractional ideals
-`(a - ξ²) 𝒪[K]`. -/
+$`(a - \xi^2) \mathcal{O}[K]`. -/
 theorem isGLB_quadraticDefect (a : Kˣ) :
     IsGLB (Set.range fun ξ : K => FractionalIdeal.spanSingleton _ ((a : K) - ξ ^ 2))
       (quadraticDefect a) :=
   (exists_isGLB a).choose_spec
 
-/-- The quadratic defect is contained in every `(a - ξ²) 𝒪[K]`. -/
+/-- The quadratic defect is contained in every $`(a - \xi^2) \mathcal{O}[K]`. -/
 theorem quadraticDefect_le (a : Kˣ) (ξ : K) :
     quadraticDefect a ≤ FractionalIdeal.spanSingleton _ ((a : K) - ξ ^ 2) :=
   (isGLB_quadraticDefect a).1 ⟨ξ, rfl⟩
 
-/-- A fractional ideal contained in every `(a - ξ²) 𝒪[K]` is contained in the quadratic
-defect. -/
+/-- A fractional ideal contained in every $`(a - \xi^2) \mathcal{O}[K]` is contained in the
+quadratic defect. -/
 theorem le_quadraticDefect {a : Kˣ} {I : FractionalIdeal (nonZeroDivisors 𝒪[K]) K}
     (h : ∀ ξ : K, I ≤ FractionalIdeal.spanSingleton _ ((a : K) - ξ ^ 2)) :
     I ≤ quadraticDefect a :=
   (isGLB_quadraticDefect a).2 (by rintro _ ⟨ξ, rfl⟩; exact h ξ)
 
-/-- If `a - ξ₀²` has the smallest valuation among the `a - ξ²`, the quadratic defect is
-`(a - ξ₀²) 𝒪[K]`. -/
+/-- If $`a - \xi_0^2` has the smallest valuation among the $`a - \xi^2`, the quadratic defect is
+$`(a - \xi_0^2) \mathcal{O}[K]`. -/
 theorem quadraticDefect_eq_spanSingleton_of_forall {a : Kˣ} {ξ₀ : K}
     (h : ∀ ξ : K, valuation K ((a : K) - ξ₀ ^ 2) ≤ valuation K ((a : K) - ξ ^ 2)) :
     quadraticDefect a = FractionalIdeal.spanSingleton _ ((a : K) - ξ₀ ^ 2) :=
   le_antisymm (quadraticDefect_le a ξ₀)
     (le_quadraticDefect fun ξ => spanSingleton_le_spanSingleton_iff_valuation_le.mpr (h ξ))
 
-/-- The infimum defining the quadratic defect is attained: `𝔡(a) = (a - ξ²) 𝒪[K]` for some
-`ξ ∈ K`. -/
+/-- The infimum defining the quadratic defect is attained:
+$`\mathfrak{d}(a) = (a - \xi^2) \mathcal{O}[K]` for some $`\xi \in K`. -/
 theorem exists_quadraticDefect_eq_spanSingleton (a : Kˣ) :
     ∃ ξ : K, quadraticDefect a = FractionalIdeal.spanSingleton _ ((a : K) - ξ ^ 2) :=
   (exists_forall_valuation_sub_sq_le a).imp fun _ => quadraticDefect_eq_spanSingleton_of_forall
@@ -323,7 +334,7 @@ theorem quadraticDefect_le_one {a : Kˣ} (ha : (a : K) ∈ 𝒪[K]) : quadraticD
     zero_pow two_ne_zero, sub_zero, map_one]
   exact (Valuation.mem_integer_iff _ _).mp ha
 
-/-- Multiplying `a` by the square `c²` multiplies its quadratic defect by `c²`. -/
+/-- Multiplying {lean}`a` by the square $`c^2` multiplies its quadratic defect by $`c^2`. -/
 theorem quadraticDefect_mul_sq (a c : Kˣ) :
     quadraticDefect (a * c ^ 2) =
       FractionalIdeal.spanSingleton _ ((c : K) ^ 2) * quadraticDefect a := by
@@ -338,7 +349,7 @@ theorem quadraticDefect_mul_sq (a c : Kˣ) :
   rw [hη, key, key, map_mul, map_mul]
   exact mul_le_mul_right (h₀ _) _
 
-/-- Multiplying `a` by the square `c²` shifts its defect exponent by `2 v_K(c)`. -/
+/-- Multiplying {lean}`a` by the square $`c^2` shifts its defect exponent by $`2 v_K(c)`. -/
 theorem defectExponent_mul_sq (a c : Kˣ) :
     defectExponent (a * c ^ 2) =
       defectExponent a + (2 * (normalizedValuation K c).toAdd : ℤ) := by
@@ -365,8 +376,8 @@ theorem defectExponent_mul_sq (a c : Kˣ) :
   norm_cast at h1 h2 ⊢
   omega
 
-/-- An element of even valuation and finite defect exponent `d` has a square multiple
-that is a unit with defect exponent `d - v_K(a)`, even when `v_K(a)` is negative. -/
+/-- An element of even valuation and finite defect exponent {lean}`d` has a square multiple
+that is a unit with defect exponent $`d - v_K(a)`, even when $`v_K(a)` is negative. -/
 theorem exists_defectExponent_mul_sq_eq_sub_of_even_valuation {a : Kˣ} {d : ℤ}
     (hd : defectExponent a = d) (ha : Even (normalizedValuation K a).toAdd) :
     ∃ c : Kˣ, valuation K ((a * c ^ 2 : Kˣ) : K) = 1 ∧
@@ -381,7 +392,8 @@ theorem exists_defectExponent_mul_sq_eq_sub_of_even_valuation {a : Kˣ} {d : ℤ
   congr 1
   omega
 
-/-- For `a` of odd valuation, `v(a - ξ²) = min (v(a), 2 v(ξ))` never exceeds `v(a)`. -/
+/-- For {lean}`a` of odd valuation, $`v(a - \xi^2) = \min (v(a), 2 v(\xi))` never exceeds $`v(a)`.
+-/
 private theorem valuation_le_valuation_sub_sq {a : Kˣ}
     (ha : ¬Even (normalizedValuation K a).toAdd) (ξ : K) :
     valuation K (a : K) ≤ valuation K ((a : K) - ξ ^ 2) := by
@@ -407,14 +419,15 @@ theorem defectExponent_of_odd {a : Kˣ} (ha : Odd (normalizedValuation K a).toAd
   rw [← hxd, WithTop.coe_le_coe, toAdd_normalizedValuation_le_iff_valuation_le, hx]
   exact valuation_le_valuation_sub_sq ha' ξ
 
-/-- The quadratic defect of an element `a` of odd valuation is `a 𝒪[K]`. -/
+/-- The quadratic defect of an element {lean}`a` of odd valuation is $`a \mathcal{O}[K]`. -/
 theorem quadraticDefect_of_odd {a : Kˣ} (ha : Odd (normalizedValuation K a).toAdd) :
     quadraticDefect a = FractionalIdeal.spanSingleton _ (a : K) := by
   have ha' : ¬Even (normalizedValuation K a).toAdd := Int.not_even_iff_odd.mpr ha
   simpa using quadraticDefect_eq_spanSingleton_of_forall (a := a) (ξ₀ := 0)
     (by simpa using valuation_le_valuation_sub_sq ha')
 
-/-- The quadratic defect of a nonsquare is `𝓂[K] ^ δ(a)`, for its defect exponent `δ(a)`. -/
+/-- The quadratic defect of a nonsquare is $`\mathcal{m}[K]^{\delta}(a)`, for its defect exponent
+$`\delta(a)`. -/
 theorem quadraticDefect_eq_maximalIdeal_zpow {a : Kˣ} {n : ℤ} (h : defectExponent a = n) :
     quadraticDefect a =
       ((IsLocalRing.maximalIdeal 𝒪[K] : Ideal 𝒪[K]) : FractionalIdeal (nonZeroDivisors 𝒪[K]) K) ^
@@ -426,8 +439,8 @@ theorem quadraticDefect_eq_maximalIdeal_zpow {a : Kˣ} {n : ℤ} (h : defectExpo
   rw [← hxd, ← Units.spanSingleton_eq_maximalIdeal_zpow, hx]
   exact quadraticDefect_eq_spanSingleton_of_forall (hx ▸ hle)
 
-/-- The quadratic defect of a nonsquare is generated by any `c` whose valuation is the defect
-exponent `δ(a)`. -/
+/-- The quadratic defect of a nonsquare is generated by any {lean}`c` whose valuation is the defect
+exponent $`\delta(a)`. -/
 theorem quadraticDefect_eq_spanSingleton_of_defectExponent_eq {a c : Kˣ}
     (h : defectExponent a = (normalizedValuation K c).toAdd) :
     quadraticDefect a = FractionalIdeal.spanSingleton _ (c : K) := by
@@ -438,11 +451,12 @@ section UnitDefect
 
 variable {π : 𝒪[K]}
 
-/-- **The improvement step of O'Meara 63:2.** In residue characteristic two, an approximation
-`u - ξ²` of an integral element `u : K` of order at least `2k` with `k < v_K(2)` can be
-improved to order at least `2k + 1`: writing `(u - ξ²)/π^{2k} ≡ s² mod 𝓂[K]`, which is
-possible because the residue field is perfect of characteristic two, gives the correction
-`ξ + π^k s`. The hypothesis `k < v_K(2)` makes the cross term `2 ξ π^k s` negligible. -/
+/-- *The improvement step of O'Meara 63:2.* In residue characteristic two, an approximation
+$`u - \xi^2` of an integral element $`u : K` of order at least $`2k` with $`k < v_K(2)` can be
+improved to order at least $`2k + 1`: writing
+$`(u - \xi^2)/\pi^{2k} \equiv s^2 \bmod \mathcal{m}[K]`, which is possible because the residue field
+is perfect of characteristic two, gives the correction $`\xi + \pi^k s`. The hypothesis
+$`k < v_K(2)` makes the cross term $`2 \xi \pi^k s` negligible. -/
 theorem exists_valuation_sub_sq_le_of_lt_natCastValuation (h2 : (2 : K) ≠ 0)
     (hπ : Irreducible π) {u : K} (hu : valuation K u ≤ 1) {ξ : K} {k : ℕ}
     (hk : k < natCastValuation K 2 h2)
@@ -504,9 +518,9 @@ theorem exists_valuation_sub_sq_le_of_lt_natCastValuation (h2 : (2 : K) ≠ 0)
   rw [hid]
   exact le_trans ((valuation K).map_sub _ _) (max_le hb1 hb2)
 
-/-- **The local square theorem bounds the defect of a unit.** A unit of `𝒪[K]` approximated by a
-square to order `2 v_K(2) + 1` is a square, so the defect exponent of a nonsquare unit is at most
-`2 v_K(2)`. In odd residue characteristic the bound is `0`. -/
+/-- *The local square theorem bounds the defect of a unit.* A unit of $`\mathcal{O}[K]` approximated
+by a square to order $`2 v_K(2) + 1` is a square, so the defect exponent of a nonsquare unit is at
+most $`2 v_K(2)`. In odd residue characteristic the bound is $`0`. -/
 theorem defectExponent_le_two_mul_natCastValuation (h2 : (2 : K) ≠ 0) {u : Kˣ}
     (hu : valuation K (u : K) = 1) (hsq : ¬IsSquare u) :
     defectExponent u ≤ ((2 * natCastValuation K 2 h2 : ℕ) : ℤ) := by
@@ -547,8 +561,8 @@ theorem defectExponent_le_two_mul_natCastValuation (h2 : (2 : K) ≠ 0) {u : Kˣ
   rw [← sq, mul_pow, hz, hw]
   group
 
-/-- **A unit of positive defect exponent forces `v_K(2) ≠ 0`.** Its defect exponent is at most
-`2 v_K(2)`; in odd residue characteristic every nonsquare unit has defect exponent `0`. -/
+/-- *A unit of positive defect exponent forces $`v_K(2) \ne 0`.* Its defect exponent is at most
+$`2 v_K(2)`; in odd residue characteristic every nonsquare unit has defect exponent $`0`. -/
 theorem dyadicLevel_ne_zero_of_defectExponent_eq (h2 : (2 : K) ≠ 0) {a : Kˣ}
     (ha : valuation K (a : K) = 1) {d : ℤ} (hd : defectExponent a = d) (hd0 : 0 < d) :
     dyadicLevel K h2 ≠ 0 := by
@@ -556,11 +570,12 @@ theorem dyadicLevel_ne_zero_of_defectExponent_eq (h2 : (2 : K) ≠ 0) {a : Kˣ}
   rw [hd, ← dyadicLevel_def, WithTop.coe_le_coe] at h
   omega
 
-/-- **The possible defects of a unit** (O'Meara 63:2). For a unit of `𝒪[K]` which is not a square,
-the defect exponent is either `2 v_K(2)` or an odd number below `2 v_K(2)`; equivalently, by
-`TauCeti.quadraticDefect_eq_maximalIdeal_zpow`, the defect is `𝓂[K] ^ (2 v_K(2)) = 4 𝒪[K]` or
-`𝓂[K] ^ (2k+1)` with `k < v_K(2)`. In odd residue characteristic the list has the single entry
-`𝒪[K]`, and the statement is Hensel's lemma. The defect of a square is `0`. -/
+/-- *The possible defects of a unit* (O'Meara 63:2). For a unit of $`\mathcal{O}[K]` which is not a
+square, the defect exponent is either $`2 v_K(2)` or an odd number below $`2 v_K(2)`; equivalently,
+by {name}`TauCeti.quadraticDefect_eq_maximalIdeal_zpow`, the defect is
+$`\mathcal{m}[K]^{2 v_K(2)} = 4 \mathcal{O}[K]` or $`\mathcal{m}[K]^{2k+1}` with $`k < v_K(2)`. In
+odd residue characteristic the list has the single entry $`\mathcal{O}[K]`, and the statement is
+Hensel's lemma. The defect of a square is $`0`. -/
 theorem defectExponent_eq_two_mul_natCastValuation_or_odd (h2 : (2 : K) ≠ 0) {u : Kˣ}
     (hu : valuation K (u : K) = 1) (hsq : ¬IsSquare u) :
     defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ) ∨
@@ -609,7 +624,7 @@ theorem defectExponent_eq_two_mul_natCastValuation_or_odd (h2 : (2 : K) ≠ 0) {
     exact Or.inr ⟨k, by omega, by rw [← hxd, hd_eq]⟩
 
 /-- A suitable square multiple of a nonsquare is a nonsquare uniformizer or a unit whose defect
-exponent is maximal or positive odd. The unit-defect alternatives are bounded by `v_K(2)`,
+exponent is maximal or positive odd. The unit-defect alternatives are bounded by $`v_K(2)`,
 so at odd residue characteristic only the maximal-defect alternative remains. -/
 theorem exists_mul_sq_cases_of_not_isSquare
     (h2 : (2 : K) ≠ 0) (a : Kˣ) (ha : ¬IsSquare a) :
@@ -645,8 +660,8 @@ theorem exists_mul_sq_cases_of_not_isSquare
     apply Multiplicative.toAdd.injective
     simpa only [toAdd_ofAdd] using hval.trans hone
 
-/-- A nonsquare in `U(K, 2 v_K(2))` has defect exponent exactly `2 v_K(2)`: it is approximated by
-`1²` to order at least `2 v_K(2)`, while no nonsquare unit has larger defect exponent. -/
+/-- A nonsquare in $`U(K, 2 v_K(2))` has defect exponent exactly $`2 v_K(2)`: it is approximated by
+$`1^2` to order at least $`2 v_K(2)`, while no nonsquare unit has larger defect exponent. -/
 theorem defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration (h2 : (2 : K) ≠ 0)
     {u : Kˣ} (hu : u ∈ unitFiltration K (2 * natCastValuation K 2 h2)) (hnsq : ¬IsSquare u) :
     defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ) := by
@@ -672,8 +687,8 @@ theorem defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration (h2 : (
   exact (WithTop.coe_le_coe.mpr hx).trans (le_defectExponent u 1 x (by simp [x]))
 
 /-- The maximal finite unit defect is attained. This is the defect-theoretic form of the
-sharpness of the local square theorem: every nonsquare in `U(K, 2 v_K(2))` has defect exponent
-`2 v_K(2)`. -/
+sharpness of the local square theorem: every nonsquare in $`U(K, 2 v_K(2))` has defect exponent
+$`2 v_K(2)`. -/
 theorem exists_unit_defectExponent_eq_two_mul_natCastValuation (h2 : (2 : K) ≠ 0) :
     ∃ u : Kˣ, valuation K (u : K) = 1 ∧ ¬IsSquare u ∧
       defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ) := by
@@ -681,8 +696,8 @@ theorem exists_unit_defectExponent_eq_two_mul_natCastValuation (h2 : (2 : K) ≠
   exact ⟨u, (mem_unitFiltration_zero u).mp (unitFiltration_antitone (Nat.zero_le _) hu), hnsq,
     defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration h2 hu hnsq⟩
 
-/-- For `k < v_K(2)`, the unit represented by `1 + π^(2k+1)` has defect exponent exactly
-`2k+1`. -/
+/-- For $`k < v_K(2)`, the unit represented by $`1 + \pi^{2k+1}` has defect exponent exactly
+$`2k+1`. -/
 theorem defectExponent_one_add_pow_odd (h2 : (2 : K) ≠ 0) {π : 𝒪[K]}
     (hπ : Irreducible π) {k : ℕ} (hk : k < natCastValuation K 2 h2) :
     defectExponent (Units.mk0 (1 + (π : K) ^ (2 * k + 1))
@@ -749,11 +764,11 @@ theorem exists_unit_defectExponent_eq_odd (h2 : (2 : K) ≠ 0)
     simpa only [u] using not_isSquare_one_add_pow_odd h2 hπ hk, by
     simpa only [u] using defectExponent_one_add_pow_odd h2 hπ hk⟩
 
-/-- **The possible defects of a unit, as ideals** (O'Meara 63:2). The quadratic defect of a
-nonsquare unit of `𝒪[K]` is `𝓂[K] ^ (2 v_K(2))`, which is the ideal `4 𝒪[K]` by
-`TauCeti.span_four_eq_maximalIdeal_pow`, or `𝓂[K] ^ (2k+1)` for some `k < v_K(2)`. With
-`TauCeti.quadraticDefect_eq_zero_iff`, which covers the squares, this is the complete list of
-the defects of units, of length `v_K(2) + 2`. -/
+/-- *The possible defects of a unit, as ideals* (O'Meara 63:2). The quadratic defect of a nonsquare
+unit of $`\mathcal{O}[K]` is $`\mathcal{m}[K]^{2 v_K(2)}`, which is the ideal $`4 \mathcal{O}[K]` by
+{name}`TauCeti.span_four_eq_maximalIdeal_pow`, or $`\mathcal{m}[K]^{2k+1}` for some $`k < v_K(2)`.
+With {name}`TauCeti.quadraticDefect_eq_zero_iff`, which covers the squares, this is the complete
+list of the defects of units, of length $`v_K(2) + 2`. -/
 theorem quadraticDefect_eq_maximalIdeal_zpow_or_odd (h2 : (2 : K) ≠ 0) {u : Kˣ}
     (hu : valuation K (u : K) = 1) (hsq : ¬IsSquare u) :
     quadraticDefect u =
@@ -766,9 +781,10 @@ theorem quadraticDefect_eq_maximalIdeal_zpow_or_odd (h2 : (2 : K) ≠ 0) {u : K�
   · exact Or.inl (quadraticDefect_eq_maximalIdeal_zpow h)
   · exact Or.inr ⟨k, hk, quadraticDefect_eq_maximalIdeal_zpow h⟩
 
-/-- **Eisenstein coefficients from an odd unit defect** (O'Meara §63A). For a uniformizer `π` and a
-unit `u` with defect exponent `2k + 1`, an optimal square approximation `b²` of `u` yields
-`t = 2b / π^k ∈ 𝓂[K]` and an irreducible `c = (b² - u) / π^(2k) ∈ 𝒪[K]`. -/
+/-- *Eisenstein coefficients from an odd unit defect* (O'Meara §63A). For a uniformizer {lean}`π`
+and a unit {lean}`u` with defect exponent $`2k + 1`, an optimal square approximation $`b^2` of
+{lean}`u` yields $`t = 2b / \pi^k \in \mathcal{m}[K]` and an irreducible
+$`c = (b^2 - u) / \pi^{2k} \in \mathcal{O}[K]`. -/
 theorem exists_eisenstein_coefficients_of_defectExponent_eq_odd {π : 𝒪[K]} (hπ : Irreducible π)
     {u : Kˣ} (hu : valuation K (u : K) = 1) {k : ℕ}
     (hd : defectExponent u = ((2 * k + 1 : ℕ) : ℤ)) :

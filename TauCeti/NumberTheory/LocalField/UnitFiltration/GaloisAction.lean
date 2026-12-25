@@ -12,6 +12,9 @@ public import Mathlib.RepresentationTheory.Continuous.Basic
 public import Mathlib.RepresentationTheory.Rep.Basic
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
 import TauCeti.NumberTheory.Padics.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on the unit filtration
@@ -20,33 +23,36 @@ Every automorphism of a finite extension of a nonarchimedean local field preserv
 It therefore preserves every step of the unit filtration. This gives an action on each filtered
 unit group, compatible with its inclusion in the units of the field.
 
-The stability is stated both elementwise and as equality of the image subgroup. The elementwise
-form installs the restricted action on `unitFiltration L i`; the image form is convenient when
-passing to successive quotients in ramification theory.
+The stability is stated both elementwise and as equality of the image subgroup. The elementwise form
+installs the restricted action on $`\operatorname{unitFiltration}(L, i)`; the image form is
+convenient when passing to successive quotients in ramification theory.
 
-On the principal units `U¹(L)` the restriction of an automorphism is moreover continuous. Written
-additively it is therefore a continuous `ℤ_[p]`-linear map, where `p` is the residue
-characteristic, and these maps form a continuous representation of `L ≃ₐ[K] L` on `U¹(L)`.
+On the principal units $`U^1(L)` the restriction of an automorphism is moreover continuous. Written
+additively it is therefore a continuous $`\mathbb{Z}_p`-linear map, where $`p` is the residue
+characteristic, and these maps form a continuous representation of the group of
+$`K`-algebra automorphisms of $`L` on $`U^1(L)`.
 
 ## Main definitions
 
-* `TauCeti.principalUnitGaloisRep F L p`: the continuous `ℤ_[p]`-representation of
-  `L ≃ₐ[F] L` on the additive group of principal units of `L`.
+* {forward}`TauCeti.principalUnitGaloisRep` F L p (applied to $`F`, $`L` and $`p`): the continuous
+  $`\mathbb{Z}_p`-representation of the group of $`F`-algebra automorphisms of $`L` on the
+  additive group of principal units of $`L`.
 
 ## Main results
 
-* `AlgEquiv.unitsMap_mem_unitFiltration_iff`: membership in `U(L,i)` is invariant under an
+* {forward}`AlgEquiv.unitsMap_mem_unitFiltration_iff`: membership in $`U(L,i)` is invariant under an
   extension automorphism.
-* `AlgEquiv.smul_unitFiltration`: an extension automorphism maps `U(L,i)` onto itself.
-* `AlgEquiv.coe_smul_unitFiltration`: the restricted action agrees with the action on `Lˣ`.
-* `AlgEquiv.val_coe_smul_unitFiltration`: the restricted action agrees with applying the
-  automorphism on `L`.
-* `TauCeti.toMul_principalUnitGaloisRep_apply`: the continuous representation on principal units
-  agrees with the action on the unit filtration.
+* {forward}`AlgEquiv.smul_unitFiltration`: an extension automorphism maps $`U(L,i)` onto itself.
+* {forward}`AlgEquiv.coe_smul_unitFiltration`: the restricted action agrees with the action on
+  $`L^x`.
+* {forward}`AlgEquiv.val_coe_smul_unitFiltration`: the restricted action agrees with applying the
+  automorphism on $`L`.
+* {forward}`TauCeti.toMul_principalUnitGaloisRep_apply`: the continuous representation on principal
+  units agrees with the action on the unit filtration.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §2 and Chapter IV, §2.
+* J.-P. Serre, _Local Fields_, Chapter II, §2 and Chapter IV, §2.
 -/
 
 public section
@@ -64,9 +70,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L]
 
-/-- Membership in the unit filtration is invariant under every automorphism of a finite extension
-of a nonarchimedean local field. The action of `σ` on `Lˣ` is `Units.map σ`, so this is also the
-statement that `σ • x ∈ unitFiltration L i ↔ x ∈ unitFiltration L i`. -/
+/-- Membership in the unit filtration is invariant under every automorphism of a finite extension of
+a nonarchimedean local field. The action of {lean}`σ` on $`L^x` is {lean}`Units.map (σ : L →* L)`,
+so this is also the statement that {lean}`σ • x ∈ unitFiltration L i ↔ x ∈ unitFiltration L i`. -/
 @[simp]
 theorem unitsMap_mem_unitFiltration_iff (σ : L ≃ₐ[K] L) {i : ℕ} {x : Lˣ} :
     Units.map (σ : L →* L) x ∈ unitFiltration L i ↔ x ∈ unitFiltration L i := by
@@ -97,7 +103,7 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L]
 
-/-- The action of extension automorphisms on `Lˣ` restricts to every step `U(L,i)` of the unit
+/-- The action of extension automorphisms on $`L^x` restricts to every step $`U(L,i)` of the unit
 filtration. -/
 noncomputable instance unitFiltrationMulDistribMulAction (i : ℕ) :
     MulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L i) := by
@@ -118,14 +124,14 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L]
 
-/-- The action on a step of the unit filtration agrees with the ambient action on `Lˣ`. -/
+/-- The action on a step of the unit filtration agrees with the ambient action on $`L^x`. -/
 @[simp]
 theorem coe_smul_unitFiltration (σ : L ≃ₐ[K] L) {i : ℕ} (x : unitFiltration L i) :
     ((σ • x : unitFiltration L i) : Lˣ) = σ • (x : Lˣ) :=
   (rfl)
 
-/-- The value in `L` of the action on a step of the unit filtration is obtained by applying the
-automorphism. -/
+/-- The value in {lean}`L` of the action on a step of the unit filtration is obtained by applying
+the automorphism. -/
 theorem val_coe_smul_unitFiltration (σ : L ≃ₐ[K] L) {i : ℕ} (x : unitFiltration L i) :
     (((σ • x : unitFiltration L i) : Lˣ) : L) = σ ((x : Lˣ) : L) :=
   (rfl)
@@ -171,8 +177,8 @@ variable (F L : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
 
 variable {F L} in
-/-- An automorphism of `L` over `F` restricted to the principal units, as a continuous monoid
-endomorphism. -/
+/-- An automorphism of {lean}`L` over {lean}`F` restricted to the principal units, as a continuous
+monoid endomorphism. -/
 private def principalUnitAut (σ : L ≃ₐ[F] L) : unitFiltration L 1 →ₜ* unitFiltration L 1 :=
   have := finite_of_valuativeExtension F L
   { toMonoidHom := ((Units.map (σ : L →* L)).comp (unitFiltration L 1).subtype).codRestrict
@@ -187,8 +193,9 @@ private theorem coe_principalUnitAut_apply (σ : L ≃ₐ[F] L) (x : unitFiltrat
 
 variable (p : ℕ) [Fact p.Prime] [CharP 𝓀[L] p]
 
-/-- The Galois action on principal units. An automorphism `σ` of `L` over `F` acts on the
-additive group of principal units of `L` by the continuous `ℤ_[p]`-linear map `x ↦ σ x`. -/
+/-- The Galois action on principal units. An automorphism $`\sigma` of {lean}`L` over {lean}`F` acts
+on the additive group of principal units of {lean}`L` by the continuous $`\mathbb{Z}_p`-linear map
+$`x \mapsto \sigma x`. -/
 def principalUnitGaloisRep :
     ContRepresentation ℤ_[p] (L ≃ₐ[F] L) (Additive (unitFiltration L 1)) :=
   .ofMonoidHom
@@ -201,7 +208,8 @@ def principalUnitGaloisRep :
 
 variable {F L p}
 
-/-- In multiplicative notation, the Galois action on a principal unit is `Units.map σ`. -/
+/-- In multiplicative notation, the Galois action on a principal unit is
+{lean}`Units.map (σ : L →* L)`. -/
 @[simp]
 theorem coe_toMul_principalUnitGaloisRep_apply (σ : L ≃ₐ[F] L)
     (x : Additive (unitFiltration L 1)) :
@@ -209,15 +217,15 @@ theorem coe_toMul_principalUnitGaloisRep_apply (σ : L ≃ₐ[F] L)
   simp [principalUnitGaloisRep, ← ContRepresentation.toMonoidHom_apply,
     coe_principalUnitAut_apply]
 
-/-- The value in `L` of the Galois action on a principal unit is obtained by applying the
+/-- The value in {lean}`L` of the Galois action on a principal unit is obtained by applying the
 automorphism. -/
 theorem val_coe_toMul_principalUnitGaloisRep_apply (σ : L ≃ₐ[F] L)
     (x : Additive (unitFiltration L 1)) :
     (((principalUnitGaloisRep F L p σ x).toMul : Lˣ) : L) = σ ((x.toMul : Lˣ) : L) := by
   simp
 
-/-- The Galois action on principal units is the restriction of the action of `L ≃ₐ[F] L` on the
-unit filtration, written additively. -/
+/-- The Galois action on principal units is the restriction of the action of {lean}`L ≃ₐ[F] L` on
+the unit filtration, written additively. -/
 theorem toMul_principalUnitGaloisRep_apply [Module.Finite F L] (σ : L ≃ₐ[F] L)
     (x : Additive (unitFiltration L 1)) :
     (principalUnitGaloisRep F L p σ x).toMul = σ • x.toMul :=

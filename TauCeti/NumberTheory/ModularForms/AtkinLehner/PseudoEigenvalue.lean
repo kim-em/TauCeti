@@ -17,77 +17,97 @@ import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Basic
 import TauCeti.NumberTheory.ModularForms.Petersson.AtkinLehner
 import TauCeti.NumberTheory.ModularForms.Petersson.RankinSelberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atkin–Li pseudo-eigenvalue of a newform at an exact divisor
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ = χ_Q · χ_{N/Q}`, split along an
-exact divisor `Q ∥ N`. Write `𝒲_Q = (√Q) ^ (2 - k) • (· ∣[k] W)` for the normalized slash by the
-Atkin–Li matrix `W = atkinLiMatrix N Q`, whose lower-right entry is `1` modulo `N / Q`. Then
-`𝒲_Q f = λ_Q(f) • g`, where `g = f.atkinLehnerTransform h` is the newform of nebentypus
-`χ_Q⁻¹ · χ_{N/Q}` on the line of `𝒲_Q f`. The scalar `λ_Q(f)` is the **pseudo-eigenvalue** of
-Atkin and Li. The choice of `W` matters: another Atkin–Lehner matrix for `Q` changes `λ_Q(f)` by a
-value of `χ`, and under the Atkin–Li normalization `𝒲_Q ∘ 𝒲_Q` is the constant
-`χ_Q(-1) χ_{N/Q}(Q)⁻¹` on `S_k(N, χ)`.
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi = \chi_Q \cdot \chi_{N/Q}`,
+split along an exact divisor $`Q \parallel N`. Write
+$`\mathcal{W}_Q = (\sqrt{Q})^{2 - k} \cdot (\cdot \mid[k] W)` for the normalized slash by the
+Atkin–Li matrix $`W = \operatorname{atkinLiMatrix}(N, Q)`, whose lower-right entry is $`1` modulo
+$`N / Q`. Then $`\mathcal{W}_Q f = \lambda_Q(f) \cdot g`, where $`g` =
+{name}`HeckeRing.GL2.Newform.atkinLehnerTransform` of $`f` and $`h` is the newform of nebentypus
+$`\chi_Q^{-1} \cdot \chi_{N/Q}` on the line of $`\mathcal{W}_Q f`. The scalar $`\lambda_Q(f)` is the
+*pseudo-eigenvalue* of Atkin and Li. The choice of $`W` matters: another Atkin–Lehner matrix for
+$`Q` changes $`\lambda_Q(f)` by a value of $`\chi`, and under the Atkin–Li normalization
+$`\mathcal{W}_Q \circ \mathcal{W}_Q` is the constant $`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}` on
+$`S_k(N, \chi)`.
 
 The operator identities give:
 
-* The product law `λ_Q(f) · λ_Q(g) = χ_Q(-1) χ_{N/Q}(Q)⁻¹`, from the square of `𝒲_Q` and the fact
-  that transporting twice returns `f`.
-* The two endpoints: at `Q = 1` the Atkin–Li matrix lies in `Γ₁(N)`, so `λ_1(f) = 1`; at `Q = N` it
-  is `γ W_N` for the Fricke matrix `W_N` and some `γ ∈ Γ₀(N)` of diamond label `-1`, so `g = f_ρ`
-  and `λ_N(f)` is `χ(-1)` times the Fricke pseudo-eigenvalue.
-* The norm identity `|λ_Q(f)|² ⟪g, g⟫ = ⟪f, f⟫`, from the Petersson unitarity of `𝒲_Q`. Hence
-  `|λ_Q(f)| = 1` exactly when `f` and `g` have the same Petersson norm.
-* Explicit identification of `g` in the two split cases: if `χ_Q` is trivial then `g = f`, and `f`
-  is a genuine `𝒲_Q`-eigenform with `λ_Q(f)² = χ_{N/Q}(Q)⁻¹`; if `χ_{N/Q}` is trivial then
-  `g = f_ρ` is the conjugate newform.
+* The product law $`\lambda_Q(f) \cdot \lambda_Q(g) = \chi_Q(-1) \chi_{N/Q}(Q)^{-1}`, from the
+  square of $`\mathcal{W}_Q` and the fact that transporting twice returns $`f`.
+* The two endpoints: at $`Q = 1` the Atkin–Li matrix lies in $`\Gamma_1(N)`, so $`\lambda_1(f) = 1`;
+  at $`Q = N` it is $`\gamma W_N` for the Fricke matrix $`W_N` and some $`\gamma \in \Gamma_0(N)` of
+  diamond label $`-1`, so $`g = f_{\rho}` and $`\lambda_N(f)` is $`\chi(-1)` times the Fricke
+  pseudo-eigenvalue.
+* The norm identity $`|\lambda_Q(f)|^2 \langle g, g \rangle = \langle f, f \rangle`, from the
+  Petersson unitarity of $`\mathcal{W}_Q`. Hence $`|\lambda_Q(f)| = 1` exactly when $`f` and $`g`
+  have the same Petersson norm.
+* Explicit identification of $`g` in the two split cases: if $`\chi_Q` is trivial then $`g = f`, and
+  $`f` is a genuine $`\mathcal{W}_Q`-eigenform with $`\lambda_Q(f)^2 = \chi_{N/Q}(Q)^{-1}`; if
+  $`\chi_{N/Q}` is trivial then $`g = f_{\rho}` is the conjugate newform.
 
-For a general nebentypus, `|λ_Q(f)| = 1` follows from the equality of Petersson norms
-`⟪g, g⟫ = ⟪f, f⟫`. First, `|a_n(g)| = |a_n(f)|` for every `n`: at good primes `p ∤ N` the Hecke
-recurrence yields `a_{p^r}(g) = χ_Q(p)⁻ʳ a_{p^r}(f)`; at bad primes `p ∣ N` transport preserves
-the conductor of the nebentypus so Li's classification fixes `|a_p|` and `a_{p^r} = a_p^r` extends
-this to prime powers; multiplicativity then covers all `n`. Rankin–Selberg unfolding
-(`CuspForm.peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`) then forces `⟪g, g⟫ = ⟪f, f⟫`,
-and hence `|λ_Q(f)| = 1` and `λ_Q(g) = χ_Q(-1) χ_{N/Q}(Q)⁻¹ · conj λ_Q(f)`.
+For a general nebentypus, $`|\lambda_Q(f)| = 1` follows from the equality of Petersson norms
+$`\langle g, g \rangle = \langle f, f \rangle`. First, $`|a_n(g)| = |a_n(f)|` for every $`n`: at
+good primes $`p \nmid N` the Hecke recurrence yields $`a_{p^r}(g) = \chi_Q(p)^{-r} a_{p^r}(f)`; at
+bad primes $`p \mid N` transport preserves the conductor of the nebentypus so Li's classification
+fixes $`|a_p|` and $`a_{p^r} = a_p^r` extends this to prime powers; multiplicativity then covers all
+$`n`. Rankin–Selberg unfolding
+({name}`CuspForm.peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`) then forces
+$`\langle g, g \rangle = \langle f, f \rangle`, and hence $`|\lambda_Q(f)| = 1` and
+$`\lambda_Q(g) = \chi_Q(-1) \chi_{N/Q}(Q)^{-1} \cdot \operatorname{conj}(\lambda_Q(f))`.
 
 ## Main definitions
 
-All declarations are in the namespace `HeckeRing.GL2.Newform`.
+All declarations are in the namespace {name}`HeckeRing.GL2.Newform`.
 
-* `atkinLehnerPseudoEigenvalue`: the pseudo-eigenvalue `λ_Q(f)`.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue)}`atkinLehnerPseudoEigenvalue`:
+  the pseudo-eigenvalue $`\lambda_Q(f)`.
 
 ## Main results
 
-* `smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul`: `𝒲_Q f = λ_Q(f) • g`,
-  with uniqueness of the scalar in
-  `atkinLehnerPseudoEigenvalue_eq_of_atkinLehnerOperatorGamma1Cusp_eq_smul`.
-* `atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform`: the product
-  law, with the two factors of the nebentypus read off as values of `χ` at CRT units; and
-  `atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform_of_χ_eq_mul`
-  for a given splitting `χ = χ_Q · χ_{N/Q}`.
-* `atkinLehnerPseudoEigenvalue_one`: `λ_1(f) = 1`.
-* `atkinLehnerTransform_self`, `atkinLehnerPseudoEigenvalue_self`: at `Q = N` the transported
-  newform is `f_ρ` and `λ_N(f) = χ(-1) · frickePseudoEigenvalue f`.
-* `norm_atkinLehnerPseudoEigenvalue_eq_one_iff`: `|λ_Q(f)| = 1` if and only if `⟪g, g⟫ = ⟪f, f⟫`.
-* `conductor_dirichletLift_atkinLehnerTransform`: Atkin–Lehner transport preserves the conductor of
-  the nebentypus.
-* `norm_qExpansion_coeff_atkinLehnerTransform`: `|a_n(g)| = |a_n(f)|` for every `n`.
-* `peterssonInnerCosets_atkinLehnerTransform`: `⟪g, g⟫ = ⟪f, f⟫` for every nebentypus.
-* `norm_atkinLehnerPseudoEigenvalue`: `|λ_Q(f)| = 1` for every nebentypus.
-* `atkinLehnerPseudoEigenvalue_atkinLehnerTransform`:
-  `λ_Q(g) = χ_Q(-1) χ_{N/Q}(Q)⁻¹ · conj λ_Q(f)`.
-* `atkinLehnerTransform_eq_self_of_χ_eq_comp_right`: if `χ` is pulled back from a character
-  modulo `N / Q`, then `g = f` and `λ_Q(f)² = χ_{N/Q}(Q)⁻¹`
-  (`atkinLehnerPseudoEigenvalue_sq_of_χ_eq_comp_right`).
-* `atkinLehnerTransform_eq_conj_of_χ_eq_comp_left`: if `χ` is pulled back from a character
-  modulo `Q`, then `g = f_ρ`.
+* {forward (full := HeckeRing.GL2.Newform.smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul)}`smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul`:
+  $`\mathcal{W}_Q f = \lambda_Q(f) \cdot g`, with uniqueness of the scalar in
+  {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_eq_of_atkinLehnerOperatorGamma1Cusp_eq_smul)}`atkinLehnerPseudoEigenvalue_eq_of_atkinLehnerOperatorGamma1Cusp_eq_smul`.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform)}`atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform`:
+  the product law, with the two factors of the nebentypus read off as values of $`\chi` at CRT
+  units; and
+  {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform_of_χ_eq_mul)}`atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform_of_χ_eq_mul`
+  for a given splitting $`\chi = \chi_Q \cdot \chi_{N/Q}`.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_one)}`atkinLehnerPseudoEigenvalue_one`:
+  $`\lambda_1(f) = 1`.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerTransform_self)}`atkinLehnerTransform_self`,
+  {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_self)}`atkinLehnerPseudoEigenvalue_self`:
+  at $`Q = N` the transported newform is $`f_{\rho}` and $`\lambda_N(f) = \chi(-1)` times
+  {name}`HeckeRing.GL2.Newform.frickePseudoEigenvalue` of $`f`.
+* {forward (full := HeckeRing.GL2.Newform.norm_atkinLehnerPseudoEigenvalue_eq_one_iff)}`norm_atkinLehnerPseudoEigenvalue_eq_one_iff`:
+  $`|\lambda_Q(f)| = 1` if and only if $`\langle g, g \rangle = \langle f, f \rangle`.
+* {forward (full := HeckeRing.GL2.Newform.conductor_dirichletLift_atkinLehnerTransform)}`conductor_dirichletLift_atkinLehnerTransform`:
+  Atkin–Lehner transport preserves the conductor of the nebentypus.
+* {forward (full := HeckeRing.GL2.Newform.norm_qExpansion_coeff_atkinLehnerTransform)}`norm_qExpansion_coeff_atkinLehnerTransform`:
+  $`|a_n(g)| = |a_n(f)|` for every $`n`.
+* {forward (full := HeckeRing.GL2.Newform.peterssonInnerCosets_atkinLehnerTransform)}`peterssonInnerCosets_atkinLehnerTransform`:
+  $`\langle g, g \rangle = \langle f, f \rangle` for every nebentypus.
+* {forward (full := HeckeRing.GL2.Newform.norm_atkinLehnerPseudoEigenvalue)}`norm_atkinLehnerPseudoEigenvalue`:
+  $`|\lambda_Q(f)| = 1` for every nebentypus.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_atkinLehnerTransform)}`atkinLehnerPseudoEigenvalue_atkinLehnerTransform`:
+  $`\lambda_Q(g) = \chi_Q(-1) \chi_{N/Q}(Q)^{-1} \cdot \operatorname{conj}(\lambda_Q(f))`.
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerTransform_eq_self_of_χ_eq_comp_right)}`atkinLehnerTransform_eq_self_of_χ_eq_comp_right`:
+  if $`\chi` is pulled back from a character modulo $`N / Q`, then $`g = f` and
+  $`\lambda_Q(f)^2 = \chi_{N/Q}(Q)^{-1}`
+  ({forward (full := HeckeRing.GL2.Newform.atkinLehnerPseudoEigenvalue_sq_of_χ_eq_comp_right)}`atkinLehnerPseudoEigenvalue_sq_of_χ_eq_comp_right`).
+* {forward (full := HeckeRing.GL2.Newform.atkinLehnerTransform_eq_conj_of_χ_eq_comp_left)}`atkinLehnerTransform_eq_conj_of_χ_eq_comp_left`:
+  if $`\chi` is pulled back from a character modulo $`Q`, then $`g = f_{\rho}`.
 
 ## References
 
-* A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of W-operators*,
-  Invent. Math. **48** (1978), 221–243, §1 (Theorem 1.1).
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.16.
+* A. O. L. Atkin and W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of W-operators_,
+  Invent. Math. *48* (1978), 221–243, §1 (Theorem 1.1).
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.16.
 -/
 
 public noncomputable section
@@ -99,24 +119,25 @@ namespace HeckeRing.GL2.Newform
 
 variable {N Q : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The Atkin–Li pseudo-eigenvalue** `λ_Q(f)` of a newform `f` at an exact divisor `Q` of the
-level: the scalar with `𝒲_Q f = λ_Q(f) • g`, where `𝒲_Q` is the slash by the Atkin–Li matrix
-`atkinLiMatrix N Q` normalized by `(√Q) ^ (2 - k)` and `g = f.atkinLehnerTransform h` is the
-transported newform. Since `g` has first Fourier coefficient `1`, it is the first Fourier
-coefficient of `𝒲_Q f`. -/
+/-- *The Atkin–Li pseudo-eigenvalue* $`\lambda_Q(f)` of a newform {lean}`f` at an exact divisor
+{lean}`Q` of the level: the scalar with $`\mathcal{W}_Q f = \lambda_Q(f) \cdot g`, where
+$`\mathcal{W}_Q` is the slash by the Atkin–Li matrix {lean}`atkinLiMatrix N Q` normalized by
+$`(\sqrt{Q})^{2 - k}` and $`g = \operatorname{atkinLehnerTransform}(f, h)` is the transported
+newform. Since $`g` has first Fourier coefficient $`1`, it is the first Fourier coefficient of
+$`\mathcal{W}_Q f`. -/
 def atkinLehnerPseudoEigenvalue (f : Newform N k) (h : Q ∥ N) : ℂ :=
   atkinLehnerNormalizer Q k * (qExpansion 1 (atkinLehnerOperatorGamma1Cusp h.pos h.dvd
     (isAtkinLehnerMatrix_atkinLiMatrix h) k f.toCuspForm)).coeff 1
 
-/-- Defining equation for `atkinLehnerPseudoEigenvalue`: it is `(√Q) ^ (2 - k)` times the first
-Fourier coefficient of the slash of `f` by the Atkin–Li matrix. -/
+/-- Defining equation for {name}`atkinLehnerPseudoEigenvalue`: it is $`(\sqrt{Q})^{2 - k}` times the
+first Fourier coefficient of the slash of {lean}`f` by the Atkin–Li matrix. -/
 theorem atkinLehnerPseudoEigenvalue_def (f : Newform N k) (h : Q ∥ N) :
     f.atkinLehnerPseudoEigenvalue h =
       atkinLehnerNormalizer Q k * (qExpansion 1 (atkinLehnerOperatorGamma1Cusp h.pos h.dvd
         (isAtkinLehnerMatrix_atkinLiMatrix h) k f.toCuspForm)).coeff 1 := (rfl)
 
-/-- **`𝒲_Q f = λ_Q(f) • g`**: the normalized slash of a newform by the Atkin–Li matrix is its
-pseudo-eigenvalue times the transported newform. -/
+/-- *$`\mathcal{W}_Q f = \lambda_Q(f) \cdot g`*: the normalized slash of a newform by the Atkin–Li
+matrix is its pseudo-eigenvalue times the transported newform. -/
 theorem smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul
     (f : Newform N k) (h : Q ∥ N) :
     atkinLehnerNormalizer Q k • atkinLehnerOperatorGamma1Cusp h.pos h.dvd
@@ -124,7 +145,7 @@ theorem smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul
       f.atkinLehnerPseudoEigenvalue h • (f.atkinLehnerTransform h).toCuspForm :=
   f.atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp_eq_smul h _
 
-/-- A scalar `c` with `𝒲_Q f = c • g` is the pseudo-eigenvalue. -/
+/-- A scalar {lean}`c` with $`\mathcal{W}_Q f = c \cdot g` is the pseudo-eigenvalue. -/
 theorem atkinLehnerPseudoEigenvalue_eq_of_atkinLehnerOperatorGamma1Cusp_eq_smul
     (f : Newform N k) (h : Q ∥ N) {c : ℂ}
     (hc : atkinLehnerNormalizer Q k • atkinLehnerOperatorGamma1Cusp h.pos h.dvd
@@ -135,16 +156,18 @@ theorem atkinLehnerPseudoEigenvalue_eq_of_atkinLehnerOperatorGamma1Cusp_eq_smul
     ((f.smul_atkinLehnerOperatorGamma1Cusp_eq_atkinLehnerPseudoEigenvalue_smul
       h).symm.trans hc)
 
-/-- The pseudo-eigenvalue is nonzero, `𝒲_Q` being injective. -/
+/-- The pseudo-eigenvalue is nonzero, $`\mathcal{W}_Q` being injective. -/
 theorem atkinLehnerPseudoEigenvalue_ne_zero (f : Newform N k) (h : Q ∥ N) :
     f.atkinLehnerPseudoEigenvalue h ≠ 0 :=
   mul_ne_zero (atkinLehnerNormalizer_ne_zero h.ne_zero k)
     (f.qExpansion_coeff_one_atkinLehnerOperatorGamma1Cusp_ne_zero h.pos h.dvd _)
 
-/-- **The product law of Atkin and Li**: if the nebentypus of `f` is `χ_Q · χ_{N/Q}` along
-`N = Q · (N / Q)`, then `λ_Q(f) · λ_Q(g) = χ_Q(-1) χ_{N/Q}(Q)⁻¹`, where `g` is the transported
-newform. Indeed `𝒲_Q g = λ_Q(g) • f` because transporting twice returns `f`, so both sides are the
-constant by which `𝒲_Q ∘ 𝒲_Q` acts on `f`. -/
+/-- *The product law of Atkin and Li*: if the nebentypus of {lean}`f` is $`\chi_Q \cdot \chi_{N/Q}`
+along $`N = Q \cdot (N / Q)`, then
+$`\lambda_Q(f) \cdot \lambda_Q(g) = \chi_Q(-1) \chi_{N/Q}(Q)^{-1}`, where $`g` is the transported
+newform. Indeed $`\mathcal{W}_Q g = \lambda_Q(g) \cdot f` because transporting twice returns
+{lean}`f`, so both sides are the constant by which $`\mathcal{W}_Q \circ \mathcal{W}_Q` acts on
+{lean}`f`. -/
 theorem atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform_of_χ_eq_mul
     (f : Newform N k) (h : Q ∥ N) (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)
     (hχ : f.χ = ψ.comp (ZMod.unitsMap h.dvd) *
@@ -166,10 +189,11 @@ theorem atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerT
       smul_smul]
   exact (smul_left_injective ℂ f.ne_zero key).symm
 
-/-- **The product law of Atkin and Li, for an arbitrary nebentypus**: `λ_Q(f) · λ_Q(g)` is
-`χ(u) χ(v)⁻¹`, where the CRT units `u` and `v` have components `(-1, 1)` and `(1, Q)` modulo `Q` and
-modulo `N / Q`. These are the values `χ_Q(-1)` and `χ_{N/Q}(Q)` of the two factors of the canonical
-splitting of `χ` along `N = Q · (N / Q)` (`TauCeti.Nat.IsExactDivisor.eq_mul_comp_unitsMap`). -/
+/-- *The product law of Atkin and Li, for an arbitrary nebentypus*:
+$`\lambda_Q(f) \cdot \lambda_Q(g)` is $`\chi(u) \chi(v)^{-1}`, where the CRT units $`u` and $`v`
+have components $`(-1, 1)` and $`(1, Q)` modulo {lean}`Q` and modulo $`N / Q`. These are the values
+$`\chi_Q(-1)` and $`\chi_{N/Q}(Q)` of the two factors of the canonical splitting of $`\chi` along
+$`N = Q \cdot (N / Q)` ({name}`TauCeti.Nat.IsExactDivisor.eq_mul_comp_unitsMap`). -/
 theorem atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform
     (f : Newform N k) (h : Q ∥ N) :
     f.atkinLehnerPseudoEigenvalue h * (f.atkinLehnerTransform h).atkinLehnerPseudoEigenvalue h =
@@ -178,8 +202,9 @@ theorem atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerT
   f.atkinLehnerPseudoEigenvalue_mul_atkinLehnerPseudoEigenvalue_atkinLehnerTransform_of_χ_eq_mul
     h _ _ (h.eq_mul_comp_unitsMap f.χ)
 
-/-- **The norm identity** `|λ_Q(f)|² ⟪g, g⟫ = ⟪f, f⟫`, for `g` the transported newform: the
-normalized operator `𝒲_Q` preserves the Petersson product. -/
+/-- *The norm identity* $`|\lambda_Q(f)|^2 \langle g, g \rangle = \langle f, f \rangle`, for $`g`
+the transported newform: the normalized operator $`\mathcal{W}_Q` preserves the Petersson product.
+-/
 theorem sq_norm_atkinLehnerPseudoEigenvalue_mul_peterssonInnerCosets
     (f : Newform N k) (h : Q ∥ N) :
     (‖f.atkinLehnerPseudoEigenvalue h‖ ^ 2 : ℂ) *
@@ -192,8 +217,8 @@ theorem sq_norm_atkinLehnerPseudoEigenvalue_mul_peterssonInnerCosets
     CuspForm.peterssonInnerCosets_smul_left, CuspForm.peterssonInnerCosets_smul_right,
     ← mul_assoc, Complex.conj_mul']
 
-/-- **`|λ_Q(f)| = 1` exactly when `f` and the transported newform `g` have the same Petersson
-norm.** -/
+/-- *$`|\lambda_Q(f)| = 1` exactly when {lean}`f` and the transported newform $`g` have the same
+Petersson norm.* -/
 theorem norm_atkinLehnerPseudoEigenvalue_eq_one_iff (f : Newform N k) (h : Q ∥ N) :
     ‖f.atkinLehnerPseudoEigenvalue h‖ = 1 ↔
       CuspForm.peterssonInnerCosets (f.atkinLehnerTransform h).toCuspForm
@@ -211,9 +236,9 @@ theorem norm_atkinLehnerPseudoEigenvalue_eq_one_iff (f : Newform N k) (h : Q ∥
       exact_mod_cast mul_right_cancel₀ hf (key.trans (one_mul _).symm)
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp hsq
 
-/-- **If the `Q`-part of the nebentypus is trivial, transport fixes the newform**: `𝒲_Q f` is then a
-multiple of `f` itself. Transport changes neither the nebentypus nor any good eigenvalue, so strong
-multiplicity one applies. -/
+/-- *If the {lean}`Q`-part of the nebentypus is trivial, transport fixes the newform*:
+$`\mathcal{W}_Q f` is then a multiple of {lean}`f` itself. Transport changes neither the nebentypus
+nor any good eigenvalue, so strong multiplicity one applies. -/
 theorem atkinLehnerTransform_eq_self_of_χ_eq_comp_right (f : Newform N k) (h : Q ∥ N)
     (φ : (ZMod (N / Q))ˣ →* ℂˣ) (hχ : f.χ = φ.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd h.dvd))) :
     f.atkinLehnerTransform h = f := by
@@ -224,9 +249,10 @@ theorem atkinLehnerTransform_eq_self_of_χ_eq_comp_right (f : Newform N k) (h : 
   · rw [eigenvalue_atkinLehnerTransform f h hp hpN, hχ]
     simp [← Nat.IsExactDivisor.unitsEquivProd_apply_snd h]
 
-/-- **If the `Q`-part of the nebentypus is trivial, `λ_Q(f) ^ 2 = χ_{N/Q}(Q)⁻¹`.** Here
-`𝒲_Q f = λ_Q(f) • f` (`atkinLehnerTransform_eq_self_of_χ_eq_comp_right`), so `λ_Q(f)` is a genuine
-eigenvalue of `𝒲_Q`, and the product law reads `λ_Q(f) ^ 2 = χ_{N/Q}(Q)⁻¹`. -/
+/-- *If the {lean}`Q`-part of the nebentypus is trivial, $`\lambda_Q(f)^2 = \chi_{N/Q}(Q)^{-1}`.*
+Here $`\mathcal{W}_Q f = \lambda_Q(f) \cdot f`
+({name}`atkinLehnerTransform_eq_self_of_χ_eq_comp_right`), so $`\lambda_Q(f)` is a genuine
+eigenvalue of $`\mathcal{W}_Q`, and the product law reads $`\lambda_Q(f)^2 = \chi_{N/Q}(Q)^{-1}`. -/
 theorem atkinLehnerPseudoEigenvalue_sq_of_χ_eq_comp_right (f : Newform N k) (h : Q ∥ N)
     (φ : (ZMod (N / Q))ˣ →* ℂˣ) (hχ : f.χ = φ.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd h.dvd))) :
     f.atkinLehnerPseudoEigenvalue h ^ 2 = ↑(φ (ZMod.unitOfCoprime Q h.coprime))⁻¹ := by
@@ -237,9 +263,9 @@ theorem atkinLehnerPseudoEigenvalue_sq_of_χ_eq_comp_right (f : Newform N k) (h 
   rw [key]
   simp
 
-/-- **If the nebentypus is trivial away from `Q`, transport is conjugation**: the transported
-newform is the conjugate newform `f_ρ`. Both have nebentypus `χ⁻¹` and good eigenvalues
-`χ(p)⁻¹ a_p = conj a_p`, so strong multiplicity one applies. -/
+/-- *If the nebentypus is trivial away from {lean}`Q`, transport is conjugation*: the transported
+newform is the conjugate newform $`f_{\rho}`. Both have nebentypus $`\chi^{-1}` and good eigenvalues
+$`\chi(p)^{-1} a_p = \operatorname{conj}(a_p)`, so strong multiplicity one applies. -/
 theorem atkinLehnerTransform_eq_conj_of_χ_eq_comp_left (f : Newform N k) (h : Q ∥ N)
     (ψ : (ZMod Q)ˣ →* ℂˣ) (hχ : f.χ = ψ.comp (ZMod.unitsMap h.dvd)) :
     f.atkinLehnerTransform h = f.conj := by
@@ -259,11 +285,11 @@ theorem atkinLehnerTransform_eq_conj_of_χ_eq_comp_left (f : Newform N k) (h : Q
     rw [hu, inv_mul_eq_iff_eq_mul₀ (Units.ne_zero _)]
     exact f.toEigenformAwayFromLevel.eigenvalue_eq_mul_conj hp hpN
 
-/-! ### The endpoints `Q = 1` and `Q = N` -/
+/-! ### The endpoints $`Q = 1` and $`Q = N` -/
 
-/-- **At `Q = 1` the pseudo-eigenvalue is `1`**: the Atkin–Li matrix `atkinLiMatrix N 1` lies in
-`Γ₁(N)`, so `𝒲_1` is the identity on `S_k(Γ₁(N))` and `λ_1(f)` is the first Fourier coefficient
-of `f`. -/
+/-- *At $`Q = 1` the pseudo-eigenvalue is $`1`*: the Atkin–Li matrix {lean}`atkinLiMatrix N 1` lies
+in $`\Gamma_1(N)`, so $`\mathcal{W}_1` is the identity on $`S_k(\Gamma_1(N))` and $`\lambda_1(f)` is
+the first Fourier coefficient of {lean}`f`. -/
 @[simp]
 theorem atkinLehnerPseudoEigenvalue_one (f : Newform N k) (h : 1 ∥ N) :
     f.atkinLehnerPseudoEigenvalue h = 1 := by
@@ -286,8 +312,9 @@ theorem atkinLehnerPseudoEigenvalue_one (f : Newform N k) (h : 1 ∥ N) :
   rw [atkinLehnerPseudoEigenvalue_def, hf, atkinLehnerNormalizer_one, qExpansion_coeff_one,
     mul_one]
 
-/-- **At `Q = N` transport is conjugation**: the Fricke matrix is an Atkin–Lehner matrix for `N`,
-and the normalized Fricke operator sends `f` to a multiple of the conjugate newform `f_ρ`. -/
+/-- *At $`Q = N` transport is conjugation*: the Fricke matrix is an Atkin–Lehner matrix for
+{lean}`N`, and the normalized Fricke operator sends {lean}`f` to a multiple of the conjugate newform
+$`f_{\rho}`. -/
 @[simp]
 theorem atkinLehnerTransform_self (f : Newform N k) (h : N ∥ N) :
     f.atkinLehnerTransform h = f.conj := by
@@ -298,10 +325,11 @@ theorem atkinLehnerTransform_self (f : Newform N k) (h : N ∥ N) :
     normalizedFrickeOperatorCusp_def, LinearMap.smul_apply,
     inv_smul_smul₀ (atkinLehnerNormalizer_ne_zero h.ne_zero k)]
 
-/-- **At `Q = N` the pseudo-eigenvalue is `χ(-1)` times the Fricke pseudo-eigenvalue**: the
-Atkin–Li matrix `atkinLiMatrix N N` is `γ W_N` for the Fricke matrix `W_N` and a matrix
-`γ ∈ Γ₀(N)` with lower-right entry `-1` modulo `N`, so `𝒲_N f` computed with the Atkin–Li matrix
-is `χ(-1)` times the normalized Fricke operator applied to `f`. -/
+/-- *At $`Q = N` the pseudo-eigenvalue is $`\chi(-1)` times the Fricke pseudo-eigenvalue*: the
+Atkin–Li matrix {lean}`atkinLiMatrix N N` is $`\gamma W_N` for the Fricke matrix $`W_N` and a matrix
+$`\gamma \in \Gamma_0(N)` with lower-right entry $`-1` modulo {lean}`N`, so $`\mathcal{W}_N f`
+computed with the Atkin–Li matrix is $`\chi(-1)` times the normalized Fricke operator applied to
+{lean}`f`. -/
 @[simp]
 theorem atkinLehnerPseudoEigenvalue_self (f : Newform N k) (h : N ∥ N) :
     f.atkinLehnerPseudoEigenvalue h = f.χ (-1) * f.frickePseudoEigenvalue := by
@@ -376,7 +404,7 @@ theorem conductor_dirichletLift_atkinLehnerTransform (f : Newform N k) (h : Q �
   rw [hg, hf, DirichletCharacter.conductor_mul_of_coprime hcop_inv,
     DirichletCharacter.conductor_mul_of_coprime hcop, DirichletCharacter.conductor_inv]
 
-/-- At a bad prime `p ∣ N`, Atkin–Lehner transport preserves `|a_p(f)|`, by Li's bad-prime
+/-- At a bad prime $`p \mid N`, Atkin–Lehner transport preserves $`|a_p(f)|`, by Li's bad-prime
 classification and conductor preservation. -/
 private theorem norm_qExpansion_coeff_prime_atkinLehnerTransform_of_dvd (f : Newform N k)
     (h : Q ∥ N) {p : ℕ} (hp : p.Prime) (hpN : p ∣ N) :
@@ -457,16 +485,16 @@ theorem peterssonInnerCosets_atkinLehnerTransform (f : Newform N k) (h : Q ∥ N
     (f.atkinLehnerTransform h).mem_charSpace f.mem_charSpace
     (f.norm_qExpansion_coeff_atkinLehnerTransform h)
 
-/-- **The Atkin–Li pseudo-eigenvalue has modulus `1`**, for an arbitrary nebentypus
+/-- *The Atkin–Li pseudo-eigenvalue has modulus $`1`*, for an arbitrary nebentypus
 (Atkin–Li, Theorem 1.1; Miyake, Theorem 4.6.16). -/
 theorem norm_atkinLehnerPseudoEigenvalue (f : Newform N k) (h : Q ∥ N) :
     ‖f.atkinLehnerPseudoEigenvalue h‖ = 1 :=
   (f.norm_atkinLehnerPseudoEigenvalue_eq_one_iff h).mpr
     (f.peterssonInnerCosets_atkinLehnerTransform h)
 
-/-- **The pseudo-eigenvalue of the transported newform**:
-`λ_Q(g) = χ_Q(-1) χ_{N/Q}(Q)⁻¹ · conj λ_Q(f)`. Since `|λ_Q(f)| = 1`, the inverse of `λ_Q(f)` is
-its complex conjugate. -/
+/-- *The pseudo-eigenvalue of the transported newform*:
+$`\lambda_Q(g) = \chi_Q(-1) \chi_{N/Q}(Q)^{-1} \cdot \operatorname{conj}(\lambda_Q(f))`. Since
+$`|\lambda_Q(f)| = 1`, the inverse of $`\lambda_Q(f)` is its complex conjugate. -/
 theorem atkinLehnerPseudoEigenvalue_atkinLehnerTransform (f : Newform N k) (h : Q ∥ N) :
     (f.atkinLehnerTransform h).atkinLehnerPseudoEigenvalue h =
       ↑(f.χ (h.unitsEquivProd.symm (-1, 1)) *

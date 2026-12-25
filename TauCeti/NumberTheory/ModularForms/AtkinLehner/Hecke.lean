@@ -15,71 +15,83 @@ import TauCeti.NumberTheory.ModularForms.AtkinLehner.DoubleCoset
 import TauCeti.Data.ZMod.Units
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atkin–Lehner operators and Hecke operators
 
-For an exact divisor `Q` of `N`, the Atkin–Lehner operator `W_Q` on `M_k(Γ₀(N))` commutes with
-the Hecke operator `[Γ₀(N) α Γ₀(N)]` of every double coset whose determinant is coprime to `Q`,
-and so does its normalization `𝒲_Q`; likewise on `S_k(Γ₀(N))`. These results are strictly
-coset-by-coset. Once a future identification theorem expresses the classical `Tₙ` and `U_p`
-operators as the relevant sums of Γ₀ double-coset slash operators, they will imply the
-corresponding commutation statements for those classical operators; that identification is not
-proved here.
+For an exact divisor $`Q` of $`N`, the Atkin–Lehner operator $`W_Q` on $`M_k(\Gamma_0(N))` commutes
+with the Hecke operator $`[\Gamma_0(N) \alpha \Gamma_0(N)]` of every double coset whose determinant
+is coprime to $`Q`, and so does its normalization $`\mathcal{W}_Q`; likewise on $`S_k(\Gamma_0(N))`.
+These results are strictly coset-by-coset. Once a future identification theorem expresses the
+classical $`T_n` and $`U_p` operators as the relevant sums of Γ₀ double-coset slash operators, they
+will imply the corresponding commutation statements for those classical operators; that
+identification is not proved here.
 
-The proof is `HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer` applied to the Atkin–Lehner
-matrix read in `GL(2, ℚ)`: that matrix normalizes `Γ₀(N)`
-(`TauCeti.IsAtkinLehnerMatrix.mem_normalizer_map_mapGL`) and fixes each double coset of
-determinant coprime to `Q` (`TauCeti.IsAtkinLehnerMatrix.inv_mul_mul_mem_doubleCoset`).
+The proof is {name}`HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer` applied to the Atkin–Lehner
+matrix read in $`\operatorname{GL}(2, \mathbb{Q})`: that matrix normalizes $`\Gamma_0(N)`
+({name}`TauCeti.IsAtkinLehnerMatrix.mem_normalizer_map_mapGL`) and fixes each double coset of
+determinant coprime to $`Q` ({name}`TauCeti.IsAtkinLehnerMatrix.inv_mul_mul_mem_doubleCoset`).
 
-The statements are for every Atkin–Lehner matrix of a divisor `Q ∣ N`, not only the standard one
-the operators `Nat.IsExactDivisor.atkinLehnerOperator` are built from.
+The statements are for every Atkin–Lehner matrix of a divisor $`Q \mid N`, not only the standard one
+the operators
+{name (full := TauCeti.Nat.IsExactDivisor.atkinLehnerOperator)}`Nat.IsExactDivisor.atkinLehnerOperator`
+are built from.
 
-## On `Γ₁(N)`
+## On $`\Gamma_1(N)`
 
-On `M_k(Γ₁(N))` the operator `W_Q` does not commute with `Tₙ` but twists it by a diamond
-operator: for `n` coprime to `N`,
+On $`M_k(\Gamma_1(N))` the operator $`W_Q` does not commute with $`T_n` but twists it by a diamond
+operator: for $`n` coprime to $`N`,
 
-`W_Q (Tₙ f) = ⟨u⟩ (Tₙ (W_Q f))`,   `u ≡ n⁻¹ (mod Q)`,   `u ≡ 1 (mod N / Q)`.
+$`W_Q(T_n(f)) = \langle u\rangle(T_n(W_Q(f)))`, $`u \equiv n^{-1}(\operatorname{mod}(Q))`,
+$`u \equiv 1 (\operatorname{mod}(N) / Q)`.
 
-For an Atkin–Lehner matrix `W = !![Q, 1; N z, Q w]` of Atkin and Li's shape this is a matrix
-identity `diag(1, n) · W = W · A · diag(1, n) · Tʲ` with `A ∈ Γ₀(N)` of diamond label `u`, read
-through the trace description of `Tₙ`: the upper-left entry `Q` of `W` is invertible modulo `n`,
-which is what lets the right-hand factor be a power of `T`. Every other Atkin–Lehner matrix for
-`Q` is `γ W` with `γ ∈ Γ₀(N)`, and `⟨d_γ⟩` commutes with `Tₙ`
-(`HeckeRing.GL2.commute_heckeTNat_diamondOp`), so the identity holds for all of them. At `Q = N`
-it is the Fricke relation `W_N Tₙ = ⟨n⟩⁻¹ Tₙ W_N` (`TauCeti.frickeOperator_heckeTNat`).
+For an Atkin–Lehner matrix $`W = \begin{pmatrix} Q & 1 \\ N z & Q w \end{pmatrix}` of Atkin and Li's
+shape this is a matrix identity
+$`\operatorname{diag}(1, n) \cdot W = W \cdot A \cdot \operatorname{diag}(1, n) \cdot T^j` with
+$`A \in \Gamma_0(N)` of diamond label $`u`, read through the trace description of $`T_n`: the
+upper-left entry $`Q` of $`W` is invertible modulo $`n`, which is what lets the right-hand factor be
+a power of $`T`. Every other Atkin–Lehner matrix for $`Q` is $`\gamma W` with
+$`\gamma \in \Gamma_0(N)`, and $`\langle d_{\gamma}\rangle` commutes with $`T_n`
+({name}`HeckeRing.GL2.commute_heckeTNat_diamondOp`), so the identity holds for all of them. At
+$`Q = N` it is the Fricke relation $`W_N T_n = \langle n\rangle^{-1} T_n W_N`
+({name (scope := "TauCeti.NumberTheory.ModularForms.Fricke.Hecke")}`TauCeti.frickeOperator_heckeTNat`).
 
-On a nebentypus space `M_k(N, χ)` with `χ = ψ · φ` split along `N = Q · (N / Q)`, the diamond
-twist is the scalar `ψ(n)`: `W_Q (Tₙ f) = ψ(n) Tₙ (W_Q f)`. So `W_Q` carries a good Hecke
-eigenform of `S_k(N, ψ φ)` with eigenvalues `λₙ` to a good Hecke eigenform of `S_k(N, ψ⁻¹ φ)`
-with eigenvalues `ψ(n)⁻¹ λₙ`, the input to Atkin and Li's pseudo-eigenvalues of newforms.
+On a nebentypus space $`M_k(N, \chi)` with $`\chi = \psi \cdot \varphi` split along
+$`N = Q \cdot (N / Q)`, the diamond twist is the scalar $`\psi(n)`:
+$`W_Q(T_n(f)) = \psi(n) T_n(W_Q(f))`. So $`W_Q` carries a good Hecke eigenform of
+$`S_k(N, \psi \varphi)` with eigenvalues $`\lambda_n` to a good Hecke eigenform of
+$`S_k(N, \psi^{-1} \varphi)` with eigenvalues $`\psi(n)^{-1} \lambda_n`, the input to Atkin and Li's
+pseudo-eigenvalues of newforms.
 
 ## Main results
 
-* `TauCeti.commute_atkinLehnerOperator_heckeSlashGamma0ModularFormEnd`,
-  `TauCeti.commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`: the raw operator `W_Q`
-  commutes with each Hecke operator of determinant coprime to `Q`.
-* In the namespace `TauCeti.Nat.IsExactDivisor`,
-  `commute_normalizedAtkinLehnerOperator_heckeSlashGamma0ModularFormEnd` and
-  `commute_normalizedAtkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`: so does the normalized
-  operator `𝒲_Q`.
-* `TauCeti.atkinLehnerOperatorGamma1_heckeTNat`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_heckeTCuspNat`: on `Γ₁(N)`, `W_Q Tₙ = ⟨u⟩ Tₙ W_Q` for `n`
-  coprime to `N`.
-* `TauCeti.atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_heckeTCuspNat_of_mem_cuspFormCharSpace`: on `M_k(N, ψ φ)`
-  and `S_k(N, ψ φ)`, `W_Q Tₙ = ψ(n) Tₙ W_Q`.
-* `TauCeti.heckeTCuspNat_atkinLehnerOperatorGamma1Cusp_eq_smul_iff_heckeTCuspNat_eq_smul`: `W_Q`
-  turns a good Hecke eigenvalue `c` of `f ∈ S_k(N, ψ φ)` into `ψ(n)⁻¹ c`.
+* {forward}`TauCeti.commute_atkinLehnerOperator_heckeSlashGamma0ModularFormEnd`,
+  {forward}`TauCeti.commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`: the raw operator
+  $`W_Q` commutes with each Hecke operator of determinant coprime to $`Q`.
+* In the namespace {name}`TauCeti.Nat.IsExactDivisor`,
+  {forward (full := TauCeti.Nat.IsExactDivisor.commute_normalizedAtkinLehnerOperator_heckeSlashGamma0ModularFormEnd)}`commute_normalizedAtkinLehnerOperator_heckeSlashGamma0ModularFormEnd`
+  and
+  {forward (full := TauCeti.Nat.IsExactDivisor.commute_normalizedAtkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd)}`commute_normalizedAtkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`:
+  so does the normalized operator $`\mathcal{W}_Q`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_heckeTNat`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_heckeTCuspNat`: on $`\Gamma_1(N)`,
+  $`W_Q T_n = \langle u\rangle T_n W_Q` for $`n` coprime to $`N`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_heckeTCuspNat_of_mem_cuspFormCharSpace`: on
+  $`M_k(N, \psi \varphi)` and $`S_k(N, \psi \varphi)`, $`W_Q T_n = \psi(n) T_n W_Q`.
+* {forward}`TauCeti.heckeTCuspNat_atkinLehnerOperatorGamma1Cusp_eq_smul_iff_heckeTCuspNat_eq_smul`:
+  $`W_Q` turns a good Hecke eigenvalue $`c` of $`f \in S_k(N, \psi \varphi)` into $`\psi(n)^{-1} c`.
 
 ## References
 
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
 * A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of
-  `W`-operators*, Invent. Math. **48** (1978), 221–243, §1.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+  $`W`-operators*, Invent. Math. *48* (1978), 221–243, §1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
 -/
 
 public section
@@ -93,8 +105,8 @@ namespace TauCeti
 variable {N Q : ℕ} [NeZero N] {M : Matrix (Fin 2) (Fin 2) ℤ} {k : ℤ}
   {D : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))}
 
-/-- The slash by an Atkin–Lehner matrix commutes with a slash sum of determinant coprime to `Q`,
-on any function invariant under `Γ₀(N)`. -/
+/-- The slash by an Atkin–Lehner matrix commutes with a slash sum of determinant coprime to
+{lean}`Q`, on any function invariant under $`\Gamma_0(N)`. -/
 private lemma heckeSlashSum_slash_atkinLehnerGL (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hD : CoprimeDetCoset N Q D) (f : ℍ → ℂ)
     (hf : ∀ γ ∈ (Gamma0 N).map (mapGL ℚ), f ∣[k] γ = f) :
@@ -116,8 +128,8 @@ private lemma heckeSlashSum_slash_atkinLehnerGL (hQ : 0 < Q) (hQN : Q ∣ N)
   exact heckeSlashSum_slash_of_mem_normalizer k D hnorm hnorm
     (h.inv_mul_mul_mem_doubleCoset hQN hw (Quotient.out D).property hA (hD A hA)) f hf
 
-/-- **The Atkin–Lehner operator `W_Q` commutes with the Hecke operator of a double coset of
-determinant coprime to `Q`**, on `M_k(Γ₀(N))`. -/
+/-- *The Atkin–Lehner operator $`W_Q` commutes with the Hecke operator of a double coset of
+determinant coprime to {lean}`Q`*, on $`M_k(\Gamma_0(N))`. -/
 theorem commute_atkinLehnerOperator_heckeSlashGamma0ModularFormEnd (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hD : CoprimeDetCoset N Q D) :
     Commute (atkinLehnerOperator hQ hQN h k) (heckeSlashGamma0ModularFormEnd k D) := by
@@ -126,8 +138,8 @@ theorem commute_atkinLehnerOperator_heckeSlashGamma0ModularFormEnd (hQ : 0 < Q) 
   exact heckeSlashSum_slash_atkinLehnerGL hQ hQN h hD f fun _ hγ ↦
     SlashInvariantFormClass.slash_eq_of_mem_map_mapGL f hγ
 
-/-- **The Atkin–Lehner operator `W_Q` commutes with the Hecke operator of a double coset of
-determinant coprime to `Q`**, on `S_k(Γ₀(N))`. -/
+/-- *The Atkin–Lehner operator $`W_Q` commutes with the Hecke operator of a double coset of
+determinant coprime to {lean}`Q`*, on $`S_k(\Gamma_0(N))`. -/
 theorem commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hD : CoprimeDetCoset N Q D) :
     Commute (atkinLehnerOperatorCusp hQ hQN h k) (heckeSlashGamma0CuspFormEnd k D) := by
@@ -138,8 +150,8 @@ theorem commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd (hQ : 0 < Q)
 
 namespace Nat.IsExactDivisor
 
-/-- **The normalized Atkin–Lehner operator `𝒲_Q` commutes with the Hecke operator of a double
-coset of determinant coprime to `Q`**, on `M_k(Γ₀(N))`. -/
+/-- *The normalized Atkin–Lehner operator $`\mathcal{W}_Q` commutes with the Hecke operator of a
+double coset of determinant coprime to {lean}`Q`*, on $`M_k(\Gamma_0(N))`. -/
 theorem commute_normalizedAtkinLehnerOperator_heckeSlashGamma0ModularFormEnd (h : Q ∥ N)
     (hD : CoprimeDetCoset N Q D) :
     Commute (h.normalizedAtkinLehnerOperator k) (heckeSlashGamma0ModularFormEnd k D) := by
@@ -148,8 +160,8 @@ theorem commute_normalizedAtkinLehnerOperator_heckeSlashGamma0ModularFormEnd (h 
   exact Commute.smul_left
     (commute_atkinLehnerOperator_heckeSlashGamma0ModularFormEnd h.pos h.dvd _ hD) _
 
-/-- **The normalized Atkin–Lehner operator `𝒲_Q` commutes with the Hecke operator of a double
-coset of determinant coprime to `Q`**, on `S_k(Γ₀(N))`. -/
+/-- *The normalized Atkin–Lehner operator $`\mathcal{W}_Q` commutes with the Hecke operator of a
+double coset of determinant coprime to {lean}`Q`*, on $`S_k(\Gamma_0(N))`. -/
 theorem commute_normalizedAtkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd (h : Q ∥ N)
     (hD : CoprimeDetCoset N Q D) :
     Commute (h.normalizedAtkinLehnerOperatorCusp k) (heckeSlashGamma0CuspFormEnd k D) := by
@@ -160,7 +172,7 @@ theorem commute_normalizedAtkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd (h
 
 end Nat.IsExactDivisor
 
-/-! ### The good Hecke operators on `Γ₁(N)` -/
+/-! ### The good Hecke operators on $`\Gamma_1(N)` -/
 
 section Gamma1
 
@@ -172,8 +184,9 @@ local notation "φ" => Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap �
 variable {n : ℕ} [NeZero n]
 
 omit [NeZero N] in
-/-- The integral matrix identity `diag(1, n) · W = W · A · diag(1, n) · B` gives the same identity
-for the corresponding elements of `GL(2, ℝ)`. -/
+/-- The integral matrix identity
+$`\operatorname{diag}(1, n) \cdot W = W \cdot A \cdot \operatorname{diag}(1, n) \cdot B` gives the
+same identity for the corresponding elements of $`\operatorname{GL}(2, \mathbb{R})`. -/
 private lemma natDiagGL_mul_atkinLehnerGL_eq_of_mul_eq (hQ : 0 < Q)
     {W : Matrix (Fin 2) (Fin 2) ℤ} (hW : IsAtkinLehnerMatrix N Q W) {A B : SL(2, ℤ)}
     (key : !![1, 0; 0, (n : ℤ)] * W = W * (A : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (n : ℤ)] *
@@ -196,11 +209,13 @@ private lemma natDiagGL_mul_atkinLehnerGL_eq_of_mul_eq (hQ : 0 < Q)
   simp only [Matrix.mul_assoc]
 
 omit [NeZero N] in
-/-- **`diag(1, n)` moves across an Atkin–Lehner matrix of Atkin–Li shape.** For `n` coprime to
-`N` there are an Atkin–Lehner matrix `W` for `Q`, `A ∈ Γ₀(N)` and `B ∈ Γ₁(N)` with
-`diag(1, n) · W = W · A · diag(1, n) · B`, where the diamond label of `A` is `n⁻¹` modulo `Q` and
-`1` modulo `N / Q`. The matrix `W = !![Q, 1; N z, Q w]` has the shape of Atkin and Li's: its
-upper-left entry `Q` is invertible modulo `n`, which lets `B` be a power of `T`. -/
+/-- *$`\operatorname{diag}(1, n)` moves across an Atkin–Lehner matrix of Atkin–Li shape.* For
+{lean}`n` coprime to {lean}`N` there are an Atkin–Lehner matrix $`W` for {lean}`Q`,
+$`A \in \Gamma_0(N)` and $`B \in \Gamma_1(N)` with
+$`\operatorname{diag}(1, n) \cdot W = W \cdot A \cdot \operatorname{diag}(1, n) \cdot B`, where the
+diamond label of $`A` is $`n^{-1}` modulo {lean}`Q` and $`1` modulo $`N / Q`. The matrix
+$`W = \begin{pmatrix} Q & 1 \\ N z & Q w \end{pmatrix}` has the shape of Atkin and Li's: its
+upper-left entry {lean}`Q` is invertible modulo {lean}`n`, which lets $`B` be a power of $`T`. -/
 private lemma exists_natDiagGL_mul_atkinLehnerGL_eq (h : Q ∥ N) (hn : n.Coprime N) :
     ∃ M : Matrix (Fin 2) (Fin 2) ℤ, ∃ hM : IsAtkinLehnerMatrix N Q M,
       ∃ A : SL(2, ℤ), ∃ hA : A ∈ Gamma0 N,
@@ -261,9 +276,10 @@ private lemma exists_natDiagGL_mul_atkinLehnerGL_eq (h : Q ∥ N) (hn : n.Coprim
     T_zpow_mem_Gamma1 N j, natDiagGL_mul_atkinLehnerGL_eq_of_mul_eq h.pos hW
       (by simpa only [A, X, Matrix.SpecialLinearGroup.coe_mk] using key)⟩
 
-/-- The trace argument behind `atkinLehnerOperatorGamma1_heckeTNat`: a factorization
-`diag(1, n) · W = W · A · diag(1, n) · B` with `A ∈ Γ₀(N)` and `B ∈ Γ₁(N)` gives
-`W_Q (Tₙ f) = Tₙ (⟨d_A⟩ (W_Q f))`. -/
+/-- The trace argument behind {forward}`atkinLehnerOperatorGamma1_heckeTNat`: a factorization
+$`\operatorname{diag}(1, n) \cdot W = W \cdot A \cdot \operatorname{diag}(1, n) \cdot B` with
+$`A \in \Gamma_0(N)` and $`B \in \Gamma_1(N)` gives
+$`W_Q(T_n(f)) = T_n(\langle d_A\rangle(W_Q(f)))`. -/
 private lemma atkinLehnerOperatorGamma1_heckeTNat_of_mul_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {A : SL(2, ℤ)} (hA : A ∈ Gamma0 N) {B : SL(2, ℤ)}
     (hB : B ∈ Gamma1 N)
@@ -318,10 +334,12 @@ private lemma atkinLehnerOperatorGamma1_heckeTNat_of_mul_eq (hQ : 0 < Q) (hQN : 
     coe_diamondOp k _ ⟨A, hA⟩ rfl, coe_atkinLehnerOperatorGamma1, ← SlashAction.slash_mul,
     ← SlashAction.slash_mul, hmul, mul_assoc]
 
-/-- **`W_Q` transports a good `Tₙ` to a diamond twist of `Tₙ`** on `M_k(Γ₁(N))`: for `n` coprime
-to `N`, `W_Q (Tₙ f) = ⟨u⟩ (Tₙ (W_Q f))`, where `u ∈ (ZMod N)ˣ` is `n⁻¹` modulo `Q` and `1` modulo
-`N / Q`. At `Q = N` this is the Fricke relation `W_N Tₙ = ⟨n⟩⁻¹ Tₙ W_N`; on a nebentypus space
-`⟨u⟩` becomes the scalar of `atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`. -/
+/-- *$`W_Q` transports a good $`T_n` to a diamond twist of $`T_n`* on $`M_k(\Gamma_1(N))`: for
+{lean}`n` coprime to {lean}`N`, $`W_Q(T_n(f)) = \langle u\rangle(T_n(W_Q(f)))`, where
+{lean}`(u : (ZMod N)ˣ)` is $`n^{-1}` modulo {lean}`Q` and $`1` modulo $`N / Q`. At $`Q = N` this is
+the Fricke relation $`W_N T_n = \langle n\rangle^{-1} T_n W_N`; on a nebentypus space
+$`\langle u\rangle` becomes the scalar of
+{forward}`atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`. -/
 theorem atkinLehnerOperatorGamma1_heckeTNat (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hn : n.Coprime N) {u : (ZMod N)ˣ}
     (hu : ZMod.unitsMap hQN u = (ZMod.unitOfCoprime n (hn.coprime_dvd_right hQN))⁻¹)
@@ -347,8 +365,8 @@ theorem atkinLehnerOperatorGamma1_heckeTNat (hQ : 0 < Q) (hQN : Q ∣ N)
     LinearMap.comp_apply, ← hc, ← hc', ← hAu]
   exact atkinLehnerOperatorGamma1_heckeTNat_of_mul_eq hQ hQN h₀ hA hB hmul _
 
-/-- **`W_Q` transports a good `Tₙ` to a diamond twist of `Tₙ`** on `S_k(Γ₁(N))`: the cusp-form
-counterpart of `atkinLehnerOperatorGamma1_heckeTNat`. -/
+/-- *$`W_Q` transports a good $`T_n` to a diamond twist of $`T_n`* on $`S_k(\Gamma_1(N))`: the
+cusp-form counterpart of {name}`atkinLehnerOperatorGamma1_heckeTNat`. -/
 theorem atkinLehnerOperatorGamma1Cusp_heckeTCuspNat (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hn : n.Coprime N) {u : (ZMod N)ˣ}
     (hu : ZMod.unitsMap hQN u = (ZMod.unitOfCoprime n (hn.coprime_dvd_right hQN))⁻¹)
@@ -371,8 +389,9 @@ section Nebentypus
 variable {n : ℕ} [NeZero n] (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)
 
 omit [NeZero N] [NeZero n] in
-/-- The unit of `atkinLehnerOperatorGamma1_heckeTNat` exists, and on the image of `W_Q` its
-diamond operator is the scalar `ψ(n)`, for a nebentypus `ψ · φ` split along `N = Q · (N / Q)`. -/
+/-- The unit of {name}`atkinLehnerOperatorGamma1_heckeTNat` exists, and on the image of $`W_Q` its
+diamond operator is the scalar $`\psi(n)`, for a nebentypus $`\psi \cdot \varphi` split along
+$`N = Q \cdot (N / Q)`. -/
 private lemma exists_unit_charSpace_eq (hQN : Q ∥ N) (hn : n.Coprime N) :
     ∃ u : (ZMod N)ˣ,
       ZMod.unitsMap hQN.dvd u = (ZMod.unitOfCoprime n (hn.coprime_dvd_right hQN.dvd))⁻¹ ∧
@@ -389,11 +408,12 @@ private lemma exists_unit_charSpace_eq (hQN : Q ∥ N) (hn : n.Coprime N) :
   simp [Nat.IsExactDivisor.unitsMap_unitsInvPart_left,
     Nat.IsExactDivisor.unitsMap_unitsInvPart_right, hu, hu']
 
-/-- **On a nebentypus space, `W_Q` moves a good `Tₙ` past it at the cost of `ψ(n)`**: if
-`f ∈ M_k(N, χ)` with `χ = ψ · φ` split along `N = Q · (N / Q)`, then
-`W_Q (Tₙ f) = ψ(n) Tₙ (W_Q f)` for `n` coprime to `N`. So if `f` is an eigenform of a good `Tₙ`,
-then so is `W_Q f ∈ M_k(N, ψ⁻¹ φ)`, with eigenvalue multiplied by `ψ(n)⁻¹`, as Atkin and Li
-compute. At `Q = N` the scalar is `χ(n)`, the Fricke case. -/
+/-- *On a nebentypus space, $`W_Q` moves a good $`T_n` past it at the cost of $`\psi(n)`*: if
+$`f \in M_k(N, \chi)` with $`\chi = \psi \cdot \varphi` split along $`N = Q \cdot (N / Q)`, then
+$`W_Q(T_n(f)) = \psi(n) T_n(W_Q(f))` for {lean}`n` coprime to {lean}`N`. So if {lean}`f` is an
+eigenform of a good $`T_n`, then so is $`W_Q f \in M_k(N, \psi^{-1} \varphi)`, with eigenvalue
+multiplied by $`\psi(n)^{-1}`, as Atkin and Li compute. At $`Q = N` the scalar is $`\chi(n)`, the
+Fricke case. -/
 theorem atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hn : n.Coprime N)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -410,9 +430,9 @@ theorem atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace (hQ : 0 < Q)
     diamondOp_apply_of_mem_modFormCharSpace k _ u
       (atkinLehnerOperatorGamma1_mem_modFormCharSpace hQ hQN h hf), map_smul, hψ]
 
-/-- **On a nebentypus space of cusp forms, `W_Q` moves a good `Tₙ` past it at the cost of
-`ψ(n)`**: the cusp-form counterpart of
-`atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`. -/
+/-- *On a nebentypus space of cusp forms, $`W_Q` moves a good $`T_n` past it at the cost of
+$`\psi(n)`*: the cusp-form counterpart of
+{name}`atkinLehnerOperatorGamma1_heckeTNat_of_mem_modFormCharSpace`. -/
 theorem atkinLehnerOperatorGamma1Cusp_heckeTCuspNat_of_mem_cuspFormCharSpace (hQ : 0 < Q)
     (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) (hn : n.Coprime N)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -429,10 +449,11 @@ theorem atkinLehnerOperatorGamma1Cusp_heckeTCuspNat_of_mem_cuspFormCharSpace (hQ
     diamondOpCusp_apply_of_mem_cuspFormCharSpace k _ u
       (atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace hQ hQN h hf), map_smul, hψ]
 
-/-- **`W_Q` transports a good Hecke eigenvalue `c` of `f ∈ S_k(N, ψ φ)` to `ψ(n)⁻¹ c`.** The
-equivalence includes the zero form and needs no normalization of coefficients. This is the
-Hecke-theoretic input to Atkin and Li's pseudo-eigenvalues: if `f` is a simultaneous eigenform
-of the good Hecke operators, then so is `W_Q f ∈ S_k(N, ψ⁻¹ φ)`, with the twisted eigenvalues. -/
+/-- *$`W_Q` transports a good Hecke eigenvalue {lean}`c` of $`f \in S_k(N, \psi \varphi)` to
+$`\psi(n)^{-1} c`.* The equivalence includes the zero form and needs no normalization of
+coefficients. This is the Hecke-theoretic input to Atkin and Li's pseudo-eigenvalues: if {lean}`f`
+is a simultaneous eigenform of the good Hecke operators, then so is
+$`W_Q f \in S_k(N, \psi^{-1} \varphi)`, with the twisted eigenvalues. -/
 theorem heckeTCuspNat_atkinLehnerOperatorGamma1Cusp_eq_smul_iff_heckeTCuspNat_eq_smul
    (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (hn : n.Coprime N)

@@ -8,33 +8,37 @@ module
 public import TauCeti.NumberTheory.LocalField.Unramified.Character
 
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of continuous homomorphisms into the units of a local field
 
-Let `L` be a nonarchimedean local field. The normalized valuation `v_L : Lˣ → ℤ` is continuous for
-the discrete topology on `ℤ`, and `ℤ` has no nontrivial finite subgroups, so a continuous
-homomorphism from a compact monoid into `Lˣ` takes values in `𝒪[L]ˣ`. For a continuous character
-`χ : Kˣ → Lˣ` of a second nonarchimedean local field `K` this applies to the compact group
-`U(K,0) = 𝒪[K]ˣ`, so that the valuation of `χ` is determined by its value at one uniformizer `π`
-of `K`: `v_L(χ(x)) = v_K(x) · v_L(χ(π))`. In particular `χ` takes values in `𝒪[L]ˣ` as soon as
-`χ(π)` does, for one uniformizer `π`; this is why conditions on characters stated at a chosen
-uniformizer, such as `p`-adic integrality of the value of a character at a uniformizer, do not
-depend on the choice.
+Let $`L` be a nonarchimedean local field. The normalized valuation $`v_L : L^x \to \mathbb{Z}` is
+continuous for the discrete topology on $`\mathbb{Z}`, and $`\mathbb{Z}` has no nontrivial finite
+subgroups, so a continuous homomorphism from a compact monoid into $`L^x` takes values in
+$`\mathcal{O}[L]^x`. For a continuous character $`\chi : K^x \to L^x` of a second nonarchimedean
+local field $`K` this applies to the compact group $`U(K,0) = \mathcal{O}[K]^x`, so that the
+valuation of $`\chi` is determined by its value at one uniformizer $`\pi` of $`K`:
+$`v_L(\chi(x)) = v_K(x) \cdot v_L(\chi(\pi))`. In particular $`\chi` takes values in
+$`\mathcal{O}[L]^x` as soon as $`\chi(\pi)` does, for one uniformizer $`\pi`; this is why conditions
+on characters stated at a chosen uniformizer, such as $`p`-adic integrality of the value of a
+character at a uniformizer, do not depend on the choice.
 
 ## Main results
 
-* `ContinuousMonoidHom.normalizedValuation_apply_eq_one_of_compactSpace`: a continuous
-  homomorphism from a compact monoid into `Lˣ` takes values of normalized valuation `0`.
-* `TauCeti.valuation_apply_eq_one_of_mem_unitFiltration_zero`: a continuous character
-  `Kˣ → Lˣ` sends `𝒪[K]ˣ` into `𝒪[L]ˣ`.
-* `TauCeti.normalizedValuation_apply_eq_zpow_of_isUniformizer`:
-  `v_L(χ(x)) = v_K(x) · v_L(χ(π))`.
-* `TauCeti.valuation_apply_eq_one_iff_forall_of_isUniformizer`: `χ(π)` is a unit of `𝒪[L]`
-  exactly when every value of `χ` is.
+* {forward}`ContinuousMonoidHom.normalizedValuation_apply_eq_one_of_compactSpace`: a continuous
+  homomorphism from a compact monoid into $`L^x` takes values of normalized valuation $`0`.
+* {forward}`TauCeti.valuation_apply_eq_one_of_mem_unitFiltration_zero`: a continuous character
+  $`K^x \to L^x` sends $`\mathcal{O}[K]^x` into $`\mathcal{O}[L]^x`.
+* {forward}`TauCeti.normalizedValuation_apply_eq_zpow_of_isUniformizer`:
+  $`v_L(\chi(x)) = v_K(x) \cdot v_L(\chi(\pi))`.
+* {forward}`TauCeti.valuation_apply_eq_one_iff_forall_of_isUniformizer`: $`\chi(\pi)` is a unit of
+  $`\mathcal{O}[L]` exactly when every value of $`\chi` is.
 
 The first result is the nonarchimedean counterpart of
-`ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace`.
+{name (scope := "TauCeti.Analysis.Normed.Ring.CompactMonoid")}`ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace`.
 -/
 
 public section
@@ -49,8 +53,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L]
 
-/-- **A continuous homomorphism from a compact monoid into `Lˣ` takes values of valuation `1`.**
-A continuous homomorphism from a compact monoid into the discrete torsion-free group `ℤ` is
+/-- *A continuous homomorphism from a compact monoid into $`L^x` takes values of valuation $`1`.* A
+continuous homomorphism from a compact monoid into the discrete torsion-free group $`\mathbb{Z}` is
 trivial. -/
 theorem _root_.ContinuousMonoidHom.normalizedValuation_apply_eq_one_of_compactSpace {M : Type*}
     [Monoid M] [TopologicalSpace M] [CompactSpace M] (f : M →ₜ* Lˣ) (g : M) :
@@ -59,16 +63,17 @@ theorem _root_.ContinuousMonoidHom.normalizedValuation_apply_eq_one_of_compactSp
     (⟨(normalizedValuation L).comp f.toMonoidHom,
       (continuous_normalizedValuation L).comp f.continuous⟩ : M →ₜ* Multiplicative ℤ)) g
 
-/-- **A continuous character of `Kˣ` is integral on the units.** A continuous homomorphism
-`χ : Kˣ → Lˣ` sends `𝒪[K]ˣ = U(K,0)` into `𝒪[L]ˣ`, since `U(K,0)` is compact. -/
+/-- *A continuous character of $`K^x` is integral on the units.* A continuous homomorphism
+$`\chi : K^x \to L^x` sends $`\mathcal{O}[K]^x = U(K,0)` into $`\mathcal{O}[L]^x`, since $`U(K,0)`
+is compact. -/
 theorem valuation_apply_eq_one_of_mem_unitFiltration_zero (χ : Kˣ →ₜ* Lˣ) {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) : valuation L (χ u : L) = 1 := by
   rw [← normalizedValuation_eq_one_iff]
   exact (χ.comp (ContinuousMonoidHom.subgroupSubtype (unitFiltration K 0))
     ).normalizedValuation_apply_eq_one_of_compactSpace ⟨u, hu⟩
 
-/-- **Valuations of the values of a continuous character.** If `χ : Kˣ → Lˣ` is continuous and
-`π` is a uniformizer of `K`, then `v_L(χ(x)) = v_K(x) · v_L(χ(π))`. -/
+/-- *Valuations of the values of a continuous character.* If $`\chi : K^x \to L^x` is continuous and
+{lean}`π` is a uniformizer of {lean}`K`, then $`v_L(\chi(x)) = v_K(x) \cdot v_L(\chi(\pi))`. -/
 theorem normalizedValuation_apply_eq_zpow_of_isUniformizer (χ : Kˣ →ₜ* Lˣ) {π : Kˣ}
     (hπ : IsUniformizer K π) (x : Kˣ) :
     normalizedValuation L (χ x) =
@@ -80,8 +85,8 @@ theorem normalizedValuation_apply_eq_zpow_of_isUniformizer (χ : Kˣ →ₜ* Lˣ
       valuation_apply_eq_one_of_mem_unitFiltration_zero χ ((mem_unitFiltration_zero u).2 hu)
   simpa [δ, unramifiedCharacter_apply] using apply_eq_unramifiedCharacter_of_isUniformizer hδ hπ x
 
-/-- A continuous character `χ : Kˣ → Lˣ` sends one uniformizer to an element of valuation `1`
-exactly when it sends every element of `Kˣ` to one. -/
+/-- A continuous character $`\chi : K^x \to L^x` sends one uniformizer to an element of valuation
+$`1` exactly when it sends every element of $`K^x` to one. -/
 theorem valuation_apply_eq_one_iff_forall_of_isUniformizer (χ : Kˣ →ₜ* Lˣ) {π : Kˣ}
     (hπ : IsUniformizer K π) :
     valuation L (χ π : L) = 1 ↔ ∀ x : Kˣ, valuation L (χ x : L) = 1 := by

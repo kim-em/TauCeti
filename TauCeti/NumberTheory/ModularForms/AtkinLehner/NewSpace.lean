@@ -8,33 +8,36 @@ module
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.OldSpace
 public import TauCeti.NumberTheory.ModularForms.Newforms.Nebentypus
 public import TauCeti.NumberTheory.ModularForms.Petersson.AtkinLehner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atkin–Lehner operators preserve the new subspace
 
-Let `Q ∥ N` be an exact divisor and let `W` be an Atkin–Lehner matrix for `Q`. The slash
-operator by `W` on `S_k(Γ₁(N))` preserves the old subspace and scales the Petersson product
-by `Q ^ (k - 2)`. Its square is that nonzero scalar times a diamond operator, and diamond
-operators also preserve the old subspace. These facts show that `W_Q` preserves the
+Let $`Q \parallel N` be an exact divisor and let $`W` be an Atkin–Lehner matrix for $`Q`. The slash
+operator by $`W` on $`S_k(\Gamma_1(N))` preserves the old subspace and scales the Petersson product
+by $`Q^{k - 2}`. Its square is that nonzero scalar times a diamond operator, and diamond
+operators also preserve the old subspace. These facts show that $`W_Q` preserves the
 Petersson-orthogonal complement, hence the new subspace.
 
 Together with the character transport from
-`TauCeti/NumberTheory/ModularForms/AtkinLehner/Gamma1.lean`, this gives the general-nebentypus
-stability needed for Atkin and Li's pseudo-eigenvalues: `W_Q` carries the new part of
-`S_k(N, χ)` into the new part of `S_k(N, χ ∘ ι_Q)`.
+{module}`TauCeti.NumberTheory.ModularForms.AtkinLehner.Gamma1`, this gives the general-nebentypus
+stability needed for Atkin and Li's pseudo-eigenvalues: $`W_Q` carries the new part of
+$`S_k(N, \chi)` into the new part of $`S_k(N, \chi \circ \iota_Q)`.
 
 ## Main results
 
-* `TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew`: an Atkin–Lehner operator on
-  `S_k(Γ₁(N))` preserves the new subspace.
-* `TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew_inf_cuspFormCharSpace`: on a
-  nebentypus component it preserves newness and transports the character by `ι_Q`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew`: an Atkin–Lehner operator on
+  $`S_k(\Gamma_1(N))` preserves the new subspace.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew_inf_cuspFormCharSpace`: on a
+  nebentypus component it preserves newness and transports the character by $`\iota_Q`.
 
 ## References
 
 * A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of
-  `W`-operators*, Invent. Math. **48** (1978), 221–243, §1.
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §5.8.
+  $`W`-operators*, Invent. Math. *48* (1978), 221–243, §1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §5.8.
 -/
 
 public section
@@ -49,8 +52,9 @@ namespace TauCeti
 
 variable {N Q : ℕ} [NeZero N] {W : Matrix (Fin 2) (Fin 2) ℤ} {k : ℤ}
 
-/-- **An Atkin–Lehner operator on `S_k(Γ₁(N))` preserves the new subspace.** This holds in
-every integral weight `k` and for every Atkin–Lehner matrix `W` of every exact divisor `Q ∥ N`. -/
+/-- *An Atkin–Lehner operator on $`S_k(\Gamma_1(N))` preserves the new subspace.* This holds in
+every integral weight {lean}`k` and for every Atkin–Lehner matrix {lean}`W` of every exact divisor
+{lean}`Q ∥ N`. -/
 theorem atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew
     (hQ : 0 < Q) (hQN : Q ∣ N) (hW : IsAtkinLehnerMatrix N Q W)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormsNew N k) :
@@ -84,9 +88,9 @@ theorem atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew
     exact (map_ne_zero conj).2 (zpow_ne_zero _ (Nat.cast_ne_zero.mpr hQ.ne'))
   exact (mul_eq_zero.mp hpair).resolve_left hscalar
 
-/-- **Atkin–Lehner stability with the nebentypus transport.** The operator `W_Q` carries the
-new part of `S_k(N, χ)` into the new part of `S_k(N, χ ∘ ι_Q)`, where `ι_Q` inverts the
-residue modulo `Q` and fixes it modulo `N / Q`. -/
+/-- *Atkin–Lehner stability with the nebentypus transport.* The operator $`W_Q` carries the new part
+of $`S_k(N, \chi)` into the new part of $`S_k(N, \chi \circ \iota_Q)`, where $`\iota_Q` inverts the
+residue modulo {lean}`Q` and fixes it modulo $`N / Q`. -/
 theorem atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew_inf_cuspFormCharSpace
     (hQ : 0 < Q) (hQN : Q ∣ N) (hW : IsAtkinLehnerMatrix N Q W)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ}

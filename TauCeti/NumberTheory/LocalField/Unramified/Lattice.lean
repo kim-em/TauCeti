@@ -7,41 +7,48 @@ module
 
 public import Mathlib.Data.PNat.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of finite unramified extensions
 
-Let `K` be a nonarchimedean local field and let `Ω` be a separably closed extension of `K`.
-The finite unramified intermediate fields of `Ω / K` are classified by their positive degrees:
-the degree-`f` field is `TauCeti.unramifiedExtension K Ω f`, and
+Let $`K` be a nonarchimedean local field and let $`\Omega` be a separably closed extension of $`K`.
+The finite unramified intermediate fields of $`\Omega / K` are classified by their positive degrees:
+the degree-$`f` field is {name}`TauCeti.unramifiedExtension` applied to $`K`, $`\Omega` and $`f`,
+and
 
-`unramifiedExtension K Ω f ≤ unramifiedExtension K Ω g ↔ f ∣ g`.
+$`\operatorname{unramifiedExtension}(K, \Omega, f) \le \operatorname{unramifiedExtension}(K, \Omega, g) \leftrightarrow f \mid g`.
 
-Consequently these fields form a lattice: meet corresponds to the greatest common divisor of
-the degrees, and join corresponds to their least common multiple. This file packages the
-classification as an equivalence with `ℕ+` and equips the finite unramified subextensions with
-their intrinsic inclusion order and lattice operations.
+Consequently these fields form a lattice: meet corresponds to the greatest common divisor of the
+degrees, and join corresponds to their least common multiple. This file packages the classification
+as an equivalence with $`\mathbb{N}+` and equips the finite unramified subextensions with their
+intrinsic inclusion order and lattice operations.
 
 ## Main definitions
 
-* `TauCeti.FiniteUnramifiedSubextension`: a finite unramified intermediate field of a fixed
+* {forward}`TauCeti.FiniteUnramifiedSubextension`: a finite unramified intermediate field of a fixed
   separably closed extension.
-* `TauCeti.unramifiedExtensionPNat`: the finite unramified subextension of a positive degree.
-* `TauCeti.finiteUnramifiedSubextensionDegreeEquiv`: the classification by positive degrees.
+* {forward}`TauCeti.unramifiedExtensionPNat`: the finite unramified subextension of a positive
+  degree.
+* {forward}`TauCeti.finiteUnramifiedSubextensionDegreeEquiv`: the classification by positive
+  degrees.
 
 ## Main results
 
-* `TauCeti.unramifiedExtension_le_unramifiedExtension_iff`: inclusion is divisibility of degrees.
-* `TauCeti.FiniteUnramifiedSubextension.le_iff_degree_dvd`: the order characterization for
+* {forward}`TauCeti.unramifiedExtension_le_unramifiedExtension_iff`: inclusion is divisibility of
+  degrees.
+* {forward}`TauCeti.FiniteUnramifiedSubextension.le_iff_degree_dvd`: the order characterization for
   arbitrary finite unramified subextensions.
-* `TauCeti.FiniteUnramifiedSubextension.degree_inf` and
-  `TauCeti.FiniteUnramifiedSubextension.degree_sup`: the degrees of meet and join are given by
-  `Nat.gcd` and `Nat.lcm`.
+* {forward}`TauCeti.FiniteUnramifiedSubextension.degree_inf` and
+  {forward}`TauCeti.FiniteUnramifiedSubextension.degree_sup`: the degrees of meet and join are given
+  by {name}`Nat.gcd` and {name}`Nat.lcm`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -55,9 +62,9 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable (Ω : Type*) [Field Ω] [Algebra K Ω] [IsSepClosed Ω]
 
-/-- The degree-`f` unramified extension is contained in the degree-`g` unramified extension
-exactly when `f` divides `g`. Both degrees are required to be positive because the index `0`
-is reserved for the trivial field, rather than a degree-zero extension. -/
+/-- The degree-{lean}`f` unramified extension is contained in the degree-{lean}`g` unramified
+extension exactly when {lean}`f` divides {lean}`g`. Both degrees are required to be positive because
+the index $`0` is reserved for the trivial field, rather than a degree-zero extension. -/
 theorem unramifiedExtension_le_unramifiedExtension_iff {f g : ℕ} (hf : f ≠ 0) (hg : g ≠ 0) :
     unramifiedExtension K Ω f ≤ unramifiedExtension K Ω g ↔ f ∣ g := by
   refine ⟨fun hfg ↦ ?_, unramifiedExtension_le_of_dvd hg⟩
@@ -72,7 +79,7 @@ theorem unramifiedExtension_le_unramifiedExtension_iff {f g : ℕ} (hf : f ≠ 0
   exact Module.finrank_dvd_finrank_right K (unramifiedExtension K Ω f)
     (unramifiedExtension K Ω g)
 
-/-- A finite unramified subextension of `Ω / K`, using the canonical local-field structure on
+/-- A finite unramified subextension of $`\Omega / K`, using the canonical local-field structure on
 finite intermediate fields. The local-field structures remain named definitions rather than
 global instances, avoiding instance diamonds on the intermediate-field carrier. -/
 def IsFiniteUnramifiedSubextension (E : IntermediateField K Ω) : Prop :=
@@ -86,7 +93,7 @@ def IsFiniteUnramifiedSubextension (E : IntermediateField K Ω) : Prop :=
 
 /-- A finite intermediate field is unramified exactly when it is a canonical unramified
 extension of some positive degree. The degree, and hence the extension, is unique by
-`unramifiedExtension_le_unramifiedExtension_iff`. -/
+{name}`unramifiedExtension_le_unramifiedExtension_iff`. -/
 theorem isFiniteUnramifiedSubextension_iff_exists_eq_unramifiedExtension
     (E : IntermediateField K Ω) :
     IsFiniteUnramifiedSubextension K Ω E ↔
@@ -130,7 +137,7 @@ def unramifiedExtensionPNat (f : ℕ+) : FiniteUnramifiedSubextension K Ω :=
   ⟨unramifiedExtension K Ω f,
     (isFiniteUnramifiedSubextension_iff_exists_eq_unramifiedExtension K Ω _).2 ⟨f, rfl⟩⟩
 
-/-- The underlying field of the finite unramified subextension of degree `f`. -/
+/-- The underlying field of the finite unramified subextension of degree {lean}`f`. -/
 @[simp]
 theorem coe_unramifiedExtensionPNat (f : ℕ+) :
     (unramifiedExtensionPNat K Ω f).val = unramifiedExtension K Ω f :=
@@ -138,7 +145,7 @@ theorem coe_unramifiedExtensionPNat (f : ℕ+) :
 
 /-- Positive integers classify the finite unramified subextensions of a separably closed
 extension. This forward equivalence is kept private; the public API uses
-`finiteUnramifiedSubextensionDegreeEquiv` in the degree direction. -/
+{forward}`finiteUnramifiedSubextensionDegreeEquiv` in the degree direction. -/
 private def unramifiedExtensionEquivFiniteUnramifiedSubextension :
     ℕ+ ≃ FiniteUnramifiedSubextension K Ω :=
   Equiv.ofBijective (unramifiedExtensionPNat K Ω) ⟨by
@@ -180,8 +187,8 @@ theorem degree_unramifiedExtensionPNat (f : ℕ+) :
     (unramifiedExtensionPNat K Ω f).degree = f :=
   (unramifiedExtensionEquivFiniteUnramifiedSubextension K Ω).symm_apply_apply f
 
-/-- The inverse degree classification sends `f` to the canonical unramified extension of
-degree `f`. -/
+/-- The inverse degree classification sends {lean}`f` to the canonical unramified extension of
+degree {lean}`f`. -/
 @[simp]
 theorem finiteUnramifiedSubextensionDegreeEquiv_symm_apply (f : ℕ+) :
     (finiteUnramifiedSubextensionDegreeEquiv K Ω).symm f =

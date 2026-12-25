@@ -10,46 +10,55 @@ import Mathlib.NumberTheory.Modular
 import TauCeti.NumberTheory.Modular.Stabilizer
 import TauCeti.NumberTheory.Modular.Torsion
 
-/-!
-# Highest elliptic points of subgroups of `PSL(2, ℤ)`
+set_option doc.verso true
 
-Every elliptic fixed point of `PSL(2, ℤ)` lies at height at most `1`, and the elliptic points at
-height exactly `1` are the points `c + i` with `c ∈ ℤ`, each fixed by the half-turn
-`halfTurn c = Tᶜ S T⁻ᶜ` alone. This normalizes the elliptic points of a subgroup `H ≤ PSL(2, ℤ)`:
-their maximal height is `1` as soon as `H` contains a half-turn, and the elliptic points of `H`
-attaining it are the centres `c + i` of the half-turns in `H`. For the cycle group `Γ(n)` of a
-nonempty digit list these include the points `N_k + j m + i`, where `N_k` are the prefix sums and
-`m` is the digit sum (`TauCeti.ModularGroup.halfTurn_mem_cycleGroup_of_mem_cycleCenters`).
-Comparing these highest points is how a conjugacy `z ↦ a z + b` between two
-cycle groups is forced to have `a = 1`, so that it carries the cyclic gaps of one digit list to
+/-!
+# Highest elliptic points of subgroups of $`\operatorname{PSL}(2, \mathbb{Z})`
+
+Every elliptic fixed point of $`\operatorname{PSL}(2, \mathbb{Z})` lies at height at most $`1`, and
+the elliptic points at height exactly $`1` are the points $`c + i` with $`c \in \mathbb{Z}`, each
+fixed by the half-turn $`\operatorname{halfTurn}(c) = T^c S T^{-c}` alone. This normalizes the
+elliptic points of a subgroup $`H \le \operatorname{PSL}(2, \mathbb{Z})`: their maximal height is
+$`1` as soon as $`H` contains a half-turn, and the elliptic points of $`H` attaining it are the
+centres $`c + i` of the half-turns in $`H`. For the cycle group $`\Gamma(n)` of a nonempty digit
+list these include the points $`N_k + j m + i`, where $`N_k` are the prefix sums and $`m` is the
+digit sum ({name}`TauCeti.ModularGroup.halfTurn_mem_cycleGroup_of_mem_cycleCenters`).
+Comparing these highest points is how a conjugacy $`z \mapsto a z + b` between two
+cycle groups is forced to have $`a = 1`, so that it carries the cyclic gaps of one digit list to
 those of the other.
 
 The computation behind both statements is the height formula
-`Im (γ • (x + i)) = 1 / ((γ₁₀ x + γ₁₁)² + γ₁₀²)` (`TauCeti.ModularGroup.im_smul_vadd_I`),
-which bounds every translate of `x + i` by `1` (`TauCeti.ModularGroup.im_smul_vadd_I_le_one`).
-For `γ ∈ SL(2, ℤ)` and `x = c ∈ ℤ` the denominator is a positive integer, and it is `1` only
-when `γ₁₀ = 0`, making `γ` a translation, or `γ₁₀ c + γ₁₁ = 0`, making `γ` a translation after the
-half-turn about `c + i`. At a fixed point `z` of `γ` the same quantity `|γ₁₀ z + γ₁₁|²` equals `1`,
-which bounds `γ₁₀² (Im z)²` by `1` (`TauCeti.ModularGroup.im_le_one_of_smul_eq_self`).
+$`\operatorname{Im}(\gamma \cdot (x + i)) = 1 / ((\gamma_{10} x + \gamma_{11})^2 + \gamma_{10}^2)`
+({name}`TauCeti.ModularGroup.im_smul_vadd_I`), which bounds every translate of $`x + i` by $`1`
+({name}`TauCeti.ModularGroup.im_smul_vadd_I_le_one`). For
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` and $`x = c \in \mathbb{Z}` the denominator is a
+positive integer, and it is $`1` only when
+$`\gamma_{10} = 0`, making $`\gamma` a translation, or $`\gamma_{10} c + \gamma_{11} = 0`, making
+$`\gamma` a translation after the half-turn about $`c + i`. At a fixed point $`z` of $`\gamma` the
+same quantity $`|\gamma_{10} z + \gamma_{11}|^2` equals $`1`, which bounds
+$`\gamma_{10}^2 (\operatorname{Im} z)^2` by $`1`
+({name}`TauCeti.ModularGroup.im_le_one_of_smul_eq_self`).
 
 ## Main declarations
 
-* `TauCeti.ModularGroup.im_smul_vadd_I_eq_one_iff`: `Im (g • (c + i)) = 1` for `c ∈ ℤ` exactly
-  when `g` or `g * halfTurn c` is a power of `T`.
-* `TauCeti.ModularGroup.smul_vadd_I_eq_self_iff`: the stabilizer of `c + i` in `PSL(2, ℤ)` is
-  `{1, halfTurn c}`.
-* `TauCeti.ModularGroup.im_eq_one_iff_of_smul_eq_self`: a point fixed by a nontrivial element `g`
-  of `PSL(2, ℤ)` has height `1` exactly when it is `c + i` and `g = halfTurn c`.
-* `TauCeti.ModularGroup.isGreatest_im_setOf_exists_smul_eq_self`,
-  `TauCeti.ModularGroup.isGreatest_im_setOf_exists_smul_eq_self_cycleGroup`: a subgroup containing
-  a half-turn, in particular the cycle group of a nonempty list, has elliptic points of maximal
-  height `1`;
-  `TauCeti.ModularGroup.exists_smul_eq_self_and_im_eq_one_iff` identifies the elliptic points
-  attaining it as the centres of the half-turns in the subgroup.
+* {forward}`TauCeti.ModularGroup.im_smul_vadd_I_eq_one_iff`:
+  $`\operatorname{Im}(g \cdot (c + i)) = 1` for $`c \in \mathbb{Z}` exactly when $`g` or
+  $`g \cdot \operatorname{halfTurn}(c)` is a power of {name}`ModularGroup.T`.
+* {forward}`TauCeti.ModularGroup.smul_vadd_I_eq_self_iff`: the stabilizer of $`c + i` in
+  $`\operatorname{PSL}(2, \mathbb{Z})` is $`\{1, \operatorname{halfTurn}(c)\}`.
+* {forward}`TauCeti.ModularGroup.im_eq_one_iff_of_smul_eq_self`: a point fixed by a nontrivial
+  element $`g` of $`\operatorname{PSL}(2, \mathbb{Z})` has height $`1` exactly when it is $`c + i`
+  and $`g = \operatorname{halfTurn}(c)`.
+* {forward}`TauCeti.ModularGroup.isGreatest_im_setOf_exists_smul_eq_self`,
+  {forward}`TauCeti.ModularGroup.isGreatest_im_setOf_exists_smul_eq_self_cycleGroup`: a subgroup
+  containing a half-turn, in particular the cycle group of a nonempty list, has elliptic points of
+  maximal height $`1`;
+  {forward}`TauCeti.ModularGroup.exists_smul_eq_self_and_im_eq_one_iff` identifies the elliptic
+  points attaining it as the centres of the half-turns in the subgroup.
 
 ## References
 
-* [W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*,
+* [W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_,
   Ann. of Math. 184 (2016), 949–990](https://doi.org/10.4007/annals.2016.184.3.8), §3, the last
   paragraph of the proof of Theorem 1 (p. 959), which compares the elliptic fixed points of two
   conjugate cycle groups; the highest points are a normalization for that comparison.
@@ -65,9 +74,10 @@ namespace TauCeti.ModularGroup
 
 open _root_.ModularGroup
 
-/-! ### Heights of the translates of `x + i` -/
+/-! ### Heights of the translates of $`x + i` -/
 
-/-- `g * halfTurn c` is a power of `T` exactly when `g` is a power of `T` times `halfTurn c`. -/
+/-- {lean}`g * halfTurn c` is a power of {name}`T` exactly when {lean}`g` is a power of {name}`T`
+times {lean}`halfTurn c`. -/
 theorem mul_halfTurn_mem_zpowers_T_iff {g : PSL(2, ℤ)} {c : ℤ} :
     g * halfTurn c ∈ Subgroup.zpowers (T : PSL(2, ℤ)) ↔
       ∃ j : ℤ, g = (T : PSL(2, ℤ)) ^ j * halfTurn c := by
@@ -77,8 +87,9 @@ theorem mul_halfTurn_mem_zpowers_T_iff {g : PSL(2, ℤ)} {c : ℤ} :
   · rw [hj, mul_assoc, halfTurn_mul_self, mul_one]
     exact Subgroup.zpow_mem_zpowers _ j
 
-/-- A translate `g • (c + i)` by `PSL(2, ℤ)` has height exactly `1` if and only if `g` is a power
-of `T`, or `g` becomes one after the half-turn about `c + i`. -/
+/-- A translate $`g \cdot (c + i)` by $`\operatorname{PSL}(2, \mathbb{Z})` has height exactly $`1`
+if and only if {lean}`g` is a power of {name}`T`, or {lean}`g` becomes one after the half-turn about
+$`c + i`. -/
 theorem im_smul_vadd_I_eq_one_iff (g : PSL(2, ℤ)) (c : ℤ) :
     (g • ((c : ℝ) +ᵥ I)).im = 1 ↔
       g ∈ Subgroup.zpowers (T : PSL(2, ℤ)) ∨ g * halfTurn c ∈ Subgroup.zpowers (T : PSL(2, ℤ)) := by
@@ -105,8 +116,8 @@ theorem im_smul_vadd_I_eq_one_iff (g : PSL(2, ℤ)) (c : ℤ) :
       rw [mul_smul, halfTurn_smul_vadd_I]
       simp
 
-/-- The stabilizer of `c + i` in `PSL(2, ℤ)` consists of the identity and the half-turn about
-`c + i`. -/
+/-- The stabilizer of $`c + i` in $`\operatorname{PSL}(2, \mathbb{Z})` consists of the identity and
+the half-turn about $`c + i`. -/
 theorem smul_vadd_I_eq_self_iff (g : PSL(2, ℤ)) (c : ℤ) :
     g • ((c : ℝ) +ᵥ I) = (c : ℝ) +ᵥ I ↔ g = 1 ∨ g = halfTurn c := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -122,8 +133,9 @@ theorem smul_vadd_I_eq_self_iff (g : PSL(2, ℤ)) (c : ℤ) :
 
 /-! ### Heights of elliptic fixed points -/
 
-/-- A point of `ℍ` fixed by a nontrivial element `g` of `PSL(2, ℤ)` has height exactly `1` if and
-only if it is a point `c + i` with `c ∈ ℤ` and `g` is the half-turn about it. -/
+/-- A point of $`\mathbb{H}` fixed by a nontrivial element {lean}`g` of
+$`\operatorname{PSL}(2, \mathbb{Z})` has height exactly $`1` if and only if it is a point $`c + i`
+with $`c \in \mathbb{Z}` and {lean}`g` is the half-turn about it. -/
 theorem im_eq_one_iff_of_smul_eq_self {g : PSL(2, ℤ)} {z : ℍ} (hg : g ≠ 1) (h : g • z = z) :
     z.im = 1 ↔ ∃ c : ℤ, z = (c : ℝ) +ᵥ I ∧ g = halfTurn c := by
   refine ⟨fun hz ↦ ?_, fun ⟨c, hc, _⟩ ↦ by simp [hc]⟩
@@ -146,8 +158,8 @@ theorem im_eq_one_iff_of_smul_eq_self {g : PSL(2, ℤ)} {z : ℍ} (hg : g ≠ 1)
 
 /-! ### Highest elliptic points of a subgroup -/
 
-/-- The elliptic points of a subgroup `H ≤ PSL(2, ℤ)` at height `1` are exactly the centres
-`c + i` of the half-turns in `H`. -/
+/-- The elliptic points of a subgroup $`H \le \operatorname{PSL}(2, \mathbb{Z})` at height $`1` are
+exactly the centres $`c + i` of the half-turns in {lean}`H`. -/
 theorem exists_smul_eq_self_and_im_eq_one_iff {H : Subgroup PSL(2, ℤ)} {z : ℍ} :
     ((∃ g ∈ H, g ≠ 1 ∧ g • z = z) ∧ z.im = 1) ↔
       ∃ c : ℤ, halfTurn c ∈ H ∧ z = (c : ℝ) +ᵥ I := by
@@ -158,8 +170,9 @@ theorem exists_smul_eq_self_and_im_eq_one_iff {H : Subgroup PSL(2, ℤ)} {z : �
   · rintro ⟨c, hc, rfl⟩
     exact ⟨⟨halfTurn c, hc, halfTurn_ne_one c, halfTurn_smul_vadd_I c⟩, by simp⟩
 
-/-- If a subgroup `H ≤ PSL(2, ℤ)` contains a half-turn, then the heights of the elliptic points of
-`H` (the points of `ℍ` fixed by a nontrivial element of `H`) have greatest element `1`. -/
+/-- If a subgroup $`H \le \operatorname{PSL}(2, \mathbb{Z})` contains a half-turn, then the heights
+of the elliptic points of {lean}`H` (the points of $`\mathbb{H}` fixed by a nontrivial element of
+{lean}`H`) have greatest element $`1`. -/
 theorem isGreatest_im_setOf_exists_smul_eq_self {H : Subgroup PSL(2, ℤ)} {c : ℤ}
     (hc : halfTurn c ∈ H) : IsGreatest (im '' {z : ℍ | ∃ g ∈ H, g ≠ 1 ∧ g • z = z}) 1 := by
   refine ⟨⟨(c : ℝ) +ᵥ I, ⟨halfTurn c, hc, halfTurn_ne_one c, halfTurn_smul_vadd_I c⟩, by simp⟩,
@@ -167,8 +180,8 @@ theorem isGreatest_im_setOf_exists_smul_eq_self {H : Subgroup PSL(2, ℤ)} {c : 
   rintro _ ⟨z, ⟨g, -, hg, h⟩, rfl⟩
   exact im_le_one_of_smul_eq_self hg h
 
-/-- The elliptic points of the cycle group of a nonempty list have maximal height `1`, attained
-for instance at `i`. -/
+/-- The elliptic points of the cycle group of a nonempty list have maximal height $`1`, attained
+for instance at $`i`. -/
 theorem isGreatest_im_setOf_exists_smul_eq_self_cycleGroup {n : List ℕ} (hn : n ≠ []) :
     IsGreatest (im '' {z : ℍ | ∃ g ∈ cycleGroup n, g ≠ 1 ∧ g • z = z}) 1 :=
   isGreatest_im_setOf_exists_smul_eq_self (halfTurn_mem_cycleGroup (List.length_pos_iff.mpr hn))

@@ -7,28 +7,36 @@ module
 
 public import TauCeti.NumberTheory.HilbertSymbol.NormSubgroup
 public import TauCeti.NumberTheory.LocalField.UnitSquareClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-norm square classes of a quadratic extension
 
-For `a : K` over a valued field, the valuation-one elements of `quadraticNormSubgroup a` form a
-subgroup `TauCeti.unitQuadraticNormSquareClasses a ≤ TauCeti.unitSquareClasses K` inside
-`Kˣ ⧸ (Kˣ)²` (`TauCeti.mem_unitQuadraticNormSquareClasses_iff`,
-`TauCeti.unitQuadraticNormSquareClasses_le_unitSquareClasses`), invariant under rescaling `a` by the
-square of a unit of `K` (`TauCeti.unitQuadraticNormSquareClasses_mul_sq`,
-`TauCeti.unitQuadraticNormSquareClasses_eq_of_isSquare_mul`) and equal to `unitSquareClasses K`
-whenever every valuation-one unit of `K` belongs to `quadraticNormSubgroup a`
-(`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_forall_mem_quadraticNormSubgroup`),
-in particular when `2 ≠ 0` and `a : Kˣ` is a square
-(`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_isSquare`). Because every square of
-a unit of `𝒪[K]` is already a valuation-one norm from `K[√a]`, the quotient map
-`U(K, 0) → unitSquareClasses K` pulls `unitQuadraticNormSquareClasses a` back to
-`(quadraticNormSubgroup a).subgroupOf (unitFiltration K 0)`, identifying their indices over a
-nonarchimedean local field (`TauCeti.relIndex_unitQuadraticNormSquareClasses`).
+For $`a : K` over a valued field, the valuation-one elements of
+$`\operatorname{quadraticNormSubgroup}(a)` form a subgroup
+{forward}`TauCeti.unitQuadraticNormSquareClasses` of $`a`, contained in
+{forward}`TauCeti.unitSquareClasses` of $`K` inside $`K^x / (K^x)^2`
+({forward}`TauCeti.mem_unitQuadraticNormSquareClasses_iff`,
+{forward}`TauCeti.unitQuadraticNormSquareClasses_le_unitSquareClasses`), invariant under rescaling
+$`a` by the square of a unit of $`K` ({forward}`TauCeti.unitQuadraticNormSquareClasses_mul_sq`,
+{forward}`TauCeti.unitQuadraticNormSquareClasses_eq_of_isSquare_mul`) and equal to
+$`\operatorname{unitSquareClasses}(K)` whenever every valuation-one unit of $`K` belongs to
+$`\operatorname{quadraticNormSubgroup}(a)`
+({forward}`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_forall_mem_quadraticNormSubgroup`),
+in particular when $`2 \ne 0` and $`a : K^x` is a square
+({forward}`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_isSquare`). Because every
+square of a unit of $`\mathcal{O}[K]` is already a valuation-one norm from $`K[\sqrt{a}]`, the
+quotient map $`U(K, 0) \to \operatorname{unitSquareClasses}(K)` pulls
+{forward}`TauCeti.unitQuadraticNormSquareClasses` of $`a` back to
+$`\operatorname{quadraticNormSubgroup}(a)`, viewed as a subgroup of $`U(K, 0)`, identifying their
+indices over a nonarchimedean local field
+({forward}`TauCeti.relIndex_unitQuadraticNormSquareClasses`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -43,22 +51,22 @@ section ValuedField
 
 variable {K : Type*} [Field K] [ValuativeRel K]
 
-/-- The subgroup of `Kˣ ⧸ (Kˣ)²` consisting of the square classes of norms of valuation one from
-`K[√a]`. -/
+/-- The subgroup of $`K^x / (K^x)^2` consisting of the square classes of norms of valuation one from
+$`K[\sqrt{a}]`. -/
 def unitQuadraticNormSquareClasses (a : K) : Subgroup (Kˣ ⧸ Subgroup.square Kˣ) :=
   (quadraticNormSubgroup a ⊓ (Units.map (Subring.subtype 𝒪[K] : 𝒪[K] →* K)).range).map
     squareClassHom
 
-/-- `unitQuadraticNormSquareClasses a` is the image under `squareClassHom` of the valuation-one
-elements of `quadraticNormSubgroup a`. -/
+/-- {lean}`unitQuadraticNormSquareClasses a` is the image under {name}`squareClassHom` of the
+valuation-one elements of {lean}`quadraticNormSubgroup a`. -/
 theorem unitQuadraticNormSquareClasses_def (a : K) :
     unitQuadraticNormSquareClasses a =
       (quadraticNormSubgroup a ⊓ (Units.map (Subring.subtype 𝒪[K] : 𝒪[K] →* K)).range).map
         squareClassHom :=
   (rfl)
 
-/-- A square class belongs to `unitQuadraticNormSquareClasses a` if and only if it is represented by
-an element of `quadraticNormSubgroup a` of valuation one. -/
+/-- A square class belongs to {lean}`unitQuadraticNormSquareClasses a` if and only if it is
+represented by an element of {lean}`quadraticNormSubgroup a` of valuation one. -/
 theorem mem_unitQuadraticNormSquareClasses_iff (a : K) (q : Kˣ ⧸ Subgroup.square Kˣ) :
     q ∈ unitQuadraticNormSquareClasses a ↔
       ∃ b : Kˣ, b ∈ quadraticNormSubgroup a ∧ valuation K (b : K) = 1 ∧ squareClassHom b = q := by
@@ -70,27 +78,29 @@ theorem mem_unitQuadraticNormSquareClasses_iff (a : K) (q : Kˣ ⧸ Subgroup.squ
   rw [← congrArg Units.val hub]
   exact (Valuation.integer.integers (valuation K)).valuation_unit u
 
-/-- Every valuation-one norm square class from `K[√a]` is a unit square class of `K`. -/
+/-- Every valuation-one norm square class from $`K[\sqrt{a}]` is a unit square class of {lean}`K`.
+-/
 theorem unitQuadraticNormSquareClasses_le_unitSquareClasses (a : K) :
     unitQuadraticNormSquareClasses a ≤ unitSquareClasses K := by
   rintro _ ⟨_, ⟨_, u, rfl⟩, rfl⟩
   exact (mem_unitSquareClasses_iff K _).mpr ⟨u, (squareClassHom_apply _).symm⟩
 
-/-- Rescaling the radicand by the square of a unit of `K` leaves `unitQuadraticNormSquareClasses`
-unchanged. -/
+/-- Rescaling the radicand by the square of a unit of {lean}`K` leaves
+{name}`unitQuadraticNormSquareClasses` unchanged. -/
 @[simp]
 theorem unitQuadraticNormSquareClasses_mul_sq (a : K) (c : Kˣ) :
     unitQuadraticNormSquareClasses (a * (c : K) ^ 2) = unitQuadraticNormSquareClasses a := by
   simp only [unitQuadraticNormSquareClasses_def, quadraticNormSubgroup_mul_sq]
 
-/-- `unitQuadraticNormSquareClasses` depends only on the square class of `a : Kˣ`. -/
+/-- {name}`unitQuadraticNormSquareClasses` depends only on the square class of $`a : K^x`. -/
 theorem unitQuadraticNormSquareClasses_eq_of_isSquare_mul {a b : Kˣ} (h : IsSquare (a * b)) :
     unitQuadraticNormSquareClasses (a : K) = unitQuadraticNormSquareClasses (b : K) := by
   rw [unitQuadraticNormSquareClasses_def, unitQuadraticNormSquareClasses_def,
     quadraticNormSubgroup_eq_of_isSquare_mul h]
 
-/-- Over a valued field, if every unit of `K` of valuation one belongs to `quadraticNormSubgroup a`,
-then `unitQuadraticNormSquareClasses a` equals `unitSquareClasses K`. -/
+/-- Over a valued field, if every unit of {lean}`K` of valuation one belongs to
+{lean}`quadraticNormSubgroup a`, then {lean}`unitQuadraticNormSquareClasses a` equals
+{lean}`unitSquareClasses K`. -/
 theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_forall_mem_quadraticNormSubgroup
     {a : K} (h : ∀ b : Kˣ, valuation K (b : K) = 1 → b ∈ quadraticNormSubgroup a) :
     unitQuadraticNormSquareClasses a = unitSquareClasses K := by
@@ -101,8 +111,8 @@ theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_forall_mem_quadra
     (Valuation.integer.integers (valuation K)).valuation_unit u
   exact (mem_unitQuadraticNormSquareClasses_iff a _).mpr ⟨b, h b hbv, hbv, squareClassHom_apply b⟩
 
-/-- When `2 ≠ 0` in `K` and `a : Kˣ` is a square, every unit square class of `K` is represented by a
-valuation-one norm from `K[√a]`. -/
+/-- When $`2 \ne 0` in {lean}`K` and $`a : K^x` is a square, every unit square class of {lean}`K` is
+represented by a valuation-one norm from $`K[\sqrt{a}]`. -/
 theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_of_isSquare (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : IsSquare a) :
     unitQuadraticNormSquareClasses (a : K) = unitSquareClasses K := by
@@ -117,8 +127,9 @@ section LocalField
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- Over a nonarchimedean local field, the index of `unitQuadraticNormSquareClasses a` inside
-`unitSquareClasses K` equals the index of the valuation-one quadratic norms inside `U(K, 0)`. -/
+/-- Over a nonarchimedean local field, the index of {lean}`unitQuadraticNormSquareClasses a` inside
+{lean}`unitSquareClasses K` equals the index of the valuation-one quadratic norms inside $`U(K, 0)`.
+-/
 theorem relIndex_unitQuadraticNormSquareClasses (a : K) :
     (unitQuadraticNormSquareClasses a).relIndex (unitSquareClasses K) =
       ((quadraticNormSubgroup a).subgroupOf (unitFiltration K 0)).index := by

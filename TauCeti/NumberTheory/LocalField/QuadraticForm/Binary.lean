@@ -8,14 +8,16 @@ module
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse
 import TauCeti.Algebra.Ring.Int.Units
 
+set_option doc.verso true
+
 /-!
 # Binary quadratic forms over a local field
 
-Over a nonarchimedean local field of characteristic different from two, a binary regular
-quadratic form is determined by its discriminant and local Hasse invariant. Its nonzero
-represented values are determined by the same invariants: `⟨a, b⟩` represents a unit `c`
-exactly when `(c, -ab) = (a, b)`. This describes both the hyperbolic case, which represents
-every unit, and the anisotropic case, whose values form a coset of the quadratic norm group.
+Over a nonarchimedean local field of characteristic different from two, a binary regular quadratic
+form is determined by its discriminant and local Hasse invariant. Its nonzero represented values are
+determined by the same invariants: $`\langle a, b\rangle` represents a unit $`c` exactly when
+$`(c, -ab) = (a, b)`. This describes both the hyperbolic case, which represents every unit, and the
+anisotropic case, whose values form a coset of the quadratic norm group.
 
 The representation criterion is stated for arbitrary regular binary spaces, so a caller need
 not choose a diagonalization. These are the binary inputs to classification by splitting off
@@ -23,9 +25,9 @@ a represented line and cancelling.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.2, Theorem 6 and its corollary,
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.2, Theorem 6 and its corollary,
   and §2.3, Theorem 7, in dimension two.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:20–21.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:20–21.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Invertible (2 : K)]
 
-/-- A binary diagonal form over a local field represents a unit `c` exactly when its Hilbert
+/-- A binary diagonal form over a local field represents a unit {lean}`c` exactly when its Hilbert
 symbol with the negative discriminant equals the local Hasse invariant of the form. -/
 theorem mem_unitValueSet_binary_iff_hilbertSymbol_eq (a b c : Kˣ) :
     c ∈ unitValueSet (weightedSumSquares K ![(a : K), (b : K)]) ↔
@@ -50,7 +52,7 @@ theorem mem_unitValueSet_binary_iff_hilbertSymbol_eq (a b c : Kˣ) :
     hilbertSymbol_mul_right (Invertible.ne_zero 2), hself, hilbertSymbol_comm (-(a * b)) c]
   rw [← Int.units_eq_iff_mul_eq_one, eq_comm]
 
-/-- **Local binary classification.** Two binary diagonal forms over a nonarchimedean local field
+/-- *Local binary classification.* Two binary diagonal forms over a nonarchimedean local field
 are isometric exactly when their discriminants and local Hasse invariants agree. -/
 theorem equivalent_binary_iff_isSquare_and_hilbertSymbol_eq (a b c d : Kˣ) :
     (weightedSumSquares K ![(a : K), (b : K)]).Equivalent
@@ -77,7 +79,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **The represented units of a regular binary space.** A unit `c` is represented exactly when
+/-- *The represented units of a regular binary space.* A unit {lean}`c` is represented exactly when
 its Hilbert symbol with the negative discriminant equals the local Hasse invariant of the space.
 The discriminant is the plain discriminant, written in the additive square-class group. -/
 theorem mem_unitValueSet_iff_hilbertSymbol_eq_localHasse_of_finrank_eq_two

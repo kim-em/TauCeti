@@ -12,12 +12,14 @@ import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Two
 import TauCeti.NumberTheory.LocalField.WorkedExamples.TriadicSqrtThree
 import TauCeti.NumberTheory.LocalField.WorkedExamples.UnramifiedQuadratic
 
+set_option doc.verso true
+
 /-!
 # Examples of normalized differents
 
-These computations compare the unramified and tame cases with three wild dyadic extensions.
-In particular, the different exponent three of `ℚ₂(√2)` normalizes to `3/2`, whereas the
-cyclotomic extension `ℚ₂(ζ₈)` has normalized different two.
+These computations compare the unramified and tame cases with three wild dyadic extensions. In
+particular, the different exponent three of $`\mathbb{Q}_2(\sqrt{2})` normalizes to $`3/2`, whereas
+the cyclotomic extension $`\mathbb{Q}_2(\zeta_8)` has normalized different two.
 -/
 
 namespace TauCeti

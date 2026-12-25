@@ -15,30 +15,39 @@ import TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Square
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Quotient
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Valuation.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting Eisenstein unit-norm square classes
 
-Over a valued field `K` and `t, c ∈ 𝓂[K]`, the composition bijection descends
-`TauCeti.eisensteinNormSquareClass` to any `𝒪[K] ⧸ I` where `I` maps to `1`
-(`TauCeti.eisensteinNormSquareClassQuotient`), giving `TauCeti.eisensteinNormSquareSubgroup K ht hc`
-uniform `1`-fibre size (`TauCeti.natCard_quotient_eq_mul_natCard_eisenstein_fiber`).
+Over a valued field $`K` and $`t, c \in \mathcal{m}[K]`, the composition bijection descends
+{name}`TauCeti.eisensteinNormSquareClass` to any $`\mathcal{O}[K] / I` where $`I` maps to $`1`
+({forward}`TauCeti.eisensteinNormSquareClassQuotient`), giving
+{name}`TauCeti.eisensteinNormSquareSubgroup` (for $`K`, ht and hc) uniform $`1`-fibre size
+({forward}`TauCeti.natCard_quotient_eq_mul_natCard_eisenstein_fiber`).
 
-Over a nonarchimedean local field `K` (`2 ≠ 0`) with irreducible `c ∈ 𝒪[K]`, choosing `I = 𝓂[K]^N`
-deep enough shows `eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal` has
-`#𝓀[K] ^ natCastValuation K 2 h2` elements (`TauCeti.natCard_eisensteinNormSquareSubgroup`) and
-index `2` in `TauCeti.unitSquareClasses K` (`TauCeti.relIndex_eisensteinNormSquareSubgroup`):
-* For `valuation K t < valuation K 2`, completing the square reduces to `t = 0`, where
-  `1 + c v² = 1 - (-c) v²` reduces to `TauCeti.ncard_range_uniformizerNormSquareClass`.
-* For `valuation K 2 ≤ valuation K t`, factoring `t = c r₀` and writing `r = r₀ s` turns
-  `1 - t r + c r²` into `1 + c r₀² (s² - s)`, splitting around `s = 0, 1`
-  (`TauCeti.mem_maximalIdeal_or_one_sub_mem_of_isSquare_one_add_mul_sq_sub`) and counting the
-  Artin–Schreier square locus (`TauCeti.natCard_artinSchreier_square_maximalIdeal_quotient`).
+Over a nonarchimedean local field $`K` ($`2 \ne 0`) with irreducible $`c \in \mathcal{O}[K]`,
+choosing $`I = \mathcal{m}[K]^N` deep enough shows {name}`TauCeti.eisensteinNormSquareSubgroup` (for
+$`K`, ht and the proof that irreducible $`c` lies in $`\mathcal{m}[K]`) has
+$`\#\mathcal{k}[K]^{\operatorname{natCastValuation}(K, 2, h2)}` elements
+({forward}`TauCeti.natCard_eisensteinNormSquareSubgroup`) and index $`2` in
+{name}`TauCeti.unitSquareClasses` of $`K`
+({forward}`TauCeti.relIndex_eisensteinNormSquareSubgroup`):
+* For $`\operatorname{valuation}(K, t) < \operatorname{valuation}(K, 2)`, completing the square
+  reduces to $`t = 0`, where $`1 + c v^2 = 1 - (-c) v^2` reduces to
+  {name}`TauCeti.ncard_range_uniformizerNormSquareClass`.
+* For $`\operatorname{valuation}(K, 2) \le \operatorname{valuation}(K, t)`, factoring $`t = c r_0`
+  and writing $`r = r_0 s` turns $`1 - t r + c r^2` into $`1 + c r_0^2 (s^2 - s)`, splitting around
+  $`s = 0, 1` ({forward}`TauCeti.mem_maximalIdeal_or_one_sub_mem_of_isSquare_one_add_mul_sq_sub`)
+  and counting the Artin–Schreier square locus
+  ({forward}`TauCeti.natCard_artinSchreier_square_maximalIdeal_quotient`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter V, §3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter V, §3.
 -/
 
 public section
@@ -52,8 +61,8 @@ section ValuedField
 
 variable {K : Type*} [Field K] [ValuativeRel K]
 
-/-- Whenever every element of an ideal `I` maps to the trivial square class,
-`eisensteinNormSquareClass` descends to `𝒪[K] ⧸ I`. -/
+/-- Whenever every element of an ideal {lean}`I` maps to the trivial square class,
+{name}`eisensteinNormSquareClass` descends to $`\mathcal{O}[K] / I`. -/
 def eisensteinNormSquareClassQuotient {t c : 𝒪[K]} (ht : t ∈ 𝓂[K]) (hc : c ∈ 𝓂[K])
     (I : Ideal 𝒪[K]) (hI : ∀ r ∈ I, eisensteinNormSquareClass K ht hc r = 1) :
     (𝒪[K] ⧸ I) → Kˣ ⧸ Subgroup.square Kˣ :=
@@ -63,15 +72,17 @@ def eisensteinNormSquareClassQuotient {t c : 𝒪[K]} (ht : t ∈ 𝓂[K]) (hc :
     rw [eisensteinNormCompose_self, sub_zero] at hsub
     exact hI _ (hsub.mpr ((Submodule.quotientRel_def I).mp hvs))
 
-/-- Evaluating `eisensteinNormSquareClassQuotient` on `[v]` gives `eisensteinNormSquareClass`. -/
+/-- Evaluating {name}`eisensteinNormSquareClassQuotient` on $`[v]` gives
+{name}`eisensteinNormSquareClass`. -/
 @[simp]
 theorem eisensteinNormSquareClassQuotient_mk {t c : 𝒪[K]} (ht : t ∈ 𝓂[K]) (hc : c ∈ 𝓂[K])
     (I : Ideal 𝒪[K]) (hI : ∀ r ∈ I, eisensteinNormSquareClass K ht hc r = 1) (v : 𝒪[K]) :
     eisensteinNormSquareClassQuotient ht hc I hI (Ideal.Quotient.mk I v) =
       eisensteinNormSquareClass K ht hc v := by rw [eisensteinNormSquareClassQuotient]; rfl
 
-/-- On any quotient `𝒪[K] ⧸ I` where `I` maps to `1`, the composition bijection makes all nonempty
-fibres of `eisensteinNormSquareClassQuotient` equinumerous with the `1`-fibre. -/
+/-- On any quotient $`\mathcal{O}[K] / I` where {lean}`I` maps to $`1`, the composition bijection
+makes all nonempty fibres of {name}`eisensteinNormSquareClassQuotient` equinumerous with the
+$`1`-fibre. -/
 theorem natCard_quotient_eq_mul_natCard_eisenstein_fiber {t c : 𝒪[K]} (ht : t ∈ 𝓂[K])
     (hc : c ∈ 𝓂[K]) (I : Ideal 𝒪[K]) (hI : ∀ r ∈ I, eisensteinNormSquareClass K ht hc r = 1) :
     Nat.card (𝒪[K] ⧸ I) = Nat.card (eisensteinNormSquareSubgroup K ht hc) *
@@ -125,8 +136,9 @@ section LocalField
 
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- Below `2 v_K(2)`, if `v(β) = v(c) ^ (2e - 2k - 1)` (`k < e = v_K(2)`) and `1 + β (s² - s)` is a
-square in `K`, then either `s ∈ 𝓂[K]` or `1 - s ∈ 𝓂[K]`. -/
+/-- Below $`2 v_K(2)`, if $`v(\beta) = v(c)^{2e - 2k - 1}` ($`k < e = v_K(2)`) and
+$`1 + \beta (s^2 - s)` is a square in {lean}`K`, then either $`s \in \mathcal{m}[K]` or
+$`1 - s \in \mathcal{m}[K]`. -/
 theorem mem_maximalIdeal_or_one_sub_mem_of_isSquare_one_add_mul_sq_sub (h2 : (2 : K) ≠ 0)
     {c β : 𝒪[K]} (hc : Irreducible c) {k : ℕ} (hk : k < natCastValuation K 2 h2)
     (hvβ : valuation K (β : K) = valuation K (c : K) ^ (2 * natCastValuation K 2 h2 - 2 * k - 1))
@@ -262,9 +274,9 @@ private def artinSchreierMaximalIdealSquareEquiv (h2 : (2 : K) ≠ 0) {c β : �
       hsq_u.mul (Subgroup.mem_square.mp (unitFiltration_le_square h2 hdiff))
   simpa [u_s, coe_mkScaledUnit] using hsq_mk
 
-/-- Counting the Artin–Schreier square locus in `𝒪[K] ⧸ 𝓂[K] ^ (2k + 2)`: when
-`v(β) = v(c) ^ (2e - 2k - 1)` (`k < e = v_K(2)`), there are `#𝓀[K] ^ (k + 1)` classes `[s]` for
-which `1 + β (s² - s)` is a square in `K`. -/
+/-- Counting the Artin–Schreier square locus in $`\mathcal{O}[K] / \mathcal{m}[K]^{2k + 2}`: when
+$`v(\beta) = v(c)^{2e - 2k - 1}` ($`k < e = v_K(2)`), there are {lean}`Nat.card 𝓀[K] ^ (k + 1)`
+classes $`[s]` for which $`1 + \beta (s^2 - s)` is a square in {lean}`K`. -/
 theorem natCard_artinSchreier_square_maximalIdeal_quotient (h2 : (2 : K) ≠ 0) {c β : 𝒪[K]}
     (hc : Irreducible c) {k : ℕ} (hk : k < natCastValuation K 2 h2)
     (hvβ : valuation K (β : K) = valuation K (c : K) ^ (2 * natCastValuation K 2 h2 - 2 * k - 1)) :
@@ -464,9 +476,10 @@ private theorem natCard_eisensteinNormSquareSubgroup_of_le (h2 : (2 : K) ≠ 0) 
     natCard_eisenstein_fiber_of_factor h2 ht hc hcr₀ hk hvr₀ hIN, Nat.add_assoc, pow_add] at hprod
   exact (Nat.eq_of_mul_eq_mul_right (pow_pos Finite.card_pos (k + 1)) hprod).symm
 
-/-- **Square-class count for Eisenstein unit norms.** Over a nonarchimedean local field (`2 ≠ 0`),
-for `t ∈ 𝓂[K]` and irreducible `c ∈ 𝒪[K]`, `eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal`
-has cardinality `#𝓀[K] ^ natCastValuation K 2 h2`. -/
+/-- *Square-class count for Eisenstein unit norms.* Over a nonarchimedean local field ($`2 \ne 0`),
+for $`t \in \mathcal{m}[K]` and irreducible $`c \in \mathcal{O}[K]`,
+{lean}`eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal` has cardinality
+$`\#\mathcal{k}[K]^{\operatorname{natCastValuation}(K, 2, h2)}`. -/
 theorem natCard_eisensteinNormSquareSubgroup (h2 : (2 : K) ≠ 0) {t c : 𝒪[K]}
     (ht : t ∈ 𝓂[K]) (hc : Irreducible c) :
     Nat.card (eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal) =
@@ -475,8 +488,9 @@ theorem natCard_eisensteinNormSquareSubgroup (h2 : (2 : K) ≠ 0) {t c : 𝒪[K]
   · exact natCard_eisensteinNormSquareSubgroup_of_lt h2 ht hc hlt
   · exact natCard_eisensteinNormSquareSubgroup_of_le h2 ht hc hge
 
-/-- **Index inside the unit square classes.** Over a nonarchimedean local field (`2 ≠ 0`),
-`eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal` has index `2` in `unitSquareClasses K`. -/
+/-- *Index inside the unit square classes.* Over a nonarchimedean local field ($`2 \ne 0`),
+{lean}`eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal` has index $`2` in
+{lean}`unitSquareClasses K`. -/
 theorem relIndex_eisensteinNormSquareSubgroup (h2 : (2 : K) ≠ 0) {t c : 𝒪[K]}
     (ht : t ∈ 𝓂[K]) (hc : Irreducible c) :
     (eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal).relIndex (unitSquareClasses K) = 2 := by

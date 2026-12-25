@@ -10,61 +10,66 @@ public import TauCeti.LinearAlgebra.QuadraticForm.UInvariant
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Binary
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Realization
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy of quadratic forms over a local field, rank by rank
 
-Let `K` be a nonarchimedean local field in which `2` is invertible. Whether a regular quadratic
-form over `K` is isotropic is decided by its rank `n`, its plain discriminant `d ∈ Kˣ/(Kˣ)²` and
-its local Hasse invariant `s = ∏_{i<j} (aᵢ, aⱼ)_K`:
+Let $`K` be a nonarchimedean local field in which $`2` is invertible. Whether a regular quadratic
+form over $`K` is isotropic is decided by its rank $`n`, its plain discriminant $`d \in K^x/(K^x)^2`
+and its local Hasse invariant $`s = \prod_{i<j} (a_i, a_j)_K`:
 
-* `n = 1`: never isotropic, and `n = 2`: isotropic exactly when `d = [-1]`; these two hold over
-  every field (`TauCeti.RegularFormClass.anisotropic_of_rank_le_one`,
-  `TauCeti.RegularFormClass.not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two`);
-* `n = 3`: isotropic exactly when `s = (-1, -d)_K`;
-* `n = 4`: isotropic exactly when `d ≠ [1]`, or `d = [1]` and `s = (-1, -1)_K`;
-* `n ≥ 5`: always isotropic.
+* $`n = 1`: never isotropic, and $`n = 2`: isotropic exactly when $`d = [-1]`; these two hold over
+  every field ({name}`TauCeti.RegularFormClass.anisotropic_of_rank_le_one`,
+  {name}`TauCeti.RegularFormClass.not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two`);
+* $`n = 3`: isotropic exactly when $`s = (-1, -d)_K`;
+* $`n = 4`: isotropic exactly when $`d \ne [1]`, or $`d = [1]` and $`s = (-1, -1)_K`;
+* $`n \ge 5`: always isotropic.
 
-In particular the `u`-invariant of `K` is four (`TauCeti.uInvariant_eq_four`): every regular form of
-rank at least five is isotropic, and there is an anisotropic form of rank four, namely any form with
-invariants `(4, [1], -(-1, -1)_K)`.
+In particular the $`u`-invariant of $`K` is four ({forward}`TauCeti.uInvariant_eq_four`): every
+regular form of rank at least five is isotropic, and there is an anisotropic form of rank four,
+namely any form with invariants $`(4, [1], -(-1, -1)_K)`.
 
-The ternary and quaternary criteria reduce to the binary one, which says that a regular binary
-form `⟨a, b⟩` represents a unit `c` exactly when `(c, -ab)_K = (a, b)_K`. A ternary form
-`⟨a, b, c⟩` is isotropic exactly when `⟨a, b⟩` represents `-c`. A quaternary form
-`⟨a, b⟩ ⊥ ⟨c, d⟩` is isotropic exactly when `⟨a, b⟩` and `⟨-c, -d⟩` have a common nonzero value,
-which is a question about the two characters `(·, -ab)_K` and `(·, -cd)_K` of `Kˣ`: they are
-distinct when `abcd` is a nonsquare, and two distinct nontrivial characters of a group of exponent
-two take every pair of values. A form of rank five contains a binary form, whose values fill two
-square classes, and a ternary form, which represents every unit outside one square class.
+The ternary and quaternary criteria reduce to the binary one, which says that a regular binary form
+$`\langle a, b\rangle` represents a unit $`c` exactly when $`(c, -ab)_K = (a, b)_K`. A ternary form
+$`\langle a, b, c\rangle` is isotropic exactly when $`\langle a, b\rangle` represents $`-c`. A
+quaternary form $`\langle a, b\rangle \bot \langle c, d\rangle` is isotropic exactly when
+$`\langle a, b\rangle` and $`\langle-c, -d\rangle` have a common nonzero value, which is a question
+about the two characters $`(\cdot, -ab)_K` and $`(\cdot, -cd)_K` of $`K^x`: they are distinct when
+$`abcd` is a nonsquare, and two distinct nontrivial characters of a group of exponent two take every
+pair of values. A form of rank five contains a binary form, whose values fill two square classes,
+and a ternary form, which represents every unit outside one square class.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.not_anisotropic_iff_localHasse_eq_of_rank_eq_three`: the ternary
-  criterion `s = (-1, -d)_K`.
-* `TauCeti.RegularFormClass.not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_rank_eq_four`:
-  the quaternary criterion `d ≠ [1] ∨ s = (-1, -1)_K`.
-* `TauCeti.RegularFormClass.not_anisotropic_of_five_le_rank`: every class of rank at least five
-  is isotropic.
-* `TauCeti.RegularFormClass.exists_rank_eq_four_and_anisotropic`: there is an anisotropic class of
-  rank four, so `u(K) = 4`.
-* `TauCeti.neg_mem_unitValueSet_presentedForm_three_of_not_isSquare`: a ternary diagonal form
-  represents every unit outside one square class.
-* `QuadraticForm.not_anisotropic_iff_localHasse_eq_of_finrank_eq_three`,
-  `QuadraticForm.not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_finrank_eq_four`,
-  `QuadraticForm.not_anisotropic_of_five_le_finrank`: the same criteria for regular forms on
-  finite-dimensional spaces, the last one for every form (an anisotropic form is regular).
-* `QuadraticForm.exists_mem_unitValueSet_and_mem_of_five_le_finrank_add`: two regular spaces of
-  positive dimension whose dimensions sum to at least five represent a common nonzero value.
-* `QuadraticForm.exists_nondegenerate_and_anisotropic_fin_four`: an anisotropic regular form on
-  `Fin 4 → K`.
-* `TauCeti.uInvariant_eq_four`: `u(K) = 4` (O'Meara 63:19).
+* {forward}`TauCeti.RegularFormClass.not_anisotropic_iff_localHasse_eq_of_rank_eq_three`: the
+  ternary criterion $`s = (-1, -d)_K`.
+* {forward}`TauCeti.RegularFormClass.not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_rank_eq_four`:
+  the quaternary criterion $`d \ne [1] \lor s = (-1, -1)_K`.
+* {forward}`TauCeti.RegularFormClass.not_anisotropic_of_five_le_rank`: every class of rank at least
+  five is isotropic.
+* {forward}`TauCeti.RegularFormClass.exists_rank_eq_four_and_anisotropic`: there is an anisotropic
+  class of rank four, so $`u(K) = 4`.
+* {forward}`TauCeti.neg_mem_unitValueSet_presentedForm_three_of_not_isSquare`: a ternary diagonal
+  form represents every unit outside one square class.
+* {forward}`QuadraticForm.not_anisotropic_iff_localHasse_eq_of_finrank_eq_three`,
+  {forward}`QuadraticForm.not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_finrank_eq_four`,
+  {forward}`QuadraticForm.not_anisotropic_of_five_le_finrank`: the same criteria for regular forms
+  on finite-dimensional spaces, the last one for every form (an anisotropic form is regular).
+* {forward}`QuadraticForm.exists_mem_unitValueSet_and_mem_of_five_le_finrank_add`: two regular
+  spaces of positive dimension whose dimensions sum to at least five represent a common nonzero
+  value.
+* {forward}`QuadraticForm.exists_nondegenerate_and_anisotropic_fin_four`: an anisotropic regular
+  form on {forward_lean}`Fin 4 → K`.
+* {forward}`TauCeti.uInvariant_eq_four`: $`u(K) = 4` (O'Meara 63:19).
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.2, Theorem 6.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:17–63:19.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter VI, §2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.2, Theorem 6.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:17–63:19.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter VI, §2.
 -/
 
 public section
@@ -78,8 +83,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### Diagonal forms of rank three, four and five -/
 
-/-- **Ternary isotropy** (Serre IV Thm 6 (ii)). A diagonal form `⟨a, b, c⟩` over `K` is
-isotropic exactly when its local Hasse invariant `(a, b)(a, c)(b, c)` is `(-1, -abc)_K`. -/
+/-- *Ternary isotropy* (Serre IV Thm 6 (ii)). A diagonal form $`\langle a, b, c\rangle` over
+{lean}`K` is isotropic exactly when its local Hasse invariant $`(a, b)(a, c)(b, c)` is
+$`(-1, -abc)_K`. -/
 theorem not_anisotropic_presentedForm_three_iff (w : Fin 3 → Kˣ) :
     ¬(presentedForm ⟨3, w⟩).Anisotropic ↔
       hilbertSymbol (w 0) (w 1) * hilbertSymbol (w 0) (w 2) * hilbertSymbol (w 1) (w 2) =
@@ -102,8 +108,9 @@ theorem not_anisotropic_presentedForm_three_iff (w : Fin 3 → Kˣ) :
     simp only [mul_comm, mul_left_comm, mul_assoc]
   exact Int.units_eq_iff_eq_of_mul_eq_mul key
 
-/-- If `abcd` is a nonsquare, the binary forms `⟨a, b⟩` and `⟨c, d⟩` have unit values `x` and
-`-x` that are negatives of each other, so that `⟨a, b⟩ ⊥ ⟨c, d⟩` is isotropic. -/
+/-- If $`abcd` is a nonsquare, the binary forms $`\langle a, b\rangle` and $`\langle c, d\rangle`
+have unit values $`x` and $`-x` that are negatives of each other, so that
+$`\langle a, b\rangle \bot \langle c, d\rangle` is isotropic. -/
 private theorem exists_mem_unitValueSet_binary_and_neg_mem_of_not_isSquare (a b c d : Kˣ)
     (h : ¬IsSquare (a * b * c * d)) :
     ∃ x : Kˣ, x ∈ unitValueSet (weightedSumSquares K ![(a : K), (b : K)]) ∧
@@ -131,8 +138,9 @@ private theorem exists_mem_unitValueSet_binary_and_neg_mem_of_not_isSquare (a b 
   rw [neg_eq_neg_one_mul x, hilbertSymbol_mul_left h2, hx₂, ← mul_assoc, Int.units_mul_self,
     one_mul]
 
-/-- **Quaternary isotropy, nonsquare discriminant** (Serre IV Thm 6 (iii)). A diagonal form
-`⟨a, b, c, d⟩` over `K` whose discriminant `abcd` is a nonsquare is isotropic. -/
+/-- *Quaternary isotropy, nonsquare discriminant* (Serre IV Thm 6 (iii)). A diagonal form
+$`\langle a, b, c, d\rangle` over {lean}`K` whose discriminant $`abcd` is a nonsquare is isotropic.
+-/
 theorem not_anisotropic_presentedForm_four_of_not_isSquare (w : Fin 4 → Kˣ)
     (h : ¬IsSquare (w 0 * w 1 * w 2 * w 3)) : ¬(presentedForm ⟨4, w⟩).Anisotropic := by
   have hlast : presentedForm ⟨2, fun i => w (Fin.natAdd 2 i)⟩ =
@@ -140,9 +148,9 @@ theorem not_anisotropic_presentedForm_four_of_not_isSquare (w : Fin 4 → Kˣ)
   rw [not_anisotropic_presentedForm_two_add_iff (n := 2) w, hlast]
   exact exists_mem_unitValueSet_binary_and_neg_mem_of_not_isSquare (w 0) (w 1) (w 2) (w 3) h
 
-/-- **Quaternary isotropy, square discriminant** (Serre IV Thm 6 (iii)). A diagonal form
-`⟨a, b, c, d⟩` over `K` whose discriminant `abcd` is a square is isotropic exactly when its local
-Hasse invariant `∏_{i<j} (aᵢ, aⱼ)_K` is `(-1, -1)_K`. -/
+/-- *Quaternary isotropy, square discriminant* (Serre IV Thm 6 (iii)). A diagonal form
+$`\langle a, b, c, d\rangle` over {lean}`K` whose discriminant $`abcd` is a square is isotropic
+exactly when its local Hasse invariant $`\prod_{i<j} (a_i, a_j)_K` is $`(-1, -1)_K`. -/
 theorem not_anisotropic_presentedForm_four_iff_of_isSquare (w : Fin 4 → Kˣ)
     (h : IsSquare (w 0 * w 1 * w 2 * w 3)) :
     ¬(presentedForm ⟨4, w⟩).Anisotropic ↔
@@ -192,9 +200,9 @@ theorem not_anisotropic_presentedForm_four_iff_of_isSquare (w : Fin 4 → Kˣ)
     simp only [mul_comm, mul_left_comm, mul_assoc]
   exact Int.units_eq_iff_eq_of_mul_eq_mul key
 
-/-- **Ternary representation.** A diagonal form `⟨a, b, c⟩` over `K` represents `-x` for every
-unit `x` such that `xabc` is a nonsquare: a ternary form represents every unit outside one square
-class. -/
+/-- *Ternary representation.* A diagonal form $`\langle a, b, c\rangle` over {lean}`K` represents
+$`-x` for every unit {lean}`x` such that $`xabc` is a nonsquare: a ternary form represents every
+unit outside one square class. -/
 theorem neg_mem_unitValueSet_presentedForm_three_of_not_isSquare (w : Fin 3 → Kˣ) (x : Kˣ)
     (hx : ¬IsSquare (x * (w 0 * w 1 * w 2))) : -x ∈ unitValueSet (presentedForm ⟨3, w⟩) := by
   -- `⟨x, a, b, c⟩` has nonsquare discriminant, so it is isotropic, so `⟨a, b, c⟩` represents `-x`.
@@ -208,7 +216,7 @@ theorem neg_mem_unitValueSet_presentedForm_three_of_not_isSquare (w : Fin 3 → 
   rw [htail] at h4
   simpa using h4
 
-/-- **Isotropy in rank five** (Serre IV Thm 6 (iv)). Every diagonal form of rank five over `K`
+/-- *Isotropy in rank five* (Serre IV Thm 6 (iv)). Every diagonal form of rank five over {lean}`K`
 is isotropic. -/
 theorem not_anisotropic_presentedForm_five (w : Fin 5 → Kˣ) :
     ¬(presentedForm ⟨5, w⟩).Anisotropic := by
@@ -233,7 +241,7 @@ theorem not_anisotropic_presentedForm_five (w : Fin 5 → Kˣ) :
     exact hcancel ▸ h.mul hsq.inv
   · exact ⟨_, hw0, neg_mem_unitValueSet_presentedForm_three_of_not_isSquare ![w 2, w 3, w 4] _ hsq⟩
 
-/-- **Isotropy in rank at least five.** Every diagonal form of rank at least five over `K` is
+/-- *Isotropy in rank at least five.* Every diagonal form of rank at least five over {lean}`K` is
 isotropic. -/
 theorem not_anisotropic_presentedForm_of_five_le {n : ℕ} (hn : 5 ≤ n) (w : Fin n → Kˣ) :
     ¬(presentedForm ⟨n, w⟩).Anisotropic := by
@@ -245,8 +253,8 @@ theorem not_anisotropic_presentedForm_of_five_le {n : ℕ} (hn : 5 ≤ n) (w : F
 
 namespace RegularFormClass
 
-/-- **Ternary isotropy** (Serre IV Thm 6 (ii)). A regular-form class of rank three over `K` is
-isotropic exactly when its local Hasse invariant is `(-1, -d)_K`, where `d` is its
+/-- *Ternary isotropy* (Serre IV Thm 6 (ii)). A regular-form class of rank three over {lean}`K` is
+isotropic exactly when its local Hasse invariant is $`(-1, -d)_K`, where $`d` is its
 discriminant. -/
 theorem not_anisotropic_iff_localHasse_eq_of_rank_eq_three {x : RegularFormClass K}
     (hx : x.rank = 3) :
@@ -261,9 +269,9 @@ theorem not_anisotropic_iff_localHasse_eq_of_rank_eq_three {x : RegularFormClass
       prod_prod_Ioi_three, discr_mk, Fin.prod_univ_three, ← squareClass_mul,
       hilbertSymbolOnSquareClasses_squareClass, neg_one_mul]
 
-/-- **Quaternary isotropy** (Serre IV Thm 6 (iii)). A regular-form class of rank four over `K` is
-isotropic exactly when its discriminant is not the class of `1`, or its discriminant is the class
-of `1` and its local Hasse invariant is `(-1, -1)_K`. -/
+/-- *Quaternary isotropy* (Serre IV Thm 6 (iii)). A regular-form class of rank four over {lean}`K`
+is isotropic exactly when its discriminant is not the class of $`1`, or its discriminant is the
+class of $`1` and its local Hasse invariant is $`(-1, -1)_K`. -/
 theorem not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_rank_eq_four
     {x : RegularFormClass K} (hx : x.rank = 4) :
     ¬x.Anisotropic ↔ discr x ≠ 0 ∨ localHasse x = hilbertSymbol (-1 : Kˣ) (-1) := by
@@ -281,8 +289,8 @@ theorem not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_rank_eq_four
     · simp only [h, not_false_eq_true, true_or, iff_true]
       exact not_anisotropic_presentedForm_four_of_not_isSquare w h
 
-/-- **Isotropy in rank at least five** (Serre IV Thm 6 (iv)). Every regular-form class of rank at
-least five over `K` is isotropic. -/
+/-- *Isotropy in rank at least five* (Serre IV Thm 6 (iv)). Every regular-form class of rank at
+least five over {lean}`K` is isotropic. -/
 theorem not_anisotropic_of_five_le_rank {x : RegularFormClass K} (hx : 5 ≤ x.rank) :
     ¬x.Anisotropic := by
   induction x using Quotient.inductionOn with
@@ -291,8 +299,8 @@ theorem not_anisotropic_of_five_le_rank {x : RegularFormClass K} (hx : 5 ≤ x.r
     rw [anisotropic_mk]
     exact not_anisotropic_presentedForm_of_five_le hx p.2
 
-/-- **`u(K) = 4`** (O'Meara 63:19). There is an anisotropic regular-form class of rank four over
-`K`: any class with trivial discriminant and local Hasse invariant `-(-1, -1)_K`. -/
+/-- *$`u(K) = 4`* (O'Meara 63:19). There is an anisotropic regular-form class of rank four over
+{lean}`K`: any class with trivial discriminant and local Hasse invariant $`-(-1, -1)_K`. -/
 theorem exists_rank_eq_four_and_anisotropic :
     ∃ x : RegularFormClass K, x.rank = 4 ∧ x.Anisotropic := by
   obtain ⟨x, hx, hd, hs⟩ := exists_of_realization (K := K) (n := 4) (by norm_num) 0
@@ -318,8 +326,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **Ternary isotropy** (Serre IV Thm 6 (ii)). A regular quadratic form on a space of dimension
-three over `K` is isotropic exactly when its local Hasse invariant is `(-1, -d)_K`, where `d` is
+/-- *Ternary isotropy* (Serre IV Thm 6 (ii)). A regular quadratic form on a space of dimension three
+over {lean}`K` is isotropic exactly when its local Hasse invariant is $`(-1, -d)_K`, where $`d` is
 its discriminant. -/
 theorem not_anisotropic_iff_localHasse_eq_of_finrank_eq_three (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 3) :
@@ -330,9 +338,9 @@ theorem not_anisotropic_iff_localHasse_eq_of_finrank_eq_three (Q : QuadraticForm
   exact RegularFormClass.not_anisotropic_iff_localHasse_eq_of_rank_eq_three
     (by rwa [rank_formClass])
 
-/-- **Quaternary isotropy** (Serre IV Thm 6 (iii)). A regular quadratic form on a space of
-dimension four over `K` is isotropic exactly when its discriminant is not the class of `1`, or its
-discriminant is the class of `1` and its local Hasse invariant is `(-1, -1)_K`. -/
+/-- *Quaternary isotropy* (Serre IV Thm 6 (iii)). A regular quadratic form on a space of dimension
+four over {lean}`K` is isotropic exactly when its discriminant is not the class of $`1`, or its
+discriminant is the class of $`1` and its local Hasse invariant is $`(-1, -1)_K`. -/
 theorem not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_finrank_eq_four
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 4) :
     ¬Q.Anisotropic ↔ RegularFormClass.discr (formClass Q hQ) ≠ 0 ∨
@@ -342,8 +350,8 @@ theorem not_anisotropic_iff_discr_ne_zero_or_localHasse_eq_of_finrank_eq_four
     (by rwa [rank_formClass])
 
 omit [FiniteDimensional K V] in
-/-- **Isotropy in dimension at least five** (Serre IV Thm 6 (iv)). Every quadratic form on a space
-of dimension at least five over `K` is isotropic. -/
+/-- *Isotropy in dimension at least five* (Serre IV Thm 6 (iv)). Every quadratic form on a space
+of dimension at least five over {lean}`K` is isotropic. -/
 theorem not_anisotropic_of_five_le_finrank (Q : QuadraticForm K V)
     (hV : 5 ≤ Module.finrank K V) : ¬Q.Anisotropic := fun hA ↦ by
   -- an anisotropic form is regular, so the rank bound for regular forms applies
@@ -375,8 +383,8 @@ theorem exists_mem_unitValueSet_and_mem_of_five_le_finrank_add
   obtain ⟨y, hy⟩ := (represents_iff _ _).mp (mem_unitValueSet.mp hb)
   exact mem_unitValueSet.mpr ((represents_iff _ _).mpr ⟨y, by simpa using hy⟩)
 
-/-- **`u(K) = 4`** (O'Meara 63:19). There is an anisotropic regular quadratic form on the
-four-dimensional space `Fin 4 → K`. -/
+/-- *$`u(K) = 4`* (O'Meara 63:19). There is an anisotropic regular quadratic form on the
+four-dimensional space {lean}`Fin 4 → K`. -/
 theorem exists_nondegenerate_and_anisotropic_fin_four :
     ∃ Q : QuadraticForm K (Fin 4 → K), Q.Nondegenerate ∧ Q.Anisotropic := by
   obtain ⟨x, hx, hani⟩ := RegularFormClass.exists_rank_eq_four_and_anisotropic (K := K)
@@ -392,8 +400,8 @@ end QuadraticForm
 
 namespace TauCeti
 
-/-- **`u(K) = 4`** (O'Meara 63:19; Lam, Chapter VI, Corollary 2.15). Over a nonarchimedean local
-field `K` in which `2` is invertible, the `u`-invariant equals `4`. -/
+/-- *$`u(K) = 4`* (O'Meara 63:19; Lam, Chapter VI, Corollary 2.15). Over a nonarchimedean local
+field {lean}`K` in which $`2` is invertible, the $`u`-invariant equals $`4`. -/
 theorem uInvariant_eq_four (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] [Invertible (2 : K)] : uInvariant K = 4 := by
   obtain ⟨Q, -, hQ⟩ := QuadraticForm.exists_nondegenerate_and_anisotropic_fin_four (K := K)

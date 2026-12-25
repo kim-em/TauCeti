@@ -13,79 +13,90 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 public import TauCeti.NumberTheory.ModularForms.ProperlyDiscontinuous
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of the point stabilisers of the modular group
 
-The stabiliser of a point of `ℍ` in `SL(2, ℤ)` is finite, and its order depends only on the
-orbit. Off the two elliptic orbits that order is `2` — the centre `±1`, which acts trivially —
-while on the orbit of `i` it is `4` and on the orbit of `ρ` it is `6`. Dividing by the centre
-these are the `PSL(2, ℤ)`-orders `e_i = 2`, `e_ρ = 3` and `e_P = 1` elsewhere, the weights the
-valence formula attaches to its orbits.
+The stabiliser of a point of $`\mathbb{H}` in $`\operatorname{SL}(2, \mathbb{Z})` is finite, and its
+order depends only on the orbit. Off the two elliptic orbits that order is $`2` — the centre
+$`\pm1`, which acts trivially — while on the orbit of $`i` it is $`4` and on the orbit of $`\rho` it
+is $`6`. Dividing by the centre these are the $`\operatorname{PSL}(2, \mathbb{Z})`-orders
+$`e_i = 2`, $`e_{\rho} = 3` and $`e_P = 1` elsewhere, the weights the valence formula attaches to
+its orbits.
 
-Finiteness, for `SL(2, ℤ)` and each of its subgroups, is the instance
-`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul` applied to the proper discontinuity
-instance `TauCeti.ModularGroup.properlyDiscontinuousSMul`. The imported module
-`TauCeti.NumberTheory.ModularForms.ProperlyDiscontinuous` proves the latter and re-exports the
-former, together with Mathlib's instance passing proper discontinuity to subgroups.
+Finiteness, for $`\operatorname{SL}(2, \mathbb{Z})` and each of its subgroups, is the instance
+{name}`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul` applied to the proper discontinuity
+instance {name}`TauCeti.ModularGroup.properlyDiscontinuousSMul`. The imported module
+{module}`TauCeti.NumberTheory.ModularForms.ProperlyDiscontinuous` proves the latter and re-exports
+the former, together with Mathlib's instance passing proper discontinuity to subgroups.
 
-Mathlib classifies the stabilising matrices (`ModularGroup.stabilizer_I`,
-`ModularGroup.stabilizer_ρ`, `ModularGroup.stabilizer_of_ne`), but only at a point of the closed
-fundamental domain `𝒟`. Added here is the passage to an arbitrary point of `ℍ`, which
-`ModularGroup.exists_smul_mem_fd` and conjugation supply, together with the resulting counts.
+Mathlib classifies the stabilising matrices ({name}`ModularGroup.stabilizer_I`,
+{name}`ModularGroup.stabilizer_ρ`, {name}`ModularGroup.stabilizer_of_ne`), but only at a point of
+the closed fundamental domain $`\mathcal{D}`. Added here is the passage to an arbitrary point of
+$`\mathbb{H}`, which {name}`ModularGroup.exists_smul_mem_fd` and conjugation supply, together with
+the resulting counts.
 
-The three orbit-level counts are stated with their hypotheses on the class of `z` in
-`MulAction.orbitRel.Quotient SL(2, ℤ) ℍ`, rather than on a fundamental-domain representative,
-because that is the form the valence formula's index type consumes: its non-elliptic orbits are
-literally the `q` with `q ≠ ⟦i⟧` and `q ≠ ⟦ρ⟧`.
+The three orbit-level counts are stated with their hypotheses on the class of $`z` in
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathbb{H}`, rather than on a fundamental-domain
+representative, because that is the form the valence formula's index type consumes: its non-elliptic
+orbits are literally the $`q` with {forward_lean}`q ≠ ⟦i⟧` and {forward_lean}`q ≠ ⟦ρ⟧`.
 
 The integral trace criterion uses Mathlib's
-`UpperHalfPlane.isElliptic_of_exists_smul_eq_self`, which classifies a noncentral
+{name}`UpperHalfPlane.isElliptic_of_exists_smul_eq_self`, which classifies a noncentral
 positive-determinant matrix fixing a point as elliptic.
 
 ## Main declarations
 
-* `TauCeti.ModularGroup.trace_sq_lt_four_of_smul_eq_self_of_not_mem_center`: a noncentral
-  integral matrix fixing a point has trace strictly between `-2` and `2`; this detects the
+* {forward}`TauCeti.ModularGroup.trace_sq_lt_four_of_smul_eq_self_of_not_mem_center`: a noncentral
+  integral matrix fixing a point has trace strictly between $`-2` and $`2`; this detects the
   absence of elliptic points in congruence subgroups via congruences on the trace.
-* `TauCeti.ModularGroup.card_stabilizer_I` and `TauCeti.ModularGroup.card_stabilizer_ρ`: the
-  orders `4` and `6` at the two elliptic points themselves.
-* `TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_I` and
-  `TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_ρ`: the same orders everywhere on those two
-  orbits.
-* `TauCeti.ModularGroup.card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ`: order `2` on every
-  other orbit.
-* `TauCeti.ModularGroup.card_stabilizer_eq_card_center_mul_card_stabilizer_psl`: for any
-  `Γ ≤ SL(2, ℤ)`, the stabiliser order in `Γ` splits off the part of the centre that `Γ`
-  contains, leaving the projective order in `Γ`'s image in `PSL(2, ℤ)`.
-* `TauCeti.ModularGroup.card_stabilizer_eq_two_mul_card_stabilizer_psl`: the projective order is
-  the matrix one halved.
-* `TauCeti.ModularGroup.card_stabilizer_psl_I`, `TauCeti.ModularGroup.card_stabilizer_psl_ρ` and
-  `TauCeti.ModularGroup.card_stabilizer_psl_eq_one_of_orbit_ne_I_of_orbit_ne_ρ`: the resulting
-  elliptic orders `e_i = 2`, `e_ρ = 3` and `e_P = 1`.
-* `TauCeti.ModularGroup.ellipticOrder`: those orders assembled into a single function `e_P` on
-  the orbit space, with `TauCeti.ModularGroup.ellipticOrder_I`,
-  `TauCeti.ModularGroup.ellipticOrder_ρ`, `TauCeti.ModularGroup.ellipticOrder_pos`,
-  `TauCeti.ModularGroup.ellipticOrder_le_three` and
-  `TauCeti.ModularGroup.cardStabilizerOnOrbit_eq_two_mul_ellipticOrder`.
-* `TauCeti.ModularGroup.ellipticOrderOnSubgroupOrbit`: the effective elliptic order `e_P` of an
-  orbit of a subgroup `Γ ≤ SL(2, ℤ)`, the stabiliser order in the image of `Γ` in `PSL(2, ℤ)`, with
-  `TauCeti.ModularGroup.cardStabilizerOnOrbit_eq_card_center_mul_ellipticOrderOnSubgroupOrbit`
-  (`|Stab_Γ P| = |Γ ∩ {±I}| · e_P`) and
-  `TauCeti.ModularGroup.ellipticOrderOnSubgroupOrbit_top_mk` (at level one it is `ellipticOrder`).
-* `TauCeti.ModularGroup.eq_one_of_mem_zpowers_T_of_smul_eq_self` and
-  `TauCeti.ModularGroup.coe_mem_zpowers_T_of_apply_one_zero_eq_zero`: the translations `Tⁿ` of
-  `PSL(2, ℤ)` fix no point unless trivial, and they are the classes of the
-  integral matrices with vanishing lower-left entry, by
-  `TauCeti.ModularGroup.apply_one_zero_eq_zero_of_coe_mem_zpowers_T`.
-* `TauCeti.ModularGroup.isFundamentalDomain_unitVerticalStrip` in
-  `TauCeti.NumberTheory.Modular.TranslationDomain` gives a fundamental domain for these
-  translations.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_I` and
+  {forward}`TauCeti.ModularGroup.card_stabilizer_ρ`: the orders $`4` and $`6` at the two elliptic
+  points themselves.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_I` and
+  {forward}`TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_ρ`: the same orders everywhere on those
+  two orbits.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ`: order $`2` on
+  every other orbit.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_eq_card_center_mul_card_stabilizer_psl`: for any
+  $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the stabiliser order in $`\Gamma` splits off the
+  part of the centre that $`\Gamma` contains, leaving the projective order in $`\Gamma`'s image in
+  $`\operatorname{PSL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_eq_two_mul_card_stabilizer_psl`: the projective
+  order is the matrix one halved.
+* {forward}`TauCeti.ModularGroup.card_stabilizer_psl_I`,
+  {forward}`TauCeti.ModularGroup.card_stabilizer_psl_ρ` and
+  {forward}`TauCeti.ModularGroup.card_stabilizer_psl_eq_one_of_orbit_ne_I_of_orbit_ne_ρ`: the
+  resulting elliptic orders $`e_i = 2`, $`e_{\rho} = 3` and $`e_P = 1`.
+* {forward}`TauCeti.ModularGroup.ellipticOrder`: those orders assembled into a single function
+  $`e_P` on the orbit space, with {forward}`TauCeti.ModularGroup.ellipticOrder_I`,
+  {forward}`TauCeti.ModularGroup.ellipticOrder_ρ`,
+  {forward}`TauCeti.ModularGroup.ellipticOrder_pos`,
+  {forward}`TauCeti.ModularGroup.ellipticOrder_le_three` and
+  {forward}`TauCeti.ModularGroup.cardStabilizerOnOrbit_eq_two_mul_ellipticOrder`.
+* {forward}`TauCeti.ModularGroup.ellipticOrderOnSubgroupOrbit`: the effective elliptic order $`e_P`
+  of an orbit of a subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the stabiliser order in
+  the image of $`\Gamma` in $`\operatorname{PSL}(2, \mathbb{Z})`, with
+  {forward}`TauCeti.ModularGroup.cardStabilizerOnOrbit_eq_card_center_mul_ellipticOrderOnSubgroupOrbit`
+  ($`|\operatorname{Stab}_{\Gamma} P| = |\Gamma \cap \{\pm I\}| \cdot e_P`) and
+  {forward}`TauCeti.ModularGroup.ellipticOrderOnSubgroupOrbit_top_mk` (at level one it is
+  {forward (full := TauCeti.ModularGroup.ellipticOrder)}`ellipticOrder`).
+* {forward}`TauCeti.ModularGroup.eq_one_of_mem_zpowers_T_of_smul_eq_self` and
+  {forward}`TauCeti.ModularGroup.coe_mem_zpowers_T_of_apply_one_zero_eq_zero`: the translations
+  $`T^n` of $`\operatorname{PSL}(2, \mathbb{Z})` fix no point unless trivial, and they are the
+  classes of the integral matrices with vanishing lower-left entry, by
+  {forward}`TauCeti.ModularGroup.apply_one_zero_eq_zero_of_coe_mem_zpowers_T`.
+* {name (scope := "TauCeti.NumberTheory.Modular.TranslationDomain")}`TauCeti.ModularGroup.isFundamentalDomain_unitVerticalStrip`
+  in {module -checked}`TauCeti.NumberTheory.Modular.TranslationDomain` gives a fundamental domain
+  for these translations.
 
 ## References
 
-* Diamond–Shurman, *A First Course in Modular Forms*, §2.3 — the elliptic points of `SL(2, ℤ)`
-  and their stabiliser orders.
+* Diamond–Shurman, _A First Course in Modular Forms_, §2.3 — the elliptic points of
+  $`\operatorname{SL}(2, \mathbb{Z})` and their stabiliser orders.
 -/
 
 public section
@@ -102,7 +113,7 @@ namespace ModularGroup
 variable {w z : ℍ}
 
 /-- A noncentral integral matrix fixing a point of the upper half-plane has trace
-strictly between `-2` and `2`, equivalently trace squared less than `4`. -/
+strictly between $`-2` and $`2`, equivalently trace squared less than $`4`. -/
 theorem trace_sq_lt_four_of_smul_eq_self_of_not_mem_center {γ : SL(2, ℤ)}
     (hz : γ • z = z) (hγ : γ ∉ Subgroup.center SL(2, ℤ)) :
     (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 < 4 := by
@@ -137,38 +148,40 @@ private theorem card_stabilizer_of_coe_eq {s : Finset SL(2, ℤ)}
 -- `MulAction.mem_stabilizer_iff` and `ModularGroup.sl_moeb` rewrite the membership condition
 -- underneath the `Nat.card`, so `simpNF` rejects the attribute on every one of them.
 
-/-- **The stabiliser of `i` has order `4`**: the centre `±1` together with `±S`, the inversion
-fixing `i`. In `PSL(2, ℤ)` this is the elliptic order `e_i = 2`. -/
+/-- *The stabiliser of $`i` has order $`4`*: the centre $`\pm1` together with $`\pm S`, the
+inversion fixing $`i`. In $`\operatorname{PSL}(2, \mathbb{Z})` this is the elliptic order
+$`e_i = 2`. -/
 theorem card_stabilizer_I : Nat.card (stabilizer SL(2, ℤ) I) = 4 :=
   (card_stabilizer_of_coe_eq (s := {1, -1, S, -S}) (by ext g; simpa using stabilizer_I)).trans
     (by decide)
 
-/-- **The stabiliser of `ρ` has order `6`**: the centre `±1` together with `±ST` and `±T⁻¹S`,
-the two rotations of order three fixing `ρ`. In `PSL(2, ℤ)` this is the elliptic order
-`e_ρ = 3`. -/
+/-- *The stabiliser of {name}`ρ` has order $`6`*: the centre $`\pm1` together with $`\pm ST` and
+$`\pm T^{-1}S`, the two rotations of order three fixing {name}`ρ`. In
+$`\operatorname{PSL}(2, \mathbb{Z})` this is the elliptic order $`e_{\rho} = 3`. -/
 theorem card_stabilizer_ρ : Nat.card (stabilizer SL(2, ℤ) ρ) = 6 :=
   (card_stabilizer_of_coe_eq (s := {1, -1, S * T, -(S * T), T⁻¹ * S, -(T⁻¹ * S)})
     (by ext g; simpa using stabilizer_ρ)).trans (by decide)
 
-/-- **Order `4` everywhere on the orbit of `i`**, not just at `i`: conjugate stabilisers have
-equal order, so `card_stabilizer_I` propagates along the orbit. -/
+/-- *Order $`4` everywhere on the orbit of $`i`*, not just at $`i`: conjugate stabilisers have
+equal order, so {name}`card_stabilizer_I` propagates along the orbit. -/
 theorem card_stabilizer_of_orbit_eq_I
     (hz : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = Quotient.mk'' I) :
     Nat.card (stabilizer SL(2, ℤ) z) = 4 := by
   obtain ⟨g, rfl⟩ : ∃ g : SL(2, ℤ), g • (I : ℍ) = z := Quotient.exact' hz
   exact (card_stabilizer_smul g I).trans card_stabilizer_I
 
-/-- **Order `6` everywhere on the orbit of `ρ`**, not just at `ρ`; the companion of
-`card_stabilizer_of_orbit_eq_I`. -/
+/-- *Order $`6` everywhere on the orbit of {name}`ρ`*, not just at {name}`ρ`; the companion of
+{name}`card_stabilizer_of_orbit_eq_I`. -/
 theorem card_stabilizer_of_orbit_eq_ρ
     (hz : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = Quotient.mk'' ρ) :
     Nat.card (stabilizer SL(2, ℤ) z) = 6 := by
   obtain ⟨g, rfl⟩ : ∃ g : SL(2, ℤ), g • (ρ : ℍ) = z := Quotient.exact' hz
   exact (card_stabilizer_smul g ρ).trans card_stabilizer_ρ
 
-/-- **Away from the two elliptic orbits the stabiliser is just the centre**, of order `2`, so
-`e_P = 1` in `PSL(2, ℤ)`. No fundamental-domain membership is asked of `z`: the exclusions are
-read on its orbit, which is what the valence formula's non-elliptic index type carries. -/
+/-- *Away from the two elliptic orbits the stabiliser is just the centre*, of order $`2`, so
+$`e_P = 1` in $`\operatorname{PSL}(2, \mathbb{Z})`. No fundamental-domain membership is asked of
+{lean}`z`: the exclusions are read on its orbit, which is what the valence formula's non-elliptic
+index type carries. -/
 theorem card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ (z : ℍ)
     (hI : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) ≠ Quotient.mk'' I)
     (hρ : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) ≠ Quotient.mk'' ρ) :
@@ -189,19 +202,21 @@ theorem card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ (z : ℍ)
       Set.mem_singleton_iff] at hx
     rcases hx with rfl | rfl <;> simp [MulAction.mem_stabilizer_iff]
 
-/-! ### The projective orders `e_P` -/
+/-! ### The projective orders $`e_P` -/
 
-/-- **The stabiliser order in `Γ` splits off the part of the centre that `Γ` contains.** For any
-`Γ ≤ SL(2, ℤ)`, the order of the stabiliser of `z` in `Γ` is the order of `Γ ⊓ ±1` times the
-order of the stabiliser in the image of `Γ` in `PSL(2, ℤ)` — the projective, elliptic order. The
-factor is `2` when `-I ∈ Γ` and `1` otherwise, by
-`Matrix.SpecialLinearGroup.card_center_subgroupOf_eq_two_iff`.
+/-- *The stabiliser order in {lean}`Γ` splits off the part of the centre that {lean}`Γ` contains.*
+For any $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the order of the stabiliser of {lean}`z` in
+{lean}`Γ` is the order of $`\Gamma \sqcap \pm1` times the order of the stabiliser in the image of
+{lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{Z})` — the projective, elliptic order. The factor is
+$`2` when $`-I \in \Gamma` and $`1` otherwise, by
+{name}`Matrix.SpecialLinearGroup.card_center_subgroupOf_eq_two_iff`.
 
 This is the general-level form of the halving below, and it is exactly one application of
-`TauCeti.card_stabilizer_eq_card_subgroupOf_mul_card_stabilizer_map`: no quotient action of `Γ`
-has to be built, because the image of `Γ` in `PSL(2, ℤ)` is a subgroup of `PSL(2, ℤ)`, which
-already acts on `ℍ`. Compatibility of the two actions is definitional, since `PSL(2, R)` is
-`SL(2, R) ⧸ center` and `pslMk_smul` is `rfl`. -/
+{name}`TauCeti.card_stabilizer_eq_card_subgroupOf_mul_card_stabilizer_map`: no quotient action of
+{lean}`Γ` has to be built, because the image of {lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{Z})` is
+a subgroup of $`\operatorname{PSL}(2, \mathbb{Z})`, which already acts on $`\mathbb{H}`.
+Compatibility of the two actions is definitional, since $`\operatorname{PSL}(2, R)` is
+$`\operatorname{SL}(2, R) / \operatorname{center}` and {name}`pslMk_smul` is {name}`rfl`. -/
 theorem card_stabilizer_eq_card_center_mul_card_stabilizer_psl {Γ : Subgroup SL(2, ℤ)} (z : ℍ) :
     Nat.card (stabilizer Γ z) =
       Nat.card ((Subgroup.center SL(2, ℤ)).subgroupOf Γ) *
@@ -209,9 +224,10 @@ theorem card_stabilizer_eq_card_center_mul_card_stabilizer_psl {Γ : Subgroup SL
   TauCeti.card_stabilizer_eq_card_subgroupOf_mul_card_stabilizer_map _ Γ z
     fun _ ↦ UpperHalfPlane.pslMk_smul _ _
 
-/-- **The `SL(2, ℤ)`-stabiliser order is twice the `PSL(2, ℤ)` one.** The two differ exactly by
-the centre `±1`, which acts trivially on `ℍ`, so every projective stabiliser is the matrix one
-halved — the passage from the counts `4`, `6`, `2` to the elliptic orders `e_P`. -/
+/-- *The $`\operatorname{SL}(2, \mathbb{Z})`-stabiliser order is twice the
+$`\operatorname{PSL}(2, \mathbb{Z})` one.* The two differ exactly by the centre $`\pm1`, which acts
+trivially on $`\mathbb{H}`, so every projective stabiliser is the matrix one halved — the passage
+from the counts $`4`, $`6`, $`2` to the elliptic orders $`e_P`. -/
 theorem card_stabilizer_eq_two_mul_card_stabilizer_psl (z : ℍ) :
     Nat.card (stabilizer SL(2, ℤ) z) = 2 * Nat.card (stabilizer PSL(2, ℤ) z) := by
   -- `-I ≠ I` over `ℤ`, read off the `(0,0)` entry, is what turns the general bound into the value
@@ -227,22 +243,23 @@ theorem card_stabilizer_eq_two_mul_card_stabilizer_psl (z : ℍ) :
 -- not in simp-normal form and `simpNF` rejects the attribute — the same reason recorded above for
 -- the `SL(2, ℤ)` counts.
 
-/-- **The elliptic order at `i` is `e_i = 2`** — the order of the `PSL(2, ℤ)`-stabiliser, not the
-weight: the valence formula weights that orbit by the reciprocal `1 / e_i = 1 / 2`. -/
+/-- *The elliptic order at $`i` is $`e_i = 2`* — the order of the
+$`\operatorname{PSL}(2, \mathbb{Z})`-stabiliser, not the weight: the valence formula weights that
+orbit by the reciprocal $`1 / e_i = 1 / 2`. -/
 theorem card_stabilizer_psl_I : Nat.card (stabilizer PSL(2, ℤ) I) = 2 := by
   have h := card_stabilizer_eq_two_mul_card_stabilizer_psl I
   rw [card_stabilizer_I] at h
   omega
 
-/-- **The elliptic order at `ρ` is `e_ρ = 3`** — again the stabiliser order; the valence formula
-weights that orbit by `1 / e_ρ = 1 / 3`. -/
+/-- *The elliptic order at {name}`ρ` is $`e_{\rho} = 3`* — again the stabiliser order; the valence
+formula weights that orbit by $`1 / e_{\rho} = 1 / 3`. -/
 theorem card_stabilizer_psl_ρ : Nat.card (stabilizer PSL(2, ℤ) ρ) = 3 := by
   have h := card_stabilizer_eq_two_mul_card_stabilizer_psl ρ
   rw [card_stabilizer_ρ] at h
   omega
 
-/-- **Every non-elliptic orbit has `e_P = 1`**: away from the orbits of `i` and `ρ`, the
-`PSL(2, ℤ)`-action on `ℍ` is free. -/
+/-- *Every non-elliptic orbit has $`e_P = 1`*: away from the orbits of $`i` and {name}`ρ`, the
+$`\operatorname{PSL}(2, \mathbb{Z})`-action on $`\mathbb{H}` is free. -/
 theorem card_stabilizer_psl_eq_one_of_orbit_ne_I_of_orbit_ne_ρ (z : ℍ)
     (hI : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) ≠ Quotient.mk'' I)
     (hρ : (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) ≠ Quotient.mk'' ρ) :
@@ -253,15 +270,18 @@ theorem card_stabilizer_psl_eq_one_of_orbit_ne_I_of_orbit_ne_ρ (z : ℍ)
 
 /-! ### The elliptic order of an orbit -/
 
-/-- **The elliptic order `e_P` of an `SL(2, ℤ)`-orbit of `ℍ`**: the order of the stabiliser, in
-`PSL(2, ℤ)`, of any point of the orbit. It is `2` on the orbit of `i`, `3` on the orbit of `ρ`
-and `1` everywhere else, and the valence formula weights an orbit by its reciprocal `1 / e_P`.
+/-- *The elliptic order $`e_P` of an $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\mathbb{H}`*:
+the order of the stabiliser, in $`\operatorname{PSL}(2, \mathbb{Z})`, of any point of the orbit. It
+is $`2` on the orbit of $`i`, $`3` on the orbit of {name}`ρ` and $`1` everywhere else, and the
+valence formula weights an orbit by its reciprocal $`1 / e_P`.
 
-The index type is the `SL(2, ℤ)`-orbit space, because that is the one the order divisor
-`TauCeti.ModularForm.orderOfVanishingOnOrbit` is defined on, while the count is taken in
-`PSL(2, ℤ)`, which is the group acting effectively. So this is not an instance of the generic
-`TauCeti.cardStabilizerOnOrbit`, whose quotient and whose group are the same; the two are
-related by `cardStabilizerOnOrbit_eq_two_mul_ellipticOrder`. -/
+The index type is the $`\operatorname{SL}(2, \mathbb{Z})`-orbit space, because that is the one the
+order divisor
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.Orbits")}`TauCeti.ModularForm.orderOfVanishingOnOrbit`
+is defined on, while the count is taken in $`\operatorname{PSL}(2, \mathbb{Z})`, which is the group
+acting effectively. So this is not an instance of the generic {name}`TauCeti.cardStabilizerOnOrbit`,
+whose quotient and whose group are the same; the two are related by
+{forward}`cardStabilizerOnOrbit_eq_two_mul_ellipticOrder`. -/
 noncomputable def ellipticOrder (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) : ℕ :=
   Quotient.liftOn' q (fun z ↦ Nat.card (stabilizer PSL(2, ℤ) z)) fun a b h ↦ by
     -- the `SL(2, ℤ)`-orders agree along the orbit, and each is twice the `PSL(2, ℤ)` one
@@ -270,17 +290,18 @@ noncomputable def ellipticOrder (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)
     have hab := TauCeti.card_stabilizer_of_orbitRel h
     omega
 
-/-- Evaluating `ellipticOrder` on the orbit of `z` recovers the `PSL(2, ℤ)`-stabiliser order
-at `z`. -/
+/-- Evaluating {name}`ellipticOrder` on the orbit of {lean}`z` recovers the
+$`\operatorname{PSL}(2, \mathbb{Z})`-stabiliser order at {lean}`z`. -/
 theorem ellipticOrder_mk (z : ℍ) :
     ellipticOrder (Quotient.mk'' z : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) =
       Nat.card (stabilizer PSL(2, ℤ) z) := by
   unfold ellipticOrder
   rfl
 
-/-- **The matrix stabiliser order is twice the elliptic order**, orbitwise: the centre `±1` acts
-trivially. This is `card_stabilizer_eq_two_mul_card_stabilizer_psl` read on the orbit space, and
-it is what relates `ellipticOrder` to the generic `TauCeti.cardStabilizerOnOrbit`. -/
+/-- *The matrix stabiliser order is twice the elliptic order*, orbitwise: the centre $`\pm1` acts
+trivially. This is {name}`card_stabilizer_eq_two_mul_card_stabilizer_psl` read on the orbit space,
+and it is what relates {name}`ellipticOrder` to the generic {name}`TauCeti.cardStabilizerOnOrbit`.
+-/
 theorem cardStabilizerOnOrbit_eq_two_mul_ellipticOrder
     (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) :
     TauCeti.cardStabilizerOnOrbit q = 2 * ellipticOrder q := by
@@ -288,19 +309,20 @@ theorem cardStabilizerOnOrbit_eq_two_mul_ellipticOrder
   | _ z => simpa only [TauCeti.cardStabilizerOnOrbit_mk, ellipticOrder_mk] using
       card_stabilizer_eq_two_mul_card_stabilizer_psl z
 
-/-- **`e_i = 2`.** -/
+/-- *$`e_i = 2`.* -/
 @[simp]
 theorem ellipticOrder_I :
     ellipticOrder (Quotient.mk'' I : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = 2 := by
   rw [ellipticOrder_mk, card_stabilizer_psl_I]
 
-/-- **`e_ρ = 3`.** -/
+/-- *$`e_{\rho} = 3`.* -/
 @[simp]
 theorem ellipticOrder_ρ :
     ellipticOrder (Quotient.mk'' ρ : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = 3 := by
   rw [ellipticOrder_mk, card_stabilizer_psl_ρ]
 
-/-- **`e_P = 1` off the two elliptic orbits**: away from them `PSL(2, ℤ)` acts freely. -/
+/-- *$`e_P = 1` off the two elliptic orbits*: away from them $`\operatorname{PSL}(2, \mathbb{Z})`
+acts freely. -/
 theorem ellipticOrder_eq_one_of_orbit_ne_I_of_orbit_ne_ρ
     {q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ}
     (hI : q ≠ Quotient.mk'' I) (hρ : q ≠ Quotient.mk'' ρ) : ellipticOrder q = 1 := by
@@ -309,7 +331,7 @@ theorem ellipticOrder_eq_one_of_orbit_ne_I_of_orbit_ne_ρ
     rw [ellipticOrder_mk]
     exact card_stabilizer_psl_eq_one_of_orbit_ne_I_of_orbit_ne_ρ z hI hρ
 
-/-- **The elliptic order is positive**, so the weight `1 / e_P` is defined and nonzero. -/
+/-- *The elliptic order is positive*, so the weight $`1 / e_P` is defined and nonzero. -/
 theorem ellipticOrder_pos (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) : 0 < ellipticOrder q := by
   induction q using Quotient.inductionOn with
   | _ z =>
@@ -318,7 +340,7 @@ theorem ellipticOrder_pos (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) : 0 <
     rw [ellipticOrder_mk]
     omega
 
-/-- **Every elliptic order is at most `3`.** -/
+/-- *Every elliptic order is at most $`3`.* -/
 theorem ellipticOrder_le_three (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) :
     ellipticOrder q ≤ 3 := by
   by_cases hI : q = Quotient.mk'' I
@@ -335,12 +357,14 @@ section Subgroup
 
 variable {Γ : Subgroup SL(2, ℤ)}
 
-/-- **The effective elliptic order `e_P` of a `Γ`-orbit of `ℍ`**: the order of the stabiliser of
-any point of the orbit in the image of `Γ` in `PSL(2, ℤ)`, the group acting effectively on `ℍ`.
-It is the order of the matrix stabiliser divided by `|Γ ∩ {±I}|`
-(`cardStabilizerOnOrbit_eq_card_center_mul_ellipticOrderOnSubgroupOrbit`). For `Γ = SL(2, ℤ)` it
-is the level-one elliptic order `ellipticOrder` (`ellipticOrderOnSubgroupOrbit_top_mk`): `2` on
-the orbit of `i`, `3` on the orbit of `ρ` and `1` elsewhere. -/
+/-- *The effective elliptic order $`e_P` of a {lean}`Γ`-orbit of $`\mathbb{H}`*: the order of the
+stabiliser of any point of the orbit in the image of {lean}`Γ` in
+$`\operatorname{PSL}(2, \mathbb{Z})`, the group acting effectively on $`\mathbb{H}`. It is the order
+of the matrix stabiliser divided by $`|\Gamma \cap \{\pm I\}|`
+({forward}`cardStabilizerOnOrbit_eq_card_center_mul_ellipticOrderOnSubgroupOrbit`). For
+$`\Gamma = \operatorname{SL}(2, \mathbb{Z})` it is the level-one elliptic order
+{name}`ellipticOrder` ({forward}`ellipticOrderOnSubgroupOrbit_top_mk`): $`2` on the orbit of $`i`,
+$`3` on the orbit of {name}`ρ` and $`1` elsewhere. -/
 noncomputable def ellipticOrderOnSubgroupOrbit
     (o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ) : ℕ :=
   Quotient.liftOn' o
@@ -355,8 +379,8 @@ noncomputable def ellipticOrderOnSubgroupOrbit
         ← ModularGroup.sl_moeb]
       exact (Subgroup.smul_def _ _).trans (UpperHalfPlane.pslMk_smul γ b)
 
-/-- Evaluating the effective elliptic order on the orbit of `p` recovers the order of the
-stabiliser of `p` in the image of `Γ` in `PSL(2, ℤ)`. -/
+/-- Evaluating the effective elliptic order on the orbit of {lean}`p` recovers the order of the
+stabiliser of {lean}`p` in the image of {lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp]
 theorem ellipticOrderOnSubgroupOrbit_mk (p : ℍ) :
     ellipticOrderOnSubgroupOrbit
@@ -364,10 +388,12 @@ theorem ellipticOrderOnSubgroupOrbit_mk (p : ℍ) :
       Nat.card (stabilizer (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) p) :=
   (rfl)
 
-/-- **At level one the effective elliptic order is `ellipticOrder`**: for `Γ = SL(2, ℤ)` the
-image of `Γ` in `PSL(2, ℤ)` is all of `PSL(2, ℤ)`, so the two orders agree on the orbit of every
-`p`. With `ellipticOrder_I`, `ellipticOrder_ρ` and
-`ellipticOrder_eq_one_of_orbit_ne_I_of_orbit_ne_ρ` this gives the values `2`, `3` and `1`. -/
+/-- *At level one the effective elliptic order is {name}`ellipticOrder`*: for
+$`\Gamma = \operatorname{SL}(2, \mathbb{Z})` the image of $`\Gamma` in
+$`\operatorname{PSL}(2, \mathbb{Z})` is all of $`\operatorname{PSL}(2, \mathbb{Z})`, so the two
+orders agree on the orbit of every {lean}`p`. With {name}`ellipticOrder_I`, {name}`ellipticOrder_ρ`
+and {name}`ellipticOrder_eq_one_of_orbit_ne_I_of_orbit_ne_ρ` this gives the values $`2`, $`3` and
+$`1`. -/
 theorem ellipticOrderOnSubgroupOrbit_top_mk (p : ℍ) :
     ellipticOrderOnSubgroupOrbit
         (Quotient.mk'' p :
@@ -379,7 +405,8 @@ theorem ellipticOrderOnSubgroupOrbit_top_mk (p : ℍ) :
   exact (card_stabilizer_congr Subgroup.topEquiv (f := id) p
     (fun g ↦ by rw [id_eq, id_eq, Subgroup.topEquiv_apply, Subgroup.smul_def]) fun _ h ↦ h).symm
 
-/-- **The matrix stabiliser order is `|Γ ∩ {±I}|` times the effective elliptic order.** -/
+/-- *The matrix stabiliser order is $`|\Gamma \cap \{\pm I\}|` times the effective elliptic order.*
+-/
 theorem cardStabilizerOnOrbit_eq_card_center_mul_ellipticOrderOnSubgroupOrbit
     (o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ) :
     cardStabilizerOnOrbit o =
@@ -407,23 +434,24 @@ theorem ellipticOrderOnSubgroupOrbit_pos
 
 end Subgroup
 
-/-! ### Translations in `PSL(2, ℤ)` -/
+/-! ### Translations in $`\operatorname{PSL}(2, \mathbb{Z})` -/
 
-/-- A translation `Tⁿ` of `PSL(2, ℤ)` fixing a point of `ℍ` is the identity. -/
+/-- A translation $`T^n` of $`\operatorname{PSL}(2, \mathbb{Z})` fixing a point of $`\mathbb{H}` is
+the identity. -/
 theorem eq_zero_of_coe_T_zpow_smul_eq_self {n : ℤ} (h : (T : PSL(2, ℤ)) ^ n • z = z) : n = 0 := by
   have h' := congrArg UpperHalfPlane.re h
   rw [coe_T_zpow_smul, vadd_re, add_eq_right] at h'
   exact_mod_cast h'
 
-/-- An element of `PSL(2, ℤ)` in the cyclic group generated by `T` that fixes a point of `ℍ` is
-the identity. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{Z})` in the cyclic group generated by {name}`T`
+that fixes a point of $`\mathbb{H}` is the identity. -/
 theorem eq_one_of_mem_zpowers_T_of_smul_eq_self {g : PSL(2, ℤ)}
     (hg : g ∈ Subgroup.zpowers (T : PSL(2, ℤ))) (h : g • z = z) : g = 1 := by
   obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.mp hg
   rw [eq_zero_of_coe_T_zpow_smul_eq_self h, zpow_zero]
 
-/-- The class in `PSL(2, ℤ)` of an integral matrix with vanishing lower-left entry is a power of
-`T`: the matrix is `± Tⁿ`. -/
+/-- The class in $`\operatorname{PSL}(2, \mathbb{Z})` of an integral matrix with vanishing
+lower-left entry is a power of {name}`T`: the matrix is $`\pm T^n`. -/
 theorem coe_mem_zpowers_T_of_apply_one_zero_eq_zero {γ : SL(2, ℤ)} (hγ : γ 1 0 = 0) :
     (γ : PSL(2, ℤ)) ∈ Subgroup.zpowers (T : PSL(2, ℤ)) := by
   obtain ⟨n, hn⟩ := exists_eq_T_zpow_of_c_eq_zero hγ

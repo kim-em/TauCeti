@@ -14,18 +14,20 @@ import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
 import TauCeti.NumberTheory.LocalField.SquareClass
 
+set_option doc.verso true
+
 /-!
 # Square classes of a local field with odd residue characteristic
 
 When two is invertible in the ring of integers of a nonarchimedean local field, its four square
-classes are represented by `1`, a unit with nonsquare residue, a uniformizer, and their product.
+classes are represented by $`1`, a unit with nonsquare residue, a uniformizer, and their product.
 This description supplies the coordinates used to compute the Hilbert symbol in odd residue
 characteristic. The residue square test and the count of four square classes come from the local
 field power subgroup theory.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63, for local square classes and the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63, for local square classes and the
   Hilbert symbol.
 -/
 
@@ -58,8 +60,8 @@ theorem exists_integerUnit_not_isSquare_residue (h2 : IsUnit (2 : 𝒪[K])) :
   have hs' : IsSquare aunit := by simpa only [hu] using hs
   exact (Units.isSquare_coe_iff).mpr hs'
 
-/-- **The four square classes at odd residue characteristic.** If `u` has nonsquare
-residue and `π` is any uniformizer, the classes of `1`, `u`, `π`, and `uπ` exhaust the
+/-- *The four square classes at odd residue characteristic.* If {lean}`u` has nonsquare residue and
+{lean}`π` is any uniformizer, the classes of $`1`, {lean}`u`, {lean}`π`, and $`u\pi` exhaust the
 square-class group. -/
 theorem squareClass_eq_representative_of_isUnit_two (h2 : IsUnit (2 : 𝒪[K])) (u : 𝒪[K]ˣ)
     (hu : ¬IsSquare (Units.map ((residue 𝒪[K] : 𝒪[K] →+* 𝓀[K]).toMonoidHom) u))

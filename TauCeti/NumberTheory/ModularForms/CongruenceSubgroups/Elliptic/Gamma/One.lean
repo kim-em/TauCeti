@@ -7,38 +7,46 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.Zero
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Fuchsian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The elliptic points of `Γ₁(N)`
+# The elliptic points of $`\Gamma_1(N)`
 
-For `N ≥ 4`, the action of `Γ₁(N)` on the upper half-plane has trivial point
-stabilizers. The same holds for its effective image in `PSL(2, ℝ)`, the group acting
-on the analytic modular curve. Thus neither order-two nor order-three elliptic
-points contribute to the dimension formulas at these levels.
+For $`N \ge 4`, the action of $`\Gamma_1(N)` on the upper half-plane has trivial point stabilizers.
+The same holds for its effective image in $`\operatorname{PSL}(2, \mathbb{R})`, the group acting on
+the analytic modular curve. Thus neither order-two nor order-three elliptic points contribute to the
+dimension formulas at these levels.
 
-The central matrices are handled separately: `-I` belongs to `Γ₁(N)` only when
-`N ∣ 2`. For a noncentral matrix fixing a point, its integral trace lies strictly
-between `-2` and `2`, whereas membership in `Γ₁(N)` makes that trace congruent to `2`
-modulo `N` (`CongruenceSubgroup.dvd_two_sub_trace_of_mem_Gamma1`).
+The central matrices are handled separately: $`-I` belongs to $`\Gamma_1(N)` only when
+$`N \mid 2`. For a noncentral matrix fixing a point, its integral trace lies strictly
+between $`-2` and $`2`, whereas membership in $`\Gamma_1(N)` makes that trace congruent to $`2`
+modulo $`N` ({name}`CongruenceSubgroup.dvd_two_sub_trace_of_mem_Gamma1`).
 
-The same congruence gives the counts `ε₂` and `ε₃` of the dimension formulas for `Γ₁(N)` at
-every level. A conjugate of `S` has trace `0` and a conjugate of `T⁻¹ S` has trace `-1`, so
-neither lies in `Γ₁(N)` unless `N ∣ 2`, resp. `N ∣ 3`. At the remaining levels `1`, `2` and `3`
-every unit modulo `N` is `±1`, so `Γ₁(N)` and `Γ₀(N)` have the same effective image
-(`TauCeti.Gamma1_map_eq_Gamma0_map`), and the counts are those of `Γ₀(N)`: `ε₂ = 1` exactly at
-the levels `1` and `2`, and `ε₃ = 1` exactly at the levels `1` and `3`.
+The same congruence gives the counts $`\varepsilon_2` and $`\varepsilon_3` of the dimension formulas
+for $`\Gamma_1(N)` at every level. A conjugate of $`S` has trace $`0` and a conjugate of $`T^{-1} S`
+has trace $`-1`, so neither lies in $`\Gamma_1(N)` unless $`N \mid 2`, resp. $`N \mid 3`. At the
+remaining levels $`1`, $`2` and $`3` every unit modulo $`N` is $`\pm1`, so $`\Gamma_1(N)` and
+$`\Gamma_0(N)` have the same effective image ({name}`TauCeti.Gamma1_map_eq_Gamma0_map`), and the
+counts are those of $`\Gamma_0(N)`: $`\varepsilon_2 = 1` exactly at the levels $`1` and $`2`, and
+$`\varepsilon_3 = 1` exactly at the levels $`1` and $`3`.
 
 ## Main results
 
-* `eq_one_of_mem_Gamma1_of_smul_eq_self`: only the identity in `Γ₁(N)` fixes a point.
-* `stabilizer_Gamma1_eq_bot`: triviality of the integral point stabilizers.
-* `stabilizer_Gamma1_map_eq_bot`: triviality of the effective real point stabilizers.
-* `card_orderTwoElliptic_Gamma1`, `card_orderThreeElliptic_Gamma1`: the counts `ε₂` and `ε₃` of
-  `Γ₁(N)` at every level.
+* {forward (full := TauCeti.eq_one_of_mem_Gamma1_of_smul_eq_self)}`eq_one_of_mem_Gamma1_of_smul_eq_self`:
+  only the identity in $`\Gamma_1(N)` fixes a point.
+* {forward (full := TauCeti.stabilizer_Gamma1_eq_bot)}`stabilizer_Gamma1_eq_bot`: triviality of the
+  integral point stabilizers.
+* {forward (full := TauCeti.stabilizer_Gamma1_map_eq_bot)}`stabilizer_Gamma1_map_eq_bot`: triviality
+  of the effective real point stabilizers.
+* {forward (full := TauCeti.card_orderTwoElliptic_Gamma1)}`card_orderTwoElliptic_Gamma1`,
+  {forward (full := TauCeti.card_orderThreeElliptic_Gamma1)}`card_orderThreeElliptic_Gamma1`: the
+  counts $`\varepsilon_2` and $`\varepsilon_3` of $`\Gamma_1(N)` at every level.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§2.3, 3.9.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§2.3, 3.9.
 -/
 
 public section
@@ -50,7 +58,7 @@ namespace TauCeti
 
 variable {N : ℕ} {γ : SL(2, ℤ)} {z : ℍ}
 
-/-- At level `N ≥ 4`, an element of `Γ₁(N)` fixing a point of the upper half-plane
+/-- At level $`N \ge 4`, an element of $`\Gamma_1(N)` fixing a point of the upper half-plane
 is the identity. -/
 theorem eq_one_of_mem_Gamma1_of_smul_eq_self (hN : 4 ≤ N) (hγ : γ ∈ Gamma1 N)
     (hz : γ • z = z) : γ = 1 := by
@@ -69,7 +77,7 @@ theorem eq_one_of_mem_Gamma1_of_smul_eq_self (hN : 4 ≤ N) (hγ : γ ∈ Gamma1
     have := Nat.le_of_dvd (by norm_num : 0 < (2 : ℕ)) hdiv
     omega
 
-/-- All point stabilizers in `Γ₁(N)` are trivial at level `N ≥ 4`. -/
+/-- All point stabilizers in $`\Gamma_1(N)` are trivial at level $`N \ge 4`. -/
 @[simp]
 theorem stabilizer_Gamma1_eq_bot (hN : 4 ≤ N) (z : ℍ) :
     stabilizer (Gamma1 N) z = ⊥ := by
@@ -80,8 +88,8 @@ theorem stabilizer_Gamma1_eq_bot (hN : 4 ≤ N) (z : ℍ) :
   exact eq_one_of_mem_Gamma1_of_smul_eq_self hN g.property
     (by simpa only [mem_stabilizer_iff, Subgroup.smul_def] using hg)
 
-/-- The effective image of `Γ₁(N)` in `PSL(2, ℝ)` has no elliptic stabilizers
-at level `N ≥ 4`. -/
+/-- The effective image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})` has no elliptic
+stabilizers at level $`N \ge 4`. -/
 @[simp]
 theorem stabilizer_Gamma1_map_eq_bot (hN : 4 ≤ N) (z : ℍ) :
     stabilizer ((Gamma1 N).map sl2zToPSL2R) z = ⊥ := by
@@ -98,14 +106,14 @@ theorem stabilizer_Gamma1_map_eq_bot (hN : 4 ≤ N) (z : ℍ) :
   simp only [← hγg, eq_one_of_mem_Gamma1_of_smul_eq_self hN hγ hfix, map_one,
     Subgroup.coe_one]
 
-/-- A conjugate of `S`, of trace `0`, lies in `Γ₁(N)` only if `N ∣ 2`. -/
+/-- A conjugate of {name}`S`, of trace $`0`, lies in $`\Gamma_1(N)` only if $`N \mid 2`. -/
 private theorem conj_S_notMem_Gamma1 (hN : ¬(N : ℤ) ∣ 2) : γ * S * γ⁻¹ ∉ Gamma1 N := fun h ↦ by
   have hdvd := dvd_two_sub_trace_of_conj_mem_Gamma1 h
   -- `S = !![0, -1; 1, 0]` has trace `0`
   rw [coe_S, Matrix.trace_fin_two_of] at hdvd
   exact hN (by simpa using hdvd)
 
-/-- A conjugate of `T⁻¹ S`, of trace `-1`, lies in `Γ₁(N)` only if `N ∣ 3`. -/
+/-- A conjugate of $`T^{-1} S`, of trace $`-1`, lies in $`\Gamma_1(N)` only if $`N \mid 3`. -/
 private theorem conj_T_inv_mul_S_notMem_Gamma1 (hN : ¬(N : ℤ) ∣ 3) :
     γ * (T⁻¹ * S) * γ⁻¹ ∉ Gamma1 N := fun h ↦ by
   have hdvd := dvd_two_sub_trace_of_conj_mem_Gamma1 h
@@ -113,8 +121,8 @@ private theorem conj_T_inv_mul_S_notMem_Gamma1 (hN : ¬(N : ℤ) ∣ 3) :
   rw [coe_mul, coe_T_inv, coe_S, Matrix.mul_fin_two, Matrix.trace_fin_two_of] at hdvd
   exact hN (by simpa using hdvd)
 
-/-- **The count `ε₂(Γ₁(N))`**: `Γ₁(N)` has one elliptic point of order two at the levels `1` and
-`2`, and none at any other level. -/
+/-- *The count $`\varepsilon_2(\Gamma_1(N))`*: $`\Gamma_1(N)` has one elliptic point of order two at
+the levels $`1` and $`2`, and none at any other level. -/
 theorem card_orderTwoElliptic_Gamma1 :
     Nat.card {q : orbitRel.Quotient ((Gamma1 N).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 2} = if N = 1 ∨ N = 2 then 1 else 0 := by
@@ -125,8 +133,8 @@ theorem card_orderTwoElliptic_Gamma1 :
   · refine (Gamma1 N).card_orderTwoElliptic_map_eq_zero fun _ ↦ conj_S_notMem_Gamma1 fun h ↦ hN ?_
     exact (Nat.dvd_prime Nat.prime_two).mp (Int.natCast_dvd_natCast.mp h)
 
-/-- **The count `ε₃(Γ₁(N))`**: `Γ₁(N)` has one elliptic point of order three at the levels `1`
-and `3`, and none at any other level. -/
+/-- *The count $`\varepsilon_3(\Gamma_1(N))`*: $`\Gamma_1(N)` has one elliptic point of order three
+at the levels $`1` and $`3`, and none at any other level. -/
 theorem card_orderThreeElliptic_Gamma1 :
     Nat.card {q : orbitRel.Quotient ((Gamma1 N).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 3} = if N = 1 ∨ N = 3 then 1 else 0 := by

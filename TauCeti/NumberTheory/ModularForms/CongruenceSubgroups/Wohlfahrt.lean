@@ -7,50 +7,58 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.StrictLevel
 import TauCeti.Data.Int.Progression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict form of Wohlfahrt's theorem
 
-A subgroup `Γ ≤ SL(2, ℤ)` of finite index — whether or not it contains `-I` — is a congruence
-subgroup if and only if it contains the principal congruence subgroup `Γ(N)` at its strict level
-`N = Γ.strictLevel` (`CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_strictLevel_le`). When
-`-I ∈ Γ`, the strict level agrees with Klein and Wohlfahrt's signed level and this recovers
-Wohlfahrt's theorem; when `-I ∉ Γ`, the signed level can be half the strict level (as for
-`{γ ∈ Γ(2) | γ₀₀ ≡ 1 mod 4}`, which contains `Γ(4)` and not `Γ(2)`), so the strict level is the
-exact modulus at which principal congruence containment holds.
+A subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` of finite index — whether or not it
+contains $`-I` — is a congruence subgroup if and only if it contains the principal congruence
+subgroup $`\Gamma(N)` at its strict level $`N = \operatorname{strictLevel}(\Gamma)`
+({forward}`CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_strictLevel_le`). When
+$`-I \in \Gamma`, the strict level agrees with Klein and Wohlfahrt's signed level and this recovers
+Wohlfahrt's theorem; when $`-I \notin \Gamma`, the signed level can be half the strict level (as for
+$`\{\gamma \in \Gamma(2) \mid \gamma_{00} \equiv 1 \bmod 4\}`, which contains $`\Gamma(4)` and not
+$`\Gamma(2)`), so the strict level is the exact modulus at which principal congruence containment
+holds.
 
 The underlying normal-generation identity is Kiming, Schütt and Verrill's elementary matrix
-reduction, sharpened from `2N` to any `N` and nonzero `ν`:
-`Subgroup.normalClosure {T ^ N} ⊔ Γ(ν) = Γ(gcd N ν)`
-(`CongruenceSubgroup.normalClosure_T_pow_sup_Gamma_eq`), and in particular
-`Γ(N) = Subgroup.normalClosure {T ^ N} ⊔ Γ(ν)` whenever `N ∣ ν` and `ν ≠ 0`
-(`CongruenceSubgroup.Gamma_eq_normalClosure_T_pow_sup_Gamma`). The hypothesis `ν ≠ 0` is genuine:
-at `ν = 0` (`Γ(0) = ⊥`), the normal closure of `T ^ N` has infinite index in `Γ(N)` for `N ≥ 6`
-(Fricke 1886; Wohlfahrt 1964).
+reduction, sharpened from $`2N` to any $`N` and nonzero $`\nu`:
+{forward_lean (ns := CongruenceSubgroup)}`Subgroup.normalClosure {ModularGroup.T ^ N} ⊔ Γ(ν) = Γ(Nat.gcd N ν)`
+({forward}`CongruenceSubgroup.normalClosure_T_pow_sup_Gamma_eq`), and in particular
+{forward_lean (ns := CongruenceSubgroup)}`Γ(N) = Subgroup.normalClosure {ModularGroup.T ^ N} ⊔ Γ(ν)`
+whenever $`N \mid \nu` and $`\nu \ne 0`
+({forward}`CongruenceSubgroup.Gamma_eq_normalClosure_T_pow_sup_Gamma`). The hypothesis $`\nu \ne 0`
+is genuine: at $`\nu = 0` ($`\Gamma(0) = \bot`), the normal closure of $`T^N` has infinite index in
+$`\Gamma(N)` for $`N \ge 6` (Fricke 1886; Wohlfahrt 1964).
 
 ## Main results
 
-* `CongruenceSubgroup.Gamma_le_normalClosure_T_pow_sup_Gamma`,
-  `CongruenceSubgroup.normalClosure_T_pow_sup_Gamma_eq`,
-  `CongruenceSubgroup.Gamma_eq_normalClosure_T_pow_sup_Gamma`: the normal closure of `T ^ N`
-  together with `Γ(ν)` (`ν ≠ 0`) generates `Γ(gcd N ν)`, and equals `Γ(N)` when `N ∣ ν`.
-* `CongruenceSubgroup.Gamma_le_of_normal_of_T_pow_mem`: a normal subgroup containing `T ^ N` and
-  `Γ(ν)` (`ν ≠ 0`) contains `Γ(N)`.
-* `CongruenceSubgroup.IsCongruenceSubgroup.Gamma_strictLevel_le_normalCore`,
-  `CongruenceSubgroup.IsCongruenceSubgroup.Gamma_strictLevel_le`: every congruence subgroup `Γ`
-  contains `Γ(Γ.strictLevel)` inside its normal core.
-* `CongruenceSubgroup.IsCongruenceSubgroup.Gamma_le_iff_strictLevel_dvd`: a congruence subgroup
-  `Γ` contains `Γ(N)` exactly when `Γ.strictLevel ∣ N`.
-* `CongruenceSubgroup.isCongruenceSubgroup_iff_strictLevel_ne_zero_and_Gamma_le`,
-  `CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_le_of_dvd`,
-  `CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_strictLevel_le`: **Wohlfahrt's theorem in
-  strict form**.
+* {forward}`CongruenceSubgroup.Gamma_le_normalClosure_T_pow_sup_Gamma`,
+  {forward}`CongruenceSubgroup.normalClosure_T_pow_sup_Gamma_eq`,
+  {forward}`CongruenceSubgroup.Gamma_eq_normalClosure_T_pow_sup_Gamma`: the normal closure of $`T^N`
+  together with $`\Gamma(\nu)` ($`\nu \ne 0`) generates $`\Gamma(\gcd N \nu)`, and equals
+  $`\Gamma(N)` when $`N \mid \nu`.
+* {forward}`CongruenceSubgroup.Gamma_le_of_normal_of_T_pow_mem`: a normal subgroup containing $`T^N`
+  and $`\Gamma(\nu)` ($`\nu \ne 0`) contains $`\Gamma(N)`.
+* {forward}`CongruenceSubgroup.IsCongruenceSubgroup.Gamma_strictLevel_le_normalCore`,
+  {forward}`CongruenceSubgroup.IsCongruenceSubgroup.Gamma_strictLevel_le`: every congruence subgroup
+  $`\Gamma` contains $`\Gamma(\operatorname{strictLevel}(\Gamma))` inside its normal core.
+* {forward}`CongruenceSubgroup.IsCongruenceSubgroup.Gamma_le_iff_strictLevel_dvd`: a congruence
+  subgroup $`\Gamma` contains $`\Gamma(N)` exactly when
+  $`\operatorname{strictLevel}(\Gamma) \mid N`.
+* {forward}`CongruenceSubgroup.isCongruenceSubgroup_iff_strictLevel_ne_zero_and_Gamma_le`,
+  {forward}`CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_le_of_dvd`,
+  {forward}`CongruenceSubgroup.isCongruenceSubgroup_iff_Gamma_strictLevel_le`: *Wohlfahrt's theorem
+  in strict form*.
 
 ## References
 
-* K. Wohlfahrt, *An extension of F. Klein's level concept*, Illinois J. Math. 8 (1964), 529–535,
+* K. Wohlfahrt, _An extension of F. Klein's level concept_, Illinois J. Math. 8 (1964), 529–535,
   Theorem 2.
-* I. Kiming, M. Schütt and H. A. Verrill, *Lifts of projective congruence groups*,
+* I. Kiming, M. Schütt and H. A. Verrill, _Lifts of projective congruence groups_,
   J. London Math. Soc. 83 (2011), 96–120, §3, Lemma 7, Proposition 3 and Remark 8.
 -/
 
@@ -61,9 +69,10 @@ open scoped MatrixGroups
 
 namespace CongruenceSubgroup
 
-/-! ### Elementary shears in the normal closure of `T ^ N` -/
+/-! ### Elementary shears in the normal closure of $`T^N` -/
 
-/-- The lower-unitriangular shear `!![1, 0; m, 1] = S T⁻ᵐ S⁻¹` in `SL(2, ℤ)`. -/
+/-- The lower-unitriangular shear $`\begin{pmatrix} 1 & 0 \\ m & 1 \end{pmatrix} = S T^{-m} S^{-1}`
+in $`\operatorname{SL}(2, \mathbb{Z})`. -/
 private def lowerShear (m : ℤ) : SL(2, ℤ) :=
   ModularGroup.S * ModularGroup.T ^ (-m) * ModularGroup.S⁻¹
 
@@ -71,8 +80,10 @@ private lemma coe_lowerShear (m : ℤ) :
     (lowerShear m : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; m, 1] := by
   simpa [lowerShear, ModularGroup.coe_S] using ModularGroup.S.coe_conj_T_zpow (-m)
 
-/-- The conjugate `!![1 + m, -m; m, 1 - m] = !![1, 0; 1, 1] T⁻ᵐ !![1, 0; 1, 1]⁻¹` in
-`SL(2, ℤ)`, realizing any diagonal residue `1 + m` congruent to `1` modulo `N`. -/
+/-- The conjugate
+$`\begin{pmatrix} 1 + m & -m \\ m & 1 - m \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} T^{-m} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}^{-1}`
+in $`\operatorname{SL}(2, \mathbb{Z})`, realizing any diagonal residue $`1 + m` congruent to $`1`
+modulo $`N`. -/
 private def diagShear (m : ℤ) : SL(2, ℤ) :=
   lowerShear 1 * ModularGroup.T ^ (-m) * (lowerShear 1)⁻¹
 
@@ -87,9 +98,9 @@ private lemma conj_T_zpow_mem_normalClosure {N : ℕ} {m : ℤ} (hm : (N : ℤ) 
   Subgroup.strictLevel_dvd_iff_zpow.mp
     (by simpa [Subgroup.strictLevel_normalClosure_T_pow] using hm) σ
 
-/-- Multiplying `A ∈ Γ(N)` with `IsCoprime (A 0 0) ν` on the right by a power of `T ^ N` and on
-the left by a conjugate of `T ^ N` clears both off-diagonal entries modulo `ν` without changing
-`A 0 0`. -/
+/-- Multiplying $`A \in \Gamma(N)` with {lean}`IsCoprime (A 0 0) ν` on the right by a power of
+$`T^N` and on the left by a conjugate of $`T^N` clears both off-diagonal entries modulo {lean}`ν`
+without changing {lean}`A 0 0`. -/
 private lemma exists_mul_mem_normalClosure_offDiag_zero {N ν : ℕ} {A : SL(2, ℤ)}
     (hA : A ∈ Gamma N) (hcop : IsCoprime (A 0 0) (ν : ℤ)) :
     ∃ x₁ ∈ Subgroup.normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ)),
@@ -127,9 +138,9 @@ private lemma exists_mul_mem_normalClosure_offDiag_zero {N ν : ℕ} {A : SL(2, 
     rw [mul_assoc, hentry, hA₁00, ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact ⟨(N : ℤ) * c' * v, by linear_combination hc' - (N : ℤ) * c' * huv⟩
 
-/-- Two matrices of `SL(2, ℤ)` that are diagonal modulo `ν` with equal `(0, 0)` entry modulo `ν`
-have equal `(1, 1)` entry modulo `ν` as well (both are inverses of `(0, 0)`), so their ratio lies
-in `Γ(ν)`. -/
+/-- Two matrices of $`\operatorname{SL}(2, \mathbb{Z})` that are diagonal modulo {lean}`ν` with
+equal $`(0, 0)` entry modulo {lean}`ν` have equal $`(1, 1)` entry modulo {lean}`ν` as well (both are
+inverses of $`(0, 0)`), so their ratio lies in $`\Gamma(\nu)`. -/
 private lemma inv_mul_mem_Gamma_of_offDiag_zero {ν : ℕ} {A B : SL(2, ℤ)}
     (h00 : ((A 0 0 : ℤ) : ZMod ν) = ((B 0 0 : ℤ) : ZMod ν))
     (hA01 : ((A 0 1 : ℤ) : ZMod ν) = 0) (hA10 : ((A 1 0 : ℤ) : ZMod ν) = 0)
@@ -146,10 +157,11 @@ private lemma inv_mul_mem_Gamma_of_offDiag_zero {ν : ℕ} {A B : SL(2, ℤ)}
     fin_cases i <;> fin_cases j <;> simp [h00, hA01, hA10, hB01, hB10, h11]
   rw [Gamma_mem', map_mul, map_inv, hmap, inv_mul_cancel]
 
-/-! ### Normal generation modulo `Γ(ν)` and the strict Wohlfahrt theorem -/
+/-! ### Normal generation modulo $`\Gamma(\nu)` and the strict Wohlfahrt theorem -/
 
-/-- **Kiming–Schütt–Verrill matrix reduction**: for every `N` and every nonzero `ν`, `Γ(N)` is
-contained in the join of `Subgroup.normalClosure {T ^ N}` and `Γ(ν)`. -/
+/-- *Kiming–Schütt–Verrill matrix reduction*: for every {lean}`N` and every nonzero {lean}`ν`,
+$`\Gamma(N)` is contained in the join of
+{lean}`Subgroup.normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ))` and $`\Gamma(\nu)`. -/
 theorem Gamma_le_normalClosure_T_pow_sup_Gamma (N ν : ℕ) [NeZero ν] :
     Gamma N ≤ Subgroup.normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ)) ⊔ Gamma ν := by
   intro g hg
@@ -199,7 +211,8 @@ theorem Gamma_le_normalClosure_T_pow_sup_Gamma (N ν : ℕ) [NeZero ν] :
   exact mul_mem (mul_mem (mul_mem (inv_mem (Subgroup.mem_sup_left hx₁)) hg'sup)
     (inv_mem (Subgroup.mem_sup_left hx₂))) (inv_mem (Subgroup.mem_sup_left hsK))
 
-/-- The normal closure of `T ^ N` together with `Γ(ν)` (`ν ≠ 0`) generates `Γ(gcd N ν)`. -/
+/-- The normal closure of $`T^N` together with $`\Gamma(\nu)` ($`\nu \ne 0`) generates
+{lean}`Γ(gcd N ν)`. -/
 theorem normalClosure_T_pow_sup_Gamma_eq (N ν : ℕ) [NeZero ν] :
     Subgroup.normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ)) ⊔ Gamma ν =
       Gamma (Nat.gcd N ν) := by
@@ -210,21 +223,22 @@ theorem normalClosure_T_pow_sup_Gamma_eq (N ν : ℕ) [NeZero ν] :
   · rw [Gamma_gcd_eq_sup]
     exact sup_le (Gamma_le_normalClosure_T_pow_sup_Gamma N ν) le_sup_right
 
-/-- When `N ∣ ν` and `ν ≠ 0`, `Γ(N)` is generated as a subgroup by the normal closure of `T ^ N`
-together with `Γ(ν)`. -/
+/-- When $`N \mid \nu` and $`\nu \ne 0`, $`\Gamma(N)` is generated as a subgroup by the normal
+closure of $`T^N` together with $`\Gamma(\nu)`. -/
 theorem Gamma_eq_normalClosure_T_pow_sup_Gamma {N ν : ℕ} [NeZero ν] (hdvd : N ∣ ν) :
     Gamma N = Subgroup.normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ)) ⊔ Gamma ν := by
   rw [normalClosure_T_pow_sup_Gamma_eq, Nat.gcd_eq_left hdvd]
 
-/-- Any normal subgroup of `SL(2, ℤ)` containing `T ^ N` and `Γ(ν)` (`ν ≠ 0`) contains `Γ(N)`. -/
+/-- Any normal subgroup of $`\operatorname{SL}(2, \mathbb{Z})` containing $`T^N` and $`\Gamma(\nu)`
+($`\nu \ne 0`) contains $`\Gamma(N)`. -/
 theorem Gamma_le_of_normal_of_T_pow_mem {H : Subgroup SL(2, ℤ)} [H.Normal] {N ν : ℕ}
     [NeZero ν] (hT : ModularGroup.T ^ N ∈ H) (hν : Gamma ν ≤ H) :
     Gamma N ≤ H :=
   (Gamma_le_normalClosure_T_pow_sup_Gamma N ν).trans
     (sup_le (Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hT)) hν)
 
-/-- **Strict Wohlfahrt theorem, normal-core form**: if `Γ ≤ SL(2, ℤ)` is a congruence subgroup,
-its normal core contains `Γ(Γ.strictLevel)`. -/
+/-- *Strict Wohlfahrt theorem, normal-core form*: if $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`
+is a congruence subgroup, its normal core contains {lean}`Γ(Γ.strictLevel)`. -/
 theorem IsCongruenceSubgroup.Gamma_strictLevel_le_normalCore {Γ : Subgroup SL(2, ℤ)}
     (h : IsCongruenceSubgroup Γ) : Gamma Γ.strictLevel ≤ Γ.normalCore := by
   obtain ⟨ν, hν, hle⟩ := h
@@ -234,37 +248,39 @@ theorem IsCongruenceSubgroup.Gamma_strictLevel_le_normalCore {Γ : Subgroup SL(2
     (Subgroup.strictLevel_dvd_iff_T_pow_mem_normalCore.mp dvd_rfl)
     (Subgroup.normal_le_normalCore.mpr hle)
 
-/-- **Strict Wohlfahrt theorem, forward direction**: every congruence subgroup `Γ ≤ SL(2, ℤ)`
-contains `Γ(Γ.strictLevel)`. -/
+/-- *Strict Wohlfahrt theorem, forward direction*: every congruence subgroup
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` contains {lean}`Γ(Γ.strictLevel)`. -/
 theorem IsCongruenceSubgroup.Gamma_strictLevel_le {Γ : Subgroup SL(2, ℤ)}
     (h : IsCongruenceSubgroup Γ) : Gamma Γ.strictLevel ≤ Γ :=
   h.Gamma_strictLevel_le_normalCore.trans Γ.normalCore_le
 
-/-- A congruence subgroup `Γ ≤ SL(2, ℤ)` contains `Γ(N)` exactly when its strict level divides
-`N`: the levels of the principal congruence subgroups inside `Γ` are the multiples of
-`Γ.strictLevel`. -/
+/-- A congruence subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` contains $`\Gamma(N)`
+exactly when its strict level divides {lean}`N`: the levels of the principal congruence subgroups
+inside {lean}`Γ` are the multiples of {lean}`Γ.strictLevel`. -/
 theorem IsCongruenceSubgroup.Gamma_le_iff_strictLevel_dvd {Γ : Subgroup SL(2, ℤ)}
     (h : IsCongruenceSubgroup Γ) {N : ℕ} : Gamma N ≤ Γ ↔ Γ.strictLevel ∣ N :=
   ⟨strictLevel_dvd_of_Gamma_le,
     fun hdvd ↦ (Gamma_le_Gamma_of_dvd hdvd).trans h.Gamma_strictLevel_le⟩
 
-/-- **Wohlfahrt's theorem in strict form, unconditional**: an arbitrary subgroup `Γ ≤ SL(2, ℤ)` is
-a congruence subgroup if and only if its strict level is nonzero and `Γ(Γ.strictLevel) ≤ Γ`. -/
+/-- *Wohlfahrt's theorem in strict form, unconditional*: an arbitrary subgroup
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is a congruence subgroup if and only if its strict
+level is nonzero and {lean}`Γ(Γ.strictLevel) ≤ Γ`. -/
 theorem isCongruenceSubgroup_iff_strictLevel_ne_zero_and_Gamma_le {Γ : Subgroup SL(2, ℤ)} :
     IsCongruenceSubgroup Γ ↔ Γ.strictLevel ≠ 0 ∧ Gamma Γ.strictLevel ≤ Γ :=
   ⟨fun h ↦ ⟨h.strictLevel_ne_zero, h.Gamma_strictLevel_le⟩,
     fun ⟨hne, hle⟩ ↦ ⟨Γ.strictLevel, hne, hle⟩⟩
 
-/-- For any nonzero multiple `N` of `Γ.strictLevel`, `Γ` is a congruence subgroup if and only if
-it contains `Γ(N)`. -/
+/-- For any nonzero multiple {lean}`N` of {lean}`Γ.strictLevel`, {lean}`Γ` is a congruence subgroup
+if and only if it contains $`\Gamma(N)`. -/
 theorem isCongruenceSubgroup_iff_Gamma_le_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : ℕ} [NeZero N]
     (hdvd : Γ.strictLevel ∣ N) :
     IsCongruenceSubgroup Γ ↔ Gamma N ≤ Γ :=
   ⟨fun h ↦ h.Gamma_le_iff_strictLevel_dvd.mpr hdvd, fun h ↦ ⟨N, NeZero.ne N, h⟩⟩
 
-/-- **Wohlfahrt's theorem in strict form**: a subgroup `Γ ≤ SL(2, ℤ)` of nonzero strict level (in
-particular any subgroup of finite index, via `Subgroup.instNeZeroStrictLevel`) is a congruence
-subgroup if and only if it contains `Γ(Γ.strictLevel)`. -/
+/-- *Wohlfahrt's theorem in strict form*: a subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`
+of nonzero strict level (in particular any subgroup of finite index, via
+{name}`Subgroup.instNeZeroStrictLevel`) is a congruence subgroup if and only if it contains
+{lean}`Γ(Γ.strictLevel)`. -/
 theorem isCongruenceSubgroup_iff_Gamma_strictLevel_le (Γ : Subgroup SL(2, ℤ))
     [NeZero Γ.strictLevel] :
     IsCongruenceSubgroup Γ ↔ Gamma Γ.strictLevel ≤ Γ :=

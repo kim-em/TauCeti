@@ -7,32 +7,35 @@ module
 
 public import TauCeti.NumberTheory.LocalField.ProP.Marked.Basic
 
+set_option doc.verso true
+
 /-!
-# The marked pro-`p` Galois group of `ℚ_p(μ_p)`
+# The marked pro-$`p` Galois group of $`\mathbb{Q}_p(\mu_p)`
 
-For an odd prime `p`, the maximal pro-`p` Galois group of `ℚ_p(μ_p)` has the presentation
+For an odd prime $`p`, the maximal pro-$`p` Galois group of $`\mathbb{Q}_p(\mu_p)` has the
+presentation
 
-`⟨x₁, …, x_{p+1} ∣ x₁^p (x₁, x₂) (x₃, x₄) ⋯ (x_p, x_{p+1})⟩`.
+$`\langle x_1, \ldots, x_{p+1} \mid x_1^p (x_1, x_2) (x_3, x_4) \cdots (x_p, x_{p+1})\rangle`.
 
 The marked isomorphism records the cyclotomic orientation: its value on the second generator
-is `(1 - p)⁻¹`, and its values on all other generators are `1`. The commutator convention is
-`(x, y) = x⁻¹ y⁻¹ x y`, and the quotient uses the closed normal closure of the relator.
+is $`(1 - p)^{-1}`, and its values on all other generators are $`1`. The commutator convention is
+$`(x, y) = x^{-1} y^{-1} x y`, and the quotient uses the closed normal closure of the relator.
 
 The statement applies to any compatible local-field model of the cyclotomic extension in
-`Type 0`, the universe supported by the marked classification theorem used here.
-Its arithmetic inputs are `TauCeti.finrank_cyclotomic_prime_pow_ratPadic` and
-`TauCeti.localRootOfUnityOrder_cyclotomic_prime_pow_ratPadic`: the field degree is `p - 1`
-and the root-of-unity order is exactly `p`. The generator rank `p + 1` is also computed
-independently in `TauCeti.topologicalGeneratorRankNat_cyclotomic_prime_ratPadic`.
-The marked presentation specializes `TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two`,
+{lean}`Type 0`, the universe supported by the marked classification theorem used here.
+Its arithmetic inputs are {name}`TauCeti.finrank_cyclotomic_prime_pow_ratPadic` and
+{name}`TauCeti.localRootOfUnityOrder_cyclotomic_prime_pow_ratPadic`: the field degree is $`p - 1`
+and the root-of-unity order is exactly $`p`. The generator rank $`p + 1` is also computed
+independently in {name}`TauCeti.topologicalGeneratorRankNat_cyclotomic_prime_ratPadic`.
+The marked presentation specializes {name}`TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two`,
 so the orientation is the descended cyclotomic character, not a separately chosen character
 of the abstract presentation.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Theorem 7.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.5.12).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.5.12).
 -/
 
 public section
@@ -43,9 +46,9 @@ variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Algebra ℚ_[p] K]
   [ValuativeExtension ℚ_[p] K] [IsCyclotomicExtension {p} ℚ_[p] K]
 
-/-- For an odd prime `p`, `G_{ℚ_p(μ_p)}(p)` has the single-relator presentation
-`x₁^p (x₁, x₂) ⋯ (x_p, x_{p+1})` on `p + 1` generators. Under the marked isomorphism, the
-cyclotomic orientation takes the value `(1 - p)⁻¹` on the second generator and is trivial
+/-- For an odd prime {lean}`p`, $`G_{\mathbb{Q}_p(\mu_p)}(p)` has the single-relator presentation
+$`x_1^p (x_1, x_2) \cdots (x_p, x_{p+1})` on $`p + 1` generators. Under the marked isomorphism, the
+cyclotomic orientation takes the value $`(1 - p)^{-1}` on the second generator and is trivial
 on every other generator. -/
 theorem absoluteGaloisGroupProP_cyclotomic_prime_ratPadic_marked (hp : p ≠ 2) :
     ∃ e : absoluteGaloisGroupProP p K ≃ₜ*

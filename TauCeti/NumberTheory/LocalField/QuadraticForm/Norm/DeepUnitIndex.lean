@@ -10,36 +10,43 @@ public import TauCeti.NumberTheory.LocalField.UnitSquareClasses
 
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.DirectIndex
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit norms of a defect-one radicand and the deep units modulo squares
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0`, put `e = v_K(2)`, and let `q` be the
-cardinality of the residue field. The subgroup `U(K, 2e) · (𝒪[K]ˣ)²` has index `q^e` in `𝒪[K]ˣ`
-(`TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`). Here `𝒪[K]ˣ` is `U(K, 0)`, and
-`U(K, 2e) · (𝒪[K]ˣ)²` is `(U(K, 2e) · (Kˣ)²) ∩ U(K, 0)`, because a unit that is a square in `K` is
-the square of a unit.
+Let $`K` be a nonarchimedean local field with $`2 \ne 0`, put $`e = v_K(2)`, and let $`q` be the
+cardinality of the residue field. The subgroup $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` has index
+$`q^e` in $`\mathcal{O}[K]^x`
+({name}`TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`). Here $`\mathcal{O}[K]^x`
+is $`U(K, 0)`, and $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` is
+$`(U(K, 2e) \cdot (K^x)^2) \cap U(K, 0)`, because a unit that is a square in $`K` is the square of a
+unit.
 
-For a unit radicand `a` of defect exponent `d = 1`, the deep units `U(K, 2e - d + 1) = U(K, 2e)`
-are norms from `K(√a)`, and so is every square. The unit norms have index two in `𝒪[K]ˣ`. So the
-containment `U(K, 2e) · (𝒪[K]ˣ)² ⊆ N(K(√a)ˣ) ∩ 𝒪[K]ˣ` is an equality exactly when `q^e = 2`, as
-over `ℚ₂`, and is strict as soon as `q^e > 2`. In the strict case the containment half of the
-norm-filtration calculation does not by itself determine the unit norms, and the defect
-computation has to close the difference. For `K = ℚ₂(√2)` the index of
-`U(K, 4) · (𝒪[K]ˣ)²` is `4` (`TauCeti.DyadicSqrtTwo.relIndex_unitFiltration_four_sup_square`).
+For a unit radicand $`a` of defect exponent $`d = 1`, the deep units $`U(K, 2e - d + 1) = U(K, 2e)`
+are norms from $`K(\sqrt{a})`, and so is every square. The unit norms have index two in
+$`\mathcal{O}[K]^x`. So the containment
+$`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2 \subseteq N(K(\sqrt{a})^x) \cap \mathcal{O}[K]^x` is an
+equality exactly when $`q^e = 2`, as over $`\mathbb{Q}_2`, and is strict as soon as $`q^e > 2`. In
+the strict case the containment half of the norm-filtration calculation does not by itself determine
+the unit norms, and the defect computation has to close the difference. For
+$`K = \mathbb{Q}_2(\sqrt{2})` the index of $`U(K, 4) \cdot (\mathcal{O}[K]^x)^2` is $`4`
+({name (scope := "TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.DeepUnitIndex")}`TauCeti.DyadicSqrtTwo.relIndex_unitFiltration_four_sup_square`).
 
 ## Main results
 
-* `TauCeti.unitFiltration_sup_square_le_quadraticNormSubgroup`: for a unit radicand of defect
-  exponent one, `U(K, 2e) · (Kˣ)²` consists of norms.
-* `TauCeti.unitFiltration_sup_square_inf_eq_quadraticNormSubgroup_inf_iff`: the unit norms equal
-  `U(K, 2e) · (𝒪[K]ˣ)²` exactly when `q^e = 2`.
-* `TauCeti.unitFiltration_sup_square_inf_lt_quadraticNormSubgroup_inf_iff`: the unit norms
-  strictly contain `U(K, 2e) · (𝒪[K]ˣ)²` exactly when `q^e > 2`.
+* {forward}`TauCeti.unitFiltration_sup_square_le_quadraticNormSubgroup`: for a unit radicand of
+  defect exponent one, $`U(K, 2e) \cdot (K^x)^2` consists of norms.
+* {forward}`TauCeti.unitFiltration_sup_square_inf_eq_quadraticNormSubgroup_inf_iff`: the unit norms
+  equal $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` exactly when $`q^e = 2`.
+* {forward}`TauCeti.unitFiltration_sup_square_inf_lt_quadraticNormSubgroup_inf_iff`: the unit norms
+  strictly contain $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` exactly when $`q^e > 2`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -51,9 +58,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **`U(K, 2e) · (Kˣ)²` consists of norms from `K(√a)`** for a unit `a` of defect exponent `1`,
-where `e = v_K(2)`: every element of `U(K, 2e) = U(K, 2e - 1 + 1)` is a norm, and so is every
-square. -/
+/-- *$`U(K, 2e) \cdot (K^x)^2` consists of norms from $`K(\sqrt{a})`* for a unit {lean}`a` of defect
+exponent $`1`, where $`e = v_K(2)`: every element of $`U(K, 2e) = U(K, 2e - 1 + 1)` is a norm, and
+so is every square. -/
 theorem unitFiltration_sup_square_le_quadraticNormSubgroup (h2 : (2 : K) ≠ 0) {a : Kˣ}
     (ha : valuation K (a : K) = 1) (hd : defectExponent a = 1) :
     unitFiltration K (2 * dyadicLevel K h2) ⊔ Subgroup.square Kˣ ≤
@@ -64,10 +71,10 @@ theorem unitFiltration_sup_square_le_quadraticNormSubgroup (h2 : (2 : K) ≠ 0) 
   rw [Nat.sub_add_cancel (show 1 ≤ 2 * dyadicLevel K h2 by omega)] at hle
   exact sup_le hle (square_le_quadraticNormSubgroup (a : K))
 
-/-- **The unit norms of a defect-one radicand equal `U(K, 2e) · (𝒪[K]ˣ)²` exactly when
-`q ^ e = 2`.** Here `a` is a unit of defect exponent `1`, `e = v_K(2)` and `q` is the cardinality
-of the residue field. The unit norms have index two in `𝒪[K]ˣ`, while `U(K, 2e) · (𝒪[K]ˣ)²` has
-index `q ^ e` and is contained in them. -/
+/-- *The unit norms of a defect-one radicand equal $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` exactly
+when $`q^e = 2`.* Here {lean}`a` is a unit of defect exponent $`1`, $`e = v_K(2)` and $`q` is the
+cardinality of the residue field. The unit norms have index two in $`\mathcal{O}[K]^x`, while
+$`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` has index $`q^e` and is contained in them. -/
 theorem unitFiltration_sup_square_inf_eq_quadraticNormSubgroup_inf_iff (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : valuation K (a : K) = 1) (hd : defectExponent a = 1) :
     (unitFiltration K (2 * dyadicLevel K h2) ⊔ Subgroup.square Kˣ) ⊓ unitFiltration K 0 =
@@ -89,10 +96,10 @@ theorem unitFiltration_sup_square_inf_eq_quadraticNormSubgroup_inf_iff (h2 : (2 
     rw [Subgroup.inf_relIndex_right, Subgroup.inf_relIndex_right, hN, hT, hq2] at h
     exact le_antisymm hsub (Subgroup.relIndex_eq_one.mp (by omega))
 
-/-- **The unit norms of a defect-one radicand strictly contain `U(K, 2e) · (𝒪[K]ˣ)²` exactly when
-`q ^ e > 2`.** Here `a` is a unit of defect exponent `1`, `e = v_K(2)` and `q` is the cardinality
-of the residue field. Since `e ≥ 1` and `q ≥ 2`, this is the failure of the equality case
-`q ^ e = 2`. -/
+/-- *The unit norms of a defect-one radicand strictly contain $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2`
+exactly when $`q^e > 2`.* Here {lean}`a` is a unit of defect exponent $`1`, $`e = v_K(2)` and $`q`
+is the cardinality of the residue field. Since $`e \ge 1` and $`q \ge 2`, this is the failure of the
+equality case $`q^e = 2`. -/
 theorem unitFiltration_sup_square_inf_lt_quadraticNormSubgroup_inf_iff (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : valuation K (a : K) = 1) (hd : defectExponent a = 1) :
     (unitFiltration K (2 * dyadicLevel K h2) ⊔ Subgroup.square Kˣ) ⊓ unitFiltration K 0 <

@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.WittChain
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
 
+set_option doc.verso true
+
 /-!
 # Classification of regular quadratic forms over a local field
 
@@ -25,18 +27,18 @@ least three, this allows a common line to be split off and the classification to
 inductively to the binary criterion. The diagonal-chain API aligns the represented value
 with the leading coefficient; the orthogonal-sum formulas recover the invariants of the tails.
 
-In particular, a class is the sum of `m` hyperbolic planes exactly when it has rank `2m`,
-discriminant `m · [-1]` and local Hasse invariant `(-1, -1)_K^{m(m-1)/2}`.
+In particular, a class is the sum of $`m` hyperbolic planes exactly when it has rank $`2m`,
+discriminant $`m \cdot [-1]` and local Hasse invariant $`(-1, -1)_K^{m(m-1)/2}`.
 
-Since the local Hasse invariant takes only the values `±1`, a rank and a discriminant leave at most
-two classes, with opposite Hasse invariants. Consequently, if `p ≠ p'` share their rank and
-discriminant, then `p ⊥ x ≅ p' ⊥ y` for any classes `x ≠ y` that share their rank and
+Since the local Hasse invariant takes only the values $`\pm1`, a rank and a discriminant leave at
+most two classes, with opposite Hasse invariants. Consequently, if $`p \ne p'` share their rank and
+discriminant, then $`p \bot x \cong p' \bot y` for any classes $`x \ne y` that share their rank and
 discriminant.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.3, Theorem 7.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:20.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.3, Theorem 7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:20.
 -/
 
 public section
@@ -70,7 +72,7 @@ private theorem eq_of_rank_eq_two {x y : RegularFormClass K} (hx : x.rank = 2)
       rw [mk_eq_mk_iff, presentedForm_two, presentedForm_two]
       exact (equivalent_binary_iff_isSquare_and_hilbertSymbol_eq _ _ _ _).mpr ⟨hd, hs⟩
 
-/-- **Local classification in rank at most two.** Equal rank, discriminant and local Hasse
+/-- *Local classification in rank at most two.* Equal rank, discriminant and local Hasse
 invariant determine a regular-form class in dimensions zero, one and two. -/
 private theorem eq_of_rank_le_two {x y : RegularFormClass K}
     (hrank : x.rank = y.rank) (h2 : x.rank ≤ 2) (hd : discr x = discr y)
@@ -121,20 +123,20 @@ private theorem eq_of_rank_eq_aux (n : ℕ) : ∀ x y : RegularFormClass K,
         have hst : localHasse x' = localHasse y' := mul_left_cancel (mul_right_cancel hs)
         rw [hx', hy', ih (m + 2) (by omega) x' y' hx'r hy'r hdt hst]
 
-/-- **Local classification.** Equal rank, plain discriminant, and local Hasse invariant
+/-- *Local classification.* Equal rank, plain discriminant, and local Hasse invariant
 determine the isometry class of a regular quadratic form. -/
 theorem eq_of_discr_eq_of_localHasse_eq {x y : RegularFormClass K}
     (hrank : x.rank = y.rank) (hd : discr x = discr y) (hs : localHasse x = localHasse y) :
     x = y :=
   eq_of_rank_eq_aux x.rank x y rfl hrank.symm hd hs
 
-/-- **The complete local invariant criterion**, including equality of ranks. -/
+/-- *The complete local invariant criterion*, including equality of ranks. -/
 theorem eq_iff_rank_eq_and_discr_eq_and_localHasse_eq {x y : RegularFormClass K} :
     x = y ↔ x.rank = y.rank ∧ discr x = discr y ∧ localHasse x = localHasse y :=
   ⟨fun h => h ▸ ⟨rfl, rfl, rfl⟩,
     fun ⟨hr, hd, hs⟩ => eq_of_discr_eq_of_localHasse_eq hr hd hs⟩
 
-/-- **The complete local invariant criterion with the signed discriminant.** Since the rank is
+/-- *The complete local invariant criterion with the signed discriminant.* Since the rank is
 part of the tuple, the signed discriminant may replace the plain one. -/
 theorem eq_iff_rank_eq_and_signedDiscr_eq_and_localHasse_eq {x y : RegularFormClass K} :
     x = y ↔ x.rank = y.rank ∧ signedDiscr x = signedDiscr y ∧ localHasse x = localHasse y := by
@@ -146,24 +148,24 @@ theorem eq_iff_rank_eq_and_signedDiscr_eq_and_localHasse_eq {x y : RegularFormCl
   exact and_congr_left'
     (Equiv.addLeft ((rank y).choose 2 • squareClass (-1 : Kˣ))).injective.eq_iff.symm
 
-/-- **The local invariants of a hyperbolic space.** A class is the sum of `m` hyperbolic planes
-exactly when it has rank `2m`, discriminant `m · [-1]` and local Hasse invariant
-`(-1, -1)_K^{m(m-1)/2}`. -/
+/-- *The local invariants of a hyperbolic space.* A class is the sum of {lean}`m` hyperbolic planes
+exactly when it has rank $`2m`, discriminant $`m \cdot [-1]` and local Hasse invariant
+$`(-1, -1)_K^{m(m-1)/2}`. -/
 theorem eq_nsmul_hyperbolicClass_iff {x : RegularFormClass K} {m : ℕ} :
     x = m • hyperbolicClass K ↔ x.rank = 2 * m ∧ discr x = m • squareClass (-1 : Kˣ) ∧
       localHasse x = hilbertSymbol (-1 : Kˣ) (-1) ^ m.choose 2 := by
   rw [eq_iff_rank_eq_and_discr_eq_and_localHasse_eq, localHasse_nsmul_hyperbolicClass,
     rank_nsmul, rank_hyperbolicClass, mul_comm m, discr_nsmul, discr_hyperbolicClass]
 
-/-- **At most two classes of each rank and discriminant.** Distinct classes with the same rank
+/-- *At most two classes of each rank and discriminant.* Distinct classes with the same rank
 and plain discriminant have opposite local Hasse invariants. -/
 theorem localHasse_eq_neg_of_ne {x y : RegularFormClass K} (hrank : x.rank = y.rank)
     (hd : discr x = discr y) (hne : x ≠ y) : localHasse x = -localHasse y :=
   Int.units_ne_iff_eq_neg.mp fun hs => hne (eq_of_discr_eq_of_localHasse_eq hrank hd hs)
 
-/-- **Exchanging two pairs of distinct classes.** Let `p ≠ p'` be classes with the same rank and
-plain discriminant, and let `x, y` be classes with the same rank and plain discriminant. Then
-`p + x = p' + y`, that is `p ⊥ x ≅ p' ⊥ y`, exactly when `x ≠ y`. -/
+/-- *Exchanging two pairs of distinct classes.* Let $`p \ne p'` be classes with the same rank and
+plain discriminant, and let $`x, y` be classes with the same rank and plain discriminant. Then
+$`p + x = p' + y`, that is $`p \bot x \cong p' \bot y`, exactly when $`x \ne y`. -/
 theorem add_eq_add_iff_ne {p p' x y : RegularFormClass K} (hpr : p.rank = p'.rank)
     (hpd : discr p = discr p') (hp : p ≠ p') (hxr : x.rank = y.rank) (hxd : discr x = discr y) :
     p + x = p' + y ↔ x ≠ y := by
@@ -185,7 +187,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **Local classification.** Two regular local quadratic forms are isometric exactly when
+/-- *Local classification.* Two regular local quadratic forms are isometric exactly when
 their dimensions, plain discriminants, and local Hasse invariants agree. -/
 theorem equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) {R : QuadraticForm K W} (hR : R.Nondegenerate) :

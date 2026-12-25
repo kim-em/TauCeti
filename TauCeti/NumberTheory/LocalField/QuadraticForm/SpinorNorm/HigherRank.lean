@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 public import TauCeti.NumberTheory.LocalField.SquareClass
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of local spinor norms in dimension at least three
@@ -17,28 +20,27 @@ field of characteristic different from two, every square class occurs as the spi
 product of two reflections. Consequently the spinor norm is surjective on both the special
 orthogonal and orthogonal groups, including when the space is anisotropic.
 
-The key input is `QuadraticForm.exists_mem_unitValueSet_and_mem_of_five_le_finrank_add`:
-`Q` and `a • Q` represent a common nonzero value `b`. Thus `Q` represents both `b` and `b / a`,
-and the product of the corresponding reflections has spinor norm `[b² / a] = [a]`.
-This uses the local isotropy bound in dimension five, without identifying the Clifford algebra
-or choosing an orthogonal basis.
+The key input is {name}`QuadraticForm.exists_mem_unitValueSet_and_mem_of_five_le_finrank_add`: $`Q`
+and $`a \cdot Q` represent a common nonzero value $`b`. Thus $`Q` represents both $`b` and $`b / a`,
+and the product of the corresponding reflections has spinor norm $`[b^2 / a] = [a]`. This uses the
+local isotropy bound in dimension five, without identifying the Clifford algebra or choosing an
+orthogonal basis.
 
 The image of Spin in the special orthogonal group is the spinor-norm kernel. Its index is
 therefore the number of square classes: four away from residue characteristic two, and eight
-over `ℚ_[2]`. These indices measure the failure of the Spin projection to be surjective on
+over {lean}`ℚ_[2]`. These indices measure the failure of the Spin projection to be surjective on
 local points.
 
 The surjectivity theorems are
-`TauCeti.QuadraticMap.spinorNorm_surjective_of_three_le_finrank` and
-`TauCeti.QuadraticMap.orthogonalSpinorNorm_surjective_of_three_le_finrank`.
-After `open TauCeti`, use `Q.spinorNorm_surjective_of_three_le_finrank hQ hV` and
-`Q.orthogonalSpinorNorm_surjective_of_three_le_finrank hQ hV` for a form `Q`, its
-nondegeneracy proof `hQ`, and a dimension bound `hV : 3 ≤ Module.finrank K V`.
+{forward}`TauCeti.QuadraticMap.spinorNorm_surjective_of_three_le_finrank` and
+{forward}`TauCeti.QuadraticMap.orthogonalSpinorNorm_surjective_of_three_le_finrank`.
+After {lit}`open TauCeti`, both can be used in dot notation on a form $`Q`, applied to its
+nondegeneracy proof $`hQ` and a dimension bound $`hV : 3 \le \operatorname{finrank}_K(V)`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55, especially 55:6.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.2, Theorem 6, for the local isotropy bound.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55, especially 55:6.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.2, Theorem 6, for the local isotropy bound.
 -/
 
 public section
@@ -107,7 +109,7 @@ theorem orthogonalSpinorNorm_surjective_of_three_le_finrank (Q : QuadraticForm K
     (spinorNorm_surjective_of_three_le_finrank Q hQ hV)
 
 /-- In dimension at least three, the index of the Spin image in the local special orthogonal
-group is the number of square classes, `4 · #𝓀[K] ^ v_K(2)`. -/
+group is the number of square classes, $`4 \cdot \#\mathcal{k}[K]^{v_K(2)}`. -/
 theorem index_range_spinToSpecialOrthogonal_of_three_le_finrank (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : 3 ≤ Module.finrank K V) :
     (spinToSpecialOrthogonal Q).range.index =
@@ -133,7 +135,7 @@ section PadicTwo
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ_[2] V] [FiniteDimensional ℚ_[2] V]
 
-/-- Over `ℚ_[2]`, the Spin image in a regular special orthogonal group of dimension at least
+/-- Over {lean}`ℚ_[2]`, the Spin image in a regular special orthogonal group of dimension at least
 three has index eight. -/
 theorem index_range_spinToSpecialOrthogonal_eq_eight_of_three_le_finrank
     (Q : QuadraticForm ℚ_[2] V) (hQ : Q.Nondegenerate) (hV : 3 ≤ Module.finrank ℚ_[2] V) :

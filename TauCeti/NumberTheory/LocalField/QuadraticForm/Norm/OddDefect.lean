@@ -7,18 +7,20 @@ module
 
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Valuation
 
+set_option doc.verso true
+
 /-!
 # Norm valuations from a radicand of odd quadratic defect
 
-An optimal square approximation to a nonsquare `a` gives a norm from `K(√a)` whose valuation is
-the defect exponent of `a`: if `a - ξ² = x`, then `ξ² - a = -x` is the norm of `ξ + √a`.
-If the defect exponent is odd, multiplying this norm by a square gives valuation one; its
-integer powers then give norms of every integer valuation. This identifies the valuation part
-of the norm group in the ramified unit case of the local Hilbert symbol.
+An optimal square approximation to a nonsquare $`a` gives a norm from $`K(\sqrt{a})` whose valuation
+is the defect exponent of $`a`: if $`a - \xi^2 = x`, then $`\xi^2 - a = -x` is the norm of
+$`\xi + \sqrt{a}`. If the defect exponent is odd, multiplying this norm by a square gives valuation
+one; its integer powers then give norms of every integer valuation. This identifies the valuation
+part of the norm group in the ramified unit case of the local Hilbert symbol.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section

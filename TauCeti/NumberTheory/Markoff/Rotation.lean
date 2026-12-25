@@ -11,19 +11,24 @@ public import TauCeti.NumberTheory.Markoff.Hurwitz
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotations on Markoff–Hurwitz conic sections
 
 Swapping two coordinates and then applying a Markoff–Hurwitz Vieta move gives
-`markoffHurwitzRotation`, fixing the third coordinate. We restrict it to
-`markoffHurwitzConic` and compute its iterates using powers of
-`markoffHurwitzRotationMatrix`, whose characteristic polynomial is quadratic. The rotation
-matrix `!![0, 1; -1, a]` has determinant one and trace `a`, and if `μ` is a root of
-`X² - a X + 1` then `(1, μ)` is an eigenvector with eigenvalue `μ`. Periodicity of a triple
-under a rotation is periodicity of its two moving coordinates under the matrix action.
+{forward (full := TauCeti.markoffHurwitzRotation)}`markoffHurwitzRotation`, fixing the third
+coordinate. We restrict it to {forward (full := TauCeti.markoffHurwitzConic)}`markoffHurwitzConic`
+and compute its iterates using powers of
+{forward (full := TauCeti.markoffHurwitzRotationMatrix)}`markoffHurwitzRotationMatrix`, whose
+characteristic polynomial is quadratic. The rotation matrix {forward_lean}`!![0, 1; -1, a]` has
+determinant one and trace $`a`, and if $`\mu` is a root of $`X^2 - a X + 1` then $`(1, \mu)` is an
+eigenvector with eigenvalue $`\mu`. Periodicity of a triple under a rotation is periodicity of its
+two moving coordinates under the matrix action.
 
-See Bourgain, Gamburd and Sarnak, *Markoff Surfaces and Strong Approximation: 1*,
+See Bourgain, Gamburd and Sarnak, _Markoff Surfaces and Strong Approximation: 1_,
 arXiv:1607.01530, §2.
 -/
 
@@ -36,7 +41,7 @@ open scoped Matrix
 variable {R : Type*}
 
 /-- The matrix of a Markoff–Hurwitz rotation on the two unfixed coordinates, in cyclic order.
-The parameter `a` is the coefficient times the fixed coordinate. -/
+The parameter {lean}`a` is the coefficient times the fixed coordinate. -/
 def markoffHurwitzRotationMatrix [Zero R] [One R] [Neg R] (a : R) : Matrix (Fin 2) (Fin 2) R :=
   !![0, 1; -1, a]
 
@@ -48,8 +53,8 @@ def markoffHurwitzRotationMatrix [Zero R] [One R] [Neg R] (a : R) : Matrix (Fin 
 
 variable [CommRing R]
 
-/-- Rotate around coordinate `i` by swapping the other coordinates, then mutating `i + 2`
-with coefficient `c`. -/
+/-- Rotate around coordinate {lean}`i` by swapping the other coordinates, then mutating $`i + 2`
+with coefficient {lean}`c`. -/
 def markoffHurwitzRotation (c : R) (i : Fin 3) : Equiv.Perm (Fin 3 → R) :=
   markoffHurwitzMovePerm c (i + 2) *
     Equiv.piCongrLeft' (fun _ ↦ R) (Equiv.swap (i + 1) (i + 2))
@@ -61,7 +66,7 @@ def markoffHurwitzRotation (c : R) (i : Fin 3) : Equiv.Perm (Fin 3 → R) :=
   fin_cases i <;>
     simp (disch := decide) [Equiv.piCongrLeft'_apply, Equiv.swap_apply_of_ne_of_ne]
 
-/-- The rotation moves coordinate `i + 2` to coordinate `i + 1`. -/
+/-- The rotation moves coordinate $`i + 2` to coordinate $`i + 1`. -/
 @[simp] theorem markoffHurwitzRotation_apply_add_one (c : R) (i : Fin 3) (x : Fin 3 → R) :
     markoffHurwitzRotation c i x (i + 1) = x (i + 2) := by
   rw [markoffHurwitzRotation, Equiv.Perm.mul_apply, markoffHurwitzMovePerm_apply]
@@ -115,15 +120,15 @@ and the new next coordinate, minus the original next coordinate. -/
   simpa only [markoffHurwitzRotation_zero] using
     (markoffHurwitzRotation c i).apply_eq_iff_eq (x := x) (y := 0)
 
-/-- A rotation with coefficient `c` belongs to the corresponding Markoff–Hurwitz group. -/
+/-- A rotation with coefficient {lean}`c` belongs to the corresponding Markoff–Hurwitz group. -/
 theorem markoffHurwitzRotation_mem_markoffHurwitzGroup (c : R) (i : Fin 3) :
     markoffHurwitzRotation c i ∈ markoffHurwitzGroup 3 c := by
   exact mul_mem (markoffHurwitzMovePerm_mem_markoffHurwitzGroup c _)
     (markoffHurwitzNarrowGroup_le_markoffHurwitzGroup 3 c
       (piCongrLeft'_mem_markoffHurwitzNarrowGroup R _))
 
-/-- The section of the nonzero Markoff–Hurwitz surface of coefficient `c` and level `k`
-with `x i = a`. -/
+/-- The section of the nonzero Markoff–Hurwitz surface of coefficient {lean}`c` and level {lean}`k`
+with $`x_i = a`. -/
 def markoffHurwitzConic (c k : R) (i : Fin 3) (a : R) : Set (Fin 3 → R) :=
   {x | x ∈ markoffHurwitzSet 3 c k ∧ x ≠ 0 ∧ x i = a}
 
@@ -142,7 +147,8 @@ theorem mem_markoffHurwitzConic_iff_of_apply_eq
     ← Equiv.sum_comp (Equiv.addLeft i), ← Equiv.prod_comp (Equiv.addLeft i)]
   simp [Fin.sum_univ_three, Fin.prod_univ_three, hx, mul_assoc]
 
-/-- The rotation about `i` preserves the nonzero conic at every value of coordinate `i`. -/
+/-- The rotation about {lean}`i` preserves the nonzero conic at every value of coordinate {lean}`i`.
+-/
 @[simp↓] theorem markoffHurwitzRotation_mem_markoffHurwitzConic_iff (c k : R) (i : Fin 3) (a : R)
     (x : Fin 3 → R) :
     markoffHurwitzRotation c i x ∈ markoffHurwitzConic c k i a ↔
@@ -151,7 +157,7 @@ theorem mem_markoffHurwitzConic_iff_of_apply_eq
     markoffHurwitzRotation_eq_zero_iff,
     apply_mem_markoffHurwitzSet_iff (markoffHurwitzRotation_mem_markoffHurwitzGroup c i)]
 
-/-- The rotation as a permutation of the conic with coordinate `i` fixed at `a`. -/
+/-- The rotation as a permutation of the conic with coordinate {lean}`i` fixed at {lean}`a`. -/
 def markoffHurwitzConicRotation (c k : R) (i : Fin 3) (a : R) :
     Equiv.Perm (markoffHurwitzConic c k i a) :=
   (markoffHurwitzRotation c i).subtypePerm
@@ -199,7 +205,7 @@ theorem markoffHurwitzRotationMatrix_pow_mulVec (c : R) (i : Fin 3) (x : Fin 3 �
     rw [pow_succ', Equiv.Perm.mul_apply, ← markoffHurwitzRotationMatrix_mulVec,
       markoffHurwitzRotation_pow_apply_self]
 
-/-- The rotation matrix has characteristic polynomial `X² - aX + 1`. -/
+/-- The rotation matrix has characteristic polynomial $`X^2 - aX + 1`. -/
 @[simp↓]
 theorem charpoly_markoffHurwitzRotationMatrix (a : R) :
     (markoffHurwitzRotationMatrix a).charpoly =
@@ -225,14 +231,16 @@ theorem markoffHurwitzRotationMatrix_def (a : R) :
 theorem det_markoffHurwitzRotationMatrix (a : R) : (markoffHurwitzRotationMatrix a).det = 1 := by
   simp [markoffHurwitzRotationMatrix_def, Matrix.det_fin_two_of]
 
-/-- The rotation matrix has trace `a`. -/
+/-- The rotation matrix has trace {lean}`a`. -/
 @[simp]
 theorem trace_markoffHurwitzRotationMatrix (a : R) :
     (markoffHurwitzRotationMatrix a).trace = a := by
   simp [markoffHurwitzRotationMatrix_def, Matrix.trace_fin_two_of]
 
-/-- The rotation matrix sends `(b, c)` to `(c, a c - b)`. Not `@[simp]`: Mathlib's simp lemma
-`Matrix.mulVec_fin_two` already rewrites its left-hand side. -/
+/-- The rotation matrix sends $`(b, c)` to $`(c, a c - b)`. Not {attr}`@[simp]`: Mathlib's simp
+lemma
+{name (scope := "Mathlib.Topology.Compactification.OnePoint.ProjectiveLine")}`Matrix.mulVec_fin_two`
+already rewrites its left-hand side. -/
 theorem markoffHurwitzRotationMatrix_mulVec_vecCons (a b c : R) :
     markoffHurwitzRotationMatrix a *ᵥ ![b, c] = ![c, a * c - b] := by
   ext j
@@ -248,8 +256,8 @@ theorem markoffHurwitzRotationMatrix_map {S : Type*} [CommRing S] (f : R →+* S
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- A triple is `n`-periodic under the rotation about `i` exactly when the `n`-th power of the
-rotation matrix of `c * x i` fixes the two other coordinates. -/
+/-- A triple is {lean}`n`-periodic under the rotation about {lean}`i` exactly when the {lean}`n`-th
+power of the rotation matrix of {lean}`c * x i` fixes the two other coordinates. -/
 theorem isPeriodicPt_markoffHurwitzRotation_iff {c : R} {i : Fin 3} {n : ℕ} {x : Fin 3 → R} :
     Function.IsPeriodicPt (markoffHurwitzRotation c i) n x ↔
       markoffHurwitzRotationMatrix (c * x i) ^ n *ᵥ ![x (i + 1), x (i + 2)] =
@@ -262,8 +270,8 @@ theorem isPeriodicPt_markoffHurwitzRotation_iff {c : R} {i : Fin 3} {n : ℕ} {x
   simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one] at h₁ h₂
   exact funext_fin_three i (markoffHurwitzRotation_pow_apply_self c i x n) h₁ h₂
 
-/-- If `μ` is a root of `X² - a X + 1`, then `(1, μ)` is an eigenvector of the rotation matrix
-with eigenvalue `μ`. -/
+/-- If {lean}`μ` is a root of $`X^2 - a X + 1`, then $`(1, \mu)` is an eigenvector of the rotation
+matrix with eigenvalue {lean}`μ`. -/
 theorem markoffHurwitzRotationMatrix_mulVec_eigenvector {a μ : R}
     (hμ : μ ^ 2 - a * μ + 1 = 0) :
     markoffHurwitzRotationMatrix a *ᵥ ![1, μ] = μ • ![1, μ] := by
@@ -275,8 +283,8 @@ theorem markoffHurwitzRotationMatrix_mulVec_eigenvector {a μ : R}
       smul_eq_mul]
     linear_combination -hμ
 
-/-- If `μ` is a root of `X² - a X + 1`, then the powers of the rotation matrix act on the
-eigenvector `(1, μ)` through the powers of `μ`. -/
+/-- If {lean}`μ` is a root of $`X^2 - a X + 1`, then the powers of the rotation matrix act on the
+eigenvector $`(1, \mu)` through the powers of {lean}`μ`. -/
 theorem markoffHurwitzRotationMatrix_pow_mulVec_eigenvector {a μ : R}
     (hμ : μ ^ 2 - a * μ + 1 = 0) (n : ℕ) :
     markoffHurwitzRotationMatrix a ^ n *ᵥ ![1, μ] = μ ^ n • ![1, μ] := by

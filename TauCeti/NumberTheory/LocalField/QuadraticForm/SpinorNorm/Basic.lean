@@ -11,33 +11,38 @@ import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Binary
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Isotropic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor norms of binary forms over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field in which `2 ≠ 0`, such as `ℚ_[p]` for any prime `p`, and
-let `Q ≅ ⟨a, b⟩` be a nondegenerate binary quadratic form over `K`. The image of the spinor norm
-on `SO(Q)` is the image in `Kˣ/(Kˣ)²` of the norm group of the discriminant algebra
-`E = K(√(-a b))` (`CliffordAlgebra.range_spinorNorm_of_equivalent_binary`). If `Q` is
-anisotropic then `-a b` is not a square, so `E` is a quadratic field extension whose norm group has
-index two in `Kˣ` (`TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`). Since that norm
-group contains the squares, its image in the square-class group also has index two.
+Let $`K` be a nonarchimedean local field in which $`2 \ne 0`, such as $`\mathbb{Q}_p` for any prime
+$`p`, and let $`Q \cong \langle a, b\rangle` be a nondegenerate binary quadratic form over $`K`. The
+image of the spinor norm on $`\operatorname{SO}(Q)` is the image in $`K^x/(K^x)^2` of the norm group
+of the discriminant algebra $`E = K(\sqrt{-a b})`
+({name}`CliffordAlgebra.range_spinorNorm_of_equivalent_binary`). If $`Q` is anisotropic then $`-a b`
+is not a square, so $`E` is a quadratic field extension whose norm group has index two in $`K^x`
+({name}`TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`). Since that norm group contains
+the squares, its image in the square-class group also has index two.
 
 So, in contrast to the isotropic case, the spinor norm of an anisotropic binary form over a local
-field is not surjective on `SO(Q)`: for a binary form over `K`, surjectivity of the spinor norm on
-`SO(Q)` is equivalent to isotropy. Over a finite field, by contrast, every unit is a norm from the
-quadratic extension, so this equivalence is genuinely local.
+field is not surjective on $`\operatorname{SO}(Q)`: for a binary form over $`K`, surjectivity of the
+spinor norm on $`\operatorname{SO}(Q)` is equivalent to isotropy. Over a finite field, by contrast,
+every unit is a norm from the quadratic extension, so this equivalence is genuinely local.
 
 ## Main results
 
-* `CliffordAlgebra.index_range_spinorNorm_of_finrank_eq_two_of_anisotropic`: the image of the
-  spinor norm on the special orthogonal group of an anisotropic binary form has index two.
-* `CliffordAlgebra.spinorNorm_surjective_iff_not_anisotropic_of_finrank_eq_two`: for a binary form
-  the spinor norm on `SO(Q)` is surjective exactly when `Q` is isotropic.
+* {forward}`CliffordAlgebra.index_range_spinorNorm_of_finrank_eq_two_of_anisotropic`: the image of
+  the spinor norm on the special orthogonal group of an anisotropic binary form has index two.
+* {forward}`CliffordAlgebra.spinorNorm_surjective_iff_not_anisotropic_of_finrank_eq_two`: for a
+  binary form the spinor norm on $`\operatorname{SO}(Q)` is surjective exactly when $`Q` is
+  isotropic.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55 and §63.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55 and §63.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Invertible (2 : K)]
   {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, the image of the spinor norm on the special
-orthogonal group of an anisotropic binary form has index two in `Kˣ/(Kˣ)²`: it is the image of the
-norm group of the discriminant quadratic extension. -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`, the image of the spinor norm on the special
+orthogonal group of an anisotropic binary form has index two in $`K^x/(K^x)^2`: it is the image of
+the norm group of the discriminant quadratic extension. -/
 theorem index_range_spinorNorm_of_finrank_eq_two_of_anisotropic (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 2) (hani : Q.Anisotropic) :
     ((spinorNorm Q hQ).range : Subgroup ((Kˣ ⧸ Subgroup.square Kˣ))).index = 2 := by
@@ -79,8 +84,8 @@ theorem index_range_spinorNorm_of_finrank_eq_two_of_anisotropic (Q : QuadraticFo
   -- The norm-index theorem is stated for the unit `-(a b) : Kˣ`; push its coercion into `K`.
   simpa using quadraticNormSubgroup_index_eq_two_of_not_isSquare (Invertible.ne_zero (2 : K)) hsq
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, the spinor norm on the special orthogonal group
-of a nondegenerate binary form is surjective exactly when the form is isotropic. -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`, the spinor norm on the special orthogonal
+group of a nondegenerate binary form is surjective exactly when the form is isotropic. -/
 theorem spinorNorm_surjective_iff_not_anisotropic_of_finrank_eq_two (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 2) :
     Function.Surjective (spinorNorm Q hQ) ↔ ¬Q.Anisotropic := by

@@ -6,44 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units represented by a quadratic form over a local field
 
-Let `K` be a nonarchimedean local field in which `2` is invertible, and let `q` be a regular
-quadratic form over `K` of rank `n`, plain discriminant `d` and local Hasse invariant `s`. The
-units represented by `q` are determined by `(n, d, s)`:
+Let $`K` be a nonarchimedean local field in which $`2` is invertible, and let $`q` be a regular
+quadratic form over $`K` of rank $`n`, plain discriminant $`d` and local Hasse invariant $`s`. The
+units represented by $`q` are determined by $`(n, d, s)`:
 
-* `n = 1`: `q` represents `c` exactly when `[c] = d`, over every field
-  (`QuadraticForm.mem_unitValueSet_iff_squareClass_eq_discr_of_finrank_eq_one`);
-* `n = 2`: `q` represents `c` exactly when `(c, -d)_K = s`
-  (`QuadraticForm.mem_unitValueSet_iff_hilbertSymbol_eq_localHasse_of_finrank_eq_two`);
-* `n = 3`: `q` represents `c` exactly when `[c] ≠ -d`, or `[c] = -d` and `s = (-1, -d)_K`;
-* `n ≥ 4`: `q` represents every unit.
+* $`n = 1`: $`q` represents $`c` exactly when $`[c] = d`, over every field
+  ({name}`QuadraticForm.mem_unitValueSet_iff_squareClass_eq_discr_of_finrank_eq_one`);
+* $`n = 2`: $`q` represents $`c` exactly when $`(c, -d)_K = s`
+  ({name}`QuadraticForm.mem_unitValueSet_iff_hilbertSymbol_eq_localHasse_of_finrank_eq_two`);
+* $`n = 3`: $`q` represents $`c` exactly when $`[c] \ne -d`, or $`[c] = -d` and $`s = (-1, -d)_K`;
+* $`n \ge 4`: $`q` represents every unit.
 
-In rank three the condition `s = (-1, -d)_K` is the isotropy of `q`, so a ternary form represents
-every unit outside the square class `-d`, and it represents the units of that class exactly when
+In rank three the condition $`s = (-1, -d)_K` is the isotropy of $`q`, so a ternary form represents
+every unit outside the square class $`-d`, and it represents the units of that class exactly when
 it is isotropic.
 
-Each case follows from the isotropy list by the criterion that `q` represents `c` exactly when
-`⟨-c⟩ ⊥ q` is isotropic (`QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add`). The
-invariants of `⟨-c⟩ ⊥ q` are `(n + 1, [-c] + d, s · (-c, d)_K)`, by the orthogonal-sum formulas
-`TauCeti.RegularFormClass.discr_mk_rankOne_add` and
-`TauCeti.RegularFormClass.localHasse_mk_rankOne_add`.
+Each case follows from the isotropy list by the criterion that $`q` represents $`c` exactly when
+$`\langle-c\rangle \bot q` is isotropic
+({name}`QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add`). The invariants of
+$`\langle-c\rangle \bot q` are $`(n + 1, [-c] + d, s \cdot (-c, d)_K)`, by the orthogonal-sum
+formulas {name}`TauCeti.RegularFormClass.discr_mk_rankOne_add` and
+{name}`TauCeti.RegularFormClass.localHasse_mk_rankOne_add`.
 
 ## Main results
 
-* `QuadraticForm.mem_unitValueSet_iff_squareClass_ne_or_localHasse_eq_of_finrank_eq_three`: the
-  units represented by a regular ternary form.
-* `QuadraticForm.notMem_unitValueSet_iff_anisotropic_and_squareClass_eq_of_finrank_eq_three`: a
-  regular ternary form fails to represent `c` exactly when it is anisotropic and `[c] = -d`.
-* `QuadraticForm.mem_unitValueSet_of_four_le_finrank`: a regular form of dimension at least four
-  represents every unit.
+* {forward}`QuadraticForm.mem_unitValueSet_iff_squareClass_ne_or_localHasse_eq_of_finrank_eq_three`:
+  the units represented by a regular ternary form.
+* {forward}`QuadraticForm.notMem_unitValueSet_iff_anisotropic_and_squareClass_eq_of_finrank_eq_three`:
+  a regular ternary form fails to represent $`c` exactly when it is anisotropic and $`[c] = -d`.
+* {forward}`QuadraticForm.mem_unitValueSet_of_four_le_finrank`: a regular form of dimension at least
+  four represents every unit.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.2, Corollary to Theorem 6.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:21.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.2, Corollary to Theorem 6.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:21.
 -/
 
 public section
@@ -56,9 +60,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Invertible (2 : K)]
 variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The represented units of a regular ternary space** (Serre IV, Corollary to Thm 6). A unit
-`c` is represented exactly when its square class is not `-d`, or it is and the local Hasse
-invariant is `(-1, -d)_K`, where `d` is the plain discriminant. -/
+/-- *The represented units of a regular ternary space* (Serre IV, Corollary to Thm 6). A unit
+{lean}`c` is represented exactly when its square class is not $`-d`, or it is and the local Hasse
+invariant is $`(-1, -d)_K`, where $`d` is the plain discriminant. -/
 theorem mem_unitValueSet_iff_squareClass_ne_or_localHasse_eq_of_finrank_eq_three
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 3) (c : Kˣ) :
     c ∈ Q.unitValueSet ↔
@@ -89,9 +93,9 @@ theorem mem_unitValueSet_iff_squareClass_ne_or_localHasse_eq_of_finrank_eq_three
     rw [← mul_inv_eq_iff_eq_mul, Int.units_inv_eq_self]
   · simp only [hsq, not_false_eq_true, true_or]
 
-/-- **The units missed by a regular ternary space.** A regular ternary form fails to represent a
-unit `c` exactly when it is anisotropic and the square class of `c` is `-d`, where `d` is the
-plain discriminant. So an anisotropic ternary form represents every unit outside one square
+/-- *The units missed by a regular ternary space.* A regular ternary form fails to represent a unit
+{lean}`c` exactly when it is anisotropic and the square class of {lean}`c` is $`-d`, where $`d` is
+the plain discriminant. So an anisotropic ternary form represents every unit outside one square
 class, and an isotropic one represents every unit. -/
 theorem notMem_unitValueSet_iff_anisotropic_and_squareClass_eq_of_finrank_eq_three
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 3) (c : Kˣ) :
@@ -102,8 +106,8 @@ theorem notMem_unitValueSet_iff_anisotropic_and_squareClass_eq_of_finrank_eq_thr
     ← not_anisotropic_iff_localHasse_eq_of_finrank_eq_three Q hQ hV]
   tauto
 
-/-- **Representation in dimension at least four** (Serre IV, Corollary to Thm 6). A regular
-quadratic form on a space of dimension at least four over `K` represents every unit. -/
+/-- *Representation in dimension at least four* (Serre IV, Corollary to Thm 6). A regular
+quadratic form on a space of dimension at least four over {lean}`K` represents every unit. -/
 theorem mem_unitValueSet_of_four_le_finrank (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hV : 4 ≤ Module.finrank K V) (c : Kˣ) : c ∈ Q.unitValueSet := by
   -- `⟨-c⟩ ⊥ Q` has rank at least five, so it is isotropic.

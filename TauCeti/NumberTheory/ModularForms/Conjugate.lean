@@ -9,52 +9,60 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Coefficien
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 public import TauCeti.NumberTheory.MulChar.Lemmas
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjJ.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugate form `f_ρ(τ) = conj (f (-conj τ))`
+# The conjugate form $`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))`
 
-The conjugate of a modular form `f` is `f_ρ(τ) = conj (f (-conj τ))`. It is holomorphic, and if
-`f = ∑ aₙ qⁿ` then `f_ρ = ∑ conj (aₙ) qⁿ`. Mathlib's slash action of `GL(2, ℝ)` builds complex
-conjugation into the action of a matrix of negative determinant, so `f_ρ = f ∣[k] J` for the
-reflection `J = !![-1, 0; 0, 1]` (`UpperHalfPlane.J`), and Mathlib's `ModularForm.translate` makes
-`f_ρ` a modular form for `J⁻¹ 𝒢 J`. Conjugation by `J` changes the signs of the off-diagonal
-entries, so it preserves `Γ₀(N)` and `Γ₁(N)`.
+The conjugate of a modular form $`f` is
+$`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))`. It is holomorphic, and if
+$`f = \sum a_n q^n` then $`f_{\rho} = \sum \operatorname{conj}(a_n) q^n`. Mathlib's slash action of
+$`\operatorname{GL}(2, \mathbb{R})` builds complex conjugation into the action of a matrix of
+negative determinant, so $`f_{\rho} = f \mid[k] J` for the reflection
+{forward_lean}`J = !![-1, 0; 0, 1]` ({name}`UpperHalfPlane.J`), and Mathlib's
+{name}`ModularForm.translate` makes $`f_{\rho}` a modular form for $`J^{-1} \mathcal{G} J`.
+Conjugation by $`J` changes the signs of the off-diagonal entries, so it preserves $`\Gamma_0(N)`
+and $`\Gamma_1(N)`.
 
-On `Γ₁(N)` the conjugate form carries the nebentypus `χ` to its complex conjugate `χ⁻¹`, since
-the diamond eigenvalues are roots of unity, and it intertwines the Hecke operators `Tₙ`: their
-coefficient formula has real coefficients apart from the values of `χ`. So the conjugate of a Hecke
-eigenform of nebentypus `χ` is a Hecke eigenform of nebentypus `χ⁻¹` with the complex-conjugate
-eigenvalues. This is the form that the Fricke involution relates a newform to: for a newform `f`
-of level `N`, `f ∣ W_N` is a multiple of `f_ρ` (Miyake, Theorem 4.6.15), the multiple being the
-Atkin–Li pseudo-eigenvalue.
+On $`\Gamma_1(N)` the conjugate form carries the nebentypus $`\chi` to its complex conjugate
+$`\chi^{-1}`, since the diamond eigenvalues are roots of unity, and it intertwines the Hecke
+operators $`T_n`: their coefficient formula has real coefficients apart from the values of $`\chi`.
+So the conjugate of a Hecke eigenform of nebentypus $`\chi` is a Hecke eigenform of nebentypus
+$`\chi^{-1}` with the complex-conjugate eigenvalues. This is the form that the Fricke involution
+relates a newform to: for a newform $`f` of level $`N`, $`f \mid W_N` is a multiple of $`f_{\rho}`
+(Miyake, Theorem 4.6.15), the multiple being the Atkin–Li pseudo-eigenvalue.
 
 ## Main definitions
 
-* `ModularForm.conj`, `CuspForm.conj`: the conjugate form `f_ρ`, with the
-  antilinear maps `ModularForm.conjₗ` and `CuspForm.conjₗ`.
-* `CuspForm.conjCharSpace`: the conjugate form as an antilinear equivalence
-  `S_k(N, χ) ≃ S_k(N, χ⁻¹)`.
+* {forward}`ModularForm.conj`, {forward}`CuspForm.conj`: the conjugate form $`f_{\rho}`, with the
+  antilinear maps {forward}`ModularForm.conjₗ` and {forward}`CuspForm.conjₗ`.
+* {forward}`CuspForm.conjCharSpace`: the conjugate form as an antilinear equivalence
+  $`S_k(N, \chi) \simeq S_k(N, \chi^{-1})`.
 
 ## Main results
 
-* `TauCeti.qExpansion_slash_J`: slashing a modular form by `J` conjugates its `q`-expansion
-  coefficients; `ModularForm.qExpansion_conj` and `CuspForm.qExpansion_conj`
-  are its forms for `f_ρ`.
-* `ModularForm.conj_conj`: `f ↦ f_ρ` is an involution.
-* `CuspForm.conj_levelRaise`: `f ↦ f_ρ` commutes with the level-raising operators `V_d`.
-* `TauCeti.Gamma0_map_le_conjAct_inv_J`, `TauCeti.Gamma1_map_le_conjAct_inv_J`: conjugation by
-  `J` preserves `Γ₀(N)` and `Γ₁(N)`.
-* `ModularForm.conj_mem_modFormCharSpace`, `CuspForm.conj_mem_cuspFormCharSpace`:
-  `f ∈ M_k(N, χ)` gives `f_ρ ∈ M_k(N, χ⁻¹)`, and likewise for cusp forms.
-* `CuspForm.heckeRingHomCuspCharSpace_conjCharSpace`: `Tₙ (f_ρ) = (Tₙ f)_ρ` on
-  `S_k(N, χ)`, and `CuspForm.heckeRingHomCuspCharSpace_conjCharSpace_eq_smul`: the
-  conjugate of a `Tₙ`-eigenform is a `Tₙ`-eigenform with the conjugate eigenvalue.
+* {forward}`TauCeti.qExpansion_slash_J`: slashing a modular form by $`J` conjugates its
+  $`q`-expansion coefficients; {forward}`ModularForm.qExpansion_conj` and
+  {forward}`CuspForm.qExpansion_conj` are its forms for $`f_{\rho}`.
+* {forward}`ModularForm.conj_conj`: $`f \mapsto f_{\rho}` is an involution.
+* {forward}`CuspForm.conj_levelRaise`: $`f \mapsto f_{\rho}` commutes with the level-raising
+  operators $`V_d`.
+* {forward}`TauCeti.Gamma0_map_le_conjAct_inv_J`, {forward}`TauCeti.Gamma1_map_le_conjAct_inv_J`:
+  conjugation by $`J` preserves $`\Gamma_0(N)` and $`\Gamma_1(N)`.
+* {forward}`ModularForm.conj_mem_modFormCharSpace`, {forward}`CuspForm.conj_mem_cuspFormCharSpace`:
+  $`f \in M_k(N, \chi)` gives $`f_{\rho} \in M_k(N, \chi^{-1})`, and likewise for cusp forms.
+* {forward}`CuspForm.heckeRingHomCuspCharSpace_conjCharSpace`: $`T_n (f_{\rho}) = (T_n f)_{\rho}` on
+  $`S_k(N, \chi)`, and {forward}`CuspForm.heckeRingHomCuspCharSpace_conjCharSpace_eq_smul`: the
+  conjugate of a $`T_n`-eigenform is a $`T_n`-eigenform with the conjugate eigenvalue.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], §4.6, where the conjugate form is written `f_ρ`.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6, where the conjugate form is written
+  $`f_{\rho}`.
 * A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of
-  `W`-operators*, Invent. Math. **48** (1978), 221–243.
+  $`W`-operators*, Invent. Math. *48* (1978), 221–243.
 -/
 
 public noncomputable section
@@ -69,13 +77,14 @@ namespace TauCeti
 
 namespace UpperHalfPlane
 
-/-- The matrix `J = !![-1, 0; 0, 1]` is its own inverse. -/
+/-- The matrix {lean}`((J : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![-1, 0; 0, 1]` is its own
+inverse. -/
 @[simp]
 lemma J_inv : (J : GL (Fin 2) ℝ)⁻¹ = J :=
   inv_eq_of_mul_eq_one_right (by rw [← sq, J_sq])
 
-/-- The `q`-parameter at the reflected point `J • τ = -conj τ` is the conjugate of the
-`q`-parameter at `τ`. -/
+/-- The $`q`-parameter at the reflected point $`J \cdot \tau = -\operatorname{conj}(\tau)` is the
+conjugate of the $`q`-parameter at {lean}`τ`. -/
 lemma conj_qParam_J_smul (h : ℝ) (τ : ℍ) :
     starRingEnd ℂ (Function.Periodic.qParam h (J • τ : ℍ)) = Function.Periodic.qParam h τ := by
   simp only [Function.Periodic.qParam, coe_J_smul, ← Complex.exp_conj, map_div₀, map_mul,
@@ -86,12 +95,13 @@ end UpperHalfPlane
 
 open UpperHalfPlane
 
-/-- Membership in `J⁻¹ 𝒢 J`, spelled out as a conjugation condition. -/
+/-- Membership in $`J^{-1} \mathcal{G} J`, spelled out as a conjugation condition. -/
 lemma mem_conjAct_inv_J_iff {g : GL (Fin 2) ℝ} :
     g ∈ ConjAct.toConjAct J⁻¹ • 𝒢 ↔ J * g * J ∈ 𝒢 := by
   rw [map_inv, 𝒢.mem_inv_pointwise_smul_iff, ConjAct.toConjAct_smul, J_inv]
 
-/-- A subgroup contained in its conjugate `J⁻¹ 𝒢 J` by the involution `J` is equal to it. -/
+/-- A subgroup contained in its conjugate $`J^{-1} \mathcal{G} J` by the involution {name}`J` is
+equal to it. -/
 lemma conjAct_inv_J_smul_eq_of_le (hJ : 𝒢 ≤ ConjAct.toConjAct J⁻¹ • 𝒢) :
     ConjAct.toConjAct J⁻¹ • 𝒢 = 𝒢 := by
   refine le_antisymm (fun g hg ↦ ?_) hJ
@@ -101,8 +111,8 @@ lemma conjAct_inv_J_smul_eq_of_le (hJ : 𝒢 ≤ ConjAct.toConjAct J⁻¹ • �
   have hg : J * (J * g * J) * J = (J * J) * g * (J * J) := by group
   rwa [hg, hJJ, one_mul, mul_one] at h
 
-/-- A strict period of `𝒢` is a strict period of `J⁻¹ 𝒢 J`: conjugating `!![1, h; 0, 1]` by `J`
-gives its inverse `!![1, -h; 0, 1]`. -/
+/-- A strict period of {lean}`𝒢` is a strict period of $`J^{-1} \mathcal{G} J`: conjugating
+{lean}`!![1, h; 0, 1]` by {name}`J` gives its inverse {lean}`!![1, -h; 0, 1]`. -/
 lemma mem_strictPeriods_conjAct_inv_J {h : ℝ} (hΓ : h ∈ 𝒢.strictPeriods) :
     h ∈ (ConjAct.toConjAct J⁻¹ • 𝒢).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff, mem_conjAct_inv_J_iff]
@@ -110,9 +120,10 @@ lemma mem_strictPeriods_conjAct_inv_J {h : ℝ} (hΓ : h ∈ 𝒢.strictPeriods)
   ext i j
   fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **Slashing by `J` conjugates the `q`-expansion coefficients.** For a modular form `f` of
-weight `k` on `𝒢` and a strict period `h` of `𝒢`, the `q`-expansion of
-`f ∣[k] J = conj ∘ f ∘ (τ ↦ -conj τ)` is that of `f` with every coefficient conjugated. -/
+/-- *Slashing by {name}`J` conjugates the $`q`-expansion coefficients.* For a modular form {lean}`f`
+of weight {lean}`k` on {lean}`𝒢` and a strict period {lean}`h` of {lean}`𝒢`, the $`q`-expansion of
+$`f \mid[k] J = \operatorname{conj} \circ f \circ (\tau \mapsto -\operatorname{conj}(\tau))` is that
+of {lean}`f` with every coefficient conjugated. -/
 theorem qExpansion_slash_J {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F 𝒢 k] (f : F)
     {h : ℝ} (hh : 0 < h) (hΓ : h ∈ 𝒢.strictPeriods) :
     qExpansion h (⇑f ∣[k] J) = PowerSeries.map (starRingEnd ℂ) (qExpansion h f) := by
@@ -129,15 +140,15 @@ theorem qExpansion_slash_J {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F �
 
 section Congruence
 
-/-- `conjJ` leaves the lower-right entry, hence the diamond label, alone. -/
+/-- {name}`conjJ` leaves the lower-right entry, hence the diamond label, alone. -/
 lemma Gamma0Map_conjJ {N : ℕ} (γ : ↥(Gamma0 N)) :
     (Gamma0Map N).toHomUnits ⟨conjJ γ, conjJ_mem_Gamma0 γ.property⟩ = (Gamma0Map N).toHomUnits γ
         := by
   ext
   simp [Gamma0Map_apply]
 
-/-- Conjugation by `J` preserves `Γ₀(N)`, so the conjugate of a form on `Γ₀(N)` is again a
-form on `Γ₀(N)`. -/
+/-- Conjugation by {name}`J` preserves $`\Gamma_0(N)`, so the conjugate of a form on $`\Gamma_0(N)`
+is again a form on $`\Gamma_0(N)`. -/
 theorem Gamma0_map_le_conjAct_inv_J (N : ℕ) :
     ((Gamma0 N).map (mapGL ℝ) : Subgroup (GL (Fin 2) ℝ)) ≤
       ConjAct.toConjAct J⁻¹ • (Gamma0 N).map (mapGL ℝ) := by
@@ -145,8 +156,8 @@ theorem Gamma0_map_le_conjAct_inv_J (N : ℕ) :
   rw [mem_conjAct_inv_J_iff, J_mul_mapGL_mul_J]
   exact ⟨_, conjJ_mem_Gamma0 hγ, rfl⟩
 
-/-- Conjugation by `J` preserves `Γ₁(N)`, so the conjugate of a form on `Γ₁(N)` is again a
-form on `Γ₁(N)`. -/
+/-- Conjugation by {name}`J` preserves $`\Gamma_1(N)`, so the conjugate of a form on $`\Gamma_1(N)`
+is again a form on $`\Gamma_1(N)`. -/
 theorem Gamma1_map_le_conjAct_inv_J (N : ℕ) :
     ((Gamma1 N).map (mapGL ℝ) : Subgroup (GL (Fin 2) ℝ)) ≤
       ConjAct.toConjAct J⁻¹ • (Gamma1 N).map (mapGL ℝ) := by
@@ -154,7 +165,7 @@ theorem Gamma1_map_le_conjAct_inv_J (N : ℕ) :
   rw [mem_conjAct_inv_J_iff, J_mul_mapGL_mul_J]
   exact ⟨_, conjJ_mem_Gamma1 hγ, rfl⟩
 
-/-- Conjugation by `J` preserves the full modular group. -/
+/-- Conjugation by {name}`J` preserves the full modular group. -/
 theorem SL_le_conjAct_inv_J : 𝒮ℒ ≤ ConjAct.toConjAct J⁻¹ • 𝒮ℒ := by
   simpa only [Gamma1_one_map_eq_SL] using Gamma1_map_le_conjAct_inv_J 1
 
@@ -186,10 +197,12 @@ open TauCeti TauCeti.UpperHalfPlane
 
 namespace ModularForm
 
-/-- **The conjugate form** `f_ρ(τ) = conj (f (-conj τ))` of a modular form `f` for `𝒢`, as a
-modular form for any `𝒢'` conjugated into `𝒢` by `J = !![-1, 0; 0, 1]`. It is the slash of `f`
-by the determinant `-1` matrix `J`, so its `q`-expansion has the complex-conjugate
-coefficients (`ModularForm.qExpansion_conj`). -/
+/-- *The conjugate form* $`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))` of a
+modular form {lean}`f` for {lean}`𝒢`, as a modular form for any {lean}`𝒢'` conjugated into {lean}`𝒢`
+by {lean}`((J : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![-1, 0; 0, 1]`. It is the slash of
+{lean}`f` by the determinant $`-1` matrix {name}`J`, so its $`q`-expansion has the complex-conjugate
+coefficients ({forward}`ModularForm.qExpansion_conj`).
+-/
 def conj (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) (f : ModularForm 𝒢 k) : ModularForm 𝒢' k :=
   _root_.ModularForm.restrict hJ (_root_.ModularForm.translate f J)
 
@@ -232,7 +245,7 @@ lemma conj_smul [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.toCon
   ext τ
   simp
 
-/-- The conjugate form, as a `ℂ`-antilinear map. -/
+/-- The conjugate form, as a $`\mathbb{C}`-antilinear map. -/
 def conjₗ [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) :
     ModularForm 𝒢 k →ₗ⋆[ℂ] ModularForm 𝒢' k where
   toFun := conj hJ
@@ -244,8 +257,8 @@ lemma conjₗ_apply [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.t
     (f : ModularForm 𝒢 k) : conjₗ hJ f = conj hJ f :=
   (rfl)
 
-/-- **The `q`-expansion of the conjugate form has the conjugate coefficients**:
-`a_n(f_ρ) = conj (a_n(f))`. -/
+/-- *The $`q`-expansion of the conjugate form has the conjugate coefficients*:
+$`a_n(f_{\rho}) = \operatorname{conj}(a_n(f))`. -/
 theorem qExpansion_conj {h : ℝ} (hh : 0 < h) (hΓ : h ∈ 𝒢.strictPeriods)
     (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) (f : ModularForm 𝒢 k) :
     qExpansion h (conj hJ f) = PowerSeries.map (starRingEnd ℂ) (qExpansion h f) := by
@@ -255,7 +268,8 @@ section Nebentypus
 
 variable {N : ℕ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **The conjugate of a form of nebentypus `χ` has nebentypus `χ⁻¹`**: `f_ρ ∈ M_k(N, χ⁻¹)`. -/
+/-- *The conjugate of a form of nebentypus {lean}`χ` has nebentypus $`\chi^{-1}`*:
+$`f_{\rho} \in M_k(N, \chi^{-1})`. -/
 theorem conj_mem_modFormCharSpace
     {f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) :
     ModularForm.conj (Gamma1_map_le_conjAct_inv_J N) f ∈ modFormCharSpace k χ⁻¹ := by
@@ -270,8 +284,9 @@ end ModularForm
 
 namespace CuspForm
 
-/-- **The conjugate cusp form** `f_ρ(τ) = conj (f (-conj τ))`, the cusp-form counterpart of
-`ModularForm.conj`. -/
+/-- *The conjugate cusp form*
+$`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))`, the cusp-form counterpart of
+{name}`ModularForm.conj`. -/
 def conj (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) (f : CuspForm 𝒢 k) : CuspForm 𝒢' k :=
   _root_.CuspForm.restrict hJ (_root_.CuspForm.translate f J)
 
@@ -321,7 +336,7 @@ lemma conj_smul [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.toCon
   ext τ
   simp
 
-/-- The conjugate cusp form, as a `ℂ`-antilinear map. -/
+/-- The conjugate cusp form, as a $`\mathbb{C}`-antilinear map. -/
 def conjₗ [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) :
     CuspForm 𝒢 k →ₗ⋆[ℂ] CuspForm 𝒢' k where
   toFun := conj hJ
@@ -333,14 +348,15 @@ lemma conjₗ_apply [𝒢.HasDetOne] [𝒢'.HasDetOne] (hJ : 𝒢' ≤ ConjAct.t
     (f : CuspForm 𝒢 k) : conjₗ hJ f = conj hJ f :=
   (rfl)
 
-/-- **The `q`-expansion of the conjugate cusp form has the conjugate coefficients**. -/
+/-- *The $`q`-expansion of the conjugate cusp form has the conjugate coefficients*. -/
 theorem qExpansion_conj {h : ℝ} (hh : 0 < h) (hΓ : h ∈ 𝒢.strictPeriods)
     (hJ : 𝒢' ≤ ConjAct.toConjAct J⁻¹ • 𝒢) (f : CuspForm 𝒢 k) :
     qExpansion h (conj hJ f) = PowerSeries.map (starRingEnd ℂ) (qExpansion h f) := by
   rw [coe_conj, qExpansion_slash_J f hh hΓ]
 
-/-- **Conjugation commutes with the level-raising operators**: `(V_d f)_ρ = V_d (f_ρ)`, since
-the reflection `τ ↦ -conj τ` commutes with `τ ↦ d τ`. -/
+/-- *Conjugation commutes with the level-raising operators*: $`(V_d f)_{\rho} = V_d (f_{\rho})`,
+since the reflection $`\tau \mapsto -\operatorname{conj}(\tau)` commutes with
+$`\tau \mapsto d \tau`. -/
 theorem conj_levelRaise {𝒢₁ 𝒢₁' : Subgroup (GL (Fin 2) ℝ)} [𝒢'.HasDetOne] [𝒢₁'.HasDetOne]
     {d : ℕ} [NeZero d] (h : 𝒢' ≤ ConjAct.toConjAct (scaleGL d)⁻¹ • 𝒢)
     (hJ : 𝒢₁' ≤ ConjAct.toConjAct J⁻¹ • 𝒢') (hJ' : 𝒢₁ ≤ ConjAct.toConjAct J⁻¹ • 𝒢)
@@ -358,8 +374,8 @@ section Nebentypus
 
 variable {N : ℕ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **The conjugate of a cusp form of nebentypus `χ` has nebentypus `χ⁻¹`**:
-`f_ρ ∈ S_k(N, χ⁻¹)`. -/
+/-- *The conjugate of a cusp form of nebentypus {lean}`χ` has nebentypus $`\chi^{-1}`*:
+$`f_{\rho} \in S_k(N, \chi^{-1})`. -/
 theorem conj_mem_cuspFormCharSpace
     {f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :
     CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) f ∈ cuspFormCharSpace k χ⁻¹ := by
@@ -369,8 +385,8 @@ theorem conj_mem_cuspFormCharSpace
   exact slash_conj_eq hf g
 
 variable (k χ) in
-/-- The conjugate cusp form as an antilinear equivalence `S_k(N, χ) ≃ S_k(N, χ⁻¹)`. Its inverse is
-again `f ↦ f_ρ`, now on `S_k(N, χ⁻¹)`. -/
+/-- The conjugate cusp form as an antilinear equivalence $`S_k(N, \chi) \simeq S_k(N, \chi^{-1})`.
+Its inverse is again $`f \mapsto f_{\rho}`, now on $`S_k(N, \chi^{-1})`. -/
 def conjCharSpace : cuspFormCharSpace k χ ≃ₗ⋆[ℂ] cuspFormCharSpace k χ⁻¹ where
   toFun f := ⟨CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) f,
       conj_mem_cuspFormCharSpace f.property⟩
@@ -393,18 +409,18 @@ lemma coe_conjCharSpace_symm_apply (f : cuspFormCharSpace k χ⁻¹) :
       CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) (f : _root_.CuspForm _ k) :=
   (rfl)
 
-/-- Conjugating twice, first on `S_k(N, χ)` and then on `S_k(N, χ⁻¹)`, gives back the original
-form. -/
+/-- Conjugating twice, first on $`S_k(N, \chi)` and then on $`S_k(N, \chi^{-1})`, gives back the
+original form. -/
 lemma coe_conjCharSpace_conjCharSpace (f : cuspFormCharSpace k χ) :
     (CuspForm.conjCharSpace k χ⁻¹ (CuspForm.conjCharSpace k χ f) :
       _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) = f := by
   simp
 
 open HeckeRing.GL2 in
-/-- **The conjugate form intertwines the Hecke operators**: for `f ∈ S_k(N, χ)`,
-`T_n (f_ρ) = (T_n f)_ρ`, where on the left `T_n` acts on `S_k(N, χ⁻¹)`. Since the conjugation is
-antilinear, the conjugate of a `T_n`-eigenform with eigenvalue `λ` is a `T_n`-eigenform with
-eigenvalue `conj λ`. -/
+/-- *The conjugate form intertwines the Hecke operators*: for $`f \in S_k(N, \chi)`,
+$`T_n (f_{\rho}) = (T_n f)_{\rho}`, where on the left $`T_n` acts on $`S_k(N, \chi^{-1})`. Since the
+conjugation is antilinear, the conjugate of a $`T_n`-eigenform with eigenvalue $`\lambda` is a
+$`T_n`-eigenform with eigenvalue $`\operatorname{conj}(\lambda)`. -/
 theorem heckeRingHomCuspCharSpace_conjCharSpace [NeZero N] (n : ℕ)
     (f : cuspFormCharSpace k χ) :
     heckeRingHomCuspCharSpace k χ⁻¹ (heckeTCompositeGamma0 N n) (CuspForm.conjCharSpace k χ f) =
@@ -420,8 +436,9 @@ theorem heckeRingHomCuspCharSpace_conjCharSpace [NeZero N] (n : ℕ)
     RCLike.star_def]
 
 open HeckeRing.GL2 in
-/-- **The conjugate of a Hecke eigenform is an eigenform with the conjugate eigenvalue**: if
-`Tₙ f = λ f` on `S_k(N, χ)`, then `Tₙ f_ρ = conj λ • f_ρ` on `S_k(N, χ⁻¹)`. -/
+/-- *The conjugate of a Hecke eigenform is an eigenform with the conjugate eigenvalue*: if
+$`T_n f = \lambda f` on $`S_k(N, \chi)`, then
+$`T_n f_{\rho} = \operatorname{conj}(\lambda) \cdot f_{\rho}` on $`S_k(N, \chi^{-1})`. -/
 theorem heckeRingHomCuspCharSpace_conjCharSpace_eq_smul [NeZero N] (n : ℕ)
     {f : cuspFormCharSpace k χ} {c : ℂ}
     (hf : heckeRingHomCuspCharSpace k χ (heckeTCompositeGamma0 N n) f = c • f) :

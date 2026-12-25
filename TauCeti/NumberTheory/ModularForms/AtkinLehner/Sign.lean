@@ -12,72 +12,82 @@ import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite
 import TauCeti.NumberTheory.ModularForms.AtkinLehner.Hecke
 import TauCeti.NumberTheory.ModularForms.Newforms.Nebentypus
 import TauCeti.NumberTheory.ModularForms.Petersson.AtkinLehner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atkin–Lehner signs of a newform of trivial nebentypus
 
-For a newform `f` of level `N`, weight `k` and trivial nebentypus and an exact divisor `Q ∥ N`,
-the normalized Atkin–Lehner operator `𝒲_Q` on `S_k(Γ₀(N))` satisfies `𝒲_Q f = ε_Q(f) · f` for a
-sign `ε_Q(f) ∈ {1, -1}`, the **Atkin–Lehner sign** (or Atkin–Lehner eigenvalue) of `f` at `Q`.
-The signs are multiplicative on coprime exact divisors, `ε_1(f) = 1`, and `ε_N(f)` is the Fricke
-sign of `f`, so that the signs at the maximal prime powers `p ^ v_p(N)` of `N` multiply to the
-Fricke eigenvalue. The functional-equation sign of `L(s, f)` is `i^k · ε_N(f)`.
+For a newform $`f` of level $`N`, weight $`k` and trivial nebentypus and an exact divisor
+$`Q \parallel N`, the normalized Atkin–Lehner operator $`\mathcal{W}_Q` on $`S_k(\Gamma_0(N))`
+satisfies $`\mathcal{W}_Q f = \varepsilon_Q(f) \cdot f` for a sign
+$`\varepsilon_Q(f) \in \{1, -1\}`, the *Atkin–Lehner sign* (or Atkin–Lehner eigenvalue) of $`f` at
+$`Q`. The signs are multiplicative on coprime exact divisors, $`\varepsilon_1(f) = 1`, and
+$`\varepsilon_N(f)` is the Fricke sign of $`f`, so that the signs at the maximal prime powers
+$`p^v_p(N)` of $`N` multiply to the Fricke eigenvalue. The functional-equation sign of $`L(s, f)` is
+$`i^k \cdot \varepsilon_N(f)`.
 
-The argument is the one that gives the Fricke sign, run on the `Γ₀(N)` carrier the Atkin–Lehner
-operators live on.
+The argument is the one that gives the Fricke sign, run on the $`\Gamma_0(N)` carrier the
+Atkin–Lehner operators live on.
 
-* `𝒲_Q` preserves the new subspace at trivial nebentypus. It preserves the old subspace
-  (`TauCeti.Nat.IsExactDivisor.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsOld`) and is
-  Petersson self-adjoint on `S_k(Γ₀(N))`. Newness of a form of trivial nebentypus is tested
-  against the old forms of trivial nebentypus alone, and the Petersson product of two such forms
-  at level `Γ₁(N)` is a fixed positive multiple of their product at level `Γ₀(N)`
-  (`CuspForm.peterssonInnerCosets_restrict_restrict`), so the two pairings detect the same
-  orthogonality.
-* On `S_k(N, 1)` the operator `𝒲_Q` commutes with the Hecke operators `Tₙ` for `n` prime to `Q`:
-  it commutes with the action of every double coset of determinant prime to `Q`
-  (`TauCeti.commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`), and those `Tₙ` lie in
-  the subring such cosets generate
-  (`HeckeRing.GL2.commute_map_heckeTCompositeGamma0_of_forall_coprimeDetCoset`).
+* $`\mathcal{W}_Q` preserves the new subspace at trivial nebentypus. It preserves the old subspace
+  ({name}`TauCeti.Nat.IsExactDivisor.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsOld`)
+  and is Petersson self-adjoint on $`S_k(\Gamma_0(N))`. Newness of a form of trivial nebentypus is
+  tested against the old forms of trivial nebentypus alone, and the Petersson product of two such
+  forms at level $`\Gamma_1(N)` is a fixed positive multiple of their product at level
+  $`\Gamma_0(N)` ({name}`CuspForm.peterssonInnerCosets_restrict_restrict`), so the two pairings
+  detect the same orthogonality.
+* On $`S_k(N, 1)` the operator $`\mathcal{W}_Q` commutes with the Hecke operators $`T_n` for $`n`
+  prime to $`Q`: it commutes with the action of every double coset of determinant prime to $`Q`
+  ({name}`TauCeti.commute_atkinLehnerOperatorCusp_heckeSlashGamma0CuspFormEnd`), and those $`T_n`
+  lie in the subring such cosets generate
+  ({name}`HeckeRing.GL2.commute_map_heckeTCompositeGamma0_of_forall_coprimeDetCoset`).
 * Multiplicity one, in the form
-  `HeckeRing.GL2.exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew` for a
-  commuting involution: `𝒲_Q f` is a good Hecke eigenvector in the new part with the eigenvalues
-  of `f`, hence a multiple `ε • f`, and `𝒲_Q ∘ 𝒲_Q = 1` forces `ε ^ 2 = 1`.
+  {name}`HeckeRing.GL2.exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew` for a
+  commuting involution: $`\mathcal{W}_Q f` is a good Hecke eigenvector in the new part with the
+  eigenvalues of $`f`, hence a multiple $`\varepsilon \cdot f`, and
+  $`\mathcal{W}_Q \circ \mathcal{W}_Q = 1` forces $`\varepsilon^2 = 1`.
 
-For general nebentypus `χ`, the operator `W_Q` conjugates only the `Q`-part of the character,
-so it need not preserve `S_k(N, χ)`. The sign statement proved here treats trivial nebentypus.
+For general nebentypus $`\chi`, the operator $`W_Q` conjugates only the $`Q`-part of the character,
+so it need not preserve $`S_k(N, \chi)`. The sign statement proved here treats trivial nebentypus.
 
 ## Main definitions
 
-* `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerCharCuspOneEnd`: `𝒲_Q` on the
-  trivial-nebentypus space `S_k(N, 1)`, transported from `S_k(Γ₀(N))`.
-* `HeckeRing.GL2.Newform.toCuspFormGamma0`: a newform of trivial nebentypus, as a cusp form on
-  `Γ₀(N)`.
-* `HeckeRing.GL2.Newform.atkinLehnerSign`: the Atkin–Lehner sign `ε_Q(f)` of a newform of
-  trivial nebentypus.
+* {forward}`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerCharCuspOneEnd`: $`\mathcal{W}_Q` on the
+  trivial-nebentypus space $`S_k(N, 1)`, transported from $`S_k(\Gamma_0(N))`.
+* {forward}`HeckeRing.GL2.Newform.toCuspFormGamma0`: a newform of trivial nebentypus, as a cusp form
+  on $`\Gamma_0(N)`.
+* {forward}`HeckeRing.GL2.Newform.atkinLehnerSign`: the Atkin–Lehner sign $`\varepsilon_Q(f)` of a
+  newform of trivial nebentypus.
 
 ## Main results
 
-* `TauCeti.Nat.IsExactDivisor.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsNew`: `𝒲_Q`
-  preserves the new subspace at trivial nebentypus.
-* `commute_normalizedAtkinLehnerCharCuspOneEnd_heckeRingHomCuspCharSpace` (in the namespace
-  `TauCeti.Nat.IsExactDivisor`): on `S_k(N, 1)`, `𝒲_Q` commutes with `Tₙ` for every `n` prime
-  to `Q`.
-* `exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew` (same namespace):
-  a nonzero form in the new part of `S_k(N, 1)` that is an eigenvector of every good `Tₚ`
-  satisfies `𝒲_Q f = ε • f` with `ε = 1` or `ε = -1`.
-* `normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_atkinLehnerSign_smul` and
-  `atkinLehnerSign_eq_one_or_neg_one` (in the namespace `HeckeRing.GL2.Newform`): the eigenvalue
-  equation and the sign law of `ε_Q(f)`.
-* `HeckeRing.GL2.Newform.atkinLehnerSign_mul`, `HeckeRing.GL2.Newform.atkinLehnerSign_self`,
-  `HeckeRing.GL2.Newform.prod_atkinLehnerSign_primePow_eq_frickeSign`: the signs are
-  multiplicative on coprime exact divisors, `ε_N(f)` is the Fricke sign, and the signs at the
-  maximal prime powers of `N` multiply to it.
+* {forward}`TauCeti.Nat.IsExactDivisor.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsNew`:
+  $`\mathcal{W}_Q` preserves the new subspace at trivial nebentypus.
+* {forward (full := TauCeti.Nat.IsExactDivisor.commute_normalizedAtkinLehnerCharCuspOneEnd_heckeRingHomCuspCharSpace)}`commute_normalizedAtkinLehnerCharCuspOneEnd_heckeRingHomCuspCharSpace`
+  (in the namespace {name}`TauCeti.Nat.IsExactDivisor`): on $`S_k(N, 1)`, $`\mathcal{W}_Q` commutes
+  with $`T_n` for every $`n` prime to $`Q`.
+* {forward (full := TauCeti.Nat.IsExactDivisor.exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew)}`exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew`
+  (same namespace): a nonzero form in the new part of $`S_k(N, 1)` that is an eigenvector of every
+  good $`T_p` satisfies $`\mathcal{W}_Q f = \varepsilon \cdot f` with $`\varepsilon = 1` or
+  $`\varepsilon = -1`.
+* {forward (full := HeckeRing.GL2.Newform.normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_atkinLehnerSign_smul)}`normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_atkinLehnerSign_smul`
+  and
+  {forward (full := HeckeRing.GL2.Newform.atkinLehnerSign_eq_one_or_neg_one)}`atkinLehnerSign_eq_one_or_neg_one`
+  (in the namespace {name}`HeckeRing.GL2.Newform`): the eigenvalue equation and the sign law of
+  $`\varepsilon_Q(f)`.
+* {forward}`HeckeRing.GL2.Newform.atkinLehnerSign_mul`,
+  {forward}`HeckeRing.GL2.Newform.atkinLehnerSign_self`,
+  {forward}`HeckeRing.GL2.Newform.prod_atkinLehnerSign_primePow_eq_frickeSign`: the signs are
+  multiplicative on coprime exact divisors, $`\varepsilon_N(f)` is the Fricke sign, and the signs at
+  the maximal prime powers of $`N` multiply to it.
 
 ## References
 
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.15.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.10.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.15.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.10.
 -/
 
 public section
@@ -93,11 +103,11 @@ variable {N Q R : ℕ} [NeZero N] {k : ℤ}
 
 namespace Nat.IsExactDivisor
 
-/-! ### `𝒲_Q` preserves the new subspace at trivial nebentypus -/
+/-! ### $`\mathcal{W}_Q` preserves the new subspace at trivial nebentypus -/
 
-/-- **The normalized Atkin–Lehner operator preserves the new subspace at trivial nebentypus.**
-For a cusp form `f` on `Γ₀(N)` whose restriction to `Γ₁(N)` is new, the restriction of `𝒲_Q f`
-is again new, for every exact divisor `Q ∥ N`. -/
+/-- *The normalized Atkin–Lehner operator preserves the new subspace at trivial nebentypus.* For a
+cusp form {lean}`f` on $`\Gamma_0(N)` whose restriction to $`\Gamma_1(N)` is new, the restriction of
+$`\mathcal{W}_Q f` is again new, for every exact divisor {lean}`Q ∥ N`. -/
 theorem restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsNew (h : Q ∥ N)
     {f : CuspForm ((Gamma0 N).map (mapGL ℝ)) k}
     (hf : CuspForm.restrict (Gamma1_map_le_Gamma0_map N) f ∈ cuspFormsNew N k) :
@@ -121,23 +131,23 @@ theorem restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsNew (h : Q ∥ N
   exact CuspForm.mem_peterssonOrthogonal_iff.mp hf _
     (h.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsOld hGold)
 
-/-! ### `𝒲_Q` on `S_k(N, 1)` and its commutation with the good Hecke operators -/
+/-! ### $`\mathcal{W}_Q` on $`S_k(N, 1)` and its commutation with the good Hecke operators -/
 
-/-- **The normalized Atkin–Lehner operator on the trivial-nebentypus space** `S_k(N, 1)`: the
-operator `𝒲_Q` of `S_k(Γ₀(N))`, transported along the identification
-`cuspFormCharSpaceOneEquiv : S_k(N, 1) ≃ S_k(Γ₀(N))`. -/
+/-- *The normalized Atkin–Lehner operator on the trivial-nebentypus space* $`S_k(N, 1)`: the
+operator $`\mathcal{W}_Q` of $`S_k(\Gamma_0(N))`, transported along the identification
+$`\operatorname{cuspFormCharSpaceOneEquiv} : S_k(N, 1) \simeq S_k(\Gamma_0(N))`. -/
 noncomputable def normalizedAtkinLehnerCharCuspOneEnd (h : Q ∥ N) (k : ℤ) :
     Module.End ℂ (cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)) :=
   (cuspFormCharSpaceOneEquiv N k).symm.conj (h.normalizedAtkinLehnerOperatorCusp k)
 
-/-- Defining equation for the sealed `normalizedAtkinLehnerCharCuspOneEnd`: it is the conjugate
-of `𝒲_Q` by the identification `S_k(N, 1) ≃ S_k(Γ₀(N))`. -/
+/-- Defining equation for the sealed {name}`normalizedAtkinLehnerCharCuspOneEnd`: it is the
+conjugate of $`\mathcal{W}_Q` by the identification $`S_k(N, 1) \simeq S_k(\Gamma_0(N))`. -/
 theorem normalizedAtkinLehnerCharCuspOneEnd_def (h : Q ∥ N) (k : ℤ) :
     h.normalizedAtkinLehnerCharCuspOneEnd k =
       (cuspFormCharSpaceOneEquiv N k).symm.conj (h.normalizedAtkinLehnerOperatorCusp k) := (rfl)
 
-/-- `normalizedAtkinLehnerCharCuspOneEnd` moves a form to `S_k(Γ₀(N))`, applies `𝒲_Q` and moves
-back. -/
+/-- {name}`normalizedAtkinLehnerCharCuspOneEnd` moves a form to $`S_k(\Gamma_0(N))`, applies
+$`\mathcal{W}_Q` and moves back. -/
 @[simp]
 theorem normalizedAtkinLehnerCharCuspOneEnd_apply (h : Q ∥ N) (k : ℤ)
     (f : cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)) :
@@ -146,17 +156,18 @@ theorem normalizedAtkinLehnerCharCuspOneEnd_apply (h : Q ∥ N) (k : ℤ)
   rw [normalizedAtkinLehnerCharCuspOneEnd_def, LinearEquiv.conj_apply_apply,
     LinearEquiv.symm_symm]
 
-/-- Read on `S_k(Γ₀(N))`, `normalizedAtkinLehnerCharCuspOneEnd` is `𝒲_Q`. Not a simp lemma:
-`simp` derives it from `normalizedAtkinLehnerCharCuspOneEnd_apply`. -/
+/-- Read on $`S_k(\Gamma_0(N))`, {name}`normalizedAtkinLehnerCharCuspOneEnd` is $`\mathcal{W}_Q`.
+Not a simp lemma: {tactic}`simp` derives it from {name}`normalizedAtkinLehnerCharCuspOneEnd_apply`.
+-/
 theorem cuspFormCharSpaceOneEquiv_normalizedAtkinLehnerCharCuspOneEnd_apply (h : Q ∥ N) (k : ℤ)
     (f : cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)) :
     cuspFormCharSpaceOneEquiv N k (h.normalizedAtkinLehnerCharCuspOneEnd k f) =
       h.normalizedAtkinLehnerOperatorCusp k (cuspFormCharSpaceOneEquiv N k f) := by
   rw [normalizedAtkinLehnerCharCuspOneEnd_apply, LinearEquiv.apply_symm_apply]
 
-/-- On underlying cusp forms of level `Γ₁(N)`, `normalizedAtkinLehnerCharCuspOneEnd` is the
-restriction of `𝒲_Q` applied on `S_k(Γ₀(N))`. Not a simp lemma: `simp` derives it from
-`normalizedAtkinLehnerCharCuspOneEnd_apply`. -/
+/-- On underlying cusp forms of level $`\Gamma_1(N)`, {name}`normalizedAtkinLehnerCharCuspOneEnd` is
+the restriction of $`\mathcal{W}_Q` applied on $`S_k(\Gamma_0(N))`. Not a simp lemma: {tactic}`simp`
+derives it from {name}`normalizedAtkinLehnerCharCuspOneEnd_apply`. -/
 theorem coe_normalizedAtkinLehnerCharCuspOneEnd_apply (h : Q ∥ N) (k : ℤ)
     (f : cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)) :
     ((h.normalizedAtkinLehnerCharCuspOneEnd k f : cuspFormCharSpace k 1) :
@@ -165,8 +176,9 @@ theorem coe_normalizedAtkinLehnerCharCuspOneEnd_apply (h : Q ∥ N) (k : ℤ)
         (h.normalizedAtkinLehnerOperatorCusp k (cuspFormCharSpaceOneEquiv N k f)) := by
   rw [normalizedAtkinLehnerCharCuspOneEnd_apply, coe_cuspFormCharSpaceOneEquiv_symm_apply]
 
-/-- `𝒲_Q` commutes with the Hecke action of a single double coset of determinant prime to `Q` on
-`S_k(N, 1)`: the `Γ₀(N)` commutation, read through `S_k(N, 1) ≃ S_k(Γ₀(N))`. -/
+/-- $`\mathcal{W}_Q` commutes with the Hecke action of a single double coset of determinant prime to
+{lean}`Q` on $`S_k(N, 1)`: the $`\Gamma_0(N)` commutation, read through
+$`S_k(N, 1) \simeq S_k(\Gamma_0(N))`. -/
 private lemma commute_normalizedAtkinLehnerCharCuspOneEnd_single (h : Q ∥ N)
     {D : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))}
     (hD : CoprimeDetCoset N Q D) (c : ℤ) :
@@ -188,10 +200,11 @@ private lemma commute_normalizedAtkinLehnerCharCuspOneEnd_single (h : Q ∥ N)
     exact hΓ₀
   simp [key]
 
-/-- **The normalized Atkin–Lehner operator commutes with the Hecke operators away from `Q` on
-`S_k(N, 1)`**: for `n` prime to `Q`, `𝒲_Q Tₙ = Tₙ 𝒲_Q`. Such `Tₙ` lie in the subring generated
-by the double cosets of determinant prime to `Q`, each of which commutes with `𝒲_Q`. In
-particular `𝒲_Q` commutes with every good Hecke operator, `n` prime to `N`. -/
+/-- *The normalized Atkin–Lehner operator commutes with the Hecke operators away from {lean}`Q` on
+$`S_k(N, 1)`*: for {lean}`n` prime to {lean}`Q`, $`\mathcal{W}_Q T_n = T_n \mathcal{W}_Q`. Such
+$`T_n` lie in the subring generated by the double cosets of determinant prime to {lean}`Q`, each of
+which commutes with $`\mathcal{W}_Q`. In particular $`\mathcal{W}_Q` commutes with every good Hecke
+operator, {lean}`n` prime to {lean}`N`. -/
 theorem commute_normalizedAtkinLehnerCharCuspOneEnd_heckeRingHomCuspCharSpace (h : Q ∥ N)
     {n : ℕ} (hn : Nat.Coprime n Q) :
     Commute (h.normalizedAtkinLehnerCharCuspOneEnd k)
@@ -201,9 +214,9 @@ theorem commute_normalizedAtkinLehnerCharCuspOneEnd_heckeRingHomCuspCharSpace (h
 
 /-! ### The Atkin–Lehner sign -/
 
-/-- **The Atkin–Lehner sign**: a nonzero cusp form in the new part of `S_k(N, 1)` that is an
-eigenvector of `Tₚ` at every prime `p ∤ N` is, read on `S_k(Γ₀(N))`, an eigenvector of the
-normalized Atkin–Lehner operator `𝒲_Q`, with eigenvalue `1` or `-1`. -/
+/-- *The Atkin–Lehner sign*: a nonzero cusp form in the new part of $`S_k(N, 1)` that is an
+eigenvector of $`T_p` at every prime $`p \nmid N` is, read on $`S_k(\Gamma_0(N))`, an eigenvector of
+the normalized Atkin–Lehner operator $`\mathcal{W}_Q`, with eigenvalue $`1` or $`-1`. -/
 theorem exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew (h : Q ∥ N)
     {f : cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)}
     (ha : ∀ p : ℕ, p.Prime → Nat.Coprime p N → ∃ c : ℂ,
@@ -249,36 +262,38 @@ variable {N Q R : ℕ} [NeZero N] {k : ℤ}
 
 namespace Newform
 
-/-! ### A newform of trivial nebentypus on `Γ₀(N)` -/
+/-! ### A newform of trivial nebentypus on $`\Gamma_0(N)` -/
 
-/-- **A newform of trivial nebentypus, as a cusp form on `Γ₀(N)`**: the same function on `ℍ`,
-re-read as a form for the bare group `Γ₀(N)` under the identification `S_k(N, 1) ≃ S_k(Γ₀(N))`.
-This is the carrier on which the Atkin–Lehner operators act. -/
+/-- *A newform of trivial nebentypus, as a cusp form on $`\Gamma_0(N)`*: the same function on
+$`\mathbb{H}`, re-read as a form for the bare group $`\Gamma_0(N)` under the identification
+$`S_k(N, 1) \simeq S_k(\Gamma_0(N))`. This is the carrier on which the Atkin–Lehner operators act.
+-/
 noncomputable def toCuspFormGamma0 (f : Newform N k) (hχ : f.χ = 1) :
     CuspForm ((Gamma0 N).map (mapGL ℝ)) k :=
   cuspFormCharSpaceOneEquiv N k ⟨f.toCuspForm, hχ ▸ f.mem_charSpace⟩
 
-/-- `toCuspFormGamma0` does not change the underlying function on `ℍ`. -/
+/-- {name}`toCuspFormGamma0` does not change the underlying function on $`\mathbb{H}`. -/
 @[simp]
 theorem coe_toCuspFormGamma0 (f : Newform N k) (hχ : f.χ = 1) :
     ⇑(f.toCuspFormGamma0 hχ) = ⇑f.toCuspForm :=
   coe_cuspFormCharSpaceOneEquiv_apply _
 
-/-- Restricting `toCuspFormGamma0` back to `Γ₁(N)` recovers the newform. -/
+/-- Restricting {name}`toCuspFormGamma0` back to $`\Gamma_1(N)` recovers the newform. -/
 @[simp]
 theorem restrict_toCuspFormGamma0 (f : Newform N k) (hχ : f.χ = 1) :
     CuspForm.restrict (Gamma1_map_le_Gamma0_map N) (f.toCuspFormGamma0 hχ) = f.toCuspForm :=
   CuspForm.ext fun τ ↦ by simp [CuspForm.coe_restrict]
 
-/-- A newform of trivial nebentypus is nonzero on `Γ₀(N)`. -/
+/-- A newform of trivial nebentypus is nonzero on $`\Gamma_0(N)`. -/
 theorem toCuspFormGamma0_ne_zero (f : Newform N k) (hχ : f.χ = 1) :
     f.toCuspFormGamma0 hχ ≠ 0 := fun h0 ↦
   f.ne_zero (DFunLike.coe_injective (by rw [← f.coe_toCuspFormGamma0 hχ, h0]; rfl))
 
 /-! ### The Atkin–Lehner signs -/
 
-/-- **The Atkin–Lehner sign of a newform of trivial nebentypus exists**: `𝒲_Q f = ε • f` with
-`ε = 1` or `ε = -1`, for every exact divisor `Q ∥ N`. -/
+/-- *The Atkin–Lehner sign of a newform of trivial nebentypus exists*:
+$`\mathcal{W}_Q f = \varepsilon \cdot f` with $`\varepsilon = 1` or $`\varepsilon = -1`, for every
+exact divisor {lean}`Q ∥ N`. -/
 theorem exists_normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_smul (f : Newform N k)
     (hχ : f.χ = 1) (h : Q ∥ N) :
     ∃ ε : ℂ, (ε = 1 ∨ ε = -1) ∧
@@ -291,8 +306,9 @@ theorem exists_normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_smul (f : N
   exact h.exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew (f := ⟨F, hmem⟩)
     (fun p hp hpN ↦ ⟨a ⟨p, hp.pos⟩ hpN, heig ⟨p, hp.pos⟩ hpN⟩) hnew hne
 
-/-- **The Atkin–Lehner sign** `ε_Q(f)` of a newform of trivial nebentypus at an exact divisor
-`Q ∥ N`: the eigenvalue of the normalized Atkin–Lehner operator `𝒲_Q` on `f`. -/
+/-- *The Atkin–Lehner sign* $`\varepsilon_Q(f)` of a newform of trivial nebentypus at an exact
+divisor {lean}`Q ∥ N`: the eigenvalue of the normalized Atkin–Lehner operator $`\mathcal{W}_Q` on
+{lean}`f`. -/
 noncomputable def atkinLehnerSign (f : Newform N k) (hχ : f.χ = 1) (h : Q ∥ N) : ℂ :=
   (f.exists_normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_smul hχ h).choose
 
@@ -304,7 +320,7 @@ theorem normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_atkinLehnerSign_sm
       f.atkinLehnerSign hχ h • f.toCuspFormGamma0 hχ :=
   (f.exists_normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_smul hχ h).choose_spec.2
 
-/-- The Atkin–Lehner sign of a trivial-nebentypus newform is `1` or `-1`. -/
+/-- The Atkin–Lehner sign of a trivial-nebentypus newform is $`1` or $`-1`. -/
 theorem atkinLehnerSign_eq_one_or_neg_one (f : Newform N k) (hχ : f.χ = 1) (h : Q ∥ N) :
     f.atkinLehnerSign hχ h = 1 ∨ f.atkinLehnerSign hχ h = -1 :=
   (f.exists_normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_smul hχ h).choose_spec.1
@@ -326,15 +342,16 @@ theorem atkinLehnerSign_congr (f : Newform N k) (hχ : f.χ = 1) {Q' : ℕ} (h :
   subst e
   rfl
 
-/-- **The sign at `Q = 1` is `1`**, `𝒲_1` being the identity. -/
+/-- *The sign at $`Q = 1` is $`1`*, $`\mathcal{W}_1` being the identity. -/
 @[simp]
 theorem atkinLehnerSign_one (f : Newform N k) (hχ : f.χ = 1) (h : 1 ∥ N) :
     f.atkinLehnerSign hχ h = 1 :=
   f.atkinLehnerSign_eq_of_normalizedAtkinLehnerOperatorCusp_eq_smul hχ h
     (by rw [h.normalizedAtkinLehnerOperatorCusp_one, one_smul])
 
-/-- **The signs are multiplicative on coprime exact divisors**: `ε_{Q R}(f) = ε_Q(f) ε_R(f)`
-when `Q` and `R` are coprime, since `𝒲_R ∘ 𝒲_Q = 𝒲_{Q R}`. -/
+/-- *The signs are multiplicative on coprime exact divisors*:
+$`\varepsilon_{Q R}(f) = \varepsilon_Q(f) \varepsilon_R(f)` when {lean}`Q` and {lean}`R` are
+coprime, since $`\mathcal{W}_R \circ \mathcal{W}_Q = \mathcal{W}_{Q R}`. -/
 theorem atkinLehnerSign_mul (f : Newform N k) (hχ : f.χ = 1) (hQ : Q ∥ N) (hR : R ∥ N)
     (hQR : Nat.Coprime Q R) :
     f.atkinLehnerSign hχ (hQ.mul hR hQR) = f.atkinLehnerSign hχ hQ * f.atkinLehnerSign hχ hR := by
@@ -344,8 +361,8 @@ theorem atkinLehnerSign_mul (f : Newform N k) (hχ : f.χ = 1) (hQ : Q ∥ N) (h
     f.normalizedAtkinLehnerOperatorCusp_toCuspFormGamma0_eq_atkinLehnerSign_smul hχ hR, smul_smul,
     mul_comm]
 
-/-- **The sign at `Q = N` is the Fricke sign**: `𝒲_N` is the normalized Fricke operator, read
-on `Γ₀(N)`. -/
+/-- *The sign at $`Q = N` is the Fricke sign*: $`\mathcal{W}_N` is the normalized Fricke operator,
+read on $`\Gamma_0(N)`. -/
 @[simp]
 theorem atkinLehnerSign_self (f : Newform N k) (hχ : f.χ = 1) (h : N ∥ N) :
     f.atkinLehnerSign hχ h = f.frickeSign hχ := by
@@ -355,9 +372,10 @@ theorem atkinLehnerSign_self (f : Newform N k) (hχ : f.χ = 1) (h : N ∥ N) :
     ← coe_normalizedFrickeOperatorCusp, f.normalizedFrickeOperatorCusp_eq_frickeSign_smul hχ]
   simp
 
-/-- **The sign at an exact divisor is the product of the signs at its maximal prime powers**:
-`ε_{∏ p ∈ s, p ^ v_p(N)}(f) = ∏ p ∈ s, ε_{p ^ v_p(N)}(f)` for every finite set `s` of naturals;
-an index outside `N.primeFactors` has exponent `0` and contributes `ε_1(f) = 1`. -/
+/-- *The sign at an exact divisor is the product of the signs at its maximal prime powers*:
+$`\varepsilon_{\prod_{p \in s} p^{v_p(N)}}(f) = \prod_{p \in s} \varepsilon_{p^{v_p(N)}}(f)` for
+every finite set {lean}`s` of naturals; an index outside {lean}`N.primeFactors` has exponent $`0`
+and contributes $`\varepsilon_1(f) = 1`. -/
 theorem atkinLehnerSign_prodPrimePow (f : Newform N k) (hχ : f.χ = 1) (s : Finset ℕ) :
     f.atkinLehnerSign hχ (TauCeti.Nat.isExactDivisor_prodPrimePow (s := s)) =
       ∏ p ∈ s, f.atkinLehnerSign hχ (TauCeti.Nat.isExactDivisor_primePow (p := p)) := by
@@ -371,8 +389,8 @@ theorem atkinLehnerSign_prodPrimePow (f : Newform N k) (hχ : f.χ = 1) (s : Fin
         TauCeti.Nat.isExactDivisor_prodPrimePow (TauCeti.Nat.coprime_primePow_prodPrimePow hps)]
     exact f.atkinLehnerSign_congr hχ _ _ (TauCeti.Nat.prodPrimePow_insert hps)
 
-/-- **The Atkin–Lehner signs multiply to the Fricke sign**:
-`∏_{p ∣ N} ε_{p ^ v_p(N)}(f) = ε_N(f)`. -/
+/-- *The Atkin–Lehner signs multiply to the Fricke sign*:
+$`\prod_{p \mid N} \varepsilon_{p^v_p(N)}(f) = \varepsilon_N(f)`. -/
 theorem prod_atkinLehnerSign_primePow_eq_frickeSign (f : Newform N k) (hχ : f.χ = 1) :
     ∏ p ∈ N.primeFactors, f.atkinLehnerSign hχ (TauCeti.Nat.isExactDivisor_primePow (p := p)) =
       f.frickeSign hχ := by

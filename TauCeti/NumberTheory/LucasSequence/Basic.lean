@@ -7,49 +7,56 @@ module
 
 public import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lucas sequences of the first and second kinds
 
-For a commutative ring `R` and parameters `P Q : R`, the Lucas sequence of the first kind
-`lucasU P Q : ℕ → R` and the Lucas sequence of the second kind `lucasV P Q : ℕ → R` are defined by
-the three-term linear recurrence `u (n + 2) = P * u (n + 1) - Q * u n` with initial values
-`lucasU P Q 0 = 0`, `lucasU P Q 1 = 1` and `lucasV P Q 0 = 2`, `lucasV P Q 1 = P`.
+For a commutative ring $`R` and parameters $`P, Q \in R`, the Lucas sequence of the first kind
+$`\operatorname{lucasU}(P, Q) : \mathbb{N} \to R` and the Lucas sequence of the second kind
+$`\operatorname{lucasV}(P, Q) : \mathbb{N} \to R` are defined by the three-term linear recurrence
+$`u(n + 2) = P \cdot u(n + 1) - Q \cdot u(n)` with initial values
+$`\operatorname{lucasU}(P, Q, 0) = 0`, $`\operatorname{lucasU}(P, Q, 1) = 1` and
+$`\operatorname{lucasV}(P, Q, 0) = 2`, $`\operatorname{lucasV}(P, Q, 1) = P`.
 
-No coprimality, nonvanishing, or non-degeneracy hypothesis is imposed on `P` or `Q`: degenerate
-and repeated-root specializations such as `lucasU 2 1 n = n` and `lucasU 0 1 2 = 0` are retained,
-and universal polynomial identities in `P` and `Q` hold in every commutative ring, including
-characteristic `2`.
+No coprimality, nonvanishing, or non-degeneracy hypothesis is imposed on $`P` or $`Q`: degenerate
+and repeated-root specializations such as $`\operatorname{lucasU}(2, 1, n) = n` and
+$`\operatorname{lucasU}(0, 1, 2) = 0` are retained, and universal polynomial identities in $`P` and
+$`Q` hold in every commutative ring, including characteristic $`2`.
 
 ## Main definitions
 
-* `TauCeti.lucasU`: the Lucas sequence of the first kind `Uₙ(P, Q)`.
-* `TauCeti.lucasV`: the Lucas sequence of the second kind `Vₙ(P, Q)`.
+* {forward}`TauCeti.lucasU`: the Lucas sequence of the first kind $`U_n(P, Q)`.
+* {forward}`TauCeti.lucasV`: the Lucas sequence of the second kind $`V_n(P, Q)`.
 
 ## Main results
 
-* `TauCeti.map_lucasU`, `TauCeti.map_lucasV`: compatibility with ring homomorphisms.
-* `TauCeti.eq_mul_lucasU_succ_sub_of_linearRec₂`: for any sequence satisfying
-  `u (n + 2) = P * u (n + 1) - Q * u n`, expands positive-index terms as
-  `u (n + 1) = u 1 * lucasU P Q (n + 1) - Q * u 0 * lucasU P Q n`.
-* `TauCeti.lucasU_add_add_one`: the addition formula
-  `U_{m + n + 1} = U_{m + 1} * U_{n + 1} - Q * U_m * U_n`.
-* `TauCeti.lucasU_succ_sq_sub_mul`: Cassini's identity `U_{n + 1} ^ 2 - U_{n + 2} * U_n = Q ^ n`.
-* `TauCeti.lucasV_sq_sub_mul_lucasU_sq`: the Lucas discriminant identity
-  `V_n ^ 2 - (P ^ 2 - 4 * Q) * U_n ^ 2 = 4 * Q ^ n`.
-* `TauCeti.lucasU_two_mul`, `TauCeti.lucasU_two_mul_add_one`, `TauCeti.lucasV_two_mul`,
-  `TauCeti.lucasV_two_mul_add_one`: the index-doubling identities `U_{2 n} = U_n * V_n`,
-  `U_{2 n + 1} = U_{n + 1} ^ 2 - Q * U_n ^ 2`, `V_{2 n} = V_n ^ 2 - 2 * Q ^ n`, and
-  `V_{2 n + 1} = V_{n + 1} * V_n - P * Q ^ n`.
-* `TauCeti.lucasU_mul`, `TauCeti.lucasV_mul`: the index-multiplication identities
-  `U_{m * n}(P, Q) = U_m(P, Q) * U_n(V_m(P, Q), Q ^ m)` and
-  `V_{m * n}(P, Q) = V_n(V_m(P, Q), Q ^ m)`.
+* {forward}`TauCeti.map_lucasU`, {forward}`TauCeti.map_lucasV`: compatibility with ring
+  homomorphisms.
+* {forward}`TauCeti.eq_mul_lucasU_succ_sub_of_linearRec₂`: for any sequence satisfying
+  $`u(n + 2) = P \cdot u(n + 1) - Q \cdot u(n)`, expands positive-index terms as
+  $`u(n + 1) = u(1) \cdot \operatorname{lucasU}(P, Q, n + 1) - Q \cdot u(0) \cdot \operatorname{lucasU}(P, Q, n)`.
+* {forward}`TauCeti.lucasU_add_add_one`: the addition formula
+  $`U_{m + n + 1} = U_{m + 1} \cdot U_{n + 1} - Q \cdot U_m \cdot U_n`.
+* {forward}`TauCeti.lucasU_succ_sq_sub_mul`: Cassini's identity
+  $`U_{n + 1}^2 - U_{n + 2} \cdot U_n = Q^n`.
+* {forward}`TauCeti.lucasV_sq_sub_mul_lucasU_sq`: the Lucas discriminant identity
+  $`V_n^2 - (P^2 - 4 \cdot Q) \cdot U_n^2 = 4 \cdot Q^n`.
+* {forward}`TauCeti.lucasU_two_mul`, {forward}`TauCeti.lucasU_two_mul_add_one`,
+  {forward}`TauCeti.lucasV_two_mul`, {forward}`TauCeti.lucasV_two_mul_add_one`: the index-doubling
+  identities $`U_{2 n} = U_n \cdot V_n`, $`U_{2 n + 1} = U_{n + 1}^2 - Q \cdot U_n^2`,
+  $`V_{2 n} = V_n^2 - 2 \cdot Q^n`, and $`V_{2 n + 1} = V_{n + 1} \cdot V_n - P \cdot Q^n`.
+* {forward}`TauCeti.lucasU_mul`, {forward}`TauCeti.lucasV_mul`: the index-multiplication identities
+  $`U_{m \cdot n}(P, Q) = U_m(P, Q) \cdot U_n(V_m(P, Q), Q^m)` and
+  $`V_{m \cdot n}(P, Q) = V_n(V_m(P, Q), Q^m)`.
 
 ## References
 
-* R. D. Carmichael, *On the numerical factors of the arithmetic forms αⁿ ± βⁿ*, Annals of
-  Mathematics (2) **15** (1913), 30–48.
-* P. Bala, *Divisibility sequences from strong divisibility sequences*, OEIS A238600 note (2014).
+* R. D. Carmichael, _On the numerical factors of the arithmetic forms αⁿ ± βⁿ_, Annals of
+  Mathematics (2) *15* (1913), 30–48.
+* P. Bala, _Divisibility sequences from strong divisibility sequences_, OEIS A238600 note (2014).
 -/
 
 public section
@@ -60,8 +67,8 @@ section Definitions
 
 variable {R : Type*} [CommRing R]
 
-/-- The Lucas sequence of the first kind `Uₙ(P, Q)` over a commutative ring `R`, defined by
-`U₀ = 0`, `U₁ = 1`, and `U_{n + 2} = P * U_{n + 1} - Q * U_n`. -/
+/-- The Lucas sequence of the first kind $`U_n(P, Q)` over a commutative ring {lean}`R`, defined by
+$`U_0 = 0`, $`U_1 = 1`, and $`U_{n + 2} = P \cdot U_{n + 1} - Q \cdot U_n`. -/
 def lucasU (P Q : R) : ℕ → R
   | 0 => 0
   | 1 => 1
@@ -77,25 +84,25 @@ theorem lucasU_one (P Q : R) : lucasU P Q 1 = 1 := (rfl)
 theorem lucasU_add_two (P Q : R) (n : ℕ) :
     lucasU P Q (n + 2) = P * lucasU P Q (n + 1) - Q * lucasU P Q n := (rfl)
 
-/-- Value of `lucasU` at index `2`: `U₂(P, Q) = P`. -/
+/-- Value of {name}`lucasU` at index $`2`: $`U_2(P, Q) = P`. -/
 @[simp, grind =]
 theorem lucasU_two (P Q : R) : lucasU P Q 2 = P := by
   simp [lucasU]
 
-/-- Value of `lucasU` at index `3`: `U₃(P, Q) = P ^ 2 - Q`. -/
+/-- Value of {name}`lucasU` at index $`3`: $`U_3(P, Q) = P^2 - Q`. -/
 theorem lucasU_three (P Q : R) : lucasU P Q 3 = P ^ 2 - Q := by
   simp only [lucasU]
   ring
 
-/-- Three-term recurrence for `lucasU` at any index `n ≥ 2`. -/
+/-- Three-term recurrence for {name}`lucasU` at any index $`n \ge 2`. -/
 theorem lucasU_of_two_le (P Q : R) {n : ℕ} (hn : 2 ≤ n) :
     lucasU P Q n = P * lucasU P Q (n - 1) - Q * lucasU P Q (n - 2) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [add_comm]
   exact lucasU_add_two P Q k
 
-/-- The Lucas sequence of the second kind `Vₙ(P, Q)` over a commutative ring `R`, defined by
-`V₀ = 2`, `V₁ = P`, and `V_{n + 2} = P * V_{n + 1} - Q * V_n`. -/
+/-- The Lucas sequence of the second kind $`V_n(P, Q)` over a commutative ring {lean}`R`, defined by
+$`V_0 = 2`, $`V_1 = P`, and $`V_{n + 2} = P \cdot V_{n + 1} - Q \cdot V_n`. -/
 def lucasV (P Q : R) : ℕ → R
   | 0 => 2
   | 1 => P
@@ -111,24 +118,24 @@ theorem lucasV_one (P Q : R) : lucasV P Q 1 = P := (rfl)
 theorem lucasV_add_two (P Q : R) (n : ℕ) :
     lucasV P Q (n + 2) = P * lucasV P Q (n + 1) - Q * lucasV P Q n := (rfl)
 
-/-- Value of `lucasV` at index `2`: `V₂(P, Q) = P ^ 2 - 2 * Q`. -/
+/-- Value of {name}`lucasV` at index $`2`: $`V_2(P, Q) = P^2 - 2 \cdot Q`. -/
 theorem lucasV_two (P Q : R) : lucasV P Q 2 = P ^ 2 - 2 * Q := by
   simp only [lucasV]
   ring
 
-/-- Value of `lucasV` at index `3`: `V₃(P, Q) = P ^ 3 - 3 * P * Q`. -/
+/-- Value of {name}`lucasV` at index $`3`: $`V_3(P, Q) = P^3 - 3 \cdot P \cdot Q`. -/
 theorem lucasV_three (P Q : R) : lucasV P Q 3 = P ^ 3 - 3 * P * Q := by
   simp only [lucasV]
   ring
 
-/-- Three-term recurrence for `lucasV` at any index `n ≥ 2`. -/
+/-- Three-term recurrence for {name}`lucasV` at any index $`n \ge 2`. -/
 theorem lucasV_of_two_le (P Q : R) {n : ℕ} (hn : 2 ≤ n) :
     lucasV P Q n = P * lucasV P Q (n - 1) - Q * lucasV P Q (n - 2) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [add_comm]
   exact lucasV_add_two P Q k
 
-/-- Ring homomorphisms commute with `lucasU`. -/
+/-- Ring homomorphisms commute with {name}`lucasU`. -/
 @[simp, grind =]
 theorem map_lucasU {S F : Type*} [CommRing S] [FunLike F R S] [RingHomClass F R S] (f : F)
     (P Q : R) (n : ℕ) : f (lucasU P Q n) = lucasU (f P) (f Q) n := by
@@ -136,7 +143,7 @@ theorem map_lucasU {S F : Type*} [CommRing S] [FunLike F R S] [RingHomClass F R 
   | zero | one => simp
   | more n ih₀ ih₁ => simp [ih₀, ih₁]
 
-/-- Ring homomorphisms commute with `lucasV`. -/
+/-- Ring homomorphisms commute with {name}`lucasV`. -/
 @[simp, grind =]
 theorem map_lucasV {S F : Type*} [CommRing S] [FunLike F R S] [RingHomClass F R S] (f : F)
     (P Q : R) (n : ℕ) : f (lucasV P Q n) = lucasV (f P) (f Q) n := by
@@ -145,12 +152,12 @@ theorem map_lucasV {S F : Type*} [CommRing S] [FunLike F R S] [RingHomClass F R 
   | one => simp
   | more n ih₀ ih₁ => simp [ih₀, ih₁]
 
-/-- Casting an integer `lucasU` term to `R` casts its parameters. -/
+/-- Casting an integer {name}`lucasU` term to {lean}`R` casts its parameters. -/
 @[simp, grind =]
 theorem intCast_lucasU (P Q : ℤ) (n : ℕ) : ((lucasU P Q n : ℤ) : R) = lucasU (P : R) (Q : R) n := by
   simpa only [eq_intCast] using map_lucasU (Int.castRingHom R) P Q n
 
-/-- Casting an integer `lucasV` term to `R` casts its parameters. -/
+/-- Casting an integer {name}`lucasV` term to {lean}`R` casts its parameters. -/
 @[simp, grind =]
 theorem intCast_lucasV (P Q : ℤ) (n : ℕ) : ((lucasV P Q n : ℤ) : R) = lucasV (P : R) (Q : R) n := by
   simpa only [eq_intCast] using map_lucasV (Int.castRingHom R) P Q n
@@ -209,8 +216,8 @@ theorem lucasV_zero_left_two_mul_add_one (Q : R) (n : ℕ) : lucasV 0 Q (2 * n +
 
 /-! ### Recurrence expansion and addition formulas -/
 
-/-- For any sequence satisfying `u (n + 2) = P * u (n + 1) - Q * u n`, expands positive-index terms
-as `u (n + 1) = u 1 * lucasU P Q (n + 1) - Q * u 0 * lucasU P Q n`. -/
+/-- For any sequence satisfying {lean}`u (n + 2) = P * u (n + 1) - Q * u n`, expands positive-index
+terms as {lean}`u (n + 1) = u 1 * lucasU P Q (n + 1) - Q * u 0 * lucasU P Q n`. -/
 theorem eq_mul_lucasU_succ_sub_of_linearRec₂ {P Q : R} {u : ℕ → R}
     (hu : ∀ n, u (n + 2) = P * u (n + 1) - Q * u n) (n : ℕ) :
     u (n + 1) = u 1 * lucasU P Q (n + 1) - Q * u 0 * lucasU P Q n := by
@@ -223,8 +230,8 @@ theorem eq_mul_lucasU_succ_sub_of_linearRec₂ {P Q : R} {u : ℕ → R}
     rw [hu (n + 1), ih₁, ih₀, lucasU_add_two P Q (n + 1), lucasU_add_two P Q n]
     ring
 
-/-- **Addition formula for `lucasU`**:
-`U_{m + n + 1} = U_{m + 1} * U_{n + 1} - Q * U_m * U_n`. -/
+/-- *Addition formula for {name}`lucasU`*:
+$`U_{m + n + 1} = U_{m + 1} \cdot U_{n + 1} - Q \cdot U_m \cdot U_n`. -/
 theorem lucasU_add_add_one (P Q : R) (m n : ℕ) :
     lucasU P Q (m + n + 1) =
       lucasU P Q (m + 1) * lucasU P Q (n + 1) - Q * lucasU P Q m * lucasU P Q n := by
@@ -232,7 +239,7 @@ theorem lucasU_add_add_one (P Q : R) (m n : ℕ) :
     eq_mul_lucasU_succ_sub_of_linearRec₂ (u := fun k ↦ lucasU P Q (m + k))
       (fun k ↦ by simpa only [add_assoc] using lucasU_add_two P Q (m + k)) n
 
-/-- Mixed addition formula expanding `lucasV` at `m + n + 1` in terms of `lucasU`. -/
+/-- Mixed addition formula expanding {name}`lucasV` at $`m + n + 1` in terms of {name}`lucasU`. -/
 theorem lucasV_add_add_one (P Q : R) (m n : ℕ) :
     lucasV P Q (m + n + 1) =
       lucasV P Q (m + 1) * lucasU P Q (n + 1) - Q * lucasV P Q m * lucasU P Q n := by
@@ -242,8 +249,8 @@ theorem lucasV_add_add_one (P Q : R) (m n : ℕ) :
 
 /-! ### Cross-relations, Cassini's identity, and the discriminant identity -/
 
-/-- Expresses `lucasV` in terms of two consecutive terms of `lucasU`:
-`V_n = 2 * U_{n + 1} - P * U_n`. -/
+/-- Expresses {name}`lucasV` in terms of two consecutive terms of {name}`lucasU`:
+$`V_n = 2 \cdot U_{n + 1} - P \cdot U_n`. -/
 theorem lucasV_eq_two_mul_lucasU_succ_sub (P Q : R) (n : ℕ) :
     lucasV P Q n = 2 * lucasU P Q (n + 1) - P * lucasU P Q n := by
   induction n using Nat.twoStepInduction with
@@ -255,19 +262,19 @@ theorem lucasV_eq_two_mul_lucasU_succ_sub (P Q : R) (n : ℕ) :
     rw [lucasV_add_two, ih₁, ih₀, lucasU_add_two (n := n + 1), lucasU_add_two (n := n)]
     ring
 
-/-- Twice `lucasU P Q (n + 1)` equals `P * lucasU P Q n + lucasV P Q n`. -/
+/-- Twice {lean}`lucasU P Q (n + 1)` equals {lean}`P * lucasU P Q n + lucasV P Q n`. -/
 theorem two_mul_lucasU_succ_eq (P Q : R) (n : ℕ) :
     2 * lucasU P Q (n + 1) = P * lucasU P Q n + lucasV P Q n := by
   rw [lucasV_eq_two_mul_lucasU_succ_sub]
   ring
 
-/-- Expresses `lucasV P Q (n + 1)` as `lucasU P Q (n + 2) - Q * lucasU P Q n`. -/
+/-- Expresses {lean}`lucasV P Q (n + 1)` as {lean}`lucasU P Q (n + 2) - Q * lucasU P Q n`. -/
 theorem lucasV_succ_eq_lucasU_add_two_sub (P Q : R) (n : ℕ) :
     lucasV P Q (n + 1) = lucasU P Q (n + 2) - Q * lucasU P Q n := by
   rw [lucasV_eq_two_mul_lucasU_succ_sub, lucasU_add_two]
   ring
 
-/-- **Cassini's identity for `lucasU`**: `U_{n + 1} ^ 2 - U_{n + 2} * U_n = Q ^ n`. -/
+/-- *Cassini's identity for {name}`lucasU`*: $`U_{n + 1}^2 - U_{n + 2} \cdot U_n = Q^n`. -/
 theorem lucasU_succ_sq_sub_mul (P Q : R) (n : ℕ) :
     lucasU P Q (n + 1) ^ 2 - lucasU P Q (n + 2) * lucasU P Q n = Q ^ n := by
   induction n with
@@ -280,7 +287,7 @@ theorem lucasU_succ_sq_sub_mul (P Q : R) (n : ℕ) :
           ring
       _ = Q ^ (n + 1) := by rw [ih, pow_succ']
 
-/-- **Lucas discriminant identity**: `V_n ^ 2 - (P ^ 2 - 4 * Q) * U_n ^ 2 = 4 * Q ^ n`. -/
+/-- *Lucas discriminant identity*: $`V_n^2 - (P^2 - 4 \cdot Q) \cdot U_n^2 = 4 \cdot Q^n`. -/
 theorem lucasV_sq_sub_mul_lucasU_sq (P Q : R) (n : ℕ) :
     lucasV P Q n ^ 2 - (P ^ 2 - 4 * Q) * lucasU P Q n ^ 2 = 4 * Q ^ n := by
   rw [lucasV_eq_two_mul_lucasU_succ_sub, ← lucasU_succ_sq_sub_mul P Q n, lucasU_add_two]
@@ -288,8 +295,8 @@ theorem lucasV_sq_sub_mul_lucasU_sq (P Q : R) (n : ℕ) :
 
 /-! ### Symmetrized addition and doubling formulas -/
 
-/-- Symmetrized addition formula for `lucasU`:
-`2 * U_{m + n} = U_m * V_n + U_n * V_m`. -/
+/-- Symmetrized addition formula for {name}`lucasU`:
+$`2 \cdot U_{m + n} = U_m \cdot V_n + U_n \cdot V_m`. -/
 theorem two_mul_lucasU_add (P Q : R) (m n : ℕ) :
     2 * lucasU P Q (m + n) = lucasU P Q m * lucasV P Q n + lucasU P Q n * lucasV P Q m := by
   cases n with
@@ -301,8 +308,8 @@ theorem two_mul_lucasU_add (P Q : R) (m n : ℕ) :
       lucasV_eq_two_mul_lucasU_succ_sub P Q (n + 1), lucasU_add_two P Q n]
     ring
 
-/-- Symmetrized addition formula for `lucasV`:
-`2 * V_{m + n} = V_m * V_n + (P ^ 2 - 4 * Q) * U_m * U_n`. -/
+/-- Symmetrized addition formula for {name}`lucasV`:
+$`2 \cdot V_{m + n} = V_m \cdot V_n + (P^2 - 4 \cdot Q) \cdot U_m \cdot U_n`. -/
 theorem two_mul_lucasV_add (P Q : R) (m n : ℕ) :
     2 * lucasV P Q (m + n) =
       lucasV P Q m * lucasV P Q n + (P ^ 2 - 4 * Q) * lucasU P Q m * lucasU P Q n := by
@@ -316,7 +323,7 @@ theorem two_mul_lucasV_add (P Q : R) (m n : ℕ) :
       lucasU_add_two P Q m, lucasU_add_two P Q n]
     ring
 
-/-- **Doubling identity for `lucasU`**: `U_{2 n} = U_n * V_n`. -/
+/-- *Doubling identity for {name}`lucasU`*: $`U_{2 n} = U_n \cdot V_n`. -/
 theorem lucasU_two_mul (P Q : R) (n : ℕ) :
     lucasU P Q (2 * n) = lucasU P Q n * lucasV P Q n := by
   cases n with
@@ -326,28 +333,30 @@ theorem lucasU_two_mul (P Q : R) (n : ℕ) :
     rw [h2, lucasU_add_add_one, lucasV_succ_eq_lucasU_add_two_sub]
     ring
 
-/-- **Odd-index doubling identity for `lucasU`**: `U_{2 n + 1} = U_{n + 1} ^ 2 - Q * U_n ^ 2`. -/
+/-- *Odd-index doubling identity for {name}`lucasU`*: $`U_{2 n + 1} = U_{n + 1}^2 - Q \cdot U_n^2`.
+-/
 theorem lucasU_two_mul_add_one (P Q : R) (n : ℕ) :
     lucasU P Q (2 * n + 1) = lucasU P Q (n + 1) ^ 2 - Q * lucasU P Q n ^ 2 := by
   rw [two_mul, lucasU_add_add_one]
   ring
 
-/-- Expresses `lucasU P Q (2 * n + 1)` in terms of `lucasV P Q n`, `lucasU P Q (n + 1)`, and
-`Q ^ n`. -/
+/-- Expresses {lean}`lucasU P Q (2 * n + 1)` in terms of {lean}`lucasV P Q n`,
+{lean}`lucasU P Q (n + 1)`, and $`Q^n`. -/
 theorem lucasU_two_mul_add_one_eq_lucasV_mul_sub (P Q : R) (n : ℕ) :
     lucasU P Q (2 * n + 1) = lucasV P Q n * lucasU P Q (n + 1) - Q ^ n := by
   rw [lucasU_two_mul_add_one, lucasV_eq_two_mul_lucasU_succ_sub, ← lucasU_succ_sq_sub_mul P Q n,
     lucasU_add_two]
   ring
 
-/-- **Doubling identity for `lucasV`**: `V_{2 n} = V_n ^ 2 - 2 * Q ^ n`. -/
+/-- *Doubling identity for {name}`lucasV`*: $`V_{2 n} = V_n^2 - 2 \cdot Q^n`. -/
 theorem lucasV_two_mul (P Q : R) (n : ℕ) :
     lucasV P Q (2 * n) = lucasV P Q n ^ 2 - 2 * Q ^ n := by
   rw [lucasV_eq_two_mul_lucasU_succ_sub P Q (2 * n), lucasU_two_mul_add_one_eq_lucasV_mul_sub,
     lucasU_two_mul, lucasV_eq_two_mul_lucasU_succ_sub P Q n]
   ring
 
-/-- **Odd-index doubling identity for `lucasV`**: `V_{2 n + 1} = V_{n + 1} * V_n - P * Q ^ n`. -/
+/-- *Odd-index doubling identity for {name}`lucasV`*:
+$`V_{2 n + 1} = V_{n + 1} \cdot V_n - P \cdot Q^n`. -/
 theorem lucasV_two_mul_add_one (P Q : R) (n : ℕ) :
     lucasV P Q (2 * n + 1) = lucasV P Q (n + 1) * lucasV P Q n - P * Q ^ n := by
   rw [two_mul, lucasV_add_add_one, lucasV_eq_two_mul_lucasU_succ_sub P Q (n + 1),
@@ -356,8 +365,8 @@ theorem lucasV_two_mul_add_one (P Q : R) (n : ℕ) :
 
 /-! ### Multi-step recurrences and index multiplication -/
 
-/-- Stepping the index of `lucasU` by `m` satisfies the three-term recurrence with parameters
-`lucasV P Q m` and `Q ^ m`. -/
+/-- Stepping the index of {name}`lucasU` by {lean}`m` satisfies the three-term recurrence with
+parameters {lean}`lucasV P Q m` and $`Q^m`. -/
 theorem lucasU_add_two_mul (P Q : R) (k m : ℕ) :
     lucasU P Q (k + 2 * m) = lucasV P Q m * lucasU P Q (k + m) - Q ^ m * lucasU P Q k := by
   induction k using Nat.twoStepInduction with
@@ -375,8 +384,8 @@ theorem lucasU_add_two_mul (P Q : R) (k m : ℕ) :
       lucasU_add_two P Q (k + m)]
     ring
 
-/-- Stepping the index of `lucasV` by `m` satisfies the three-term recurrence with parameters
-`lucasV P Q m` and `Q ^ m`. -/
+/-- Stepping the index of {name}`lucasV` by {lean}`m` satisfies the three-term recurrence with
+parameters {lean}`lucasV P Q m` and $`Q^m`. -/
 theorem lucasV_add_two_mul (P Q : R) (k m : ℕ) :
     lucasV P Q (k + 2 * m) = lucasV P Q m * lucasV P Q (k + m) - Q ^ m * lucasV P Q k := by
   have hk : k + 2 * m + 1 = k + 1 + 2 * m := by ring
@@ -386,8 +395,8 @@ theorem lucasV_add_two_mul (P Q : R) (k m : ℕ) :
     lucasV_eq_two_mul_lucasU_succ_sub P Q k]
   ring
 
-/-- **Index-multiplication formula for `lucasU`**:
-`U_{m * n}(P, Q) = U_m(P, Q) * U_n(V_m(P, Q), Q ^ m)`. -/
+/-- *Index-multiplication formula for {name}`lucasU`*:
+$`U_{m \cdot n}(P, Q) = U_m(P, Q) \cdot U_n(V_m(P, Q), Q^m)`. -/
 theorem lucasU_mul (P Q : R) (m n : ℕ) :
     lucasU P Q (m * n) = lucasU P Q m * lucasU (lucasV P Q m) (Q ^ m) n := by
   induction n using Nat.twoStepInduction with
@@ -398,8 +407,8 @@ theorem lucasU_mul (P Q : R) (m n : ℕ) :
     rw [hmul, lucasU_add_two_mul, ← hmul1, ih₁, ih₀, lucasU_add_two]
     ring
 
-/-- **Index-multiplication formula for `lucasV`**:
-`V_{m * n}(P, Q) = V_n(V_m(P, Q), Q ^ m)`. -/
+/-- *Index-multiplication formula for {name}`lucasV`*:
+$`V_{m \cdot n}(P, Q) = V_n(V_m(P, Q), Q^m)`. -/
 theorem lucasV_mul (P Q : R) (m n : ℕ) :
     lucasV P Q (m * n) = lucasV (lucasV P Q m) (Q ^ m) n := by
   induction n using Nat.twoStepInduction with

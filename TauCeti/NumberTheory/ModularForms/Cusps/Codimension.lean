@@ -7,49 +7,54 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
 public import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cusp forms have codimension at most the number of cusps
 
-Let `H` be a finite-index subgroup of `SL(2, ℤ)`, acting through its image in `GL(2, ℝ)`. The
-constant term of a modular form on `H` at the cusp represented by `γ ∈ SL(2, ℤ)` depends on `γ`
-only through the cusp orbit of `γ • ∞`, up to a sign: if `γ • ∞` and `γ' • ∞` are
-`H`-equivalent, then `γ' = h γ (±Tʲ)` with `h ∈ H`, so the two constant-term functionals differ
-by the factor `(±1)ᵏ`, the same for every form.
+Let $`H` be a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})`, acting through its image
+in $`\operatorname{GL}(2, \mathbb{R})`. The constant term of a modular form on $`H` at the cusp
+represented by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` depends on $`\gamma` only through the
+cusp orbit of $`\gamma \cdot \infty`, up to a sign: if $`\gamma \cdot \infty` and
+$`\gamma' \cdot \infty` are $`H`-equivalent, then $`\gamma' = h \gamma (\pm T^j)` with $`h \in H`,
+so the two constant-term functionals differ by the factor $`(\pm1)^k`, the same for every form.
 
-Consequently the constant terms at one representative of each cusp orbit already have the cusp
-forms as their common kernel, and a subspace of `M_k(H)` meeting the cusp forms trivially
-embeds into the functions on the cusp orbits. Its dimension is therefore at most the number
-`ε∞` of cusps of `H`. This is the upper bound in Diamond–Shurman's computation of the dimension
-of the Eisenstein space: comparing it with the number of linearly independent Eisenstein series
-shows that those series span a complement of the cusp forms.
+Consequently the constant terms at one representative of each cusp orbit already have the cusp forms
+as their common kernel, and a subspace of $`M_k(H)` meeting the cusp forms trivially embeds into the
+functions on the cusp orbits. Its dimension is therefore at most the number $`\varepsilon_\infty` of
+cusps of $`H`. This is the upper bound in Diamond–Shurman's computation of the dimension of the
+Eisenstein space: comparing it with the number of linearly independent Eisenstein series shows that
+those series span a complement of the cusp forms.
 
-Cusps at which every form of weight `k` has constant term zero can be left out of the count. In
-odd weight these are all cusps when `-1 ∈ Γ`, and the irregular cusps. This sharper bound is what
-the comparison needs at the levels without a cusp count, where the constant terms are read at
+Cusps at which every form of weight $`k` has constant term zero can be left out of the count. In odd
+weight these are all cusps when $`-1 \in \Gamma`, and the irregular cusps. This sharper bound is
+what the comparison needs at the levels without a cusp count, where the constant terms are read at
 explicit representatives.
 
 ## Main results
 
-* `TauCeti.ModularForm.cuspOrbitOfSL2Z_inv_eq_of_cuspTranslationOrbit_mk_eq`: integral matrices
-  in the same cusp translation orbit have inverses representing the same cusp.
-* `TauCeti.ModularForm.exists_constantTermAt_eq_zpow_smul_of_cuspOrbitOfSL2Z_eq`: the constant
-  terms at two representatives of the same cusp orbit agree up to a factor `(±1)ᵏ`.
-* `TauCeti.ModularForm.constantTermAt_eq_of_cuspOrbitOfSL2Z_eq`: at even weight, the constant
-  terms at equivalent cusp representatives agree.
-* `ModularForm.constantTermAt_mul_constantTermAt_eq_of_cuspOrbitOfSL2Z_eq`: when the
+* {forward}`TauCeti.ModularForm.cuspOrbitOfSL2Z_inv_eq_of_cuspTranslationOrbit_mk_eq`: integral
+  matrices in the same cusp translation orbit have inverses representing the same cusp.
+* {forward}`TauCeti.ModularForm.exists_constantTermAt_eq_zpow_smul_of_cuspOrbitOfSL2Z_eq`: the
+  constant terms at two representatives of the same cusp orbit agree up to a factor $`(\pm1)^k`.
+* {forward}`TauCeti.ModularForm.constantTermAt_eq_of_cuspOrbitOfSL2Z_eq`: at even weight, the
+  constant terms at equivalent cusp representatives agree.
+* {forward}`ModularForm.constantTermAt_mul_constantTermAt_eq_of_cuspOrbitOfSL2Z_eq`: when the
   weights have even sum, the product of two constant terms is the same at equivalent cusp
   representatives.
-* `TauCeti.ModularForm.finrank_le_finrank_range_constantTerms_of_disjoint`: a subspace
+* {forward}`TauCeti.ModularForm.finrank_le_finrank_range_constantTerms_of_disjoint`: a subspace
   disjoint from cusp forms has dimension at most the image of representative constant terms.
-* `TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`: a subspace of `M_k(H)` with zero
-  intersection with the cusp forms has dimension at most the number of cusps of `H`.
-* `TauCeti.ModularForm.finrank_le_natCard_of_disjoint`: the same bound by the number of any
-  family of cusp representatives that misses only cusps without constant terms in weight `k`.
+* {forward}`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`: a subspace of $`M_k(H)` with
+  zero intersection with the cusp forms has dimension at most the number of cusps of $`H`.
+* {forward}`TauCeti.ModularForm.finrank_le_natCard_of_disjoint`: the same bound by the number of any
+  family of cusp representatives that misses only cusps without constant terms in weight $`k`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §§3.1, 4.2.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §§3.1,
+  4.2.
 -/
 
 public section
@@ -90,9 +95,9 @@ theorem cuspOrbitOfSL2Z_inv_eq_of_cuspTranslationOrbit_mk_eq {γ γ' : SL(2, ℤ
   rw [hT]
   simp [ModularGroup.coe_T_zpow]
 
-/-- **Constant terms at equivalent cusps agree up to sign.** If `γ • ∞` and `γ' • ∞` lie in the
-same cusp orbit of `H`, the constant-term functionals at `γ` and `γ'` on `M_k(H)` differ by the
-factor `uᵏ` for a sign `u = ±1`. -/
+/-- *Constant terms at equivalent cusps agree up to sign.* If $`\gamma \cdot \infty` and
+$`\gamma' \cdot \infty` lie in the same cusp orbit of {lean}`H`, the constant-term functionals at
+{lean}`γ` and {lean}`γ'` on $`M_k(H)` differ by the factor $`u^k` for a sign $`u = \pm1`. -/
 theorem exists_constantTermAt_eq_zpow_smul_of_cuspOrbitOfSL2Z_eq {γ γ' : SL(2, ℤ)}
     (h : H.cuspOrbitOfSL2Z γ = H.cuspOrbitOfSL2Z γ') :
     ∃ u : ℤˣ, constantTermAt (Γ := H.map (mapGL ℝ)) (k := k) γ' =
@@ -107,7 +112,7 @@ theorem exists_constantTermAt_eq_zpow_smul_of_cuspOrbitOfSL2Z_eq {γ γ' : SL(2,
   simp only [m, mul_assoc, mul_inv_cancel_left]
 
 /-- At even weight, constant terms at representatives of the same cusp orbit agree, without
-requiring that `-I ∈ H`. -/
+requiring that $`-I \in H`. -/
 theorem constantTermAt_eq_of_cuspOrbitOfSL2Z_eq (hk : Even k) {γ γ' : SL(2, ℤ)}
     (h : H.cuspOrbitOfSL2Z γ = H.cuspOrbitOfSL2Z γ') :
     constantTermAt (Γ := H.map (mapGL ℝ)) (k := k) γ' = constantTermAt γ := by
@@ -116,9 +121,9 @@ theorem constantTermAt_eq_of_cuspOrbitOfSL2Z_eq (hk : Even k) {γ γ' : SL(2, �
 
 variable (H k) in
 /-- Reading constant terms at enough cusp representatives bounds the dimension of a subspace
-disjoint from cusp forms by the dimension of the resulting constant-term image. Here the `r i`
-need only meet every cusp that carries a constant term in weight `k` (an irregular cusp in odd
-weight, for instance, may be skipped: `ModularForm.constantTermAt_eq_zero_of_odd`). -/
+disjoint from cusp forms by the dimension of the resulting constant-term image. Here the $`r_i`
+need only meet every cusp that carries a constant term in weight {lean}`k` (an irregular cusp in odd
+weight, for instance, may be skipped: {name}`ModularForm.constantTermAt_eq_zero_of_odd`). -/
 theorem finrank_le_finrank_range_constantTerms_of_disjoint {ι : Type*} [Finite ι]
     (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), (∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ) ∨
@@ -150,11 +155,11 @@ theorem finrank_le_finrank_range_constantTerms_of_disjoint {ι : Type*} [Finite 
       fun f ↦ ⟨f, rfl⟩) (fun _ _ h ↦ hinj (congrArg Subtype.val h))
 
 variable (H k) in
-/-- **Constant terms at enough cusps bound a complement of the cusp forms.** Let `r i` be
-finitely many cusp representatives such that every cusp either is equivalent to some `r i` or
-carries no constant term in weight `k` (for instance an irregular cusp in odd weight,
-`ModularForm.constantTermAt_eq_zero_of_odd`). Then a subspace of `M_k(H)` whose intersection with
-the cusp forms is zero has dimension at most the number of representatives. -/
+/-- *Constant terms at enough cusps bound a complement of the cusp forms.* Let $`r_i` be finitely
+many cusp representatives such that every cusp either is equivalent to some $`r_i` or carries no
+constant term in weight {lean}`k` (for instance an irregular cusp in odd weight,
+{name}`ModularForm.constantTermAt_eq_zero_of_odd`). Then a subspace of $`M_k(H)` whose intersection
+with the cusp forms is zero has dimension at most the number of representatives. -/
 theorem finrank_le_natCard_of_disjoint {ι : Type*} [Finite ι] (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), (∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ) ∨
       ∀ f, constantTermAt (Γ := H.map (mapGL ℝ)) (k := k) γ f = 0)
@@ -168,9 +173,9 @@ theorem finrank_le_natCard_of_disjoint {ι : Type*} [Finite ι] (r : ι → SL(2
         (constantTerms (Γ := H.map (mapGL ℝ)) (k := k))))
 
 variable (H k) in
-/-- **The cusp forms have codimension at most the number of cusps.** A subspace of `M_k(H)`
+/-- *The cusp forms have codimension at most the number of cusps.* A subspace of $`M_k(H)`
 whose intersection with the cusp forms is zero, such as a complement of the cusp forms, has
-dimension at most the number of cusps of `H`. -/
+dimension at most the number of cusps of {lean}`H`. -/
 theorem finrank_le_card_cuspOrbit_of_disjoint {V : Submodule ℂ (ModularForm (H.map (mapGL ℝ)) k)}
     (hV : Disjoint V (cuspFormSubmodule (H.map (mapGL ℝ)) k)) :
     Module.finrank ℂ V ≤ Nat.card (H.map sl2zToPSL2R).CuspOrbit :=
@@ -185,8 +190,8 @@ open TauCeti.ModularForm
 
 variable {H : Subgroup SL(2, ℤ)} [H.FiniteIndex]
 
-/-- When the weights of `f` and `g` have even sum, the product of their constant terms at a cusp
-does not depend on the representative: the signs of the two constant terms cancel. -/
+/-- When the weights of {lean}`f` and {lean}`g` have even sum, the product of their constant terms
+at a cusp does not depend on the representative: the signs of the two constant terms cancel. -/
 theorem constantTermAt_mul_constantTermAt_eq_of_cuspOrbitOfSL2Z_eq {k₁ k₂ : ℤ}
     (hk : Even (k₁ + k₂)) {γ γ' : SL(2, ℤ)} (h : H.cuspOrbitOfSL2Z γ = H.cuspOrbitOfSL2Z γ')
     (f : ModularForm (H.map (mapGL ℝ)) k₁) (g : ModularForm (H.map (mapGL ℝ)) k₂) :

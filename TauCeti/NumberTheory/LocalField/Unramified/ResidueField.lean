@@ -8,25 +8,30 @@ module
 public import TauCeti.NumberTheory.LocalField.Unramified.DiscreteValuation
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.FieldTheory.Finite.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebraic closure of the residue field of `Breve E`
+# Algebraic closure of the residue field of $`\operatorname{Breve}(E)`
 
-Every monic polynomial over `𝓀[E^{ur}]` descends to the residue field of some finite unramified
-subextension `E_N / E` and splits in a finite unramified extension `E_M / E` of degree a multiple
-of `N`. Consequently `𝓀[E^{ur}]` is algebraically closed, and by the canonical residue-field
-isomorphism `UniformSpace.Completion.residueFieldRingEquiv` so is `𝓀[Breve E]`.
+Every monic polynomial over $`\mathcal{k}[E^{ur}]` descends to the residue field of some finite
+unramified subextension $`E_N / E` and splits in a finite unramified extension $`E_M / E` of degree
+a multiple of $`N`. Consequently $`\mathcal{k}[E^{ur}]` is algebraically closed, and by the
+canonical residue-field isomorphism {name}`UniformSpace.Completion.residueFieldRingEquiv` so is
+$`\mathcal{k}[\operatorname{Breve}(E)]`.
 
 ## Main results
 
-* `TauCeti.MaxUnramifiedCompletion.unramifiedResidueField_isAlgClosed`: `𝓀[E^{ur}]` is
-  algebraically closed.
-* `TauCeti.MaxUnramifiedCompletion.residueField_isAlgClosed`: `𝓀[Breve E]` is algebraically closed.
+* {forward}`TauCeti.MaxUnramifiedCompletion.unramifiedResidueField_isAlgClosed`:
+  $`\mathcal{k}[E^{ur}]` is algebraically closed.
+* {forward}`TauCeti.MaxUnramifiedCompletion.residueField_isAlgClosed`:
+  $`\mathcal{k}[\operatorname{Breve}(E)]` is algebraically closed.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* R. E. Kottwitz, *Isocrystals with additional structure. II*, Compositio Math. 109 (1997), §1.1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* R. E. Kottwitz, _Isocrystals with additional structure. II_, Compositio Math. 109 (1997), §1.1.
 -/
 
 public section
@@ -39,9 +44,9 @@ namespace TauCeti.MaxUnramifiedCompletion
 variable (E : Type*) [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E]
 
-/-- **The residue field of `E^{ur}` is algebraically closed.** Every monic polynomial over
-`𝓀[E^{ur}]` lifts to some finite unramified level `E_N` and splits in a finite unramified level
-`E_M` above `E_N`. -/
+/-- *The residue field of $`E^{ur}` is algebraically closed.* Every monic polynomial over
+$`\mathcal{k}[E^{ur}]` lifts to some finite unramified level $`E_N` and splits in a finite
+unramified level $`E_M` above $`E_N`. -/
 instance unramifiedResidueField_isAlgClosed : IsAlgClosed 𝓀[Unramified E] := by
   refine IsAlgClosed.of_exists_root _ fun p hp_mon hp_irr ↦ ?_
   choose c hc using fun i : ℕ ↦ IsLocalRing.residue_surjective (p.coeff i)
@@ -117,7 +122,7 @@ instance unramifiedResidueField_isAlgClosed : IsAlgClosed 𝓀[Unramified E] := 
   exact ⟨z, Polynomial.eval_eq_zero_of_dvd_of_eval_eq_zero
     (hq₀_map ▸ Polynomial.map_dvd (algebraMap 𝓀[L] 𝓀[Unramified E]) hr_dvd) hz⟩
 
-/-- **The residue field of `Breve E` is algebraically closed.** -/
+/-- *The residue field of {lean}`Breve E` is algebraically closed.* -/
 instance residueField_isAlgClosed : IsAlgClosed 𝓀[Breve E] :=
   IsAlgClosed.of_ringEquiv 𝓀[Unramified E] 𝓀[Breve E]
     (Completion.residueFieldRingEquiv (Unramified E))

@@ -11,16 +11,18 @@ import TauCeti.NumberTheory.HilbertSymbol.Henselian
 import TauCeti.NumberTheory.LocalField.Henselian
 import TauCeti.NumberTheory.LocalField.NatCastValuation
 
+set_option doc.verso true
+
 /-!
 # The Hilbert symbol in odd residue characteristic
 
-For a uniformizer `π`, every nonzero element of a nonarchimedean local field has a unique
-expression `π ^ n * u` with `u` an integral unit. Bilinearity reduces the Hilbert symbol
+For a uniformizer $`\pi`, every nonzero element of a nonarchimedean local field has a unique
+expression $`\pi^n \cdot u` with $`u` an integral unit. Bilinearity reduces the Hilbert symbol
 of two such elements to the unit–unit, unit–uniformizer, and uniformizer–uniformizer values.
-The first is one, while the last equals the unit–uniformizer value at `-1`. Thus the
+The first is one, while the last equals the unit–uniformizer value at $`-1`. Thus the
 formula below computes the symbol from the quadratic characters of three residue classes.
 
-This is the odd-residue-characteristic formula of Serre, *A Course in Arithmetic*,
+This is the odd-residue-characteristic formula of Serre, _A Course in Arithmetic_,
 Chapter III, §1, Theorem 1, with the residue character expressed as a sign on units.
 -/
 
@@ -37,7 +39,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 attribute [local instance] instFintypeResidueField
 
-/-- The diagonal uniformizer value is the residue sign of `-1`. -/
+/-- The diagonal uniformizer value is the residue sign of $`-1`. -/
 theorem hilbertSymbol_uniformizer_self (h2 : IsUnit (2 : 𝒪[K]))
     {π : Kˣ} (hπ : IsUniformizer K π) :
     hilbertSymbol π π = oddResidueSign (-1 : 𝒪[K]ˣ) := by
@@ -45,8 +47,8 @@ theorem hilbertSymbol_uniformizer_self (h2 : IsUnit (2 : 𝒪[K]))
   rw [hilbertSymbol_self, hilbertSymbol_comm]
   simpa using (oddResidueSign_eq_hilbertSymbol h2 (-1 : 𝒪[K]ˣ) hπ).symm
 
-/-- Serre's formula in odd residue characteristic: the Hilbert symbol of
-`π ^ α * u` and `π ^ β * v` is determined by the residue signs of `-1`, `u`, and `v`. -/
+/-- Serre's formula in odd residue characteristic: the Hilbert symbol of $`\pi^{\alpha} \cdot u` and
+$`\pi^{\beta} \cdot v` is determined by the residue signs of $`-1`, {lean}`u`, and {lean}`v`. -/
 theorem hilbertSymbol_oddResidue_formula (h2 : IsUnit (2 : 𝒪[K]))
     {π : Kˣ} (hπ : IsUniformizer K π) (α β : ℤ) (u v : 𝒪[K]ˣ) :
     hilbertSymbol

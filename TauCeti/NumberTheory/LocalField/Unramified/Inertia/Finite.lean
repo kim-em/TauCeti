@@ -7,36 +7,42 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute inertia and Frobenius lifts at finite level
 
-Restriction to a finite Galois subextension `L/K` of the algebraic closure sends the absolute
-inertia subgroup onto the zeroth lower ramification group of `L/K`. Thus every finite inertia
+Restriction to a finite Galois subextension $`L/K` of the algebraic closure sends the absolute
+inertia subgroup onto the zeroth lower ramification group of $`L/K`. Thus every finite inertia
 automorphism lifts to an automorphism fixing the entire maximal unramified extension. This
 surjectivity is needed to pass Sylow subgroups of absolute inertia to finite wild inertia.
 
 The proof uses the unramifiedness criterion for fields fixed by absolute inertia, the identity
-`e · f = [L : K]`, and the order formula `#G₀ = e`. The finite fixed field is embedded in the
-algebraic closure to apply the absolute inertia criterion; its degree is preserved by
-`IntermediateField.liftAlgEquiv`.
+$`e \cdot f = [L : K]`, and the order formula $`\#G_0 = e`. The finite fixed field is embedded in
+the algebraic closure to apply the absolute inertia criterion; its degree is preserved by
+{name}`IntermediateField.liftAlgEquiv`.
 
-The restriction `σ_L` of an arithmetic Frobenius lift to `L` acts on the residue field of `L` as
-the `q`-th power map, so conjugation by `σ_L` raises the tame character of `G_0(L/K)` to the
-`q`-th power: `θ_0(σ_L τ σ_L⁻¹) = θ_0(τ) ^ q`. This is the finite-level form of the relation
-`σ τ σ⁻¹ = τ ^ q` in the tame quotient of the absolute Galois group.
+The restriction $`\sigma_L` of an arithmetic Frobenius lift to $`L` acts on the residue field of
+$`L` as the $`q`-th power map, so conjugation by $`\sigma_L` raises the tame character of
+$`G_0(L/K)` to the $`q`-th power: $`\theta_0(\sigma_L \tau \sigma_L^{-1}) = \theta_0(\tau)^q`. This
+is the finite-level form of the relation $`\sigma \tau \sigma^{-1} = \tau^q` in the tame quotient of
+the absolute Galois group.
 
 ## Main results
 
-* `TauCeti.map_inertiaSubgroup_restrictNormalHom`: the image of `I_K` in `Gal(L/K)` is `G_0`.
-* `TauCeti.exists_mem_inertiaSubgroup_restrictNormal_eq`: every element of `G_0` lifts to `I_K`.
-* `TauCeti.IsArithFrobeniusLift.tameCharacter_conj_restrictNormal`: the finite-level Frobenius
-  twist of the tame character.
+* {forward}`TauCeti.map_inertiaSubgroup_restrictNormalHom`: the image of $`I_K` in
+  $`\operatorname{Gal}(L/K)` is $`G_0`.
+* {forward}`TauCeti.exists_mem_inertiaSubgroup_restrictNormal_eq`: every element of $`G_0` lifts to
+  $`I_K`.
+* {forward}`TauCeti.IsArithFrobeniusLift.tameCharacter_conj_restrictNormal`: the finite-level
+  Frobenius twist of the tame character.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter I, §7 and Chapter IV, §§1–2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9.
+* J.-P. Serre, _Local Fields_, Chapter I, §7 and Chapter IV, §§1–2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9.
 -/
 
 public section
@@ -51,8 +57,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable (L : IntermediateField K (AlgebraicClosure K)) [Module.Finite K L] [IsGalois K L]
   [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
 
-/-- **Absolute inertia maps onto finite inertia.** For every compatible local-field structure
-on a finite Galois subextension `L/K`, the image of `I_K` under restriction is `G₀(L/K)`. -/
+/-- *Absolute inertia maps onto finite inertia.* For every compatible local-field structure
+on a finite Galois subextension $`L/K`, the image of $`I_K` under restriction is $`G_0(L/K)`. -/
 @[simp]
 theorem map_inertiaSubgroup_restrictNormalHom :
     (inertiaSubgroup K).map (AlgEquiv.restrictNormalHom L) =
@@ -112,10 +118,11 @@ theorem exists_mem_inertiaSubgroup_restrictNormal_eq {τ : Gal(L/K)}
   rw [← map_inertiaSubgroup_restrictNormalHom L] at hτ
   exact hτ
 
-/-- **The finite-level Frobenius twist.** Let `σ` be an arithmetic Frobenius lift and `σ_L` its
-restriction to a finite Galois subextension `L/K`. For every `τ` in the inertia group `G_0` of
-`L/K`, the tame character satisfies `θ_0(σ_L τ σ_L⁻¹) = θ_0(τ) ^ q`, where `q` is the
-cardinality of the residue field of `K`. -/
+/-- *The finite-level Frobenius twist.* Let {lean}`σ` be an arithmetic Frobenius lift and
+$`\sigma_L` its restriction to a finite Galois subextension $`L/K`. For every {lean}`τ` in the
+inertia group $`G_0` of $`L/K`, the tame character satisfies
+$`\theta_0(\sigma_L \tau \sigma_L^{-1}) = \theta_0(\tau)^q`, where $`q` is the cardinality of the
+residue field of {lean}`K`. -/
 theorem IsArithFrobeniusLift.tameCharacter_conj_restrictNormal {σ : Gal(AlgebraicClosure K/K)}
     (hσ : IsArithFrobeniusLift K σ) (τ : IsLocalRing.ramificationGroup Gal(L/K) 𝒪[L] 0) :
     IsLocalRing.tameCharacter Gal(L/K) 𝒪[L] (MulAut.conjNormal (AlgEquiv.restrictNormal σ L) τ) =

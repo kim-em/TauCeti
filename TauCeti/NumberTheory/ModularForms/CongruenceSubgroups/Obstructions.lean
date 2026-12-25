@@ -14,34 +14,42 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.ZMod
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Solvable
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.CompositionFactors
 import TauCeti.LinearAlgebra.Projectivization.PSL.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition-factor obstructions for principal modular quotients
 
 This file establishes the Jordan–Hölder composition-factor obstructions that principal congruence
-quotients place on congruence subgroups of `SL₂(ℤ)` and `PSL₂(ℤ)` (order obstructions live in
-`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Principal` and
-`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Principal`):
+quotients place on congruence subgroups of $`\operatorname{SL}_2(\mathbb{Z})` and
+$`\operatorname{PSL}_2(\mathbb{Z})` (order obstructions live in
+{module}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Principal` and
+{module}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Principal`):
 
-* **Composition-factor obstructions**: if `Γ(N) ≤ Δ` (resp. `Γ(N) ≤ Γ.liftSL`) with `N ≠ 0`,
-  then every nonabelian simple subnormal section of `SL₂(ℤ) ⧸ Δ.normalCore` (resp.
-  `PSL₂(ℤ) ⧸ Γ.normalCore`) is isomorphic to `PSL₂(𝔽_ℓ)` for a prime `ℓ ≥ 5` dividing `N` (with
-  level-free forms for arbitrary congruence subgroups, and prime-level divisibility `ℓ ∣ N` when
-  `PSL₂(𝔽_ℓ)` occurs).
-* **Alternating and symmetric noncongruence criteria**: if `PSL₂(ℤ) ⧸ Γ.normalCore` admits
-  `alternatingGroup α` (`6 ≤ Nat.card α`) as a subnormal section — in particular if it is
-  isomorphic to `A_n` or `S_n` for `n ≥ 6` — then `Γ.liftSL` is noncongruence.
+* *Composition-factor obstructions*: if $`\Gamma(N) \le \Delta` (resp.
+  $`\Gamma(N) \le \operatorname{liftSL}(\Gamma)`) with $`N \ne 0`, then every nonabelian simple
+  subnormal section of $`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` (resp.
+  $`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)`) is isomorphic to
+  $`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})` for a prime $`\mathcal{l} \ge 5` dividing $`N`
+  (with level-free forms for arbitrary congruence subgroups, and prime-level divisibility
+  $`\mathcal{l} \mid N` when $`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})` occurs).
+* *Alternating and symmetric noncongruence criteria*: if
+  $`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` admits
+  $`\operatorname{alternatingGroup}(\alpha)` ({forward_lean}`6 ≤ Nat.card α`) as a subnormal section
+  — in particular if it is isomorphic to $`A_n` or $`S_n` for $`n \ge 6` — then
+  $`\operatorname{liftSL}(\Gamma)` is noncongruence.
 
-Explicit fixed-level obstruction checks (e.g. at levels `6, 8, 10, 11, 12`) live in
-`TauCeti.Examples.NumberTheory.ModularForms.CongruenceSubgroups.Obstructions`.
+Explicit fixed-level obstruction checks (e.g. at levels $`6, 8, 10, 11, 12`) live in
+{module -checked}`TauCeti.Examples.NumberTheory.ModularForms.CongruenceSubgroups.Obstructions`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer, 2005, §1.2.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton, 1971,
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, GTM 228, Springer, 2005, §1.2.
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton, 1971,
   §1.6.
-* Klaus Wohlfahrt, *An extension of F. Klein's level concept*, Illinois J. Math. 8 (1964), 529–535.
-* Ling Long, *Finite index subgroups of the modular group and their modular forms*, in *Modular
+* Klaus Wohlfahrt, _An extension of F. Klein's level concept_, Illinois J. Math. 8 (1964), 529–535.
+* Ling Long, _Finite index subgroups of the modular group and their modular forms_, in *Modular
   Forms and String Duality*, Fields Inst. Commun. 54, Amer. Math. Soc., 2008, 83–102.
 -/
 
@@ -53,11 +61,12 @@ open scoped MatrixGroups
 
 namespace CongruenceSubgroup
 
-/-! ### Composition-factor obstructions in `SL₂(ℤ)` -/
+/-! ### Composition-factor obstructions in $`\operatorname{SL}_2(\mathbb{Z})` -/
 
-/-- **Level-`N` composition-factor obstruction in `SL₂(ℤ)`:** if `Γ(N) ≤ Δ` with `N ≠ 0`, then
-every nonabelian simple subnormal section `S` of `SL₂(ℤ) ⧸ Δ.normalCore` is isomorphic to
-`PSL(2, ZMod ℓ)` for a prime `ℓ ≥ 5` dividing `N`. -/
+/-- *Level-{lean}`N` composition-factor obstruction in $`\operatorname{SL}_2(\mathbb{Z})`:* if
+$`\Gamma(N) \le \Delta` with $`N \ne 0`, then every nonabelian simple subnormal section {lean}`S` of
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` is isomorphic to
+{forward_lean}`PSL(2, ZMod ℓ)` for a prime $`\mathcal{l} \ge 5` dividing {lean}`N`. -/
 theorem exists_prime_dvd_and_mulEquiv_of_Gamma_le {N : ℕ} (hN : N ≠ 0) {Δ : Subgroup SL(2, ℤ)}
     (h : Gamma N ≤ Δ) {S : Type*} [Group S] [IsSimpleGroup S] (hcomm : ¬ IsMulCommutative S)
     (hsec : TauCeti.HasSubnormalSection (SL(2, ℤ) ⧸ Δ.normalCore) S) :
@@ -65,9 +74,11 @@ theorem exists_prime_dvd_and_mulEquiv_of_Gamma_le {N : ℕ} (hN : N ≠ 0) {Δ :
   exists_prime_dvd_psl_mulEquiv_of_hasSubnormalSection hN hcomm
     (hsec.of_surjective (slZModToQuotientNormalCore_surjective h))
 
-/-- **Composition-factor obstruction for congruence subgroups of `SL₂(ℤ)`:** if `Δ ≤ SL₂(ℤ)` is a
-congruence subgroup, then every nonabelian simple subnormal section `S` of `SL₂(ℤ) ⧸ Δ.normalCore`
-is isomorphic to `PSL(2, ZMod ℓ)` for some prime `ℓ ≥ 5`. -/
+/-- *Composition-factor obstruction for congruence subgroups of $`\operatorname{SL}_2(\mathbb{Z})`:*
+if $`\Delta \le \operatorname{SL}_2(\mathbb{Z})` is a congruence subgroup, then every nonabelian
+simple subnormal section {lean}`S` of
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` is isomorphic to
+{forward_lean}`PSL(2, ZMod ℓ)` for some prime $`\mathcal{l} \ge 5`. -/
 theorem compositionFactor_quotient_normalCore_of_isCongruenceSubgroup {Δ : Subgroup SL(2, ℤ)}
     (hΔ : IsCongruenceSubgroup Δ) {S : Type*} [Group S] [IsSimpleGroup S]
     (hcomm : ¬ IsMulCommutative S)
@@ -77,9 +88,11 @@ theorem compositionFactor_quotient_normalCore_of_isCongruenceSubgroup {Δ : Subg
   let ⟨ℓ, hℓ, h5, _, heq⟩ := exists_prime_dvd_and_mulEquiv_of_Gamma_le hN hle hcomm hsec
   ⟨ℓ, hℓ, h5, heq⟩
 
-/-- **Noncongruence criterion via alternating subnormal sections in `SL₂(ℤ)`:** if
-`SL₂(ℤ) ⧸ Δ.normalCore` admits `alternatingGroup α` (`6 ≤ Nat.card α`) as a subnormal section,
-then `Δ` is not a congruence subgroup. -/
+/-- *Noncongruence criterion via alternating subnormal sections in
+$`\operatorname{SL}_2(\mathbb{Z})`:* if
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` admits
+{lean}`alternatingGroup α` ({lean}`6 ≤ Nat.card α`) as a subnormal section, then {lean}`Δ` is not a
+congruence subgroup. -/
 theorem not_isCongruenceSubgroup_of_hasSubnormalSection_alternatingGroup {Δ : Subgroup SL(2, ℤ)}
     {α : Type*} [Fintype α] [DecidableEq α] (hα : 6 ≤ Nat.card α)
     (hsec : TauCeti.HasSubnormalSection (SL(2, ℤ) ⧸ Δ.normalCore) (alternatingGroup α)) :
@@ -91,11 +104,13 @@ end CongruenceSubgroup
 
 namespace TauCeti.CongruenceSubgroup
 
-/-! ### Composition-factor obstructions in `PSL₂(ℤ)` -/
+/-! ### Composition-factor obstructions in $`\operatorname{PSL}_2(\mathbb{Z})` -/
 
-/-- **Level-`N` composition-factor obstruction in `PSL₂(ℤ)`:** if `Γ(N) ≤ Γ.liftSL` with `N ≠ 0`,
-then every nonabelian simple subnormal section `S` of `PSL₂(ℤ) ⧸ Γ.normalCore` is isomorphic to
-`PSL(2, ZMod ℓ)` for a prime `ℓ ≥ 5` dividing `N`. -/
+/-- *Level-{lean}`N` composition-factor obstruction in $`\operatorname{PSL}_2(\mathbb{Z})`:* if
+{lean}`CongruenceSubgroup.Gamma N ≤ Γ.liftSL` with $`N \ne 0`, then every nonabelian simple
+subnormal section {lean}`S` of
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` is isomorphic to
+{forward_lean}`PSL(2, ZMod ℓ)` for a prime $`\mathcal{l} \ge 5` dividing {lean}`N`. -/
 theorem exists_prime_dvd_and_mulEquiv_of_Gamma_le_liftSL {N : ℕ} (hN : N ≠ 0)
     {Γ : Subgroup PSL(2, ℤ)} (h : CongruenceSubgroup.Gamma N ≤ Γ.liftSL)
     {S : Type*} [Group S] [IsSimpleGroup S] (hcomm : ¬ IsMulCommutative S)
@@ -104,9 +119,10 @@ theorem exists_prime_dvd_and_mulEquiv_of_Gamma_le_liftSL {N : ℕ} (hN : N ≠ 0
   CongruenceSubgroup.exists_prime_dvd_and_mulEquiv_of_Gamma_le hN h hcomm
     (hsec.congr_left Γ.quotientNormalCoreLiftSLEquiv.symm)
 
-/-- **Composition-factor obstruction for projective congruence subgroups:** if `Γ.liftSL` is a
-congruence subgroup of `SL₂(ℤ)`, then every nonabelian simple subnormal section `S` of
-`PSL₂(ℤ) ⧸ Γ.normalCore` is isomorphic to `PSL(2, ZMod ℓ)` for some prime `ℓ ≥ 5`. -/
+/-- *Composition-factor obstruction for projective congruence subgroups:* if {lean}`Γ.liftSL` is a
+congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z})`, then every nonabelian simple subnormal
+section {lean}`S` of $`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` is
+isomorphic to {forward_lean}`PSL(2, ZMod ℓ)` for some prime $`\mathcal{l} \ge 5`. -/
 theorem compositionFactor_quotient_normalCore_of_isCongruenceSubgroup_liftSL
     {Γ : Subgroup PSL(2, ℤ)} (hΓ : CongruenceSubgroup.IsCongruenceSubgroup Γ.liftSL)
     {S : Type*} [Group S] [IsSimpleGroup S] (hcomm : ¬ IsMulCommutative S)
@@ -115,8 +131,10 @@ theorem compositionFactor_quotient_normalCore_of_isCongruenceSubgroup_liftSL
   CongruenceSubgroup.compositionFactor_quotient_normalCore_of_isCongruenceSubgroup hΓ hcomm
     (hsec.congr_left Γ.quotientNormalCoreLiftSLEquiv.symm)
 
-/-- **Prime-level divisibility criterion:** if `PSL₂(ℤ) ⧸ Γ.normalCore` admits `PSL(2, ZMod ℓ)`
-(`ℓ` prime, `5 ≤ ℓ`) as a subnormal section and `Γ(N) ≤ Γ.liftSL` with `N ≠ 0`, then `ℓ ∣ N`. -/
+/-- *Prime-level divisibility criterion:* if
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` admits
+{lean}`PSL(2, ZMod ℓ)` ({lean}`ℓ` prime, $`5 \le \mathcal{l}`) as a subnormal section and
+{lean}`CongruenceSubgroup.Gamma N ≤ Γ.liftSL` with $`N \ne 0`, then $`\mathcal{l} \mid N`. -/
 theorem dvd_of_hasSubnormalSection_psl_zmod_of_Gamma_le_liftSL {N ℓ : ℕ} (hN : N ≠ 0)
     (hℓ : ℓ.Prime) (h5 : 5 ≤ ℓ) {Γ : Subgroup PSL(2, ℤ)}
     (h : CongruenceSubgroup.Gamma N ≤ Γ.liftSL)
@@ -136,9 +154,10 @@ theorem dvd_of_hasSubnormalSection_psl_zmod_of_Gamma_le_liftSL {N ℓ : ℕ} (hN
 
 /-! ### Alternating and symmetric monodromy noncongruence criteria -/
 
-/-- **Alternating-section noncongruence theorem:** if `PSL₂(ℤ) ⧸ Γ.normalCore` admits
-`alternatingGroup α` (`6 ≤ Nat.card α`) as a subnormal section, then `Γ.liftSL` is not a
-congruence subgroup of `SL₂(ℤ)`. -/
+/-- *Alternating-section noncongruence theorem:* if
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` admits
+{lean}`alternatingGroup α` ({lean}`6 ≤ Nat.card α`) as a subnormal section, then {lean}`Γ.liftSL` is
+not a congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z})`. -/
 theorem not_isCongruenceSubgroup_liftSL_of_hasSubnormalSection_alternatingGroup
     {Γ : Subgroup PSL(2, ℤ)} {α : Type*} [Fintype α] [DecidableEq α] (hα : 6 ≤ Nat.card α)
     (hsec : TauCeti.HasSubnormalSection (PSL(2, ℤ) ⧸ Γ.normalCore) (alternatingGroup α)) :
@@ -146,9 +165,9 @@ theorem not_isCongruenceSubgroup_liftSL_of_hasSubnormalSection_alternatingGroup
   CongruenceSubgroup.not_isCongruenceSubgroup_of_hasSubnormalSection_alternatingGroup hα
     (hsec.congr_left Γ.quotientNormalCoreLiftSLEquiv.symm)
 
-/-- **Alternating monodromy noncongruence theorem (`A_n`, `n ≥ 6`):** if
-`(PSL₂(ℤ) ⧸ Γ.normalCore) ≃* alternatingGroup α` with `6 ≤ Nat.card α`, then `Γ.liftSL` is not a
-congruence subgroup. -/
+/-- *Alternating monodromy noncongruence theorem ($`A_n`, $`n \ge 6`):* if
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma) \simeq_{*} \operatorname{alternatingGroup}(\alpha)`
+with {lean}`6 ≤ Nat.card α`, then {lean}`Γ.liftSL` is not a congruence subgroup. -/
 theorem not_isCongruenceSubgroup_liftSL_of_quotient_normalCore_mulEquiv_alternatingGroup
     {Γ : Subgroup PSL(2, ℤ)} {α : Type*} [Fintype α] [DecidableEq α] (hα : 6 ≤ Nat.card α)
     (e : (PSL(2, ℤ) ⧸ Γ.normalCore) ≃* alternatingGroup α) :
@@ -156,10 +175,12 @@ theorem not_isCongruenceSubgroup_liftSL_of_quotient_normalCore_mulEquiv_alternat
   not_isCongruenceSubgroup_liftSL_of_hasSubnormalSection_alternatingGroup hα
     ((TauCeti.HasSubnormalSection.refl (alternatingGroup α)).congr_left e.symm)
 
-/-- **Symmetric monodromy noncongruence theorem (`S_n`, `n ≥ 6`):** if
-`(PSL₂(ℤ) ⧸ Γ.normalCore) ≃* Equiv.Perm α` with `6 ≤ Nat.card α`, then `Γ.liftSL` is not a
-congruence subgroup, because `alternatingGroup α ⊴ Equiv.Perm α` is a nonabelian simple subnormal
-section not isomorphic to any `PSL₂(𝔽_ℓ)`. -/
+/-- *Symmetric monodromy noncongruence theorem ($`S_n`, $`n \ge 6`):* if
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma) \simeq_{*} \operatorname{Perm}(\alpha)`
+with {lean}`6 ≤ Nat.card α`, then {lean}`Γ.liftSL` is not a congruence subgroup, because
+$`\operatorname{alternatingGroup}(\alpha) \trianglelefteq \operatorname{Perm}(\alpha)` is a
+nonabelian simple subnormal section not isomorphic to any
+$`\operatorname{PSL}_2(\mathbb{F}_{\mathcal{l}})`. -/
 theorem not_isCongruenceSubgroup_liftSL_of_quotient_normalCore_mulEquiv_perm
     {Γ : Subgroup PSL(2, ℤ)} {α : Type*} [Finite α] (hα : 6 ≤ Nat.card α)
     (e : (PSL(2, ℤ) ⧸ Γ.normalCore) ≃* Equiv.Perm α) :

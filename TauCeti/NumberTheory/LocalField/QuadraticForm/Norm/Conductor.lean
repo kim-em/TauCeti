@@ -10,23 +10,25 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Index
 import TauCeti.NumberTheory.LocalField.QuadraticForm.OddValuation
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
 
+set_option doc.verso true
+
 /-!
 # Quadratic norm conductors for arbitrary radicands
 
 The least depth at which all principal units are norms is determined by the quadratic
-defect, including for radicands of negative valuation. For a nonsquare `a` with finite
-defect exponent `d`, put `r = d - v_K(a)`. If `d` is even, the extension is unramified
-and all units are norms. Otherwise the least depth is `2 v_K(2) - r + 1`.
+defect, including for radicands of negative valuation. For a nonsquare $`a` with finite
+defect exponent $`d`, put $`r = d - v_K(a)`. If $`d` is even, the extension is unramified
+and all units are norms. Otherwise the least depth is $`2 v_K(2) - r + 1`.
 
-For odd-valuation radicands, `r = 0`. The unramified quadratic class supplies a non-norm
-at depth `2 v_K(2)`, while the local square theorem supplies the upper bound. For
-even-valuation radicands, square rescaling reduces to the sharp unit-radicand criterion
-of `Norm.Sharpness`. Thus the threshold depends on the relative defect `d - v_K(a)`,
-not on the unnormalized exponent `d`.
+For odd-valuation radicands, $`r = 0`. The unramified quadratic class supplies a non-norm at depth
+$`2 v_K(2)`, while the local square theorem supplies the upper bound. For even-valuation radicands,
+square rescaling reduces to the sharp unit-radicand criterion of
+{module}`TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Sharpness`. Thus the threshold depends
+on the relative defect $`d - v_K(a)`, not on the unnormalized exponent $`d`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 /-- For an odd-valuation radicand, the unramified class is a non-norm already at depth
-`2 v_K(2)`. This includes the depth-zero obstruction in odd residue characteristic. -/
+$`2 v_K(2)`. This includes the depth-zero obstruction in odd residue characteristic. -/
 theorem not_unitFiltration_le_quadraticNormSubgroup_of_odd (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : Odd (normalizedValuation K a).toAdd) :
     ¬unitFiltration K (2 * dyadicLevel K h2) ≤ quadraticNormSubgroup (a : K) := by
@@ -54,8 +56,8 @@ theorem not_unitFiltration_le_quadraticNormSubgroup_of_odd (h2 : (2 : K) ≠ 0)
   have hone := (hilbertSymbol_eq_one_iff_mem_quadraticNormSubgroup a Δ).mpr (h hmem)
   exact (by decide : (1 : ℤˣ) ≠ -1) (hone.symm.trans hsign)
 
-/-- For any odd-valuation radicand, all units of depth `n` are norms exactly when
-`n > 2 v_K(2)`. No normalization of the radicand is required. -/
+/-- For any odd-valuation radicand, all units of depth {lean}`n` are norms exactly when
+$`n > 2 v_K(2)`. No normalization of the radicand is required. -/
 theorem unitFiltration_le_quadraticNormSubgroup_iff_of_odd (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : Odd (normalizedValuation K a).toAdd) {n : ℕ} :
     unitFiltration K n ≤ quadraticNormSubgroup (a : K) ↔ 2 * dyadicLevel K h2 < n := by
@@ -67,8 +69,8 @@ theorem unitFiltration_le_quadraticNormSubgroup_iff_of_odd (h2 : (2 : K) ≠ 0)
 
 /-- The exact principal-unit norm threshold for every nonsquare radicand, including those
 of negative valuation. The even-defect case is unramified. In the ramified case the relative
-defect `d - v_K(a)` is nonnegative, and all depth-`n` units are norms exactly when
-`n > 2 v_K(2) - (d - v_K(a))`. -/
+defect $`d - v_K(a)` is nonnegative, and all depth-{lean}`n` units are norms exactly when
+$`n > 2 v_K(2) - (d - v_K(a))`. -/
 theorem unitFiltration_le_quadraticNormSubgroup_iff (h2 : (2 : K) ≠ 0)
     {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) {n : ℕ} :
     unitFiltration K n ≤ quadraticNormSubgroup (a : K) ↔

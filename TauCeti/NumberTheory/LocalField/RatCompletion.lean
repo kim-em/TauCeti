@@ -11,26 +11,31 @@ public import TauCeti.NumberTheory.LocalField.Henselian
 public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The completions of `ℚ` at its finite places are `p`-adic fields
+# The completions of $`\mathbb{Q}` at its finite places are $`p`-adic fields
 
-Let `v` be a finite place of `ℚ`, a height-one prime of `𝓞 ℚ`, and let `p` be its rational prime
-`Rat.HeightOneSpectrum.natGenerator v`. Mathlib identifies the completion `ℚ_v` with `ℚ_p` by a
-continuous `ℚ`-algebra isomorphism (`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`). Through
-its inverse, `ℚ_v` becomes a `ℚ_p`-algebra of degree one, so a finite extension of `ℚ_p` in the
-sense of `TauCeti.FinitePadicExtension`. The valuative relation of `ℚ_v`, induced by its adic
-valuation, needs no separate comparison: every integral extension of nonarchimedean local fields
-is a valuative extension (`ValuativeExtension.of_isIntegral`).
+Let $`v` be a finite place of $`\mathbb{Q}`, a height-one prime of $`\mathcal{O} \mathbb{Q}`, and
+let $`p` be its rational prime {name}`Rat.HeightOneSpectrum.natGenerator` of $`v`. Mathlib
+identifies the completion $`\mathbb{Q}_v` with $`\mathbb{Q}_p` by a continuous $`\mathbb{Q}`-algebra
+isomorphism ({name}`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`). Through its inverse,
+$`\mathbb{Q}_v` becomes a $`\mathbb{Q}_p`-algebra of degree one, so a finite extension of
+$`\mathbb{Q}_p` in the sense of {name}`TauCeti.FinitePadicExtension`. The valuative relation of
+$`\mathbb{Q}_v`, induced by its adic valuation, needs no separate comparison: every integral
+extension of nonarchimedean local fields is a valuative extension
+({name}`ValuativeExtension.of_isIntegral`).
 
-This makes the results stated over an abstract finite extension of `ℚ_p` apply at the finite places
-of `ℚ`, for instance local Tate duality, Tate's local Euler characteristic formula and the
-finiteness of local Galois cohomology with finite coefficients.
+This makes the results stated over an abstract finite extension of $`\mathbb{Q}_p` apply at the
+finite places of $`\mathbb{Q}`, for instance local Tate duality, Tate's local Euler characteristic
+formula and the finiteness of local Galois cohomology with finite coefficients.
 
 ## Main definitions
 
-* `Rat.HeightOneSpectrum.instFinitePadicExtensionAdicCompletion`: the completion `ℚ_v` as a finite
-  extension of `ℚ_p`, for `p` the rational prime of `v`.
+* {forward}`Rat.HeightOneSpectrum.instFinitePadicExtensionAdicCompletion`: the completion
+  $`\mathbb{Q}_v` as a finite extension of $`\mathbb{Q}_p`, for $`p` the rational prime of $`v`.
 -/
 
 public section
@@ -43,9 +48,10 @@ namespace Rat.HeightOneSpectrum
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-/-- **The completion of `ℚ` at a finite place `v` is a finite extension of `ℚ_p`**, for `p` the
-rational prime of `v`. The `ℚ_p`-algebra structure is the inverse of Mathlib's isomorphism
-`ℚ_v ≃ ℚ_p`, so the extension has degree one. -/
+/-- *The completion of $`\mathbb{Q}` at a finite place {lean}`v` is a finite extension of
+$`\mathbb{Q}_p`*, for $`p` the rational prime of {lean}`v`. The $`\mathbb{Q}_p`-algebra structure is
+the inverse of Mathlib's isomorphism $`\mathbb{Q}_v \simeq \mathbb{Q}_p`, so the extension has
+degree one. -/
 instance instFinitePadicExtensionAdicCompletion :
     FinitePadicExtension (v.adicCompletion ℚ) (natGenerator v) :=
   -- Pin the `ℚ`-algebra structure of `ℚ_v` to the one in the type of `padicEquiv`.

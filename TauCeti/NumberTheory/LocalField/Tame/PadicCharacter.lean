@@ -11,58 +11,70 @@ public import TauCeti.NumberTheory.LocalField.Tame.Quotient
 public import TauCeti.RingTheory.RootsOfUnity.PadicTateTwist
 import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ`-adic tame character
+# The $`\mathcal{l}`-adic tame character
 
-Let `K` be a nonarchimedean local field with residue characteristic `p` and residue field of order
-`q`, and let `I_K` be its inertia group. The tame character
-`I_K → ℤ̂^{(p')}(1) = lim_{p ∤ m} μ_m(K^{alg})`, `σ ↦ (σ(π^{1/m})/π^{1/m})_m`, identifies the tame
-inertia group `I_K/P_K` with `ℤ̂^{(p')}(1)`, which as a profinite group is `∏_{ℓ ≠ p} ℤ_ℓ`. This
-file specializes it at a single `ℓ` prime to `p`: keeping only the components at the powers
-`ℓ ^ n` gives the **`ℓ`-adic tame character**
+Let $`K` be a nonarchimedean local field with residue characteristic $`p` and residue field of order
+$`q`, and let $`I_K` be its inertia group. The tame character
+$`I_K \to \hat{\mathbb{Z}}^{(p')}(1) = \lim_{p \nmid m} \mu_m(K^{alg})`,
+$`\sigma \mapsto (\sigma(\pi^{1/m})/\pi^{1/m})_m`, identifies the tame inertia group $`I_K/P_K` with
+$`\hat{\mathbb{Z}}^{(p')}(1)`, which as a profinite group is
+$`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}`. This file specializes it at a single
+$`\mathcal{l}` prime to $`p`: keeping only the components at the powers $`\mathcal{l}^n` gives the
+*$`\mathcal{l}`-adic tame character*
 
-`t_ℓ : I_K →ₜ* ℤ_ℓ(1) = lim_n μ_{ℓ ^ n}(K^{alg})`, `σ ↦ (σ(π^{1/ℓ^n})/π^{1/ℓ^n})_n`.
+$`t_{\mathcal{l}}`, a continuous homomorphism from $`I_K` to
+$`\mathbb{Z}_{\mathcal{l}}(1) = \lim_n \mu_{\mathcal{l}^n}(K^{alg})`,
+$`\sigma \mapsto (\sigma(\pi^{1/\mathcal{l}^n})/\pi^{1/\mathcal{l}^n})_n`.
 
 It inherits from the tame character:
 
-* its independence of the uniformizer `π` and of the chosen roots `π^{1/ℓ^n}`;
-* surjectivity, since the tame character is onto at every finite level and `I_K` is compact;
-* triviality on wild inertia; more precisely, `σ ∈ I_K` has trivial `ℓ`-adic tame character
-  exactly when it fixes every `ℓ ^ n`-th root of `π`;
-* the twist: conjugation by `g ∈ G_K` acts on `ℤ_ℓ(1)` through the action of `g` on the
-  `ℓ`-power roots of unity, so that conjugation by an arithmetic Frobenius lift is `x ↦ x ^ q`.
+* its independence of the uniformizer $`\pi` and of the chosen roots $`\pi^{1/\mathcal{l}^n}`;
+* surjectivity, since the tame character is onto at every finite level and $`I_K` is compact;
+* triviality on wild inertia; more precisely, $`\sigma \in I_K` has trivial $`\mathcal{l}`-adic tame
+  character exactly when it fixes every $`\mathcal{l}^n`-th root of $`\pi`;
+* the twist: conjugation by $`g \in G_K` acts on $`\mathbb{Z}_{\mathcal{l}}(1)` through the action
+  of $`g` on the $`\mathcal{l}`-power roots of unity, so that conjugation by an arithmetic Frobenius
+  lift is $`x \mapsto x^q`.
 
-Taken over all `ℓ ≠ p` together, the `ℓ`-adic components identify `ℤ̂^{(p')}(1)` with
-`∏_{ℓ ≠ p} ℤ_ℓ(1)`, and each `ℤ_ℓ(1)` is noncanonically `ℤ_ℓ`, so tame inertia `I_K/P_K` is
-isomorphic, as a topological group, to `∏_{ℓ ≠ p} ℤ_ℓ`. The isomorphism depends on a choice of a
-generator of each `ℤ_ℓ(1)`; the Frobenius twist is not visible in it.
+Taken over all $`\mathcal{l} \ne p` together, the $`\mathcal{l}`-adic components identify
+$`\hat{\mathbb{Z}}^{(p')}(1)` with $`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}(1)`, and
+each $`\mathbb{Z}_{\mathcal{l}}(1)` is noncanonically $`\mathbb{Z}_{\mathcal{l}}`, so tame inertia
+$`I_K/P_K` is isomorphic, as a topological group, to
+$`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}`. The isomorphism depends on a choice of a
+generator of each $`\mathbb{Z}_{\mathcal{l}}(1)`; the Frobenius twist is not visible in it.
 
 ## Main definitions
 
-* `TauCeti.inertiaPadicTameCharacter K hℓ`: the `ℓ`-adic tame character
-  `I_K →ₜ* ℤ_ℓ(1)`, written multiplicatively, for `ℓ` prime to `p`.
+* {forward}`TauCeti.inertiaPadicTameCharacter` applied to $`K` and hℓ: the $`\mathcal{l}`-adic tame
+  character from $`I_K` to $`\mathbb{Z}_{\mathcal{l}}(1)`, written multiplicatively, for
+  $`\mathcal{l}` prime to $`p`.
 
 ## Main results
 
-* `TauCeti.coe_proj_inertiaPadicTameCharacter_apply`: its level-`n` component at `σ` is `σ(α)/α`
-  for every root `α` of `X ^ (ℓ ^ n) − π`, for any uniformizer `π`.
-* `TauCeti.inertiaPadicTameCharacter_surjective`: it is surjective.
-* `TauCeti.inertiaPadicTameCharacter_eq_one_iff`: its kernel consists of the elements of inertia
-  fixing every `ℓ ^ n`-th root of a uniformizer.
-* `TauCeti.inertiaPadicTameCharacter_eq_one_of_mem_wildInertiaSubgroup`: it is trivial on wild
-  inertia.
-* `TauCeti.inertiaPadicTameCharacter_conj`: it is equivariant for conjugation by `G_K` and the
-  Galois action on `ℤ_ℓ(1)`, for a prime `ℓ`.
-* `TauCeti.IsArithFrobeniusLift.inertiaPadicTameCharacter_conj`: conjugation by an arithmetic
-  Frobenius lift raises it to the `q`-th power.
-* `TauCeti.nonempty_continuousMulEquiv_piPadicInt`: tame inertia `I_K/P_K` is isomorphic, as a
-  topological group, to `∏_{ℓ ≠ p} ℤ_ℓ`.
+* {forward}`TauCeti.coe_proj_inertiaPadicTameCharacter_apply`: its level-$`n` component at $`\sigma`
+  is $`\sigma(\alpha)/\alpha` for every root $`\alpha` of $`X^{\mathcal{l}^n} - \pi`, for any
+  uniformizer $`\pi`.
+* {forward}`TauCeti.inertiaPadicTameCharacter_surjective`: it is surjective.
+* {forward}`TauCeti.inertiaPadicTameCharacter_eq_one_iff`: its kernel consists of the elements of
+  inertia fixing every $`\mathcal{l}^n`-th root of a uniformizer.
+* {forward}`TauCeti.inertiaPadicTameCharacter_eq_one_of_mem_wildInertiaSubgroup`: it is trivial on
+  wild inertia.
+* {forward}`TauCeti.inertiaPadicTameCharacter_conj`: it is equivariant for conjugation by $`G_K` and
+  the Galois action on $`\mathbb{Z}_{\mathcal{l}}(1)`, for a prime $`\mathcal{l}`.
+* {forward}`TauCeti.IsArithFrobeniusLift.inertiaPadicTameCharacter_conj`: conjugation by an
+  arithmetic Frobenius lift raises it to the $`q`-th power.
+* {forward}`TauCeti.nonempty_continuousMulEquiv_piPadicInt`: tame inertia $`I_K/P_K` is isomorphic,
+  as a topological group, to $`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (7.5.2).
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (7.5.2).
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
 -/
 
 public section
@@ -76,11 +88,13 @@ open PadicTateTwist _root_.ValuativeRel
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   {ℓ : ℕ}
 
-/-- **The `ℓ`-adic tame character** of `K`, for `ℓ` prime to the residue characteristic `p`: the
-continuous homomorphism `I_K →ₜ* ℤ_ℓ(1)`, written multiplicatively, sending `σ` to
-`(σ(π^{1/ℓ^n})/π^{1/ℓ^n})_n` for a uniformizer `π` and any `ℓ ^ n`-th roots `π^{1/ℓ^n}` of it
-(`TauCeti.coe_proj_inertiaPadicTameCharacter_apply`). It is the specialization at `ℓ` of the tame
-character `I_K →ₜ* ℤ̂^{(p')}(1)`. -/
+/-- *The {lean}`ℓ`-adic tame character* of {lean}`K`, for {lean}`ℓ` prime to the residue
+characteristic $`p`: the continuous homomorphism from $`I_K` to $`\mathbb{Z}_{\mathcal{l}}(1)`,
+written multiplicatively, sending $`\sigma` to
+$`(\sigma(\pi^{1/\mathcal{l}^n})/\pi^{1/\mathcal{l}^n})_n` for a uniformizer $`\pi` and any
+$`\mathcal{l}^n`-th roots $`\pi^{1/\mathcal{l}^n}` of it
+({forward}`TauCeti.coe_proj_inertiaPadicTameCharacter_apply`). It is the specialization at {lean}`ℓ`
+of the tame character from $`I_K` to $`\hat{\mathbb{Z}}^{(p')}(1)` (a continuous homomorphism). -/
 def inertiaPadicTameCharacter (hℓ : ℓ.Coprime (ringChar 𝓀[K])) :
     inertiaSubgroup K →ₜ* Multiplicative (PadicTateTwist ℓ (AlgebraicClosure K)) :=
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
@@ -88,15 +102,15 @@ def inertiaPadicTameCharacter (hℓ : ℓ.Coprime (ringChar 𝓀[K])) :
 
 variable {K} {hℓ : ℓ.Coprime (ringChar 𝓀[K])}
 
-/-- The `ℓ`-adic tame character is the `ℓ`-adic component of the tame character. -/
+/-- The {lean}`ℓ`-adic tame character is the {lean}`ℓ`-adic component of the tame character. -/
 theorem inertiaPadicTameCharacter_apply [NeZero ℓ] (σ : inertiaSubgroup K) :
     inertiaPadicTameCharacter K hℓ σ =
       PrimeToPTateModule.toPadicTateTwist ℓ hℓ (inertiaTameCharacter K σ) :=
   (rfl)
 
-/-- **The `ℓ`-adic tame character at level `n`.** For a uniformizer `π` of `K` and any root `α` of
-`X ^ (ℓ ^ n) − π`, the `ℓ ^ n`-th roots-of-unity component of the `ℓ`-adic tame character at
-`σ ∈ I_K` is `σ(α)/α`. -/
+/-- *The {lean}`ℓ`-adic tame character at level {lean}`n`.* For a uniformizer {lean}`π` of {lean}`K`
+and any root {lean}`α` of $`X^{\mathcal{l}^n} - \pi`, the $`\mathcal{l}^n`-th roots-of-unity
+component of the {lean}`ℓ`-adic tame character at $`\sigma \in I_K` is $`\sigma(\alpha)/\alpha`. -/
 theorem coe_proj_inertiaPadicTameCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {π : Kˣ} (hπ : IsUniformizer K π) (n : ℕ)
     {α : AlgebraicClosure K} (hα : α ^ ℓ ^ n = algebraMap K (AlgebraicClosure K) π) :
@@ -107,8 +121,8 @@ theorem coe_proj_inertiaPadicTameCharacter_apply {σ : Gal(AlgebraicClosure K/K)
   exact coe_proj_inertiaTameCharacter_apply hσ hπ _ hα
 
 variable (K hℓ) in
-/-- **The `ℓ`-adic tame character is surjective**: it is onto at each finite level, because the
-tame character is (`TauCeti.proj_inertiaTameCharacter_surjective`), and `I_K` is compact. -/
+/-- *The {lean}`ℓ`-adic tame character is surjective*: it is onto at each finite level, because the
+tame character is ({name}`TauCeti.proj_inertiaTameCharacter_surjective`), and $`I_K` is compact. -/
 theorem inertiaPadicTameCharacter_surjective :
     Function.Surjective (inertiaPadicTameCharacter K hℓ) := by
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
@@ -125,8 +139,9 @@ theorem inertiaPadicTameCharacter_surjective :
       exact congrArg Additive.ofMul hσ
   exact fun y ↦ (h y.toAdd).imp fun _ ↦ congrArg Multiplicative.ofAdd
 
-/-- **The kernel of the `ℓ`-adic tame character**: `σ ∈ I_K` has trivial `ℓ`-adic tame character
-exactly when it fixes every `ℓ ^ n`-th root of a uniformizer `π`, for every `n`. -/
+/-- *The kernel of the {lean}`ℓ`-adic tame character*: $`\sigma \in I_K` has trivial {lean}`ℓ`-adic
+tame character exactly when it fixes every $`\mathcal{l}^n`-th root of a uniformizer {lean}`π`, for
+every $`n`. -/
 theorem inertiaPadicTameCharacter_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {π : Kˣ} (hπ : IsUniformizer K π) :
     inertiaPadicTameCharacter K hℓ ⟨σ, hσ⟩ = 1 ↔
@@ -148,18 +163,18 @@ theorem inertiaPadicTameCharacter_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     rw [coe_proj_inertiaPadicTameCharacter_apply hσ hπ n hα, h n α hα, div_self (hne n hα)]
     simp
 
-/-- **The `ℓ`-adic tame character is trivial on wild inertia**, as the tame character is
-(`TauCeti.inertiaTameCharacter_eq_one_iff`). -/
+/-- *The {lean}`ℓ`-adic tame character is trivial on wild inertia*, as the tame character is
+({name}`TauCeti.inertiaTameCharacter_eq_one_iff`). -/
 theorem inertiaPadicTameCharacter_eq_one_of_mem_wildInertiaSubgroup
     {σ : Gal(AlgebraicClosure K/K)} (hσ : σ ∈ inertiaSubgroup K)
     (hσ' : σ ∈ wildInertiaSubgroup K) : inertiaPadicTameCharacter K hℓ ⟨σ, hσ⟩ = 1 := by
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
   rw [inertiaPadicTameCharacter_apply, (inertiaTameCharacter_eq_one_iff hσ).2 hσ', map_one]
 
-/-- **The `ℓ`-adic tame character is `G_K`-equivariant**, for a prime `ℓ`: conjugating an element
-of inertia by `g ∈ G_K` applies to its `ℓ`-adic tame character the Galois representation of `g`
-on `ℤ_ℓ(1)`, that is, `g` acting on the `ℓ`-power roots of unity. This is the twist `(1)` in
-`ℤ_ℓ(1)`. -/
+/-- *The {lean}`ℓ`-adic tame character is $`G_K`-equivariant*, for a prime {lean}`ℓ`: conjugating an
+element of inertia by $`g \in G_K` applies to its {lean}`ℓ`-adic tame character the Galois
+representation of {lean}`g` on $`\mathbb{Z}_{\mathcal{l}}(1)`, that is, {lean}`g` acting on the
+{lean}`ℓ`-power roots of unity. This is the twist $`(1)` in $`\mathbb{Z}_{\mathcal{l}}(1)`. -/
 theorem inertiaPadicTameCharacter_conj [Fact ℓ.Prime] (g : Gal(AlgebraicClosure K/K))
     {σ : Gal(AlgebraicClosure K/K)} (hσ : σ ∈ inertiaSubgroup K) :
     inertiaPadicTameCharacter K hℓ ⟨g * σ * g⁻¹, (inertiaSubgroup_normal K).conj_mem σ hσ g⟩ =
@@ -167,9 +182,10 @@ theorem inertiaPadicTameCharacter_conj [Fact ℓ.Prime] (g : Gal(AlgebraicClosur
   rw [inertiaPadicTameCharacter_apply, inertiaTameCharacter_conj,
     PrimeToPTateModule.toPadicTateTwist_smul, inertiaPadicTameCharacter_apply]
 
-/-- **Conjugation by a Frobenius lift is the `q`-th power on the `ℓ`-adic tame character**: for an
-arithmetic Frobenius lift `φ` and `σ ∈ I_K`, `t_ℓ(φ σ φ⁻¹) = t_ℓ(σ) ^ q`, since `φ` raises every
-root of unity of order prime to `p` to the `q`-th power. -/
+/-- *Conjugation by a Frobenius lift is the $`q`-th power on the {lean}`ℓ`-adic tame character*: for
+an arithmetic Frobenius lift {lean}`φ` and $`\sigma \in I_K`,
+$`t_{\mathcal{l}}(\varphi \sigma \varphi^{-1}) = t_{\mathcal{l}}(\sigma)^q`, since {lean}`φ` raises
+every root of unity of order prime to $`p` to the $`q`-th power. -/
 theorem IsArithFrobeniusLift.inertiaPadicTameCharacter_conj {φ : Gal(AlgebraicClosure K/K)}
     (hφ : IsArithFrobeniusLift K φ) {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) :
@@ -179,16 +195,18 @@ theorem IsArithFrobeniusLift.inertiaPadicTameCharacter_conj {φ : Gal(AlgebraicC
   rw [inertiaPadicTameCharacter_apply, inertiaTameCharacter_conj, hφ.smul_eq_pow, map_pow,
     inertiaPadicTameCharacter_apply]
 
-/-! ### Tame inertia as a product of `ℓ`-adic integers -/
+/-! ### Tame inertia as a product of $`\mathcal{l}`-adic integers -/
 
 variable (K) in
-/-- **Tame inertia is `∏_{ℓ ≠ p} ℤ_ℓ`**: the tame inertia group `I_K/P_K` is isomorphic, as a
-topological group, to the product of the additive groups of `ℓ`-adic integers over the primes `ℓ`
-different from the residue characteristic `p`. Up to a choice of an isomorphism `ℤ_ℓ(1) ≃ ℤ_ℓ` for
-each `ℓ` (`TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`), it is the tame character
-`I_K/P_K ≃ ℤ̂^{(p')}(1)` (`TauCeti.quotientWildInertiaSubgroupEquiv`) followed by the
-decomposition of `ℤ̂^{(p')}(1)` into its `ℓ`-adic components
-(`TauCeti.PrimeToPTateModule.continuousMulEquivPiPadicTateTwist`). -/
+/-- *Tame inertia is $`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}`*: the tame inertia group
+$`I_K/P_K` is isomorphic, as a topological group, to the product of the additive groups of
+$`\mathcal{l}`-adic integers over the primes $`\mathcal{l}` different from the residue
+characteristic $`p`. Up to a choice of an isomorphism
+$`\mathbb{Z}_{\mathcal{l}}(1) \simeq \mathbb{Z}_{\mathcal{l}}` for each $`\mathcal{l}`
+({name}`TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`), it is the tame character
+$`I_K/P_K \simeq \hat{\mathbb{Z}}^{(p')}(1)` ({name}`TauCeti.quotientWildInertiaSubgroupEquiv`)
+followed by the decomposition of $`\hat{\mathbb{Z}}^{(p')}(1)` into its $`\mathcal{l}`-adic
+components ({name}`TauCeti.PrimeToPTateModule.continuousMulEquivPiPadicTateTwist`). -/
 theorem nonempty_continuousMulEquiv_piPadicInt :
     Nonempty (inertiaSubgroup K ⧸ (wildInertiaSubgroup K).subgroupOf (inertiaSubgroup K) ≃ₜ*
       Multiplicative (∀ ℓ : {ℓ : Nat.Primes // (ℓ : ℕ) ≠ ringChar 𝓀[K]}, ℤ_[ℓ])) := by

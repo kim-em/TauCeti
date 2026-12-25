@@ -15,35 +15,39 @@ import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
 import TauCeti.NumberTheory.LocalField.DiscreteValuation
 import TauCeti.NumberTheory.LocalField.FractionalIdeal
 import TauCeti.RingTheory.Valuation.Discrete.HasExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real-valued normalized additive valuation of a nonarchimedean local field
 
-This file develops the local-field API for `(ValuativeRel.valuation K).normalizedRealAddVal`,
-sending `0` to `⊤` and nonzero `x` to `((WithZero.log (normalizedValuationWithZero K x) : ℤ) : ℝ)`,
-so uniformizers have valuation `1` and units of `𝒪[K]` have valuation `0`.
+This file develops the local-field API for {name}`Valuation.normalizedRealAddVal` applied to
+{name}`ValuativeRel.valuation` $`K`, sending $`0` to $`\top` and nonzero $`x` to
+{forward_lean (ns := TauCeti)}`((WithZero.log (normalizedValuationWithZero K x) : ℤ) : ℝ)`, so
+uniformizers have valuation $`1` and units of $`\mathcal{O}[K]` have valuation $`0`.
 
 ## Main results
 
-* `TauCeti.normalizedRealAddVal_valuation_of_ne_zero`,
-  `TauCeti.untop₀_normalizedRealAddVal_valuation`,
-  `TauCeti.normalizedRealAddVal_valuation_zpow_of_ne_zero`, and
-  `TauCeti.eq_normalizedRealAddVal_valuation`: values on nonzero elements, `untop₀` decoding,
-  integer powers, and uniqueness.
-* `TauCeti.normalizedRealAddVal_valuation_irreducible`,
-  `TauCeti.normalizedRealAddVal_valuation_coe_integer`,
-  `TauCeti.normalizedRealAddVal_valuation_natCast`, and
-  `TauCeti.normalizedRealAddVal_valuation_natCast_eq_nsmul`: values at uniformizers, elements of
-  `𝒪[K]`, and natural-number casts.
-* `TauCeti.normalizedRealAddVal_valuation_algebraMap`,
-  `AlgHom.normalizedRealAddVal_valuation_apply`, and
-  `AlgEquiv.normalizedRealAddVal_valuation_apply`: ramification-index scaling along `algebraMap`,
-  `K`-embeddings, and invariance under `K`-isomorphisms.
+* {forward}`TauCeti.normalizedRealAddVal_valuation_of_ne_zero`,
+  {forward}`TauCeti.untop₀_normalizedRealAddVal_valuation`,
+  {forward}`TauCeti.normalizedRealAddVal_valuation_zpow_of_ne_zero`, and
+  {forward}`TauCeti.eq_normalizedRealAddVal_valuation`: values on nonzero elements,
+  {name}`WithTop.untop₀` decoding, integer powers, and uniqueness.
+* {forward}`TauCeti.normalizedRealAddVal_valuation_irreducible`,
+  {forward}`TauCeti.normalizedRealAddVal_valuation_coe_integer`,
+  {forward}`TauCeti.normalizedRealAddVal_valuation_natCast`, and
+  {forward}`TauCeti.normalizedRealAddVal_valuation_natCast_eq_nsmul`: values at uniformizers,
+  elements of $`\mathcal{O}[K]`, and natural-number casts.
+* {forward}`TauCeti.normalizedRealAddVal_valuation_algebraMap`,
+  {forward}`AlgHom.normalizedRealAddVal_valuation_apply`, and
+  {forward}`AlgEquiv.normalizedRealAddVal_valuation_apply`: ramification-index scaling along
+  {name}`algebraMap`, $`K`-embeddings, and invariance under $`K`-isomorphisms.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §§1–4, and Chapter II, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§3–6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §§1–4, and Chapter II, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§3–6.
 -/
 
 public section
@@ -58,8 +62,8 @@ section SingleField
 
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- Evaluating `(valuation K).normalizedRealAddVal` transports `valuation` via `WithZero.negLog` and
-casts to `ℝ`. -/
+/-- Evaluating {lean}`(valuation K).normalizedRealAddVal` transports {name}`valuation` via
+{name}`WithZero.negLog` and casts to $`\mathbb{R}`. -/
 theorem normalizedRealAddVal_valuation_apply (x : K) :
     (valuation K).normalizedRealAddVal x =
       (WithZero.negLog (valueGroupWithZeroIsoInt K (valuation K x))).map ((↑) : ℤ → ℝ) := by
@@ -70,8 +74,8 @@ theorem normalizedRealAddVal_valuation_apply (x : K) :
       ← toAdd_normalizedValuation_eq_ord, valueGroupWithZeroIsoInt_valuation,
       WithZero.negLog_exp, neg_neg, WithTop.map_coe]
 
-/-- On a unit `x : Kˣ`, `(valuation K).normalizedRealAddVal` is the integer normalized valuation
-cast to `ℝ`.
+/-- On a unit $`x : K^x`, {lean}`(valuation K).normalizedRealAddVal` is the integer normalized
+valuation cast to $`\mathbb{R}`.
 -/
 @[simp]
 theorem normalizedRealAddVal_valuation_coe_unit (x : Kˣ) :
@@ -80,8 +84,8 @@ theorem normalizedRealAddVal_valuation_coe_unit (x : Kˣ) :
   rw [normalizedRealAddVal_valuation_apply, valueGroupWithZeroIsoInt_valuation, WithZero.negLog_exp,
     neg_neg, WithTop.map_coe]
 
-/-- On nonzero `x : K`, `(valuation K).normalizedRealAddVal` is
-`WithZero.log (normalizedValuationWithZero K x)`. -/
+/-- On nonzero $`x : K`, {lean}`(valuation K).normalizedRealAddVal` is
+{lean}`WithZero.log (normalizedValuationWithZero K x)`. -/
 theorem normalizedRealAddVal_valuation_of_ne_zero {x : K} (hx : x ≠ 0) :
     (valuation K).normalizedRealAddVal x =
       (((WithZero.log (normalizedValuationWithZero K x) : ℤ) : ℝ) : WithTop ℝ) := by
@@ -90,8 +94,8 @@ theorem normalizedRealAddVal_valuation_of_ne_zero {x : K} (hx : x ≠ 0) :
   rw [hcoe, ← WithZero.toAdd_unzero_eq_log WithZero.coe_ne_zero, WithZero.unzero_coe]
   exact normalizedRealAddVal_valuation_coe_unit (Units.mk0 x hx)
 
-/-- Decoding `(valuation K).normalizedRealAddVal x` via `WithTop.untop₀` gives `WithZero.log` cast
-to `ℝ`.
+/-- Decoding {lean}`(valuation K).normalizedRealAddVal x` via {name}`WithTop.untop₀` gives
+{name}`WithZero.log` cast to $`\mathbb{R}`.
 -/
 @[simp]
 theorem untop₀_normalizedRealAddVal_valuation (x : K) :
@@ -101,8 +105,8 @@ theorem untop₀_normalizedRealAddVal_valuation (x : K) :
   · simp
   · rw [normalizedRealAddVal_valuation_of_ne_zero hx, WithTop.untop₀_coe]
 
-/-- `(valuation K).normalizedRealAddVal` is the unique real additive valuation matching
-`WithZero.log` off `0`. -/
+/-- {lean}`(valuation K).normalizedRealAddVal` is the unique real additive valuation matching
+{name}`WithZero.log` off $`0`. -/
 theorem eq_normalizedRealAddVal_valuation {v : AddValuation K (WithTop ℝ)}
     (hv : ∀ x : K, x ≠ 0 →
       v x = (((WithZero.log (normalizedValuationWithZero K x) : ℤ) : ℝ) : WithTop ℝ)) :
@@ -111,22 +115,24 @@ theorem eq_normalizedRealAddVal_valuation {v : AddValuation K (WithTop ℝ)}
   · simp
   · rw [hv x hx, normalizedRealAddVal_valuation_of_ne_zero hx]
 
-/-- A uniformizer of `𝒪[K]` has `(valuation K).normalizedRealAddVal` equal to `1`. -/
+/-- A uniformizer of $`\mathcal{O}[K]` has {lean}`(valuation K).normalizedRealAddVal` equal to $`1`.
+-/
 @[simp]
 theorem normalizedRealAddVal_valuation_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     (valuation K).normalizedRealAddVal (π : K) = 1 :=
   ((Valuation.integer.integers (valuation K)).isUniformizer_algebraMap_of_irreducible
     hπ).normalizedRealAddVal_eq_one
 
-/-- On `𝒪[K]`, `(valuation K).normalizedRealAddVal` is `IsDiscreteValuationRing.addVal 𝒪[K]` cast to
-`ℝ`. -/
+/-- On $`\mathcal{O}[K]`, {lean}`(valuation K).normalizedRealAddVal` is
+{lean}`IsDiscreteValuationRing.addVal 𝒪[K]` cast to $`\mathbb{R}`. -/
 theorem normalizedRealAddVal_valuation_coe_integer (a : 𝒪[K]) :
     (valuation K).normalizedRealAddVal (a : K) =
       (IsDiscreteValuationRing.addVal 𝒪[K] a).map ((↑) : ℕ → ℝ) := by
   rw [← Algebra.algebraMap_ofSubsemiring_apply]
   exact (Valuation.integer.integers (valuation K)).normalizedRealAddVal_algebraMap_eq_map_addVal a
 
-/-- An element of `𝒪[K]` is a unit if and only if its `(valuation K).normalizedRealAddVal` is `0`.
+/-- An element of $`\mathcal{O}[K]` is a unit if and only if its
+{lean}`(valuation K).normalizedRealAddVal` is $`0`.
 -/
 theorem isUnit_iff_normalizedRealAddVal_valuation_eq_zero {a : 𝒪[K]} :
     IsUnit a ↔ (valuation K).normalizedRealAddVal (a : K) = 0 :=
@@ -134,22 +140,22 @@ theorem isUnit_iff_normalizedRealAddVal_valuation_eq_zero {a : 𝒪[K]} :
     (Valuation.integer.integers (valuation K))).trans
       (valuation K).normalizedRealAddVal_eq_zero_iff.symm
 
-/-- A unit of `𝒪[K]` has `(valuation K).normalizedRealAddVal` equal to `0`. -/
+/-- A unit of $`\mathcal{O}[K]` has {lean}`(valuation K).normalizedRealAddVal` equal to $`0`. -/
 @[simp]
 theorem normalizedRealAddVal_valuation_coe_integer_unit (u : 𝒪[K]ˣ) :
     (valuation K).normalizedRealAddVal ((u : 𝒪[K]) : K) = 0 :=
   isUnit_iff_normalizedRealAddVal_valuation_eq_zero.mp u.isUnit
 
-/-- An element of `K` lies in `𝒪[K]` if and only if its `(valuation K).normalizedRealAddVal` is
-nonnegative.
+/-- An element of {lean}`K` lies in $`\mathcal{O}[K]` if and only if its
+{lean}`(valuation K).normalizedRealAddVal` is nonnegative.
 -/
 theorem mem_integer_iff_normalizedRealAddVal_valuation_nonneg {x : K} :
     x ∈ 𝒪[K] ↔ 0 ≤ (valuation K).normalizedRealAddVal x :=
   (Valuation.mem_integer_iff (valuation K) x).trans
     (valuation K).normalizedRealAddVal_nonneg_iff.symm
 
-/-- Membership in the fractional power `𝓂[K] ^ n` is the lower bound `n ≤ v_K(x)`, with
-the integer-normalized additive valuation and `v_K(0) = ⊤`. -/
+/-- Membership in the fractional power $`\mathcal{m}[K]^n` is the lower bound $`n \le v_K(x)`, with
+the integer-normalized additive valuation and $`v_K(0) = \top`. -/
 theorem mem_maximalIdeal_zpow_iff_le_normalizedRealAddVal_valuation {x : K} {n : ℤ} :
     x ∈ (𝓂[K] : FractionalIdeal (nonZeroDivisors 𝒪[K]) K) ^ n ↔
       ((n : ℝ) : WithTop ℝ) ≤ (valuation K).normalizedRealAddVal x := by
@@ -163,8 +169,8 @@ theorem mem_maximalIdeal_zpow_iff_le_normalizedRealAddVal_valuation {x : K} {n :
     ← toAdd_normalizedValuation_le_iff_valuation_le, normalizedRealAddVal_valuation_coe_unit]
   norm_cast
 
-/-- An element of `𝒪[K]` lies in `𝓂[K]` if and only if its `(valuation K).normalizedRealAddVal` is
-at least `1`. -/
+/-- An element of $`\mathcal{O}[K]` lies in $`\mathcal{m}[K]` if and only if its
+{lean}`(valuation K).normalizedRealAddVal` is at least $`1`. -/
 theorem mem_maximalIdeal_iff_one_le_normalizedRealAddVal_valuation {a : 𝒪[K]} :
     a ∈ 𝓂[K] ↔ 1 ≤ (valuation K).normalizedRealAddVal (a : K) := by
   have hmem : a ∈ 𝓂[K] ↔ 1 ≤ IsDiscreteValuationRing.addVal 𝒪[K] a := by
@@ -174,8 +180,8 @@ theorem mem_maximalIdeal_iff_one_le_normalizedRealAddVal_valuation {a : 𝒪[K]}
   | top => simp
   | coe n => simp
 
-/-- An element of `𝒪[K]` lies in `𝓂[K]` if and only if its `(valuation K).normalizedRealAddVal` is
-positive.
+/-- An element of $`\mathcal{O}[K]` lies in $`\mathcal{m}[K]` if and only if its
+{lean}`(valuation K).normalizedRealAddVal` is positive.
 -/
 theorem mem_maximalIdeal_iff_normalizedRealAddVal_valuation_pos {a : 𝒪[K]} :
     a ∈ 𝓂[K] ↔ 0 < (valuation K).normalizedRealAddVal (a : K) := by
@@ -185,30 +191,30 @@ theorem mem_maximalIdeal_iff_normalizedRealAddVal_valuation_pos {a : 𝒪[K]} :
       (mem_integer_iff_normalizedRealAddVal_valuation_nonneg.mp a.property),
     ne_comm]
 
-/-- At a nonzero natural-number cast in `K`, `(valuation K).normalizedRealAddVal` equals
-`natCastValuation`.
+/-- At a nonzero natural-number cast in {lean}`K`, {lean}`(valuation K).normalizedRealAddVal` equals
+{name}`natCastValuation`.
 -/
 theorem normalizedRealAddVal_valuation_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     (valuation K).normalizedRealAddVal (n : K) = ((natCastValuation K n hn : ℝ) : WithTop ℝ) := by
   rw [normalizedRealAddVal_valuation_of_ne_zero hn, normalizedValuationWithZero_natCast K n hn,
     WithZero.log_exp, Int.cast_natCast]
 
-/-- A natural-number cast in `K` has `(valuation K).normalizedRealAddVal` at least `1` iff
-`ringChar 𝓀[K] ∣ n`. -/
+/-- A natural-number cast in {lean}`K` has {lean}`(valuation K).normalizedRealAddVal` at least $`1`
+iff {lean}`ringChar 𝓀[K] ∣ n`. -/
 theorem one_le_normalizedRealAddVal_valuation_natCast_iff_dvd {n : ℕ} :
     1 ≤ (valuation K).normalizedRealAddVal (n : K) ↔ ringChar 𝓀[K] ∣ n := by
   rw [← Subring.coe_natCast, ← mem_maximalIdeal_iff_one_le_normalizedRealAddVal_valuation,
     IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, IsLocalRing.isUnit_natCast_iff_not_dvd, not_not]
 
-/-- A natural-number cast in `K` has `(valuation K).normalizedRealAddVal` equal to `0` iff
-`¬ ringChar 𝓀[K] ∣ n`. -/
+/-- A natural-number cast in {lean}`K` has {lean}`(valuation K).normalizedRealAddVal` equal to $`0`
+iff {lean}`¬ ringChar 𝓀[K] ∣ n`. -/
 theorem normalizedRealAddVal_valuation_natCast_eq_zero_iff_not_dvd {n : ℕ} :
     (valuation K).normalizedRealAddVal (n : K) = 0 ↔ ¬ ringChar 𝓀[K] ∣ n := by
   rw [← Subring.coe_natCast, ← isUnit_iff_normalizedRealAddVal_valuation_eq_zero,
     IsLocalRing.isUnit_natCast_iff_not_dvd]
 
-/-- For nonzero `n : ℕ`, `(valuation K).normalizedRealAddVal n` scales `v_K(ringChar 𝓀[K])` by
-`n.factorization`. -/
+/-- For nonzero $`n : \mathbb{N}`, {lean}`(valuation K).normalizedRealAddVal n` scales
+$`v_K` of {lean}`ringChar 𝓀[K]` by {lean}`n.factorization`. -/
 theorem normalizedRealAddVal_valuation_natCast_eq_nsmul {n : ℕ} (hn : n ≠ 0) :
     (valuation K).normalizedRealAddVal (n : K) =
       (n.factorization (ringChar 𝓀[K])) •
@@ -220,7 +226,8 @@ theorem normalizedRealAddVal_valuation_natCast_eq_nsmul {n : ℕ} (hn : n ≠ 0)
     normalizedRealAddVal_valuation_natCast_eq_zero_iff_not_dvd.mpr
       (Nat.not_dvd_ordCompl (CharP.char_is_prime 𝓀[K] p) hn), add_zero]
 
-/-- At nonzero `x : K` and `n : ℤ`, `(valuation K).normalizedRealAddVal (x ^ n) = n * v_K(x)`. -/
+/-- At nonzero $`x : K` and $`n : \mathbb{Z}`,
+{lean}`(valuation K).normalizedRealAddVal (x ^ n)` $`= n \cdot v_K(x)`. -/
 theorem normalizedRealAddVal_valuation_zpow_of_ne_zero {x : K} (hx : x ≠ 0) (n : ℤ) :
     (valuation K).normalizedRealAddVal (x ^ n) =
       ((n * ((valuation K).normalizedRealAddVal x).untop₀ : ℝ) : WithTop ℝ) := by
@@ -236,8 +243,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- In a compatible extension `L/K`, `algebraMap K L` scales `(valuation _).normalizedRealAddVal` by
-`e(L/K)`. -/
+/-- In a compatible extension $`L/K`, {lean}`algebraMap K L` scales
+the normalized valuation ({name}`Valuation.normalizedRealAddVal` of {name}`ValuativeRel.valuation`)
+by $`e(L/K)`. -/
 theorem normalizedRealAddVal_valuation_algebraMap (x : K) :
     (valuation L).normalizedRealAddVal (algebraMap K L x) =
       ((valuation K).normalizedRealAddVal x).map ((ramificationIndex K L : ℝ) * ·) := by
@@ -260,8 +268,9 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra K M] [ValuativeExtension K M]
 
-/-- In a tower `M/L/K`, any `K`-embedding `σ : L →ₐ[K] M` scales
-`(valuation _).normalizedRealAddVal` by `e(M/L)`. -/
+/-- In a tower $`M/L/K`, any {lean}`K`-embedding {lean}`σ : L →ₐ[K] M` scales
+the normalized valuation ({name}`Valuation.normalizedRealAddVal` of {name}`ValuativeRel.valuation`)
+by $`e(M/L)`. -/
 theorem normalizedRealAddVal_valuation_apply [Algebra L M] [IsScalarTower K L M] (σ : L →ₐ[K] M)
     (x : L) :
     (valuation M).normalizedRealAddVal (σ x) =
@@ -288,7 +297,9 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra K M] [ValuativeExtension K M]
 
-/-- Every `K`-isomorphism `σ : L ≃ₐ[K] M` preserves `(valuation _).normalizedRealAddVal`. -/
+/-- Every {lean}`K`-isomorphism {lean}`σ : L ≃ₐ[K] M` preserves
+the normalized valuation ({name}`Valuation.normalizedRealAddVal` of
+{name}`ValuativeRel.valuation`). -/
 @[simp]
 theorem normalizedRealAddVal_valuation_apply (σ : L ≃ₐ[K] M) (x : L) :
     (valuation M).normalizedRealAddVal (σ x) = (valuation L).normalizedRealAddVal x := by

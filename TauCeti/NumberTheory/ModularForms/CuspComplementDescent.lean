@@ -9,54 +9,63 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 public import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
 public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import Mathlib.NumberTheory.ModularForms.NormTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descending complements of the cusp forms from `Γ(N)`
+# Descending complements of the cusp forms from $`\Gamma(N)`
 
-Let `Γ` be a subgroup of `SL(2, ℤ)` containing `Γ(N)`, and let `E` be a complement of the cusp
-forms in `M_k(Γ(N))` that is stable under slashing by `Γ`, such as the span of the Eisenstein
-series of level `Γ(N)`, which is stable under all of `SL(2, ℤ)`. Then the forms on `Γ` whose
-restriction to `Γ(N)` lies in `E` form a complement of the cusp forms in `M_k(Γ)`. For
-`Γ = Γ₁(N)`, if `E` is stable under `Γ₀(N)`, this complement is stable under the diamond
-operators, so it also splits each nebentypus space `M_k(N, χ)` against the image of `S_k(N, χ)`.
-This is how the cusp–Eisenstein decomposition passes from `Γ(N)` to congruence
-subgroups and to prescribed nebentypus, in every weight.
+Let $`\Gamma` be a subgroup of $`\operatorname{SL}(2, \mathbb{Z})` containing $`\Gamma(N)`, and let
+$`E` be a complement of the cusp forms in $`M_k(\Gamma(N))` that is stable under slashing by
+$`\Gamma`, such as the span of the Eisenstein series of level $`\Gamma(N)`, which is stable under
+all of $`\operatorname{SL}(2, \mathbb{Z})`. Then the forms on $`\Gamma` whose restriction to
+$`\Gamma(N)` lies in $`E` form a complement of the cusp forms in $`M_k(\Gamma)`. For
+$`\Gamma = \Gamma_1(N)`, if $`E` is stable under $`\Gamma_0(N)`, this complement is stable under the
+diamond operators, so it also splits each nebentypus space $`M_k(N, \chi)` against the image of
+$`S_k(N, \chi)`. This is how the cusp–Eisenstein decomposition passes from $`\Gamma(N)` to
+congruence subgroups and to prescribed nebentypus, in every weight.
 
-Spanning descends by the trace from `Γ(N)` to `Γ`. Restricted back to `Γ(N)`, the trace of a form
-`f` is a sum of slashes of `f` by elements of `Γ`, so it stays in `E`; the trace of a cusp
-form is a cusp form; and the trace of the restriction of a form on `Γ` is that form times the
-index. The diamond operators slash by elements of `Γ₀(N)`, so they preserve both the descended
-complement and the cusp forms, and a diamond-stable complement of the cusp forms splits each
-nebentypus space (`isCompl_comap_subtype_range_cuspToModFormCharSpace`).
+Spanning descends by the trace from $`\Gamma(N)` to $`\Gamma`. Restricted back to $`\Gamma(N)`, the
+trace of a form $`f` is a sum of slashes of $`f` by elements of $`\Gamma`, so it stays in $`E`; the
+trace of a cusp form is a cusp form; and the trace of the restriction of a form on $`\Gamma` is that
+form times the index. The diamond operators slash by elements of $`\Gamma_0(N)`, so they preserve
+both the descended complement and the cusp forms, and a diamond-stable complement of the cusp forms
+splits each nebentypus space
+({name (full := TauCeti.isCompl_comap_subtype_range_cuspToModFormCharSpace)}`isCompl_comap_subtype_range_cuspToModFormCharSpace`).
 
-The declarations live in Mathlib's root `ModularForm` namespace, beside `ModularForm.translateₗ`,
-`ModularForm.restrictₗ` and `ModularForm.traceₗ`; the lemmas with an explicit modular-form
-argument can be used with dot notation, as in `f.coe_gammaSlashₗ γ`.
+The declarations live in Mathlib's root {name}`ModularForm` namespace, beside
+{name}`ModularForm.translateₗ`, {name}`ModularForm.restrictₗ` and {name}`ModularForm.traceₗ`; the
+lemmas with an explicit modular-form argument can be used with dot notation, as in
+{forward}`ModularForm.coe_gammaSlashₗ` applied to a modular form $`f` and to γ (written with dot
+notation on $`f`).
 
 ## Main definitions
 
-* `ModularForm.gammaSlashₗ`: slashing by `γ ∈ SL(2, ℤ)` as an endomorphism of `M_k(Γ(N))`.
+* {forward}`ModularForm.gammaSlashₗ`: slashing by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` as
+  an endomorphism of $`M_k(\Gamma(N))`.
 
 ## Main results
 
-* `ModularForm.gammaSlashₗ_one`, `ModularForm.gammaSlashₗ_mul`,
-  `ModularForm.gammaSlashₗ_of_mem_Gamma`: `gammaSlashₗ` is a right action of
-  `SL(2, ℤ)` on which `Γ(N)` acts trivially.
-* `ModularForm.restrict_diamondOp_eq_gammaSlashₗ`: restricted to `Γ(N)`, a diamond
-  operator is slashing by a representative in `Γ₀(N)`.
-* `ModularForm.restrict_traceₗ_mem`: the trace from `Γ(N)` to `Γ`, restricted back
-  to `Γ(N)`, preserves a slash-stable subspace.
-* `ModularForm.isCompl_comap_restrictₗ_cuspFormSubmodule`: a `Γ`-stable
-  complement of the cusp forms of level `Γ(N)` descends to a complement of the cusp forms on
-  `Γ ⊇ Γ(N)`.
-* `ModularForm.diamondOp_mem_comap_restrictₗ`: on `Γ₁(N)`, the descended complement
+* {forward}`ModularForm.gammaSlashₗ_one`, {forward}`ModularForm.gammaSlashₗ_mul`,
+  {forward}`ModularForm.gammaSlashₗ_of_mem_Gamma`:
+  {forward (full := ModularForm.gammaSlashₗ)}`gammaSlashₗ` is a right action of
+  $`\operatorname{SL}(2, \mathbb{Z})` on which $`\Gamma(N)` acts trivially.
+* {forward}`ModularForm.restrict_diamondOp_eq_gammaSlashₗ`: restricted to $`\Gamma(N)`, a diamond
+  operator is slashing by a representative in $`\Gamma_0(N)`.
+* {forward}`ModularForm.restrict_traceₗ_mem`: the trace from $`\Gamma(N)` to $`\Gamma`, restricted
+  back to $`\Gamma(N)`, preserves a slash-stable subspace.
+* {forward}`ModularForm.isCompl_comap_restrictₗ_cuspFormSubmodule`: a $`\Gamma`-stable
+  complement of the cusp forms of level $`\Gamma(N)` descends to a complement of the cusp forms on
+  $`\Gamma \supseteq \Gamma(N)`.
+* {forward}`ModularForm.diamondOp_mem_comap_restrictₗ`: on $`\Gamma_1(N)`, the descended complement
   is stable under the diamond operators.
-* `ModularForm.isCompl_comap_restrictₗ_charSpace_range_cuspToModFormCharSpace`: the
-  descended complement splits `M_k(N, χ)` against the image of `S_k(N, χ)`.
+* {forward}`ModularForm.isCompl_comap_restrictₗ_charSpace_range_cuspToModFormCharSpace`: the
+  descended complement splits $`M_k(N, \chi)` against the image of $`S_k(N, \chi)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 4.2, 4.5 and 4.6.
 -/
 
@@ -69,12 +78,13 @@ namespace ModularForm
 
 variable {N : ℕ} {k : ℤ}
 
-/-- Slashing by `γ ∈ SL(2, ℤ)` as an endomorphism of `M_k(Γ(N))`, which `γ` normalizes. -/
+/-- Slashing by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` as an endomorphism of
+$`M_k(\Gamma(N))`, which {lean}`γ` normalizes. -/
 def gammaSlashₗ (γ : SL(2, ℤ)) : Module.End ℂ (ModularForm ((Gamma N).map (mapGL ℝ)) k) :=
   (ModularForm.restrictₗ _ ℂ (Gamma_map_inv_conjAct_eq N γ).ge).comp
     (ModularForm.translateₗ (mapGL ℝ γ) (by simp))
 
-/-- The underlying function of `gammaSlashₗ γ f` is the slash `f ∣[k] γ`. -/
+/-- The underlying function of {lean}`gammaSlashₗ γ f` is the slash $`f \mid[k] \gamma`. -/
 @[simp]
 theorem coe_gammaSlashₗ (γ : SL(2, ℤ)) (f : ModularForm ((Gamma N).map (mapGL ℝ)) k) :
     ⇑(gammaSlashₗ γ f) = ⇑f ∣[k] mapGL ℝ γ := by
@@ -88,7 +98,8 @@ theorem gammaSlashₗ_one : gammaSlashₗ (N := N) (k := k) 1 = LinearMap.id := 
   apply DFunLike.coe_injective
   rw [coe_gammaSlashₗ, map_one, SlashAction.slash_one, LinearMap.id_apply]
 
-/-- Slashing is a right action: slashing by `γ * δ` is slashing by `γ`, then by `δ`. -/
+/-- Slashing is a right action: slashing by $`\gamma \cdot \delta` is slashing by {lean}`γ`, then by
+{lean}`δ`. -/
 theorem gammaSlashₗ_mul (γ δ : SL(2, ℤ)) :
     gammaSlashₗ (N := N) (k := k) (γ * δ) = gammaSlashₗ δ ∘ₗ gammaSlashₗ γ := by
   ext f : 1
@@ -96,15 +107,15 @@ theorem gammaSlashₗ_mul (γ δ : SL(2, ℤ)) :
   rw [LinearMap.comp_apply, coe_gammaSlashₗ, coe_gammaSlashₗ, coe_gammaSlashₗ, map_mul,
     SlashAction.slash_mul]
 
-/-- Elements of `Γ(N)` act trivially on `M_k(Γ(N))`. -/
+/-- Elements of $`\Gamma(N)` act trivially on $`M_k(\Gamma(N))`. -/
 theorem gammaSlashₗ_of_mem_Gamma {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma N)
     (f : ModularForm ((Gamma N).map (mapGL ℝ)) k) : gammaSlashₗ γ f = f := by
   apply DFunLike.coe_injective
   rw [coe_gammaSlashₗ]
   exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hγ)
 
-/-- A form on `Γ(N)` has only finitely many distinct `SL₂(ℤ)` translates: its slash
-depends only on the matrix modulo `N`. -/
+/-- A form on $`\Gamma(N)` has only finitely many distinct $`\operatorname{SL}_2(\mathbb{Z})`
+translates: its slash depends only on the matrix modulo {lean}`N`. -/
 theorem _root_.ModularForm.finite_range_gammaSlashₗ [NeZero N]
     (f : ModularForm ((Gamma N).map (mapGL ℝ)) k) :
     (Set.range fun γ : SL(2, ℤ) ↦ gammaSlashₗ γ f).Finite := by
@@ -118,8 +129,8 @@ theorem _root_.ModularForm.finite_range_gammaSlashₗ [NeZero N]
   rw [hF]
   exact (Set.finite_range F).subset (Set.range_comp_subset_range _ _)
 
-/-- Restricted to `Γ(N)`, the diamond operator `⟨d⟩` on `M_k(Γ₁(N))` is slashing by any
-representative `g ∈ Γ₀(N)` of `d`. -/
+/-- Restricted to $`\Gamma(N)`, the diamond operator $`\langle d\rangle` on $`M_k(\Gamma_1(N))` is
+slashing by any representative $`g \in \Gamma_0(N)` of {lean}`d`. -/
 theorem restrict_diamondOp_eq_gammaSlashₗ (d : (ZMod N)ˣ) (g : ↥(Gamma0 N))
     (hg : (Gamma0Map N).toHomUnits g = d) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ModularForm.restrict (Subgroup.map_mono (Gamma_le_Gamma1 N)) (diamondOp k d f) =
@@ -131,9 +142,9 @@ theorem restrict_diamondOp_eq_gammaSlashₗ (d : (ZMod N)ˣ) (g : ↥(Gamma0 N))
 variable [NeZero N] {Γ : Subgroup SL(2, ℤ)}
   {E : Submodule ℂ (ModularForm ((Gamma N).map (mapGL ℝ)) k)}
 
-/-- Restricted back to `Γ(N)`, the trace from `Γ(N)` to a larger subgroup `Γ` of `SL(2, ℤ)` maps
-an additive submonoid stable under slashing by `Γ`, such as a subspace, into itself: it is a sum
-of slashes by elements of `Γ`. -/
+/-- Restricted back to $`\Gamma(N)`, the trace from $`\Gamma(N)` to a larger subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})` maps an additive submonoid stable under slashing by {lean}`Γ`,
+such as a subspace, into itself: it is a sum of slashes by elements of {lean}`Γ`. -/
 theorem restrict_traceₗ_mem {S : Type*} [SetLike S (ModularForm ((Gamma N).map (mapGL ℝ)) k)]
     [AddSubmonoidClass S (ModularForm ((Gamma N).map (mapGL ℝ)) k)] {E : S}
     (hE : ∀ γ ∈ Γ, ∀ f ∈ E, gammaSlashₗ γ f ∈ E)
@@ -158,9 +169,10 @@ theorem restrict_traceₗ_mem {S : Type*} [SetLike S (ModularForm ((Gamma N).map
   rw [htrace]
   exact sum_mem fun q _ ↦ hE (γ q) (hγΓ q) f hf
 
-/-- **Descent of a complement of the cusp forms.** Let `Γ ⊇ Γ(N)` be a subgroup of `SL(2, ℤ)`. If
-`E` is a complement of the cusp forms in `M_k(Γ(N))` stable under slashing by `Γ`, then the forms
-on `Γ` whose restriction to `Γ(N)` lies in `E` form a complement of the cusp forms in `M_k(Γ)`. -/
+/-- *Descent of a complement of the cusp forms.* Let $`\Gamma \supseteq \Gamma(N)` be a subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})`. If {lean}`E` is a complement of the cusp forms in
+$`M_k(\Gamma(N))` stable under slashing by {lean}`Γ`, then the forms on {lean}`Γ` whose restriction
+to $`\Gamma(N)` lies in {lean}`E` form a complement of the cusp forms in $`M_k(\Gamma)`. -/
 theorem isCompl_comap_restrictₗ_cuspFormSubmodule
     (hE : IsCompl E (cuspFormSubmodule ((Gamma N).map (mapGL ℝ)) k))
     (hslash : ∀ γ ∈ Γ, ∀ f ∈ E, gammaSlashₗ γ f ∈ E) (hΓ : Gamma N ≤ Γ) :
@@ -195,8 +207,8 @@ theorem isCompl_comap_restrictₗ_cuspFormSubmodule
 section Gamma1
 
 omit [NeZero N] in
-/-- On `Γ₁(N)`, the diamond operators preserve the forms whose restriction to `Γ(N)` lies in a
-subspace stable under slashing by `Γ₀(N)`. -/
+/-- On $`\Gamma_1(N)`, the diamond operators preserve the forms whose restriction to $`\Gamma(N)`
+lies in a subspace stable under slashing by $`\Gamma_0(N)`. -/
 theorem diamondOp_mem_comap_restrictₗ (hslash : ∀ γ ∈ Gamma0 N, ∀ f ∈ E, gammaSlashₗ γ f ∈ E)
     (d : (ZMod N)ˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ E.comap (ModularForm.restrictₗ _ ℂ (Subgroup.map_mono (Gamma_le_Gamma1 N)))) :
@@ -207,9 +219,10 @@ theorem diamondOp_mem_comap_restrictₗ (hslash : ∀ γ ∈ Gamma0 N, ∀ f ∈
   rw [restrict_diamondOp_eq_gammaSlashₗ d g hg]
   exact hslash _ g.property _ hf
 
-/-- **Descent to a nebentypus.** If `E` is a complement of the cusp forms in `M_k(Γ(N))` stable
-under slashing by `Γ₀(N)`, then the forms of nebentypus `χ` whose restriction to `Γ(N)` lies in
-`E` form a complement of the image of `S_k(N, χ)` in `M_k(N, χ)`. -/
+/-- *Descent to a nebentypus.* If {lean}`E` is a complement of the cusp forms in $`M_k(\Gamma(N))`
+stable under slashing by $`\Gamma_0(N)`, then the forms of nebentypus {lean}`χ` whose restriction to
+$`\Gamma(N)` lies in {lean}`E` form a complement of the image of $`S_k(N, \chi)` in $`M_k(N, \chi)`.
+-/
 theorem isCompl_comap_restrictₗ_charSpace_range_cuspToModFormCharSpace
     (hE : IsCompl E (cuspFormSubmodule ((Gamma N).map (mapGL ℝ)) k))
     (hslash : ∀ γ ∈ Gamma0 N, ∀ f ∈ E, gammaSlashₗ γ f ∈ E) (χ : (ZMod N)ˣ →* ℂˣ) :

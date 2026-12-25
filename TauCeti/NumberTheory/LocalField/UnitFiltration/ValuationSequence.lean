@@ -13,17 +13,20 @@ import Mathlib.GroupTheory.Abelianization.Finite
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Finite
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
 
+set_option doc.verso true
+
 /-!
 # The Galois-equivariant valuation sequence
 
-For a finite extension of nonarchimedean local fields `L/K`, normalized valuation gives the
-short exact sequence `0 → U(L,0) → Lˣ → ℤ → 0` of integral Galois representations, with trivial
-action on `ℤ`. All multiplicative coefficient groups are read through `Additive`.
+For a finite extension of nonarchimedean local fields $`L/K`, normalized valuation gives the short
+exact sequence $`0 \to U(L,0) \to L^x \to \mathbb{Z} \to 0` of integral Galois representations, with
+trivial action on $`\mathbb{Z}`. All multiplicative coefficient groups are read through
+{name}`Additive`.
 
-For a cyclic extension, Hilbert 90 and two-periodicity make degree minus one of `Lˣ` vanish.
-The valuation sequence then shows that degree minus one of `U(L,0)` is finite, and gives
-`h(Lˣ) = [L : K] * h(U(L,0))` when the extension is Galois. Thus the local unit calculation
-`h(U(L,0)) = 1` transfers to the multiplicative group without choosing a Galois-invariant
+For a cyclic extension, Hilbert 90 and two-periodicity make degree minus one of $`L^x` vanish.
+The valuation sequence then shows that degree minus one of $`U(L,0)` is finite, and gives
+$`h(L^x) = [L : K] \cdot h(U(L,0))` when the extension is Galois. Thus the local unit calculation
+$`h(U(L,0)) = 1` transfers to the multiplicative group without choosing a Galois-invariant
 uniformizer, which generally does not exist.
 
 Together with the unit quotient calculation and cyclic two-periodicity, this relation gives
@@ -31,12 +34,12 @@ the order of the relative Brauer group for a cyclic extension. That order calcul
 input to identifying the full Brauer group with its unramified classes, which in turn allows
 the unramified invariant to extend to the full local invariant.
 
-The constructions reuse the kernel and surjectivity of `TauCeti.normalizedValuation`, and
-Mathlib's `groupCohomology.H1ofAutOnUnitsUnique` (Riccardo Brasca and Amelia Livingston).
+The constructions reuse the kernel and surjectivity of {name}`TauCeti.normalizedValuation`, and
+Mathlib's {name}`groupCohomology.H1ofAutOnUnitsUnique` (Riccardo Brasca and Amelia Livingston).
 
 ## References
 
-* Romyar Sharifi, *Algebraic Number Theory*, proof of Theorem 9.1.13 and Definition 9.1.14:
+* Romyar Sharifi, _Algebraic Number Theory_, proof of Theorem 9.1.13 and Definition 9.1.14:
   https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html
 -/
 
@@ -50,8 +53,8 @@ variable (K L : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-- On the valuation-zero units of a Galois extension, the representation norm of `Gal(L/K)` is
-the field norm. -/
+/-- On the valuation-zero units of a Galois extension, the representation norm of
+$`\operatorname{Gal}(L/K)` is the field norm. -/
 theorem coe_norm_unitFiltrationZero [IsGalois K L]
     (x : Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L 0)) :
     (((Rep.toAdditive
@@ -108,7 +111,7 @@ def unitsValuationSequence : ShortComplex (Rep ℤ (L ≃ₐ[K] L)) :=
   ShortComplex.mk (unitFiltrationZeroIncl K L) (unitsValuationHom K L)
     (unitFiltrationZeroIncl_comp_unitsValuationHom K L)
 
-/-- The first map of the valuation sequence is the inclusion of `U(L,0)`. -/
+/-- The first map of the valuation sequence is the inclusion of $`U(L,0)`. -/
 @[simp]
 theorem unitsValuationSequence_f :
     (unitsValuationSequence K L).f = unitFiltrationZeroIncl K L := (rfl)
@@ -118,12 +121,13 @@ theorem unitsValuationSequence_f :
 theorem unitsValuationSequence_g :
     (unitsValuationSequence K L).g = unitsValuationHom K L := (rfl)
 
-/-- The coefficient objects of the valuation sequence are `U(L,0)`, `Lˣ`, and trivial `ℤ`. -/
+/-- The coefficient objects of the valuation sequence are $`U(L,0)`, $`L^x`, and trivial
+$`\mathbb{Z}`. -/
 theorem unitsValuationSequence_def :
     unitsValuationSequence K L = ShortComplex.mk (unitFiltrationZeroIncl K L)
       (unitsValuationHom K L) (unitFiltrationZeroIncl_comp_unitsValuationHom K L) := (rfl)
 
-/-- The valuation sequence `0 → U(L,0) → Lˣ → ℤ → 0` is short exact in integral
+/-- The valuation sequence $`0 \to U(L,0) \to L^x \to \mathbb{Z} \to 0` is short exact in integral
 Galois representations for every finite compatible extension of local fields. -/
 theorem unitsValuationSequence_shortExact : (unitsValuationSequence K L).ShortExact := by
   rw [unitsValuationSequence_def]

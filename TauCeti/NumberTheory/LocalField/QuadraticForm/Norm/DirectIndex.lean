@@ -13,43 +13,47 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Eisenstein.OddDefect
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Index
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.SquareClass
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-norm square-class counts and indices across all quadratic defects
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0` and residue cardinality `q = #𝓀[K]`, and let
-`a : Kˣ` be a radicand in `Kˣ`. The subgroup
-`TauCeti.unitQuadraticNormSquareClasses (a : K) ≤ TauCeti.unitSquareClasses K` depends only on the
-square class of `a`, and its size and index are determined by the quadratic defect of `a`, with no
-integrality or unit-valuation hypothesis on `a`:
+Let $`K` be a nonarchimedean local field with $`2 \ne 0` and residue cardinality
+$`q = \#\mathcal{k}[K]`, and let $`a : K^x` be a radicand in $`K^x`. The subgroup
+$`\operatorname{unitQuadraticNormSquareClasses}(a : K) \le \operatorname{unitSquareClasses}(K)`
+depends only on the square class of $`a`, and its size and index are determined by the quadratic
+defect of $`a`, with no integrality or unit-valuation hypothesis on $`a`:
 
-* When `a` has finite odd defect exponent `d` — covering both odd-valuation radicands (rescaled to a
-  uniformizer) and even-valuation radicands of odd defect (rescaled to a valuation-one Eisenstein
-  unit radicand) — `unitQuadraticNormSquareClasses (a : K)` has cardinality `q ^ v_K(2)` and index
-  `2` inside `unitSquareClasses K`.
-* When `a` is a square (`δ(a) = ⊤`) or a nonsquare of even defect exponent `d`, every integer-ring
-  unit is a norm and `unitQuadraticNormSquareClasses (a : K) = unitSquareClasses K`.
+* When $`a` has finite odd defect exponent $`d` — covering both odd-valuation radicands (rescaled to
+  a uniformizer) and even-valuation radicands of odd defect (rescaled to a valuation-one Eisenstein
+  unit radicand) — $`\operatorname{unitQuadraticNormSquareClasses}(a : K)` has cardinality
+  $`q^v_K(2)` and index $`2` inside $`\operatorname{unitSquareClasses}(K)`.
+* When $`a` is a square ($`\delta(a) = \top`) or a nonsquare of even defect exponent $`d`, every
+  integer-ring unit is a norm and
+  $`\operatorname{unitQuadraticNormSquareClasses}(a : K) = \operatorname{unitSquareClasses}(K)`.
 
 Combined with the valuation-coset reduction for odd-defect radicands and the even-valuation norm
 criterion for the unramified class, these counts yield a purely base-field proof that
-`quadraticNormSubgroup (a : K)` has index `2` in `Kˣ` for every nonsquare `a`.
+$`\operatorname{quadraticNormSubgroup}(a : K)` has index $`2` in $`K^x` for every nonsquare $`a`.
 
 ## Main results
 
-* `TauCeti.natCard_unitQuadraticNormSquareClasses_of_odd_defectExponent`: `q ^ v_K(2)` unit-norm
-  square classes for any `a : Kˣ` of odd defect exponent.
-* `TauCeti.relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent`: index `2` inside
-  `unitSquareClasses K` for any `a : Kˣ` of odd defect exponent.
-* `TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff_even_defectExponent` and
-  `TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff`: equality with
-  `unitSquareClasses K` characterized by even (or infinite) defect exponent.
-* `TauCeti.relIndex_unitQuadraticNormSquareClasses_eq_two_iff_odd_defectExponent` and
-  `TauCeti.relIndex_unitQuadraticNormSquareClasses_eq_two_iff`: index `2` inside
-  `unitSquareClasses K` characterized by finite odd defect exponent.
+* {forward}`TauCeti.natCard_unitQuadraticNormSquareClasses_of_odd_defectExponent`: $`q^v_K(2)`
+  unit-norm square classes for any $`a : K^x` of odd defect exponent.
+* {forward}`TauCeti.relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent`: index $`2`
+  inside $`\operatorname{unitSquareClasses}(K)` for any $`a : K^x` of odd defect exponent.
+* {forward}`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff_even_defectExponent` and
+  {forward}`TauCeti.unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff`: equality with
+  $`\operatorname{unitSquareClasses}(K)` characterized by even (or infinite) defect exponent.
+* {forward}`TauCeti.relIndex_unitQuadraticNormSquareClasses_eq_two_iff_odd_defectExponent` and
+  {forward}`TauCeti.relIndex_unitQuadraticNormSquareClasses_eq_two_iff`: index $`2` inside
+  $`\operatorname{unitSquareClasses}(K)` characterized by finite odd defect exponent.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public noncomputable section
@@ -86,9 +90,9 @@ private theorem natCard_unitQuadraticNormSquareClasses_of_odd (h2 : (2 : K) ≠ 
   rwa [hπa, Units.val_mul, Units.val_pow_eq_pow_val,
     unitQuadraticNormSquareClasses_mul_sq] at hcard
 
-/-- **Unit-norm square-class count for a radicand of odd quadratic defect.** Over a nonarchimedean
-local field with `2 ≠ 0`, any `a : Kˣ` of odd defect exponent `d`, of any valuation, has
-`#𝓀[K] ^ natCastValuation K 2 h2` unit-norm square classes. -/
+/-- *Unit-norm square-class count for a radicand of odd quadratic defect.* Over a nonarchimedean
+local field with $`2 \ne 0`, any $`a : K^x` of odd defect exponent {lean}`d`, of any valuation, has
+{lean}`Nat.card 𝓀[K] ^ natCastValuation K 2 h2` unit-norm square classes. -/
 theorem natCard_unitQuadraticNormSquareClasses_of_odd_defectExponent (h2 : (2 : K) ≠ 0)
     {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) (hodd : Odd d) :
     Nat.card (unitQuadraticNormSquareClasses (a : K)) =
@@ -105,9 +109,10 @@ theorem natCard_unitQuadraticNormSquareClasses_of_odd_defectExponent (h2 : (2 : 
       unitQuadraticNormSquareClasses_mul_sq] using hcard
   · exact natCard_unitQuadraticNormSquareClasses_of_odd h2 hv
 
-/-- **Index of unit-norm square classes inside `unitSquareClasses K` for odd quadratic defect.**
-Over a nonarchimedean local field with `2 ≠ 0`, for any `a : Kˣ` of odd defect exponent `d`,
-`unitQuadraticNormSquareClasses (a : K)` has index `2` inside `unitSquareClasses K`. -/
+/-- *Index of unit-norm square classes inside {lean}`unitSquareClasses K` for odd quadratic defect.*
+Over a nonarchimedean local field with $`2 \ne 0`, for any $`a : K^x` of odd defect exponent
+{lean}`d`, {lean}`unitQuadraticNormSquareClasses (a : K)` has index $`2` inside
+{lean}`unitSquareClasses K`. -/
 theorem relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent (h2 : (2 : K) ≠ 0)
     {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) (hodd : Odd d) :
     (unitQuadraticNormSquareClasses (a : K)).relIndex (unitSquareClasses K) = 2 := by
@@ -118,9 +123,9 @@ theorem relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent (h2 : (2 :
   have hq : 0 < Nat.card 𝓀[K] := Nat.card_pos
   exact Nat.eq_of_mul_eq_mul_right (by positivity) hmul
 
-/-- For a nonsquare `a : Kˣ` of defect exponent `d` over a nonarchimedean local field with `2 ≠ 0`,
-every unit square class is represented by a valuation-one norm from `K(√a)` if and only if `d` is
-even. -/
+/-- For a nonsquare $`a : K^x` of defect exponent {lean}`d` over a nonarchimedean local field with
+$`2 \ne 0`, every unit square class is represented by a valuation-one norm from $`K(\sqrt{a})` if
+and only if {lean}`d` is even. -/
 theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff_even_defectExponent
     (h2 : (2 : K) ≠ 0) {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) :
     unitQuadraticNormSquareClasses (a : K) = unitSquareClasses K ↔ Even d := by
@@ -133,9 +138,9 @@ theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff_even_defectExpon
   rw [heq, Subgroup.relIndex_self] at hidx
   omega
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, every unit square class is represented by a
-valuation-one norm from `K[√a]` if and only if `a : Kˣ` has no odd finite defect exponent (that is,
-`a` is a square or lies in the unramified quadratic square class). -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`, every unit square class is represented by a
+valuation-one norm from $`K[\sqrt{a}]` if and only if $`a : K^x` has no odd finite defect exponent
+(that is, {lean}`a` is a square or lies in the unramified quadratic square class). -/
 theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff (h2 : (2 : K) ≠ 0) (a : Kˣ) :
     unitQuadraticNormSquareClasses (a : K) = unitSquareClasses K ↔
       ∀ d : ℤ, defectExponent a = d → Even d := by
@@ -150,9 +155,9 @@ theorem unitQuadraticNormSquareClasses_eq_unitSquareClasses_iff (h2 : (2 : K) �
     rw [hd₀, WithTop.coe_inj] at hd
     exact hd ▸ hev
 
-/-- For a nonsquare `a : Kˣ` of defect exponent `d` over a nonarchimedean local field with `2 ≠ 0`,
-`unitQuadraticNormSquareClasses (a : K)` has index `2` inside `unitSquareClasses K` if and only if
-`d` is odd. -/
+/-- For a nonsquare $`a : K^x` of defect exponent {lean}`d` over a nonarchimedean local field with
+$`2 \ne 0`, {lean}`unitQuadraticNormSquareClasses (a : K)` has index $`2` inside
+{lean}`unitSquareClasses K` if and only if {lean}`d` is odd. -/
 theorem relIndex_unitQuadraticNormSquareClasses_eq_two_iff_odd_defectExponent
     (h2 : (2 : K) ≠ 0) {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) :
     (unitQuadraticNormSquareClasses (a : K)).relIndex (unitSquareClasses K) = 2 ↔ Odd d := by
@@ -163,8 +168,9 @@ theorem relIndex_unitQuadraticNormSquareClasses_eq_two_iff_odd_defectExponent
   rw [heq, Subgroup.relIndex_self] at hidx
   omega
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, `unitQuadraticNormSquareClasses (a : K)` has
-index `2` inside `unitSquareClasses K` if and only if `a : Kˣ` has a finite odd defect exponent. -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`,
+{lean}`unitQuadraticNormSquareClasses (a : K)` has index $`2` inside {lean}`unitSquareClasses K` if
+and only if $`a : K^x` has a finite odd defect exponent. -/
 theorem relIndex_unitQuadraticNormSquareClasses_eq_two_iff (h2 : (2 : K) ≠ 0) (a : Kˣ) :
     (unitQuadraticNormSquareClasses (a : K)).relIndex (unitSquareClasses K) = 2 ↔
       ∃ d : ℤ, defectExponent a = d ∧ Odd d := by

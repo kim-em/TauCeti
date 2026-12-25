@@ -15,57 +15,63 @@ public import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
 
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.RingTheory.Finite.ArtinSchreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deep units are squares, at the sharp depth
 
 In a nonarchimedean local field of characteristic different from two, every unit in
-`U(K, 2 v_K(2) + 1)` is a square. The resulting openness of the square subgroup, including
-in residue characteristic two, is proved in `PowerSubgroup.Open` and supplies neighborhoods
-in which a nonzero value stays in one square class.
+$`U(K, 2 v_K(2) + 1)` is a square. The resulting openness of the square subgroup, including in
+residue characteristic two, is proved in the companion file on open power subgroups and supplies
+neighborhoods in which a nonzero value stays in one square class.
 
-The exponent is `natCastValuation K 2 h2`, so no choice of a dyadic base field is needed.
-The inclusion is the case `p = 2`, `i = v_K(2) + 1` of
-`TauCeti.map_powMonoidHom_unitFiltration_of_prime`: squaring carries `U(K, v_K(2) + 1)` onto
-`U(K, 2 v_K(2) + 1)`.
+The exponent is $`\operatorname{natCastValuation}(K, 2, h_2)`, so no choice of a dyadic base field
+is needed. The inclusion is the case $`p = 2`, $`i = v_K(2) + 1` of
+{name}`TauCeti.map_powMonoidHom_unitFiltration_of_prime`: squaring carries $`U(K, v_K(2) + 1)` onto
+$`U(K, 2 v_K(2) + 1)`.
 
-The depth is sharp: `U(K, 2 v_K(2))` is not contained in the squares. Since
-`𝓂[K]^(2 v_K(2)) = 4 𝒪[K]`, an element `1 + 4c` of that depth is a square exactly when
-`c = t² + t` for some integral `t`, so any `c` whose residue lies outside the image of the
-Artin–Schreier map `t ↦ t² + t` of `𝓀[K]` gives a non-square. That map identifies `0` and `-1`,
-so on the finite residue field it is not surjective. The argument is uniform in the residue
-characteristic: when it is odd, `v_K(2) = 0` and the statement is that some unit is not a square.
+The depth is sharp: $`U(K, 2 v_K(2))` is not contained in the squares. Since
+$`\mathcal{m}[K]^{2 v_K(2)} = 4 \mathcal{O}[K]`, an element $`1 + 4c` of that depth is a square
+exactly when $`c = t^2 + t` for some integral $`t`, so any $`c` whose residue lies outside the image
+of the Artin–Schreier map $`t \mapsto t^2 + t` of $`\mathcal{k}[K]` gives a non-square. That map
+identifies $`0` and $`-1`, so on the finite residue field it is not surjective. The argument is
+uniform in the residue characteristic: when it is odd, $`v_K(2) = 0` and the statement is that some
+unit is not a square.
 
 ## Main results
 
-* `TauCeti.unitFiltration_le_range_powMonoidHom_two`: `U(K, 2 v_K(2) + 1) ⊆ (Kˣ)²`.
-* `TauCeti.isSquare_of_eq_one_add_four_mul`: a residue Artin–Schreier condition makes
-  `1 + 4m` a square.
-* `TauCeti.valuation_one_add_four_mul`: in residue characteristic two, `1 + 4m` is a unit.
-* `TauCeti.not_mem_range_of_eq_sq_mul_one_add_four_mul`: a nonsquare of the form
-  `ζ² (1 + 4m)` has residue of `m` outside the Artin–Schreier range.
-* `TauCeti.not_unitFiltration_le_range_powMonoidHom_two`: `U(K, 2 v_K(2)) ⊄ (Kˣ)²`.
-* `TauCeti.exists_mem_unitFiltration_not_isSquare`: a nonsquare witness in
-  `U(K, 2 v_K(2))`.
-* `TauCeti.unitFiltration_le_range_powMonoidHom_two_iff`: `U(K, n) ⊆ (Kˣ)²` exactly when
-  `2 v_K(2) + 1 ≤ n`.
-* `TauCeti.dyadicLevel`: the valuation `v_K(2)` used in the square interface.
-* `TauCeti.unitFiltration_le_square` and `TauCeti.not_unitFiltration_le_square`: the same sharp
-  square theorem expressed using `Subgroup.square Kˣ`.
-* `TauCeti.valuation_sq_sub_one_ne_pow_odd` and `TauCeti.not_isSquare_one_add_pow_odd`: below depth
-  `2 v_K(2)`, a square cannot differ from one to exact odd order, so `1 + π^(2k+1)` is not a
-  square when `k < v_K(2)`.
-* `TauCeti.isSquare_zpow_mul_iff`: for `w` of even valuation, `π ^ m * w` is a square exactly
-  when `m` is even and `w` is a square.
-* `TauCeti.not_isSquare_mul_of_isUniformizer_of_even_toAdd_normalizedValuation`: a uniformizer
-  times an element of even valuation is not a square.
-* `TauCeti.not_isSquare_of_isUniformizer`: a uniformizer is not a square.
+* {forward}`TauCeti.unitFiltration_le_range_powMonoidHom_two`:
+  $`U(K, 2 v_K(2) + 1) \subseteq (K^x)^2`.
+* {forward}`TauCeti.isSquare_of_eq_one_add_four_mul`: a residue Artin–Schreier condition makes
+  $`1 + 4m` a square.
+* {forward}`TauCeti.valuation_one_add_four_mul`: in residue characteristic two, $`1 + 4m` is a unit.
+* {forward}`TauCeti.not_mem_range_of_eq_sq_mul_one_add_four_mul`: a nonsquare of the form
+  $`\zeta^2 (1 + 4m)` has residue of $`m` outside the Artin–Schreier range.
+* {forward}`TauCeti.not_unitFiltration_le_range_powMonoidHom_two`:
+  $`U(K, 2 v_K(2)) \not\subseteq (K^x)^2`.
+* {forward}`TauCeti.exists_mem_unitFiltration_not_isSquare`: a nonsquare witness in
+  $`U(K, 2 v_K(2))`.
+* {forward}`TauCeti.unitFiltration_le_range_powMonoidHom_two_iff`: $`U(K, n) \subseteq (K^x)^2`
+  exactly when $`2 v_K(2) + 1 \le n`.
+* {forward}`TauCeti.dyadicLevel`: the valuation $`v_K(2)` used in the square interface.
+* {forward}`TauCeti.unitFiltration_le_square` and {forward}`TauCeti.not_unitFiltration_le_square`:
+  the same sharp square theorem expressed using {name}`Subgroup.square` of $`K^x`.
+* {forward}`TauCeti.valuation_sq_sub_one_ne_pow_odd` and
+  {forward}`TauCeti.not_isSquare_one_add_pow_odd`: below depth $`2 v_K(2)`, a square cannot differ
+  from one to exact odd order, so $`1 + \pi^{2k+1}` is not a square when $`k < v_K(2)`.
+* {forward}`TauCeti.isSquare_zpow_mul_iff`: for $`w` of even valuation, $`\pi^m \cdot w` is a square
+  exactly when $`m` is even and $`w` is a square.
+* {forward}`TauCeti.not_isSquare_mul_of_isUniformizer_of_even_toAdd_normalizedValuation`: a
+  uniformizer times an element of even valuation is not a square.
+* {forward}`TauCeti.not_isSquare_of_isUniformizer`: a uniformizer is not a square.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, local square theorem.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3, for the case `K = ℚ₂`.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, local square theorem.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3, for the case $`K = \mathbb{Q}_2`.
 -/
 
 public section
@@ -77,7 +83,7 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The dyadic level `v_K(2)`, expressed using the supplied natural-valued valuation. -/
+/-- The dyadic level $`v_K(2)`, expressed using the supplied natural-valued valuation. -/
 noncomputable def dyadicLevel (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (h2 : (2 : K) ≠ 0) : ℕ :=
   natCastValuation K 2 h2
@@ -87,7 +93,8 @@ theorem dyadicLevel_def (h2 : (2 : K) ≠ 0) :
     dyadicLevel K h2 = natCastValuation K 2 h2 :=
   by simp only [dyadicLevel]
 
-/-- In characteristic different from two, the ideal `(4)` of `𝒪[K]` is `𝓂[K] ^ (2 v_K(2))`. -/
+/-- In characteristic different from two, the ideal $`(4)` of $`\mathcal{O}[K]` is
+$`\mathcal{m}[K]^{2 v_K(2)}`. -/
 theorem span_four_eq_maximalIdeal_pow (h2 : (2 : K) ≠ 0) :
     Ideal.span {(4 : 𝒪[K])} = 𝓂[K] ^ (2 * natCastValuation K 2 h2) := by
   have h4 : ((4 : ℕ) : K) ≠ 0 := by
@@ -98,15 +105,15 @@ theorem span_four_eq_maximalIdeal_pow (h2 : (2 : K) ≠ 0) :
   rw [← he, ← span_natCast_eq_maximalIdeal_pow K 4 h4]
   norm_num
 
-/-- In characteristic different from two, the valuation of `4` is that of `π ^ (2 v_K(2))`, for
-an irreducible element `π` of `𝒪[K]`. -/
+/-- In characteristic different from two, the valuation of $`4` is that of $`\pi^{2 v_K(2)}`, for
+an irreducible element {lean}`π` of $`\mathcal{O}[K]`. -/
 theorem valuation_four_eq_pow (h2 : (2 : K) ≠ 0) {π : 𝒪[K]} (hπ : Irreducible π) :
     valuation K (4 : K) = valuation K (π : K) ^ (2 * natCastValuation K 2 h2) := by
   have h := valuation_natCast_eq_pow hπ 2 h2
   rw [Nat.cast_ofNat] at h
   rw [show (4 : K) = 2 * 2 by norm_num, map_mul, pow_mul', sq, h]
 
-/-- Every unit of depth `2 v_K(2) + 1` is a square. This includes dyadic local fields;
+/-- Every unit of depth $`2 v_K(2) + 1` is a square. This includes dyadic local fields;
 only characteristic two itself is excluded. -/
 theorem unitFiltration_le_range_powMonoidHom_two (h2 : (2 : K) ≠ 0) :
     unitFiltration K (2 * natCastValuation K 2 h2 + 1) ≤
@@ -118,8 +125,8 @@ theorem unitFiltration_le_range_powMonoidHom_two (h2 : (2 : K) ≠ 0) :
   exact unitFiltration_le_range_powMonoidHom h2 fun p hp hpK hpn ↦
     natCastValuation_lt_sub_one_mul_of_lt_of_dvd h2 (Nat.lt_succ_self _) hp hpK hpn
 
-/-- A unit `w = 1 + 4m` is a square if the residue of `m` lies in the range of
-`t ↦ t² + t`. -/
+/-- A unit $`w = 1 + 4m` is a square if the residue of {lean}`m` lies in the range of
+$`t \mapsto t^2 + t`. -/
 theorem isSquare_of_eq_one_add_four_mul {w : Kˣ} {m : 𝒪[K]}
     (hw : (w : K) = 1 + 4 * m) (hwv : valuation K (w : K) = 1)
     (hm : residue 𝒪[K] m ∈ Set.range (fun t : 𝓀[K] => t ^ 2 + t)) : IsSquare w := by
@@ -175,7 +182,8 @@ theorem isSquare_of_eq_one_add_four_mul {w : Kˣ} {m : 𝒪[K]}
   rw [← sq, mul_pow, hz]
   group
 
-/-- In residue characteristic two, `4 ∈ 𝓂[K]`, so every `1 + 4n` with `n ∈ 𝒪[K]` is a unit. -/
+/-- In residue characteristic two, $`4 \in \mathcal{m}[K]`, so every $`1 + 4n` with
+$`n \in \mathcal{O}[K]` is a unit. -/
 @[simp]
 theorem valuation_one_add_four_mul (h2 : (2 : K) ≠ 0) (he : 0 < natCastValuation K 2 h2)
     (n : 𝒪[K]) : valuation K (1 + 4 * (n : K)) = 1 := by
@@ -189,8 +197,8 @@ theorem valuation_one_add_four_mul (h2 : (2 : K) ≠ 0) (he : 0 < natCastValuati
         rw [mul_one]
         exact pow_lt_one₀ zero_le (Valuation.integer.v_irreducible_lt_one hπ) (by omega)
 
-/-- In residue characteristic two, if a nonsquare is `ζ² (1 + 4n)` with `n ∈ 𝒪[K]`, the residue of
-`n` lies outside the range of `t ↦ t² + t`. -/
+/-- In residue characteristic two, if a nonsquare is $`\zeta^2 (1 + 4n)` with
+$`n \in \mathcal{O}[K]`, the residue of {lean}`n` lies outside the range of $`t \mapsto t^2 + t`. -/
 theorem not_mem_range_of_eq_sq_mul_one_add_four_mul (h2 : (2 : K) ≠ 0)
     (he : 0 < natCastValuation K 2 h2) {a ζ : Kˣ} {n : 𝒪[K]} (ha : ¬IsSquare a)
     (hn : (a : K) = (ζ : K) ^ 2 * (1 + 4 * n)) :
@@ -203,10 +211,10 @@ theorem not_mem_range_of_eq_sq_mul_one_add_four_mul (h2 : (2 : K) ≠ 0)
     (hval ▸ valuation_one_add_four_mul h2 he n) hmem
   exact ha (by simpa using h.mul (IsSquare.sq ζ))
 
-/-- The local square theorem is sharp: not every unit of depth `2 v_K(2)` is a square. In
-residue characteristic two the witness is `1 + 4c` for any `c` whose residue is not of the form
-`t² + t`; for `K = ℚ₂` this says that `5 ∈ 1 + 4ℤ₂` is not a square. In odd residue
-characteristic the depth is zero and the statement is that some unit is not a square. -/
+/-- The local square theorem is sharp: not every unit of depth $`2 v_K(2)` is a square. In residue
+characteristic two the witness is $`1 + 4c` for any $`c` whose residue is not of the form
+$`t^2 + t`; for $`K = \mathbb{Q}_2` this says that $`5 \in 1 + 4\mathbb{Z}_2` is not a square. In
+odd residue characteristic the depth is zero and the statement is that some unit is not a square. -/
 theorem not_unitFiltration_le_range_powMonoidHom_two (h2 : (2 : K) ≠ 0) :
     ¬ unitFiltration K (2 * natCastValuation K 2 h2) ≤ (powMonoidHom 2 : Kˣ →* Kˣ).range := by
   obtain ⟨a, ha_range⟩ := exists_not_mem_range_sq_add_self (𝓀[K])
@@ -249,20 +257,21 @@ theorem exists_mem_unitFiltration_not_isSquare (h2 : (2 : K) ≠ 0) :
     simpa only [MonoidHom.mem_range, powMonoidHom_apply, isSquare_iff_exists_sq, eq_comm]
       using hsq⟩
 
-/-- Every unit of depth `2 * dyadicLevel K + 1` is a square. -/
+/-- Every unit of depth $`2 \cdot \operatorname{dyadicLevel}(K) + 1` is a square. -/
 theorem unitFiltration_le_square (h2 : (2 : K) ≠ 0) :
     unitFiltration K (2 * dyadicLevel K h2 + 1) ≤ Subgroup.square Kˣ := by
   rw [square_eq_range_powMonoidHom]
   simpa only [dyadicLevel_def] using unitFiltration_le_range_powMonoidHom_two h2
 
-/-- The sharp depth cannot be decreased: units at `2 * dyadicLevel K` are not all squares. -/
+/-- The sharp depth cannot be decreased: units at $`2 \cdot \operatorname{dyadicLevel}(K)` are not
+all squares. -/
 theorem not_unitFiltration_le_square (h2 : (2 : K) ≠ 0) :
     ¬ (unitFiltration K (2 * dyadicLevel K h2) ≤ Subgroup.square Kˣ) := by
   rw [square_eq_range_powMonoidHom]
   simpa only [dyadicLevel_def] using not_unitFiltration_le_range_powMonoidHom_two h2
 
-/-- The exact depth of the local square theorem: `U(K, n)` consists of squares if and only if
-`n ≥ 2 v_K(2) + 1`. -/
+/-- The exact depth of the local square theorem: $`U(K, n)` consists of squares if and only if
+$`n \ge 2 v_K(2) + 1`. -/
 theorem unitFiltration_le_range_powMonoidHom_two_iff (h2 : (2 : K) ≠ 0) {n : ℕ} :
     unitFiltration K n ≤ (powMonoidHom 2 : Kˣ →* Kˣ).range ↔
       2 * natCastValuation K 2 h2 + 1 ≤ n := by
@@ -272,8 +281,8 @@ theorem unitFiltration_le_range_powMonoidHom_two_iff (h2 : (2 : K) ≠ 0) {n : �
   exact not_unitFiltration_le_range_powMonoidHom_two h2
     ((unitFiltration_antitone (Nat.le_of_lt_succ hn)).trans h)
 
-/-- Two units whose difference has the valuation of `2` have the same normalized valuation as soon
-as one of them has normalized valuation below that of `2`. -/
+/-- Two units whose difference has the valuation of $`2` have the same normalized valuation as soon
+as one of them has normalized valuation below that of $`2`. -/
 private theorem toAdd_normalizedValuation_eq_of_valuation_sub_eq_two (h2 : (2 : K) ≠ 0)
     (a b : Kˣ) (hab : valuation K ((b : K) - a) = valuation K (2 : K))
     (ha : (normalizedValuation K a).toAdd < natCastValuation K 2 h2) :
@@ -339,7 +348,7 @@ theorem valuation_sq_sub_one_ne_pow_odd (h2 : (2 : K) ≠ 0) {π : 𝒪[K]}
       rw [show ξ - 1 - (ξ + 1) = -2 by ring, Valuation.map_neg]) hysmall
     omega
 
-/-- For `k < v_K(2)`, the unit represented by `1 + π^(2k+1)` is not a square. -/
+/-- For $`k < v_K(2)`, the unit represented by $`1 + \pi^{2k+1}` is not a square. -/
 theorem not_isSquare_one_add_pow_odd (h2 : (2 : K) ≠ 0) {π : 𝒪[K]}
     (hπ : Irreducible π) {k : ℕ} (hk : k < natCastValuation K 2 h2) :
     ¬IsSquare (Units.mk0 (1 + (π : K) ^ (2 * k + 1))
@@ -357,9 +366,9 @@ theorem not_isSquare_one_add_pow_odd (h2 : (2 : K) ≠ 0) {π : 𝒪[K]}
   rw [← hξ']
   simp only [Units.val_mk0, add_sub_cancel_left, map_pow]
 
-/-- **Squares in a nonarchimedean local field.** Written against a uniformizer `π`, an element
-`π ^ m * w` with `w` of even valuation is a square exactly when `m` is even and `w` is a square.
-No hypothesis on the residue characteristic is needed. -/
+/-- *Squares in a nonarchimedean local field.* Written against a uniformizer {lean}`π`, an element
+$`\pi^m \cdot w` with {lean}`w` of even valuation is a square exactly when {lean}`m` is even and
+{lean}`w` is a square. No hypothesis on the residue characteristic is needed. -/
 theorem isSquare_zpow_mul_iff {π w : Kˣ} (hπ : IsUniformizer K π)
     (hw : Even (normalizedValuation K w).toAdd) (m : ℤ) :
     IsSquare (π ^ m * w) ↔ Even m ∧ IsSquare w := by

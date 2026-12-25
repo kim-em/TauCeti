@@ -56,10 +56,10 @@ concrete p-adic norm and valuation APIs.
   valuation on $`\mathbb{Q}_p` is the inverse of {name}`Padic.mulValuation`.
 * {forward}`Padic.discreteNormalization_valuation`, {forward}`Padic.intAddVal_valuation`, and
   {forward}`Padic.normalizedRealAddVal_valuation`: identifications of
-  `(ValuativeRel.valuation ℚ_[p])`'s {name}`Valuation.discreteNormalization`,
-  {name}`Valuation.intAddVal`, and {name}`Valuation.normalizedRealAddVal` with
-  {name}`Padic.mulValuation`, {name}`Padic.addValuation`, and {name}`TauCeti.padicRealValuation` of
-  $`p`.
+  {name}`Valuation.discreteNormalization`, {name}`Valuation.intAddVal`, and
+  {name}`Valuation.normalizedRealAddVal` of the valuation {name}`ValuativeRel.valuation` of
+  $`\mathbb{Q}_p` with {name}`Padic.mulValuation`, {name}`Padic.addValuation`, and
+  {name}`TauCeti.padicRealValuation` of $`p`.
 * {forward}`Padic.natCard_residueField` computes the residue-field cardinality of $`\mathbb{Q}_p`,
   and {forward}`Padic.ringChar_residueField` its characteristic.
 * {forward}`Padic.normalizedAbsoluteValue_eq_nnnorm` identifies the normalized absolute value with

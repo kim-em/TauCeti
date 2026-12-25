@@ -14,82 +14,99 @@ public import TauCeti.NumberTheory.LocalField.TateZeta.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.SingularWeight
 import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Tate zeta integral at the real and complex places
 
-At an archimedean place the local field is `ℝ`, with normalized absolute value `|x|`, or `ℂ`, with
-normalized absolute value `|z|_ℂ = z conj(z) = normSq z`. Following Tate and Kudla, the
-multiplicative Haar measures are `dx / |x|` on `ℝˣ` and `2 dx dy / |z|_ℂ` on `ℂˣ`
-(`TauCeti.realUnitsMultHaar`, `TauCeti.complexUnitsMultHaar`, the pullbacks to the units of
-`TauCeti.realMultHaar` and `TauCeti.complexMultHaar`). For a Schwartz function `f` and a
-quasi-character `χ` of exponent `r`, that is `‖χ(x)‖ = |x| ^ r`, this file studies
+At an archimedean place the local field is $`\mathbb{R}`, with normalized absolute value $`|x|`, or
+$`\mathbb{C}`, with normalized absolute value
+$`|z|_{\mathbb{C}} = z \operatorname{conj}(z) = \operatorname{normSq}(z)`. Following Tate and Kudla,
+the multiplicative Haar measures are $`dx / |x|` on $`\mathbb{R}^x` and
+$`2 dx dy / |z|_{\mathbb{C}}` on $`\mathbb{C}^x` ({name}`TauCeti.realUnitsMultHaar`,
+{name}`TauCeti.complexUnitsMultHaar`, the pullbacks to the units of {name}`TauCeti.realMultHaar` and
+{name}`TauCeti.complexMultHaar`). For a Schwartz function $`f` and a quasi-character $`\chi` of
+exponent $`r`, that is $`\|\chi(x)\| = |x|^r`, this file studies
 
-`z(s, χ; f) = ∫ f(x) χ(x) |x| ^ s d^×x`
+$`z(s, \chi; f) = \int f(x) \chi(x) |x|^s \, d^{\times}x`
 
-(`TauCeti.TateZeta.localZetaIntegral`).
+({name}`TauCeti.TateZeta.localZetaIntegral`).
 
-* **Convergence and holomorphy.** The integrand has norm `‖f(x)‖ |x| ^ (re s + r)`, which is
-  `‖f(x)‖ ‖x‖ ^ (re s + r - 1)` against Lebesgue measure on `ℝ` and twice
-  `‖f(z)‖ ‖z‖ ^ (2 (re s + r) - 2)` on `ℂ`. Both are integrable for `re s + r > 0`
-  (`SchwartzMap.integrable_norm_rpow_mul_norm_of_neg_finrank_lt`), so `z(s, χ; f)` converges
-  absolutely on that half-plane and is holomorphic there; for a unitary `χ` this is `re s > 0`.
-  For fixed `s` in the half-plane, `f ↦ z(s, χ; f)` is a continuous linear functional on the
-  Schwartz space.
-* **Gaussians.** `z(s, 1; e^(-π x²)) = Γ_ℝ(s)` and `z(s, 1; e^(-2π |z|_ℂ)) = π Γ_ℂ(s)` on
-  `re s > 0`, with Deligne's `Γ_ℝ(s) = π^(-s/2) Γ(s/2)` and `Γ_ℂ(s) = 2 (2π)^(-s) Γ(s)`.
-* **Standard functions.** For `ω(x) = x^(-a)`, `a ∈ {0, 1}`, on `ℝˣ` (Kudla's normal form), the
-  standard function `x^a e^(-π x²)` has zeta integral `Γ_ℝ(s) = L(s, ω)`. For
-  `ω(z) = z^(-a) conj(z)^(-b)` on `ℂˣ`, the standard function `π⁻¹ z^a conj(z)^b e^(-2π |z|_ℂ)`
-  has zeta integral `Γ_ℂ(s)`; when `min(a, b) = 0`, `ω` is in Kudla's normal form and this is
-  the archimedean local factor `L(s, ω)`. Test functions of the wrong angular weight have zeta
-  integral `0`.
+* *Convergence and holomorphy.* The integrand has norm $`\|f(x)\| |x|^{re s + r}`, which is
+  $`\|f(x)\| \|x\|^{re s + r - 1}` against Lebesgue measure on $`\mathbb{R}` and twice
+  $`\|f(z)\| \|z\|^{2 (re s + r) - 2}` on $`\mathbb{C}`. Both are integrable for
+  $`\operatorname{re} s + r > 0`
+  ({name}`SchwartzMap.integrable_norm_rpow_mul_norm_of_neg_finrank_lt`), so $`z(s, \chi; f)`
+  converges absolutely on that half-plane and is holomorphic there; for a unitary $`\chi` this is
+  $`\operatorname{re} s > 0`. For fixed $`s` in the half-plane, $`f \mapsto z(s, \chi; f)` is a
+  continuous linear functional on the Schwartz space.
+* *Gaussians.* $`z(s, 1; e^{-\pi x^2}) = \Gamma_{\mathbb{R}}(s)` and
+  $`z(s, 1; e^{-2\pi |z|_{\mathbb{C}}}) = \pi \Gamma_{\mathbb{C}}(s)` on $`\operatorname{re} s > 0`,
+  with Deligne's $`\Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2)` and
+  $`\Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s)`.
+* *Standard functions.* For $`\omega(x) = x^{-a}`, $`a \in \{0, 1\}`, on $`\mathbb{R}^x` (Kudla's
+  normal form), the standard function $`x^a e^{-\pi x^2}` has zeta integral
+  $`\Gamma_{\mathbb{R}}(s) = L(s, \omega)`. For $`\omega(z) = z^{-a} \operatorname{conj}(z)^{-b}` on
+  $`\mathbb{C}^x`, the standard function
+  $`\pi^{-1} z^a \operatorname{conj}(z)^b e^{-2\pi |z|_{\mathbb{C}}}` has zeta integral
+  $`\Gamma_{\mathbb{C}}(s)`; when $`\min(a, b) = 0`, $`\omega` is in Kudla's normal form and this is
+  the archimedean local factor $`L(s, \omega)`. Test functions of the wrong angular weight have zeta
+  integral $`0`.
 
 ## Main definitions
 
-* `TauCeti.TateZeta.realLocalZetaCLM`, `TauCeti.TateZeta.complexLocalZetaCLM`: for `s` in the
-  half-plane of absolute convergence, `f ↦ z(s, χ; f)` as a continuous linear functional on
-  `𝓢(ℝ, ℂ)` and `𝓢(ℂ, ℂ)`.
+* {forward}`TauCeti.TateZeta.realLocalZetaCLM`, {forward}`TauCeti.TateZeta.complexLocalZetaCLM`: for
+  $`s` in the half-plane of absolute convergence, $`f \mapsto z(s, \chi; f)` as a continuous linear
+  functional on $`\mathcal{S}(\mathbb{R}, \mathbb{C})` and $`\mathcal{S}(\mathbb{C}, \mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.TateZeta.integrable_localZetaIntegrand_real`,
-  `TauCeti.TateZeta.differentiableOn_localZetaIntegral_real`: absolute convergence and
-  holomorphy at `ℝ` on `re s + r > 0`; `..._complex` likewise at `ℂ`.
-* `TauCeti.TateZeta.localZetaIntegral_real_gaussian`: `z(s, 1; e^(-π x²)) = Γ_ℝ(s)`.
-* `TauCeti.TateZeta.localZetaIntegral_complex_gaussian`: `z(s, 1; e^(-2π |z|_ℂ)) = π Γ_ℂ(s)`.
-* `TauCeti.TateZeta.localZetaIntegral_realUnitsCharacter_standard`,
-  `TauCeti.TateZeta.localZetaIntegral_complexUnitsCharacter_standard`: the standard functions
-  have zeta integral `Γ_ℝ(s)` and `Γ_ℂ(s)`.
-* `TauCeti.TateZeta.localZetaIntegral_complexUnitsCharacter_eq_zero_of_rotation`: a test function
-  of angular weight `m` has zeta integral `0` against a character of angular weight `k ≠ -m`.
+* {forward}`TauCeti.TateZeta.integrable_localZetaIntegrand_real`,
+  {forward}`TauCeti.TateZeta.differentiableOn_localZetaIntegral_real`: absolute convergence and
+  holomorphy at $`\mathbb{R}` on $`\operatorname{re} s + r > 0`;
+  {forward}`TauCeti.TateZeta.integrable_localZetaIntegrand_complex` and
+  {forward}`TauCeti.TateZeta.differentiableOn_localZetaIntegral_complex` likewise at $`\mathbb{C}`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_real_gaussian`:
+  $`z(s, 1; e^{-\pi x^2}) = \Gamma_{\mathbb{R}}(s)`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_complex_gaussian`:
+  $`z(s, 1; e^{-2\pi |z|_{\mathbb{C}}}) = \pi \Gamma_{\mathbb{C}}(s)`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_realUnitsCharacter_standard`,
+  {forward}`TauCeti.TateZeta.localZetaIntegral_complexUnitsCharacter_standard`: the standard
+  functions have zeta integral $`\Gamma_{\mathbb{R}}(s)` and $`\Gamma_{\mathbb{C}}(s)`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_complexUnitsCharacter_eq_zero_of_rotation`: a test
+  function of angular weight $`m` has zeta integral $`0` against a character of angular weight
+  $`k \ne -m`.
 
 ## Implementation notes
 
-The complex place uses Tate's and Kudla's normalized absolute value `|z|_ℂ = normSq z` in the zeta
-integral, as in `TauCeti.existsUnique_norm_coe_complexUnits_eq_rpow`; the parameters of
-`TauCeti.complexUnitsCharacter s k`, `z ↦ |z| ^ s (z / |z|) ^ k`, use the usual modulus, so its
-exponent for `|z|_ℂ` is `re s / 2`. The complex Gaussian integral is `π Γ_ℂ(s) = (2π)^(1-s) Γ(s)`
-for the twice-Lebesgue additive measure (Kudla's normalization); the standard function carries
-the factor `π⁻¹` so that its value is Deligne's `Γ_ℂ(s)`.
+The complex place uses Tate's and Kudla's normalized absolute value
+$`|z|_{\mathbb{C}} = \operatorname{normSq}(z)` in the zeta integral, as in
+{name}`TauCeti.existsUnique_norm_coe_complexUnits_eq_rpow`; the parameters of
+{forward_lean}`TauCeti.complexUnitsCharacter s k`, $`z \mapsto |z|^s (z / |z|)^k`, use the usual
+modulus, so its exponent for $`|z|_{\mathbb{C}}` is $`\operatorname{re} s / 2`. The complex Gaussian
+integral is $`\pi \Gamma_{\mathbb{C}}(s) = (2\pi)^{1-s} \Gamma(s)` for the twice-Lebesgue additive
+measure (Kudla's normalization); the standard function carries the factor $`\pi^{-1}` so that its
+value is Deligne's $`\Gamma_{\mathbb{C}}(s)`.
 
-Every Haar measure on `ℝˣ` or `ℂˣ` is a positive multiple of the ones here, and
-`TauCeti.TateZeta.localZetaIntegral_smul_measure` rescales the zeta integral accordingly.
+Every Haar measure on $`\mathbb{R}^x` or $`\mathbb{C}^x` is a positive multiple of the ones here,
+and {name}`TauCeti.TateZeta.localZetaIntegral_smul_measure` rescales the zeta integral accordingly.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory*, §2.4–2.5.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_, §2.4–2.5.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, (3.18)–(3.21).
-* The convergence statement at the infinite places of a number field is
-  `infiniteLocalIdelicZetaIntegral_integrable` and the Gaussian values are
-  `infiniteLocalIdelicZFunction_standardGaussian` in `RiemannMasullo/Ch03_IdelicZeta/Sec3b.lean`
-  and `RiemannMasullo/Ch03_IdelicZeta/Sec4.lean` of the Riemann–Masullo formalization
-  (https://github.com/mccorvie/riemann-masullo). That development uses Bruhat's Schwartz–Bruhat
-  space, the norm `‖z‖²` with angular weight `(z / ‖z‖) ^ k`, and the complex factor
-  `(2π) ^ (-s) Γ(s) = Γ_ℂ(s) / 2`; this file uses Mathlib's Schwartz space and Deligne's
-  `Γ_ℂ`.
+* The convergence statement at the infinite places of a number field is the source's integrability
+  lemma for the infinite local idelic zeta integral and the Gaussian values are the source's lemma
+  on the infinite local idelic Z-function at the standard Gaussian in the source's chapter 3 (idelic
+  zeta), sections 3b and 4 of the Riemann–Masullo
+  formalization (https://github.com/mccorvie/riemann-masullo). That development uses Bruhat's
+  Schwartz–Bruhat space, the norm $`\|z\|^2` with angular weight $`(z / \|z\|)^k`, and the complex
+  factor $`(2\pi)^{-s} \Gamma(s) = \Gamma_{\mathbb{C}}(s) / 2`; this file uses Mathlib's Schwartz
+  space and Deligne's $`\Gamma_{\mathbb{C}}`.
 -/
 
 public section
@@ -108,15 +125,15 @@ section Real
 
 variable (f : 𝓢(ℝ, ℂ))
 
-/-- The density of `dx / |x|` turns the weight `|y| ^ σ` into `‖y‖ ^ (σ - 1)` against Lebesgue
-measure. -/
+/-- The density of $`dx / |x|` turns the weight $`|y|^{\sigma}` into $`\|y\|^{\sigma - 1}` against
+Lebesgue measure. -/
 private theorem abs_inv_smul_mul_abs_rpow (c σ : ℝ) {y : ℝ} (hy : y ≠ 0) :
     |y|⁻¹ • (c * |y| ^ σ) = ‖y‖ ^ (σ - 1) * c := by
   rw [smul_eq_mul, Real.norm_eq_abs, Real.rpow_sub_one (abs_pos.2 hy).ne']
   field_simp
 
-/-- For `σ > 0`, `‖f(y)‖ |y| ^ σ` is integrable against `dx / |x|`, since against Lebesgue measure
-it is `‖f(y)‖ |y| ^ (σ - 1)` with `σ - 1 > -1`. -/
+/-- For $`\sigma > 0`, $`\|f(y)\| |y|^{\sigma}` is integrable against $`dx / |x|`, since against
+Lebesgue measure it is $`\|f(y)\| |y|^{\sigma - 1}` with $`\sigma - 1 > -1`. -/
 private theorem integrable_realMultHaar_norm_mul_rpow {σ : ℝ} (hσ : 0 < σ) :
     Integrable (fun y : ℝ ↦ ‖f y‖ * |y| ^ σ) realMultHaar := by
   rw [integrable_realMultHaar_iff]
@@ -124,20 +141,21 @@ private theorem integrable_realMultHaar_norm_mul_rpow {σ : ℝ} (hσ : 0 < σ) 
     (by simp; linarith)).congr ((Measure.ae_ne volume 0).mono fun y hy ↦
       (abs_inv_smul_mul_abs_rpow _ σ hy).symm)
 
-/-- `∫ ‖f(y)‖ |y| ^ σ dy / |y| = ∫ ‖y‖ ^ (σ - 1) ‖f(y)‖ dy`. -/
+/-- $`\int \|f(y)\| |y|^{\sigma} \, dy / |y| = \int \|y\|^{\sigma - 1} \|f(y)\| \, dy`. -/
 private theorem integral_realMultHaar_norm_mul_rpow (σ : ℝ) :
     ∫ y : ℝ, ‖f y‖ * |y| ^ σ ∂realMultHaar = ∫ y : ℝ, ‖y‖ ^ (σ - 1) * ‖f y‖ := by
   rw [integral_realMultHaar]
   exact integral_congr_ae ((Measure.ae_ne volume 0).mono fun y hy ↦
     abs_inv_smul_mul_abs_rpow _ σ hy)
 
-/-- `‖f(x) χ(x)‖ |x| ^ σ = ‖f(x)‖ |x| ^ (σ + r)` for a quasi-character `χ` of exponent `r`. -/
+/-- $`\|f(x) \chi(x)\| |x|^{\sigma} = \|f(x)\| |x|^{\sigma + r}` for a quasi-character {lean}`χ` of
+exponent {lean}`r`. -/
 private theorem norm_mul_mul_rpow_real {χ : ℝˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ r) (σ : ℝ) (x : ℝˣ) :
     ‖f x * (χ x : ℂ)‖ * |(x : ℝ)| ^ σ = ‖f x‖ * |(x : ℝ)| ^ (σ + r) := by
   rw [norm_mul, hχ, mul_assoc, ← Real.rpow_add (abs_pos.2 x.ne_zero), add_comm r]
 
-/-- The norm of the zeta integrand at `ℝ`, for a quasi-character of exponent `r`. -/
+/-- The norm of the zeta integrand at $`\mathbb{R}`, for a quasi-character of exponent {lean}`r`. -/
 private theorem norm_zetaIntegrand_real {χ : ℝˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ r) (s : ℂ) (x : ℝˣ) :
     ‖f x * (χ x : ℂ) * ((|(x : ℝ)| : ℝ) : ℂ) ^ s‖ = ‖f x‖ * |(x : ℝ)| ^ (s.re + r) := by
@@ -150,9 +168,9 @@ private theorem measurable_zetaIntegrand_real (χ : ℝˣ →ₜ* ℂˣ) (s : �
     ((Complex.continuous_ofReal.comp (continuous_abs.comp
       Units.continuous_val)).measurable.pow_const s)
 
-/-- **Absolute convergence at `ℝ`.** For a Schwartz function `f` and a quasi-character `χ` of
-`ℝˣ` of exponent `r`, the zeta integrand `f(x) χ(x) |x| ^ s` is integrable against `dx / |x|`
-for `re s + r > 0`. -/
+/-- *Absolute convergence at $`\mathbb{R}`.* For a Schwartz function {lean}`f` and a quasi-character
+{lean}`χ` of $`\mathbb{R}^x` of exponent {lean}`r`, the zeta integrand $`f(x) \chi(x) |x|^s` is
+integrable against $`dx / |x|` for {lean}`re s + r > 0`. -/
 theorem integrable_localZetaIntegrand_real {χ : ℝˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ r) {s : ℂ} (hs : 0 < s.re + r) :
     Integrable (fun x : ℝˣ ↦ f x * (χ x : ℂ) * ((|(x : ℝ)| : ℝ) : ℂ) ^ s) realUnitsMultHaar :=
@@ -160,8 +178,9 @@ theorem integrable_localZetaIntegrand_real {χ : ℝˣ →ₜ* ℂˣ} {r : ℝ}
     (measurable_zetaIntegrand_real f χ s).aestronglyMeasurable
     (ae_of_all _ fun x ↦ (norm_zetaIntegrand_real f hχ s x).le)
 
-/-- **Holomorphy at `ℝ`.** For a Schwartz function `f` and a quasi-character `χ` of `ℝˣ` of
-exponent `r`, `s ↦ z(s, χ; f)` is holomorphic on `re s + r > 0`. -/
+/-- *Holomorphy at $`\mathbb{R}`.* For a Schwartz function {lean}`f` and a quasi-character {lean}`χ`
+of $`\mathbb{R}^x` of exponent {lean}`r`, $`s \mapsto z(s, \chi; f)` is holomorphic on
+{forward_lean}`re s + r > 0`. -/
 theorem differentiableOn_localZetaIntegral_real {χ : ℝˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ r) :
     DifferentiableOn ℂ (localZetaIntegral realUnitsMultHaar (fun x ↦ |x|) χ f)
@@ -174,9 +193,10 @@ theorem differentiableOn_localZetaIntegral_real {χ : ℝˣ →ₜ* ℂˣ} {r : 
       (ae_of_all _ fun x ↦ (norm_mul_mul_rpow_real f hχ σ x).symm)).mono
     fun s (hs : 0 < s.re + r) ↦ show -r < s.re by linarith
 
-/-- **Continuity on the Schwartz space at `ℝ`.** For a quasi-character `χ` of `ℝˣ` of exponent
-`r` and `re s + r > 0`, the local zeta integral `f ↦ z(s, χ; f)` is a continuous linear functional
-on `𝓢(ℝ, ℂ)`. -/
+/-- *Continuity on the Schwartz space at $`\mathbb{R}`.* For a quasi-character {lean}`χ` of
+$`\mathbb{R}^x` of exponent {lean}`r` and {lean}`re s + r > 0`, the local zeta integral
+$`f \mapsto z(s, \chi; f)` is a continuous linear functional on
+$`\mathcal{S}(\mathbb{R}, \mathbb{C})`. -/
 def realLocalZetaCLM (χ : ℝˣ →ₜ* ℂˣ) {r : ℝ} (hχ : ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ r)
     {s : ℂ} (hs : 0 < s.re + r) : 𝓢(ℝ, ℂ) →L[ℂ] ℂ :=
   mkCLMtoNormedSpace (fun f ↦ localZetaIntegral realUnitsMultHaar (fun x ↦ |x|) χ f s)
@@ -199,7 +219,8 @@ theorem realLocalZetaCLM_apply (χ : ℝˣ →ₜ* ℂˣ) {r : ℝ}
     realLocalZetaCLM χ hχ hs f = localZetaIntegral realUnitsMultHaar (fun x ↦ |x|) χ f s :=
   (rfl)
 
-/-- **The real Gaussian.** `z(s, 1; e^(-π x²)) = Γ_ℝ(s) = π^(-s/2) Γ(s/2)` on `re s > 0`. -/
+/-- *The real Gaussian.* $`z(s, 1; e^{-\pi x^2}) = \Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2)`
+on {lean}`re s > 0`. -/
 theorem localZetaIntegral_real_gaussian {s : ℂ} (hs : 0 < s.re) :
     localZetaIntegral realUnitsMultHaar (fun x ↦ |x|) 1
       (fun x ↦ (Real.exp (-(π * x ^ 2)) : ℂ)) s = Gammaℝ s := by
@@ -214,9 +235,10 @@ theorem localZetaIntegral_real_gaussian {s : ℂ} (hs : 0 < s.re) :
     ofReal_ofNat, neg_div]
   ring
 
-/-- **The real standard functions.** In Kudla's normal form `ω(x) = x ^ (-a)`, `a ∈ {0, 1}`
-(`TauCeti.realUnitsCharacter (-a) a`), the standard function `x ^ a e^(-π x²)` has zeta integral
-`L(s, ω) = Γ_ℝ(s)` on `re s > 0`. -/
+/-- *The real standard functions.* In Kudla's normal form $`\omega(x) = x^{-a}`, $`a \in \{0, 1\}`
+({name}`TauCeti.realUnitsCharacter` with parameters $`-a` and $`a`), the standard function
+$`x^a e^{-\pi x^2}` has zeta integral $`L(s, \omega) = \Gamma_{\mathbb{R}}(s)` on {lean}`re s > 0`.
+-/
 theorem localZetaIntegral_realUnitsCharacter_standard (ε : ZMod 2) {s : ℂ} (hs : 0 < s.re) :
     localZetaIntegral realUnitsMultHaar (fun x ↦ |x|) (realUnitsCharacter (-(ε.val : ℂ)) ε)
       (fun x ↦ (x : ℂ) ^ ε.val * (Real.exp (-(π * x ^ 2)) : ℂ)) s = Gammaℝ s := by
@@ -237,15 +259,16 @@ section Complex
 
 variable (f : 𝓢(ℂ, ℂ))
 
-/-- The density of `2 dx dy / |z|_ℂ` turns the weight `|z|_ℂ ^ σ` into twice `‖z‖ ^ (2 σ - 2)`
-against Lebesgue measure. -/
+/-- The density of $`2 dx dy / |z|_{\mathbb{C}}` turns the weight $`|z|_{\mathbb{C}}^{\sigma}` into
+twice $`\|z\|^{2 \sigma - 2}` against Lebesgue measure. -/
 private theorem two_mul_inv_sq_smul_mul_normSq_rpow (c σ : ℝ) {z : ℂ} (hz : z ≠ 0) :
     (2 * (‖z‖ ^ 2)⁻¹) • (c * normSq z ^ σ) = 2 * (‖z‖ ^ (2 * σ - 2) * c) := by
   rw [smul_eq_mul, normSq_rpow, Real.rpow_sub (norm_pos_iff.2 hz), Real.rpow_two]
   field_simp
 
-/-- For `σ > 0`, `‖f(z)‖ |z|_ℂ ^ σ` is integrable against `2 dx dy / |z|_ℂ`, since against
-Lebesgue measure it is twice `‖f(z)‖ ‖z‖ ^ (2 σ - 2)` with `2 σ - 2 > -2`. -/
+/-- For $`\sigma > 0`, $`\|f(z)\| |z|_{\mathbb{C}}^{\sigma}` is integrable against
+$`2 dx dy / |z|_{\mathbb{C}}`, since against Lebesgue measure it is twice
+$`\|f(z)\| \|z\|^{2 \sigma - 2}` with $`2 \sigma - 2 > -2`. -/
 private theorem integrable_complexMultHaar_norm_mul_rpow {σ : ℝ} (hσ : 0 < σ) :
     Integrable (fun z : ℂ ↦ ‖f z‖ * normSq z ^ σ) complexMultHaar := by
   rw [integrable_complexMultHaar_iff]
@@ -253,7 +276,9 @@ private theorem integrable_complexMultHaar_norm_mul_rpow {σ : ℝ} (hσ : 0 < �
     (by simp; linarith)).const_mul 2).congr ((Measure.ae_ne volume 0).mono fun z hz ↦
       (two_mul_inv_sq_smul_mul_normSq_rpow _ σ hz).symm)
 
-/-- `∫ ‖f(z)‖ |z|_ℂ ^ σ (2 dx dy / |z|_ℂ) = 2 ∫ ‖z‖ ^ (2 σ - 2) ‖f(z)‖ dx dy`. -/
+/-- $`\int \|f(z)\| |z|_{\mathbb{C}}^{\sigma} (2 \, dx \, dy / |z|_{\mathbb{C}})
+= 2 \int \|z\|^{2 \sigma - 2} \|f(z)\| \, dx \, dy`.
+-/
 private theorem integral_complexMultHaar_norm_mul_rpow (σ : ℝ) :
     ∫ z : ℂ, ‖f z‖ * normSq z ^ σ ∂complexMultHaar =
       2 * ∫ z : ℂ, ‖z‖ ^ (2 * σ - 2) * ‖f z‖ := by
@@ -261,13 +286,14 @@ private theorem integral_complexMultHaar_norm_mul_rpow (σ : ℝ) :
   exact integral_congr_ae ((Measure.ae_ne volume 0).mono fun z hz ↦
     two_mul_inv_sq_smul_mul_normSq_rpow _ σ hz)
 
-/-- `‖f(z) χ(z)‖ |z|_ℂ ^ σ = ‖f(z)‖ |z|_ℂ ^ (σ + r)` for a quasi-character `χ` of exponent `r`. -/
+/-- $`\|f(z) \chi(z)\| |z|_{\mathbb{C}}^{\sigma} = \|f(z)\| |z|_{\mathbb{C}}^{\sigma + r}` for a
+quasi-character {lean}`χ` of exponent {lean}`r`. -/
 private theorem norm_mul_mul_rpow_complex {χ : ℂˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ r) (σ : ℝ) (z : ℂˣ) :
     ‖f z * (χ z : ℂ)‖ * normSq (z : ℂ) ^ σ = ‖f z‖ * normSq (z : ℂ) ^ (σ + r) := by
   rw [norm_mul, hχ, mul_assoc, ← Real.rpow_add (normSq_pos.2 z.ne_zero), add_comm r]
 
-/-- The norm of the zeta integrand at `ℂ`, for a quasi-character of exponent `r`. -/
+/-- The norm of the zeta integrand at $`\mathbb{C}`, for a quasi-character of exponent {lean}`r`. -/
 private theorem norm_zetaIntegrand_complex {χ : ℂˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ r) (s : ℂ) (z : ℂˣ) :
     ‖f z * (χ z : ℂ) * ((normSq (z : ℂ) : ℝ) : ℂ) ^ s‖ =
@@ -282,9 +308,12 @@ private theorem measurable_zetaIntegrand_complex (χ : ℂˣ →ₜ* ℂˣ) (s :
     ((Complex.continuous_ofReal.comp (continuous_normSq.comp
       Units.continuous_val)).measurable.pow_const s)
 
-/-- **Absolute convergence at `ℂ`.** For a Schwartz function `f` and a quasi-character `χ` of
-`ℂˣ` of exponent `r` for `|z|_ℂ = normSq z`, the zeta integrand `f(z) χ(z) |z|_ℂ ^ s` is
-integrable against `2 dx dy / |z|_ℂ` for `re s + r > 0`. -/
+/-- *Absolute convergence at $`\mathbb{C}`.* For a Schwartz function {lean}`f` and a quasi-character
+{lean}`χ` of $`\mathbb{C}^x` of exponent {lean}`r` for
+$`|z|_{\mathbb{C}} = \operatorname{normSq}(z)`, the zeta integrand
+$`f(z) \chi(z) |z|_{\mathbb{C}}^{s}` is integrable against $`2 dx dy / |z|_{\mathbb{C}}` for
+{lean}`re s + r > 0`.
+-/
 theorem integrable_localZetaIntegrand_complex {χ : ℂˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ r) {s : ℂ} (hs : 0 < s.re + r) :
     Integrable (fun z : ℂˣ ↦ f z * (χ z : ℂ) * ((normSq (z : ℂ) : ℝ) : ℂ) ^ s)
@@ -293,8 +322,9 @@ theorem integrable_localZetaIntegrand_complex {χ : ℂˣ →ₜ* ℂˣ} {r : �
     (measurable_zetaIntegrand_complex f χ s).aestronglyMeasurable
     (ae_of_all _ fun z ↦ (norm_zetaIntegrand_complex f hχ s z).le)
 
-/-- **Holomorphy at `ℂ`.** For a Schwartz function `f` and a quasi-character `χ` of `ℂˣ` of
-exponent `r` for `|z|_ℂ = normSq z`, `s ↦ z(s, χ; f)` is holomorphic on `re s + r > 0`. -/
+/-- *Holomorphy at $`\mathbb{C}`.* For a Schwartz function {lean}`f` and a quasi-character {lean}`χ`
+of $`\mathbb{C}^x` of exponent {lean}`r` for $`|z|_{\mathbb{C}} = \operatorname{normSq}(z)`,
+$`s \mapsto z(s, \chi; f)` is holomorphic on {forward_lean}`re s + r > 0`. -/
 theorem differentiableOn_localZetaIntegral_complex {χ : ℂˣ →ₜ* ℂˣ} {r : ℝ}
     (hχ : ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ r) :
     DifferentiableOn ℂ (localZetaIntegral complexUnitsMultHaar (fun z ↦ normSq z) χ f)
@@ -308,9 +338,10 @@ theorem differentiableOn_localZetaIntegral_complex {χ : ℂˣ →ₜ* ℂˣ} {r
       (ae_of_all _ fun z ↦ (norm_mul_mul_rpow_complex f hχ σ z).symm)).mono
     fun s (hs : 0 < s.re + r) ↦ show -r < s.re by linarith
 
-/-- **Continuity on the Schwartz space at `ℂ`.** For a quasi-character `χ` of `ℂˣ` of exponent
-`r` for `|z|_ℂ` and `re s + r > 0`, the local zeta integral `f ↦ z(s, χ; f)` is a continuous
-linear functional on `𝓢(ℂ, ℂ)`. -/
+/-- *Continuity on the Schwartz space at $`\mathbb{C}`.* For a quasi-character {lean}`χ` of
+$`\mathbb{C}^x` of exponent {lean}`r` for $`|z|_{\mathbb{C}}` and {lean}`re s + r > 0`, the local
+zeta integral $`f \mapsto z(s, \chi; f)` is a continuous linear functional on
+$`\mathcal{S}(\mathbb{C}, \mathbb{C})`. -/
 def complexLocalZetaCLM (χ : ℂˣ →ₜ* ℂˣ) {r : ℝ}
     (hχ : ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ r) {s : ℂ} (hs : 0 < s.re + r) :
     𝓢(ℂ, ℂ) →L[ℂ] ℂ :=
@@ -337,8 +368,9 @@ theorem complexLocalZetaCLM_apply (χ : ℂˣ →ₜ* ℂˣ) {r : ℝ}
       localZetaIntegral complexUnitsMultHaar (fun z ↦ normSq z) χ f s :=
   (rfl)
 
-/-- **The complex Gaussian.** For the twice-Lebesgue additive measure,
-`z(s, 1; e^(-2π |z|_ℂ)) = (2π) ^ (1 - s) Γ(s) = π Γ_ℂ(s)` on `re s > 0`. -/
+/-- *The complex Gaussian.* For the twice-Lebesgue additive measure,
+$`z(s, 1; e^{-2\pi |z|_{\mathbb{C}}}) = (2\pi)^{1 - s} \Gamma(s) = \pi \Gamma_{\mathbb{C}}(s)` on
+{lean}`re s > 0`. -/
 theorem localZetaIntegral_complex_gaussian {s : ℂ} (hs : 0 < s.re) :
     localZetaIntegral complexUnitsMultHaar (fun z ↦ normSq z) 1
       (fun z ↦ (Real.exp (-(2 * π * normSq z)) : ℂ)) s = π * Gammaℂ s := by
@@ -357,10 +389,11 @@ theorem localZetaIntegral_complex_gaussian {s : ℂ} (hs : 0 < s.re) :
     ring
   · rw [normSq_eq_norm_sq, ofReal_pow, ofReal_pow_cpow (norm_nonneg w), Nat.cast_ofNat]
 
-/-- **The complex standard functions.** For `ω(z) = z ^ (-a) conj(z) ^ (-b)`
-(`TauCeti.complexUnitsCharacter (-(a + b)) (b - a)`), the standard function
-`π⁻¹ z ^ a conj(z) ^ b e^(-2π |z|_ℂ)` has zeta integral `Γ_ℂ(s)` on `re s > 0`. When
-`min(a, b) = 0`, `ω` is in Kudla's normal form and `Γ_ℂ(s)` is its local factor `L(s, ω)`. -/
+/-- *The complex standard functions.* For $`\omega(z) = z^{-a} \operatorname{conj}(z)^{-b}`
+({lean}`TauCeti.complexUnitsCharacter (-(a + b)) (b - a)`), the standard function
+$`\pi^{-1} z^a \operatorname{conj}(z)^b e^{-2\pi |z|_{\mathbb{C}}}` has zeta integral
+$`\Gamma_{\mathbb{C}}(s)` on {lean}`re s > 0`. When $`\min(a, b) = 0`, $`\omega` is in Kudla's
+normal form and $`\Gamma_{\mathbb{C}}(s)` is its local factor $`L(s, \omega)`. -/
 theorem localZetaIntegral_complexUnitsCharacter_standard (a b : ℕ) {s : ℂ} (hs : 0 < s.re) :
     localZetaIntegral complexUnitsMultHaar (fun z ↦ normSq z)
       (complexUnitsCharacter (-(a + b : ℂ)) (b - a))
@@ -378,9 +411,10 @@ theorem localZetaIntegral_complexUnitsCharacter_standard (a b : ℕ) {s : ℂ} (
   rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast]
   field_simp
 
-/-- **Vanishing by angular weight.** If the test function has angular weight `m`, that is
-`f(e^(iθ) z) = e^(i m θ) f(z)`, and the character `TauCeti.complexUnitsCharacter u k` has angular
-weight `k` with `m + k ≠ 0`, then `z(s, χ; f) = 0` for every `s`. -/
+/-- *Vanishing by angular weight.* If the test function has angular weight {lean}`m`, that is
+$`f(e^{i\theta} z) = e^{i m \theta} f(z)`, and the character
+{lean}`TauCeti.complexUnitsCharacter u k` has angular weight {lean}`k` with $`m + k \ne 0`, then
+$`z(s, \chi; f) = 0` for every {lean}`s`. -/
 theorem localZetaIntegral_complexUnitsCharacter_eq_zero_of_rotation {f : ℂ → ℂ} {m k : ℤ}
     (hmk : m + k ≠ 0) (hf : ∀ (θ : ℝ) (z : ℂ), f (exp (θ * I) * z) = exp (θ * I) ^ m * f z)
     (u s : ℂ) :

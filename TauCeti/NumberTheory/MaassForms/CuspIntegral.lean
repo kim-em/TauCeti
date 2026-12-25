@@ -10,57 +10,67 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.NumberTheory.MaassForms.Automorphic
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Cusp.Multiplier
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cusp integrals, constant terms and cuspidality at level `N`
+# Cusp integrals, constant terms and cuspidality at level $`N`
 
-For a function `f : ℍ → ℂ`, a level `N` and `σ ∈ SL₂(ℤ)`, the *cusp integral*
-`I_σ(f, y) = ∫₀^N f(σ(x + iy)) dx` integrates `f` in the coordinate of the cusp `σ ∞` over a
-horizontal segment of length `N`, and the *constant term* `c_σ(f, y) = w⁻¹ ∫₀^w f(σ(x + iy)) dx`
-averages it over one period `w = cuspWidthGamma0 N σ` of that cusp. Points of `ℍ` are written
-`pt x y = x + iy`, which is meaningful for `y > 0`.
+For a function $`f : \mathbb{H} \to \mathbb{C}`, a level $`N` and
+$`\sigma \in \operatorname{SL}_2(\mathbb{Z})`, the _cusp integral_
+$`I_{\sigma}(f, y) = \int_0^N f(\sigma(x + iy)) \, dx` integrates $`f` in the coordinate of the cusp
+$`\sigma \infty` over a horizontal segment of length $`N`, and the _constant term_
+$`c_{\sigma}(f, y) = w^{-1} \int_0^w f(\sigma(x + iy)) \, dx` averages it over one period
+{forward_lean (ns := TauCeti.MaassForms.IsAutomorphic)}`w = cuspWidthGamma0 N σ` of that cusp.
+Points of $`\mathbb{H}` are written $`\operatorname{pt}(x, y) = x + iy`, which is meaningful for
+$`y > 0`.
 
-Suppose `f` transforms by the multiplier `ζ` under the generator `σ T^w σ⁻¹ ∈ Γ₀(N)` of the
-stabilizer of `σ ∞`, as every `f` with `f (γ z) = χ(d_γ) f z` for `γ ∈ Γ₀(N)` does with
-`ζ = cuspMultiplier χ σ`. Then `x ↦ f(σ(x + iy))` satisfies `g (x + w) = ζ g x`, the segment of
-length `N` consists of `N / w` periods, and so `I_σ(f, y) = (1 + ζ + ⋯ + ζ^(N/w - 1)) w c_σ(f, y)`.
-At a regular cusp (`ζ = 1`) this is `N c_σ(f, y)`; at an irregular cusp `ζ` is a nontrivial
-`N / w`-th root of unity and the cusp integral vanishes identically. Thus the single condition
-`IsCuspidal N f`, that every cusp integral vanishes at every height, needs no bookkeeping of
-widths or characters, and it is equivalent to the vanishing of the constant term at every
-regular cusp (`TauCeti.MaassForms.isCuspidal_iff_constantTerm_eq_zero`). It is the cusp
-condition of a Maass cusp form of level `N` with nebentypus.
+Suppose $`f` transforms by the multiplier $`\zeta` under the generator
+$`\sigma T^w \sigma^{-1} \in \Gamma_0(N)` of the stabilizer of $`\sigma \infty`, as every $`f` with
+$`f(\gamma z) = \chi(d_{\gamma}) f(z)` for $`\gamma \in \Gamma_0(N)` does with
+$`\zeta = \operatorname{cuspMultiplier}(\chi, \sigma)`. Then $`x \mapsto f(\sigma(x + iy))`
+satisfies $`g (x + w) = \zeta g x`, the segment of length $`N` consists of $`N / w` periods, and so
+$`I_{\sigma}(f, y) = (1 + \zeta + \cdots + \zeta^{N/w - 1}) w c_{\sigma}(f, y)`. At a regular cusp
+($`\zeta = 1`) this is $`N c_{\sigma}(f, y)`; at an irregular cusp $`\zeta` is a nontrivial
+$`N / w`-th root of unity and the cusp integral vanishes identically. Thus the single condition
+{forward_lean (ns := TauCeti.MaassForms.IsAutomorphic)}`IsCuspidal N f`, that every cusp integral
+vanishes at every height, needs no bookkeeping of widths or characters, and it is equivalent to the
+vanishing of the constant term at every regular cusp
+({forward}`TauCeti.MaassForms.isCuspidal_iff_constantTerm_eq_zero`). It is the cusp condition of a
+Maass cusp form of level $`N` with nebentypus.
 
-An automorphic function of level `N` is invariant under `σ T^N σ⁻¹ ∈ Γ(N)`, so in the coordinate
-of every cusp it has period `N`. Its cusp integral over `k N` is therefore `k` times the one over
-`N`, and cuspidality at level `N` persists at every multiple of `N`.
+An automorphic function of level $`N` is invariant under $`\sigma T^N \sigma^{-1} \in \Gamma(N)`, so
+in the coordinate of every cusp it has period $`N`. Its cusp integral over $`k N` is therefore $`k`
+times the one over $`N`, and cuspidality at level $`N` persists at every multiple of $`N`.
 
 ## Main definitions
 
-* `TauCeti.MaassForms.pt`: the point `x + iy` of `ℍ`.
-* `TauCeti.MaassForms.horizontalCuspIntegral`: the cusp integral `I_σ(f, y)`.
-* `TauCeti.MaassForms.constantTerm`: the constant term `c_σ(f, y)`.
-* `TauCeti.MaassForms.IsCuspidal`: every cusp integral vanishes at every positive height.
+* {forward}`TauCeti.MaassForms.pt`: the point $`x + iy` of $`\mathbb{H}`.
+* {forward}`TauCeti.MaassForms.horizontalCuspIntegral`: the cusp integral $`I_{\sigma}(f, y)`.
+* {forward}`TauCeti.MaassForms.constantTerm`: the constant term $`c_{\sigma}(f, y)`.
+* {forward}`TauCeti.MaassForms.IsCuspidal`: every cusp integral vanishes at every positive height.
 
 ## Main results
 
-* `TauCeti.MaassForms.horizontalCuspIntegral_eq_natCast_mul_constantTerm`: at a regular cusp,
-  `I_σ(f, y) = N c_σ(f, y)`.
-* `TauCeti.MaassForms.horizontalCuspIntegral_eq_zero_of_not_isRegularCusp`: at an irregular cusp,
-  `I_σ(f, y) = 0`.
-* `TauCeti.MaassForms.isCuspidal_iff_constantTerm_eq_zero`: cuspidality is the vanishing of the
-  constant term at every regular cusp.
-* `TauCeti.MaassForms.not_isCuspidal_const`: a nonzero constant is not cuspidal.
-* `TauCeti.MaassForms.IsAutomorphic.apply_cuspGeneratorGamma0_smul`: an automorphic function
-  transforms under the generator of the stabilizer of `σ ∞` by the multiplier of the cusp.
-* `TauCeti.MaassForms.IsAutomorphic.periodic_smul_pt`: an automorphic function of level `N` has
-  period `N` in the coordinate of every cusp.
-* `TauCeti.MaassForms.IsCuspidal.of_dvd`: an automorphic function cuspidal at level `M` is
-  cuspidal at every multiple of `M`.
+* {forward}`TauCeti.MaassForms.horizontalCuspIntegral_eq_natCast_mul_constantTerm`: at a regular
+  cusp, $`I_{\sigma}(f, y) = N c_{\sigma}(f, y)`.
+* {forward}`TauCeti.MaassForms.horizontalCuspIntegral_eq_zero_of_not_isRegularCusp`: at an irregular
+  cusp, $`I_{\sigma}(f, y) = 0`.
+* {forward}`TauCeti.MaassForms.isCuspidal_iff_constantTerm_eq_zero`: cuspidality is the vanishing of
+  the constant term at every regular cusp.
+* {forward}`TauCeti.MaassForms.not_isCuspidal_const`: a nonzero constant is not cuspidal.
+* {forward}`TauCeti.MaassForms.IsAutomorphic.apply_cuspGeneratorGamma0_smul`: an automorphic
+  function transforms under the generator of the stabilizer of $`\sigma \infty` by the multiplier of
+  the cusp.
+* {forward}`TauCeti.MaassForms.IsAutomorphic.periodic_smul_pt`: an automorphic function of level
+  $`N` has period $`N` in the coordinate of every cusp.
+* {forward}`TauCeti.MaassForms.IsCuspidal.of_dvd`: an automorphic function cuspidal at level $`M` is
+  cuspidal at every multiple of $`M`.
 
 ## References
 
-* Henryk Iwaniec, *Spectral Methods of Automorphic Forms*, §3.4.
+* Henryk Iwaniec, _Spectral Methods of Automorphic Forms_, §3.4.
 * Andrew R. Booker, Min Lee and Andreas Strömbergsson, *Twist-minimal trace formulas and the
   Selberg eigenvalue conjecture*, arXiv:1803.06016, §1.1.
 -/
@@ -74,35 +84,37 @@ namespace TauCeti.MaassForms
 
 variable {N : ℕ} {χ : DirichletCharacter ℂ N} {σ : SL(2, ℤ)} {f g : ℍ → ℂ} {y : ℝ}
 
-/-! ### The coordinate `x + iy` -/
+/-! ### The coordinate $`x + iy` -/
 
-/-- **The point `x + iy` of the upper half-plane**, for `y > 0`. For `y ≤ 0` it is the junk value
-of `UpperHalfPlane.ofComplex`, a fixed point of `ℍ` independent of `x` and `y`. -/
+/-- *The point $`x + iy` of the upper half-plane*, for $`y > 0`. For $`y \le 0` it is the junk value
+of {name}`UpperHalfPlane.ofComplex`, a fixed point of $`\mathbb{H}` independent of {lean}`x` and
+{lean}`y`. -/
 def pt (x y : ℝ) : ℍ :=
   ofComplex (x + y * Complex.I)
 
-/-- For `y > 0`, the point `pt x y` is `x + iy`. -/
+/-- For $`y > 0`, the point {lean}`pt x y` is $`x + iy`. -/
 theorem coe_pt (x : ℝ) (hy : 0 < y) : (pt x y : ℂ) = x + y * Complex.I := by
   rw [pt, ofComplex_apply_of_im_pos (by simpa using hy)]
 
-/-- For `y > 0`, the real part of `pt x y` is `x`. -/
+/-- For $`y > 0`, the real part of {lean}`pt x y` is {lean}`x`. -/
 theorem re_pt (x : ℝ) (hy : 0 < y) : (pt x y).re = x := by
   rw [← coe_re, coe_pt x hy]
   simp
 
-/-- For `y > 0`, the imaginary part of `pt x y` is `y`. -/
+/-- For $`y > 0`, the imaginary part of {lean}`pt x y` is {lean}`y`. -/
 theorem im_pt (x : ℝ) (hy : 0 < y) : (pt x y).im = y := by
   rw [← coe_im, coe_pt x hy]
   simp
 
-/-- For `y > 0`, translating `x` by `t` is the action of `t` on `ℍ` by translation. -/
+/-- For $`y > 0`, translating {lean}`x` by {lean}`t` is the action of {lean}`t` on $`\mathbb{H}` by
+translation. -/
 theorem pt_add (x t : ℝ) (hy : 0 < y) : pt (x + t) y = t +ᵥ pt x y := by
   ext1
   rw [coe_pt _ hy, coe_vadd, coe_pt _ hy]
   push_cast
   ring
 
-/-- The point `pt x y` depends continuously on `x`; for `y ≤ 0` it is constant. -/
+/-- The point {forward_lean}`pt x y` depends continuously on $`x`; for $`y \le 0` it is constant. -/
 theorem continuous_pt (y : ℝ) : Continuous fun x : ℝ ↦ pt x y := by
   rcases lt_or_ge 0 y with hy | hy
   · rw [isOpenEmbedding_coe.isEmbedding.continuous_iff]
@@ -115,8 +127,8 @@ theorem continuous_pt (y : ℝ) : Continuous fun x : ℝ ↦ pt x y := by
     rw [h]
     exact continuous_const
 
-/-- A continuous function, read in the coordinate of the cusp `σ ∞` along the horizontal line of
-height `y`, is interval integrable. -/
+/-- A continuous function, read in the coordinate of the cusp $`\sigma \infty` along the horizontal
+line of height {lean}`y`, is interval integrable. -/
 theorem intervalIntegrable_smul_pt (hf : Continuous f) (σ : SL(2, ℤ)) (y a b : ℝ) :
     IntervalIntegrable (fun x : ℝ ↦ f (σ • pt x y)) volume a b :=
   (hf.comp ((continuous_const_smul (σ : GL (Fin 2) ℝ)).comp (continuous_pt y))).intervalIntegrable
@@ -125,9 +137,11 @@ theorem intervalIntegrable_smul_pt (hf : Continuous f) (σ : SL(2, ℤ)) (y a b 
 /-! ### Cusp integrals and constant terms -/
 
 variable (N) in
-/-- **The horizontal cusp integral** `I_σ(f, y) = ∫₀^N f(σ(x + iy)) dx`: the integral of `f` in
-the coordinate of the cusp `σ ∞` over a horizontal segment of length the level `N`, at height `y`.
-It is unrelated to `TauCeti.cuspIntegral`, the integral of a one-form between two cusps. -/
+/-- *The horizontal cusp integral* $`I_{\sigma}(f, y) = \int_0^N f(\sigma(x + iy)) \, dx`: the
+integral of {lean}`f` in the coordinate of the cusp $`\sigma \infty` over a horizontal segment of
+length the level {lean}`N`, at height {lean}`y`. It is unrelated to
+{name (scope := "TauCeti.NumberTheory.ModularForms.GeodesicIntegral.BetweenCusps")}`TauCeti.cuspIntegral`,
+the integral of a one-form between two cusps. -/
 def horizontalCuspIntegral (σ : SL(2, ℤ)) (f : ℍ → ℂ) (y : ℝ) : ℂ :=
   ∫ x in (0 : ℝ)..N, f (σ • pt x y)
 
@@ -136,9 +150,10 @@ theorem horizontalCuspIntegral_def (σ : SL(2, ℤ)) (f : ℍ → ℂ) (y : ℝ)
     horizontalCuspIntegral N σ f y = ∫ x in (0 : ℝ)..N, f (σ • pt x y) := (rfl)
 
 variable (N) in
-/-- **The constant term** `c_σ(f, y) = w⁻¹ ∫₀^w f(σ(x + iy)) dx` of `f` at the cusp `σ ∞`, its
-mean over one period `w = cuspWidthGamma0 N σ` of the cusp at height `y`. It is the zeroth
-Fourier mode of `f` at a regular cusp. -/
+/-- *The constant term* $`c_{\sigma}(f, y) = w^{-1} \int_0^w f(\sigma(x + iy)) \, dx` of {lean}`f`
+at the cusp $`\sigma \infty`, its mean over one period
+$`w = \operatorname{cuspWidthGamma0}(N, \sigma)` of the cusp at height {lean}`y`. It is the zeroth
+Fourier mode of {lean}`f` at a regular cusp. -/
 def constantTerm (σ : SL(2, ℤ)) (f : ℍ → ℂ) (y : ℝ) : ℂ :=
   (cuspWidthGamma0 N σ : ℂ)⁻¹ * ∫ x in (0 : ℝ)..cuspWidthGamma0 N σ, f (σ • pt x y)
 
@@ -161,7 +176,7 @@ theorem horizontalCuspIntegral_add (hf : Continuous f) (hg : Continuous g) :
   intervalIntegral.integral_add (intervalIntegrable_smul_pt hf σ y _ _)
     (intervalIntegrable_smul_pt hg σ y _ _)
 
-/-- The cusp integral of the constant `c` is `N c`. -/
+/-- The cusp integral of the constant {lean}`c` is $`N c`. -/
 @[simp]
 theorem horizontalCuspIntegral_const (c : ℂ) :
     horizontalCuspIntegral N σ (fun _ ↦ c) y = N * c := by
@@ -183,15 +198,16 @@ theorem constantTerm_add (hf : Continuous f) (hg : Continuous g) :
   exact intervalIntegral.integral_add (intervalIntegrable_smul_pt hf σ y _ _)
     (intervalIntegrable_smul_pt hg σ y _ _)
 
-/-- At positive level the constant term of the constant `c` is `c`. -/
+/-- At positive level the constant term of the constant {lean}`c` is {lean}`c`. -/
 @[simp]
 theorem constantTerm_const [NeZero N] (c : ℂ) : constantTerm N σ (fun _ ↦ c) y = c := by
   have hw : (cuspWidthGamma0 N σ : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (cuspWidthGamma0_pos N σ).ne'
   simp [constantTerm, hw]
 
-/-- **The cusp integral as a geometric sum of constant terms.** If `f` transforms by `ζ` under the
-generator `σ T^w σ⁻¹` of the stabilizer of `σ ∞`, then for `y > 0` the segment of length `N`
-consists of `N / w` periods, the `j`-th contributing `ζ ^ j w c_σ(f, y)`. -/
+/-- *The cusp integral as a geometric sum of constant terms.* If {lean}`f` transforms by {lean}`ζ`
+under the generator $`\sigma T^w \sigma^{-1}` of the stabilizer of $`\sigma \infty`, then for
+$`y > 0` the segment of length {lean}`N` consists of $`N / w` periods, the $`j`-th contributing
+$`\zeta^j w c_{\sigma}(f, y)`. -/
 theorem horizontalCuspIntegral_eq_geom_sum_mul {ζ : ℂ}
     (hf : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = ζ * f z) (hy : 0 < y) :
     horizontalCuspIntegral N σ f y = (∑ j ∈ Finset.range (N / cuspWidthGamma0 N σ), ζ ^ j) *
@@ -205,8 +221,9 @@ theorem horizontalCuspIntegral_eq_geom_sum_mul {ζ : ℂ}
   rw [zero_add, zero_add, hN] at h
   rw [horizontalCuspIntegral, h, smul_eq_mul]
 
-/-- **At a regular cusp the cusp integral is `N` times the constant term**, for `y > 0` and `f`
-transforming under the generator of the stabilizer of `σ ∞` by the multiplier of `χ`. -/
+/-- *At a regular cusp the cusp integral is {lean}`N` times the constant term*, for $`y > 0` and
+{lean}`f` transforming under the generator of the stabilizer of $`\sigma \infty` by the multiplier
+of {lean}`χ`. -/
 theorem horizontalCuspIntegral_eq_natCast_mul_constantTerm
     (hf : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cuspMultiplier χ σ * f z)
     (hσ : IsRegularCusp χ σ) (hy : 0 < y) :
@@ -218,9 +235,9 @@ theorem horizontalCuspIntegral_eq_natCast_mul_constantTerm
   simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
   rw [Nat.cast_div (cuspWidthGamma0_dvd N σ) hw, div_eq_mul_inv, mul_assoc]
 
-/-- **At an irregular cusp the cusp integral vanishes**, for `y > 0` and `f` transforming under
-the generator of the stabilizer of `σ ∞` by the multiplier `ζ ≠ 1` of `χ`: `ζ` is an `N / w`-th
-root of unity, so the geometric sum of its powers vanishes. -/
+/-- *At an irregular cusp the cusp integral vanishes*, for $`y > 0` and {lean}`f` transforming under
+the generator of the stabilizer of $`\sigma \infty` by the multiplier $`\zeta \ne 1` of {lean}`χ`:
+$`\zeta` is an $`N / w`-th root of unity, so the geometric sum of its powers vanishes. -/
 theorem horizontalCuspIntegral_eq_zero_of_not_isRegularCusp
     (hf : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cuspMultiplier χ σ * f z)
     (hσ : ¬IsRegularCusp χ σ) (hy : 0 < y) :
@@ -229,10 +246,11 @@ theorem horizontalCuspIntegral_eq_zero_of_not_isRegularCusp
     cuspMultiplier_pow_div_cuspWidthGamma0]
   simp
 
-/-- **Cuspidality at level `N`**: every cusp integral `I_σ(f, y) = ∫₀^N f(σ(x + iy)) dx`
-vanishes, for every `σ ∈ SL₂(ℤ)` and every height `y > 0`. For `f` transforming under `Γ₀(N)` by
-a character, this is the vanishing of the constant term at every regular cusp
-(`isCuspidal_iff_constantTerm_eq_zero`); irregular cusps impose no condition. -/
+/-- *Cuspidality at level {lean}`N`*: every cusp integral
+$`I_{\sigma}(f, y) = \int_0^N f(\sigma(x + iy)) \, dx` vanishes, for every
+$`\sigma \in \operatorname{SL}_2(\mathbb{Z})` and every height $`y > 0`. For {lean}`f` transforming
+under $`\Gamma_0(N)` by a character, this is the vanishing of the constant term at every regular
+cusp ({forward}`isCuspidal_iff_constantTerm_eq_zero`); irregular cusps impose no condition. -/
 def IsCuspidal (N : ℕ) (f : ℍ → ℂ) : Prop :=
   ∀ σ : SL(2, ℤ), ∀ y > 0, horizontalCuspIntegral N σ f y = 0
 
@@ -254,23 +272,23 @@ theorem IsCuspidal.add (hf : IsCuspidal N f) (hg : IsCuspidal N g) (hf' : Contin
     (hg' : Continuous g) : IsCuspidal N (f + g) :=
   fun σ y hy ↦ by rw [horizontalCuspIntegral_add hf' hg', hf σ y hy, hg σ y hy, add_zero]
 
-/-- At positive level a nonzero constant is not cuspidal: its cusp integrals are `N c ≠ 0`. -/
+/-- At positive level a nonzero constant is not cuspidal: its cusp integrals are $`N c \ne 0`. -/
 theorem not_isCuspidal_const [NeZero N] {c : ℂ} (hc : c ≠ 0) : ¬IsCuspidal N fun _ ↦ c := by
   intro h
   have := h 1 1 one_pos
   rw [horizontalCuspIntegral_const] at this
   exact mul_ne_zero (Nat.cast_ne_zero.mpr (NeZero.ne N)) hc this
 
-/-- An automorphic function transforms under the generator of the stabilizer of `σ ∞` by the
-multiplier `cuspMultiplier χ σ`, as the results above require. -/
+/-- An automorphic function transforms under the generator of the stabilizer of $`\sigma \infty` by
+the multiplier {lean}`cuspMultiplier χ σ`, as the results above require. -/
 theorem IsAutomorphic.apply_cuspGeneratorGamma0_smul (hf : IsAutomorphic N χ f) (σ : SL(2, ℤ))
     (z : ℍ) :
     f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cuspMultiplier χ σ * f z := by
   rw [hf.apply_smul (cuspGeneratorGamma0 N σ).property, cuspMultiplier_def, Gamma0Map_apply]
 
-/-- **Cuspidality is the vanishing of the constant term at every regular cusp**, for `f`
-transforming under the generator of the stabilizer of every cusp by the multiplier of `χ`, as
-every `f` with `f (γ z) = χ(d_γ) f z` for `γ ∈ Γ₀(N)` does. -/
+/-- *Cuspidality is the vanishing of the constant term at every regular cusp*, for {lean}`f`
+transforming under the generator of the stabilizer of every cusp by the multiplier of {lean}`χ`, as
+every {lean}`f` with $`f(\gamma z) = \chi(d_{\gamma}) f(z)` for $`\gamma \in \Gamma_0(N)` does. -/
 theorem isCuspidal_iff_constantTerm_eq_zero
     (hf : ∀ σ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cuspMultiplier χ σ * f z) :
     IsCuspidal N f ↔ ∀ σ : SL(2, ℤ), IsRegularCusp χ σ → ∀ y > 0, constantTerm N σ f y = 0 := by
@@ -288,9 +306,10 @@ theorem isCuspidal_iff_constantTerm_eq_zero
 
 /-! ### Raising the level -/
 
-/-- **An automorphic function has period `N` in the coordinate of every cusp**: for
-`σ ∈ SL₂(ℤ)` the conjugate `σ T^N σ⁻¹` lies in `Γ(N) ≤ Γ₁(N)`, under which an automorphic function
-is invariant. For `y ≤ 0` the point `pt x y` does not depend on `x`. -/
+/-- *An automorphic function has period {lean}`N` in the coordinate of every cusp*: for
+$`\sigma \in \operatorname{SL}_2(\mathbb{Z})` the conjugate $`\sigma T^N \sigma^{-1}` lies in
+$`\Gamma(N) \le \Gamma_1(N)`, under which an automorphic function is invariant. For $`y \le 0` the
+point {lean}`pt x y` does not depend on {lean}`x`. -/
 theorem IsAutomorphic.periodic_smul_pt (hf : IsAutomorphic N χ f) (σ : SL(2, ℤ)) (y : ℝ) :
     Function.Periodic (fun x : ℝ ↦ f (σ • pt x y)) N := by
   intro x
@@ -304,8 +323,9 @@ theorem IsAutomorphic.periodic_smul_pt (hf : IsAutomorphic N χ f) (σ : SL(2, �
   · simp only [pt, ofComplex_apply_eq_of_im_nonpos (w := (x + N : ℝ) + y * Complex.I)
       (w' := x + y * Complex.I) (by simpa using hy) (by simpa using hy)]
 
-/-- **Cusp integrals over several periods**: for `f` automorphic of level `N`, the cusp integral
-over the segment of length `N k` is `k` times the one over the segment of length `N`. -/
+/-- *Cusp integrals over several periods*: for {lean}`f` automorphic of level {lean}`N`, the cusp
+integral over the segment of length $`N k` is {lean}`k` times the one over the segment of length
+{lean}`N`. -/
 theorem IsAutomorphic.horizontalCuspIntegral_mul (hf : IsAutomorphic N χ f) (k : ℕ)
     (σ : SL(2, ℤ)) (y : ℝ) :
     horizontalCuspIntegral (N * k) σ f y = k * horizontalCuspIntegral N σ f y := by
@@ -314,8 +334,8 @@ theorem IsAutomorphic.horizontalCuspIntegral_mul (hf : IsAutomorphic N χ f) (k 
   rw [horizontalCuspIntegral_def, horizontalCuspIntegral_def, Nat.cast_mul, mul_comm (N : ℝ),
     ← nsmul_eq_mul, h, nsmul_eq_mul]
 
-/-- **Cuspidality persists under raising the level**: if `f` is automorphic of level `M` and
-cuspidal at level `M`, then it is cuspidal at every multiple `N` of `M`. -/
+/-- *Cuspidality persists under raising the level*: if {lean}`f` is automorphic of level {lean}`M`
+and cuspidal at level {lean}`M`, then it is cuspidal at every multiple {lean}`N` of {lean}`M`. -/
 theorem IsCuspidal.of_dvd {M : ℕ} {χ' : DirichletCharacter ℂ M} (hf : IsCuspidal M f)
     (hfa : IsAutomorphic M χ' f) (h : M ∣ N) : IsCuspidal N f := by
   obtain ⟨k, rfl⟩ := h

@@ -9,18 +9,21 @@ public import TauCeti.NumberTheory.HilbertSymbol.NormSubgroup
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.SquareClasses
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.UnramifiedClass
 
+set_option doc.verso true
+
 /-!
 # The norm index of an unramified quadratic class
 
 For the unramified quadratic square class of a nonarchimedean local field, the norm subgroup
 consists exactly of elements of even normalized valuation. Every integer-ring unit is therefore a
-norm, so `TauCeti.unitQuadraticNormSquareClasses` equals `TauCeti.unitSquareClasses K`, while a
-uniformizer changes valuation parity and gives index two in `Kˣ`. This is the unramified case of
-the quadratic norm-index calculation used to make the local Hilbert symbol multiplicative.
+norm, so {name}`TauCeti.unitQuadraticNormSquareClasses` equals {name}`TauCeti.unitSquareClasses` of
+$`K`, while a uniformizer changes valuation parity and gives index two in $`K^x`. This is the
+unramified case of the quadratic norm-index calculation used to make the local Hilbert symbol
+multiplicative.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section

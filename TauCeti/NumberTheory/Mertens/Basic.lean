@@ -21,6 +21,9 @@ import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.Chebyshev.PrimeTail
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.SumPrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mertens's second and third theorems over the rationals
@@ -53,8 +56,10 @@ bounds when any finite set of primes is removed from the product.
 
 ## References
 
-* The signed product error is adapted from [Axiom Math's `PrimeNumberTheoremAnd`](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2261-L2281)
-  and its [prime-tail decomposition](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2382-L2396).
+* The signed product error is adapted from [Axiom Math's
+  `PrimeNumberTheoremAnd`](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2261-L2281)
+  and its [prime-tail
+  decomposition](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2382-L2396).
 
 ## Main definitions
 
@@ -99,11 +104,11 @@ bounds when any finite set of primes is removed from the product.
 
 ## References
 
-* F. Mertens, *Ein Beitrag zur analytischen Zahlentheorie*, J. Reine Angew. Math. 78 (1874), 46–62.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Graduate Studies in Mathematics 203,
+* F. Mertens, _Ein Beitrag zur analytischen Zahlentheorie_, J. Reine Angew. Math. 78 (1874), 46–62.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Graduate Studies in Mathematics 203,
   American Mathematical Society (2019), Theorem 3.4 and Exercise 5.4.
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed., §22.8.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.1.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, 6th ed., §22.8.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.1.
 -/
 
 public section
@@ -113,9 +118,9 @@ open scoped ArithmeticFunction Topology
 
 namespace TauCeti
 
-/-! ### The Meissel–Mertens constant and prime logarithmic remainders -/
+/-! # The Meissel–Mertens constant and prime logarithmic remainders -/
 
-/-- The prime series `∑_p (log (1 - p⁻¹) + p⁻¹)` is summable. -/
+/-- The prime series $`\sum_p (\log (1 - p^{-1}) + p^{-1})` is summable. -/
 theorem summable_prime_log_one_sub_inv_add_inv :
     Summable (fun p : Nat.Primes ↦ Real.log (1 - ((p : ℕ) : ℝ)⁻¹) + ((p : ℕ) : ℝ)⁻¹) := by
   have hsq : Summable (fun p : Nat.Primes ↦ (((p : ℕ) : ℝ) ^ 2)⁻¹) :=
@@ -146,7 +151,7 @@ private theorem summable_mertensPrimeTail_term (x : ℝ) :
   (summable_prime_inv_sq_gt x).of_nonneg_of_le (mertensPrimeTail_term_nonneg x)
     (mertensPrimeTail_term_le_inv_sq x)
 
-/-- The sum of the positive quadratic logarithmic remainders for primes strictly above `x`. -/
+/-- The sum of the positive quadratic logarithmic remainders for primes strictly above {lean}`x`. -/
 noncomputable def mertensPrimeTail (x : ℝ) : ℝ :=
   ∑' n : ℕ, if n.Prime ∧ x < (n : ℝ) then -Real.log (1 - (n : ℝ)⁻¹) - (n : ℝ)⁻¹ else 0
 
@@ -156,7 +161,7 @@ theorem mertensPrimeTail_def (x : ℝ) :
       ∑' n : ℕ, if n.Prime ∧ x < (n : ℝ) then -Real.log (1 - (n : ℝ)⁻¹) - (n : ℝ)⁻¹ else 0 :=
   (rfl)
 
-/-- For `x > 0`, the quadratic prime tail is at most `4 / x`. -/
+/-- For $`x > 0`, the quadratic prime tail is at most $`4 / x`. -/
 theorem mertensPrimeTail_le_four_div {x : ℝ} (hx : 0 < x) : mertensPrimeTail x ≤ 4 / x := by
   rw [mertensPrimeTail_def]
   exact ((summable_mertensPrimeTail_term x).tsum_le_tsum (mertensPrimeTail_term_le_inv_sq x)
@@ -173,7 +178,7 @@ theorem mertensPrimeTail_pos (x : ℝ) : 0 < mertensPrimeTail x := by
   exact (Real.neg_log_one_sub_inv_sub_inv_pos (mod_cast hpPrime.one_lt)).trans_le hterm
 
 /-- Comparing with all integers above the cutoff bounds the prime tail strictly by
-`1 / (x - 1)`. -/
+$`1 / (x - 1)`. -/
 theorem mertensPrimeTail_lt_inv_sub_one {x : ℝ} (hx : 1 < x) :
     mertensPrimeTail x < (x - 1)⁻¹ := by
   let m := ⌊x⌋₊
@@ -213,28 +218,29 @@ theorem mertensPrimeTail_lt_inv_sub_one {x : ℝ} (hx : 1 < x) :
   exact hbound.trans_lt ((inv_lt_inv₀ (Nat.cast_pos.mpr hm) (sub_pos.mpr hx)).mpr
     (Nat.sub_one_lt_floor x))
 
-/-- **The Meissel–Mertens constant**: `B = γ + ∑_p (log (1 - p⁻¹) + p⁻¹)`, the constant term in
-Mertens's second theorem `∑_{p ≤ x} p⁻¹ = log log x + B + O(1 / log x)`. -/
+/-- *The Meissel–Mertens constant*: $`B = \gamma + \sum_p (\log (1 - p^{-1}) + p^{-1})`, the
+constant term in Mertens's second theorem
+$`\sum_{p \le x} p^{-1} = \log \log x + B + O(1 / \log x)`. -/
 noncomputable def meisselMertensConstant : ℝ :=
   Real.eulerMascheroniConstant +
     ∑' p : Nat.Primes, (Real.log (1 - ((p : ℕ) : ℝ)⁻¹) + ((p : ℕ) : ℝ)⁻¹)
 
-/-- Explicit series formula for `meisselMertensConstant`. -/
+/-- Explicit series formula for {name}`meisselMertensConstant`. -/
 theorem meisselMertensConstant_def :
     meisselMertensConstant =
       Real.eulerMascheroniConstant +
         ∑' p : Nat.Primes, (Real.log (1 - ((p : ℕ) : ℝ)⁻¹) + ((p : ℕ) : ℝ)⁻¹) :=
   (rfl)
 
-/-- Over `ℚ`, the number-field Mertens constant `LFunctions.mertensConstant ℚ` equals the
-Meissel–Mertens constant. -/
+/-- Over $`\mathbb{Q}`, the number-field Mertens constant {lean}`LFunctions.mertensConstant ℚ`
+equals the Meissel–Mertens constant. -/
 @[simp]
 theorem mertensConstant_rat : LFunctions.mertensConstant ℚ = meisselMertensConstant := by
   rw [LFunctions.mertensConstant_eq, dedekindZeta_residue_rat, Real.log_one, add_zero,
     meisselMertensConstant_def,
     tsum_heightOneSpectrum_rat_eq_tsum_primes (fun n ↦ Real.log (1 - (n : ℝ)⁻¹) + (n : ℝ)⁻¹)]
 
-/-- Upper bound `meisselMertensConstant ≤ γ + 1 / 2 - log 2`. -/
+/-- Upper bound $`\operatorname{meisselMertensConstant} \le \gamma + 1 / 2 - \log 2`. -/
 theorem meisselMertensConstant_le_add_half_sub_log_two :
     meisselMertensConstant ≤ Real.eulerMascheroniConstant + 1 / 2 - Real.log 2 := by
   let p2 : Nat.Primes := ⟨2, Nat.prime_two⟩
@@ -253,15 +259,16 @@ theorem meisselMertensConstant_le_add_half_sub_log_two :
     ring
   linarith
 
-/-- The Meissel–Mertens constant is strictly smaller than Euler's constant `γ`. -/
+/-- The Meissel–Mertens constant is strictly smaller than Euler's constant $`\gamma`. -/
 theorem meisselMertensConstant_lt_eulerMascheroniConstant :
     meisselMertensConstant < Real.eulerMascheroniConstant := by
   linarith [meisselMertensConstant_le_add_half_sub_log_two, Real.log_two_gt_d9]
 
-/-! ### Mertens's second theorem over the rationals -/
+/-! # Mertens's second theorem over the rationals -/
 
-/-- **Mertens's second theorem, asymptotic form.** The reciprocal-prime partial sum satisfies
-`∑_{p ≤ x} p⁻¹ = log log x + B + O(1 / log x)` as `x → ∞`, with `B = meisselMertensConstant`. -/
+/-- *Mertens's second theorem, asymptotic form.* The reciprocal-prime partial sum satisfies
+$`\sum_{p \le x} p^{-1} = \log \log x + B + O(1 / \log x)` as $`x \to \infty`, with
+{forward_lean}`B = meisselMertensConstant`. -/
 theorem isBigO_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant :
     (fun x : ℝ ↦
         (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - Real.log (Real.log x) - meisselMertensConstant)
@@ -270,8 +277,8 @@ theorem isBigO_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant :
     fun x ↦ ?_
   rw [primeSummatory_rat_eq_sum_primesLE (fun n ↦ (n : ℝ)⁻¹), mertensConstant_rat]
 
-/-- **Mertens's second theorem, limit form.** As `x → ∞`,
-`∑_{p ≤ x} p⁻¹ - log log x` converges to `meisselMertensConstant`. -/
+/-- *Mertens's second theorem, limit form.* As $`x \to \infty`,
+$`\sum_{p \le x} p^{-1} - \log \log x` converges to {name}`meisselMertensConstant`. -/
 theorem tendsto_sum_primesLE_inv_sub_log_log :
     Tendsto (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - Real.log (Real.log x))
       atTop (𝓝 meisselMertensConstant) := by
@@ -279,9 +286,10 @@ theorem tendsto_sum_primesLE_inv_sub_log_log :
   refine (LFunctions.tendsto_primeSummatory_inv_absNorm_sub_log_log ℚ).congr fun x ↦ ?_
   rw [primeSummatory_rat_eq_sum_primesLE (fun n ↦ (n : ℝ)⁻¹)]
 
-/-- **Mertens's second theorem, uniform on `[2, ∞)`.** There is an absolute constant `C` such that
-for every real `x ≥ 2`,
-`|∑_{p ≤ x} p⁻¹ - log log x - meisselMertensConstant| ≤ C / log x`. -/
+/-- *Mertens's second theorem, uniform on $`[2, \infty)`.* There is an absolute constant $`C` such
+that for every real $`x \ge 2`,
+$`\left|\sum_{p \le x} p^{-1} - \log \log x - \operatorname{meisselMertensConstant}\right| \le C / \log x`.
+-/
 theorem exists_abs_sum_primesLE_inv_sub_log_log_sub_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - Real.log (Real.log x) - meisselMertensConstant| ≤
@@ -314,8 +322,8 @@ theorem exists_abs_sum_primesLE_inv_sub_log_log_sub_le :
       exact add_le_add hsum_le hll_abs
   exact ⟨C, by simpa only [Real.norm_eq_abs] using hC⟩
 
-/-- For real `x ≥ exp 50`, `∑_{p ≤ x} 1 / p ≤ log log x + log 2`, the sum running over the primes
-in `Nat.primesLE ⌊x⌋₊`. -/
+/-- For real $`x \ge \exp 50`, $`\sum_{p \le x} 1 / p \le \log \log x + \log 2`, the sum running
+over the primes in {lean}`Nat.primesLE ⌊x⌋₊`. -/
 theorem sum_primesLE_one_div_le_log_log_add_log_two {x : ℝ} (hx : Real.exp 50 ≤ x) :
     ∑ p ∈ Nat.primesLE ⌊x⌋₊, (1 : ℝ) / p ≤ Real.log (Real.log x) + Real.log 2 := by
   have hx0 : 0 < x := (Real.exp_pos 50).trans_le hx
@@ -339,8 +347,8 @@ theorem sum_primesLE_one_div_le_log_log_add_log_two {x : ℝ} (hx : Real.exp 50 
   have hupper := (abs_le.1 hM).2
   linarith
 
-/-- For `x ≥ 1`, the inclusive reciprocal-prime sum `∑_{p ≤ x} p⁻¹` exceeds the strict-cutoff sum
-`∑_{p < x} p⁻¹` by a nonnegative amount bounded by `1 / log x`. -/
+/-- For $`x \ge 1`, the inclusive reciprocal-prime sum $`\sum_{p \le x} p^{-1}` exceeds the
+strict-cutoff sum $`\sum_{p < x} p^{-1}` by a nonnegative amount bounded by $`1 / \log x`. -/
 private theorem sum_primesLE_inv_sub_sum_primesBelow_ceil_inv_bounds {x : ℝ} (hx : 1 ≤ x) :
     0 ≤ (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - (∑ p ∈ Nat.primesBelow ⌈x⌉₊, (p : ℝ)⁻¹) ∧
       (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - (∑ p ∈ Nat.primesBelow ⌈x⌉₊, (p : ℝ)⁻¹) ≤
@@ -378,9 +386,10 @@ private theorem sum_primesLE_inv_sub_sum_primesBelow_ceil_inv_bounds {x : ℝ} (
           rw [one_div]
           exact inv_anti₀ hlog (Real.log_le_self hx0.le)
 
-/-- **Mertens's second theorem with strict cutoff.** Replacing the inclusive prime carrier
-`Nat.primesLE ⌊x⌋₊` (`p ≤ x`) by the strict carrier `Nat.primesBelow ⌈x⌉₊` (`p < x`) preserves the
-uniform `O(1 / log x)` remainder on `x ≥ 2`. -/
+/-- *Mertens's second theorem with strict cutoff.* Replacing the inclusive prime carrier
+{name}`Nat.primesLE` $`\lfloor x \rfloor_+` ($`p \le x`) by the strict carrier
+{name}`Nat.primesBelow` $`\lceil x \rceil_+` ($`p < x`) preserves the uniform $`O(1 / \log x)`
+remainder on $`x \ge 2`. -/
 theorem exists_abs_sum_primesBelow_ceil_inv_sub_log_log_sub_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∑ p ∈ Nat.primesBelow ⌈x⌉₊, (p : ℝ)⁻¹) - Real.log (Real.log x) - meisselMertensConstant| ≤
@@ -402,9 +411,9 @@ theorem exists_abs_sum_primesBelow_ceil_inv_sub_log_log_sub_le :
   rw [hsplit, add_div]
   exact (abs_add_le _ _).trans (add_le_add h2 (hC x hx))
 
-/-- **Uniform reciprocal-prime sum over an interval.** There is an absolute constant `C` such that
-for all reals `2 ≤ y ≤ x`,
-`|∑_{y < p ≤ x} p⁻¹ - log (log x / log y)| ≤ C / log y`. -/
+/-- *Uniform reciprocal-prime sum over an interval.* There is an absolute constant $`C` such that
+for all reals $`2 \le y \le x`,
+$`\left|\sum_{y < p \le x} p^{-1} - \log (\log x / \log y)\right| \le C / \log y`. -/
 theorem exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le :
     ∃ C : ℝ, ∀ y x : ℝ, 2 ≤ y → y ≤ x →
       |(∑ p ∈ Nat.primesLE ⌊x⌋₊ \ Nat.primesLE ⌊y⌋₊, (p : ℝ)⁻¹) -
@@ -435,8 +444,8 @@ theorem exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le :
   rw [hsplit, two_mul, add_div]
   exact (abs_sub _ _).trans (add_le_add (hC x hx |>.trans hcx) (hC y hy))
 
-/-- For every `B > 0` the primes in `(z^{1/B}, z]` have bounded reciprocal sum, uniformly in
-`z ≥ 1`. -/
+/-- For every $`B > 0` the primes in $`(z^{1/B}, z]` have bounded reciprocal sum, uniformly in
+$`z \ge 1`. -/
 theorem exists_sum_sdiff_primesLE_inv_le {B : ℝ} (hB : 0 < B) :
     ∃ K : ℝ, ∀ z : ℝ, 1 ≤ z →
       ∑ p ∈ Nat.primesLE ⌊z⌋₊ \ Nat.primesLE ⌊Real.exp (Real.log z / B)⌋₊, (p : ℝ)⁻¹ ≤ K := by
@@ -471,10 +480,10 @@ theorem exists_sum_sdiff_primesLE_inv_le {B : ℝ} (hB : 0 < B) :
       linarith
     exact div_le_div_of_nonneg_right (by linarith) hlog2.le
 
-/-! ### Logarithmic Euler product and von Mangoldt form -/
+/-! # Logarithmic Euler product and von Mangoldt form -/
 
-/-- Decomposition of the total prime logarithmic remainder into its cutoff sum up to `x` and its
-tail over primes `p > x`. -/
+/-- Decomposition of the total prime logarithmic remainder into its cutoff sum up to {lean}`x` and
+its tail over primes $`p > x`. -/
 private theorem sum_primesLE_neg_log_one_sub_inv_sub_inv_add_tail (x : ℝ) :
     (∑ p ∈ Nat.primesLE ⌊x⌋₊, (-Real.log (1 - (p : ℝ)⁻¹) - (p : ℝ)⁻¹)) +
       mertensPrimeTail x =
@@ -526,8 +535,9 @@ theorem mertens_log_error_eq_sub_tail (x : ℝ) :
   rw [meisselMertensConstant_def]
   linarith
 
-/-- **Logarithmic Euler-product form of Mertens's theorem, with an explicit constant.** For every
-real `x ≥ 2`, `|∑_{p ≤ x} -log (1 - p⁻¹) - log log x - γ| ≤ (2 (log 4 + 4) + 2) / log x`. -/
+/-- *Logarithmic Euler-product form of Mertens's theorem, with an explicit constant.* For every real
+$`x \ge 2`,
+$`|\sum_{p \le x} -\log (1 - p^{-1}) - \log \log x - \gamma| \le (2 (\log 4 + 4) + 2) / \log x`. -/
 theorem abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le {x : ℝ} (hx : 2 ≤ x) :
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) -
         Real.log (Real.log x) - Real.eulerMascheroniConstant| ≤
@@ -547,17 +557,17 @@ theorem abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le {x : ℝ} (hx : 
   refine (abs_sub _ _).trans (add_le_add hM ?_)
   rwa [abs_of_nonneg (mertensPrimeTail_pos x).le]
 
-/-- **Logarithmic Euler-product form of Mertens's theorem, uniform on `[2, ∞)`.** There is an
-absolute constant `C` such that for every real `x ≥ 2`,
-`|∑_{p ≤ x} -log (1 - p⁻¹) - log log x - γ| ≤ C / log x`. -/
+/-- *Logarithmic Euler-product form of Mertens's theorem, uniform on $`[2, \infty)`.* There is an
+absolute constant $`C` such that for every real $`x \ge 2`,
+$`|\sum_{p \le x} -\log (1 - p^{-1}) - \log \log x - \gamma| \le C / \log x`. -/
 theorem exists_abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) -
           Real.log (Real.log x) - Real.eulerMascheroniConstant| ≤ C / Real.log x :=
   ⟨_, fun _ ↦ abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le⟩
 
-/-- **Logarithmic Euler-product form of Mertens's theorem, asymptotic form:**
-`∑_{p ≤ x} -log (1 - p⁻¹) - log log x - γ = O(1 / log x)` as `x → ∞`. -/
+/-- *Logarithmic Euler-product form of Mertens's theorem, asymptotic form:*
+$`\sum_{p \le x} -\log (1 - p^{-1}) - \log \log x - \gamma = O(1 / \log x)` as $`x \to \infty`. -/
 theorem isBigO_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub :
     (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) -
         Real.log (Real.log x) - Real.eulerMascheroniConstant)
@@ -567,8 +577,8 @@ theorem isBigO_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub :
   rw [primeSummatory_rat_eq_sum_primesLE (fun n ↦ -Real.log (1 - (n : ℝ)⁻¹)),
     dedekindZeta_residue_rat, Real.log_one, add_zero]
 
-/-- **Logarithmic Euler-product form of Mertens's theorem, limit form:**
-`∑_{p ≤ x} -log (1 - p⁻¹) - log log x → γ` as `x → ∞`. -/
+/-- *Logarithmic Euler-product form of Mertens's theorem, limit form:*
+$`\sum_{p \le x} -\log (1 - p^{-1}) - \log \log x \to \gamma` as $`x \to \infty`. -/
 theorem tendsto_sum_primesLE_neg_log_one_sub_inv_sub_log_log :
     Tendsto (fun x : ℝ ↦
         (∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) - Real.log (Real.log x))
@@ -586,7 +596,8 @@ private theorem sum_Icc_two_vonMangoldt_div_mul_log (N : ℕ) :
     simp
 
 /-- Exact prime-power regrouping of the weighted von Mangoldt sum:
-`∑_{2 ≤ n ≤ N} Λ(n) / (n log n) = ∑_{p ≤ N} ∑_{1 ≤ k ≤ log_p N} 1 / (k p ^ k)`. -/
+$`\sum_{2 \le n \le N} \Lambda(n) / (n \log n) = \sum_{p \le N} \sum_{1 \le k \le \log_p N} 1 / (k p^k)`.
+-/
 theorem sum_Icc_vonMangoldt_div_mul_log_eq (N : ℕ) :
     ∑ n ∈ Icc 2 N, Λ n / (n * Real.log n) =
       ∑ p ∈ Nat.primesLE N, ∑ k ∈ Icc 1 (p.log N), 1 / ((k : ℝ) * (p : ℝ) ^ k) := by
@@ -596,7 +607,8 @@ theorem sum_Icc_vonMangoldt_div_mul_log_eq (N : ℕ) :
   rw [ArithmeticFunction.vonMangoldt.div_mul_log_prime_pow (Nat.prime_of_mem_primesLE hp)]
   simp [div_eq_mul_inv, mul_comm]
 
-/-- The weighted von Mangoldt sum never exceeds the logarithmic Euler-product sum up to `x`. -/
+/-- The weighted von Mangoldt sum never exceeds the logarithmic Euler-product sum up to {lean}`x`.
+-/
 theorem sum_Icc_vonMangoldt_div_mul_log_le_sum_primesLE_neg_log_one_sub_inv (x : ℝ) :
     ∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n) ≤
       ∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹) := by
@@ -605,8 +617,8 @@ theorem sum_Icc_vonMangoldt_div_mul_log_le_sum_primesLE_neg_log_one_sub_inv (x :
     sub_nonneg.mp (Real.neg_log_one_sub_inv_sub_sum_Icc_nonneg
       (mod_cast Nat.one_lt_of_mem_primesLE hp) _)
 
-/-- For every real `x`, the prime-power excess between the logarithmic Euler-product sum and the
-weighted von Mangoldt sum is at most `10 / √x`. -/
+/-- For every real {lean}`x`, the prime-power excess between the logarithmic Euler-product sum and
+the weighted von Mangoldt sum is at most $`10 / \sqrt{x}`. -/
 theorem sum_primesLE_neg_log_one_sub_inv_sub_sum_Icc_vonMangoldt_le (x : ℝ) :
     (∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) -
         (∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n)) ≤ 10 / Real.sqrt x := by
@@ -621,9 +633,9 @@ theorem sum_primesLE_neg_log_one_sub_inv_sub_sum_Icc_vonMangoldt_le (x : ℝ) :
         mul_le_mul_of_nonneg_left (sum_primesLE_inv_pow_log_succ_le x) zero_le_two
     _ = 10 / Real.sqrt x := by ring
 
-/-- **Mertens's second theorem in von Mangoldt form, uniform on `[2, ∞)`.** There is an absolute
-constant `C` such that for every real `x ≥ 2`,
-`|∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x - γ| ≤ C / log x`. -/
+/-- *Mertens's second theorem in von Mangoldt form, uniform on $`[2, \infty)`.* There is an absolute
+constant $`C` such that for every real $`x \ge 2`,
+$`|\sum_{2 \le n \le x} \Lambda(n) / (n \log n) - \log \log x - \gamma| \le C / \log x`. -/
 theorem exists_abs_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n) -
@@ -656,8 +668,9 @@ theorem exists_abs_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub_le :
   refine (abs_sub _ _).trans (add_le_add (hC x hx) ?_)
   rwa [abs_of_nonneg hD0]
 
-/-- **Mertens's second theorem in von Mangoldt form, asymptotic form:**
-`∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x - γ = O(1 / log x)` as `x → ∞`. -/
+/-- *Mertens's second theorem in von Mangoldt form, asymptotic form:*
+$`\sum_{2 \le n \le x} \Lambda(n) / (n \log n) - \log \log x - \gamma = O(1 / \log x)` as
+$`x \to \infty`. -/
 theorem isBigO_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub :
     (fun x : ℝ ↦ ∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n) -
         Real.log (Real.log x) - Real.eulerMascheroniConstant)
@@ -669,8 +682,8 @@ theorem isBigO_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub :
   rw [Real.norm_eq_abs, Real.norm_of_nonneg (inv_nonneg.mpr hlog.le), ← div_eq_mul_inv]
   exact hC x hx
 
-/-- **Mertens's second theorem in von Mangoldt form, limit form:**
-`∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x → γ` as `x → ∞`. -/
+/-- *Mertens's second theorem in von Mangoldt form, limit form:*
+$`\sum_{2 \le n \le x} \Lambda(n) / (n \log n) - \log \log x \to \gamma` as $`x \to \infty`. -/
 theorem tendsto_sum_Icc_vonMangoldt_div_mul_log_sub_log_log :
     Tendsto (fun x : ℝ ↦ ∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n) - Real.log (Real.log x))
       atTop (𝓝 Real.eulerMascheroniConstant) := by
@@ -678,9 +691,10 @@ theorem tendsto_sum_Icc_vonMangoldt_div_mul_log_sub_log_log :
     (Real.tendsto_log_atTop.inv_tendsto_atTop)).add_const Real.eulerMascheroniConstant
   simpa using h
 
-/-! ### Mertens's third theorem and Euler-product bounds -/
+/-! # Mertens's third theorem and Euler-product bounds -/
 
-/-- The partial Euler product `∏_{p ≤ N} (1 - p⁻¹)⁻¹` equals `exp (∑_{p ≤ N} -log (1 - p⁻¹))`. -/
+/-- The partial Euler product $`\prod_{p \le N} (1 - p^{-1})^{-1}` equals
+$`\exp (\sum_{p \le N} -\log (1 - p^{-1}))`. -/
 theorem prod_primesLE_one_sub_inv_inv_eq_exp_sum (N : ℕ) :
     (∏ p ∈ Nat.primesLE N, (1 - (p : ℝ)⁻¹)⁻¹) =
       Real.exp (∑ p ∈ Nat.primesLE N, -Real.log (1 - (p : ℝ)⁻¹)) := by
@@ -690,7 +704,8 @@ theorem prod_primesLE_one_sub_inv_inv_eq_exp_sum (N : ℕ) :
   have hpos : 0 < 1 - (p : ℝ)⁻¹ := sub_pos.mpr (inv_lt_one_of_one_lt₀ hp1)
   rw [Real.exp_neg, Real.exp_log hpos]
 
-/-- The partial product `∏_{p ≤ N} (1 - p⁻¹)` equals `exp (-(∑_{p ≤ N} -log (1 - p⁻¹)))`. -/
+/-- The partial product $`\prod_{p \le N} (1 - p^{-1})` equals
+$`\exp (-(\sum_{p \le N} -\log (1 - p^{-1})))`. -/
 theorem prod_primesLE_one_sub_inv_eq_exp_neg_sum (N : ℕ) :
     (∏ p ∈ Nat.primesLE N, (1 - (p : ℝ)⁻¹)) =
       Real.exp (-(∑ p ∈ Nat.primesLE N, -Real.log (1 - (p : ℝ)⁻¹))) := by
@@ -724,7 +739,7 @@ theorem mertens_normalized_product_mem_Ioo {x ε : ℝ} (hx : 1 < x)
   · linarith [mertensPrimeTail_pos x]
   · linarith [mertensPrimeTail_lt_inv_sub_one hx]
 
-/-- Shared uniform logarithmic Euler-product error bounds on `[2, ∞)`. -/
+/-- Shared uniform logarithmic Euler-product error bounds on $`[2, \infty)`. -/
 private theorem exists_abs_sum_primesLE_neg_log_one_sub_inv_bounds :
     ∃ M : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∑ p ∈ Nat.primesLE ⌊x⌋₊, -Real.log (1 - (p : ℝ)⁻¹)) -
@@ -741,9 +756,10 @@ private theorem exists_abs_sum_primesLE_neg_log_one_sub_inv_bounds :
   exact ⟨hE, hE.trans
     (div_le_div_of_nonneg_left (le_max_right _ _) hlog2 (Real.log_le_log zero_lt_two hx))⟩
 
-/-- **Mertens's third theorem, with an explicit constant.** For every real `x ≥ 2`,
-`|∏_{p ≤ x} (1 - p⁻¹)⁻¹ - e^γ log x| ≤ e^γ A e^(A / log 2)`, where `A = 2 (log 4 + 4) + 2` is the
-constant of `abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`. -/
+/-- *Mertens's third theorem, with an explicit constant.* For every real $`x \ge 2`,
+$`|\prod_{p \le x} (1 - p^{-1})^{-1} - e^{\gamma} \log x| \le e^{\gamma} A e^{A / \log 2}`, where
+$`A = 2 (\log 4 + 4) + 2` is the constant of
+{name}`abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`. -/
 theorem abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le {x : ℝ} (hx : 2 ≤ x) :
     |(∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)⁻¹) -
         Real.exp Real.eulerMascheroniConstant * Real.log x| ≤
@@ -772,17 +788,17 @@ theorem abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le {x : ℝ} (hx : 2 �
     _ = Real.exp Real.eulerMascheroniConstant * A * Real.exp (A / Real.log 2) := by
         field_simp [hlog.ne']
 
-/-- **Mertens's third theorem with bounded additive remainder.** There is an absolute constant `C`
-such that for every real `x ≥ 2`,
-`|∏_{p ≤ x} (1 - p⁻¹)⁻¹ - e^γ log x| ≤ C`. -/
+/-- *Mertens's third theorem with bounded additive remainder.* There is an absolute constant $`C`
+such that for every real $`x \ge 2`,
+$`|\prod_{p \le x} (1 - p^{-1})^{-1} - e^{\gamma} \log x| \le C`. -/
 theorem exists_abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)⁻¹) -
           Real.exp Real.eulerMascheroniConstant * Real.log x| ≤ C :=
   ⟨_, fun _ ↦ abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le⟩
 
-/-- **Mertens's third theorem, big-O form:**
-`∏_{p ≤ x} (1 - p⁻¹)⁻¹ - e^γ log x = O(1)` as `x → ∞`. -/
+/-- *Mertens's third theorem, big-O form:*
+$`\prod_{p \le x} (1 - p^{-1})^{-1} - e^{\gamma} \log x = O(1)` as $`x \to \infty`. -/
 theorem isBigO_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log :
     (fun x : ℝ ↦ (∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)⁻¹) -
         Real.exp Real.eulerMascheroniConstant * Real.log x)
@@ -792,8 +808,8 @@ theorem isBigO_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log :
     prod_primesLE_rat_eq_prod_primesLE (fun n ↦ (1 - (n : ℝ)⁻¹)⁻¹),
     dedekindZeta_residue_rat, mul_one]
 
-/-- **Mertens's third theorem, asymptotic ratio form.** As `x → ∞`,
-`(∏_{p ≤ x} (1 - p⁻¹)⁻¹) / log x` tends to `e^γ`. -/
+/-- *Mertens's third theorem, asymptotic ratio form.* As $`x \to \infty`,
+$`(\prod_{p \le x} (1 - p^{-1})^{-1}) / \log x` tends to $`e^{\gamma}`. -/
 theorem tendsto_prod_primesLE_one_sub_inv_inv_div_log :
     Tendsto (fun x : ℝ ↦ (∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)⁻¹) / Real.log x)
       atTop (𝓝 (Real.exp Real.eulerMascheroniConstant)) := by
@@ -808,9 +824,9 @@ theorem tendsto_prod_primesLE_one_sub_inv_inv_div_log :
   have hlog : Real.log x ≠ 0 := (Real.log_pos hx).ne'
   rw [sub_mul, mul_assoc, mul_inv_cancel₀ hlog, mul_one, sub_add_cancel, div_eq_mul_inv]
 
-/-- **Reciprocal form of Mertens's third theorem, uniform on `[2, ∞)`.** There is an absolute
-constant `C` such that for every real `x ≥ 2`,
-`|∏_{p ≤ x} (1 - p⁻¹) - e^(-γ) / log x| ≤ C / log² x`. -/
+/-- *Reciprocal form of Mertens's third theorem, uniform on $`[2, \infty)`.* There is an absolute
+constant $`C` such that for every real $`x \ge 2`,
+$`|\prod_{p \le x} (1 - p^{-1}) - e^{-\gamma} / \log x| \le C / \log^2 x`. -/
 theorem exists_abs_prod_primesLE_one_sub_inv_sub_exp_neg_div_log_le :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
       |(∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)) -
@@ -839,8 +855,8 @@ theorem exists_abs_prod_primesLE_one_sub_inv_sub_exp_neg_div_log_le :
           Real.log x ^ 2 := by
         field_simp [hlog.ne']
 
-/-- **Reciprocal form of Mertens's third theorem, big-O form:**
-`∏_{p ≤ x} (1 - p⁻¹) - e^(-γ) / log x = O(1 / log² x)` as `x → ∞`. -/
+/-- *Reciprocal form of Mertens's third theorem, big-O form:*
+$`\prod_{p \le x} (1 - p^{-1}) - e^{-\gamma} / \log x = O(1 / \log^2 x)` as $`x \to \infty`. -/
 theorem isBigO_prod_primesLE_one_sub_inv_sub_exp_neg_div_log :
     (fun x : ℝ ↦ (∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)) -
         Real.exp (-Real.eulerMascheroniConstant) / Real.log x)
@@ -851,8 +867,8 @@ theorem isBigO_prod_primesLE_one_sub_inv_sub_exp_neg_div_log :
   rw [Real.norm_eq_abs, Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg _)), ← div_eq_mul_inv]
   exact hC x hx
 
-/-- **Reciprocal form of Mertens's third theorem, asymptotic ratio form.** As `x → ∞`,
-`(∏_{p ≤ x} (1 - p⁻¹)) * log x` tends to `e^(-γ)`. -/
+/-- *Reciprocal form of Mertens's third theorem, asymptotic ratio form.* As $`x \to \infty`,
+$`(\prod_{p \le x} (1 - p^{-1})) \cdot \log x` tends to $`e^{-\gamma}`. -/
 theorem tendsto_prod_primesLE_one_sub_inv_mul_log :
     Tendsto (fun x : ℝ ↦ (∏ p ∈ Nat.primesLE ⌊x⌋₊, (1 - (p : ℝ)⁻¹)) * Real.log x)
       atTop (𝓝 (Real.exp (-Real.eulerMascheroniConstant))) := by
@@ -871,9 +887,9 @@ private theorem prod_filter_prime_one_sub_inv_le (T : Finset ℕ) (n : ℕ) :
   exact prod_le_prod_of_subset_of_le_one₀ hsub
     (fun p _ ↦ sub_nonneg.mpr (Nat.cast_inv_le_one p)) (fun _ _ _ ↦ sub_le_self 1 (by positivity))
 
-/-- **Universal lower bound for partial Euler products with omitted primes.** There is an absolute
-positive constant `c₁ > 0` such that for every finite set `T : Finset ℕ` and every real `y ≥ 2`,
-`c₁ / log y ≤ ∏_{p ≤ y, p ∉ T} (1 - p⁻¹)`. -/
+/-- *Universal lower bound for partial Euler products with omitted primes.* There is an absolute
+positive constant $`c_1 > 0` such that for every finite set $`T` : {lean}`Finset ℕ` and every real
+$`y \ge 2`, $`c_1 / \log y \le \prod_{p \le y, p \notin T} (1 - p^{-1})`. -/
 theorem exists_pos_div_log_le_prod_primesLE_filter_notMem_one_sub_inv :
     ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ (T : Finset ℕ) (y : ℝ), 2 ≤ y →
       c₁ / Real.log y ≤ ∏ p ∈ Nat.primesLE ⌊y⌋₊ with p ∉ T, (1 - (p : ℝ)⁻¹) := by
@@ -890,9 +906,9 @@ theorem exists_pos_div_log_le_prod_primesLE_filter_notMem_one_sub_inv :
   exact hfull.trans (prod_le_prod_of_subset_of_le_one₀ (filter_subset _ _)
     (fun p _ ↦ sub_nonneg.mpr (Nat.cast_inv_le_one p)) (fun _ _ _ ↦ sub_le_self 1 (by positivity)))
 
-/-- **Two-sided `1 / log y` comparison for partial Euler products with omitted primes.** For every
-finite set `T : Finset ℕ`, there exist positive constants `c₁, c₂ > 0` such that for all `y ≥ 2`,
-`c₁ / log y ≤ ∏_{p ≤ y, p ∉ T} (1 - p⁻¹) ≤ c₂ / log y`. -/
+/-- *Two-sided $`1 / \log y` comparison for partial Euler products with omitted primes.* For every
+finite set {lean}`T : Finset ℕ`, there exist positive constants $`c_1, c_2 > 0` such that for all
+$`y \ge 2`, $`c_1 / \log y \le \prod_{p \le y, p \notin T} (1 - p^{-1}) \le c_2 / \log y`. -/
 theorem exists_pos_prod_primesLE_filter_notMem_one_sub_inv_bounds (T : Finset ℕ) :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ y : ℝ, 2 ≤ y →
       c₁ / Real.log y ≤ (∏ p ∈ Nat.primesLE ⌊y⌋₊ with p ∉ T, (1 - (p : ℝ)⁻¹)) ∧
@@ -920,9 +936,9 @@ theorem exists_pos_prod_primesLE_filter_notMem_one_sub_inv_bounds (T : Finset �
   rw [div_div, mul_comm P (Real.log y), ← div_div, le_div_iff₀' hPpos]
   exact hmul
 
-/-- **Two-sided `1 / log y` comparison for the full partial Euler product.** There exist positive
-constants `c₁, c₂ > 0` such that for all `y ≥ 2`,
-`c₁ / log y ≤ ∏_{p ≤ y} (1 - p⁻¹) ≤ c₂ / log y`. -/
+/-- *Two-sided $`1 / \log y` comparison for the full partial Euler product.* There exist positive
+constants $`c_1, c_2 > 0` such that for all $`y \ge 2`,
+$`c_1 / \log y \le \prod_{p \le y} (1 - p^{-1}) \le c_2 / \log y`. -/
 theorem exists_pos_prod_primesLE_one_sub_inv_bounds :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ y : ℝ, 2 ≤ y →
       c₁ / Real.log y ≤ (∏ p ∈ Nat.primesLE ⌊y⌋₊, (1 - (p : ℝ)⁻¹)) ∧
@@ -931,9 +947,9 @@ theorem exists_pos_prod_primesLE_one_sub_inv_bounds :
   refine ⟨c₁, c₂, hc₁, hc₂, fun y hy ↦ ?_⟩
   simpa using h y hy
 
-/-! ### Partial Euler products below a natural cutoff -/
+/-! # Partial Euler products below a natural cutoff -/
 
-/-- For a prime `p`, the Euler factor `1 - 1 / p` lies in `[1 / 2, 1]`. -/
+/-- For a prime {lean}`p`, the Euler factor $`1 - 1 / p` lies in $`[1 / 2, 1]`. -/
 theorem _root_.Nat.Prime.one_sub_inv_mem_Icc {p : ℕ} (hp : p.Prime) :
     1 - (p : ℝ)⁻¹ ∈ Set.Icc (1 / 2) 1 := by
   have h2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.two_le
@@ -942,12 +958,12 @@ theorem _root_.Nat.Prime.one_sub_inv_mem_Icc {p : ℕ} (hp : p.Prime) :
     exact inv_anti₀ two_pos h2
   exact ⟨by linarith, sub_le_self 1 (by positivity)⟩
 
-/-- The partial Euler products `∏_{p < n} (1 - 1 / p)` are positive. -/
+/-- The partial Euler products $`\prod_{p < n} (1 - 1 / p)` are positive. -/
 theorem prod_primesBelow_one_sub_inv_pos (n : ℕ) :
     0 < ∏ p ∈ Nat.primesBelow n, (1 - (p : ℝ)⁻¹) :=
   prod_pos fun p hp ↦ by linarith [(Nat.prime_of_mem_primesBelow hp).one_sub_inv_mem_Icc.1]
 
-/-- The partial Euler products `∏_{p < n} (1 - 1 / p)` decrease in `n`. -/
+/-- The partial Euler products $`\prod_{p < n} (1 - 1 / p)` decrease in $`n`. -/
 theorem antitone_prod_primesBelow_one_sub_inv :
     Antitone fun n : ℕ ↦ ∏ p ∈ Nat.primesBelow n, (1 - (p : ℝ)⁻¹) := fun _ _ hmn ↦
   prod_le_prod_of_subset_of_le_one₀ (Nat.primesBelow_mono hmn)
@@ -955,7 +971,7 @@ theorem antitone_prod_primesBelow_one_sub_inv :
     fun p hp _ ↦ (Nat.prime_of_mem_primesBelow hp).one_sub_inv_mem_Icc.2
 
 /-- Adding one more integer to the range at most halves the partial Euler product
-`∏_{p < n} (1 - 1 / p)`. -/
+$`\prod_{p < n} (1 - 1 / p)`. -/
 theorem prod_primesBelow_one_sub_inv_le_two_mul (n : ℕ) :
     ∏ p ∈ Nat.primesBelow n, (1 - (p : ℝ)⁻¹) ≤
       2 * ∏ p ∈ Nat.primesBelow (n + 1), (1 - (p : ℝ)⁻¹) := by
@@ -966,9 +982,9 @@ theorem prod_primesBelow_one_sub_inv_le_two_mul (n : ℕ) :
     nlinarith [hn.one_sub_inv_mem_Icc.1]
   · linarith
 
-/-- **Two-sided `1 / log y` comparison for the strict partial Euler product.** There exist
-positive constants `c₁, c₂` such that for all `y ≥ 2`,
-`c₁ / log y ≤ ∏_{p < ⌈y⌉₊} (1 - p⁻¹) ≤ c₂ / log y`. -/
+/-- *Two-sided $`1 / \log y` comparison for the strict partial Euler product.* There exist
+positive constants $`c_1, c_2` such that for all $`y \ge 2`,
+$`c_1 / \log y \le \prod_{p < \lceil y\rceil_+} (1 - p^{-1}) \le c_2 / \log y`. -/
 theorem exists_pos_prod_primesBelow_ceil_one_sub_inv_bounds :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ y : ℝ, 2 ≤ y →
       c₁ / Real.log y ≤ ∏ p ∈ Nat.primesBelow ⌈y⌉₊, (1 - (p : ℝ)⁻¹) ∧

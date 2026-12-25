@@ -10,36 +10,41 @@ public import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
 public import TauCeti.NumberTheory.LocalField.RootsOfUnity.Unramified
 public import TauCeti.NumberTheory.LocalField.Unramified.Criterion
 import Mathlib.Algebra.Polynomial.SpecificDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unramified quadratic extension `ℚ₂(ζ₃)`
+# The unramified quadratic extension $`\mathbb{Q}_2(\zeta_3)`
 
-The polynomial `X² + X + 1` is irreducible over `ℚ₂`: a root would make `-3` a square, although
-`-3` is not a square modulo `8`. Its root field is the cyclotomic extension `ℚ₂(ζ₃)`, equipped
-here with the canonical nonarchimedean local-field structure extending that of `ℚ₂`.
+The polynomial $`X^2 + X + 1` is irreducible over $`\mathbb{Q}_2`: a root would make $`-3` a square,
+although $`-3` is not a square modulo $`8`. Its root field is the cyclotomic extension
+$`\mathbb{Q}_2(\zeta_3)`, equipped here with the canonical nonarchimedean local-field structure
+extending that of $`\mathbb{Q}_2`.
 
-The extension is unramified. Its distinguished root `ζ₃` is integral, and the derivative
-`2ζ₃ + 1` has square `-3`, a unit in `ℤ₂`. Thus the simple-root criterion applies. In particular,
-the extension has exactly two `2`-power roots of unity, and its arithmetic Frobenius has order two,
-so its Galois group is nontrivial.
+The extension is unramified. Its distinguished root $`\zeta_3` is integral, and the derivative
+$`2\zeta_3 + 1` has square $`-3`, a unit in $`\mathbb{Z}_2`. Thus the simple-root criterion applies.
+In particular, the extension has exactly two $`2`-power roots of unity, and its arithmetic Frobenius
+has order two, so its Galois group is nontrivial.
 
 ## Main definitions
 
-* `TauCeti.unramifiedQuadraticPoly`: the polynomial `X² + X + 1` over `ℚ₂`.
-* `TauCeti.UnramifiedQuadratic`: its root field `ℚ₂(ζ₃)`.
-* `TauCeti.UnramifiedQuadratic.zetaThree`: the distinguished primitive cube root.
+* {forward}`TauCeti.unramifiedQuadraticPoly`: the polynomial $`X^2 + X + 1` over $`\mathbb{Q}_2`.
+* {forward}`TauCeti.UnramifiedQuadratic`: its root field $`\mathbb{Q}_2(\zeta_3)`.
+* {forward}`TauCeti.UnramifiedQuadratic.zetaThree`: the distinguished primitive cube root.
 
 ## Main results
 
-* `TauCeti.unramifiedQuadraticPoly_irreducible`: `X² + X + 1` is irreducible over `ℚ₂`.
-* `TauCeti.UnramifiedQuadratic.finrank_eq_two`: the root field has degree two.
-* The instance `TauCeti.IsUnramified ℚ_[2] TauCeti.UnramifiedQuadratic`.
-* `TauCeti.localRootOfUnityOrder_two_unramifiedQuadratic`: `q(ℚ₂(ζ₃)) = 2`.
-* `TauCeti.nontrivial_algEquiv_unramifiedQuadratic`: the Galois group is nontrivial.
+* {forward}`TauCeti.unramifiedQuadraticPoly_irreducible`: $`X^2 + X + 1` is irreducible over
+  $`\mathbb{Q}_2`.
+* {forward}`TauCeti.UnramifiedQuadratic.finrank_eq_two`: the root field has degree two.
+* The instance {lean}`TauCeti.IsUnramified ℚ_[2] TauCeti.UnramifiedQuadratic`.
+* {forward}`TauCeti.localRootOfUnityOrder_two_unramifiedQuadratic`: $`q(\mathbb{Q}_2(\zeta_3)) = 2`.
+* {forward}`TauCeti.nontrivial_algEquiv_unramifiedQuadratic`: the Galois group is nontrivial.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
 -/
 
 public section
@@ -49,11 +54,11 @@ open Polynomial ValuativeRel
 
 namespace TauCeti
 
-/-- The third cyclotomic polynomial `X² + X + 1` over `ℚ₂`. -/
+/-- The third cyclotomic polynomial $`X^2 + X + 1` over $`\mathbb{Q}_2`. -/
 noncomputable abbrev unramifiedQuadraticPoly : ℚ_[2][X] := X ^ 2 + X + 1
 
-/-- The third cyclotomic polynomial is irreducible over `ℚ₂`, since its discriminant `-3` is not
-a square modulo `8`. -/
+/-- The third cyclotomic polynomial is irreducible over $`\mathbb{Q}_2`, since its discriminant
+$`-3` is not a square modulo $`8`. -/
 theorem unramifiedQuadraticPoly_irreducible : Irreducible unramifiedQuadraticPoly := by
   have hns : ¬ IsSquare (-3 : ℚ_[2]) :=
     Padic.not_isSquare_intCast_of_not_isSquare_zmod (p := 2) (a := -3) (k := 3)
@@ -75,8 +80,8 @@ theorem unramifiedQuadraticPoly_irreducible : Irreducible unramifiedQuadraticPol
 instance : Fact (Irreducible unramifiedQuadraticPoly) :=
   ⟨unramifiedQuadraticPoly_irreducible⟩
 
-/-- The unramified quadratic extension `ℚ₂(ζ₃)`, presented as the root field of
-`X² + X + 1`. -/
+/-- The unramified quadratic extension $`\mathbb{Q}_2(\zeta_3)`, presented as the root field of
+$`X^2 + X + 1`. -/
 abbrev UnramifiedQuadratic : Type := AdjoinRoot unramifiedQuadraticPoly
 
 namespace UnramifiedQuadratic
@@ -87,7 +92,7 @@ instance : Field UnramifiedQuadratic :=
 instance : Algebra ℚ_[2] UnramifiedQuadratic :=
   inferInstanceAs (Algebra ℚ_[2] (AdjoinRoot unramifiedQuadraticPoly))
 
-/-- The power basis `1, ζ₃` of `ℚ₂(ζ₃)` over `ℚ₂`. -/
+/-- The power basis $`1, \zeta_3` of $`\mathbb{Q}_2(\zeta_3)` over $`\mathbb{Q}_2`. -/
 private def powerBasis : PowerBasis ℚ_[2] UnramifiedQuadratic :=
   AdjoinRoot.powerBasis (Fact.out : Irreducible unramifiedQuadraticPoly).ne_zero
 
@@ -108,15 +113,15 @@ instance : ValuativeExtension ℚ_[2] UnramifiedQuadratic :=
 instance : IsNonarchimedeanLocalField UnramifiedQuadratic :=
   finiteExtension_isNonarchimedeanLocalField ℚ_[2] UnramifiedQuadratic
 
-/-- The distinguished primitive cube root in `ℚ₂(ζ₃)`. -/
+/-- The distinguished primitive cube root in $`\mathbb{Q}_2(\zeta_3)`. -/
 def zetaThree : UnramifiedQuadratic := AdjoinRoot.root unramifiedQuadraticPoly
 
-/-- The defining equation `ζ₃² + ζ₃ + 1 = 0`. -/
+/-- The defining equation $`\zeta_3^2 + \zeta_3 + 1 = 0`. -/
 theorem zetaThree_sq_add_zetaThree_add_one : zetaThree ^ 2 + zetaThree + 1 = 0 := by
   have h := AdjoinRoot.eval₂_root unramifiedQuadraticPoly
   simpa [unramifiedQuadraticPoly, zetaThree] using h
 
-/-- The distinguished root `ζ₃` is a primitive cube root of unity. -/
+/-- The distinguished root $`\zeta_3` is a primitive cube root of unity. -/
 theorem isPrimitiveRoot_zetaThree : IsPrimitiveRoot zetaThree 3 := by
   rw [IsPrimitiveRoot.iff_orderOf]
   apply orderOf_eq_prime
@@ -129,11 +134,11 @@ theorem isPrimitiveRoot_zetaThree : IsPrimitiveRoot zetaThree 3 := by
     rw [h] at hrel
     norm_num at hrel
 
-/-- The distinguished root generates `ℚ₂(ζ₃)` over `ℚ₂`. -/
+/-- The distinguished root generates $`\mathbb{Q}_2(\zeta_3)` over $`\mathbb{Q}_2`. -/
 theorem adjoin_zetaThree_eq_top : IntermediateField.adjoin ℚ_[2] {zetaThree} = ⊤ :=
   IntermediateField.adjoin_root_eq_top _
 
-/-- The extension `ℚ₂(ζ₃)/ℚ₂` has degree two. -/
+/-- The extension $`\mathbb{Q}_2(\zeta_3)/\mathbb{Q}_2` has degree two. -/
 theorem finrank_eq_two : Module.finrank ℚ_[2] UnramifiedQuadratic = 2 := by
   rw [powerBasis.finrank, powerBasis, AdjoinRoot.powerBasis_dim]
   dsimp only [unramifiedQuadraticPoly]
@@ -141,8 +146,9 @@ theorem finrank_eq_two : Module.finrank ℚ_[2] UnramifiedQuadratic = 2 := by
 
 instance : Algebra.IsQuadraticExtension ℚ_[2] UnramifiedQuadratic := ⟨finrank_eq_two⟩
 
-/-- The extension `ℚ₂(ζ₃)/ℚ₂` is unramified. The integral generator `ζ₃` is a simple root of
-`X² + X + 1`, since the square of the derivative `2ζ₃ + 1` is the unit `-3`. -/
+/-- The extension $`\mathbb{Q}_2(\zeta_3)/\mathbb{Q}_2` is unramified. The integral generator
+$`\zeta_3` is a simple root of $`X^2 + X + 1`, since the square of the derivative $`2\zeta_3 + 1` is
+the unit $`-3`. -/
 instance : IsUnramified ℚ_[2] UnramifiedQuadratic := by
   have hint : IsIntegral 𝒪[ℚ_[2]] zetaThree :=
     ⟨X ^ 2 + X + 1, by monicity!, by simp [zetaThree_sq_add_zetaThree_add_one]⟩
@@ -177,13 +183,14 @@ instance : IsUnramified ℚ_[2] UnramifiedQuadratic := by
 
 end UnramifiedQuadratic
 
-/-- The `2`-power roots of unity in `ℚ₂(ζ₃)` have order two. -/
+/-- The $`2`-power roots of unity in $`\mathbb{Q}_2(\zeta_3)` have order two. -/
 theorem localRootOfUnityOrder_two_unramifiedQuadratic :
     localRootOfUnityOrder 2 UnramifiedQuadratic
       (finite_pPowerRootsOfUnity (by norm_num)) = 2 :=
   localRootOfUnityOrder_two_of_isUnramified UnramifiedQuadratic (by norm_num)
 
-/-- The automorphism group of the unramified quadratic extension `ℚ₂(ζ₃)/ℚ₂` is nontrivial. -/
+/-- The automorphism group of the unramified quadratic extension
+$`\mathbb{Q}_2(\zeta_3)/\mathbb{Q}_2` is nontrivial. -/
 theorem nontrivial_algEquiv_unramifiedQuadratic :
     Nontrivial (UnramifiedQuadratic ≃ₐ[ℚ_[2]] UnramifiedQuadratic) := by
   let _ : IsGalois ℚ_[2] UnramifiedQuadratic := inferInstance

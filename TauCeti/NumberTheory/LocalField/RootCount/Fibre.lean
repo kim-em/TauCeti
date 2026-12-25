@@ -12,23 +12,25 @@ import TauCeti.NumberTheory.LocalField.Monogenic
 import TauCeti.NumberTheory.LocalField.Henselian
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 
+set_option doc.verso true
+
 /-!
 # Roots in small balls at a uniformizer
 
-Let `ξ` be a uniformizer of a totally ramified separable extension `L/K` of degree `n`, and let
-`d` be its discriminant exponent. For a monic polynomial `g` of degree `n` over `𝒪[K]`, and
-`d < r`, the ball `v_L(y - ξ) ≥ r` contains a root of `g` if and only if
-`v_L(g(ξ)) ≥ r + d`, and then contains exactly one root.
+Let $`\xi` be a uniformizer of a totally ramified separable extension $`L/K` of degree $`n`, and let
+$`d` be its discriminant exponent. For a monic polynomial $`g` of degree $`n` over
+$`\mathcal{O}[K]`, and $`d < r`, the ball $`v_L(y - \xi) \ge r` contains a root of $`g` if and only
+if $`v_L(g(\xi)) \ge r + d`, and then contains exactly one root.
 
 This is the local fibre count used to integrate the number of roots of Eisenstein polynomials.
-No coefficient-closeness hypothesis on `g` is needed: orthogonality of the powers of `ξ` forces
-the derivative order to equal `d` whenever either condition holds. The radius order need not
+No coefficient-closeness hypothesis on $`g` is needed: orthogonality of the powers of $`\xi` forces
+the derivative order to equal $`d` whenever either condition holds. The radius order need not
 be divisible by the ramification index.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Lemma 1.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Lemma 1.
 -/
 
 public section
@@ -152,7 +154,7 @@ private theorem le_addVal_aeval_of_isRoot (h : IsTotallyRamified K L)
       simpa only [derivative_map, eval_map_algebraMap] using hd.ge) hdr
       (by simpa only [IsRoot, eval_map_algebraMap] using hz) hball
 
-/-- **The local fibre count.** A monic polynomial of degree `[L : K]` has exactly one root
+/-- *The local fibre count.* A monic polynomial of degree $`[L : K]` has exactly one root
 in a sufficiently small uniformizer ball precisely when its value at the center has the extra
 order given by the discriminant exponent. -/
 theorem IsTotallyRamified.existsUnique_isRoot_le_addVal_iff (h : IsTotallyRamified K L)
@@ -174,7 +176,7 @@ theorem IsTotallyRamified.existsUnique_isRoot_le_addVal_iff (h : IsTotallyRamifi
     simpa only [IsRoot, eval_map_algebraMap] using hroot
 
 /-- The existence form of the local fibre criterion. Whenever a root exists in this ball,
-it is unique by `IsTotallyRamified.existsUnique_isRoot_le_addVal_iff`. -/
+it is unique by {name}`IsTotallyRamified.existsUnique_isRoot_le_addVal_iff`. -/
 theorem IsTotallyRamified.exists_isRoot_le_addVal_iff (h : IsTotallyRamified K L)
     {ξ : 𝒪[L]} (hξ : Irreducible ξ) {g : 𝒪[K][X]} (hg : g.Monic)
     (hdeg : g.natDegree = ramificationIndex K L) {r : ℕ}

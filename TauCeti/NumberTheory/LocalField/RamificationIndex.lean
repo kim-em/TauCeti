@@ -15,103 +15,120 @@ import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 import TauCeti.RingTheory.Valuation.Orthogonality
 import Mathlib.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification index of an extension of local fields
 
-Let `L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
-sense of `ValuativeExtension K L`. Restricting the normalized valuation `v_L` of `L` along the
-algebra map gives a homomorphism `Kˣ →* Multiplicative ℤ`, and this file defines
+Let $`L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
+sense of {name}`ValuativeExtension` for $`K` and $`L`. Restricting the normalized valuation $`v_L`
+of $`L` along the algebra map gives a homomorphism (of monoids) from $`K^\times` to
+{lean}`Multiplicative ℤ`, and this file defines the natural number
 
-`TauCeti.ramificationIndex K L : ℕ`
+{forward}`TauCeti.ramificationIndex` (with $`K` and $`L` as explicit arguments)
 
-as the index of its image in the normalized value group `Multiplicative ℤ` of `L`. No
+as the index of its image in the normalized value group {lean}`Multiplicative ℤ` of $`L`. No
 uniformizer is chosen in the definition. The characteristic property is
-`TauCeti.normalizedValuation_algebraMap`: `v_L(x) = e · v_K(x)` for every `x : Kˣ`, written
-multiplicatively as `normalizedValuation L x = normalizedValuation K x ^ e`. In particular the
-image in `L` of **every** uniformizer of `K` has normalized valuation `e`, so later statements
-never have to fix one.
+{forward}`TauCeti.normalizedValuation_algebraMap`: $`v_L(x) = e \cdot v_K(x)` for every $`x : K^x`,
+written multiplicatively as
+$`\operatorname{normalizedValuation}(L, x) = \operatorname{normalizedValuation}(K, x)^e`. In
+particular the image in $`L` of *every* uniformizer of $`K` has normalized valuation $`e`, so later
+statements never have to fix one.
 
-The ramification index is the valuation-theoretic half of the pair `(e, f)` attached to a finite
+The ramification index is the valuation-theoretic half of the pair $`(e, f)` attached to a finite
 extension of local fields; together with the residue degree it enters the fundamental identity
-`e · f = [L : K]`, and it is the factor by which the algebra map scales the depth of the unit
+$`e \cdot f = [L : K]`, and it is the factor by which the algebra map scales the depth of the unit
 filtration.
 
 ## Main definitions
 
-* `TauCeti.ramificationIndex`: the ramification index `e(L/K)` of an extension of
+* {forward}`TauCeti.ramificationIndex`: the ramification index $`e(L/K)` of an extension of
   nonarchimedean local fields.
-* `TauCeti.IsTamelyRamified`, `TauCeti.IsWildlyRamified`: the residue characteristic does not
-  divide, respectively divides, the ramification index.
-* `TauCeti.IsTotallyRamified`: the ramification index equals the degree, `e(L/K) = [L : K]`.
-* `TauCeti.tameRamificationIndex`: the prime-to-`p` factor `ε` in `e = ε * p ^ w`, where `p`
-  is the residue characteristic and `p ∤ ε`.
-* `TauCeti.wildRamificationExponent`: the `p`-adic exponent `w` in this factorization, not the
-  different exponent or Serre's wild exponent. In towers, tame indices multiply and wild
+* {forward}`TauCeti.IsTamelyRamified`, {forward}`TauCeti.IsWildlyRamified`: the residue
+  characteristic does not divide, respectively divides, the ramification index.
+* {forward}`TauCeti.IsTotallyRamified`: the ramification index equals the degree,
+  $`e(L/K) = [L : K]`.
+* {forward}`TauCeti.tameRamificationIndex`: the prime-to-$`p` factor $`\varepsilon` in
+  $`e = \varepsilon \cdot p^w`, where $`p` is the residue characteristic and $`p \nmid \varepsilon`.
+* {forward}`TauCeti.wildRamificationExponent`: the $`p`-adic exponent $`w` in this factorization,
+  not the different exponent or Serre's wild exponent. In towers, tame indices multiply and wild
   ramification exponents add.
 
 ## Main results
 
-* `TauCeti.normalizedValuation_algebraMap` and `TauCeti.toAdd_normalizedValuation_algebraMap`:
-  the characteristic property `v_L(x) = e · v_K(x)` on `Kˣ`, multiplicatively and additively.
-* `TauCeti.natCastValuation_eq_ramificationIndex_mul`: the same identity for the valuation of a
-  natural-number cast.
-* `TauCeti.normalizedValuationWithZero_algebraMap`: the same identity on all of `K`.
-* `TauCeti.addVal_algebraMap`: the corresponding scaling formula on the integer rings.
-* `TauCeti.dvd_ramificationIndex_of_normalizedValuation_pow_eq`: if `α` has valuation `a / q` in
-  lowest terms for the valuation of `L` extending `v_K`, then `q ∣ e(L/K)`.
-* `TauCeti.addVal_sum_algebraMap_mul_pow_of_irreducible`: the first `e(L/K)` powers of a
-  uniformizer of `L` are orthogonal, so an `𝒪[K]`-linear combination of them has the least
-  term valuation.
-* `TauCeti.le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible` and
-  `TauCeti.ramificationIndex_mul_le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible`: the
-  preimage of a valuation ball of `𝒪[L]` under the coefficient map `c ↦ ∑ c i ϖ ^ i` on
-  `Fin n → 𝒪[K]` is a box of powers of `𝓂[K]`, and a cube at radii divisible by `e(L/K)`.
-* `TauCeti.addVal_aeval_le_addVal_aeval_derivative_add_one`: for a polynomial over `𝒪[K]`
-  of degree less than `e(L/K)`, differentiation lowers its order at a uniformizer by at most one.
-* `TauCeti.ramificationIndex_eq_iff`: `e` is the only natural number with that property.
-* `TauCeti.ramificationIndex_pos`: the ramification index is positive.
-* `TauCeti.normalizedValuation_algebraMap_irreducible` and
-  `TauCeti.valuation_algebraMap_irreducible`: a uniformizer of `K` has normalized valuation `e`
-  in `L`, that is, its valuation is the `e`-th power of that of a uniformizer of `L`.
-* `TauCeti.map_maximalIdeal_eq_maximalIdeal_pow`: the maximal ideal of `𝒪[K]` generates
-  `𝓂[L] ^ e(L/K)`.
-* `TauCeti.ramificationIndex_eq_ramificationIdx`: the intrinsic ramification index agrees with
-  `Ideal.ramificationIdx` of `𝓂[L]` over `𝒪[K]`.
-* `TauCeti.ramificationIndex_tower`: multiplicativity `e(M/K) = e(L/K) · e(M/L)` in a tower.
-* `TauCeti.isTamelyRamified_tower_iff`: a tower is tame exactly when both steps are tame.
-* `TauCeti.isTamelyRamified_iff_natCast_ne_zero`: `L/K` is tamely ramified exactly when `e(L/K)`
-  is nonzero in the residue field of `K`.
-* `TauCeti.isTamelyRamified_iff_isUnit_natCast`: `L/K` is tamely ramified exactly when `e(L/K)`
-  is a unit in `𝒪[L]`.
-* `TauCeti.tameRamificationIndex_mul_pow_wildRamificationExponent`: `e = ε * p ^ w`.
-* `TauCeti.tameRamificationIndex_eq_and_wildRamificationExponent_eq_iff`: uniqueness of the
-  prime-to-`p` factor `ε` and the `p`-adic exponent `w`.
-* `TauCeti.wildRamificationExponent_eq_zero_iff` and
-  `TauCeti.tameRamificationIndex_eq_ramificationIndex_iff`: tameness is equivalent to `w = 0`
-  and to `ε = e`.
-* `TauCeti.wildRamificationExponent_tower` and `TauCeti.tameRamificationIndex_tower`: wild
-  ramification exponents add and tame indices multiply in a tower.
+* {forward}`TauCeti.normalizedValuation_algebraMap` and
+  {forward}`TauCeti.toAdd_normalizedValuation_algebraMap`: the characteristic property
+  $`v_L(x) = e \cdot v_K(x)` on $`K^x`, multiplicatively and additively.
+* {forward}`TauCeti.natCastValuation_eq_ramificationIndex_mul`: the same identity for the valuation
+  of a natural-number cast.
+* {forward}`TauCeti.normalizedValuationWithZero_algebraMap`: the same identity on all of $`K`.
+* {forward}`TauCeti.addVal_algebraMap`: the corresponding scaling formula on the integer rings.
+* {forward}`TauCeti.dvd_ramificationIndex_of_normalizedValuation_pow_eq`: if $`\alpha` has valuation
+  $`a / q` in lowest terms for the valuation of $`L` extending $`v_K`, then $`q \mid e(L/K)`.
+* {forward}`TauCeti.addVal_sum_algebraMap_mul_pow_of_irreducible`: the first $`e(L/K)` powers of a
+  uniformizer of $`L` are orthogonal, so an $`\mathcal{O}[K]`-linear combination of them has the
+  least term valuation.
+* {forward}`TauCeti.le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible` and
+  {forward}`TauCeti.ramificationIndex_mul_le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible`: the
+  preimage of a valuation ball of $`\mathcal{O}[L]` under the coefficient map
+  $`c \mapsto \sum_i c(i) \varpi^i` on $`\operatorname{Fin}(n) \to \mathcal{O}[K]` is a box of
+  powers of $`\mathcal{m}[K]`, and a cube at radii divisible by $`e(L/K)`.
+* {forward}`TauCeti.addVal_aeval_le_addVal_aeval_derivative_add_one`: for a polynomial over
+  $`\mathcal{O}[K]` of degree less than $`e(L/K)`, differentiation lowers its order at a uniformizer
+  by at most one.
+* {forward}`TauCeti.ramificationIndex_eq_iff`: $`e` is the only natural number with that property.
+* {forward}`TauCeti.ramificationIndex_pos`: the ramification index is positive.
+* {forward}`TauCeti.normalizedValuation_algebraMap_irreducible` and
+  {forward}`TauCeti.valuation_algebraMap_irreducible`: a uniformizer of $`K` has normalized
+  valuation $`e` in $`L`, that is, its valuation is the $`e`-th power of that of a uniformizer of
+  $`L`.
+* {forward}`TauCeti.map_maximalIdeal_eq_maximalIdeal_pow`: the maximal ideal of $`\mathcal{O}[K]`
+  generates $`\mathcal{m}[L]^e(L/K)`.
+* {forward}`TauCeti.ramificationIndex_eq_ramificationIdx`: the intrinsic ramification index agrees
+  with {name}`Ideal.ramificationIdx` of $`\mathcal{m}[L]` over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.ramificationIndex_tower`: multiplicativity $`e(M/K) = e(L/K) \cdot e(M/L)` in a
+  tower.
+* {forward}`TauCeti.isTamelyRamified_tower_iff`: a tower is tame exactly when both steps are tame.
+* {forward}`TauCeti.isTamelyRamified_iff_natCast_ne_zero`: $`L/K` is tamely ramified exactly when
+  $`e(L/K)` is nonzero in the residue field of $`K`.
+* {forward}`TauCeti.isTamelyRamified_iff_isUnit_natCast`: $`L/K` is tamely ramified exactly when
+  $`e(L/K)` is a unit in $`\mathcal{O}[L]`.
+* {forward}`TauCeti.tameRamificationIndex_mul_pow_wildRamificationExponent`:
+  $`e = \varepsilon \cdot p^w`.
+* {forward}`TauCeti.tameRamificationIndex_eq_and_wildRamificationExponent_eq_iff`: uniqueness of the
+  prime-to-$`p` factor $`\varepsilon` and the $`p`-adic exponent $`w`.
+* {forward}`TauCeti.wildRamificationExponent_eq_zero_iff` and
+  {forward}`TauCeti.tameRamificationIndex_eq_ramificationIndex_iff`: tameness is equivalent to
+  $`w = 0` and to $`\varepsilon = e`.
+* {forward}`TauCeti.wildRamificationExponent_tower` and
+  {forward}`TauCeti.tameRamificationIndex_tower`: wild ramification exponents add and tame indices
+  multiply in a tower.
 
 ## Implementation notes
 
-The definition only uses the algebra map and the two normalized valuations, so it does not carry
-the compatibility hypothesis `ValuativeExtension K L`. Apart from the unfolding lemma
-`ramificationIndex_def` and the reformulations of tame and wild ramification, every public theorem
-about it assumes compatibility, which makes the restricted valuation trivial on the units of
-`𝒪[K]` and hence a power of `v_K`. The multiplicativity theorem `ramificationIndex_tower` is the
-exception: it assumes compatibility only for the top step `M/L`, as it compares indices through
-the valuations of `L` and `M` and never uses a valuation of `K`. The tame tower results
-`isTamelyRamified_tower_iff`, `IsTamelyRamified.tower_bot`, `wildRamificationExponent_tower`,
-and `tameRamificationIndex_tower` still require the compatible bottom step `L/K` and its residue
-field. The tame index and wild ramification exponent also have unconditional defining formulas
-and factorization; positivity and their characterizations assume compatibility.
-Finiteness of `L/K` is used by no statement in this file.
+The definition only uses the algebra map and the two normalized valuations, so it does not carry the
+compatibility hypothesis {name}`ValuativeExtension` for $`K` and $`L`. Apart from the unfolding
+lemma {forward (full := TauCeti.ramificationIndex_def)}`ramificationIndex_def` and the
+reformulations of tame and wild ramification, every public theorem about it assumes compatibility,
+which makes the restricted valuation trivial on the units of $`\mathcal{O}[K]` and hence a power of
+$`v_K`. The multiplicativity theorem
+{forward (full := TauCeti.ramificationIndex_tower)}`ramificationIndex_tower` is the exception: it
+assumes compatibility only for the top step $`M/L`, as it compares indices through the valuations of
+$`L` and $`M` and never uses a valuation of $`K`. The tame tower results
+{forward (full := TauCeti.isTamelyRamified_tower_iff)}`isTamelyRamified_tower_iff`,
+{forward (full := TauCeti.IsTamelyRamified.tower_bot)}`IsTamelyRamified.tower_bot`,
+{forward (full := TauCeti.wildRamificationExponent_tower)}`wildRamificationExponent_tower`, and
+{forward (full := TauCeti.tameRamificationIndex_tower)}`tameRamificationIndex_tower` still require
+the compatible bottom step $`L/K` and its residue field. The tame index and wild ramification
+exponent also have unconditional defining formulas and factorization; positivity and their
+characterizations assume compatibility. Finiteness of $`L/K` is used by no statement in this file.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -128,22 +145,22 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L]
 
 variable (K L) in
-/-- The ramification index `e(L/K)` of an extension of nonarchimedean local fields: the index in
-`Multiplicative ℤ` of the image of `Kˣ` under the normalized valuation of `L`. For a compatible
-extension this image is the subgroup of multiples of `e`, and `e` is characterized by
-`normalizedValuation_algebraMap`. -/
+/-- The ramification index $`e(L/K)` of an extension of nonarchimedean local fields: the index in
+{lean}`Multiplicative ℤ` of the image of $`K^x` under the normalized valuation of {lean}`L`. For a
+compatible extension this image is the subgroup of multiples of $`e`, and $`e` is characterized by
+{forward}`normalizedValuation_algebraMap`. -/
 def ramificationIndex : ℕ :=
   ((normalizedValuation L).comp (Units.map (algebraMap K L : K →* L))).range.index
 
 omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- The defining formula of `ramificationIndex`: the index of the image of `Kˣ` in the normalized
-value group of `L`. -/
+/-- The defining formula of {name}`ramificationIndex`: the index of the image of $`K^x` in the
+normalized value group of {lean}`L`. -/
 theorem ramificationIndex_def :
     ramificationIndex K L =
       ((normalizedValuation L).comp (Units.map (algebraMap K L : K →* L))).range.index := (rfl)
 
-/-- If the normalized valuation of `L` restricted to `Kˣ` is the `m`-th power of that of `K`,
-with `m ≥ 0`, then the image has index `m`. -/
+/-- If the normalized valuation of {lean}`L` restricted to $`K^x` is the {lean}`m`-th power of that
+of {lean}`K`, with $`m \ge 0`, then the image has index {lean}`m`. -/
 private theorem natCast_ramificationIndex_eq {m : ℤ} (hm : 0 ≤ m)
     (h : (normalizedValuation L).comp (Units.map (algebraMap K L : K →* L)) =
         (zpowGroupHom m).comp (normalizedValuation K)) :
@@ -175,14 +192,14 @@ section Tame
 
 variable (K L)
 
-/-- An extension of nonarchimedean local fields is **tamely ramified** when the residue
+/-- An extension of nonarchimedean local fields is *tamely ramified* when the residue
 characteristic does not divide its ramification index. For a general valued field tameness also
 asks for a separable residue extension; that condition is automatic here, the residue fields of
 nonarchimedean local fields being finite. -/
 def IsTamelyRamified : Prop :=
   ¬ ringChar 𝓀[K] ∣ ramificationIndex K L
 
-/-- An extension of nonarchimedean local fields is **wildly ramified** when the residue
+/-- An extension of nonarchimedean local fields is *wildly ramified* when the residue
 characteristic divides its ramification index. -/
 def IsWildlyRamified : Prop :=
   ringChar 𝓀[K] ∣ ramificationIndex K L
@@ -204,7 +221,7 @@ theorem not_isTamelyRamified_iff : ¬ IsTamelyRamified K L ↔ IsWildlyRamified 
 theorem not_isWildlyRamified_iff : ¬ IsWildlyRamified K L ↔ IsTamelyRamified K L := Iff.rfl
 
 /-- An extension is tamely ramified exactly when its ramification index is nonzero in the
-residue field of `K`. -/
+residue field of {lean}`K`. -/
 theorem isTamelyRamified_iff_natCast_ne_zero :
     IsTamelyRamified K L ↔ (ramificationIndex K L : 𝓀[K]) ≠ 0 :=
   (ringChar.spec 𝓀[K] _).not.symm
@@ -226,7 +243,7 @@ variable (K L : Type*) [Field K]
   [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L]
 
-/-- Total ramification unfolds to its defining equality `e(L/K) = [L : K]`. -/
+/-- Total ramification unfolds to its defining equality $`e(L/K) = [L : K]`. -/
 theorem isTotallyRamified_iff_ramificationIndex_eq_finrank :
     IsTotallyRamified K L ↔ ramificationIndex K L = Module.finrank K L := Iff.rfl
 
@@ -240,9 +257,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 variable [ValuativeExtension K L]
 
-/-- The normalized valuation of `L` vanishes on the image of `x : Kˣ` exactly when the normalized
-valuation of `K` vanishes on `x`: the algebra map of a compatible extension carries the units of
-`𝒪[K]`, and only those, to units of `𝒪[L]`. -/
+/-- The normalized valuation of {lean}`L` vanishes on the image of $`x : K^x` exactly when the
+normalized valuation of {lean}`K` vanishes on {lean}`x`: the algebra map of a compatible extension
+carries the units of $`\mathcal{O}[K]`, and only those, to units of $`\mathcal{O}[L]`. -/
 theorem normalizedValuation_algebraMap_eq_one_iff (x : Kˣ) :
     normalizedValuation L (Units.map (algebraMap K L : K →* L) x) = 1 ↔
       normalizedValuation K x = 1 := by
@@ -251,8 +268,8 @@ theorem normalizedValuation_algebraMap_eq_one_iff (x : Kˣ) :
     ← map_one (ValuativeExtension.mapValueGroupWithZero K L)]
   exact ValuativeExtension.mapValueGroupWithZero_strictMono.injective.eq_iff
 
-/-- The normalized valuation of `L` restricted to `Kˣ` is a positive power of that of `K`. The
-exponent is the value in `L` of a chosen uniformizer of `K`. -/
+/-- The normalized valuation of {lean}`L` restricted to $`K^x` is a positive power of that of
+{lean}`K`. The exponent is the value in {lean}`L` of a chosen uniformizer of {lean}`K`. -/
 private theorem exists_normalizedValuation_algebraMap_eq_zpow :
     ∃ m : ℤ, 0 < m ∧ (normalizedValuation L).comp (Units.map (algebraMap K L : K →* L)) =
       (zpowGroupHom m).comp (normalizedValuation K) := by
@@ -293,9 +310,9 @@ theorem ramificationIndex_pos : 0 < ramificationIndex K L := by
   have := natCast_ramificationIndex_eq hm.le h
   omega
 
-/-- **The characteristic property of the ramification index**: the normalized valuation of `L`
-restricted to `Kˣ` is the `e`-th power of the normalized valuation of `K`, that is
-`v_L(x) = e · v_K(x)`. -/
+/-- *The characteristic property of the ramification index*: the normalized valuation of {lean}`L`
+restricted to $`K^x` is the $`e`-th power of the normalized valuation of {lean}`K`, that is
+$`v_L(x) = e \cdot v_K(x)`. -/
 @[simp]
 theorem normalizedValuation_algebraMap (x : Kˣ) :
     normalizedValuation L (Units.map (algebraMap K L : K →* L) x) =
@@ -306,16 +323,16 @@ theorem normalizedValuation_algebraMap (x : Kˣ) :
   exact DFunLike.congr_fun h x
 
 /-- The characteristic property of the ramification index in additive form:
-`v_L(x) = e · v_K(x)` for `x : Kˣ`. -/
+$`v_L(x) = e \cdot v_K(x)` for $`x : K^x`. -/
 theorem toAdd_normalizedValuation_algebraMap (x : Kˣ) :
     (normalizedValuation L (Units.map (algebraMap K L : K →* L) x)).toAdd =
       ramificationIndex K L * (normalizedValuation K x).toAdd := by
   rw [normalizedValuation_algebraMap, toAdd_pow, nsmul_eq_mul]
 
-/-- **Denominators of base-normalised valuations divide the ramification index.** Suppose that
-`α ^ q` has the same normalized valuation in `L` as an element `x` of `K` whose normalized
-valuation is prime to `q`; that is, `α` has valuation `v_K(x) / q`, in lowest terms, for the
-valuation of `L` extending `v_K`. Then `q ∣ e(L/K)`. -/
+/-- *Denominators of base-normalised valuations divide the ramification index.* Suppose that
+$`\alpha^q` has the same normalized valuation in {lean}`L` as an element {lean}`x` of {lean}`K`
+whose normalized valuation is prime to {lean}`q`; that is, {lean}`α` has valuation $`v_K(x) / q`, in
+lowest terms, for the valuation of {lean}`L` extending $`v_K`. Then $`q \mid e(L/K)`. -/
 theorem dvd_ramificationIndex_of_normalizedValuation_pow_eq {α : Lˣ} {x : Kˣ} {q : ℕ}
     (hcop : (normalizedValuation K x).toAdd.natAbs.Coprime q)
     (h : normalizedValuation L α ^ q =
@@ -329,7 +346,8 @@ theorem dvd_ramificationIndex_of_normalizedValuation_pow_eq {α : Lˣ} {x : Kˣ}
   exact Int.natCast_dvd_natCast.mp (hcop'.dvd_of_dvd_mul_right ⟨_, h'.symm⟩)
 
 /-- The characteristic property of the ramification index on natural numbers: the normalized
-valuation of a natural number in `L` is `e(L/K)` times its normalized valuation in `K`. -/
+valuation of a natural number in {lean}`L` is $`e(L/K)` times its normalized valuation in {lean}`K`.
+-/
 theorem natCastValuation_eq_ramificationIndex_mul (n : ℕ) (hn : (n : K) ≠ 0) :
     natCastValuation L n (by simpa using (map_ne_zero (algebraMap K L)).mpr hn) =
       ramificationIndex K L * natCastValuation K n hn := by
@@ -343,7 +361,7 @@ theorem natCastValuation_eq_ramificationIndex_mul (n : ℕ) (hn : (n : K) ≠ 0)
   exact_mod_cast h
 
 /-- The characteristic property of the ramification index for the zero-preserving normalized
-valuations, on all of `K`. -/
+valuations, on all of {lean}`K`. -/
 @[simp]
 theorem normalizedValuationWithZero_algebraMap (x : K) :
     normalizedValuationWithZero L (algebraMap K L x) =
@@ -357,8 +375,8 @@ theorem normalizedValuationWithZero_algebraMap (x : K) :
     simp only [Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0] at hL hK h
     rw [hL, hK, h, WithZero.coe_pow]
 
-/-- The ramification index is the only natural number `n` with `v_L(x) = n · v_K(x)` for all
-`x : Kˣ`. -/
+/-- The ramification index is the only natural number {lean}`n` with $`v_L(x) = n \cdot v_K(x)` for
+all $`x : K^x`. -/
 theorem ramificationIndex_eq_iff {n : ℕ} :
     ramificationIndex K L = n ↔ ∀ x : Kˣ,
       normalizedValuation L (Units.map (algebraMap K L : K →* L) x) =
@@ -371,7 +389,7 @@ theorem ramificationIndex_eq_iff {n : ℕ} :
   have := congrArg Multiplicative.toAdd this
   simpa using this
 
-/-- The image in `L` of any uniformizer of `K` has normalized valuation `e(L/K)`. -/
+/-- The image in {lean}`L` of any uniformizer of {lean}`K` has normalized valuation $`e(L/K)`. -/
 theorem normalizedValuation_algebraMap_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     normalizedValuation L (Units.map (algebraMap K L : K →* L)
       (Units.mk0 (π : K) (fun h ↦ hπ.ne_zero (Subtype.ext h)))) =
@@ -380,8 +398,8 @@ theorem normalizedValuation_algebraMap_irreducible {π : 𝒪[K]} (hπ : Irreduc
   apply Multiplicative.toAdd.injective
   simp
 
-/-- The valuation in `L` of a uniformizer `π_K` of `K` is the `e(L/K)`-th power of the valuation
-of a uniformizer `π_L` of `L`. -/
+/-- The valuation in {lean}`L` of a uniformizer $`\pi_K` of {lean}`K` is the $`e(L/K)`-th power of
+the valuation of a uniformizer $`\pi_L` of {lean}`L`. -/
 theorem valuation_algebraMap_irreducible {πK : 𝒪[K]} (hπK : Irreducible πK) {πL : 𝒪[L]}
     (hπL : Irreducible πL) :
     valuation L (algebraMap K L πK) = valuation L (πL : L) ^ ramificationIndex K L := by
@@ -399,8 +417,9 @@ theorem valuation_algebraMap_irreducible {πK : 𝒪[K]} (hπK : Irreducible πK
   simp
 
 variable (K L) in
-/-- The maximal ideal of `𝒪[K]` generates the `e(L/K)`-th power of the maximal ideal of `𝒪[L]`.
-This is the ideal-theoretic form of the characteristic property of the ramification index. -/
+/-- The maximal ideal of $`\mathcal{O}[K]` generates the $`e(L/K)`-th power of the maximal ideal of
+$`\mathcal{O}[L]`. This is the ideal-theoretic form of the characteristic property of the
+ramification index. -/
 theorem map_maximalIdeal_eq_maximalIdeal_pow :
     𝓂[K].map (algebraMap 𝒪[K] 𝒪[L]) = 𝓂[L] ^ ramificationIndex K L := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
@@ -418,8 +437,8 @@ theorem map_maximalIdeal_eq_maximalIdeal_pow :
   exact hass
 
 variable (K L) in
-/-- **The intrinsic ramification index is the ideal-theoretic one**: the index of the image of the
-normalized value group is the ramification index of `𝓂[L]` over `𝒪[K]`. -/
+/-- *The intrinsic ramification index is the ideal-theoretic one*: the index of the image of the
+normalized value group is the ramification index of $`\mathcal{m}[L]` over $`\mathcal{O}[K]`. -/
 theorem ramificationIndex_eq_ramificationIdx :
     ramificationIndex K L = 𝓂[L].ramificationIdx 𝒪[K] :=
   (IsDiscreteValuationRing.ramificationIdx_eq_of_map_maximalIdeal_eq_pow
@@ -433,10 +452,10 @@ theorem addVal_algebraMap (a : 𝒪[K]) :
       ramificationIndex K L • IsDiscreteValuationRing.addVal 𝒪[K] a := by
   rw [ramificationIndex_eq_ramificationIdx, IsDiscreteValuationRing.addVal_algebraMap]
 
-/-- **Orthogonality of the powers of a uniformizer.** For a uniformizer `ϖ` of `L` and
-coefficients `c i ∈ 𝒪[K]` indexed by `i < n ≤ e(L/K)`, the terms `c i * ϖ ^ i` have additive
-valuations `e(L/K) v_K(c i) + i` in distinct classes modulo `e(L/K)`, so the additive valuation
-of their sum is the least term valuation. -/
+/-- *Orthogonality of the powers of a uniformizer.* For a uniformizer {lean}`ϖ` of {lean}`L` and
+coefficients $`c i \in \mathcal{O}[K]` indexed by $`i < n \le e(L/K)`, the terms
+$`c(i) \cdot \varpi^i` have additive valuations $`e(L/K) v_K(c i) + i` in distinct classes modulo
+$`e(L/K)`, so the additive valuation of their sum is the least term valuation. -/
 theorem addVal_sum_algebraMap_mul_pow_of_irreducible {ϖ : 𝒪[L]} (hϖ : Irreducible ϖ) {n : ℕ}
     (hn : n ≤ ramificationIndex K L) (c : Fin n → 𝒪[K]) :
     IsDiscreteValuationRing.addVal 𝒪[L]
@@ -480,9 +499,10 @@ theorem addVal_sum_algebraMap_mul_pow_of_irreducible {ϖ : 𝒪[L]} (hϖ : Irred
   rw [AddValuation.map_sum_eq_inf_of_ne _ _ _ hdistinct, Finset.inf_univ_eq_iInf]
   exact iInf_congr hterm
 
-/-- **Valuation balls in uniformizer coordinates.** For a uniformizer `ϖ` of `L` and `n ≤ e(L/K)`,
-the coefficient vectors `c : Fin n → 𝒪[K]` with `r ≤ v_L(∑ c i ϖ ^ i)` form the box whose `i`-th
-factor is the `ceil((r - i) / e(L/K))`-th power of the maximal ideal of `𝒪[K]`. -/
+/-- *Valuation balls in uniformizer coordinates.* For a uniformizer {lean}`ϖ` of {lean}`L` and
+$`n \le e(L/K)`, the coefficient vectors {lean}`c : Fin n → 𝒪[K]` with
+$`r \le v_L(\sum_i c(i) \varpi^i)` form the box whose $`i`-th factor is the
+$`\operatorname{ceil}((r - i) / e(L/K))`-th power of the maximal ideal of $`\mathcal{O}[K]`. -/
 theorem le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible {ϖ : 𝒪[L]} (hϖ : Irreducible ϖ)
     {n : ℕ} (hn : n ≤ ramificationIndex K L) (c : Fin n → 𝒪[K]) (r : ℕ) :
     (r : ℕ∞) ≤ IsDiscreteValuationRing.addVal 𝒪[L]
@@ -493,9 +513,9 @@ theorem le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible {ϖ : 𝒪[L]} (hϖ 
   rw [IsDiscreteValuationRing.mem_maximalIdeal_pow_iff_le_addVal]
   exact ENat.natCast_le_nsmul_add_iff_ceilDiv_le ramificationIndex_pos _ _ _
 
-/-- **Valuation cubes in uniformizer coordinates.** At a radius `e(L/K) * ρ` divisible by the
-ramification index, the box of `le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible` is the cube
-in which every coefficient belongs to `𝓂[K] ^ ρ`. -/
+/-- *Valuation cubes in uniformizer coordinates.* At a radius $`e(L/K) \cdot \rho` divisible by the
+ramification index, the box of {name}`le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible` is the
+cube in which every coefficient belongs to $`\mathcal{m}[K]^{\rho}`. -/
 theorem ramificationIndex_mul_le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible {ϖ : 𝒪[L]}
     (hϖ : Irreducible ϖ) {n : ℕ} (hn : n ≤ ramificationIndex K L) (c : Fin n → 𝒪[K]) (ρ : ℕ) :
     ((ramificationIndex K L * ρ : ℕ) : ℕ∞) ≤ IsDiscreteValuationRing.addVal 𝒪[L]
@@ -506,11 +526,11 @@ theorem ramificationIndex_mul_le_addVal_sum_algebraMap_mul_pow_iff_of_irreducibl
   rw [Nat.ceilDiv_mul_sub_of_lt (i.isLt.trans_le hn)]
 
 open Polynomial _root_.IsDiscreteValuationRing in
-/-- For a polynomial with coefficients in `𝒪[K]` of degree less than `e(L/K)`, differentiation
-lowers the order of evaluation at a uniformizer of `L` by at most one. No separability or total
-ramification hypothesis is needed. This estimate controls derivatives when counting roots in
-small valuation balls; see Serre, *Une « formule de masse » pour les extensions totalement
-ramifiées de degré donné d'un corps local* (1978), Lemma 1. -/
+/-- For a polynomial with coefficients in $`\mathcal{O}[K]` of degree less than $`e(L/K)`,
+differentiation lowers the order of evaluation at a uniformizer of {lean}`L` by at most one. No
+separability or total ramification hypothesis is needed. This estimate controls derivatives when
+counting roots in small valuation balls; see Serre, *Une « formule de masse » pour les extensions
+totalement ramifiées de degré donné d'un corps local* (1978), Lemma 1. -/
 theorem addVal_aeval_le_addVal_aeval_derivative_add_one {ξ : 𝒪[L]} (hξ : Irreducible ξ)
     {P : 𝒪[K][X]} (hP : P.natDegree < ramificationIndex K L) :
     addVal 𝒪[L] (aeval ξ P) ≤ addVal 𝒪[L] (aeval ξ P.derivative) + 1 := by
@@ -541,8 +561,8 @@ theorem addVal_aeval_le_addVal_aeval_derivative_add_one {ξ : 𝒪[L]} (hξ : Ir
   rw [map_mul (algebraMap 𝒪[K] 𝒪[L]), mul_right_comm]
   exact addVal_le_iff_dvd.2 (dvd_mul_right _ _)
 
-/-- The normalized valuation of `M` on the image of `Lˣ` is that of `L` composed with the
-ramification-index power map. -/
+/-- The normalized valuation of {lean}`M` on the image of $`L^x` is that of {lean}`L` composed with
+the ramification-index power map. -/
 theorem normalizedValuation_comp_unitsMap_algebraMap (L M : Type*) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Field M] [ValuativeRel M]
     [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Algebra L M] [ValuativeExtension L M] :
@@ -553,8 +573,8 @@ theorem normalizedValuation_comp_unitsMap_algebraMap (L M : Type*) [Field L] [Va
 
 omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [ValuativeExtension K L] in
-/-- **Multiplicativity of the ramification index in a tower** `M/L/K`:
-`e(M/K) = e(L/K) · e(M/L)`. Only the compatibility of the top step `M/L` is needed. -/
+/-- *Multiplicativity of the ramification index in a tower* $`M/L/K`:
+$`e(M/K) = e(L/K) \cdot e(M/L)`. Only the compatibility of the top step $`M/L` is needed. -/
 theorem ramificationIndex_tower (M : Type*) [Field M] [ValuativeRel M] [TopologicalSpace M]
     [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
     [ValuativeExtension L M] :
@@ -577,7 +597,7 @@ theorem ramificationIndex_tower (M : Type*) [Field M] [ValuativeRel M] [Topologi
   rw [← hLM, ← ramificationIndex_def]
 
 /-- A tower of nonarchimedean local fields is tamely ramified exactly when each of its two
-steps is tamely ramified. The residue characteristics of `K` and `L` agree, and their
+steps is tamely ramified. The residue characteristics of {lean}`K` and {lean}`L` agree, and their
 ramification indices multiply. -/
 theorem isTamelyRamified_tower_iff (M : Type*) [Field M] [ValuativeRel M]
     [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M]
@@ -597,7 +617,7 @@ theorem IsTamelyRamified.tower_bot {M : Type*} [Field M] [ValuativeRel M]
 
 variable (K L) in
 /-- An extension is tamely ramified exactly when its ramification index is a unit in the integer
-ring `𝒪[L]`, the form in which tameness enters Hensel-type arguments in `L`. -/
+ring $`\mathcal{O}[L]`, the form in which tameness enters Hensel-type arguments in {lean}`L`. -/
 theorem isTamelyRamified_iff_isUnit_natCast :
     IsTamelyRamified K L ↔ IsUnit (ramificationIndex K L : 𝒪[L]) := by
   rw [isTamelyRamified_iff_natCast_ne_zero, ← IsLocalRing.residue_ne_zero_iff_isUnit,
@@ -681,8 +701,8 @@ theorem not_ringChar_dvd_tameRamificationIndex : ¬ ringChar 𝓀[K] ∣ tameRam
   exact Nat.not_dvd_ordCompl (CharP.prime_ringChar 𝓀[K])
     (ramificationIndex_pos (K := K) (L := L)).ne'
 
-/-- The prime-to-`p` factor and the `p`-adic exponent are uniquely determined by
-`e = ε * p ^ w` with `p ∤ ε`. -/
+/-- The prime-to-$`p` factor and the $`p`-adic exponent are uniquely determined by
+$`e = \varepsilon \cdot p^w` with $`p \nmid \varepsilon`. -/
 theorem tameRamificationIndex_eq_and_wildRamificationExponent_eq_iff {ε w : ℕ} :
     tameRamificationIndex K L = ε ∧ wildRamificationExponent K L = w ↔
       ¬ ringChar 𝓀[K] ∣ ε ∧ ε * ringChar 𝓀[K] ^ w = ramificationIndex K L := by
@@ -700,7 +720,7 @@ theorem tameRamificationIndex_eq_and_wildRamificationExponent_eq_iff {ε w : ℕ
     exact (Nat.pow_right_injective (CharP.prime_ringChar 𝓀[K]).two_le)
       (Nat.eq_of_mul_eq_mul_left (ht ▸ tameRamificationIndex_pos K L) hpow)
 
-/-- A power of the residue characteristic divides `e` exactly up to the wild ramification
+/-- A power of the residue characteristic divides $`e` exactly up to the wild ramification
 exponent. -/
 @[simp]
 theorem ringChar_pow_dvd_ramificationIndex_iff {n : ℕ} :

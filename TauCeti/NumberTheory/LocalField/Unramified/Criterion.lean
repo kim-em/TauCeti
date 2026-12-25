@@ -10,35 +10,39 @@ public import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 public import TauCeti.NumberTheory.LocalField.Different.Basic
 import TauCeti.Algebra.CharP.LocalRing
 import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified extensions of local fields via generators
 
-An extension `L/K` of nonarchimedean local fields is unramified when `L = K(b)` for an integral
-element `b` which is a root of a polynomial `p` over `𝒪[K]` whose derivative `p'(b)` is a unit.
-Conversely every unramified extension is of this form: `𝒪[L]` is generated over `𝒪[K]` by one
-element at which its minimal polynomial has unit derivative. This is the criterion through which
-unramifiedness is transported along base change and composita.
+An extension $`L/K` of nonarchimedean local fields is unramified when $`L = K(b)` for an integral
+element $`b` which is a root of a polynomial $`p` over $`\mathcal{O}[K]` whose derivative $`p'(b)`
+is a unit. Conversely every unramified extension is of this form: $`\mathcal{O}[L]` is generated
+over $`\mathcal{O}[K]` by one element at which its minimal polynomial has unit derivative. This is
+the criterion through which unramifiedness is transported along base change and composita.
 
-The basic instance is a radical extension: if `L = K(β)` with `β^n = a ∈ Kˣ`, where `n` is prime
-to the residue characteristic and divides `v_K(a)`, then `L/K` is unramified. Dividing `β` by a
-power of a uniformizer of `K` turns it into a unit `y` with `y^n` a unit of `𝒪[K]`, and `X^n − y^n`
-has unit derivative `n y^{n−1}` at `y`.
+The basic instance is a radical extension: if $`L = K(\beta)` with $`\beta^n = a \in K^x`, where
+$`n` is prime to the residue characteristic and divides $`v_K(a)`, then $`L/K` is unramified.
+Dividing $`\beta` by a power of a uniformizer of $`K` turns it into a unit $`y` with $`y^n` a unit
+of $`\mathcal{O}[K]`, and $`X^n - y^n` has unit derivative $`n y^{n-1}` at $`y`.
 
 ## Main results
 
-* `TauCeti.isUnramified_of_adjoin_eq_top_of_isUnit_aeval_derivative`: `L = K(b)` is unramified
-  over `K` when `b` is a root of a polynomial over `𝒪[K]` whose derivative at `b` is a unit.
-* `TauCeti.isUnramified_iff_exists_adjoin_eq_top_and_isUnit_aeval_derivative_minpoly`: `L/K` is
-  unramified exactly when `𝒪[L]` is generated over `𝒪[K]` by an element at which its minimal
-  polynomial has unit derivative.
-* `TauCeti.isUnramified_of_adjoin_eq_top_of_pow_eq`: `K(a^{1/n})/K` is unramified when `n` is
-  prime to the residue characteristic and divides `v_K(a)`.
+* {forward}`TauCeti.isUnramified_of_adjoin_eq_top_of_isUnit_aeval_derivative`: $`L = K(b)` is
+  unramified over $`K` when $`b` is a root of a polynomial over $`\mathcal{O}[K]` whose derivative
+  at $`b` is a unit.
+* {forward}`TauCeti.isUnramified_iff_exists_adjoin_eq_top_and_isUnit_aeval_derivative_minpoly`:
+  $`L/K` is unramified exactly when $`\mathcal{O}[L]` is generated over $`\mathcal{O}[K]` by an
+  element at which its minimal polynomial has unit derivative.
+* {forward}`TauCeti.isUnramified_of_adjoin_eq_top_of_pow_eq`: $`K(a^{1/n})/K` is unramified when
+  $`n` is prime to the residue characteristic and divides $`v_K(a)`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -51,9 +55,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- **A simple root of an integral polynomial generates an unramified extension.** If `L = K(b)`
-for an element `b` of `𝒪[L]` which is a root of a polynomial `p` over `𝒪[K]` whose derivative
-`p'(b)` is a unit of `𝒪[L]`, then `L/K` is unramified. -/
+/-- *A simple root of an integral polynomial generates an unramified extension.* If $`L = K(b)` for
+an element {lean}`b` of $`\mathcal{O}[L]` which is a root of a polynomial {lean}`p` over
+$`\mathcal{O}[K]` whose derivative $`p'(b)` is a unit of $`\mathcal{O}[L]`, then $`L/K` is
+unramified. -/
 theorem isUnramified_of_adjoin_eq_top_of_isUnit_aeval_derivative {b : 𝒪[L]}
     (hb : IntermediateField.adjoin K {algebraMap 𝒪[L] L b} = ⊤) {p : 𝒪[K][X]}
     (hp : aeval b p = 0) (hu : IsUnit (aeval b (derivative p))) : IsUnramified K L := by
@@ -87,9 +92,9 @@ theorem isUnramified_of_adjoin_eq_top_of_isUnit_aeval_derivative {b : 𝒪[L]}
   rw [Ideal.span_singleton_eq_top.2 hu'] at hd
   exact (differentIdeal_eq_top_iff K L).1 (eq_top_iff.2 (hd ▸ Ideal.mul_le_right))
 
-/-- **Radical extensions by roots of units are unramified.** Let `L = K(β)` with `β^n = a` for
-some `a ∈ Kˣ`, where the residue characteristic `p` of `K` does not divide `n`. If `n` divides
-the normalized valuation `v_K(a)`, then `L/K` is unramified. -/
+/-- *Radical extensions by roots of units are unramified.* Let $`L = K(\beta)` with $`\beta^n = a`
+for some $`a \in K^x`, where the residue characteristic $`p` of {lean}`K` does not divide {lean}`n`.
+If {lean}`n` divides the normalized valuation $`v_K(a)`, then $`L/K` is unramified. -/
 theorem isUnramified_of_adjoin_eq_top_of_pow_eq {n : ℕ} (hn : ¬ ringChar 𝓀[K] ∣ n) {β : L}
     (hβ : IntermediateField.adjoin K {β} = ⊤) {a : Kˣ} (ha : β ^ n = algebraMap K L a)
     (hdvd : (n : ℤ) ∣ (normalizedValuation K a).toAdd) : IsUnramified K L := by
@@ -145,10 +150,10 @@ theorem isUnramified_of_adjoin_eq_top_of_pow_eq {n : ℕ} (hn : ¬ ringChar 𝓀
       aeval_C]
     simpa using hnL.mul (hb.pow _)
 
-/-- **Unramified extensions are generated by simple roots of integral polynomials.** An extension
-`L/K` of nonarchimedean local fields is unramified exactly when `𝒪[L]` is generated as an
-`𝒪[K]`-algebra by an element `b` at which the derivative of its minimal polynomial over `𝒪[K]` is
-a unit. -/
+/-- *Unramified extensions are generated by simple roots of integral polynomials.* An extension
+$`L/K` of nonarchimedean local fields is unramified exactly when $`\mathcal{O}[L]` is generated as
+an $`\mathcal{O}[K]`-algebra by an element $`b` at which the derivative of its minimal polynomial
+over $`\mathcal{O}[K]` is a unit. -/
 theorem isUnramified_iff_exists_adjoin_eq_top_and_isUnit_aeval_derivative_minpoly :
     IsUnramified K L ↔ ∃ b : 𝒪[L], Algebra.adjoin 𝒪[K] {b} = ⊤ ∧
       IsUnit (aeval b (derivative (minpoly 𝒪[K] b))) := by

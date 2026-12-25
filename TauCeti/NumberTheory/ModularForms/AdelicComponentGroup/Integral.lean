@@ -8,31 +8,39 @@ module
 public import TauCeti.NumberTheory.ModularForms.AdelicComponentGroup
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral matrices of the `GL₂` component groups
+# The integral matrices of the $`\operatorname{GL}_2` component groups
 
-For a compact subgroup `U` of `GL₂(𝔸_f)` and `g ∈ GL₂(𝔸_f)`, the congruence group
-`Γ_{g,U} = GL₂(ℚ)^+ ∩ gUg⁻¹` of the component through `g`
-(`TauCeti.AdelicExamples.GL2.componentGroup`) meets `SL₂(ℤ)` in a subgroup of finite index of
-`Γ_{g,U}` (`TauCeti.AdelicExamples.GL2.relIndex_range_mapGL_componentGroup_ne_zero`).
+For a compact subgroup $`U` of $`\operatorname{GL}_2(\mathbb{A}_f)` and
+$`g \in \operatorname{GL}_2(\mathbb{A}_f)`, the congruence group
+$`\Gamma_{g,U} = \operatorname{GL}_2(\mathbb{Q})^+ \cap g U g^{-1}` of the component through $`g`
+({name}`TauCeti.AdelicExamples.GL2.componentGroup`) meets $`\operatorname{SL}_2(\mathbb{Z})` in a
+subgroup of finite index of $`\Gamma_{g,U}`
+({forward}`TauCeti.AdelicExamples.GL2.relIndex_range_mapGL_componentGroup_ne_zero`).
 
-The argument is topological. The integral points `GL₂(Ô)` form an open subgroup of `GL₂(𝔸_f)`
-(`IsDedekindDomain.FiniteAdeleRing.isOpenEmbedding_integralGL`), so they meet the compact group
-`gUg⁻¹` in an open subgroup, of finite index in it. Pulling back along the diagonal embedding,
-the elements of `Γ_{g,U}` with integral entries have finite index in `Γ_{g,U}`. A matrix in
-`GL₂(ℚ)` of determinant `1` whose diagonal image is integral comes from `SL₂(ℤ)`
-(`IsDedekindDomain.FiniteAdeleRing.mem_range_mapGL_of_det_eq_one`). The elements of `Γ_{g,U}`
-have determinant `1`, so those with integral entries are the elements of `SL₂(ℤ)`.
+The argument is topological. The integral points $`\operatorname{GL}_2(\hat{O})` form an open
+subgroup of $`\operatorname{GL}_2(\mathbb{A}_f)`
+({name}`IsDedekindDomain.FiniteAdeleRing.isOpenEmbedding_integralGL`), so they meet the compact
+group $`g U g^{-1}` in an open subgroup, of finite index in it. Pulling back along the diagonal
+embedding, the elements of $`\Gamma_{g,U}` with integral entries have finite index in
+$`\Gamma_{g,U}`. A matrix in $`\operatorname{GL}_2(\mathbb{Q})` of determinant $`1` whose diagonal
+image is integral comes from $`\operatorname{SL}_2(\mathbb{Z})`
+({name}`IsDedekindDomain.FiniteAdeleRing.mem_range_mapGL_of_det_eq_one`). The elements of
+$`\Gamma_{g,U}` have determinant $`1`, so those with integral entries are the elements of
+$`\operatorname{SL}_2(\mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.AdelicExamples.GL2.relIndex_range_mapGL_componentGroup_ne_zero`: `Γ_{g,U} ∩ SL₂(ℤ)` has
-  finite index in `Γ_{g,U}`.
+* {forward}`TauCeti.AdelicExamples.GL2.relIndex_range_mapGL_componentGroup_ne_zero`:
+  $`\Gamma_{g,U} \cap \operatorname{SL}_2(\mathbb{Z})` has finite index in $`\Gamma_{g,U}`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, revision of 16 September 2017, Lemma 5.13
+* J. S. Milne, _Introduction to Shimura varieties_, revision of 16 September 2017, Lemma 5.13
   with the remarks after it, pp. 57-58.
 -/
 
@@ -47,7 +55,8 @@ namespace AdelicExamples.GL2
 
 variable {U : Subgroup (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))} {g : GL (Fin 2) (FiniteAdeleRing ℤ ℚ)}
 
-/-- **`Γ_{g,U} ∩ SL₂(ℤ)` has finite index in `Γ_{g,U}`** for compact `U`. -/
+/-- *$`\Gamma_{g,U} \cap \operatorname{SL}_2(\mathbb{Z})` has finite index in $`\Gamma_{g,U}`* for
+compact {lean}`U`. -/
 theorem relIndex_range_mapGL_componentGroup_ne_zero
     (hU : IsCompact (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ)))) :
     (SpecialLinearGroup.mapGL (n := Fin 2) (R := ℤ) ℚ).range.relIndex (componentGroup U g) ≠ 0 := by

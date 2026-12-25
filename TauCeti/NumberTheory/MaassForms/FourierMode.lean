@@ -16,57 +16,69 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier modes at a cusp and the mode equation
 
-Let `f : ℍ → ℂ`, let `N` be a level and `σ ∈ SL₂(ℤ)`, and let `w = cuspWidthGamma0 N σ` be the
-width of the cusp `σ ∞` of `Γ₀(N)`. In the coordinate of that cusp put `g (z) = f (σ z)`. For a
-real frequency `ν` and a height `y`, the **Fourier mode**
+Let $`f : \mathbb{H} \to \mathbb{C}`, let $`N` be a level and
+$`\sigma \in \operatorname{SL}_2(\mathbb{Z})`, and let
+{forward_lean (ns := TauCeti.MaassForms.IsMaassForm)}`w = cuspWidthGamma0 N σ` be the width of the
+cusp $`\sigma \infty` of $`\Gamma_0(N)`. In the coordinate of that cusp put $`g(z) = f(\sigma z)`.
+For a real frequency $`\nu` and a height $`y`, the *Fourier mode*
 
-`g_ν(y) = w⁻¹ ∫₀^w g(x + iy) e(-νx/w) dx`, `e(t) = exp(2πit)`,
+$`g_{\nu}(y) = w^{-1} \int_0^w g(x + iy) e(-\nu x/w) \, dx`, $`e(t) = \exp(2\pi i t)`,
 
-is `TauCeti.MaassForms.fourierModeAt N σ f ν y`. Suppose `f` transforms under the generator
-`σ T^w σ⁻¹ ∈ Γ₀(N)` of the stabilizer of `σ ∞` by the multiplier `e(ν₀)`, as an automorphic function
-with nebentypus `χ` does for `e(ν₀) = cuspMultiplier χ σ`. Then `x ↦ g(x + iy) e(-ν₀x/w)` has period
-`w`, the frequencies that occur are `ν₀ + ℤ`, and
+is {forward_lean}`TauCeti.MaassForms.fourierModeAt N σ f ν y`. Suppose $`f` transforms under the
+generator $`\sigma T^w \sigma^{-1} \in \Gamma_0(N)` of the stabilizer of $`\sigma \infty` by the
+multiplier $`e(\nu_0)`, as an automorphic function with nebentypus $`\chi` does for
+$`e(\nu_0) = \operatorname{cuspMultiplier}(\chi, \sigma)`. Then $`x \mapsto g(x + iy) e(-\nu_0x/w)`
+has period $`w`, the frequencies that occur are $`\nu_0 + \mathbb{Z}`, and
 
-* the **Fourier expansion** `g(x + iy) = ∑_{n ∈ ℤ} g_{ν₀ + n}(y) e((ν₀ + n)x/w)` holds at every
-  point of `ℍ` when `f` is `C²` (`TauCeti.MaassForms.hasSum_fourierModeAt`), since the twisted
-  horizontal slice is then a `C²` function on the circle `ℝ / wℤ`;
-* if moreover `Δ f = λ f` for the hyperbolic Laplacian `Δ = -y² (∂ₓ² + ∂ᵧ²)`, then every mode
-  solves the **mode equation** `-y² g_ν'' + (2πν/w)² y² g_ν = λ g_ν` on `y > 0`
-  (`TauCeti.MaassForms.deriv_deriv_fourierModeAt`). Indeed `Δ` commutes with `σ`, so `g` is again
-  an eigenfunction; differentiating under the integral gives the `∂ᵧ²` term, and two integrations
-  by parts over a period, whose boundary terms cancel by the periodicity of the twisted slice,
-  turn the `∂ₓ²` term into `-(2πν/w)² g_ν`.
+* the *Fourier expansion* $`g(x + iy) = \sum_{n \in \mathbb{Z}} g_{\nu_0 + n}(y) e((\nu_0 + n)x/w)`
+  holds at every point of $`\mathbb{H}` when $`f` is $`C^2`
+  ({forward}`TauCeti.MaassForms.hasSum_fourierModeAt`), since the twisted horizontal slice is then a
+  $`C^2` function on the circle $`\mathbb{R} / w\mathbb{Z}`;
+* if moreover $`\Delta f = \lambda f` for the hyperbolic Laplacian
+  $`\Delta = -y^2 (\partial_x^2 + \partial_y^2)`, then every mode solves the *mode equation*
+  $`-y^2 g_{\nu}'' + (2\pi\nu/w)^2 y^2 g_{\nu} = \lambda g_{\nu}` on $`y > 0`
+  ({forward}`TauCeti.MaassForms.deriv_deriv_fourierModeAt`). Indeed $`\Delta` commutes with
+  $`\sigma`, so $`g` is again an eigenfunction; differentiating under the integral gives the
+  $`\partial_y^2` term, and two integrations by parts over a period, whose boundary terms cancel by
+  the periodicity of the twisted slice, turn the $`\partial_x^2` term into
+  $`-(2\pi\nu/w)^2 g_{\nu}`.
 
-The zeroth mode is the constant term (`TauCeti.MaassForms.fourierModeAt_eq_constantTerm`). For a
-nonzero frequency the substitution `g_ν(y) = √y h(2π|ν|y/w)` turns the mode equation into the
-modified Bessel equation of order `√(1/4 - λ)`; this is the route by which the `K`-Bessel
-functions enter the Fourier–Whittaker expansion of a Maass form.
+The zeroth mode is the constant term ({forward}`TauCeti.MaassForms.fourierModeAt_eq_constantTerm`).
+For a nonzero frequency the substitution $`g_{\nu}(y) = \sqrt{y} h(2\pi|\nu|y/w)` turns the mode
+equation into the modified Bessel equation of order $`\sqrt{1/4 - \lambda}`; this is the route by
+which the $`K`-Bessel functions enter the Fourier–Whittaker expansion of a Maass form.
 
 ## Main definitions
 
-* `TauCeti.MaassForms.fourierModeAt`: the Fourier mode `g_ν(y)` of `f` at the cusp `σ ∞`.
+* {forward}`TauCeti.MaassForms.fourierModeAt`: the Fourier mode $`g_{\nu}(y)` of $`f` at the cusp
+  $`\sigma \infty`.
 
 ## Main results
 
-* `TauCeti.MaassForms.hasSum_fourierModeAt`: the Fourier expansion at the cusp `σ ∞`.
-* `TauCeti.MaassForms.contDiffOn_fourierModeAt`: the modes of a `Cⁿ` function are `Cⁿ` in `y > 0`.
-* `TauCeti.MaassForms.deriv_deriv_fourierModeAt`: the mode equation
-  `g_ν'' = ((2πν/w)² - λ/y²) g_ν`.
-* `TauCeti.MaassForms.IsMaassForm.hasSum_fourierModeAt` and
-  `TauCeti.MaassForms.IsMaassForm.deriv_deriv_fourierModeAt`: the same for a Maass form, at the
-  frequencies `ν` with `e(ν) = cuspMultiplier χ σ`.
+* {forward}`TauCeti.MaassForms.hasSum_fourierModeAt`: the Fourier expansion at the cusp
+  $`\sigma \infty`.
+* {forward}`TauCeti.MaassForms.contDiffOn_fourierModeAt`: the modes of a $`C^n` function are $`C^n`
+  in $`y > 0`.
+* {forward}`TauCeti.MaassForms.deriv_deriv_fourierModeAt`: the mode equation
+  $`g_{\nu}'' = ((2\pi\nu/w)^2 - \lambda/y^2) g_{\nu}`.
+* {forward}`TauCeti.MaassForms.IsMaassForm.hasSum_fourierModeAt` and
+  {forward}`TauCeti.MaassForms.IsMaassForm.deriv_deriv_fourierModeAt`: the same for a Maass form, at
+  the frequencies $`\nu` with $`e(\nu) = \operatorname{cuspMultiplier}(\chi, \sigma)`.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms*, 2nd ed., Graduate Studies in Mathematics
-  **53**, AMS, 2002, Chapter 1 and §3.4 (the Fourier expansion of an eigenfunction of `Δ` at a
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_, 2nd ed., Graduate Studies in Mathematics
+  *53*, AMS, 2002, Chapter 1 and §3.4 (the Fourier expansion of an eigenfunction of $`\Delta` at a
   cusp, mode by mode).
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
-  Math. **184** (2016), §5 (the spectral expansion of a Maass form in the modes at a cusp).
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
+  Math. *184* (2016), §5 (the spectral expansion of a Maass form in the modes at a cusp).
 -/
 
 public noncomputable section
@@ -82,10 +94,11 @@ variable {N : ℕ} {χ : DirichletCharacter ℂ N} {σ : SL(2, ℤ)} {f g : ℍ 
 /-! ### The modes -/
 
 variable (N) in
-/-- **The Fourier mode** `g_ν(y) = w⁻¹ ∫₀^w f(σ(x + iy)) e(-νx/w) dx` of `f` at the cusp `σ ∞`, of
-real frequency `ν` and at height `y`, where `w = cuspWidthGamma0 N σ` is the width of the cusp and
-`e(t) = exp(2πit)`. The frequencies relevant to a function with multiplier `e(ν₀)` at the cusp are
-`ν ∈ ν₀ + ℤ` (`TauCeti.MaassForms.hasSum_fourierModeAt`). -/
+/-- *The Fourier mode* $`g_{\nu}(y) = w^{-1} \int_0^w f(\sigma(x + iy)) e(-\nu x/w) \, dx` of
+{lean}`f` at the cusp $`\sigma \infty`, of real frequency {lean}`ν` and at height {lean}`y`, where
+$`w = \operatorname{cuspWidthGamma0}(N, \sigma)` is the width of the cusp and
+$`e(t) = \exp(2\pi i t)`. The frequencies relevant to a function with multiplier $`e(\nu_0)` at the
+cusp are $`\nu \in \nu_0 + \mathbb{Z}` ({forward}`TauCeti.MaassForms.hasSum_fourierModeAt`). -/
 def fourierModeAt (σ : SL(2, ℤ)) (f : ℍ → ℂ) (ν y : ℝ) : ℂ :=
   (cuspWidthGamma0 N σ : ℂ)⁻¹ * ∫ x in (0 : ℝ)..cuspWidthGamma0 N σ,
     cexp (-(2 * π * I * ν * x / cuspWidthGamma0 N σ)) * f (σ • pt x y)
@@ -102,7 +115,7 @@ theorem fourierModeAt_eq_constantTerm : fourierModeAt N σ f 0 = constantTerm N 
   rw [fourierModeAt_def, constantTerm_def]
   simp
 
-/-- At the cusp `∞`, of width one, the mode is `∫₀¹ f(x + iy) e(-νx) dx`. -/
+/-- At the cusp $`\infty`, of width one, the mode is $`\int_0^1 f(x + iy) e(-\nu x) \, dx`. -/
 theorem fourierModeAt_one [NeZero N] (f : ℍ → ℂ) (ν y : ℝ) :
     fourierModeAt N 1 f ν y = ∫ x in (0 : ℝ)..1, cexp (-(2 * π * I * ν * x)) * f (pt x y) := by
   simp [fourierModeAt_def, cuspWidthGamma0_one]
@@ -127,9 +140,10 @@ theorem fourierModeAt_add (hf : Continuous f) (hg : Continuous g) :
     ((intervalIntegrable_smul_pt hf σ y _ _).continuousOn_mul hc.continuousOn)
     ((intervalIntegrable_smul_pt hg σ y _ _).continuousOn_mul hc.continuousOn)
 
-/-! ### Calculus in the coordinates `x + iy` -/
+/-! ### Calculus in the coordinates $`x + iy` -/
 
-/-- The mode of `G : ℂ → ℂ` along the horizontal line of height `y`, over a period `w`. -/
+/-- The mode of $`G : \mathbb{C} \to \mathbb{C}` along the horizontal line of height {lean}`y`, over
+a period {lean}`w`. -/
 private def lineMode (G : ℂ → ℂ) (w ν y : ℝ) : ℂ :=
   (w : ℂ)⁻¹ * ∫ x in (0 : ℝ)..w, cexp (-(2 * π * I * ν * x / w)) * G (x + y * I)
 
@@ -161,7 +175,7 @@ private theorem differentiableAt_of_contDiffOn {G : ℂ → ℂ} {n : WithTop �
   (hG.contDiffAt (isOpen_upperHalfPlaneSet.mem_nhds
     (add_mul_I_mem_upperHalfPlaneSet x hy))).differentiableAt hn
 
-/-- The integrand `(t, x) ↦ e(-νx/w) G(x + it)` of the modes is `Cⁿ` on `t > 0`. -/
+/-- The integrand $`(t, x) \mapsto e(-\nu x/w) G(x + it)` of the modes is $`C^n` on $`t > 0`. -/
 private theorem contDiffOn_cexp_mul_comp_add_mul_I {G : ℂ → ℂ} {n : WithTop ℕ∞}
     (hG : ContDiffOn ℝ n G upperHalfPlaneSet) (ν w : ℝ) :
     ContDiffOn ℝ n (fun q : ℝ × ℝ ↦ cexp (-(2 * π * I * ν * q.2 / w)) * G (q.2 + q.1 * I))
@@ -171,7 +185,7 @@ private theorem contDiffOn_cexp_mul_comp_add_mul_I {G : ℂ → ℂ} {n : WithTo
       ((ofRealCLM.contDiff.comp contDiff_fst).mul contDiff_const)).contDiffOn
     fun q hq ↦ add_mul_I_mem_upperHalfPlaneSet q.2 hq)
 
-/-- Differentiation in `y` under the integral over a horizontal segment. -/
+/-- Differentiation in {lean}`y` under the integral over a horizontal segment. -/
 private theorem hasDerivAt_integral_cexp_mul {H : ℂ → ℂ} (hH : ContDiffOn ℝ 1 H upperHalfPlaneSet)
     (ν w a b : ℝ) (hy : 0 < y) :
     HasDerivAt (fun y : ℝ ↦ ∫ x in a..b, cexp (-(2 * π * I * ν * x / w)) * H (x + y * I))
@@ -197,15 +211,15 @@ private theorem hasDerivAt_integral_cexp_mul {H : ℂ → ℂ} (hH : ContDiffOn 
       (cexp (-(2 * π * I * ν * x / w)))
   exact h₁.unique h₂
 
-/-- The modes of a `Cⁿ` function are `Cⁿ` in the height. -/
+/-- The modes of a $`C^n` function are $`C^n` in the height. -/
 private theorem contDiffOn_lineMode {G : ℂ → ℂ} {n : ℕ∞}
     (hG : ContDiffOn ℝ n G upperHalfPlaneSet) (w ν : ℝ) :
     ContDiffOn ℝ n (lineMode G w ν) (Ioi 0) :=
   contDiffOn_const.mul (ContDiffOn.parametric_intervalIntegral (μ := volume) isOpen_Ioi
     ((contDiffOn_cexp_mul_comp_add_mul_I hG ν w).mono fun _ hq ↦ hq.1))
 
-/-- The `x`-derivative of a slice with multiplier `e(ν)` over the period `w` has the same
-multiplier. -/
+/-- The {lean}`x`-derivative of a slice with multiplier $`e(\nu)` over the period {lean}`w` has the
+same multiplier. -/
 private theorem fderiv_ofReal_add_width_add_mul_I {G : ℂ → ℂ}
     (hG : ContDiffOn ℝ 2 G upperHalfPlaneSet) {w : ℝ} (hy : 0 < y)
     (hper : ∀ x : ℝ, G (((x + w : ℝ) : ℂ) + y * I) = cexp (2 * π * I * ν) * G (x + y * I))
@@ -222,8 +236,8 @@ private theorem fderiv_ofReal_add_width_add_mul_I {G : ℂ → ℂ}
       (differentiableAt_of_contDiffOn two_ne_zero hG x hy)).const_mul _
   exact h1.unique h2
 
-/-- Integrating the second `x`-derivative against `e(-νx/w)` over a period of the twisted slice
-(`TauCeti.integral_cexp_mul_eq_neg_sq_mul_integral_of_hasDerivAt`). -/
+/-- Integrating the second $`x`-derivative against $`e(-\nu x/w)` over a period of the twisted slice
+({name}`TauCeti.integral_cexp_mul_eq_neg_sq_mul_integral_of_hasDerivAt`). -/
 private theorem integral_cexp_mul_fderiv_fderiv_one {G : ℂ → ℂ}
     (hG : ContDiffOn ℝ 2 G upperHalfPlaneSet) {w : ℝ} (hy : 0 < y)
     (hper : ∀ x : ℝ, G (((x + w : ℝ) : ℂ) + y * I) = cexp (2 * π * I * ν) * G (x + y * I)) :
@@ -243,8 +257,8 @@ private theorem integral_cexp_mul_fderiv_fderiv_one {G : ℂ → ℂ}
       1).comp_ofReal_add_mul_I_upperHalfPlane hy).intervalIntegrable _ _)
     hper0 hper'0
 
-/-- **The Fourier expansion of a twisted-periodic `C²` function along a horizontal line**
-(`TauCeti.hasSum_integral_cexp_mul_mul_cexp_of_contDiff`). -/
+/-- *The Fourier expansion of a twisted-periodic $`C^2` function along a horizontal line*
+({name}`TauCeti.hasSum_integral_cexp_mul_mul_cexp_of_contDiff`). -/
 private theorem hasSum_lineMode {G : ℂ → ℂ} (hG : ContDiffOn ℝ 2 G upperHalfPlaneSet) {w : ℝ}
     (hw : 0 < w) (hy : 0 < y)
     (hper : ∀ x : ℝ, G (((x + w : ℝ) : ℂ) + y * I) = cexp (2 * π * I * ν) * G (x + y * I))
@@ -257,8 +271,8 @@ private theorem hasSum_lineMode {G : ℂ → ℂ} (hG : ContDiffOn ℝ 2 G upper
       (hG.comp_contDiff (contDiff_ofReal_add_mul_I y) fun t ↦
         add_mul_I_mem_upperHalfPlaneSet t hy) hper x
 
-/-- **The mode equation along horizontal lines**, for `G` with `-y² Δ G = λ G` on the line of
-height `y`. -/
+/-- *The mode equation along horizontal lines*, for {lean}`G` with $`-y^2 \Delta G = \lambda G` on
+the line of height {lean}`y`. -/
 private theorem deriv_deriv_lineMode {G : ℂ → ℂ} (hG : ContDiffOn ℝ 2 G upperHalfPlaneSet)
     {w : ℝ} (hy : 0 < y)
     (hper : ∀ x : ℝ, G (((x + w : ℝ) : ℂ) + y * I) = cexp (2 * π * I * ν) * G (x + y * I))
@@ -304,7 +318,8 @@ private theorem deriv_deriv_lineMode {G : ℂ → ℂ} (hG : ContDiffOn ℝ 2 G 
 
 /-! ### The expansion and the mode equation at a cusp -/
 
-/-- The function `f` read in the coordinates `x + iy` of the cusp `σ ∞`, as a function on `ℂ`. -/
+/-- The function {lean}`f` read in the coordinates $`x + iy` of the cusp $`\sigma \infty`, as a
+function on $`\mathbb{C}`. -/
 private def cuspCoord (σ : SL(2, ℤ)) (f : ℍ → ℂ) (p : ℂ) : ℂ :=
   f (σ • pt p.re p.im)
 
@@ -317,7 +332,8 @@ private theorem fourierModeAt_eq_lineMode (σ : SL(2, ℤ)) (f : ℍ → ℂ) :
   ext y
   simp [fourierModeAt_def, lineMode, cuspCoord_ofReal_add]
 
-/-- On `ℍ` the coordinate function of the cusp `σ ∞` is `τ ↦ f (σ τ)` read through `ofComplex`. -/
+/-- On $`\mathbb{H}` the coordinate function of the cusp $`\sigma \infty` is
+{lean}`fun τ ↦ f (σ • τ)` read through {name}`ofComplex`. -/
 private theorem cuspCoord_eqOn (σ : SL(2, ℤ)) (f : ℍ → ℂ) :
     EqOn (cuspCoord σ f) ((fun τ ↦ f (σ • τ)) ∘ ofComplex) upperHalfPlaneSet := by
   intro p hp
@@ -336,8 +352,8 @@ private theorem contDiffOn_cuspCoord {n : WithTop ℕ∞}
   filter_upwards with q
   simp [pslMk_smul]
 
-/-- The quasi-periodicity of `f` under the generator of the stabilizer of `σ ∞`, read along a
-horizontal line in the coordinate of the cusp. -/
+/-- The quasi-periodicity of {lean}`f` under the generator of the stabilizer of $`\sigma \infty`,
+read along a horizontal line in the coordinate of the cusp. -/
 private theorem cuspCoord_add_width
     (hζ : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cexp (2 * π * I * ν) * f z)
     (hy : 0 < y) (x : ℝ) :
@@ -346,11 +362,12 @@ private theorem cuspCoord_add_width
   rw [cuspCoord_ofReal_add, cuspCoord_ofReal_add, pt_add x _ hy, ← cuspGeneratorGamma0_smul_smul,
     hζ]
 
-/-- **The Fourier expansion at the cusp `σ ∞`.** Let `f` be `C²` and transform under the
-generator `σ T^w σ⁻¹` of the stabilizer of `σ ∞` by the multiplier `e(ν)`, where
-`w = cuspWidthGamma0 N σ` and `N` is positive. Then for `y > 0` and every real `x`,
-`f(σ(x + iy)) = ∑_{n ∈ ℤ} g_{ν + n}(y) e((ν + n)x/w)` in terms of the Fourier modes
-`g_μ = fourierModeAt N σ f μ`. -/
+/-- *The Fourier expansion at the cusp $`\sigma \infty`.* Let {lean}`f` be $`C^2` and transform
+under the generator $`\sigma T^w \sigma^{-1}` of the stabilizer of $`\sigma \infty` by the
+multiplier $`e(\nu)`, where $`w = \operatorname{cuspWidthGamma0}(N, \sigma)` and {lean}`N` is
+positive. Then for $`y > 0` and every real {lean}`x`,
+$`f(\sigma(x + iy)) = \sum_{n \in \mathbb{Z}} g_{\nu + n}(y) e((\nu + n)x/w)` in terms of the
+Fourier modes $`g_{\mu} = \operatorname{fourierModeAt}(N, \sigma, f, \mu)`. -/
 theorem hasSum_fourierModeAt [NeZero N] (hf : ∀ z : ℍ, ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hζ : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cexp (2 * π * I * ν) * f z)
     (x : ℝ) (hy : 0 < y) :
@@ -360,17 +377,19 @@ theorem hasSum_fourierModeAt [NeZero N] (hf : ∀ z : ℍ, ContDiffAt ℝ 2 (f �
     (Nat.cast_pos.mpr (cuspWidthGamma0_pos N σ)) hy (cuspCoord_add_width hζ hy) x
   simpa only [fourierModeAt_eq_lineMode, ofReal_natCast, cuspCoord_ofReal_add] using h
 
-/-- The Fourier modes of a `Cⁿ` function are `Cⁿ` functions of the height `y > 0`. -/
+/-- The Fourier modes of a $`C^n` function are $`C^n` functions of the height $`y > 0`. -/
 theorem contDiffOn_fourierModeAt {n : ℕ∞} (hf : ∀ z : ℍ, ContDiffAt ℝ n (f ∘ ofComplex) z)
     (σ : SL(2, ℤ)) (ν : ℝ) : ContDiffOn ℝ n (fourierModeAt N σ f ν) (Ioi 0) := by
   rw [fourierModeAt_eq_lineMode]
   exact contDiffOn_lineMode (contDiffOn_cuspCoord hf σ) _ _
 
-/-- **The mode equation.** Let `f` be `C²`, transform under the generator `σ T^w σ⁻¹` of the
-stabilizer of `σ ∞` by the multiplier `e(ν)`, where `w = cuspWidthGamma0 N σ`, and satisfy
-`Δ f = λ f` for the hyperbolic Laplacian `Δ = -y² (∂ₓ² + ∂ᵧ²)`. Then for `y > 0` the Fourier mode
-`g_ν = fourierModeAt N σ f ν` satisfies `g_ν'' = ((2πν/w)² - λ/y²) g_ν`, that is,
-`-y² g_ν'' + (2πν/w)² y² g_ν = λ g_ν`. -/
+/-- *The mode equation.* Let {lean}`f` be $`C^2`, transform under the generator
+$`\sigma T^w \sigma^{-1}` of the stabilizer of $`\sigma \infty` by the multiplier $`e(\nu)`, where
+$`w = \operatorname{cuspWidthGamma0}(N, \sigma)`, and satisfy $`\Delta f = \lambda f` for the
+hyperbolic Laplacian $`\Delta = -y^2 (\partial_x^2 + \partial_y^2)`. Then for $`y > 0` the Fourier
+mode $`g_{\nu} = \operatorname{fourierModeAt}(N, \sigma, f, \nu)` satisfies
+$`g_{\nu}'' = ((2\pi\nu/w)^2 - \lambda/y^2) g_{\nu}`, that is,
+$`-y^2 g_{\nu}'' + (2\pi\nu/w)^2 y^2 g_{\nu} = \lambda g_{\nu}`. -/
 theorem deriv_deriv_fourierModeAt (hf : ∀ z : ℍ, ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hζ : ∀ z, f ((cuspGeneratorGamma0 N σ : SL(2, ℤ)) • z) = cexp (2 * π * I * ν) * f z)
     {lam : ℂ} (hΔ : ∀ z, hyperbolicLaplacian f z = lam * f z) (hy : 0 < y) :
@@ -391,8 +410,8 @@ theorem deriv_deriv_fourierModeAt (hf : ∀ z : ℍ, ContDiffAt ℝ 2 (f ∘ ofC
 
 /-! ### Maass forms -/
 
-/-- **The Fourier expansion of a Maass form at the cusp `σ ∞`**, at the frequencies `ν + ℤ` for
-`e(ν) = cuspMultiplier χ σ`. -/
+/-- *The Fourier expansion of a Maass form at the cusp $`\sigma \infty`*, at the frequencies
+$`\nu + \mathbb{Z}` for $`e(\nu) = \operatorname{cuspMultiplier}(\chi, \sigma)`. -/
 theorem IsMaassForm.hasSum_fourierModeAt [NeZero N] {lam : ℝ} (hf : IsMaassForm N χ lam f)
     (hν : cexp (2 * π * I * ν) = cuspMultiplier χ σ) (x : ℝ) (hy : 0 < y) :
     HasSum (fun n : ℤ ↦ fourierModeAt N σ f (ν + n) y *
@@ -400,8 +419,9 @@ theorem IsMaassForm.hasSum_fourierModeAt [NeZero N] {lam : ℝ} (hf : IsMaassFor
   MaassForms.hasSum_fourierModeAt (fun z ↦ hf.isSmooth.contDiffAt 2 z)
     (fun z ↦ by rw [hν, hf.isAutomorphic.apply_cuspGeneratorGamma0_smul]) x hy
 
-/-- **The mode equation for a Maass form** of eigenvalue `λ`, at a frequency `ν` with
-`e(ν) = cuspMultiplier χ σ`: `-y² g_ν'' + (2πν/w)² y² g_ν = λ g_ν`. -/
+/-- *The mode equation for a Maass form* of eigenvalue $`\lambda`, at a frequency {lean}`ν` with
+$`e(\nu) = \operatorname{cuspMultiplier}(\chi, \sigma)`:
+$`-y^2 g_{\nu}'' + (2\pi\nu/w)^2 y^2 g_{\nu} = \lambda g_{\nu}`. -/
 theorem IsMaassForm.deriv_deriv_fourierModeAt {lam : ℝ} (hf : IsMaassForm N χ lam f)
     (hν : cexp (2 * π * I * ν) = cuspMultiplier χ σ) (hy : 0 < y) :
     deriv (deriv (fourierModeAt N σ f ν)) y =

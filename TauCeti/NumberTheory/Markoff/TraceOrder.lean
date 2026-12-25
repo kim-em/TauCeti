@@ -11,52 +11,59 @@ public import TauCeti.NumberTheory.Markoff.Rotation
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace orders of Markoff–Hurwitz rotations
 
-The rotation `markoffHurwitzRotation c i` about the `i`-th coordinate acts on the two other
-coordinates by the matrix `markoffHurwitzRotationMatrix (c * x i) = !![0, 1; -1, a]`, of
-determinant one, trace `a = c * x i` and characteristic polynomial `T² - a T + 1`.
+The rotation $`\operatorname{markoffHurwitzRotation}(c, i)` about the $`i`-th coordinate acts on the
+two other coordinates by the matrix
+$`\operatorname{markoffHurwitzRotationMatrix}(c \cdot x(i)) = \begin{pmatrix} 0 & 1 \\ -1 & a \end{pmatrix}`,
+of determinant one, trace $`a = c \cdot x(i)` and characteristic polynomial $`T^2 - a T + 1`.
 
-The *trace order* `traceOrder a` is the multiplicative order of this matrix. When `a² ≠ 4` the
-characteristic polynomial has two distinct roots `λ`, `λ⁻¹` in an extension field, with
-eigenvectors `(1, λ)` and `(1, λ⁻¹)`, and the trace order is the order of either root. Over a
-finite field with `q` elements it therefore divides `q - 1` (if the roots lie in the field) or
-`q + 1`. In the repeated-root cases `a = ±2` the trace order is instead governed by the
-characteristic, not by the eigenvalue `±1`: it is `ringChar R` for `a = 2` and
-`lcm 2 (ringChar R)` for `a = -2`. Finally `traceOrder 0 = 4` when `2 ≠ 0`.
+The _trace order_ $`\operatorname{traceOrder}(a)` is the multiplicative order of this matrix. When
+$`a^2 \ne 4` the characteristic polynomial has two distinct roots $`\lambda`, $`\lambda^{-1}` in an
+extension field, with eigenvectors $`(1, \lambda)` and $`(1, \lambda^{-1})`, and the trace order is
+the order of either root. Over a finite field with $`q` elements it therefore divides $`q - 1` (if
+the roots lie in the field) or $`q + 1`. In the repeated-root cases $`a = \pm2` the trace order is
+instead governed by the characteristic, not by the eigenvalue $`\pm1`: it is
+$`\operatorname{ringChar}(R)` for $`a = 2` and $`\operatorname{lcm}(2, \operatorname{ringChar}(R))`
+for $`a = -2`. Finally $`\operatorname{traceOrder}(0) = 4` when $`2 \ne 0`.
 
-Every point of a level-zero conic section `markoffHurwitzConic c 0 i a` with `(c a)² ≠ 4` has
-period exactly `traceOrder (c * a)` under the rotation about `i`; this is the starting point for
-counting rotation orbits on `X(𝔽_p)`.
+Every point of a level-zero conic section $`\operatorname{markoffHurwitzConic}(c, 0, i, a)` with
+$`(c a)^2 \ne 4` has period exactly $`\operatorname{traceOrder}(c \cdot a)` under the rotation about
+$`i`; this is the starting point for counting rotation orbits on $`X(\mathbb{F}_p)`.
 
 ## Main definitions
 
-* `TauCeti.traceOrder a`: the order of `markoffHurwitzRotationMatrix a`.
+* {forward}`TauCeti.traceOrder` $`a`: the order of
+  {forward_lean (ns := TauCeti)}`markoffHurwitzRotationMatrix a`.
 
 ## Main results
 
-* `TauCeti.traceOrder_pos`: over a finite ring the trace order is positive.
-* `TauCeti.markoffHurwitzRotationMatrix_two_pow` and
-  `TauCeti.markoffHurwitzRotationMatrix_neg_two_pow`: the closed-form powers of the rotation
-  matrix at the repeated-root traces `±2`.
-* `TauCeti.traceOrder_dvd_iff_pow_eq_one`: the trace order divides `n` exactly when the `n`-th
-  power of the rotation matrix is the identity.
-* `TauCeti.traceOrder_eq_orderOf`: for `a² ≠ 4`, the trace order is the order of a root of
-  `T² - a T + 1` in any extension field.
-* `TauCeti.traceOrder_dvd_card_sub_one_or_dvd_card_add_one`: over `𝔽_q`, for `a² ≠ 4`, the trace
-  order divides `q - 1` or `q + 1`.
-* `TauCeti.traceOrder_two`, `TauCeti.traceOrder_neg_two`, `TauCeti.traceOrder_zero`: the
-  repeated-root and zero traces.
-* `TauCeti.minimalPeriod_markoffHurwitzRotation_of_mem_markoffHurwitzConic`: every point of a
-  level-zero conic section with `(c a)² ≠ 4` has rotation period `traceOrder (c * a)`.
+* {forward}`TauCeti.traceOrder_pos`: over a finite ring the trace order is positive.
+* {forward}`TauCeti.markoffHurwitzRotationMatrix_two_pow` and
+  {forward}`TauCeti.markoffHurwitzRotationMatrix_neg_two_pow`: the closed-form powers of the
+  rotation matrix at the repeated-root traces $`\pm2`.
+* {forward}`TauCeti.traceOrder_dvd_iff_pow_eq_one`: the trace order divides $`n` exactly when the
+  $`n`-th power of the rotation matrix is the identity.
+* {forward}`TauCeti.traceOrder_eq_orderOf`: for $`a^2 \ne 4`, the trace order is the order of a root
+  of $`T^2 - a T + 1` in any extension field.
+* {forward}`TauCeti.traceOrder_dvd_card_sub_one_or_dvd_card_add_one`: over $`\mathbb{F}_q`, for
+  $`a^2 \ne 4`, the trace order divides $`q - 1` or $`q + 1`.
+* {forward}`TauCeti.traceOrder_two`, {forward}`TauCeti.traceOrder_neg_two`,
+  {forward}`TauCeti.traceOrder_zero`: the repeated-root and zero traces.
+* {forward}`TauCeti.minimalPeriod_markoffHurwitzRotation_of_mem_markoffHurwitzConic`: every point of
+  a level-zero conic section with $`(c a)^2 \ne 4` has rotation period
+  $`\operatorname{traceOrder}(c \cdot a)`.
 
 ## References
 
-* J. Bourgain, A. Gamburd and P. Sarnak, *Markoff surfaces and strong approximation: 1*,
+* J. Bourgain, A. Gamburd and P. Sarnak, _Markoff surfaces and strong approximation: 1_,
   arXiv:1607.01530, §2, equations (6)–(15).
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*,
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_,
   Ann. of Math. 199 (2024), 301–443, Definition 5.1.4 and Proposition 5.1.5.
 -/
 
@@ -70,17 +77,17 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-! ### The trace order -/
 
-/-- The *trace order* of `a`: the multiplicative order of the rotation matrix `!![0, 1; -1, a]`,
-a determinant-one matrix of trace `a` (with the convention `orderOf` gives value `0` if no
-positive power is the identity). -/
+/-- The _trace order_ of {lean}`a`: the multiplicative order of the rotation matrix
+{lean}`!![0, 1; -1, a]`, a determinant-one matrix of trace {lean}`a` (with the convention
+{name}`orderOf` gives value $`0` if no positive power is the identity). -/
 noncomputable def traceOrder (a : R) : ℕ :=
   orderOf (markoffHurwitzRotationMatrix a)
 
 /-- The trace order is the order of the rotation matrix. -/
 theorem traceOrder_def (a : R) : traceOrder a = orderOf (markoffHurwitzRotationMatrix a) := (rfl)
 
-/-- The trace order of `a` divides `n` exactly when the `n`-th power of the rotation matrix is the
-identity. -/
+/-- The trace order of {lean}`a` divides {lean}`n` exactly when the {lean}`n`-th power of the
+rotation matrix is the identity. -/
 theorem traceOrder_dvd_iff_pow_eq_one {a : R} {n : ℕ} :
     traceOrder a ∣ n ↔ markoffHurwitzRotationMatrix a ^ n = 1 :=
   orderOf_dvd_iff_pow_eq_one
@@ -104,7 +111,7 @@ theorem traceOrder_map (f : R →+* S) (hf : Injective f) (a : R) :
   exact orderOf_injective (f.mapMatrix : Matrix (Fin 2) (Fin 2) R →+* _).toMonoidHom
     (Matrix.map_injective hf) _
 
-/-- The powers of the rotation matrix of trace `2`: `!![1 - n, n; -n, 1 + n]`. -/
+/-- The powers of the rotation matrix of trace $`2`: {forward_lean}`!![1 - n, n; -n, 1 + n]`. -/
 theorem markoffHurwitzRotationMatrix_two_pow (n : ℕ) :
     markoffHurwitzRotationMatrix (2 : R) ^ n = !![1 - (n : R), n; -n, 1 + n] := by
   induction n with
@@ -114,7 +121,8 @@ theorem markoffHurwitzRotationMatrix_two_pow (n : ℕ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- The powers of the rotation matrix of trace `-2`: `(-1)ⁿ • !![1 - n, -n; n, 1 + n]`. -/
+/-- The powers of the rotation matrix of trace $`-2`:
+$`(-1)^n \cdot \begin{pmatrix} 1 - n & -n \\ n & 1 + n \end{pmatrix}`. -/
 theorem markoffHurwitzRotationMatrix_neg_two_pow (n : ℕ) :
     markoffHurwitzRotationMatrix (-2 : R) ^ n = (-1 : R) ^ n • !![1 - (n : R), -n; n, 1 + n] := by
   induction n with
@@ -124,8 +132,8 @@ theorem markoffHurwitzRotationMatrix_neg_two_pow (n : ℕ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_succ] <;> ring
 
-/-- The trace order of `2` is the characteristic: the rotation matrix `!![0, 1; -1, 2]` is
-unipotent, with `n`-th power `!![1 - n, n; -n, 1 + n]`. -/
+/-- The trace order of $`2` is the characteristic: the rotation matrix {lean}`!![0, 1; -1, 2]` is
+unipotent, with $`n`-th power {forward_lean}`!![1 - n, n; -n, 1 + n]`. -/
 theorem traceOrder_two : traceOrder (2 : R) = ringChar R := by
   refine eq_of_forall_dvd fun n ↦ ?_
   rw [traceOrder_dvd_iff_pow_eq_one, ← ringChar.spec, markoffHurwitzRotationMatrix_two_pow]
@@ -133,7 +141,8 @@ theorem traceOrder_two : traceOrder (2 : R) = ringChar R := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h]
 
-/-- The trace order of `-2` is `lcm 2 (ringChar R)`; in odd characteristic `p` it is `2 p`. -/
+/-- The trace order of $`-2` is {lean}`lcm 2 (ringChar R)`; in odd characteristic $`p` it is $`2 p`.
+-/
 theorem traceOrder_neg_two [Nontrivial R] : traceOrder (-2 : R) = Nat.lcm 2 (ringChar R) := by
   refine eq_of_forall_dvd fun n ↦ ?_
   rw [traceOrder_dvd_iff_pow_eq_one, markoffHurwitzRotationMatrix_neg_two_pow, Nat.lcm_dvd_iff,
@@ -153,8 +162,8 @@ theorem traceOrder_neg_two [Nontrivial R] : traceOrder (-2 : R) = Nat.lcm 2 (rin
     rw [ringChar.spec, neg_one_eq_one_iff.1 h, and_self]
   · rw [neg_one_pow_eq_one_iff_even h, even_iff_two_dvd, and_comm]
 
-/-- The trace order of `0` is `4` when `2 ≠ 0`: the rotation matrix `!![0, 1; -1, 0]` squares to
-`-1`. -/
+/-- The trace order of $`0` is $`4` when $`2 \ne 0`: the rotation matrix {lean}`!![0, 1; -1, 0]`
+squares to $`-1`. -/
 theorem traceOrder_zero (h2 : (2 : R) ≠ 0) : traceOrder (0 : R) = 4 := by
   have hsq : markoffHurwitzRotationMatrix (0 : R) ^ 2 = -1 := by
     rw [sq, markoffHurwitzRotationMatrix_def]
@@ -172,9 +181,9 @@ section IsDomain
 
 variable [IsDomain R]
 
-/-- For `a² ≠ 4` and a root `μ` of `X² - a X + 1`, the `n`-th power of the rotation matrix is
-the identity exactly when `μ ^ n = 1`: the matrix diagonalizes with eigenvalues `μ` and
-`a - μ = μ⁻¹`. -/
+/-- For $`a^2 \ne 4` and a root {lean}`μ` of $`X^2 - a X + 1`, the {lean}`n`-th power of the
+rotation matrix is the identity exactly when $`\mu^n = 1`: the matrix diagonalizes with eigenvalues
+{lean}`μ` and $`a - \mu = \mu^{-1}`. -/
 theorem markoffHurwitzRotationMatrix_pow_eq_one_iff {a μ : R} (hμ : μ ^ 2 - a * μ + 1 = 0)
     (ha : a ^ 2 ≠ 4) {n : ℕ} : markoffHurwitzRotationMatrix a ^ n = 1 ↔ μ ^ n = 1 := by
   have hv := markoffHurwitzRotationMatrix_pow_mulVec_eigenvector hμ n
@@ -199,8 +208,8 @@ section Field
 
 variable {K L : Type*} [Field K] [Field L]
 
-/-- For `a² ≠ 4`, the trace order of `a` is the multiplicative order of either root of
-`X² - a X + 1` in any extension field. -/
+/-- For $`a^2 \ne 4`, the trace order of {lean}`a` is the multiplicative order of either root of
+$`X^2 - a X + 1` in any extension field. -/
 theorem traceOrder_eq_orderOf [Algebra K L] {a : K} {μ : L}
     (hμ : μ ^ 2 - algebraMap K L a * μ + 1 = 0) (ha : a ^ 2 ≠ 4) : traceOrder a = orderOf μ := by
   have ha' : algebraMap K L a ^ 2 ≠ 4 := by
@@ -210,8 +219,8 @@ theorem traceOrder_eq_orderOf [Algebra K L] {a : K} {μ : L}
     orderOf_eq_orderOf_iff]
   exact fun n ↦ markoffHurwitzRotationMatrix_pow_eq_one_iff hμ ha'
 
-/-- Over a finite field with `q` elements, if `X² - a X + 1` has a root in the field and
-`a² ≠ 4`, the trace order of `a` divides `q - 1`. -/
+/-- Over a finite field with $`q` elements, if $`X^2 - a X + 1` has a root in the field and
+$`a^2 \ne 4`, the trace order of {lean}`a` divides $`q - 1`. -/
 theorem traceOrder_dvd_card_sub_one [Fintype K] {a μ : K} (hμ : μ ^ 2 - a * μ + 1 = 0)
     (ha : a ^ 2 ≠ 4) : traceOrder a ∣ Fintype.card K - 1 := by
   have hμ0 : μ ≠ 0 := by
@@ -220,9 +229,9 @@ theorem traceOrder_dvd_card_sub_one [Fintype K] {a μ : K} (hμ : μ ^ 2 - a * �
   rw [traceOrder_eq_orderOf (L := K) (by simpa using hμ) ha]
   exact orderOf_dvd_of_pow_eq_one (FiniteField.pow_card_sub_one_eq_one μ hμ0)
 
-/-- Over a finite field with `q` elements, for `a² ≠ 4` the trace order of `a` divides `q - 1`
-or `q + 1`: a root `μ` of `X² - a X + 1` is sent by the Frobenius `x ↦ x ^ q` to a root, either
-`μ` itself or `μ⁻¹`. -/
+/-- Over a finite field with $`q` elements, for $`a^2 \ne 4` the trace order of {lean}`a` divides
+$`q - 1` or $`q + 1`: a root $`\mu` of $`X^2 - a X + 1` is sent by the Frobenius $`x \mapsto x^q` to
+a root, either $`\mu` itself or $`\mu^{-1}`. -/
 theorem traceOrder_dvd_card_sub_one_or_dvd_card_add_one [Fintype K] {a : K} (ha : a ^ 2 ≠ 4) :
     traceOrder a ∣ Fintype.card K - 1 ∨ traceOrder a ∣ Fintype.card K + 1 := by
   obtain ⟨μ, hμ⟩ := IsAlgClosed.exists_root
@@ -254,7 +263,7 @@ theorem traceOrder_dvd_card_sub_one_or_dvd_card_add_one [Fintype K] {a : K} (ha 
     rw [pow_succ, sub_eq_zero.1 h]
     linear_combination -hμ
 
-/-- For `a² ≠ 4`, a nonzero vector is fixed by a power of the rotation matrix only if that power
+/-- For $`a^2 \ne 4`, a nonzero vector is fixed by a power of the rotation matrix only if that power
 is the identity. -/
 theorem markoffHurwitzRotationMatrix_pow_mulVec_eq_self_iff {a : K} (ha : a ^ 2 ≠ 4)
     {v : Fin 2 → K} (hv : v ≠ 0) {n : ℕ} :
@@ -281,8 +290,8 @@ theorem markoffHurwitzRotationMatrix_pow_mulVec_eq_self_iff {a : K} (ha : a ^ 2 
     simpa [hb] using congrFun h 0
   · exact eq_one_of_mulVec_eq_self_fin_two h hM hdet
 
-/-- A triple with `(c x i)² ≠ 4`, whose two other coordinates are not both zero, has period
-exactly `traceOrder (c * x i)` under the rotation about `i`. -/
+/-- A triple with $`(c x i)^2 \ne 4`, whose two other coordinates are not both zero, has period
+exactly {lean}`traceOrder (c * x i)` under the rotation about {lean}`i`. -/
 theorem minimalPeriod_markoffHurwitzRotation {c : K} {i : Fin 3} {x : Fin 3 → K}
     (ha : (c * x i) ^ 2 ≠ 4) (hx : x (i + 1) ≠ 0 ∨ x (i + 2) ≠ 0) :
     minimalPeriod (markoffHurwitzRotation c i) x = traceOrder (c * x i) := by
@@ -291,8 +300,8 @@ theorem minimalPeriod_markoffHurwitzRotation {c : K} {i : Fin 3} {x : Fin 3 → 
   rw [← isPeriodicPt_iff_minimalPeriod_dvd, isPeriodicPt_markoffHurwitzRotation_iff,
     markoffHurwitzRotationMatrix_pow_mulVec_eq_self_iff ha hv, traceOrder_dvd_iff_pow_eq_one]
 
-/-- Every point of the level-zero conic section with `x i = a` and `(c a)² ≠ 4` has period
-exactly `traceOrder (c * a)` under the rotation about `i`. -/
+/-- Every point of the level-zero conic section with {lean}`x i = a` and $`(c a)^2 \ne 4` has period
+exactly {lean}`traceOrder (c * a)` under the rotation about {lean}`i`. -/
 theorem minimalPeriod_markoffHurwitzRotation_of_mem_markoffHurwitzConic {c : K} {i : Fin 3}
     {a : K} {x : Fin 3 → K} (hx : x ∈ markoffHurwitzConic c 0 i a) (ha : (c * a) ^ 2 ≠ 4) :
     minimalPeriod (markoffHurwitzRotation c i) x = traceOrder (c * a) := by

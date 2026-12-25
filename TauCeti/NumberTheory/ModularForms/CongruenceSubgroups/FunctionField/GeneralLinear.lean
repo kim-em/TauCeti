@@ -8,55 +8,69 @@ module
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.Diagonal
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `GL(2, ℤ/Nℤ)` on the modular function field `F_N`
+# The action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on the modular function field $`F_N`
 
-The field `F_N` of modular functions of level `N` with Fourier coefficients in `ℚ(ζ_N)` carries
-two separate actions: `SL(2, ℤ/Nℤ)` acts on the right by fractional linear maps
-(`TauCeti.modularFunctionFieldActionZMod`), and `diag(1, d)` acts on the Fourier coefficients by
-`ζ_N ↦ ζ_N^d` (`TauCeti.modularFunctionFieldDiagAction`). Every `γ ∈ GL(2, ℤ/Nℤ)` factors uniquely
-as `γ = g · diag(1, det γ)` with `g ∈ SL(2, ℤ/Nℤ)`, and letting `γ` act by `g` followed by
-`diag(1, det γ)` defines a right action of the whole of `GL(2, ℤ/Nℤ)` on `F_N`
-(`TauCeti.modularFunctionFieldGLAction`). Row vectors are acted on from the right, so the Fricke
-function `f_a` is sent to `f_{a γ}`.
+The field $`F_N` of modular functions of level $`N` with Fourier coefficients in
+$`\mathbb{Q}(\zeta_N)` carries two separate actions: $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`
+acts on the right by fractional linear maps ({name}`TauCeti.modularFunctionFieldActionZMod`), and
+$`\operatorname{diag}(1, d)` acts on the Fourier coefficients by $`\zeta_N \mapsto \zeta_N^d`
+({name}`TauCeti.modularFunctionFieldDiagAction`). Every
+$`\gamma \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` factors uniquely as
+$`\gamma = g \cdot \operatorname{diag}(1, \det \gamma)` with
+$`g \in \operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, and letting $`\gamma` act by $`g` followed by
+$`\operatorname{diag}(1, \det \gamma)` defines a right action of the whole of
+$`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on $`F_N`
+({forward}`TauCeti.modularFunctionFieldGLAction`). Row vectors are acted on from the right, so the
+Fricke function $`f_a` is sent to $`f_{a \gamma}`.
 
 That this is a right action rests on the twisted commutation of the two actions: if
-`g diag(1, d) = diag(1, d) g'`, then acting by `g` and then by `diag(1, d)` is acting by
-`diag(1, d)` and then by `g'`. We check it on the generators of `F_N`: the cyclotomic constants,
-on which `γ` acts by `ζ_N ↦ ζ_N^(det γ)`, the modular invariant `j`, which is fixed, and the
-Fricke functions.
+$`g \operatorname{diag}(1, d) = \operatorname{diag}(1, d) g'`, then acting by $`g` and then by
+$`\operatorname{diag}(1, d)` is acting by $`\operatorname{diag}(1, d)` and then by $`g'`. We check
+it on the generators of $`F_N`: the cyclotomic constants, on which $`\gamma` acts by
+$`\zeta_N \mapsto \zeta_N^{\det \gamma}`, the modular invariant $`j`, which is fixed, and the Fricke
+functions.
 
-The kernel of the action is `{±1}`, so `GL(2, ℤ/Nℤ)/{±1}` acts faithfully on `F_N`
-(`TauCeti.modularFunctionFieldGLAction_eq_iff`). For `N ∣ 2` the two signs coincide, and the
-action of `GL(2, ℤ/Nℤ)` itself is faithful (`TauCeti.modularFunctionFieldGLAction_injective_iff`);
-at `N = 2` the group acting on `F_2` has order six
-(`TauCeti.natCard_range_modularFunctionFieldGLAction_two`). The elements of `F_N` fixed by all
-of `GL(2, ℤ/Nℤ)` are those pulled back from the level-one field `F₁ = ℚ(j)`
-(`TauCeti.forall_unop_modularFunctionFieldGLAction_apply_eq_iff`).
+The kernel of the action is $`\{\pm 1\}`, so
+$`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})/\{\pm 1\}` acts faithfully on $`F_N`
+({forward}`TauCeti.modularFunctionFieldGLAction_eq_iff`). For $`N \mid 2` the two signs coincide,
+and the action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` itself is faithful
+({forward}`TauCeti.modularFunctionFieldGLAction_injective_iff`); at $`N = 2` the group acting on
+$`F_2` has order six ({forward}`TauCeti.natCard_range_modularFunctionFieldGLAction_two`). The
+elements of $`F_N` fixed by all of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` are those pulled
+back from the level-one field $`F_1 = \mathbb{Q}(j)`
+({forward}`TauCeti.forall_unop_modularFunctionFieldGLAction_apply_eq_iff`).
 
 ## Main declarations
 
-* `TauCeti.modularFunctionFieldGLAction`: the right action of `GL(2, ℤ/Nℤ)` on `F_N`.
-* `TauCeti.modularFunctionFieldGLAction_toGL` and
-  `TauCeti.unop_modularFunctionFieldGLAction_diagGL`: it restricts to the fractional linear
-  action of `SL(2, ℤ/Nℤ)` and to the coefficient action of `diag(1, d)`.
-* `TauCeti.unop_modularFunctionFieldGLAction_modularFunctionFieldConst`,
-  `TauCeti.unop_modularFunctionFieldGLAction_modularFunctionFieldMapOfLevelOne` and
-  `TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction`: the action on generators.
-* `TauCeti.modularFunctionFieldGLAction_eq_one_iff`: the kernel is `{±1}`.
-* `TauCeti.natCard_range_modularFunctionFieldGLAction_two`: at level two, `GL(2, ℤ/2ℤ)` of
-  order six acts faithfully.
-* `TauCeti.forall_unop_modularFunctionFieldGLAction_apply_eq_iff`: the fixed field is `ℚ(j)`.
-* `TauCeti.forall_unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_eq_iff`:
-  at a point `τ` with `j(τ) ≠ 0, 1728`, the elements fixing the value at `τ` of every Fricke
-  function `f_a`, `a ≠ 0`, are `± 1`.
+* {forward}`TauCeti.modularFunctionFieldGLAction`: the right action of
+  $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on $`F_N`.
+* {forward}`TauCeti.modularFunctionFieldGLAction_toGL` and
+  {forward}`TauCeti.unop_modularFunctionFieldGLAction_diagGL`: it restricts to the fractional linear
+  action of $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` and to the coefficient action of
+  $`\operatorname{diag}(1, d)`.
+* {forward}`TauCeti.unop_modularFunctionFieldGLAction_modularFunctionFieldConst`,
+  {forward}`TauCeti.unop_modularFunctionFieldGLAction_modularFunctionFieldMapOfLevelOne` and
+  {forward}`TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction`: the action on
+  generators.
+* {forward}`TauCeti.modularFunctionFieldGLAction_eq_one_iff`: the kernel is $`\{\pm 1\}`.
+* {forward}`TauCeti.natCard_range_modularFunctionFieldGLAction_two`: at level two,
+  $`\operatorname{GL}(2, \mathbb{Z}/2\mathbb{Z})` of order six acts faithfully.
+* {forward}`TauCeti.forall_unop_modularFunctionFieldGLAction_apply_eq_iff`: the fixed field is
+  $`\mathbb{Q}(j)`.
+* {forward}`TauCeti.forall_unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_eq_iff`:
+  at a point $`\tau` with $`j(\tau) \ne 0, 1728`, the elements fixing the value at $`\tau` of every
+  Fricke function $`f_a`, $`a \ne 0`, are $`\pm 1`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§6.1–6.2.
-* Dong Hwa Shin, *Generation of class fields by Siegel-Ramachandra invariants*,
+* Dong Hwa Shin, _Generation of class fields by Siegel-Ramachandra invariants_,
   arXiv:1009.2253, §2.
 -/
 
@@ -73,8 +87,8 @@ variable {N : ℕ}
 
 variable [NeZero N]
 
-/-- The action of `γ`: the fractional linear map of the special linear factor of `γ`, followed
-by `diag(1, det γ)`. -/
+/-- The action of {lean}`γ`: the fractional linear map of the special linear factor of {lean}`γ`,
+followed by $`\operatorname{diag}(1, \det \gamma)`. -/
 private def glActionAux (γ : GL (Fin 2) (ZMod N)) :
     modularFunctionField N ≃+* modularFunctionField N :=
   modularFunctionFieldDiagAction N (det γ) * unop (modularFunctionFieldActionZMod N γ.slFactor)
@@ -105,10 +119,12 @@ private theorem glActionAux_frickeModularFunction (γ : GL (Fin 2) (ZMod N))
   fin_cases i <;> simp [Matrix.vecMul_diagonal, mul_comm]
 
 variable (N) in
-/-- **The right action of `GL(2, ℤ/Nℤ)` on `F_N`.** Writing `γ = g diag(1, det γ)` with
-`g ∈ SL(2, ℤ/Nℤ)`, the element `γ` acts by the fractional linear map of `g` followed by the
-coefficient action `ζ_N ↦ ζ_N^(det γ)` of `diag(1, det γ)`. It sends the Fricke function `f_a`
-to `f_{a γ}` (`TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction`). -/
+/-- *The right action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on $`F_N`.* Writing
+$`\gamma = g \operatorname{diag}(1, \det \gamma)` with
+$`g \in \operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, the element $`\gamma` acts by the fractional
+linear map of $`g` followed by the coefficient action $`\zeta_N \mapsto \zeta_N^{\det \gamma}` of
+$`\operatorname{diag}(1, \det \gamma)`. It sends the Fricke function $`f_a` to $`f_{a \gamma}`
+({forward}`TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction`). -/
 def modularFunctionFieldGLAction :
     GL (Fin 2) (ZMod N) →* (modularFunctionField N ≃+* modularFunctionField N)ᵐᵒᵖ where
   toFun γ := op (glActionAux γ)
@@ -137,7 +153,8 @@ private theorem unop_modularFunctionFieldGLAction (γ : GL (Fin 2) (ZMod N)) :
     unop (modularFunctionFieldGLAction N γ) = glActionAux γ :=
   rfl
 
-/-- `γ ∈ GL(2, ℤ/Nℤ)` acts on cyclotomic constants by `ζ_N ↦ ζ_N^(det γ)`. -/
+/-- $`\gamma \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` acts on cyclotomic constants by
+$`\zeta_N \mapsto \zeta_N^{\det \gamma}`. -/
 @[simp]
 theorem unop_modularFunctionFieldGLAction_modularFunctionFieldConst (γ : GL (Fin 2) (ZMod N))
     (c : Subfield.closure {z : ℂ | z ^ N = 1}) :
@@ -145,7 +162,8 @@ theorem unop_modularFunctionFieldGLAction_modularFunctionFieldConst (γ : GL (Fi
       modularFunctionFieldConst N ((det γ).cyclotomicConjugate c) := by
   rw [unop_modularFunctionFieldGLAction, glActionAux_modularFunctionFieldConst]
 
-/-- `GL(2, ℤ/Nℤ)` fixes every function pulled back from the level-one field `ℚ(j)`. -/
+/-- $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` fixes every function pulled back from the
+level-one field $`\mathbb{Q}(j)`. -/
 @[simp]
 theorem unop_modularFunctionFieldGLAction_modularFunctionFieldMapOfLevelOne
     (γ : GL (Fin 2) (ZMod N)) (F : coeffSubfield ModularGroup.cuspDatumInfty ⊥) :
@@ -153,7 +171,8 @@ theorem unop_modularFunctionFieldGLAction_modularFunctionFieldMapOfLevelOne
       modularFunctionFieldMapOfLevelOne N F := by
   rw [unop_modularFunctionFieldGLAction, glActionAux_modularFunctionFieldMapOfLevelOne]
 
-/-- `γ ∈ GL(2, ℤ/Nℤ)` sends the Fricke function `f_a` to `f_{a γ}`. -/
+/-- $`\gamma \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` sends the Fricke function $`f_a` to
+$`f_{a \gamma}`. -/
 @[simp]
 theorem unop_modularFunctionFieldGLAction_frickeModularFunction (γ : GL (Fin 2) (ZMod N))
     (a : Fin 2 → ZMod N) :
@@ -161,7 +180,8 @@ theorem unop_modularFunctionFieldGLAction_frickeModularFunction (γ : GL (Fin 2)
       frickeModularFunction (a ᵥ* (γ : Matrix (Fin 2) (Fin 2) (ZMod N))) := by
   rw [unop_modularFunctionFieldGLAction, glActionAux_frickeModularFunction]
 
-/-- On `SL(2, ℤ/Nℤ)`, the action of `GL(2, ℤ/Nℤ)` is the fractional linear action. -/
+/-- On $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, the action of
+$`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` is the fractional linear action. -/
 @[simp]
 theorem modularFunctionFieldGLAction_toGL (g : SL(2, ZMod N)) :
     modularFunctionFieldGLAction N g = modularFunctionFieldActionZMod N g := by
@@ -169,8 +189,8 @@ theorem modularFunctionFieldGLAction_toGL (g : SL(2, ZMod N)) :
   rw [unop_modularFunctionFieldGLAction, glActionAux, Matrix.GeneralLinearGroup.slFactor_toGL,
     Matrix.SpecialLinearGroup.coeToGL_det, map_one, one_mul]
 
-/-- On `diag(1, d)`, the action of `GL(2, ℤ/Nℤ)` is the coefficient action
-`ζ_N ↦ ζ_N^d`. -/
+/-- On $`\operatorname{diag}(1, d)`, the action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})`
+is the coefficient action $`\zeta_N \mapsto \zeta_N^d`. -/
 @[simp]
 theorem unop_modularFunctionFieldGLAction_diagGL (d : (ZMod N)ˣ) :
     unop (modularFunctionFieldGLAction N (Matrix.GeneralLinearGroup.diagonal ![1, d])) =
@@ -178,7 +198,7 @@ theorem unop_modularFunctionFieldGLAction_diagGL (d : (ZMod N)ˣ) :
   rw [unop_modularFunctionFieldGLAction, glActionAux, Matrix.GeneralLinearGroup.slFactor_diagGL,
     map_one, unop_one, mul_one, det_diagGL_one_left]
 
-/-- Opposite matrices act in the same way on `F_N`. -/
+/-- Opposite matrices act in the same way on $`F_N`. -/
 @[simp]
 theorem modularFunctionFieldGLAction_neg (γ : GL (Fin 2) (ZMod N)) :
     modularFunctionFieldGLAction N (-γ) = modularFunctionFieldGLAction N γ := by
@@ -186,8 +206,8 @@ theorem modularFunctionFieldGLAction_neg (γ : GL (Fin 2) (ZMod N)) :
     modularFunctionFieldGLAction_toGL,
     modularFunctionFieldActionZMod_neg, map_one, mul_one]
 
-/-- **The kernel of the action of `GL(2, ℤ/Nℤ)` on `F_N` is `{±1}`.** This statement also applies
-when the two signs coincide. -/
+/-- *The kernel of the action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on $`F_N` is
+$`\{\pm 1\}`.* This statement also applies when the two signs coincide. -/
 @[simp]
 theorem modularFunctionFieldGLAction_eq_one_iff (γ : GL (Fin 2) (ZMod N)) :
     modularFunctionFieldGLAction N γ = 1 ↔ γ = 1 ∨ γ = -1 := by
@@ -205,16 +225,17 @@ theorem modularFunctionFieldGLAction_eq_one_iff (γ : GL (Fin 2) (ZMod N)) :
     · exact map_one _
     · rw [modularFunctionFieldGLAction_neg, map_one]
 
-/-- **`GL(2, ℤ/Nℤ)/{±1}` acts faithfully on `F_N`.** Two elements of `GL(2, ℤ/Nℤ)` act in the
-same way exactly when they agree up to sign. -/
+/-- *$`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})/\{\pm 1\}` acts faithfully on $`F_N`.* Two
+elements of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` act in the same way exactly when they
+agree up to sign. -/
 theorem modularFunctionFieldGLAction_eq_iff {γ γ' : GL (Fin 2) (ZMod N)} :
     modularFunctionFieldGLAction N γ = modularFunctionFieldGLAction N γ' ↔
       γ = γ' ∨ γ = -γ' := by
   rw [← mul_inv_eq_one, ← map_inv, ← map_mul, modularFunctionFieldGLAction_eq_one_iff,
     mul_inv_eq_one, mul_inv_eq_iff_eq_mul, neg_one_mul]
 
-/-- The action of `GL(2, ℤ/Nℤ)` on `F_N` is faithful exactly at the positive levels dividing two,
-where the two signs coincide. -/
+/-- The action of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` on $`F_N` is faithful exactly at
+the positive levels dividing two, where the two signs coincide. -/
 theorem modularFunctionFieldGLAction_injective_iff :
     Function.Injective (modularFunctionFieldGLAction N) ↔ N ∣ 2 := by
   have hsign : (-1 : GL (Fin 2) (ZMod N)) = 1 ↔ N ∣ 2 := by
@@ -223,8 +244,8 @@ theorem modularFunctionFieldGLAction_injective_iff :
   rw [← hsign, injective_iff_map_eq_one]
   simp [or_imp]
 
-/-- **At level two, the group acting on `F_2` is `GL(2, ℤ/2ℤ)`, of order six.** The signs `±1`
-coincide modulo two, so no quotient of order three arises. -/
+/-- *At level two, the group acting on $`F_2` is $`\operatorname{GL}(2, \mathbb{Z}/2\mathbb{Z})`, of
+order six.* The signs $`\pm1` coincide modulo two, so no quotient of order three arises. -/
 theorem natCard_range_modularFunctionFieldGLAction_two :
     Nat.card (modularFunctionFieldGLAction 2).range = 6 := by
   rw [← Nat.card_congr (MonoidHom.ofInjective
@@ -232,8 +253,9 @@ theorem natCard_range_modularFunctionFieldGLAction_two :
     Matrix.card_GL_field, ZMod.card, Fin.prod_univ_two]
   norm_num
 
-/-- **The fixed field of `GL(2, ℤ/Nℤ)` is `F₁ = ℚ(j)`.** An element of `F_N` is fixed by every
-`γ ∈ GL(2, ℤ/Nℤ)` exactly when it is pulled back from the level-one field `ℚ(j)`. -/
+/-- *The fixed field of $`\operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` is $`F_1 = \mathbb{Q}(j)`.*
+An element of $`F_N` is fixed by every $`\gamma \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})`
+exactly when it is pulled back from the level-one field $`\mathbb{Q}(j)`. -/
 theorem forall_unop_modularFunctionFieldGLAction_apply_eq_iff {F : modularFunctionField N} :
     (∀ γ : GL (Fin 2) (ZMod N), unop (modularFunctionFieldGLAction N γ) F = F) ↔
       F ∈ (modularFunctionFieldMapOfLevelOne N).fieldRange := by
@@ -247,9 +269,10 @@ theorem forall_unop_modularFunctionFieldGLAction_apply_eq_iff {F : modularFuncti
       RingAut.mul_apply, modularFunctionFieldGLAction_toGL, hSL,
       unop_modularFunctionFieldGLAction_diagGL, hdiag]
 
-/-- **The common stabilizer of the Fricke values at a point.** At `τ` in the upper half-plane
-with `j(τ) ≠ 0, 1728`, an element `M ∈ GL(2, ℤ/Nℤ)` fixes the value at `τ` of every Fricke function
-`f_a`, `a ≠ 0`, of `F_N` exactly when `M = ± 1`. -/
+/-- *The common stabilizer of the Fricke values at a point.* At {lean}`τ` in the upper half-plane
+with $`j(\tau) \ne 0, 1728`, an element $`M \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` fixes
+the value at {lean}`τ` of every Fricke function $`f_a`, $`a \ne 0`, of $`F_N` exactly when
+$`M = \pm 1`. -/
 theorem forall_unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_eq_iff
     {τ : UpperHalfPlane} (h₄ : ModularForm.E₄ τ ≠ 0) (h₆ : ModularForm.E₆ τ ≠ 0)
     (M : GL (Fin 2) (ZMod N)) :

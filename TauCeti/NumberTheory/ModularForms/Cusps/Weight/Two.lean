@@ -10,24 +10,26 @@ public import TauCeti.NumberTheory.ModularForms.Cusps.Residue
 import TauCeti.NumberTheory.ModularForms.SturmBound
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The weight-two cusp codimension bound
 
-For every finite-index subgroup `H` of `SL(2, ℤ)`, the codimension of the cusp forms in
-`M₂(H)` is at most the number of cusps minus one. The same bound holds for every subspace
-disjoint from the cusp forms. This is the upper bound used when comparing a family of
+For every finite-index subgroup $`H` of $`\operatorname{SL}(2, \mathbb{Z})`, the codimension of the
+cusp forms in $`M_2(H)` is at most the number of cusps minus one. The same bound holds for every
+subspace disjoint from the cusp forms. This is the upper bound used when comparing a family of
 weight-two Eisenstein series with the full cusp boundary image.
 
 The bound is stated for any family of cusp representatives meeting every cusp, as needed at
 levels whose cusps are listed explicitly, and then for one representative of each cusp orbit.
 Constant terms at such representatives detect cusp forms. In weight
-two, equivalent representatives have equal constant terms even when `-I ∉ H`. The residue
-relation prevents the constant function `1` from belonging to their image, improving the
+two, equivalent representatives have equal constant terms even when $`-I \notin H`. The residue
+relation prevents the constant function $`1` from belonging to their image, improving the
 general cusp-count bound by one.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_],
   §§3.1, 4.2 and 4.6.
 -/
 
@@ -43,7 +45,7 @@ variable {H : Subgroup SL(2, ℤ)} [H.FiniteIndex]
 variable (H) in
 /-- A subspace of weight-two modular forms disjoint from the cusp forms has dimension at most
 the number of a family of cusp representatives meeting every cusp, minus one. No assumption that
-`-I ∈ H` is needed. -/
+$`-I \in H` is needed. -/
 theorem finrank_le_natCard_sub_one_of_disjoint {ι : Type*} [Finite ι] (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), ∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ)
     {V : Submodule ℂ (ModularForm (H.map (mapGL ℝ)) 2)}
@@ -70,7 +72,7 @@ theorem finrank_le_natCard_sub_one_of_disjoint {ι : Type*} [Finite ι] (r : ι 
 
 variable (H) in
 /-- A subspace of weight-two modular forms disjoint from the cusp forms has dimension at
-most the number of ordinary cusps minus one. No assumption that `-I ∈ H` is needed. -/
+most the number of ordinary cusps minus one. No assumption that $`-I \in H` is needed. -/
 theorem finrank_le_card_cuspOrbit_sub_one_of_disjoint
     {V : Submodule ℂ (ModularForm (H.map (mapGL ℝ)) 2)}
     (hV : Disjoint V (cuspFormSubmodule (H.map (mapGL ℝ)) 2)) :

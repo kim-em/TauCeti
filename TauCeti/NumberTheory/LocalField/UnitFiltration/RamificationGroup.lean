@@ -15,79 +15,91 @@ public import TauCeti.RingTheory.LocalRing.FixedPoints.Basic
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.RingTheory.LocalRing.RamificationGroup.UnitFiltration
 import TauCeti.RingTheory.Valuation.ValuativeRel.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient embeddings of the ramification filtration of a local field
 
-Let `L` be a nonarchimedean local field and let a group `G` act on `L` by ring automorphisms
+Let $`L` be a nonarchimedean local field and let a group $`G` act on $`L` by ring automorphisms
 preserving the ring of integers, so that both the ramification filtration
-`G_i = TauCeti.IsLocalRing.ramificationGroup G 𝒪[L] i` and the ambient-field unit filtration
-`U(L,i) = TauCeti.unitFiltration L i` are defined. The motivating case is the Galois group
-`L ≃ₐ[K] L` of a finite extension of local fields, for which
-`TauCeti.integerRingIsInvariantSubring` supplies the invariance hypothesis.
+$`G_i = \operatorname{ramificationGroup}(G, \mathcal{O}[L], i)` and the ambient-field unit
+filtration $`U(L,i)` = {name}`TauCeti.unitFiltration` applied to $`L` and $`i` are defined. The
+motivating case is the Galois group of $`K`-algebra automorphisms of $`L` for a finite extension
+of local fields, for which
+{name}`TauCeti.integerRingIsInvariantSubring` supplies the invariance hypothesis.
 
-The general discrete-valuation-ring unit-filtration comparison (`uniformizerRatio` and the graded
-embeddings `G_i / G_{i+1} →* UnitFiltrationGraded 𝒪[L] i`) lives in
-`TauCeti.RingTheory.DiscreteValuationRing.RamificationGroup`, while the general local-ring tame
-character `TauCeti.IsLocalRing.tameCharacter G 𝒪[L]`, positive-depth residue coordinates
-`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`, cyclicity, `p`-group, and Sylow
-statements live in `TauCeti.RingTheory.LocalRing.RamificationGroup.Graded`. This file transports
-the unit-filtration embeddings to the ambient-field unit filtration `U(L,i)` via
-`TauCeti.unitFiltrationEquivInteger` and `TauCeti.unitFiltrationGradedEquivInteger`, records the
-valuation and Teichmüller-lift statements specific to local fields, and specializes the general
-`TauCeti.IsLocalRing` theorems to `𝒪[L]` over its `G`-fixed subalgebra (whose residue extension is
-separable because `𝓀[L]` is finite).
+The general discrete-valuation-ring unit-filtration comparison
+({forward (full := TauCeti.uniformizerRatio)}`uniformizerRatio` and the graded embeddings monoid
+homomorphisms from $`G_i / G_{i+1}` to {name}`TauCeti.UnitFiltrationGraded` of $`\mathcal{O}[L]` and
+$`i`) lives in {module}`TauCeti.RingTheory.DiscreteValuationRing.RamificationGroup`, while the
+general local-ring tame character {name}`TauCeti.IsLocalRing.tameCharacter` of $`G` and
+$`\mathcal{O}[L]`, positive-depth residue
+coordinates {name}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`, cyclicity,
+$`p`-group, and Sylow statements live in
+{module}`TauCeti.RingTheory.LocalRing.RamificationGroup.Graded`. This file transports the
+unit-filtration embeddings to the ambient-field unit filtration $`U(L,i)` via
+{name}`TauCeti.unitFiltrationEquivInteger` and {name}`TauCeti.unitFiltrationGradedEquivInteger`,
+records the valuation and Teichmüller-lift statements specific to local fields, and specializes the
+general local-ring theorems to $`\mathcal{O}[L]` over its $`G`-fixed subalgebra (whose residue
+extension is separable because $`\mathcal{k}[L]` is finite).
 
 ## Main definitions
 
-* `TauCeti.uniformizerRatio`: the ratio `σ ϖ / ϖ`, as an element of `U(L,i)`.
-* `TauCeti.ramificationGroupToUnitFiltrationGraded`: the homomorphism
-  `G_i → U(L,i) / U(L,i+1)`, and
-  `TauCeti.ramificationGroupGradedToUnitFiltrationGraded`: the induced embedding `θ_i` on
-  `G_i / G_{i+1}`.
+* {forward}`TauCeti.uniformizerRatio`: the ratio $`\sigma \varpi / \varpi`, as an element of
+  $`U(L,i)`.
+* {forward}`TauCeti.ramificationGroupToUnitFiltrationGraded`: the homomorphism
+  $`G_i \to U(L,i) / U(L,i+1)`, and
+  {forward}`TauCeti.ramificationGroupGradedToUnitFiltrationGraded`: the induced embedding
+  $`\theta_i` on $`G_i / G_{i+1}`.
 
 ## Main results
 
-* `TauCeti.mem_ramificationGroup_natCast_iff_valuation_le`: the valuation form of the
-  ramification filtration, `v(σ x - x) ≤ v(ϖ)^(i+1)` for every integer `x`.
-* `TauCeti.ramificationGroupToUnitFiltrationGraded_eq_of_irreducible` and
-  `TauCeti.ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible`: independence of the
-  choice of uniformizer.
-* `TauCeti.smul_teichmullerLift_of_mem_ramificationGroup_zero`: `G_0` fixes every Teichmüller
-  representative.
-* `TauCeti.mem_ramificationGroup_natCast_iff_smul_sub_mem`: an element of `G_0` lies in `G_n`
-  exactly when it moves a uniformizer by an element of `𝓂[L] ^ (n + 1)`.
-* `TauCeti.smul_div_mem_unitFiltration`: for `σ ∈ G_i`, every ratio `σ y / y` lies in `U(L,i)`.
-* `TauCeti.mem_ramificationGroup_one_of_valuation_pow_sub_one_lt_one`: an element of `G_0` lies in
-  `G_1` once a `p`-power of `σ ϖ / ϖ` is congruent to `1`.
-* `TauCeti.valuation_smul_div_pow_sub_one_lt_one`: if `σ ∈ G_0` fixes an element of valuation
-  `v(a) ^ n`, then `(σ a / a) ^ n` is congruent to `1`.
-* `TauCeti.ker_ramificationGroupToUnitFiltrationGraded` and
-  `TauCeti.ramificationGroupGradedToUnitFiltrationGraded_injective`: the kernel is exactly
-  `G_{i+1}`, and `θ_i` is injective.
-* `TauCeti.isCyclic_ramificationGroupGraded_zero` and
-  `TauCeti.card_ramificationGroupGraded_zero_dvd_card_residueField_sub_one`: the tame quotient
-  is cyclic, of order dividing `q - 1`.
-* `TauCeti.isPGroup_ramificationGroupGraded_natCast_succ` and
-  `TauCeti.isPGroup_ramificationGroup`: the positive-depth graded pieces, and, for a faithful
-  action with finite `G_0`, the positive-depth ramification groups, are `p`-groups.
-* `TauCeti.not_dvd_index_ramificationGroup_one`: the index of `G_1` in `G_0` is prime to `p`.
-* `TauCeti.natCard_ramificationGroup_one`: the order of `G_1` is the `p`-part of the order of `G_0`.
-* `TauCeti.ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero`: `G_1` is
-  trivial exactly when `p` does not divide `Nat.card G_0`, that is when `G_0` is finite of order
-  prime to `p` (the tame case), since `Nat.card G_0 = 0` when `G_0` is infinite.
+* {forward}`TauCeti.mem_ramificationGroup_natCast_iff_valuation_le`: the valuation form of the
+  ramification filtration, $`v(\sigma x - x) \le v(\varpi)^{i+1}` for every integer $`x`.
+* {forward}`TauCeti.ramificationGroupToUnitFiltrationGraded_eq_of_irreducible` and
+  {forward}`TauCeti.ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible`: independence
+  of the choice of uniformizer.
+* {forward}`TauCeti.smul_teichmullerLift_of_mem_ramificationGroup_zero`: $`G_0` fixes every
+  Teichmüller representative.
+* {forward}`TauCeti.mem_ramificationGroup_natCast_iff_smul_sub_mem`: an element of $`G_0` lies in
+  $`G_n` exactly when it moves a uniformizer by an element of $`\mathcal{m}[L]^{n + 1}`.
+* {forward}`TauCeti.smul_div_mem_unitFiltration`: for $`\sigma \in G_i`, every ratio $`\sigma y / y`
+  lies in $`U(L,i)`.
+* {forward}`TauCeti.mem_ramificationGroup_one_of_valuation_pow_sub_one_lt_one`: an element of $`G_0`
+  lies in $`G_1` once a $`p`-power of $`\sigma \varpi / \varpi` is congruent to $`1`.
+* {forward}`TauCeti.valuation_smul_div_pow_sub_one_lt_one`: if $`\sigma \in G_0` fixes an element of
+  valuation $`v(a)^n`, then $`(\sigma a / a)^n` is congruent to $`1`.
+* {forward}`TauCeti.ker_ramificationGroupToUnitFiltrationGraded` and
+  {forward}`TauCeti.ramificationGroupGradedToUnitFiltrationGraded_injective`: the kernel is exactly
+  $`G_{i+1}`, and $`\theta_i` is injective.
+* {forward}`TauCeti.isCyclic_ramificationGroupGraded_zero` and
+  {forward}`TauCeti.card_ramificationGroupGraded_zero_dvd_card_residueField_sub_one`: the tame
+  quotient is cyclic, of order dividing $`q - 1`.
+* {forward}`TauCeti.isPGroup_ramificationGroupGraded_natCast_succ` and
+  {forward}`TauCeti.isPGroup_ramificationGroup`: the positive-depth graded pieces, and, for a
+  faithful action with finite $`G_0`, the positive-depth ramification groups, are $`p`-groups.
+* {forward}`TauCeti.not_dvd_index_ramificationGroup_one`: the index of $`G_1` in $`G_0` is prime to
+  $`p`.
+* {forward}`TauCeti.natCard_ramificationGroup_one`: the order of $`G_1` is the $`p`-part of the
+  order of $`G_0`.
+* {forward}`TauCeti.ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero`: $`G_1` is
+  trivial exactly when $`p` does not divide {forward_lean}`Nat.card G_0`, that is when $`G_0` is
+  finite of order prime to $`p` (the tame case), since {forward_lean}`Nat.card G_0 = 0` when $`G_0`
+  is infinite.
 
 ## Implementation notes
 
-The ramification groups are indexed by `ℤ` and the unit filtration by `ℕ`. Every general statement
-below therefore fixes a natural index `i` and reads the ramification group at `(i : ℤ)`. Since the
-residue field `𝓀[L]` of a local field is finite, any group action on `𝒪[L]` has a separable residue
-extension over its fixed subring, so the DVR injectivity results apply without specifying a base
-field.
+The ramification groups are indexed by $`\mathbb{Z}` and the unit filtration by $`\mathbb{N}`. Every
+general statement below therefore fixes a natural index $`i` and reads the ramification group at
+$`(i : \mathbb{Z})`. Since the residue field $`\mathcal{k}[L]` of a local field is finite, any group
+action on $`\mathcal{O}[L]` has a separable residue extension over its fixed subring, so the DVR
+injectivity results apply without specifying a base field.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2, Propositions 5 to 7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2, Propositions 5 to 7.
 -/
 
 public section
@@ -105,25 +117,25 @@ variable {ϖ : 𝒪[L]} {i : ℕ} {σ : G}
 /-! ### The valuation form of the ramification filtration -/
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- The displacement `σ y - y` of an integer of `L`, read in `L`. -/
+/-- The displacement $`\sigma y - y` of an integer of {lean}`L`, read in {lean}`L`. -/
 private theorem coe_smul_sub_integer (σ : G) (y : 𝒪[L]) :
     ((σ • y - y : 𝒪[L]) : L) = σ • (y : L) - (y : L) := by
   rw [AddSubgroupClass.coe_sub, coe_smul_integer]
 
-/-- Lying in a power of the maximal ideal, for a difference `σ y - y`, is a valuation inequality
-measured against a uniformizer. -/
+/-- Lying in a power of the maximal ideal, for a difference $`\sigma y - y`, is a valuation
+inequality measured against a uniformizer. -/
 private theorem sub_mem_maximalIdeal_pow_iff (hϖ : Irreducible ϖ) (σ : G) (y : 𝒪[L]) (n : ℕ) :
     σ • y - y ∈ 𝓂[L] ^ n ↔ valuation L (σ • (y : L) - (y : L)) ≤ valuation L (ϖ : L) ^ n := by
   rw [← coe_smul_sub_integer]
   exact Set.ext_iff.mp
     (hϖ.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow (valuation L) n) (σ • y - y)
 
-/-- **Serre's valuation form** of the ramification filtration: `σ` lies in `G_i` exactly when it
-moves every integer of `L` by an element of valuation at most `v(ϖ) ^ (i + 1)`, for `ϖ` a
-uniformizer. The left-hand side does not mention `ϖ`, so neither side depends on the choice.
-The same condition read through the additive valuation of the discrete valuation ring `𝒪[L]` is
-`TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_addVal`; the multiplicative form below is the
-one in which the unit filtration is stated. -/
+/-- *Serre's valuation form* of the ramification filtration: {lean}`σ` lies in $`G_i` exactly when
+it moves every integer of {lean}`L` by an element of valuation at most $`v(\varpi)^{i + 1}`, for
+{lean}`ϖ` a uniformizer. The left-hand side does not mention {lean}`ϖ`, so neither side depends on
+the choice. The same condition read through the additive valuation of the discrete valuation ring
+$`\mathcal{O}[L]` is {name}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_addVal`; the
+multiplicative form below is the one in which the unit filtration is stated. -/
 theorem mem_ramificationGroup_natCast_iff_valuation_le (hϖ : Irreducible ϖ) :
     σ ∈ ramificationGroup G 𝒪[L] (i : ℤ) ↔
       ∀ y : 𝒪[L], valuation L (σ • (y : L) - (y : L)) ≤ valuation L (ϖ : L) ^ (i + 1) := by
@@ -132,8 +144,8 @@ theorem mem_ramificationGroup_natCast_iff_valuation_le (hϖ : Irreducible ϖ) :
 
 /-! ### The ratio of a uniformizer -/
 
-/-- For `σ` in the `i`-th ramification group and `x` a unit of `𝒪[L]`, the ratio `σ x / x` lies
-one step deeper in the unit filtration, in `U(L, i+1)`. -/
+/-- For {lean}`σ` in the {lean}`i`-th ramification group and {lean}`x` a unit of $`\mathcal{O}[L]`,
+the ratio $`\sigma x / x` lies one step deeper in the unit filtration, in $`U(L, i+1)`. -/
 theorem mem_unitFiltration_succ_of_val_eq_smul_div
     (hσ : σ ∈ ramificationGroup G 𝒪[L] (i : ℤ)) {x y : Lˣ} (hx : x ∈ unitFiltration L 0)
     (hy : (y : L) = σ • (x : L) / (x : L)) : y ∈ unitFiltration L (i + 1) := by
@@ -147,8 +159,9 @@ theorem mem_unitFiltration_succ_of_val_eq_smul_div
     ⟨w, unitsMap_div_mem_unitFiltration_succ hσ u⟩).property
 
 variable (i) in
-/-- The ratio `σ ϖ / ϖ` of a uniformizer `ϖ` and its image under an element `σ` of the `i`-th
-ramification group, as an element of the `i`-th step `U(L,i)` of the unit filtration. -/
+/-- The ratio $`\sigma \varpi / \varpi` of a uniformizer {lean}`ϖ` and its image under an element
+{lean}`σ` of the {lean}`i`-th ramification group, as an element of the {lean}`i`-th step $`U(L,i)`
+of the unit filtration. -/
 def uniformizerRatio (hϖ : Irreducible ϖ) (σ : ramificationGroup G 𝒪[L] (i : ℤ)) :
     unitFiltration L i :=
   (unitFiltrationEquivInteger i).symm
@@ -163,8 +176,8 @@ theorem coe_uniformizerRatio (hϖ : Irreducible ϖ) (σ : ramificationGroup G �
   simp [← Subring.coe_mul, TauCeti.IsDiscreteValuationRing.mul_coe_uniformizerRatio,
     coe_smul_integer]
 
-/-- For `σ` in the `i`-th ramification group and `ϖ` a uniformizer, the ratio `σ ϖ / ϖ` lies in
-the `i`-th step `U(L,i)` of the unit filtration. -/
+/-- For {lean}`σ` in the {lean}`i`-th ramification group and {lean}`ϖ` a uniformizer, the ratio
+$`\sigma \varpi / \varpi` lies in the {lean}`i`-th step $`U(L,i)` of the unit filtration. -/
 theorem mem_unitFiltration_of_val_eq_smul_div (hϖ : Irreducible ϖ)
     (hσ : σ ∈ ramificationGroup G 𝒪[L] (i : ℤ)) {y : Lˣ}
     (hy : (y : L) = σ • (ϖ : L) / (ϖ : L)) : y ∈ unitFiltration L i := by
@@ -172,10 +185,10 @@ theorem mem_unitFiltration_of_val_eq_smul_div (hϖ : Irreducible ϖ)
     Units.ext (by rw [hy, coe_uniformizerRatio])
   exact hy' ▸ (uniformizerRatio i hϖ ⟨σ, hσ⟩).property
 
-/-- For `σ` in the `i`-th ramification group, the ratio `σ y / y` of any nonzero `y` lies in the
-`i`-th step `U(L,i)` of the unit filtration. For a uniformizer this is
-`TauCeti.mem_unitFiltration_of_val_eq_smul_div`, and for a unit it is one step deeper, by
-`TauCeti.mem_unitFiltration_succ_of_val_eq_smul_div`. -/
+/-- For {lean}`σ` in the {lean}`i`-th ramification group, the ratio $`\sigma y / y` of any nonzero
+{lean}`y` lies in the {lean}`i`-th step $`U(L,i)` of the unit filtration. For a uniformizer this is
+{name}`TauCeti.mem_unitFiltration_of_val_eq_smul_div`, and for a unit it is one step deeper, by
+{name}`TauCeti.mem_unitFiltration_succ_of_val_eq_smul_div`. -/
 theorem smul_div_mem_unitFiltration (hσ : σ ∈ ramificationGroup G 𝒪[L] (i : ℤ)) {y z : Lˣ}
     (hz : (z : L) = σ • (y : L) / (y : L)) : z ∈ unitFiltration L i := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[L]
@@ -196,10 +209,10 @@ theorem smul_div_mem_unitFiltration (hσ : σ ∈ ramificationGroup G 𝒪[L] (i
 /-! ### The quotient homomorphism -/
 
 variable (i) in
-/-- The **quotient homomorphism** attached to a uniformizer `ϖ`: the homomorphism
-`G_i → U(L,i) / U(L,i+1)` carrying `σ` to the class of `σ ϖ / ϖ`. It kills `G_{i+1}`, so it may
-fail to be injective; the map it induces on `G_i / G_{i+1}` is the embedding `θ_i` of
-`TauCeti.ramificationGroupGradedToUnitFiltrationGraded`. -/
+/-- The *quotient homomorphism* attached to a uniformizer {lean}`ϖ`: the homomorphism
+$`G_i \to U(L,i) / U(L,i+1)` carrying $`\sigma` to the class of $`\sigma \varpi / \varpi`. It kills
+$`G_{i+1}`, so it may fail to be injective; the map it induces on $`G_i / G_{i+1}` is the embedding
+$`\theta_i` of {forward}`TauCeti.ramificationGroupGradedToUnitFiltrationGraded`. -/
 def ramificationGroupToUnitFiltrationGraded (hϖ : Irreducible ϖ) :
     ramificationGroup G 𝒪[L] (i : ℤ) →* UnitFiltrationGraded L i :=
   (unitFiltrationGradedEquivInteger (K := L) i).symm.toMonoidHom.comp
@@ -213,7 +226,7 @@ theorem ramificationGroupToUnitFiltrationGraded_apply (hϖ : Irreducible ϖ)
   simp [ramificationGroupToUnitFiltrationGraded, uniformizerRatio]
 
 /-- The quotient homomorphism does not depend on the choice of uniformizer: two uniformizers
-differ by a unit of `𝒪[L]`, and `σ` moves that unit inside `U(L,i+1)`. -/
+differ by a unit of $`\mathcal{O}[L]`, and $`\sigma` moves that unit inside $`U(L,i+1)`. -/
 theorem ramificationGroupToUnitFiltrationGraded_eq_of_irreducible {ϖ' : 𝒪[L]}
     (hϖ : Irreducible ϖ) (hϖ' : Irreducible ϖ') :
     ramificationGroupToUnitFiltrationGraded (G := G) i hϖ =
@@ -224,8 +237,8 @@ theorem ramificationGroupToUnitFiltrationGraded_eq_of_irreducible {ϖ' : 𝒪[L]
 
 /-! ### Teichmüller lifts and valuation criteria -/
 
-/-- An element of the inertia group `G_0` fixes every Teichmüller representative: its image is
-again fixed by the `q`-th power map and has the same residue. -/
+/-- An element of the inertia group $`G_0` fixes every Teichmüller representative: its image is
+again fixed by the $`q`-th power map and has the same residue. -/
 @[simp]
 theorem smul_teichmullerLift_of_mem_ramificationGroup_zero
     (hσ : σ ∈ ramificationGroup G 𝒪[L] 0) (a : 𝓀[L]) :
@@ -235,30 +248,31 @@ theorem smul_teichmullerLift_of_mem_ramificationGroup_zero
     rwa [← residue_eq_zero_iff, map_sub, sub_eq_zero, residue_teichmullerLift] at h
   · rw [← smul_pow', teichmullerLift_pow_natCard]
 
-/-- The residue field of `L` is separable over the residue field of the invariant subring of
-`𝒪[L]`, because it is finite, hence perfect. So the invariant subring, which is local by
-`TauCeti.FixedPoints.isLocalRing_subalgebra`, is a base ring for the uniformizer criterion
-`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem` and the graded embeddings of
-`TauCeti.RingTheory.LocalRing.RamificationGroup.Graded`. -/
+/-- The residue field of {lean}`L` is separable over the residue field of the invariant subring of
+$`\mathcal{O}[L]`, because it is finite, hence perfect. So the invariant subring, which is local by
+{name}`TauCeti.FixedPoints.isLocalRing_subalgebra`, is a base ring for the uniformizer criterion
+{name}`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem` and the graded embeddings
+of {module}`TauCeti.RingTheory.LocalRing.RamificationGroup.Graded`. -/
 instance instIsSeparableResidueFieldFixedPointsSubalgebra :
     Algebra.IsSeparable (ResidueField (FixedPoints.subalgebra ℤ 𝒪[L] G)) 𝓀[L] := by
   have : Finite (ResidueField (FixedPoints.subalgebra ℤ 𝒪[L] G)) :=
     Finite.of_injective _ (algebraMap _ 𝓀[L]).injective
   infer_instance
 
-/-- **Membership in the ramification filtration is decided at a uniformizer**: an element `σ` of
-the inertia group `G_0` lies in `G_n` exactly when `σ ϖ ≡ ϖ` modulo `𝓂[L] ^ (n + 1)`. This is the
-local-field case of `TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem`, over the
-invariant subring of `𝒪[L]`. -/
+/-- *Membership in the ramification filtration is decided at a uniformizer*: an element {lean}`σ` of
+the inertia group $`G_0` lies in $`G_n` exactly when $`\sigma \varpi \equiv \varpi` modulo
+$`\mathcal{m}[L]^{n + 1}`. This is the local-field case of
+{name}`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem`, over the invariant
+subring of $`\mathcal{O}[L]`. -/
 theorem mem_ramificationGroup_natCast_iff_smul_sub_mem (hϖ : Irreducible ϖ)
     (hσ : σ ∈ ramificationGroup G 𝒪[L] 0) {n : ℕ} :
     σ ∈ ramificationGroup G 𝒪[L] (n : ℤ) ↔ σ • ϖ - ϖ ∈ 𝓂[L] ^ (n + 1) :=
   IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem (FixedPoints.subalgebra ℤ 𝒪[L] G)
     hϖ.maximalIdeal_eq hσ
 
-/-- An element of the inertia group `G_0` lies in `G_1` as soon as the ratio `σ ϖ / ϖ` of a
-uniformizer `ϖ` has a `p`-power congruent to `1` modulo the maximal ideal, for `p` the residue
-characteristic. -/
+/-- An element of the inertia group $`G_0` lies in $`G_1` as soon as the ratio
+$`\sigma \varpi / \varpi` of a uniformizer {lean}`ϖ` has a {lean}`p`-power congruent to $`1` modulo
+the maximal ideal, for {lean}`p` the residue characteristic. -/
 theorem mem_ramificationGroup_one_of_valuation_pow_sub_one_lt_one (hϖ : Irreducible ϖ)
     (hσ : σ ∈ ramificationGroup G 𝒪[L] 0) (p k : ℕ) [CharP 𝓀[L] p]
     (h : valuation L ((σ • (ϖ : L) / (ϖ : L)) ^ p ^ k - 1) < 1) :
@@ -275,8 +289,9 @@ theorem mem_ramificationGroup_one_of_valuation_pow_sub_one_lt_one (hϖ : Irreduc
       Subring.coe_subtype]
   simpa [hcoe] using h
 
-/-- For `σ` in the inertia group `G_0` fixing an element `b` of valuation `v(a) ^ n`, the `n`-th
-power of the ratio `σ a / a` is congruent to `1` modulo the maximal ideal. -/
+/-- For {lean}`σ` in the inertia group $`G_0` fixing an element {lean}`b` of valuation $`v(a)^n`,
+the {lean}`n`-th power of the ratio $`\sigma a / a` is congruent to $`1` modulo the maximal ideal.
+-/
 theorem valuation_smul_div_pow_sub_one_lt_one (hσ : σ ∈ ramificationGroup G 𝒪[L] 0)
     {a b : L} {n : ℕ} (ha : a ≠ 0) (hab : valuation L b = valuation L a ^ n) (hσb : σ • b = b) :
     valuation L ((σ • a / a) ^ n - 1) < 1 := by
@@ -311,7 +326,8 @@ theorem valuation_smul_div_pow_sub_one_lt_one (hσ : σ ∈ ramificationGroup G 
 /-! ### The kernel and the embedding of the graded pieces -/
 
 /-- The kernel of the quotient homomorphism, as a valuation condition at the chosen uniformizer:
-`σ` is killed exactly when it moves `ϖ` one step deeper than membership in `G_i` requires. -/
+{lean}`σ` is killed exactly when it moves {lean}`ϖ` one step deeper than membership in $`G_i`
+requires. -/
 theorem mem_ker_ramificationGroupToUnitFiltrationGraded_iff (hϖ : Irreducible ϖ)
     {σ : ramificationGroup G 𝒪[L] (i : ℤ)} :
     σ ∈ (ramificationGroupToUnitFiltrationGraded i hϖ).ker ↔
@@ -321,7 +337,7 @@ theorem mem_ker_ramificationGroupToUnitFiltrationGraded_iff (hϖ : Irreducible �
     TauCeti.IsDiscreteValuationRing.mem_ker_ramificationGroupToUnitFiltrationGraded_iff hϖ,
     sub_mem_maximalIdeal_pow_iff hϖ]
 
-/-- The next step `G_{i+1}` of the ramification filtration is killed by the quotient
+/-- The next step $`G_{i+1}` of the ramification filtration is killed by the quotient
 homomorphism. -/
 theorem ramificationGroup_succ_subgroupOf_le_ker (hϖ : Irreducible ϖ) :
     (ramificationGroup G 𝒪[L] ((i : ℤ) + 1)).subgroupOf (ramificationGroup G 𝒪[L] (i : ℤ)) ≤
@@ -330,8 +346,8 @@ theorem ramificationGroup_succ_subgroupOf_le_ker (hϖ : Irreducible ϖ) :
     MonoidHom.ker_mulEquiv_comp]
   exact TauCeti.IsDiscreteValuationRing.ramificationGroup_succ_subgroupOf_le_ker i hϖ
 
-/-- **The kernel of the quotient homomorphism is exactly `G_{i+1}`**, which is what makes the
-induced `θ_i` on `G_i / G_{i+1}` an embedding. -/
+/-- *The kernel of the quotient homomorphism is exactly $`G_{i+1}`*, which is what makes the
+induced $`\theta_i` on $`G_i / G_{i+1}` an embedding. -/
 theorem ker_ramificationGroupToUnitFiltrationGraded (hϖ : Irreducible ϖ) :
     (ramificationGroupToUnitFiltrationGraded i hϖ).ker =
       (ramificationGroup G 𝒪[L] ((i : ℤ) + 1)).subgroupOf (ramificationGroup G 𝒪[L] (i : ℤ)) := by
@@ -341,9 +357,10 @@ theorem ker_ramificationGroupToUnitFiltrationGraded (hϖ : Irreducible ϖ) :
     (FixedPoints.subalgebra ℤ 𝒪[L] G) i hϖ
 
 variable (i) in
-/-- The **quotient map** `θ_i : G_i / G_{i+1} →* U(L,i) / U(L,i+1)`, induced by
-`σ ↦ σ ϖ / ϖ` for a uniformizer `ϖ`. It is an embedding
-(`TauCeti.ramificationGroupGradedToUnitFiltrationGraded_injective`). -/
+/-- The *quotient map* $`\theta_i`, a monoid homomorphism from $`G_i / G_{i+1}` to
+$`U(L,i) / U(L,i+1)`, induced by $`\sigma \mapsto \sigma \varpi / \varpi` for a uniformizer
+{lean}`ϖ`. It is an embedding
+({forward}`TauCeti.ramificationGroupGradedToUnitFiltrationGraded_injective`). -/
 def ramificationGroupGradedToUnitFiltrationGraded (hϖ : Irreducible ϖ) :
     RamificationGroupGraded G 𝒪[L] (i : ℤ) →* UnitFiltrationGraded L i :=
   (unitFiltrationGradedEquivInteger (K := L) i).symm.toMonoidHom.comp
@@ -356,7 +373,7 @@ theorem ramificationGroupGradedToUnitFiltrationGraded_mk (hϖ : Irreducible ϖ)
       QuotientGroup.mk (uniformizerRatio i hϖ σ) := by
   simp [ramificationGroupGradedToUnitFiltrationGraded, uniformizerRatio]
 
-/-- **The quotient embeddings are injective.** -/
+/-- *The quotient embeddings are injective.* -/
 theorem ramificationGroupGradedToUnitFiltrationGraded_injective (hϖ : Irreducible ϖ) :
     Function.Injective (ramificationGroupGradedToUnitFiltrationGraded (G := G) i hϖ) :=
   (unitFiltrationGradedEquivInteger i).symm.injective.comp
@@ -375,38 +392,39 @@ theorem ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible {ϖ' : �
 /-! ### The tame quotient -/
 
 variable (G L) in
-/-- **The tame quotient is cyclic**: the tame character `TauCeti.IsLocalRing.tameCharacterGraded`
-embeds `G_0 / G_1` into the multiplicative group of the residue field, which is cyclic because the
-residue field is finite. Unlike `TauCeti.IsLocalRing.isCyclic_ramificationGroupGraded_zero`, no
-finiteness of `G_0 / G_1` is assumed. -/
+/-- *The tame quotient is cyclic*: the tame character
+{name}`TauCeti.IsLocalRing.tameCharacterGraded` embeds $`G_0 / G_1` into the multiplicative group of
+the residue field, which is cyclic because the residue field is finite. Unlike
+{name}`TauCeti.IsLocalRing.isCyclic_ramificationGroupGraded_zero`, no finiteness of $`G_0 / G_1` is
+assumed. -/
 theorem isCyclic_ramificationGroupGraded_zero :
     IsCyclic (RamificationGroupGraded G 𝒪[L] (0 : ℤ)) :=
   isCyclic_of_injective _
     (IsLocalRing.tameCharacterGraded_injective (G := G) (FixedPoints.subalgebra ℤ 𝒪[L] G))
 
 variable (G L) in
-/-- The order of the tame quotient `G_0 / G_1` divides `q - 1`, for `q` the cardinality of the
+/-- The order of the tame quotient $`G_0 / G_1` divides $`q - 1`, for $`q` the cardinality of the
 residue field. -/
 theorem card_ramificationGroupGraded_zero_dvd_card_residueField_sub_one :
     Nat.card (RamificationGroupGraded G 𝒪[L] (0 : ℤ)) ∣ Nat.card 𝓀[L] - 1 :=
   IsLocalRing.card_ramificationGroupGraded_zero_dvd_card_residueField_sub_one G 𝒪[L]
     (FixedPoints.subalgebra ℤ 𝒪[L] G)
 
-/-! ### Wild inertia is a `p`-group -/
+/-! ### Wild inertia is a $`p`-group -/
 
 variable (G) in
-/-- At positive depth `i`, the graded piece `G_i / G_{i+1}` is a `p`-group for the residue
-characteristic `p`. This is the local-field case of
-`TauCeti.IsLocalRing.isPGroup_ramificationGroupGraded`. -/
+/-- At positive depth {lean}`i`, the graded piece $`G_i / G_{i+1}` is a {lean}`p`-group for the
+residue characteristic {lean}`p`. This is the local-field case of
+{name}`TauCeti.IsLocalRing.isPGroup_ramificationGroupGraded`. -/
 theorem isPGroup_ramificationGroupGraded_natCast_succ (p : ℕ) [CharP 𝓀[L] p] (i : ℕ) :
     IsPGroup p (RamificationGroupGraded G 𝒪[L] ((i + 1 : ℕ) : ℤ)) :=
   IsLocalRing.isPGroup_ramificationGroupGraded p (by omega)
 
 variable (G) in
-/-- **The positive-depth ramification groups are `p`-groups**, for `p` the residue
-characteristic, whenever the action is faithful and `G_0` is finite; in particular the wild
-inertia group `G_1` is a `p`-group. This is the local-field case of
-`TauCeti.IsLocalRing.isPGroup_ramificationGroup`. -/
+/-- *The positive-depth ramification groups are {lean}`p`-groups*, for {lean}`p` the residue
+characteristic, whenever the action is faithful and $`G_0` is finite; in particular the wild
+inertia group $`G_1` is a {lean}`p`-group. This is the local-field case of
+{name}`TauCeti.IsLocalRing.isPGroup_ramificationGroup`. -/
 theorem isPGroup_ramificationGroup (p : ℕ) [CharP 𝓀[L] p] [FaithfulSMul G 𝒪[L]]
     [Finite (ramificationGroup G 𝒪[L] 0)] {i : ℤ} (hi : 0 < i) :
     IsPGroup p (ramificationGroup G 𝒪[L] i) :=
@@ -415,9 +433,9 @@ theorem isPGroup_ramificationGroup (p : ℕ) [CharP 𝓀[L] p] [FaithfulSMul G �
 /-! ### Wild inertia as the Sylow subgroup of inertia -/
 
 variable (G) in
-/-- The index of `G_1` in `G_0` is prime to the residue characteristic `p`. This is the local-field
-case of `TauCeti.IsLocalRing.not_dvd_index_ramificationGroup_one`, where `G_0 / G_1` is finite
-because it embeds in `𝓀[L]ˣ`. -/
+/-- The index of $`G_1` in $`G_0` is prime to the residue characteristic {lean}`p`. This is the
+local-field case of {name}`TauCeti.IsLocalRing.not_dvd_index_ramificationGroup_one`, where
+$`G_0 / G_1` is finite because it embeds in $`\mathcal{k}[L]^x`. -/
 theorem not_dvd_index_ramificationGroup_one (p : ℕ) [CharP 𝓀[L] p] :
     ¬p ∣ ((ramificationGroup G 𝒪[L] 1).subgroupOf
       (ramificationGroup G 𝒪[L] 0)).index := by
@@ -427,7 +445,7 @@ theorem not_dvd_index_ramificationGroup_one (p : ℕ) [CharP 𝓀[L] p] :
 
 variable (G) in
 /-- The order of wild inertia is the residue-characteristic part of the order of inertia:
-`#G_1 = p ^ (v_p #G_0)`. -/
+$`\#G_1 = p^{v_p(\#G_0)}`. -/
 theorem natCard_ramificationGroup_one (p : ℕ) [CharP 𝓀[L] p]
     [FaithfulSMul G 𝒪[L]] [Finite (ramificationGroup G 𝒪[L] 0)] :
     Nat.card (ramificationGroup G 𝒪[L] 1) =
@@ -436,11 +454,12 @@ theorem natCard_ramificationGroup_one (p : ℕ) [CharP 𝓀[L] p]
   exact IsLocalRing.natCard_ramificationGroup_one G 𝒪[L] (FixedPoints.subalgebra ℤ 𝒪[L] G) p
 
 variable (G) in
-/-- **Wild inertia is trivial exactly in the tame case.** For the residue characteristic `p`, the
-first ramification group `G_1` is trivial if and only if `p` does not divide `Nat.card G_0`, that
-is, if and only if the inertia group `G_0` is finite of order prime to `p`: when `G_0` is infinite,
-`Nat.card G_0 = 0`, and `G_1` is nontrivial because `G_0 / G_1` embeds in the finite group
-`𝓀[L]ˣ`. When `G_0` is finite, `G_1` is its Sylow `p`-subgroup. -/
+/-- *Wild inertia is trivial exactly in the tame case.* For the residue characteristic {lean}`p`,
+the first ramification group $`G_1` is trivial if and only if {lean}`p` does not divide
+{forward_lean}`Nat.card G_0`, that is, if and only if the inertia group $`G_0` is finite of order
+prime to {lean}`p`: when $`G_0` is infinite, {forward_lean}`Nat.card G_0 = 0`, and $`G_1` is
+nontrivial because $`G_0 / G_1` embeds in the finite group $`\mathcal{k}[L]^x`. When $`G_0` is
+finite, $`G_1` is its Sylow {lean}`p`-subgroup. -/
 theorem ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero (p : ℕ)
     [CharP 𝓀[L] p] [FaithfulSMul G 𝒪[L]] :
     ramificationGroup G 𝒪[L] 1 = ⊥ ↔ ¬ p ∣ Nat.card (ramificationGroup G 𝒪[L] 0) := by

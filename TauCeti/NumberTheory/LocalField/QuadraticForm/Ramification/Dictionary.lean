@@ -13,47 +13,52 @@ public import TauCeti.NumberTheory.LocalField.UnitSquareClasses
 
 import TauCeti.NumberTheory.LocalField.SquareClass
 import TauCeti.RingTheory.Finite.ArtinSchreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification dictionary for the quadratic defect
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0`, and write `e = v_K(2)`. Call `a ∈ Kˣ` an
-*unramified class* when an element `b ∈ Kˣ` is a norm from `K(√a)`, that is `b = x² - a y²` for
-some `x y : K`, exactly when `v_K(b)` is even. `TauCeti.exists_unramified_class` produces one. This
-file shows that the unramified class is unique up to squares and identifies it through the
-quadratic defect: for a nonsquare `a`, the extension `K(√a)/K` is unramified, in this norm-equation
-sense, exactly when the defect exponent `δ(a)` is even, and among the unit square classes exactly
-one has defect `4 𝒪[K] = 𝓂[K]^{2e}`, namely the unramified one.
+Let $`K` be a nonarchimedean local field with $`2 \ne 0`, and write $`e = v_K(2)`. Call $`a \in K^x`
+an _unramified class_ when an element $`b \in K^x` is a norm from $`K(\sqrt{a})`, that is
+$`b = x^2 - a y^2` for some $`x, y \in K`, exactly when $`v_K(b)` is even.
+{name}`TauCeti.exists_unramified_class` produces one. This file shows that the unramified class is
+unique up to squares and identifies it through the quadratic defect: for a nonsquare $`a`, the
+extension $`K(\sqrt{a})/K` is unramified, in this norm-equation sense, exactly when the defect
+exponent $`\delta(a)` is even, and among the unit square classes exactly one has defect
+$`4 \mathcal{O}[K] = \mathcal{m}[K]^{2e}`, namely the unramified one.
 
-The square criterion for units of the form `1 + 4m` uses the Artin–Schreier class of the residue
-of `m`. It identifies the nonsquare unit class of even defect exponent and connects that class to
+The square criterion for units of the form $`1 + 4m` uses the Artin–Schreier class of the residue
+of $`m`. It identifies the nonsquare unit class of even defect exponent and connects that class to
 the norm criterion for unramified quadratic extensions.
 
-The nonsquares of `U(K, 2e)` all have the maximal defect exponent `2e`, so `U(K, 2e)` meets exactly
-two square classes. Since `U(K, 0)` meets `2 q^e` square classes, where `q` is the cardinality of
-the residue field, the subgroup `U(K, 2e) · (𝒪[K]ˣ)²` has index `q^e` in `𝒪[K]ˣ`.
+The nonsquares of $`U(K, 2e)` all have the maximal defect exponent $`2e`, so $`U(K, 2e)` meets
+exactly two square classes. Since $`U(K, 0)` meets $`2 q^e` square classes, where $`q` is the
+cardinality of the residue field, the subgroup $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` has index
+$`q^e` in $`\mathcal{O}[K]^x`.
 
 ## Main results
 
-* `TauCeti.exists_defectExponent_mul_sq_eq_two_mul_natCastValuation`: a nonsquare of even defect
-  exponent is, up to squares, a unit of defect exponent `2 v_K(2)`.
-* `TauCeti.isSquare_mul_of_even_defectExponent`: the nonsquares of even defect exponent form a
-  single square class.
-* `TauCeti.isSquare_mul_of_mem_unitFiltration_two_mul_dyadicLevel`: two nonsquares of `U(K, 2e)`
-  differ by a square.
-* `TauCeti.relIndex_square_unitFiltration_two_mul_dyadicLevel`: `U(K, 2e)` meets exactly two
-  square classes.
-* `TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`: `U(K, 2e) · (𝒪[K]ˣ)²` has
-  index `q^e` in `𝒪[K]ˣ`.
-* `TauCeti.unramified_class_iff_even_defectExponent`: the ramification dictionary, `a` is an
-  unramified class exactly when `δ(a)` is even.
-* `TauCeti.unramified_class_unique`: the unramified class is unique up to squares.
-* `TauCeti.defectExponent_eq_two_mul_natCastValuation_iff_isSquare_mul`: a unit has defect
-  `4 𝒪[K]` exactly when it lies in the unramified class.
+* {forward}`TauCeti.exists_defectExponent_mul_sq_eq_two_mul_natCastValuation`: a nonsquare of even
+  defect exponent is, up to squares, a unit of defect exponent $`2 v_K(2)`.
+* {forward}`TauCeti.isSquare_mul_of_even_defectExponent`: the nonsquares of even defect exponent
+  form a single square class.
+* {forward}`TauCeti.isSquare_mul_of_mem_unitFiltration_two_mul_dyadicLevel`: two nonsquares of
+  $`U(K, 2e)` differ by a square.
+* {forward}`TauCeti.relIndex_square_unitFiltration_two_mul_dyadicLevel`: $`U(K, 2e)` meets exactly
+  two square classes.
+* {forward}`TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`:
+  $`U(K, 2e) \cdot (\mathcal{O}[K]^x)^2` has index $`q^e` in $`\mathcal{O}[K]^x`.
+* {forward}`TauCeti.unramified_class_iff_even_defectExponent`: the ramification dictionary, $`a` is
+  an unramified class exactly when $`\delta(a)` is even.
+* {forward}`TauCeti.unramified_class_unique`: the unramified class is unique up to squares.
+* {forward}`TauCeti.defectExponent_eq_two_mul_natCastValuation_iff_isSquare_mul`: a unit has defect
+  $`4 \mathcal{O}[K]` exactly when it lies in the unramified class.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -65,8 +70,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- In residue characteristic two, a unit of defect exponent `2 v_K(2)` is `ξ² (1 + 4m)` for some
-`ξ ∈ Kˣ` and `m ∈ 𝒪[K]`: an optimal approximation `ξ²` of it is itself a unit. -/
+/-- In residue characteristic two, a unit of defect exponent $`2 v_K(2)` is $`\xi^2 (1 + 4m)` for
+some $`\xi \in K^x` and $`m \in \mathcal{O}[K]`: an optimal approximation $`\xi^2` of it is itself a
+unit. -/
 private theorem exists_eq_sq_mul_one_add_four_mul (h2 : (2 : K) ≠ 0)
     (he : 0 < natCastValuation K 2 h2) {u : Kˣ} (hu : valuation K (u : K) = 1)
     (hδ : defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ)) :
@@ -103,8 +109,8 @@ private theorem exists_eq_sq_mul_one_add_four_mul (h2 : (2 : K) ≠ 0)
   field_simp
   ring
 
-/-- **The unit classes of maximal defect.** Two units of `𝒪[K]` of defect exponent `2 v_K(2)`,
-that is of defect `4 𝒪[K]`, differ by a square. -/
+/-- *The unit classes of maximal defect.* Two units of $`\mathcal{O}[K]` of defect exponent
+$`2 v_K(2)`, that is of defect $`4 \mathcal{O}[K]`, differ by a square. -/
 theorem isSquare_mul_of_defectExponent_eq_two_mul (h2 : (2 : K) ≠ 0) {u w : Kˣ}
     (hu : valuation K (u : K) = 1) (hw : valuation K (w : K) = 1)
     (hδu : defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ))
@@ -148,8 +154,8 @@ theorem isSquare_mul_of_defectExponent_eq_two_mul (h2 : (2 : K) ≠ 0) {u w : K�
       (by rw [map_add, map_add, map_mul, map_mul, h4]; simpa using hsum)
     simpa using h.mul (IsSquare.sq (ξ * η))
 
-/-- **The nonsquares of `U(K, 2 v_K(2))` form one square class.** Both have the maximal defect
-exponent `2 v_K(2)`, so they differ by a square. -/
+/-- *The nonsquares of $`U(K, 2 v_K(2))` form one square class.* Both have the maximal defect
+exponent $`2 v_K(2)`, so they differ by a square. -/
 theorem isSquare_mul_of_mem_unitFiltration_two_mul_dyadicLevel (h2 : (2 : K) ≠ 0) {u w : Kˣ}
     (hu : u ∈ unitFiltration K (2 * dyadicLevel K h2))
     (hw : w ∈ unitFiltration K (2 * dyadicLevel K h2)) (hu' : ¬IsSquare u) (hw' : ¬IsSquare w) :
@@ -162,8 +168,8 @@ theorem isSquare_mul_of_mem_unitFiltration_two_mul_dyadicLevel (h2 : (2 : K) ≠
     (defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration h2 hu hu')
     (defectExponent_eq_two_mul_natCastValuation_of_mem_unitFiltration h2 hw hw')
 
-/-- **`U(K, 2 v_K(2))` meets exactly two square classes**: the squares have index two in
-`U(K, 2 v_K(2))`. -/
+/-- *$`U(K, 2 v_K(2))` meets exactly two square classes*: the squares have index two in
+$`U(K, 2 v_K(2))`. -/
 theorem relIndex_square_unitFiltration_two_mul_dyadicLevel (h2 : (2 : K) ≠ 0) :
     (Subgroup.square Kˣ).relIndex (unitFiltration K (2 * dyadicLevel K h2)) = 2 := by
   obtain ⟨u, hu, hnsq⟩ := exists_mem_unitFiltration_not_isSquare h2
@@ -175,9 +181,10 @@ theorem relIndex_square_unitFiltration_two_mul_dyadicLevel (h2 : (2 : K) ≠ 0) 
   · exact hnsq (by simpa using (h.2 hb').mul hb'.inv)
   · exact hb' (h.1 (isSquare_mul_of_mem_unitFiltration_two_mul_dyadicLevel h2 hb hu hb' hnsq))
 
-/-- **`U(K, 2 v_K(2)) · (𝒪[K]ˣ)²` has index `q ^ v_K(2)` in `𝒪[K]ˣ`**, where `q` is the
-cardinality of the residue field. The subgroup is written as `U(K, 2 v_K(2)) · (Kˣ)²` intersected
-with `U(K, 0) = 𝒪[K]ˣ`, as `Subgroup.relIndex` does. -/
+/-- *$`U(K, 2 v_K(2)) \cdot (\mathcal{O}[K]^x)^2` has index $`q^v_K(2)` in $`\mathcal{O}[K]^x`*,
+where $`q` is the cardinality of the residue field. The subgroup is written as
+$`U(K, 2 v_K(2)) \cdot (K^x)^2` intersected with $`U(K, 0) = \mathcal{O}[K]^x`, as
+{name}`Subgroup.relIndex` does. -/
 theorem relIndex_unitFiltration_two_mul_dyadicLevel_sup_square (h2 : (2 : K) ≠ 0) :
     (unitFiltration K (2 * dyadicLevel K h2) ⊔ Subgroup.square Kˣ).relIndex
         (unitFiltration K 0) = Nat.card 𝓀[K] ^ dyadicLevel K h2 := by
@@ -198,8 +205,9 @@ theorem relIndex_unitFiltration_two_mul_dyadicLevel_sup_square (h2 : (2 : K) ≠
     ← dyadicLevel_def] at h
   exact Nat.eq_of_mul_eq_mul_left two_pos h
 
-/-- **Normalization of an even defect exponent.** A nonsquare `a` of even defect exponent is, up
-to squares, a unit of `𝒪[K]` of defect exponent `2 v_K(2)`, that is of defect `4 𝒪[K]`. -/
+/-- *Normalization of an even defect exponent.* A nonsquare {lean}`a` of even defect exponent is, up
+to squares, a unit of $`\mathcal{O}[K]` of defect exponent $`2 v_K(2)`, that is of defect
+$`4 \mathcal{O}[K]`. -/
 theorem exists_defectExponent_mul_sq_eq_two_mul_natCastValuation (h2 : (2 : K) ≠ 0) {a : Kˣ}
     {d : ℤ} (hd : defectExponent a = d) (hev : Even d) :
     ∃ c : Kˣ, valuation K ((a * c ^ 2 : Kˣ) : K) = 1 ∧
@@ -225,7 +233,7 @@ theorem exists_defectExponent_mul_sq_eq_two_mul_natCastValuation (h2 : (2 : K) �
     obtain ⟨r, hr⟩ := hev
     omega
 
-/-- **The nonsquares of even defect exponent form one square class.** Two elements of `Kˣ` whose
+/-- *The nonsquares of even defect exponent form one square class.* Two elements of $`K^x` whose
 defect exponents are even integers differ by a square. -/
 theorem isSquare_mul_of_even_defectExponent (h2 : (2 : K) ≠ 0) {a a' : Kˣ} {d d' : ℤ}
     (hd : defectExponent a = d) (hd' : defectExponent a' = d') (hev : Even d) (hev' : Even d') :
@@ -240,8 +248,9 @@ theorem isSquare_mul_of_even_defectExponent (h2 : (2 : K) ≠ 0) {a a' : Kˣ} {d
     field_simp
   rwa [heq]
 
-/-- If every norm from `K(√a)` has even valuation, the defect exponent of `a` is even: for an
-optimal approximation `ξ²` of `a`, the norm `ξ² - a` has valuation `δ(a)`. -/
+/-- If every norm from $`K(\sqrt{a})` has even valuation, the defect exponent of {lean}`a` is even:
+for an optimal approximation $`\xi^2` of {lean}`a`, the norm $`\xi^2 - a` has valuation
+$`\delta(a)`. -/
 private theorem even_of_defectExponent_eq {a : Kˣ} {d : ℤ} (hd : defectExponent a = d)
     (h : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - a * y ^ 2) →
       Even (normalizedValuation K b).toAdd) :
@@ -251,9 +260,10 @@ private theorem even_of_defectExponent_eq {a : Kˣ} {d : ℤ} (hd : defectExpone
   exact hbval ▸ h b ((hilbertSymbol_eq_one_iff a b).mp
     ((hilbertSymbol_eq_one_iff_mem_quadraticNormSubgroup a b).mpr hb))
 
-/-- **The ramification dictionary.** For `a ∈ Kˣ` of finite defect exponent `δ(a) = d`, that is
-for a nonsquare `a`, the extension `K(√a)/K` is unramified in norm-equation form, meaning that
-`b ∈ Kˣ` is a norm `x² - a y²` exactly when `v_K(b)` is even, if and only if `d` is even. -/
+/-- *The ramification dictionary.* For $`a \in K^x` of finite defect exponent $`\delta(a) = d`, that
+is for a nonsquare {lean}`a`, the extension $`K(\sqrt{a})/K` is unramified in norm-equation form,
+meaning that $`b \in K^x` is a norm $`x^2 - a y^2` exactly when $`v_K(b)` is even, if and only if
+{lean}`d` is even. -/
 theorem unramified_class_iff_even_defectExponent (h2 : (2 : K) ≠ 0) {a : Kˣ} {d : ℤ}
     (hd : defectExponent a = d) :
     (∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - a * y ^ 2) ↔
@@ -264,8 +274,8 @@ theorem unramified_class_iff_even_defectExponent (h2 : (2 : K) ≠ 0) {a : Kˣ} 
   exact unramified_class_of_isSquare_mul (isSquare_mul_of_even_defectExponent h2 hd hdΔ hev
     (even_of_defectExponent_eq hdΔ fun b hb => (hΔ b).mp hb)) hΔ
 
-/-- **The unramified class is unique.** If both `u` and `u'` have the elements of even valuation
-as their norms, then `u` and `u'` differ by a square. -/
+/-- *The unramified class is unique.* If both {lean}`u` and {lean}`u'` have the elements of even
+valuation as their norms, then {lean}`u` and {lean}`u'` differ by a square. -/
 theorem unramified_class_unique (h2 : (2 : K) ≠ 0) (u u' : Kˣ)
     (hu : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - u * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd)
@@ -278,9 +288,9 @@ theorem unramified_class_unique (h2 : (2 : K) ≠ 0) (u u' : Kˣ)
     ((unramified_class_iff_even_defectExponent h2 hd).mp hu)
     ((unramified_class_iff_even_defectExponent h2 hd').mp hu')
 
-/-- **The unit class of defect `4 𝒪[K]`.** Among the units of `𝒪[K]`, the ones of defect
-exponent `2 v_K(2)`, that is of defect `4 𝒪[K]`, are exactly the ones in the square class of the
-unramified class `Δ`. -/
+/-- *The unit class of defect $`4 \mathcal{O}[K]`.* Among the units of $`\mathcal{O}[K]`, the ones
+of defect exponent $`2 v_K(2)`, that is of defect $`4 \mathcal{O}[K]`, are exactly the ones in the
+square class of the unramified class {lean}`Δ`. -/
 theorem defectExponent_eq_two_mul_natCastValuation_iff_isSquare_mul (h2 : (2 : K) ≠ 0)
     {Δ u : Kˣ} (hΔ : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - Δ * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd)

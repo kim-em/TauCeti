@@ -7,15 +7,18 @@ module
 
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Brauer
 public import TauCeti.NumberTheory.LocalField.Quaternion.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse invariant in the local Brauer group
 
-`TauCeti.RegularFormClass.invMap_hasseInvariant_eq_toRatAddCircle_localHasse` computes the local
-Brauer invariant of a form's Brauer-valued Hasse invariant from its classical Hasse sign.
-The signs `1` and `-1` correspond to `0` and `1/2` in `ℚ/ℤ`, respectively, as in the
-quaternion sign comparison
-`TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_eq_toRatAddCircle_quaternionSubgroupSignEquiv`.
+{forward}`TauCeti.RegularFormClass.invMap_hasseInvariant_eq_toRatAddCircle_localHasse` computes the
+local Brauer invariant of a form's Brauer-valued Hasse invariant from its classical Hasse sign. The
+signs $`1` and $`-1` correspond to $`0` and $`1/2` in $`\mathbb{Q}/\mathbb{Z}`, respectively, as in
+the quaternion sign comparison
+{name}`TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_eq_toRatAddCircle_quaternionSubgroupSignEquiv`.
 -/
 
 public section
@@ -27,10 +30,10 @@ open ClassFieldTheory
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Invertible (2 : K)]
 
-/-- For a regular quadratic form over a nonarchimedean local field with two invertible,
-the local Brauer invariant of its Hasse class is `0` or `1/2` in `ℚ/ℤ` according as its
-classical Hasse sign is `1` or `-1` (Serre, *A Course in Arithmetic*, Chapter IV, §2,
-and *Local Fields*, Chapter XIV, §2). -/
+/-- For a regular quadratic form over a nonarchimedean local field with two invertible, the local
+Brauer invariant of its Hasse class is $`0` or $`1/2` in $`\mathbb{Q}/\mathbb{Z}` according as its
+classical Hasse sign is $`1` or $`-1` (Serre, _A Course in Arithmetic_, Chapter IV, §2, and _Local
+Fields_, Chapter XIV, §2). -/
 theorem invMap_hasseInvariant_eq_toRatAddCircle_localHasse (q : RegularFormClass K) :
     invMap K (brauerGroupEquivBr K (Additive.ofMul q.hasseInvariant)) =
       ZMod.toRatAddCircle 2 (additiveIntUnitsAddEquiv (Additive.ofMul q.localHasse)) := by

@@ -10,23 +10,27 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import TauCeti.NumberTheory.LocalField.Unramified.Completion
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.FiniteExtension
 import TauCeti.NumberTheory.LocalField.Unramified.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generic points over finite extensions of `Breve E₀`
+# Generic points over finite extensions of $`\operatorname{Breve} E_0`
 
-Let `E₀` be a nonarchimedean local field of characteristic zero, for instance `ℚ_p`, and let
-`Breve E₀` be its completed maximal unramified extension. For a finite extension `E` of `E₀` and an
-integral scheme `X` locally of finite type over `E`, such as a flag variety, the generic point of
-`X` is the image of a morphism `Spec K ⟶ X` over an `E₀`-embedding `E → K`, for some finite field
-extension `K` of `Breve E₀`
-(`TauCeti.MaxUnramifiedCompletion.exists_Spec_finite_genericPoint`).
+Let $`E_0` be a nonarchimedean local field of characteristic zero, for instance $`\mathbb{Q}_p`, and
+let $`\operatorname{Breve} E_0` be its completed maximal unramified extension. For a finite
+extension $`E` of $`E_0` and an integral scheme $`X` locally of finite type over $`E`, such as a
+flag variety, the generic point of $`X` is the image of a morphism
+$`\operatorname{Spec} K \longrightarrow X` over an $`E_0`-embedding $`E \to K`, for some finite
+field extension $`K` of $`\operatorname{Breve} E_0`
+({forward}`TauCeti.MaxUnramifiedCompletion.exists_Spec_finite_genericPoint`).
 
-This holds because `Breve E₀` has infinite transcendence degree over `E₀`
-(`TauCeti.MaxUnramifiedCompletion.transcendenceDegree_infinite`), so the general statement
-`TauCeti.AlgebraicGeometry.Scheme.exists_Spec_finite_genericPoint` applies. Applied to a flag
+This holds because $`\operatorname{Breve} E_0` has infinite transcendence degree over $`E_0`
+({name}`TauCeti.MaxUnramifiedCompletion.transcendenceDegree_infinite`), so the general statement
+{name}`TauCeti.AlgebraicGeometry.Scheme.exists_Spec_finite_genericPoint` applies. Applied to a flag
 variety, such a point is a generic Hodge filtration, defined over a finite extension of
-`Breve ℚ_p`, of the kind used to define filtered isocrystals in the generic admissibility theorem
-of Gleason, Lim and Xu.
+$`\operatorname{Breve} \mathbb{Q}_p`, of the kind used to define filtered isocrystals in the generic
+admissibility theorem of Gleason, Lim and Xu.
 
 ## References
 
@@ -42,10 +46,12 @@ universe u
 
 namespace TauCeti.MaxUnramifiedCompletion
 
-/-- Let `E₀` be a nonarchimedean local field of characteristic zero, `E` a finitely generated
-`E₀`-algebra (for instance a finite extension of `E₀`), and `X` an integral scheme locally of finite
-type over `E`. Then there are a finite field extension `K` of `Breve E₀`, a ring map `ι : E → K`
-over `E₀`, and a morphism `Spec K ⟶ X` over `ι` whose image is the generic point of `X`. -/
+/-- Let {lean}`E₀` be a nonarchimedean local field of characteristic zero, {lean}`E` a finitely
+generated {lean}`E₀`-algebra (for instance a finite extension of {lean}`E₀`), and {lean}`X` an
+integral scheme locally of finite type over {lean}`E`. Then there are a finite field extension $`K`
+of {lean}`Breve E₀`, a ring map $`\iota : E \to K` over {lean}`E₀`, and a morphism
+$`\operatorname{Spec} K \longrightarrow X` over $`\iota` whose image is the generic point of
+{lean}`X`. -/
 theorem exists_Spec_finite_genericPoint {E₀ E : Type u} [Field E₀] [ValuativeRel E₀]
     [TopologicalSpace E₀] [IsNonarchimedeanLocalField E₀] [CharZero E₀] [CommRing E]
     [Algebra E₀ E] [Algebra.FiniteType E₀ E] {X : Scheme.{u}} [IsIntegral X]

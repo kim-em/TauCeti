@@ -8,100 +8,127 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
 public import TauCeti.NumberTheory.Modular.CosetTriple
 public import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cusp widths, elliptic points and the genus of a subgroup of `PSL(2, ℤ)`
+# Cusp widths, elliptic points and the genus of a subgroup of $`\operatorname{PSL}(2, \mathbb{Z})`
 
-Let `Γ' ≤ PSL(2, ℤ)` have a coset numbering `e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n`, with modular triple
-`(σ0, σ1, σinf) = (ρ U, ρ S, ρ T)` (`TauCeti.ModularGroup.modularTriple`). The invariants of the
-modular curve of `Γ'` are read off these permutations:
+Let $`\Gamma' \le \operatorname{PSL}(2, \mathbb{Z})` have a coset numbering
+$`e : \operatorname{PSL}(2, \mathbb{Z}) / \Gamma' \simeq \operatorname{Fin}(n)`, with modular triple
+$`(\sigma_0, \sigma_1, \sigma_\infty) = (\rho(U), \rho(S), \rho(T))`
+({name}`TauCeti.ModularGroup.modularTriple`). The invariants of the modular curve of $`\Gamma'` are
+read off these permutations:
 
-* the **cusp widths** `TauCeti.ModularGroup.cuspWidths Γ' e` are the cycle lengths of `σinf`,
-  fixed points included, so they sum to the index `n`, and the **number of cusps**
-  `TauCeti.ModularGroup.cuspCount Γ' e` is the number of cycles of `σinf`;
-* the numbers of **elliptic points** of periods two and three,
-  `TauCeti.ModularGroup.ellipticTwo Γ' e` and `TauCeti.ModularGroup.ellipticThree Γ' e`, are the
-  numbers of fixed points of `σ1` and `σ0`;
-* the **genus** is `(modularTriple Γ' e).genus`, defined from the Euler characteristic
-  `χ = #cycles(σ0) + #cycles(σ1) + #cycles(σinf) - n` by `χ = 2 - 2g`.
+* the *cusp widths* {forward_lean}`TauCeti.ModularGroup.cuspWidths Γ' e` are the cycle lengths of
+  $`\sigma_\infty`, fixed points included, so they sum to the index $`n`, and the *number of cusps*
+  {forward_lean}`TauCeti.ModularGroup.cuspCount Γ' e` is the number of cycles of $`\sigma_\infty`;
+* the numbers of *elliptic points* of periods two and three,
+  {forward_lean}`TauCeti.ModularGroup.ellipticTwo Γ' e` and
+  {forward_lean}`TauCeti.ModularGroup.ellipticThree Γ' e`, are the numbers of fixed points of
+  {forward_lean}`σ1` and {forward_lean}`σ0`;
+* the *genus* is {forward_lean (ns := TauCeti.ModularGroup)}`(modularTriple Γ' e).genus`, defined
+  from the Euler characteristic
+  $`\chi = \#\operatorname{cycles}(\sigma_0) + \#\operatorname{cycles}(\sigma_1) + \#\operatorname{cycles}(\sigma_\infty) - n`
+  by $`\chi = 2 - 2g`.
 
-All four are unchanged under renumbering the cosets and under conjugating `Γ'`, because Millington's
-theorem (`TauCeti.ModularGroup.millington`) makes the corresponding modular triples isomorphic.
-Since `σ1 ^ 2 = 1` and `σ0 ^ 3 = 1`, the non-fixed points of `σ1` and `σ0` fall into cycles of
-lengths two and three. Counting cycles this way turns the Euler characteristic into the
-**genus formula** `12 g + 3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`, the combinatorial form of Diamond–Shurman's
-Theorem 3.1.1.
+All four are unchanged under renumbering the cosets and under conjugating $`\Gamma'`, because
+Millington's theorem ({name}`TauCeti.ModularGroup.millington`) makes the corresponding modular
+triples isomorphic. Since {forward_lean}`σ1 ^ 2 = 1` and {forward_lean}`σ0 ^ 3 = 1`, the non-fixed
+points of {forward_lean}`σ1` and {forward_lean}`σ0` fall into cycles of lengths two and three.
+Counting cycles this way turns the Euler characteristic into the *genus formula*
+$`12 g + 3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`, the combinatorial form
+of Diamond–Shurman's Theorem 3.1.1.
 
-The cycle of `σinf` through the coset of `σ⁻¹` (for `σ ∈ SL(2, ℤ)`) has length the integer
-width at `∞` of the conjugate `σ⁻¹ (±Γ') σ` of the lift `±Γ' = Γ'.liftSL`, that is, the width of
-the cusp `σ ∞` of `Γ'`.
+The cycle of $`\sigma_\infty` through the coset of $`\sigma^{-1}` (for
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})`) has length the integer width at $`\infty` of the
+conjugate $`\sigma^{-1} (\pm\Gamma') \sigma` of the lift $`\pm\Gamma'` ({name}`Subgroup.liftSL` of
+$`\Gamma'`), that is, the width of the cusp $`\sigma \infty` of $`\Gamma'`.
 
-The **invariant vector** `TauCeti.ModularGroup.invariantVector Γ' e = (n, g, ε₂, ε₃, widths)`
+The *invariant vector*
+$`\operatorname{invariantVector}(\Gamma', e) = (n, g, \varepsilon_2, \varepsilon_3, \text{widths})`
 collects these numbers. Besides renumbering and conjugation, it is unchanged by two further
 operations:
 
-* the **mirror** `J Γ' J⁻¹`, `J = diag(-1, 1)`, whose modular triple is the mirror
-  `(σ1 σ0⁻¹ σ1⁻¹, σ1⁻¹, σinf⁻¹)` of that of `Γ'` (`TauCeti.ModularGroup.conjJAut`);
-* the **opposite coset convention**, which numbers the right cosets `Γ' g` and lets `S`, `R = S T`
-  and `T` act on the right, as the rows `(permS, permR, permT)` of the LMFDB's tables of
-  noncongruence subgroups do: the cusp widths are the cycle lengths of the right action of `T`, the
-  elliptic points the right cosets fixed by `S` and by `R`, and the Euler characteristic the number
-  of cycles of the three right actions less `n`.
+* the *mirror* $`J \Gamma' J^{-1}`, $`J = \operatorname{diag}(-1, 1)`, whose modular triple is the
+  mirror $`(\sigma_1 \sigma_0^{-1} \sigma_1^{-1}, \sigma_1^{-1}, \sigma_\infty^{-1})` of that of
+  $`\Gamma'` ({name}`TauCeti.ModularGroup.conjJAut`);
+* the *opposite coset convention*, which numbers the right cosets $`\Gamma' g` and lets $`S`,
+  $`R = S T` and $`T` act on the right, as the rows
+  {forward_lean (ns := TauCeti.ModularGroup)}`(permS, permR, permT)` of the LMFDB's tables of
+  noncongruence subgroups do: the cusp widths are the cycle lengths of the right action of $`T`, the
+  elliptic points the right cosets fixed by $`S` and by $`R`, and the Euler characteristic the
+  number of cycles of the three right actions less $`n`.
 
 The vector does not determine the conjugacy class. The triple
-`TauCeti.ModularGroup.indexSevenTriple`, with `σ1 = (1 2)(3 4)(5 6)` and `σinf = (0 2 1 4 6 3)`,
-defines subgroups of index `7` with vector `(7, 0, 1, 1, {6, 1})`. Their mirrors have the same
-vector but are not conjugate to them: the word `T³ S T⁻² S T² S` acts trivially on the cosets of
-one and not of the other.
+{forward}`TauCeti.ModularGroup.indexSevenTriple`, with $`\sigma_1 = (1\,2)(3\,4)(5\,6)` and
+$`\sigma_\infty = (0\,2\,1\,4\,6\,3)`, defines subgroups of index $`7` with vector
+{lean}`((7, 0, 1, 1, {6, 1}) : ℕ × ℕ × ℕ × ℕ × Multiset ℕ)`. Their mirrors have the same vector but
+are not conjugate to them: the word $`T^3 S T^{-2} S T^2 S` acts trivially on the cosets of one and
+not of the other.
 
 ## Main results
 
-* `TauCeti.ModularGroup.sum_cuspWidths`, `TauCeti.ModularGroup.card_cuspWidths`: the widths sum
-  to the index and there are `cuspCount` of them.
-* `TauCeti.ModularGroup.minimalPeriod_permT_eq_integerCuspWidth`: the length of the cycle of
-  `σinf` through the coset of `σ⁻¹` is the integer width of `σ⁻¹ (±Γ') σ` at `∞`.
-* `TauCeti.ModularGroup.mem_cuspWidths_iff`: the cusp widths are exactly these widths, for
-  `σ ∈ SL(2, ℤ)`.
-* `TauCeti.ModularGroup.cuspWidths_eq_of_equivalent` and its companions for `cuspCount`,
-  `ellipticTwo` and `ellipticThree`: the invariants depend only on the isomorphism class of the
-  modular triple, hence not on the coset numbering (`TauCeti.ModularGroup.cuspWidths_congr`, …)
-  and only on the conjugacy class of `Γ'` (`TauCeti.ModularGroup.cuspWidths_conjAct_smul`, …).
-* `TauCeti.ModularGroup.ellipticTwo_modEq`, `TauCeti.ModularGroup.ellipticThree_modEq`:
-  `ε₂ ≡ n (mod 2)` and `ε₃ ≡ n (mod 3)`.
-* `TauCeti.ModularGroup.genus_formula`: `12 g + 3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`.
-* `TauCeti.ModularGroup.genus_modularTriple_eq_zero_iff`,
-  `TauCeti.ModularGroup.six_dvd_of_ellipticTwo_eq_zero_of_ellipticThree_eq_zero`,
-  `TauCeti.ModularGroup.six_le_of_genus_modularTriple_pos`: the genus vanishes exactly when
-  `3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`; without elliptic points `6 ∣ n`; and positive genus forces
-  `n ≥ 6`.
-* `TauCeti.ModularGroup.cuspWidths_map_conjJAut` and its companions for `cuspCount`,
-  `ellipticTwo`, `ellipticThree` and the genus: the invariants of the mirror subgroup.
-* `TauCeti.ModularGroup.cuspWidths_eq_fullCycleType_rightCoset`,
-  `TauCeti.ModularGroup.cuspCount_eq_orbitCount_rightCoset`,
-  `TauCeti.ModularGroup.ellipticTwo_eq_card_rightCoset`,
-  `TauCeti.ModularGroup.ellipticThree_eq_card_rightCoset`,
-  `TauCeti.ModularGroup.eulerChar_modularTriple_eq_rightCoset`: the invariants in the opposite
-  coset convention.
-* `TauCeti.ModularGroup.invariantVector_congr`,
-  `TauCeti.ModularGroup.invariantVector_conjAct_smul`,
-  `TauCeti.ModularGroup.invariantVector_map_conjJAut`: the invariant vector is independent of the
-  numbering, a conjugacy invariant and a mirror invariant.
-* `TauCeti.ModularGroup.exists_invariantVector_eq_not_exists_conjAct_smul_eq_map_conjJAut`: a
-  subgroup of index `7` not conjugate to its mirror, with which it shares the invariant vector
-  `(7, 0, 1, 1, {6, 1})`.
+* {forward}`TauCeti.ModularGroup.sum_cuspWidths`, {forward}`TauCeti.ModularGroup.card_cuspWidths`:
+  the widths sum to the index and there are
+  {forward (full := TauCeti.ModularGroup.cuspCount)}`cuspCount` of them.
+* {forward}`TauCeti.ModularGroup.minimalPeriod_permT_eq_integerCuspWidth`: the length of the cycle
+  of $`\sigma_\infty` through the coset of $`\sigma^{-1}` is the integer width of
+  $`\sigma^{-1} (\pm\Gamma') \sigma` at $`\infty`.
+* {forward}`TauCeti.ModularGroup.mem_cuspWidths_iff`: the cusp widths are exactly these widths, for
+  $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularGroup.cuspWidths_eq_of_equivalent` and its companions for
+  {forward (full := TauCeti.ModularGroup.cuspCount)}`cuspCount`,
+  {forward (full := TauCeti.ModularGroup.ellipticTwo)}`ellipticTwo` and
+  {forward (full := TauCeti.ModularGroup.ellipticThree)}`ellipticThree`: the invariants depend only
+  on the isomorphism class of the modular triple, hence not on the coset numbering
+  ({forward}`TauCeti.ModularGroup.cuspWidths_congr`, …) and only on the conjugacy class of
+  $`\Gamma'` ({forward}`TauCeti.ModularGroup.cuspWidths_conjAct_smul`, …).
+* {forward}`TauCeti.ModularGroup.ellipticTwo_modEq`,
+  {forward}`TauCeti.ModularGroup.ellipticThree_modEq`:
+  $`\varepsilon_2 \equiv n(\operatorname{mod}(2))` and
+  $`\varepsilon_3 \equiv n(\operatorname{mod}(3))`.
+* {forward}`TauCeti.ModularGroup.genus_formula`:
+  $`12 g + 3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`.
+* {forward}`TauCeti.ModularGroup.genus_modularTriple_eq_zero_iff`,
+  {forward}`TauCeti.ModularGroup.six_dvd_of_ellipticTwo_eq_zero_of_ellipticThree_eq_zero`,
+  {forward}`TauCeti.ModularGroup.six_le_of_genus_modularTriple_pos`: the genus vanishes exactly when
+  $`3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`; without elliptic points
+  $`6 \mid n`; and positive genus forces $`n \ge 6`.
+* {forward}`TauCeti.ModularGroup.cuspWidths_map_conjJAut` and its companions for
+  {forward (full := TauCeti.ModularGroup.cuspCount)}`cuspCount`,
+  {forward (full := TauCeti.ModularGroup.ellipticTwo)}`ellipticTwo`,
+  {forward (full := TauCeti.ModularGroup.ellipticThree)}`ellipticThree` and the genus: the
+  invariants of the mirror subgroup.
+* {forward}`TauCeti.ModularGroup.cuspWidths_eq_fullCycleType_rightCoset`,
+  {forward}`TauCeti.ModularGroup.cuspCount_eq_orbitCount_rightCoset`,
+  {forward}`TauCeti.ModularGroup.ellipticTwo_eq_card_rightCoset`,
+  {forward}`TauCeti.ModularGroup.ellipticThree_eq_card_rightCoset`,
+  {forward}`TauCeti.ModularGroup.eulerChar_modularTriple_eq_rightCoset`: the invariants in the
+  opposite coset convention.
+* {forward}`TauCeti.ModularGroup.invariantVector_congr`,
+  {forward}`TauCeti.ModularGroup.invariantVector_conjAct_smul`,
+  {forward}`TauCeti.ModularGroup.invariantVector_map_conjJAut`: the invariant vector is independent
+  of the numbering, a conjugacy invariant and a mirror invariant.
+* {forward}`TauCeti.ModularGroup.exists_invariantVector_eq_not_exists_conjAct_smul_eq_map_conjJAut`:
+  a subgroup of index $`7` not conjugate to its mirror, with which it shares the invariant vector
+  {lean}`((7, 0, 1, 1, {6, 1}) : ℕ × ℕ × ℕ × ℕ × Multiset ℕ)`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer 2005, Theorem 3.1.1 and §§3.7–3.8.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press 1971, §1.6 and Proposition 1.40.
-* C. Kurth and L. Long, *Computations with finite index subgroups of `PSL₂(ℤ)` using Farey
-  symbols*, in *Advances in Algebra and Combinatorics*, World Scientific (2008), 225–242,
-  arXiv:0710.1835 (the coset permutations and the invariants they determine).
-* D. Berghaus, H. Monien and D. Radchenko, *A database of modular forms on noncongruence
-  subgroups*, arXiv:2301.02135, §2, equation (2.5) (the source of the LMFDB's `noncong` rows
-  `(permS, permR, permT)`, and of the subgroups of index `7`).
+* C. Kurth and L. Long, *Computations with finite index subgroups of
+  $`\operatorname{PSL}_2(\mathbb{Z})` using Farey symbols*, in _Advances in Algebra and
+  Combinatorics_, World Scientific (2008), 225–242, arXiv:0710.1835 (the coset permutations and the
+  invariants they determine).
+* D. Berghaus, H. Monien and D. Radchenko, *A database of modular forms on noncongruence subgroups*,
+  arXiv:2301.02135, §2, equation (2.5) (the source of the LMFDB's noncong (noncongruence
+  subgroup) rows {forward_lean (ns := TauCeti.ModularGroup)}`(permS, permR, permT)`, and of
+  the subgroups of index $`7`).
 * D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence
   subgroups*, Math. Comp. (2024), arXiv:2207.13365, §2 (the right-coset convention of these
   rows).
@@ -120,24 +147,24 @@ variable {n : ℕ}
 
 /-! ### The invariants -/
 
-/-- **The cusp widths** of `Γ'`: the cycle lengths of `permT Γ' e = (modularTriple Γ' e).σinf`,
-with one part `1` for each fixed point. -/
+/-- *The cusp widths* of {lean}`Γ'`: the cycle lengths of
+{lean}`permT Γ' e = (modularTriple Γ' e).σinf`, with one part $`1` for each fixed point. -/
 noncomputable def cuspWidths (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) :
     Multiset ℕ :=
   (permT Γ' e).fullCycleType
 
-/-- **The number of cusps** of `Γ'`: the number of cycles of `permT Γ' e`, fixed points
+/-- *The number of cusps* of {lean}`Γ'`: the number of cycles of {lean}`permT Γ' e`, fixed points
 included. -/
 noncomputable def cuspCount (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) : ℕ :=
   orbitCount (permT Γ' e)
 
-/-- **The number of elliptic points of period two** of `Γ'`: the number of cosets fixed by
-`permS Γ' e`, the permutation of `S`. -/
+/-- *The number of elliptic points of period two* of {lean}`Γ'`: the number of cosets fixed by
+{lean}`permS Γ' e`, the permutation of {name}`S`. -/
 noncomputable def ellipticTwo (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) : ℕ :=
   #{i | permS Γ' e i = i}
 
-/-- **The number of elliptic points of period three** of `Γ'`: the number of cosets fixed by
-`(modularTriple Γ' e).σ0`, the permutation of `U = S T⁻¹`. -/
+/-- *The number of elliptic points of period three* of {lean}`Γ'`: the number of cosets fixed by
+{lean}`(modularTriple Γ' e).σ0`, the permutation of $`U = S T^{-1}`. -/
 noncomputable def ellipticThree (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) : ℕ :=
   #{i | (modularTriple Γ' e).σ0 i = i}
 
@@ -151,7 +178,7 @@ theorem ellipticTwo_def : ellipticTwo Γ' e = #{i | permS Γ' e i = i} := (rfl)
 
 theorem ellipticThree_def : ellipticThree Γ' e = #{i | (modularTriple Γ' e).σ0 i = i} := (rfl)
 
-/-- The cusp widths sum to the index `n`. -/
+/-- The cusp widths sum to the index {lean}`n`. -/
 @[simp]
 theorem sum_cuspWidths : (cuspWidths Γ' e).sum = n := by
   rw [cuspWidths, Perm.sum_fullCycleType, Fintype.card_fin]
@@ -165,27 +192,28 @@ theorem card_cuspWidths : Multiset.card (cuspWidths Γ' e) = cuspCount Γ' e := 
 theorem pos_of_mem_cuspWidths {w : ℕ} (hw : w ∈ cuspWidths Γ' e) : 0 < w :=
   Perm.pos_of_mem_fullCycleType hw
 
-/-- The number of elliptic points of period two is the number of parts `1` of the full cycle
-type of `permS Γ' e`. -/
+/-- The number of elliptic points of period two is the number of parts $`1` of the full cycle
+type of {lean}`permS Γ' e`. -/
 theorem ellipticTwo_eq_count_fullCycleType :
     ellipticTwo Γ' e = (permS Γ' e).fullCycleType.count 1 := by
   rw [ellipticTwo, Perm.count_one_fullCycleType_eq_card_filter]
 
-/-- The number of elliptic points of period three is the number of parts `1` of the full cycle
-type of `(modularTriple Γ' e).σ0`. -/
+/-- The number of elliptic points of period three is the number of parts $`1` of the full cycle
+type of {lean}`(modularTriple Γ' e).σ0`. -/
 theorem ellipticThree_eq_count_fullCycleType :
     ellipticThree Γ' e = (modularTriple Γ' e).σ0.fullCycleType.count 1 := by
   rw [ellipticThree, Perm.count_one_fullCycleType_eq_card_filter]
 
 /-- The number of elliptic points of period three is the number of cosets fixed by
-`permR Γ' e`, the permutation of `R = S T`, which is conjugate to the inverse of `σ0`. -/
+{lean}`permR Γ' e`, the permutation of $`R = S T`, which is conjugate to the inverse of {name}`σ0`.
+-/
 theorem ellipticThree_eq_card_permR : ellipticThree Γ' e = #{i | permR Γ' e i = i} := by
   rw [ellipticThree_eq_count_fullCycleType, ← Perm.count_one_fullCycleType_eq_card_filter,
     fullCycleType_permR]
 
 /-! ### The width of a cusp -/
 
-/-- `permT Γ' e ^ j` fixes the coset of `g` exactly when `g⁻¹ Tʲ g ∈ Γ'`. -/
+/-- {lean}`permT Γ' e ^ j` fixes the coset of {lean}`g` exactly when $`g^{-1} T^j g \in \Gamma'`. -/
 theorem permT_pow_apply_eq_iff (g : PSL(2, ℤ)) (j : ℕ) :
     (permT Γ' e ^ j) (e g) = e g ↔ g⁻¹ * (T : PSL(2, ℤ)) ^ j * g ∈ Γ' := by
   simp only [permT, modularTriple_σinf, ← map_pow, Equiv.permutationRepresentation_apply,
@@ -193,8 +221,10 @@ theorem permT_pow_apply_eq_iff (g : PSL(2, ℤ)) (j : ℕ) :
   rw [QuotientGroup.eq, ← inv_mem_iff]
   group
 
-/-- The image of `γ ∈ SL(2, ℤ)` in `GL(2, ℝ)` lies in the conjugate `σ⁻¹ (±Γ') σ` of the lift
-`±Γ' = Γ'.liftSL` exactly when the image of `σ γ σ⁻¹` in `PSL(2, ℤ)` lies in `Γ'`. -/
+/-- The image of $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{GL}(2, \mathbb{R})` lies in the conjugate $`\sigma^{-1} (\pm\Gamma') \sigma` of the
+lift $`\pm\Gamma'` ({name}`Subgroup.liftSL` of $`\Gamma'`) exactly when the image of
+$`\sigma \gamma \sigma^{-1}` in $`\operatorname{PSL}(2, \mathbb{Z})` lies in {lean}`Γ'`. -/
 theorem mapGL_mem_map_conjAct_liftSL_iff (σ γ : SL(2, ℤ)) :
     mapGL ℝ γ ∈ (ConjAct.toConjAct σ⁻¹ • Γ'.liftSL).map (mapGL ℝ) ↔
       ((σ * γ * σ⁻¹ : SL(2, ℤ)) : PSL(2, ℤ)) ∈ Γ' := by
@@ -202,9 +232,11 @@ theorem mapGL_mem_map_conjAct_liftSL_iff (σ γ : SL(2, ℤ)) :
     _root_.Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv,
     ConjAct.toConjAct_smul, _root_.Subgroup.mem_liftSL, inv_inv]
 
-/-- **The width of the cusp `σ ∞`.** For `σ ∈ SL(2, ℤ)`, the cycle of `permT Γ' e` through the
-coset of `σ⁻¹` has length the integer width at `∞` of the conjugate `σ⁻¹ (±Γ') σ` of the lift
-`±Γ' = Γ'.liftSL`: both are the least `m > 0` with `σ Tᵐ σ⁻¹ ∈ ±Γ'`. -/
+/-- *The width of the cusp $`\sigma \infty`.* For $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`,
+the cycle of {lean}`permT Γ' e` through the coset of $`\sigma^{-1}` has length the integer width at
+$`\infty` of the conjugate $`\sigma^{-1} (\pm\Gamma') \sigma` of the lift $`\pm\Gamma'`
+({name}`Subgroup.liftSL` of $`\Gamma'`): both are the least $`m > 0` with
+$`\sigma T^m \sigma^{-1} \in \pm\Gamma'`. -/
 theorem minimalPeriod_permT_eq_integerCuspWidth (σ : SL(2, ℤ)) :
     Function.minimalPeriod (permT Γ' e) (e ((σ⁻¹ : SL(2, ℤ)) : PSL(2, ℤ))) =
       TauCeti.Subgroup.integerCuspWidth
@@ -216,15 +248,15 @@ theorem minimalPeriod_permT_eq_integerCuspWidth (σ : SL(2, ℤ)) :
     permT_pow_apply_eq_iff]
   simp
 
-/-- **The width at `∞`.** The cycle of `permT Γ' e` through the base coset has length the integer
-width at `∞` of the lift `±Γ' = Γ'.liftSL`. -/
+/-- *The width at $`\infty`.* The cycle of {lean}`permT Γ' e` through the base coset has length the
+integer width at $`\infty` of the lift $`\pm\Gamma'` ({name}`Subgroup.liftSL` of $`\Gamma'`). -/
 theorem minimalPeriod_permT_one_eq_integerCuspWidth :
     Function.minimalPeriod (permT Γ' e) (e ((1 : PSL(2, ℤ)) : PSL(2, ℤ) ⧸ Γ')) =
       TauCeti.Subgroup.integerCuspWidth (Γ'.liftSL.map (mapGL ℝ)) := by
   simpa using minimalPeriod_permT_eq_integerCuspWidth Γ' e 1
 
-/-- The cusp widths are exactly the widths at `∞` of the conjugates `σ⁻¹ (±Γ') σ`, the widths of
-the cusps `σ ∞`. -/
+/-- The cusp widths are exactly the widths at $`\infty` of the conjugates
+$`\sigma^{-1} (\pm\Gamma') \sigma`, the widths of the cusps $`\sigma \infty`. -/
 theorem mem_cuspWidths_iff {w : ℕ} :
     w ∈ cuspWidths Γ' e ↔ ∃ σ : SL(2, ℤ),
       TauCeti.Subgroup.integerCuspWidth ((ConjAct.toConjAct σ⁻¹ • Γ'.liftSL).map (mapGL ℝ)) =
@@ -237,8 +269,8 @@ theorem mem_cuspWidths_iff {w : ℕ} :
   obtain ⟨σ, rfl⟩ := QuotientGroup.mk_surjective g
   exact ⟨σ⁻¹, by rwa [inv_inv]⟩
 
-/-- The width at `∞` of each conjugate `σ⁻¹ (±Γ') σ`, the width of the cusp `σ ∞`, is one of the
-cusp widths. -/
+/-- The width at $`\infty` of each conjugate $`\sigma^{-1} (\pm\Gamma') \sigma`, the width of the
+cusp $`\sigma \infty`, is one of the cusp widths. -/
 theorem integerCuspWidth_mem_cuspWidths (σ : SL(2, ℤ)) :
     TauCeti.Subgroup.integerCuspWidth ((ConjAct.toConjAct σ⁻¹ • Γ'.liftSL).map (mapGL ℝ)) ∈
       cuspWidths Γ' e :=
@@ -261,12 +293,12 @@ theorem cuspWidths_top : cuspWidths ⊤ e = {1} := by
 theorem cuspCount_top : cuspCount ⊤ e = 1 := by
   rw [← card_cuspWidths, cuspWidths_top, Multiset.card_singleton]
 
-/-- The full modular group has one elliptic point of period two, the orbit of `i`. -/
+/-- The full modular group has one elliptic point of period two, the orbit of $`i`. -/
 @[simp]
 theorem ellipticTwo_top : ellipticTwo ⊤ e = 1 := by
   simp [ellipticTwo]
 
-/-- The full modular group has one elliptic point of period three, the orbit of `e^{πi/3}`. -/
+/-- The full modular group has one elliptic point of period three, the orbit of $`e^{\pi i/3}`. -/
 @[simp]
 theorem ellipticThree_top : ellipticThree ⊤ e = 1 := by
   simp [ellipticThree]
@@ -347,35 +379,38 @@ theorem ellipticThree_conjAct_smul : ellipticThree (g • Γ') e' = ellipticThre
 
 end Conjugation
 
-/-! ### Cycle counts of `σ1` and `σ0` and the genus formula -/
+/-! ### Cycle counts of {name}`σ1` and {name}`σ0` and the genus formula -/
 
-/-- `permS Γ' e` is an involution, so it has `(n + ε₂) / 2` cycles. -/
+/-- {lean}`permS Γ' e` is an involution, so it has $`(n + \varepsilon_2) / 2` cycles. -/
 theorem two_mul_orbitCount_permS : 2 * orbitCount (permS Γ' e) = n + ellipticTwo Γ' e := by
   have := Perm.mul_orbitCount_of_pow_prime_eq_one (p := 2) (modularTriple_σ1_sq Γ' e)
   rwa [Fintype.card_fin, Nat.add_one_sub_one, one_mul] at this
 
-/-- `(modularTriple Γ' e).σ0` has order dividing three, so it has `(n + 2 ε₃) / 3` cycles. -/
+/-- {lean}`(modularTriple Γ' e).σ0` has order dividing three, so it has $`(n + 2 \varepsilon_3) / 3`
+cycles. -/
 theorem three_mul_orbitCount_σ0 :
     3 * orbitCount (modularTriple Γ' e).σ0 = n + 2 * ellipticThree Γ' e := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have := Perm.mul_orbitCount_of_pow_prime_eq_one (p := 3) (modularTriple_σ0_pow_three Γ' e)
   rwa [Fintype.card_fin] at this
 
-/-- The number of elliptic points of period two is congruent to the index modulo `2`. -/
+/-- The number of elliptic points of period two is congruent to the index modulo $`2`. -/
 theorem ellipticTwo_modEq : ellipticTwo Γ' e ≡ n [MOD 2] := by
   have h := two_mul_orbitCount_permS Γ' e
   rw [Nat.ModEq]
   omega
 
-/-- The number of elliptic points of period three is congruent to the index modulo `3`. -/
+/-- The number of elliptic points of period three is congruent to the index modulo $`3`. -/
 theorem ellipticThree_modEq : ellipticThree Γ' e ≡ n [MOD 3] := by
   have h := three_mul_orbitCount_σ0 Γ' e
   rw [Nat.ModEq]
   omega
 
-/-- **The genus formula.** The genus `g` of the modular triple of `Γ'`, its numbers `ε₂`, `ε₃` of
-elliptic points of periods two and three, and its number `ε∞` of cusps satisfy
-`12 g + 3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`, where `n` is the index. -/
+/-- *The genus formula.* The genus $`g` of the modular triple of {lean}`Γ'`, its numbers
+$`\varepsilon_2`, $`\varepsilon_3` of elliptic points of periods two and three, and its number
+$`\varepsilon_\infty` of cusps satisfy
+$`12 g + 3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`, where {lean}`n` is the
+index. -/
 theorem genus_formula :
     12 * (modularTriple Γ' e).genus + 3 * ellipticTwo Γ' e + 4 * ellipticThree Γ' e +
       6 * cuspCount Γ' e = 12 + n := by
@@ -387,21 +422,22 @@ theorem genus_formula :
   rw [cuspCount_def, permT]
   omega
 
-/-- The genus of `Γ'` vanishes exactly when `3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`. -/
+/-- The genus of {lean}`Γ'` vanishes exactly when
+$`3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`. -/
 theorem genus_modularTriple_eq_zero_iff :
     (modularTriple Γ' e).genus = 0 ↔
       3 * ellipticTwo Γ' e + 4 * ellipticThree Γ' e + 6 * cuspCount Γ' e = 12 + n := by
   have := genus_formula Γ' e
   omega
 
-/-- Without elliptic points, as for a torsion-free `Γ'`, the index is divisible by `6`: it is
-`6 (2 g - 2 + ε∞)`. -/
+/-- Without elliptic points, as for a torsion-free {lean}`Γ'`, the index is divisible by $`6`: it is
+$`6 (2 g - 2 + \varepsilon_\infty)`. -/
 theorem six_dvd_of_ellipticTwo_eq_zero_of_ellipticThree_eq_zero (h2 : ellipticTwo Γ' e = 0)
     (h3 : ellipticThree Γ' e = 0) : 6 ∣ n := by
   have := genus_formula Γ' e
   omega
 
-/-- A subgroup of positive genus has index at least `6`. -/
+/-- A subgroup of positive genus has index at least $`6`. -/
 theorem six_le_of_genus_modularTriple_pos (h : 0 < (modularTriple Γ' e).genus) : 6 ≤ n := by
   have hg := genus_formula Γ' e
   have : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp
@@ -417,33 +453,34 @@ section Mirror
 
 variable (e' : PSL(2, ℤ) ⧸ Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ)) ≃ Fin n)
 
-/-- The mirror `J Γ' J⁻¹` of `Γ'`, for `J = diag(-1, 1)`, has the same cusp widths as `Γ'`. -/
+/-- The mirror $`J \Gamma' J^{-1}` of {lean}`Γ'`, for $`J = \operatorname{diag}(-1, 1)`, has the
+same cusp widths as {lean}`Γ'`. -/
 theorem cuspWidths_map_conjJAut :
     cuspWidths (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e' = cuspWidths Γ' e := by
   rw [cuspWidths, cuspWidths, permT, permT,
     fullCycleType_σinf_eq_of_equivalent (equivalent_mirror_modularTriple Γ' e e'), mirror_σinf,
     Perm.fullCycleType_inv]
 
-/-- The mirror of `Γ'` has as many cusps as `Γ'`. -/
+/-- The mirror of {lean}`Γ'` has as many cusps as {lean}`Γ'`. -/
 theorem cuspCount_map_conjJAut :
     cuspCount (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e' = cuspCount Γ' e := by
   rw [← card_cuspWidths, ← card_cuspWidths, cuspWidths_map_conjJAut]
 
-/-- The mirror of `Γ'` has as many elliptic points of period two as `Γ'`. -/
+/-- The mirror of {lean}`Γ'` has as many elliptic points of period two as {lean}`Γ'`. -/
 theorem ellipticTwo_map_conjJAut :
     ellipticTwo (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e' = ellipticTwo Γ' e := by
   rw [ellipticTwo_eq_count_fullCycleType, ellipticTwo_eq_count_fullCycleType, permS, permS,
     fullCycleType_σ1_eq_of_equivalent (equivalent_mirror_modularTriple Γ' e e'), mirror_σ1,
     Perm.fullCycleType_inv]
 
-/-- The mirror of `Γ'` has as many elliptic points of period three as `Γ'`. -/
+/-- The mirror of {lean}`Γ'` has as many elliptic points of period three as {lean}`Γ'`. -/
 theorem ellipticThree_map_conjJAut :
     ellipticThree (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e' = ellipticThree Γ' e := by
   rw [ellipticThree_eq_count_fullCycleType, ellipticThree_eq_count_fullCycleType,
     fullCycleType_σ0_eq_of_equivalent (equivalent_mirror_modularTriple Γ' e e'), mirror_σ0,
     Perm.fullCycleType_conj, Perm.fullCycleType_inv]
 
-/-- The mirror of `Γ'` has the same genus as `Γ'`. -/
+/-- The mirror of {lean}`Γ'` has the same genus as {lean}`Γ'`. -/
 theorem genus_modularTriple_map_conjJAut :
     (modularTriple (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e').genus =
       (modularTriple Γ' e).genus := by
@@ -457,24 +494,24 @@ section OppositeConvention
 
 variable (eR : PSL(2, ℤ)ᵐᵒᵖ ⧸ Γ'.op ≃ Fin n)
 
-/-- **Cusp widths in the opposite convention.** For a numbering `eR` of the right cosets `Γ' g`,
-the cusp widths are the cycle lengths of the right action of `T`. -/
+/-- *Cusp widths in the opposite convention.* For a numbering {lean}`eR` of the right cosets
+$`\Gamma' g`, the cusp widths are the cycle lengths of the right action of {name}`T`. -/
 theorem cuspWidths_eq_fullCycleType_rightCoset :
     cuspWidths Γ' e =
       (eR.permutationRepresentation (MulOpposite.op (T : PSL(2, ℤ)))).fullCycleType := by
   rw [cuspWidths_congr Γ' e (Γ'.quotientEquivOp.trans eR), cuspWidths, permT, modularTriple_σinf,
     Equiv.permutationRepresentation_quotientEquivOp_trans_apply, Perm.fullCycleType_inv]
 
-/-- **Cusps in the opposite convention.** The number of cusps is the number of cycles of the right
-action of `T` on right cosets. -/
+/-- *Cusps in the opposite convention.* The number of cusps is the number of cycles of the right
+action of {name}`T` on right cosets. -/
 theorem cuspCount_eq_orbitCount_rightCoset :
     cuspCount Γ' e =
       orbitCount (eR.permutationRepresentation (MulOpposite.op (T : PSL(2, ℤ)))) := by
   rw [← card_cuspWidths, cuspWidths_eq_fullCycleType_rightCoset Γ' e eR, Perm.card_fullCycleType,
     orbitCount_def]
 
-/-- **Elliptic points of period two in the opposite convention.** They are the right cosets fixed
-by the right action of `S`. -/
+/-- *Elliptic points of period two in the opposite convention.* They are the right cosets fixed
+by the right action of {name}`S`. -/
 theorem ellipticTwo_eq_card_rightCoset :
     ellipticTwo Γ' e =
       #{i | eR.permutationRepresentation (MulOpposite.op (S : PSL(2, ℤ))) i = i} := by
@@ -482,17 +519,17 @@ theorem ellipticTwo_eq_card_rightCoset :
     permS, modularTriple_σ1, Equiv.permutationRepresentation_quotientEquivOp_trans_apply,
     Perm.count_one_fullCycleType_eq_card_filter, Perm.card_filter_inv_apply_eq_self]
 
-/-- **Elliptic points of period three in the opposite convention.** They are the right cosets fixed
-by the right action of `R = S T`, the permutation `permR` of an LMFDB row. -/
+/-- *Elliptic points of period three in the opposite convention.* They are the right cosets fixed
+by the right action of $`R = S T`, the permutation {name}`permR` of an LMFDB row. -/
 theorem ellipticThree_eq_card_rightCoset :
     ellipticThree Γ' e =
       #{i | eR.permutationRepresentation (MulOpposite.op (R : PSL(2, ℤ))) i = i} := by
   rw [ellipticThree_congr Γ' e (Γ'.quotientEquivOp.trans eR), ellipticThree_eq_card_permR,
     permR_quotientEquivOp_trans, Perm.card_filter_inv_apply_eq_self]
 
-/-- **The Euler characteristic in the opposite convention.** It is the number of cycles of the
-right actions of `R`, `S` and `T` on right cosets, less the index. With `χ = 2 - 2 g`, this
-computes the genus from an LMFDB row `(permS, permR, permT)`. -/
+/-- *The Euler characteristic in the opposite convention.* It is the number of cycles of the right
+actions of {name}`R`, {name}`S` and {name}`T` on right cosets, less the index. With
+$`\chi = 2 - 2 g`, this computes the genus from an LMFDB row {lean}`(permS, permR, permT)`. -/
 theorem eulerChar_modularTriple_eq_rightCoset :
     (modularTriple Γ' e).eulerChar =
       (orbitCount (eR.permutationRepresentation (MulOpposite.op (R : PSL(2, ℤ)))) : ℤ) +
@@ -509,8 +546,9 @@ end OppositeConvention
 
 /-! ### The invariant vector -/
 
-/-- **The invariant vector** `(n, g, ε₂, ε₃, cusp widths)` of `Γ'`: its index, genus, numbers of
-elliptic points of periods two and three, and cusp widths. -/
+/-- *The invariant vector* $`(n, g, \varepsilon_2, \varepsilon_3, \text{cusp widths})` of
+{lean}`Γ'`: its index, genus, numbers of elliptic points of periods two and three, and cusp widths.
+-/
 noncomputable def invariantVector (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) :
     ℕ × ℕ × ℕ × ℕ × Multiset ℕ :=
   (n, (modularTriple Γ' e).genus, ellipticTwo Γ' e, ellipticThree Γ' e, cuspWidths Γ' e)
@@ -541,8 +579,8 @@ theorem invariantVector_conjAct_smul (g : ConjAct PSL(2, ℤ)) (e' : PSL(2, ℤ)
     invariantVector (g • Γ') e' = invariantVector Γ' e :=
   invariantVector_eq_of_equivalent ((millington e' e).mpr ⟨g⁻¹, inv_smul_smul g Γ'⟩)
 
-/-- The mirror `J Γ' J⁻¹` of `Γ'`, for `J = diag(-1, 1)`, has the same invariant vector as
-`Γ'`. -/
+/-- The mirror $`J \Gamma' J^{-1}` of {lean}`Γ'`, for $`J = \operatorname{diag}(-1, 1)`, has the
+same invariant vector as {lean}`Γ'`. -/
 theorem invariantVector_map_conjJAut
     (e' : PSL(2, ℤ) ⧸ Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ)) ≃ Fin n) :
     invariantVector (Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ))) e' = invariantVector Γ' e := by
@@ -551,7 +589,8 @@ theorem invariantVector_map_conjJAut
 
 end InvariantVector
 
-/-- The full modular group has invariant vector `(1, 0, 1, 1, {1})`. -/
+/-- The full modular group has invariant vector
+{lean}`((1, 0, 1, 1, {1}) : ℕ × ℕ × ℕ × ℕ × Multiset ℕ)`. -/
 @[simp]
 theorem invariantVector_top (e : PSL(2, ℤ) ⧸ (⊤ : Subgroup PSL(2, ℤ)) ≃ Fin 1) :
     invariantVector ⊤ e = (1, 0, 1, 1, {1}) := by
@@ -559,10 +598,11 @@ theorem invariantVector_top (e : PSL(2, ℤ) ⧸ (⊤ : Subgroup PSL(2, ℤ)) �
 
 /-! ### A mirror pair of index seven -/
 
-/-- A connected permutation triple of degree `7` with `σ0 ^ 3 = σ1 ^ 2 = 1`, hence the modular
-triple of a class of subgroups of index `7` of `PSL(2, ℤ)`: `σ1 = (1 2)(3 4)(5 6)` and
-`σinf = (0 2 1 4 6 3)`, so that `σ0 = σ1 σinf⁻¹ = (0 4 2)(3 5 6)`. The class has two cusps, of
-widths `6` and `1`, and is not conjugate to its mirror. -/
+/-- A connected permutation triple of degree $`7` with $`\sigma_0^3 = \sigma_1^2 = 1`, hence the
+modular triple of a class of subgroups of index $`7` of $`\operatorname{PSL}(2, \mathbb{Z})`:
+$`\sigma_1 = (1\,2)(3\,4)(5\,6)` and $`\sigma_\infty = (0\,2\,1\,4\,6\,3)`, so that
+$`\sigma_0 = \sigma_1 \sigma_\infty^{-1} = (0\,4\,2)(3\,5\,6)`. The class has two cusps, of widths
+$`6` and $`1`, and is not conjugate to its mirror. -/
 @[expose] def indexSevenTriple : PermutationTriple 7 where
   σ0 := c[0, 4, 2] * c[3, 5, 6]
   σ1 := c[1, 2] * c[3, 4] * c[5, 6]
@@ -575,12 +615,13 @@ widths `6` and `1`, and is not conjugate to its mirror. -/
 
 @[simp] theorem indexSevenTriple_σinf : indexSevenTriple.σinf = c[0, 2, 1, 4, 6, 3] := (rfl)
 
-/-- The triple `indexSevenTriple` is connected. -/
+/-- The triple {name}`indexSevenTriple` is connected. -/
 theorem isConnected_indexSevenTriple : indexSevenTriple.IsConnected := by
   decide +kernel
 
-/-- `indexSevenTriple` is not isomorphic to its mirror: the word `σinf³ σ1 σinf⁻² σ1 σinf² σ1`,
-the action of `T³ S T⁻² S T² S`, is trivial for `indexSevenTriple` and not for its mirror. -/
+/-- {name}`indexSevenTriple` is not isomorphic to its mirror: the word
+$`\sigma_\infty^3 \sigma_1 \sigma_\infty^{-2} \sigma_1 \sigma_\infty^2 \sigma_1`, the action of
+$`T^3 S T^{-2} S T^2 S`, is trivial for {name}`indexSevenTriple` and not for its mirror. -/
 theorem not_equivalent_mirror_indexSevenTriple :
     ¬ indexSevenTriple.Equivalent indexSevenTriple.mirror := by
   intro h
@@ -602,8 +643,9 @@ section IndexSeven
 
 variable {Γ' : Subgroup PSL(2, ℤ)} {e : PSL(2, ℤ) ⧸ Γ' ≃ Fin 7}
 
-/-- A subgroup with modular triple `indexSevenTriple` has invariant vector `(7, 0, 1, 1, {6, 1})`:
-genus `0`, one elliptic point of each period and two cusps, of widths `6` and `1`. -/
+/-- A subgroup with modular triple {name}`indexSevenTriple` has invariant vector
+{lean}`((7, 0, 1, 1, {6, 1}) : ℕ × ℕ × ℕ × ℕ × Multiset ℕ)`: genus $`0`, one elliptic point of each
+period and two cusps, of widths $`6` and $`1`. -/
 theorem invariantVector_of_modularTriple_eq_indexSevenTriple
     (h : modularTriple Γ' e = indexSevenTriple) :
     invariantVector Γ' e = (7, 0, 1, 1, {6, 1}) := by
@@ -623,8 +665,9 @@ theorem invariantVector_of_modularTriple_eq_indexSevenTriple
   rw [h2, h3, hc] at hg
   rw [invariantVector, h2, h3, hw, show (modularTriple Γ' e).genus = 0 by omega]
 
-/-- A subgroup with modular triple `indexSevenTriple` is not conjugate to its mirror
-`J Γ' J⁻¹`, `J = diag(-1, 1)`, although the two have the same invariant vector. -/
+/-- A subgroup with modular triple {name}`indexSevenTriple` is not conjugate to its mirror
+$`J \Gamma' J^{-1}`, $`J = \operatorname{diag}(-1, 1)`, although the two have the same invariant
+vector. -/
 theorem not_exists_conjAct_smul_eq_map_conjJAut_of_modularTriple_eq_indexSevenTriple
     (h : modularTriple Γ' e = indexSevenTriple) :
     ¬ ∃ g : ConjAct PSL(2, ℤ), g • Γ' = Γ'.map (conjJAut : PSL(2, ℤ) →* PSL(2, ℤ)) := by
@@ -633,9 +676,11 @@ theorem not_exists_conjAct_smul_eq_map_conjJAut_of_modularTriple_eq_indexSevenTr
 
 end IndexSeven
 
-/-- **The invariant vector does not determine the conjugacy class.** There is a subgroup of index
-`7` of `PSL(2, ℤ)` with invariant vector `(7, 0, 1, 1, {6, 1})` which is not conjugate to its
-mirror `J Γ' J⁻¹`, `J = diag(-1, 1)`, although the mirror has the same invariant vector. -/
+/-- *The invariant vector does not determine the conjugacy class.* There is a subgroup of index $`7`
+of $`\operatorname{PSL}(2, \mathbb{Z})` with invariant vector
+{lean}`((7, 0, 1, 1, {6, 1}) : ℕ × ℕ × ℕ × ℕ × Multiset ℕ)` which is not conjugate to its mirror
+$`J \Gamma' J^{-1}`, $`J = \operatorname{diag}(-1, 1)`, although the mirror has the same invariant
+vector. -/
 theorem exists_invariantVector_eq_not_exists_conjAct_smul_eq_map_conjJAut :
     ∃ (Γ' : Subgroup PSL(2, ℤ)) (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin 7),
       Γ'.index = 7 ∧ invariantVector Γ' e = (7, 0, 1, 1, {6, 1}) ∧

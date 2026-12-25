@@ -12,50 +12,61 @@ import TauCeti.Data.Int.GCD
 import TauCeti.Data.ZMod.Units
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cusps of `Γ₁(N)`
+# The cusps of $`\Gamma_1(N)`
 
-Away from the levels `1`, `2` and `4`, the number `ε∞` of cusps of `Γ₁(N)` satisfies
-`2 ε∞ = ∑_{g ∣ N} φ(g) φ(N / g)`. This is the cusp count in the dimension formulas for `Γ₁(N)`.
-Cusps are counted as the cusp orbits of the effective image of `Γ₁(N)` in `PSL(2, ℝ)`, the
-boundary orbits adjoined to its analytic quotient.
+Away from the levels $`1`, $`2` and $`4`, the number $`\varepsilon_\infty` of cusps of
+$`\Gamma_1(N)` satisfies $`2 \varepsilon_\infty = \sum_{g \mid N} \varphi(g) \varphi(N / g)`. This
+is the cusp count in the dimension formulas for $`\Gamma_1(N)`. Cusps are counted as the cusp orbits
+of the effective image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})`, the boundary
+orbits adjoined to its analytic quotient.
 
-Every cusp is `γ • ∞` for some `γ ∈ SL(2, ℤ)`. Take `γ` and `γ'` with bottom rows `(c, d)` and
-`(c', d')`. The cusps `γ • ∞` and `γ' • ∞` are `Γ₁(N)`-equivalent exactly when
-`(c', d') ≡ ±(c, d + j c)` modulo `N` for some integer `j`. Without the sign, this congruence is
-detected by the *label* of `γ`. The label is the divisor `g = gcd(c, N)` of `N`, the unit `c / g`
-modulo `N / g`, and the unit `d` modulo `g`. Every label occurs. When `N ∉ {1, 2, 4}`, the
-matrices `γ` and `-γ` have different labels. So each cusp then has exactly two labels.
+Every cusp is $`\gamma \cdot \infty` for some $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. Take
+$`\gamma` and $`\gamma'` with bottom rows $`(c, d)` and $`(c', d')`. The cusps
+$`\gamma \cdot \infty` and $`\gamma' \cdot \infty` are $`\Gamma_1(N)`-equivalent exactly when
+$`(c', d') \equiv \pm(c, d + j c)` modulo $`N` for some integer $`j`. Without the sign, this
+congruence is detected by the _label_ of $`\gamma`. The label is the divisor $`g = \gcd(c, N)` of
+$`N`, the unit $`c / g` modulo $`N / g`, and the unit $`d` modulo $`g`. Every label occurs. When
+$`N \notin \{1, 2, 4\}`, the matrices $`\gamma` and $`-\gamma` have different labels. So each cusp
+then has exactly two labels.
 
-At the three exceptional levels the criterion is a finite check modulo `N`. Every cusp of `Γ₁(1)`
-is `∞`, and every cusp of `Γ₁(2)` is `∞` or `0`. Every cusp of `Γ₁(4)` is `∞`, `0`, or one with
-`c ≡ 2` modulo `4`, and the last ones are all equivalent (to `1/2`). That cusp is irregular:
-`Γ₁(4)` contains `γ (-T) γ⁻¹`, the matrix `-T` being the negative of the translation `T`.
+At the three exceptional levels the criterion is a finite check modulo $`N`. Every cusp of
+$`\Gamma_1(1)` is $`\infty`, and every cusp of $`\Gamma_1(2)` is $`\infty` or $`0`. Every cusp of
+$`\Gamma_1(4)` is $`\infty`, $`0`, or one with $`c \equiv 2` modulo $`4`, and the last ones are all
+equivalent (to $`1/2`). That cusp is irregular: $`\Gamma_1(4)` contains $`\gamma (-T) \gamma^{-1}`,
+the matrix $`-T` being the negative of the translation $`T`.
 
 ## Main definitions
 
-* `TauCeti.gamma1CuspLabel`: the label `(g, u, v)` of `γ ∈ SL(2, ℤ)`.
+* {forward}`TauCeti.gamma1CuspLabel`: the label $`(g, u, v)` of
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.cuspOrbitOfSL2Z_Gamma1_eq_iff`: the congruence criterion for equivalence of cusps.
-* `TauCeti.cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel`: two matrices represent the same cusp
-  exactly when one has the label of the other or of its negative.
-* `TauCeti.card_cuspOrbit_Gamma1`: the cusp count `2 ε∞ = ∑_{g ∣ N} φ(g) φ(N / g)` for
-  `N ∉ {1, 2, 4}`.
-* `TauCeti.card_cuspOrbit_Gamma1_of_prime`: `Γ₁(p)` has `p - 1` cusps for an odd prime `p`.
-* `TauCeti.cuspOrbitOfSL2Z_Gamma1_one`, `TauCeti.cuspOrbitOfSL2Z_Gamma1_two`,
-  `TauCeti.cuspOrbitOfSL2Z_Gamma1_four`: cusp representatives at the levels `1`, `2` and `4`.
-* `Matrix.SpecialLinearGroup.exists_cuspOrbitOfSL2Z_Gamma1_four_eq`: every cusp of `Γ₁(4)` is
-  represented by `∞`, `0` or `1/2`.
-* `TauCeti.cuspOrbitOfSL2Z_Gamma1_four_eq_of_intCast_eq_two`,
-  `TauCeti.mul_neg_T_mul_inv_mem_Gamma1_four`: the cusps of `Γ₁(4)` with `c ≡ 2` modulo `4` form
-  one irregular cusp.
+* {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_eq_iff`: the congruence criterion for equivalence of
+  cusps.
+* {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel`: two matrices represent the same
+  cusp exactly when one has the label of the other or of its negative.
+* {forward}`TauCeti.card_cuspOrbit_Gamma1`: the cusp count
+  $`2 \varepsilon_\infty = \sum_{g \mid N} \varphi(g) \varphi(N / g)` for $`N \notin \{1, 2, 4\}`.
+* {forward}`TauCeti.card_cuspOrbit_Gamma1_of_prime`: $`\Gamma_1(p)` has $`p - 1` cusps for an odd
+  prime $`p`.
+* {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_one`, {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_two`,
+  {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_four`: cusp representatives at the levels $`1`, $`2` and
+  $`4`.
+* {forward}`Matrix.SpecialLinearGroup.exists_cuspOrbitOfSL2Z_Gamma1_four_eq`: every cusp of
+  $`\Gamma_1(4)` is represented by $`\infty`, $`0` or $`1/2`.
+* {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma1_four_eq_of_intCast_eq_two`,
+  {forward}`TauCeti.mul_neg_T_mul_inv_mem_Gamma1_four`: the cusps of $`\Gamma_1(4)` with
+  $`c \equiv 2` modulo $`4` form one irregular cusp.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §3.8.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §3.8.
 -/
 
 public section
@@ -69,8 +80,9 @@ variable {N : ℕ} [NeZero N]
 
 /-! ### Equivalence of cusps -/
 
-/-- Without the sign: `(c', d') ≡ (δ₁₀, δ₁₁ + j δ₁₀)` modulo `N` makes `δ • ∞` and `γ' • ∞`
-equivalent cusps of `Γ₁(N)`, via `δ T^j γ'⁻¹ ∈ Γ₁(N)`. -/
+/-- Without the sign: $`(c', d') \equiv (\delta_{10}, \delta_{11} + j \delta_{10})` modulo {lean}`N`
+makes $`\delta \cdot \infty` and $`\gamma' \cdot \infty` equivalent cusps of $`\Gamma_1(N)`, via
+$`\delta T^j \gamma'^{-1} \in \Gamma_1(N)`. -/
 private theorem cuspOrbitOfSL2Z_Gamma1_eq_of_intCast_eq {δ γ' : SL(2, ℤ)} (j : ℤ)
     (hc : ((γ' 1 0 : ℤ) : ZMod N) = δ 1 0)
     (hd : ((γ' 1 1 : ℤ) : ZMod N) = δ 1 1 + j * δ 1 0) :
@@ -91,9 +103,10 @@ private theorem cuspOrbitOfSL2Z_Gamma1_eq_of_intCast_eq {δ γ' : SL(2, ℤ)} (j
     rw [hT, coe_T_zpow]
     rfl
 
-/-- **The criterion for equivalence of cusps of `Γ₁(N)`.** For `γ` and `γ'` with bottom rows
-`(c, d)` and `(c', d')`, the cusps `γ • ∞` and `γ' • ∞` are `Γ₁(N)`-equivalent exactly when
-`(c', d') ≡ ±(c, d + j c)` modulo `N` for some integer `j`. -/
+/-- *The criterion for equivalence of cusps of $`\Gamma_1(N)`.* For {lean}`γ` and {lean}`γ'` with
+bottom rows $`(c, d)` and $`(c', d')`, the cusps $`\gamma \cdot \infty` and $`\gamma' \cdot \infty`
+are $`\Gamma_1(N)`-equivalent exactly when $`(c', d') \equiv \pm(c, d + j c)` modulo {lean}`N` for
+some integer $`j`. -/
 theorem cuspOrbitOfSL2Z_Gamma1_eq_iff (γ γ' : SL(2, ℤ)) :
     (Gamma1 N).cuspOrbitOfSL2Z γ = (Gamma1 N).cuspOrbitOfSL2Z γ' ↔
       ∃ j : ℤ, (((γ' 1 0 : ℤ) : ZMod N) = γ 1 0 ∧
@@ -144,12 +157,13 @@ private theorem isCoprime_gcd (γ : SL(2, ℤ)) : IsCoprime (γ 1 1) (Int.gcd (�
   (bottom_row_coprime γ).symm.of_isCoprime_of_dvd_right (Int.gcd_dvd_left ..)
 
 variable (N) in
-/-- **The label of the cusp `γ • ∞` of `Γ₁(N)`, up to sign.** For `γ ∈ SL(2, ℤ)` with bottom
-row `(c, d)`, it is the divisor `g = gcd(c, N)` of `N` together with the unit `c / g` modulo
-`N / g` and the unit `d` modulo `g`. Two matrices have the same label exactly when their bottom
-rows are congruent modulo `N` up to adding a multiple of `c` to `d`
-(`gamma1CuspLabel_eq_iff`); the cusps of `Γ₁(N)` are the labels up to the sign of `γ`
-(`cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel`). -/
+/-- *The label of the cusp $`\gamma \cdot \infty` of $`\Gamma_1(N)`, up to sign.* For
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with bottom row $`(c, d)`, it is the divisor
+$`g = \gcd(c, N)` of {lean}`N` together with the unit $`c / g` modulo $`N / g` and the unit $`d`
+modulo $`g`. Two matrices have the same label exactly when their bottom rows are congruent modulo
+{lean}`N` up to adding a multiple of $`c` to $`d` ({forward}`gamma1CuspLabel_eq_iff`); the cusps of
+$`\Gamma_1(N)` are the labels up to the sign of {lean}`γ`
+({forward}`cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel`). -/
 noncomputable def gamma1CuspLabel (γ : SL(2, ℤ)) :
     Σ g : N.divisors, (ZMod (N / g))ˣ × (ZMod g)ˣ :=
   ⟨⟨Int.gcd (γ 1 0) N,
@@ -157,29 +171,30 @@ noncomputable def gamma1CuspLabel (γ : SL(2, ℤ)) :
     ZMod.unitOfIsCoprime _ (Int.isCoprime_div_gcd_div_gcd (NeZero.ne N) (γ 1 0)),
     ZMod.unitOfIsCoprime _ (isCoprime_gcd γ)⟩
 
-/-- The divisor in the label of `γ` is `gcd(c, N)`, for `c` the lower-left entry of `γ`. -/
+/-- The divisor in the label of {lean}`γ` is $`\gcd(c, N)`, for $`c` the lower-left entry of
+{lean}`γ`. -/
 @[simp]
 theorem coe_gamma1CuspLabel_fst (γ : SL(2, ℤ)) :
     ((gamma1CuspLabel N γ).1 : ℕ) = Int.gcd (γ 1 0) N :=
   (rfl)
 
-/-- The first unit in the label of `γ` is `c / g` modulo `N / g`, for `c` the lower-left entry
-of `γ` and `g = gcd(c, N)`. -/
+/-- The first unit in the label of {lean}`γ` is $`c / g` modulo $`N / g`, for $`c` the lower-left
+entry of {lean}`γ` and $`g = \gcd(c, N)`. -/
 @[simp]
 theorem coe_gamma1CuspLabel_snd_fst (γ : SL(2, ℤ)) :
     ((gamma1CuspLabel N γ).2.1 : ZMod (N / (gamma1CuspLabel N γ).1)) =
       (γ 1 0 / Int.gcd (γ 1 0) N : ℤ) :=
   ZMod.coe_unitOfIsCoprime _ (Int.isCoprime_div_gcd_div_gcd (NeZero.ne N) (γ 1 0))
 
-/-- The second unit in the label of `γ` is `d` modulo `gcd(c, N)`, for `(c, d)` the bottom row
-of `γ`. -/
+/-- The second unit in the label of {lean}`γ` is $`d` modulo $`\gcd(c, N)`, for $`(c, d)` the bottom
+row of {lean}`γ`. -/
 @[simp]
 theorem coe_gamma1CuspLabel_snd_snd (γ : SL(2, ℤ)) :
     ((gamma1CuspLabel N γ).2.2 : ZMod (gamma1CuspLabel N γ).1) = (γ 1 1 : ℤ) :=
   ZMod.coe_unitOfIsCoprime _ (isCoprime_gcd γ)
 
-/-- The label of `γ` is `(g, u, v)` as soon as `gcd(c, N) = g`, `c / g` reduces to `u` and `d`
-reduces to `v`. -/
+/-- The label of {lean}`γ` is $`(g, u, v)` as soon as $`\gcd(c, N) = g`, $`c / g` reduces to
+{lean}`u` and $`d` reduces to {lean}`v`. -/
 theorem gamma1CuspLabel_eq_mk {γ : SL(2, ℤ)} {g : ℕ} (hg : g ∈ N.divisors)
     {u : (ZMod (N / g))ˣ} {v : (ZMod g)ˣ} (h₁ : Int.gcd (γ 1 0) N = g)
     (h₂ : ((γ 1 0 / g : ℤ) : ZMod (N / g)) = u) (h₃ : ((γ 1 1 : ℤ) : ZMod g) = v) :
@@ -189,10 +204,11 @@ theorem gamma1CuspLabel_eq_mk {γ : SL(2, ℤ)} {g : ℕ} (hg : g ∈ N.divisors
   · exact (coe_gamma1CuspLabel_snd_fst γ).trans h₂
   · exact (coe_gamma1CuspLabel_snd_snd γ).trans h₃
 
-/-- For divisors `g = g'` of `N`, the pairs of units `(a mod N / g, b mod g)` and
-`(a' mod N / g', b' mod g')` built from coprime integers, which live in the propositionally equal
-types `(ZMod (N / g))ˣ × (ZMod g)ˣ` and `(ZMod (N / g'))ˣ × (ZMod g')ˣ`, are `HEq` exactly when
-`N / g ∣ a' - a` and `g ∣ b' - b`. This is the comparison of the units in two labels. -/
+/-- For divisors $`g = g'` of {lean}`N`, the pairs of units $`(a \bmod N / g, b \bmod g)` and
+$`(a' \bmod N / g', b' \bmod g')` built from coprime integers, which live in the propositionally
+equal types {lean}`(ZMod (N / g))ˣ × (ZMod g)ˣ` and {lean}`(ZMod (N / g'))ˣ × (ZMod g')ˣ`, are
+{name}`HEq` exactly when $`N / g \mid a' - a` and $`g \mid b' - b`. This is the comparison of the
+units in two labels. -/
 private theorem prodMk_unitOfIsCoprime_heq_iff {N g g' : ℕ} (hg : g = g') {a b a' b' : ℤ}
     (ha : IsCoprime a (N / g : ℕ)) (hb : IsCoprime b g) (ha' : IsCoprime a' (N / g' : ℕ))
     (hb' : IsCoprime b' g') :
@@ -204,8 +220,9 @@ private theorem prodMk_unitOfIsCoprime_heq_iff {N g g' : ℕ} (hg : g = g') {a b
     ZMod.coe_unitOfIsCoprime, ZMod.coe_unitOfIsCoprime, ZMod.coe_unitOfIsCoprime,
     ZMod.intCast_eq_intCast_iff_dvd_sub, ZMod.intCast_eq_intCast_iff_dvd_sub]
 
-/-- **Equality of labels.** Two matrices with bottom rows `(c, d)` and `(c', d')` have the same
-label exactly when `c' ≡ c` and `d' ≡ d + j c` modulo `N` for some integer `j`. -/
+/-- *Equality of labels.* Two matrices with bottom rows $`(c, d)` and $`(c', d')` have the same
+label exactly when $`c' \equiv c` and $`d' \equiv d + j c` modulo {lean}`N` for some integer $`j`.
+-/
 theorem gamma1CuspLabel_eq_iff (γ γ' : SL(2, ℤ)) :
     gamma1CuspLabel N γ = gamma1CuspLabel N γ' ↔
       ((γ' 1 0 : ℤ) : ZMod N) = γ 1 0 ∧ ∃ j : ℤ, ((γ' 1 1 : ℤ) : ZMod N) = γ 1 1 + j * γ 1 0 := by
@@ -243,7 +260,7 @@ theorem gamma1CuspLabel_eq_iff (γ γ' : SL(2, ℤ)) :
       linear_combination -h₂ + hc (γ 1 0) - ht - t * hN
     · linear_combination -hs + j * hc (γ 1 0) - s * hN
 
-/-- Every divisor `g` of `N`, unit modulo `N / g` and unit modulo `g` form a label. -/
+/-- Every divisor $`g` of {lean}`N`, unit modulo $`N / g` and unit modulo $`g` form a label. -/
 theorem gamma1CuspLabel_surjective : Function.Surjective (gamma1CuspLabel N) := by
   rintro ⟨⟨g, hg⟩, u, v⟩
   have hgN : g ∣ N := Nat.dvd_of_mem_divisors hg
@@ -273,8 +290,9 @@ theorem gamma1CuspLabel_surjective : Function.Surjective (gamma1CuspLabel N) := 
       add_zero, hu₀, Int.cast_natCast, ZMod.natCast_zmod_val]
   · rw [hγd, ← ZMod.cast_intCast hgN, hd, ZMod.unitsMap_val]
 
-/-- **The criterion for equivalence of cusps of `Γ₁(N)` in terms of labels.** The cusps `γ • ∞`
-and `γ' • ∞` of `Γ₁(N)` agree exactly when `γ'` has the label of `γ` or of `-γ`. -/
+/-- *The criterion for equivalence of cusps of $`\Gamma_1(N)` in terms of labels.* The cusps
+$`\gamma \cdot \infty` and $`\gamma' \cdot \infty` of $`\Gamma_1(N)` agree exactly when {lean}`γ'`
+has the label of {lean}`γ` or of $`-\gamma`. -/
 theorem cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel (γ γ' : SL(2, ℤ)) :
     (Gamma1 N).cuspOrbitOfSL2Z γ = (Gamma1 N).cuspOrbitOfSL2Z γ' ↔
       gamma1CuspLabel N γ = gamma1CuspLabel N γ' ∨
@@ -289,8 +307,8 @@ theorem cuspOrbitOfSL2Z_Gamma1_eq_iff_gamma1CuspLabel (γ γ' : SL(2, ℤ)) :
     · exact ⟨j, Or.inl ⟨h₁, h₂⟩⟩
     · exact ⟨j, Or.inr ⟨h₁, by rw [h₂]; ring⟩⟩
 
-/-- **The label of `-γ`.** It has the divisor of the label of `γ` and the negatives of its two
-units. -/
+/-- *The label of $`-\gamma`.* It has the divisor of the label of {lean}`γ` and the negatives of its
+two units. -/
 theorem gamma1CuspLabel_neg (γ : SL(2, ℤ)) :
     gamma1CuspLabel N (-γ) =
       ⟨(gamma1CuspLabel N γ).1, -(gamma1CuspLabel N γ).2.1, -(gamma1CuspLabel N γ).2.2⟩ := by
@@ -302,7 +320,8 @@ theorem gamma1CuspLabel_neg (γ : SL(2, ℤ)) :
     rfl
   · rw [Units.val_neg, coe_gamma1CuspLabel_snd_snd, coe_neg, Matrix.neg_apply, Int.cast_neg]
 
-/-- Away from the levels `1`, `2` and `4`, the matrices `γ` and `-γ` have different labels. -/
+/-- Away from the levels $`1`, $`2` and $`4`, the matrices {lean}`γ` and $`-\gamma` have different
+labels. -/
 theorem gamma1CuspLabel_neg_ne (hN : 2 < N) (hN4 : N ≠ 4) (γ : SL(2, ℤ)) :
     gamma1CuspLabel N (-γ) ≠ gamma1CuspLabel N γ := by
   rw [Ne, gamma1CuspLabel_eq_iff]
@@ -347,8 +366,9 @@ theorem gamma1CuspLabel_neg_ne (hN : 2 < N) (hN4 : N ≠ 4) (γ : SL(2, ℤ)) :
 /-! ### The cusp count -/
 
 variable (N) in
-/-- **The cusp count `ε∞` of `Γ₁(N)`**: away from the levels `1`, `2` and `4`, twice the number
-of cusps of `Γ₁(N)` is `∑_{g ∣ N} φ(g) φ(N / g)`. -/
+/-- *The cusp count $`\varepsilon_\infty` of $`\Gamma_1(N)`*: away from the levels $`1`, $`2` and
+$`4`, twice the number of cusps of $`\Gamma_1(N)` is $`\sum_{g \mid N} \varphi(g) \varphi(N / g)`.
+-/
 theorem card_cuspOrbit_Gamma1 (hN : 2 < N) (hN4 : N ≠ 4) :
     2 * Nat.card ((Gamma1 N).map sl2zToPSL2R).CuspOrbit =
       ∑ g ∈ N.divisors, Nat.totient g * Nat.totient (N / g) := by
@@ -388,7 +408,7 @@ theorem card_cuspOrbit_Gamma1 (hN : 2 < N) (hN4 : N ≠ 4) :
         rw [Nat.card_prod, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
           ZMod.card_units_eq_totient, ZMod.card_units_eq_totient, mul_comm]
 
-/-- `Γ₁(p)` has `p - 1` cusps for an odd prime `p`. -/
+/-- $`\Gamma_1(p)` has $`p - 1` cusps for an odd prime {lean}`p`. -/
 theorem card_cuspOrbit_Gamma1_of_prime {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) :
     Nat.card ((Gamma1 p).map sl2zToPSL2R).CuspOrbit = p - 1 := by
   have hp' := (Fact.out : p.Prime)
@@ -398,10 +418,10 @@ theorem card_cuspOrbit_Gamma1_of_prime {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) :
     Nat.totient_one, Nat.totient_prime hp'] at h
   omega
 
-/-! ### The cusps at the levels `1`, `2` and `4` -/
+/-! ### The cusps at the levels $`1`, $`2` and $`4` -/
 
-/-- The criterion `cuspOrbitOfSL2Z_Gamma1_eq_iff` with the translation `j` read modulo `N`, which
-makes it decidable on residues. -/
+/-- The criterion {name}`cuspOrbitOfSL2Z_Gamma1_eq_iff` with the translation $`j` read modulo
+{lean}`N`, which makes it decidable on residues. -/
 private theorem cuspOrbitOfSL2Z_Gamma1_eq_iff_zmod {γ γ' : SL(2, ℤ)} :
     (Gamma1 N).cuspOrbitOfSL2Z γ = (Gamma1 N).cuspOrbitOfSL2Z γ' ↔
       ∃ x : ZMod N, (((γ' 1 0 : ℤ) : ZMod N) = γ 1 0 ∧
@@ -411,12 +431,12 @@ private theorem cuspOrbitOfSL2Z_Gamma1_eq_iff_zmod {γ γ' : SL(2, ℤ)} :
   rw [cuspOrbitOfSL2Z_Gamma1_eq_iff]
   exact ⟨fun ⟨j, hj⟩ ↦ ⟨j, hj⟩, fun ⟨x, hx⟩ ↦ ⟨x.val, by simpa using hx⟩⟩
 
-/-- `Γ₁(1) = SL(2, ℤ)` has the single cusp `∞`. -/
+/-- $`\Gamma_1(1) = \operatorname{SL}(2, \mathbb{Z})` has the single cusp $`\infty`. -/
 theorem cuspOrbitOfSL2Z_Gamma1_one (γ : SL(2, ℤ)) :
     (Gamma1 1).cuspOrbitOfSL2Z 1 = (Gamma1 1).cuspOrbitOfSL2Z γ :=
   (cuspOrbitOfSL2Z_Gamma1_eq_iff _ _).mpr ⟨0, .inl ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩
 
-/-- Every cusp of `Γ₁(2)` is `∞ = 1 • ∞` or `0 = S • ∞`. -/
+/-- Every cusp of $`\Gamma_1(2)` is $`\infty = 1 \cdot \infty` or $`0 = S \cdot \infty`. -/
 theorem cuspOrbitOfSL2Z_Gamma1_two (γ : SL(2, ℤ)) :
     (Gamma1 2).cuspOrbitOfSL2Z 1 = (Gamma1 2).cuspOrbitOfSL2Z γ ∨
       (Gamma1 2).cuspOrbitOfSL2Z S = (Gamma1 2).cuspOrbitOfSL2Z γ := by
@@ -428,8 +448,8 @@ theorem cuspOrbitOfSL2Z_Gamma1_two (γ : SL(2, ℤ)) :
   revert a b c d
   decide
 
-/-- Every cusp of `Γ₁(4)` is `∞ = 1 • ∞`, or `0 = S • ∞`, or `γ • ∞` with `c ≡ 2` modulo `4`
-for the lower-left entry `c` of `γ`. -/
+/-- Every cusp of $`\Gamma_1(4)` is $`\infty = 1 \cdot \infty`, or $`0 = S \cdot \infty`, or
+$`\gamma \cdot \infty` with $`c \equiv 2` modulo $`4` for the lower-left entry $`c` of {lean}`γ`. -/
 theorem cuspOrbitOfSL2Z_Gamma1_four (γ : SL(2, ℤ)) :
     (Gamma1 4).cuspOrbitOfSL2Z 1 = (Gamma1 4).cuspOrbitOfSL2Z γ ∨
       (Gamma1 4).cuspOrbitOfSL2Z S = (Gamma1 4).cuspOrbitOfSL2Z γ ∨
@@ -442,7 +462,8 @@ theorem cuspOrbitOfSL2Z_Gamma1_four (γ : SL(2, ℤ)) :
   revert a b c d
   decide
 
-/-- The cusps `γ • ∞` of `Γ₁(4)` whose lower-left entry is `2` modulo `4` are all equivalent. -/
+/-- The cusps $`\gamma \cdot \infty` of $`\Gamma_1(4)` whose lower-left entry is $`2` modulo $`4`
+are all equivalent. -/
 theorem cuspOrbitOfSL2Z_Gamma1_four_eq_of_intCast_eq_two {γ γ' : SL(2, ℤ)}
     (hγ : ((γ 1 0 : ℤ) : ZMod 4) = 2) (hγ' : ((γ' 1 0 : ℤ) : ZMod 4) = 2) :
     (Gamma1 4).cuspOrbitOfSL2Z γ = (Gamma1 4).cuspOrbitOfSL2Z γ' := by
@@ -457,8 +478,9 @@ theorem cuspOrbitOfSL2Z_Gamma1_four_eq_of_intCast_eq_two {γ γ' : SL(2, ℤ)}
   revert a b d a' b' d'
   decide
 
-/-- Every cusp of `Γ₁(4)` is `∞ = 1 • ∞`, `0 = S • ∞` or `1/2 = α • ∞`, where `α = !![1, 0; 2, 1]`
-is the lower transvection by `2`. -/
+/-- Every cusp of $`\Gamma_1(4)` is $`\infty = 1 \cdot \infty`, $`0 = S \cdot \infty` or
+$`1/2 = \alpha \cdot \infty`, where {forward_lean}`α = !![1, 0; 2, 1]` is the lower transvection by
+$`2`. -/
 theorem _root_.Matrix.SpecialLinearGroup.exists_cuspOrbitOfSL2Z_Gamma1_four_eq (γ : SL(2, ℤ)) :
     ∃ i, (Gamma1 4).cuspOrbitOfSL2Z
         (![1, S, SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 2] i) =
@@ -468,8 +490,9 @@ theorem _root_.Matrix.SpecialLinearGroup.exists_cuspOrbitOfSL2Z_Gamma1_four_eq (
   · exact ⟨1, h⟩
   · exact ⟨2, cuspOrbitOfSL2Z_Gamma1_four_eq_of_intCast_eq_two (by simp) h⟩
 
-/-- **The cusp of `Γ₁(4)` with `c ≡ 2` modulo `4` is irregular**: if the lower-left entry of `γ`
-is `2` modulo `4`, then `Γ₁(4)` contains the conjugate `γ (-T) γ⁻¹` of the negative translation. -/
+/-- *The cusp of $`\Gamma_1(4)` with $`c \equiv 2` modulo $`4` is irregular*: if the lower-left
+entry of {lean}`γ` is $`2` modulo $`4`, then $`\Gamma_1(4)` contains the conjugate
+$`\gamma (-T) \gamma^{-1}` of the negative translation. -/
 theorem mul_neg_T_mul_inv_mem_Gamma1_four {γ : SL(2, ℤ)} (hγ : ((γ 1 0 : ℤ) : ZMod 4) = 2) :
     γ * -T * γ⁻¹ ∈ Gamma1 4 := by
   have hdet := intCast_fin_two_mul_sub_mul_eq_one (R := ZMod 4) γ

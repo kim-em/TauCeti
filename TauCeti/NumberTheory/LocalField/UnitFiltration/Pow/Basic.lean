@@ -10,66 +10,73 @@ public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.Nat.Factorization.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of deep units
 
-Let `K` be a nonarchimedean local field, let `n` be a natural number with `(n : K) ≠ 0`, and write
-`v_K(n)` for its normalized valuation `natCastValuation K n hn`. This file shows that at every
-depth `i` with `v_K(p) < (p - 1) * i` for each prime `p ∣ n`, in particular at every depth
-`i > v_K(n)`, the `n`-th power map is an isomorphism of the unit filtration step `U(K,i)` onto
-`U(K, i + v_K(n))`:
+Let $`K` be a nonarchimedean local field, let $`n` be a natural number with $`(n : K) \ne 0`, and
+write $`v_K(n)` for its normalized valuation {name}`TauCeti.natCastValuation` applied to $`K`, $`n`
+and the hypothesis hn. This file shows that at every depth $`i` with $`v_K(p) < (p - 1) \cdot i` for
+each prime $`p \mid n`, in particular at every depth $`i > v_K(n)`, the $`n`-th power map is an
+isomorphism of the unit filtration step $`U(K,i)` onto $`U(K, i + v_K(n))`:
 
-* it maps `U(K,i)` onto `U(K, i + v_K(n))`;
-* it is injective on `U(K,i)`, that is, `U(K,i)` contains no nontrivial `n`-th root of unity.
+* it maps $`U(K,i)` onto $`U(K, i + v_K(n))`;
+* it is injective on $`U(K,i)`, that is, $`U(K,i)` contains no nontrivial $`n`-th root of unity.
 
-For a prime `p` the depth condition is the usual `v_K(p) < (p - 1) * i`, stated as an integer
-inequality so that no division of natural numbers occurs. When `p` is not the residue
-characteristic, `v_K(p) = 0` and the condition is just `i ≥ 1`.
+For a prime $`p` the depth condition is the usual $`v_K(p) < (p - 1) \cdot i`, stated as an integer
+inequality so that no division of natural numbers occurs. When $`p` is not the residue
+characteristic, $`v_K(p) = 0` and the condition is just $`i \ge 1`.
 
-The argument is the binomial expansion: for `x ∈ 𝓂[K] ^ i`,
+The argument is the binomial expansion: for $`x \in \mathcal{m}[K]^i`,
 
-`(1 + x) ^ p = 1 + p x + r`, with `v_K(r) > v_K(p x)`,
+$`(1 + x)^p = 1 + p x + r`, with $`v_K(r) > v_K(p x)`,
 
-because the middle binomial coefficients are divisible by `p` and `v_K(x ^ p) = p v_K(x)` exceeds
-`v_K(p x) = v_K(p) + v_K(x)` exactly under the threshold. Hence `(1 + x) ^ p ≡ 1 + p x` modulo
-`𝓂[K] ^ (i + v_K(p) + 1)`. This gives the inclusion `U(K,i) ^ p ⊆ U(K, i + v_K(p))` and the
-injectivity at once. For the reverse inclusion the congruence shows that every element of
-`U(K, j + v_K(p))` is a `p`-th power of an element of `U(K,j)` up to `U(K, j + v_K(p) + 1)`.
-Iterating, `U(K, i + v_K(p))` lies in `U(K,i) ^ p · U(K,m)` for every `m`, hence in the
-closure of `U(K,i) ^ p`, which is closed as the image of the compact set `U(K,i)`. The general
-exponent follows by induction on the prime factorization of `n`.
+because the middle binomial coefficients are divisible by $`p` and $`v_K(x^p) = p v_K(x)` exceeds
+$`v_K(p x) = v_K(p) + v_K(x)` exactly under the threshold. Hence $`(1 + x)^p \equiv 1 + p x` modulo
+$`\mathcal{m}[K]^{i + v_K(p) + 1}`. This gives the inclusion $`U(K,i)^p \subseteq U(K, i + v_K(p))`
+and the injectivity at once. For the reverse inclusion the congruence shows that every element of
+$`U(K, j + v_K(p))` is a $`p`-th power of an element of $`U(K,j)` up to $`U(K, j + v_K(p) + 1)`.
+Iterating, $`U(K, i + v_K(p))` lies in $`U(K,i)^p \cdot U(K,m)` for every $`m`, hence in the closure
+of $`U(K,i)^p`, which is closed as the image of the compact set $`U(K,i)`. The general exponent
+follows by induction on the prime factorization of $`n`.
 
-In mixed characteristic this is the input that computes the `p`-primary part of the power
-classes `Kˣ ⧸ (Kˣ)ⁿ` (`TauCeti.card_powerClasses`): it identifies the deep subgroup `U(K,i) ^ n`
-of `(Kˣ)ⁿ` with a step of the filtration, which is open in `Kˣ`.
+In mixed characteristic this is the input that computes the $`p`-primary part of the power classes
+$`K^x / (K^x)^n`
+({name (scope := "TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic")}`TauCeti.card_powerClasses`):
+it identifies the deep subgroup $`U(K,i)^n` of $`(K^x)^n` with a step of the filtration, which is
+open in $`K^x`.
 
 ## Main results
 
-* `TauCeti.map_powMonoidHom_unitFiltration_of_prime`: for `v_K(p) < (p - 1) * i`,
-  `U(K,i) ^ p = U(K, i + v_K(p))`.
-* `TauCeti.disjoint_rootsOfUnity_unitFiltration_of_prime`: for `v_K(p) < (p - 1) * i`, the group
-  `U(K,i)` contains no nontrivial `p`-th root of unity.
-* `TauCeti.map_powMonoidHom_unitFiltration`: if `v_K(p) < (p - 1) * i` for every prime `p ∣ n`,
-  then `U(K,i) ^ n = U(K, i + v_K(n))`.
-* `TauCeti.unitFiltration_le_range_powMonoidHom`: under the same depth condition, every unit in
-  `U(K, i + v_K(n))` is an `n`-th power.
-* `TauCeti.disjoint_rootsOfUnity_unitFiltration`: under the same depth condition, the group
-  `U(K,i)` contains no nontrivial `n`-th root of unity.
-* `TauCeti.pow_mem_unitFiltration_add_natCastValuation_iff`: under the same depth condition, the
-  `n`-th power map shifts every deeper step by exactly `v_K(n)` on `U(K,i)`.
-* `TauCeti.log_normalizedValuationWithZero_sub_one_le_of_pow_eq_one`: in characteristic zero, a
-  root of unity `ζ ≠ 1` has `v_K(ζ - 1) ≤ v_K(p)`, with `p` the residue characteristic.
-* `TauCeti.map_powMonoidHom_unitFiltration_succ_of_isUnit`: when `n` is invertible in `𝒪[K]`,
-  the `n`-th power map carries every positive-depth step onto itself.
-* `TauCeti.powMonoidHom_unitFiltration_succ_bijective_of_isUnit`: the same map is a bijection.
-* `TauCeti.pow_mem_unitFiltration_succ_iff_of_isUnit`: on principal units, taking `n`-th powers
-  detects membership in each positive-depth step.
+* {forward}`TauCeti.map_powMonoidHom_unitFiltration_of_prime`: for $`v_K(p) < (p - 1) \cdot i`,
+  $`U(K,i)^p = U(K, i + v_K(p))`.
+* {forward}`TauCeti.disjoint_rootsOfUnity_unitFiltration_of_prime`: for $`v_K(p) < (p - 1) \cdot i`,
+  the group $`U(K,i)` contains no nontrivial $`p`-th root of unity.
+* {forward}`TauCeti.map_powMonoidHom_unitFiltration`: if $`v_K(p) < (p - 1) \cdot i` for every prime
+  $`p \mid n`, then $`U(K,i)^n = U(K, i + v_K(n))`.
+* {forward}`TauCeti.unitFiltration_le_range_powMonoidHom`: under the same depth condition, every
+  unit in $`U(K, i + v_K(n))` is an $`n`-th power.
+* {forward}`TauCeti.disjoint_rootsOfUnity_unitFiltration`: under the same depth condition, the group
+  $`U(K,i)` contains no nontrivial $`n`-th root of unity.
+* {forward}`TauCeti.pow_mem_unitFiltration_add_natCastValuation_iff`: under the same depth
+  condition, the $`n`-th power map shifts every deeper step by exactly $`v_K(n)` on $`U(K,i)`.
+* {forward}`TauCeti.log_normalizedValuationWithZero_sub_one_le_of_pow_eq_one`: in characteristic
+  zero, a root of unity $`\zeta \ne 1` has $`v_K(\zeta - 1) \le v_K(p)`, with $`p` the residue
+  characteristic.
+* {forward}`TauCeti.map_powMonoidHom_unitFiltration_succ_of_isUnit`: when $`n` is invertible in
+  $`\mathcal{O}[K]`, the $`n`-th power map carries every positive-depth step onto itself.
+* {forward}`TauCeti.powMonoidHom_unitFiltration_succ_bijective_of_isUnit`: the same map is a
+  bijection.
+* {forward}`TauCeti.pow_mem_unitFiltration_succ_iff_of_isUnit`: on principal units, taking $`n`-th
+  powers detects membership in each positive-depth step.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter XIV, §4, Proposition 9.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter XIV, §4, Proposition 9.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -81,8 +88,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The binomial estimate on deep units.** If `v_K(p) < (p - 1) * i` and `x ∈ 𝓂[K] ^ i`, then
-`(1 + x) ^ p = 1 + p x + r` with `r` deeper than `p x` by at least one step. -/
+/-- *The binomial estimate on deep units.* If $`v_K(p) < (p - 1) \cdot i` and
+$`x \in \mathcal{m}[K]^i`, then $`(1 + x)^p = 1 + p x + r` with $`r` deeper than {lean}`(p : K) * x`
+by at least one step. -/
 private theorem valuation_one_add_pow_sub_sub_le {p : ℕ} (hp : p.Prime) (hpK : (p : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) {i : ℕ} (hi : natCastValuation K p hpK < (p - 1) * i)
     {x : K} (hx : valuation K x ≤ valuation K (π : K) ^ i) :
@@ -139,8 +147,8 @@ private theorem valuation_one_add_pow_sub_sub_le {p : ℕ} (hp : p.Prime) (hpK :
           nlinarith
       _ = γ ^ e * valuation K x * γ := by rw [pow_succ]; ac_rfl
 
-/-- For `v_K(p) < (p - 1) * i`, the `p`-th power of a unit in `U(K,i)` lies in
-`U(K, i + v_K(p))`. -/
+/-- For $`v_K(p) < (p - 1) \cdot i`, the {lean}`p`-th power of a unit in $`U(K,i)` lies in
+$`U(K, i + v_K(p))`. -/
 private theorem map_powMonoidHom_unitFiltration_le_of_prime {p : ℕ} (hp : p.Prime)
     (hpK : (p : K) ≠ 0) {i : ℕ} (hi : natCastValuation K p hpK < (p - 1) * i) :
     (unitFiltration K i).map (powMonoidHom p) ≤
@@ -167,8 +175,8 @@ private theorem map_powMonoidHom_unitFiltration_le_of_prime {p : ℕ} (hp : p.Pr
   exact (valuation K).map_add_le hpx
     (hr.trans ((mul_le_of_le_one_right' hγ1.le).trans hpx))
 
-/-- For `v_K(p) < (p - 1) * j`, every unit in `U(K, j + v_K(p))` is the `p`-th power of a unit
-in `U(K,j)` up to a unit one step deeper. -/
+/-- For $`v_K(p) < (p - 1) \cdot j`, every unit in $`U(K, j + v_K(p))` is the {lean}`p`-th power of
+a unit in $`U(K,j)` up to a unit one step deeper. -/
 private theorem unitFiltration_le_map_powMonoidHom_sup_of_prime {p : ℕ} (hp : p.Prime)
     (hpK : (p : K) ≠ 0) {j : ℕ} (hj : natCastValuation K p hpK < (p - 1) * j) :
     unitFiltration K (j + natCastValuation K p hpK) ≤
@@ -226,8 +234,9 @@ private theorem unitFiltration_le_map_powMonoidHom_sup_of_prime {p : ℕ} (hp : 
   rw [hpx]
   exact hw
 
-/-- **Deep units are `p`-th powers.** For a prime `p` with `(p : K) ≠ 0` and a depth `i` with
-`v_K(p) < (p - 1) * i`, the `p`-th power map carries `U(K,i)` onto `U(K, i + v_K(p))`. -/
+/-- *Deep units are {lean}`p`-th powers.* For a prime {lean}`p` with $`(p : K) \ne 0` and a depth
+{lean}`i` with $`v_K(p) < (p - 1) \cdot i`, the {lean}`p`-th power map carries $`U(K,i)` onto
+$`U(K, i + v_K(p))`. -/
 theorem map_powMonoidHom_unitFiltration_of_prime {p : ℕ} (hp : p.Prime) (hpK : (p : K) ≠ 0)
     {i : ℕ} (hi : natCastValuation K p hpK < (p - 1) * i) :
     (unitFiltration K i).map (powMonoidHom p) =
@@ -249,8 +258,9 @@ theorem map_powMonoidHom_unitFiltration_of_prime {p : ℕ} (hp : p.Prime) (hpK :
   rw [Nat.add_right_comm i k e] at hstep
   exact hstep.trans (sup_le_sup_right hmono _)
 
-/-- **Deep units carry no `p`-torsion.** For a prime `p` with `(p : K) ≠ 0` and a depth `i` with
-`v_K(p) < (p - 1) * i`, the only `p`-th root of unity in `U(K,i)` is `1`. -/
+/-- *Deep units carry no {lean}`p`-torsion.* For a prime {lean}`p` with $`(p : K) \ne 0` and a depth
+{lean}`i` with $`v_K(p) < (p - 1) \cdot i`, the only {lean}`p`-th root of unity in $`U(K,i)` is
+$`1`. -/
 theorem disjoint_rootsOfUnity_unitFiltration_of_prime {p : ℕ} (hp : p.Prime) (hpK : (p : K) ≠ 0)
     {i : ℕ} (hi : natCastValuation K p hpK < (p - 1) * i) :
     Disjoint (rootsOfUnity p K) (unitFiltration K i) := by
@@ -275,10 +285,10 @@ theorem disjoint_rootsOfUnity_unitFiltration_of_prime {p : ℕ} (hp : p.Prime) (
   rw [Valuation.zero_iff, mul_eq_zero, sub_eq_zero] at h0
   exact Units.ext (h0.resolve_left hpK)
 
-/-- **Deep units are `n`-th powers.** For `(n : K) ≠ 0` and a depth `i` with
-`v_K(p) < (p - 1) * i` for every prime `p ∣ n`, the `n`-th power map carries `U(K,i)` onto
-`U(K, i + v_K(n))`. The depth condition holds in particular for every `i > v_K(n)`, by
-`natCastValuation_lt_sub_one_mul_of_lt_of_dvd`. -/
+/-- *Deep units are {lean}`n`-th powers.* For $`(n : K) \ne 0` and a depth {lean}`i` with
+$`v_K(p) < (p - 1) \cdot i` for every prime $`p \mid n`, the {lean}`n`-th power map carries
+$`U(K,i)` onto $`U(K, i + v_K(n))`. The depth condition holds in particular for every $`i > v_K(n)`,
+by {name}`natCastValuation_lt_sub_one_mul_of_lt_of_dvd`. -/
 theorem map_powMonoidHom_unitFiltration {n : ℕ} (hn : (n : K) ≠ 0) {i : ℕ}
     (hi : ∀ p : ℕ, p.Prime → ∀ hpK : (p : K) ≠ 0, p ∣ n →
       natCastValuation K p hpK < (p - 1) * i) :
@@ -303,18 +313,18 @@ theorem map_powMonoidHom_unitFiltration {n : ℕ} (hn : (n : K) ≠ 0) {i : ℕ}
       ihb hb fun p hp hpK hpb ↦ (hi p hp hpK (hpb.mul_left a)).trans_le
         (Nat.mul_le_mul_left _ (Nat.le_add_right _ _)), add_assoc]
 
-/-- Under the depth condition of `map_powMonoidHom_unitFiltration`, every unit in
-`U(K, i + v_K(n))` is an `n`-th power in `Kˣ`. -/
+/-- Under the depth condition of {name}`map_powMonoidHom_unitFiltration`, every unit in
+$`U(K, i + v_K(n))` is an {lean}`n`-th power in $`K^x`. -/
 theorem unitFiltration_le_range_powMonoidHom {n : ℕ} (hn : (n : K) ≠ 0) {i : ℕ}
     (hi : ∀ p : ℕ, p.Prime → ∀ hpK : (p : K) ≠ 0, p ∣ n →
       natCastValuation K p hpK < (p - 1) * i) :
     unitFiltration K (i + natCastValuation K n hn) ≤ (powMonoidHom n : Kˣ →* Kˣ).range :=
   (map_powMonoidHom_unitFiltration hn hi).symm.le.trans (Subgroup.map_le_range _ _)
 
-/-- **Deep units carry no `n`-torsion.** For `(n : K) ≠ 0` and a depth `i` with
-`v_K(p) < (p - 1) * i` for every prime `p ∣ n`, the only `n`-th root of unity in `U(K,i)` is `1`.
-The depth condition holds in particular for every `i > v_K(n)`, by
-`natCastValuation_lt_sub_one_mul_of_lt_of_dvd`. -/
+/-- *Deep units carry no {lean}`n`-torsion.* For $`(n : K) \ne 0` and a depth {lean}`i` with
+$`v_K(p) < (p - 1) \cdot i` for every prime $`p \mid n`, the only {lean}`n`-th root of unity in
+$`U(K,i)` is $`1`. The depth condition holds in particular for every $`i > v_K(n)`, by
+{name}`natCastValuation_lt_sub_one_mul_of_lt_of_dvd`. -/
 theorem disjoint_rootsOfUnity_unitFiltration {n : ℕ} (hn : (n : K) ≠ 0) {i : ℕ}
     (hi : ∀ p : ℕ, p.Prime → ∀ hpK : (p : K) ≠ 0, p ∣ n →
       natCastValuation K p hpK < (p - 1) * i) :
@@ -341,9 +351,9 @@ theorem disjoint_rootsOfUnity_unitFiltration {n : ℕ} (hn : (n : K) ≠ 0) {i :
       hub hua
     exact Subgroup.disjoint_def.mp (iha ha hia) ((mem_rootsOfUnity a u).mpr h1) hui
 
-/-- **A root of unity is shallow.** With `p` the residue characteristic and `e = v_K(p)`, a root of
-unity `ζ ≠ 1` of `K` has `v_K(ζ - 1) ≤ e`: the step `U(K, e + 1)` contains no nontrivial root of
-unity. -/
+/-- *A root of unity is shallow.* With $`p` the residue characteristic and $`e = v_K(p)`, a root of
+unity $`\zeta \ne 1` of {lean}`K` has $`v_K(\zeta - 1) \le e`: the step $`U(K, e + 1)` contains no
+nontrivial root of unity. -/
 theorem log_normalizedValuationWithZero_sub_one_le_of_pow_eq_one [CharZero K] {ζ : Kˣ} {n : ℕ}
     (hn : n ≠ 0) (hζn : ζ ^ n = 1) (hζ : ζ ≠ 1) :
     WithZero.log (normalizedValuationWithZero K ((ζ : K) - 1)) ≤
@@ -359,10 +369,10 @@ theorem log_normalizedValuationWithZero_sub_one_le_of_pow_eq_one [CharZero K] {�
   push_cast at hdeep
   omega
 
-/-- **Powers shift deep steps exactly.** For `(n : K) ≠ 0`, a depth `i` with
-`v_K(p) < (p - 1) * i` for every prime `p ∣ n`, and `x ∈ U(K,i)`, the power `x ^ n` lies in
-`U(K, j + v_K(n))` exactly when `x` lies in `U(K,j)`, for every `j`. Thus the `n`-th power
-map moves the exact depth of every `x ∈ U(K,i)` by `v_K(n)`. -/
+/-- *Powers shift deep steps exactly.* For $`(n : K) \ne 0`, a depth {lean}`i` with
+$`v_K(p) < (p - 1) \cdot i` for every prime $`p \mid n`, and $`x \in U(K,i)`, the power $`x^n` lies
+in $`U(K, j + v_K(n))` exactly when {lean}`x` lies in $`U(K,j)`, for every {lean}`j`. Thus the
+{lean}`n`-th power map moves the exact depth of every $`x \in U(K,i)` by $`v_K(n)`. -/
 theorem pow_mem_unitFiltration_add_natCastValuation_iff {n : ℕ} (hn : (n : K) ≠ 0) {i j : ℕ}
     (hi : ∀ p : ℕ, p.Prime → ∀ hpK : (p : K) ≠ 0, p ∣ n →
       natCastValuation K p hpK < (p - 1) * i)
@@ -385,9 +395,9 @@ theorem pow_mem_unitFiltration_add_natCastValuation_iff {n : ℕ} (hn : (n : K) 
     (mul_mem hx (inv_mem (unitFiltration_antitone hij hy)))
   rwa [mul_inv_eq_one.mp hxy]
 
-/-- For `n` invertible in `𝒪[K]`, the `n`-th power map carries each positive-depth step
-`U(K,i+1)` of the unit filtration onto itself. This is the case `v_K(n) = 0` of
-`map_powMonoidHom_unitFiltration`. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, the {lean}`n`-th power map carries each
+positive-depth step $`U(K,i+1)` of the unit filtration onto itself. This is the case $`v_K(n) = 0`
+of {name}`map_powMonoidHom_unitFiltration`. -/
 theorem map_powMonoidHom_unitFiltration_succ_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K]))
     (i : ℕ) :
     (unitFiltration K (i + 1)).map (powMonoidHom n) = unitFiltration K (i + 1) := by
@@ -396,9 +406,9 @@ theorem map_powMonoidHom_unitFiltration_succ_of_isUnit {n : ℕ} (hn : IsUnit (n
   simpa [hv] using map_powMonoidHom_unitFiltration hnK (i := i + 1) fun p hp hpK hpn ↦
     natCastValuation_lt_sub_one_mul_of_lt_of_dvd hnK (hv ▸ i.succ_pos) hp hpK hpn
 
-/-- For `n` invertible in `𝒪[K]`, the only `n`-th root of unity in `K` that is a principal unit
-is `1`: the groups `μ_n(K)` and `U(K,1)` intersect trivially. This is the case `v_K(n) = 0` of
-`disjoint_rootsOfUnity_unitFiltration`. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, the only {lean}`n`-th root of unity in {lean}`K`
+that is a principal unit is $`1`: the groups $`\mu_n(K)` and $`U(K,1)` intersect trivially. This is
+the case $`v_K(n) = 0` of {name}`disjoint_rootsOfUnity_unitFiltration`. -/
 theorem disjoint_rootsOfUnity_unitFiltration_one_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) :
     Disjoint (rootsOfUnity n K) (unitFiltration K 1) := by
   have hnK := natCast_ne_zero_of_isUnit hn
@@ -406,8 +416,8 @@ theorem disjoint_rootsOfUnity_unitFiltration_one_of_isUnit {n : ℕ} (hn : IsUni
     natCastValuation_lt_sub_one_mul_of_lt_of_dvd hnK
       (natCastValuation_eq_zero_of_isUnit K hnK hn ▸ Nat.one_pos) hp hpK hpn
 
-/-- For `n` invertible in `𝒪[K]`, the `n`-th power map is a bijection of each positive-depth step
-`U(K,i+1)` of the unit filtration. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, the {lean}`n`-th power map is a bijection of each
+positive-depth step $`U(K,i+1)` of the unit filtration. -/
 theorem powMonoidHom_unitFiltration_succ_bijective_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K]))
     (i : ℕ) :
     Function.Bijective (powMonoidHom n : unitFiltration K (i + 1) →* unitFiltration K (i + 1)) := by
@@ -420,8 +430,8 @@ theorem powMonoidHom_unitFiltration_succ_bijective_of_isUnit {n : ℕ} (hn : IsU
   · rw [← Subgroup.subgroupOf_map_powMonoidHom_eq_range,
       map_powMonoidHom_unitFiltration_succ_of_isUnit hn i, Subgroup.subgroupOf_self]
 
-/-- For `n` invertible in `𝒪[K]`, the `n`-th power map detects depth on principal units: for
-`x ∈ U(K,1)`, `x ^ n ∈ U(K,i+1)` exactly when `x ∈ U(K,i+1)`. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, the {lean}`n`-th power map detects depth on
+principal units: for $`x \in U(K,1)`, $`x^n \in U(K,i+1)` exactly when $`x \in U(K,i+1)`. -/
 theorem pow_mem_unitFiltration_succ_iff_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) {x : Kˣ}
     (hx : x ∈ unitFiltration K 1) (i : ℕ) :
     x ^ n ∈ unitFiltration K (i + 1) ↔ x ∈ unitFiltration K (i + 1) := by

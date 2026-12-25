@@ -8,40 +8,44 @@ module
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse
 
 import TauCeti.NumberTheory.LocalField.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of local invariants of quadratic forms
 
-Let `K` be a nonarchimedean local field in which `2` is invertible, in any residue characteristic.
-A regular quadratic form over `K` has three invariants: its rank `n`, its discriminant
-`d ∈ Kˣ/(Kˣ)²` and its local Hasse invariant `s ∈ {±1}`. This file determines exactly which
-triples `(n, d, s)` with `n ≥ 1` occur: all of them, except `n = 1` with `s = -1`, and `n = 2`
-with `d = [-1]` and `s = -1`.
+Let $`K` be a nonarchimedean local field in which $`2` is invertible, in any residue characteristic.
+A regular quadratic form over $`K` has three invariants: its rank $`n`, its discriminant
+$`d \in K^x/(K^x)^2` and its local Hasse invariant $`s \in \{\pm 1\}`. This file determines exactly
+which triples $`(n, d, s)` with $`n \ge 1` occur: all of them, except $`n = 1` with $`s = -1`, and
+$`n = 2` with $`d = [-1]` and $`s = -1`.
 
 Both exceptions are forced. A form of rank one has the empty Hasse product, and a binary form of
-discriminant `[-1]` is the hyperbolic plane `⟨1, -1⟩`, whose Hasse invariant is `(1, -1)_K = 1`
-(`TauCeti.RegularFormClass.localHasse_eq_one_of_rank_le_one` and
-`TauCeti.RegularFormClass.localHasse_eq_one_of_rank_eq_two_of_discr_eq_neg_one`).
-Conversely, `⟨a, a δ⟩` has discriminant `[δ]` and Hasse invariant `(a, -δ)_K`, which is `-1` for a
-suitable `a` as soon as `-δ` is a nonsquare, by nondegeneracy of the Hilbert symbol. In rank three
-one adds a rank-one form `⟨c⟩` to such a binary form, with `c` chosen so that the binary form falls
-outside the second exception, and in higher rank one adds copies of `⟨1⟩`, which change none of the
-invariants.
+discriminant $`[-1]` is the hyperbolic plane $`\langle1, -1\rangle`, whose Hasse invariant is
+$`(1, -1)_K = 1` ({name}`TauCeti.RegularFormClass.localHasse_eq_one_of_rank_le_one` and
+{name}`TauCeti.RegularFormClass.localHasse_eq_one_of_rank_eq_two_of_discr_eq_neg_one`). Conversely,
+$`\langle a, a \delta\rangle` has discriminant $`[\delta]` and Hasse invariant $`(a, -\delta)_K`,
+which is $`-1` for a suitable $`a` as soon as $`-\delta` is a nonsquare, by nondegeneracy of the
+Hilbert symbol. In rank three one adds a rank-one form $`\langle c\rangle` to such a binary form,
+with $`c` chosen so that the binary form falls outside the second exception, and in higher rank one
+adds copies of $`\langle1\rangle`, which change none of the invariants.
 
-This is the existence half of the classification of regular forms over `K` by `(n, d, s)`, and
+This is the existence half of the classification of regular forms over $`K` by $`(n, d, s)`, and
 the local input to the realization of admissible systems of invariants over a number field.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.exists_of_realization`: every triple `(n, d, s)` with `n ≥ 1` outside
-  the two exceptions is the rank, discriminant and local Hasse invariant of a regular form.
-* `TauCeti.RegularFormClass.exists_rank_eq_discr_eq_localHasse_eq_iff`: the realizable triples of
-  positive rank are exactly those outside the two exceptions.
+* {forward}`TauCeti.RegularFormClass.exists_of_realization`: every triple $`(n, d, s)` with
+  $`n \ge 1` outside the two exceptions is the rank, discriminant and local Hasse invariant of a
+  regular form.
+* {forward}`TauCeti.RegularFormClass.exists_rank_eq_discr_eq_localHasse_eq_iff`: the realizable
+  triples of positive rank are exactly those outside the two exceptions.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:23.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.3, Proposition 6.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:23.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.3, Proposition 6.
 -/
 
 public section
@@ -53,8 +57,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace RegularFormClass
 
-/-- Realization in rank two: a binary class of discriminant `[δ]` has every local Hasse invariant
-when `-δ` is a nonsquare, witnessed by `⟨a, a δ⟩` with `(a, -δ)_K = s`. -/
+/-- Realization in rank two: a binary class of discriminant $`[\delta]` has every local Hasse
+invariant when $`-\delta` is a nonsquare, witnessed by $`\langle a, a \delta\rangle` with
+$`(a, -\delta)_K = s`. -/
 private theorem exists_rank_eq_two (δ : Kˣ) {s : ℤˣ} (hs : IsSquare (-δ) → s = 1) :
     ∃ x : RegularFormClass K, x.rank = 2 ∧ discr x = squareClass δ ∧ localHasse x = s := by
   obtain ⟨a, ha⟩ : ∃ a : Kˣ, hilbertSymbol a (-δ) = s := by
@@ -69,7 +74,8 @@ private theorem exists_rank_eq_two (δ : Kˣ) {s : ℤˣ} (hs : IsSquare (-δ) �
   · rw [localHasse_mk_binary, hilbertSymbol_self_mul, ha]
 
 /-- Realization in rank three: every discriminant and every local Hasse invariant occur. The class
-is `y ⊥ ⟨c⟩`, where `-cδ` is a nonsquare and `y` is a binary class of discriminant `[cδ]`. -/
+is $`y \bot \langle c\rangle`, where $`-c\delta` is a nonsquare and $`y` is a binary class of
+discriminant $`[c\delta]`. -/
 private theorem exists_rank_eq_three (δ : Kˣ) (s : ℤˣ) :
     ∃ x : RegularFormClass K, x.rank = 3 ∧ discr x = squareClass δ ∧ localHasse x = s := by
   obtain ⟨c, hc⟩ : ∃ c : Kˣ, ¬IsSquare (-(c * δ)) := by
@@ -91,8 +97,8 @@ private theorem exists_rank_eq_three (δ : Kˣ) (s : ℤˣ) :
       hilbertSymbol_self_mul, mul_one, mul_assoc,
       Int.units_mul_self, mul_one]
 
-/-- Realization in every rank at least three: adding `⟨1⟩` changes neither the discriminant nor
-the local Hasse invariant. -/
+/-- Realization in every rank at least three: adding $`\langle1\rangle` changes neither the
+discriminant nor the local Hasse invariant. -/
 private theorem exists_rank_eq_of_three_le {n : ℕ} (hn : 3 ≤ n) (δ : Kˣ) (s : ℤˣ) :
     ∃ x : RegularFormClass K, x.rank = n ∧ discr x = squareClass δ ∧ localHasse x = s := by
   induction n, hn using Nat.le_induction with
@@ -105,11 +111,11 @@ private theorem exists_rank_eq_of_three_le {n : ℕ} (hn : 3 ≤ n) (δ : Kˣ) (
     · rw [localHasse_add, hxs, localHasse_one, discr_one,
         hilbertSymbolOnSquareClasses_zero_right, mul_one, mul_one]
 
-/-- **Realization of local invariants** (O'Meara 63:23, Serre IV Prop 6). Over a nonarchimedean
-local field, every triple `(n, d, s)` of a rank `n ≥ 1`, a square class `d` and a sign `s` is the
-rank, discriminant and local Hasse invariant of a regular form, except when `n = 1` and `s = -1`,
-or when `n = 2`, `d = [-1]` and `s = -1`. The two hypotheses exclude exactly these cases, and both
-exclusions are necessary (`exists_rank_eq_discr_eq_localHasse_eq_iff`). -/
+/-- *Realization of local invariants* (O'Meara 63:23, Serre IV Prop 6). Over a nonarchimedean local
+field, every triple $`(n, d, s)` of a rank $`n \ge 1`, a square class {lean}`d` and a sign {lean}`s`
+is the rank, discriminant and local Hasse invariant of a regular form, except when $`n = 1` and
+$`s = -1`, or when $`n = 2`, $`d = [-1]` and $`s = -1`. The two hypotheses exclude exactly these
+cases, and both exclusions are necessary ({forward}`exists_rank_eq_discr_eq_localHasse_eq_iff`). -/
 theorem exists_of_realization {n : ℕ} (hn : 1 ≤ n) (d : SquareClassGroup K) (s : ℤˣ)
     (h₁ : n = 1 → s = 1) (h₂ : n = 2 → d = squareClass (-1 : Kˣ) → s = 1) :
     ∃ x : RegularFormClass K, x.rank = n ∧ discr x = d ∧ localHasse x = s := by
@@ -124,9 +130,9 @@ theorem exists_of_realization {n : ℕ} (hn : 1 ≤ n) (d : SquareClassGroup K) 
       (squareClass_eq_iff_isSquare_mul _ _).mpr (by rwa [mul_neg_one])
   | n + 3, _ => exact exists_rank_eq_of_three_le (by omega) δ s
 
-/-- **The realizable local invariants** (O'Meara 63:23, Serre IV Prop 6). For `n ≥ 1`, a regular
-form of rank `n`, discriminant `d` and local Hasse invariant `s` exists if and only if neither
-`n = 1` and `s = -1`, nor `n = 2`, `d = [-1]` and `s = -1`. -/
+/-- *The realizable local invariants* (O'Meara 63:23, Serre IV Prop 6). For $`n \ge 1`, a regular
+form of rank {lean}`n`, discriminant {lean}`d` and local Hasse invariant {lean}`s` exists if and
+only if neither $`n = 1` and $`s = -1`, nor $`n = 2`, $`d = [-1]` and $`s = -1`. -/
 theorem exists_rank_eq_discr_eq_localHasse_eq_iff {n : ℕ} (hn : 1 ≤ n) (d : SquareClassGroup K)
     (s : ℤˣ) :
     (∃ x : RegularFormClass K, x.rank = n ∧ discr x = d ∧ localHasse x = s) ↔

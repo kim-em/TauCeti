@@ -9,27 +9,31 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Characte
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.NumberTheory.LocalField.NatCastValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic character on inertia and on Frobenius lifts
 
-Let `K` be a nonarchimedean local field whose residue field has `q` elements, and let `p` be a
-prime different from the residue characteristic. The roots of unity of `p`-power order of `K^{alg}`
-lie in the maximal unramified extension of `K`, so the `p`-adic cyclotomic character of
-`G_K = Gal(K^{alg}/K)` factors through the unramified quotient `G_K ⧸ I_K`: it is trivial on the
-inertia subgroup, and it takes the value `q` on every arithmetic Frobenius lift.
+Let $`K` be a nonarchimedean local field whose residue field has $`q` elements, and let $`p` be a
+prime different from the residue characteristic. The roots of unity of $`p`-power order of
+$`K^{\mathrm{alg}}` lie in the maximal unramified extension of $`K`, so the $`p`-adic cyclotomic
+character of $`G_K = \operatorname{Gal}(K^{\mathrm{alg}}/K)` factors through the unramified quotient
+$`G_K / I_K`: it is trivial on the inertia subgroup, and it takes the value $`q` on every arithmetic
+Frobenius lift.
 
 ## Main results
 
-* `TauCeti.localCyclotomicCharacter_eq_one_of_mem_inertiaSubgroup`: the `p`-adic cyclotomic
-  character is trivial on inertia.
-* `TauCeti.IsArithFrobeniusLift.coe_localCyclotomicCharacter`: the `p`-adic cyclotomic character
-  of an arithmetic Frobenius lift is `q`.
+* {forward}`TauCeti.localCyclotomicCharacter_eq_one_of_mem_inertiaSubgroup`: the $`p`-adic
+  cyclotomic character is trivial on inertia.
+* {forward}`TauCeti.IsArithFrobeniusLift.coe_localCyclotomicCharacter`: the $`p`-adic cyclotomic
+  character of an arithmetic Frobenius lift is $`q`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9.
+* J.-P. Serre, _Local Fields_, Chapter IV, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9.
 -/
 
 public section
@@ -41,9 +45,9 @@ open _root_.ValuativeRel
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime]
 
-/-- **The cyclotomic character is unramified away from the residue characteristic**: for a prime
-`p` different from the residue characteristic of `K`, the `p`-adic cyclotomic character is trivial
-on the inertia subgroup. -/
+/-- *The cyclotomic character is unramified away from the residue characteristic*: for a prime
+{lean}`p` different from the residue characteristic of {lean}`K`, the {lean}`p`-adic cyclotomic
+character is trivial on the inertia subgroup. -/
 theorem localCyclotomicCharacter_eq_one_of_mem_inertiaSubgroup
     (hp : p.Coprime (ringChar 𝓀[K])) {σ : Field.absoluteGaloisGroup K}
     (hσ : σ ∈ inertiaSubgroup K) :
@@ -55,9 +59,9 @@ theorem localCyclotomicCharacter_eq_one_of_mem_inertiaSubgroup
   rw [pow_one]
   exact apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one hσ (hp.pow_left n) ht
 
-/-- **The cyclotomic character of a Frobenius lift**: for a prime `p` different from the residue
-characteristic of `K`, the `p`-adic cyclotomic character of an arithmetic Frobenius lift is the
-cardinality `q` of the residue field. -/
+/-- *The cyclotomic character of a Frobenius lift*: for a prime {lean}`p` different from the residue
+characteristic of {lean}`K`, the {lean}`p`-adic cyclotomic character of an arithmetic Frobenius lift
+is the cardinality $`q` of the residue field. -/
 theorem IsArithFrobeniusLift.coe_localCyclotomicCharacter (hp : p.Coprime (ringChar 𝓀[K]))
     {σ : Field.absoluteGaloisGroup K} (hσ : IsArithFrobeniusLift K σ) :
     (localCyclotomicCharacter p K σ : ℤ_[p]) = Nat.card 𝓀[K] := by

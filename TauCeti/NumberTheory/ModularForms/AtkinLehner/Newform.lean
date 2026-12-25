@@ -11,33 +11,38 @@ import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
 import TauCeti.NumberTheory.ModularForms.AtkinLehner.Hecke
 import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atkin–Lehner transport of newforms
 
-For an exact divisor `Q` of `N`, slashing a newform by an Atkin–Lehner matrix gives a
-nonzero new eigenvector. Its first Fourier coefficient is therefore nonzero, and dividing
-by that coefficient gives a uniquely determined normalized newform. Its nebentypus is
-`χ ∘ ι_Q`, where `ι_Q` inverts the residue modulo `Q` and fixes the residue modulo `N / Q`.
-Its good-prime coefficient at `p` is `χ(u)⁻¹ a_p(f)`, where the CRT unit `u` has
-components `p` modulo `Q` and `1` modulo `N / Q`. If `χ = ψ φ` is split along these
-two moduli, this is `ψ(p)⁻¹ a_p(f)`. At a prime power `p^r`, the multiplier is `ψ(p)⁻ʳ`.
+For an exact divisor $`Q` of $`N`, slashing a newform by an Atkin–Lehner matrix gives a nonzero new
+eigenvector. Its first Fourier coefficient is therefore nonzero, and dividing by that coefficient
+gives a uniquely determined normalized newform. Its nebentypus is $`\chi \circ \iota_Q`, where
+$`\iota_Q` inverts the residue modulo $`Q` and fixes the residue modulo $`N / Q`. Its good-prime
+coefficient at $`p` is $`\chi(u)^{-1} a_p(f)`, where the CRT unit $`u` has components $`p` modulo
+$`Q` and $`1` modulo $`N / Q`. If $`\chi = \psi \varphi` is split along these two moduli, this is
+$`\psi(p)^{-1} a_p(f)`. At a prime power $`p^r`, the multiplier is $`\psi(p)^{-r}`.
 
-`HeckeRing.GL2.Newform.atkinLehnerTransform` constructs this normalized newform from
-the exact divisor using the canonical matrix. The equation
-`atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp_eq_smul` identifies the scalar relating it
-to the Petersson-normalized slash, without asserting that this scalar has modulus one.
-The characterization `atkinLehnerTransform_eq_iff` uniquely identifies the newform on that
-line and makes it independent of the choice of Atkin–Lehner matrix.
+{forward}`HeckeRing.GL2.Newform.atkinLehnerTransform` constructs this normalized newform from the
+exact divisor using the canonical matrix. The equation
+{forward (full := HeckeRing.GL2.Newform.atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp_eq_smul)}`atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp_eq_smul`
+identifies the scalar relating it to the Petersson-normalized slash, without asserting that this
+scalar has modulus one. The characterization
+{forward (full := HeckeRing.GL2.Newform.atkinLehnerTransform_eq_iff)}`atkinLehnerTransform_eq_iff`
+uniquely identifies the newform on that line and makes it independent of the choice of Atkin–Lehner
+matrix.
 
 The construction uses the good-prime Hecke intertwining relation, newspace stability, and
-`HeckeRing.GL2.Newform.ofForallPrime` to normalize a new eigenvector.
+{name}`HeckeRing.GL2.Newform.ofForallPrime` to normalize a new eigenvector.
 
 ## References
 
 * A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of
-  W-operators*, Invent. Math. **48** (1978), 221–243, §1.
-* [T. Miyake, *Modular forms*][miyake1989], §4.6.
+  W-operators*, Invent. Math. *48* (1978), 221–243, §1.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6.
 -/
 
 public noncomputable section
@@ -101,9 +106,9 @@ theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_one_atkinLehnerOperatorGam
     (f.atkinLehnerOperatorGamma1Cusp_ne_zero hQ hQN hW)
     (atkinLehner_newform_ring_eigen f hQ hQN hW)
 
-/-- The normalized newform on the Atkin–Lehner image line of `f`. The underlying cusp form
-is the slash by `W` divided by its first Fourier coefficient, and its character is `χ ∘ ι_Q`.
-The result is independent of the choice of matrix for `Q`. -/
+/-- The normalized newform on the Atkin–Lehner image line of {lean}`f`. The underlying cusp form is
+the slash by {lean}`W` divided by its first Fourier coefficient, and its character is
+$`\chi \circ \iota_Q`. The result is independent of the choice of matrix for {lean}`Q`. -/
 private def atkinLehner_newform (f : Newform N k)
     (hQ : 0 < Q) (hQN : Q ∣ N) (hW : IsAtkinLehnerMatrix N Q W) : Newform N k :=
   Newform.ofForallPrime
@@ -156,8 +161,9 @@ private theorem atkinLehner_newform_eq (f : Newform N k)
     rw [atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace hQ hQN hW'
       hγ f.mem_charSpace, hc, smul_smul]⟩
 
-/-- The normalized newform on the Atkin–Lehner image line of `f` for the exact divisor `Q`.
-It uses `atkinLehnerMatrix N Q`; arbitrary matrices give the same normalized slash. -/
+/-- The normalized newform on the Atkin–Lehner image line of {lean}`f` for the exact divisor
+{lean}`Q`. It uses {lean}`atkinLehnerMatrix N Q`; arbitrary matrices give the same normalized slash.
+-/
 def _root_.HeckeRing.GL2.Newform.atkinLehnerTransform (f : Newform N k)
     (h : Q ∥ N) : Newform N k :=
   atkinLehner_newform f h.pos h.dvd (isAtkinLehnerMatrix_atkinLehnerMatrix h)
@@ -182,7 +188,7 @@ theorem _root_.HeckeRing.GL2.Newform.toCuspForm_atkinLehnerTransform_of_isAtkinL
   rw [atkinLehner_newform_eq f h.pos h.dvd _ hW]
   exact atkinLehner_newform_toCuspForm f h.pos h.dvd hW
 
-/-- Atkin–Lehner transport inverts the `Q`-part of the nebentypus. -/
+/-- Atkin–Lehner transport inverts the {lean}`Q`-part of the nebentypus. -/
 @[simp]
 theorem _root_.HeckeRing.GL2.Newform.χ_atkinLehnerTransform (f : Newform N k)
     (h : Q ∥ N) :
@@ -213,7 +219,7 @@ theorem _root_.HeckeRing.GL2.Newform.atkinLehnerTransform_eq_iff (f g : Newform 
   rw [atkinLehner_newform_eq f h.pos h.dvd _ hW]
   exact atkinLehner_newform_eq_iff f g h.pos h.dvd hW
 
-/-- Atkin–Lehner transport at the exact divisor `1` fixes every newform. -/
+/-- Atkin–Lehner transport at the exact divisor $`1` fixes every newform. -/
 @[simp]
 theorem _root_.HeckeRing.GL2.Newform.atkinLehnerTransform_one (f : Newform N k)
     (h : 1 ∥ N) : f.atkinLehnerTransform h = f := by
@@ -249,8 +255,8 @@ theorem _root_.HeckeRing.GL2.Newform.atkinLehnerTransform_atkinLehnerTransform
     diamondOpCusp_apply_of_mem_cuspFormCharSpace k f.χ u f.mem_charSpace,
     smul_smul, smul_smul]
 
-/-- At a good prime `p`, transport multiplies the Hecke eigenvalue by the inverse of
-`f.χ` at the CRT unit with components `p` modulo `Q` and `1` modulo `N / Q`. -/
+/-- At a good prime {lean}`p`, transport multiplies the Hecke eigenvalue by the inverse of
+{lean}`f.χ` at the CRT unit with components {lean}`p` modulo {lean}`Q` and $`1` modulo $`N / Q`. -/
 @[simp]
 theorem _root_.HeckeRing.GL2.Newform.eigenvalue_atkinLehnerTransform
     (f : Newform N k) (h : Q ∥ N)
@@ -274,8 +280,8 @@ theorem _root_.HeckeRing.GL2.Newform.eigenvalue_atkinLehnerTransform
   apply mul_left_cancel₀ hc0
   simpa only [mul_comm c] using smul_left_injective ℂ g.ne_zero hT
 
-/-- At a good prime `p`, transport multiplies the Fourier coefficient by the inverse of
-`f.χ` at the CRT unit with components `p` modulo `Q` and `1` modulo `N / Q`. -/
+/-- At a good prime {lean}`p`, transport multiplies the Fourier coefficient by the inverse of
+{lean}`f.χ` at the CRT unit with components {lean}`p` modulo {lean}`Q` and $`1` modulo $`N / Q`. -/
 theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_prime_atkinLehnerTransform
     (f : Newform N k) (h : Q ∥ N)
     {p : ℕ} (hp : p.Prime) (hpN : p.Coprime N) :
@@ -289,8 +295,8 @@ theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_prime_atkinLehnerTransform
     ← f.toEigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue f.isNorm ⟨p, hp.pos⟩ hpN] at heig
   exact heig
 
-/-- At a good prime power `p^r` (`p ∤ N`), Atkin–Lehner transport scales `a_{p^r}(f)` by
-`χ_Q(p)⁻ʳ`. -/
+/-- At a good prime power $`p^r` ($`p \nmid N`), Atkin–Lehner transport scales $`a_{p^r}(f)` by
+$`\chi_Q(p)^{-r}`. -/
 theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_prime_pow_atkinLehnerTransform
     (f : Newform N k) (h : Q ∥ N)
     {p : ℕ} (hp : p.Prime) (hpN : p.Coprime N) (r : ℕ) :
@@ -331,8 +337,8 @@ theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_prime_pow_atkinLehnerTrans
     rw [hfg, hff, h1, ih0, ih1, hχg]
     ring
 
-/-- If the nebentypus is `ψ φ` along `N = Q · (N / Q)`, the Fourier coefficient of the
-transported newform at a good prime `p` is `ψ(p)⁻¹ a_p(f)`. -/
+/-- If the nebentypus is $`\psi \varphi` along $`N = Q \cdot (N / Q)`, the Fourier coefficient of
+the transported newform at a good prime {lean}`p` is $`\psi(p)^{-1} a_p(f)`. -/
 theorem _root_.HeckeRing.GL2.Newform.qExpansion_coeff_prime_atkinLehnerTransform_of_split
     (f : Newform N k) (h : Q ∥ N)
     (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)

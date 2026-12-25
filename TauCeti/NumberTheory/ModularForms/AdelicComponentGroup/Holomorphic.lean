@@ -8,40 +8,54 @@ module
 public import TauCeti.GroupTheory.DoubleCoset.Fiber
 public import TauCeti.NumberTheory.ModularForms.AdelicComponentGroup.Arithmetic
 public import TauCeti.NumberTheory.ModularForms.AdelicComponentGroup.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic maps between the quotients `Γ_{g,U}\ℍ`
+# Holomorphic maps between the quotients $`\Gamma_{g,U}\backslash\mathbb{H}`
 
-For a compact open subgroup `U` of `GL₂(𝔸_f)` and `g ∈ GL₂(𝔸_f)`, the image
-`TauCeti.AdelicExamples.GL2.componentGroupPSL U g` of `Γ_{g,U} = GL₂(ℚ)^+ ∩ gUg⁻¹` in `PSL₂(ℝ)`
-acts properly discontinuously on `ℍ`: it is the image of the arithmetic group
-`TauCeti.AdelicExamples.GL2.componentGroupReal U g`, acting through the same Möbius
-transformations (`Function.Surjective.properlyDiscontinuousSMul`). So `Γ_{g,U}\ℍ` is a Riemann
-surface, and the homeomorphism `Γ_{g,U}\ℍ ≃ₜ Γ_{qgu,U}\ℍ` induced by `z ↦ q • z` is a
-biholomorphism (`TauCeti.AdelicExamples.GL2.mdifferentiable_componentQuotientConjHomeomorph` and
-its `_symm` form apply). For compact open `U' ≤ U` the map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` induced by
-`z ↦ z` is holomorphic, surjective and has finite fibres, since `Γ_{g,U'}` has finite index in
-`Γ_{g,U}`.
+For a compact open subgroup $`U` of $`\operatorname{GL}_2(\mathbb{A}_f)` and
+$`g \in \operatorname{GL}_2(\mathbb{A}_f)`, the image
+{forward_lean}`TauCeti.AdelicExamples.GL2.componentGroupPSL U g` of
+$`\Gamma_{g,U} = \operatorname{GL}_2(\mathbb{Q})^+ \cap gUg^{-1}` in
+$`\operatorname{PSL}_2(\mathbb{R})` acts properly discontinuously on $`\mathbb{H}`: it is the image
+of the arithmetic group {forward_lean}`TauCeti.AdelicExamples.GL2.componentGroupReal U g`, acting
+through the same Möbius transformations ({name}`Function.Surjective.properlyDiscontinuousSMul`). So
+$`\Gamma_{g,U}\backslash\mathbb{H}` is a Riemann surface, and the homeomorphism
+$`\Gamma_{g,U}\backslash\mathbb{H} \simeq_{t} \Gamma_{qgu,U}\backslash\mathbb{H}` induced by
+$`z \mapsto q \cdot z` is a biholomorphism
+({name}`TauCeti.AdelicExamples.GL2.mdifferentiable_componentQuotientConjHomeomorph` and
+its inverse form
+{name}`TauCeti.AdelicExamples.GL2.mdifferentiable_componentQuotientConjHomeomorph_symm`
+apply). For compact open $`U' \le U` the map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` induced by $`z \mapsto z`
+is holomorphic, surjective and has finite fibres, since $`\Gamma_{g,U'}` has finite index in
+$`\Gamma_{g,U}`.
 
 ## Main definitions
 
-* `TauCeti.AdelicExamples.GL2.componentQuotientMap`: for `U' ≤ U`, the map
-  `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` sending the orbit of `z` to the orbit of `z`.
+* {forward}`TauCeti.AdelicExamples.GL2.componentQuotientMap`: for $`U' \le U`, the map
+  $`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` sending the orbit of
+  $`z` to the orbit of $`z`.
 
 ## Main results
 
-* `TauCeti.AdelicExamples.GL2.properlyDiscontinuousSMul_componentGroupPSL`: for compact open `U`,
-  the image of `Γ_{g,U}` in `PSL₂(ℝ)` acts properly discontinuously on `ℍ`.
-* `TauCeti.AdelicExamples.GL2.relIndex_componentGroupPSL_ne_zero`: for `U'` open and `U` compact,
-  the image of `Γ_{g,U'}` has finite index in that of `Γ_{g,U}`.
-* `TauCeti.AdelicExamples.GL2.mdifferentiable_componentQuotientMap`,
-  `TauCeti.AdelicExamples.GL2.componentQuotientMap_surjective` and
-  `TauCeti.AdelicExamples.GL2.finite_fiber_componentQuotientMap`: for `U'` open, `U` compact and
-  `U' ≤ U`, the map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` is holomorphic, surjective and has finite fibres.
+* {forward}`TauCeti.AdelicExamples.GL2.properlyDiscontinuousSMul_componentGroupPSL`: for compact
+  open $`U`, the image of $`\Gamma_{g,U}` in $`\operatorname{PSL}_2(\mathbb{R})` acts properly
+  discontinuously on $`\mathbb{H}`.
+* {forward}`TauCeti.AdelicExamples.GL2.relIndex_componentGroupPSL_ne_zero`: for $`U'` open and $`U`
+  compact, the image of $`\Gamma_{g,U'}` has finite index in that of $`\Gamma_{g,U}`.
+* {forward}`TauCeti.AdelicExamples.GL2.mdifferentiable_componentQuotientMap`,
+  {forward}`TauCeti.AdelicExamples.GL2.componentQuotientMap_surjective` and
+  {forward}`TauCeti.AdelicExamples.GL2.finite_fiber_componentQuotientMap`: for $`U'` open, $`U`
+  compact and $`U' \le U`, the map
+  $`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` is holomorphic,
+  surjective and has finite fibres.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, revision of 16 September 2017, Lemma 5.13
+* J. S. Milne, _Introduction to Shimura varieties_, revision of 16 September 2017, Lemma 5.13
   with the remarks after it, pp. 57-58.
 -/
 
@@ -56,9 +70,9 @@ namespace AdelicExamples.GL2
 
 variable {U U' : Subgroup (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))} {g : GL (Fin 2) (FiniteAdeleRing ℤ ℚ)}
 
-/-- **The image of `Γ_{g,U}` in `PSL₂(ℝ)` acts properly discontinuously on `ℍ`** for compact open
-`U`: each of its elements acts as an element of the arithmetic group `componentGroupReal U g`
-does. -/
+/-- *The image of $`\Gamma_{g,U}` in $`\operatorname{PSL}_2(\mathbb{R})` acts properly
+discontinuously on $`\mathbb{H}`* for compact open {lean}`U`: each of its elements acts as an
+element of the arithmetic group {lean}`componentGroupReal U g` does. -/
 theorem properlyDiscontinuousSMul_componentGroupPSL
     (hU : IsCompact (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))))
     (hU' : IsOpen (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ)))) :
@@ -81,8 +95,8 @@ theorem properlyDiscontinuousSMul_componentGroupPSL
   · simp only [Subgroup.smul_def, f]
     rw [ratPosToPSL2R_smul, hφγ]
 
-/-- **The image of `Γ_{g,U'}` has finite index in that of `Γ_{g,U}` in `PSL₂(ℝ)`** whenever
-`U'` is open and `U` is compact. -/
+/-- *The image of $`\Gamma_{g,U'}` has finite index in that of $`\Gamma_{g,U}` in
+$`\operatorname{PSL}_2(\mathbb{R})`* whenever {lean}`U'` is open and {lean}`U` is compact. -/
 theorem relIndex_componentGroupPSL_ne_zero
     (hU : IsCompact (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))))
     (hU' : IsOpen (U' : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))))
@@ -95,8 +109,9 @@ theorem relIndex_componentGroupPSL_ne_zero
   rw [componentGroupPSL_def, componentGroupPSL_def]
   exact (hfin.map ratPosToPSL2R).relIndex_ne_zero
 
-/-- **Change of level on the components.** For `U' ≤ U`, the map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ`
-sending the orbit of `z` to the orbit of `z`. -/
+/-- *Change of level on the components.* For $`U' \le U`, the map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` sending the orbit of $`z`
+to the orbit of $`z`. -/
 def componentQuotientMap (h : U' ≤ U) (g : GL (Fin 2) (FiniteAdeleRing ℤ ℚ)) :
     orbitRel.Quotient (componentGroupPSL U' g) ℍ → orbitRel.Quotient (componentGroupPSL U g) ℍ :=
   Setoid.map_of_le (MulAction.orbitRel_le_of_subgroup_le (X := ℍ) (componentGroupPSL_mono h g))
@@ -106,18 +121,22 @@ theorem componentQuotientMap_mk (h : U' ≤ U) (g : GL (Fin 2) (FiniteAdeleRing 
     componentQuotientMap h g (Quotient.mk _ z) = Quotient.mk _ z :=
   (rfl)
 
-/-- The change-of-level map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` is surjective. -/
+/-- The change-of-level map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` is surjective. -/
 theorem componentQuotientMap_surjective (h : U' ≤ U) (g : GL (Fin 2) (FiniteAdeleRing ℤ ℚ)) :
     Function.Surjective (componentQuotientMap h g) :=
   Setoid.map_of_le_surjective _
 
-/-- The change-of-level map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` is continuous. -/
+/-- The change-of-level map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` is continuous. -/
 theorem continuous_componentQuotientMap (h : U' ≤ U) (g : GL (Fin 2) (FiniteAdeleRing ℤ ℚ)) :
     Continuous (componentQuotientMap h g) :=
   continuous_map_of_le _
 
-/-- **The change-of-level map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` has finite fibres** for `U'` open and `U`
-compact, since `Γ_{g,U'}` then has finite index in `Γ_{g,U}`. -/
+/-- *The change-of-level map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` has finite fibres* for
+{lean}`U'` open and {lean}`U` compact, since $`\Gamma_{g,U'}` then has finite index in
+$`\Gamma_{g,U}`. -/
 theorem finite_fiber_componentQuotientMap
     (hU : IsCompact (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))))
     (hU' : IsOpen (U' : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ)))) (h : U' ≤ U)
@@ -127,8 +146,10 @@ theorem finite_fiber_componentQuotientMap
     ⟨relIndex_componentGroupPSL_ne_zero hU hU' g⟩
   finite_fiber_orbitRel_map_of_isFiniteRelIndex (componentGroupPSL_mono h g) p
 
-/-- **The change-of-level map `Γ_{g,U'}\ℍ → Γ_{g,U}\ℍ` is holomorphic** for `U'` open, `U`
-compact and `U' ≤ U`; then both are compact open, so both groups act properly discontinuously. -/
+/-- *The change-of-level map
+$`\Gamma_{g,U'}\backslash\mathbb{H} \to \Gamma_{g,U}\backslash\mathbb{H}` is holomorphic* for
+{lean}`U'` open, {lean}`U` compact and $`U' \le U`; then both are compact open, so both groups act
+properly discontinuously. -/
 theorem mdifferentiable_componentQuotientMap
     (hU : IsCompact (U : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ))))
     (hU' : IsOpen (U' : Set (GL (Fin 2) (FiniteAdeleRing ℤ ℚ)))) (h : U' ≤ U)

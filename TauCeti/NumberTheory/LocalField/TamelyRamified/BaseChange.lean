@@ -12,43 +12,48 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and composita of tamely ramified extensions of local fields
 
-This file proves that tame ramification of extensions of nonarchimedean local fields is stable
-under base change and under composita, with no Galois hypothesis. Let `L/K` be tamely ramified,
-and let `M/F/K` be a tower in which `M` is generated over `F` by the image of a `K`-embedding
-`ι : L →ₐ[K] M`. Then `M/F` is tamely ramified. Combined with transitivity in towers
-(`TauCeti.isTamelyRamified_tower_iff`), this shows that the compositum, inside any extension `M`
-of `K`, of two tamely ramified extensions of `K` is tamely ramified over `K`.
+This file proves that tame ramification of extensions of nonarchimedean local fields is stable under
+base change and under composita, with no Galois hypothesis. Let $`L/K` be tamely ramified, and let
+$`M/F/K` be a tower in which $`M` is generated over $`F` by the image of a $`K`-embedding $`\iota`,
+a $`K`-algebra homomorphism from $`L` to $`M`. Then $`M/F` is tamely ramified. Combined with
+transitivity in towers ({name}`TauCeti.isTamelyRamified_tower_iff`), this shows that the compositum,
+inside any extension $`M` of $`K`, of two tamely ramified extensions of $`K` is tamely ramified over
+$`K`.
 
-The basic case is a radical extension `L = K(β)` with `β^n = a ∈ Kˣ` and `n` prime to the
-residue characteristic `p`: writing `g = gcd(v_K(a), n)` and `n = g n'`, the field `K(β^{n'})` is
-unramified over `K` (`TauCeti.isUnramified_of_adjoin_eq_top_of_pow_eq`), and the valuation of `β`
-forces `e(L/K) = n'`, which is prime to `p`. A general tame `L/K` is generated over `K` by a root
-of unity of order prime to `p` and by an `e`-th root of an element of its maximal unramified
-subextension (`TauCeti.IsTotallyRamified.exists_pow_eq_uniformizer_of_isTamelyRamified`), so its
-base change is a tower of two such radical extensions.
+The basic case is a radical extension $`L = K(\beta)` with $`\beta^n = a \in K^x` and $`n` prime to
+the residue characteristic $`p`: writing $`g = \gcd(v_K(a), n)` and $`n = g n'`, the field
+$`K(\beta^{n'})` is unramified over $`K` ({name}`TauCeti.isUnramified_of_adjoin_eq_top_of_pow_eq`),
+and the valuation of $`\beta` forces $`e(L/K) = n'`, which is prime to $`p`. A general tame $`L/K`
+is generated over $`K` by a root of unity of order prime to $`p` and by an $`e`-th root of an
+element of its maximal unramified subextension
+({name}`TauCeti.IsTotallyRamified.exists_pow_eq_uniformizer_of_isTamelyRamified`), so its base
+change is a tower of two such radical extensions.
 
 ## Main results
 
-* `TauCeti.isTamelyRamified_of_adjoin_eq_top_of_pow_eq`: `K(a^{1/n})/K` is tamely ramified when
-  `n` is prime to the residue characteristic.
-* `TauCeti.IsTamelyRamified.of_adjoin_range_eq_top`: **base change**; if `L/K` is tamely ramified
-  and `M` is generated over `F` by the image of `L`, then `M/F` is tamely ramified.
-* `TauCeti.IsTamelyRamified.of_algEquiv`: tameness is preserved by a base-field algebra
+* {forward}`TauCeti.isTamelyRamified_of_adjoin_eq_top_of_pow_eq`: $`K(a^{1/n})/K` is tamely ramified
+  when $`n` is prime to the residue characteristic.
+* {forward}`TauCeti.IsTamelyRamified.of_adjoin_range_eq_top`: *base change*; if $`L/K` is tamely
+  ramified and $`M` is generated over $`F` by the image of $`L`, then $`M/F` is tamely ramified.
+* {forward}`TauCeti.IsTamelyRamified.of_algEquiv`: tameness is preserved by a base-field algebra
   equivalence.
-* `TauCeti.IsTamelyRamified.of_fieldRange_sup_fieldRange_eq_top`: **composita**; if `M` is the
-  compositum of the images of two tamely ramified extensions of `K`, then `M/K` is tamely
+* {forward}`TauCeti.IsTamelyRamified.of_fieldRange_sup_fieldRange_eq_top`: *composita*; if $`M` is
+  the compositum of the images of two tamely ramified extensions of $`K`, then $`M/K` is tamely
   ramified.
-* `TauCeti.isTamelyRamified_sup_iff`: an intermediate-field compositum is tame exactly when
+* {forward}`TauCeti.isTamelyRamified_sup_iff`: an intermediate-field compositum is tame exactly when
   both factors are tame, without a Galois hypothesis.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -63,9 +68,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- **Radical extensions of exponent prime to `p` are tamely ramified.** Let `L = K(β)` with
-`β^n = a` for some `a ∈ Kˣ`, where the residue characteristic of `K` does not divide `n`. Then
-`L/K` is tamely ramified. -/
+/-- *Radical extensions of exponent prime to $`p` are tamely ramified.* Let $`L = K(\beta)` with
+$`\beta^n = a` for some $`a \in K^x`, where the residue characteristic of {lean}`K` does not divide
+{lean}`n`. Then $`L/K` is tamely ramified. -/
 theorem isTamelyRamified_of_adjoin_eq_top_of_pow_eq {n : ℕ} (hn : ¬ ringChar 𝓀[K] ∣ n) {β : L}
     (hβ : K⟮β⟯ = ⊤) {a : Kˣ} (ha : β ^ n = algebraMap K L a) : IsTamelyRamified K L := by
   have := finite_of_valuativeExtension K L
@@ -137,9 +142,9 @@ variable {K L F M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra F M] [ValuativeExtension F M] [Algebra K M] [IsScalarTower K F M]
 
-/-- **Base change of a tamely ramified extension.** Let `L/K` be a tamely ramified extension and
-`M/F/K` a tower of nonarchimedean local fields. If `M` is generated over `F` by the image of a
-`K`-embedding `ι : L →ₐ[K] M`, then `M/F` is tamely ramified. -/
+/-- *Base change of a tamely ramified extension.* Let $`L/K` be a tamely ramified extension and
+$`M/F/K` a tower of nonarchimedean local fields. If {lean}`M` is generated over {lean}`F` by the
+image of a {lean}`K`-embedding {lean}`ι : L →ₐ[K] M`, then $`M/F` is tamely ramified. -/
 theorem IsTamelyRamified.of_adjoin_range_eq_top (hL : IsTamelyRamified K L) (ι : L →ₐ[K] M)
     (h : IntermediateField.adjoin F (Set.range ι) = ⊤) : IsTamelyRamified F M := by
   have := finite_of_valuativeExtension K L
@@ -228,9 +233,10 @@ variable {K L₁ L₂ M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra K M] [ValuativeExtension K M]
 
-/-- **The compositum of tamely ramified extensions is tamely ramified.** If a finite extension
-`M` of a nonarchimedean local field `K` is the compositum of the images of two `K`-embeddings of
-tamely ramified extensions `L₁/K` and `L₂/K`, then `M/K` is tamely ramified. -/
+/-- *The compositum of tamely ramified extensions is tamely ramified.* If a finite extension
+{lean}`M` of a nonarchimedean local field {lean}`K` is the compositum of the images of two
+{lean}`K`-embeddings of tamely ramified extensions $`L_1/K` and $`L_2/K`, then $`M/K` is tamely
+ramified. -/
 theorem IsTamelyRamified.of_fieldRange_sup_fieldRange_eq_top (h₁ : IsTamelyRamified K L₁)
     (h₂ : IsTamelyRamified K L₂) (ι₁ : L₁ →ₐ[K] M) (ι₂ : L₂ →ₐ[K] M)
     (h : ι₁.fieldRange ⊔ ι₂.fieldRange = ⊤) : IsTamelyRamified K M := by

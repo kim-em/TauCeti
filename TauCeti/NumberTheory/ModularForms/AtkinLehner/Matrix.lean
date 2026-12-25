@@ -14,96 +14,109 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 -- Cayley–Hamilton and the pencil determinant for `2 × 2` matrices, used only inside proofs.
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atkin–Lehner matrices
 
-For an exact divisor `Q` of the level `N` — `Q ∣ N` with `Q` coprime to `N / Q`, the notion of
-`TauCeti/Data/Nat/ExactDivisor.lean` — an **Atkin–Lehner matrix** is an integral
+For an exact divisor $`Q` of the level $`N` — $`Q \mid N` with $`Q` coprime to $`N / Q`, the notion
+of {module}`TauCeti.Data.Nat.ExactDivisor` — an *Atkin–Lehner matrix* is an integral
 
-```text
+```
 W = !![Q * a, b; N * c, Q * d]      with      det W = Q.
 ```
 
-Writing `N = Q * m`, the determinant condition `Q ^ 2 * a * d - Q * m * b * c = Q` is `Q` times
-the **reduced determinant equation** `Q * a * d - m * b * c = 1`, which is the identity every
-computation below runs on.
+Writing $`N = Q \cdot m`, the determinant condition
+$`Q^2 \cdot a \cdot d - Q \cdot m \cdot b \cdot c = Q` is $`Q` times the *reduced determinant
+equation* $`Q \cdot a \cdot d - m \cdot b \cdot c = 1`, which is the identity every computation
+below runs on.
 
-Such a `W` exists exactly because `Q` and `m` are coprime: Bézout supplies `Q * x + m * y = 1`,
-and `!![Q * x, -y; N, Q]` is an Atkin–Lehner matrix. That is `atkinLehnerMatrix N Q`, a choice
-and not a canonical object — but the choice does not matter, because any two Atkin–Lehner
-matrices for the same `Q` differ by an element of `Γ₀(N)` on either side
-(`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left` and its right-handed twin), and a form on
-which `Γ₀(N)` acts trivially cannot tell them apart. The two-sided version of that statement is that
-`W` **normalizes** `Γ₀(N)`, which is what makes the weight-`k` slash by `W` an operator on
-`M_k(Γ₀(N))` at all.
+Such a $`W` exists exactly because $`Q` and $`m` are coprime: Bézout supplies
+$`Q \cdot x + m \cdot y = 1`, and {forward_lean}`!![Q * x, -y; N, Q]` is an Atkin–Lehner matrix.
+That is {forward_lean (ns := TauCeti.IsAtkinLehnerMatrix)}`atkinLehnerMatrix N Q`, a choice and not
+a canonical object — but the choice does not matter, because any two Atkin–Lehner matrices for the
+same $`Q` differ by an element of $`\Gamma_0(N)` on either side
+({forward (full := TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left)}`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left`
+and its right-handed twin), and a form on which $`\Gamma_0(N)` acts trivially cannot tell them
+apart. The two-sided version of that statement is that $`W` *normalizes* $`\Gamma_0(N)`, which is
+what makes the weight-$`k` slash by $`W` an operator on $`M_k(\Gamma_0(N))` at all.
 
-Two degenerate members of the family are worth naming. At `Q = 1` an Atkin–Lehner matrix is
-exactly an element of `Γ₀(N)`, so the operator is the identity; at `Q = N` the Fricke matrix
-`!![0, -1; N, 0]` of `TauCeti/NumberTheory/ModularForms/Fricke/Matrix.lean` is one, so the whole
-Fricke theory is the `Q = N` member of this family.
+Two degenerate members of the family are worth naming. At $`Q = 1` an Atkin–Lehner matrix is exactly
+an element of $`\Gamma_0(N)`, so the operator is the identity; at $`Q = N` the Fricke matrix
+{forward_lean}`!![0, -1; N, 0]` of
+{module -checked}`TauCeti.NumberTheory.ModularForms.Fricke.Matrix` is one, so the whole Fricke
+theory is the $`Q = N` member of this family.
 
-The family is multiplicative in the divisor: whenever `Q * R` divides the level, a product of an
-Atkin–Lehner matrix for `Q` and one for `R` is an Atkin–Lehner matrix for `Q * R`
-(`IsAtkinLehnerMatrix.mul`). For coprime exact divisors `Q` and `R` the product `Q * R` is again
-an exact divisor (`TauCeti.Nat.IsExactDivisor.mul`), so the exact-divisor members of the family are
-closed under coprime products. Squaring stays inside `Γ₀(N)` up to the scalar `Q`
-(`exists_mem_Gamma0_mul_self`) — the matrix-level source of the involution `𝒲_Q ^ 2 = 1` in even
-weight. The diamond label of `W ^ 2 / Q` is `-1` modulo `Q`, and `Q` times it is `W₁₁ ^ 2` modulo
-`N`; this is what the square of `W_Q` on a nebentypus space is computed from.
+The family is multiplicative in the divisor: whenever $`Q \cdot R` divides the level, a product of
+an Atkin–Lehner matrix for $`Q` and one for $`R` is an Atkin–Lehner matrix for $`Q \cdot R`
+({forward (full := TauCeti.IsAtkinLehnerMatrix.mul)}`IsAtkinLehnerMatrix.mul`). For coprime exact
+divisors $`Q` and $`R` the product $`Q \cdot R` is again an exact divisor
+({name}`TauCeti.Nat.IsExactDivisor.mul`), so the exact-divisor members of the family are closed
+under coprime products. Squaring stays inside $`\Gamma_0(N)` up to the scalar $`Q`
+({forward (full := TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self)}`exists_mem_Gamma0_mul_self`)
+— the matrix-level source of the involution $`\mathcal{W}_Q^2 = 1` in even weight. The diamond label
+of $`W^2 / Q` is $`-1` modulo $`Q`, and $`Q` times it is $`W_{11}^2` modulo $`N`; this is what the
+square of $`W_Q` on a nebentypus space is computed from.
 
-Moving `γ ∈ Γ₀(N)` across `W`, as `γ W = W δ`, does not preserve the lower-right entry `s` of `γ`
-modulo `N`, which is the diamond label of `γ`: the lower-right entry of `δ` is `s⁻¹` modulo `Q` and
-`s` modulo `N / Q`. In terms of the idempotent `e_Q` of `ZMod N` it is `e_Q s⁻¹ + (1 - e_Q) s`,
-because the reduced determinant equation of `W` reads `-m b c ≡ e_Q` and `Q a d ≡ 1 - e_Q`. So `W`
-normalizes `Γ₁(N)` too, and acts on the diamond labels through `Nat.IsExactDivisor.unitsInvPart`.
+Moving $`\gamma \in \Gamma_0(N)` across $`W`, as $`\gamma W = W \delta`, does not preserve the
+lower-right entry $`s` of $`\gamma` modulo $`N`, which is the diamond label of $`\gamma`: the
+lower-right entry of $`\delta` is $`s^{-1}` modulo $`Q` and $`s` modulo $`N / Q`. In terms of the
+idempotent $`e_Q` of {forward_lean}`ZMod N` it is $`e_Q s^{-1} + (1 - e_Q) s`, because the reduced
+determinant equation of $`W` reads $`-m b c \equiv e_Q` and $`Q a d \equiv 1 - e_Q`. So $`W`
+normalizes $`\Gamma_1(N)` too, and acts on the diamond labels through
+{name (full := TauCeti.Nat.IsExactDivisor.unitsInvPart)}`Nat.IsExactDivisor.unitsInvPart`.
 
 ## Main definitions
 
-* `TauCeti.IsAtkinLehnerMatrix`: the predicate above.
-* `TauCeti.atkinLehnerMatrix`: the Bézout witness `!![Q * x, -y; N, Q]`.
-* `TauCeti.atkinLiMatrix`: the witness `!![Q, 1; N * z, Q * w]` normalized as by Atkin and Li,
-  with lower-right entry `1` modulo `N / Q`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix`: the predicate above.
+* {forward}`TauCeti.atkinLehnerMatrix`: the Bézout witness {forward_lean}`!![Q * x, -y; N, Q]`.
+* {forward}`TauCeti.atkinLiMatrix`: the witness {forward_lean}`!![Q, 1; N * z, Q * w]` normalized as
+  by Atkin and Li, with lower-right entry $`1` modulo $`N / Q`.
 
 ## Main results
 
-* `TauCeti.isAtkinLehnerMatrix_atkinLehnerMatrix`, `TauCeti.isAtkinLehnerMatrix_atkinLiMatrix`:
-  the witnesses work, for every exact divisor.
-* `TauCeti.isAtkinLehnerMatrix_one_iff_mem_Gamma0`, `TauCeti.isAtkinLehnerMatrix_fricke`: the two
-  degenerate members, `Q = 1` and `Q = N`.
-* `TauCeti.IsAtkinLehnerMatrix.mul_left`, `TauCeti.IsAtkinLehnerMatrix.mul_right`: the family is
-  stable under multiplication by `Γ₀(N)` on either side.
-* `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left`,
-  `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_right`: any two members for the same `Q`
-  differ by an element of `Γ₀(N)`, on the left and on the right respectively.
-* `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_left`,
-  `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_right`: the intertwining identities
-  `W γ = δ W` and `γ W = W δ` with `δ ∈ Γ₀(N)` (for `Q ≠ 0`, `W` normalizes `Γ₀(N)`), with the new
-  element of `Γ₀(N)` produced on the left and on the right respectively.
-* `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self`: `W ^ 2 = Q • γ` with `γ ∈ Γ₀(N)`.
-* `TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq`: the diamond label of that `γ`
-  is the unit that is `-1` modulo `Q` and satisfies `Q * u = W₁₁ ^ 2` modulo `N`; under the
-  Atkin–Li normalization it is `Q⁻¹` modulo `N / Q`
-  (`TauCeti.IsAtkinLehnerMatrix.unitsMap_div_toHomUnits_gamma0Map_of_mul_self_eq`), so a split
-  character takes the value `χ_Q(-1) χ_{N/Q}(Q)⁻¹` on it
-  (`TauCeti.IsAtkinLehnerMatrix.mul_comp_unitsMap_toHomUnits_gamma0Map_of_mul_self_eq`).
-* `TauCeti.IsAtkinLehnerMatrix.mul`: the multiplicativity of the family in the divisor.
-* `TauCeti.IsAtkinLehnerMatrix.isExactDivisor`: a divisor of the level that carries an
+* {forward}`TauCeti.isAtkinLehnerMatrix_atkinLehnerMatrix`,
+  {forward}`TauCeti.isAtkinLehnerMatrix_atkinLiMatrix`: the witnesses work, for every exact divisor.
+* {forward}`TauCeti.isAtkinLehnerMatrix_one_iff_mem_Gamma0`,
+  {forward}`TauCeti.isAtkinLehnerMatrix_fricke`: the two degenerate members, $`Q = 1` and $`Q = N`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.mul_left`, {forward}`TauCeti.IsAtkinLehnerMatrix.mul_right`:
+  the family is stable under multiplication by $`\Gamma_0(N)` on either side.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left`,
+  {forward}`TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_right`: any two members for the
+  same $`Q` differ by an element of $`\Gamma_0(N)`, on the left and on the right respectively.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_left`,
+  {forward}`TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_right`: the intertwining
+  identities $`W \gamma = \delta W` and $`\gamma W = W \delta` with $`\delta \in \Gamma_0(N)` (for
+  $`Q \ne 0`, $`W` normalizes $`\Gamma_0(N)`), with the new element of $`\Gamma_0(N)` produced on
+  the left and on the right respectively.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self`: $`W^2 = Q \cdot \gamma` with
+  $`\gamma \in \Gamma_0(N)`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq`: the diamond label of
+  that $`\gamma` is the unit that is $`-1` modulo $`Q` and satisfies $`Q \cdot u = W_{11}^2` modulo
+  $`N`; under the Atkin–Li normalization it is $`Q^{-1}` modulo $`N / Q`
+  ({forward}`TauCeti.IsAtkinLehnerMatrix.unitsMap_div_toHomUnits_gamma0Map_of_mul_self_eq`), so a
+  split character takes the value $`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}` on it
+  ({forward}`TauCeti.IsAtkinLehnerMatrix.mul_comp_unitsMap_toHomUnits_gamma0Map_of_mul_self_eq`).
+* {forward}`TauCeti.IsAtkinLehnerMatrix.mul`: the multiplicativity of the family in the divisor.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.isExactDivisor`: a divisor of the level that carries an
   Atkin–Lehner matrix is an exact divisor.
-* `TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul`: moving `γ ∈ Γ₀(N)` across `W`
-  inverts the residue modulo `Q` of its lower-right entry and keeps its residue modulo `N / Q`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul`: moving
+  $`\gamma \in \Gamma_0(N)` across $`W` inverts the residue modulo $`Q` of its lower-right entry and
+  keeps its residue modulo $`N / Q`.
 
 ## Relation to the Atkin–Lehner anti-involution
 
-`TauCeti/NumberTheory/HeckeRing/GL2/Gamma0/AtkinLehner.lean` also carries the name: it conjugates
-by `natDiagGL 2 ![1, N]` to repair the transpose's failure to preserve `Γ₀(N)`, proving the
-`Γ₀(N)` Hecke ring commutative. That is a different construction from the matrices here, and the
-two do not interact.
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner` also carries the name: it
+conjugates by $`\operatorname{natDiagGL}(2, (1, N))` to repair the transpose's failure to preserve
+$`\Gamma_0(N)`, proving the $`\Gamma_0(N)` Hecke ring commutative. That is a different construction
+from the matrices here, and the two do not interact.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §5.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §5.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
 -/
 
 public section
@@ -116,22 +129,22 @@ namespace TauCeti
 
 variable {N Q R : ℕ} {M M' : Matrix (Fin 2) (Fin 2) ℤ}
 
-/-- An **Atkin–Lehner matrix** for the divisor `Q` of the level `N`: an integral matrix
-`!![Q * a, b; N * c, Q * d]` of determinant `Q`. -/
+/-- An *Atkin–Lehner matrix* for the divisor {lean}`Q` of the level {lean}`N`: an integral matrix
+$`\begin{pmatrix} Q a & b \\ N c & Q d \end{pmatrix}` of determinant {lean}`Q`. -/
 structure IsAtkinLehnerMatrix (N Q : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) : Prop where
-  /-- The upper-left entry is divisible by `Q`. -/
+  /-- The upper-left entry is divisible by {lean}`Q`. -/
   dvd_apply_zero_zero : (Q : ℤ) ∣ M 0 0
-  /-- The lower-left entry is divisible by the level `N`. -/
+  /-- The lower-left entry is divisible by the level {lean}`N`. -/
   dvd_apply_one_zero : (N : ℤ) ∣ M 1 0
-  /-- The lower-right entry is divisible by `Q`. -/
+  /-- The lower-right entry is divisible by {lean}`Q`. -/
   dvd_apply_one_one : (Q : ℤ) ∣ M 1 1
-  /-- The determinant is `Q`. -/
+  /-- The determinant is {lean}`Q`. -/
   det_eq : M.det = Q
 
-/-- **The entries of an Atkin–Lehner matrix, with the reduced determinant equation.** Writing the
-level as `N = Q * m`, the determinant condition `det W = Q` divides through by `Q` to
-`Q * (a * d) - m * (b * c) = 1`; that equation, and not the determinant itself, is what the
-identities below are polynomial consequences of. -/
+/-- *The entries of an Atkin–Lehner matrix, with the reduced determinant equation.* Writing the
+level as $`N = Q \cdot m`, the determinant condition $`\det W = Q` divides through by {lean}`Q` to
+$`Q \cdot (a \cdot d) - m \cdot (b \cdot c) = 1`; that equation, and not the determinant itself, is
+what the identities below are polynomial consequences of. -/
 theorem IsAtkinLehnerMatrix.exists_entries (hQ : Q ≠ 0) {m : ℕ} (hm : N = Q * m)
     (h : IsAtkinLehnerMatrix N Q M) :
     ∃ a b c d : ℤ, M = !![(Q : ℤ) * a, b; (Q : ℤ) * m * c, (Q : ℤ) * d] ∧
@@ -150,8 +163,8 @@ theorem IsAtkinLehnerMatrix.exists_entries (hQ : Q ≠ 0) {m : ℕ} (hm : N = Q 
     rw [mul_one]
     linear_combination hdet + (M 0 1 * c) * hN
 
-/-- **Building an Atkin–Lehner matrix from the reduced determinant equation**, the converse of
-`IsAtkinLehnerMatrix.exists_entries`. -/
+/-- *Building an Atkin–Lehner matrix from the reduced determinant equation*, the converse of
+{name}`IsAtkinLehnerMatrix.exists_entries`. -/
 theorem isAtkinLehnerMatrix_of_entries {m : ℕ} (hm : N = Q * m) (a b c d : ℤ)
     (h : (Q : ℤ) * (a * d) - (m : ℤ) * (b * c) = 1) :
     IsAtkinLehnerMatrix N Q !![(Q : ℤ) * a, b; (Q : ℤ) * m * c, (Q : ℤ) * d] where
@@ -165,13 +178,14 @@ theorem isAtkinLehnerMatrix_of_entries {m : ℕ} (hm : N = Q * m) (a b c d : ℤ
     rw [Matrix.det_fin_two_of]
     linear_combination (Q : ℤ) * h
 
-/-- The Bézout witness `!![Q * x, -y; N, Q]`, where `Q * x + (N / Q) * y = 1`. It is an
-Atkin–Lehner matrix for every exact divisor `Q` of `N` (`isAtkinLehnerMatrix_atkinLehnerMatrix`),
-and every other one differs from it by an element of `Γ₀(N)`. -/
+/-- The Bézout witness {forward_lean}`!![Q * x, -y; N, Q]`, where
+$`Q \cdot x + (N / Q) \cdot y = 1`. It is an Atkin–Lehner matrix for every exact divisor {lean}`Q`
+of {lean}`N` ({forward}`isAtkinLehnerMatrix_atkinLehnerMatrix`), and every other one differs from it
+by an element of $`\Gamma_0(N)`. -/
 def atkinLehnerMatrix (N Q : ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(Q : ℤ) * Nat.gcdA Q (N / Q), -Nat.gcdB Q (N / Q); (N : ℤ), (Q : ℤ)]
 
-/-- **Every exact divisor carries an Atkin–Lehner matrix.** Coprimality of `Q` and `N / Q` is
+/-- *Every exact divisor carries an Atkin–Lehner matrix.* Coprimality of {lean}`Q` and $`N / Q` is
 exactly what Bézout needs, and it is used nowhere else in this file. -/
 theorem isAtkinLehnerMatrix_atkinLehnerMatrix (h : Q ∥ N) :
     IsAtkinLehnerMatrix N Q (atkinLehnerMatrix N Q) := by
@@ -190,22 +204,24 @@ theorem isAtkinLehnerMatrix_atkinLehnerMatrix (h : Q ∥ N) :
     norm_num
   rwa [this]
 
-/-- **The Atkin–Li normalized Atkin–Lehner matrix** `!![Q, 1; N * z, Q * w]`, where
-`Q * w - (N / Q) * z = 1`: in the notation `!![Q * x, y; N * z, Q * w]` of Atkin and Li it has
-`x = 1` and `y = 1`, so `x ≡ 1` modulo `N / Q` and `y ≡ 1` modulo `Q`. Its lower-right entry
-`Q * w` is `1` modulo `N / Q` (`intCast_atkinLiMatrix_one_one`), which is the normalization under
-which the square of `W_Q` on a nebentypus space is the constant `Q ^ (k - 2) χ_Q(-1) χ_{N/Q}(Q)⁻¹`.
-It is an Atkin–Lehner matrix for every exact divisor `Q` of `N`
-(`isAtkinLehnerMatrix_atkinLiMatrix`). -/
+/-- *The Atkin–Li normalized Atkin–Lehner matrix* {forward_lean}`!![Q, 1; N * z, Q * w]`, where
+$`Q \cdot w - (N / Q) \cdot z = 1`: in the notation
+$`\begin{pmatrix} Q x & y \\ N z & Q w \end{pmatrix}` of Atkin and Li it has $`x = 1` and $`y = 1`,
+so $`x \equiv 1` modulo $`N / Q` and $`y \equiv 1` modulo {lean}`Q`. Its lower-right entry
+$`Q \cdot w` is $`1` modulo $`N / Q` ({forward}`intCast_atkinLiMatrix_one_one`), which is the
+normalization under which the square of $`W_Q` on a nebentypus space is the constant
+$`Q^{k - 2} \chi_Q(-1) \chi_{N/Q}(Q)^{-1}`. It is an Atkin–Lehner matrix for every exact divisor
+{lean}`Q` of {lean}`N` ({forward}`isAtkinLehnerMatrix_atkinLiMatrix`). -/
 def atkinLiMatrix (N Q : ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(Q : ℤ), 1; -(N : ℤ) * Nat.gcdB Q (N / Q), (Q : ℤ) * Nat.gcdA Q (N / Q)]
 
-/-- Defining equation for `atkinLiMatrix`, for reading off its entries. -/
+/-- Defining equation for {name}`atkinLiMatrix`, for reading off its entries. -/
 theorem atkinLiMatrix_def (N Q : ℕ) :
     atkinLiMatrix N Q =
       !![(Q : ℤ), 1; -(N : ℤ) * Nat.gcdB Q (N / Q), (Q : ℤ) * Nat.gcdA Q (N / Q)] := (rfl)
 
-/-- **The Atkin–Li matrix is an Atkin–Lehner matrix**, for every exact divisor `Q` of `N`. -/
+/-- *The Atkin–Li matrix is an Atkin–Lehner matrix*, for every exact divisor {lean}`Q` of {lean}`N`.
+-/
 theorem isAtkinLehnerMatrix_atkinLiMatrix (h : Q ∥ N) :
     IsAtkinLehnerMatrix N Q (atkinLiMatrix N Q) := by
   have hbez : (1 : ℤ) = Q * Nat.gcdA Q (N / Q) + (N / Q : ℕ) * Nat.gcdB Q (N / Q) := by
@@ -223,7 +239,7 @@ theorem isAtkinLehnerMatrix_atkinLiMatrix (h : Q ∥ N) :
     norm_num
   rwa [this]
 
-/-- **The lower-right entry of the Atkin–Li matrix is `1` modulo `N / Q`.** -/
+/-- *The lower-right entry of the Atkin–Li matrix is $`1` modulo $`N / Q`.* -/
 theorem intCast_atkinLiMatrix_one_one (h : Q ∥ N) :
     ((atkinLiMatrix N Q 1 1 : ℤ) : ZMod (N / Q)) = 1 := by
   have hbez : (1 : ℤ) = Q * Nat.gcdA Q (N / Q) + (N / Q : ℕ) * Nat.gcdB Q (N / Q) := by
@@ -233,24 +249,24 @@ theorem intCast_atkinLiMatrix_one_one (h : Q ∥ N) :
   rw [h11, eq_sub_of_add_eq hbez.symm, Int.cast_sub, Int.cast_one, Int.cast_mul,
     Int.cast_natCast, ZMod.natCast_self, zero_mul, sub_zero]
 
-/-- **At `Q = 1` the Atkin–Lehner matrices are exactly `Γ₀(N)`.** The corresponding operator is
-the identity, which is why the family is indexed by exact divisors up to this normalization. -/
+/-- *At $`Q = 1` the Atkin–Lehner matrices are exactly $`\Gamma_0(N)`.* The corresponding operator
+is the identity, which is why the family is indexed by exact divisors up to this normalization. -/
 theorem isAtkinLehnerMatrix_one_iff_mem_Gamma0 (γ : SL(2, ℤ)) :
     IsAtkinLehnerMatrix N 1 (γ : Matrix (Fin 2) (Fin 2) ℤ) ↔ γ ∈ Gamma0 N := by
   rw [mem_Gamma0_iff_dvd]
   refine ⟨fun h ↦ h.dvd_apply_one_zero, fun h ↦ ⟨by simp, h, by simp, ?_⟩⟩
   simp [γ.property]
 
-/-- **The Fricke matrix is the Atkin–Lehner matrix at `Q = N`.** The Fricke theory of
-`TauCeti/NumberTheory/ModularForms/Fricke/` is therefore the top member of this family. -/
+/-- *The Fricke matrix is the Atkin–Lehner matrix at $`Q = N`.* The Fricke theory of the modules
+under TauCeti/NumberTheory/ModularForms/Fricke/ is therefore the top member of this family. -/
 theorem isAtkinLehnerMatrix_fricke : IsAtkinLehnerMatrix N N !![0, -1; (N : ℤ), 0] where
   dvd_apply_zero_zero := by simp
   dvd_apply_one_zero := by simp
   dvd_apply_one_one := by simp
   det_eq := by rw [Matrix.det_fin_two_of]; ring
 
-/-- **Multiplying an Atkin–Lehner matrix by `Γ₀(N)` on the left** gives an Atkin–Lehner matrix
-for the same `Q`. -/
+/-- *Multiplying an Atkin–Lehner matrix by $`\Gamma_0(N)` on the left* gives an Atkin–Lehner matrix
+for the same {lean}`Q`. -/
 theorem IsAtkinLehnerMatrix.mul_left (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) :
     IsAtkinLehnerMatrix N Q ((γ : Matrix (Fin 2) (Fin 2) ℤ) * M) := by
@@ -267,8 +283,8 @@ theorem IsAtkinLehnerMatrix.mul_left (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N 
       (Dvd.dvd.mul_left h.dvd_apply_one_one _)
   · rw [Matrix.det_mul, γ.property, one_mul, h.det_eq]
 
-/-- **Multiplying an Atkin–Lehner matrix by `Γ₀(N)` on the right** gives an Atkin–Lehner matrix
-for the same `Q`. -/
+/-- *Multiplying an Atkin–Lehner matrix by $`\Gamma_0(N)` on the right* gives an Atkin–Lehner matrix
+for the same {lean}`Q`. -/
 theorem IsAtkinLehnerMatrix.mul_right (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) :
     IsAtkinLehnerMatrix N Q (M * (γ : Matrix (Fin 2) (Fin 2) ℤ)) := by
@@ -285,8 +301,9 @@ theorem IsAtkinLehnerMatrix.mul_right (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N
       (Dvd.dvd.mul_right h.dvd_apply_one_one _)
   · rw [Matrix.det_mul, γ.property, mul_one, h.det_eq]
 
-/-- **Two Atkin–Lehner matrices for the same `Q` differ by `Γ₀(N)` on the left.** The witness is
-`W' W⁻¹`, integral because the reduced determinant equation clears the `1 / Q` in `W⁻¹`. -/
+/-- *Two Atkin–Lehner matrices for the same {lean}`Q` differ by $`\Gamma_0(N)` on the left.* The
+witness is $`W' W^{-1}`, integral because the reduced determinant equation clears the $`1 / Q` in
+$`W^{-1}`. -/
 theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (h' : IsAtkinLehnerMatrix N Q M') :
     ∃ γ : SL(2, ℤ), γ ∈ Gamma0 N ∧ M' = (γ : Matrix (Fin 2) (Fin 2) ℤ) * M := by
@@ -315,8 +332,8 @@ theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left (hQ : Q ≠ 0) (hQN : 
   refine ⟨.mk G hdetG, mem_Gamma0_iff_dvd.mpr ?_, ?_⟩ <;> rw [Matrix.SpecialLinearGroup.coe_mk]
   exacts [hdvd, hmul.symm]
 
-/-- **Two Atkin–Lehner matrices for the same `Q` differ by `Γ₀(N)` on the right**, the mirror of
-`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left` with witness `W⁻¹ W'`. -/
+/-- *Two Atkin–Lehner matrices for the same {lean}`Q` differ by $`\Gamma_0(N)` on the right*, the
+mirror of {name}`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left` with witness $`W^{-1} W'`. -/
 theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_right (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (h' : IsAtkinLehnerMatrix N Q M') :
     ∃ γ : SL(2, ℤ), γ ∈ Gamma0 N ∧ M' = M * (γ : Matrix (Fin 2) (Fin 2) ℤ) := by
@@ -345,7 +362,8 @@ theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_right (hQ : Q ≠ 0) (hQN :
   refine ⟨.mk G hdetG, mem_Gamma0_iff_dvd.mpr ?_, ?_⟩ <;> rw [Matrix.SpecialLinearGroup.coe_mk]
   exacts [hdvd, hmul.symm]
 
-/-- At level `N = 0`, an Atkin–Lehner matrix for `Q = 0` has only its upper-right entry nonzero. -/
+/-- At level $`N = 0`, an Atkin–Lehner matrix for $`Q = 0` has only its upper-right entry nonzero.
+-/
 private lemma IsAtkinLehnerMatrix.eq_of_eq_zero (hQ : Q = 0) (hN : N = 0)
     (h : IsAtkinLehnerMatrix N Q M) : M = !![0, M 0 1; 0, 0] := by
   subst hQ hN
@@ -356,8 +374,9 @@ private lemma IsAtkinLehnerMatrix.eq_of_eq_zero (hQ : Q = 0) (hN : N = 0)
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
 
-/-- At level `N = 0` and `Q = 0`, an Atkin–Lehner matrix `W` and an element `γ` of `Γ₀(0)` satisfy
-both `W γ = δ W` and `γ W = W δ` for `δ = γ⁻¹ ∈ Γ₀(0)`. -/
+/-- At level $`N = 0` and $`Q = 0`, an Atkin–Lehner matrix $`W` and an element {lean}`γ` of
+$`\Gamma_0(0)` satisfy both $`W \gamma = \delta W` and $`\gamma W = W \delta` for
+$`\delta = \gamma^{-1} \in \Gamma_0(0)`. -/
 private lemma IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_of_eq_zero (hN : N = 0)
     (h : IsAtkinLehnerMatrix N 0 M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     ∃ δ : SL(2, ℤ), δ ∈ Gamma0 N ∧
@@ -371,10 +390,10 @@ private lemma IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_of_eq_zero (hN : 
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two, h10, mul_comm]
 
-/-- **An Atkin–Lehner matrix intertwines `Γ₀(N)` with itself**: `W γ = δ W` with `δ ∈ Γ₀(N)`.
-For `Q ≠ 0` (an invertible `W`) this says that `W` normalizes `Γ₀(N)`, which turns the weight-`k`
-slash by `W` into an operator on `M_k(Γ₀(N))`; for `Q = 0` the matrix `W` is singular and only the
-identity holds. -/
+/-- *An Atkin–Lehner matrix intertwines $`\Gamma_0(N)` with itself*: $`W \gamma = \delta W` with
+$`\delta \in \Gamma_0(N)`. For $`Q \ne 0` (an invertible $`W`) this says that $`W` normalizes
+$`\Gamma_0(N)`, which turns the weight-$`k` slash by $`W` into an operator on $`M_k(\Gamma_0(N))`;
+for $`Q = 0` the matrix $`W` is singular and only the identity holds. -/
 theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_left (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     ∃ δ : SL(2, ℤ), δ ∈ Gamma0 N ∧
@@ -384,8 +403,9 @@ theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_left (hQN : Q ∣ N)
     exact ⟨δ, hδ, hδ'⟩
   · exact h.exists_mem_Gamma0_eq_mul_left hQ hQN (h.mul_right hQN hγ)
 
-/-- **An Atkin–Lehner matrix intertwines `Γ₀(N)` with itself, read the other way**:
-`γ W = W δ` with `δ ∈ Γ₀(N)`; for `Q ≠ 0` this is again normalization of `Γ₀(N)`. -/
+/-- *An Atkin–Lehner matrix intertwines $`\Gamma_0(N)` with itself, read the other way*:
+$`\gamma W = W \delta` with $`\delta \in \Gamma_0(N)`; for $`Q \ne 0` this is again normalization of
+$`\Gamma_0(N)`. -/
 theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_right (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     ∃ δ : SL(2, ℤ), δ ∈ Gamma0 N ∧
@@ -395,10 +415,11 @@ theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_right (hQN : Q ∣ N)
     exact ⟨δ, hδ, hδ'⟩
   · exact h.exists_mem_Gamma0_eq_mul_right hQ hQN (h.mul_left hQN hγ)
 
-/-- **The square of an Atkin–Lehner matrix is `Q` times an element of `Γ₀(N)`.** Since a scalar
-matrix slashes as a constant, this is the matrix-level reason the normalized operator `𝒲_Q` is an
-involution in even weight. By the Cayley–Hamilton identity `W ^ 2 = tr W • W - det W`, the
-element is `(a + d) • W - 1` for `W 0 0 = Q * a` and `W 1 1 = Q * d`. -/
+/-- *The square of an Atkin–Lehner matrix is {lean}`Q` times an element of $`\Gamma_0(N)`.* Since a
+scalar matrix slashes as a constant, this is the matrix-level reason the normalized operator
+$`\mathcal{W}_Q` is an involution in even weight. By the Cayley–Hamilton identity
+$`W^2 = tr W \cdot W - \det W`, the element is $`(a + d) \cdot W - 1` for $`W(0, 0) = Q \cdot a` and
+$`W(1, 1) = Q \cdot d`. -/
 theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self (h : IsAtkinLehnerMatrix N Q M) :
     ∃ γ : SL(2, ℤ), γ ∈ Gamma0 N ∧ M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ) := by
   obtain ⟨a, ha⟩ := h.dvd_apply_zero_zero
@@ -419,10 +440,10 @@ theorem IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self (h : IsAtkinLehnerMatrix 
   rw [Matrix.SpecialLinearGroup.coe_mk, ← sq, Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two,
     htr, h.det_eq, hG, smul_sub, smul_smul]
 
-/-- **Multiplicativity of the family.** As soon as `Q * R` divides the level, an Atkin–Lehner
-matrix for `Q` times one for `R` is an Atkin–Lehner matrix for `Q * R`. Coprime exact divisors
-`Q` and `R` satisfy the hypothesis and have `Q * R` again an exact divisor
-(`TauCeti.Nat.IsExactDivisor.mul`), which is the case the family is indexed by. -/
+/-- *Multiplicativity of the family.* As soon as $`Q \cdot R` divides the level, an Atkin–Lehner
+matrix for {lean}`Q` times one for {lean}`R` is an Atkin–Lehner matrix for $`Q \cdot R`. Coprime
+exact divisors {lean}`Q` and {lean}`R` satisfy the hypothesis and have $`Q \cdot R` again an exact
+divisor ({name}`TauCeti.Nat.IsExactDivisor.mul`), which is the case the family is indexed by. -/
 theorem IsAtkinLehnerMatrix.mul (hQRN : Q * R ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (h' : IsAtkinLehnerMatrix N R M') :
     IsAtkinLehnerMatrix N (Q * R) (M * M') := by
@@ -442,10 +463,11 @@ theorem IsAtkinLehnerMatrix.mul (hQRN : Q * R ∣ N)
     exact mul_dvd_mul h.dvd_apply_one_one h'.dvd_apply_one_one
   · rw [Matrix.det_mul, h.det_eq, h'.det_eq, hmul]
 
-/-- **A divisor carrying an Atkin–Lehner matrix is an exact divisor**: for `Q ∣ N`, the reduced
-determinant equation `Q * (a * d) - (N / Q) * (b * c) = 1` is a Bézout relation between `Q` and
-`N / Q`. The hypothesis `Q ∣ N` is needed, since `IsAtkinLehnerMatrix` does not force it:
-`!![3, 3; 2, 3]` satisfies `IsAtkinLehnerMatrix 2 3`. -/
+/-- *A divisor carrying an Atkin–Lehner matrix is an exact divisor*: for $`Q \mid N`, the reduced
+determinant equation $`Q \cdot (a \cdot d) - (N / Q) \cdot (b \cdot c) = 1` is a Bézout relation
+between {lean}`Q` and $`N / Q`. The hypothesis $`Q \mid N` is needed, since
+{name}`IsAtkinLehnerMatrix` does not force it: {lean}`!![3, 3; 2, 3]` satisfies
+{lean}`IsAtkinLehnerMatrix 2 3`. -/
 theorem IsAtkinLehnerMatrix.isExactDivisor (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) : Q ∥ N := by
   obtain ⟨m, hm⟩ := hQN
@@ -454,11 +476,12 @@ theorem IsAtkinLehnerMatrix.isExactDivisor (hQ : Q ≠ 0) (hQN : Q ∣ N)
   rw [hm, Nat.mul_div_cancel_left m (Nat.pos_of_ne_zero hQ), ← Nat.isCoprime_iff_coprime]
   exact ⟨a * d, -(b * c), by linear_combination hred⟩
 
-/-- **Moving `γ ∈ Γ₀(N)` across an Atkin–Lehner matrix**, read on lower-right entries modulo
-`N`: if `γ W = W δ`, the lower-right entry of `δ` is `e_Q a + (1 - e_Q) s`, where `a` and `s` are
-the diagonal entries of `γ` and `e_Q` is the idempotent of the exact divisor `Q`. Since `a` and
-`s` are mutually inverse modulo `N`, this is the lower-right entry `s` of `γ` with its residue
-modulo `Q` inverted. -/
+/-- *Moving $`\gamma \in \Gamma_0(N)` across an Atkin–Lehner matrix*, read on lower-right entries
+modulo {lean}`N`: if $`\gamma W = W \delta`, the lower-right entry of {lean}`δ` is
+$`e_Q a + (1 - e_Q) s`, where $`a` and $`s` are the diagonal entries of {lean}`γ` and $`e_Q` is the
+idempotent of the exact divisor {lean}`Q`. Since $`a` and $`s` are mutually inverse modulo
+{lean}`N`, this is the lower-right entry $`s` of {lean}`γ` with its residue modulo {lean}`Q`
+inverted. -/
 theorem IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_eq_mul (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ δ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (hmul : (γ : Matrix (Fin 2) (Fin 2) ℤ) * M = M * (δ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -497,9 +520,10 @@ theorem IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_eq_mul (hQ : Q ≠ 0) (
   rw [hQad, ZMod.natCast_self]
   ring
 
-/-- **Moving `γ ∈ Γ₀(N)` across an Atkin–Lehner matrix inverts the residue modulo `Q` of its
-diamond label**: if `γ W = W δ` with `δ ∈ Γ₀(N)`, the label of `δ` is the label of `γ` with its
-residue modulo `Q` inverted and its residue modulo `N / Q` kept. -/
+/-- *Moving $`\gamma \in \Gamma_0(N)` across an Atkin–Lehner matrix inverts the residue modulo
+{lean}`Q` of its diamond label*: if $`\gamma W = W \delta` with $`\delta \in \Gamma_0(N)`, the label
+of {lean}`δ` is the label of {lean}`γ` with its residue modulo {lean}`Q` inverted and its residue
+modulo $`N / Q` kept. -/
 theorem IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ δ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hδ : δ ∈ Gamma0 N)
     (hmul : (γ : Matrix (Fin 2) (Fin 2) ℤ) * M = M * (δ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -512,10 +536,10 @@ theorem IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul (hQ : Q ≠ 0) (h
     MonoidHom.coe_toHomUnits, Gamma0Map_apply, Gamma0Map_apply]
   exact h.intCast_apply_one_one_of_mul_eq_mul hQ hQN hγ hmul
 
-/-- **The diamond label of `W ^ 2 / Q`, multiplied by `Q`, is the square of the lower-right entry
-of `W`**: if `W * W = Q • γ`, then `Q * γ₁₁ ≡ W₁₁ ^ 2` modulo `N`, because the lower-left entry
-of `W` vanishes modulo `N`. Since `Q` is a unit modulo `N / Q`, this pins down the residue of `γ₁₁`
-modulo `N / Q`. -/
+/-- *The diamond label of $`W^2 / Q`, multiplied by {lean}`Q`, is the square of the lower-right
+entry of $`W`*: if $`W \cdot W = Q \cdot \gamma`, then $`Q \cdot \gamma_{11} \equiv W_{11}^2` modulo
+{lean}`N`, because the lower-left entry of $`W` vanishes modulo {lean}`N`. Since {lean}`Q` is a unit
+modulo $`N / Q`, this pins down the residue of $`\gamma_{11}` modulo $`N / Q`. -/
 theorem IsAtkinLehnerMatrix.natCast_mul_intCast_apply_one_one_of_mul_self_eq
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)}
     (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -530,10 +554,11 @@ theorem IsAtkinLehnerMatrix.natCast_mul_intCast_apply_one_one_of_mul_self_eq
   push_cast at this
   rw [this, ZMod.natCast_self, zero_mul, add_zero]
 
-/-- **The diamond label of `W ^ 2 / Q` is `-1` modulo `Q`**: if `W * W = Q • γ`, the lower-right
-entry of `γ` is `-1` modulo `Q`. Writing `W = !![Q * a, b; N * c, Q * d]`, that entry is
-`(N * b * c + Q ^ 2 * d ^ 2) / Q`, and the determinant equation `N * b * c = Q * (Q * a * d - 1)`
-makes it `Q * (a * d + d ^ 2) - 1`. -/
+/-- *The diamond label of $`W^2 / Q` is $`-1` modulo {lean}`Q`*: if $`W \cdot W = Q \cdot \gamma`,
+the lower-right entry of {lean}`γ` is $`-1` modulo {lean}`Q`. Writing
+$`W = \begin{pmatrix} Q a & b \\ N c & Q d \end{pmatrix}`, that entry is
+$`(N \cdot b \cdot c + Q^2 \cdot d^2) / Q`, and the determinant equation
+$`N \cdot b \cdot c = Q \cdot (Q \cdot a \cdot d - 1)` makes it $`Q \cdot (a \cdot d + d^2) - 1`. -/
 theorem IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_self_eq (hQ : Q ≠ 0)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)}
     (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -552,9 +577,10 @@ theorem IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_self_eq (hQ : Q ≠ 0)
   push_cast
   rw [ZMod.natCast_self, zero_mul, zero_sub]
 
-/-- **The diamond label of `W ^ 2 / Q`**: if `W * W = Q • γ` with `γ ∈ Γ₀(N)`, the diamond label of
-`γ` is the unit `u` of `ZMod N` that is `-1` modulo `Q` and satisfies `Q * u = W₁₁ ^ 2`, which
-determines it modulo `N / Q`. -/
+/-- *The diamond label of $`W^2 / Q`*: if $`W \cdot W = Q \cdot \gamma` with
+$`\gamma \in \Gamma_0(N)`, the diamond label of {lean}`γ` is the unit {lean}`u` of {lean}`ZMod N`
+that is $`-1` modulo {lean}`Q` and satisfies $`Q \cdot u = W_{11}^2`, which determines it modulo
+$`N / Q`. -/
 theorem IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq (hQ : Q ≠ 0) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) {u : (ZMod N)ˣ}
@@ -572,8 +598,8 @@ theorem IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq (hQ : Q ≠ 0) (
     rw [← map_natCast (ZMod.castHom (Nat.div_dvd_of_dvd hex.dvd) (ZMod (N / Q))) Q, ← map_mul,
       ← map_mul, h.natCast_mul_intCast_apply_one_one_of_mul_self_eq hsq, hu']
 
-/-- **The residue modulo `Q` of the diamond label of `W ^ 2 / Q` is `-1`**: the units form of
-`IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_self_eq`. -/
+/-- *The residue modulo {lean}`Q` of the diamond label of $`W^2 / Q` is $`-1`*: the units form of
+{name}`IsAtkinLehnerMatrix.intCast_apply_one_one_of_mul_self_eq`. -/
 theorem IsAtkinLehnerMatrix.unitsMap_toHomUnits_gamma0Map_of_mul_self_eq (hQ : Q ≠ 0)
     (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -583,9 +609,10 @@ theorem IsAtkinLehnerMatrix.unitsMap_toHomUnits_gamma0Map_of_mul_self_eq (hQ : Q
       Units.val_neg, Units.val_one]
     exact h.intCast_apply_one_one_of_mul_self_eq hQ hsq
 
-/-- **The residue modulo `N / Q` of the diamond label of `W ^ 2 / Q`, under the Atkin–Li
-normalization**: if the lower-right entry of `W` is `1` modulo `N / Q`, as for `atkinLiMatrix`,
-and `W * W = Q • γ` with `γ ∈ Γ₀(N)`, the diamond label of `γ` is `Q⁻¹` modulo `N / Q`. -/
+/-- *The residue modulo $`N / Q` of the diamond label of $`W^2 / Q`, under the Atkin–Li
+normalization*: if the lower-right entry of $`W` is $`1` modulo $`N / Q`, as for
+{name}`atkinLiMatrix`, and $`W \cdot W = Q \cdot \gamma` with $`\gamma \in \Gamma_0(N)`, the diamond
+label of {lean}`γ` is $`Q^{-1}` modulo $`N / Q`. -/
 theorem IsAtkinLehnerMatrix.unitsMap_div_toHomUnits_gamma0Map_of_mul_self_eq (hQ : Q ≠ 0)
     (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -600,8 +627,8 @@ theorem IsAtkinLehnerMatrix.unitsMap_div_toHomUnits_gamma0Map_of_mul_self_eq (hQ
     Gamma0Map_apply, ZMod.cast_intCast (Nat.div_dvd_of_dvd hQN), Units.val_one]
   exact key
 
-/-- **The diamond label of `W ^ 2 / Q`, multiplied by `Q`, is `W₁₁ ^ 2` modulo `N`**: the units form
-of `IsAtkinLehnerMatrix.natCast_mul_intCast_apply_one_one_of_mul_self_eq`. -/
+/-- *The diamond label of $`W^2 / Q`, multiplied by {lean}`Q`, is $`W_{11}^2` modulo {lean}`N`*: the
+units form of {name}`IsAtkinLehnerMatrix.natCast_mul_intCast_apply_one_one_of_mul_self_eq`. -/
 theorem IsAtkinLehnerMatrix.natCast_mul_toHomUnits_gamma0Map_of_mul_self_eq
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (hsq : M * M = (Q : ℤ) • (γ : Matrix (Fin 2) (Fin 2) ℤ)) :
@@ -610,10 +637,10 @@ theorem IsAtkinLehnerMatrix.natCast_mul_toHomUnits_gamma0Map_of_mul_self_eq
   rw [MonoidHom.coe_toHomUnits, Gamma0Map_apply]
   exact h.natCast_mul_intCast_apply_one_one_of_mul_self_eq hsq
 
-/-- **A split character on the diamond label of `W ^ 2 / Q`, under the Atkin–Li normalization**:
-if the lower-right entry of `W` is `1` modulo `N / Q` and `W * W = Q • γ` with `γ ∈ Γ₀(N)`, then
-`χ = χ_Q · χ_{N/Q}` split along `N = Q · (N / Q)` takes the value `χ_Q(-1) χ_{N/Q}(Q)⁻¹` on the
-diamond label of `γ`. -/
+/-- *A split character on the diamond label of $`W^2 / Q`, under the Atkin–Li normalization*: if the
+lower-right entry of $`W` is $`1` modulo $`N / Q` and $`W \cdot W = Q \cdot \gamma` with
+$`\gamma \in \Gamma_0(N)`, then $`\chi = \chi_Q \cdot \chi_{N/Q}` split along $`N = Q \cdot (N / Q)`
+takes the value $`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}` on the diamond label of {lean}`γ`. -/
 theorem IsAtkinLehnerMatrix.mul_comp_unitsMap_toHomUnits_gamma0Map_of_mul_self_eq {G : Type*}
     [DivisionCommMonoid G] (hQ : Q ≠ 0) (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M)
     (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1) (ψ : (ZMod Q)ˣ →* G) (φ : (ZMod (N / Q))ˣ →* G)

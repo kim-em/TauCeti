@@ -9,37 +9,43 @@ public import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 public import TauCeti.NumberTheory.LocalField.TamelyRamified.Basic
 import TauCeti.Algebra.CharP.LocalRing
 import TauCeti.NumberTheory.LocalField.Unramified.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal tamely ramified subextension
 
-Let `L` be a finite subextension of the algebraic closure of a nonarchimedean local field `K` with
-residue characteristic `p`, and write `e(L/K) = p ^ k e'` with `p ∤ e'`. The maximal tamely
-ramified subextension of `L/K` is `Kᵗ ⊓ L`, where `Kᵗ` is the canonical maximal tamely ramified
-extension. Its ramification index over `K` is the prime-to-`p` part `e'` of `e(L/K)`, its residue
-degree is `f(L/K)`, and so its degree over `K` is `[L : K] / p ^ k`. No Galois or separability
-hypothesis on `L/K` is needed.
+Let $`L` be a finite subextension of the algebraic closure of a nonarchimedean local field $`K` with
+residue characteristic $`p`, and write $`e(L/K) = p^k e'` with $`p \nmid e'`. The maximal tamely
+ramified subextension of $`L/K` is $`K^t \sqcap L`, where $`K^t` is the canonical maximal tamely
+ramified extension. Its ramification index over $`K` is the prime-to-$`p` part $`e'` of $`e(L/K)`,
+its residue degree is $`f(L/K)`, and so its degree over $`K` is $`[L : K] / p^k`. No Galois or
+separability hypothesis on $`L/K` is needed.
 
-The lower bound on the ramification index comes from a radical: for every uniformizer `π` of `K`,
-some `α ∈ L` satisfies `α ^ e' = ω π` with `ω` a root of unity of order prime to `p`
-(`TauCeti.exists_pow_tameRamificationIndex_eq_mul`), and such an `α` lies in `Kᵗ`.
+The lower bound on the ramification index comes from a radical: for every uniformizer $`\pi` of
+$`K`, some $`\alpha \in L` satisfies $`\alpha^{e'} = \omega \pi` with $`\omega` a root of unity of
+order prime to $`p` ({name}`TauCeti.exists_pow_tameRamificationIndex_eq_mul`), and such an $`\alpha`
+lies in $`K^t`.
 
-When `L/K` is Galois, `Kᵗ ⊓ L` is also the fixed field of the first lower ramification group
-`G₁(L/K)`. These statements accept any compatible local-field structures on `L` and on `Kᵗ ⊓ L`.
+When $`L/K` is Galois, $`K^t \sqcap L` is also the fixed field of the first lower ramification group
+$`G_1(L/K)`. These statements accept any compatible local-field structures on $`L` and on
+$`K^t \sqcap L`.
 
 ## Main results
 
-* `IntermediateField.ramificationIndex_maximalTameExtension_inf`,
-  `IntermediateField.inertiaDegree_maximalTameExtension_inf` and
-  `IntermediateField.finrank_maximalTameExtension_inf`: the invariants of `Kᵗ ⊓ L` over `K`.
-* `TauCeti.LocalFieldsRamification.finrank_fixedField_lowerRamificationGroup_one` and
-  `IntermediateField.lift_fixedField_lowerRamificationGroup_one`: for `L/K` Galois, the fixed
-  field of `G₁(L/K)` has degree `[L : K] / p ^ k` and lifts to `Kᵗ ⊓ L`.
+* {forward}`IntermediateField.ramificationIndex_maximalTameExtension_inf`,
+  {forward}`IntermediateField.inertiaDegree_maximalTameExtension_inf` and
+  {forward}`IntermediateField.finrank_maximalTameExtension_inf`: the invariants of $`K^t \sqcap L`
+  over $`K`.
+* {forward}`TauCeti.LocalFieldsRamification.finrank_fixedField_lowerRamificationGroup_one` and
+  {forward}`IntermediateField.lift_fixedField_lowerRamificationGroup_one`: for $`L/K` Galois, the
+  fixed field of $`G_1(L/K)` has degree $`[L : K] / p^k` and lifts to $`K^t \sqcap L`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -54,7 +60,7 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Module.Finite K L] [IsGalois K L]
 
 /-- The degree over the base of the field fixed by wild inertia is
-`[L : K] / p ^ (v_p e(L/K))`. -/
+$`[L : K] / p^{v_p e(L/K)}`. -/
 theorem finrank_fixedField_lowerRamificationGroup_one :
     Module.finrank K (IntermediateField.fixedField (lowerRamificationGroup K L 1)) =
       Module.finrank K L / ringChar 𝓀[K] ^ wildRamificationExponent K L := by
@@ -75,7 +81,7 @@ variable (L : IntermediateField K (AlgebraicClosure K)) [Module.Finite K L] [IsG
   [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
 
 /-- The fixed field of finite wild inertia, lifted to the algebraic closure, is the intersection
-of `L` with the maximal tamely ramified extension. -/
+of {lean}`L` with the maximal tamely ramified extension. -/
 @[simp]
 theorem lift_fixedField_lowerRamificationGroup_one :
     lift (fixedField (lowerRamificationGroup K L 1)) =
@@ -91,8 +97,8 @@ end Galois
 
 /-! ### Arbitrary finite subextensions -/
 
-/-- An element of `L` with a power, of exponent prime to the residue characteristic, in `Kˣ` lies
-in the maximal tamely ramified subextension of `L`. -/
+/-- An element of {lean}`L` with a power, of exponent prime to the residue characteristic, in $`K^x`
+lies in the maximal tamely ramified subextension of {lean}`L`. -/
 private theorem coe_mem_maximalTameExtension_inf (L : IntermediateField K (AlgebraicClosure K))
     {m : ℕ} (hm : ¬ ringChar 𝓀[K] ∣ m) (a : Kˣ) {x : L} (hx : x ^ m = algebraMap K L a) :
     (x : AlgebraicClosure K) ∈ maximalTameExtension K (AlgebraicClosure K) ⊓ L :=
@@ -108,7 +114,7 @@ section Core
 variable (T : IntermediateField K (AlgebraicClosure K))
   [ValuativeRel T] [TopologicalSpace T] [IsNonarchimedeanLocalField T] [ValuativeExtension K T]
 
-/-- The prime-to-`p` part `e'` of `e(L/K)` divides `e(T/K)` for `T = Kᵗ ⊓ L`. -/
+/-- The prime-to-$`p` part $`e'` of $`e(L/K)` divides $`e(T/K)` for $`T = K^t \sqcap L`. -/
 private theorem ordCompl_ramificationIndex_dvd
     (hT : maximalTameExtension K (AlgebraicClosure K) ⊓ L = T) :
     ramificationIndex K L / ringChar 𝓀[K] ^ (ramificationIndex K L).factorization (ringChar 𝓀[K])
@@ -157,7 +163,7 @@ private theorem ordCompl_ramificationIndex_dvd
     one_mul, toAdd_pow, toAdd_ofAdd, nsmul_eq_mul, mul_one] at h
   exact Int.natCast_dvd_natCast.1 ⟨_, by rw [← h, mul_comm]⟩
 
-/-- `f(L/K)` divides `f(T/K)` for `T = Kᵗ ⊓ L`. -/
+/-- $`f(L/K)` divides $`f(T/K)` for $`T = K^t \sqcap L`. -/
 private theorem inertiaDegree_dvd (hT : maximalTameExtension K (AlgebraicClosure K) ⊓ L = T) :
     inertiaDegree K L ∣ inertiaDegree K T := by
   have hTL : T ≤ L := hT ▸ inf_le_right
@@ -170,8 +176,8 @@ private theorem inertiaDegree_dvd (hT : maximalTameExtension K (AlgebraicClosure
   exact dvd_inertiaDegree_of_isPrimitiveRoot inertiaDegree_pos.ne'
     (hζ.of_map_of_injective (f := inclusion hTL) (ζ := ⟨_, hζT⟩) (inclusion_injective hTL))
 
-/-- The ramification index and the residue degree of `T = Kᵗ ⊓ L` over `K` are the prime-to-`p`
-part of `e(L/K)` and `f(L/K)`. -/
+/-- The ramification index and the residue degree of $`T = K^t \sqcap L` over {lean}`K` are the
+prime-to-$`p` part of $`e(L/K)` and $`f(L/K)`. -/
 private theorem ramificationIndex_eq_and_inertiaDegree_eq
     (hT : maximalTameExtension K (AlgebraicClosure K) ⊓ L = T) :
     ramificationIndex K T =
@@ -205,9 +211,10 @@ variable [ValuativeRel ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L)]
   [IsNonarchimedeanLocalField ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L)]
   [ValuativeExtension K ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L)]
 
-/-- **The ramification index of the maximal tamely ramified subextension.** For a finite
-subextension `L` of `K^{alg}/K`, the ramification index of `Kᵗ ⊓ L` over `K` is the prime-to-`p`
-part `e(L/K) / p ^ (v_p e(L/K))` of `e(L/K)`, where `p` is the residue characteristic. -/
+/-- *The ramification index of the maximal tamely ramified subextension.* For a finite subextension
+{lean}`L` of $`K^{alg}/K`, the ramification index of $`K^t \sqcap L` over {lean}`K` is the
+prime-to-$`p` part $`e(L/K) / p^{v_p e(L/K)}` of $`e(L/K)`, where $`p` is the residue
+characteristic. -/
 @[simp]
 theorem ramificationIndex_maximalTameExtension_inf :
     ramificationIndex K ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L) =
@@ -215,8 +222,10 @@ theorem ramificationIndex_maximalTameExtension_inf :
   rw [tameRamificationIndex_def, wildRamificationExponent_def]
   exact (ramificationIndex_eq_and_inertiaDegree_eq L _ rfl).1
 
-/-- **The residue degree of the maximal tamely ramified subextension.** For a finite subextension
-`L` of `K^{alg}/K`, the residue degree of `Kᵗ ⊓ L` over `K` is that of `L`. -/
+/-- *The residue degree of the maximal tamely ramified subextension.* For a finite subextension
+{lean}`L` of $`K^{alg}/K`, the residue degree of $`K^t \sqcap L` over {lean}`K` is that of
+{lean}`L`.
+-/
 @[simp]
 theorem inertiaDegree_maximalTameExtension_inf :
     inertiaDegree K ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L) = inertiaDegree K L :=
@@ -224,9 +233,9 @@ theorem inertiaDegree_maximalTameExtension_inf :
 
 end Structure
 
-/-- **The degree of the maximal tamely ramified subextension.** For a finite subextension `L` of
-`K^{alg}/K`, not necessarily Galois or separable, the degree of `Kᵗ ⊓ L` over `K` is
-`[L : K] / p ^ (v_p e(L/K))`, where `p` is the residue characteristic. -/
+/-- *The degree of the maximal tamely ramified subextension.* For a finite subextension {lean}`L` of
+$`K^{alg}/K`, not necessarily Galois or separable, the degree of $`K^t \sqcap L` over {lean}`K` is
+$`[L : K] / p^{v_p e(L/K)}`, where $`p` is the residue characteristic. -/
 @[simp]
 theorem finrank_maximalTameExtension_inf :
     Module.finrank K ↥(maximalTameExtension K (AlgebraicClosure K) ⊓ L) =

@@ -12,29 +12,36 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cosets of `Γ ∩ Γ⁰(p)` and the projective line over `𝔽_p`
+# The cosets of $`\Gamma \cap \Gamma^0(p)` and the projective line over $`\mathbb{F}_p`
 
-Let `p` be prime and `Γ ≤ SL(2, ℤ)`. Sending `γ = [[a, b], [c, d]]` to the line through `(d, -b)`
-modulo `p` identifies two elements exactly when `γ⁻¹ γ'` has upper right entry divisible by `p`,
-that is lies in the transpose `Γ⁰(p)` of `Γ₀(p)`. So it induces an injective map
-`CongruenceSubgroup.upperCosetLine` from the cosets of `Γ ∩ Γ⁰(p)` in `Γ` to `ℙ¹(𝔽_p)`. When
-`p ∤ N` and `Γ(N) ≤ Γ`, the subgroup `Γ ∩ Γ⁰(p)` has index `p + 1` in `Γ`, as many as there are
-points of `ℙ¹(𝔽_p)`, so the map is a bijection.
+Let $`p` be prime and $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`. Sending
+$`\gamma = [[a, b], [c, d]]` to the line through $`(d, -b)` modulo $`p` identifies two elements
+exactly when $`\gamma^{-1} \gamma'` has upper right entry divisible by $`p`, that is lies in the
+transpose $`\Gamma^0(p)` of $`\Gamma_0(p)`. So it induces an injective map
+{forward}`CongruenceSubgroup.upperCosetLine` from the cosets of $`\Gamma \cap \Gamma^0(p)` in
+$`\Gamma` to $`\mathbb{P}^1(\mathbb{F}_p)`. When $`p \nmid N` and $`\Gamma(N) \le \Gamma`, the
+subgroup $`\Gamma \cap \Gamma^0(p)` has index $`p + 1` in $`\Gamma`, as many as there are points of
+$`\mathbb{P}^1(\mathbb{F}_p)`, so the map is a bijection.
 
 ## Main definitions
 
-* `CongruenceSubgroup.upperCosetLine`: the point of `ℙ¹(𝔽_p)` attached to a coset of
-  `Γ ∩ Γ⁰(p)` in `Γ`.
-* `CongruenceSubgroup.upperCosetLineEquiv`: at tame level, the resulting equivalence
-  `Γ ⧸ (Γ ∩ Γ⁰(p)) ≃ ℙ¹(𝔽_p)`.
+* {forward}`CongruenceSubgroup.upperCosetLine`: the point of $`\mathbb{P}^1(\mathbb{F}_p)` attached
+  to a coset of $`\Gamma \cap \Gamma^0(p)` in $`\Gamma`.
+* {forward}`CongruenceSubgroup.upperCosetLineEquiv`: at tame level, the resulting equivalence
+  $`\Gamma / (\Gamma \cap \Gamma^0(p)) \simeq \mathbb{P}^1(\mathbb{F}_p)`.
 
 ## Main results
 
-* `CongruenceSubgroup.index_upperGamma0_subgroupOf`: at tame level, `[Γ : Γ ∩ Γ⁰(p)] = p + 1`.
-* `CongruenceSubgroup.upperCosetLine_injective`, `CongruenceSubgroup.upperCosetLine_bijective`:
-  the point map is injective, and bijective at tame level.
+* {forward}`CongruenceSubgroup.index_upperGamma0_subgroupOf`: at tame level,
+  $`[\Gamma : \Gamma \cap \Gamma^0(p)] = p + 1`.
+* {forward}`CongruenceSubgroup.upperCosetLine_injective`,
+  {forward}`CongruenceSubgroup.upperCosetLine_bijective`: the point map is injective, and bijective
+  at tame level.
 -/
 
 public section
@@ -47,8 +54,8 @@ namespace CongruenceSubgroup
 variable {N p : ℕ} [hp : Fact p.Prime] {Γ : Subgroup SL(2, ℤ)}
 
 variable (p) in
-/-- The lines through `(d, -b)` and `(d', -b')` modulo `p` agree exactly when `γ⁻¹ γ'` lies in
-`Γ⁰(p)`. -/
+/-- The lines through $`(d, -b)` and $`(d', -b')` modulo {lean}`p` agree exactly when
+$`\gamma^{-1} \gamma'` lies in $`\Gamma^0(p)`. -/
 private theorem mk_coset_vec_eq_iff (γ γ' : SL(2, ℤ)) :
     Projectivization.mk (ZMod p) _
           (intCast_vecCons_apply_one_one_neg_apply_zero_one_ne_zero (R := ZMod p) γ) =
@@ -62,17 +69,19 @@ private theorem mk_coset_vec_eq_iff (γ γ' : SL(2, ℤ)) :
   constructor <;> intro h <;> linear_combination -h
 
 variable (p) in
-/-- At tame level, `Γ ∩ Γ⁰(p)` has index `p + 1` in `Γ`, as `Γ⁰(p)` does in `SL(2, ℤ)`. -/
+/-- At tame level, $`\Gamma \cap \Gamma^0(p)` has index $`p + 1` in {lean}`Γ`, as $`\Gamma^0(p)`
+does in $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem index_upperGamma0_subgroupOf (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     ((upperGamma0 p).subgroupOf Γ).index = p + 1 := by
   rw [← Subgroup.relIndex, relIndex_eq_index_of_Gamma_le hpN (Gamma_le_upperGamma0 p) hΓ,
     upperGamma0_prime_index hp.out]
 
 variable (p Γ) in
-/-- The point of `ℙ¹(𝔽_p)` attached to a coset of `Γ ∩ Γ⁰(p)` in `Γ`: the line through `(d, -b)`
-modulo `p` for a representative `γ = [[a, b], [c, d]]`. It is injective
-(`CongruenceSubgroup.upperCosetLine_injective`), at tame level a bijection
-(`CongruenceSubgroup.upperCosetLine_bijective`). -/
+/-- The point of $`\mathbb{P}^1(\mathbb{F}_p)` attached to a coset of $`\Gamma \cap \Gamma^0(p)` in
+{lean}`Γ`: the line through $`(d, -b)` modulo {lean}`p` for a representative
+$`\gamma = [[a, b], [c, d]]`. It is injective
+({forward}`CongruenceSubgroup.upperCosetLine_injective`), at tame level a bijection
+({forward}`CongruenceSubgroup.upperCosetLine_bijective`). -/
 noncomputable def upperCosetLine :
     Γ ⧸ (upperGamma0 p).subgroupOf Γ → ℙ (ZMod p) (Fin 2 → ZMod p) :=
   Quotient.lift (fun γ : Γ ↦ Projectivization.mk (ZMod p) _
@@ -80,7 +89,8 @@ noncomputable def upperCosetLine :
     fun _ _ h ↦ (mk_coset_vec_eq_iff p _ _).mpr <|
       Subgroup.mem_subgroupOf.mp (QuotientGroup.leftRel_apply.mp h)
 
-/-- The point of the coset of `γ` is the line through `(d, -b)` for `γ = [[a, b], [c, d]]`. -/
+/-- The point of the coset of {lean}`γ` is the line through $`(d, -b)` for
+$`\gamma = [[a, b], [c, d]]`. -/
 @[simp]
 theorem upperCosetLine_mk (γ : Γ) :
     upperCosetLine p Γ (γ : Γ ⧸ (upperGamma0 p).subgroupOf Γ) =
@@ -88,7 +98,8 @@ theorem upperCosetLine_mk (γ : Γ) :
         (intCast_vecCons_apply_one_one_neg_apply_zero_one_ne_zero (R := ZMod p) γ) :=
   (rfl)
 
-/-- Two cosets of `Γ ∩ Γ⁰(p)` in `Γ` with the same point of `ℙ¹(𝔽_p)` are equal. -/
+/-- Two cosets of $`\Gamma \cap \Gamma^0(p)` in {lean}`Γ` with the same point of
+$`\mathbb{P}^1(\mathbb{F}_p)` are equal. -/
 theorem upperCosetLine_injective : Function.Injective (upperCosetLine p Γ) := by
   intro c c' h
   induction c using QuotientGroup.induction_on with | H γ => ?_
@@ -97,8 +108,9 @@ theorem upperCosetLine_injective : Function.Injective (upperCosetLine p Γ) := b
   rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv]
   exact (mk_coset_vec_eq_iff p _ _).mp h
 
-/-- At tame level, the point map on the cosets of `Γ ∩ Γ⁰(p)` in `Γ` is a bijection onto
-`ℙ¹(𝔽_p)`: it is injective, and both sides have `p + 1` elements. -/
+/-- At tame level, the point map on the cosets of $`\Gamma \cap \Gamma^0(p)` in {lean}`Γ` is a
+bijection onto $`\mathbb{P}^1(\mathbb{F}_p)`: it is injective, and both sides have $`p + 1`
+elements. -/
 theorem upperCosetLine_bijective (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     Function.Bijective (upperCosetLine p Γ) := by
   -- both sides have `p + 1` elements: `[Γ : Γ ∩ Γ⁰(p)] = [SL(2, ℤ) : Γ⁰(p)]` as `Γ(N) ≤ Γ`
@@ -106,8 +118,8 @@ theorem upperCosetLine_bijective (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
   rw [Projectivization.card_of_finrank_two _ _ (by simp), Nat.card_zmod,
     ← Subgroup.index_eq_card, index_upperGamma0_subgroupOf p hpN hΓ]
 
-/-- At tame level, the cosets of `Γ ∩ Γ⁰(p)` in `Γ` correspond to the points of `ℙ¹(𝔽_p)`, by
-`CongruenceSubgroup.upperCosetLine`. -/
+/-- At tame level, the cosets of $`\Gamma \cap \Gamma^0(p)` in {lean}`Γ` correspond to the points of
+$`\mathbb{P}^1(\mathbb{F}_p)`, by {name}`CongruenceSubgroup.upperCosetLine`. -/
 noncomputable def upperCosetLineEquiv (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     Γ ⧸ (upperGamma0 p).subgroupOf Γ ≃ ℙ (ZMod p) (Fin 2 → ZMod p) :=
   Equiv.ofBijective _ (upperCosetLine_bijective hpN hΓ)

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Quaternion.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the two Hasse invariants over a local field
@@ -17,15 +20,15 @@ algebras and requires no cohomological invariant map.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.quaternionSubgroupSignEquiv_apply_hasseInvariant`: the comparison of
-  Brauer-valued and sign-valued Hasse invariants.
-* `TauCeti.RegularFormClass.localHasse_mk_neg_neg_mul`: the Hasse sign of a pure quaternion
+* {forward}`TauCeti.RegularFormClass.quaternionSubgroupSignEquiv_apply_hasseInvariant`: the
+  comparison of Brauer-valued and sign-valued Hasse invariants.
+* {forward}`TauCeti.RegularFormClass.localHasse_mk_neg_neg_mul`: the Hasse sign of a pure quaternion
   norm form, obtained from its Brauer-valued invariant.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapters V, §3 and VI, §2.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapters V, §3 and VI, §2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace RegularFormClass
 
-/-- **The two Hasse invariants agree.** The sign isomorphism on the quaternion subgroup carries
+/-- *The two Hasse invariants agree.* The sign isomorphism on the quaternion subgroup carries
 the Brauer-valued Hasse invariant to the local Hasse invariant. -/
 @[simp]
 theorem quaternionSubgroupSignEquiv_apply_hasseInvariant (q : RegularFormClass K) :
@@ -58,8 +61,8 @@ theorem quaternionSubgroupSignEquiv_apply_hasseInvariant (q : RegularFormClass K
     rw [hprod, map_prod, localHasse_mk]
     simp only [map_prod, f, BrauerGroup.quaternionSubgroupSignEquiv_apply_quaternionClass]
 
-/-- The Hasse sign of the pure quaternion norm form `⟨-a, -b, ab⟩` is
-`(a,b) · (-1,-1)`. This takes priority over the general diagonal product formula. -/
+/-- The Hasse sign of the pure quaternion norm form $`\langle-a, -b, ab\rangle` is
+$`(a,b) \cdot (-1,-1)`. This takes priority over the general diagonal product formula. -/
 @[simp high]
 theorem localHasse_mk_neg_neg_mul (a b : Kˣ) :
     localHasse (Quotient.mk (regularFormSetoid K) ⟨3, ![-a, -b, a * b]⟩) =

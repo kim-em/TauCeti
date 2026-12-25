@@ -7,21 +7,24 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
 public import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and trace preserve the cusp forms
 
-For subgroups `Γ' ≤ Γ` of `GL₂(ℝ)` of determinant one, the cusp-form submodule of Mathlib's
-`ModularForm.cuspFormSubmodule` is preserved by both maps between `M_k(Γ)` and `M_k(Γ')`:
-restricting a cusp form to `Γ'` keeps it cuspidal
-(`ModularForm.restrict_mem_cuspFormSubmodule`), and so does tracing a cusp form from `Γ'` up to
-`Γ` (`ModularForm.traceₗ_mem_cuspFormSubmodule`), because the trace of a cusp form is Mathlib's
-`CuspForm.trace`.
+For subgroups $`\Gamma' \le \Gamma` of $`\operatorname{GL}_2(\mathbb{R})` of determinant one, the
+cusp-form submodule of Mathlib's {name}`ModularForm.cuspFormSubmodule` is preserved by both maps
+between $`M_k(\Gamma)` and $`M_k(\Gamma')`: restricting a cusp form to $`\Gamma'` keeps it cuspidal
+({forward}`ModularForm.restrict_mem_cuspFormSubmodule`), and so does tracing a cusp form from
+$`\Gamma'` up to $`\Gamma` ({forward}`ModularForm.traceₗ_mem_cuspFormSubmodule`), because the trace
+of a cusp form is Mathlib's {name}`CuspForm.trace`.
 
 ## Main results
 
-* `ModularForm.restrict_mem_cuspFormSubmodule`: restriction preserves cusp forms.
-* `ModularForm.traceₗ_mem_cuspFormSubmodule`: the trace preserves cusp forms.
+* {forward}`ModularForm.restrict_mem_cuspFormSubmodule`: restriction preserves cusp forms.
+* {forward}`ModularForm.traceₗ_mem_cuspFormSubmodule`: the trace preserves cusp forms.
 -/
 
 public section
@@ -32,7 +35,8 @@ namespace ModularForm
 
 variable {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
-/-- Restricting a cusp form for `Γ` to a subgroup `Γ'` gives a cusp form for `Γ'`. -/
+/-- Restricting a cusp form for {lean}`Γ` to a subgroup {lean}`Γ'` gives a cusp form for {lean}`Γ'`.
+-/
 theorem restrict_mem_cuspFormSubmodule [Γ.HasDetOne] [Γ'.HasDetOne] (h : Γ' ≤ Γ)
     {f : ModularForm Γ k} (hf : f ∈ cuspFormSubmodule Γ k) :
     restrict h f ∈ cuspFormSubmodule Γ' k := by

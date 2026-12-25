@@ -14,15 +14,19 @@ import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
 import TauCeti.RingTheory.Polynomial.Monic.Roots
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of root counts over a nonarchimedean local field
 
-Let `L / K` be an extension of nonarchimedean local fields. A monic polynomial of degree `n` over
-`K` is its coefficient vector `a : Fin n → K`, through `TauCeti.Polynomial.monicOfCoeff`. This file
-proves that the number of roots of `monicOfCoeff a` in `L`, counted with multiplicity, is a
-measurable function of `a` on the integer box `𝒪[K] ^ n`: for every `k`, the integral coefficient
-vectors whose polynomial has at least `k` roots in `L` form a compact set.
+Let $`L / K` be an extension of nonarchimedean local fields. A monic polynomial of degree $`n` over
+$`K` is its coefficient vector {forward_lean}`fun (a : Fin n → K) ↦ a`, through
+{name}`TauCeti.Polynomial.monicOfCoeff`. This file proves that the number of roots of
+$`\operatorname{monicOfCoeff}(a)` in $`L`, counted with multiplicity, is a measurable function of
+$`a` on the integer box $`\mathcal{O}[K]^n`: for every $`k`, the integral coefficient vectors whose
+polynomial has at least $`k` roots in $`L` form a compact set.
 
 This is what lets root counts be integrated over coefficient space, as in Serre's proof of his mass
 formula, where the root count in each totally ramified extension is integrated over the Eisenstein
@@ -31,25 +35,26 @@ inseparable polynomial the root count need not be locally constant, but it is st
 
 ## Main results
 
-* `TauCeti.isCompact_setOf_le_card_aroots`: the integral coefficient vectors whose polynomial has
-  at least `k` roots in `L` form a compact subset of `Fin n → K`.
-* `TauCeti.aemeasurable_card_aroots`: the root count in `L` is almost everywhere measurable for
-  every measure carried by the integer box.
-* `IntermediateField.aemeasurable_rootCount`: the same for the root count
-  `IntermediateField.rootCount` in a finite intermediate field of any extension of `K`.
+* {forward}`TauCeti.isCompact_setOf_le_card_aroots`: the integral coefficient vectors whose
+  polynomial has at least $`k` roots in $`L` form a compact subset of {forward_lean}`Fin n → K`.
+* {forward}`TauCeti.aemeasurable_card_aroots`: the root count in $`L` is almost everywhere
+  measurable for every measure carried by the integer box.
+* {forward}`IntermediateField.aemeasurable_rootCount`: the same for the root count
+  {name}`IntermediateField.rootCount` in a finite intermediate field of any extension of $`K`.
 
 ## Implementation notes
 
-The roots in `L` of a monic polynomial `p` over `𝒪[K]` lie in `𝒪[L]`
-(`TauCeti.aroots_eq_map_roots_integerRing`), and `p` has at least `k` of them exactly when it
-factors over `𝒪[L]` as `∏ j, (X - x j) * q` with `q` monic of degree `n - k`. The tuples
-`(x, q, p)` satisfying this form a closed subset of a product of copies of `𝒪[L]` and `𝒪[K]`,
-which is compact, and the set of the statement is its image under the projection to `p`.
+The roots in $`L` of a monic polynomial $`p` over $`\mathcal{O}[K]` lie in $`\mathcal{O}[L]`
+({name}`TauCeti.aroots_eq_map_roots_integerRing`), and $`p` has at least $`k` of them exactly when
+it factors over $`\mathcal{O}[L]` as $`\prod_j (X - x(j)) \cdot q` with $`q` monic of degree
+$`n - k`. The tuples $`(x, q, p)` satisfying this form a closed subset of a product of copies of
+$`\mathcal{O}[L]` and $`\mathcal{O}[K]`, which is compact, and the set of the statement is its image
+under the projection to $`p`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §2.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §2.
 -/
 
 public section
@@ -71,7 +76,8 @@ variable (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L]
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] in
-/-- For integral coefficients `α`, the roots of `monicOfCoeff α` in `L` are its roots in `𝒪[L]`. -/
+/-- For integral coefficients {lean}`α`, the roots of {lean}`monicOfCoeff α` in {lean}`L` are its
+roots in $`\mathcal{O}[L]`. -/
 private theorem card_aroots_monicOfCoeff_coe {n : ℕ} (α : Fin n → 𝒪[K]) :
     ((monicOfCoeff fun i ↦ (α i : K)).aroots L).card =
       ((monicOfCoeff α).map (algebraMap 𝒪[K] 𝒪[L])).roots.card := by
@@ -80,10 +86,10 @@ private theorem card_aroots_monicOfCoeff_coe {n : ℕ} (α : Fin n → 𝒪[K]) 
     simp only [Algebra.algebraMap_ofSubsemiring_apply]
   rw [← hmap, aroots_eq_map_roots_integerRing L (monic_monicOfCoeff α), Multiset.card_map]
 
-/-- **The superlevel sets of the root count are compact.** For an extension `L / K` of
-nonarchimedean local fields, the coefficient vectors `a` in the integer box `𝒪[K] ^ n` whose monic
-polynomial `monicOfCoeff a` has at least `k` roots in `L`, counted with multiplicity, form a compact
-subset of `Fin n → K`. -/
+/-- *The superlevel sets of the root count are compact.* For an extension $`L / K` of nonarchimedean
+local fields, the coefficient vectors $`a` in the integer box $`\mathcal{O}[K]^n` whose monic
+polynomial $`\operatorname{monicOfCoeff}(a)` has at least {lean}`k` roots in {lean}`L`, counted with
+multiplicity, form a compact subset of {lean}`Fin n → K`. -/
 theorem isCompact_setOf_le_card_aroots (n k : ℕ) :
     IsCompact {a : Fin n → K | a ∈ integerBox K (Fin n) ∧
       k ≤ ((monicOfCoeff a).aroots L).card} := by
@@ -123,10 +129,10 @@ theorem isCompact_setOf_le_card_aroots (n k : ℕ) :
     rw [card_aroots_monicOfCoeff_coe]
     exact (hfac α).2 ⟨x, b, h⟩
 
-/-- **The root count is measurable on the integer box.** For an extension `L / K` of
-nonarchimedean local fields and a measure `ν` on `Fin n → K` carried by the integer box
-`𝒪[K] ^ n`, the number of roots in `L` of `monicOfCoeff a`, counted with multiplicity, is an almost
-everywhere measurable function of `a`. -/
+/-- *The root count is measurable on the integer box.* For an extension $`L / K` of nonarchimedean
+local fields and a measure {lean}`ν` on {lean}`Fin n → K` carried by the integer box
+$`\mathcal{O}[K]^n`, the number of roots in {lean}`L` of $`\operatorname{monicOfCoeff}(a)`, counted
+with multiplicity, is an almost everywhere measurable function of $`a`. -/
 theorem aemeasurable_card_aroots {n : ℕ} [MeasurableSpace (Fin n → K)]
     [OpensMeasurableSpace (Fin n → K)] {ν : Measure (Fin n → K)}
     (hν : ∀ᵐ a ∂ν, a ∈ integerBox K (Fin n)) :
@@ -153,11 +159,12 @@ theorem aemeasurable_card_aroots {n : ℕ} [MeasurableSpace (Fin n → K)]
 
 end Extension
 
-/-- **The root count in a finite subextension is measurable on the integer box.** For a finite
-intermediate field `L` of an extension `Ω / K` and a measure `ν` on `Fin n → K` carried by the
-integer box `𝒪[K] ^ n`, the root count `L.rootCount a` is an almost everywhere measurable function
-of `a`. No topology or valuation on `Ω` is needed: `L` carries its canonical structure of a
-nonarchimedean local field. -/
+/-- *The root count in a finite subextension is measurable on the integer box.* For a finite
+intermediate field {lean}`L` of an extension $`\Omega / K` and a measure {lean}`ν` on
+{lean}`Fin n → K` carried by the integer box $`\mathcal{O}[K]^n`, the root count
+{lean}`fun a ↦ L.rootCount a` is an almost everywhere measurable function of $`a`. No topology or
+valuation on {lean}`Ω` is needed: {lean}`L` carries its canonical structure of a nonarchimedean
+local field. -/
 theorem _root_.IntermediateField.aemeasurable_rootCount {Ω : Type*} [Field Ω] [Algebra K Ω]
     (L : IntermediateField K Ω) [FiniteDimensional K L] {n : ℕ} [MeasurableSpace (Fin n → K)]
     [OpensMeasurableSpace (Fin n → K)] {ν : Measure (Fin n → K)}

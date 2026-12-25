@@ -17,55 +17,70 @@ import TauCeti.NumberTheory.Modular.Relations
 import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
 import TauCeti.NumberTheory.Modular.TranslationWitness
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homomorphisms out of `SL(2, ℤ)` killing a principal congruence subgroup
+# Homomorphisms out of $`\operatorname{SL}(2, \mathbb{Z})` killing a principal congruence subgroup
 
-Let `ρ : SL(2, ℤ) →* G` be a homomorphism into a monoid, for instance a linear representation
-`Representation k SL(2, ℤ) V` or a matrix representation into `GL (Fin n) k`, and write
-`A = ρ S`, `B = ρ T`. Three properties of `ρ` are related here:
+Let $`\rho` from $`\operatorname{SL}(2, \mathbb{Z})` to $`G` be a homomorphism into a monoid, for
+instance a linear representation (a {name}`Representation` of $`\operatorname{SL}(2, \mathbb{Z})`
+on a $`k`-module $`V`) or a matrix representation into {name}`Matrix.GeneralLinearGroup`
+$`\operatorname{GL}(\operatorname{Fin}(n), k)`, and write $`A = \rho S`, $`B = \rho T`. Three
+properties of $`\rho` are related here:
 
-* `Γ(L) ≤ ker ρ` for a level `L`;
-* `ρ` has finite image;
-* `B` has finite order.
+* $`\Gamma(L) \le \ker \rho` for a level $`L`;
+* $`\rho` has finite image;
+* $`B` has finite order.
 
-The first is certified by a homomorphism `φ : SL(2, ℤ/L) →* G` out of the reduction quotient
-(finite when `L ≠ 0`, infinite for `L = 0`) that matches `A` and `B` on the reductions of `S` and
-`T`: since `S` and `T` generate `SL(2, ℤ)`, `φ` composed with reduction modulo `L` is then `ρ`,
-so `ρ` kills the kernel `Γ(L)` of the reduction. Conversely, reduction modulo `L` is surjective,
-so every `ρ` killing `Γ(L)` factors through it (`MonoidHom.Gamma_le_ker_iff_exists_map_S_T`).
+The first is certified by a homomorphism $`\varphi` from $`\operatorname{SL}(2, \mathbb{Z}/L)` to
+$`G` out of the reduction quotient (finite when $`L \ne 0`, infinite for $`L = 0`) that matches $`A`
+and $`B` on the reductions of $`S` and $`T`: since $`S` and $`T` generate
+$`\operatorname{SL}(2, \mathbb{Z})`, $`\varphi` composed with reduction modulo $`L` is then $`\rho`,
+so $`\rho` kills the kernel $`\Gamma(L)` of the reduction. Conversely, reduction modulo $`L` is
+surjective, so every $`\rho` killing $`\Gamma(L)` factors through it
+({forward}`MonoidHom.Gamma_le_ker_iff_exists_map_S_T`).
 
-The forward implications hold. For `L ≠ 0`, a homomorphism killing `Γ(L)` factors through the
-finite group `SL(2, ℤ/L)` (`TauCeti.ModularGroup.exists_comp_map_eq_of_Gamma_le_ker`); it has
-finite image (`MonoidHom.finite_range_of_Gamma_le_ker`), and a homomorphism with finite image
-takes values of finite order (`MonoidHom.isOfFinOrder_of_finite_range`). More precisely,
-`T ^ L ∈ Γ(L)`, so `B ^ L = 1` (`TauCeti.ModularGroup.pow_T_eq_one_of_Gamma_le_ker`). For a
-complex representation this makes `B` semisimple (`Module.End.isSemisimple_of_pow_eq_one`), and
-diagonal in some basis with eigenvalues `exp (2πi a_j / L)`, `0 ≤ a_j < L`
-(`Module.End.exists_basis_apply_eq_exp_smul`).
+The forward implications hold. For $`L \ne 0`, a homomorphism killing $`\Gamma(L)` factors through
+the finite group $`\operatorname{SL}(2, \mathbb{Z}/L)`
+({forward}`TauCeti.ModularGroup.exists_comp_map_eq_of_Gamma_le_ker`); it has finite image
+({name}`MonoidHom.finite_range_of_Gamma_le_ker`), and a homomorphism with finite image takes values
+of finite order
+({name (scope := "TauCeti.GroupTheory.OrderOfElement.Basic")}`MonoidHom.isOfFinOrder_of_finite_range`).
+More precisely, $`T^L \in \Gamma(L)`, so $`B^L = 1`
+({forward}`TauCeti.ModularGroup.pow_T_eq_one_of_Gamma_le_ker`). For a complex representation this
+makes $`B` semisimple
+({name (scope := "TauCeti.LinearAlgebra.End.FiniteOrder")}`Module.End.isSemisimple_of_pow_eq_one`),
+and diagonal in some basis with eigenvalues $`\exp(2\pi i a_j / L)`, $`0 \le a_j < L`
+({name (scope := "TauCeti.LinearAlgebra.Eigenspace.Split.Complex")}`Module.End.exists_basis_apply_eq_exp_smul`).
 
-The converse fails: finite order of `B` does not give finite image. With `ω` a primitive cube
-root of unity, `A = diag(-1, 1)` and `R = [[ω, 1], [0, 1]]` satisfy `A⁴ = 1 = A² = R³`, so they
-define a representation sending `S` to `A` and `S T` to `R` (`TauCeti.ModularGroup.slLift`).
-Its translation is `B = A⁻¹ R = [[-ω, -1], [0, 1]]`, with `B⁶ = 1`. But the commutator
-`A R A⁻¹ R⁻¹` is `[[1, -2], [0, 1]]`, of infinite order, so the image is infinite and no `Γ(L)`
-with `L ≠ 0` lies in the kernel.
+The converse fails: finite order of $`B` does not give finite image. With $`\omega` a primitive cube
+root of unity, $`A = \operatorname{diag}(-1, 1)` and $`R = [[\omega, 1], [0, 1]]` satisfy
+$`A^4 = 1 = A^2 = R^3`, so they define a representation sending $`S` to $`A` and
+{lean}`ModularGroup.S * ModularGroup.T` to $`R` ({name}`TauCeti.ModularGroup.slLift`). Its
+translation is $`B = A^{-1} R = [[-\omega, -1], [0, 1]]`, with $`B^6 = 1`. But the commutator
+$`A R A^{-1} R^{-1}` is $`[[1, -2], [0, 1]]`, of infinite order, so the image is infinite and no
+$`\Gamma(L)` with $`L \ne 0` lies in the kernel.
 
 ## Main results
 
-* `MonoidHom.Gamma_le_ker_iff_exists_map_S_T`: `Γ(L) ≤ ker ρ` exactly when some homomorphism out
-  of `SL(2, ℤ/L)` agrees with `ρ` on the reductions of `S` and `T`.
-* `TauCeti.ModularGroup.exists_comp_map_eq_of_Gamma_le_ker`: if `Γ(L) ≤ ker ρ`, then `ρ` factors
-  through reduction modulo `L`.
-* `TauCeti.ModularGroup.pow_T_eq_one_of_Gamma_le_ker`: if `Γ(L) ≤ ker ρ`, then `ρ T ^ L = 1`.
-* `TauCeti.ModularGroup.exists_pow_T_eq_one_and_infinite_range`,
-  `TauCeti.ModularGroup.exists_pow_T_eq_one_and_not_Gamma_le_ker`: a representation of
-  `SL(2, ℤ)` on `ℂ²` with `ρ T ^ 6 = 1` and infinite image, which kills no `Γ(L)`, `L ≠ 0`.
+* {forward}`MonoidHom.Gamma_le_ker_iff_exists_map_S_T`: $`\Gamma(L) \le \ker \rho` exactly when some
+  homomorphism out of $`\operatorname{SL}(2, \mathbb{Z}/L)` agrees with $`\rho` on the reductions of
+  $`S` and $`T`.
+* {forward}`TauCeti.ModularGroup.exists_comp_map_eq_of_Gamma_le_ker`: if $`\Gamma(L) \le \ker \rho`,
+  then $`\rho` factors through reduction modulo $`L`.
+* {forward}`TauCeti.ModularGroup.pow_T_eq_one_of_Gamma_le_ker`: if $`\Gamma(L) \le \ker \rho`, then
+  $`\rho T^L = 1`.
+* {forward}`TauCeti.ModularGroup.exists_pow_T_eq_one_and_infinite_range`,
+  {forward}`TauCeti.ModularGroup.exists_pow_T_eq_one_and_not_Gamma_le_ker`: a representation of
+  $`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{C}^2` with $`\rho T^6 = 1` and infinite image,
+  which kills no $`\Gamma(L)`, $`L \ne 0`.
 
 ## References
 
-* K. Conrad, *SL₂(ℤ)*, expository notes, Theorem 1.1 (the generators `S` and `T`), and
-  Theorem 3.2 and Corollary 3.4 (reduction modulo `L` is surjective with kernel `Γ(L)`).
+* K. Conrad, _SL₂(ℤ)_, expository notes, Theorem 1.1 (the generators $`S` and $`T`), and
+  Theorem 3.2 and Corollary 3.4 (reduction modulo $`L` is surjective with kernel $`\Gamma(L)`).
 -/
 
 open scoped MatrixGroups
@@ -77,11 +92,12 @@ namespace MonoidHom
 
 variable {G : Type*} [Monoid G]
 
-/-- **Congruence containment from a reduction-quotient witness.** A homomorphism `ρ` out of
-`SL(2, ℤ)` kills the principal congruence subgroup `Γ(L)` exactly when some homomorphism out of
-`SL(2, ℤ/L)` (a finite group when `L ≠ 0`) agrees with `ρ` on the reductions of `S` and `T`;
-such a homomorphism `φ` then satisfies
-`φ.comp (SpecialLinearGroup.map (Int.castRingHom (ZMod L))) = ρ`. -/
+/-- *Congruence containment from a reduction-quotient witness.* A homomorphism {lean}`ρ` out of
+$`\operatorname{SL}(2, \mathbb{Z})` kills the principal congruence subgroup $`\Gamma(L)` exactly
+when some homomorphism out of $`\operatorname{SL}(2, \mathbb{Z}/L)` (a finite group when $`L \ne 0`)
+agrees with {lean}`ρ` on the reductions of {name}`S` and {name}`T`; such a homomorphism $`\varphi`
+then satisfies $`\varphi \circ r = \rho`, where $`r` is the reduction map
+{lean}`SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod L))`. -/
 theorem Gamma_le_ker_iff_exists_map_S_T (ρ : SL(2, ℤ) →* G) (L : ℕ) :
     Gamma L ≤ ρ.ker ↔ ∃ φ : SL(2, ZMod L) →* G,
       φ (SpecialLinearGroup.map (Int.castRingHom (ZMod L)) S) = ρ S ∧
@@ -97,17 +113,17 @@ namespace TauCeti.ModularGroup
 
 variable {G : Type*} [Monoid G] {ρ : SL(2, ℤ) →* G} {L : ℕ}
 
-/-- A homomorphism out of `SL(2, ℤ)` killing `Γ(L)` sends the translation `T` to an element `B`
-with `B ^ L = 1`, since `T ^ L ∈ Γ(L)`. -/
+/-- A homomorphism out of $`\operatorname{SL}(2, \mathbb{Z})` killing $`\Gamma(L)` sends the
+translation {name}`T` to an element $`B` with $`B^L = 1`, since $`T^L \in \Gamma(L)`. -/
 theorem pow_T_eq_one_of_Gamma_le_ker (h : Gamma L ≤ ρ.ker) : ρ T ^ L = 1 := by
   have hT := ModularGroup_T_pow_mem_Gamma L L dvd_rfl
   rw [Int.natAbs_natCast, zpow_natCast] at hT
   rw [← map_pow]
   exact h hT
 
-/-- **A congruence kernel gives a factorization through `SL(2, ℤ/L)`.** A homomorphism out of
-`SL(2, ℤ)` killing `Γ(L)` is the composite of reduction modulo `L` with a homomorphism out of
-`SL(2, ℤ/L)`. -/
+/-- *A congruence kernel gives a factorization through $`\operatorname{SL}(2, \mathbb{Z}/L)`.* A
+homomorphism out of $`\operatorname{SL}(2, \mathbb{Z})` killing $`\Gamma(L)` is the composite of
+reduction modulo {lean}`L` with a homomorphism out of $`\operatorname{SL}(2, \mathbb{Z}/L)`. -/
 theorem exists_comp_map_eq_of_Gamma_le_ker (h : Gamma L ≤ ρ.ker) :
     ∃ φ : SL(2, ZMod L) →* G, φ.comp (SpecialLinearGroup.map (Int.castRingHom (ZMod L))) = ρ := by
   rw [← ker_map_intCast_zmod] at h
@@ -120,11 +136,11 @@ section NonCongruence
 
 variable {w : ℂ}
 
-/-- The involution `A = diag(-1, 1)`. -/
+/-- The involution $`A = \operatorname{diag}(-1, 1)`. -/
 private def matA : GL (Fin 2) ℂ :=
   ⟨!![-1, 0; 0, 1], !![-1, 0; 0, 1], by simp [one_fin_two], by simp [one_fin_two]⟩
 
-/-- The matrix `R = [[w, 1], [0, 1]]`, with inverse `[[w², -w²], [0, 1]]` as `w³ = 1`. -/
+/-- The matrix $`R = [[w, 1], [0, 1]]`, with inverse $`[[w^2, -w^2], [0, 1]]` as $`w^3 = 1`. -/
 private def matR (hw : w ^ 2 + w + 1 = 0) : GL (Fin 2) ℂ :=
   ⟨!![w, 1; 0, 1], !![w ^ 2, -w ^ 2; 0, 1],
     by
@@ -141,18 +157,19 @@ private theorem matA_pow_four : (matA : GL (Fin 2) ℂ) ^ 4 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [matA, pow_succ]
 
-/-- `A² = 1 = R³`. -/
+/-- $`A^2 = 1 = R^3`. -/
 private theorem matA_sq_eq_matR_pow_three (hw : w ^ 2 + w + 1 = 0) :
     (matA : GL (Fin 2) ℂ) ^ 2 = matR hw ^ 3 := by
   have := pow_three_eq_one_of_sq_add_add_one_eq_zero hw
   ext i j
   fin_cases i <;> fin_cases j <;> simp [matA, matR, pow_succ] <;> grind
 
-/-- **Finite translation order does not give finite image.** There is a representation `ρ` of
-`SL(2, ℤ)` on `ℂ²` with `ρ T ^ 6 = 1` and infinitely many values. It sends `S` to
-`A = diag(-1, 1)` and `S T` to `R = [[ω, 1], [0, 1]]` for a primitive cube root of unity `ω`, so
-`ρ T = A⁻¹ R = [[-ω, -1], [0, 1]]`, while the commutator `A R A⁻¹ R⁻¹ = [[1, -2], [0, 1]]` has
-infinite order. -/
+/-- *Finite translation order does not give finite image.* There is a representation $`\rho` of
+$`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{C}^2` with $`\rho T^6 = 1` and infinitely many
+values. It sends {name}`S` to $`A = \operatorname{diag}(-1, 1)` and
+{lean}`ModularGroup.S * ModularGroup.T` to $`R = [[\omega, 1], [0, 1]]` for a primitive cube root of
+unity $`\omega`, so $`\rho T = A^{-1} R = [[-\omega, -1], [0, 1]]`, while the commutator
+$`A R A^{-1} R^{-1} = [[1, -2], [0, 1]]` has infinite order. -/
 theorem exists_pow_T_eq_one_and_infinite_range :
     ∃ ρ : SL(2, ℤ) →* GL (Fin 2) ℂ, ρ T ^ 6 = 1 ∧ (Set.range ρ).Infinite := by
   set w := Complex.exp (2 * Real.pi * Complex.I / 3)
@@ -178,10 +195,11 @@ theorem exists_pow_T_eq_one_and_infinite_range :
     simp only [map_pow, hg, transvectionUnit_pow] at hmn
     simpa using transvectionUnit_injective h01 hmn
 
-/-- **Finite translation order does not give a congruence kernel.** There is a representation `ρ`
-of `SL(2, ℤ)` on `ℂ²` with `ρ T ^ 6 = 1` whose kernel contains no principal congruence subgroup
-`Γ(L)`, `L ≠ 0`: its image is infinite (`exists_pow_T_eq_one_and_infinite_range`), while a
-homomorphism killing `Γ(L)` has finite image. -/
+/-- *Finite translation order does not give a congruence kernel.* There is a representation $`\rho`
+of $`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{C}^2` with $`\rho T^6 = 1` whose kernel contains
+no principal congruence subgroup $`\Gamma(L)`, $`L \ne 0`: its image is infinite
+({name}`exists_pow_T_eq_one_and_infinite_range`), while a homomorphism killing $`\Gamma(L)` has
+finite image. -/
 theorem exists_pow_T_eq_one_and_not_Gamma_le_ker :
     ∃ ρ : SL(2, ℤ) →* GL (Fin 2) ℂ, ρ T ^ 6 = 1 ∧ ∀ L, L ≠ 0 → ¬Gamma L ≤ ρ.ker := by
   obtain ⟨ρ, hT, hρ⟩ := exists_pow_T_eq_one_and_infinite_range

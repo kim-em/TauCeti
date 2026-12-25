@@ -12,42 +12,53 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Nat.Squarefree
 import TauCeti.Data.Int.GCD
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cusps of `Γ₀(N)`
+# The cusps of $`\Gamma_0(N)`
 
-The number of cusps of `Γ₀(N)` is `ε∞ = ∑_{g ∣ N} φ(gcd(g, N / g))`, the cusp count in the
-dimension formulas for `Γ₀(N)`. Cusps are counted as the cusp orbits of the effective image of
-`Γ₀(N)` in `PSL(2, ℝ)`, the boundary orbits adjoined to its analytic quotient.
+The number of cusps of $`\Gamma_0(N)` is
+$`\varepsilon_\infty = \sum_{g \mid N} \varphi(\gcd(g, N / g))`, the cusp count in the dimension
+formulas for $`\Gamma_0(N)`. Cusps are counted as the cusp orbits of the effective image of
+$`\Gamma_0(N)` in $`\operatorname{PSL}(2, \mathbb{R})`, the boundary orbits adjoined to its analytic
+quotient.
 
-Every cusp is `γ • ∞` for some `γ ∈ SL(2, ℤ)`. For `γ` and `γ'` with bottom rows `(c, d)` and
-`(c', d')`, the cusps `γ • ∞` and `γ' • ∞` are `Γ₀(N)`-equivalent exactly when
-`N ∣ c d' - c' d + j c c'` for some integer `j`. This congruence is detected by the *label* of
-`γ`: the divisor `g = gcd(c, N)` of `N`, together with the residue of `(c / g) / d` modulo
-`gcd(g, N / g)`, which is a unit. Every divisor and every unit residue occur, so the cusps of
-`Γ₀(N)` are in bijection with the pairs `(g, x)` with `g ∣ N` and
-`x ∈ (ℤ / gcd(g, N / g))ˣ`.
+Every cusp is $`\gamma \cdot \infty` for some $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. For
+$`\gamma` and $`\gamma'` with bottom rows $`(c, d)` and $`(c', d')`, the cusps
+$`\gamma \cdot \infty` and $`\gamma' \cdot \infty` are $`\Gamma_0(N)`-equivalent exactly when
+$`N \mid c d' - c' d + j c c'` for some integer $`j`. This congruence is detected by the _label_ of
+$`\gamma`: the divisor $`g = \gcd(c, N)` of $`N`, together with the residue of $`(c / g) / d` modulo
+$`\gcd(g, N / g)`, which is a unit. Every divisor and every unit residue occur, so the cusps of
+$`\Gamma_0(N)` are in bijection with the pairs $`(g, x)` with $`g \mid N` and
+$`x \in (\mathbb{Z} / \gcd(g, N / g))^x`.
 
 ## Main definitions
 
-* `TauCeti.gamma0CuspLabel`: the label `(g, x)` of `γ ∈ SL(2, ℤ)`.
-* `TauCeti.gamma0CuspOrbitEquiv`: the cusp orbits of `Γ₀(N)` are in bijection with the labels.
-* `CongruenceSubgroup.gamma0Cusps`: the closed form of `ε∞` as a rational number, a term of the
-  closed form of the genus of `X₀(N)`.
+* {forward}`TauCeti.gamma0CuspLabel`: the label $`(g, x)` of
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.gamma0CuspOrbitEquiv`: the cusp orbits of $`\Gamma_0(N)` are in bijection with
+  the labels.
+* {forward}`CongruenceSubgroup.gamma0Cusps`: the closed form of $`\varepsilon_\infty` as a rational
+  number, a term of the closed form of the genus of $`X_0(N)`.
 
 ## Main results
 
-* `TauCeti.cuspOrbitOfSL2Z_Gamma0_eq_iff`: the congruence criterion for equivalence of cusps.
-* `TauCeti.gamma0CuspLabel_eq_iff`: two matrices have the same label exactly when they
+* {forward}`TauCeti.cuspOrbitOfSL2Z_Gamma0_eq_iff`: the congruence criterion for equivalence of
+  cusps.
+* {forward}`TauCeti.gamma0CuspLabel_eq_iff`: two matrices have the same label exactly when they
   represent the same cusp.
-* `TauCeti.card_cuspOrbit_Gamma0`: the cusp count `ε∞ = ∑_{g ∣ N} φ(gcd(g, N / g))`.
-* `TauCeti.card_cuspOrbit_Gamma0_of_prime`: `Γ₀(p)` has two cusps.
-* `CongruenceSubgroup.gamma0Cusps_eq_card`: the rational closed form is the count `ε∞`.
+* {forward}`TauCeti.card_cuspOrbit_Gamma0`: the cusp count
+  $`\varepsilon_\infty = \sum_{g \mid N} \varphi(\gcd(g, N / g))`.
+* {forward}`TauCeti.card_cuspOrbit_Gamma0_of_prime`: $`\Gamma_0(p)` has two cusps.
+* {forward}`CongruenceSubgroup.gamma0Cusps_eq_card`: the rational closed form is the count
+  $`\varepsilon_\infty`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §3.8.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §1.6,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §3.8.
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §1.6,
   Proposition 1.43.
 -/
 
@@ -62,9 +73,9 @@ variable {N : ℕ} [NeZero N]
 
 /-! ### Equivalence of cusps -/
 
-/-- **The criterion for equivalence of cusps of `Γ₀(N)`.** For `γ` and `γ'` with bottom rows
-`(c, d)` and `(c', d')`, the cusps `γ • ∞` and `γ' • ∞` are `Γ₀(N)`-equivalent exactly when
-`N ∣ c d' - c' d + j c c'` for some integer `j`. -/
+/-- *The criterion for equivalence of cusps of $`\Gamma_0(N)`.* For {lean}`γ` and {lean}`γ'` with
+bottom rows $`(c, d)` and $`(c', d')`, the cusps $`\gamma \cdot \infty` and $`\gamma' \cdot \infty`
+are $`\Gamma_0(N)`-equivalent exactly when $`N \mid c d' - c' d + j c c'` for some integer $`j`. -/
 theorem cuspOrbitOfSL2Z_Gamma0_eq_iff (γ γ' : SL(2, ℤ)) :
     (Gamma0 N).cuspOrbitOfSL2Z γ = (Gamma0 N).cuspOrbitOfSL2Z γ' ↔
       ∃ j : ℤ, (N : ℤ) ∣ γ 1 0 * γ' 1 1 - γ' 1 0 * γ 1 1 + j * γ 1 0 * γ' 1 0 := by
@@ -103,10 +114,11 @@ theorem cuspOrbitOfSL2Z_Gamma0_eq_iff (γ γ' : SL(2, ℤ)) :
 /-! ### Labels of cusps -/
 
 variable (N) in
-/-- **The label of the cusp `γ • ∞` of `Γ₀(N)`.** For `γ ∈ SL(2, ℤ)` with bottom row `(c, d)`,
-it is the divisor `g = gcd(c, N)` of `N` together with the unit `(c / g) / d` modulo
-`gcd(g, N / g)`. Matrices representing the same cusp have the same label
-(`gamma0CuspLabel_eq_iff`), and `gamma0CuspOrbitEquiv` is the resulting bijection. -/
+/-- *The label of the cusp $`\gamma \cdot \infty` of $`\Gamma_0(N)`.* For
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with bottom row $`(c, d)`, it is the divisor
+$`g = \gcd(c, N)` of {lean}`N` together with the unit $`(c / g) / d` modulo $`\gcd(g, N / g)`.
+Matrices representing the same cusp have the same label ({forward}`gamma0CuspLabel_eq_iff`), and
+{forward}`gamma0CuspOrbitEquiv` is the resulting bijection. -/
 noncomputable def gamma0CuspLabel (γ : SL(2, ℤ)) :
     Σ g : N.divisors, (ZMod (Nat.gcd g (N / g)))ˣ :=
   ⟨⟨Int.gcd (γ 1 0) N,
@@ -117,14 +129,15 @@ noncomputable def gamma0CuspLabel (γ : SL(2, ℤ)) :
       ZMod.unitOfIsCoprime (γ 1 1) ((bottom_row_coprime γ).symm.of_isCoprime_of_dvd_right
         ((Int.natCast_dvd_natCast.mpr (Nat.gcd_dvd_left ..)).trans (Int.gcd_dvd_left ..)))⟩
 
-/-- The divisor in the label of `γ` is `gcd(c, N)`, for `c` the lower-left entry of `γ`. -/
+/-- The divisor in the label of {lean}`γ` is $`\gcd(c, N)`, for $`c` the lower-left entry of
+{lean}`γ`. -/
 @[simp]
 theorem coe_gamma0CuspLabel_fst (γ : SL(2, ℤ)) :
     ((gamma0CuspLabel N γ).1 : ℕ) = Int.gcd (γ 1 0) N :=
   (rfl)
 
-/-- The residue in the label of `γ` is `(c / g) / d`, for `(c, d)` the bottom row of `γ` and
-`g = gcd(c, N)`: its product with `d` is `c / g`. -/
+/-- The residue in the label of {lean}`γ` is $`(c / g) / d`, for $`(c, d)` the bottom row of
+{lean}`γ` and $`g = \gcd(c, N)`: its product with $`d` is $`c / g`. -/
 theorem coe_gamma0CuspLabel_snd_mul (γ : SL(2, ℤ)) :
     ((gamma0CuspLabel N γ).2 : ZMod (Nat.gcd (gamma0CuspLabel N γ).1
       (N / (gamma0CuspLabel N γ).1))) * (γ 1 1 : ℤ) = (γ 1 0 / Int.gcd (γ 1 0) N : ℤ) := by
@@ -134,8 +147,8 @@ theorem coe_gamma0CuspLabel_snd_mul (γ : SL(2, ℤ)) :
   rw [← ZMod.coe_unitOfIsCoprime (γ 1 1) hd, ← Units.val_mul, div_mul_cancel,
     ZMod.coe_unitOfIsCoprime]
 
-/-- Two matrices have the same label exactly when their bottom rows `(c, d)` and `(c', d')`
-satisfy `N ∣ c d' - c' d + j c c'` for some integer `j`. -/
+/-- Two matrices have the same label exactly when their bottom rows $`(c, d)` and $`(c', d')`
+satisfy $`N \mid c d' - c' d + j c c'` for some integer $`j`. -/
 theorem gamma0CuspLabel_eq_iff_exists_dvd (γ γ' : SL(2, ℤ)) :
     gamma0CuspLabel N γ = gamma0CuspLabel N γ' ↔
       ∃ j : ℤ, (N : ℤ) ∣ γ 1 0 * γ' 1 1 - γ' 1 0 * γ 1 1 + j * γ 1 0 * γ' 1 0 := by
@@ -186,8 +199,8 @@ theorem gamma0CuspLabel_eq_iff_gcd_eq_of_squarefree (hN : Squarefree N) (γ γ' 
     apply Sigma.fst_injective
     exact Subtype.ext (by simpa only [coe_gamma0CuspLabel_fst] using h)
 
-/-- Every divisor `g` of `N` and every unit modulo `gcd(g, N / g)` is a label: that of a matrix
-with bottom row `(g, d)`. -/
+/-- Every divisor $`g` of {lean}`N` and every unit modulo $`\gcd(g, N / g)` is a label: that of a
+matrix with bottom row $`(g, d)`. -/
 theorem gamma0CuspLabel_surjective : Function.Surjective (gamma0CuspLabel N) := by
   rintro ⟨⟨g, hg⟩, x⟩
   have hgN : g ∣ N := Nat.dvd_of_mem_divisors hg
@@ -215,16 +228,16 @@ theorem gamma0CuspLabel_surjective : Function.Surjective (gamma0CuspLabel N) := 
   rw [hd, Int.cast_natCast, ZMod.natCast_val, ← ZMod.unitsMap_val (Nat.gcd_dvd_left _ _), hy,
     Units.mul_inv]
 
-/-- Two matrices have the same label exactly when they represent the same cusp of `Γ₀(N)`. -/
+/-- Two matrices have the same label exactly when they represent the same cusp of $`\Gamma_0(N)`. -/
 theorem gamma0CuspLabel_eq_iff (γ γ' : SL(2, ℤ)) :
     gamma0CuspLabel N γ = gamma0CuspLabel N γ' ↔
       (Gamma0 N).cuspOrbitOfSL2Z γ = (Gamma0 N).cuspOrbitOfSL2Z γ' := by
   rw [gamma0CuspLabel_eq_iff_exists_dvd, cuspOrbitOfSL2Z_Gamma0_eq_iff]
 
 variable (N) in
-/-- **The cusps of `Γ₀(N)`** are in bijection with the pairs `(g, x)` of a divisor `g` of `N`
-and a unit `x` modulo `gcd(g, N / g)`. The cusp `γ • ∞` corresponds to the label of `γ`
-(`gamma0CuspOrbitEquiv_cuspOrbitOfSL2Z`). -/
+/-- *The cusps of $`\Gamma_0(N)`* are in bijection with the pairs $`(g, x)` of a divisor $`g` of
+{lean}`N` and a unit $`x` modulo $`\gcd(g, N / g)`. The cusp $`\gamma \cdot \infty` corresponds to
+the label of $`\gamma` ({forward}`gamma0CuspOrbitEquiv_cuspOrbitOfSL2Z`). -/
 noncomputable def gamma0CuspOrbitEquiv :
     ((Gamma0 N).map sl2zToPSL2R).CuspOrbit ≃ Σ g : N.divisors, (ZMod (Nat.gcd g (N / g)))ˣ :=
   Equiv.ofBijective
@@ -237,21 +250,21 @@ noncomputable def gamma0CuspOrbitEquiv :
       exact ⟨(Gamma0 N).cuspOrbitOfSL2Z γ,
         (gamma0CuspLabel_eq_iff _ _).mpr (Function.surjInv_eq _ _)⟩⟩
 
-/-- The cusp `γ • ∞` of `Γ₀(N)` corresponds to the label of `γ`. -/
+/-- The cusp $`\gamma \cdot \infty` of $`\Gamma_0(N)` corresponds to the label of {lean}`γ`. -/
 @[simp]
 theorem gamma0CuspOrbitEquiv_cuspOrbitOfSL2Z (γ : SL(2, ℤ)) :
     gamma0CuspOrbitEquiv N ((Gamma0 N).cuspOrbitOfSL2Z γ) = gamma0CuspLabel N γ :=
   (gamma0CuspLabel_eq_iff _ _).mpr (Function.surjInv_eq _ _)
 
-/-- The cusp with the label of `γ` is `γ • ∞`. -/
+/-- The cusp with the label of {lean}`γ` is $`\gamma \cdot \infty`. -/
 @[simp]
 theorem gamma0CuspOrbitEquiv_symm_gamma0CuspLabel (γ : SL(2, ℤ)) :
     (gamma0CuspOrbitEquiv N).symm (gamma0CuspLabel N γ) = (Gamma0 N).cuspOrbitOfSL2Z γ :=
   (Equiv.symm_apply_eq _).mpr (gamma0CuspOrbitEquiv_cuspOrbitOfSL2Z γ).symm
 
 variable (N) in
-/-- **The cusp count `ε∞` of `Γ₀(N)`**: the number of cusps of `Γ₀(N)` is
-`∑_{g ∣ N} φ(gcd(g, N / g))`. -/
+/-- *The cusp count $`\varepsilon_\infty` of $`\Gamma_0(N)`*: the number of cusps of $`\Gamma_0(N)`
+is $`\sum_{g \mid N} \varphi(\gcd(g, N / g))`. -/
 theorem card_cuspOrbit_Gamma0 :
     Nat.card ((Gamma0 N).map sl2zToPSL2R).CuspOrbit =
       ∑ g ∈ N.divisors, Nat.totient (Nat.gcd g (N / g)) := by
@@ -261,7 +274,7 @@ theorem card_cuspOrbit_Gamma0 :
     ⟨Nat.gcd_ne_zero_left (Nat.ne_of_gt (Nat.pos_of_mem_divisors g.property))⟩
   rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
 
-/-- `Γ₀(p)` has two cusps for a prime `p`. -/
+/-- $`\Gamma_0(p)` has two cusps for a prime {lean}`p`. -/
 theorem card_cuspOrbit_Gamma0_of_prime {p : ℕ} [Fact p.Prime] :
     Nat.card ((Gamma0 p).map sl2zToPSL2R).CuspOrbit = 2 := by
   have hp := (Fact.out : p.Prime)
@@ -272,8 +285,9 @@ end TauCeti
 
 namespace CongruenceSubgroup
 
-/-- The closed form `∑_{g ∣ N} φ(gcd(g, N / g))` of the number `ε∞` of cusps of `Γ₀(N)`, as a
-rational number (`CongruenceSubgroup.gamma0Cusps_eq_card`). -/
+/-- The closed form $`\sum_{g \mid N} \varphi(\gcd(g, N / g))` of the number $`\varepsilon_\infty`
+of cusps of $`\Gamma_0(N)`, as a rational number
+({forward}`CongruenceSubgroup.gamma0Cusps_eq_card`). -/
 def gamma0Cusps (N : ℕ) : ℚ :=
   ∑ g ∈ N.divisors, ((g.gcd (N / g)).totient : ℚ)
 
@@ -281,8 +295,8 @@ theorem gamma0Cusps_def (N : ℕ) :
     gamma0Cusps N = ∑ g ∈ N.divisors, ((g.gcd (N / g)).totient : ℚ) :=
   (rfl)
 
-/-- For `N ≠ 0`, `gamma0Cusps N` is the number `ε∞` of cusps of `Γ₀(N)`: the cusp orbits of its
-image in `PSL(2, ℝ)`. -/
+/-- For $`N \ne 0`, {lean}`gamma0Cusps N` is the number $`\varepsilon_\infty` of cusps of
+$`\Gamma_0(N)`: the cusp orbits of its image in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem gamma0Cusps_eq_card (N : ℕ) [NeZero N] :
     gamma0Cusps N = Nat.card ((Gamma0 N).map sl2zToPSL2R).CuspOrbit := by
   simp [gamma0Cusps_def, TauCeti.card_cuspOrbit_Gamma0]

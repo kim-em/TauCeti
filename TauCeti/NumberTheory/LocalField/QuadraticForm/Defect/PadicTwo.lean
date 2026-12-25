@@ -12,56 +12,69 @@ public import TauCeti.NumberTheory.Padics.SerreSigns
 import TauCeti.NumberTheory.LocalField.Padic
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic defect over `ℚ₂`
+# The quadratic defect over $`\mathbb{Q}_2`
 
-Over `ℚ₂` the normalized valuation of `2` is `1`, so O'Meara's list of the defects of units
-(`TauCeti.quadraticDefect_eq_maximalIdeal_zpow_or_odd`) has the three entries `0`, `4 ℤ₂` and
-`2 ℤ₂`. For a unit `u` of `ℤ₂`, which entry is `𝔡(u)` is read off `u mod 8`, through Serre's sign
-functions `ε(u) = (u − 1)/2` and `ω(u) = (u² − 1)/8` modulo `2`:
+Over $`\mathbb{Q}_2` the normalized valuation of $`2` is $`1`, so O'Meara's list of the defects of
+units ({name}`TauCeti.quadraticDefect_eq_maximalIdeal_zpow_or_odd`) has the three entries $`0`,
+$`4 \mathbb{Z}_2` and $`2 \mathbb{Z}_2`. For a unit $`u` of $`\mathbb{Z}_2`, which entry is
+$`\mathfrak{d}(u)` is read off $`u \bmod 8`, through Serre's sign functions
+$`\varepsilon(u) = (u - 1)/2` and $`\omega(u) = (u^2 - 1)/8` modulo $`2`:
 
-* `𝔡(u) = 0` if `u ≡ 1 mod 8`, that is `ε(u) = ω(u) = 0`;
-* `𝔡(u) = 4 ℤ₂` if `u ≡ 5 mod 8`, that is `ε(u) = 0` and `ω(u) = 1`;
-* `𝔡(u) = 2 ℤ₂` if `u ≡ 3 mod 4`, that is `ε(u) = 1`.
+* $`\mathfrak{d}(u) = 0` if $`u \equiv 1 \pmod 8`, that is $`\varepsilon(u) = \omega(u) = 0`;
+* $`\mathfrak{d}(u) = 4 \mathbb{Z}_2` if $`u \equiv 5 \pmod 8`, that is $`\varepsilon(u) = 0` and
+  $`\omega(u) = 1`;
+* $`\mathfrak{d}(u) = 2 \mathbb{Z}_2` if $`u \equiv 3 \pmod 4`, that is $`\varepsilon(u) = 1`.
 
-Thus `𝔡(1) = 0`, as for every square, while `5` attains the maximal finite defect `4 ℤ₂` and `-1`
-the odd defect `2 ℤ₂`. The value `𝔡(-5) = 2 ℤ₂` shows that the defect is not multiplicative:
-`𝔡(-1) 𝔡(5) = 8 ℤ₂ ≠ 𝔡(-5)`.
+Thus $`\mathfrak{d}(1) = 0`, as for every square, while $`5` attains the maximal finite defect
+$`4 \mathbb{Z}_2` and $`-1` the odd defect $`2 \mathbb{Z}_2`. The value
+$`\mathfrak{d}(-5) = 2 \mathbb{Z}_2` shows that the defect is not multiplicative:
+$`\mathfrak{d}(-1) \mathfrak{d}(5) = 8 \mathbb{Z}_2 \ne \mathfrak{d}(-5)`.
 
-More generally, write `a ∈ ℚ₂ˣ` as `a = 2 ^ α u` with `u` a unit of `ℤ₂`. The defect exponent
-`δ(a) = sup_ξ v(a - ξ²)` is
+More generally, write $`a \in \mathbb{Q}_2^x` as $`a = 2^{\alpha} u` with $`u` a unit of
+$`\mathbb{Z}_2`. The defect exponent $`\delta(a) = \sup_{\xi} v(a - \xi^2)` is
 
-* `α` when `α` is odd;
-* `α + 1` when `α` is even and `u ≡ 3 mod 4`, that is `ε(u) = 1`;
-* `α + 2` when `α` is even and `u ≡ 5 mod 8`;
-* `⊤` when `α` is even and `u ≡ 1 mod 8`, that is when `a` is a square.
+* $`\alpha` when $`\alpha` is odd;
+* $`\alpha + 1` when $`\alpha` is even and $`u \equiv 3 \pmod 4`, that is $`\varepsilon(u) = 1`;
+* $`\alpha + 2` when $`\alpha` is even and $`u \equiv 5 \pmod 8`;
+* {lean}`(⊤ : WithTop ℤ)` when $`\alpha` is even and $`u \equiv 1 \pmod 8`, that is when $`a` is a
+  square.
 
-On the eight representatives `1, -1, 5, -5, 2, -2, 10, -10` of the square classes of `ℚ₂`
-(`TauCeti.padicTwoSquareClassRep`) the defects are `0, 2, 4, 2, 2, 2, 2, 2` times `ℤ₂`.
+On the eight representatives $`1, -1, 5, -5, 2, -2, 10, -10` of the square classes of
+$`\mathbb{Q}_2` ({name}`TauCeti.padicTwoSquareClassRep`) the defects are $`0, 2, 4, 2, 2, 2, 2, 2`
+times $`\mathbb{Z}_2`.
 
 ## Main results
 
-* `TauCeti.quadraticDefect_eq_zero_iff_padicTwo`: `𝔡(u) = 0` if and only if `ε(u) = ω(u) = 0`.
-* `TauCeti.defectExponent_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo`,
-  `TauCeti.quadraticDefect_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo`: if `ε(u) = 0`
-  and `ω(u) = 1`, then `δ(u) = 2` and `𝔡(u) = 4 ℤ₂`.
-* `TauCeti.defectExponent_of_serreEps_eq_one_padicTwo`,
-  `TauCeti.quadraticDefect_of_serreEps_eq_one_padicTwo`: if `ε(u) = 1`, then `δ(u) = 1` and
-  `𝔡(u) = 2 ℤ₂`.
-* `TauCeti.defectExponent_padicTwo`: the defect exponent of `2 ^ α u` over `ℚ₂`.
-* `TauCeti.quadraticDefect_five_padicTwo`, `TauCeti.quadraticDefect_neg_one_padicTwo`,
-  `TauCeti.quadraticDefect_neg_five_padicTwo`: `𝔡(5) = 4 ℤ₂`, `𝔡(-1) = 2 ℤ₂` and
-  `𝔡(-5) = 2 ℤ₂`.
-* `TauCeti.defectExponent_padicTwoSquareClassRep` and
-  `TauCeti.quadraticDefect_padicTwoSquareClassRep`: the defect exponents and the defects of the
-  eight square-class representatives.
-* `TauCeti.quadraticDefect_neg_one_mul_five_ne_mul_padicTwo`: `𝔡(-1 · 5) ≠ 𝔡(-1) 𝔡(5)`.
+* {forward}`TauCeti.quadraticDefect_eq_zero_iff_padicTwo`: $`\mathfrak{d}(u) = 0` if and only if
+  $`\varepsilon(u) = \omega(u) = 0`.
+* {forward}`TauCeti.defectExponent_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo`,
+  {forward}`TauCeti.quadraticDefect_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo`: if
+  $`\varepsilon(u) = 0` and $`\omega(u) = 1`, then $`\delta(u) = 2` and
+  $`\mathfrak{d}(u) = 4 \mathbb{Z}_2`.
+* {forward}`TauCeti.defectExponent_of_serreEps_eq_one_padicTwo`,
+  {forward}`TauCeti.quadraticDefect_of_serreEps_eq_one_padicTwo`: if $`\varepsilon(u) = 1`, then
+  $`\delta(u) = 1` and $`\mathfrak{d}(u) = 2 \mathbb{Z}_2`.
+* {forward}`TauCeti.defectExponent_padicTwo`: the defect exponent of $`2^{\alpha} u` over
+  $`\mathbb{Q}_2`.
+* {forward}`TauCeti.quadraticDefect_five_padicTwo`,
+  {forward}`TauCeti.quadraticDefect_neg_one_padicTwo`,
+  {forward}`TauCeti.quadraticDefect_neg_five_padicTwo`: $`\mathfrak{d}(5) = 4 \mathbb{Z}_2`,
+  $`\mathfrak{d}(-1) = 2 \mathbb{Z}_2` and $`\mathfrak{d}(-5) = 2 \mathbb{Z}_2`.
+* {forward}`TauCeti.defectExponent_padicTwoSquareClassRep` and
+  {forward}`TauCeti.quadraticDefect_padicTwoSquareClassRep`: the defect exponents and the defects of
+  the eight square-class representatives.
+* {forward}`TauCeti.quadraticDefect_neg_one_mul_five_ne_mul_padicTwo`:
+  $`\mathfrak{d}(-1 \cdot 5) \ne \mathfrak{d}(-1) \mathfrak{d}(5)`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, 63:2 and 63:3.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3.3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, 63:2 and 63:3.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3.3.
 -/
 
 public section
@@ -72,7 +85,7 @@ open ValuativeRel IsNonarchimedeanLocalField
 
 namespace TauCeti
 
-/-- `5` as a unit of `ℤ₂`. -/
+/-- $`5` as a unit of $`\mathbb{Z}_2`. -/
 private def padicIntUnitFive : ℤ_[2]ˣ := isUnit_five_padicInt.unit
 
 private theorem val_padicIntUnitFive : ((padicIntUnitFive : ℤ_[2]ˣ) : ℤ_[2]) = 5 :=
@@ -83,13 +96,13 @@ private theorem coe_padicIntUnitFive :
   rw [val_padicIntUnitFive]
   norm_cast
 
-/-- `ε(-5) = 1`, since `-5 ≡ 3 mod 4`. -/
+/-- $`\varepsilon(-5) = 1`, since $`-5 \equiv 3 \pmod 4`. -/
 private theorem serreEps_neg_padicIntUnitFive : serreEps (-padicIntUnitFive) = 1 := by
   rw [neg_eq_neg_one_mul, serreEps_mul, serreEps_neg_one,
     serreEps_eq_zero_of_coe_eq_five val_padicIntUnitFive, add_zero]
 
-/-- `δ(5) = 2` over `ℚ₂`: the approximation `5 − 1² = 4` attains the upper bound `2 v(2)` of
-the defect exponent of a nonsquare unit. -/
+/-- $`\delta(5) = 2` over $`\mathbb{Q}_2`: the approximation $`5 - 1^2 = 4` attains the upper bound
+$`2 v(2)` of the defect exponent of a nonsquare unit. -/
 private theorem defectExponent_five :
     defectExponent (Units.mk0 (5 : ℚ_[2]) (by norm_num)) = 2 := by
   have hsq : ¬IsSquare (Units.mk0 (5 : ℚ_[2]) (by norm_num)) :=
@@ -103,8 +116,8 @@ private theorem defectExponent_five :
       (Units.mk0 (((2 : ℕ) : ℚ_[2]) ^ 2) (by simp)) (by norm_num)
     rwa [_root_.Padic.toAdd_normalizedValuation_mk0_natCast_pow] at h
 
-/-- **The units of maximal defect over `ℚ₂`.** If `u ∈ ℤ₂ˣ` is `5 mod 8`, that is `ε(u) = 0`
-and `ω(u) = 1`, then its defect exponent is `2 = 2 v(2)`. -/
+/-- *The units of maximal defect over $`\mathbb{Q}_2`.* If $`u \in \mathbb{Z}_2^x` is $`5 \bmod 8`,
+that is $`\varepsilon(u) = 0` and $`\omega(u) = 1`, then its defect exponent is $`2 = 2 v(2)`. -/
 theorem defectExponent_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = u) (hε : serreEps u = 0) (hω : serreOmega u = 1) :
     defectExponent a = 2 := by
@@ -123,8 +136,8 @@ theorem defectExponent_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo {a : �
     _root_.Padic.toAdd_normalizedValuation_eq_zero_of_coe_eq hw']
   norm_num
 
-/-- **The units of odd defect over `ℚ₂`.** If `u ∈ ℤ₂ˣ` is `3 mod 4`, that is `ε(u) = 1`, then
-its defect exponent is `1`. -/
+/-- *The units of odd defect over $`\mathbb{Q}_2`.* If $`u \in \mathbb{Z}_2^x` is $`3 \bmod 4`, that
+is $`\varepsilon(u) = 1`, then its defect exponent is $`1`. -/
 theorem defectExponent_of_serreEps_eq_one_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = u) (hε : serreEps u = 1) :
     defectExponent a = 1 := by
@@ -150,8 +163,9 @@ theorem defectExponent_of_serreEps_eq_one_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]�
     obtain rfl : k = 0 := by omega
     exact h
 
-/-- The defect exponent of a unit `u` of `ℤ₂`, read in `ℚ₂`: it is `1` when `u ≡ 3 mod 4`, `2`
-when `u ≡ 5 mod 8`, and `⊤` when `u ≡ 1 mod 8`. -/
+/-- The defect exponent of a unit {lean}`u` of $`\mathbb{Z}_2`, read in $`\mathbb{Q}_2`: it is $`1`
+when $`u \equiv 3 \pmod 4`, $`2` when $`u \equiv 5 \pmod 8`, and {lean}`(⊤ : WithTop ℤ)` when
+$`u \equiv 1 \pmod 8`. -/
 private theorem defectExponent_padicTwo_of_coe_eq {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = u) :
     defectExponent a = if serreEps u = 1 then 1 else if serreOmega u = 1 then 2 else ⊤ := by
@@ -166,10 +180,11 @@ private theorem defectExponent_padicTwo_of_coe_eq {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ
   · simp only [he, ↓reduceIte]
     exact defectExponent_of_serreEps_eq_one_padicTwo ha he
 
-/-- **The defect exponent over `ℚ₂`.** For `a = 2 ^ α u` with `u` a unit of `ℤ₂`, the defect
-exponent `δ(a)` is `α` when `α` is odd. When `α` is even it is `α + 1` if `u ≡ 3 mod 4`, that is
-`ε(u) = 1`, it is `α + 2` if `u ≡ 5 mod 8`, and it is `⊤`, so that `a` is a square, if
-`u ≡ 1 mod 8`. -/
+/-- *The defect exponent over $`\mathbb{Q}_2`.* For $`a = 2^{\alpha} u` with {lean}`u` a unit of
+$`\mathbb{Z}_2`, the defect exponent $`\delta(a)` is {lean}`α` when {lean}`α` is odd. When {lean}`α`
+is even it is $`\alpha + 1` if $`u \equiv 3 \pmod 4`, that is $`\varepsilon(u) = 1`, it is
+$`\alpha + 2` if $`u \equiv 5 \pmod 8`, and it is {lean}`(⊤ : WithTop ℤ)`, so that {lean}`a` is a
+square, if $`u \equiv 1 \pmod 8`. -/
 theorem defectExponent_padicTwo {a : ℚ_[2]ˣ} {α : ℤ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = 2 ^ α * u) :
     defectExponent a = if Odd α then (α : WithTop ℤ) else
@@ -203,9 +218,9 @@ theorem defectExponent_padicTwo {a : ℚ_[2]ˣ} {α : ℤ} {u : ℤ_[2]ˣ}
     ring
   · exact WithTop.top_add _
 
-/-- **The defect exponents of the square classes of `ℚ₂`.** On the representatives
-`1, -1, 5, -5, 2, -2, 10, -10` of `TauCeti.padicTwoSquareClassRep`, the defect exponent takes the
-values `⊤, 1, 2, 1, 1, 1, 1, 1`. -/
+/-- *The defect exponents of the square classes of $`\mathbb{Q}_2`.* On the representatives
+$`1, -1, 5, -5, 2, -2, 10, -10` of {name}`TauCeti.padicTwoSquareClassRep`, the defect exponent takes
+the values $`\top, 1, 2, 1, 1, 1, 1, 1`. -/
 @[simp]
 theorem defectExponent_padicTwoSquareClassRep (i : Fin 8) :
     defectExponent (padicTwoSquareClassRep i) = ![⊤, 1, 2, 1, 1, 1, 1, 1] i := by
@@ -229,10 +244,11 @@ theorem defectExponent_padicTwoSquareClassRep (i : Fin 8) :
   · exact hodd (m := 5) (by decide) (by simp; norm_num)
   · exact hodd (m := -5) (by decide) (by simp; norm_num)
 
-/-- **The quadratic defects of the square classes of `ℚ₂`.** On the representatives
-`1, -1, 5, -5, 2, -2, 10, -10` of `TauCeti.padicTwoSquareClassRep`, the quadratic defect is
-`0, 2 ℤ₂, 4 ℤ₂, 2 ℤ₂, 2 ℤ₂, 2 ℤ₂, 2 ℤ₂, 2 ℤ₂`. In particular the units `1`, `5` and `-1`
-attain the three defects `0`, `4 ℤ₂` and `2 ℤ₂` of units of `ℤ₂`. -/
+/-- *The quadratic defects of the square classes of $`\mathbb{Q}_2`.* On the representatives
+$`1, -1, 5, -5, 2, -2, 10, -10` of {name}`TauCeti.padicTwoSquareClassRep`, the quadratic defect is
+$`0, 2 \mathbb{Z}_2, 4 \mathbb{Z}_2, 2 \mathbb{Z}_2, 2 \mathbb{Z}_2, 2 \mathbb{Z}_2, 2 \mathbb{Z}_2, 2 \mathbb{Z}_2`.
+In particular the units $`1`, $`5` and $`-1` attain the three defects $`0`, $`4 \mathbb{Z}_2` and
+$`2 \mathbb{Z}_2` of units of $`\mathbb{Z}_2`. -/
 @[simp]
 theorem quadraticDefect_padicTwoSquareClassRep (i : Fin 8) :
     quadraticDefect (padicTwoSquareClassRep i) =
@@ -250,15 +266,17 @@ theorem quadraticDefect_padicTwoSquareClassRep (i : Fin 8) :
     rw [quadraticDefect_eq_spanSingleton_of_defectExponent_eq (c := c 1) (by simp [hc])]
     norm_num [c]
 
-/-- **The square units of `ℤ₂` have defect zero.** A unit `u` of `ℤ₂` has quadratic defect `0`
-in `ℚ₂` if and only if `u ≡ 1 mod 8`, that is `ε(u) = ω(u) = 0`. -/
+/-- *The square units of $`\mathbb{Z}_2` have defect zero.* A unit {lean}`u` of $`\mathbb{Z}_2` has
+quadratic defect $`0` in $`\mathbb{Q}_2` if and only if $`u \equiv 1 \pmod 8`, that is
+$`\varepsilon(u) = \omega(u) = 0`. -/
 theorem quadraticDefect_eq_zero_iff_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = u) :
     quadraticDefect a = 0 ↔ serreEps u = 0 ∧ serreOmega u = 0 := by
   rw [quadraticDefect_eq_zero_iff, isSquare_iff_serreEps_eq_zero_and_serreOmega_eq_zero ha]
 
-/-- **The units of maximal defect over `ℚ₂`, as ideals.** If `u ∈ ℤ₂ˣ` is `5 mod 8`, that is
-`ε(u) = 0` and `ω(u) = 1`, then `𝔡(u) = 4 ℤ₂`. -/
+/-- *The units of maximal defect over $`\mathbb{Q}_2`, as ideals.* If $`u \in \mathbb{Z}_2^x` is
+$`5 \bmod 8`, that is $`\varepsilon(u) = 0` and $`\omega(u) = 1`, then
+$`\mathfrak{d}(u) = 4 \mathbb{Z}_2`. -/
 theorem quadraticDefect_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo {a : ℚ_[2]ˣ}
     {u : ℤ_[2]ˣ} (ha : (a : ℚ_[2]) = u) (hε : serreEps u = 0) (hω : serreOmega u = 1) :
     quadraticDefect a = FractionalIdeal.spanSingleton _ 4 := by
@@ -267,8 +285,8 @@ theorem quadraticDefect_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo {a : �
     show (4 : ℚ_[2]) = ((2 : ℕ) : ℚ_[2]) ^ 2 by norm_num,
     Padic.spanSingleton_natCast_pow_eq_maximalIdeal_zpow]
 
-/-- **The units of odd defect over `ℚ₂`, as ideals.** If `u ∈ ℤ₂ˣ` is `3 mod 4`, that is
-`ε(u) = 1`, then `𝔡(u) = 2 ℤ₂`. -/
+/-- *The units of odd defect over $`\mathbb{Q}_2`, as ideals.* If $`u \in \mathbb{Z}_2^x` is
+$`3 \bmod 4`, that is $`\varepsilon(u) = 1`, then $`\mathfrak{d}(u) = 2 \mathbb{Z}_2`. -/
 theorem quadraticDefect_of_serreEps_eq_one_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = u) (hε : serreEps u = 1) :
     quadraticDefect a = FractionalIdeal.spanSingleton _ 2 := by
@@ -276,7 +294,7 @@ theorem quadraticDefect_of_serreEps_eq_one_padicTwo {a : ℚ_[2]ˣ} {u : ℤ_[2]
     show (2 : ℚ_[2]) = ((2 : ℕ) : ℚ_[2]) ^ 1 by norm_num,
     Padic.spanSingleton_natCast_pow_eq_maximalIdeal_zpow, Nat.cast_one]
 
-/-- `𝔡(5) = 4 ℤ₂` over `ℚ₂`. -/
+/-- $`\mathfrak{d}(5) = 4 \mathbb{Z}_2` over $`\mathbb{Q}_2`. -/
 theorem quadraticDefect_five_padicTwo :
     quadraticDefect (Units.mk0 (5 : ℚ_[2]) (by norm_num)) = FractionalIdeal.spanSingleton _ 4 :=
   quadraticDefect_of_serreEps_eq_zero_of_serreOmega_eq_one_padicTwo (u := padicIntUnitFive)
@@ -284,19 +302,20 @@ theorem quadraticDefect_five_padicTwo :
     (serreEps_eq_zero_of_coe_eq_five val_padicIntUnitFive)
     (serreOmega_eq_one_of_coe_eq_five val_padicIntUnitFive)
 
-/-- `𝔡(-1) = 2 ℤ₂` over `ℚ₂`. -/
+/-- $`\mathfrak{d}(-1) = 2 \mathbb{Z}_2` over $`\mathbb{Q}_2`. -/
 theorem quadraticDefect_neg_one_padicTwo :
     quadraticDefect (-1 : ℚ_[2]ˣ) = FractionalIdeal.spanSingleton _ 2 :=
   quadraticDefect_of_serreEps_eq_one_padicTwo (u := -1) (by simp) serreEps_neg_one
 
-/-- `𝔡(-5) = 2 ℤ₂` over `ℚ₂`, since `-5 ≡ 3 mod 4`. -/
+/-- $`\mathfrak{d}(-5) = 2 \mathbb{Z}_2` over $`\mathbb{Q}_2`, since $`-5 \equiv 3 \pmod 4`. -/
 theorem quadraticDefect_neg_five_padicTwo :
     quadraticDefect (-Units.mk0 (5 : ℚ_[2]) (by norm_num)) = FractionalIdeal.spanSingleton _ 2 :=
   quadraticDefect_of_serreEps_eq_one_padicTwo (u := -padicIntUnitFive)
     (by simp [coe_padicIntUnitFive]) serreEps_neg_padicIntUnitFive
 
-/-- **The quadratic defect is not multiplicative.** Over `ℚ₂`, `𝔡(-1) = 2 ℤ₂` and `𝔡(5) = 4 ℤ₂`,
-but `𝔡(-1 · 5) = 𝔡(-5) = 2 ℤ₂` is not `8 ℤ₂`. -/
+/-- *The quadratic defect is not multiplicative.* Over $`\mathbb{Q}_2`,
+$`\mathfrak{d}(-1) = 2 \mathbb{Z}_2` and $`\mathfrak{d}(5) = 4 \mathbb{Z}_2`, but
+$`\mathfrak{d}(-1 \cdot 5) = \mathfrak{d}(-5) = 2 \mathbb{Z}_2` is not $`8 \mathbb{Z}_2`. -/
 theorem quadraticDefect_neg_one_mul_five_ne_mul_padicTwo :
     quadraticDefect (-1 * Units.mk0 (5 : ℚ_[2]) (by norm_num)) ≠
       quadraticDefect (-1) * quadraticDefect (Units.mk0 (5 : ℚ_[2]) (by norm_num)) := by

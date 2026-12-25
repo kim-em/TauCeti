@@ -5,6 +5,8 @@ Authors: Jin-Cheng Guu
 -/
 module
 public import TauCeti.Analysis.Complex.Basic
+
+set_option doc.verso true
 /-!
 # Certificates for integer-indexed complex coefficient families
 
@@ -115,9 +117,10 @@ variable (s : ComplexCoefficientSignCertificate c) (h : ∀ i n, d i n = c i n)
       s.error i n hn := by rfl
 end ComplexCoefficientSignCertificate
 
-/-- Natural-valued coefficients are certified by zeros below `lower`, natural witnesses
-on the inclusive prefix, and integer-valued tails with dominating main terms.
-Main and error data are defined only on the tail where their laws use them. -/
+/-- Natural-valued coefficients are certified by zeros below
+{name (full := TauCeti.ComplexCoefficientSignCertificate.lower)}`lower`, natural witnesses on the
+inclusive prefix, and integer-valued tails with dominating main terms. Main and error data are
+defined only on the tail where their laws use them. -/
 structure ComplexCoefficientTailCertificate {ι : Type*} (c : ι → ℤ → ℂ)
     extends ComplexCoefficientSignCertificate c where
   /-- Exact natural witnesses at every index of the inclusive finite prefix. -/
@@ -156,7 +159,7 @@ def ComplexCoefficientTailCertificate.ofGroupedRemainders {ι κ : Type*}
     exact (norm_sum_le (groups i n) (remainder i n)).trans (Finset.sum_le_sum (hbound i n hn))
   tail_error_le_main := hdominance
 
-/-- Every coefficient of `c` is the cast of an integer. -/
+/-- Every coefficient of {lean}`c` is the cast of an integer. -/
 theorem ComplexCoefficientTailCertificate.forall_exists_intCast_eq {ι : Type*}
     {c : ι → ℤ → ℂ} (s : ComplexCoefficientTailCertificate c) :
     ∀ i n, ∃ z : ℤ, c i n = (z : ℂ) := by
@@ -167,7 +170,7 @@ theorem ComplexCoefficientTailCertificate.forall_exists_intCast_eq {ι : Type*}
   · obtain ⟨a, ha⟩ := s.prefix_exists_natCast i n (le_of_not_gt hl) hc
     exact ⟨(a : ℤ), by simpa using ha⟩
   exact s.tail_exists_intCast i n (lt_of_not_ge hc)
-/-- Every coefficient of `c` is the cast of a natural number. -/
+/-- Every coefficient of {lean}`c` is the cast of a natural number. -/
 theorem ComplexCoefficientTailCertificate.forall_exists_natCast_eq {ι : Type*}
     {c : ι → ℤ → ℂ} (s : ComplexCoefficientTailCertificate c) :
     ∀ i n, ∃ a : ℕ, c i n = (a : ℂ) := by
@@ -186,7 +189,7 @@ theorem ComplexCoefficientTailCertificate.forall_im_eq_zero {ι : Type*}
   intro i n
   obtain ⟨z, hz⟩ := s.forall_exists_intCast_eq i n
   simp [hz]
-/-- Pointwise equality of coefficient families transports a certificate from `c` to `d`,
+/-- Pointwise equality of coefficient families transports a certificate from {lean}`c` to {lean}`d`,
 keeping its data unchanged. -/
 def ComplexCoefficientTailCertificate.transport {ι : Type*} {c d : ι → ℤ → ℂ}
     (s : ComplexCoefficientTailCertificate c) (h : ∀ i n, d i n = c i n) :

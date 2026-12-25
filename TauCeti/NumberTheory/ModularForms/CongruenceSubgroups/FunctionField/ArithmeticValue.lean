@@ -10,23 +10,25 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionFiel
 import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
 import Mathlib.FieldTheory.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Algebraicity of finite modular-function values
 
-For every subfield `k ⊆ ℂ`, a meromorphic function of level `N` with Fourier coefficients in `k`
-takes algebraic values over `k` wherever it is finite and `j` takes an algebraic value over `k`.
-This follows from the finiteness of the arithmetic function field over `k(j)`, by primitive
-polynomial specialization, including at zeros of coefficient denominators.
+For every subfield $`k \subseteq \mathbb{C}`, a meromorphic function of level $`N` with Fourier
+coefficients in $`k` takes algebraic values over $`k` wherever it is finite and $`j` takes an
+algebraic value over $`k`. This follows from the finiteness of the arithmetic function field over
+$`k(j)`, by primitive polynomial specialization, including at zeros of coefficient denominators.
 
-In particular every finite value of a function of `F_N` is algebraic over `ℚ` at any point
-where `j` is algebraic over `ℚ`. The coefficient field here is cyclotomic and hence algebraic.
-This applies at every imaginary quadratic point, since its `j`-value is an algebraic integer.
-The Fricke division values are algebraic as complex numbers, including at
-the exceptional points where they vanish.
+In particular every finite value of a function of $`F_N` is algebraic over $`\mathbb{Q}` at any
+point where $`j` is algebraic over $`\mathbb{Q}`. The coefficient field here is cyclotomic and hence
+algebraic. This applies at every imaginary quadratic point, since its $`j`-value is an algebraic
+integer. The Fricke division values are algebraic as complex numbers, including at the exceptional
+points where they vanish.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §6.1.
 -/
 
@@ -40,8 +42,8 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- A modular function with Fourier coefficients in `k` has algebraic finite values over `k`
-at every point where `j` is algebraic over `k`. -/
+/-- A modular function with Fourier coefficients in {lean}`k` has algebraic finite values over
+{lean}`k` at every point where $`j` is algebraic over {lean}`k`. -/
 theorem isAlgebraic_of_mem_coeffSubfield_of_isAlgebraic_j
     {k : Subfield ℂ} {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient}
     (hF : F ∈ coeffSubfield (cuspDatumInftyGamma N) k) (τ : ℍ)
@@ -64,7 +66,8 @@ theorem isAlgebraic_of_mem_coeffSubfield_of_isAlgebraic_j
       Subgroup.compactifiedQuotientMap_ofQuotient]
   exact isAlgebraic_of_isPrimitive_aevalAeval_eq_zero hP hrelM hvalue hj hτ
 
-/-- Every finite value of `F ∈ F_N` is algebraic over `ℚ` wherever `j` is algebraic over `ℚ`. -/
+/-- Every finite value of $`F \in F_N` is algebraic over $`\mathbb{Q}` wherever $`j` is algebraic
+over $`\mathbb{Q}`. -/
 theorem isAlgebraic_of_mem_modularFunctionField_of_isAlgebraic_j
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient}
     (hF : F ∈ modularFunctionField N) (τ : ℍ) (hτ : IsAlgebraic ℚ (ModularForm.j τ))
@@ -92,7 +95,7 @@ theorem isAlgebraic_of_mem_modularFunctionField_of_quadratic
     ((ModularForm.isIntegral_j_of_quadratic ha hτ).tower_top (A := ℚ)).isAlgebraic hvalue
 
 /-- Fricke division values at every imaginary quadratic point are algebraic numbers. This also
-includes the zero residue and the exceptional `j`-values `0` and `1728`. -/
+includes the zero residue and the exceptional $`j`-values $`0` and $`1728`. -/
 theorem isAlgebraic_frickeFunction_of_quadratic (r : Fin 2 → ZMod N) {τ : ℍ}
     {a b c : ℤ} (ha : a ≠ 0) (hτ : (a : ℂ) * τ ^ 2 + b * τ + c = 0) :
     IsAlgebraic ℚ (frickeFunction r τ) :=

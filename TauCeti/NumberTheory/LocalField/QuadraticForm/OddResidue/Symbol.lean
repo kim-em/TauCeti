@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.OddValuation
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 import TauCeti.Algebra.Group.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # The Hilbert symbol of a unit and a uniformizer
 
@@ -24,8 +26,8 @@ classes.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1, Theorem 1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:11.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1, Theorem 1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:11.
 -/
 
 public section
@@ -110,7 +112,7 @@ theorem hilbertSymbol_unit_uniformizer_eq_quadraticChar (h2 : IsUnit (2 : 𝒪[K
   exact odd_one
 
 open Classical in
-/-- For a valuation-zero element of `Kˣ`, the unit–uniformizer symbol is positive exactly
+/-- For a valuation-zero element of $`K^x`, the unit–uniformizer symbol is positive exactly
 when that element is a square, in odd residue characteristic. -/
 theorem hilbertSymbol_eq_one_iff_isSquare_of_valuation_zero_of_isUniformizer
     (h2 : IsUnit (2 : 𝒪[K])) {u π : Kˣ}
@@ -206,7 +208,7 @@ theorem oddResidueSign_eq_hilbertSymbol (h2 : IsUnit (2 : 𝒪[K]))
     simp [oddResidueSign, hs]
 
 open Classical in
-/-- The uniformizer diagonal sign is `(-1)^((q-1)/2)`, where `q` is the residue cardinality. -/
+/-- The uniformizer diagonal sign is $`(-1)^{(q-1)/2}`, where $`q` is the residue cardinality. -/
 theorem oddResidueSign_neg_one (h2 : IsUnit (2 : 𝒪[K])) :
     oddResidueSign (-1 : 𝒪[K]ˣ) =
       (-1 : ℤˣ) ^ ((Fintype.card 𝓀[K] - 1) / 2) := by

@@ -8,15 +8,17 @@ module
 public import Mathlib.NumberTheory.DirichletCharacter.Bounds
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
+set_option doc.verso true
+
 /-!
 # Dirichlet characters on congruence subgroups
 
-A Dirichlet character modulo `N` with values in a normed field has norm `1` on the lower-right
-entry of any matrix in `Γ₀(N)`, since that entry is a unit modulo `N`. This makes the absolute
-value of a function automorphic with nebentypus invariant under `Γ₀(N)`.
+A Dirichlet character modulo $`N` with values in a normed field has norm $`1` on the lower-right
+entry of any matrix in $`\Gamma_0(N)`, since that entry is a unit modulo $`N`. This makes the
+absolute value of a function automorphic with nebentypus invariant under $`\Gamma_0(N)`.
 
-A quadratic Dirichlet character modulo `N` takes equal values on the two diagonal entries of
-any matrix in `Γ₀(N)`: their product is one modulo `N`, and a quadratic character is its own
+A quadratic Dirichlet character modulo $`N` takes equal values on the two diagonal entries of
+any matrix in $`\Gamma_0(N)`: their product is one modulo $`N`, and a quadratic character is its own
 inverse. This identifies the upper-left and lower-right character factors in theta slash laws.
 -/
 
@@ -26,8 +28,8 @@ open scoped MatrixGroups
 
 namespace DirichletCharacter
 
-/-- A Dirichlet character with values in a normed field has norm `1` on the lower-right entry of
-a matrix in `Γ₀(N)`, which is a unit modulo `N`. -/
+/-- A Dirichlet character with values in a normed field has norm $`1` on the lower-right entry of
+a matrix in $`\Gamma_0(N)`, which is a unit modulo {lean}`N`. -/
 theorem norm_apply_one_one_of_mem_Gamma0 {F : Type*} [NormedField F] {N : ℕ}
     (χ : DirichletCharacter F N) {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ‖χ ((γ 1 1 : ℤ) : ZMod N)‖ = 1 :=
@@ -38,7 +40,7 @@ end DirichletCharacter
 namespace MulChar.IsQuadratic
 
 /-- A quadratic Dirichlet character takes equal values on the diagonal entries of a matrix
-in `Γ₀(N)`. -/
+in $`\Gamma_0(N)`. -/
 theorem apply_one_one_eq_apply_zero_zero_of_mem_Gamma0 {R : Type*} [CommRing R]
     {N : ℕ} {χ : DirichletCharacter R N} (hχ : χ.IsQuadratic) {A : SL(2, ℤ)}
     (hA : A ∈ CongruenceSubgroup.Gamma0 N) : χ (A 1 1 : ℤ) = χ (A 0 0 : ℤ) := by

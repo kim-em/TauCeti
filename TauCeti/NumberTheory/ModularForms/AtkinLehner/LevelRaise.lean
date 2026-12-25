@@ -7,54 +7,58 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Normalized
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atkin–Lehner operators on level-raises
 
-Let `Q ∥ N` be an exact divisor and `W_Q` an Atkin–Lehner matrix of level `N` for `Q`. Writing
-`N = Q * R` with `Q` and `R` coprime, a level-raise `V_d` from a divisor level `M` splits into its
-`Q`-part and its `R`-part, and so does `M`. Concretely, suppose
+Let $`Q \parallel N` be an exact divisor and $`W_Q` an Atkin–Lehner matrix of level $`N` for $`Q`.
+Writing $`N = Q \cdot R` with $`Q` and $`R` coprime, a level-raise $`V_d` from a divisor level $`M`
+splits into its $`Q`-part and its $`R`-part, and so does $`M`. Concretely, suppose
 
-```text
+```
 Q = d₁ * e₁ * Q₁,    R = d₂ * e₂ * M',    M = Q₁ * M',    d = d₁ * d₂,
 ```
 
-and put `e = e₁ * d₂`. Then `W_Q` moves past `diag(d, 1)` at the cost of exchanging the `Q`-part
-`d₁` of `d` for the complementary factor `e₁`, while the `R`-part `d₂` passes through unchanged:
+and put $`e = e_1 \cdot d_2`. Then $`W_Q` moves past $`\operatorname{diag}(d, 1)` at the cost of
+exchanging the $`Q`-part $`d_1` of $`d` for the complementary factor $`e_1`, while the $`R`-part
+$`d_2` passes through unchanged:
 
-```text
+```
 diag(d, 1) · W_Q = d₁ · (W_{Q₁} · diag(e, 1)),
 ```
 
-where `W_{Q₁}` is an Atkin–Lehner matrix of the *lower* level `M` for the exact divisor
-`Q₁ ∥ M`. Since the scalar matrix `d₁ · I` slashes as multiplication by `d₁ ^ (k - 2)`, on a
-form `f` on `Γ₀(M)` this reads
+where $`W_{Q_1}` is an Atkin–Lehner matrix of the _lower_ level $`M` for the exact divisor
+$`Q_1 \parallel M`. Since the scalar matrix $`d_1 \cdot I` slashes as multiplication by
+$`d_1^{k - 2}`, on a form $`f` on $`\Gamma_0(M)` this reads
 
-```text
+```
 W_Q (V_d f) = d₁⁻¹ · e₁ ^ (k - 1) · V_e (W_{Q₁} f).
 ```
 
-At `Q = N` this is the Fricke identity of
-`TauCeti/NumberTheory/ModularForms/Fricke/OldSpace.lean`, and at `Q = 1` it is the statement
-that `V_d` commutes with the identity.
+At $`Q = N` this is the Fricke identity of
+{module -checked}`TauCeti.NumberTheory.ModularForms.Fricke.OldSpace`, and at $`Q = 1` it is the
+statement that $`V_d` commutes with the identity.
 
 ## Main results
 
-* `TauCeti.IsAtkinLehnerMatrix.exists_scaleGL_mul_atkinLehnerGL`: the matrix identity
-  `diag(d, 1) · W_Q = d₁ · (W_{Q₁} · diag(e, 1))`.
-* `TauCeti.IsAtkinLehnerMatrix.smul_slash_scaleGL_slash_atkinLehnerGL`: its consequence for
-  slashing a normalized level-raise of an arbitrary function by `W_Q`.
-* `TauCeti.Nat.IsExactDivisor.atkinLehnerOperator_levelRaise`,
-  `TauCeti.Nat.IsExactDivisor.atkinLehnerOperatorCusp_levelRaise`,
-  `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperator_levelRaise`,
-  `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_levelRaise`: the Atkin–Lehner
-  operator, raw and normalized, on modular and on cusp forms, intertwines `V_d` at level `N`
-  with `V_e` at level `M`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.exists_scaleGL_mul_atkinLehnerGL`: the matrix identity
+  $`\operatorname{diag}(d, 1) \cdot W_Q = d_1 \cdot (W_{Q_1} \cdot \operatorname{diag}(e, 1))`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.smul_slash_scaleGL_slash_atkinLehnerGL`: its consequence for
+  slashing a normalized level-raise of an arbitrary function by $`W_Q`.
+* {forward}`TauCeti.Nat.IsExactDivisor.atkinLehnerOperator_levelRaise`,
+  {forward}`TauCeti.Nat.IsExactDivisor.atkinLehnerOperatorCusp_levelRaise`,
+  {forward}`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperator_levelRaise`,
+  {forward}`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_levelRaise`: the
+  Atkin–Lehner operator, raw and normalized, on modular and on cusp forms, intertwines $`V_d` at
+  level $`N` with $`V_e` at level $`M`.
 
 ## References
 
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
-* Miyake, *Modular forms*, Section 4.6.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
+* Miyake, _Modular forms_, Section 4.6.
 -/
 
 public section
@@ -71,10 +75,12 @@ variable {N Q Q₁ M' d₁ e₁ d₂ e₂ : ℕ} {W : Matrix (Fin 2) (Fin 2) ℤ
 
 /-! ### Moving an Atkin–Lehner matrix past a level-raise -/
 
-/-- **An Atkin–Lehner matrix moves past `diag(d, 1)`.** Let `Q = d₁ * e₁ * Q₁` be a divisor of
-`N = Q * (d₂ * e₂ * M')`. For an Atkin–Lehner matrix `W` of level `N` for `Q` there is an
-Atkin–Lehner matrix `W'` of level `Q₁ * M'` for `Q₁` with
-`diag(d₁ * d₂, 1) · W = d₁ · (W' · diag(e₁ * d₂, 1))`. -/
+/-- *An Atkin–Lehner matrix moves past $`\operatorname{diag}(d, 1)`.* Let
+$`Q = d_1 \cdot e_1 \cdot Q_1` be a divisor of $`N = Q \cdot (d_2 \cdot e_2 \cdot M')`. For an
+Atkin–Lehner matrix {lean}`W` of level {lean}`N` for {lean}`Q` there is an Atkin–Lehner matrix $`W'`
+of level $`Q_1 \cdot M'` for {lean}`Q₁` with
+$`\operatorname{diag}(d_1 \cdot d_2, 1) \cdot W = d_1 \cdot (W' \cdot \operatorname{diag}(e_1 \cdot d_2, 1))`.
+-/
 theorem IsAtkinLehnerMatrix.exists_scaleGL_mul_atkinLehnerGL [NeZero d₁] [NeZero d₂]
     [NeZero e₁] (hQ : 0 < Q) (hQ₁ : 0 < Q₁) (h : IsAtkinLehnerMatrix N Q W)
     (hQd : Q = d₁ * e₁ * Q₁) (hN : N = Q * (d₂ * e₂ * M')) :
@@ -97,10 +103,13 @@ theorem IsAtkinLehnerMatrix.exists_scaleGL_mul_atkinLehnerGL [NeZero d₁] [NeZe
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.coe_scalar,
       Matrix.natCast_apply] <;> ring
 
-/-- **An Atkin–Lehner matrix moves past a level-raise**, on functions: under the matrix identity
-`diag(d₁ * d₂, 1) · W = d₁ · (W' · diag(e₁ * d₂, 1))` of `exists_scaleGL_mul_atkinLehnerGL`, the
-normalized level-raise `d ^ (1 - k) • (F ∣[k] diag(d, 1))` of any `F : ℍ → ℂ`, slashed by `W`,
-is `d₁⁻¹ · e₁ ^ (k - 1)` times the normalized level-raise of `F ∣[k] W'`. -/
+/-- *An Atkin–Lehner matrix moves past a level-raise*, on functions: under the matrix identity
+$`\operatorname{diag}(d_1 \cdot d_2, 1) \cdot W = d_1 \cdot (W' \cdot \operatorname{diag}(e_1 \cdot d_2, 1))`
+of
+{name (full := TauCeti.IsAtkinLehnerMatrix.exists_scaleGL_mul_atkinLehnerGL)}`exists_scaleGL_mul_atkinLehnerGL`,
+the normalized level-raise $`d^{1 - k} \cdot (F \mid[k] \operatorname{diag}(d, 1))` of any
+$`F : \mathbb{H} \to \mathbb{C}`, slashed by {lean}`W`, is $`d_1^{-1} \cdot e_1^{k - 1}` times the
+normalized level-raise of $`F \mid[k] W'`. -/
 theorem IsAtkinLehnerMatrix.smul_slash_scaleGL_slash_atkinLehnerGL [NeZero d₁] [NeZero d₂]
     [NeZero e₁] {W' : Matrix (Fin 2) (Fin 2) ℤ} {N₁ : ℕ} (hQ : 0 < Q) (hQ₁ : 0 < Q₁)
     (h : IsAtkinLehnerMatrix N Q W) (hW' : IsAtkinLehnerMatrix N₁ Q₁ W')
@@ -131,12 +140,12 @@ theorem IsAtkinLehnerMatrix.smul_slash_scaleGL_slash_atkinLehnerGL [NeZero d₁]
 
 /-! ### The Atkin–Lehner operator on a level-raise -/
 
-/-- The Atkin–Lehner level-raise factorizations make `d * M` divide `N`. -/
+/-- The Atkin–Lehner level-raise factorizations make $`d \cdot M` divide {lean}`N`. -/
 theorem levelRaise_d_mul_M_dvd {M d : ℕ} (hQ : Q = d₁ * e₁ * Q₁)
     (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M') (hd : d = d₁ * d₂) :
     d * M ∣ N := ⟨e₁ * e₂, by rw [hN, hQ, hM, hd]; ring⟩
 
-/-- The Atkin–Lehner level-raise factorizations make `e * M` divide `N`. -/
+/-- The Atkin–Lehner level-raise factorizations make $`e \cdot M` divide {lean}`N`. -/
 theorem levelRaise_e_mul_M_dvd {M e : ℕ} (hQ : Q = d₁ * e₁ * Q₁)
     (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M') (he : e = e₁ * d₂) :
     e * M ∣ N := ⟨d₁ * e₂, by rw [hN, hQ, hM, he]; ring⟩
@@ -145,12 +154,14 @@ namespace Nat.IsExactDivisor
 
 variable {M d e : ℕ}
 
-/-- **The Atkin–Lehner operator intertwines the level-raises on modular forms.** Let
-`Q = d₁ * e₁ * Q₁` be an exact divisor of `N = Q * (d₂ * e₂ * M')`, and `Q₁` an exact divisor of
-`M = Q₁ * M'`. For a modular form `f` on `Γ₀(M)` and `d = d₁ * d₂`, `e = e₁ * d₂`,
-`W_Q (V_d f) = d₁⁻¹ · e₁ ^ (k - 1) · V_e (W_{Q₁} f)`, where `W_Q` and `W_{Q₁}` are the Atkin–Lehner
-operators of levels `N` and `M`. (The exactness `h₁` of `Q₁` follows from the other hypotheses;
-it is taken as an argument because it names the operator `W_{Q₁}`.) -/
+/-- *The Atkin–Lehner operator intertwines the level-raises on modular forms.* Let
+$`Q = d_1 \cdot e_1 \cdot Q_1` be an exact divisor of $`N = Q \cdot (d_2 \cdot e_2 \cdot M')`, and
+{lean}`Q₁` an exact divisor of $`M = Q_1 \cdot M'`. For a modular form {lean}`f` on $`\Gamma_0(M)`
+and $`d = d_1 \cdot d_2`, $`e = e_1 \cdot d_2`,
+$`W_Q(V_d(f)) = d_1^{-1} \cdot e_1^{k - 1} \cdot V_e(W_{Q_1}(f))`, where $`W_Q` and $`W_{Q_1}` are
+the Atkin–Lehner operators of levels {lean}`N` and {lean}`M`. (The exactness {lean}`h₁` of
+{lean}`Q₁` follows from the other hypotheses; it is taken as an argument because it names the
+operator $`W_{Q_1}`.) -/
 theorem atkinLehnerOperator_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N) (h₁ : Q₁ ∥ M)
     (hQ : Q = d₁ * e₁ * Q₁) (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M')
     (hd : d = d₁ * d₂) (he : e = e₁ * d₂)
@@ -174,9 +185,10 @@ theorem atkinLehnerOperator_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N) (h₁
   exact (isAtkinLehnerMatrix_atkinLehnerMatrix h).smul_slash_scaleGL_slash_atkinLehnerGL
     h.pos h₁.pos hW' hmul _
 
-/-- **The Atkin–Lehner operator intertwines the level-raises on cusp forms**: under the
-factorizations of `atkinLehnerOperator_levelRaise`,
-`W_Q (V_d f) = d₁⁻¹ · e₁ ^ (k - 1) · V_e (W_{Q₁} f)` for a cusp form `f` on `Γ₀(M)`. -/
+/-- *The Atkin–Lehner operator intertwines the level-raises on cusp forms*: under the factorizations
+of {name}`atkinLehnerOperator_levelRaise`,
+$`W_Q(V_d(f)) = d_1^{-1} \cdot e_1^{k - 1} \cdot V_e(W_{Q_1}(f))` for a cusp form {lean}`f` on
+$`\Gamma_0(M)`. -/
 theorem atkinLehnerOperatorCusp_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N) (h₁ : Q₁ ∥ M)
     (hQ : Q = d₁ * e₁ * Q₁) (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M')
     (hd : d = d₁ * d₂) (he : e = e₁ * d₂)
@@ -196,9 +208,10 @@ theorem atkinLehnerOperatorCusp_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N) (
   rwa [coe_atkinLehnerOperatorCusp, CuspForm.coe_levelRaise, FunLike.coe_smul,
     CuspForm.coe_levelRaise, coe_atkinLehnerOperatorCusp]
 
-/-- **The normalized Atkin–Lehner operator intertwines the level-raises on modular forms**:
-under the factorizations of `atkinLehnerOperator_levelRaise`,
-`𝒲_Q (V_d f) = (√(d₁ e₁)) ^ (2 - k) · d₁⁻¹ · e₁ ^ (k - 1) · V_e (𝒲_{Q₁} f)`. -/
+/-- *The normalized Atkin–Lehner operator intertwines the level-raises on modular forms*: under the
+factorizations of {name}`atkinLehnerOperator_levelRaise`,
+$`\mathcal{W}_Q(V_d(f)) = (\sqrt{d_1 e_1})^{2 - k} \cdot d_1^{-1} \cdot e_1^{k - 1} \cdot V_e(\mathcal{W}_{Q_1}(f))`.
+-/
 theorem normalizedAtkinLehnerOperator_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N)
     (h₁ : Q₁ ∥ M) (hQ : Q = d₁ * e₁ * Q₁) (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M')
     (hd : d = d₁ * d₂) (he : e = e₁ * d₂)
@@ -220,9 +233,10 @@ theorem normalizedAtkinLehnerOperator_levelRaise [NeZero d] [NeZero e] (h : Q �
   simp only [FunLike.coe_smul, Pi.smul_apply, ModularForm.levelRaise_apply, smul_eq_mul]
   ring
 
-/-- **The normalized Atkin–Lehner operator intertwines the level-raises on cusp forms**:
-under the factorizations of `atkinLehnerOperator_levelRaise`,
-`𝒲_Q (V_d f) = (√(d₁ e₁)) ^ (2 - k) · d₁⁻¹ · e₁ ^ (k - 1) · V_e (𝒲_{Q₁} f)`. -/
+/-- *The normalized Atkin–Lehner operator intertwines the level-raises on cusp forms*: under the
+factorizations of {name}`atkinLehnerOperator_levelRaise`,
+$`\mathcal{W}_Q(V_d(f)) = (\sqrt{d_1 e_1})^{2 - k} \cdot d_1^{-1} \cdot e_1^{k - 1} \cdot V_e(\mathcal{W}_{Q_1}(f))`.
+-/
 theorem normalizedAtkinLehnerOperatorCusp_levelRaise [NeZero d] [NeZero e] (h : Q ∥ N)
     (h₁ : Q₁ ∥ M) (hQ : Q = d₁ * e₁ * Q₁) (hN : N = Q * (d₂ * e₂ * M')) (hM : M = Q₁ * M')
     (hd : d = d₁ * d₂) (he : e = e₁ * d₂)

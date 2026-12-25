@@ -11,42 +11,52 @@ public import TauCeti.NumberTheory.LocalField.GaloisAction
 public import TauCeti.RingTheory.Henselian.Teichmuller.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Algebra.GroupWithZero.Units.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-preserving Teichmüller lift of a nonarchimedean local field
 
-For a nonarchimedean local field `K`, `TauCeti.teichmuller 𝒪[K]` is the canonical
-multiplicative section `𝓀[K]ˣ →* 𝒪[K]ˣ`. This file adds its zero-preserving extension
-`teichmullerLift K : 𝓀[K] →*₀ 𝒪[K]`, obtained from Mathlib's `Perfection.teichmuller₀`, and proves
-that the two constructions agree on units. Both lifts are natural along an extension `L/K`:
-the inclusion `𝒪[K] → 𝒪[L]` carries the Teichmüller representative of `a ∈ 𝓀[K]` to the
-Teichmüller representative of the image of `a` in `𝓀[L]`. It also records that, for
-`q = #𝓀[K]` and `f ≠ 0`, `q ^ f - 1` is a unit in `𝒪[K]`.
+For a nonarchimedean local field $`K`, {name}`TauCeti.teichmuller` applied to $`\mathcal{O}[K]` is
+the canonical multiplicative section (a monoid homomorphism from $`\mathcal{k}[K]^\times` to
+$`\mathcal{O}[K]^\times`). This file adds its zero-preserving extension
+{forward}`TauCeti.teichmullerLift`, a monoid-with-zero homomorphism
+$`\mathcal{k}[K] \to \mathcal{O}[K]`, obtained from Mathlib's
+{name}`Perfection.teichmuller₀`, and proves that the two constructions agree on units. Both lifts
+are natural along an extension $`L/K`: the inclusion $`\mathcal{O}[K] \to \mathcal{O}[L]` carries
+the Teichmüller representative of $`a \in \mathcal{k}[K]` to the Teichmüller representative of the
+image of $`a` in $`\mathcal{k}[L]`. It also records that, for $`q = \#\mathcal{k}[K]` and
+$`f \ne 0`, $`q^f - 1` is a unit in $`\mathcal{O}[K]`.
 
 ## Main definitions
 
-* `TauCeti.teichmullerLift`: the zero-preserving Teichmüller lift `𝓀[K] →*₀ 𝒪[K]`.
+* {forward}`TauCeti.teichmullerLift`: the zero-preserving Teichmüller lift (a zero-preserving monoid
+  homomorphism from $`\mathcal{k}[K]` to $`\mathcal{O}[K]`).
 
 ## Main results
 
-* `TauCeti.residue_teichmullerLift`: the lift is a section of reduction.
-* `TauCeti.isUnit_natCast_natCard_pow_sub_one`: for `f ≠ 0`, `q ^ f - 1` is a unit in `𝒪[K]`.
-* `TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one`: `K` contains a primitive
-  `(q - 1)`-st root of unity.
-* `TauCeti.eq_teichmullerLift_iff`: an element of `𝒪[K]` is `teichmullerLift K a` exactly
-  when it reduces to `a` and is fixed by the `q`-th power map.
-* `TauCeti.teichmullerLift_unique`: it is the unique zero-preserving multiplicative section of
-  reduction.
-* `TauCeti.teichmullerLift_neg_one`: in odd residue characteristic the lift of `-1` is `-1`.
-* `AlgEquiv.smul_teichmullerLift`: local-field automorphisms commute with the
+* {forward}`TauCeti.residue_teichmullerLift`: the lift is a section of reduction.
+* {forward}`TauCeti.isUnit_natCast_natCard_pow_sub_one`: for $`f \ne 0`, $`q^f - 1` is a unit in
+  $`\mathcal{O}[K]`.
+* {forward}`TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one`: $`K` contains a primitive
+  $`(q - 1)`-st root of unity.
+* {forward}`TauCeti.eq_teichmullerLift_iff`: an element of $`\mathcal{O}[K]` is
+  {forward}`TauCeti.teichmullerLift` $`K` evaluated at $`a` exactly when it reduces to $`a` and is
+  fixed by the $`q`-th power map.
+* {forward}`TauCeti.teichmullerLift_unique`: it is the unique zero-preserving multiplicative section
+  of reduction.
+* {forward}`TauCeti.teichmullerLift_neg_one`: in odd residue characteristic the lift of $`-1` is
+  $`-1`.
+* {forward}`AlgEquiv.smul_teichmullerLift`: local-field automorphisms commute with the
   Teichmüller lift through their residue-field action.
-* `TauCeti.algebraMap_teichmullerLift`: the Teichmüller lift is natural along an extension
+* {forward}`TauCeti.algebraMap_teichmullerLift`: the Teichmüller lift is natural along an extension
   of local fields.
 
 ## References
 
-* J.-P. Serre, *Corps Locaux*, II §4.
-* J. Neukirch, *Algebraic Number Theory*, II §5.
+* J.-P. Serre, _Corps Locaux_, II §4.
+* J. Neukirch, _Algebraic Number Theory_, II §5.
 -/
 
 public section
@@ -63,7 +73,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 -- Provenance: this is the finite-residue-field specialization of Mathlib's
 -- `Perfection.teichmuller₀`, using `PerfectionMap.id` to identify a perfect field with its
 -- perfection.
-/-- The zero-preserving **Teichmüller lift** `𝓀[K] →*₀ 𝒪[K]`. -/
+/-- The zero-preserving *Teichmüller lift* {lean}`𝓀[K] →*₀ 𝒪[K]`. -/
 def teichmullerLift : 𝓀[K] →*₀ 𝒪[K] := by
   let p := ringChar 𝓀[K]
   letI : Fact p.Prime := ⟨CharP.prime_ringChar 𝓀[K]⟩
@@ -84,7 +94,7 @@ theorem residue_teichmullerLift (a : 𝓀[K]) : residue 𝒪[K] (teichmullerLift
   exact (Perfection.mk_teichmuller₀ ((PerfectionMap.id p 𝓀[K]).equiv a)).trans
     (PerfectionMap.comp_equiv (PerfectionMap.id p 𝓀[K]) a)
 
-/-- Each Teichmüller representative is fixed by the `q`-th power map. -/
+/-- Each Teichmüller representative is fixed by the $`q`-th power map. -/
 theorem teichmullerLift_pow_natCard (a : 𝓀[K]) :
     teichmullerLift K a ^ Nat.card 𝓀[K] = teichmullerLift K a := by
   rw [← map_pow, TauCeti.pow_natCard]
@@ -96,8 +106,8 @@ theorem teichmullerLift_pow_fintype_card (a : 𝓀[K]) :
   rw [← @Nat.card_eq_fintype_card 𝓀[K] (Fintype.ofFinite 𝓀[K])]
   exact teichmullerLift_pow_natCard K a
 
-/-- For `f ≠ 0`, `q ^ f - 1` is prime to the residue characteristic, so it is a unit in `𝒪[K]`;
-here `q` is the cardinality of `𝓀[K]`. -/
+/-- For $`f \ne 0`, $`q^f - 1` is prime to the residue characteristic, so it is a unit in
+$`\mathcal{O}[K]`; here $`q` is the cardinality of $`\mathcal{k}[K]`. -/
 theorem isUnit_natCast_natCard_pow_sub_one {f : ℕ} (hf : f ≠ 0) :
     IsUnit ((Nat.card 𝓀[K] ^ f - 1 : ℕ) : 𝒪[K]) := by
   let _ := Fintype.ofFinite 𝓀[K]
@@ -106,9 +116,9 @@ theorem isUnit_natCast_natCard_pow_sub_one {f : ℕ} (hf : f ≠ 0) :
     Nat.cast_card_eq_zero, zero_pow hf, Nat.cast_one, zero_sub, neg_ne_zero]
   exact one_ne_zero
 
-/-- A nonarchimedean local field contains a primitive `(q - 1)`-st root of unity, where `q` is the
-cardinality of its residue field: the Teichmüller lifts of the units of `𝓀[K]` are the `(q - 1)`-st
-roots of unity of `K`, and `𝓀[K]ˣ` is cyclic. -/
+/-- A nonarchimedean local field contains a primitive $`(q - 1)`-st root of unity, where $`q` is the
+cardinality of its residue field: the Teichmüller lifts of the units of $`\mathcal{k}[K]` are the
+$`(q - 1)`-st roots of unity of {lean}`K`, and $`\mathcal{k}[K]^x` is cyclic. -/
 theorem exists_isPrimitiveRoot_natCard_residueField_sub_one :
     ∃ ζ : K, IsPrimitiveRoot ζ (Nat.card 𝓀[K] - 1) := by
   have : NeZero (Nat.card 𝓀[K] - 1) := ⟨card_residueField_sub_one_ne_zero 𝒪[K]⟩
@@ -132,8 +142,8 @@ theorem coe_teichmuller_apply (a : 𝓀[K]ˣ) :
         (Units.map (teichmullerLift K : 𝓀[K] →* 𝒪[K])) hsection)
   rw [← h, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- An element of `𝒪[K]` is `teichmullerLift K a` exactly when it reduces to `a` and is
-fixed by the `q`-th power map. -/
+/-- An element of $`\mathcal{O}[K]` is {lean}`teichmullerLift K a` exactly when it reduces to
+{lean}`a` and is fixed by the $`q`-th power map. -/
 theorem eq_teichmullerLift_iff {a : 𝓀[K]} {x : 𝒪[K]} :
     x = teichmullerLift K a ↔ residue 𝒪[K] x = a ∧ x ^ Nat.card 𝓀[K] = x := by
   refine ⟨?_, fun ⟨hres, hpow⟩ ↦ ?_⟩
@@ -153,8 +163,8 @@ theorem teichmullerLift_unique (f : 𝓀[K] →*₀ 𝒪[K])
   · simpa [coe_teichmuller_apply] using
       congrArg (fun g : 𝓀[K]ˣ →* 𝒪[K]ˣ ↦ ((g (Units.mk0 a ha) : 𝒪[K]ˣ) : 𝒪[K])) hunits
 
-/-- In odd residue characteristic, the Teichmüller lift of `-1` is `-1`. (In residue
-characteristic `2` the residue `-1` is `1`, whose lift is `1`.) -/
+/-- In odd residue characteristic, the Teichmüller lift of $`-1` is $`-1`. (In residue
+characteristic $`2` the residue $`-1` is $`1`, whose lift is $`1`.) -/
 @[simp]
 theorem teichmullerLift_neg_one (hq : Odd (Nat.card 𝓀[K])) :
     teichmullerLift K (-1) = -1 := by
@@ -190,9 +200,9 @@ variable {K L : Type*}
   [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [Algebra K L] [ValuativeExtension K L]
 
-/-- **Naturality of the Teichmüller lift.** Along an extension `L/K` of local fields, the
-Teichmüller representative in `𝒪[K]` of `a ∈ 𝓀[K]` is the Teichmüller representative in `𝒪[L]`
-of the image of `a` in `𝓀[L]`. -/
+/-- *Naturality of the Teichmüller lift.* Along an extension $`L/K` of local fields, the Teichmüller
+representative in $`\mathcal{O}[K]` of $`a \in \mathcal{k}[K]` is the Teichmüller representative in
+$`\mathcal{O}[L]` of the image of {lean}`a` in $`\mathcal{k}[L]`. -/
 @[simp]
 theorem algebraMap_teichmullerLift (a : 𝓀[K]) :
     algebraMap 𝒪[K] 𝒪[L] (teichmullerLift K a) =

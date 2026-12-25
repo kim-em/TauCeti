@@ -8,46 +8,56 @@ module
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.CoeffAction
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.Degree
 import TauCeti.NumberTheory.ModularForms.LevelOne.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Modular functions of level `N` holomorphic on `Y(N)`
+# Modular functions of level $`N` holomorphic on $`Y(N)`
 
-Let `ℂ(X(N))` be the field of meromorphic functions on the compactified modular curve `X(N)`,
-and `Y(N) = Γ(N) \ ℍ` the open modular curve, the complement of the cusps. The functions without
-poles on `Y(N)` form a `ℂ`-subalgebra of `ℂ(X(N))`, written `𝒪(Y(N))` here
-(`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra` of the range of
-`Subgroup.CompactifiedQuotient.ofQuotient`). For a modular form `f` of weight `k` on `Γ(N)`, the
-quotient `f ^ 12 / Δ ^ k` lies in `𝒪(Y(N))`, since the discriminant `Δ` has no zero on `ℍ`.
+Let $`\mathbb{C}(X(N))` be the field of meromorphic functions on the compactified modular curve
+$`X(N)`, and $`Y(N) = \Gamma(N) \backslash \mathbb{H}` the open modular curve, the complement of the
+cusps. The functions without poles on $`Y(N)` form a $`\mathbb{C}`-subalgebra of
+$`\mathbb{C}(X(N))`, written $`\mathcal{O}(Y(N))` here
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra` of the range of
+{name}`Subgroup.CompactifiedQuotient.ofQuotient`). For a modular form $`f` of weight $`k` on
+$`\Gamma(N)`, the quotient $`f^{12} / \Delta^k` lies in $`\mathcal{O}(Y(N))`, since the discriminant
+$`\Delta` has no zero on $`\mathbb{H}`.
 
-This file identifies `𝒪(Y(N))` algebraically, as the integral closure of `ℂ[j]` in `ℂ(X(N))`
-(`TauCeti.isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra`), the case `H = Γ(N)` of
-`Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`. The pullback of `j` itself has no pole on
-`Y(N)`, since the functions on `X(1)` with no pole on `Y(1)` are the polynomials in `j`
-(`TauCeti.ModularGroup.holomorphicSubalgebra_range_ofQuotient_eq_adjoin`), and the fractional
-linear action of `SL(2, ℤ/Nℤ)` on `ℂ(X(N))` preserves `𝒪(Y(N))`.
+This file identifies $`\mathcal{O}(Y(N))` algebraically, as the integral closure of $`\mathbb{C}[j]`
+in $`\mathbb{C}(X(N))`
+({forward}`TauCeti.isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra`), the case
+$`H = \Gamma(N)` of {name}`Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`. The pullback of
+$`j` itself has no pole on $`Y(N)`, since the functions on $`X(1)` with no pole on $`Y(1)` are the
+polynomials in $`j` ({name}`TauCeti.ModularGroup.holomorphicSubalgebra_range_ofQuotient_eq_adjoin`),
+and the fractional linear action of $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` on
+$`\mathbb{C}(X(N))` preserves $`\mathcal{O}(Y(N))`.
 
-The ring `ℂ[j]` is defined without reference to values: its elements are the polynomials in `j`
-with complex coefficients. So `𝒪(Y(N))` is preserved by every ring automorphism of `ℂ(X(N))`
-which maps `ℂ` onto `ℂ` and fixes `j`. In particular it is preserved by the action of the
-automorphisms `σ` of `ℂ` through the Fourier coefficients at `∞`
-(`TauCeti.modularFunctionCoeffAction_mem_holomorphicSubalgebra_iff`), even though `σ` need not be
-continuous and `F^σ` is not computed from the values of `F`. This is the step of Shimura's
-construction of Galois conjugates of modular forms that controls their poles on `ℍ`.
+The ring $`\mathbb{C}[j]` is defined without reference to values: its elements are the polynomials
+in $`j` with complex coefficients. So $`\mathcal{O}(Y(N))` is preserved by every ring automorphism
+of $`\mathbb{C}(X(N))` which maps $`\mathbb{C}` onto $`\mathbb{C}` and fixes $`j`. In particular it
+is preserved by the action of the automorphisms $`\sigma` of $`\mathbb{C}` through the Fourier
+coefficients at $`\infty`
+({forward}`TauCeti.modularFunctionCoeffAction_mem_holomorphicSubalgebra_iff`), even though $`\sigma`
+need not be continuous and $`F^{\sigma}` is not computed from the values of $`F`. This is the step
+of Shimura's construction of Galois conjugates of modular forms that controls their poles on
+$`\mathbb{H}`.
 
 ## Main declarations
 
-* `TauCeti.jPolynomialSubalgebra`: the ring `ℂ[j]` of polynomials in `j`, inside `ℂ(X(N))`.
-* `TauCeti.unop_modularFunctionActionZMod_mem_holomorphicSubalgebra_iff`: the action of
-  `SL(2, ℤ/Nℤ)` preserves `𝒪(Y(N))`.
-* `TauCeti.isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra`: `𝒪(Y(N))` is the
-  integral closure of `ℂ[j]` in `ℂ(X(N))`.
-* `TauCeti.modularFunctionCoeffAction_mem_holomorphicSubalgebra_iff` and
-  `TauCeti.forall_ne_infty_modularFunctionCoeffAction_iff`: the automorphisms of `ℂ`, acting
-  through the Fourier coefficients, preserve `𝒪(Y(N))`.
+* {forward}`TauCeti.jPolynomialSubalgebra`: the ring $`\mathbb{C}[j]` of polynomials in $`j`, inside
+  $`\mathbb{C}(X(N))`.
+* {forward}`TauCeti.unop_modularFunctionActionZMod_mem_holomorphicSubalgebra_iff`: the action of
+  $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` preserves $`\mathcal{O}(Y(N))`.
+* {forward}`TauCeti.isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra`:
+  $`\mathcal{O}(Y(N))` is the integral closure of $`\mathbb{C}[j]` in $`\mathbb{C}(X(N))`.
+* {forward}`TauCeti.modularFunctionCoeffAction_mem_holomorphicSubalgebra_iff` and
+  {forward}`TauCeti.forall_ne_infty_modularFunctionCoeffAction_iff`: the automorphisms of
+  $`\mathbb{C}`, acting through the Fourier coefficients, preserve $`\mathcal{O}(Y(N))`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§2.4, 6.1–6.2.
 -/
 
@@ -61,7 +71,8 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- Coefficient conjugation preserves the modular functions of level `N` integral over `ℂ[j]`. -/
+/-- Coefficient conjugation preserves the modular functions of level {lean}`N` integral over
+$`\mathbb{C}[j]`. -/
 private theorem isIntegral_adjoin_jMeromorphicFunction_coeffAction
     (σ : ℂ ≃+* ℂ)
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient}
@@ -94,7 +105,7 @@ private theorem isIntegral_adjoin_jMeromorphicFunction_coeffAction
     (fun a ↦ hA a a.property)
   exact hF.map_of_comp_eq φ ψ (by ext a; rfl)
 
-/-- Applying an arbitrary automorphism of `ℂ` to the Fourier coefficients preserves
+/-- Applying an arbitrary automorphism of $`\mathbb{C}` to the Fourier coefficients preserves
 holomorphy on the upper half-plane for meromorphic modular functions. -/
 @[simp]
 theorem forall_ne_infty_modularFunctionCoeffAction_iff (σ : ℂ ≃+* ℂ)
@@ -108,16 +119,17 @@ theorem forall_ne_infty_modularFunctionCoeffAction_iff (σ : ℂ ≃+* ℂ)
   rwa [modularFunctionCoeffAction_symm_apply_apply] at h
 
 variable (N) in
-/-- The ring `ℂ[j]` of polynomials in the modular invariant `j`, as a `ℂ`-subalgebra of the
-meromorphic functions on `X(N)`. -/
+/-- The ring $`\mathbb{C}[j]` of polynomials in the modular invariant $`j`, as a
+$`\mathbb{C}`-subalgebra of the meromorphic functions on $`X(N)`. -/
 abbrev jPolynomialSubalgebra :
     Subalgebra ℂ (MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :=
   Algebra.adjoin ℂ {(Subgroup.compactifiedQuotientComap
     (Gamma N).map_sl2zToPSL2R_le_range_psl2zToPSL2R ModularGroup.jMeromorphicFunction)}
 
 omit [NeZero N] in
-/-- **Fractional linear maps preserve holomorphy on `Y(N)`.** For `g ∈ SL(2, ℤ/Nℤ)`, the function
-`F ∘ g` has no pole on `Y(N)` exactly when `F` has none. -/
+/-- *Fractional linear maps preserve holomorphy on $`Y(N)`.* For
+$`g \in \operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})`, the function $`F \circ g` has no pole on
+$`Y(N)` exactly when {lean}`F` has none. -/
 @[simp]
 theorem unop_modularFunctionActionZMod_mem_holomorphicSubalgebra_iff (g : SL(2, ZMod N))
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :
@@ -138,7 +150,7 @@ theorem unop_modularFunctionActionZMod_mem_holomorphicSubalgebra_iff (g : SL(2, 
   simpa only [map_inv, unop_inv, AlgEquiv.coe_inv, AlgEquiv.symm_apply_apply] using key g⁻¹ hF
 
 omit [NeZero N] in
-/-- The modular invariant `j`, pulled back to `X(N)`, has no pole on `Y(N)`. -/
+/-- The modular invariant $`j`, pulled back to $`X(N)`, has no pole on $`Y(N)`. -/
 theorem compactifiedQuotientComap_jMeromorphicFunction_mem_holomorphicSubalgebra :
     Subgroup.compactifiedQuotientComap (Gamma N).map_sl2zToPSL2R_le_range_psl2zToPSL2R
         ModularGroup.jMeromorphicFunction ∈ holomorphicSubalgebra (Set.range ofQuotient) := by
@@ -147,7 +159,7 @@ theorem compactifiedQuotientComap_jMeromorphicFunction_mem_holomorphicSubalgebra
   exact Algebra.self_mem_adjoin_singleton ℂ _
 
 omit [NeZero N] in
-/-- A function on `X(N)` is holomorphic on `Y(N)` exactly when it has no pole at the orbit of any
+/-- A function on $`X(N)` is holomorphic on $`Y(N)` exactly when it has no pole at the orbit of any
 point of the upper half-plane. -/
 private theorem mem_holomorphicSubalgebra_range_ofQuotient_iff
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :
@@ -156,9 +168,9 @@ private theorem mem_holomorphicSubalgebra_range_ofQuotient_iff
   rw [mem_holomorphicSubalgebra, Set.forall_mem_range]
   exact ⟨fun h τ ↦ h _, fun h p ↦ Quotient.inductionOn p h⟩
 
-/-- **The modular functions holomorphic on `Y(N)` are the integral closure of `ℂ[j]`.** A
-meromorphic function on `X(N)` is integral over the ring of polynomials in `j` exactly when it
-has no pole on `Y(N)`. -/
+/-- *The modular functions holomorphic on $`Y(N)` are the integral closure of $`\mathbb{C}[j]`.* A
+meromorphic function on $`X(N)` is integral over the ring of polynomials in $`j` exactly when it
+has no pole on $`Y(N)`. -/
 theorem isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :
     IsIntegral (jPolynomialSubalgebra N) F ↔
@@ -166,9 +178,9 @@ theorem isIntegral_jPolynomialSubalgebra_iff_mem_holomorphicSubalgebra
   rw [mem_holomorphicSubalgebra_range_ofQuotient_iff]
   exact (Gamma N).isIntegral_adjoin_jMeromorphicFunction_iff F
 
-/-- **Conjugating Fourier coefficients preserves holomorphy on `Y(N)`.** For every automorphism
-`σ` of `ℂ`, the function `F^σ` whose expansion at `∞` has the `σ`-conjugate coefficients has no
-pole on `Y(N)` exactly when `F` has none. -/
+/-- *Conjugating Fourier coefficients preserves holomorphy on $`Y(N)`.* For every automorphism
+{name}`σ` of $`\mathbb{C}`, the function $`F^{\sigma}` whose expansion at $`\infty` has the
+{name}`σ`-conjugate coefficients has no pole on $`Y(N)` exactly when {lean}`F` has none. -/
 @[simp]
 theorem modularFunctionCoeffAction_mem_holomorphicSubalgebra_iff (σ : ℂ ≃+* ℂ)
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :

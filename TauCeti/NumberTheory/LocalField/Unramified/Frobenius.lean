@@ -13,63 +13,79 @@ import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.RingTheory.AlgebraicIndependent.Automorphism
 import TauCeti.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import TauCeti.RingTheory.Valuation.ValuativeRel.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Frobenius congruence, fixed fields, and transcendence of `Breve E`
+# Frobenius congruence, fixed fields, and transcendence of $`\operatorname{Breve} E`
 
-Let `E` be a nonarchimedean local field with residue field `𝓀[E]` of cardinality `q`, and let `σ`
-(`TauCeti.MaxUnramifiedCompletion.frobenius E`) be the arithmetic Frobenius of the completed maximal
-unramified extension `Breve E`.
+Let $`E` be a nonarchimedean local field with residue field $`\mathcal{k}[E]` of cardinality $`q`,
+and let $`\sigma` ({name}`TauCeti.MaxUnramifiedCompletion.frobenius` $`E`) be the arithmetic
+Frobenius of the completed maximal unramified extension $`\operatorname{Breve} E`.
 
-Every Galois automorphism of `E^{ur}/E` preserves the valuation on `E^{ur}`, so by continuity its
-extension to `Breve E` preserves the canonical valuation of `Breve E`. In particular `σ` restricts
-to an `𝒪[E]`-algebra automorphism `integerFrobenius E : 𝒪[Breve E] ≃ₐ[𝒪[E]] 𝒪[Breve E]` satisfying
-the Frobenius congruence `σ(x) ≡ x^q (mod 𝓂[Breve E])` for every `x ∈ 𝒪[Breve E]`.
+Every Galois automorphism of $`E^{ur}/E` preserves the valuation on $`E^{ur}`, so by continuity its
+extension to $`\operatorname{Breve} E` preserves the canonical valuation of
+$`\operatorname{Breve} E`. In particular $`\sigma` restricts to an $`\mathcal{O}[E]`-algebra
+automorphism {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`integerFrobenius E` of
+$`\mathcal{O}[\operatorname{Breve} E]` satisfying the Frobenius congruence
+$`\sigma(x) \equiv x^q \pmod{\mathcal{m}[\operatorname{Breve} E]}` for every
+$`x \in \mathcal{O}[\operatorname{Breve} E]`.
 
 Uniformizer-adic approximation
-(`ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`) then shows
+({name}`ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`) then shows
 that:
-* the fixed field of `σ` on `Breve E` is `E`, and its fixed ring on `𝒪[Breve E]` is `𝒪[E]`;
-* for every `n ≠ 0`, the fixed field of `σ^n` on `Breve E` is the finite unramified extension
-  `E_n` of degree `n`;
-* consequently an element of `Breve E` is algebraic over `E` if and only if it belongs to `E^{ur}`.
+* the fixed field of $`\sigma` on {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E`
+  is $`E`, and its fixed ring on $`\mathcal{O}[\operatorname{Breve} E]` is $`\mathcal{O}[E]`;
+* for every $`n \ne 0`, the fixed field of $`\sigma^n` on
+  {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E` is the finite unramified
+  extension $`E_n` of degree $`n`;
+* consequently an element of {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E`
+  is algebraic over $`E` if and only if it belongs to $`E^{ur}`.
 
-Diagonalizing the powers of `σ` on `𝒪[Breve E]` produces elements of `Breve E` transcendental over
-`E` in every characteristic. When `CharZero E`, following [Chen], Proposition 2.0.3, solving
-`σ(y_ℓ) = ℓ^{q-1} y_ℓ` for primes `ℓ` strictly larger than the residue characteristic produces an
-infinite algebraically independent family in `Breve E`, proving that `Breve E` has infinite
-transcendence degree over both `E` and `E^{ur}`.
+Diagonalizing the powers of $`\sigma` on $`\mathcal{O}[\operatorname{Breve} E]` produces elements of
+{forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E` transcendental over $`E` in every
+characteristic. When {name}`CharZero` $`E`, following \[Chen\], Proposition 2.0.3, solving
+$`\sigma(y_{\mathcal{l}}) = \mathcal{l}^{q-1} y_{\mathcal{l}}` for primes $`\mathcal{l}` strictly
+larger than the residue characteristic produces an infinite algebraically independent family in
+{forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E`, proving that
+{forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E` has infinite transcendence degree
+over both $`E` and $`E^{ur}`.
 
 ## Main definitions
 
-* `TauCeti.MaxUnramifiedCompletion.integerFrobenius E`: the restriction of `σ` to an `𝒪[E]`-algebra
-  automorphism of `𝒪[Breve E]`.
+* {name}`TauCeti.MaxUnramifiedCompletion.integerFrobenius` $`E`: the restriction of $`\sigma` to an
+  $`\mathcal{O}[E]`-algebra automorphism of $`\mathcal{O}[\operatorname{Breve} E]`.
 
 ## Main results
 
-* `TauCeti.MaxUnramifiedCompletion.frobenius_congr`,
-  `TauCeti.MaxUnramifiedCompletion.residue_integerFrobenius`: `σ(x) ≡ x^q (mod 𝓂[Breve E])` for
-  `x ∈ 𝒪[Breve E]`.
-* `TauCeti.MaxUnramifiedCompletion.fixedPoints_frobenius`,
-  `TauCeti.MaxUnramifiedCompletion.fixedPoints_integerFrobenius`,
-  `TauCeti.MaxUnramifiedCompletion.fixedPoints_frobenius_pow`: the fixed field of `σ` is `E`, its
-  integral fixed ring is `𝒪[E]`, and the fixed field of `σ^n` (`n ≠ 0`) is `E_n`.
-* `TauCeti.MaxUnramifiedCompletion.isAlgebraic_iff_mem_range_coe`,
-  `TauCeti.MaxUnramifiedCompletion.exists_transcendental`,
-  `TauCeti.MaxUnramifiedCompletion.not_isAlgebraic`: the elements of `Breve E` algebraic over `E`
-  are precisely `E^{ur}`, and `Breve E` contains transcendental elements over `E` in every
-  characteristic.
-* `TauCeti.MaxUnramifiedCompletion.transcendenceDegree_infinite`,
-  `TauCeti.MaxUnramifiedCompletion.transcendenceDegree_unramified_infinite`: when `CharZero E`,
-  `Breve E` has infinite transcendence degree over `E` and over `E^{ur}`.
+* {forward}`TauCeti.MaxUnramifiedCompletion.frobenius_congr`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.residue_integerFrobenius`:
+  $`\sigma(x) \equiv x^q \pmod{\mathcal{m}[\operatorname{Breve} E]}` for
+  $`x \in \mathcal{O}[\operatorname{Breve} E]`.
+* {forward}`TauCeti.MaxUnramifiedCompletion.fixedPoints_frobenius`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.fixedPoints_integerFrobenius`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.fixedPoints_frobenius_pow`: the fixed field of $`\sigma`
+  is $`E`, its integral fixed ring is $`\mathcal{O}[E]`, and the fixed field of $`\sigma^n`
+  ($`n \ne 0`) is $`E_n`.
+* {forward}`TauCeti.MaxUnramifiedCompletion.isAlgebraic_iff_mem_range_coe`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.exists_transcendental`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.not_isAlgebraic`: the elements of
+  {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E` algebraic over $`E` are
+  precisely $`E^{ur}`, and {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E`
+  contains transcendental elements over $`E` in every characteristic.
+* {forward}`TauCeti.MaxUnramifiedCompletion.transcendenceDegree_infinite`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.transcendenceDegree_unramified_infinite`: when
+  {name}`CharZero` $`E`, {forward_lean (ns := TauCeti.MaxUnramifiedCompletion)}`Breve E`
+  has infinite transcendence degree over $`E` and over $`E^{ur}`.
 
 ## References
 
-* M. Chen, *Composantes connexes géométriques d'espaces de modules de groupes `p`-divisibles*,
+* M. Chen, _Composantes connexes géométriques d'espaces de modules de groupes $`p`-divisibles_,
   Ann. Sci. Éc. Norm. Supér. (4) 47 (2014), 723–764, Proposition 2.0.3.
-* X. He, *Some results on affine Deligne–Lusztig varieties*, Proc. ICM 2018, §4.3.
-* R. E. Kottwitz, *Isocrystals with additional structure. II*, Compositio Math. 109 (1997), §1.1.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
+* X. He, _Some results on affine Deligne–Lusztig varieties_, Proc. ICM 2018, §4.3.
+* R. E. Kottwitz, _Isocrystals with additional structure. II_, Compositio Math. 109 (1997), §1.1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
 -/
 
 public section
@@ -84,57 +100,60 @@ variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
 
 /-! ### Galois invariance of the valuation and Frobenius congruence -/
 
-/-- The continuous action of `Gal(E^{ur}/E)` on `Breve E` preserves the canonical valuation. -/
+/-- The continuous action of $`\operatorname{Gal}(E^{ur}/E)` on {lean}`Breve E` preserves the
+canonical valuation. -/
 @[simp]
 theorem galAction_valuation_eq (τ : Gal(Unramified E/E)) (x : Breve E) :
     valuation (Breve E) (galAction τ x) = valuation (Breve E) x :=
   Completion.valuation_eq_of_continuous (continuous_galAction τ) (fun _ ↦ map_eq_zero _)
     (galAction_coe τ) (fun r ↦ τ.valuation_eq (K := E) r) x
 
-/-- Frobenius on `Breve E` preserves the canonical valuation. -/
+/-- Frobenius on {lean}`Breve E` preserves the canonical valuation. -/
 @[simp]
 theorem frobenius_valuation_eq (x : Breve E) :
     valuation (Breve E) (frobenius E x) = valuation (Breve E) x := by
   rw [frobenius_eq_galAction, galAction_valuation_eq]
 
-/-- The action of `Gal(E^{ur}/E)` preserves the valuation ring `𝒪[Breve E]`. -/
+/-- The action of $`\operatorname{Gal}(E^{ur}/E)` preserves the valuation ring {lean}`𝒪[Breve E]`.
+-/
 @[simp]
 theorem galAction_mem_integer_iff (τ : Gal(Unramified E/E)) (x : Breve E) :
     galAction τ x ∈ 𝒪[Breve E] ↔ x ∈ 𝒪[Breve E] := by
   simp only [Valuation.mem_integer_iff, galAction_valuation_eq]
 
-/-- Frobenius on `Breve E` preserves the valuation ring `𝒪[Breve E]`. -/
+/-- Frobenius on {lean}`Breve E` preserves the valuation ring {lean}`𝒪[Breve E]`. -/
 @[simp]
 theorem frobenius_mem_integer_iff (x : Breve E) :
     frobenius E x ∈ 𝒪[Breve E] ↔ x ∈ 𝒪[Breve E] := by
   rw [frobenius_eq_galAction, galAction_mem_integer_iff]
 
 variable (E) in
-/-- **The arithmetic Frobenius on the ring of integers `𝒪[Breve E]`** as an `𝒪[E]`-algebra
-automorphism. -/
+/-- *The arithmetic Frobenius on the ring of integers {lean}`𝒪[Breve E]`* as an
+$`\mathcal{O}[E]`-algebra automorphism. -/
 def integerFrobenius : 𝒪[Breve E] ≃ₐ[𝒪[E]] 𝒪[Breve E] :=
   (frobenius E).integerAlgEquivOfMemInteger frobenius_mem_integer_iff
 
-/-- `integerFrobenius E` agrees with `frobenius E` upon coercion to `Breve E`. -/
+/-- {lean}`integerFrobenius E` agrees with {lean}`frobenius E` upon coercion to {lean}`Breve E`. -/
 @[simp]
 theorem coe_integerFrobenius_apply (x : 𝒪[Breve E]) :
     (integerFrobenius E x : Breve E) = frobenius E (x : Breve E) :=
   (frobenius E).coe_integerAlgEquivOfMemInteger_apply frobenius_mem_integer_iff x
 
-/-- `(integerFrobenius E).symm` agrees with `(frobenius E).symm` upon coercion to `Breve E`. -/
+/-- {lean}`(integerFrobenius E).symm` agrees with {lean}`(frobenius E).symm` upon coercion to
+{lean}`Breve E`. -/
 @[simp]
 theorem coe_integerFrobenius_symm_apply (x : 𝒪[Breve E]) :
     ((integerFrobenius E).symm x : Breve E) = (frobenius E).symm (x : Breve E) :=
   (frobenius E).coe_integerAlgEquivOfMemInteger_symm_apply frobenius_mem_integer_iff x
 
-/-- Iterates of `integerFrobenius E` agree with iterates of `frobenius E` upon coercion to
-`Breve E`. -/
+/-- Iterates of {lean}`integerFrobenius E` agree with iterates of {lean}`frobenius E` upon coercion
+to {lean}`Breve E`. -/
 theorem coe_integerFrobenius_pow_apply (n : ℕ) (x : 𝒪[Breve E]) :
     ((integerFrobenius E ^ n) x : Breve E) = (frobenius E ^ n) (x : Breve E) :=
   (frobenius E).coe_integerAlgEquivOfMemInteger_pow_apply frobenius_mem_integer_iff n x
 
-/-- **Congruence of Frobenius on `𝒪[E^{ur}]`.** For every integer `x` of `E^{ur}`,
-`σ(x) ≡ x^q` modulo the maximal ideal. -/
+/-- *Congruence of Frobenius on $`\mathcal{O}[E^{ur}]`.* For every integer {lean}`x` of $`E^{ur}`,
+$`\sigma(x) \equiv x^q` modulo the maximal ideal. -/
 theorem unramifiedFrobenius_congr {x : Unramified E} (hx : x ∈ 𝒪[Unramified E]) :
     valuation (Unramified E) (unramifiedFrobenius E x - x ^ Nat.card 𝓀[E]) < 1 := by
   obtain ⟨f, _, hxf⟩ := mem_maximalUnramifiedExtension_iff.1 x.property
@@ -173,8 +192,8 @@ theorem unramifiedFrobenius_congr {x : Unramified E} (hx : x ∈ 𝒪[Unramified
   rw [hsub_eq, ValuativeExtension.valuation_algebraMap_lt_one_iff]
   exact valuation_frobeniusAlgEquiv_sub_pow (K := E) (L := L) ⟨xL, hxL1⟩
 
-/-- **Congruence of Frobenius on `𝒪[Breve E]`.** For every integer `x` of `Breve E`,
-`σ(x) − x^q` has valuation strictly less than `1`, i.e., lies in `𝓂[Breve E]`. -/
+/-- *Congruence of Frobenius on {lean}`𝒪[Breve E]`.* For every integer {lean}`x` of {lean}`Breve E`,
+$`\sigma(x) - x^q` has valuation strictly less than $`1`, i.e., lies in {lean}`𝓂[Breve E]`. -/
 theorem frobenius_congr {x : Breve E} (hx : x ∈ 𝒪[Breve E]) :
     valuation (Breve E) (frobenius E x - x ^ Nat.card 𝓀[E]) < 1 := by
   have hcont : Continuous fun z : 𝒪[Breve E] ↦ frobenius E z.val - z.val ^ Nat.card 𝓀[E] :=
@@ -198,14 +217,15 @@ theorem frobenius_congr {x : Breve E} (hx : x ∈ 𝒪[Breve E]) :
     map_one]
   exact unramifiedFrobenius_congr y.property
 
-/-- On `𝒪[Breve E]`, `integerFrobenius E x - x ^ q` lies in the maximal ideal `𝓂[Breve E]`. -/
+/-- On {lean}`𝒪[Breve E]`, $`\operatorname{integerFrobenius}(E)(x) - x^q` lies in the maximal ideal
+{lean}`𝓂[Breve E]`. -/
 theorem integerFrobenius_sub_pow_mem_maximalIdeal (x : 𝒪[Breve E]) :
     integerFrobenius E x - x ^ Nat.card 𝓀[E] ∈ 𝓂[Breve E] :=
   (frobenius E).integerAlgEquivOfMemInteger_sub_pow_mem_maximalIdeal
     frobenius_mem_integer_iff (fun _ hz ↦ frobenius_congr hz) x
 
-/-- Reduction modulo `𝓂[Breve E]` intertwines `integerFrobenius E` with the `q`-th power map on
-`𝓀[Breve E]`. -/
+/-- Reduction modulo {lean}`𝓂[Breve E]` intertwines {lean}`integerFrobenius E` with the $`q`-th
+power map on {lean}`𝓀[Breve E]`. -/
 @[simp]
 theorem residue_integerFrobenius (x : 𝒪[Breve E]) :
     IsLocalRing.residue 𝒪[Breve E] (integerFrobenius E x) =
@@ -213,15 +233,17 @@ theorem residue_integerFrobenius (x : 𝒪[Breve E]) :
   (frobenius E).residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one
     frobenius_mem_integer_iff (fun _ hz ↦ frobenius_congr hz) x
 
-/-- Reduction modulo `𝓂[Breve E]` intertwines the `n`-th power of `integerFrobenius E` with the
-`q^n`-th power map on `𝓀[Breve E]`. -/
+/-- Reduction modulo {lean}`𝓂[Breve E]` intertwines the {lean}`n`-th power of
+{lean}`integerFrobenius E` with the $`q^n`-th power map on {lean}`𝓀[Breve E]`. -/
 theorem residue_integerFrobenius_pow (n : ℕ) (x : 𝒪[Breve E]) :
     IsLocalRing.residue 𝒪[Breve E] ((integerFrobenius E ^ n) x) =
       IsLocalRing.residue 𝒪[Breve E] x ^ Nat.card 𝓀[E] ^ n :=
   (frobenius E).residue_integerAlgEquivOfMemInteger_pow_of_valuation_sub_pow_lt_one
     frobenius_mem_integer_iff (fun _ hz ↦ frobenius_congr hz) n x
 
-/-- For every `n : ℕ` and `x ∈ 𝒪[Breve E]`, `(σ ^ n)(x) ≡ x^{q^n} (mod 𝓂[Breve E])`. -/
+/-- For every $`n : \mathbb{N}` and {lean}`x ∈ 𝒪[Breve E]`,
+$`(\sigma^n)(x) \equiv x^{q^n} \pmod{\mathcal{m}[\operatorname{Breve} E]}`.
+-/
 theorem frobenius_pow_congr (n : ℕ) {x : Breve E} (hx : x ∈ 𝒪[Breve E]) :
     valuation (Breve E) ((frobenius E ^ n) x - x ^ Nat.card 𝓀[E] ^ n) < 1 :=
   (frobenius E).valuation_pow_sub_pow_lt_one_of_valuation_sub_pow_lt_one
@@ -229,7 +251,8 @@ theorem frobenius_pow_congr (n : ℕ) {x : Breve E} (hx : x ∈ 𝒪[Breve E]) :
 
 /-! ### Fixed points of Frobenius -/
 
-/-- An element of `Breve E` is fixed by Frobenius if and only if it belongs to the image of `E`. -/
+/-- An element of {lean}`Breve E` is fixed by Frobenius if and only if it belongs to the image of
+{lean}`E`. -/
 theorem frobenius_eq_self_iff {x : Breve E} :
     frobenius E x = x ↔ x ∈ Set.range (algebraMap E (Breve E)) := by
   let _ := IsTopologicalAddGroup.rightUniformSpace E
@@ -238,13 +261,13 @@ theorem frobenius_eq_self_iff {x : Breve E} :
     mapValueGroupWithZero_breve_surjective (frobenius E) (fun _ hz ↦ frobenius_congr hz) x
 
 variable (E) in
-/-- **The fixed field of Frobenius on `Breve E` is the base local field `E`.** -/
+/-- *The fixed field of Frobenius on {lean}`Breve E` is the base local field {lean}`E`.* -/
 theorem fixedPoints_frobenius :
     {x : Breve E | frobenius E x = x} = Set.range (algebraMap E (Breve E)) :=
   Set.ext fun _ ↦ frobenius_eq_self_iff
 
 variable (E) in
-/-- **The fixed ring of Frobenius on `𝒪[Breve E]` is `𝒪[E]`.** -/
+/-- *The fixed ring of Frobenius on {lean}`𝒪[Breve E]` is $`\mathcal{O}[E]`.* -/
 theorem fixedPoints_integerFrobenius :
     {x : 𝒪[Breve E] | integerFrobenius E x = x} = Set.range (algebraMap 𝒪[E] 𝒪[Breve E]) := by
   let _ := IsTopologicalAddGroup.rightUniformSpace E
@@ -254,15 +277,15 @@ theorem fixedPoints_integerFrobenius :
       frobenius_mem_integer_iff mapValueGroupWithZero_breve_surjective
       (fun _ hz ↦ frobenius_congr hz) x
 
-/-- The `n`-th power of Frobenius on `Breve E` extends the `n`-th power of the arithmetic
-Frobenius of `E^{ur}`. -/
+/-- The {lean}`n`-th power of Frobenius on {lean}`Breve E` extends the {lean}`n`-th power of the
+arithmetic Frobenius of $`E^{ur}`. -/
 @[simp]
 theorem frobenius_pow_coe (n : ℕ) (x : Unramified E) :
     (frobenius E ^ n) (x : Breve E) = ((unramifiedFrobenius E ^ n) x : Breve E) := by
   rw [frobenius_eq_galAction, ← map_pow, galAction_coe]
 
-/-- **The fixed field of `σ^n` (`n ≠ 0`) on `Breve E` is the unramified extension `E_n` of degree
-`n`.** -/
+/-- *The fixed field of $`\sigma^n` ($`n \ne 0`) on {lean}`Breve E` is the unramified extension
+$`E_n` of degree {lean}`n`.* -/
 theorem fixedPoints_frobenius_pow {n : ℕ} (hn : n ≠ 0) :
     {x : Breve E | (frobenius E ^ n) x = x} =
       Set.range ((↑) ∘ IntermediateField.inclusion
@@ -316,9 +339,10 @@ theorem fixedPoints_frobenius_pow {n : ℕ} (hn : n ≠ 0) :
   exact ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one
     hsurjL σL (fun _ hz ↦ hcardL ▸ frobenius_pow_congr n hz) x
 
-/-! ### Algebraic elements and transcendence of `Breve E` -/
+/-! ### Algebraic elements and transcendence of {lean}`Breve E` -/
 
-/-- **An element of `Breve E` is algebraic over `E` if and only if it belongs to `E^{ur}`.** -/
+/-- *An element of {lean}`Breve E` is algebraic over {lean}`E` if and only if it belongs to
+$`E^{ur}`.* -/
 theorem isAlgebraic_iff_mem_range_coe {x : Breve E} :
     IsAlgebraic E x ↔ x ∈ Set.range ((↑) : Unramified E → Breve E) := by
   refine ⟨fun hx ↦ ?_, ?_⟩
@@ -336,20 +360,20 @@ theorem isAlgebraic_iff_mem_range_coe {x : Breve E} :
     rw [hcoe, Polynomial.aeval_algHom_apply, hpy, map_zero]
 
 variable (E) in
-/-- **`Breve E` contains elements transcendental over `E` in every characteristic.** -/
+/-- *{lean}`Breve E` contains elements transcendental over {lean}`E` in every characteristic.* -/
 theorem exists_transcendental : ∃ x : Breve E, Transcendental E x :=
   ValuativeExtension.exists_transcendental_of_valuation_sub_pow_lt_one
     mapValueGroupWithZero_breve_surjective (frobenius E) Finite.one_lt_card
     (fun _ hz ↦ frobenius_congr hz)
 
 variable (E) in
-/-- **`Breve E` is not algebraic over `E` in any characteristic.** -/
+/-- *{lean}`Breve E` is not algebraic over {lean}`E` in any characteristic.* -/
 theorem not_isAlgebraic : ¬ Algebra.IsAlgebraic E (Breve E) := by
   obtain ⟨x, hx⟩ := exists_transcendental E
   exact fun h ↦ hx (h.isAlgebraic x)
 
-/-- For every principal unit `u ≡ 1 (mod 𝓂[E])`, the Frobenius eigenvector equation
-`σ(y) = u y` admits a nonzero solution in `Breve E`. -/
+/-- For every principal unit $`u \equiv 1 \pmod{\mathcal{m}[E]}`, the Frobenius eigenvector equation
+$`\sigma(y) = u y` admits a nonzero solution in {lean}`Breve E`. -/
 theorem exists_frobenius_eq_mul_of_sub_one_mem {u : 𝒪[E]} (hu : u - 1 ∈ 𝓂[E]) :
     ∃ y : Breve E, y ≠ 0 ∧ frobenius E y = algebraMap E (Breve E) (u : E) * y :=
   ValuativeExtension.exists_apply_eq_mul_of_sub_one_mem_maximalIdeal
@@ -357,10 +381,11 @@ theorem exists_frobenius_eq_mul_of_sub_one_mem {u : 𝒪[E]} (hu : u - 1 ∈ �
     (fun _ hz ↦ frobenius_congr hz) hu
 
 variable (E) in
-/-- **In characteristic zero, `Breve E` has infinite transcendence degree over `E`.** Following
-[Chen], Proposition 2.0.3, solving `σ(y_ℓ) = ℓ^{q-1} y_ℓ` for primes `ℓ` strictly exceeding the
-residue characteristic yields an infinite family of nonzero `σ`-eigenvectors with multiplicatively
-independent eigenvalues in `E`. -/
+/-- *In characteristic zero, {lean}`Breve E` has infinite transcendence degree over {lean}`E`.*
+Following \[Chen\], Proposition 2.0.3, solving
+$`\sigma(y_{\mathcal{l}}) = \mathcal{l}^{q-1} y_{\mathcal{l}}` for primes $`\mathcal{l}` strictly
+exceeding the residue characteristic yields an infinite family of nonzero $`\sigma`-eigenvectors
+with multiplicatively independent eigenvalues in {lean}`E`. -/
 theorem transcendenceDegree_infinite [CharZero E] :
     Cardinal.aleph0 ≤ Algebra.trdeg E (Breve E) := by
   classical
@@ -404,7 +429,7 @@ theorem transcendenceDegree_infinite [CharZero E] :
     ((Cardinal.lift_le.2 (Cardinal.aleph0_le_mk ι)).trans hle)
 
 variable (E) in
-/-- **In characteristic zero, `Breve E` has infinite transcendence degree over `E^{ur}`.** -/
+/-- *In characteristic zero, {lean}`Breve E` has infinite transcendence degree over $`E^{ur}`.* -/
 theorem transcendenceDegree_unramified_infinite [CharZero E] :
     Cardinal.aleph0 ≤ Algebra.trdeg (Unramified E) (Breve E) := by
   rw [trdeg_eq_of_isAlgebraic_base (R := E) (S := Unramified E) (A := Breve E)]

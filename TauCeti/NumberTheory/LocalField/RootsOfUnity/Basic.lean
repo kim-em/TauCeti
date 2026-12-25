@@ -9,20 +9,23 @@ public import TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 public import TauCeti.NumberTheory.LocalField.Units.Decomposition
 public import TauCeti.RingTheory.RootsOfUnity.PPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-power roots of unity in a local field
+# The $`p`-power roots of unity in a local field
 
-The `p`-power roots of unity form the `p`-primary component of the multiplicative group.
-In a nonarchimedean local field of characteristic different from `p`, this group is finite:
-every root has valuation zero (and is a principal unit when `p` is the residue
-characteristic), and sufficiently deep principal units have no `p`-power
+The $`p`-power roots of unity form the $`p`-primary component of the multiplicative group.
+In a nonarchimedean local field of characteristic different from $`p`, this group is finite:
+every root has valuation zero (and is a principal unit when $`p` is the residue
+characteristic), and sufficiently deep principal units have no $`p`-power
 torsion. The resulting injection into a finite unit-filtration quotient proves finiteness.
 A finite subgroup of a field's unit group is cyclic. These facts make its order an arithmetic
-invariant of finite extensions of `ℚ_p`.
+invariant of finite extensions of $`\mathbb{Q}_p`.
 
 The finiteness argument uses the unit-filtration results in this library. For the standard
-structure theorem see Serre, *Local Fields*, Chapter II, §§4–5.
+structure theorem see Serre, _Local Fields_, Chapter II, §§4–5.
 -/
 
 public section
@@ -33,17 +36,17 @@ section
 
 variable (p : ℕ) (K : Type*) [CommMonoid K]
 
-/-- The order of the `p`-power roots of unity, with finiteness made explicit. In local-field
-applications the witness is `finite_pPowerRootsOfUnity`. -/
+/-- The order of the {lean}`p`-power roots of unity, with finiteness made explicit. In local-field
+applications the witness is {forward}`finite_pPowerRootsOfUnity`. -/
 noncomputable def localRootOfUnityOrder
     (_h : Finite (pPowerRootsOfUnity p K)) : ℕ :=
   Nat.card (pPowerRootsOfUnity p K)
 
-/-- The order of the `p`-power roots of unity is the cardinality of its subgroup. -/
+/-- The order of the {lean}`p`-power roots of unity is the cardinality of its subgroup. -/
 @[simp] theorem localRootOfUnityOrder_def (h : Finite (pPowerRootsOfUnity p K)) :
     localRootOfUnityOrder p K h = Nat.card (pPowerRootsOfUnity p K) := (rfl)
 
-/-- The order of a finite `p`-power root group is positive. -/
+/-- The order of a finite {lean}`p`-power root group is positive. -/
 theorem localRootOfUnityOrder_pos (h : Finite (pPowerRootsOfUnity p K)) :
     0 < localRootOfUnityOrder p K h := by
   rw [localRootOfUnityOrder_def]
@@ -52,14 +55,14 @@ theorem localRootOfUnityOrder_pos (h : Finite (pPowerRootsOfUnity p K)) :
 
 variable [Fact p.Prime]
 
-/-- The order of the `p`-power roots of unity is a power of `p`. -/
+/-- The order of the {lean}`p`-power roots of unity is a power of {lean}`p`. -/
 theorem localRootOfUnityOrder_isPow (h : Finite (pPowerRootsOfUnity p K)) :
     ∃ n : ℕ, localRootOfUnityOrder p K h = p ^ n := by
   rw [localRootOfUnityOrder_def]
   let _ := h
   exact IsPGroup.iff_card.mp CommGroup.primaryComponent.isPGroup
 
-/-- If the `p`-power roots of unity have order two, then `p = 2`. -/
+/-- If the {lean}`p`-power roots of unity have order two, then $`p = 2`. -/
 theorem prime_eq_two_of_localRootOfUnityOrder_eq_two
     (h : Finite (pPowerRootsOfUnity p K))
     (horder : localRootOfUnityOrder p K h = 2) : p = 2 := by
@@ -75,7 +78,7 @@ theorem prime_eq_two_of_localRootOfUnityOrder_eq_two
       (Fact.out : p.Prime).ne_one
 
 omit [Fact p.Prime] in
-/-- Once the `p`-power roots of unity are finite, a single level of the root tower contains
+/-- Once the {lean}`p`-power roots of unity are finite, a single level of the root tower contains
 them all: that level is their order. -/
 theorem pPowerRootsOfUnity_eq_rootsOfUnity_order
     (h : Finite (pPowerRootsOfUnity p K)) :
@@ -101,8 +104,8 @@ section
 
 variable (p : ℕ) (K : Type*) [CommRing K] [IsDomain K]
 
-/-- A domain with finitely many `p`-power roots of unity contains a primitive `p^n`-th root
-precisely when `p^n` divides the order of their group. -/
+/-- A domain with finitely many {lean}`p`-power roots of unity contains a primitive $`p^n`-th root
+precisely when $`p^n` divides the order of their group. -/
 theorem primitiveRoot_pow_iff_dvd_localRootOfUnityOrder_of_finite
     [NeZero p] (hfinite : Finite (pPowerRootsOfUnity p K)) (n : ℕ) :
     (∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) ↔
@@ -143,7 +146,7 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 omit [Fact p.Prime] in
-/-- Every `p`-power root of unity has valuation zero. -/
+/-- Every {lean}`p`-power root of unity has valuation zero. -/
 theorem pPowerRootsOfUnity_le_unitFiltration_zero (hp : p ≠ 0) :
     pPowerRootsOfUnity p K ≤ unitFiltration K 0 := by
   rw [pPowerRootsOfUnity_eq_iSup_rootsOfUnity]
@@ -151,10 +154,10 @@ theorem pPowerRootsOfUnity_le_unitFiltration_zero (hp : p ≠ 0) :
 
 open _root_.ValuativeRel in
 omit [Fact p.Prime] in
-/-- **The `p`-power roots of unity are principal units.** In a nonarchimedean local field whose
-residue field has characteristic `p`, every root of unity of `p`-power order lies in `U(K,1)`:
-its reduction is a `p`-power root of unity of the residue field, which is `1` because the
-Frobenius of the residue field is injective. -/
+/-- *The {lean}`p`-power roots of unity are principal units.* In a nonarchimedean local field whose
+residue field has characteristic {lean}`p`, every root of unity of {lean}`p`-power order lies in
+$`U(K,1)`: its reduction is a {lean}`p`-power root of unity of the residue field, which is $`1`
+because the Frobenius of the residue field is injective. -/
 theorem pPowerRootsOfUnity_le_unitFiltration_one [CharP 𝓀[K] p] :
     pPowerRootsOfUnity p K ≤ unitFiltration K 1 := by
   have : Fact p.Prime := ⟨CharP.char_is_prime 𝓀[K] p⟩
@@ -173,7 +176,8 @@ theorem pPowerRootsOfUnity_le_unitFiltration_one [CharP 𝓀[K] p] :
   rw [← hx', mem_unitFiltration_one_iff_residue_eq_one]
   simpa using hres
 
-/-- A sufficiently deep principal-unit group contains no nontrivial `p`-power root of unity. -/
+/-- A sufficiently deep principal-unit group contains no nontrivial {lean}`p`-power root of unity.
+-/
 theorem disjoint_pPowerRootsOfUnity_unitFiltration {i : ℕ} (hpK : (p : K) ≠ 0)
     (hi : natCastValuation K p hpK < (p - 1) * i) :
     Disjoint (pPowerRootsOfUnity p K) (unitFiltration K i) := by
@@ -191,8 +195,8 @@ theorem disjoint_pPowerRootsOfUnity_unitFiltration {i : ℕ} (hpK : (p : K) ≠ 
     let ⟨n, hn⟩ := (mem_pPowerRootsOfUnity_iff p K x).mp hx
     hpow n x hxi hn
 
-/-- The `p`-power roots of unity in a local field of characteristic different from `p` form a
-finite group. -/
+/-- The {lean}`p`-power roots of unity in a local field of characteristic different from {lean}`p`
+form a finite group. -/
 theorem finite_pPowerRootsOfUnity (hpK : (p : K) ≠ 0) :
     Finite (pPowerRootsOfUnity p K) := by
   let i := natCastValuation K p hpK + 1
@@ -226,8 +230,8 @@ theorem finite_pPowerRootsOfUnity (hpK : (p : K) ≠ 0) :
   have h1 : x.val * y.val⁻¹ = 1 := Subgroup.disjoint_def.mp hdisjoint hroot hmem
   exact Subtype.ext (mul_inv_eq_one.mp h1)
 
-/-- A local field contains a primitive `p^n`-th root of unity precisely when `p^n` divides
-the order of its `p`-power root group. -/
+/-- A local field contains a primitive $`p^n`-th root of unity precisely when $`p^n` divides
+the order of its {lean}`p`-power root group. -/
 theorem primitiveRoot_pow_iff_dvd_localRootOfUnityOrder (hpK : (p : K) ≠ 0)
     (n : ℕ) :
     (∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) ↔
@@ -235,8 +239,8 @@ theorem primitiveRoot_pow_iff_dvd_localRootOfUnityOrder (hpK : (p : K) ≠ 0)
   primitiveRoot_pow_iff_dvd_localRootOfUnityOrder_of_finite
     p K (finite_pPowerRootsOfUnity hpK) n
 
-/-- A local field contains a primitive `p`-th root of unity exactly when `p` divides the
-order of its `p`-power root group. -/
+/-- A local field contains a primitive {lean}`p`-th root of unity exactly when {lean}`p` divides the
+order of its {lean}`p`-power root group. -/
 theorem primitiveRoot_iff_dvd_localRootOfUnityOrder (hpK : (p : K) ≠ 0) :
     (∃ ζ : K, IsPrimitiveRoot ζ p) ↔
       p ∣ localRootOfUnityOrder p K (finite_pPowerRootsOfUnity hpK) := by
@@ -245,7 +249,7 @@ theorem primitiveRoot_iff_dvd_localRootOfUnityOrder (hpK : (p : K) ≠ 0) :
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- In a dyadic local field, the `2`-power root group has order greater than two exactly when
+/-- In a dyadic local field, the $`2`-power root group has order greater than two exactly when
 there is a primitive fourth root of unity. This distinguishes the two dyadic presentation
 branches. -/
 theorem localRootOfUnityOrder_ne_two_iff (h2 : (2 : K) ≠ 0) :

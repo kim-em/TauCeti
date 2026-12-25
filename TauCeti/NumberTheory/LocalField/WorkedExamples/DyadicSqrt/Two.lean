@@ -13,58 +13,65 @@ public import TauCeti.NumberTheory.LocalField.Squares
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
 import TauCeti.FieldTheory.Kummer.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ramification of `ℚ₂(√2)`
+# Ramification of $`\mathbb{Q}_2(\sqrt{2})`
 
-Adjoining a root of `X² - 2` gives a totally ramified quadratic extension of `ℚ₂`.
-Its root is a uniformizer, its residue field has two elements, and its different and
-discriminant exponents are both three. The nonidentity automorphism sends `√2` to `-√2`,
-so its displacement at the integral generator has valuation three. Consequently the lower
-ramification groups are the whole Galois group through index two and trivial from index three.
+Adjoining a root of $`X^2 - 2` gives a totally ramified quadratic extension of $`\mathbb{Q}_2`. Its
+root is a uniformizer, its residue field has two elements, and its different and discriminant
+exponents are both three. The nonidentity automorphism sends $`\sqrt{2}` to $`-\sqrt{2}`, so its
+displacement at the integral generator has valuation three. Consequently the lower ramification
+groups are the whole Galois group through index two and trivial from index three.
 
-This explicit filtration is useful for comparing lower numbering in the dyadic cyclotomic
-extension with its quadratic subextension: the third lower group of `ℚ₂(√2)/ℚ₂` is trivial.
+This explicit filtration is useful for comparing lower numbering in the dyadic cyclotomic extension
+with its quadratic subextension: the third lower group of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is
+trivial.
 
 ## Main definitions
 
-* `TauCeti.DyadicSqrtTwo`: the local field `ℚ₂(√2)`.
-* `TauCeti.DyadicSqrtTwo.sqrtTwo`: its distinguished square root of two.
-* `TauCeti.DyadicSqrtTwo.integerSqrtTwo`: the same generator in its ring of integers.
+* {forward}`TauCeti.DyadicSqrtTwo`: the local field $`\mathbb{Q}_2(\sqrt{2})`.
+* {forward}`TauCeti.DyadicSqrtTwo.sqrtTwo`: its distinguished square root of two.
+* {forward}`TauCeti.DyadicSqrtTwo.integerSqrtTwo`: the same generator in its ring of integers.
 
 ## Main results
 
-* `TauCeti.DyadicSqrtTwo.sqrtTwo_sq` and `TauCeti.DyadicSqrtTwo.minpoly_sqrtTwo`:
+* {forward}`TauCeti.DyadicSqrtTwo.sqrtTwo_sq` and {forward}`TauCeti.DyadicSqrtTwo.minpoly_sqrtTwo`:
   the generator equation and minimal polynomial.
-* `TauCeti.DyadicSqrtTwo.adjoin_sqrtTwo_eq_top` and
-  `TauCeti.DyadicSqrtTwo.adjoin_integerSqrtTwo_eq_top`: field and integral generation.
-* `TauCeti.DyadicSqrtTwo.irreducible_integerSqrtTwo`: the generator is a uniformizer.
-* `TauCeti.DyadicSqrtTwo.isEisensteinAt_X_sq_sub_two` and
-  `TauCeti.DyadicSqrtTwo.isRoot_integerSqrtTwo`:
+* {forward}`TauCeti.DyadicSqrtTwo.adjoin_sqrtTwo_eq_top` and
+  {forward}`TauCeti.DyadicSqrtTwo.adjoin_integerSqrtTwo_eq_top`: field and integral generation.
+* {forward}`TauCeti.DyadicSqrtTwo.irreducible_integerSqrtTwo`: the generator is a uniformizer.
+* {forward}`TauCeti.DyadicSqrtTwo.isEisensteinAt_X_sq_sub_two` and
+  {forward}`TauCeti.DyadicSqrtTwo.isRoot_integerSqrtTwo`:
   the Eisenstein polynomial and its integral root.
-* `TauCeti.DyadicSqrtTwo.finrank_eq_two`, `TauCeti.DyadicSqrtTwo.ramificationIndex_eq_two`,
-  `TauCeti.DyadicSqrtTwo.absoluteRamificationIndex_eq_two`,
-  `TauCeti.DyadicSqrtTwo.dyadicLevel_eq_two`,
-  `TauCeti.DyadicSqrtTwo.inertiaDegree_eq_one`, and
-  `TauCeti.DyadicSqrtTwo.natCard_residueField`: the degree, ramification, and residue invariants.
-* `TauCeti.DyadicSqrtTwo.isTotallyRamified` and `TauCeti.DyadicSqrtTwo.not_isUnramified`:
-  the ramification predicates.
-* `TauCeti.DyadicSqrtTwo.apply_sqrtTwo_of_ne_one`,
-  `TauCeti.DyadicSqrtTwo.addVal_smul_sub_integerSqrtTwo_of_ne_one`, and
-  `TauCeti.DyadicSqrtTwo.lowerIndex_of_ne_one`: the nonidentity automorphism and its lower index.
-* `TauCeti.DyadicSqrtTwo.lowerRamificationGroup_eq`: the complete lower filtration.
-* `TauCeti.DyadicSqrtTwo.differentExponent_eq_three` and
-  `TauCeti.DyadicSqrtTwo.discriminantExponent_eq_three`: both exponents are three.
+* {forward}`TauCeti.DyadicSqrtTwo.finrank_eq_two`,
+  {forward}`TauCeti.DyadicSqrtTwo.ramificationIndex_eq_two`,
+  {forward}`TauCeti.DyadicSqrtTwo.absoluteRamificationIndex_eq_two`,
+  {forward}`TauCeti.DyadicSqrtTwo.dyadicLevel_eq_two`,
+  {forward}`TauCeti.DyadicSqrtTwo.inertiaDegree_eq_one`, and
+  {forward}`TauCeti.DyadicSqrtTwo.natCard_residueField`: the degree, ramification, and residue
+  invariants.
+* {forward}`TauCeti.DyadicSqrtTwo.isTotallyRamified` and
+  {forward}`TauCeti.DyadicSqrtTwo.not_isUnramified`: the ramification predicates.
+* {forward}`TauCeti.DyadicSqrtTwo.apply_sqrtTwo_of_ne_one`,
+  {forward}`TauCeti.DyadicSqrtTwo.addVal_smul_sub_integerSqrtTwo_of_ne_one`, and
+  {forward}`TauCeti.DyadicSqrtTwo.lowerIndex_of_ne_one`: the nonidentity automorphism and its lower
+  index.
+* {forward}`TauCeti.DyadicSqrtTwo.lowerRamificationGroup_eq`: the complete lower filtration.
+* {forward}`TauCeti.DyadicSqrtTwo.differentExponent_eq_three` and
+  {forward}`TauCeti.DyadicSqrtTwo.discriminantExponent_eq_three`: both exponents are three.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §6 and Chapter IV, §1.
+* J.-P. Serre, _Local Fields_, Chapter III, §6 and Chapter IV, §1.
 
 ## Formal sources
 
 The construction is adapted from
-`TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Five.Basic` and
-`TauCeti.NumberTheory.LocalField.WorkedExamples.NonGaloisCubic`.
+{module -checked}`TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Five.Basic` and
+{module -checked}`TauCeti.NumberTheory.LocalField.WorkedExamples.NonGaloisCubic`.
 -/
 
 public section
@@ -75,7 +82,8 @@ open scoped IntermediateField
 
 namespace TauCeti
 
-/-- The local field `ℚ₂(√2)`, obtained by adjoining a root of `X² - 2` to `ℚ₂`. -/
+/-- The local field $`\mathbb{Q}_2(\sqrt{2})`, obtained by adjoining a root of $`X^2 - 2` to
+$`\mathbb{Q}_2`. -/
 def DyadicSqrtTwo : Type := AdjoinRoot (X ^ 2 - C 2 : ℚ_[2][X])
 
 namespace DyadicSqrtTwo
@@ -111,26 +119,26 @@ instance : ValuativeExtension ℚ_[2] DyadicSqrtTwo :=
 instance : IsNonarchimedeanLocalField DyadicSqrtTwo :=
   finiteExtension_isNonarchimedeanLocalField ℚ_[2] DyadicSqrtTwo
 
-/-- The square root `√2` generating `ℚ₂(√2)`, the class of `X`. -/
+/-- The square root $`\sqrt{2}` generating $`\mathbb{Q}_2(\sqrt{2})`, the class of {name}`X`. -/
 def sqrtTwo : DyadicSqrtTwo := AdjoinRoot.root (X ^ 2 - C 2 : ℚ_[2][X])
 
-/-- The defining equation of the generator `√2`. -/
+/-- The defining equation of the generator $`\sqrt{2}`. -/
 @[simp]
 theorem sqrtTwo_sq : sqrtTwo ^ 2 = 2 :=
   (AdjoinRoot.root_X_pow_sub_C_pow 2 (2 : ℚ_[2])).trans (map_ofNat _ 2)
 
-/-- The minimal polynomial of `√2` over `ℚ₂` is `X² - 2`. -/
+/-- The minimal polynomial of $`\sqrt{2}` over $`\mathbb{Q}_2` is $`X^2 - 2`. -/
 @[simp]
 theorem minpoly_sqrtTwo : minpoly ℚ_[2] sqrtTwo = X ^ 2 - C 2 := by
   exact (AdjoinRoot.minpoly_root
     (Fact.out : Irreducible (X ^ 2 - C 2 : ℚ_[2][X])).ne_zero).trans
     (by simp [leadingCoeff_X_pow_sub_C (by norm_num : 0 < (2 : ℕ))])
 
-/-- `√2` generates `ℚ₂(√2)` as a field extension of `ℚ₂`. -/
+/-- $`\sqrt{2}` generates $`\mathbb{Q}_2(\sqrt{2})` as a field extension of $`\mathbb{Q}_2`. -/
 theorem adjoin_sqrtTwo_eq_top : ℚ_[2]⟮sqrtTwo⟯ = ⊤ :=
   IntermediateField.adjoin_root_eq_top _
 
-/-- The degree of `ℚ₂(√2)/ℚ₂` is two. -/
+/-- The degree of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is two. -/
 @[simp]
 theorem finrank_eq_two : Module.finrank ℚ_[2] DyadicSqrtTwo = 2 := by
   rw [powerBasis.finrank, powerBasis, AdjoinRoot.powerBasis_dim, natDegree_X_pow_sub_C]
@@ -146,7 +154,7 @@ instance : IsGalois ℚ_[2] DyadicSqrtTwo :=
 private theorem integral_sqrtTwo : IsIntegral 𝒪[ℚ_[2]] sqrtTwo :=
   ⟨X ^ 2 - C 2, by monicity!, by simp [map_ofNat]⟩
 
-/-- `√2`, viewed as an element of the ring of integers. -/
+/-- $`\sqrt{2}`, viewed as an element of the ring of integers. -/
 def integerSqrtTwo : 𝒪[DyadicSqrtTwo] :=
   ⟨sqrtTwo, (Valuation.Integers.isIntegral_iff_valuation_le_one
     (Valuation.integer.integers (valuation ℚ_[2])) _).1 integral_sqrtTwo⟩
@@ -154,76 +162,76 @@ def integerSqrtTwo : 𝒪[DyadicSqrtTwo] :=
 @[simp]
 theorem coe_integerSqrtTwo : (integerSqrtTwo : DyadicSqrtTwo) = sqrtTwo := (rfl)
 
-/-- The integer-ring inclusion sends `2` to `2` in `ℚ₂(√2)`. -/
+/-- The integer-ring inclusion sends $`2` to $`2` in $`\mathbb{Q}_2(\sqrt{2})`. -/
 @[simp]
 theorem coe_ofNat_two : ((2 : 𝒪[DyadicSqrtTwo]) : DyadicSqrtTwo) = 2 :=
   map_ofNat (Subring.subtype 𝒪[DyadicSqrtTwo]) 2
 
-/-- The integer generator `√2` is a root of `X² - 2` over `𝒪[ℚ₂]`. -/
+/-- The integer generator $`\sqrt{2}` is a root of $`X^2 - 2` over $`\mathcal{O}[\mathbb{Q}_2]`. -/
 theorem isRoot_integerSqrtTwo :
     ((X ^ 2 - C 2 : 𝒪[ℚ_[2]][X]).map
       (algebraMap 𝒪[ℚ_[2]] 𝒪[DyadicSqrtTwo])).IsRoot integerSqrtTwo := by
   apply Subtype.ext
   simp [map_ofNat]
 
-/-- The polynomial `X² - 2` is Eisenstein over the integer ring of `ℚ₂`. -/
+/-- The polynomial $`X^2 - 2` is Eisenstein over the integer ring of $`\mathbb{Q}_2`. -/
 theorem isEisensteinAt_X_sq_sub_two :
     (X ^ 2 - C 2 : 𝒪[ℚ_[2]][X]).IsEisensteinAt 𝓂[ℚ_[2]] :=
   isEisensteinAt_X_pow_sub_C_of_irreducible (Padic.irreducible_natCast_self 2) (by decide)
 
-/-- `√2` is a uniformizer of the integer ring of `ℚ₂(√2)`. -/
+/-- $`\sqrt{2}` is a uniformizer of the integer ring of $`\mathbb{Q}_2(\sqrt{2})`. -/
 theorem irreducible_integerSqrtTwo : Irreducible integerSqrtTwo :=
   irreducible_of_eisenstein_adjoin_eq_top _ isEisensteinAt_X_sq_sub_two _ isRoot_integerSqrtTwo
     adjoin_sqrtTwo_eq_top
 
-/-- The ramification index of `ℚ₂(√2)/ℚ₂` is two. -/
+/-- The ramification index of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is two. -/
 @[simp]
 theorem ramificationIndex_eq_two : ramificationIndex ℚ_[2] DyadicSqrtTwo = 2 := by
   simpa using ramificationIndex_eq_natDegree_of_eisenstein_adjoin_eq_top
     _ isEisensteinAt_X_sq_sub_two _ isRoot_integerSqrtTwo adjoin_sqrtTwo_eq_top
 
-/-- The absolute ramification index of `ℚ₂(√2)` is two. -/
+/-- The absolute ramification index of $`\mathbb{Q}_2(\sqrt{2})` is two. -/
 @[simp high] -- Compute the index before the general valuation comparison changes its form.
 theorem absoluteRamificationIndex_eq_two : absoluteRamificationIndex DyadicSqrtTwo 2 = 2 := by
   rw [absoluteRamificationIndex_tower ℚ_[2] 2 DyadicSqrtTwo, ramificationIndex_eq_two,
     absoluteRamificationIndex_padic, mul_one]
 
-/-- The normalized valuation `v_K(2)` of `2` in `K = ℚ₂(√2)` is the absolute ramification index
-`2`. -/
+/-- The normalized valuation $`v_K(2)` of $`2` in $`K = \mathbb{Q}_2(\sqrt{2})` is the absolute
+ramification index $`2`. -/
 theorem dyadicLevel_eq_two (h2 : (2 : DyadicSqrtTwo) ≠ 0) :
     dyadicLevel DyadicSqrtTwo h2 = 2 := by
   rw [dyadicLevel_def]
   exact (absoluteRamificationIndex_eq_natCastValuation (K := DyadicSqrtTwo) (p := 2)).symm.trans
     absoluteRamificationIndex_eq_two
 
-/-- The residue degree of `ℚ₂(√2)/ℚ₂` is one. -/
+/-- The residue degree of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is one. -/
 @[simp]
 theorem inertiaDegree_eq_one : inertiaDegree ℚ_[2] DyadicSqrtTwo = 1 :=
   inertiaDegree_eq_one_of_eisenstein_adjoin_eq_top _ isEisensteinAt_X_sq_sub_two _
     isRoot_integerSqrtTwo
     adjoin_sqrtTwo_eq_top
 
-/-- `ℚ₂(√2)/ℚ₂` is totally ramified. -/
+/-- $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is totally ramified. -/
 theorem isTotallyRamified : IsTotallyRamified ℚ_[2] DyadicSqrtTwo :=
   (isTotallyRamified_iff_inertiaDegree_eq_one _ _).2 inertiaDegree_eq_one
 
-/-- The residue field of `ℚ₂(√2)` has two elements. -/
+/-- The residue field of $`\mathbb{Q}_2(\sqrt{2})` has two elements. -/
 @[simp high]
 theorem natCard_residueField : Nat.card 𝓀[DyadicSqrtTwo] = 2 := by
   rw [TauCeti.natCard_residueField (K := ℚ_[2]), inertiaDegree_eq_one,
     Padic.natCard_residueField, pow_one]
 
-/-- The extension `ℚ₂(√2)/ℚ₂` is ramified. -/
+/-- The extension $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is ramified. -/
 theorem not_isUnramified : ¬IsUnramified ℚ_[2] DyadicSqrtTwo := by
   rw [isUnramified_iff_ramificationIndex_eq_one, ramificationIndex_eq_two]
   norm_num
 
-/-- The ring of integers is `𝒪[ℚ₂][√2]`. -/
+/-- The ring of integers is $`\mathcal{O}[\mathbb{Q}_2][\sqrt{2}]`. -/
 theorem adjoin_integerSqrtTwo_eq_top : Algebra.adjoin 𝒪[ℚ_[2]] {integerSqrtTwo} = ⊤ :=
   algebra_adjoin_eq_top_of_eisenstein_adjoin_eq_top
     isEisensteinAt_X_sq_sub_two isRoot_integerSqrtTwo adjoin_sqrtTwo_eq_top
 
-/-- Every nonidentity automorphism sends `√2` to `-√2`. -/
+/-- Every nonidentity automorphism sends $`\sqrt{2}` to $`-\sqrt{2}`. -/
 @[simp]
 theorem apply_sqrtTwo_of_ne_one {σ : DyadicSqrtTwo ≃ₐ[ℚ_[2]] DyadicSqrtTwo} (hσ : σ ≠ 1) :
     σ sqrtTwo = -sqrtTwo := by
@@ -232,7 +240,7 @@ theorem apply_sqrtTwo_of_ne_one {σ : DyadicSqrtTwo ≃ₐ[ℚ_[2]] DyadicSqrtTw
   exact AlgEquiv.coe_toAlgHom_injective (AdjoinRoot.algHom_ext h)
 
 /-- The displacement of any nonidentity automorphism at the integral generator has valuation
-three: `v(-√2 - √2) = v(2) + v(√2) = 2 + 1`. -/
+three: $`v(-\sqrt{2} - \sqrt{2}) = v(2) + v(\sqrt{2}) = 2 + 1`. -/
 @[simp]
 theorem addVal_smul_sub_integerSqrtTwo_of_ne_one
     {σ : DyadicSqrtTwo ≃ₐ[ℚ_[2]] DyadicSqrtTwo} (hσ : σ ≠ 1) :
@@ -280,7 +288,7 @@ theorem lowerRamificationGroup_eq (i : ℤ) :
       norm_cast
       omega
 
-/-- The different exponent of `ℚ₂(√2)/ℚ₂` is three. -/
+/-- The different exponent of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is three. -/
 @[simp]
 theorem differentExponent_eq_three : differentExponent ℚ_[2] DyadicSqrtTwo = 3 := by
   have h := differentExponent_eq_of_lowerRamificationGroup_eq_at_zero_eq_bot
@@ -289,7 +297,7 @@ theorem differentExponent_eq_three : differentExponent ℚ_[2] DyadicSqrtTwo = 3
     ramificationIndex_eq_two] at h
   exact h
 
-/-- The local discriminant exponent of `ℚ₂(√2)/ℚ₂` is three. -/
+/-- The local discriminant exponent of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is three. -/
 @[simp]
 theorem discriminantExponent_eq_three : discriminantExponent ℚ_[2] DyadicSqrtTwo = 3 := by
   rw [discriminantExponent_eq_inertiaDegree_mul_differentExponent, inertiaDegree_eq_one,

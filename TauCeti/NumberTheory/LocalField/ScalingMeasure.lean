@@ -11,50 +11,59 @@ public import TauCeti.NumberTheory.LocalField.Haar.Character
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.NumberTheory.LocalField.NormedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `β`-scaling measure of a nonarchimedean local field
+# The $`\beta`-scaling measure of a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field whose residue field has `q` elements, with normalized
-absolute value `|x|_K` and an additive Haar measure `μ`. For a real exponent `β`, this file
+Let $`K` be a nonarchimedean local field whose residue field has $`q` elements, with normalized
+absolute value $`|x|_K` and an additive Haar measure $`\mu`. For a real exponent $`\beta`, this file
 introduces the density
 
-`scalingDensity K β x = (1 - q ^ (-β)) / (1 - q⁻¹) * |x|_K ^ (β - 1)` for `x ≠ 0`,
+$`\operatorname{scalingDensity}(K, \beta, x) = \frac{1 - q^{-\beta}}{1 - q^{-1}} \cdot |x|_K^{\beta - 1}`
+for $`x \ne 0`,
 
-with value `0` at `x = 0`, and studies the measure `μ.withDensity (scalingDensity K β)`. Up to the
-constant, this is the measure `|x|_K ^ (β - 1) dx`; the constant is chosen so that, for `β > 0`,
-the measure gives `𝒪[K]` the same mass as `μ` does. When `μ` is the Haar measure normalized by
-`μ 𝒪[K] = 1`, its restriction to `𝒪[K]` is then a probability measure.
+with value $`0` at $`x = 0`, and studies the measure $`\mu` with density
+$`\operatorname{scalingDensity}(K, \beta)` (via {name}`MeasureTheory.Measure.withDensity`). Up to
+the constant, this is the measure $`|x|_K^{\beta - 1} \, dx`; the constant is chosen so that, for
+$`\beta > 0`, the measure gives $`\mathcal{O}[K]` the same mass as $`\mu` does. When $`\mu` is the
+Haar measure normalized by $`\mu \mathcal{O}[K] = 1`, its restriction to $`\mathcal{O}[K]` is then a
+probability measure.
 
-Multiplication by `a ∈ K` scales the measure by `|a|_K ^ β` (Haar measure itself is the case
-`β = 1`), and for `β > 0` the shell `|x|_K = q ^ (-k)` of elements of valuation `k` has mass
-`(1 - q ^ (-β)) q ^ (-kβ) μ(𝒪[K])`; for `β ≤ 0` the density, hence every mass, vanishes. At a
-prime `p` and `K = ℚ_[p]` these are the local factors of Neshveyev's measure `μ_β` on the finite
-adeles, the measure whose rational scaling law `μ_β(r⁻¹ E) = r ^ β μ_β(E)`, for positive
-rationals `r`, underlies the classification of the KMS states of the Bost–Connes system.
+Multiplication by $`a \in K` scales the measure by $`|a|_K^{\beta}` (Haar measure itself is the case
+$`\beta = 1`), and for $`\beta > 0` the shell $`|x|_K = q^{-k}` of elements of valuation $`k` has
+mass $`(1 - q^{-\beta}) q^{-k\beta} \mu(\mathcal{O}[K])`; for $`\beta \le 0` the density, hence
+every mass, vanishes. At a prime $`p` and $`K = \mathbb{Q}_p` these are the local factors of
+Neshveyev's measure $`\mu_{\beta}` on the finite adeles, the measure whose rational scaling law
+$`\mu_{\beta}(r^{-1} E) = r^{\beta} \mu_{\beta}(E)`, for positive rationals $`r`, underlies the
+classification of the KMS states of the Bost–Connes system.
 
 ## Main definitions
 
-* `TauCeti.scalingDensity`: the normalized density `|x|_K ^ (β - 1)`, vanishing at `0`.
+* {forward}`TauCeti.scalingDensity`: the normalized density $`|x|_K^{\beta - 1}`, vanishing at $`0`.
 
 ## Main results
 
-* `MeasureTheory.Measure.withDensity_scalingDensity_setOf_eq_zpow`: for `β > 0` the shell
-  `|x|_K = q ^ (-k)` has mass `(1 - q ^ (-β)) q ^ (-kβ) μ(𝒪[K])`, for every integer `k`; the
-  statement truncates the real factor at `0`, matching the zero mass for `β ≤ 0`.
-* `MeasureTheory.Measure.withDensity_scalingDensity_integer`: for `β > 0`, the ring of integers
-  has mass `μ(𝒪[K])`.
-* `MeasureTheory.Measure.withDensity_scalingDensity_smul` and
-  `MeasureTheory.Measure.map_smul_withDensity_scalingDensity`: multiplication by `a` scales the
-  measure by `|a|_K ^ β`, and pushes it forward to `|a|_K ^ (-β)` times itself.
-* `MeasureTheory.Measure.withDensity_scalingDensity_one`: at `β = 1` the measure is `μ`.
-* `MeasureTheory.Measure.isFiniteMeasureOnCompacts_withDensity_scalingDensity`: compact sets have
-  finite mass.
+* {forward}`MeasureTheory.Measure.withDensity_scalingDensity_setOf_eq_zpow`: for $`\beta > 0` the
+  shell $`|x|_K = q^{-k}` has mass $`(1 - q^{-\beta}) q^{-k\beta} \mu(\mathcal{O}[K])`, for every
+  integer $`k`; the statement truncates the real factor at $`0`, matching the zero mass for
+  $`\beta \le 0`.
+* {forward}`MeasureTheory.Measure.withDensity_scalingDensity_integer`: for $`\beta > 0`, the ring of
+  integers has mass $`\mu(\mathcal{O}[K])`.
+* {forward}`MeasureTheory.Measure.withDensity_scalingDensity_smul` and
+  {forward}`MeasureTheory.Measure.map_smul_withDensity_scalingDensity`: multiplication by $`a`
+  scales the measure by $`|a|_K^{\beta}`, and pushes it forward to $`|a|_K^{-\beta}` times itself.
+* {forward}`MeasureTheory.Measure.withDensity_scalingDensity_one`: at $`\beta = 1` the measure is
+  $`\mu`.
+* {forward}`MeasureTheory.Measure.isFiniteMeasureOnCompacts_withDensity_scalingDensity`: compact
+  sets have finite mass.
 
 ## References
 
 * S. Neshveyev, *Ergodicity of the action of the positive rationals on the group of finite adeles
-  and the Bost–Connes phase transition theorem*, Proc. Amer. Math. Soc. **130** (2002),
+  and the Bost–Connes phase transition theorem*, Proc. Amer. Math. Soc. *130* (2002),
   2999–3003, arXiv:math/0002141, pp. 1–2.
 -/
 
@@ -70,10 +79,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 open scoped Classical in
 variable (K) in
-/-- The normalized `β`-scaling density on a nonarchimedean local field `K`: the function
-`x ↦ (1 - q ^ (-β)) / (1 - q⁻¹) * |x|_K ^ (β - 1)` away from `0`, with value `0` at `0`, where
-`q` is the cardinality of the residue field. For `β ≤ 0` the constant is not positive, and the
-density vanishes identically. -/
+/-- The normalized {lean}`β`-scaling density on a nonarchimedean local field {lean}`K`: the function
+$`x \mapsto \frac{1 - q^{-\beta}}{1 - q^{-1}} \cdot |x|_K^{\beta - 1}` away from $`0`, with value
+$`0` at $`0`, where $`q` is the cardinality of the residue field. For $`\beta \le 0` the constant is
+not positive, and the density vanishes identically. -/
 noncomputable def scalingDensity (β : ℝ) (x : K) : ℝ≥0∞ :=
   if x = 0 then 0 else
     ENNReal.ofReal ((1 - (Nat.card 𝓀[K] : ℝ) ^ (-β)) / (1 - (Nat.card 𝓀[K] : ℝ)⁻¹) *
@@ -81,19 +90,20 @@ noncomputable def scalingDensity (β : ℝ) (x : K) : ℝ≥0∞ :=
 
 variable {β : ℝ}
 
-/-- The density vanishes at `0`. -/
+/-- The density vanishes at $`0`. -/
 @[simp]
 theorem scalingDensity_apply_zero (β : ℝ) : scalingDensity K β 0 = 0 := by
   simp [scalingDensity]
 
-/-- Away from `0`, the density is `(1 - q ^ (-β)) / (1 - q⁻¹) * |x|_K ^ (β - 1)`. -/
+/-- Away from $`0`, the density is $`\frac{1 - q^{-\beta}}{1 - q^{-1}} \cdot |x|_K^{\beta - 1}`. -/
 theorem scalingDensity_apply_of_ne_zero {x : K} (hx : x ≠ 0) :
     scalingDensity K β x =
       ENNReal.ofReal ((1 - (Nat.card 𝓀[K] : ℝ) ^ (-β)) / (1 - (Nat.card 𝓀[K] : ℝ)⁻¹) *
         (normalizedAbsoluteValue K x : ℝ) ^ (β - 1)) := by
   simp [scalingDensity, hx]
 
-/-- The density is homogeneous of degree `β - 1`: `f(a x) = |a|_K ^ (β - 1) f(x)` for `a ≠ 0`. -/
+/-- The density is homogeneous of degree $`\beta - 1`: $`f(a x) = |a|_K^{\beta - 1} f(x)` for
+$`a \ne 0`. -/
 theorem scalingDensity_mul {a : K} (ha : a ≠ 0) (x : K) :
     scalingDensity K β (a * x) =
       ENNReal.ofReal ((normalizedAbsoluteValue K a : ℝ) ^ (β - 1)) * scalingDensity K β x := by
@@ -104,8 +114,8 @@ theorem scalingDensity_mul {a : K} (ha : a ≠ 0) (x : K) :
     Real.mul_rpow (by positivity) (by positivity)]
   ring_nf
 
-/-- For `β ≤ 0` the normalizing constant `(1 - q ^ (-β)) / (1 - q⁻¹)` is not positive, so the
-density vanishes identically. -/
+/-- For $`\beta \le 0` the normalizing constant $`(1 - q^{-\beta}) / (1 - q^{-1})` is not positive,
+so the density vanishes identically. -/
 theorem scalingDensity_eq_zero_of_nonpos (hβ : β ≤ 0) : scalingDensity K β = 0 := by
   ext x
   rcases eq_or_ne x 0 with rfl | hx
@@ -115,7 +125,7 @@ theorem scalingDensity_eq_zero_of_nonpos (hβ : β ≤ 0) : scalingDensity K β 
     (div_nonpos_of_nonpos_of_nonneg ?_ one_sub_inv_natCard_residueField_pos.le) (by positivity)
   linarith [Real.one_le_rpow (one_lt_natCard_residueField (K := K)).le (neg_nonneg.2 hβ)]
 
-/-- At `β = 1` the density is the indicator function of `K ∖ {0}`. -/
+/-- At $`\beta = 1` the density is the indicator function of $`K \setminus \{0\}`. -/
 theorem scalingDensity_one : scalingDensity K 1 = ({0}ᶜ : Set K).indicator 1 := by
   ext x
   rcases eq_or_ne x 0 with rfl | hx
@@ -124,7 +134,7 @@ theorem scalingDensity_one : scalingDensity K 1 = ({0}ᶜ : Set K).indicator 1 :
     Real.rpow_neg_one, div_self (one_sub_inv_natCard_residueField_pos (K := K)).ne', sub_self,
     Real.rpow_zero, one_mul, ENNReal.ofReal_one, Pi.one_apply]
 
-/-- The density is measurable: it is locally constant away from `0`. -/
+/-- The density is measurable: it is locally constant away from $`0`. -/
 @[fun_prop]
 theorem measurable_scalingDensity [MeasurableSpace K] [OpensMeasurableSpace K] (β : ℝ) :
     Measurable (scalingDensity K β) := by
@@ -141,7 +151,7 @@ theorem measurable_scalingDensity [MeasurableSpace K] [OpensMeasurableSpace K] (
       ((normalizedAbsoluteValue_le_normalizedAbsoluteValue_iff _ _).2 hy.ge)
   rw [scalingDensity_apply_of_ne_zero hx, scalingDensity_apply_of_ne_zero hy0, habs]
 
-/-- The factor `1 - q⁻¹` of the sphere masses, as the extended nonnegative real of a real
+/-- The factor $`1 - q^{-1}` of the sphere masses, as the extended nonnegative real of a real
 number. -/
 private theorem one_sub_inv_natCard_residueField_eq_ofReal :
     1 - (Nat.card 𝓀[K] : ℝ≥0∞)⁻¹ = ENNReal.ofReal (1 - (Nat.card 𝓀[K] : ℝ)⁻¹) := by
@@ -158,11 +168,12 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable [MeasurableSpace K] [BorelSpace K] (μ : Measure K) [μ.IsAddHaarMeasure]
 
-/-- **Mass of a valuation shell.** For every additive Haar measure `μ` and every integer `k`, the
-shell `|x|_K = q ^ (-k)` of elements of normalized valuation `k` has mass
-`(1 - q ^ (-β)) q ^ (-kβ) μ(𝒪[K])` for the `β`-scaling measure when `β > 0`. The real factor is
-truncated at `0` by `ENNReal.ofReal`, so for `β ≤ 0` the stated mass is `0`, as it must be since
-the density vanishes (`scalingDensity_eq_zero_of_nonpos`). -/
+/-- *Mass of a valuation shell.* For every additive Haar measure {lean}`μ` and every integer
+{lean}`k`, the shell $`|x|_K = q^{-k}` of elements of normalized valuation {lean}`k` has mass
+$`(1 - q^{-\beta}) q^{-k\beta} \mu(\mathcal{O}[K])` for the {lean}`β`-scaling measure when
+$`\beta > 0`. The real factor is truncated at $`0` by {name}`ENNReal.ofReal`, so for $`\beta \le 0`
+the stated mass is $`0`, as it must be since the density vanishes
+({name}`scalingDensity_eq_zero_of_nonpos`). -/
 theorem withDensity_scalingDensity_setOf_eq_zpow (β : ℝ) (k : ℤ) :
     μ.withDensity (scalingDensity K β)
         {x | normalizedAbsoluteValue K x = (Nat.card 𝓀[K] : ℚ≥0) ^ (-k)} =
@@ -200,9 +211,9 @@ theorem withDensity_scalingDensity_setOf_eq_zpow (β : ℝ) (k : ℤ) :
       exact ha0 (by simpa using hx.symm)
     rw [scalingDensity_apply_of_ne_zero hx0, scalingDensity_apply_of_ne_zero ha0, hx]
 
-/-- **Mass of the units.** For `β > 0`, the units `|x|_K = 1` of `𝒪[K]` have mass
-`(1 - q ^ (-β)) μ(𝒪[K])` for the `β`-scaling measure. The real factor is truncated at `0` by
-`ENNReal.ofReal`, so for `β ≤ 0` the stated mass is `0`. -/
+/-- *Mass of the units.* For $`\beta > 0`, the units $`|x|_K = 1` of $`\mathcal{O}[K]` have mass
+$`(1 - q^{-\beta}) \mu(\mathcal{O}[K])` for the {lean}`β`-scaling measure. The real factor is
+truncated at $`0` by {name}`ENNReal.ofReal`, so for $`\beta \le 0` the stated mass is $`0`. -/
 theorem withDensity_scalingDensity_setOf_eq_one (β : ℝ) :
     μ.withDensity (scalingDensity K β) {x | normalizedAbsoluteValue K x = 1} =
       ENNReal.ofReal (1 - (Nat.card 𝓀[K] : ℝ) ^ (-β)) * μ 𝒪[K] := by
@@ -210,13 +221,13 @@ theorem withDensity_scalingDensity_setOf_eq_one (β : ℝ) :
 
 omit [μ.IsAddHaarMeasure] in
 variable {μ} in
-/-- The `β`-scaling measure has no atom at `0`, where its density vanishes. -/
+/-- The {lean}`β`-scaling measure has no atom at $`0`, where its density vanishes. -/
 theorem withDensity_scalingDensity_singleton_zero (β : ℝ) :
     μ.withDensity (scalingDensity K β) {0} = 0 := by
   rw [withDensity_apply _ (measurableSet_singleton 0), Measure.restrict_singleton]
   simp
 
-/-- **The case `β = 1`.** The `1`-scaling measure is the Haar measure `μ` itself. -/
+/-- *The case $`\beta = 1`.* The $`1`-scaling measure is the Haar measure {lean}`μ` itself. -/
 @[simp]
 theorem withDensity_scalingDensity_one : μ.withDensity (scalingDensity K 1) = μ := by
   have h0 : μ {0} = 0 := by simpa using addHaar_setOf_normalizedAbsoluteValue_le μ (0 : K)
@@ -224,8 +235,8 @@ theorem withDensity_scalingDensity_one : μ.withDensity (scalingDensity K 1) = �
     withDensity_one]
   exact restrict_eq_self_of_ae_mem (compl_mem_ae_iff.2 h0)
 
-/-- **Pushforward under dilation.** For `a ≠ 0`, multiplication by `a` pushes the `β`-scaling
-measure forward to `|a|_K ^ (-β)` times itself. -/
+/-- *Pushforward under dilation.* For $`a \ne 0`, multiplication by {lean}`a` pushes the
+{lean}`β`-scaling measure forward to $`|a|_K^{-\beta}` times itself. -/
 theorem map_smul_withDensity_scalingDensity {a : K} (ha : a ≠ 0) (β : ℝ) :
     (μ.withDensity (scalingDensity K β)).map (a • ·) =
       ENNReal.ofReal ((normalizedAbsoluteValue K a : ℝ) ^ (-β)) •
@@ -248,8 +259,8 @@ theorem map_smul_withDensity_scalingDensity {a : K} (ha : a ≠ 0) (β : ℝ) :
     ← Real.rpow_neg_one, ← Real.rpow_add hpos]
   ring_nf
 
-/-- **The scaling law.** For every `a ∈ K` and every set `s`, the `β`-scaling measure of `a • s`
-is `|a|_K ^ β` times that of `s`. -/
+/-- *The scaling law.* For every $`a \in K` and every set {lean}`s`, the {lean}`β`-scaling measure
+of $`a \cdot s` is $`|a|_K^{\beta}` times that of {lean}`s`. -/
 @[simp]
 theorem withDensity_scalingDensity_smul (a : K) (β : ℝ) (s : Set K) :
     μ.withDensity (scalingDensity K β) (a • s) =
@@ -271,9 +282,9 @@ theorem withDensity_scalingDensity_smul (a : K) (β : ℝ) (s : Set K) :
     Real.inv_rpow hpos.le] at h
   rw [← h, Real.rpow_neg hpos.le, inv_inv]
 
-/-- **Normalization.** For `β > 0`, the `β`-scaling measure gives the ring of integers the same
-mass as the Haar measure `μ`; in particular it is a probability measure on `𝒪[K]` when
-`μ 𝒪[K] = 1`. -/
+/-- *Normalization.* For $`\beta > 0`, the {lean}`β`-scaling measure gives the ring of integers the
+same mass as the Haar measure {lean}`μ`; in particular it is a probability measure on
+$`\mathcal{O}[K]` when {lean}`μ 𝒪[K] = 1`. -/
 theorem withDensity_scalingDensity_integer {β : ℝ} (hβ : 0 < β) :
     μ.withDensity (scalingDensity K β) 𝒪[K] = μ 𝒪[K] := by
   have hdisj : Pairwise (Function.onFun Disjoint fun n : ℕ ↦
@@ -309,7 +320,7 @@ theorem withDensity_scalingDensity_integer {β : ℝ} (hβ : 0 < β) :
       ((summable_geometric_of_lt_one hr0 hr1).mul_left _), tsum_mul_left,
     tsum_geometric_of_lt_one hr0 hr1, mul_inv_cancel₀ (by linarith), ENNReal.ofReal_one]
 
-/-- The `β`-scaling measure is finite on compact sets, for every real `β`. -/
+/-- The {lean}`β`-scaling measure is finite on compact sets, for every real {lean}`β`. -/
 instance isFiniteMeasureOnCompacts_withDensity_scalingDensity (β : ℝ) :
     IsFiniteMeasureOnCompacts (μ.withDensity (scalingDensity K β)) := by
   refine ⟨fun s hs ↦ ?_⟩

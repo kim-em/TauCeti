@@ -43,7 +43,8 @@ statement in the first argument. Because $`K` contains a primitive $`n`-th root 
 $`(n : K) \ne 0`, so $`K^x / (K^x)^n` is finite of exponent dividing $`n`. Finite abelian group
 duality ({module}`Mathlib.GroupTheory.FiniteAbelian.Duality`) then upgrades injectivity of
 {name (full := TauCeti.normResidueSymbolPairing)}`normResidueSymbolPairing` to the *perfect pairing
-isomorphism* `normResidueSymbolPairingEquiv : Kˣ ⧸ (Kˣ)ⁿ ≃* (Kˣ ⧸ (Kˣ)ⁿ →* rootsOfUnity n K)`.
+isomorphism* {forward}`TauCeti.normResidueSymbolPairingEquiv`, a multiplicative isomorphism
+$`K^x / (K^x)^n \simeq_{*} (K^x / (K^x)^n \to_{*} \mu_n(K))` onto the monoid homomorphisms.
 Nondegeneracy also makes $`b \mapsto (\zeta, b)` onto $`\mu_n(K)` when $`\zeta` generates the finite
 group $`\mu(K)` of all roots of unity of $`K`, since the class of $`\zeta` in $`K^x / (K^x)^n` has
 order $`n` ({forward}`IsPrimitiveRoot.normResidueSymbol_surjective`).
@@ -66,7 +67,8 @@ $`(K^x)^n`
 ## Main definitions
 
 * {forward}`TauCeti.normResidueSymbolPairingEquiv`: the canonical isomorphism
-  `powerClassQuotient Kˣ n ≃* (powerClassQuotient Kˣ n →* rootsOfUnity n K)` induced by the
+  $`\operatorname{powerClassQuotient}(K^x, n) \simeq_{*} (\operatorname{powerClassQuotient}(K^x, n)
+  \to_{*} \operatorname{rootsOfUnity}(n, K))` induced by the
   norm-residue symbol.
 * {forward}`TauCeti.normResidueOrthogonal` applied to $`K`, $`n` and $`B`: the orthogonal subgroup
   $`\{a \in K^x \mid \forall b \in B, (a, b) = 1\}`.
@@ -155,7 +157,8 @@ theorem normResidueSymbolPairing_injective :
     DFunLike.congr_fun hx (QuotientGroup.mk b)
 
 /-- *Perfectness of the norm-residue pairing.* The homomorphism
-`normResidueSymbolPairing : Kˣ ⧸ (Kˣ)ⁿ →* (Kˣ ⧸ (Kˣ)ⁿ →* rootsOfUnity n K)` is bijective. -/
+{name}`normResidueSymbolPairing`, of type
+{lean}`powerClassQuotient Kˣ n →* (powerClassQuotient Kˣ n →* rootsOfUnity n K)`, is bijective. -/
 theorem normResidueSymbolPairing_bijective :
     Function.Bijective (normResidueSymbolPairing (K := K) (n := n)) := by
   -- Nondegeneracy gives injectivity, and finite abelian group duality bounds the character group

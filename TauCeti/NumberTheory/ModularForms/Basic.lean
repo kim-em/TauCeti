@@ -11,92 +11,105 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular-forms basics: extensions of Mathlib's API
 
-Small generic lemmas extending `Mathlib/NumberTheory/ModularForms/Basic.lean` and its slash
-actions: the conjugation `σ` is trivial on `SL(2, ℤ)`-matrices — a special case of
-`UpperHalfPlane.σ_eq_refl_of_det_pos`, which lives with `σ` itself in
-`TauCeti/Analysis/Complex/UpperHalfPlane/MoebiusAction.lean` — the `CuspForm`
-cast equation Mathlib does not yet provide (`CuspForm.mcast_apply`), and the weight-`k`
-slash action of `-I` (`ModularForm.slash_neg_one`), the source of every parity constraint on
-weights and nebentypus characters.
+Small generic lemmas extending {module}`Mathlib.NumberTheory.ModularForms.Basic` and its slash
+actions: the conjugation $`\sigma` is trivial on $`\operatorname{SL}(2, \mathbb{Z})`-matrices — a
+special case of {name}`UpperHalfPlane.σ_eq_refl_of_det_pos`, which lives with $`\sigma` itself in
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction` — the {name}`CuspForm` cast equation
+Mathlib does not yet provide ({forward}`CuspForm.mcast_apply`), and the weight-$`k` slash action of
+$`-I` ({name}`ModularForm.slash_neg_one`), the source of every parity constraint on weights and
+nebentypus characters.
 
-It also records how modular and cusp forms move between two nested groups `Γ' ≤ Γ`. Shrinking
-the group is unconditional (Mathlib's `ModularForm.restrict` and `CuspForm.restrict`): slash
-invariance restricts, and every cusp of `Γ'` is a cusp of `Γ` (`IsCusp.mono`), so the
-boundedness conditions restrict as well.
-Enlarging it is not: a `Γ'`-form which happens to be `Γ`-slash invariant is bounded only at the
-cusps of `Γ'`, so one needs to know that `Γ` has no further cusps, which
-`ModularForm.ofSlashInvariant` takes as its hypothesis. Two arithmetic groups always satisfy it
-(`Subgroup.IsArithmetic.isCusp_of_isCusp`: both have the cusps of `SL(2, ℤ)`). Under it the two
-constructions are mutually inverse: the image of `M_k(Γ) → M_k(Γ')` is exactly the
-`Γ`-invariant part of `M_k(Γ')` (`ModularForm.mem_range_restrictₗ_iff`).
-Mathlib's trace enlarges the group by summing translates over coset representatives. When every
-element of `Γ` is a product of an element of `Γ' ≤ Γ` and one of `𝒢`, the cosets of `𝒢` in `Γ`
-and in `Γ'` correspond, so the trace from `𝒢` to `Γ`, restricted to `Γ'`, is the trace from `𝒢`
-to `Γ'` (`CuspForm.restrict_trace`). This is how forms for two non-nested groups are compared.
+It also records how modular and cusp forms move between two nested groups $`\Gamma' \le \Gamma`.
+Shrinking the group is unconditional (Mathlib's {name}`ModularForm.restrict` and
+{name}`CuspForm.restrict`): slash invariance restricts, and every cusp of $`\Gamma'` is a cusp of
+$`\Gamma` ({name}`IsCusp.mono`), so the boundedness conditions restrict as well. Enlarging it is
+not: a $`\Gamma'`-form which happens to be $`\Gamma`-slash invariant is bounded only at the cusps of
+$`\Gamma'`, so one needs to know that $`\Gamma` has no further cusps, which
+{forward}`ModularForm.ofSlashInvariant` takes as its hypothesis. Two arithmetic groups always
+satisfy it ({forward}`Subgroup.IsArithmetic.isCusp_of_isCusp`: both have the cusps of
+$`\operatorname{SL}(2, \mathbb{Z})`). Under it the two constructions are mutually inverse: the image
+of $`M_k(\Gamma) \to M_k(\Gamma')` is exactly the $`\Gamma`-invariant part of $`M_k(\Gamma')`
+({forward}`ModularForm.mem_range_restrictₗ_iff`). Mathlib's trace enlarges the group by summing
+translates over coset representatives. When every element of $`\Gamma` is a product of an element of
+$`\Gamma' \le \Gamma` and one of $`\mathcal{G}`, the cosets of $`\mathcal{G}` in $`\Gamma` and in
+$`\Gamma'` correspond, so the trace from $`\mathcal{G}` to $`\Gamma`, restricted to $`\Gamma'`, is
+the trace from $`\mathcal{G}` to $`\Gamma'` ({forward}`CuspForm.restrict_trace`). This is how forms
+for two non-nested groups are compared.
 
 Translation by a positive-determinant matrix is packaged as the linear map
-`ModularForm.translateₗ`. General `GL₂(ℝ)` translation is only semilinear because a
-negative-determinant matrix applies complex conjugation, whereas a positive-determinant matrix
-acts `ℂ`-linearly.
+{forward}`ModularForm.translateₗ`. General $`\operatorname{GL}_2(\mathbb{R})` translation is only
+semilinear because a negative-determinant matrix applies complex conjugation, whereas a
+positive-determinant matrix acts $`\mathbb{C}`-linearly.
 
 The first group of lemmas was split out of the diamond-operator development ported from the
-AINTLIB `LeanModularForms` project
-(<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+AINTLIB LeanModularForms project
+({url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
 
 ## Main definitions
 
-* `CuspForm.restrictₗ`: Mathlib's restriction `CuspForm.restrict` to a subgroup `Γ' ≤ Γ`,
-  bundled as a linear map in the same way as Mathlib's `ModularForm.restrictₗ`.
-* `ModularForm.ofSlashInvariant`, `CuspForm.ofSlashInvariant`: a `Γ'`-form which is slash
-  invariant under a group `Γ` all of whose cusps are cusps of `Γ'`, read as a form for `Γ`.
-* `ModularForm.translateₗ`: translation by a positive-determinant element of `GL₂(ℝ)` as a
-  `ℂ`-linear map.
+* {forward}`CuspForm.restrictₗ`: Mathlib's restriction {name}`CuspForm.restrict` to a subgroup
+  $`\Gamma' \le \Gamma`, bundled as a linear map in the same way as Mathlib's
+  {name}`ModularForm.restrictₗ`.
+* {forward}`ModularForm.ofSlashInvariant`, {forward}`CuspForm.ofSlashInvariant`: a $`\Gamma'`-form
+  which is slash invariant under a group $`\Gamma` all of whose cusps are cusps of $`\Gamma'`, read
+  as a form for $`\Gamma`.
+* {forward}`ModularForm.translateₗ`: translation by a positive-determinant element of
+  $`\operatorname{GL}_2(\mathbb{R})` as a $`\mathbb{C}`-linear map.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul`: the slash by `s⁻¹ ∈ SL(2, ℝ)`, read
-  at `s • τ`, is `denom s τ ^ k * f τ`.
-* `MDifferentiableAt.slash`: the slash preserves holomorphy at a point.
-* `ModularForm.slash_comp_ofComplex_eventuallyEq`: for `det g > 0`, read through
-  `UpperHalfPlane.ofComplex`, the slash `f ∣[k] g` is locally the automorphy factor times
-  `f ∘ ofComplex` composed with the Möbius transformation.
-* `ModularFormClass.eq_zero_of_slash_eqOn_zero`: the identity theorem, a modular form whose slash
-  vanishes on a nonempty open subset of the upper half-plane is zero.
-* `ModularForm.slash_scalar`: a real scalar matrix acts by its scalar to the power `k - 2`
-  under the weight-`k` slash action.
-* `SlashAction.slash_eq_of_rightCoset_eq`: slashing a `H₁`-invariant element by `x` depends
-  only on the right coset `H₁ x`, for any slash action.
-* `SlashInvariantFormClass.SL_slash_eq`: a form invariant under the image of `Γ ≤ SL(2, ℤ)`
-  is fixed by the slash action of every element of `Γ`.
-* `SlashInvariantForm.slash_action_eqn_of_det_pos`: the transformation law
-  `f (γ • τ) = |det γ| ^ (1 - k) * denom γ τ ^ k * f τ` for `γ` of positive determinant,
-  generalising Mathlib's `slash_action_eqn''`, which assumes `det γ = 1`.
-* `slash_zpow_eq_self_of_slash_eq`, `slash_zpow_mul_mul_zpow_eq_smul`: slash
+* {forward}`Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul`: the slash by
+  $`s^{-1} \in \operatorname{SL}(2, \mathbb{R})`, read at $`s \cdot \tau`, is
+  $`\operatorname{denom}(s, \tau)^k \cdot f(\tau)`.
+* {forward}`MDifferentiableAt.slash`: the slash preserves holomorphy at a point.
+* {forward}`ModularForm.slash_comp_ofComplex_eventuallyEq`: for $`\det g > 0`, read through
+  {name}`UpperHalfPlane.ofComplex`, the slash $`f \mid[k] g` is locally the automorphy factor times
+  {forward_lean}`f ∘ UpperHalfPlane.ofComplex` composed with the Möbius transformation.
+* {forward}`ModularFormClass.eq_zero_of_slash_eqOn_zero`: the identity theorem, a modular form whose
+  slash vanishes on a nonempty open subset of the upper half-plane is zero.
+* {forward}`ModularForm.slash_scalar`: a real scalar matrix acts by its scalar to the power $`k - 2`
+  under the weight-$`k` slash action.
+* {forward}`SlashAction.slash_eq_of_rightCoset_eq`: slashing a $`H_1`-invariant element by $`x`
+  depends only on the right coset $`H_1 x`, for any slash action.
+* {forward}`SlashInvariantFormClass.SL_slash_eq`: a form invariant under the image of
+  $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is fixed by the slash action of every element of
+  $`\Gamma`.
+* {forward}`SlashInvariantForm.slash_action_eqn_of_det_pos`: the transformation law
+  $`f(\gamma \cdot \tau) = |\det \gamma|^{1 - k} \cdot \operatorname{denom}(\gamma, \tau)^k \cdot f(\tau)`
+  for $`\gamma` of positive determinant, generalising Mathlib's
+  {name (full := SlashInvariantForm.slash_action_eqn'')}`slash_action_eqn''`, which assumes
+  $`\det \gamma = 1`.
+* {forward}`slash_zpow_eq_self_of_slash_eq`, {forward}`slash_zpow_mul_mul_zpow_eq_smul`: slash
   invariance passes to integer powers, and an eigenvalue law survives multiplication on both
   sides by powers of an invariance.
-* `TauCeti.ModularForm.SL_slash_neg`, `TauCeti.ModularForm.SL_slash_zpow_eq_self_of_slash_eq`:
-  for `A ∈ SL(2, ℤ)`, `f ∣[k] (-A) = (-1)^k • f ∣[k] A`, and invariance under `A` passes to
-  every integer power of `A`.
-* `TauCeti.ModularForm.eq_zero_of_slash_neg_one_eq`: in odd weight, a function invariant under the
-  slash action of `-1` vanishes.
-* `TauCeti.ModularForm.sum_slash_out_inv_slash_eq_self`: the trace to level one, the sum of the
-  slashes of a `Γ`-invariant function over the cosets of `Γ` in `SL(2, ℤ)`, is invariant under
-  `SL(2, ℤ)`.
-* `TauCeti.ModularForm.SL_slash_S_slash_S`: `(f ∣[k] S) ∣[k] S = (-1)^k • f`, the action of
-  `S² = -I`.
-* `Subgroup.IsArithmetic.isCusp_of_isCusp`: any two arithmetic groups have the same cusps.
-* `TauCeti.ModularForm.eq_zero_of_eq_const`: a constant slash-invariant form of nonzero weight
-  vanishes when its group has finite-index intersection with the modular group.
-* `ModularForm.mem_range_restrictₗ_iff`, `CuspForm.mem_range_restrictₗ_iff`: for `Γ' ≤ Γ` with every
-  cusp of `Γ` a cusp of `Γ'`, a form for `Γ'` extends to `Γ` exactly when it is `Γ`-slash
-  invariant.
-* `SlashInvariantForm.restrict_trace`, `ModularForm.restrict_trace`, `CuspForm.restrict_trace`:
-  when every element of `Γ` factors as an element of `Γ' ≤ Γ` times an element of `𝒢`, the trace
-  from `𝒢` to `Γ` restricts to the trace from `𝒢` to `Γ'`.
+* {forward}`TauCeti.ModularForm.SL_slash_neg`,
+  {forward}`TauCeti.ModularForm.SL_slash_zpow_eq_self_of_slash_eq`: for
+  $`A \in \operatorname{SL}(2, \mathbb{Z})`, $`f \mid[k] (-A) = (-1)^k \cdot f \mid[k] A`, and
+  invariance under $`A` passes to every integer power of $`A`.
+* {forward}`TauCeti.ModularForm.eq_zero_of_slash_neg_one_eq`: in odd weight, a function invariant
+  under the slash action of $`-1` vanishes.
+* {forward}`TauCeti.ModularForm.sum_slash_out_inv_slash_eq_self`: the trace to level one, the sum of
+  the slashes of a $`\Gamma`-invariant function over the cosets of $`\Gamma` in
+  $`\operatorname{SL}(2, \mathbb{Z})`, is invariant under $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularForm.SL_slash_S_slash_S`: $`(f \mid[k] S) \mid[k] S = (-1)^k \cdot f`,
+  the action of $`S^2 = -I`.
+* {forward}`Subgroup.IsArithmetic.isCusp_of_isCusp`: any two arithmetic groups have the same cusps.
+* {forward}`TauCeti.ModularForm.eq_zero_of_eq_const`: a constant slash-invariant form of nonzero
+  weight vanishes when its group has finite-index intersection with the modular group.
+* {forward}`ModularForm.mem_range_restrictₗ_iff`, {forward}`CuspForm.mem_range_restrictₗ_iff`: for
+  $`\Gamma' \le \Gamma` with every cusp of $`\Gamma` a cusp of $`\Gamma'`, a form for $`\Gamma'`
+  extends to $`\Gamma` exactly when it is $`\Gamma`-slash invariant.
+* {forward}`SlashInvariantForm.restrict_trace`, {forward}`ModularForm.restrict_trace`,
+  {forward}`CuspForm.restrict_trace`: when every element of $`\Gamma` factors as an element of
+  $`\Gamma' \le \Gamma` times an element of $`\mathcal{G}`, the trace from $`\mathcal{G}` to
+  $`\Gamma` restricts to the trace from $`\mathcal{G}` to $`\Gamma'`.
 -/
 
 public section
@@ -105,29 +118,35 @@ open Matrix Matrix.SpecialLinearGroup UpperHalfPlane
 
 open scoped Manifold MatrixGroups ModularForm Pointwise
 
-/-- **Every element of `𝒮ℒ` has positive determinant**: it is the image of a matrix of
-determinant `1`.
+/-- *Every element of {lean}`𝒮ℒ` has positive determinant*: it is the image of a matrix of
+determinant $`1`.
 
-This is the hypothesis the positive-determinant slash lemmas take — `σ_eq_refl_of_det_pos` just
-below, and `orderOfVanishingAt_slash` / `orderOfVanishingAt_smul` in
-`TauCeti.NumberTheory.ModularForms.Order.OfVanishing` — and every modular call site discharges
-it the same way. Keying it on membership in `𝒮ℒ` rather than on
-`Matrix.SpecialLinearGroup.mapGL` covers both shapes the call sites come in: a direct image
-`mapGL ℝ γ` (via `MonoidHom.mem_range.mpr ⟨γ, rfl⟩`) and an element of the image of a subgroup
-`Γ ≤ SL(2, ℤ)` (via `Subgroup.map_le_range`). -/
+This is the hypothesis the positive-determinant slash lemmas take — {name}`σ_eq_refl_of_det_pos`
+just below, and
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.OfVanishing")}`orderOfVanishingAt_slash` /
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.OfVanishing")}`orderOfVanishingAt_smul` in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Order.OfVanishing` — and every modular
+call site discharges it the same way. Keying it on membership in {lean}`𝒮ℒ` rather than on
+{name}`Matrix.SpecialLinearGroup.mapGL` covers both shapes the call sites come in: a direct image
+$`\operatorname{mapGL}(\mathbb{R}, \gamma)` (via
+{lean}`fun γ : SL(2, ℤ) ↦ (MonoidHom.mem_range.mpr ⟨γ, rfl⟩ : mapGL ℝ γ ∈ (mapGL ℝ).range)`) and an
+element of the image of a subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` (via
+{name}`Subgroup.map_le_range`). -/
 theorem det_pos_of_mem_slGL {g : GL (Fin 2) ℝ} (hg : g ∈ 𝒮ℒ) :
     0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det := by
   obtain ⟨γ, rfl⟩ := hg
   rw [← Matrix.GeneralLinearGroup.val_det_apply, Matrix.SpecialLinearGroup.det_mapGL]
   exact one_pos
 
-/-- The slash-action conjugation `σ` is the identity for matrices coming from
-`SL₂(ℤ)`: their determinant is `1 > 0`, so the `σ` branch picks `ContinuousAlgEquiv.refl ℝ ℂ`.
+/-- The slash-action conjugation {name}`σ` is the identity for matrices coming from
+$`\operatorname{SL}_2(\mathbb{Z})`: their determinant is $`1 > 0`, so the {name}`σ` branch picks
+{lean}`ContinuousAlgEquiv.refl ℝ ℂ`.
 
-This keeps `@[simp]` even though `UpperHalfPlane.σ_eq_refl_of_det_pos` is also `@[simp]`: that
-one is conditional, and `simp` cannot discharge `0 < (↑(mapGL ℝ s)).det` on its own — the
-determinant of a mapped `SL(2, ℤ)` matrix reduces through `GeneralLinearGroup.det`, not through
-`Matrix.det` of the entrywise map. So the two do not overlap in practice. -/
+This keeps {attr}`@[simp]` even though {name}`UpperHalfPlane.σ_eq_refl_of_det_pos` is also
+{attr}`@[simp]`: that one is conditional, and {tactic}`simp` cannot discharge
+{lean}`0 < (↑(mapGL ℝ s) : Matrix (Fin 2) (Fin 2) ℝ).det` on its own — the determinant of a mapped
+$`\operatorname{SL}(2, \mathbb{Z})` matrix reduces through {name}`GeneralLinearGroup.det`, not
+through {name}`Matrix.det` of the entrywise map. So the two do not overlap in practice. -/
 @[simp]
 lemma σ_mapGL_real_eq_refl (s : SL(2, ℤ)) :
     UpperHalfPlane.σ (mapGL ℝ s) = ContinuousAlgEquiv.refl ℝ ℂ :=
@@ -135,43 +154,52 @@ lemma σ_mapGL_real_eq_refl (s : SL(2, ℤ)) :
 
 /-! ### Slash invariance under a fixed matrix
 
-Ported from the AINTLIB `LeanModularForms` project (Chris Birkbeck), Apache-2.0, file
-`LeanModularForms/Eigenforms/ConductorTheorem.lean` at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`
-(<https://github.com/CBirkbeck/AINTLIB>): `slash_T_zpow_eq_self_of_slash_T_eq` (:176) and
-`conductor_slash_T_conj_eq` (:186). The source states both for powers of `ModularGroup.T` in
-`SL(2, ℤ)`; they are recorded here for `GL (Fin 2) ℝ`, which is all their proofs use. -/
+Ported from the AINTLIB LeanModularForms project (Chris Birkbeck), Apache-2.0, file
+[LeanModularForms/Eigenforms/ConductorTheorem.lean][ConductorTheorem] at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]
+({url}`https://github.com/CBirkbeck/AINTLIB`): the source's invariance lemma for integer powers of
+$`T` (:176) and [conductor_slash_T_conj_eq][ConductorTheorem-186] (:186). The source states
+both for powers of {name}`ModularGroup.T` in $`\operatorname{SL}(2, \mathbb{Z})`; they are recorded
+here for {lean}`GL (Fin 2) ℝ`, which is all their proofs use.
 
-/-- The weight-`k` slash action read as a `MulAction` of the opposite group, so that the
-generic fixed-point API applies to it. Slashing is a *right* action — `SlashAction.slash_mul`
-reverses the order — hence the `ᵐᵒᵖ`. The weight is a parameter rather than a constant, so
-this is a `def` introduced by `let` at its one use site rather than an instance. -/
+[ConductorTheorem]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[ConductorTheorem-186]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean#L186
+-/
+
+/-- The weight-{lean}`k` slash action read as a {name}`MulAction` of the opposite group, so that the
+generic fixed-point API applies to it. Slashing is a _right_ action — {name}`SlashAction.slash_mul`
+reverses the order — hence the {lean}`(GL (Fin 2) ℝ)ᵐᵒᵖ`. The weight is a parameter rather than a
+constant, so this is a definition introduced by {tactic}`let` at its one use site rather than an
+instance. -/
 @[instance_reducible]
 private noncomputable def slashMulAction (k : ℤ) : MulAction (GL (Fin 2) ℝ)ᵐᵒᵖ (ℍ → ℂ) where
   smul A f := f ∣[k] A.unop
   one_smul f := SlashAction.slash_one k f
   mul_smul A B f := SlashAction.slash_mul k B.unop A.unop f
 
-/-- **Slash invariance passes to every integer power.** If `f ∣[k] A = f` then
-`f ∣[k] A ^ j = f` for every `j : ℤ`: `f` is a fixed point of the slash action of `A`, and
-`MulAction.mem_fixedBy_zpow` carries a fixed point along every integer power. -/
+/-- *Slash invariance passes to every integer power.* If $`f \mid[k] A = f` then
+$`f \mid[k] A^j = f` for every $`j : \mathbb{Z}`: {lean}`f` is a fixed point of the slash action of
+{lean}`A`, and {name}`MulAction.mem_fixedBy_zpow` carries a fixed point along every integer power.
+-/
 lemma slash_zpow_eq_self_of_slash_eq (k : ℤ) (f : ℍ → ℂ) {A : GL (Fin 2) ℝ}
     (hf : f ∣[k] A = f) (j : ℤ) : f ∣[k] (A ^ j) = f := by
   let _inst := slashMulAction k
   exact MulAction.mem_fixedBy_zpow (g := MulOpposite.op A) hf j
 
-/-- **An eigenvalue law survives multiplication on both sides by powers of an invariance.** If
-`f` is fixed by `δ` and slashing by `γ` multiplies it by `z`, then slashing by
-`δ ^ i * γ * δ ^ j` does too, for independent `i` and `j` — this is a conjugation only in the
-special case `j = -i`.
+/-- *An eigenvalue law survives multiplication on both sides by powers of an invariance.* If
+{lean}`f` is fixed by {lean}`δ` and slashing by {lean}`γ` multiplies it by {lean}`z`, then slashing
+by $`\delta^i \cdot \gamma \cdot \delta^j` does too, for independent {lean}`i` and {lean}`j` — this
+is a conjugation only in the special case $`j = -i`.
 
-Nothing is asked of `γ` beyond that law. The determinant hypothesis on `δ` is exactly what
-keeps `σ` out of the conclusion: `σ` is then trivial on every power of `δ`, so the scalar `z`
-passes through the outer slash unconjugated. For `δ` in the image of `SL(2, ℤ)` that
-hypothesis is `det_pos_of_mem_slGL`.
+Nothing is asked of {lean}`γ` beyond that law. The determinant hypothesis on {lean}`δ` is exactly
+what keeps {name}`σ` out of the conclusion: {name}`σ` is then trivial on every power of {lean}`δ`,
+so the scalar {lean}`z` passes through the outer slash unconjugated. For {lean}`δ` in the image of
+$`\operatorname{SL}(2, \mathbb{Z})` that hypothesis is {name}`det_pos_of_mem_slGL`.
 
-The level-lowering step of the conductor theorem is the case `δ = T`, with `γ` the conjugate
-`conjScale l γ' c` supplied by the `T`-factorisation of `Γ₀(N / l)`. -/
+The level-lowering step of the conductor theorem is the case $`\delta = T`, with {lean}`γ` the
+conjugate $`\operatorname{conjScale}(l, \gamma', c)` supplied by the $`T`-factorisation of
+$`\Gamma_0(N / l)`. -/
 lemma slash_zpow_mul_mul_zpow_eq_smul (k : ℤ) (f : ℍ → ℂ) {δ γ : GL (Fin 2) ℝ}
     (hδdet : 0 < (δ : Matrix (Fin 2) (Fin 2) ℝ).det) (hδ : f ∣[k] δ = f) {z : ℂ}
     (hγ : f ∣[k] γ = z • f) (i j : ℤ) :
@@ -184,19 +212,20 @@ lemma slash_zpow_mul_mul_zpow_eq_smul (k : ℤ) (f : ℍ → ℂ) {δ γ : GL (F
     slash_zpow_eq_self_of_slash_eq k f hδ i, hγ, _root_.ModularForm.smul_slash, hσ,
     ContinuousAlgEquiv.refl_apply, slash_zpow_eq_self_of_slash_eq k f hδ j]
 
-/-- `CuspForm.mcast` does not change the pointwise values of a cusp form: the `CuspForm`
-analogue of Mathlib's `ModularForm.mcast_apply`, which Mathlib does not yet provide. -/
+/-- {name}`CuspForm.mcast` does not change the pointwise values of a cusp form: the {name}`CuspForm`
+analogue of Mathlib's {name}`ModularForm.mcast_apply`, which Mathlib does not yet provide. -/
 lemma _root_.CuspForm.mcast_apply {a b : ℤ} {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (h : a = b)
     (f : CuspForm Γ a) (hΓ : Γ' = Γ := by rfl) (z : ℍ) : CuspForm.mcast h f hΓ z = f z := (rfl)
 
 namespace SlashAction
 
-/-- **Slashing a `H₁`-invariant element depends only on the right coset.** If `H₁ x = H₁ y`
-then `f ∣[k] x = f ∣[k] y`, because `y = (y x⁻¹) x` with `y x⁻¹ ∈ H₁` and the slash by that
-factor is trivial on `f`.
+/-- *Slashing a {lean}`H₁`-invariant element depends only on the right coset.* If $`H_1 x = H_1 y`
+then $`f \mid[k] x = f \mid[k] y`, because $`y = (y x^{-1}) x` with $`y x^{-1} \in H_1` and the
+slash by that factor is trivial on {lean}`f`.
 
-It is used in `HeckeSlash/Independence.lean` to show that Hecke slash sums do not depend on the
-choice of right-coset representatives. -/
+It is used in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence` to show that
+Hecke slash sums do not depend on the choice of right-coset representatives. -/
 lemma slash_eq_of_rightCoset_eq {β H A : Type*} [Group H] [AddMonoid A] [SlashAction β H A]
     {H₁ : Subgroup H} (k : β) {f : A} (hf : ∀ γ ∈ H₁, f ∣[k] γ = f) {x y : H}
     (h : MulOpposite.op x • (H₁ : Set H) = MulOpposite.op y • (H₁ : Set H)) :
@@ -212,8 +241,8 @@ namespace TauCeti.ModularForm
 
 variable {k : ℤ} {f : ℍ → ℂ}
 
-/-- Negating a matrix of `SL(2, ℤ)` multiplies its weight-`k` slash action by `(-1)^k`, the
-scalar by which the central element `-I` acts. -/
+/-- Negating a matrix of $`\operatorname{SL}(2, \mathbb{Z})` multiplies its weight-{lean}`k` slash
+action by $`(-1)^k`, the scalar by which the central element $`-I` acts. -/
 @[simp]
 theorem SL_slash_neg (k : ℤ) (f : ℍ → ℂ) (A : SL(2, ℤ)) :
     f ∣[k] (-A) = (-1 : ℂ) ^ k • f ∣[k] A := by
@@ -225,13 +254,14 @@ theorem SL_slash_neg (k : ℤ) (f : ℍ → ℂ) (A : SL(2, ℤ)) :
   -- Mathlib states the `-I` law with the constant function `(-1) ^ k`; as a scalar it is `•`.
   exact ModularForm.SL_smul_slash k A f ((-1 : ℂ) ^ k)
 
-/-- At weight `0` the slash action of `SL(2, ℤ)` is composition with the Möbius action. -/
+/-- At weight $`0` the slash action of $`\operatorname{SL}(2, \mathbb{Z})` is composition with the
+Möbius action. -/
 theorem SL_slash_zero (f : ℍ → ℂ) (A : SL(2, ℤ)) : f ∣[(0 : ℤ)] A = fun τ ↦ f (A • τ) := by
   funext τ
   rw [_root_.ModularForm.SL_slash_apply, neg_zero, zpow_zero, mul_one]
 
-/-- In odd weight, a function invariant under the weight-`k` slash action of `-1` vanishes,
-because `f ∣[k] (-1) = -f`. -/
+/-- In odd weight, a function invariant under the weight-{lean}`k` slash action of $`-1` vanishes,
+because $`f \mid[k] (-1) = -f`. -/
 theorem eq_zero_of_slash_neg_one_eq (h : f ∣[k] (-1 : SL(2, ℤ)) = f) (hk : Odd k) : f = 0 := by
   funext τ
   have hneg : f ∣[k] (-1 : SL(2, ℤ)) = -f := by
@@ -239,15 +269,15 @@ theorem eq_zero_of_slash_neg_one_eq (h : f ∣[k] (-1 : SL(2, ℤ)) = f) (hk : O
   have hτ : -f τ = f τ := congr_fun (hneg.symm.trans h) τ
   simpa using (by linear_combination -hτ : (2 : ℂ) * f τ = 0)
 
-/-- The inversion `S` of `SL(2, ℤ)` acts twice by `S² = -I`, hence on the weight-`k` slash action
-by the scalar `(-1)^k`. -/
+/-- The inversion $`S` of $`\operatorname{SL}(2, \mathbb{Z})` acts twice by $`S^2 = -I`, hence on
+the weight-{lean}`k` slash action by the scalar $`(-1)^k`. -/
 @[simp]
 theorem SL_slash_S_slash_S (k : ℤ) (f : ℍ → ℂ) :
     (f ∣[k] ModularGroup.S) ∣[k] ModularGroup.S = (-1 : ℂ) ^ k • f := by
   rw [← SlashAction.slash_mul, ModularGroup.S_mul_S_eq, SL_slash_neg, SlashAction.slash_one]
 
-/-- Invariance under an element of `SL(2, ℤ)` passes to all its integer powers: the
-`SL(2, ℤ)` form of `slash_zpow_eq_self_of_slash_eq`. -/
+/-- Invariance under an element of $`\operatorname{SL}(2, \mathbb{Z})` passes to all its integer
+powers: the $`\operatorname{SL}(2, \mathbb{Z})` form of {name}`slash_zpow_eq_self_of_slash_eq`. -/
 theorem SL_slash_zpow_eq_self_of_slash_eq {A : SL(2, ℤ)} (hA : f ∣[k] A = f) (j : ℤ) :
     f ∣[k] (A ^ j) = f := by
   have hGL : toGL (map (Int.castRingHom ℝ) (A ^ j)) = toGL (map (Int.castRingHom ℝ) A) ^ j :=
@@ -256,10 +286,13 @@ theorem SL_slash_zpow_eq_self_of_slash_eq {A : SL(2, ℤ)} (hA : f ∣[k] A = f)
   rw [hGL]
   exact slash_zpow_eq_self_of_slash_eq k f hA j
 
-/-- **The trace to level one.** If `f` is invariant in weight `k` under a subgroup `Γ` of finite
-index in `SL(2, ℤ)`, the sum of the slashes `f ∣[k] q.out⁻¹` over the cosets `q ∈ SL(2, ℤ) ⧸ Γ`
-is invariant under `SL(2, ℤ)`. This is Mathlib's `SlashInvariantForm.trace` to level one, with the
-cosets indexed in `SL(2, ℤ)` rather than in `GL(2, ℝ)`. -/
+/-- *The trace to level one.* If {lean}`f` is invariant in weight {lean}`k` under a subgroup
+{lean}`Γ` of finite index in $`\operatorname{SL}(2, \mathbb{Z})`, the sum of the slashes
+{lean}`fun q : SL(2, ℤ) ⧸ Γ ↦ f ∣[k] q.out⁻¹` over the cosets
+$`q \in \operatorname{SL}(2, \mathbb{Z}) / \Gamma` is invariant under
+$`\operatorname{SL}(2, \mathbb{Z})`. This is Mathlib's {name}`SlashInvariantForm.trace` to level
+one, with the cosets indexed in $`\operatorname{SL}(2, \mathbb{Z})` rather than in
+$`\operatorname{GL}(2, \mathbb{R})`. -/
 theorem sum_slash_out_inv_slash_eq_self {Γ : Subgroup SL(2, ℤ)} [Fintype (SL(2, ℤ) ⧸ Γ)]
     (hf : ∀ γ ∈ Γ, f ∣[k] γ = f) (σ : SL(2, ℤ)) :
     (∑ q : SL(2, ℤ) ⧸ Γ, f ∣[k] q.out⁻¹) ∣[k] σ = ∑ q : SL(2, ℤ) ⧸ Γ, f ∣[k] q.out⁻¹ := by
@@ -273,28 +306,29 @@ theorem sum_slash_out_inv_slash_eq_self {Γ : Subgroup SL(2, ℤ)} [Fintype (SL(
 
 end TauCeti.ModularForm
 
-/-- **The weight-`k` slash formula at a positive-determinant matrix**, free of the `σ` twist:
+/-- *The weight-{lean}`k` slash formula at a positive-determinant matrix*, free of the {name}`σ`
+twist:
 
-`f ∣[k] g = fun τ ↦ f (g • τ) * |det g| ^ (k - 1) * denom g τ ^ (-k)`.
+{lean}`f ∣[k] g = fun τ ↦ f (g • τ) * |(g.det : ℝ)| ^ (k - 1) * denom g τ ^ (-k)`.
 
-Mathlib's `ModularForm.slash_def` carries `σ g` around the value of `f`, which is complex
-conjugation on the negative-determinant branch. `ModularForm.SL_slash_def` drops it because
-`det = 1`; here positivity alone is what does it. -/
+Mathlib's {name}`ModularForm.slash_def` carries {lean}`σ g` around the value of {lean}`f`, which is
+complex conjugation on the negative-determinant branch. {name}`ModularForm.SL_slash_def` drops it
+because $`\det = 1`; here positivity alone is what does it. -/
 theorem _root_.ModularForm.slash_def_of_det_pos (k : ℤ) {g : GL (Fin 2) ℝ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (f : ℍ → ℂ) :
     f ∣[k] g = fun τ ↦ f (g • τ) * |(g.det : ℝ)| ^ (k - 1) * denom g τ ^ (-k) := by
   rw [ModularForm.slash_def, σ_eq_refl_of_det_pos hg]
   rfl
 
-/-- The pointwise form of `ModularForm.slash_def_of_det_pos`, matching
-`ModularForm.SL_slash_apply`. -/
+/-- The pointwise form of {name}`ModularForm.slash_def_of_det_pos`, matching
+{name}`ModularForm.SL_slash_apply`. -/
 theorem _root_.ModularForm.slash_apply_of_det_pos (k : ℤ) {g : GL (Fin 2) ℝ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[k] g) τ = f (g • τ) * |(g.det : ℝ)| ^ (k - 1) * denom g τ ^ (-k) :=
   congrFun (ModularForm.slash_def_of_det_pos k hg f) τ
 
-/-- The slash of `f` by the inverse of `s ∈ SL(2, ℝ)`, read at `s • τ`, is
-`denom s τ ^ k * f τ`. -/
+/-- The slash of {lean}`f` by the inverse of $`s \in \operatorname{SL}(2, \mathbb{R})`, read at
+$`s \cdot \tau`, is {lean}`denom s τ ^ k * f τ`. -/
 theorem _root_.Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul (s : SL(2, ℝ)) (k : ℤ)
     (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ s⁻¹) (s • τ) =
@@ -308,8 +342,9 @@ theorem _root_.Matrix.SpecialLinearGroup.slash_mapGL_inv_apply_smul (s : SL(2, �
     Matrix.SpecialLinearGroup.mapGL_smul, inv_smul_smul, h2]
   simp [mul_comm]
 
-/-- A function is invariant under the weight-`k` slash action of `h ∈ SL(2, ℝ)` exactly when it
-satisfies the weight-`k` transformation law `f (h • τ) = denom h τ ^ k * f τ`. -/
+/-- A function is invariant under the weight-{lean}`k` slash action of
+$`h \in \operatorname{SL}(2, \mathbb{R})` exactly when it satisfies the weight-{lean}`k`
+transformation law $`f(h \cdot \tau) = \operatorname{denom}(h, \tau)^k \cdot f(\tau)`. -/
 theorem _root_.Matrix.SpecialLinearGroup.slash_mapGL_eq_self_iff (h : SL(2, ℝ)) (k : ℤ)
     (f : ℍ → ℂ) :
     f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ h = f ↔
@@ -333,8 +368,8 @@ private theorem mdifferentiableAt_slash_of_det_pos (k : ℤ) {g : GL (Fin 2) ℝ
   exact ((hf.comp τ (mdifferentiable_smul hg τ)).mul mdifferentiableAt_const).mul
     (mdifferentiable_denom_zpow g _ τ)
 
-/-- The slash of the negative-determinant matrix `J` preserves holomorphy at a point: near `τ` it
-is `z ↦ conj (f (-conj z))`. -/
+/-- The slash of the negative-determinant matrix {name}`J` preserves holomorphy at a point: near
+{lean}`τ` it is $`z \mapsto \operatorname{conj}(f(-\operatorname{conj}(z)))`. -/
 private theorem mdifferentiableAt_slash_J (k : ℤ) {f : ℍ → ℂ} {τ : ℍ}
     (hf : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (J • τ)) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (f ∣[k] J) τ := by
@@ -346,8 +381,9 @@ private theorem mdifferentiableAt_slash_J (k : ℤ) {f : ℍ → ℂ} {τ : ℍ}
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with x hx
   simp [ModularForm.slash_def, J_smul, ofComplex_apply_of_im_pos hx]
 
-/-- **The slash preserves holomorphy at a point**: `f ∣[k] g` is holomorphic at `τ` if `f` is
-holomorphic at `g • τ`. This is the pointwise form of Mathlib's `MDifferentiable.slash`. -/
+/-- *The slash preserves holomorphy at a point*: $`f \mid[k] g` is holomorphic at {lean}`τ` if
+{lean}`f` is holomorphic at $`g \cdot \tau`. This is the pointwise form of Mathlib's
+{name}`MDifferentiable.slash`. -/
 theorem _root_.MDifferentiableAt.slash {f : ℍ → ℂ} {g : GL (Fin 2) ℝ} {τ : ℍ}
     (hf : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (g • τ)) (k : ℤ) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (f ∣[k] g) τ := by
@@ -361,10 +397,11 @@ theorem _root_.MDifferentiableAt.slash {f : ℍ → ℂ} {g : GL (Fin 2) ℝ} {�
     · rwa [← mul_smul, ← mul_assoc, ← sq, J_sq, one_mul]
   · exact mdifferentiableAt_slash_of_det_pos k hg hf
 
-/-- **The slash read through `ofComplex`**: near each point of `ℍ`, `(f ∣[k] g) ∘ ofComplex` is the
-product of the automorphy factor `|det g|^(k - 1) (cw + d)^(-k)` and `f ∘ ofComplex` composed with
-the Möbius transformation `w ↦ g • ofComplex w`, for `g` of positive determinant. This is the
-germ formula through which regularity of `f ∘ ofComplex` passes to the slash. -/
+/-- *The slash read through {name}`ofComplex`*: near each point of $`\mathbb{H}`,
+{lean}`(f ∣[k] g) ∘ ofComplex` is the product of the automorphy factor
+$`|\det g|^{k - 1} (cw + d)^{-k}` and {lean}`f ∘ ofComplex` composed with the Möbius transformation
+{lean}`fun w ↦ g • ofComplex w`, for {lean}`g` of positive determinant. This is the germ formula
+through which regularity of {lean}`f ∘ ofComplex` passes to the slash. -/
 theorem _root_.ModularForm.slash_comp_ofComplex_eventuallyEq {g : GL (Fin 2) ℝ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (k : ℤ) (f : ℍ → ℂ) (z : ℍ) :
     (f ∣[k] g) ∘ ofComplex =ᶠ[nhds (z : ℂ)] fun w ↦
@@ -376,8 +413,8 @@ theorem _root_.ModularForm.slash_comp_ofComplex_eventuallyEq {g : GL (Fin 2) ℝ
     σ_eq_refl_of_det_pos hg, ContinuousAlgEquiv.refl_apply]
   ring
 
-/-- **The identity theorem for modular forms.** A modular form whose slash by some `g` vanishes on
-a nonempty open subset of the upper half-plane is zero. -/
+/-- *The identity theorem for modular forms.* A modular form whose slash by some {lean}`g` vanishes
+on a nonempty open subset of the upper half-plane is zero. -/
 theorem _root_.ModularFormClass.eq_zero_of_slash_eqOn_zero {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [ModularFormClass F Γ k] (f : F) (g : GL (Fin 2) ℝ)
     {W : Set ℂ} (hWo : IsOpen W) (hWU : W ⊆ {z | 0 < z.im}) (hW : W.Nonempty)
@@ -394,13 +431,13 @@ theorem _root_.ModularFormClass.eq_zero_of_slash_eqOn_zero {F : Type*} [FunLike 
   rwa [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one, SlashAction.zero_slash]
     at this
 
-/-- **Scalars pass through the slash of a positive-determinant matrix.** Mathlib's
-`ModularForm.smul_slash` carries the twist `σ A c`, which is complex conjugation when the
-determinant is negative, so scalars do not commute past a general slash. On the positive branch
+/-- *Scalars pass through the slash of a positive-determinant matrix.* Mathlib's
+{name}`ModularForm.smul_slash` carries the twist $`\sigma A c`, which is complex conjugation when
+the determinant is negative, so scalars do not commute past a general slash. On the positive branch
 they do.
 
-This is what makes a Hecke operator `ℂ`-linear: it is a sum of slashes by representatives of
-positive determinant. The scalar generality matches `ModularForm.SL_smul_slash`. -/
+This is what makes a Hecke operator $`\mathbb{C}`-linear: it is a sum of slashes by representatives
+of positive determinant. The scalar generality matches {name}`ModularForm.SL_smul_slash`. -/
 @[simp]
 theorem _root_.ModularForm.smul_slash_of_det_pos {α : Type*} [SMul α ℂ] [IsScalarTower α ℂ ℂ]
     (k : ℤ) {g : GL (Fin 2) ℝ} (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (f : ℍ → ℂ)
@@ -408,12 +445,13 @@ theorem _root_.ModularForm.smul_slash_of_det_pos {α : Type*} [SMul α ℂ] [IsS
   ext τ : 1
   simp [ModularForm.slash_apply_of_det_pos k hg, smul_mul_assoc]
 
-/-- A real scalar matrix acts trivially on the upper half-plane, and its weight-`k`
-slash is multiplication by the scalar to the power `k - 2`.
+/-- A real scalar matrix acts trivially on the upper half-plane, and its weight-{lean}`k`
+slash is multiplication by the scalar to the power $`k - 2`.
 
-The calculation generalizes AINTLIB's `slash_diag_scalar` (Chris Birkbeck, Apache-2.0), in
-`LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean` at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`. -/
+The calculation generalizes AINTLIB's scalar-matrix slash lemma (Chris Birkbeck, Apache-2.0), in
+[LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean](https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean)
+at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08](https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08). -/
 @[simp]
 theorem _root_.ModularForm.slash_scalar (k : ℤ) (u : ℝˣ) (f : ℍ → ℂ) :
     f ∣[k] Matrix.GeneralLinearGroup.scalar (Fin 2) u =
@@ -434,20 +472,22 @@ theorem _root_.ModularForm.slash_scalar (k : ℤ) (u : ℝˣ) (f : ℍ → ℂ) 
   congr 1
   ring_nf
 
-/-- A form invariant under the image in `GL(2, ℝ)` of a subgroup `Γ ≤ SL(2, ℤ)` is fixed by
-the weight-`k` slash action of every element of `Γ` — the invariance condition read back at
-the `SL₂(ℤ)` level, where congruence subgroups are given. -/
+/-- A form invariant under the image in $`\operatorname{GL}(2, \mathbb{R})` of a subgroup
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is fixed by the weight-{lean}`k` slash action of
+every element of {lean}`Γ` — the invariance condition read back at the
+$`\operatorname{SL}_2(\mathbb{Z})` level, where congruence subgroups are given. -/
 theorem _root_.SlashInvariantFormClass.SL_slash_eq {F : Type*} [FunLike F ℍ ℂ] {k : ℤ}
     {Γ : Subgroup SL(2, ℤ)} [SlashInvariantFormClass F (Γ.map (mapGL ℝ)) k] (f : F)
     (γ : SL(2, ℤ)) (hγ : γ ∈ Γ) : ⇑f ∣[k] γ = ⇑f := by
   rw [ModularForm.SL_slash]
   exact SlashInvariantFormClass.slash_action_eq f _ ⟨γ, hγ, rfl⟩
 
-/-- **The transformation law of a slash-invariant form under a positive-determinant element.**
-For `γ ∈ Γ` with `0 < det γ`, `f (γ • τ) = |det γ| ^ (1 - k) * denom γ τ ^ k * f τ`.
+/-- *The transformation law of a slash-invariant form under a positive-determinant element.* For
+$`\gamma \in \Gamma` with $`0 < \det \gamma`,
+$`f(\gamma \cdot \tau) = |\det \gamma|^{1 - k} \cdot \operatorname{denom}(\gamma, \tau)^k \cdot f(\tau)`.
 
-Mathlib's `SlashInvariantForm.slash_action_eqn''` is the `det = 1` case, in which the first
-factor is `1` and disappears. -/
+Mathlib's {name}`SlashInvariantForm.slash_action_eqn''` is the $`\det = 1` case, in which the first
+factor is $`1` and disappears. -/
 theorem _root_.SlashInvariantForm.slash_action_eqn_of_det_pos {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [SlashInvariantFormClass F Γ k] (f : F) {γ}
     (hγ : γ ∈ Γ) (hdet : 0 < γ.val.det) (τ : ℍ) :
@@ -470,7 +510,8 @@ namespace ModularForm
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
-/-- Translation by `g ∈ GL₂(ℝ)` with `0 < det g` as a linear map on modular forms. -/
+/-- Translation by $`g \in \operatorname{GL}_2(\mathbb{R})` with $`0 < \det g` as a linear map on
+modular forms. -/
 noncomputable def translateₗ [Γ.HasDetOne] (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) :
     ModularForm Γ k →ₗ[ℂ] ModularForm (ConjAct.toConjAct g⁻¹ • Γ) k where
   toFun f := translate f g
@@ -494,7 +535,7 @@ end ModularForm
 
 /-! ### Changing the invariance group
 
-Throughout, `Γ' ≤ Γ` are subgroups of `GL(2, ℝ)`.
+Throughout, $`\Gamma' \le \Gamma` are subgroups of $`\operatorname{GL}(2, \mathbb{R})`.
 -/
 
 section ChangeGroup
@@ -506,8 +547,9 @@ variable {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 -- exporting the definitional equality, which downstream modules do not need and which those
 -- lemmas themselves replace.
 
-/-- Two arithmetic subgroups of `GL(2, ℝ)` have the same cusps, namely those of `SL(2, ℤ)`.
-This is the standard way to supply the cusp hypothesis of `ModularForm.ofSlashInvariant`. -/
+/-- Two arithmetic subgroups of $`\operatorname{GL}(2, \mathbb{R})` have the same cusps, namely
+those of $`\operatorname{SL}(2, \mathbb{Z})`. This is the standard way to supply the cusp hypothesis
+of {forward}`ModularForm.ofSlashInvariant`. -/
 lemma _root_.Subgroup.IsArithmetic.isCusp_of_isCusp [Γ.IsArithmetic] [Γ'.IsArithmetic]
     (c : OnePoint ℝ) (hc : IsCusp c Γ) : IsCusp c Γ' :=
   (Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z Γ').mpr
@@ -515,11 +557,11 @@ lemma _root_.Subgroup.IsArithmetic.isCusp_of_isCusp [Γ.IsArithmetic] [Γ'.IsAri
 
 namespace ModularForm
 
-/-- A modular form for `Γ'` which is slash invariant under a group `Γ` every cusp of which is a
-cusp of `Γ'` is a modular form for `Γ`. The hypothesis `hc` on cusps is what makes this
-legitimate: without it, enlarging the invariance group can create cusps at which nothing is
-known. Two arithmetic groups always satisfy it
-(`Subgroup.IsArithmetic.isCusp_of_isCusp`). -/
+/-- A modular form for {lean}`Γ'` which is slash invariant under a group {lean}`Γ` every cusp of
+which is a cusp of {lean}`Γ'` is a modular form for {lean}`Γ`. The hypothesis {lean}`hc` on cusps is
+what makes this legitimate: without it, enlarging the invariance group can create cusps at which
+nothing is known. Two arithmetic groups always satisfy it
+({name}`Subgroup.IsArithmetic.isCusp_of_isCusp`). -/
 def ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : ModularForm Γ' k)
     (hf : ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f) : ModularForm Γ k where
   toFun := f
@@ -531,8 +573,8 @@ def ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : ModularForm
 lemma coe_ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : ModularForm Γ' k)
     (hf : ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f) : ⇑(ofSlashInvariant hc f hf) = ⇑f := (rfl)
 
-/-- For `Γ' ≤ Γ` with every cusp of `Γ` a cusp of `Γ'`, a modular form for `Γ'` comes from a
-modular form for `Γ` exactly when it is `Γ`-slash invariant. -/
+/-- For $`\Gamma' \le \Gamma` with every cusp of {lean}`Γ` a cusp of {lean}`Γ'`, a modular form for
+{lean}`Γ'` comes from a modular form for {lean}`Γ` exactly when it is {lean}`Γ`-slash invariant. -/
 lemma mem_range_restrictₗ_iff {R : Type*} [Semiring R] [SMul R ℂ]
     [Module R (ModularForm Γ k)] [Module R (ModularForm Γ' k)]
     [IsSMulApply R (ModularForm Γ k)] [IsSMulApply R (ModularForm Γ' k)] (h : Γ' ≤ Γ)
@@ -542,8 +584,8 @@ lemma mem_range_restrictₗ_iff {R : Type*} [Semiring R] [SMul R ℂ]
     fun hf ↦ ⟨ofSlashInvariant hc f hf, rfl⟩⟩
 
 variable (Γ) in
-/-- Mathlib's trace `ModularForm.trace` from `Γ'` to a group `Γ` in which `Γ'` has finite relative
-index, as a `ℂ`-linear map. -/
+/-- Mathlib's trace {name}`ModularForm.trace` from {lean}`Γ'` to a group {lean}`Γ` in which
+{lean}`Γ'` has finite relative index, as a $`\mathbb{C}`-linear map. -/
 noncomputable def traceₗ [Γ.HasDetOne] [Γ'.HasDetOne] [Γ'.IsFiniteRelIndex Γ] :
     ModularForm Γ' k →ₗ[ℂ] ModularForm Γ k where
   toFun f := ModularForm.trace Γ f
@@ -573,8 +615,8 @@ noncomputable def traceₗ [Γ.HasDetOne] [Γ'.HasDetOne] [Γ'.IsFiniteRelIndex 
 lemma traceₗ_apply [Γ.HasDetOne] [Γ'.HasDetOne] [Γ'.IsFiniteRelIndex Γ] (f : ModularForm Γ' k) :
     traceₗ Γ f = ModularForm.trace Γ f := (rfl)
 
-/-- Tracing the restriction of a form for `Γ` back to `Γ` multiplies it by the relative index.
-This is Mathlib's `trace_restrict` for the linear trace. -/
+/-- Tracing the restriction of a form for {lean}`Γ` back to {lean}`Γ` multiplies it by the relative
+index. This is Mathlib's {name}`trace_restrict` for the linear trace. -/
 lemma traceₗ_restrict [Γ.HasDetOne] [Γ'.HasDetOne] [Γ'.IsFiniteRelIndex Γ] (h : Γ' ≤ Γ)
     (f : ModularForm Γ k) : traceₗ Γ (restrict h f) = (Γ'.relIndex Γ : ℂ) • f := by
   rw [traceₗ_apply, trace_restrict, Nat.cast_smul_eq_nsmul]
@@ -589,15 +631,16 @@ variable (k) (R : Type*) [Semiring R] [SMul R ℂ]
   [Module R (CuspForm Γ k)] [Module R (CuspForm Γ' k)]
   [IsSMulApply R (CuspForm Γ k)] [IsSMulApply R (CuspForm Γ' k)]
 
-/-- Mathlib's restriction `CuspForm.restrict` bundled as a linear map, the cusp-form analogue of
-Mathlib's `ModularForm.restrictₗ`. The typeclass assumptions are satisfied for `R = ℝ` and any
-levels, or `R = ℂ` if `HasDetOne` is available. -/
+/-- Mathlib's restriction {name}`CuspForm.restrict` bundled as a linear map, the cusp-form analogue
+of Mathlib's {name}`ModularForm.restrictₗ`. The typeclass assumptions are satisfied for
+$`R = \mathbb{R}` and any levels, or $`R = \mathbb{C}` if
+{name (full := Subgroup.HasDetOne)}`HasDetOne` is available. -/
 def restrictₗ (h : Γ' ≤ Γ) : CuspForm Γ k →ₗ[R] CuspForm Γ' k where
   toFun := restrict h
   map_add' _ _ := rfl
   map_smul' _ _ := by ext; simp
 
-/-- The underlying function of `CuspForm.restrictₗ k R h` is `CuspForm.restrict h`. -/
+/-- The underlying function of {lean}`CuspForm.restrictₗ k R h` is {lean}`CuspForm.restrict h`. -/
 @[simp]
 lemma restrictₗ_apply (h : Γ' ≤ Γ) : ⇑(restrictₗ k R h) = restrict h := (rfl)
 
@@ -606,9 +649,9 @@ lemma restrictₗ_injective (h : Γ' ≤ Γ) : Function.Injective (restrictₗ k
 
 end restrictₗ
 
-/-- A cusp form for `Γ'` which is slash invariant under a group `Γ` every cusp of which is a
-cusp of `Γ'` is a cusp form for `Γ`; see `ModularForm.ofSlashInvariant` for why the cusp
-hypothesis is needed. -/
+/-- A cusp form for {lean}`Γ'` which is slash invariant under a group {lean}`Γ` every cusp of which
+is a cusp of {lean}`Γ'` is a cusp form for {lean}`Γ`; see {name}`ModularForm.ofSlashInvariant` for
+why the cusp hypothesis is needed. -/
 def ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : CuspForm Γ' k)
     (hf : ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f) : CuspForm Γ k where
   toFun := f
@@ -620,8 +663,8 @@ def ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : CuspForm Γ
 lemma coe_ofSlashInvariant (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : CuspForm Γ' k)
     (hf : ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f) : ⇑(ofSlashInvariant hc f hf) = ⇑f := (rfl)
 
-/-- For `Γ' ≤ Γ` with every cusp of `Γ` a cusp of `Γ'`, a cusp form for `Γ'` comes from a cusp
-form for `Γ` exactly when it is `Γ`-slash invariant. -/
+/-- For $`\Gamma' \le \Gamma` with every cusp of {lean}`Γ` a cusp of {lean}`Γ'`, a cusp form for
+{lean}`Γ'` comes from a cusp form for {lean}`Γ` exactly when it is {lean}`Γ`-slash invariant. -/
 lemma mem_range_restrictₗ_iff {R : Type*} [Semiring R] [SMul R ℂ]
     [Module R (CuspForm Γ k)] [Module R (CuspForm Γ' k)]
     [IsSMulApply R (CuspForm Γ k)] [IsSMulApply R (CuspForm Γ' k)] (h : Γ' ≤ Γ)
@@ -638,14 +681,17 @@ section RestrictTrace
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex Γ] [𝒢.IsFiniteRelIndex Γ']
 
-/-- **Restricting a trace along a factorization.** Let `Γ' ≤ Γ` be such that every element of `Γ`
-is a product `x * g` with `x ∈ Γ'` and `g ∈ 𝒢`. Then the trace from `𝒢` to `Γ`, restricted to
-`Γ'`, is the trace from `𝒢` to `Γ'`.
+/-- *Restricting a trace along a factorization.* Let $`\Gamma' \le \Gamma` be such that every
+element of {lean}`Γ` is a product $`x \cdot g` with $`x \in \Gamma'` and $`g \in \mathcal{G}`. Then
+the trace from {lean}`𝒢` to {lean}`Γ`, restricted to {lean}`Γ'`, is the trace from {lean}`𝒢` to
+{lean}`Γ'`.
 
-For congruence subgroups, with `𝒢 = Γ₁(b)`, `Γ = Γ₁(gcd a b)` and `Γ' = Γ₁(a)`
-(`CongruenceSubgroup.exists_mul_eq_of_mem_Gamma1_gcd`), it says that the trace from `Γ₁(lcm a b)`
-to `Γ₁(a)` of a form of level `Γ₁(b)` is its trace from `Γ₁(b)` to `Γ₁(gcd a b)`, restricted to
-`Γ₁(a)`. -/
+For congruence subgroups, with $`\mathcal{G} = \Gamma_1(b)`, $`\Gamma = \Gamma_1(\gcd a b)` and
+$`\Gamma' = \Gamma_1(a)`
+({name (scope := "TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic")}`CongruenceSubgroup.exists_mul_eq_of_mem_Gamma1_gcd`),
+it says that the trace from $`\Gamma_1(\operatorname{lcm}(a, b))` to $`\Gamma_1(a)` of a form of
+level $`\Gamma_1(b)` is its trace from $`\Gamma_1(b)` to $`\Gamma_1(\gcd a b)`, restricted to
+$`\Gamma_1(a)`. -/
 lemma SlashInvariantForm.restrict_trace (hΓ' : Γ' ≤ Γ)
     (hmul : ∀ h ∈ Γ, ∃ x ∈ Γ', ∃ g ∈ 𝒢, x * g = h) (f : SlashInvariantForm 𝒢 k) :
     restrict hΓ' (SlashInvariantForm.trace Γ f) = SlashInvariantForm.trace Γ' f := by
@@ -662,16 +708,16 @@ lemma SlashInvariantForm.restrict_trace (hΓ' : Γ' ≤ Γ)
   induction q using QuotientGroup.induction_on with
   | H x => simp [e, Subgroup.quotientSubgroupOfEmbeddingOfLE_apply_mk, quotientFunc_mk]
 
-/-- **Restricting a trace along a factorization**, for modular forms: see
-`SlashInvariantForm.restrict_trace`. -/
+/-- *Restricting a trace along a factorization*, for modular forms: see
+{name}`SlashInvariantForm.restrict_trace`. -/
 lemma ModularForm.restrict_trace (hΓ' : Γ' ≤ Γ)
     (hmul : ∀ h ∈ Γ, ∃ x ∈ Γ', ∃ g ∈ 𝒢, x * g = h) (f : ModularForm 𝒢 k) :
     restrict hΓ' (ModularForm.trace Γ f) = ModularForm.trace Γ' f :=
   ModularForm.ext fun τ ↦ congrFun (congrArg DFunLike.coe
     (SlashInvariantForm.restrict_trace hΓ' hmul f.toSlashInvariantForm)) τ
 
-/-- **Restricting a trace along a factorization**, for cusp forms: see
-`SlashInvariantForm.restrict_trace`. -/
+/-- *Restricting a trace along a factorization*, for cusp forms: see
+{name}`SlashInvariantForm.restrict_trace`. -/
 lemma CuspForm.restrict_trace (hΓ' : Γ' ≤ Γ)
     (hmul : ∀ h ∈ Γ, ∃ x ∈ Γ', ∃ g ∈ 𝒢, x * g = h) (f : CuspForm 𝒢 k) :
     restrict hΓ' (CuspForm.trace Γ f) = CuspForm.trace Γ' f :=
@@ -693,8 +739,8 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 /-- A constant slash-invariant form of nonzero weight vanishes if its group contains a
 determinant-one matrix with nonzero lower-left entry. No holomorphy or cusp condition is needed.
 
-This extends Mathlib's level-one `SlashInvariantForm.wt_eq_zero_of_eq_const`: the nonconstant
-automorphy factor, rather than invariance under `S` itself, excludes a nonzero constant. -/
+This extends Mathlib's level-one {name}`SlashInvariantForm.wt_eq_zero_of_eq_const`: the nonconstant
+automorphy factor, rather than invariance under {name}`S` itself, excludes a nonzero constant. -/
 theorem eq_zero_of_eq_const_of_weight_ne_zero
     {F : Type*} [FunLike F ℍ ℂ] [SlashInvariantFormClass F Γ k] {f : F} {c : ℂ}
     (hf : ⇑f = Function.const ℍ c)

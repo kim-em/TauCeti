@@ -8,19 +8,21 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.SwanSlope
 public import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Herbrand
 
-/-!
-# The Swan slope of `ℚ₂(√2)/ℚ₂`
+set_option doc.verso true
 
-The upper ramification filtration of `ℚ₂(√2)/ℚ₂` drops from the whole Galois group to the trivial
-group at two, so its only upper break is two. Its wild ramification exponent is one, so its Swan
-slopes are the single slope two, and its Artin slopes the single slope three, as listed in the
-LMFDB for this field.
+/-!
+# The Swan slope of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2`
+
+The upper ramification filtration of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` drops from the whole
+Galois group to the trivial group at two, so its only upper break is two. Its wild ramification
+exponent is one, so its Swan slopes are the single slope two, and its Artin slopes the single slope
+three, as listed in the LMFDB for this field.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §3.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, local-field knowl
-  `lf.slopes`.
+* J.-P. Serre, _Local Fields_, Chapter IV, §3.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, local-field knowl
+  [lf.slopes](https://www.lmfdb.org/knowledge/show/lf.slopes).
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti.DyadicSqrtTwo
 
 open LocalFieldsRamification
 
-/-- The only upper break of `ℚ₂(√2)/ℚ₂` is at two. -/
+/-- The only upper break of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is at two. -/
 theorem upperJump_iff_eq_two (u : RamificationIndexDomain) :
     UpperJump ℚ_[2] DyadicSqrtTwo u ↔ (u : ℝ) = 2 := by
   have : Nontrivial Gal(DyadicSqrtTwo/ℚ_[2]) := Finite.one_lt_card_iff_nontrivial.1
@@ -46,7 +48,7 @@ theorem upperJump_iff_eq_two (u : RamificationIndexDomain) :
   · have hv : ¬ (v : ℝ) ≤ 2 := not_le.2 (hu ▸ Subtype.coe_lt_coe.2 huv)
     simp [hu, hv, bot_lt_top]
 
-/-- The Swan slopes of `ℚ₂(√2)/ℚ₂` are the single slope two. -/
+/-- The Swan slopes of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` are the single slope two. -/
 theorem swanSlopes_eq_singleton : swanSlopes ℚ_[2] DyadicSqrtTwo DyadicSqrtTwo = {2} := by
   have hcard : Multiset.card (swanSlopes ℚ_[2] DyadicSqrtTwo DyadicSqrtTwo) = 1 := by
     rw [card_swanSlopes, wildRamificationExponent_def, ramificationIndex_eq_two,
@@ -60,7 +62,7 @@ theorem swanSlopes_eq_singleton : swanSlopes ℚ_[2] DyadicSqrtTwo DyadicSqrtTwo
   rw [upperBreak_self_iff, upperJump_iff_eq_two] at hbreak
   rw [ha, Rat.cast_injective (hbreak.trans (by norm_num) : (a : ℝ) = ((2 : ℚ) : ℝ))]
 
-/-- The Artin slopes of `ℚ₂(√2)/ℚ₂` are the single slope three. -/
+/-- The Artin slopes of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` are the single slope three. -/
 theorem artinSlopes_eq_singleton : artinSlopes ℚ_[2] DyadicSqrtTwo DyadicSqrtTwo = {3} := by
   rw [artinSlopes_def, swanSlopes_eq_singleton, Multiset.map_singleton]
   norm_num

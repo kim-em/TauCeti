@@ -16,70 +16,80 @@ import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.NumberTheory.LocalField.Haar.Character
 import TauCeti.NumberTheory.LocalField.Unramified.Character
 import TauCeti.NumberTheory.LocalField.Units.Shell
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Tate zeta integral over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, normalized
-valuation `v_K` and normalized absolute value `|x| = q ^ (-v_K(x))`, and let `ν` be a Haar measure
-on `Kˣ`. For a quasi-character `ω : Kˣ → ℂˣ` of exponent `r` (so `‖ω(x)‖ = |x| ^ r`) and a
-continuous compactly supported test function `f : K → ℂ`, this file studies Tate's local zeta
-integral
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, normalized
+valuation $`v_K` and normalized absolute value $`|x| = q^{-v_K(x)}`, and let $`\nu` be a Haar
+measure on $`K^x`. For a quasi-character $`\omega : K^x \to \mathbb{C}^x` of exponent $`r` (so
+$`\|\omega(x)\| = |x|^r`) and a continuous compactly supported test function
+$`f : K \to \mathbb{C}`, this file studies Tate's local zeta integral
 
-`z(s, ω; f) = ∫_{Kˣ} f(x) ω(x) |x| ^ s dν(x)`
+$`z(s, \omega; f) = \int_{K^x} f(x) \omega(x) |x|^s \, d\nu(x)`
 
-(`TauCeti.TateZeta.localZetaIntegral` with `a = |·|`).
+({name}`TauCeti.TateZeta.localZetaIntegral` with $`a = |\cdot|`).
 
-The proofs cut `Kˣ` into the compact shells `{x | v_K(x) = n}`, `n ∈ ℤ`
-(`TauCeti.valuationShell`). Each shell is a
-translate `ϖ ^ n 𝒪[K]ˣ` of the units of the ring of integers, so it has the `ν`-mass of `𝒪[K]ˣ`;
-on it `|x| ^ s = (q ^ (-s)) ^ n`; and a compactly supported `f` vanishes on the shells with
-`n < -N` for some `N`. Hence the integral is the Laurent series
-`z(s, ω; f) = ∑ₙ dₙ (q ^ (-s)) ^ n` with `dₙ = ∫_{v_K(x) = n} f ω dν`, `‖dₙ‖ ≤ C q ^ (-n r)`
-and `dₙ = 0` for `n < -N`, which converges absolutely for `re s + r > 0`.
+The proofs cut $`K^x` into the compact shells $`\{x \mid v_K(x) = n\}`, $`n \in \mathbb{Z}`
+({name}`TauCeti.valuationShell`). Each shell is a translate $`\varpi^n \mathcal{O}[K]^x` of the
+units of the ring of integers, so it has the $`\nu`-mass of $`\mathcal{O}[K]^x`; on it
+$`|x|^s = (q^{-s})^n`; and a compactly supported $`f` vanishes on the shells with $`n < -N` for some
+$`N`. Hence the integral is the Laurent series $`z(s, \omega; f) = \sum_n d_n (q^{-s})^n` with
+$`d_n = \int_{v_K(x) = n} f \omega \, d\nu`, $`\|d_n\| \le C q^{-n r}` and $`d_n = 0` for $`n < -N`,
+which converges absolutely for $`\operatorname{re} s + r > 0`.
 
 ## Main results
 
-* `TauCeti.TateZeta.integrable_mul_of_characterExponent_pos`: `x ↦ f(x) c(x)` is integrable on
-  `Kˣ` for every quasi-character `c` of positive exponent.
-* `TauCeti.TateZeta.localZetaIntegral_convergent`: the integrand of `z(s, ω; f)` is integrable
-  for `re s + r > 0`; for unitary `ω` this is the half-plane `re s > 0`.
-* `TauCeti.TateZeta.differentiableOn_localZetaIntegral`: `s ↦ z(s, ω; f)` is holomorphic on
-  `re s + r > 0`.
-* `TauCeti.TateZeta.norm_apply_mul_natCard_cpow_lt_one`,
-  `TauCeti.TateZeta.one_sub_apply_mul_natCard_cpow_ne_zero`: `‖ω(ϖ) q ^ (-s)‖ < 1`, so
-  `1 - ω(ϖ) q ^ (-s) ≠ 0`, for a uniformizer `ϖ` and `re s + r > 0`.
-* `TauCeti.TateZeta.localZetaIntegral_indicator_integer_of_unramified`: for `ω` unramified,
-  `z(s, ω; 1_𝒪) = ν(𝒪[K]ˣ) (1 - ω(ϖ) q ^ (-s))⁻¹` on `re s + r > 0`, where `ϖ` is a uniformizer;
-  with the normalized measure `TauCeti.unitsHaar K` (`ν(𝒪[K]ˣ) = 1`) this is the local
-  `L`-factor `(1 - ω(ϖ) q ^ (-s))⁻¹`
-  (`localZetaIntegral_unitsHaar_indicator_integer_of_unramified`), and for `ω = 1` it is
-  `(1 - q ^ (-s))⁻¹` on `re s > 0` (`localZetaIntegral_unitsHaar_indicator_integer_one`).
-* `TauCeti.TateZeta.localZetaIntegral_comp_inv_mul`: `z(s, ω; f(a⁻¹ ·)) = ω(a) |a| ^ s z(s, ω; f)`.
-* `TauCeti.TateZeta.localZetaIntegral_eq_zero_of_apply_ne_one`: `z(s, ω; f) = 0` when `f` is
-  invariant under a unit `u ∈ 𝒪[K]ˣ` with `ω(u) ≠ 1`.
-* `TauCeti.TateZeta.localZetaIntegral_eq_zero_of_ramified`: for `ω` ramified, that is
-  `¬ 𝒪[K]ˣ ≤ ker ω`, `z(s, ω; f) = 0` for every `f` invariant under `𝒪[K]ˣ`, in particular
-  for `f = 1_𝒪` (`localZetaIntegral_indicator_integer_of_ramified`).
+* {forward}`TauCeti.TateZeta.integrable_mul_of_characterExponent_pos`: $`x \mapsto f(x) c(x)` is
+  integrable on $`K^x` for every quasi-character $`c` of positive exponent.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_convergent`: the integrand of $`z(s, \omega; f)` is
+  integrable for $`\operatorname{re} s + r > 0`; for unitary $`\omega` this is the half-plane
+  $`\operatorname{re} s > 0`.
+* {forward}`TauCeti.TateZeta.differentiableOn_localZetaIntegral`: $`s \mapsto z(s, \omega; f)` is
+  holomorphic on $`\operatorname{re} s + r > 0`.
+* {forward}`TauCeti.TateZeta.norm_apply_mul_natCard_cpow_lt_one`,
+  {forward}`TauCeti.TateZeta.one_sub_apply_mul_natCard_cpow_ne_zero`:
+  $`\|\omega(\varpi) q^{-s}\| < 1`, so $`1 - \omega(\varpi) q^{-s} \ne 0`, for a uniformizer
+  $`\varpi` and $`\operatorname{re} s + r > 0`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_indicator_integer_of_unramified`: for $`\omega`
+  unramified,
+  $`z(s, \omega; 1_{\mathcal{O}}) = \nu(\mathcal{O}[K]^x) (1 - \omega(\varpi) q^{-s})^{-1}` on
+  $`\operatorname{re} s + r > 0`, where $`\varpi` is a uniformizer; with the normalized measure
+  {name}`TauCeti.unitsHaar` of $`K` ($`\nu(\mathcal{O}[K]^x) = 1`) this is the local $`L`-factor
+  $`(1 - \omega(\varpi) q^{-s})^{-1}`
+  ({forward (full := TauCeti.TateZeta.localZetaIntegral_unitsHaar_indicator_integer_of_unramified)}`localZetaIntegral_unitsHaar_indicator_integer_of_unramified`),
+  and for $`\omega = 1` it is $`(1 - q^{-s})^{-1}` on $`\operatorname{re} s > 0`
+  ({forward (full := TauCeti.TateZeta.localZetaIntegral_unitsHaar_indicator_integer_one)}`localZetaIntegral_unitsHaar_indicator_integer_one`).
+* {forward}`TauCeti.TateZeta.localZetaIntegral_comp_inv_mul`:
+  $`z(s, \omega; f(a^{-1} \cdot)) = \omega(a) |a|^s z(s, \omega; f)`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_eq_zero_of_apply_ne_one`: $`z(s, \omega; f) = 0` when
+  $`f` is invariant under a unit $`u \in \mathcal{O}[K]^x` with $`\omega(u) \ne 1`.
+* {forward}`TauCeti.TateZeta.localZetaIntegral_eq_zero_of_ramified`: for $`\omega` ramified, that is
+  $`\neg \mathcal{O}[K]^x \le \ker \omega`, $`z(s, \omega; f) = 0` for every $`f` invariant under
+  $`\mathcal{O}[K]^x`, in particular for $`f = 1_{\mathcal{O}}`
+  ({forward (full := TauCeti.TateZeta.localZetaIntegral_indicator_integer_of_ramified)}`localZetaIntegral_indicator_integer_of_ramified`).
 
 ## Implementation notes
 
-The measure is any Haar measure on `Kˣ`, so the statements hold for Kudla's normalization
-`TauCeti.unitsHaar K` (`𝒪[K]ˣ` of mass one) and for Tate's (`𝒪[K]ˣ` of mass `N𝔡^(-1/2)` at a
-completion of a number field) alike; the unramified value records the mass of `𝒪[K]ˣ`. The
-characteristic of `K` is arbitrary.
+The measure is any Haar measure on $`K^x`, so the statements hold for Kudla's normalization
+{name}`TauCeti.unitsHaar` of $`K` ($`\mathcal{O}[K]^x` of mass one) and for Tate's
+($`\mathcal{O}[K]^x` of mass $`N\mathfrak{d}^{-1/2}` at a completion of a number field) alike; the
+unramified value records the mass of $`\mathcal{O}[K]^x`. The characteristic of $`K` is arbitrary.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory*, §2.4.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_, §2.4.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, (3.4)–(3.6).
-* At the completions of a number field, absolute convergence and the unramified Euler factor
-  are `finiteLocalIdelicZetaIntegral_integrable` and `finiteLocalEulerFactor_norm` in
-  `RiemannMasullo/Ch03_IdelicZeta/Sec3b.lean` of the Riemann–Masullo formalization
-  (https://github.com/mccorvie/riemann-masullo); this file proves them for every
-  nonarchimedean local field and every Haar measure, by the shell decomposition above.
+* At the completions of a number field, absolute convergence and the unramified Euler factor are the
+  source's integrability lemma for the finite local idelic zeta integral and its lemma on the norm
+  of the finite local Euler factor in section 3b of chapter 3 (idelic zeta) of
+  the Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo); this file proves them
+  for every nonarchimedean local field and every Haar measure, by the shell decomposition above.
 -/
 
 public section
@@ -95,13 +105,13 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### Quasi-characters on valuation shells -/
 
-/-- `ω_s(x) = (q ^ (-s)) ^ n` on the shell of valuation `n`. -/
+/-- $`\omega_s(x) = (q^{-s})^n` on the shell of valuation {lean}`n`. -/
 private theorem normalizedAbsCpowCharacter_of_mem_valuationShell (s : ℂ) {n : ℤ} {x : Kˣ}
     (hx : x ∈ valuationShell K n) :
     (normalizedAbsCpowCharacter K s x : ℂ) = ((Nat.card 𝓀[K] : ℂ) ^ (-s)) ^ n := by
   rw [coe_normalizedAbsCpowCharacter_apply_eq_zpow, mem_valuationShell.1 hx]
 
-/-- `‖c(x)‖ = (q ^ (-r)) ^ n` on the shell of valuation `n`, for `c` of exponent `r`. -/
+/-- $`\|c(x)\| = (q^{-r})^n` on the shell of valuation {lean}`n`, for {lean}`c` of exponent $`r`. -/
 private theorem norm_apply_of_mem_valuationShell (c : Kˣ →ₜ* ℂˣ) {n : ℤ} {x : Kˣ}
     (hx : x ∈ valuationShell K n) :
     ‖(c x : ℂ)‖ = ((Nat.card 𝓀[K] : ℝ) ^ (-characterExponent K c)) ^ n := by
@@ -112,8 +122,8 @@ private theorem norm_apply_of_mem_valuationShell (c : Kˣ →ₜ* ℂˣ) {n : �
   push_cast
   ring
 
-/-- For a uniformizer `ϖ` and `re s + r > 0`, where `r` is the exponent of `ω`,
-`‖ω(ϖ) q ^ (-s)‖ = q ^ (-(re s + r)) < 1`. -/
+/-- For a uniformizer {lean}`ϖ` and {forward_lean}`re s + r > 0`, where $`r` is the exponent of
+{lean}`ω`, $`\|\omega(\varpi) q^{-s}\| = q^{-(re s + r)} < 1`. -/
 theorem norm_apply_mul_natCard_cpow_lt_one {ω : Kˣ →ₜ* ℂˣ} {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ)
     {s : ℂ} (hs : 0 < s.re + characterExponent K ω) :
     ‖(ω ϖ : ℂ) * (Nat.card 𝓀[K] : ℂ) ^ (-s)‖ < 1 := by
@@ -125,8 +135,8 @@ theorem norm_apply_mul_natCard_cpow_lt_one {ω : Kˣ →ₜ* ℂˣ} {ϖ : Kˣ} (
     norm_cpow_eq_rpow_re_of_pos hq₀, neg_re, ← Real.rpow_add hq₀]
   exact Real.rpow_lt_one_of_one_lt_of_neg hq (by linarith)
 
-/-- For a uniformizer `ϖ` and `re s + r > 0`, where `r` is the exponent of `ω`,
-`1 - ω(ϖ) q ^ (-s) ≠ 0`: the second term has norm `q ^ (-(re s + r)) < 1`. -/
+/-- For a uniformizer {lean}`ϖ` and {forward_lean}`re s + r > 0`, where $`r` is the exponent of
+{lean}`ω`, $`1 - \omega(\varpi) q^{-s} \ne 0`: the second term has norm $`q^{-(re s + r)} < 1`. -/
 theorem one_sub_apply_mul_natCard_cpow_ne_zero {ω : Kˣ →ₜ* ℂˣ} {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) {s : ℂ} (hs : 0 < s.re + characterExponent K ω) :
     1 - (ω ϖ : ℂ) * (Nat.card 𝓀[K] : ℂ) ^ (-s) ≠ 0 := fun h ↦
@@ -136,9 +146,9 @@ variable [MeasurableSpace K] [BorelSpace K]
 
 /-! ### Absolute convergence -/
 
-/-- **Absolute convergence on shells.** For a Haar measure `ν` on `Kˣ`, a continuous compactly
-supported `f : K → ℂ` and a quasi-character `c` of positive exponent, `x ↦ f(x) c(x)` is
-integrable on `Kˣ`. -/
+/-- *Absolute convergence on shells.* For a Haar measure {lean}`ν` on $`K^x`, a continuous compactly
+supported $`f : K \to \mathbb{C}` and a quasi-character {lean}`c` of positive exponent,
+$`x \mapsto f(x) c(x)` is integrable on $`K^x`. -/
 theorem integrable_mul_of_characterExponent_pos (ν : Measure Kˣ) [ν.IsHaarMeasure] {f : K → ℂ}
     (hf : Continuous f) (hfc : HasCompactSupport f) {c : Kˣ →ₜ* ℂˣ}
     (hc : 0 < characterExponent K c) :
@@ -173,10 +183,10 @@ theorem integrable_mul_of_characterExponent_pos (ν : Measure Kˣ) [ν.IsHaarMea
         mul_le_mul_of_nonneg_right (hbound n) measureReal_nonneg
     _ = _ := by ring
 
-/-- **Convergence of the local zeta integral.** For a Haar measure `ν` on `Kˣ`, a continuous
-compactly supported `f : K → ℂ` and a quasi-character `ω` of exponent `r`, the integrand
-`f(x) ω(x) |x| ^ s` of `z(s, ω; f)` is integrable on `Kˣ` for `re s + r > 0`. For unitary `ω` this
-is the half-plane `re s > 0`. -/
+/-- *Convergence of the local zeta integral.* For a Haar measure {lean}`ν` on $`K^x`, a continuous
+compactly supported $`f : K \to \mathbb{C}` and a quasi-character {lean}`ω` of exponent $`r`, the
+integrand $`f(x) \omega(x) |x|^s` of $`z(s, \omega; f)` is integrable on $`K^x` for
+{forward_lean}`re s + r > 0`. For unitary {lean}`ω` this is the half-plane {lean}`re s > 0`. -/
 theorem localZetaIntegral_convergent (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ)
     {f : K → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f) {s : ℂ}
     (hs : 0 < s.re + characterExponent K ω) :
@@ -187,8 +197,9 @@ theorem localZetaIntegral_convergent (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω :
     (Filter.Eventually.of_forall fun x ↦ ?_)
   simp [mul_assoc]
 
-/-- The local zeta integral as the sum over the shells `v_K(x) = n` of
-`(∫_{v_K(x) = n} f ω dν) (q ^ (-s)) ^ n`, in the half-plane of absolute convergence. -/
+/-- The local zeta integral as the sum over the shells $`v_K(x) = n` of
+$`\left(\int_{v_K(x) = n} f \omega \, d\nu\right) (q^{-s})^n`, in the half-plane of absolute
+convergence. -/
 private theorem localZetaIntegral_eq_tsum (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ)
     {f : K → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f) {s : ℂ}
     (hs : 0 < s.re + characterExponent K ω) :
@@ -204,8 +215,8 @@ private theorem localZetaIntegral_eq_tsum (ν : Measure Kˣ) [ν.IsHaarMeasure] 
   rw [← normalizedAbsCpowCharacter_of_mem_valuationShell s hx,
     coe_normalizedAbsCpowCharacter_apply]
 
-/-- The shell coefficient `∫_{v_K(x) = n} f ω dν` has norm at most `B (q ^ (-r)) ^ n ν(𝒪[K]ˣ)`,
-and vanishes below the support of `f`. -/
+/-- The shell coefficient $`\int_{v_K(x) = n} f \omega \, d\nu` has norm at most
+$`B (q^{-r})^n \nu(\mathcal{O}[K]^x)`, and vanishes below the support of {lean}`f`. -/
 private theorem norm_setIntegral_shell_le (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ)
     {f : K → ℂ} {B : ℝ} (hB : ∀ x, ‖f x‖ ≤ B) {N : ℤ}
     (hN : ∀ n < -N, ∀ x ∈ valuationShell K n, f x = 0) (n : ℤ) :
@@ -225,8 +236,9 @@ private theorem norm_setIntegral_shell_le (ν : Measure Kˣ) [ν.IsHaarMeasure] 
     refine setIntegral_eq_zero_of_forall_eq_zero fun x hx ↦ ?_
     rw [hN n (by omega) x hx, zero_mul]
 
-/-- On a vertical strip `a < re s < b` with `a + r > 0`, the shell series of `z(s, ω; f)` is
-dominated termwise by a summable sequence, so `s ↦ z(s, ω; f)` is holomorphic there. -/
+/-- On a vertical strip $`a < \operatorname{re} s < b` with $`a + r > 0`, the shell series of
+$`z(s, \omega; f)` is dominated termwise by a summable sequence, so $`s \mapsto z(s, \omega; f)` is
+holomorphic there. -/
 private theorem differentiableOn_localZetaIntegral_strip (ν : Measure Kˣ) [ν.IsHaarMeasure]
     (ω : Kˣ →ₜ* ℂˣ) {f : K → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f) {a b : ℝ}
     (ha : 0 < a + characterExponent K ω) (hab : a < b) :
@@ -273,9 +285,10 @@ private theorem differentiableOn_localZetaIntegral_strip (ν : Measure Kˣ) [ν.
     · exact cpow_ne_zero_iff.2 (Or.inl (by exact_mod_cast hq₀.ne'))
   exact hd.congr fun s hs ↦ localZetaIntegral_eq_tsum ν ω hf hfc (by linarith [hs.1])
 
-/-- **Holomorphy of the local zeta integral.** For a Haar measure `ν` on `Kˣ`, a continuous
-compactly supported `f : K → ℂ` and a quasi-character `ω` of exponent `r`, the function
-`s ↦ z(s, ω; f)` is holomorphic on the half-plane `re s + r > 0`. -/
+/-- *Holomorphy of the local zeta integral.* For a Haar measure {lean}`ν` on $`K^x`, a continuous
+compactly supported $`f : K \to \mathbb{C}` and a quasi-character {lean}`ω` of exponent $`r`, the
+function $`s \mapsto z(s, \omega; f)` is holomorphic on the half-plane {forward_lean}`re s + r > 0`.
+-/
 theorem differentiableOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ)
     {f : K → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f) :
     DifferentiableOn ℂ (localZetaIntegral ν (fun x ↦ (normalizedAbsoluteValue K x : ℝ)) ω f)
@@ -290,9 +303,9 @@ theorem differentiableOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaarMeasure]
 
 /-! ### Explicit values -/
 
-/-- **The unramified local factor.** For an unramified quasi-character `ω` of exponent `r`, a
-uniformizer `ϖ` and `re s + r > 0`,
-`z(s, ω; 1_𝒪) = ν(𝒪[K]ˣ) (1 - ω(ϖ) q ^ (-s))⁻¹`. -/
+/-- *The unramified local factor.* For an unramified quasi-character {lean}`ω` of exponent $`r`, a
+uniformizer {lean}`ϖ` and {forward_lean}`re s + r > 0`,
+$`z(s, \omega; 1_{\mathcal{O}}) = \nu(\mathcal{O}[K]^x) (1 - \omega(\varpi) q^{-s})^{-1}`. -/
 theorem localZetaIntegral_indicator_integer_of_unramified (ν : Measure Kˣ) [ν.IsHaarMeasure]
     {ω : Kˣ →ₜ* ℂˣ} (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) {s : ℂ} (hs : 0 < s.re + characterExponent K ω) :
@@ -337,10 +350,11 @@ theorem localZetaIntegral_indicator_integer_of_unramified (ν : Measure Kˣ) [ν
     exact ite_eq_right_iff.2 fun h ↦ absurd h (by omega)
   simpa using h₁.of_nat_of_neg_add_one h₂
 
-/-- **The unramified local factor in Kudla's normalization.** With the Haar measure
-`TauCeti.unitsHaar K` giving `𝒪[K]ˣ` mass one, an unramified quasi-character `ω` of exponent `r`
-and `re s + r > 0`, `z(s, ω; 1_𝒪) = (1 - ω(ϖ) q ^ (-s))⁻¹`. For `ω = 1` this is
-`(1 - q ^ (-s))⁻¹` on `re s > 0`. -/
+/-- *The unramified local factor in Kudla's normalization.* With the Haar measure
+{lean}`TauCeti.unitsHaar K` giving $`\mathcal{O}[K]^x` mass one, an unramified quasi-character
+{lean}`ω` of exponent $`r` and {forward_lean}`re s + r > 0`,
+$`z(s, \omega; 1_{\mathcal{O}}) = (1 - \omega(\varpi) q^{-s})^{-1}`. For $`\omega = 1` this is
+$`(1 - q^{-s})^{-1}` on {lean}`re s > 0`. -/
 theorem localZetaIntegral_unitsHaar_indicator_integer_of_unramified {ω : Kˣ →ₜ* ℂˣ}
     (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) {s : ℂ}
     (hs : 0 < s.re + characterExponent K ω) :
@@ -350,8 +364,9 @@ theorem localZetaIntegral_unitsHaar_indicator_integer_of_unramified {ω : Kˣ �
   rw [localZetaIntegral_indicator_integer_of_unramified _ hω hϖ hs, measureReal_def,
     unitsHaar_unitFiltration_zero, ENNReal.toReal_one, ofReal_one, one_mul]
 
-/-- `z(s, 1; 1_𝒪) = (1 - q ^ (-s))⁻¹` on `re s > 0`, for the Haar measure giving `𝒪[K]ˣ`
-mass one. At `s = 0` the integrand is not integrable, since its shell integrals are all `1`. -/
+/-- $`z(s, 1; 1_{\mathcal{O}}) = (1 - q^{-s})^{-1}` on {lean}`re s > 0`, for the Haar measure giving
+$`\mathcal{O}[K]^x` mass one. At $`s = 0` the integrand is not integrable, since its shell integrals
+are all $`1`. -/
 theorem localZetaIntegral_unitsHaar_indicator_integer_one {s : ℂ} (hs : 0 < s.re) :
     localZetaIntegral (unitsHaar K) (fun x ↦ (normalizedAbsoluteValue K x : ℝ)) 1
         ((𝒪[K] : Set K).indicator 1) s =
@@ -360,8 +375,9 @@ theorem localZetaIntegral_unitsHaar_indicator_integer_one {s : ℂ} (hs : 0 < s.
   simpa using localZetaIntegral_unitsHaar_indicator_integer_of_unramified
     (ω := 1) (fun _ _ ↦ rfl) hϖ (s := s) (by simpa using hs)
 
-/-- **Translating the test function.** Translating `f` by `a ∈ Kˣ` multiplies the zeta integral
-by `(ω ω_s)(a) = ω(a) |a| ^ s`: `z(s, ω; f(a⁻¹ ·)) = ω(a) |a| ^ s z(s, ω; f)`. -/
+/-- *Translating the test function.* Translating {lean}`f` by $`a \in K^x` multiplies the zeta
+integral by $`(\omega \omega_s)(a) = \omega(a) |a|^s`:
+$`z(s, \omega; f(a^{-1} \cdot)) = \omega(a) |a|^s z(s, \omega; f)`. -/
 theorem localZetaIntegral_comp_inv_mul (ν : Measure Kˣ) [ν.IsMulLeftInvariant] (ω : Kˣ →ₜ* ℂˣ)
     (f : K → ℂ) (a : Kˣ) (s : ℂ) :
     localZetaIntegral ν (fun x ↦ (normalizedAbsoluteValue K x : ℝ)) ω
@@ -377,9 +393,9 @@ theorem localZetaIntegral_comp_inv_mul (ν : Measure Kˣ) [ν.IsMulLeftInvariant
     (fun x y ↦ by simp), ha]
   simp [map_inv, Units.val_inv_eq_inv_val, coe_normalizedAbsCpowCharacter_apply]
 
-/-- **Vanishing under a unit.** If `f` is invariant under multiplication by a unit `u ∈ 𝒪[K]ˣ`
-with `ω(u) ≠ 1`, then `z(s, ω; f) = 0` for every `s`: the substitution `x ↦ u x` multiplies the
-integral by `ω(u)⁻¹ ≠ 1`. -/
+/-- *Vanishing under a unit.* If {lean}`f` is invariant under multiplication by a unit
+$`u \in \mathcal{O}[K]^x` with $`\omega(u) \ne 1`, then $`z(s, \omega; f) = 0` for every {lean}`s`:
+the substitution $`x \mapsto u x` multiplies the integral by $`\omega(u)^{-1} \ne 1`. -/
 theorem localZetaIntegral_eq_zero_of_apply_ne_one (ν : Measure Kˣ) [ν.IsMulLeftInvariant]
     {ω : Kˣ →ₜ* ℂˣ} {u : Kˣ} (hu : u ∈ unitFiltration K 0) (hωu : ω u ≠ 1) {f : K → ℂ}
     (hf : ∀ x, f (u * x) = f x) (s : ℂ) :
@@ -391,9 +407,9 @@ theorem localZetaIntegral_eq_zero_of_apply_ne_one (ν : Measure Kˣ) [ν.IsMulLe
     mul_one, one_mul]
   exact fun h ↦ hωu (Units.ext h)
 
-/-- **Ramified characters annihilate `𝒪[K]ˣ`-invariant test functions.** If `ω` is nontrivial
-on `𝒪[K]ˣ`, then `z(s, ω; f) = 0` for every `s` and every `f` invariant under multiplication by
-`𝒪[K]ˣ`. -/
+/-- *Ramified characters annihilate $`\mathcal{O}[K]^x`-invariant test functions.* If {lean}`ω` is
+nontrivial on $`\mathcal{O}[K]^x`, then $`z(s, \omega; f) = 0` for every {lean}`s` and every
+{lean}`f` invariant under multiplication by $`\mathcal{O}[K]^x`. -/
 theorem localZetaIntegral_eq_zero_of_ramified (ν : Measure Kˣ) [ν.IsMulLeftInvariant]
     {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) {f : K → ℂ}
     (hf : ∀ v ∈ unitFiltration K 0, ∀ x, f (v * x) = f x) (s : ℂ) :
@@ -401,7 +417,8 @@ theorem localZetaIntegral_eq_zero_of_ramified (ν : Measure Kˣ) [ν.IsMulLeftIn
   obtain ⟨u, hu, hωu⟩ := not_le_iff_exists_mem_notMem.1 hω
   exact localZetaIntegral_eq_zero_of_apply_ne_one ν hu hωu (hf u hu) s
 
-/-- For `ω` nontrivial on `𝒪[K]ˣ`, `z(s, ω; 1_𝒪) = 0` for every `s`. -/
+/-- For {lean}`ω` nontrivial on $`\mathcal{O}[K]^x`, $`z(s, \omega; 1_{\mathcal{O}}) = 0` for every
+{lean}`s`. -/
 theorem localZetaIntegral_indicator_integer_of_ramified (ν : Measure Kˣ) [ν.IsMulLeftInvariant]
     {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) (s : ℂ) :
     localZetaIntegral ν (fun x ↦ (normalizedAbsoluteValue K x : ℝ)) ω

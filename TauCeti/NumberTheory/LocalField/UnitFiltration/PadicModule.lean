@@ -9,16 +9,20 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.ProP
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 public import TauCeti.Topology.Algebra.Nonarchimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic module of principal units
 
-Written additively, the positive-depth filtration subgroups are `ℤ_[p]`-modules.
-Scalar multiplication is given by p-adic powers and is continuous for the subspace topology.
-The theorem `TauCeti.toMul_smul_unitFiltration` gives the scalar action in multiplicative notation.
+Written additively, the positive-depth filtration subgroups are $`\mathbb{Z}_p`-modules. Scalar
+multiplication is given by p-adic powers and is continuous for the subspace topology. The theorem
+{forward}`TauCeti.toMul_smul_unitFiltration` gives the scalar action in multiplicative notation.
 
-The construction uses the compactness and open-subgroup basis from `UnitFiltration.Basic`
-and the pro-`p` property from `UnitFiltration.ProP`.
+The construction uses the compactness and open-subgroup basis from
+{module}`TauCeti.NumberTheory.LocalField.UnitFiltration.Basic` and the pro-$`p` property from
+{module}`TauCeti.NumberTheory.LocalField.UnitFiltration.ProP`.
 -/
 
 public section

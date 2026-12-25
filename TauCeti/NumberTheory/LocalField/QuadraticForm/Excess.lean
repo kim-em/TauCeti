@@ -13,53 +13,62 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.Data.ZMod.Eight
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The excess and the oddity of a nonzero `p`-adic number
+# The excess and the oddity of a nonzero $`p`-adic number
 
-Conway and Sloane attach to a rank-one form `⟨a⟩` over `ℚ_p` a residue modulo eight. Write
-`a = p ^ α u` with `u` a unit of `ℤ_p`.
+Conway and Sloane attach to a rank-one form $`\langle a\rangle` over $`\mathbb{Q}_p` a residue
+modulo eight. Write $`a = p^{\alpha} u` with $`u` a unit of $`\mathbb{Z}_p`.
 
-* For an odd prime `p` the **`p`-excess** of `a` is `p ^ α - 1 + 4 k`, where `k = 1` exactly when
-  `α` is odd and `u` is not a square (`TauCeti.padicExcess`). As `p ^ 2 ≡ 1 (mod 8)`, it is
-  `p - 1 + 4 k` for odd `α` and `0` for even `α`.
-* For `p = 2` the **oddity** of `a` is `u + 4 k` modulo eight, where `k = 1` exactly when `α` is odd
-  and `χ₈(u) = -1`, that is `u ≡ ±3 (mod 8)` (`TauCeti.padicTwoOddity`).
+* For an odd prime $`p` the *$`p`-excess* of $`a` is $`p^{\alpha} - 1 + 4 k`, where $`k = 1` exactly
+  when $`\alpha` is odd and $`u` is not a square ({forward}`TauCeti.padicExcess`). As
+  $`p^2 \equiv 1 (\operatorname{mod}(8))`, it is $`p - 1 + 4 k` for odd $`\alpha` and $`0` for even
+  $`\alpha`.
+* For $`p = 2` the *oddity* of $`a` is $`u + 4 k` modulo eight, where $`k = 1` exactly when
+  $`\alpha` is odd and $`\chi_8(u) = -1`, that is $`u \equiv \pm3 (\operatorname{mod}(8))`
+  ({forward}`TauCeti.padicTwoOddity`).
 
 These are the contributions of a rank-one constituent to the excess of an odd-prime symbol
-(`TauCeti.OddPadicSymbol.excess`) and to the total oddity of a `2`-adic symbol
-(`TauCeti.TwoAdicSymbol.totalOddity`): `⟨p ^ i u⟩` contributes `p ^ i - 1` plus the antisquare
-correction four (`TauCeti.padicExcess_of_eq_pow_mul`), and `⟨2 ^ i m⟩` with odd `m` contributes
-`m` plus four (`TauCeti.padicTwoOddity_of_eq_two_pow_mul_intCast`).
+({name (scope := "TauCeti.NumberTheory.IntegralLattice.Symbol.Excess")}`TauCeti.OddPadicSymbol.excess`)
+and to the total oddity of a $`2`-adic symbol
+({name (scope := "TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Oddity")}`TauCeti.TwoAdicSymbol.totalOddity`):
+$`\langle p^i u\rangle` contributes $`p^i - 1` plus the antisquare correction four
+({forward}`TauCeti.padicExcess_of_eq_pow_mul`), and $`\langle2^i m\rangle` with odd $`m` contributes
+$`m` plus four ({forward}`TauCeti.padicTwoOddity_of_eq_two_pow_mul_intCast`).
 
-Neither function is a homomorphism `ℚ_pˣ → ZMod 8`. Their failure to be one is measured by the
-Hilbert symbol: for `a, b ∈ ℚ_pˣ`,
+Neither function is a homomorphism $`\mathbb{Q}_p^\times \to \operatorname{ZMod}(8)`. Their failure
+to be one is measured by the Hilbert symbol: for $`a, b \in \mathbb{Q}_p^x`,
 
-* `e_p(ab) = e_p(a) + e_p(b) + 4 [(a, b)_p = -1]` for odd `p` (`TauCeti.padicExcess_mul`), and
-* `o(ab) = o(a) + o(b) - 1 + 4 [(a, b)_2 = -1]` for `p = 2` (`TauCeti.padicTwoOddity_mul`).
+* $`e_p(ab) = e_p(a) + e_p(b) + 4 [(a, b)_p = -1]` for odd $`p`
+  ({forward}`TauCeti.padicExcess_mul`), and
+* $`o(ab) = o(a) + o(b) - 1 + 4 [(a, b)_2 = -1]` for $`p = 2`
+  ({forward}`TauCeti.padicTwoOddity_mul`).
 
 Both follow from Serre's closed formulas for the Hilbert symbol. Through these identities, the
 Hilbert product formula becomes the oddity formula of Conway and Sloane for rank-one forms over
-`ℚ`.
+$`\mathbb{Q}`.
 
 ## Main definitions
 
-* `TauCeti.padicExcess`: the `p`-excess of a nonzero `p`-adic number, for odd `p`.
-* `TauCeti.padicTwoOddity`: the oddity of a nonzero `2`-adic number.
+* {forward}`TauCeti.padicExcess`: the $`p`-excess of a nonzero $`p`-adic number, for odd $`p`.
+* {forward}`TauCeti.padicTwoOddity`: the oddity of a nonzero $`2`-adic number.
 
 ## Main results
 
-* `TauCeti.padicExcess_mul`, `TauCeti.padicTwoOddity_mul`: the defects of multiplicativity are
-  Hilbert symbols.
-* `TauCeti.padicExcess_of_eq_pow_mul`: the excess of `p ^ i u` for a unit `u`.
-* `TauCeti.padicTwoOddity_of_eq_two_pow_mul_intCast`: the oddity of `2 ^ i m` for an odd integer
-  `m`.
+* {forward}`TauCeti.padicExcess_mul`, {forward}`TauCeti.padicTwoOddity_mul`: the defects of
+  multiplicativity are Hilbert symbols.
+* {forward}`TauCeti.padicExcess_of_eq_pow_mul`: the excess of $`p^i u` for a unit $`u`.
+* {forward}`TauCeti.padicTwoOddity_of_eq_two_pow_mul_intCast`: the oddity of $`2^i m` for an odd
+  integer $`m`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §5 and §7
-  (the `p`-excess and the oddity of a form).
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2, Theorem 1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §5 and §7
+  (the $`p`-excess and the oddity of a form).
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2, Theorem 1.
 -/
 
 public section
@@ -74,18 +83,19 @@ variable {p : ℕ} [Fact p.Prime]
 
 variable (p) in
 open Classical in
-/-- **The `p`-excess of a nonzero `p`-adic number.** For `a = p ^ α u` with `u` a unit of `ℤ_p`,
-it is `p ^ α - 1 + 4 k` modulo eight, where `k = 1` exactly when `α` is odd and `u` is not a
-square. For odd `p` this is `p - 1 + 4 k` when `α` is odd and `0` when `α` is even, which is how
-it is defined. It is the Conway–Sloane `p`-excess of the rank-one form `⟨a⟩` and is meant for odd
-`p`; at `p = 2` the oddity `TauCeti.padicTwoOddity` replaces it. -/
+/-- *The {lean}`p`-excess of a nonzero {lean}`p`-adic number.* For $`a = p^{\alpha} u` with $`u` a
+unit of $`\mathbb{Z}_p`, it is $`p^{\alpha} - 1 + 4 k` modulo eight, where $`k = 1` exactly when
+$`\alpha` is odd and $`u` is not a square. For odd {lean}`p` this is $`p - 1 + 4 k` when $`\alpha`
+is odd and $`0` when $`\alpha` is even, which is how it is defined. It is the Conway–Sloane
+{lean}`p`-excess of the rank-one form $`\langle a\rangle` and is meant for odd {lean}`p`; at
+$`p = 2` the oddity {forward}`TauCeti.padicTwoOddity` replaces it. -/
 noncomputable def padicExcess (a : ℚ_[p]ˣ) : ZMod 8 :=
   if Odd (a : ℚ_[p]).valuation then
     (p : ZMod 8) - 1 + if IsSquare (padicUnitPart p a : ℤ_[p]) then 0 else 4
   else 0
 
 open Classical in
-/-- The defining formula of the `p`-excess, in terms of the valuation and the unit part. -/
+/-- The defining formula of the {lean}`p`-excess, in terms of the valuation and the unit part. -/
 theorem padicExcess_def (a : ℚ_[p]ˣ) :
     padicExcess p a = if Odd (a : ℚ_[p]).valuation then
       (p : ZMod 8) - 1 + if IsSquare (padicUnitPart p a : ℤ_[p]) then 0 else 4
@@ -93,23 +103,25 @@ theorem padicExcess_def (a : ℚ_[p]ˣ) :
   (rfl)
 
 open Classical in
-/-- The `p`-excess of `p ^ α u`, for a unit `u` of `ℤ_p`. -/
+/-- The {lean}`p`-excess of $`p^{\alpha} u`, for a unit {lean}`u` of $`\mathbb{Z}_p`. -/
 theorem padicExcess_of_eq {a : ℚ_[p]ˣ} {α : ℤ} {u : ℤ_[p]ˣ}
     (ha : (a : ℚ_[p]) = (p : ℚ_[p]) ^ α * (u : ℤ_[p])) :
     padicExcess p a =
       if Odd α then (p : ZMod 8) - 1 + if IsSquare (u : ℤ_[p]) then 0 else 4 else 0 := by
   rw [padicExcess, Padic.valuation_eq_of_eq_zpow_mul ha, padicUnitPart_apply_of_eq ha]
 
-/-- The excess of a `p`-adic number of even valuation is zero; in particular units of `ℤ_p`
-have excess zero. -/
+/-- The excess of a {lean}`p`-adic number of even valuation is zero; in particular units of
+$`\mathbb{Z}_p` have excess zero. -/
 theorem padicExcess_eq_zero_of_even_valuation {a : ℚ_[p]ˣ} (ha : Even (a : ℚ_[p]).valuation) :
     padicExcess p a = 0 := by
   rw [padicExcess, ite_eq_right (Int.not_odd_iff_even.mpr ha)]
 
 open Classical in
-/-- **The `p`-excess of `p ^ i u`.** At an odd prime `p`, for a unit `u` of `ℤ_p` and `i ≥ 0`, the
-excess of `p ^ i u` is `p ^ i - 1`, plus four when `i` is odd and `u` is not a square. This is the
-contribution `TauCeti.OddPadicSymbol.excessAt` of a rank-one constituent of scale `p ^ i`. -/
+/-- *The {lean}`p`-excess of $`p^i u`.* At an odd prime {lean}`p`, for a unit {lean}`u` of
+$`\mathbb{Z}_p` and $`i \ge 0`, the excess of $`p^i u` is $`p^i - 1`, plus four when {lean}`i` is
+odd and {lean}`u` is not a square. This is the contribution
+{name (scope := "TauCeti.NumberTheory.IntegralLattice.Symbol.Excess")}`TauCeti.OddPadicSymbol.excessAt`
+of a rank-one constituent of scale $`p^i`. -/
 theorem padicExcess_of_eq_pow_mul (hp : p ≠ 2) {a : ℚ_[p]ˣ} (i : ℕ) {u : ℤ_[p]ˣ}
     (ha : (a : ℚ_[p]) = (p : ℚ_[p]) ^ i * (u : ℤ_[p])) :
     padicExcess p a = (p : ZMod 8) ^ i - 1 + if Odd i ∧ ¬IsSquare (u : ℤ_[p]) then 4 else 0 := by
@@ -125,8 +137,8 @@ theorem padicExcess_of_eq_pow_mul (hp : p ≠ 2) {a : ℚ_[p]ˣ} (i : ℕ) {u : 
     by_cases hu : IsSquare (u : ℤ_[p]) <;>
       simp [ho, hu, pow_succ, pow_mul, hsq]
 
-/-- Twice `p - 1` is `4` modulo eight exactly when `p ≡ 3 (mod 4)`, that is when the sign
-`(-1) ^ ((p - 1) / 2)` is `-1`. -/
+/-- Twice $`p - 1` is $`4` modulo eight exactly when $`p \equiv 3 (\operatorname{mod}(4))`, that is
+when the sign $`(-1)^{(p - 1) / 2}` is $`-1`. -/
 private theorem natCast_sub_one_add_natCast_sub_one (hp : p ≠ 2) :
     ((p : ZMod 8) - 1) + ((p : ZMod 8) - 1) =
       if (-1 : ℤˣ) ^ ((p - 1) / 2) = -1 then 4 else 0 := by
@@ -145,9 +157,9 @@ private theorem natCast_sub_one_add_natCast_sub_one (hp : p ≠ 2) :
       obtain ⟨k, hk⟩ := ho
       omega, Nat.cast_ofNat]
 
-/-- **The defect of the `p`-excess is the Hilbert symbol.** At an odd prime `p`, for
-`a, b ∈ ℚ_pˣ`, the excess of `ab` is the sum of the excesses of `a` and `b`, plus four when the
-Hilbert symbol `(a, b)_p` is `-1`. -/
+/-- *The defect of the {lean}`p`-excess is the Hilbert symbol.* At an odd prime {lean}`p`, for
+$`a, b \in \mathbb{Q}_p^x`, the excess of $`ab` is the sum of the excesses of {lean}`a` and
+{lean}`b`, plus four when the Hilbert symbol $`(a, b)_p` is $`-1`. -/
 theorem padicExcess_mul (hp : p ≠ 2) (a b : ℚ_[p]ˣ) :
     padicExcess p (a * b) = padicExcess p a + padicExcess p b +
       if hilbertSymbol a b = -1 then 4 else 0 := by
@@ -186,10 +198,12 @@ theorem padicExcess_mul (hp : p ≠ 2) (a b : ℚ_[p]ˣ) :
 
 /-! ### The oddity of a dyadic number -/
 
-/-- **The oddity of a nonzero `2`-adic number.** For `a = 2 ^ α u` with `u` a unit of `ℤ_2`, it
-is `u + 4 k` modulo eight, where `k = 1` exactly when `α` is odd and `χ₈(u) = -1`, that is
-`u ≡ ±3 (mod 8)`. It is the Conway–Sloane oddity of the rank-one form `⟨a⟩`, the contribution
-of a rank-one constituent to `TauCeti.TwoAdicSymbol.totalOddity`. -/
+/-- *The oddity of a nonzero $`2`-adic number.* For $`a = 2^{\alpha} u` with $`u` a unit of
+$`\mathbb{Z}_2`, it is $`u + 4 k` modulo eight, where $`k = 1` exactly when $`\alpha` is odd and
+$`\chi_8(u) = -1`, that is $`u \equiv \pm3 (\operatorname{mod}(8))`. It is the Conway–Sloane oddity
+of the rank-one form $`\langle a\rangle`, the contribution of a rank-one constituent to
+{name (scope := "TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Oddity")}`TauCeti.TwoAdicSymbol.totalOddity`.
+-/
 noncomputable def padicTwoOddity (a : ℚ_[2]ˣ) : ZMod 8 :=
   (toZModPow 3 (padicUnitPart 2 a : ℤ_[2]) : ZMod 8) +
     if Odd (a : ℚ_[2]).valuation ∧ ZMod.χ₈ (toZModPow 3 (padicUnitPart 2 a : ℤ_[2])) = -1 then 4
@@ -202,7 +216,7 @@ theorem padicTwoOddity_def (a : ℚ_[2]ˣ) :
       else 0 :=
   (rfl)
 
-/-- The oddity of `2 ^ α u`, for a unit `u` of `ℤ_2`. -/
+/-- The oddity of $`2^{\alpha} u`, for a unit {lean}`u` of $`\mathbb{Z}_2`. -/
 theorem padicTwoOddity_of_eq {a : ℚ_[2]ˣ} {α : ℤ} {u : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = 2 ^ α * (u : ℤ_[2])) :
     padicTwoOddity a = (toZModPow 3 (u : ℤ_[2]) : ZMod 8) +
@@ -210,9 +224,9 @@ theorem padicTwoOddity_of_eq {a : ℚ_[2]ˣ} {α : ℤ} {u : ℤ_[2]ˣ}
   have ha' : (a : ℚ_[2]) = ((2 : ℕ) : ℚ_[2]) ^ α * (u : ℤ_[2]) := by exact_mod_cast ha
   rw [padicTwoOddity, Padic.valuation_eq_of_eq_zpow_mul ha', padicUnitPart_apply_of_eq ha']
 
-/-- **The oddity of `2 ^ i m`.** For an odd integer `m` and `i ≥ 0`, the oddity of `2 ^ i m` is
-`m`, plus four when `i` is odd and `χ₈(m) = -1`. This is the contribution of the rank-one
-constituent `⟨2 ^ i m⟩` to the total oddity of a `2`-adic symbol. -/
+/-- *The oddity of $`2^i m`.* For an odd integer {lean}`m` and $`i \ge 0`, the oddity of $`2^i m` is
+{lean}`m`, plus four when {lean}`i` is odd and $`\chi_8(m) = -1`. This is the contribution of the
+rank-one constituent $`\langle2^i m\rangle` to the total oddity of a $`2`-adic symbol. -/
 theorem padicTwoOddity_of_eq_two_pow_mul_intCast {a : ℚ_[2]ˣ} (i : ℕ) {m : ℤ} (hm : Odd m)
     (ha : (a : ℚ_[2]) = 2 ^ i * m) :
     padicTwoOddity a = (m : ZMod 8) + if Odd i ∧ ZMod.χ₈ (m : ZMod 8) = -1 then 4 else 0 := by
@@ -221,9 +235,9 @@ theorem padicTwoOddity_of_eq_two_pow_mul_intCast {a : ℚ_[2]ˣ} (i : ℕ) {m : 
   rw [padicTwoOddity_of_eq (α := i) (u := hum.unit) (by simp [ha]), IsUnit.unit_spec, map_intCast]
   simp only [Int.odd_natCast]
 
-/-- **The defect of the oddity is the Hilbert symbol.** For `a, b ∈ ℚ_2ˣ`, the oddity of `ab` is
-the sum of the oddities of `a` and `b`, minus one, plus four when the Hilbert symbol `(a, b)_2`
-is `-1`. -/
+/-- *The defect of the oddity is the Hilbert symbol.* For $`a, b \in \mathbb{Q}_2^x`, the oddity of
+$`ab` is the sum of the oddities of {lean}`a` and {lean}`b`, minus one, plus four when the Hilbert
+symbol $`(a, b)_2` is $`-1`. -/
 theorem padicTwoOddity_mul (a b : ℚ_[2]ˣ) :
     padicTwoOddity (a * b) = padicTwoOddity a + padicTwoOddity b - 1 +
       if hilbertSymbol a b = -1 then 4 else 0 := by

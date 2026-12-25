@@ -10,21 +10,23 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.Bimultiplicativity
 
 import TauCeti.NumberTheory.LocalField.QuadraticForm.UnramifiedClass
 
+set_option doc.verso true
+
 /-!
 # The sharp depth of quadratic unit norms
 
-For a unit `a` of odd quadratic defect exponent `d`, the principal units of depth
-`2 v_K(2) - d + 1` are norms from `K(√a)`, but those of depth `2 v_K(2) - d` are not all norms.
-Together with the containment theorem, this determines the exact depth at which the unit
-filtration enters the quadratic norm subgroup, over any nonarchimedean local field with `2 ≠ 0`.
+For a unit $`a` of odd quadratic defect exponent $`d`, the principal units of depth
+$`2 v_K(2) - d + 1` are norms from $`K(\sqrt{a})`, but those of depth $`2 v_K(2) - d` are not all
+norms. Together with the containment theorem, this determines the exact depth at which the unit
+filtration enters the quadratic norm subgroup, over any nonarchimedean local field with $`2 \ne 0`.
 
-The non-norm is constructed from an optimal square approximation of `a` and a principal-unit
+The non-norm is constructed from an optimal square approximation of $`a` and a principal-unit
 representative of the unramified quadratic class. Bimultiplicativity, the Steinberg relation,
 and the unramified norm criterion detect its negative Hilbert symbol.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, especially 63:11–13.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, especially 63:11–13.
 -/
 
 public section
@@ -162,9 +164,9 @@ private theorem exists_sharpnessCandidate (h2 : (2 : K) ≠ 0) {a : Kˣ}
   exact ⟨z / y, sharpnessCandidate_mem h2 a Δ s y z hπ hdle hξv hy rfl hyv hzv hη,
     sharpnessCandidate_not_mem h2 a Δ s y z ha hDv hy rfl hzodd hΔ⟩
 
-/-- If `a` is a unit of odd defect exponent `d`, then `U(K, 2 v_K(2) - d)` is not contained
-in the quadratic norm subgroup `N(K(√a)ˣ)`: it contains a non-norm. This is sharp against the
-containment at depth `2 v_K(2) - d + 1`. -/
+/-- If {lean}`a` is a unit of odd defect exponent {lean}`d`, then $`U(K, 2 v_K(2) - d)` is not
+contained in the quadratic norm subgroup $`N(K(\sqrt{a})^x)`: it contains a non-norm. This is sharp
+against the containment at depth $`2 v_K(2) - d + 1`. -/
 theorem not_unitFiltration_le_quadraticNormSubgroup_of_odd_defectExponent
     (h2 : (2 : K) ≠ 0) {a : Kˣ} (ha : valuation K (a : K) = 1) {d : ℕ}
     (hd : defectExponent a = (d : ℤ)) (hodd : Odd d) :
@@ -179,8 +181,8 @@ theorem not_unitFiltration_le_quadraticNormSubgroup_of_odd_defectExponent
   obtain ⟨b, hb, hbnorm⟩ := exists_sharpnessCandidate h2 ha hd hodd hπ Δ hΔv hη hΔ
   exact fun h => hbnorm (h hb)
 
-/-- For a unit of odd defect exponent `d`, all principal units of depth `n` are quadratic
-norms exactly when `n > 2 v_K(2) - d`. -/
+/-- For a unit of odd defect exponent {lean}`d`, all principal units of depth {lean}`n` are
+quadratic norms exactly when $`n > 2 v_K(2) - d`. -/
 theorem unitFiltration_le_quadraticNormSubgroup_iff_of_odd_defectExponent
     (h2 : (2 : K) ≠ 0) {a : Kˣ} (ha : valuation K (a : K) = 1) {d n : ℕ}
     (hd : defectExponent a = (d : ℤ)) (hodd : Odd d) :

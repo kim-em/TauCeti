@@ -8,8 +8,10 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 public import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Two
 
+set_option doc.verso true
+
 /-!
-# Upper ramification of `ℚ₂(√2)/ℚ₂`
+# Upper ramification of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2`
 
 The unique lower break of this ramified quadratic extension is two. Its Herbrand function is
 the identity through two and has slope one half thereafter, so the upper break is also two.
@@ -18,7 +20,7 @@ norm theorems.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §§1 and 3.
+* J.-P. Serre, _Local Fields_, Chapter IV, §§1 and 3.
 -/
 
 public section
@@ -36,8 +38,8 @@ theorem lowerRamificationGroupReal_eq (u : ℝ) :
   rw [LocalFieldsRamification.lowerRamificationGroupReal_def, lowerRamificationGroup_eq]
   simp only [Int.ceil_le, Int.cast_ofNat]
 
-/-- The Herbrand function of `ℚ₂(√2)/ℚ₂` is the identity through the lower break two
-and has slope one half beyond it. -/
+/-- The Herbrand function of $`\mathbb{Q}_2(\sqrt{2})/\mathbb{Q}_2` is the identity through the
+lower break two and has slope one half beyond it. -/
 @[simp]
 theorem coe_herbrand_eq (u : RamificationIndexDomain) :
     (herbrand ℚ_[2] DyadicSqrtTwo u : ℝ) =
@@ -81,8 +83,8 @@ theorem upperRamificationGroup_eq (v : RamificationIndexDomain) :
   rw [upperRamificationGroup_def, lowerRamificationGroupReal_eq, coe_inverseHerbrand_eq]
   split_ifs <;> first | rfl | exfalso; linarith
 
-/-- Integral upper depth `n` corresponds to lower depth `n` up to the break and `2n - 2`
-thereafter. -/
+/-- Integral upper depth {lean}`n` corresponds to lower depth {lean}`n` up to the break and
+$`2n - 2` thereafter. -/
 @[simp]
 theorem psiNat_eq (n : ℕ) :
     psiNat ℚ_[2] DyadicSqrtTwo n = if n ≤ 2 then n else 2 * n - 2 := by

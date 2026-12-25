@@ -14,52 +14,58 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.NumberTheory.HilbertSymbol.Henselian
 import TauCeti.NumberTheory.LocalField.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hilbert symbols over `ℚ_p` for odd `p`
+# Hilbert symbols over $`\mathbb{Q}_p` for odd $`p`
 
-Let `p` be an odd prime. The prime `p` is a uniformizer of `ℚ_p` and the residue field of `ℚ_p`
-is `𝔽_p`, so the odd-residue formulas for the Hilbert symbol become formulas in terms of
-residues modulo `p`.
+Let $`p` be an odd prime. The prime $`p` is a uniformizer of $`\mathbb{Q}_p` and the residue field
+of $`\mathbb{Q}_p` is $`\mathbb{F}_p`, so the odd-residue formulas for the Hilbert symbol become
+formulas in terms of residues modulo $`p`.
 
-* The residue sign of a unit `u` of `ℤ_p` is the quadratic character `(u / p)` of its reduction
-  modulo `p`. Hence the odd-residue formula `TauCeti.hilbertSymbol_oddResidue_formula`, read at
-  the uniformizer `p`, is Serre's closed formula: for `a = p ^ α u` and `b = p ^ β v` with `u, v`
-  units of `ℤ_p`, `(a, b)_p = (-1) ^ (α β (p - 1)/2) · (u / p) ^ β · (v / p) ^ α`. Every element
-  of `ℚ_pˣ` has this form, so the formula computes the symbol on all of `ℚ_pˣ`; for integers it
-  reads in Legendre symbols.
-* Two integers prime to `p` are units of `ℤ_p`, and their symbol is `1`.
-* For an integer `n` prime to `p`, the symbol `(n, p)_p` is the Legendre symbol `(n / p)`: it is `1`
-  exactly when `n` is a square modulo `p`. Together with the dyadic value
-  `TauCeti.hilbertSymbol_natCast_natCast_padicTwo`, these are the local factors of the product
-  formula behind quadratic reciprocity. As the symbol of a unit with the uniformizer detects
-  squares, such an `n` is a square in `ℚ_p` exactly when it is a square modulo `p`.
-* For `p ≡ 3 (mod 4)` the unit `-1` has nonsquare residue in `𝔽_p`, so `(-1, p)_p = -1`: the
-  prime `p` is not of the form `x² + y²` in `ℚ_p`. Equivalently, by
-  `TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares`, the ternary form
-  `⟨1, 1, -p⟩` is anisotropic over `ℚ_p`. For `p = 3` this is the local obstruction carried by
-  the form `⟨1, 1, -3⟩` over `ℚ`, which is isotropic over `ℝ` but anisotropic over `ℚ_3`.
+* The residue sign of a unit $`u` of $`\mathbb{Z}_p` is the quadratic character $`(u / p)` of its
+  reduction modulo $`p`. Hence the odd-residue formula
+  {name}`TauCeti.hilbertSymbol_oddResidue_formula`, read at the uniformizer $`p`, is Serre's closed
+  formula: for $`a = p^{\alpha} u` and $`b = p^{\beta} v` with $`u, v` units of $`\mathbb{Z}_p`,
+  $`(a, b)_p = (-1)^{\alpha \beta (p - 1)/2} \cdot (u / p)^{\beta} \cdot (v / p)^{\alpha}`. Every
+  element of $`\mathbb{Q}_p^x` has this form, so the formula computes the symbol on all of
+  $`\mathbb{Q}_p^x`; for integers it reads in Legendre symbols.
+* Two integers prime to $`p` are units of $`\mathbb{Z}_p`, and their symbol is $`1`.
+* For an integer $`n` prime to $`p`, the symbol $`(n, p)_p` is the Legendre symbol $`(n / p)`: it is
+  $`1` exactly when $`n` is a square modulo $`p`. Together with the dyadic value
+  {name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.PadicTwo")}`TauCeti.hilbertSymbol_natCast_natCast_padicTwo`,
+  these are the local factors of the product formula behind quadratic reciprocity. As the symbol of
+  a unit with the uniformizer detects squares, such an $`n` is a square in $`\mathbb{Q}_p` exactly
+  when it is a square modulo $`p`.
+* For $`p \equiv 3 (\operatorname{mod}(4))` the unit $`-1` has nonsquare residue in $`\mathbb{F}_p`,
+  so $`(-1, p)_p = -1`: the prime $`p` is not of the form $`x^2 + y^2` in $`\mathbb{Q}_p`.
+  Equivalently, by {name}`TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares`, the
+  ternary form $`\langle1, 1, -p\rangle` is anisotropic over $`\mathbb{Q}_p`. For $`p = 3` this is
+  the local obstruction carried by the form $`\langle1, 1, -3\rangle` over $`\mathbb{Q}`, which is
+  isotropic over $`\mathbb{R}` but anisotropic over $`\mathbb{Q}_3`.
 
 ## Main results
 
-* `Units.oddResidueSign_map_integerRingEquiv_symm_eq_quadraticChar`: the residue sign of a unit
-  of `ℤ_p` is the quadratic character of its reduction modulo `p`.
-* `TauCeti.Padic.hilbertSymbol_formula_of_ne_two`: Serre's formula for the Hilbert symbol over
-  `ℚ_p`.
-* `TauCeti.Padic.coe_hilbertSymbol_pow_mul_intCast_pow_mul_intCast`: the same formula for
-  `p ^ α m` and `p ^ β n` with integers `m, n` prime to `p`, in Legendre symbols.
-* `TauCeti.Padic.hilbertSymbol_intCast_intCast_eq_one`: `(m, n)_p = 1` for integers `m, n` prime
-  to `p`.
-* `TauCeti.Padic.hilbertSymbol_intCast_self_eq_legendreSym`: `(n, p)_p = (n / p)` for an integer
-  `n` prime to `p`.
-* `TauCeti.Padic.isSquare_intCast_iff_legendreSym_eq_one`: an integer prime to `p` is a square in
-  `ℚ_p` exactly when it is a square modulo `p`.
-* `Padic.hilbertSymbol_neg_one_eq_neg_one_of_mod_four_eq_three`: `(-1, p)_p = -1` when
-  `p ≡ 3 (mod 4)`.
+* {forward}`Units.oddResidueSign_map_integerRingEquiv_symm_eq_quadraticChar`: the residue sign of a
+  unit of $`\mathbb{Z}_p` is the quadratic character of its reduction modulo $`p`.
+* {forward}`TauCeti.Padic.hilbertSymbol_formula_of_ne_two`: Serre's formula for the Hilbert symbol
+  over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.Padic.coe_hilbertSymbol_pow_mul_intCast_pow_mul_intCast`: the same formula for
+  $`p^{\alpha} m` and $`p^{\beta} n` with integers $`m, n` prime to $`p`, in Legendre symbols.
+* {forward}`TauCeti.Padic.hilbertSymbol_intCast_intCast_eq_one`: $`(m, n)_p = 1` for integers
+  $`m, n` prime to $`p`.
+* {forward}`TauCeti.Padic.hilbertSymbol_intCast_self_eq_legendreSym`: $`(n, p)_p = (n / p)` for an
+  integer $`n` prime to $`p`.
+* {forward}`TauCeti.Padic.isSquare_intCast_iff_legendreSym_eq_one`: an integer prime to $`p` is a
+  square in $`\mathbb{Q}_p` exactly when it is a square modulo $`p`.
+* {forward}`Padic.hilbertSymbol_neg_one_eq_neg_one_of_mod_four_eq_three`: $`(-1, p)_p = -1` when
+  $`p \equiv 3 (\operatorname{mod}(4))`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1, Theorem 1.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1, Theorem 1.
 -/
 
 public section
@@ -72,9 +78,10 @@ variable {p : ℕ} [Fact p.Prime]
 
 open _root_.TauCeti.Units
 
-/-- **The residue sign over `ℚ_p` is the Legendre character.** For a unit `u` of `ℤ_p`, the
-residue sign of `u`, read in the integer ring of `ℚ_p`, is the quadratic character of the reduction
-of `u` modulo `p`; for `u` the image of an integer `n`, this is `legendreSym p n`. -/
+/-- *The residue sign over $`\mathbb{Q}_p` is the Legendre character.* For a unit {lean}`u` of
+$`\mathbb{Z}_p`, the residue sign of {lean}`u`, read in the integer ring of $`\mathbb{Q}_p`, is the
+quadratic character of the reduction of {lean}`u` modulo {lean}`p`; for {lean}`u` the image of an
+integer $`n`, this is $`\operatorname{legendreSym}(p, n)`. -/
 theorem oddResidueSign_map_integerRingEquiv_symm_eq_quadraticChar (u : ℤ_[p]ˣ) :
     oddResidueSign (Units.map ((_root_.Padic.integerRingEquiv p).symm : ℤ_[p] →* 𝒪[ℚ_[p]]) u) =
       (quadraticChar (ZMod p)).toUnitHom
@@ -100,12 +107,13 @@ namespace TauCeti.Padic
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p} in
-/-- **Serre's formula for the Hilbert symbol over `ℚ_p`, for `p` odd.** For `a = p ^ α u` and
-`b = p ^ β v` with `u, v` units of `ℤ_p`,
+/-- *Serre's formula for the Hilbert symbol over $`\mathbb{Q}_p`, for {lean}`p` odd.* For
+$`a = p^{\alpha} u` and $`b = p^{\beta} v` with $`u, v` units of $`\mathbb{Z}_p`,
 
-`(a, b) = ((-1) ^ ((p - 1)/2)) ^ (α β) · (u / p) ^ β · (v / p) ^ α`,
+$`(a, b) = ((-1)^{(p - 1)/2})^{\alpha \beta} \cdot (u / p)^{\beta} \cdot (v / p)^{\alpha}`,
 
-where `(u / p)` is the quadratic character of the reduction of `u` modulo `p`, as a sign. -/
+where $`(u / p)` is the quadratic character of the reduction of {lean}`u` modulo {lean}`p`, as a
+sign. -/
 theorem hilbertSymbol_formula_of_ne_two (hp : p ≠ 2) {a b : ℚ_[p]ˣ} {α β : ℤ} {u v : ℤ_[p]ˣ}
     (ha : (a : ℚ_[p]) = (p : ℚ_[p]) ^ α * u) (hb : (b : ℚ_[p]) = (p : ℚ_[p]) ^ β * v) :
     hilbertSymbol a b = ((-1 : ℤˣ) ^ ((p - 1) / 2)) ^ (α * β) *
@@ -126,10 +134,11 @@ theorem hilbertSymbol_formula_of_ne_two (hp : p ≠ 2) {a b : ℚ_[p]ˣ} {α β 
     Units.oddResidueSign_map_integerRingEquiv_symm_eq_quadraticChar]
 
 variable {p} in
-/-- **Serre's formula over `ℚ_p` for integers, with Legendre symbols.** For an odd prime `p`,
-integers `m, n` prime to `p` and natural numbers `α, β`,
+/-- *Serre's formula over $`\mathbb{Q}_p` for integers, with Legendre symbols.* For an odd prime
+{lean}`p`, integers $`m, n` prime to {lean}`p` and natural numbers $`\alpha, \beta`,
 
-`(p ^ α m, p ^ β n) = (-1) ^ (α β (p - 1)/2) · (m / p) ^ β · (n / p) ^ α`. -/
+$`(p^{\alpha} m, p^{\beta} n) = (-1)^{\alpha \beta (p - 1)/2} \cdot (m / p)^{\beta} \cdot (n / p)^{\alpha}`.
+-/
 theorem coe_hilbertSymbol_pow_mul_intCast_pow_mul_intCast (hp : p ≠ 2) (α β : ℕ) {m n : ℤ}
     (hm : ¬ (p : ℤ) ∣ m) (hn : ¬ (p : ℤ) ∣ n) :
     ((hilbertSymbol
@@ -149,8 +158,9 @@ theorem coe_hilbertSymbol_pow_mul_intCast_pow_mul_intCast (hp : p ≠ 2) (α β 
   ring
 
 variable {p} in
-/-- **The Hilbert symbol of two `p`-adic units.** For an odd prime `p` and integers `m` and `n`
-prime to `p`, the Hilbert symbol `(m, n)` over `ℚ_p` is `1`. -/
+/-- *The Hilbert symbol of two {lean}`p`-adic units.* For an odd prime {lean}`p` and integers
+{lean}`m` and {lean}`n` prime to {lean}`p`, the Hilbert symbol $`(m, n)` over $`\mathbb{Q}_p` is
+$`1`. -/
 theorem hilbertSymbol_intCast_intCast_eq_one (hp : p ≠ 2) {m n : ℤ} (hm : ¬ (p : ℤ) ∣ m)
     (hn : ¬ (p : ℤ) ∣ n) :
     hilbertSymbol (Units.mk0 (m : ℚ_[p]) (Int.cast_ne_zero.2 fun h ↦ hm (h ▸ dvd_zero _)))
@@ -161,9 +171,9 @@ theorem hilbertSymbol_intCast_intCast_eq_one (hp : p ≠ 2) {m n : ℤ} (hm : ¬
   convert h using 2 <;> ext <;> simp
 
 variable {p} in
-/-- **The Hilbert symbol `(n, p)` over `ℚ_p` is the Legendre symbol `(n / p)`**, for an odd prime
-`p` and an integer `n` prime to `p`: the integral unit `n` pairs with the uniformizer `p` to `1`
-exactly when its residue is a square in `𝔽_p`. -/
+/-- *The Hilbert symbol $`(n, p)` over $`\mathbb{Q}_p` is the Legendre symbol $`(n / p)`*, for an
+odd prime {lean}`p` and an integer {lean}`n` prime to {lean}`p`: the integral unit {lean}`n` pairs
+with the uniformizer {lean}`p` to $`1` exactly when its residue is a square in $`\mathbb{F}_p`. -/
 theorem hilbertSymbol_intCast_self_eq_legendreSym (hp : p ≠ 2) {n : ℤ} (hn : ¬ (p : ℤ) ∣ n) :
     ((hilbertSymbol (Units.mk0 (n : ℚ_[p]) (Int.cast_ne_zero.2 fun h ↦ hn (h ▸ dvd_zero _)))
       (padicPrimeUnit p) : ℤˣ) : ℤ) =
@@ -173,9 +183,9 @@ theorem hilbertSymbol_intCast_self_eq_legendreSym (hp : p ≠ 2) {n : ℤ} (hn :
     coe_hilbertSymbol_pow_mul_intCast_pow_mul_intCast hp 0 1 hn h1
 
 variable {p} in
-/-- **Squares in `ℚ_p` of integers prime to `p`.** For an odd prime `p` and an integer `n` prime
-to `p`, the image of `n` in `ℚ_p` is a square exactly when `n` is a square modulo `p`, that is
-`(n / p) = 1`. -/
+/-- *Squares in $`\mathbb{Q}_p` of integers prime to {lean}`p`.* For an odd prime {lean}`p` and an
+integer {lean}`n` prime to {lean}`p`, the image of {lean}`n` in $`\mathbb{Q}_p` is a square exactly
+when {lean}`n` is a square modulo {lean}`p`, that is $`(n / p) = 1`. -/
 theorem isSquare_intCast_iff_legendreSym_eq_one (hp : p ≠ 2) {n : ℤ} (hn : ¬ (p : ℤ) ∣ n) :
     IsSquare (n : ℚ_[p]) ↔ legendreSym p n = 1 := by
   have hval := _root_.Padic.toAdd_normalizedValuation_eq_zero_of_coe_eq
@@ -192,8 +202,8 @@ namespace Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- If `p ≡ 3 (mod 4)`, then the Hilbert symbol `(-1, p)` over `ℚ_p` is `-1`: the prime `p` is not
-a sum of two squares in `ℚ_p`. -/
+/-- If $`p \equiv 3 (\operatorname{mod}(4))`, then the Hilbert symbol $`(-1, p)` over
+$`\mathbb{Q}_p` is $`-1`: the prime {lean}`p` is not a sum of two squares in $`\mathbb{Q}_p`. -/
 theorem hilbertSymbol_neg_one_eq_neg_one_of_mod_four_eq_three (hp : p % 4 = 3) :
     hilbertSymbol (-1 : ℚ_[p]ˣ) (TauCeti.padicPrimeUnit p) = -1 := by
   have h2 := isUnit_two_integerRing (p := p) (by omega)

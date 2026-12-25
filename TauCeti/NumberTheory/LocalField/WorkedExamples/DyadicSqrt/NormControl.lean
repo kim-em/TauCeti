@@ -9,19 +9,21 @@ public import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Two
 public import TauCeti.NumberTheory.LocalField.Eisenstein.Quadratic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.UnramifiedClass
 
-/-!
-# A unit norm over `ℚ₂(√2)` without integral square-root coordinates
+set_option doc.verso true
 
-Put `π = √2`. The unit `1 + π` is the norm of `(π + 1/2) + (1/2)√5`, but has no representation
-`x² - 5y²` with both `x` and `y` integral. Consequently the two naive families
-`u²(1 - 5t²)` and `-5u²(1 - 5t²)` with integral `u,t` miss a unit norm. The obstruction is the
-coefficient of `π` in the Eisenstein integral basis `(1, π)`: it is divisible by `2` in every
-such integral norm, whereas that coefficient in `1 + π` is `1`.
+/-!
+# A unit norm over $`\mathbb{Q}_2(\sqrt{2})` without integral square-root coordinates
+
+Put $`\pi = \sqrt{2}`. The unit $`1 + \pi` is the norm of $`(\pi + 1/2) + (1/2)\sqrt{5}`, but has no
+representation $`x^2 - 5y^2` with both $`x` and $`y` integral. Consequently the two naive families
+$`u^2(1 - 5t^2)` and $`-5u^2(1 - 5t^2)` with integral $`u,t` miss a unit norm. The obstruction is
+the coefficient of $`\pi` in the Eisenstein integral basis $`(1, \pi)`: it is divisible by $`2` in
+every such integral norm, whereas that coefficient in $`1 + \pi` is $`1`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, for the unramified quadratic norm class.
-* J.-P. Serre, *Local Fields*, Chapter V, §2, for norms in unramified extensions.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, for the unramified quadratic norm class.
+* J.-P. Serre, _Local Fields_, Chapter V, §2, for norms in unramified extensions.
 
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti.DyadicSqrtTwo
 private theorem coe_five_integerRing : ((5 : 𝒪[DyadicSqrtTwo]) : DyadicSqrtTwo) = 5 :=
   map_ofNat (Subring.subtype 𝒪[DyadicSqrtTwo]) 5
 
-/-- Over the ramified base `ℚ₂(√2)`, radicand `5` is still the unramified quadratic
-class: its norms are exactly the elements of even normalized valuation. -/
+/-- Over the ramified base $`\mathbb{Q}_2(\sqrt{2})`, radicand $`5` is still the unramified
+quadratic class: its norms are exactly the elements of even normalized valuation. -/
 theorem exists_eq_sq_sub_five_mul_sq_iff_even_normalizedValuation (b : DyadicSqrtTwoˣ) :
     (∃ x y : DyadicSqrtTwo, (b : DyadicSqrtTwo) = x ^ 2 - 5 * y ^ 2) ↔
       Even (normalizedValuation DyadicSqrtTwo b).toAdd := by
@@ -62,13 +64,14 @@ theorem isUnit_one_add_integerSqrtTwo : IsUnit (1 + integerSqrtTwo) := by
     simpa using irreducible_integerSqrtTwo.not_isUnit
   simpa using (isUnit_or_isUnit_one_sub_self (-integerSqrtTwo)).resolve_left hn
 
-/-- Rational square-root coordinates exhibit the unit `1 + √2` as a norm for radicand `5`. -/
+/-- Rational square-root coordinates exhibit the unit $`1 + \sqrt{2}` as a norm for radicand $`5`.
+-/
 theorem one_add_sqrtTwo_eq_sq_sub_five_mul_sq :
     1 + sqrtTwo = (sqrtTwo + 1 / 2) ^ 2 - 5 * (1 / 2 : DyadicSqrtTwo) ^ 2 := by
   linear_combination -sqrtTwo_sq
 
-/-- The unit norm `1 + √2` has no integral representation in the square-root basis for
-radicand `5`. The maximal order of that quadratic extension is essential. -/
+/-- The unit norm $`1 + \sqrt{2}` has no integral representation in the square-root basis for
+radicand $`5`. The maximal order of that quadratic extension is essential. -/
 theorem not_exists_integerRing_sq_sub_five_mul_sq_eq_one_add_sqrtTwo :
     ¬ ∃ x y : 𝒪[DyadicSqrtTwo], (x : DyadicSqrtTwo) ^ 2 - 5 * (y : DyadicSqrtTwo) ^ 2 =
       1 + sqrtTwo := by
@@ -112,7 +115,7 @@ theorem not_exists_integerRing_sq_sub_five_mul_sq_eq_one_add_sqrtTwo :
   exact h2.not_isUnit (isUnit_of_dvd_one ⟨_, hcoeff.symm⟩)
 
 /-- The first square-root-coordinate family with integer-ring parameters misses
-`1 + √2`, despite this element being a unit norm. -/
+$`1 + \sqrt{2}`, despite this element being a unit norm. -/
 theorem integerRing_sq_mul_one_sub_five_mul_sq_ne_one_add_sqrtTwo
     (u t : 𝒪[DyadicSqrtTwo]) :
     (u : DyadicSqrtTwo) ^ 2 * (1 - 5 * (t : DyadicSqrtTwo) ^ 2) ≠ 1 + sqrtTwo := by
@@ -123,7 +126,7 @@ theorem integerRing_sq_mul_one_sub_five_mul_sq_ne_one_add_sqrtTwo
   linear_combination h
 
 /-- The second square-root-coordinate family with integer-ring parameters also misses
-`1 + √2`. Restricting the first parameter to units cannot repair either family. -/
+$`1 + \sqrt{2}`. Restricting the first parameter to units cannot repair either family. -/
 theorem integerRing_neg_five_mul_sq_mul_one_sub_five_mul_sq_ne_one_add_sqrtTwo
     (u t : 𝒪[DyadicSqrtTwo]) :
     -5 * (u : DyadicSqrtTwo) ^ 2 * (1 - 5 * (t : DyadicSqrtTwo) ^ 2) ≠ 1 + sqrtTwo := by

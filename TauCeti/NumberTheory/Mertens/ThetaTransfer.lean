@@ -12,43 +12,49 @@ import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.Chebyshev.PrimeNumberTheorem
 import TauCeti.NumberTheory.Chebyshev.WeightedTransfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mertens' second theorem from bounds for `θ`
+# Mertens' second theorem from bounds for $`\theta`
 
-Partial summation of `log p / p` against `1 / log t` writes the remainder in Mertens' second
-theorem through the error `θ(t) - t` of the Chebyshev function. With the weight
-`w(t) = (1 + log t) / (t log t)²` and `B` the Meissel–Mertens constant, for every real `x ≥ 2`,
-`∑_{p ≤ x} 1 / p - log log x - B = (θ(x) - x) / (x log x) - ∫ₓ^∞ (θ(t) - t) w(t) dt`, and
-`B = 1 / log 2 - log log 2 + ∫₂^∞ (θ(t) - t) w(t) dt`. The integrals converge
-absolutely because `θ(t) - t = O(t / log³ t)`. Hence an explicit bound
-`|θ(t) - t| ≤ η t / log^k t` for `t ≥ x`, with `k > 0`, gives the explicit form of Mertens' second
-theorem `|∑_{p ≤ x} 1 / p - log log x - B| ≤ η (1 / k + (k + 2) / ((k + 1) log x)) / log^k x`.
+Partial summation of $`\log p / p` against $`1 / \log t` writes the remainder in Mertens' second
+theorem through the error $`\theta(t) - t` of the Chebyshev function. With the weight
+$`w(t) = (1 + \log t) / (t \log t)^2` and $`B` the Meissel–Mertens constant, for every real
+$`x \ge 2`,
+$`\sum_{p \le x} 1 / p - \log \log x - B = (\theta(x) - x) / (x \log x) - \int_x^\infty (\theta(t) - t) w(t) \, dt`,
+and $`B = 1 / \log 2 - \log \log 2 + \int_2^\infty (\theta(t) - t) w(t) \, dt`. The integrals
+converge absolutely because $`\theta(t) - t = O(t / \log^3 t)`. Hence an explicit bound
+$`|\theta(t) - t| \le \eta t / \log^k t` for $`t \ge x`, with $`k > 0`, gives the explicit form of
+Mertens' second theorem
+$`|\sum_{p \le x} 1 / p - \log \log x - B| \le \eta (1 / k + (k + 2) / ((k + 1) \log x)) / \log^k x`.
 
-Vanlalngaia's explicit second theorem of Mertens is the case `η = 1`, `k = 3`, from
-`x = 89 967 803` on, combined with his bounds below that point. Those bounds are a computation; here
-they are the hypothesis `TauCeti.VanlalngaiaRange`, and no computation is performed.
+Vanlalngaia's explicit second theorem of Mertens is the case $`\eta = 1`, $`k = 3`, from
+$`x = 89\,967\,803` on, combined with his bounds below that point. Those bounds are a computation;
+here they are the hypothesis {forward}`TauCeti.VanlalngaiaRange`, and no computation is performed.
 
 ## Main results
 
-* `TauCeti.integrableOn_theta_sub_self_mul_one_add_log_div_sq`: the absolute convergence of
-  `∫₂^∞ (θ(t) - t) (1 + log t) / (t log t)² dt`.
-* `TauCeti.meisselMertensConstant_eq_integral`: the Meissel–Mertens constant as an integral
-  against `θ(t) - t`.
-* `TauCeti.sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_eq`: the exact remainder in
-  Mertens' second theorem.
-* `TauCeti.abs_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_le`: the transfer of a bound
-  `|θ(t) - t| ≤ η t / log^k t` to Mertens' second theorem.
-* `TauCeti.VanlalngaiaRange.abs_sum_primesLE_inv_sub_log_log_sub_le`: Vanlalngaia's explicit
-  second theorem of Mertens, `|∑_{p ≤ x} 1 / p - log log x - B| ≤ 4 / log³ x` for `x ≥ 2`, with
-  `2.3` for `x ≥ 1000` and `1` for `x ≥ 24 284`, from the input `|θ(t) - t| ≤ t / log³ t` for
-  `t ≥ 89 967 803` and the finite range `TauCeti.VanlalngaiaRange`.
+* {forward}`TauCeti.integrableOn_theta_sub_self_mul_one_add_log_div_sq`: the absolute convergence of
+  $`\int_2^\infty (\theta(t) - t) (1 + \log t) / (t \log t)^2 \, dt`.
+* {forward}`TauCeti.meisselMertensConstant_eq_integral`: the Meissel–Mertens constant as an integral
+  against $`\theta(t) - t`.
+* {forward}`TauCeti.sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_eq`: the exact remainder
+  in Mertens' second theorem.
+* {forward}`TauCeti.abs_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_le`: the transfer of
+  a bound $`|\theta(t) - t| \le \eta t / \log^k t` to Mertens' second theorem.
+* {forward}`TauCeti.VanlalngaiaRange.abs_sum_primesLE_inv_sub_log_log_sub_le`: Vanlalngaia's
+  explicit second theorem of Mertens, $`|\sum_{p \le x} 1 / p - \log \log x - B| \le 4 / \log^3 x`
+  for $`x \ge 2`, with $`2.3` for $`x \ge 1000` and $`1` for $`x \ge 24 284`, from the input
+  $`|\theta(t) - t| \le t / \log^3 t` for $`t \ge 89 967 803` and the finite range
+  {forward}`TauCeti.VanlalngaiaRange`.
 
 ## References
 
-* J. B. Rosser and L. Schoenfeld, *Approximate formulas for some functions of prime numbers*,
-  Illinois J. Math. 6 (1962), (4.13)–(4.16), for the partial summation against `θ`.
-* R. Vanlalngaia, *Explicit Mertens sums*, Integers 17 (2017), A11, Corollary 1.
+* J. B. Rosser and L. Schoenfeld, _Approximate formulas for some functions of prime numbers_,
+  Illinois J. Math. 6 (1962), (4.13)–(4.16), for the partial summation against $`\theta`.
+* R. Vanlalngaia, _Explicit Mertens sums_, Integers 17 (2017), A11, Corollary 1.
 -/
 
 public section
@@ -60,8 +66,9 @@ namespace TauCeti
 
 /-! ### The remainder in Mertens' second theorem -/
 
-/-- Above `3`, a bound `|ψ(t) - t| ≤ C t / log³ t` and `|ψ(t) - θ(t)| ≤ 2 √t log t` bound the
-integrand `(θ(t) - t) (1 + log t) / (t log t)²` by `2C / (t log⁴ t) + 4 t^(-3/2)`. -/
+/-- Above $`3`, a bound $`|\psi(t) - t| \le C t / \log^3 t` and
+$`|\psi(t) - \theta(t)| \le 2 \sqrt{t} \log t` bound the integrand
+$`(\theta(t) - t) (1 + \log t) / (t \log t)^2` by $`2C / (t \log^4 t) + 4 t^{-3/2}`. -/
 private theorem norm_theta_sub_self_mul_one_add_log_div_sq_le {C t : ℝ} (ht : 3 < t)
     (hψ : |ψ t - t| ≤ C * t / log t ^ 3) :
     ‖(θ t - t) * (1 + log t) / (t * log t) ^ 2‖ ≤
@@ -93,9 +100,10 @@ private theorem norm_theta_sub_self_mul_one_add_log_div_sq_le {C t : ℝ} (ht : 
         field_simp
         ring
 
-/-- The error `θ(t) - t` integrated against the weight `(1 + log t) / (t log t)²` converges
-absolutely on `(2, ∞)`: by the prime number theorem with a logarithmic saving and
-`|ψ(t) - θ(t)| ≤ 2 √t log t`, the error is `O(t / log³ t + √t log t)`. -/
+/-- The error $`\theta(t) - t` integrated against the weight $`(1 + \log t) / (t \log t)^2`
+converges absolutely on $`(2, \infty)`: by the prime number theorem with a logarithmic saving and
+$`|\psi(t) - \theta(t)| \le 2 \sqrt{t} \log t`, the error is $`O(t / \log^3 t + \sqrt{t} \log t)`.
+-/
 theorem integrableOn_theta_sub_self_mul_one_add_log_div_sq :
     IntegrableOn (fun t ↦ (θ t - t) * (1 + log t) / (t * log t) ^ 2) (Ioi 2) := by
   obtain ⟨C, -, hC⟩ := Chebyshev.exists_abs_psiAP_sub_div_totient_le_div_log_pow 1 3
@@ -121,8 +129,8 @@ theorem integrableOn_theta_sub_self_mul_one_add_log_div_sq :
   exact norm_theta_sub_self_mul_one_add_log_div_sq_le ht
     (by simpa using hC 0 (isUnit_of_subsingleton _) t (le_of_lt ht))
 
-/-- The weight `-(1 + log t) / (t log t)²` is the derivative of `1 / (t log t)`; against it the
-error `θ(t) - t` is integrable on `(2, ∞)`. -/
+/-- The weight $`-(1 + \log t) / (t \log t)^2` is the derivative of $`1 / (t \log t)`; against it
+the error $`\theta(t) - t` is integrable on $`(2, \infty)`. -/
 private theorem integrableOn_theta_sub_self_mul_neg :
     IntegrableOn (fun t ↦ (θ t - t) * -((1 + log t) / (t * log t) ^ 2)) (Ioi 2) := by
   simpa only [Pi.neg_def, mul_neg, mul_div_assoc] using
@@ -134,8 +142,9 @@ private theorem integral_theta_sub_self_mul_neg (x : ℝ) :
   rw [← integral_neg]
   simp only [mul_neg, mul_div_assoc]
 
-/-- **The Meissel–Mertens constant as an integral against `θ`**:
-`B = 1 / log 2 - log log 2 + ∫₂^∞ (θ(t) - t) (1 + log t) / (t log t)² dt`. -/
+/-- *The Meissel–Mertens constant as an integral against $`\theta`*:
+$`B = 1 / \log 2 - \log \log 2 + \int_2^\infty (\theta(t) - t) (1 + \log t) / (t \log t)^2 \, dt`.
+-/
 theorem meisselMertensConstant_eq_integral :
     meisselMertensConstant = 1 / log 2 - log (log 2) +
       ∫ t in Ioi 2, (θ t - t) * (1 + log t) / (t * log t) ^ 2 := by
@@ -171,9 +180,9 @@ theorem meisselMertensConstant_eq_integral :
   rw [tendsto_nhds_unique tendsto_sum_primesLE_inv_sub_log_log hlim']
   ring
 
-/-- **The exact remainder in Mertens' second theorem.** For every real `x ≥ 2`,
-`∑_{p ≤ x} 1 / p - log log x - B = (θ(x) - x) / (x log x) - ∫ₓ^∞ (θ(t) - t) w(t) dt` with
-`w(t) = (1 + log t) / (t log t)²`, where `B` is the Meissel–Mertens constant. -/
+/-- *The exact remainder in Mertens' second theorem.* For every real $`x \ge 2`,
+$`\sum_{p \le x} 1 / p - \log \log x - B = (\theta(x) - x) / (x \log x) - \int_x^\infty (\theta(t) - t) w(t) \, dt`
+with $`w(t) = (1 + \log t) / (t \log t)^2`, where $`B` is the Meissel–Mertens constant. -/
 theorem sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_eq {x : ℝ} (hx : 2 ≤ x) :
     (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant =
       (θ x - x) / (x * log x) - ∫ t in Ioi x, (θ t - t) * (1 + log t) / (t * log t) ^ 2 := by
@@ -189,9 +198,9 @@ theorem sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_eq {x : ℝ} (hx
   field_simp
   ring
 
-/-- If `|θ(t) - t| ≤ η t / log^k t` for every `t ≥ x > 1`, with `k > 0`, then the tail
-`∫ₓ^∞ (θ(t) - t) (1 + log t) / (t log t)² dt` is at most
-`η (1 / ((k + 1) log^(k+1) x) + 1 / (k log^k x))` in absolute value. -/
+/-- If $`|\theta(t) - t| \le \eta t / \log^k t` for every $`t \ge x > 1`, with $`k > 0`, then the
+tail $`\int_x^\infty (\theta(t) - t) (1 + \log t) / (t \log t)^2 \, dt` is at most
+$`\eta (1 / ((k + 1) \log^{k+1} x) + 1 / (k \log^k x))` in absolute value. -/
 private theorem abs_integral_Ioi_theta_sub_self_mul_le {η k x : ℝ} (hk : 0 < k) (hx : 1 < x)
     (hθ : ∀ t, x ≤ t → |θ t - t| ≤ η * t / log t ^ k) :
     |∫ t in Ioi x, (θ t - t) * (1 + log t) / (t * log t) ^ 2| ≤
@@ -228,10 +237,10 @@ private theorem abs_integral_Ioi_theta_sub_self_mul_le {η k x : ℝ} (hk : 0 < 
     simp only [sub_add_cancel, rpow_neg hL.le, rpow_add_one hL.ne']
     field_simp
 
-/-- **Mertens' second theorem from a bound for `θ`.** If `|θ(t) - t| ≤ η t / log^k t` for every
-`t ≥ x`, where `x ≥ 2` and `k > 0`, then
-`|∑_{p ≤ x} 1 / p - log log x - B| ≤ η (1 / k + (k + 2) / ((k + 1) log x)) / log^k x`, where `B` is
-the Meissel–Mertens constant. -/
+/-- *Mertens' second theorem from a bound for $`\theta`.* If
+$`|\theta(t) - t| \le \eta t / \log^k t` for every $`t \ge x`, where $`x \ge 2` and $`k > 0`, then
+$`|\sum_{p \le x} 1 / p - \log \log x - B| \le \eta (1 / k + (k + 2) / ((k + 1) \log x)) / \log^k x`,
+where $`B` is the Meissel–Mertens constant. -/
 theorem abs_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_le {η k x : ℝ} (hk : 0 < k)
     (hx : 2 ≤ x) (hθ : ∀ t, x ≤ t → |θ t - t| ≤ η * t / log t ^ k) :
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤
@@ -257,27 +266,30 @@ theorem abs_sum_primesLE_inv_sub_log_log_sub_meisselMertensConstant_le {η k x :
 
 /-! ### Vanlalngaia's explicit second theorem of Mertens -/
 
-/-- **Vanlalngaia's finite range**: his three bounds for the remainder
-`∑_{p ≤ x} 1 / p - log log x - B` in Mertens' second theorem, `B` the Meissel–Mertens constant, on
-the bounded range `x ≤ 89 967 803`. They are a computation (Vanlalngaia, *Explicit Mertens sums*,
-Corollary 1); `TauCeti.VanlalngaiaRange.abs_sum_primesLE_inv_sub_log_log_sub_le` extends them to
-every `x ≥ 2` from a bound for `θ`. -/
+/-- *Vanlalngaia's finite range*: his three bounds for the remainder
+$`\sum_{p \le x} 1 / p - \log \log x - B` in Mertens' second theorem, $`B` the Meissel–Mertens
+constant, on the bounded range $`x \le 89 967 803`. They are a computation (Vanlalngaia, _Explicit
+Mertens sums_, Corollary 1);
+{forward}`TauCeti.VanlalngaiaRange.abs_sum_primesLE_inv_sub_log_log_sub_le` extends them to every
+$`x \ge 2` from a bound for $`\theta`. -/
 structure VanlalngaiaRange : Prop where
-  /-- `|∑_{p ≤ x} 1 / p - log log x - B| ≤ 4 / log³ x` for `2 ≤ x ≤ 89 967 803`. -/
+  /-- $`|\sum_{p \le x} 1 / p - \log \log x - B| \le 4 / \log^3 x` for $`2 \le x \le 89 967 803`. -/
   abs_sum_sub_le_of_two_le : ∀ x : ℝ, 2 ≤ x → x ≤ 89967803 →
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤
       4 / log x ^ 3
-  /-- `|∑_{p ≤ x} 1 / p - log log x - B| ≤ 2.3 / log³ x` for `1000 ≤ x ≤ 89 967 803`. -/
+  /-- $`|\sum_{p \le x} 1 / p - \log \log x - B| \le 2.3 / \log^3 x` for
+  $`1000 \le x \le 89 967 803`. -/
   abs_sum_sub_le_of_1000_le : ∀ x : ℝ, 1000 ≤ x → x ≤ 89967803 →
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤
       2.3 / log x ^ 3
-  /-- `|∑_{p ≤ x} 1 / p - log log x - B| ≤ 1 / log³ x` for `24 284 ≤ x ≤ 89 967 803`. -/
+  /-- $`|\sum_{p \le x} 1 / p - \log \log x - B| \le 1 / \log^3 x` for
+  $`24 284 \le x \le 89 967 803`. -/
   abs_sum_sub_le_of_24284_le : ∀ x : ℝ, 24284 ≤ x → x ≤ 89967803 →
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤
       1 / log x ^ 3
 
-/-- Beyond Vanlalngaia's finite range, the bound `|θ(t) - t| ≤ t / log³ t` gives
-`|∑_{p ≤ x} 1 / p - log log x - B| ≤ 1 / log³ x`. -/
+/-- Beyond Vanlalngaia's finite range, the bound $`|\theta(t) - t| \le t / \log^3 t` gives
+$`|\sum_{p \le x} 1 / p - \log \log x - B| \le 1 / \log^3 x`. -/
 private theorem abs_sum_primesLE_inv_sub_log_log_sub_le_of_lt
     (hθ : ∀ t : ℝ, 89967803 ≤ t → |θ t - t| ≤ t / log t ^ 3) {x : ℝ} (hx : 89967803 < x) :
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤
@@ -299,11 +311,11 @@ private theorem abs_sum_primesLE_inv_sub_log_log_sub_le_of_lt
     div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by linarith)
   linarith
 
-/-- **Vanlalngaia's explicit second theorem of Mertens.** Under the finite range
-`TauCeti.VanlalngaiaRange` and the bound `|θ(t) - t| ≤ t / log³ t` for every `t ≥ 89 967 803`,
-for every real `x ≥ 2`,
-`|∑_{p ≤ x} 1 / p - log log x - B| ≤ 4 / log³ x`, with `2.3` in place of `4` for `x ≥ 1000` and
-`1` for `x ≥ 24 284`, where `B` is the Meissel–Mertens constant. -/
+/-- *Vanlalngaia's explicit second theorem of Mertens.* Under the finite range
+{name}`TauCeti.VanlalngaiaRange` and the bound $`|\theta(t) - t| \le t / \log^3 t` for every
+$`t \ge 89 967 803`, for every real $`x \ge 2`,
+$`|\sum_{p \le x} 1 / p - \log \log x - B| \le 4 / \log^3 x`, with $`2.3` in place of $`4` for
+$`x \ge 1000` and $`1` for $`x \ge 24 284`, where $`B` is the Meissel–Mertens constant. -/
 theorem VanlalngaiaRange.abs_sum_primesLE_inv_sub_log_log_sub_le (hV : VanlalngaiaRange)
     (hθ : ∀ t : ℝ, 89967803 ≤ t → |θ t - t| ≤ t / log t ^ 3) {x : ℝ} (hx : 2 ≤ x) :
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹) - log (log x) - meisselMertensConstant| ≤

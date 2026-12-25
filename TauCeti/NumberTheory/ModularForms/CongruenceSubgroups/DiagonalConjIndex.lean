@@ -15,41 +15,55 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.LevelSubgroup
 import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree of the determinant-`p` double coset at tame level
+# The degree of the determinant-$`p` double coset at tame level
 
-Let `p` be prime, `N` prime to `p`, and `Γ(N) ≤ Γ ≤ SL(2, ℤ)`. Write `Γ_ℚ` for the image of `Γ`
-in `GL(2, ℚ)`, `H` for the image of `Γ` in `GL(2, ℤ/N)`, and `g = diag(p, 1)`, both in `GL(2, ℚ)`
-and in `GL(2, ℤ/N)`. The degree of the double coset `Γ g Γ`, that is the relative index
-`[Γ_ℚ : Γ_ℚ ∩ g Γ_ℚ g⁻¹]`, is `p + 1` times the tame index `[H : H ∩ g H g⁻¹]`
-(`CongruenceSubgroup.relIndex_conj_diag_eq_tameIndex_mul`).
+Let $`p` be prime, $`N` prime to $`p`, and
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}(2, \mathbb{Z})`. Write $`\Gamma_{\mathbb{Q}}` for the
+image of $`\Gamma` in $`\operatorname{GL}(2, \mathbb{Q})`, $`H` for the image of $`\Gamma` in
+$`\operatorname{GL}(2, \mathbb{Z}/N)`, and $`g = \operatorname{diag}(p, 1)`, both in
+$`\operatorname{GL}(2, \mathbb{Q})` and in $`\operatorname{GL}(2, \mathbb{Z}/N)`. The degree of the
+double coset $`\Gamma g \Gamma`, that is the relative index
+$`[\Gamma_{\mathbb{Q}} : \Gamma_{\mathbb{Q}} \cap g \Gamma_{\mathbb{Q}} g^{-1}]`, is $`p + 1` times
+the tame index $`[H : H \cap g H g^{-1}]`
+({forward}`CongruenceSubgroup.relIndex_conj_diag_eq_tameIndex_mul`).
 
-For `γ ∈ Γ`, the conjugate `g⁻¹ γ g` is integral exactly when `p` divides the upper right entry
-of `γ`. When it is, the reduction of `g⁻¹ γ g` modulo `N` is the conjugate of the reduction of
-`γ`, and since `Γ` contains `Γ(N)` it lies in `Γ` exactly when that reduction lies in `H`. So the
-pullback of `Γ_ℚ ∩ g Γ_ℚ g⁻¹` to `Γ` is the intersection of the pullback of `H ∩ g H g⁻¹` with
-the transpose `Γ⁰(p)` of `Γ₀(p)`. As `Γ(N)` lies in the first and `Γ(p)` in the second, the two
-conditions are independent, and the index of `Γ⁰(p)` contributes the factor `p + 1`
-(`CongruenceSubgroup.relIndex_eq_index_of_Gamma_le`).
+For $`\gamma \in \Gamma`, the conjugate $`g^{-1} \gamma g` is integral exactly when $`p` divides the
+upper right entry of $`\gamma`. When it is, the reduction of $`g^{-1} \gamma g` modulo $`N` is the
+conjugate of the reduction of $`\gamma`, and since $`\Gamma` contains $`\Gamma(N)` it lies in
+$`\Gamma` exactly when that reduction lies in $`H`. So the pullback of
+$`\Gamma_{\mathbb{Q}} \cap g \Gamma_{\mathbb{Q}} g^{-1}` to $`\Gamma` is the intersection of the
+pullback of $`H \cap g H g^{-1}` with the transpose $`\Gamma^0(p)` of $`\Gamma_0(p)`. As
+$`\Gamma(N)` lies in the first and $`\Gamma(p)` in the second, the two conditions are independent,
+and the index of $`\Gamma^0(p)` contributes the factor $`p + 1`
+({name}`CongruenceSubgroup.relIndex_eq_index_of_Gamma_le`).
 
-When `e = [H : H ∩ g H g⁻¹]` exceeds one, the literal double coset therefore has `e (p + 1)`
-left cosets rather than the `p + 1` branches of the local correspondence at `p`.
+When $`e = [H : H \cap g H g^{-1}]` exceeds one, the literal double coset therefore has $`e(p + 1)`
+left cosets rather than the $`p + 1` branches of the local correspondence at $`p`.
 
-These left cosets are the `γ g Γ_ℚ` for `γ ∈ Γ`, and `γ g Γ_ℚ = γ' g Γ_ℚ` exactly when `γ⁻¹ γ'`
-lies in `CongruenceSubgroup.diagConjSubgroup p Γ`, the pullback of `g Γ_ℚ g⁻¹`
-(`CongruenceSubgroup.mk_mapGL_mul_diagonal_eq_mk_iff`). Each one has an integral
-determinant-`p` representative `M = γ g`, and `CongruenceSubgroup.diagCosetLine` sends it to the
-image of `adj(M)ᵀ` modulo `p`, a point of `ℙ¹(𝔽_p)`: the line through `(d, -b)` for
-`γ = [[a, b], [c, d]]` (`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine`). Every other
-integral representative `γ g δ`, with `δ ∈ Γ`, gives the same point
-(`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine_mul`). Two cosets have the
-same point exactly when they agree modulo `Γ ∩ Γ⁰(p)`, whose `p + 1` cosets in `Γ` match the
-`p + 1` points of `ℙ¹(𝔽_p)` (`CongruenceSubgroup.upperCosetLine_bijective`). So the map is
-surjective (`CongruenceSubgroup.diagCosetLine_surjective`) and each of its fibers has `e` elements
-(`CongruenceSubgroup.natCard_diagCosetLine_preimage`). By
-`TauCeti.BinaryQuadraticForm.exists_map_eq_normalizedAction_inv_iff`, for an integral binary form
-`Q` the transform `M⁻¹ · Q` is integral exactly when `Q` vanishes modulo `p` at this point.
+These left cosets are the $`\gamma g \Gamma_{\mathbb{Q}}` for $`\gamma \in \Gamma`, and
+$`\gamma g \Gamma_{\mathbb{Q}} = \gamma' g \Gamma_{\mathbb{Q}}` exactly when $`\gamma^{-1} \gamma'`
+lies in the subgroup {forward}`CongruenceSubgroup.diagConjSubgroup` at $`p` and $`\Gamma`, the
+pullback of $`g \Gamma_{\mathbb{Q}} g^{-1}`
+({forward}`CongruenceSubgroup.mk_mapGL_mul_diagonal_eq_mk_iff`). Each one has an integral
+determinant-$`p` representative $`M = \gamma g`, and {forward}`CongruenceSubgroup.diagCosetLine`
+sends it to the image of $`\operatorname{adj}(M)^T` modulo $`p`, a point of
+$`\mathbb{P}^1(\mathbb{F}_p)`: the line through $`(d, -b)` for $`\gamma = [[a, b], [c, d]]`
+({forward}`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine`). Every other integral
+representative $`\gamma g \delta`, with $`\delta \in \Gamma`, gives the same point
+({forward}`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine_mul`). Two cosets have the same point
+exactly when they agree modulo $`\Gamma \cap \Gamma^0(p)`, whose $`p + 1` cosets in $`\Gamma` match
+the $`p + 1` points of $`\mathbb{P}^1(\mathbb{F}_p)`
+({name}`CongruenceSubgroup.upperCosetLine_bijective`). So the map is surjective
+({forward}`CongruenceSubgroup.diagCosetLine_surjective`) and each of its fibers has $`e` elements
+({forward}`CongruenceSubgroup.natCard_diagCosetLine_preimage`). By
+{name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.NormalizedAction.Integrality")}`TauCeti.BinaryQuadraticForm.exists_map_eq_normalizedAction_inv_iff`,
+for an integral binary form $`Q` the transform $`M^{-1} \cdot Q` is integral exactly when $`Q`
+vanishes modulo $`p` at this point.
 
 ## References
 
@@ -67,8 +81,8 @@ namespace CongruenceSubgroup
 
 variable {N p : ℕ}
 
-/-- Conjugation by the rational matrix `diag(p, 1)`: the conjugate `g⁻¹ γ g` has entries
-`a, b / p, p c, d`. -/
+/-- Conjugation by the rational matrix $`\operatorname{diag}(p, 1)`: the conjugate
+$`g^{-1} \gamma g` has entries $`a, b / p, p c, d`. -/
 private theorem diag_inv_mul_mul_apply (hp : (p : ℚ) ≠ 0) (γ : SL(2, ℤ)) (i j : Fin 2) :
     (((GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1])⁻¹ * mapGL ℚ γ *
         GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1] : GL (Fin 2) ℚ) :
@@ -77,8 +91,8 @@ private theorem diag_inv_mul_mul_apply (hp : (p : ℚ) ≠ 0) (γ : SL(2, ℤ)) 
   rw [TauCeti.diagGL_inv_mul_mul_apply, mapGL_coe_matrix]
   fin_cases i <;> fin_cases j <;> simp <;> field_simp
 
-/-- If `δ = g⁻¹ γ g` for `g = diag(p, 1)`, the entries of `δ` are `a, b / p, p c, d`, stated as
-identities between integers. -/
+/-- If $`\delta = g^{-1} \gamma g` for $`g = \operatorname{diag}(p, 1)`, the entries of {lean}`δ`
+are $`a, b / p, p c, d`, stated as identities between integers. -/
 private theorem apply_eq_of_mapGL_eq_diag_conj (hp : (p : ℚ) ≠ 0) {γ δ : SL(2, ℤ)}
     (h : mapGL ℚ δ = (GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1])⁻¹ *
       mapGL ℚ γ * GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1]) :
@@ -96,8 +110,8 @@ private theorem apply_eq_of_mapGL_eq_diag_conj (hp : (p : ℚ) ≠ 0) {γ δ : S
   exact ⟨by exact_mod_cast h00, by exact_mod_cast h01, by exact_mod_cast h10,
     by exact_mod_cast h11⟩
 
-/-- The conjugate of an integral determinant-one matrix by `diag(p, 1)` is integral exactly when
-`p` divides its upper right entry. -/
+/-- The conjugate of an integral determinant-one matrix by $`\operatorname{diag}(p, 1)` is integral
+exactly when {lean}`p` divides its upper right entry. -/
 private theorem exists_mapGL_eq_diag_conj_iff (hp : (p : ℚ) ≠ 0) (γ : SL(2, ℤ)) :
     (∃ δ : SL(2, ℤ), mapGL ℚ δ = (GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1])⁻¹ *
         mapGL ℚ γ * GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1]) ↔
@@ -111,8 +125,9 @@ private theorem exists_mapGL_eq_diag_conj_iff (hp : (p : ℚ) ≠ 0) (γ : SL(2,
     have hbQ : (γ 0 1 : ℚ) = p * b := by exact_mod_cast hb
     fin_cases i <;> fin_cases j <;> simp [hbQ, hp]
 
-/-- If `g⁻¹ γ g = δ` for `g = diag(p, 1)` over `ℚ`, then the same holds modulo `N` for the
-reductions, with `g` read in `GL(2, ℤ/N)`. -/
+/-- If $`g^{-1} \gamma g = \delta` for $`g = \operatorname{diag}(p, 1)` over $`\mathbb{Q}`, then the
+same holds modulo {lean}`N` for the reductions, with $`g` read in
+$`\operatorname{GL}(2, \mathbb{Z}/N)`. -/
 private theorem mapGL_zmod_eq_diag_conj (hp : (p : ℚ) ≠ 0) (hpN : p.Coprime N) {γ δ : SL(2, ℤ)}
     (h : mapGL ℚ δ = (GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1])⁻¹ *
       mapGL ℚ γ * GeneralLinearGroup.diagonal ![Units.mk0 (p : ℚ) hp, 1]) :
@@ -128,8 +143,10 @@ private theorem mapGL_zmod_eq_diag_conj (hp : (p : ℚ) ≠ 0) (hpN : p.Coprime 
   fin_cases i <;> fin_cases j <;>
     simp [h00, h11, h10, h01, ← mul_assoc, mul_comm _ (p : ZMod N), hpu]
 
-/-- The pullback to `SL(2, ℤ)` of `Γ_ℚ ∩ g Γ_ℚ g⁻¹`, for `g = diag(p, 1)`, is cut out inside `Γ`
-by the transpose of `Γ₀(p)` and the pullback of `H ∩ g H g⁻¹` from `GL(2, ℤ/N)`. -/
+/-- The pullback to $`\operatorname{SL}(2, \mathbb{Z})` of
+$`\Gamma_{\mathbb{Q}} \cap g \Gamma_{\mathbb{Q}} g^{-1}`, for $`g = \operatorname{diag}(p, 1)`, is
+cut out inside {lean}`Γ` by the transpose of $`\Gamma_0(p)` and the pullback of $`H \cap g H g^{-1}`
+from $`\operatorname{GL}(2, \mathbb{Z}/N)`. -/
 private theorem mem_comap_conj_diag_iff (hp : p.Prime) (hpN : p.Coprime N)
     {Γ : Subgroup SL(2, ℤ)} (hΓ : Gamma N ≤ Γ) (γ : SL(2, ℤ)) :
     γ ∈ (ConjAct.toConjAct (GeneralLinearGroup.diagonal
@@ -152,11 +169,13 @@ private theorem mem_comap_conj_diag_iff (hp : p.Prime) (hpN : p.Coprime N)
     -- `Γ(N) ≤ Γ` is the kernel of the reduction, so `Γ` is saturated for it
     exact ⟨δ, (Subgroup.comap_map_eq_self ((TauCeti.ker_mapGL_zmod N).le.trans hΓ)).le hN, hδ⟩
 
-/-- **The degree of the determinant-`p` double coset at tame level.** Let `p` be prime, `N` prime
-to `p`, and `Γ(N) ≤ Γ ≤ SL(2, ℤ)`. Let `Γ_ℚ` be the image of `Γ` in `GL(2, ℚ)`, `H` the image of
-`Γ` in `GL(2, ℤ/N)`, and `g = diag(p, 1)` in both groups. Then the degree
-`[Γ_ℚ : Γ_ℚ ∩ g Γ_ℚ g⁻¹]` of the double coset `Γ g Γ` is `p + 1` times the tame index
-`[H : H ∩ g H g⁻¹]`. -/
+/-- *The degree of the determinant-{lean}`p` double coset at tame level.* Let {lean}`p` be prime,
+{lean}`N` prime to {lean}`p`, and $`\Gamma(N) \le \Gamma \le \operatorname{SL}(2, \mathbb{Z})`. Let
+$`\Gamma_{\mathbb{Q}}` be the image of {lean}`Γ` in $`\operatorname{GL}(2, \mathbb{Q})`, $`H` the
+image of {lean}`Γ` in $`\operatorname{GL}(2, \mathbb{Z}/N)`, and $`g = \operatorname{diag}(p, 1)` in
+both groups. Then the degree
+$`[\Gamma_{\mathbb{Q}} : \Gamma_{\mathbb{Q}} \cap g \Gamma_{\mathbb{Q}} g^{-1}]` of the double coset
+$`\Gamma g \Gamma` is $`p + 1` times the tame index $`[H : H \cap g H g^{-1}]`. -/
 theorem relIndex_conj_diag_eq_tameIndex_mul (hp : p.Prime) (hpN : p.Coprime N)
     {Γ : Subgroup SL(2, ℤ)} (hΓ : Gamma N ≤ Γ) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal
@@ -191,7 +210,7 @@ theorem relIndex_conj_diag_eq_tameIndex_mul (hp : p.Prime) (hpN : p.Coprime N)
   rw [← Subgroup.relIndex_inf_mul_relIndex,
     relIndex_eq_index_of_Gamma_le hpN (Gamma_le_upperGamma0 p) hLN, upperGamma0_prime_index hp]
 
-/-! ### The projective point of a left coset of `Γ g Γ` -/
+/-! ### The projective point of a left coset of $`\Gamma g \Gamma` -/
 
 section Cosets
 
@@ -199,10 +218,11 @@ section Stabilizer
 
 variable (p) [NeZero p] (Γ : Subgroup SL(2, ℤ))
 
-/-- For `g = diag(p, 1)`, the elements `γ` of `SL(2, ℤ)` with `g⁻¹ γ g ∈ Γ` in `GL(2, ℚ)`. Inside
-`Γ` they form the stabilizer of the left coset `g Γ`, so the quotient
-`Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ` indexes the left cosets `γ g Γ` of the double coset
-`Γ g Γ`. -/
+/-- For $`g = \operatorname{diag}(p, 1)`, the elements $`\gamma` of
+$`\operatorname{SL}(2, \mathbb{Z})` with $`g^{-1} \gamma g \in \Gamma` in
+$`\operatorname{GL}(2, \mathbb{Q})`. Inside {lean}`Γ` they form the stabilizer of the left coset
+$`g \Gamma`, so the quotient {lean}`Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ` indexes the left cosets
+$`\gamma g \Gamma` of the double coset $`\Gamma g \Gamma`. -/
 def diagConjSubgroup : Subgroup SL(2, ℤ) :=
   (ConjAct.toConjAct (GeneralLinearGroup.diagonal
       ![Units.mk0 (p : ℚ) (Nat.cast_ne_zero.mpr (NeZero.ne p)), 1]) •
@@ -210,8 +230,8 @@ def diagConjSubgroup : Subgroup SL(2, ℤ) :=
 
 variable {p Γ}
 
-/-- `γ` lies in `diagConjSubgroup p Γ` when `g⁻¹ γ g` is the image of an element of `Γ`, for
-`g = diag(p, 1)`. -/
+/-- {lean}`γ` lies in {lean}`diagConjSubgroup p Γ` when $`g^{-1} \gamma g` is the image of an
+element of {lean}`Γ`, for $`g = \operatorname{diag}(p, 1)`. -/
 theorem mem_diagConjSubgroup_iff {γ : SL(2, ℤ)} :
     γ ∈ diagConjSubgroup p Γ ↔ ∃ δ ∈ Γ, mapGL ℚ δ =
       (GeneralLinearGroup.diagonal
@@ -223,9 +243,11 @@ theorem mem_diagConjSubgroup_iff {γ : SL(2, ℤ)} :
     ConjAct.smul_def, ConjAct.ofConjAct_inv, ConjAct.ofConjAct_toConjAct, inv_inv,
     Subgroup.mem_map]
 
-/-- Two left cosets `γ g Γ` and `γ' g Γ` of the double coset `Γ g Γ` in `GL(2, ℚ)`, for
-`g = diag(p, 1)`, agree exactly when `γ⁻¹ γ'` lies in `diagConjSubgroup p Γ`. So `γ ↦ γ g Γ`
-identifies `Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ` with the left cosets contained in `Γ g Γ`. -/
+/-- Two left cosets $`\gamma g \Gamma` and $`\gamma' g \Gamma` of the double coset
+$`\Gamma g \Gamma` in $`\operatorname{GL}(2, \mathbb{Q})`, for $`g = \operatorname{diag}(p, 1)`,
+agree exactly when $`\gamma^{-1} \gamma'` lies in {lean}`diagConjSubgroup p Γ`. So
+$`\gamma \mapsto \gamma g \Gamma` identifies {lean}`Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ` with
+the left cosets contained in $`\Gamma g \Gamma`. -/
 theorem mk_mapGL_mul_diagonal_eq_mk_iff {γ γ' : SL(2, ℤ)} :
     (QuotientGroup.mk (mapGL ℚ γ * GeneralLinearGroup.diagonal
           ![Units.mk0 (p : ℚ) (Nat.cast_ne_zero.mpr (NeZero.ne p)), 1]) :
@@ -236,7 +258,7 @@ theorem mk_mapGL_mul_diagonal_eq_mk_iff {γ γ' : SL(2, ℤ)} :
   rw [QuotientGroup.eq, mem_diagConjSubgroup_iff, Subgroup.mem_map, map_mul, map_inv]
   simp only [_root_.mul_inv_rev, mul_assoc]
 
-/-- Every element of `diagConjSubgroup p Γ` has upper right entry divisible by `p`. -/
+/-- Every element of {lean}`diagConjSubgroup p Γ` has upper right entry divisible by {lean}`p`. -/
 theorem diagConjSubgroup_le_upperGamma0 : diagConjSubgroup p Γ ≤ upperGamma0 p := by
   intro γ hγ
   obtain ⟨δ, -, hδ⟩ := mem_diagConjSubgroup_iff.mp hγ
@@ -246,8 +268,9 @@ end Stabilizer
 
 variable [hp : Fact p.Prime] {Γ : Subgroup SL(2, ℤ)}
 
-/-- The degree of `Γ g Γ` as an index in `Γ`: `[Γ : Γ ∩ diagConjSubgroup p Γ]` is `p + 1` times
-the tame index `[H : H ∩ g H g⁻¹]`. -/
+/-- The degree of $`\Gamma g \Gamma` as an index in {lean}`Γ`:
+$`[\Gamma : \Gamma \cap \operatorname{diagConjSubgroup}(p, \Gamma)]` is $`p + 1` times the tame
+index $`[H : H \cap g H g^{-1}]`. -/
 theorem relIndex_diagConjSubgroup (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     (diagConjSubgroup p Γ).relIndex Γ =
       (p + 1) *
@@ -258,24 +281,28 @@ theorem relIndex_diagConjSubgroup (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
   exact relIndex_conj_diag_eq_tameIndex_mul hp.out hpN hΓ
 
 variable (p Γ) in
-/-- **The projective point of a determinant-`p` coset.** For `g = diag(p, 1)`, the left coset
-`γ g Γ` of the double coset `Γ g Γ` is sent to the image modulo `p` of `adj(M)ᵀ` for any integral
-representative `M` of the coset, a point of `ℙ¹(𝔽_p)`: the line through `(d, -b)` for
-`γ = [[a, b], [c, d]]` (`CongruenceSubgroup.diagCosetLine_mk`,
-`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine`,
-`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine_mul`).
-It is `CongruenceSubgroup.upperCosetLine` composed with the projection to the cosets of
-`Γ ∩ Γ⁰(p)` (`CongruenceSubgroup.diagCosetLine_eq_upperCosetLine`). When `p ∤ N` and
-`Γ(N) ≤ Γ`, it is surjective (`CongruenceSubgroup.diagCosetLine_surjective`) and each fiber has as
-many elements as the tame index `[H : H ∩ g H g⁻¹]`
-(`CongruenceSubgroup.natCard_diagCosetLine_preimage`). -/
+/-- *The projective point of a determinant-{lean}`p` coset.* For $`g = \operatorname{diag}(p, 1)`,
+the left coset $`\gamma g \Gamma` of the double coset $`\Gamma g \Gamma` is sent to the image modulo
+{lean}`p` of $`\operatorname{adj}(M)^T` for any integral representative $`M` of the coset, a point
+of $`\mathbb{P}^1(\mathbb{F}_p)`: the line through $`(d, -b)` for $`\gamma = [[a, b], [c, d]]`
+({forward}`CongruenceSubgroup.diagCosetLine_mk`,
+{forward}`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine`,
+{forward}`CongruenceSubgroup.diagCosetLine_mk_eq_adjugateLine_mul`). It is
+{name}`CongruenceSubgroup.upperCosetLine` composed with the projection to the cosets of
+$`\Gamma \cap \Gamma^0(p)` ({forward}`CongruenceSubgroup.diagCosetLine_eq_upperCosetLine`). When
+$`p \nmid N` and $`\Gamma(N) \le \Gamma`, it is surjective
+({forward}`CongruenceSubgroup.diagCosetLine_surjective`) and each fiber has as many elements as the
+tame index $`[H : H \cap g H g^{-1}]`
+({forward}`CongruenceSubgroup.natCard_diagCosetLine_preimage`). -/
 noncomputable def diagCosetLine :
     Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ → ℙ (ZMod p) (Fin 2 → ZMod p) :=
   upperCosetLine p Γ ∘
     Subgroup.quotientMapOfLE (Subgroup.subgroupOf_mono Γ diagConjSubgroup_le_upperGamma0)
 
-/-- The point of a coset `γ g Γ` only depends on its image in `Γ ⧸ (Γ ∩ Γ⁰(p))`: `diagCosetLine`
-is `upperCosetLine` composed with the projection `Γ ⧸ (Γ ∩ diagConjSubgroup p Γ) → Γ ⧸ (Γ ∩ Γ⁰(p))`.
+/-- The point of a coset $`\gamma g \Gamma` only depends on its image in
+$`\Gamma / (\Gamma \cap \Gamma^0(p))`: {name}`diagCosetLine` is {name}`upperCosetLine` composed with
+the projection
+$`\Gamma / (\Gamma \cap \operatorname{diagConjSubgroup}(p, \Gamma)) \to \Gamma / (\Gamma \cap \Gamma^0(p))`.
 -/
 theorem diagCosetLine_eq_upperCosetLine
     (c : Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ) :
@@ -283,7 +310,8 @@ theorem diagCosetLine_eq_upperCosetLine
       (Subgroup.quotientMapOfLE (Subgroup.subgroupOf_mono Γ diagConjSubgroup_le_upperGamma0) c) :=
   (rfl)
 
-/-- The point of the coset `γ g Γ` is the line through `(d, -b)` for `γ = [[a, b], [c, d]]`. -/
+/-- The point of the coset $`\gamma g \Gamma` is the line through $`(d, -b)` for
+$`\gamma = [[a, b], [c, d]]`. -/
 @[simp]
 theorem diagCosetLine_mk (γ : Γ) :
     diagCosetLine p Γ (γ : Γ ⧸ (diagConjSubgroup p Γ).subgroupOf Γ) =
@@ -291,10 +319,12 @@ theorem diagCosetLine_mk (γ : Γ) :
         (intCast_vecCons_apply_one_one_neg_apply_zero_one_ne_zero (R := ZMod p) γ) := by
   rw [diagCosetLine_eq_upperCosetLine, Subgroup.quotientMapOfLE_apply_mk, upperCosetLine_mk]
 
-/-- The point of the coset `γ g Γ` is the image modulo `p` of `adj(γ g)ᵀ`, the adjugate line of
-the transpose of the integral determinant-`p` matrix `γ g = γ diag(p, 1)`. Since `det (γ g) = p`,
-the hypotheses `h0` and `hdet` are supplied by `Matrix.map_ne_zero_of_det_eq` (with
-`Matrix.transpose_eq_zero`) and `Matrix.det_map_eq_zero_of_det_eq` (with `Matrix.det_transpose`). -/
+/-- The point of the coset $`\gamma g \Gamma` is the image modulo {lean}`p` of
+$`\operatorname{adj}(\gamma g)^T`, the adjugate line of the transpose of the integral
+determinant-{lean}`p` matrix $`\gamma g = \gamma \operatorname{diag}(p, 1)`. Since
+$`\det(\gamma(g)) = p`, the hypotheses {lean}`h0` and {lean}`hdet` are supplied by
+{name}`Matrix.map_ne_zero_of_det_eq` (with {name}`Matrix.transpose_eq_zero`) and
+{name}`Matrix.det_map_eq_zero_of_det_eq` (with {name}`Matrix.det_transpose`). -/
 theorem diagCosetLine_mk_eq_adjugateLine (γ : Γ)
     (h0 : (((γ : Matrix (Fin 2) (Fin 2) ℤ) * diagonal ![(p : ℤ), 1]).map
       (Int.castRingHom (ZMod p)))ᵀ ≠ 0)
@@ -309,11 +339,13 @@ theorem diagCosetLine_mk_eq_adjugateLine (γ : Γ)
   fin_cases i <;>
     simp [adjugate_fin_two, mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply]
 
-/-- **The point of a coset does not depend on the representative.** Every integral matrix in the
-left coset `γ g Γ`, for `g = diag(p, 1)`, is `M = γ g δ` with `δ ∈ Γ`, and the point of the coset
-is the image modulo `p` of `adj(M)ᵀ`, the adjugate line of `Mᵀ` modulo `p`. This holds for every
-`δ ∈ SL(2, ℤ)`, since right multiplication by `δ` is invertible modulo `p`
-(`Matrix.adjugateLine_mul_left`, applied to `Mᵀ = δᵀ (γ g)ᵀ`). -/
+/-- *The point of a coset does not depend on the representative.* Every integral matrix in the left
+coset $`\gamma g \Gamma`, for $`g = \operatorname{diag}(p, 1)`, is $`M = \gamma g \delta` with
+$`\delta \in \Gamma`, and the point of the coset is the image modulo {lean}`p` of
+$`\operatorname{adj}(M)^T`, the adjugate line of $`M^T` modulo {lean}`p`. This holds for every
+$`\delta \in \operatorname{SL}(2, \mathbb{Z})`, since right multiplication by {lean}`δ` is
+invertible modulo {lean}`p` ({name}`Matrix.adjugateLine_mul_left`, applied to
+$`M^T = \delta^T (\gamma g)^T`). -/
 theorem diagCosetLine_mk_eq_adjugateLine_mul (γ : Γ) (δ : SL(2, ℤ))
     (h0 : (((γ : Matrix (Fin 2) (Fin 2) ℤ) * diagonal ![(p : ℤ), 1] * δ).map
       (Int.castRingHom (ZMod p)))ᵀ ≠ 0)
@@ -336,7 +368,8 @@ theorem diagCosetLine_mk_eq_adjugateLine_mul (γ : Γ) (δ : SL(2, ℤ))
   congr 1
   exact hmul.symm
 
-/-- Every point of `ℙ¹(𝔽_p)` is the point of some left coset of `Γ g Γ`. -/
+/-- Every point of $`\mathbb{P}^1(\mathbb{F}_p)` is the point of some left coset of
+$`\Gamma g \Gamma`. -/
 theorem diagCosetLine_surjective (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     Function.Surjective (diagCosetLine p Γ) := by
   intro x
@@ -345,10 +378,11 @@ theorem diagCosetLine_surjective (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ) :
     (Subgroup.subgroupOf_mono Γ (diagConjSubgroup_le_upperGamma0 (Γ := Γ))) q
   exact ⟨c, diagCosetLine_eq_upperCosetLine c⟩
 
-/-- **The fibers of the projective point map have the tame size.** Let `p` be prime, `N` prime to
-`p` and `Γ(N) ≤ Γ`. Over each point of `ℙ¹(𝔽_p)` lie exactly `e = [H : H ∩ g H g⁻¹]` left cosets
-`γ g Γ` of the double coset `Γ g Γ`, where `H` is the image of `Γ` in `GL(2, ℤ/N)` and
-`g = diag(p, 1)`. -/
+/-- *The fibers of the projective point map have the tame size.* Let {lean}`p` be prime, {lean}`N`
+prime to {lean}`p` and $`\Gamma(N) \le \Gamma`. Over each point of $`\mathbb{P}^1(\mathbb{F}_p)` lie
+exactly $`e = [H : H \cap g H g^{-1}]` left cosets $`\gamma g \Gamma` of the double coset
+$`\Gamma g \Gamma`, where $`H` is the image of {lean}`Γ` in $`\operatorname{GL}(2, \mathbb{Z}/N)`
+and $`g = \operatorname{diag}(p, 1)`. -/
 theorem natCard_diagCosetLine_preimage (hpN : p.Coprime N) (hΓ : Gamma N ≤ Γ)
     (x : ℙ (ZMod p) (Fin 2 → ZMod p)) :
     Nat.card (diagCosetLine p Γ ⁻¹' {x}) =

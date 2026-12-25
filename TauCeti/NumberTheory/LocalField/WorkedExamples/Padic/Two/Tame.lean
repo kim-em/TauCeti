@@ -8,8 +8,10 @@ module
 public import TauCeti.NumberTheory.LocalField.Padic
 public import TauCeti.NumberTheory.LocalField.Tame.Presentation
 
+set_option doc.verso true
+
 /-!
-# The marked tame quotient of `ℚ₂`
+# The marked tame quotient of $`\mathbb{Q}_2`
 
 The residue cardinality is two, so an arithmetic Frobenius conjugates a tame inertia
 generator to its square. The chosen generators give the marked Iwasawa presentation,
@@ -20,8 +22,9 @@ public section
 
 namespace TauCeti
 
-/-- The tame quotient of `ℚ₂` has a marked arithmetic Frobenius and tame inertia generator,
-with the relation `σ τ σ⁻¹ = τ²` and the marked Iwasawa isomorphism. -/
+/-- The tame quotient of $`\mathbb{Q}_2` has a marked arithmetic Frobenius and tame inertia
+generator, with the relation $`\sigma \tau \sigma^{-1} = \tau^2` and the marked Iwasawa isomorphism.
+-/
 theorem exists_marked_tameQuotient_padic_two :
     ∃ (σ : Field.absoluteGaloisGroup ℚ_[2]) (τ : inertiaSubgroup ℚ_[2]),
       IsArithFrobeniusLift ℚ_[2] σ ∧

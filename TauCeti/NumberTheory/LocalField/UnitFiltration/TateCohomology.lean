@@ -8,41 +8,46 @@ module
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Lattice
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Herbrand quotient of the units of a local field
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields whose Galois group
-`G = L ≃ₐ[K] L` is cyclic. This file proves that the Herbrand quotient of the unit group
-`𝒪[L]ˣ = U(L, 0)`, with its Galois action and read as an integral representation of `G`, is `1`
-(`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`). Together with the Herbrand
-quotient `|G|` of the trivial module `ℤ` and the valuation sequence `0 → 𝒪[L]ˣ → Lˣ → ℤ → 0`, this
-is the cyclic computation `h(Lˣ) = [L : K]` from which the order of `H²(G, Lˣ)` is bounded by the
-degree.
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields whose Galois group
+$`G`, the group of $`K`-algebra automorphisms $`L \simeq_{K} L`, is cyclic.
+This file proves that the Herbrand quotient of the unit group
+$`\mathcal{O}[L]^x = U(L, 0)`, with its Galois action and read as an integral representation of
+$`G`, is $`1` ({forward}`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`). Together
+with the Herbrand quotient $`|G|` of the trivial module $`\mathbb{Z}` and the valuation sequence
+$`0 \to \mathcal{O}[L]^x \to L^x \to \mathbb{Z} \to 0`, this is the cyclic computation
+$`h(L^x) = [L : K]` from which the order of $`H^2(G, L^x)` is bounded by the degree.
 
-The unit group is replaced by a commensurable one on which the computation can be carried out.
-For a uniformizer `ϖ` of `K`, a scaled normal basis element spans a Galois-stable lattice
-`A ⊆ 𝒪[L]`, free of rank one over `𝒪[K][G]`, whose unit filtration `1 + ϖ ^ n • A`
-(`TauCeti.IsUnitFiltrationLattice.filtration`) consists of open subgroups of `𝒪[L]ˣ`. Its step
-zero `1 + A` has finite index in `𝒪[L]ˣ`, so by invariance of the Herbrand quotient under maps
-with finite cokernel it suffices to show that the Herbrand quotient of `1 + A` is `1`. The
-filtration of `1 + A` is separated and complete, and each graded piece is `A ⧸ ϖ • A`, free of
-rank one over `(𝒪[K] ⧸ ϖ)[G]`, hence with vanishing Tate cohomology; successive approximation
-(`TauCeti.TateCohomology.herbrandQuotient_eq_one_of_filtration`) then gives the claim. The
-filtration is used instead of the unit filtration `U(L, i)` of `L`, whose graded pieces are the
-residue field of `L` and are in general not free over the group ring.
+The unit group is replaced by a commensurable one on which the computation can be carried out. For a
+uniformizer $`\varpi` of $`K`, a scaled normal basis element spans a Galois-stable lattice
+$`A \subseteq \mathcal{O}[L]`, free of rank one over $`\mathcal{O}[K][G]`, whose unit filtration
+$`1 + \varpi^n \cdot A` ({name}`TauCeti.IsUnitFiltrationLattice.filtration`) consists of open
+subgroups of $`\mathcal{O}[L]^x`. Its step zero $`1 + A` has finite index in $`\mathcal{O}[L]^x`, so
+by invariance of the Herbrand quotient under maps with finite cokernel it suffices to show that the
+Herbrand quotient of $`1 + A` is $`1`. The filtration of $`1 + A` is separated and complete, and
+each graded piece is $`A / \varpi \cdot A`, free of rank one over $`(\mathcal{O}[K] / \varpi)[G]`,
+hence with vanishing Tate cohomology; successive approximation
+({name}`TauCeti.TateCohomology.herbrandQuotient_eq_one_of_filtration`) then gives the claim. The
+filtration is used instead of the unit filtration $`U(L, i)` of $`L`, whose graded pieces are the
+residue field of $`L` and are in general not free over the group ring.
 
 ## Main results
 
-* `TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`: the Herbrand quotient of `𝒪[L]ˣ`
-  is `1` for a cyclic extension `L/K` of nonarchimedean local fields.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`: the Herbrand quotient of
+  $`\mathcal{O}[L]^x` is $`1` for a cyclic extension $`L/K` of nonarchimedean local fields.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IX, §3, Lemma 2 and Proposition 3.
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §1.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, Proposition 1.2.
+* J.-P. Serre, _Local Fields_, Chapter IX, §3, Lemma 2 and Proposition 3.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §1.4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, Proposition 1.2.
 -/
 
 public section
@@ -64,7 +69,7 @@ variable {ϖ : 𝒪[K]} {A : Submodule 𝒪[K] 𝒪[L]} (hA : IsUnitFiltrationLa
   (hσ : ∀ σ : L ≃ₐ[K] L,
     A ≤ A.comap (Representation.ofDistribMulAction 𝒪[K] (L ≃ₐ[K] L) 𝒪[L] σ))
 
-/-- The Galois action on step zero `1 + A` of the unit filtration of a Galois-stable lattice. -/
+/-- The Galois action on step zero $`1 + A` of the unit filtration of a Galois-stable lattice. -/
 @[instance_reducible]
 private def mulDistribMulAction : MulDistribMulAction (L ≃ₐ[K] L) (hA.filtration 0) :=
   letI : SMul (L ≃ₐ[K] L) (hA.filtration 0) :=
@@ -73,19 +78,19 @@ private def mulDistribMulAction : MulDistribMulAction (L ≃ₐ[K] L) (hA.filtra
         hA.unitsMap_mem_filtration σ (fun _ ha ↦ hσ σ ha) x.property⟩⟩
   Subtype.coe_injective.mulDistribMulAction (hA.filtration 0).subtype fun _ _ ↦ rfl
 
-/-- The Galois action on step zero `1 + A` is the restriction of the Galois action on `Lˣ`. -/
+/-- The Galois action on step zero $`1 + A` is the restriction of the Galois action on $`L^x`. -/
 private theorem coe_smul (σ : L ≃ₐ[K] L) (x : hA.filtration 0) :
     letI := hA.mulDistribMulAction hσ
     ((σ • x : hA.filtration 0) : Lˣ) = σ • (x : Lˣ) :=
   rfl
 
-/-- Step zero `1 + A` of the unit filtration of a Galois-stable lattice, written additively, as an
+/-- Step zero $`1 + A` of the unit filtration of a Galois-stable lattice, written additively, as an
 integral representation of the Galois group. -/
 private abbrev rep : Rep ℤ (L ≃ₐ[K] L) :=
   letI := hA.mulDistribMulAction hσ
   Rep.of (Representation.ofMulDistribMulAction (L ≃ₐ[K] L) (hA.filtration 0))
 
-/-- The unit of `L` underlying an element of `hA.rep hσ`. -/
+/-- The unit of {lean}`L` underlying an element of {lean}`hA.rep hσ`. -/
 private def toUnits (x : hA.rep hσ) : Lˣ :=
   (Additive.toMul x : hA.filtration 0)
 
@@ -108,7 +113,8 @@ private theorem toUnits_sum (s : Finset ℕ) (x : ℕ → hA.rep hσ) :
     hA.toUnits hσ (∑ i ∈ s, x i) = ∏ i ∈ s, hA.toUnits hσ (x i) := by
   simp [toUnits]
 
-/-- The `n`-th step `1 + ϖ ^ n • A` of the filtration, as a submodule of `hA.rep hσ`. -/
+/-- The {lean}`n`-th step $`1 + \varpi^n \cdot A` of the filtration, as a submodule of
+{lean}`hA.rep hσ`. -/
 private def step (n : ℕ) : Submodule ℤ (hA.rep hσ) :=
   (Subgroup.toAddSubgroup ((hA.filtration n).subgroupOf (hA.filtration 0))).toIntSubmodule
 
@@ -145,19 +151,20 @@ private theorem exists_forall_sub_sum_mem_step (x : ℕ → hA.rep hσ)
 
 /-! ### The graded pieces -/
 
-/-- The lattice `A` as a representation of the Galois group over `𝒪[K]`. -/
+/-- The lattice {lean}`A` as a representation of the Galois group over $`\mathcal{O}[K]`. -/
 private abbrev latticeRep : Representation 𝒪[K] (L ≃ₐ[K] L) A :=
   (Representation.ofDistribMulAction 𝒪[K] (L ≃ₐ[K] L) 𝒪[L]).subrepresentation A hσ
 
-/-- The map `1 + ϖ ^ n • a ↦ a mod ϖ • A` from the `n`-th step onto the graded piece
-`A ⧸ ϖ • A`, additively. -/
+/-- The map $`1 + \varpi^n \cdot a \mapsto a \bmod \varpi \cdot A` from the {lean}`n`-th step onto
+the graded piece $`A / \varpi \cdot A`, additively. -/
 private def gradedMap (n : ℕ) : hA.step hσ n →+ QuotSMulTop ϖ A :=
   (hA.filtrationToQuotient n).toAdditive.comp
     (AddMonoidHom.mk'
       (fun x ↦ Additive.ofMul (⟨hA.toUnits hσ x, (hA.mem_step hσ).1 x.property⟩ : hA.filtration n))
       fun _ _ ↦ rfl)
 
-/-- `gradedMap` is `filtrationToQuotient` applied to the underlying unit of `1 + ϖ ^ n • A`. -/
+/-- {name}`gradedMap` is {name}`filtrationToQuotient` applied to the underlying unit of
+$`1 + \varpi^n \cdot A`. -/
 private theorem gradedMap_eq_toAdd_filtrationToQuotient {n : ℕ} (x : hA.step hσ n) :
     hA.gradedMap hσ n x = Multiplicative.toAdd
       (hA.filtrationToQuotient n ⟨hA.toUnits hσ x, (hA.mem_step hσ).1 x.property⟩) :=
@@ -181,8 +188,8 @@ private theorem gradedMap_ρ {n : ℕ} (σ : L ≃ₐ[K] L) (x : hA.step hσ n) 
     Representation.restrictScalars_apply, Representation.quotSMulTop_apply_mk]
   simp [LinearMap.restrict_apply]
 
-/-- The map `1 + ϖ ^ n • a ↦ a mod ϖ • A` onto the graded piece, as a morphism of integral
-representations. -/
+/-- The map $`1 + \varpi^n \cdot a \mapsto a \bmod \varpi \cdot A` onto the graded piece, as a
+morphism of integral representations. -/
 private def gradedHom (n : ℕ) :
     (hA.rep hσ).subrepresentation (hA.step hσ n) (hA.step_le_comap hσ n) ⟶
       Rep.of (((latticeRep hσ).quotSMulTop ϖ).restrictScalars ℤ) :=
@@ -207,9 +214,9 @@ private theorem mem_step_succ_of_gradedHom_eq_zero (n : ℕ) (x : hA.step hσ n)
   rw [gradedHom_hom_apply, gradedMap_eq_toAdd_filtrationToQuotient, toAdd_eq_zero] at hx
   exact (hA.mem_step hσ).2 (Subgroup.mem_subgroupOf.1 ((hA.ker_filtrationToQuotient n).le hx))
 
-/-- **The Herbrand quotient of `1 + A` is `1`** when `A` is free of rank one over `𝒪[K][G]`: the
-filtration `1 + ϖ ^ n • A` is separated and complete, and its graded pieces have vanishing Tate
-cohomology. -/
+/-- *The Herbrand quotient of $`1 + A` is $`1`* when {lean}`A` is free of rank one over
+$`\mathcal{O}[K][G]`: the filtration $`1 + \varpi^n \cdot A` is separated and complete, and its
+graded pieces have vanishing Tate cohomology. -/
 private theorem herbrandQuotient_rep
     (e : (Representation.leftRegular 𝒪[K] (L ≃ₐ[K] L)).Equiv (latticeRep hσ)) :
     TateCohomology.herbrandQuotient (hA.rep hσ) = 1 :=
@@ -225,7 +232,7 @@ omit [Module.Finite K L] in
 private theorem filtration_zero_le : hA.filtration 0 ≤ unitFiltration L 0 :=
   (hA.filtration_le_unitFiltration_succ 0).trans (unitFiltration_antitone (Nat.zero_le 1))
 
-/-- The inclusion of `1 + A` into `𝒪[L]ˣ = U(L, 0)`, additively. -/
+/-- The inclusion of $`1 + A` into $`\mathcal{O}[L]^x = U(L, 0)`, additively. -/
 private def inclusionHom : hA.rep hσ →+ Additive (unitFiltration L 0) :=
   MonoidHom.toAdditive (α := hA.filtration 0) (Subgroup.inclusion hA.filtration_zero_le)
 
@@ -243,7 +250,8 @@ private theorem inclusionHom_ρ (σ : L ≃ₐ[K] L) (x : hA.rep hσ) :
   rw [toMul_ofMul, AlgEquiv.coe_smul_unitFiltration, coe_inclusionHom, coe_inclusionHom,
     toUnits_ρ]
 
-/-- The inclusion of `1 + A` into `𝒪[L]ˣ = U(L, 0)`, as a morphism of integral representations. -/
+/-- The inclusion of $`1 + A` into $`\mathcal{O}[L]^x = U(L, 0)`, as a morphism of integral
+representations. -/
 private def inclusion :
     hA.rep hσ ⟶ Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L 0) :=
   Rep.ofHom
@@ -257,7 +265,7 @@ private theorem inclusion_injective : Function.Injective (hA.inclusion hσ).hom 
     rw [← coe_inclusionHom, ← coe_inclusionHom]
     exact congrArg (fun z ↦ ((Additive.toMul z : unitFiltration L 0) : Lˣ)) h
 
-/-- The image of `1 + A` has finite index in `𝒪[L]ˣ`: it contains some `U(L, m)`. -/
+/-- The image of $`1 + A` has finite index in $`\mathcal{O}[L]^x`: it contains some $`U(L, m)`. -/
 private theorem finiteIndex_range_inclusion :
     (LinearMap.range ((forget₂ (Rep ℤ (L ≃ₐ[K] L)) (ModuleCat ℤ)).map
       (hA.inclusion hσ)).hom).toAddSubgroup.FiniteIndex := by
@@ -284,10 +292,10 @@ end IsUnitFiltrationLattice
 
 namespace TateCohomology
 
-/-- **The Herbrand quotient of the local units.** For a finite Galois extension `L/K` of
-nonarchimedean local fields with cyclic Galois group `G`, the Herbrand quotient of the unit group
-`𝒪[L]ˣ = U(L, 0)`, with its Galois action and read as an integral representation of `G`, is `1`:
-its Tate cohomology groups in degrees `0` and `-1` are finite of the same order. -/
+/-- *The Herbrand quotient of the local units.* For a finite Galois extension $`L/K` of
+nonarchimedean local fields with cyclic Galois group $`G`, the Herbrand quotient of the unit group
+$`\mathcal{O}[L]^x = U(L, 0)`, with its Galois action and read as an integral representation of
+$`G`, is $`1`: its Tate cohomology groups in degrees $`0` and $`-1` are finite of the same order. -/
 @[simp]
 theorem herbrandQuotient_unitFiltration_zero [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] :
     TateCohomology.herbrandQuotient

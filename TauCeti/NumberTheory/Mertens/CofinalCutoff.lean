@@ -10,46 +10,52 @@ public import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import TauCeti.NumberTheory.Mertens.Basic
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered prime sums and products along slowly growing cutoffs
 
-Let `B : ℕ → ℕ` be a monotone sequence of cutoffs tending to infinity with
-`log B (k + 1) / log B k → 1`, for instance `B k = 2 ^ k` or `B k = k ^ 2`. Mertens' interval
-estimate `∑_{y < p ≤ x} 1 / p = log (log x / log y) + O(1 / log y)`
-(`TauCeti.exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le`) bounds the reciprocal prime sum over
-a block `(B k, B (k + 1)]` by `|log (log B (k + 1) / log B k)| + O(1 / log B k)`, so these block
-sums tend to zero (`TauCeti.tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div`).
+Let $`B : \mathbb{N} \to \mathbb{N}` be a monotone sequence of cutoffs tending to infinity with
+$`\log B (k + 1) / \log B k \to 1`, for instance $`B k = 2^k` or $`B k = k^2`. Mertens' interval
+estimate $`\sum_{y < p \le x} 1 / p = \log(\log x / \log y) + O(1 / \log y)`
+({name}`TauCeti.exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le`) bounds the reciprocal prime sum
+over a block $`(B k, B (k + 1)]` by $`|\log(\log B (k + 1) / \log B k)| + O(1 / \log B k)`, so these
+block sums tend to zero ({forward}`TauCeti.tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div`).
 
-Consequently a cutoff `n` and the largest `B k ≤ n` differ only by primes whose reciprocals sum
-to almost nothing. For `‖f p‖ ≤ C / p` the ordered sums `∑ p ≤ n, f p` converge exactly when the
-sums `∑ p ≤ B k, f p` do, and for `‖g p - 1‖ ≤ C / p` the same holds for the ordered products
-`∏ p ≤ n, g p`. The Euler factors `(1 - c p / p)⁻¹` with `‖c p‖ ≤ 1` are treated in
-`TauCeti/NumberTheory/LSeries/BoundaryConvergence/OrderedEulerProduct.lean`.
+Consequently a cutoff $`n` and the largest $`B k \le n` differ only by primes whose reciprocals sum
+to almost nothing. For $`\|f p\| \le C / p` the ordered sums $`\sum_{p \le n} f p` converge exactly
+when the sums $`\sum_{p \le B k} f p` do, and for $`\|g p - 1\| \le C / p` the same holds for the
+ordered products $`\prod_{p \le n} g p`. The Euler factors $`(1 - c p / p)^{-1}` with
+$`\|c p\| \le 1` are treated in
+{module -checked}`TauCeti.NumberTheory.LSeries.BoundaryConvergence.OrderedEulerProduct`.
 
 Along an arbitrary cofinal sequence of cutoffs only the forward implication holds, and it is
-`Filter.Tendsto.comp`. Some growth condition is needed for the converse: the primes in `(x, x²]`
-have reciprocal sum tending to `log 2`, so for cutoffs such as `B k = 2 ^ (2 ^ k)` the block
-sums do not tend to zero (`TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`). In
-`TauCeti/NumberTheory/LSeries/BoundaryConvergence/SquaringCutoff.lean` this gives Euler products
-that converge along the cutoffs `2 ^ 4 ^ m` but have no ordered limit. The cutoffs passing at
-most one new prime per step are handled by `Nat.tendsto_prod_primesLE_comp_iff` without any growth
-condition.
+{name}`Filter.Tendsto.comp`. Some growth condition is needed for the converse: the primes in
+$`(x, x^2]` have reciprocal sum tending to $`\log 2`, so for cutoffs such as $`B k = 2^{2^k}` the
+block sums do not tend to zero
+({forward}`TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`). In
+{module -checked}`TauCeti.NumberTheory.LSeries.BoundaryConvergence.SquaringCutoff` this gives Euler
+products that converge along the cutoffs $`2^{4^m}` but have no ordered limit. The cutoffs passing
+at most one new prime per step are handled by
+{name (scope := "TauCeti.NumberTheory.PrimeCounting")}`Nat.tendsto_prod_primesLE_comp_iff` without
+any growth condition.
 
 ## Main results
 
-* `TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`: the reciprocal prime sum over a
-  squaring block `(n, n ^ 2]` is `log 2 + O(1 / log n)`.
-* `TauCeti.tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div`: the reciprocal prime sums over the
-  blocks `(B k, B (k + 1)]` tend to zero.
-* `TauCeti.tendsto_sum_primesLE_comp_iff_of_tendsto_log_div`: ordered sums of `f` with
-  `‖f p‖ ≤ C / p` converge along `B` exactly when they converge.
-* `TauCeti.tendsto_prod_primesLE_comp_iff_of_tendsto_log_div`: the same for ordered products of
-  `g` with `‖g p - 1‖ ≤ C / p`.
+* {forward}`TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`: the reciprocal prime sum
+  over a squaring block $`(n, n^2]` is $`\log 2 + O(1 / \log n)`.
+* {forward}`TauCeti.tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div`: the reciprocal prime sums
+  over the blocks $`(B k, B (k + 1)]` tend to zero.
+* {forward}`TauCeti.tendsto_sum_primesLE_comp_iff_of_tendsto_log_div`: ordered sums of $`f` with
+  $`\|f p\| \le C / p` converge along $`B` exactly when they converge.
+* {forward}`TauCeti.tendsto_prod_primesLE_comp_iff_of_tendsto_log_div`: the same for ordered
+  products of $`g` with $`\|g p - 1\| \le C / p`.
 
 ## References
 
-* F. Mertens, *Ein Beitrag zur analytischen Zahlentheorie*, J. Reine Angew. Math. 78 (1874),
+* F. Mertens, _Ein Beitrag zur analytischen Zahlentheorie_, J. Reine Angew. Math. 78 (1874),
   46–62.
 -/
 
@@ -62,9 +68,9 @@ namespace TauCeti
 
 variable {B : ℕ → ℕ}
 
-/-- **Reciprocal prime sums over slowly growing blocks.** If the cutoffs `B k` tend to infinity
-and `log B (k + 1) / log B k → 1`, then the sums of `1 / p` over the primes `B k < p ≤ B (k + 1)`
-tend to zero. -/
+/-- *Reciprocal prime sums over slowly growing blocks.* If the cutoffs $`B k` tend to infinity and
+$`\log B (k + 1) / \log B k \to 1`, then the sums of $`1 / p` over the primes
+$`B k < p \le B (k + 1)` tend to zero. -/
 theorem tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div (hB : Tendsto B atTop atTop)
     (hlog : Tendsto (fun k ↦ Real.log (B (k + 1)) / Real.log (B k)) atTop (𝓝 1)) :
     Tendsto (fun k ↦ ∑ p ∈ Nat.primesLE (B (k + 1)) \ Nat.primesLE (B k), (p : ℝ)⁻¹) atTop
@@ -90,9 +96,9 @@ theorem tendsto_sum_sdiff_primesLE_inv_of_tendsto_log_div (hB : Tendsto B atTop 
   simp only [Nat.floor_natCast] at h
   linarith [le_abs_self (Real.log (Real.log (B (k + 1)) / Real.log (B k)))]
 
-/-- **Reciprocal prime sums over squaring blocks.** There is an absolute constant `C` such that
-for every natural number `n ≥ 2`, `|∑_{n < p ≤ n ^ 2} p⁻¹ - log 2| ≤ C / log n`. So along cutoffs
-that square at each step, the block sums tend to `log 2` rather than to zero. -/
+/-- *Reciprocal prime sums over squaring blocks.* There is an absolute constant $`C` such that for
+every natural number $`n \ge 2`, $`|\sum_{n < p \le n^2} p^{-1} - \log 2| \le C / \log n`. So along
+cutoffs that square at each step, the block sums tend to $`\log 2` rather than to zero. -/
 theorem exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le :
     ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
       |(∑ p ∈ Nat.primesLE (n ^ 2) \ Nat.primesLE n, (p : ℝ)⁻¹) - Real.log 2| ≤
@@ -112,8 +118,9 @@ variable (hBm : Monotone B) (hB : Tendsto B atTop atTop)
 include hBm hB hlog
 
 omit hBm in
-/-- For `n ≥ B 0` in the block `B (κ n) ≤ n < B (κ n + 1)`, the reciprocal prime sum over
-`(B (κ n), n]` tends to zero as `n → ∞`, provided `κ n` tends to infinity. -/
+/-- For $`n \ge B 0` in the block $`B (\kappa n) \le n < B (\kappa n + 1)`, the reciprocal prime sum
+over $`(B (\kappa n), n]` tends to zero as $`n \to \infty`, provided $`\kappa n` tends to infinity.
+-/
 private theorem tendsto_sum_sdiff_primesLE_block_inv {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop)
     (hblock : ∀ n, B 0 ≤ n → B (κ n) ≤ n ∧ n < B (κ n + 1)) :
     Tendsto (fun n ↦ ∑ p ∈ Nat.primesLE n \ Nat.primesLE (B (κ n)), (p : ℝ)⁻¹) atTop (𝓝 0) := by
@@ -124,10 +131,10 @@ private theorem tendsto_sum_sdiff_primesLE_block_inv {κ : ℕ → ℕ} (hκ : T
     (sdiff_subset_sdiff (Nat.primesLE_mono (hblock n hn).2.le) le_rfl)
     fun _ _ _ ↦ by positivity
 
-/-- **Ordered prime sums along slowly growing cutoffs.** Let `‖f p‖ ≤ C / p` at every prime `p`,
-and let the cutoffs `B k` be monotone, tend to infinity and satisfy
-`log B (k + 1) / log B k → 1`. Then the sums of `f` over the primes `p ≤ B k` converge exactly
-when the ordered sums over the primes `p ≤ n` do. -/
+/-- *Ordered prime sums along slowly growing cutoffs.* Let $`\|f p\| \le C / p` at every prime $`p`,
+and let the cutoffs $`B k` be monotone, tend to infinity and satisfy
+$`\log B (k + 1) / \log B k \to 1`. Then the sums of {lean}`f` over the primes $`p \le B k` converge
+exactly when the ordered sums over the primes $`p \le n` do. -/
 theorem tendsto_sum_primesLE_comp_iff_of_tendsto_log_div {E : Type*} [SeminormedAddCommGroup E]
     {f : ℕ → E} {C : ℝ} (hf : ∀ p, p.Prime → ‖f p‖ ≤ C / p) {L : E} :
     Tendsto (fun k ↦ ∑ p ∈ Nat.primesLE (B k), f p) atTop (𝓝 L) ↔
@@ -145,10 +152,10 @@ theorem tendsto_sum_primesLE_comp_iff_of_tendsto_log_div {E : Type*} [Seminormed
       (hf p (Nat.prime_of_mem_primesLE (mem_sdiff.mp hp).1)).trans_eq (div_eq_mul_inv _ _))
   simpa using (h.comp hκ).add hdiff
 
-/-- **Ordered prime products along slowly growing cutoffs.** Let `‖g p - 1‖ ≤ C / p` at every
-prime `p`, and let the cutoffs `B k` be monotone, tend to infinity and satisfy
-`log B (k + 1) / log B k → 1`. Then the products of `g` over the primes `p ≤ B k` converge exactly
-when the ordered products over the primes `p ≤ n` do. -/
+/-- *Ordered prime products along slowly growing cutoffs.* Let $`\|g p - 1\| \le C / p` at every
+prime $`p`, and let the cutoffs $`B k` be monotone, tend to infinity and satisfy
+$`\log B (k + 1) / \log B k \to 1`. Then the products of {lean}`g` over the primes $`p \le B k`
+converge exactly when the ordered products over the primes $`p \le n` do. -/
 theorem tendsto_prod_primesLE_comp_iff_of_tendsto_log_div {R : Type*} [NormedCommRing R]
     [NormOneClass R] {g : ℕ → R} {C : ℝ} (hg : ∀ p, p.Prime → ‖g p - 1‖ ≤ C / p) {L : R} :
     Tendsto (fun k ↦ ∏ p ∈ Nat.primesLE (B k), g p) atTop (𝓝 L) ↔

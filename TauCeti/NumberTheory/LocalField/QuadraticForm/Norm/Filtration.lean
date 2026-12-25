@@ -12,13 +12,15 @@ public import TauCeti.NumberTheory.LocalField.Squares
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Index
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
 
+set_option doc.verso true
+
 /-!
 # Deep units are quadratic norms
 
-Let `a` be a nonsquare unit of a nonarchimedean local field, with quadratic defect exponent
-`d`, and put `e = v_K(2)`. Every element of `U(K, 2e - d + 1)` is a norm from `K(√a)`.
+Let $`a` be a nonsquare unit of a nonarchimedean local field, with quadratic defect exponent
+$`d`, and put $`e = v_K(2)`. Every element of $`U(K, 2e - d + 1)` is a norm from $`K(\sqrt{a})`.
 This includes units of odd defect in residue characteristic two, where the depth is smaller
-than the depth `2e + 1` at which every principal unit is a square.
+than the depth $`2e + 1` at which every principal unit is a square.
 
 The result is stated using the norm subgroup of the quadratic algebra and the canonical unit
 filtration. It supplies the containment half of the norm-filtration calculation; sharpness and
@@ -26,7 +28,7 @@ the norm index are separate questions.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -38,9 +40,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The final stage of the norm containment: given an optimal square approximation `ξ²` of `a`
-with defect `x` of valuation `v(π) ^ d`, every principal unit of depth `2 v_K(2) - d + 1` is a
-norm from `K(√a)`. -/
+/-- The final stage of the norm containment: given an optimal square approximation $`\xi^2` of
+{lean}`a` with defect {lean}`x` of valuation $`v(\pi)^d`, every principal unit of depth
+$`2 v_K(2) - d + 1` is a norm from $`K(\sqrt{a})`. -/
 private theorem mem_quadraticNormSubgroup_of_unitFiltration (h2 : (2 : K) ≠ 0) {a : Kˣ}
     {d : ℕ} (hdle : d ≤ 2 * natCastValuation K 2 h2) {π : 𝒪[K]} (hπ : Irreducible π)
     {ξ : K} {x : Kˣ} (hx : (x : K) = a - ξ ^ 2)
@@ -90,8 +92,8 @@ private theorem mem_quadraticNormSubgroup_of_unitFiltration (h2 : (2 : K) ≠ 0)
   apply (mem_quadraticNormSubgroup_iff_exists_norm_eq _ _).mpr
   exact ⟨⟨1 + ξ * t, t⟩, by simpa [QuadraticAlgebra.norm_def, sq, mul_assoc] using hnorm⟩
 
-/-- If a local unit has finite quadratic defect exponent `d`, then every principal unit of
-depth `2 v_K(2) - d + 1` is a norm from its quadratic extension. -/
+/-- If a local unit has finite quadratic defect exponent {lean}`d`, then every principal unit of
+depth $`2 v_K(2) - d + 1` is a norm from its quadratic extension. -/
 theorem unitFiltration_le_quadraticNormSubgroup_of_defectExponent_eq (h2 : (2 : K) ≠ 0)
     {a : Kˣ} (ha : valuation K (a : K) = 1) {d : ℕ}
     (hd : defectExponent a = (d : ℤ)) :

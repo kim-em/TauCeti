@@ -10,18 +10,22 @@ public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import TauCeti.GroupTheory.Index.Map
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Split.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite image and diagonal translation witnesses for representations of `SL₂(ℤ)`
+# Finite image and diagonal translation witnesses for representations of
+$`\operatorname{SL}_2(\mathbb{Z})`
 
-For positive `L`, `MonoidHom.finite_range_of_Gamma_le_ker` gives finite image when
-`Γ(L) ≤ ker ρ`. Thus `ρ(T)` has finite order, and for complex matrix representations
-`MonoidHom.exists_inv_mul_mul_eq_diagonal_exp_of_Gamma_le_ker` gives a diagonal translation
+For positive $`L`, {forward}`MonoidHom.finite_range_of_Gamma_le_ker` gives finite image when
+$`\Gamma(L) \le \ker \rho`. Thus $`\rho(T)` has finite order, and for complex matrix representations
+{forward}`MonoidHom.exists_inv_mul_mul_eq_diagonal_exp_of_Gamma_le_ker` gives a diagonal translation
 witness with rational exponents.
 
 ## References
 
-* K. Conrad, *SL(2, Z)*, Theorem 3.2 and Corollary 3.4.
+* K. Conrad, _SL(2, Z)_, Theorem 3.2 and Corollary 3.4.
 -/
 
 public section
@@ -32,16 +36,17 @@ open scoped MatrixGroups
 
 namespace MonoidHom
 
-/-- **Kernel containment gives finite image.** If the principal congruence subgroup `Γ(L)`, with
-`L ≥ 1`, lies in the kernel of a homomorphism `ρ` from `SL₂(ℤ)`, then `ρ` has finite image:
-the kernel of `ρ` has finite index, as `Γ(L)` does. -/
+/-- *Kernel containment gives finite image.* If the principal congruence subgroup $`\Gamma(L)`, with
+$`L \ge 1`, lies in the kernel of a homomorphism {lean}`ρ` from $`\operatorname{SL}_2(\mathbb{Z})`,
+then {lean}`ρ` has finite image: the kernel of {lean}`ρ` has finite index, as $`\Gamma(L)` does. -/
 theorem finite_range_of_Gamma_le_ker {M : Type*} [MulOneClass M] {L : ℕ} [NeZero L]
     (ρ : SL(2, ℤ) →* M) (h : Gamma L ≤ ρ.ker) : (Set.range ρ).Finite :=
   ρ.finite_range_of_le_ker h
 
-/-- If `Γ(L) ≤ ker ρ` for a complex matrix representation `ρ` of `SL₂(ℤ)` and some `L ≥ 1`,
-then for some `N ≥ 1` the translation admits a diagonal witness
-`E⁻¹ ρ(T) E = diag(exp(2πi a_j / N))` with natural numbers `a_j < N`. -/
+/-- If {lean}`Γ(L) ≤ ker ρ` for a complex matrix representation {lean}`ρ` of
+$`\operatorname{SL}_2(\mathbb{Z})` and some $`L \ge 1`, then for some $`N \ge 1` the translation
+admits a diagonal witness $`E^{-1} \rho(T) E = \operatorname{diag}(\exp(2\pi i a_j / N))` with
+natural numbers $`a_j < N`. -/
 theorem exists_inv_mul_mul_eq_diagonal_exp_of_Gamma_le_ker {ι : Type*} [Fintype ι]
     [DecidableEq ι] {L : ℕ} [NeZero L] (ρ : SL(2, ℤ) →* GL ι ℂ) (h : Gamma L ≤ ρ.ker) :
     ∃ N ≠ 0, ∃ (E : GL ι ℂ) (a : ι → ℕ), (∀ j, a j < N) ∧

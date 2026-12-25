@@ -18,66 +18,78 @@ import TauCeti.NumberTheory.LocalField.Haar.Character
 import TauCeti.NumberTheory.LocalField.Uniformizer
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation of the local zeta integral and the meromorphic local functional equation
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, `ν` a Haar measure
-on `Kˣ` and `ω` a quasi-character of exponent `r`. For a locally constant compactly supported
-`f : K → ℂ`, the function `g = f - f(0) 1_𝒪` vanishes near `0` and far out, hence on all but
-finitely many valuation shells `{v_K(x) = n}`, so its zeta integral is the Laurent polynomial
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, $`\nu` a Haar
+measure on $`K^x` and $`\omega` a quasi-character of exponent $`r`. For a locally constant compactly
+supported $`f : K \to \mathbb{C}`, the function $`g = f - f(0) 1_{\mathcal{O}}` vanishes near $`0`
+and far out, hence on all but finitely many valuation shells $`\{v_K(x) = n\}`, so its zeta integral
+is the Laurent polynomial
 
-`z(s, ω; g) = ∑_{a ≤ n < b} (∫_{v_K(x) = n} g ω dν) (q ^ (-s)) ^ n`,
+$`z(s, \omega; g) = \sum_{a \le n < b} \left(\int_{v_K(x) = n} g \omega \, d\nu\right) (q^{-s})^n`,
 
-an entire function of `s`. Hence `z(s, ω; f) = P(s) + f(0) z(s, ω; 1_𝒪)` on the half-plane of
-convergence, with `P` entire, and the explicit values of `z(s, ω; 1_𝒪)`
-(`TauCeti.NumberTheory.LocalField.TateZeta.Nonarchimedean`) give, on that half-plane:
+an entire function of $`s`. Hence $`z(s, \omega; f) = P(s) + f(0) z(s, \omega; 1_{\mathcal{O}})` on
+the half-plane of convergence, with $`P` entire, and the explicit values of
+$`z(s, \omega; 1_{\mathcal{O}})` ({module}`TauCeti.NumberTheory.LocalField.TateZeta.Nonarchimedean`)
+give, on that half-plane:
 
-* for `ω` ramified, `z(s, ω; 1_𝒪) = 0`, so `z(s, ω; f)` agrees with an entire function
-  (`L(s, ω) = 1`);
-* for `ω` unramified, `(1 - ω(ϖ) q ^ (-s)) z(s, ω; f) = L(s, ω)⁻¹ z(s, ω; f)` agrees with an
+* for $`\omega` ramified, $`z(s, \omega; 1_{\mathcal{O}}) = 0`, so $`z(s, \omega; f)` agrees with an
+  entire function ($`L(s, \omega) = 1`);
+* for $`\omega` unramified,
+  $`(1 - \omega(\varpi) q^{-s}) z(s, \omega; f) = L(s, \omega)^{-1} z(s, \omega; f)` agrees with an
   entire function.
 
-Applied to the gamma factor `γ(s, ω, ψ) = z(1 - s, ω⁻¹; 𝓕f₀) / ν(U(K, c(ω)))` of
-`TauCeti.NumberTheory.LocalField.TateZeta.FunctionalEquation`, this shows that on
-`re s + r < 1`, `γ` agrees with an entire function for ramified `ω`, and
-`L(1 - s, ω⁻¹)⁻¹ γ(s, ω, ψ)` agrees with an entire function for unramified `ω`.
+Applied to the gamma factor
+$`\gamma(s, \omega, \psi) = z(1 - s, \omega^{-1}; \mathcal{F}f_0) / \nu(U(K, c(\omega)))` of
+{module}`TauCeti.NumberTheory.LocalField.TateZeta.FunctionalEquation`, this shows that on
+$`\operatorname{re} s + r < 1`, $`\gamma` agrees with an entire function for ramified $`\omega`, and
+$`L(1 - s, \omega^{-1})^{-1} \gamma(s, \omega, \psi)` agrees with an entire function for unramified
+$`\omega`.
 
-Consequently the zeta integrals and `γ` continue to meromorphic functions on `ℂ`. Both sides of the
-local functional equation `z(1 - s, ω⁻¹; 𝓕f) = γ(s, ω, ψ) z(s, ω; f)` are then meromorphic and
-agree on the strip `0 < re s + r < 1`, so by the identity theorem they agree as germs at every
-point of `ℂ`, poles included. The Fourier transform is onto the locally constant compactly supported
-functions, so some `𝓕f` is Tate's test vector for `ω⁻¹`, and the equation for this `f` shows that
-`γ` does not vanish on the strip. This is Tate's local functional equation in its meromorphic form.
+Consequently the zeta integrals and $`\gamma` continue to meromorphic functions on $`\mathbb{C}`.
+Both sides of the local functional equation
+$`z(1 - s, \omega^{-1}; \mathcal{F}f) = \gamma(s, \omega, \psi) z(s, \omega; f)` are then
+meromorphic and agree on the strip $`0 < \operatorname{re} s + r < 1`, so by the identity theorem
+they agree as germs at every point of $`\mathbb{C}`, poles included. The Fourier transform is onto
+the locally constant compactly supported functions, so some $`\mathcal{F}f` is Tate's test vector
+for $`\omega^{-1}`, and the equation for this $`f` shows that $`\gamma` does not vanish on the
+strip. This is Tate's local functional equation in its meromorphic form.
 
 ## Main results
 
-* `TauCeti.TateZeta.integrable_of_forall_valuationShell`,
-  `TauCeti.TateZeta.localZetaIntegral_eq_sum_of_forall_valuationShell`: absolute convergence for
-  every `s` and the finite shell expansion.
-* `TauCeti.TateZeta.exists_differentiable_localZetaIntegral_eq_add`:
-  `z(s, ω; f) = P(s) + f(0) z(s, ω; 1_𝒪)` on `re s + r > 0` with `P` entire.
-* `TauCeti.TateZeta.exists_differentiable_eqOn_localZetaIntegral_of_ramified`,
-  `TauCeti.TateZeta.exists_differentiable_eqOn_mul_localZetaIntegral_of_unramified`: the
+* {forward}`TauCeti.TateZeta.integrable_of_forall_valuationShell`,
+  {forward}`TauCeti.TateZeta.localZetaIntegral_eq_sum_of_forall_valuationShell`: absolute
+  convergence for every $`s` and the finite shell expansion.
+* {forward}`TauCeti.TateZeta.exists_differentiable_localZetaIntegral_eq_add`:
+  $`z(s, \omega; f) = P(s) + f(0) z(s, \omega; 1_{\mathcal{O}})` on $`\operatorname{re} s + r > 0`
+  with $`P` entire.
+* {forward}`TauCeti.TateZeta.exists_differentiable_eqOn_localZetaIntegral_of_ramified`,
+  {forward}`TauCeti.TateZeta.exists_differentiable_eqOn_mul_localZetaIntegral_of_unramified`: the
   ramified and unramified continuations.
-* `TauCeti.TateZeta.exists_differentiable_eqOn_gammaFactor_of_ramified`,
-  `TauCeti.TateZeta.exists_differentiable_eqOn_mul_gammaFactor_of_unramified`: the continuation
-  of the gamma factor.
-* `TauCeti.TateZeta.exists_meromorphic_eqOn_localZetaIntegral`,
-  `TauCeti.TateZeta.exists_meromorphic_eqOn_gammaFactor`: meromorphic continuation of
-  `z(s, ω; f)` and of `γ(s, ω, ψ)` to `ℂ`.
-* `TauCeti.TateZeta.gammaFactor_ne_zero`: `γ(s, ω, ψ) ≠ 0` on the strip `0 < re s + r < 1`.
-* `TauCeti.TateZeta.eventuallyEq_mul_of_eqOn_localZetaIntegral`: the continuations satisfy
-  `Zhat(1 - s) = γ(s) Z(s)` as germs at every point.
-* `TauCeti.TateZeta.exists_meromorphic_localZetaIntegral_functional_equation`: **Tate's local
-  functional equation** as an identity of meromorphic germs, with one nonzero meromorphic `γ` for
-  every test function, for any modulus `a` scaling the additive Haar measure.
+* {forward}`TauCeti.TateZeta.exists_differentiable_eqOn_gammaFactor_of_ramified`,
+  {forward}`TauCeti.TateZeta.exists_differentiable_eqOn_mul_gammaFactor_of_unramified`: the
+  continuation of the gamma factor.
+* {forward}`TauCeti.TateZeta.exists_meromorphic_eqOn_localZetaIntegral`,
+  {forward}`TauCeti.TateZeta.exists_meromorphic_eqOn_gammaFactor`: meromorphic continuation of
+  $`z(s, \omega; f)` and of $`\gamma(s, \omega, \psi)` to $`\mathbb{C}`.
+* {forward}`TauCeti.TateZeta.gammaFactor_ne_zero`: $`\gamma(s, \omega, \psi) \ne 0` on the strip
+  $`0 < \operatorname{re} s + r < 1`.
+* {forward}`TauCeti.TateZeta.eventuallyEq_mul_of_eqOn_localZetaIntegral`: the continuations satisfy
+  $`\operatorname{Zhat}(1 - s) = \gamma(s) Z(s)` as germs at every point.
+* {forward}`TauCeti.TateZeta.exists_meromorphic_localZetaIntegral_functional_equation`: *Tate's
+  local functional equation* as an identity of meromorphic germs, with one nonzero meromorphic
+  $`\gamma` for every test function, for any modulus $`a` scaling the additive Haar measure.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.4, Theorem 2.4.1, and §2.5.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.4, Theorem 2.4.1, and §2.5.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, (3.11)–(3.17) and (3.23)–(3.25).
 -/
 
@@ -98,7 +110,7 @@ local notation "𝔷[" ν "]" => localZetaIntegral ν (fun x ↦ (normalizedAbso
 local notation "𝓕[" ψ ", " μ "]" => Fourier.fourierIntegral ψ⁻¹ μ
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- A function vanishing on the valuation shells outside `[a, b)` vanishes off their union. -/
+/-- A function vanishing on the valuation shells outside $`[a, b)` vanishes off their union. -/
 private theorem apply_eq_zero_of_notMem_biUnion_valuationShell {g : K → ℂ} {a b : ℤ}
     (hgab : ∀ n, n < a ∨ b ≤ n → ∀ x ∈ valuationShell K n, g x = 0) {x : Kˣ}
     (hx : x ∉ ⋃ n ∈ Finset.Ico a b, valuationShell K n) : g x = 0 := by
@@ -107,9 +119,9 @@ private theorem apply_eq_zero_of_notMem_biUnion_valuationShell {g : K → ℂ} {
     exact hx (mem_biUnion (Finset.mem_Ico.2 h) (mem_valuationShell.2 rfl))
   exact hgab _ hn x (mem_valuationShell.2 rfl)
 
-/-- **Absolute convergence away from `0`.** If a continuous `g` vanishes on the valuation shells
-`v_K(x) = n` for `n < a` and for `n ≥ b`, the integrand `g(x) ω(x) |x| ^ s` of `z(s, ω; g)` is
-integrable for every `s`. -/
+/-- *Absolute convergence away from $`0`.* If a continuous {lean}`g` vanishes on the valuation
+shells $`v_K(x) = n` for $`n < a` and for $`n \ge b`, the integrand $`g(x) \omega(x) |x|^s` of
+$`z(s, \omega; g)` is integrable for every {lean}`s`. -/
 theorem integrable_of_forall_valuationShell (ν : Measure Kˣ) [IsFiniteMeasureOnCompacts ν]
     (ω : Kˣ →ₜ* ℂˣ) {g : K → ℂ} (hg : Continuous g) {a b : ℤ}
     (hgab : ∀ n, n < a ∨ b ≤ n → ∀ x ∈ valuationShell K n, g x = 0) (s : ℂ) :
@@ -123,9 +135,10 @@ theorem integrable_of_forall_valuationShell (ν : Measure Kˣ) [IsFiniteMeasureO
     ((Finset.Ico a b).isCompact_biUnion fun n _ ↦ isCompact_valuationShell n) fun x hx ↦ ?_)
   rw [apply_eq_zero_of_notMem_biUnion_valuationShell hgab hx, zero_mul, zero_mul]
 
-/-- **Finite shell expansion.** If a continuous `g` vanishes on the valuation shells `v_K(x) = n`
-for `n < a` and for `n ≥ b`, then for every `s`,
-`z(s, ω; g) = ∑_{a ≤ n < b} (∫_{v_K(x) = n} g ω dν) (q ^ (-s)) ^ n`. -/
+/-- *Finite shell expansion.* If a continuous {lean}`g` vanishes on the valuation shells
+$`v_K(x) = n` for $`n < a` and for $`n \ge b`, then for every {lean}`s`,
+$`z(s, \omega; g) = \sum_{a \le n < b} \left(\int_{v_K(x) = n} g \omega \, d\nu\right) (q^{-s})^n`.
+-/
 theorem localZetaIntegral_eq_sum_of_forall_valuationShell (ν : Measure Kˣ) [ν.IsHaarMeasure]
     (ω : Kˣ →ₜ* ℂˣ) {g : K → ℂ} (hg : Continuous g) {a b : ℤ}
     (hgab : ∀ n, n < a ∨ b ≤ n → ∀ x ∈ valuationShell K n, g x = 0) (s : ℂ) :
@@ -148,7 +161,7 @@ theorem localZetaIntegral_eq_sum_of_forall_valuationShell (ν : Measure Kˣ) [ν
   rw [← coe_normalizedAbsCpowCharacter_apply, coe_normalizedAbsCpowCharacter_apply_eq_zpow,
     mem_valuationShell.1 hx]
 
-/-- A function vanishing on the valuation shells outside `[a, b)` has an entire local zeta
+/-- A function vanishing on the valuation shells outside $`[a, b)` has an entire local zeta
 integral. -/
 theorem differentiable_localZetaIntegral_of_forall_valuationShell (ν : Measure Kˣ)
     [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ) {g : K → ℂ} (hg : Continuous g) {a b : ℤ}
@@ -162,8 +175,8 @@ theorem differentiable_localZetaIntegral_of_forall_valuationShell (ν : Measure 
   · exact cpow_ne_zero_iff.2 (Or.inl hq)
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- `f - f(0) 1_𝒪` vanishes on the valuation shells outside a finite interval, for a locally
-constant compactly supported `f`. -/
+/-- $`f - f(0) 1_{\mathcal{O}}` vanishes on the valuation shells outside a finite interval, for a
+locally constant compactly supported {lean}`f`. -/
 theorem exists_forall_valuationShell_sub_indicator_eq_zero {f : K → ℂ}
     (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :
     ∃ a b : ℤ, ∀ n, n < a ∨ b ≤ n → ∀ x ∈ valuationShell K n,
@@ -183,10 +196,11 @@ theorem exists_forall_valuationShell_sub_indicator_eq_zero {f : K → ℂ}
       hm ((valuation_le_uniformizer_zpow_iff x m).2 (by rw [mem_valuationShell.1 hx]; exact hn))
     rw [hxm.1, indicator_of_mem hxm.2, Pi.one_apply, mul_one, sub_self]
 
-/-- **Continuation of the local zeta integral.** For a locally constant compactly supported `f`
-there is an entire `P` with `z(s, ω; f) = P(s) + f(0) z(s, ω; 1_𝒪)` on the half-plane of
-convergence `re s + r > 0`: `P` is the zeta integral of `f - f(0) 1_𝒪`, which vanishes near `0`,
-so that it is a Laurent polynomial in `q ^ (-s)`. -/
+/-- *Continuation of the local zeta integral.* For a locally constant compactly supported {lean}`f`
+there is an entire $`P` with $`z(s, \omega; f) = P(s) + f(0) z(s, \omega; 1_{\mathcal{O}})` on the
+half-plane of convergence {forward_lean}`re s + r > 0`: $`P` is the zeta integral of
+$`f - f(0) 1_{\mathcal{O}}`, which vanishes near $`0`, so that it is a Laurent polynomial in
+$`q^{-s}`. -/
 theorem exists_differentiable_localZetaIntegral_eq_add (ν : Measure Kˣ) [ν.IsHaarMeasure]
     (ω : Kˣ →ₜ* ℂˣ) {f : K → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :
     ∃ P : ℂ → ℂ, Differentiable ℂ P ∧ ∀ s : ℂ, 0 < s.re + characterExponent K ω →
@@ -209,9 +223,10 @@ theorem exists_differentiable_localZetaIntegral_eq_add (ν : Measure Kˣ) [ν.Is
       (continuous_const.mul (continuous_indicator_integer K)) h1c hs),
     localZetaIntegral_const_mul]
 
-/-- **Ramified local theory: continuation of the zeta integral.** For `ω` nontrivial on
-`𝒪[K]ˣ` and a locally constant compactly supported `f`, `s ↦ z(s, ω; f)` agrees on its
-half-plane of convergence with an entire function: the local `L`-factor is `1`. -/
+/-- *Ramified local theory: continuation of the zeta integral.* For {lean}`ω` nontrivial on
+$`\mathcal{O}[K]^x` and a locally constant compactly supported {lean}`f`,
+$`s \mapsto z(s, \omega; f)` agrees on its half-plane of convergence with an entire function: the
+local $`L`-factor is $`1`. -/
 theorem exists_differentiable_eqOn_localZetaIntegral_of_ramified (ν : Measure Kˣ)
     [ν.IsHaarMeasure] {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) {f : K → ℂ}
     (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :
@@ -221,10 +236,11 @@ theorem exists_differentiable_eqOn_localZetaIntegral_of_ramified (ν : Measure K
   refine ⟨P, hP, fun s hs ↦ ?_⟩
   rw [hfP s hs, localZetaIntegral_indicator_integer_of_ramified ν hω, mul_zero, add_zero]
 
-/-- **Unramified local theory: continuation of `L(s, ω)⁻¹ z(s, ω; f)`.** For `ω` trivial on
-`𝒪[K]ˣ`, a uniformizer `ϖ` and a locally constant compactly supported `f`, the product
-`(1 - ω(ϖ) q ^ (-s)) z(s, ω; f) = L(s, ω)⁻¹ z(s, ω; f)` agrees on the half-plane of convergence
-with an entire function. -/
+/-- *Unramified local theory: continuation of $`L(s, \omega)^{-1} z(s, \omega; f)`.* For {lean}`ω`
+trivial on $`\mathcal{O}[K]^x`, a uniformizer {lean}`ϖ` and a locally constant compactly supported
+{lean}`f`, the product
+$`(1 - \omega(\varpi) q^{-s}) z(s, \omega; f) = L(s, \omega)^{-1} z(s, \omega; f)` agrees on the
+half-plane of convergence with an entire function. -/
 theorem exists_differentiable_eqOn_mul_localZetaIntegral_of_unramified (ν : Measure Kˣ)
     [ν.IsHaarMeasure] {ω : Kˣ →ₜ* ℂˣ} (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) {f : K → ℂ} (hf : IsLocallyConstant f)
@@ -247,8 +263,9 @@ theorem exists_differentiable_eqOn_mul_localZetaIntegral_of_unramified (ν : Mea
 
 variable (μ : Measure K) [μ.IsAddHaarMeasure] {ψ : AddChar K Circle}
 
-/-- **Continuation of the ramified gamma factor.** For `ω` nontrivial on `𝒪[K]ˣ`,
-`s ↦ γ(s, ω, ψ)` agrees on the half-plane `re s + r < 1` with an entire function. -/
+/-- *Continuation of the ramified gamma factor.* For {lean}`ω` nontrivial on $`\mathcal{O}[K]^x`,
+$`s \mapsto \gamma(s, \omega, \psi)` agrees on the half-plane {forward_lean}`re s + r < 1` with an
+entire function. -/
 theorem exists_differentiable_eqOn_gammaFactor_of_ramified
     {ω : Kˣ →ₜ* ℂˣ} (hω : ¬ unitFiltration K 0 ≤ ω.ker) :
     ∃ G : ℂ → ℂ, Differentiable ℂ G ∧
@@ -269,9 +286,10 @@ theorem exists_differentiable_eqOn_gammaFactor_of_ramified
   dsimp only
   rw [gammaFactor_eq ω μ ψ (unitsHaar K), hzP (one_sub_re_add_characterExponent_inv_pos hs)]
 
-/-- **Continuation of the unramified gamma factor.** For `ω` trivial on `𝒪[K]ˣ` and a
-uniformizer `ϖ`, `L(1 - s, ω⁻¹)⁻¹ γ(s, ω, ψ) = (1 - ω(ϖ)⁻¹ q ^ (-(1 - s))) γ(s, ω, ψ)` agrees on
-the half-plane `re s + r < 1` with an entire function. -/
+/-- *Continuation of the unramified gamma factor.* For {lean}`ω` trivial on $`\mathcal{O}[K]^x` and
+a uniformizer {lean}`ϖ`,
+$`L(1 - s, \omega^{-1})^{-1} \gamma(s, \omega, \psi) = (1 - \omega(\varpi)^{-1} q^{-(1 - s)}) \gamma(s, \omega, \psi)`
+agrees on the half-plane {forward_lean}`re s + r < 1` with an entire function. -/
 theorem exists_differentiable_eqOn_mul_gammaFactor_of_unramified
     {ω : Kˣ →ₜ* ℂˣ} (hω : unitFiltration K 0 ≤ ω.ker) {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) :
     ∃ G : ℂ → ℂ, Differentiable ℂ G ∧
@@ -297,9 +315,9 @@ theorem exists_differentiable_eqOn_mul_gammaFactor_of_unramified
 
 /-! ### Meromorphic continuation and the local functional equation -/
 
-/-- **Meromorphic continuation of the local zeta integral.** For a locally constant compactly
-supported `f`, `s ↦ z(s, ω; f)` agrees on its half-plane of convergence `re s + r > 0` with a
-meromorphic function on `ℂ`. -/
+/-- *Meromorphic continuation of the local zeta integral.* For a locally constant compactly
+supported {lean}`f`, $`s \mapsto z(s, \omega; f)` agrees on its half-plane of convergence
+{forward_lean}`re s + r > 0` with a meromorphic function on $`\mathbb{C}`. -/
 theorem exists_meromorphic_eqOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaarMeasure]
     (ω : Kˣ →ₜ* ℂˣ) {f : K → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :
     ∃ Z : ℂ → ℂ, Meromorphic Z ∧
@@ -322,8 +340,8 @@ theorem exists_meromorphic_eqOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaarM
 
 variable (ω : Kˣ →ₜ* ℂˣ)
 
-/-- **Meromorphic continuation of the gamma factor.** `s ↦ γ(s, ω, ψ)` agrees on the half-plane
-`re s + r < 1` with a meromorphic function on `ℂ`. -/
+/-- *Meromorphic continuation of the gamma factor.* $`s \mapsto \gamma(s, \omega, \psi)` agrees on
+the half-plane {forward_lean}`re s + r < 1` with a meromorphic function on $`\mathbb{C}`. -/
 theorem exists_meromorphic_eqOn_gammaFactor :
     ∃ G : ℂ → ℂ, Meromorphic G ∧
       EqOn (gammaFactor ω μ ψ) G {s | s.re + characterExponent K ω < 1} := by
@@ -341,7 +359,7 @@ theorem exists_meromorphic_eqOn_gammaFactor :
       (analyticAt_const.sub analyticAt_id)).div (MeromorphicAt.const _ s)
   · rw [gammaFactor_eq ω μ ψ (unitsHaar K), hzZ (one_sub_re_add_characterExponent_inv_pos hs)]
 
-/-- **The gamma factor does not vanish** on the strip `0 < re s + r < 1`. -/
+/-- *The gamma factor does not vanish* on the strip $`0 < \operatorname{re} s + r < 1`. -/
 theorem gammaFactor_ne_zero (hψ : Continuous ψ) (h1 : ψ ≠ 1) {s : ℂ}
     (hs₀ : 0 < s.re + characterExponent K ω) (hs₁ : s.re + characterExponent K ω < 1) :
     gammaFactor ω μ ψ s ≠ 0 := by
@@ -354,11 +372,12 @@ theorem gammaFactor_ne_zero (hψ : Continuous ψ) (h1 : ψ ≠ 1) {s : ℂ}
   rw [hFf, localZetaIntegral_gammaTestFunction, h, zero_mul, ofReal_eq_zero] at hFE
   exact (measureReal_unitFiltration_pos (unitsHaar K) _).ne' hFE
 
-/-- **Tate's local functional equation for meromorphic continuations.** If `G`, `Z` and `Zhat`
-are meromorphic on `ℂ` and agree with `γ(s, ω, ψ)`, `z(s, ω; f)` and `z(s, ω⁻¹; 𝓕f)` on the
-respective half-planes `re s + r < 1`, `re s + r > 0` and `re s > r`, then
-`Zhat(1 - s) = G(s) Z(s)` as germs on a punctured neighbourhood of every `s₀ ∈ ℂ`, including at
-poles. -/
+/-- *Tate's local functional equation for meromorphic continuations.* If {lean}`G`, {lean}`Z` and
+{lean}`Zhat` are meromorphic on $`\mathbb{C}` and agree with $`\gamma(s, \omega, \psi)`,
+$`z(s, \omega; f)` and $`z(s, \omega^{-1}; \mathcal{F}f)` on the respective half-planes
+{forward_lean}`re s + r < 1`, {forward_lean}`re s + r > 0` and {forward_lean}`re s > r`, then
+$`\operatorname{Zhat}(1 - s) = G(s) Z(s)` as germs on a punctured neighbourhood of every
+$`s_0 \in \mathbb{C}`, including at poles. -/
 theorem eventuallyEq_mul_of_eqOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaarMeasure]
     {f : K → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) {G Z Zhat : ℂ → ℂ}
     (hG : Meromorphic G) (hZ : Meromorphic Z) (hZhat : Meromorphic Zhat)
@@ -393,15 +412,17 @@ theorem eventuallyEq_mul_of_eqOn_localZetaIntegral (ν : Measure Kˣ) [ν.IsHaar
   filter_upwards [meromorphicOrderAt_eq_top_iff.1 hD₀] with s hs
   exact sub_eq_zero.1 hs
 
-/-- **Tate's local functional equation, meromorphic form.** Let `a : K → ℝ` be the modulus of `K`,
-specified by `μ(x U) = a(x) μ(U)` for every `x` and every measurable `U`, and let `ω` have exponent
-`r`, `‖ω(x)‖ = a(x) ^ r`. There is a meromorphic `γ` on `ℂ`, holomorphic and nonzero somewhere,
-such that for every locally constant compactly supported `f` the zeta integrals
-`z(s, ω; f)` (absolutely convergent for `re s + r > 0`) and `z(s, ω⁻¹; 𝓕f)` (absolutely convergent
-for `re s > r`) continue to meromorphic functions `Z` and `Zhat` on `ℂ` with
-`Zhat(1 - s) = γ(s) Z(s)` as germs at every point of `ℂ`, including at poles. Here
-`𝓕f(y) = ∫ ψ(x y) f(x) dμ(x)`, and the proof takes `γ` to be the continuation of the gamma
-factor `TauCeti.TateZeta.gammaFactor` (see `exists_meromorphic_eqOn_gammaFactor`). -/
+/-- *Tate's local functional equation, meromorphic form.* Let $`a : K \to \mathbb{R}` be the modulus
+of {lean}`K`, specified by $`\mu(x U) = a(x) \mu(U)` for every $`x` and every measurable $`U`, and
+let {lean}`ω` have exponent {lean}`r`, $`\|\omega(x)\| = a(x)^r`. There is a meromorphic $`\gamma`
+on $`\mathbb{C}`, holomorphic and nonzero somewhere, such that for every locally constant compactly
+supported $`f` the zeta integrals $`z(s, \omega; f)` (absolutely convergent for
+{forward_lean}`re s + r > 0`) and $`z(s, \omega^{-1}; \mathcal{F}f)` (absolutely convergent for
+{forward_lean}`re s > r`) continue to meromorphic functions $`Z` and $`\operatorname{Zhat}` on
+$`\mathbb{C}` with $`\operatorname{Zhat}(1 - s) = \gamma(s) Z(s)` as germs at every point of
+$`\mathbb{C}`, including at poles. Here $`\mathcal{F}f(y) = \int \psi(x y) f(x) \, d\mu(x)`, and the
+proof takes $`\gamma` to be the continuation of the gamma factor
+{name}`TauCeti.TateZeta.gammaFactor` (see {name}`exists_meromorphic_eqOn_gammaFactor`). -/
 theorem exists_meromorphic_localZetaIntegral_functional_equation (ν : Measure Kˣ)
     [ν.IsHaarMeasure] (hψ : Continuous ψ) (h1 : ψ ≠ 1) {a : K → ℝ}
     (ha : ∀ (x : K) (U : Set K), MeasurableSet U → μ ((x * ·) '' U) = ENNReal.ofReal (a x) * μ U)

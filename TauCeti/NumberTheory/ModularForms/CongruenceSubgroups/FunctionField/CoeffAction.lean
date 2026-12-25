@@ -10,60 +10,73 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionFiel
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Automorphisms of `ℂ` acting on the Fourier coefficients of modular functions of level `N`
+# Automorphisms of $`\mathbb{C}` acting on the Fourier coefficients of modular functions of level
+$`N`
 
-Let `ℂ(X(N))` be the field of meromorphic functions on the compactified modular curve `X(N)`, and
-expand its elements at the cusp `∞` in `q = exp (2πiτ / N)`. For a ring automorphism `σ` of `ℂ`
-and `F ∈ ℂ(X(N))`, applying `σ` to every Fourier coefficient of `F` gives the expansion of a
-function `F^σ ∈ ℂ(X(N))` (`TauCeti.exists_laurentQExpansion_eq_mapRingHom`), unique by the
-`q`-expansion principle. The automorphism `σ` need not be continuous, so `F^σ` is not obtained
-from the values of `F`. Its existence comes from the generators of the function field: the
-functions with a conjugate expansion form a subfield, which contains the constants, the modular
-invariant `j`, whose coefficients are rational, and every Fricke function `f_a`, whose conjugate
-is the Fricke function `f_{(a₀, d a₁)}` when `σ (ζ_N) = ζ_N ^ d`
-(`TauCeti.map_laurentQExpansion_frickeMeromorphicFunction`). These generate `ℂ(X(N))` over `ℂ`
-(`TauCeti.adjoin_insert_image_frickeMeromorphicFunction_eq_top`).
+Let $`\mathbb{C}(X(N))` be the field of meromorphic functions on the compactified modular curve
+$`X(N)`, and expand its elements at the cusp $`\infty` in $`q = \exp(2\pi i \tau / N)`. For a ring
+automorphism $`\sigma` of $`\mathbb{C}` and $`F \in \mathbb{C}(X(N))`, applying $`\sigma` to every
+Fourier coefficient of $`F` gives the expansion of a function $`F^{\sigma} \in \mathbb{C}(X(N))`
+({forward}`TauCeti.exists_laurentQExpansion_eq_mapRingHom`), unique by the $`q`-expansion principle.
+The automorphism $`\sigma` need not be continuous, so $`F^{\sigma}` is not obtained from the values
+of $`F`. Its existence comes from the generators of the function field: the functions with a
+conjugate expansion form a subfield, which contains the constants, the modular invariant $`j`, whose
+coefficients are rational, and every Fricke function $`f_a`, whose conjugate is the Fricke function
+$`f_{(a_0, d a_1)}` when $`\sigma (\zeta_N) = \zeta_N^d`
+({name}`TauCeti.map_laurentQExpansion_frickeMeromorphicFunction`). These generate
+$`\mathbb{C}(X(N))` over $`\mathbb{C}`
+({name}`TauCeti.adjoin_insert_image_frickeMeromorphicFunction_eq_top`).
 
-So the automorphism group of `ℂ` acts on `ℂ(X(N))` by ring automorphisms
-(`TauCeti.modularFunctionCoeffAction`), semilinearly: `(c F)^σ = σ(c) F^σ`. For a modular form
-`f` of level `N` and weight `k ≥ 0`, the quotient `f ^ 12 / Δ ^ k` has weight zero and is an
-element of `ℂ(X(N))`, so this action is the starting point for constructing Galois conjugates of
-modular forms of level `N` through their Fourier coefficients, following Shimura (see the
-reference below). Neither the conjugation of modular forms nor any rationality statement for
-their Fourier coefficients is proved in this file.
+So the automorphism group of $`\mathbb{C}` acts on $`\mathbb{C}(X(N))` by ring automorphisms
+({forward}`TauCeti.modularFunctionCoeffAction`), semilinearly:
+$`(c F)^{\sigma} = \sigma(c) F^{\sigma}`. For a modular form $`f` of level $`N` and weight
+$`k \ge 0`, the quotient $`f^{12} / \Delta^k` has weight zero and is an element of
+$`\mathbb{C}(X(N))`, so this action is the starting point for constructing Galois conjugates of
+modular forms of level $`N` through their Fourier coefficients, following Shimura (see the reference
+below). Neither the conjugation of modular forms nor any rationality statement for their Fourier
+coefficients is proved in this file.
 
 The action interacts with the rest of the structure as follows.
 
-* **Descent.** A function has its Fourier coefficients in a subfield `K` of `ℂ` exactly when it is
-  fixed by every automorphism of `ℂ` over `K`
-  (`TauCeti.mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq`), because the fixed field
-  of all automorphisms of `ℂ` over `K` is `K`. For `K = ℚ(ζ_N)` this exhibits `F_N` as a fixed
-  field.
-* **Fractional linear maps.** The action of `SL(2, ℤ/Nℤ)` is twisted by the diagonal matrix
-  `diag(1, d)`, where `σ (ζ_N) = ζ_N ^ d`: if `g diag(1, d) = diag(1, d) g'`, then
-  `(F ∘ g)^σ = F^σ ∘ g'` (`TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`).
-  The expansion of a function at the cusp `g • ∞` is the expansion of its composite with `g` at
-  `∞`, so this relates the expansions of `F^σ` at the other cusps to those of `F`.
+* *Descent.* A function has its Fourier coefficients in a subfield $`K` of $`\mathbb{C}` exactly
+  when it is fixed by every automorphism of $`\mathbb{C}` over $`K`
+  ({forward}`TauCeti.mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq`), because the fixed
+  field of all automorphisms of $`\mathbb{C}` over $`K` is $`K`. For $`K = \mathbb{Q}(\zeta_N)` this
+  exhibits $`F_N` as a fixed field.
+* *Fractional linear maps.* The action of $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` is twisted
+  by the diagonal matrix $`\operatorname{diag}(1, d)`, where $`\sigma (\zeta_N) = \zeta_N^d`: if
+  $`g \operatorname{diag}(1, d) = \operatorname{diag}(1, d) g'`, then
+  $`(F \circ g)^{\sigma} = F^{\sigma} \circ g'`
+  ({forward}`TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`). The expansion of a
+  function at the cusp $`g \cdot \infty` is the expansion of its composite with $`g` at $`\infty`,
+  so this relates the expansions of $`F^{\sigma}` at the other cusps to those of $`F`.
 
 ## Main declarations
 
-* `TauCeti.exists_laurentQExpansion_eq_mapRingHom`: the conjugate expansion of a function on
-  `X(N)` by a ring endomorphism of `ℂ` is again an expansion.
-* `TauCeti.modularFunctionCoeffAction`: the action of the automorphisms of `ℂ` on `ℂ(X(N))`,
-  characterized by `TauCeti.laurentQExpansion_modularFunctionCoeffAction`.
-* `TauCeti.modularFunctionCoeffAction_algebraMap`, `TauCeti.modularFunctionCoeffAction_smul`:
-  semilinearity.
-* `TauCeti.modularFunctionCoeffAction_frickeMeromorphicFunction`: the action on Fricke functions.
-* `TauCeti.mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq`: descent of coefficients.
-* `TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`,
-  `TauCeti.modularFunctionCoeffAction_unop_modularFunctionAction`: the twisted commutation
-  with the actions of `SL(2, ℤ/Nℤ)` and of `SL(2, ℤ)`.
+* {forward}`TauCeti.exists_laurentQExpansion_eq_mapRingHom`: the conjugate expansion of a function
+  on $`X(N)` by a ring endomorphism of $`\mathbb{C}` is again an expansion.
+* {forward}`TauCeti.modularFunctionCoeffAction`: the action of the automorphisms of $`\mathbb{C}` on
+  $`\mathbb{C}(X(N))`, characterized by
+  {forward}`TauCeti.laurentQExpansion_modularFunctionCoeffAction`.
+* {forward}`TauCeti.modularFunctionCoeffAction_algebraMap`,
+  {forward}`TauCeti.modularFunctionCoeffAction_smul`: semilinearity.
+* {forward}`TauCeti.modularFunctionCoeffAction_frickeMeromorphicFunction`: the action on Fricke
+  functions.
+* {forward}`TauCeti.mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq`: descent of
+  coefficients.
+* {forward}`TauCeti.modularFunctionCoeffAction_unop_modularFunctionActionZMod`,
+  {forward}`TauCeti.modularFunctionCoeffAction_unop_modularFunctionAction`: the twisted commutation
+  with the actions of $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` and of
+  $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§6.1–6.2.
 -/
 
@@ -76,8 +89,8 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- The meromorphic functions on `X(N)` whose expansion at `∞`, with `σ` applied to its
-coefficients, is again the expansion of a meromorphic function on `X(N)`. -/
+/-- The meromorphic functions on $`X(N)` whose expansion at $`\infty`, with {lean}`σ` applied to its
+coefficients, is again the expansion of a meromorphic function on $`X(N)`. -/
 private def coeffConjSubfield (σ : ℂ →+* ℂ) :
     Subfield (MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :=
   (laurentQExpansion (cuspDatumInftyGamma N) :
@@ -93,9 +106,10 @@ private theorem mem_coeffConjSubfield {σ : ℂ →+* ℂ}
         HahnSeries.mapRingHom σ (laurentQExpansion (cuspDatumInftyGamma N) F) := by
   simp [coeffConjSubfield]
 
-/-- **Conjugate expansions are expansions.** For every ring endomorphism `σ` of `ℂ` and every
-meromorphic function `F` on `X(N)`, applying `σ` to the coefficients of the Laurent expansion of
-`F` at `∞` gives the Laurent expansion of a meromorphic function on `X(N)`. -/
+/-- *Conjugate expansions are expansions.* For every ring endomorphism {lean}`σ` of $`\mathbb{C}`
+and every meromorphic function {lean}`F` on $`X(N)`, applying {lean}`σ` to the coefficients of the
+Laurent expansion of {lean}`F` at $`\infty` gives the Laurent expansion of a meromorphic function on
+$`X(N)`. -/
 theorem exists_laurentQExpansion_eq_mapRingHom (σ : ℂ →+* ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
     ∃ G, laurentQExpansion (cuspDatumInftyGamma N) G =
@@ -112,7 +126,8 @@ theorem exists_laurentQExpansion_eq_mapRingHom (σ : ℂ →+* ℂ)
   · exact mem_coeffConjSubfield.mpr
       ⟨_, (map_laurentQExpansion_frickeMeromorphicFunction hd a).symm⟩
 
-/-- The function on `X(N)` whose expansion at `∞` is the `σ`-conjugate of that of `F`. -/
+/-- The function on $`X(N)` whose expansion at $`\infty` is the {lean}`σ`-conjugate of that of
+{lean}`F`. -/
 private def coeffConj (σ : ℂ →+* ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
     MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient :=
@@ -124,7 +139,7 @@ private theorem laurentQExpansion_coeffConj (σ : ℂ →+* ℂ)
       HahnSeries.mapRingHom σ (laurentQExpansion (cuspDatumInftyGamma N) F) :=
   (exists_laurentQExpansion_eq_mapRingHom σ F).choose_spec
 
-/-- Conjugating by `τ` and then by `σ` is conjugating by `σ ∘ τ`. -/
+/-- Conjugating by {lean}`τ` and then by {lean}`σ` is conjugating by $`\sigma \circ \tau`. -/
 private theorem coeffConj_coeffConj (σ τ : ℂ →+* ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
     coeffConj σ (coeffConj τ F) = coeffConj (σ.comp τ) F :=
@@ -139,11 +154,12 @@ private theorem coeffConj_id
     rw [laurentQExpansion_coeffConj, HahnSeries.mapRingHom_id, RingHom.id_apply]
 
 variable (N) in
-/-- **The automorphisms of `ℂ` act on the modular functions of level `N` through their Fourier
-coefficients.** The automorphism `σ` of `ℂ` sends a meromorphic function `F` on `X(N)` to the
-function `F^σ` whose Laurent expansion at `∞`, in `q = exp (2πiτ / N)`, is obtained by applying `σ`
-to every coefficient of that of `F` (`TauCeti.laurentQExpansion_modularFunctionCoeffAction`). This
-is a left action by ring automorphisms; it is semilinear over `σ`, not `ℂ`-linear. -/
+/-- *The automorphisms of $`\mathbb{C}` act on the modular functions of level {lean}`N` through
+their Fourier coefficients.* The automorphism $`\sigma` of $`\mathbb{C}` sends a meromorphic
+function $`F` on $`X(N)` to the function $`F^{\sigma}` whose Laurent expansion at $`\infty`, in
+$`q = \exp(2\pi i \tau / N)`, is obtained by applying $`\sigma` to every coefficient of that of $`F`
+({forward}`TauCeti.laurentQExpansion_modularFunctionCoeffAction`). This is a left action by ring
+automorphisms; it is semilinear over $`\sigma`, not $`\mathbb{C}`-linear. -/
 def modularFunctionCoeffAction :
     (ℂ ≃+* ℂ) →* (MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient ≃+*
       MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) where
@@ -168,7 +184,8 @@ private theorem modularFunctionCoeffAction_apply (σ : ℂ ≃+* ℂ)
     modularFunctionCoeffAction N σ F = coeffConj σ F :=
   rfl
 
-/-- **The Fourier coefficients of `F^σ`** are the `σ`-conjugates of those of `F`. -/
+/-- *The Fourier coefficients of $`F^{\sigma}`* are the {lean}`σ`-conjugates of those of {lean}`F`.
+-/
 @[simp]
 theorem laurentQExpansion_modularFunctionCoeffAction (σ : ℂ ≃+* ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
@@ -176,8 +193,8 @@ theorem laurentQExpansion_modularFunctionCoeffAction (σ : ℂ ≃+* ℂ)
       HahnSeries.mapRingHom (σ : ℂ →+* ℂ) (laurentQExpansion (cuspDatumInftyGamma N) F) := by
   rw [modularFunctionCoeffAction_apply, laurentQExpansion_coeffConj]
 
-/-- `F^σ` is the unique meromorphic function on `X(N)` whose expansion at `∞` is the
-`σ`-conjugate of that of `F`. -/
+/-- $`F^{\sigma}` is the unique meromorphic function on $`X(N)` whose expansion at $`\infty` is the
+{lean}`σ`-conjugate of that of {lean}`F`. -/
 theorem modularFunctionCoeffAction_apply_eq_iff {σ : ℂ ≃+* ℂ}
     {F G : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :
     modularFunctionCoeffAction N σ F = G ↔ laurentQExpansion (cuspDatumInftyGamma N) G =
@@ -185,7 +202,7 @@ theorem modularFunctionCoeffAction_apply_eq_iff {σ : ℂ ≃+* ℂ}
   rw [← laurentQExpansion_modularFunctionCoeffAction, (laurentQExpansion_injective _).eq_iff,
     eq_comm]
 
-/-- Conjugating the coefficients by `σ⁻¹` undoes conjugating them by `σ`. -/
+/-- Conjugating the coefficients by $`\sigma^{-1}` undoes conjugating them by {lean}`σ`. -/
 @[simp]
 theorem modularFunctionCoeffAction_symm_apply_apply (σ : ℂ ≃+* ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
@@ -202,14 +219,14 @@ theorem modularFunctionCoeffAction_algebraMap (σ : ℂ ≃+* ℂ) (c : ℂ) :
   rw [modularFunctionCoeffAction_apply_eq_iff]
   simp [LaurentSeries.algebraMap_apply, HahnSeries.C_apply, HahnSeries.mapRingHom_single]
 
-/-- **Semilinearity**: `(c F)^σ = σ(c) F^σ`. -/
+/-- *Semilinearity*: $`(c F)^{\sigma} = \sigma(c) F^{\sigma}`. -/
 theorem modularFunctionCoeffAction_smul (σ : ℂ ≃+* ℂ) (c : ℂ)
     (F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient) :
     modularFunctionCoeffAction N σ (c • F) = σ c • modularFunctionCoeffAction N σ F := by
   rw [Algebra.smul_def, map_mul, modularFunctionCoeffAction_algebraMap, ← Algebra.smul_def]
 
-/-- An automorphism of `ℂ` fixing a subfield `K` pointwise fixes every function whose Fourier
-coefficients lie in `K`. -/
+/-- An automorphism of $`\mathbb{C}` fixing a subfield {lean}`K` pointwise fixes every function
+whose Fourier coefficients lie in {lean}`K`. -/
 theorem modularFunctionCoeffAction_eq_self_of_mem_coeffSubfield {K : Subfield ℂ} {σ : ℂ ≃+* ℂ}
     (hσ : ∀ x ∈ K, σ x = x)
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient}
@@ -218,8 +235,8 @@ theorem modularFunctionCoeffAction_eq_self_of_mem_coeffSubfield {K : Subfield �
   modularFunctionCoeffAction_apply_eq_iff.mpr
     (mapRingHom_laurentQExpansion_eq_of_mem_coeffSubfield _ hσ hF).symm
 
-/-- The modular invariant `j`, which has rational Fourier coefficients, is fixed by every
-automorphism of `ℂ`. -/
+/-- The modular invariant $`j`, which has rational Fourier coefficients, is fixed by every
+automorphism of $`\mathbb{C}`. -/
 @[simp]
 theorem modularFunctionCoeffAction_compactifiedQuotientComap_jMeromorphicFunction
     (σ : ℂ ≃+* ℂ) :
@@ -232,8 +249,8 @@ theorem modularFunctionCoeffAction_compactifiedQuotientComap_jMeromorphicFunctio
     (mem_coeffIntermediateField.mp
       (compactifiedQuotientComap_jMeromorphicFunction_mem_coeffIntermediateField N _))
 
-/-- **Conjugating a Fricke function.** If `σ (ζ_N) = ζ_N ^ d`, then `σ` sends the Fricke function
-`f_a` to `f_{(a₀, d a₁)}`. -/
+/-- *Conjugating a Fricke function.* If $`\sigma (\zeta_N) = \zeta_N^d`, then {lean}`σ` sends the
+Fricke function $`f_a` to $`f_{(a_0, d a_1)}`. -/
 theorem modularFunctionCoeffAction_frickeMeromorphicFunction {σ : ℂ ≃+* ℂ} {d : (ZMod N)ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N))
     (a : Fin 2 → ZMod N) :
@@ -242,9 +259,9 @@ theorem modularFunctionCoeffAction_frickeMeromorphicFunction {σ : ℂ ≃+* ℂ
   modularFunctionCoeffAction_apply_eq_iff.mpr
     (map_laurentQExpansion_frickeMeromorphicFunction (σ := (σ : ℂ →+* ℂ)) hσ a).symm
 
-/-- **Descent of Fourier coefficients.** A meromorphic function on `X(N)` has its Fourier
-coefficients at `∞` in a subfield `K` of `ℂ` if and only if it is fixed by every automorphism of
-`ℂ` over `K`. -/
+/-- *Descent of Fourier coefficients.* A meromorphic function on $`X(N)` has its Fourier
+coefficients at $`\infty` in a subfield {lean}`K` of $`\mathbb{C}` if and only if it is fixed by
+every automorphism of $`\mathbb{C}` over {lean}`K`. -/
 theorem mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq {K : Subfield ℂ}
     {F : MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient} :
     F ∈ coeffSubfield (cuspDatumInftyGamma N) K ↔
@@ -258,9 +275,11 @@ theorem mem_coeffSubfield_iff_forall_modularFunctionCoeffAction_eq {K : Subfield
   rw [← hc]
   exact c.property
 
-/-- **Twisted commutation with fractional linear maps.** Let `σ (ζ_N) = ζ_N ^ d`. If
-`g, g' ∈ SL(2, ℤ/Nℤ)` satisfy `g diag(1, d) = diag(1, d) g'`, then `(F ∘ g)^σ = F^σ ∘ g'` for
-every meromorphic function `F` on `X(N)`. -/
+/-- *Twisted commutation with fractional linear maps.* Let $`\sigma (\zeta_N) = \zeta_N^d`. If
+$`g, g' \in \operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` satisfy
+$`g \operatorname{diag}(1, d) = \operatorname{diag}(1, d) g'`, then
+$`(F \circ g)^{\sigma} = F^{\sigma} \circ g'` for every meromorphic function {lean}`F` on $`X(N)`.
+-/
 theorem modularFunctionCoeffAction_unop_modularFunctionActionZMod {σ : ℂ ≃+* ℂ} {d : (ZMod N)ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N))
     {g g' : SL(2, ZMod N)}
@@ -288,9 +307,11 @@ theorem modularFunctionCoeffAction_unop_modularFunctionActionZMod {σ : ℂ ≃+
         Matrix.vecMul_vecMul, Matrix.vecMul_vecMul, hg]
   exact (h.symm ▸ Subfield.mem_top F : F ∈ φ.eqLocusField ψ)
 
-/-- **Twisted commutation with `SL(2, ℤ)`.** Let `σ (ζ_N) = ζ_N ^ d`. If `γ, γ' ∈ SL(2, ℤ)`
-satisfy `γ' diag(1, d) = diag(1, d) γ` modulo `N`, then `(F ∘ γ')^σ = F^σ ∘ γ` for every
-meromorphic function `F` on `X(N)`. -/
+/-- *Twisted commutation with $`\operatorname{SL}(2, \mathbb{Z})`.* Let
+$`\sigma (\zeta_N) = \zeta_N^d`. If $`\gamma, \gamma' \in \operatorname{SL}(2, \mathbb{Z})` satisfy
+$`\gamma' \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma` modulo {lean}`N`, then
+$`(F \circ \gamma')^{\sigma} = F^{\sigma} \circ \gamma` for every meromorphic function {lean}`F` on
+$`X(N)`. -/
 theorem modularFunctionCoeffAction_unop_modularFunctionAction {σ : ℂ ≃+* ℂ} {d : (ZMod N)ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod N)) = ZMod.stdAddChar (d : ZMod N)) {γ γ' : SL(2, ℤ)}
     (hγ : ((γ' : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)) *

@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.LocalField.Padic
 public import TauCeti.NumberTheory.LocalField.Squares
 
-/-!
-# The sharp square depth in `ℚ₂`
+set_option doc.verso true
 
-The principal units `1 + 8ℤ₂` are squares, while `5 ∈ 1 + 4ℤ₂` is not a square.
-Together with `Padic.not_isSquare_five`, the explicit membership witnesses sharpness of the
-generic square-depth theorem at depth two. At depth three, the generic
-`TauCeti.unitFiltration_le_square` applies directly to `ℚ₂`.
+/-!
+# The sharp square depth in $`\mathbb{Q}_2`
+
+The principal units $`1 + 8\mathbb{Z}_2` are squares, while $`5 \in 1 + 4\mathbb{Z}_2` is not a
+square. Together with {name}`Padic.not_isSquare_five`, the explicit membership witnesses sharpness
+of the generic square-depth theorem at depth two. At depth three, the generic
+{name}`TauCeti.unitFiltration_le_square` applies directly to $`\mathbb{Q}_2`.
 -/
 
 public section
@@ -25,7 +27,7 @@ namespace Padic
 
 open TauCeti
 
-/-- The unit `5` belongs to `1 + 4ℤ₂`. -/
+/-- The unit $`5` belongs to $`1 + 4\mathbb{Z}_2`. -/
 theorem mk0_five_mem_unitFiltration_two :
     Units.mk0 (5 : ℚ_[2]) (by norm_num) ∈ unitFiltration ℚ_[2] 2 := by
   rw [mem_unitFiltration_iff_valuation_sub_one_le (by decide : 2 ≠ 0)

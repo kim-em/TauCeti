@@ -7,20 +7,25 @@ module
 
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Defect.Basic
 public import TauCeti.NumberTheory.HilbertSymbol.NormSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm valuation and uniformizer-norm scaling
 
-An optimal square approximation to a nonsquare `a` gives a norm from `K(√a)` whose normalized
-valuation is the defect exponent: if `a - ξ² = x`, then `ξ² - a = -x` is the norm of `ξ + √a`
-(`TauCeti.exists_mem_quadraticNormSubgroup_toAdd_normalizedValuation_eq_defectExponent`). Moreover,
-given any norm `w ∈ quadraticNormSubgroup a` of normalized valuation `1`, scaling by `w ^ (-v_K(b))`
-expresses every element of `quadraticNormSubgroup a` as `w ^ n * c` with `c` a norm of valuation one
-(`TauCeti.mem_quadraticNormSubgroup_iff_exists_zpow_mul_unit`).
+An optimal square approximation to a nonsquare $`a` gives a norm from $`K(\sqrt{a})` whose
+normalized valuation is the defect exponent: if $`a - \xi^2 = x`, then $`\xi^2 - a = -x` is the norm
+of $`\xi + \sqrt{a}`
+({forward}`TauCeti.exists_mem_quadraticNormSubgroup_toAdd_normalizedValuation_eq_defectExponent`).
+Moreover, given any norm $`w \in \operatorname{quadraticNormSubgroup}(a)` of normalized valuation
+$`1`, scaling by $`w^{-v_K(b)}` expresses every element of
+$`\operatorname{quadraticNormSubgroup}(a)` as $`w^n \cdot c` with $`c` a norm of valuation one
+({forward}`TauCeti.mem_quadraticNormSubgroup_iff_exists_zpow_mul_unit`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -32,8 +37,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- If the quadratic defect of `a` has finite exponent `d`, then some norm from `K(√a)` has
-normalized valuation exactly `d`. -/
+/-- If the quadratic defect of {lean}`a` has finite exponent {lean}`d`, then some norm from
+$`K(\sqrt{a})` has normalized valuation exactly {lean}`d`. -/
 theorem exists_mem_quadraticNormSubgroup_toAdd_normalizedValuation_eq_defectExponent
     {a : Kˣ} {d : ℤ}
     (hd : defectExponent a = d) :
@@ -48,8 +53,8 @@ theorem exists_mem_quadraticNormSubgroup_toAdd_normalizedValuation_eq_defectExpo
   · rw [hd] at hxd
     simpa only [normalizedValuation_neg] using (WithTop.coe_inj.mp hxd)
 
-/-- Given a norm `w ∈ quadraticNormSubgroup a` of normalized valuation `1`, every element of
-`quadraticNormSubgroup a` is an integer power of `w` times a norm of valuation one. -/
+/-- Given a norm {lean}`w ∈ quadraticNormSubgroup a` of normalized valuation $`1`, every element of
+{lean}`quadraticNormSubgroup a` is an integer power of {lean}`w` times a norm of valuation one. -/
 theorem mem_quadraticNormSubgroup_iff_exists_zpow_mul_unit {a : K} {w : Kˣ}
     (hw : w ∈ quadraticNormSubgroup a) (hwv : (normalizedValuation K w).toAdd = 1) (b : Kˣ) :
     b ∈ quadraticNormSubgroup a ↔

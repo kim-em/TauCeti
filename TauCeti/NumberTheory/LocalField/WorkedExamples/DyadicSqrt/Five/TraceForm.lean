@@ -7,28 +7,35 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.QuadraticExtension
 public import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Five.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A table of twisted trace forms over `ℚ₂(√5)`
+# A table of twisted trace forms over $`\mathbb{Q}_2(\sqrt{5})`
 
-The coefficients `1`, `2 + √5`, `3 + 2√5`, and `16 + 7√5`, and their negatives, give the
-following diagonalizations of the forms `y ↦ Tr(a y²)` over `ℚ₂`:
+The coefficients $`1`, $`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`, and $`16 + 7\sqrt{5}`, and their
+negatives, give the following diagonalizations of the forms $`y \mapsto \operatorname{Tr}(a y^2)`
+over $`\mathbb{Q}_2`:
 
-| `a` | `Tr_*⟨a⟩` |
+```table
+| $`a` | $`\operatorname{Tr}_*\langle a\rangle` |
 | --- | --- |
-| `1` | `⟨2, 10⟩` |
-| `2 + √5` | `⟨4, −20⟩` |
-| `3 + 2√5` | `⟨6, −30/11⟩` |
-| `16 + 7√5` | `⟨32, 160/11⟩` |
+| $`1` | $`\langle2, 10\rangle` |
+| $`2 + \sqrt{5}` | $`\langle4, -20\rangle` |
+| $`3 + 2\sqrt{5}` | $`\langle6, -30/11\rangle` |
+| $`16 + 7\sqrt{5}` | $`\langle32, 160/11\rangle` |
+```
 
-Negating `a` negates both diagonal entries. The last positive coefficient is
-`(2 + √5)(3 + 2√5)`, so these are precisely the products of subsets of those two
-coefficients, with an optional factor `−1`. This table supplies explicit presentations for
+Negating $`a` negates both diagonal entries. The last positive coefficient is
+$`(2 + \sqrt{5})(3 + 2\sqrt{5})`, so these are precisely the products of subsets of those two
+coefficients, with an optional factor $`-1`. This table supplies explicit presentations for
 computing the discriminants and Stiefel–Whitney classes of their trace transfers.
 
-The diagonalization uses Kahn's orthogonal basis `(1, √5/a)`, through
-`TauCeti.equivalent_traceTransfer_smul_sq_weightedSumSquares_of_sq`. Its entries are
-`Tr a` and `5 · Tr a / N a`; every coefficient in the table has nonzero trace.
+The diagonalization uses Kahn's orthogonal basis $`(1, \sqrt{5}/a)`, through
+{name}`TauCeti.equivalent_traceTransfer_smul_sq_weightedSumSquares_of_sq`. Its entries are
+$`\operatorname{Tr} a` and $`5 \cdot \operatorname{Tr} a / N a`; every coefficient in the table has
+nonzero trace.
 
 ## References
 
@@ -44,8 +51,8 @@ namespace TauCeti.DyadicSqrtFive
 
 open _root_.QuadraticMap
 
-/-- The diagonal entries of the trace transfers of `1`, `2 + √5`, `3 + 2√5`, and
-`16 + 7√5`, in that order. If `negative = true`, both entries are negated. -/
+/-- The diagonal entries of the trace transfers of $`1`, $`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`, and
+$`16 + 7\sqrt{5}`, in that order. If {lean}`negative = true`, both entries are negated. -/
 def traceTransferDiagonal (i : Fin 4) (negative : Bool) : Fin 2 → ℚ_[2]ˣ :=
   let w : Fin 4 → Fin 2 → ℚ_[2]ˣ :=
     ![![Units.mk0 2 (by norm_num), Units.mk0 10 (by norm_num)],
@@ -54,7 +61,8 @@ def traceTransferDiagonal (i : Fin 4) (negative : Bool) : Fin 2 → ℚ_[2]ˣ :=
       ![Units.mk0 32 (by norm_num), Units.mk0 (160 / 11) (by norm_num)]]
   if negative then -(w i) else w i
 
-/-- Evaluation of the diagonal table in `ℚ₂`, with an optional simultaneous sign change. -/
+/-- Evaluation of the diagonal table in $`\mathbb{Q}_2`, with an optional simultaneous sign change.
+-/
 @[simp]
 theorem coe_traceTransferDiagonal (i : Fin 4) (negative : Bool) (j : Fin 2) :
     (traceTransferDiagonal i negative j : ℚ_[2]) =
@@ -62,9 +70,10 @@ theorem coe_traceTransferDiagonal (i : Fin 4) (negative : Bool) (j : Fin 2) :
       else ![![2, 10], ![4, -20], ![6, -30 / 11], ![32, 160 / 11]] i j := by
   fin_cases i <;> cases negative <;> fin_cases j <;> simp [traceTransferDiagonal]
 
-/-- The eight coefficients obtained from `1`, `2 + √5`, `3 + 2√5`, and `16 + 7√5`,
-with either sign, have the trace-transfer diagonalizations in `traceTransferDiagonal`.
-The statement applies to the transferred forms themselves, without a chosen presentation. -/
+/-- The eight coefficients obtained from $`1`, $`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`, and
+$`16 + 7\sqrt{5}`, with either sign, have the trace-transfer diagonalizations in
+{name}`traceTransferDiagonal`. The statement applies to the transferred forms themselves, without a
+chosen presentation. -/
 theorem equivalent_traceTransfer_table (a : DyadicSqrtFive) (i : Fin 4) (negative : Bool)
     (ha : a = if negative then -(![1, 2 + sqrtFive, 3 + 2 * sqrtFive,
       16 + 7 * sqrtFive] i) else ![1, 2 + sqrtFive, 3 + 2 * sqrtFive,

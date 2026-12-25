@@ -8,73 +8,99 @@ module
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Wohlfahrt
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.GeometricLevel
 import TauCeti.NumberTheory.ModularForms.WithCenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The congruence closure of a subgroup of `SL₂(ℤ)`
+# The congruence closure of a subgroup of $`\operatorname{SL}_2(\mathbb{Z})`
 
-The **congruence closure** `congruenceClosure Γ` of `Γ ≤ SL(2, ℤ)` is the intersection of all
-congruence subgroups of `SL(2, ℤ)` containing `Γ`. It is a `ClosureOperator` on
-`Subgroup SL(2, ℤ)` commuting with conjugation and with adjoining `-I` (`Subgroup.withCenter`).
+The *congruence closure*
+{forward_lean (ns := CongruenceSubgroup.IsCongruenceSubgroup)}`congruenceClosure Γ` of
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is the intersection of all congruence subgroups of
+$`\operatorname{SL}(2, \mathbb{Z})` containing $`\Gamma`. It is a {name}`ClosureOperator` on
+$`\operatorname{Subgroup}(\operatorname{SL}(2, \mathbb{Z}))` commuting with conjugation and with
+adjoining $`-I` ({name}`Subgroup.withCenter`).
 
-When `Γ` has nonzero strict level — in particular, whenever `Γ` has finite index — the strict form
-of Wohlfahrt's theorem identifies this intersection in finite terms: every congruence subgroup
-containing `Γ` has strict level dividing `Γ.strictLevel` and therefore contains
-`Γ(Γ.strictLevel)`, while `Γ ⊔ Γ(Γ.strictLevel)` is itself a congruence subgroup containing `Γ`.
-Thus `congruenceClosure Γ = Γ ⊔ Γ(Γ.strictLevel)` (`Subgroup.congruenceClosure_eq_sup_Gamma`),
-it is the preimage in `SL(2, ℤ)` of the image of `Γ` in `SL(2, ZMod N)` at `N = Γ.strictLevel`
-and at every nonzero multiple of `Γ.strictLevel`
-(`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod`,
-`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod_of_dvd`), and `Γ` is a congruence subgroup
-if and only if `congruenceClosure Γ = Γ` (`Subgroup.congruenceClosure_eq_self_iff`).
+When $`\Gamma` has nonzero strict level — in particular, whenever $`\Gamma` has finite index — the
+strict form of Wohlfahrt's theorem identifies this intersection in finite terms: every congruence
+subgroup containing $`\Gamma` has strict level dividing {name}`Subgroup.strictLevel` of Γ and
+therefore contains $`\Gamma(\operatorname{strictLevel}(\Gamma))`, while
+$`\Gamma \sqcup \Gamma(\operatorname{strictLevel}(\Gamma))` is itself a congruence subgroup
+containing $`\Gamma`. Thus
+$`\operatorname{congruenceClosure}(\Gamma) = \Gamma \sqcup \Gamma(\operatorname{strictLevel}(\Gamma))`
+({forward}`Subgroup.congruenceClosure_eq_sup_Gamma`), it is the preimage in
+$`\operatorname{SL}(2, \mathbb{Z})` of the image of $`\Gamma` in
+$`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` at $`N = \operatorname{strictLevel}(\Gamma)` and at
+every nonzero multiple of $`\operatorname{strictLevel}(\Gamma)`
+({forward}`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod`,
+{forward}`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod_of_dvd`), and $`\Gamma` is a
+congruence subgroup if and only if
+{forward_lean (ns := CongruenceSubgroup.IsCongruenceSubgroup)}`congruenceClosure Γ = Γ`
+({forward}`Subgroup.congruenceClosure_eq_self_iff`).
 
 Two extreme cases occur among noncongruence subgroups:
-* `congruenceClosure Γ = ⊤` holds if and only if `Γ` surjects onto `SL(2, ZMod N)` for any nonzero
-  multiple `N` of `Γ.strictLevel` (`Subgroup.congruenceClosure_eq_top_iff_of_dvd`,
-  `Subgroup.congruenceClosure_eq_top_iff`), in which case `Γ` surjects onto `SL(2, ZMod N)` at
-  every nonzero modulus `N` (`Subgroup.map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top`);
-* if `Γ·{±I}` is a congruence subgroup while `Γ` itself is not (a noncongruence lift of a
-  projective congruence group), then `congruenceClosure Γ = Γ·{±I}`
-  (`Subgroup.congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup`).
+* {forward_lean (ns := CongruenceSubgroup.IsCongruenceSubgroup)}`congruenceClosure Γ = ⊤` holds if
+  and only if $`\Gamma` surjects onto $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` for any
+  nonzero multiple $`N` of $`\operatorname{strictLevel}(\Gamma)`
+  ({forward}`Subgroup.congruenceClosure_eq_top_iff_of_dvd`,
+  {forward}`Subgroup.congruenceClosure_eq_top_iff`), in which case $`\Gamma` surjects onto
+  $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` at every nonzero modulus $`N`
+  ({forward}`Subgroup.map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top`);
+* if $`\Gamma \cdot \{\pm I\}` is a congruence subgroup while $`\Gamma` itself is not (a
+  noncongruence lift of a projective congruence group), then
+  $`\operatorname{congruenceClosure}(\Gamma) = \Gamma \cdot \{\pm I\}`
+  ({forward}`Subgroup.congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup`).
 
 ## Main definitions and results
 
-* `CongruenceSubgroup.congruenceClosure`: the closure operator on `Subgroup SL(2, ℤ)` sending `Γ`
-  to the intersection of all congruence subgroups containing `Γ`; its Moore closure properties are
-  the `ClosureOperator` API (`ClosureOperator.le_closure`, `ClosureOperator.monotone`,
-  `ClosureOperator.idempotent`, `ClosureOperator.closure_min`, ...).
-* `CongruenceSubgroup.IsCongruenceSubgroup.congruenceClosure_isClosed`: congruence subgroups are
-  closed for `CongruenceSubgroup.congruenceClosure`.
-* `Subgroup.pointwise_smul_congruenceClosure`, `Subgroup.instNormalCongruenceClosure`,
-  `Subgroup.congruenceClosure_withCenter`: compatibility with conjugation, normality, and
-  adjoining `{±I}`.
-* `Subgroup.congruenceClosure_eq_sup_Gamma_of_dvd`, `Subgroup.congruenceClosure_eq_sup_Gamma`:
-  `congruenceClosure Γ = Γ ⊔ Γ(N)` for every nonzero multiple `N` of `Γ.strictLevel`, and in
-  particular `Γ ⊔ Γ(Γ.strictLevel)` when `[NeZero Γ.strictLevel]`.
-* `Subgroup.isCongruenceSubgroup_congruenceClosure`, `Subgroup.instFiniteIndexCongruenceClosure`,
-  `Subgroup.congruenceClosure_eq_self_iff`: for `[NeZero Γ.strictLevel]`, the congruence closure is
-  a congruence subgroup (hence of finite index), and equals `Γ` iff `Γ` is congruence.
-* `Subgroup.map_map_intCast_zmod_congruenceClosure`,
-  `Subgroup.congruenceClosure_eq_comap_map_intCast_zmod_of_dvd`,
-  `Subgroup.congruenceClosure_eq_comap_map_intCast_zmod`: `Γ` and `congruenceClosure Γ` have
-  identical images in `SL(2, ZMod N)` for every nonzero `N`, and the closure is the preimage of
-  that image whenever `Γ.strictLevel ∣ N`.
-* `Subgroup.map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top`,
-  `Subgroup.congruenceClosure_eq_top_iff_of_dvd`, `Subgroup.congruenceClosure_eq_top_iff`,
-  `Subgroup.congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup`,
-  `Subgroup.congruenceClosure_eq_self_or_withCenter`: characterizations of full congruence closure
-  and of congruence closures of lifts of projective congruence groups.
-* `Subgroup.congruenceClosure_bot`, `Subgroup.congruenceClosure_eq_bot_iff`,
-  `CongruenceSubgroup.congruenceClosure_Gamma`, `CongruenceSubgroup.congruenceClosure_Gamma0`,
-  `CongruenceSubgroup.congruenceClosure_Gamma1`,
-  `Subgroup.congruenceClosure_normalClosure_T_pow`: evaluations on `⊥`, `Γ(N)`, `Γ₀(N)`, `Γ₁(N)`
-  and `normalClosure {T ^ N}` at every `N : ℕ` (`0` included).
+* {forward}`CongruenceSubgroup.congruenceClosure`: the closure operator on
+  $`\operatorname{Subgroup}(\operatorname{SL}(2, \mathbb{Z}))` sending $`\Gamma` to the intersection
+  of all congruence subgroups containing $`\Gamma`; its Moore closure properties are the
+  {name}`ClosureOperator` API ({name}`ClosureOperator.le_closure`, {name}`ClosureOperator.monotone`,
+  {name}`ClosureOperator.idempotent`, {name}`ClosureOperator.closure_min`, ...).
+* {forward}`CongruenceSubgroup.IsCongruenceSubgroup.congruenceClosure_isClosed`: congruence
+  subgroups are closed for {forward}`CongruenceSubgroup.congruenceClosure`.
+* {forward}`Subgroup.pointwise_smul_congruenceClosure`,
+  {forward}`Subgroup.instNormalCongruenceClosure`, {forward}`Subgroup.congruenceClosure_withCenter`:
+  compatibility with conjugation, normality, and adjoining $`\{\pm I\}`.
+* {forward}`Subgroup.congruenceClosure_eq_sup_Gamma_of_dvd`,
+  {forward}`Subgroup.congruenceClosure_eq_sup_Gamma`:
+  $`\operatorname{congruenceClosure}(\Gamma) = \Gamma \sqcup \Gamma(N)` for every nonzero multiple
+  $`N` of $`\operatorname{strictLevel}(\Gamma)`, and in particular
+  $`\Gamma \sqcup \Gamma(\operatorname{strictLevel}(\Gamma))` when
+  $`\operatorname{strictLevel}(\Gamma) \ne 0`.
+* {forward}`Subgroup.isCongruenceSubgroup_congruenceClosure`,
+  {forward}`Subgroup.instFiniteIndexCongruenceClosure`,
+  {forward}`Subgroup.congruenceClosure_eq_self_iff`: for
+  $`\operatorname{strictLevel}(\Gamma) \ne 0`, the congruence closure is a congruence subgroup
+  (hence of finite index), and equals $`\Gamma` iff $`\Gamma` is congruence.
+* {forward}`Subgroup.map_map_intCast_zmod_congruenceClosure`,
+  {forward}`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod_of_dvd`,
+  {forward}`Subgroup.congruenceClosure_eq_comap_map_intCast_zmod`: $`\Gamma` and
+  {forward_lean (ns := CongruenceSubgroup.IsCongruenceSubgroup)}`congruenceClosure Γ` have identical
+  images in $`\operatorname{SL}(2, \mathbb{Z}/N\mathbb{Z})` for every nonzero $`N`, and the closure
+  is the preimage of that image whenever $`\operatorname{strictLevel}(\Gamma) \mid N`.
+* {forward}`Subgroup.map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top`,
+  {forward}`Subgroup.congruenceClosure_eq_top_iff_of_dvd`,
+  {forward}`Subgroup.congruenceClosure_eq_top_iff`,
+  {forward}`Subgroup.congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup`,
+  {forward}`Subgroup.congruenceClosure_eq_self_or_withCenter`: characterizations of full congruence
+  closure and of congruence closures of lifts of projective congruence groups.
+* {forward}`Subgroup.congruenceClosure_bot`, {forward}`Subgroup.congruenceClosure_eq_bot_iff`,
+  {forward}`CongruenceSubgroup.congruenceClosure_Gamma`,
+  {forward}`CongruenceSubgroup.congruenceClosure_Gamma0`,
+  {forward}`CongruenceSubgroup.congruenceClosure_Gamma1`,
+  {forward}`Subgroup.congruenceClosure_normalClosure_T_pow`: evaluations on $`\bot`, $`\Gamma(N)`,
+  $`\Gamma_0(N)`, $`\Gamma_1(N)` and {name}`Subgroup.normalClosure` of $`\{T^N\}` at every
+  $`N : \mathbb{N}` ($`0` included).
 
 ## References
 
-* K. Wohlfahrt, *An extension of F. Klein's level concept*, Illinois J. Math. 8 (1964), 529–535.
-* I. Kiming, M. Schütt and H. A. Verrill, *Lifts of projective congruence groups*,
+* K. Wohlfahrt, _An extension of F. Klein's level concept_, Illinois J. Math. 8 (1964), 529–535.
+* I. Kiming, M. Schütt and H. A. Verrill, _Lifts of projective congruence groups_,
   J. London Math. Soc. 83 (2011), 96–120, §3.
-* G. Berger, *Hecke operators on noncongruence subgroups*, C. R. Acad. Sci. Paris Sér. I 319
+* G. Berger, _Hecke operators on noncongruence subgroups_, C. R. Acad. Sci. Paris Sér. I 319
   (1994), 915–919.
 -/
 
@@ -85,27 +111,28 @@ open scoped MatrixGroups Pointwise
 
 namespace CongruenceSubgroup
 
-/-- The **congruence closure** on subgroups of `SL(2, ℤ)`: the closure operator sending `Γ` to the
-intersection of all congruence subgroups of `SL(2, ℤ)` containing `Γ`. -/
+/-- The *congruence closure* on subgroups of $`\operatorname{SL}(2, \mathbb{Z})`: the closure
+operator sending $`\Gamma` to the intersection of all congruence subgroups of
+$`\operatorname{SL}(2, \mathbb{Z})` containing $`\Gamma`. -/
 def congruenceClosure : ClosureOperator (Subgroup SL(2, ℤ)) :=
   .mk₂ (fun Γ ↦ ⨅ (Δ : Subgroup SL(2, ℤ)) (_ : IsCongruenceSubgroup Δ) (_ : Γ ≤ Δ), Δ)
     (fun _ ↦ le_iInf₂ fun _ _ ↦ le_iInf id)
     (fun _ _ h ↦ le_iInf₂ fun Δ hΔ ↦ le_iInf fun hle ↦ iInf₂_le_of_le Δ hΔ <|
       iInf_le _ (h.trans ((iInf₂_le Δ hΔ).trans (iInf_le _ hle))))
 
-/-- Unfolding lemma for `CongruenceSubgroup.congruenceClosure`. -/
+/-- Unfolding lemma for {name}`CongruenceSubgroup.congruenceClosure`. -/
 theorem congruenceClosure_def (Γ : Subgroup SL(2, ℤ)) :
     congruenceClosure Γ =
       ⨅ (Δ : Subgroup SL(2, ℤ)) (_ : IsCongruenceSubgroup Δ) (_ : Γ ≤ Δ), Δ := (rfl)
 
-/-- An element of `SL(2, ℤ)` belongs to `congruenceClosure Γ` if and only if it belongs to every
-congruence subgroup containing `Γ`. -/
+/-- An element of $`\operatorname{SL}(2, \mathbb{Z})` belongs to {lean}`congruenceClosure Γ` if and
+only if it belongs to every congruence subgroup containing {lean}`Γ`. -/
 theorem mem_congruenceClosure_iff {Γ : Subgroup SL(2, ℤ)} {γ : SL(2, ℤ)} :
     γ ∈ congruenceClosure Γ ↔
       ∀ Δ : Subgroup SL(2, ℤ), IsCongruenceSubgroup Δ → Γ ≤ Δ → γ ∈ Δ := by
   simp [congruenceClosure_def]
 
-/-- A congruence subgroup is closed for `CongruenceSubgroup.congruenceClosure`. -/
+/-- A congruence subgroup is closed for {name}`CongruenceSubgroup.congruenceClosure`. -/
 theorem IsCongruenceSubgroup.congruenceClosure_isClosed
     {Γ : Subgroup SL(2, ℤ)} (hΓ : IsCongruenceSubgroup Γ) : congruenceClosure.IsClosed Γ :=
   congruenceClosure.isClosed_iff.mpr <| le_antisymm
@@ -115,12 +142,12 @@ end CongruenceSubgroup
 
 namespace Subgroup
 
-/-- The strict level of `congruenceClosure Γ` divides the strict level of `Γ`. -/
+/-- The strict level of {lean}`congruenceClosure Γ` divides the strict level of {lean}`Γ`. -/
 theorem strictLevel_congruenceClosure_dvd (Γ : Subgroup SL(2, ℤ)) :
     (congruenceClosure Γ).strictLevel ∣ Γ.strictLevel :=
   strictLevel_dvd_of_le (congruenceClosure.le_closure Γ)
 
-/-! ### Conjugation, normality, and adjoining `{±I}` -/
+/-! ### Conjugation, normality, and adjoining $`\{\pm I\}` -/
 
 private lemma pointwise_smul_congruenceClosure_le (g : ConjAct SL(2, ℤ))
     (Γ : Subgroup SL(2, ℤ)) : g • congruenceClosure Γ ≤ congruenceClosure (g • Γ) := by
@@ -129,14 +156,15 @@ private lemma pointwise_smul_congruenceClosure_le (g : ConjAct SL(2, ℤ))
     pointwise_smul_subset_iff.mpr <| ClosureOperator.closure_min
       (pointwise_smul_subset_iff.mp hle) (conj_cong_is_cong g⁻¹ Δ hΔ).congruenceClosure_isClosed
 
-/-- Conjugation in `SL(2, ℤ)` commutes with `CongruenceSubgroup.congruenceClosure`. -/
+/-- Conjugation in $`\operatorname{SL}(2, \mathbb{Z})` commutes with
+{name}`CongruenceSubgroup.congruenceClosure`. -/
 theorem pointwise_smul_congruenceClosure (g : ConjAct SL(2, ℤ)) (Γ : Subgroup SL(2, ℤ)) :
     g • congruenceClosure Γ = congruenceClosure (g • Γ) := by
   refine le_antisymm (pointwise_smul_congruenceClosure_le g Γ) ?_
   simpa using (pointwise_smul_le_pointwise_smul_iff (a := g)).mpr
     (pointwise_smul_congruenceClosure_le g⁻¹ (g • Γ))
 
-/-- The congruence closure of a normal subgroup of `SL(2, ℤ)` is normal. -/
+/-- The congruence closure of a normal subgroup of $`\operatorname{SL}(2, \mathbb{Z})` is normal. -/
 instance instNormalCongruenceClosure (Γ : Subgroup SL(2, ℤ)) [Γ.Normal] :
     (congruenceClosure Γ).Normal where
   conj_mem γ hγ g := by
@@ -158,7 +186,7 @@ private lemma mem_congruenceClosure_of_mem_withCenter_of_mem
   · exact hy.1
   · exact absurd (by simpa [hxy] using mul_mem hx₀ (inv_mem hy.2)) hneg₀
 
-/-- Adjoining `{±I}` commutes with `congruenceClosure`, unconditionally on `Γ`. -/
+/-- Adjoining $`\{\pm I\}` commutes with {name}`congruenceClosure`, unconditionally on {lean}`Γ`. -/
 @[simp]
 theorem congruenceClosure_withCenter (Γ : Subgroup SL(2, ℤ)) :
     congruenceClosure Γ.withCenter = (congruenceClosure Γ).withCenter := by
@@ -188,8 +216,8 @@ theorem congruenceClosure_withCenter (Γ : Subgroup SL(2, ℤ)) :
 
 /-! ### Explicit Wohlfahrt description of the congruence closure -/
 
-/-- **Explicit formula for the congruence closure**: for every nonzero multiple `N` of
-`Γ.strictLevel`, `congruenceClosure Γ` equals `Γ ⊔ Γ(N)`. -/
+/-- *Explicit formula for the congruence closure*: for every nonzero multiple {lean}`N` of
+{lean}`Γ.strictLevel`, {lean}`congruenceClosure Γ` equals $`\Gamma \sqcup \Gamma(N)`. -/
 theorem congruenceClosure_eq_sup_Gamma_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : ℕ} [NeZero N]
     (hdvd : Γ.strictLevel ∣ N) : congruenceClosure Γ = Γ ⊔ Gamma N := by
   refine le_antisymm
@@ -199,35 +227,36 @@ theorem congruenceClosure_eq_sup_Gamma_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : �
       mem_congruenceClosure_iff.mpr fun Δ hΔ hle ↦ ?_)
   exact hΔ.Gamma_le_iff_strictLevel_dvd.mpr ((strictLevel_dvd_of_le hle).trans hdvd) hγ
 
-/-- When `Γ` has nonzero strict level (in particular, when `Γ` has finite index), its congruence
-closure is `Γ ⊔ Γ(Γ.strictLevel)`. -/
+/-- When {lean}`Γ` has nonzero strict level (in particular, when {lean}`Γ` has finite index), its
+congruence closure is {lean}`Γ ⊔ Γ(Γ.strictLevel)`. -/
 theorem congruenceClosure_eq_sup_Gamma (Γ : Subgroup SL(2, ℤ)) [NeZero Γ.strictLevel] :
     congruenceClosure Γ = Γ ⊔ Gamma Γ.strictLevel :=
   congruenceClosure_eq_sup_Gamma_of_dvd dvd_rfl
 
-/-- When `Γ` has nonzero strict level (in particular, when `Γ` has finite index),
-`congruenceClosure Γ` is a congruence subgroup. -/
+/-- When {lean}`Γ` has nonzero strict level (in particular, when {lean}`Γ` has finite index),
+{lean}`congruenceClosure Γ` is a congruence subgroup. -/
 @[simp]
 theorem isCongruenceSubgroup_congruenceClosure (Γ : Subgroup SL(2, ℤ)) [NeZero Γ.strictLevel] :
     IsCongruenceSubgroup (congruenceClosure Γ) := by
   rw [congruenceClosure_eq_sup_Gamma]
   exact isCongruenceSubgroup_trans _ _ le_sup_right (Gamma_is_cong_sub Γ.strictLevel)
 
-/-- When `Γ` has nonzero strict level, `congruenceClosure Γ` has finite index in `SL(2, ℤ)`. -/
+/-- When {lean}`Γ` has nonzero strict level, {lean}`congruenceClosure Γ` has finite index in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 instance instFiniteIndexCongruenceClosure (Γ : Subgroup SL(2, ℤ)) [NeZero Γ.strictLevel] :
     (congruenceClosure Γ).FiniteIndex :=
   (isCongruenceSubgroup_congruenceClosure Γ).finiteIndex
 
-/-- For `Γ` of nonzero strict level (in particular, of finite index), `Γ` equals its congruence
-closure if and only if `Γ` is a congruence subgroup. The hypothesis `[NeZero Γ.strictLevel]` is
-genuine: `⊥`, `Γ₀(0)` and `Γ₁(0)` equal their congruence closures while having strict level `0`
-and infinite index. -/
+/-- For {lean}`Γ` of nonzero strict level (in particular, of finite index), {lean}`Γ` equals its
+congruence closure if and only if {lean}`Γ` is a congruence subgroup. The hypothesis
+{lean}`[NeZero Γ.strictLevel]` is genuine: $`\bot`, $`\Gamma_0(0)` and $`\Gamma_1(0)` equal their
+congruence closures while having strict level $`0` and infinite index. -/
 theorem congruenceClosure_eq_self_iff (Γ : Subgroup SL(2, ℤ)) [NeZero Γ.strictLevel] :
     congruenceClosure Γ = Γ ↔ IsCongruenceSubgroup Γ :=
   ⟨fun h ↦ h ▸ isCongruenceSubgroup_congruenceClosure Γ,
     fun h ↦ h.congruenceClosure_isClosed.closure_eq⟩
 
-/-- When `Γ₁` has nonzero strict level, `congruenceClosure` distributes over binary
+/-- When {lean}`Γ₁` has nonzero strict level, {name}`congruenceClosure` distributes over binary
 suprema. -/
 theorem congruenceClosure_sup (Γ₁ Γ₂ : Subgroup SL(2, ℤ)) [NeZero Γ₁.strictLevel] :
     congruenceClosure (Γ₁ ⊔ Γ₂) = congruenceClosure Γ₁ ⊔ congruenceClosure Γ₂ :=
@@ -238,10 +267,10 @@ theorem congruenceClosure_sup (Γ₁ Γ₂ : Subgroup SL(2, ℤ)) [NeZero Γ₁.
         (isCongruenceSubgroup_congruenceClosure Γ₁)).congruenceClosure_isClosed)
     (congruenceClosure.closure_sup_closure_le Γ₁ Γ₂)
 
-/-! ### Reduction modulo `N` -/
+/-! ### Reduction modulo $`N` -/
 
-/-- Any subgroup `Γ ≤ SL(2, ℤ)` and its congruence closure have the exact same image in
-`SL(2, ZMod N)` for every nonzero modulus `N`. -/
+/-- Any subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` and its congruence closure have the
+exact same image in {lean}`SL(2, ZMod N)` for every nonzero modulus {lean}`N`. -/
 @[simp]
 theorem map_map_intCast_zmod_congruenceClosure (Γ : Subgroup SL(2, ℤ)) (N : ℕ) [NeZero N] :
     (congruenceClosure Γ).map (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N))) =
@@ -251,8 +280,9 @@ theorem map_map_intCast_zmod_congruenceClosure (Γ : Subgroup SL(2, ℤ)) (N : �
   exact ClosureOperator.closure_min le_sup_left
     (isCongruenceSubgroup_trans _ _ le_sup_right (Gamma_is_cong_sub N)).congruenceClosure_isClosed
 
-/-- For every nonzero multiple `N` of `Γ.strictLevel`, `congruenceClosure Γ` is the preimage in
-`SL(2, ℤ)` of the image of `Γ` in `SL(2, ZMod N)`. -/
+/-- For every nonzero multiple {lean}`N` of {lean}`Γ.strictLevel`, {lean}`congruenceClosure Γ` is
+the preimage in $`\operatorname{SL}(2, \mathbb{Z})` of the image of {lean}`Γ` in
+{lean}`SL(2, ZMod N)`. -/
 theorem congruenceClosure_eq_comap_map_intCast_zmod_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : ℕ}
     [NeZero N] (hdvd : Γ.strictLevel ∣ N) :
     congruenceClosure Γ =
@@ -260,8 +290,9 @@ theorem congruenceClosure_eq_comap_map_intCast_zmod_of_dvd {Γ : Subgroup SL(2, 
         (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N))) := by
   rw [comap_map_eq, ker_map_intCast_zmod, congruenceClosure_eq_sup_Gamma_of_dvd hdvd]
 
-/-- When `Γ` has nonzero strict level, `congruenceClosure Γ` is the preimage in `SL(2, ℤ)` of the
-image of `Γ` in `SL(2, ZMod Γ.strictLevel)`. -/
+/-- When {lean}`Γ` has nonzero strict level, {lean}`congruenceClosure Γ` is the preimage in
+$`\operatorname{SL}(2, \mathbb{Z})` of the image of {lean}`Γ` in {lean}`SL(2, ZMod Γ.strictLevel)`.
+-/
 theorem congruenceClosure_eq_comap_map_intCast_zmod (Γ : Subgroup SL(2, ℤ))
     [NeZero Γ.strictLevel] :
     congruenceClosure Γ =
@@ -271,16 +302,16 @@ theorem congruenceClosure_eq_comap_map_intCast_zmod (Γ : Subgroup SL(2, ℤ))
 
 /-! ### Extreme behaviours: full congruence closure and noncongruence lifts -/
 
-/-- If `congruenceClosure Γ = ⊤`, then `Γ` surjects onto `SL(2, ZMod N)` at every nonzero modulus
-`N`. -/
+/-- If {lean}`congruenceClosure Γ = ⊤`, then {lean}`Γ` surjects onto {lean}`SL(2, ZMod N)` at every
+nonzero modulus {lean}`N`. -/
 theorem map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top {Γ : Subgroup SL(2, ℤ)}
     (h : congruenceClosure Γ = ⊤) (N : ℕ) [NeZero N] :
     Γ.map (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N))) = ⊤ := by
   rw [← map_map_intCast_zmod_congruenceClosure, h]
   exact map_top_of_surjective _ map_intCast_zmod_surjective
 
-/-- For every nonzero multiple `N` of `Γ.strictLevel`, `congruenceClosure Γ = ⊤` holds if and only
-if `Γ` surjects onto `SL(2, ZMod N)`. -/
+/-- For every nonzero multiple {lean}`N` of {lean}`Γ.strictLevel`, {lean}`congruenceClosure Γ = ⊤`
+holds if and only if {lean}`Γ` surjects onto {lean}`SL(2, ZMod N)`. -/
 theorem congruenceClosure_eq_top_iff_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : ℕ} [NeZero N]
     (hdvd : Γ.strictLevel ∣ N) :
     congruenceClosure Γ = ⊤ ↔
@@ -288,15 +319,17 @@ theorem congruenceClosure_eq_top_iff_of_dvd {Γ : Subgroup SL(2, ℤ)} {N : ℕ}
   ⟨fun h ↦ map_map_intCast_zmod_eq_top_of_congruenceClosure_eq_top h N, fun h ↦ by
     rw [congruenceClosure_eq_comap_map_intCast_zmod_of_dvd hdvd, h, comap_top]⟩
 
-/-- When `Γ` has nonzero strict level, its congruence closure is all of `SL(2, ℤ)` if and only if
-`Γ` surjects onto `SL(2, ZMod Γ.strictLevel)`. -/
+/-- When {lean}`Γ` has nonzero strict level, its congruence closure is all of
+$`\operatorname{SL}(2, \mathbb{Z})` if and only if {lean}`Γ` surjects onto
+{lean}`SL(2, ZMod Γ.strictLevel)`. -/
 theorem congruenceClosure_eq_top_iff (Γ : Subgroup SL(2, ℤ)) [NeZero Γ.strictLevel] :
     congruenceClosure Γ = ⊤ ↔
       Γ.map (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod Γ.strictLevel))) = ⊤ :=
   congruenceClosure_eq_top_iff_of_dvd dvd_rfl
 
-/-- **Congruence closure of a noncongruence lift**: if `Γ·{±I}` is a congruence subgroup while `Γ`
-itself is not, then `congruenceClosure Γ = Γ·{±I}`. -/
+/-- *Congruence closure of a noncongruence lift*: if $`\Gamma \cdot \{\pm I\}` is a congruence
+subgroup while {lean}`Γ` itself is not, then
+$`\operatorname{congruenceClosure}(\Gamma) = \Gamma \cdot \{\pm I\}`. -/
 theorem congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup {Γ : Subgroup SL(2, ℤ)}
     (hwith : IsCongruenceSubgroup Γ.withCenter) (hnot : ¬ IsCongruenceSubgroup Γ) :
     congruenceClosure Γ = Γ.withCenter := by
@@ -314,9 +347,9 @@ theorem congruenceClosure_eq_withCenter_of_not_isCongruenceSubgroup {Γ : Subgro
     rwa [inf_eq_left.mpr hle] at hinf
   exact hnot (heq ▸ isCongruenceSubgroup_congruenceClosure Γ)
 
-/-- Any lift `Γ` of a projective congruence group (that is, `IsCongruenceSubgroup Γ.withCenter`)
-has congruence closure equal either to `Γ` (when `Γ` is congruence) or to `Γ·{±I}` (when `Γ` is
-noncongruence). -/
+/-- Any lift {lean}`Γ` of a projective congruence group (that is,
+{lean}`IsCongruenceSubgroup Γ.withCenter`) has congruence closure equal either to {lean}`Γ` (when
+{lean}`Γ` is congruence) or to $`\Gamma \cdot \{\pm I\}` (when {lean}`Γ` is noncongruence). -/
 theorem congruenceClosure_eq_self_or_withCenter {Γ : Subgroup SL(2, ℤ)}
     (hwith : IsCongruenceSubgroup Γ.withCenter) :
     congruenceClosure Γ = Γ ∨ congruenceClosure Γ = Γ.withCenter := by
@@ -326,9 +359,9 @@ theorem congruenceClosure_eq_self_or_withCenter {Γ : Subgroup SL(2, ℤ)}
 
 /-! ### Evaluations on standard subgroups -/
 
-/-- The congruence closure of the trivial subgroup is trivial, because `SL(2, ℤ)` is residually
-finite with respect to principal congruence subgroups
-(`CongruenceSubgroup.iInf_Gamma_ne_zero_eq_bot`). -/
+/-- The congruence closure of the trivial subgroup is trivial, because
+$`\operatorname{SL}(2, \mathbb{Z})` is residually finite with respect to principal congruence
+subgroups ({name}`CongruenceSubgroup.iInf_Gamma_ne_zero_eq_bot`). -/
 @[simp]
 theorem congruenceClosure_bot : congruenceClosure (⊥ : Subgroup SL(2, ℤ)) = ⊥ := by
   have hle : congruenceClosure (⊥ : Subgroup SL(2, ℤ)) ≤ ⨅ (N : ℕ) (_ : N ≠ 0), Gamma N :=
@@ -337,14 +370,14 @@ theorem congruenceClosure_bot : congruenceClosure (⊥ : Subgroup SL(2, ℤ)) = 
       ClosureOperator.closure_min bot_le (Gamma_is_cong_sub N).congruenceClosure_isClosed
   rwa [CongruenceSubgroup.iInf_Gamma_ne_zero_eq_bot, le_bot_iff] at hle
 
-/-- The congruence closure of `Γ` is trivial if and only if `Γ` is trivial. -/
+/-- The congruence closure of {lean}`Γ` is trivial if and only if {lean}`Γ` is trivial. -/
 @[simp]
 theorem congruenceClosure_eq_bot_iff {Γ : Subgroup SL(2, ℤ)} :
     congruenceClosure Γ = ⊥ ↔ Γ = ⊥ :=
   ⟨fun h ↦ le_bot_iff.mp (h ▸ congruenceClosure.le_closure Γ), fun h ↦ h ▸ congruenceClosure_bot⟩
 
-/-- The congruence closure of the normal closure of `T ^ N` in `SL(2, ℤ)` is `Γ(N)`, at every
-`N : ℕ` (`0` included). -/
+/-- The congruence closure of the normal closure of $`T^N` in $`\operatorname{SL}(2, \mathbb{Z})` is
+$`\Gamma(N)`, at every $`N : \mathbb{N}` ($`0` included). -/
 @[simp]
 theorem congruenceClosure_normalClosure_T_pow (N : ℕ) :
     congruenceClosure (normalClosure ({ModularGroup.T ^ N} : Set SL(2, ℤ))) = Gamma N := by
@@ -362,8 +395,8 @@ end Subgroup
 
 namespace CongruenceSubgroup
 
-/-- Unconditional congruence test via `congruenceClosure`: `Γ` is a congruence subgroup if
-and only if it has nonzero strict level and equals its congruence closure. -/
+/-- Unconditional congruence test via {name}`congruenceClosure`: {lean}`Γ` is a congruence subgroup
+if and only if it has nonzero strict level and equals its congruence closure. -/
 theorem isCongruenceSubgroup_iff_strictLevel_ne_zero_and_congruenceClosure_eq
     {Γ : Subgroup SL(2, ℤ)} :
     IsCongruenceSubgroup Γ ↔ Γ.strictLevel ≠ 0 ∧ congruenceClosure Γ = Γ :=
@@ -371,7 +404,7 @@ theorem isCongruenceSubgroup_iff_strictLevel_ne_zero_and_congruenceClosure_eq
     fun ⟨hne, heq⟩ ↦ have : NeZero Γ.strictLevel := ⟨hne⟩;
       (Subgroup.congruenceClosure_eq_self_iff Γ).mp heq⟩
 
-/-- `Γ(N)` equals its congruence closure at every `N : ℕ` (`0` included). -/
+/-- $`\Gamma(N)` equals its congruence closure at every $`N : \mathbb{N}` ($`0` included). -/
 @[simp]
 theorem congruenceClosure_Gamma (N : ℕ) : congruenceClosure (Gamma N) = Gamma N := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -379,7 +412,7 @@ theorem congruenceClosure_Gamma (N : ℕ) : congruenceClosure (Gamma N) = Gamma 
   · have : NeZero N := ⟨hN⟩
     exact (Gamma_is_cong_sub N).congruenceClosure_isClosed.closure_eq
 
-/-- `Γ₀(N)` equals its congruence closure at every `N : ℕ` (`0` included). -/
+/-- $`\Gamma_0(N)` equals its congruence closure at every $`N : \mathbb{N}` ($`0` included). -/
 @[simp]
 theorem congruenceClosure_Gamma0 (N : ℕ) : congruenceClosure (Gamma0 N) = Gamma0 N := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -391,7 +424,7 @@ theorem congruenceClosure_Gamma0 (N : ℕ) : congruenceClosure (Gamma0 N) = Gamm
   · have : NeZero N := ⟨hN⟩
     exact (Gamma0_is_congruence N).congruenceClosure_isClosed.closure_eq
 
-/-- `Γ₁(N)` equals its congruence closure at every `N : ℕ` (`0` included). -/
+/-- $`\Gamma_1(N)` equals its congruence closure at every $`N : \mathbb{N}` ($`0` included). -/
 @[simp]
 theorem congruenceClosure_Gamma1 (N : ℕ) : congruenceClosure (Gamma1 N) = Gamma1 N := by
   rcases eq_or_ne N 0 with rfl | hN

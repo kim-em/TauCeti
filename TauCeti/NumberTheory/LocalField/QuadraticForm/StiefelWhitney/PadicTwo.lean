@@ -8,28 +8,31 @@ module
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Class
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Cup.PadicTwo
 
-/-!
-# Stiefel–Whitney calculations over `ℚ₂`
+set_option doc.verso true
 
-The square classes of `-1`, `2`, `5` give coordinates for the first Stiefel–Whitney class.
-The second class is a multiple of the nonzero cup `(-1) ∪ (-1)`: its coefficient is the
-sum over pairs of the Gram expression `x₀ y₀ + x₁ y₂ + x₂ y₁`, computed in `ZMod 2`.
+/-!
+# Stiefel–Whitney calculations over $`\mathbb{Q}_2`
+
+The square classes of $`-1`, $`2`, $`5` give coordinates for the first Stiefel–Whitney class.
+The second class is a multiple of the nonzero cup $`(-1) \cup (-1)`: its coefficient is the
+sum over pairs of the Gram expression $`x_0 y_0 + x_1 y_2 + x_2 y_1`, computed in {lean}`ZMod 2`.
 Thus a diagonalization with unit coefficients computes both classes by finite arithmetic.
 The formulas apply in every rank, including zero, and compute the descended invariants
 of regular forms through their diagonalizations.
 
-For the representatives `1, -1, 5, -5, 2, -2, 10, -10`, the first-class table records the
-eight Kummer classes. The second-class table on the forms `⟨a, a⟩` is
-`0, κ, 0, κ, 0, κ, 0, κ`, where `κ = (-1) ∪ (-1) ≠ 0`; on `⟨1, a⟩` it is zero.
-The second class of a line is already zero by `TauCeti.sw2_fin_one`.
+For the representatives $`1, -1, 5, -5, 2, -2, 10, -10`, the first-class table records the eight
+Kummer classes. The second-class table on the forms $`\langle a, a\rangle` is
+$`0, \kappa, 0, \kappa, 0, \kappa, 0, \kappa`, where $`\kappa = (-1) \cup (-1) \ne 0`; on
+$`\langle1, a\rangle` it is zero. The second class of a line is already zero by
+{name}`TauCeti.sw2_fin_one`.
 
-The calculations reuse `TauCeti.padicTwoSquareClassBasis`,
-`TauCeti.hilbertSymbol_padicTwoSquareClassRep`, and `TauCeti.kummerCup_padicTwo`.
+The calculations reuse {name}`TauCeti.padicTwoSquareClassBasis`,
+{name}`TauCeti.hilbertSymbol_padicTwoSquareClassRep`, and {name}`TauCeti.kummerCup_padicTwo`.
 
 ## References
 
-* J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), §4.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2 and Chapter IV, §2.
+* J. Milnor, _Algebraic K-theory and quadratic forms_, Invent. Math. 9 (1970), §4.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2 and Chapter IV, §2.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace TauCeti
 
 open Finset
 
-/-- The first Stiefel–Whitney class in the square-class coordinates `-1`, `2`, `5` is
+/-- The first Stiefel–Whitney class in the square-class coordinates $`-1`, $`2`, $`5` is
 the Kummer image of the sum of the coefficient vectors. -/
 theorem sw1_padicTwo {n : ℕ} (w : Fin n → ℚ_[2]ˣ) :
     sw1 w = ∑ j : Fin 3,
@@ -54,9 +57,9 @@ theorem sw1_padicTwo {n : ℕ} (w : Fin n → ℚ_[2]ˣ) :
   funext j
   exact ZMod.map_smul (n := 2) (kummerSquareClassEquiv ℚ_[2]) _ _
 
-/-- **The second Stiefel–Whitney class over `ℚ₂`, in every rank.** Its coefficient
-along `(-1) ∪ (-1)` is the sum of the dyadic Gram expression over pairs of coefficients.
-All arithmetic in this coefficient takes place in `ZMod 2`. -/
+/-- *The second Stiefel–Whitney class over $`\mathbb{Q}_2`, in every rank.* Its coefficient
+along $`(-1) \cup (-1)` is the sum of the dyadic Gram expression over pairs of coefficients.
+All arithmetic in this coefficient takes place in {lean}`ZMod 2`. -/
 theorem sw2_padicTwo {n : ℕ} (w : Fin n → ℚ_[2]ˣ) :
     sw2 w =
       (∑ i, ∑ j ∈ Ioi i,
@@ -75,8 +78,8 @@ theorem sw2_padicTwo {n : ℕ} (w : Fin n → ℚ_[2]ˣ) :
   intro j _
   exact kummerCup_padicTwo _ _
 
-/-- **The first-class table of the dyadic lines.** In order `1, -1, 5, -5, 2, -2, 10, -10`,
-the entries are the sums of the Kummer classes of the generators `-1`, `2`, `5`. -/
+/-- *The first-class table of the dyadic lines.* In order $`1, -1, 5, -5, 2, -2, 10, -10`,
+the entries are the sums of the Kummer classes of the generators $`-1`, $`2`, $`5`. -/
 theorem sw1_padicTwoSquareClassRep (i : Fin 8) :
     sw1 (fun _ : Fin 1 => padicTwoSquareClassRep i) =
       ![0, kummerClass (-1),
@@ -101,8 +104,8 @@ theorem sw1_padicTwoSquareClassRep (i : Fin 8) :
   rw [sw1_fin_one, hrep]
   fin_cases i <;> simp [← kummerClass_mul]
 
-/-- **The second-class table of the eight repeated-coefficient binary forms** `⟨a, a⟩`.
-The nonzero entries occur exactly at `a = -1, -5, -2, -10`. -/
+/-- *The second-class table of the eight repeated-coefficient binary forms* $`\langle a, a\rangle`.
+The nonzero entries occur exactly at $`a = -1, -5, -2, -10`. -/
 theorem sw2_repeat_padicTwoSquareClassRep (i : Fin 8) :
     sw2 (fun _ : Fin 2 => padicTwoSquareClassRep i) =
       (![0, 1, 0, 1, 0, 1, 0, 1] i : ZMod 2) •

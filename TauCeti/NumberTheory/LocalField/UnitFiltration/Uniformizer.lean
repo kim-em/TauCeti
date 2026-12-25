@@ -7,35 +7,38 @@ module
 
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
 public import TauCeti.RingTheory.DiscreteValuationRing.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizer coordinates on unit-filtration graded pieces
 
-Fixing a uniformizer `π` identifies the `m`th positive graded piece of the unit filtration
-with the additive residue field: the class of `u` has coordinate `(u - 1) / π ^ m` modulo the
-maximal ideal. This file transports the general discrete-valuation-ring construction
-`TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer` to the
-ambient-field unit filtration `TauCeti.unitFiltration` via
-`TauCeti.unitFiltrationGradedEquivInteger`.
+Fixing a uniformizer $`\pi` identifies the $`m`th positive graded piece of the unit filtration with
+the additive residue field: the class of $`u` has coordinate $`(u - 1) / \pi^m` modulo the maximal
+ideal. This file transports the general discrete-valuation-ring construction
+{name}`TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer` to
+the ambient-field unit filtration {name}`TauCeti.unitFiltration` via
+{name}`TauCeti.unitFiltrationGradedEquivInteger`.
 
-If `π' = π * a` for a unit `a` of the integer ring, then the coordinate relative to `π` is
-`a ^ m` times the coordinate relative to `π'`. Thus the identification is independent of the
-uniformizer up to the additive automorphism of the residue field induced by multiplication by
-the residue of `a ^ m`.
+If $`\pi' = \pi \cdot a` for a unit $`a` of the integer ring, then the coordinate relative to $`\pi`
+is $`a^m` times the coordinate relative to $`\pi'`. Thus the identification is independent of the
+uniformizer up to the additive automorphism of the residue field induced by multiplication by the
+residue of $`a^m`.
 
 ## Main results
 
-* `TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer`: the residue coordinate
+* {forward}`TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer`: the residue coordinate
   determined by a uniformizer.
-* `TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk_eq_residue`: its value
-  on a representative whose difference from one is given explicitly.
-* `TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change`: changing the
+* {forward}`TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk_eq_residue`: its
+  value on a representative whose difference from one is given explicitly.
+* {forward}`TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change`: changing the
   uniformizer scales the coordinate by the corresponding residue-field unit.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -49,14 +52,14 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 /-- The positive-depth unit-filtration coordinate associated to a uniformizer. The class of
-`u ∈ U(K,n+1)` is sent to the residue of `(u - 1) / π^(n+1)`. -/
+$`u \in U(K,n+1)` is sent to the residue of $`(u - 1) / \pi^{n+1}`. -/
 noncomputable def unitFiltrationGradedSuccEquivResidueFieldOfUniformizer (n : ℕ)
     (π : 𝒪[K]) (hπ : Irreducible π) : Additive (UnitFiltrationGraded K (n + 1)) ≃+ 𝓀[K] :=
   (unitFiltrationGradedEquivInteger (K := K) (n + 1)).toAdditive.trans <|
     TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer n π hπ
 
-/-- The uniformizer coordinate of the class of `u` is characterized by multiplying it by
-`π^(n+1)`: the result is the class of `u - 1` in the maximal-ideal graded piece. -/
+/-- The uniformizer coordinate of the class of $`u` is characterized by multiplying it by
+$`\pi^{n+1}`: the result is the class of $`u - 1` in the maximal-ideal graded piece. -/
 @[simp]
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk (n : ℕ)
     (π : 𝒪[K]) (hπ : Irreducible π) (x : unitFiltration K (n + 1)) :
@@ -69,9 +72,9 @@ theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk (n : ℕ
             (unitFiltrationEquivInteger (n + 1) x).property⟩ := by
   simp [unitFiltrationGradedSuccEquivResidueFieldOfUniformizer]
 
-/-- If `u - 1 = y * π^(n+1)`, then the uniformizer coordinate of the class of `u` is the
-residue of `y`. This is the representative form of the positive-depth graded equivalence used in
-ramification computations. -/
+/-- If $`u - 1 = y \cdot \pi^{n+1}`, then the uniformizer coordinate of the class of $`u` is the
+residue of {lean}`y`. This is the representative form of the positive-depth graded equivalence used
+in ramification computations. -/
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk_eq_residue
     (n : ℕ) (π : 𝒪[K]) (hπ : Irreducible π) (x : unitFiltration K (n + 1)) (y : 𝒪[K])
     (hxy : (unitFiltrationToIntegerUnits (n + 1) x : 𝒪[K]) - 1 = y * π ^ (n + 1)) :
@@ -82,8 +85,8 @@ theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk_eq_resid
     IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue
       n π hπ (unitFiltrationEquivInteger (n + 1) x) y (by simpa using hxy)
 
-/-- Coordinates attached to `π` and `π'` differ by multiplication by the residue of the
-`(n+1)`st power of the unit carrying `π` to `π'`. -/
+/-- Coordinates attached to {lean}`π` and {lean}`π'` differ by multiplication by the residue of the
+$`(n+1)`st power of the unit carrying {lean}`π` to {lean}`π'`. -/
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change (n : ℕ)
     (π π' : 𝒪[K]) (hπ : Irreducible π) (hπ' : Irreducible π')
     (x : Additive (UnitFiltrationGraded K (n + 1))) :

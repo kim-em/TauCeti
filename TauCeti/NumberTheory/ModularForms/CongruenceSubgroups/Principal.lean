@@ -10,29 +10,39 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.Algebra.Ring.SquareZero
 import TauCeti.GroupTheory.QuotientGroup.Map
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal congruence quotients, index formulas, and order obstructions
 
 This file develops the quotient arithmetic, index formulas, and order obstructions for
-`Γ(N) ≤ Γ₁(N) ≤ SL₂(ℤ)` (finite quotients for `N ≠ 0`, and infinite quotients at `N = 0` where
-`ZMod 0 = ℤ`, `Γ(0) = ⊥`, and `Subgroup.index`, `Subgroup.relIndex`, and `Nat.card` return `0`
-by Lean/Mathlib's infinite-cardinality convention):
-* `CongruenceSubgroup.gamma1UpperRightHom` and `gamma1QuotientGammaEquiv`:
-  `(Γ₁(N) ⧸ Γ(N)) ≃* Multiplicative (ZMod N)`, `(Gamma N).relIndex (Gamma1 N) = N` (`0` for
-  infinite index at `N = 0`), and `(Gamma N).index = Nat.card (ZMod N) * (Gamma1 N).index`.
-* Prime-factorization formula for `(Gamma N).index` (`index_Gamma_eq_prod_factorization`).
-* Powers deepen the level: `γ ∈ Γ(a)` and `d ∣ a` give `γ ^ d ∈ Γ(d a)` (`pow_mem_Gamma_mul`), and
-  iterating, `γ ∈ Γ(N c)` gives `γ ^ (N ^ k) ∈ Γ(N ^ (k + 1) c)` (`pow_pow_mem_Gamma_pow_mul`).
-* Order obstructions in `SL₂(ℤ)`: if `Γ(N) ≤ Δ`, then
-  `Nat.card (SL(2, ℤ) ⧸ Δ.normalCore) ∣ Nat.card SL(2, ZMod N)`, via the canonical surjective
-  reduction `CongruenceSubgroup.slZModToQuotientNormalCore` (finite-order divisibility for
-  `N ≠ 0`, and trivial `ℕ`-divisibility `∣ 0` at `N = 0`).
+$`\Gamma(N) \le \Gamma_1(N) \le \operatorname{SL}_2(\mathbb{Z})` (finite quotients for $`N \ne 0`,
+and infinite quotients at $`N = 0` where {lean}`ZMod 0 = ℤ`, $`\Gamma(0) = \bot`, and
+{name}`Subgroup.index`, {name}`Subgroup.relIndex`, and {name}`Nat.card` return $`0` by
+Lean/Mathlib's infinite-cardinality convention):
+* {forward}`CongruenceSubgroup.gamma1UpperRightHom` and
+  {forward (full := CongruenceSubgroup.gamma1QuotientGammaEquiv)}`gamma1QuotientGammaEquiv`:
+  $`(\Gamma_1(N) / \Gamma(N)) \simeq_{*} \operatorname{Multiplicative}(\operatorname{ZMod}(N))`,
+  {forward_lean (ns := CongruenceSubgroup)}`(Gamma N).relIndex (Gamma1 N) = N` ($`0` for infinite
+  index at $`N = 0`), and
+  {forward_lean (ns := CongruenceSubgroup)}`(Gamma N).index = Nat.card (ZMod N) * (Gamma1 N).index`.
+* Prime-factorization formula for {forward_lean (ns := CongruenceSubgroup)}`(Gamma N).index`
+  ({forward (full := CongruenceSubgroup.index_Gamma_eq_prod_factorization)}`index_Gamma_eq_prod_factorization`).
+* Powers deepen the level: $`\gamma \in \Gamma(a)` and $`d \mid a` give $`\gamma^d \in \Gamma(d a)`
+  ({forward (full := CongruenceSubgroup.pow_mem_Gamma_mul)}`pow_mem_Gamma_mul`), and iterating,
+  $`\gamma \in \Gamma(N c)` gives $`\gamma^{N^k} \in \Gamma(N^{k + 1} c)`
+  ({forward (full := CongruenceSubgroup.pow_pow_mem_Gamma_pow_mul)}`pow_pow_mem_Gamma_pow_mul`).
+* Order obstructions in $`\operatorname{SL}_2(\mathbb{Z})`: if $`\Gamma(N) \le \Delta`, then
+  {forward_lean (ns := CongruenceSubgroup)}`Nat.card (Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ (Δ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)).normalCore) ∣ Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod N))`,
+  via the canonical surjective reduction {forward}`CongruenceSubgroup.slZModToQuotientNormalCore` (finite-order divisibility for
+  $`N \ne 0`, and trivial $`\mathbb{N}`-divisibility $`\mid 0` at $`N = 0`).
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer, 2005, §1.2.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton, 1971,
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, GTM 228, Springer, 2005, §1.2.
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton, 1971,
   §1.6.
 -/
 
@@ -46,11 +56,14 @@ namespace CongruenceSubgroup
 
 attribute [local instance] Gamma_normal
 
-/-! ### Principal quotients and `Γ₁(N) ⧸ Γ(N) ≃* Multiplicative (ZMod N)` -/
+/-! ### Principal quotients and
+$`\Gamma_1(N) / \Gamma(N) \simeq_{*} \operatorname{Multiplicative}(\operatorname{ZMod}(N))` -/
 
-/-- The upper-right-entry homomorphism `Γ₁(N) →* Multiplicative (ZMod N)` sending `γ` to
-`Multiplicative.ofAdd (γ 0 1 : ZMod N)`. Since matrices in `Γ₁(N)` are congruent to `!![1, *; 0, 1]`
-modulo `N`, matrix multiplication adds their upper-right entries modulo `N`. -/
+/-- The upper-right-entry homomorphism from $`\Gamma_1(N)` to
+$`\operatorname{Multiplicative}(\operatorname{ZMod}(N))` given by
+{lean}`fun γ : Gamma1 N ↦ Multiplicative.ofAdd (γ.val 0 1 : ZMod N)`. Since matrices in $`\Gamma_1(N)` are congruent to
+$`\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}` modulo {lean}`N`, matrix multiplication adds their
+upper-right entries modulo {lean}`N`. -/
 def gamma1UpperRightHom (N : ℕ) : Gamma1 N →* Multiplicative (ZMod N) where
   toFun g := Multiplicative.ofAdd (g.val 0 1 : ZMod N)
   map_one' := by simp
@@ -63,26 +76,26 @@ def gamma1UpperRightHom (N : ℕ) : Gamma1 N →* Multiplicative (ZMod N) where
       Int.cast_mul, hA00, hB11, one_mul, mul_one]
     exact add_comm _ _
 
-/-- Evaluation formula for `gamma1UpperRightHom`. -/
+/-- Evaluation formula for {name}`gamma1UpperRightHom`. -/
 theorem gamma1UpperRightHom_apply (N : ℕ) (g : Gamma1 N) :
     gamma1UpperRightHom N g = Multiplicative.ofAdd (g.val 0 1 : ZMod N) := (rfl)
 
-/-- Converting the value of `gamma1UpperRightHom N g` back to `ZMod N` yields the upper-right
-entry `g 0 1` modulo `N`. -/
+/-- Converting the value of {lean}`gamma1UpperRightHom N g` back to {lean}`ZMod N` yields the
+upper-right entry {lean}`(g : SL(2, ℤ)) 0 1` modulo {lean}`N`. -/
 @[simp]
 theorem toAdd_gamma1UpperRightHom_apply (N : ℕ) (g : Gamma1 N) :
     Multiplicative.toAdd (gamma1UpperRightHom N g) = (g.val 0 1 : ZMod N) := by
   rw [gamma1UpperRightHom_apply, toAdd_ofAdd]
 
-/-- Powers of the translation matrix `ModularGroup.T` witness surjectivity of
-`gamma1UpperRightHom N` at every level `N : ℕ`. -/
+/-- Powers of the translation matrix {name}`ModularGroup.T` witness surjectivity of
+{lean}`gamma1UpperRightHom N` at every level $`N : \mathbb{N}`. -/
 theorem gamma1UpperRightHom_surjective (N : ℕ) :
     Function.Surjective (gamma1UpperRightHom N) := fun x ↦ by
   obtain ⟨z, hz⟩ := ZMod.intCast_surjective (Multiplicative.toAdd x)
   exact ⟨⟨ModularGroup.T ^ z, T_zpow_mem_Gamma1 N z⟩,
     Multiplicative.toAdd.injective (by simp [ModularGroup.coe_T_zpow, hz])⟩
 
-/-- Inside `Γ₁(N)`, the kernel of the upper-right entry modulo `N` is `Γ(N)`. -/
+/-- Inside $`\Gamma_1(N)`, the kernel of the upper-right entry modulo {lean}`N` is $`\Gamma(N)`. -/
 @[simp]
 theorem ker_gamma1UpperRightHom (N : ℕ) :
     (gamma1UpperRightHom N).ker = (Gamma N).subgroupOf (Gamma1 N) := by
@@ -92,38 +105,42 @@ theorem ker_gamma1UpperRightHom (N : ℕ) :
     ← Multiplicative.toAdd.injective.eq_iff, toAdd_gamma1UpperRightHom_apply, toAdd_one]
   exact ⟨fun hA01 ↦ ⟨hA00, hA01, hA10, hA11⟩, fun h ↦ h.2.1⟩
 
-/-- **Canonical isomorphism `(Γ₁(N) ⧸ Γ(N)) ≃* Multiplicative (ZMod N)`.** -/
+/-- *Canonical isomorphism
+$`(\Gamma_1(N) / \Gamma(N)) \simeq_{*} \operatorname{Multiplicative}(\operatorname{ZMod}(N))`.* -/
 noncomputable def gamma1QuotientGammaEquiv (N : ℕ) :
     (Gamma1 N ⧸ (Gamma N).subgroupOf (Gamma1 N)) ≃* Multiplicative (ZMod N) :=
   QuotientGroup.liftEquiv ((Gamma N).subgroupOf (Gamma1 N))
     (gamma1UpperRightHom_surjective N) (ker_gamma1UpperRightHom N).symm
 
-/-- `gamma1QuotientGammaEquiv N` evaluates on coset representatives via `gamma1UpperRightHom N`. -/
+/-- {lean}`gamma1QuotientGammaEquiv N` evaluates on coset representatives via
+{lean}`gamma1UpperRightHom N`. -/
 @[simp]
 theorem gamma1QuotientGammaEquiv_mk (N : ℕ) (g : Gamma1 N) :
     gamma1QuotientGammaEquiv N (QuotientGroup.mk g) = gamma1UpperRightHom N g :=
   QuotientGroup.liftEquiv_mk _ _ _ g
 
-/-! ### Relative and global index formulas for `Γ(N)` -/
+/-! ### Relative and global index formulas for $`\Gamma(N)` -/
 
-/-- At every level `N : ℕ`, `(Gamma N).relIndex (Gamma1 N) = N`. For `N ≠ 0` this is the finite
-relative index `[Γ₁(N) : Γ(N)]`; at `N = 0` (`Γ₁(0) ⧸ Γ(0) ≃* Multiplicative ℤ` is infinite), the
-value `0` reflects Lean/Mathlib's `Subgroup.relIndex` / `Nat.card` convention for infinite
-index. -/
+/-- At every level $`N : \mathbb{N}`, {lean}`(Gamma N).relIndex (Gamma1 N) = N`. For $`N \ne 0` this
+is the finite relative index $`[\Gamma_1(N) : \Gamma(N)]`; at $`N = 0`
+($`\Gamma_1(0) / \Gamma(0) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})` is infinite), the
+value $`0` reflects Lean/Mathlib's {name}`Subgroup.relIndex` / {name}`Nat.card` convention for
+infinite index. -/
 theorem Gamma_relIndex_Gamma1 (N : ℕ) :
     (Gamma N).relIndex (Gamma1 N) = N := by
   rw [Subgroup.relIndex, Subgroup.index_eq_card,
     Nat.card_congr (gamma1QuotientGammaEquiv N).toEquiv,
     Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
 
-/-- Tower relation `(Gamma N).index = Nat.card (ZMod N) * (Gamma1 N).index`, valid at every level
-`N : ℕ` (for `N ≠ 0` this relates finite indices; at `N = 0` both sides are `0` by the infinite
-index/cardinality convention). -/
+/-- Tower relation {lean}`(Gamma N).index = Nat.card (ZMod N) * (Gamma1 N).index`, valid at every
+level $`N : \mathbb{N}` (for $`N \ne 0` this relates finite indices; at $`N = 0` both sides are $`0`
+by the infinite index/cardinality convention). -/
 theorem index_Gamma_eq_card_zmod_mul_Gamma1_index (N : ℕ) :
     (Gamma N).index = Nat.card (ZMod N) * (Gamma1 N).index := by
   rw [← Subgroup.relIndex_mul_index (Gamma_le_Gamma1 N), Gamma_relIndex_Gamma1, Nat.card_zmod]
 
-/-- For `N ≠ 0`, `[SL₂(ℤ) : Γ(N)] = ∏_{p^k ∥ N} p^{3k - 2}(p² - 1)`. -/
+/-- For $`N \ne 0`,
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma(N)] = \prod_{p^k \parallel N} p^{3k - 2}(p^2 - 1)`. -/
 theorem index_Gamma_eq_prod_factorization {N : ℕ} (hN : N ≠ 0) :
     (Gamma N).index = N.factorization.prod fun p k ↦ p ^ (3 * k - 2) * (p ^ 2 - 1) := by
   rw [index_Gamma, Matrix.natCard_SL_zmod_eq_prod_factorization hN]
@@ -133,10 +150,11 @@ theorem index_Gamma_eq_prod_factorization {N : ℕ} (hN : N ≠ 0) :
   rw [← Matrix.natCard_SL_zmod_pow (by omega),
     TauCeti.natCard_SL_fin_two_zmod_prime_pow hp' hk]
 
-/-! ### Powers of matrices of `Γ(a)` -/
+/-! ### Powers of matrices of $`\Gamma(a)` -/
 
-/-- **Powers deepen the level.** If `γ ≡ 1 mod a` and `d ∣ a`, then `γ ^ d ≡ 1 mod d a`. In
-particular `Γ(a) ⧸ Γ(d a)` has exponent dividing `d`. -/
+/-- *Powers deepen the level.* If $`\gamma \equiv 1 \pmod{a}` and $`d \mid a`, then
+$`\gamma^d \equiv 1 \pmod{d a}`. In particular $`\Gamma(a) / \Gamma(d a)` has exponent dividing
+{lean}`d`. -/
 theorem pow_mem_Gamma_mul {a d : ℕ} (hd : d ∣ a) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma a) :
     γ ^ d ∈ Gamma (d * a) := by
   have hdvd : ∀ i j,
@@ -165,7 +183,8 @@ theorem pow_mem_Gamma_mul {a d : ℕ} (hd : d ∣ a) {γ : SL(2, ℤ)} (hγ : γ
   refine Gamma_mem'.mpr (Subtype.ext ?_)
   simp only [map_pow, coe_pow, hγE, TauCeti.one_add_pow_of_sq_eq_zero hEE, hdE, add_zero, coe_one]
 
-/-- Iterating `pow_mem_Gamma_mul`: if `γ ≡ 1 mod N c`, then `γ ^ (N ^ k) ≡ 1 mod N ^ (k + 1) c`. -/
+/-- Iterating {name}`pow_mem_Gamma_mul`: if $`\gamma \equiv 1 \pmod{N c}`, then
+$`\gamma^{N^k} \equiv 1 \pmod{N^{k + 1} c}`. -/
 theorem pow_pow_mem_Gamma_pow_mul {N c : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma (N * c)) (k : ℕ) :
     γ ^ N ^ k ∈ Gamma (N ^ (k + 1) * c) := by
   induction k with
@@ -175,17 +194,21 @@ theorem pow_pow_mem_Gamma_pow_mul {N c : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Ga
     convert pow_mem_Gamma_mul (Dvd.dvd.mul_right (dvd_pow_self N k.add_one_ne_zero) c) ih using 2
     ring
 
-/-! ### Order obstructions in `SL₂(ℤ)` -/
+/-! ### Order obstructions in $`\operatorname{SL}_2(\mathbb{Z})` -/
 
-/-- When `Γ(N) ≤ Δ`, the canonical surjective homomorphism `SL₂(ℤ/Nℤ) →* SL₂(ℤ) ⧸ Δ.normalCore`
-obtained by composing `(quotientGammaEquiv N).symm` with the canonical projection
-`SL₂(ℤ) ⧸ Γ(N) →* SL₂(ℤ) ⧸ Δ.normalCore` induced by `Γ(N) ≤ Δ.normalCore`. -/
+/-- When $`\Gamma(N) \le \Delta`, the canonical surjective homomorphism from
+$`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` to
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` obtained by composing
+{lean}`(quotientGammaEquiv N).symm` with the canonical projection from
+$`\operatorname{SL}_2(\mathbb{Z}) / \Gamma(N)` to
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` induced by
+{lean}`Γ(N) ≤ Δ.normalCore`. -/
 noncomputable def slZModToQuotientNormalCore {N : ℕ} {Δ : Subgroup SL(2, ℤ)} (h : Gamma N ≤ Δ) :
     SL(2, ZMod N) →* SL(2, ℤ) ⧸ Δ.normalCore :=
   (TauCeti.QuotientGroup.mapOfLE (Subgroup.normal_le_normalCore.mpr h)).comp
     (quotientGammaEquiv N).symm.toMonoidHom
 
-/-- Evaluation of `slZModToQuotientNormalCore` on reductions of integer matrices. -/
+/-- Evaluation of {name}`slZModToQuotientNormalCore` on reductions of integer matrices. -/
 @[simp]
 theorem slZModToQuotientNormalCore_map_intCast {N : ℕ} {Δ : Subgroup SL(2, ℤ)} (h : Gamma N ≤ Δ)
     (γ : SL(2, ℤ)) :
@@ -194,16 +217,17 @@ theorem slZModToQuotientNormalCore_map_intCast {N : ℕ} {Δ : Subgroup SL(2, �
   rw [slZModToQuotientNormalCore, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     ← quotientGammaEquiv_mk, MulEquiv.symm_apply_apply, TauCeti.QuotientGroup.mapOfLE_mk]
 
-/-- The canonical reduction homomorphism `SL₂(ℤ/Nℤ) →* SL₂(ℤ) ⧸ Δ.normalCore` is surjective. -/
+/-- The canonical reduction homomorphism from $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})` to
+$`\operatorname{SL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Delta)` is surjective. -/
 theorem slZModToQuotientNormalCore_surjective {N : ℕ} {Δ : Subgroup SL(2, ℤ)} (h : Gamma N ≤ Δ) :
     Function.Surjective (slZModToQuotientNormalCore h) :=
   (TauCeti.QuotientGroup.mapOfLE_surjective _).comp (quotientGammaEquiv N).symm.surjective
 
-/-- **Order obstruction in `SL₂(ℤ)`:** if `Γ(N) ≤ Δ`, then
-`Nat.card (SL(2, ℤ) ⧸ Δ.normalCore) ∣ Nat.card SL(2, ZMod N)`. For `N ≠ 0`, `SL(2, ZMod N)` is
-finite and this is divisibility of finite group orders; at `N = 0` (`ZMod 0 = ℤ`),
-`Nat.card SL(2, ZMod 0) = 0` because `SL₂(ℤ)` is infinite, so the `ℕ`-divisibility holds
-trivially. -/
+/-- *Order obstruction in $`\operatorname{SL}_2(\mathbb{Z})`:* if $`\Gamma(N) \le \Delta`, then
+{lean}`Nat.card (SL(2, ℤ) ⧸ Δ.normalCore) ∣ Nat.card SL(2, ZMod N)`. For $`N \ne 0`,
+{lean}`SL(2, ZMod N)` is finite and this is divisibility of finite group orders; at $`N = 0`
+({lean}`ZMod 0 = ℤ`), {lean}`Nat.card SL(2, ZMod 0) = 0` because $`\operatorname{SL}_2(\mathbb{Z})`
+is infinite, so the $`\mathbb{N}`-divisibility holds trivially. -/
 theorem card_quotient_normalCore_dvd_of_Gamma_le {N : ℕ} {Δ : Subgroup SL(2, ℤ)}
     (h : Gamma N ≤ Δ) :
     Nat.card (SL(2, ℤ) ⧸ Δ.normalCore) ∣ Nat.card SL(2, ZMod N) :=

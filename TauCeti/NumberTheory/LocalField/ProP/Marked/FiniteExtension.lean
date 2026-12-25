@@ -8,15 +8,18 @@ module
 public import TauCeti.NumberTheory.LocalField.ProP.Marked.Basic
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Map
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.MaximalProPExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked local presentations along finite extensions
 
-For a finite extension `L/K`, the induced map `G_L(p) → G_K(p)` can be read in any
-presentation of `G_K(p)`. When `q(L) ≠ 2`, the marked normal form for `G_L(p)` gives a
-homomorphism from its one-relator presentation to that of `G_K(p)`, with the same cyclotomic
+For a finite extension $`L/K`, the induced map $`G_L(p) \to G_K(p)` can be read in any
+presentation of $`G_K(p)`. When $`q(L) \ne 2`, the marked normal form for $`G_L(p)` gives a
+homomorphism from its one-relator presentation to that of $`G_K(p)`, with the same cyclotomic
 values on the images of its marked generators. The image is open and its index divides
-`[L : K]`.
+$`[L : K]`.
 
 The target presentation is arbitrary: the extension may change the arithmetic branch and the
 number of generators. In general this homomorphism is not injective. In particular, the images
@@ -24,15 +27,15 @@ of the source generators need not be a generating family of the target.
 
 ## Main results
 
-* `TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two_finiteExtension`: the nonexceptional
-  marked presentation of `G_L(p)`, together with its map to any presentation of `G_K(p)`, the
+* {forward}`TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two_finiteExtension`: the nonexceptional
+  marked presentation of $`G_L(p)`, together with its map to any presentation of $`G_K(p)`, the
   commuting square with the Galois map, and the orientation values on the mapped generators.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106-132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106-132,
   Theorem 7.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.5.12).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.5.12).
 -/
 
 public section
@@ -45,12 +48,13 @@ variable (p : ℕ) [Fact p.Prime] (K L : Type) [Field K] [Field L]
   [Algebra ℚ_[p] L] [ValuativeExtension ℚ_[p] L]
   {P : Type*} [Group P] [TopologicalSpace P]
 
-/-- **Finite-extension compatibility of the nonexceptional marked presentation.** For `L/K`
-finite with `μ_p ⊆ K` and `q(L) ≠ 2`, choose the marked normal form `e` of `G_L(p)` so that its
-map `φ` to any presentation `mK` of `G_K(p)` commutes with the map induced by the embedding
-`σ : L →ₐ[K] Kˢ`. The image of `φ` is open of index dividing `[L : K]`, and the orientation
-read through `mK` takes the prescribed values on the images of the marked generators.
-No containment of `L` in the maximal pro-`p` extension of `K` is required. -/
+/-- *Finite-extension compatibility of the nonexceptional marked presentation.* For $`L/K` finite
+with $`\mu_p \subseteq K` and $`q(L) \ne 2`, choose the marked normal form $`e` of $`G_L(p)` so that
+its map $`\varphi` to any presentation {lean}`mK` of $`G_K(p)` commutes with the map induced by the
+embedding $`\sigma` of type {lean}`L →ₐ[K] SeparableClosure K`. The image of $`\varphi` is open of
+index dividing $`[L : K]`, and the orientation read through {lean}`mK` takes the prescribed values
+on the images of the marked generators. No containment of {lean}`L` in the maximal pro-{lean}`p`
+extension of {lean}`K` is required. -/
 theorem absoluteGaloisGroupProP_marked_of_q_ne_two_finiteExtension
     (σ : L →ₐ[K] SeparableClosure K) (hmuK : ∃ ζ : K, IsPrimitiveRoot ζ p)
     (hq : localRootOfUnityOrder p L

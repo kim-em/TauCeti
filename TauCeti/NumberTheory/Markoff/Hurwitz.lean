@@ -14,11 +14,13 @@ import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Data.Int.Order.Units
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Markoff–Hurwitz level sets and their symmetries
 
 The Markoff–Hurwitz equation on ordered tuples is
-`∑ i, x i ^ 2 = a * (∏ i, x i) + k`. Its quadratic dependence on each coordinate
+$`\sum_i x_i^2 = a \prod_i x_i + k`. Its quadratic dependence on each coordinate
 gives a Vieta involution replacing that coordinate by the other root. These involutions,
 coordinate permutations and even sign changes generate a group preserving every level
 for a fixed coefficient. The coefficient-three, zero-level equation and its moves in
@@ -37,7 +39,7 @@ open scoped Pointwise
 
 variable {n : ℕ} {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The sum of the squares of the coordinates minus `a` times their product. -/
+/-- The sum of the squares of the coordinates minus {lean}`a` times their product. -/
 def markoffHurwitzForm (a : R) (x : Fin n → R) : R :=
   (∑ i, x i ^ 2) - a * ∏ i, x i
 
@@ -45,11 +47,12 @@ def markoffHurwitzForm (a : R) (x : Fin n → R) : R :=
 theorem markoffHurwitzForm_def (a : R) (x : Fin n → R) :
     markoffHurwitzForm a x = (∑ i, x i ^ 2) - a * ∏ i, x i := (rfl)
 
-/-- Ordered points of the Markoff–Hurwitz hypersurface of coefficient `a` and level `k`. -/
+/-- Ordered points of the Markoff–Hurwitz hypersurface of coefficient {lean}`a` and level {lean}`k`.
+-/
 def markoffHurwitzSet (n : ℕ) (a k : R) : Set (Fin n → R) :=
   {x | markoffHurwitzForm a x = k}
 
-/-- A tuple belongs to the level set exactly when its Markoff–Hurwitz form is `k`. -/
+/-- A tuple belongs to the level set exactly when its Markoff–Hurwitz form is {lean}`k`. -/
 theorem mem_markoffHurwitzSet_iff_markoffHurwitzForm_eq {a k : R} {x : Fin n → R} :
     x ∈ markoffHurwitzSet n a k ↔ markoffHurwitzForm a x = k := Iff.rfl
 
@@ -115,7 +118,7 @@ theorem comp_perm_mem_positiveMarkoffHurwitzSet_iff {a k : ℤ} {x : Fin n → �
 
 /-- The three-variable form with coefficient three is the classical Markoff form.
 
-Not a simp lemma: rewriting to `markoffForm` would stop the general `markoffHurwitzForm`
+Not a simp lemma: rewriting to {name}`markoffForm` would stop the general {name}`markoffHurwitzForm`
 simp lemmas from firing at coefficient three. -/
 theorem markoffHurwitzForm_three (x : Fin 3 → R) :
     markoffHurwitzForm 3 x = markoffForm x := by
@@ -124,7 +127,7 @@ theorem markoffHurwitzForm_three (x : Fin 3 → R) :
 
 /-- The three-variable zero level with coefficient three is the classical Markoff surface.
 
-Not a simp lemma: rewriting to `markoffSet` would stop the general `markoffHurwitzSet`
+Not a simp lemma: rewriting to {name}`markoffSet` would stop the general {name}`markoffHurwitzSet`
 simp lemmas from firing at coefficient three. -/
 theorem markoffHurwitzSet_three : markoffHurwitzSet 3 (3 : R) 0 = markoffSet R := by
   ext x
@@ -134,8 +137,8 @@ theorem markoffHurwitzSet_three : markoffHurwitzSet 3 (3 : R) 0 = markoffSet R :
 /-- The positive three-variable zero level with coefficient three is the classical positive
 Markoff locus.
 
-Not a simp lemma: rewriting to `positiveMarkoffTriples` would stop the general
-`positiveMarkoffHurwitzSet` simp lemmas from firing at coefficient three. -/
+Not a simp lemma: rewriting to {name}`positiveMarkoffTriples` would stop the general
+{name}`positiveMarkoffHurwitzSet` simp lemmas from firing at coefficient three. -/
 theorem positiveMarkoffHurwitzSet_three :
     positiveMarkoffHurwitzSet 3 3 0 = positiveMarkoffTriples := by
   ext x
@@ -143,7 +146,7 @@ theorem positiveMarkoffHurwitzSet_three :
 
 /-! ## Vieta involutions -/
 
-/-- The Vieta move at `i` replaces `x i` by `a * ∏_{j ≠ i} x j - x i`. -/
+/-- The Vieta move at {lean}`i` replaces {lean}`x i` by $`a \prod_{j \ne i} x_j - x_i`. -/
 def markoffHurwitzMove (a : R) (i : Fin n) (x : Fin n → R) : Fin n → R :=
   Function.update x i (a * (∏ j ∈ univ.erase i, x j) - x i)
 
@@ -176,7 +179,7 @@ theorem markoffHurwitzMove_markoffHurwitzMove (a : R) (i : Fin n) (x : Fin n →
     ring
   · simp [h]
 
-/-- The Vieta move at `i` as an involutive permutation of all ordered tuples. -/
+/-- The Vieta move at {lean}`i` as an involutive permutation of all ordered tuples. -/
 def markoffHurwitzMovePerm (a : R) (i : Fin n) : Equiv.Perm (Fin n → R) :=
   Function.Involutive.toPerm (markoffHurwitzMove a i) (markoffHurwitzMove_markoffHurwitzMove a i)
 

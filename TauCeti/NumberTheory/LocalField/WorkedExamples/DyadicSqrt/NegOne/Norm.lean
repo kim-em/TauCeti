@@ -9,18 +9,20 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.Defect.PadicTwo
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Filtration
 import TauCeti.NumberTheory.LocalField.Padic
 
-/-!
-# The conductor threshold for norms from `ℚ₂(i)`
+set_option doc.verso true
 
-The radicand `-1` has defect exponent one and `v₂(2) = 1`, so the depth-two principal units
-are norms. The square classes `1` and `5` have explicit sum-of-two-squares representatives.
-In depth one, `3` is a nonnorm. This verifies both sides of the conductor threshold in the
+/-!
+# The conductor threshold for norms from $`\mathbb{Q}_2(i)`
+
+The radicand $`-1` has defect exponent one and $`v_2(2) = 1`, so the depth-two principal units
+are norms. The square classes $`1` and $`5` have explicit sum-of-two-squares representatives.
+In depth one, $`3` is a nonnorm. This verifies both sides of the conductor threshold in the
 smallest ramified dyadic case.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, for the defect and norm computation.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1, for the dyadic Hilbert symbol.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, for the defect and norm computation.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1, for the dyadic Hilbert symbol.
 
 -/
 
@@ -31,7 +33,7 @@ open ValuativeRel
 
 namespace TauCeti
 
-/-- The depth-two principal units of `ℚ₂` are norms for radicand `-1`. -/
+/-- The depth-two principal units of $`\mathbb{Q}_2` are norms for radicand $`-1`. -/
 theorem unitFiltration_two_le_quadraticNormSubgroup_neg_one_padicTwo :
     unitFiltration ℚ_[2] 2 ≤ quadraticNormSubgroup (-1 : ℚ_[2]) := by
   have hd : defectExponent (-1 : ℚ_[2]ˣ) = 1 :=
@@ -42,17 +44,17 @@ theorem unitFiltration_two_le_quadraticNormSubgroup_neg_one_padicTwo :
   norm_num at h
   exact h
 
-/-- The unit norm class `1` has the representative `1 = 1² + 0²`. -/
+/-- The unit norm class $`1` has the representative $`1 = 1^2 + 0^2`. -/
 theorem exists_eq_sq_add_sq_one_padicTwo :
     ∃ x y : ℚ_[2], (1 : ℚ_[2]) = x ^ 2 + y ^ 2 :=
   ⟨1, 0, by norm_num⟩
 
-/-- The unit norm class `5` has the representative `5 = 1² + 2²`. -/
+/-- The unit norm class $`5` has the representative $`5 = 1^2 + 2^2`. -/
 theorem exists_eq_sq_add_sq_five_padicTwo :
     ∃ x y : ℚ_[2], (5 : ℚ_[2]) = x ^ 2 + y ^ 2 :=
   ⟨1, 2, by norm_num⟩
 
-/-- `3` is a depth-one principal unit which is not a norm from `ℚ₂(i)`. -/
+/-- $`3` is a depth-one principal unit which is not a norm from $`\mathbb{Q}_2(i)`. -/
 theorem three_mem_unitFiltration_one_notMem_quadraticNormSubgroup_neg_one_padicTwo :
     let b : ℚ_[2]ˣ := Units.mk0 3 (by norm_num)
     b ∈ unitFiltration ℚ_[2] 1 ∧ b ∉ quadraticNormSubgroup (-1 : ℚ_[2]) := by

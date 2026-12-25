@@ -14,79 +14,89 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.HilbertSymbolForm
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.NumberTheory.LocalField.Padic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hilbert symbol over `ℚ_2`
+# The Hilbert symbol over $`\mathbb{Q}_2`
 
-Write `a, b ∈ ℚ_2ˣ` as `a = 2 ^ α u` and `b = 2 ^ β v` with `u, v` units of `ℤ_2`. Serre's
-closed formula for the Hilbert symbol over `ℚ_2` is
+Write $`a, b \in \mathbb{Q}_2^x` as $`a = 2^{\alpha} u` and $`b = 2^{\beta} v` with $`u, v` units of
+$`\mathbb{Z}_2`. Serre's closed formula for the Hilbert symbol over $`\mathbb{Q}_2` is
 
-`(a, b) = (-1) ^ (ε(u) ε(v) + α ω(v) + β ω(u))`,
+$`(a, b) = (-1)^{\varepsilon(u) \varepsilon(v) + \alpha \omega(v) + \beta \omega(u)}`,
 
-where `ε(u) = (u − 1)/2` and `ω(u) = (u² − 1)/8` modulo `2` are the sign functions
-`TauCeti.serreEps` and `TauCeti.serreOmega`. The exponent lives in `ZMod 2`, and the sign is
-`(-1 : ℤˣ) ^ x` for `x : ZMod 2`. This explicit formula over `ℚ_2` pins down the sign
-convention of the local Hilbert symbol in residue characteristic `2`.
+where $`\varepsilon(u) = (u - 1)/2` and $`\omega(u) = (u^2 - 1)/8` modulo $`2` are the sign
+functions {name}`TauCeti.serreEps` and {name}`TauCeti.serreOmega`. The exponent lives in
+{lean}`ZMod 2`, and the sign is $`(-1 : \mathbb{Z}^x)^x` for $`x` in {lean}`ZMod 2`. This explicit
+formula over $`\mathbb{Q}_2` pins down the sign convention of the local Hilbert symbol in residue
+characteristic $`2`.
 
-The classes of `-1`, `2` and `5` form a `ZMod 2`-basis of `ℚ_2ˣ/(ℚ_2ˣ)²`: they generate it, since
-every unit of `ℤ_2` is `(-1) ^ ε(u) 5 ^ ω(u)` times a square
-(`TauCeti.exists_eq_neg_one_pow_mul_five_pow_mul_sq`), and they are independent because the symbol
-is nondegenerate on them. On these generators the symbol takes the values
+The classes of $`-1`, $`2` and $`5` form a {lean}`ZMod 2`-basis of
+$`\mathbb{Q}_2^x/(\mathbb{Q}_2^x)^2`: they generate it, since every unit of $`\mathbb{Z}_2` is
+$`(-1)^{\varepsilon}(u) 5^{\omega}(u)` times a square
+({name}`TauCeti.exists_eq_neg_one_pow_mul_five_pow_mul_sq`), and they are independent because the
+symbol is nondegenerate on them. On these generators the symbol takes the values
 
-* `(-1, 2) = (-1, 5) = (2, 2) = (5, 5) = +1`, and
-* `(-1, -1) = (2, 5) = −1`,
+* $`(-1, 2) = (-1, 5) = (2, 2) = (5, 5) = +1`, and
+* $`(-1, -1) = (2, 5) = -1`,
 
-so in coordinates `x₀, x₁, x₂` along `-1`, `2`, `5` it is `(-1) ^ (x₀ y₀ + x₁ y₂ + x₂ y₁)`. Read
-on the eight representatives `1, -1, 5, -5, 2, -2, 10, -10` of the square classes this gives the
-full `8 × 8` table of the symbol over `ℚ_2`, the check that pins the dyadic sign convention.
+so in coordinates $`x_0, x_1, x_2` along $`-1`, $`2`, $`5` it is
+$`(-1)^{x_0 y_0 + x_1 y_2 + x_2 y_1}`. Read on the eight representatives
+$`1, -1, 5, -5, 2, -2, 10, -10` of the square classes this gives the full $`8 \times 8` table of the
+symbol over $`\mathbb{Q}_2`, the check that pins the dyadic sign convention.
 
 ## Main results
 
-* `TauCeti.hilbertSymbol_padicTwo`: Serre's formula for the Hilbert symbol over `ℚ_2`.
-* `TauCeti.hilbertSymbol_padicTwo_of_eq_two_zpow_mul_intCast`: the same formula for `2 ^ α m` and
-  `2 ^ β n` with odd integers `m` and `n`, with `ε(m) = (m - 1)/2` and `ω(m) = (m² - 1)/8`.
-* `TauCeti.hilbertSymbol_natCast_natCast_padicTwo`: for odd natural numbers `m` and `n`,
-  `(m, n) = (-1) ^ ((m - 1)/2 · (n - 1)/2)` over `ℚ_2`.
-* `TauCeti.coe_hilbertSymbol_neg_one_natCast_padicTwo`,
-  `TauCeti.coe_hilbertSymbol_two_natCast_padicTwo`: for an odd natural number `n`,
-  `(-1, n) = χ₄(n)` and `(2, n) = χ₈(n)` over `ℚ_2`.
-* `TauCeti.hilbertSymbol_neg_one_neg_one_padicTwo`: `(-1, -1) = −1` over `ℚ_2`, that is `-1` is
-  not of the form `x² + y²` in `ℚ_2`.
-* `TauCeti.hilbertSymbol_two_five_padicTwo`: `(2, 5) = −1` over `ℚ_2`.
-* `TauCeti.hilbertSymbol_neg_one_two_padicTwo`, `TauCeti.hilbertSymbol_neg_one_five_padicTwo`,
-  `TauCeti.hilbertSymbol_five_five_padicTwo`: `(-1, 2) = (-1, 5) = (5, 5) = 1` over `ℚ_2`.
-* `TauCeti.padicTwoSquareClassBasis`: the classes of `-1`, `2`, `5` as a `ZMod 2`-basis of the
-  square-class group of `ℚ_2`.
-* `TauCeti.squareClass_eq_padicTwoSquareClassBasis_equivFun_symm`: the square class of `2 ^ β u`
-  has coordinates `(ε(u), β, ω(u))` in that basis.
-* `TauCeti.hilbertSymbolOnSquareClasses_padicTwo`: the symbol on square classes in the coordinates
-  of that basis.
-* `TauCeti.toMatrix_hilbertSymbolForm_padicTwo`: the Gram matrix of the `ZMod 2`-bilinear Hilbert
-  symbol form `TauCeti.hilbertSymbolForm` in that basis.
-* `TauCeti.squareClass_padicTwoSquareClassRep_bijective`: `1, -1, 5, -5, 2, -2, 10, -10` represent
-  each square class of `ℚ_2` exactly once.
-* `TauCeti.hilbertSymbol_padicTwoSquareClassRep`: the `8 × 8` table of the symbol on these
-  representatives.
+* {forward}`TauCeti.hilbertSymbol_padicTwo`: Serre's formula for the Hilbert symbol over
+  $`\mathbb{Q}_2`.
+* {forward}`TauCeti.hilbertSymbol_padicTwo_of_eq_two_zpow_mul_intCast`: the same formula for
+  $`2^{\alpha} m` and $`2^{\beta} n` with odd integers $`m` and $`n`, with
+  $`\varepsilon(m) = (m - 1)/2` and $`\omega(m) = (m^2 - 1)/8`.
+* {forward}`TauCeti.hilbertSymbol_natCast_natCast_padicTwo`: for odd natural numbers $`m` and $`n`,
+  $`(m, n) = (-1)^{(m - 1)/2 \cdot (n - 1)/2}` over $`\mathbb{Q}_2`.
+* {forward}`TauCeti.coe_hilbertSymbol_neg_one_natCast_padicTwo`,
+  {forward}`TauCeti.coe_hilbertSymbol_two_natCast_padicTwo`: for an odd natural number $`n`,
+  $`(-1, n) = \chi_4(n)` and $`(2, n) = \chi_8(n)` over $`\mathbb{Q}_2`.
+* {forward}`TauCeti.hilbertSymbol_neg_one_neg_one_padicTwo`: $`(-1, -1) = -1` over $`\mathbb{Q}_2`,
+  that is $`-1` is not of the form $`x^2 + y^2` in $`\mathbb{Q}_2`.
+* {forward}`TauCeti.hilbertSymbol_two_five_padicTwo`: $`(2, 5) = -1` over $`\mathbb{Q}_2`.
+* {forward}`TauCeti.hilbertSymbol_neg_one_two_padicTwo`,
+  {forward}`TauCeti.hilbertSymbol_neg_one_five_padicTwo`,
+  {forward}`TauCeti.hilbertSymbol_five_five_padicTwo`: $`(-1, 2) = (-1, 5) = (5, 5) = 1` over
+  $`\mathbb{Q}_2`.
+* {forward}`TauCeti.padicTwoSquareClassBasis`: the classes of $`-1`, $`2`, $`5` as a
+  {lean}`ZMod 2`-basis of the square-class group of $`\mathbb{Q}_2`.
+* {forward}`TauCeti.squareClass_eq_padicTwoSquareClassBasis_equivFun_symm`: the square class of
+  $`2^{\beta} u` has coordinates $`(\varepsilon(u), \beta, \omega(u))` in that basis.
+* {forward}`TauCeti.hilbertSymbolOnSquareClasses_padicTwo`: the symbol on square classes in the
+  coordinates of that basis.
+* {forward}`TauCeti.toMatrix_hilbertSymbolForm_padicTwo`: the Gram matrix of the
+  {lean}`ZMod 2`-bilinear Hilbert symbol form {name}`TauCeti.hilbertSymbolForm` in that basis.
+* {forward}`TauCeti.squareClass_padicTwoSquareClassRep_bijective`: $`1, -1, 5, -5, 2, -2, 10, -10`
+  represent each square class of $`\mathbb{Q}_2` exactly once.
+* {forward}`TauCeti.hilbertSymbol_padicTwoSquareClassRep`: the $`8 \times 8` table of the symbol on
+  these representatives.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2, Theorem 1.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2, Theorem 1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `2` as a unit of `ℚ_2`. -/
+/-- $`2` as a unit of $`\mathbb{Q}_2`. -/
 private noncomputable abbrev unitTwo : ℚ_[2]ˣ := Units.mk0 2 two_ne_zero
 
-/-- `5` as a unit of `ℚ_2`. -/
+/-- $`5` as a unit of $`\mathbb{Q}_2`. -/
 private noncomputable abbrev unitFive : ℚ_[2]ˣ := Units.mk0 5 (by norm_num)
 
 private theorem two_ne_zero_padicTwo : (2 : ℚ_[2]) ≠ 0 := two_ne_zero
 
-/-- An element `a = 2 ^ β u` of `ℚ_2ˣ`, with `u` a unit of `ℤ_2`, is `2 ^ β (-1) ^ ε(u) 5 ^ ω(u)`
-times a square. -/
+/-- An element $`a = 2^{\beta} u` of $`\mathbb{Q}_2^x`, with {lean}`u` a unit of $`\mathbb{Z}_2`, is
+$`2^{\beta} (-1)^{\varepsilon}(u) 5^{\omega}(u)` times a square. -/
 private theorem exists_eq_two_zpow_mul_neg_one_zpow_mul_unitFive_zpow_mul_sq {a : ℚ_[2]ˣ} {β : ℤ}
     {u : ℤ_[2]ˣ} (ha : (a : ℚ_[2]) = 2 ^ β * u) :
     ∃ w : ℚ_[2]ˣ, a = unitTwo ^ β * (-1) ^ ((serreEps u).val : ℤ) *
@@ -101,7 +111,7 @@ private theorem exists_eq_two_zpow_mul_neg_one_zpow_mul_unitFive_zpow_mul_sq {a 
   push_cast [h5]
   ring
 
-/-- Expansion of the symbol in its second argument along the generators `2`, `-1`, `5`. -/
+/-- Expansion of the symbol in its second argument along the generators $`2`, $`-1`, $`5`. -/
 private theorem hilbertSymbol_eq_of_eq_two_zpow_mul (c b : ℚ_[2]ˣ) {β : ℤ} {v : ℤ_[2]ˣ}
     (hb : (b : ℚ_[2]) = 2 ^ β * v) :
     hilbertSymbol c b = hilbertSymbol c unitTwo ^ β *
@@ -112,14 +122,14 @@ private theorem hilbertSymbol_eq_of_eq_two_zpow_mul (c b : ℚ_[2]ˣ) {β : ℤ}
   simp only [hilbertSymbol_mul_right two_ne_zero_padicTwo,
     hilbertSymbol_zpow_right two_ne_zero_padicTwo, mul_assoc]
 
-/-- Every element of `ℚ_2ˣ` is `2 ^ β` times a unit of `ℤ_2`. -/
+/-- Every element of $`\mathbb{Q}_2^x` is $`2^{\beta}` times a unit of $`\mathbb{Z}_2`. -/
 private theorem exists_eq_two_zpow_mul (b : ℚ_[2]ˣ) :
     ∃ (β : ℤ) (v : ℤ_[2]ˣ), (b : ℚ_[2]) = 2 ^ β * v := by
   obtain ⟨v, hv⟩ := Padic.exists_eq_zpow_valuation_mul b.ne_zero
   exact ⟨_, v, by exact_mod_cast hv⟩
 
-/-- For a nonsquare `c`, the symbol `(c, ·)` is nontrivial on one of the generators `2`, `-1`,
-`5` of `ℚ_2ˣ/(ℚ_2ˣ)²`. -/
+/-- For a nonsquare {lean}`c`, the symbol $`(c, \cdot)` is nontrivial on one of the generators $`2`,
+$`-1`, $`5` of $`\mathbb{Q}_2^x/(\mathbb{Q}_2^x)^2`. -/
 private theorem not_hilbertSymbol_generators_eq_one {c : ℚ_[2]ˣ} (hc : ¬IsSquare c)
     (ht : hilbertSymbol c unitTwo = 1) (hm : hilbertSymbol c (-1) = 1)
     (hf : hilbertSymbol c unitFive = 1) : False := by
@@ -130,22 +140,23 @@ private theorem not_hilbertSymbol_generators_eq_one {c : ℚ_[2]ˣ} (hc : ¬IsSq
   rw [hilbertSymbol_eq_of_eq_two_zpow_mul c b hv, ht, hm, hf] at hb
   simp at hb
 
-/-- `(-1, 2) = 1` over `ℚ_2`: `2 = 1² + 1²`. -/
+/-- $`(-1, 2) = 1` over $`\mathbb{Q}_2`: $`2 = 1^2 + 1^2`. -/
 theorem hilbertSymbol_neg_one_two_padicTwo :
     hilbertSymbol (-1 : ℚ_[2]ˣ) (Units.mk0 2 two_ne_zero) = 1 :=
   (hilbertSymbol_eq_one_iff _ _).mpr ⟨1, 1, by norm_num⟩
 
-/-- `(-1, 5) = 1` over `ℚ_2`: `5 = 1² + 2²`. -/
+/-- $`(-1, 5) = 1` over $`\mathbb{Q}_2`: $`5 = 1^2 + 2^2`. -/
 theorem hilbertSymbol_neg_one_five_padicTwo :
     hilbertSymbol (-1 : ℚ_[2]ˣ) (Units.mk0 5 (by norm_num)) = 1 :=
   (hilbertSymbol_eq_one_iff _ _).mpr ⟨1, 2, by norm_num⟩
 
-/-- `(5, 5) = 1` over `ℚ_2`: `5 = 5² − 5 · 2²`. -/
+/-- $`(5, 5) = 1` over $`\mathbb{Q}_2`: $`5 = 5^2 - 5 \cdot 2^2`. -/
 theorem hilbertSymbol_five_five_padicTwo :
     hilbertSymbol (Units.mk0 (5 : ℚ_[2]) (by norm_num)) (Units.mk0 5 (by norm_num)) = 1 :=
   (hilbertSymbol_eq_one_iff _ _).mpr ⟨5, 2, by norm_num⟩
 
-/-- `(-1, -1) = −1` over `ℚ_2`: `-1` is not of the form `x² + y²` with `x, y ∈ ℚ_2`. -/
+/-- $`(-1, -1) = -1` over $`\mathbb{Q}_2`: $`-1` is not of the form $`x^2 + y^2` with
+$`x, y \in \mathbb{Q}_2`. -/
 theorem hilbertSymbol_neg_one_neg_one_padicTwo : hilbertSymbol (-1 : ℚ_[2]ˣ) (-1) = -1 := by
   -- `-1` is a nonsquare, and `(-1, 2) = (-1, 5) = +1`, so `(-1, -1)` must be `−1`.
   have hc : ¬IsSquare (-1 : ℚ_[2]ˣ) := by
@@ -154,7 +165,8 @@ theorem hilbertSymbol_neg_one_neg_one_padicTwo : hilbertSymbol (-1 : ℚ_[2]ˣ) 
   exact (Int.units_eq_one_or _).resolve_left fun h ↦ not_hilbertSymbol_generators_eq_one hc
     hilbertSymbol_neg_one_two_padicTwo h hilbertSymbol_neg_one_five_padicTwo
 
-/-- `(2, 5) = −1` over `ℚ_2`: `5` is not of the form `x² − 2 y²` with `x, y ∈ ℚ_2`. -/
+/-- $`(2, 5) = -1` over $`\mathbb{Q}_2`: $`5` is not of the form $`x^2 - 2 y^2` with
+$`x, y \in \mathbb{Q}_2`. -/
 theorem hilbertSymbol_two_five_padicTwo :
     hilbertSymbol (Units.mk0 (2 : ℚ_[2]) two_ne_zero) (Units.mk0 5 (by norm_num)) = -1 := by
   -- `5` is a nonsquare, and `(5, -1) = (5, 5) = +1`, so `(5, 2)` must be `−1`.
@@ -166,12 +178,12 @@ theorem hilbertSymbol_two_five_padicTwo :
     (by rw [hilbertSymbol_comm]; exact hilbertSymbol_neg_one_five_padicTwo)
     hilbertSymbol_five_five_padicTwo
 
-/-- **Serre's formula for the Hilbert symbol over `ℚ_2`.** For `a = 2 ^ α u` and `b = 2 ^ β v`
-with `u, v` units of `ℤ_2`,
+/-- *Serre's formula for the Hilbert symbol over $`\mathbb{Q}_2`.* For $`a = 2^{\alpha} u` and
+$`b = 2^{\beta} v` with $`u, v` units of $`\mathbb{Z}_2`,
 
-`(a, b) = (-1) ^ (ε(u) ε(v) + α ω(v) + β ω(u))`,
+$`(a, b) = (-1)^{\varepsilon(u) \varepsilon(v) + \alpha \omega(v) + \beta \omega(u)}`,
 
-with the exponent computed in `ZMod 2`. -/
+with the exponent computed in {lean}`ZMod 2`. -/
 theorem hilbertSymbol_padicTwo {a b : ℚ_[2]ˣ} {α β : ℤ} {u v : ℤ_[2]ˣ}
     (ha : (a : ℚ_[2]) = 2 ^ α * u) (hb : (b : ℚ_[2]) = 2 ^ β * v) :
     hilbertSymbol a b = (-1 : ℤˣ) ^ (serreEps u * serreEps v + (α : ZMod 2) * serreOmega v +
@@ -200,10 +212,10 @@ theorem hilbertSymbol_padicTwo {a b : ℚ_[2]ˣ} {α β : ℤ} {u v : ℤ_[2]ˣ}
   simp only [Int.cast_natCast, ZMod.natCast_zmod_val]
   ring
 
-/-- **Serre's formula over `ℚ_2` for integers.** For `a = 2 ^ α m` and `b = 2 ^ β n` with odd
-integers `m` and `n`,
+/-- *Serre's formula over $`\mathbb{Q}_2` for integers.* For $`a = 2^{\alpha} m` and
+$`b = 2^{\beta} n` with odd integers {lean}`m` and {lean}`n`,
 
-`(a, b) = (-1) ^ ((m - 1)/2 · (n - 1)/2 + α (n² - 1)/8 + β (m² - 1)/8)`. -/
+$`(a, b) = (-1)^{(m - 1)/2 \cdot (n - 1)/2 + \alpha (n^2 - 1)/8 + \beta (m^2 - 1)/8}`. -/
 theorem hilbertSymbol_padicTwo_of_eq_two_zpow_mul_intCast {a b : ℚ_[2]ˣ} {α β m n : ℤ}
     (hm : Odd m) (hn : Odd n) (ha : (a : ℚ_[2]) = 2 ^ α * m) (hb : (b : ℚ_[2]) = 2 ^ β * n) :
     hilbertSymbol a b = (-1 : ℤˣ) ^ ((((m - 1) / 2 * ((n - 1) / 2) + α * ((n ^ 2 - 1) / 8) +
@@ -218,9 +230,10 @@ theorem hilbertSymbol_padicTwo_of_eq_two_zpow_mul_intCast {a b : ℚ_[2]ˣ} {α 
     serreOmega_eq_intCast_of_coe_eq_intCast hun.unit_spec]
   simp only [Int.cast_add, Int.cast_mul]
 
-/-- **The Hilbert symbol of two odd natural numbers over `ℚ_2`**: `(m, n) = (-1) ^ ((m - 1)/2 ·
-(n - 1)/2)`, which is `-1` exactly when `m ≡ n ≡ 3 (mod 4)`. This is the dyadic factor of the
-product formula behind quadratic reciprocity. -/
+/-- *The Hilbert symbol of two odd natural numbers over $`\mathbb{Q}_2`*:
+$`(m, n) = (-1)^{((m - 1)/2 \cdot (n - 1)/2)}`, which is $`-1` exactly when
+$`m \equiv n \equiv 3 (\operatorname{mod}(4))`. This is the dyadic factor of the product formula
+behind quadratic reciprocity. -/
 theorem hilbertSymbol_natCast_natCast_padicTwo {m n : ℕ} (hm : Odd m) (hn : Odd n) :
     hilbertSymbol (Units.mk0 (m : ℚ_[2]) (Nat.cast_ne_zero.2 hm.pos.ne'))
       (Units.mk0 (n : ℚ_[2]) (Nat.cast_ne_zero.2 hn.pos.ne')) = (-1) ^ (m / 2 * (n / 2)) := by
@@ -231,9 +244,10 @@ theorem hilbertSymbol_natCast_natCast_padicTwo {m n : ℕ} (hm : Odd m) (hn : Od
     show ((n : ℤ) - 1) / 2 = ((n / 2 : ℕ) : ℤ) by omega]
   simp only [zero_mul, add_zero, ← Nat.cast_mul, Int.cast_natCast, uzpow_natCast]
 
-/-- **The Hilbert symbol of `-1` and an odd natural number over `ℚ_2`**: `(-1, n) = χ₄(n)`, which is
-`-1` exactly when `n ≡ 3 (mod 4)`. This is the dyadic factor of the product formula behind the
-first supplementary law of quadratic reciprocity. -/
+/-- *The Hilbert symbol of $`-1` and an odd natural number over $`\mathbb{Q}_2`*:
+$`(-1, n) = \chi_4(n)`, which is $`-1` exactly when $`n \equiv 3 (\operatorname{mod}(4))`. This is
+the dyadic factor of the product formula behind the first supplementary law of quadratic
+reciprocity. -/
 theorem coe_hilbertSymbol_neg_one_natCast_padicTwo {n : ℕ} (hn : Odd n) :
     ((hilbertSymbol (-1) (Units.mk0 (n : ℚ_[2]) (Nat.cast_ne_zero.2 hn.pos.ne')) : ℤˣ) : ℤ) =
       ZMod.χ₄ n := by
@@ -242,9 +256,10 @@ theorem coe_hilbertSymbol_neg_one_natCast_padicTwo {n : ℕ} (hn : Odd n) :
   simp only [serreEps_neg_one, one_mul, Int.cast_zero, zero_mul, add_zero]
   rw [coe_neg_one_uzpow_serreEps, hun.unit_spec, map_natCast]
 
-/-- **The Hilbert symbol of `2` and an odd natural number over `ℚ_2`**: `(2, n) = χ₈(n)`, which is
-`-1` exactly when `n ≡ ±3 (mod 8)`. This is the dyadic factor of the product formula behind the
-second supplementary law of quadratic reciprocity. -/
+/-- *The Hilbert symbol of $`2` and an odd natural number over $`\mathbb{Q}_2`*:
+$`(2, n) = \chi_8(n)`, which is $`-1` exactly when $`n \equiv \pm3 (\operatorname{mod}(8))`. This is
+the dyadic factor of the product formula behind the second supplementary law of quadratic
+reciprocity. -/
 theorem coe_hilbertSymbol_two_natCast_padicTwo {n : ℕ} (hn : Odd n) :
     ((hilbertSymbol (Units.mk0 (2 : ℚ_[2]) two_ne_zero)
         (Units.mk0 (n : ℚ_[2]) (Nat.cast_ne_zero.2 hn.pos.ne')) : ℤˣ) : ℤ) = ZMod.χ₈ n := by
@@ -253,14 +268,14 @@ theorem coe_hilbertSymbol_two_natCast_padicTwo {n : ℕ} (hn : Odd n) :
   simp only [serreEps_one, zero_mul, zero_add, Int.cast_one, one_mul, Int.cast_zero, add_zero]
   rw [coe_neg_one_uzpow_serreOmega, hun.unit_spec, map_natCast]
 
-/-! ### The symbol on a basis of the square classes, and the `8 × 8` table -/
+/-! ### The symbol on a basis of the square classes, and the $`8 \times 8` table -/
 
-/-- The unit `(-1) ^ c₀ 5 ^ c₂` of `ℤ_2`. -/
+/-- The unit $`(-1)^c_0 5^c_2` of $`\mathbb{Z}_2`. -/
 private noncomputable def unitPart (c : Fin 3 → ZMod 2) : ℤ_[2]ˣ :=
   (-1) ^ (c 0).val * isUnit_five_padicInt.unit ^ (c 2).val
 
-/-- The element `(-1) ^ c₀ 2 ^ c₁ 5 ^ c₂` of `ℚ_2ˣ`, the representative of the square class with
-coordinates `c` in the basis `-1`, `2`, `5`. -/
+/-- The element $`(-1)^c_0 2^c_1 5^c_2` of $`\mathbb{Q}_2^x`, the representative of the square class
+with coordinates {lean}`c` in the basis $`-1`, $`2`, $`5`. -/
 private noncomputable def basisProd (c : Fin 3 → ZMod 2) : ℚ_[2]ˣ :=
   (-1) ^ (c 0).val * unitTwo ^ (c 1).val * unitFive ^ (c 2).val
 
@@ -279,8 +294,8 @@ private theorem coe_basisProd (c : Fin 3 → ZMod 2) :
   simp [basisProd, unitPart, -ZMod.natCast_val, h5]
   ring
 
-/-- Serre's formula read on the basis `-1`, `2`, `5`: the symbol is `(-1) ^ B(c, d)` for the
-bilinear form `B(c, d) = c₀ d₀ + c₁ d₂ + c₂ d₁` over `ZMod 2`. -/
+/-- Serre's formula read on the basis $`-1`, $`2`, $`5`: the symbol is $`(-1)^B(c, d)` for the
+bilinear form $`B(c, d) = c_0 d_0 + c_1 d_2 + c_2 d_1` over {lean}`ZMod 2`. -/
 private theorem hilbertSymbol_basisProd (c d : Fin 3 → ZMod 2) :
     hilbertSymbol (basisProd c) (basisProd d) =
       (-1 : ℤˣ) ^ (c 0 * d 0 + c 1 * d 2 + c 2 * d 1) := by
@@ -290,7 +305,7 @@ private theorem hilbertSymbol_basisProd (c d : Fin 3 → ZMod 2) :
   congr 1
   ring
 
-/-- The square classes of `-1`, `2` and `5`. -/
+/-- The square classes of $`-1`, $`2` and $`5`. -/
 private noncomputable abbrev basisClass : Fin 3 → SquareClassGroup ℚ_[2] :=
   ![squareClass (-1), squareClass unitTwo, squareClass unitFive]
 
@@ -332,15 +347,17 @@ private theorem squareClass_mem_span_basisClass (a : ℚ_[2]ˣ) :
     Matrix.head_cons, Matrix.tail_cons]
   abel
 
-/-- **The basis `-1`, `2`, `5` of the square classes of `ℚ_2`.** The classes of `-1`, `2` and `5`
-form a `ZMod 2`-basis of `ℚ_2ˣ/(ℚ_2ˣ)²`, which therefore has eight elements. -/
+/-- *The basis $`-1`, $`2`, $`5` of the square classes of $`\mathbb{Q}_2`.* The classes of $`-1`,
+$`2` and $`5` form a {lean}`ZMod 2`-basis of $`\mathbb{Q}_2^x/(\mathbb{Q}_2^x)^2`, which therefore
+has eight elements. -/
 noncomputable def padicTwoSquareClassBasis :
     Module.Basis (Fin 3) (ZMod 2) (SquareClassGroup ℚ_[2]) :=
   .mk linearIndependent_basisClass fun x _ ↦ by
     rw [← squareClass_toMul_out x]
     exact squareClass_mem_span_basisClass _
 
-/-- The basis vectors of `TauCeti.padicTwoSquareClassBasis` are the classes of `-1`, `2`, `5`. -/
+/-- The basis vectors of {name}`TauCeti.padicTwoSquareClassBasis` are the classes of $`-1`, $`2`,
+$`5`. -/
 @[simp]
 theorem coe_padicTwoSquareClassBasis :
     ⇑padicTwoSquareClassBasis =
@@ -348,8 +365,8 @@ theorem coe_padicTwoSquareClassBasis :
         squareClass (Units.mk0 (5 : ℚ_[2]) (by norm_num))] :=
   Module.Basis.coe_mk _ _
 
-/-- The square class of `(-1) ^ e 2 ^ a 5 ^ b` has coordinates `(e, a, b)` modulo `2` in the
-basis `-1`, `2`, `5` (`TauCeti.padicTwoSquareClassBasis`). -/
+/-- The square class of $`(-1)^e 2^a 5^b` has coordinates $`(e, a, b)` modulo $`2` in the
+basis $`-1`, $`2`, $`5` ({name}`TauCeti.padicTwoSquareClassBasis`). -/
 theorem squareClass_neg_one_zpow_mul_two_zpow_mul_five_zpow_padicTwo (e a b : ℤ) :
     squareClass ((-1) ^ e * Units.mk0 (2 : ℚ_[2]) two_ne_zero ^ a *
         Units.mk0 (5 : ℚ_[2]) (by norm_num) ^ b) =
@@ -359,9 +376,10 @@ theorem squareClass_neg_one_zpow_mul_two_zpow_mul_five_zpow_padicTwo (e a b : �
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.tail_cons]
 
-/-- **The coordinates of a square class of `ℚ_2`.** For `a = 2 ^ β u` with `u` a unit of `ℤ_2`,
-the square class of `a` has coordinates `(ε(u), β, ω(u))` in the basis `-1`, `2`, `5`
-(`TauCeti.padicTwoSquareClassBasis`), where `ε` and `ω` are Serre's signs. -/
+/-- *The coordinates of a square class of $`\mathbb{Q}_2`.* For $`a = 2^{\beta} u` with {lean}`u` a
+unit of $`\mathbb{Z}_2`, the square class of {lean}`a` has coordinates
+$`(\varepsilon(u), \beta, \omega(u))` in the basis $`-1`, $`2`, $`5`
+({name}`TauCeti.padicTwoSquareClassBasis`), where $`\varepsilon` and $`\omega` are Serre's signs. -/
 theorem squareClass_eq_padicTwoSquareClassBasis_equivFun_symm {a : ℚ_[2]ˣ} {β : ℤ}
     {u : ℤ_[2]ˣ} (ha : (a : ℚ_[2]) = 2 ^ β * u) :
     squareClass a =
@@ -381,18 +399,19 @@ private theorem squareClass_basisProd_repr (x : SquareClassGroup ℚ_[2]) :
   rw [← sum_smul_basisClass]
   exact h
 
-/-- **The Gram matrix of the Hilbert symbol over `ℚ_2`.** In the coordinates `x₀, x₁, x₂` of a
-square class with respect to the basis `-1`, `2`, `5` (`TauCeti.padicTwoSquareClassBasis`), the
-Hilbert symbol is `(x, y) = (-1) ^ (x₀ y₀ + x₁ y₂ + x₂ y₁)`. Its Gram matrix
+/-- *The Gram matrix of the Hilbert symbol over $`\mathbb{Q}_2`.* In the coordinates
+$`x_0, x_1, x_2` of a square class with respect to the basis $`-1`, $`2`, $`5`
+({name}`TauCeti.padicTwoSquareClassBasis`), the Hilbert symbol is
+$`(x, y) = (-1)^{x_0 y_0 + x_1 y_2 + x_2 y_1}`. Its Gram matrix
 
-```text
+```
         −1   2   5
   −1     1   0   0
    2     0   0   1
    5     0   1   0
 ```
 
-is invertible over `ZMod 2`, which is the nondegeneracy of the symbol read on this basis. -/
+is invertible over {lean}`ZMod 2`, which is the nondegeneracy of the symbol read on this basis. -/
 theorem hilbertSymbolOnSquareClasses_padicTwo (x y : SquareClassGroup ℚ_[2]) :
     hilbertSymbolOnSquareClasses x y = (-1 : ℤˣ) ^
       (padicTwoSquareClassBasis.repr x 0 * padicTwoSquareClassBasis.repr y 0 +
@@ -401,18 +420,18 @@ theorem hilbertSymbolOnSquareClasses_padicTwo (x y : SquareClassGroup ℚ_[2]) :
   conv_lhs => rw [← squareClass_basisProd_repr x, ← squareClass_basisProd_repr y]
   rw [hilbertSymbolOnSquareClasses_squareClass, hilbertSymbol_basisProd]
 
-/-- **The Gram matrix of the Hilbert symbol form over `ℚ_2`.** In the basis `-1`, `2`, `5` of the
-square classes (`TauCeti.padicTwoSquareClassBasis`), the `ZMod 2`-bilinear Hilbert symbol form
-`TauCeti.hilbertSymbolForm` has the invertible Gram matrix
+/-- *The Gram matrix of the Hilbert symbol form over $`\mathbb{Q}_2`.* In the basis $`-1`, $`2`,
+$`5` of the square classes ({name}`TauCeti.padicTwoSquareClassBasis`), the {lean}`ZMod 2`-bilinear
+Hilbert symbol form {name}`TauCeti.hilbertSymbolForm` has the invertible Gram matrix
 
-```text
+```
         −1   2   5
   −1     1   0   0
    2     0   0   1
    5     0   1   0
 ```
 
-that is `(-1, -1) = (2, 5) = (5, 2) = −1`, and every other pairing of basis vectors is `+1`. -/
+that is $`(-1, -1) = (2, 5) = (5, 2) = -1`, and every other pairing of basis vectors is $`+1`. -/
 theorem toMatrix_hilbertSymbolForm_padicTwo :
     LinearMap.BilinForm.toMatrix padicTwoSquareClassBasis (hilbertSymbolForm ℚ_[2]) =
       !![1, 0, 0; 0, 0, 1; 0, 1, 0] := by
@@ -430,18 +449,18 @@ theorem toMatrix_hilbertSymbolForm_padicTwo :
   fin_cases i <;> fin_cases j <;>
     simp [-coe_padicTwoSquareClassBasis, Module.Basis.repr_self]
 
-/-- The eight representatives `1, -1, 5, -5, 2, -2, 10, -10` of the square classes of `ℚ_2`, in
-this order. -/
+/-- The eight representatives $`1, -1, 5, -5, 2, -2, 10, -10` of the square classes of
+$`\mathbb{Q}_2`, in this order. -/
 noncomputable def padicTwoSquareClassRep (i : Fin 8) : ℚ_[2]ˣ :=
   Units.mk0 (![1, -1, 5, -5, 2, -2, 10, -10] i) (by fin_cases i <;> norm_num)
 
-/-- The values of `TauCeti.padicTwoSquareClassRep` in `ℚ_2`. -/
+/-- The values of {name}`TauCeti.padicTwoSquareClassRep` in $`\mathbb{Q}_2`. -/
 @[simp]
 theorem coe_padicTwoSquareClassRep (i : Fin 8) :
     (padicTwoSquareClassRep i : ℚ_[2]) = ![1, -1, 5, -5, 2, -2, 10, -10] i :=
   Units.val_mk0 _
 
-/-- The coordinates of `padicTwoSquareClassRep i` in the basis `-1`, `2`, `5`. -/
+/-- The coordinates of {forward_lean}`padicTwoSquareClassRep i` in the basis $`-1`, $`2`, $`5`. -/
 private def repCoords : Fin 8 → Fin 3 → ZMod 2 :=
   ![![0, 0, 0], ![1, 0, 0], ![0, 0, 1], ![1, 0, 1], ![0, 1, 0], ![1, 1, 0], ![0, 1, 1],
     ![1, 1, 1]]
@@ -451,7 +470,7 @@ private theorem padicTwoSquareClassRep_eq_basisProd (i : Fin 8) :
   ext
   fin_cases i <;> simp [basisProd, repCoords, ZMod.val_one] <;> norm_num
 
-/-- `1, -1, 5, -5, 2, -2, 10, -10` represent each square class of `ℚ_2` exactly once. -/
+/-- $`1, -1, 5, -5, 2, -2, 10, -10` represent each square class of $`\mathbb{Q}_2` exactly once. -/
 theorem squareClass_padicTwoSquareClassRep_bijective :
     Function.Bijective fun i ↦ squareClass (padicTwoSquareClassRep i) := by
   have hc : Function.Bijective repCoords := by decide
@@ -463,8 +482,8 @@ theorem squareClass_padicTwoSquareClassRep_bijective :
   rw [h]
   exact padicTwoSquareClassBasis.equivFun.symm.bijective.comp hc
 
-/-- **The `8 × 8` table of the Hilbert symbol over `ℚ_2`** on the representatives
-`1, -1, 5, -5, 2, -2, 10, -10` of the square classes (Serre, *A Course in Arithmetic*, III §1.2).
+/-- *The $`8 \times 8` table of the Hilbert symbol over $`\mathbb{Q}_2`* on the representatives
+$`1, -1, 5, -5, 2, -2, 10, -10` of the square classes (Serre, _A Course in Arithmetic_, III §1.2).
 Rows and columns are listed in this order. -/
 theorem hilbertSymbol_padicTwoSquareClassRep (i j : Fin 8) :
     hilbertSymbol (padicTwoSquareClassRep i) (padicTwoSquareClassRep j) =

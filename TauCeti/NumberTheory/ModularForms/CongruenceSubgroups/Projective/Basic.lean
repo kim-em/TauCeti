@@ -8,25 +8,30 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projective images of `Γ₀(N)` and `Γ(N)`
+# The projective images of $`\Gamma_0(N)` and $`\Gamma(N)`
 
-The compactified modular curve is a quotient by a subgroup of `PSL₂(ℤ)`, while congruence
-subgroups are defined inside `SL₂(ℤ)`. Since `Γ₀(N)` contains the center `{±I}`, passing to its
-projective image does not change its index, and lifting that image back to `SL₂(ℤ)` recovers
-`Γ₀(N)`. This identifies the arithmetic index with the degree input used by the compactified
-quotient map.
+The compactified modular curve is a quotient by a subgroup of $`\operatorname{PSL}_2(\mathbb{Z})`,
+while congruence subgroups are defined inside $`\operatorname{SL}_2(\mathbb{Z})`. Since
+$`\Gamma_0(N)` contains the center $`\{\pm I\}`, passing to its projective image does not change its
+index, and lifting that image back to $`\operatorname{SL}_2(\mathbb{Z})` recovers $`\Gamma_0(N)`.
+This identifies the arithmetic index with the degree input used by the compactified quotient map.
 
-This module provides the subgroup-image definitions `Gamma0Projective` and `GammaProjective`
-along with membership, lift, and antitonicity lemmas. Finite-quotient identifications and index
-formulas for `GammaProjective` live in
-`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Principal`.
+This module provides the subgroup-image definitions
+{forward (full := TauCeti.CongruenceSubgroup.Gamma0Projective)}`Gamma0Projective` and
+{forward (full := TauCeti.CongruenceSubgroup.GammaProjective)}`GammaProjective` along with
+membership, lift, and antitonicity lemmas. Finite-quotient identifications and index formulas for
+{forward (full := TauCeti.CongruenceSubgroup.GammaProjective)}`GammaProjective` live in
+{module -checked}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Principal`.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
-  Mathematics 228, Springer, 2005, §1.2 (the index of `Γ(N)` and of `±Γ(N)`).
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
+  Mathematics 228, Springer, 2005, §1.2 (the index of $`\Gamma(N)` and of $`\pm\Gamma(N)`).
 -/
 
 public section
@@ -35,7 +40,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.CongruenceSubgroup
 
-/-- The image of `Γ₀(N)` in `PSL₂(ℤ)`, the group acting effectively on the upper half-plane. -/
+/-- The image of $`\Gamma_0(N)` in $`\operatorname{PSL}_2(\mathbb{Z})`, the group acting effectively
+on the upper half-plane. -/
 def Gamma0Projective (N : ℕ) : Subgroup PSL(2, ℤ) :=
   (CongruenceSubgroup.Gamma0 N).map
     (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))
@@ -46,12 +52,13 @@ theorem Gamma0Projective_def (N : ℕ) :
       (CongruenceSubgroup.Gamma0 N).map
         (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) := (rfl)
 
-/-- The center of `SL₂(ℤ)` is contained in every congruence subgroup `Γ₀(N)`. -/
+/-- The center of $`\operatorname{SL}_2(\mathbb{Z})` is contained in every congruence subgroup
+$`\Gamma_0(N)`. -/
 theorem center_le_Gamma0 (N : ℕ) :
     Subgroup.center SL(2, ℤ) ≤ CongruenceSubgroup.Gamma0 N :=
   Matrix.SpecialLinearGroup.center_le_iff_neg_one_mem.mpr CongruenceSubgroup.neg_one_mem_Gamma0
 
-/-- Membership of the image of a matrix in `Γ₀(N)` is unchanged by projectivization. -/
+/-- Membership of the image of a matrix in $`\Gamma_0(N)` is unchanged by projectivization. -/
 @[simp]
 theorem mem_Gamma0Projective_mk (N : ℕ) (A : SL(2, ℤ)) :
     (↑A : PSL(2, ℤ)) ∈ Gamma0Projective N ↔
@@ -65,15 +72,16 @@ theorem mem_Gamma0Projective_mk (N : ℕ) (A : SL(2, ℤ)) :
   · intro hA
     exact ⟨A, hA, rfl⟩
 
-/-- The parabolic subgroup `⟨T⟩` lies in `Gamma0Projective N` for every level `N`. -/
+/-- The parabolic subgroup $`\langle T\rangle` lies in {lean}`Gamma0Projective N` for every level
+{lean}`N`. -/
 theorem zpowers_T_le_Gamma0Projective (N : ℕ) :
     Subgroup.zpowers (ModularGroup.T : PSL(2, ℤ)) ≤ Gamma0Projective N := by
   rw [Subgroup.zpowers_le, mem_Gamma0Projective_mk,
     CongruenceSubgroup.mem_Gamma0_iff_dvd]
   simp [ModularGroup.coe_T]
 
-/-- The projective image of `Γ₀(N)` has the same index as `Γ₀(N)`: the quotient map's kernel,
-the center of `SL₂(ℤ)`, is already contained in `Γ₀(N)`. -/
+/-- The projective image of $`\Gamma_0(N)` has the same index as $`\Gamma_0(N)`: the quotient map's
+kernel, the center of $`\operatorname{SL}_2(\mathbb{Z})`, is already contained in $`\Gamma_0(N)`. -/
 theorem Gamma0Projective_index (N : ℕ) :
     (Gamma0Projective N).index = (CongruenceSubgroup.Gamma0 N).index :=
   Matrix.SpecialLinearGroup.index_map_mk'_of_neg_one_mem CongruenceSubgroup.neg_one_mem_Gamma0
@@ -82,29 +90,32 @@ instance instFiniteIndexGamma0Projective (N : ℕ) [NeZero N] : (Gamma0Projectiv
   Gamma0Projective_def N ▸
     Subgroup.finiteIndex_map_mk' (CongruenceSubgroup.Gamma0 N) (Subgroup.center SL(2, ℤ))
 
-/-- The lift of the projective image of `Γ₀(N)` to `SL₂(ℤ)` is `Γ₀(N)`, which contains `-I`. -/
+/-- The lift of the projective image of $`\Gamma_0(N)` to $`\operatorname{SL}_2(\mathbb{Z})` is
+$`\Gamma_0(N)`, which contains $`-I`. -/
 @[simp]
 theorem liftSL_Gamma0Projective (N : ℕ) :
     (Gamma0Projective N).liftSL = CongruenceSubgroup.Gamma0 N :=
   Matrix.SpecialLinearGroup.liftSL_map_of_neg_one_mem CongruenceSubgroup.neg_one_mem_Gamma0
 
-/-! ### The projective principal congruence subgroup `GammaProjective N` -/
+/-! ### The projective principal congruence subgroup {forward_lean}`GammaProjective N` -/
 
-/-- The projective principal congruence subgroup `GammaProjective N ≤ PSL₂(ℤ)`: the image of `Γ(N)`
-under the projection `SL₂(ℤ) →* PSL₂(ℤ)`. -/
+/-- The projective principal congruence subgroup
+$`\operatorname{GammaProjective}(N) \le \operatorname{PSL}_2(\mathbb{Z})`: the image of $`\Gamma(N)`
+under the projection group homomorphism from $`\operatorname{SL}_2(\mathbb{Z})` to
+$`\operatorname{PSL}_2(\mathbb{Z})`. -/
 def GammaProjective (N : ℕ) : Subgroup PSL(2, ℤ) :=
   (CongruenceSubgroup.Gamma N).map
     (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))
 
-/-- The projective principal congruence subgroup is the image of `Γ(N)` under the quotient map by
-the center of `SL₂(ℤ)`. -/
+/-- The projective principal congruence subgroup is the image of $`\Gamma(N)` under the quotient map
+by the center of $`\operatorname{SL}_2(\mathbb{Z})`. -/
 theorem GammaProjective_def (N : ℕ) :
     GammaProjective N =
       (CongruenceSubgroup.Gamma N).map
         (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) := (rfl)
 
-/-- A matrix's class in `PSL₂(ℤ)` belongs to `GammaProjective N` if and only if either the matrix or
-its negation belongs to `Γ(N)`. -/
+/-- A matrix's class in $`\operatorname{PSL}_2(\mathbb{Z})` belongs to {lean}`GammaProjective N` if
+and only if either the matrix or its negation belongs to $`\Gamma(N)`. -/
 @[simp]
 theorem mem_GammaProjective_mk (N : ℕ) (A : SL(2, ℤ)) :
     (↑A : PSL(2, ℤ)) ∈ GammaProjective N ↔
@@ -120,7 +131,7 @@ theorem mem_GammaProjective_mk (N : ℕ) (A : SL(2, ℤ)) :
     · exact ⟨A, hA, rfl⟩
     · exact ⟨-A, hA, Matrix.ProjectiveSpecialLinearGroup.mk_neg A⟩
 
-/-- The projective translation has exact period `N` modulo principal level `N`,
+/-- The projective translation has exact period {lean}`N` modulo principal level {lean}`N`,
 including infinite order at level zero. -/
 @[simp]
 theorem coe_T_pow_mem_GammaProjective_iff (N m : ℕ) :
@@ -140,20 +151,22 @@ instance instFiniteIndexGammaProjective (N : ℕ) [NeZero N] : (GammaProjective 
   GammaProjective_def N ▸
     Subgroup.finiteIndex_map_mk' (CongruenceSubgroup.Gamma N) (Subgroup.center SL(2, ℤ))
 
-/-- Lifting `GammaProjective N` back to `SL₂(ℤ)` adjoins the center `{±I}`, yielding `±Γ(N)`. -/
+/-- Lifting {lean}`GammaProjective N` back to $`\operatorname{SL}_2(\mathbb{Z})` adjoins the center
+$`\{\pm I\}`, yielding $`\pm\Gamma(N)`. -/
 @[simp]
 theorem liftSL_GammaProjective (N : ℕ) :
     (GammaProjective N).liftSL = (CongruenceSubgroup.Gamma N).withCenter :=
   Subgroup.liftSL_map (CongruenceSubgroup.Gamma N)
 
-/-- `GammaProjective N ≤ Γ` in `PSL₂(ℤ)` if and only if `Γ(N) ≤ Γ.liftSL` in `SL₂(ℤ)`. -/
+/-- {lean}`GammaProjective N ≤ Γ` in $`\operatorname{PSL}_2(\mathbb{Z})` if and only if
+{lean}`CongruenceSubgroup.Gamma N ≤ Γ.liftSL` in $`\operatorname{SL}_2(\mathbb{Z})`. -/
 theorem GammaProjective_le_iff {N : ℕ} {Γ : Subgroup PSL(2, ℤ)} :
     GammaProjective N ≤ Γ ↔ CongruenceSubgroup.Gamma N ≤ Γ.liftSL := by
   rw [GammaProjective_def, Subgroup.liftSL_def]
   exact Subgroup.map_le_iff_le_comap
 
-/-- `GammaProjective` is antitone in the level: `GammaProjective N ≤ GammaProjective M` whenever
-`M ∣ N`. -/
+/-- {name}`GammaProjective` is antitone in the level: {lean}`GammaProjective N ≤ GammaProjective M`
+whenever $`M \mid N`. -/
 theorem GammaProjective_le_GammaProjective_of_dvd {M N : ℕ} (h : M ∣ N) :
     GammaProjective N ≤ GammaProjective M :=
   Subgroup.map_mono (CongruenceSubgroup.Gamma_le_Gamma_of_dvd h)

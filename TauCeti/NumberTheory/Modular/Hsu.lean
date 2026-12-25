@@ -14,62 +14,78 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.NumberTheory.Modular.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hsu's congruence test
 
-Let `Γ'` be a subgroup of finite index of `PSL(2, ℤ)` with general level `N`, and let
-`L = σinf` and `R = σ0 * σ1` be the permutations of `T = !![1, 1; 0, 1]` and
-`T′ = !![1, 0; 1, 1]` on its cosets. Hsu's theorem decides whether the full preimage `±Γ'` is a
-congruence subgroup by finitely many word identities between `L` and `R`: one when `N` is odd,
-three when `N` is a power of two, and seven otherwise. This file defines that test, `hsuTest`, for
-two elements of any group, and proves that it is necessary: the relations hold for the images of
-`T` and `T′` in `SL(2, ℤ/N) / ⟨-1⟩`, and hence on the cosets of every congruence subgroup.
+Let $`\Gamma'` be a subgroup of finite index of $`\operatorname{PSL}(2, \mathbb{Z})` with general
+level $`N`, and let $`L` = {name (full := TauCeti.PermutationTriple.σinf)}`σinf` and
+{forward_lean (ns := TauCeti.ModularGroup.hsuTwoPowerRelations)}`R = σ0 * σ1` be the permutations of
+{forward_lean}`T = !![1, 1; 0, 1]` and $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` on its
+cosets. Hsu's theorem decides whether the full preimage $`\pm\Gamma'` is a congruence subgroup by
+finitely many word identities between $`L` and $`R`: one when $`N` is odd, three when $`N` is a
+power of two, and seven otherwise. This file defines that test,
+{forward (full := TauCeti.ModularGroup.hsuTest)}`hsuTest`, for two elements of any group, and proves
+that it is necessary: the relations hold for the images of $`T` and $`T'` in
+$`\operatorname{SL}(2, \mathbb{Z}/N) / \langle-1\rangle`, and hence on the cosets of every
+congruence subgroup.
 
-In the words, a fractional power `L ^ (1 / k)` stands for `L ^ h` with `h` the natural
-representative of the inverse of `k` modulo the relevant modulus, `(k : ZMod N)⁻¹.val`, and the
+In the words, a fractional power $`L^{1 / k}` stands for $`L^h` with $`h` the natural representative
+of the inverse of $`k` modulo the relevant modulus, {forward_lean}`(k : ZMod N)⁻¹.val`, and the
 exponents of the mixed case are explicit Chinese remainder residues.
 
-All relations are matrix identities over a commutative ring in which `2` or `5` is invertible.
-With `ℓ` and `ρ` the images of `T` and `T′`, the element `ℓ ρ⁻¹ ℓ` has trace `0`, the elements
-`ℓ⁻¹ ρ` and `ρ² ℓ^(-1/2)` have trace `1`, and `ℓ²⁰ ρ^(1/5) ℓ⁻⁴ ρ⁻¹` is the diagonal matrix
-`!![5, 0; 0, 1/5]`. The odd relation evaluates to `-1` in `SL(2, ℤ/N)`; the relations of the two
-even cases evaluate to `1` there, the mixed case one prime-power part at a time through the Chinese
-remainder theorem. So the test also holds on the cosets of a congruence subgroup of `SL(2, ℤ)`,
-with or without `-1`, at every even multiple of its strict level.
+All relations are matrix identities over a commutative ring in which $`2` or $`5` is invertible.
+With $`\mathcal{l}` and $`\rho` the images of $`T` and $`T'`, the element
+$`\mathcal{l} \rho^{-1} \mathcal{l}` has trace $`0`, the elements $`\mathcal{l}^{-1} \rho` and
+$`\rho^2 \mathcal{l}^{-1/2}` have trace $`1`, and
+$`\mathcal{l}^{20} \rho^{1/5} \mathcal{l}^{-4} \rho^{-1}` is the diagonal matrix
+{lean}`!![5, 0; 0, 1/5]`. The odd relation evaluates to $`-1` in
+$`\operatorname{SL}(2, \mathbb{Z}/N)`; the relations of the two even cases evaluate to $`1` there,
+the mixed case one prime-power part at a time through the Chinese remainder theorem. So the test
+also holds on the cosets of a congruence subgroup of $`\operatorname{SL}(2, \mathbb{Z})`, with or
+without $`-1`, at every even multiple of its strict level.
 
-The converse, that the relations present `SL(2, ℤ/N) / ⟨-1⟩` and so characterize congruence, is
-the other half of Hsu's theorem and is not proved here.
+The converse, that the relations present $`\operatorname{SL}(2, \mathbb{Z}/N) / \langle-1\rangle`
+and so characterize congruence, is the other half of Hsu's theorem and is not proved here.
 
 ## Main definitions
 
-* `TauCeti.ModularGroup.hsuOddRelation`, `TauCeti.ModularGroup.hsuSignedOddRelations`,
-  `TauCeti.ModularGroup.hsuTwoPowerRelations`, `TauCeti.ModularGroup.hsuMixedRelations`: the
-  relation sets of the odd, power-of-two and mixed cases.
-* `TauCeti.ModularGroup.hsuTest`: Hsu's test at level `N`, the relation set of the case of `N`.
+* {forward}`TauCeti.ModularGroup.hsuOddRelation`,
+  {forward}`TauCeti.ModularGroup.hsuSignedOddRelations`,
+  {forward}`TauCeti.ModularGroup.hsuTwoPowerRelations`,
+  {forward}`TauCeti.ModularGroup.hsuMixedRelations`: the relation sets of the odd, power-of-two and
+  mixed cases.
+* {forward}`TauCeti.ModularGroup.hsuTest`: Hsu's test at level $`N`, the relation set of the case of
+  $`N`.
 
 ## Main results
 
-* `TauCeti.ModularGroup.hsuTest_iff_of_odd`, `TauCeti.ModularGroup.hsuTest_two_pow_iff`,
-  `TauCeti.ModularGroup.hsuTest_two_pow_mul_iff`: the test in each of its three cases.
-* `TauCeti.ModularGroup.hsuTest.map`: the test is preserved by group homomorphisms.
-* `TauCeti.ModularGroup.hsuTest_map_T_tPrime`: at an even level `N` the reductions of `T` and `T′`
-  in `SL(2, ℤ/N)` pass the test.
-* `TauCeti.ModularGroup.hsuTest_psl2zToSignedQuotient`: the images of `T` and `T′` in
-  `SL(2, ℤ/N) / ⟨-1⟩` pass the test, at every level `N ≠ 0`.
-* `TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup_liftSL`: if `±Γ'` is a congruence
-  subgroup, then `σinf` and `σ0 * σ1` pass the test at every nonzero multiple of the general level.
-* `TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup`: if `Γ ≤ SL(2, ℤ)` is a congruence
-  subgroup, the permutations of `T` and `T′` on its cosets pass the test at every even nonzero
-  multiple of its strict level.
-* `TauCeti.ModularGroup.not_hsuTest_indexEightTriple`: the noncongruence triple
-  `indexEightTriple` fails the test at level `8`.
+* {forward}`TauCeti.ModularGroup.hsuTest_iff_of_odd`,
+  {forward}`TauCeti.ModularGroup.hsuTest_two_pow_iff`,
+  {forward}`TauCeti.ModularGroup.hsuTest_two_pow_mul_iff`: the test in each of its three cases.
+* {forward}`TauCeti.ModularGroup.hsuTest.map`: the test is preserved by group homomorphisms.
+* {forward}`TauCeti.ModularGroup.hsuTest_map_T_tPrime`: at an even level $`N` the reductions of $`T`
+  and $`T'` in $`\operatorname{SL}(2, \mathbb{Z}/N)` pass the test.
+* {forward}`TauCeti.ModularGroup.hsuTest_psl2zToSignedQuotient`: the images of $`T` and $`T'` in
+  $`\operatorname{SL}(2, \mathbb{Z}/N) / \langle-1\rangle` pass the test, at every level $`N \ne 0`.
+* {forward}`TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup_liftSL`: if $`\pm\Gamma'` is a
+  congruence subgroup, then {name (full := TauCeti.PermutationTriple.σinf)}`σinf` and
+  $`\sigma_0 \sigma_1` pass the test at every nonzero multiple of the general level.
+* {forward}`TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup`: if
+  $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is a congruence subgroup, the permutations of $`T`
+  and $`T'` on its cosets pass the test at every even nonzero multiple of its strict level.
+* {forward}`TauCeti.ModularGroup.not_hsuTest_indexEightTriple`: the noncongruence triple
+  {forward_lean (ns := TauCeti.ModularGroup.hsuTwoPowerRelations)}`indexEightTriple` fails the test
+  at level $`8`.
 
 ## References
 
-* T. Hsu, *Identifying congruence subgroups of the modular group*, Proc. Amer. Math. Soc. 124
+* T. Hsu, _Identifying congruence subgroups of the modular group_, Proc. Amer. Math. Soc. 124
   (1996), 1351–1359, Theorem 3.1.
-* T. Hamilton and D. Loeffler, *Congruence testing for odd subgroups of the modular group*,
+* T. Hamilton and D. Loeffler, _Congruence testing for odd subgroups of the modular group_,
   LMS J. Comput. Math. 17 (2014), 206–208, arXiv:1307.0625, Proposition 3 and the relations
   following it.
 -/
@@ -89,9 +105,11 @@ section Relations
 
 variable {G H : Type*} [Group G] [Group H] {L R : G} {N : ℕ}
 
-/-- **Hsu's relation at an odd level** `N`: `(R² L^(-1/2))³ = 1`, where `L^(1/2) = L ^ h` for `h`
-the inverse of `2` modulo `N`. On the images of `T` and `T′` in `SL(2, ℤ/N)` the word is `-1`, so
-this is a relation of `SL(2, ℤ/N) / ⟨-1⟩` but not of `SL(2, ℤ/N)`. -/
+/-- *Hsu's relation at an odd level* {lean}`N`: $`(R^2 L^{-1/2})^3 = 1`, where $`L^{1/2} = L^h` for
+$`h` the inverse of $`2` modulo {lean}`N`. On the images of {name}`T` and $`T'` in
+$`\operatorname{SL}(2, \mathbb{Z}/N)` the word is $`-1`, so this is a relation of
+$`\operatorname{SL}(2, \mathbb{Z}/N) / \langle-1\rangle` but not of
+$`\operatorname{SL}(2, \mathbb{Z}/N)`. -/
 def hsuOddRelation (L R : G) (N : ℕ) : Prop :=
   (R ^ 2 * (L ^ ((2 : ZMod N)⁻¹).val)⁻¹) ^ 3 = 1
 
@@ -99,9 +117,9 @@ theorem hsuOddRelation_def :
     hsuOddRelation L R N ↔ (R ^ 2 * (L ^ ((2 : ZMod N)⁻¹).val)⁻¹) ^ 3 = 1 :=
   Iff.rfl
 
-/-- **The signed odd relations** at an odd modulus `N`, the odd part of the mixed case of Hsu's
-test: with `X = L R⁻¹ L`, `X⁴ = 1`, `X² (L⁻¹ R)³ = 1` and `X² = (R² L^(-1/2))³`, where
-`L^(1/2) = L ^ h` for `h` the inverse of `2` modulo `N`. -/
+/-- *The signed odd relations* at an odd modulus {lean}`N`, the odd part of the mixed case of Hsu's
+test: with $`X = L R^{-1} L`, $`X^4 = 1`, $`X^2 (L^{-1} R)^3 = 1` and $`X^2 = (R^2 L^{-1/2})^3`,
+where $`L^{1/2} = L^h` for $`h` the inverse of $`2` modulo {lean}`N`. -/
 def hsuSignedOddRelations (L R : G) (N : ℕ) : Prop :=
   (L * R⁻¹ * L) ^ 4 = 1 ∧ (L * R⁻¹ * L) ^ 2 * (L⁻¹ * R) ^ 3 = 1 ∧
     (L * R⁻¹ * L) ^ 2 = (R ^ 2 * (L ^ ((2 : ZMod N)⁻¹).val)⁻¹) ^ 3
@@ -112,9 +130,9 @@ theorem hsuSignedOddRelations_def :
         (L * R⁻¹ * L) ^ 2 = (R ^ 2 * (L ^ ((2 : ZMod N)⁻¹).val)⁻¹) ^ 3 :=
   Iff.rfl
 
-/-- **Hsu's relations at a power of two** `N`: with `X = L R⁻¹ L` and
-`S = L²⁰ R^(1/5) L⁻⁴ R⁻¹`, where `R^(1/5) = R ^ u` for `u` the inverse of `5` modulo `N`,
-`X⁻¹ S X S = 1`, `S⁻¹ R S = R²⁵` and `(S R⁵ X)³ = X²`. -/
+/-- *Hsu's relations at a power of two* {lean}`N`: with $`X = L R^{-1} L` and
+$`S = L^{20} R^{1/5} L^{-4} R^{-1}`, where $`R^{1/5} = R^u` for $`u` the inverse of $`5` modulo
+{lean}`N`, $`X^{-1} S X S = 1`, $`S^{-1} R S = R^{25}` and $`(S R^5 X)^3 = X^2`. -/
 def hsuTwoPowerRelations (L R : G) (N : ℕ) : Prop :=
   let X := L * R⁻¹ * L
   let S := L ^ 20 * R ^ ((5 : ZMod N)⁻¹).val * (L ^ 4)⁻¹ * R⁻¹
@@ -127,11 +145,13 @@ theorem hsuTwoPowerRelations_def :
       X⁻¹ * S * X * S = 1 ∧ S⁻¹ * R * S = R ^ 25 ∧ (S * R ^ 5 * X) ^ 3 = X ^ 2 :=
   Iff.rfl
 
-/-- **Hsu's relations at a mixed level** `e * m`, for `e > 1` a power of two and `m > 1` odd. Let
-`c = e * (e⁻¹ mod m)` and `d = m * (m⁻¹ mod e)`, so that `c ≡ 1 (mod m)`, `c ≡ 0 (mod e)`,
-`d ≡ 0 (mod m)` and `d ≡ 1 (mod e)`. The elements `a = L ^ c`, `b = R ^ c`, `l = L ^ d` and
-`r = R ^ d` satisfy `a⁻¹ r⁻¹ a r = 1`, the signed odd relations at `m` in `a` and `b`, and the
-power-of-two relations at `e` in `l` and `r`. -/
+/-- *Hsu's relations at a mixed level* $`e \cdot m`, for $`e > 1` a power of two and $`m > 1` odd.
+Let $`c = e \cdot (e^{-1} \bmod m)` and $`d = m \cdot (m^{-1} \bmod e)`, so that
+$`c \equiv 1 (\operatorname{mod}(m))`, $`c \equiv 0 (\operatorname{mod}(e))`,
+$`d \equiv 0 (\operatorname{mod}(m))` and $`d \equiv 1 (\operatorname{mod}(e))`. The elements
+$`a = L^c`, $`b = R^c`, $`l = L^d` and $`r = R^d` satisfy $`a^{-1} r^{-1} a r = 1`, the signed odd
+relations at {lean}`m` in $`a` and $`b`, and the power-of-two relations at {lean}`e` in $`l` and
+$`r`. -/
 def hsuMixedRelations (L R : G) (e m : ℕ) : Prop :=
   let c := e * ((e : ZMod m)⁻¹).val
   let d := m * ((m : ZMod e)⁻¹).val
@@ -146,11 +166,12 @@ theorem hsuMixedRelations_def {e m : ℕ} :
         hsuTwoPowerRelations (L ^ d) (R ^ d) e :=
   Iff.rfl
 
-/-- **Hsu's congruence test** at level `N` for two elements `L` and `R` of a group: write
-`N = e * m` with `e` the largest power of two dividing `N`; the test is `hsuOddRelation` if
-`e = 1`, `hsuTwoPowerRelations` if `m = 1`, and `hsuMixedRelations L R e m` otherwise. It is meant
-for the permutations of `T` and `T′ = !![1, 0; 1, 1]` on the cosets of a subgroup of `PSL(2, ℤ)`
-of general level `N ≠ 0`. -/
+/-- *Hsu's congruence test* at level {lean}`N` for two elements {lean}`L` and {name}`R` of a group:
+write $`N = e \cdot m` with $`e` the largest power of two dividing {lean}`N`; the test is
+{name}`hsuOddRelation` if $`e = 1`, {name}`hsuTwoPowerRelations` if $`m = 1`, and
+{forward_lean}`hsuMixedRelations L R e m` otherwise. It is meant for the permutations of {name}`T`
+and $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` on the cosets of a subgroup of
+$`\operatorname{PSL}(2, \mathbb{Z})` of general level $`N \ne 0`. -/
 def hsuTest (L R : G) (N : ℕ) : Prop :=
   let e := 2 ^ N.factorization 2
   let m := N / e
@@ -162,12 +183,12 @@ def hsuTest (L R : G) (N : ℕ) : Prop :=
 theorem hsuTest_iff_of_odd (hN : Odd N) : hsuTest L R N ↔ hsuOddRelation L R N := by
   simp [hsuTest, Nat.factorization_eq_zero_of_not_dvd hN.not_two_dvd_nat]
 
-/-- At a level `2 ^ k` with `k ≠ 0`, Hsu's test is the set of power-of-two relations. -/
+/-- At a level $`2^k` with $`k \ne 0`, Hsu's test is the set of power-of-two relations. -/
 theorem hsuTest_two_pow_iff {k : ℕ} (hk : k ≠ 0) :
     hsuTest L R (2 ^ k) ↔ hsuTwoPowerRelations L R (2 ^ k) := by
   simp [hsuTest, Nat.prime_two.factorization_pow, hk]
 
-/-- At a level `2 ^ k * m` with `k ≠ 0` and `m ≠ 1` odd, Hsu's test is the set of mixed
+/-- At a level $`2^k \cdot m` with $`k \ne 0` and $`m \ne 1` odd, Hsu's test is the set of mixed
 relations. -/
 theorem hsuTest_two_pow_mul_iff {k m : ℕ} (hk : k ≠ 0) (hm : Odd m) (hm₁ : m ≠ 1) :
     hsuTest L R (2 ^ k * m) ↔ hsuMixedRelations L R (2 ^ k) m := by
@@ -223,8 +244,8 @@ section Mixed
 
 variable {G H : Type*} [Group G] [Group H] {e m : ℕ}
 
-/-- On elements of exponent dividing `e`, the mixed relations at `e * m` reduce to the
-power-of-two relations at `e`. -/
+/-- On elements of exponent dividing {lean}`e`, the mixed relations at $`e \cdot m` reduce to the
+power-of-two relations at {lean}`e`. -/
 private theorem hsuMixedRelations_of_pow_eq_one_left {L R : G} (hcop : e.Coprime m)
     (hL : L ^ e = 1) (hR : R ^ e = 1) (h : hsuTwoPowerRelations L R e) :
     hsuMixedRelations L R e m := by
@@ -236,8 +257,8 @@ private theorem hsuMixedRelations_of_pow_eq_one_left {L R : G} (hcop : e.Coprime
   · simp [hsuSignedOddRelations]
   · exact h
 
-/-- On elements of exponent dividing `m`, the mixed relations at `e * m` reduce to the signed odd
-relations at `m`. -/
+/-- On elements of exponent dividing {lean}`m`, the mixed relations at $`e \cdot m` reduce to the
+signed odd relations at {lean}`m`. -/
 private theorem hsuMixedRelations_of_pow_eq_one_right {L R : G} (hcop : e.Coprime m)
     (hL : L ^ m = 1) (hR : R ^ m = 1) (h : hsuSignedOddRelations L R m) :
     hsuMixedRelations L R e m := by
@@ -261,13 +282,13 @@ private theorem hsuMixedRelations_prod_mk {L₁ R₁ : G} {L₂ R₂ : H}
 
 end Mixed
 
-/-! ### The relations in `SL(2, R)` -/
+/-! ### The relations in $`\operatorname{SL}(2, R)` -/
 
 section SL
 
 variable {A : Type*} [CommRing A]
 
-/-- The word `T T′⁻¹ T` is `!![0, 1; -1, 0]`, of trace `0`. -/
+/-- The word $`T T'^{-1} T` is {lean}`!![0, 1; -1, 0]`, of trace $`0`. -/
 private theorem coe_X :
     ((transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : A) *
         (transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1)⁻¹ *
@@ -275,14 +296,14 @@ private theorem coe_X :
         Matrix (Fin 2) (Fin 2) A) = !![0, 1; -1, 0] := by
   simp [transvection_inv]
 
-/-- `(T T′⁻¹ T)² = -1`. -/
+/-- $`(T T'^{-1} T)^2 = -1`. -/
 private theorem X_sq :
     (transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : A) *
         (transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1)⁻¹ *
           transvection (zero_ne_one : (0 : Fin 2) ≠ 1) 1) ^ 2 = -1 :=
   sq_eq_neg_one_of_trace_eq_zero (by rw [coe_X, Matrix.trace_fin_two_of]; ring)
 
-/-- With `h` an inverse of `2`, `(T′² T^(-h))³ = -1`. -/
+/-- With {lean}`h` an inverse of $`2`, $`(T'^2 T^{-h})^3 = -1`. -/
 private theorem odd_word_pow_three {h : ℕ} (hh : 2 * (h : A) = 1) :
     (transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (1 : A) ^ 2 *
         (transvection (zero_ne_one : (0 : Fin 2) ≠ 1) 1 ^ h)⁻¹) ^ 3 = -1 := by
@@ -292,8 +313,9 @@ private theorem odd_word_pow_three {h : ℕ} (hh : 2 * (h : A) = 1) :
     mul_one]
   linear_combination -hh
 
-/-- The signed odd relations hold for the transvections `T` and `T′` in `SL(2, A)` when `2` is
-invertible in `A`, with the inverse of `2` modulo `N`. -/
+/-- The signed odd relations hold for the transvections {name}`T` and $`T'` in
+$`\operatorname{SL}(2, A)` when $`2` is invertible in {lean}`A`, with the inverse of $`2` modulo
+{lean}`N`. -/
 private theorem hsuSignedOddRelations_transvection (hh : 2 * (((2 : ZMod N)⁻¹).val : A) = 1) :
     hsuSignedOddRelations (transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : A))
       (transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1) N := by
@@ -308,7 +330,8 @@ private theorem hsuSignedOddRelations_transvection (hh : 2 * (((2 : ZMod N)⁻¹
   · rw [X_sq, hY, neg_one_mul, neg_neg]
   · rw [X_sq, odd_word_pow_three hh]
 
-/-- With `u` an inverse of `5`, Hsu's element `S = T²⁰ T′^u T⁻⁴ T′⁻¹` is `!![5, 0; 0, u]`. -/
+/-- With {lean}`u` an inverse of $`5`, Hsu's element $`S = T^{20} T'^u T^{-4} T'^{-1}` is
+{lean}`!![5, 0; 0, u]`. -/
 private theorem S_eq {u : ℕ} (hu : 5 * (u : A) = 1) :
     (transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : A) ^ 20 *
         transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1 ^ u *
@@ -323,8 +346,9 @@ private theorem S_eq {u : ℕ} (hu : 5 * (u : A) = 1) :
   exact ⟨by linear_combination 20 * hu, by linear_combination -16 * hu, by linear_combination hu,
     by linear_combination -hu⟩
 
-/-- The power-of-two relations hold for the transvections `T` and `T′` in `SL(2, A)` when `5` is
-invertible in `A`, with the inverse of `5` modulo `N`. -/
+/-- The power-of-two relations hold for the transvections {name}`T` and $`T'` in
+$`\operatorname{SL}(2, A)` when $`5` is invertible in {lean}`A`, with the inverse of $`5` modulo
+{lean}`N`. -/
 private theorem hsuTwoPowerRelations_transvection (hu : 5 * (((5 : ZMod N)⁻¹).val : A) = 1) :
     hsuTwoPowerRelations (transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : A))
       (transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1) N := by
@@ -348,27 +372,28 @@ private theorem hsuTwoPowerRelations_transvection (hu : 5 * (((5 : ZMod N)⁻¹)
 
 end SL
 
-/-! ### The images of `T` and `T′` modulo `N` -/
+/-! ### The images of {name}`T` and $`T'` modulo $`N` -/
 
 section ZMod
 
 variable {N : ℕ}
 
-/-- `2 * (2⁻¹ mod N) = 1` in `ZMod N` for odd `N`. -/
+/-- $`2 \cdot (2^{-1} \bmod N) = 1` in {lean}`ZMod N` for odd {lean}`N`. -/
 private theorem two_mul_inv_val (hN : Odd N) :
     2 * (((2 : ZMod N)⁻¹).val : ZMod N) = 1 := by
   have : NeZero N := ⟨hN.pos.ne'⟩
   rw [ZMod.natCast_zmod_val]
   exact_mod_cast ZMod.coe_mul_inv_eq_one 2 (Nat.coprime_two_left.2 hN)
 
-/-- `5 * (5⁻¹ mod 2 ^ k) = 1` in `ZMod (2 ^ k)`. -/
+/-- $`5 \cdot (5^{-1} \bmod 2^k) = 1` in {lean}`ZMod (2 ^ k)`. -/
 private theorem five_mul_inv_val (k : ℕ) :
     5 * (((5 : ZMod (2 ^ k))⁻¹).val : ZMod (2 ^ k)) = 1 := by
   rw [ZMod.natCast_zmod_val]
   exact_mod_cast ZMod.coe_mul_inv_eq_one 5 (Nat.Coprime.pow_right k (by norm_num))
 
-/-- **The test in `SL(2, ℤ/N)`.** At an even level `N ≠ 0`, the reductions of `T` and
-`T′ = !![1, 0; 1, 1]` modulo `N` pass Hsu's test. -/
+/-- *The test in $`\operatorname{SL}(2, \mathbb{Z}/N)`.* At an even level $`N \ne 0`, the reductions
+of {name}`T` and $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` modulo {lean}`N` pass Hsu's
+test. -/
 theorem hsuTest_map_T_tPrime [NeZero N] (hN : Even N) :
     hsuTest (map (Int.castRingHom (ZMod N)) T) (map (Int.castRingHom (ZMod N)) tPrime) N := by
   obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_two_pow_mul_odd (NeZero.ne N)
@@ -400,9 +425,9 @@ theorem hsuTest_map_T_tPrime [NeZero N] (hN : Even N) :
       (hsuSignedOddRelations_transvection (two_mul_inv_val hm)) <;>
       simp [transvection_pow]
 
-/-- **The test in `SL(2, ℤ/N) / ⟨-1⟩`.** At every level `N ≠ 0`, the images of `T` and
-`T′ = !![1, 0; 1, 1]` under `TauCeti.CongruenceSubgroup.psl2zToSignedQuotient N` pass Hsu's
-test. -/
+/-- *The test in $`\operatorname{SL}(2, \mathbb{Z}/N) / \langle-1\rangle`.* At every level
+$`N \ne 0`, the images of {name}`T` and $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` under
+{lean}`TauCeti.CongruenceSubgroup.psl2zToSignedQuotient N` pass Hsu's test. -/
 theorem hsuTest_psl2zToSignedQuotient [NeZero N] :
     hsuTest (TauCeti.CongruenceSubgroup.psl2zToSignedQuotient N (T : PSL(2, ℤ)))
       (TauCeti.CongruenceSubgroup.psl2zToSignedQuotient N (tPrime : PSL(2, ℤ))) N := by
@@ -422,10 +447,11 @@ end ZMod
 
 /-! ### Necessity of the test -/
 
-/-- **Hsu's test is necessary.** If the full preimage `±Γ'` of `Γ' ≤ PSL(2, ℤ)` is a congruence
-subgroup, then the permutations `σinf` and `σ0 * σ1` of `T` and `T′ = !![1, 0; 1, 1]` on the cosets
-of `Γ'` pass Hsu's test at every nonzero multiple `M` of the general level, in particular at the
-general level itself. -/
+/-- *Hsu's test is necessary.* If the full preimage $`\pm\Gamma'` of
+$`\Gamma' \le \operatorname{PSL}(2, \mathbb{Z})` is a congruence subgroup, then the permutations
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` and $`\sigma_0 \sigma_1` of {name}`T` and
+$`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` on the cosets of {lean}`Γ'` pass Hsu's test at
+every nonzero multiple {lean}`M` of the general level, in particular at the general level itself. -/
 theorem hsuTest_of_isCongruenceSubgroup_liftSL {n M : ℕ} [NeZero M] {Γ' : Subgroup PSL(2, ℤ)}
     {e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n} (hM : generalLevel Γ' e ∣ M)
     (h : IsCongruenceSubgroup Γ'.liftSL) :
@@ -434,10 +460,11 @@ theorem hsuTest_of_isCongruenceSubgroup_liftSL {n M : ℕ} [NeZero M] {Γ' : Sub
   rw [← hT, ← hT']
   exact hsuTest_psl2zToSignedQuotient.map φ
 
-/-- **Hsu's test is necessary, for subgroups of `SL(2, ℤ)`.** If `Γ ≤ SL(2, ℤ)` is a congruence
-subgroup, with or without `-1`, then the permutations of `T` and `T′ = !![1, 0; 1, 1]` on the
-cosets of `Γ` pass Hsu's test at every even nonzero multiple `M` of the strict level of `Γ`, for
-instance at twice the strict level. -/
+/-- *Hsu's test is necessary, for subgroups of $`\operatorname{SL}(2, \mathbb{Z})`.* If
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is a congruence subgroup, with or without $`-1`, then
+the permutations of {name}`T` and $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` on the cosets
+of {lean}`Γ` pass Hsu's test at every even nonzero multiple {lean}`M` of the strict level of
+{lean}`Γ`, for instance at twice the strict level. -/
 theorem hsuTest_of_isCongruenceSubgroup {Γ : Subgroup SL(2, ℤ)} {β : Type*}
     (e : SL(2, ℤ) ⧸ Γ ≃ β) {M : ℕ} [NeZero M] (hM : Γ.strictLevel ∣ M) (hM₂ : Even M)
     (h : IsCongruenceSubgroup Γ) :
@@ -446,12 +473,12 @@ theorem hsuTest_of_isCongruenceSubgroup {Γ : Subgroup SL(2, ℤ)} {β : Type*}
   rw [← hT, ← hT']
   exact (hsuTest_map_T_tPrime hM₂).map φ
 
-/-! ### The noncongruence subgroups of index `8` -/
+/-! ### The noncongruence subgroups of index $`8` -/
 
-/-- **The noncongruence triple `indexEightTriple` fails Hsu's test** at its level `8`: already the
-first power-of-two relation `X⁻¹ S X S = 1` fails. So by
-`TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup_liftSL`, the subgroups of `PSL(2, ℤ)` with
-this modular triple have noncongruence full preimage. -/
+/-- *The noncongruence triple {name}`indexEightTriple` fails Hsu's test* at its level $`8`: already
+the first power-of-two relation $`X^{-1} S X S = 1` fails. So by
+{name}`TauCeti.ModularGroup.hsuTest_of_isCongruenceSubgroup_liftSL`, the subgroups of
+$`\operatorname{PSL}(2, \mathbb{Z})` with this modular triple have noncongruence full preimage. -/
 theorem not_hsuTest_indexEightTriple :
     ¬ hsuTest indexEightTriple.σinf (indexEightTriple.σ0 * indexEightTriple.σ1) 8 := by
   have hu : ((5 : ZMod (2 ^ 3))⁻¹).val = 5 := by

@@ -8,25 +8,29 @@ module
 public import TauCeti.NumberTheory.LocalField.TamelyRamified.Basic
 public import Mathlib.FieldTheory.KummerExtension
 import TauCeti.NumberTheory.LocalField.Teichmuller
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois totally and tamely ramified extensions
 
 A totally and tamely ramified extension of nonarchimedean local fields, with ramification index
-`e`, is Galois exactly when the base field contains a primitive `e`-th root of unity, or
-equivalently when `e` divides the size of its residue field minus one. In that case a radical
-uniformizer identifies the Galois group with the `e`-th roots of unity in the base field by
-`σ ↦ σ(α) / α`.
+$`e`, is Galois exactly when the base field contains a primitive $`e`-th root of unity, or
+equivalently when $`e` divides the size of its residue field minus one. In that case a radical
+uniformizer identifies the Galois group with the $`e`-th roots of unity in the base field by
+$`\sigma \mapsto \sigma(\alpha) / \alpha`.
 
-The radical presentation comes from `TamelyRamified.Basic`; the splitting-field and
-automorphism constructions reuse Mathlib's `FieldTheory.KummerExtension`.
-The equivalent automorphism-count criterion
-`IsTotallyRamified.card_aut_eq_finrank_iff_exists_isPrimitiveRoot` uses `IsGalois.tfae`.
+The radical presentation comes from {module}`TauCeti.NumberTheory.LocalField.TamelyRamified.Basic`;
+the splitting-field and automorphism constructions reuse Mathlib's
+{module}`Mathlib.FieldTheory.KummerExtension`. The equivalent automorphism-count criterion
+{forward (full := TauCeti.IsTotallyRamified.card_aut_eq_finrank_iff_exists_isPrimitiveRoot)}`IsTotallyRamified.card_aut_eq_finrank_iff_exists_isPrimitiveRoot`
+uses {name}`IsGalois.tfae`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -71,8 +75,8 @@ theorem IsTotallyRamified.isGalois_iff_ramificationIndex_dvd_card_residueField_s
       (Nat.div_mul_cancel hdvd).symm
     exact isGalois_of_isTotallyRamified_of_isTamelyRamified_of_isPrimitiveRoot h ht hroot
 
-/-- A totally and tamely ramified extension with ramification index `e` is Galois exactly when
-the base field contains a primitive `e`-th root of unity. -/
+/-- A totally and tamely ramified extension with ramification index $`e` is Galois exactly when
+the base field contains a primitive $`e`-th root of unity. -/
 theorem IsTotallyRamified.isGalois_iff_exists_isPrimitiveRoot
     (h : IsTotallyRamified K L) (ht : IsTamelyRamified K L) :
     IsGalois K L ↔ ∃ ζ : K, IsPrimitiveRoot ζ (ramificationIndex K L) := by
@@ -85,7 +89,8 @@ theorem IsTotallyRamified.isGalois_iff_exists_isPrimitiveRoot
     exact isGalois_of_isTotallyRamified_of_isTamelyRamified_of_isPrimitiveRoot h ht hζ
 
 /-- A totally and tamely ramified extension has as many base-field automorphisms as its degree
-exactly when the base field contains a primitive root of unity of order `Module.finrank K L`. -/
+exactly when the base field contains a primitive root of unity of order {lean}`Module.finrank K L`.
+-/
 theorem IsTotallyRamified.card_aut_eq_finrank_iff_exists_isPrimitiveRoot
     (h : IsTotallyRamified K L) (ht : IsTamelyRamified K L) :
     Nat.card (L ≃ₐ[K] L) = Module.finrank K L ↔
@@ -98,8 +103,8 @@ theorem IsTotallyRamified.card_aut_eq_finrank_iff_exists_isPrimitiveRoot
   rw [hcard, ← he]
   exact h.isGalois_iff_exists_isPrimitiveRoot ht
 
-/-- In a totally and tamely ramified Galois extension, a radical uniformizer identifies the
-Galois group with the roots of unity in the base field by `σ ↦ σ(α) / α`. -/
+/-- In a totally and tamely ramified Galois extension, a radical uniformizer identifies the Galois
+group with the roots of unity in the base field by $`\sigma \mapsto \sigma(\alpha) / \alpha`. -/
 theorem IsTotallyRamified.exists_pow_eq_uniformizer_and_autEquivRootsOfUnity
     [IsGalois K L] (h : IsTotallyRamified K L) (ht : IsTamelyRamified K L) :
     ∃ (π : Kˣ) (α : Lˣ), IsUniformizer K π ∧ IsUniformizer L α ∧

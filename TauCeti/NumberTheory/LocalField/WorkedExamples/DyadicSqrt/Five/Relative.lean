@@ -12,35 +12,38 @@ import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Value
 import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Transfer
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 
+set_option doc.verso true
+
 /-!
-# The relative Stiefel–Whitney calculation on all square classes of `ℚ₂(√5)`
+# The relative Stiefel–Whitney calculation on all square classes of $`\mathbb{Q}_2(\sqrt{5})`
 
-Every nonzero element of `ℚ₂(√5)` with even valuation has a unique square class represented by
-`(-1)^c₀ (2 + √5)^c₁ (3 + 2√5)^c₂`, with `c : Fin 3 → ZMod 2`; one of odd valuation has a
-unique square class represented by `2` times such a product.
-This file connects these exhaustive representatives with the twisted trace-form tables.
-It computes both sides of the relative Stiefel–Whitney identities for every nonzero element,
-including every integer-ring unit, not just for a list of coefficients.
+Every nonzero element of $`\mathbb{Q}_2(\sqrt{5})` with even valuation has a unique square class
+represented by $`(-1)^c_0 (2 + \sqrt{5})^c_1 (3 + 2\sqrt{5})^c_2`, with
+$`c \colon \operatorname{Fin}(3) \to \mathbb{Z}/2`; one of odd valuation has a unique square class
+represented by $`2` times such a product. This file connects these exhaustive representatives with
+the twisted trace-form tables. It computes both sides of the relative Stiefel–Whitney identities for
+every nonzero element, including every integer-ring unit, not just for a list of coefficients.
 
-Write `κ = (-1) ∪ (-1) ≠ 0` over `ℚ₂`, and let `e ∈ ZMod 2` be the parity of the valuation of
-`a`. In these coordinates the results are
+Write $`\kappa = (-1) \cup (-1) \ne 0` over $`\mathbb{Q}_2`, and let $`e \in \operatorname{ZMod}(2)`
+be the parity of the valuation of $`a`. In these coordinates the results are
 
-* `cor(a) = c₁ (-1) + c₂ (5)`;
-* `w₁(Tr_*⟨a⟩) = c₁ (-1) + (1 + c₂) (5)`;
-* `w₂(Tr_*⟨a⟩) = ((1 + c₀)(1 + c₁) + e (1 + c₂)) κ`;
-* `N^{Ev}(a) = (1 + (1 + c₀)(1 + c₁) + e (1 + c₂)) κ`.
+* $`\operatorname{cor}(a) = c_1(-1) + c_2(5)`;
+* $`w_1(\operatorname{Tr}_*\langle a \rangle) = c_1 (-1) + (1 + c_2) (5)`;
+* $`w_2(\operatorname{Tr}_*\langle a \rangle) = ((1 + c_0)(1 + c_1) + e (1 + c_2)) \kappa`;
+* $`N^{Ev}(a) = (1 + (1 + c_0)(1 + c_1) + e (1 + c_2)) \kappa`.
 
-The untwisted trace form has classes `(5)` and `κ`, and the cup of its first class
-with `cor(a)` vanishes. Thus the displayed values evaluate the degree-one and degree-two
-relative formulas. The uniformizer `2` of `ℚ₂` stays a uniformizer of the unramified extension
-`ℚ₂(√5)`; the Evens norm of `(2 a)` differs from that of `(a)` by `(2) ∪ (-5 · N a)`
-(`TauCeti.galoisEvens2_kummerClass_algebraMap_mul`), which accounts for the term `e (1 + c₂) κ`.
+The untwisted trace form has classes $`(5)` and $`\kappa`, and the cup of its first class with
+$`\operatorname{cor}(a)` vanishes. Thus the displayed values evaluate the degree-one and degree-two
+relative formulas. The uniformizer $`2` of $`\mathbb{Q}_2` stays a uniformizer of the unramified
+extension $`\mathbb{Q}_2(\sqrt{5})`; the Evens norm of $`(2 a)` differs from that of $`(a)` by
+$`(2) \cup (-5 \cdot N a)` ({name}`TauCeti.galoisEvens2_kummerClass_algebraMap_mul`), which accounts
+for the term $`e (1 + c_2) \kappa`.
 
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations
   galoisiennes réelles*, Invent. Math. 78 (1984), Lemme II.2.1 and Théorème 2.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2.
 -/
 
 public section
@@ -76,8 +79,8 @@ private theorem nondegenerate_traceTransfer_smul_sq (u : DyadicSqrtFiveˣ) :
       (A := DyadicSqrtFive)).traceTransfer ℚ_[2]).Nondegenerate :=
   (QuadraticMap.nondegenerate_traceTransfer_iff _).mpr (nondegenerate_smul_sq u.ne_zero)
 
-/-- If `(N) = c₁ (-1) + c₂ (5)`, then `(2) ∪ (-(5 · N)) = (1 + c₂) κ`, by the Steinberg relation
-`(2) ∪ (-1) = 0` and `(2) ∪ (5) = κ`. -/
+/-- If $`(N) = c_1 (-1) + c_2 (5)`, then $`(2) \cup (-(5 \cdot N)) = (1 + c_2) \kappa`, by the
+Steinberg relation $`(2) \cup (-1) = 0` and $`(2) \cup (5) = \kappa`. -/
 private theorem cup_two_neg_five_mul {N : ℚ_[2]ˣ} {c₁ c₂ : ZMod 2}
     (hN : kummerClass N = c₁ • kummerClass (-1 : ℚ_[2]ˣ) +
       c₂ • kummerClass (Units.mk0 (5 : ℚ_[2]) (by norm_num))) :
@@ -119,8 +122,9 @@ private theorem representative_values
     simpa [signIndex, coefficientIndex, h0c, h1c, h2c, ZMod.val_one, htwo] using
       And.intro hc (And.intro h1 (And.intro h2 he))
 
-/-- The values on the odd representatives `2 u`. Corestriction and the first class agree with
-those of `u`, while the second class and the Evens norm change by `(2) ∪ (-(5 · N u)) = (1 + c₂) κ`.
+/-- The values on the odd representatives $`2 u`. Corestriction and the first class agree with those
+of $`u`, while the second class and the Evens norm change by
+$`(2) \cup (-(5 \cdot N u)) = (1 + c_2) \kappa`.
 -/
 private theorem two_mul_representative_values
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) (c : Fin 3 → ZMod 2)
@@ -209,12 +213,12 @@ private theorem relative_values_congr
   · rw [sw2Class_formClass_traceTransfer_smul_sq σ finrank_eq_two a ha hbase,
       sw2Class_formClass_traceTransfer_smul_sq σ finrank_eq_two b hb hbase, hk]
 
-/-- **The complete unit-class calculation of the relative Stiefel–Whitney formula over
-`ℚ₂(√5)`.** Every nonzero element of even valuation has unique binary square-class
-coordinates in the basis `-1`, `2 + √5`, `3 + 2√5`. In those coordinates the corestriction,
-the two classes of its twisted trace form, and the Evens norm have the displayed values.
-These evaluate both sides of the relative identities, since the untwisted classes are `(5)` and
-`κ = (-1) ∪ (-1)`, and the cross term vanishes. -/
+/-- *The complete unit-class calculation of the relative Stiefel–Whitney formula over
+$`\mathbb{Q}_2(\sqrt{5})`.* Every nonzero element of even valuation has unique binary square-class
+coordinates in the basis $`-1`, $`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`. In those coordinates the
+corestriction, the two classes of its twisted trace form, and the Evens norm have the displayed
+values. These evaluate both sides of the relative identities, since the untwisted classes are $`(5)`
+and $`\kappa = (-1) \cup (-1)`, and the cross term vanishes. -/
 theorem existsUnique_relative_traceTransfer_values_of_even
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) (a : DyadicSqrtFiveˣ)
     (ha : Even (normalizedValuation DyadicSqrtFive a).toAdd)
@@ -242,12 +246,13 @@ theorem existsUnique_relative_traceTransfer_values_of_even
   · rw [hk]
     exact hev
 
-/-- **The relative Stiefel–Whitney calculation on the uniformizer coset of `ℚ₂(√5)`.** Every
-nonzero element of odd valuation is, modulo squares, `2` times the unit representative with
-unique coordinates `c`. Corestriction and the first class of the twisted trace form agree with
-those of that unit, while the second class and the Evens norm both change by `(1 + c₂) κ`,
-where `κ = (-1) ∪ (-1)`. With `existsUnique_relative_traceTransfer_values_of_even`, this
-evaluates both relative identities on all sixteen square classes of `ℚ₂(√5)`. -/
+/-- *The relative Stiefel–Whitney calculation on the uniformizer coset of
+$`\mathbb{Q}_2(\sqrt{5})`.* Every nonzero element of odd valuation is, modulo squares, $`2` times
+the unit representative with unique coordinates $`c`. Corestriction and the first class of the
+twisted trace form agree with those of that unit, while the second class and the Evens norm both
+change by $`(1 + c_2) \kappa`, where $`\kappa = (-1) \cup (-1)`. With
+{name}`existsUnique_relative_traceTransfer_values_of_even`, this evaluates both relative identities
+on all sixteen square classes of $`\mathbb{Q}_2(\sqrt{5})`. -/
 theorem existsUnique_relative_traceTransfer_values_of_odd
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) (a : DyadicSqrtFiveˣ)
     (ha : Odd (normalizedValuation DyadicSqrtFive a).toAdd)
@@ -278,7 +283,7 @@ theorem existsUnique_relative_traceTransfer_values_of_odd
     exact hev
 
 /-- Every integer-ring unit has the relative Stiefel–Whitney values given by
-`existsUnique_relative_traceTransfer_values_of_even`, since its valuation is zero. -/
+{name}`existsUnique_relative_traceTransfer_values_of_even`, since its valuation is zero. -/
 theorem existsUnique_relative_traceTransfer_values
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) (u : 𝒪[DyadicSqrtFive]ˣ)
     (hQ : (((Units.map (𝒪[DyadicSqrtFive].subtype :

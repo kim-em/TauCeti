@@ -10,39 +10,45 @@ public import TauCeti.NumberTheory.LocalField.UnitFiltration.HerbrandQuotient
 import TauCeti.FieldTheory.GaloisCohomology.Inflation
 import TauCeti.NumberTheory.LocalField.Norm.Unramified.Basic
 import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units of an unramified extension have no Tate cohomology
 
-Let `L/K` be a finite unramified Galois extension of nonarchimedean local fields, with Galois
-group `G`. This file proves that the unit group `𝒪[L]ˣ = U(L, 0)`, with its Galois action and
-read as an integral representation of `G`, has vanishing Tate cohomology in every degree.
+Let $`L/K` be a finite unramified Galois extension of nonarchimedean local fields, with Galois group
+$`G`. This file proves that the unit group $`\mathcal{O}[L]^x = U(L, 0)`, with its Galois action and
+read as an integral representation of $`G`, has vanishing Tate cohomology in every degree.
 
-In degree zero, `H-hat^0(G, 𝒪[L]ˣ) = 𝒪[K]ˣ / N_{L/K}(𝒪[L]ˣ)` vanishes because the norm of
-an unramified extension maps `𝒪[L]ˣ` onto `𝒪[K]ˣ` (`TauCeti.map_normUnits_unitFiltration`). The
-group `G` is cyclic (`TauCeti.isCyclic_algEquiv`) and the Herbrand quotient of `𝒪[L]ˣ` is `1`
-(`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`), so `H-hat^(-1)(G, 𝒪[L]ˣ)`
-vanishes as well, and two-periodicity gives every other degree.
+In degree zero, $`\hat{H}^0(G, \mathcal{O}[L]^x) = \mathcal{O}[K]^x / N_{L/K}(\mathcal{O}[L]^x)`
+vanishes because the norm of an unramified extension maps $`\mathcal{O}[L]^x` onto
+$`\mathcal{O}[K]^x` ({name}`TauCeti.map_normUnits_unitFiltration`). The group $`G` is cyclic
+({name}`TauCeti.isCyclic_algEquiv`) and the Herbrand quotient of $`\mathcal{O}[L]^x` is $`1`
+({name}`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`), so
+$`\hat{H}^{-1}(G, \mathcal{O}[L]^x)` vanishes as well, and two-periodicity gives every other degree.
 
-The statement concerns the whole group `G`. Since `L/E` is again unramified for every intermediate
-field `E`, the same theorem over `E` applies to the subgroup `Gal(L/E)` of `G`.
+The statement concerns the whole group $`G`. Since $`L/E` is again unramified for every intermediate
+field $`E`, the same theorem over $`E` applies to the subgroup $`\operatorname{Gal}(L/E)` of $`G`.
 
-This is the local factor at the places outside `S` in the computation of the Herbrand quotient
-of the `S`-ideles of a cyclic extension of number fields: the unit groups at places unramified
-in `L` contribute nothing to the Tate cohomology of the ideles.
+This is the local factor at the places outside $`S` in the computation of the Herbrand quotient
+of the $`S`-ideles of a cyclic extension of number fields: the unit groups at places unramified
+in $`L` contribute nothing to the Tate cohomology of the ideles.
 
-⚠ For ramified extensions only the Herbrand quotient survives: for `L = ℚ_2(√2)` the norms of the
-units of `𝒪[L]` have index `2` in `ℤ_2ˣ`, so `H-hat^0(G, 𝒪[L]ˣ)` has order `2`.
+⚠ For ramified extensions only the Herbrand quotient survives: for $`L = \mathbb{Q}_2(\sqrt{2})` the
+norms of the units of $`\mathcal{O}[L]` have index $`2` in $`\mathbb{Z}_2^x`, so
+$`\hat{H}^0(G, \mathcal{O}[L]^x)` has order $`2`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.isZero_tateCohomology_unitFiltration_zero_of_isUnramified`:
-  `H-hat^n(G, 𝒪[L]ˣ) = 0` for every `n : ℤ`, for an unramified Galois extension `L/K`.
+* {forward}`TauCeti.TateCohomology.isZero_tateCohomology_unitFiltration_zero_of_isUnramified`:
+  $`\hat{H}^n(G, \mathcal{O}[L]^x) = 0` for every $`n : \mathbb{Z}`, for an unramified Galois
+  extension $`L/K`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2, Proposition 3 and Chapter VIII, §1.
-* J. S. Milne, *Class Field Theory*, Chapter III, Proposition 1.2 and Chapter VII, Lemma 2.4.
+* J.-P. Serre, _Local Fields_, Chapter V, §2, Proposition 3 and Chapter VIII, §1.
+* J. S. Milne, _Class Field Theory_, Chapter III, Proposition 1.2 and Chapter VII, Lemma 2.4.
 -/
 
 public section
@@ -56,9 +62,9 @@ variable {K L : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
   [IsGalois K L] [IsUnramified K L]
 
-/-- Degree zero: for a finite unramified Galois extension `L/K`, every Galois-invariant unit of
-`𝒪[L]` is the norm of a unit of `𝒪[L]`, since it lies in `𝒪[K]ˣ`, which the norm of an
-unramified extension maps `𝒪[L]ˣ` onto. -/
+/-- Degree zero: for a finite unramified Galois extension $`L/K`, every Galois-invariant unit of
+$`\mathcal{O}[L]` is the norm of a unit of $`\mathcal{O}[L]`, since it lies in $`\mathcal{O}[K]^x`,
+which the norm of an unramified extension maps $`\mathcal{O}[L]^x` onto. -/
 private theorem isZero_tateCohomology_zero_unitFiltration_zero_of_isUnramified :
     IsZero (tateCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L 0)) 0) := by
   refine ModuleCat.isZero_iff_subsingleton.2 (subsingleton_of_forall_eq 0 fun x ↦ ?_)
@@ -86,9 +92,10 @@ private theorem isZero_tateCohomology_zero_unitFiltration_zero_of_isUnramified :
   refine (coe_norm_unitFiltrationZero K L _).trans (congrArg (algebraMap K L) ?_)
   rw [AddEquiv.apply_symm_apply, toMul_ofMul, ← hwa, Algebra.coe_normUnits]
 
-/-- **The units of an unramified extension have no Tate cohomology.** For a finite unramified
-Galois extension `L/K` of nonarchimedean local fields, the unit group `𝒪[L]ˣ` has vanishing Tate
-cohomology `H-hat^n(Gal(L/K), 𝒪[L]ˣ)` in every degree `n : ℤ`. -/
+/-- *The units of an unramified extension have no Tate cohomology.* For a finite unramified Galois
+extension $`L/K` of nonarchimedean local fields, the unit group $`\mathcal{O}[L]^x` has vanishing
+Tate cohomology $`\hat{H}^n(\operatorname{Gal}(L/K), \mathcal{O}[L]^x)` in every degree
+$`n : \mathbb{Z}`. -/
 theorem isZero_tateCohomology_unitFiltration_zero_of_isUnramified (n : ℤ) :
     IsZero (tateCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L 0)) n) := by
   set M := Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (unitFiltration L 0)

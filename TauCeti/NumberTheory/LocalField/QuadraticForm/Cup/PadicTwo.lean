@@ -9,28 +9,30 @@ public import Mathlib.NumberTheory.Padics.LocalField
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Cup.Basic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.PadicTwo
 
-/-!
-# Kummer cup products over `ℚ_2`
+set_option doc.verso true
 
-The dyadic Hilbert-symbol values and the cup-norm comparison show that `(2) ∪ (5)` is
-nonzero in `H²(G_{ℚ_2}, 𝔽₂)`. The classification of local quaternion algebras identifies
-this cup with `(-1) ∪ (-1)`, since both Hilbert symbols are `-1`.
+/-!
+# Kummer cup products over $`\mathbb{Q}_2`
+
+The dyadic Hilbert-symbol values and the cup-norm comparison show that $`(2) \cup (5)` is nonzero in
+$`H^2(G_{\mathbb{Q}_2}, \mathbb{F}_2)`. The classification of local quaternion algebras identifies
+this cup with $`(-1) \cup (-1)`, since both Hilbert symbols are $`-1`.
 
 Every Kummer cup is its Hilbert-symbol logarithm times this nonzero class. In the
-square-class basis `-1`, `2`, `5`, this gives the Gram coefficient
-`x₀ y₀ + x₁ y₂ + x₂ y₁`, and hence the full `8 × 8` cup table. These formulas turn
-second Stiefel–Whitney calculations into arithmetic in `ZMod 2`.
+square-class basis $`-1`, $`2`, $`5`, this gives the Gram coefficient
+$`x_0 y_0 + x_1 y_2 + x_2 y_1`, and hence the full $`8 \times 8` cup table. These formulas turn
+second Stiefel–Whitney calculations into arithmetic in {lean}`ZMod 2`.
 
-These computations use `TauCeti.cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one`,
-`TauCeti.cup_kummerClass_eq_cup_kummerClass_iff_quaternionClass_eq`,
-`TauCeti.BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq`, and the reading of a Kummer cup
+These computations use {name}`TauCeti.cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one`,
+{name}`TauCeti.cup_kummerClass_eq_cup_kummerClass_iff_quaternionClass_eq`,
+{name}`TauCeti.BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq`, and the reading of a Kummer cup
 over any local field as a multiple of a nonzero cup,
-`TauCeti.cup_kummerClass_eq_hilbertSymbol_smul`.
+{name}`TauCeti.cup_kummerClass_eq_hilbertSymbol_smul`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2, for the dyadic Hilbert symbols.
-* J.-P. Serre, *Local Fields*, Chapter XIV, §2, for the Kummer cup comparison.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2, for the dyadic Hilbert symbols.
+* J.-P. Serre, _Local Fields_, Chapter XIV, §2, for the Kummer cup comparison.
 -/
 
 public section
@@ -39,7 +41,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The cup `(2) ∪ (5)` over `ℚ_2` is nonzero, since `(2,5)_{ℚ_2} = -1`. -/
+/-- The cup $`(2) \cup (5)` over $`\mathbb{Q}_2` is nonzero, since $`(2,5)_{\mathbb{Q}_2} = -1`. -/
 theorem cup_kummerClass_two_five_ne_zero_padicTwo :
     (trivialF2TopPairing (AbsoluteGaloisGroup ℚ_[2])).cup 1 1
       (kummerClass (Units.mk0 (2 : ℚ_[2]) two_ne_zero))
@@ -48,7 +50,8 @@ theorem cup_kummerClass_two_five_ne_zero_padicTwo :
     hilbertSymbol_two_five_padicTwo]
   norm_num
 
-/-- Over `ℚ_2`, the two nonzero quaternion cups `(2) ∪ (5)` and `(-1) ∪ (-1)` agree. -/
+/-- Over $`\mathbb{Q}_2`, the two nonzero quaternion cups $`(2) \cup (5)` and $`(-1) \cup (-1)`
+agree. -/
 theorem cup_kummerClass_two_five_eq_neg_one_neg_one_padicTwo :
     (trivialF2TopPairing (AbsoluteGaloisGroup ℚ_[2])).cup 1 1
       (kummerClass (Units.mk0 (2 : ℚ_[2]) two_ne_zero))
@@ -59,8 +62,8 @@ theorem cup_kummerClass_two_five_eq_neg_one_neg_one_padicTwo :
   exact (BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq _ _ _ _).2
     (hilbertSymbol_two_five_padicTwo.trans hilbertSymbol_neg_one_neg_one_padicTwo.symm)
 
-/-- The Kummer cup over `ℚ₂` is the logarithm of its Hilbert symbol times the nonzero
-class `(-1) ∪ (-1)`. The logarithm sends the signs `+1`, `-1` to `0`, `1`. -/
+/-- The Kummer cup over $`\mathbb{Q}_2` is the logarithm of its Hilbert symbol times the nonzero
+class $`(-1) \cup (-1)`. The logarithm sends the signs $`+1`, $`-1` to $`0`, $`1`. -/
 theorem kummerCup_eq_hilbertSymbol_smul_padicTwo (a b : ℚ_[2]ˣ) :
     kummerCup ℚ_[2] (squareClass a) (squareClass b) =
       additiveIntUnitsAddEquiv (Additive.ofMul (hilbertSymbol a b)) •
@@ -68,9 +71,9 @@ theorem kummerCup_eq_hilbertSymbol_smul_padicTwo (a b : ℚ_[2]ˣ) :
   rw [kummerCup_squareClass_squareClass, kummerCup_squareClass_squareClass]
   exact cup_kummerClass_eq_hilbertSymbol_smul hilbertSymbol_neg_one_neg_one_padicTwo a b
 
-/-- **The Gram formula for the Kummer cup over `ℚ₂`.** In square-class coordinates along
-`-1`, `2`, `5`, the cup is `x₀ y₀ + x₁ y₂ + x₂ y₁` times the nonzero class
-`(-1) ∪ (-1)`. The scalar lies in `ZMod 2`. -/
+/-- *The Gram formula for the Kummer cup over $`\mathbb{Q}_2`.* In square-class coordinates along
+$`-1`, $`2`, $`5`, the cup is $`x_0 y_0 + x_1 y_2 + x_2 y_1` times the nonzero class
+$`(-1) \cup (-1)`. The scalar lies in {lean}`ZMod 2`. -/
 theorem kummerCup_padicTwo (x y : SquareClassGroup ℚ_[2]) :
     kummerCup ℚ_[2] x y =
       (padicTwoSquareClassBasis.repr x 0 * padicTwoSquareClassBasis.repr y 0 +
@@ -87,9 +90,9 @@ theorem kummerCup_padicTwo (x y : SquareClassGroup ℚ_[2]) :
     rcases (by decide : ∀ z : ZMod 2, z = 0 ∨ z = 1) t with rfl | rfl <;> simp
   exact hlog _
 
-/-- **The full dyadic Kummer cup table.** The representatives are ordered
-`1, -1, 5, -5, 2, -2, 10, -10`. An entry `1` denotes the nonzero class `(-1) ∪ (-1)`;
-an entry `0` denotes zero. -/
+/-- *The full dyadic Kummer cup table.* The representatives are ordered
+$`1, -1, 5, -5, 2, -2, 10, -10`. An entry $`1` denotes the nonzero class $`(-1) \cup (-1)`;
+an entry $`0` denotes zero. -/
 theorem kummerCup_padicTwoSquareClassRep (i j : Fin 8) :
     kummerCup ℚ_[2] (squareClass (padicTwoSquareClassRep i))
         (squareClass (padicTwoSquareClassRep j)) =

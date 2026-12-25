@@ -11,15 +11,20 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 import TauCeti.NumberTheory.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime harmonic sums on a logarithmic scale
 
-`tendsto_sum_sdiff_primesLE_rpow_inv` computes the limiting mass on `(x ^ b, x ^ c]` by Mertens.
-Via `FiniteMeasure.tendsto_iff_forall_integral_tendsto`,
-`tendsto_sum_sdiff_primesLE_rpow_log_div` gives the limit against continuous functions of
-`log p / log x`. The density `1 / t` occurs in the Dickman recursion (Hildebrand–Tenenbaum,
-*Integers without large prime factors*, J. Théor. Nombres Bordeaux 5 (1993), 411–484).
+{forward (full := TauCeti.tendsto_sum_sdiff_primesLE_rpow_inv)}`tendsto_sum_sdiff_primesLE_rpow_inv`
+computes the limiting mass on $`(x^b, x^c]` by Mertens. Via
+{name (full := MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto)}`FiniteMeasure.tendsto_iff_forall_integral_tendsto`,
+{forward (full := TauCeti.tendsto_sum_sdiff_primesLE_rpow_log_div)}`tendsto_sum_sdiff_primesLE_rpow_log_div`
+gives the limit against continuous functions of $`\log p / \log x`. The density $`1 / t` occurs in
+the Dickman recursion (Hildebrand–Tenenbaum, _Integers without large prime factors_, J. Théor.
+Nombres Bordeaux 5 (1993), 411–484).
 -/
 
 public section
@@ -29,8 +34,8 @@ open scoped BoundedContinuousFunction ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- The reciprocal sum over primes `x ^ b < p ≤ x ^ c` tends to `log (c / b)` for
-`0 < b ≤ c`. -/
+/-- The reciprocal sum over primes $`x^b < p \le x^c` tends to {lean}`log (c / b)` for
+$`0 < b \le c`. -/
 theorem tendsto_sum_sdiff_primesLE_rpow_inv {b c : ℝ} (hb : 0 < b) (hbc : b ≤ c) :
     Tendsto (fun x : ℝ ↦
       ∑ p ∈ Nat.primesLE ⌊x ^ c⌋₊ \ Nat.primesLE ⌊x ^ b⌋₊, (p : ℝ)⁻¹)
@@ -50,7 +55,7 @@ theorem tendsto_sum_sdiff_primesLE_rpow_inv {b c : ℝ} (hb : 0 < b) (hbc : b �
 private noncomputable def primeAtom (x : ℝ) (p : ℕ) : FiniteMeasure ℝ :=
   ⟨Real.toNNReal ((p : ℝ)⁻¹) • Measure.dirac (log p / log x), inferInstance⟩
 
-/-- The discrete harmonic measure of the primes in `(x ^ b, x ^ c]` on a logarithmic scale. -/
+/-- The discrete harmonic measure of the primes in $`(x^b, x^c]` on a logarithmic scale. -/
 private noncomputable def primeMeasure (b c x : ℝ) : FiniteMeasure ℝ :=
   ∑ p ∈ Nat.primesLE ⌊x ^ c⌋₊ \ Nat.primesLE ⌊x ^ b⌋₊, primeAtom x p
 
@@ -66,7 +71,7 @@ private theorem integral_primeMeasure (b c x : ℝ) (f : ℝ → ℝ) :
     rw [primeAtom, FiniteMeasure.toMeasure_mk]
     exact (integrable_dirac (by finiteness)).smul_measure_nnreal
 
-/-- The measure with density `1 / t` on the positive interval `(b,c]`. -/
+/-- The measure with density $`1 / t` on the positive interval $`(b,c]`. -/
 private noncomputable def invMeasure {b : ℝ} (hb : 0 < b) (c : ℝ) : FiniteMeasure ℝ :=
   ⟨(volume.restrict (Ioc b c)).withDensity (fun t ↦ ENNReal.ofReal t⁻¹), by
     have h : ContinuousOn (fun t : ℝ ↦ t⁻¹) (Icc b c) :=
@@ -84,8 +89,8 @@ private theorem setIntegral_invMeasure {b c : ℝ} (hb : 0 < b)
     (ae_restrict_mem measurableSet_Ioc)).mono fun t ht ↦ ?_)
   simp only [ENNReal.toReal_ofReal (inv_nonneg.mpr (hb.trans ht.1).le), smul_eq_mul, div_eq_inv_mul]
 
-/-- For `x > 1`, the prime cutoff `x ^ b < p ≤ x ^ c` becomes the logarithmic
-cutoff `b < log p / log x ≤ c`. -/
+/-- For $`x > 1`, the prime cutoff $`x^b < p \le x^c` becomes the logarithmic
+cutoff $`b < \log p / \log x \le c`. -/
 theorem mem_sdiff_primesLE_rpow_iff {b c x : ℝ} {p : ℕ} (hx : 1 < x) :
     p ∈ Nat.primesLE ⌊x ^ c⌋₊ \ Nat.primesLE ⌊x ^ b⌋₊ ↔
       p.Prime ∧ log p / log x ∈ Ioc b c := by
@@ -136,8 +141,8 @@ private theorem tendsto_primeMeasure {b : ℝ} (hb : 0 < b) (c : ℝ) :
   refine htest (Iic q) measurableSet_Iic (max b (min c q)) (le_max_left _ _) ?_
   rw [Set.inter_comm, Ioc_inter_Iic, ← hclamp]
 
-/-- The harmonic prime sum on `x ^ b < p ≤ x ^ c` against a continuous test function of
-`log p / log x` tends to its integral with density `1 / t` on `(b,c]`. -/
+/-- The harmonic prime sum on $`x^b < p \le x^c` against a continuous test function of
+$`\log p / \log x` tends to its integral with density $`1 / t` on $`(b,c]`. -/
 theorem tendsto_sum_sdiff_primesLE_rpow_log_div {b c : ℝ} (hb : 0 < b) (hbc : b ≤ c)
     {f : ℝ → ℝ} (hf : ContinuousOn f (Icc b c)) :
     Tendsto (fun x : ℝ ↦

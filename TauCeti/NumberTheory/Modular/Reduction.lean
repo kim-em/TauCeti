@@ -8,23 +8,28 @@ module
 public import Mathlib.NumberTheory.Modular
 import TauCeti.Data.Int.Progression
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction and Euclidean induction in `SL₂(ℤ)`
+# Reduction and Euclidean induction in $`\operatorname{SL}_2(\mathbb{Z})`
 
-This file collects elementary reduction lemmas for matrices in `SL₂(ℤ)` with positive lower-left
-entry:
+This file collects elementary reduction lemmas for matrices in $`\operatorname{SL}_2(\mathbb{Z})`
+with positive lower-left entry:
 
-* `Matrix.SpecialLinearGroup.exists_pos_odd_T_zpow_mul`: translating on the left by a nonnegative
-  multiple of any natural divisor of the lower-left entry produces a positive odd upper-left entry.
-* `Matrix.SpecialLinearGroup.induction_on_of_c_pos`: Euclidean induction on
-  `{γ ∈ SL₂(ℤ) | 0 < γ 1 0}` from the base case `γ 1 0 = 1`, right translation `γ ↦ γ T`, and
-  right inversion `γ ↦ γ S` when `0 < γ 1 1`.
+* {forward}`Matrix.SpecialLinearGroup.exists_pos_odd_T_zpow_mul`: translating on the left by a
+  nonnegative multiple of any natural divisor of the lower-left entry produces a positive odd
+  upper-left entry.
+* {forward}`Matrix.SpecialLinearGroup.induction_on_of_c_pos`: Euclidean induction on
+  $`\{\gamma \in \mathrm{SL}_2(\mathbb{Z}) \mid 0 < \gamma 1 0\}` from the base case
+  $`\gamma 1 0 = 1`, right translation $`\gamma \mapsto \gamma T`, and right inversion
+  $`\gamma \mapsto \gamma S` when $`0 < \gamma 1 1`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Chapter IX.
-* W. Ebeling, *Lattices and Codes*, third edition, Chapter 3.
+* B. Schoeneberg, _Elliptic Modular Functions_, Chapter IX.
+* W. Ebeling, _Lattices and Codes_, third edition, Chapter 3.
 -/
 
 public section
@@ -34,8 +39,8 @@ open scoped MatrixGroups
 
 namespace Matrix.SpecialLinearGroup
 
-/-- If `m` divides the positive lower-left entry of `A`, a nonnegative multiple of `m`
-translates its upper-left entry to a positive odd integer. -/
+/-- If {lean}`m` divides the positive lower-left entry of {lean}`A`, a nonnegative multiple of
+{lean}`m` translates its upper-left entry to a positive odd integer. -/
 theorem exists_pos_odd_T_zpow_mul (A : SL(2, ℤ)) {m : ℕ}
     (hmc : (m : ℤ) ∣ A 1 0) (hc : 0 < A 1 0) :
     ∃ j : ℕ, 0 < (T ^ ((j : ℤ) * m) * A) 0 0 ∧
@@ -64,9 +69,10 @@ theorem exists_pos_odd_T_zpow_mul (A : SL(2, ℤ)) {m : ℕ}
   simpa [coe_mul, coe_T_zpow, Matrix.mul_apply, Fin.sum_univ_two,
     mul_assoc] using And.intro hj hjodd
 
-/-- **Euclidean induction on `SL(2, ℤ)` with positive lower-left entry.** A property of matrices
-`γ ∈ SL(2, ℤ)` with `0 < γ 1 0` holds whenever it holds at `γ 1 0 = 1`, is invariant under right
-multiplication by `T`, and passes from `γ * S` back to `γ` when `0 < γ 1 1`. -/
+/-- *Euclidean induction on $`\operatorname{SL}(2, \mathbb{Z})` with positive lower-left entry.* A
+property of matrices $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with {lean}`0 < γ 1 0` holds
+whenever it holds at {lean}`γ 1 0 = 1`, is invariant under right multiplication by {name}`T`, and
+passes from $`\gamma \cdot S` back to {lean}`γ` when {lean}`0 < γ 1 1`. -/
 theorem induction_on_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) {P : SL(2, ℤ) → Prop}
     (h_one : ∀ γ : SL(2, ℤ), γ 1 0 = 1 → P γ)
     (h_T : ∀ γ : SL(2, ℤ), 0 < γ 1 0 → (P (γ * T) ↔ P γ))

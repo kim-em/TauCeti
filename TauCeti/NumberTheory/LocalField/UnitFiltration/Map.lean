@@ -7,13 +7,16 @@ module
 
 public import TauCeti.NumberTheory.LocalField.RamificationIndex
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit filtration under extension maps
 
-For a compatible extension `L/K` of nonarchimedean local fields, the algebra map multiplies
-normalized valuations by the ramification index `e(L/K)`. Consequently it carries the depth-`i`
-unit subgroup of `K` into the depth-`e(L/K) i` unit subgroup of `L`.
+For a compatible extension $`L/K` of nonarchimedean local fields, the algebra map multiplies
+normalized valuations by the ramification index $`e(L/K)`. Consequently it carries the depth-$`i`
+unit subgroup of $`K` into the depth-$`e(L/K) i` unit subgroup of $`L`.
 
 This file records that compatibility both elementwise and as an inclusion between subgroups. It
 is the covariant functoriality of the unit filtration; norm maps in the opposite direction require
@@ -21,12 +24,13 @@ the Herbrand function and obey a different formula.
 
 ## Main results
 
-* `TauCeti.unitsMap_algebraMap_mem_unitFiltration`: the elementwise compatibility statement.
-* `TauCeti.map_unitFiltration_le`: the image of `U(K,i)` is contained in `U(L,e(L/K)i)`.
+* {forward}`TauCeti.unitsMap_algebraMap_mem_unitFiltration`: the elementwise compatibility
+  statement.
+* {forward}`TauCeti.map_unitFiltration_le`: the image of $`U(K,i)` is contained in $`U(L,e(L/K)i)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -40,8 +44,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- The algebra map from `K` to `L` carries a depth-`i` unit into a depth-`e(L/K) i` unit.
-Here `e(L/K)` is the ramification index. -/
+/-- The algebra map from {lean}`K` to {lean}`L` carries a depth-{lean}`i` unit into a
+depth-$`e(L/K) i` unit. Here $`e(L/K)` is the ramification index. -/
 theorem unitsMap_algebraMap_mem_unitFiltration {i : ℕ} {x : Kˣ}
     (hx : x ∈ unitFiltration K i) :
     Units.map (algebraMap K L : K →* L) x ∈
@@ -59,8 +63,8 @@ theorem unitsMap_algebraMap_mem_unitFiltration {i : ℕ} {x : Kˣ}
     exact congrArg (algebraMap K L) hux
 
 variable (K L) in
-/-- The image of the depth-`i` unit subgroup of `K` under the algebra map is contained in the
-depth-`e(L/K) i` unit subgroup of `L`. -/
+/-- The image of the depth-{lean}`i` unit subgroup of {lean}`K` under the algebra map is contained
+in the depth-$`e(L/K) i` unit subgroup of {lean}`L`. -/
 theorem map_unitFiltration_le (i : ℕ) :
     (unitFiltration K i).map (Units.map (algebraMap K L : K →* L)) ≤
       unitFiltration L (ramificationIndex K L * i) := by

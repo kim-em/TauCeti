@@ -12,64 +12,69 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.DirectIndex
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Index
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.UnitQuotient
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index theorem for quadratic norms, and bimultiplicativity of the local Hilbert symbol
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0`, in any residue characteristic. The norms
-from `K(√a)`, that is the subgroup `N` of `Kˣ` consisting of the `b` of the form `x² - a y²` with
-`x, y ∈ K`, form a subgroup of index two in `Kˣ` for every nonsquare radicand `a`.
+Let $`K` be a nonarchimedean local field with $`2 \ne 0`, in any residue characteristic. The norms
+from $`K(\sqrt{a})`, that is the subgroup $`N` of $`K^x` consisting of the $`b` of the form
+$`x^2 - a y^2` with $`x, y \in K`, form a subgroup of index two in $`K^x` for every nonsquare
+radicand $`a`.
 
 The index is computed purely in the base field by splitting on the parity of the finite quadratic
-defect exponent `d = δ(a)`. When `d` is even, `a` lies in the unramified quadratic square class
-(`TauCeti.unramified_class_iff_even_defectExponent`), so `N` consists of the elements of even
-normalized valuation and has index two
-(`TauCeti.quadraticNormSubgroup_index_eq_two_of_unramified_class`). When `d` is odd — covering
-both odd-valuation radicands and ramified unit radicands of odd defect — `N` meets every valuation
-coset, reducing `(Kˣ : N)` to the index of the valuation-one norms in `U(K, 0)`
-(`TauCeti.index_subgroupOf_unitFiltration_eq_quadraticNormSubgroup_index_of_odd_defectExponent`)
-and hence to the index of `TauCeti.unitQuadraticNormSquareClasses (a : K)` inside
-`TauCeti.unitSquareClasses K` (`TauCeti.relIndex_unitQuadraticNormSquareClasses`), which equals two
-by the uniformizer and Eisenstein unit-norm square-class counts
-(`TauCeti.relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent`).
+defect exponent $`d = \delta(a)`. When $`d` is even, $`a` lies in the unramified quadratic square
+class ({name}`TauCeti.unramified_class_iff_even_defectExponent`), so $`N` consists of the elements
+of even normalized valuation and has index two
+({name}`TauCeti.quadraticNormSubgroup_index_eq_two_of_unramified_class`). When $`d` is odd —
+covering both odd-valuation radicands and ramified unit radicands of odd defect — $`N` meets every
+valuation coset, reducing $`(K^x : N)` to the index of the valuation-one norms in $`U(K, 0)`
+({name}`TauCeti.index_subgroupOf_unitFiltration_eq_quadraticNormSubgroup_index_of_odd_defectExponent`)
+and hence to the index of $`\operatorname{unitQuadraticNormSquareClasses}(a)` inside
+{name}`TauCeti.unitSquareClasses` of $`K` ({name}`TauCeti.relIndex_unitQuadraticNormSquareClasses`),
+which equals two by the uniformizer and Eisenstein unit-norm square-class counts
+({name}`TauCeti.relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent`).
 
 The sign indicator of an index-two subgroup is a character, so the local Hilbert symbol is
 bimultiplicative in both arguments. The same index theorem gives nondegeneracy, and there that step
 is purely group-theoretic: the sign indicator of a proper subgroup of index two is onto, so it takes
-the value `-1` off the subgroup. The field-level statement is
-`TauCeti.exists_hilbertSymbol_eq_neg_one_of_index_eq_two`, which asks only that the norm subgroup of
-`a` have index two.
+the value $`-1` off the subgroup. The field-level statement is
+{name}`TauCeti.exists_hilbertSymbol_eq_neg_one_of_index_eq_two`, which asks only that the norm
+subgroup of $`a` have index two.
 
 Nondegeneracy has two consequences for prescribing values of the symbol. Two distinct nontrivial
-characters `(·, a)_K` and `(·, b)_K` of the group `Kˣ/(Kˣ)²` of exponent two take every pair of
-values. And the norm group of `K(√a)` contains a nonsquare for every `a`: among a uniformizer, the
-unramified unit and their product, three nonsquares, the symbols with `a` multiply to `1`.
+characters $`(\cdot, a)_K` and $`(\cdot, b)_K` of the group $`K^x/(K^x)^2` of exponent two take
+every pair of values. And the norm group of $`K(\sqrt{a})` contains a nonsquare for every $`a`:
+among a uniformizer, the unramified unit and their product, three nonsquares, the symbols with $`a`
+multiply to $`1`.
 
-The diagonal entry `(a, a)_K = (a, -1)_K` needs no arithmetic input and is stated for an arbitrary
-field in `TauCeti.NumberTheory.HilbertSymbol.NormSubgroup`, as
-`TauCeti.hilbertSymbol_self`.
+The diagonal entry $`(a, a)_K = (a, -1)_K` needs no arithmetic input and is stated for an arbitrary
+field in {module}`TauCeti.NumberTheory.HilbertSymbol.NormSubgroup`, as
+{name}`TauCeti.hilbertSymbol_self`.
 
 ## Main results
 
-* `TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`,
-  `TauCeti.quadraticNormSubgroup_eq_top_iff`, and
-  `TauCeti.quadraticNormSubgroup_index_eq_two_iff`: the norm subgroup has index `1` (that is,
-  equals `⊤`) when `a` is a square and index `2` when `a` is not a square.
-* `TauCeti.hilbertSymbol_mul_right` and `TauCeti.hilbertSymbol_mul_left`: the Hilbert symbol is
-  bilinear in both arguments.
-* `TauCeti.exists_hilbertSymbol_eq_neg_one`: for every nonsquare `a` there is a `b` with
-  `(a, b)_K = -1`.
-* `TauCeti.exists_hilbertSymbol_eq_and_hilbertSymbol_eq`: for nonsquares `a`, `b` with `ab` a
-  nonsquare, the characters `(·, a)_K` and `(·, b)_K` take every pair of values.
-* `TauCeti.exists_not_isSquare_hilbertSymbol_eq_one`: the norm group of `K(√a)` contains a
-  nonsquare, for every `a`.
-* `TauCeti.uncurry_hilbertSymbol_surjective`: the Hilbert symbol takes both values `±1`.
+* {forward}`TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`,
+  {forward}`TauCeti.quadraticNormSubgroup_eq_top_iff`, and
+  {forward}`TauCeti.quadraticNormSubgroup_index_eq_two_iff`: the norm subgroup has index $`1` (that
+  is, equals $`\top`) when $`a` is a square and index $`2` when $`a` is not a square.
+* {forward}`TauCeti.hilbertSymbol_mul_right` and {forward}`TauCeti.hilbertSymbol_mul_left`: the
+  Hilbert symbol is bilinear in both arguments.
+* {forward}`TauCeti.exists_hilbertSymbol_eq_neg_one`: for every nonsquare $`a` there is a $`b` with
+  $`(a, b)_K = -1`.
+* {forward}`TauCeti.exists_hilbertSymbol_eq_and_hilbertSymbol_eq`: for nonsquares $`a`, $`b` with
+  $`ab` a nonsquare, the characters $`(\cdot, a)_K` and $`(\cdot, b)_K` take every pair of values.
+* {forward}`TauCeti.exists_not_isSquare_hilbertSymbol_eq_one`: the norm group of $`K(\sqrt{a})`
+  contains a nonsquare, for every $`a`.
+* {forward}`TauCeti.uncurry_hilbertSymbol_surjective`: the Hilbert symbol takes both values $`\pm1`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter VI, §2.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1, Theorem 2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter VI, §2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1, Theorem 2.
 -/
 
 public section
@@ -81,8 +86,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The norm index of a nonsquare radicand.** If `2 ≠ 0` in `K`, the norms from `K(√a)` form
-a subgroup of index two in `Kˣ` for every `a` that is not a square. -/
+/-- *The norm index of a nonsquare radicand.* If $`2 \ne 0` in {lean}`K`, the norms from
+$`K(\sqrt{a})` form a subgroup of index two in $`K^x` for every {lean}`a` that is not a square. -/
 theorem quadraticNormSubgroup_index_eq_two_of_not_isSquare (h2 : (2 : K) ≠ 0) {a : Kˣ}
     (ha : ¬IsSquare a) : (quadraticNormSubgroup (a : K)).index = 2 := by
   obtain ⟨d, hd⟩ := exists_defectExponent_eq_coe ha
@@ -94,8 +99,8 @@ theorem quadraticNormSubgroup_index_eq_two_of_not_isSquare (h2 : (2 : K) ≠ 0) 
       ← relIndex_unitQuadraticNormSquareClasses]
     exact relIndex_unitQuadraticNormSquareClasses_of_odd_defectExponent h2 hd hodd
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, every unit of `K` is a norm from `K[√a]` if and
-only if `a : Kˣ` is a square. -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`, every unit of {lean}`K` is a norm from
+$`K[\sqrt{a}]` if and only if $`a : K^x` is a square. -/
 theorem quadraticNormSubgroup_eq_top_iff (h2 : (2 : K) ≠ 0) (a : Kˣ) :
     quadraticNormSubgroup (a : K) = ⊤ ↔ IsSquare a := by
   have : Invertible (2 : K) := invertibleOfNonzero h2
@@ -104,16 +109,16 @@ theorem quadraticNormSubgroup_eq_top_iff (h2 : (2 : K) ≠ 0) (a : Kˣ) :
   rw [h, Subgroup.index_top] at hidx
   omega
 
-/-- Over a nonarchimedean local field with `2 ≠ 0`, `quadraticNormSubgroup (a : K)` has index `2`
-in `Kˣ` if and only if `a : Kˣ` is not a square. -/
+/-- Over a nonarchimedean local field with $`2 \ne 0`, {lean}`quadraticNormSubgroup (a : K)` has
+index $`2` in $`K^x` if and only if $`a : K^x` is not a square. -/
 theorem quadraticNormSubgroup_index_eq_two_iff (h2 : (2 : K) ≠ 0) (a : Kˣ) :
     (quadraticNormSubgroup (a : K)).index = 2 ↔ ¬IsSquare a := by
   refine ⟨fun hidx ha ↦ ?_, quadraticNormSubgroup_index_eq_two_of_not_isSquare h2⟩
   rw [(quadraticNormSubgroup_eq_top_iff h2 a).mpr ha, Subgroup.index_top] at hidx
   omega
 
-/-- **Bimultiplicativity of the local Hilbert symbol in the second argument.** If `2 ≠ 0` in `K`,
-then `(a, bc)_K = (a, b)_K (a, c)_K` for every `a`, `b` and `c`. -/
+/-- *Bimultiplicativity of the local Hilbert symbol in the second argument.* If $`2 \ne 0` in
+{lean}`K`, then $`(a, bc)_K = (a, b)_K (a, c)_K` for every {lean}`a`, {lean}`b` and {lean}`c`. -/
 @[simp]
 theorem hilbertSymbol_mul_right (h2 : (2 : K) ≠ 0) (a b c : Kˣ) :
     hilbertSymbol a (b * c) = hilbertSymbol a b * hilbertSymbol a c := by
@@ -123,8 +128,8 @@ theorem hilbertSymbol_mul_right (h2 : (2 : K) ≠ 0) (a b c : Kˣ) :
   · exact (hilbertSymbol_mul_iff_quadraticNormSubgroup_index_dvd_two a).mpr
       (quadraticNormSubgroup_index_eq_two_of_not_isSquare h2 ha ▸ dvd_rfl) b c
 
-/-- **Bimultiplicativity of the local Hilbert symbol in the first argument.** If `2 ≠ 0` in `K`,
-then `(bc, a)_K = (b, a)_K (c, a)_K` for every `a`, `b` and `c`. -/
+/-- *Bimultiplicativity of the local Hilbert symbol in the first argument.* If $`2 \ne 0` in
+{lean}`K`, then $`(bc, a)_K = (b, a)_K (c, a)_K` for every {lean}`a`, {lean}`b` and {lean}`c`. -/
 @[simp]
 theorem hilbertSymbol_mul_left (h2 : (2 : K) ≠ 0) (a b c : Kˣ) :
     hilbertSymbol (b * c) a = hilbertSymbol b a * hilbertSymbol c a := by
@@ -158,9 +163,9 @@ theorem hilbertSymbol_pow_left (h2 : (2 : K) ≠ 0)
     hilbertSymbol (a ^ n) b = hilbertSymbol a b ^ n := by
   simpa only [zpow_natCast] using hilbertSymbol_zpow_left h2 a b n
 
-/-- **Nondegeneracy of the local Hilbert symbol.** If `2 ≠ 0` in `K`, then for every nonsquare `a`
-there is a `b ∈ Kˣ` with `(a, b)_K = -1`. It is the field-level consequence
-`TauCeti.exists_hilbertSymbol_eq_neg_one_of_index_eq_two` of the norm index theorem. -/
+/-- *Nondegeneracy of the local Hilbert symbol.* If $`2 \ne 0` in {lean}`K`, then for every
+nonsquare {lean}`a` there is a $`b \in K^x` with $`(a, b)_K = -1`. It is the field-level consequence
+{name}`TauCeti.exists_hilbertSymbol_eq_neg_one_of_index_eq_two` of the norm index theorem. -/
 theorem exists_hilbertSymbol_eq_neg_one (h2 : (2 : K) ≠ 0) {a : Kˣ} (ha : ¬IsSquare a) :
     ∃ b : Kˣ, hilbertSymbol a b = -1 :=
   exists_hilbertSymbol_eq_neg_one_of_index_eq_two a
@@ -168,9 +173,9 @@ theorem exists_hilbertSymbol_eq_neg_one (h2 : (2 : K) ≠ 0) {a : Kˣ} (ha : ¬I
 
 /-! ### Prescribing values of the Hilbert symbol -/
 
-/-- If `2 ≠ 0` in `K`, then for a nonsquare `a` and any `b` with `ab` a nonsquare, some `y ∈ Kˣ`
-has `(y, a)_K = -1` and `(y, b)_K = 1`: the character `(·, a)_K` is nontrivial and differs from
-`(·, b)_K`. -/
+/-- If $`2 \ne 0` in {lean}`K`, then for a nonsquare {lean}`a` and any {lean}`b` with $`ab` a
+nonsquare, some $`y \in K^x` has $`(y, a)_K = -1` and $`(y, b)_K = 1`: the character $`(\cdot, a)_K`
+is nontrivial and differs from $`(\cdot, b)_K`. -/
 private theorem exists_hilbertSymbol_eq_neg_one_and_eq_one (h2 : (2 : K) ≠ 0) {a b : Kˣ}
     (ha : ¬IsSquare a) (hab : ¬IsSquare (a * b)) :
     ∃ y : Kˣ, hilbertSymbol y a = -1 ∧ hilbertSymbol y b = 1 := by
@@ -188,9 +193,9 @@ private theorem exists_hilbertSymbol_eq_neg_one_and_eq_one (h2 : (2 : K) ≠ 0) 
   · rw [h₃, neg_one_mul, neg_inj] at hx₃
     exact ⟨x₃, h₃, hx₃⟩
 
-/-- **Two distinct nontrivial characters take every pair of values.** If `2 ≠ 0` in `K`, then for
-nonsquares `a`, `b` with `ab` a nonsquare, every pair of signs `(s, t)` is `((x, a)_K, (x, b)_K)`
-for some `x ∈ Kˣ`. -/
+/-- *Two distinct nontrivial characters take every pair of values.* If $`2 \ne 0` in {lean}`K`, then
+for nonsquares {lean}`a`, {lean}`b` with $`ab` a nonsquare, every pair of signs $`(s, t)` is
+$`((x, a)_K, (x, b)_K)` for some $`x \in K^x`. -/
 theorem exists_hilbertSymbol_eq_and_hilbertSymbol_eq (h2 : (2 : K) ≠ 0) {a b : Kˣ}
     (ha : ¬IsSquare a) (hb : ¬IsSquare b) (hab : ¬IsSquare (a * b)) (s t : ℤˣ) :
     ∃ x : Kˣ, hilbertSymbol x a = s ∧ hilbertSymbol x b = t := by
@@ -204,9 +209,10 @@ theorem exists_hilbertSymbol_eq_and_hilbertSymbol_eq (h2 : (2 : K) ≠ 0) {a b :
   · exact ⟨y * z, by rw [hilbertSymbol_mul_left h2, hya, hza, mul_one],
       by rw [hilbertSymbol_mul_left h2, hyb, hzb, one_mul]⟩
 
-/-- **The norm group of `K(√a)` contains a nonsquare.** If `2 ≠ 0` in `K`, then for every `a ∈ Kˣ`
-there is a nonsquare `b` with `(b, a)_K = 1`: among a uniformizer `π`, the unramified unit `Δ` and
-their product, three nonsquares, the symbols with `a` multiply to `1`, so one of them is `1`. -/
+/-- *The norm group of $`K(\sqrt{a})` contains a nonsquare.* If $`2 \ne 0` in {lean}`K`, then for
+every $`a \in K^x` there is a nonsquare $`b` with $`(b, a)_K = 1`: among a uniformizer $`\pi`, the
+unramified unit $`\Delta` and their product, three nonsquares, the symbols with {lean}`a` multiply
+to $`1`, so one of them is $`1`. -/
 theorem exists_not_isSquare_hilbertSymbol_eq_one (h2 : (2 : K) ≠ 0) (a : Kˣ) :
     ∃ b : Kˣ, ¬IsSquare b ∧ hilbertSymbol b a = 1 := by
   obtain ⟨π, hπ⟩ := exists_isUniformizer K
@@ -220,9 +226,9 @@ theorem exists_not_isSquare_hilbertSymbol_eq_one (h2 : (2 : K) ≠ 0) (a : Kˣ) 
   rw [hilbertSymbol_mul_left h2, Int.units_ne_iff_eq_neg.mp hπa, Int.units_ne_iff_eq_neg.mp hΔa]
   decide
 
-/-- **The local Hilbert symbol takes both values.** Every sign `±1` is `(a, b)_K` for some
-`a, b ∈ Kˣ`; when `2 ≠ 0` in `K`, in particular some quaternion algebra `ℍ[K,a,b]` is a
-division algebra. -/
+/-- *The local Hilbert symbol takes both values.* Every sign $`\pm1` is $`(a, b)_K` for some
+$`a, b \in K^x`; when $`2 \ne 0` in {lean}`K`, in particular some quaternion algebra
+$`\mathbb{H}[K,a,b]` is a division algebra. -/
 theorem uncurry_hilbertSymbol_surjective :
     Function.Surjective (Function.uncurry (hilbertSymbol (K := K))) := by
   intro s

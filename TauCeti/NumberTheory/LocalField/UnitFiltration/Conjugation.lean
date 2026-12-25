@@ -7,48 +7,53 @@ module
 
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
 import TauCeti.RingTheory.Valuation.ValuativeRel.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on ramification quotients
 
-Let a group `G` act on a nonarchimedean local field `L`, preserving its ring of integers.
-Conjugation by an element `σ` of inertia acts on every ramification quotient `G_i/G_{i+1}`.
+Let a group $`G` act on a nonarchimedean local field $`L`, preserving its ring of integers.
+Conjugation by an element $`\sigma` of inertia acts on every ramification quotient $`G_i/G_{i+1}`.
 At depth zero this action is trivial. At positive depth, the embedding into the additive residue
-field transforms by the `i`th power of the tame character:
+field transforms by the $`i`th power of the tame character:
 
-`theta_i(σ τ σ⁻¹) = theta_0(σ)^i * theta_i(τ)`.
+$`\theta_i(\sigma \tau \sigma^{-1}) = \theta_0(\sigma)^i \cdot \theta_i(\tau)`.
 
-Here `theta_0` is the tame character `TauCeti.IsLocalRing.tameCharacter G 𝒪[L]`, and the
-positive-depth maps `TauCeti.IsLocalRing.ramificationGroupGradedToResidueField` are read in the
-residue coordinate associated to a uniformizer.
-The exponent is forced by changing from the uniformizer `π` to `σ⁻¹ π`. This formula supplies the
-constant appearing in ramification-theoretic norm computations.
+Here $`\theta_0` is the tame character {name}`TauCeti.IsLocalRing.tameCharacter` of $`G` acting
+on the ring of integers $`\mathcal{O}_L`, and the positive-depth maps
+{name}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField` are read in the residue coordinate
+associated to a uniformizer. The exponent is forced by changing from the uniformizer $`\pi` to
+$`\sigma^{-1} \pi`. This formula supplies the constant appearing in ramification-theoretic norm
+computations.
 
-Conjugation by an arbitrary element `g ∈ G`, which need not act trivially on the residue field,
-transports the tame character through the residue-field automorphism induced by `g`:
+Conjugation by an arbitrary element $`g \in G`, which need not act trivially on the residue field,
+transports the tame character through the residue-field automorphism induced by $`g`:
 
-`theta_0(g σ g⁻¹) = g • theta_0(σ)`.
+$`\theta_0(g \sigma g^{-1}) = g \cdot \theta_0(\sigma)`.
 
-When `g` acts on the residue field as `x ↦ x ^ q`, as an arithmetic Frobenius does, this reads
-`theta_0(g σ g⁻¹) = theta_0(σ) ^ q`, the finite-level form of the Frobenius twist on tame inertia.
+When $`g` acts on the residue field as $`x \mapsto x^q`, as an arithmetic Frobenius does, this reads
+$`\theta_0(g \sigma g^{-1}) = \theta_0(\sigma)^q`, the finite-level form of the Frobenius twist on
+tame inertia.
 
 ## Main results
 
-* `TauCeti.ramificationGroupGradedConj_zero`: inertia acts trivially on
-  `G_0/G_1`.
-* `TauCeti.ramificationGroupGradedToResidueField_conj`: at depth `i > 0`, conjugation scales the
-  residue coordinate by the `i`th power of the tame character.
-* `TauCeti.tameCharacter_conj` and `TauCeti.tameCharacterGraded_ramificationGroupGradedConj`:
-  the tame character is equivariant for conjugation by `G` and the action of `G` on the residue
-  field.
-* `TauCeti.tameCharacter_conj_of_smul_eq_pow` and
-  `TauCeti.tameCharacterGraded_ramificationGroupGradedConj_of_smul_eq_pow`: conjugation by an
-  element acting on the residue field as the `q`-th power map raises the tame character to the
-  `q`-th power.
+* {forward}`TauCeti.ramificationGroupGradedConj_zero`: inertia acts trivially on
+  $`G_0/G_1`.
+* {forward}`TauCeti.ramificationGroupGradedToResidueField_conj`: at depth $`i > 0`, conjugation
+  scales the residue coordinate by the $`i`th power of the tame character.
+* {forward}`TauCeti.tameCharacter_conj` and
+  {forward}`TauCeti.tameCharacterGraded_ramificationGroupGradedConj`: the tame character is
+  equivariant for conjugation by $`G` and the action of $`G` on the residue field.
+* {forward}`TauCeti.tameCharacter_conj_of_smul_eq_pow` and
+  {forward}`TauCeti.tameCharacterGraded_ramificationGroupGradedConj_of_smul_eq_pow`: conjugation by
+  an element acting on the residue field as the $`q`-th power map raises the tame character to the
+  $`q`-th power.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2, Proposition 9.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2, Proposition 9.
 -/
 
 public section
@@ -62,7 +67,8 @@ variable {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L]
 variable {G : Type*} [Group G] [MulSemiringAction G L] [IsInvariantSubring G 𝒪[L]]
 
-/-- The change from `π` to `σ⁻¹ • π` is the inverse tame-character coordinate of `σ`. -/
+/-- The change from {lean}`π` to $`\sigma^{-1} \cdot \pi` is the inverse tame-character coordinate
+of {lean}`σ`. -/
 private theorem residue_uniformizerChangeUnit_inv_smul {π : 𝒪[L]} (hπ : Irreducible π)
     (σ : ramificationGroup G 𝒪[L] 0) (hπ' : Irreducible ((σ : G)⁻¹ • π)) :
     residue 𝒪[L] (uniformizerChangeUnit π ((σ : G)⁻¹ • π) hπ hπ' : 𝒪[L]) =
@@ -72,7 +78,7 @@ private theorem residue_uniformizerChangeUnit_inv_smul {π : 𝒪[L]} (hπ : Irr
     rw [mul_uniformizerChangeUnit, Subgroup.coe_inv]
   rw [← Units.val_inv_eq_inv_val, ← map_inv, coe_tameCharacter_of_smul_eq_mul hπ ha]
 
-/-- Conjugation by inertia acts trivially on the tame quotient `G_0/G_1`. -/
+/-- Conjugation by inertia acts trivially on the tame quotient $`G_0/G_1`. -/
 @[simp]
 theorem ramificationGroupGradedConj_zero
     (σ : ramificationGroup G 𝒪[L] 0)
@@ -86,10 +92,10 @@ theorem ramificationGroupGradedConj_zero
       map_mul, map_mul, map_inv, mul_comm (tameCharacter G 𝒪[L] σ) (tameCharacter G 𝒪[L] τ),
       mul_assoc, mul_inv_cancel, mul_one]
 
-/-- **The conjugation action formula on positive ramification quotients.** In the residue
-coordinate `TauCeti.IsLocalRing.ramificationGroupGradedToResidueField` determined by `π`,
-conjugation by `σ ∈ G_0` acts on `G_i/G_{i+1}` as multiplication by `theta_0(σ)^i`, where
-`theta_0` is the tame character. -/
+/-- *The conjugation action formula on positive ramification quotients.* In the residue coordinate
+{name}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField` determined by {lean}`π`,
+conjugation by $`\sigma \in G_0` acts on $`G_i/G_{i+1}` as multiplication by $`\theta_0(\sigma)^i`,
+where $`\theta_0` is the tame character. -/
 @[simp]
 theorem ramificationGroupGradedToResidueField_conj (n : ℕ) {π : 𝒪[L]}
     (hπ : Irreducible π) (σ : ramificationGroup G 𝒪[L] 0)
@@ -133,9 +139,9 @@ theorem ramificationGroupGradedToResidueField_conj (n : ℕ) {π : 𝒪[L]}
 
 /-! ### Equivariance of the tame character -/
 
-/-- **The tame character is equivariant.** For `g ∈ G` and `σ ∈ G_0`, the tame character of
-`g σ g⁻¹` is the image of the tame character of `σ` under the automorphism of the residue field
-induced by `g`: `theta_0(g σ g⁻¹) = g • theta_0(σ)`. -/
+/-- *The tame character is equivariant.* For $`g \in G` and $`\sigma \in G_0`, the tame character of
+$`g \sigma g^{-1}` is the image of the tame character of {lean}`σ` under the automorphism of the
+residue field induced by {lean}`g`: $`\theta_0(g \sigma g^{-1}) = g \cdot \theta_0(\sigma)`. -/
 @[simp]
 theorem tameCharacter_conj (g : G) (σ : ramificationGroup G 𝒪[L] 0) :
     (tameCharacter G 𝒪[L] (MulAut.conjNormal g σ) : 𝓀[L]) =
@@ -151,16 +157,16 @@ theorem tameCharacter_conj (g : G) (σ : ramificationGroup G 𝒪[L] 0) :
   rw [coe_tameCharacter_of_smul_eq_mul hgπ hgu, coe_tameCharacter_of_smul_eq_mul hπ hu.symm,
     ResidueField.residue_smul]
 
-/-- **The tame character twisted by a power map.** If `g ∈ G` acts on the residue field as the
-`q`-th power map, then `theta_0(g σ g⁻¹) = theta_0(σ) ^ q` for every `σ ∈ G_0`. This applies with
-`q` the cardinality of the residue field of a base field to any automorphism of a finite
-extension inducing the arithmetic Frobenius on residue fields. -/
+/-- *The tame character twisted by a power map.* If $`g \in G` acts on the residue field as the
+{lean}`q`-th power map, then $`\theta_0(g \sigma g^{-1}) = \theta_0(\sigma)^q` for every
+$`\sigma \in G_0`. This applies with {lean}`q` the cardinality of the residue field of a base field
+to any automorphism of a finite extension inducing the arithmetic Frobenius on residue fields. -/
 theorem tameCharacter_conj_of_smul_eq_pow {g : G} {q : ℕ} (hg : ∀ x : 𝓀[L], g • x = x ^ q)
     (σ : ramificationGroup G 𝒪[L] 0) :
     tameCharacter G 𝒪[L] (MulAut.conjNormal g σ) = tameCharacter G 𝒪[L] σ ^ q :=
   Units.ext (by rw [tameCharacter_conj, hg, Units.val_pow_eq_pow_val])
 
-/-- The equivariance of the tame character, read on the tame quotient `G_0/G_1`. -/
+/-- The equivariance of the tame character, read on the tame quotient $`G_0/G_1`. -/
 @[simp]
 theorem tameCharacterGraded_ramificationGroupGradedConj (g : G)
     (τ : RamificationGroupGraded G 𝒪[L] 0) :
@@ -170,7 +176,7 @@ theorem tameCharacterGraded_ramificationGroupGradedConj (g : G)
   | _ σ => rw [ramificationGroupGradedConj_mk, tameCharacterGraded_mk, tameCharacterGraded_mk,
       tameCharacter_conj]
 
-/-- The power-map twist of the tame character, read on the tame quotient `G_0/G_1`. -/
+/-- The power-map twist of the tame character, read on the tame quotient $`G_0/G_1`. -/
 theorem tameCharacterGraded_ramificationGroupGradedConj_of_smul_eq_pow {g : G} {q : ℕ}
     (hg : ∀ x : 𝓀[L], g • x = x ^ q) (τ : RamificationGroupGraded G 𝒪[L] 0) :
     tameCharacterGraded G 𝒪[L] (ramificationGroupGradedConj G 𝒪[L] g 0 τ) =

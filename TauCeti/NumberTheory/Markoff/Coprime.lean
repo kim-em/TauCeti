@@ -10,31 +10,35 @@ public import TauCeti.NumberTheory.Markoff.Descent
 
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinates of a positive Markoff triple are pairwise coprime
 
-If `(a, b, c)` is a positive Markoff triple, then `gcd(a, b) = gcd(b, c) = gcd(a, c) = 1`.
+If $`(a, b, c)` is a positive Markoff triple, then $`\gcd(a, b) = \gcd(b, c) = \gcd(a, c) = 1`.
 
-Under the Vieta move `R_i`, the new coordinate `3 x_{i+1} x_{i+2} - x_i` differs from `-x_i` by
-a multiple of each of the other two coordinates, so its coprimality with each of them is that of
-`x_i`; the other pairs are untouched. So the moves preserve pairwise coprimality, over any
-commutative ring. Over `ℤ`, every positive Markoff triple is a word in the moves applied to
-`(1, 1, 1)` by Markoff's theorem, and `(1, 1, 1)` is pairwise coprime.
+Under the Vieta move $`R_i`, the new coordinate $`3 x_{i+1} x_{i+2} - x_i` differs from $`-x_i` by a
+multiple of each of the other two coordinates, so its coprimality with each of them is that of
+$`x_i`; the other pairs are untouched. So the moves preserve pairwise coprimality, over any
+commutative ring. Over $`\mathbb{Z}`, every positive Markoff triple is a word in the moves applied
+to $`(1, 1, 1)` by Markoff's theorem, and $`(1, 1, 1)` is pairwise coprime.
 
 ## Main results
 
-* `TauCeti.isCoprime_markoffVieta_apply_self_iff`: the moved coordinate is coprime to another
-  coordinate exactly when the old one was.
-* `TauCeti.pairwise_isCoprime_markoffVieta_iff`: a Vieta move preserves and reflects pairwise
-  coprimality of the coordinates.
-* `TauCeti.pairwise_isCoprime_of_mem_positiveMarkoffTriples`: the coordinates of a positive
+* {forward}`TauCeti.isCoprime_markoffVieta_apply_self_iff`: the moved coordinate is coprime to
+  another coordinate exactly when the old one was.
+* {forward}`TauCeti.pairwise_isCoprime_markoffVieta_iff`: a Vieta move preserves and reflects
+  pairwise coprimality of the coordinates.
+* {forward}`TauCeti.pairwise_isCoprime_of_mem_positiveMarkoffTriples`: the coordinates of a positive
   Markoff triple are pairwise coprime.
-* `TauCeti.gcd_eq_one_of_mem_positiveMarkoffTriples`: the same statement as `Int.gcd`.
+* {forward}`TauCeti.gcd_eq_one_of_mem_positiveMarkoffTriples`: the same statement as
+  {name}`Int.gcd`.
 
 ## References
 
-* Y. Zhang, *Congruence and uniqueness of certain Markoff numbers*, Acta Arith. 128 (2007), §1,
+* Y. Zhang, _Congruence and uniqueness of certain Markoff numbers_, Acta Arith. 128 (2007), §1,
   Theorem B(a). We replace the prime-divisibility argument there by preservation of pairwise
   coprimality under each Vieta move and induction on the word given by Markoff's theorem.
 -/
@@ -47,8 +51,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {x : Fin 3 → R} {i j : Fin 3}
 
-/-- The moved coordinate `3 x_{i+1} x_{i+2} - x_i` is coprime to another coordinate `x_j`
-exactly when `x_i` is. -/
+/-- The moved coordinate $`3 x_{i+1} x_{i+2} - x_i` is coprime to another coordinate $`x_j`
+exactly when $`x_i` is. -/
 theorem isCoprime_markoffVieta_apply_self_iff (hji : j ≠ i) :
     IsCoprime (markoffVieta i x i) (x j) ↔ IsCoprime (x i) (x j) := by
   obtain ⟨c, hc⟩ : x j ∣ 3 * x (i + 1) * x (i + 2) := by
@@ -85,7 +89,7 @@ theorem pairwise_isCoprime_markoffVieta_iff :
 
 end CommRing
 
-/-- **The coordinates of a positive Markoff triple are pairwise coprime.** -/
+/-- *The coordinates of a positive Markoff triple are pairwise coprime.* -/
 theorem pairwise_isCoprime_of_mem_positiveMarkoffTriples {x : Fin 3 → ℤ}
     (hx : x ∈ positiveMarkoffTriples) : Pairwise fun i j => IsCoprime (x i) (x j) := by
   obtain ⟨l, rfl⟩ := exists_foldr_markoffVieta_eq hx
@@ -94,7 +98,8 @@ theorem pairwise_isCoprime_of_mem_positiveMarkoffTriples {x : Fin 3 → ℤ}
   | nil => exact fun _ _ _ => isCoprime_one_left
   | cons i l ih => exact pairwise_isCoprime_markoffVieta ih i
 
-/-- The coordinates of a positive Markoff triple are pairwise coprime, stated with `Int.gcd`. -/
+/-- The coordinates of a positive Markoff triple are pairwise coprime, stated with {name}`Int.gcd`.
+-/
 theorem gcd_eq_one_of_mem_positiveMarkoffTriples {x : Fin 3 → ℤ}
     (hx : x ∈ positiveMarkoffTriples) {i j : Fin 3} (hij : i ≠ j) : Int.gcd (x i) (x j) = 1 :=
   Int.isCoprime_iff_gcd_eq_one.mp (pairwise_isCoprime_of_mem_positiveMarkoffTriples hx hij)

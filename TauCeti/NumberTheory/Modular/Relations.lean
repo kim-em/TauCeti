@@ -10,49 +10,63 @@ import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relations among the generators of `PSL(2, ℤ)`
+# Relations among the generators of $`\operatorname{PSL}(2, \mathbb{Z})`
 
-In `PSL(2, ℤ)` the classes of `S = (0 -1; 1 0)` and `U = T * S = (1 -1; 1 0)`, where
-`T = (1 1; 0 1)`, satisfy `S² = 1` and `U³ = 1`, and `U * S = T`. In `SL(2, ℤ)` the first two
-products are `-1` and the last is `-T`, so each relation is proved by checking that the
-corresponding element of `SL(2, ℤ)` is `±1`, that is, central. Likewise `U² * S` is the class of
-the lower-triangular matrix `T′ = (1 0; 1 1)`. The classes of `S` and `U` generate `PSL(2, ℤ)`,
-and hence also its opposite group.
+In $`\operatorname{PSL}(2, \mathbb{Z})` the classes of
+$`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` and
+$`U = T \cdot S = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}`, where
+$`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`, satisfy $`S^2 = 1` and $`U^3 = 1`, and
+$`U \cdot S = T`. In $`\operatorname{SL}(2, \mathbb{Z})` the first two products are $`-1` and the
+last is $`-T`, so each relation is proved by checking that the corresponding element of
+$`\operatorname{SL}(2, \mathbb{Z})` is $`\pm1`, that is, central. Likewise $`U^2 \cdot S` is the
+class of the lower-triangular matrix $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}`. The
+classes of $`S` and $`U` generate $`\operatorname{PSL}(2, \mathbb{Z})`, and hence also its opposite
+group.
 
-`U` is written `(T : PSL(2, ℤ)) * S`, the simp-normal form of the class of `T * S`.
+$`U` is written $`(T : \operatorname{PSL}(2, \mathbb{Z})) \cdot S`, the simp-normal form of the
+class of $`T \cdot S`.
 
 ## Main results
 
-* `TauCeti.ModularGroup.T_mul_S_pow_three`: `(T * S)³ = -1` in `SL(2, ℤ)`.
-* `TauCeti.ModularGroup.coe_S_sq`, `TauCeti.ModularGroup.coe_S_inv`: `S² = 1` and `S⁻¹ = S`.
-* `TauCeti.ModularGroup.coe_T_mul_coe_S_pow_three`, `TauCeti.ModularGroup.coe_T_mul_coe_S_inv`,
-  `TauCeti.ModularGroup.coe_T_mul_coe_S_sq_inv`: `U³ = 1`, `U⁻¹ = U²` and `(U²)⁻¹ = U`.
-* `Matrix.ProjectiveSpecialLinearGroup.mul_coe_S_mul_coe_S`: `g * S * S = g`, the product form of
-  `S² = 1`; in particular `U * S = T`.
-* `TauCeti.ModularGroup.closure_coe_S_coe_T_mul_coe_S`,
-  `TauCeti.ModularGroup.closure_op_coe_S_op_coe_T_mul_coe_S`: `S` and `U` generate `PSL(2, ℤ)`
-  and, as right multipliers, `PSL(2, ℤ)ᵐᵒᵖ`.
-* `TauCeti.ModularGroup.tPrime`, `TauCeti.ModularGroup.coe_tPrime`,
-  `TauCeti.ModularGroup.coe_T_mul_coe_S_sq_mul_coe_S`: the matrix `T′ = (1 0; 1 1)` and
-  `U² * S = T′`.
-* `TauCeti.ModularGroup.T_eq_transvection`, `TauCeti.ModularGroup.tPrime_eq_transvection`: `T`
-  and `T′` are the elementary transvections `Matrix.SpecialLinearGroup.transvection` with
-  parameter `1`.
-* `TauCeti.ModularGroup.map_T_eq_transvection`,
-  `TauCeti.ModularGroup.map_tPrime_eq_transvection`: so are their images in `SL(2, A)` under every
-  ring homomorphism `ℤ →+* A`.
-* `TauCeti.ModularGroup.coe_tPrime_sq`, `TauCeti.ModularGroup.tPrime_sq_eq`: the matrix
-  `T′² = (1 0; 2 1)` and `T′² = S T⁻² S⁻¹`.
-* `TauCeti.ModularGroup.closure_T_tPrime`: `T` and `T′` generate `SL(2, ℤ)`.
-* `TauCeti.ModularGroup.hom_ext_T_tPrime`: homomorphisms out of `SL(2, ℤ)` agreeing on `T` and
-  `T′` are equal.
-* `TauCeti.ModularGroup.existsUnique_comp_eq_iff_exists_map_T_tPrime`: a homomorphism out of
-  `SL(2, ℤ)` factors through a surjection `π` iff some homomorphism agrees with it on `π T` and
-  `π T′`.
-* `TauCeti.ModularGroup.existsUnique_comp_eq_iff_exists_map_S_T`: the same for the generators `S`
-  and `T`.
+* {forward}`TauCeti.ModularGroup.T_mul_S_pow_three`: $`(T \cdot S)^3 = -1` in
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularGroup.coe_S_sq`, {forward}`TauCeti.ModularGroup.coe_S_inv`: $`S^2 = 1`
+  and $`S^{-1} = S`.
+* {forward}`TauCeti.ModularGroup.coe_T_mul_coe_S_pow_three`,
+  {forward}`TauCeti.ModularGroup.coe_T_mul_coe_S_inv`,
+  {forward}`TauCeti.ModularGroup.coe_T_mul_coe_S_sq_inv`: $`U^3 = 1`, $`U^{-1} = U^2` and
+  $`(U^2)^{-1} = U`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mul_coe_S_mul_coe_S`: $`g \cdot S \cdot S = g`, the
+  product form of $`S^2 = 1`; in particular $`U \cdot S = T`.
+* {forward}`TauCeti.ModularGroup.closure_coe_S_coe_T_mul_coe_S`,
+  {forward}`TauCeti.ModularGroup.closure_op_coe_S_op_coe_T_mul_coe_S`: $`S` and $`U` generate
+  $`\operatorname{PSL}(2, \mathbb{Z})` and, as right multipliers,
+  $`\operatorname{PSL}(2, \mathbb{Z})^{mop}`.
+* {forward}`TauCeti.ModularGroup.tPrime`, {forward}`TauCeti.ModularGroup.coe_tPrime`,
+  {forward}`TauCeti.ModularGroup.coe_T_mul_coe_S_sq_mul_coe_S`: the matrix
+  $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` and $`U^2 \cdot S = T'`.
+* {forward}`TauCeti.ModularGroup.T_eq_transvection`,
+  {forward}`TauCeti.ModularGroup.tPrime_eq_transvection`: $`T` and $`T'` are the elementary
+  transvections {name}`Matrix.SpecialLinearGroup.transvection` with parameter $`1`.
+* {forward}`TauCeti.ModularGroup.map_T_eq_transvection`,
+  {forward}`TauCeti.ModularGroup.map_tPrime_eq_transvection`: so are their images in
+  $`\operatorname{SL}(2, A)` under every ring homomorphism from $`\mathbb{Z}` to $`A`.
+* {forward}`TauCeti.ModularGroup.coe_tPrime_sq`, {forward}`TauCeti.ModularGroup.tPrime_sq_eq`: the
+  matrix $`T'^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}` and $`T'^2 = S T^{-2} S^{-1}`.
+* {forward}`TauCeti.ModularGroup.closure_T_tPrime`: $`T` and $`T'` generate
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularGroup.hom_ext_T_tPrime`: homomorphisms out of
+  $`\operatorname{SL}(2, \mathbb{Z})` agreeing on $`T` and $`T'` are equal.
+* {forward}`TauCeti.ModularGroup.existsUnique_comp_eq_iff_exists_map_T_tPrime`: a homomorphism out
+  of $`\operatorname{SL}(2, \mathbb{Z})` factors through a surjection $`\pi` iff some homomorphism
+  agrees with it on $`\pi T` and $`\pi T'`.
+* {forward}`TauCeti.ModularGroup.existsUnique_comp_eq_iff_exists_map_S_T`: the same for the
+  generators $`S` and $`T`.
 -/
 
 public section
@@ -64,19 +78,20 @@ namespace TauCeti.ModularGroup
 
 open _root_.ModularGroup
 
-/-- `U³ = -1` in `SL(2, ℤ)`, for `U = T * S`. -/
+/-- $`U^3 = -1` in $`\operatorname{SL}(2, \mathbb{Z})`, for $`U = T \cdot S`. -/
 theorem T_mul_S_pow_three : (T * S) ^ 3 = (-1 : SL(2, ℤ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- The class of `S` has order dividing `2` in `PSL(2, ℤ)`: in `SL(2, ℤ)`, `S² = -1`. -/
+/-- The class of {name}`S` has order dividing $`2` in $`\operatorname{PSL}(2, \mathbb{Z})`: in
+$`\operatorname{SL}(2, \mathbb{Z})`, $`S^2 = -1`. -/
 @[simp]
 theorem coe_S_sq : (S : PSL(2, ℤ)) ^ 2 = 1 := by
   rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff,
     SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one]
   exact Or.inr (by decide +kernel)
 
-/-- The projective involution `S` has exact order two. -/
+/-- The projective involution {name}`S` has exact order two. -/
 @[simp]
 theorem orderOf_coe_S : orderOf (S : PSL(2, ℤ)) = 2 := by
   apply orderOf_eq_prime coe_S_sq
@@ -96,7 +111,8 @@ theorem coe_T_zpow_eq_one_iff (n : ℤ) : (T : PSL(2, ℤ)) ^ n = 1 ↔ n = 0 :=
   · rintro rfl
     simp
 
-/-- The projective cusp translation has infinite order, encoded by `orderOf = 0`. -/
+/-- The projective cusp translation has infinite order, encoded by
+{lean}`orderOf (T : PSL(2, ℤ)) = 0`. -/
 @[simp]
 theorem orderOf_coe_T : orderOf (T : PSL(2, ℤ)) = 0 := by
   apply orderOf_eq_zero_iff'.mpr
@@ -104,36 +120,37 @@ theorem orderOf_coe_T : orderOf (T : PSL(2, ℤ)) = 0 := by
   have hz : (T : PSL(2, ℤ)) ^ (n : ℤ) = 1 := by simpa using h
   exact (Nat.ne_of_gt hn) (Int.natCast_eq_zero.mp ((coe_T_zpow_eq_one_iff _).mp hz))
 
-/-- The standard classes of `S` and `T` generate the projective modular group. -/
+/-- The standard classes of {name}`S` and {name}`T` generate the projective modular group. -/
 theorem closure_coe_S_coe_T : Subgroup.closure {(S : PSL(2, ℤ)), (T : PSL(2, ℤ))} = ⊤ := by
   have h := congrArg (Subgroup.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))))
     _root_.SpecialLinearGroup.SL2Z_generators
   rwa [MonoidHom.map_closure, Set.image_pair,
     Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective _)] at h
 
-/-- The class of `S` is its own inverse in `PSL(2, ℤ)`. -/
+/-- The class of {name}`S` is its own inverse in $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp]
 theorem coe_S_inv : (S : PSL(2, ℤ))⁻¹ = S :=
   inv_eq_of_mul_eq_one_right (by rw [← sq, coe_S_sq])
 
-/-- The class of `U = T * S` has order dividing `3` in `PSL(2, ℤ)`: in `SL(2, ℤ)`,
-`(T * S)³ = -1`. -/
+/-- The class of $`U = T \cdot S` has order dividing $`3` in $`\operatorname{PSL}(2, \mathbb{Z})`:
+in $`\operatorname{SL}(2, \mathbb{Z})`, $`(T \cdot S)^3 = -1`. -/
 @[simp]
 theorem coe_T_mul_coe_S_pow_three : ((T : PSL(2, ℤ)) * S) ^ 3 = 1 := by
   rw [← QuotientGroup.mk_mul, ← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff,
     SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one]
   exact Or.inr (by decide +kernel)
 
-/-- The inverse of the class of `U = T * S` in `PSL(2, ℤ)` is `U²`. -/
+/-- The inverse of the class of $`U = T \cdot S` in $`\operatorname{PSL}(2, \mathbb{Z})` is $`U^2`.
+-/
 theorem coe_T_mul_coe_S_inv : ((T : PSL(2, ℤ)) * S)⁻¹ = ((T : PSL(2, ℤ)) * S) ^ 2 :=
   inv_eq_of_mul_eq_one_right (by rw [← pow_succ', coe_T_mul_coe_S_pow_three])
 
-/-- The inverse of `U²`, for `U = T * S` in `PSL(2, ℤ)`, is `U`. -/
+/-- The inverse of $`U^2`, for $`U = T \cdot S` in $`\operatorname{PSL}(2, \mathbb{Z})`, is $`U`. -/
 @[simp]
 theorem coe_T_mul_coe_S_sq_inv : (((T : PSL(2, ℤ)) * S) ^ 2)⁻¹ = (T : PSL(2, ℤ)) * S := by
   rw [← coe_T_mul_coe_S_inv, inv_inv]
 
-/-- The classes of `S` and `U = T * S` generate `PSL(2, ℤ)`. -/
+/-- The classes of {name}`S` and $`U = T \cdot S` generate $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 theorem closure_coe_S_coe_T_mul_coe_S :
     Subgroup.closure {(S : PSL(2, ℤ)), (T : PSL(2, ℤ)) * S} = ⊤ := by
   have h := congrArg (Subgroup.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))))
@@ -141,7 +158,8 @@ theorem closure_coe_S_coe_T_mul_coe_S :
   rwa [MonoidHom.map_closure, Set.image_pair,
     Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective _)] at h
 
-/-- The classes of `S` and `U = T * S` generate `PSL(2, ℤ)ᵐᵒᵖ`, the group acting on the right. -/
+/-- The classes of {name}`S` and $`U = T \cdot S` generate
+$`\operatorname{PSL}(2, \mathbb{Z})^{mop}`, the group acting on the right. -/
 theorem closure_op_coe_S_op_coe_T_mul_coe_S :
     Subgroup.closure {MulOpposite.op (S : PSL(2, ℤ)), .op ((T : PSL(2, ℤ)) * S)} = ⊤ := by
   have hop := congrArg Subgroup.op closure_coe_S_coe_T_mul_coe_S
@@ -151,59 +169,63 @@ theorem closure_op_coe_S_op_coe_T_mul_coe_S :
   obtain ⟨g, rfl⟩ := MulOpposite.op_surjective g
   simp [-MulOpposite.op_mul]
 
-/-- Right multiplication by `S` is an involution of `PSL(2, ℤ)`. -/
+/-- Right multiplication by {name}`S` is an involution of $`\operatorname{PSL}(2, \mathbb{Z})`. -/
 @[simp]
 theorem _root_.Matrix.ProjectiveSpecialLinearGroup.mul_coe_S_mul_coe_S (g : PSL(2, ℤ)) :
     g * S * S = g := by
   rw [mul_assoc, ← sq, coe_S_sq, mul_one]
 
-/-- Popa and Zagier's `T′ = (1 0; 1 1)`, the lower-triangular counterpart of `T`. -/
+/-- Popa and Zagier's $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}`, the lower-triangular
+counterpart of {name}`T`. -/
 def tPrime : SL(2, ℤ) := .mk !![1, 0; 1, 1] (by decide +kernel)
 
-/-- The matrix of `T′`. -/
+/-- The matrix of $`T'`. -/
 @[simp]
 theorem coe_tPrime : (tPrime : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 1, 1] :=
   (rfl)
 
-/-- `T = (1 1; 0 1)` is the elementary transvection adding the second coordinate to the first. -/
+/-- $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` is the elementary transvection adding the
+second coordinate to the first. -/
 theorem T_eq_transvection :
     T = Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.transvection_coe]
 
-/-- `T′ = (1 0; 1 1)` is the elementary transvection adding the first coordinate to the second. -/
+/-- $`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` is the elementary transvection adding the
+first coordinate to the second. -/
 theorem tPrime_eq_transvection :
     tPrime = Matrix.SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.transvection_coe]
 
-/-- The image of `T` in `SL(2, A)` under a ring homomorphism `ℤ →+* A` is the elementary
-transvection with parameter `1`. -/
+/-- The image of {name}`T` in $`\operatorname{SL}(2, A)` under a ring homomorphism {lean}`ℤ →+* A`
+is the elementary transvection with parameter $`1`. -/
 theorem map_T_eq_transvection {A : Type*} [CommRing A] (f : ℤ →+* A) :
     SpecialLinearGroup.map f T =
       Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) 1 := by
   rw [T_eq_transvection, SpecialLinearGroup.map_transvection, map_one]
 
-/-- The image of `T′` in `SL(2, A)` under a ring homomorphism `ℤ →+* A` is the elementary
-transvection with parameter `1`. -/
+/-- The image of $`T'` in $`\operatorname{SL}(2, A)` under a ring homomorphism {lean}`ℤ →+* A` is
+the elementary transvection with parameter $`1`. -/
 theorem map_tPrime_eq_transvection {A : Type*} [CommRing A] (f : ℤ →+* A) :
     SpecialLinearGroup.map f tPrime =
       Matrix.SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) 1 := by
   rw [tPrime_eq_transvection, SpecialLinearGroup.map_transvection, map_one]
 
-/-- The matrix of `T′² = (1 0; 2 1)`. -/
+/-- The matrix of $`T'^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}`. -/
 theorem coe_tPrime_sq : ((tPrime ^ 2 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 2, 1] := by
   rw [SpecialLinearGroup.coe_pow, coe_tPrime]
   decide
 
-/-- `T′² = (1 0; 2 1)` is the conjugate `S T⁻² S⁻¹` of the translation by `-2`. -/
+/-- $`T'^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}` is the conjugate $`S T^{-2} S^{-1}` of
+the translation by $`-2`. -/
 theorem tPrime_sq_eq : tPrime ^ 2 = S * T ^ (-2 : ℤ) * S⁻¹ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [sq, Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_S,
       Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
 
-/-- `T` and `T′` generate `SL(2, ℤ)`: `S = (T T′⁻¹ T)⁻¹`. -/
+/-- {name}`T` and $`T'` generate $`\operatorname{SL}(2, \mathbb{Z})`: $`S = (T T'^{-1} T)^{-1}`. -/
 theorem closure_T_tPrime : Subgroup.closure {T, tPrime} = (⊤ : Subgroup SL(2, ℤ)) := by
   rw [eq_top_iff, ← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
   have hT : T ∈ Subgroup.closure {T, tPrime} := Subgroup.subset_closure (by simp)
@@ -211,14 +233,16 @@ theorem closure_T_tPrime : Subgroup.closure {T, tPrime} = (⊤ : Subgroup SL(2, 
   have hS : S = (T * tPrime⁻¹ * T)⁻¹ := by decide +kernel
   exact Set.pair_subset (hS ▸ inv_mem (mul_mem (mul_mem hT (inv_mem hT')) hT)) hT
 
-/-- Homomorphisms out of `SL(2, ℤ)` that agree on `T` and on `T′ = !![1, 0; 1, 1]` are equal. -/
+/-- Homomorphisms out of $`\operatorname{SL}(2, \mathbb{Z})` that agree on {name}`T` and on
+$`T' = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}` are equal. -/
 theorem hom_ext_T_tPrime {G : Type*} [Monoid G] {f g : SL(2, ℤ) →* G} (hT : f T = g T)
     (hT' : f tPrime = g tPrime) : f = g :=
   MonoidHom.eq_of_eqOn_dense closure_T_tPrime (by rintro x (rfl | rfl) <;> assumption)
 
-/-- **Factorization through the generators `T` and `T′`.** For a surjective homomorphism
-`π : SL(2, ℤ) →* H`, a homomorphism `f` out of `SL(2, ℤ)` factors through `π`, necessarily
-uniquely, exactly when some homomorphism out of `H` agrees with `f` on `π T` and on `π T′`. -/
+/-- *Factorization through the generators {name}`T` and $`T'`.* For a surjective homomorphism
+{lean}`π : SL(2, ℤ) →* H`, a homomorphism {lean}`f` out of $`\operatorname{SL}(2, \mathbb{Z})`
+factors through {lean}`π`, necessarily uniquely, exactly when some homomorphism out of {lean}`H`
+agrees with {lean}`f` on {lean}`π T` and on $`\pi T'`. -/
 theorem existsUnique_comp_eq_iff_exists_map_T_tPrime {H G : Type*} [Monoid H] [Monoid G]
     {π : SL(2, ℤ) →* H} (hπ : Function.Surjective π) (f : SL(2, ℤ) →* G) :
     (∃! φ : H →* G, φ.comp π = f) ↔ ∃ φ : H →* G, φ (π T) = f T ∧ φ (π tPrime) = f tPrime := by
@@ -226,9 +250,10 @@ theorem existsUnique_comp_eq_iff_exists_map_T_tPrime {H G : Type*} [Monoid H] [M
   · exact hom_ext_T_tPrime hT hT'
   · exact (MonoidHom.cancel_right hπ).mp (hψ.trans (hom_ext_T_tPrime hT hT').symm)
 
-/-- **Factorization through the generators `S` and `T`.** For a surjective homomorphism
-`π : SL(2, ℤ) →* H`, a homomorphism `f` out of `SL(2, ℤ)` factors through `π`, necessarily
-uniquely, exactly when some homomorphism out of `H` agrees with `f` on `π S` and on `π T`. -/
+/-- *Factorization through the generators {name}`S` and {name}`T`.* For a surjective homomorphism
+{lean}`π : SL(2, ℤ) →* H`, a homomorphism {lean}`f` out of $`\operatorname{SL}(2, \mathbb{Z})`
+factors through {lean}`π`, necessarily uniquely, exactly when some homomorphism out of {lean}`H`
+agrees with {lean}`f` on {lean}`π S` and on {lean}`π T`. -/
 theorem existsUnique_comp_eq_iff_exists_map_S_T {H G : Type*} [Monoid H] [Monoid G]
     {π : SL(2, ℤ) →* H} (hπ : Function.Surjective π) (f : SL(2, ℤ) →* G) :
     (∃! φ : H →* G, φ.comp π = f) ↔ ∃ φ : H →* G, φ (π S) = f S ∧ φ (π T) = f T := by
@@ -236,7 +261,8 @@ theorem existsUnique_comp_eq_iff_exists_map_S_T {H G : Type*} [Monoid H] [Monoid
   have hφ : φ.comp π = f := monoidHom_ext hS hT
   exact ⟨φ, hφ, fun ψ hψ ↦ (MonoidHom.cancel_right hπ).mp (hψ.trans hφ.symm)⟩
 
-/-- In `PSL(2, ℤ)`, `U² * S = T′` for `U = T * S`; in `SL(2, ℤ)` the product is `-T′`. -/
+/-- In $`\operatorname{PSL}(2, \mathbb{Z})`, $`U^2 \cdot S = T'` for $`U = T \cdot S`; in
+$`\operatorname{SL}(2, \mathbb{Z})` the product is $`-T'`. -/
 @[simp]
 theorem coe_T_mul_coe_S_sq_mul_coe_S : ((T : PSL(2, ℤ)) * S) ^ 2 * S = (tPrime : PSL(2, ℤ)) := by
   rw [← QuotientGroup.mk_mul, ← QuotientGroup.mk_pow, ← QuotientGroup.mk_mul, QuotientGroup.eq,

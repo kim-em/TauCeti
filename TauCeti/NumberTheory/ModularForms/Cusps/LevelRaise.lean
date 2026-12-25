@@ -8,28 +8,31 @@ module
 public import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 import TauCeti.NumberTheory.ModularForms.BoundedAtCusp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms under level raising
 
-At the cusp represented by `γ = [a,b;c,d]`, the degeneracy map `V_t f(z) = f(tz)`
-multiplies the constant term at the reduced cusp `ta/c` by `(gcd(c,t)/t)^k`.
-The formula uses any integral determinant-one representative whose first column is
-`(ta/g, c/g)`, where `g = gcd(c,t)`; hence it involves no choice of a preferred representative.
-It applies to modular forms for arbitrary arithmetic determinant-one subgroups with the
-level-raising inclusion. This transports constant-term vectors of Eisenstein series to
-higher levels.
+At the cusp represented by $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`, the degeneracy
+map $`V_t f(z) = f(tz)` multiplies the constant term at the reduced cusp $`ta/c` by
+$`(\gcd(c,t)/t)^k`. The formula uses any integral determinant-one representative whose first column
+is $`(ta/g, c/g)`, where $`g = \gcd(c,t)`; hence it involves no choice of a preferred
+representative. It applies to modular forms for arbitrary arithmetic determinant-one subgroups with
+the level-raising inclusion. This transports constant-term vectors of Eisenstein series to higher
+levels.
 
-`ModularForm.exists_constantTermAt_levelRaise` packages the reduction with the first column
-of the representative, so a formula for the constant terms of `f` in terms of the first column
-of the cusp representative transports directly to `V_t f`.
+{forward}`ModularForm.exists_constantTermAt_levelRaise` packages the reduction with the first column
+of the representative, so a formula for the constant terms of $`f` in terms of the first column
+of the cusp representative transports directly to $`V_t f`.
 
 The two matrix reductions also apply to functions with a transformation law, such as the
 quasimodular weight-two Eisenstein series.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§3.1 and 4.5.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§3.1 and 4.5.
 -/
 
 public noncomputable section
@@ -41,11 +44,11 @@ open TauCeti
 
 namespace Matrix.SpecialLinearGroup
 
-/-- **Factorization of the scaled first column.** Let `(a, c)` be the first column of `γ`. The
-scaled column `(t a, c)` is `gcd(c, t)` times the first column of some `δ ∈ SL(2, ℤ)`. When
-`(t a, c)` is nonzero, `δ` represents the scaled cusp `t a / c` with a primitive first column.
-When `t = 0` and `c = 0` the scaled column is zero, no cusp is defined, and the equations impose
-no constraint on `δ`. -/
+/-- *Factorization of the scaled first column.* Let $`(a, c)` be the first column of {lean}`γ`. The
+scaled column $`(t a, c)` is $`\gcd(c, t)` times the first column of some
+$`\delta \in \operatorname{SL}(2, \mathbb{Z})`. When $`(t a, c)` is nonzero, $`\delta` represents
+the scaled cusp $`t a / c` with a primitive first column. When $`t = 0` and $`c = 0` the scaled
+column is zero, no cusp is defined, and the equations impose no constraint on $`\delta`. -/
 lemma exists_scaled_cusp_reduction (γ : SL(2, ℤ)) {t : ℕ} :
     ∃ δ : SL(2, ℤ), (t : ℤ) * γ 0 0 = δ 0 0 * Int.gcd (γ 1 0) t ∧
       γ 1 0 = δ 1 0 * Int.gcd (γ 1 0) t := by
@@ -70,7 +73,7 @@ lemma exists_scaled_cusp_reduction (γ : SL(2, ℤ)) {t : ℕ} :
   exact ⟨δ, by simpa [hδa, hgcd] using ha, by simpa [hδc, hgcd] using hc⟩
 
 /-- Reducing the scaled cusp leaves an upper-triangular factor with diagonal
-`(gcd(c,t), t / gcd(c,t))`. -/
+$`(\gcd(c,t), t / \gcd(c,t))`. -/
 lemma scaled_cusp_upperTriangular (γ δ : SL(2, ℤ)) {t : ℕ} [NeZero t]
     (ha : (t : ℤ) * γ 0 0 = δ 0 0 * Int.gcd (γ 1 0) t)
     (hc : γ 1 0 = δ 1 0 * Int.gcd (γ 1 0) t) :
@@ -109,9 +112,10 @@ namespace ModularForm
 variable {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] [Γ.IsArithmetic]
   [Γ'.HasDetOne] [Γ'.IsArithmetic] {k : ℤ} {t : ℕ} [NeZero t]
 
-/-- **Constant-term transport under level raising.** If `δ` represents the reduced cusp
-`ta/c`, then the constant term of `V_t f` at `a/c` is `(gcd(c,t)/t)^k` times that of `f` at `δ`.
-The first-column equations fix the sign of the representative, including in odd weight. -/
+/-- *Constant-term transport under level raising.* If {lean}`δ` represents the reduced cusp $`ta/c`,
+then the constant term of $`V_t f` at $`a/c` is $`(\gcd(c,t)/t)^k` times that of {lean}`f` at
+{lean}`δ`. The first-column equations fix the sign of the representative, including in odd weight.
+-/
 theorem constantTermAt_levelRaise (f : ModularForm Γ k)
     (h : Γ' ≤ ConjAct.toConjAct (TauCeti.scaleGL t)⁻¹ • Γ) (γ δ : SL(2, ℤ))
     (ha : (t : ℤ) * γ 0 0 = δ 0 0 * Int.gcd (γ 1 0) t)
@@ -152,9 +156,9 @@ theorem constantTermAt_levelRaise (f : ModularForm Γ k)
     ((t : ℂ) ^ k)⁻¹ * constantTermAt δ f
 
 
-/-- **Constant-term transport under level raising, with an explicit reduced cusp.** The constant
-term of `V_t f` at `a/c` is `(gcd(c,t)/t)^k` times that of `f` at some `δ` with first column
-`(ta/g, c/g)`, where `g = gcd(c,t)`; the integer divisions are exact. -/
+/-- *Constant-term transport under level raising, with an explicit reduced cusp.* The constant term
+of $`V_t f` at $`a/c` is $`(\gcd(c,t)/t)^k` times that of {lean}`f` at some $`\delta` with first
+column $`(ta/g, c/g)`, where $`g = \gcd(c,t)`; the integer divisions are exact. -/
 theorem exists_constantTermAt_levelRaise (f : ModularForm Γ k)
     (h : Γ' ≤ ConjAct.toConjAct (TauCeti.scaleGL t)⁻¹ • Γ) (γ : SL(2, ℤ)) :
     ∃ δ : SL(2, ℤ), δ 0 0 = (t : ℤ) * γ 0 0 / Int.gcd (γ 1 0) t ∧

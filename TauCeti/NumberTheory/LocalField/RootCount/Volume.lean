@@ -7,34 +7,38 @@ module
 
 public import TauCeti.NumberTheory.LocalField.IntegerRing.Volume
 public import TauCeti.NumberTheory.LocalField.RootCount.Fibre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of the polynomials with a root near a uniformizer
 
-Let `L/K` be a totally ramified separable extension of nonarchimedean local fields of degree
-`n = e(L/K)`, with discriminant exponent `d`, and let `ξ` be a uniformizer of `L`. Identify a
-monic polynomial of degree `n` over `𝒪[K]` with its `n` lower coefficients, and equip the
-coefficient space `Fin n → K` with a left-invariant measure normalized on the integer box. For
-`d < r`, the monic polynomials having a root in the ball `v_L(z - ξ) ≥ r` have volume
-`q ^ (-(r + d))`, where `q` is the residue cardinality of `K`.
+Let $`L/K` be a totally ramified separable extension of nonarchimedean local fields of degree
+$`n = e(L/K)`, with discriminant exponent $`d`, and let $`\xi` be a uniformizer of $`L`. Identify a
+monic polynomial of degree $`n` over $`\mathcal{O}[K]` with its $`n` lower coefficients, and equip
+the coefficient space {forward_lean}`Fin n → K` with a left-invariant measure normalized on the
+integer box. For $`d < r`, the monic polynomials having a root in the ball $`v_L(z - \xi) \ge r`
+have volume $`q^{-(r + d)}`, where $`q` is the residue cardinality of $`K`.
 
 This combines two facts. By the local fibre criterion
-(`TauCeti.IsTotallyRamified.exists_isRoot_le_addVal_iff`), a root lies in that ball exactly when
-`v_L(g(ξ)) ≥ r + d`. In the coordinates given by the powers of `ξ`, the last condition cuts out a
-ball of `𝒪[L]` (`MeasureTheory.Measure.measure_image_setOf_le_addVal_aeval_monicOfCoeff`), of
-volume `q ^ (-(r + d))`. These are the coefficient fibres whose volumes evaluate the integral of
-the root count in Serre's proof of his mass formula.
+({name}`TauCeti.IsTotallyRamified.exists_isRoot_le_addVal_iff`), a root lies in that ball exactly
+when $`v_L(g(\xi)) \ge r + d`. In the coordinates given by the powers of $`\xi`, the last condition
+cuts out a ball of $`\mathcal{O}[L]`
+({name}`MeasureTheory.Measure.measure_image_setOf_le_addVal_aeval_monicOfCoeff`), of volume
+$`q^{-(r + d)}`. These are the coefficient fibres whose volumes evaluate the integral of the root
+count in Serre's proof of his mass formula.
 
 ## Main results
 
-* `MeasureTheory.Measure.measure_image_setOf_exists_aeval_monicOfCoeff_eq_zero_le_addVal`: the
-  monic polynomials of degree `n` over `𝒪[K]` with a root in the ball `v_L(z - ξ) ≥ r` have
-  volume `q ^ (-(r + d))` when `d < r`.
+* {forward}`MeasureTheory.Measure.measure_image_setOf_exists_aeval_monicOfCoeff_eq_zero_le_addVal`:
+  the monic polynomials of degree $`n` over $`\mathcal{O}[K]` with a root in the ball
+  $`v_L(z - \xi) \ge r` have volume $`q^{-(r + d)}` when $`d < r`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Lemma 1 and §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Lemma 1 and §3.
 -/
 
 public section
@@ -52,11 +56,12 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)] (μ : Measure (Fin n → K))
   [μ.IsAddLeftInvariant]
 
-/-- **The volume of a local fibre.** Let `L/K` be totally ramified and separable, with
-`n = e(L/K) = [L : K]` and discriminant exponent `d`, let `ξ` be a uniformizer of `L`, and let
-`d < r`. For a left-invariant measure on `Fin n → K` normalized on the integer box, the monic
-polynomials of degree `n` over `𝒪[K]` having a root in the ball `v_L(z - ξ) ≥ r`, identified with
-their lower coefficients, have volume `q ^ (-(r + d))`, where `q = Nat.card 𝓀[K]`. -/
+/-- *The volume of a local fibre.* Let $`L/K` be totally ramified and separable, with
+$`n = e(L/K) = [L : K]` and discriminant exponent $`d`, let {lean}`ξ` be a uniformizer of {lean}`L`,
+and let $`d < r`. For a left-invariant measure on {lean}`Fin n → K` normalized on the integer box,
+the monic polynomials of degree {lean}`n` over $`\mathcal{O}[K]` having a root in the ball
+$`v_L(z - \xi) \ge r`, identified with their lower coefficients, have volume $`q^{-(r + d)}`, where
+$`q` is {lean}`Nat.card 𝓀[K]`. -/
 theorem measure_image_setOf_exists_aeval_monicOfCoeff_eq_zero_le_addVal
     (h : IsTotallyRamified K L) (hμ : μ (integerBox K (Fin n)) = 1) (hξ : Irreducible ξ)
     (hn : ramificationIndex K L = n) {r : ℕ} (hr : discriminantExponent K L < r) :

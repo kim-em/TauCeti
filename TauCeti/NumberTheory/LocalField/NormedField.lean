@@ -39,8 +39,9 @@ as {tactic}`letI := normalizedNormedField K`; the theorems below are stated in t
 
 * {forward}`TauCeti.normalizedNormedField_norm_def` and
   {forward}`TauCeti.normalizedNormedField_norm_eq_rpow_neg_normalizedRealAddVal_valuation`: the norm
-  is the normalized absolute value and equals
-  `(Nat.card 𝓀\[K\]) ^ (-((valuation K).normalizedRealAddVal x).untop₀)` at nonzero elements.
+  is the normalized absolute value and equals $`q^{-v(x)}` at nonzero elements, where $`q` is the
+  {name}`Nat.card` of the residue field and $`v(x)` is the
+  {name}`Valuation.normalizedRealAddVal` of $`x`, as a real number.
 * {forward}`TauCeti.normalizedNormedField_topology_eq`: the norm topology is the given topology of
   $`K`.
 * {forward}`TauCeti.normalizedNormedField_isUltrametricDist`: the norm is ultrametric.

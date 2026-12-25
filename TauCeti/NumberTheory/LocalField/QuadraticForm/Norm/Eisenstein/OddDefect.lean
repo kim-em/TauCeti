@@ -9,26 +9,31 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.Defect.Basic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Eisenstein.Basic
 
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein norm families for odd-defect unit radicands
 
-For a unit `a` of a nonarchimedean local field `K` whose quadratic defect exponent `d = 2k + 1` is
-odd, an optimal square approximation `ξ²` of `a` with `v_K(a - ξ²) = 2k + 1` transforms
-`p² - a q² = b` on `QuadraticAlgebra K a 0` into `X² - t X Y + c Y² = b`, where
-`t = 2ξ / π^k ∈ 𝓂[K]` and `c = (ξ² - a) / π^(2k)` is irreducible in `𝒪[K]`
-(`TauCeti.exists_eisenstein_coefficients_of_defectExponent_eq_odd`).
+For a unit $`a` of a nonarchimedean local field $`K` whose quadratic defect exponent $`d = 2k + 1`
+is odd, an optimal square approximation $`\xi^2` of $`a` with $`v_K(a - \xi^2) = 2k + 1` transforms
+$`p^2 - a q^2 = b` on {name}`QuadraticAlgebra` over $`K` with parameters $`a` and $`0` into
+$`X^2 - t X Y + c Y^2 = b`, where $`t = 2\xi / \pi^k \in \mathcal{m}[K]` and
+$`c = (\xi^2 - a) / \pi^{2k}` is irreducible in $`\mathcal{O}[K]`
+({name}`TauCeti.exists_eisenstein_coefficients_of_defectExponent_eq_odd`).
 
-Consequently, valuation-one norms in `quadraticNormSubgroup (a : K)` have the normal form
-`u² (1 - t v + c v²)`, all nonzero norms are `c ^ n * u² * (1 - t v + c v²)`, and
-`TauCeti.unitQuadraticNormSquareClasses (a : K)` equals
-`TauCeti.eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal`
-(`TauCeti.exists_eisenstein_mem_quadraticNormSubgroup_iff_of_defectExponent_eq_odd`).
+Consequently, valuation-one norms in $`\operatorname{quadraticNormSubgroup}(a : K)` have the normal
+form $`u^2 (1 - t v + c v^2)`, all nonzero norms are $`c^n \cdot u^2 \cdot (1 - t(v) + c(v^2))`, and
+{name}`TauCeti.unitQuadraticNormSquareClasses` of $`a` equals
+{name}`TauCeti.eisensteinNormSquareSubgroup` built from $`K`, $`t` and the proof that
+$`c \in \mathcal{m}[K]`
+({forward}`TauCeti.exists_eisenstein_mem_quadraticNormSubgroup_iff_of_defectExponent_eq_odd`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter V, §3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter V, §3.
 -/
 
 public section
@@ -123,14 +128,16 @@ private theorem mem_quadraticNormSubgroup_iff_of_eisenstein_eq {π t c : 𝒪[K]
     exact ⟨n, b₀, (mem_quadraticNormSubgroup_unit_iff_of_eisenstein_eq hπ ht hc ht_eq hc_eq
       hb₀v).mpr ⟨u, v, hb₀_eq⟩, hb₀v, by simp [b₀, zpow_neg, mul_left_comm]⟩
 
-/-- **Integral-basis norm parametrization for a unit radicand of odd quadratic defect**
-(O'Meara §63A). For a local unit `a` of valuation `1` whose defect exponent `d` is odd, there exist
-`t ∈ 𝓂[K]` and an irreducible `c ∈ 𝒪[K]` such that:
-1. the norms of valuation `1` in `quadraticNormSubgroup (a : K)` are `u² (1 - t v + c v²)` with
-   `u ∈ 𝒪[K]ˣ` and `v ∈ 𝒪[K]`;
-2. all elements of `quadraticNormSubgroup (a : K)` are `c ^ n * u² * (1 - t v + c v²)` with
-   `n ∈ ℤ`, `u ∈ 𝒪[K]ˣ`, and `v ∈ 𝒪[K]`;
-3. `unitQuadraticNormSquareClasses (a : K) = eisensteinNormSquareSubgroup K ht hc.mem_maximalIdeal`.
+/-- *Integral-basis norm parametrization for a unit radicand of odd quadratic defect* (O'Meara
+§63A). For a local unit {lean}`a` of valuation $`1` whose defect exponent {lean}`d` is odd, there
+exist $`t \in \mathcal{m}[K]` and an irreducible $`c \in \mathcal{O}[K]` such that:
+1. the norms of valuation $`1` in {lean}`quadraticNormSubgroup (a : K)` are $`u^2 (1 - t v + c v^2)`
+   with $`u \in \mathcal{O}[K]^x` and $`v \in \mathcal{O}[K]`;
+2. all elements of {lean}`quadraticNormSubgroup (a : K)` are
+   $`c^n \cdot u^2 \cdot (1 - t(v) + c(v^2))` with $`n \in \mathbb{Z}`, $`u \in \mathcal{O}[K]^x`,
+   and $`v \in \mathcal{O}[K]`;
+3. {lean}`unitQuadraticNormSquareClasses (a : K)` equals {name}`eisensteinNormSquareSubgroup`
+   built from $`K`, $`t` and the proof that $`c \in \mathcal{m}[K]`.
 -/
 theorem exists_eisenstein_mem_quadraticNormSubgroup_iff_of_defectExponent_eq_odd
     {a : Kˣ} (ha : valuation K (a : K) = 1) {d : ℤ}

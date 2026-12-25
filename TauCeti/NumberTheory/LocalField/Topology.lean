@@ -8,32 +8,35 @@ module
 public import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 public import TauCeti.NumberTheory.LocalField.NormedField
 public import TauCeti.Topology.Algebra.ValuativeRel.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point-set topology of a nonarchimedean local field
 
-A nonarchimedean local field `K` is Hausdorff (Mathlib's `IsValuativeTopology.instT2Space`) and
-locally compact (part of `IsNonarchimedeanLocalField K`). This file adds that it is second
-countable, and records that it is totally disconnected: its valuative topology is nonarchimedean
-(`TauCeti.instNonarchimedeanRingOfIsValuativeTopology`), so Mathlib's
-`NonarchimedeanAddGroup.instTotallySeparated` applies.
+A nonarchimedean local field $`K` is Hausdorff (Mathlib's {name}`IsValuativeTopology.instT2Space`)
+and locally compact (part of {name}`IsNonarchimedeanLocalField` for $`K`). This file adds that it is
+second countable, and records that it is totally disconnected: its valuative topology is
+nonarchimedean ({name}`TauCeti.instNonarchimedeanRingOfIsValuativeTopology`), so Mathlib's
+{name}`NonarchimedeanAddGroup.instTotallySeparated` applies.
 
 These four properties are what the point topology on the rational points of an affine group over
-`K` inherits (`TauCeti/Topology/Algebra/PointTopology/Separation.lean`).
+$`K` inherits ({module -checked}`TauCeti.Topology.Algebra.PointTopology.Separation`).
 
 Second countability is proved through the normalized absolute value
-(`TauCeti.normalizedNontriviallyNormedField`): a locally compact nontrivially normed field is a
-proper metric space, and proper metric spaces are second countable. The same transport shows that
-no point of `K` is isolated, as in every nontrivially normed field; through Mathlib's
-`MeasureTheory.Measure.IsAddHaarMeasure.nullSingletonClass`, an additive Haar measure on `K` then
-gives every singleton mass zero.
+({name}`TauCeti.normalizedNontriviallyNormedField`): a locally compact nontrivially normed field is
+a proper metric space, and proper metric spaces are second countable. The same transport shows that
+no point of $`K` is isolated, as in every nontrivially normed field; through Mathlib's
+{name (scope := "TauCeti.Geometry.Manifold.Measure.PositiveDensity")}`MeasureTheory.Measure.IsAddHaarMeasure.nullSingletonClass`,
+an additive Haar measure on $`K` then gives every singleton mass zero.
 
 ## Main declarations
 
-* `TauCeti.instSecondCountableTopologyOfIsNonarchimedeanLocalField`: a nonarchimedean local field
-  is second countable.
-* `TauCeti.instNeBotNhdsNEOfIsNonarchimedeanLocalField`: no point of a nonarchimedean local field
-  is isolated.
+* {forward}`TauCeti.instSecondCountableTopologyOfIsNonarchimedeanLocalField`: a nonarchimedean local
+  field is second countable.
+* {forward}`TauCeti.instNeBotNhdsNEOfIsNonarchimedeanLocalField`: no point of a nonarchimedean local
+  field is isolated.
 -/
 
 public section
@@ -59,7 +62,7 @@ instance instSecondCountableTopologyOfIsNonarchimedeanLocalField : SecondCountab
   rwa [normalizedNormedField_topology_eq] at h
 
 /-- No point of a nonarchimedean local field is isolated: the punctured neighbourhood filter
-`𝓝[≠] x` is nontrivial, as in every nontrivially normed field. -/
+$`\mathcal{N}[\ne] x` is nontrivial, as in every nontrivially normed field. -/
 instance instNeBotNhdsNEOfIsNonarchimedeanLocalField (x : K) : (𝓝[≠] x).NeBot := by
   let _ := normalizedNontriviallyNormedField K
   have h : @NeBot K (@nhdsWithin K (normalizedNormedFieldTopology K) x {x}ᶜ) :=

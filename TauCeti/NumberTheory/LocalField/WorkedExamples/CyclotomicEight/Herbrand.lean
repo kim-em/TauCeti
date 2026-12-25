@@ -8,22 +8,25 @@ module
 public import TauCeti.NumberTheory.LocalField.WorkedExamples.CyclotomicEight.Basic
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 
+set_option doc.verso true
+
 /-!
-# Herbrand functions of `ℚ₂(ζ₈)/ℚ₂`
+# Herbrand functions of $`\mathbb{Q}_2(\zeta_8)/\mathbb{Q}_2`
 
 The lower breaks at one and three become upper breaks at one and two. The Herbrand
 function has slopes one, one half, and one quarter on the three corresponding intervals;
-in particular its value at the lower index two is the noninteger `3/2`. Its inverse has
+in particular its value at the lower index two is the noninteger $`3/2`. Its inverse has
 slopes one, two, and four, and the upper filtration retains the exponent-five subgroup
 through upper index two.
 
 These formulas compute the canonical Herbrand functions and filtrations, reusing the lower
-filtration in `CyclotomicEight.Basic` and the affine-interval theorem in `Herbrand.Basic`.
-They provide an explicit example of the change from lower to upper numbering.
+filtration in {module}`TauCeti.NumberTheory.LocalField.WorkedExamples.CyclotomicEight.Basic` and the
+affine-interval theorem in {module}`TauCeti.NumberTheory.LocalField.Herbrand.Basic`. They provide an
+explicit example of the change from lower to upper numbering.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §§1 and 3.
+* J.-P. Serre, _Local Fields_, Chapter IV, §§1 and 3.
 -/
 
 public section
@@ -52,8 +55,8 @@ private theorem herbrand_three :
   norm_num only [ite_true, ite_false, Subgroup.card_top, Nat.card_zpowers,
     orderOf_sigmaFive, IsGalois.card_aut_eq_finrank, finrank_eq_four, Nat.cast_ofNat]
 
-/-- The Herbrand function has slopes `1`, `1/2`, and `1/4`, with lower breaks `1` and `3`.
-The formula includes the prescribed identity on `[-1, 0]`. -/
+/-- The Herbrand function has slopes $`1`, $`1/2`, and $`1/4`, with lower breaks $`1` and $`3`.
+The formula includes the prescribed identity on $`[-1, 0]`. -/
 @[simp]
 theorem coe_herbrand_eq (u : RamificationIndexDomain) :
     (herbrand ℚ_[2] DyadicCyclotomicEight u : ℝ) =
@@ -86,7 +89,8 @@ theorem coe_herbrand_eq (u : RamificationIndexDomain) :
     norm_num only [Subgroup.card_bot, Nat.cast_one, Nat.cast_ofNat] at h
     linarith
 
-/-- The inverse Herbrand function has upper breaks `1` and `2`, and slopes `1`, `2`, and `4`. -/
+/-- The inverse Herbrand function has upper breaks $`1` and $`2`, and slopes $`1`, $`2`, and $`4`.
+-/
 @[simp]
 theorem coe_inverseHerbrand_eq (v : RamificationIndexDomain) :
     (inverseHerbrand ℚ_[2] DyadicCyclotomicEight v : ℝ) =
@@ -96,8 +100,8 @@ theorem coe_inverseHerbrand_eq (v : RamificationIndexDomain) :
   rw [herbrand_inverseHerbrand] at h
   split_ifs at h ⊢ <;> linarith
 
-/-- The upper filtration is the whole group through `1`, the exponent-five subgroup
-through `2`, and trivial above `2`. -/
+/-- The upper filtration is the whole group through $`1`, the exponent-five subgroup
+through $`2`, and trivial above $`2`. -/
 @[simp]
 theorem upperRamificationGroup_eq (v : RamificationIndexDomain) :
     upperRamificationGroup ℚ_[2] DyadicCyclotomicEight v =
@@ -105,7 +109,7 @@ theorem upperRamificationGroup_eq (v : RamificationIndexDomain) :
   rw [upperRamificationGroup_def, lowerRamificationGroupReal_eq, coe_inverseHerbrand_eq]
   split_ifs <;> first | rfl | exfalso; linarith
 
-/-- The value at lower index two is `3/2`, illustrating that integral lower indices
+/-- The value at lower index two is $`3/2`, illustrating that integral lower indices
 need not have integral Herbrand values. -/
 @[simp]
 theorem herbrand_two :
@@ -114,7 +118,8 @@ theorem herbrand_two :
   rw [coe_herbrand_eq]
   norm_num
 
-/-- The integral inverse-Herbrand depths are `n` through depth one and `4n - 5` thereafter. -/
+/-- The integral inverse-Herbrand depths are {lean}`n` through depth one and $`4n - 5` thereafter.
+-/
 @[simp]
 theorem psiNat_eq (n : ℕ) :
     psiNat ℚ_[2] DyadicCyclotomicEight n = if n ≤ 1 then n else 4 * n - 5 := by

@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-step quotients of the unit filtration via scaled maximal-ideal classes
 
-Given an irreducible element `c ∈ 𝒪[K]` of a nonarchimedean local field `K` and a scaling factor
-`β ∈ 𝒪[K]` with `valuation K β = valuation K c ^ n`, sending `s ∈ 𝓂[K]` to `1 + β s` produces a
-unit in `U(K, n + 1)` (`TauCeti.mkScaledUnit`, `TauCeti.coe_mkScaledUnit`) and induces a bijection
-between the maximal-ideal classes in `𝒪[K] ⧸ 𝓂[K] ^ (m + 1)` and the multi-step quotient
-`U(K, n + 1) ⧸ U(K, n + m + 1)` (`TauCeti.maximalIdealQuotientEquivUnitFiltrationQuotient`,
-`TauCeti.maximalIdealQuotientEquivUnitFiltrationQuotient_mk`).
+Given an irreducible element $`c \in \mathcal{O}[K]` of a nonarchimedean local field $`K` and a
+scaling factor $`\beta \in \mathcal{O}[K]` with
+$`\operatorname{valuation}(K, \beta) = \operatorname{valuation}(K, c)^n`, sending
+$`s \in \mathcal{m}[K]` to $`1 + \beta s` produces a unit in $`U(K, n + 1)`
+({forward}`TauCeti.mkScaledUnit`, {forward}`TauCeti.coe_mkScaledUnit`) and induces a bijection
+between the maximal-ideal classes in $`\mathcal{O}[K] / \mathcal{m}[K]^{m + 1}` and the multi-step
+quotient $`U(K, n + 1) / U(K, n + m + 1)`
+({forward}`TauCeti.maximalIdealQuotientEquivUnitFiltrationQuotient`,
+{forward}`TauCeti.maximalIdealQuotientEquivUnitFiltrationQuotient_mk`).
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §2.
+* J.-P. Serre, _Local Fields_, Chapter IV, §2.
 -/
 
 public section
@@ -33,7 +39,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- For `v(β) = v(c)^n`, `n₁ = n + 1`, and `s ∈ 𝓂[K]`, the unit `1 + β s` lies in `U(K, n₁)`. -/
+/-- For $`v(\beta) = v(c)^n`, $`n_1 = n + 1`, and $`s \in \mathcal{m}[K]`, the unit $`1 + \beta s`
+lies in $`U(K, n_1)`. -/
 def mkScaledUnit {c β : 𝒪[K]} (hc : Irreducible c) {n n₁ : ℕ}
     (hvβ : valuation K (β : K) = valuation K (c : K) ^ n) (hn₁ : n₁ = n + 1)
     {s : 𝒪[K]} (hs : s ∈ 𝓂[K]) : unitFiltration K n₁ :=
@@ -48,7 +55,7 @@ def mkScaledUnit {c β : 𝒪[K]} (hc : Irreducible c) {n n₁ : ℕ}
     (mem_unitFiltration_iff_valuation_sub_one_le (by omega) hc).mpr
       (by simpa only [Units.val_mk0, add_sub_cancel_left, hn₁] using hle)⟩
 
-/-- Coercing `mkScaledUnit hc hvβ hn₁ hs` to `K` gives `1 + β s`. -/
+/-- Coercing {lean}`mkScaledUnit hc hvβ hn₁ hs` to {lean}`K` gives $`1 + \beta s`. -/
 @[simp]
 theorem coe_mkScaledUnit {c β : 𝒪[K]} (hc : Irreducible c) {n n₁ : ℕ}
     (hvβ : valuation K (β : K) = valuation K (c : K) ^ n) (hn₁ : n₁ = n + 1)
@@ -108,9 +115,9 @@ private theorem scaledElemOfUnit_sub_mem_iff {c β : 𝒪[K]} (hc : Irreducible 
     div_le_iff₀ (pow_pos (Valuation.integer.v_irreducible_pos hc) n), ← pow_add,
     show m + 1 + n = n₂ by omega]
 
-/-- When `v(β) = v(c)^n`, `n₁ = n + 1`, and `n₂ = n + m + 1`, the map `[s] ↦ [1 + β s]` is a
-bijection between the maximal-ideal classes in `𝒪[K] ⧸ 𝓂[K] ^ (m + 1)` and
-`U(K, n₁) ⧸ U(K, n₂)`. -/
+/-- When $`v(\beta) = v(c)^n`, $`n_1 = n + 1`, and $`n_2 = n + m + 1`, the map
+$`[s] \mapsto [1 + \beta s]` is a bijection between the maximal-ideal classes in
+$`\mathcal{O}[K] / \mathcal{m}[K]^{m + 1}` and $`U(K, n_1) / U(K, n_2)`. -/
 def maximalIdealQuotientEquivUnitFiltrationQuotient {c β : 𝒪[K]} (hc : Irreducible c)
     {n n₁ n₂ : ℕ} (hvβ : valuation K (β : K) = valuation K (c : K) ^ n) (m : ℕ)
     (hn₁ : n₁ = n + 1) (hn₂ : n₂ = n + m + 1) :
@@ -136,8 +143,8 @@ def maximalIdealQuotientEquivUnitFiltrationQuotient {c β : 𝒪[K]} (hc : Irred
     exact ⟨QuotientGroup.mk (mkScaledUnit hc hvβ hn₁ hs),
       Subtype.ext (congrArg (Ideal.Quotient.mk _) (scaledElemOfUnit_mkScaledUnit hc hvβ hn₁ hs))⟩
 
-/-- `maximalIdealQuotientEquivUnitFiltrationQuotient` sends the class of `s ∈ 𝓂[K]` to the coset
-of `mkScaledUnit hc hvβ hn₁ hs`. -/
+/-- {name}`maximalIdealQuotientEquivUnitFiltrationQuotient` sends the class of
+$`s \in \mathcal{m}[K]` to the coset of {lean}`mkScaledUnit hc hvβ hn₁ hs`. -/
 theorem maximalIdealQuotientEquivUnitFiltrationQuotient_mk {c β : 𝒪[K]} (hc : Irreducible c)
     {n n₁ n₂ : ℕ} (hvβ : valuation K (β : K) = valuation K (c : K) ^ n) (m : ℕ)
     (hn₁ : n₁ = n + 1) (hn₂ : n₂ = n + m + 1) {s : 𝒪[K]} (hs : s ∈ 𝓂[K])

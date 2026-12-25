@@ -10,6 +10,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FunctionField
 
+set_option doc.verso true
+
 /-!
 # The second modular invariant on the compactified modular curve of level Γ₀
 
@@ -19,8 +21,8 @@ map defines the second coordinate at interior points and cusps alike.
 
 ## Provenance
 
-The comparison with the two coordinates in Xiangmiao Yin's
-[modular-polynomial plane model](https://github.com/SmwYin/XYin/tree/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Test/ModularPolynomialCurve)
+The comparison with the two coordinates in Xiangmiao Yin's [modular-polynomial plane
+model](https://github.com/SmwYin/XYin/tree/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Test/ModularPolynomialCurve)
 motivates this construction.
 -/
 

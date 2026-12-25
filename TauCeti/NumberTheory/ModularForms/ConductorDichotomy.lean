@@ -8,66 +8,84 @@ module
 import TauCeti.Data.ZMod.Divisibility
 public import TauCeti.NumberTheory.DirichletCharacter.Basic
 public import TauCeti.NumberTheory.ModularForms.CuspDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level-lowering dichotomy
 
-`CuspDescent.lean` builds the descent half of the conductor theorem: when the nebentypus `χ` is
-trivial on the kernel of `(ZMod N)ˣ → (ZMod (N / l))ˣ`, the function `f` whose level-raise is a
-cusp form of level `N` is itself a cusp form of level `N / l`. That is one horn of a dichotomy.
-This file supplies the other horn — when `χ` is *not* trivial on that kernel, `f` vanishes — and
-then puts the two together.
+{module}`TauCeti.NumberTheory.ModularForms.CuspDescent` builds the descent half of the conductor
+theorem: when the nebentypus $`\chi` is trivial on the kernel of
+{forward_lean}`(ZMod N)ˣ → (ZMod (N / l))ˣ`, the function $`f` whose level-raise is a cusp form of
+level $`N` is itself a cusp form of level $`N / l`. That is one horn of a dichotomy. This file
+supplies the other horn — when $`\chi` is _not_ trivial on that kernel, $`f` vanishes — and then
+puts the two together.
 
 ## The shape of the vanishing argument
 
-The obstruction is read off a single unit. If `χ` is nontrivial on the kernel, pick `u` in the
-kernel with `χ u ≠ 1`, and lift it to `Γ₀(N)`. Slashing `f` by the `diag(l, 1)`-conjugate of that
-lift multiplies `f` by `χ u`. But the same conjugate can be *refactored*: `u` may be replaced by
-any `u'` in its `ZMod.unitsMap`-coset at the cost of two translations `T ^ i` and `T ^ j`, and `f`
-is `T`-periodic, so the translations contribute nothing. Choosing `u'` with `χ u' ≠ χ u` — which
-is exactly what nontriviality on the kernel provides — exhibits `f ∣[k] A` as both `χ u • f` and
-`χ u' • f` for one matrix `A`. Two distinct multipliers for one slash force `f = 0`.
+The obstruction is read off a single unit. If $`\chi` is nontrivial on the kernel, pick $`u` in the
+kernel with $`\chi u \ne 1`, and lift it to $`\Gamma_0(N)`. Slashing $`f` by the
+$`\operatorname{diag}(l, 1)`-conjugate of that lift multiplies $`f` by $`\chi u`. But the same
+conjugate can be _refactored_: $`u` may be replaced by any $`u'` in its {name}`ZMod.unitsMap`-coset
+at the cost of two translations $`T^i` and $`T^j`, and $`f` is $`T`-periodic, so the translations
+contribute nothing. Choosing $`u'` with $`\chi u' \ne \chi u` — which is exactly what nontriviality
+on the kernel provides — exhibits $`f \mid[k] A` as both $`\chi u \cdot f` and $`\chi u' \cdot f`
+for one matrix $`A`. Two distinct multipliers for one slash force $`f = 0`.
 
-The refactoring step needs the lift's lower-left entry to be *exactly* `N`, not merely divisible
-by it, because `conjScale l · c` records the cofactor `c` and the argument compares the cofactors
-of two lifts. `CongruenceSubgroup.gamma0Twist N p h` is already such a lift, so a unit `u` is
-lifted by taking `p` to be the representative `(u : ZMod N).val`. Only the bottom row of that
-lift is specified, so the congruence between the *upper*-left entries of two of them — the
-shift `T ^ i` — is read off the determinants rather than off a formula for those entries.
+The refactoring step needs the lift's lower-left entry to be _exactly_ $`N`, not merely divisible by
+it, because $`\operatorname{conjScale}(l) \cdot c` records the cofactor $`c` and the argument
+compares the cofactors of two lifts. {forward_lean}`CongruenceSubgroup.gamma0Twist N p h` is already
+such a lift, so a unit $`u` is lifted by taking $`p` to be the representative
+{forward_lean}`(u : ZMod N).val`. Only the bottom row of that lift is specified, so the congruence
+between the _upper_-left entries of two of them — the shift $`T^i` — is read off the determinants
+rather than off a formula for those entries.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one`: **the vanishing horn**.
-* `TauCeti.cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace`: the descent horn carries any
-  character `χ₀` that `χ` pulls back from; the dichotomy specializes it to `hfac.χ₀`.
-* `TauCeti.exists_cuspForm_mem_cuspFormCharSpace_or_eq_zero`: **the level-lowering dichotomy**,
-  phrased over a `DirichletCharacter` — either `χ` factors through `N / l` and `f` is a
-  cusp form of level `N / l` for the lowered character, or `f = 0`.
+* {forward}`TauCeti.eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one`: *the vanishing horn*.
+* {forward}`TauCeti.cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace`: the descent horn carries any
+  character $`\chi_0` that $`\chi` pulls back from; the dichotomy specializes it to the lowered
+  character {name (full := DirichletCharacter.FactorsThrough.χ₀)}`FactorsThrough.χ₀`.
+* {forward}`TauCeti.exists_cuspForm_mem_cuspFormCharSpace_or_eq_zero`: *the level-lowering
+  dichotomy*, phrased over a {name}`DirichletCharacter` — either $`\chi` factors through $`N / l`
+  and $`f` is a cusp form of level $`N / l` for the lowered character, or $`f = 0`.
 
 ## Implementation notes
 
-`CuspDescent.lean` carries its character as the units homomorphism `(ZMod N)ˣ →* ℂˣ` that
-`cuspFormCharSpace` is indexed by, with the descent hypothesis `∀ u, ZMod.unitsMap _ u = 1 →
-χ u = 1`. The vanishing horn below is stated over the *same* homomorphism with the *negation* of
-that hypothesis, so the dichotomy is a `by_cases` on one proposition and neither horn has to
-restate the other's hypotheses. Only the final theorem is phrased over a `DirichletCharacter`,
-where `FactorsThrough` and the lowered character `FactorsThrough.χ₀` live; the bridge between the
-two phrasings is mathlib's `DirichletCharacter.factorsThrough_iff_ker_unitsMap`.
+{module}`TauCeti.NumberTheory.ModularForms.CuspDescent` carries its character as the units
+homomorphism {forward_lean}`(ZMod N)ˣ →* ℂˣ` that {forward_lean (ns := TauCeti)}`cuspFormCharSpace`
+is indexed by, with the descent hypothesis
+$`\forall u,\ \operatorname{unitsMap}(u) = 1 \to \chi(u) = 1`. The vanishing horn below is stated
+over the _same_ homomorphism with the _negation_ of that hypothesis, so the dichotomy is a
+{name}`by_cases` on one proposition and neither horn has to restate the other's hypotheses. Only the
+final theorem is phrased over a {name}`DirichletCharacter`, where
+{name (full := DirichletCharacter.FactorsThrough)}`FactorsThrough` and the lowered character
+{name (full := DirichletCharacter.FactorsThrough.χ₀)}`FactorsThrough.χ₀` live; the bridge between
+the two phrasings is mathlib's {name}`DirichletCharacter.factorsThrough_iff_ker_unitsMap`.
 
 ## References
 
-* [Miyake, *Modular forms*][miyake1989], Theorem 4.6.4.
+* {cite "miyake1989"}[Miyake, _Modular forms_], Theorem 4.6.4.
 * Adapted from [AINTLIB](https://github.com/CBirkbeck/AINTLIB) (Chris Birkbeck, Apache-2.0) at
-  commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`,
-  `projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean` lines 542-887 —
-  the Case B block of `conductor_theorem_dichotomy_cuspForm_strong`. The source's
-  `levelRaiseConjOfDvd` is this repository's `conjScale`, its `levelRaiseFun l k f` is
-  `l ^ (1 - k) • (f ∣[k] scaleGL l)`, and its `Gamma0MapUnits` is `(Gamma0Map N).toHomUnits`, so
-  none of those three is ported again. Its explicit Bézout lift of a unit is this repository's
-  `CongruenceSubgroup.gamma0Twist`, specialized at a representative of the unit, so that is not
-  ported again either. The source's `exists_T_levelRaiseConj_T_factor` is already here as
-  `exists_eq_T_zpow_mul_conjScale_mul_T_zpow`, and its `loweredCharacter` is mathlib's
-  `DirichletCharacter.FactorsThrough.χ₀`.
+  commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f],
+  [projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean][ConductorTheorem]
+  lines 542-887 — the Case B block of
+  [conductor_theorem_dichotomy_cuspForm_strong][ConductorTheorem-867]. The source's
+  level-raising conjugation by a divisor is this repository's
+  {forward_lean (ns := TauCeti)}`conjScale`, its $`\operatorname{levelRaiseFun}(l, k, f)` is
+  $`l^{1-k} \cdot (f \mid_k \operatorname{scaleGL}(l))`, and its unit-valued $`\Gamma_0` map is
+  {forward_lean (ns := CongruenceSubgroup)}`(Gamma0Map N).toHomUnits`, so none of those three is
+  ported again. Its explicit Bézout lift of a unit is this repository's
+  {name}`CongruenceSubgroup.gamma0Twist`, specialized at a representative of the unit, so that is
+  not ported again either. The source's lemma factoring a level-raising conjugate between powers of
+  $`T` is already here as
+  {name (full := TauCeti.exists_eq_T_zpow_mul_conjScale_mul_T_zpow)}`exists_eq_T_zpow_mul_conjScale_mul_T_zpow`,
+  and its lowered character is mathlib's {name}`DirichletCharacter.FactorsThrough.χ₀`.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[ConductorTheorem]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean
+[ConductorTheorem-867]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean#L867
 -/
 
 public section
@@ -83,8 +101,8 @@ variable {N : ℕ} [NeZero N]
 /-! ### The lower-left entry of the Bézout twist -/
 
 omit [NeZero N] in
-/-- The lower-left entry of the Bézout twist at a unit, factored as `l * (N / l)`. This is the
-shape `TauCeti.conjScale` asks for, and it records `N / l` as the cofactor. -/
+/-- The lower-left entry of the Bézout twist at a unit, factored as $`l \cdot (N / l)`. This is the
+shape {name}`TauCeti.conjScale` asks for, and it records $`N / l` as the cofactor. -/
 private lemma gamma0TwistOfUnit_apply_one_zero_eq_mul {l : ℕ} (hlN : l ∣ N) (u : (ZMod N)ˣ) :
     gamma0TwistOfUnit u 1 0 = (l : ℤ) * ((N / l : ℕ) : ℤ) := by
   rw [gamma0TwistOfUnit_apply_one_zero]
@@ -93,11 +111,11 @@ private lemma gamma0TwistOfUnit_apply_one_zero_eq_mul {l : ℕ} (hlN : l ∣ N) 
 
 /-! ### Refactoring the conjugated lift through a separating unit -/
 
-/-- **The upper-left entries of two Bézout lifts are congruent too.** Only the bottom row of
-`CongruenceSubgroup.gamma0Twist` is specified, so the shift `T ^ i` cannot be read off a formula
-for the upper-left entries — and it does not have to be. The determinant makes the lower-right
-entry invertible modulo the cofactor `Nl`, and cancelling it turns the congruence of the
-lower-right entries into one of the upper-left entries. -/
+/-- *The upper-left entries of two Bézout lifts are congruent too.* Only the bottom row of
+{name}`CongruenceSubgroup.gamma0Twist` is specified, so the shift $`T^i` cannot be read off a
+formula for the upper-left entries — and it does not have to be. The determinant makes the
+lower-right entry invertible modulo the cofactor {lean}`Nl`, and cancelling it turns the congruence
+of the lower-right entries into one of the upper-left entries. -/
 private lemma dvd_sub_of_dvd_sub_of_det {l Nl a a' e e' b b' : ℤ}
     (hdet : a * e - b * (l * Nl) = 1) (hdet' : a' * e' - b' * (l * Nl) = 1)
     (he : Nl ∣ e - e') : Nl ∣ a - a' := by
@@ -107,7 +125,7 @@ private lemma dvd_sub_of_dvd_sub_of_det {l Nl a a' e e' b b' : ℤ}
   linear_combination hdet - hdet' - a' * hc
 
 /-- The matrix identity behind the refactoring: two Bézout lifts whose upper-left and lower-right
-entries agree modulo the cofactor `Nl` differ by translations on both sides. The determinant
+entries agree modulo the cofactor {lean}`Nl` differ by translations on both sides. The determinant
 hypotheses are what pin the upper-right entries once the other three agree. -/
 private lemma eq_T_mul_mul_T_of_sub_eq {l Nl i j a a' e e' b b' : ℤ} (hNl : Nl ≠ 0)
     (hi : i * Nl = a - a') (hj : j * Nl = e - e') (hdet : a * e - b * (l * Nl) = 1)
@@ -124,8 +142,8 @@ private lemma eq_T_mul_mul_T_of_sub_eq {l Nl i j a a' e e' b b' : ℤ} (hNl : Nl
   · linear_combination -hj
 
 omit [NeZero N] in
-/-- **The determinant of a Bézout lift, with its lower-left entry factored.** Writing that entry
-as `l * (N / l)` is the only thing the vanishing argument knows about the lift's upper row, and
+/-- *The determinant of a Bézout lift, with its lower-left entry factored.* Writing that entry
+as $`l \cdot (N / l)` is the only thing the vanishing argument knows about the lift's upper row, and
 both the chosen unit and its partner are read through this identity. -/
 private lemma gamma0TwistOfUnit_det_eq_one {l : ℕ} (hlN : l ∣ N) (v : (ZMod N)ˣ) :
     gamma0TwistOfUnit v 0 0 * gamma0TwistOfUnit v 1 1 -
@@ -133,11 +151,11 @@ private lemma gamma0TwistOfUnit_det_eq_one {l : ℕ} (hlN : l ∣ N) (v : (ZMod 
   rw [← gamma0TwistOfUnit_apply_one_zero_eq_mul (l := l) hlN v]
   exact fin_two_mul_sub_mul_eq_one _
 
-/-- **The refactoring step.** For a character not trivial on the kernel, the `diag(l, 1)`-conjugate
-of the Bézout lift of `u` is a translate — on both sides — of the conjugate of the lift of some
-`u'` on which the character takes a *different* value. Since the function the vanishing argument
-is applied to is `T`-periodic, the two translations cost nothing, and the two sides therefore
-exhibit one slash with two different multipliers. -/
+/-- *The refactoring step.* For a character not trivial on the kernel, the
+$`\operatorname{diag}(l, 1)`-conjugate of the Bézout lift of {lean}`u` is a translate — on both
+sides — of the conjugate of the lift of some $`u'` on which the character takes a _different_ value.
+Since the function the vanishing argument is applied to is $`T`-periodic, the two translations cost
+nothing, and the two sides therefore exhibit one slash with two different multipliers. -/
 private theorem exists_apply_ne_and_eq_T_zpow_mul_conjScale_mul_T_zpow {l : ℕ}
     (hlN : l ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ}
@@ -181,14 +199,14 @@ private theorem exists_apply_ne_and_eq_T_zpow_mul_conjScale_mul_T_zpow {l : ℕ}
 /-! ### The vanishing horn -/
 
 omit [NeZero N] in
-/-- **The vanishing horn of the level-lowering dichotomy.** If the nebentypus `χ` of the
-level-raise of `f` is *not* trivial on the kernel of `(ZMod N)ˣ → (ZMod (N / l))ˣ`, and `f` is
-`T`-periodic, then `f = 0`.
+/-- *The vanishing horn of the level-lowering dichotomy.* If the nebentypus {lean}`χ` of the
+level-raise of {lean}`f` is _not_ trivial on the kernel of {lean}`(ZMod N)ˣ → (ZMod (N / l))ˣ`, and
+{lean}`f` is $`T`-periodic, then $`f = 0`.
 
-The hypotheses `hnb` and `hT` are exactly the ones
-`TauCeti.slash_mapGL_eq_self_of_mem_Gamma1_div` takes for the descent, and `hχ` is the negation
-of the triviality that `TauCeti.cuspFormOfSmulSlashScaleGL` assumes, so this is the complementary
-case of the descent and neither statement restates the other's hypotheses. -/
+The hypotheses {lean}`hnb` and {lean}`hT` are exactly the ones
+{name}`TauCeti.slash_mapGL_eq_self_of_mem_Gamma1_div` takes for the descent, and {lean}`hχ` is the
+negation of the triviality that {name}`TauCeti.cuspFormOfSmulSlashScaleGL` assumes, so this is the
+complementary case of the descent and neither statement restates the other's hypotheses. -/
 theorem eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one {l : ℕ} [NeZero l]
     (hlN : l ∣ N) (k : ℤ)
     {χ : (ZMod N)ˣ →* ℂˣ}
@@ -230,11 +248,12 @@ theorem eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one {l : ℕ} [NeZero 
 
 /-! ### The dichotomy -/
 
-/-- **The descended cusp form carries the lowered nebentypus.** `cuspFormOfSmulSlashScaleGL`
-produces a cusp form of level `N / l`; this identifies its nebentypus as any character `χ₀` on
-`ZMod (N / l)` that `χ` pulls back from, which is the hypothesis `hcomp`, and that is what makes
-the descent an eigenform statement rather than merely a level statement. The dichotomy below
-specializes `χ₀` to `hfac.χ₀`. -/
+/-- *The descended cusp form carries the lowered nebentypus.* {name}`cuspFormOfSmulSlashScaleGL`
+produces a cusp form of level $`N / l`; this identifies its nebentypus as any character {lean}`χ₀`
+on {lean}`ZMod (N / l)` that {lean}`χ` pulls back from, which is the hypothesis {lean}`hcomp`, and
+that is what makes the descent an eigenform statement rather than merely a level statement. The
+dichotomy below specializes {lean}`χ₀` to the lowered character $`\chi_0` of the factorization hfac.
+-/
 theorem cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace {l : ℕ} [NeZero l]
     (hlN : l ∣ N) (k : ℤ) {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / l))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hlN))) (f : ℍ → ℂ)
@@ -260,14 +279,14 @@ theorem cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace {l : ℕ} [NeZero l]
   exact slash_mapGL_eq_smul_of_unitsMap_eq l N hlN k χ hχ f
     (slash_scaleGL_mem_functionCharSpace_of_mem_cuspFormCharSpace hgχ hg) hT γ' u hu
 
-/-- **The level-lowering dichotomy.** For `l ∣ N`, a Dirichlet character `χ` of level `N`, and a
-`T`-periodic `f : ℍ → ℂ` whose level-raise by `l` is a cusp form in `S_k(N, χ)`: *either* `χ`
-factors through `N / l` and `f` is itself a cusp form in `S_k(N / l, χ↓)` for the lowered
-character, *or* `f = 0`.
+/-- *The level-lowering dichotomy.* For $`l \mid N`, a Dirichlet character {lean}`χ` of level
+{lean}`N`, and a $`T`-periodic $`f : \mathbb{H} \to \mathbb{C}` whose level-raise by {lean}`l` is a
+cusp form in $`S_k(N, \chi)`: _either_ {lean}`χ` factors through $`N / l` and {lean}`f` is itself a
+cusp form in $`S_k(N / l, \chi\downarrow)` for the lowered character, _or_ $`f = 0`.
 
-This is Miyake's Theorem 4.6.4. The two horns are `TauCeti.cuspFormOfSmulSlashScaleGL` with
-`TauCeti.cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace`, and
-`TauCeti.eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one`; the case split is on the
+This is Miyake's Theorem 4.6.4. The two horns are {name}`TauCeti.cuspFormOfSmulSlashScaleGL` with
+{name}`TauCeti.cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace`, and
+{name}`TauCeti.eq_zero_of_not_forall_apply_eq_one_of_unitsMap_eq_one`; the case split is on the
 single proposition that one assumes and the other negates. -/
 theorem exists_cuspForm_mem_cuspFormCharSpace_or_eq_zero {l : ℕ} [NeZero l]
     (hlN : l ∣ N) (k : ℤ) (χ : DirichletCharacter ℂ N) (f : ℍ → ℂ)

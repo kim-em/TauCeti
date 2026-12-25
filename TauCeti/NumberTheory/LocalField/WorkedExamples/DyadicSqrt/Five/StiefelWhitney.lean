@@ -12,15 +12,17 @@ import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Value
 import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Transfer
 import TauCeti.Algebra.Group.Units.Basic
 
-/-!
-# Stiefel–Whitney and Evens values over `ℚ₂(√5)`
+set_option doc.verso true
 
-For the coefficients `1`, `2 + √5`, `3 + 2√5`, `16 + 7√5` and their negatives,
-this file computes the invariants of the twisted trace forms and the Evens norms of
-their Kummer classes. Write `κ = (-1) ∪ (-1) ≠ 0` over `ℚ₂`.
-The second Stiefel–Whitney values are `κ, 0, κ, 0` on the positive coefficients and
-zero on their negatives. The Evens values are `0, κ, 0, κ` and `κ, κ, κ, κ`, respectively.
-Thus the two tables differ by the second class `κ` of the untwisted trace form.
+/-!
+# Stiefel–Whitney and Evens values over $`\mathbb{Q}_2(\sqrt{5})`
+
+For the coefficients $`1`, $`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`, $`16 + 7\sqrt{5}` and their negatives,
+this file computes the invariants of the twisted trace forms and the Evens norms of their Kummer
+classes. Write $`\kappa = (-1) \cup (-1) \ne 0` over $`\mathbb{Q}_2`. The second Stiefel–Whitney
+values are $`\kappa, 0, \kappa, 0` on the positive coefficients and zero on their negatives. The
+Evens values are $`0, \kappa, 0, \kappa` and $`\kappa, \kappa, \kappa, \kappa`, respectively. Thus
+the two tables differ by the second class $`\kappa` of the untwisted trace form.
 
 The coefficient is supplied as a unit with an identifying equation, so these calculations
 apply directly to any construction of the representatives. They do not require a chosen
@@ -30,8 +32,8 @@ second class from Kahn's trace–norm formula and the dyadic Hilbert symbol.
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations
-  galoisiennes réelles*, Invent. Math. **78** (1984), Lemme II.2.1 and Théorème 2.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2.
+  galoisiennes réelles*, Invent. Math. *78* (1984), Lemme II.2.1 and Théorème 2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2.
 -/
 
 public section
@@ -159,8 +161,8 @@ private theorem kummerClass_normEntry (i : Fin 4) :
   fin_cases i <;> simp only [Matrix.cons_val_zero', Matrix.cons_val_succ',
     kummerClass_mul, kummerClass_one]
 
-/-- **Corestriction on the eight signed coefficients.** The norms are `1`, `-1`, `-11`, `11`
-for either sign, whose square classes are `1`, `-1`, `5`, `-5` over `ℚ₂`. -/
+/-- *Corestriction on the eight signed coefficients.* The norms are $`1`, $`-1`, $`-11`, $`11`
+for either sign, whose square classes are $`1`, $`-1`, $`5`, $`-5` over $`\mathbb{Q}_2`. -/
 theorem galoisCor_kummerClass_table
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2])
     (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiveˣ)
@@ -171,8 +173,8 @@ theorem galoisCor_kummerClass_table
         kummerClass (-1) + kummerClass (Units.mk0 (5 : ℚ_[2]) (by norm_num))] i := by
   rw [galoisCor_kummerClass, norm_eq ε i a ha, kummerClass_normEntry]
 
-/-- **The first Stiefel–Whitney table of the twisted trace forms.** For either sign, the
-classes are `(5)`, `(-1) + (5)`, `0`, `(-1)`, in the order of the displayed coefficients. -/
+/-- *The first Stiefel–Whitney table of the twisted trace forms.* For either sign, the
+classes are $`(5)`, $`(-1) + (5)`, $`0`, $`(-1)`, in the order of the displayed coefficients. -/
 theorem sw1Class_traceTransfer_table (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiveˣ)
     (ha : (a : DyadicSqrtFive) = (-1) ^ ε.val *
       ![1, 2 + sqrtFive, 3 + 2 * sqrtFive, 16 + 7 * sqrtFive] i)
@@ -196,8 +198,8 @@ theorem sw1Class_traceTransfer_table (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiv
   fin_cases i <;> simp only [Matrix.cons_val_zero', Matrix.cons_val_succ', add_zero] <;>
     abel_nf at h5 ⊢ <;> simp only [h5, zero_add]
 
-/-- **The second Stiefel–Whitney table of the twisted trace forms.** The positive rows
-have coefficients `1, 0, 1, 0` along `κ = (-1) ∪ (-1)`; every negative row is zero. -/
+/-- *The second Stiefel–Whitney table of the twisted trace forms.* The positive rows
+have coefficients $`1, 0, 1, 0` along $`\kappa = (-1) \cup (-1)`; every negative row is zero. -/
 theorem sw2Class_traceTransfer_table (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiveˣ)
     (ha : (a : DyadicSqrtFive) = (-1) ^ ε.val *
       ![1, 2 + sqrtFive, 3 + 2 * sqrtFive, 16 + 7 * sqrtFive] i)
@@ -211,9 +213,9 @@ theorem sw2Class_traceTransfer_table (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiv
     (by simp [map_ofNat]) a (t := traceEntry ε i) (trace_eq ε i a ha).symm hQ,
     norm_eq ε i a ha, ← kummerCup_squareClass_squareClass, cup_trace_norm]
 
-/-- **The Evens-norm table on the eight signed coefficients.** Along every embedding,
-the positive coefficients have values `0, κ, 0, κ` and all four negative coefficients have
-value `κ`, where `κ = (-1) ∪ (-1)` is the nonzero dyadic cup class. -/
+/-- *The Evens-norm table on the eight signed coefficients.* Along every embedding, the positive
+coefficients have values $`0, \kappa, 0, \kappa` and all four negative coefficients have value
+$`\kappa`, where $`\kappa = (-1) \cup (-1)` is the nonzero dyadic cup class. -/
 theorem galoisEvens_kummerClass_table
     (σ : DyadicSqrtFive →ₐ[ℚ_[2]] SeparableClosure ℚ_[2])
     (ε : Fin 2) (i : Fin 4) (a : DyadicSqrtFiveˣ)

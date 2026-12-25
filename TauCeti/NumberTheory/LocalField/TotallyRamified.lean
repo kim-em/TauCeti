@@ -7,27 +7,32 @@ module
 
 public import TauCeti.NumberTheory.LocalField.InertiaDegree
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total ramification in towers, and units of totally ramified extensions
 
 The residue-degree characterization of total ramification and multiplicativity of residue degree
 show that a tower is totally ramified exactly when each step is. The predicate and characterization
-are defined in `RamificationIndex` and `InertiaDegree`, respectively. Since the residue fields of a
+are defined in {module}`TauCeti.NumberTheory.LocalField.RamificationIndex` and
+{module}`TauCeti.NumberTheory.LocalField.InertiaDegree`, respectively. Since the residue fields of a
 totally ramified extension agree, units of the larger ring of integers are units of the smaller one
-up to principal units, and hence up to `n`-th powers for every `n` invertible in `𝒪[L]`.
+up to principal units, and hence up to $`n`-th powers for every $`n` invertible in
+$`\mathcal{O}[L]`.
 
 ## Main results
 
-* `TauCeti.isTotallyRamified_tower_iff`: total ramification is equivalent to total ramification
-  of both steps of a tower.
-* `TauCeti.IsTotallyRamified.exists_eq_algebraMap_mul_pow`: in a totally ramified extension,
-  every unit of `𝒪[L]` is a unit of `𝒪[K]` times the `n`-th power of a unit of `𝒪[L]`, for every
-  `n` invertible in `𝒪[L]`.
+* {forward}`TauCeti.isTotallyRamified_tower_iff`: total ramification is equivalent to total
+  ramification of both steps of a tower.
+* {forward}`TauCeti.IsTotallyRamified.exists_eq_algebraMap_mul_pow`: in a totally ramified
+  extension, every unit of $`\mathcal{O}[L]` is a unit of $`\mathcal{O}[K]` times the $`n`-th power
+  of a unit of $`\mathcal{O}[L]`, for every $`n` invertible in $`\mathcal{O}[L]`.
 
 ## References
 
-* J.-P. Serre, *Corps Locaux*, Chapter I, §4.
+* J.-P. Serre, _Corps Locaux_, Chapter I, §4.
 -/
 
 public section
@@ -81,9 +86,9 @@ section Units
 
 open _root_.ValuativeRel _root_.IsLocalRing IsNonarchimedeanLocalField
 
-/-- In a totally ramified extension of nonarchimedean local fields, every unit of `𝒪[L]` is the
-image of a unit of `𝒪[K]` times the `n`-th power of a unit of `𝒪[L]`, for every `n` invertible
-in `𝒪[L]`. -/
+/-- In a totally ramified extension of nonarchimedean local fields, every unit of $`\mathcal{O}[L]`
+is the image of a unit of $`\mathcal{O}[K]` times the {lean}`n`-th power of a unit of
+$`\mathcal{O}[L]`, for every {lean}`n` invertible in $`\mathcal{O}[L]`. -/
 theorem IsTotallyRamified.exists_eq_algebraMap_mul_pow (h : IsTotallyRamified K L) {n : ℕ}
     (hn : IsUnit (n : 𝒪[L])) (u : 𝒪[L]ˣ) :
     ∃ (a : 𝒪[K]ˣ) (w : 𝒪[L]ˣ), (u : 𝒪[L]) = algebraMap 𝒪[K] 𝒪[L] a * w ^ n := by

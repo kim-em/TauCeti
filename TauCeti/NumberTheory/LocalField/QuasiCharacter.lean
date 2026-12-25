@@ -14,56 +14,65 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Character
 import TauCeti.Analysis.Normed.Ring.CompactMonoid
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-characters of a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, normalized
-valuation `v_K` and normalized absolute value `|x| = q ^ (-v_K(x))`. A *quasi-character* of `K` is
-a continuous homomorphism `ω : Kˣ → ℂˣ`. This file develops the invariants of quasi-characters
-that Tate's local theory uses.
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, normalized
+valuation $`v_K` and normalized absolute value $`|x| = q^{-v_K(x)}`. A _quasi-character_ of $`K` is
+a continuous homomorphism $`\omega : K^x \to \mathbb{C}^x`. This file develops the invariants of
+quasi-characters that Tate's local theory uses.
 
-* For `s : ℂ` the **norm-power character** `ω_s(x) = |x| ^ s` is the unramified character
-  `x ↦ (q ^ (-s)) ^ v_K(x)`, so `ω_s(ϖ) = q ^ (-s)` at a uniformizer `ϖ`.
-* A quasi-character is **unramified**, that is trivial on `U(K,0) = 𝒪[K]ˣ`, exactly when it is
-  `ω_s` for some `s`; and `ω_s = ω_t` exactly when `s - t` is an integer multiple of
-  `2πi / log q`. So the unramified quasi-characters are the `ω_s` with `s` determined modulo
-  `2πi / log q`, equivalently by `t = q ^ (-s) ∈ ℂˣ`.
-* Twisting by `ω_s` does not change the character conductor exponent
-  `TauCeti.ClassFieldTheory.characterConductorExp`: `c(ω ω_s) = c(ω)`.
-* Every quasi-character has a unique real **exponent** `σ` with `‖ω(x)‖ = |x| ^ σ`, because
-  `‖ω‖` is trivial on the compact group `U(K,0)`. The exponent of `ω_s` is `re s`, exponents add
-  under multiplication, and `ω ω_{-σ}` is unitary, so that `ω = (ω ω_{-σ}) ω_σ` is a unitary
-  character times a norm-power character.
+* For $`s : \mathbb{C}` the *norm-power character* $`\omega_s(x) = |x|^s` is the unramified
+  character $`x \mapsto (q^{-s})^v_K(x)`, so $`\omega_s(\varpi) = q^{-s}` at a uniformizer
+  $`\varpi`.
+* A quasi-character is *unramified*, that is trivial on $`U(K,0) = \mathcal{O}[K]^x`, exactly when
+  it is $`\omega_s` for some $`s`; and $`\omega_s = \omega_t` exactly when $`s - t` is an integer
+  multiple of $`2\pi i / \log q`. So the unramified quasi-characters are the $`\omega_s` with $`s`
+  determined modulo $`2\pi i / \log q`, equivalently by $`t = q^{-s} \in \mathbb{C}^x`.
+* Twisting by $`\omega_s` does not change the character conductor exponent
+  {name}`TauCeti.ClassFieldTheory.characterConductorExp`: $`c(\omega \omega_s) = c(\omega)`.
+* Every quasi-character has a unique real *exponent* $`\sigma` with $`\|\omega(x)\| = |x|^{\sigma}`,
+  because $`\|\omega\|` is trivial on the compact group $`U(K,0)`. The exponent of $`\omega_s` is
+  $`\operatorname{re} s`, exponents add under multiplication, and $`\omega \omega_{-\sigma}` is
+  unitary, so that $`\omega = (\omega \omega_{-\sigma}) \omega_{\sigma}` is a unitary character
+  times a norm-power character.
 
 ## Main definitions
 
-* `TauCeti.normalizedAbsCpowCharacter K s`: the quasi-character `ω_s(x) = |x| ^ s`, built as
-  `MonoidHom.cpowCharacter` of the normalized absolute value.
-* `TauCeti.characterExponent K ω`: the real exponent `σ` with `‖ω(x)‖ = |x| ^ σ`.
+* {name}`TauCeti.normalizedAbsCpowCharacter` $`K` $`s`: the quasi-character $`\omega_s(x) = |x|^s`,
+  built as {name}`MonoidHom.cpowCharacter` of the normalized absolute value.
+* {forward}`TauCeti.characterExponent` $`K` $`\omega`: the real exponent $`\sigma`
+  with $`\|\omega(x)\| = |x|^{\sigma}`.
 
 ## Main results
 
-* `TauCeti.coe_normalizedAbsCpowCharacter_apply`: `ω_s(x) = |x| ^ s`.
-* `TauCeti.coe_normalizedAbsCpowCharacter_apply_of_isUniformizer`: `ω_s(ϖ) = q ^ (-s)`.
-* `TauCeti.exists_eq_normalizedAbsCpowCharacter_iff`: a quasi-character is unramified exactly
-  when it is some `ω_s`.
-* `TauCeti.normalizedAbsCpowCharacter_eq_iff`: `ω_s = ω_t` exactly when
-  `s ∈ t + (2πi / log q) ℤ`.
-* `TauCeti.characterConductorExp_mul_normalizedAbsCpowCharacter`: `c(ω ω_s) = c(ω)`.
-* `TauCeti.existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow`: the exponent exists and
-  is unique.
-* `TauCeti.characterExponent_normalizedAbsCpowCharacter`, `TauCeti.characterExponent_mul`,
-  `TauCeti.characterExponent_inv`: the exponent of `ω_s` is `re s`, exponents add, and the
-  exponent of `ω⁻¹` is minus that of `ω`.
-* `TauCeti.norm_coe_mul_normalizedAbsCpowCharacter_neg_characterExponent`: `ω ω_{-σ}` is
-  unitary.
+* {forward}`TauCeti.coe_normalizedAbsCpowCharacter_apply`: $`\omega_s(x) = |x|^s`.
+* {forward}`TauCeti.coe_normalizedAbsCpowCharacter_apply_of_isUniformizer`:
+  $`\omega_s(\varpi) = q^{-s}`.
+* {forward}`TauCeti.exists_eq_normalizedAbsCpowCharacter_iff`: a quasi-character is unramified
+  exactly when it is some $`\omega_s`.
+* {forward}`TauCeti.normalizedAbsCpowCharacter_eq_iff`: $`\omega_s = \omega_t` exactly when
+  $`s \in t + (2\pi i / \log q) \mathbb{Z}`.
+* {forward}`TauCeti.characterConductorExp_mul_normalizedAbsCpowCharacter`:
+  $`c(\omega \omega_s) = c(\omega)`.
+* {forward}`TauCeti.existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow`: the exponent
+  exists and is unique.
+* {forward}`TauCeti.characterExponent_normalizedAbsCpowCharacter`,
+  {forward}`TauCeti.characterExponent_mul`, {forward}`TauCeti.characterExponent_inv`: the exponent
+  of $`\omega_s` is $`\operatorname{re} s`, exponents add, and the exponent of $`\omega^{-1}` is
+  minus that of $`\omega`.
+* {forward}`TauCeti.norm_coe_mul_normalizedAbsCpowCharacter_neg_characterExponent`:
+  $`\omega \omega_{-\sigma}` is unitary.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.3.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.3.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3.
 -/
 
@@ -79,7 +88,7 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-! ### Positivity of `q` -/
+/-! ### Positivity of $`q` -/
 
 private theorem log_natCard_residueField_ne_zero : Real.log (Nat.card 𝓀[K]) ≠ 0 :=
   Real.log_ne_zero_of_pos_of_ne_one (natCard_residueField_pos (K := K) (R := ℝ))
@@ -93,9 +102,9 @@ private theorem log_natCard_residueField_ne_zero_complex : log (Nat.card 𝓀[K]
   rw [log_natCard_residueField_complex, ofReal_ne_zero]
   exact log_natCard_residueField_ne_zero K
 
-/-! ### The norm-power characters `ω_s` -/
+/-! ### The norm-power characters $`\omega_s` -/
 
-/-- The normalized absolute value, as a homomorphism `Kˣ →* ℝ≥0ˣ`, is continuous: it factors
+/-- The normalized absolute value, as a homomorphism {lean}`Kˣ →* ℝ≥0ˣ`, is continuous: it factors
 through the normalized valuation, whose target is discrete. -/
 private theorem continuous_unitsMap_normalizedAbsoluteValue :
     Continuous (Units.map ((NNRat.castHom ℝ≥0).toMonoidHom.comp
@@ -110,10 +119,11 @@ private theorem continuous_unitsMap_normalizedAbsoluteValue :
   rw [h]
   exact continuous_of_discreteTopology.comp (continuous_normalizedValuation K)
 
-/-- The **norm-power character** `ω_s(x) = |x| ^ s` of a nonarchimedean local field, for `s : ℂ`,
-where `|x|` is the normalized absolute value `TauCeti.normalizedAbsoluteValue`. It is the
-unramified character `x ↦ (q ^ (-s)) ^ v_K(x)`, where `q` is the cardinality of the residue
-field (`TauCeti.normalizedAbsCpowCharacter_eq_unramifiedCharacter`). -/
+/-- The *norm-power character* $`\omega_s(x) = |x|^s` of a nonarchimedean local field, for
+$`s : \mathbb{C}`, where $`|x|` is the normalized absolute value
+{name}`TauCeti.normalizedAbsoluteValue`. It is the unramified character
+$`x \mapsto (q^{-s})^v_K(x)`, where $`q` is the cardinality of the residue field
+({forward}`TauCeti.normalizedAbsCpowCharacter_eq_unramifiedCharacter`). -/
 def normalizedAbsCpowCharacter (s : ℂ) : Kˣ →ₜ* ℂˣ :=
   (Units.map ((NNRat.castHom ℝ≥0).toMonoidHom.comp
     (normalizedAbsoluteValue K).toMonoidHom)).cpowCharacter
@@ -121,46 +131,46 @@ def normalizedAbsCpowCharacter (s : ℂ) : Kˣ →ₜ* ℂˣ :=
 
 variable {K}
 
-/-- `ω_s(x) = |x| ^ s`, for the normalized absolute value `|x| = q ^ (-v_K(x))`. -/
+/-- $`\omega_s(x) = |x|^s`, for the normalized absolute value $`|x| = q^{-v_K(x)}`. -/
 @[simp]
 theorem coe_normalizedAbsCpowCharacter_apply (s : ℂ) (x : Kˣ) :
     (normalizedAbsCpowCharacter K s x : ℂ) =
       (((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) : ℂ) ^ s := by
   simp [normalizedAbsCpowCharacter]
 
-/-- `ω₁(x) = |x|`. -/
+/-- $`\omega_1(x) = |x|`. -/
 theorem coe_normalizedAbsCpowCharacter_one_apply (x : Kˣ) :
     (normalizedAbsCpowCharacter K 1 x : ℂ) = ((normalizedAbsoluteValue K (x : K) : ℝ) : ℂ) := by
   rw [coe_normalizedAbsCpowCharacter_apply, Complex.cpow_one]
 
-/-- The absolute value of `ω_s(x)` is `|x| ^ re s`. -/
+/-- The absolute value of $`\omega_s(x)` is $`|x|^{\operatorname{re} s}`. -/
 theorem norm_coe_normalizedAbsCpowCharacter_apply (s : ℂ) (x : Kˣ) :
     ‖(normalizedAbsCpowCharacter K s x : ℂ)‖ =
       ((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) ^ s.re :=
   (MonoidHom.norm_coe_cpowCharacter_apply _ _ s x).trans (by simp)
 
 variable (K) in
-/-- `ω_0` is the trivial character. -/
+/-- $`\omega_0` is the trivial character. -/
 @[simp]
 theorem normalizedAbsCpowCharacter_zero : normalizedAbsCpowCharacter K 0 = 1 :=
   MonoidHom.cpowCharacter_zero _ _
 
 variable (K) in
-/-- `ω_{s + t} = ω_s ω_t`. -/
+/-- $`\omega_{s + t} = \omega_s \omega_t`. -/
 theorem normalizedAbsCpowCharacter_add (s t : ℂ) :
     normalizedAbsCpowCharacter K (s + t) =
       normalizedAbsCpowCharacter K s * normalizedAbsCpowCharacter K t :=
   MonoidHom.cpowCharacter_add _ _ s t
 
 variable (K) in
-/-- `ω_{-s} = ω_s⁻¹`. -/
+/-- $`\omega_{-s} = \omega_s^{-1}`. -/
 theorem normalizedAbsCpowCharacter_neg (s : ℂ) :
     normalizedAbsCpowCharacter K (-s) = (normalizedAbsCpowCharacter K s)⁻¹ :=
   eq_inv_of_mul_eq_one_left <| by
     rw [← normalizedAbsCpowCharacter_add, neg_add_cancel, normalizedAbsCpowCharacter_zero]
 
 variable (K) in
-/-- `ω_s` is the unramified character `x ↦ (q ^ (-s)) ^ v_K(x)`. -/
+/-- $`\omega_s` is the unramified character $`x \mapsto (q^{-s})^v_K(x)`. -/
 theorem normalizedAbsCpowCharacter_eq_unramifiedCharacter (s : ℂ) :
     normalizedAbsCpowCharacter K s =
       unramifiedCharacter K (Units.mk0 ((Nat.card 𝓀[K] : ℂ) ^ (-s)) (by simp [Nat.card_pos.ne'])) :=
@@ -174,20 +184,20 @@ theorem normalizedAbsCpowCharacter_eq_unramifiedCharacter (s : ℂ) :
     push_cast
     ring
 
-/-- `ω_s(x) = (q ^ (-s)) ^ v_K(x)`. -/
+/-- $`\omega_s(x) = (q^{-s})^v_K(x)`. -/
 theorem coe_normalizedAbsCpowCharacter_apply_eq_zpow (s : ℂ) (x : Kˣ) :
     (normalizedAbsCpowCharacter K s x : ℂ) =
       ((Nat.card 𝓀[K] : ℂ) ^ (-s)) ^ (normalizedValuation K x).toAdd := by
   simp [normalizedAbsCpowCharacter_eq_unramifiedCharacter]
 
-/-- `ω_s` sends a uniformizer `ϖ` to `q ^ (-s)`. -/
+/-- $`\omega_s` sends a uniformizer {lean}`ϖ` to $`q^{-s}`. -/
 theorem coe_normalizedAbsCpowCharacter_apply_of_isUniformizer (s : ℂ) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) :
     (normalizedAbsCpowCharacter K s ϖ : ℂ) = (Nat.card 𝓀[K] : ℂ) ^ (-s) := by
   rw [normalizedAbsCpowCharacter_eq_unramifiedCharacter,
     unramifiedCharacter_apply_of_isUniformizer _ hϖ, Units.val_mk0]
 
-/-- **`ω_s` determines `s` modulo `2πi / log q`.** -/
+/-- *$`\omega_s` determines {lean}`s` modulo $`2\pi i / \log q`.* -/
 theorem normalizedAbsCpowCharacter_eq_iff {s t : ℂ} :
     normalizedAbsCpowCharacter K s = normalizedAbsCpowCharacter K t ↔
       ∃ n : ℤ, s = t + n * (2 * Real.pi * I / Real.log (Nat.card 𝓀[K])) := by
@@ -212,8 +222,9 @@ theorem normalizedAbsCpowCharacter_eq_iff {s t : ℂ} :
     push_cast
     ring
 
-/-- **Unramified quasi-characters are norm-power characters.** A quasi-character of `K` is
-trivial on `U(K,0) = 𝒪[K]ˣ` exactly when it is `ω_s` for some `s : ℂ`. -/
+/-- *Unramified quasi-characters are norm-power characters.* A quasi-character of {lean}`K` is
+trivial on $`U(K,0) = \mathcal{O}[K]^x` exactly when it is $`\omega_s` for some $`s : \mathbb{C}`.
+-/
 theorem exists_eq_normalizedAbsCpowCharacter_iff {ω : Kˣ →ₜ* ℂˣ} :
     (∃ s : ℂ, ω = normalizedAbsCpowCharacter K s) ↔ unitFiltration K 0 ≤ ω.ker := by
   have hq := natCard_residueField_ne_zero (K := K) (R := ℂ)
@@ -230,20 +241,21 @@ theorem exists_eq_normalizedAbsCpowCharacter_iff {ω : Kˣ →ₜ* ℂˣ} :
   rw [Units.val_mk0, neg_neg, cpow_def_of_ne_zero hq, mul_div_cancel₀ _ hlog, exp_log a.ne_zero]
 
 variable (K) in
-/-- The norm-power character `ω_s` is unramified. -/
+/-- The norm-power character $`\omega_s` is unramified. -/
 theorem unitFiltration_zero_le_ker_normalizedAbsCpowCharacter (s : ℂ) :
     unitFiltration K 0 ≤ (normalizedAbsCpowCharacter K s).ker :=
   exists_eq_normalizedAbsCpowCharacter_iff.1 ⟨s, rfl⟩
 
 variable (K) in
-/-- The norm-power character `ω_s` has conductor exponent `0`. -/
+/-- The norm-power character $`\omega_s` has conductor exponent $`0`. -/
 @[simp]
 theorem characterConductorExp_normalizedAbsCpowCharacter (s : ℂ) :
     ClassFieldTheory.characterConductorExp K (normalizedAbsCpowCharacter K s) = 0 :=
   (ClassFieldTheory.characterConductorExp_eq_zero_iff K _).2
     (unitFiltration_zero_le_ker_normalizedAbsCpowCharacter K s)
 
-/-- **Twisting by `ω_s` preserves the conductor exponent**: `c(ω ω_s) = c(ω)`. -/
+/-- *Twisting by $`\omega_s` preserves the conductor exponent*: $`c(\omega \omega_s) = c(\omega)`.
+-/
 @[simp]
 theorem characterConductorExp_mul_normalizedAbsCpowCharacter (ω : Kˣ →ₜ* ℂˣ) (s : ℂ) :
     ClassFieldTheory.characterConductorExp K (ω * normalizedAbsCpowCharacter K s) =
@@ -253,7 +265,7 @@ theorem characterConductorExp_mul_normalizedAbsCpowCharacter (ω : Kˣ →ₜ* �
 
 /-! ### The exponent of a quasi-character -/
 
-/-- A quasi-character has absolute value one on the compact group `U(K,0) = 𝒪[K]ˣ`. -/
+/-- A quasi-character has absolute value one on the compact group $`U(K,0) = \mathcal{O}[K]^x`. -/
 theorem norm_coe_apply_eq_one_of_mem_unitFiltration_zero (ω : Kˣ →ₜ* ℂˣ) {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) : ‖(ω u : ℂ)‖ = 1 := by
   have : CompactSpace (unitFiltration K 0) :=
@@ -262,7 +274,7 @@ theorem norm_coe_apply_eq_one_of_mem_unitFiltration_zero (ω : Kˣ →ₜ* ℂˣ
     (ω.comp (ContinuousMonoidHom.subgroupSubtype (unitFiltration K 0))) ⟨u, hu⟩
 
 /-- The absolute value of a quasi-character is determined by its value at a uniformizer:
-`‖ω(x)‖ = ‖ω(ϖ)‖ ^ v_K(x)`. -/
+$`\|\omega(x)\| = \|\omega(\varpi)\|^{v_K(x)}`. -/
 theorem norm_coe_apply_eq_zpow_of_isUniformizer (ω : Kˣ →ₜ* ℂˣ) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) (x : Kˣ) :
     ‖(ω x : ℂ)‖ = ‖(ω ϖ : ℂ)‖ ^ (normalizedValuation K x).toAdd := by
@@ -273,8 +285,8 @@ theorem norm_coe_apply_eq_zpow_of_isUniformizer (ω : Kˣ →ₜ* ℂˣ) {ϖ : K
   simpa [δ, unramifiedCharacter_apply] using
     congrArg Units.val (apply_eq_unramifiedCharacter_of_isUniformizer hδ hϖ x)
 
-/-- **The exponent of a quasi-character.** For every quasi-character `ω` of `K` there is a unique
-real `σ` with `‖ω(x)‖ = |x| ^ σ` for all `x ∈ Kˣ`. -/
+/-- *The exponent of a quasi-character.* For every quasi-character {lean}`ω` of {lean}`K` there is a
+unique real $`\sigma` with $`\|\omega(x)\| = |x|^{\sigma}` for all $`x \in K^x`. -/
 theorem existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow (ω : Kˣ →ₜ* ℂˣ) :
     ∃! σ : ℝ, ∀ x : Kˣ,
       ‖(ω x : ℂ)‖ = ((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) ^ σ := by
@@ -299,17 +311,18 @@ theorem existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow (ω : Kˣ �
     rw [h, Real.logb_rpow hq₀ hq.ne', neg_neg]
 
 variable (K) in
-/-- The **exponent** of a quasi-character `ω` of `K`: the unique real `σ` with
-`‖ω(x)‖ = |x| ^ σ` for all `x ∈ Kˣ` (`TauCeti.norm_coe_apply_eq_rpow_characterExponent`). -/
+/-- The *exponent* of a quasi-character {lean}`ω` of {lean}`K`: the unique real $`\sigma` with
+$`\|\omega(x)\| = |x|^{\sigma}` for all $`x \in K^x`
+({forward}`TauCeti.norm_coe_apply_eq_rpow_characterExponent`). -/
 def characterExponent (ω : Kˣ →ₜ* ℂˣ) : ℝ :=
   (existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow ω).exists.choose
 
-/-- The characterizing property of the exponent: `‖ω(x)‖ = |x| ^ σ`. -/
+/-- The characterizing property of the exponent: $`\|\omega(x)\| = |x|^{\sigma}`. -/
 theorem norm_coe_apply_eq_rpow_characterExponent (ω : Kˣ →ₜ* ℂˣ) (x : Kˣ) :
     ‖(ω x : ℂ)‖ = ((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) ^ characterExponent K ω :=
   (existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow ω).exists.choose_spec x
 
-/-- The exponent is the only real `σ` with `‖ω(x)‖ = |x| ^ σ` for all `x`. -/
+/-- The exponent is the only real {lean}`σ` with $`\|\omega(x)\| = |x|^{\sigma}` for all $`x`. -/
 theorem characterExponent_eq_iff (ω : Kˣ →ₜ* ℂˣ) (σ : ℝ) :
     characterExponent K ω = σ ↔
       ∀ x : Kˣ, ‖(ω x : ℂ)‖ = ((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) ^ σ :=
@@ -317,7 +330,7 @@ theorem characterExponent_eq_iff (ω : Kˣ →ₜ* ℂˣ) (σ : ℝ) :
     fun h ↦ (existsUnique_norm_coe_apply_eq_normalizedAbsoluteValue_rpow ω).unique
       (norm_coe_apply_eq_rpow_characterExponent ω) h⟩
 
-/-- The exponent of `ω_s` is `re s`. -/
+/-- The exponent of $`\omega_s` is {lean}`re s`. -/
 @[simp]
 theorem characterExponent_normalizedAbsCpowCharacter (s : ℂ) :
     characterExponent K (normalizedAbsCpowCharacter K s) = s.re :=
@@ -333,12 +346,12 @@ theorem characterExponent_mul (ω χ : Kˣ →ₜ* ℂˣ) :
     Real.rpow_add (coe_normalizedAbsoluteValue_pos x)]
 
 variable (K) in
-/-- The trivial character has exponent `0`. -/
+/-- The trivial character has exponent $`0`. -/
 @[simp]
 theorem characterExponent_one : characterExponent K (1 : Kˣ →ₜ* ℂˣ) = 0 := by
   simpa using characterExponent_normalizedAbsCpowCharacter (K := K) 0
 
-/-- The exponent of `ω⁻¹` is minus that of `ω`. -/
+/-- The exponent of $`\omega^{-1}` is minus that of {lean}`ω`. -/
 @[simp]
 theorem characterExponent_inv (ω : Kˣ →ₜ* ℂˣ) :
     characterExponent K ω⁻¹ = -characterExponent K ω := by
@@ -346,20 +359,22 @@ theorem characterExponent_inv (ω : Kˣ →ₜ* ℂˣ) :
   rw [mul_inv_cancel, characterExponent_one] at h
   linarith
 
-/-- The reflection `s ↦ 1 - s` maps the half-plane `re s + r < 1`, where `r` is the exponent of
-`ω`, into the half-plane `0 < re s' + r'` for the exponent `r' = -r` of `ω⁻¹`. -/
+/-- The reflection $`s \mapsto 1 - s` maps the half-plane {forward_lean}`re s + r < 1`, where $`r`
+is the exponent of {lean}`ω`, into the half-plane {forward_lean}`0 < re s' + r'` for the exponent
+$`r' = -r` of $`\omega^{-1}`. -/
 theorem one_sub_re_add_characterExponent_inv_pos {ω : Kˣ →ₜ* ℂˣ} {s : ℂ}
     (hs : s.re + characterExponent K ω < 1) : 0 < (1 - s).re + characterExponent K ω⁻¹ := by
   rw [characterExponent_inv, sub_re, one_re]
   linarith
 
-/-- A quasi-character has exponent `0` exactly when it is unitary. -/
+/-- A quasi-character has exponent $`0` exactly when it is unitary. -/
 theorem characterExponent_eq_zero_iff (ω : Kˣ →ₜ* ℂˣ) :
     characterExponent K ω = 0 ↔ ∀ x : Kˣ, ‖(ω x : ℂ)‖ = 1 := by
   simp [characterExponent_eq_iff]
 
-/-- **Unitary part of a quasi-character.** Twisting `ω` by `ω_{-σ}`, for `σ` its exponent, gives
-a unitary character; thus `ω` is a unitary character times `ω_σ`. -/
+/-- *Unitary part of a quasi-character.* Twisting {lean}`ω` by $`\omega_{-\sigma}`, for $`\sigma`
+its exponent, gives a unitary character; thus {lean}`ω` is a unitary character times
+$`\omega_{\sigma}`. -/
 theorem norm_coe_mul_normalizedAbsCpowCharacter_neg_characterExponent (ω : Kˣ →ₜ* ℂˣ)
     (x : Kˣ) :
     ‖((ω * normalizedAbsCpowCharacter K (-(characterExponent K ω : ℂ))) x : ℂ)‖ = 1 :=

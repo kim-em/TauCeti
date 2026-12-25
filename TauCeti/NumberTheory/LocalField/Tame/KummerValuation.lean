@@ -7,23 +7,27 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Tame.PadicCharacter
 
+set_option doc.verso true
+
 /-!
 # Valuations and Kummer characters on inertia
 
-For an element `a` of a nonarchimedean local field, its Kummer character on inertia is
-`t(σ) ^ v(a)`, where `t` is the tame character and `v` is the normalized additive valuation.
-This holds at every prime-to-residue-characteristic level and in the prime-to-`p` inverse limit.
-The `ℓ`-adic version is `v(a) • t_ℓ(σ)` in `ℤ_ℓ(1)`.
+For an element $`a` of a nonarchimedean local field, its Kummer character on inertia is
+$`t(\sigma)^v(a)`, where $`t` is the tame character and $`v` is the normalized additive valuation.
+This holds at every prime-to-residue-characteristic level and in the prime-to-$`p` inverse limit.
+The $`\mathcal{l}`-adic version is $`v(a) \cdot t_{\mathcal{l}}(\sigma)` in
+$`\mathbb{Z}_{\mathcal{l}}(1)`.
 
-In particular this computes the inertia action on roots of a Tate parameter: the unit part of
-the parameter contributes nothing, and its valuation is the coefficient of tame monodromy.
-The `ℓ`-adic character is trivial exactly when the valuation is zero, even when that valuation
-is divisible by `ℓ`; no single finite torsion level detects all nonzero valuations.
+In particular this computes the inertia action on roots of a Tate parameter: the unit part of the
+parameter contributes nothing, and its valuation is the coefficient of tame monodromy. The
+$`\mathcal{l}`-adic character is trivial exactly when the valuation is zero, even when that
+valuation is divisible by $`\mathcal{l}`; no single finite torsion level detects all nonzero
+valuations.
 
 ## References
 
-* J.-P. Serre, *Corps Locaux*, Chapter IV, §2.
-* J. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.6.
+* J.-P. Serre, _Corps Locaux_, Chapter IV, §2.
+* J. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.6.
 -/
 
 public section
@@ -38,8 +42,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 variable (K) in
-/-- The `ℓ`-adic Kummer character of `a` on inertia, with values in the multiplicatively
-written Tate twist. Its finite components are `σ(α)/α` for `α ^ (ℓ ^ n) = a`. -/
+/-- The {lean}`ℓ`-adic Kummer character of {lean}`a` on inertia, with values in the multiplicatively
+written Tate twist. Its finite components are $`\sigma(\alpha)/\alpha` for
+$`\alpha^{\mathcal{l}^n} = a`. -/
 def inertiaPadicKummerCharacter {ℓ : ℕ} (hℓ : ℓ.Coprime (ringChar 𝓀[K])) (a : Kˣ) :
     inertiaSubgroup K →ₜ* Multiplicative (PadicTateTwist ℓ (AlgebraicClosure K)) :=
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
@@ -47,13 +52,14 @@ def inertiaPadicKummerCharacter {ℓ : ℕ} (hℓ : ℓ.Coprime (ringChar 𝓀[K
 
 variable {ℓ : ℕ} (hℓ : ℓ.Coprime (ringChar 𝓀[K]))
 
-/-- The `ℓ`-adic Kummer character is the `ℓ`-adic component of the tame Kummer character. -/
+/-- The {lean}`ℓ`-adic Kummer character is the {lean}`ℓ`-adic component of the tame Kummer
+character. -/
 theorem inertiaPadicKummerCharacter_apply [NeZero ℓ] (a : Kˣ) (σ : inertiaSubgroup K) :
     inertiaPadicKummerCharacter K hℓ a σ =
       PrimeToPTateModule.toPadicTateTwist ℓ hℓ (tameKummerCharacter K a σ) :=
   (rfl)
 
-/-- Projection of the `ℓ`-adic Kummer character recovers the finite Kummer character. -/
+/-- Projection of the {lean}`ℓ`-adic Kummer character recovers the finite Kummer character. -/
 @[simp]
 theorem proj_inertiaPadicKummerCharacter_apply (a : Kˣ) (σ : inertiaSubgroup K) (n : ℕ) :
     PadicTateTwist.proj n (inertiaPadicKummerCharacter K hℓ a σ).toAdd =
@@ -63,7 +69,8 @@ theorem proj_inertiaPadicKummerCharacter_apply (a : Kˣ) (σ : inertiaSubgroup K
   exact congrArg Additive.ofMul
     (proj_tameKummerCharacter_apply a ⟨ℓ ^ n, pow_ne_zero n (NeZero.ne ℓ), hℓ.pow_left n⟩ σ)
 
-/-- The `ℓ`-adic Kummer character is the valuation power of the `ℓ`-adic tame character. -/
+/-- The {lean}`ℓ`-adic Kummer character is the valuation power of the {lean}`ℓ`-adic tame character.
+-/
 theorem inertiaPadicKummerCharacter_eq_zpow (a : Kˣ) :
     inertiaPadicKummerCharacter K hℓ a =
       inertiaPadicTameCharacter K hℓ ^ (normalizedValuation K a).toAdd := by
@@ -74,14 +81,14 @@ theorem inertiaPadicKummerCharacter_eq_zpow (a : Kˣ) :
     tameKummerCharacter_eq_inertiaTameCharacter_zpow, ContinuousMonoidHom.zpow_apply, map_zpow,
     inertiaPadicTameCharacter_apply]
 
-/-- In additive notation the Kummer character on inertia is `v(a) • t_ℓ`. -/
+/-- In additive notation the Kummer character on inertia is $`v(a) \cdot t_{\mathcal{l}}`. -/
 theorem toAdd_inertiaPadicKummerCharacter_apply (a : Kˣ) (σ : inertiaSubgroup K) :
     (inertiaPadicKummerCharacter K hℓ a σ).toAdd =
       (normalizedValuation K a).toAdd • (inertiaPadicTameCharacter K hℓ σ).toAdd := by
   rw [inertiaPadicKummerCharacter_eq_zpow, ContinuousMonoidHom.zpow_apply,
     toAdd_zpow]
 
-/-- The `ℓ`-adic Kummer character, computed on any root of the parameter. -/
+/-- The {lean}`ℓ`-adic Kummer character, computed on any root of the parameter. -/
 theorem coe_proj_inertiaPadicKummerCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {a : Kˣ} (n : ℕ) {α : AlgebraicClosure K}
     (hα : α ^ ℓ ^ n = algebraMap K (AlgebraicClosure K) a) :
@@ -90,8 +97,8 @@ theorem coe_proj_inertiaPadicKummerCharacter_apply {σ : Gal(AlgebraicClosure K/
   rw [proj_inertiaPadicKummerCharacter_apply]
   exact coe_inertiaKummerCharacter_apply hσ hα
 
-/-- The image of the `ℓ`-adic Kummer character is exactly `v(a) ℤ_ℓ(1)`, written
-multiplicatively. -/
+/-- The image of the {lean}`ℓ`-adic Kummer character is exactly $`v(a) \mathbb{Z}_{\mathcal{l}}(1)`,
+written multiplicatively. -/
 theorem range_inertiaPadicKummerCharacter (a : Kˣ) :
     Set.range (inertiaPadicKummerCharacter K hℓ a) =
       Set.range (fun x : Multiplicative (PadicTateTwist ℓ (AlgebraicClosure K)) ↦
@@ -145,7 +152,7 @@ theorem inertiaPadicKummerCharacter_zpow (a : Kˣ) (n : ℤ) :
     inertiaPadicKummerCharacter K hℓ (a ^ n) = inertiaPadicKummerCharacter K hℓ a ^ n := by
   cases n <;> simp [zpow_natCast, zpow_negSucc]
 
-/-- At a uniformizer the `ℓ`-adic Kummer character is the `ℓ`-adic tame character. -/
+/-- At a uniformizer the {lean}`ℓ`-adic Kummer character is the {lean}`ℓ`-adic tame character. -/
 theorem inertiaPadicKummerCharacter_of_isUniformizer {π : Kˣ} (hπ : IsUniformizer K π) :
     inertiaPadicKummerCharacter K hℓ π = inertiaPadicTameCharacter K hℓ := by
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
@@ -153,7 +160,7 @@ theorem inertiaPadicKummerCharacter_of_isUniformizer {π : Kˣ} (hπ : IsUniform
   rw [inertiaPadicKummerCharacter_apply, ← inertiaTameCharacter_eq_tameKummerCharacter hπ,
     ← inertiaPadicTameCharacter_apply]
 
-/-- The `ℓ`-adic Kummer character of a unit is trivial. -/
+/-- The {lean}`ℓ`-adic Kummer character of a unit is trivial. -/
 theorem inertiaPadicKummerCharacter_eq_one_of_mem_unitFiltration_zero {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) : inertiaPadicKummerCharacter K hℓ u = 1 := by
   have : NeZero ℓ := ⟨ne_zero_of_coprime_ringChar hℓ⟩
@@ -161,8 +168,8 @@ theorem inertiaPadicKummerCharacter_eq_one_of_mem_unitFiltration_zero {u : Kˣ}
   simp [inertiaPadicKummerCharacter_apply,
     tameKummerCharacter_eq_one_of_mem_unitFiltration_zero hu]
 
-/-- A prime-to-residue-characteristic `ℓ`-adic Kummer tower is unramified exactly when its
-parameter has valuation zero. Divisibility of the valuation by `ℓ` does not suffice. -/
+/-- A prime-to-residue-characteristic {lean}`ℓ`-adic Kummer tower is unramified exactly when its
+parameter has valuation zero. Divisibility of the valuation by {lean}`ℓ` does not suffice. -/
 @[simp]
 theorem inertiaPadicKummerCharacter_eq_one_iff [Fact ℓ.Prime] (a : Kˣ) :
     inertiaPadicKummerCharacter K hℓ a = 1 ↔ (normalizedValuation K a).toAdd = 0 := by

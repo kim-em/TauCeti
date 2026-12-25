@@ -24,14 +24,15 @@ set_option doc.verso true
 /-!
 # The class of $`L^x / (L^x)^{\mathcal{l}}` in $`G_0(k[\operatorname{Gal}(L/K)])`
 
-Let $`L/K` be a finite extension of nonarchimedean local fields with automorphism group
-`G = L ≃ₐ[K] L`, let $`\mathcal{l}` be a prime which is nonzero in $`L`, and let $`k` be a field of
-characteristic $`\mathcal{l}`. The multiplicative group $`L^x`, written additively, is a
-$`G`-module. This file computes the class of its reduction $`L^x / (L^x)^{\mathcal{l}}` in the
-Grothendieck group $`G_0(k[G])` of finitely generated $`k[G]`-modules, in terms of the lattice
-defect {name}`TauCeti.latticeDefect` of the unit filtration:
+Let $`L/K` be a finite extension of nonarchimedean local fields with group
+$`G = \operatorname{Aut}_K(L)` of $`K`-algebra automorphisms of $`L`, let $`\mathcal{l}` be a
+prime which is nonzero in $`L`, and let $`k` be a field of characteristic $`\mathcal{l}`. The
+multiplicative group $`L^x`, written additively, is a $`G`-module. This file computes the class
+of its reduction $`L^x / (L^x)^{\mathcal{l}}` in the Grothendieck group $`G_0(k[G])` of finitely
+generated $`k[G]`-modules, in terms of the lattice defect {name}`TauCeti.latticeDefect`
+of the unit filtration:
 
-`[Lˣ ⧸ (Lˣ)^ℓ] = [k] + [μ_ℓ(L)] + latticeDefect (U(L,i))`
+$`[L^x / (L^x)^{\mathcal{l}}] = [k] + [\mu_{\mathcal{l}}(L)] + \operatorname{latticeDefect}(U(L,i))`
 
 for every $`i`, where $`\mu_{\mathcal{l}}(L)` is the $`\mathcal{l}`-torsion of $`L^x`
 ({forward}`TauCeti.reductionK0_quotSMulTop_units`). Since
@@ -50,7 +51,7 @@ $`[L^x / (L^x)^{\mathcal{l}}] = [k] + [\mu_{\mathcal{l}}(L)]`
 At the residue characteristic $`\mathcal{l} = p`, when $`K` is a finite extension of $`\mathbb{Q}_p`
 and $`L/K` is Galois, the defect of the principal units is $`[K : \mathbb{Q}_p] \cdot [k[G]]`, so
 that $`[L^x / (L^x)^p] = [k] + [\mu_p(L)] + [K : \mathbb{Q}_p] \cdot [k[G]]`
-({forward}`TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`). For `(p - 1) n > e`, with
+({forward}`TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`). For $`(p - 1) n > e`, with
 $`e` the absolute ramification index of $`L`, the logarithm identifies the deep units $`U(L,n)`
 Galois-equivariantly with $`\mathcal{m}[L]^n` ({name}`TauCeti.deepUnitExpLogEquiv`), which has
 finite index in $`\mathcal{O}[L]`; so $`U(L,n)` has the defect of $`\mathcal{O}[L]`
@@ -330,7 +331,7 @@ private noncomputable def deepUnitLogHom {n : ℕ}
       coe_deepUnitExpLogEquiv_apply, Additive.toMul_smul, AlgEquiv.val_coe_smul_unitFiltration]
     exact (AlgEquiv.map_log σ (u.toMul : Lˣ)).symm
 
-/-- *The deep units have the defect of the integers*: for `(p - 1) n > e`, the logarithm identifies
+/-- *The deep units have the defect of the integers*: for $`(p - 1) n > e`, the logarithm identifies
 $`U(L,n)` Galois-equivariantly with $`\mathcal{m}[L]^n`, which has finite index in
 $`\mathcal{O}[L]`, so $`U(L,n)` and the lattice $`\mathcal{O}[L]` have the same {lean}`p`-defect. -/
 theorem latticeDefect_unitFiltration_eq_integerRing [CommRing k] {n : ℕ}

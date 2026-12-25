@@ -7,52 +7,64 @@ module
 
 public import TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure
 public import TauCeti.NumberTheory.LocalField.TateZeta.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of an eigendistribution
 
-Let `K` be a nonarchimedean local field with normalized absolute value `|·|`, `ψ` a nontrivial
-continuous additive character of `K` and `𝓕 f (y) = ∫ ψ (-(x y)) f x dx` the Fourier transform of
-`S(K) = C_c^∞(K, ℂ)` for the self-dual measure of `ψ` (`AddChar.fourierCompactlySupported`). The
-**Fourier transform of a distribution** `T` is `T̂ = T ∘ 𝓕`, that is `T̂ f = T (𝓕 f)`; it is the
-dual map `(AddChar.fourierCompactlySupported ψ hψ h1).dualMap T`.
+Let $`K` be a nonarchimedean local field with normalized absolute value $`|\cdot|`, $`\psi` a
+nontrivial continuous additive character of $`K` and
+$`\mathcal{F} f (y) = \int \psi(-(x y)) f(x) \, dx` the Fourier transform of
+$`S(K) = C_c^{\infty}(K, \mathbb{C})` for the self-dual measure of $`\psi`
+({name}`AddChar.fourierCompactlySupported`). The *Fourier transform of a distribution* $`T` is
+$`\hat{T} = T \circ \mathcal{F}`, that is $`\hat{T} f = T(\mathcal{F} f)`; it is the dual map
+({name}`LinearEquiv.dualMap`) of {name}`AddChar.fourierCompactlySupported` applied to $`T`.
 
-Dilating a test function by `a ∈ Kˣ` dilates its transform by `a⁻¹` and multiplies it by `|a|`:
-`𝓕 (f (a⁻¹ ·)) = |a| (𝓕 f) (a ·)` (`AddChar.fourierCompactlySupported_compactlySupportedRep`).
-Consequently, for a quasi-character `ω` and `ω₁ = |·|`, the transform of an `ω`-eigendistribution
-is an `ω⁻¹ ω₁`-eigendistribution, and conversely
-(`TauCeti.TateZeta.dualMap_fourierCompactlySupported_mem_eigendistributions_iff`): the Fourier
-transform is a linear isomorphism `S′(ω) ≃ S′(ω⁻¹ ω₁)`
-(`TauCeti.TateZeta.fourierEigendistributions`). As `ω ↦ ω⁻¹ ω₁` is an involution, applying it
-twice returns to `S′(ω)`, where Fourier inversion `𝓕 (𝓕 f) = f (-·)`
-(`AddChar.fourierCompactlySupported_fourierCompactlySupported`) makes the double transform the
-scalar `ω(-1)`.
+Dilating a test function by $`a \in K^x` dilates its transform by $`a^{-1}` and multiplies it by
+$`|a|`: $`\mathcal{F} (f (a^{-1} \cdot)) = |a| (\mathcal{F} f) (a \cdot)`
+({name}`AddChar.fourierCompactlySupported_compactlySupportedRep`). Consequently, for a
+quasi-character $`\omega` and $`\omega_1 = |\cdot|`, the transform of an $`\omega`-eigendistribution
+is an $`\omega^{-1} \omega_1`-eigendistribution, and conversely
+({forward}`TauCeti.TateZeta.dualMap_fourierCompactlySupported_mem_eigendistributions_iff`): the
+Fourier transform is a linear isomorphism $`S'(\omega) \simeq S'(\omega^{-1} \omega_1)`
+({forward}`TauCeti.TateZeta.fourierEigendistributions`). As $`\omega \mapsto \omega^{-1} \omega_1`
+is an involution, applying it twice returns to $`S'(\omega)`, where Fourier inversion
+$`\mathcal{F}(\mathcal{F} f) = f(-\cdot)`
+({name}`AddChar.fourierCompactlySupported_fourierCompactlySupported`) makes the double transform the
+scalar $`\omega(-1)`.
 
-In particular the transform of Kudla's normalized zeta distribution `z₀(1 - s, ω⁻¹)` lies in
-`S′(ω ω_s)`, the space containing `z₀(s, ω)`
-(`dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions` below).
-Where `S′(ω ω_s)` is a line (local uniqueness), this makes `z₀(1 - s, ω⁻¹) ∘ 𝓕` a multiple
-`ε(s, ω, ψ) z₀(s, ω)` of `z₀(s, ω)`, which is Kudla's definition of the local epsilon factor. The
-transform of `δ₀` is the self-dual Haar measure `μ_ψ`, an `ω₁`-eigendistribution, and Fourier
-inversion at `0` gives `∫ 𝓕 f dμ_ψ = f(0)`.
+In particular the transform of Kudla's normalized zeta distribution $`z_0(1 - s, \omega^{-1})` lies
+in $`S'(\omega \omega_s)`, the space containing $`z_0(s, \omega)`
+({forward (full := TauCeti.TateZeta.dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions)}`dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions`
+below). Where $`S'(\omega \omega_s)` is a line (local uniqueness), this makes
+$`z_0(1 - s, \omega^{-1}) \circ \mathcal{F}` a multiple
+$`\varepsilon(s, \omega, \psi) z_0(s, \omega)` of $`z_0(s, \omega)`, which is Kudla's definition of
+the local epsilon factor. The transform of $`\delta_0` is the self-dual Haar measure $`\mu_{\psi}`,
+an $`\omega_1`-eigendistribution, and Fourier inversion at $`0` gives
+$`\int \mathcal{F} f \, d\mu_{\psi} = f(0)`.
 
 ## Main results
 
-* `TauCeti.TateZeta.dualMap_fourierCompactlySupported_mem_eigendistributions_iff`:
-  `T̂ ∈ S′(ω⁻¹ ω₁) ↔ T ∈ S′(ω)`.
-* `TauCeti.TateZeta.fourierEigendistributions`: the isomorphism `S′(ω) ≃ S′(ω⁻¹ ω₁)`.
-* `TauCeti.TateZeta.dualMap_fourierCompactlySupported_dualMap_of_mem_eigendistributions`:
-  `T̂̂ = ω(-1) T` for `T ∈ S′(ω)`.
-* `dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions`, in
-  `TauCeti.TateZeta`: `z₀(1 - s, ω⁻¹) ∘ 𝓕 ∈ S′(ω ω_s)`.
-* `TauCeti.TateZeta.dualMap_fourierCompactlySupported_evalₗ_zero_apply`,
-  `TauCeti.TateZeta.dualMap_fourierCompactlySupported_evalₗ_zero_mem_eigendistributions`: `δ̂₀`
-  is the self-dual Haar measure, an `ω₁`-eigendistribution; and, by Fourier inversion at `0`,
-  `∫ 𝓕 f dμ_ψ = f(0)` (`AddChar.integral_fourierCompactlySupported`).
+* {forward}`TauCeti.TateZeta.dualMap_fourierCompactlySupported_mem_eigendistributions_iff`:
+  $`\hat{T} \in S'(\omega^{-1} \omega_1) \leftrightarrow T \in S'(\omega)`.
+* {forward}`TauCeti.TateZeta.fourierEigendistributions`: the isomorphism
+  $`S'(\omega) \simeq S'(\omega^{-1} \omega_1)`.
+* {forward}`TauCeti.TateZeta.dualMap_fourierCompactlySupported_dualMap_of_mem_eigendistributions`:
+  $`\hat{\hat{T}} = \omega(-1) T` for $`T \in S'(\omega)`.
+* {forward (full := TauCeti.TateZeta.dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions)}`dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions`,
+  in the namespace TauCeti.TateZeta:
+  $`z_0(1 - s, \omega^{-1}) \circ \mathcal{F} \in S'(\omega \omega_s)`.
+* {forward}`TauCeti.TateZeta.dualMap_fourierCompactlySupported_evalₗ_zero_apply`,
+  {forward}`TauCeti.TateZeta.dualMap_fourierCompactlySupported_evalₗ_zero_mem_eigendistributions`:
+  $`\hat{\delta}_0` is the self-dual Haar measure, an $`\omega_1`-eigendistribution; and, by Fourier
+  inversion at $`0`, $`\int \mathcal{F} f \, d\mu_{\psi} = f(0)`
+  ({name}`AddChar.integral_fourierCompactlySupported`).
 
 ## References
 
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, the Fourier transform of eigendistributions leading to (3.23).
 -/
 
@@ -72,7 +84,8 @@ open AddChar
 
 variable (hψ : Continuous ψ) (h1 : ψ ≠ 1)
 
-/-- The transform of `T` on a translate: `T̂ (h (a⁻¹ ·)) = |a| T ((𝓕 h) (a ·))`. -/
+/-- The transform of {lean}`T` on a translate:
+$`\hat{T} (h (a^{-1} \cdot)) = |a| T ((\mathcal{F} h) (a \cdot))`. -/
 private theorem dualMap_fourierCompactlySupported_compactlySupportedRep
     (T : Module.Dual ℂ (compactlySupported ℂ K ℂ)) (a : Kˣ) (h : compactlySupported ℂ K ℂ) :
     (fourierCompactlySupported ψ hψ h1).dualMap T (compactlySupportedRep ℂ Kˣ K ℂ a h) =
@@ -81,9 +94,10 @@ private theorem dualMap_fourierCompactlySupported_compactlySupportedRep
   rw [LinearEquiv.dualMap_apply, fourierCompactlySupported_compactlySupportedRep, map_smul,
     smul_eq_mul, coe_normalizedAbsCpowCharacter_one_apply]
 
-/-- **The Fourier transform of an eigendistribution.** For a quasi-character `ω` and `ω₁ = |·|`,
-the Fourier transform `T̂ = T ∘ 𝓕` of a distribution `T` on `S(K)` is an
-`ω⁻¹ ω₁`-eigendistribution exactly when `T` is an `ω`-eigendistribution. -/
+/-- *The Fourier transform of an eigendistribution.* For a quasi-character {lean}`ω` and
+$`\omega_1 = |\cdot|`, the Fourier transform $`\hat{T} = T \circ \mathcal{F}` of a distribution
+{lean}`T` on $`S(K)` is an $`\omega^{-1} \omega_1`-eigendistribution exactly when {lean}`T` is an
+{lean}`ω`-eigendistribution. -/
 theorem dualMap_fourierCompactlySupported_mem_eigendistributions_iff {ω : Kˣ →* ℂˣ}
     {T : Module.Dual ℂ (compactlySupported ℂ K ℂ)} :
     (fourierCompactlySupported ψ hψ h1).dualMap T ∈
@@ -103,8 +117,8 @@ theorem dualMap_fourierCompactlySupported_mem_eigendistributions_iff {ω : Kˣ �
   · rw [hT, map_inv, Units.val_inv_eq_inv_val]
     ring
 
-/-- **The Fourier transform `S′(ω) ≃ S′(ω⁻¹ ω₁)`**, `T ↦ T ∘ 𝓕`, for a quasi-character `ω` and
-`ω₁ = |·|`. -/
+/-- *The Fourier transform $`S'(\omega) \simeq S'(\omega^{-1} \omega_1)`*,
+$`T \mapsto T \circ \mathcal{F}`, for a quasi-character {lean}`ω` and $`\omega_1 = |\cdot|`. -/
 def fourierEigendistributions (ω : Kˣ →* ℂˣ) :
     eigendistributions ω ≃ₗ[ℂ]
       eigendistributions (ω⁻¹ * (normalizedAbsCpowCharacter K 1 : Kˣ →* ℂˣ)) :=
@@ -117,14 +131,15 @@ def fourierEigendistributions (ω : Kˣ →* ℂˣ) :
     · exact (dualMap_fourierCompactlySupported_mem_eigendistributions_iff hψ h1).1
         (by rwa [LinearEquiv.apply_symm_apply])
 
-/-- `TauCeti.TateZeta.fourierEigendistributions` sends `T` to `T ∘ 𝓕`. -/
+/-- {name}`TauCeti.TateZeta.fourierEigendistributions` sends {lean}`T` to $`T \circ \mathcal{F}`. -/
 @[simp]
 theorem coe_fourierEigendistributions_apply (ω : Kˣ →* ℂˣ) (T : eigendistributions ω) :
     (fourierEigendistributions hψ h1 ω T : Module.Dual ℂ (compactlySupported ℂ K ℂ)) =
       (fourierCompactlySupported ψ hψ h1).dualMap T :=
   (rfl)
 
-/-- The inverse of `TauCeti.TateZeta.fourierEigendistributions` sends `T` to `T ∘ 𝓕⁻¹`. -/
+/-- The inverse of {name}`TauCeti.TateZeta.fourierEigendistributions` sends {lean}`T` to
+$`T \circ \mathcal{F}^{-1}`. -/
 @[simp]
 theorem coe_fourierEigendistributions_symm_apply (ω : Kˣ →* ℂˣ)
     (T : eigendistributions (ω⁻¹ * (normalizedAbsCpowCharacter K 1 : Kˣ →* ℂˣ))) :
@@ -132,8 +147,8 @@ theorem coe_fourierEigendistributions_symm_apply (ω : Kˣ →* ℂˣ)
       (fourierCompactlySupported ψ hψ h1).dualMap.symm T :=
   (rfl)
 
-/-- **The double transform of an eigendistribution.** For `T ∈ S′(ω)`, Fourier inversion
-`𝓕 (𝓕 f) = f (-·)` gives `T̂̂ = ω(-1) T`. -/
+/-- *The double transform of an eigendistribution.* For $`T \in S'(\omega)`, Fourier inversion
+$`\mathcal{F}(\mathcal{F} f) = f(-\cdot)` gives $`\hat{\hat{T}} = \omega(-1) T`. -/
 theorem dualMap_fourierCompactlySupported_dualMap_of_mem_eigendistributions {ω : Kˣ →* ℂˣ}
     {T : Module.Dual ℂ (compactlySupported ℂ K ℂ)} (hT : T ∈ eigendistributions ω) :
     (fourierCompactlySupported ψ hψ h1).dualMap ((fourierCompactlySupported ψ hψ h1).dualMap T) =
@@ -143,8 +158,9 @@ theorem dualMap_fourierCompactlySupported_dualMap_of_mem_eigendistributions {ω 
     fourierCompactlySupported_fourierCompactlySupported, mem_eigendistributions_iff.1 hT,
     LinearMap.smul_apply, smul_eq_mul]
 
-/-- **The transform of `z₀(1 - s, ω⁻¹)`.** The Fourier transform of Kudla's normalized zeta
-distribution `z₀(1 - s, ω⁻¹)` is an `ω ω_s`-eigendistribution, as is `z₀(s, ω)`. -/
+/-- *The transform of $`z_0(1 - s, \omega^{-1})`.* The Fourier transform of Kudla's normalized zeta
+distribution $`z_0(1 - s, \omega^{-1})` is an $`\omega \omega_s`-eigendistribution, as is
+$`z_0(s, \omega)`. -/
 theorem dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendistributions
     (ν : Measure Kˣ) [ν.IsHaarMeasure] (ω : Kˣ →ₜ* ℂˣ) (s : ℂ) :
     (fourierCompactlySupported ψ hψ h1).dualMap (normalizedZetaFunctional ν ω⁻¹ (1 - s)) ∈
@@ -162,14 +178,15 @@ theorem dualMap_fourierCompactlySupported_normalizedZetaFunctional_mem_eigendist
     _root_.inv_apply, Units.val_mul, Units.val_inv_eq_inv_val, mul_inv, inv_inv]
   rw [mul_assoc, inv_mul_cancel_left₀ (Units.ne_zero _)]
 
-/-- **The transform of `δ₀` is the self-dual Haar measure**: `δ̂₀ f = 𝓕 f (0) = ∫ f dμ_ψ`. -/
+/-- *The transform of $`\delta_0` is the self-dual Haar measure*:
+$`\hat{\delta}_0 f = \mathcal{F} f (0) = \int f \, d\mu_{\psi}`. -/
 theorem dualMap_fourierCompactlySupported_evalₗ_zero_apply (f : compactlySupported ℂ K ℂ) :
     (fourierCompactlySupported ψ hψ h1).dualMap (compactlySupported.evalₗ ℂ ℂ (0 : K)) f =
       ∫ x, (f : LocallyConstant K ℂ) x ∂ψ.selfDualMeasure := by
   simp [Fourier.fourierIntegral_def]
 
-/-- **The transform of `δ₀` is an `ω₁`-eigendistribution**, `ω₁ = |·|`: the self-dual Haar
-measure scales by `|a|` under `x ↦ a x`. -/
+/-- *The transform of $`\delta_0` is an $`\omega_1`-eigendistribution*, $`\omega_1 = |\cdot|`: the
+self-dual Haar measure scales by $`|a|` under $`x \mapsto a x`. -/
 theorem dualMap_fourierCompactlySupported_evalₗ_zero_mem_eigendistributions :
     (fourierCompactlySupported ψ hψ h1).dualMap (compactlySupported.evalₗ ℂ ℂ (0 : K)) ∈
       eigendistributions (normalizedAbsCpowCharacter K 1 : Kˣ →* ℂˣ) := by

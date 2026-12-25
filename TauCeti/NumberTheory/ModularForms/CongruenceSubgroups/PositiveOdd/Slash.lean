@@ -8,43 +8,50 @@ module
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import TauCeti.NumberTheory.ModularForms.Basic
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.PositiveOdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slash laws on congruence subgroups from matrices with positive odd entries
 
-Transformation formulas proved by evaluating quadratic Gauss sums, such as those of theta series
-of lattices, apply at first only to a matrix `A = [a, b; c, d]` with `c > 0` and `a` positive and
-odd: the Gauss sums are evaluated by the Jacobi symbol `(· / a)`, which needs `a` odd and
-positive. This file extends such a law from those matrices to the whole congruence subgroup, by
-the normalizations of `TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.PositiveOdd`.
+Transformation formulas proved by evaluating quadratic Gauss sums, such as those of theta series of
+lattices, apply at first only to a matrix $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` with
+$`c > 0` and $`a` positive and odd: the Gauss sums are evaluated by the Jacobi symbol
+$`(\cdot / a)`, which needs $`a` odd and positive. This file extends such a law from those matrices
+to the whole congruence subgroup, by the normalizations of
+{module}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.PositiveOdd`.
 
-* On `Γ₀(N)`, a nebentypus law `f ∣[k] A = χ(d) • f`, for a Dirichlet character `χ` modulo `N`
-  with `χ(-1) = (-1)^k` and a function `f` invariant under `T`, holds for every `A ∈ Γ₀(N)` once
-  it holds for those with `c > 0` and `a` positive and odd
-  (`TauCeti.ModularForm.slash_eq_smul_of_mem_Gamma0_of_pos_odd`). Negating `A` multiplies both
-  sides by `(-1)^k = χ(-1)` (`TauCeti.ModularForm.SL_slash_neg`), a left translation `T^j`
-  changes neither side, and the matrices with `c = 0` are the signed translations `±T^b`.
-* On `Γ(N)`, invariance `f ∣[k] A = f`, for `f` invariant under `T^N`, holds for every
-  `A ∈ Γ(N)` once it holds for those with `c > 0` and `a` positive and odd, provided `-I` acts
-  trivially on `f` whenever it lies in `Γ(N)`, that is whenever `N ∣ 2`
-  (`TauCeti.ModularForm.slash_eq_self_of_mem_Gamma_of_pos_odd`). Here `-A` is generally not in
-  `Γ(N)`, so inversion takes the place of negation, and the translations are by multiples of `N`.
+* On $`\Gamma_0(N)`, a nebentypus law $`f \mid[k] A = \chi(d) \cdot f`, for a Dirichlet character
+  $`\chi` modulo $`N` with $`\chi(-1) = (-1)^k` and a function $`f` invariant under $`T`, holds for
+  every $`A \in \Gamma_0(N)` once it holds for those with $`c > 0` and $`a` positive and odd
+  ({forward}`TauCeti.ModularForm.slash_eq_smul_of_mem_Gamma0_of_pos_odd`). Negating $`A` multiplies
+  both sides by $`(-1)^k = \chi(-1)` ({name}`TauCeti.ModularForm.SL_slash_neg`), a left translation
+  $`T^j` changes neither side, and the matrices with $`c = 0` are the signed translations
+  $`\pm T^b`.
+* On $`\Gamma(N)`, invariance $`f \mid[k] A = f`, for $`f` invariant under $`T^N`, holds for every
+  $`A \in \Gamma(N)` once it holds for those with $`c > 0` and $`a` positive and odd, provided $`-I`
+  acts trivially on $`f` whenever it lies in $`\Gamma(N)`, that is whenever $`N \mid 2`
+  ({forward}`TauCeti.ModularForm.slash_eq_self_of_mem_Gamma_of_pos_odd`). Here $`-A` is generally
+  not in $`\Gamma(N)`, so inversion takes the place of negation, and the translations are by
+  multiples of $`N`.
 
-Both parity hypotheses follow from the conclusions (the first for nonzero `f`): `-I` lies in
-`Γ₀(N)`, and in `Γ(N)` when `N ∣ 2`, acts on weight `k` by `(-1)^k`, and has lower-right entry
-`-1`. Since its lower-left entry is `0`, the normalized matrices never supply them.
+Both parity hypotheses follow from the conclusions (the first for nonzero $`f`): $`-I` lies in
+$`\Gamma_0(N)`, and in $`\Gamma(N)` when $`N \mid 2`, acts on weight $`k` by $`(-1)^k`, and has
+lower-right entry $`-1`. Since its lower-left entry is $`0`, the normalized matrices never supply
+them.
 
 ## Main statements
 
-* `TauCeti.ModularForm.slash_eq_smul_of_mem_Gamma0_of_pos_odd`: the nebentypus law on `Γ₀(N)`
-  from the matrices with positive lower-left and positive odd upper-left entries.
-* `TauCeti.ModularForm.slash_eq_self_of_mem_Gamma_of_pos_odd`: invariance under `Γ(N)` from
-  the same matrices of `Γ(N)`.
+* {forward}`TauCeti.ModularForm.slash_eq_smul_of_mem_Gamma0_of_pos_odd`: the nebentypus law on
+  $`\Gamma_0(N)` from the matrices with positive lower-left and positive odd upper-left entries.
+* {forward}`TauCeti.ModularForm.slash_eq_self_of_mem_Gamma_of_pos_odd`: invariance under
+  $`\Gamma(N)` from the same matrices of $`\Gamma(N)`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Chapter IX.
-* W. Ebeling, *Lattices and Codes*, third edition, Chapter 3.
+* B. Schoeneberg, _Elliptic Modular Functions_, Chapter IX.
+* W. Ebeling, _Lattices and Codes_, third edition, Chapter 3.
 -/
 
 public section
@@ -56,11 +63,11 @@ namespace TauCeti.ModularForm
 
 variable {k : ℤ} {f : ℍ → ℂ}
 
-/-- **The nebentypus law on `Γ₀(N)` from matrices with positive odd upper-left entry.** Let `χ`
-be a Dirichlet character modulo `N` with `χ(-1) = (-1)^k`, and let `f` be invariant under `T` in
-weight `k`. If `f ∣[k] B = χ(d_B) • f` for every `B ∈ Γ₀(N)` whose lower-left entry is positive
-and whose upper-left entry is positive and odd, then `f ∣[k] A = χ(d_A) • f` for every
-`A ∈ Γ₀(N)`. -/
+/-- *The nebentypus law on $`\Gamma_0(N)` from matrices with positive odd upper-left entry.* Let
+{lean}`χ` be a Dirichlet character modulo {lean}`N` with $`\chi(-1) = (-1)^k`, and let {lean}`f` be
+invariant under {name}`T` in weight {lean}`k`. If $`f \mid[k] B = \chi(d_B) \cdot f` for every
+$`B \in \Gamma_0(N)` whose lower-left entry is positive and whose upper-left entry is positive and
+odd, then $`f \mid[k] A = \chi(d_A) \cdot f` for every $`A \in \Gamma_0(N)`. -/
 theorem slash_eq_smul_of_mem_Gamma0_of_pos_odd {N : ℕ} {χ : DirichletCharacter ℂ N}
     (hχ : χ (-1) = (-1 : ℂ) ^ k) (hT : f ∣[k] T = f)
     (h : ∀ B ∈ Gamma0 N, 0 < B 1 0 → 0 < B 0 0 → Odd (B 0 0) → f ∣[k] B = χ (B 1 1) • f)
@@ -90,10 +97,11 @@ theorem slash_eq_smul_of_mem_Gamma0_of_pos_odd {N : ℕ} {χ : DirichletCharacte
       rw [hBA, SlashAction.slash_mul, hTj, congrFun (T_pow_mul_apply_one _ (-A)) 1] at hlaw
       exact hneg A hlaw
 
-/-- **Invariance under `Γ(N)` from matrices with positive odd upper-left entry.** Let `f` be
-invariant under `T^N` in weight `k`, and under `-I` when `N ∣ 2`, the levels at which `-I`
-lies in `Γ(N)`. If `f ∣[k] B = f` for every `B ∈ Γ(N)` whose lower-left entry is positive and
-whose upper-left entry is positive and odd, then `f ∣[k] A = f` for every `A ∈ Γ(N)`. -/
+/-- *Invariance under $`\Gamma(N)` from matrices with positive odd upper-left entry.* Let {lean}`f`
+be invariant under $`T^N` in weight {lean}`k`, and under $`-I` when $`N \mid 2`, the levels at which
+$`-I` lies in $`\Gamma(N)`. If $`f \mid[k] B = f` for every $`B \in \Gamma(N)` whose lower-left
+entry is positive and whose upper-left entry is positive and odd, then $`f \mid[k] A = f` for every
+$`A \in \Gamma(N)`. -/
 theorem slash_eq_self_of_mem_Gamma_of_pos_odd {N : ℕ} (hT : f ∣[k] (T ^ (N : ℤ)) = f)
     (hI : N ∣ 2 → f ∣[k] (-1 : SL(2, ℤ)) = f)
     (h : ∀ B ∈ Gamma N, 0 < B 1 0 → 0 < B 0 0 → Odd (B 0 0) → f ∣[k] B = f)

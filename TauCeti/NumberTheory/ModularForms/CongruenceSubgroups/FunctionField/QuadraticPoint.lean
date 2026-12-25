@@ -9,57 +9,64 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Quadr
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.GeneralLinear
 public import TauCeti.NumberTheory.QuadraticOrder.LevelMatrix.Quotient
 import TauCeti.NumberTheory.BinaryQuadraticForm.Root
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unit multiplication matrices and values of level-`N` functions at quadratic points
+# Unit multiplication matrices and values of level-$`N` functions at quadratic points
 
-Let `τ ∈ ℍ` satisfy `τ² + B τ + C = 0` with `B, C ∈ ℤ`, so that `ℤ τ + ℤ` is the image of
-`QuadraticAlgebra ℤ (-C) (-B)`, and multiplication by `t + s τ` has the row-coordinate matrix
-`!![t - B s, -C s; s, t]` in the basis `(τ, 1)`. The canonical CM point `τ_D` of an imaginary
-quadratic discriminant `D` is such a point (`TauCeti.BinaryQuadraticForm.cmPoint_quadratic`).
+Let $`\tau \in \mathbb{H}` satisfy $`\tau^2 + B \tau + C = 0` with $`B, C \in \mathbb{Z}`, so that
+$`\mathbb{Z} \tau + \mathbb{Z}` is the image of {forward_lean}`QuadraticAlgebra ℤ (-C) (-B)`, and
+multiplication by $`t + s \tau` has the row-coordinate matrix
+$`\begin{pmatrix} t - B s & -C s \\ s & t \end{pmatrix}` in the basis $`(\tau, 1)`. The canonical CM
+point $`\tau_D` of an imaginary quadratic discriminant $`D` is such a point
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication")}`TauCeti.BinaryQuadraticForm.cmPoint_quadratic`).
 
-The level-`N` multiplication-matrix group `periodMatrixGroup (-C) (-B)` over `ℤ/Nℤ` acts on the
-field `F_N` of level-`N` modular functions with Fourier coefficients in `ℚ(ζ_N)` through the right
-action `TauCeti.modularFunctionFieldGLAction`, `F ↦ F^M`. Shimura reciprocity (not proved here)
-compares the values `F^M(τ)` with Galois conjugates of `F(τ)`, and on the Galois side the matrix
-group appears modulo the reductions of the actual units of `ℤ[τ]`
-(`QuadraticAlgebra.unitPeriodMatrixSubgroup`). This file proves the matching statement for function
-values: the reduction of a unit fixes the value at `τ` of every `F ∈ F_N`, because the
-multiplication matrix of a unit lies in `SL(2, ℤ)` and fixes `τ`
-(`UpperHalfPlane.smul_eq_self_iff_exists_coe_eq_periodMulMatrix`). So the value `F^M(τ)` depends
-only on the class of `M` modulo the unit image.
+The level-$`N` multiplication-matrix group $`\operatorname{periodMatrixGroup}(-C, -B)` over
+$`\mathbb{Z}/N\mathbb{Z}` acts on the field $`F_N` of level-$`N` modular functions with Fourier
+coefficients in $`\mathbb{Q}(\zeta_N)` through the right action
+{name}`TauCeti.modularFunctionFieldGLAction`, $`F \mapsto F^M`. Shimura reciprocity (not proved
+here) compares the values $`F^M(\tau)` with Galois conjugates of $`F(\tau)`, and on the Galois side
+the matrix group appears modulo the reductions of the actual units of $`\mathbb{Z}[\tau]`
+({name}`QuadraticAlgebra.unitPeriodMatrixSubgroup`). This file proves the matching statement for
+function values: the reduction of a unit fixes the value at $`\tau` of every $`F \in F_N`, because
+the multiplication matrix of a unit lies in $`\operatorname{SL}(2, \mathbb{Z})` and fixes $`\tau`
+({name}`UpperHalfPlane.smul_eq_self_iff_exists_coe_eq_periodMulMatrix`). So the value $`F^M(\tau)`
+depends only on the class of $`M` modulo the unit image.
 
-For `N ≠ 1`, the units of `ℤ[τ]` act on `F_N` through more than the kernel `{±1}` of the action
-exactly when the discriminant `B² - 4C` of `τ` is `-3` or `-4`. At these discriminants the action
-on values at `τ` has a kernel that does not come from the kernel of the action on `F_N`, and it
-cannot be modelled by quotienting by `{±1}`.
+For $`N \ne 1`, the units of $`\mathbb{Z}[\tau]` act on $`F_N` through more than the kernel
+$`\{\pm 1\}` of the action exactly when the discriminant $`B^2 - 4C` of $`\tau` is $`-3` or $`-4`.
+At these discriminants the action on values at $`\tau` has a kernel that does not come from the
+kernel of the action on $`F_N`, and it cannot be modelled by quotienting by $`\{\pm 1\}`.
 
-On the Fricke functions `f_a` that generate `F_N` over `ℚ(ζ_N)(j)`, the values `F^M(τ)` are
-explicit. If `M` is the reduction of the multiplication matrix of `t + s ω`, then `a M` is the row
-of coordinates of `(t + s τ)(a₀ τ + a₁)` in the basis `(τ, 1)`, so `f_a^M(τ) = f_{a M}(τ)` is the
-Fricke formula at the division point `(t + s τ)(a₀ τ + a₁) / N`. The matrix acts on these values
-by multiplying `N`-division points of `ℤ τ + ℤ` by `t + s τ`. Where `j(τ) ≠ 0, 1728` the Fricke
-values separate the nonzero residues up to sign, so only `± 1` fix all of them
-(`TauCeti.forall_unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_eq_iff`).
+On the Fricke functions $`f_a` that generate $`F_N` over $`\mathbb{Q}(\zeta_N)(j)`, the values
+$`F^M(\tau)` are explicit. If $`M` is the reduction of the multiplication matrix of $`t + s \omega`,
+then $`a M` is the row of coordinates of $`(t + s \tau)(a_0 \tau + a_1)` in the basis $`(\tau, 1)`,
+so $`f_a^M(\tau) = f_{a M}(\tau)` is the Fricke formula at the division point
+$`(t + s \tau)(a_0 \tau + a_1) / N`. The matrix acts on these values by multiplying $`N`-division
+points of $`\mathbb{Z} \tau + \mathbb{Z}` by $`t + s \tau`. Where $`j(\tau) \ne 0, 1728` the Fricke
+values separate the nonzero residues up to sign, so only $`\pm 1` fix all of them
+({name}`TauCeti.forall_unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_eq_iff`).
 
 ## Main results
 
-* `TauCeti.modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup`: the
-  reduction of a unit of `ℤ[τ]` fixes the value at `τ` of every `F ∈ F_N`.
-* `TauCeti.modularFunctionFieldGLAction_apply_ofQuotient_eq_of_mk_eq`: `F^M(τ)` depends only on the
-  class of `M` modulo the unit image.
-* `TauCeti.exists_mem_unitPeriodMatrixSubgroup_modularFunctionFieldGLAction_ne_one_iff`: for
-  `N ≠ 1` and negative discriminant, some unit acts nontrivially on `F_N` if and only if the
-  discriminant is at least `-4`.
-* `TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_of_quadratic`:
-  the multiplication matrix of `t + s ω` multiplies the division point of a Fricke value at `τ`
-  by `t + s τ`.
+* {forward}`TauCeti.modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup`:
+  the reduction of a unit of $`\mathbb{Z}[\tau]` fixes the value at $`\tau` of every $`F \in F_N`.
+* {forward}`TauCeti.modularFunctionFieldGLAction_apply_ofQuotient_eq_of_mk_eq`: $`F^M(\tau)` depends
+  only on the class of $`M` modulo the unit image.
+* {forward}`TauCeti.exists_mem_unitPeriodMatrixSubgroup_modularFunctionFieldGLAction_ne_one_iff`:
+  for $`N \ne 1` and negative discriminant, some unit acts nontrivially on $`F_N` if and only if the
+  discriminant is at least $`-4`.
+* {forward}`TauCeti.unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_of_quadratic`:
+  the multiplication matrix of $`t + s \omega` multiplies the division point of a Fricke value at
+  $`\tau` by $`t + s \tau`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2 (the group
-  `W_(N, τ_K)` and Proposition 2.5).
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2 (the group
+  $`W_{N, \tau_K}` and Proposition 2.5).
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §6.
 -/
 
@@ -73,9 +80,10 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- **Units fix the values at a quadratic point.** Let `τ ∈ ℍ` satisfy `τ² + B τ + C = 0`. If a
-level-`N` multiplication matrix `M` is the reduction of a unit of `QuadraticAlgebra ℤ (-C) (-B)`,
-then `F^M` and `F` take the same value at `τ` for every `F ∈ F_N`. -/
+/-- *Units fix the values at a quadratic point.* Let $`\tau \in \mathbb{H}` satisfy
+$`\tau^2 + B \tau + C = 0`. If a level-{lean}`N` multiplication matrix {lean}`M` is the reduction of
+a unit of {lean}`QuadraticAlgebra ℤ (-C) (-B)`, then $`F^M` and {lean}`F` take the same value at
+{lean}`τ` for every $`F \in F_N`. -/
 theorem modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup
     {τ : ℍ} {B C : ℤ} (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     {M : periodMatrixGroup ((-C : ℤ) : ZMod N) ((-B : ℤ) : ZMod N)}
@@ -105,10 +113,11 @@ theorem modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSub
   rw [hM, modularFunctionFieldGLAction_toGL, coe_unop_modularFunctionFieldActionZMod_apply,
     modularFunctionActionZMod_map, modularFunctionAction_apply_ofQuotient, hγτ]
 
-/-- **Values at a quadratic point see only the class modulo units.** Let `τ ∈ ℍ` satisfy
-`τ² + B τ + C = 0`. If two level-`N` multiplication matrices `M` and `M'` have the same class
-modulo the reductions of the units of `QuadraticAlgebra ℤ (-C) (-B)`, then `F^M` and `F^M'` take
-the same value at `τ` for every `F ∈ F_N`. -/
+/-- *Values at a quadratic point see only the class modulo units.* Let $`\tau \in \mathbb{H}`
+satisfy $`\tau^2 + B \tau + C = 0`. If two level-{lean}`N` multiplication matrices {lean}`M` and
+{lean}`M'` have the same class modulo the reductions of the units of
+{lean}`QuadraticAlgebra ℤ (-C) (-B)`, then $`F^M` and $`F^{M'}` take the same value at {lean}`τ` for
+every $`F \in F_N`. -/
 theorem modularFunctionFieldGLAction_apply_ofQuotient_eq_of_mk_eq
     {τ : ℍ} {B C : ℤ} (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     {M M' : periodMatrixGroup ((-C : ℤ) : ZMod N) ((-B : ℤ) : ZMod N)}
@@ -126,10 +135,10 @@ theorem modularFunctionFieldGLAction_apply_ofQuotient_eq_of_mk_eq
     modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup hτ
       (QuotientGroup.eq.mp h)]
 
-/-- **The units act on `F_N` through more than `{±1}` exactly at discriminants `-3` and `-4`.**
-For `discr a b < 0` and `N ≠ 1`, the reduction of some unit of `QuadraticAlgebra ℤ a b` acts
-nontrivially on `F_N` if and only if `-4 ≤ discr a b`. Below `-4` the unit image is `{±1}`, the
-kernel of the action on `F_N`. -/
+/-- *The units act on $`F_N` through more than $`\{\pm 1\}` exactly at discriminants $`-3` and
+$`-4`.* For {lean}`discr a b < 0` and $`N \ne 1`, the reduction of some unit of
+{lean}`QuadraticAlgebra ℤ a b` acts nontrivially on $`F_N` if and only if {lean}`-4 ≤ discr a b`.
+Below $`-4` the unit image is $`\{\pm 1\}`, the kernel of the action on $`F_N`. -/
 theorem exists_mem_unitPeriodMatrixSubgroup_modularFunctionFieldGLAction_ne_one_iff {a b : ℤ}
     (hd : discr a b < 0) (hN : N ≠ 1) :
     (∃ M ∈ unitPeriodMatrixSubgroup a b N, modularFunctionFieldGLAction N M ≠ 1) ↔
@@ -157,12 +166,15 @@ section Fricke
 open PeriodPair
 open scoped Matrix Real
 
-/-- **Multiplication matrices on Fricke values at a quadratic point.** Let `τ ∈ ℍ` satisfy
-`τ² + B τ + C = 0`, and let `M ∈ GL(2, ℤ/Nℤ)` be the reduction modulo `N` of the multiplication
-matrix of `z ∈ QuadraticAlgebra ℤ (-C) (-B)`, that is of multiplication by `s = z.re + z.im τ` on
-`ℤ τ + ℤ` in the basis `(τ, 1)`. Then `f_a^M` takes at `τ` the value of the Fricke formula at the
-division point `s (a₀ τ + a₁) / N`: on the Fricke values at `τ`, the matrix `M` multiplies the
-`N`-division point by `s`. This is the value side of Shimura reciprocity on the Fricke functions. -/
+/-- *Multiplication matrices on Fricke values at a quadratic point.* Let $`\tau \in \mathbb{H}`
+satisfy $`\tau^2 + B \tau + C = 0`, and let $`M \in \operatorname{GL}(2, \mathbb{Z}/N\mathbb{Z})` be
+the reduction modulo {lean}`N` of the multiplication matrix of
+{lean}`z ∈ (Set.univ : Set (QuadraticAlgebra ℤ (-C) (-B)))`, that is of multiplication by
+$`s = z_{\mathrm{re}} + z_{\mathrm{im}} \tau` on $`\mathbb{Z} \tau + \mathbb{Z}` in the basis
+$`(\tau, 1)`. Then $`f_a^M` takes at {lean}`τ` the value of the Fricke formula at the division point
+$`s (a_0 \tau + a_1) / N`: on the Fricke values at {lean}`τ`, the matrix {lean}`M` multiplies the
+{lean}`N`-division point by $`s`. This is the value side of Shimura reciprocity on the Fricke
+functions. -/
 theorem unop_modularFunctionFieldGLAction_frickeModularFunction_apply_ofQuotient_of_quadratic
     {τ : ℍ} {B C : ℤ} (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) (z : QuadraticAlgebra ℤ (-C) (-B))
     {M : GL (Fin 2) (ZMod N)}

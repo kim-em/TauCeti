@@ -11,26 +11,33 @@ public import TauCeti.NumberTheory.LocalField.Squares
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square classes in the uniformizer norm family
 
-Let `K` be a nonarchimedean local field of characteristic different from two.
-For an irreducible `π` in the ring of integers, the unit norms from `K(√π)` have the
-form `u² (1 - π t²)`. Two parameters `s, t` give the same square class precisely when
-they are congruent modulo `(2)`, or equivalently modulo the `v_K(2)`-th power of the
-maximal ideal. This separates the parameters in the finite residue quotient used to
-count the unit norm classes, including in residue characteristic two.
-`ncard_range_uniformizerNormSquareClass` computes their number as `q ^ v_K(2)`, and
-`mem_range_uniformizerNormSquareClass_iff` and `coe_unitQuadraticNormSquareClasses_irreducible`
-identify the counted range with `TauCeti.unitQuadraticNormSquareClasses (π : K)`.
+Let $`K` be a nonarchimedean local field of characteristic different from two. For an irreducible
+$`\pi` in the ring of integers, the unit norms from $`K(\sqrt{\pi})` have the form
+$`u^2 (1 - \pi t^2)`. Two parameters $`s, t` give the same square class precisely when they are
+congruent modulo $`(2)`, or equivalently modulo the $`v_K(2)`-th power of the maximal ideal. This
+separates the parameters in the finite residue quotient used to count the unit norm classes,
+including in residue characteristic two.
+{forward (full := TauCeti.ncard_range_uniformizerNormSquareClass)}`ncard_range_uniformizerNormSquareClass`
+computes their number as $`q^v_K(2)`, and
+{forward (full := TauCeti.mem_range_uniformizerNormSquareClass_iff)}`mem_range_uniformizerNormSquareClass_iff`
+and
+{forward (full := TauCeti.coe_unitQuadraticNormSquareClasses_irreducible)}`coe_unitQuadraticNormSquareClasses_irreducible`
+identify the counted range with {name}`TauCeti.unitQuadraticNormSquareClasses` at $`\pi`,
+viewed as an element of $`K`.
 
 The proof uses the sharp local square theorem and the obstruction to a square differing
-from one to odd order below `2 v_K(2)`.
+from one to odd order below $`2 v_K(2)`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -43,7 +50,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- The values `1 - π t²` of the uniformizer norm family have valuation one. -/
+/-- The values $`1 - \pi t^2` of the uniformizer norm family have valuation one. -/
 theorem valuation_one_sub_uniformizer_mul_sq {π : 𝒪[K]} (hπ : Irreducible π)
     (t : 𝒪[K]) : valuation K (1 - (π : K) * (t : K) ^ 2) = 1 := by
   apply (valuation K).map_one_sub_of_lt
@@ -75,7 +82,7 @@ private theorem valuation_normFamily_div_sub_one {π : 𝒪[K]} (hπ : Irreducib
     valuation_one_sub_uniformizer_mul_sq hπ s, div_one]
 
 /-- A square quotient in the uniformizer norm family forces the parameters to be congruent
-modulo depth `v_K(2)`: below that depth the quotient differs from one to an odd order. -/
+modulo depth $`v_K(2)`: below that depth the quotient differs from one to an odd order. -/
 private theorem valuation_sub_le_two_of_isSquare_div (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) (s t : 𝒪[K])
     (hv2 : valuation K (2 : K) = valuation K (π : K) ^ natCastValuation K 2 h2)
@@ -114,7 +121,7 @@ private theorem valuation_sub_le_two_of_isSquare_div (h2 : (2 : K) ≠ 0)
   rw [pow_succ, mul_comm 2 k, pow_mul, sq]
   ac_rfl
 
-/-- Congruent parameters give a quotient in the square subgroup `U(K, 2 v_K(2) + 1)`. -/
+/-- Congruent parameters give a quotient in the square subgroup $`U(K, 2 v_K(2) + 1)`. -/
 private theorem isSquare_div_of_valuation_sub_le_two (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) (s t : 𝒪[K])
     (hv2 : valuation K (2 : K) = valuation K (π : K) ^ natCastValuation K 2 h2)
@@ -145,7 +152,7 @@ private theorem isSquare_div_of_valuation_sub_le_two (h2 : (2 : K) ≠ 0)
   exact Units.isSquare_coe_iff.mpr hbsq
 
 /-- Two members of the uniformizer norm family differ by a square exactly when their
-parameters differ by an element of valuation at least `v_K(2)`. -/
+parameters differ by an element of valuation at least $`v_K(2)`. -/
 theorem isSquare_div_one_sub_uniformizer_mul_sq_iff (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) (s t : 𝒪[K]) :
     IsSquare ((1 - (π : K) * (t : K) ^ 2) / (1 - (π : K) * (s : K) ^ 2)) ↔
@@ -159,7 +166,8 @@ theorem isSquare_div_one_sub_uniformizer_mul_sq_iff (h2 : (2 : K) ≠ 0)
     isSquare_div_of_valuation_sub_le_two h2 hπ s t hv2 htwo⟩
 
 /-- Equality of the square classes in the uniformizer norm family is congruence modulo
-`𝓂[K] ^ v_K(2)`. This includes odd residue characteristic, when that quotient is trivial. -/
+$`\mathcal{m}[K]^v_K(2)`. This includes odd residue characteristic, when that quotient is trivial.
+-/
 theorem isSquare_div_one_sub_uniformizer_mul_sq_iff_sub_mem (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) (s t : 𝒪[K]) :
     IsSquare ((1 - (π : K) * (t : K) ^ 2) / (1 - (π : K) * (s : K) ^ 2)) ↔
@@ -171,7 +179,7 @@ theorem isSquare_div_one_sub_uniformizer_mul_sq_iff_sub_mem (h2 : (2 : K) ≠ 0)
   simpa only [Set.mem_ofPred_eq, SetLike.mem_coe, ← valuation_natCast_eq_pow hπ 2 h2,
     Nat.cast_ofNat, AddSubgroupClass.coe_sub] using hmem.symm
 
-/-- The square class of the unit norm `1 - π t²`, for a uniformizer `π`. -/
+/-- The square class of the unit norm $`1 - \pi t^2`, for a uniformizer {lean}`π`. -/
 noncomputable def uniformizerNormSquareClass (K : Type*) [Field K] [ValuativeRel K]
     {π : 𝒪[K]} (hπ : Irreducible π) (t : 𝒪[K]) : MultiplicativeSquareClassGroup K :=
   squareClassHom (Units.mk0 (1 - (π : K) * (t : K) ^ 2)
@@ -184,7 +192,8 @@ theorem uniformizerNormSquareClass_def {π : 𝒪[K]} (hπ : Irreducible π) (t 
       (Units.mk0 (1 - (π : K) * (t : K) ^ 2)
         (one_sub_uniformizer_mul_sq_ne_zero hπ t)) := (rfl)
 
-/-- The parameter of a uniformizer norm square class is determined modulo `𝓂[K] ^ v_K(2)`. -/
+/-- The parameter of a uniformizer norm square class is determined modulo $`\mathcal{m}[K]^v_K(2)`.
+-/
 @[simp]
 theorem uniformizerNormSquareClass_eq_iff (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) (s t : 𝒪[K]) :
@@ -197,7 +206,7 @@ theorem uniformizerNormSquareClass_eq_iff (h2 : (2 : K) ≠ 0)
     isSquare_div_one_sub_uniformizer_mul_sq_iff_sub_mem h2 hπ s t
 
 /-- The range of the uniformizer norm family consists exactly of the square classes of
-unit norms. The norm condition uses the quadratic algebra with radicand `π`. -/
+unit norms. The norm condition uses the quadratic algebra with radicand {lean}`π`. -/
 theorem mem_range_uniformizerNormSquareClass_iff {π : 𝒪[K]} (hπ : Irreducible π)
     (c : MultiplicativeSquareClassGroup K) :
     c ∈ Set.range (uniformizerNormSquareClass K hπ) ↔
@@ -230,7 +239,7 @@ theorem mem_range_uniformizerNormSquareClass_iff {π : 𝒪[K]} (hπ : Irreducib
     refine ⟨t, ?_⟩
     rw [uniformizerNormSquareClass_def, hb, map_mul, hv, one_mul]
 
-/-- The uniformizer norm family meets exactly `q ^ v_K(2)` square classes, where `q` is
+/-- The uniformizer norm family meets exactly $`q^v_K(2)` square classes, where $`q` is
 the residue-field cardinality. -/
 theorem ncard_range_uniformizerNormSquareClass (h2 : (2 : K) ≠ 0)
     {π : 𝒪[K]} (hπ : Irreducible π) :
@@ -257,8 +266,9 @@ theorem ncard_range_uniformizerNormSquareClass (h2 : (2 : K) ≠ 0)
   rw [← hrange, Set.ncard_range_of_injective hinj]
   exact IsDiscreteValuationRing.natCard_quotient_maximalIdeal_pow _
 
-/-- For an irreducible `π` of `𝒪[K]`, the underlying set of `unitQuadraticNormSquareClasses (π : K)`
-is the range of `uniformizerNormSquareClass K hπ`. -/
+/-- For an irreducible {lean}`π` of $`\mathcal{O}[K]`, the underlying set of
+{lean}`unitQuadraticNormSquareClasses (π : K)` is the range of
+{lean}`uniformizerNormSquareClass K hπ`. -/
 theorem coe_unitQuadraticNormSquareClasses_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     (unitQuadraticNormSquareClasses (π : K) : Set (MultiplicativeSquareClassGroup K)) =
       Set.range (uniformizerNormSquareClass K hπ) := by

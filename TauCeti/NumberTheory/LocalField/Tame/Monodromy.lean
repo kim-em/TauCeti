@@ -8,28 +8,31 @@ module
 public import TauCeti.NumberTheory.LocalField.Tame.PadicCharacter
 public import TauCeti.RepresentationTheory.Transvection
 
+set_option doc.verso true
+
 /-!
 # Tame monodromy in dimension two
 
-Choose an additive topological identification `e : ℤ_ℓ(1) ≃ₜ+ ℤ_ℓ`, where `ℓ` differs from the
-residue characteristic of a nonarchimedean local field `K`. For `c : ℚ_ℓ`, the tame character
-defines the continuous inertia representation
+Choose an additive topological identification
+$`e : \mathbb{Z}_{\ell}(1) \simeq_{\mathrm{t}+} \mathbb{Z}_{\ell}`, where $`\mathcal{l}` differs
+from the residue characteristic of a nonarchimedean local field $`K`. For
+$`c : \mathbb{Q}_{\mathcal{l}}`, the tame character defines the continuous inertia representation
 
-`σ (x, y) = (x + y * c * e(t_ℓ(σ)), y)`.
+$`\sigma(x, y) = (x + y \cdot c \cdot e(t_{\mathcal{l}}(\sigma)), y)`.
 
-For nonzero `c`, its invariant space is exactly the first coordinate line, and hence has
+For nonzero $`c`, its invariant space is exactly the first coordinate line, and hence has
 codimension one. Wild inertia acts trivially. These are the linear-algebraic inputs to the tame
 conductor calculation for multiplicative reduction: once an inertia action is identified with
 this representation, its tame contribution is one and its wild contribution vanishes. No
 identification with the Tate module of a curve is asserted here.
 
-The choice `e` is kept explicit; it exists by
-`TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`.
+The choice $`e` is kept explicit; it exists by
+{name}`TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], IV §2.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], IV §2.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V §6.
 -/
 
 public section
@@ -67,8 +70,8 @@ private theorem tameMonodromyCharacter_ne_one (hc : c ≠ 0) :
     tameMonodromyCharacter K hℓ e c ≠ 1 :=
   fun h ↦ hc ((tameMonodromyCharacter_eq_one_iff K hℓ e c).mp h)
 
-/-- The two-dimensional transvection representation of inertia with parameter `c`, after the
-choice `e` of a coordinate on the Tate twist. -/
+/-- The two-dimensional transvection representation of inertia with parameter {lean}`c`, after the
+choice {lean}`e` of a coordinate on the Tate twist. -/
 def tameMonodromyRepresentation :
     Representation ℚ_[ℓ] (inertiaSubgroup K) (ℚ_[ℓ] × ℚ_[ℓ]) :=
   transvectionRepresentation ℚ_[ℓ] (tameMonodromyCharacter K hℓ e c)

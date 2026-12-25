@@ -15,50 +15,58 @@ import Mathlib.Data.ZMod.ValMinAbs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chen's divisibility theorem for Markoff graphs
 
-Let `p` be a prime other than `3`. Every finite subset `S` of the nonzero locus `X*(𝔽_p)` of the
-Markoff surface `x₀² + x₁² + x₂² = 3 x₀ x₁ x₂` that is stable under the three Vieta moves has
-cardinality divisible by `p`. The orbits of the moves are such sets. The theorem is due to
-W. Chen; we follow Martin's proof.
+Let $`p` be a prime other than $`3`. Every finite subset $`S` of the nonzero locus
+$`X\cdot(\mathbb{F}_p)` of the Markoff surface $`x_0^2 + x_1^2 + x_2^2 = 3 x_0 x_1 x_2` that is
+stable under the three Vieta moves has cardinality divisible by $`p`. The orbits of the moves are
+such sets. The theorem is due to W. Chen; we follow Martin's proof.
 
-For `p > 3` the argument works over any field `K` in which `2` and `3` are nonzero. Each point of
-`X*(K)` carries three Penner weights summing to `1` (`sum_pennerWeight`), and the `i`-th move
-exchanges `w_i` with `1 - w_i` (`pennerWeight_add_pennerWeight_markoffVieta`). Summing the `i`-th
-weight over `S` and pairing `x` with `R_i x` gives `#S / 2`, so summing all weights over `S` gives
-both `#S` and `3 #S / 2` in `K`; hence `#S = 0` in `K`. Over a field of characteristic zero this
-says that no nonempty finite subset of `X*(K)` is stable under the moves.
+For $`p > 3` the argument works over any field $`K` in which $`2` and $`3` are nonzero. Each point
+of $`X\cdot(K)` carries three Penner weights summing to $`1`
+({name (full := TauCeti.sum_pennerWeight)}`sum_pennerWeight`), and the $`i`-th move exchanges $`w_i`
+with $`1 - w_i`
+({name (full := TauCeti.pennerWeight_add_pennerWeight_markoffVieta)}`pennerWeight_add_pennerWeight_markoffVieta`).
+Summing the $`i`-th weight over $`S` and pairing $`x` with $`R_i x` gives $`\#S / 2`, so summing all
+weights over $`S` gives both $`\#S` and $`3 \#S / 2` in $`K`; hence $`\#S = 0` in $`K`. Over a field
+of characteristic zero this says that no nonempty finite subset of $`X\cdot(K)` is stable under the
+moves.
 
-For `p = 2` the four points of `X*(𝔽₂)` other than the origin are joined by moves to `(1, 1, 1)`,
-so a nonempty stable set is all of them. For `p = 3` the theorem fails: `X*(𝔽₃) = {±1}³` has
-eight points and is stable, since each move changes the sign of one coordinate.
+For $`p = 2` the four points of $`X\cdot(\mathbb{F}_2)` other than the origin are joined by moves to
+$`(1, 1, 1)`, so a nonempty stable set is all of them. For $`p = 3` the theorem fails:
+$`X\cdot(\mathbb{F}_3) = \{\pm 1\}^3` has eight points and is stable, since each move changes the
+sign of one coordinate.
 
-In particular, for `p ≠ 3`, every orbit of the Vieta group, or of any larger group of permutations
-of `X*(𝔽_p)` such as the Markoff group, and every connected component of the Markoff graph on
-`X*(𝔽_p)` has cardinality divisible by `p`.
+In particular, for $`p \ne 3`, every orbit of the Vieta group, or of any larger group of
+permutations of $`X\cdot(\mathbb{F}_p)` such as the Markoff group, and every connected component of
+the Markoff graph on $`X\cdot(\mathbb{F}_p)` has cardinality divisible by $`p`.
 
 ## Main results
 
-* `TauCeti.natCast_card_eq_zero_of_markoffVieta_mem`: over a field with `2 ≠ 0` and `3 ≠ 0`, a
-  finite Vieta-stable subset of `X*(K)` has cardinality zero in `K`.
-* `TauCeti.mem_markoffSetNonzero_zmod_two`: `X*(𝔽₂)` consists of `(1, 1, 1)` and the three
-  triples with one vanishing coordinate.
-* `TauCeti.dvd_card_of_markoffVieta_mem`: **Chen's theorem**: for a prime `p ≠ 3`, a finite
-  Vieta-stable subset of `X*(𝔽_p)` has cardinality divisible by `p`.
-* `TauCeti.dvd_natCard_of_markoffVietaPerm_mem`: the same for move-stable sets of points of the
-  subtype `X*(𝔽_p)`.
-* `TauCeti.dvd_natCard_orbit_of_markoffVietaGroup_le`: orbits of the Vieta group, and of every
-  group of permutations of `X*(𝔽_p)` containing it, have cardinality divisible by `p`.
-* `TauCeti.dvd_natCard_supp_markoffNonzeroGraph`: so do the connected components of the Markoff
-  graph on `X*(𝔽_p)`.
+* {forward}`TauCeti.natCast_card_eq_zero_of_markoffVieta_mem`: over a field with $`2 \ne 0` and
+  $`3 \ne 0`, a finite Vieta-stable subset of $`X\cdot(K)` has cardinality zero in $`K`.
+* {forward}`TauCeti.mem_markoffSetNonzero_zmod_two`: $`X\cdot(\mathbb{F}_2)` consists of
+  $`(1, 1, 1)` and the three triples with one vanishing coordinate.
+* {forward}`TauCeti.dvd_card_of_markoffVieta_mem`: *Chen's theorem*: for a prime $`p \ne 3`, a
+  finite Vieta-stable subset of $`X\cdot(\mathbb{F}_p)` has cardinality divisible by $`p`.
+* {forward}`TauCeti.dvd_natCard_of_markoffVietaPerm_mem`: the same for move-stable sets of points of
+  the subtype $`X\cdot(\mathbb{F}_p)`.
+* {forward}`TauCeti.dvd_natCard_orbit_of_markoffVietaGroup_le`: orbits of the Vieta group, and of
+  every group of permutations of $`X\cdot(\mathbb{F}_p)` containing it, have cardinality divisible
+  by $`p`.
+* {forward}`TauCeti.dvd_natCard_supp_markoffNonzeroGraph`: so do the connected components of the
+  Markoff graph on $`X\cdot(\mathbb{F}_p)`.
 
 ## References
 
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*, Ann. of
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_, Ann. of
   Math. 199 (2024), 301–443.
-* D. E. Martin, *A new proof of Chen's theorem for Markoff graphs*, Invent. Math. 241 (2025),
+* D. E. Martin, _A new proof of Chen's theorem for Markoff graphs_, Invent. Math. 241 (2025),
   623–626, Theorem 1.4 and §2.
 -/
 
@@ -70,8 +78,8 @@ open Finset
 
 variable {K : Type*} [Field K]
 
-/-- Pairing `x` with `R_i x` shows that the `i`-th Penner weights of an `R_i`-stable finite set
-sum to half its cardinality. -/
+/-- Pairing $`x` with $`R_i x` shows that the {lean}`i`-th Penner weights of an $`R_i`-stable finite
+set sum to half its cardinality. -/
 private theorem two_mul_sum_pennerWeight_eq_card (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     {S : Finset (Fin 3 → K)} (i : Fin 3) (hstable : ∀ x ∈ S, markoffVieta i x ∈ S) :
     2 * ∑ x ∈ S, pennerWeight i x = #S := by
@@ -80,10 +88,10 @@ private theorem two_mul_sum_pennerWeight_eq_card (h2 : (2 : K) ≠ 0) (h3 : (3 :
     (fun x _ => pennerWeight_add_pennerWeight_markoffVieta h2 h3 i x)
   rwa [nsmul_eq_mul, nsmul_one, Nat.cast_ofNat] at h
 
-/-- **Chen's divisibility theorem, over a field.** If `2` and `3` are nonzero in the field `K`,
-every finite subset `S` of the nonzero locus `X*(K)` that is stable under the three Vieta moves
-has cardinality zero in `K`. In characteristic `p > 3` this says that `p` divides `#S`; in
-characteristic zero it says that `S` is empty. -/
+/-- *Chen's divisibility theorem, over a field.* If $`2` and $`3` are nonzero in the field
+{lean}`K`, every finite subset {lean}`S` of the nonzero locus $`X\cdot(K)` that is stable under the
+three Vieta moves has cardinality zero in {lean}`K`. In characteristic $`p > 3` this says that $`p`
+divides {lean}`#S`; in characteristic zero it says that {lean}`S` is empty. -/
 theorem natCast_card_eq_zero_of_markoffVieta_mem (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     {S : Finset (Fin 3 → K)} (hS : ∀ x ∈ S, x ∈ markoffSetNonzero K)
     (hstable : ∀ i, ∀ x ∈ S, markoffVieta i x ∈ S) : (#S : K) = 0 := by
@@ -98,8 +106,8 @@ theorem natCast_card_eq_zero_of_markoffVieta_mem (h2 : (2 : K) ≠ 0) (h3 : (3 :
       _ = 2 * #S := by rw [← mul_sum, htot]
   linear_combination h32
 
-/-- The nonzero locus `X*(𝔽₂)` consists of `(1, 1, 1)` and its three neighbours `(0, 1, 1)`,
-`(1, 0, 1)` and `(1, 1, 0)`. -/
+/-- The nonzero locus $`X\cdot(\mathbb{F}_2)` consists of $`(1, 1, 1)` and its three neighbours
+$`(0, 1, 1)`, $`(1, 0, 1)` and $`(1, 1, 0)`. -/
 theorem mem_markoffSetNonzero_zmod_two {y : Fin 3 → ZMod 2} :
     y ∈ markoffSetNonzero (ZMod 2) ↔
       y ∈ ({![0, 1, 1], ![1, 0, 1], ![1, 1, 0], ![1, 1, 1]} : Finset (Fin 3 → ZMod 2)) := by
@@ -109,8 +117,8 @@ theorem mem_markoffSetNonzero_zmod_two {y : Fin 3 → ZMod 2} :
   revert a b c
   decide
 
-/-- Over `𝔽₂` the Vieta move `R_i` sends `(1, 1, 1)` to the triple whose `i`-th coordinate is `0`
-and whose other coordinates are `1`. -/
+/-- Over $`\mathbb{F}_2` the Vieta move $`R_i` sends $`(1, 1, 1)` to the triple whose {lean}`i`-th
+coordinate is $`0` and whose other coordinates are $`1`. -/
 private theorem markoffVieta_one_zmod_two (i : Fin 3) :
     markoffVieta i (![1, 1, 1] : Fin 3 → ZMod 2) = Function.update ![1, 1, 1] i 0 := by
   ext j
@@ -119,8 +127,9 @@ private theorem markoffVieta_one_zmod_two (i : Fin 3) :
     fin_cases j <;> decide
   · simp [h]
 
-/-- Chen's divisibility theorem at `p = 2`: a nonempty Vieta-stable subset of `X*(𝔽₂)` contains
-`(1, 1, 1)`, hence its three neighbours, so it is all of `X*(𝔽₂)`, which has four points. -/
+/-- Chen's divisibility theorem at $`p = 2`: a nonempty Vieta-stable subset of
+$`X\cdot(\mathbb{F}_2)` contains $`(1, 1, 1)`, hence its three neighbours, so it is all of
+$`X\cdot(\mathbb{F}_2)`, which has four points. -/
 private theorem two_dvd_card_of_markoffVieta_mem {S : Finset (Fin 3 → ZMod 2)}
     (hS : ∀ x ∈ S, x ∈ markoffSetNonzero (ZMod 2))
     (hstable : ∀ i, ∀ x ∈ S, markoffVieta i x ∈ S) : 2 ∣ #S := by
@@ -152,10 +161,10 @@ private theorem two_dvd_card_of_markoffVieta_mem {S : Finset (Fin 3 → ZMod 2)}
   rw [hS']
   decide
 
-/-- **Chen's divisibility theorem.** For a prime `p ≠ 3`, every finite subset of the nonzero
-locus `X*(𝔽_p)` of the Markoff surface that is stable under the three Vieta moves has
-cardinality divisible by `p`. The hypothesis `p ≠ 3` is necessary: `X*(𝔽₃)` is stable and has
-eight points. -/
+/-- *Chen's divisibility theorem.* For a prime $`p \ne 3`, every finite subset of the nonzero locus
+$`X\cdot(\mathbb{F}_p)` of the Markoff surface that is stable under the three Vieta moves has
+cardinality divisible by {lean}`p`. The hypothesis $`p \ne 3` is necessary: $`X\cdot(\mathbb{F}_3)`
+is stable and has eight points. -/
 theorem dvd_card_of_markoffVieta_mem {p : ℕ} [Fact p.Prime] (hp : p ≠ 3)
     {S : Finset (Fin 3 → ZMod p)} (hS : ∀ x ∈ S, x ∈ markoffSetNonzero (ZMod p))
     (hstable : ∀ i, ∀ x ∈ S, markoffVieta i x ∈ S) : p ∣ #S := by
@@ -166,9 +175,9 @@ theorem dvd_card_of_markoffVieta_mem {p : ℕ} [Fact p.Prime] (hp : p ≠ 3)
   exact (ZMod.natCast_eq_zero_iff _ _).mp
     (natCast_card_eq_zero_of_markoffVieta_mem (K := ZMod p) h2 h3 hS hstable)
 
-/-- **Chen's divisibility theorem, for sets of points of `X*(𝔽_p)`.** For a prime `p ≠ 3`, every
-set of points of the subtype `X*(𝔽_p)` that is stable under the three Vieta moves has cardinality
-divisible by `p`. -/
+/-- *Chen's divisibility theorem, for sets of points of $`X\cdot(\mathbb{F}_p)`.* For a prime
+$`p \ne 3`, every set of points of the subtype $`X\cdot(\mathbb{F}_p)` that is stable under the
+three Vieta moves has cardinality divisible by {lean}`p`. -/
 theorem dvd_natCard_of_markoffVietaPerm_mem {p : ℕ} [Fact p.Prime] (hp : p ≠ 3)
     {T : Set (markoffSetNonzero (ZMod p))}
     (hT : ∀ i, ∀ x ∈ T, markoffVietaPerm (ZMod p) i x ∈ T) : p ∣ Nat.card T := by
@@ -181,9 +190,10 @@ theorem dvd_natCard_of_markoffVietaPerm_mem {p : ℕ} [Fact p.Prime] (hp : p ≠
   · obtain ⟨y, hy, rfl⟩ := hfin.mem_toFinset.mp hx
     exact hfin.mem_toFinset.mpr ⟨_, hT i y hy, coe_markoffVietaPerm_apply i y⟩
 
-/-- **Chen's divisibility theorem for orbits.** For a prime `p ≠ 3`, every orbit on `X*(𝔽_p)` of a
-group of permutations containing the Vieta group has cardinality divisible by `p`. This applies to
-the Vieta group itself and to the Markoff group `markoffGroup (ZMod p)`. -/
+/-- *Chen's divisibility theorem for orbits.* For a prime $`p \ne 3`, every orbit on
+$`X\cdot(\mathbb{F}_p)` of a group of permutations containing the Vieta group has cardinality
+divisible by {lean}`p`. This applies to the Vieta group itself and to the Markoff group
+{lean}`markoffGroup (ZMod p)`. -/
 theorem dvd_natCard_orbit_of_markoffVietaGroup_le {p : ℕ} [Fact p.Prime] (hp : p ≠ 3)
     {H : Subgroup (Equiv.Perm (markoffSetNonzero (ZMod p)))}
     (hH : markoffVietaGroup (ZMod p) ≤ H) (x : markoffSetNonzero (ZMod p)) :
@@ -191,8 +201,8 @@ theorem dvd_natCard_orbit_of_markoffVietaGroup_le {p : ℕ} [Fact p.Prime] (hp :
   dvd_natCard_of_markoffVietaPerm_mem hp fun i _ hy =>
     MulAction.mem_orbit_of_mem_orbit (⟨_, hH (markoffVietaPerm_mem_markoffVietaGroup i)⟩ : H) hy
 
-/-- **Chen's divisibility theorem for the Markoff graph.** For a prime `p ≠ 3`, every connected
-component of the Markoff graph on `X*(𝔽_p)` has cardinality divisible by `p`. -/
+/-- *Chen's divisibility theorem for the Markoff graph.* For a prime $`p \ne 3`, every connected
+component of the Markoff graph on $`X\cdot(\mathbb{F}_p)` has cardinality divisible by {lean}`p`. -/
 theorem dvd_natCard_supp_markoffNonzeroGraph {p : ℕ} [Fact p.Prime] (hp : p ≠ 3)
     (c : (markoffNonzeroGraph (ZMod p)).ConnectedComponent) : p ∣ Nat.card c.supp :=
   dvd_natCard_of_markoffVietaPerm_mem hp fun i x hx => by

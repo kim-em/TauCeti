@@ -13,15 +13,18 @@ import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.Units.TotallyDisconnected
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Homomorphism
 
+set_option doc.verso true
+
 /-!
 # Local characters in different residue characteristics
 
-A continuous homomorphism between the multiplicative groups of two nonarchimedean local fields
-with different residue characteristics has open kernel. Its restriction to the unit group
-`unitFiltration K 0` (the image of `𝒪[K]ˣ`) of the source has finite image.
+A continuous homomorphism between the multiplicative groups of two nonarchimedean local fields with
+different residue characteristics has open kernel. Its restriction to the unit group
+$`\operatorname{unitFiltration}(K, 0)` (the image of $`\mathcal{O}[K]^x`) of the source has finite
+image.
 
-The principal units in the source and target are pro-`p` and pro-`q` groups for the
-distinct residue characteristics `p` and `q`.
+The principal units in the source and target are pro-$`p` and pro-$`q` groups for the
+distinct residue characteristics $`p` and $`q`.
 Continuity and the coprime pro-p kernel theorem therefore supply an open subgroup of the
 principal units in the kernel.
 -/
@@ -60,8 +63,8 @@ theorem isOpen_ker_of_ne_residueChar (hne : ringChar 𝓀[K] ≠ ringChar 𝓀[L
   exact Subgroup.isOpen_mono hle hmap
 
 /-- A continuous homomorphism between multiplicative groups of local fields of different
-residue characteristics has finite image on the unit group `unitFiltration K 0`
-(the image of `𝒪[K]ˣ`) of the source. -/
+residue characteristics has finite image on the unit group {lean}`unitFiltration K 0`
+(the image of $`\mathcal{O}[K]^x`) of the source. -/
 theorem finite_image_unitFiltration_zero_of_ne_residueChar
     (hne : ringChar 𝓀[K] ≠ ringChar 𝓀[L]) (χ : Kˣ →ₜ* Lˣ) :
     (χ '' (unitFiltration K 0 : Set Kˣ)).Finite := by

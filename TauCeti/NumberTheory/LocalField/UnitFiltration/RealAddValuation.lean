@@ -7,38 +7,41 @@ module
 
 public import TauCeti.NumberTheory.LocalField.RealAddValuation
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit filtration through the real additive valuation
 
-For a nonarchimedean local field `K` with normalized additive valuation `v_K =
-(ValuativeRel.valuation K).normalizedRealAddVal`, this file reads the steps of the unit filtration
-as valuation conditions:
+For a nonarchimedean local field $`K` with normalized additive valuation $`v_K` given by
+{name}`Valuation.normalizedRealAddVal` of {name}`ValuativeRel.valuation` $`K`, this file reads the
+steps of the unit filtration as valuation conditions:
 
-```text
+```
 U(K,0) = {x : v_K(x) = 0},    U(K,i) = {x : i ≤ v_K(x - 1)}  for i > 0.
 ```
 
-With `q = #𝓀[K]`, every unit `x` of `𝒪[K]` therefore has its residue-field power
-`x ^ ((q - 1) q ^ n)` at valuation distance at least `n + 1` from `1`. This is how the `p`-adic
-estimates of the method of linear forms in logarithms apply to arbitrary units: a unit, which may
-lie far from `1` (for instance a root of unity, or any unit at `p = 2`, where the exponential
-disc is open at radius `1 / 2`), is first powered into the disc on which the `p`-adic exponential
-and logarithm are inverse isometries.
+With $`q = \#\mathcal{k}[K]`, every unit $`x` of $`\mathcal{O}[K]` therefore has its residue-field
+power $`x^{(q - 1) q^n}` at valuation distance at least $`n + 1` from $`1`. This is how the
+$`p`-adic estimates of the method of linear forms in logarithms apply to arbitrary units: a unit,
+which may lie far from $`1` (for instance a root of unity, or any unit at $`p = 2`, where the
+exponential disc is open at radius $`1 / 2`), is first powered into the disc on which the $`p`-adic
+exponential and logarithm are inverse isometries.
 
 ## Main results
 
-* `TauCeti.mem_unitFiltration_zero_iff_normalizedRealAddVal_valuation_eq_zero`: `x ∈ U(K,0)` iff
-  `v_K(x) = 0`.
-* `TauCeti.mem_unitFiltration_iff_le_normalizedRealAddVal_valuation_sub_one`: for `i ≠ 0`,
-  `x ∈ U(K,i)` iff `i ≤ v_K(x - 1)`.
-* `TauCeti.le_normalizedRealAddVal_valuation_pow_natCard_sub_one_mul_pow_sub_one`: if `v_K(x) = 0`,
-  then `n + 1 ≤ v_K(x ^ ((q - 1) q ^ n) - 1)`.
+* {forward}`TauCeti.mem_unitFiltration_zero_iff_normalizedRealAddVal_valuation_eq_zero`:
+  $`x \in U(K,0)` iff $`v_K(x) = 0`.
+* {forward}`TauCeti.mem_unitFiltration_iff_le_normalizedRealAddVal_valuation_sub_one`: for
+  $`i \ne 0`, $`x \in U(K,i)` iff $`i \le v_K(x - 1)`.
+* {forward}`TauCeti.le_normalizedRealAddVal_valuation_pow_natCard_sub_one_mul_pow_sub_one`: if
+  $`v_K(x) = 0`, then $`n + 1 \le v_K(x^{(q - 1) q^n} - 1)`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* Kunrui Yu, *Linear forms in p-adic logarithms II*, Compositio Math. 74 (1990), 15–113, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* Kunrui Yu, _Linear forms in p-adic logarithms II_, Compositio Math. 74 (1990), 15–113, §1.
 -/
 
 public section
@@ -50,16 +53,17 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The units of `𝒪[K]` are the elements of valuation `0`: `x ∈ U(K,0)` iff `v_K(x) = 0`. -/
+/-- The units of $`\mathcal{O}[K]` are the elements of valuation $`0`: $`x \in U(K,0)` iff
+$`v_K(x) = 0`. -/
 theorem mem_unitFiltration_zero_iff_normalizedRealAddVal_valuation_eq_zero (x : Kˣ) :
     x ∈ unitFiltration K 0 ↔ (valuation K).normalizedRealAddVal (x : K) = 0 := by
   rw [mem_unitFiltration_zero, ← normalizedValuation_eq_one_iff,
     normalizedRealAddVal_valuation_coe_unit,
     ← WithTop.coe_zero, WithTop.coe_eq_coe, Int.cast_eq_zero, toAdd_eq_zero]
 
-/-- **Positive steps of the unit filtration through the valuation.** For `i ≠ 0`,
-`x ∈ U(K,i)` iff `i ≤ v_K(x - 1)`. At `x = 1` both sides hold, the right one because
-`v_K(0) = ⊤`. -/
+/-- *Positive steps of the unit filtration through the valuation.* For $`i \ne 0`,
+$`x \in U(K,i)` iff $`i \le v_K(x - 1)`. At $`x = 1` both sides hold, the right one because
+$`v_K(0) = \top`. -/
 theorem mem_unitFiltration_iff_le_normalizedRealAddVal_valuation_sub_one {i : ℕ} (hi : i ≠ 0)
     (x : Kˣ) :
     x ∈ unitFiltration K i ↔ ((i : ℝ) : WithTop ℝ) ≤
@@ -71,14 +75,14 @@ theorem mem_unitFiltration_iff_le_normalizedRealAddVal_valuation_sub_one {i : �
     normalizedRealAddVal_valuation_of_ne_zero hx', WithTop.coe_le_coe]
   exact_mod_cast Iff.rfl
 
-/-- **Powering a unit into a deep step, valuation form.** Let `q = #𝓀[K]`. If `v_K(x) = 0`, then
-for every `n`
+/-- *Powering a unit into a deep step, valuation form.* Let $`q` = {lean}`Nat.card 𝓀[K]`. If
+$`v_K(x) = 0`, then for every {lean}`n`
 
-```text
+```
 n + 1 ≤ v_K(x ^ ((q - 1) q ^ n) - 1),
 ```
 
-since `(q - 1) q ^ n` is the index of `U(K,n+1)` in `U(K,0)`. -/
+since $`(q - 1) q^n` is the index of $`U(K,n+1)` in $`U(K,0)`. -/
 theorem le_normalizedRealAddVal_valuation_pow_natCard_sub_one_mul_pow_sub_one {x : K}
     (hx : (valuation K).normalizedRealAddVal x = 0) (n : ℕ) :
     ((n + 1 : ℝ) : WithTop ℝ) ≤

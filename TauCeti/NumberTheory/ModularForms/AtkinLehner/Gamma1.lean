@@ -10,79 +10,88 @@ public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Operator
 public import TauCeti.NumberTheory.ModularForms.Fricke.Operator
 import Mathlib.LinearAlgebra.Matrix.Integer
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Atkin–Lehner operators on `Γ₁(N)` and the nebentypus
+# The Atkin–Lehner operators on $`\Gamma_1(N)` and the nebentypus
 
-An Atkin–Lehner matrix `W` for an exact divisor `Q` of `N` normalizes `Γ₀(N)`, and the operators
-of `TauCeti/NumberTheory/ModularForms/AtkinLehner/Operator.lean` act on `M_k(Γ₀(N))`. It
-normalizes `Γ₁(N)` as well, so the weight-`k` slash by `W` is also an operator `W_Q` on
-`M_k(Γ₁(N))` and on `S_k(Γ₁(N))`; that is the operator built here, the carrier on which forms of
-nontrivial nebentypus live.
+An Atkin–Lehner matrix $`W` for an exact divisor $`Q` of $`N` normalizes $`\Gamma_0(N)`, and the
+operators of {module}`TauCeti.NumberTheory.ModularForms.AtkinLehner.Operator` act on
+$`M_k(\Gamma_0(N))`. It normalizes $`\Gamma_1(N)` as well, so the weight-$`k` slash by $`W` is also
+an operator $`W_Q` on $`M_k(\Gamma_1(N))` and on $`S_k(\Gamma_1(N))`; that is the operator built
+here, the carrier on which forms of nontrivial nebentypus live.
 
-`W_Q` does not commute with the diamond operators. Moving a representative `γ ∈ Γ₀(N)` of a label
-`d ∈ (ZMod N)ˣ` across `W` inverts the residue of the label modulo `Q` and keeps its residue modulo
-`N / Q` (`TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul`); writing `ι_Q` for this
-automorphism `TauCeti.Nat.IsExactDivisor.unitsInvPart` of `(ZMod N)ˣ`,
+$`W_Q` does not commute with the diamond operators. Moving a representative
+$`\gamma \in \Gamma_0(N)` of a label $`d \in (\operatorname{ZMod} N)^\times` across $`W` inverts the
+residue of the label modulo $`Q` and keeps its residue modulo $`N / Q`
+({name}`TauCeti.IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_eq_mul`); writing $`\iota_Q` for
+this automorphism {name}`TauCeti.Nat.IsExactDivisor.unitsInvPart` of {forward_lean}`(ZMod N)ˣ`,
 
-`W_Q ∘ ⟨d⟩ = ⟨ι_Q d⟩ ∘ W_Q`.
+$`W_Q \circ \langle d\rangle = \langle\iota_Q d\rangle \circ W_Q`.
 
-Read on a nebentypus space this is Atkin and Li's transport of characters: `W_Q` carries
-`M_k(N, χ)` into `M_k(N, χ ∘ ι_Q)`, and for `χ = χ_Q · χ_{N/Q}` split along `N = Q · (N / Q)`,
-`χ ∘ ι_Q = χ_Q⁻¹ · χ_{N/Q}` (`TauCeti.Nat.IsExactDivisor.comp_unitsInvPart`). So `W_Q` preserves the
-nebentypus space only when the `Q`-part of `χ` is quadratic, which is why the Atkin–Lehner theory
-of a newform of general nebentypus is a theory of pseudo-eigenvalues rather than eigenvalues.
+Read on a nebentypus space this is Atkin and Li's transport of characters: $`W_Q` carries
+$`M_k(N, \chi)` into $`M_k(N, \chi \circ \iota_Q)`, and for $`\chi = \chi_Q \cdot \chi_{N/Q}` split
+along $`N = Q \cdot (N / Q)`, $`\chi \circ \iota_Q = \chi_Q^{-1} \cdot \chi_{N/Q}`
+({name}`TauCeti.Nat.IsExactDivisor.comp_unitsInvPart`). So $`W_Q` preserves the nebentypus space
+only when the $`Q`-part of $`\chi` is quadratic, which is why the Atkin–Lehner theory of a newform
+of general nebentypus is a theory of pseudo-eigenvalues rather than eigenvalues.
 
-On `Γ₁(N)` the operator depends on the chosen Atkin–Lehner matrix, unlike on `Γ₀(N)`: two choices
-differ by `γ ∈ Γ₀(N)` on the left, and replacing `W` by `γ W` precomposes `W_Q` with the diamond
-operator of `γ`. On `M_k(N, χ)` that is the scalar `χ(d_γ)`, so the operator is determined by `Q`
-up to a scalar there. At `Q = N` the Fricke matrix gives the Fricke operator of
-`TauCeti/NumberTheory/ModularForms/Fricke/Operator.lean`, and `ι_N` is inversion.
+On $`\Gamma_1(N)` the operator depends on the chosen Atkin–Lehner matrix, unlike on $`\Gamma_0(N)`:
+two choices differ by $`\gamma \in \Gamma_0(N)` on the left, and replacing $`W` by $`\gamma W`
+precomposes $`W_Q` with the diamond operator of $`\gamma`. On $`M_k(N, \chi)` that is the scalar
+$`\chi(d_{\gamma})`, so the operator is determined by $`Q` up to a scalar there. At $`Q = N` the
+Fricke matrix gives the Fricke operator of
+{module}`TauCeti.NumberTheory.ModularForms.Fricke.Operator`, and $`\iota_N` is inversion.
 
 ## Main definitions
 
-* `TauCeti.atkinLehnerOperatorGamma1`, `TauCeti.atkinLehnerOperatorGamma1Cusp`: the slash by an
-  Atkin–Lehner matrix on `M_k(Γ₁(N))` and on `S_k(Γ₁(N))`.
-* `TauCeti.atkinLehnerGamma1CharRestrict`, `TauCeti.atkinLehnerGamma1CharCuspRestrict`: those
-  operators restricted to linear maps `M_k(N, χ) → M_k(N, χ ∘ ι_Q)` and
-  `S_k(N, χ) → S_k(N, χ ∘ ι_Q)`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1`, {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp`:
+  the slash by an Atkin–Lehner matrix on $`M_k(\Gamma_1(N))` and on $`S_k(\Gamma_1(N))`.
+* {forward}`TauCeti.atkinLehnerGamma1CharRestrict`,
+  {forward}`TauCeti.atkinLehnerGamma1CharCuspRestrict`: those operators restricted to linear maps
+  $`M_k(N, \chi) \to M_k(N, \chi \circ \iota_Q)` and $`S_k(N, \chi) \to S_k(N, \chi \circ \iota_Q)`.
 
 ## Main results
 
-* `TauCeti.Gamma1_map_inv_conjAct_atkinLehnerGL_eq`: `W` normalizes the image of `Γ₁(N)` in
-  `GL (Fin 2) ℝ`.
-* `TauCeti.atkinLehnerOperatorGamma1_injective`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_injective`: `W_Q` is injective, slashing by `W⁻¹` being
-  its inverse on functions.
-* `TauCeti.atkinLehnerOperatorGamma1_diamondOp`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_diamondOpCusp`: the diamond shift
-  `W_Q ∘ ⟨d⟩ = ⟨ι_Q d⟩ ∘ W_Q`.
-* `TauCeti.atkinLehnerOperatorGamma1_mem_modFormCharSpace`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace`: `W_Q` carries the nebentypus
-  `χ` to `χ ∘ ι_Q`.
-* `TauCeti.atkinLehnerOperatorGamma1_mul_left`,
-  `TauCeti.atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace`: the dependence on the
-  matrix, `W_{γ W} = W_W ∘ ⟨d_γ⟩`, a scalar `χ(d_γ)` on `M_k(N, χ)`; with cusp-form counterparts
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left` and
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace`.
-* `TauCeti.atkinLehnerOperatorGamma1_fricke`, `TauCeti.atkinLehnerOperatorGamma1Cusp_fricke`: at
-  the Fricke matrix the operator is `frickeOperator`.
-* `TauCeti.atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp`: the square
-  `W_Q ∘ W_Q = Q ^ (k - 2) ⟨u⟩`, with `u ≡ -1` modulo `Q` and `Q u ≡ W₁₁ ^ 2` modulo `N`.
-* `TauCeti.atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`,
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspFormCharSpace`:
-  for `W₁₁ ≡ 1` modulo `N / Q`, the square on `M_k(N, χ_Q χ_{N/Q})` is the constant
-  `Q ^ (k - 2) χ_Q(-1) χ_{N/Q}(Q)⁻¹` of Atkin and Li.
-* `atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1` and its
-  cusp-form counterpart: after normalizing by `(√Q) ^ (2 - k)`, that square on a nebentypus
-  space is the constant `χ_Q(-1) χ_{N/Q}(Q)⁻¹`.
+* {forward}`TauCeti.Gamma1_map_inv_conjAct_atkinLehnerGL_eq`: $`W` normalizes the image of
+  $`\Gamma_1(N)` in {lean}`GL (Fin 2) ℝ`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_injective`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_injective`: $`W_Q` is injective, slashing by
+  $`W^{-1}` being its inverse on functions.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_diamondOp`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_diamondOpCusp`: the diamond shift
+  $`W_Q \circ \langle d\rangle = \langle\iota_Q d\rangle \circ W_Q`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_mem_modFormCharSpace`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace`: $`W_Q` carries the
+  nebentypus $`\chi` to $`\chi \circ \iota_Q`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_mul_left`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace`: the dependence on
+  the matrix, $`W_{\gamma W} = W_W \circ \langle d_{\gamma}\rangle`, a scalar $`\chi(d_{\gamma})` on
+  $`M_k(N, \chi)`; with cusp-form counterparts
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left` and
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_fricke`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_fricke`: at the Fricke matrix the operator is
+  {name}`TauCeti.frickeOperator`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp`: the square
+  $`W_Q \circ W_Q = Q^{k - 2} \langle u\rangle`, with $`u \equiv -1` modulo $`Q` and
+  $`Q u \equiv W_{11}^2` modulo $`N`.
+* {forward}`TauCeti.atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`,
+  {forward}`TauCeti.atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspFormCharSpace`:
+  for $`W_{11} \equiv 1` modulo $`N / Q`, the square on $`M_k(N, \chi_Q \chi_{N/Q})` is the constant
+  $`Q^{k - 2} \chi_Q(-1) \chi_{N/Q}(Q)^{-1}` of Atkin and Li.
+* {forward (full := TauCeti.atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1)}`atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1`
+  and its cusp-form counterpart: after normalizing by $`(\sqrt{Q})^{2 - k}`, that square on a
+  nebentypus space is the constant $`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}`.
 
 ## References
 
 * A. O. L. Atkin and W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of
-  `W`-operators*, Invent. Math. **48** (1978), 221–243, §1.
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §5.
+  $`W`-operators*, Invent. Math. *48* (1978), 221–243, §1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §5.
 -/
 
 public section
@@ -95,8 +104,9 @@ namespace TauCeti
 
 variable {N Q : ℕ} {M : Matrix (Fin 2) (Fin 2) ℤ} {k : ℤ}
 
-/-- **Moving `Γ₀(N)` past `W` in `GL (Fin 2) ℝ`, with the label shift**: `g W = W g'` for some
-`g' ∈ Γ₀(N)` whose diamond label is the label of `g` with its residue modulo `Q` inverted. -/
+/-- *Moving $`\Gamma_0(N)` past $`W` in {lean}`GL (Fin 2) ℝ`, with the label shift*: $`g W = W g'`
+for some $`g' \in \Gamma_0(N)` whose diamond label is the label of {lean}`g` with its residue modulo
+{lean}`Q` inverted. -/
 theorem exists_mapGL_mul_atkinLehnerGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (g : ↥(Gamma0 N)) :
     ∃ g' : ↥(Gamma0 N), mapGL ℝ (g : SL(2, ℤ)) * atkinLehnerGL hQ h =
@@ -109,8 +119,9 @@ theorem exists_mapGL_mul_atkinLehnerGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     Matrix.SpecialLinearGroup.map_apply_coe, algebraMap_int_eq,
     Int.coe_castRingHom, ← Matrix.map_mul_intCast, hmul]
 
-/-- **Moving `W` past `Γ₀(N)` in `GL (Fin 2) ℝ`, with the label shift**: `W g = g' W` for some
-`g' ∈ Γ₀(N)` whose diamond label is the label of `g` with its residue modulo `Q` inverted. -/
+/-- *Moving $`W` past $`\Gamma_0(N)` in {lean}`GL (Fin 2) ℝ`, with the label shift*: $`W g = g' W`
+for some $`g' \in \Gamma_0(N)` whose diamond label is the label of {lean}`g` with its residue modulo
+{lean}`Q` inverted. -/
 theorem exists_atkinLehnerGL_mul_mapGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (g : ↥(Gamma0 N)) :
     ∃ g' : ↥(Gamma0 N), atkinLehnerGL hQ h * mapGL ℝ (g : SL(2, ℤ)) =
@@ -127,9 +138,9 @@ theorem exists_atkinLehnerGL_mul_mapGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
   · rw [h.toHomUnits_gamma0Map_of_mul_eq_mul hQ.ne' hQN hδ g.property hmul.symm,
       Nat.IsExactDivisor.unitsInvPart_unitsInvPart]
 
-/-- **`W` normalizes `Γ₁(N)` in `GL (Fin 2) ℝ`.** Moving an element of `Γ₁(N)`, of diamond label
-`1`, across `W` gives an element of label `ι_Q 1 = 1`. This is what makes the slash by `W` an
-operator on modular forms of level `Γ₁(N)`. -/
+/-- *$`W` normalizes $`\Gamma_1(N)` in {lean}`GL (Fin 2) ℝ`.* Moving an element of $`\Gamma_1(N)`,
+of diamond label $`1`, across $`W` gives an element of label $`\iota_Q 1 = 1`. This is what makes
+the slash by $`W` an operator on modular forms of level $`\Gamma_1(N)`. -/
 theorem Gamma1_map_inv_conjAct_atkinLehnerGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) :
     ConjAct.toConjAct (atkinLehnerGL hQ h)⁻¹ • (Gamma1 N).map (mapGL ℝ) =
@@ -153,10 +164,10 @@ theorem Gamma1_map_inv_conjAct_atkinLehnerGL_eq (hQ : 0 < Q) (hQN : Q ∣ N)
     rw [(mem_Gamma1_iff_toHomUnits_eq_one ⟨σ, Gamma1_le_Gamma0 N hσ⟩).mp hσ, map_one] at hδ
     exact ⟨δ, (mem_Gamma1_iff_toHomUnits_eq_one δ).mpr hδ, by rw [hmul]; group⟩
 
-/-- **The Atkin–Lehner slash operator on `M_k(Γ₁(N))`**: `f ↦ f ∣[k] W`, as a `ℂ`-linear
-endomorphism, for an Atkin–Lehner matrix `W` of an exact divisor `Q` of `N`. Like the operator on
-`M_k(Γ₀(N))` it carries no normalizing scalar. It depends on `W`, through a diamond operator
-(`atkinLehnerOperatorGamma1_mul_left`). -/
+/-- *The Atkin–Lehner slash operator on $`M_k(\Gamma_1(N))`*: $`f \mapsto f \mid[k] W`, as a
+$`\mathbb{C}`-linear endomorphism, for an Atkin–Lehner matrix $`W` of an exact divisor {lean}`Q` of
+{lean}`N`. Like the operator on $`M_k(\Gamma_0(N))` it carries no normalizing scalar. It depends on
+$`W`, through a diamond operator ({forward}`atkinLehnerOperatorGamma1_mul_left`). -/
 noncomputable def atkinLehnerOperatorGamma1 (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ]
@@ -172,14 +183,14 @@ noncomputable def atkinLehnerOperatorGamma1 (hQ : 0 < Q) (hQN : Q ∣ N)
     exact congr_fun
       (ModularForm.smul_slash_of_det_pos k (val_det_atkinLehnerGL_pos hQ h) ⇑f c) z
 
-/-- On underlying functions the Atkin–Lehner operator on `M_k(Γ₁(N))` is `⇑f ∣[k] W`. -/
+/-- On underlying functions the Atkin–Lehner operator on $`M_k(\Gamma_1(N))` is $`f \mid_{k} W`. -/
 @[simp]
 theorem coe_atkinLehnerOperatorGamma1 (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (⇑(atkinLehnerOperatorGamma1 hQ hQN h k f) : ℍ → ℂ) = ⇑f ∣[k] atkinLehnerGL hQ h := (rfl)
 
-/-- **The Atkin–Lehner slash operator on `S_k(Γ₁(N))`**, the cusp-form counterpart of
-`atkinLehnerOperatorGamma1`. -/
+/-- *The Atkin–Lehner slash operator on $`S_k(\Gamma_1(N))`*, the cusp-form counterpart of
+{name}`atkinLehnerOperatorGamma1`. -/
 noncomputable def atkinLehnerOperatorGamma1Cusp (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) :
     CuspForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ] CuspForm ((Gamma1 N).map (mapGL ℝ)) k where
@@ -194,15 +205,15 @@ noncomputable def atkinLehnerOperatorGamma1Cusp (hQ : 0 < Q) (hQN : Q ∣ N)
     exact congr_fun
       (ModularForm.smul_slash_of_det_pos k (val_det_atkinLehnerGL_pos hQ h) ⇑f c) z
 
-/-- On underlying functions the Atkin–Lehner operator on `S_k(Γ₁(N))` is `⇑f ∣[k] W`. -/
+/-- On underlying functions the Atkin–Lehner operator on $`S_k(\Gamma_1(N))` is $`f \mid_{k} W`. -/
 @[simp]
 theorem coe_atkinLehnerOperatorGamma1Cusp (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (⇑(atkinLehnerOperatorGamma1Cusp hQ hQN h k f) : ℍ → ℂ) = ⇑f ∣[k] atkinLehnerGL hQ h :=
   (rfl)
 
-/-- **The two Atkin–Lehner operators on `Γ₁(N)` agree under the coercion**
-`S_k(Γ₁(N)) → M_k(Γ₁(N))`: both slash by `W`. -/
+/-- *The two Atkin–Lehner operators on $`\Gamma_1(N)` agree under the coercion*
+$`S_k(\Gamma_1(N)) \to M_k(\Gamma_1(N))`: both slash by $`W`. -/
 @[simp]
 theorem atkinLehnerOperatorGamma1_coe_cuspForm (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -212,7 +223,8 @@ theorem atkinLehnerOperatorGamma1_coe_cuspForm (hQ : 0 < Q) (hQN : Q ∣ N)
     rw [coe_atkinLehnerOperatorGamma1, ModularFormClass.coe_modularForm,
       ModularFormClass.coe_modularForm, coe_atkinLehnerOperatorGamma1Cusp]
 
-/-- **The Atkin–Lehner operator on `M_k(Γ₁(N))` is injective**: slashing by `W⁻¹` undoes it. -/
+/-- *The Atkin–Lehner operator on $`M_k(\Gamma_1(N))` is injective*: slashing by $`W^{-1}` undoes
+it. -/
 theorem atkinLehnerOperatorGamma1_injective (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) :
     Function.Injective (atkinLehnerOperatorGamma1 hQ hQN h k) := fun f g hfg ↦
@@ -222,7 +234,8 @@ theorem atkinLehnerOperatorGamma1_injective (hQ : 0 < Q) (hQN : Q ∣ N)
       congrArg (fun F : ModularForm ((Gamma1 N).map (mapGL ℝ)) k ↦
         ⇑F ∣[k] (atkinLehnerGL hQ h)⁻¹) hfg
 
-/-- **The Atkin–Lehner operator on `S_k(Γ₁(N))` is injective**: slashing by `W⁻¹` undoes it. -/
+/-- *The Atkin–Lehner operator on $`S_k(\Gamma_1(N))` is injective*: slashing by $`W^{-1}` undoes
+it. -/
 theorem atkinLehnerOperatorGamma1Cusp_injective (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) :
     Function.Injective (atkinLehnerOperatorGamma1Cusp hQ hQN h k) := fun f g hfg ↦
@@ -232,8 +245,9 @@ theorem atkinLehnerOperatorGamma1Cusp_injective (hQ : 0 < Q) (hQN : Q ∣ N)
       congrArg (fun F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k ↦
         ⇑F ∣[k] (atkinLehnerGL hQ h)⁻¹) hfg
 
-/-- **The diamond shift** `W_Q ∘ ⟨d⟩ = ⟨ι_Q d⟩ ∘ W_Q` on `M_k(Γ₁(N))`, where `ι_Q` inverts the
-residue of `d` modulo `Q` and keeps its residue modulo `N / Q`. -/
+/-- *The diamond shift* $`W_Q \circ \langle d\rangle = \langle\iota_Q d\rangle \circ W_Q` on
+$`M_k(\Gamma_1(N))`, where $`\iota_Q` inverts the residue of {lean}`d` modulo {lean}`Q` and keeps
+its residue modulo $`N / Q`. -/
 theorem atkinLehnerOperatorGamma1_diamondOp (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (d : (ZMod N)ˣ) :
     (atkinLehnerOperatorGamma1 hQ hQN h k).comp (diamondOp k d) =
@@ -246,8 +260,8 @@ theorem atkinLehnerOperatorGamma1_diamondOp (hQ : 0 < Q) (hQN : Q ∣ N)
     coe_diamondOp k d g hg, coe_diamondOp k _ g' (by rw [hg', hg]),
     coe_atkinLehnerOperatorGamma1, ← SlashAction.slash_mul, ← SlashAction.slash_mul, hmul]
 
-/-- **The diamond shift on cusp forms**: the `S_k(Γ₁(N))` counterpart of
-`atkinLehnerOperatorGamma1_diamondOp`. -/
+/-- *The diamond shift on cusp forms*: the $`S_k(\Gamma_1(N))` counterpart of
+{name}`atkinLehnerOperatorGamma1_diamondOp`. -/
 theorem atkinLehnerOperatorGamma1Cusp_diamondOpCusp (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (d : (ZMod N)ˣ) :
     (atkinLehnerOperatorGamma1Cusp hQ hQN h k).comp (diamondOpCusp k d) =
@@ -260,9 +274,9 @@ theorem atkinLehnerOperatorGamma1Cusp_diamondOpCusp (hQ : 0 < Q) (hQN : Q ∣ N)
     coe_diamondOpCusp k d g hg, coe_diamondOpCusp k _ g' (by rw [hg', hg]),
     coe_atkinLehnerOperatorGamma1Cusp, ← SlashAction.slash_mul, ← SlashAction.slash_mul, hmul]
 
-/-- **`W_Q` shifts the nebentypus `χ` to `χ ∘ ι_Q`**: it carries `M_k(N, χ)` into
-`M_k(N, χ ∘ ι_Q)`. For `χ = χ_Q · χ_{N/Q}` the new nebentypus is `χ_Q⁻¹ · χ_{N/Q}`
-(`Nat.IsExactDivisor.comp_unitsInvPart`). -/
+/-- *$`W_Q` shifts the nebentypus {lean}`χ` to $`\chi \circ \iota_Q`*: it carries $`M_k(N, \chi)`
+into $`M_k(N, \chi \circ \iota_Q)`. For $`\chi = \chi_Q \cdot \chi_{N/Q}` the new nebentypus is
+$`\chi_Q^{-1} \cdot \chi_{N/Q}` ({name}`Nat.IsExactDivisor.comp_unitsInvPart`). -/
 theorem atkinLehnerOperatorGamma1_mem_modFormCharSpace (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) :
@@ -277,8 +291,8 @@ theorem atkinLehnerOperatorGamma1_mem_modFormCharSpace (hQ : 0 < Q) (hQN : Q ∣
     diamondOp_apply_of_mem_modFormCharSpace k χ _ hf, map_smul] at hd
   rw [diamondOpHom_apply, ← hd, MonoidHom.comp_apply, MonoidHom.coe_ofClass]
 
-/-- **`W_Q` shifts the nebentypus `χ` to `χ ∘ ι_Q` on cusp forms**: it carries `S_k(N, χ)` into
-`S_k(N, χ ∘ ι_Q)`. -/
+/-- *$`W_Q` shifts the nebentypus {lean}`χ` to $`\chi \circ \iota_Q` on cusp forms*: it carries
+$`S_k(N, \chi)` into $`S_k(N, \chi \circ \iota_Q)`. -/
 theorem atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :
@@ -293,9 +307,9 @@ theorem atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace (hQ : 0 < Q) (hQN : 
     diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ _ hf, map_smul] at hd
   rw [diamondOpCuspHom_apply, ← hd, MonoidHom.comp_apply, MonoidHom.coe_ofClass]
 
-/-- **The Atkin–Lehner operator on `Γ₁(N)` restricted to a nebentypus space**, as a `ℂ`-linear
-map `M_k(N, χ) →ₗ[ℂ] M_k(N, χ ∘ ι_Q)`. This is `atkinLehnerOperatorGamma1` cut down by
-`LinearMap.restrict`. -/
+/-- *The Atkin–Lehner operator on $`\Gamma_1(N)` restricted to a nebentypus space*, as a
+$`\mathbb{C}`-linear map from $`M_k(N, \chi)` to $`M_k(N, \chi \circ \iota_Q)`. This is
+{name}`atkinLehnerOperatorGamma1` cut down by {name}`LinearMap.restrict`. -/
 noncomputable def atkinLehnerGamma1CharRestrict (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     modFormCharSpace k χ →ₗ[ℂ]
@@ -304,7 +318,8 @@ noncomputable def atkinLehnerGamma1CharRestrict (hQ : 0 < Q) (hQN : Q ∣ N)
   (atkinLehnerOperatorGamma1 hQ hQN h k).restrict fun _ hf ↦
     atkinLehnerOperatorGamma1_mem_modFormCharSpace hQ hQN h hf
 
-/-- On underlying modular forms, `atkinLehnerGamma1CharRestrict` is `atkinLehnerOperatorGamma1`. -/
+/-- On underlying modular forms, {name}`atkinLehnerGamma1CharRestrict` is
+{name}`atkinLehnerOperatorGamma1`. -/
 @[simp]
 theorem coe_atkinLehnerGamma1CharRestrict_apply (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (f : modFormCharSpace k χ) :
@@ -314,9 +329,9 @@ theorem coe_atkinLehnerGamma1CharRestrict_apply (hQ : 0 < Q) (hQN : Q ∣ N)
   -- `LinearMap.coe_restrict_apply` does not fire as a `simp` lemma; it still applies by name.
   LinearMap.coe_restrict_apply _ _
 
-/-- **The Atkin–Lehner operator on `Γ₁(N)` restricted to a nebentypus space of cusp forms**, as a
-`ℂ`-linear map `S_k(N, χ) →ₗ[ℂ] S_k(N, χ ∘ ι_Q)`. The cusp-form counterpart of
-`atkinLehnerGamma1CharRestrict`. -/
+/-- *The Atkin–Lehner operator on $`\Gamma_1(N)` restricted to a nebentypus space of cusp forms*, as
+a $`\mathbb{C}`-linear map from $`S_k(N, \chi)` to $`S_k(N, \chi \circ \iota_Q)`. The cusp-form
+counterpart of {name}`atkinLehnerGamma1CharRestrict`. -/
 noncomputable def atkinLehnerGamma1CharCuspRestrict (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     cuspFormCharSpace k χ →ₗ[ℂ]
@@ -325,9 +340,9 @@ noncomputable def atkinLehnerGamma1CharCuspRestrict (hQ : 0 < Q) (hQN : Q ∣ N)
   (atkinLehnerOperatorGamma1Cusp hQ hQN h k).restrict fun _ hf ↦
     atkinLehnerOperatorGamma1Cusp_mem_cuspFormCharSpace hQ hQN h hf
 
-/-- On underlying cusp forms, `atkinLehnerGamma1CharCuspRestrict` is
-`atkinLehnerOperatorGamma1Cusp`. The cusp-form counterpart of
-`coe_atkinLehnerGamma1CharRestrict_apply`, stated for the same reason. -/
+/-- On underlying cusp forms, {name}`atkinLehnerGamma1CharCuspRestrict` is
+{name}`atkinLehnerOperatorGamma1Cusp`. The cusp-form counterpart of
+{name}`coe_atkinLehnerGamma1CharRestrict_apply`, stated for the same reason. -/
 @[simp]
 theorem coe_atkinLehnerGamma1CharCuspRestrict_apply (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (f : cuspFormCharSpace k χ) :
@@ -335,8 +350,8 @@ theorem coe_atkinLehnerGamma1CharCuspRestrict_apply (hQ : 0 < Q) (hQN : Q ∣ N)
       atkinLehnerOperatorGamma1Cusp hQ hQN h k (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   LinearMap.coe_restrict_apply _ _
 
-/-- Replacing `W` by `γ W`, for `γ ∈ Γ₀(N)`, multiplies the matrix read in `GL (Fin 2) ℝ` by `γ`
-on the left. -/
+/-- Replacing $`W` by $`\gamma W`, for $`\gamma \in \Gamma_0(N)`, multiplies the matrix read in
+{lean}`GL (Fin 2) ℝ` by {lean}`γ` on the left. -/
 private theorem atkinLehnerGL_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     atkinLehnerGL hQ (h.mul_left hQN hγ) = mapGL ℝ γ * atkinLehnerGL hQ h := by
@@ -345,9 +360,10 @@ private theorem atkinLehnerGL_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
     Matrix.SpecialLinearGroup.map_apply_coe, algebraMap_int_eq,
     Int.coe_castRingHom, ← Matrix.map_mul_intCast]
 
-/-- **The dependence on the Atkin–Lehner matrix**: replacing `W` by `γ W`, for `γ ∈ Γ₀(N)`,
-precomposes the operator on `M_k(Γ₁(N))` with the diamond operator of `γ`. Every Atkin–Lehner
-matrix for `Q` is of the form `γ W` (`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left`). -/
+/-- *The dependence on the Atkin–Lehner matrix*: replacing $`W` by $`\gamma W`, for
+$`\gamma \in \Gamma_0(N)`, precomposes the operator on $`M_k(\Gamma_1(N))` with the diamond operator
+of {lean}`γ`. Every Atkin–Lehner matrix for {lean}`Q` is of the form $`\gamma W`
+({name}`IsAtkinLehnerMatrix.exists_mem_Gamma0_eq_mul_left`). -/
 theorem atkinLehnerOperatorGamma1_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     atkinLehnerOperatorGamma1 hQ hQN (h.mul_left hQN hγ) k =
@@ -357,8 +373,9 @@ theorem atkinLehnerOperatorGamma1_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
   rw [LinearMap.comp_apply, coe_atkinLehnerOperatorGamma1, coe_atkinLehnerOperatorGamma1,
     coe_diamondOp k _ ⟨γ, hγ⟩ rfl, atkinLehnerGL_mul_left hQ hQN h hγ, SlashAction.slash_mul]
 
-/-- **On `M_k(N, χ)` the operator is determined by `Q` up to a scalar**: replacing `W` by `γ W`
-multiplies `W_Q f` by `χ(d_γ)`, for `d_γ` the diamond label of `γ ∈ Γ₀(N)`. -/
+/-- *On $`M_k(N, \chi)` the operator is determined by {lean}`Q` up to a scalar*: replacing $`W` by
+$`\gamma W` multiplies $`W_Q f` by $`\chi(d_{\gamma})`, for $`d_{\gamma}` the diamond label of
+$`\gamma \in \Gamma_0(N)`. -/
 theorem atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     {χ : (ZMod N)ˣ →* ℂˣ} {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -368,8 +385,8 @@ theorem atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace (hQ : 0 < Q) 
   rw [atkinLehnerOperatorGamma1_mul_left, LinearMap.comp_apply,
     diamondOp_apply_of_mem_modFormCharSpace k χ _ hf, map_smul]
 
-/-- **The dependence on the Atkin–Lehner matrix, on cusp forms**: the `S_k(Γ₁(N))` counterpart of
-`atkinLehnerOperatorGamma1_mul_left`. -/
+/-- *The dependence on the Atkin–Lehner matrix, on cusp forms*: the $`S_k(\Gamma_1(N))` counterpart
+of {name}`atkinLehnerOperatorGamma1_mul_left`. -/
 theorem atkinLehnerOperatorGamma1Cusp_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) (k : ℤ) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     atkinLehnerOperatorGamma1Cusp hQ hQN (h.mul_left hQN hγ) k =
@@ -379,8 +396,8 @@ theorem atkinLehnerOperatorGamma1Cusp_mul_left (hQ : 0 < Q) (hQN : Q ∣ N)
   rw [LinearMap.comp_apply, coe_atkinLehnerOperatorGamma1Cusp, coe_atkinLehnerOperatorGamma1Cusp,
     coe_diamondOpCusp k _ ⟨γ, hγ⟩ rfl, atkinLehnerGL_mul_left hQ hQN h hγ, SlashAction.slash_mul]
 
-/-- **On `S_k(N, χ)` the operator is determined by `Q` up to a scalar**: the cusp-form counterpart
-of `atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace`. -/
+/-- *On $`S_k(N, \chi)` the operator is determined by {lean}`Q` up to a scalar*: the cusp-form
+counterpart of {name}`atkinLehnerOperatorGamma1_mul_left_of_mem_modFormCharSpace`. -/
 theorem atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace (hQ : 0 < Q)
     (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     {χ : (ZMod N)ˣ →* ℂˣ} {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -390,16 +407,16 @@ theorem atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace (hQ : 0 
   rw [atkinLehnerOperatorGamma1Cusp_mul_left, LinearMap.comp_apply,
     diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ _ hf, map_smul]
 
-/-- **At the Fricke matrix the operator is the Fricke operator** `frickeOperator` on
-`M_k(Γ₁(N))`. -/
+/-- *At the Fricke matrix the operator is the Fricke operator* {name}`frickeOperator` on
+$`M_k(\Gamma_1(N))`. -/
 theorem atkinLehnerOperatorGamma1_fricke [NeZero N] (k : ℤ) :
     atkinLehnerOperatorGamma1 (NeZero.pos N) dvd_rfl isAtkinLehnerMatrix_fricke k =
       frickeOperator k :=
   LinearMap.ext fun f ↦ DFunLike.coe_injective <| by
     rw [coe_atkinLehnerOperatorGamma1, coe_frickeOperator, atkinLehnerGL_fricke]
 
-/-- **At the Fricke matrix the cusp-form operator is the Fricke operator** `frickeOperatorCusp`
-on `S_k(Γ₁(N))`. -/
+/-- *At the Fricke matrix the cusp-form operator is the Fricke operator* {name}`frickeOperatorCusp`
+on $`S_k(\Gamma_1(N))`. -/
 theorem atkinLehnerOperatorGamma1Cusp_fricke [NeZero N] (k : ℤ) :
     atkinLehnerOperatorGamma1Cusp (NeZero.pos N) dvd_rfl isAtkinLehnerMatrix_fricke k =
       frickeOperatorCusp k :=
@@ -407,19 +424,22 @@ theorem atkinLehnerOperatorGamma1Cusp_fricke [NeZero N] (k : ℤ) :
     rw [coe_atkinLehnerOperatorGamma1Cusp, coe_frickeOperatorCusp, atkinLehnerGL_fricke]
 
 /-!
-## The square of `W_Q`
+## The square of $`W_Q`
 
-`W * W` is `Q` times an element `γ` of `Γ₀(N)` (`IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self`),
-and the scalar `Q` slashes as `Q ^ (k - 2)`, so on `M_k(Γ₁(N))` the square of `W_Q` is
-`Q ^ (k - 2)` times the diamond operator of `γ`. Its label is `-1` modulo `Q`, and modulo `N / Q`
-it is fixed by `Q * u ≡ W₁₁ ^ 2`. Under Atkin and Li's normalization `W₁₁ ≡ 1` modulo `N / Q`
-(`atkinLiMatrix`) the label is `Q⁻¹` modulo `N / Q`, so on `M_k(N, χ)` with `χ = χ_Q · χ_{N/Q}`
-the square is the constant `Q ^ (k - 2) χ_Q(-1) χ_{N/Q}(Q)⁻¹` of Atkin and Li.
+$`W \cdot W` is $`Q` times an element $`\gamma` of $`\Gamma_0(N)`
+({name}`IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self`), and the scalar $`Q` slashes as
+$`Q^{k - 2}`, so on $`M_k(\Gamma_1(N))` the square of $`W_Q` is $`Q^{k - 2}` times the diamond
+operator of $`\gamma`. Its label is $`-1` modulo $`Q`, and modulo $`N / Q` it is fixed by
+$`Q \cdot u \equiv W_{11}^2`. Under Atkin and Li's normalization $`W_{11} \equiv 1` modulo $`N / Q`
+({name}`atkinLiMatrix`) the label is $`Q^{-1}` modulo $`N / Q`, so on $`M_k(N, \chi)` with
+$`\chi = \chi_Q \cdot \chi_{N/Q}` the square is the constant
+$`Q^{k - 2} \chi_Q(-1) \chi_{N/Q}(Q)^{-1}` of Atkin and Li.
 -/
 
-/-- **The square of `W_Q` on `M_k(Γ₁(N))` is a diamond operator**: `W_Q ∘ W_Q = Q ^ (k - 2) ⟨u⟩`,
-where `u` is the unit that is `-1` modulo `Q` and satisfies `Q * u = W₁₁ ^ 2` modulo `N`, which
-determines it modulo `N / Q` (`IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq`). -/
+/-- *The square of $`W_Q` on $`M_k(\Gamma_1(N))` is a diamond operator*:
+$`W_Q \circ W_Q = Q^{k - 2} \langle u\rangle`, where {lean}`u` is the unit that is $`-1` modulo
+{lean}`Q` and satisfies $`Q \cdot u = W_{11}^2` modulo {lean}`N`, which determines it modulo
+$`N / Q` ({name}`IsAtkinLehnerMatrix.toHomUnits_gamma0Map_of_mul_self_eq`). -/
 theorem atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1 (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {u : (ZMod N)ˣ} (hu : ZMod.unitsMap hQN u = -1)
     (hu' : (Q : ZMod N) * u = ((M 1 1 : ℤ) : ZMod N) ^ 2)
@@ -432,8 +452,8 @@ theorem atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1 (hQ : 0 < Q) (hQN : 
     slash_atkinLehnerGL_slash_atkinLehnerGL_of_mul_self_eq hQ h hsq, FunLike.coe_smul,
     coe_diamondOp k u ⟨γ, hγ⟩ (h.toHomUnits_gamma0Map_of_mul_self_eq hQ.ne' hQN hγ hsq hu hu')]
 
-/-- **The square of `W_Q` on `S_k(Γ₁(N))` is a diamond operator**: the cusp-form counterpart of
-`atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1`. -/
+/-- *The square of $`W_Q` on $`S_k(\Gamma_1(N))` is a diamond operator*: the cusp-form counterpart
+of {name}`atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1`. -/
 theorem atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp (hQ : 0 < Q) (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M) {u : (ZMod N)ˣ} (hu : ZMod.unitsMap hQN u = -1)
     (hu' : (Q : ZMod N) * u = ((M 1 1 : ℤ) : ZMod N) ^ 2)
@@ -446,9 +466,10 @@ theorem atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp (hQ : 0 < Q)
     slash_atkinLehnerGL_slash_atkinLehnerGL_of_mul_self_eq hQ h hsq, FunLike.coe_smul,
     coe_diamondOpCusp k u ⟨γ, hγ⟩ (h.toHomUnits_gamma0Map_of_mul_self_eq hQ.ne' hQN hγ hsq hu hu')]
 
-/-- **Atkin and Li's square of `W_Q` on a nebentypus space**: if the lower-right entry of `W` is
-`1` modulo `N / Q` (as for `atkinLiMatrix`) and `f ∈ M_k(N, χ)` with `χ = χ_Q · χ_{N/Q}` split
-along `N = Q · (N / Q)`, then `W_Q (W_Q f) = Q ^ (k - 2) χ_Q(-1) χ_{N/Q}(Q)⁻¹ f`. -/
+/-- *Atkin and Li's square of $`W_Q` on a nebentypus space*: if the lower-right entry of $`W` is
+$`1` modulo $`N / Q` (as for {name}`atkinLiMatrix`) and $`f \in M_k(N, \chi)` with
+$`\chi = \chi_Q \cdot \chi_{N/Q}` split along $`N = Q \cdot (N / Q)`, then
+$`W_Q (W_Q f) = Q^{k - 2} \chi_Q(-1) \chi_{N/Q}(Q)^{-1} f`. -/
 theorem atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace
     (hQ : 0 < Q) (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M)
     (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1) (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)
@@ -465,8 +486,8 @@ theorem atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSp
     diamondOp_apply_of_mem_modFormCharSpace k _ _ hf, smul_smul,
     h.mul_comp_unitsMap_toHomUnits_gamma0Map_of_mul_self_eq hQ.ne' hQN hM ψ φ hγ hsq]
 
-/-- **Atkin and Li's square of `W_Q` on a nebentypus space of cusp forms**: the cusp-form
-counterpart of `atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`. -/
+/-- *Atkin and Li's square of $`W_Q` on a nebentypus space of cusp forms*: the cusp-form counterpart
+of {name}`atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`. -/
 theorem atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspFormCharSpace
     (hQ : 0 < Q) (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M)
     (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1) (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)
@@ -483,10 +504,11 @@ theorem atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspF
     diamondOpCusp_apply_of_mem_cuspFormCharSpace k _ _ hf, smul_smul,
     h.mul_comp_unitsMap_toHomUnits_gamma0Map_of_mul_self_eq hQ.ne' hQN hM ψ φ hγ hsq]
 
-/-- **Atkin and Li's square of the normalized `𝒲_Q` on a nebentypus space**: under the hypotheses
-of `atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`, the square of
-`𝒲_Q = (√Q) ^ (2 - k) • W_Q` is the constant `χ_Q(-1) χ_{N/Q}(Q)⁻¹`, the square of the normalizer
-cancelling the factor `Q ^ (k - 2)`. -/
+/-- *Atkin and Li's square of the normalized $`\mathcal{W}_Q` on a nebentypus space*: under the
+hypotheses of {name}`atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace`,
+the square of $`\mathcal{W}_Q = (\sqrt{Q})^{2 - k} \cdot W_Q` is the constant
+$`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}`, the square of the normalizer cancelling the factor $`Q^{k - 2}`.
+-/
 theorem atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1
     (hQ : 0 < Q) (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M)
     (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1) (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)
@@ -500,11 +522,12 @@ theorem atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1_atkinLehnerOpera
   rw [atkinLehnerOperatorGamma1_atkinLehnerOperatorGamma1_of_mem_modFormCharSpace hQ hQN h hM ψ φ
     hf, smul_smul, ← mul_assoc, atkinLehnerNormalizer_sq_mul hQ.ne', one_mul]
 
-/-- **Atkin and Li's square of the normalized `𝒲_Q` on a nebentypus space of cusp forms**: under
-the hypotheses of
-`atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspFormCharSpace`, the square
-of `𝒲_Q = (√Q) ^ (2 - k) • W_Q` is the constant `χ_Q(-1) χ_{N/Q}(Q)⁻¹`, the square of the
-normalizer cancelling the factor `Q ^ (k - 2)`. -/
+/-- *Atkin and Li's square of the normalized $`\mathcal{W}_Q` on a nebentypus space of cusp forms*:
+under the hypotheses of
+{name}`atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp_of_mem_cuspFormCharSpace`, the
+square of $`\mathcal{W}_Q = (\sqrt{Q})^{2 - k} \cdot W_Q` is the constant
+$`\chi_Q(-1) \chi_{N/Q}(Q)^{-1}`, the square of the normalizer cancelling the factor $`Q^{k - 2}`.
+-/
 theorem atkinLehnerNormalizer_sq_smul_atkinLehnerOperatorGamma1Cusp_atkinLehnerOperatorGamma1Cusp
     (hQ : 0 < Q) (hQN : Q ∣ N) (h : IsAtkinLehnerMatrix N Q M)
     (hM : ((M 1 1 : ℤ) : ZMod (N / Q)) = 1) (ψ : (ZMod Q)ˣ →* ℂˣ) (φ : (ZMod (N / Q))ˣ →* ℂˣ)

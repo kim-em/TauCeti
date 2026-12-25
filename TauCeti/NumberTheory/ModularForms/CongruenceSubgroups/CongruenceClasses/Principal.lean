@@ -10,36 +10,40 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.CongruenceCl
 import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.Modular.Abelianization
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Congruence classes of `Γ(N)` with coefficients prime to `6 N`
+# Congruence classes of $`\Gamma(N)` with coefficients prime to $`6 N`
 
-Let `A` be an abelian group on which multiplication by `6 N` is injective, for instance a
-finite field `A = 𝔽_q` whose characteristic does not divide `6 N`. Then every congruence class
-of `Γ(N)` with values in `A` is zero: `H¹_cong(Γ(N), A) = 0`. So, for instance,
-`H¹_cong(Γ(3), 𝔽₅) = 0`, while ordinary `H¹(Γ(3), 𝔽₅)` is not zero; the Ihara-type kernel
-bounds at principal level, which say that a kernel consists of congruence classes, then become
-injectivity statements.
+Let $`A` be an abelian group on which multiplication by $`6 N` is injective, for instance a finite
+field $`A = \mathbb{F}_q` whose characteristic does not divide $`6 N`. Then every congruence class
+of $`\Gamma(N)` with values in $`A` is zero: $`H^1_{\mathrm{cong}}(\Gamma(N), A) = 0`. So, for
+instance, $`H^1_{\mathrm{cong}}(\Gamma(3), \mathbb{F}_5) = 0`, while ordinary
+$`H^1(\Gamma(3), \mathbb{F}_5)` is not zero; the Ihara-type kernel bounds at principal level, which
+say that a kernel consists of congruence classes, then become injectivity statements.
 
-The congruence quotients `Γ(N) ⧸ Γ(M)` have no characters with such coefficients. Write `M`
-as a divisor of `N ^ k c` with `c` prime to `N`. Since `γ ≡ 1 mod a` and `d ∣ a` give
-`γ ^ d ≡ 1 mod d a`, the group `Γ(N c) ⧸ Γ(N ^ (k + 1) c)` has exponent dividing `N ^ k`, so a
-character with coefficients in `A` vanishes on `Γ(N c)`. By the Chinese remainder theorem
-`Γ(N) ⧸ Γ(N c) ≅ SL₂(ℤ / c)`, a quotient of `SL₂(ℤ)`, whose abelianization `ℤ/12` has
-exponent dividing `12`; so the character is killed by `12`, hence vanishes.
+The congruence quotients $`\Gamma(N) / \Gamma(M)` have no characters with such coefficients. Write
+$`M` as a divisor of $`N^k c` with $`c` prime to $`N`. Since $`\gamma \equiv 1 \bmod a` and
+$`d \mid a` give $`\gamma^d \equiv 1 \bmod d a`, the group $`\Gamma(N c) / \Gamma(N^{k + 1} c)` has
+exponent dividing $`N^k`, so a character with coefficients in $`A` vanishes on $`\Gamma(N c)`. By
+the Chinese remainder theorem $`\Gamma(N) / \Gamma(N c) \cong \operatorname{SL}_2(\mathbb{Z} / c)`,
+a quotient of $`\operatorname{SL}_2(\mathbb{Z})`, whose abelianization $`\mathbb{Z}/12` has exponent
+dividing $`12`; so the character is killed by $`12`, hence vanishes.
 
 ## Main results
 
-* `CongruenceSubgroup.congruenceClasses_Gamma_eq_bot`: if multiplication by `6 N` is injective
-  on `A`, the congruence classes of `Γ(N)` with values in `A` are zero.
-* `CongruenceSubgroup.congruenceClassesH1_Gamma_eq_bot`: the same for the congruence classes in
-  `H¹(Γ(N), A)` of a trivial representation `A`.
+* {forward}`CongruenceSubgroup.congruenceClasses_Gamma_eq_bot`: if multiplication by $`6 N` is
+  injective on $`A`, the congruence classes of $`\Gamma(N)` with values in $`A` are zero.
+* {forward}`CongruenceSubgroup.congruenceClassesH1_Gamma_eq_bot`: the same for the congruence
+  classes in $`H^1(\Gamma(N), A)` of a trivial representation $`A`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, §4.5, where the
-  vanishing of `H¹_cong(Γ(N), 𝔽_q)` is read off the abelianizations of the finite congruence
-  quotients.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, §4.5, where the
+  vanishing of $`H^1_{\mathrm{cong}}(\Gamma(N), \mathbb{F}_q)` is read off the abelianizations of
+  the finite congruence quotients.
 -/
 
 public section
@@ -52,9 +56,9 @@ namespace CongruenceSubgroup
 
 variable {A : Type*} [AddCommGroup A]
 
-/-- A character of `Γ(N)` vanishing on `Γ(N) ∩ Γ(M)` vanishes on `Γ(N c)`, when `M ∣ N ^ k c`
-and multiplication by `N` is injective on the coefficients: modulo `Γ(N ^ (k + 1) c)`, every
-element of `Γ(N c)` has order dividing `N ^ k`. -/
+/-- A character of $`\Gamma(N)` vanishing on $`\Gamma(N) \cap \Gamma(M)` vanishes on $`\Gamma(N c)`,
+when $`M \mid N^k c` and multiplication by {lean}`N` is injective on the coefficients: modulo
+$`\Gamma(N^{k + 1} c)`, every element of $`\Gamma(N c)` has order dividing $`N^k`. -/
 private theorem apply_eq_zero_of_mem_Gamma_mul {N M k c : ℕ} (hN : IsSMulRegular A N)
     (hM : M ∣ N ^ k * c) {ψ : Additive (Gamma N) →+ A}
     (hψ : ∀ g : Gamma N, (g : SL(2, ℤ)) ∈ Gamma M → ψ (Additive.ofMul g) = 0)
@@ -65,10 +69,10 @@ private theorem apply_eq_zero_of_mem_Gamma_mul {N M k c : ℕ} (hN : IsSMulRegul
   refine hψ _ (Gamma_le_Gamma_of_dvd (hM.trans ?_) (pow_pow_mem_Gamma_pow_mul hg k))
   exact mul_dvd_mul_right (pow_dvd_pow N k.le_succ) c
 
-/-- **Congruence classes of `Γ(N)` vanish with coefficients prime to `6 N`.** If multiplication
-by `6 N` is injective on `A`, for instance for a finite field `A = 𝔽_q` whose characteristic does
-not divide `6 N`, then every character of `Γ(N)` with values in `A` vanishing on some
-`Γ(N) ∩ Γ(m)`, `m > 0`, is zero. -/
+/-- *Congruence classes of $`\Gamma(N)` vanish with coefficients prime to $`6 N`.* If multiplication
+by $`6 N` is injective on {lean}`A`, for instance for a finite field $`A = \mathbb{F}_q` whose
+characteristic does not divide $`6 N`, then every character of $`\Gamma(N)` with values in {lean}`A`
+vanishing on some $`\Gamma(N) \cap \Gamma(m)`, $`m > 0`, is zero. -/
 theorem congruenceClasses_Gamma_eq_bot {R : Type*} [Semiring R] [Module R A] {N : ℕ}
     (hA : IsSMulRegular A (6 * N)) : congruenceClasses (Gamma N) R A = ⊥ := by
   refine eq_bot_iff.mpr fun ψ hψ ↦ (Submodule.mem_bot R).mpr ?_
@@ -104,9 +108,9 @@ theorem congruenceClasses_Gamma_eq_bot {R : Type*} [Semiring R] [Module R A] {N 
     TauCeti.ModularGroup.apply_pow_twelve_eq_one, toAdd_one]
 
 open groupCohomology in
-/-- **`H¹_cong(Γ(N), A) = 0` with coefficients prime to `6 N`.** For a trivial representation
-`A` of `Γ(N)` on which multiplication by `6 N` is injective, the congruence classes in
-`H¹(Γ(N), A)` are zero. -/
+/-- *$`H^1_{\mathrm{cong}}(\Gamma(N), A) = 0` with coefficients prime to $`6 N`.* For a trivial
+representation {lean}`A` of $`\Gamma(N)` on which multiplication by $`6 N` is injective, the
+congruence classes in $`H^1(\Gamma(N), A)` are zero. -/
 theorem congruenceClassesH1_Gamma_eq_bot {k : Type} [CommRing k] {N : ℕ} (A : Rep k (Gamma N))
     [A.IsTrivial] (hA : IsSMulRegular A (6 * N)) : congruenceClassesH1 (Gamma N) A = ⊥ := by
   refine eq_bot_iff.mpr fun x hx ↦ (Submodule.mem_bot k).mpr ?_

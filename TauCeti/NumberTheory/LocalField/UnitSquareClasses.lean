@@ -10,14 +10,16 @@ public import TauCeti.NumberTheory.LocalField.Units.Decomposition
 public import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 
+set_option doc.verso true
+
 /-!
 # Unit square classes of a local field
 
-The image of the integer-ring units in `Kˣ / (Kˣ)²` consists exactly of the classes of even
+The image of the integer-ring units in $`K^x / (K^x)^2` consists exactly of the classes of even
 normalized valuation. The valuation modulo two descends to a surjective homomorphism on square
 classes, with this image as its kernel. Consequently the unit square classes have index two,
 including in residue characteristic two. They are also the image of the depth-zero unit filtration
-`U(K, 0)`, so their number is the relative index of the squares in `U(K, 0)`.
+$`U(K, 0)`, so their number is the relative index of the squares in $`U(K, 0)`.
 
 This subgroup is the intended comparison target for the almost-everywhere reference images of
 the standard integral special orthogonal family in dimension at least three. Its index
@@ -29,8 +31,8 @@ All groups use their canonical topologies.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A and §101.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A and §101.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3.
 -/
 
 public section
@@ -160,14 +162,16 @@ theorem card_unitSquareClasses_of_isUnit_two (h2 : IsUnit (2 : 𝒪[K])) :
   rw [card_unitSquareClasses K (two_ne_zero_of_isUnit_two h2),
     natCastValuation_eq_zero_of_isUnit K _ (by exact_mod_cast h2), pow_zero, mul_one]
 
-/-- A finite compatible extension of `ℚ₂` has `2 · #𝓀[K] ^ e(K/ℚ₂)` unit square classes. -/
+/-- A finite compatible extension of $`\mathbb{Q}_2` has
+$`2 \cdot \#\mathcal{k}[K]^{e(K/\mathbb{Q}_2)}` unit square classes.
+-/
 theorem card_unitSquareClasses_dyadic [FinitePadicExtension K 2] :
     Nat.card (unitSquareClasses K) =
       2 * Nat.card 𝓀[K] ^ absoluteRamificationIndex K 2 := by
   rw [absoluteRamificationIndex_eq_natCastValuation]
   exact card_unitSquareClasses K _
 
-/-- The unit square classes are the image of `U(K, 0)`, the units of valuation one, in the
+/-- The unit square classes are the image of $`U(K, 0)`, the units of valuation one, in the
 square-class quotient. -/
 theorem map_unitFiltration_zero_eq_unitSquareClasses :
     (unitFiltration K 0).map (QuotientGroup.mk' (Subgroup.square Kˣ)) = unitSquareClasses K := by
@@ -183,14 +187,14 @@ theorem map_unitFiltration_zero_eq_unitSquareClasses :
       ((Valuation.integer.integers (valuation K)).valuation_unit u), hu⟩
 
 variable {K} in
-/-- The square class of a unit in `U(K, 0)`, a unit of valuation one, is a unit square class. -/
+/-- The square class of a unit in $`U(K, 0)`, a unit of valuation one, is a unit square class. -/
 theorem mk_mem_unitSquareClasses_of_mem_unitFiltration_zero {x : Kˣ}
     (hx : x ∈ unitFiltration K 0) : (x : Kˣ ⧸ Subgroup.square Kˣ) ∈ unitSquareClasses K := by
   rw [← map_unitFiltration_zero_eq_unitSquareClasses]
   exact Subgroup.mem_map_of_mem _ hx
 
-/-- When two is nonzero, `U(K, 0)` has `2 · q ^ v_K(2)` classes modulo the squares of `Kˣ`, where
-`q` is the cardinality of the residue field. -/
+/-- When two is nonzero, $`U(K, 0)` has $`2 \cdot q^v_K(2)` classes modulo the squares of $`K^x`,
+where $`q` is the cardinality of the residue field. -/
 theorem relIndex_square_unitFiltration_zero (h2 : (2 : K) ≠ 0) :
     (Subgroup.square Kˣ).relIndex (unitFiltration K 0) =
       2 * Nat.card 𝓀[K] ^ natCastValuation K 2 h2 := by
@@ -201,8 +205,8 @@ section Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- Over `ℚ_p`, the unit square classes are exactly the image of `ℤ_pˣ` in the square-class
-quotient, using the usual inclusion of the p-adic integers. -/
+/-- Over $`\mathbb{Q}_p`, the unit square classes are exactly the image of $`\mathbb{Z}_p^x` in the
+square-class quotient, using the usual inclusion of the p-adic integers. -/
 theorem unitSquareClasses_padic_eq_range :
     unitSquareClasses ℚ_[p] =
       ((QuotientGroup.mk' (Subgroup.square ℚ_[p]ˣ)).comp
@@ -230,7 +234,7 @@ theorem mk_mem_unitSquareClasses_padic_iff (a : ℚ_[p]ˣ) :
 
 end Padic
 
-/-- The dyadic field `ℚ₂` has four unit square classes, rather than two. -/
+/-- The dyadic field $`\mathbb{Q}_2` has four unit square classes, rather than two. -/
 theorem card_unitSquareClasses_padic_two : Nat.card (unitSquareClasses ℚ_[2]) = 4 := by
   rw [card_unitSquareClasses_dyadic, Padic.natCard_residueField,
     absoluteRamificationIndex_padic]

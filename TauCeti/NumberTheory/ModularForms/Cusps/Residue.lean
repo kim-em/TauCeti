@@ -7,21 +7,25 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-two relation between cusp constant terms
 
-The constant term of the level-one trace (`ModularForm.trace`) is the sum of the cusp
+The constant term of the level-one trace ({name}`ModularForm.trace`) is the sum of the cusp
 translation constant terms, each multiplied by the width of its orbit. Since there are no
-level-one modular forms of weight two (`ModularForm.levelOne_weight_two_rank_zero`), this
+level-one modular forms of weight two ({name}`ModularForm.levelOne_weight_two_rank_zero`), this
 weighted sum vanishes in weight two.
 
-We use the existing `CuspTranslationOrbit` and its full-coset convention: when the level
-is an integral subgroup containing `-I`, these are the ordinary cusps and their widths.
-Otherwise a cusp of the integral intersection can appear twice, or its translation width
-can be twice its projective width. No choice of projective
-coset representatives is made. The relation holds for every subgroup of finite relative
-index in `SL₂(ℤ)`, with the cusp-form criterion stated for arithmetic determinant-one levels.
+We use the existing {forward_lean (ns := TauCeti.ModularForm)}`CuspTranslationOrbit` and its
+full-coset convention: when the level is an integral subgroup containing $`-I`, these are the
+ordinary cusps and their widths. Otherwise a cusp of the integral intersection can appear twice, or
+its translation width can be twice its projective width. No choice of projective coset
+representatives is made. The relation holds for every subgroup of finite relative index in
+$`\operatorname{SL}_2(\mathbb{Z})`, with the cusp-form criterion stated for arithmetic
+determinant-one levels.
 
 Consequently, to test cuspidality in weight two it suffices to check all but one of the
 cusp translation constant terms. This is the linear restriction on the boundary data in
@@ -31,15 +35,15 @@ the weight-two cusp–Eisenstein decomposition.
 
 The residue relation and cusp-form test are in `TauCeti.ModularForm`.
 
-* `weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`:
+* {forward (full := TauCeti.ModularForm.weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero)}`weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`:
   width-weighted residue relation in weight two.
-* `weight_two_mem_cuspFormSubmodule_iff_forall_ne_constantTermAtCuspTranslationOrbit_eq_zero`:
-  a weight-two modular form is cuspidal if and only if its constant terms vanish at every
-  cusp translation orbit except any one chosen orbit.
+* {forward (full := TauCeti.ModularForm.weight_two_mem_cuspFormSubmodule_iff_forall_ne_constantTermAtCuspTranslationOrbit_eq_zero)}`weight_two_mem_cuspFormSubmodule_iff_forall_ne_constantTermAtCuspTranslationOrbit_eq_zero`:
+  a weight-two modular form is cuspidal if and only if its constant terms vanish at every cusp
+  translation orbit except any one chosen orbit.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§3.1 and 4.2.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§3.1 and 4.2.
 -/
 
 public noncomputable section
@@ -85,7 +89,7 @@ namespace TauCeti.ModularForm
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex 𝒮ℒ]
 variable {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F 𝒢 2]
 
-/-- **The weight-two residue relation**: the width-weighted sum of the constant terms at all
+/-- *The weight-two residue relation*: the width-weighted sum of the constant terms at all
 cusp translation orbits is zero. -/
 theorem weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero
     (f : F) :
@@ -119,7 +123,7 @@ open _root_.ModularForm _root_.Matrix.SpecialLinearGroup
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.HasDetOne] {k : ℤ}
 
-/-- **A weight-two cusp-form test with one cusp omitted.** Vanishing at any one cusp
+/-- *A weight-two cusp-form test with one cusp omitted.* Vanishing at any one cusp
 translation orbit follows from vanishing at all the others. -/
 theorem weight_two_mem_cuspFormSubmodule_iff_forall_ne_constantTermAtCuspTranslationOrbit_eq_zero
     {f : ModularForm 𝒢 2}
@@ -133,7 +137,7 @@ theorem weight_two_mem_cuspFormSubmodule_iff_forall_ne_constantTermAtCuspTransla
     exact weight_two_constantTermAtCuspTranslationOrbit_eq_zero_of_forall_ne f c h
   · exact h c' hc'
 
-/-- **No weight-two form has the same nonzero constant term at every cusp.** If the constant
+/-- *No weight-two form has the same nonzero constant term at every cusp.* If the constant
 terms of a weight-two form at all cusps agree, they vanish. -/
 theorem weight_two_eq_zero_of_forall_constantTermAt_eq {f : ModularForm 𝒢 2} {c : ℂ}
     (h : ∀ γ : SL(2, ℤ), constantTermAt γ f = c) : c = 0 := by

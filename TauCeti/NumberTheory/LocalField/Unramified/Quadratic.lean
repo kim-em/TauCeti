@@ -8,49 +8,55 @@ module
 public import TauCeti.NumberTheory.LocalField.Norm.Quadratic
 public import TauCeti.NumberTheory.LocalField.Unramified.Basic
 import TauCeti.NumberTheory.LocalField.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral bases of unramified quadratic extensions
 
-Let `L/K` be a quadratic extension of nonarchimedean local fields and let `ω ∈ 𝒪[L]`. If the
-discriminant `Tr(ω)² - 4 N(ω)` of `ω` is a unit of `𝒪[K]`, then `L/K` is unramified and
-`(1, ω)` is a basis of `𝒪[L]` over `𝒪[K]`. Indeed `ω` is a root of `X² - Tr(ω) X + N(ω)`
-(`Algebra.IsQuadraticExtension.sq_sub_trace_smul_add_norm_eq_zero`), whose reduction modulo
-`𝓂[K]` is separable. A root of that reduction in `𝓀[K]` would be simple, so by Hensel's lemma
-it would lift to a root in `𝒪[K]`, and `ω` would lie in `K`, where its discriminant vanishes.
-So the residue of `ω` lies outside `𝓀[K]`, the residue degree of `L/K` is two, and
-`(1, ω)` lifts the residue basis `(1, residue 𝒪[L] ω)`.
+Let $`L/K` be a quadratic extension of nonarchimedean local fields and let
+$`\omega \in \mathcal{O}[L]`. If the discriminant $`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` of
+$`\omega` is a unit of $`\mathcal{O}[K]`, then $`L/K` is unramified and $`(1, \omega)` is a basis of
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]`. Indeed $`\omega` is a root of
+$`X^2 - \operatorname{Tr}(\omega) X + N(\omega)`
+({name}`Algebra.IsQuadraticExtension.sq_sub_trace_smul_add_norm_eq_zero`), whose reduction modulo
+$`\mathcal{m}[K]` is separable. A root of that reduction in $`\mathcal{k}[K]` would be simple, so by
+Hensel's lemma it would lift to a root in $`\mathcal{O}[K]`, and $`\omega` would lie in $`K`, where
+its discriminant vanishes. So the residue of $`\omega` lies outside $`\mathcal{k}[K]`, the residue
+degree of $`L/K` is two, and $`(1, \omega)` lifts the residue basis
+$`(1, \operatorname{residue}_{\mathcal{O}[L]}(\omega))`.
 
-The typical generator is `ω = (x - b)/s` for a square root `x ∉ K` of `a ∈ K`, when `2b = s t`
-and `b² - a = s² c` with `t, c ∈ 𝒪[K]`. Its discriminant is `t² - 4c = 4a/s²`. With `b = 0` and
-`s = 1` this is the basis `(1, √a)` for a unit `a` in odd residue characteristic. For the
-nonsquare unit `a` of maximal quadratic defect `4 𝒪[K]`, an attained approximation `b` of `√a`
-and `s = π^{v_K(2)}` give the integral basis of the unramified quadratic extension. These bases,
-with their traces and norms, are the input of the description of unit norms
-`Module.Basis.exists_norm_eq_iff_of_integerRing`.
+The typical generator is $`\omega = (x - b)/s` for a square root $`x \notin K` of $`a \in K`, when
+$`2b = s t` and $`b^2 - a = s^2 c` with $`t, c \in \mathcal{O}[K]`. Its discriminant is
+$`t^2 - 4c = 4a/s^2`. With $`b = 0` and $`s = 1` this is the basis $`(1, \sqrt{a})` for a unit $`a`
+in odd residue characteristic. For the nonsquare unit $`a` of maximal quadratic defect
+$`4 \mathcal{O}[K]`, an attained approximation $`b` of $`\sqrt{a}` and $`s = \pi^{v_K(2)}` give the
+integral basis of the unramified quadratic extension. These bases, with their traces and norms, are
+the input of the description of unit norms {name}`Module.Basis.exists_norm_eq_iff_of_integerRing`.
 
 ## Main results
 
-* `TauCeti.isUnramified_of_isUnit_discrim`: an element of `𝒪[L]` of unit discriminant forces
-  `L/K` to be unramified.
-* `TauCeti.isUnramified_of_sq_add_mul_add_eq_zero`: an integral monic quadratic of unit
+* {forward}`TauCeti.isUnramified_of_isUnit_discrim`: an element of $`\mathcal{O}[L]` of unit
+  discriminant forces $`L/K` to be unramified.
+* {forward}`TauCeti.isUnramified_of_sq_add_mul_add_eq_zero`: an integral monic quadratic of unit
   discriminant gives the same criterion in terms of its coefficients.
-* `TauCeti.isUnramified_iff_exists_isUnit_discrim`,
-  `TauCeti.isUnramified_iff_exists_sq_add_mul_add_eq_zero`: conversely, an unramified quadratic
-  extension has an integral element of unit discriminant, read off from a generator of the residue
-  extension, so both criteria are equivalences.
-* `TauCeti.unramifiedQuadraticBasis`: the basis `(1, ω)` of `𝒪[L]` over `𝒪[K]` for such an
-  element `ω`.
-* `TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`: if `2b = s t`,
-  `b² - a = s² c` and `t² - 4c` is a unit, then `(1, (x - b)/s)` is a basis of `𝒪[L]` over
-  `𝒪[K]`, with `Tr = -t` and `N = c`.
-* `TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit`: in odd residue characteristic, `(1, √a)`
-  is a basis of `𝒪[L]` over `𝒪[K]` for a nonsquare unit `a`.
+* {forward}`TauCeti.isUnramified_iff_exists_isUnit_discrim`,
+  {forward}`TauCeti.isUnramified_iff_exists_sq_add_mul_add_eq_zero`: conversely, an unramified
+  quadratic extension has an integral element of unit discriminant, read off from a generator of the
+  residue extension, so both criteria are equivalences.
+* {forward}`TauCeti.unramifiedQuadraticBasis`: the basis $`(1, \omega)` of $`\mathcal{O}[L]` over
+  $`\mathcal{O}[K]` for such an element $`\omega`.
+* {forward}`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`: if $`2b = s t`,
+  $`b^2 - a = s^2 c` and $`t^2 - 4c` is a unit, then $`(1, (x - b)/s)` is a basis of
+  $`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with $`\operatorname{Tr} = -t` and $`N = c`.
+* {forward}`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit`: in odd residue characteristic,
+  $`(1, \sqrt{a})` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]` for a nonsquare unit $`a`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
 -/
 
 public section
@@ -68,7 +74,7 @@ section Discrim
 
 variable {ω : 𝒪[L]}
 
-/-- An element of `𝒪[L]` of unit discriminant does not lie in `K`. -/
+/-- An element of $`\mathcal{O}[L]` of unit discriminant does not lie in {lean}`K`. -/
 private theorem coe_notMem_range_of_isUnit_discrim
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
     (ω : L) ∉ Set.range (algebraMap K L) := by
@@ -77,10 +83,10 @@ private theorem coe_notMem_range_of_isUnit_discrim
   rw [← coe_trace_integerRing, ← coe_norm_integerRing] at h0
   exact hω.ne_zero (Subtype.ext (by push_cast; exact h0))
 
-/-- The residue of an element of `𝒪[L]` of unit discriminant lies outside the residue field of
-`K`. A root of the reduction of `X² - Tr(ω) X + N(ω)` in `𝓀[K]` would be simple, because the
-discriminant is a unit, and Hensel's lemma would lift it to a root in `𝒪[K]`, putting `ω` in
-`K`. -/
+/-- The residue of an element of $`\mathcal{O}[L]` of unit discriminant lies outside the residue
+field of {lean}`K`. A root of the reduction of $`X^2 - \operatorname{Tr}(\omega) X + N(\omega)` in
+$`\mathcal{k}[K]` would be simple, because the discriminant is a unit, and Hensel's lemma would lift
+it to a root in $`\mathcal{O}[K]`, putting {lean}`ω` in {lean}`K`. -/
 private theorem residue_notMem_range_of_isUnit_discrim
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
     residue 𝒪[L] ω ∉ Set.range (algebraMap 𝓀[K] 𝓀[L]) := by
@@ -106,9 +112,9 @@ private theorem residue_notMem_range_of_isUnit_discrim
   refine coe_notMem_range_of_isUnit_discrim hω ⟨s, ?_⟩
   rw [← Valuation.HasExtension.val_algebraMap (vA := valuation L), hs]
 
-/-- **An element of unit discriminant forces an unramified extension.** If `ω ∈ 𝒪[L]` has
-discriminant `Tr(ω)² - 4 N(ω)` a unit of `𝒪[K]`, then the quadratic extension `L/K` is
-unramified. -/
+/-- *An element of unit discriminant forces an unramified extension.* If
+$`\omega \in \mathcal{O}[L]` has discriminant $`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` a unit of
+$`\mathcal{O}[K]`, then the quadratic extension $`L/K` is unramified. -/
 theorem isUnramified_of_isUnit_discrim
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
     IsUnramified K L := by
@@ -130,9 +136,10 @@ private theorem finrank_residueField_eq_two_of_isUnit_discrim
   rw [← inertiaDegree_def, IsUnramified.inertiaDegree_eq_finrank,
     Algebra.IsQuadraticExtension.finrank_eq_two K L]
 
-/-- **The integral basis of an unramified quadratic extension.** If `ω ∈ 𝒪[L]` has discriminant
-`Tr(ω)² - 4 N(ω)` a unit of `𝒪[K]`, then `(1, ω)` is a basis of `𝒪[L]` over `𝒪[K]`. It lifts the
-basis `(1, residue 𝒪[L] ω)` of the residue extension. -/
+/-- *The integral basis of an unramified quadratic extension.* If $`\omega \in \mathcal{O}[L]` has
+discriminant $`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` a unit of $`\mathcal{O}[K]`, then
+$`(1, \omega)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`. It lifts the basis
+{lean}`(1, residue 𝒪[L] ω)` of the residue extension. -/
 noncomputable def unramifiedQuadraticBasis
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
     Module.Basis (Fin 2) 𝒪[K] 𝒪[L] :=
@@ -142,14 +149,14 @@ noncomputable def unramifiedQuadraticBasis
       (finrank_residueField_eq_two_of_isUnit_discrim hω)) ![1, ω]
     (fun i ↦ by fin_cases i <;> simp)
 
-/-- The first vector of the unramified quadratic basis is `1`. -/
+/-- The first vector of the unramified quadratic basis is $`1`. -/
 @[simp]
 theorem unramifiedQuadraticBasis_zero
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
     unramifiedQuadraticBasis hω 0 = 1 := by
   simp [unramifiedQuadraticBasis]
 
-/-- The second vector of the unramified quadratic basis is `ω`. -/
+/-- The second vector of the unramified quadratic basis is {lean}`ω`. -/
 @[simp]
 theorem unramifiedQuadraticBasis_one
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) :
@@ -182,10 +189,11 @@ theorem isUnramified_of_sq_add_mul_add_eq_zero {t c : 𝒪[K]} (hD : IsUnit (t ^
   apply isUnramified_of_isUnit_discrim (ω := ω)
   simpa only [htr, hn, neg_sq] using hD
 
-/-- **An unramified quadratic extension has an integral element of unit discriminant.** If `L/K`
-is unramified, some `ω ∈ 𝒪[L]`, for instance any lift of an element of `𝓀[L]` outside `𝓀[K]`, has
-discriminant `Tr(ω)² - 4 N(ω)` a unit of `𝒪[K]`. This is the converse of
-`isUnramified_of_isUnit_discrim`. -/
+/-- *An unramified quadratic extension has an integral element of unit discriminant.* If $`L/K` is
+unramified, some $`\omega \in \mathcal{O}[L]`, for instance any lift of an element of
+$`\mathcal{k}[L]` outside $`\mathcal{k}[K]`, has discriminant
+$`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` a unit of $`\mathcal{O}[K]`. This is the converse of
+{name}`isUnramified_of_isUnit_discrim`. -/
 theorem exists_isUnit_discrim_of_isUnramified [IsUnramified K L] :
     ∃ ω : 𝒪[L], IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω) := by
   have : Algebra.IsQuadraticExtension 𝓀[K] 𝓀[L] := ⟨by
@@ -213,17 +221,18 @@ theorem exists_isUnit_discrim_of_isUnramified [IsUnramified K L] :
   rw [← residue_ne_zero_iff_isUnit, map_sub, map_mul, map_pow, map_ofNat]
   exact hD
 
-/-- **The unit-discriminant criterion for unramified quadratic extensions.** A quadratic extension
-`L/K` of local fields is unramified exactly when some `ω ∈ 𝒪[L]` has discriminant
-`Tr(ω)² - 4 N(ω)` a unit of `𝒪[K]`. -/
+/-- *The unit-discriminant criterion for unramified quadratic extensions.* A quadratic extension
+$`L/K` of local fields is unramified exactly when some $`\omega \in \mathcal{O}[L]` has discriminant
+$`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` a unit of $`\mathcal{O}[K]`. -/
 theorem isUnramified_iff_exists_isUnit_discrim :
     IsUnramified K L ↔
       ∃ ω : 𝒪[L], IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω) :=
   ⟨fun _ ↦ exists_isUnit_discrim_of_isUnramified, fun ⟨_, hω⟩ ↦ isUnramified_of_isUnit_discrim hω⟩
 
-/-- **Unramified quadratic extensions are generated by a root of a unit-discriminant quadratic.**
-A quadratic extension `L/K` of local fields is unramified exactly when it contains a root `θ ∉ K`
-of a monic quadratic `X² + t X + c` with `t, c ∈ 𝒪[K]` and `t² - 4c` a unit. -/
+/-- *Unramified quadratic extensions are generated by a root of a unit-discriminant quadratic.* A
+quadratic extension $`L/K` of local fields is unramified exactly when it contains a root
+$`\theta \notin K` of a monic quadratic $`X^2 + t X + c` with $`t, c \in \mathcal{O}[K]` and
+$`t^2 - 4c` a unit. -/
 theorem isUnramified_iff_exists_sq_add_mul_add_eq_zero :
     IsUnramified K L ↔ ∃ t c : 𝒪[K], IsUnit (t ^ 2 - 4 * c) ∧ ∃ θ : L,
       θ ∉ Set.range (algebraMap K L) ∧
@@ -245,11 +254,12 @@ section SquareRoot
 
 variable {x : L} {a b s : K} {t c : 𝒪[K]}
 
-/-- **The integral basis `(1, (x - b)/s)` of an unramified quadratic extension.** Let `x ∈ L`,
-`x ∉ K`, be a square root of `a ∈ K`, and let `b, s ∈ K` with `2b = s t` and
-`b² - a = s² c` for some `t, c ∈ 𝒪[K]` with `t² - 4c` a unit. Then, for `ω = (x - b)/s`, `(1, ω)`
-is a basis of `𝒪[L]` over `𝒪[K]` with `Tr ω = -t` and `N ω = c`. The extension `L/K` is then
-unramified, by `TauCeti.isUnramified_of_isUnit_discrim`. -/
+/-- *The integral basis $`(1, (x - b)/s)` of an unramified quadratic extension.* Let $`x \in L`,
+$`x \notin K`, be a square root of $`a \in K`, and let $`b, s \in K` with $`2b = s t` and
+$`b^2 - a = s^2 c` for some $`t, c \in \mathcal{O}[K]` with $`t^2 - 4c` a unit. Then, for
+$`\omega = (x - b)/s`, $`(1, \omega)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]` with
+$`\operatorname{Tr} \omega = -t` and $`N \omega = c`. The extension $`L/K` is then unramified, by
+{name}`TauCeti.isUnramified_of_isUnit_discrim`. -/
 theorem exists_basis_integerRing_of_sq_eq_of_isUnit_discrim
     (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L a)
     (ht : 2 * b = s * t) (hbc : b ^ 2 - a = s ^ 2 * c) (hdisc : IsUnit (t ^ 2 - 4 * c)) :
@@ -265,9 +275,10 @@ theorem exists_basis_integerRing_of_sq_eq_of_isUnit_discrim
     by rw [unramifiedQuadraticBasis_one, hω], by rw [unramifiedQuadraticBasis_one, htr],
     by rw [unramifiedQuadraticBasis_one, hn]⟩
 
-/-- **The basis `(1, √a)` in odd residue characteristic.** If `2` is a unit of `𝒪[K]` and
-`x ∈ L`, `x ∉ K`, is a square root of a unit `a` of `𝒪[K]`, then `(1, x)` is a basis of `𝒪[L]`
-over `𝒪[K]`, with `Tr x = 0` and `N x = -a`. -/
+/-- *The basis $`(1, \sqrt{a})` in odd residue characteristic.* If $`2` is a unit of
+$`\mathcal{O}[K]` and $`x \in L`, $`x \notin K`, is a square root of a unit {lean}`a` of
+$`\mathcal{O}[K]`, then $`(1, x)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with
+$`\operatorname{Tr} x = 0` and $`N x = -a`. -/
 theorem exists_basis_integerRing_of_sq_eq_of_isUnit (h2 : IsUnit (2 : 𝒪[K])) {a : 𝒪[K]}
     (ha : IsUnit a) (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L a) :
     ∃ B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L], B 0 = 1 ∧ (B 1 : L) = x ∧

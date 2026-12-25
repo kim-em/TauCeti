@@ -10,26 +10,28 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionFiel
 import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.Meromorphic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Separation
 
+set_option doc.verso true
+
 /-!
 # Regularized powers of Fricke functions
 
-The Fricke functions have a common factor `E₄ E₆`, so all their values vanish at the elliptic
-points. The quotients `f_a² / (j - 1728)` and `f_a³ / j`, interpreted as meromorphic functions,
-remove the common zero at `j = 1728` and `j = 0`, respectively. Both quotients are holomorphic
+The Fricke functions have a common factor $`E_4 E_6`, so all their values vanish at the elliptic
+points. The quotients $`f_a^2 / (j - 1728)` and $`f_a^3 / j`, interpreted as meromorphic functions,
+remove the common zero at $`j = 1728` and $`j = 0`, respectively. Both quotients are holomorphic
 on the upper half-plane. Their division-value formulas remain valid at these exceptional
-points, where direct pointwise division of Fricke values would give `0 / 0`.
+points, where direct pointwise division of Fricke values would give $`0 / 0`.
 
-These functions belong to the arithmetic field `F_N`. The `GL₂(ℤ/Nℤ)` action permutes their
-residue indices, and their values at imaginary quadratic points are algebraic. They provide
-division values usable at the exceptional CM points as well as at ordinary points.
-Multiplication matrices multiply the division points in their value formulas; reductions of
-actual units fix their values by
-`modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup`.
+These functions belong to the arithmetic field $`F_N`. The
+$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` action permutes their residue indices, and their
+values at imaginary quadratic points are algebraic. They provide division values usable at the
+exceptional CM points as well as at ordinary points. Multiplication matrices multiply the division
+points in their value formulas; reductions of actual units fix their values by
+{name (full := TauCeti.modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup)}`modularFunctionFieldGLAction_apply_ofQuotient_of_mem_unitPeriodMatrixSubgroup`.
 
 ## References
 
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §6.1.
-* S. Lang, *Elliptic Functions*, 2nd ed., Chapter 6, §§2–3 (Weber functions).
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §6.1.
+* S. Lang, _Elliptic Functions_, 2nd ed., Chapter 6, §§2–3 (Weber functions).
 -/
 
 public noncomputable section
@@ -42,14 +44,14 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- The regularized square `f_a² / (j - 1728)`, given by its holomorphic division-value
-formula even at points where `j = 1728`. -/
+/-- The regularized square $`f_a^2 / (j - 1728)`, given by its holomorphic division-value
+formula even at points where $`j = 1728`. -/
 def frickeSquareFunction (a : Fin 2 → ZMod N) (τ : ℍ) : ℂ :=
   ModularForm.E₄ τ ^ 2 / _root_.ModularForm.discriminant τ *
     EisensteinSeries.weightedG2 (Pi.single a 1) τ ^ 2 / (2 * π * Complex.I) ^ 4
 
-/-- The regularized cube `f_a³ / j`, given by its holomorphic division-value formula
-even at points where `j = 0`. -/
+/-- The regularized cube $`f_a^3 / j`, given by its holomorphic division-value formula
+even at points where $`j = 0`. -/
 def frickeCubeFunction (a : Fin 2 → ZMod N) (τ : ℍ) : ℂ :=
   ModularForm.E₆ τ ^ 3 / _root_.ModularForm.discriminant τ ^ 2 *
     EisensteinSeries.weightedG2 (Pi.single a 1) τ ^ 3 / (2 * π * Complex.I) ^ 6
@@ -138,7 +140,7 @@ theorem frickeCubeFunction_smul (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) (τ : �
   rw [frickeCubeFunction_def, frickeCubeFunction_def, ← hG, h₆, h₁₂]
   field_simp
 
-/-- The regularized squares are `O(exp(2π Im τ))` at infinity. -/
+/-- The regularized squares are $`O(\exp(2\pi \operatorname{Im} \tau))` at infinity. -/
 theorem isBigO_frickeSquareFunction_atImInfty (a : Fin 2 → ZMod N) :
     frickeSquareFunction a =O[atImInfty] fun τ ↦ Real.exp (2 * π * τ.im) := by
   have hΔ := _root_.ModularForm.exp_isBigO_discriminant.inv_rev
@@ -151,7 +153,7 @@ theorem isBigO_frickeSquareFunction_atImInfty (a : Fin 2 → ZMod N) :
       mul_comm, mul_left_comm, mul_assoc]
   · simp [← Real.exp_neg]
 
-/-- The regularized cubes are `O(exp(4π Im τ))` at infinity. -/
+/-- The regularized cubes are $`O(\exp(4\pi \operatorname{Im} \tau))` at infinity. -/
 theorem isBigO_frickeCubeFunction_atImInfty (a : Fin 2 → ZMod N) :
     frickeCubeFunction a =O[atImInfty] fun τ ↦ Real.exp (4 * π * τ.im) := by
   have hΔ := _root_.ModularForm.exp_isBigO_discriminant.inv_rev
@@ -166,7 +168,7 @@ theorem isBigO_frickeCubeFunction_atImInfty (a : Fin 2 → ZMod N) :
     congr 1
     ring
 
-/-- The regularized square as a meromorphic function on the compactified curve `X(N)`. -/
+/-- The regularized square as a meromorphic function on the compactified curve $`X(N)`. -/
 def frickeSquareMeromorphicFunction (a : Fin 2 → ZMod N) :
     MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient :=
   (Gamma N).meromorphicFunctionOfInvariant (frickeSquareFunction a)
@@ -175,7 +177,7 @@ def frickeSquareMeromorphicFunction (a : Fin 2 → ZMod N) :
     (fun _ ↦ ⟨2 * π, by simpa only [frickeSquareFunction_smul] using
       isBigO_frickeSquareFunction_atImInfty _⟩)
 
-/-- The regularized cube as a meromorphic function on the compactified curve `X(N)`. -/
+/-- The regularized cube as a meromorphic function on the compactified curve $`X(N)`. -/
 def frickeCubeMeromorphicFunction (a : Fin 2 → ZMod N) :
     MeromorphicFunction ((Gamma N).map sl2zToPSL2R).CompactifiedQuotient :=
   (Gamma N).meromorphicFunctionOfInvariant (frickeCubeFunction a)
@@ -185,7 +187,7 @@ def frickeCubeMeromorphicFunction (a : Fin 2 → ZMod N) :
       isBigO_frickeCubeFunction_atImInfty _⟩)
 
 /-- The regularized square has the holomorphic division-value formula at every interior point,
-including the zeros of `j - 1728`. -/
+including the zeros of $`j - 1728`. -/
 @[simp]
 theorem frickeSquareMeromorphicFunction_ofQuotient_mk (a : Fin 2 → ZMod N) (τ : ℍ) :
     frickeSquareMeromorphicFunction a (ofQuotient (Quotient.mk _ τ)) =
@@ -193,21 +195,21 @@ theorem frickeSquareMeromorphicFunction_ofQuotient_mk (a : Fin 2 → ZMod N) (τ
   Subgroup.meromorphicFunctionOfInvariant_ofQuotient_mk _ _ _ _ τ
 
 /-- The regularized cube has the holomorphic division-value formula at every interior point,
-including the zeros of `j`. -/
+including the zeros of $`j`. -/
 @[simp]
 theorem frickeCubeMeromorphicFunction_ofQuotient_mk (a : Fin 2 → ZMod N) (τ : ℍ) :
     frickeCubeMeromorphicFunction a (ofQuotient (Quotient.mk _ τ)) =
       (frickeCubeFunction a τ : OnePoint ℂ) :=
   Subgroup.meromorphicFunctionOfInvariant_ofQuotient_mk _ _ _ _ τ
 
-/-- The regularized square, as an arithmetic modular function of level `N`. -/
+/-- The regularized square, as an arithmetic modular function of level {lean}`N`. -/
 def frickeSquareModularFunction (a : Fin 2 → ZMod N) : modularFunctionField N :=
   frickeModularFunction a ^ 2 /
     (modularFunctionFieldMapOfLevelOne N
       ⟨ModularGroup.jMeromorphicFunction,
         ModularGroup.jMeromorphicFunction_mem_coeffSubfield ⊥⟩ - 1728)
 
-/-- The regularized cube, as an arithmetic modular function of level `N`. -/
+/-- The regularized cube, as an arithmetic modular function of level {lean}`N`. -/
 def frickeCubeModularFunction (a : Fin 2 → ZMod N) : modularFunctionField N :=
   frickeModularFunction a ^ 3 /
     modularFunctionFieldMapOfLevelOne N
@@ -215,7 +217,7 @@ def frickeCubeModularFunction (a : Fin 2 → ZMod N) : modularFunctionField N :=
         ModularGroup.jMeromorphicFunction_mem_coeffSubfield ⊥⟩
 
 /-- The arithmetic quotient defining the regularized square agrees with its holomorphic
-construction on the modular curve, including above `j = 1728`. -/
+construction on the modular curve, including above $`j = 1728`. -/
 @[simp]
 theorem coe_frickeSquareModularFunction (a : Fin 2 → ZMod N) :
     (frickeSquareModularFunction a :
@@ -246,7 +248,7 @@ theorem coe_frickeSquareModularFunction (a : Fin 2 → ZMod N) :
   exact congrArg (fun z : ℂ ↦ (z : OnePoint ℂ)) (frickeSquareFunction_mul_j_sub a τ).symm
 
 /-- The arithmetic quotient defining the regularized cube agrees with its holomorphic
-construction on the modular curve, including above `j = 0`. -/
+construction on the modular curve, including above $`j = 0`. -/
 @[simp]
 theorem coe_frickeCubeModularFunction (a : Fin 2 → ZMod N) :
     (frickeCubeModularFunction a :
@@ -303,16 +305,16 @@ theorem frickeCubeModularFunction_neg (a : Fin 2 → ZMod N) :
     frickeCubeModularFunction (-a) = frickeCubeModularFunction a := by
   simp [frickeCubeModularFunction]
 
-/-- The regularized square vanishes precisely at the zeros of `E₄` and of its division value.
-In particular vanishing of `E₆` causes no additional zeros. -/
+/-- The regularized square vanishes precisely at the zeros of $`E_4` and of its division value.
+In particular vanishing of $`E_6` causes no additional zeros. -/
 @[simp]
 theorem frickeSquareFunction_eq_zero_iff (a : Fin 2 → ZMod N) (τ : ℍ) :
     frickeSquareFunction a τ = 0 ↔ ModularForm.E₄ τ = 0 ∨
       EisensteinSeries.weightedG2 (Pi.single a 1) τ = 0 := by
   simp [frickeSquareFunction, _root_.ModularForm.discriminant_ne_zero, Real.pi_ne_zero]
 
-/-- The regularized cube vanishes precisely at the zeros of `E₆` and of its division value.
-In particular vanishing of `E₄` causes no additional zeros. -/
+/-- The regularized cube vanishes precisely at the zeros of $`E_6` and of its division value.
+In particular vanishing of $`E_4` causes no additional zeros. -/
 @[simp]
 theorem frickeCubeFunction_eq_zero_iff (a : Fin 2 → ZMod N) (τ : ℍ) :
     frickeCubeFunction a τ = 0 ↔ ModularForm.E₆ τ = 0 ∨
@@ -320,7 +322,7 @@ theorem frickeCubeFunction_eq_zero_iff (a : Fin 2 → ZMod N) (τ : ℍ) :
   simp [frickeCubeFunction, _root_.ModularForm.discriminant_ne_zero, Real.pi_ne_zero]
 
 /-- Regularized square values at imaginary quadratic points are algebraic, including the
-nonvanishing values at `j = 1728`. No maximal-order hypothesis is required. -/
+nonvanishing values at $`j = 1728`. No maximal-order hypothesis is required. -/
 theorem isAlgebraic_frickeSquareFunction_of_quadratic (r : Fin 2 → ZMod N) {τ : ℍ}
     {a b c : ℤ} (ha : a ≠ 0) (hτ : (a : ℂ) * τ ^ 2 + b * τ + c = 0) :
     IsAlgebraic ℚ (frickeSquareFunction r τ) :=
@@ -328,21 +330,21 @@ theorem isAlgebraic_frickeSquareFunction_of_quadratic (r : Fin 2 → ZMod N) {τ
     (frickeSquareModularFunction r).property ha hτ (by simp)
 
 /-- Regularized cube values at imaginary quadratic points are algebraic, including the
-nonvanishing values at `j = 0`. No maximal-order hypothesis is required. -/
+nonvanishing values at $`j = 0`. No maximal-order hypothesis is required. -/
 theorem isAlgebraic_frickeCubeFunction_of_quadratic (r : Fin 2 → ZMod N) {τ : ℍ}
     {a b c : ℤ} (ha : a ≠ 0) (hτ : (a : ℂ) * τ ^ 2 + b * τ + c = 0) :
     IsAlgebraic ℚ (frickeCubeFunction r τ) :=
   isAlgebraic_of_mem_modularFunctionField_of_quadratic
     (frickeCubeModularFunction r).property ha hτ (by simp)
 
-/-- At every level `N > 1`, some regularized square has a nonzero value at the Gaussian CM
+/-- At every level $`N > 1`, some regularized square has a nonzero value at the Gaussian CM
 point, where every ordinary Fricke value is zero. -/
 theorem exists_frickeSquareFunction_I_ne_zero (hN : N ≠ 1) :
     ∃ a : Fin 2 → ZMod N, a ≠ 0 ∧ frickeSquareFunction a UpperHalfPlane.I ≠ 0 := by
   obtain ⟨a, ha, hv⟩ := EisensteinSeries.exists_weightedG2_single_ne_zero hN UpperHalfPlane.I
   exact ⟨a, ha, by simpa [ModularForm.E₄_I_ne_zero] using hv⟩
 
-/-- At every level `N > 1`, some regularized cube has a nonzero value at the Eisenstein CM
+/-- At every level $`N > 1`, some regularized cube has a nonzero value at the Eisenstein CM
 point, where every ordinary Fricke value is zero. -/
 theorem exists_frickeCubeFunction_ρ_ne_zero (hN : N ≠ 1) :
     ∃ a : Fin 2 → ZMod N, a ≠ 0 ∧ frickeCubeFunction a ρ ≠ 0 := by
@@ -351,7 +353,7 @@ theorem exists_frickeCubeFunction_ρ_ne_zero (hN : N ≠ 1) :
 
 open PeriodPair in
 /-- A multiplication matrix acts on a regularized square value by multiplying its division
-point. The formula is valid at `j = 1728`, where the ordinary Fricke values all vanish. -/
+point. The formula is valid at $`j = 1728`, where the ordinary Fricke values all vanish. -/
 theorem unop_modularFunctionFieldGLAction_frickeSquareModularFunction_apply_of_quadratic
     {τ : ℍ} {B C : ℤ} (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     (z : QuadraticAlgebra ℤ (-C) (-B)) {M : GL (Fin 2) (ZMod N)}
@@ -371,7 +373,7 @@ theorem unop_modularFunctionFieldGLAction_frickeSquareModularFunction_apply_of_q
 
 open PeriodPair in
 /-- A multiplication matrix acts on a regularized cube value by multiplying its division
-point. The formula is valid at `j = 0`, where the ordinary Fricke values all vanish. -/
+point. The formula is valid at $`j = 0`, where the ordinary Fricke values all vanish. -/
 theorem unop_modularFunctionFieldGLAction_frickeCubeModularFunction_apply_of_quadratic
     {τ : ℍ} {B C : ℤ} (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     (z : QuadraticAlgebra ℤ (-C) (-B)) {M : GL (Fin 2) (ZMod N)}

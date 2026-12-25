@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Tame.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inertia images via the tame inertia character
 
-For a continuous homomorphism from the absolute Galois group of a nonarchimedean local field
-to a discrete group, `isCyclic_map_inertiaSubgroup_of_wildInertiaSubgroup_le_ker` proves that
-the inertia image is cyclic when wild inertia lies in the kernel.
-If the target is abelian,
-`card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_wildInertiaSubgroup_le_ker`
-bounds the order of the inertia image using the tame Frobenius relation.
-The hypothesis on wild inertia follows from `wildInertiaSubgroup_le_ker_of_coprime_card` when
-the target order is prime to the residue characteristic.
+For a continuous homomorphism from the absolute Galois group of a nonarchimedean local field to a
+discrete group,
+{forward (full := TauCeti.LocalFieldsRamification.isCyclic_map_inertiaSubgroup_of_wildInertiaSubgroup_le_ker)}`isCyclic_map_inertiaSubgroup_of_wildInertiaSubgroup_le_ker`
+proves that the inertia image is cyclic when wild inertia lies in the kernel. If the target is
+abelian,
+{forward (full := TauCeti.LocalFieldsRamification.card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_wildInertiaSubgroup_le_ker)}`card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_wildInertiaSubgroup_le_ker`
+bounds the order of the inertia image using the tame Frobenius relation. The hypothesis on wild
+inertia follows from
+{name (full := TauCeti.LocalFieldsRamification.wildInertiaSubgroup_le_ker_of_coprime_card)}`wildInertiaSubgroup_le_ker_of_coprime_card`
+when the target order is prime to the residue characteristic.
 -/
 
 public section
@@ -39,7 +44,7 @@ theorem isCyclic_map_inertiaSubgroup_of_wildInertiaSubgroup_le_ker
   exact Subgroup.isCyclic_zpowers (f τ)
 
 /-- The inertia image under a continuous homomorphism to a discrete group of order prime to
-`ringChar 𝓀[K]` is cyclic. -/
+{lean}`ringChar 𝓀[K]` is cyclic. -/
 theorem isCyclic_map_inertiaSubgroup_of_coprime_card
     {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     {A : Type*} [Group A] [TopologicalSpace A] [DiscreteTopology A]
@@ -49,9 +54,9 @@ theorem isCyclic_map_inertiaSubgroup_of_coprime_card
   isCyclic_map_inertiaSubgroup_of_wildInertiaSubgroup_le_ker hf
     (wildInertiaSubgroup_le_ker_of_coprime_card hf hA)
 
-/-- Under a continuous homomorphism `f` from `Gal(Kᵃˡᵍ/K)` to a discrete abelian group killing
-wild inertia, the inertia image has order dividing `Nat.card 𝓀[K] - 1`.
-The bound uses the Frobenius conjugation relation on tame inertia (Serre, *Corps Locaux*, IV §2). -/
+/-- Under a continuous homomorphism {lean}`f` from $`\operatorname{Gal}(K^{alg}/K)` to a discrete
+abelian group killing wild inertia, the inertia image has order dividing {lean}`Nat.card 𝓀[K] - 1`.
+The bound uses the Frobenius conjugation relation on tame inertia (Serre, _Corps Locaux_, IV §2). -/
 theorem card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_wildInertiaSubgroup_le_ker
     {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     {A : Type*} [CommGroup A] [TopologicalSpace A] [DiscreteTopology A]
@@ -73,8 +78,9 @@ theorem card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_wildInertiaSub
   apply mul_left_cancel (a := f τ)
   rw [mul_pow_sub_one (Nat.ne_of_gt Nat.card_pos), ← hpow, mul_one]
 
-/-- Under a continuous homomorphism from `Gal(Kᵃˡᵍ/K)` to a discrete abelian group of order
-prime to `ringChar 𝓀[K]`, the inertia image has order dividing `Nat.card 𝓀[K] - 1`. -/
+/-- Under a continuous homomorphism from $`\operatorname{Gal}(K^{alg}/K)` to a discrete abelian
+group of order prime to {lean}`ringChar 𝓀[K]`, the inertia image has order dividing
+{lean}`Nat.card 𝓀[K] - 1`. -/
 theorem card_map_inertiaSubgroup_dvd_card_residueField_sub_one_of_coprime_card
     {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     {A : Type*} [CommGroup A] [TopologicalSpace A] [DiscreteTopology A]

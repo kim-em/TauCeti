@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.SpinorNorm.Basic
 import Mathlib.GroupTheory.IndexNormal
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Binary
 
+set_option doc.verso true
+
 /-!
 # The orthogonal spinor norm of an anisotropic binary form over a local field
 
-For a nondegenerate anisotropic binary form `Q ≅ ⟨a, b⟩` over a nonarchimedean local field,
-the spinor norm on `SO(Q)` has image the square classes of the norm group of the quadratic
-extension `K(√(-a b))`, an index-two subgroup. The image on `O(Q)` additionally contains the
-class of `a`. It is therefore all square classes exactly when `a` is not a norm; otherwise it
-still has index two. This is the anisotropic binary row of the local spinor-norm calculation.
+For a nondegenerate anisotropic binary form $`Q \cong \langle a, b\rangle` over a nonarchimedean
+local field, the spinor norm on $`\operatorname{SO}(Q)` has image the square classes of the norm
+group of the quadratic extension $`K(\sqrt{-a b})`, an index-two subgroup. The image on $`O(Q)`
+additionally contains the class of $`a`. It is therefore all square classes exactly when $`a` is not
+a norm; otherwise it still has index two. This is the anisotropic binary row of the local
+spinor-norm calculation.
 
 ## Main results
 
@@ -25,7 +28,7 @@ still has index two. This is the anisotropic binary row of the local spinor-norm
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55 and §63.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55 and §63.
 -/
 
 public section
@@ -38,9 +41,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Invertible (2 : K)]
   {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- For an anisotropic binary form `Q ≅ ⟨a, b⟩` over a nonarchimedean local field, the
-orthogonal spinor norm is surjective exactly when `a` is not a norm from `K(√(-a b))`.
-The condition is independent of the chosen diagonalization, as the left side shows. -/
+/-- For an anisotropic binary form $`Q \cong \langle a, b\rangle` over a nonarchimedean local field,
+the orthogonal spinor norm is surjective exactly when {lean}`a` is not a norm from
+$`K(\sqrt{-a b})`. The condition is independent of the chosen diagonalization, as the left side
+shows. -/
 theorem orthogonalSpinorNorm_surjective_iff_not_mem_quadraticNormSubgroup_of_anisotropic_binary
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hani : Q.Anisotropic) {a b : Kˣ}
     (h : Q.Equivalent (weightedSumSquares K ![(a : K), (b : K)])) :

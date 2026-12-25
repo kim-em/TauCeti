@@ -8,25 +8,32 @@ module
 public import TauCeti.NumberTheory.LocalField.Tame.Presentation
 -- Constructing the free-group change of relator needs the arithmetic presentation's bodies.
 import all TauCeti.NumberTheory.LocalField.Tame.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric Frobenius convention for the tame presentation
 
-Arithmetic Frobenius satisfies `σ τ σ⁻¹ = τ ^ q`. Marking its inverse as geometric Frobenius
-instead gives the presentation `⟨γ, τ | γ⁻¹ τ γ = τ ^ q⟩`. This file identifies these two
+Arithmetic Frobenius satisfies $`\sigma \tau \sigma^{-1} = \tau^q`. Marking its inverse as geometric
+Frobenius instead gives the presentation
+$`\langle\gamma, \tau | \gamma^{-1} \tau \gamma = \tau^q\rangle`. This file identifies these two
 profinite presentations, including the images of their marked generators in both directions.
 
-The geometric presentation has the same unramified coordinate as the arithmetic presentation:
-its marked Frobenius has coordinate `zHat.gen⁻¹`. Composing the identification with
-`tameQuotientEquiv` identifies the tame quotient with the geometric presentation, carrying
-the inverse of the chosen arithmetic Frobenius lift to the geometric marked generator.
+The geometric presentation has the same unramified coordinate as the arithmetic presentation: its
+marked Frobenius has coordinate {forward_lean (ns := TauCeti)}`zHat.gen⁻¹`. Composing the
+identification with {forward}`TauCeti.tameQuotientEquiv` identifies the tame quotient with the
+geometric presentation, carrying the inverse of the chosen arithmetic Frobenius lift to the
+geometric marked generator.
 
-The change of presentation uses `presentedProfiniteGroup.congr`, induced by the involution
-of the free profinite group that inverts the Frobenius generator and fixes the inertia generator.
+The change of presentation uses
+{name (full := TauCeti.presentedProfiniteGroup.congr)}`presentedProfiniteGroup.congr`, induced by
+the involution of the free profinite group that inverts the Frobenius generator and fixes the
+inertia generator.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (7.5.2)–(7.5.3).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (7.5.2)–(7.5.3).
 -/
 
 public section
@@ -42,8 +49,8 @@ universe u
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The geometric Iwasawa relator `γ⁻¹ τ γ τ⁻ᵠ`, where `γ = of 0`, `τ = of 1`, and
-`q` is the cardinality of the residue field. -/
+/-- The geometric Iwasawa relator $`\gamma^{-1} \tau \gamma \tau^{-q}`, where $`\gamma = of 0`,
+$`\tau = of 1`, and $`q` is the cardinality of the residue field. -/
 def iwasawaRelatorGeometric : freeProfiniteGroup (ULift.{u} (Fin 2)) :=
   (freeProfiniteGroup.of (ULift.up 0))⁻¹ * freeProfiniteGroup.of (ULift.up 1) *
     freeProfiniteGroup.of (ULift.up 0) *
@@ -57,7 +64,7 @@ theorem iwasawaRelatorGeometric_def :
           (freeProfiniteGroup.of (ULift.up 1) ^ Nat.card 𝓀[K])⁻¹ := (rfl)
 
 /-- The tame presentation with a geometric Frobenius generator:
-`⟨γ, τ | γ⁻¹ τ γ = τ ^ q⟩`. -/
+$`\langle\gamma, \tau | \gamma^{-1} \tau \gamma = \tau^q\rangle`. -/
 abbrev IwasawaGroupGeometric : Type u :=
   presentedProfiniteGroup (ULift.{u} (Fin 2)) {iwasawaRelatorGeometric K}
 
@@ -163,7 +170,7 @@ theorem inv_iwasawaSigmaGeometric_mul_iwasawaTauGeometric_mul :
   simpa using congrArg (iwasawaGeometricEquiv K) (iwasawaSigma_mul_iwasawaTau_mul_inv K)
 
 /-- The unramified coordinate on the geometric presentation, transported from the arithmetic
-presentation. Its Frobenius generator has coordinate `zHat.gen⁻¹`. -/
+presentation. Its Frobenius generator has coordinate {lean}`zHat.gen⁻¹`. -/
 def iwasawaCoordinateGeometric : IwasawaGroupGeometric K →ₜ* zHat.{u} :=
   (iwasawaCoordinate K).comp (iwasawaGeometricEquiv K).symm.toContinuousMonoidHom
 

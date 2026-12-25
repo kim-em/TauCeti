@@ -17,91 +17,104 @@ import TauCeti.NumberTheory.LocalField.Teichmuller
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia subgroup of the absolute Galois group of a local field
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, let `K^{alg}` be
-its algebraic closure, and let `G_K = Field.absoluteGaloisGroup K = Gal(K^{alg}/K)`. This file
-defines the **inertia subgroup**
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, let $`K^{alg}` be
+its algebraic closure, and let $`G_K = \operatorname{Gal}(K^{alg}/K)` (that is,
+{name}`Field.absoluteGaloisGroup` of $`K`). This file defines the *inertia subgroup*
 
-`TauCeti.inertiaSubgroup K ≤ G_K`,
+{forward}`TauCeti.inertiaSubgroup` $`K \le G_K`,
 
-the automorphisms of `K^{alg}` fixing the maximal unramified extension `K^{ur}` of `K` inside
-`K^{alg}`, so that `IntermediateField.fixingSubgroupEquiv` identifies it with `Gal(K^{alg}/K^{ur})`.
-It is a closed normal subgroup, and it sits in the exact sequence
+the automorphisms of $`K^{alg}` fixing the maximal unramified extension $`K^{ur}` of $`K` inside
+$`K^{alg}`, so that {name}`IntermediateField.fixingSubgroupEquiv` identifies it with
+$`\operatorname{Gal}(K^{alg}/K^{ur})`. It is a closed normal subgroup, and it sits in the exact
+sequence
 
-`1 → I_K → G_K → Gal(K^{ur}/K) → 1`
+$`1 \to I_K \to G_K \to \operatorname{Gal}(K^{ur}/K) \to 1`
 
-given by restriction `TauCeti.restrictMaximalUnramifiedHom K`, which is surjective with kernel
-`I_K`; the unramified quotient `G_K ⧸ I_K` is identified with `Gal(K^{ur}/K)` as a topological
-group. Inertia is not open in `G_K`, since `Gal(K^{ur}/K) ≃ ℤ̂` is infinite. A finite separable
-subextension of `K^{alg}/K` is unramified exactly when inertia fixes it, and on a finite normal
-subextension `L` inertia restricts into the inertia group `G_0` of `L/K`.
+given by restriction {forward}`TauCeti.restrictMaximalUnramifiedHom` $`K`, which is surjective with
+kernel $`I_K`; the unramified quotient $`G_K / I_K` is identified with
+$`\operatorname{Gal}(K^{ur}/K)` as a topological group. Inertia is not open in $`G_K`, since
+$`\operatorname{Gal}(K^{ur}/K) \simeq \hat{\mathbb{Z}}` is infinite. A finite separable subextension
+of $`K^{alg}/K` is unramified exactly when inertia fixes it, and on a finite normal subextension
+$`L` inertia restricts into the inertia group $`G_0` of $`L/K`.
 
-An **arithmetic Frobenius lift** is an element of `G_K` restricting to the arithmetic Frobenius
-`TauCeti.maximalUnramifiedFrobenius` of `K^{ur}/K`; equivalently, it raises every root of every
-polynomial `X^{q^f} − X`, `f ≠ 0`, to the `q`-th power. Lifts exist, they form a single left coset
-of `I_K`, and each of them generates `G_K` topologically together with `I_K`.
+An *arithmetic Frobenius lift* is an element of $`G_K` restricting to the arithmetic Frobenius
+{name}`TauCeti.maximalUnramifiedFrobenius` of $`K^{ur}/K`; equivalently, it raises every root of
+every polynomial $`X^{q^f} - X`, $`f \ne 0`, to the $`q`-th power. Lifts exist, they form a single
+left coset of $`I_K`, and each of them generates $`G_K` topologically together with $`I_K`.
 
 ## Main definitions
 
-* `TauCeti.inertiaSubgroup K`: the inertia subgroup `I_K` of `G_K`.
-* `TauCeti.restrictMaximalUnramifiedHom K`: restriction `G_K →* Gal(K^{ur}/K)`.
-* `TauCeti.unramifiedQuotient K`, `TauCeti.unramifiedDegree K`: the quotient `G_K ⧸ I_K` and its
-  canonical quotient map.
-* `TauCeti.quotientInertiaSubgroupEquiv K`: the unramified quotient `G_K ⧸ I_K ≃ₜ* Gal(K^{ur}/K)`.
-* `TauCeti.IsArithFrobeniusLift K σ`: `σ ∈ G_K` restricts to the arithmetic Frobenius of `K^{ur}`.
-* `TauCeti.arithFrobLift K`: a chosen arithmetic Frobenius lift.
-* `TauCeti.unramifiedQuotientEquivZHat K`, `TauCeti.unramifiedZHatHom K`: the identification
-  `G_K ⧸ I_K ≃ₜ* ℤ̂` through `Gal(K^{ur}/K)`, and the projection `G_K →ₜ* ℤ̂`.
+* {forward}`TauCeti.inertiaSubgroup` $`K`: the inertia subgroup $`I_K` of $`G_K`.
+* {forward}`TauCeti.restrictMaximalUnramifiedHom` $`K`: restriction from $`G_K` to
+  $`\operatorname{Gal}(K^{ur}/K)`.
+* {forward}`TauCeti.unramifiedQuotient` $`K`, {forward}`TauCeti.unramifiedDegree` $`K`: the quotient
+  $`G_K / I_K` and its canonical quotient map.
+* {forward}`TauCeti.quotientInertiaSubgroupEquiv` $`K`: the unramified quotient
+  $`G_K / I_K \simeq_{\mathrm{t}*} \operatorname{Gal}(K^{ur}/K)`.
+* {forward}`TauCeti.IsArithFrobeniusLift` $`K` σ: $`\sigma \in G_K` restricts to the arithmetic
+  Frobenius of $`K^{ur}`.
+* {forward}`TauCeti.arithFrobLift` $`K`: a chosen arithmetic Frobenius lift.
+* {forward}`TauCeti.unramifiedQuotientEquivZHat` $`K`, {forward}`TauCeti.unramifiedZHatHom` $`K`:
+  the identification $`G_K / I_K \simeq_{\mathrm{t}*} \hat{\mathbb{Z}}` through
+  $`\operatorname{Gal}(K^{ur}/K)`, and the projection from $`G_K` to $`\hat{\mathbb{Z}}`, a
+  continuous homomorphism.
 
 ## Main results
 
-* `TauCeti.mem_inertiaSubgroup_iff_pow_natCard_pow_eq_self`: `σ ∈ I_K` exactly when `σ` fixes the
-  roots of the polynomials `X^{q^f} − X`.
-* `TauCeti.apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one`: `I_K` fixes the roots of unity of
-  order prime to the residue characteristic.
-* `TauCeti.isClosed_inertiaSubgroup`, `TauCeti.inertiaSubgroup_normal`: `I_K` is closed and normal.
-* `TauCeti.maximalUnramifiedExtension_eq_fixedField_inf_separableClosure`: conversely, `K^{ur}` is
-  the separable part of the field fixed by `I_K`.
-* `TauCeti.not_isOpen_inertiaSubgroup`: `I_K` is not open in `G_K`.
-* `TauCeti.restrictMaximalUnramifiedHom_surjective`, `TauCeti.ker_restrictMaximalUnramifiedHom`:
-  restriction `G_K → Gal(K^{ur}/K)` is surjective with kernel `I_K`.
-* `TauCeti.unramifiedDegree_surjective`, `TauCeti.continuous_unramifiedDegree`,
-  `TauCeti.ker_unramifiedDegree`: the quotient map `G_K → G_K ⧸ I_K` is a continuous surjection
-  with kernel `I_K`.
-* `TauCeti.inertiaSubgroup_le_fixingSubgroup_iff`: a finite separable subextension is unramified
-  exactly when `I_K` fixes it.
-* `TauCeti.restrictNormal_mem_lowerRamificationGroup_zero`: the restriction of an element of `I_K`
-  to a finite normal subextension `L` lies in the inertia group `G_0` of `L/K`.
-* `TauCeti.isArithFrobeniusLift_iff`, `TauCeti.exists_isArithFrobeniusLift`,
-  `TauCeti.IsArithFrobeniusLift.setOf_eq_leftCoset`: the arithmetic Frobenius lifts are
-  characterised by their action on the roots of the polynomials `X^{q^f} − X`, exist, and form a
-  left coset of `I_K`.
-* `TauCeti.restrictMaximalUnramifiedHom_eq_frobenius_pow_iff`: more generally, `σ` acts on
-  `K^{ur}` as the `n`-th power of Frobenius exactly when it raises the roots of the polynomials
-  `X^{q^f} − X` to the `q^n`-th power.
-* `TauCeti.IsArithFrobeniusLift.apply_of_pow_eq_one`: a Frobenius lift acts on the roots of unity
-  of order prime to the residue characteristic by `ζ ↦ ζ ^ q`.
-* `TauCeti.IsArithFrobeniusLift.restrictNormalHom_unramifiedExtension_eq_frobeniusAlgEquiv`,
-  `TauCeti.IsArithFrobeniusLift.zpowers_restrictNormalHom_unramifiedExtension`: a Frobenius lift
-  restricts to the arithmetic Frobenius of the unramified extension of each degree `f`, which it
-  therefore generates.
-* `TauCeti.IsArithFrobeniusLift.restrictNormal_smul_residueField_eq_pow`: on a finite normal
-  subextension `L`, a Frobenius lift acts on the residue field of `L` by `x ↦ x ^ q`.
-* `TauCeti.IsArithFrobeniusLift.topologicalClosure_zpowers_sup_inertiaSubgroup`: a Frobenius lift
-  and `I_K` generate `G_K` topologically.
-* `TauCeti.unramifiedZHatHom_surjective`, `TauCeti.ker_unramifiedZHatHom`,
-  `TauCeti.unramifiedZHatHom_eq_gen_iff`: the projection `G_K → ℤ̂` is surjective with kernel
-  `I_K`, and sends `σ` to `zHat.gen` exactly when `σ` is an arithmetic Frobenius lift.
-* `TauCeti.exists_eq_comp_unramifiedZHatHom`: a continuous homomorphism on `G_K` trivial on `I_K`
-  factors through `G_K → ℤ̂`.
+* {forward}`TauCeti.mem_inertiaSubgroup_iff_pow_natCard_pow_eq_self`: $`\sigma \in I_K` exactly when
+  $`\sigma` fixes the roots of the polynomials $`X^{q^f} - X`.
+* {forward}`TauCeti.apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one`: $`I_K` fixes the roots of
+  unity of order prime to the residue characteristic.
+* {forward}`TauCeti.isClosed_inertiaSubgroup`, {forward}`TauCeti.inertiaSubgroup_normal`: $`I_K` is
+  closed and normal.
+* {forward}`TauCeti.maximalUnramifiedExtension_eq_fixedField_inf_separableClosure`: conversely,
+  $`K^{ur}` is the separable part of the field fixed by $`I_K`.
+* {forward}`TauCeti.not_isOpen_inertiaSubgroup`: $`I_K` is not open in $`G_K`.
+* {forward}`TauCeti.restrictMaximalUnramifiedHom_surjective`,
+  {forward}`TauCeti.ker_restrictMaximalUnramifiedHom`: restriction
+  $`G_K \to \operatorname{Gal}(K^{ur}/K)` is surjective with kernel $`I_K`.
+* {forward}`TauCeti.unramifiedDegree_surjective`, {forward}`TauCeti.continuous_unramifiedDegree`,
+  {forward}`TauCeti.ker_unramifiedDegree`: the quotient map $`G_K \to G_K / I_K` is a continuous
+  surjection with kernel $`I_K`.
+* {forward}`TauCeti.inertiaSubgroup_le_fixingSubgroup_iff`: a finite separable subextension is
+  unramified exactly when $`I_K` fixes it.
+* {forward}`TauCeti.restrictNormal_mem_lowerRamificationGroup_zero`: the restriction of an element
+  of $`I_K` to a finite normal subextension $`L` lies in the inertia group $`G_0` of $`L/K`.
+* {forward}`TauCeti.isArithFrobeniusLift_iff`, {forward}`TauCeti.exists_isArithFrobeniusLift`,
+  {forward}`TauCeti.IsArithFrobeniusLift.setOf_eq_leftCoset`: the arithmetic Frobenius lifts are
+  characterised by their action on the roots of the polynomials $`X^{q^f} - X`, exist, and form a
+  left coset of $`I_K`.
+* {forward}`TauCeti.restrictMaximalUnramifiedHom_eq_frobenius_pow_iff`: more generally, $`\sigma`
+  acts on $`K^{ur}` as the $`n`-th power of Frobenius exactly when it raises the roots of the
+  polynomials $`X^{q^f} - X` to the $`q^n`-th power.
+* {forward}`TauCeti.IsArithFrobeniusLift.apply_of_pow_eq_one`: a Frobenius lift acts on the roots of
+  unity of order prime to the residue characteristic by $`\zeta \mapsto \zeta^q`.
+* {forward}`TauCeti.IsArithFrobeniusLift.restrictNormalHom_unramifiedExtension_eq_frobeniusAlgEquiv`,
+  {forward}`TauCeti.IsArithFrobeniusLift.zpowers_restrictNormalHom_unramifiedExtension`: a Frobenius
+  lift restricts to the arithmetic Frobenius of the unramified extension of each degree $`f`, which
+  it therefore generates.
+* {forward}`TauCeti.IsArithFrobeniusLift.restrictNormal_smul_residueField_eq_pow`: on a finite
+  normal subextension $`L`, a Frobenius lift acts on the residue field of $`L` by $`x \mapsto x^q`.
+* {forward}`TauCeti.IsArithFrobeniusLift.topologicalClosure_zpowers_sup_inertiaSubgroup`: a
+  Frobenius lift and $`I_K` generate $`G_K` topologically.
+* {forward}`TauCeti.unramifiedZHatHom_surjective`, {forward}`TauCeti.ker_unramifiedZHatHom`,
+  {forward}`TauCeti.unramifiedZHatHom_eq_gen_iff`: the projection $`G_K \to \hat{\mathbb{Z}}` is
+  surjective with kernel $`I_K`, and sends $`\sigma` to {name (full := TauCeti.zHat.gen)}`zHat.gen`
+  exactly when $`\sigma` is an arithmetic Frobenius lift.
+* {forward}`TauCeti.exists_eq_comp_unramifiedZHatHom`: a continuous homomorphism on $`G_K` trivial
+  on $`I_K` factors through $`G_K \to \hat{\mathbb{Z}}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9.
 -/
 
 public section
@@ -116,9 +129,10 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 
 /-! ### The inertia subgroup -/
 
-/-- **The inertia subgroup** `I_K` of the absolute Galois group of a nonarchimedean local field `K`:
-the automorphisms of the algebraic closure fixing the maximal unramified extension `K^{ur}`. Through
-`IntermediateField.fixingSubgroupEquiv` it is `Gal(K^{alg}/K^{ur})`. -/
+/-- *The inertia subgroup* $`I_K` of the absolute Galois group of a nonarchimedean local field
+{lean}`K`: the automorphisms of the algebraic closure fixing the maximal unramified extension
+$`K^{ur}`. Through {name}`IntermediateField.fixingSubgroupEquiv` it is
+$`\operatorname{Gal}(K^{alg}/K^{ur})`. -/
 def inertiaSubgroup : Subgroup (Field.absoluteGaloisGroup K) :=
   (maximalUnramifiedExtension K (AlgebraicClosure K)).fixingSubgroup
 
@@ -139,9 +153,9 @@ theorem mem_inertiaSubgroup_iff {σ : Field.absoluteGaloisGroup K} :
   mem_fixingSubgroup_iff _ _
 
 variable {K} in
-/-- **Inertia, through the roots of `X^{q^f} − X`.** An automorphism of `K^{alg}` lies in the
-inertia subgroup exactly when it fixes every root of every polynomial `X^{q^f} − X` with `f ≠ 0`,
-where `q` is the cardinality of the residue field of `K`. -/
+/-- *Inertia, through the roots of $`X^{q^f} - X`.* An automorphism of $`K^{alg}` lies in the
+inertia subgroup exactly when it fixes every root of every polynomial $`X^{q^f} - X` with
+$`f \ne 0`, where $`q` is the cardinality of the residue field of {lean}`K`. -/
 theorem mem_inertiaSubgroup_iff_pow_natCard_pow_eq_self {σ : Field.absoluteGaloisGroup K} :
     σ ∈ inertiaSubgroup K ↔
       ∀ (x : AlgebraicClosure K) (f : ℕ), f ≠ 0 → x ^ Nat.card 𝓀[K] ^ f = x →
@@ -155,46 +169,47 @@ theorem mem_inertiaSubgroup_iff_pow_natCard_pow_eq_self {σ : Field.absoluteGalo
   exact (mem_fixedField_zpowers_iff _ x).1 (hle hx)
 
 variable {K} in
-/-- **Inertia fixes the roots of unity of order prime to `p`.** If `m` is prime to the residue
-characteristic of `K`, every `m`-th root of unity of `K^{alg}` lies in the maximal unramified
-extension by `TauCeti.mem_maximalUnramifiedExtension_of_pow_eq_one`, and is therefore fixed by the
-inertia subgroup. -/
+/-- *Inertia fixes the roots of unity of order prime to $`p`.* If {lean}`m` is prime to the residue
+characteristic of {lean}`K`, every {lean}`m`-th root of unity of $`K^{alg}` lies in the maximal
+unramified extension by {name}`TauCeti.mem_maximalUnramifiedExtension_of_pow_eq_one`, and is
+therefore fixed by the inertia subgroup. -/
 theorem apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K]))
     {ζ : AlgebraicClosure K} (hζ : ζ ^ m = 1) : σ ζ = ζ :=
   mem_inertiaSubgroup_iff.1 hσ ζ <| mem_maximalUnramifiedExtension_of_pow_eq_one
     ((CharP.prime_ringChar 𝓀[K]).coprime_iff_not_dvd.1 hm.symm) hζ
 
-/-- **The inertia subgroup is closed** in the Krull topology. -/
+/-- *The inertia subgroup is closed* in the Krull topology. -/
 theorem isClosed_inertiaSubgroup :
     IsClosed (inertiaSubgroup K : Set (Field.absoluteGaloisGroup K)) :=
   fixingSubgroup_isClosed_of_isAlgebraic _
 
-/-- **The inertia subgroup is normal**, since `K^{ur}/K` is normal. -/
+/-- *The inertia subgroup is normal*, since $`K^{ur}/K` is normal. -/
 instance inertiaSubgroup_normal : (inertiaSubgroup K).Normal :=
   (maximalUnramifiedExtension K (AlgebraicClosure K)).fixingSubgroup_normal
 
-/-- **The maximal unramified extension is cut out by inertia**: `K^{ur}` is the separable part of
-the field fixed by `I_K`. The intersection with the separable closure cannot be dropped: in
-positive characteristic every fixed field contains the purely inseparable closure of `K`, which is
+/-- *The maximal unramified extension is cut out by inertia*: $`K^{ur}` is the separable part of the
+field fixed by $`I_K`. The intersection with the separable closure cannot be dropped: in positive
+characteristic every fixed field contains the purely inseparable closure of {lean}`K`, which is
 ramified. -/
 theorem maximalUnramifiedExtension_eq_fixedField_inf_separableClosure :
     maximalUnramifiedExtension K (AlgebraicClosure K) =
       fixedField (inertiaSubgroup K) ⊓ separableClosure K (AlgebraicClosure K) :=
   (fixedField_fixingSubgroup_inf_separableClosure (le_separableClosure K _ _)).symm
 
-/-! ### The exact sequence `1 → I_K → G_K → Gal(K^{ur}/K) → 1` -/
+/-! ### The exact sequence $`1 \to I_K \to G_K \to \operatorname{Gal}(K^{ur}/K) \to 1` -/
 
-/-- Restriction of automorphisms of `K^{alg}` to the maximal unramified extension, as a homomorphism
-`G_K →* Gal(K^{ur}/K)`. It is `AlgEquiv.restrictNormalHom`, typed at `Field.absoluteGaloisGroup K`,
-whose group structure is not reducibly that of `Gal(K^{alg}/K)`. -/
+/-- Restriction of automorphisms of $`K^{alg}` to the maximal unramified extension, as a
+homomorphism from $`G_K` to $`\operatorname{Gal}(K^{ur}/K)`. It is
+{name}`AlgEquiv.restrictNormalHom`, typed at {lean}`Field.absoluteGaloisGroup K`, whose group
+structure is not reducibly that of $`\operatorname{Gal}(K^{alg}/K)`. -/
 def restrictMaximalUnramifiedHom :
     Field.absoluteGaloisGroup K →* Gal(maximalUnramifiedExtension K (AlgebraicClosure K)/K) :=
   AlgEquiv.restrictNormalHom _
 
 variable {K} in
-/-- Restricting `σ` to `K^{ur}` agrees with `σ` on underlying elements: its value at `x ∈ K^{ur}`
-is `σ x`. -/
+/-- Restricting {lean}`σ` to $`K^{ur}` agrees with {lean}`σ` on underlying elements: its value at
+$`x \in K^{ur}` is $`\sigma x`. -/
 @[simp]
 theorem restrictMaximalUnramifiedHom_coe_apply (σ : Field.absoluteGaloisGroup K)
     (x : maximalUnramifiedExtension K (AlgebraicClosure K)) :
@@ -202,40 +217,40 @@ theorem restrictMaximalUnramifiedHom_coe_apply (σ : Field.absoluteGaloisGroup K
       DFunLike.coe (F := Gal(AlgebraicClosure K/K)) σ (x : AlgebraicClosure K) :=
   AlgEquiv.restrictNormal_commutes _ _ x
 
-/-- Restriction to `K^{ur}` is continuous. -/
+/-- Restriction to $`K^{ur}` is continuous. -/
 theorem continuous_restrictMaximalUnramifiedHom : Continuous (restrictMaximalUnramifiedHom K) :=
   InfiniteGalois.restrictNormalHom_continuous _
 
-/-- **Restriction to `K^{ur}` is surjective**: every automorphism of `K^{ur}/K` extends to
-`K^{alg}`. -/
+/-- *Restriction to $`K^{ur}` is surjective*: every automorphism of $`K^{ur}/K` extends to
+$`K^{alg}`. -/
 theorem restrictMaximalUnramifiedHom_surjective :
     Function.Surjective (restrictMaximalUnramifiedHom K) :=
   AlgEquiv.restrictNormalHom_surjective _
 
-/-- **The inertia subgroup is the kernel of restriction to `K^{ur}`**. With
-`TauCeti.restrictMaximalUnramifiedHom_surjective`, this is the exactness of
-`1 → I_K → G_K → Gal(K^{ur}/K) → 1`. -/
+/-- *The inertia subgroup is the kernel of restriction to $`K^{ur}`*. With
+{name}`TauCeti.restrictMaximalUnramifiedHom_surjective`, this is the exactness of
+$`1 \to I_K \to G_K \to \operatorname{Gal}(K^{ur}/K) \to 1`. -/
 theorem ker_restrictMaximalUnramifiedHom :
     (restrictMaximalUnramifiedHom K).ker = inertiaSubgroup K :=
   restrictNormalHom_ker _
 
-/-- **The unramified quotient** `G_K ⧸ I_K` of the absolute Galois group. -/
+/-- *The unramified quotient* $`G_K / I_K` of the absolute Galois group. -/
 abbrev unramifiedQuotient := Field.absoluteGaloisGroup K ⧸ inertiaSubgroup K
 
 /-- The canonical quotient map from the absolute Galois group to its unramified quotient. -/
 def unramifiedDegree : Field.absoluteGaloisGroup K →* unramifiedQuotient K :=
   QuotientGroup.mk' (inertiaSubgroup K)
 
-/-- The unramified degree map sends `σ` to its coset in `G_K ⧸ I_K`. -/
+/-- The unramified degree map sends {lean}`σ` to its coset in $`G_K / I_K`. -/
 theorem unramifiedDegree_apply (σ : Field.absoluteGaloisGroup K) :
     unramifiedDegree K σ = (σ : unramifiedQuotient K) :=
   (rfl)
 
-/-- The unramified degree map `G_K → G_K ⧸ I_K` is surjective. -/
+/-- The unramified degree map $`G_K \to G_K / I_K` is surjective. -/
 theorem unramifiedDegree_surjective : Function.Surjective (unramifiedDegree K) :=
   QuotientGroup.mk'_surjective _
 
-/-- The unramified degree map `G_K → G_K ⧸ I_K` is continuous. -/
+/-- The unramified degree map $`G_K \to G_K / I_K` is continuous. -/
 theorem continuous_unramifiedDegree : Continuous (unramifiedDegree K) :=
   continuous_quot_mk
 
@@ -244,14 +259,16 @@ theorem ker_unramifiedDegree : (unramifiedDegree K).ker = inertiaSubgroup K :=
   QuotientGroup.ker_mk' _
 
 variable {K} in
-/-- The unramified degree of `σ` is trivial exactly when `σ` lies in the inertia subgroup. -/
+/-- The unramified degree of {lean}`σ` is trivial exactly when {lean}`σ` lies in the inertia
+subgroup. -/
 @[simp]
 theorem unramifiedDegree_eq_one_iff {σ : Field.absoluteGaloisGroup K} :
     unramifiedDegree K σ = 1 ↔ σ ∈ inertiaSubgroup K :=
   QuotientGroup.eq_one_iff σ
 
-/-- **The unramified quotient** of the absolute Galois group: restriction to the maximal unramified
-extension induces an isomorphism of topological groups `G_K ⧸ I_K ≃ₜ* Gal(K^{ur}/K)`. -/
+/-- *The unramified quotient* of the absolute Galois group: restriction to the maximal unramified
+extension induces an isomorphism of topological groups
+$`G_K / I_K \simeq_{\mathrm{t}*} \operatorname{Gal}(K^{ur}/K)`. -/
 def quotientInertiaSubgroupEquiv :
     unramifiedQuotient K ≃ₜ*
       Gal(maximalUnramifiedExtension K (AlgebraicClosure K)/K) :=
@@ -259,8 +276,8 @@ def quotientInertiaSubgroupEquiv :
   absoluteGaloisGroupQuotientEquiv K (maximalUnramifiedExtension K (AlgebraicClosure K))
 
 variable {K} in
-/-- Identifying the unramified quotient with `Gal(K^{ur}/K)` carries the unramified degree of `σ`
-to its restriction to `K^{ur}`. -/
+/-- Identifying the unramified quotient with $`\operatorname{Gal}(K^{ur}/K)` carries the unramified
+degree of {lean}`σ` to its restriction to $`K^{ur}`. -/
 @[simp]
 theorem quotientInertiaSubgroupEquiv_unramifiedDegree (σ : Field.absoluteGaloisGroup K) :
     quotientInertiaSubgroupEquiv K (unramifiedDegree K σ) =
@@ -269,9 +286,9 @@ theorem quotientInertiaSubgroupEquiv_unramifiedDegree (σ : Field.absoluteGalois
   absoluteGaloisGroupQuotientEquiv_mk σ
 
 variable {K} in
-/-- The inverse identification of `Gal(K^{ur}/K)` with the unramified quotient sends the
-restriction of `σ` to `K^{ur}` back to the unramified degree of `σ`; with
-`TauCeti.restrictMaximalUnramifiedHom_surjective` this computes it on every element. -/
+/-- The inverse identification of $`\operatorname{Gal}(K^{ur}/K)` with the unramified quotient sends
+the restriction of {lean}`σ` to $`K^{ur}` back to the unramified degree of {lean}`σ`; with
+{name}`TauCeti.restrictMaximalUnramifiedHom_surjective` this computes it on every element. -/
 @[simp]
 theorem quotientInertiaSubgroupEquiv_symm_restrictMaximalUnramifiedHom
     (σ : Field.absoluteGaloisGroup K) :
@@ -280,8 +297,8 @@ theorem quotientInertiaSubgroupEquiv_symm_restrictMaximalUnramifiedHom
   -- `restrictMaximalUnramifiedHom K` is by definition `AlgEquiv.restrictNormalHom`.
   absoluteGaloisGroupQuotientEquiv_symm_restrictNormalHom σ
 
-/-- **Inertia is not open in `G_K`.** Otherwise `G_K ⧸ I_K ≃ ℤ̂` would be finite, since `G_K` is
-compact; but `ℤ` embeds into `ℤ̂`. -/
+/-- *Inertia is not open in $`G_K`.* Otherwise $`G_K / I_K \simeq \hat{\mathbb{Z}}` would be finite,
+since $`G_K` is compact; but $`\mathbb{Z}` embeds into $`\hat{\mathbb{Z}}`. -/
 theorem not_isOpen_inertiaSubgroup :
     ¬ IsOpen (inertiaSubgroup K : Set (Field.absoluteGaloisGroup K)) := fun h ↦ by
   have := Subgroup.quotient_finite_of_isOpen (inertiaSubgroup K) h
@@ -291,12 +308,12 @@ theorem not_isOpen_inertiaSubgroup :
   exact not_finite ℤ
 
 variable {K} in
-/-- **Unramified subextensions are those fixed by inertia.** A finite separable subextension `E` of
-`K^{alg}/K`, with a structure of nonarchimedean local field compatible with `K`, is unramified over
-`K` exactly when every element of the inertia subgroup fixes it.
+/-- *Unramified subextensions are those fixed by inertia.* A finite separable subextension {lean}`E`
+of $`K^{alg}/K`, with a structure of nonarchimedean local field compatible with {lean}`K`, is
+unramified over {lean}`K` exactly when every element of the inertia subgroup fixes it.
 
-Separability cannot be dropped: in positive characteristic a purely inseparable extension of `K`
-is fixed by all of `G_K`, but it is ramified. -/
+Separability cannot be dropped: in positive characteristic a purely inseparable extension of
+{lean}`K` is fixed by all of $`G_K`, but it is ramified. -/
 theorem inertiaSubgroup_le_fixingSubgroup_iff (E : IntermediateField K (AlgebraicClosure K))
     [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E] [ValuativeExtension K E]
     [Algebra.IsSeparable K E] :
@@ -309,8 +326,9 @@ theorem inertiaSubgroup_le_fixingSubgroup_iff (E : IntermediateField K (Algebrai
 /-! ### Inertia at finite level -/
 
 variable {K} in
-/-- **Inertia restricts into `G_0`.** The restriction of an element of the inertia subgroup `I_K`
-to a finite normal subextension `L` of `K^{alg}/K` lies in the inertia group `G_0` of `L/K`. -/
+/-- *Inertia restricts into $`G_0`.* The restriction of an element of the inertia subgroup $`I_K` to
+a finite normal subextension {lean}`L` of $`K^{alg}/K` lies in the inertia group $`G_0` of $`L/K`.
+-/
 theorem restrictNormal_mem_lowerRamificationGroup_zero
     (L : IntermediateField K (AlgebraicClosure K)) [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] [ValuativeExtension K L] [FiniteDimensional K L] [Normal K L]
@@ -343,28 +361,28 @@ theorem restrictNormal_mem_lowerRamificationGroup_zero
 
 /-! ### Arithmetic Frobenius lifts -/
 
-/-- An **arithmetic Frobenius lift** is an element of the absolute Galois group of `K` whose
+/-- An *arithmetic Frobenius lift* is an element of the absolute Galois group of {lean}`K` whose
 restriction to the maximal unramified extension is its arithmetic Frobenius
-`TauCeti.maximalUnramifiedFrobenius`. By `TauCeti.isArithFrobeniusLift_iff` these are the
-automorphisms of `K^{alg}` raising every root of every `X^{q^f} − X`, `f ≠ 0`, to the `q`-th
-power. -/
+{name}`TauCeti.maximalUnramifiedFrobenius`. By {forward}`TauCeti.isArithFrobeniusLift_iff` these are
+the automorphisms of $`K^{alg}` raising every root of every $`X^{q^f} - X`, $`f \ne 0`, to the
+$`q`-th power. -/
 def IsArithFrobeniusLift (σ : Field.absoluteGaloisGroup K) : Prop :=
   restrictMaximalUnramifiedHom K σ = maximalUnramifiedFrobenius K (AlgebraicClosure K)
 
 variable {K}
 
-/-- `σ` is an arithmetic Frobenius lift exactly when it restricts to the arithmetic Frobenius of
-`K^{ur}`. -/
+/-- {lean}`σ` is an arithmetic Frobenius lift exactly when it restricts to the arithmetic Frobenius
+of $`K^{ur}`. -/
 @[simp]
 theorem isArithFrobeniusLift_def {σ : Field.absoluteGaloisGroup K} :
     IsArithFrobeniusLift K σ ↔
       restrictMaximalUnramifiedHom K σ = maximalUnramifiedFrobenius K (AlgebraicClosure K) :=
   Iff.rfl
 
-/-- **Powers of Frobenius, through the roots of `X^{q^f} − X`.** An automorphism `σ` of `K^{alg}`
-acts on the maximal unramified extension as the `n`-th power of arithmetic Frobenius exactly when it
-raises every root of every polynomial `X^{q^f} − X` with `f ≠ 0` to the `q^n`-th power, where `q` is
-the cardinality of the residue field of `K`. -/
+/-- *Powers of Frobenius, through the roots of $`X^{q^f} - X`.* An automorphism {lean}`σ` of
+$`K^{alg}` acts on the maximal unramified extension as the {lean}`n`-th power of arithmetic
+Frobenius exactly when it raises every root of every polynomial $`X^{q^f} - X` with $`f \ne 0` to
+the $`q^n`-th power, where $`q` is the cardinality of the residue field of {lean}`K`. -/
 theorem restrictMaximalUnramifiedHom_eq_frobenius_pow_iff {σ : Field.absoluteGaloisGroup K}
     {n : ℕ} :
     restrictMaximalUnramifiedHom K σ = maximalUnramifiedFrobenius K (AlgebraicClosure K) ^ n ↔
@@ -390,9 +408,9 @@ theorem restrictMaximalUnramifiedHom_eq_frobenius_pow_iff {σ : Field.absoluteGa
         (x := y) (Subtype.ext (by simpa [y] using hx)), SubmonoidClass.coe_pow]
     exact h x f hf hx
 
-/-- **Frobenius lifts, through the roots of `X^{q^f} − X`.** An automorphism of `K^{alg}` is an
-arithmetic Frobenius lift exactly when it raises every root of every polynomial `X^{q^f} − X` with
-`f ≠ 0` to the `q`-th power, where `q` is the cardinality of the residue field of `K`. -/
+/-- *Frobenius lifts, through the roots of $`X^{q^f} - X`.* An automorphism of $`K^{alg}` is an
+arithmetic Frobenius lift exactly when it raises every root of every polynomial $`X^{q^f} - X` with
+$`f \ne 0` to the $`q`-th power, where $`q` is the cardinality of the residue field of {lean}`K`. -/
 theorem isArithFrobeniusLift_iff {σ : Field.absoluteGaloisGroup K} :
     IsArithFrobeniusLift K σ ↔
       ∀ (x : AlgebraicClosure K) (f : ℕ), f ≠ 0 → x ^ Nat.card 𝓀[K] ^ f = x →
@@ -400,13 +418,13 @@ theorem isArithFrobeniusLift_iff {σ : Field.absoluteGaloisGroup K} :
   simpa using restrictMaximalUnramifiedHom_eq_frobenius_pow_iff (σ := σ) (n := 1)
 
 variable (K) in
-/-- **Arithmetic Frobenius lifts exist**, since restriction to `K^{ur}` is surjective. -/
+/-- *Arithmetic Frobenius lifts exist*, since restriction to $`K^{ur}` is surjective. -/
 theorem exists_isArithFrobeniusLift : ∃ σ : Field.absoluteGaloisGroup K, IsArithFrobeniusLift K σ :=
   restrictMaximalUnramifiedHom_surjective K _
 
 variable (K) in
 /-- A chosen arithmetic Frobenius lift in the absolute Galois group of a nonarchimedean local
-field (`TauCeti.exists_isArithFrobeniusLift`). -/
+field ({name}`TauCeti.exists_isArithFrobeniusLift`). -/
 def arithFrobLift : Field.absoluteGaloisGroup K :=
   (exists_isArithFrobeniusLift K).choose
 
@@ -418,17 +436,18 @@ namespace IsArithFrobeniusLift
 
 variable {σ : Field.absoluteGaloisGroup K}
 
-/-- Given one arithmetic Frobenius lift `σ`, an element `τ` is another exactly when `σ⁻¹ τ` lies in
-the inertia subgroup. -/
+/-- Given one arithmetic Frobenius lift {lean}`σ`, an element {lean}`τ` is another exactly when
+$`\sigma^{-1} \tau` lies in the inertia subgroup. -/
 theorem isArithFrobeniusLift_iff_inv_mul_mem (hσ : IsArithFrobeniusLift K σ)
     {τ : Field.absoluteGaloisGroup K} :
     IsArithFrobeniusLift K τ ↔ σ⁻¹ * τ ∈ inertiaSubgroup K := by
   rw [← ker_restrictMaximalUnramifiedHom, MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one,
     isArithFrobeniusLift_def.1 hσ, isArithFrobeniusLift_def, eq_comm]
 
-/-- **A Frobenius lift raises roots of unity of order prime to `p` to the `q`-th power.** If `m`
-is prime to the residue characteristic of `K`, every `m`-th root of unity `ζ` of `K^{alg}` is a
-root of `X^{q^{φ(m)}} − X`, so an arithmetic Frobenius lift sends it to `ζ ^ q`. -/
+/-- *A Frobenius lift raises roots of unity of order prime to $`p` to the $`q`-th power.* If
+{lean}`m` is prime to the residue characteristic of {lean}`K`, every {lean}`m`-th root of unity
+{lean}`ζ` of $`K^{alg}` is a root of $`X^{q^{\varphi(m)}} - X`, so an arithmetic Frobenius lift
+sends it to $`\zeta^q`. -/
 theorem apply_of_pow_eq_one (hσ : IsArithFrobeniusLift K σ) {m : ℕ}
     (hm : m.Coprime (ringChar 𝓀[K])) {ζ : AlgebraicClosure K} (hζ : ζ ^ m = 1) :
     DFunLike.coe (F := Gal(AlgebraicClosure K/K)) σ ζ = ζ ^ Nat.card 𝓀[K] := by
@@ -442,10 +461,10 @@ theorem apply_of_pow_eq_one (hσ : IsArithFrobeniusLift K σ) {m : ℕ}
     (Nat.totient_pos.2 (Nat.pos_of_ne_zero (ne_zero_of_coprime_ringChar hm))).ne'
     (pow_pow_totient_eq_self hq hζ)
 
-/-- **A Frobenius lift restricts to the Frobenius of each finite unramified level.** On the
-unramified extension `K_f` of degree `f` inside `K^{alg}`, an arithmetic Frobenius lift acts as the
-arithmetic Frobenius of `K_f / K`. This holds for any structure of nonarchimedean local field on
-`K_f` compatible with `K`. -/
+/-- *A Frobenius lift restricts to the Frobenius of each finite unramified level.* On the unramified
+extension $`K_f` of degree {lean}`f` inside $`K^{alg}`, an arithmetic Frobenius lift acts as the
+arithmetic Frobenius of $`K_f / K`. This holds for any structure of nonarchimedean local field on
+$`K_f` compatible with {lean}`K`. -/
 theorem restrictNormalHom_unramifiedExtension_eq_frobeniusAlgEquiv
     (hσ : IsArithFrobeniusLift K σ) {f : ℕ}
     [ValuativeRel (unramifiedExtension K (AlgebraicClosure K) f)]
@@ -460,10 +479,10 @@ theorem restrictNormalHom_unramifiedExtension_eq_frobeniusAlgEquiv
   rw [← coe_maximalUnramifiedFrobenius_apply_of_mem hx, ← isArithFrobeniusLift_def.1 hσ,
     restrictMaximalUnramifiedHom_coe_apply]
 
-/-- **A Frobenius lift generates the Galois group of each finite unramified level.** The
-restriction of an arithmetic Frobenius lift to the unramified extension `K_f` of degree `f`
-inside `K^{alg}` generates `Gal(K_f/K)`; for `f = 0` the extension is `K` itself and the group is
-trivial. -/
+/-- *A Frobenius lift generates the Galois group of each finite unramified level.* The restriction
+of an arithmetic Frobenius lift to the unramified extension $`K_f` of degree {lean}`f` inside
+$`K^{alg}` generates $`\operatorname{Gal}(K_f/K)`; for $`f = 0` the extension is {lean}`K` itself
+and the group is trivial. -/
 theorem zpowers_restrictNormalHom_unramifiedExtension (hσ : IsArithFrobeniusLift K σ) {f : ℕ} :
     Subgroup.zpowers
       (AlgEquiv.restrictNormalHom (unramifiedExtension K (AlgebraicClosure K) f) σ) = ⊤ := by
@@ -475,9 +494,10 @@ theorem zpowers_restrictNormalHom_unramifiedExtension (hσ : IsArithFrobeniusLif
   have : IsUnramified K F := isUnramified_unramifiedExtension
   rw [hσ.restrictNormalHom_unramifiedExtension_eq_frobeniusAlgEquiv, zpowers_frobeniusAlgEquiv]
 
-/-- **A Frobenius lift acts on finite residue fields as the `q`-th power map.** The restriction of
-an arithmetic Frobenius lift to a finite normal subextension `L` of `K^{alg}/K` acts on the residue
-field of `L` by `x ↦ x ^ q`, where `q` is the cardinality of the residue field of `K`. -/
+/-- *A Frobenius lift acts on finite residue fields as the $`q`-th power map.* The restriction of an
+arithmetic Frobenius lift to a finite normal subextension {lean}`L` of $`K^{alg}/K` acts on the
+residue field of {lean}`L` by $`x \mapsto x^q`, where $`q` is the cardinality of the residue field
+of {lean}`K`. -/
 theorem restrictNormal_smul_residueField_eq_pow {σ : Gal(AlgebraicClosure K/K)}
     (hσ : IsArithFrobeniusLift K σ)
     (L : IntermediateField K (AlgebraicClosure K)) [ValuativeRel L] [TopologicalSpace L]
@@ -496,14 +516,14 @@ theorem restrictNormal_smul_residueField_eq_pow {σ : Gal(AlgebraicClosure K/K)}
       (teichmullerLift_pow_natCard L x)
   rw [← residue_teichmullerLift L x, ← IsLocalRing.ResidueField.residue_smul, hω, map_pow]
 
-/-- **The arithmetic Frobenius lifts form a left coset of the inertia subgroup**: they are the
-elements of `σ I_K`, for any one of them `σ`. -/
+/-- *The arithmetic Frobenius lifts form a left coset of the inertia subgroup*: they are the
+elements of $`\sigma I_K`, for any one of them {lean}`σ`. -/
 theorem setOf_eq_leftCoset (hσ : IsArithFrobeniusLift K σ) :
     {τ | IsArithFrobeniusLift K τ} = σ • (inertiaSubgroup K : Set (Field.absoluteGaloisGroup K)) :=
   Set.ext fun _ ↦ (hσ.isArithFrobeniusLift_iff_inv_mul_mem).trans (mem_leftCoset_iff σ).symm
 
-/-- **A Frobenius lift and inertia generate the absolute Galois group topologically**: the closure
-of the subgroup generated by an arithmetic Frobenius lift and the inertia subgroup is `G_K`. -/
+/-- *A Frobenius lift and inertia generate the absolute Galois group topologically*: the closure
+of the subgroup generated by an arithmetic Frobenius lift and the inertia subgroup is $`G_K`. -/
 theorem topologicalClosure_zpowers_sup_inertiaSubgroup (hσ : IsArithFrobeniusLift K σ) :
     (Subgroup.zpowers σ ⊔ inertiaSubgroup K).topologicalClosure = ⊤ := by
   set r := restrictMaximalUnramifiedHom K
@@ -529,7 +549,7 @@ end IsArithFrobeniusLift
 
 end TauCeti
 
-/-! ### The unramified projection to `ℤ̂` -/
+/-! ### The unramified projection to $`\hat{\mathbb{Z}}` -/
 
 namespace TauCeti
 
@@ -538,43 +558,46 @@ universe u
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The identification `G_K ⧸ I_K ≃ₜ* ℤ̂` of the unramified quotient with the profinite integers,
-through `Gal(K^{ur}/K)`. -/
+/-- The identification $`G_K / I_K \simeq_{\mathrm{t}*} \hat{\mathbb{Z}}` of the unramified quotient
+with the profinite integers, through $`\operatorname{Gal}(K^{ur}/K)`. -/
 def unramifiedQuotientEquivZHat : unramifiedQuotient K ≃ₜ* zHat.{u} :=
   (quotientInertiaSubgroupEquiv K).trans
     (maximalUnramifiedGaloisGroupEquivZHat K (AlgebraicClosure K))
 
-/-- **The unramified projection** `G_K →ₜ* ℤ̂`: restriction to the maximal unramified extension
-`K^{ur}`, followed by the identification `Gal(K^{ur}/K) ≃ₜ* ℤ̂` sending arithmetic Frobenius to
-`zHat.gen`. -/
+/-- *The unramified projection* from $`G_K` to $`\hat{\mathbb{Z}}`, a continuous homomorphism:
+restriction to the maximal unramified extension $`K^{ur}`, followed by the identification
+$`\operatorname{Gal}(K^{ur}/K) \simeq_{\mathrm{t}*} \hat{\mathbb{Z}}` sending arithmetic Frobenius
+to {name}`zHat.gen`. -/
 def unramifiedZHatHom : Field.absoluteGaloisGroup K →ₜ* zHat.{u} :=
   (maximalUnramifiedGaloisGroupEquivZHat K (AlgebraicClosure K)).toContinuousMonoidHom.comp
     ⟨restrictMaximalUnramifiedHom K, continuous_restrictMaximalUnramifiedHom K⟩
 
 variable {K}
 
-/-- The unramified projection of `σ` is the image in `ℤ̂` of the restriction of `σ` to `K^{ur}`. -/
+/-- The unramified projection of {lean}`σ` is the image in $`\hat{\mathbb{Z}}` of the restriction of
+{lean}`σ` to $`K^{ur}`. -/
 theorem unramifiedZHatHom_apply (σ : Field.absoluteGaloisGroup K) :
     unramifiedZHatHom K σ =
       maximalUnramifiedGaloisGroupEquivZHat K (AlgebraicClosure K)
         (restrictMaximalUnramifiedHom K σ) :=
   (rfl)
 
-/-- Identifying the unramified quotient with `ℤ̂` carries the unramified degree of `σ` to its
-unramified projection. -/
+/-- Identifying the unramified quotient with $`\hat{\mathbb{Z}}` carries the unramified degree of
+{lean}`σ` to its unramified projection. -/
 @[simp]
 theorem unramifiedQuotientEquivZHat_unramifiedDegree (σ : Field.absoluteGaloisGroup K) :
     unramifiedQuotientEquivZHat K (unramifiedDegree K σ) = unramifiedZHatHom K σ := by
   rw [unramifiedQuotientEquivZHat, ContinuousMulEquiv.trans_apply,
     quotientInertiaSubgroupEquiv_unramifiedDegree, unramifiedZHatHom_apply]
 
-/-- Read back in `G_K ⧸ I_K`, the unramified projection of `σ` is its unramified degree. -/
+/-- Read back in $`G_K / I_K`, the unramified projection of {lean}`σ` is its unramified degree. -/
 @[simp]
 theorem unramifiedQuotientEquivZHat_symm_unramifiedZHatHom (σ : Field.absoluteGaloisGroup K) :
     (unramifiedQuotientEquivZHat K).symm (unramifiedZHatHom K σ) = unramifiedDegree K σ := by
   rw [← unramifiedQuotientEquivZHat_unramifiedDegree, ContinuousMulEquiv.symm_apply_apply]
 
-/-- The unramified projection of `σ` is trivial exactly when `σ` lies in the inertia subgroup. -/
+/-- The unramified projection of {lean}`σ` is trivial exactly when {lean}`σ` lies in the inertia
+subgroup. -/
 @[simp]
 theorem unramifiedZHatHom_eq_one_iff {σ : Field.absoluteGaloisGroup K} :
     unramifiedZHatHom K σ = 1 ↔ σ ∈ inertiaSubgroup K := by
@@ -582,8 +605,8 @@ theorem unramifiedZHatHom_eq_one_iff {σ : Field.absoluteGaloisGroup K} :
     map_eq_one_iff _ (maximalUnramifiedGaloisGroupEquivZHat K (AlgebraicClosure K)).injective,
     ← MonoidHom.mem_ker, ker_restrictMaximalUnramifiedHom]
 
-/-- **Arithmetic normalization.** The unramified projection of `σ` is `zHat.gen` exactly when `σ`
-is an arithmetic Frobenius lift. -/
+/-- *Arithmetic normalization.* The unramified projection of {lean}`σ` is {name}`zHat.gen` exactly
+when {lean}`σ` is an arithmetic Frobenius lift. -/
 @[simp]
 theorem unramifiedZHatHom_eq_gen_iff {σ : Field.absoluteGaloisGroup K} :
     unramifiedZHatHom K σ = zHat.gen ↔ IsArithFrobeniusLift K σ := by
@@ -591,26 +614,28 @@ theorem unramifiedZHatHom_eq_gen_iff {σ : Field.absoluteGaloisGroup K} :
     ← maximalUnramifiedGaloisGroupEquivZHat_apply_frobenius K (AlgebraicClosure K),
     EmbeddingLike.apply_eq_iff_eq]
 
-/-- The unramified projection sends every arithmetic Frobenius lift to the generator of `ℤ̂`. -/
+/-- The unramified projection sends every arithmetic Frobenius lift to the generator of
+$`\hat{\mathbb{Z}}`. -/
 theorem unramifiedZHatHom_apply_of_isArithFrobeniusLift {σ : Field.absoluteGaloisGroup K}
     (hσ : IsArithFrobeniusLift K σ) : unramifiedZHatHom K σ = zHat.gen :=
   unramifiedZHatHom_eq_gen_iff.2 hσ
 
 variable (K) in
-/-- The unramified projection sends the chosen Frobenius lift `arithFrobLift K` to the generator
-of `ℤ̂`. -/
+/-- The unramified projection sends the chosen Frobenius lift {lean}`arithFrobLift K` to the
+generator of $`\hat{\mathbb{Z}}`. -/
 @[simp]
 theorem unramifiedZHatHom_arithFrobLift : unramifiedZHatHom K (arithFrobLift K) = zHat.gen :=
   unramifiedZHatHom_apply_of_isArithFrobeniusLift (isArithFrobeniusLift_arithFrobLift K)
 
 variable (K)
 
-/-- **The kernel of the unramified projection** `G_K → ℤ̂` is the inertia subgroup. -/
+/-- *The kernel of the unramified projection* $`G_K \to \hat{\mathbb{Z}}` is the inertia subgroup.
+-/
 theorem ker_unramifiedZHatHom : (unramifiedZHatHom K).toMonoidHom.ker = inertiaSubgroup K := by
   ext σ
   exact unramifiedZHatHom_eq_one_iff
 
-/-- **The unramified projection `G_K → ℤ̂` is surjective.** -/
+/-- *The unramified projection $`G_K \to \hat{\mathbb{Z}}` is surjective.* -/
 theorem unramifiedZHatHom_surjective : Function.Surjective (unramifiedZHatHom K) := by
   intro z
   obtain ⟨σ, hσ⟩ := restrictMaximalUnramifiedHom_surjective K
@@ -619,9 +644,9 @@ theorem unramifiedZHatHom_surjective : Function.Surjective (unramifiedZHatHom K)
 
 variable {K}
 
-/-- **Unramified homomorphisms factor through `ℤ̂`.** A continuous homomorphism on `G_K` that is
-trivial on the inertia subgroup is a continuous homomorphism on `ℤ̂` composed with the unramified
-projection. -/
+/-- *Unramified homomorphisms factor through $`\hat{\mathbb{Z}}`.* A continuous homomorphism on
+$`G_K` that is trivial on the inertia subgroup is a continuous homomorphism on $`\hat{\mathbb{Z}}`
+composed with the unramified projection. -/
 theorem exists_eq_comp_unramifiedZHatHom {M : Type*} [Monoid M] [TopologicalSpace M]
     (χ : Field.absoluteGaloisGroup K →ₜ* M) (hχ : ∀ σ ∈ inertiaSubgroup K, χ σ = 1) :
     ∃ ψ : zHat.{u} →ₜ* M, χ = ψ.comp (unramifiedZHatHom K) := by

@@ -12,17 +12,19 @@ import TauCeti.NumberTheory.Multiquadratic.SquareClass.Basic
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 
-/-!
-# Unit square classes of `ℚ₂(√5)`
+set_option doc.verso true
 
-The three units `-1`, `2 + √5` and `3 + 2√5` generate eight distinct square classes of
-units in the unramified quadratic extension of `ℚ₂`. Together with the uniformizer `2`,
-they represent all sixteen square classes. The eight unit classes are exactly the classes
-of even valuation, which are the domain for computations of transferred lines.
+/-!
+# Unit square classes of $`\mathbb{Q}_2(\sqrt{5})`
+
+The three units $`-1`, $`2 + \sqrt{5}` and $`3 + 2\sqrt{5}` generate eight distinct square classes
+of units in the unramified quadratic extension of $`\mathbb{Q}_2`. Together with the uniformizer
+$`2`, they represent all sixteen square classes. The eight unit classes are exactly the classes of
+even valuation, which are the domain for computations of transferred lines.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A, for dyadic square classes.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A, for dyadic square classes.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations
   galoisiennes réelles*, Invent. Math. 78 (1984), Théorème 2, for transferred-line computations.
 -/
@@ -34,7 +36,8 @@ open ValuativeRel
 
 namespace TauCeti.DyadicSqrtFive
 
-/-- Three generators for the unit square classes of `ℚ₂(√5)`: `-1`, `2 + √5`, `3 + 2√5`. -/
+/-- Three generators for the unit square classes of $`\mathbb{Q}_2(\sqrt{5})`: $`-1`,
+$`2 + \sqrt{5}`, $`3 + 2\sqrt{5}`. -/
 def unitSquareClassGenerator (i : Fin 3) : DyadicSqrtFiveˣ :=
   ![-1, Units.mk0 (2 + sqrtFive) (by
     intro h
@@ -53,7 +56,7 @@ theorem coe_unitSquareClassGenerator (i : Fin 3) :
     (unitSquareClassGenerator i : DyadicSqrtFive) = ![-1, 2 + sqrtFive, 3 + 2 * sqrtFive] i :=
   by fin_cases i <;> rfl
 
-/-- The norms of the three unit-square-class generators are `1`, `-1`, `-11`. -/
+/-- The norms of the three unit-square-class generators are $`1`, $`-1`, $`-11`. -/
 @[simp↓] -- Compute before the coercion is expanded to an indexed tuple.
 theorem norm_unitSquareClassGenerator (i : Fin 3) :
     Algebra.norm ℚ_[2] (unitSquareClassGenerator i : DyadicSqrtFive) = ![1, -1, -11] i := by
@@ -216,8 +219,8 @@ private theorem fullRep_bijective :
   have : Finite (SquareClassGroup DyadicSqrtFive) := Nat.finite_of_card_ne_zero (by omega)
   exact hinj.bijective_of_nat_card_le (by simp [hcard])
 
-/-- The last coordinate of a full representative of the square class of `a` is the parity of
-the normalized valuation of `a`. -/
+/-- The last coordinate of a full representative of the square class of {lean}`a` is the parity of
+the normalized valuation of {lean}`a`. -/
 private theorem coord_three_eq_of_squareClass_fullRep {a : DyadicSqrtFiveˣ}
     {c : Fin 4 → ZMod 2} (hc : squareClass (fullRep c) = squareClass a) :
     c 3 = ((normalizedValuation DyadicSqrtFive a).toAdd : ZMod 2) := by
@@ -265,9 +268,10 @@ private theorem two_mul_unitSquareClassRep (c : Fin 3 → ZMod 2) :
   simp only [fullRep, Fin.snoc_castSucc, snoc_one_three, ZMod.val_one, pow_one]
   exact mul_comm _ _
 
-/-- A nonzero element is `2` times one of the eight unit representatives modulo squares, and then
+/-- A nonzero element is $`2` times one of the eight unit representatives modulo squares, and then
 for a unique one, exactly when its normalized valuation is odd. With
-`existsUnique_unitSquareClassRep_iff_even`, these sixteen products exhaust the square classes. -/
+{name}`existsUnique_unitSquareClassRep_iff_even`, these sixteen products exhaust the square classes.
+-/
 theorem existsUnique_two_mul_unitSquareClassRep_iff_odd (a : DyadicSqrtFiveˣ) :
     (∃! c : Fin 3 → ZMod 2, squareClass a =
         squareClass (Units.mk0 (2 : DyadicSqrtFive) (by norm_num) * unitSquareClassRep c)) ↔
@@ -298,8 +302,8 @@ theorem existsUnique_two_mul_unitSquareClassRep_iff_odd (a : DyadicSqrtFiveˣ) :
     funext i
     simpa using congrFun hd' i.castSucc
 
-/-- Every unit of the integer ring of `ℚ₂(√5)` is represented by exactly one of the eight
-products of `-1`, `2 + √5`, and `3 + 2√5`, modulo squares in the field. -/
+/-- Every unit of the integer ring of $`\mathbb{Q}_2(\sqrt{5})` is represented by exactly one of the
+eight products of $`-1`, $`2 + \sqrt{5}`, and $`3 + 2\sqrt{5}`, modulo squares in the field. -/
 theorem existsUnique_unitSquareClassRep (a : 𝒪[DyadicSqrtFive]ˣ) :
     ∃! c : Fin 3 → ZMod 2,
       squareClass (Units.map (𝒪[DyadicSqrtFive].subtype : 𝒪[DyadicSqrtFive] →* DyadicSqrtFive) a) =

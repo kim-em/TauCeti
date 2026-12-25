@@ -9,29 +9,34 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.DeepUnitIndex
 public import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Two
 
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Ramification.Dictionary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Deep units and unit norms over `ℚ₂(√2)`
+# Deep units and unit norms over $`\mathbb{Q}_2(\sqrt{2})`
 
-In `K = ℚ₂(√2)` the residue field has two elements and `v_K(2) = 2`. So `U(K, 4) · (𝒪[K]ˣ)²` has
-index `2 ^ 2 = 4` in `𝒪[K]ˣ` (`TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`).
+In $`K = \mathbb{Q}_2(\sqrt{2})` the residue field has two elements and $`v_K(2) = 2`. So
+$`U(K, 4) \cdot (\mathcal{O}[K]^x)^2` has index $`2^2 = 4` in $`\mathcal{O}[K]^x`
+({name}`TauCeti.relIndex_unitFiltration_two_mul_dyadicLevel_sup_square`).
 
-For the radicand `1 + √2`, of defect exponent `1`, every element of `U(K, 4)` is a norm from
-`K(√(1 + √2))`, as is every square, but the unit norms have index two in `𝒪[K]ˣ`. So they strictly
-contain `U(K, 4) · (𝒪[K]ˣ)²`. So for this radicand of odd defect, the containment of deep units in
-the norms does not determine the unit norms. Over `ℚ₂` the corresponding subgroup
-`U(ℚ₂, 2) · (ℤ₂ˣ)²` already has index two, and no such gap arises.
+For the radicand $`1 + \sqrt{2}`, of defect exponent $`1`, every element of $`U(K, 4)` is a norm
+from $`K(\sqrt{1 + \sqrt{2}})`, as is every square, but the unit norms have index two in
+$`\mathcal{O}[K]^x`. So they strictly contain $`U(K, 4) \cdot (\mathcal{O}[K]^x)^2`. So for this
+radicand of odd defect, the containment of deep units in the norms does not determine the unit
+norms. Over $`\mathbb{Q}_2` the corresponding subgroup
+$`U(\mathbb{Q}_2, 2) \cdot (\mathbb{Z}_2^x)^2` already has index two, and no such gap arises.
 
 ## Main results
 
-* `TauCeti.DyadicSqrtTwo.relIndex_unitFiltration_four_sup_square`: `U(K, 4) · (𝒪[K]ˣ)²` has index
-  four in `𝒪[K]ˣ`.
-* `TauCeti.DyadicSqrtTwo.unitFiltration_four_sup_square_inf_lt_quadraticNormSubgroup_inf`: the
-  unit norms from `K(√(1 + √2))` strictly contain it.
+* {forward}`TauCeti.DyadicSqrtTwo.relIndex_unitFiltration_four_sup_square`:
+  $`U(K, 4) \cdot (\mathcal{O}[K]^x)^2` has index four in $`\mathcal{O}[K]^x`.
+* {forward}`TauCeti.DyadicSqrtTwo.unitFiltration_four_sup_square_inf_lt_quadraticNormSubgroup_inf`:
+  the unit norms from $`K(\sqrt{1 + \sqrt{2}})` strictly contain it.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -40,15 +45,17 @@ open ValuativeRel
 
 namespace TauCeti.DyadicSqrtTwo
 
-/-- **The index of `U(K, 4) · (𝒪[K]ˣ)²` in `𝒪[K]ˣ` is four** for `K = ℚ₂(√2)`. -/
+/-- *The index of $`U(K, 4) \cdot (\mathcal{O}[K]^x)^2` in $`\mathcal{O}[K]^x` is four* for
+$`K = \mathbb{Q}_2(\sqrt{2})`. -/
 theorem relIndex_unitFiltration_four_sup_square :
     (unitFiltration DyadicSqrtTwo 4 ⊔ Subgroup.square DyadicSqrtTwoˣ).relIndex
         (unitFiltration DyadicSqrtTwo 0) = 4 := by
   have h := relIndex_unitFiltration_two_mul_dyadicLevel_sup_square (K := DyadicSqrtTwo) two_ne_zero
   rwa [dyadicLevel_eq_two, natCard_residueField] at h
 
-/-- **The unit norms from `ℚ₂(√2)(√(1 + √2))` strictly contain `U(K, 4) · (𝒪[K]ˣ)²`.** The radicand
-`1 + √2` is a unit of defect exponent one, and `2 ^ v_K(2) = 4 > 2`. -/
+/-- *The unit norms from $`\mathbb{Q}_2(\sqrt{2})(\sqrt{1 + \sqrt{2}})` strictly contain
+$`U(K, 4) \cdot (\mathcal{O}[K]^x)^2`.* The radicand $`1 + \sqrt{2}` is a unit of defect exponent
+one, and $`2^v_K(2) = 4 > 2`. -/
 theorem unitFiltration_four_sup_square_inf_lt_quadraticNormSubgroup_inf :
     (unitFiltration DyadicSqrtTwo 4 ⊔ Subgroup.square DyadicSqrtTwoˣ) ⊓
         unitFiltration DyadicSqrtTwo 0 <

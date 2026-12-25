@@ -8,35 +8,41 @@ module
 public import Mathlib.Data.Nat.Totient
 public import TauCeti.NumberTheory.Mertens.Basic
 import TauCeti.Data.Nat.Totient.LowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal order of the totient
 
-Euler's product formula gives `n / φ(n) = ∏_{p ∣ n} (1 - p⁻¹)⁻¹`. Splitting the prime divisors of
-`n` at a real `y > 1` bounds this by `∏_{p ≤ y} (1 - p⁻¹)⁻¹ * exp (2 log n / (y log y))`
-(`Nat.div_totient_le_prod_primesLE_mul_exp`), and Mertens's third theorem evaluates the Euler
-product as `e^γ log y + O(1)`. The choice `y = log n` gives
+Euler's product formula gives $`n / \varphi(n) = \prod_{p \mid n} (1 - p^{-1})^{-1}`. Splitting the
+prime divisors of $`n` at a real $`y > 1` bounds this by
+$`\prod_{p \le y} (1 - p^{-1})^{-1} \cdot \exp(2 \log n / (y \log y))`
+({name}`Nat.div_totient_le_prod_primesLE_mul_exp`), and Mertens's third theorem evaluates the Euler
+product as $`e^{\gamma} \log y + O(1)`. The choice $`y = \log n` gives
 
-`n / φ(n) ≤ (e^γ log log n + C) exp (2 / log log n)`
+$`n / \varphi(n) \le (e^{\gamma} \log \log n + C) \exp(2 / \log \log n)`
 
-with an absolute constant `C`. Hence `n / φ(n) ≤ C' log log n` for all `n ≥ 3`, and
-`n / φ(n) ≤ (e^γ + ε) log log n` for all large `n`, which is the upper half of Landau's theorem
-`limsup n / (φ(n) log log n) = e^γ`.
+with an absolute constant $`C`. Hence $`n / \varphi(n) \le C' \log \log n` for all $`n \ge 3`, and
+$`n / \varphi(n) \le (e^{\gamma} + \varepsilon) \log \log n` for all large $`n`, which is the upper
+half of Landau's theorem $`\limsup n / (\varphi(n) \log \log n) = e^{\gamma}`.
 
 ## Main results
 
-* `TauCeti.exists_div_totient_le_add_mul_exp`: `n / φ(n) ≤ (e^γ log log n + C) *
-  exp (2 / log log n)` with an absolute constant `C`.
-* `TauCeti.exists_div_totient_le_mul_log_log`, `TauCeti.exists_one_div_totient_le_mul_log_log_div`:
-  `n / φ(n) ≤ C log log n` and `1 / φ(n) ≤ C log log n / n` for `n ≥ 3`.
-* `TauCeti.eventually_div_totient_le_mul_log_log`: `n / φ(n) ≤ (e^γ + ε) log log n` for all large
-  `n`.
+* {forward}`TauCeti.exists_div_totient_le_add_mul_exp`:
+  $`n / \varphi(n) \le (e^{\gamma} \log \log n + C) \cdot \exp(2 / \log \log n)` with an absolute
+  constant $`C`.
+* {forward}`TauCeti.exists_div_totient_le_mul_log_log`,
+  {forward}`TauCeti.exists_one_div_totient_le_mul_log_log_div`: $`n / \varphi(n) \le C \log \log n`
+  and $`1 / \varphi(n) \le C \log \log n / n` for $`n \ge 3`.
+* {forward}`TauCeti.eventually_div_totient_le_mul_log_log`:
+  $`n / \varphi(n) \le (e^{\gamma} + \varepsilon) \log \log n` for all large $`n`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Theorem 2.9.
-* A. N. Skorobogatov and E. Sofos, *Schinzel Hypothesis on average and rational points*,
+* A. N. Skorobogatov and E. Sofos, _Schinzel Hypothesis on average and rational points_,
   Invent. Math. 231 (2023), equation (3.7).
 -/
 
@@ -47,10 +53,10 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- **The minimal order of the totient, with the sharp constant.** There is an absolute constant
-`C` with `n / φ(n) ≤ (e^γ log log n + C) exp (2 / log log n)` for every `n`. The estimate has
-content for `log n ≥ 2`, where it comes from Mertens's third theorem; the finitely many smaller
-`n` are absorbed in `C`. -/
+/-- *The minimal order of the totient, with the sharp constant.* There is an absolute constant $`C`
+with $`n / \varphi(n) \le (e^{\gamma} \log \log n + C) \exp(2 / \log \log n)` for every $`n`. The
+estimate has content for $`\log n \ge 2`, where it comes from Mertens's third theorem; the finitely
+many smaller $`n` are absorbed in $`C`. -/
 theorem exists_div_totient_le_add_mul_exp :
     ∃ C : ℝ, ∀ n : ℕ,
       (n : ℝ) / φ n ≤
@@ -78,8 +84,8 @@ theorem exists_div_totient_le_add_mul_exp :
     refine h.trans (mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le)
     linarith [(abs_le.1 (hC₁ _ hn)).2, le_max_left C₁ M]
 
-/-- **The minimal order of the totient.** There is an absolute constant `C > 0` with
-`n / φ(n) ≤ C log log n` for every `n ≥ 3`. -/
+/-- *The minimal order of the totient.* There is an absolute constant $`C > 0` with
+$`n / \varphi(n) \le C \log \log n` for every $`n \ge 3`. -/
 theorem exists_div_totient_le_mul_log_log :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n → (n : ℝ) / φ n ≤ C * Real.log (Real.log n) := by
   obtain ⟨C₁, hC₁⟩ := exists_div_totient_le_add_mul_exp
@@ -119,8 +125,8 @@ theorem exists_div_totient_le_mul_log_log :
       _ ≤ Real.exp (Real.exp 1) / Real.log (Real.log 3) * Real.log (Real.log n) := by gcongr
       _ ≤ _ := le_add_of_nonneg_left (mul_nonneg hA.le hL0.le)
 
-/-- **The size of `1 / φ(n)`.** There is an absolute constant `C > 0` with
-`1 / φ(n) ≤ C log log n / n` for every `n ≥ 3`. -/
+/-- *The size of $`1 / \varphi(n)`.* There is an absolute constant $`C > 0` with
+$`1 / \varphi(n) \le C \log \log n / n` for every $`n \ge 3`. -/
 theorem exists_one_div_totient_le_mul_log_log_div :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n → 1 / (φ n : ℝ) ≤ C * Real.log (Real.log n) / n := by
   obtain ⟨C, hC, h⟩ := exists_div_totient_le_mul_log_log
@@ -129,8 +135,8 @@ theorem exists_one_div_totient_le_mul_log_log_div :
   rw [le_div_iff₀ hn0, one_div_mul_eq_div]
   exact h n hn
 
-/-- **The upper half of Landau's theorem on the totient.** For every `ε > 0`,
-`n / φ(n) ≤ (e^γ + ε) log log n` for all sufficiently large `n`. -/
+/-- *The upper half of Landau's theorem on the totient.* For every $`\varepsilon > 0`,
+$`n / \varphi(n) \le (e^{\gamma} + \varepsilon) \log \log n` for all sufficiently large $`n`. -/
 theorem eventually_div_totient_le_mul_log_log {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop,
       (n : ℝ) / φ n ≤ (Real.exp Real.eulerMascheroniConstant + ε) * Real.log (Real.log n) := by

@@ -8,39 +8,47 @@ module
 public import TauCeti.Analysis.Complex.ModularForms.CongruenceSubgroups.Genus
 public import TauCeti.NumberTheory.Modular.CuspOrbits
 public import TauCeti.NumberTheory.Modular.EllipticOrbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of the modular triple is the genus of the modular curve
 
-Let `Γ' ≤ PSL(2, ℤ)` have a coset numbering `e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n`. The genus
-`(TauCeti.ModularGroup.modularTriple Γ' e).genus` is defined combinatorially, from the Euler
-characteristic `#cycles(σ0) + #cycles(σ1) + #cycles(σinf) - n = 2 - 2 g` of the coset
-permutations. This file proves that it is the topological genus of the modular curve `X(Γ')`, the
-compactified quotient of `ℍ` by the effective image of the full preimage `±Γ' = Γ'.liftSL` in
-`PSL(2, ℝ)`.
+Let $`\Gamma' \le \operatorname{PSL}(2, \mathbb{Z})` have a coset numbering
+$`e : \operatorname{PSL}(2, \mathbb{Z}) / \Gamma' \simeq \operatorname{Fin}(n)`. The genus
+{forward_lean}`(TauCeti.ModularGroup.modularTriple Γ' e).genus` is defined combinatorially, from the
+Euler characteristic
+$`\#\operatorname{cycles}(\sigma_0) + \#\operatorname{cycles}(\sigma_1) + \#\operatorname{cycles}(\sigma_\infty) - n = 2 - 2 g`
+of the coset permutations. This file proves that it is the topological genus of the modular curve
+$`X(\Gamma')`, the compactified quotient of $`\mathbb{H}` by the effective image of the full
+preimage $`\pm\Gamma'`, that is {name}`Subgroup.liftSL` of $`\Gamma'` in
+$`\operatorname{PSL}(2, \mathbb{R})`.
 
-Both genera satisfy the same genus formula `12 g + 3 ε₂ + 4 ε₃ + 6 ε∞ = 12 + n`: the
-combinatorial one by counting cycles (`TauCeti.ModularGroup.genus_formula`), the topological one
-by the Riemann–Hurwitz formula for `X(Γ') → X(1)`
-(`Subgroup.twelve_mul_genus_compactifiedQuotient_map_sl2zToPSL2R_add`). The terms other than the
-genus agree: the degree of `X(Γ') → X(1)` is the index `n`, the cycles of `σinf` are the cusps
-(`TauCeti.ModularGroup.cuspCount_eq_card_cuspOrbit`), and the fixed points of `σ1` and `σ0` are
-the elliptic points of periods two and three
-(`TauCeti.ModularGroup.ellipticTwo_eq_card_orderTwoElliptic`,
-`TauCeti.ModularGroup.ellipticThree_eq_card_orderThreeElliptic`).
+Both genera satisfy the same genus formula
+$`12 g + 3 \varepsilon_2 + 4 \varepsilon_3 + 6 \varepsilon_\infty = 12 + n`: the combinatorial one
+by counting cycles ({name}`TauCeti.ModularGroup.genus_formula`), the topological one by the
+Riemann–Hurwitz formula for $`X(\Gamma') \to X(1)`
+({name}`Subgroup.twelve_mul_genus_compactifiedQuotient_map_sl2zToPSL2R_add`). The terms other than
+the genus agree: the degree of $`X(\Gamma') \to X(1)` is the index $`n`, the cycles of
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` are the cusps
+({name}`TauCeti.ModularGroup.cuspCount_eq_card_cuspOrbit`), and the fixed points of
+{forward_lean}`σ1` and {forward_lean}`σ0` are the elliptic points of periods two and three
+({name}`TauCeti.ModularGroup.ellipticTwo_eq_card_orderTwoElliptic`,
+{name}`TauCeti.ModularGroup.ellipticThree_eq_card_orderThreeElliptic`).
 
 ## Main results
 
-* `TauCeti.ModularGroup.genus_modularTriple_eq_genus_compactifiedQuotient`: the genus of the
-  modular triple is the genus of `X(Γ')`.
-* `TauCeti.ModularGroup.genus_modularTriple_Gamma0Projective_eleven`: the image of `Γ₀(11)` in
-  `PSL(2, ℤ)` has genus `1`.
+* {forward}`TauCeti.ModularGroup.genus_modularTriple_eq_genus_compactifiedQuotient`: the genus of
+  the modular triple is the genus of $`X(\Gamma')`.
+* {forward}`TauCeti.ModularGroup.genus_modularTriple_Gamma0Projective_eleven`: the image of
+  $`\Gamma_0(11)` in $`\operatorname{PSL}(2, \mathbb{Z})` has genus $`1`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer 2005, Theorem 3.1.1.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press 1971, Proposition 1.40.
 -/
 
@@ -52,9 +60,9 @@ namespace TauCeti.ModularGroup
 
 variable {n : ℕ} (Γ' : Subgroup PSL(2, ℤ))
 
-/-- **The genus of the modular triple is the genus of the modular curve**: the genus read off the
-coset permutations of `Γ'` is the topological genus of the compactified quotient of `ℍ` by the
-effective image of `±Γ'` in `PSL(2, ℝ)`. -/
+/-- *The genus of the modular triple is the genus of the modular curve*: the genus read off the
+coset permutations of {lean}`Γ'` is the topological genus of the compactified quotient of
+$`\mathbb{H}` by the effective image of $`\pm\Gamma'` in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem genus_modularTriple_eq_genus_compactifiedQuotient [Γ'.FiniteIndex]
     (e : PSL(2, ℤ) ⧸ Γ' ≃ Fin n) :
     (modularTriple Γ' e).genus =
@@ -66,7 +74,8 @@ theorem genus_modularTriple_eq_genus_compactifiedQuotient [Γ'.FiniteIndex]
   have := genus_formula Γ' e
   omega
 
-/-- **The image of `Γ₀(11)` in `PSL(2, ℤ)` has genus `1`**, read off its coset permutations. -/
+/-- *The image of $`\Gamma_0(11)` in $`\operatorname{PSL}(2, \mathbb{Z})` has genus $`1`*, read off
+its coset permutations. -/
 theorem genus_modularTriple_Gamma0Projective_eleven
     (e : PSL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0Projective 11 ≃ Fin n) :
     (modularTriple (CongruenceSubgroup.Gamma0Projective 11) e).genus = 1 := by

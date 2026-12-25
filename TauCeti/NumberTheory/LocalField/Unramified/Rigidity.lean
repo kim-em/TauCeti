@@ -12,48 +12,58 @@ import TauCeti.NumberTheory.LocalField.Henselian
 import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 import TauCeti.RingTheory.RootsOfUnity.Adjoin
 import TauCeti.RingTheory.RootsOfUnity.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of unramified extensions
 
-Let `K` be a nonarchimedean local field, let `L/K` be a finite unramified extension and let `M/K`
-be any finite extension. A `K`-embedding `ι : L → M` induces a `𝓀[K]`-embedding of residue fields
-`ι.residueFieldHom : 𝓀[L] → 𝓀[M]`. This file proves that reduction is a bijection
+Let $`K` be a nonarchimedean local field, let $`L/K` be a finite unramified extension and let $`M/K`
+be any finite extension. A $`K`-embedding $`\iota : L \to M` induces a $`\mathcal{k}[K]`-embedding
+of residue fields $`\operatorname{residueFieldHom}(\iota) : \mathcal{k}[L] \to \mathcal{k}[M]`. This
+file proves that reduction is a bijection
 
-`(L →ₐ[K] M) ≃ (𝓀[L] →ₐ[𝓀[K]] 𝓀[M])`.
+between $`K`-algebra homomorphisms $`L \to M` and $`\mathcal{k}[K]`-algebra homomorphisms
+$`\mathcal{k}[L] \to \mathcal{k}[M]`.
 
-So a `K`-embedding of an unramified extension is determined by its effect on residue fields, and
-every embedding of residue fields lifts. In particular, when `M/K` is unramified as well, a chosen
-`𝓀[K]`-isomorphism `𝓀[L] ≃ 𝓀[M]` lifts to a unique `K`-isomorphism `L ≃ M`. Without fixing the
-residue isomorphism there is no uniqueness: `L` has `[L : K]` automorphisms over `K`, one above
-each automorphism of `𝓀[L]` over `𝓀[K]`.
+So a $`K`-embedding of an unramified extension is determined by its effect on residue fields, and
+every embedding of residue fields lifts. In particular, when $`M/K` is unramified as well, a chosen
+$`\mathcal{k}[K]`-isomorphism $`\mathcal{k}[L] \simeq \mathcal{k}[M]` lifts to a unique
+$`K`-isomorphism $`L \simeq M`. Without fixing the residue isomorphism there is no uniqueness: $`L`
+has $`[L : K]` automorphisms over $`K`, one above each automorphism of $`\mathcal{k}[L]` over
+$`\mathcal{k}[K]`.
 
-Write `q = #𝓀[K]` and `f = f(L/K)`. The extension `L` is generated over `K` by a primitive
-`(q^f − 1)`-st root of unity `ζ`, and `q^f − 1` is prime to the residue characteristic. Reduction
-is therefore injective on the `(q^f − 1)`-st roots of unity of `𝒪[M]`, and by Hensel's lemma every
-such root of unity of `𝓀[M]` lifts. An embedding `ι` is determined by `ι ζ`, which is the unique
-lift of the residue of `ι ζ`. Conversely, given a residue embedding `φ`, the lift `ξ` of the image
-under `φ` of the residue of `ζ` is a root of the minimal polynomial `g` of `ζ` over `𝒪[K]`: its
-residue is a root of the reduction of `g`, and not of the reduction of the cofactor
-`(X^{q^f−1} − 1) / g`, because `X^{q^f−1} − 1` is separable over `𝓀[M]`. So `ζ ↦ ξ` defines a
-`K`-embedding lifting `φ`, since the residue of `ζ` generates `𝓀[L]`.
+Write $`q = \#\mathcal{k}[K]` and $`f = f(L/K)`. The extension $`L` is generated over $`K` by a
+primitive $`(q^f - 1)`-st root of unity $`\zeta`, and $`q^f - 1` is prime to the residue
+characteristic. Reduction is therefore injective on the $`(q^f - 1)`-st roots of unity of
+$`\mathcal{O}[M]`, and by Hensel's lemma every such root of unity of $`\mathcal{k}[M]` lifts. An
+embedding $`\iota` is determined by $`\iota \zeta`, which is the unique lift of the residue of
+$`\iota \zeta`. Conversely, given a residue embedding $`\varphi`, the lift $`\xi` of the image under
+$`\varphi` of the residue of $`\zeta` is a root of the minimal polynomial $`g` of $`\zeta` over
+$`\mathcal{O}[K]`: its residue is a root of the reduction of $`g`, and not of the reduction of the
+cofactor $`(X^{q^f-1} - 1) / g`, because $`X^{q^f-1} - 1` is separable over $`\mathcal{k}[M]`. So
+$`\zeta \mapsto \xi` defines a $`K`-embedding lifting $`\varphi`, since the residue of $`\zeta`
+generates $`\mathcal{k}[L]`.
 
 ## Main definitions
 
-* `TauCeti.IsUnramified.residueFieldHomEquiv`: for `L/K` unramified, reduction as an equivalence
-  `(L →ₐ[K] M) ≃ (𝓀[L] →ₐ[𝓀[K]] 𝓀[M])`.
+* {forward}`TauCeti.IsUnramified.residueFieldHomEquiv`: for $`L/K` unramified, reduction as an
+  equivalence between $`K`-algebra homomorphisms $`L \to M` and $`\mathcal{k}[K]`-algebra
+  homomorphisms $`\mathcal{k}[L] \to \mathcal{k}[M]`.
 
 ## Main results
 
-* `TauCeti.IsUnramified.residueFieldHom_bijective`: reduction of `K`-embeddings of an unramified
-  extension is bijective.
-* `TauCeti.IsUnramified.existsUnique_algEquiv_residueFieldHom_eq`: for `L/K` and `M/K` unramified,
-  every `𝓀[K]`-isomorphism of residue fields lifts to a unique `K`-isomorphism `L ≃ M`.
+* {forward}`TauCeti.IsUnramified.residueFieldHom_bijective`: reduction of $`K`-embeddings of an
+  unramified extension is bijective.
+* {forward}`TauCeti.IsUnramified.existsUnique_algEquiv_residueFieldHom_eq`: for $`L/K` and $`M/K`
+  unramified, every $`\mathcal{k}[K]`-isomorphism of residue fields lifts to a unique
+  $`K`-isomorphism $`L \simeq M`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -71,9 +81,9 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [ValuativeExtension K M] [IsUnramified K L]
 
 variable [Algebra.IsAlgebraic K L] in
-/-- **Embeddings of an unramified extension are determined by their residue maps, and every
-residue map lifts.** For `L/K` unramified, reduction is a bijection from the `K`-embeddings
-`L → M` to the `𝓀[K]`-embeddings `𝓀[L] → 𝓀[M]`. -/
+/-- *Embeddings of an unramified extension are determined by their residue maps, and every
+residue map lifts.* For $`L/K` unramified, reduction is a bijection from the {lean}`K`-embeddings
+$`L \to M` to the $`\mathcal{k}[K]`-embeddings $`\mathcal{k}[L] \to \mathcal{k}[M]`. -/
 theorem IsUnramified.residueFieldHom_bijective :
     Function.Bijective (AlgHom.residueFieldHom : (L →ₐ[K] M) → 𝓀[L] →ₐ[𝓀[K]] 𝓀[M]) := by
   have : Module.Finite K L := finite_of_valuativeExtension K L
@@ -134,9 +144,9 @@ theorem IsUnramified.residueFieldHom_bijective :
   exact Subtype.ext (by rw [AlgHom.coe_integerRingHom_apply]; exact pb.lift_gen _ hroot)
 
 variable (K L M) in
-/-- **Reduction of embeddings of an unramified extension.** For `L/K` unramified, passing to
-residue fields is an equivalence between the `K`-embeddings `L → M` and the `𝓀[K]`-embeddings
-`𝓀[L] → 𝓀[M]`. -/
+/-- *Reduction of embeddings of an unramified extension.* For $`L/K` unramified, passing to residue
+fields is an equivalence between the {lean}`K`-embeddings $`L \to M` and the
+$`\mathcal{k}[K]`-embeddings $`\mathcal{k}[L] \to \mathcal{k}[M]`. -/
 def IsUnramified.residueFieldHomEquiv : (L →ₐ[K] M) ≃ (𝓀[L] →ₐ[𝓀[K]] 𝓀[M]) :=
   haveI : Module.Finite K L := finite_of_valuativeExtension K L
   Equiv.ofBijective _ IsUnramified.residueFieldHom_bijective
@@ -145,23 +155,24 @@ section Algebraic
 
 variable [Algebra.IsAlgebraic K L]
 
-/-- The equivalence `IsUnramified.residueFieldHomEquiv` sends an embedding to the induced
+/-- The equivalence {name}`IsUnramified.residueFieldHomEquiv` sends an embedding to the induced
 embedding of residue fields. -/
 @[simp]
 theorem IsUnramified.residueFieldHomEquiv_apply (ι : L →ₐ[K] M) :
     IsUnramified.residueFieldHomEquiv K L M ι = ι.residueFieldHom :=
   (rfl)
 
-/-- The inverse of `IsUnramified.residueFieldHomEquiv` lifts an embedding of residue fields: the
-lift of `φ` induces `φ` on residue fields. -/
+/-- The inverse of {name}`IsUnramified.residueFieldHomEquiv` lifts an embedding of residue fields:
+the lift of {lean}`φ` induces {lean}`φ` on residue fields. -/
 @[simp]
 theorem IsUnramified.residueFieldHom_residueFieldHomEquiv_symm (φ : 𝓀[L] →ₐ[𝓀[K]] 𝓀[M]) :
     ((IsUnramified.residueFieldHomEquiv K L M).symm φ).residueFieldHom = φ :=
   (IsUnramified.residueFieldHomEquiv K L M).apply_symm_apply φ
 
-/-- **Rigidity of unramified extensions.** Let `L/K` and `M/K` be compatible unramified extensions
-of nonarchimedean local fields. Every `𝓀[K]`-isomorphism `𝓀[L] ≃ 𝓀[M]` of residue fields lifts to a
-unique `K`-isomorphism `L ≃ M`. -/
+/-- *Rigidity of unramified extensions.* Let $`L/K` and $`M/K` be compatible unramified extensions
+of nonarchimedean local fields. Every $`\mathcal{k}[K]`-isomorphism
+$`\mathcal{k}[L] \simeq \mathcal{k}[M]` of residue fields lifts to a unique {lean}`K`-isomorphism
+$`L \simeq M`. -/
 theorem IsUnramified.existsUnique_algEquiv_residueFieldHom_eq [IsUnramified K M]
     (φ : 𝓀[L] ≃ₐ[𝓀[K]] 𝓀[M]) :
     ∃! e : L ≃ₐ[K] M, e.toAlgHom.residueFieldHom = φ.toAlgHom := by

@@ -14,24 +14,26 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Parametrizing Markoff–Hurwitz conics
 
-Fix coordinate `i` at `a` on the surface of coefficient `c` and level `k`. If the rotation
-has distinct eigenvalues `μ` and `μ⁻¹`, the two moving coordinates have the form
-`(t + u, μ t + μ⁻¹ u)`. The conic equation fixes the product `t u` at
-`markoffHurwitzConicKappa c k a`. Rotation multiplies `t` by `μ`.
+Fix coordinate $`i` at $`a` on the surface of coefficient $`c` and level $`k`. If the rotation
+has distinct eigenvalues $`\mu` and $`\mu^{-1}`, the two moving coordinates have the form
+$`(t + u, \mu t + \mu^{-1} u)`. The conic equation fixes the product $`t u` at
+$`\operatorname{markoffHurwitzConicKappa}(c, k, a)`. Rotation multiplies $`t` by $`\mu`.
 
-When this product is nonzero, the parameter `t` runs through the nonzero scalars in the
-split case. In the nonsplit case over a finite field, Frobenius interchanges `t` and `u`,
+When this product is nonzero, the parameter $`t` runs through the nonzero scalars in the
+split case. In the nonsplit case over a finite field, Frobenius interchanges $`t` and $`u`,
 so the parameters form a norm fibre. The resulting slice sizes enter the count of
 rotation orbits on the nonzero surface. On level zero we also parametrize the exceptional
 slices by lines and characterize exactly which slices are empty.
 
-See Bourgain, Gamburd and Sarnak, *Markoff Surfaces and Strong Approximation: 1*,
+See Bourgain, Gamburd and Sarnak, _Markoff Surfaces and Strong Approximation: 1_,
 §2, equations (6)–(15), and Chen, *Nonabelian level structures, Nielsen equivalence,
 and Markoff triples*, §5.3. The descent uses the fixed-field and quadratic root results
-in `TauCeti.FieldTheory.Finite.FrobeniusFixed`.
+in {module}`TauCeti.FieldTheory.Finite.FrobeniusFixed`.
 -/
 
 public section
@@ -42,7 +44,7 @@ variable {i : Fin 3}
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
   {c k a : K} {μ : L} {x : Fin 3 → K}
 
-/-- The product of the two eigenline parameters, for a rotation of trace `c * a` with
+/-- The product of the two eigenline parameters, for a rotation of trace $`c \cdot a` with
 distinct eigenvalues. -/
 def markoffHurwitzConicKappa (c k a : K) : K :=
   (a ^ 2 - k) / ((c * a) ^ 2 - 4)
@@ -56,8 +58,8 @@ theorem markoffHurwitzConicKappa_def (c k a : K) :
     markoffHurwitzConicKappa c k a = 0 ↔ a ^ 2 = k ∨ (c * a) ^ 2 = 4 := by
   rw [markoffHurwitzConicKappa_def, div_eq_zero_iff, sub_eq_zero, sub_eq_zero]
 
-/-- For distinct eigenvalues, the coefficient of `(1, μ)` in the eigenbasis
-`(1, μ), (1, μ⁻¹)` of the moving plane. The projection is zero if `μ = μ⁻¹`. -/
+/-- For distinct eigenvalues, the coefficient of $`(1, \mu)` in the eigenbasis
+$`(1, \mu), (1, \mu^{-1})` of the moving plane. The projection is zero if $`\mu = \mu^{-1}`. -/
 def markoffHurwitzConicParam (i : Fin 3) (μ : L) (x : Fin 3 → K) : L :=
   (algebraMap K L (x (i + 2)) - μ⁻¹ * algebraMap K L (x (i + 1))) / (μ - μ⁻¹)
 
@@ -111,7 +113,7 @@ theorem markoffHurwitzConicParam_mul_sub (hx : x ∈ markoffHurwitzConic c k i a
   linear_combination -h - algebraMap K L (x (i + 1)) ^ 2 * hm
 
 /-- Inverse parametrization of a nondegenerate slice. Its second moving coordinate is
-obtained from its first by replacing `t` by `μ t`. -/
+obtained from its first by replacing $`t` by $`\mu t`. -/
 theorem markoffHurwitzConicParam_spec (hx : x ∈ markoffHurwitzConic c k i a)
     (hμ : μ ^ 2 - algebraMap K L (c * a) * μ + 1 = 0) (hd : (c * a) ^ 2 ≠ 4)
     (hk : a ^ 2 ≠ k) :
@@ -221,7 +223,7 @@ theorem markoffHurwitzConicParam_pow_card
   ring
 
 /-- For a nonsplit trace the eigenline parameter identifies the slice with the norm
-fibre `t ^ (q + 1) = κ` in any extension containing an eigenvalue. -/
+fibre $`t^{q + 1} = \kappa` in any extension containing an eigenvalue. -/
 theorem bijOn_markoffHurwitzConicParam_of_notMem_range
     (hμ : μ ^ 2 - algebraMap K L (c * a) * μ + 1 = 0)
     (hns : μ ∉ Set.range (algebraMap K L)) (hk : a ^ 2 ≠ k) (i : Fin 3) :
@@ -251,7 +253,7 @@ theorem bijOn_markoffHurwitzConicParam_of_notMem_range
 end Nonsplit
 
 open Polynomial in
-/-- A nonsplit nondegenerate conic over a field with `q` elements has `q + 1` points. -/
+/-- A nonsplit nondegenerate conic over a field with $`q` elements has $`q + 1` points. -/
 theorem ncard_markoffHurwitzConic_of_not_exists_root [Finite K]
     (hno : ¬ ∃ μ : K, μ ^ 2 - c * a * μ + 1 = 0) (hk : a ^ 2 ≠ k) (i : Fin 3) :
     (markoffHurwitzConic c k i a).ncard = Nat.card K + 1 := by
@@ -299,10 +301,10 @@ theorem ncard_markoffHurwitzConic_of_sq_ne [Finite K] [NeZero (2 : K)]
     apply hs
     exact ⟨μ - μ⁻¹, by simpa [sq] using sq_sub_four_eq_sub_inv_sq hμ⟩
 
-/-! ### Exceptional level-zero slices -/
+/-! ## Exceptional level-zero slices -/
 
 /-- At fixed coordinate zero the conic consists of punctured lines. Their slopes are
-the square roots of `-1`, and the last moving coordinate is nonzero. -/
+the square roots of $`-1`, and the last moving coordinate is nonzero. -/
 theorem bijOn_markoffHurwitzConic_zero (c : K) (i : Fin 3) :
     Set.BijOn (fun p : K × K ↦ ![0, p.1 * p.2, p.2] ∘ (Equiv.addLeft i).symm)
       ({s | s ^ 2 = -1} ×ˢ {0}ᶜ) (markoffHurwitzConic c 0 i 0) := by
@@ -328,8 +330,9 @@ theorem bijOn_markoffHurwitzConic_zero (c : K) (i : Fin 3) :
     linear_combination hs
   · exact funext_fin_three i (by simp [ha]) (by simp [hz]) (by simp)
 
-/-- When the trace is `2 ε` with `ε² = 1` and the fixed coordinate is nonzero,
-the conic consists of parallel lines `y = ε z + s a` indexed by square roots of `-1`. -/
+/-- When the trace is $`2 \varepsilon` with $`\varepsilon^2 = 1` and the fixed coordinate is
+nonzero, the conic consists of parallel lines $`y = \varepsilon z + s a` indexed by square roots of
+$`-1`. -/
 theorem bijOn_markoffHurwitzConic_of_mul_eq_two_mul {ε : K}
     (ha : a ≠ 0) (ht : c * a = 2 * ε) (hε : ε ^ 2 = 1) (i : Fin 3) :
     Set.BijOn (fun p : K × K ↦ ![a, ε * p.2 + p.1 * a, p.2] ∘ (Equiv.addLeft i).symm)
@@ -374,7 +377,7 @@ private theorem ncard_exceptional_conic
 
 open scoped Classical in
 /-- Over a finite field of odd characteristic, the zero and parabolic slices have
-two punctured or two full lines respectively if `-1` is a square, and no points otherwise. -/
+two punctured or two full lines respectively if $`-1` is a square, and no points otherwise. -/
 theorem ncard_markoffHurwitzConic_of_zero_or_sq_eq_four [Finite K] (hK : ringChar K ≠ 2)
     (h : a = 0 ∨ (c * a) ^ 2 = 4) (i : Fin 3) :
     (markoffHurwitzConic c 0 i a).ncard =
@@ -396,8 +399,8 @@ theorem ncard_markoffHurwitzConic_of_zero_or_sq_eq_four [Finite K] (hK : ringCha
     omega
 
 /-- The only empty level-zero slices over finite fields are those with fixed coordinate
-zero or parabolic trace over fields of size `3` modulo `4`. For coefficient one these
-are precisely the three values `0, 2, -2`. -/
+zero or parabolic trace over fields of size $`3` modulo $`4`. For coefficient one these
+are precisely the three values $`0, 2, -2`. -/
 @[simp] theorem markoffHurwitzConic_eq_empty_iff [Finite K] (c : K) (i : Fin 3) (a : K) :
     markoffHurwitzConic c 0 i a = ∅ ↔
       Nat.card K % 4 = 3 ∧ (a = 0 ∨ (c * a) ^ 2 = 4) := by

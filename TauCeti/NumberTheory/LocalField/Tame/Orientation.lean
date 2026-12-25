@@ -14,63 +14,69 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Int.Digits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponents and orientation of a tame type
 
-Let `(s, μ)` be a tame presentation of rank `n` over an unramified extension of `ℚ_p` of degree
-`f`: a tuple `s = (s_j)` of permutations of `{0, …, n - 1}` and a tuple `μ = (μ_j)` of integer
-vectors of length `n`, both indexed by `j ∈ ℤ / f`. Let `r` be the order of
-`s_τ = s₀ s_{f-1} ⋯ s₁` and `f′ = f r`, the *niveau*. The tame inertial type `τ(s, μ)` is the
-direct sum of the Teichmüller lifts of the `n` powers `ω_{f′} ^ (a′⁽⁰⁾_x)` of the fundamental
-character of niveau `f′`, with exponents given in base `p` by the following integer vectors,
-indexed by `ℤ / f′`. In the notation `(w · y)_x = y_{w⁻¹ x}` for the action of permutations on
-vectors:
+Let $`(s, \mu)` be a tame presentation of rank $`n` over an unramified extension of $`\mathbb{Q}_p`
+of degree $`f`: a tuple $`s = (s_j)` of permutations of $`\{0, \ldots, n - 1\}` and a tuple
+$`\mu = (\mu_j)` of integer vectors of length $`n`, both indexed by $`j \in \mathbb{Z} / f`. Let
+$`r` be the order of $`s_{\tau} = s_0 s_{f-1} \cdots s_1` and $`f' = f r`, the _niveau_. The tame
+inertial type $`\tau(s, \mu)` is the direct sum of the Teichmüller lifts of the $`n` powers
+$`\omega_{f'}^{a'^{(0)}_x}` of the fundamental character of niveau $`f'`, with exponents given in
+base $`p` by the following integer vectors, indexed by $`\mathbb{Z} / f'`. In the notation
+$`(w \cdot y)_x = y_{w^{-1} x}` for the action of permutations on vectors:
 
-* the digits `α′_k = s₁⁻¹ ⋯ s_k⁻¹ μ_k`, that is `α′_k(x) = μ_k(s_k ⋯ s₁ x)`, which satisfy
-  `α′_{k + i f} = s_τ⁻ⁱ α′_k`;
-* the exponents `a′⁽ʲ⁾ = ∑_{i < f′} p ^ i α′_{i - j}`.
+* the digits $`\alpha'_k = s_1^{-1} \cdots s_k^{-1} \mu_k`, that is
+  $`\alpha'_k(x) = \mu_k(s_k \cdots s_1 x)`, which satisfy
+  $`\alpha'_{k + i f} = s_{\tau}^{-i} \alpha'_k`;
+* the exponents $`a'^{(j)} = \sum_{i < f'} p^i \alpha'_{i - j}`.
 
-The exponents are permuted by Frobenius: `p a′⁽ʲ⁾ ≡ a′⁽ʲ⁺¹⁾` modulo `p ^ f′ - 1`, and
-`a′⁽ʲ⁺ᵏᶠ⁾ = s_τ ^ k a′⁽ʲ⁾`, so multiplication by `q = p ^ f` permutes the `n` exponents `a′⁽ʲ⁾_x`
-modulo `p ^ f′ - 1` through `s_τ`. This is why the direct sum of the characters extends from
-inertia to the Weil group.
+The exponents are permuted by Frobenius: $`p a'^{(j)} \equiv a'^{(j+1)}` modulo $`p^{f'} - 1`, and
+$`a'^{(j+kf)} = s_{\tau}^k a'^{(j)}`, so multiplication by $`q = p^f` permutes the $`n` exponents
+$`a'^{(j)}_x` modulo $`p^{f'} - 1` through $`s_{\tau}`. This is why the direct sum of the characters
+extends from inertia to the Weil group.
 
-The *orientation* of `(s, μ)` at `j ∈ ℤ / f′` is the permutation
-`s′_{or,j} = s₁⁻¹ s₂⁻¹ ⋯ s_{f′-1-j}⁻¹`, with `j` represented in `[0, f′)`; it satisfies
-`s′_{or,j+kf} = s_τ ^ k s′_{or,j}`. When `μ - η` lies in the lowest alcove, with
-`η = (n - 1, …, 1, 0)`, that is `0 < μ_k a - μ_k b < p` for all `k` and all `a < b` (for a
-presentation `(s, λ)` of a type `τ(s, λ + η)`, this says `λ` is `0`-deep), the orientation is the
-unique permutation that sorts the exponent vector: `s′_{or,j}⁻¹ a′⁽ʲ⁾` is strictly decreasing,
-and no other permutation makes it decreasing. Moreover `s′_{or,-j}⁻¹ α′_j = s_j⁻¹ μ_j`. The
-orientation conjugates the Frobenius matrices of Kisin modules with descent data of type
-`τ(s, μ)` into their normalized form, and its exponents enter the monodromy equations.
+The _orientation_ of $`(s, \mu)` at $`j \in \mathbb{Z} / f'` is the permutation
+$`s'_{or,j} = s_1^{-1} s_2^{-1} \cdots s_{f'-1-j}^{-1}`, with $`j` represented in $`[0, f')`; it
+satisfies $`s'_{or,j+kf} = s_{\tau}^k s'_{or,j}`. When $`\mu - \eta` lies in the lowest alcove, with
+$`\eta = (n - 1, \ldots, 1, 0)`, that is $`0 < \mu_k a - \mu_k b < p` for all $`k` and all $`a < b`
+(for a presentation $`(s, \lambda)` of a type $`\tau(s, \lambda + \eta)`, this says $`\lambda` is
+$`0`-deep), the orientation is the unique permutation that sorts the exponent vector:
+$`s'^{-1}_{or,j} a'^{(j)}` is strictly decreasing, and no other permutation makes it decreasing.
+Moreover $`s'^{-1}_{or,-j} \alpha'_j = s_j^{-1} \mu_j`. The orientation conjugates the Frobenius
+matrices of Kisin modules with descent data of type $`\tau(s, \mu)` into their normalized form, and
+its exponents enter the monodromy equations.
 
 ## Main definitions
 
-* `TauCeti.TamePresentation.niveau s`: the niveau `f′ = f r`.
-* `TauCeti.TamePresentation.exponentDigit s μ k`: the digit vector `α′_k`.
-* `TauCeti.TamePresentation.typeExponent p s μ j`: the exponent vector `a′⁽ʲ⁾`.
-* `TauCeti.TamePresentation.orientation s j`: the orientation `s′_{or,j}`.
+* {forward_lean}`TauCeti.TamePresentation.niveau s`: the niveau $`f' = f r`.
+* {forward_lean}`TauCeti.TamePresentation.exponentDigit s μ k`: the digit vector $`\alpha'_k`.
+* {forward_lean}`TauCeti.TamePresentation.typeExponent p s μ j`: the exponent vector $`a'^{(j)}`.
+* {forward_lean}`TauCeti.TamePresentation.orientation s j`: the orientation $`s'_{or,j}`.
 
 ## Main results
 
-* `TauCeti.TamePresentation.pow_mul_typeExponent_modEq`: `p ^ m a′⁽ʲ⁾ ≡ a′⁽ʲ⁺ᵐ⁾` modulo
-  `p ^ f′ - 1`.
-* `TauCeti.TamePresentation.typeExponent_add_mul_f`: `a′⁽ʲ⁺ᵏᶠ⁾ = s_τ ^ k a′⁽ʲ⁾`.
-* `TauCeti.TamePresentation.orientation_add_mul_f`: `s′_{or,j+kf} = s_τ ^ k s′_{or,j}`.
-* `TauCeti.TamePresentation.strictAnti_typeExponent_comp_orientation`: when `μ - η` is in the
-  lowest alcove, `s′_{or,j}⁻¹ a′⁽ʲ⁾` is strictly decreasing.
-* `TauCeti.TamePresentation.antitone_typeExponent_comp_iff`: when `μ - η` is in the lowest
-  alcove, the orientation is the only permutation sorting `a′⁽ʲ⁾` decreasingly.
-* `TauCeti.TamePresentation.exponentDigit_orientation_neg`: `s′_{or,-j}⁻¹ α′_j = s_j⁻¹ μ_j`.
+* {forward}`TauCeti.TamePresentation.pow_mul_typeExponent_modEq`: $`p^m a'^{(j)} \equiv a'^{(j+m)}`
+  modulo $`p^{f'} - 1`.
+* {forward}`TauCeti.TamePresentation.typeExponent_add_mul_f`: $`a'^{(j+kf)} = s_{\tau}^k a'^{(j)}`.
+* {forward}`TauCeti.TamePresentation.orientation_add_mul_f`: $`s'_{or,j+kf} = s_{\tau}^k s'_{or,j}`.
+* {forward}`TauCeti.TamePresentation.strictAnti_typeExponent_comp_orientation`: when $`\mu - \eta`
+  is in the lowest alcove, $`s'^{-1}_{or,j} a'^{(j)}` is strictly decreasing.
+* {forward}`TauCeti.TamePresentation.antitone_typeExponent_comp_iff`: when $`\mu - \eta` is in the
+  lowest alcove, the orientation is the only permutation sorting $`a'^{(j)}` decreasingly.
+* {forward}`TauCeti.TamePresentation.exponentDigit_orientation_neg`:
+  $`s'^{-1}_{or,-j} \alpha'_j = s_j^{-1} \mu_j`.
 
 ## References
 
-* [BHHMS23] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and
+* \[BHHMS23\] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and
   mod p cohomology for GL₂*, Invent. Math. 234 (2023), Definition 2.3.1, equations (11)–(13) and
   Remark 2.3.6.
-* [LLHL19] D. Le, B. V. Le Hung, B. Levin, *Weight elimination in Serre-type conjectures*,
+* \[LLHL19\] D. Le, B. V. Le Hung, B. Levin, _Weight elimination in Serre-type conjectures_,
   Duke Math. J. 168 (2019), Definition 2.2.1.
 -/
 
@@ -84,8 +90,8 @@ variable {n f : ℕ}
 
 /-! ### The niveau -/
 
-/-- The *niveau* `f′ = f r` of a tuple `s` of permutations indexed by `ℤ / f`, where `r` is the
-order of the permutation `s_τ = s₀ s_{f-1} ⋯ s₁`. -/
+/-- The _niveau_ $`f' = f r` of a tuple {lean}`s` of permutations indexed by $`\mathbb{Z} / f`,
+where $`r` is the order of the permutation $`s_{\tau} = s_0 s_{f-1} \cdots s_1`. -/
 noncomputable def niveau (s : ZMod f → Perm (Fin n)) : ℕ := f * orderOf (typePerm s)
 
 theorem niveau_def (s : ZMod f → Perm (Fin n)) : niveau s = f * orderOf (typePerm s) := (rfl)
@@ -95,7 +101,7 @@ theorem dvd_niveau (s : ZMod f → Perm (Fin n)) : f ∣ niveau s := dvd_mul_rig
 instance [NeZero f] (s : ZMod f → Perm (Fin n)) : NeZero (niveau s) :=
   ⟨Nat.mul_ne_zero (NeZero.ne f) (orderOf_pos _).ne'⟩
 
-/-- The partial products `s_k ⋯ s₁` are periodic with period the niveau. -/
+/-- The partial products $`s_k \cdots s_1` are periodic with period the niveau. -/
 theorem partialPerm_add_niveau (s : ZMod f → Perm (Fin n)) (k : ℕ) :
     partialPerm s (k + niveau s) = partialPerm s k := by
   rw [niveau_def, partialPerm_add_mul, pow_orderOf_eq_one, mul_one]
@@ -105,7 +111,7 @@ theorem partialPerm_mod_niveau (s : ZMod f → Perm (Fin n)) (k : ℕ) :
     partialPerm s (k % niveau s) = partialPerm s k :=
   Periodic.map_mod_nat (partialPerm_add_niveau s) k
 
-/-- Reading an index modulo `f′` and then modulo `f` is reading it modulo `f`. -/
+/-- Reading an index modulo $`f'` and then modulo {lean}`f` is reading it modulo {lean}`f`. -/
 @[simp]
 theorem natCast_mod_niveau (s : ZMod f → Perm (Fin n)) (k : ℕ) :
     ((k % niveau s : ℕ) : ZMod f) = k :=
@@ -113,9 +119,10 @@ theorem natCast_mod_niveau (s : ZMod f → Perm (Fin n)) (k : ℕ) :
 
 /-! ### Exponent digits and exponents -/
 
-/-- The digit vector `α′_k = s₁⁻¹ ⋯ s_k⁻¹ μ_k` of a tame presentation `(s, μ)` at an index
-`k ∈ ℤ / f′`, `f′` the niveau: its entry at `x` is `μ_k(s_k ⋯ s₁ x)`, with `k` represented in
-`[0, f′)` and read modulo `f` in `μ`. -/
+/-- The digit vector $`\alpha'_k = s_1^{-1} \cdots s_k^{-1} \mu_k` of a tame presentation
+$`(s, \mu)` at an index $`k \in \mathbb{Z} / f'`, $`f'` the niveau: its entry at {lean}`x` is
+$`\mu_k(s_k \cdots s_1 x)`, with {lean}`k` represented in $`[0, f')` and read modulo {lean}`f` in
+{lean}`μ`. -/
 noncomputable def exponentDigit (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (k : ZMod (niveau s)) (x : Fin n) : ℤ :=
   μ (k.val : ZMod f) (partialPerm s k.val x)
@@ -129,8 +136,8 @@ theorem exponentDigit_natCast (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin
     (x : Fin n) : exponentDigit s μ k x = μ k (partialPerm s k x) := by
   rw [exponentDigit_def, ZMod.val_natCast, natCast_mod_niveau, partialPerm_mod_niveau]
 
-/-- Shifting the index of the digits by `i f` moves the argument by `s_τ ^ i`:
-`α′_{k + i f} = s_τ⁻ⁱ α′_k`. -/
+/-- Shifting the index of the digits by $`i f` moves the argument by $`s_{\tau}^i`:
+$`\alpha'_{k + i f} = s_{\tau}^{-i} \alpha'_k`. -/
 theorem exponentDigit_add_mul_f (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (k : ZMod (niveau s)) (i : ℕ) (x : Fin n) :
     exponentDigit s μ (k + i * f) x = exponentDigit s μ k ((typePerm s ^ i) x) := by
@@ -141,23 +148,23 @@ theorem exponentDigit_add_mul_f (s : ZMod f → Perm (Fin n)) (μ : ZMod f → F
     exponentDigit_natCast, mul_comm, partialPerm_add_mul]
   simp
 
-/-- Shifting the index of the digits by `f` moves the argument by `s_τ`:
-`α′_{k + f} = s_τ⁻¹ α′_k`. -/
+/-- Shifting the index of the digits by {lean}`f` moves the argument by $`s_{\tau}`:
+$`\alpha'_{k + f} = s_{\tau}^{-1} \alpha'_k`. -/
 theorem exponentDigit_add_f (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (k : ZMod (niveau s)) (x : Fin n) :
     exponentDigit s μ (k + f) x = exponentDigit s μ k (typePerm s x) := by
   simpa using exponentDigit_add_mul_f s μ k 1 x
 
-/-- If distinct entries of every `μ_j` differ by less than `p`, so do distinct entries of every
-digit vector `α′_k`. -/
+/-- If distinct entries of every $`\mu_j` differ by less than {lean}`p`, so do distinct entries of
+every digit vector $`\alpha'_k`. -/
 theorem abs_exponentDigit_sub_lt {p : ℕ} (s : ZMod f → Perm (Fin n)) {μ : ZMod f → Fin n → ℤ}
     (hlt : ∀ j a b, a ≠ b → |μ j a - μ j b| < p) (k : ZMod (niveau s)) {x y : Fin n}
     (hxy : x ≠ y) : |exponentDigit s μ k x - exponentDigit s μ k y| < p :=
   hlt _ _ _ ((partialPerm s k.val).injective.ne hxy)
 
-/-- The exponent vector `a′⁽ʲ⁾ = ∑_{i < f′} p ^ i α′_{i - j}` of a tame presentation `(s, μ)` at
-`j ∈ ℤ / f′`, `f′` the niveau. The tame type `τ(s, μ)` is the sum of the Teichmüller lifts of
-the characters `ω_{f′} ^ (a′⁽⁰⁾_x)`. -/
+/-- The exponent vector $`a'^{(j)} = \sum_{i < f'} p^i \alpha'_{i - j}` of a tame presentation
+$`(s, \mu)` at $`j \in \mathbb{Z} / f'`, $`f'` the niveau. The tame type $`\tau(s, \mu)` is the sum
+of the Teichmüller lifts of the characters $`\omega_{f'}^{a'^{(0)}_x}`. -/
 noncomputable def typeExponent (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (j : ZMod (niveau s)) (x : Fin n) : ℤ :=
   ∑ i ∈ range (niveau s), (p : ℤ) ^ i * exponentDigit s μ (i - j) x
@@ -167,8 +174,8 @@ theorem typeExponent_def (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f �
     typeExponent p s μ j x = ∑ i ∈ range (niveau s), (p : ℤ) ^ i * exponentDigit s μ (i - j) x :=
   (rfl)
 
-/-- Multiplication by `p ^ m` shifts the exponents by `m` modulo `p ^ f′ - 1`:
-`p ^ m a′⁽ʲ⁾ ≡ a′⁽ʲ⁺ᵐ⁾`. -/
+/-- Multiplication by $`p^m` shifts the exponents by {lean}`m` modulo $`p^{f'} - 1`:
+$`p^m a'^{(j)} \equiv a'^{(j+m)}`. -/
 theorem pow_mul_typeExponent_modEq (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (j : ZMod (niveau s)) (m : ℕ) (x : Fin n) :
     (p : ℤ) ^ m * typeExponent p s μ j x ≡ typeExponent p s μ (j + m) x
@@ -183,8 +190,8 @@ theorem pow_mul_typeExponent_modEq (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ :
   rw [e, e]
   exact h
 
-/-- Shifting the index of the exponents by `k f` moves the argument by `s_τ⁻ᵏ`:
-`a′⁽ʲ⁺ᵏᶠ⁾ = s_τ ^ k a′⁽ʲ⁾`. -/
+/-- Shifting the index of the exponents by $`k f` moves the argument by $`s_{\tau}^{-k}`:
+$`a'^{(j+kf)} = s_{\tau}^k a'^{(j)}`. -/
 theorem typeExponent_add_mul_f (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (j : ZMod (niveau s)) (k : ℕ) (x : Fin n) :
     typeExponent p s μ (j + k * f) x = typeExponent p s μ j ((typePerm s ^ k)⁻¹ x) := by
@@ -194,9 +201,9 @@ theorem typeExponent_add_mul_f (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMo
   simp only [sub_add_eq_sub_sub, sub_add_cancel, Perm.coe_inv, Equiv.apply_symm_apply] at h
   rw [Perm.coe_inv, h, sub_sub]
 
-/-- Shifting the index of the exponents by `f` moves the argument by `s_τ⁻¹`:
-`a′⁽ʲ⁺ᶠ⁾ = s_τ a′⁽ʲ⁾`. Together with `pow_mul_typeExponent_modEq`, multiplication by `p ^ f`
-permutes the entries of `a′⁽ʲ⁾` modulo `p ^ f′ - 1` through `s_τ`. -/
+/-- Shifting the index of the exponents by {lean}`f` moves the argument by $`s_{\tau}^{-1}`:
+$`a'^{(j+f)} = s_{\tau} a'^{(j)}`. Together with {name}`pow_mul_typeExponent_modEq`, multiplication
+by $`p^f` permutes the entries of $`a'^{(j)}` modulo $`p^{f'} - 1` through $`s_{\tau}`. -/
 theorem typeExponent_add_f (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (j : ZMod (niveau s)) (x : Fin n) :
     typeExponent p s μ (j + f) x = typeExponent p s μ j ((typePerm s)⁻¹ x) := by
@@ -204,9 +211,9 @@ theorem typeExponent_add_f (p : ℕ) (s : ZMod f → Perm (Fin n)) (μ : ZMod f 
 
 /-! ### The orientation -/
 
-/-- The *orientation* `s′_{or,j} = s₁⁻¹ s₂⁻¹ ⋯ s_{f′-1-j}⁻¹` of a tuple `s` of permutations at
-`j ∈ ℤ / f′`, `f′` the niveau, with `j` represented in `[0, f′)`; the empty product, at
-`j = f′ - 1`, is `1`. -/
+/-- The _orientation_ $`s'_{or,j} = s_1^{-1} s_2^{-1} \cdots s_{f'-1-j}^{-1}` of a tuple {lean}`s`
+of permutations at $`j \in \mathbb{Z} / f'`, $`f'` the niveau, with {lean}`j` represented in
+$`[0, f')`; the empty product, at $`j = f' - 1`, is $`1`. -/
 noncomputable def orientation (s : ZMod f → Perm (Fin n)) (j : ZMod (niveau s)) : Perm (Fin n) :=
   (partialPerm s (-1 - j).val)⁻¹
 
@@ -217,14 +224,15 @@ theorem orientation_def (s : ZMod f → Perm (Fin n)) (j : ZMod (niveau s)) :
 theorem orientation_neg_one (s : ZMod f → Perm (Fin n)) : orientation s (-1) = 1 := by
   simp [orientation_def]
 
-/-- The orientation at `f′ - 1 - m` is `s′_{or,-1-m} = s₁⁻¹ ⋯ s_m⁻¹ = (s_m ⋯ s₁)⁻¹`. -/
+/-- The orientation at $`f' - 1 - m` is
+$`s'_{or,-1-m} = s_1^{-1} \cdots s_m^{-1} = (s_m \cdots s_1)^{-1}`. -/
 @[simp]
 theorem orientation_neg_one_sub_natCast (s : ZMod f → Perm (Fin n)) (m : ℕ) :
     orientation s (-1 - m) = (partialPerm s m)⁻¹ := by
   simp [orientation_def]
 
-/-- One step of the orientation: `s′_{or,j} = s′_{or,j+1} s_{f′-1-j}⁻¹`, with `f′ - 1 - j`
-represented in `[0, f′)` and read modulo `f`. -/
+/-- One step of the orientation: $`s'_{or,j} = s'_{or,j+1} s_{f'-1-j}^{-1}`, with $`f' - 1 - j`
+represented in $`[0, f')` and read modulo {lean}`f`. -/
 theorem orientation_eq_orientation_add_one_mul [NeZero f] (s : ZMod f → Perm (Fin n))
     (j : ZMod (niveau s)) :
     orientation s j = orientation s (j + 1) * (s ((-1 - j).val : ZMod f))⁻¹ := by
@@ -236,7 +244,7 @@ theorem orientation_eq_orientation_add_one_mul [NeZero f] (s : ZMod f → Perm (
   rw [h, orientation_neg_one_sub_natCast, orientation_neg_one_sub_natCast, sub_sub_cancel,
     ZMod.val_natCast, natCast_mod_niveau, partialPerm_succ, mul_inv_rev]
 
-/-- `s′_{or,j+kf} = s_τ ^ k s′_{or,j}`. -/
+/-- $`s'_{or,j+kf} = s_{\tau}^k s'_{or,j}`. -/
 theorem orientation_add_mul_f (s : ZMod f → Perm (Fin n)) (j : ZMod (niveau s)) (k : ℕ) :
     orientation s (j + k * f) = typePerm s ^ k * orientation s j := by
   rcases eq_or_ne f 0 with rfl | hf
@@ -249,21 +257,21 @@ theorem orientation_add_mul_f (s : ZMod f → Perm (Fin n)) (j : ZMod (niveau s)
   rw [orientation_def, orientation_def, h, ZMod.val_natCast]
   simp [partialPerm_add_mul]
 
-/-- `s′_{or,j+f} = s_τ s′_{or,j}`. -/
+/-- $`s'_{or,j+f} = s_{\tau} s'_{or,j}`. -/
 theorem orientation_add_f (s : ZMod f → Perm (Fin n)) (j : ZMod (niveau s)) :
     orientation s (j + f) = typePerm s * orientation s j := by
   simpa using orientation_add_mul_f s j 1
 
-/-- At the orientation, the top digit of `a′⁽ʲ⁾` is `μ` at the index `f′ - 1 - j`:
-`α′_{-1-j}(s′_{or,j} x) = μ_{-1-j}(x)`. -/
+/-- At the orientation, the top digit of $`a'^{(j)}` is {lean}`μ` at the index $`f' - 1 - j`:
+$`\alpha'_{-1-j}(s'_{or,j} x) = \mu_{-1-j}(x)`. -/
 private theorem exponentDigit_orientation (s : ZMod f → Perm (Fin n)) (μ : ZMod f → Fin n → ℤ)
     (j : ZMod (niveau s)) (x : Fin n) :
     exponentDigit s μ (-1 - j) (orientation s j x) = μ ((-1 - j).val : ZMod f) x := by
   rw [exponentDigit_def, orientation_def, Perm.coe_inv, Equiv.apply_symm_apply]
 
-/-- **The orientation sorts the exponents** (BHHMS23, Remark 2.3.6). If
-`0 < μ_k a - μ_k b < p` for every `k` and all `a < b`, then `s′_{or,j}⁻¹ a′⁽ʲ⁾`, the vector
-`x ↦ a′⁽ʲ⁾(s′_{or,j} x)`, is strictly decreasing. -/
+/-- *The orientation sorts the exponents* (BHHMS23, Remark 2.3.6). If $`0 < \mu_k a - \mu_k b < p`
+for every $`k` and all $`a < b`, then $`s'^{-1}_{or,j} a'^{(j)}`, the vector
+$`x \mapsto a'^{(j)}(s'_{or,j} x)`, is strictly decreasing. -/
 theorem strictAnti_typeExponent_comp_orientation [NeZero f] {p : ℕ} (s : ZMod f → Perm (Fin n))
     {μ : ZMod f → Fin n → ℤ} (hμ : ∀ j a b, a < b → 0 < μ j a - μ j b ∧ μ j a - μ j b < p)
     (j : ZMod (niveau s)) : StrictAnti (typeExponent p s μ j ∘ orientation s j) := by
@@ -301,9 +309,10 @@ theorem strictAnti_typeExponent_comp_orientation [NeZero f] {p : ℕ} (s : ZMod 
   simp only [comp_apply]
   linarith
 
-/-- **Uniqueness of the orientation** (BHHMS23, Remark 2.3.6). If `0 < μ_k a - μ_k b < p` for
-every `k` and all `a < b`, then a permutation `σ` sorts `a′⁽ʲ⁾` decreasingly, that is,
-`σ⁻¹ a′⁽ʲ⁾ = (x ↦ a′⁽ʲ⁾(σ x))` is antitone, exactly when `σ` is the orientation `s′_{or,j}`. -/
+/-- *Uniqueness of the orientation* (BHHMS23, Remark 2.3.6). If $`0 < \mu_k a - \mu_k b < p` for
+every $`k` and all $`a < b`, then a permutation {lean}`σ` sorts $`a'^{(j)}` decreasingly, that is,
+$`\sigma^{-1} a'^{(j)} = (x \mapsto a'^{(j)}(\sigma x))` is antitone, exactly when {lean}`σ` is the
+orientation $`s'_{or,j}`. -/
 theorem antitone_typeExponent_comp_iff [NeZero f] {p : ℕ} (s : ZMod f → Perm (Fin n))
     {μ : ZMod f → Fin n → ℤ} (hμ : ∀ j a b, a < b → 0 < μ j a - μ j b ∧ μ j a - μ j b < p)
     (j : ZMod (niveau s)) (σ : Perm (Fin n)) :
@@ -315,8 +324,9 @@ theorem antitone_typeExponent_comp_iff [NeZero f] {p : ℕ} (s : ZMod f → Perm
     h.injective.of_comp_right (orientation s j).surjective
   exact Equiv.ext fun x => hinj (congrFun heq x)
 
-/-- `s′_{or,-j}⁻¹ α′_j = s_j⁻¹ μ_j` (BHHMS23, equation (13)): the entry of `α′_j` at
-`s′_{or,-j} x` is `μ_j(s_j x)`, with `j` represented in `[0, f′)` and read modulo `f`. -/
+/-- $`s'^{-1}_{or,-j} \alpha'_j = s_j^{-1} \mu_j` (BHHMS23, equation (13)): the entry of
+$`\alpha'_j` at $`s'_{or,-j} x` is $`\mu_j(s_j x)`, with {lean}`j` represented in $`[0, f')` and
+read modulo {lean}`f`. -/
 theorem exponentDigit_orientation_neg [NeZero f] (s : ZMod f → Perm (Fin n))
     (μ : ZMod f → Fin n → ℤ) (j : ZMod (niveau s)) (x : Fin n) :
     exponentDigit s μ j (orientation s (-j) x) =

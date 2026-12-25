@@ -11,96 +11,102 @@ public import TauCeti.NumberTheory.LocalField.InertiaDegree
 public import TauCeti.RingTheory.Unramified.LocalRing
 
 import TauCeti.RingTheory.Etale.FlatUnramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified extensions of local fields
 
-Let `L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
-sense of `ValuativeExtension K L`. This file defines the predicate
+Let $`L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
+sense of {name}`ValuativeExtension` for $`K` and $`L`. This file defines the predicate
 
-`TauCeti.IsUnramified K L`
+{forward}`TauCeti.IsUnramified` for $`K` and $`L`
 
-by the condition that the value group of `K` is carried onto that of `L`, in the form
-`ramificationIndex K L = 1`. For a general valued field the arithmetic notion also asks the
-residue extension `𝓀[L] / 𝓀[K]` to be separable; that condition is automatic here, because the
-residue field of a nonarchimedean local field is finite and hence perfect, so it is not part of
-the predicate and is available as an instance whenever the comparison with the étale notions
-needs it.
+by the condition that the value group of $`K` is carried onto that of $`L`, in the form
+$`\operatorname{ramificationIndex}(K, L) = 1`. For a general valued field the arithmetic notion also
+asks the residue extension $`\mathcal{k}[L] / \mathcal{k}[K]` to be separable; that condition is
+automatic here, because the residue field of a nonarchimedean local field is finite and hence
+perfect, so it is not part of the predicate and is available as an instance whenever the comparison
+with the étale notions needs it.
 
 The file proves the equivalent forms of the predicate that later work uses: the value-group form,
-the valuation form `v_L ∘ algebraMap = v_K`, the ideal form `𝓂[K] 𝒪[L] = 𝓂[L]`, the degree form
-`f(L/K) = [L : K]`, and the comparison with `Algebra.FormallyUnramified 𝒪[K] 𝒪[L]`,
-`Algebra.IsUnramifiedAt 𝒪[K] 𝓂[L]` and `Algebra.Etale 𝒪[K] 𝒪[L]`, which makes Mathlib's
-unramifiedness and étale theory available for extensions of local fields. Unramifiedness is also
-shown to be stable in a tower in both directions.
+the valuation form $`v_L \circ \operatorname{algebraMap} = v_K`, the ideal form
+$`\mathcal{m}[K] \mathcal{O}[L] = \mathcal{m}[L]`, the degree form $`f(L/K) = [L : K]`, and the
+comparison of $`\mathcal{O}[L] / \mathcal{O}[K]` with {name}`Algebra.FormallyUnramified`,
+{name}`Algebra.IsUnramifiedAt` (at $`\mathcal{m}[L]`) and {name}`Algebra.Etale`, which makes
+Mathlib's unramifiedness and étale theory available for extensions of local fields.
+Unramifiedness is also shown to be stable in a tower in both directions.
 
 The ideal form is what makes the integers of an unramified extension a lattice modelled on the
-residue extension: reduction modulo `𝓂[K] 𝒪[L] = 𝓂[L]` loses no generators, by
-`TauCeti.IsLocalRing.span_residue_image_eq_top_iff_span_eq_top`, and the two extensions have the
-same degree. Bases therefore correspond in both directions: a family of elements of `𝒪[L]`
-lifting a basis of `𝓀[L]` over `𝓀[K]` is a basis of `𝒪[L]` over `𝒪[K]`, and the reduction of a
-basis of `𝒪[L]` over `𝒪[K]` is a basis of `𝓀[L]` over `𝓀[K]`. These integral bases are the
-computational input to the norm and trace of an unramified extension.
+residue extension: reduction modulo $`\mathcal{m}[K] \mathcal{O}[L] = \mathcal{m}[L]` loses no
+generators, by {name}`TauCeti.IsLocalRing.span_residue_image_eq_top_iff_span_eq_top`, and the two
+extensions have the same degree. Bases therefore correspond in both directions: a family of elements
+of $`\mathcal{O}[L]` lifting a basis of $`\mathcal{k}[L]` over $`\mathcal{k}[K]` is a basis of
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]`, and the reduction of a basis of $`\mathcal{O}[L]` over
+$`\mathcal{O}[K]` is a basis of $`\mathcal{k}[L]` over $`\mathcal{k}[K]`. These integral bases are
+the computational input to the norm and trace of an unramified extension.
 
 ## Main definitions
 
-* `TauCeti.IsUnramified`: an extension of nonarchimedean local fields is unramified when its
-  ramification index is `1`.
-* `TauCeti.IsUnramified.basisOfResidueBasis`: the integral basis of `𝒪[L]` over `𝒪[K]` given by
-  a family lifting a basis of `𝓀[L]` over `𝓀[K]`.
-* `TauCeti.IsUnramified.residueBasis`: the basis of `𝓀[L]` over `𝓀[K]` given by the reduction of
-  a basis of `𝒪[L]` over `𝒪[K]`.
+* {forward}`TauCeti.IsUnramified`: an extension of nonarchimedean local fields is unramified when
+  its ramification index is $`1`.
+* {forward}`TauCeti.IsUnramified.basisOfResidueBasis`: the integral basis of $`\mathcal{O}[L]` over
+  $`\mathcal{O}[K]` given by a family lifting a basis of $`\mathcal{k}[L]` over $`\mathcal{k}[K]`.
+* {forward}`TauCeti.IsUnramified.residueBasis`: the basis of $`\mathcal{k}[L]` over
+  $`\mathcal{k}[K]` given by the reduction of a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`.
 
 ## Main results
 
-* `TauCeti.isUnramified_iff_ramificationIndex_eq_one`: the predicate is `e(L/K) = 1`.
-* `TauCeti.isUnramified_iff_normalizedValuation_comp_unitsMap_surjective`: `L/K` is unramified
-  exactly when the normalized value group of `K` is carried onto that of `L`.
-* `TauCeti.isUnramified_iff_normalizedValuation_algebraMap`: `L/K` is unramified exactly when the
-  normalized valuation of `L` restricts to that of `K`.
-* `TauCeti.isUnramified_iff_map_maximalIdeal_eq`: `L/K` is unramified exactly when `𝓂[K]`
-  generates `𝓂[L]`.
-* `TauCeti.IsUnramified.exists_associated_algebraMap`: in an unramified extension every integer
-  of `L` is associated to the image of an integer of `K`.
-* `TauCeti.IsUnramified.irreducible_algebraMap`: in an unramified extension a uniformizer of `K`
-  stays a uniformizer of `L`.
-* `TauCeti.isUnramified_iff_inertiaDegree_eq_finrank`: `L/K` is unramified exactly when
-  `f(L/K) = [L : K]`.
-* `TauCeti.isUnramified_of_finrank_eq_one`: a degree-one extension is unramified.
-* `TauCeti.IsUnramified.isTamelyRamified`: an unramified extension is tamely ramified.
-* `TauCeti.IsUnramified.wildRamificationExponent_eq_zero` and
-  `TauCeti.IsUnramified.tameRamificationIndex_eq_one`: an unramified extension has wild
+* {forward}`TauCeti.isUnramified_iff_ramificationIndex_eq_one`: the predicate is $`e(L/K) = 1`.
+* {forward}`TauCeti.isUnramified_iff_normalizedValuation_comp_unitsMap_surjective`: $`L/K` is
+  unramified exactly when the normalized value group of $`K` is carried onto that of $`L`.
+* {forward}`TauCeti.isUnramified_iff_normalizedValuation_algebraMap`: $`L/K` is unramified exactly
+  when the normalized valuation of $`L` restricts to that of $`K`.
+* {forward}`TauCeti.isUnramified_iff_map_maximalIdeal_eq`: $`L/K` is unramified exactly when
+  $`\mathcal{m}[K]` generates $`\mathcal{m}[L]`.
+* {forward}`TauCeti.IsUnramified.exists_associated_algebraMap`: in an unramified extension every
+  integer of $`L` is associated to the image of an integer of $`K`.
+* {forward}`TauCeti.IsUnramified.irreducible_algebraMap`: in an unramified extension a uniformizer
+  of $`K` stays a uniformizer of $`L`.
+* {forward}`TauCeti.isUnramified_iff_inertiaDegree_eq_finrank`: $`L/K` is unramified exactly when
+  $`f(L/K) = [L : K]`.
+* {forward}`TauCeti.isUnramified_of_finrank_eq_one`: a degree-one extension is unramified.
+* {forward}`TauCeti.IsUnramified.isTamelyRamified`: an unramified extension is tamely ramified.
+* {forward}`TauCeti.IsUnramified.wildRamificationExponent_eq_zero` and
+  {forward}`TauCeti.IsUnramified.tameRamificationIndex_eq_one`: an unramified extension has wild
   ramification exponent zero and tame index one.
-* `TauCeti.isUnramified_tower_iff`, `TauCeti.IsUnramified.trans`,
-  `TauCeti.IsUnramified.tower_bot` and `TauCeti.IsUnramified.tower_top`: `M/K` is unramified
-  exactly when both steps of a tower `M/L/K` are.
-* `TauCeti.IsUnramified.ramificationIndex_tower_eq`,
-  `TauCeti.IsUnramified.inertiaDegree_tower_eq` and
-  `TauCeti.IsUnramified.isTotallyRamified_iff_finrank_eq`: over an unramified `L/K`, the top
-  step `M/L` has the ramification index of `M/K`, has residue degree `f(M/K) / [L : K]`, and is
-  totally ramified exactly when `[L : K] = f(M/K)`.
-* `TauCeti.IsUnramified.wildRamificationExponent_tower_eq` and
-  `TauCeti.IsUnramified.tameRamificationIndex_tower_eq`: over an unramified `L/K`, the top
-  step `M/L` has the wild ramification exponent and tame index of `M/K`.
-* `TauCeti.isUnramified_iff_formallyUnramified`, `TauCeti.isUnramified_iff_isUnramifiedAt` and
-  `TauCeti.isUnramified_iff_etale`: the comparison with Mathlib's `Algebra.FormallyUnramified`,
-  `Algebra.IsUnramifiedAt` and `Algebra.Etale` for `𝒪[L]` over `𝒪[K]`.
-* `TauCeti.IsUnramified.finrank_integerRing_eq_finrank_residueField`: the rank of `𝒪[L]` over
-  `𝒪[K]` is the degree of the residue extension.
-* `TauCeti.IsUnramified.residueBasis_repr`: the coordinates of a residue in the residue basis
-  are the residues of the integral coordinates.
-* `TauCeti.IsUnramified.isUnit_iff_exists_isUnit_repr`: an integer of `L` is a unit exactly when
-  one of its coordinates in an integral basis is a unit.
-* `TauCeti.IsUnramified.residueBasis_basisOfResidueBasis` and
-  `TauCeti.IsUnramified.basisOfResidueBasis_residueBasis`: the two constructions are mutually
-  inverse.
-* `TauCeti.IsUnramified.exists_basis_residue_eq`: every basis of the residue extension is the
-  reduction of an integral basis.
+* {forward}`TauCeti.isUnramified_tower_iff`, {forward}`TauCeti.IsUnramified.trans`,
+  {forward}`TauCeti.IsUnramified.tower_bot` and {forward}`TauCeti.IsUnramified.tower_top`: $`M/K` is
+  unramified exactly when both steps of a tower $`M/L/K` are.
+* {forward}`TauCeti.IsUnramified.ramificationIndex_tower_eq`,
+  {forward}`TauCeti.IsUnramified.inertiaDegree_tower_eq` and
+  {forward}`TauCeti.IsUnramified.isTotallyRamified_iff_finrank_eq`: over an unramified $`L/K`, the
+  top step $`M/L` has the ramification index of $`M/K`, has residue degree $`f(M/K) / [L : K]`, and
+  is totally ramified exactly when $`[L : K] = f(M/K)`.
+* {forward}`TauCeti.IsUnramified.wildRamificationExponent_tower_eq` and
+  {forward}`TauCeti.IsUnramified.tameRamificationIndex_tower_eq`: over an unramified $`L/K`, the top
+  step $`M/L` has the wild ramification exponent and tame index of $`M/K`.
+* {forward}`TauCeti.isUnramified_iff_formallyUnramified`,
+  {forward}`TauCeti.isUnramified_iff_isUnramifiedAt` and {forward}`TauCeti.isUnramified_iff_etale`:
+  the comparison with Mathlib's {name}`Algebra.FormallyUnramified`, {name}`Algebra.IsUnramifiedAt`
+  and {name}`Algebra.Etale` for $`\mathcal{O}[L]` over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.IsUnramified.finrank_integerRing_eq_finrank_residueField`: the rank of
+  $`\mathcal{O}[L]` over $`\mathcal{O}[K]` is the degree of the residue extension.
+* {forward}`TauCeti.IsUnramified.residueBasis_repr`: the coordinates of a residue in the residue
+  basis are the residues of the integral coordinates.
+* {forward}`TauCeti.IsUnramified.isUnit_iff_exists_isUnit_repr`: an integer of $`L` is a unit
+  exactly when one of its coordinates in an integral basis is a unit.
+* {forward}`TauCeti.IsUnramified.residueBasis_basisOfResidueBasis` and
+  {forward}`TauCeti.IsUnramified.basisOfResidueBasis_residueBasis`: the two constructions are
+  mutually inverse.
+* {forward}`TauCeti.IsUnramified.exists_basis_residue_eq`: every basis of the residue extension is
+  the reduction of an integral basis.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §4 and Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §4 and Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -115,35 +121,35 @@ variable {K L : Type*} [Field K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L]
 
 variable (K L) in
-/-- An extension `L/K` of nonarchimedean local fields with compatible valuations is
-**unramified** when the normalized value group of `K` is carried onto that of `L`, that is
-`e(L/K) = 1`.
+/-- An extension $`L/K` of nonarchimedean local fields with compatible valuations is
+*unramified* when the normalized value group of {lean}`K` is carried onto that of {lean}`L`, that is
+$`e(L/K) = 1`.
 
-For a general valued field the notion also asks the residue extension `𝓀[L] / 𝓀[K]` to be
-separable, the other half of Mathlib's criterion
-`Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`. That condition is automatic for
-nonarchimedean local fields, whose residue fields are finite and hence perfect, so it is not a
-field of the class: `Algebra.IsSeparable 𝓀[K] 𝓀[L]` is an instance.
+For a general valued field the notion also asks the residue extension
+$`\mathcal{k}[L] / \mathcal{k}[K]` to be separable, the other half of Mathlib's criterion
+{name}`Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`. That condition is automatic for
+nonarchimedean local fields, whose residue fields are finite and hence perfect, so it is not a field
+of the class: {name}`Algebra.IsSeparable` for $`\mathcal{k}[L] / \mathcal{k}[K]` is an instance.
 
-Like `ramificationIndex` and `IsTotallyRamified`, the predicate takes only the valuation of `L`
-as a parameter; the compatibility `ValuativeExtension K L` is a hypothesis of the theorems that
-use it. -/
+Like {name}`ramificationIndex` and {name}`IsTotallyRamified`, the predicate takes only the valuation
+of {lean}`L` as a parameter; the compatibility {name}`ValuativeExtension` for $`K` and $`L` is a
+hypothesis of the theorems that use it. -/
 class IsUnramified : Prop where
-  /-- The ramification index of an unramified extension is `1`. -/
+  /-- The ramification index of an unramified extension is $`1`. -/
   ramificationIndex_eq_one : ramificationIndex K L = 1
 
 attribute [simp] IsUnramified.ramificationIndex_eq_one
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when `e(L/K) = 1`.** -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when $`e(L/K) = 1`.* -/
 theorem isUnramified_iff_ramificationIndex_eq_one :
     IsUnramified K L ↔ ramificationIndex K L = 1 :=
   ⟨fun _ ↦ IsUnramified.ramificationIndex_eq_one, fun h ↦ ⟨h⟩⟩
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when the normalized value
-group of `K` is carried onto the normalized value group of `L`.** This is the form the definition
-takes for a general valued field: the map of value groups is injective in any case, so
+/-- *An extension of nonarchimedean local fields is unramified exactly when the normalized value
+group of {lean}`K` is carried onto the normalized value group of {lean}`L`.* This is the form the
+definition takes for a general valued field: the map of value groups is injective in any case, so
 unramifiedness is exactly its surjectivity. -/
 theorem isUnramified_iff_normalizedValuation_comp_unitsMap_surjective :
     IsUnramified K L ↔ Function.Surjective
@@ -173,22 +179,22 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when the normalized
-valuation of `L` restricts along the algebra map to the normalized valuation of `K`.** -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when the normalized
+valuation of {lean}`L` restricts along the algebra map to the normalized valuation of {lean}`K`.* -/
 theorem isUnramified_iff_normalizedValuation_algebraMap :
     IsUnramified K L ↔ ∀ x : Kˣ,
       normalizedValuation L (Units.map (algebraMap K L : K →* L) x) = normalizedValuation K x := by
   rw [isUnramified_iff_ramificationIndex_eq_one, ramificationIndex_eq_iff]
   simp only [pow_one]
 
-/-- In an unramified extension the normalized valuation of `L` extends that of `K`. -/
+/-- In an unramified extension the normalized valuation of {lean}`L` extends that of {lean}`K`. -/
 theorem IsUnramified.normalizedValuation_algebraMap [IsUnramified K L] (x : Kˣ) :
     normalizedValuation L (Units.map (algebraMap K L : K →* L) x) = normalizedValuation K x :=
   (isUnramified_iff_normalizedValuation_algebraMap K L).1 ‹_› x
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when the maximal ideal of
-`𝒪[K]` generates the maximal ideal of `𝒪[L]`.** -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when the maximal ideal of
+$`\mathcal{O}[K]` generates the maximal ideal of $`\mathcal{O}[L]`.* -/
 theorem isUnramified_iff_map_maximalIdeal_eq :
     IsUnramified K L ↔ 𝓂[K].map (algebraMap 𝒪[K] 𝒪[L]) = 𝓂[L] := by
   rw [isUnramified_iff_ramificationIndex_eq_one, map_maximalIdeal_eq_maximalIdeal_pow]
@@ -201,8 +207,8 @@ theorem isUnramified_iff_map_maximalIdeal_eq :
   have := ramificationIndex_pos (K := K) (L := L)
   omega
 
-/-- In an unramified extension the maximal ideal of `𝒪[K]` generates the maximal ideal of
-`𝒪[L]`. -/
+/-- In an unramified extension the maximal ideal of $`\mathcal{O}[K]` generates the maximal ideal of
+$`\mathcal{O}[L]`. -/
 @[simp]
 theorem IsUnramified.map_maximalIdeal [IsUnramified K L] :
     𝓂[K].map (algebraMap 𝒪[K] 𝒪[L]) = 𝓂[L] :=
@@ -215,8 +221,8 @@ section
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- In an unramified extension, every integer of `L` is associated to the image of an integer
-of `K`. -/
+/-- In an unramified extension, every integer of {lean}`L` is associated to the image of an integer
+of {lean}`K`. -/
 theorem IsUnramified.exists_associated_algebraMap [IsUnramified K L] (a : 𝒪[L]) :
     ∃ s : 𝒪[K], Associated (algebraMap 𝒪[K] 𝒪[L] s) a := by
   have hintL := Valuation.integer.integers (valuation L)
@@ -228,7 +234,7 @@ theorem IsUnramified.exists_associated_algebraMap [IsUnramified K L] (a : 𝒪[L
   exact associated_of_dvd_dvd (hintL.dvd_iff_le.2 ((valuation L).vle_iff_le.1 hr.2))
     (hintL.dvd_iff_le.2 ((valuation L).vle_iff_le.1 hr.1))
 
-/-- **In an unramified extension a uniformizer of `K` stays a uniformizer of `L`.** -/
+/-- *In an unramified extension a uniformizer of {lean}`K` stays a uniformizer of {lean}`L`.* -/
 theorem IsUnramified.irreducible_algebraMap [IsUnramified K L] {π : 𝒪[K]} (hπ : Irreducible π) :
     Irreducible (algebraMap 𝒪[K] 𝒪[L] π) := by
   refine ⟨fun h ↦ hπ.not_isUnit (isUnit_of_map_unit (algebraMap 𝒪[K] 𝒪[L]) _ h), fun a b hab ↦ ?_⟩
@@ -257,8 +263,8 @@ section
 variable [ValuativeExtension K L]
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when its residue degree
-is its degree**, that is `f(L/K) = [L : K]`. -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when its residue degree
+is its degree*, that is $`f(L/K) = [L : K]`. -/
 theorem isUnramified_iff_inertiaDegree_eq_finrank :
     IsUnramified K L ↔ inertiaDegree K L = Module.finrank K L := by
   rw [isUnramified_iff_ramificationIndex_eq_one, ← ramificationIndex_mul_inertiaDegree]
@@ -282,7 +288,7 @@ section
 variable (K L)
 
 /-- An unramified extension of nonarchimedean local fields is tamely ramified: its ramification
-index `1` is prime to the residue characteristic. -/
+index $`1` is prime to the residue characteristic. -/
 theorem IsUnramified.isTamelyRamified [IsUnramified K L] : IsTamelyRamified K L := by
   rw [isTamelyRamified_iff, IsUnramified.ramificationIndex_eq_one, Nat.dvd_one]
   exact (CharP.prime_ringChar 𝓀[K]).ne_one
@@ -314,14 +320,14 @@ variable (K L : Type*) [Field K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M]
   [IsScalarTower K L M] [ValuativeExtension L M]
 
-/-- **Unramifiedness in a tower** `M/L/K`: the extension `M/K` is unramified exactly when both
-`L/K` and `M/L` are. -/
+/-- *Unramifiedness in a tower* $`M/L/K`: the extension $`M/K` is unramified exactly when both
+$`L/K` and $`M/L` are. -/
 theorem isUnramified_tower_iff :
     IsUnramified K M ↔ IsUnramified K L ∧ IsUnramified L M := by
   simp only [isUnramified_iff_ramificationIndex_eq_one,
     ramificationIndex_tower (K := K) (L := L) M, mul_eq_one]
 
-/-- Unramifiedness is transitive in a tower `M/L/K`. -/
+/-- Unramifiedness is transitive in a tower $`M/L/K`. -/
 theorem IsUnramified.trans [IsUnramified K L] [IsUnramified L M] : IsUnramified K M :=
   (isUnramified_tower_iff K L M).2 ⟨‹_›, ‹_›⟩
 
@@ -329,8 +335,8 @@ theorem IsUnramified.trans [IsUnramified K L] [IsUnramified L M] : IsUnramified 
 theorem IsUnramified.tower_bot [IsUnramified K M] : IsUnramified K L :=
   ((isUnramified_tower_iff K L M).1 ‹_›).1
 
-/-- Over an unramified `L/K`, the top step of a tower `M/L/K` has the ramification index of the
-whole extension: `e(M/L) = e(M/K)`. -/
+/-- Over an unramified $`L/K`, the top step of a tower $`M/L/K` has the ramification index of the
+whole extension: $`e(M/L) = e(M/K)`. -/
 theorem IsUnramified.ramificationIndex_tower_eq [IsUnramified K L] :
     ramificationIndex L M = ramificationIndex K M := by
   rw [ramificationIndex_tower (K := K) (L := L) M,
@@ -361,8 +367,8 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M]
   [IsScalarTower K L M] [ValuativeExtension L M] [ValuativeExtension K M]
 
-/-- Over an unramified `L/K`, the residue degree of a tower `M/L/K` factors as
-`f(M/K) = [L : K] · f(M/L)`. -/
+/-- Over an unramified $`L/K`, the residue degree of a tower $`M/L/K` factors as
+$`f(M/K) = [L : K] \cdot f(M/L)`. -/
 theorem IsUnramified.inertiaDegree_tower_eq [IsUnramified K L] :
     inertiaDegree K M = Module.finrank K L * inertiaDegree L M := by
   have := ValuativeExtension.of_tower_top K L M
@@ -378,14 +384,14 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra L M] [Algebra K M] [IsScalarTower K L M] [ValuativeExtension L M]
 
-/-- Over an unramified `L/K`, the top step of a tower `M/L/K` has the wild ramification
+/-- Over an unramified $`L/K`, the top step of a tower $`M/L/K` has the wild ramification
 exponent of the whole extension. -/
 theorem IsUnramified.wildRamificationExponent_tower_eq [IsUnramified K L] :
     wildRamificationExponent L M = wildRamificationExponent K M := by
   rw [wildRamificationExponent_tower K L M,
     IsUnramified.wildRamificationExponent_eq_zero K L, zero_add]
 
-/-- Over an unramified `L/K`, the top step of a tower `M/L/K` has the tame ramification index
+/-- Over an unramified $`L/K`, the top step of a tower $`M/L/K` has the tame ramification index
 of the whole extension. -/
 theorem IsUnramified.tameRamificationIndex_tower_eq [IsUnramified K L] :
     tameRamificationIndex L M = tameRamificationIndex K M := by
@@ -394,8 +400,8 @@ theorem IsUnramified.tameRamificationIndex_tower_eq [IsUnramified K L] :
 
 variable [ValuativeExtension K M]
 
-/-- Over an unramified `L/K`, the top step of a tower `M/L/K` is totally ramified exactly when
-`L/K` already has the full residue degree `f(M/K)`. -/
+/-- Over an unramified $`L/K`, the top step of a tower $`M/L/K` is totally ramified exactly when
+$`L/K` already has the full residue degree $`f(M/K)`. -/
 theorem IsUnramified.isTotallyRamified_iff_finrank_eq [IsUnramified K L] :
     IsTotallyRamified L M ↔ Module.finrank K L = inertiaDegree K M := by
   have hpos : 0 < Module.finrank K L :=
@@ -413,23 +419,23 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when `𝒪[L]` is formally
-unramified over `𝒪[K]`.** -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when $`\mathcal{O}[L]` is
+formally unramified over $`\mathcal{O}[K]`.* -/
 theorem isUnramified_iff_formallyUnramified :
     IsUnramified K L ↔ Algebra.FormallyUnramified 𝒪[K] 𝒪[L] := by
   rw [Algebra.FormallyUnramified.iff_map_maximalIdeal_eq, isUnramified_iff_map_maximalIdeal_eq]
   exact ⟨fun h ↦ ⟨inferInstance, h⟩, fun h ↦ h.2⟩
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when `𝒪[L]` is unramified
-over `𝒪[K]` at `𝓂[L]`**, in Mathlib's sense. -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when $`\mathcal{O}[L]` is
+unramified over $`\mathcal{O}[K]` at $`\mathcal{m}[L]`*, in Mathlib's sense. -/
 theorem isUnramified_iff_isUnramifiedAt :
     IsUnramified K L ↔ Algebra.IsUnramifiedAt 𝒪[K] 𝓂[L] := by
   rw [isUnramifiedAt_maximalIdeal_iff, isUnramified_iff_formallyUnramified]
 
 variable (K L) in
-/-- **An extension of nonarchimedean local fields is unramified exactly when `𝒪[L]` is étale over
-`𝒪[K]`.** -/
+/-- *An extension of nonarchimedean local fields is unramified exactly when $`\mathcal{O}[L]` is
+étale over $`\mathcal{O}[K]`.* -/
 theorem isUnramified_iff_etale : IsUnramified K L ↔ Algebra.Etale 𝒪[K] 𝒪[L] := by
   rw [isUnramified_iff_formallyUnramified]
   refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
@@ -440,10 +446,11 @@ theorem isUnramified_iff_etale : IsUnramified K L ↔ Algebra.Etale 𝒪[K] 𝒪
 /-! ### The integral basis attached to a residue basis -/
 
 variable (K L) in
-/-- **In an unramified extension the rank of `𝒪[L]` over `𝒪[K]` is the degree of the residue
-extension.** Both are the degree `[L : K]`. This is Mathlib's
-`IsLocalRing.finrank_eq_finrank_residueField` for the étale extension `𝒪[L]/𝒪[K]` of
-`isUnramified_iff_etale`, stated for local fields. -/
+/-- *In an unramified extension the rank of $`\mathcal{O}[L]` over $`\mathcal{O}[K]` is the degree
+of the residue extension.* Both are the degree $`[L : K]`. This is Mathlib's
+{name (scope := "Mathlib.RingTheory.LocalRing.Etale")}`IsLocalRing.finrank_eq_finrank_residueField`
+for the étale extension $`\mathcal{O}[L]/\mathcal{O}[K]` of {name}`isUnramified_iff_etale`, stated
+for local fields. -/
 theorem IsUnramified.finrank_integerRing_eq_finrank_residueField [IsUnramified K L] :
     Module.finrank 𝒪[K] 𝒪[L] = Module.finrank 𝓀[K] 𝓀[L] := by
   rw [finrank_integerRing, ← inertiaDegree_def, IsUnramified.inertiaDegree_eq_finrank]
@@ -452,8 +459,9 @@ section ResidueBasis
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The integral basis of an unramified extension attached to a residue basis**: a family in
-`𝒪[L]` whose residues form a basis of `𝓀[L]` over `𝓀[K]` is a basis of `𝒪[L]` over `𝒪[K]`. -/
+/-- *The integral basis of an unramified extension attached to a residue basis*: a family in
+$`\mathcal{O}[L]` whose residues form a basis of $`\mathcal{k}[L]` over $`\mathcal{k}[K]` is a basis
+of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`. -/
 noncomputable def IsUnramified.basisOfResidueBasis [IsUnramified K L]
     (b : Module.Basis ι 𝓀[K] 𝓀[L]) (x : ι → 𝒪[L]) (hx : ∀ i, residue 𝒪[L] (x i) = b i) :
     Module.Basis ι 𝒪[K] 𝒪[L] :=
@@ -472,10 +480,11 @@ theorem IsUnramified.coe_basisOfResidueBasis [IsUnramified K L]
     ⇑(IsUnramified.basisOfResidueBasis b x hx) = x :=
   coe_basisOfTopLeSpanOfCardEqFinrank ..
 
-/-- **The residue basis of an integral basis of an unramified extension**: the reduction of a
-basis of `𝒪[L]` over `𝒪[K]` is a basis of `𝓀[L]` over `𝓀[K]`. This is Mathlib's
-`IsLocalRing.basisQuotient` for the quotients by `𝓂[K]` and `𝓂[K] 𝒪[L]`, stated for the residue
-fields themselves, which it identifies because `𝓂[K] 𝒪[L] = 𝓂[L]`. -/
+/-- *The residue basis of an integral basis of an unramified extension*: the reduction of a basis of
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]` is a basis of $`\mathcal{k}[L]` over $`\mathcal{k}[K]`.
+This is Mathlib's {name}`IsLocalRing.basisQuotient` for the quotients by $`\mathcal{m}[K]` and
+$`\mathcal{m}[K] \mathcal{O}[L]`, stated for the residue fields themselves, which it identifies
+because $`\mathcal{m}[K] \mathcal{O}[L] = \mathcal{m}[L]`. -/
 noncomputable def IsUnramified.residueBasis [IsUnramified K L]
     (B : Module.Basis ι 𝒪[K] 𝒪[L]) : Module.Basis ι 𝓀[K] 𝓀[L] :=
   basisOfTopLeSpanOfCardEqFinrank (residue 𝒪[L] ∘ B)
@@ -491,8 +500,8 @@ theorem IsUnramified.coe_residueBasis [IsUnramified K L] (B : Module.Basis ι �
     ⇑(IsUnramified.residueBasis B) = residue 𝒪[L] ∘ B :=
   coe_basisOfTopLeSpanOfCardEqFinrank ..
 
-/-- The coordinates of the residue of `x` in the residue basis of `B` are the residues of the
-coordinates of `x` in `B`. -/
+/-- The coordinates of the residue of {lean}`x` in the residue basis of {lean}`B` are the residues
+of the coordinates of {lean}`x` in {lean}`B`. -/
 @[simp]
 theorem IsUnramified.residueBasis_repr [IsUnramified K L] (B : Module.Basis ι 𝒪[K] 𝒪[L])
     (x : 𝒪[L]) (i : ι) :
@@ -522,8 +531,9 @@ theorem IsUnramified.basisOfResidueBasis_residueBasis [IsUnramified K L]
 
 end ResidueBasis
 
-/-- **The units of `𝒪[L]` are its primitive vectors.** In an unramified extension, an integer of
-`L` is a unit exactly when one of its coordinates in a basis of `𝒪[L]` over `𝒪[K]` is a unit. -/
+/-- *The units of $`\mathcal{O}[L]` are its primitive vectors.* In an unramified extension, an
+integer of {lean}`L` is a unit exactly when one of its coordinates in a basis of $`\mathcal{O}[L]`
+over $`\mathcal{O}[K]` is a unit. -/
 theorem IsUnramified.isUnit_iff_exists_isUnit_repr [IsUnramified K L] {ι : Type*}
     (B : Module.Basis ι 𝒪[K] 𝒪[L]) (x : 𝒪[L]) :
     IsUnit x ↔ ∃ i, IsUnit (B.repr x i) := by
@@ -534,7 +544,7 @@ theorem IsUnramified.isUnit_iff_exists_isUnit_repr [IsUnramified K L] {ι : Type
   simp
 
 /-- Every basis of the residue extension of an unramified extension is the reduction of a basis
-of `𝒪[L]` over `𝒪[K]`. -/
+of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`. -/
 theorem IsUnramified.exists_basis_residue_eq [IsUnramified K L] {ι : Type*}
     (b : Module.Basis ι 𝓀[K] 𝓀[L]) :
     ∃ B : Module.Basis ι 𝒪[K] 𝒪[L], ∀ i, residue 𝒪[L] (B i) = b i := by

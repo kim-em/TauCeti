@@ -7,22 +7,25 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Cusps.Residue
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Cusp.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms at squarefree level
 
-For squarefree `N`, a cusp of `Γ₀(N)` is determined by the gcd of its denominator with `N`.
-Consequently `TauCeti.constantTermsAtDivisors`, recording the constant terms at the
-representatives `1/d` for `d ∣ N`, detects cuspidality:
-`TauCeti.ker_constantTermsAtDivisors_of_squarefree` identifies its kernel with the cusp space.
-The map recording these constant terms has proper image in weight two, by the residue
+For squarefree $`N`, a cusp of $`\Gamma_0(N)` is determined by the gcd of its denominator with $`N`.
+Consequently {name}`TauCeti.constantTermsAtDivisors`, recording the constant terms at the
+representatives $`1/d` for $`d \mid N`, detects cuspidality:
+{forward}`TauCeti.ker_constantTermsAtDivisors_of_squarefree` identifies its kernel with the cusp
+space. The map recording these constant terms has proper image in weight two, by the residue
 relation. These facts allow boundary interpolation by corrected Eisenstein series.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§3.1 and 3.8.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§3.1 and 3.8.
 
-The cusp classification uses `TauCeti.gamma0CuspLabel_eq_iff_exists_dvd`.
+The cusp classification uses {name}`TauCeti.gamma0CuspLabel_eq_iff_exists_dvd`.
 -/
 
 public noncomputable section

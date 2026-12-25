@@ -11,6 +11,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Star
 public import Mathlib.Data.ZMod.Basic
 import TauCeti.GroupTheory.GroupAction.Transitive
 
+set_option doc.verso true
+
 /-!
 # Markoff graphs at small primes
 
@@ -25,7 +27,7 @@ which strictly lowers this sum, although a single decreasing move need not exist
 
 ## References
 
-* D. E. Martin, *A new proof of Chen's theorem for Markoff graphs*, Invent. Math. 241
+* D. E. Martin, _A new proof of Chen's theorem for Markoff graphs_, Invent. Math. 241
   (2025), 623–626, §1.
 -/
 
@@ -81,7 +83,7 @@ theorem markoffNonzeroGraph_zmod_three_adj {x y : markoffSetNonzero (ZMod 3)} :
 private def residueHeight {p : ℕ} (x : Fin 3 → ZMod p) : ℕ :=
   (x 0 - 1).val + (x 1 - 1).val + (x 2 - 1).val
 
-/-- Does a word of length at most the given bound reach a vertex of height below `h`? -/
+/-- Does a word of length at most the given bound reach a vertex of height below {lean}`h`? -/
 private def descendsWithin {p : ℕ} (h : ℕ) (x : Fin 3 → ZMod p) : ℕ → Bool
   | 0 => decide (residueHeight x < h)
   | n + 1 => decide (residueHeight x < h) ||

@@ -16,50 +16,60 @@ import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 import TauCeti.RingTheory.Finite.ArtinSchreier
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.RingTheory.Norm.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unramified quadratic class of a local field
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0`. This file produces the square class of the
-unramified quadratic extension in norm-equation form: a unit `Δ` of `𝒪[K]` such that `b ∈ Kˣ` is
-a norm from `K(√Δ)`, that is `b = x² - Δ y²` for some `x y : K`, exactly when the normalized
-valuation `v_K(b)` is even. Equivalently, every unit is a norm and a uniformizer is not. No
-extension of `K` is constructed; the statement is about the binary form `x² - Δ y²` over `K`.
+Let $`K` be a nonarchimedean local field with $`2 \ne 0`. This file produces the square class of the
+unramified quadratic extension in norm-equation form: a unit $`\Delta` of $`\mathcal{O}[K]` such
+that $`b \in K^x` is a norm from $`K(\sqrt{\Delta})`, that is $`b = x^2 - \Delta y^2` for some
+$`x, y \in K`, exactly when the normalized valuation $`v_K(b)` is even. Equivalently, every unit is
+a norm and a uniformizer is not. No extension of $`K` is constructed; the statement is about the
+binary form $`x^2 - \Delta y^2` over $`K`.
 
-The class is explicit. Choose `c ∈ 𝒪[K]` whose residue is not of the form `t² + t` in the finite
-residue field `𝓀[K]`; such a residue exists because the Artin–Schreier map `t ↦ t² + t` identifies
-`0` and `-1`. Then `Δ = 1 + 4c`. Since `2` is invertible,
+The class is explicit. Choose $`c \in \mathcal{O}[K]` whose residue is not of the form $`t^2 + t` in
+the finite residue field $`\mathcal{k}[K]`; such a residue exists because the Artin–Schreier map
+$`t \mapsto t^2 + t` identifies $`0` and $`-1`. Then $`\Delta = 1 + 4c`. Since $`2` is invertible,
 
-`x² - (1 + 4c) y² = (x - y)² + (x - y)(2y) - c (2y)²`,
+$`x^2 - (1 + 4c) y^2 = (x - y)^2 + (x - y)(2y) - c (2y)^2`,
 
-so the norm equation for `Δ` is the one for the norm form `x² + xy - cy²` of
-`QuadraticAlgebra 𝒪[K] c 1`, the ring `𝒪[K][ω]` with `ω² = c + ω`. Its reduction
-`x² + xy - residue(c)y²`
-is anisotropic over `𝓀[K]` by the choice of `c`. Hence a value of the form at a primitive integral
-vector is a unit, and every value has even valuation. Conversely the residue norm form is the norm
-of the quadratic extension of the finite field `𝓀[K]`, which is surjective, and Hensel's lemma for
-the norm (`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`, with the unit `ω` of
-unit trace `1`) lifts it to every unit of `𝒪[K]`. The argument does not distinguish odd from even
-residue characteristic. In odd residue characteristic `Δ` is a unit with nonsquare residue, and
-over `ℚ₂` the choice `c = -1` gives `Δ = -3`, in the square class of `5`.
+so the norm equation for $`\Delta` is the one for the norm form $`x^2 + xy - cy^2` of
+{name}`QuadraticAlgebra` over $`\mathcal{O}[K]` with parameters $`c` and $`1`, the ring
+$`\mathcal{O}[K][\omega]` with $`\omega^2 = c + \omega`. Its
+reduction $`x^2 + xy - \operatorname{residue}(c)y^2` is anisotropic over $`\mathcal{k}[K]` by the
+choice of $`c`. Hence a value of the form at a primitive integral vector is a unit, and every value
+has even valuation. Conversely the residue norm form is the norm of the quadratic extension of the
+finite field $`\mathcal{k}[K]`, which is surjective, and Hensel's lemma for the norm
+({name}`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`, with the unit $`\omega` of unit trace $`1`)
+lifts it to every unit of $`\mathcal{O}[K]`. The argument does not distinguish odd from even residue
+characteristic. In odd residue characteristic $`\Delta` is a unit with nonsquare residue, and over
+$`\mathbb{Q}_2` the choice $`c = -1` gives $`\Delta = -3`, in the square class of $`5`.
 
-With the Hilbert symbol this reads `(Δ, b)_K = (-1)^{v_K(b)}`.
+With the Hilbert symbol this reads $`(\Delta, b)_K = (-1)^{v_K(b)}`.
 
 ## Main results
 
-* `TauCeti.exists_eq_sq_sub_one_add_four_mul_mul_sq_iff_even`: for `c` as above, `b` is a norm
-  from `K(√(1 + 4c))` exactly when `v_K(b)` is even.
-* `TauCeti.exists_unramified_class`: there is a nonsquare `Δ` of valuation zero whose norms are
-  exactly the elements of even valuation, with `valuation K (Δ - 1) ≤ valuation K 4`.
-* `TauCeti.not_isSquare_of_unramified_class`: every class with this norm criterion is nonsquare.
-* `TauCeti.unramified_class_of_isSquare_mul`: the criterion is invariant under square classes.
-* `TauCeti.hilbertSymbol_unramified`: for such a `Δ`, `(Δ, b)_K = (-1)^{v_K(b)}`.
-* `TauCeti.hilbertSymbol_two_unramified`: for such a `Δ`, `(2, Δ)_K = (-1)^{v_K(2)}`.
+* {forward}`TauCeti.exists_eq_sq_sub_one_add_four_mul_mul_sq_iff_even`: for $`c` as above, $`b` is a
+  norm from $`K(\sqrt{1 + 4c})` exactly when $`v_K(b)` is even.
+* {forward}`TauCeti.exists_unramified_class`: there is a nonsquare $`\Delta` of valuation zero whose
+  norms are exactly the elements of even valuation, with
+  $`\operatorname{valuation}(K, \Delta - 1) \le \operatorname{valuation}(K, 4)`.
+* {forward}`TauCeti.not_isSquare_of_unramified_class`: every class with this norm criterion is
+  nonsquare.
+* {forward}`TauCeti.unramified_class_of_isSquare_mul`: the criterion is invariant under square
+  classes.
+* {forward}`TauCeti.hilbertSymbol_unramified`: for such a $`\Delta`,
+  $`(\Delta, b)_K = (-1)^{v_K(b)}`.
+* {forward}`TauCeti.hilbertSymbol_two_unramified`: for such a $`\Delta`,
+  $`(2, \Delta)_K = (-1)^{v_K(2)}`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter V, §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter V, §2.
 -/
 
 public section
@@ -75,14 +85,14 @@ section NormForm
 
 variable {c : 𝒪[K]}
 
-/-- If the residue of `c` is not of the form `t² + t`, the residue quadratic algebra
-`𝓀[K][ω]`, `ω² = residue(c) + ω`, is a field. -/
+/-- If the residue of {lean}`c` is not of the form $`t^2 + t`, the residue quadratic algebra
+$`\mathcal{k}[K][\omega]`, $`\omega^2 = \operatorname{residue}(c) + \omega`, is a field. -/
 private theorem fact_residue (hc : ∀ t : 𝓀[K], t ^ 2 + t ≠ residue 𝒪[K] c) :
     Fact (∀ r : 𝓀[K], r ^ 2 ≠ residue 𝒪[K] c + 1 * r) :=
   ⟨fun r hr ↦ hc (-r) (by linear_combination hr)⟩
 
-/-- The value of `x² + xy - cy²` at an integral vector that is nonzero modulo `𝓂[K]` is a unit:
-the reduction of the form is anisotropic. -/
+/-- The value of $`x^2 + xy - cy^2` at an integral vector that is nonzero modulo $`\mathcal{m}[K]`
+is a unit: the reduction of the form is anisotropic. -/
 private theorem isUnit_sq_add_mul_sub_mul_sq (hc : ∀ t : 𝓀[K], t ^ 2 + t ≠ residue 𝒪[K] c)
     {s t : 𝒪[K]} (hst : s ∉ 𝓂[K] ∨ t ∉ 𝓂[K]) : IsUnit (s ^ 2 + s * t - c * t ^ 2) := by
   have := fact_residue hc
@@ -96,7 +106,7 @@ private theorem isUnit_sq_add_mul_sub_mul_sq (hc : ∀ t : 𝓀[K], t ^ 2 + t �
   · exact hs ((residue_eq_zero_iff s).mp (congrArg QuadraticAlgebra.re h0))
   · exact ht ((residue_eq_zero_iff t).mp (congrArg QuadraticAlgebra.im h0))
 
-/-- Every nonzero value of `x² + xy - cy²` on `K` has even valuation. -/
+/-- Every nonzero value of $`x^2 + xy - cy^2` on {lean}`K` has even valuation. -/
 private theorem even_of_eq_sq_add_mul_sub_mul_sq (hc : ∀ t : 𝓀[K], t ^ 2 + t ≠ residue 𝒪[K] c)
     {b : Kˣ} {x y : K} (hb : (b : K) = x ^ 2 + x * y - c * y ^ 2) :
     Even (normalizedValuation K b).toAdd := by
@@ -134,8 +144,9 @@ private theorem even_of_eq_sq_add_mul_sub_mul_sq (hc : ∀ t : 𝓀[K], t ^ 2 + 
   rw [hbpw, map_mul, normalizedValuation_integerUnits, mul_one]
   exact even_toAdd_normalizedValuation_of_isSquare (IsSquare.sq p)
 
-/-- Every unit of `𝒪[K]` is a value of `x² + xy - cy²` on `𝒪[K]`, by Hensel's lemma for the norm
-of `𝒪[K][ω]`, `ω² = c + ω`, from the surjectivity of the norm of the residue extension. -/
+/-- Every unit of $`\mathcal{O}[K]` is a value of $`x^2 + xy - cy^2` on $`\mathcal{O}[K]`, by
+Hensel's lemma for the norm of $`\mathcal{O}[K][\omega]`, $`\omega^2 = c + \omega`, from the
+surjectivity of the norm of the residue extension. -/
 private theorem exists_sq_add_mul_sub_mul_sq_eq (hc : ∀ t : 𝓀[K], t ^ 2 + t ≠ residue 𝒪[K] c)
     (u : 𝒪[K]ˣ) : ∃ s t : 𝒪[K], s ^ 2 + s * t - c * t ^ 2 = u := by
   have := fact_residue hc
@@ -168,9 +179,9 @@ private theorem exists_sq_add_mul_sub_mul_sq_eq (hc : ∀ t : 𝓀[K], t ^ 2 + t
   rw [Algebra.norm_quadraticAlgebra_apply, QuadraticAlgebra.norm_def] at hy
   linear_combination hy
 
-/-- **The unramified quadratic class, explicitly.** Let `c ∈ 𝒪[K]` have residue outside the image
-of `t ↦ t² + t`. Then `b ∈ Kˣ` is a norm from `K(√(1 + 4c))`, that is `b = x² - (1 + 4c) y²` for
-some `x y : K`, exactly when `v_K(b)` is even. -/
+/-- *The unramified quadratic class, explicitly.* Let $`c \in \mathcal{O}[K]` have residue outside
+the image of $`t \mapsto t^2 + t`. Then $`b \in K^x` is a norm from $`K(\sqrt{1 + 4c})`, that is
+$`b = x^2 - (1 + 4c) y^2` for some $`x, y \in K`, exactly when $`v_K(b)` is even. -/
 theorem exists_eq_sq_sub_one_add_four_mul_mul_sq_iff_even (h2 : (2 : K) ≠ 0) {c : 𝒪[K]}
     (hc : ∀ t : 𝓀[K], t ^ 2 + t ≠ residue 𝒪[K] c) (b : Kˣ) :
     (∃ x y : K, (b : K) = x ^ 2 - (1 + 4 * (c : K)) * y ^ 2) ↔
@@ -199,10 +210,11 @@ theorem exists_eq_sq_sub_one_add_four_mul_mul_sq_iff_even (h2 : (2 : K) ≠ 0) {
 
 end NormForm
 
-/-- **The unramified quadratic class.** There is a nonsquare `Δ ∈ Kˣ` of valuation
-zero such that `b ∈ Kˣ` is a norm from `K(√Δ)`, that is `b = x² - Δ y²` for some `x y : K`,
-exactly when `v_K(b)` is even. The representative satisfies
-`valuation K ((Δ : K) - 1) ≤ valuation K 4`, that is, `Δ ≡ 1 mod 4`. -/
+/-- *The unramified quadratic class.* There is a nonsquare $`\Delta \in K^x` of valuation zero such
+that $`b \in K^x` is a norm from $`K(\sqrt{\Delta})`, that is $`b = x^2 - \Delta y^2` for some
+$`x, y \in K`, exactly when $`v_K(b)` is even. The representative satisfies
+$`\operatorname{valuation}(K, (\Delta : K) - 1) \le \operatorname{valuation}(K, 4)`, that is,
+$`\Delta \equiv 1 \bmod 4`. -/
 theorem exists_unramified_class (h2 : (2 : K) ≠ 0) :
     ∃ Δ : Kˣ, ¬IsSquare Δ ∧ (normalizedValuation K Δ).toAdd = 0 ∧
       valuation K ((Δ : K) - 1) ≤ valuation K 4 ∧
@@ -234,8 +246,8 @@ theorem exists_unramified_class (h2 : (2 : K) ≠ 0) :
   rw [(isUniformizer_def ϖ).mp hϖ, toAdd_ofAdd] at this
   exact Int.not_even_one this
 
-/-- If the norms from `K(√a)` are exactly the elements of even normalized valuation, then
-`a` is not a square. -/
+/-- If the norms from $`K(\sqrt{a})` are exactly the elements of even normalized valuation, then
+{lean}`a` is not a square. -/
 theorem not_isSquare_of_unramified_class {a : Kˣ}
     (ha : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - a * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd) :
@@ -265,7 +277,7 @@ theorem not_isSquare_of_unramified_class {a : Kˣ}
     rw [(isUniformizer_def ϖ).mp hϖ, toAdd_ofAdd] at h
     exact Int.not_even_one h
 
-/-- The norm criterion only depends on the square class of `a`. -/
+/-- The norm criterion only depends on the square class of {lean}`a`. -/
 theorem unramified_class_of_isSquare_mul {a Δ : Kˣ} (h : IsSquare (a * Δ))
     (hΔ : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - Δ * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd) (b : Kˣ) :
@@ -274,9 +286,9 @@ theorem unramified_class_of_isSquare_mul {a Δ : Kˣ} (h : IsSquare (a * Δ))
     hilbertSymbol_eq_one_iff]
   exact hΔ b
 
-/-- **Evaluation against the unramified class.** If the norms from `K(√Δ)` are exactly the
-elements of even valuation, as for the class of `TauCeti.exists_unramified_class`, then
-`(Δ, b)_K = (-1)^{v_K(b)}`. -/
+/-- *Evaluation against the unramified class.* If the norms from $`K(\sqrt{\Delta})` are exactly the
+elements of even valuation, as for the class of {name}`TauCeti.exists_unramified_class`, then
+$`(\Delta, b)_K = (-1)^{v_K(b)}`. -/
 theorem hilbertSymbol_unramified {Δ : Kˣ}
     (hΔ : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - Δ * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd) (b : Kˣ) :
@@ -285,10 +297,10 @@ theorem hilbertSymbol_unramified {Δ : Kˣ}
   · exact (hilbertSymbol_eq_one_iff Δ b).mpr ((hΔ b).mpr h)
   · exact (hilbertSymbol_eq_neg_one_iff Δ b).mpr (mt (hΔ b).mp h)
 
-/-- **The Hilbert symbol of `2` against the unramified class** is `(2, Δ)_K = (-1)^{v_K(2)}`,
-where `v_K(2)` is the dyadic level `TauCeti.dyadicLevel`. In odd residue characteristic it is
-`1`; over a finite extension of `ℚ₂` it is `-1` exactly when the absolute ramification index is
-odd. -/
+/-- *The Hilbert symbol of $`2` against the unramified class* is $`(2, \Delta)_K = (-1)^{v_K(2)}`,
+where $`v_K(2)` is the dyadic level {name}`TauCeti.dyadicLevel`. In odd residue characteristic it is
+$`1`; over a finite extension of $`\mathbb{Q}_2` it is $`-1` exactly when the absolute ramification
+index is odd. -/
 theorem hilbertSymbol_two_unramified [Invertible (2 : K)] {Δ : Kˣ}
     (hΔ : ∀ b : Kˣ, (∃ x y : K, (b : K) = x ^ 2 - Δ * y ^ 2) ↔
       Even (normalizedValuation K b).toAdd) :

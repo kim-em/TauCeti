@@ -8,25 +8,27 @@ module
 public import TauCeti.NumberTheory.LocalField.TamelyRamified.BaseChange
 public import TauCeti.FieldTheory.Normal.Closure
 
+set_option doc.verso true
+
 /-!
 # Tame ramification of normal closures
 
-For a finite tamely ramified extension `L/K` of nonarchimedean local fields, Mathlib's
-`IntermediateField.normalClosure K L Ω`, the compositum of all `K`-embedding images of `L` in
-`Ω`, is tamely ramified. It may carry any compatible local-field structures extending the
-base; the ambient field needs no valuation or topology.
+For a finite tamely ramified extension $`L/K` of nonarchimedean local fields, Mathlib's
+{name}`IntermediateField.normalClosure` applied to $`K`, $`L` and $`Ω`, the compositum of all
+$`K`-embedding images of $`L` in $`\Omega`, is tamely ramified. It may carry any compatible
+local-field structures extending the base; the ambient field needs no valuation or topology.
 
-When `Ω/K` is normal and admits a `K`-embedding of `L`, this compositum is a normal closure
-in the sense of `IsNormalClosure`. In particular, taking `Ω` to be an algebraic closure proves
-that the usual normal closure is tame, permitting tame ramification to be tested in a normal
-extension without requiring `L/K` to be Galois. For an arbitrary ambient field the result
-still applies to the compositum of its embedding images; if there are no embeddings, that
-compositum is the degree-one extension `⊥`.
+When $`\Omega/K` is normal and admits a $`K`-embedding of $`L`, this compositum is a normal closure
+in the sense of {name}`IsNormalClosure`. In particular, taking $`\Omega` to be an algebraic closure
+proves that the usual normal closure is tame, permitting tame ramification to be tested in a normal
+extension without requiring $`L/K` to be Galois. For an arbitrary ambient field the result still
+applies to the compositum of its embedding images; if there are no embeddings, that compositum is
+the degree-one extension $`\bot`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -44,10 +46,11 @@ variable {K L Ω : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField (normalClosure K L Ω)]
   [ValuativeExtension K (normalClosure K L Ω)]
 
-/-- The compositum of all `K`-embedding images of a tamely ramified finite extension `L/K` in
-`Ω` is tamely ramified, for any compatible local-field structures over the base. If `Ω/K` is
-normal and admits such an embedding, this is a normal closure of `L/K` in the sense of
-`IsNormalClosure`; otherwise it is Mathlib's embedding-image compositum (possibly `⊥`). -/
+/-- The compositum of all {lean}`K`-embedding images of a tamely ramified finite extension $`L/K` in
+{lean}`Ω` is tamely ramified, for any compatible local-field structures over the base. If
+$`\Omega/K` is normal and admits such an embedding, this is a normal closure of $`L/K` in the sense
+of {name}`IsNormalClosure`; otherwise it is Mathlib's embedding-image compositum (possibly $`\bot`).
+-/
 theorem IsTamelyRamified.normalClosure (hL : IsTamelyRamified K L) :
     IsTamelyRamified K (IntermediateField.normalClosure K L Ω) := by
   have := finite_of_valuativeExtension K L

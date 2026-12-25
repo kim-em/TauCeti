@@ -13,91 +13,104 @@ import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.Modular.ConjugateTranslation
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms at the cusps
 
-For an arithmetic subgroup `Γ` of determinant one (that is, contained in `SL₂(ℝ)`) and
-`γ ∈ SL₂(ℤ)`, the constant term of a modular form at the cusp
-represented by `γ` is the constant coefficient of the q-expansion of `f ∣ γ`.  We package this as
-a linear functional.  We index by every representative, avoiding a choice of cusp
-representatives; the common vanishing condition is intrinsic.  Bundling all of them gives the
-linear map `ModularForm.constantTerms` to `SL₂(ℤ) → ℂ`.
+For an arithmetic subgroup $`\Gamma` of determinant one (that is, contained in
+$`\operatorname{SL}_2(\mathbb{R})`) and $`\gamma \in \operatorname{SL}_2(\mathbb{Z})`, the constant
+term of a modular form at the cusp represented by $`\gamma` is the constant coefficient of the
+q-expansion of $`f \mid \gamma`. We package this as a linear functional. We index by every
+representative, avoiding a choice of cusp representatives; the common vanishing condition is
+intrinsic. Bundling all of them gives the linear map {forward}`ModularForm.constantTerms` to
+$`\operatorname{SL}_2(\mathbb{Z}) \to \mathbb{C}`.
 
-For any subgroup of finite relative index in `SL₂(ℤ)`, constant terms are also indexed by
-`CuspTranslationOrbit`, using the full-coset convention. For slash-invariant forms they are
-independent of the representative coset; for modular forms they equal the zeroth q-expansion
-coefficients in the orbit widths.
-At arithmetic determinant-one levels their common kernel is the cusp-form submodule.
+For any subgroup of finite relative index in $`\operatorname{SL}_2(\mathbb{Z})`, constant terms are
+also indexed by {forward_lean (ns := TauCeti.ModularForm)}`CuspTranslationOrbit`, using the
+full-coset convention. For slash-invariant forms they are independent of the representative coset;
+for modular forms they equal the zeroth q-expansion coefficients in the orbit widths. At arithmetic
+determinant-one levels their common kernel is the cusp-form submodule.
 
-The constant term at `γ` depends only on the cusp `γ ∞` and on the sign of `γ`: it is unchanged
-when `γ` is multiplied on the left by an element of `Γ` or on the right by a power of
-`T = [1, 1; 0, 1]`, and replacing `γ` by `-γ` multiplies it by `(-1)^k`. When `Γ` contains the
-principal congruence subgroup `Γ(N)`, which is normal in `SL₂(ℤ)`, it therefore depends only on
-the bottom row of `γ⁻¹` modulo `N`: for `γ = [a, b; c, d]` this row is `(-c, a)`, which encodes
-the cusp `a / c` modulo `N`.
+The constant term at $`\gamma` depends only on the cusp $`\gamma \infty` and on the sign of
+$`\gamma`: it is unchanged when $`\gamma` is multiplied on the left by an element of $`\Gamma` or on
+the right by a power of $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`, and replacing $`\gamma`
+by $`-\gamma` multiplies it by $`(-1)^k`. When $`\Gamma` contains the principal congruence subgroup
+$`\Gamma(N)`, which is normal in $`\operatorname{SL}_2(\mathbb{Z})`, it therefore depends only on
+the bottom row of $`\gamma^{-1}` modulo $`N`: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` this row is $`(-c, a)`, which encodes the
+cusp $`a / c` modulo $`N`.
 
-The common kernel of these functionals is exactly the cusp-form submodule.  Restricting this
-statement to a nebentypus space identifies the image of `S_k(N, χ)` inside `M_k(N, χ)` with the
-common kernel there.  This is the linear-algebraic interface used to compare cusp forms with
+The common kernel of these functionals is exactly the cusp-form submodule. Restricting this
+statement to a nebentypus space identifies the image of $`S_k(N, \chi)` inside $`M_k(N, \chi)` with
+the common kernel there. This is the linear-algebraic interface used to compare cusp forms with
 Eisenstein series through their constant terms.
 
 ## Main definitions
 
-* `ModularForm.qExpansionAt`: the `q`-expansion at the cusp represented by an element of
-  `SL₂(ℤ)`, as a linear map to power series.
-* `ModularForm.constantTermAt`: the constant-term functional attached to an element of
-  `SL₂(ℤ)`, the constant coefficient of `ModularForm.qExpansionAt`.
-* `ModularForm.constantTerms`: all constant terms at once, as a linear map to `SL₂(ℤ) → ℂ`.
-* `TauCeti.constantTermsAtDivisors`: constant terms at the divisor representatives `1/d`
-  of `Γ₀(N)`, available at every nonzero level.
-* `TauCeti.ModularForm.constantTermAtCuspTranslationOrbit`: the constant term indexed by a cusp
-  translation orbit.
+* {forward}`ModularForm.qExpansionAt`: the $`q`-expansion at the cusp represented by an element of
+  $`\operatorname{SL}_2(\mathbb{Z})`, as a linear map to power series.
+* {forward}`ModularForm.constantTermAt`: the constant-term functional attached to an element of
+  $`\operatorname{SL}_2(\mathbb{Z})`, the constant coefficient of
+  {forward}`ModularForm.qExpansionAt`.
+* {forward}`ModularForm.constantTerms`: all constant terms at once, as a linear map to
+  $`\operatorname{SL}_2(\mathbb{Z}) \to \mathbb{C}`.
+* {forward}`TauCeti.constantTermsAtDivisors`: constant terms at the divisor representatives $`1/d`
+  of $`\Gamma_0(N)`, available at every nonzero level.
+* {forward}`TauCeti.ModularForm.constantTermAtCuspTranslationOrbit`: the constant term indexed by a
+  cusp translation orbit.
 
 ## Main results
 
-* `ModularForm.qExpansionAt_mul`: the `q`-expansion at a cusp is multiplicative.
-* `ModularForm.qExpansionAt_mul_left`, `ModularForm.qExpansionAt_neg`,
-  `ModularForm.qExpansionAt_SL2Z`: the dependence of the `q`-expansion at a cusp on the
-  representative, and collapse to `qExpansion 1` at level one.
-* `ModularForm.qExpansionAt_diamondOp`: diamond operators act on the `q`-expansions at the
+* {forward}`ModularForm.qExpansionAt_mul`: the $`q`-expansion at a cusp is multiplicative.
+* {forward}`ModularForm.qExpansionAt_mul_left`, {forward}`ModularForm.qExpansionAt_neg`,
+  {forward}`ModularForm.qExpansionAt_SL2Z`: the dependence of the $`q`-expansion at a cusp on the
+  representative, and collapse to $`\operatorname{qExpansion}(1)` at level one.
+* {forward}`ModularForm.qExpansionAt_diamondOp`: diamond operators act on the $`q`-expansions at the
   cusps by left multiplication of cusp representatives.
-* `ModularForm.exists_qExpansion_translate_eq_expand_qExpansionAt`: at a strict period `N` of
-  the cusp, the expansion of `f ∣ γ` is `ModularForm.qExpansionAt γ f` in the variable `q ^ m`,
-  where `m` is `N` divided by the width of the cusp. On a group containing `Γ(N)` this compares
-  the expansions at all cusps at the one common period `N`.
-* `ModularForm.hasSum_qExpansion_translate`: on a group containing `Γ(N)`, `f ∣ γ` is the sum of
-  its `q`-expansion of period `N`, a power series in `q^{1/N}`, for every `γ ∈ SL₂(ℤ)`.
-* `ModularForm.tendsto_translate_constantTermAt`: `f ∣ γ` tends to the constant term at `i∞`.
-* `ModularForm.constantTermAt_mul_left`, `ModularForm.constantTermAt_mul_T_zpow`,
-  `ModularForm.constantTermAt_neg`, `ModularForm.constantTermAt_mul_of_c_eq_zero`: the
-  dependence of the constant term on the representative.
-* `ModularForm.constantTermAt_mul`: the constant term at a cusp is multiplicative.
-* `ModularForm.constantTermAt_eq_zero_of_odd`: in odd weight the constant term vanishes at a cusp
-  whose stabilizer in `Γ` contains a conjugate of some `-Tʲ`, such as an irregular cusp.
-* `ModularForm.constantTermAt_diamondOp`: diamond operators act on constant terms by left
+* {forward}`ModularForm.exists_qExpansion_translate_eq_expand_qExpansionAt`: at a strict period $`N`
+  of the cusp, the expansion of $`f \mid \gamma` is $`\operatorname{qExpansionAt}(\gamma, f)` in the
+  variable $`q^m`, where $`m` is $`N` divided by the width of the cusp. On a group containing
+  $`\Gamma(N)` this compares the expansions at all cusps at the one common period $`N`.
+* {forward}`ModularForm.hasSum_qExpansion_translate`: on a group containing $`\Gamma(N)`,
+  $`f \mid \gamma` is the sum of its $`q`-expansion of period $`N`, a power series in $`q^{1/N}`,
+  for every $`\gamma \in \operatorname{SL}_2(\mathbb{Z})`.
+* {forward}`ModularForm.tendsto_translate_constantTermAt`: $`f \mid \gamma` tends to the constant
+  term at $`i\infty`.
+* {forward}`ModularForm.constantTermAt_mul_left`, {forward}`ModularForm.constantTermAt_mul_T_zpow`,
+  {forward}`ModularForm.constantTermAt_neg`, {forward}`ModularForm.constantTermAt_mul_of_c_eq_zero`:
+  the dependence of the constant term on the representative.
+* {forward}`ModularForm.constantTermAt_mul`: the constant term at a cusp is multiplicative.
+* {forward}`ModularForm.constantTermAt_eq_zero_of_odd`: in odd weight the constant term vanishes at
+  a cusp whose stabilizer in $`\Gamma` contains a conjugate of some $`-T^j`, such as an irregular
+  cusp.
+* {forward}`ModularForm.constantTermAt_diamondOp`: diamond operators act on constant terms by left
   multiplication of cusp representatives.
-* `ModularForm.nebentypusConstantTermSubspace`: functions on cusp representatives that
-  transform with a fixed nebentypus under `Γ₀(N)`.
-* `ModularForm.constantTermAt_eq_of_vecMul_inv_eq`: on a group containing `Γ(N)`, the constant
-  term at `γ` depends only on the bottom row of `γ⁻¹` modulo `N`.
-* `ModularForm.mem_cuspFormSubmodule_iff_constantTermAt_eq_zero`: a modular form is cuspidal if
-  and only if every translated constant term vanishes.
-* `ModularForm.ker_constantTerms`: the kernel of `constantTerms` is the cusp-form submodule.
-* `TauCeti.ModularForm.constantTermAtCuspTranslationOrbit_mk_mapGL`: identifies an integral
+* {forward}`ModularForm.nebentypusConstantTermSubspace`: functions on cusp representatives that
+  transform with a fixed nebentypus under $`\Gamma_0(N)`.
+* {forward}`ModularForm.constantTermAt_eq_of_vecMul_inv_eq`: on a group containing $`\Gamma(N)`, the
+  constant term at $`\gamma` depends only on the bottom row of $`\gamma^{-1}` modulo $`N`.
+* {forward}`ModularForm.mem_cuspFormSubmodule_iff_constantTermAt_eq_zero`: a modular form is
+  cuspidal if and only if every translated constant term vanishes.
+* {forward}`ModularForm.ker_constantTerms`: the kernel of
+  {forward (full := ModularForm.constantTerms)}`constantTerms` is the cusp-form submodule.
+* {forward}`TauCeti.ModularForm.constantTermAtCuspTranslationOrbit_mk_mapGL`: identifies an integral
   coset's orbit constant term with the constant term at the cusp represented by the inverse matrix.
-* `ModularForm.constantTermAtCuspTranslationOrbit_mul`: the constant term at a cusp translation
-  orbit is multiplicative.
-* `TauCeti.ModularForm.mem_cuspFormSubmodule_iff_constantTermAtCuspTranslationOrbit_eq_zero`:
+* {forward}`ModularForm.constantTermAtCuspTranslationOrbit_mul`: the constant term at a cusp
+  translation orbit is multiplicative.
+* {forward}`TauCeti.ModularForm.mem_cuspFormSubmodule_iff_constantTermAtCuspTranslationOrbit_eq_zero`:
   a modular form is cuspidal if and only if all its cusp translation orbit constant terms vanish.
-* `TauCeti.mem_range_cuspToModFormCharSpace_iff_constantTermAt_eq_zero`: the same
+* {forward}`TauCeti.mem_range_cuspToModFormCharSpace_iff_constantTermAt_eq_zero`: the same
   characterization inside a nebentypus space.
-* `TauCeti.range_cuspToModFormCharSpace_eq_ker_constantTerms`: the image of `S_k(N, χ)` in
-  `M_k(N, χ)` is the kernel of `constantTerms` restricted to `M_k(N, χ)`.
+* {forward}`TauCeti.range_cuspToModFormCharSpace_eq_ker_constantTerms`: the image of $`S_k(N, \chi)`
+  in $`M_k(N, \chi)` is the kernel of {forward (full := ModularForm.constantTerms)}`constantTerms`
+  restricted to $`M_k(N, \chi)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §3.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §3.1.
 -/
 
 public section
@@ -123,7 +136,7 @@ section SlashInvariant
 variable [SlashInvariantFormClass F 𝒢 k]
 
 /-- The constant term at a cusp translation orbit, computed from the chosen coset
-representative `c.out`. -/
+representative {lean}`c.out`. -/
 def constantTermAtCuspTranslationOrbit (f : F) (c : CuspTranslationOrbit 𝒢) : ℂ :=
   valueAtInfty (quotientFunc f c.out)
 
@@ -179,17 +192,19 @@ private local instance isArithmeticConjMapGL [Γ.IsArithmetic] (γ : SL(2, ℤ))
 
 variable [Γ.HasDetOne] [Γ.IsArithmetic]
 
-/-- The `q`-expansion of `f` at the cusp represented by `γ ∈ SL₂(ℤ)`, as a linear map.
+/-- The $`q`-expansion of $`f` at the cusp represented by
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})`, as a linear map.
 
-It is the `q`-expansion of the translate `f ∣ γ`, in the canonical strict width at infinity of
-the conjugated arithmetic subgroup. -/
+It is the $`q`-expansion of the translate $`f \mid \gamma`, in the canonical strict width at
+infinity of the conjugated arithmetic subgroup. -/
 def qExpansionAt (γ : SL(2, ℤ)) : ModularForm Γ k →ₗ[ℂ] PowerSeries ℂ :=
   let Γγ := ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ
   (TauCeti.ModularForm.qExpansionLinearMap
       (Γγ.strictWidthInfty_pos_iff.mpr Fact.out) Γγ.strictWidthInfty_mem_strictPeriods k).comp
     (translateₗ (mapGL ℝ γ) (by simp))
 
-/-- The `q`-expansion at the cusp represented by `γ` is the `q`-expansion of the translate. -/
+/-- The $`q`-expansion at the cusp represented by {lean}`γ` is the $`q`-expansion of the translate.
+-/
 lemma qExpansionAt_apply (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     qExpansionAt γ f =
       qExpansion (ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ).strictWidthInfty
@@ -197,15 +212,16 @@ lemma qExpansionAt_apply (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
   rw [qExpansionAt, LinearMap.comp_apply, TauCeti.ModularForm.qExpansionLinearMap_apply,
     translateₗ_apply]
 
-/-- At the identity representative, the `q`-expansion at the cusp is the `q`-expansion at `∞`. -/
+/-- At the identity representative, the $`q`-expansion at the cusp is the $`q`-expansion at
+$`\infty`. -/
 @[simp]
 lemma qExpansionAt_one (f : ModularForm Γ k) :
     qExpansionAt 1 f = qExpansion Γ.strictWidthInfty f := by
   simp only [qExpansionAt_apply, coe_translate, map_one, inv_one, one_smul,
     SlashAction.slash_one]
 
-/-- The `q`-expansion at a cusp is multiplicative: the expansion of a product of forms of
-weights `k₁` and `k₂` is the product of their expansions. -/
+/-- The $`q`-expansion at a cusp is multiplicative: the expansion of a product of forms of
+weights {lean}`k₁` and {lean}`k₂` is the product of their expansions. -/
 theorem qExpansionAt_mul {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (f : ModularForm Γ k₁)
     (g : ModularForm Γ k₂) : qExpansionAt γ (f.mul g) = qExpansionAt γ f * qExpansionAt γ g := by
   let Γγ := ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ
@@ -216,8 +232,8 @@ theorem qExpansionAt_mul {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (f : ModularForm Γ
   exact ModularForm.qExpansion_mul_coe (Γγ.strictWidthInfty_pos_iff.mpr Fact.out)
     Γγ.strictWidthInfty_mem_strictPeriods _ _
 
-/-- Multiplying the representative on the left by an element of `Γ` does not change the
-`q`-expansion at the cusp: the conjugated subgroups and the translates both agree. -/
+/-- Multiplying the representative on the left by an element of {lean}`Γ` does not change the
+$`q`-expansion at the cusp: the conjugated subgroups and the translates both agree. -/
 theorem qExpansionAt_mul_left {h : SL(2, ℤ)} (hh : mapGL ℝ h ∈ Γ) (γ : SL(2, ℤ))
     (f : ModularForm Γ k) : qExpansionAt (h * γ) f = qExpansionAt γ f := by
   have hΓ : ConjAct.toConjAct (mapGL ℝ h)⁻¹ • Γ = Γ :=
@@ -225,15 +241,17 @@ theorem qExpansionAt_mul_left {h : SL(2, ℤ)} (hh : mapGL ℝ h ∈ Γ) (γ : S
   simp only [qExpansionAt_apply, coe_translate, map_mul, SlashAction.slash_mul,
     SlashInvariantFormClass.slash_action_eq f _ hh, _root_.mul_inv_rev, mul_smul, hΓ]
 
-/-- At level one, `SL₂(ℤ)` acts transitively on the cusps with trivial slash action, so the
-`q`-expansion at every representative `γ ∈ SL₂(ℤ)` is the expansion `qExpansion 1 f` at `∞`. -/
+/-- At level one, $`\operatorname{SL}_2(\mathbb{Z})` acts transitively on the cusps with trivial
+slash action, so the $`q`-expansion at every representative
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})` is the expansion {lean}`qExpansion 1 f` at $`\infty`.
+-/
 @[simp]
 theorem qExpansionAt_SL2Z (γ : SL(2, ℤ)) (f : ModularForm 𝒮ℒ k) :
     qExpansionAt γ f = qExpansion 1 f := by
   have hγ : mapGL ℝ γ ∈ 𝒮ℒ := ⟨γ, rfl⟩
   rw [← mul_one γ, qExpansionAt_mul_left hγ, qExpansionAt_one, Subgroup.strictWidthInfty_SL2Z]
 
-/-- Negating the representative multiplies the `q`-expansion at the cusp by `(-1)^k`. -/
+/-- Negating the representative multiplies the $`q`-expansion at the cusp by $`(-1)^k`. -/
 theorem qExpansionAt_neg (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     qExpansionAt (-γ) f = (-1 : ℂ) ^ k • qExpansionAt γ f := by
   let Γγ := ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ
@@ -256,9 +274,9 @@ theorem qExpansionAt_neg (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     (translate f (mapGL ℝ γ)) (Γγ.strictWidthInfty_pos_iff.mpr Fact.out)
     Γγ.strictWidthInfty_mem_strictPeriods) _
 
-/-- **The expansion at a cusp, read at a common period.** If `N` is a strict period at the cusp
-represented by `γ`, it is a multiple `m` of the width there, and the expansion of `f ∣ γ` at
-period `N` is `qExpansionAt γ f` in the variable `q ^ m`. -/
+/-- *The expansion at a cusp, read at a common period.* If {lean}`N` is a strict period at the cusp
+represented by {lean}`γ`, it is a multiple $`m` of the width there, and the expansion of
+$`f \mid \gamma` at period {lean}`N` is {lean}`qExpansionAt γ f` in the variable $`q^m`. -/
 theorem exists_qExpansion_translate_eq_expand_qExpansionAt {N : ℕ} (hN : 0 < N)
     {γ : SL(2, ℤ)} (hNγ : (N : ℝ) ∈ (ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ).strictPeriods)
     (f : ModularForm Γ k) : ∃ (m : ℕ) (hm : 0 < m),
@@ -280,10 +298,11 @@ theorem exists_qExpansion_translate_eq_expand_qExpansionAt {N : ℕ} (hN : 0 < N
     (ModularFormClass.analyticAt_cuspFunction_zero _ hw Γγ.strictWidthInfty_mem_strictPeriods)
 
 omit [Γ.HasDetOne] [Γ.IsArithmetic] in
-/-- **The expansion of `f ∣ γ` in `q^{1/N}`.** If `Γ` contains `Γ(N)`, then for every
-`γ ∈ SL₂(ℤ)` the translate `f ∣ γ` is the sum of its `q`-expansion of period `N`, a power series
-in `𝕢 N τ = e^(2π i τ / N)`, as `N` is a strict period of `γ⁻¹ Γ γ`
-(`TauCeti.natCast_mem_strictPeriods_conjAct_of_Gamma_le`). -/
+/-- *The expansion of $`f \mid \gamma` in $`q^{1/N}`.* If {lean}`Γ` contains $`\Gamma(N)`, then for
+every $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` the translate $`f \mid \gamma` is the sum of its
+$`q`-expansion of period {lean}`N`, a power series in $`\mathbb{q} N \tau = e^{2\pi i \tau / N}`, as
+{lean}`N` is a strict period of $`\gamma^{-1} \Gamma \gamma`
+({name}`TauCeti.natCast_mem_strictPeriods_conjAct_of_Gamma_le`). -/
 theorem hasSum_qExpansion_translate {N : ℕ} [NeZero N]
     (hΓ : (CongruenceSubgroup.Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ) (γ : SL(2, ℤ))
     (f : ModularForm Γ k) (τ : ℍ) :
@@ -297,13 +316,15 @@ theorem hasSum_qExpansion_translate {N : ℕ} [NeZero N]
   rw [ModularForm.SL_slash]
   exact h
 
-/-- The constant term of `f` at the cusp represented by `γ ∈ SL₂(ℤ)`, as a linear functional.
+/-- The constant term of $`f` at the cusp represented by
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})`, as a linear functional.
 
-It is the constant coefficient of the `q`-expansion at that cusp. -/
+It is the constant coefficient of the $`q`-expansion at that cusp. -/
 def constantTermAt (γ : SL(2, ℤ)) : ModularForm Γ k →ₗ[ℂ] ℂ :=
   (PowerSeries.coeff 0).comp (qExpansionAt γ)
 
-/-- The constant term at `γ` is the constant coefficient of the `q`-expansion at `γ`. -/
+/-- The constant term at {lean}`γ` is the constant coefficient of the $`q`-expansion at {lean}`γ`.
+-/
 lemma constantTermAt_eq_coeff_zero_qExpansionAt (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     constantTermAt γ f = (qExpansionAt γ f).coeff 0 := by
   rw [constantTermAt, LinearMap.comp_apply]
@@ -328,7 +349,8 @@ lemma constantTermAt_eq_valueAtInfty (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     (SlashInvariantFormClass.periodic_comp_ofComplex (translate f (mapGL ℝ γ))
       Γγ.strictWidthInfty_mem_strictPeriods)]
 
-/-- The translate `f ∣ γ` tends to the constant term of `f` at `γ` at `i∞`. -/
+/-- The translate $`f \mid \gamma` tends to the constant term of {lean}`f` at {lean}`γ` at
+$`i\infty`. -/
 theorem tendsto_translate_constantTermAt (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     Tendsto (translate f (mapGL ℝ γ)) atImInfty (𝓝 (constantTermAt γ f)) := by
   let Γγ := ConjAct.toConjAct (mapGL ℝ γ)⁻¹ • Γ
@@ -336,15 +358,15 @@ theorem tendsto_translate_constantTermAt (γ : SL(2, ℤ)) (f : ModularForm Γ k
   exact TauCeti.ModularFormClass.tendsto_valueAtInfty _
     (Γγ.strictWidthInfty_pos_iff.mpr Fact.out) Γγ.strictWidthInfty_mem_strictPeriods
 
-/-- Multiplying the representative on the left by an element of `Γ` does not change the
+/-- Multiplying the representative on the left by an element of {lean}`Γ` does not change the
 constant term. -/
 theorem constantTermAt_mul_left {h : SL(2, ℤ)} (hh : mapGL ℝ h ∈ Γ) (γ : SL(2, ℤ))
     (f : ModularForm Γ k) : constantTermAt (h * γ) f = constantTermAt γ f := by
   rw [constantTermAt_eq_coeff_zero_qExpansionAt, constantTermAt_eq_coeff_zero_qExpansionAt,
     qExpansionAt_mul_left hh]
 
-/-- Multiplying the representative on the right by a power of `T` does not change the constant
-term, since slashing by `T ^ j` is the translation `τ ↦ τ + j`. -/
+/-- Multiplying the representative on the right by a power of $`T` does not change the constant
+term, since slashing by $`T^j` is the translation $`\tau \mapsto \tau + j`. -/
 theorem constantTermAt_mul_T_zpow (γ : SL(2, ℤ)) (j : ℤ) (f : ModularForm Γ k) :
     constantTermAt (γ * ModularGroup.T ^ j) f = constantTermAt γ f := by
   refine tendsto_nhds_unique (tendsto_translate_constantTermAt _ f) ?_
@@ -356,22 +378,23 @@ theorem constantTermAt_mul_T_zpow (γ : SL(2, ℤ)) (j : ℤ) (f : ModularForm �
     TauCeti.ModularGroup.mapGL_T_zpow_eq_upperRightHom,
     TauCeti.ModularForm.slash_upperRightHom_apply]
 
-/-- Negating the representative multiplies the constant term by `(-1)^k`. -/
+/-- Negating the representative multiplies the constant term by $`(-1)^k`. -/
 theorem constantTermAt_neg (γ : SL(2, ℤ)) (f : ModularForm Γ k) :
     constantTermAt (-γ) f = (-1) ^ k * constantTermAt γ f := by
   rw [constantTermAt_eq_coeff_zero_qExpansionAt, constantTermAt_eq_coeff_zero_qExpansionAt,
     qExpansionAt_neg, PowerSeries.coeff_smul, smul_eq_mul]
 
 /-- The constant term at a cusp is multiplicative: the constant term of a product of forms of
-weights `k₁` and `k₂` is the product of their constant terms. -/
+weights {lean}`k₁` and {lean}`k₂` is the product of their constant terms. -/
 theorem constantTermAt_mul {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (f : ModularForm Γ k₁)
     (g : ModularForm Γ k₂) :
     constantTermAt γ (f.mul g) = constantTermAt γ f * constantTermAt γ g := by
   simp only [constantTermAt_eq_coeff_zero_qExpansionAt, qExpansionAt_mul,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul]
 
-/-- Multiplying the representative on the right by an element `m` fixing `∞` (that is, with
-vanishing lower-left entry, so `m = ±Tʲ`) multiplies the constant term by `(m₀₀)ᵏ = (±1)ᵏ`. -/
+/-- Multiplying the representative on the right by an element {lean}`m` fixing $`\infty` (that is,
+with vanishing lower-left entry, so $`m = \pm T^j`) multiplies the constant term by
+$`(m_{00})^k = (\pm1)^k`. -/
 theorem constantTermAt_mul_of_c_eq_zero (γ : SL(2, ℤ)) {m : SL(2, ℤ)} (hm : m 1 0 = 0)
     (f : ModularForm Γ k) :
     constantTermAt (γ * m) f = (m 0 0 : ℂ) ^ k * constantTermAt γ f := by
@@ -381,11 +404,11 @@ theorem constantTermAt_mul_of_c_eq_zero (γ : SL(2, ℤ)) {m : SL(2, ℤ)} (hm :
   · rw [mul_neg, constantTermAt_neg, constantTermAt_mul_T_zpow]
     simp [ModularGroup.coe_T_zpow]
 
-/-- **Constant terms vanish in odd weight at a cusp fixed by a negative translation.** If `Γ`
-contains `γ m γ⁻¹` for some `m` fixing `∞` with `m₀₀ = -1`, that is `m = -Tʲ`, then every modular
-form of odd weight on `Γ` has constant term zero at `γ`: the constant term equals its own
-negative. This covers the irregular cusps of `Γ` (`j` the width), and every cusp when `-1 ∈ Γ`
-(`j = 0`). -/
+/-- *Constant terms vanish in odd weight at a cusp fixed by a negative translation.* If {lean}`Γ`
+contains $`\gamma m \gamma^{-1}` for some {lean}`m` fixing $`\infty` with $`m_{00} = -1`, that is
+$`m = -T^j`, then every modular form of odd weight on {lean}`Γ` has constant term zero at {lean}`γ`:
+the constant term equals its own negative. This covers the irregular cusps of {lean}`Γ` ($`j` the
+width), and every cusp when $`-1 \in \Gamma` ($`j = 0`). -/
 theorem constantTermAt_eq_zero_of_odd {γ m : SL(2, ℤ)} (hm : mapGL ℝ (γ * m * γ⁻¹) ∈ Γ)
     (hm₁₀ : m 1 0 = 0) (hm₀₀ : m 0 0 = -1) (hk : Odd k) (f : ModularForm Γ k) :
     constantTermAt γ f = 0 := by
@@ -396,7 +419,7 @@ theorem constantTermAt_eq_zero_of_odd {γ m : SL(2, ℤ)} (hm : mapGL ℝ (γ * 
   linear_combination h / 2
 
 /-- A modular form is cuspidal exactly when its constant term vanishes after every
-`SL₂(ℤ)`-translate. -/
+$`\operatorname{SL}_2(\mathbb{Z})`-translate. -/
 theorem mem_cuspFormSubmodule_iff_constantTermAt_eq_zero (f : ModularForm Γ k) :
     f ∈ cuspFormSubmodule Γ k ↔ ∀ γ : SL(2, ℤ), constantTermAt γ f = 0 := by
   rw [mem_cuspFormSubmodule_iff, isCuspForm_iff]
@@ -417,7 +440,8 @@ theorem mem_cuspFormSubmodule_iff_constantTermAt_eq_zero (f : ModularForm Γ k) 
     rw [SL_slash, ← ModularForm.coe_translate]
     exact isZeroAtImInfty_of_valueAtInfty_eq_zero (translate f (mapGL ℝ γ)) hcoeff
 
-/-- All constant terms at once: the linear map sending `f` to `γ ↦ constantTermAt γ f`. -/
+/-- All constant terms at once: the linear map sending $`f` to
+$`\gamma \mapsto \operatorname{constantTermAt}(\gamma, f)`. -/
 def constantTerms : ModularForm Γ k →ₗ[ℂ] SL(2, ℤ) → ℂ :=
   LinearMap.pi constantTermAt
 
@@ -426,8 +450,8 @@ lemma constantTerms_apply (f : ModularForm Γ k) (γ : SL(2, ℤ)) :
     constantTerms f γ = constantTermAt γ f := by
   rw [constantTerms, LinearMap.pi_apply]
 
-/-- Applying a diamond operator to a modular form acts on its cusp `q`-expansions by left
-multiplication of the cusp representative. The representative `g ∈ Γ₀(N)` may be any lift
+/-- Applying a diamond operator to a modular form acts on its cusp $`q`-expansions by left
+multiplication of the cusp representative. The representative $`g \in \Gamma_0(N)` may be any lift
 of the unit indexing the diamond operator. -/
 theorem qExpansionAt_diamondOp {N : ℕ} [NeZero N] (k : ℤ) (d : (ZMod N)ˣ)
     (g : ↥(CongruenceSubgroup.Gamma0 N))
@@ -438,7 +462,7 @@ theorem qExpansionAt_diamondOp {N : ℕ} [NeZero N] (k : ℤ) (d : (ZMod N)ˣ)
     CongruenceSubgroup.conjAct_mapGL_mul_smul_Gamma1 g.property, SlashAction.slash_mul]
 
 /-- Applying a diamond operator to a modular form acts on its cusp constant terms by left
-multiplication of the cusp representative. The representative `g ∈ Γ₀(N)` may be any lift
+multiplication of the cusp representative. The representative $`g \in \Gamma_0(N)` may be any lift
 of the unit indexing the diamond operator. -/
 theorem constantTermAt_diamondOp {N : ℕ} [NeZero N] (k : ℤ) (d : (ZMod N)ˣ)
     (g : ↥(CongruenceSubgroup.Gamma0 N))
@@ -449,9 +473,9 @@ theorem constantTermAt_diamondOp {N : ℕ} [NeZero N] (k : ℤ) (d : (ZMod N)ˣ)
   rw [constantTermAt_eq_coeff_zero_qExpansionAt, constantTermAt_eq_coeff_zero_qExpansionAt,
     qExpansionAt_diamondOp k d g hg]
 
-/-- The subspace of functions on cusp representatives that transform with nebentypus `chi`
-under left multiplication by `Γ₀(N)`. This is the natural codomain for the constant terms of
-forms in `M_k(N, chi)`; no right-translation or cusp-orbit relation is imposed on arbitrary
+/-- The subspace of functions on cusp representatives that transform with nebentypus {lean}`chi`
+under left multiplication by $`\Gamma_0(N)`. This is the natural codomain for the constant terms of
+forms in $`M_k(N, \chi)`; no right-translation or cusp-orbit relation is imposed on arbitrary
 elements of this ambient function space. -/
 def nebentypusConstantTermSubspace {N : ℕ} (chi : (ZMod N)ˣ →* ℂˣ) :
     Submodule ℂ (SL(2, ℤ) → ℂ) where
@@ -477,8 +501,8 @@ theorem mem_nebentypusConstantTermSubspace {N : ℕ} (chi : (ZMod N)ˣ →* ℂ�
           (chi ((CongruenceSubgroup.Gamma0Map N).toHomUnits g) : ℂ) * F γ :=
   Iff.rfl
 
-/-- The cusp constant terms of a form with nebentypus `chi` transform by `chi` under left
-multiplication by `Γ₀(N)`. -/
+/-- The cusp constant terms of a form with nebentypus {lean}`chi` transform by {lean}`chi` under
+left multiplication by $`\Gamma_0(N)`. -/
 theorem constantTermAt_mul_left_of_mem_modFormCharSpace {N : ℕ} [NeZero N]
     {k : ℤ} (chi : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k}
@@ -488,8 +512,8 @@ theorem constantTermAt_mul_left_of_mem_modFormCharSpace {N : ℕ} [NeZero N]
   rw [← constantTermAt_diamondOp k ((CongruenceSubgroup.Gamma0Map N).toHomUnits g) g rfl,
     diamondOp_apply_of_mem_modFormCharSpace k chi _ hf, _root_.map_smul, smul_eq_mul]
 
-/-- All cusp constant terms of a modular form with nebentypus `chi` belong to the corresponding
-nebentypus subspace of boundary functions. -/
+/-- All cusp constant terms of a modular form with nebentypus {lean}`chi` belong to the
+corresponding nebentypus subspace of boundary functions. -/
 theorem constantTerms_mem_nebentypusConstantTermSubspace {N : ℕ} [NeZero N]
     {k : ℤ} (chi : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k}
@@ -507,9 +531,9 @@ theorem ker_constantTerms : LinearMap.ker (constantTerms (Γ := Γ) (k := k)) =
   rw [LinearMap.mem_ker, mem_cuspFormSubmodule_iff_constantTermAt_eq_zero, funext_iff]
   simp only [constantTerms_apply, Pi.zero_apply]
 
-/-- If `Γ` contains `Γ(N)`, the constant term at `γ` depends only on the bottom row of `γ⁻¹`
-modulo `N`. For `γ = [a, b; c, d]` that row is `(-c, a)`, so the constant term depends only on the
-cusp `a / c` modulo `N`. -/
+/-- If {lean}`Γ` contains $`\Gamma(N)`, the constant term at $`\gamma` depends only on the bottom
+row of $`\gamma^{-1}` modulo {lean}`N`. For $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`
+that row is $`(-c, a)`, so the constant term depends only on the cusp $`a / c` modulo {lean}`N`. -/
 theorem constantTermAt_eq_of_vecMul_inv_eq {N : ℕ} (hΓ : (Γ(N) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     {γ₁ γ₂ : SL(2, ℤ)}
     (h : ((![0, 1] : Fin 2 → ZMod N) ᵥ* (γ₁⁻¹ : SL(2, ℤ)) : Fin 2 → ZMod N) =
@@ -555,11 +579,11 @@ namespace TauCeti
 
 variable {N : ℕ}
 
-/-- The integral matrix representing the divisor cusp `1/d` of `Γ₀(N)`. -/
+/-- The integral matrix representing the divisor cusp $`1/d` of $`\Gamma_0(N)`. -/
 def divisorCuspRep (d : N.divisors) : SL(2, ℤ) :=
   Matrix.SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (d.val : ℤ)
 
-/-- The matrix entries of the representative of the divisor cusp `1/d`. -/
+/-- The matrix entries of the representative of the divisor cusp $`1/d`. -/
 @[simp]
 theorem coe_divisorCuspRep (d : N.divisors) :
     (divisorCuspRep d : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; (d.val : ℤ), 1] := by
@@ -567,7 +591,7 @@ theorem coe_divisorCuspRep (d : N.divisors) :
 
 variable [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- The constant terms at the cusps `1/d` indexed by the divisors of `N`. -/
+/-- The constant terms at the cusps $`1/d` indexed by the divisors of {lean}`N`. -/
 def constantTermsAtDivisors :
     ModularForm ((Gamma0 N).map (mapGL ℝ)) k →ₗ[ℂ] (N.divisors → ℂ) :=
   (LinearMap.funLeft ℂ ℂ divisorCuspRep) ∘ₗ ModularForm.constantTerms
@@ -579,8 +603,8 @@ theorem constantTermsAtDivisors_apply
     constantTermsAtDivisors f d = _root_.ModularForm.constantTermAt (divisorCuspRep d) f :=
   (rfl)
 
-/-- Inside `M_k(N, χ)`, the common kernel of the cusp constant terms is precisely the image of
-`S_k(N, χ)`. -/
+/-- Inside $`M_k(N, \chi)`, the common kernel of the cusp constant terms is precisely the image of
+$`S_k(N, \chi)`. -/
 theorem mem_range_cuspToModFormCharSpace_iff_constantTermAt_eq_zero
     (f : modFormCharSpace k χ) :
     f ∈ LinearMap.range (cuspToModFormCharSpace k χ) ↔
@@ -589,8 +613,8 @@ theorem mem_range_cuspToModFormCharSpace_iff_constantTermAt_eq_zero
   rw [mem_range_cuspToModFormCharSpace_iff,
     ModularForm.mem_cuspFormSubmodule_iff_constantTermAt_eq_zero]
 
-/-- The image of `S_k(N, χ)` in `M_k(N, χ)` is the kernel of the constant terms restricted to
-`M_k(N, χ)`. -/
+/-- The image of $`S_k(N, \chi)` in $`M_k(N, \chi)` is the kernel of the constant terms restricted
+to $`M_k(N, \chi)`. -/
 theorem range_cuspToModFormCharSpace_eq_ker_constantTerms :
     LinearMap.range (cuspToModFormCharSpace k χ) =
       LinearMap.ker (ModularForm.constantTerms.comp (modFormCharSpace k χ).subtype) := by
@@ -650,7 +674,7 @@ open scoped MatrixGroups
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.HasDetOne]
 
 /-- The constant term at a cusp translation orbit is multiplicative: the constant term of a
-product of forms of weights `k₁` and `k₂` is the product of their constant terms. -/
+product of forms of weights {lean}`k₁` and {lean}`k₂` is the product of their constant terms. -/
 @[simp]
 theorem constantTermAtCuspTranslationOrbit_mul {k₁ k₂ : ℤ} (f : ModularForm 𝒢 k₁)
     (g : ModularForm 𝒢 k₂) (c : CuspTranslationOrbit 𝒢) :

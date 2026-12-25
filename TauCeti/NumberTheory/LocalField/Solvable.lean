@@ -8,32 +8,36 @@ module
 public import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
 import Mathlib.GroupTheory.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois group of a finite extension of local fields is solvable
 
-Let `L/K` be a finite extension of nonarchimedean local fields, with automorphism group
-`G = L ≃ₐ[K] L` and lower ramification filtration `G_i`. The three steps of the filtration
-`1 ⊴ G_1 ⊴ G_0 ⊴ G` have the following quotients:
+Let $`L/K` be a finite extension of nonarchimedean local fields, with automorphism group
+$`G = L \simeq_{K} L` (the $`K`-algebra automorphisms) and lower ramification filtration $`G_i`.
+The three steps of the filtration $`1 \trianglelefteq G_1 \trianglelefteq G_0 \trianglelefteq G`
+have the following quotients:
 
-* `G / G_0` embeds, through the action on the residue field, into the Galois group of the finite
+* $`G / G_0` embeds, through the action on the residue field, into the Galois group of the finite
   residue field extension, so it is cyclic;
-* the tame quotient `G_0 / G_1` embeds into `𝓀[L]ˣ` through the tame character, so it is cyclic
-  (`TauCeti.isCyclic_ramificationGroupGraded_zero`);
-* the wild inertia group `G_1` is a `p`-group for the residue characteristic `p`
-  (`TauCeti.isPGroup_ramificationGroup`), hence nilpotent.
+* the tame quotient $`G_0 / G_1` embeds into $`\mathcal{k}[L]^x` through the tame character, so it
+  is cyclic ({name}`TauCeti.isCyclic_ramificationGroupGraded_zero`);
+* the wild inertia group $`G_1` is a $`p`-group for the residue characteristic $`p`
+  ({name}`TauCeti.isPGroup_ramificationGroup`), hence nilpotent.
 
-Consequently `G` is solvable. Solvability is what lets a statement about the cohomology of a
+Consequently $`G` is solvable. Solvability is what lets a statement about the cohomology of a
 finite local Galois group be proved by induction along a chain of normal subgroups with cyclic
 quotients, reducing it to the cyclic case.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.isSolvable_algEquiv`: `G` is solvable.
+* {forward}`TauCeti.LocalFieldsRamification.isSolvable_algEquiv`: $`G` is solvable.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
 -/
 
 public section
@@ -46,9 +50,9 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-- **The Galois group of a finite extension of nonarchimedean local fields is solvable**: its
-ramification filtration `1 ⊴ G_1 ⊴ G_0 ⊴ G` has a `p`-group at the bottom and cyclic quotients
-above it. -/
+/-- *The Galois group of a finite extension of nonarchimedean local fields is solvable*: its
+ramification filtration $`1 \trianglelefteq G_1 \trianglelefteq G_0 \trianglelefteq G` has a
+$`p`-group at the bottom and cyclic quotients above it. -/
 instance isSolvable_algEquiv : Group.IsSolvable (L ≃ₐ[K] L) := by
   have : Fact (ringChar 𝓀[L]).Prime := ⟨CharP.char_is_prime 𝓀[L] _⟩
   -- Wild inertia `G_1` is a `p`-group, hence nilpotent. It is spelled `G_{0 + 1}`, the subgroup

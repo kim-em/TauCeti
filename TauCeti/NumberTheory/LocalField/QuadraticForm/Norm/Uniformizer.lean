@@ -11,19 +11,21 @@ public import TauCeti.NumberTheory.LocalField.Uniformizer
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Eisenstein.Basic
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Valuation
 
+set_option doc.verso true
+
 /-!
 # Quadratic norms of a uniformizer
 
-For a uniformizer `a`, the unit norms from `K(√a)` are exactly `u² (1 - a t²)` with
-`u` a unit of the ring of integers and `t` integral. More generally every nonzero norm is
-such a unit norm times an integer power of `-a`, via the general norm-uniformizer scaling lemma
-`TauCeti.mem_quadraticNormSubgroup_iff_exists_zpow_mul_unit`. This reduces the norm-index
+For a uniformizer $`a`, the unit norms from $`K(\sqrt{a})` are exactly $`u^2 (1 - a t^2)` with
+$`u` a unit of the ring of integers and $`t` integral. More generally every nonzero norm is
+such a unit norm times an integer power of $`-a`, via the general norm-uniformizer scaling lemma
+{name}`TauCeti.mem_quadraticNormSubgroup_iff_exists_zpow_mul_unit`. This reduces the norm-index
 calculation for a radicand of valuation one to the unit values of a binary quadratic form,
 including in residue characteristic two.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -70,7 +72,7 @@ theorem valuation_sq_sub_mul_sq_eq_one_iff {a : Kˣ} (ha : IsUniformizer K a) (x
     x ^ 2 - (a : K) * y ^ 2 by rw [← hπa]; push_cast; ring] at h
 
 /-- A local unit is a norm for a uniformizer radicand exactly when it has the form
-`u² (1 - a t²)`, with `u` an integral unit and `t` integral. -/
+$`u^2 (1 - a t^2)`, with $`u` an integral unit and $`t` integral. -/
 theorem mem_quadraticNormSubgroup_iff_of_isUniformizer {a b : Kˣ}
     (ha : IsUniformizer K a) (hb : valuation K (b : K) = 1) :
     b ∈ quadraticNormSubgroup (a : K) ↔
@@ -96,8 +98,8 @@ theorem mem_quadraticNormSubgroup_iff_of_isUniformizer {a b : Kˣ}
     simp only [QuadraticAlgebra.norm_def, hb]
     ring
 
-/-- Every nonzero norm for a uniformizer radicand is an integer power of `-a` times
-`u² (1 - a t²)`, and every such element is a norm. -/
+/-- Every nonzero norm for a uniformizer radicand is an integer power of $`-a` times
+$`u^2 (1 - a t^2)`, and every such element is a norm. -/
 theorem mem_quadraticNormSubgroup_iff_exists_zpow_mul {a b : Kˣ}
     (ha : IsUniformizer K a) :
     b ∈ quadraticNormSubgroup (a : K) ↔

@@ -9,28 +9,30 @@ public import TauCeti.NumberTheory.LocalField.Tame.Quotient
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Quotient
 
+set_option doc.verso true
+
 /-!
 # The finite tame layer attached to a finite Galois quotient
 
-For an open normal subgroup `U` of the absolute Galois group of a perfect nonarchimedean
-local field `K`, let `L` be the fixed field of `P_K U`, where `P_K` is wild inertia.
+For an open normal subgroup $`U` of the absolute Galois group of a perfect nonarchimedean
+local field $`K`, let $`L` be the fixed field of $`P_K U`, where $`P_K` is wild inertia.
 This is a finite Galois, tamely ramified extension. Its Galois group is canonically
-`G_K / (P_K U)` and admits a generating pair whose second element has order prime to
+$`G_K / (P_K U)` and admits a generating pair whose second element has order prime to
 the residue characteristic.
 
 The exact fixing-subgroup equation identifies this arithmetic layer with the subgroup
-used in the pro-`p` class-module extension. The generating pair permits the tame-frame
+used in the pro-$`p` class-module extension. The generating pair permits the tame-frame
 relation-module construction to be applied to this layer of any finite Galois quotient.
-The local-field structures on `L` may be any structures compatible with `K`.
+The local-field structures on $`L` may be any structures compatible with $`K`.
 Its canonical embedding into the separable closure identifies the arithmetic fixing subgroup
-with the same product `P_K U` in the algebraic-closure model.
+with the same product $`P_K U` in the algebraic-closure model.
 
-The quotient comparison specializes `TauCeti.absoluteGaloisGroupQuotientEquivOfEq`, and the pair
-is the image of the frame supplied by `TauCeti.exists_tameFrame_quotient`.
+The quotient comparison specializes {name}`TauCeti.absoluteGaloisGroupQuotientEquivOfEq`, and the
+pair is the image of the frame supplied by {name}`TauCeti.exists_tameFrame_quotient`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -43,32 +45,32 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The open normal subgroup `P_K U` associated with a finite Galois quotient. -/
+/-- The open normal subgroup $`P_K U` associated with a finite Galois quotient. -/
 def tameLayerSubgroup (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     OpenNormalSubgroup (Field.absoluteGaloisGroup K) where
   toSubgroup := wildInertiaSubgroup K ⊔ U.toSubgroup
   isOpen' := Subgroup.isOpen_mono le_sup_right U.isOpen
   isNormal' := inferInstance
 
-/-- The subgroup defining the tame layer is the product of wild inertia and `U`. -/
+/-- The subgroup defining the tame layer is the product of wild inertia and {lean}`U`. -/
 @[simp]
 theorem tameLayerSubgroup_toSubgroup
     (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     (tameLayerSubgroup K U).toSubgroup = wildInertiaSubgroup K ⊔ U.toSubgroup :=
   (rfl)
 
-/-- The fixed field of `P_K U` inside the algebraic closure of `K`. Over a perfect local
+/-- The fixed field of $`P_K U` inside the algebraic closure of {lean}`K`. Over a perfect local
 field it is a finite tame Galois layer. -/
 def tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     IntermediateField K (AlgebraicClosure K) :=
   fixedField (tameLayerSubgroup K U).toSubgroup
 
-/-- The tame layer is the fixed field of the product of wild inertia and `U`. -/
+/-- The tame layer is the fixed field of the product of wild inertia and {lean}`U`. -/
 theorem tameLayer_def (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     tameLayer K U = fixedField (wildInertiaSubgroup K ⊔ U.toSubgroup) :=
   (rfl)
 
-/-- Membership in the tame layer means being fixed by both wild inertia and `U`. -/
+/-- Membership in the tame layer means being fixed by both wild inertia and {lean}`U`. -/
 @[simp]
 theorem mem_tameLayer_iff (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (x : AlgebraicClosure K) :
@@ -83,7 +85,7 @@ theorem mem_tameLayer_iff (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
   exact (congrArg (x ∈ ·) h).to_iff.trans
     ((mem_fixedField_iff _ _).and (mem_fixedField_iff _ _))
 
-/-- The automorphisms fixing the tame layer are exactly `P_K U`. -/
+/-- The automorphisms fixing the tame layer are exactly $`P_K U`. -/
 @[simp]
 theorem fixingSubgroup_tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     (tameLayer K U).fixingSubgroup = wildInertiaSubgroup K ⊔ U.toSubgroup := by
@@ -91,14 +93,14 @@ theorem fixingSubgroup_tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGr
 
 variable [PerfectField K]
 
-/-- The tame layer is finite over `K`, since `P_K U` is open. -/
+/-- The tame layer is finite over {lean}`K`, since $`P_K U` is open. -/
 instance finiteDimensional_tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     FiniteDimensional K (tameLayer K U) := by
   apply (InfiniteGalois.isOpen_iff_finite _).mp
   rw [fixingSubgroup_tameLayer]
   exact (tameLayerSubgroup K U).isOpen
 
-/-- The tame layer is Galois over `K`, since `P_K U` is normal. -/
+/-- The tame layer is Galois over {lean}`K`, since $`P_K U` is normal. -/
 instance isGalois_tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     IsGalois K (tameLayer K U) := by
   apply (InfiniteGalois.normal_iff_isGalois _).mp
@@ -149,7 +151,7 @@ theorem galoisSubgroup_tameLayerEmbedding_comap
   rw [IntermediateField.restrictNormalHom_ker, fixingSubgroup_tameLayer]
   rfl
 
-/-- The finite quotient by `P_K U` is the Galois group of the associated tame layer. -/
+/-- The finite quotient by $`P_K U` is the Galois group of the associated tame layer. -/
 def quotientTameLayerEquiv (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
     Field.absoluteGaloisGroup K ⧸ (tameLayerSubgroup K U).toSubgroup ≃ₜ*
       Gal(tameLayer K U/K) :=
@@ -172,7 +174,7 @@ theorem quotientTameLayerEquiv_symm_restrictNormalHom
       QuotientGroup.mk σ :=
   absoluteGaloisGroupQuotientEquivOfEq_symm_restrictNormalHom _ σ
 
-/-- The layer fixed by `P_K U` is tamely ramified for any compatible local-field structures. -/
+/-- The layer fixed by $`P_K U` is tamely ramified for any compatible local-field structures. -/
 theorem isTamelyRamified_tameLayer (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     [ValuativeRel (tameLayer K U)] [TopologicalSpace (tameLayer K U)]
     [IsNonarchimedeanLocalField (tameLayer K U)] [ValuativeExtension K (tameLayer K U)] :

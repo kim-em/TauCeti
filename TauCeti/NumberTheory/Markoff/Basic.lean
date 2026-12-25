@@ -17,46 +17,51 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Markoff surface and its Vieta moves
 
-For a commutative ring `R`, the *Markoff surface* is the set `X(R)` of triples
-`x = (x₀, x₁, x₂) ∈ R³` with `x₀² + x₁² + x₂² = 3 x₀ x₁ x₂`. Triples are functions `Fin 3 → R`,
-so that coordinate permutations are precompositions. The equation is quadratic in each
-coordinate, and replacing one coordinate by the other root of that quadratic is the *Vieta move*
-`R_i x`, which replaces `x_i` by `3 x_{i+1} x_{i+2} - x_i`. The positive Markoff triples `M` are
-the points of `X(ℤ)` with positive coordinates; the moves preserve them, and the Markoff graph
-joins two positive triples related by a move.
+For a commutative ring $`R`, the _Markoff surface_ is the set $`X(R)` of triples
+$`x = (x_0, x_1, x_2) \in R^3` with $`x_0^2 + x_1^2 + x_2^2 = 3 x_0 x_1 x_2`. Triples are functions
+{forward_lean}`Fin 3 → R`, so that coordinate permutations are precompositions. The equation is
+quadratic in each coordinate, and replacing one coordinate by the other root of that quadratic is
+the _Vieta move_ $`R_i x`, which replaces $`x_i` by $`3 x_{i+1} x_{i+2} - x_i`. The positive Markoff
+triples $`M` are the points of $`X(\mathbb{Z})` with positive coordinates; the moves preserve them,
+and the Markoff graph joins two positive triples related by a move.
 
 ## Main definitions
 
-* `TauCeti.markoffForm`: the polynomial `Φ(x) = x₀² + x₁² + x₂² - 3 x₀ x₁ x₂`.
-* `TauCeti.markoffSet R`: the Markoff surface `X(R)`, the zero set of `Φ`.
-* `TauCeti.markoffSetNonzero R`: its nonzero locus `X*(R) = X(R) ∖ {0}`.
-* `TauCeti.markoffVieta i`: the Vieta move `R_i`, defined on all of `R³`.
-* `TauCeti.positiveMarkoffTriples`: the ordered positive Markoff triples `M ⊆ ℤ³`.
-* `TauCeti.markoffGraph`: the simple graph on `M` whose edges are the Vieta moves.
+* {forward}`TauCeti.markoffForm`: the polynomial $`\Phi(x) = x_0^2 + x_1^2 + x_2^2 - 3 x_0 x_1 x_2`.
+* {forward}`TauCeti.markoffSet` of $`R`: the Markoff surface $`X(R)`, the zero set of $`\Phi`.
+* {forward}`TauCeti.markoffSetNonzero` of $`R`: its nonzero locus $`X^*(R) = X(R) \setminus \{0\}`.
+* {forward}`TauCeti.markoffVieta` of $`i`: the Vieta move $`R_i`, defined on all of $`R^3`.
+* {forward}`TauCeti.positiveMarkoffTriples`: the ordered positive Markoff triples
+  $`M \subseteq \mathbb{Z}^3`.
+* {forward}`TauCeti.markoffGraph`: the simple graph on $`M` whose edges are the Vieta moves.
 
 ## Main results
 
-* `TauCeti.markoffForm_markoffVieta`: the moves preserve `Φ`, over every commutative ring.
-* `TauCeti.markoffVieta_involutive`: each move is an involution of `R³`.
-* `TauCeti.bijOn_markoffVieta_markoffSetNonzero`: each move permutes `X*(R)`.
-* `TauCeti.markoffVieta_comp_perm`: coordinate permutations normalise the moves.
-* `TauCeti.apply_ne_zero_of_mem_markoffSetNonzero`: over a reduced ring, a point of `X*(R)` has
-  at most one vanishing coordinate.
-* `TauCeti.markoffVieta_apply_self_mul_self`: the two roots in the moved coordinate multiply to
-  `x_{i+1}² + x_{i+2}²`.
-* `TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff`: the moves preserve `M`, in both
+* {forward}`TauCeti.markoffForm_markoffVieta`: the moves preserve $`\Phi`, over every commutative
+  ring.
+* {forward}`TauCeti.markoffVieta_involutive`: each move is an involution of $`R^3`.
+* {forward}`TauCeti.bijOn_markoffVieta_markoffSetNonzero`: each move permutes $`X\cdot(R)`.
+* {forward}`TauCeti.markoffVieta_comp_perm`: coordinate permutations normalise the moves.
+* {forward}`TauCeti.apply_ne_zero_of_mem_markoffSetNonzero`: over a reduced ring, a point of
+  $`X\cdot(R)` has at most one vanishing coordinate.
+* {forward}`TauCeti.markoffVieta_apply_self_mul_self`: the two roots in the moved coordinate
+  multiply to $`x_{i+1}^2 + x_{i+2}^2`.
+* {forward}`TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff`: the moves preserve $`M`, in both
   directions.
 
 ## References
 
-* J. Bourgain, A. Gamburd and P. Sarnak, *Markoff surfaces and strong approximation: 1*,
+* J. Bourgain, A. Gamburd and P. Sarnak, _Markoff surfaces and strong approximation: 1_,
   arXiv:1607.01530, §1.
-* D. E. Martin, *A new proof of Chen's theorem for Markoff graphs*, §1, equations (1.1)–(1.2).
-* Y. Zhang, *Congruence and uniqueness of certain Markoff numbers*, Acta Arith. 128 (2007), §1.
+* D. E. Martin, _A new proof of Chen's theorem for Markoff graphs_, §1, equations (1.1)–(1.2).
+* Y. Zhang, _Congruence and uniqueness of certain Markoff numbers_, Acta Arith. 128 (2007), §1.
 -/
 
 public section
@@ -69,8 +74,8 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-! ### The Markoff form and the Markoff surface -/
 
-/-- The Markoff form `Φ(x) = x₀² + x₁² + x₂² - 3 x₀ x₁ x₂` of a triple `x : Fin 3 → R`, written
-symmetrically as `∑ i, x i ^ 2 - 3 * ∏ i, x i`. -/
+/-- The Markoff form $`\Phi(x) = x_0^2 + x_1^2 + x_2^2 - 3 x_0 x_1 x_2` of a triple
+{lean}`x : Fin 3 → R`, written symmetrically as {lean}`∑ i, x i ^ 2 - 3 * ∏ i, x i`. -/
 def markoffForm (x : Fin 3 → R) : R :=
   ∑ i, x i ^ 2 - 3 * ∏ i, x i
 
@@ -92,8 +97,8 @@ theorem markoffForm_comp_ringHom (x : Fin 3 → R) (f : R →+* S) :
     markoffForm (f ∘ x) = f (markoffForm x) := by
   simp [markoffForm, map_sum, map_prod, map_ofNat]
 
-/-- The Markoff surface `X(R)`: the triples `x : Fin 3 → R` with
-`x₀² + x₁² + x₂² = 3 x₀ x₁ x₂`. -/
+/-- The Markoff surface $`X(R)`: the triples $`x` of type {lean}`Fin 3 → R` with
+$`x_0^2 + x_1^2 + x_2^2 = 3 x_0 x_1 x_2`. -/
 def markoffSet (R : Type*) [CommRing R] : Set (Fin 3 → R) :=
   {x | markoffForm x = 0}
 
@@ -102,7 +107,7 @@ theorem mem_markoffSet_iff_markoffForm_eq_zero {x : Fin 3 → R} :
     x ∈ markoffSet R ↔ markoffForm x = 0 :=
   Iff.rfl
 
-/-- A triple lies on the Markoff surface exactly when `x₀² + x₁² + x₂² = 3 x₀ x₁ x₂`. -/
+/-- A triple lies on the Markoff surface exactly when $`x_0^2 + x_1^2 + x_2^2 = 3 x_0 x_1 x_2`. -/
 theorem mem_markoffSet {x : Fin 3 → R} :
     x ∈ markoffSet R ↔ x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = 3 * x 0 * x 1 * x 2 := by
   rw [mem_markoffSet_iff_markoffForm_eq_zero, markoffForm_eq, sub_eq_zero]
@@ -116,14 +121,14 @@ instance [DecidableEq R] : DecidablePred (· ∈ markoffSet R) :=
 theorem zero_mem_markoffSet : (0 : Fin 3 → R) ∈ markoffSet R := by
   simp [mem_markoffSet]
 
-/-- The triple `(1, 1, 1)` lies on the Markoff surface over every commutative ring. -/
+/-- The triple $`(1, 1, 1)` lies on the Markoff surface over every commutative ring. -/
 @[simp]
 theorem one_mem_markoffSet : (1 : Fin 3 → R) ∈ markoffSet R := by
   rw [mem_markoffSet]
   simp only [Pi.one_apply]
   ring
 
-/-- Ring homomorphisms map the Markoff surface `X(R)` into `X(S)`. -/
+/-- Ring homomorphisms map the Markoff surface $`X(R)` into $`X(S)`. -/
 theorem comp_mem_markoffSet {x : Fin 3 → R} (hx : x ∈ markoffSet R) (f : R →+* S) :
     f ∘ x ∈ markoffSet S := by
   rw [mem_markoffSet_iff_markoffForm_eq_zero, markoffForm_comp_ringHom,
@@ -135,12 +140,12 @@ theorem comp_perm_mem_markoffSet_iff {x : Fin 3 → R} {σ : Equiv.Perm (Fin 3)}
     x ∘ σ ∈ markoffSet R ↔ x ∈ markoffSet R := by
   simp only [mem_markoffSet_iff_markoffForm_eq_zero, markoffForm_comp_perm]
 
-/-- The nonzero locus `X*(R) = X(R) ∖ {0}` of the Markoff surface. Nonzero refers to the whole
-triple: individual coordinates of a point of `X*(R)` may vanish. -/
+/-- The nonzero locus $`X^*(R) = X(R) \setminus \{0\}` of the Markoff surface. Nonzero refers to the
+whole triple: individual coordinates of a point of $`X\cdot(R)` may vanish. -/
 def markoffSetNonzero (R : Type*) [CommRing R] : Set (Fin 3 → R) :=
   markoffSet R \ {0}
 
-/-- The points of `X*(R)` are the nonzero points of `X(R)`. -/
+/-- The points of $`X\cdot(R)` are the nonzero points of $`X(R)`. -/
 theorem mem_markoffSetNonzero {x : Fin 3 → R} :
     x ∈ markoffSetNonzero R ↔ x ∈ markoffSet R ∧ x ≠ 0 :=
   Set.mem_sdiff_singleton
@@ -162,7 +167,7 @@ theorem comp_perm_mem_markoffSetNonzero_iff {x : Fin 3 → R} {σ : Equiv.Perm (
   ext i
   simpa using congrFun h (σ.symm i)
 
-/-- Over a reduced ring, a point of the nonzero locus `X*(R)` has at most one vanishing
+/-- Over a reduced ring, a point of the nonzero locus $`X\cdot(R)` has at most one vanishing
 coordinate: if two coordinates vanished, the Markoff equation would make the square of the third
 vanish as well. -/
 theorem apply_ne_zero_of_mem_markoffSetNonzero [IsReduced R] {x : Fin 3 → R}
@@ -178,9 +183,9 @@ theorem apply_ne_zero_of_mem_markoffSetNonzero [IsReduced R] {x : Fin 3 → R}
   refine eq_zero_of_pow_eq_zero (n := 2) ?_
   fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
 
-/-- Precomposing with `σ.symm` carries the two coordinates other than `σ i` to the two
-coordinates other than `i`, in some order, so their products agree:
-`x_{σ⁻¹(σ i + 1)} x_{σ⁻¹(σ i + 2)} = x_{i+1} x_{i+2}`. -/
+/-- Precomposing with {lean}`σ.symm` carries the two coordinates other than {lean}`σ i` to the two
+coordinates other than {lean}`i`, in some order, so their products agree:
+$`x_{\sigma^{-1}(\sigma i + 1)} x_{\sigma^{-1}(\sigma i + 2)} = x_{i+1} x_{i+2}`. -/
 theorem apply_add_one_mul_apply_add_two_comp_perm (σ : Equiv.Perm (Fin 3)) (i : Fin 3)
     (x : Fin 3 → R) :
     x (σ.symm (σ i + 1)) * x (σ.symm (σ i + 2)) = x (i + 1) * x (i + 2) := by
@@ -193,19 +198,19 @@ theorem apply_add_one_mul_apply_add_two_comp_perm (σ : Equiv.Perm (Fin 3)) (i :
 
 /-! ### The Vieta moves -/
 
-/-- The Vieta move `R_i`: replace the `i`-th coordinate `x_i` of a triple by
-`3 x_{i+1} x_{i+2} - x_i`, the other root of the Markoff equation viewed as a quadratic in that
-coordinate, and keep the other two coordinates. It is defined on all of `R³`. -/
+/-- The Vieta move $`R_i`: replace the {lean}`i`-th coordinate $`x_i` of a triple by
+$`3 x_{i+1} x_{i+2} - x_i`, the other root of the Markoff equation viewed as a quadratic in that
+coordinate, and keep the other two coordinates. It is defined on all of $`R^3`. -/
 @[expose] def markoffVieta (i : Fin 3) (x : Fin 3 → R) : Fin 3 → R :=
   Function.update x i (3 * x (i + 1) * x (i + 2) - x i)
 
-/-- The Vieta move `R_i` replaces `x_i` by `3 x_{i+1} x_{i+2} - x_i`. -/
+/-- The Vieta move $`R_i` replaces $`x_i` by $`3 x_{i+1} x_{i+2} - x_i`. -/
 @[simp]
 theorem markoffVieta_apply_self (i : Fin 3) (x : Fin 3 → R) :
     markoffVieta i x i = 3 * x (i + 1) * x (i + 2) - x i := by
   simp [markoffVieta]
 
-/-- The Vieta move `R_i` keeps every coordinate other than the `i`-th. -/
+/-- The Vieta move $`R_i` keeps every coordinate other than the {lean}`i`-th. -/
 @[simp]
 theorem markoffVieta_apply_of_ne {i j : Fin 3} (h : j ≠ i) (x : Fin 3 → R) :
     markoffVieta i x j = x j := by
@@ -216,8 +221,8 @@ theorem markoffVieta_eq_update_neg (h : (3 : R) = 0) (i : Fin 3) (x : Fin 3 → 
     markoffVieta i x = Function.update x i (-x i) := by
   simp [markoffVieta, h]
 
-/-- The old and the new `i`-th coordinate are the two roots of a quadratic, so they sum to
-`3 x_{i+1} x_{i+2}`. -/
+/-- The old and the new {lean}`i`-th coordinate are the two roots of a quadratic, so they sum to
+$`3 x_{i+1} x_{i+2}`. -/
 theorem markoffVieta_apply_self_add_self (i : Fin 3) (x : Fin 3 → R) :
     markoffVieta i x i + x i = 3 * x (i + 1) * x (i + 2) := by
   simp
@@ -248,7 +253,7 @@ theorem markoffVieta_markoffVieta (i : Fin 3) (x : Fin 3 → R) :
   · simp
   · simp [h]
 
-/-- Each Vieta move is an involution of `R³`, with no hypothesis on the ring or the triple. -/
+/-- Each Vieta move is an involution of $`R^3`, with no hypothesis on the ring or the triple. -/
 theorem markoffVieta_involutive (i : Fin 3) : Function.Involutive (markoffVieta (R := R) i) :=
   markoffVieta_markoffVieta i
 
@@ -277,15 +282,15 @@ theorem markoffVieta_mem_markoffSet_iff {i : Fin 3} {x : Fin 3 → R} :
     markoffVieta i x ∈ markoffSet R ↔ x ∈ markoffSet R := by
   simp only [mem_markoffSet_iff_markoffForm_eq_zero, markoffForm_markoffVieta]
 
-/-- The Vieta moves preserve the nonzero locus `X*(R)`, in both directions. -/
+/-- The Vieta moves preserve the nonzero locus $`X\cdot(R)`, in both directions. -/
 @[simp]
 theorem markoffVieta_mem_markoffSetNonzero_iff {i : Fin 3} {x : Fin 3 → R} :
     markoffVieta i x ∈ markoffSetNonzero R ↔ x ∈ markoffSetNonzero R := by
   simp only [mem_markoffSetNonzero, markoffVieta_mem_markoffSet_iff, ne_eq,
     markoffVieta_eq_zero_iff]
 
-/-- Each Vieta move restricts to a bijection of the nonzero locus `X*(R)`, which is its own
-inverse by `markoffVieta_involutive`. -/
+/-- Each Vieta move restricts to a bijection of the nonzero locus $`X\cdot(R)`, which is its own
+inverse by {name}`markoffVieta_involutive`. -/
 theorem bijOn_markoffVieta_markoffSetNonzero (i : Fin 3) :
     Set.BijOn (markoffVieta i) (markoffSetNonzero R) (markoffSetNonzero R) :=
   Set.InvOn.bijOn
@@ -293,8 +298,9 @@ theorem bijOn_markoffVieta_markoffSetNonzero (i : Fin 3) :
     (fun _ hx => markoffVieta_mem_markoffSetNonzero_iff.mpr hx)
     (fun _ hx => markoffVieta_mem_markoffSetNonzero_iff.mpr hx)
 
-/-- Coordinate permutations normalise the Vieta moves: with `P_σ x = x ∘ σ⁻¹`, so that
-`(P_σ x) (σ i) = x i`, one has `P_σ ∘ R_i = R_{σ i} ∘ P_σ`. -/
+/-- Coordinate permutations normalise the Vieta moves: with $`P_{\sigma} x = x \circ \sigma^{-1}`,
+so that $`(P_{\sigma} x) (\sigma i) = x i`, one has
+$`P_{\sigma} \circ R_i = R_{\sigma i} \circ P_{\sigma}`. -/
 theorem markoffVieta_comp_perm (σ : Equiv.Perm (Fin 3)) (i : Fin 3) (x : Fin 3 → R) :
     markoffVieta (σ i) (x ∘ σ.symm) = markoffVieta i x ∘ σ.symm := by
   ext j
@@ -303,8 +309,8 @@ theorem markoffVieta_comp_perm (σ : Equiv.Perm (Fin 3)) (i : Fin 3) (x : Fin 3 
   · have h' : σ.symm j ≠ i := fun hj => h (by rw [← hj, Equiv.apply_symm_apply])
     simp [h, h']
 
-/-- If `x` lies on the Markoff surface, the two roots in the `i`-th coordinate multiply to
-`x_{i+1}² + x_{i+2}²` (Vieta's formula for the constant term). -/
+/-- If {lean}`x` lies on the Markoff surface, the two roots in the {lean}`i`-th coordinate multiply
+to $`x_{i+1}^2 + x_{i+2}^2` (Vieta's formula for the constant term). -/
 theorem markoffVieta_apply_self_mul_self {x : Fin 3 → R} (hx : x ∈ markoffSet R) (i : Fin 3) :
     markoffVieta i x i * x i = x (i + 1) ^ 2 + x (i + 2) ^ 2 := by
   rw [mem_markoffSet] at hx
@@ -312,12 +318,12 @@ theorem markoffVieta_apply_self_mul_self {x : Fin 3 → R} (hx : x ∈ markoffSe
 
 /-! ### Positive Markoff triples and the Markoff graph -/
 
-/-- The positive Markoff triples `M`: the integer points of the Markoff surface all of whose
+/-- The positive Markoff triples $`M`: the integer points of the Markoff surface all of whose
 coordinates are positive, kept as ordered triples. -/
 def positiveMarkoffTriples : Set (Fin 3 → ℤ) :=
   {x | x ∈ markoffSet ℤ ∧ ∀ i, 0 < x i}
 
-/-- A positive Markoff triple is a point of `X(ℤ)` with positive coordinates. -/
+/-- A positive Markoff triple is a point of $`X(\mathbb{Z})` with positive coordinates. -/
 theorem mem_positiveMarkoffTriples {x : Fin 3 → ℤ} :
     x ∈ positiveMarkoffTriples ↔ x ∈ markoffSet ℤ ∧ ∀ i, 0 < x i :=
   Iff.rfl
@@ -326,12 +332,12 @@ theorem mem_positiveMarkoffTriples {x : Fin 3 → ℤ} :
 theorem positiveMarkoffTriples_subset_markoffSet : positiveMarkoffTriples ⊆ markoffSet ℤ :=
   fun _ hx => hx.1
 
-/-- Positive Markoff triples lie in the nonzero locus `X*(ℤ)`. -/
+/-- Positive Markoff triples lie in the nonzero locus $`X\cdot(\mathbb{Z})`. -/
 theorem positiveMarkoffTriples_subset_markoffSetNonzero :
     positiveMarkoffTriples ⊆ markoffSetNonzero ℤ := fun x hx =>
   mem_markoffSetNonzero.mpr ⟨hx.1, fun h => (hx.2 0).ne' (by simp [h])⟩
 
-/-- The positive Markoff triple `(1, 1, 1)`. -/
+/-- The positive Markoff triple $`(1, 1, 1)`. -/
 @[simp]
 theorem one_mem_positiveMarkoffTriples : (1 : Fin 3 → ℤ) ∈ positiveMarkoffTriples :=
   ⟨one_mem_markoffSet, fun _ => one_pos⟩
@@ -343,8 +349,8 @@ theorem comp_perm_mem_positiveMarkoffTriples_iff {x : Fin 3 → ℤ} {σ : Equiv
   simp only [mem_positiveMarkoffTriples, comp_perm_mem_markoffSet_iff, Function.comp_apply]
   exact and_congr_right fun _ => σ.forall_congr_right (q := fun i => 0 < x i)
 
-/-- Positive Markoff triples are the triples of positive natural numbers `(a, b, c)` with
-`a² + b² + c² = 3abc`; the equation has no subtraction, so it can be read in `ℕ`. -/
+/-- Positive Markoff triples are the triples of positive natural numbers $`(a, b, c)` with
+$`a^2 + b^2 + c^2 = 3abc`; the equation has no subtraction, so it can be read in $`\mathbb{N}`. -/
 theorem mem_positiveMarkoffTriples_iff_nat {x : Fin 3 → ℤ} :
     x ∈ positiveMarkoffTriples ↔ ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧
       a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c ∧ x = ![(a : ℤ), b, c] := by
@@ -364,8 +370,8 @@ theorem mem_positiveMarkoffTriples_iff_nat {x : Fin 3 → ℤ} :
     fin_cases i <;> simpa
 
 /-- The Vieta moves preserve the positive Markoff triples: the new coordinate
-`3 x_{i+1} x_{i+2} - x_i` is positive, because its product with `x_i > 0` is
-`x_{i+1}² + x_{i+2}² > 0`. -/
+$`3 x_{i+1} x_{i+2} - x_i` is positive, because its product with $`x_i > 0` is
+$`x_{i+1}^2 + x_{i+2}^2 > 0`. -/
 theorem markoffVieta_mem_positiveMarkoffTriples {x : Fin 3 → ℤ}
     (hx : x ∈ positiveMarkoffTriples) (i : Fin 3) :
     markoffVieta i x ∈ positiveMarkoffTriples := by
@@ -386,8 +392,8 @@ theorem markoffVieta_mem_positiveMarkoffTriples_iff {i : Fin 3} {x : Fin 3 → �
   ⟨fun h => markoffVieta_markoffVieta i x ▸ markoffVieta_mem_positiveMarkoffTriples h i,
     fun h => markoffVieta_mem_positiveMarkoffTriples h i⟩
 
-/-- The integer Markoff graph: the simple graph on the positive Markoff triples in which `x` and
-`y` are adjacent when they are distinct and `y` is obtained from `x` by a Vieta move. -/
+/-- The integer Markoff graph: the simple graph on the positive Markoff triples in which $`x` and
+$`y` are adjacent when they are distinct and $`y` is obtained from $`x` by a Vieta move. -/
 def markoffGraph : SimpleGraph positiveMarkoffTriples :=
   SimpleGraph.fromRel fun x y => ∃ i, markoffVieta i x.val = y.val
 

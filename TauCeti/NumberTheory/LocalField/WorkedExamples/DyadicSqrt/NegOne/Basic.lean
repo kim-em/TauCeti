@@ -11,37 +11,42 @@ public import TauCeti.NumberTheory.LocalField.Padic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Cup.PadicTwo
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Transfer
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Value
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dyadic field `ℚ_2(i)` and a nonzero Evens norm
+# The dyadic field $`\mathbb{Q}_2(i)` and a nonzero Evens norm
 
-The quadratic algebra `QuadraticAlgebra ℚ_[2] (-1) 0` is a field, since `-1` is not a
-square in `ℚ_2`. Its generator `i` satisfies `i² = -1`. The unit `a = 1 + 2i` has trace
-`2` and norm `5`, and its Kummer class has Evens norm `(2) ∪ (5) ≠ 0`.
+The quadratic algebra {lean}`QuadraticAlgebra ℚ_[2] (-1) 0` is a field, since $`-1` is not a square
+in $`\mathbb{Q}_2`. Its generator {forward (full := TauCeti.DyadicSqrtNegOne.i)}`i` satisfies
+$`i^2 = -1`. The unit $`a = 1 + 2i` has trace $`2` and norm $`5`, and its Kummer class has Evens
+norm $`(2) \cup (5) \ne 0`.
 
 The canonical finite-extension construction from
-`TauCeti.NumberTheory.LocalField.FiniteExtension.Basic` equips `DyadicSqrtNegOne` with
-the valuative relation and norm topology extending those of `ℚ_2`. The corresponding
-`ValuativeExtension` and `IsNonarchimedeanLocalField` instances make `ℚ_2(i)` a
-nonarchimedean local field over `ℚ_2`, supplying its valuation and ring of integers for
-subsequent ramification and different computations.
+{module}`TauCeti.NumberTheory.LocalField.FiniteExtension.Basic` equips
+{forward (full := TauCeti.DyadicSqrtNegOne)}`DyadicSqrtNegOne` with the valuative relation and norm
+topology extending those of $`\mathbb{Q}_2`. The corresponding {name}`ValuativeExtension` and
+{name}`IsNonarchimedeanLocalField` instances make $`\mathbb{Q}_2(i)` a nonarchimedean local field
+over $`\mathbb{Q}_2`, supplying its valuation and ring of integers for subsequent ramification and
+different computations.
 
-The calculation specializes `TauCeti.galoisEvens2_kummerClass_one_add`; nonvanishing
-uses `TauCeti.cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one` and the dyadic
+The calculation specializes {name}`TauCeti.galoisEvens2_kummerClass_one_add`; nonvanishing
+uses {name}`TauCeti.cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one` and the dyadic
 Hilbert-symbol computations.
 
 This calculation distinguishes the index-two Evens norm from a class differing by
-`(-1) ∪ (-1)`: both classes restrict to the same class over `ℚ_2(i)`, but they are
-unequal over `ℚ_2`. In particular, testing only after restriction cannot fix the
+$`(-1) \cup (-1)`: both classes restrict to the same class over $`\mathbb{Q}_2(i)`, but they are
+unequal over $`\mathbb{Q}_2`. In particular, testing only after restriction cannot fix the
 normalization of the norm.
 
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations
   galoisiennes réelles*, Invent. Math. 78 (1984), Lemme II.2.1.
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. 59
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. 59
   (1984), Théorème 1′.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2, for `(2,5)_{ℚ_2} = -1`.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2, for $`(2,5)_{\mathbb{Q}_2} = -1`.
 -/
 
 public section
@@ -52,12 +57,12 @@ open scoped QuadraticAlgebra
 
 namespace TauCeti
 
-/-- The quadratic dyadic field `ℚ₂(i)`, with `i² = -1`. -/
+/-- The quadratic dyadic field $`\mathbb{Q}_2(i)`, with $`i^2 = -1`. -/
 abbrev DyadicSqrtNegOne := QuadraticAlgebra ℚ_[2] (-1) 0
 
 namespace DyadicSqrtNegOne
 
-/-- The distinguished square root of `-1` in `ℚ₂(i)`. -/
+/-- The distinguished square root of $`-1` in $`\mathbb{Q}_2(i)`. -/
 abbrev i : DyadicSqrtNegOne := QuadraticAlgebra.omega
 
 private theorem one_add_two_mul_i_ne_zero : (1 + 2 * i : DyadicSqrtNegOne) ≠ 0 := by
@@ -65,26 +70,26 @@ private theorem one_add_two_mul_i_ne_zero : (1 + 2 * i : DyadicSqrtNegOne) ≠ 0
   have him := congrArg QuadraticAlgebra.im h
   norm_num at him
 
-/-- The unit `1 + 2i` of `ℚ_2(i)`. -/
+/-- The unit $`1 + 2i` of $`\mathbb{Q}_2(i)`. -/
 def oneAddTwoI : DyadicSqrtNegOneˣ := Units.mk0 (1 + 2 * i) one_add_two_mul_i_ne_zero
 
 /-- The value of the distinguished unit. -/
 @[simp]
 theorem coe_oneAddTwoI : (oneAddTwoI : DyadicSqrtNegOne) = 1 + 2 * i := (rfl)
 
-/-- The trace of `1 + 2i` is `2`. -/
+/-- The trace of $`1 + 2i` is $`2`. -/
 @[simp↓] -- Compute before coercion and quadratic-algebra comparison lemmas apply.
 theorem trace_oneAddTwoI : Algebra.trace ℚ_[2] DyadicSqrtNegOne oneAddTwoI = 2 := by
   rw [Algebra.trace_quadraticAlgebra_apply]
   norm_num [QuadraticAlgebra.trace_def, coe_oneAddTwoI]
 
-/-- The norm of `1 + 2i` is `5`. -/
+/-- The norm of $`1 + 2i` is $`5`. -/
 @[simp↓] -- Compute before coercion and quadratic-algebra comparison lemmas apply.
 theorem norm_oneAddTwoI : Algebra.norm ℚ_[2] (oneAddTwoI : DyadicSqrtNegOne) = 5 := by
   rw [Algebra.norm_quadraticAlgebra_apply]
   norm_num [QuadraticAlgebra.norm_def, coe_oneAddTwoI]
 
-/-- The finite extension `ℚ_2(i)/ℚ_2` is separable. -/
+/-- The finite extension $`\mathbb{Q}_2(i)/\mathbb{Q}_2` is separable. -/
 instance : Algebra.IsSeparable ℚ_[2] DyadicSqrtNegOne := by
   let : Algebra.IsAlgebraic ℚ_[2] DyadicSqrtNegOne := Algebra.IsAlgebraic.of_finite _ _
   let : PerfectField ℚ_[2] := PerfectField.ofCharZero
@@ -101,12 +106,12 @@ instance : ValuativeExtension ℚ_[2] DyadicSqrtNegOne :=
 instance : IsNonarchimedeanLocalField DyadicSqrtNegOne :=
   finiteExtension_isNonarchimedeanLocalField ℚ_[2] DyadicSqrtNegOne
 
-/-- Two is invertible in the quadratic dyadic field `ℚ_2(i)`. -/
+/-- Two is invertible in the quadratic dyadic field $`\mathbb{Q}_2(i)`. -/
 instance instInvertibleTwo : Invertible (2 : DyadicSqrtNegOne) :=
   invertibleOfNonzero (by norm_num)
 
-/-- **A nonzero dyadic Evens norm.** Along every embedding of `ℚ_2(i)` in a separable
-closure, the Evens norm of the class of `1 + 2i` is `(2) ∪ (5)`. -/
+/-- *A nonzero dyadic Evens norm.* Along every embedding of $`\mathbb{Q}_2(i)` in a separable
+closure, the Evens norm of the class of $`1 + 2i` is $`(2) \cup (5)`. -/
 theorem galoisEvens_oneAddTwoI (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) :
     galoisEvens ℚ_[2] DyadicSqrtNegOne σ
       (QuadraticAlgebra.finrank_eq_two (-1 : ℚ_[2]) 0) (kummerClass oneAddTwoI) =
@@ -130,7 +135,7 @@ theorem galoisEvens_oneAddTwoI (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableC
     norm_num
   simpa only [h2, h5] using h
 
-/-- Kahn's expression gives the same value: its extra cup `(2) ∪ (-1)` vanishes. -/
+/-- Kahn's expression gives the same value: its extra cup $`(2) \cup (-1)` vanishes. -/
 theorem galoisEvens_oneAddTwoI_eq_cup_add_cup
     (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) :
     galoisEvens ℚ_[2] DyadicSqrtNegOne σ
@@ -144,7 +149,7 @@ theorem galoisEvens_oneAddTwoI_eq_cup_add_cup
     (Units.mk0 (2 : ℚ_[2]) two_ne_zero) (-1)).mpr ⟨1, 1, by norm_num⟩
   rw [hz, add_zero, galoisEvens_oneAddTwoI]
 
-/-- The Evens norm of the Kummer class of `1 + 2i` is nonzero. -/
+/-- The Evens norm of the Kummer class of $`1 + 2i` is nonzero. -/
 theorem galoisEvens_oneAddTwoI_ne_zero
     (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) :
     galoisEvens ℚ_[2] DyadicSqrtNegOne σ
@@ -152,7 +157,7 @@ theorem galoisEvens_oneAddTwoI_ne_zero
   rw [galoisEvens_oneAddTwoI]
   exact cup_kummerClass_two_five_ne_zero_padicTwo
 
-/-- Adding the alternative correction `(-1) ∪ (-1)` makes the dyadic example zero,
+/-- Adding the alternative correction $`(-1) \cup (-1)` makes the dyadic example zero,
 whereas the genuine Evens norm is nonzero. -/
 theorem galoisEvens_oneAddTwoI_add_cup_neg_one_neg_one_eq_zero
     (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) :
@@ -163,7 +168,7 @@ theorem galoisEvens_oneAddTwoI_add_cup_neg_one_neg_one_eq_zero
   rw [galoisEvens_oneAddTwoI, ← cup_kummerClass_two_five_eq_neg_one_neg_one_padicTwo]
   exact (two_nsmul _).symm.trans (cohomF2.two_nsmul_eq_zero _ _ _)
 
-/-- The nonzero Evens norm in this example restricts to zero over `ℚ_2(i)`. Thus
+/-- The nonzero Evens norm in this example restricts to zero over $`\mathbb{Q}_2(i)`. Thus
 restriction alone cannot distinguish it from the alternative corrected value. -/
 theorem galoisRes_galoisEvens_oneAddTwoI_eq_zero
     (σ : DyadicSqrtNegOne →ₐ[ℚ_[2]] SeparableClosure ℚ_[2]) :

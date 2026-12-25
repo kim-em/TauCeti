@@ -10,46 +10,62 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.StrictLevel
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 import TauCeti.NumberTheory.ModularForms.Cusps.LevelRaise
 import TauCeti.NumberTheory.ModularForms.WithCenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugates of subgroups of `SL(2, ℤ)` by rational matrices, and the level after scaling
+# Conjugates of subgroups of $`\operatorname{SL}(2, \mathbb{Z})` by rational matrices, and the level
+after scaling
 
-For `Γ ≤ SL(2, ℤ)` and `g ∈ GL(2, ℝ)`, Mathlib's `CongruenceSubgroup.conjGL Γ g` is the subgroup
-`g⁻¹ Γ g ∩ SL(2, ℤ)` of the `x ∈ SL(2, ℤ)` with `g x g⁻¹ ∈ Γ`. This file records how it interacts
-with `-I` and with adjoining `±I`, that it has finite index whenever `Γ` does and `g` is rational,
-and then studies the case `g = A = diag(d, 1)` (`TauCeti.scaleGL d`), the *scaling* of `Γ`:
-`Γ_A = A⁻¹ Γ A ∩ SL(2, ℤ)`. If a weight-zero function `f` on `ℍ` is invariant under `Γ`, then
-`τ ↦ f (d τ) = f (A τ)` is invariant under `Γ_A`, so the scaling of subgroups accompanies the
-scaling `f ↦ f (d ·)` of functions.
+For $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` and $`g \in \operatorname{GL}(2, \mathbb{R})`,
+Mathlib's {forward_lean}`CongruenceSubgroup.conjGL Γ g` is the subgroup
+$`g^{-1} \Gamma g \cap \operatorname{SL}(2, \mathbb{Z})` of the
+$`x \in \operatorname{SL}(2, \mathbb{Z})` with $`g x g^{-1} \in \Gamma`. This file records how it
+interacts with $`-I` and with adjoining $`\pm I`, that it has finite index whenever $`\Gamma` does
+and $`g` is rational, and then studies the case $`g = A = \operatorname{diag}(d, 1)`
+({name}`TauCeti.scaleGL` of $`d`), the _scaling_ of $`\Gamma`:
+$`\Gamma_A = A^{-1} \Gamma A \cap \operatorname{SL}(2, \mathbb{Z})`. If a weight-zero function $`f`
+on $`\mathbb{H}` is invariant under $`\Gamma`, then $`\tau \mapsto f(d \tau) = f(A \tau)` is
+invariant under $`\Gamma_A`, so the scaling of subgroups accompanies the scaling
+$`f \mapsto f (d \cdot)` of functions.
 
-The main result bounds the level of `Γ_A`: if every `SL(2, ℤ)`-conjugate of `T ^ N` lies in `Γ`,
-then every conjugate of `T ^ (d N)` lies in `Γ_A`, so the strict level of `Γ_A` divides `d` times
-that of `Γ` (`Subgroup.strictLevel_conjGL_scaleGL_dvd`), and the same holds for the signed
-(geometric) level (`Subgroup.geometricLevel_conjGL_scaleGL_dvd`). Neither `d` prime nor `Γ` of
-finite index is needed.
+The main result bounds the level of $`\Gamma_A`: if every
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugate of $`T^N` lies in $`\Gamma`, then every conjugate of
+$`T^{d N}` lies in $`\Gamma_A`, so the strict level of $`\Gamma_A` divides $`d` times that of
+$`\Gamma` ({forward}`Subgroup.strictLevel_conjGL_scaleGL_dvd`), and the same holds for the signed
+(geometric) level ({forward}`Subgroup.geometricLevel_conjGL_scaleGL_dvd`). Neither $`d` prime nor
+$`\Gamma` of finite index is needed.
 
 ## Main results
 
-* `CongruenceSubgroup.neg_one_mem_conjGL_iff`: `-I ∈ conjGL Γ g ↔ -I ∈ Γ`.
-* `CongruenceSubgroup.conjGL_withCenter`: `conjGL` commutes with adjoining `±I`.
-* `CongruenceSubgroup.finiteIndex_conjGL_of_finiteIndex`: for `g` rational, `conjGL Γ g` has
-  finite index when `Γ` does; in particular `Γ_A` has finite index.
-* `CongruenceSubgroup.mem_conjGL_scaleGL_iff`, `CongruenceSubgroup.conjGL_scaleGL_le_Gamma0`:
-  the elements of `Γ_A` are the `(a, b; d c, e)` with `(a, d b; c, e) ∈ Γ`; hence `Γ_A ≤ Γ₀(d)`.
-* `Subgroup.strictLevel_conjGL_scaleGL_dvd`, `Subgroup.geometricLevel_conjGL_scaleGL_dvd`: the
-  strict and geometric levels of `Γ_A` divide `d` times those of `Γ`.
+* {forward}`CongruenceSubgroup.neg_one_mem_conjGL_iff`:
+  {forward_lean (ns := CongruenceSubgroup)}`-I ∈ conjGL Γ g ↔ -I ∈ Γ`.
+* {forward}`CongruenceSubgroup.conjGL_withCenter`: {forward_lean (ns := CongruenceSubgroup)}`conjGL`
+  commutes with adjoining $`\pm I`.
+* {forward}`CongruenceSubgroup.finiteIndex_conjGL_of_finiteIndex`: for $`g` rational,
+  {forward_lean (ns := CongruenceSubgroup)}`conjGL Γ g` has finite index when $`\Gamma` does; in
+  particular $`\Gamma_A` has finite index.
+* {forward}`CongruenceSubgroup.mem_conjGL_scaleGL_iff`,
+  {forward}`CongruenceSubgroup.conjGL_scaleGL_le_Gamma0`: the elements of $`\Gamma_A` are the
+  $`(a, b; d c, e)` with $`(a, d b; c, e) \in \Gamma`; hence $`\Gamma_A \le \Gamma_0(d)`.
+* {forward}`Subgroup.strictLevel_conjGL_scaleGL_dvd`,
+  {forward}`Subgroup.geometricLevel_conjGL_scaleGL_dvd`: the strict and geometric levels of
+  $`\Gamma_A` divide $`d` times those of $`\Gamma`.
 
 ## Implementation notes
 
-The level bound writes `A σ = δ β` with `δ ∈ SL(2, ℤ)` and `β` upper triangular with diagonal
-`(e, d / e)`, `e = gcd(c, d)` for `c` the lower-left entry of `σ`
-(`Matrix.SpecialLinearGroup.exists_scaled_cusp_reduction`), so that
-`A (σ T^(d N) σ⁻¹) A⁻¹ = δ T^(N e²) δ⁻¹`. This replaces the case distinction of Calegari, Dimitrov
-and Tang according to whether `d` divides the upper-left entry of `σ`.
+The level bound writes $`A \sigma = \delta \beta` with
+$`\delta \in \operatorname{SL}(2, \mathbb{Z})` and $`\beta` upper triangular with diagonal
+$`(e, d / e)`, $`e = \gcd(c, d)` for $`c` the lower-left entry of $`\sigma`
+({name}`Matrix.SpecialLinearGroup.exists_scaled_cusp_reduction`), so that
+$`A (\sigma T^{d N} \sigma^{-1}) A^{-1} = \delta T^{N e^2} \delta^{-1}`. This replaces the case
+distinction of Calegari, Dimitrov and Tang according to whether $`d` divides the upper-left entry of
+$`\sigma`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), 627–702, Notation 4.1.5 and Lemma 4.1.7.
 -/
 
@@ -62,16 +78,19 @@ namespace CongruenceSubgroup
 
 variable {Γ : Subgroup SL(2, ℤ)}
 
-/-- Conjugation fixes the central element `-I`, so it lies in `g⁻¹ Γ g ∩ SL(2, ℤ)` exactly when it
-lies in `Γ`. High priority, so that it fires before Mathlib's `mem_conjGL` unfolds the membership
-into an existential. -/
+/-- Conjugation fixes the central element $`-I`, so it lies in
+$`g^{-1} \Gamma g \cap \operatorname{SL}(2, \mathbb{Z})` exactly when it lies in {lean}`Γ`. High
+priority, so that it fires before Mathlib's {name}`mem_conjGL` unfolds the membership into an
+existential. -/
 @[simp high]
 theorem neg_one_mem_conjGL_iff {g : GL (Fin 2) ℝ} : -1 ∈ conjGL Γ g ↔ -1 ∈ Γ := by
   have hg : g * mapGL ℝ (-1 : SL(2, ℤ)) * g⁻¹ = mapGL ℝ (-1 : SL(2, ℤ)) := by
     rw [mapGL_neg_one, mul_neg, mul_one, neg_mul, mul_inv_cancel]
   simp only [mem_conjGL, coe_GL_eq_mapGL, hg, mapGL_injective.eq_iff, exists_eq_right]
 
-/-- Adjoining `±I` commutes with conjugation: `g⁻¹ (±Γ) g ∩ SL(2, ℤ) = ±(g⁻¹ Γ g ∩ SL(2, ℤ))`. -/
+/-- Adjoining $`\pm I` commutes with conjugation:
+$`g^{-1} (\pm\Gamma) g \cap \operatorname{SL}(2, \mathbb{Z}) = \pm(g^{-1} \Gamma g \cap \operatorname{SL}(2, \mathbb{Z}))`.
+-/
 theorem conjGL_withCenter (Γ : Subgroup SL(2, ℤ)) (g : GL (Fin 2) ℝ) :
     conjGL Γ.withCenter g = (conjGL Γ g).withCenter := by
   ext x
@@ -85,8 +104,9 @@ theorem conjGL_withCenter (Γ : Subgroup SL(2, ℤ)) (g : GL (Fin 2) ℝ) :
     · exact ⟨y, ⟨y, hy, Or.inl rfl⟩, hx'⟩
     · exact ⟨-y, ⟨y, hy, Or.inr rfl⟩, by rw [mapGL_neg, mapGL_neg, hx', mul_neg, neg_mul]⟩
 
-/-- If `Γ` has finite index in `SL(2, ℤ)`, then so does `g⁻¹ Γ g ∩ SL(2, ℤ)` for every rational
-`g`. This extends Mathlib's `CongruenceSubgroup.finiteIndex_conjGL`, the case `Γ = ⊤`. -/
+/-- If {lean}`Γ` has finite index in $`\operatorname{SL}(2, \mathbb{Z})`, then so does
+$`g^{-1} \Gamma g \cap \operatorname{SL}(2, \mathbb{Z})` for every rational {lean}`g`. This extends
+Mathlib's {name}`CongruenceSubgroup.finiteIndex_conjGL`, the case $`\Gamma = \top`. -/
 theorem finiteIndex_conjGL_of_finiteIndex (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     (g : GL (Fin 2) ℚ) : (conjGL Γ (g.map (Rat.castHom ℝ))).FiniteIndex := by
   have := Subgroup.IsArithmetic.conj (Γ.map (mapGL ℝ)) g⁻¹
@@ -94,16 +114,19 @@ theorem finiteIndex_conjGL_of_finiteIndex (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteI
   unfold conjGL
   exact Subgroup.IsArithmetic.finiteIndex_comap _
 
-/-- The scaling `diag(d, 1)⁻¹ Γ diag(d, 1) ∩ SL(2, ℤ)` of a finite-index subgroup has finite
-index. -/
+/-- The scaling
+$`\operatorname{diag}(d, 1)^{-1} \Gamma \operatorname{diag}(d, 1) \cap \operatorname{SL}(2, \mathbb{Z})`
+of a finite-index subgroup has finite index. -/
 instance finiteIndex_conjGL_scaleGL (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] (d : ℕ) [NeZero d] :
     (conjGL Γ (scaleGL d)).FiniteIndex := by
   rw [← map_natDiagGL_d_one_eq_scaleGL,
     show algebraMap ℚ ℝ = Rat.castHom ℝ from Subsingleton.elim _ _]
   exact finiteIndex_conjGL_of_finiteIndex Γ _
 
-/-- The elements of the scaling `diag(d, 1)⁻¹ Γ diag(d, 1) ∩ SL(2, ℤ)` are the matrices
-`(a, b; d c, e)` whose `diag(d, 1)`-conjugate `(a, d b; c, e)` lies in `Γ`. -/
+/-- The elements of the scaling
+$`\operatorname{diag}(d, 1)^{-1} \Gamma \operatorname{diag}(d, 1) \cap \operatorname{SL}(2, \mathbb{Z})`
+are the matrices $`(a, b; d c, e)` whose $`\operatorname{diag}(d, 1)`-conjugate $`(a, d b; c, e)`
+lies in {lean}`Γ`. -/
 theorem mem_conjGL_scaleGL_iff {d : ℕ} [NeZero d] {γ : SL(2, ℤ)} :
     γ ∈ conjGL Γ (scaleGL d) ↔ ∃ (c : ℤ) (hc : γ 1 0 = d * c), conjScale d γ c hc ∈ Γ := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc, h⟩ ↦ mem_conjGL.mpr ⟨_, h, (mapGL_conjScale γ c hc).symm⟩⟩
@@ -114,7 +137,9 @@ theorem mem_conjGL_scaleGL_iff {d : ℕ} [NeZero d] {γ : SL(2, ℤ)} :
   refine ⟨y 1 0, hc, ?_⟩
   rwa [mapGL_injective (R := ℤ) (S := ℝ) ((mapGL_conjScale γ _ hc).symm.trans h.symm)]
 
-/-- The scaling `diag(d, 1)⁻¹ Γ diag(d, 1) ∩ SL(2, ℤ)` lies in `Γ₀(d)`. -/
+/-- The scaling
+$`\operatorname{diag}(d, 1)^{-1} \Gamma \operatorname{diag}(d, 1) \cap \operatorname{SL}(2, \mathbb{Z})`
+lies in $`\Gamma_0(d)`. -/
 theorem conjGL_scaleGL_le_Gamma0 (Γ : Subgroup SL(2, ℤ)) (d : ℕ) [NeZero d] :
     conjGL Γ (scaleGL d) ≤ Gamma0 d := fun γ hγ ↦ by
   obtain ⟨c, hc, -⟩ := mem_conjGL_scaleGL_iff.mp hγ
@@ -132,9 +157,10 @@ namespace Subgroup
 
 open CongruenceSubgroup
 
-/-- **The strict level after scaling.** If every `SL(2, ℤ)`-conjugate of `T ^ N` lies in `Γ`,
-then every conjugate of `T ^ (d N)` lies in the scaling `diag(d, 1)⁻¹ Γ diag(d, 1) ∩ SL(2, ℤ)`:
-the strict level of the scaling divides `d` times the strict level of `Γ`. -/
+/-- *The strict level after scaling.* If every $`\operatorname{SL}(2, \mathbb{Z})`-conjugate of
+$`T^N` lies in {lean}`Γ`, then every conjugate of $`T^{d N}` lies in the scaling
+$`\operatorname{diag}(d, 1)^{-1} \Gamma \operatorname{diag}(d, 1) \cap \operatorname{SL}(2, \mathbb{Z})`:
+the strict level of the scaling divides {lean}`d` times the strict level of {lean}`Γ`. -/
 theorem strictLevel_conjGL_scaleGL_dvd (Γ : Subgroup SL(2, ℤ)) (d : ℕ) [NeZero d] :
     (conjGL Γ (scaleGL d)).strictLevel ∣ d * Γ.strictLevel := by
   refine strictLevel_dvd_iff.mpr fun σ ↦ mem_conjGL.mpr ?_
@@ -161,10 +187,11 @@ theorem strictLevel_conjGL_scaleGL_dvd (Γ : Subgroup SL(2, ℤ)) (d : ℕ) [NeZ
         (scaleGL d * mapGL ℝ σ)⁻¹ := by rw [hσ]; group
     _ = _ := by group
 
-/-- **The signed level after scaling** (Calegari–Dimitrov–Tang, Lemma 4.1.7). If every
-`SL(2, ℤ)`-conjugate of `T ^ N` lies in `±Γ`, then every conjugate of `T ^ (d N)` lies in `±Γ_A`
-for the scaling `Γ_A = diag(d, 1)⁻¹ Γ diag(d, 1) ∩ SL(2, ℤ)`: the geometric level of `Γ_A`
-divides `d` times that of `Γ`. -/
+/-- *The signed level after scaling* (Calegari–Dimitrov–Tang, Lemma 4.1.7). If every
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugate of $`T^N` lies in $`\pm\Gamma`, then every conjugate
+of $`T^{d N}` lies in $`\pm\Gamma_A` for the scaling
+$`\Gamma_A = \operatorname{diag}(d, 1)^{-1} \Gamma \operatorname{diag}(d, 1) \cap \operatorname{SL}(2, \mathbb{Z})`:
+the geometric level of $`\Gamma_A` divides {lean}`d` times that of {lean}`Γ`. -/
 theorem geometricLevel_conjGL_scaleGL_dvd (Γ : Subgroup SL(2, ℤ)) (d : ℕ) [NeZero d] :
     (conjGL Γ (scaleGL d)).geometricLevel ∣ d * Γ.geometricLevel := by
   rw [geometricLevel_eq_strictLevel_withCenter, geometricLevel_eq_strictLevel_withCenter,

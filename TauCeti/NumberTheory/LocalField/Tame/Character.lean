@@ -12,77 +12,89 @@ public import TauCeti.NumberTheory.LocalField.Uniformizer
 public import TauCeti.NumberTheory.LocalField.Units.Decomposition
 public import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 public import TauCeti.RingTheory.RootsOfUnity.TateModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tame character of the inertia group
 
-Let `K` be a nonarchimedean local field with residue characteristic `p` and residue field of order
-`q`, let `K^{alg}` be its algebraic closure, and let `I_K ≤ G_K = Gal(K^{alg}/K)` be the inertia
-subgroup, the automorphisms fixing the maximal unramified extension `K^{ur}`. For `m` prime to `p`,
-every `m`-th root of unity of `K^{alg}` lies in `K^{ur}`, since `m` divides `q ^ φ(m) − 1`; so
-inertia fixes it. Hence for `a ∈ Kˣ` and any `α ∈ K^{alg}` with `α ^ m = a`,
+Let $`K` be a nonarchimedean local field with residue characteristic $`p` and residue field of order
+$`q`, let $`K^{alg}` be its algebraic closure, and let
+$`I_K \le G_K = \operatorname{Gal}(K^{alg}/K)` be the inertia subgroup, the automorphisms fixing the
+maximal unramified extension $`K^{ur}`. For $`m` prime to $`p`, every $`m`-th root of unity of
+$`K^{alg}` lies in $`K^{ur}`, since $`m` divides $`q^{\varphi}(m) - 1`; so inertia fixes it. Hence
+for $`a \in K^x` and any $`\alpha \in K^{alg}` with $`\alpha^m = a`,
 
-`σ ↦ σ(α) / α`
+$`\sigma \mapsto \sigma(\alpha) / \alpha`
 
-is a homomorphism `I_K → μ_m(K^{alg})` that does not depend on the choice of the root `α`: two
-roots differ by an `m`-th root of unity, which `σ` fixes. These characters are compatible along
-the power maps `μ_m → μ_n`, `ζ ↦ ζ ^ (m / n)`, for `n ∣ m`, because `α ^ (m / n)` is an `n`-th
-root of `a`, and they are locally constant for the Krull topology. Together they form the
-continuous homomorphism
+is a homomorphism $`I_K \to \mu_m(K^{alg})` that does not depend on the choice of the root
+$`\alpha`: two roots differ by an $`m`-th root of unity, which $`\sigma` fixes. These characters are
+compatible along the power maps $`\mu_m \to \mu_n`, $`\zeta \mapsto \zeta^{m / n}`, for $`n \mid m`,
+because $`\alpha^{m / n}` is an $`n`-th root of $`a`, and they are locally constant for the Krull
+topology. Together they form the continuous homomorphism
 
-`tameKummerCharacter K a : I_K →ₜ* ℤ̂^{(p')}(1) = lim_{p ∤ m} μ_m(K^{alg})`
+{forward}`TauCeti.tameKummerCharacter` applied to $`K` and $`a`, from $`I_K` to
+$`\hat{\mathbb{Z}}^{(p')}(1) = \varprojlim_{p \nmid m} \mu_m(K^{alg})`
 
-into the prime-to-`p` Tate module `TauCeti.PrimeToPTateModule`. It is multiplicative in `a` and
-trivial on the units `𝒪[K]ˣ`: a unit is a `(q − 1)`-st root of unity times a principal unit, the
-former has roots of unity of order prime to `p` as its `m`-th roots, and the latter is an `m`-th
-power in `K`. So all uniformizers `π` give the same character, the **tame character**
+into the prime-to-$`p` Tate module {name}`TauCeti.PrimeToPTateModule`. It is multiplicative in $`a`
+and trivial on the units $`\mathcal{O}[K]^x`: a unit is a $`(q - 1)`-st root of unity times a
+principal unit, the former has roots of unity of order prime to $`p` as its $`m`-th roots, and the
+latter is an $`m`-th power in $`K`. So all uniformizers $`\pi` give the same character, the *tame
+character*
 
-`inertiaTameCharacter K : I_K →ₜ* ℤ̂^{(p')}(1)`, `σ ↦ (σ(π^{1/m})/π^{1/m})_m`,
+{forward}`TauCeti.inertiaTameCharacter` of $`K`, a continuous homomorphism
+$`I_K \to \hat{\mathbb{Z}}^{(p')}(1)`, $`\sigma \mapsto (\sigma(\pi^{1/m})/\pi^{1/m})_m`,
 
-independent of the uniformizer and of the chosen roots. It is surjective, because `X ^ m − π` stays
-irreducible over `K^{ur}`, so that `I_K = Gal(K^{alg}/K^{ur})` moves `π^{1/m}` to each of its
-conjugates `ζ π^{1/m}`, and `I_K` is compact. Its kernel is the wild inertia group `P_K`, the
-automorphisms fixing all the `π^{1/m}` over `K^{ur}`. So it identifies the tame inertia group
-`I_K/P_K` with `ℤ̂^{(p')}(1)`, as topological groups. It is equivariant for conjugation by
-`G_K`, which acts on `ℤ̂^{(p')}(1)` through its action on the roots of unity: this is the twist
-`(1)`.
+independent of the uniformizer and of the chosen roots. It is surjective, because $`X^m - \pi` stays
+irreducible over $`K^{ur}`, so that $`I_K = \operatorname{Gal}(K^{alg}/K^{ur})` moves $`\pi^{1/m}`
+to each of its conjugates $`\zeta \pi^{1/m}`, and $`I_K` is compact. Its kernel is the wild inertia
+group $`P_K`, the automorphisms fixing all the $`\pi^{1/m}` over $`K^{ur}`. So it identifies the
+tame inertia group $`I_K/P_K` with $`\hat{\mathbb{Z}}^{(p')}(1)`, as topological groups. It is
+equivariant for conjugation by $`G_K`, which acts on $`\hat{\mathbb{Z}}^{(p')}(1)` through its
+action on the roots of unity: this is the twist $`(1)`.
 
 ## Main definitions
 
-* `TauCeti.inertiaKummerCharacter K m hm a`: for `m` prime to `p` and `a ∈ Kˣ`, the character
-  `σ ↦ σ(α)/α` of `I_K` with values in `μ_m(K^{alg})`, for any `m`-th root `α` of `a`.
-* `TauCeti.tameKummerCharacter K a`: the compatible family of these characters, a continuous
-  homomorphism `I_K →ₜ* PrimeToPTateModule p K^{alg}`.
-* `TauCeti.inertiaTameCharacter K`: the tame Kummer character of a uniformizer.
-* `TauCeti.quotientWildInertiaSubgroupEquiv K`: the isomorphism of topological groups
-  `I_K/P_K ≃ₜ* ℤ̂^{(p')}(1)` induced by the tame character.
+* {name}`TauCeti.inertiaKummerCharacter` applied to $`K`, $`m`, $`hm` and $`a`: for $`m` prime to
+  $`p` and $`a \in K^x`, the character $`\sigma \mapsto \sigma(\alpha)/\alpha` of $`I_K` with values
+  in $`\mu_m(K^{alg})`, for any $`m`-th root $`\alpha` of $`a`.
+* {forward}`TauCeti.tameKummerCharacter` applied to $`K` and $`a`: the compatible family of these
+  characters, a continuous homomorphism from $`I_K` to {name}`TauCeti.PrimeToPTateModule` of $`p`
+  and $`K^{alg}`.
+* {forward}`TauCeti.inertiaTameCharacter` of $`K`: the tame Kummer character of a uniformizer.
+* {forward}`TauCeti.quotientWildInertiaSubgroupEquiv` of $`K`: the isomorphism of topological groups
+  $`I_K/P_K \simeq_{t*} \hat{\mathbb{Z}}^{(p')}(1)` induced by the tame character.
 
 ## Main results
 
-* `TauCeti.coe_inertiaKummerCharacter_apply`: the value at `σ` is `σ(α)/α` for **every** `m`-th
-  root `α` of `a`.
-* `TauCeti.inertiaKummerCharacter_eq_one_iff`: the character is trivial exactly when inertia fixes
-  the roots of `X ^ m − a`.
-* `TauCeti.inertiaKummerCharacter_mul`, `TauCeti.tameKummerCharacter_mul`: the characters are
-  multiplicative in `a`.
-* `TauCeti.inertiaKummerCharacter_pow_div`: the compatibility along the power maps.
-* `TauCeti.inertiaKummerCharacter_eq_one_of_mem_unitFiltration_zero`,
-  `TauCeti.tameKummerCharacter_eq_one_of_mem_unitFiltration_zero`: the characters of a unit are
-  trivial.
-* `TauCeti.inertiaTameCharacter_eq_tameKummerCharacter`,
-  `TauCeti.coe_proj_inertiaTameCharacter_apply`: the tame character is the tame Kummer character
-  of any uniformizer `π`, with level-`m` component `σ(α)/α` for any root `α` of `X ^ m − π`.
-* `TauCeti.inertiaKummerCharacter_surjective`, `TauCeti.proj_inertiaTameCharacter_surjective`,
-  `TauCeti.inertiaTameCharacter_surjective`: the Kummer character of a uniformizer and the tame
-  character are surjective at each level, and the tame character is surjective.
-* `TauCeti.inertiaTameCharacter_eq_one_iff`, `TauCeti.ker_inertiaTameCharacter`: the kernel of the
-  tame character is the wild inertia subgroup.
-* `TauCeti.inertiaTameCharacter_conj`: the tame character is `G_K`-equivariant.
+* {forward}`TauCeti.coe_inertiaKummerCharacter_apply`: the value at $`\sigma` is
+  $`\sigma(\alpha)/\alpha` for *every* $`m`-th root $`\alpha` of $`a`.
+* {forward}`TauCeti.inertiaKummerCharacter_eq_one_iff`: the character is trivial exactly when
+  inertia fixes the roots of $`X^m - a`.
+* {forward}`TauCeti.inertiaKummerCharacter_mul`, {forward}`TauCeti.tameKummerCharacter_mul`: the
+  characters are multiplicative in $`a`.
+* {forward}`TauCeti.inertiaKummerCharacter_pow_div`: the compatibility along the power maps.
+* {forward}`TauCeti.inertiaKummerCharacter_eq_one_of_mem_unitFiltration_zero`,
+  {forward}`TauCeti.tameKummerCharacter_eq_one_of_mem_unitFiltration_zero`: the characters of a unit
+  are trivial.
+* {forward}`TauCeti.inertiaTameCharacter_eq_tameKummerCharacter`,
+  {forward}`TauCeti.coe_proj_inertiaTameCharacter_apply`: the tame character is the tame Kummer
+  character of any uniformizer $`\pi`, with level-$`m` component $`\sigma(\alpha)/\alpha` for any
+  root $`\alpha` of $`X^m - \pi`.
+* {forward}`TauCeti.inertiaKummerCharacter_surjective`,
+  {forward}`TauCeti.proj_inertiaTameCharacter_surjective`,
+  {forward}`TauCeti.inertiaTameCharacter_surjective`: the Kummer character of a uniformizer and the
+  tame character are surjective at each level, and the tame character is surjective.
+* {forward}`TauCeti.inertiaTameCharacter_eq_one_iff`, {forward}`TauCeti.ker_inertiaTameCharacter`:
+  the kernel of the tame character is the wild inertia subgroup.
+* {forward}`TauCeti.inertiaTameCharacter_conj`: the tame character is $`G_K`-equivariant.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2, Proposition 7 and its corollaries.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (7.5.2).
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2, Proposition 7 and its
+  corollaries.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (7.5.2).
 -/
 
 public section
@@ -101,8 +113,9 @@ section Level
 
 variable {K}
 
-/-- On the inertia subgroup, `σ(α)/α` depends only on `α ^ m`, for `m` prime to `p`: two roots of
-the same element differ by an `m`-th root of unity, which inertia fixes. -/
+/-- On the inertia subgroup, $`\sigma(\alpha)/\alpha` depends only on $`\alpha^m`, for {lean}`m`
+prime to $`p`: two roots of the same element differ by an {lean}`m`-th root of unity, which inertia
+fixes. -/
 private theorem apply_div_eq_apply_div {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K]))
     {α β : AlgebraicClosure K} (hα : α ≠ 0) (hαβ : α ^ m = β ^ m) : σ α / α = σ β / β := by
@@ -117,14 +130,14 @@ private theorem apply_div_eq_apply_div {σ : Gal(AlgebraicClosure K/K)}
   rw [div_eq_div_iff hα hβ]
   linear_combination -hfix
 
-/-- For `m` prime to `p`, the `m`-th roots of an element of `Kˣ` are nonzero. -/
+/-- For {lean}`m` prime to $`p`, the {lean}`m`-th roots of an element of $`K^x` are nonzero. -/
 private theorem ne_zero_of_pow_eq_algebraMap {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K])) {a : Kˣ}
     {α : AlgebraicClosure K} (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) : α ≠ 0 :=
   ne_zero_pow (ne_zero_of_coprime_ringChar hm) (by simp [hα])
 
 variable (K) in
-/-- A chosen `m`-th root of `a` in the algebraic closure; the Kummer character does not depend on
-the choice. -/
+/-- A chosen {lean}`m`-th root of {lean}`a` in the algebraic closure; the Kummer character does not
+depend on the choice. -/
 private def root (m : ℕ) (hm : m.Coprime (ringChar 𝓀[K])) (a : Kˣ) : AlgebraicClosure K :=
   (IsAlgClosed.exists_pow_nat_eq (algebraMap K (AlgebraicClosure K) a)
     (Nat.pos_of_ne_zero (ne_zero_of_coprime_ringChar hm))).choose
@@ -135,12 +148,12 @@ private theorem root_pow {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K])) (a : Kˣ)
     (Nat.pos_of_ne_zero (ne_zero_of_coprime_ringChar hm))).choose_spec
 
 variable (K) in
-/-- The quotient `σ(α)/α` for the chosen root `α` of `X ^ m − a`. -/
+/-- The quotient $`\sigma(\alpha)/\alpha` for the chosen root $`\alpha` of $`X^m - a`. -/
 private def kummerRatio (m : ℕ) (hm : m.Coprime (ringChar 𝓀[K])) (a : Kˣ)
     (σ : Gal(AlgebraicClosure K/K)) : AlgebraicClosure K :=
   σ (root K m hm a) / root K m hm a
 
-/-- On inertia, `kummerRatio` may be computed with any root of `X ^ m − a`. -/
+/-- On inertia, {name}`kummerRatio` may be computed with any root of $`X^m - a`. -/
 private theorem kummerRatio_eq {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K])) {a : Kˣ}
     {σ : Gal(AlgebraicClosure K/K)} (hσ : σ ∈ inertiaSubgroup K) {α : AlgebraicClosure K}
     (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) :
@@ -167,10 +180,11 @@ private theorem kummerRatio_mul {m : ℕ} (hm : m.Coprime (ringChar 𝓀[K])) (a
   field_simp
 
 variable (K) in
-/-- **The Kummer character of `a` on inertia at level `m`.** For `m` prime to the residue
-characteristic `p` of `K` and `a ∈ Kˣ`, the character `σ ↦ σ(α)/α` of the inertia subgroup with
-values in the `m`-th roots of unity of `K^{alg}`, where `α` is any root of `X ^ m − a`
-(`TauCeti.coe_inertiaKummerCharacter_apply`). -/
+/-- *The Kummer character of {lean}`a` on inertia at level {lean}`m`.* For {lean}`m` prime to the
+residue characteristic $`p` of {lean}`K` and $`a \in K^x`, the character
+$`\sigma \mapsto \sigma(\alpha)/\alpha` of the inertia subgroup with values in the {lean}`m`-th
+roots of unity of $`K^{alg}`, where $`\alpha` is any root of $`X^m - a`
+({forward}`TauCeti.coe_inertiaKummerCharacter_apply`). -/
 def inertiaKummerCharacter (m : ℕ) (hm : m.Coprime (ringChar 𝓀[K])) (a : Kˣ) :
     inertiaSubgroup K →* rootsOfUnity m (AlgebraicClosure K) :=
   haveI : NeZero m := ⟨ne_zero_of_coprime_ringChar hm⟩
@@ -182,8 +196,8 @@ def inertiaKummerCharacter (m : ℕ) (hm : m.Coprime (ringChar 𝓀[K])) (a : K�
 
 variable {m : ℕ} {hm : m.Coprime (ringChar 𝓀[K])} {a : Kˣ}
 
-/-- **The Kummer character is `σ(α)/α` for every root `α` of `X ^ m − a`**: the value does not
-depend on the choice of the root. -/
+/-- *The Kummer character is $`\sigma(\alpha)/\alpha` for every root {lean}`α` of $`X^m - a`*: the
+value does not depend on the choice of the root. -/
 theorem coe_inertiaKummerCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {α : AlgebraicClosure K}
     (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) :
@@ -191,8 +205,8 @@ theorem coe_inertiaKummerCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
       σ α / α :=
   kummerRatio_eq hm hσ hα
 
-/-- An element of inertia moves every root `α` of `X ^ m − a` by the value of the Kummer
-character: `σ(α) = χ_a(σ) · α`. -/
+/-- An element of inertia moves every root {lean}`α` of $`X^m - a` by the value of the Kummer
+character: $`\sigma(\alpha) = \chi_a(\sigma) \cdot \alpha`. -/
 theorem apply_eq_inertiaKummerCharacter_mul {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {α : AlgebraicClosure K}
     (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) :
@@ -201,8 +215,8 @@ theorem apply_eq_inertiaKummerCharacter_mul {σ : Gal(AlgebraicClosure K/K)}
   rw [coe_inertiaKummerCharacter_apply hσ hα,
     div_mul_cancel₀ _ (ne_zero_of_pow_eq_algebraMap hm hα)]
 
-/-- The Kummer character is trivial at `σ` exactly when `σ` fixes a root of `X ^ m − a`, and then
-it fixes all of them. -/
+/-- The Kummer character is trivial at {lean}`σ` exactly when {lean}`σ` fixes a root of $`X^m - a`,
+and then it fixes all of them. -/
 theorem inertiaKummerCharacter_apply_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {α : AlgebraicClosure K}
     (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) :
@@ -211,7 +225,7 @@ theorem inertiaKummerCharacter_apply_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     OneMemClass.coe_one, Units.val_one,
     div_eq_one_iff_eq (ne_zero_of_pow_eq_algebraMap hm hα)]
 
-/-- The Kummer character is trivial exactly when inertia fixes a root of `X ^ m − a`, and then it
+/-- The Kummer character is trivial exactly when inertia fixes a root of $`X^m - a`, and then it
 fixes all of them. -/
 theorem inertiaKummerCharacter_eq_one_iff {α : AlgebraicClosure K}
     (hα : α ^ m = algebraMap K (AlgebraicClosure K) a) :
@@ -223,7 +237,8 @@ theorem inertiaKummerCharacter_eq_one_iff {α : AlgebraicClosure K}
   · ext ⟨σ, hσ⟩ : 1
     exact (inertiaKummerCharacter_apply_eq_one_iff (σ := σ) hσ hα).2 (h σ hσ)
 
-/-- The Kummer character is multiplicative in `a`: a product of roots is a root of the product. -/
+/-- The Kummer character is multiplicative in {lean}`a`: a product of roots is a root of the
+product. -/
 @[simp]
 theorem inertiaKummerCharacter_mul (a b : Kˣ) :
     inertiaKummerCharacter K m hm (a * b) =
@@ -271,9 +286,9 @@ theorem inertiaKummerCharacter_zpow (a : Kˣ) (n : ℤ) :
     inertiaKummerCharacter K m hm (a ^ n) = inertiaKummerCharacter K m hm a ^ n := by
   cases n <;> simp [zpow_natCast, zpow_negSucc]
 
-/-- **Compatibility along the power maps.** For `n ∣ m`, the level-`m` Kummer character raised to
-the power `m / n` is the level-`n` Kummer character, since `α ^ (m / n)` is an `n`-th root of `a`
-whenever `α` is an `m`-th root. -/
+/-- *Compatibility along the power maps.* For $`n \mid m`, the level-{lean}`m` Kummer character
+raised to the power $`m / n` is the level-{lean}`n` Kummer character, since $`\alpha^{m / n}` is an
+{lean}`n`-th root of {lean}`a` whenever $`\alpha` is an {lean}`m`-th root. -/
 theorem inertiaKummerCharacter_pow_div {n : ℕ} (hn : n.Coprime (ringChar 𝓀[K])) (hnm : n ∣ m)
     (σ : inertiaSubgroup K) :
     (inertiaKummerCharacter K m hm a σ : (AlgebraicClosure K)ˣ) ^ (m / n) =
@@ -290,8 +305,9 @@ theorem inertiaKummerCharacter_pow_div {n : ℕ} (hn : n.Coprime (ringChar 𝓀[
     coe_inertiaKummerCharacter_apply (σ := σ) hσ hα, div_pow, map_pow]
 
 variable (m hm a) in
-/-- The Kummer character is locally constant for the Krull topology: `σ ↦ σ(α)` only depends on
-the restriction of `σ` to the finite extension `K(α)`. -/
+/-- The Kummer character is locally constant for the Krull topology:
+$`\sigma \mapsto \sigma(\alpha)` only depends on the restriction of $`\sigma` to the finite
+extension $`K(\alpha)`. -/
 theorem isLocallyConstant_inertiaKummerCharacter :
     IsLocallyConstant (inertiaKummerCharacter K m hm a) := by
   let _ : TopologicalSpace (AlgebraicClosure K) := ⊥
@@ -309,11 +325,11 @@ theorem isLocallyConstant_inertiaKummerCharacter :
     rootsOfUnity.coe_injective
 
 variable (m hm) in
-/-- **The Kummer character of a unit is trivial.** For `u ∈ U(K,0) = 𝒪[K]ˣ` and `m` prime to `p`,
-inertia fixes the `m`-th roots of `u`, which are unramified by
-`TauCeti.mem_maximalUnramifiedExtension_of_pow_eq`: writing `u = ζ v` with `ζ` a `(q - 1)`-st root
-of unity and `v` a principal unit, the roots of `ζ` are roots of unity of order prime to `p`, and
-`v` is an `m`-th power in `K`. -/
+/-- *The Kummer character of a unit is trivial.* For $`u \in U(K,0) = \mathcal{O}[K]^x` and
+{lean}`m` prime to $`p`, inertia fixes the {lean}`m`-th roots of {lean}`u`, which are unramified by
+{name}`TauCeti.mem_maximalUnramifiedExtension_of_pow_eq`: writing $`u = \zeta v` with $`\zeta` a
+$`(q - 1)`-st root of unity and $`v` a principal unit, the roots of $`\zeta` are roots of unity of
+order prime to $`p`, and $`v` is an {lean}`m`-th power in {lean}`K`. -/
 theorem inertiaKummerCharacter_eq_one_of_mem_unitFiltration_zero {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) : inertiaKummerCharacter K m hm u = 1 :=
   (inertiaKummerCharacter_eq_one_iff (root_pow hm u)).2 fun _ hσ ↦
@@ -321,8 +337,8 @@ theorem inertiaKummerCharacter_eq_one_of_mem_unitFiltration_zero {u : Kˣ}
       ((CharP.prime_ringChar 𝓀[K]).coprime_iff_not_dvd.1 hm.symm) hu
       (root_pow hm u)
 
-/-- **Independence of the uniformizer.** Any two uniformizers of `K` have the same Kummer character
-on inertia, since their ratio is a unit. -/
+/-- *Independence of the uniformizer.* Any two uniformizers of {lean}`K` have the same Kummer
+character on inertia, since their ratio is a unit. -/
 theorem inertiaKummerCharacter_eq_of_isUniformizer {π π' : Kˣ} (hπ : IsUniformizer K π)
     (hπ' : IsUniformizer K π') :
     inertiaKummerCharacter K m hm π = inertiaKummerCharacter K m hm π' := by
@@ -335,11 +351,12 @@ end Level
 
 /-! ### The tame Kummer character with values in the Tate module -/
 
-/-- **The tame Kummer character** of `a ∈ Kˣ`: the continuous homomorphism from the inertia
-subgroup of `K` to the prime-to-`p` Tate module `ℤ̂^{(p')}(1) = lim_{p ∤ m} μ_m(K^{alg})`,
-`σ ↦ (σ(α_m)/α_m)_m` for any roots `α_m` of `X ^ m − a`. Its components are the characters
-`TauCeti.inertiaKummerCharacter K m hm a`. At a uniformizer `a = π` it is the tame character of
-`K`. -/
+/-- *The tame Kummer character* of $`a \in K^x`: the continuous homomorphism from the inertia
+subgroup of {lean}`K` to the prime-to-$`p` Tate module
+$`\hat{\mathbb{Z}}^{(p')}(1) = \lim_{p \nmid m} \mu_m(K^{alg})`,
+$`\sigma \mapsto (\sigma(\alpha_m)/\alpha_m)_m` for any roots $`\alpha_m` of $`X^m - a`. Its
+components are the characters {name}`TauCeti.inertiaKummerCharacter` applied to $`K`, $`m`, $`hm`
+and $`a`. At a uniformizer $`a = \pi` it is the tame character of {lean}`K`. -/
 def tameKummerCharacter (a : Kˣ) :
     inertiaSubgroup K →ₜ* PrimeToPTateModule (ringChar 𝓀[K]) (AlgebraicClosure K) where
   toMonoidHom := PrimeToPTateModule.lift (fun m ↦ inertiaKummerCharacter K m m.property.2 a)
@@ -350,8 +367,8 @@ def tameKummerCharacter (a : Kˣ) :
 
 variable {K}
 
-/-- The component of the tame Kummer character at level `m` is the Kummer character at level
-`m`. -/
+/-- The component of the tame Kummer character at level {lean}`m` is the Kummer character at level
+{lean}`m`. -/
 @[simp]
 theorem proj_tameKummerCharacter_apply (a : Kˣ)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime (ringChar 𝓀[K])}) (σ : inertiaSubgroup K) :
@@ -359,7 +376,7 @@ theorem proj_tameKummerCharacter_apply (a : Kˣ)
         a σ :=
   PrimeToPTateModule.proj_lift _ _ m σ
 
-/-- The tame Kummer character is multiplicative in `a`. -/
+/-- The tame Kummer character is multiplicative in {lean}`a`. -/
 @[simp]
 theorem tameKummerCharacter_mul (a b : Kˣ) :
     tameKummerCharacter K (a * b) = tameKummerCharacter K a * tameKummerCharacter K b := by
@@ -399,7 +416,7 @@ theorem tameKummerCharacter_eq_one_of_mem_unitFiltration_zero {u : Kˣ}
   ext σ m : 2
   simp [inertiaKummerCharacter_eq_one_of_mem_unitFiltration_zero _ _ hu]
 
-/-- Any two uniformizers of `K` have the same tame Kummer character. -/
+/-- Any two uniformizers of {lean}`K` have the same tame Kummer character. -/
 theorem tameKummerCharacter_eq_of_isUniformizer {π π' : Kˣ} (hπ : IsUniformizer K π)
     (hπ' : IsUniformizer K π') : tameKummerCharacter K π = tameKummerCharacter K π' := by
   ext σ m : 2
@@ -408,10 +425,11 @@ theorem tameKummerCharacter_eq_of_isUniformizer {π π' : Kˣ} (hπ : IsUniformi
 /-! ### The tame character -/
 
 variable (K) in
-/-- **The tame character** of `K`: the continuous homomorphism `I_K →ₜ* ℤ̂^{(p')}(1)`,
-`σ ↦ (σ(π^{1/m})/π^{1/m})_m`, for a uniformizer `π` of `K` and any `m`-th roots `π^{1/m}` of it.
-It depends neither on `π` (`TauCeti.inertiaTameCharacter_eq_tameKummerCharacter`) nor on the roots
-(`TauCeti.coe_proj_inertiaTameCharacter_apply`). -/
+/-- *The tame character* of {lean}`K`: the continuous homomorphism from $`I_K` to
+$`\hat{\mathbb{Z}}^{(p')}(1)`, $`\sigma \mapsto (\sigma(\pi^{1/m})/\pi^{1/m})_m`, for a uniformizer
+$`\pi` of {lean}`K` and any $`m`-th roots $`\pi^{1/m}` of it. It depends neither on $`\pi`
+({forward}`TauCeti.inertiaTameCharacter_eq_tameKummerCharacter`) nor on the roots
+({forward}`TauCeti.coe_proj_inertiaTameCharacter_apply`). -/
 def inertiaTameCharacter :
     inertiaSubgroup K →ₜ* PrimeToPTateModule (ringChar 𝓀[K]) (AlgebraicClosure K) :=
   tameKummerCharacter K (exists_isUniformizer K).choose
@@ -421,7 +439,7 @@ theorem inertiaTameCharacter_eq_tameKummerCharacter {π : Kˣ} (hπ : IsUniformi
     inertiaTameCharacter K = tameKummerCharacter K π :=
   tameKummerCharacter_eq_of_isUniformizer (exists_isUniformizer K).choose_spec hπ
 
-/-- The tame Kummer character of `a` is the normalized valuation of `a` times the tame
+/-- The tame Kummer character of {lean}`a` is the normalized valuation of {lean}`a` times the tame
 character, written multiplicatively. -/
 theorem tameKummerCharacter_eq_inertiaTameCharacter_zpow (a : Kˣ) :
     tameKummerCharacter K a = inertiaTameCharacter K ^ (normalizedValuation K a).toAdd := by
@@ -439,8 +457,8 @@ theorem tameKummerCharacter_eq_inertiaTameCharacter_zpow (a : Kˣ) :
       rw [hu, one_mul, tameKummerCharacter_zpow,
         ← inertiaTameCharacter_eq_tameKummerCharacter hπ]
 
-/-- At level `m`, inertia acts on the `m`-th roots of `a` by the valuation power of the
-level-`m` tame character. -/
+/-- At level {lean}`m`, inertia acts on the {lean}`m`-th roots of {lean}`a` by the valuation power
+of the level-{lean}`m` tame character. -/
 theorem inertiaKummerCharacter_apply_eq_proj_zpow {m : ℕ}
     (hm : m.Coprime (ringChar 𝓀[K])) (a : Kˣ) (σ : inertiaSubgroup K) :
     inertiaKummerCharacter K m hm a σ =
@@ -454,8 +472,9 @@ theorem inertiaKummerCharacter_apply_eq_proj_zpow {m : ℕ}
       rw [tameKummerCharacter_eq_inertiaTameCharacter_zpow,
         ContinuousMonoidHom.zpow_apply, map_zpow]
 
-/-- **The tame character at level `m`.** For a uniformizer `π` of `K`, `m` prime to `p`, and any
-root `α` of `X ^ m − π`, the level-`m` component of the tame character at `σ ∈ I_K` is `σ(α)/α`. -/
+/-- *The tame character at level {lean}`m`.* For a uniformizer {lean}`π` of {lean}`K`, {lean}`m`
+prime to $`p`, and any root {lean}`α` of $`X^m - \pi`, the level-{lean}`m` component of the tame
+character at $`\sigma \in I_K` is $`\sigma(\alpha)/\alpha`. -/
 theorem coe_proj_inertiaTameCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) {π : Kˣ} (hπ : IsUniformizer K π)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime (ringChar 𝓀[K])})
@@ -467,11 +486,11 @@ theorem coe_proj_inertiaTameCharacter_apply {σ : Gal(AlgebraicClosure K/K)}
 
 /-! ### Surjectivity -/
 
-/-- **The Kummer character of a uniformizer is surjective at each level.** For a uniformizer `π`
-and `m` prime to `p`, every `m`-th root of unity `ζ` is `σ(α)/α` for some `σ ∈ I_K`, where `α` is
-a root of `X ^ m − π`: as `X ^ m − π` is irreducible over `K^{ur}`
-(`TauCeti.X_pow_sub_C_irreducible_maximalUnramifiedExtension`), `Gal(K^{alg}/K^{ur}) = I_K`
-carries `α` to its conjugate `ζ α`. -/
+/-- *The Kummer character of a uniformizer is surjective at each level.* For a uniformizer {lean}`π`
+and {lean}`m` prime to $`p`, every {lean}`m`-th root of unity $`\zeta` is $`\sigma(\alpha)/\alpha`
+for some $`\sigma \in I_K`, where $`\alpha` is a root of $`X^m - \pi`: as $`X^m - \pi` is
+irreducible over $`K^{ur}` ({name}`TauCeti.X_pow_sub_C_irreducible_maximalUnramifiedExtension`),
+$`\operatorname{Gal}(K^{alg}/K^{ur}) = I_K` carries $`\alpha` to its conjugate $`\zeta \alpha`. -/
 theorem inertiaKummerCharacter_surjective {π : Kˣ} (hπ : IsUniformizer K π) (m : ℕ)
     (hm : m.Coprime (ringChar 𝓀[K])) :
     Function.Surjective (inertiaKummerCharacter K m hm π) := by
@@ -501,8 +520,9 @@ theorem inertiaKummerCharacter_surjective {π : Kˣ} (hπ : IsUniformizer K π) 
   rw [hτ, mul_div_cancel_right₀ _ (ne_zero_of_pow_eq_algebraMap hm hα)]
 
 variable (K) in
-/-- **The tame character is surjective at each level**: every `m`-th root of unity, for `m` prime
-to `p`, is the level-`m` component of the tame character of some element of inertia. -/
+/-- *The tame character is surjective at each level*: every {lean}`m`-th root of unity, for
+{lean}`m` prime to $`p`, is the level-{lean}`m` component of the tame character of some element of
+inertia. -/
 theorem proj_inertiaTameCharacter_surjective (m : {m : ℕ // m ≠ 0 ∧ m.Coprime (ringChar 𝓀[K])}) :
     Function.Surjective fun σ ↦ PrimeToPTateModule.proj m (inertiaTameCharacter K σ) := by
   obtain ⟨π, hπ⟩ := exists_isUniformizer K
@@ -511,8 +531,9 @@ theorem proj_inertiaTameCharacter_surjective (m : {m : ℕ // m ≠ 0 ∧ m.Copr
       m.property.2
 
 variable (K) in
-/-- **The tame character is surjective**: `I_K → ℤ̂^{(p')}(1)` is onto, since it is onto at each
-finite level (`TauCeti.proj_inertiaTameCharacter_surjective`) and `I_K` is compact. -/
+/-- *The tame character is surjective*: $`I_K \to \hat{\mathbb{Z}}^{(p')}(1)` is onto, since it is
+onto at each finite level ({name}`TauCeti.proj_inertiaTameCharacter_surjective`) and $`I_K` is
+compact. -/
 theorem inertiaTameCharacter_surjective : Function.Surjective (inertiaTameCharacter K) := by
   have : CompactSpace (inertiaSubgroup K) :=
     isCompact_iff_compactSpace.1 (isClosed_inertiaSubgroup K).isCompact
@@ -521,9 +542,9 @@ theorem inertiaTameCharacter_surjective : Function.Surjective (inertiaTameCharac
 
 /-! ### The kernel is wild inertia -/
 
-/-- **The kernel of the tame character is wild inertia**: `σ ∈ I_K` has trivial tame character
-exactly when it lies in `P_K`, that is, when it fixes every `m`-th root of a uniformizer for
-`p ∤ m` (`TauCeti.mem_wildInertiaSubgroup_iff_of_isUniformizer`). -/
+/-- *The kernel of the tame character is wild inertia*: $`\sigma \in I_K` has trivial tame character
+exactly when it lies in $`P_K`, that is, when it fixes every $`m`-th root of a uniformizer for
+$`p \nmid m` ({name}`TauCeti.mem_wildInertiaSubgroup_iff_of_isUniformizer`). -/
 @[simp]
 theorem inertiaTameCharacter_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) :
@@ -548,7 +569,7 @@ theorem inertiaTameCharacter_eq_one_iff {σ : Gal(AlgebraicClosure K/K)}
     simp
 
 variable (K) in
-/-- The kernel of the tame character is the wild inertia subgroup `P_K`, viewed inside `I_K`. -/
+/-- The kernel of the tame character is the wild inertia subgroup $`P_K`, viewed inside $`I_K`. -/
 theorem ker_inertiaTameCharacter :
     (inertiaTameCharacter K).toMonoidHom.ker =
       (wildInertiaSubgroup K).subgroupOf (inertiaSubgroup K) := by
@@ -563,9 +584,9 @@ theorem ker_inertiaTameCharacter :
 /-! ### Tame inertia -/
 
 variable (K) in
-/-- **Tame inertia is the prime-to-`p` Tate module**: the tame character induces an isomorphism
-of topological groups `I_K / P_K ≃ₜ* ℤ̂^{(p')}(1)` from the tame inertia group, the quotient of
-the inertia subgroup by the wild inertia subgroup. -/
+/-- *Tame inertia is the prime-to-$`p` Tate module*: the tame character induces an isomorphism of
+topological groups $`I_K / P_K \simeq_{t*} \hat{\mathbb{Z}}^{(p')}(1)` from the tame inertia group,
+the quotient of the inertia subgroup by the wild inertia subgroup. -/
 def quotientWildInertiaSubgroupEquiv :
     inertiaSubgroup K ⧸ (wildInertiaSubgroup K).subgroupOf (inertiaSubgroup K) ≃ₜ*
       PrimeToPTateModule (ringChar 𝓀[K]) (AlgebraicClosure K) :=
@@ -579,14 +600,16 @@ def quotientWildInertiaSubgroupEquiv :
     (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 (inertiaTameCharacter K).continuous
   ContinuousMulEquiv.mk e he (he.continuous_symm_of_equiv_compact_to_t2 (f := e.toEquiv))
 
-/-- The isomorphism `I_K / P_K ≃ₜ* ℤ̂^{(p')}(1)` sends the class of `σ` to its tame character. -/
+/-- The isomorphism $`I_K / P_K \simeq_{t*} \hat{\mathbb{Z}}^{(p')}(1)` sends the class of {lean}`σ`
+to its tame character.
+-/
 @[simp]
 theorem quotientWildInertiaSubgroupEquiv_mk (σ : inertiaSubgroup K) :
     quotientWildInertiaSubgroupEquiv K σ = inertiaTameCharacter K σ :=
   (rfl)
 
-/-- The inverse isomorphism `ℤ̂^{(p')}(1) ≃ₜ* I_K / P_K` sends the tame character of `σ` to the
-class of `σ`. -/
+/-- The inverse isomorphism $`\hat{\mathbb{Z}}^{(p')}(1) \simeq_{t*} I_K / P_K` sends the tame
+character of {lean}`σ` to the class of {lean}`σ`. -/
 @[simp]
 theorem quotientWildInertiaSubgroupEquiv_symm_inertiaTameCharacter (σ : inertiaSubgroup K) :
     (quotientWildInertiaSubgroupEquiv K).symm (inertiaTameCharacter K σ) = σ := by
@@ -594,9 +617,10 @@ theorem quotientWildInertiaSubgroupEquiv_symm_inertiaTameCharacter (σ : inertia
 
 /-! ### Equivariance -/
 
-/-- **The tame character is `G_K`-equivariant**: conjugating an element of inertia by `g ∈ G_K`
-applies `g` to its tame character, for the action of `G_K` on `ℤ̂^{(p')}(1)` through the roots of
-unity of `K^{alg}`. This is the twist `(1)` in `I_K / P_K ≅ ℤ̂^{(p')}(1)`. -/
+/-- *The tame character is $`G_K`-equivariant*: conjugating an element of inertia by $`g \in G_K`
+applies {lean}`g` to its tame character, for the action of $`G_K` on $`\hat{\mathbb{Z}}^{(p')}(1)`
+through the roots of unity of $`K^{alg}`. This is the twist $`(1)` in
+$`I_K / P_K \cong \hat{\mathbb{Z}}^{(p')}(1)`. -/
 theorem inertiaTameCharacter_conj (g : Gal(AlgebraicClosure K/K)) {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) :
     inertiaTameCharacter K ⟨g * σ * g⁻¹, (inertiaSubgroup_normal K).conj_mem σ hσ g⟩ =

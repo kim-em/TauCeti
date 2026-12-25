@@ -9,43 +9,48 @@ public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
 import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified Kummer classes over a local field
 
-Let `K` be a nonarchimedean local field, `I_K` its inertia subgroup, and `n` a natural number
-prime to the residue characteristic. A class in `H¹(G_K, μₙ)` is **unramified** when its
-restriction to `I_K` vanishes (`TauCeti.unramifiedH1`). Under `Kˣ ⧸ (Kˣ)ⁿ ≃ H¹(G_K, μₙ)` these are
-exactly the classes of units:
+Let $`K` be a nonarchimedean local field, $`I_K` its inertia subgroup, and $`n` a natural number
+prime to the residue characteristic. A class in $`H^1(G_K, \mu_n)` is *unramified* when its
+restriction to $`I_K` vanishes ({name}`TauCeti.unramifiedH1`). Under
+$`K^x / (K^x)^n \simeq H^1(G_K, \mu_n)` these are exactly the classes of units:
 
-  the Kummer class of `a ∈ Kˣ` is unramified `↔` `n ∣ v_K(a)`.
+  the Kummer class of $`a \in K^x` is unramified $`\leftrightarrow` $`n \mid v_K(a)`.
 
 This is the local input to the finiteness of Selmer groups: a global Kummer class unramified at a
-finite place prime to `n` comes from an element whose valuation there is divisible by `n`, and the
-classes unramified outside a finite set of places are then controlled by the `S`-units and the
-`S`-class group.
+finite place prime to $`n` comes from an element whose valuation there is divisible by $`n`, and the
+classes unramified outside a finite set of places are then controlled by the $`S`-units and the
+$`S`-class group.
 
-The proof compares the Kummer cocycle `g ↦ g α / α` of an `n`th root `α` of `a` with the inertia
-subgroup, transported from `Gal(K^{alg}/K)` to `AbsoluteGaloisGroup K` along
-`TauCeti.absoluteGaloisGroupRestrictEquiv`. Inertia fixes the `n`th roots of unity, since `n` is
-prime to the residue characteristic, so on inertia a coboundary vanishes and the class restricts to
-zero exactly when inertia fixes `α`.
+The proof compares the Kummer cocycle $`g \mapsto g \alpha / \alpha` of an $`n`th root $`\alpha` of
+$`a` with the inertia subgroup, transported from $`\operatorname{Gal}(K^{alg}/K)` to
+$`\operatorname{AbsoluteGaloisGroup}(K)` along {name}`TauCeti.absoluteGaloisGroupRestrictEquiv`.
+Inertia fixes the $`n`th roots of unity, since $`n` is prime to the residue characteristic, so on
+inertia a coboundary vanishes and the class restricts to zero exactly when inertia fixes $`\alpha`.
 
-* If `n ∣ v_K(a)`, then `a` is a unit times an `n`th power, so its Kummer class is that of a unit
-  `u`, and the `n`th roots of `u` lie in the maximal unramified extension, which inertia fixes.
-* If inertia fixes `α`, then `K(α)` is unramified over `K`, so the normalized valuation of
-  `K(α)` restricts to that of `K`, and `v_K(a) = v_{K(α)}(αⁿ) = n · v_{K(α)}(α)`.
+* If $`n \mid v_K(a)`, then $`a` is a unit times an $`n`th power, so its Kummer class is that of a
+  unit $`u`, and the $`n`th roots of $`u` lie in the maximal unramified extension, which inertia
+  fixes.
+* If inertia fixes $`\alpha`, then $`K(\alpha)` is unramified over $`K`, so the normalized valuation
+  of $`K(\alpha)` restricts to that of $`K`, and
+  $`v_K(a) = v_{K(\alpha)}(\alpha^n) = n \cdot v_{K(\alpha)}(\alpha)`.
 
 ## Main results
 
-* `TauCeti.kummerMap_mem_unramifiedH1_iff`: the Kummer class of `a` is unramified exactly when `n`
-  divides the normalized valuation of `a`.
-* `TauCeti.mem_unramifiedH1_iff_exists_kummerMap`: the unramified classes of `H¹(G_K, μₙ)` are
-  exactly the Kummer classes of units of the valuation ring.
+* {forward}`TauCeti.kummerMap_mem_unramifiedH1_iff`: the Kummer class of $`a` is unramified exactly
+  when $`n` divides the normalized valuation of $`a`.
+* {forward}`TauCeti.mem_unramifiedH1_iff_exists_kummerMap`: the unramified classes of
+  $`H^1(G_K, \mu_n)` are exactly the Kummer classes of units of the valuation ring.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1, proof of
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1, proof of
   Proposition VIII.1.6, and X.4.
 -/
 
@@ -60,8 +65,8 @@ open ContCohomology _root_.ValuativeRel
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   {n : ℕ}
 
-/-- Inertia in `AbsoluteGaloisGroup K` acts trivially on `μₙ` when `n` is prime to the residue
-characteristic. -/
+/-- Inertia in {lean}`AbsoluteGaloisGroup K` acts trivially on $`\mu_n` when {lean}`n` is prime to
+the residue characteristic. -/
 private theorem smul_kummerCoeff_eq_self_of_mem_separableClosureInertiaSubgroup
     (hp : ¬ ringChar 𝓀[K] ∣ n) {τ : AbsoluteGaloisGroup K}
     (hτ : τ ∈ separableClosureInertiaSubgroup K) (x : KummerCoeff K n) : τ • x = x := by
@@ -81,8 +86,8 @@ private theorem smul_kummerCoeff_eq_self_of_mem_separableClosureInertiaSubgroup
     MonoidHom.coe_ofClass]
   exact Subtype.ext ((coe_absoluteGaloisGroupRestrictEquiv_apply K σ _).trans h)
 
-/-- **The Kummer class of an `n`th root is unramified exactly when inertia fixes the root**, for
-`n` prime to the residue characteristic. -/
+/-- *The Kummer class of an {lean}`n`th root is unramified exactly when inertia fixes the root*, for
+{lean}`n` prime to the residue characteristic. -/
 private theorem kummerCocycleClass_mem_unramifiedH1_iff (hp : ¬ ringChar 𝓀[K] ∣ n)
     {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
@@ -111,8 +116,8 @@ private theorem kummerCocycleClass_mem_unramifiedH1_iff (hp : ¬ ringChar 𝓀[K
   exact ((hfix σ).2
     (h σ (absoluteGaloisGroupRestrictEquiv_mem_separableClosureInertiaSubgroup_iff.mp hτ))).symm
 
-/-- If `n` divides the normalized valuation of `a`, then `a` has the Kummer class of a unit of the
-valuation ring: `a = u · (ϖ ^ k) ^ n` for a uniformizer `ϖ`. -/
+/-- If {lean}`n` divides the normalized valuation of {lean}`a`, then {lean}`a` has the Kummer class
+of a unit of the valuation ring: $`a = u \cdot (\varpi^k)^n` for a uniformizer $`\varpi`. -/
 private theorem exists_kummerMap_eq_of_dvd (hn : IsUnit (n : K)) {a : Kˣ}
     (ha : (n : ℤ) ∣ (normalizedValuation K a).toAdd) :
     ∃ u ∈ unitFiltration K 0, kummerMap K n hn u = kummerMap K n hn a := by
@@ -124,9 +129,9 @@ private theorem exists_kummerMap_eq_of_dvd (hn : IsUnit (n : K)) {a : Kˣ}
   rw [map_mul, hpow, mul_one]
 
 variable (K) in
-/-- **Unramified Kummer classes.** Let `n` be prime to the residue characteristic of the
-nonarchimedean local field `K`. The Kummer class of `a ∈ Kˣ` in `H¹(G_K, μₙ)` is unramified
-exactly when `n` divides the normalized valuation of `a`. -/
+/-- *Unramified Kummer classes.* Let {lean}`n` be prime to the residue characteristic of the
+nonarchimedean local field {lean}`K`. The Kummer class of $`a \in K^x` in $`H^1(G_K, \mu_n)` is
+unramified exactly when {lean}`n` divides the normalized valuation of {lean}`a`. -/
 theorem kummerMap_mem_unramifiedH1_iff (hn : IsUnit (n : K)) (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a : Kˣ) :
     (kummerMap K n hn a).toAdd ∈ unramifiedH1 K (KummerCoeff K n) ↔
@@ -179,9 +184,10 @@ theorem kummerMap_mem_unramifiedH1_iff (hn : IsUnit (n : K)) (hp : ¬ ringChar �
       mem_inertiaSubgroup_iff.1 hσ _ (mem_maximalUnramifiedExtension_of_pow_eq hp hu hx)
 
 variable (K) in
-/-- **The unramified classes of `H¹(G_K, μₙ)` are the Kummer classes of units.** For `n` prime to
-the residue characteristic of `K`, a class lies in `unramifiedH1 K (KummerCoeff K n)` exactly when
-it is the Kummer class of a unit of the valuation ring. -/
+/-- *The unramified classes of $`H^1(G_K, \mu_n)` are the Kummer classes of units.* For {lean}`n`
+prime to the residue characteristic of {lean}`K`, a class lies in
+{lean}`unramifiedH1 K (KummerCoeff K n)` exactly when it is the Kummer class of a unit of the
+valuation ring. -/
 theorem mem_unramifiedH1_iff_exists_kummerMap (hn : IsUnit (n : K))
     (hp : ¬ ringChar 𝓀[K] ∣ n) (c : H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :
     c ∈ unramifiedH1 K (KummerCoeff K n) ↔

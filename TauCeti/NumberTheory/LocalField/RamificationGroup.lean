@@ -13,82 +13,90 @@ public import TauCeti.NumberTheory.RamificationInertia.Galois
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 import TauCeti.GroupTheory.Index.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower ramification groups of a local field extension
 
-For a finite Galois extension `L/K` of nonarchimedean local fields, the canonical lower
+For a finite Galois extension $`L/K` of nonarchimedean local fields, the canonical lower
 ramification group consists of automorphisms acting trivially on the integer ring modulo
-the `(i + 1)`-st power of its maximal ideal. The integer index is total: at `i ≤ -1` the
+the $`(i + 1)`-st power of its maximal ideal. The integer index is total: at $`i \le -1` the
 group is the full Galois group.
 
-This is the local field specialization of `TauCeti.IsLocalRing.ramificationGroup`. Besides the
-integer-indexed filtration, the file provides the real indexing `G_u = G_{⌈u⌉}` on which the
-Herbrand function is built, the largest jump of the filtration, and its compatibility with the
-subgroup `Gal(L/K') ≤ Gal(L/K)` of a tower `L/K'/K`.
+This is the local field specialization of {name}`TauCeti.IsLocalRing.ramificationGroup`. Besides the
+integer-indexed filtration, the file provides the real indexing $`G_u = G_{\lceil u\rceil}` on which
+the Herbrand function is built, the largest jump of the filtration, and its compatibility with the
+subgroup $`\operatorname{Gal}(L/K') \le \operatorname{Gal}(L/K)` of a tower $`L/K'/K`.
 
 ## Main definitions
 
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroup K L i`: the `i`-th lower-numbering
-  ramification group of `L/K`.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroupReal K L u`: the same filtration indexed
-  by `u : ℝ` through the ceiling.
-* `TauCeti.LocalFieldsRamification.LowerJump K L u`: a strict break of the lower filtration.
-* `TauCeti.LocalFieldsRamification.largestLowerJump K L`: for a nontrivial Galois group, the
-  largest index `t` with `G_t ≠ 1`; it is `-1` by convention when the Galois group is trivial.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup` applied to $`K`, $`L` and $`i`
+  (written K L i): the $`i`-th lower-numbering ramification group of $`L/K`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroupReal` applied to $`K`, $`L` and
+  $`u` (written K L u): the same filtration indexed by $`u : \mathbb{R}` through the ceiling.
+* {forward}`TauCeti.LocalFieldsRamification.LowerJump` applied to $`K`, $`L` and $`u` (written K L
+  u): a strict break of the lower filtration.
+* {forward}`TauCeti.LocalFieldsRamification.largestLowerJump` applied to $`K` and $`L` (written K
+  L): for a nontrivial Galois group, the largest index $`t` with $`G_t \ne 1`; it is $`-1` by
+  convention when the Galois group is trivial.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff`: the defining congruence
-  `σ • x ≡ x mod 𝔪 ^ (i + 1)` on `𝒪[L]`, and
-  `TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff_le_lowerIndex`: its reading
-  `i + 1 ≤ i(σ)` on Serre's lower index `TauCeti.IsLocalRing.lowerIndex`.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroup_eq_top_of_le_neg_one`,
-  `TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero` and
-  `TauCeti.LocalFieldsRamification.lowerRamificationGroup_antitone`: the filtration is `⊤` below
-  `0`, starts with the inertia group of the maximal ideal, and decreases.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroup_natCast`: at a nonnegative index it is
-  `Ideal.ramificationGroup` of the maximal ideal of `𝒪[L]`.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero_eq_map_inertiaSubgroup`: `G_0` is
-  Mathlib's `ValuationSubring.inertiaSubgroup` of the valuation subring of `L`.
-* `TauCeti.LocalFieldsRamification.natCard_lowerRamificationGroup_zero` and
-  `TauCeti.LocalFieldsRamification.index_lowerRamificationGroup_zero`: `#G_0 = e(L/K)` and
-  `[Gal(L/K) : G_0] = f(L/K)`.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero_eq_top_iff`: `G_0` is the whole
-  Galois group exactly when `L/K` is totally ramified.
-* `TauCeti.LocalFieldsRamification.instNormalLowerRamificationGroup`: each `G_i` is normal.
-* `TauCeti.LocalFieldsRamification.exists_forall_lowerRamificationGroup_eq_bot`,
-  `TauCeti.LocalFieldsRamification.lowerRamificationGroup_eq_bot_iff`, and
-  `TauCeti.LocalFieldsRamification.lowerRamificationGroup_toNat_largestLowerJump_add_one`:
-  `G_i = 1` for large `i`, precisely for `i` past the largest jump when the Galois group is
-  nontrivial; `TauCeti.LocalFieldsRamification.exists_forall_lowerRamificationGroup_natCast_eq_bot`
-  is the first statement at natural indices.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_of_sub_one_lt_of_le`: the real
-  indexing is constant on each interval `(i - 1, i]`.
-* `TauCeti.LocalFieldsRamification.mem_lowerRamificationGroupReal_iff_of_lowerIndex_eq`: when
-  `i(σ) = n` is finite, `σ ∈ G_u ↔ u ≤ n - 1`.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_bot_iff`: for a nontrivial
-  Galois group, `G_u = 1` exactly for real `u` past the largest jump.
-* `TauCeti.LocalFieldsRamification.lowerJump_eq_intCast`: every lower break has an integer index.
-* `TauCeti.LocalFieldsRamification.lowerJump_intCast_iff`: an integer is a lower break exactly
-  when the adjacent lower groups differ.
-* `TauCeti.LocalFieldsRamification.map_restrictScalarsHom_lowerRamificationGroup`: for a tower
-  `L/K'/K`, the filtration of `H = Gal(L/K')` is `H ∩ G_i`.
-* `TauCeti.LocalFieldsRamification.comap_algAutCongr_lowerRamificationGroup_of_vle_iff`,
-  `TauCeti.LocalFieldsRamification.map_algAutCongr_lowerRamificationGroup`, and
-  `TauCeti.LocalFieldsRamification.map_autCongr_lowerRamificationGroup`: transport of the lower
-  filtration along valuation-preserving or base-continuous ring equivalences and `K`-algebra
+* {forward}`TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff`: the defining congruence
+  $`\sigma \cdot x \equiv x \bmod \mathfrak{m}^{i + 1}` on $`\mathcal{O}[L]`, and
+  {forward}`TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff_le_lowerIndex`: its
+  reading $`i + 1 \le i(\sigma)` on Serre's lower index {name}`TauCeti.IsLocalRing.lowerIndex`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_eq_top_of_le_neg_one`,
+  {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero` and
+  {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_antitone`: the filtration is
+  $`\top` below $`0`, starts with the inertia group of the maximal ideal, and decreases.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_natCast`: at a nonnegative index
+  it is {name}`Ideal.ramificationGroup` of the maximal ideal of $`\mathcal{O}[L]`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero_eq_map_inertiaSubgroup`:
+  $`G_0` is Mathlib's {name}`ValuationSubring.inertiaSubgroup` of the valuation subring of $`L`.
+* {forward}`TauCeti.LocalFieldsRamification.natCard_lowerRamificationGroup_zero` and
+  {forward}`TauCeti.LocalFieldsRamification.index_lowerRamificationGroup_zero`: $`\#G_0 = e(L/K)`
+  and $`[\operatorname{Gal}(L/K) : G_0] = f(L/K)`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero_eq_top_iff`: $`G_0` is the
+  whole Galois group exactly when $`L/K` is totally ramified.
+* {forward}`TauCeti.LocalFieldsRamification.instNormalLowerRamificationGroup`: each $`G_i` is
+  normal.
+* {forward}`TauCeti.LocalFieldsRamification.exists_forall_lowerRamificationGroup_eq_bot`,
+  {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_eq_bot_iff`, and
+  {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroup_toNat_largestLowerJump_add_one`:
+  $`G_i = 1` for large $`i`, precisely for $`i` past the largest jump when the Galois group is
+  nontrivial;
+  {forward}`TauCeti.LocalFieldsRamification.exists_forall_lowerRamificationGroup_natCast_eq_bot` is
+  the first statement at natural indices.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_of_sub_one_lt_of_le`: the
+  real indexing is constant on each interval $`(i - 1, i]`.
+* {forward}`TauCeti.LocalFieldsRamification.mem_lowerRamificationGroupReal_iff_of_lowerIndex_eq`:
+  when $`i(\sigma) = n` is finite, $`\sigma \in G_u \leftrightarrow u \le n - 1`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_bot_iff`: for a nontrivial
+  Galois group, $`G_u = 1` exactly for real $`u` past the largest jump.
+* {forward}`TauCeti.LocalFieldsRamification.lowerJump_eq_intCast`: every lower break has an integer
+  index.
+* {forward}`TauCeti.LocalFieldsRamification.lowerJump_intCast_iff`: an integer is a lower break
+  exactly when the adjacent lower groups differ.
+* {forward}`TauCeti.LocalFieldsRamification.map_restrictScalarsHom_lowerRamificationGroup`: for a
+  tower $`L/K'/K`, the filtration of $`H = \operatorname{Gal}(L/K')` is $`H \cap G_i`.
+* {forward}`TauCeti.LocalFieldsRamification.comap_algAutCongr_lowerRamificationGroup_of_vle_iff`,
+  {forward}`TauCeti.LocalFieldsRamification.map_algAutCongr_lowerRamificationGroup`, and
+  {forward}`TauCeti.LocalFieldsRamification.map_autCongr_lowerRamificationGroup`: transport of the
+  lower filtration along valuation-preserving or base-continuous ring equivalences and $`K`-algebra
   equivalences.
-* `TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_ramificationGroupReal` and
-  `TauCeti.LocalFieldsRamification.lowerJump_iff_isLocalRingLowerJump`: agreement with the
-  `TauCeti.IsLocalRing` lower filtration and lower breaks on `𝒪[L]`.
-* `TauCeti.LocalFieldsRamification.ramificationGroup_integerRing_eq_integralClosure`:
-  agreement of the lower filtration on `𝒪[L]` with that on `integralClosure 𝒪[K₀] L` for
-  `K₀ ⊆ K ⊆ L`.
+* {forward}`TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_ramificationGroupReal` and
+  {forward}`TauCeti.LocalFieldsRamification.lowerJump_iff_isLocalRingLowerJump`: agreement with the
+  local-ring lower filtration and lower breaks on $`\mathcal{O}[L]`.
+* {forward}`TauCeti.LocalFieldsRamification.ramificationGroup_integerRing_eq_integralClosure`:
+  agreement of the lower filtration on $`\mathcal{O}[L]` with that on
+  $`\operatorname{integralClosure}(\mathcal{O}[K_0], L)` for $`K_0 \subseteq K \subseteq L`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1.
 -/
 
 public section
@@ -98,12 +106,12 @@ open ValuativeRel
 
 namespace TauCeti.LocalFieldsRamification
 
-/-- The interval `[-1, ∞)`, the domain of the Herbrand function and of its inverse. The lower
-ramification groups are indexed by real numbers `u ≥ -1`, and `G_u` is the whole automorphism
-group for `u ≤ -1`. -/
+/-- The interval $`[-1, \infty)`, the domain of the Herbrand function and of its inverse. The lower
+ramification groups are indexed by real numbers $`u \ge -1`, and $`G_u` is the whole automorphism
+group for $`u \le -1`. -/
 abbrev RamificationIndexDomain : Set ℝ := Set.Ici (-1 : ℝ)
 
-/-- A natural number lies in the domain `[-1, ∞)` of the Herbrand function. -/
+/-- A natural number lies in the domain $`[-1, \infty)` of the Herbrand function. -/
 theorem _root_.Nat.cast_mem_ramificationIndexDomain (n : ℕ) :
     (n : ℝ) ∈ RamificationIndexDomain :=
   le_trans (by norm_num : (-1 : ℝ) ≤ 0) (Nat.cast_nonneg n)
@@ -134,18 +142,20 @@ theorem mem_lowerRamificationGroup_iff {i : ℤ} {σ : L ≃ₐ[K] L} :
   rw [lowerRamificationGroup_def, TauCeti.IsLocalRing.mem_ramificationGroup_iff]
 
 /-- The lower ramification groups are the superlevel sets of Serre's lower index
-`i(σ) = min_{x ∈ 𝒪[L]} v_L(σ x - x)`: `σ ∈ G_i` exactly when `i + 1 ≤ i(σ)`. -/
+$`i(\sigma) = \min_{x \in \mathcal{O}[L]} v_L(\sigma x - x)`: $`\sigma \in G_i` exactly when
+$`i + 1 \le i(\sigma)`. -/
 theorem mem_lowerRamificationGroup_iff_le_lowerIndex {i : ℤ} {σ : L ≃ₐ[K] L} :
     σ ∈ lowerRamificationGroup K L i ↔
       ((i + 1).toNat : ℕ∞) ≤ TauCeti.IsLocalRing.lowerIndex 𝒪[L] σ := by
   rw [lowerRamificationGroup_def, TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex]
 
-/-- Below the index `0` the lower filtration is the whole Galois group. -/
+/-- Below the index $`0` the lower filtration is the whole Galois group. -/
 theorem lowerRamificationGroup_eq_top_of_le_neg_one {i : ℤ} (hi : i ≤ -1) :
     lowerRamificationGroup K L i = ⊤ := by
   rw [lowerRamificationGroup_def, TauCeti.IsLocalRing.ramificationGroup_eq_top_of_le_neg_one _ _ hi]
 
-/-- The zeroth lower ramification group is the inertia group of the maximal ideal of `𝒪[L]`. -/
+/-- The zeroth lower ramification group is the inertia group of the maximal ideal of
+$`\mathcal{O}[L]`. -/
 theorem lowerRamificationGroup_zero :
     lowerRamificationGroup K L 0 = Ideal.inertia (L ≃ₐ[K] L) (IsLocalRing.maximalIdeal 𝒪[L]) := by
   rw [lowerRamificationGroup_def, TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertia]
@@ -166,7 +176,7 @@ instance instNormalLowerRamificationGroup (i : ℤ) : (lowerRamificationGroup K 
   rw [lowerRamificationGroup_def]
   infer_instance
 
-/-- **The inertia group has order the ramification index**: `#G_0 = e(L/K)`. -/
+/-- *The inertia group has order the ramification index*: $`\#G_0 = e(L/K)`. -/
 theorem natCard_lowerRamificationGroup_zero [IsGalois K L] :
     Nat.card (lowerRamificationGroup K L 0) = ramificationIndex K L := by
   have hunder : 𝓂[L].under 𝒪[K] = 𝓂[K] := Ideal.LiesOver.over.symm
@@ -178,7 +188,7 @@ theorem natCard_lowerRamificationGroup_zero [IsGalois K L] :
   rw [lowerRamificationGroup_zero, Ideal.card_inertia_eq_ramificationIdx 𝒪[K] (L ≃ₐ[K] L) 𝓂[L],
     ramificationIndex_eq_ramificationIdx]
 
-/-- In a finite Galois local-field extension, the index of the inertia group `G_0` is the inertia
+/-- In a finite Galois local-field extension, the index of the inertia group $`G_0` is the inertia
 degree. -/
 @[simp]
 theorem index_lowerRamificationGroup_zero [IsGalois K L] :
@@ -187,8 +197,8 @@ theorem index_lowerRamificationGroup_zero [IsGalois K L] :
     ((IsGalois.card_aut_eq_finrank K L).trans
       (ramificationIndex_mul_inertiaDegree (K := K) (L := L)).symm)
 
-/-- **The inertia group is the whole Galois group exactly in the totally ramified case**:
-`G_0 = Gal(L/K)` if and only if `e(L/K) = [L : K]`. -/
+/-- *The inertia group is the whole Galois group exactly in the totally ramified case*:
+$`G_0 = \operatorname{Gal}(L/K)` if and only if $`e(L/K) = [L : K]`. -/
 theorem lowerRamificationGroup_zero_eq_top_iff [IsGalois K L] :
     lowerRamificationGroup K L 0 = ⊤ ↔ IsTotallyRamified K L := by
   rw [← Subgroup.card_eq_iff_eq_top, natCard_lowerRamificationGroup_zero,
@@ -204,9 +214,9 @@ theorem isTotallyRamified_of_lowerRamificationGroup_eq_top [IsGalois K L] {i : �
 
 /-! ### Comparison with Mathlib's inertia subgroup of a valuation subring -/
 
-/-- The zeroth lower ramification group is Mathlib's `ValuationSubring.inertiaSubgroup` of the
-valuation subring of `L`, viewed inside the decomposition subgroup, which is everything by
-`TauCeti.decompositionSubgroup_valuationSubring_eq_top`. -/
+/-- The zeroth lower ramification group is Mathlib's {name}`ValuationSubring.inertiaSubgroup` of the
+valuation subring of {lean}`L`, viewed inside the decomposition subgroup, which is everything by
+{name}`TauCeti.decompositionSubgroup_valuationSubring_eq_top`. -/
 theorem lowerRamificationGroup_zero_eq_map_inertiaSubgroup :
     lowerRamificationGroup K L 0 =
       ((valuation L).valuationSubring.inertiaSubgroup K).map
@@ -235,7 +245,7 @@ theorem lowerRamificationGroup_zero_eq_map_inertiaSubgroup :
 
 /-! ### Eventual triviality and the largest jump -/
 
-/-- The lower ramification filtration separates the automorphisms of `L/K`. -/
+/-- The lower ramification filtration separates the automorphisms of $`L/K`. -/
 theorem iInf_lowerRamificationGroup_eq_bot : ⨅ i : ℤ, lowerRamificationGroup K L i = ⊥ :=
   TauCeti.IsLocalRing.iInf_ramificationGroup_eq_bot _ _
 
@@ -250,11 +260,12 @@ theorem exists_forall_lowerRamificationGroup_natCast_eq_bot :
   obtain ⟨N, hN⟩ := exists_forall_lowerRamificationGroup_eq_bot K L
   exact ⟨N.toNat, fun i hi ↦ hN _ (by omega)⟩
 
-/-- The **largest jump** `t` of the lower ramification filtration. For a nontrivial Galois group
-it is the largest index with `G_t ≠ 1`, so that `G_t ≠ 1` and `G_{t + 1} = 1`
-(`lowerRamificationGroup_largestLowerJump_ne_bot` and `lowerRamificationGroup_eq_bot_iff`); it is
-at least `-1` because `G_{-1}` is the whole Galois group. When `L ≃ₐ[K] L` is trivial every `G_i`
-is trivial and there is no jump; the value is then `-1` by convention. -/
+/-- The *largest jump* $`t` of the lower ramification filtration. For a nontrivial Galois group it
+is the largest index with $`G_t \ne 1`, so that $`G_t \ne 1` and $`G_{t + 1} = 1`
+({forward}`lowerRamificationGroup_largestLowerJump_ne_bot` and
+{forward}`lowerRamificationGroup_eq_bot_iff`); it is at least $`-1` because $`G_{-1}` is the whole
+Galois group. When {lean}`L ≃ₐ[K] L` is trivial every $`G_i` is trivial and there is no jump; the
+value is then $`-1` by convention. -/
 noncomputable def largestLowerJump : ℤ :=
   (sInf {n : ℕ | lowerRamificationGroup K L n = ⊥} : ℕ) - 1
 
@@ -264,7 +275,7 @@ private theorem nonempty_setOf_lowerRamificationGroup_eq_bot :
   obtain ⟨N, hN⟩ := exists_forall_lowerRamificationGroup_eq_bot K L
   exact ⟨N.toNat, hN _ (Int.self_le_toNat N)⟩
 
-/-- The largest lower jump is at least `-1`. -/
+/-- The largest lower jump is at least $`-1`. -/
 theorem neg_one_le_largestLowerJump : -1 ≤ largestLowerJump K L := by
   rw [largestLowerJump]
   omega
@@ -278,8 +289,8 @@ theorem lowerRamificationGroup_eq_bot_of_largestLowerJump_lt {i : ℤ}
   refine eq_bot_iff.2 ((lowerRamificationGroup_antitone K L ?_).trans (eq_bot_iff.1 hmem))
   omega
 
-/-- At `J + 1 = (largestLowerJump K L).toNat + 1`, the lower ramification group of `L/K` is
-trivial. -/
+/-- At $`J + 1 =` {lean}`(largestLowerJump K L).toNat + 1`, the lower ramification group of $`L/K`
+is trivial. -/
 theorem lowerRamificationGroup_toNat_largestLowerJump_add_one :
     lowerRamificationGroup K L (((largestLowerJump K L).toNat + 1 : ℕ) : ℤ) = ⊥ :=
   lowerRamificationGroup_eq_bot_of_largestLowerJump_lt (K := K) (L := L)
@@ -298,7 +309,7 @@ theorem lowerRamificationGroup_largestLowerJump_ne_bot [Nontrivial (L ≃ₐ[K] 
     rwa [Nat.cast_add_one, add_sub_cancel_right]
 
 variable {K L} in
-/-- For a nontrivial automorphism group, `G_i` is trivial exactly past the largest lower jump. -/
+/-- For a nontrivial automorphism group, $`G_i` is trivial exactly past the largest lower jump. -/
 @[simp]
 theorem lowerRamificationGroup_eq_bot_iff [Nontrivial (L ≃ₐ[K] L)] {i : ℤ} :
     lowerRamificationGroup K L i = ⊥ ↔ largestLowerJump K L < i := by
@@ -309,12 +320,14 @@ theorem lowerRamificationGroup_eq_bot_iff [Nontrivial (L ≃ₐ[K] L)] {i : ℤ}
 
 /-! ### Real indexing -/
 
-/-- The lower ramification filtration indexed by a real number through the ceiling, as needed by
-the Herbrand function: `G_u = G_{⌈u⌉}`, a step function constant on each interval `(i - 1, i]`. -/
+/-- The lower ramification filtration indexed by a real number through the ceiling, as needed by the
+Herbrand function: $`G_u = G_{\lceil u\rceil}`, a step function constant on each interval
+$`(i - 1, i]`. -/
 noncomputable def lowerRamificationGroupReal (u : ℝ) : Subgroup (L ≃ₐ[K] L) :=
   TauCeti.IsLocalRing.ramificationGroupReal (L ≃ₐ[K] L) 𝒪[L] u
 
-/-- The real-indexed lower ramification group at `u` is the integer-indexed one at `⌈u⌉`. -/
+/-- The real-indexed lower ramification group at {lean}`u` is the integer-indexed one at
+$`\lceil u\rceil`. -/
 theorem lowerRamificationGroupReal_def (u : ℝ) :
     lowerRamificationGroupReal K L u = lowerRamificationGroup K L ⌈u⌉ :=
   TauCeti.IsLocalRing.ramificationGroupReal_def _ _ u
@@ -340,14 +353,14 @@ theorem lowerRamificationGroupReal_intCast (i : ℤ) :
   TauCeti.IsLocalRing.ramificationGroupReal_intCast _ _ i
 
 variable {K L} in
-/-- When Serre's lower index of `σ` is the natural number `n`, `σ ∈ G_u` exactly when
-`u ≤ n - 1`. -/
+/-- When Serre's lower index of {lean}`σ` is the natural number {lean}`n`, $`\sigma \in G_u` exactly
+when $`u \le n - 1`. -/
 theorem mem_lowerRamificationGroupReal_iff_of_lowerIndex_eq {u : ℝ} {σ : L ≃ₐ[K] L} {n : ℕ}
     (hn : TauCeti.IsLocalRing.lowerIndex 𝒪[L] σ = n) :
     σ ∈ lowerRamificationGroupReal K L u ↔ u ≤ (n : ℝ) - 1 :=
   TauCeti.IsLocalRing.mem_ramificationGroupReal_iff_of_lowerIndex_eq hn
 
-/-- The real-indexed lower filtration is constant on each interval `(i - 1, i]`. -/
+/-- The real-indexed lower filtration is constant on each interval $`(i - 1, i]`. -/
 theorem lowerRamificationGroupReal_eq_of_sub_one_lt_of_le {i : ℤ} {u : ℝ}
     (hleft : (i : ℝ) - 1 < u) (hright : u ≤ i) :
     lowerRamificationGroupReal K L u = lowerRamificationGroup K L i :=
@@ -359,7 +372,7 @@ theorem lowerRamificationGroupReal_antitone : Antitone (lowerRamificationGroupRe
 
 /-! ### Breaks of the lower filtration -/
 
-/-- A lower break: the ramification group at `u` is strictly larger than the group at every
+/-- A lower break: the ramification group at {lean}`u` is strictly larger than the group at every
 later index. Since lower numbering uses ceilings, its breaks occur at integers. -/
 def LowerJump (u : RamificationIndexDomain) : Prop :=
   ∀ v : RamificationIndexDomain, u < v →
@@ -370,7 +383,7 @@ theorem lowerJump_iff (u : RamificationIndexDomain) :
     LowerJump K L u ↔ ∀ v : RamificationIndexDomain, u < v →
       lowerRamificationGroupReal K L v < lowerRamificationGroupReal K L u := Iff.rfl
 
-/-- `LowerJump` agrees with `TauCeti.IsLocalRing.LowerJump` on `𝒪[L]`. -/
+/-- {name}`LowerJump` agrees with {name}`TauCeti.IsLocalRing.LowerJump` on $`\mathcal{O}[L]`. -/
 theorem lowerJump_iff_isLocalRingLowerJump (u : RamificationIndexDomain) :
     LowerJump K L u ↔ TauCeti.IsLocalRing.LowerJump (L ≃ₐ[K] L) 𝒪[L] u := by
   rw [lowerJump_iff, TauCeti.IsLocalRing.lowerJump_iff]
@@ -384,8 +397,8 @@ theorem lowerJump_eq_intCast {u : RamificationIndexDomain} (h : LowerJump K L u)
     TauCeti.IsLocalRing.lowerJump_eq_intCast ((lowerJump_iff_isLocalRingLowerJump K L u).1 h)
   exact ⟨i, by exact_mod_cast hi, Subtype.ext hu⟩
 
-/-- At an integer `i ≥ -1`, a lower break is exactly a strict decrease from `G_i` to
-`G_{i+1}`. -/
+/-- At an integer $`i \ge -1`, a lower break is exactly a strict decrease from $`G_i` to
+$`G_{i+1}`. -/
 @[simp]
 theorem lowerJump_intCast_iff {i : ℤ} (hi : (-1 : ℝ) ≤ (i : ℝ)) :
     LowerJump K L ⟨i, hi⟩ ↔
@@ -394,8 +407,8 @@ theorem lowerJump_intCast_iff {i : ℤ} (hi : (-1 : ℝ) ≤ (i : ℝ)) :
     lowerRamificationGroup_def, lowerRamificationGroup_def]
 
 variable {K L} in
-/-- For a nontrivial automorphism group, `G_u` is trivial exactly for real `u` past the largest
-lower jump. -/
+/-- For a nontrivial automorphism group, $`G_u` is trivial exactly for real {lean}`u` past the
+largest lower jump. -/
 @[simp]
 theorem lowerRamificationGroupReal_eq_bot_iff [Nontrivial (L ≃ₐ[K] L)] {u : ℝ} :
     lowerRamificationGroupReal K L u = ⊥ ↔ (largestLowerJump K L : ℝ) < u := by
@@ -409,9 +422,9 @@ instance instNormalLowerRamificationGroupReal (u : ℝ) :
 
 /-! ### Compatibility with subgroups
 
-For a tower `L/K'/K`, the group `Gal(L/K')` is the subgroup `H` of `Gal(L/K)` fixing `K'`, embedded
-by `AlgEquiv.restrictScalarsHom`. Its lower filtration is the trace of that of `L/K`:
-`H_i = H ∩ G_i`. -/
+For a tower $`L/K'/K`, the group $`\operatorname{Gal}(L/K')` is the subgroup $`H` of
+$`\operatorname{Gal}(L/K)` fixing $`K'`, embedded by {name}`AlgEquiv.restrictScalarsHom`. Its lower
+filtration is the trace of that of $`L/K`: $`H_i = H \cap G_i`. -/
 
 section Tower
 
@@ -428,29 +441,30 @@ theorem lowerIndex_restrictScalars (σ : L ≃ₐ[K'] L) :
   simp only [TauCeti.IsLocalRing.lowerIndex_def,
     AlgEquiv.restrictScalars_smul_integerRing]
 
-/-- An automorphism of `L/K'` lies in the `i`-th lower ramification group of `L/K'` exactly when
-it lies in that of `L/K` after restricting scalars. -/
+/-- An automorphism of $`L/K'` lies in the {lean}`i`-th lower ramification group of $`L/K'` exactly
+when it lies in that of $`L/K` after restricting scalars. -/
 theorem comap_restrictScalarsHom_lowerRamificationGroup (i : ℤ) :
     (lowerRamificationGroup K L i).comap (AlgEquiv.restrictScalarsHom (S := K') K) =
       lowerRamificationGroup K' L i := by
   ext σ
   simp [AlgEquiv.restrictScalarsHom_apply]
 
-/-- **Compatibility with subgroups**: the image of the lower filtration of `L/K'` in `Gal(L/K)`
-is the trace `H ∩ G_i` of the lower filtration of `L/K` on the image `H` of `Gal(L/K')`. -/
+/-- *Compatibility with subgroups*: the image of the lower filtration of $`L/K'` in
+$`\operatorname{Gal}(L/K)` is the trace $`H \cap G_i` of the lower filtration of $`L/K` on the image
+$`H` of $`\operatorname{Gal}(L/K')`. -/
 theorem map_restrictScalarsHom_lowerRamificationGroup (i : ℤ) :
     (lowerRamificationGroup K' L i).map (AlgEquiv.restrictScalarsHom (S := K') K) =
       (AlgEquiv.restrictScalarsHom (S := K') K).range ⊓ lowerRamificationGroup K L i := by
   rw [← comap_restrictScalarsHom_lowerRamificationGroup K L K', Subgroup.map_comap_eq]
 
-/-- The real-indexed form of `comap_restrictScalarsHom_lowerRamificationGroup`. -/
+/-- The real-indexed form of {name}`comap_restrictScalarsHom_lowerRamificationGroup`. -/
 theorem comap_restrictScalarsHom_lowerRamificationGroupReal (u : ℝ) :
     (lowerRamificationGroupReal K L u).comap (AlgEquiv.restrictScalarsHom (S := K') K) =
       lowerRamificationGroupReal K' L u := by
   rw [lowerRamificationGroupReal_def, lowerRamificationGroupReal_def,
     comap_restrictScalarsHom_lowerRamificationGroup]
 
-/-- The real-indexed form of `map_restrictScalarsHom_lowerRamificationGroup`. -/
+/-- The real-indexed form of {name}`map_restrictScalarsHom_lowerRamificationGroup`. -/
 theorem map_restrictScalarsHom_lowerRamificationGroupReal (u : ℝ) :
     (lowerRamificationGroupReal K' L u).map (AlgEquiv.restrictScalarsHom (S := K') K) =
       (AlgEquiv.restrictScalarsHom (S := K') K).range ⊓ lowerRamificationGroupReal K L u := by
@@ -469,9 +483,10 @@ variable {K L} {K' L' : Type*}
   [Field L'] [ValuativeRel L'] [TopologicalSpace L'] [IsNonarchimedeanLocalField L']
   [Algebra K' L'] [ValuativeExtension K' L'] [Module.Finite K' L']
 
-/-- **Transport of lower ramification groups along a valuation-preserving ring isomorphism.** Given
-ring equivalences `e : K ≃+* K'` and `eL : L ≃+* L'` commuting with `algebraMap` such that `e`
-preserves `≤ᵥ`, conjugation `e.algAutCongr eL heL` pulls `G_i(L'/K')` back to `G_i(L/K)`. -/
+/-- *Transport of lower ramification groups along a valuation-preserving ring isomorphism.* Given
+ring equivalences {lean}`e : K ≃+* K'` and {lean}`eL : L ≃+* L'` commuting with {name}`algebraMap`
+such that {lean}`e` preserves $`\le_v`, conjugation {lean}`e.algAutCongr eL heL` pulls $`G_i(L'/K')`
+back to $`G_i(L/K)`. -/
 theorem comap_algAutCongr_lowerRamificationGroup_of_vle_iff
     (e : K ≃+* K') (he : ∀ a b : K, e a ≤ᵥ e b ↔ a ≤ᵥ b)
     (eL : L ≃+* L') (heL : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (e c)) (i : ℤ) :
@@ -496,7 +511,7 @@ theorem comap_algAutCongr_lowerRamificationGroup_of_vle_iff
   · exact Subtype.ext (by simp [fInt])
   · simp
 
-/-- Image form of `comap_algAutCongr_lowerRamificationGroup_of_vle_iff`. -/
+/-- Image form of {name}`comap_algAutCongr_lowerRamificationGroup_of_vle_iff`. -/
 theorem map_algAutCongr_lowerRamificationGroup_of_vle_iff
     (e : K ≃+* K') (he : ∀ a b : K, e a ≤ᵥ e b ↔ a ≤ᵥ b)
     (eL : L ≃+* L') (heL : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (e c)) (i : ℤ) :
@@ -505,7 +520,7 @@ theorem map_algAutCongr_lowerRamificationGroup_of_vle_iff
   rw [← comap_algAutCongr_lowerRamificationGroup_of_vle_iff e he eL heL i,
     Subgroup.map_comap_eq_self_of_surjective (e.algAutCongr eL heL).surjective]
 
-/-- **Transport of lower ramification groups along a base-continuous ring isomorphism.** -/
+/-- *Transport of lower ramification groups along a base-continuous ring isomorphism.* -/
 theorem comap_algAutCongr_lowerRamificationGroup (e : K ≃+* K') (he : Continuous e)
     (eL : L ≃+* L') (heL : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (e c)) (i : ℤ) :
     (lowerRamificationGroup K' L' i).comap (e.algAutCongr eL heL : (L ≃ₐ[K] L) →* (L' ≃ₐ[K'] L')) =
@@ -513,7 +528,7 @@ theorem comap_algAutCongr_lowerRamificationGroup (e : K ≃+* K') (he : Continuo
   comap_algAutCongr_lowerRamificationGroup_of_vle_iff e
     (e.toRingHom.map_vle_map_iff_of_continuous he) eL heL i
 
-/-- Image form of `comap_algAutCongr_lowerRamificationGroup`. -/
+/-- Image form of {name}`comap_algAutCongr_lowerRamificationGroup`. -/
 theorem map_algAutCongr_lowerRamificationGroup (e : K ≃+* K') (he : Continuous e)
     (eL : L ≃+* L') (heL : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (e c)) (i : ℤ) :
     (lowerRamificationGroup K L i).map (e.algAutCongr eL heL : (L ≃ₐ[K] L) →* (L' ≃ₐ[K'] L')) =
@@ -529,7 +544,8 @@ variable {K L} {L' : Type*}
   [Field L'] [ValuativeRel L'] [TopologicalSpace L'] [IsNonarchimedeanLocalField L']
   [Algebra K L'] [ValuativeExtension K L'] [Module.Finite K L']
 
-/-- **Transport of lower ramification groups along a `K`-algebra isomorphism `φ : L ≃ₐ[K] L'`.** -/
+/-- *Transport of lower ramification groups along a {lean}`K`-algebra isomorphism
+{lean}`φ : L ≃ₐ[K] L'`.* -/
 theorem comap_autCongr_lowerRamificationGroup (φ : L ≃ₐ[K] L') (i : ℤ) :
     (lowerRamificationGroup K L' i).comap (AlgEquiv.autCongr φ : (L ≃ₐ[K] L) →* (L' ≃ₐ[K] L')) =
       lowerRamificationGroup K L i := by
@@ -537,7 +553,7 @@ theorem comap_autCongr_lowerRamificationGroup (φ : L ≃ₐ[K] L') (i : ℤ) :
   exact comap_algAutCongr_lowerRamificationGroup (RingEquiv.refl K) continuous_id
     (φ : L ≃+* L') φ.commutes i
 
-/-- Image form of `comap_autCongr_lowerRamificationGroup`. -/
+/-- Image form of {name}`comap_autCongr_lowerRamificationGroup`. -/
 theorem map_autCongr_lowerRamificationGroup (φ : L ≃ₐ[K] L') (i : ℤ) :
     (lowerRamificationGroup K L i).map (AlgEquiv.autCongr φ : (L ≃ₐ[K] L) →* (L' ≃ₐ[K] L')) =
       lowerRamificationGroup K L' i := by
@@ -553,8 +569,9 @@ end
 section IntegralClosure
 
 open TauCeti.IsLocalRing in
-/-- For a tower `K₀ ⊆ K ⊆ L` of nonarchimedean local fields, the lower ramification filtration
-of `Gal(L/K)` on `𝒪[L]` equals its lower ramification filtration on `integralClosure 𝒪[K₀] L`. -/
+/-- For a tower $`K_0 \subseteq K \subseteq L` of nonarchimedean local fields, the lower
+ramification filtration of $`\operatorname{Gal}(L/K)` on $`\mathcal{O}[L]` equals its lower
+ramification filtration on {lean}`integralClosure 𝒪[K₀] L`. -/
 theorem ramificationGroup_integerRing_eq_integralClosure (K₀ K L : Type*)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]

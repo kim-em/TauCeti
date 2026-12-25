@@ -8,15 +8,17 @@ module
 public import TauCeti.NumberTheory.LocalField.Norm.Residue
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Filtration
 
+set_option doc.verso true
+
 /-!
 # A finite norm test at the quadratic-defect threshold
 
-For a local unit radicand `a` of finite quadratic defect exponent `d`, put
-`n = 2 v_K(2) - d + 1`. Every principal unit of depth `n` is a quadratic norm, so a unit
-is a norm from `K(√a)` exactly when its residue is represented by the maximal-order norm
-polynomial modulo `𝓂[K]^n`.
+For a local unit radicand $`a` of finite quadratic defect exponent $`d`, put
+$`n = 2 v_K(2) - d + 1`. Every principal unit of depth $`n` is a quadratic norm, so a unit
+is a norm from $`K(\sqrt{a})` exactly when its residue is represented by the maximal-order norm
+polynomial modulo $`\mathcal{m}[K]^n`.
 
-The criterion applies to any integral basis `(1, ω)`. In particular it can be used with the
+The criterion applies to any integral basis $`(1, \omega)`. In particular it can be used with the
 translated and scaled square-root bases for odd or maximal unit defect, whose trace and
 norm have already been computed. It reduces the unit-norm problem to two coordinates in
 a finite ring, not to an unbounded search for integral witnesses. The precision is supplied
@@ -24,7 +26,7 @@ by the quadratic-defect bound on principal-unit norms.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -38,8 +40,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Algebra.IsQuadraticExtension K L]
 
-/-- The unit norms for a unit radicand of finite defect exponent `d` are exactly the unit
-values of its integral norm polynomial modulo `𝓂[K]^(2 v_K(2) - d + 1)`. The basis is a
+/-- The unit norms for a unit radicand of finite defect exponent {lean}`d` are exactly the unit
+values of its integral norm polynomial modulo $`\mathcal{m}[K]^{2 v_K(2) - d + 1}`. The basis is a
 basis of the maximal order, not merely of the square-root suborder. -/
 theorem exists_norm_eq_iff_exists_quotient_normForm_of_defectExponent_eq
     (B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L]) (hB : B 0 = 1) (h2 : (2 : K) ≠ 0)

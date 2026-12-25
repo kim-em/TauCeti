@@ -10,64 +10,73 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.RealAnalytic
 import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
 import TauCeti.Analysis.SumIntegralComparisons
 import TauCeti.NumberTheory.Modular.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The automorphic Green function of level `N`
+# The automorphic Green function of level $`N`
 
-For `N : ℕ`, a complex `s` with `1 < re s`, and `z, w ∈ ℍ`, the **automorphic Green function of
-level `N`** of Gross and Zagier is
+For $`N : \mathbb{N}`, a complex $`s` with $`1 < \operatorname{re} s`, and $`z, w \in \mathbb{H}`,
+the *automorphic Green function of level $`N`* of Gross and Zagier is
 
-`G_{N,s}(z, w) = ∑_{γ ∈ Γ₀(N) / {±1}} g_s(z, γ w)`,
+$`G_{N,s}(z, w) = \sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} g_s(z, \gamma w)`,
 
-where `g_s(z, w) = -2 Q_{s-1}(cosh d(z, w))` is the point-pair invariant
-(`TauCeti.UpperHalfPlane.pointPairInvariant`) and the sum runs over the image
-`TauCeti.CongruenceSubgroup.Gamma0Projective N` of `Γ₀(N)` in `PSL(2, ℤ)`, so that each pair
-`±γ` is counted once. For `z` off the `Γ₀(N)`-orbit of `w`, Gross and Zagier identify it with
-`-4π` times the resolvent kernel of the hyperbolic Laplacian on `Γ₀(N) \ ℍ`; that identification
-is not formalized here. On the orbit the summand with `γ w = z` takes the junk value `0` of
-`Q_{s-1}(1)`, and the sum carries no meaning there.
+where $`g_s(z, w) = -2 Q_{s-1}(\cosh d(z, w))` is the point-pair invariant
+({name}`TauCeti.UpperHalfPlane.pointPairInvariant`) and the sum runs over the image
+{forward_lean}`TauCeti.CongruenceSubgroup.Gamma0Projective N` of $`\Gamma_0(N)` in
+$`\operatorname{PSL}(2, \mathbb{Z})`, so that each pair $`\pm\gamma` is counted once. For $`z` off
+the $`\Gamma_0(N)`-orbit of $`w`, Gross and Zagier identify it with $`-4\pi` times the resolvent
+kernel of the hyperbolic Laplacian on $`\Gamma_0(N) \backslash \mathbb{H}`; that identification is
+not formalized here. On the orbit the summand with $`\gamma w = z` takes the junk value $`0` of
+$`Q_{s-1}(1)`, and the sum carries no meaning there.
 
-This file proves that the series converges absolutely for `1 < re s`, that its value is
-`Γ₀(N)`-invariant in each variable, and that it is symmetric in `z` and `w`.
+This file proves that the series converges absolutely for $`1 < \operatorname{re} s`, that its value
+is $`\Gamma_0(N)`-invariant in each variable, and that it is symmetric in $`z` and $`w`.
 
-The convergence rests on a lattice-point estimate for the orbit `Γ₀(N) w`, a comparison with the
-real-analytic Eisenstein series `E_N` (`TauCeti.EisensteinSeries.realAnalyticEisenstein`):
-for `1 < σ`,
+The convergence rests on a lattice-point estimate for the orbit $`\Gamma_0(N) w`, a comparison with
+the real-analytic Eisenstein series $`E_N`
+({name}`TauCeti.EisensteinSeries.realAnalyticEisenstein`): for $`1 < \sigma`,
 
-`∑_{γ ∈ Γ₀(N) / {±1}} (cosh d(z, γ w))^{-σ} ≤ (2 Im w)^σ M(Im w, σ) E_N(z, σ)`,
+$`\sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} (\cosh d(z, \gamma w))^{-\sigma} \le (2 \operatorname{Im} w)^{\sigma} M(\operatorname{Im} w, \sigma) E_N(z, \sigma)`,
 
-with `M(b, σ) = ∫ (t² + b²)^{-σ} dt + 2 b^{-2σ}`. Writing `γ = r Tⁿ` with `r` a representative
-of the coset `γ ⟨T⟩` and `ζ = r⁻¹ z`, the identity
-`cosh d(ζ + n, w) = ((n + Re ζ - Re w)² + (Im ζ)² + (Im w)²) / (2 Im ζ Im w)` bounds the sum
-over each coset by `(2 Im ζ Im w)^σ ∑_n ((n + Re ζ - Re w)² + (Im w)²)^{-σ}`. By the comparison
-`TauCeti.abs_tsum_int_add_sq_add_sq_rpow_neg_sub_integral_le` of this sum with an integral, the
-sum over `n` is at most `M(Im w, σ)` whatever `Re ζ` is. Since `Q_{s-1}(t) = O(t^{-re s})` as
-`t → ∞` (`Complex.isBigO_legendreQ_rpow_atTop`), the Green series converges absolutely as soon
-as `1 < re s`.
+with $`M(b, \sigma) = \int (t^2 + b^2)^{-\sigma} \, dt + 2 b^{-2\sigma}`. Writing $`\gamma = r T^n`
+with $`r` a representative of the coset $`\gamma \langle T\rangle` and $`\zeta = r^{-1} z`, the
+identity
+$`\cosh d(\zeta + n, w) = \frac{(n + \operatorname{Re} \zeta - \operatorname{Re} w)^2 + (\operatorname{Im} \zeta)^2 + (\operatorname{Im} w)^2}{2 \operatorname{Im} \zeta \operatorname{Im} w}`
+bounds the sum over each coset by
+$`(2 \operatorname{Im} \zeta \operatorname{Im} w)^{\sigma} \sum_n ((n + \operatorname{Re} \zeta - \operatorname{Re} w)^2 + (\operatorname{Im} w)^2)^{-\sigma}`.
+By the comparison {name}`TauCeti.abs_tsum_int_add_sq_add_sq_rpow_neg_sub_integral_le` of this sum
+with an integral, the sum over $`n` is at most $`M(\operatorname{Im} w, \sigma)` whatever
+$`\operatorname{Re} \zeta` is. Since $`Q_{s-1}(t) = O(t^{-re s})` as $`t \to \infty`
+({name}`Complex.isBigO_legendreQ_rpow_atTop`), the Green series converges absolutely as soon as
+$`1 < \operatorname{re} s`.
 
 ## Main definitions
 
-* `TauCeti.UpperHalfPlane.automorphicGreen`: the automorphic Green function `G_{N,s}(z, w)`.
+* {forward}`TauCeti.UpperHalfPlane.automorphicGreen`: the automorphic Green function
+  $`G_{N,s}(z, w)`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.tsum_cosh_dist_smul_rpow_neg_le`: the lattice-point estimate above,
-  with the summability `TauCeti.UpperHalfPlane.summable_cosh_dist_smul_rpow_neg`.
-* `TauCeti.UpperHalfPlane.tendsto_cosh_dist_smul_cofinite_atTop`,
-  `TauCeti.UpperHalfPlane.finite_setOf_dist_smul_le`: the orbit `Γ₀(N) w` is locally finite, with
-  finitely many points in each hyperbolic ball.
-* `TauCeti.UpperHalfPlane.summable_norm_pointPairInvariant_smul` and
-  `TauCeti.UpperHalfPlane.hasSum_automorphicGreen`: absolute convergence of the defining series
-  for `1 < re s`.
-* `TauCeti.UpperHalfPlane.automorphicGreen_smul_left`,
-  `TauCeti.UpperHalfPlane.automorphicGreen_smul_right`: `Γ₀(N)`-invariance in each variable.
-* `TauCeti.UpperHalfPlane.automorphicGreen_comm`: `G_{N,s}(z, w) = G_{N,s}(w, z)`.
+* {forward}`TauCeti.UpperHalfPlane.tsum_cosh_dist_smul_rpow_neg_le`: the lattice-point estimate
+  above, with the summability {forward}`TauCeti.UpperHalfPlane.summable_cosh_dist_smul_rpow_neg`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_cosh_dist_smul_cofinite_atTop`,
+  {forward}`TauCeti.UpperHalfPlane.finite_setOf_dist_smul_le`: the orbit $`\Gamma_0(N) w` is locally
+  finite, with finitely many points in each hyperbolic ball.
+* {forward}`TauCeti.UpperHalfPlane.summable_norm_pointPairInvariant_smul` and
+  {forward}`TauCeti.UpperHalfPlane.hasSum_automorphicGreen`: absolute convergence of the defining
+  series for $`1 < \operatorname{re} s`.
+* {forward}`TauCeti.UpperHalfPlane.automorphicGreen_smul_left`,
+  {forward}`TauCeti.UpperHalfPlane.automorphicGreen_smul_right`: $`\Gamma_0(N)`-invariance in each
+  variable.
+* {forward}`TauCeti.UpperHalfPlane.automorphicGreen_comm`: $`G_{N,s}(z, w) = G_{N,s}(w, z)`.
 
 ## References
 
-* B. Gross and D. Zagier, *Heegner points and derivatives of L-series*, Invent. Math. 84 (1986),
+* B. Gross and D. Zagier, _Heegner points and derivatives of L-series_, Invent. Math. 84 (1986),
   Chapter II, §2, (2.10)–(2.13).
-* H. Iwaniec, *Spectral Methods of Automorphic Forms*, second edition, Sections 2.6 and 4.1
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_, second edition, Sections 2.6 and 4.1
   (lattice-point estimates by the Eisenstein series, and the automorphic kernel of a point-pair
   invariant).
 -/
@@ -88,15 +97,18 @@ namespace TauCeti.UpperHalfPlane
 
 section LatticePoint
 
-/-- The left cosets of `⟨T⟩` in `Γ₀(N) / {±1}`, which index the Eisenstein series `E_N`. -/
+/-- The left cosets of $`\langle T\rangle` in $`\Gamma_0(N) / \{\pm 1\}`, which index the Eisenstein
+series $`E_N`. -/
 private abbrev CosetT (N : ℕ) :=
   Gamma0Projective N ⧸ (Subgroup.zpowers (T : PSL(2, ℤ))).subgroupOf (Gamma0Projective N)
 
-/-- The point `r⁻¹ z` attached to the chosen representative `r` of a coset `q` of `⟨T⟩`. -/
+/-- The point $`r^{-1} z` attached to the chosen representative $`r` of a coset {lean}`q` of
+$`\langle T\rangle`. -/
 private def cosetPoint {N : ℕ} (z : ℍ) (q : CosetT N) : ℍ :=
   ((q.out : Gamma0Projective N) : PSL(2, ℤ))⁻¹ • z
 
-/-- An element `γ` of `Γ₀(N) / {±1}` is `r Tⁿ` for the representative `r` of its coset. -/
+/-- An element {lean}`γ` of $`\Gamma_0(N) / \{\pm 1\}` is $`r T^n` for the representative $`r` of
+its coset. -/
 private theorem exists_zpow_T_eq {N : ℕ} (γ : Gamma0Projective N) :
     ∃ n : ℤ, (T : PSL(2, ℤ)) ^ n =
       (γ : PSL(2, ℤ))⁻¹ * (((QuotientGroup.mk γ : CosetT N).out : Gamma0Projective N) :
@@ -105,7 +117,7 @@ private theorem exists_zpow_T_eq {N : ℕ} (γ : Gamma0Projective N) :
   rw [Subgroup.mem_subgroupOf, Subgroup.mem_zpowers_iff] at h
   simpa using h
 
-/-- The position `(γ ⟨T⟩, n)` of `γ = r Tⁿ`. -/
+/-- The position $`(\gamma \langle T\rangle, n)` of $`\gamma = r T^n`. -/
 private def cosetIndex {N : ℕ} (γ : Gamma0Projective N) : CosetT N × ℤ :=
   (QuotientGroup.mk γ, (exists_zpow_T_eq γ).choose)
 
@@ -118,7 +130,7 @@ private theorem cosetIndex_injective {N : ℕ} :
   rw [hn, h₂, hq, mul_left_inj, inv_inj] at h₁
   exact Subtype.ext h₁.symm
 
-/-- `γ⁻¹ z` is the translate `r⁻¹ z + n` for `γ = r Tⁿ`. -/
+/-- $`\gamma^{-1} z` is the translate $`r^{-1} z + n` for $`\gamma = r T^n`. -/
 private theorem inv_smul_eq_vadd_cosetPoint {N : ℕ} (γ : Gamma0Projective N) (z : ℍ) :
     (γ : PSL(2, ℤ))⁻¹ • z = ((cosetIndex γ).2 : ℝ) +ᵥ cosetPoint z (cosetIndex γ).1 := by
   have h := (exists_zpow_T_eq γ).choose_spec
@@ -126,8 +138,11 @@ private theorem inv_smul_eq_vadd_cosetPoint {N : ℕ} (γ : Gamma0Projective N) 
   simp only [cosetIndex]
   rw [h, mul_assoc, mul_inv_cancel, mul_one]
 
-/-- The bound `(cosh d(ζ + x, w))^{-σ} ≤ (2 Im ζ Im w)^σ ((x + Re ζ - Re w)² + (Im w)²)^{-σ}`,
-which forgets the contribution of `Im ζ` to the numerator of `cosh d`. -/
+/-- The bound
+$`(\cosh d(\zeta + x, w))^{-\sigma} \le (2 \operatorname{Im} \zeta \operatorname{Im} w)^{\sigma} ((x + \operatorname{Re} \zeta - \operatorname{Re} w)^2 + (\operatorname{Im} w)^2)^{-\sigma}`,
+which forgets the contribution of $`\operatorname{Im} \zeta` to the numerator of
+{forward_lean}`cosh d`.
+-/
 private theorem cosh_dist_vadd_rpow_neg_le (ζ w : ℍ) (x : ℝ) {σ : ℝ} (hσ : 0 ≤ σ) :
     Real.cosh (dist (x +ᵥ ζ) w) ^ (-σ) ≤
       (2 * ζ.im * w.im) ^ σ * ((x + (ζ.re - w.re)) ^ 2 + w.im ^ 2) ^ (-σ) := by
@@ -141,9 +156,10 @@ private theorem cosh_dist_vadd_rpow_neg_le (ζ w : ℍ) (x : ℝ) {σ : ℝ} (h�
     _ = (2 * ζ.im * w.im) ^ σ * ((x + (ζ.re - w.re)) ^ 2 + w.im ^ 2) ^ (-σ) := by
         rw [Real.div_rpow hA.le hB.le, Real.rpow_neg hB.le, div_inv_eq_mul, mul_comm]
 
-/-- The majorant of `(cosh d(z, γ w))^{-σ}` at the position `(q, n)` of `γ`: the Eisenstein
-summand of `q` times `(2 Im w)^σ ((n + Re ζ - Re w)² + (Im w)²)^{-σ}`, where `ζ` is the point of
-the coset `q`. -/
+/-- The majorant of $`(\cosh d(z, \gamma w))^{-\sigma}` at the position $`(q, n)` of $`\gamma`: the
+Eisenstein summand of $`q` times
+$`(2 \operatorname{Im} w)^{\sigma} ((n + \operatorname{Re} \zeta - \operatorname{Re} w)^2 + (\operatorname{Im} w)^2)^{-\sigma}`,
+where $`\zeta` is the point of the coset $`q`. -/
 private def majorant (N : ℕ) (z w : ℍ) (σ : ℝ) (p : CosetT N × ℤ) : ℝ :=
   (2 * w.im) ^ σ * realAnalyticEisensteinSummand N z σ p.1 *
     (((p.2 : ℝ) + ((cosetPoint z p.1).re - w.re)) ^ 2 + w.im ^ 2) ^ (-σ)
@@ -169,7 +185,8 @@ private theorem cosh_dist_smul_rpow_neg_le_majorant (N : ℕ) (z w : ℍ) {σ : 
   ring
 
 /-- The sum over a coset is at most its Eisenstein summand times
-`(2 Im w)^σ (∫ (t² + (Im w)²)^{-σ} dt + 2 (Im w)^{-2σ})`, whatever the coset. -/
+$`(2 \operatorname{Im} w)^{\sigma} \left(\int (t^2 + (\operatorname{Im} w)^2)^{-\sigma} \, dt + 2 (\operatorname{Im} w)^{-2\sigma}\right)`,
+whatever the coset. -/
 private theorem tsum_majorant_le (N : ℕ) (z w : ℍ) {σ : ℝ} (hσ : 1 / 2 < σ) (q : CosetT N) :
     ∑' n : ℤ, majorant N z w σ (q, n) ≤
       (2 * w.im) ^ σ * realAnalyticEisensteinSummand N z σ q *
@@ -193,17 +210,19 @@ private theorem summable_majorant (N : ℕ) (z w : ℍ) {σ : ℝ} (hσ : 1 < σ
       (fun q ↦ tsum_nonneg fun n ↦ majorant_nonneg N z w σ (q, n))
       fun q ↦ tsum_majorant_le N z w (by linarith) q
 
-/-- For `1 < σ`, the series `∑_{γ ∈ Γ₀(N) / {±1}} (cosh d(z, γ w))^{-σ}` converges. -/
+/-- For $`1 < \sigma`, the series
+$`\sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} (\cosh d(z, \gamma w))^{-\sigma}` converges. -/
 theorem summable_cosh_dist_smul_rpow_neg (N : ℕ) (z w : ℍ) {σ : ℝ} (hσ : 1 < σ) :
     Summable fun γ : Gamma0Projective N ↦ Real.cosh (dist z ((γ : PSL(2, ℤ)) • w)) ^ (-σ) :=
   ((summable_majorant N z w hσ).comp_injective cosetIndex_injective).of_nonneg_of_le
     (fun _ ↦ Real.rpow_nonneg (Real.cosh_pos _).le _)
     (cosh_dist_smul_rpow_neg_le_majorant N z w (by linarith))
 
-/-- **Lattice-point estimate for `Γ₀(N)`.** For `1 < σ`, the orbit sum
-`∑_{γ ∈ Γ₀(N) / {±1}} (cosh d(z, γ w))^{-σ}` is at most `(2 Im w)^σ M(Im w, σ) E_N(z, σ)`, where
-`M(b, σ) = ∫ (t² + b²)^{-σ} dt + 2 b^{-2σ}` and `E_N` is the real-analytic Eisenstein series at
-`∞`. -/
+/-- *Lattice-point estimate for $`\Gamma_0(N)`.* For $`1 < \sigma`, the orbit sum
+$`\sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} (\cosh d(z, \gamma w))^{-\sigma}` is at most
+$`(2 \operatorname{Im} w)^{\sigma} M(\operatorname{Im} w, \sigma) E_N(z, \sigma)`, where
+$`M(b, \sigma) = \int (t^2 + b^2)^{-\sigma} \, dt + 2 b^{-2\sigma}` and $`E_N` is the real-analytic
+Eisenstein series at $`\infty`. -/
 theorem tsum_cosh_dist_smul_rpow_neg_le (N : ℕ) (z w : ℍ) {σ : ℝ} (hσ : 1 < σ) :
     ∑' γ : Gamma0Projective N, Real.cosh (dist z ((γ : PSL(2, ℤ)) • w)) ^ (-σ) ≤
       (2 * w.im) ^ σ * ((∫ t : ℝ, (t ^ 2 + w.im ^ 2) ^ (-σ)) + 2 * w.im ^ (-2 * σ)) *
@@ -224,8 +243,8 @@ theorem tsum_cosh_dist_smul_rpow_neg_le (N : ℕ) (z w : ℍ) {σ : ℝ} (hσ : 
         rw [tsum_mul_right, tsum_mul_left, realAnalyticEisenstein_def]
         ring
 
-/-- The orbit `Γ₀(N) w` is locally finite: `cosh d(z, γ w) → ∞` as `γ` leaves every finite subset of
-`Γ₀(N) / {±1}`. -/
+/-- The orbit $`\Gamma_0(N) w` is locally finite: $`\cosh d(z, \gamma w) \to \infty` as $`\gamma`
+leaves every finite subset of $`\Gamma_0(N) / \{\pm 1\}`. -/
 theorem tendsto_cosh_dist_smul_cofinite_atTop (N : ℕ) (z w : ℍ) :
     Tendsto (fun γ : Gamma0Projective N ↦ Real.cosh (dist z ((γ : PSL(2, ℤ)) • w)))
       cofinite atTop := by
@@ -236,8 +255,8 @@ theorem tendsto_cosh_dist_smul_cofinite_atTop (N : ℕ) (z w : ℍ) :
   refine le_trans (le_max_left B 1) (not_lt.1 fun hlt ↦ hγ.not_ge ?_)
   exact (Real.rpow_lt_rpow_of_neg (Real.cosh_pos _) hlt (by norm_num)).le
 
-/-- Only finitely many `γ ∈ Γ₀(N) / {±1}` move `w` into the closed hyperbolic ball of radius `R`
-around `z`. -/
+/-- Only finitely many $`\gamma \in \Gamma_0(N) / \{\pm 1\}` move {lean}`w` into the closed
+hyperbolic ball of radius {lean}`R` around {lean}`z`. -/
 theorem finite_setOf_dist_smul_le (N : ℕ) (z w : ℍ) (R : ℝ) :
     {γ : Gamma0Projective N | dist z ((γ : PSL(2, ℤ)) • w) ≤ R}.Finite := by
   refine (eventually_cofinite.1 ((tendsto_cosh_dist_smul_cofinite_atTop N z w).eventually_gt_atTop
@@ -252,23 +271,25 @@ section Green
 
 variable {s : ℂ}
 
-/-- **The automorphic Green function of level `N`**,
-`G_{N,s}(z, w) = ∑_{γ ∈ Γ₀(N) / {±1}} g_s(z, γ w)`, where `g_s` is the point-pair invariant
-`TauCeti.UpperHalfPlane.pointPairInvariant` and the sum runs over the image of `Γ₀(N)` in
-`PSL(2, ℤ)`. The series converges absolutely for `1 < re s`
-(`TauCeti.UpperHalfPlane.hasSum_automorphicGreen`); outside this range the value carries no
-meaning. For `z` in the orbit `Γ₀(N) w`, the summand with `γ w = z` is the junk value `0`. -/
+/-- *The automorphic Green function of level {lean}`N`*,
+$`G_{N,s}(z, w) = \sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} g_s(z, \gamma w)`, where $`g_s` is the
+point-pair invariant {name}`TauCeti.UpperHalfPlane.pointPairInvariant` and the sum runs over the
+image of $`\Gamma_0(N)` in $`\operatorname{PSL}(2, \mathbb{Z})`. The series converges absolutely for
+{lean}`1 < re s` ({forward}`TauCeti.UpperHalfPlane.hasSum_automorphicGreen`); outside this range the
+value carries no meaning. For {lean}`z` in the orbit $`\Gamma_0(N) w`, the summand with
+$`\gamma w = z` is the junk value $`0`. -/
 def automorphicGreen (N : ℕ) (s : ℂ) (z w : ℍ) : ℂ :=
   ∑' γ : Gamma0Projective N, pointPairInvariant s z ((γ : PSL(2, ℤ)) • w)
 
-/-- Unfolds `TauCeti.UpperHalfPlane.automorphicGreen` as a sum over `Γ₀(N) / {±1}`. -/
+/-- Unfolds {name}`TauCeti.UpperHalfPlane.automorphicGreen` as a sum over
+$`\Gamma_0(N) / \{\pm 1\}`. -/
 theorem automorphicGreen_def (N : ℕ) (s : ℂ) (z w : ℍ) :
     automorphicGreen N s z w =
       ∑' γ : Gamma0Projective N, pointPairInvariant s z ((γ : PSL(2, ℤ)) • w) :=
   (rfl)
 
-/-- **Absolute convergence of the automorphic Green function.** For `1 < re s` the series
-`∑_{γ ∈ Γ₀(N) / {±1}} ‖g_s(z, γ w)‖` converges. -/
+/-- *Absolute convergence of the automorphic Green function.* For {lean}`1 < re s` the series
+$`\sum_{\gamma \in \Gamma_0(N) / \{\pm 1\}} \lVert g_s(z, \gamma w) \rVert` converges. -/
 theorem summable_norm_pointPairInvariant_smul (N : ℕ) (hs : 1 < s.re) (z w : ℍ) :
     Summable fun γ : Gamma0Projective N ↦ ‖pointPairInvariant s z ((γ : PSL(2, ℤ)) • w)‖ := by
   have hν : -1 < (s - 1).re := by simp; linarith
@@ -279,14 +300,14 @@ theorem summable_norm_pointPairInvariant_smul (N : ℕ) (hs : 1 < s.re) (z w : �
   simp only [pointPairInvariant_def, norm_mul]
   exact hQ.norm_left.const_mul_left _
 
-/-- The defining series of the automorphic Green function converges to it for `1 < re s`. -/
+/-- The defining series of the automorphic Green function converges to it for {lean}`1 < re s`. -/
 theorem hasSum_automorphicGreen (N : ℕ) (hs : 1 < s.re) (z w : ℍ) :
     HasSum (fun γ : Gamma0Projective N ↦ pointPairInvariant s z ((γ : PSL(2, ℤ)) • w))
       (automorphicGreen N s z w) :=
   (summable_norm_pointPairInvariant_smul N hs z w).of_norm.hasSum
 
-/-- **`Γ₀(N)`-invariance in the first variable**: `G_{N,s}(γ z, w) = G_{N,s}(z, w)` for
-`γ ∈ Γ₀(N)`. -/
+/-- *$`\Gamma_0(N)`-invariance in the first variable*: $`G_{N,s}(\gamma z, w) = G_{N,s}(z, w)` for
+$`\gamma \in \Gamma_0(N)`. -/
 theorem automorphicGreen_smul_left {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N)
     (s : ℂ) (z w : ℍ) : automorphicGreen N s (γ • z) w = automorphicGreen N s z w := by
   let g : Gamma0Projective N := ⟨(γ : PSL(2, ℤ)), (mem_Gamma0Projective_mk N γ).mpr hγ⟩
@@ -296,8 +317,8 @@ theorem automorphicGreen_smul_left {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Con
   simp only [Equiv.coe_mulLeft, Subgroup.coe_mul, mul_smul, g, UpperHalfPlane.pslMk_smul,
     pointPairInvariant_smul]
 
-/-- **`Γ₀(N)`-invariance in the second variable**: `G_{N,s}(z, γ w) = G_{N,s}(z, w)` for
-`γ ∈ Γ₀(N)`. -/
+/-- *$`\Gamma_0(N)`-invariance in the second variable*: $`G_{N,s}(z, \gamma w) = G_{N,s}(z, w)` for
+$`\gamma \in \Gamma_0(N)`. -/
 theorem automorphicGreen_smul_right {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N)
     (s : ℂ) (z w : ℍ) : automorphicGreen N s z (γ • w) = automorphicGreen N s z w := by
   let g : Gamma0Projective N := ⟨(γ : PSL(2, ℤ)), (mem_Gamma0Projective_mk N γ).mpr hγ⟩
@@ -306,7 +327,7 @@ theorem automorphicGreen_smul_right {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Co
   refine tsum_congr fun δ ↦ ?_
   simp only [Equiv.coe_mulRight, Subgroup.coe_mul, mul_smul, g, UpperHalfPlane.pslMk_smul]
 
-/-- **Symmetry of the automorphic Green function**: `G_{N,s}(z, w) = G_{N,s}(w, z)`. -/
+/-- *Symmetry of the automorphic Green function*: $`G_{N,s}(z, w) = G_{N,s}(w, z)`. -/
 theorem automorphicGreen_comm (N : ℕ) (s : ℂ) (z w : ℍ) :
     automorphicGreen N s z w = automorphicGreen N s w z := by
   rw [automorphicGreen_def, automorphicGreen_def, ← (Equiv.inv (Gamma0Projective N)).tsum_eq

@@ -16,38 +16,43 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.WLOG
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent for positive Markoff triples and Markoff's theorem
 
-Let `1 ≤ a ≤ b ≤ c` be integers with `a² + b² + c² = 3abc` and `(a, b, c) ≠ (1, 1, 1)`. As a
-quadratic in its last coordinate, the Markoff equation has the roots `c` and `c' = 3ab - c`, and
-the value of that quadratic at `b` is `a² + (2 - 3a) b² ≤ 0`. Hence `c` is the unique largest
-coordinate and the other root satisfies `0 < c' ≤ b < c`, with `c' = b` only for `(1, 1, 2)`.
-So the Vieta move in the position of the largest coordinate strictly decreases it, while the
-other two moves strictly increase it.
+Let $`1 \le a \le b \le c` be integers with $`a^2 + b^2 + c^2 = 3abc` and
+$`(a, b, c) \ne (1, 1, 1)`. As a quadratic in its last coordinate, the Markoff equation has the
+roots $`c` and $`c' = 3ab - c`, and the value of that quadratic at $`b` is
+$`a^2 + (2 - 3a) b^2 \le 0`. Hence $`c` is the unique largest coordinate and the other root
+satisfies $`0 < c' \le b < c`, with $`c' = b` only for $`(1, 1, 2)`. So the Vieta move in the
+position of the largest coordinate strictly decreases it, while the other two moves strictly
+increase it.
 
-Descending along these moves proves **Markoff's theorem**: every positive Markoff triple is
-obtained from `(1, 1, 1)` by a finite word in the Vieta moves `R₀, R₁, R₂`, with no coordinate
+Descending along these moves proves *Markoff's theorem*: every positive Markoff triple is
+obtained from $`(1, 1, 1)` by a finite word in the Vieta moves $`R_0, R_1, R_2`, with no coordinate
 permutations. Equivalently, the Markoff graph on the positive triples is connected.
 
 ## Main results
 
-* `TauCeti.three_mul_mul_sub_le_of_markoff`, `TauCeti.lt_of_markoff`,
-  `TauCeti.three_mul_mul_sub_lt_of_markoff`, `TauCeti.three_mul_mul_sub_eq_iff_of_markoff`:
-  the descent inequality for an increasing positive Markoff triple.
-* `TauCeti.markoffVieta_apply_self_lt`: the move in the position of a largest coordinate
-  strictly decreases it, unless the triple is `(1, 1, 1)`.
-* `TauCeti.lt_markoffVieta_apply_self_of_ne`: the other two moves strictly increase it.
-* `TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`: Markoff's theorem, the positive
-  Markoff triples are exactly the words in the moves applied to `(1, 1, 1)`.
-* `TauCeti.markoffGraph_connected`: the Markoff graph is connected.
+* {forward}`TauCeti.three_mul_mul_sub_le_of_markoff`, {forward}`TauCeti.lt_of_markoff`,
+  {forward}`TauCeti.three_mul_mul_sub_lt_of_markoff`,
+  {forward}`TauCeti.three_mul_mul_sub_eq_iff_of_markoff`: the descent inequality for an increasing
+  positive Markoff triple.
+* {forward}`TauCeti.markoffVieta_apply_self_lt`: the move in the position of a largest coordinate
+  strictly decreases it, unless the triple is $`(1, 1, 1)`.
+* {forward}`TauCeti.lt_markoffVieta_apply_self_of_ne`: the other two moves strictly increase it.
+* {forward}`TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`: Markoff's theorem, the positive
+  Markoff triples are exactly the words in the moves applied to $`(1, 1, 1)`.
+* {forward}`TauCeti.markoffGraph_connected`: the Markoff graph is connected.
 
 ## References
 
-* Y. Zhang, *Congruence and uniqueness of certain Markoff numbers*, Acta Arith. 128 (2007), §1,
+* Y. Zhang, _Congruence and uniqueness of certain Markoff numbers_, Acta Arith. 128 (2007), §1,
   Theorem A and the descent inequality after it.
-* Y. Zhang, *An elementary proof of Markoff conjecture for prime powers*, §3. The descent there
+* Y. Zhang, _An elementary proof of Markoff conjecture for prime powers_, §3. The descent there
   is on the sum of the coordinates; we descend in the position of the largest coordinate, so no
   rearrangement of the coordinates is needed.
 -/
@@ -62,8 +67,8 @@ section Inequality
 
 variable {a b c : ℤ}
 
-/-- If the quadratic `t² - 3abt + a² + b²` vanishes at `t = b` with `0 < a ≤ b`, then
-`a = b = 1`. -/
+/-- If the quadratic $`t^2 - 3abt + a^2 + b^2` vanishes at $`t = b` with $`0 < a \le b`, then
+$`a = b = 1`. -/
 private lemma eq_one_and_eq_one_of_markoff_root {a b : ℤ} (h : a ^ 2 + 2 * b ^ 2 = 3 * a * b ^ 2)
     (ha : 0 < a) (hab : a ≤ b) : a = 1 ∧ b = 1 := by
   have hb : 0 < b := ha.trans_le hab
@@ -73,7 +78,7 @@ private lemma eq_one_and_eq_one_of_markoff_root {a b : ℤ} (h : a ^ 2 + 2 * b ^
   subst ha1
   exact ⟨rfl, by nlinarith⟩
 
-/-- The other root `3ab - c` of a Markoff triple with `0 < c` is positive. -/
+/-- The other root $`3ab - c` of a Markoff triple with $`0 < c` is positive. -/
 theorem three_mul_mul_sub_pos_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c)
     (hc : 0 < c) : 0 < 3 * a * b - c := by
   have hmul : c * (3 * a * b - c) = a ^ 2 + b ^ 2 := by linear_combination -h
@@ -85,7 +90,7 @@ theorem three_mul_mul_sub_pos_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b 
     nlinarith
   exact pos_of_mul_pos_right (hmul ▸ hab) hc.le
 
-/-- In an increasing positive Markoff triple `a ≤ b ≤ c` other than `(1, 1, 1)`, the last
+/-- In an increasing positive Markoff triple $`a \le b \le c` other than $`(1, 1, 1)`, the last
 coordinate is strictly largest. -/
 theorem lt_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c) (ha : 0 < a) (hab : a ≤ b)
     (hbc : b ≤ c) (hne : ¬(a = 1 ∧ b = 1 ∧ c = 1)) : b < c := by
@@ -94,8 +99,8 @@ theorem lt_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c) (ha : 0 < a) (
   obtain ⟨rfl, rfl⟩ := eq_one_and_eq_one_of_markoff_root (by linear_combination h) ha hab
   exact ⟨rfl, rfl, rfl⟩
 
-/-- **The descent inequality.** In an increasing positive Markoff triple `a ≤ b ≤ c` other than
-`(1, 1, 1)`, the other root `3ab - c` in the last coordinate is at most `b`. -/
+/-- *The descent inequality.* In an increasing positive Markoff triple $`a \le b \le c` other than
+$`(1, 1, 1)`, the other root $`3ab - c` in the last coordinate is at most {lean}`b`. -/
 theorem three_mul_mul_sub_le_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c)
     (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c) (hne : ¬(a = 1 ∧ b = 1 ∧ c = 1)) :
     3 * a * b - c ≤ b := by
@@ -112,7 +117,8 @@ theorem three_mul_mul_sub_le_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b *
     mul_pos_of_neg_of_neg (by linarith) (by linarith)
   linarith
 
-/-- The other root `3ab - c` equals the middle coordinate `b` only for the triple `(1, 1, 2)`. -/
+/-- The other root $`3ab - c` equals the middle coordinate {lean}`b` only for the triple
+$`(1, 1, 2)`. -/
 theorem three_mul_mul_sub_eq_iff_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c)
     (ha : 0 < a) (hab : a ≤ b) : 3 * a * b - c = b ↔ a = 1 ∧ b = 1 ∧ c = 2 := by
   constructor
@@ -123,8 +129,8 @@ theorem three_mul_mul_sub_eq_iff_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a *
   · rintro ⟨rfl, rfl, rfl⟩
     norm_num
 
-/-- In a positive Markoff triple other than `(1, 1, 1)` whose last coordinate `c` is a largest
-one, the other root `3ab - c` in that coordinate is strictly smaller than `c`. -/
+/-- In a positive Markoff triple other than $`(1, 1, 1)` whose last coordinate {lean}`c` is a
+largest one, the other root $`3ab - c` in that coordinate is strictly smaller than {lean}`c`. -/
 theorem three_mul_mul_sub_lt_of_markoff (h : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c)
     (ha : 0 < a) (hb : 0 < b) (hac : a ≤ c) (hbc : b ≤ c) (hne : ¬(a = 1 ∧ b = 1 ∧ c = 1)) :
     3 * a * b - c < c := by
@@ -140,14 +146,14 @@ end Inequality
 
 variable {x : Fin 3 → ℤ} {i j : Fin 3}
 
-/-- The Markoff equation read with the `i`-th coordinate in the last position. -/
+/-- The Markoff equation read with the {lean}`i`-th coordinate in the last position. -/
 private lemma markoff_rotate {x : Fin 3 → ℤ} (hx : x ∈ markoffSet ℤ) (i : Fin 3) :
     x (i + 1) ^ 2 + x (i + 2) ^ 2 + x i ^ 2 = 3 * x (i + 1) * x (i + 2) * x i := by
   rw [mem_markoffSet] at hx
   fin_cases i <;> simp <;> linear_combination hx
 
-/-- **Descent.** If `x_i` is a largest coordinate of a positive Markoff triple `x ≠ (1, 1, 1)`,
-then the Vieta move `R_i` strictly decreases it. -/
+/-- *Descent.* If $`x_i` is a largest coordinate of a positive Markoff triple $`x \ne (1, 1, 1)`,
+then the Vieta move $`R_i` strictly decreases it. -/
 theorem markoffVieta_apply_self_lt (hx : x ∈ positiveMarkoffTriples) (hmax : ∀ j, x j ≤ x i)
     (hne : x ≠ 1) : markoffVieta i x i < x i := by
   obtain ⟨hx, hpos⟩ := mem_positiveMarkoffTriples.mp hx
@@ -157,9 +163,9 @@ theorem markoffVieta_apply_self_lt (hx : x ∈ positiveMarkoffTriples) (hmax : �
   ext j
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- If `x_i` is a largest coordinate of a triple of positive integers, for instance of a positive
+/-- If $`x_i` is a largest coordinate of a triple of positive integers, for instance of a positive
 Markoff triple, the Vieta moves in the other two positions produce a coordinate strictly larger
-than `x_i`. -/
+than $`x_i`. -/
 theorem lt_markoffVieta_apply_self_of_ne (hpos : ∀ k, 0 < x k) (hmax : ∀ k, x k ≤ x i)
     (hji : j ≠ i) : x i < markoffVieta j x j := by
   have h0 := hpos 0
@@ -168,7 +174,7 @@ theorem lt_markoffVieta_apply_self_of_ne (hpos : ∀ k, 0 < x k) (hmax : ∀ k, 
   rw [markoffVieta_apply_self]
   fin_cases i <;> fin_cases j <;> simp at hji hmax ⊢ <;> nlinarith [hmax 0, hmax 1, hmax 2]
 
-/-- Every positive Markoff triple other than `(1, 1, 1)` has a Vieta move that strictly decreases
+/-- Every positive Markoff triple other than $`(1, 1, 1)` has a Vieta move that strictly decreases
 one of its coordinates. -/
 theorem exists_markoffVieta_apply_self_lt (hx : x ∈ positiveMarkoffTriples) (hne : x ≠ 1) :
     ∃ i, markoffVieta i x i < x i := by
@@ -177,15 +183,15 @@ theorem exists_markoffVieta_apply_self_lt (hx : x ∈ positiveMarkoffTriples) (h
 
 /-! ### Markoff's theorem -/
 
-/-- Every word in the Vieta moves applied to `(1, 1, 1)` is a positive Markoff triple. -/
+/-- Every word in the Vieta moves applied to $`(1, 1, 1)` is a positive Markoff triple. -/
 theorem foldr_markoffVieta_mem_positiveMarkoffTriples (l : List (Fin 3)) :
     l.foldr markoffVieta 1 ∈ positiveMarkoffTriples := by
   induction l with
   | nil => exact one_mem_positiveMarkoffTriples
   | cons i l ih => exact markoffVieta_mem_positiveMarkoffTriples ih i
 
-/-- **Markoff's theorem.** Every positive Markoff triple `x` is obtained from `(1, 1, 1)` by a
-finite word in the Vieta moves: `x = R_{i₁} (R_{i₂} ⋯ (R_{i_k} (1, 1, 1)))`. No coordinate
+/-- *Markoff's theorem.* Every positive Markoff triple {lean}`x` is obtained from $`(1, 1, 1)` by a
+finite word in the Vieta moves: $`x = R_{i_1} (R_{i_2} \cdots (R_{i_k} (1, 1, 1)))`. No coordinate
 permutation is needed. -/
 theorem exists_foldr_markoffVieta_eq (hx : x ∈ positiveMarkoffTriples) :
     ∃ l : List (Fin 3), l.foldr markoffVieta 1 = x := by
@@ -205,15 +211,15 @@ theorem exists_foldr_markoffVieta_eq (hx : x ∈ positiveMarkoffTriples) :
   obtain ⟨l, hl⟩ := ih _ hlt hx' rfl
   exact ⟨i :: l, by rw [List.foldr_cons, hl, markoffVieta_markoffVieta]⟩
 
-/-- **Markoff's theorem**, as a characterisation: the positive Markoff triples are exactly the
-words in the Vieta moves applied to `(1, 1, 1)`. -/
+/-- *Markoff's theorem*, as a characterisation: the positive Markoff triples are exactly the
+words in the Vieta moves applied to $`(1, 1, 1)`. -/
 theorem mem_positiveMarkoffTriples_iff_exists_foldr :
     x ∈ positiveMarkoffTriples ↔ ∃ l : List (Fin 3), l.foldr markoffVieta 1 = x :=
   ⟨exists_foldr_markoffVieta_eq, fun ⟨l, hl⟩ =>
     hl ▸ foldr_markoffVieta_mem_positiveMarkoffTriples l⟩
 
 /-- The integer Markoff graph is connected: every positive Markoff triple is joined to
-`(1, 1, 1)` by a path of Vieta moves. -/
+$`(1, 1, 1)` by a path of Vieta moves. -/
 theorem markoffGraph_connected : markoffGraph.Connected := by
   rw [SimpleGraph.connected_iff_exists_forall_reachable]
   refine ⟨⟨1, one_mem_positiveMarkoffTriples⟩, fun ⟨x, hx⟩ => ?_⟩

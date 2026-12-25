@@ -13,61 +13,76 @@ public import TauCeti.NumberTheory.LocalField.Teichmuller
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
 public import TauCeti.RingTheory.Valuation.Discrete.UnitPart
 public import TauCeti.Topology.Algebra.Group.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure of the multiplicative group of a local field
 
-For a nonarchimedean local field `K` with residue field of cardinality `q`, this file proves the
-two splittings of the multiplicative group `Kˣ`:
+For a nonarchimedean local field $`K` with residue field of cardinality $`q`, this file proves the
+two splittings of the multiplicative group $`K^x`:
 
-* a choice of uniformizer `ϖ` gives an isomorphism of topological groups
-  `Kˣ ≃ₜ* ℤ × U(K,0)`, `x ↦ (v_K(x), x ϖ^{-v_K(x)})`, where `U(K,0) = 𝒪[K]ˣ` is the depth-zero
-  step of the unit filtration and the first factor is the normalized valuation;
+* a choice of uniformizer $`\varpi` gives an isomorphism of topological groups
+  $`K^\times \simeq_{t*} \mathbb{Z} \times U(K,0)`, $`x \mapsto (v_K(x), x \varpi^{-v_K(x)})`, where
+  $`U(K,0) = \mathcal{O}[K]^x` is the depth-zero step of the unit filtration and the first factor is
+  the normalized valuation;
 * with no choice at all, the Teichmüller lift gives an isomorphism of topological groups
-  `U(K,0) ≃ₜ* μ_{q-1}(K) × U(K,1)`, whose first component is the Teichmüller representative of
-  the residue class.
+  $`U(K,0) \simeq_{t*} \mu_{q-1}(K) \times U(K,1)`, whose first component is the Teichmüller
+  representative of the residue class.
 
-Together they describe `Kˣ` as `ℤ × μ_{q-1}(K) × U(K,1)`, which reduces questions about `Kˣ`,
-such as the count of its power classes, to the group of principal units `U(K,1)`.
+Together they describe $`K^x` as $`\mathbb{Z} \times \mu_{q-1}(K) \times U(K,1)`, which reduces
+questions about $`K^x`, such as the count of its power classes, to the group of principal units
+$`U(K,1)`.
 
 ## Main definitions
 
-* `TauCeti.unitsEquivIntProd`: the splitting `Kˣ ≃ₜ* ℤ × U(K,0)` attached to a uniformizer.
-* `TauCeti.unitFiltrationZeroEquivProd`: the splitting `U(K,0) ≃ₜ* μ_{q-1}(K) × U(K,1)`.
+* {forward}`TauCeti.unitsEquivIntProd`: the splitting
+  $`K^\times \simeq_{t*} \mathbb{Z} \times U(K,0)` attached to a uniformizer.
+* {forward}`TauCeti.unitFiltrationZeroEquivProd`: the splitting
+  $`U(K,0) \simeq_{t*} \mu_{q-1}(K) \times U(K,1)`.
 
 ## Main results
 
-* `TauCeti.ker_normalizedValuation` and `TauCeti.continuous_normalizedValuation`: the normalized
-  valuation is a continuous homomorphism with kernel `U(K,0)`.
-* `TauCeti.isLocallyConstant_normalizedAbsoluteValue_units`: consequently, the normalized
-  absolute value is locally constant on `Kˣ`.
-* `TauCeti.normalizedValuation_comp_zpowersHom`: a uniformizer splits the normalized valuation.
-* `TauCeti.instSigmaCompactSpaceUnits`: `Kˣ` is σ-compact.
-* `TauCeti.existsUnique_eq_zpow_mul`: every `x : Kˣ` is uniquely `ϖ ^ n * u` with `u ∈ U(K,0)`.
-* `TauCeti.coe_unitsEquivIntProd_apply_snd_eq_mul` and `TauCeti.unitsEquivIntProd_trans_prodShear`:
-  how the splitting changes with the uniformizer; the splittings attached to `ϖ` and `ϖ'` differ
-  by the shear `(n, u) ↦ (n, (ϖ ϖ'⁻¹) ^ n u)` of `ℤ × U(K,0)`.
-* `TauCeti.unitFiltration_zero_sup_zpowers_eq_top`: `U(K,0)` and a uniformizer generate `Kˣ`.
-* `TauCeti.unitFiltration_sup_zpowers_inf_unitFiltration_zero` and
-  `TauCeti.index_unitFiltration_sup_zpowers`: the subgroup `U(K,i) · ϖ ^ ℤ` meets `U(K,0)` in
-  `U(K,i)`, and its index in `Kˣ` is `[U(K,0) : U(K,i)]`.
-* `TauCeti.rootsOfUnityAlgebraMulEquivUnitsResidueField_unitFiltrationZeroEquivProd_apply_fst`:
-  the root-of-unity component of `u ∈ U(K,0)` has the same residue class as `u`.
-* `TauCeti.unitFiltrationZeroEquivProd_apply_inclusion`: a principal unit splits as `(1, u)`.
-* `Valuation.coe_unitPart_eq_unitsEquivIntProd_snd`: the uniformizer splitting's unit component
-  agrees with the unit part of any integer-valued valuation with the same normalized order.
+* {forward}`TauCeti.ker_normalizedValuation` and {forward}`TauCeti.continuous_normalizedValuation`:
+  the normalized valuation is a continuous homomorphism with kernel $`U(K,0)`.
+* {forward}`TauCeti.isLocallyConstant_normalizedAbsoluteValue_units`: consequently, the normalized
+  absolute value is locally constant on $`K^x`.
+* {forward}`TauCeti.normalizedValuation_comp_zpowersHom`: a uniformizer splits the normalized
+  valuation.
+* {forward}`TauCeti.instSigmaCompactSpaceUnits`: $`K^x` is σ-compact.
+* {forward}`TauCeti.existsUnique_eq_zpow_mul`: every $`x : K^x` is uniquely $`\varpi^n \cdot u` with
+  $`u \in U(K,0)`.
+* {forward}`TauCeti.coe_unitsEquivIntProd_apply_snd_eq_mul` and
+  {forward}`TauCeti.unitsEquivIntProd_trans_prodShear`: how the splitting changes with the
+  uniformizer; the splittings attached to $`\varpi` and $`\varpi'` differ by the shear
+  $`(n, u) \mapsto (n, (\varpi \varpi'^{-1})^n u)` of $`\mathbb{Z} \times U(K,0)`.
+* {forward}`TauCeti.unitFiltration_zero_sup_zpowers_eq_top`: $`U(K,0)` and a uniformizer generate
+  $`K^x`.
+* {forward}`TauCeti.unitFiltration_sup_zpowers_inf_unitFiltration_zero` and
+  {forward}`TauCeti.index_unitFiltration_sup_zpowers`: the subgroup
+  $`U(K,i) \cdot \varpi^{\mathbb{Z}}` meets $`U(K,0)` in $`U(K,i)`, and its index in $`K^x` is
+  $`[U(K,0) : U(K,i)]`.
+* {forward}`TauCeti.rootsOfUnityAlgebraMulEquivUnitsResidueField_unitFiltrationZeroEquivProd_apply_fst`:
+  the root-of-unity component of $`u \in U(K,0)` has the same residue class as $`u`.
+* {forward}`TauCeti.unitFiltrationZeroEquivProd_apply_inclusion`: a principal unit splits as
+  $`(1, u)`.
+* {forward}`Valuation.coe_unitPart_eq_unitsEquivIntProd_snd`: the uniformizer splitting's unit
+  component agrees with the unit part of any integer-valued valuation with the same normalized
+  order.
 
 ## Implementation notes
 
-A uniformizer is taken to be any `ϖ : Kˣ` with `normalizedValuation K ϖ = ofAdd 1`; an
-irreducible element of `𝒪[K]` provides one by `TauCeti.normalizedValuation_irreducible`. All the
-groups involved are subgroups of `Kˣ` with the subspace topology, and `ℤ` is written
-multiplicatively as `Multiplicative ℤ`, with its discrete topology.
+A uniformizer is taken to be any $`\varpi : K^x` with
+$`\operatorname{normalizedValuation}(K, \varpi) = \operatorname{ofAdd}(1)`; an irreducible element
+of $`\mathcal{O}[K]` provides one by {name}`TauCeti.normalizedValuation_irreducible`. All the groups
+involved are subgroups of $`K^x` with the subspace topology, and $`\mathbb{Z}` is written
+multiplicatively as {lean}`Multiplicative ℤ`, with its discrete topology.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §§4–5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5, Proposition 5.3.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §§4–5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5, Proposition 5.3.
 -/
 
 public section
@@ -83,22 +98,22 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 section NormalizedValuation
 
-/-- The kernel of the normalized valuation is the depth-zero step `U(K,0) = 𝒪[K]ˣ` of the unit
-filtration. -/
+/-- The kernel of the normalized valuation is the depth-zero step $`U(K,0) = \mathcal{O}[K]^x` of
+the unit filtration. -/
 theorem ker_normalizedValuation : (normalizedValuation K).ker = unitFiltration K 0 :=
   Subgroup.ext fun x ↦ by
     rw [MonoidHom.mem_ker, normalizedValuation_eq_one_iff, mem_unitFiltration_zero]
 
-/-- The normalized valuation is continuous for the discrete topology on `ℤ`: it is constant on the
-cosets of the open subgroup `U(K,0)`. -/
+/-- The normalized valuation is continuous for the discrete topology on $`\mathbb{Z}`: it is
+constant on the cosets of the open subgroup $`U(K,0)`. -/
 theorem continuous_normalizedValuation : Continuous (normalizedValuation K) :=
   continuous_of_continuousAt_one _ <| continuousAt_const.congr <|
     mem_of_superset (unitFiltration_mem_nhds_one 0) fun x hx ↦
       (((ker_normalizedValuation K).ge hx : x ∈ (normalizedValuation K).ker).trans
         (normalizedValuation K).map_one.symm).symm
 
-/-- The normalized absolute value `x ↦ |x|` is locally constant on `Kˣ`: it is a function of the
-continuous normalized valuation, which takes values in the discrete group `ℤ`. -/
+/-- The normalized absolute value $`x \mapsto |x|` is locally constant on $`K^x`: it is a function
+of the continuous normalized valuation, which takes values in the discrete group $`\mathbb{Z}`. -/
 theorem isLocallyConstant_normalizedAbsoluteValue_units :
     IsLocallyConstant fun x : Kˣ ↦ normalizedAbsoluteValue K (x : K) := by
   have hv : IsLocallyConstant (normalizedValuation K) :=
@@ -107,7 +122,7 @@ theorem isLocallyConstant_normalizedAbsoluteValue_units :
   simpa only [Function.comp_def, normalizedAbsoluteValue_coe] using
     hv.comp fun n : Multiplicative ℤ ↦ (Nat.card 𝓀[K] : ℚ≥0) ^ (-n.toAdd)
 
-/-- The normalized valuation vanishes on `U(K,0)`. -/
+/-- The normalized valuation vanishes on $`U(K,0)`. -/
 @[simp]
 theorem normalizedValuation_coe_unitFiltration_zero (u : unitFiltration K 0) :
     normalizedValuation K u = 1 :=
@@ -119,23 +134,24 @@ section Uniformizer
 
 variable {K} {ϖ : Kˣ}
 
-/-- A uniformizer splits the normalized valuation: `v_K(ϖ ^ n) = n`. -/
+/-- A uniformizer splits the normalized valuation: $`v_K(\varpi^n) = n`. -/
 theorem normalizedValuation_comp_zpowersHom (hϖ : normalizedValuation K ϖ = .ofAdd 1) :
     (normalizedValuation K).comp (zpowersHom Kˣ ϖ) = .id _ := by
   ext
   simp [hϖ]
 
-/-- The unit part `x ϖ^{-v_K(x)}` of `x : Kˣ` lies in `U(K,0)`. -/
+/-- The unit part $`x \varpi^{-v_K(x)}` of $`x : K^x` lies in $`U(K,0)`. -/
 theorem mul_zpow_neg_mem_unitFiltration_zero (hϖ : normalizedValuation K ϖ = .ofAdd 1)
     (x : Kˣ) :
     x * ϖ ^ (-(normalizedValuation K x).toAdd) ∈ unitFiltration K 0 := by
   rw [← ker_normalizedValuation, MonoidHom.mem_ker, map_mul,
     normalizedValuation_zpow_of_eq_ofAdd_one hϖ, ofAdd_neg, ofAdd_toAdd, mul_inv_cancel]
 
-/-- The **tame unit** `(-1) ^ (v_K(a) v_K(b)) · b ^ v_K(a) · a ^ (-v_K(b))` of two elements of `Kˣ`
-lies in `U(K,0)`: its normalized valuation is `v_K(b) v_K(a) - v_K(a) v_K(b) = 0`. It is the unit
-`Valuation.tameUnit` of `b` and `a`, read through the normalized valuation, which enters the tame
-formula for the norm-residue symbol. -/
+/-- The *tame unit* $`(-1)^{v_K(a) v_K(b)} \cdot b^v_K(a) \cdot a^{-v_K(b)}` of two elements of
+$`K^x` lies in $`U(K,0)`: its normalized valuation is $`v_K(b) v_K(a) - v_K(a) v_K(b) = 0`. It is
+the unit {name (scope := "TauCeti.RingTheory.Valuation.Discrete.TameSymbol")}`Valuation.tameUnit` of
+{lean}`b` and {lean}`a`, read through the normalized valuation, which enters the tame formula for
+the norm-residue symbol. -/
 theorem neg_one_zpow_mul_zpow_mul_zpow_mem_unitFiltration_zero (a b : Kˣ) :
     (-1) ^ ((normalizedValuation K a).toAdd * (normalizedValuation K b).toAdd) *
         b ^ (normalizedValuation K a).toAdd * a ^ (-(normalizedValuation K b).toAdd) ∈
@@ -145,9 +161,10 @@ theorem neg_one_zpow_mul_zpow_mul_zpow_mem_unitFiltration_zero (a b : Kˣ) :
   simp [normalizedValuation_neg, mul_comm]
 
 variable (K) in
-/-- **The structure of `Kˣ` attached to a uniformizer.** For `ϖ : Kˣ` of normalized valuation
-`1`, the map `x ↦ (v_K(x), x ϖ^{-v_K(x)})` is an isomorphism of topological groups
-`Kˣ ≃ₜ* ℤ × U(K,0)`, with inverse `(n, u) ↦ ϖ ^ n * u`. -/
+/-- *The structure of $`K^x` attached to a uniformizer.* For $`\varpi : K^x` of normalized valuation
+$`1`, the map $`x \mapsto (v_K(x), x \varpi^{-v_K(x)})` is an isomorphism of topological groups
+$`K^\times \simeq_{t*} \mathbb{Z} \times U(K,0)`, with inverse $`(n, u) \mapsto \varpi^n \cdot u`.
+-/
 def unitsEquivIntProd (ϖ : Kˣ) (hϖ : normalizedValuation K ϖ = .ofAdd 1) :
     Kˣ ≃ₜ* Multiplicative ℤ × unitFiltration K 0 where
   toFun x := (normalizedValuation K x,
@@ -171,19 +188,19 @@ def unitsEquivIntProd (ϖ : Kˣ) (hϖ : normalizedValuation K ϖ = .ofAdd 1) :
     (continuous_of_discreteTopology.comp continuous_fst).mul
       (continuous_subtypeVal.comp continuous_snd)
 
-/-- The `ℤ`-component of the uniformizer splitting is the normalized valuation. -/
+/-- The $`\mathbb{Z}`-component of the uniformizer splitting is the normalized valuation. -/
 @[simp]
 theorem unitsEquivIntProd_apply_fst (hϖ : normalizedValuation K ϖ = .ofAdd 1) (x : Kˣ) :
     (unitsEquivIntProd K ϖ hϖ x).1 = normalizedValuation K x :=
   (rfl)
 
-/-- The `U(K,0)`-component of the uniformizer splitting is `x ϖ^{-v_K(x)}`. -/
+/-- The $`U(K,0)`-component of the uniformizer splitting is $`x \varpi^{-v_K(x)}`. -/
 @[simp]
 theorem coe_unitsEquivIntProd_apply_snd (hϖ : normalizedValuation K ϖ = .ofAdd 1) (x : Kˣ) :
     ((unitsEquivIntProd K ϖ hϖ x).2 : Kˣ) = x * ϖ ^ (-(normalizedValuation K x).toAdd) :=
   (rfl)
 
-/-- The inverse of the uniformizer splitting is `(n, u) ↦ ϖ ^ n * u`. -/
+/-- The inverse of the uniformizer splitting is $`(n, u) \mapsto \varpi^n \cdot u`. -/
 @[simp]
 theorem unitsEquivIntProd_symm_apply (hϖ : normalizedValuation K ϖ = .ofAdd 1)
     (p : Multiplicative ℤ × unitFiltration K 0) :
@@ -192,7 +209,7 @@ theorem unitsEquivIntProd_symm_apply (hϖ : normalizedValuation K ϖ = .ofAdd 1)
 
 variable (K) in
 /-- The multiplicative group of a nonarchimedean local field is σ-compact: a uniformizer splitting
-identifies it with `ℤ × U(K,0)`, a countable discrete group times a compact one. -/
+identifies it with $`\mathbb{Z} \times U(K,0)`, a countable discrete group times a compact one. -/
 instance instSigmaCompactSpaceUnits : SigmaCompactSpace Kˣ := by
   obtain ⟨ϖ, hϖ⟩ := normalizedValuation_surjective (K := K) (.ofAdd 1)
   have : CompactSpace (unitFiltration K 0) :=
@@ -200,8 +217,8 @@ instance instSigmaCompactSpaceUnits : SigmaCompactSpace Kˣ := by
   exact isSigmaCompact_univ_iff.1 <| by
     simpa using isSigmaCompact_range (unitsEquivIntProd K ϖ hϖ).symm.continuous
 
-/-- **Uniqueness of the decomposition.** Every `x : Kˣ` is uniquely `ϖ ^ n * u` with `n : ℤ` and
-`u ∈ U(K,0)`. -/
+/-- *Uniqueness of the decomposition.* Every $`x : K^x` is uniquely $`\varpi^n \cdot u` with
+$`n : \mathbb{Z}` and $`u \in U(K,0)`. -/
 theorem existsUnique_eq_zpow_mul (hϖ : normalizedValuation K ϖ = .ofAdd 1) (x : Kˣ) :
     ∃! p : ℤ × unitFiltration K 0, x = ϖ ^ p.1 * p.2 := by
   refine ⟨((unitsEquivIntProd K ϖ hϖ x).1.toAdd, (unitsEquivIntProd K ϖ hϖ x).2), ?_, ?_⟩
@@ -211,8 +228,9 @@ theorem existsUnique_eq_zpow_mul (hϖ : normalizedValuation K ϖ = .ofAdd 1) (x 
     simp only [unitsEquivIntProd_symm_apply, toAdd_ofAdd] at h
     simp [h]
 
-/-- **Changing the uniformizer.** For two uniformizers `ϖ` and `ϖ'`, the unit components of the
-two splittings differ by the power `(ϖ ϖ'⁻¹) ^ v_K(x)` of the unit `ϖ ϖ'⁻¹ ∈ U(K,0)`. -/
+/-- *Changing the uniformizer.* For two uniformizers {lean}`ϖ` and {lean}`ϖ'`, the unit components
+of the two splittings differ by the power $`(\varpi \varpi'^{-1})^v_K(x)` of the unit
+$`\varpi \varpi'^{-1} \in U(K,0)`. -/
 theorem coe_unitsEquivIntProd_apply_snd_eq_mul {ϖ' : Kˣ}
     (hϖ : normalizedValuation K ϖ = .ofAdd 1) (hϖ' : normalizedValuation K ϖ' = .ofAdd 1)
     (x : Kˣ) :
@@ -221,14 +239,15 @@ theorem coe_unitsEquivIntProd_apply_snd_eq_mul {ϖ' : Kˣ}
   simp only [coe_unitsEquivIntProd_apply_snd, mul_zpow, inv_zpow, zpow_neg]
   group
 
-/-- The ratio of two uniformizers lies in `U(K,0)`. -/
+/-- The ratio of two uniformizers lies in $`U(K,0)`. -/
 theorem mul_inv_mem_unitFiltration_zero {ϖ' : Kˣ} (hϖ : normalizedValuation K ϖ = .ofAdd 1)
     (hϖ' : normalizedValuation K ϖ' = .ofAdd 1) : ϖ * ϖ'⁻¹ ∈ unitFiltration K 0 := by
   rw [← ker_normalizedValuation, MonoidHom.mem_ker, map_mul, map_inv, hϖ, hϖ', mul_inv_cancel]
 
-/-- **The splittings attached to two uniformizers differ by a shear.** For uniformizers `ϖ` and
-`ϖ'`, the splitting `Kˣ ≃ₜ* ℤ × U(K,0)` attached to `ϖ'` is the one attached to `ϖ` followed by
-the shear `(n, u) ↦ (n, c ^ n * u)` by the unit `c = ϖ ϖ'⁻¹ ∈ U(K,0)`. -/
+/-- *The splittings attached to two uniformizers differ by a shear.* For uniformizers {lean}`ϖ` and
+{lean}`ϖ'`, the splitting $`K^\times \simeq_{t*} \mathbb{Z} \times U(K,0)` attached to {lean}`ϖ'` is
+the one attached to {lean}`ϖ` followed by the shear $`(n, u) \mapsto (n, c^n \cdot u)` by the unit
+$`c = \varpi \varpi'^{-1} \in U(K,0)`. -/
 theorem unitsEquivIntProd_trans_prodShear {ϖ' : Kˣ} (hϖ : normalizedValuation K ϖ = .ofAdd 1)
     (hϖ' : normalizedValuation K ϖ' = .ofAdd 1) :
     (unitsEquivIntProd K ϖ hϖ).trans (MonoidHom.prodShear
@@ -238,10 +257,10 @@ theorem unitsEquivIntProd_trans_prodShear {ϖ' : Kˣ} (hϖ : normalizedValuation
   ContinuousMulEquiv.ext fun x ↦ Prod.ext (by simp) <| Subtype.ext <| by
     simp [coe_unitsEquivIntProd_apply_snd_eq_mul hϖ hϖ' x, mul_comm]
 
-/-! ### The subgroups `U(K,i) · ϖ ^ ℤ` -/
+/-! ### The subgroups $`U(K,i) \cdot \varpi^{\mathbb{Z}}` -/
 
-/-- Membership in `U(K,i) · ϖ ^ ℤ` for a uniformizer `ϖ`: `x` lies in it exactly when its unit
-part `x ϖ^{-v_K(x)}` lies in `U(K,i)`. -/
+/-- Membership in $`U(K,i) \cdot \varpi^{\mathbb{Z}}` for a uniformizer {lean}`ϖ`: {lean}`x` lies in
+it exactly when its unit part $`x \varpi^{-v_K(x)}` lies in $`U(K,i)`. -/
 theorem mem_unitFiltration_sup_zpowers_iff (hϖ : normalizedValuation K ϖ = .ofAdd 1) {i : ℕ}
     {x : Kˣ} :
     x ∈ unitFiltration K i ⊔ Subgroup.zpowers ϖ ↔
@@ -254,14 +273,15 @@ theorem mem_unitFiltration_sup_zpowers_iff (hϖ : normalizedValuation K ϖ = .of
     exact unitFiltration_antitone (Nat.zero_le i) hu
   simpa [hu0, normalizedValuation_zpow_of_eq_ofAdd_one hϖ, mul_assoc, ← zpow_add] using hu
 
-/-- `Kˣ` is generated by the units of `𝒪[K]` and a uniformizer: `U(K,0) · ϖ ^ ℤ = Kˣ`. -/
+/-- $`K^x` is generated by the units of $`\mathcal{O}[K]` and a uniformizer:
+$`U(K,0) \cdot \varpi^{\mathbb{Z}} = K^x`. -/
 theorem unitFiltration_zero_sup_zpowers_eq_top (hϖ : normalizedValuation K ϖ = .ofAdd 1) :
     unitFiltration K 0 ⊔ Subgroup.zpowers ϖ = ⊤ :=
   eq_top_iff.mpr fun x _ ↦
     (mem_unitFiltration_sup_zpowers_iff hϖ).mpr (mul_zpow_neg_mem_unitFiltration_zero hϖ x)
 
-/-- For `ϖ` of nonzero valuation (for instance a uniformizer), the units of `𝒪[K]` lying in
-`U(K,i) · ϖ ^ ℤ` are those of `U(K,i)`. -/
+/-- For {lean}`ϖ` of nonzero valuation (for instance a uniformizer), the units of $`\mathcal{O}[K]`
+lying in $`U(K,i) \cdot \varpi^{\mathbb{Z}}` are those of $`U(K,i)`. -/
 theorem unitFiltration_sup_zpowers_inf_unitFiltration_zero
     (hϖ : normalizedValuation K ϖ ≠ 1) (i : ℕ) :
     (unitFiltration K i ⊔ Subgroup.zpowers ϖ) ⊓ unitFiltration K 0 = unitFiltration K i := by
@@ -278,8 +298,8 @@ theorem unitFiltration_sup_zpowers_inf_unitFiltration_zero
   have hk : k = 0 := (IsMulTorsionFree.zpow_eq_one_iff_right hϖ).mp hx0'
   simpa [hk] using hu
 
-/-- For `ϖ` of nonzero valuation (for instance a uniformizer), a step `U(K,j)` lies in
-`U(K,i) · ϖ ^ ℤ` exactly when it lies in `U(K,i)`. -/
+/-- For {lean}`ϖ` of nonzero valuation (for instance a uniformizer), a step $`U(K,j)` lies in
+$`U(K,i) \cdot \varpi^{\mathbb{Z}}` exactly when it lies in $`U(K,i)`. -/
 theorem unitFiltration_le_unitFiltration_sup_zpowers_iff
     (hϖ : normalizedValuation K ϖ ≠ 1) {i j : ℕ} :
     unitFiltration K j ≤ unitFiltration K i ⊔ Subgroup.zpowers ϖ ↔
@@ -287,8 +307,8 @@ theorem unitFiltration_le_unitFiltration_sup_zpowers_iff
   conv_rhs => rw [← unitFiltration_sup_zpowers_inf_unitFiltration_zero hϖ i]
   rw [le_inf_iff, and_iff_left (unitFiltration_antitone (Nat.zero_le j))]
 
-/-- For a uniformizer `ϖ`, the index of `U(K,i) · ϖ ^ ℤ` in `Kˣ` is that of `U(K,i)` in
-`U(K,0)`: the valuation coordinate is absorbed by `ϖ ^ ℤ`. -/
+/-- For a uniformizer {lean}`ϖ`, the index of $`U(K,i) \cdot \varpi^{\mathbb{Z}}` in $`K^x` is that
+of $`U(K,i)` in $`U(K,0)`: the valuation coordinate is absorbed by $`\varpi^{\mathbb{Z}}`. -/
 theorem index_unitFiltration_sup_zpowers (hϖ : normalizedValuation K ϖ = .ofAdd 1) (i : ℕ) :
     (unitFiltration K i ⊔ Subgroup.zpowers ϖ).index =
       (unitFiltration K i).relIndex (unitFiltration K 0) := by
@@ -306,7 +326,8 @@ end Uniformizer
 
 section Teichmuller
 
-/-- Reduction `U(K,0) →* 𝓀[K]ˣ`, read through the depth-zero graded piece. -/
+/-- Reduction (a monoid homomorphism from $`U(K,0)` to {lean}`𝓀[K]ˣ`), read through the depth-zero
+graded piece. -/
 private def unitFiltrationZeroReduction : unitFiltration K 0 →* 𝓀[K]ˣ :=
   unitFiltrationGradedZeroEquivResidueFieldUnits.toMonoidHom.comp (QuotientGroup.mk' _)
 
@@ -316,7 +337,7 @@ private theorem ker_unitFiltrationZeroReduction :
   rw [unitFiltrationZeroReduction, MulEquiv.toMonoidHom_eq_coe,
     MonoidHom.ker_mulEquiv_comp, QuotientGroup.ker_mk']
 
-/-- The reduction of an element of `U(K,0)` is the residue class of the corresponding element
+/-- The reduction of an element of $`U(K,0)` is the residue class of the corresponding element
 of the valuation ring. -/
 private theorem coe_unitFiltrationZeroReduction (x : unitFiltration K 0) (y : 𝒪[K])
     (hy : (y : K) = ((x : Kˣ) : K)) :
@@ -327,14 +348,14 @@ private theorem coe_unitFiltrationZeroReduction (x : unitFiltration K 0) (y : �
     ValuationSubring.coe_unitGroupToResidueFieldUnits_apply]
   exact congrArg (Ideal.Quotient.mk _) (Subtype.ext hy.symm)
 
-/-- Roots of unity have valuation one: `μ_n(K) ≤ U(K,0)` for `n ≠ 0`. -/
+/-- Roots of unity have valuation one: $`\mu_n(K) \le U(K,0)` for $`n \ne 0`. -/
 theorem rootsOfUnity_le_unitFiltration_zero {n : ℕ} (hn : n ≠ 0) :
     rootsOfUnity n K ≤ unitFiltration K 0 := fun ζ hζ ↦ by
   rw [← ker_normalizedValuation]
   exact normalizedValuation_eq_one_of_isOfFinOrder
     (isOfFinOrder_iff_pow_eq_one.mpr ⟨n, Nat.pos_of_ne_zero hn, hζ⟩)
 
-/-- The case `n = q - 1` of `rootsOfUnity_le_unitFiltration_zero`. -/
+/-- The case $`n = q - 1` of {name}`rootsOfUnity_le_unitFiltration_zero`. -/
 private theorem rootsOfUnity_residue_le :
     rootsOfUnity (Nat.card 𝓀[K] - 1) K ≤ unitFiltration K 0 :=
   rootsOfUnity_le_unitFiltration_zero K (Nat.sub_ne_zero_of_lt Finite.one_lt_card)
@@ -360,7 +381,8 @@ private theorem unitFiltrationZeroReduction_comp_inclusion :
       𝒪[K] K).symm.surjective ζ
   simp [unitFiltrationZeroReduction_inclusion_symm]
 
-/-- The projection `U(K,0) →* μ_{q-1}(K)`: the Teichmüller representative of the residue class. -/
+/-- The projection (a monoid homomorphism from $`U(K,0)` to $`\mu_{q-1}(K)`): the Teichmüller
+representative of the residue class. -/
 private def teichmullerProjection :
     unitFiltration K 0 →* rootsOfUnity (Nat.card 𝓀[K] - 1) K :=
   (rootsOfUnityAlgebraMulEquivUnitsResidueField
@@ -397,10 +419,10 @@ private theorem continuous_teichmullerProjection : Continuous (teichmullerProjec
         ((teichmullerProjection_eq_one K u hu).trans
           (map_one (teichmullerProjection K)).symm).symm
 
-/-- **The Teichmüller splitting of `U(K,0) = 𝒪[K]ˣ`.** The map sending `u` to its Teichmüller
-representative `ζ ∈ μ_{q-1}(K)` together with the principal unit `u ζ⁻¹ ∈ U(K,1)` is an
-isomorphism of topological groups `U(K,0) ≃ₜ* μ_{q-1}(K) × U(K,1)`, with inverse
-`(ζ, v) ↦ ζ v`. -/
+/-- *The Teichmüller splitting of $`U(K,0) = \mathcal{O}[K]^x`.* The map sending $`u` to its
+Teichmüller representative $`\zeta \in \mu_{q-1}(K)` together with the principal unit
+$`u \zeta^{-1} \in U(K,1)` is an isomorphism of topological groups
+$`U(K,0) \simeq_{t*} \mu_{q-1}(K) \times U(K,1)`, with inverse $`(\zeta, v) \mapsto \zeta v`. -/
 def unitFiltrationZeroEquivProd :
     unitFiltration K 0 ≃ₜ* rootsOfUnity (Nat.card 𝓀[K] - 1) K × unitFiltration K 1 where
   toFun u := (teichmullerProjection K u,
@@ -433,7 +455,7 @@ def unitFiltrationZeroEquivProd :
     ((continuous_subtypeVal.comp continuous_fst).mul
       (continuous_subtypeVal.comp continuous_snd)) _
 
-/-- The root-of-unity component of `u ∈ U(K,0)` has the same residue class as `u`. -/
+/-- The root-of-unity component of $`u \in U(K,0)` has the same residue class as {lean}`u`. -/
 @[simp]
 theorem rootsOfUnityAlgebraMulEquivUnitsResidueField_unitFiltrationZeroEquivProd_apply_fst
     (u : unitFiltration K 0) :
@@ -442,15 +464,15 @@ theorem rootsOfUnityAlgebraMulEquivUnitsResidueField_unitFiltrationZeroEquivProd
       unitFiltrationGradedZeroEquivResidueFieldUnits (QuotientGroup.mk u) := by
   simp [unitFiltrationZeroEquivProd, teichmullerProjection, unitFiltrationZeroReduction]
 
-/-- The principal-unit component of `u ∈ U(K,0)` is `u ζ⁻¹`, for `ζ` the root-of-unity
-component. -/
+/-- The principal-unit component of $`u \in U(K,0)` is $`u \zeta^{-1}`, for $`\zeta` the
+root-of-unity component. -/
 @[simp]
 theorem coe_unitFiltrationZeroEquivProd_apply_snd (u : unitFiltration K 0) :
     ((unitFiltrationZeroEquivProd K u).2 : Kˣ) =
       u * ((unitFiltrationZeroEquivProd K u).1 : Kˣ)⁻¹ :=
   (rfl)
 
-/-- The inverse of the Teichmüller splitting is multiplication, `(ζ, v) ↦ ζ v`. -/
+/-- The inverse of the Teichmüller splitting is multiplication, $`(\zeta, v) \mapsto \zeta v`. -/
 @[simp]
 theorem coe_unitFiltrationZeroEquivProd_symm_apply
     (p : rootsOfUnity (Nat.card 𝓀[K] - 1) K × unitFiltration K 1) :

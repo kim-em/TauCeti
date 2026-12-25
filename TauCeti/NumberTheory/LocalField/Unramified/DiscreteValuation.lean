@@ -10,40 +10,46 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Completion
 public import TauCeti.RingTheory.Henselian.Basic
 public import TauCeti.Topology.Algebra.ValuativeRel.Completion
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Discreteness, uniformizers, and closed embedding of `Breve E`
+# Discreteness, uniformizers, and closed embedding of $`\operatorname{Breve}(E)`
 
-The maximal unramified extension `E^{ur}` and its completion `Breve E` have the same value group
-as the base local field `E`. Consequently their valuations are discrete of rank one, `𝒪[E^{ur}]`
-and `𝒪[Breve E]` are discrete valuation rings, `𝒪[Breve E]` is `𝓂[Breve E]`-adically complete and
-Henselian, every uniformizer of `E` remains a uniformizer of `Breve E` (and in particular is not a
-square in `Breve E`), and `E` embeds into `Breve E` as a closed subfield.
+The maximal unramified extension $`E^{ur}` and its completion $`\operatorname{Breve}(E)` have the
+same value group as the base local field $`E`. Consequently their valuations are discrete of rank
+one, $`\mathcal{O}[E^{ur}]` and $`\mathcal{O}[\operatorname{Breve}(E)]` are discrete valuation
+rings, $`\mathcal{O}[\operatorname{Breve}(E)]` is $`\mathfrak{m}[\operatorname{Breve}(E)]`-adically
+complete and Henselian, every uniformizer of $`E` remains a uniformizer of
+$`\operatorname{Breve}(E)` (and in particular is not a square in $`\operatorname{Breve}(E)`), and
+$`E` embeds into $`\operatorname{Breve}(E)` as a closed subfield.
 
 Every element of the maximal unramified extension lies in a finite unramified subextension, where
-the normalized valuation has the same image as that of `E`. Completion adds no values, by
-`UniformSpace.Completion.exists_coe_veq`.
+the normalized valuation has the same image as that of $`E`. Completion adds no values, by
+{name}`UniformSpace.Completion.exists_coe_veq`.
 
 ## Main results
 
-* `TauCeti.MaxUnramifiedCompletion.mapValueGroupWithZero_unramified_surjective`,
-  `TauCeti.MaxUnramifiedCompletion.mapValueGroupWithZero_breve_surjective`: `E^{ur}` and `Breve E`
-  have the same value group as `E`.
-* `TauCeti.MaxUnramifiedCompletion.unramifiedIsDiscreteValuationRing`,
-  `TauCeti.MaxUnramifiedCompletion.breveIsDiscreteValuationRing`,
-  `TauCeti.MaxUnramifiedCompletion.breveIsAdicComplete`,
-  `TauCeti.MaxUnramifiedCompletion.breveHenselianLocalRing`: `𝒪[E^{ur}]` and `𝒪[Breve E]` are
-  discrete valuation rings, and `𝒪[Breve E]` is adically complete and Henselian.
-* `TauCeti.MaxUnramifiedCompletion.isUniformizer_algebraMap`,
-  `Irreducible.not_isSquare_algebraMap_breve`: uniformizers of `E` remain uniformizers of
-  `Breve E` and are not squares in `Breve E`.
-* `TauCeti.MaxUnramifiedCompletion.isClosedEmbedding_algebraMap`: `algebraMap E (Breve E)` is a
-  closed embedding.
+* {forward}`TauCeti.MaxUnramifiedCompletion.mapValueGroupWithZero_unramified_surjective`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.mapValueGroupWithZero_breve_surjective`: $`E^{ur}` and
+  $`\operatorname{Breve}(E)` have the same value group as $`E`.
+* {forward}`TauCeti.MaxUnramifiedCompletion.unramifiedIsDiscreteValuationRing`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.breveIsDiscreteValuationRing`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.breveIsAdicComplete`,
+  {forward}`TauCeti.MaxUnramifiedCompletion.breveHenselianLocalRing`: $`\mathcal{O}[E^{ur}]` and
+  $`\mathcal{O}[\operatorname{Breve}(E)]` are discrete valuation rings, and
+  $`\mathcal{O}[\operatorname{Breve}(E)]` is adically complete and Henselian.
+* {forward}`TauCeti.MaxUnramifiedCompletion.isUniformizer_algebraMap`,
+  {forward}`Irreducible.not_isSquare_algebraMap_breve`: uniformizers of $`E` remain uniformizers of
+  $`\operatorname{Breve}(E)` and are not squares in $`\operatorname{Breve}(E)`.
+* {forward}`TauCeti.MaxUnramifiedCompletion.isClosedEmbedding_algebraMap`:
+  $`\operatorname{algebraMap} : E \to \operatorname{Breve}(E)` is a closed embedding.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
-* R. E. Kottwitz, *Isocrystals with additional structure. II*, Compositio Math. 109 (1997), §1.1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
+* R. E. Kottwitz, _Isocrystals with additional structure. II_, Compositio Math. 109 (1997), §1.1.
 -/
 
 public section
@@ -95,7 +101,7 @@ instance unramifiedIsDiscrete : IsDiscrete (Unramified E) :=
 instance unramifiedIsRankLeOne : IsRankLeOne (Unramified E) :=
   .of_surjective_mapValueGroupWithZero mapValueGroupWithZero_unramified_surjective
 
-/-- The valuation ring `𝒪[E^{ur}]` is a discrete valuation ring. -/
+/-- The valuation ring $`\mathcal{O}[E^{ur}]` is a discrete valuation ring. -/
 instance unramifiedIsDiscreteValuationRing : IsDiscreteValuationRing 𝒪[Unramified E] :=
   ValuativeExtension.isDiscreteValuationRing_of_surjective_mapValueGroupWithZero
     mapValueGroupWithZero_unramified_surjective
@@ -112,37 +118,38 @@ theorem mapValueGroupWithZero_breve_surjective :
   exact (Completion.coe_veq_coe_iff.mpr hr).trans hy
 
 variable (E) in
-/-- The valuation ring `𝒪[Breve E]` is a discrete valuation ring. -/
+/-- The valuation ring {lean}`𝒪[Breve E]` is a discrete valuation ring. -/
 theorem breveIsDiscreteValuationRing : IsDiscreteValuationRing 𝒪[Breve E] :=
   Completion.isDiscreteValuationRing_integer (K := Unramified E)
 
 variable (E) in
-/-- The valuation ring `𝒪[Breve E]` is `𝓂[Breve E]`-adically complete. -/
+/-- The valuation ring {lean}`𝒪[Breve E]` is {lean}`𝓂[Breve E]`-adically complete. -/
 theorem breveIsAdicComplete : IsAdicComplete 𝓂[Breve E] 𝒪[Breve E] :=
   Completion.isAdicComplete_maximalIdeal_integer (K := Unramified E)
 
 variable (E) in
-/-- The valuation ring `𝒪[Breve E]` is a Henselian local ring. -/
+/-- The valuation ring {lean}`𝒪[Breve E]` is a Henselian local ring. -/
 theorem breveHenselianLocalRing : HenselianLocalRing 𝒪[Breve E] :=
   inferInstance
 
 variable (E) in
-/-- The maximal ideal of `𝒪[E]` generates the maximal ideal of `𝒪[Breve E]`. -/
+/-- The maximal ideal of $`\mathcal{O}[E]` generates the maximal ideal of {lean}`𝒪[Breve E]`. -/
 @[simp]
 theorem map_maximalIdeal_breve :
     𝓂[E].map (algebraMap 𝒪[E] 𝒪[Breve E]) = 𝓂[Breve E] :=
   ValuativeExtension.map_maximalIdeal_eq_of_surjective_mapValueGroupWithZero
     mapValueGroupWithZero_breve_surjective
 
-/-- An element of `𝒪[E]` is irreducible if and only if its image in `𝒪[Breve E]` is irreducible. -/
+/-- An element of $`\mathcal{O}[E]` is irreducible if and only if its image in {lean}`𝒪[Breve E]` is
+irreducible. -/
 @[simp]
 theorem irreducible_algebraMap_integer_breve_iff {π : 𝒪[E]} :
     Irreducible (algebraMap 𝒪[E] 𝒪[Breve E] π) ↔ Irreducible π :=
   ValuativeExtension.irreducible_algebraMap_integer_iff_of_surjective_mapValueGroupWithZero
     mapValueGroupWithZero_breve_surjective
 
-/-- A unit `π : Eˣ` is a uniformizer of `E` if and only if its image in `Breve E` is a uniformizer
-for the canonical valuation of `Breve E`. -/
+/-- A unit $`\pi : E^x` is a uniformizer of {lean}`E` if and only if its image in {lean}`Breve E` is
+a uniformizer for the canonical valuation of {lean}`Breve E`. -/
 theorem isUniformizer_algebraMap_iff {π : Eˣ} :
     (valuation (Breve E)).IsUniformizer (algebraMap E (Breve E) (π : E)) ↔ IsUniformizer E π := by
   refine ⟨fun hπ ↦ ?_, fun hπ ↦ ?_⟩
@@ -159,13 +166,13 @@ theorem isUniformizer_algebraMap_iff {π : Eˣ} :
       (K := Breve E)
     rwa [Valuation.HasExtension.val_algebraMap, hϖπ] at hu
 
-/-- **Every uniformizer of `E` remains a uniformizer of `Breve E`.** -/
+/-- *Every uniformizer of {lean}`E` remains a uniformizer of {lean}`Breve E`.* -/
 theorem isUniformizer_algebraMap {π : Eˣ} (hπ : IsUniformizer E π) :
     (valuation (Breve E)).IsUniformizer (algebraMap E (Breve E) (π : E)) :=
   isUniformizer_algebraMap_iff.2 hπ
 
 variable (E) in
-/-- The canonical map `E → E^{ur}` is a topological embedding. -/
+/-- The canonical map $`E \to E^{ur}` is a topological embedding. -/
 theorem isEmbedding_algebraMap_unramified :
     Topology.IsEmbedding (algebraMap E (Unramified E)) :=
   isEmbedding_algebraMap_of_coinitial E (Unramified E) fun _ hy ↦
@@ -173,7 +180,7 @@ theorem isEmbedding_algebraMap_unramified :
       mapValueGroupWithZero_unramified_surjective hy
 
 variable (E) in
-/-- **The base local field `E` embeds into `Breve E` as a closed subfield.** -/
+/-- *The base local field {lean}`E` embeds into {lean}`Breve E` as a closed subfield.* -/
 theorem isClosedEmbedding_algebraMap :
     Topology.IsClosedEmbedding (algebraMap E (Breve E)) := by
   let _ := IsTopologicalAddGroup.rightUniformSpace E
@@ -195,8 +202,8 @@ theorem Irreducible.algebraMap_integer_breve {π : 𝒪[E]} (hπ : Irreducible �
     Irreducible (algebraMap 𝒪[E] 𝒪[Breve E] π) :=
   hπ.algebraMap_integer_of_surjective_mapValueGroupWithZero mapValueGroupWithZero_breve_surjective
 
-/-- No uniformizer `π` of `𝒪[E]` is a square in `Breve E`, since `Breve E` has ramification index
-`1` over `E`. -/
+/-- No uniformizer {lean}`π` of $`\mathcal{O}[E]` is a square in {lean}`Breve E`, since
+{lean}`Breve E` has ramification index $`1` over {lean}`E`. -/
 theorem Irreducible.not_isSquare_algebraMap_breve {π : 𝒪[E]} (hπ : Irreducible π) :
     ¬ IsSquare (algebraMap E (Breve E) (π : E)) := by
   rintro ⟨z, hz⟩

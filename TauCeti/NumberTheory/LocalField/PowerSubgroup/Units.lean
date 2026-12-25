@@ -9,23 +9,27 @@ public import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
 import TauCeti.Algebra.Group.Prod
 import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power classes of local units
 
-For a nonarchimedean local field `K`, the unit group of its integer ring has
-`#μ_n(K) · q ^ v_K(n)` classes modulo `n`-th powers, provided `n` is nonzero in `K`.
-The valuation splitting `unitsEquivIntProd` separates the factor `n` in the existing
-field power-class count `card_powerClasses` from the contribution of the units.
+For a nonarchimedean local field $`K`, the unit group of its integer ring has
+$`\#\mu_n(K) \cdot q^{v_K(n)}` classes modulo $`n`-th powers, provided $`n` is nonzero in $`K`. The
+valuation splitting {forward_lean (ns := TauCeti)}`unitsEquivIntProd` separates the factor $`n` in
+the existing field power-class count {name (full := TauCeti.card_powerClasses)}`card_powerClasses`
+from the contribution of the units.
 
 In particular, away from the residue characteristic the unit power-class count is
-`#μ_n(K)`, and it is `n` when `K` contains the `n`-th roots of unity. This is the local
+$`\#\mu_n(K)`, and it is $`n` when $`K` contains the $`n`-th roots of unity. This is the local
 count used in comparing an S-unit quotient with a product of local unit quotients.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, VII, proof of Lemma 6.9.
-* J.-P. Serre, *Local Fields*, Chapter V, §3.
+* J. S. Milne, _Class Field Theory_, VII, proof of Lemma 6.9.
+* J.-P. Serre, _Local Fields_, Chapter V, §3.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Power classes of local units.** For `n` nonzero in `K`, the unit group of the integer
-ring has `#μ_n(K) · q ^ v_K(n)` classes modulo `n`-th powers. -/
+/-- *Power classes of local units.* For {lean}`n` nonzero in {lean}`K`, the unit group of the
+integer ring has $`\#\mu_n(K) \cdot q^{v_K(n)}` classes modulo {lean}`n`-th powers. -/
 theorem card_integerUnitPowerClasses {n : ℕ} (hn : (n : K) ≠ 0) :
     Nat.card (𝒪[K]ˣ ⧸ (powMonoidHom n : 𝒪[K]ˣ →* 𝒪[K]ˣ).range) =
       Nat.card (rootsOfUnity n K) * Nat.card 𝓀[K] ^ natCastValuation K n hn := by
@@ -63,7 +67,8 @@ theorem card_integerUnitPowerClasses {n : ℕ} (hn : (n : K) ≠ 0) :
   rw [card_powerClasses hn, mul_assoc] at hcount
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hn0) hcount.symm
 
-/-- For `n` nonzero in `K`, the `n`-th powers of the integer-ring units have finite index. -/
+/-- For {lean}`n` nonzero in {lean}`K`, the {lean}`n`-th powers of the integer-ring units have
+finite index. -/
 theorem finiteIndex_range_powMonoidHom_integerUnits {n : ℕ} (hn : (n : K) ≠ 0) :
     (powMonoidHom n : 𝒪[K]ˣ →* 𝒪[K]ˣ).range.FiniteIndex := by
   have : NeZero n := ⟨by
@@ -73,12 +78,14 @@ theorem finiteIndex_range_powMonoidHom_integerUnits {n : ℕ} (hn : (n : K) ≠ 
   rw [Subgroup.index_eq_card, card_integerUnitPowerClasses hn]
   exact mul_ne_zero Nat.card_pos.ne' (pow_ne_zero _ Nat.card_pos.ne')
 
-/-- For `n` nonzero in `K`, the power-map range on integer-ring units has finite index. -/
+/-- For {lean}`n` nonzero in {lean}`K`, the power-map range on integer-ring units has finite index.
+-/
 instance instFiniteIndexRangePowMonoidHomIntegerUnits {n : ℕ} [NeZero (n : K)] :
     (powMonoidHom n : 𝒪[K]ˣ →* 𝒪[K]ˣ).range.FiniteIndex :=
   finiteIndex_range_powMonoidHom_integerUnits (NeZero.ne (n : K))
 
-/-- For `n` nonzero in `K`, the power-class quotient of the integer-ring units is finite. -/
+/-- For {lean}`n` nonzero in {lean}`K`, the power-class quotient of the integer-ring units is
+finite. -/
 instance finite_powerClassQuotient_integerUnits {n : ℕ} [NeZero (n : K)] :
     Finite (powerClassQuotient 𝒪[K]ˣ n) :=
   have : (powerSubgroup 𝒪[K]ˣ n).FiniteIndex :=
@@ -86,8 +93,8 @@ instance finite_powerClassQuotient_integerUnits {n : ℕ} [NeZero (n : K)] :
       finiteIndex_range_powMonoidHom_integerUnits (NeZero.ne (n : K))
   Subgroup.finite_quotient_of_finiteIndex
 
-/-- Away from the residue characteristic, the unit group has as many `n`-th power classes
-as there are `n`-th roots of unity in the field. -/
+/-- Away from the residue characteristic, the unit group has as many {lean}`n`-th power classes
+as there are {lean}`n`-th roots of unity in the field. -/
 theorem card_integerUnitPowerClasses_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) :
     Nat.card (𝒪[K]ˣ ⧸ (powMonoidHom n : 𝒪[K]ˣ →* 𝒪[K]ˣ).range) =
       Nat.card (rootsOfUnity n K) := by

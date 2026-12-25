@@ -19,69 +19,84 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
 import TauCeti.Analysis.Complex.UpperHalfPlane.IdealRegion
 import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure theory of the standard fundamental domain
 
-The measure theory of the standard fundamental domain `𝒟 = ModularGroup.fd` for `SL₂(ℤ)`,
-complementing its topology from `Mathlib/NumberTheory/Modular.lean`: `𝒟` has finite
-invariant measure, its frontier is null, and therefore integrals over `𝒟` and its interior
-`𝒟ᵒ` agree. The next section records that the translates `γ • 𝒟ᵒ` are open and that two are
-disjoint unless their translating elements differ by a sign; these facts turn suitable finite
-sums of integrals over translates into a single integral over their union.
+The measure theory of the standard fundamental domain {forward_lean}`𝒟 = ModularGroup.fd` for
+$`\operatorname{SL}_2(\mathbb{Z})`, complementing its topology from
+{module}`Mathlib.NumberTheory.Modular`: $`\mathcal{D}` has finite invariant measure, its frontier is
+null, and therefore integrals over $`\mathcal{D}` and its interior $`\mathcal{D}^o` agree. The next
+section records that the translates $`\gamma \cdot \mathcal{D}^o` are open and that two are disjoint
+unless their translating elements differ by a sign; these facts turn suitable finite sums of
+integrals over translates into a single integral over their union.
 
-Those two halves are exactly what `MeasureTheory.IsFundamentalDomain` asks for, and the last
-section assembles them: `𝒟ᵒ` is a fundamental domain in the measure-theoretic sense. The group
-acting has to be `PSL(2, ℤ)`, not `SL(2, ℤ)` — `−I` fixes every point of `ℍ`, so the translates
-indexed by `SL(2, ℤ)` are never pairwise disjoint — and the domain has to be the open `𝒟ᵒ`, on
-which Mathlib's Second Fundamental Domain Lemma is an honest disjointness rather than a
-statement about a boundary. Covering is then only almost everywhere, the two domains differing
-by the null frontier. Tiled over the cosets of a subgroup this gives a fundamental domain at
-every level, which is what a Petersson product for a congruence subgroup is an integral over.
+Those two halves are exactly what {name}`MeasureTheory.IsFundamentalDomain` asks for, and the last
+section assembles them: $`\mathcal{D}^o` is a fundamental domain in the measure-theoretic sense. The
+group acting has to be $`\operatorname{PSL}(2, \mathbb{Z})`, not $`\operatorname{SL}(2, \mathbb{Z})`
+— $`-I` fixes every point of $`\mathbb{H}`, so the translates indexed by
+$`\operatorname{SL}(2, \mathbb{Z})` are never pairwise disjoint — and the domain has to be the open
+$`\mathcal{D}^o`, on which Mathlib's Second Fundamental Domain Lemma is an honest disjointness
+rather than a statement about a boundary. Covering is then only almost everywhere, the two domains
+differing by the null frontier. Tiled over the cosets of a subgroup this gives a fundamental domain
+at every level, which is what a Petersson product for a congruence subgroup is an integral over.
 
-A final section introduces the half-open domain `ModularGroup.fdHalfOpen`, which keeps exactly
-one of each pair of boundary pieces of `𝒟` identified by `T` or `S`: the left vertical side and
-the left half of the unit arc. It lies between `𝒟ᵒ` and `𝒟`, has interior `𝒟ᵒ`, and is again a
-fundamental domain, so it can replace `𝒟ᵒ` in every measure-theoretic statement while retaining
-the elliptic points `i` and `ρ`.
+A final section introduces the half-open domain {forward}`ModularGroup.fdHalfOpen`, which keeps
+exactly one of each pair of boundary pieces of $`\mathcal{D}` identified by $`T` or $`S`: the left
+vertical side and the left half of the unit arc. It lies between $`\mathcal{D}^o` and
+$`\mathcal{D}`, has interior $`\mathcal{D}^o`, and is again a fundamental domain, so it can replace
+$`\mathcal{D}^o` in every measure-theoretic statement while retaining the elliptic points $`i` and
+$`\rho`.
 
 ## Main results
 
-* `ModularGroup.volume_fd_lt_top`: the standard fundamental domain has finite invariant
+* {forward}`ModularGroup.volume_fd_lt_top`: the standard fundamental domain has finite invariant
   measure.
-* `ModularGroup.volume_fd`: its invariant measure is `π / 3`.
-* `ModularGroup.volume_frontier_fd`: the frontier of `𝒟` has zero invariant measure.
-* `ModularGroup.fd_ae_eq_fdo`: `𝒟` and `𝒟ᵒ` agree almost everywhere (so set integrals
-  over them coincide, via `MeasureTheory.setIntegral_congr_set`).
-* `ModularGroup.isOpen_smul_fdo` and `ModularGroup.disjoint_smul_fdo`: the translates of the
-  open fundamental domain are open, and two of them are disjoint unless the translating
-  elements differ by a sign.
-* `ModularGroup.ae_exists_smul_mem_fdo`: almost every `SL(2, ℤ)`-orbit on `ℍ` meets `𝒟ᵒ`.
-* `ModularGroup.isFundamentalDomain_fdo`: `𝒟ᵒ` is a fundamental domain for `PSL(2, ℤ)` acting
-  on `ℍ` with the invariant measure.
-* `ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo`: the coset tiling of `𝒟ᵒ` is a
-  fundamental domain for any subgroup of `PSL(2, ℤ)`.
-* `ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter`: the same tiling indexed
-  by `SL(2, ℤ) ⧸ Γ.withCenter`, which is the indexing the Petersson product uses.
-* `ModularGroup.isFundamentalDomain_smul_of_inv_conjAct_eq`: an element of `GL(2, ℝ)`
-  conjugating the image of `Γ` onto that of `Γ'` carries a fundamental domain for `Γ` to one for
-  `Γ'` — the step that lets a Petersson product be compared with its translate under the Fricke
-  or an Atkin–Lehner matrix, or under the matrix of a double coset operator.
-* `ModularGroup.fdHalfOpen`: the half-open fundamental domain, with `interior_fdHalfOpen`,
-  `fdHalfOpen_ae_eq_fdo`, `volume_fdHalfOpen` and `isFundamentalDomain_fdHalfOpen`.
+* {forward}`ModularGroup.volume_fd`: its invariant measure is $`\pi / 3`.
+* {forward}`ModularGroup.volume_frontier_fd`: the frontier of $`\mathcal{D}` has zero invariant
+  measure.
+* {forward}`ModularGroup.fd_ae_eq_fdo`: $`\mathcal{D}` and $`\mathcal{D}^o` agree almost everywhere
+  (so set integrals over them coincide, via {name}`MeasureTheory.setIntegral_congr_set`).
+* {forward}`ModularGroup.isOpen_smul_fdo` and {forward}`ModularGroup.disjoint_smul_fdo`: the
+  translates of the open fundamental domain are open, and two of them are disjoint unless the
+  translating elements differ by a sign.
+* {forward}`ModularGroup.ae_exists_smul_mem_fdo`: almost every
+  $`\operatorname{SL}(2, \mathbb{Z})`-orbit on $`\mathbb{H}` meets $`\mathcal{D}^o`.
+* {forward}`ModularGroup.isFundamentalDomain_fdo`: $`\mathcal{D}^o` is a fundamental domain for
+  $`\operatorname{PSL}(2, \mathbb{Z})` acting on $`\mathbb{H}` with the invariant measure.
+* {forward}`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo`: the coset tiling of
+  $`\mathcal{D}^o` is a fundamental domain for any subgroup of $`\operatorname{PSL}(2, \mathbb{Z})`.
+* {forward}`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter`: the same tiling
+  indexed by $`\operatorname{SL}(2, \mathbb{Z}) / \Gamma\{\pm I\}`, which is the indexing the
+  Petersson product uses.
+* {forward}`ModularGroup.isFundamentalDomain_smul_of_inv_conjAct_eq`: an element of
+  $`\operatorname{GL}(2, \mathbb{R})` conjugating the image of $`\Gamma` onto that of $`\Gamma'`
+  carries a fundamental domain for $`\Gamma` to one for $`\Gamma'` — the step that lets a Petersson
+  product be compared with its translate under the Fricke or an Atkin–Lehner matrix, or under the
+  matrix of a double coset operator.
+* {forward}`ModularGroup.fdHalfOpen`: the half-open fundamental domain, with
+  {forward (full := ModularGroup.interior_fdHalfOpen)}`interior_fdHalfOpen`,
+  {forward (full := ModularGroup.fdHalfOpen_ae_eq_fdo)}`fdHalfOpen_ae_eq_fdo`,
+  {forward (full := ModularGroup.volume_fdHalfOpen)}`volume_fdHalfOpen` and
+  {forward (full := ModularGroup.isFundamentalDomain_fdHalfOpen)}`isFundamentalDomain_fdHalfOpen`.
 
 Split out of the Petersson inner-product development ported from the AINTLIB
-`LeanModularForms` project
-(<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>,
-`Modularforms/PeterssonInnerProduct.lean`, Chris Birkbeck).
+LeanModularForms project
+({url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`,
+Modularforms/PeterssonInnerProduct.lean, Chris Birkbeck).
 
 Two of the results correspond to statements in that project:
-`ModularGroup.isFundamentalDomain_fdo` to `isFundamentalDomain_fdo_PSL`
-(`Modularforms/PSL2Action.lean`), and `ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo`
-to `isFundamentalDomain_Gamma1_PSL` (`Modularforms/PeterssonLevelN.lean`), of which it is the
-arbitrary-subgroup form — that one states the tiling for the image of `Γ₁(N)`. Both are stated
-here for Mathlib's `volume : Measure ℍ` rather than that project's own hyperbolic measure. The
-results on translates of `𝒟ᵒ` have no counterpart there.
+{forward}`ModularGroup.isFundamentalDomain_fdo` to that project's theorem that $`\mathcal{D}^o` is a
+fundamental domain for $`\operatorname{PSL}(2, \mathbb{Z})` (Modularforms/PSL2Action.lean), and
+{forward}`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo` to that project's
+fundamental-domain theorem for $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{Z})`
+(Modularforms/PeterssonLevelN.lean), of which it is the arbitrary-subgroup form — that one states
+the tiling for the image of $`\Gamma_1(N)`. Both are stated here for Mathlib's the measure
+{name}`MeasureTheory.MeasureSpace.volume` on $`\mathbb{H}` rather than that project's own hyperbolic
+measure. The results on translates of $`\mathcal{D}^o` have no counterpart there.
 -/
 
 public section
@@ -175,10 +190,10 @@ private theorem volume_complex_normSq_eq (c : ℝ) :
     rw [h_empty]
     exact measure_empty
 
-/-- **The frontier of the standard fundamental domain has zero invariant measure.**
+/-- *The frontier of the standard fundamental domain has zero invariant measure.*
 
-`frontier 𝒟 = 𝒟 \ 𝒟ᵒ ⊆ {normSq = 1} ∪ {Re = 1/2} ∪ {Re = −1/2}`, each of which has
-zero Lebesgue measure in `ℂ`. -/
+$`\operatorname{frontier}(\mathcal{D}) = \mathcal{D} \setminus \mathcal{D}^o \subseteq \{\operatorname{normSq} = 1\} \cup \{\operatorname{Re} = 1/2\} \cup \{\operatorname{Re} = -1/2\}`,
+each of which has zero Lebesgue measure in $`\mathbb{C}`. -/
 theorem volume_frontier_fd : (volume : Measure ℍ) (frontier (fd : Set ℍ)) = 0 := by
   rw [frontier, isClosed_fd.closure_eq, ← fdo_eq_interior_fd]
   apply measure_mono_null _ (volume_preimage_coe_null
@@ -198,14 +213,15 @@ theorem volume_frontier_fd : (volume : Measure ℍ) (frontier (fd : Set ℍ)) = 
     · push Not at hre; right
       rw [coe_re]; rw [abs_of_neg hre] at habs; linarith
 
-/-- `fd` and `fdo` are a.e. equal w.r.t. the invariant measure. -/
+/-- {name}`fd` and {name}`fdo` are a.e. equal w.r.t. the invariant measure. -/
 theorem fd_ae_eq_fdo : (fd : Set ℍ) =ᶠ[ae (volume : Measure ℍ)] fdo :=
   ((fdo_eq_interior_fd.symm ▸ interior_ae_eq_of_null_frontier volume_frontier_fd :
     (fdo : Set ℍ) =ᶠ[ae (volume : Measure ℍ)] fd)).symm
 
-/-- **The area of the standard fundamental domain.** `𝒟` has invariant measure `π / 3`. It is the
-region above the unit semicircle between the verticals `re = -1/2` and `re = 1/2`, whose area is
-`arccos (-1/2) - arccos (1/2) = 2π/3 - π/3`. -/
+/-- *The area of the standard fundamental domain.* $`\mathcal{D}` has invariant measure $`\pi / 3`.
+It is the region above the unit semicircle between the verticals $`\operatorname{re} = -1/2` and
+$`\operatorname{re} = 1/2`, whose area is
+$`\operatorname{arccos}(-1/2) - \operatorname{arccos}(1/2) = 2\pi/3 - \pi/3`. -/
 theorem volume_fd : (volume : Measure ℍ) fd = ENNReal.ofReal (Real.pi / 3) := by
   have hfd : (fd : Set ℍ) = TauCeti.UpperHalfPlane.idealRegion (-(1 / 2)) (1 / 2) := by
     ext z
@@ -219,16 +235,18 @@ theorem volume_fd : (volume : Measure ℍ) fd = ENNReal.ofReal (Real.pi / 3) := 
 /-! ### Disjointness of translates of the open fundamental domain -/
 
 /-- Every translate of the open fundamental domain is open: translation is a homeomorphism
-of `ℍ`. -/
+of $`\mathbb{H}`. -/
 theorem isOpen_smul_fdo (γ : SL(2, ℤ)) : IsOpen (γ • fdo) := by
   rw [sl_smul_set]
   exact isOpen_fdo.smul _
 
-/-- **Distinct translates of the open fundamental domain are disjoint.** A point of
-`γ • 𝒟ᵒ ∩ δ • 𝒟ᵒ` exhibits two points of `𝒟ᵒ` in the same `SL(2, ℤ)`-orbit, which forces
-`γ⁻¹δ = ±I` by `ModularGroup.eq_one_or_neg_one_of_mem_fdo_mem_fdo`. Both signs must be excluded,
-`−I` acting trivially on `ℍ`: it is the translates indexed by `SL(2, ℤ)/{±I}`, not by
-`SL(2, ℤ)`, that are genuinely distinct. -/
+/-- *Distinct translates of the open fundamental domain are disjoint.* A point of
+$`\gamma \cdot \mathcal{D}^o \cap \delta \cdot \mathcal{D}^o` exhibits two points of
+$`\mathcal{D}^o` in the same $`\operatorname{SL}(2, \mathbb{Z})`-orbit, which forces
+$`\gamma^{-1}\delta = \pm I` by {name}`ModularGroup.eq_one_or_neg_one_of_mem_fdo_mem_fdo`. Both
+signs must be excluded, $`-I` acting trivially on $`\mathbb{H}`: it is the translates indexed by
+$`\operatorname{SL}(2, \mathbb{Z})/\{\pm I\}`, not by $`\operatorname{SL}(2, \mathbb{Z})`, that are
+genuinely distinct. -/
 theorem disjoint_smul_fdo {γ δ : SL(2, ℤ)} (h₁ : γ⁻¹ * δ ≠ 1) (h₂ : γ⁻¹ * δ ≠ -1) :
     Disjoint (γ • fdo) (δ • fdo) := by
   rw [Set.disjoint_left]
@@ -241,10 +259,11 @@ theorem disjoint_smul_fdo {γ δ : SL(2, ℤ)} (h₁ : γ⁻¹ * δ ≠ 1) (h₂
 
 
 
-/-! ### `𝒟ᵒ` is a fundamental domain for `PSL(2, ℤ)` -/
+/-! ### $`\mathcal{D}^o` is a fundamental domain for $`\operatorname{PSL}(2, \mathbb{Z})` -/
 
-/-- **Almost every orbit of `SL(2, ℤ)` on `ℍ` meets `𝒟ᵒ`.** The points never carried into `𝒟ᵒ`
-lie in the translates of the null set `𝒟 \ 𝒟ᵒ`. -/
+/-- *Almost every orbit of $`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{H}` meets
+$`\mathcal{D}^o`.* The points never carried into $`\mathcal{D}^o` lie in the translates of the null
+set $`\mathcal{D} \setminus \mathcal{D}^o`. -/
 theorem ae_exists_smul_mem_fdo : ∀ᵐ τ : ℍ, ∃ γ : SL(2, ℤ), γ • τ ∈ fdo := by
   rw [MeasureTheory.ae_iff]
   refine measure_mono_null (t := ⋃ γ : SL(2, ℤ), (γ • ·) ⁻¹' ((fd : Set ℍ) \ fdo))
@@ -255,12 +274,14 @@ theorem ae_exists_smul_mem_fdo : ∀ᵐ τ : ℍ, ∃ γ : SL(2, ℤ), γ • τ
   exact Set.mem_iUnion.mpr ⟨γ, hγ, not_exists.mp hτ γ⟩
 
 open Matrix.SpecialLinearGroup in
-/-- **The open standard domain `𝒟ᵒ` is a fundamental domain for `PSL(2, ℤ)` acting on `ℍ`**,
-with respect to the invariant measure: almost every point of `ℍ` is carried into `𝒟ᵒ` by some
-element, and distinct elements carry `𝒟ᵒ` to sets meeting in a null set.
+/-- *The open standard domain $`\mathcal{D}^o` is a fundamental domain for
+$`\operatorname{PSL}(2, \mathbb{Z})` acting on $`\mathbb{H}`*, with respect to the invariant
+measure: almost every point of $`\mathbb{H}` is carried into $`\mathcal{D}^o` by some element, and
+distinct elements carry $`\mathcal{D}^o` to sets meeting in a null set.
 
-It is `PSL(2, ℤ)` and the *open* domain, not `SL(2, ℤ)` and `𝒟`, that make the statement true;
-the module docstring says why. -/
+It is $`\operatorname{PSL}(2, \mathbb{Z})` and the _open_ domain, not
+$`\operatorname{SL}(2, \mathbb{Z})` and $`\mathcal{D}`, that make the statement true; the module
+docstring says why. -/
 theorem isFundamentalDomain_fdo :
     MeasureTheory.IsFundamentalDomain PSL(2, ℤ) (fdo : Set ℍ) volume := by
   refine MeasureTheory.IsFundamentalDomain.mk'' isOpen_fdo.measurableSet.nullMeasurableSet
@@ -277,25 +298,30 @@ theorem isFundamentalDomain_fdo :
     simpa using disjoint_smul_fdo (γ := 1) (δ := γ) (by simpa using fun h ↦ hne (Or.inl h))
       (by simpa using fun h ↦ hne (Or.inr h))
 
-/-- **A fundamental domain for a subgroup of `PSL(2, ℤ)`**: the union of the `[PSL(2, ℤ) : H]`
-translates `(q.out)⁻¹ • 𝒟ᵒ`, one for each coset `q ∈ PSL(2, ℤ) ⧸ H`, is a fundamental domain for
-`H` acting on `ℍ` with the invariant measure — for **every** subgroup, no finiteness needed, since
-`PSL(2, ℤ)` is countable and so is each of its coset spaces. At a congruence subgroup this is the
-domain a Petersson product at level `N` is an integral over. -/
+/-- *A fundamental domain for a subgroup of $`\operatorname{PSL}(2, \mathbb{Z})`*: the union of the
+$`[\operatorname{PSL}(2, \mathbb{Z}) : H]` translates
+$`(\operatorname{out}(q))^{-1} \cdot \mathcal{D}^o`, one for each coset
+$`q \in \operatorname{PSL}(2, \mathbb{Z}) / H`, is a fundamental domain for {lean}`H` acting on
+$`\mathbb{H}` with the invariant measure — for *every* subgroup, no finiteness needed, since
+$`\operatorname{PSL}(2, \mathbb{Z})` is countable and so is each of its coset spaces. At a
+congruence subgroup this is the domain a Petersson product at level $`N` is an integral over. -/
 theorem isFundamentalDomain_iUnion_out_inv_smul_fdo (H : Subgroup PSL(2, ℤ)) :
     MeasureTheory.IsFundamentalDomain H
       (⋃ q : PSL(2, ℤ) ⧸ H, ((q.out : PSL(2, ℤ)))⁻¹ • (fdo : Set ℍ)) volume :=
   isFundamentalDomain_fdo.subgroup_iUnion_out_inv_smul H
 
-/-- **The same tiling, indexed by the cosets of `Γ·{±I}` in `SL(2, ℤ)`.** For
-`Γ ≤ SL(2, ℤ)`, the translates `(q.out)⁻¹ • 𝒟ᵒ` taken over `q ∈ SL(2, ℤ) ⧸ Γ.withCenter` tile a
-fundamental domain for the image of `Γ` in `PSL(2, ℤ)`.
+/-- *The same tiling, indexed by the cosets of $`\Gamma \cdot \{\pm I\}` in
+$`\operatorname{SL}(2, \mathbb{Z})`.* For $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the
+translates $`(\operatorname{out}(q))^{-1} \cdot \mathcal{D}^o` taken over $`q` in
+{lean}`SL(2, ℤ) ⧸ Γ.withCenter` tile a fundamental domain for the image of {lean}`Γ` in
+$`\operatorname{PSL}(2, \mathbb{Z})`.
 
-This is the shape the Petersson product presents: `CuspForm.peterssonInnerCosets` sums over
-`SL(2, ℤ) ⧸ Γ.withCenter`, one coset at a time, because `±I` acts trivially on `ℍ`. The
-`PSL(2, ℤ)`-indexed statement above does not apply to it directly: the two index sets are
-different types, and `Quotient.out` picks unrelated representatives in each, so the two unions
-are different sets. -/
+This is the shape the Petersson product presents:
+{name (scope := "TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex")}`CuspForm.peterssonInnerCosets`
+sums over {lean}`SL(2, ℤ) ⧸ Γ.withCenter`, one coset at a time, because $`\pm I` acts trivially on
+$`\mathbb{H}`. The $`\operatorname{PSL}(2, \mathbb{Z})`-indexed statement above does not apply to it
+directly: the two index sets are different types, and {name}`Quotient.out` picks unrelated
+representatives in each, so the two unions are different sets. -/
 theorem isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter (Γ : Subgroup SL(2, ℤ)) :
     MeasureTheory.IsFundamentalDomain
       (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))))
@@ -331,19 +357,25 @@ theorem isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter (Γ : Subgroup SL
       (Subgroup.center SL(2, ℤ))).symm).bijective
 
 open Matrix.SpecialLinearGroup in
-/-- **A conjugating translate of a fundamental domain is a fundamental domain for the conjugate
-group.** If `α ∈ GL(2, ℝ)` conjugates the image of `Γ` in `GL(2, ℝ)` onto that of `Γ'` —
-`α⁻¹ Γ' α = Γ`, stated as `ConjAct.toConjAct α⁻¹ • Γ' = Γ` — then for every fundamental domain
-`S` of the image of `Γ` in `PSL(2, ℤ)`, the translate `α • S` is a fundamental domain for the
-image of `Γ'`: `α` carries `Γ`-orbits on `ℍ` to `Γ'`-orbits, since `α γ α⁻¹` acts on `ℍ` as an
-element of `Γ'` does, and it preserves the invariant measure.
+/-- *A conjugating translate of a fundamental domain is a fundamental domain for the conjugate
+group.* If $`\alpha \in \operatorname{GL}(2, \mathbb{R})` conjugates the image of {lean}`Γ` in
+$`\operatorname{GL}(2, \mathbb{R})` onto that of {lean}`Γ'` —
+$`\alpha^{-1} \Gamma' \alpha = \Gamma`, stated as
+$`\operatorname{toConjAct}(\alpha^{-1}) \cdot \Gamma' = \Gamma` — then for every fundamental domain
+{name}`S` of the image of {lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{Z})`, the translate
+$`\alpha \cdot S` is a fundamental domain for the image of {lean}`Γ'`: {lean}`α` carries
+{lean}`Γ`-orbits on $`\mathbb{H}` to {lean}`Γ'`-orbits, since $`\alpha \gamma \alpha^{-1}` acts on
+$`\mathbb{H}` as an element of {lean}`Γ'` does, and it preserves the invariant measure.
 
-`α` need not lie in `SL(2, ℤ)`, nor even have integral entries. With `Γ' = Γ` this is the case of
-a normaliser: the Fricke matrix `!![0, -1; N, 0]`, which normalises `Γ₁(N)` and `Γ₀(N)`, and the
-Atkin–Lehner matrices, which normalise `Γ₀(N)`. With `Γ' ≠ Γ` it is the case of the double coset
-operators, where a rational `α` carries `Γ ∩ α⁻¹ Γ α` onto `α Γ α⁻¹ ∩ Γ`. That is also why
-`MeasureTheory.IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul` does not apply: it translates
-by an element of the acting group itself, and `α` does not lie in `PSL(2, ℤ)`. -/
+{lean}`α` need not lie in $`\operatorname{SL}(2, \mathbb{Z})`, nor even have integral entries. With
+$`\Gamma' = \Gamma` this is the case of a normaliser: the Fricke matrix
+{forward_lean}`!![0, -1; N, 0]`, which normalises $`\Gamma_1(N)` and $`\Gamma_0(N)`, and the
+Atkin–Lehner matrices, which normalise $`\Gamma_0(N)`. With $`\Gamma' \ne \Gamma` it is the case of
+the double coset operators, where a rational {lean}`α` carries
+$`\Gamma \cap \alpha^{-1} \Gamma \alpha` onto $`\alpha \Gamma \alpha^{-1} \cap \Gamma`. That is also
+why {name}`MeasureTheory.IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul` does not apply: it
+translates by an element of the acting group itself, and {lean}`α` does not lie in
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 theorem isFundamentalDomain_smul_of_inv_conjAct_eq {Γ Γ' : Subgroup SL(2, ℤ)}
     {α : GL (Fin 2) ℝ} (hα : ConjAct.toConjAct α⁻¹ • Γ'.map (mapGL ℝ) = Γ.map (mapGL ℝ))
     {S : Set ℍ}
@@ -389,13 +421,14 @@ theorem isFundamentalDomain_smul_of_inv_conjAct_eq {Γ Γ' : Subgroup SL(2, ℤ)
 
 /-! ### The half-open fundamental domain -/
 
-/-- The half-open standard fundamental domain: the points of the closed domain `𝒟` with
-`-1/2 ≤ re z ≤ 0`, together with the points of the open domain `𝒟ᵒ` with `0 < re z`. Of each
-pair of boundary pieces of `𝒟` identified by `T` or `S`, it keeps the left vertical side and the
-left half of the unit arc, so it contains the elliptic points `i` and `ρ` but not `ρ + 1`. It is
-the domain `F` of Duke, Imamoglu and Tóth (*Geometric invariants for real quadratic fields*,
-Ann. of Math. 184 (2016), §2). It differs from `𝒟ᵒ` only by a null set, so for measure-theoretic
-purposes it is interchangeable with `𝒟ᵒ`. -/
+/-- The half-open standard fundamental domain: the points of the closed domain $`\mathcal{D}` with
+$`-1/2 \le re z \le 0`, together with the points of the open domain $`\mathcal{D}^o` with
+$`0 < \operatorname{re} z`. Of each pair of boundary pieces of $`\mathcal{D}` identified by
+{name}`T` or {name}`S`, it keeps the left vertical side and the left half of the unit arc, so it
+contains the elliptic points $`i` and {name}`ρ` but not $`\rho + 1`. It is the domain $`F` of Duke,
+Imamoglu and Tóth (_Geometric invariants for real quadratic fields_, Ann. of Math. 184 (2016), §2).
+It differs from $`\mathcal{D}^o` only by a null set, so for measure-theoretic purposes it is
+interchangeable with $`\mathcal{D}^o`. -/
 def fdHalfOpen : Set ℍ :=
   {z | (-(1 / 2) ≤ z.re ∧ z.re ≤ 0 ∧ 1 ≤ normSq (z : ℂ)) ∨
     (0 < z.re ∧ z.re < 1 / 2 ∧ 1 < normSq (z : ℂ))}
@@ -439,27 +472,27 @@ theorem fdHalfOpen_ae_eq_fdo : (fdHalfOpen : Set ℍ) =ᶠ[ae (volume : Measure 
   ae_eq_set.mpr ⟨measure_mono_null (sdiff_subset_sdiff_left fdHalfOpen_subset_fd)
     (ae_eq_set.mp fd_ae_eq_fdo).1, by rw [sdiff_eq_empty.mpr fdo_subset_fdHalfOpen, measure_empty]⟩
 
-/-- The half-open fundamental domain has invariant measure `π / 3`. -/
+/-- The half-open fundamental domain has invariant measure $`\pi / 3`. -/
 theorem volume_fdHalfOpen : (volume : Measure ℍ) fdHalfOpen = ENNReal.ofReal (Real.pi / 3) := by
   rw [measure_congr fdHalfOpen_ae_eq_fdo, ← measure_congr fd_ae_eq_fdo, volume_fd]
 
-/-- **The half-open domain is a fundamental domain for `PSL(2, ℤ)` acting on `ℍ`**, with respect to
-the invariant measure. -/
+/-- *The half-open domain is a fundamental domain for $`\operatorname{PSL}(2, \mathbb{Z})` acting on
+$`\mathbb{H}`*, with respect to the invariant measure. -/
 theorem isFundamentalDomain_fdHalfOpen :
     MeasureTheory.IsFundamentalDomain PSL(2, ℤ) (fdHalfOpen : Set ℍ) volume :=
   isFundamentalDomain_fdo.congr_set fdHalfOpen_ae_eq_fdo.symm fun g ↦
     (measurePreserving_smul g volume).quasiMeasurePreserving
 
-/-- The elliptic point `i` lies in the half-open fundamental domain, on its unit arc. -/
+/-- The elliptic point $`i` lies in the half-open fundamental domain, on its unit arc. -/
 theorem I_mem_fdHalfOpen : UpperHalfPlane.I ∈ fdHalfOpen :=
   Or.inl ⟨by simp, by simp, by simp⟩
 
-/-- The elliptic point `ρ` lies in the half-open fundamental domain, at its left corner. -/
+/-- The elliptic point {name}`ρ` lies in the half-open fundamental domain, at its left corner. -/
 theorem ρ_mem_fdHalfOpen : ρ ∈ fdHalfOpen :=
   Or.inl ⟨by simp, by simp, ρ_mem_fd.1⟩
 
-/-- The right corner `ρ + 1`, which `T` identifies with `ρ`, is not in the half-open fundamental
-domain. -/
+/-- The right corner $`\rho + 1`, which {name}`T` identifies with {name}`ρ`, is not in the half-open
+fundamental domain. -/
 theorem vadd_one_ρ_notMem_fdHalfOpen : (1 : ℝ) +ᵥ ρ ∉ fdHalfOpen := by
   rintro (⟨-, h, -⟩ | ⟨-, h, -⟩) <;> norm_num [vadd_re] at h
 

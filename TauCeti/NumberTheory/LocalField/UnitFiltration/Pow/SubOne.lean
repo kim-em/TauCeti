@@ -9,53 +9,58 @@ public import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.MaxOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The valuation of `x ^ n - 1` in a local field
+# The valuation of $`x^n - 1` in a local field
 
-Let `K` be a nonarchimedean local field and write `v_K` for its normalized additive valuation,
-read on all of `K` as `WithZero.log ∘ normalizedValuationWithZero K` (so that the junk value at
-`0` is `0`). This file computes `v_K(x ^ n - 1)` for deep principal units and deduces the
-one-factor estimate for `v_K(α ^ b - 1)` in a local field of characteristic zero, that is, in a
-finite extension of `ℚ_[p]`.
+Let $`K` be a nonarchimedean local field and write $`v_K` for its normalized additive valuation,
+read on all of $`K` as {name}`WithZero.log` composed with
+{name (full := TauCeti.normalizedValuationWithZero)}`normalizedValuationWithZero` at $`K` (so
+that the junk value at $`0` is $`0`). This file computes $`v_K(x^n - 1)` for deep principal
+units and deduces the one-factor estimate for $`v_K(\alpha^b - 1)` in a local field of
+characteristic zero, that is, in a finite extension of $`\mathbb{Q}_p`.
 
-For `x ∈ U(K,i)` at a depth `i` with `v_K(ℓ) < (ℓ - 1) * i` for every prime `ℓ ∣ n`, the `n`-th
-power map carries `U(K,j)` onto `U(K, j + v_K(n))` for every `j ≥ i` and is injective on
-`U(K,i)`, so it moves the exact depth of `x` by `v_K(n)`:
+For $`x \in U(K,i)` at a depth $`i` with $`v_K(\mathcal{l}) < (\mathcal{l} - 1) \cdot i` for every
+prime $`\mathcal{l} \mid n`, the $`n`-th power map carries $`U(K,j)` onto $`U(K, j + v_K(n))` for
+every $`j \ge i` and is injective on $`U(K,i)`, so it moves the exact depth of $`x` by $`v_K(n)`:
 
-`v_K(x ^ n - 1) = v_K(x - 1) + v_K(n)` for `x ≠ 1`.
+$`v_K(x^n - 1) = v_K(x - 1) + v_K(n)` for $`x \ne 1`.
 
-This plays the role of the isometry of the `p`-adic logarithm on deep units, without any
+This plays the role of the isometry of the $`p`-adic logarithm on deep units, without any
 logarithm in the statement.
 
-In characteristic zero, with residue characteristic `p`, `e = v_K(p)` and `q = #𝓀[K]`, every unit
-`α` has its residue-field power `γ = α ^ M`, `M = (q - 1) q ^ e`, in `U(K, e + 1)`, where the
-formula applies at every exponent. If `γ ≠ 1` this gives `v_K(α ^ b - 1) ≤ v_K(γ - 1) + e v_p(b)`.
-If `γ = 1`, then `α ^ b` is a root of unity, and a root of unity `ζ ≠ 1` has `v_K(ζ - 1) ≤ e`
-because `U(K, e + 1)` has no torsion. A nonunit has `v_K(α ^ b - 1) ≤ 0`. Together, for every
-`α ∈ K` and every integer `b` with `α ^ b ≠ 1`,
+In characteristic zero, with residue characteristic $`p`, $`e = v_K(p)` and $`q = \#𝓀[K]`, every
+unit $`\alpha` has its residue-field power $`\gamma = \alpha^M`, $`M = (q - 1) q^e`, in
+$`U(K, e + 1)`, where the formula applies at every exponent. If $`\gamma \ne 1` this gives
+$`v_K(\alpha^b - 1) \le v_K(\gamma - 1) + e v_p(b)`. If $`\gamma = 1`, then $`\alpha^b` is a root of
+unity, and a root of unity $`\zeta \ne 1` has $`v_K(\zeta - 1) \le e` because $`U(K, e + 1)` has no
+torsion. A nonunit has $`v_K(\alpha^b - 1) \le 0`. Together, for every $`\alpha \in K` and every
+integer $`b` with $`\alpha^b \ne 1`,
 
-`v_K(α ^ b - 1) ≤ max(e, v_K(α ^ M - 1)) + (e / log p) log max(1, |b|)`,
+$`v_K(\alpha^b - 1) \le \max(e, v_K(\alpha^M - 1)) + (e / \log p) \log \max(1, |b|)`,
 
-so `v_K(α ^ b - 1) ≤ C (1 + log max(1, |b|))` with an explicit constant `C` depending only on `α`
-and `K`.
+so $`v_K(\alpha^b - 1) \le C (1 + \log \max(1, |b|))` with an explicit constant $`C` depending only
+on $`\alpha` and $`K`.
 
 ## Main results
 
-* `TauCeti.log_normalizedValuationWithZero_pow_sub_one`: the exact formula
-  `v_K(x ^ n - 1) = v_K(x - 1) + v_K(n)` for a deep unit `x ≠ 1`.
-* `TauCeti.log_normalizedValuationWithZero_zpow_sub_one_le`: if `x ^ M ≠ 1` lies in a deep
-  step, then `v_K(x ^ b - 1) ≤ v_K(x ^ M - 1) + v_K(|b|)`.
-* `TauCeti.log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log`: in characteristic
-  zero, the one-factor estimate with the explicit constant above.
-* `TauCeti.exists_log_normalizedValuationWithZero_zpow_sub_one_le`: its form
-  `v_K(α ^ b - 1) ≤ C (1 + log max(1, |b|))` for every fixed `α ∈ K`.
+* {forward}`TauCeti.log_normalizedValuationWithZero_pow_sub_one`: the exact formula
+  $`v_K(x^n - 1) = v_K(x - 1) + v_K(n)` for a deep unit $`x \ne 1`.
+* {forward}`TauCeti.log_normalizedValuationWithZero_zpow_sub_one_le`: if $`x^M \ne 1` lies in a deep
+  step, then $`v_K(x^b - 1) \le v_K(x^M - 1) + v_K(|b|)`.
+* {forward}`TauCeti.log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log`: in
+  characteristic zero, the one-factor estimate with the explicit constant above.
+* {forward}`TauCeti.exists_log_normalizedValuationWithZero_zpow_sub_one_le`: its form
+  $`v_K(\alpha^b - 1) \le C (1 + \log \max(1, |b|))` for every fixed $`\alpha \in K`.
 
 ## References
 
-* Kunrui Yu, *Linear forms in p-adic logarithms II*, Compositio Math. 74 (1990), 15–113, §1.
-* Kunrui Yu, *Linear forms in p-adic logarithms III*, Compositio Math. 91 (1994), 241–276, §1.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter XIV, §4, Proposition 9.
+* Kunrui Yu, _Linear forms in p-adic logarithms II_, Compositio Math. 74 (1990), 15–113, §1.
+* Kunrui Yu, _Linear forms in p-adic logarithms III_, Compositio Math. 91 (1994), 241–276, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter XIV, §4, Proposition 9.
 -/
 
 public section
@@ -67,10 +72,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The valuation of `x ^ n - 1` for a deep unit.** For `(n : K) ≠ 0`, a depth `i` with
-`v_K(p) < (p - 1) * i` for every prime `p ∣ n`, and `x ∈ U(K,i)` with `x ≠ 1`,
+/-- *The valuation of $`x^n - 1` for a deep unit.* For $`(n : K) \ne 0`, a depth {lean}`i` with
+$`v_K(p) < (p - 1) \cdot i` for every prime $`p \mid n`, and $`x \in U(K,i)` with $`x \ne 1`,
 
-`v_K(x ^ n - 1) = v_K(x - 1) + v_K(n)`. -/
+$`v_K(x^n - 1) = v_K(x - 1) + v_K(n)`. -/
 theorem log_normalizedValuationWithZero_pow_sub_one {n : ℕ} (hn : (n : K) ≠ 0) {i : ℕ}
     (hi : ∀ p : ℕ, p.Prime → ∀ hpK : (p : K) ≠ 0, p ∣ n →
       natCastValuation K p hpK < (p - 1) * i)
@@ -109,11 +114,11 @@ theorem log_normalizedValuationWithZero_pow_sub_one {n : ℕ} (hn : (n : K) ≠ 
   push_cast at h1 h2
   omega
 
-/-- **The one-factor estimate, explicit form.** Let `x ∈ Kˣ` have a power `x ^ M ≠ 1` in a
-positive-depth step `U(K,i)`, and let `b` be an integer with `(|b| : K) ≠ 0` such that
-`v_K(ℓ) < (ℓ - 1) * i` for every prime `ℓ ∣ b`. Then
+/-- *The one-factor estimate, explicit form.* Let $`x \in K^x` have a power $`x^M \ne 1` in a
+positive-depth step $`U(K,i)`, and let {lean}`b` be an integer with $`(|b| : K) \ne 0` such that
+$`v_K(\mathcal{l}) < (\mathcal{l} - 1) \cdot i` for every prime $`\mathcal{l} \mid b`. Then
 
-`v_K(x ^ b - 1) ≤ v_K(x ^ M - 1) + v_K(|b|)`. -/
+$`v_K(x^b - 1) \le v_K(x^M - 1) + v_K(|b|)`. -/
 theorem log_normalizedValuationWithZero_zpow_sub_one_le {x : Kˣ} {M i : ℕ} (hi0 : i ≠ 0)
     (hM : x ^ M ∈ unitFiltration K i) (hM1 : x ^ M ≠ 1) {b : ℤ} (hb : (b.natAbs : K) ≠ 0)
     (hi : ∀ ℓ : ℕ, ℓ.Prime → ∀ hℓK : (ℓ : K) ≠ 0, ℓ ∣ b.natAbs →
@@ -152,8 +157,8 @@ theorem log_normalizedValuationWithZero_zpow_sub_one_le {x : Kˣ} {M i : ℕ} (h
   rw [Units.val_pow_eq_pow_val, hγn] at this
   omega
 
-/-- **Nonunits.** If `x` is not a unit of `𝒪[K]` and `b ≠ 0`, then `v_K(x ^ b - 1) ≤ 0`: a positive
-valuation would make `x ^ b`, hence `x`, a unit. -/
+/-- *Nonunits.* If {lean}`x` is not a unit of $`\mathcal{O}[K]` and $`b \ne 0`, then
+$`v_K(x^b - 1) \le 0`: a positive valuation would make $`x^b`, hence {lean}`x`, a unit. -/
 theorem log_normalizedValuationWithZero_zpow_sub_one_nonpos {x : Kˣ}
     (hx : x ∉ unitFiltration K 0) {b : ℤ} (hb : b ≠ 0) :
     WithZero.log (normalizedValuationWithZero K ((x : K) ^ b - 1)) ≤ 0 := by
@@ -168,16 +173,16 @@ theorem log_normalizedValuationWithZero_zpow_sub_one_nonpos {x : Kˣ}
   exact hx <| (mem_unitFiltration_zero x).mpr <|
     (normalizedValuation_eq_one_iff x).mp (by simpa [hb] using hval)
 
-/-- **The one-factor estimate with an explicit constant.** Let `K` be a nonarchimedean local field
-of characteristic zero, that is, a finite extension of `ℚ_[p]`, with residue field of `q` elements
-and `e = v_K(p)`, and put `M = (q - 1) q ^ e`. For every `α ∈ K` and every integer `b` with
-`α ^ b ≠ 1`,
+/-- *The one-factor estimate with an explicit constant.* Let {lean}`K` be a nonarchimedean local
+field of characteristic zero, that is, a finite extension of $`\mathbb{Q}_p`, with residue field of
+$`q` elements and $`e = v_K(p)`, and put $`M = (q - 1) q^e`. For every $`\alpha \in K` and every
+integer {lean}`b` with $`\alpha^b \ne 1`,
 
-`v_K(α ^ b - 1) ≤ max(e, v_K(α ^ M - 1)) + (e / log p) log max(1, |b|)`.
+$`v_K(\alpha^b - 1) \le \max(e, v_K(\alpha^M - 1)) + (e / \log p) \log \max(1, |b|)`.
 
-For a unit `α`, the residue-field power `α ^ M` lies in `U(K, e + 1)`; if it is not `1`, the
-constant `v_K(α ^ M - 1)` is its exact depth there, and if it is `1`, then `α` is a root of unity.
-For a nonunit `α` the left-hand side is at most `0`. -/
+For a unit {lean}`α`, the residue-field power $`\alpha^M` lies in $`U(K, e + 1)`; if it is not $`1`,
+the constant $`v_K(\alpha^M - 1)` is its exact depth there, and if it is $`1`, then {lean}`α` is a
+root of unity. For a nonunit {lean}`α` the left-hand side is at most $`0`. -/
 theorem log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log [CharZero K] (α : K)
     {b : ℤ} (hb : α ^ b ≠ 1) :
     ((WithZero.log (normalizedValuationWithZero K (α ^ b - 1)) : ℤ) : ℝ) ≤
@@ -248,14 +253,14 @@ theorem log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log [CharZer
     exact_mod_cast h
   linarith
 
-/-- **The one-factor estimate.** Let `K` be a nonarchimedean local field of characteristic zero,
-that is, a finite extension of `ℚ_[p]`. For every fixed `α ∈ K` there is a constant `C`,
-depending on `α` and `K`, such that
+/-- *The one-factor estimate.* Let {lean}`K` be a nonarchimedean local field of characteristic zero,
+that is, a finite extension of $`\mathbb{Q}_p`. For every fixed $`\alpha \in K` there is a constant
+$`C`, depending on {lean}`α` and {lean}`K`, such that
 
-`v_K(α ^ b - 1) ≤ C (1 + log max(1, |b|))` for every integer `b` with `α ^ b ≠ 1`.
+$`v_K(\alpha^b - 1) \le C (1 + \log \max(1, |b|))` for every integer $`b` with $`\alpha^b \ne 1`.
 
 An explicit admissible constant is given by
-`log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log`. -/
+{name}`log_normalizedValuationWithZero_zpow_sub_one_le_max_add_mul_log`. -/
 theorem exists_log_normalizedValuationWithZero_zpow_sub_one_le [CharZero K] (α : K) :
     ∃ C : ℝ, ∀ b : ℤ, α ^ b ≠ 1 →
       ((WithZero.log (normalizedValuationWithZero K (α ^ b - 1)) : ℤ) : ℝ) ≤

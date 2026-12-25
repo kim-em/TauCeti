@@ -12,16 +12,19 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic
 import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Commutative
 import TauCeti.Topology.Algebra.Nonarchimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal pro-p quotient of the integral units
 
 The quotient of the integral units by the principal units has order prime to the residue
 characteristic. The inclusion of the principal units therefore induces an isomorphism onto the
-maximal pro-`p` quotient of the integral units by
-`IsProPSylow.continuousMulEquivMaximalProPQuotient`. Its inverse sends a quotient class to the
-principal component of a representative under the Teichmüller splitting
-`unitFiltrationZeroEquivProd`.
+maximal pro-$`p` quotient of the integral units by
+{name (full := TauCeti.IsProPSylow.continuousMulEquivMaximalProPQuotient)}`IsProPSylow.continuousMulEquivMaximalProPQuotient`.
+Its inverse sends a quotient class to the principal component of a representative under the
+Teichmüller splitting {forward_lean (ns := TauCeti)}`unitFiltrationZeroEquivProd`.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [CharP 𝓀[K] p]
 
-/-- The first unit filtration step, included in the group of integral units, is a Sylow pro-`p`
-subgroup. -/
+/-- The first unit filtration step, included in the group of integral units, is a Sylow
+pro-{lean}`p` subgroup. -/
 theorem isProPSylow_unitFiltration_one :
     IsProPSylow p ((unitFiltration K 1).subgroupOf (unitFiltration K 0)) := by
   let P := (unitFiltration K 1).subgroupOf (unitFiltration K 0)
@@ -48,7 +51,7 @@ theorem isProPSylow_unitFiltration_one :
     ← IsLocalRing.isUnit_natCast_iff_not_dvd (R := 𝒪[K])]
   simpa only [pow_one] using isUnit_natCast_natCard_pow_sub_one K one_ne_zero
 
-/-- The principal units identify with the maximal pro-`p` quotient of the integral units by
+/-- The principal units identify with the maximal pro-{lean}`p` quotient of the integral units by
 the inclusion followed by the quotient map. -/
 noncomputable def principalUnitsEquivMaximalProPQuotient :
     unitFiltration K 1 ≃ₜ* maximalProPQuotient p (unitFiltration K 0) :=
@@ -56,7 +59,7 @@ noncomputable def principalUnitsEquivMaximalProPQuotient :
   (Subgroup.subgroupOfContinuousMulEquivOfLe (unitFiltration_antitone (Nat.zero_le 1))).symm.trans
     ((isProPSylow_unitFiltration_one K p).continuousMulEquivMaximalProPQuotient)
 
-/-- On a principal unit, the comparison with the maximal pro-`p` quotient takes its class. -/
+/-- On a principal unit, the comparison with the maximal pro-{lean}`p` quotient takes its class. -/
 @[simp]
 theorem principalUnitsEquivMaximalProPQuotient_apply (u : unitFiltration K 1) :
     principalUnitsEquivMaximalProPQuotient K p u =
@@ -90,7 +93,7 @@ theorem principalUnitsEquivMaximalProPQuotient_symm_mk (u : unitFiltration K 0) 
       hg_mk, hf_apply, unitFiltrationZeroEquivProd_apply_inclusion]
   rw [hg, hg_mk, hf_apply]
 
-/-- An integral unit and its principal component have the same class in the maximal pro-`p`
+/-- An integral unit and its principal component have the same class in the maximal pro-{lean}`p`
 quotient. -/
 @[simp]
 theorem maximalProPQuotient_mk_unitFiltrationZeroEquivProd_snd (u : unitFiltration K 0) :

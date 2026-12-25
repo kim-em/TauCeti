@@ -9,74 +9,80 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.EvenDegr
 public import TauCeti.NumberTheory.LocalField.ProP.QInvariant
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Marked
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Marked presentations of local maximal pro-`p` Galois groups
+# Marked presentations of local maximal pro-$`p` Galois groups
 
-Let `K` be a nonarchimedean local field that is a finite extension of `ℚ_[p]` and contains a
-primitive `p`th root of unity. Then `G_K(p)` is a Demushkin group of rank `N + 2`, where
-`N = [K : ℚ_[p]]` (`TauCeti.demushkinRank_absoluteGaloisGroupProP`), its `q`-invariant is the
-number `q(K)` of `p`-power roots of unity of `K` (`TauCeti.demushkinQ_absoluteGaloisGroupProP`),
-and its canonical character is the cyclotomic orientation
-(`TauCeti.demushkinCharacter_absoluteGaloisGroupProP`). Labute's marked classification of
-Demushkin groups (`TauCeti.isDemushkin_marked_of_q_ne_two`,
-`TauCeti.isDemushkin_marked_of_q_two_odd`, `TauCeti.isDemushkin_marked_of_q_two_even_unitsPlusMinus`
-and `TauCeti.isDemushkin_marked_of_q_two_even_twisted`) therefore presents `G_K(p)` by a single
-relator on `N + 2` generators, and records the values of the cyclotomic character on the
+Let $`K` be a nonarchimedean local field that is a finite extension of $`\mathbb{Q}_p` and contains
+a primitive $`p`th root of unity. Then $`G_K(p)` is a Demushkin group of rank $`N + 2`, where
+$`N = [K : \mathbb{Q}_p]` ({name}`TauCeti.demushkinRank_absoluteGaloisGroupProP`), its
+$`q`-invariant is the number $`q(K)` of $`p`-power roots of unity of $`K`
+({name}`TauCeti.demushkinQ_absoluteGaloisGroupProP`), and its canonical character is the cyclotomic
+orientation ({name}`TauCeti.demushkinCharacter_absoluteGaloisGroupProP`). Labute's marked
+classification of Demushkin groups ({name}`TauCeti.isDemushkin_marked_of_q_ne_two`,
+{name}`TauCeti.isDemushkin_marked_of_q_two_odd`,
+{name}`TauCeti.isDemushkin_marked_of_q_two_even_unitsPlusMinus` and
+{name}`TauCeti.isDemushkin_marked_of_q_two_even_twisted`) therefore presents $`G_K(p)` by a single
+relator on $`N + 2` generators, and records the values of the cyclotomic character on the
 generators.
 
-If `q(K) ≠ 2`, which is the case `TauCeti.IsQNeTwoCase`,
+If $`q(K) \ne 2`, which is the case {name}`TauCeti.IsQNeTwoCase`,
 
-`G_K(p) ≃ ⟨x₁, …, x_{N+2} ∣ x₁^{q(K)} (x₁, x₂) (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})⟩`,
+$`G_K(p) \simeq \langle x_1, \ldots, x_{N+2} \mid x_1^{q(K)} (x_1, x_2) (x_3, x_4) \cdots (x_{N+1}, x_{N+2})\rangle`,
 
-with `χ(x₂) = (1 - q(K))⁻¹` and `χ(xᵢ) = 1` for the other generators.
+with $`\chi(x_2) = (1 - q(K))^{-1}` and $`\chi(x_i) = 1` for the other generators.
 
-If `p = 2` and `N` is odd, the cyclotomic character of `K` is onto `ℤ₂ˣ`
-(`TauCeti.range_localCyclotomicCharacter_of_odd_finrank`), which is the image `{±1} × U^(2)`, so
-the level of Labute's odd-rank relator is `f = 2` and
+If $`p = 2` and $`N` is odd, the cyclotomic character of $`K` is onto $`\mathbb{Z}_2^x`
+({name}`TauCeti.range_localCyclotomicCharacter_of_odd_finrank`), which is the image
+$`\{\pm 1\} \times U^{(2)}`, so the level of Labute's odd-rank relator is $`f = 2` and
 
-`G_K(2) ≃ ⟨x₁, …, x_{N+2} ∣ x₁² x₂⁴ (x₂, x₃) (x₄, x₅) ⋯ (x_{N+1}, x_{N+2})⟩`,
+$`G_K(2) \simeq \langle x_1, \ldots, x_{N+2} \mid x_1^2 x_2^4 (x_2, x_3) (x_4, x_5) \cdots (x_{N+1}, x_{N+2})\rangle`,
 
-with `χ(x₁) = -1`, `χ(x₃) = (1 - 4)⁻¹ = -1/3` and `χ(xᵢ) = 1` for the other generators. For
-`K = ℚ₂` this is the standard dyadic group `⟨x₁, x₂, x₃ ∣ x₁² x₂⁴ (x₂, x₃)⟩`. The only hypothesis
-on `K` is odd degree, which already forces `K` to contain no primitive fourth root of unity; so it
-applies to every field satisfying `TauCeti.IsDyadicOddCase`, through
-`TauCeti.IsDyadicOddCase.odd_finrank`.
+with $`\chi(x_1) = -1`, $`\chi(x_3) = (1 - 4)^{-1} = -1/3` and $`\chi(x_i) = 1` for the other
+generators. For $`K = \mathbb{Q}_2` this is the standard dyadic group
+$`\langle x_1, x_2, x_3 \mid x_1^2 x_2^4 (x_2, x_3)\rangle`. The only hypothesis on $`K` is odd
+degree, which already forces $`K` to contain no primitive fourth root of unity; so it applies to
+every field satisfying {name}`TauCeti.IsDyadicOddCase`, through
+{name}`TauCeti.IsDyadicOddCase.odd_finrank`.
 
-If `p = 2` and `N` is even, the relator is
+If $`p = 2` and $`N` is even, the relator is
 
-`x₁^{2 + α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})`,
+$`x_1^{2 + \alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{N+1}, x_{N+2})`,
 
-with `χ(x₂) = -(1 + α)⁻¹`, `χ(x₄) = (1 - 2^f)⁻¹` and `χ(xᵢ) = 1` for the other generators. The
-image of the cyclotomic character is a hypothesis of each even marked theorem, and it constrains
-the parameters: it determines the level `f` in the first case below and the index `k` in the
-second, while the exponent `α`, and in the second case the level `f`, may be any values satisfying
-the stated conditions. If the image contains `-1` it is `{±1} × U^(f)` for some `f ≥ 2`
-(`TauCeti.range_localCyclotomicCharacter_of_degree_even_plusMinus`), and that level `f` is the
-level of the relator, with any exponent `α` divisible by `2^f`, for instance `α = 0`. Otherwise,
-when `K` has no primitive fourth root of unity, the image is the twisted subgroup `U^[k]`
-topologically generated by `-1 + 2^k`, `k ≥ 2`
-(`TauCeti.range_localCyclotomicCharacter_of_degree_even_principal`), and the relator takes any
-exponent `α` with `v₂(α) = k`, for instance `α = 2^k`, and any level `f > k`.
+with $`\chi(x_2) = -(1 + \alpha)^{-1}`, $`\chi(x_4) = (1 - 2^f)^{-1}` and $`\chi(x_i) = 1` for the
+other generators. The image of the cyclotomic character is a hypothesis of each even marked theorem,
+and it constrains the parameters: it determines the level $`f` in the first case below and the index
+$`k` in the second, while the exponent $`\alpha`, and in the second case the level $`f`, may be any
+values satisfying the stated conditions. If the image contains $`-1` it is
+$`\{\pm 1\} \times U^{(f)}` for some $`f \ge 2`
+({name}`TauCeti.range_localCyclotomicCharacter_of_degree_even_plusMinus`), and that level $`f` is
+the level of the relator, with any exponent $`\alpha` divisible by $`2^f`, for instance
+$`\alpha = 0`. Otherwise, when $`K` has no primitive fourth root of unity, the image is the twisted
+subgroup $`U^k` topologically generated by $`-1 + 2^k`, $`k \ge 2`
+({name}`TauCeti.range_localCyclotomicCharacter_of_degree_even_principal`), and the relator takes any
+exponent $`\alpha` with $`v_2(\alpha) = k`, for instance $`\alpha = 2^k`, and any level $`f > k`.
 
 ## Main results
 
-* `TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two`: the marked presentation of `G_K(p)` when
-  `q(K) ≠ 2`.
-* `TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_odd`: the marked presentation of
-  `G_K(2)` for a finite extension `K` of `ℚ₂` of odd degree.
-* `TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_even_plusMinus`,
-  `TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_even_principal`: the marked presentations
-  of `G_K(2)` for a finite extension `K` of `ℚ₂` of even degree, according as the cyclotomic
-  image is `{±1} × U^(f)` or `U^[k]`.
-* `TauCeti.absoluteGaloisGroupProP_two_of_degree_even`: in even degree, when `K` contains no
-  primitive fourth root of unity, some even-rank dyadic relator presents `G_K(2)`.
+* {forward}`TauCeti.absoluteGaloisGroupProP_marked_of_q_ne_two`: the marked presentation of
+  $`G_K(p)` when $`q(K) \ne 2`.
+* {forward}`TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_odd`: the marked presentation of
+  $`G_K(2)` for a finite extension $`K` of $`\mathbb{Q}_2` of odd degree.
+* {forward}`TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_even_plusMinus`,
+  {forward}`TauCeti.absoluteGaloisGroupProP_two_marked_of_degree_even_principal`: the marked
+  presentations of $`G_K(2)` for a finite extension $`K` of $`\mathbb{Q}_2` of even degree,
+  according as the cyclotomic image is $`\{\pm 1\} \times U^{(f)}` or $`U^k`.
+* {forward}`TauCeti.absoluteGaloisGroupProP_two_of_degree_even`: in even degree, when $`K` contains
+  no primitive fourth root of unity, some even-rank dyadic relator presents $`G_K(2)`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Theorems 7–9.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.5.11) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.5.11) and
   (7.5.12).
 -/
 
@@ -89,12 +95,12 @@ section QNeTwo
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K]
 
-/-- **The marked presentation of `G_K(p)` when `q(K) ≠ 2`.** Let `K` be a finite extension of
-`ℚ_[p]` of degree `N` containing a primitive `p`th root of unity, whose number `q(K)` of `p`-power
-roots of unity is not `2`. Then `G_K(p)` is isomorphic to
-`⟨x₁, …, x_{N+2} ∣ x₁^{q(K)} (x₁, x₂) (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})⟩`, and under this isomorphism
-the cyclotomic orientation takes the value `(1 - q(K))⁻¹` on the second marked generator and is
-trivial on every other marked generator. -/
+/-- *The marked presentation of $`G_K(p)` when $`q(K) \ne 2`.* Let {lean}`K` be a finite extension
+of $`\mathbb{Q}_p` of degree $`N` containing a primitive {lean}`p`th root of unity, whose number
+$`q(K)` of {lean}`p`-power roots of unity is not $`2`. Then $`G_K(p)` is isomorphic to
+$`\langle x_1, \ldots, x_{N+2} \mid x_1^{q(K)} (x_1, x_2) (x_3, x_4) \cdots (x_{N+1}, x_{N+2})\rangle`,
+and under this isomorphism the cyclotomic orientation takes the value $`(1 - q(K))^{-1}` on the
+second marked generator and is trivial on every other marked generator. -/
 theorem absoluteGaloisGroupProP_marked_of_q_ne_two (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p)
     (hq : localRootOfUnityOrder p K
       (finite_pPowerRootsOfUnity (hmu.elim fun _ hζ ↦ hζ.neZero'.out)) ≠ 2) :
@@ -125,11 +131,12 @@ section Dyadic
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [Algebra ℚ_[2] K] [ValuativeExtension ℚ_[2] K]
 
-/-- **The marked presentation of `G_K(2)` in odd degree.** Let `K` be a finite extension of `ℚ₂`
-of odd degree `N`. Then `G_K(2)` is isomorphic to
-`⟨x₁, …, x_{N+2} ∣ x₁² x₂⁴ (x₂, x₃) (x₄, x₅) ⋯ (x_{N+1}, x_{N+2})⟩`, and under this isomorphism
-the cyclotomic orientation takes the value `-1` on the first marked generator, the value
-`(1 - 4)⁻¹` on the third, and is trivial on every other marked generator. -/
+/-- *The marked presentation of $`G_K(2)` in odd degree.* Let {lean}`K` be a finite extension of
+$`\mathbb{Q}_2` of odd degree $`N`. Then $`G_K(2)` is isomorphic to
+$`\langle x_1, \ldots, x_{N+2} \mid x_1^2 x_2^4 (x_2, x_3) (x_4, x_5) \cdots (x_{N+1}, x_{N+2})\rangle`,
+and under this isomorphism the cyclotomic orientation takes the value $`-1` on the first marked
+generator, the value $`(1 - 4)^{-1}` on the third, and is trivial on every other marked generator.
+-/
 theorem absoluteGaloisGroupProP_two_marked_of_degree_odd (hmu : ∃ ζ : K, IsPrimitiveRoot ζ 2)
     (hodd : Odd (Module.finrank ℚ_[2] K)) :
     ∃ e : absoluteGaloisGroupProP 2 K ≃ₜ*
@@ -155,14 +162,14 @@ theorem absoluteGaloisGroupProP_two_marked_of_degree_odd (hmu : ∃ ζ : K, IsPr
     (hrank ▸ by have := hodd.pos; omega) le_rfl hrange
   rwa [demushkinCharacter_absoluteGaloisGroupProP, hrank] at hmarked
 
-/-- **The marked presentation of `G_K(2)` in even degree, image `{±1} × U^(f)`.** Let `K` be a
-finite extension of `ℚ₂` of even degree `N` whose cyclotomic character has image
-`{±1} × U^(f)`, with `f ≥ 2`. Then for every natural exponent `α` divisible by `2^f`, for
-instance `α = 0`, `G_K(2)` is isomorphic to
-`⟨x₁, …, x_{N+2} ∣ x₁^{2 + α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})⟩`, and under this
-isomorphism the cyclotomic orientation takes the value `-(1 + α)⁻¹` on the second marked
-generator, the value `(1 - 2^f)⁻¹` on the fourth, and is trivial on every other marked
-generator. -/
+/-- *The marked presentation of $`G_K(2)` in even degree, image $`\{\pm 1\} \times U^{(f)}`.* Let
+{lean}`K` be a finite extension of $`\mathbb{Q}_2` of even degree $`N` whose cyclotomic character
+has image $`\{\pm 1\} \times U^{(f)}`, with $`f \ge 2`. Then for every natural exponent $`\alpha`
+divisible by $`2^f`, for instance $`\alpha = 0`, $`G_K(2)` is isomorphic to
+$`\langle x_1, \ldots, x_{N+2} \mid x_1^{2 + \alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{N+1}, x_{N+2})\rangle`,
+and under this isomorphism the cyclotomic orientation takes the value $`-(1 + \alpha)^{-1}` on the
+second marked generator, the value $`(1 - 2^f)^{-1}` on the fourth, and is trivial on every other
+marked generator. -/
 theorem absoluteGaloisGroupProP_two_marked_of_degree_even_plusMinus
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ 2) (heven : Even (Module.finrank ℚ_[2] K)) {a f : ℕ}
     (hf : 2 ≤ f) (ha : 2 ^ f ∣ a)
@@ -190,15 +197,16 @@ theorem absoluteGaloisGroupProP_two_marked_of_degree_even_plusMinus
     ((range_demushkinCharacter_absoluteGaloisGroupProP 2 K hmu).trans hrange)
   rwa [demushkinCharacter_absoluteGaloisGroupProP, hrank] at hmarked
 
-/-- **The marked presentation of `G_K(2)` in even degree, image `U^[k]`.** Let `K` be a finite
-extension of `ℚ₂` of degree `N` whose cyclotomic character has image the twisted subgroup
-`U^[k]`, topologically generated by `-1 + 2^k`, with `k ≥ 2`. Since `-1` does not lie in `U^[k]`,
-while the image is everything in odd degree, `N` is even. Then for every natural exponent `α`
-with `v₂(α) = k`, for instance `α = 2^k`, and every level `f > k`, `G_K(2)` is isomorphic to
-`⟨x₁, …, x_{N+2} ∣ x₁^{2 + α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})⟩`, and under this
-isomorphism the cyclotomic orientation takes the value `-(1 + α)⁻¹` on the second marked
-generator, the value `(1 - 2^f)⁻¹` on the fourth, and is trivial on every other marked
-generator. -/
+/-- *The marked presentation of $`G_K(2)` in even degree, image $`U^k`.* Let {lean}`K` be a finite
+extension of $`\mathbb{Q}_2` of degree $`N` whose cyclotomic character has image the twisted
+subgroup $`U^k`, topologically generated by $`-1 + 2^k`, with $`k \ge 2`. Since $`-1` does not lie
+in $`U^k`, while the image is everything in odd degree, $`N` is even. Then for every natural
+exponent $`\alpha` with $`v_2(\alpha) = k`, for instance $`\alpha = 2^k`, and every level $`f > k`,
+$`G_K(2)` is isomorphic to
+$`\langle x_1, \ldots, x_{N+2} \mid x_1^{2 + \alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{N+1}, x_{N+2})\rangle`,
+and under this isomorphism the cyclotomic orientation takes the value $`-(1 + \alpha)^{-1}` on the
+second marked generator, the value $`(1 - 2^f)^{-1}` on the fourth, and is trivial on every other
+marked generator. -/
 theorem absoluteGaloisGroupProP_two_marked_of_degree_even_principal
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ 2) {a k f : ℕ}
     (hk : 2 ≤ k) (hak : 2 ^ k ∣ a) (hak' : ¬ 2 ^ (k + 1) ∣ a) (hkf : k < f) {u : ℤ_[2]ˣ}
@@ -232,11 +240,12 @@ theorem absoluteGaloisGroupProP_two_marked_of_degree_even_principal
       (neg_one_notMem_topologicalClosure_zpowers_two (neg_mem_unitsPrincipal_two_of_val_eq hu)
         (neg_notMem_unitsPrincipal_two_succ_of_val_eq hu))
 
-/-- **`G_K(2)` in even degree is an even-rank dyadic Demushkin group.** Let `K` be a finite
-extension of `ℚ₂` of even degree `N` that contains no primitive fourth root of unity, that is,
-whose number of `2`-power roots of unity is `2`. Then for some exponent `α` divisible by `4` and
-some level `f ≥ 2`, `G_K(2)` is isomorphic to
-`⟨x₁, …, x_{N+2} ∣ x₁^{2 + α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{N+1}, x_{N+2})⟩`. -/
+/-- *$`G_K(2)` in even degree is an even-rank dyadic Demushkin group.* Let {lean}`K` be a finite
+extension of $`\mathbb{Q}_2` of even degree $`N` that contains no primitive fourth root of unity,
+that is, whose number of $`2`-power roots of unity is $`2`. Then for some exponent $`\alpha`
+divisible by $`4` and some level $`f \ge 2`, $`G_K(2)` is isomorphic to
+$`\langle x_1, \ldots, x_{N+2} \mid x_1^{2 + \alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{N+1}, x_{N+2})\rangle`.
+-/
 theorem absoluteGaloisGroupProP_two_of_degree_even
     (hmu₄ : ¬ ∃ ζ : K, IsPrimitiveRoot ζ 4) (heven : Even (Module.finrank ℚ_[2] K)) :
     ∃ a f : ℕ, 2 ≤ f ∧ 4 ∣ a ∧

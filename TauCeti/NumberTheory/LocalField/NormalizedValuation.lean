@@ -24,18 +24,20 @@ set_option doc.verso true
 # The normalized valuation of a nonarchimedean local field
 
 Mathlib equips a nonarchimedean local field $`K` with a valuation {name}`ValuativeRel.valuation` of
-$`K` taking values in an abstract value group `ValueGroupWithZero K`, together with an order
-isomorphism {name}`IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt` of that group with
-$`\mathbb{Z}^{m0}`. This file assembles them into the additively normalized valuation of a local
-field, the monoid homomorphism
+$`K` taking values in an abstract value group {name}`ValuativeRel.ValueGroupWithZero` of $`K`,
+together with an order isomorphism {name}`IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt`
+of that group with $`\mathbb{Z}^{m0}`. This file assembles them into the additively normalized
+valuation of a local field, the monoid homomorphism
 
-`normalizedValuation K : Kˣ →* Multiplicative ℤ`,
+{forward}`TauCeti.normalizedValuation` $`K` from $`K^\times` to {lean}`Multiplicative ℤ`,
 
 whose value at a uniformizer is {lean}`Multiplicative.ofAdd 1`, and its zero-preserving extension
-`normalizedValuationWithZero K : K →*₀ ℤᵐ⁰`. An integer is recovered from a nonzero value by
+{forward}`TauCeti.normalizedValuationWithZero` $`K`, a monoid-with-zero homomorphism from $`K` to
+{lean}`WithZero (Multiplicative ℤ)`. An integer is recovered from a nonzero value by
 decoding with {name}`Multiplicative.toAdd`. The associated rational-valued absolute value is
 
-`normalizedAbsoluteValue K : AbsoluteValue K ℚ≥0`.
+{forward}`TauCeti.normalizedAbsoluteValue` $`K`, an {name}`AbsoluteValue` on $`K` with values in
+{name}`NNRat`.
 
 Its value at a nonzero $`x` is $`q^{-v_K(x)}`, where $`q` is the cardinality of the residue field.
 
@@ -64,8 +66,8 @@ Its value at a nonzero $`x` is $`q^{-v_K(x)}`, where $`q` is the cardinality of 
   the powers of a uniformizer translate the additive normalization into
   {name}`ValuativeRel.valuation`.
 * {forward}`TauCeti.normalizedValuationWithZero_eq_ordFrac`: the zero-preserving normalized
-  valuation is Mathlib's order-of-vanishing map `Ring.ordFrac 𝒪[K]`, which is where the
-  discrete-valuation-ring API for it comes from.
+  valuation is Mathlib's order-of-vanishing map {name}`Ring.ordFrac` of $`\mathcal{O}[K]`, which is
+  where the discrete-valuation-ring API for it comes from.
 * {forward}`Valuation.normalizedValuationWithZero_eq_inv_of_surjective`: the zero-preserving
   normalized valuation is the inverse of any surjective $`\mathbb{Z}^{m0}`-valued valuation
   compatible with $`K`.

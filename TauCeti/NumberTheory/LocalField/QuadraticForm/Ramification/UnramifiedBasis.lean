@@ -8,31 +8,36 @@ module
 public import TauCeti.Algebra.Field.Basic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Defect.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral basis of `K(√u)` for a unit of maximal quadratic defect
+# The integral basis of $`K(\sqrt{u})` for a unit of maximal quadratic defect
 
-Let `K` be a nonarchimedean local field with `2 ≠ 0`, `π` a uniformizer, `e = v_K(2)`, and `u` a
-unit of `𝒪[K]` of maximal defect exponent `δ(u) = 2e`, that is `𝔡(u) = 4 𝒪[K]`. Such a `u` is not
-a square, and `K(√u)/K` is the unramified quadratic extension. An attained square approximation
-`b²` of `u`, with `v_K(u - b²) = 2e`, gives the element `ω = (√u - b)/π^e`. It is a root of
-`X² + (2b/π^e) X + (b² - u)/π^{2e}`, whose coefficients are integral and whose discriminant
-`4u/π^{2e}` is a unit. Hence `(1, ω)` is a basis of `𝒪[K(√u)]` over `𝒪[K]`, by
-`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`.
+Let $`K` be a nonarchimedean local field with $`2 \ne 0`, $`\pi` a uniformizer, $`e = v_K(2)`, and
+$`u` a unit of $`\mathcal{O}[K]` of maximal defect exponent $`\delta(u) = 2e`, that is
+$`\mathfrak{d}(u) = 4 \mathcal{O}[K]`. Such a $`u` is not a square, and $`K(\sqrt{u})/K` is the
+unramified quadratic extension. An attained square approximation $`b^2` of $`u`, with
+$`v_K(u - b^2) = 2e`, gives the element $`\omega = (\sqrt{u} - b)/\pi^e`. It is a root of
+$`X^2 + (2b/\pi^e) X + (b^2 - u)/\pi^{2e}`, whose coefficients are integral and whose discriminant
+$`4u/\pi^{2e}` is a unit. Hence $`(1, \omega)` is a basis of $`\mathcal{O}[K(\sqrt{u})]` over
+$`\mathcal{O}[K]`, by {name}`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`.
 
-In odd residue characteristic `e = 0`, every nonsquare unit has defect exponent `0`, and the
-statement gives the basis `(1, √u - b)` for some `b` with `u - b²` a unit. The trace and norm of
-`ω` are `Tr ω = -2b/π^e` and `N ω = (b² - u)/π^{2e}`, and the unit norms from `K(√u)` are read
-off this basis by `Module.Basis.exists_norm_eq_iff_of_integerRing`.
+In odd residue characteristic $`e = 0`, every nonsquare unit has defect exponent $`0`, and the
+statement gives the basis $`(1, \sqrt{u} - b)` for some $`b` with $`u - b^2` a unit. The trace and
+norm of $`\omega` are $`\operatorname{Tr} \omega = -2b/\pi^e` and $`N \omega = (b^2 - u)/\pi^{2e}`,
+and the unit norms from $`K(\sqrt{u})` are read off this basis by
+{name}`Module.Basis.exists_norm_eq_iff_of_integerRing`.
 
 ## Main results
 
-* `TauCeti.exists_basis_integerRing_of_defectExponent_eq_two_mul_natCastValuation`: the basis
-  `(1, (√u - b)/π^e)`, with its trace and norm.
+* {forward}`TauCeti.exists_basis_integerRing_of_defectExponent_eq_two_mul_natCastValuation`: the
+  basis $`(1, (\sqrt{u} - b)/\pi^e)`, with its trace and norm.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -41,8 +46,8 @@ open ValuativeRel
 
 namespace TauCeti
 
-/-- The discriminant `t² - 4c` of the integral coefficients `t = 2b/s`, `c = (b² - u)/s²` is a
-unit, when `2` has the valuation of `s ≠ 0` and `u` has valuation `1`. -/
+/-- The discriminant $`t^2 - 4c` of the integral coefficients $`t = 2b/s`, $`c = (b^2 - u)/s^2` is a
+unit, when $`2` has the valuation of $`s \ne 0` and {lean}`u` has valuation $`1`. -/
 private theorem isUnit_sq_sub_four_mul_of_valuation_two {K : Type*} [Field K] [ValuativeRel K]
     {s u b : K} (hs : s ≠ 0) (hu : valuation K u = 1) (hv2 : valuation K 2 = valuation K s)
     {t c : 𝒪[K]} (ht : (t : K) = 2 * b / s) (hc : (c : K) = (b ^ 2 - u) / s ^ 2) :
@@ -63,11 +68,12 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Algebra.IsQuadraticExtension K L]
 
-/-- **The integral basis of `K(√u)` for a unit of maximal defect** (O'Meara §63A). Let `π` be a
-uniformizer of `K`, `e = v_K(2)`, `u` a unit of `𝒪[K]` with defect exponent `2e`, and `x ∈ L` a
-square root of `u`. Then there is `b ∈ K` with `v_K(u - b²) = 2e` such that `(1, ω)`,
-`ω = (x - b)/π^e`, is a basis of `𝒪[L]` over `𝒪[K]`, with `Tr ω = -2b/π^e` and
-`N ω = (b² - u)/π^{2e}`. -/
+/-- *The integral basis of $`K(\sqrt{u})` for a unit of maximal defect* (O'Meara §63A). Let
+{lean}`π` be a uniformizer of {lean}`K`, $`e = v_K(2)`, {lean}`u` a unit of $`\mathcal{O}[K]` with
+defect exponent $`2e`, and $`x \in L` a square root of {lean}`u`. Then there is $`b \in K` with
+$`v_K(u - b^2) = 2e` such that $`(1, \omega)`, $`\omega = (x - b)/\pi^e`, is a basis of
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with $`\operatorname{Tr} \omega = -2b/\pi^e` and
+$`N \omega = (b^2 - u)/\pi^{2e}`. -/
 theorem exists_basis_integerRing_of_defectExponent_eq_two_mul_natCastValuation
     (h2 : (2 : K) ≠ 0) {π : 𝒪[K]} (hπ : Irreducible π) {u : Kˣ} (hu : valuation K (u : K) = 1)
     (hd : defectExponent u = ((2 * natCastValuation K 2 h2 : ℕ) : ℤ)) {x : L}

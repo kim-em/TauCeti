@@ -11,21 +11,23 @@ import TauCeti.Data.ZMod.Divisibility
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 
+set_option doc.verso true
+
 /-!
 # Constant terms at prime level
 
-The cusp constant terms of a modular form on `Γ₀(p)`, for prime `p`, are
-determined by those at infinity and zero. In weight two they satisfy `a₀(∞) + p a₀(0) = 0`.
-Consequently a weight-two form on `Γ₀(p)` is cuspidal precisely when its constant
+The cusp constant terms of a modular form on $`\Gamma_0(p)`, for prime $`p`, are
+determined by those at infinity and zero. In weight two they satisfy $`a_0(\infty) + p a_0(0) = 0`.
+Consequently a weight-two form on $`\Gamma_0(p)` is cuspidal precisely when its constant
 term at infinity vanishes. This identifies the boundary data needed to split off
 the corrected weight-two Eisenstein series.
 
-The argument uses the width-weighted residue relation and the index `p + 1`,
+The argument uses the width-weighted residue relation and the index $`p + 1`,
 without choosing a set of representatives for all cusp translation orbits.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§2.4, 3.1 and 4.2.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§2.4, 3.1 and 4.2.
 -/
 
 public noncomputable section
@@ -37,7 +39,7 @@ namespace ModularForm
 
 variable {p : ℕ} [Fact p.Prime] {k : ℤ}
 
-/-- At prime level, a cusp constant term is the one at infinity if `p` divides the
+/-- At prime level, a cusp constant term is the one at infinity if {lean}`p` divides the
 denominator of its representative, and the one at zero otherwise. -/
 theorem constantTermAt_Gamma0_prime
     (f : ModularForm ((Gamma0 p).map (mapGL ℝ)) k) (γ : SL(2, ℤ)) :
@@ -97,7 +99,7 @@ private theorem constantTerm_other_orbit {k : ℤ}
         Subgroup.mem_map_of_mem (mapGL ℝ) ((Gamma0 p).inv_mem hγmem)
 
 /-- The two cusp constant terms of a weight-two form at prime level satisfy the
-residue relation `a₀(∞) + p a₀(0) = 0`. -/
+residue relation $`a_0(\infty) + p a_0(0) = 0`. -/
 theorem weight_two_constantTermAt_one_add_prime_mul_constantTermAt_S_eq_zero
     (f : ModularForm ((Gamma0 p).map (mapGL ℝ)) 2) :
     constantTermAt 1 f + (p : ℂ) * constantTermAt S f = 0 := by
@@ -147,7 +149,7 @@ namespace ModularForm
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- A weight-two form on `Γ₀(p)` is cuspidal exactly when its constant term at infinity
+/-- A weight-two form on $`\Gamma_0(p)` is cuspidal exactly when its constant term at infinity
 vanishes. The residue relation then forces the constant term at zero to vanish too. -/
 @[simp↓]
 theorem weight_two_mem_cuspFormSubmodule_Gamma0_prime_iff

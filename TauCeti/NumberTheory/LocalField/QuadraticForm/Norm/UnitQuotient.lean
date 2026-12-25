@@ -12,21 +12,23 @@ import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.OddDefect
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 
+set_option doc.verso true
+
 /-!
 # The quadratic norm quotient is detected on units
 
-Let `a` have odd quadratic defect exponent. There is then a norm from `K(√a)` of every
-normalized valuation. Consequently, every class in the quotient of `Kˣ` by the quadratic norm
-subgroup has a representative in the depth-zero unit filtration `U(K, 0)`.
+Let $`a` have odd quadratic defect exponent. There is then a norm from $`K(\sqrt{a})` of every
+normalized valuation. Consequently, every class in the quotient of $`K^x` by the quadratic norm
+subgroup has a representative in the depth-zero unit filtration $`U(K, 0)`.
 
-This identifies the full norm quotient with the quotient of `U(K, 0)` by the unit norms. In
+This identifies the full norm quotient with the quotient of $`U(K, 0)` by the unit norms. In
 particular, their indices agree. This is the reduction from the valuation part to the unit part in
 the ramified cases of the quadratic norm-index theorem, especially for a unit radicand of odd
 defect.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -54,8 +56,8 @@ theorem ker_unitNormQuotientMap (a : Kˣ) :
   rw [MonoidHom.mem_ker, unitNormQuotientMap_apply, QuotientGroup.eq_one_iff,
     Subgroup.mem_subgroupOf]
 
-/-- If the quadratic defect exponent of `a` is odd, every norm coset has a representative in
-`U(K, 0)`. -/
+/-- If the quadratic defect exponent of {lean}`a` is odd, every norm coset has a representative in
+$`U(K, 0)`. -/
 theorem unitNormQuotientMap_surjective_of_odd_defectExponent {a : Kˣ} {d : ℤ}
     (hd : defectExponent a = d) (hodd : Odd d) :
     Function.Surjective (unitNormQuotientMap a) := by
@@ -99,7 +101,7 @@ theorem unitNormQuotientEquivOfOddDefectExponent_mk {a : Kˣ} {d : ℤ}
     exact unitNormQuotientMap_apply a u
 
 /-- For odd quadratic defect, the index of the quadratic norm subgroup is already the index of
-the unit norms inside `U(K, 0)`. -/
+the unit norms inside $`U(K, 0)`. -/
 theorem index_subgroupOf_unitFiltration_eq_quadraticNormSubgroup_index_of_odd_defectExponent
     {a : Kˣ} {d : ℤ} (hd : defectExponent a = d) (hodd : Odd d) :
     ((quadraticNormSubgroup (a : K)).subgroupOf (unitFiltration K 0)).index =

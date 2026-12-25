@@ -14,18 +14,20 @@ import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
 
+set_option doc.verso true
+
 /-!
 # Measurable coefficient loci for roots in valuation balls
 
-For an extension `L / K` of nonarchimedean local fields, the coefficient vectors of monic
-polynomials with a root in a fixed closed ball of `𝒪[L]` form a closed set. These sets are
-therefore measurable, including at inseparable polynomials. Their indicators are the summands
-in the finite ball decomposition of root counts used in Serre's mass-formula integral.
+For an extension $`L / K` of nonarchimedean local fields, the coefficient vectors of monic
+polynomials with a root in a fixed closed ball of $`\mathcal{O}[L]` form a closed set. These sets
+are therefore measurable, including at inseparable polynomials. Their indicators are the summands in
+the finite ball decomposition of root counts used in Serre's mass-formula integral.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section

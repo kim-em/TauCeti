@@ -11,48 +11,53 @@ public import TauCeti.NumberTheory.LocalField.QuadraticForm.Classification
 import Mathlib.NumberTheory.Padics.LocalField
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
 import TauCeti.NumberTheory.LocalField.QuadraticForm.PadicTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The anisotropic quaternary form and the quaternion division algebra over a local field
 
-Let `K` be a nonarchimedean local field in which `2` is invertible. By the quaternary isotropy
-criterion, a regular form of rank four over `K` is anisotropic exactly when its discriminant is
-trivial and its local Hasse invariant is `-(-1, -1)_K`. These invariants do not depend on the form,
-so by the local classification there is exactly one anisotropic regular quaternary form over `K` up
-to isometry. It is the norm form `<<a, b>> = <1, -a, -b, ab>` of every quaternion division algebra
-`ℍ[K,a,b]`, that is of every `ℍ[K,a,b]` with `(a, b)_K = -1`.
+Let $`K` be a nonarchimedean local field in which $`2` is invertible. By the quaternary isotropy
+criterion, a regular form of rank four over $`K` is anisotropic exactly when its discriminant is
+trivial and its local Hasse invariant is $`-(-1, -1)_K`. These invariants do not depend on the form,
+so by the local classification there is exactly one anisotropic regular quaternary form over $`K` up
+to isometry. It is the norm form
+$`\langle\langle a, b \rangle\rangle = \langle 1, -a, -b, ab \rangle` of every quaternion division
+algebra $`\mathbb{H}[K,a,b]`, that is of every $`\mathbb{H}[K,a,b]` with $`(a, b)_K = -1`.
 
-Two quaternion division algebras over `K` therefore have isometric norm forms. Witt cancellation of
-the common summand `<1>` leaves isometric pure norm forms `<-a, -b, ab>` and `<-c, -d, cd>`, whose
-Hasse invariants `[(a, b)] · [(-1, -1)]` and `[(c, d)] · [(-1, -1)]` agree. So `ℍ[K,a,b]` and
-`ℍ[K,c,d]` have the same Brauer class and are isomorphic. Since the split quaternion algebras are
-all isomorphic to `M₂(K)`, the Hilbert symbol `(a, b)_K` is a complete invariant of `ℍ[K,a,b]`, and
-there are exactly two quaternion algebras over `K` up to isomorphism; both occur, because the
-Hilbert symbol takes both values (`TauCeti.uncurry_hilbertSymbol_surjective`).
+Two quaternion division algebras over $`K` therefore have isometric norm forms. Witt cancellation of
+the common summand $`<1>` leaves isometric pure norm forms $`\langle -a, -b, ab \rangle` and
+$`\langle -c, -d, cd \rangle`, whose Hasse invariants $`[(a, b)] \cdot [(-1, -1)]` and
+$`[(c, d)] \cdot [(-1, -1)]` agree. So $`\mathbb{H}[K,a,b]` and $`\mathbb{H}[K,c,d]` have the same
+Brauer class and are isomorphic. Since the split quaternion algebras are all isomorphic to
+$`M_2(K)`, the Hilbert symbol $`(a, b)_K` is a complete invariant of $`\mathbb{H}[K,a,b]`, and there
+are exactly two quaternion algebras over $`K` up to isomorphism; both occur, because the Hilbert
+symbol takes both values ({name}`TauCeti.uncurry_hilbertSymbol_surjective`).
 
-Over `ℚ_2`, where `(-1, -1) = -1`, the anisotropic quaternary form is the sum of four squares
-`<1, 1, 1, 1>`, the norm form of Hamilton's quaternions.
+Over $`\mathbb{Q}_2`, where $`(-1, -1) = -1`, the anisotropic quaternary form is the sum of four
+squares $`<1, 1, 1, 1>`, the norm form of Hamilton's quaternions.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.eq_of_rank_eq_four_of_anisotropic`: two anisotropic regular-form classes
-  of rank four over `K` are equal.
-* `TauCeti.RegularFormClass.anisotropic_iff_eq_pfisterFormClass_two`: if `(a, b)_K = -1`, a class of
-  rank four is anisotropic exactly when it is the class of `<<a, b>>`.
-* `QuadraticForm.equivalent_of_finrank_eq_four_of_anisotropic`: two anisotropic quadratic forms on
-  spaces of dimension four over `K` are isometric.
-* `TauCeti.QuaternionAlgebra.nonempty_algEquiv_iff_hilbertSymbol_eq`: two quaternion algebras over
-  `K` are isomorphic exactly when their Hilbert symbols agree.
-* `TauCeti.QuaternionAlgebra.nonempty_algEquiv_of_hilbertSymbol_eq_neg_one`: any two quaternion
-  division algebras over `K` are isomorphic.
-* `TauCeti.BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq`: two quaternion symbols over `K`
-  have the same Brauer class exactly when their Hilbert symbols agree.
+* {forward}`TauCeti.RegularFormClass.eq_of_rank_eq_four_of_anisotropic`: two anisotropic
+  regular-form classes of rank four over $`K` are equal.
+* {forward}`TauCeti.RegularFormClass.anisotropic_iff_eq_pfisterFormClass_two`: if $`(a, b)_K = -1`,
+  a class of rank four is anisotropic exactly when it is the class of $`<<a, b>>`.
+* {forward}`QuadraticForm.equivalent_of_finrank_eq_four_of_anisotropic`: two anisotropic quadratic
+  forms on spaces of dimension four over $`K` are isometric.
+* {forward}`TauCeti.QuaternionAlgebra.nonempty_algEquiv_iff_hilbertSymbol_eq`: two quaternion
+  algebras over $`K` are isomorphic exactly when their Hilbert symbols agree.
+* {forward}`TauCeti.QuaternionAlgebra.nonempty_algEquiv_of_hilbertSymbol_eq_neg_one`: any two
+  quaternion division algebras over $`K` are isomorphic.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq`: two quaternion symbols
+  over $`K` have the same Brauer class exactly when their Hilbert symbols agree.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63:17–63:18.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §2.3, Theorem 7 and its corollary.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter VI, §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63:17–63:18.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §2.3, Theorem 7 and its corollary.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter VI, §2.
 -/
 
 public section
@@ -66,9 +71,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace RegularFormClass
 
-/-- **The anisotropic quaternary form is unique** (O'Meara 63:17, Serre IV Thm 7 cor.). Two
-anisotropic regular-form classes of rank four over `K` are equal: both have trivial discriminant and
-local Hasse invariant `-(-1, -1)_K`. -/
+/-- *The anisotropic quaternary form is unique* (O'Meara 63:17, Serre IV Thm 7 cor.). Two
+anisotropic regular-form classes of rank four over {lean}`K` are equal: both have trivial
+discriminant and local Hasse invariant $`-(-1, -1)_K`. -/
 theorem eq_of_rank_eq_four_of_anisotropic {x y : RegularFormClass K} (hx : x.rank = 4)
     (hy : y.rank = 4) (hxa : x.Anisotropic) (hya : y.Anisotropic) : x = y := by
   have hinv {z : RegularFormClass K} (hz : z.rank = 4) (hza : z.Anisotropic) :
@@ -82,17 +87,18 @@ theorem eq_of_rank_eq_four_of_anisotropic {x y : RegularFormClass K} (hx : x.ran
   exact eq_of_discr_eq_of_localHasse_eq (hx.trans hy.symm) (hdx.trans hdy.symm)
     (hsx.trans hsy.symm)
 
-/-- **The anisotropic quaternary form is a norm form.** If `(a, b)_K = -1`, that is if `ℍ[K,a,b]` is
-a division algebra, then a regular-form class of rank four over `K` is anisotropic exactly when it
-is the class of the norm form `<<a, b>> = <1, -a, -b, ab>` of `ℍ[K,a,b]`. -/
+/-- *The anisotropic quaternary form is a norm form.* If $`(a, b)_K = -1`, that is if
+$`\mathbb{H}[K,a,b]` is a division algebra, then a regular-form class of rank four over {lean}`K` is
+anisotropic exactly when it is the class of the norm form
+$`\langle\langle a, b \rangle\rangle = \langle 1, -a, -b, ab \rangle` of $`\mathbb{H}[K,a,b]`. -/
 theorem anisotropic_iff_eq_pfisterFormClass_two {x : RegularFormClass K} (hx : x.rank = 4)
     {a b : Kˣ} (hab : hilbertSymbol a b = -1) :
     x.Anisotropic ↔ x = pfisterFormClass ![a, b] := by
   have hp := (anisotropic_pfisterFormClass_two_iff_hilbertSymbol_eq_neg_one a b).mpr hab
   exact ⟨fun hxa => eq_of_rank_eq_four_of_anisotropic hx (by simp) hxa hp, fun h => h ▸ hp⟩
 
-/-- **The norm forms of two quaternion division algebras are isometric.** If `(a, b)_K = -1` and
-`(c, d)_K = -1`, then `<<a, b>> = <<c, d>>`. -/
+/-- *The norm forms of two quaternion division algebras are isometric.* If $`(a, b)_K = -1` and
+$`(c, d)_K = -1`, then $`<<a, b>> = <<c, d>>`. -/
 theorem pfisterFormClass_two_eq_of_hilbertSymbol_eq_neg_one {a b c d : Kˣ}
     (hab : hilbertSymbol a b = -1) (hcd : hilbertSymbol c d = -1) :
     pfisterFormClass ![a, b] = pfisterFormClass ![c, d] :=
@@ -103,7 +109,7 @@ end RegularFormClass
 
 namespace BrauerGroup
 
-/-- Two quaternion symbols over `K` with Hilbert symbol `-1` have the same Brauer class. -/
+/-- Two quaternion symbols over {lean}`K` with Hilbert symbol $`-1` have the same Brauer class. -/
 private theorem quaternionClass_eq_of_hilbertSymbol_eq_neg_one {a b c d : Kˣ}
     (hab : hilbertSymbol a b = -1) (hcd : hilbertSymbol c d = -1) :
     quaternionClass a b = quaternionClass c d := by
@@ -122,8 +128,9 @@ private theorem quaternionClass_eq_of_hilbertSymbol_eq_neg_one {a b c d : Kˣ}
   rwa [RegularFormClass.hasseInvariant_mk_neg_neg_mul,
     RegularFormClass.hasseInvariant_mk_neg_neg_mul, mul_left_inj] at hs
 
-/-- **The Brauer class of a quaternion algebra over a local field is its Hilbert symbol**: two
-quaternion symbols over `K` have the same Brauer class exactly when their Hilbert symbols agree. -/
+/-- *The Brauer class of a quaternion algebra over a local field is its Hilbert symbol*: two
+quaternion symbols over {lean}`K` have the same Brauer class exactly when their Hilbert symbols
+agree. -/
 theorem quaternionClass_eq_iff_hilbertSymbol_eq (a b c d : Kˣ) :
     quaternionClass a b = quaternionClass c d ↔ hilbertSymbol a b = hilbertSymbol c d := by
   refine ⟨fun h => hilbertSymbol_eq_of_nonempty_algEquiv ((quaternionClass_eq_iff a b c d).mp h),
@@ -139,18 +146,19 @@ end BrauerGroup
 
 namespace QuaternionAlgebra
 
-/-- **Quaternion algebras over a local field are classified by the Hilbert symbol**: `ℍ[K,a,b]` and
-`ℍ[K,c,d]` are isomorphic exactly when `(a, b)_K = (c, d)_K`. Since the symbol takes both values
-(`TauCeti.uncurry_hilbertSymbol_surjective`), there are exactly two quaternion algebras over `K` up
-to isomorphism: `M₂(K)` and the quaternion division algebra. -/
+/-- *Quaternion algebras over a local field are classified by the Hilbert symbol*:
+$`\mathbb{H}[K,a,b]` and $`\mathbb{H}[K,c,d]` are isomorphic exactly when $`(a, b)_K = (c, d)_K`.
+Since the symbol takes both values ({name}`TauCeti.uncurry_hilbertSymbol_surjective`), there are
+exactly two quaternion algebras over {lean}`K` up to isomorphism: $`M_2(K)` and the quaternion
+division algebra. -/
 theorem nonempty_algEquiv_iff_hilbertSymbol_eq (a b c d : Kˣ) :
     Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] ℍ[K,(c : K),(d : K)]) ↔
       hilbertSymbol a b = hilbertSymbol c d :=
   (BrauerGroup.quaternionClass_eq_iff a b c d).symm.trans
     (BrauerGroup.quaternionClass_eq_iff_hilbertSymbol_eq a b c d)
 
-/-- **The quaternion division algebra over a local field is unique**: if `(a, b)_K = -1` and
-`(c, d)_K = -1`, then `ℍ[K,a,b]` and `ℍ[K,c,d]` are isomorphic. -/
+/-- *The quaternion division algebra over a local field is unique*: if $`(a, b)_K = -1` and
+$`(c, d)_K = -1`, then $`\mathbb{H}[K,a,b]` and $`\mathbb{H}[K,c,d]` are isomorphic. -/
 theorem nonempty_algEquiv_of_hilbertSymbol_eq_neg_one {a b c d : Kˣ}
     (hab : hilbertSymbol a b = -1) (hcd : hilbertSymbol c d = -1) :
     Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] ℍ[K,(c : K),(d : K)]) :=
@@ -169,8 +177,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **The anisotropic quaternary form is unique** (O'Meara 63:17, Serre IV Thm 7 cor.). Two
-anisotropic quadratic forms on spaces of dimension four over `K` are isometric. -/
+/-- *The anisotropic quaternary form is unique* (O'Meara 63:17, Serre IV Thm 7 cor.). Two
+anisotropic quadratic forms on spaces of dimension four over {lean}`K` are isometric. -/
 theorem equivalent_of_finrank_eq_four_of_anisotropic {Q : QuadraticForm K V}
     {R : QuadraticForm K W} (hV : Module.finrank K V = 4) (hW : Module.finrank K W = 4)
     (hQ : Q.Anisotropic) (hR : R.Anisotropic) : Q.Equivalent R := by
@@ -181,7 +189,7 @@ theorem equivalent_of_finrank_eq_four_of_anisotropic {Q : QuadraticForm K V}
 
 end QuadraticForm
 
-/-- **Worked example.** Since `(-1, -1)_{ℚ_2} = -1`, a regular-form class of rank four over `ℚ_2` is
+/-- *Worked example.* Since `(-1, -1)_{ℚ_2} = -1`, a regular-form class of rank four over `ℚ_2` is
 anisotropic exactly when it is the class of the sum of four squares `<1, 1, 1, 1> = <<-1, -1>>`, the
 norm form of Hamilton's quaternions. -/
 example {x : TauCeti.RegularFormClass ℚ_[2]} (hx : x.rank = 4) :

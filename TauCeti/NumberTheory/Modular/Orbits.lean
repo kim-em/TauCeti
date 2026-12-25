@@ -11,52 +11,63 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
 import TauCeti.Analysis.Complex.UpperHalfPlane.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of the modular group on the upper half-plane
 
-Every `SL(2, ℤ)`-orbit of `ℍ` has a representative in the standard fundamental domain, and
-translation by one preserves orbits. On the *open* domain the representative is moreover unique,
-so the orbit map is injective there. These are the orbit-space inputs of the valence formula: the
-first says a sum over orbits can be read off representatives, the last says doing so counts each
-orbit once.
+Every $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\mathbb{H}` has a representative in the
+standard fundamental domain, and translation by one preserves orbits. On the _open_ domain the
+representative is moreover unique, so the orbit map is injective there. These are the orbit-space
+inputs of the valence formula: the first says a sum over orbits can be read off representatives,
+the last says doing so counts each orbit once.
 
-On the closed domain `𝒟` the representative is not unique: `z ↦ z + 1` identifies the two
-vertical edges and `z ↦ -1/z` folds the unit arc onto itself, fixing `i` and swapping `ρ` with
-`ρ + 1`. Mathlib's classification `ModularGroup.cases_of_mem_fd_smul_mem_fd` pins these
-identifications down, and here it yields the closed-domain complements: the elliptic orbits of
-`i` and `ρ` meet `𝒟` exactly at `i` and at `{ρ, ρ + 1}`, and every orbit meets the part of `𝒟`
-left of the identifications — `𝒟` without the right vertical edge and the part of the unit arc
-right of `i` — exactly once.
+On the closed domain $`\mathcal{D}` the representative is not unique: $`z \mapsto z + 1`
+identifies the two vertical edges and $`z \mapsto -1/z` folds the unit arc onto itself, fixing
+$`i` and swapping $`\rho` with $`\rho + 1`. Mathlib's classification
+{name}`ModularGroup.cases_of_mem_fd_smul_mem_fd` pins these identifications down, and here it
+yields the closed-domain complements: the elliptic orbits of $`i` and $`\rho` meet $`\mathcal{D}`
+exactly at $`i` and at $`\{\rho, \rho + 1\}`, and every orbit meets the part of $`\mathcal{D}`
+left of the identifications — $`\mathcal{D}` without the right vertical edge and the part of the
+unit arc right of $`i` — exactly once.
 
 ## Main declarations
 
-* `TauCeti.ModularGroup.exists_rep_mem_fd`: every orbit meets `𝒟`.
-* `TauCeti.ModularGroup.orbit_mk_int_vadd`: integer translation preserves the orbit.
-* `TauCeti.ModularGroup.vadd_mem_fd_of_re_eq`: translation by `r` carries the points of `𝒟` on
-  the line `re = -r / 2` into `𝒟`.
-* `TauCeti.ModularGroup.orbit_mk_injOn_fdo`: the orbit map is injective on `𝒟ᵒ`.
-* `TauCeti.ModularGroup.orbit_mk_eq_I_iff`: a point of `𝒟` lies in the orbit of `i` exactly
-  when it is `i`.
-* `TauCeti.ModularGroup.orbit_mk_eq_ρ_iff`: a point of `𝒟` lies in the orbit of `ρ` exactly
-  when it is `ρ` or `ρ + 1`.
-* `TauCeti.ModularGroup.orbit_mk_I_ne_orbit_mk_ρ`: the two elliptic orbits are distinct.
-* `TauCeti.ModularGroup.orbit_mk_injOn_fd_left`: the orbit map is injective on `𝒟` minus the
-  right vertical edge and the part of the unit arc right of `i`.
-* `TauCeti.ModularGroup.exists_smul_mem_fd_left`: every orbit meets that part of `𝒟`.
-* `ModularGroup.im_smul_eq_or_le_inv`: the imaginary part of an `SL(2, ℤ)`-translate of `z` is
-  either `Im z` or at most `(Im z)⁻¹`.
-* `ModularGroup.im_smul_I`: the imaginary part of the translate of `i` by `(a, b; c, d)` is
-  `1 / (c ^ 2 + d ^ 2)`.
-* `TauCeti.ModularGroup.im_smul_vadd_I_le_one`: every `PSL(2, ℤ)`-translate of a point `x + i`
-  has height at most `1`.
+* {forward}`TauCeti.ModularGroup.exists_rep_mem_fd`: every orbit meets $`\mathcal{D}`.
+* {forward}`TauCeti.ModularGroup.orbit_mk_int_vadd`: integer translation preserves the orbit.
+* {forward}`TauCeti.ModularGroup.vadd_mem_fd_of_re_eq`: translation by $`r` carries the points
+  of $`\mathcal{D}` on the line $`\operatorname{Re} z = -r / 2` into $`\mathcal{D}`.
+* {forward}`TauCeti.ModularGroup.orbit_mk_injOn_fdo`: the orbit map is injective on
+  $`\mathcal{D}^\circ`.
+* {forward}`TauCeti.ModularGroup.orbit_mk_eq_I_iff`: a point of $`\mathcal{D}` lies in the orbit
+  of $`i` exactly when it is $`i`.
+* {forward}`TauCeti.ModularGroup.orbit_mk_eq_ρ_iff`: a point of $`\mathcal{D}` lies in the orbit
+  of $`\rho` exactly when it is $`\rho` or $`\rho + 1`.
+* {forward}`TauCeti.ModularGroup.orbit_mk_I_ne_orbit_mk_ρ`: the two elliptic orbits are distinct.
+* {forward}`TauCeti.ModularGroup.orbit_mk_injOn_fd_left`: the orbit map is injective on
+  $`\mathcal{D}` minus the right vertical edge and the part of the unit arc right of $`i`.
+* {forward}`TauCeti.ModularGroup.exists_smul_mem_fd_left`: every orbit meets that part of
+  $`\mathcal{D}`.
+* {forward}`ModularGroup.im_smul_eq_or_le_inv`: the imaginary part of an
+  $`\operatorname{SL}(2, \mathbb{Z})`-translate of $`z` is either $`\operatorname{Im} z` or at
+  most $`(\operatorname{Im} z)^{-1}`.
+* {forward}`ModularGroup.im_smul_I`: the imaginary part of the translate of $`i` by
+  $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` is $`1 / (c^2 + d^2)`.
+* {forward}`TauCeti.ModularGroup.im_smul_vadd_I_le_one`: every
+  $`\operatorname{PSL}(2, \mathbb{Z})`-translate of a point $`x + i` has height at most $`1`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the elliptic-orbit and
-  closed-domain classification development (`ForMathlib/Orbits.lean`), commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0. Mathlib's classification
-  `ModularGroup.cases_of_mem_fd_smul_mem_fd` replaces its denominator analysis here.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the elliptic-orbit and
+  closed-domain classification development ([ForMathlib/Orbits.lean][AINTLIB-Orbits]), commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0. Mathlib's
+  classification {name}`ModularGroup.cases_of_mem_fd_smul_mem_fd` replaces its denominator
+  analysis here.
+
+[AINTLIB-Orbits]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/Orbits.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -71,8 +82,8 @@ namespace TauCeti
 
 namespace ModularGroup
 
-/-- Every `SL(2, ℤ)`-orbit of `ℍ` has a representative in the standard fundamental
-domain. -/
+/-- Every $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\mathbb{H}` has a representative in the
+standard fundamental domain. -/
 lemma exists_rep_mem_fd (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) :
     ∃ p : ℍ, Quotient.mk'' p = q ∧ p ∈ 𝒟 := by
   induction q using Quotient.inductionOn with
@@ -80,14 +91,15 @@ lemma exists_rep_mem_fd (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) :
     obtain ⟨g, hg⟩ := _root_.ModularGroup.exists_smul_mem_fd z
     exact ⟨g • z, Quotient.sound' ⟨g, rfl⟩, hg⟩
 
-/-- Translation by any integer preserves the `SL(2, ℤ)`-orbit. -/
+/-- Translation by any integer preserves the $`\operatorname{SL}(2, \mathbb{Z})`-orbit. -/
 @[simp]
 lemma orbit_mk_int_vadd (n : ℤ) (z : ℍ) :
     (Quotient.mk'' ((n : ℝ) +ᵥ z) : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) =
       Quotient.mk'' z :=
   Quotient.sound' ⟨_root_.ModularGroup.T ^ n, UpperHalfPlane.modular_T_zpow_smul z n⟩
 
-/-- Translation by `r` carries a point of `𝒟` on the line `re = -r / 2` into `𝒟`. -/
+/-- Translation by {lean}`r` carries a point of $`\mathcal{D}` on the line
+{forward_lean}`re = -r / 2` into $`\mathcal{D}`. -/
 lemma vadd_mem_fd_of_re_eq {r : ℝ} {p : ℍ} (hp : p ∈ 𝒟) (hre : p.re = -r / 2) : r +ᵥ p ∈ 𝒟 := by
   -- the translate keeps the modulus, and its real part is the mirror image `-p.re` of `p`'s
   have hmirror : (r +ᵥ p).re = -p.re := by
@@ -97,11 +109,11 @@ lemma vadd_mem_fd_of_re_eq {r : ℝ} {p : ℍ} (hp : p ∈ 𝒟) (hre : p.re = -
   rw [hmirror, abs_neg]
   exact hp.2
 
-/-- Distinct points of the **open** fundamental domain lie in distinct `SL(2, ℤ)`-orbits: the
-orbit map is injective there. This is the Second Fundamental Domain Lemma
-(`ModularGroup.eq_smul_self_of_mem_fdo_mem_fdo`) restated as injectivity, which is the form the
-orbit-indexed valence formula needs. It fails on the closed domain `𝒟`, whose boundary is
-identified with itself by `T` and `S`. -/
+/-- Distinct points of the *open* fundamental domain lie in distinct
+$`\operatorname{SL}(2, \mathbb{Z})`-orbits: the orbit map is injective there. This is the Second
+Fundamental Domain Lemma ({name}`ModularGroup.eq_smul_self_of_mem_fdo_mem_fdo`) restated as
+injectivity, which is the form the orbit-indexed valence formula needs. It fails on the closed
+domain $`\mathcal{D}`, whose boundary is identified with itself by $`T` and $`S`. -/
 lemma orbit_mk_injOn_fdo :
     Set.InjOn (fun p : ℍ ↦ (Quotient.mk'' p : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)) 𝒟ᵒ := by
   intro p hp q hq hpq
@@ -113,7 +125,8 @@ lemma orbit_mk_injOn_fdo :
 /-! ### The boundary identifications of the closed fundamental domain
 
 The values of the corner points and of the finitely many group elements that can move a point of
-`𝒟` inside `𝒟` (classified by `ModularGroup.cases_of_mem_fd_smul_mem_fd`). -/
+$`\mathcal{D}` inside $`\mathcal{D}` (classified by
+{name}`ModularGroup.cases_of_mem_fd_smul_mem_fd`). -/
 
 private lemma re_vadd_ρ : ((1 : ℝ) +ᵥ ρ : ℍ).re = 1 / 2 := by
   norm_num
@@ -141,30 +154,31 @@ private lemma TST_smul_ρ :
       (1 : ℝ) +ᵥ ρ := by
   rw [mul_smul, modular_T_smul, mul_smul, S_smul_vadd_ρ, modular_T_smul]
 
-/-- The inversion `S` scales the norm of every point by its reciprocal.
+/-- The inversion $`S` scales the norm of every point by its reciprocal.
 
-Not `@[simp]`: the simpNF linter rewrites the stated LHS `‖↑(ModularGroup.S • p)‖` through the
-unconditional simp lemma `ModularGroup.sl_moeb` to `‖↑((ModularGroup.S : GL (Fin 2) ℝ) • p)‖`
-(the `GL (Fin 2) ℝ`-lifted action), which is not how any call site in this development states
-the `S`-action, so tagging would make the lemma unusable via plain `rw`. -/
+Not {attr}`@[simp]`: the simpNF linter rewrites the stated LHS
+{lean}`‖((ModularGroup.S • p : ℍ) : ℂ)‖` through the unconditional simp lemma
+{name}`ModularGroup.sl_moeb` to {lean}`‖(((ModularGroup.S : GL (Fin 2) ℝ) • p : ℍ) : ℂ)‖` (the
+{lean}`GL (Fin 2) ℝ`-lifted action), which is not how any call site in this development states the
+$`S`-action, so tagging would make the lemma unusable via plain {tactic}`rw`. -/
 lemma norm_coe_S_smul (p : ℍ) :
     ‖((_root_.ModularGroup.S • p : ℍ) : ℂ)‖ = ‖(p : ℂ)‖⁻¹ := by
   rw [modular_S_smul, coe_mk, norm_inv, norm_neg]
 
-/-- The unit-circle specialization of `norm_coe_S_smul`: on the unit circle, `S` keeps the
-norm at `1`. -/
+/-- The unit-circle specialization of {name}`norm_coe_S_smul`: on the unit circle, $`S` keeps the
+norm at $`1`. -/
 lemma norm_coe_S_smul_of_norm_eq_one {p : ℍ} (hp : ‖(p : ℂ)‖ = 1) :
     ‖((_root_.ModularGroup.S • p : ℍ) : ℂ)‖ = 1 := by
   rw [norm_coe_S_smul, hp, inv_one]
 
-/-- The unit-circle specialization of `ModularGroup.re_S_smul`: on the unit circle, `S` negates
-the real part. -/
+/-- The unit-circle specialization of {name}`ModularGroup.re_S_smul`: on the unit circle, $`S`
+negates the real part. -/
 lemma re_S_smul_of_norm_eq_one {p : ℍ} (hp : ‖(p : ℂ)‖ = 1) :
     (_root_.ModularGroup.S • p).re = -p.re := by
   rw [_root_.ModularGroup.re_S_smul, Complex.normSq_eq_norm_sq, hp, one_pow, div_one]
 
 /-- On the unit circle a point with the fundamental domain's real-part bound is carried into
-the closed fundamental domain by the inversion: the norm stays at `1`, and the real-part
+the closed fundamental domain by the inversion: the norm stays at $`1`, and the real-part
 bound is symmetric under the sign flip. -/
 lemma S_smul_mem_fd_of_norm_eq_one {p : ℍ} (hre : |p.re| ≤ 1 / 2) (hnorm : ‖(p : ℂ)‖ = 1) :
     _root_.ModularGroup.S • p ∈ 𝒟 := by
@@ -174,8 +188,8 @@ lemma S_smul_mem_fd_of_norm_eq_one {p : ℍ} (hre : |p.re| ≤ 1 / 2) (hnorm : �
   · rw [re_S_smul_of_norm_eq_one hnorm, abs_neg]
     exact hre
 
-/-- A point of the closed fundamental domain lying in the `SL(2, ℤ)`-orbit of `i` is `i`
-itself: the boundary identifications of `𝒟` fix `i`. -/
+/-- A point of the closed fundamental domain lying in the $`\operatorname{SL}(2, \mathbb{Z})`-orbit
+of $`i` is $`i` itself: the boundary identifications of $`\mathcal{D}` fix $`i`. -/
 @[simp]
 lemma orbit_mk_eq_I_iff {p : ℍ} (hp : p ∈ 𝒟) :
     (Quotient.mk'' p : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = Quotient.mk'' UpperHalfPlane.I ↔
@@ -195,8 +209,9 @@ lemma orbit_mk_eq_I_iff {p : ℍ} (hp : p ∈ 𝒟) :
   · exact absurd hI I_ne_ρ
   · exact absurd hI I_ne_ρ
 
-/-- A point of the closed fundamental domain lying in the `SL(2, ℤ)`-orbit of `ρ` is `ρ` or
-its translate `ρ + 1`: the two corners the boundary identifications of `𝒟` exchange. -/
+/-- A point of the closed fundamental domain lying in the $`\operatorname{SL}(2, \mathbb{Z})`-orbit
+of {name}`ρ` is {name}`ρ` or its translate $`\rho + 1`: the two corners the boundary identifications
+of $`\mathcal{D}` exchange. -/
 @[simp]
 lemma orbit_mk_eq_ρ_iff {p : ℍ} (hp : p ∈ 𝒟) :
     (Quotient.mk'' p : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) = Quotient.mk'' ρ ↔
@@ -216,15 +231,15 @@ lemma orbit_mk_eq_ρ_iff {p : ℍ} (hp : p ∈ 𝒟) :
   · exact .inr <| (smul_eq_smul_of_eq_or_eq_neg hg).trans TST_smul_ρ
   · exact .inl <| (smul_eq_smul_of_eq_or_eq_neg hg).trans T_inv_S_smul_ρ
 
-/-- **The two elliptic orbits are distinct.** -/
+/-- *The two elliptic orbits are distinct.* -/
 theorem orbit_mk_I_ne_orbit_mk_ρ :
     (Quotient.mk'' UpperHalfPlane.I : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) ≠ Quotient.mk'' ρ :=
   fun h ↦ I_ne_ρ ((orbit_mk_eq_I_iff _root_.ModularGroup.ρ_mem_fd).mp h.symm).symm
 
-/-- The orbit map is injective on the part of `𝒟` left of the boundary identifications: the
-points with `re < 1/2` which, if on the unit circle, have `re ≤ 0`. This drops the right
-vertical edge, which `T` identifies with the left one, and the arc right of `i`, which `S` folds
-onto the arc left of `i` while fixing `i`. -/
+/-- The orbit map is injective on the part of $`\mathcal{D}` left of the boundary identifications:
+the points with {lean}`re < 1/2` which, if on the unit circle, have $`re \le 0`. This drops the
+right vertical edge, which $`T` identifies with the left one, and the arc right of $`i`, which $`S`
+folds onto the arc left of $`i` while fixing $`i`. -/
 lemma orbit_mk_injOn_fd_left :
     Set.InjOn (fun p : ℍ ↦ (Quotient.mk'' p : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ))
       {p : ℍ | p ∈ 𝒟 ∧ p.re < 1 / 2 ∧ (‖(p : ℂ)‖ = 1 → p.re ≤ 0)} := by
@@ -248,8 +263,9 @@ lemma orbit_mk_injOn_fd_left :
   · exact absurd (by rw [smul_eq_smul_of_eq_or_eq_neg hg, TST_smul_ρ, re_vadd_ρ]) hp₁re.ne
   · exact (smul_eq_smul_of_eq_or_eq_neg hg).trans T_inv_S_smul_ρ
 
-/-- Every `SL(2, ℤ)`-orbit of `ℍ` meets the part of `𝒟` left of the boundary identifications: the
-points with `re < 1/2` which, if on the unit circle, have `re ≤ 0`. -/
+/-- Every $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\mathbb{H}` meets the part of
+$`\mathcal{D}` left of the boundary identifications: the points with {lean}`re < 1/2` which, if on
+the unit circle, have $`re \le 0`. -/
 lemma exists_smul_mem_fd_left (z : ℍ) :
     ∃ g : SL(2, ℤ), g • z ∈ 𝒟 ∧ (g • z).re < 1 / 2 ∧ (‖(↑(g • z) : ℂ)‖ = 1 → (g • z).re ≤ 0) := by
   -- move into `𝒟`, then off the arc right of `i` by `S` or off the right vertical edge by `T⁻¹`
@@ -270,9 +286,11 @@ end TauCeti
 
 namespace ModularGroup
 
-/-- The imaginary part of a translate of `z` by `SL(2, ℤ)` is either that of `z` or at most its
-inverse: `Im (g • z) = Im z / |c z + d|²`, where `c = 0` forces `d² = 1` and `c ≠ 0` gives
-`|c z + d|² ≥ c² (Im z)² ≥ (Im z)²`. -/
+/-- The imaginary part of a translate of {lean}`z` by $`\operatorname{SL}(2, \mathbb{Z})` is either
+that of {lean}`z` or at most its inverse:
+$`\operatorname{Im}(g \cdot z) = \operatorname{Im}(z) / |c z + d|^2`, where $`c = 0` forces
+$`d^2 = 1` and $`c \ne 0` gives
+$`|c z + d|^2 \ge c^2 (\operatorname{Im}(z))^2 \ge (\operatorname{Im}(z))^2`. -/
 theorem im_smul_eq_or_le_inv (g : SL(2, ℤ)) (z : ℍ) :
     (g • z).im = z.im ∨ (g • z).im ≤ z.im⁻¹ := by
   have hz := z.im_pos
@@ -297,8 +315,8 @@ theorem im_smul_eq_or_le_inv (g : SL(2, ℤ)) (z : ℍ) :
     rw [div_le_iff₀ hden, inv_mul_eq_div, le_div_iff₀ hz]
     nlinarith
 
-/-- The squared norm of the automorphy factor `c i + d` of `g = (a, b; c, d)` in `SL(2, ℤ)` at `i`
-is `c ^ 2 + d ^ 2`. -/
+/-- The squared norm of the automorphy factor $`c i + d` of $`g = (a, b; c, d)` in
+$`\operatorname{SL}(2, \mathbb{Z})` at $`i` is $`c^2 + d^2`. -/
 theorem normSq_denom_I (g : SL(2, ℤ)) :
     Complex.normSq (denom g UpperHalfPlane.I) = ((g 1 0 ^ 2 + g 1 1 ^ 2 : ℤ) : ℝ) := by
   rw [denom_apply, UpperHalfPlane.coe_I, Complex.normSq_apply]
@@ -307,8 +325,8 @@ theorem normSq_denom_I (g : SL(2, ℤ)) :
   push_cast
   ring
 
-/-- The imaginary part of the translate of `i` by `g = (a, b; c, d)` in `SL(2, ℤ)` is
-`1 / (c ^ 2 + d ^ 2)`. -/
+/-- The imaginary part of the translate of $`i` by $`g = (a, b; c, d)` in
+$`\operatorname{SL}(2, \mathbb{Z})` is $`1 / (c^2 + d^2)`. -/
 theorem im_smul_I (g : SL(2, ℤ)) :
     (g • UpperHalfPlane.I).im = 1 / ((g 1 0 ^ 2 + g 1 1 ^ 2 : ℤ) : ℝ) := by
   rw [im_smul_eq_div_normSq, normSq_denom_I, UpperHalfPlane.I_im]
@@ -317,7 +335,8 @@ end ModularGroup
 
 namespace TauCeti.ModularGroup
 
-/-- Every translate of a point `x + i` by `PSL(2, ℤ)` has height at most `1`. -/
+/-- Every translate of a point $`x + i` by $`\operatorname{PSL}(2, \mathbb{Z})` has height at most
+$`1`. -/
 theorem im_smul_vadd_I_le_one (g : PSL(2, ℤ)) (x : ℝ) : (g • (x +ᵥ UpperHalfPlane.I)).im ≤ 1 := by
   obtain ⟨γ, rfl⟩ := QuotientGroup.mk_surjective g
   rw [pslMk_smul]

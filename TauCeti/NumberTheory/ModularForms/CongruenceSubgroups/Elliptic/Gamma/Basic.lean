@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The elliptic points of `Γ(N)`
+# The elliptic points of $`\Gamma(N)`
 
-The principal congruence subgroup `Γ(N)` is normal in `SL(2, ℤ)`, so a conjugate of `S` or of
-`T⁻¹ S` lies in `Γ(N)` only if `S`, resp. `T⁻¹ S`, does. Both have lower-left entry `1`, which
-is divisible by `N` only at level `1`
-(`CongruenceSubgroup.dvd_apply_one_zero_of_conj_mem_Gamma`). Hence `Γ(N)` has no elliptic points
-for `N ≠ 1`, while `Γ(1)` is all of `SL(2, ℤ)`, with one elliptic point of each order. These are
-the counts `ε₂` and `ε₃` of the dimension formulas for `Γ(N)`.
+The principal congruence subgroup $`\Gamma(N)` is normal in $`\operatorname{SL}(2, \mathbb{Z})`, so
+a conjugate of $`S` or of $`T^{-1} S` lies in $`\Gamma(N)` only if $`S`, resp. $`T^{-1} S`, does.
+Both have lower-left entry $`1`, which is divisible by $`N` only at level $`1`
+({name}`CongruenceSubgroup.dvd_apply_one_zero_of_conj_mem_Gamma`). Hence $`\Gamma(N)` has no
+elliptic points for $`N \ne 1`, while $`\Gamma(1)` is all of $`\operatorname{SL}(2, \mathbb{Z})`,
+with one elliptic point of each order. These are the counts $`\varepsilon_2` and $`\varepsilon_3` of
+the dimension formulas for $`\Gamma(N)`.
 
 ## Main results
 
-* `card_orderTwoElliptic_Gamma`, `card_orderThreeElliptic_Gamma`: the counts `ε₂(Γ(N))` and
-  `ε₃(Γ(N))` are `1` at level `1` and `0` at every other level.
+* {forward (full := TauCeti.card_orderTwoElliptic_Gamma)}`card_orderTwoElliptic_Gamma`,
+  {forward (full := TauCeti.card_orderThreeElliptic_Gamma)}`card_orderThreeElliptic_Gamma`: the
+  counts $`\varepsilon_2(\Gamma(N))` and $`\varepsilon_3(\Gamma(N))` are $`1` at level $`1` and $`0`
+  at every other level.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §3.9.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §3.9.
 -/
 
 public section
@@ -36,8 +42,8 @@ namespace TauCeti
 
 variable {N : ℕ}
 
-/-- **The count `ε₂(Γ(N))`**: `Γ(N)` has one elliptic point of order two at level `1`, and none
-at any other level. -/
+/-- *The count $`\varepsilon_2(\Gamma(N))`*: $`\Gamma(N)` has one elliptic point of order two at
+level $`1`, and none at any other level. -/
 theorem card_orderTwoElliptic_Gamma :
     Nat.card {q : orbitRel.Quotient ((Gamma N).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 2} = if N = 1 then 1 else 0 := by
@@ -49,8 +55,8 @@ theorem card_orderTwoElliptic_Gamma :
     refine (Gamma N).card_orderTwoElliptic_map_eq_zero fun _ h ↦ hN (Nat.dvd_one.mp ?_)
     exact_mod_cast (by simpa [coe_S] using dvd_apply_one_zero_of_conj_mem_Gamma h : (N : ℤ) ∣ 1)
 
-/-- **The count `ε₃(Γ(N))`**: `Γ(N)` has one elliptic point of order three at level `1`, and none
-at any other level. -/
+/-- *The count $`\varepsilon_3(\Gamma(N))`*: $`\Gamma(N)` has one elliptic point of order three at
+level $`1`, and none at any other level. -/
 theorem card_orderThreeElliptic_Gamma :
     Nat.card {q : orbitRel.Quotient ((Gamma N).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 3} = if N = 1 then 1 else 0 := by

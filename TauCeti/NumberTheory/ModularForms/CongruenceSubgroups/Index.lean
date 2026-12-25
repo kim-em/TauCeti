@@ -14,56 +14,66 @@ import Mathlib.Data.Nat.Factorization.Induction
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.LinearAlgebra.Matrix.PrimitiveRepsCard
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Indices of the congruence subgroups `Γ₀(N)` and `Γ₁(N)`
+# Indices of the congruence subgroups $`\Gamma_0(N)` and $`\Gamma_1(N)`
 
-Coset representatives give the index of `Γ₀(p)` and the relative index from one power of `p` to
-the next. Multiplying along this tower gives the prime-power formula. The Chinese remainder
+Coset representatives give the index of $`\Gamma_0(p)` and the relative index from one power of $`p`
+to the next. Multiplying along this tower gives the prime-power formula. The Chinese remainder
 decomposition of the level then gives Dedekind's formula at every positive level.
 
 The prime-power calculation is ported from Chris Birkbeck's AINTLIB file
-`LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean`
-(<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean
+({url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
 
 The count by primitive determinant-N representatives uses Xiangmiao Yin’s formalization of Cox’s
-[determinant-N matrices](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean).
+[determinant-N
+matrices](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean).
 
 ## Main results
 
-* `CongruenceSubgroup.Gamma0_prime_index`: `[SL₂(ℤ) : Γ₀(p)] = p + 1` for prime `p`.
-* `CongruenceSubgroup.Gamma1_prime_index`: `[SL₂(ℤ) : Γ₁(p)] = (p - 1) (p + 1)` for prime `p`.
-* `CongruenceSubgroup.Gamma0_relIndex_pow_succ`: `[Γ₀(pᵏ) : Γ₀(p^(k+1))] = p` for `0 < p`
-  and `0 < k`.
-* `CongruenceSubgroup.Gamma0_prime_power_index`: `[SL₂(ℤ) : Γ₀(pᵏ)] = p^(k-1) * (p + 1)` for
-  prime `p` and `k ≥ 1`.
-* `CongruenceSubgroup.Gamma0_four_index`: `[SL₂(ℤ) : Γ₀(4)] = 6`.
-* `CongruenceSubgroup.Gamma0_index_dvd_of_dvd`: `M ∣ N` implies
-  `[SL₂(ℤ) : Γ₀(M)] ∣ [SL₂(ℤ) : Γ₀(N)]`.
-* `CongruenceSubgroup.upperGamma0`: the transpose `Γ⁰(N)` of `Γ₀(N)`, cut out by `N ∣ b`
-  (`CongruenceSubgroup.mem_upperGamma0_iff_dvd`), with the same index as `Γ₀(N)`
-  (`CongruenceSubgroup.upperGamma0_index`), so `p + 1` for prime `p`
-  (`CongruenceSubgroup.upperGamma0_prime_index`).
-* `CongruenceSubgroup.relIndex_eq_index_of_Gamma_le`: for coprime `M` and `N`, a subgroup
-  containing `Γ(M)` has the same index in any subgroup containing `Γ(N)` as in `SL₂(ℤ)`.
-* `CongruenceSubgroup.Gamma0_relIndex_Gamma0_of_coprime`: for coprime `a` and `b`,
-  `[Γ₀(b) : Γ₀(a) ⊓ Γ₀(b)] = [SL₂(ℤ) : Γ₀(a)]`.
-* `CongruenceSubgroup.Gamma0_index_mul_of_coprime`: the index of `Γ₀` is multiplicative in the
-  level.
-* `CongruenceSubgroup.Gamma0_index_eq_prod_factorization` and
-  `CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`: `[SL₂(ℤ) : Γ₀(N)]` is
-  `∏_{pᵏ ∥ N} p^(k-1) (p + 1) = N ∏_{p ∣ N} (1 + 1/p)` for `N ≠ 0`.
-* `CongruenceSubgroup.Gamma0_index_eq_mul_prod_one_add_inv`: the same formula with the
-  reciprocals `1/p` taken in a field of characteristic zero.
-* `CongruenceSubgroup.Gamma0_index_eq_card_primitiveReps` identifies the index of `Γ₀(N)`
-  with the number of primitive determinant-`N` representatives.
+* {forward}`CongruenceSubgroup.Gamma0_prime_index`:
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p)] = p + 1` for prime $`p`.
+* {forward}`CongruenceSubgroup.Gamma1_prime_index`:
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_1(p)] = (p - 1) (p + 1)` for prime $`p`.
+* {forward}`CongruenceSubgroup.Gamma0_relIndex_pow_succ`: $`[\Gamma_0(p^k) : \Gamma_0(p^{k+1})] = p`
+  for $`0 < p` and $`0 < k`.
+* {forward}`CongruenceSubgroup.Gamma0_prime_power_index`:
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p^k)] = p^{k-1} \cdot (p + 1)` for prime $`p` and
+  $`k \ge 1`.
+* {forward}`CongruenceSubgroup.Gamma0_four_index`:
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(4)] = 6`.
+* {forward}`CongruenceSubgroup.Gamma0_index_dvd_of_dvd`: $`M \mid N` implies
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(M)] \mid [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]`.
+* {forward}`CongruenceSubgroup.upperGamma0`: the transpose $`\Gamma^0(N)` of $`\Gamma_0(N)`, cut out
+  by $`N \mid b` ({forward}`CongruenceSubgroup.mem_upperGamma0_iff_dvd`), with the same index as
+  $`\Gamma_0(N)` ({forward}`CongruenceSubgroup.upperGamma0_index`), so $`p + 1` for prime $`p`
+  ({forward}`CongruenceSubgroup.upperGamma0_prime_index`).
+* {forward}`CongruenceSubgroup.relIndex_eq_index_of_Gamma_le`: for coprime $`M` and $`N`, a subgroup
+  containing $`\Gamma(M)` has the same index in any subgroup containing $`\Gamma(N)` as in
+  $`\operatorname{SL}_2(\mathbb{Z})`.
+* {forward}`CongruenceSubgroup.Gamma0_relIndex_Gamma0_of_coprime`: for coprime $`a` and $`b`,
+  $`[\Gamma_0(b) : \Gamma_0(a) \sqcap \Gamma_0(b)] = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(a)]`.
+* {forward}`CongruenceSubgroup.Gamma0_index_mul_of_coprime`: the index of $`\Gamma_0` is
+  multiplicative in the level.
+* {forward}`CongruenceSubgroup.Gamma0_index_eq_prod_factorization` and
+  {forward}`CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`:
+  $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]` is
+  $`\prod_{p^k \parallel N} p^{k-1} (p + 1) = N \prod_{p \mid N} (1 + 1/p)` for $`N \ne 0`.
+* {forward}`CongruenceSubgroup.Gamma0_index_eq_mul_prod_one_add_inv`: the same formula with the
+  reciprocals $`1/p` taken in a field of characteristic zero.
+* {forward}`CongruenceSubgroup.Gamma0_index_eq_card_primitiveReps` identifies the index of
+  $`\Gamma_0(N)` with the number of primitive determinant-$`N` representatives.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.24.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Exercise 1.2.3, for the
-  index of `Γ₀(N)`.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.24.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Exercise 1.2.3, for the
+  index of $`\Gamma_0(N)`.
 -/
 
 public section
@@ -74,13 +84,14 @@ open scoped MatrixGroups
 
 namespace CongruenceSubgroup
 
-/-! ## The index of `Γ₀(pᵏ)`
+/-! ## The index of $`\Gamma_0(p^k)`
 
-The coset representatives of `Γ₀(p)` in `SL₂(ℤ)` are `TʲS` for `0 ≤ j < p` together with the
-identity, giving `[SL₂(ℤ) : Γ₀(p)] = p + 1`; the relative index of `Γ₀(p^(k+1))` in `Γ₀(pᵏ)`
-is `p` via lower-unitriangular representatives, and the tower multiplies to
-`[SL₂(ℤ) : Γ₀(pᵏ)] = p^(k-1)(p + 1)` for prime `p` and `k ≥ 1` — the degree count of
-Shimura, Theorem 3.24. -/
+The coset representatives of $`\Gamma_0(p)` in $`\operatorname{SL}_2(\mathbb{Z})` are $`T^jS` for
+$`0 \le j < p` together with the identity, giving
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p)] = p + 1`; the relative index of
+$`\Gamma_0(p^{k+1})` in $`\Gamma_0(p^k)` is $`p` via lower-unitriangular representatives, and the
+tower multiplies to $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p^k)] = p^{k-1}(p + 1)` for prime
+$`p` and $`k \ge 1` — the degree count of Shimura, Theorem 3.24. -/
 
 section BaseCase
 
@@ -151,12 +162,12 @@ private lemma mk_Gamma0Rep_surjective :
     simp only [Gamma0Rep, ZMod.val_lt j₀, ite_true]
     rwa [TjS_inv_mul_10, dvd_sub_comm]
 
-/-- `[SL₂(ℤ) : Γ₀(p)] = p + 1` for prime `p`. -/
+/-- $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p)] = p + 1` for prime {lean}`p`. -/
 theorem Gamma0_prime_index : (Gamma0 p).index = p + 1 :=
   Nat.card_eq_of_equiv_fin (Equiv.ofBijective _
     ⟨mk_Gamma0Rep_injective p hp.ne_one, mk_Gamma0Rep_surjective p hp⟩).symm
 
-/-- `[SL₂(ℤ) : Γ₁(p)] = (p - 1) (p + 1)` for prime `p`. -/
+/-- $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_1(p)] = (p - 1) (p + 1)` for prime {lean}`p`. -/
 theorem Gamma1_prime_index : (Gamma1 p).index = (p - 1) * (p + 1) := by
   have : Fact p.Prime := ⟨hp⟩
   rw [Gamma1_index, Gamma0_prime_index p hp, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
@@ -232,7 +243,7 @@ private lemma Gamma0_relindex_step_surj (k : ℕ) (hk : 0 < k) :
       ∣ (p : ℤ) ^ k * (q - ↑c₀.val * σ.val 0 0) := mul_dvd_mul_left _ hc₀
     _ = (p : ℤ) ^ k * q - ↑c₀.val * (p : ℤ) ^ k * σ.val 0 0 := by ring
 
-/-- `[Γ₀(pᵏ) : Γ₀(p^(k+1))] = p` for any positive base `p` and `k ≥ 1`. -/
+/-- $`[\Gamma_0(p^k) : \Gamma_0(p^{k+1})] = p` for any positive base {lean}`p` and $`k \ge 1`. -/
 theorem Gamma0_relIndex_pow_succ (k : ℕ) (hk : 0 < k) :
     (Gamma0 (p ^ (k + 1))).relIndex (Gamma0 (p ^ k)) = p :=
   Nat.card_eq_of_equiv_fin (Equiv.ofBijective _
@@ -240,7 +251,8 @@ theorem Gamma0_relIndex_pow_succ (k : ℕ) (hk : 0 < k) :
 
 end InductiveStep
 
-/-- `[SL₂(ℤ) : Γ₀(pᵏ)] = p^(k-1) * (p + 1)` for prime `p` and `k ≥ 1`. -/
+/-- $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(p^k)] = p^{k-1} \cdot (p + 1)` for prime {lean}`p`
+and $`k \ge 1`. -/
 theorem Gamma0_prime_power_index (p : ℕ) (hp : Nat.Prime p) (k : ℕ) (hk : 0 < k) :
     (Gamma0 (p ^ k)).index = p ^ (k - 1) * (p + 1) := by
   induction k, hk using Nat.le_induction with
@@ -251,23 +263,25 @@ theorem Gamma0_prime_power_index (p : ℕ) (hp : Nat.Prime p) (k : ℕ) (hk : 0 
       Gamma0_relIndex_pow_succ p hp.pos m hm, ih, ← mul_assoc, ← pow_succ',
       Nat.sub_add_cancel hm]
 
-/-- `[SL₂(ℤ) : Γ₀(4)] = 2 · 3 = 6`. -/
+/-- $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(4)] = 2 \cdot 3 = 6`. -/
 theorem Gamma0_four_index : (Gamma0 4).index = 6 := by
   simpa using Gamma0_prime_power_index 2 Nat.prime_two 2 (by norm_num)
 
-/-- The index of `Γ₀` is monotone for divisibility of the level: if `M ∣ N`, then
-`[SL₂(ℤ) : Γ₀(M)]` divides `[SL₂(ℤ) : Γ₀(N)]`. -/
+/-- The index of $`\Gamma_0` is monotone for divisibility of the level: if $`M \mid N`, then
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(M)]` divides
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]`. -/
 theorem Gamma0_index_dvd_of_dvd {M N : ℕ} (h : M ∣ N) : (Gamma0 M).index ∣ (Gamma0 N).index :=
   Subgroup.index_dvd_of_le (Gamma0_le_Gamma0_of_dvd h)
 
-/-! ### The transpose `Γ⁰(N)` of `Γ₀(N)` -/
+/-! ### The transpose $`\Gamma^0(N)` of $`\Gamma_0(N)` -/
 
-/-- `Γ⁰(N)`, the subgroup of `SL₂(ℤ)` whose upper right entry vanishes modulo `N`. It is the
-transpose of `Γ₀(N)`, realised as the preimage of `Γ₀(N)` under conjugation by `S`. -/
+/-- $`\Gamma^0(N)`, the subgroup of $`\operatorname{SL}_2(\mathbb{Z})` whose upper right entry
+vanishes modulo {lean}`N`. It is the transpose of $`\Gamma_0(N)`, realised as the preimage of
+$`\Gamma_0(N)` under conjugation by $`S`. -/
 def upperGamma0 (N : ℕ) : Subgroup SL(2, ℤ) :=
   (Gamma0 N).comap (MulAut.conj ModularGroup.S).toMonoidHom
 
-/-- A matrix lies in `Γ⁰(N)` exactly when `N` divides its upper right entry. -/
+/-- A matrix lies in $`\Gamma^0(N)` exactly when {lean}`N` divides its upper right entry. -/
 @[simp]
 theorem mem_upperGamma0_iff_dvd {N : ℕ} {γ : SL(2, ℤ)} :
     γ ∈ upperGamma0 N ↔ (N : ℤ) ∣ γ 0 1 := by
@@ -275,23 +289,24 @@ theorem mem_upperGamma0_iff_dvd {N : ℕ} {γ : SL(2, ℤ)} :
   simp [ModularGroup.coe_S, coe_mul, coe_inv, adjugate_fin_two, Matrix.mul_apply,
     Fin.sum_univ_two, Matrix.vecMul, dotProduct]
 
-/-- `Γ(N) ≤ Γ⁰(N)`. -/
+/-- $`\Gamma(N) \le \Gamma^0(N)`. -/
 theorem Gamma_le_upperGamma0 (N : ℕ) : Gamma N ≤ upperGamma0 N := fun γ hγ ↦
   Gamma_le_Gamma0 N ((Gamma_normal N).conj_mem γ hγ ModularGroup.S)
 
-/-- `Γ⁰(N)` and `Γ₀(N)` have the same index in `SL₂(ℤ)`. -/
+/-- $`\Gamma^0(N)` and $`\Gamma_0(N)` have the same index in $`\operatorname{SL}_2(\mathbb{Z})`. -/
 theorem upperGamma0_index (N : ℕ) : (upperGamma0 N).index = (Gamma0 N).index :=
   Subgroup.index_comap_of_surjective _ (MulAut.conj ModularGroup.S).surjective
 
-/-- `[SL₂(ℤ) : Γ⁰(p)] = p + 1` for prime `p`. -/
+/-- $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma^0(p)] = p + 1` for prime {lean}`p`. -/
 theorem upperGamma0_prime_index {p : ℕ} (hp : p.Prime) : (upperGamma0 p).index = p + 1 := by
   rw [upperGamma0_index, Gamma0_prime_index p hp]
 
-/-! ### The index of `Γ₀(N)` at every level -/
+/-! ### The index of $`\Gamma_0(N)` at every level -/
 
 open scoped Pointwise in
-/-- A subgroup containing `Γ(M)` has the same index in every subgroup containing `Γ(N)`, for
-coprime `M` and `N`, as in `SL₂(ℤ)`: `[B : K ⊓ B] = [SL₂(ℤ) : K]`. -/
+/-- A subgroup containing $`\Gamma(M)` has the same index in every subgroup containing $`\Gamma(N)`,
+for coprime {lean}`M` and {lean}`N`, as in $`\operatorname{SL}_2(\mathbb{Z})`:
+$`[B : K \sqcap B] = [\operatorname{SL}_2(\mathbb{Z}) : K]`. -/
 theorem relIndex_eq_index_of_Gamma_le {M N : ℕ} (hMN : Nat.Coprime M N)
     {K B : Subgroup SL(2, ℤ)} (hK : Gamma M ≤ K) (hB : Gamma N ≤ B) :
     K.relIndex B = K.index := by
@@ -304,23 +319,27 @@ theorem relIndex_eq_index_of_Gamma_le {M N : ℕ} (hMN : Nat.Coprime M N)
   rw [← Subgroup.coe_top, ← hsup, Subgroup.normal_mul]
   exact Set.mul_subset_mul_right hB
 
-/-- For coprime levels `a` and `b`, `Γ₀(a)` has the same index in `Γ₀(b)` as in `SL₂(ℤ)`:
-`[Γ₀(b) : Γ₀(a) ⊓ Γ₀(b)] = [SL₂(ℤ) : Γ₀(a)]`. -/
+/-- For coprime levels {lean}`a` and {lean}`b`, $`\Gamma_0(a)` has the same index in $`\Gamma_0(b)`
+as in $`\operatorname{SL}_2(\mathbb{Z})`:
+$`[\Gamma_0(b) : \Gamma_0(a) \sqcap \Gamma_0(b)] = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(a)]`.
+-/
 theorem Gamma0_relIndex_Gamma0_of_coprime {a b : ℕ} (hab : Nat.Coprime a b) :
     (Gamma0 a).relIndex (Gamma0 b) = (Gamma0 a).index :=
   relIndex_eq_index_of_Gamma_le hab (Gamma_le_Gamma0 a) (Gamma_le_Gamma0 b)
 
-/-- **The index of `Γ₀` is multiplicative in the level.** For coprime `a` and `b`,
-`[SL₂(ℤ) : Γ₀(a b)] = [SL₂(ℤ) : Γ₀(a)] · [SL₂(ℤ) : Γ₀(b)]`. -/
+/-- *The index of $`\Gamma_0` is multiplicative in the level.* For coprime {lean}`a` and {lean}`b`,
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(a b)] = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(a)] \cdot [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(b)]`.
+-/
 theorem Gamma0_index_mul_of_coprime {a b : ℕ} (hab : Nat.Coprime a b) :
     (Gamma0 (a * b)).index = (Gamma0 a).index * (Gamma0 b).index := by
   rw [Gamma0_mul_eq_inf_of_coprime hab, Subgroup.index_inf,
     Gamma0_relIndex_Gamma0_of_coprime hab]
 
-/-- **The index of `Γ₀(N)`**, as a product over the prime factorization of the level:
-`[SL₂(ℤ) : Γ₀(N)] = ∏_{pᵏ ∥ N} p^(k-1) (p + 1)` for `N ≠ 0`.
+/-- *The index of $`\Gamma_0(N)`*, as a product over the prime factorization of the level:
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)] = \prod_{p^k \parallel N} p^{k-1} (p + 1)` for
+$`N \ne 0`.
 
-The proof is adapted from Mathlib's `Nat.totient_eq_prod_factorization`. -/
+The proof is adapted from Mathlib's {name}`Nat.totient_eq_prod_factorization`. -/
 theorem Gamma0_index_eq_prod_factorization {N : ℕ} (hN : N ≠ 0) :
     (Gamma0 N).index = N.factorization.prod fun p k ↦ p ^ (k - 1) * (p + 1) := by
   rw [Nat.multiplicative_factorization (fun n ↦ (Gamma0 n).index)
@@ -329,11 +348,12 @@ theorem Gamma0_index_eq_prod_factorization {N : ℕ} (hN : N ≠ 0) :
   exact Gamma0_prime_power_index p (Nat.prime_of_mem_primeFactors hp) _
     (Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp))
 
-/-- **Dedekind's formula for the index of `Γ₀(N)`**:
-`[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1/p)`, with the denominators cleared.
+/-- *Dedekind's formula for the index of $`\Gamma_0(N)`*:
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)] = N \prod_{p \mid N} (1 + 1/p)`, with the
+denominators cleared.
 
-At level zero both sides vanish, since `Γ₀(0)` has infinite index.
-The proof is adapted from Mathlib's `Nat.totient_mul_prod_primeFactors`. -/
+At level zero both sides vanish, since $`\Gamma_0(0)` has infinite index.
+The proof is adapted from Mathlib's {name}`Nat.totient_mul_prod_primeFactors`. -/
 theorem Gamma0_index_mul_prod_primeFactors {N : ℕ} :
     (Gamma0 N).index * ∏ p ∈ N.primeFactors, p = N * ∏ p ∈ N.primeFactors, (p + 1) := by
   by_cases hN : N = 0
@@ -345,7 +365,8 @@ theorem Gamma0_index_mul_prod_primeFactors {N : ℕ} :
   rw [Finsupp.mem_support_iff, ← pos_iff_ne_zero] at hp
   rw [mul_right_comm, ← pow_succ, Nat.sub_add_cancel hp]
 
-/-- The index of `Γ₀(N)` equals `N ∏_{p ∣ N} (1 + 1/p)` in any field of characteristic zero. -/
+/-- The index of $`\Gamma_0(N)` equals $`N \prod_{p \mid N} (1 + 1/p)` in any field of
+characteristic zero. -/
 theorem Gamma0_index_eq_mul_prod_one_add_inv (N : ℕ) {K : Type*} [Field K] [CharZero K] :
     ((Gamma0 N).index : K) = N * ∏ p ∈ N.primeFactors, (1 + (p : K)⁻¹) := by
   have hp0 {p : ℕ} (hp : p ∈ N.primeFactors) : (p : K) ≠ 0 :=

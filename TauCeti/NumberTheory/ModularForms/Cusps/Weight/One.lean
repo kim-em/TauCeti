@@ -9,55 +9,58 @@ public import TauCeti.NumberTheory.ModularForms.Cusps.Codimension
 public import TauCeti.NumberTheory.ModularForms.Cusps.Residue
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-one cusp codimension bound
 
-Let `H` be a finite-index subgroup of `SL(2, ℤ)`. In every weight `k` the cusp forms in `M_k(H)`
-have codimension at most the number of cusps
-(`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`), and in weight two at most the number
-of cusps minus one. In weight one the codimension is at most **half** the number of cusps:
+Let $`H` be a finite-index subgroup of $`\operatorname{SL}(2, \mathbb{Z})`. In every weight $`k` the
+cusp forms in $`M_k(H)` have codimension at most the number of cusps
+({name}`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`), and in weight two at most the
+number of cusps minus one. In weight one the codimension is at most *half* the number of cusps:
 
 `2 dim (M₁(H) / S₁(H)) ≤ ε∞`.
 
-More precisely, it is at most half the size of any family of cusp representatives meeting every
-cusp at which some weight-one form has a nonzero constant term. Not every cusp is of this kind: in
-odd weight the constant term vanishes at every irregular cusp
-(`ModularForm.constantTermAt_eq_zero_of_odd`), and at every cusp when `-1 ∈ H`. Applying the
-bound to representatives of the regular cusps therefore gives `2 dim (M₁(H) / S₁(H)) ≤ ε∞^reg`,
-where `ε∞^reg` is the number of regular cusps. This count can exceed the number of cusps carrying
-a nonzero constant term in weight one, for instance when `-1 ∈ H`.
+More precisely, it is at most half the size of any family of cusp representatives meeting every cusp
+at which some weight-one form has a nonzero constant term. Not every cusp is of this kind: in odd
+weight the constant term vanishes at every irregular cusp
+({name}`ModularForm.constantTermAt_eq_zero_of_odd`), and at every cusp when $`-1 \in H`. Applying
+the bound to representatives of the regular cusps therefore gives `2 dim (M₁(H) / S₁(H)) ≤ ε∞^reg`,
+where `ε∞^reg` is the number of regular cusps. This count can exceed the number of cusps carrying a
+nonzero constant term in weight one, for instance when $`-1 \in H`.
 
-The constant terms of weight-one forms satisfy a quadratic relation. For `f, g ∈ M₁(H)` the
+The constant terms of weight-one forms satisfy a quadratic relation. For $`f, g \in M_1(H)` the
 product `f g` has weight two, and the weight-two residue relation for `f g`
-(`weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`)
-says that the width-weighted sum, over all cusp translation orbits, of the products of the
-constant terms of `f` and `g` vanishes. The constant term of a weight-one form at a cusp is
-determined by the cusp up to a sign, which the product of two constant terms at the same
-representative does not see. So, reading the constant terms at one representative of each cusp,
-the image of `M₁(H)` is a totally isotropic subspace for a diagonal bilinear form with positive
-weights, and its dimension is at most half the number of representatives.
+({name (full := TauCeti.ModularForm.weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero)}`weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`)
+says that the width-weighted sum, over all cusp translation orbits, of the products of the constant
+terms of $`f` and $`g` vanishes. The constant term of a weight-one form at a cusp is determined by
+the cusp up to a sign, which the product of two constant terms at the same representative does not
+see. So, reading the constant terms at one representative of each cusp, the image of $`M_1(H)` is a
+totally isotropic subspace for a diagonal bilinear form with positive weights, and its dimension is
+at most half the number of representatives.
 
-Consequently, if `r : ι → SL(2, ℤ)` is a family of representatives as above, a family of
-`Nat.card ι / 2` weight-one forms that is linearly independent modulo the cusp forms spans a
-complement of `S₁(H)` in `M₁(H)`. This is the upper bound needed to show that weight-one
-Eisenstein series span such a complement.
+Consequently, if $`r : \iota \to \operatorname{SL}(2, \mathbb{Z})` is a family of representatives as
+above, a family of {forward_lean}`Nat.card ι / 2` weight-one forms that is linearly independent
+modulo the cusp forms spans a complement of $`S_1(H)` in $`M_1(H)`. This is the upper bound needed
+to show that weight-one Eisenstein series span such a complement.
 
 ## Main results
 
-* `weight_one_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_mul_eq_zero`:
+* {forward (full := ModularForm.weight_one_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_mul_eq_zero)}`weight_one_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_mul_eq_zero`:
   the quadratic relation between the constant terms of two weight-one forms.
-* `TauCeti.ModularForm.two_mul_finrank_le_natCard_of_disjoint`: a subspace of `M₁(H)` disjoint
-  from the cusp forms has dimension at most half the size of any family of cusp representatives
-  meeting every cusp that carries a constant term in weight one.
-* `TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint` and
-  `TauCeti.ModularForm.two_mul_finrank_quotient_cuspFormSubmodule_le_card_cuspOrbit`: the same
-  bound by the number of cusps of `H`.
+* {forward}`TauCeti.ModularForm.two_mul_finrank_le_natCard_of_disjoint`: a subspace of $`M_1(H)`
+  disjoint from the cusp forms has dimension at most half the size of any family of cusp
+  representatives meeting every cusp that carries a constant term in weight one.
+* {forward}`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint` and
+  {forward}`TauCeti.ModularForm.two_mul_finrank_quotient_cuspFormSubmodule_le_card_cuspOrbit`: the
+  same bound by the number of cusps of $`H`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §3.6 for
-  the dimensions of the spaces of weight-one forms, obtained there from the Riemann–Roch
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §3.6
+  for the dimensions of the spaces of weight-one forms, obtained there from the Riemann–Roch
   theorem, and §4.8 for the weight-one Eisenstein series.
 -/
 
@@ -72,8 +75,8 @@ open TauCeti.ModularForm
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.HasDetOne]
 
-/-- **The weight-one quadratic relation between constant terms.** For two weight-one forms `f`
-and `g`, the width-weighted sum over all cusp translation orbits of the products of their
+/-- *The weight-one quadratic relation between constant terms.* For two weight-one forms {lean}`f`
+and {lean}`g`, the width-weighted sum over all cusp translation orbits of the products of their
 constant terms vanishes: it is the weight-two residue relation for `f g`. -/
 theorem weight_one_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_mul_eq_zero
     (f g : ModularForm 𝒢 1) :
@@ -93,10 +96,10 @@ namespace TauCeti.ModularForm
 
 variable {H : Subgroup SL(2, ℤ)} [H.FiniteIndex]
 
-/-- **The quadratic relation at representatives of distinct cusps.** If the `r i` represent
+/-- *The quadratic relation at representatives of distinct cusps.* If the `r i` represent
 distinct cusps and meet every cusp carrying a constant term in weight one, then there are positive
-integer weights `w i` with `∑ i, w i aᵢ(f) aᵢ(g) = 0` for all weight-one forms `f` and `g`, where
-`aᵢ` is the constant term at `r i`. The weight `w i` is the total width of the cusp translation
+integer weights `w i` with `∑ i, w i aᵢ(f) aᵢ(g) = 0` for all weight-one forms $`f` and $`g`, where
+$`a_i` is the constant term at `r i`. The weight `w i` is the total width of the cusp translation
 orbits lying over the cusp of `r i`. -/
 private lemma exists_sum_mul_constantTermAt_mul_eq_zero {ι : Type*} [Fintype ι]
     (r : ι → SL(2, ℤ))
@@ -149,9 +152,9 @@ private lemma exists_sum_mul_constantTermAt_mul_eq_zero {ι : Type*} [Fintype ι
   exact Finset.sum_comm
 
 variable (H) in
-/-- The bound of `two_mul_finrank_le_natCard_of_disjoint` for a family representing distinct
-cusps: the constant terms at the family span a totally isotropic subspace of a nondegenerate
-quadratic space. -/
+/-- The bound of {forward}`two_mul_finrank_le_natCard_of_disjoint` for a family representing
+distinct cusps: the constant terms at the family span a totally isotropic subspace of a
+nondegenerate quadratic space. -/
 private theorem two_mul_finrank_le_natCard_of_disjoint_of_injective {ι : Type*} [Finite ι]
     (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), (∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ) ∨
@@ -185,10 +188,10 @@ private theorem two_mul_finrank_le_natCard_of_disjoint_of_injective {ι : Type*}
   omega
 
 variable (H) in
-/-- **The weight-one cusp codimension bound.** Let `r i` be finitely many cusp representatives
-such that every cusp either is equivalent to some `r i` or carries no constant term in weight one
-(an irregular cusp, `ModularForm.constantTermAt_eq_zero_of_odd`). Then a subspace of `M₁(H)` whose
-intersection with the cusp forms is zero has dimension at most half the number of
+/-- *The weight-one cusp codimension bound.* Let `r i` be finitely many cusp representatives such
+that every cusp either is equivalent to some `r i` or carries no constant term in weight one (an
+irregular cusp, {name}`ModularForm.constantTermAt_eq_zero_of_odd`). Then a subspace of $`M_1(H)`
+whose intersection with the cusp forms is zero has dimension at most half the number of
 representatives. -/
 theorem two_mul_finrank_le_natCard_of_disjoint {ι : Type*} [Finite ι] (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), (∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ) ∨
@@ -208,7 +211,7 @@ theorem two_mul_finrank_le_natCard_of_disjoint {ι : Type*} [Finite ι] (r : ι 
 
 variable (H) in
 /-- A subspace of weight-one modular forms disjoint from the cusp forms has dimension at most
-half the number of cusps of `H`. -/
+half the number of cusps of {lean}`H`. -/
 theorem two_mul_finrank_le_card_cuspOrbit_of_disjoint
     {V : Submodule ℂ (ModularForm (H.map (mapGL ℝ)) 1)}
     (hV : Disjoint V (cuspFormSubmodule (H.map (mapGL ℝ)) 1)) :
@@ -218,7 +221,7 @@ theorem two_mul_finrank_le_card_cuspOrbit_of_disjoint
 
 variable (H) in
 /-- The quotient of the weight-one modular forms by the cusp forms has dimension at most half
-the number of cusps of `H`. -/
+the number of cusps of {lean}`H`. -/
 theorem two_mul_finrank_quotient_cuspFormSubmodule_le_card_cuspOrbit :
     2 * Module.finrank ℂ
         (ModularForm (H.map (mapGL ℝ)) 1 ⧸ cuspFormSubmodule (H.map (mapGL ℝ)) 1) ≤

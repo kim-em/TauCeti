@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LocalField.Tame.Quotient
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Cocycle
 
+set_option doc.verso true
+
 /-!
 # Continuous 1-cocycles of a local field with `p`-torsion-free coefficients
 
@@ -44,13 +46,13 @@ through the tame quotient `toTameQuotient K`. Consequently:
   continuous 1-cocycle with discrete `p`-torsion-free coefficients and trivial `P_K`-action is
   determined by its values at an arithmetic Frobenius lift and a tame generator.
 * `TauCeti.TameCohomology.smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup`
-  : when `I_K` acts trivially on `M`, `σ • c τ = Nat.card 𝓀[K] • c τ` for any arithmetic Frobenius
-  lift `σ` and `τ ∈ I_K`.
+  says that, when `I_K` acts trivially on `M`, `σ • c τ = Nat.card 𝓀[K] • c τ` for any
+  arithmetic Frobenius lift `σ` and `τ ∈ I_K`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §2 (tame inertia and wild inertia).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (7.5.2)–(7.5.3).
+* J.-P. Serre, _Local Fields_, Chapter IV, §2 (tame inertia and wild inertia).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (7.5.2)–(7.5.3).
 -/
 
 public section
@@ -64,9 +66,9 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
 variable {M : Type*} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction (Field.absoluteGaloisGroup K) M] [DiscreteTopology M]
 
-/-- **Wild inertia kills continuous 1-cocycles with `p`-torsion-free coefficients.** If `P_K` acts
-trivially on the discrete `G_K`-module `M` and `M` has no `p`-torsion (`p = ringChar 𝓀[K]`), then
-every continuous 1-cocycle `c : Z1 G_K M` vanishes on `P_K`. -/
+/-- *Wild inertia kills continuous 1-cocycles with $`p`-torsion-free coefficients.* If $`P_K` acts
+trivially on the discrete $`G_K`-module {lean}`M` and {lean}`M` has no $`p`-torsion ($`p =`
+{lean}`ringChar 𝓀[K]`), then every continuous 1-cocycle $`c : Z_1 G_K M` vanishes on $`P_K`. -/
 theorem apply_eq_zero_of_mem_wildInertiaSubgroup
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -75,8 +77,8 @@ theorem apply_eq_zero_of_mem_wildInertiaSubgroup
     (c : Field.absoluteGaloisGroup K → M) g = 0 :=
   (isProP_wildInertiaSubgroup K (ringChar 𝓀[K])).apply_eq_zero_of_mem_Z1 hP hM c hg
 
-/-- A continuous 1-cocycle with `p`-torsion-free coefficients and trivial `P_K`-action is
-right-invariant under `P_K`. -/
+/-- A continuous 1-cocycle with $`p`-torsion-free coefficients and trivial $`P_K`-action is
+right-invariant under $`P_K`. -/
 theorem apply_mul_eq_of_mem_wildInertiaSubgroup
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -86,8 +88,8 @@ theorem apply_mul_eq_of_mem_wildInertiaSubgroup
   rw [(mem_Z1_iff.1 c.property).2 g w, apply_eq_zero_of_mem_wildInertiaSubgroup hP hM c hw,
     smul_zero, zero_add]
 
-/-- A continuous 1-cocycle with `p`-torsion-free coefficients and trivial `P_K`-action depends only
-on the image in `tameQuotient K`. -/
+/-- A continuous 1-cocycle with $`p`-torsion-free coefficients and trivial $`P_K`-action depends
+only on the image in {lean}`tameQuotient K`. -/
 theorem apply_eq_of_toTameQuotient_eq
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -99,9 +101,9 @@ theorem apply_eq_of_toTameQuotient_eq
   have h1 := apply_mul_eq_of_mem_wildInertiaSubgroup hP hM c g₁ hw
   simpa using h1.symm
 
-/-- **Tame generator detection on inertia.** If `c : Z1 G_K M` has discrete `p`-torsion-free
-coefficients with trivial `P_K`-action and vanishes on a topological generator `τ` of tame inertia,
-then `c` vanishes on the entire inertia subgroup `I_K`. -/
+/-- *Tame generator detection on inertia.* If $`c : Z_1 G_K M` has discrete $`p`-torsion-free
+coefficients with trivial $`P_K`-action and vanishes on a topological generator {lean}`τ` of tame
+inertia, then {lean}`c` vanishes on the entire inertia subgroup $`I_K`. -/
 theorem apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -120,8 +122,8 @@ theorem apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator
   rw [topologicalClosure_zpowers_sup_wildInertiaSubgroup hτ] at hle
   exact (mem_zeroLocus hc.2).1 (hle hg)
 
-/-- **Injectivity of evaluation at a Frobenius lift and a tame generator.** Under the tame
-hypotheses, the map `c ↦ (c σ, c τ)` from `Z1 G_K M` to `M × M` is injective. -/
+/-- *Injectivity of evaluation at a Frobenius lift and a tame generator.* Under the tame hypotheses,
+the map $`c \mapsto (c \sigma, c \tau)` from $`Z_1 G_K M` to $`M \times M` is injective. -/
 theorem apply_prod_injective_of_isArithFrobeniusLift
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -142,8 +144,9 @@ theorem apply_prod_injective_of_isArithFrobeniusLift
   · rw [apply_eq_zero_of_mem_wildInertiaSubgroup hP hM c₁ hg,
       apply_eq_zero_of_mem_wildInertiaSubgroup hP hM c₂ hg]
 
-/-- **Frobenius and tame generator detection on `G_K`.** Under the tame hypotheses, a continuous
-1-cocycle vanishing at an arithmetic Frobenius lift `σ` and at a tame generator `τ` is zero. -/
+/-- *Frobenius and tame generator detection on $`G_K`.* Under the tame hypotheses, a continuous
+1-cocycle vanishing at an arithmetic Frobenius lift {lean}`σ` and at a tame generator {lean}`τ` is
+zero. -/
 theorem eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero
     (hP : ∀ g ∈ wildInertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)
@@ -155,10 +158,10 @@ theorem eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero
     c = 0 :=
   apply_prod_injective_of_isArithFrobeniusLift hP hM hσ τ hτ (Prod.ext hcσ hcτ)
 
-/-- **The Iwasawa relation on cocycles with unramified action.** When `I_K` acts trivially on the
-discrete `p`-torsion-free module `M`, every continuous 1-cocycle `c : Z1 G_K M` satisfies
-`σ • c τ = q • c τ` for every arithmetic Frobenius lift `σ` and every `τ ∈ I_K`, where
-`q = Nat.card 𝓀[K]`. -/
+/-- *The Iwasawa relation on cocycles with unramified action.* When $`I_K` acts trivially on the
+discrete $`p`-torsion-free module {lean}`M`, every continuous 1-cocycle $`c : Z_1 G_K M` satisfies
+$`\sigma \cdot c \tau = q \cdot c \tau` for every arithmetic Frobenius lift {lean}`σ` and every
+$`\tau \in I_K`, where $`q =` {lean}`Nat.card 𝓀[K]`. -/
 theorem smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup
     (hI : ∀ g ∈ inertiaSubgroup K, ∀ m : M, g • m = m)
     (hM : ∀ m : M, ringChar 𝓀[K] • m = 0 → m = 0)

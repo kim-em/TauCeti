@@ -9,18 +9,20 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Diagonal words in finite quotients of the modular group
 
-The word `Tᵃ S Tᵇ S Tᵃ S⁻¹` reduces to `diag(a, b)` modulo `n` whenever
-`ab ≡ 1 mod n`. In particular its reduction is independent of the choice of the inverse
-representative `b`, and is fixed by conjugation by `diag(1, -1)`.
+The word $`T^a S T^b S T^a S^{-1}` reduces to $`\operatorname{diag}(a, b)` modulo $`n` whenever
+$`ab \equiv 1 \pmod{n}`. In particular its reduction is independent of the choice of the inverse
+representative $`b`, and is fixed by conjugation by $`\operatorname{diag}(1, -1)`.
 These comparisons allow the same diagonal element to be used with either convention
 for the modular generators in congruence representations.
 
 ## References
 
-* C. Dong, X. Lin and S.-H. Ng, *Congruence property in conformal field theory*,
+* C. Dong, X. Lin and S.-H. Ng, _Congruence property in conformal field theory_,
   Algebra & Number Theory 9 (2015), 2121–2166, Theorem II(iv) and §4, Lemma 4.1.
 -/
 
@@ -31,7 +33,7 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- The modular word whose reduction is `diag(a, b)` when `ab ≡ 1`. -/
+/-- The modular word whose reduction is $`\operatorname{diag}(a, b)` when $`ab \equiv 1`. -/
 def modularDiagonalWord (a b : ℤ) : SL(2, ℤ) :=
   T ^ a * S * T ^ b * S * T ^ a * S⁻¹
 
@@ -84,8 +86,8 @@ namespace MonoidHom
 
 open TauCeti CongruenceSubgroup
 
-/-- In a representation with `Γ(n)` in its kernel, the diagonal word is independent
-of which integer inverse modulo `n` is used. -/
+/-- In a representation with $`\Gamma(n)` in its kernel, the diagonal word is independent
+of which integer inverse modulo {lean}`n` is used. -/
 theorem modularDiagonalWord_eq_of_Gamma_le_ker {G : Type*} [Monoid G]
     (ρ : SL(2, ℤ) →* G) {n : ℕ} (hρ : Gamma n ≤ ρ.ker) (a b c : ℤ)
     (hab : (a : ZMod n) * (b : ZMod n) = 1)
@@ -94,7 +96,7 @@ theorem modularDiagonalWord_eq_of_Gamma_le_ker {G : Type*} [Monoid G]
   ρ.apply_eq_of_Gamma_le_ker hρ (map_modularDiagonalWord_eq_of_mul_eq_one a b c hab hac)
 
 /-- Reflection of the modular generators leaves the diagonal word unchanged in every
-representation annihilating `Γ(n)`. -/
+representation annihilating $`\Gamma(n)`. -/
 theorem conjJ_modularDiagonalWord_eq_of_Gamma_le_ker {G : Type*} [Monoid G]
     (ρ : SL(2, ℤ) →* G) {n : ℕ} (hρ : Gamma n ≤ ρ.ker) (a b : ℤ)
     (hab : (a : ZMod n) * (b : ZMod n) = 1) :

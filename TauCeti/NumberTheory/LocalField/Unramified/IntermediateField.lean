@@ -10,65 +10,74 @@ public import TauCeti.NumberTheory.LocalField.MassFormula.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 public import TauCeti.NumberTheory.LocalField.Unramified.Maximal
 import TauCeti.FieldTheory.Galois.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unramified part of a finite subextension
 
-For a finite subextension `L` of the separable closure of a nonarchimedean local field `K`,
-the intersection of `L` with the maximal unramified extension is the canonical unramified
-extension of degree `f(L/K)`. In particular, that canonical field is contained in `L`.
+For a finite subextension $`L` of the separable closure of a nonarchimedean local field $`K`,
+the intersection of $`L` with the maximal unramified extension is the canonical unramified
+extension of degree $`f(L/K)`. In particular, that canonical field is contained in $`L`.
 This identifies the unramified base over which extensions with a prescribed residue degree
 are totally ramified, as needed in counting extensions by residue degree.
 
-`IntermediateField.inertiaDegree` extends the residue degree to all subextensions, taking
+{forward}`IntermediateField.inertiaDegree` extends the residue degree to all subextensions, taking
 value zero on infinite extensions. It uses the same local-field adapters and totalization as
-`IntermediateField.discriminantExponent`. Its invariance under algebra equivalence includes
+{name}`IntermediateField.discriminantExponent`. Its invariance under algebra equivalence includes
 the infinite case, so residue degree can be used as a weight on isomorphism classes.
 
-Since `K_{f(L/K)}` is Galois over `K` of degree `f(L/K)`, specializing the normal-subfield
-automorphism and Galois-orbit decompositions (`IntermediateField.natCard_algEquiv_eq_mul_of_le`
-and `IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq`) along
-`L.unramifiedExtension_inertiaDegree_le` expresses `#Aut_K(L)` and the number of
-`K_{f(L/K)}`-isomorphism classes inside the `K`-isomorphism class of `L` in terms of the
-automorphisms of `K_{f(L/K)} / K` that extend to `L`.
+Since $`K_{f(L/K)}` is Galois over $`K` of degree $`f(L/K)`, specializing the normal-subfield
+automorphism and Galois-orbit decompositions
+({name}`IntermediateField.natCard_algEquiv_eq_mul_of_le` and
+{name}`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq`) along
+{forward}`IntermediateField.unramifiedExtension_inertiaDegree_le` (applied to $`L`) expresses
+$`\#\operatorname{Aut}_K(L)` and the number of $`K_{f(L/K)}`-isomorphism classes inside the
+$`K`-isomorphism class of $`L` in terms of the automorphisms of $`K_{f(L/K)} / K` that extend to
+$`L`.
 
 ## Main results
 
-* `IntermediateField.inertiaDegree_eq_of_algEquiv`: residue degree is an isomorphism invariant,
-  with `TauCeti.inertiaDegree_fixedField_stabilizer_smul` and
-  `TauCeti.inertiaDegree_fixedField_stabilizer_out` on Galois orbits.
-* `IntermediateField.isTotallyRamified_iff_inertiaDegree_eq_one`: a subextension is totally
+* {forward}`IntermediateField.inertiaDegree_eq_of_algEquiv`: residue degree is an isomorphism
+  invariant, with {forward}`TauCeti.inertiaDegree_fixedField_stabilizer_smul` and
+  {forward}`TauCeti.inertiaDegree_fixedField_stabilizer_out` on Galois orbits.
+* {forward}`IntermediateField.isTotallyRamified_iff_inertiaDegree_eq_one`: a subextension is totally
   ramified exactly when its residue degree is one.
-* `IntermediateField.finrank_div_inertiaDegree_pos`: on a finite subextension, `[L : K] / f(L/K)`
-  is positive.
-* `IntermediateField.unramifiedExtension_inertiaDegree_le`: `K_{f(L/K)} ≤ L` for finite `L`.
-* `IntermediateField.unramifiedExtension_le_of_inertiaDegree_eq`: `K_f ≤ L` when `f(L/K) = f ≠ 0`.
-* `IntermediateField.inf_maximalUnramifiedExtension`: `L ∩ K^{ur} = K_{f(L/K)}` for finite `L`;
-  `IntermediateField.inf_maximalUnramifiedExtension_eq_bot_iff`: it is `K` exactly when `L` is
-  totally ramified.
-* `IntermediateField.inertiaDegree_eq_finrank_iff`: a finite `L` has `f(L/K) = [L : K]` exactly
-  when it is `K_{[L : K]}`; `IntermediateField.inertiaDegree_unramifiedExtension`: `f(K_f/K) = f`.
-* `TauCeti.setOf_finrank_eq_of_prime`: for a prime `p`, the subextensions of degree `p` are
-  `K_p` and the members of `σ_K(p)`; `TauCeti.tsum_finrank_eq_of_prime` splits a sum over them
-  accordingly.
-* `IntermediateField.natCard_algEquiv_eq_mul`: decomposition of `Nat.card (L ≃ₐ[K] L)` along
-  `K_{f(L/K)} ≤ L`.
-* `IntermediateField.natCard_algEquiv_eq_mul_inertiaDegree_of_normal`: for normal `L / K`,
-  `#Aut_K(L) = #Aut_{K_{f(L/K)}}(L) · f(L / K)`.
-* `IntermediateField.natCard_algEquiv_extendScalars_eq_finrank_div_of_normal`: for normal `L / K`,
-  `#Aut_{K_{f(L/K)}}(L) = [L : K] / f(L / K)`.
-* `IntermediateField.natCard_algEquiv_eq_of_isTotallyRamified`: for totally ramified `L / K`,
-  `#Aut_K(L) = #Aut_{K_1}(L)`.
-* `IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq_inertiaDegree`: the number
-  of `K_{f(L/K)}`-isomorphism representatives in the `K`-isomorphism class of `L`, multiplied by
-  the number of automorphisms of `K_{f(L/K)} / K` extending to `L`, equals `f(L / K)`.
+* {forward}`IntermediateField.finrank_div_inertiaDegree_pos`: on a finite subextension,
+  $`[L : K] / f(L/K)` is positive.
+* {forward}`IntermediateField.unramifiedExtension_inertiaDegree_le`: $`K_{f(L/K)} \le L` for finite
+  $`L`.
+* {forward}`IntermediateField.unramifiedExtension_le_of_inertiaDegree_eq`: $`K_f \le L` when
+  $`f(L/K) = f \ne 0`.
+* {forward}`IntermediateField.inf_maximalUnramifiedExtension`: $`L \cap K^{ur} = K_{f(L/K)}` for
+  finite $`L`; {forward}`IntermediateField.inf_maximalUnramifiedExtension_eq_bot_iff`: it is $`K`
+  exactly when $`L` is totally ramified.
+* {forward}`IntermediateField.inertiaDegree_eq_finrank_iff`: a finite $`L` has $`f(L/K) = [L : K]`
+  exactly when it is $`K_{[L : K]}`; {forward}`IntermediateField.inertiaDegree_unramifiedExtension`:
+  $`f(K_f/K) = f`.
+* {forward}`TauCeti.setOf_finrank_eq_of_prime`: for a prime $`p`, the subextensions of degree $`p`
+  are $`K_p` and the members of $`\sigma_K(p)`; {forward}`TauCeti.tsum_finrank_eq_of_prime` splits a
+  sum over them accordingly.
+* {forward}`IntermediateField.natCard_algEquiv_eq_mul`: decomposition of
+  $`\#\operatorname{Aut}_K(L)` along $`K_{f(L/K)} \le L`.
+* {forward}`IntermediateField.natCard_algEquiv_eq_mul_inertiaDegree_of_normal`: for normal $`L / K`,
+  $`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_{K_{f(L/K)}}(L) \cdot f(L / K)`.
+* {forward}`IntermediateField.natCard_algEquiv_extendScalars_eq_finrank_div_of_normal`: for normal
+  $`L / K`, $`\#\operatorname{Aut}_{K_{f(L/K)}}(L) = [L : K] / f(L / K)`.
+* {forward}`IntermediateField.natCard_algEquiv_eq_of_isTotallyRamified`: for totally ramified
+  $`L / K`, $`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_{K_1}(L)`.
+* {forward}`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq_inertiaDegree`: the
+  number of $`K_{f(L/K)}`-isomorphism representatives in the $`K`-isomorphism class of $`L`,
+  multiplied by the number of automorphisms of $`K_{f(L/K)} / K` extending to $`L`, equals
+  $`f(L / K)`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -83,7 +92,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 open Classical in
-/-- The residue degree of a subextension of `SeparableClosure K`, using the canonical
+/-- The residue degree of a subextension of {lean}`SeparableClosure K`, using the canonical
 local-field structures when the extension is finite, and zero otherwise. -/
 def inertiaDegree (L : IntermediateField K (SeparableClosure K)) : ℕ :=
   if _ : Module.Finite K L then
@@ -121,8 +130,8 @@ theorem inertiaDegree_pos (L : IntermediateField K (SeparableClosure K))
   have := finiteIntermediateField_valuativeExtension K (SeparableClosure K) L
   exact TauCeti.inertiaDegree_pos
 
-/-- The residue degree of a subextension divides its degree over `K`, including the infinite case
-where both vanish. -/
+/-- The residue degree of a subextension divides its degree over {lean}`K`, including the infinite
+case where both vanish. -/
 theorem inertiaDegree_dvd_finrank (L : IntermediateField K (SeparableClosure K)) :
     L.inertiaDegree ∣ Module.finrank K L := by
   by_cases h : Module.Finite K L
@@ -135,7 +144,7 @@ theorem inertiaDegree_dvd_finrank (L : IntermediateField K (SeparableClosure K))
       (ramificationIndex_mul_inertiaDegree K L).symm.trans (mul_comm _ _)⟩
   · simp [inertiaDegree_of_not_finite h, Module.finrank_of_not_finite h]
 
-/-- On a finite subextension, the quotient `[L : K] / f(L/K)` (its ramification index) is
+/-- On a finite subextension, the quotient $`[L : K] / f(L/K)` (its ramification index) is
 positive. -/
 theorem finrank_div_inertiaDegree_pos (L : IntermediateField K (SeparableClosure K))
     [Module.Finite K L] : 0 < Module.finrank K L / L.inertiaDegree := by
@@ -154,7 +163,8 @@ theorem inertiaDegree_eq_zero_iff (L : IntermediateField K (SeparableClosure K))
     simp [h, (inertiaDegree_pos L).ne']
   · simp [h, inertiaDegree_of_not_finite h]
 
-/-- The residue degree is invariant under `K`-algebra equivalence, including the infinite case. -/
+/-- The residue degree is invariant under {lean}`K`-algebra equivalence, including the infinite
+case. -/
 theorem inertiaDegree_eq_of_algEquiv {L M : IntermediateField K (SeparableClosure K)}
     (e : L ≃ₐ[K] M) : L.inertiaDegree = M.inertiaDegree := by
   by_cases hL : Module.Finite K L
@@ -234,15 +244,15 @@ theorem inertiaDegree_bot :
   rw [IntermediateField.finrank_bot] at h
   exact Nat.eq_one_of_mul_eq_one_left h
 
-/-- The maximal unramified extension is infinite over `K`, so its totalized residue degree is
+/-- The maximal unramified extension is infinite over {lean}`K`, so its totalized residue degree is
 zero. -/
 @[simp]
 theorem inertiaDegree_maximalUnramifiedExtension :
     (maximalUnramifiedExtension K (SeparableClosure K)).inertiaDegree = 0 :=
   inertiaDegree_of_not_finite not_finiteDimensional_maximalUnramifiedExtension
 
-/-- The canonical unramified extension of degree `f(L/K)` is contained in every finite
-subextension `L`. -/
+/-- The canonical unramified extension of degree $`f(L/K)` is contained in every finite
+subextension {lean}`L`. -/
 theorem unramifiedExtension_inertiaDegree_le (L : IntermediateField K (SeparableClosure K))
     [Module.Finite K L] :
     unramifiedExtension K (SeparableClosure K) L.inertiaDegree ≤ L := by
@@ -256,8 +266,8 @@ theorem unramifiedExtension_inertiaDegree_le (L : IntermediateField K (Separable
     (hζ.map_of_injective L.val.injective), adjoin_simple_le_iff]
   exact ζ.property
 
-/-- A subextension `L` of nonzero residue degree `f` contains the canonical unramified extension of
-degree `f`: a nonzero residue degree forces `L` to be finite. -/
+/-- A subextension {lean}`L` of nonzero residue degree {lean}`f` contains the canonical unramified
+extension of degree {lean}`f`: a nonzero residue degree forces {lean}`L` to be finite. -/
 theorem unramifiedExtension_le_of_inertiaDegree_eq (L : IntermediateField K (SeparableClosure K))
     {f : ℕ} (hf : f ≠ 0) (h : L.inertiaDegree = f) :
     unramifiedExtension K (SeparableClosure K) f ≤ L := by
@@ -267,7 +277,7 @@ theorem unramifiedExtension_le_of_inertiaDegree_eq (L : IntermediateField K (Sep
   exact h ▸ L.unramifiedExtension_inertiaDegree_le
 
 /-- The unramified part of a finite subextension is the canonical unramified extension of
-its residue degree. No normality hypothesis on `L/K` is required. -/
+its residue degree. No normality hypothesis on $`L/K` is required. -/
 @[simp]
 theorem inf_maximalUnramifiedExtension (L : IntermediateField K (SeparableClosure K))
     [Module.Finite K L] :
@@ -301,8 +311,8 @@ theorem inf_maximalUnramifiedExtension (L : IntermediateField K (SeparableClosur
   · exact le_inf (unramifiedExtension_inertiaDegree_le L)
       (unramifiedExtension_le_maximalUnramifiedExtension K (SeparableClosure K) _)
 
-/-- A finite subextension meets the maximal unramified extension only in `K` exactly when it is
-totally ramified. -/
+/-- A finite subextension meets the maximal unramified extension only in {lean}`K` exactly when it
+is totally ramified. -/
 theorem inf_maximalUnramifiedExtension_eq_bot_iff (L : IntermediateField K (SeparableClosure K))
     [Module.Finite K L] :
     L ⊓ maximalUnramifiedExtension K (SeparableClosure K) = ⊥ ↔ L.IsTotallyRamified := by
@@ -331,7 +341,7 @@ theorem inertiaDegree_eq_finrank_iff (L : IntermediateField K (SeparableClosure 
       (h ▸ unramifiedExtension_le_maximalUnramifiedExtension K (SeparableClosure K) _)
     exact IsUnramified.inertiaDegree_eq_finrank
 
-/-- The unramified extension `K_f` of degree `f ≥ 1` has residue degree `f`. -/
+/-- The unramified extension $`K_f` of degree $`f \ge 1` has residue degree {lean}`f`. -/
 @[simp]
 theorem inertiaDegree_unramifiedExtension {f : ℕ} (hf : f ≠ 0) :
     (unramifiedExtension K (SeparableClosure K) f).inertiaDegree = f := by
@@ -341,12 +351,12 @@ theorem inertiaDegree_unramifiedExtension {f : ℕ} (hf : f ≠ 0) :
   rw [((unramifiedExtension K (SeparableClosure K) f).inertiaDegree_eq_finrank_iff).2
     (by rw [hrank]), hrank]
 
-/-- **The automorphism count over the unramified part**: for a finite subextension `L` of
-`SeparableClosure K` with canonical unramified base
-`U = unramifiedExtension K (SeparableClosure K) L.inertiaDegree`, `Nat.card (L ≃ₐ[K] L)` equals
-`Nat.card (extendScalars L.unramifiedExtension_inertiaDegree_le ≃ₐ[U]
-extendScalars L.unramifiedExtension_inertiaDegree_le)` times the number of automorphisms of
-`U / K` that extend to `L`. -/
+/-- *The automorphism count over the unramified part*: for a finite subextension {lean}`L` of
+{lean}`SeparableClosure K` with canonical unramified base $`U` =
+{lean}`unramifiedExtension K (SeparableClosure K) L.inertiaDegree`, {lean}`Nat.card (L ≃ₐ[K] L)`
+equals the number of $`U`-algebra automorphisms of
+{lean}`extendScalars L.unramifiedExtension_inertiaDegree_le` times the number of automorphisms of
+$`U / K` that extend to {lean}`L`. -/
 theorem natCard_algEquiv_eq_mul (L : IntermediateField K (SeparableClosure K))
     [Module.Finite K L] :
     Nat.card (L ≃ₐ[K] L) =
@@ -360,8 +370,9 @@ theorem natCard_algEquiv_eq_mul (L : IntermediateField K (SeparableClosure K))
               SeparableClosure K) = τ x} :=
   natCard_algEquiv_eq_mul_of_le L.unramifiedExtension_inertiaDegree_le
 
-/-- When `L` is finite and normal over `K`, every automorphism of its unramified part extends to
-`L`, so `#Aut_K(L) = #Aut_U(extendScalars L.unramifiedExtension_inertiaDegree_le) · f(L / K)`. -/
+/-- When {lean}`L` is finite and normal over {lean}`K`, every automorphism of its unramified part
+extends to {lean}`L`, so $`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_U(E) \cdot f(L / K)` for
+$`E` = {lean}`extendScalars L.unramifiedExtension_inertiaDegree_le`. -/
 theorem natCard_algEquiv_eq_mul_inertiaDegree_of_normal
     (L : IntermediateField K (SeparableClosure K)) [Module.Finite K L] [Normal K L] :
     Nat.card (L ≃ₐ[K] L) =
@@ -372,8 +383,9 @@ theorem natCard_algEquiv_eq_mul_inertiaDegree_of_normal
   rw [natCard_algEquiv_eq_mul_of_normal L.unramifiedExtension_inertiaDegree_le,
     natCard_algEquiv_unramifiedExtension L.inertiaDegree_pos.ne']
 
-/-- When `L` is finite and normal over `K`, it has `[L : K] / f(L / K)` automorphisms over its
-unramified part `U = unramifiedExtension K (SeparableClosure K) L.inertiaDegree`. -/
+/-- When {lean}`L` is finite and normal over {lean}`K`, it has $`[L : K] / f(L / K)` automorphisms
+over its unramified part $`U` = {lean}`unramifiedExtension K (SeparableClosure K) L.inertiaDegree`.
+-/
 theorem natCard_algEquiv_extendScalars_eq_finrank_div_of_normal
     (L : IntermediateField K (SeparableClosure K)) [Module.Finite K L] [Normal K L] :
     Nat.card (extendScalars L.unramifiedExtension_inertiaDegree_le ≃ₐ[
@@ -385,10 +397,10 @@ theorem natCard_algEquiv_extendScalars_eq_finrank_div_of_normal
   rw [← IsGalois.card_aut_eq_finrank, L.natCard_algEquiv_eq_mul_inertiaDegree_of_normal,
     Nat.mul_div_cancel _ L.inertiaDegree_pos]
 
-/-- When `L` is finite and totally ramified over `K`, `Nat.card (L ≃ₐ[K] L)` equals the
-cardinality of the `U`-automorphism group of
-`extendScalars L.unramifiedExtension_inertiaDegree_le`, where
-`U = unramifiedExtension K (SeparableClosure K) L.inertiaDegree`. -/
+/-- When {lean}`L` is finite and totally ramified over {lean}`K`, {lean}`Nat.card (L ≃ₐ[K] L)`
+equals the cardinality of the $`U`-automorphism group of
+{lean}`extendScalars L.unramifiedExtension_inertiaDegree_le`, where
+$`U` = {lean}`unramifiedExtension K (SeparableClosure K) L.inertiaDegree`. -/
 theorem natCard_algEquiv_eq_of_isTotallyRamified
     (L : IntermediateField K (SeparableClosure K)) [Module.Finite K L]
     (hL : L.IsTotallyRamified) :
@@ -409,12 +421,13 @@ theorem natCard_algEquiv_eq_of_isTotallyRamified
     exact Subtype.ext (Subsingleton.elim τ 1)
   rw [L.natCard_algEquiv_eq_mul, hsub, mul_one]
 
-/-- **The Galois orbit count over the unramified part**: for a finite subextension `L` of
-`SeparableClosure K` with canonical unramified base
-`U = unramifiedExtension K (SeparableClosure K) L.inertiaDegree` and a set `R` containing a unique
-`U`-isomorphic representative of every `E : IntermediateField U (SeparableClosure K)` whose
-underlying `K`-field is `K`-isomorphic to `L`, the number of such representatives in `R` multiplied
-by the number of automorphisms of `U / K` extending to `L` equals `L.inertiaDegree`. -/
+/-- *The Galois orbit count over the unramified part*: for a finite subextension {lean}`L` of
+{lean}`SeparableClosure K` with canonical unramified base $`U` =
+{lean}`unramifiedExtension K (SeparableClosure K) L.inertiaDegree` and a set {lean}`R` containing a
+unique $`U`-isomorphic representative of every intermediate field $`E` of {lean}`SeparableClosure K`
+over $`U` whose underlying {lean}`K`-field is {lean}`K`-isomorphic to {lean}`L`, the number of such
+representatives in {lean}`R` multiplied by the number of automorphisms of $`U / K` extending to
+{lean}`L` equals {lean}`L.inertiaDegree`. -/
 theorem ncard_isomorphic_restrictScalars_mul_natCard_eq_inertiaDegree
     (L : IntermediateField K (SeparableClosure K)) [Module.Finite K L]
     {R : Set (IntermediateField (unramifiedExtension K (SeparableClosure K) L.inertiaDegree)
@@ -440,9 +453,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The subextensions of prime degree.** For a prime `p`, the subextensions of
-`SeparableClosure K` of degree `p` are the unramified extension `K_p` of degree `p` and the members
-of `σ_K(p)`: the residue degree divides `p`, so it is either `p` or `1`. -/
+/-- *The subextensions of prime degree.* For a prime {lean}`p`, the subextensions of
+{lean}`SeparableClosure K` of degree {lean}`p` are the unramified extension $`K_p` of degree
+{lean}`p` and the members of $`\sigma_K(p)`: the residue degree divides {lean}`p`, so it is either
+{lean}`p` or $`1`. -/
 theorem setOf_finrank_eq_of_prime {p : ℕ} (hp : p.Prime) :
     {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = p} =
       insert (unramifiedExtension K (SeparableClosure K) p) (totallyRamifiedOfDegree K p) := by
@@ -460,9 +474,9 @@ theorem setOf_finrank_eq_of_prime {p : ℕ} (hp : p.Prime) :
     · exact finrank_unramifiedExtension hp.ne_zero
     · exact hL
 
-/-- **Sums over the subextensions of prime degree.** For a prime `p`, a sum over the subextensions
-of `SeparableClosure K` of degree `p` is the term of the unramified extension `K_p` plus the sum
-over `σ_K(p)`. -/
+/-- *Sums over the subextensions of prime degree.* For a prime {lean}`p`, a sum over the
+subextensions of {lean}`SeparableClosure K` of degree {lean}`p` is the term of the unramified
+extension $`K_p` plus the sum over $`\sigma_K(p)`. -/
 theorem tsum_finrank_eq_of_prime {p : ℕ} (hp : p.Prime)
     (f : IntermediateField K (SeparableClosure K) → ℝ≥0∞) :
     ∑' L : {L : IntermediateField K (SeparableClosure K) // Module.finrank K L = p}, f L =

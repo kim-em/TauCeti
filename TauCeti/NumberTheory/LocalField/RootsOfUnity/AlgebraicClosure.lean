@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LocalField.NatCastValuation
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Roots of unity in the algebraic closure of a local field
 

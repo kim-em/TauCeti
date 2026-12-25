@@ -10,49 +10,56 @@ public import TauCeti.NumberTheory.Modular.CycleGroup.BoundaryWord
 public import TauCeti.NumberTheory.Modular.CycleGroup.Polygon
 import TauCeti.Algebra.Order.BigOperators.Group.List
 import TauCeti.NumberTheory.Modular.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary arc of a quadratic cycle group, cut along its Ford polygon
 
-Let `n = [n₁, …, n_ℓ]` be an admissible list, with prefix sums `N_k = n₁ + ⋯ + n_k` and digit sum
-`m = N_ℓ`, and let `S_k` be the half-turn about `N_k + i`. The boundary word
-`γ = S₁ ⋯ S_ℓ Tᵐ` of the cycle group `Γ(n)` is hyperbolic, with repelling fixed point
-`w' = hjPeriodicEvalConj n ∈ (0, 1)` and attracting fixed point `w = hjPeriodicEval n ∈
-(n₁ - 1, n₁)`. Its axis, the semicircle on `[w', w]`, crosses the unit circle at exactly one point
-`z` (`TauCeti.ModularGroup.boundaryAxisCrossing`). The boundary word translates its axis along
-itself, so the arc `[z, γ z]` of the axis is one period of `γ`.
+Let $`n = [n_1, \ldots, n_{\mathcal{l}}]` be an admissible list, with prefix sums
+$`N_k = n_1 + \cdots + n_k` and digit sum $`m = N_{\mathcal{l}}`, and let $`S_k` be the half-turn
+about $`N_k + i`. The boundary word $`\gamma = S_1 \cdots S_{\mathcal{l}} T^m` of the cycle group
+$`\Gamma(n)` is hyperbolic, with repelling fixed point
+$`w' = \operatorname{hjPeriodicEvalConj}(n) \in (0, 1)` and attracting fixed point
+$`w = \operatorname{hjPeriodicEval}(n) \in (n_1 - 1, n_1)`. Its axis, the semicircle on $`[w', w]`,
+crosses the unit circle at exactly one point $`z`
+({forward}`TauCeti.ModularGroup.boundaryAxisCrossing`). The boundary word translates its axis along
+itself, so the arc $`[z, \gamma z]` of the axis is one period of $`\gamma`.
 
-Duke, Imamoglu and Tóth cut this arc along the Ford polygon `P(n)` of `Γ(n)`
-(`TauCeti.ModularGroup.cyclePolygon`). Moving along the cycle, the half-turns carry the axis to the
-semicircles `A_k` on `[N_k + w'_k, N_k + w_k]`, where `w_k = hjPeriodicEval (n.rotate k)` and
-`w'_k = hjPeriodicEvalConj (n.rotate k)`; the endpoint inequalities place `A_k` between the unit
-circles about `N_k` and `N_(k+1)`. For `0 ≤ k < ℓ`:
+Duke, Imamoglu and Tóth cut this arc along the Ford polygon $`P(n)` of $`\Gamma(n)`
+({name}`TauCeti.ModularGroup.cyclePolygon`). Moving along the cycle, the half-turns carry the axis
+to the semicircles $`A_k` on $`[N_k + w'_k, N_k + w_k]`, where
+$`w_k = \operatorname{hjPeriodicEval}(\operatorname{rotate}(n, k))` and
+$`w'_k = \operatorname{hjPeriodicEvalConj}(\operatorname{rotate}(n, k))`; the endpoint inequalities
+place $`A_k` between the unit circles about $`N_k` and $`N_{k+1}`. For $`0 \le k < \mathcal{l}`:
 
-* `A_k` enters the polygon at the point `a_k = N_k + z(n.rotate k)` of the circle about `N_k`
-  (`TauCeti.ModularGroup.boundaryArcStart`) and leaves it at the point `b_k = S_(k+1) a_(k+1)` of
-  the circle about `N_(k+1)` (`TauCeti.ModularGroup.boundaryArcEnd`). Each circle is met only at
-  that point (`TauCeti.ModularGroup.normSq_sub_eq_one_iff_eq_boundaryArcStart`,
-  `TauCeti.ModularGroup.normSq_sub_eq_one_iff_eq_boundaryArcEnd`).
-* The part of `A_k` inside the polygon is exactly the retained arc `[a_k, b_k]`
-  (`range_geodesicLine_inter_cyclePolygon_eq_geodesicSegment_boundaryArcStart_boundaryArcEnd`
-  in `TauCeti.ModularGroup`).
-* The side pairings glue the retained arcs end to end: `S_(k+1) b_k = a_(k+1)`
-  (`TauCeti.ModularGroup.halfTurn_smul_boundaryArcEnd`), and the last end point is glued to the
-  translate `a_ℓ = Tᵐ a_0` of the first start point
-  (`TauCeti.ModularGroup.boundaryArcStart_length`).
-* Pulled back to the axis by `S₁ ⋯ S_k`, the retained arcs are consecutive subarcs of `[z, γ z]`
-  whose union is `[z, γ z]`
-  (`TauCeti.ModularGroup.geodesicSegment_boundaryAxisCrossing_eq_biUnion`), and their hyperbolic
-  lengths add up to the displacement `dist z (γ z)` of `γ` along its axis
-  (`TauCeti.ModularGroup.sum_dist_boundaryArcStart_boundaryArcEnd`).
+* $`A_k` enters the polygon at the point $`a_k = N_k + z(\operatorname{rotate}(n, k))` of the circle
+  about $`N_k` ({forward}`TauCeti.ModularGroup.boundaryArcStart`) and leaves it at the point
+  $`b_k = S_{k+1} a_{k+1}` of the circle about $`N_{k+1}`
+  ({forward}`TauCeti.ModularGroup.boundaryArcEnd`). Each circle is met only at that point
+  ({forward}`TauCeti.ModularGroup.normSq_sub_eq_one_iff_eq_boundaryArcStart`,
+  {forward}`TauCeti.ModularGroup.normSq_sub_eq_one_iff_eq_boundaryArcEnd`).
+* The part of $`A_k` inside the polygon is exactly the retained arc $`[a_k, b_k]`
+  ({forward (full := TauCeti.ModularGroup.range_geodesicLine_inter_cyclePolygon_eq_geodesicSegment_boundaryArcStart_boundaryArcEnd)}`range_geodesicLine_inter_cyclePolygon_eq_geodesicSegment_boundaryArcStart_boundaryArcEnd`).
+* The side pairings glue the retained arcs end to end: $`S_{k+1} b_k = a_{k+1}`
+  ({forward}`TauCeti.ModularGroup.halfTurn_smul_boundaryArcEnd`), and the last end point is glued to
+  the translate $`a_{\mathcal{l}} = T^m a_0` of the first start point
+  ({forward}`TauCeti.ModularGroup.boundaryArcStart_length`).
+* Pulled back to the axis by $`S_1 \cdots S_k`, the retained arcs are consecutive subarcs of
+  $`[z, \gamma z]` whose union is $`[z, \gamma z]`
+  ({forward}`TauCeti.ModularGroup.geodesicSegment_boundaryAxisCrossing_eq_biUnion`), and their
+  hyperbolic lengths add up to the displacement $`\operatorname{dist}(z, \gamma(z))` of $`\gamma`
+  along its axis ({forward}`TauCeti.ModularGroup.sum_dist_boundaryArcStart_boundaryArcEnd`).
 
-For `ℓ = 1` the arc `[z, γ z]` is not cut at an interior point: its end point `γ z = b_0` already
-lies on the circle about `m`. A digit equal to `2` makes two consecutive circles touch on the real
-axis, but the retained arc between them still joins two distinct points of `ℍ`.
+For $`\mathcal{l} = 1` the arc $`[z, \gamma z]` is not cut at an interior point: its end point
+$`\gamma z = b_0` already lies on the circle about $`m`. A digit equal to $`2` makes two consecutive
+circles touch on the real axis, but the retained arc between them still joins two distinct points of
+$`\mathbb{H}`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*,
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_,
   Ann. of Math. (2) 184 (2016), 949–990, §3: (3.6), Figure 7 and the proof of Theorem 1
   (pp. 958–959).
 -/
@@ -72,8 +79,8 @@ variable {n : List ℕ}
 
 /-! ### The crossing of the axis with the unit circle -/
 
-/-- For an admissible list, the real part `(w w' + 1) / (w + w')` of the crossing of the axis of
-the boundary word with the unit circle lies in `(0, 1)`. -/
+/-- For an admissible list, the real part $`(w w' + 1) / (w + w')` of the crossing of the axis of
+the boundary word with the unit circle lies in $`(0, 1)`. -/
 private theorem crossingRe_mem_Ioo (hn : AdmissibleCycle n) :
     (hjPeriodicEval n * hjPeriodicEvalConj n + 1) / (hjPeriodicEval n + hjPeriodicEvalConj n) ∈
       Ioo (0 : ℝ) 1 := by
@@ -83,10 +90,12 @@ private theorem crossingRe_mem_Ioo (hn : AdmissibleCycle n) :
   have h3 := hjPeriodicEvalConj_lt_one hb hn.exists_two_lt
   exact ⟨div_pos (by positivity) (by linarith), (div_lt_one (by linarith)).2 (by nlinarith)⟩
 
-/-- The point `z` where the axis of the boundary word of an admissible list `n` crosses the unit
-circle: the semicircle on `[w', w]`, with `w' = hjPeriodicEvalConj n ∈ (0, 1)` and
-`w = hjPeriodicEval n > 1`, meets the unit circle exactly at `z`
-(`normSq_eq_one_iff_eq_boundaryAxisCrossing`), whose real part is `(w w' + 1) / (w + w')`. -/
+/-- The point $`z` where the axis of the boundary word of an admissible list {lean}`n` crosses the
+unit circle: the semicircle on $`[w', w]`, with
+$`w' = \operatorname{hjPeriodicEvalConj}(n) \in (0, 1)` and
+$`w = \operatorname{hjPeriodicEval}(n) > 1`, meets the unit circle exactly at $`z`
+({forward}`normSq_eq_one_iff_eq_boundaryAxisCrossing`), whose real part is $`(w w' + 1) / (w + w')`.
+-/
 def boundaryAxisCrossing (hn : AdmissibleCycle n) : ℍ :=
   UpperHalfPlane.mk
     ⟨(hjPeriodicEval n * hjPeriodicEvalConj n + 1) / (hjPeriodicEval n + hjPeriodicEvalConj n),
@@ -94,23 +103,23 @@ def boundaryAxisCrossing (hn : AdmissibleCycle n) : ℍ :=
         (hjPeriodicEval n + hjPeriodicEvalConj n)) ^ 2)⟩
     (Real.sqrt_pos.2 (by nlinarith [(crossingRe_mem_Ioo hn).1, (crossingRe_mem_Ioo hn).2]))
 
-/-- The real part of the crossing point `z` is `(w w' + 1) / (w + w')`. -/
+/-- The real part of the crossing point $`z` is $`(w w' + 1) / (w + w')`. -/
 theorem re_boundaryAxisCrossing (hn : AdmissibleCycle n) :
     (boundaryAxisCrossing hn).re =
       (hjPeriodicEval n * hjPeriodicEvalConj n + 1) / (hjPeriodicEval n + hjPeriodicEvalConj n) :=
   (rfl)
 
-/-- The crossing point `z` lies on the unit circle above its real part. -/
+/-- The crossing point $`z` lies on the unit circle above its real part. -/
 theorem im_boundaryAxisCrossing (hn : AdmissibleCycle n) :
     (boundaryAxisCrossing hn).im = √(1 - (boundaryAxisCrossing hn).re ^ 2) :=
   (rfl)
 
-/-- The crossing point `z` lies above the interval `(0, 1)`. -/
+/-- The crossing point $`z` lies above the interval $`(0, 1)`. -/
 theorem re_boundaryAxisCrossing_mem_Ioo (hn : AdmissibleCycle n) :
     (boundaryAxisCrossing hn).re ∈ Ioo 0 1 :=
   crossingRe_mem_Ioo hn
 
-/-- The crossing point `z` lies on the unit circle. -/
+/-- The crossing point $`z` lies on the unit circle. -/
 @[simp]
 theorem normSq_boundaryAxisCrossing (hn : AdmissibleCycle n) :
     Complex.normSq (boundaryAxisCrossing hn : ℂ) = 1 := by
@@ -119,7 +128,7 @@ theorem normSq_boundaryAxisCrossing (hn : AdmissibleCycle n) :
     Real.mul_self_sqrt (by nlinarith [h.1, h.2])]
   ring
 
-/-- The real part `x` of the crossing point satisfies `(w + w') x - w w' = 1`, the equation of the
+/-- The real part $`x` of the crossing point satisfies $`(w + w') x - w w' = 1`, the equation of the
 axis on the unit circle. -/
 private theorem add_mul_re_boundaryAxisCrossing (hn : AdmissibleCycle n) :
     (hjPeriodicEvalConj n + hjPeriodicEval n) * (boundaryAxisCrossing hn).re -
@@ -137,7 +146,8 @@ private theorem boundaryAxisCrossing_congr {n n' : List ℕ} (h : n = n') (hn : 
   subst h
   rfl
 
-/-- The semicircle `A_k` runs from left to right: `N_k + w'(n.rotate k) < N_k + w(n.rotate k)`. -/
+/-- The semicircle $`A_k` runs from left to right:
+$`N_k + w'(\operatorname{rotate}(n, k)) < N_k + w(\operatorname{rotate}(n, k))`. -/
 private theorem sum_take_add_hjPeriodicEvalConj_rotate_lt (hn : AdmissibleCycle n) (k : ℕ) :
     ((n.take k).sum + hjPeriodicEvalConj (n.rotate k) : ℝ) <
       (n.take k).sum + hjPeriodicEval (n.rotate k) := by
@@ -147,8 +157,8 @@ private theorem sum_take_add_hjPeriodicEvalConj_rotate_lt (hn : AdmissibleCycle 
   have := one_lt_hjPeriodicEval hb hk.exists_two_lt
   linarith
 
-/-- The sum `w'(n.rotate k) + w(n.rotate k)` of the two endpoints of the normalized `A_k` is
-positive. -/
+/-- The sum $`w'(\operatorname{rotate}(n, k)) + w(\operatorname{rotate}(n, k))` of the two endpoints
+of the normalized $`A_k` is positive. -/
 private theorem hjPeriodicEvalConj_add_hjPeriodicEval_rotate_pos (hn : AdmissibleCycle n)
     (k : ℕ) : 0 < hjPeriodicEvalConj (n.rotate k) + hjPeriodicEval (n.rotate k) := by
   have hk := (admissibleCycle_rotate_iff n k).2 hn
@@ -157,8 +167,8 @@ private theorem hjPeriodicEvalConj_add_hjPeriodicEval_rotate_pos (hn : Admissibl
 
 variable {g : PSL(2, ℝ)}
 
-/-- The crossing point `z` lies on the axis of the boundary word, the geodesic line from `w'` to
-`w`. -/
+/-- The crossing point $`z` lies on the axis of the boundary word, the geodesic line from $`w'` to
+$`w`. -/
 theorem boundaryAxisCrossing_mem_range_geodesicLine (hn : AdmissibleCycle n)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = (hjPeriodicEvalConj n : OnePoint ℝ))
     (h₁ : g • (∞ : OnePoint ℝ) = (hjPeriodicEval n : OnePoint ℝ)) :
@@ -166,7 +176,7 @@ theorem boundaryAxisCrossing_mem_range_geodesicLine (hn : AdmissibleCycle n)
   rw [mem_range_geodesicLine_iff_normSq_eq h₀ h₁, normSq_boundaryAxisCrossing,
     add_mul_re_boundaryAxisCrossing]
 
-/-- **The axis of the boundary word meets the unit circle only at `z`.** -/
+/-- *The axis of the boundary word meets the unit circle only at $`z`.* -/
 theorem normSq_eq_one_iff_eq_boundaryAxisCrossing (hn : AdmissibleCycle n)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = (hjPeriodicEvalConj n : OnePoint ℝ))
     (h₁ : g • (∞ : OnePoint ℝ) = (hjPeriodicEval n : OnePoint ℝ)) {ζ : ℍ}
@@ -185,33 +195,36 @@ theorem normSq_eq_one_iff_eq_boundaryAxisCrossing (hn : AdmissibleCycle n)
 
 /-! ### The retained arcs -/
 
-/-- The start `a_k = N_k + z(n.rotate k)` of the `k`-th retained arc: the point where the semicircle
-`A_k` on `[N_k + w'(n.rotate k), N_k + w(n.rotate k)]` crosses the unit circle about the prefix sum
-`N_k = (n.take k).sum` (`normSq_sub_eq_one_iff_eq_boundaryArcStart`). For `k ≤ ℓ`, `A_k` is the
-image of the axis of the boundary word under `S_k ⋯ S₁`. -/
+/-- The start $`a_k = N_k + z(\operatorname{rotate}(n, k))` of the {lean}`k`-th retained arc: the
+point where the semicircle $`A_k` on
+$`[N_k + w'(\operatorname{rotate}(n, k)), N_k + w(\operatorname{rotate}(n, k))]` crosses the unit
+circle about the prefix sum $`N_k` = {lean}`(n.take k).sum`
+({forward}`normSq_sub_eq_one_iff_eq_boundaryArcStart`). For $`k \le \mathcal{l}`, $`A_k` is the
+image of the axis of the boundary word under $`S_k \cdots S_1`.
+-/
 def boundaryArcStart (hn : AdmissibleCycle n) (k : ℕ) : ℍ :=
   ((n.take k).sum : ℝ) +ᵥ boundaryAxisCrossing ((admissibleCycle_rotate_iff n k).2 hn)
 
-/-- The start of the `k`-th retained arc, unfolded. -/
+/-- The start of the {lean}`k`-th retained arc, unfolded. -/
 theorem boundaryArcStart_def (hn : AdmissibleCycle n) (k : ℕ) :
     boundaryArcStart hn k =
       ((n.take k).sum : ℝ) +ᵥ boundaryAxisCrossing ((admissibleCycle_rotate_iff n k).2 hn) :=
   (rfl)
 
-/-- The first retained arc starts at the crossing point `z`. -/
+/-- The first retained arc starts at the crossing point $`z`. -/
 @[simp]
 theorem boundaryArcStart_zero (hn : AdmissibleCycle n) :
     boundaryArcStart hn 0 = boundaryAxisCrossing hn := by
   rw [boundaryArcStart_def, boundaryAxisCrossing_congr (List.rotate_zero n) _ hn]
   simp
 
-/-- **The retained arcs close up modulo the cusp translation**: `a_ℓ = Tᵐ a_0`. -/
+/-- *The retained arcs close up modulo the cusp translation*: $`a_{\mathcal{l}} = T^m a_0`. -/
 theorem boundaryArcStart_length (hn : AdmissibleCycle n) :
     boundaryArcStart hn n.length = (n.sum : ℝ) +ᵥ boundaryArcStart hn 0 := by
   rw [boundaryArcStart_def, boundaryAxisCrossing_congr (List.rotate_length n) _ hn,
     List.take_length, boundaryArcStart_zero]
 
-/-- The start `a_k` lies above `(N_k, N_k + 1)`. -/
+/-- The start $`a_k` lies above $`(N_k, N_k + 1)`. -/
 theorem re_boundaryArcStart_mem_Ioo (hn : AdmissibleCycle n) (k : ℕ) :
     (boundaryArcStart hn k).re ∈ Ioo ((n.take k).sum : ℝ) ((n.take k).sum + 1) := by
   have h := re_boundaryAxisCrossing_mem_Ioo ((admissibleCycle_rotate_iff n k).2 hn)
@@ -219,14 +232,15 @@ theorem re_boundaryArcStart_mem_Ioo (hn : AdmissibleCycle n) (k : ℕ) :
   exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 -- Not `@[simp]`: `Nat.cast_list_sum` and `List.map_take` rewrite the cast prefix sum on the left.
-/-- The start `a_k` lies on the unit circle about `N_k`. -/
+/-- The start $`a_k` lies on the unit circle about $`N_k`. -/
 theorem normSq_boundaryArcStart_sub (hn : AdmissibleCycle n) (k : ℕ) :
     Complex.normSq ((boundaryArcStart hn k : ℂ) - ((n.take k).sum : ℂ)) = 1 := by
   rw [boundaryArcStart_def, coe_vadd, ← Complex.ofReal_natCast, add_sub_cancel_left,
     normSq_boundaryAxisCrossing]
 
-/-- The start `a_k` lies on the semicircle `A_k` on `[N_k + w'(n.rotate k), N_k + w(n.rotate k)]`,
-for every `k`. -/
+/-- The start $`a_k` lies on the semicircle $`A_k` on
+$`[N_k + w'(\operatorname{rotate}(n, k)), N_k + w(\operatorname{rotate}(n, k))]`, for every
+{lean}`k`. -/
 theorem boundaryArcStart_mem_range_geodesicLine (hn : AdmissibleCycle n) (k : ℕ)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
       (((n.take k).sum + hjPeriodicEvalConj (n.rotate k) : ℝ) : OnePoint ℝ))
@@ -242,8 +256,9 @@ theorem boundaryArcStart_mem_range_geodesicLine (hn : AdmissibleCycle n) (k : �
     coe_re, coe_im, zero_add]
   linear_combination hz - hx
 
-/-- On the semicircle `A_k`, the squared distance to `N_k` minus `1` is a positive multiple of
-`Re ζ - Re a_k`: the inside of the unit disc about `N_k` is the part of `A_k` before `a_k`. -/
+/-- On the semicircle $`A_k`, the squared distance to $`N_k` minus $`1` is a positive multiple of
+$`\operatorname{Re} \zeta - \operatorname{Re} a_k`: the inside of the unit disc about $`N_k` is the
+part of $`A_k` before $`a_k`. -/
 private theorem normSq_sub_sub_one_eq_boundaryArcStart (hn : AdmissibleCycle n) (k : ℕ)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
       (((n.take k).sum + hjPeriodicEvalConj (n.rotate k) : ℝ) : OnePoint ℝ))
@@ -260,7 +275,7 @@ private theorem normSq_sub_sub_one_eq_boundaryArcStart (hn : AdmissibleCycle n) 
   rw [normSq_sub_eq_of_mem_range_geodesicLine h₀ h₁ hζ]
   linear_combination ha
 
-/-- **`A_k` meets the unit circle about `N_k` only at `a_k`.** -/
+/-- *$`A_k` meets the unit circle about $`N_k` only at $`a_k`.* -/
 theorem normSq_sub_eq_one_iff_eq_boundaryArcStart (hn : AdmissibleCycle n) (k : ℕ)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
       (((n.take k).sum + hjPeriodicEvalConj (n.rotate k) : ℝ) : OnePoint ℝ))
@@ -276,26 +291,26 @@ theorem normSq_sub_eq_one_iff_eq_boundaryArcStart (hn : AdmissibleCycle n) (k : 
   exact sub_eq_zero.1
     (this.resolve_left (hjPeriodicEvalConj_add_hjPeriodicEval_rotate_pos hn k).ne')
 
-/-- The end `b_k = S_(k+1) a_(k+1)` of the `k`-th retained arc, where `S_(k+1)` is the half-turn
-about `N_(k+1) + i`: for `k < ℓ` it is the point where the semicircle `A_k` crosses the unit
-circle about `N_(k+1)` (`normSq_sub_eq_one_iff_eq_boundaryArcEnd`). -/
+/-- The end $`b_k = S_{k+1} a_{k+1}` of the {lean}`k`-th retained arc, where $`S_{k+1}` is the
+half-turn about $`N_{k+1} + i`: for $`k < \mathcal{l}` it is the point where the semicircle $`A_k`
+crosses the unit circle about $`N_{k+1}` ({forward}`normSq_sub_eq_one_iff_eq_boundaryArcEnd`). -/
 def boundaryArcEnd (hn : AdmissibleCycle n) (k : ℕ) : ℍ :=
   halfTurn (n.take (k + 1)).sum • boundaryArcStart hn (k + 1)
 
-/-- The end of the `k`-th retained arc, unfolded. -/
+/-- The end of the {lean}`k`-th retained arc, unfolded. -/
 theorem boundaryArcEnd_def (hn : AdmissibleCycle n) (k : ℕ) :
     boundaryArcEnd hn k = halfTurn (n.take (k + 1)).sum • boundaryArcStart hn (k + 1) :=
   (rfl)
 
 -- Not `@[simp]`: `Nat.cast_list_sum` and `List.map_take` rewrite the cast prefix sum on the left.
-/-- **The side pairing `S_(k+1)` glues the end of the `k`-th retained arc to the start of the
-next.** -/
+/-- *The side pairing $`S_{k+1}` glues the end of the {lean}`k`-th retained arc to the start of the
+next.* -/
 theorem halfTurn_smul_boundaryArcEnd (hn : AdmissibleCycle n) (k : ℕ) :
     halfTurn (n.take (k + 1)).sum • boundaryArcEnd hn k = boundaryArcStart hn (k + 1) := by
   rw [boundaryArcEnd_def, smul_smul, halfTurn_mul_self, one_smul]
 
-/-- The end `b_k` reflects `a_(k+1)` across the vertical line through `N_(k+1)`:
-`b_k - N_(k+1) = -conj (a_(k+1) - N_(k+1))`. -/
+/-- The end $`b_k` reflects $`a_{k+1}` across the vertical line through $`N_{k+1}`:
+$`b_k - N_{k+1} = -\operatorname{conj}(a_{k+1} - N_{k+1})`. -/
 private theorem coe_boundaryArcEnd_sub (hn : AdmissibleCycle n) (k : ℕ) :
     (boundaryArcEnd hn k : ℂ) - ((n.take (k + 1)).sum : ℂ) =
       -(starRingEnd ℂ) ((boundaryArcStart hn (k + 1) : ℂ) - ((n.take (k + 1)).sum : ℂ)) := by
@@ -304,13 +319,13 @@ private theorem coe_boundaryArcEnd_sub (hn : AdmissibleCycle n) (k : ℕ) :
   simp
 
 -- Not `@[simp]`: `Nat.cast_list_sum` and `List.map_take` rewrite the cast prefix sum on the left.
-/-- The end `b_k` lies on the unit circle about `N_(k+1)`. -/
+/-- The end $`b_k` lies on the unit circle about $`N_{k+1}`. -/
 theorem normSq_boundaryArcEnd_sub (hn : AdmissibleCycle n) (k : ℕ) :
     Complex.normSq ((boundaryArcEnd hn k : ℂ) - ((n.take (k + 1)).sum : ℂ)) = 1 := by
   rw [coe_boundaryArcEnd_sub, Complex.normSq_neg, Complex.normSq_conj,
     normSq_boundaryArcStart_sub]
 
-/-- The end `b_k` lies above `(N_(k+1) - 1, N_(k+1))`. -/
+/-- The end $`b_k` lies above $`(N_{k+1} - 1, N_{k+1})`. -/
 theorem re_boundaryArcEnd_mem_Ioo (hn : AdmissibleCycle n) (k : ℕ) :
     (boundaryArcEnd hn k).re ∈ Ioo ((n.take (k + 1)).sum - 1 : ℝ) ((n.take (k + 1)).sum) := by
   have h := congrArg Complex.re (coe_boundaryArcEnd_sub hn k)
@@ -318,9 +333,10 @@ theorem re_boundaryArcEnd_mem_Ioo (hn : AdmissibleCycle n) (k : ℕ) :
   simp only [Complex.sub_re, Complex.neg_re, Complex.conj_re, coe_re, Complex.natCast_re] at h
   exact ⟨by linarith [ha.2], by linarith [ha.1]⟩
 
-/-- The real start of the semicircle `S_k ⋯ S₁ (axis)`, for any function `f` of the cycle moved
-along it by the half-turns: the step `S_(k+1) (N_k + f(n.rotate k)) = N_(k+1) + f(n.rotate (k+1))`
-from the formula for `S_k ⋯ S₁`. -/
+/-- The real start of the semicircle $`S_k \cdots S_1 (\text{axis})`, for any function {lean}`f` of
+the cycle moved along it by the half-turns: the step
+$`S_{k+1}(N_k + f(\operatorname{rotate}(n, k))) = N_{k+1} + f(\operatorname{rotate}(n, k+1))` from
+the formula for $`S_k \cdots S_1`. -/
 private theorem halfTurn_smul_sum_take_add {f : List ℕ → ℝ}
     (hf : ∀ k ≤ n.length,
       psl2zToPSL2R (((List.range k).map fun j ↦ halfTurn (n.take (j + 1)).sum).reverse.prod) •
@@ -332,7 +348,7 @@ private theorem halfTurn_smul_sum_take_add {f : List ℕ → ℝ}
   rw [← hf k hk.le, ← hf (k + 1) hk, ← mul_smul, ← map_mul]
   simp [List.range_succ]
 
-/-- The end `b_k` lies on the semicircle `A_k`, for `k < ℓ`. -/
+/-- The end $`b_k` lies on the semicircle $`A_k`, for $`k < \mathcal{l}`. -/
 theorem boundaryArcEnd_mem_range_geodesicLine (hn : AdmissibleCycle n) {k : ℕ}
     (hk : k < n.length)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
@@ -352,9 +368,9 @@ theorem boundaryArcEnd_mem_range_geodesicLine (hn : AdmissibleCycle n) {k : ℕ}
   have hS : S * S = 1 := by rw [← map_mul, halfTurn_mul_self, map_one]
   rw [boundaryArcEnd_def, ← ht, ← psl2zToPSL2R_smul, smul_geodesicLine, ← mul_assoc, hS, one_mul]
 
-/-- On the semicircle `A_k`, `k < ℓ`, the squared distance to `N_(k+1)` minus `1` is a positive
-multiple of `Re b_k - Re ζ`: the inside of the unit disc about `N_(k+1)` is the part of `A_k`
-after `b_k`. -/
+/-- On the semicircle $`A_k`, $`k < \mathcal{l}`, the squared distance to $`N_{k+1}` minus $`1` is a
+positive multiple of $`\operatorname{Re} b_k - \operatorname{Re} \zeta`: the inside of the unit disc
+about $`N_{k+1}` is the part of $`A_k` after $`b_k`. -/
 private theorem normSq_sub_sub_one_eq_boundaryArcEnd (hn : AdmissibleCycle n) {k : ℕ}
     (hk : k < n.length)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
@@ -373,15 +389,15 @@ private theorem normSq_sub_sub_one_eq_boundaryArcEnd (hn : AdmissibleCycle n) {k
   rw [normSq_sub_eq_of_mem_range_geodesicLine h₀ h₁ hζ]
   linear_combination hb'
 
-/-- For `k < ℓ`, the prefix sums satisfy `N_k + 2 ≤ N_(k+1)` and `N_(k+1) ≤ m`. -/
+/-- For $`k < \mathcal{l}`, the prefix sums satisfy $`N_k + 2 \le N_{k+1}` and $`N_{k+1} \le m`. -/
 private theorem sum_take_bounds (hn : AdmissibleCycle n) {k : ℕ} (hk : k < n.length) :
     ((n.take k).sum : ℝ) + 2 ≤ (n.take (k + 1)).sum ∧ ((n.take (k + 1)).sum : ℝ) ≤ n.sum := by
   have h₁ := List.sum_take_add_le_sum_take (fun a ha ↦ hn.two_le ha) (Nat.lt_succ_self k) hk
   have h₂ := (List.take_sublist (k + 1) n).sum_le_sum fun _ _ ↦ Nat.zero_le _
   exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂⟩
 
-/-- The slope `2 N_(k+1) - (N_k + w'_k) - (N_k + w_k)` in
-`normSq_sub_sub_one_eq_boundaryArcEnd` is positive, by the endpoint inequalities. -/
+/-- The slope $`2 N_{k+1} - (N_k + w'_k) - (N_k + w_k)` in
+{name}`normSq_sub_sub_one_eq_boundaryArcEnd` is positive, by the endpoint inequalities. -/
 private theorem boundaryArcEnd_slope_pos (hn : AdmissibleCycle n) {k : ℕ} (hk : k < n.length) :
     0 < 2 * ((n.take (k + 1)).sum : ℝ) - ((n.take k).sum + hjPeriodicEvalConj (n.rotate k)) -
       ((n.take k).sum + hjPeriodicEval (n.rotate k)) := by
@@ -389,7 +405,7 @@ private theorem boundaryArcEnd_slope_pos (hn : AdmissibleCycle n) {k : ℕ} (hk 
   have h2 := sum_take_add_hjPeriodicEvalConj_rotate_mem_Ioo hn k
   linarith [h1.2, h2.2, (sum_take_bounds hn hk).1]
 
-/-- **`A_k` meets the unit circle about `N_(k+1)` only at `b_k`**, for `k < ℓ`. -/
+/-- *$`A_k` meets the unit circle about $`N_{k+1}` only at $`b_k`*, for $`k < \mathcal{l}`. -/
 theorem normSq_sub_eq_one_iff_eq_boundaryArcEnd (hn : AdmissibleCycle n) {k : ℕ}
     (hk : k < n.length)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
@@ -407,7 +423,7 @@ theorem normSq_sub_eq_one_iff_eq_boundaryArcEnd (hn : AdmissibleCycle n) {k : �
 
 /-! ### The retained arcs lie in the Ford polygon -/
 
-/-- **The retained arc `[a_k, b_k]` lies in the Ford polygon**, for `k < ℓ`. -/
+/-- *The retained arc $`[a_k, b_k]` lies in the Ford polygon*, for $`k < \mathcal{l}`. -/
 theorem geodesicSegment_boundaryArcStart_boundaryArcEnd_subset_cyclePolygon
     (hn : AdmissibleCycle n) {k : ℕ} (hk : k < n.length) :
     geodesicSegment (boundaryArcStart hn k) (boundaryArcEnd hn k) ⊆ cyclePolygon n := by
@@ -422,9 +438,9 @@ theorem geodesicSegment_boundaryArcStart_boundaryArcEnd_subset_cyclePolygon
     (mem_cyclePolygon_of_normSq_sub_eq_one hb (by omega) (by linarith [hb'.1, h0, h1])
       (by linarith [hb'.2, h2]) (normSq_boundaryArcEnd_sub hn k))
 
-/-- **The semicircle `A_k` meets the Ford polygon exactly in the retained arc `[a_k, b_k]`**, for
-`k < ℓ`: the part of `A_k` before `a_k` lies inside the unit disc about `N_k`, and the part after
-`b_k` inside the unit disc about `N_(k+1)`. -/
+/-- *The semicircle $`A_k` meets the Ford polygon exactly in the retained arc $`[a_k, b_k]`*, for
+$`k < \mathcal{l}`: the part of $`A_k` before $`a_k` lies inside the unit disc about $`N_k`, and the
+part after $`b_k` inside the unit disc about $`N_{k+1}`. -/
 theorem range_geodesicLine_inter_cyclePolygon_eq_geodesicSegment_boundaryArcStart_boundaryArcEnd
     (hn : AdmissibleCycle n) {k : ℕ} (hk : k < n.length)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) =
@@ -455,15 +471,15 @@ theorem range_geodesicLine_inter_cyclePolygon_eq_geodesicSegment_boundaryArcStar
 
 /-! ### The partition of the primitive boundary arc -/
 
-/-- The product `S₁ ⋯ S_k` of half-turns inverts the product `S_k ⋯ S₁`. -/
+/-- The product $`S_1 \cdots S_k` of half-turns inverts the product $`S_k \cdots S_1`. -/
 private theorem prod_halfTurn_inv (k : ℕ) :
     (((List.range k).map fun j ↦ halfTurn (n.take (j + 1)).sum).prod)⁻¹ =
       ((List.range k).map fun j ↦ halfTurn (n.take (j + 1)).sum).reverse.prod := by
   rw [List.prod_inv_reverse, List.map_map]
   simp [Function.comp_def]
 
-/-- If `g` runs along the axis of the boundary word from `w'` to `w`, then `(S₁ ⋯ S_k)⁻¹ g` runs
-along `A_k`, for `k ≤ ℓ`, with the same parameters. -/
+/-- If {lean}`g` runs along the axis of the boundary word from $`w'` to $`w`, then
+$`(S_1 \cdots S_k)^{-1} g` runs along $`A_k`, for $`k \le \mathcal{l}`, with the same parameters. -/
 private theorem prod_halfTurn_inv_mul_smul (hn : AdmissibleCycle n)
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = (hjPeriodicEvalConj n : OnePoint ℝ))
     (h₁ : g • (∞ : OnePoint ℝ) = (hjPeriodicEval n : OnePoint ℝ)) {k : ℕ} (hk : k ≤ n.length) :
@@ -478,8 +494,9 @@ private theorem prod_halfTurn_inv_mul_smul (hn : AdmissibleCycle n)
   exact ⟨prod_halfTurn_smul_hjPeriodicEvalConj hb hk, prod_halfTurn_smul_hjPeriodicEval hb hk⟩
 
 /-- The parametrization behind the partition: on a unit-speed parametrization of the axis of the
-boundary word, the points `S₁ ⋯ S_k a_k` and `S₁ ⋯ S_k b_k = S₁ ⋯ S_(k+1) a_(k+1)` occur at
-strictly increasing parameters `t k < t (k + 1)`, from `t 0` at `z` to `t ℓ` at `γ z`. -/
+boundary word, the points $`S_1 \cdots S_k a_k` and
+$`S_1 \cdots S_k b_k = S_1 \cdots S_{k+1} a_{k+1}` occur at strictly increasing parameters
+$`t(k) < t(k + 1)`, from $`t(0)` at $`z` to $`t \mathcal{l}` at $`\gamma z`. -/
 private theorem exists_boundaryArc_params (hn : AdmissibleCycle n) :
     ∃ (g : PSL(2, ℝ)) (t : ℕ → ℝ),
       geodesicLine g (t 0) = boundaryAxisCrossing hn ∧
@@ -532,10 +549,11 @@ private theorem exists_boundaryArc_params (hn : AdmissibleCycle n) :
   · rw [← (ht _ le_rfl).2, boundaryArcStart_length, boundaryArcStart_zero, ← Int.cast_natCast,
       ← coe_T_zpow_smul, zpow_natCast, smul_smul, hP, prod_halfTurn_mul_T_pow_sum]
 
-/-- **The finite partition of the primitive boundary arc.** The arc `[z, γ z]` of the axis of the
-boundary word `γ` is the union of the retained arcs `[a_k, b_k] ⊆ P(n)`, `k < ℓ`, pulled back by
-`S₁ ⋯ S_k`: cutting `[z, γ z]` at the circle about `N₁`, keeping the piece in the Ford polygon and
-moving the rest by `S₁`, then continuing at `N₂, …, N_ℓ`, exhausts it. -/
+/-- *The finite partition of the primitive boundary arc.* The arc $`[z, \gamma z]` of the axis of
+the boundary word $`\gamma` is the union of the retained arcs $`[a_k, b_k] \subseteq P(n)`,
+$`k < \mathcal{l}`, pulled back by $`S_1 \cdots S_k`: cutting $`[z, \gamma z]` at the circle about
+$`N_1`, keeping the piece in the Ford polygon and moving the rest by $`S_1`, then continuing at
+$`N_2, \ldots, N_{\mathcal{l}}`, exhausts it. -/
 theorem geodesicSegment_boundaryAxisCrossing_eq_biUnion (hn : AdmissibleCycle n) :
     geodesicSegment (boundaryAxisCrossing hn) (boundaryWord n • boundaryAxisCrossing hn) =
       ⋃ k ∈ Finset.range n.length,
@@ -567,9 +585,9 @@ theorem geodesicSegment_boundaryAxisCrossing_eq_biUnion (hn : AdmissibleCycle n)
   rw [← hℓ, ← h0, geodesicSegment_geodesicLine, uIcc_of_le (h0le le_rfl),
     key _ (List.length_pos_iff.2 hn.ne_nil) le_rfl]
 
-/-- **The retained arcs add up to the displacement of the boundary word**: the hyperbolic lengths
-of the retained arcs `[a_k, b_k]`, `k < ℓ`, sum to `dist z (γ z)`, the translation length of `γ`
-along its axis. -/
+/-- *The retained arcs add up to the displacement of the boundary word*: the hyperbolic lengths of
+the retained arcs $`[a_k, b_k]`, $`k < \mathcal{l}`, sum to $`\operatorname{dist}(z, \gamma(z))`,
+the translation length of $`\gamma` along its axis. -/
 theorem sum_dist_boundaryArcStart_boundaryArcEnd (hn : AdmissibleCycle n) :
     ∑ k ∈ Finset.range n.length, dist (boundaryArcStart hn k) (boundaryArcEnd hn k) =
       dist (boundaryAxisCrossing hn) (boundaryWord n • boundaryAxisCrossing hn) := by

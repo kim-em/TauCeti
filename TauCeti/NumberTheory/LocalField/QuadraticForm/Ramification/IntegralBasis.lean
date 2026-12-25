@@ -7,28 +7,32 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Eisenstein.Quadratic
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Defect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral basis of `K(√u)` for a unit of odd quadratic defect
+# The integral basis of $`K(\sqrt{u})` for a unit of odd quadratic defect
 
-Let `K` be a nonarchimedean local field, `π` a uniformizer, and `u` a unit of `𝒪[K]` whose defect
-exponent `δ(u) = 2k + 1` is odd, so that `K(√u)/K` is ramified. An optimal square approximation
-`b² ` of `u`, with `v_K(u - b²) = 2k + 1`, gives the element `ω = (√u - b)/π^k`. It is a root of
-`X² + (2b/π^k) X + (b² - u)/π^{2k}`, which is Eisenstein: the constant coefficient has valuation
-`1`, and the middle coefficient has valuation `v_K(2) - k > 0` because the possible defects of a
-unit force `2k + 1 < 2 v_K(2)`. Hence `(1, ω)` is a basis of `𝒪[K(√u)]` over `𝒪[K]`.
+Let $`K` be a nonarchimedean local field, $`\pi` a uniformizer, and $`u` a unit of $`\mathcal{O}[K]`
+whose defect exponent $`\delta(u) = 2k + 1` is odd, so that $`K(\sqrt{u})/K` is ramified. An optimal
+square approximation $`b^2` of $`u`, with $`v_K(u - b^2) = 2k + 1`, gives the element
+$`\omega = (\sqrt{u} - b)/\pi^k`. It is a root of $`X^2 + (2b/\pi^k) X + (b^2 - u)/\pi^{2k}`, which
+is Eisenstein: the constant coefficient has valuation $`1`, and the middle coefficient has valuation
+$`v_K(2) - k > 0` because the possible defects of a unit force $`2k + 1 < 2 v_K(2)`. Hence
+$`(1, \omega)` is a basis of $`\mathcal{O}[K(\sqrt{u})]` over $`\mathcal{O}[K]`.
 
-This is the integral basis on which the unit norms of a ramified quadratic extension are read
-off. Its trace and norm are `Tr ω = -2b/π^k` and `N ω = (b² - u)/π^{2k}`.
+This is the integral basis on which the unit norms of a ramified quadratic extension are read off.
+Its trace and norm are $`\operatorname{Tr} \omega = -2b/\pi^k` and $`N \omega = (b^2 - u)/\pi^{2k}`.
 
 ## Main results
 
-* `TauCeti.exists_basis_integerRing_of_defectExponent_eq_odd`: the basis `(1, (√u - b)/π^k)`, with
-  its trace and norm.
+* {forward}`TauCeti.exists_basis_integerRing_of_defectExponent_eq_odd`: the basis
+  $`(1, (\sqrt{u} - b)/\pi^k)`, with its trace and norm.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -42,10 +46,12 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Algebra.IsQuadraticExtension K L]
 
-/-- **The integral basis of `K(√u)` for a unit of odd defect** (O'Meara §63A). Let `π` be a
-uniformizer of `K`, `u` a unit of `𝒪[K]` with defect exponent `2k + 1`, and `x ∈ L` a square root
-of `u`. Then there is `b ∈ K` with `v_K(u - b²) = 2k + 1` such that `(1, ω)`, `ω = (x - b)/π^k`, is
-a basis of `𝒪[L]` over `𝒪[K]`, with `Tr ω = -2b/π^k` and `N ω = (b² - u)/π^{2k}`. -/
+/-- *The integral basis of $`K(\sqrt{u})` for a unit of odd defect* (O'Meara §63A). Let {lean}`π` be
+a uniformizer of {lean}`K`, {lean}`u` a unit of $`\mathcal{O}[K]` with defect exponent $`2k + 1`,
+and $`x \in L` a square root of {lean}`u`. Then there is $`b \in K` with $`v_K(u - b^2) = 2k + 1`
+such that $`(1, \omega)`, $`\omega = (x - b)/\pi^k`, is a basis of $`\mathcal{O}[L]` over
+$`\mathcal{O}[K]`, with $`\operatorname{Tr} \omega = -2b/\pi^k` and
+$`N \omega = (b^2 - u)/\pi^{2k}`. -/
 theorem exists_basis_integerRing_of_defectExponent_eq_odd {π : 𝒪[K]} (hπ : Irreducible π)
     {u : Kˣ} (hu : valuation K (u : K) = 1) {k : ℕ}
     (hd : defectExponent u = ((2 * k + 1 : ℕ) : ℤ)) {x : L}

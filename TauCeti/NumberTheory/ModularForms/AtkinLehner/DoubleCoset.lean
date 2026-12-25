@@ -11,40 +11,47 @@ public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Matrix
 import TauCeti.Data.ZMod.Units
 import TauCeti.LinearAlgebra.Matrix.Divisibility
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.ElementaryDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Atkin–Lehner matrices and the `Γ₀(N)` double cosets
+# Atkin–Lehner matrices and the $`\Gamma_0(N)` double cosets
 
-An Atkin–Lehner matrix `W` for a divisor `Q` of `N`, read in `GL(2, ℚ)`, normalizes the image of
-`Γ₀(N)`. This file shows that conjugation by `W` moreover fixes every double coset
-`Γ₀(N) α Γ₀(N)` with `α ∈ Δ₀(N)` of determinant coprime to `Q`:
+An Atkin–Lehner matrix $`W` for a divisor $`Q` of $`N`, read in $`\operatorname{GL}(2, \mathbb{Q})`,
+normalizes the image of $`\Gamma_0(N)`. This file shows that conjugation by $`W` moreover fixes
+every double coset $`\Gamma_0(N) \alpha \Gamma_0(N)` with $`\alpha \in \Delta_0(N)` of determinant
+coprime to $`Q`:
 
-`W⁻¹ α W ∈ Γ₀(N) α Γ₀(N)`.
+$`W^{-1} \alpha W \in \Gamma_0(N) \alpha \Gamma_0(N)`.
 
-Writing `W = !![Q a, b; N c, Q d]` and `α = !![p, q; N r, s]`, the conjugate is the integral
-matrix `B` with `W B = α W`. Its lower-left entry is divisible by `N`, and its upper-left entry
-is congruent to `s` modulo `Q` and to `p` modulo `N / Q`, hence a unit modulo `N` (`s` is a unit
-modulo `Q` because `det α ≡ p s` is); so `W⁻¹ α W ∈ Δ₀(N)`. It has the determinant of `α`, and
-the same common divisors of entries (a common divisor of either matrix is coprime to `Q`, and
-`Q • B = adj W · α · W`), so the two lie in the same `Γ₀(N)`-double coset
-(`HeckeRing.GL2.mem_doubleCoset_of_det_eq_of_dvd_iff`). No coprimality with `N / Q` is needed, so
-this covers the `U_p` double cosets at the primes `p ∣ N / Q`.
+Writing $`W = \begin{pmatrix} Q a & b \\ N c & Q d \end{pmatrix}` and
+$`\alpha = \begin{pmatrix} p & q \\ N r & s \end{pmatrix}`, the conjugate is the integral matrix
+$`B` with $`W B = \alpha W`. Its lower-left entry is divisible by $`N`, and its upper-left entry is
+congruent to $`s` modulo $`Q` and to $`p` modulo $`N / Q`, hence a unit modulo $`N` ($`s` is a unit
+modulo $`Q` because $`\det \alpha \equiv p s` is); so $`W^{-1} \alpha W \in \Delta_0(N)`. It has the
+determinant of $`\alpha`, and the same common divisors of entries (a common divisor of either matrix
+is coprime to $`Q`, and $`Q \cdot B = \operatorname{adj}(W) \cdot \alpha \cdot W`), so the two lie
+in the same $`\Gamma_0(N)`-double coset
+({name}`HeckeRing.GL2.mem_doubleCoset_of_det_eq_of_dvd_iff`). No coprimality with $`N / Q` is
+needed, so this covers the $`U_p` double cosets at the primes $`p \mid N / Q`.
 
-These are the two hypotheses under which the slash by `W` commutes with the Hecke operator of
-`Γ₀(N) α Γ₀(N)` (`HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer`).
+These are the two hypotheses under which the slash by $`W` commutes with the Hecke operator of
+$`\Gamma_0(N) \alpha \Gamma_0(N)`
+({name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Conjugation")}`HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer`).
 
 ## Main results
 
-* `TauCeti.IsAtkinLehnerMatrix.mem_normalizer_map_mapGL`: `W` normalizes the image of `Γ₀(N)` in
-  `GL(2, ℚ)`.
-* `TauCeti.IsAtkinLehnerMatrix.inv_mul_mul_mem_doubleCoset`: for `α ∈ Δ₀(N)` of determinant
-  coprime to `Q`, `W⁻¹ α W ∈ Γ₀(N) α Γ₀(N)`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.mem_normalizer_map_mapGL`: $`W` normalizes the image of
+  $`\Gamma_0(N)` in $`\operatorname{GL}(2, \mathbb{Q})`.
+* {forward}`TauCeti.IsAtkinLehnerMatrix.inv_mul_mul_mem_doubleCoset`: for $`\alpha \in \Delta_0(N)`
+  of determinant coprime to $`Q`, $`W^{-1} \alpha W \in \Gamma_0(N) \alpha \Gamma_0(N)`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.32.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.32.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
 -/
 
 public section
@@ -57,7 +64,8 @@ namespace TauCeti
 
 variable {N Q : ℕ} {M : Matrix (Fin 2) (Fin 2) ℤ} {w : GL (Fin 2) ℚ}
 
-/-- An integral identity `M X = Y M` between `2 × 2` matrices, read in `GL (Fin 2) ℚ`. -/
+/-- An integral identity $`M X = Y M` between $`2 \times 2` matrices, read in {lean}`GL (Fin 2) ℚ`.
+-/
 private lemma mul_eq_mul_of_intMatrix {X Y : GL (Fin 2) ℚ} {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hw : (w : Matrix (Fin 2) (Fin 2) ℚ) = M.map (Int.cast : ℤ → ℚ))
     (hX : (X : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -67,7 +75,8 @@ private lemma mul_eq_mul_of_intMatrix {X Y : GL (Fin 2) ℚ} {A B : Matrix (Fin 
   rw [Units.val_mul, Units.val_mul, hw, hX, hY, ← Matrix.map_mul_intCast,
     ← Matrix.map_mul_intCast, h]
 
-/-- If `W B = A W` for integral matrices lifting `w` and `α`, then `w⁻¹ α w` lifts `B`. -/
+/-- If $`W B = A W` for integral matrices lifting {lean}`w` and {lean}`α`, then $`w^{-1} \alpha w`
+lifts {lean}`B`. -/
 private lemma val_inv_mul_mul_eq_of_mul_eq_mul {α : GL (Fin 2) ℚ} {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hw : (w : Matrix (Fin 2) (Fin 2) ℚ) = M.map (Int.cast : ℤ → ℚ))
     (hA : (α : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ)) (h : M * B = A * M)
@@ -76,7 +85,7 @@ private lemma val_inv_mul_mul_eq_of_mul_eq_mul {α : GL (Fin 2) ℚ} {A B : Matr
   have hB' := mul_eq_mul_of_intMatrix hw (Matrix.GeneralLinearGroup.val_mkOfDetNeZero _ hB) hA h
   rw [mul_assoc, ← hB', inv_mul_cancel_left, Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
 
-/-- **An Atkin–Lehner matrix normalizes `Γ₀(N)` in `GL(2, ℚ)`.** -/
+/-- *An Atkin–Lehner matrix normalizes $`\Gamma_0(N)` in $`\operatorname{GL}(2, \mathbb{Q})`.* -/
 theorem IsAtkinLehnerMatrix.mem_normalizer_map_mapGL (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M)
     (hw : (w : Matrix (Fin 2) (Fin 2) ℚ) = M.map (Int.cast : ℤ → ℚ)) :
@@ -95,8 +104,10 @@ theorem IsAtkinLehnerMatrix.mem_normalizer_map_mapGL (hQN : Q ∣ N)
     rw [hδx, inv_mul_cancel_right] at hw'
     exact mul_left_cancel hw'
 
-/-- The integral conjugate `W⁻¹ α W` of `α = !![p, q; Q m r, s]` by `W = !![Q a, b; Q m c, Q d]`,
-for `N = Q m`. It satisfies `W B = α W` whenever `Q a d - m b c = 1`. -/
+/-- The integral conjugate $`W^{-1} \alpha W` of
+$`\alpha = \begin{pmatrix} p & q \\ Q m r & s \end{pmatrix}` by
+$`W = \begin{pmatrix} Q a & b \\ Q m c & Q d \end{pmatrix}`, for $`N = Q m`. It satisfies
+$`W B = \alpha W` whenever {lean}`Q * a * d - m * b * c = 1`. -/
 private def atkinLehnerConj (Q m a b c d p q r s : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![Q * d * (p * a + q * m * c) - b * m * (Q * r * a + s * c),
     d * (p * b + Q * q * d) - b * (m * r * b + s * d);
@@ -114,8 +125,9 @@ private lemma mul_atkinLehnerConj {Q m a b c d p q r s : ℤ}
   · linear_combination (Q * m * (Q * a * r + c * s)) * hred
   · linear_combination (Q * (b * m * r + d * s)) * hred
 
-/-- The upper-left entry of the conjugate is a unit modulo `N = Q m` as soon as `p` is and `s`
-is a unit modulo `Q`: it is `s` modulo `Q` and `p` modulo `m`. -/
+/-- The upper-left entry of the conjugate is a unit modulo $`N = Q m` as soon as {lean}`p` is and
+{lean}`s` is a unit modulo {lean}`Q`: it is {lean}`s` modulo {lean}`Q` and {lean}`p` modulo
+{lean}`m`. -/
 private lemma isCoprime_atkinLehnerConj_zero_zero {Q m a b c d p q r s : ℤ}
     (hred : Q * (a * d) - m * (b * c) = 1) (hp : IsCoprime p (Q * m)) (hs : IsCoprime s Q) :
     IsCoprime (atkinLehnerConj Q m a b c d p q r s 0 0) (Q * m) := by
@@ -135,8 +147,8 @@ private lemma isCoprime_atkinLehnerConj_zero_zero {Q m a b c d p q r s : ℤ}
   · rw [hm]
     exact (hp.of_mul_right_right).add_mul_left_left _
 
-/-- A rational matrix with the entries of the integral conjugate `atkinLehnerConj` of positive
-determinant and upper-left entry coprime to `N = Q m` lies in `Δ₀(N)`. -/
+/-- A rational matrix with the entries of the integral conjugate {name}`atkinLehnerConj` of positive
+determinant and upper-left entry coprime to $`N = Q m` lies in $`\Delta_0(N)`. -/
 private lemma mem_Delta0_of_eq_atkinLehnerConj {Q m a b c d p q r s : ℤ} {β : GL (Fin 2) ℚ}
     {B : Matrix (Fin 2) (Fin 2) ℤ} (hN : (N : ℤ) = Q * m)
     (hB : B = atkinLehnerConj Q m a b c d p q r s)
@@ -151,9 +163,10 @@ private lemma mem_Delta0_of_eq_atkinLehnerConj {Q m a b c d p q r s : ℤ} {β :
     exact dvd_mul_right _ _
   · exact Int.isUnit_intCast_iff_gcd_eq_one.mpr (Int.isCoprime_iff_gcd_eq_one.mp (hN ▸ hB00))
 
-/-- **Conjugation by an Atkin–Lehner matrix fixes a `Γ₀(N)` double coset of determinant coprime
-to `Q`.** If `W` is an Atkin–Lehner matrix for `Q ∣ N` and `α ∈ Δ₀(N)` has an integral matrix `A`
-with determinant coprime to `Q`, then `W⁻¹ α W` lies in the double coset `Γ₀(N) α Γ₀(N)`. -/
+/-- *Conjugation by an Atkin–Lehner matrix fixes a $`\Gamma_0(N)` double coset of determinant
+coprime to {lean}`Q`.* If $`W` is an Atkin–Lehner matrix for $`Q \mid N` and
+$`\alpha \in \Delta_0(N)` has an integral matrix {lean}`A` with determinant coprime to {lean}`Q`,
+then $`W^{-1} \alpha W` lies in the double coset $`\Gamma_0(N) \alpha \Gamma_0(N)`. -/
 theorem IsAtkinLehnerMatrix.inv_mul_mul_mem_doubleCoset [NeZero N] (hQN : Q ∣ N)
     (h : IsAtkinLehnerMatrix N Q M)
     (hw : (w : Matrix (Fin 2) (Fin 2) ℚ) = M.map (Int.cast : ℤ → ℚ)) {α : GL (Fin 2) ℚ}

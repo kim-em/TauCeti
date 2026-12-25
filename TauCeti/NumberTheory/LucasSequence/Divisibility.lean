@@ -10,69 +10,86 @@ public import Mathlib.Data.Nat.DvdSequence
 public import Mathlib.RingTheory.Ideal.Operations
 public import TauCeti.NumberTheory.LucasSequence.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility, coprimality, and strong divisibility of Lucas sequences
 
-Every Lucas sequence of the first kind `lucasU P Q` over a commutative ring `R` is a divisibility
-sequence (`TauCeti.isDvdSequence_lucasU`), with no coprimality or nonvanishing hypothesis on `P`
-and `Q`: if `m ∣ n`, then `lucasU P Q m ∣ lucasU P Q n` via the explicit quotient
-`lucasU (lucasV P Q m) (Q ^ m) (n / m)` from `TauCeti.lucasU_mul`.
+Every Lucas sequence of the first kind $`\operatorname{lucasU}(P, Q)` over a commutative ring $`R`
+is a divisibility sequence ({forward}`TauCeti.isDvdSequence_lucasU`), with no coprimality or
+nonvanishing hypothesis on $`P` and $`Q`: if $`m \mid n`, then
+$`\operatorname{lucasU}(P, Q, m) \mid \operatorname{lucasU}(P, Q, n)` via the explicit quotient
+$`\operatorname{lucasU}(\operatorname{lucasV}(P, Q, m), Q^m, n / m)` from
+{name}`TauCeti.lucasU_mul`.
 
-When `IsCoprime P Q`, consecutive terms `lucasU P Q (n + 1)` and `lucasU P Q n` are coprime and
-`lucasU P Q (n + 1)` is coprime to `Q` (`TauCeti.isCoprime_lucasU_succ_lucasU`,
-`TauCeti.isCoprime_lucasU_succ_left`); conversely, either family of coprimality assertions
-forces `IsCoprime P Q`. Combining those coprimality laws with the addition formula
-`TauCeti.lucasU_add_add_one` runs the Euclidean algorithm on ideal spans, proving the ring-level
-strong divisibility law
-`Ideal.span {lucasU P Q m, lucasU P Q n} = Ideal.span {lucasU P Q (m.gcd n)}`
-(`TauCeti.span_pair_lucasU`) in every commutative ring.
+When {forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q`, consecutive terms
+$`\operatorname{lucasU}(P, Q, n + 1)` and $`\operatorname{lucasU}(P, Q, n)` are coprime and
+$`\operatorname{lucasU}(P, Q, n + 1)` is coprime to $`Q`
+({forward}`TauCeti.isCoprime_lucasU_succ_lucasU`, {forward}`TauCeti.isCoprime_lucasU_succ_left`);
+conversely, either family of coprimality assertions forces
+{forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q`. Combining those coprimality laws with the
+addition formula {name}`TauCeti.lucasU_add_add_one` runs the Euclidean algorithm on ideal spans,
+proving the ring-level strong divisibility law
+{forward_lean (ns := TauCeti)}`Ideal.span {lucasU (P : ℤ) Q m, lucasU P Q n} = Ideal.span {lucasU P Q (m.gcd n)}`
+({forward}`TauCeti.span_pair_lucasU`) in every commutative ring.
 
-In any commutative ring with a `DecompositionMonoid` structure, the parallel `IsRelPrime` laws
-(`TauCeti.isRelPrime_lucasU_succ_left`, `TauCeti.isRelPrime_lucasU_succ_lucasU`) and Euclidean
-reduction on common divisors yield the characterization
-`d ∣ lucasU P Q (m.gcd n) ↔ d ∣ lucasU P Q m ∧ d ∣ lucasU P Q n` (`TauCeti.dvd_lucasU_gcd_iff`)
-and relative primality at coprime indices (`TauCeti.isRelPrime_lucasU_of_coprime`). Specializing to
-a `GCDMonoid` gives
-`Associated (GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n)) (lucasU P Q (m.gcd n))`
-(`TauCeti.associated_gcd_lucasU`), to a `NormalizedGCDMonoid` gives
-`GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n) = normalize (lucasU P Q (m.gcd n))`
-(`TauCeti.gcd_lucasU_eq_normalize`), and over `ℤ` gives the headline theorem
-`Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`
-(`TauCeti.gcd_lucasU`), together with the sharp characterization
-`Nat.IsStrongDvdSequence (fun n ↦ (lucasU P Q n).natAbs) ↔ IsCoprime P Q`
-(`TauCeti.isStrongDvdSequence_natAbs_lucasU_iff`).
+In any commutative ring with a {name}`DecompositionMonoid` structure, the parallel
+{name}`IsRelPrime` laws ({forward}`TauCeti.isRelPrime_lucasU_succ_left`,
+{forward}`TauCeti.isRelPrime_lucasU_succ_lucasU`) and Euclidean reduction on common divisors yield
+the characterization
+{forward_lean (ns := TauCeti)}`(d : ℤ) ∣ lucasU P Q (m.gcd n) ↔ d ∣ lucasU P Q m ∧ d ∣ lucasU P Q n`
+({forward}`TauCeti.dvd_lucasU_gcd_iff`) and relative primality at coprime indices
+({forward}`TauCeti.isRelPrime_lucasU_of_coprime`). Specializing to a {name}`GCDMonoid` gives
+{forward_lean (ns := TauCeti)}`Associated (GCDMonoid.gcd (lucasU (P : ℤ) Q m) (lucasU P Q n)) (lucasU P Q (m.gcd n))`
+({forward}`TauCeti.associated_gcd_lucasU`), to a {name}`NormalizedGCDMonoid` gives
+{forward_lean (ns := TauCeti)}`GCDMonoid.gcd (lucasU (P : ℤ) Q m) (lucasU P Q n) = normalize (lucasU P Q (m.gcd n))`
+({forward}`TauCeti.gcd_lucasU_eq_normalize`), and over $`\mathbb{Z}` gives the headline theorem
+{forward_lean (ns := TauCeti)}`Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`
+({forward}`TauCeti.gcd_lucasU`), together with the sharp characterization
+{forward_lean (ns := TauCeti)}`Nat.IsStrongDvdSequence (fun n ↦ (lucasU (P : ℤ) Q n).natAbs) ↔ IsCoprime P Q`
+({forward}`TauCeti.isStrongDvdSequence_natAbs_lucasU_iff`).
 
 ## Main results
 
-* `TauCeti.lucasU_dvd_of_dvd`, `TauCeti.isDvdSequence_lucasU`: `lucasU P Q` is a divisibility
-  sequence over every commutative ring.
-* `TauCeti.isCoprime_lucasU_succ_left`, `TauCeti.forall_isCoprime_lucasU_succ_left_iff`:
-  `lucasU P Q (n + 1)` is coprime to `Q` for all `n` if and only if `IsCoprime P Q`.
-* `TauCeti.isCoprime_lucasU_succ_lucasU`, `TauCeti.forall_isCoprime_lucasU_succ_lucasU_iff`:
-  consecutive terms of `lucasU P Q` are coprime for all `n` if and only if `IsCoprime P Q`.
-* `TauCeti.span_pair_lucasU`: for coprime `P` and `Q` in any commutative ring,
-  `Ideal.span {lucasU P Q m, lucasU P Q n} = Ideal.span {lucasU P Q (m.gcd n)}`.
-* `TauCeti.isCoprime_lucasU_of_coprime`: if `IsCoprime P Q` and `m.Coprime n`, then
-  `IsCoprime (lucasU P Q m) (lucasU P Q n)`.
-* `TauCeti.isRelPrime_lucasU_succ_left`, `TauCeti.forall_isRelPrime_lucasU_succ_left_iff`,
-  `TauCeti.isRelPrime_lucasU_succ_lucasU`, `TauCeti.forall_isRelPrime_lucasU_succ_lucasU_iff`:
-  parallel `IsRelPrime` characterizations in any commutative ring with `DecompositionMonoid`.
-* `TauCeti.dvd_lucasU_gcd_iff`, `TauCeti.isRelPrime_lucasU_of_coprime`: common-divisor strong
-  divisibility and coprime-index relative primality under `IsRelPrime P Q` in a
-  `DecompositionMonoid`.
-* `TauCeti.associated_gcd_lucasU`, `TauCeti.gcd_lucasU_eq_normalize`: GCD strong divisibility for
-  relatively prime `P` and `Q` in any commutative `GCDMonoid` and `NormalizedGCDMonoid`.
-* `TauCeti.gcd_lucasU`: for coprime `P Q : ℤ`,
-  `Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`.
-* `TauCeti.isStrongDvdSequence_natAbs_lucasU_iff`: `n ↦ (lucasU P Q n).natAbs` is a strong
-  divisibility sequence if and only if `IsCoprime P Q`.
+* {forward}`TauCeti.lucasU_dvd_of_dvd`, {forward}`TauCeti.isDvdSequence_lucasU`:
+  $`\operatorname{lucasU}(P, Q)` is a divisibility sequence over every commutative ring.
+* {forward}`TauCeti.isCoprime_lucasU_succ_left`,
+  {forward}`TauCeti.forall_isCoprime_lucasU_succ_left_iff`: $`\operatorname{lucasU}(P, Q, n + 1)` is
+  coprime to $`Q` for all $`n` if and only if {forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q`.
+* {forward}`TauCeti.isCoprime_lucasU_succ_lucasU`,
+  {forward}`TauCeti.forall_isCoprime_lucasU_succ_lucasU_iff`: consecutive terms of
+  $`\operatorname{lucasU}(P, Q)` are coprime for all $`n` if and only if
+  {forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q`.
+* {forward}`TauCeti.span_pair_lucasU`: for coprime $`P` and $`Q` in any commutative ring,
+  {forward_lean (ns := TauCeti)}`Ideal.span {lucasU (P : ℤ) Q m, lucasU P Q n} = Ideal.span {lucasU P Q (m.gcd n)}`.
+* {forward}`TauCeti.isCoprime_lucasU_of_coprime`: if
+  {forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q` and
+  {forward_lean (ns := TauCeti)}`(m : ℕ).Coprime n`, then
+  {forward_lean (ns := TauCeti)}`IsCoprime (lucasU (P : ℤ) Q m) (lucasU P Q n)`.
+* {forward}`TauCeti.isRelPrime_lucasU_succ_left`,
+  {forward}`TauCeti.forall_isRelPrime_lucasU_succ_left_iff`,
+  {forward}`TauCeti.isRelPrime_lucasU_succ_lucasU`,
+  {forward}`TauCeti.forall_isRelPrime_lucasU_succ_lucasU_iff`: parallel {name}`IsRelPrime`
+  characterizations in any commutative ring with {name}`DecompositionMonoid`.
+* {forward}`TauCeti.dvd_lucasU_gcd_iff`, {forward}`TauCeti.isRelPrime_lucasU_of_coprime`:
+  common-divisor strong divisibility and coprime-index relative primality under
+  {forward_lean (ns := TauCeti)}`IsRelPrime (P : ℤ) Q` in a {name}`DecompositionMonoid`.
+* {forward}`TauCeti.associated_gcd_lucasU`, {forward}`TauCeti.gcd_lucasU_eq_normalize`: GCD strong
+  divisibility for relatively prime $`P` and $`Q` in any commutative {name}`GCDMonoid` and
+  {name}`NormalizedGCDMonoid`.
+* {forward}`TauCeti.gcd_lucasU`: for coprime $`P Q : \mathbb{Z}`,
+  {forward_lean (ns := TauCeti)}`Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`.
+* {forward}`TauCeti.isStrongDvdSequence_natAbs_lucasU_iff`:
+  {forward_lean (ns := TauCeti)}`fun n ↦ (lucasU (P : ℤ) Q n).natAbs` is a strong divisibility
+  sequence if and only if {forward_lean (ns := TauCeti)}`IsCoprime (P : ℤ) Q`.
 
 ## References
 
-* R. D. Carmichael, *On the numerical factors of the arithmetic forms αⁿ ± βⁿ*, Annals of
-  Mathematics (2) **15** (1913), 30–48, Section 2, Theorems I, IV, and VI.
-* P. Bala, *Divisibility sequences from strong divisibility sequences*, OEIS A238600 note (2014),
+* R. D. Carmichael, _On the numerical factors of the arithmetic forms αⁿ ± βⁿ_, Annals of
+  Mathematics (2) *15* (1913), 30–48, Section 2, Theorems I, IV, and VI.
+* P. Bala, _Divisibility sequences from strong divisibility sequences_, OEIS A238600 note (2014),
   Section 2, Proposition 2.2, and Appendix, Propositions A2 and A3.
 -/
 
@@ -86,25 +103,26 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Divisibility sequence property -/
 
-/-- `lucasU P Q m` divides `lucasU P Q (m * n)` in every commutative ring, with no hypothesis on
-`P` or `Q`. -/
+/-- {lean}`lucasU P Q m` divides {lean}`lucasU P Q (m * n)` in every commutative ring, with no
+hypothesis on {lean}`P` or {lean}`Q`. -/
 theorem lucasU_dvd_lucasU_mul (P Q : R) (m n : ℕ) :
     lucasU P Q m ∣ lucasU P Q (m * n) :=
   ⟨lucasU (lucasV P Q m) (Q ^ m) n, lucasU_mul P Q m n⟩
 
-/-- If `m ∣ n`, then `lucasU P Q m ∣ lucasU P Q n` in every commutative ring. -/
+/-- If $`m \mid n`, then {lean}`lucasU P Q m ∣ lucasU P Q n` in every commutative ring. -/
 theorem lucasU_dvd_of_dvd (P Q : R) {m n : ℕ} (h : m ∣ n) :
     lucasU P Q m ∣ lucasU P Q n := by
   obtain ⟨k, rfl⟩ := h
   exact lucasU_dvd_lucasU_mul P Q m k
 
-/-- **Every Lucas sequence of the first kind is a divisibility sequence.** -/
+/-- *Every Lucas sequence of the first kind is a divisibility sequence.* -/
 theorem isDvdSequence_lucasU (P Q : R) : IsDvdSequence (lucasU P Q) :=
   fun _ _ h ↦ lucasU_dvd_of_dvd P Q h
 
 /-! ### Coprimality of terms and parameters -/
 
-/-- If `IsCoprime P Q`, then `lucasU P Q (n + 1)` is coprime to `Q` for every `n`. -/
+/-- If {lean}`IsCoprime P Q`, then {lean}`lucasU P Q (n + 1)` is coprime to {lean}`Q` for every
+{lean}`n`. -/
 theorem isCoprime_lucasU_succ_left {P Q : R} (h : IsCoprime P Q) (n : ℕ) :
     IsCoprime (lucasU P Q (n + 1)) Q := by
   induction n with
@@ -113,14 +131,14 @@ theorem isCoprime_lucasU_succ_left {P Q : R} (h : IsCoprime P Q) (n : ℕ) :
     rw [lucasU_add_two, IsCoprime.sub_mul_left_left_iff]
     exact h.mul_left ih
 
-/-- Every positive-index term `lucasU P Q (n + 1)` is coprime to `Q` if and only if
-`IsCoprime P Q`. -/
+/-- Every positive-index term $`\operatorname{lucasU}(P, Q, n + 1)` is coprime to {lean}`Q` if and
+only if {lean}`IsCoprime P Q`. -/
 theorem forall_isCoprime_lucasU_succ_left_iff {P Q : R} :
     (∀ n, IsCoprime (lucasU P Q (n + 1)) Q) ↔ IsCoprime P Q :=
   ⟨fun h ↦ by simpa using h 1, isCoprime_lucasU_succ_left⟩
 
-/-- If `IsCoprime P Q`, then consecutive terms `lucasU P Q (n + 1)` and `lucasU P Q n` are
-coprime for every `n`. -/
+/-- If {lean}`IsCoprime P Q`, then consecutive terms {lean}`lucasU P Q (n + 1)` and
+{lean}`lucasU P Q n` are coprime for every {lean}`n`. -/
 theorem isCoprime_lucasU_succ_lucasU {P Q : R} (h : IsCoprime P Q) (n : ℕ) :
     IsCoprime (lucasU P Q (n + 1)) (lucasU P Q n) := by
   induction n with
@@ -129,7 +147,8 @@ theorem isCoprime_lucasU_succ_lucasU {P Q : R} (h : IsCoprime P Q) (n : ℕ) :
     rw [lucasU_add_two, IsCoprime.mul_sub_right_left_iff]
     exact (isCoprime_lucasU_succ_left h n).symm.mul_left ih.symm
 
-/-- Consecutive terms of `lucasU P Q` are coprime for all `n` if and only if `IsCoprime P Q`. -/
+/-- Consecutive terms of {lean}`lucasU P Q` are coprime for all $`n` if and only if
+{lean}`IsCoprime P Q`. -/
 theorem forall_isCoprime_lucasU_succ_lucasU_iff {P Q : R} :
     (∀ n, IsCoprime (lucasU P Q (n + 1)) (lucasU P Q n)) ↔ IsCoprime P Q := by
   refine ⟨fun h ↦ ?_, isCoprime_lucasU_succ_lucasU⟩
@@ -164,9 +183,9 @@ private theorem span_pair_lucasU_mul_add {P Q : R} (h : IsCoprime P Q) (m q r : 
     have hmr : m * (q + 1) + r = m * q + (m + r) := by ring
     rw [hmr, ih, span_pair_lucasU_add h]
 
-/-- **Ideal-span strong divisibility for `lucasU`**: in any commutative ring, if `IsCoprime P Q`,
-the ideal generated by `lucasU P Q m` and `lucasU P Q n` is the principal ideal generated by
-`lucasU P Q (m.gcd n)`. -/
+/-- *Ideal-span strong divisibility for {name}`lucasU`*: in any commutative ring, if
+{lean}`IsCoprime P Q`, the ideal generated by {lean}`lucasU P Q m` and {lean}`lucasU P Q n` is the
+principal ideal generated by {lean}`lucasU P Q (m.gcd n)`. -/
 theorem span_pair_lucasU {P Q : R} (h : IsCoprime P Q) (m n : ℕ) :
     Ideal.span {lucasU P Q m, lucasU P Q n} = Ideal.span {lucasU P Q (m.gcd n)} := by
   induction m, n using Nat.gcd.induction with
@@ -181,8 +200,8 @@ theorem span_pair_lucasU {P Q : R} (h : IsCoprime P Q) (m n : ℕ) :
       _ = Ideal.span {lucasU P Q (m.gcd n)} := by
           rw [ih, ← Nat.gcd_rec]
 
-/-- If `IsCoprime P Q` and `m.Coprime n`, then `lucasU P Q m` and `lucasU P Q n` are coprime in
-`R`. -/
+/-- If {lean}`IsCoprime P Q` and {lean}`m.Coprime n`, then {lean}`lucasU P Q m` and
+{lean}`lucasU P Q n` are coprime in {lean}`R`. -/
 theorem isCoprime_lucasU_of_coprime {P Q : R} (h : IsCoprime P Q) {m n : ℕ} (hmn : m.Coprime n) :
     IsCoprime (lucasU P Q m) (lucasU P Q n) := by
   rw [← Ideal.isCoprime_span_singleton_iff, Ideal.isCoprime_iff_sup_eq, ← Ideal.span_insert,
@@ -190,8 +209,8 @@ theorem isCoprime_lucasU_of_coprime {P Q : R} (h : IsCoprime P Q) {m n : ℕ} (h
 
 /-! ### Relative primality and strong divisibility in decomposition and GCD monoids -/
 
-/-- If `IsRelPrime P Q` in a commutative ring that is a `DecompositionMonoid`, then
-`lucasU P Q (n + 1)` is relatively prime to `Q` for every `n`. -/
+/-- If {lean}`IsRelPrime P Q` in a commutative ring that is a {name}`DecompositionMonoid`, then
+{lean}`lucasU P Q (n + 1)` is relatively prime to {lean}`Q` for every {lean}`n`. -/
 theorem isRelPrime_lucasU_succ_left [DecompositionMonoid R] {P Q : R}
     (h : IsRelPrime P Q) (n : ℕ) : IsRelPrime (lucasU P Q (n + 1)) Q := by
   induction n with
@@ -200,14 +219,16 @@ theorem isRelPrime_lucasU_succ_left [DecompositionMonoid R] {P Q : R}
     rw [lucasU_add_two, IsRelPrime.sub_mul_left_left_iff]
     exact h.mul_left ih
 
-/-- In a commutative ring that is a `DecompositionMonoid`, every positive-index term
-`lucasU P Q (n + 1)` is relatively prime to `Q` if and only if `IsRelPrime P Q`. -/
+/-- In a commutative ring that is a {name}`DecompositionMonoid`, every positive-index term
+$`\operatorname{lucasU}(P, Q, n + 1)` is relatively prime to {lean}`Q` if and only if
+{lean}`IsRelPrime P Q`. -/
 theorem forall_isRelPrime_lucasU_succ_left_iff [DecompositionMonoid R] {P Q : R} :
     (∀ n, IsRelPrime (lucasU P Q (n + 1)) Q) ↔ IsRelPrime P Q :=
   ⟨fun h ↦ by simpa using h 1, isRelPrime_lucasU_succ_left⟩
 
-/-- If `IsRelPrime P Q` in a commutative ring that is a `DecompositionMonoid`, then consecutive
-terms `lucasU P Q (n + 1)` and `lucasU P Q n` are relatively prime for every `n`. -/
+/-- If {lean}`IsRelPrime P Q` in a commutative ring that is a {name}`DecompositionMonoid`, then
+consecutive terms {lean}`lucasU P Q (n + 1)` and {lean}`lucasU P Q n` are relatively prime for every
+{lean}`n`. -/
 theorem isRelPrime_lucasU_succ_lucasU [DecompositionMonoid R] {P Q : R}
     (h : IsRelPrime P Q) (n : ℕ) : IsRelPrime (lucasU P Q (n + 1)) (lucasU P Q n) := by
   induction n with
@@ -216,8 +237,8 @@ theorem isRelPrime_lucasU_succ_lucasU [DecompositionMonoid R] {P Q : R}
     rw [lucasU_add_two, IsRelPrime.mul_sub_right_left_iff]
     exact (isRelPrime_lucasU_succ_left h n).symm.mul_left ih.symm
 
-/-- In a commutative ring that is a `DecompositionMonoid`, consecutive terms of `lucasU P Q` are
-relatively prime for all `n` if and only if `IsRelPrime P Q`. -/
+/-- In a commutative ring that is a {name}`DecompositionMonoid`, consecutive terms of
+{lean}`lucasU P Q` are relatively prime for all $`n` if and only if {lean}`IsRelPrime P Q`. -/
 theorem forall_isRelPrime_lucasU_succ_lucasU_iff [DecompositionMonoid R] {P Q : R} :
     (∀ n, IsRelPrime (lucasU P Q (n + 1)) (lucasU P Q n)) ↔ IsRelPrime P Q := by
   refine ⟨fun h ↦ ?_, isRelPrime_lucasU_succ_lucasU⟩
@@ -257,9 +278,10 @@ private theorem dvd_lucasU_and_dvd_lucasU_mul_add_iff [DecompositionMonoid R] {P
     have hmr : m * (q + 1) + r = m * q + (m + r) := by ring
     rw [hmr, ih, dvd_lucasU_and_dvd_lucasU_add_iff h]
 
-/-- **Common-divisor strong divisibility of `lucasU` in a `DecompositionMonoid`**: in any
-commutative ring that is a `DecompositionMonoid`, if `IsRelPrime P Q`, an element divides
-`lucasU P Q (m.gcd n)` if and only if it divides both `lucasU P Q m` and `lucasU P Q n`. -/
+/-- *Common-divisor strong divisibility of {name}`lucasU` in a {name}`DecompositionMonoid`*: in any
+commutative ring that is a {name}`DecompositionMonoid`, if {lean}`IsRelPrime P Q`, an element
+divides {lean}`lucasU P Q (m.gcd n)` if and only if it divides both {lean}`lucasU P Q m` and
+{lean}`lucasU P Q n`. -/
 theorem dvd_lucasU_gcd_iff [DecompositionMonoid R] {P Q d : R} (h : IsRelPrime P Q) (m n : ℕ) :
     d ∣ lucasU P Q (m.gcd n) ↔ d ∣ lucasU P Q m ∧ d ∣ lucasU P Q n := by
   induction m, n using Nat.gcd.induction with
@@ -274,16 +296,17 @@ theorem dvd_lucasU_gcd_iff [DecompositionMonoid R] {P Q d : R} (h : IsRelPrime P
       _ ↔ d ∣ lucasU P Q m ∧ d ∣ lucasU P Q n := by
           rw [Nat.div_add_mod]
 
-/-- If `IsRelPrime P Q` in a commutative ring that is a `DecompositionMonoid` and `m.Coprime n`,
-then `lucasU P Q m` and `lucasU P Q n` are relatively prime. -/
+/-- If {lean}`IsRelPrime P Q` in a commutative ring that is a {name}`DecompositionMonoid` and
+{lean}`m.Coprime n`, then {lean}`lucasU P Q m` and {lean}`lucasU P Q n` are relatively prime. -/
 theorem isRelPrime_lucasU_of_coprime [DecompositionMonoid R] {P Q : R} (h : IsRelPrime P Q)
     {m n : ℕ} (hmn : m.Coprime n) : IsRelPrime (lucasU P Q m) (lucasU P Q n) := by
   intro d hdm hdn
   have hd : d ∣ lucasU P Q (m.gcd n) := (dvd_lucasU_gcd_iff h m n).mpr ⟨hdm, hdn⟩
   rwa [hmn.gcd_eq_one, lucasU_one, ← isUnit_iff_dvd_one] at hd
 
-/-- **Strong divisibility of `lucasU` in a commutative `GCDMonoid`**: if `IsRelPrime P Q`, then
-`GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n)` is associated to `lucasU P Q (m.gcd n)`. -/
+/-- *Strong divisibility of {name}`lucasU` in a commutative {name}`GCDMonoid`*: if
+{lean}`IsRelPrime P Q`, then {lean}`GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n)` is associated to
+{lean}`lucasU P Q (m.gcd n)`. -/
 theorem associated_gcd_lucasU [GCDMonoid R] {P Q : R} (h : IsRelPrime P Q) (m n : ℕ) :
     Associated (GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n)) (lucasU P Q (m.gcd n)) :=
   associated_of_dvd_dvd
@@ -291,8 +314,8 @@ theorem associated_gcd_lucasU [GCDMonoid R] {P Q : R} (h : IsRelPrime P Q) (m n 
     (dvd_gcd (lucasU_dvd_of_dvd P Q (Nat.gcd_dvd_left m n))
       (lucasU_dvd_of_dvd P Q (Nat.gcd_dvd_right m n)))
 
-/-- **Strong divisibility of `lucasU` in a commutative `NormalizedGCDMonoid`**: if
-`IsRelPrime P Q`, then `gcd (U_m, U_n) = normalize U_{gcd(m, n)}`. -/
+/-- *Strong divisibility of {name}`lucasU` in a commutative {name}`NormalizedGCDMonoid`*: if
+{lean}`IsRelPrime P Q`, then $`\gcd(U_m, U_n) = \operatorname{normalize}(U_{\gcd(m, n)})`. -/
 theorem gcd_lucasU_eq_normalize [NormalizedGCDMonoid R] {P Q : R} (h : IsRelPrime P Q) (m n : ℕ) :
     GCDMonoid.gcd (lucasU P Q m) (lucasU P Q n) = normalize (lucasU P Q (m.gcd n)) := by
   rw [← normalize_gcd]
@@ -303,26 +326,31 @@ end CommRing
 section Int
 
 /-- Every integer Lucas sequence of the first kind gives a natural divisibility sequence after
-taking `Int.natAbs`. -/
+taking {name}`Int.natAbs`. -/
 theorem isDvdSequence_natAbs_lucasU (P Q : ℤ) :
     IsDvdSequence fun n ↦ (lucasU P Q n).natAbs :=
   fun _ _ h ↦ Int.natAbs_dvd_natAbs.mpr (lucasU_dvd_of_dvd P Q h)
 
-/-- **Strong divisibility of integer Lucas sequences**: for coprime `P Q : ℤ` and all `m n : ℕ`,
-`Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`. -/
+/-- *Strong divisibility of integer Lucas sequences*: for coprime $`P Q : \mathbb{Z}` and all
+$`m n : \mathbb{N}`,
+{lean}`Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs`. -/
 theorem gcd_lucasU {P Q : ℤ} (h : IsCoprime P Q) (m n : ℕ) :
     Int.gcd (lucasU P Q m) (lucasU P Q n) = (lucasU P Q (Nat.gcd m n)).natAbs := by
   apply Nat.cast_injective (R := ℤ)
   rw [Int.coe_gcd, gcd_lucasU_eq_normalize h.isRelPrime, ← Int.abs_eq_normalize, Int.natCast_natAbs]
 
-/-- For coprime `P Q : ℤ`, `n ↦ (lucasU P Q n).natAbs` is a strong divisibility sequence on `ℕ`. -/
+/-- For coprime $`P Q : \mathbb{Z}`,
+{forward_lean (ns := TauCeti)}`fun n ↦ (lucasU (P : ℤ) Q n).natAbs` is a strong divisibility
+sequence on $`\mathbb{N}`. -/
 theorem isStrongDvdSequence_natAbs_lucasU {P Q : ℤ} (h : IsCoprime P Q) :
     Nat.IsStrongDvdSequence fun n ↦ (lucasU P Q n).natAbs := by
   intro m n
   rw [← Int.gcd_eq_natAbs, gcd_lucasU h]
 
-/-- **Sharp characterization of strong divisibility for integer Lucas sequences**:
-`n ↦ (lucasU P Q n).natAbs` is a strong divisibility sequence if and only if `IsCoprime P Q`. -/
+/-- *Sharp characterization of strong divisibility for integer Lucas sequences*:
+{forward_lean (ns := TauCeti)}`fun n ↦ (lucasU (P : ℤ) Q n).natAbs` is a strong divisibility
+sequence if and only if {lean}`IsCoprime P Q`.
+-/
 theorem isStrongDvdSequence_natAbs_lucasU_iff {P Q : ℤ} :
     (Nat.IsStrongDvdSequence fun n ↦ (lucasU P Q n).natAbs) ↔ IsCoprime P Q := by
   refine ⟨fun h ↦ ?_, isStrongDvdSequence_natAbs_lucasU⟩

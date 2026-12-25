@@ -8,14 +8,17 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Basic
 public import TauCeti.NumberTheory.LocalField.RamificationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue correspondence for unramified local extensions
 
-For a finite unramified Galois extension `L / K` of nonarchimedean local fields, reduction gives
-an isomorphism from the Galois group of `L / K` to the Galois group of the residue-field
+For a finite unramified Galois extension $`L / K` of nonarchimedean local fields, reduction gives
+an isomorphism from the Galois group of $`L / K` to the Galois group of the residue-field
 extension. Its inverse carries the finite-field Frobenius to the Frobenius automorphism of
-`L / K`.
+$`L / K`.
 
 The residue action is surjective, and its kernel is the inertia group. Unramifiedness makes this
 kernel trivial, giving the residue correspondence. This also shows that Frobenius generates the
@@ -24,15 +27,16 @@ quotient by inertia is cyclic because it embeds into the residue-field Galois gr
 
 ## Main definitions
 
-* `TauCeti.residueFieldAutEquiv`: the residue correspondence for an unramified Galois extension.
-* `TauCeti.frobeniusAlgEquiv`: the lift of finite-field Frobenius to the extension.
-* `TauCeti.LocalFieldsRamification.isCyclic_quotient_lowerRamificationGroup_zero`: the quotient
-  of the Galois group by inertia is cyclic.
+* {forward}`TauCeti.residueFieldAutEquiv`: the residue correspondence for an unramified Galois
+  extension.
+* {forward}`TauCeti.frobeniusAlgEquiv`: the lift of finite-field Frobenius to the extension.
+* {forward}`TauCeti.LocalFieldsRamification.isCyclic_quotient_lowerRamificationGroup_zero`: the
+  quotient of the Galois group by inertia is cyclic.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -48,7 +52,7 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [FiniteDimensional K L]
 
-/-- The finite residue field of the base, equipped with a local `Fintype` instance. -/
+/-- The finite residue field of the base, equipped with a local {name}`Fintype` instance. -/
 local instance residueFieldFintype : Fintype 𝓀[K] := Fintype.ofFinite 𝓀[K]
 
 /-- The kernel of the action of the extension Galois group on the residue field is the inertia
@@ -96,7 +100,7 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-- The quotient `G / G_0` of the Galois group by inertia is cyclic: the action on the residue
+/-- The quotient $`G / G_0` of the Galois group by inertia is cyclic: the action on the residue
 field identifies it with a subgroup of the Galois group of the finite residue field extension,
 which is cyclic. -/
 theorem isCyclic_quotient_lowerRamificationGroup_zero :
